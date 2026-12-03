@@ -1,61 +1,150 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279394;
-	b=Rw2aMJFPZzHKbW/ej8lfKuenCn+Tov5kqb7gJtvIvmuxAOu6q347b8w66mrC/GexAFl6
-	 oYwRNncEJzGK/N7Hw74IPo/kFwQTerWz5b7lrw/D0ZscAh1XDUxO7TAX8SzzXVrU0jjg1
-	 OCqRuIPNLBwO78M39N7f+Z+D2ty2Wlyvv+FDrbAE8aGwCDQhJjN7gxwTX7QAgQL/vrqi8
-	 OIn3LYqAnYNVmfyHVfH6H1WVwif7RrgeER5jnR7a7OFnPO2G55gRR98hRCz+3pA5IApk6
-	 QuzBnT9iZw1QEBVsPGi7Y+aSqEsRh07oDYLMk5SStMNzg2udvOC7kKhWCur4wI50A0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279394;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=l7xc8HFM5UyD1zMv04jZNN1NwjzxaH0Q5B+CG/stM2Q=;
-	b=4s0V5x1MAHYfEg7puYRYrEXTNuRJsATtKx/SbGYreJvYr+TGcm2lZdNON+O4tAOdg9hF
-	 WhanrKtbMDlzCV0H72VE7g624HcECfAMUrb+PdztWUo6Tw2zWA/AaccQJ2jsijSSvGZ/x
-	 efFskHTIn9oHYO/ofZC4RVpe1WfOSTA+ZXX9FTfFsK+i6uHG1rkxwVdGTYFplrIHLT97a
-	 04qT9e8iTQUBlMED8EPsiwbgbGVYgtKsHfs7f9V/TeM++9YKyWBAfUbCoR3e1JwZ1tf9K
-	 Sndkq7kulG0niFKqFoUpLwop97+KZxIca4JHc4TyDy3JCV0u2MqdS2OpUPfKdE3s+zQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1LFSeRC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.104
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796279497;
+	b=AxLYaamcOmLX3LSisGeelO7TDwwHth/djV/oLXAge/nST7UwvVBibwH9i7Iuszk7JtsC
+	 sWXIM79hNnxqKaCt37XZ6nwkFHIeEQHgDLDqWPiXlu9XshivuLn3E2P4M6SW7FGYgfmNv
+	 hEtQBpVTwpCTlfdm09SVOwD9yAC0ubvX5VnbQI1HLXIzcuw+rPm1my3dDykl9xHUhCIOR
+	 Jo9c5jCRJWEhlPV4ybZJxxpWC+SI/Wx86mQj54zv3LOaP7K0QfSPhzEEVdxZkzZLUiM4x
+	 hnNHv4VvriicHBdg5r7wbwrpCBD9VqGl/a5LigZ9y+F9eMJB55yUU/vBufPGfEP1Lzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279497;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:drawingcanvaselements:x-ms-traffictypediagnostic:
+	 x-ms-publictraffictype:client-request-id:request-id:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ShZTzPxPM8T0hA92aGcM/qksrh+bpeNHV8wdJJb7u3g=;
+	b=caRaxgsXJjkDXrbzXRQXEnjkPiIIerP9QCTpRgQsxcXxwHPOWVw5Fx7d7OE0mWI6nsnO
+	 +PCP/oHfxMJZwcD3r/PnCGBpC8qC7sPup8UExusRLkDsqi7HTQC/a8WhYCs82slc3kqhr
+	 WqsxPb7VVKqt2JEOa57VRDYZ419Gm1XNvxGOg9wdkq7xiobms7lcLR5pHz8YZF3cZ03Yl
+	 LD0CJYgV91AI3U11B6cTSFBUxYOCRPB7HcslcUoh0biBCbuiMcRL0cut/FDXAH88BRznv
+	 LnAFJoJ5W1jOiGKPJn/icBhm8BW6+efADqwKspgap2CMv0f0mpxBiWWTZ8wDD3aeULw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microsoft.com;
+	spf=pass smtp.mailfrom=microsoft.com;
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=V+luDlxb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.104
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11022104.outbound.protection.outlook.com [52.101.48.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4FD606A681;
-	Thu,  3 Dec 2026 06:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8E4606A322;
+	Thu,  3 Dec 2026 06:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC8E4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1LFSeRC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477D81F0089A;
-	Thu,  3 Dec 2026 06:29:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279394;
-	bh=l7xc8HFM5UyD1zMv04jZNN1NwjzxaH0Q5B+CG/stM2Q=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D1LFSeRCqWafKKx55aERn07DT4zZKZ9ufgm3GBkYfgqmcetT0zisNqtLXSdcPccU7
-	 Jtma57wal7DlFsgo6fKvQTXG9PASxTzwPTWm72pncA53r9sxgh0eazdM7a6nbDXy2F
-	 YYBKbJmKJMjfBtHWxN4hbEW9+vYhBZ+47p6Of+GmtCKAIuznbeM7o0e2FY97/b13HH
-	 chs+IwXeBTrR0i3xT+vH8gJpMO/OUTl9wO8h2Uac3Asx6C4l6wh0TBDhcqAjxj1cxm
-	 ihVh/iQob361R6T57+hqXzY+Uv1OEN3UJIUi5EVGlxzVZyt9EcdApCog/Y/vgNUjyn
-	 z2gBMbwYt4cqA==
-Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change for
- broadcast mode
-From: netdev-bot+sashiko@kernel.org
-To: hangbin.liu@linux.dev
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
- jiangjiehua1@huawei.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 06:29:52 +0000
-Message-ID: <179627939278.3146.9699110701797983880@kernel.org>
-In-Reply-To: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
-References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=V+luDlxb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BVheTxz72TY1vmSNYE53qM8FH2ta6VfM+8NFumbfPCL2ZL/cJ9sp19WHcLG4gm/t7H6jfnZRSxBrvnBHoz3QjH4V3e1ocCXjmtkTxVkrF+ORZLeUezLHqa+WkDk5gQOfVixLYUfLF9727nXfQJtB404RmlQ1axbutW44iwD6lWLyfGAAoXCRT0xFRjBgLybQAfVxwLs2/fb2+X1nsYJR51dRl08goGivz/HKZkASkL+5kN+V7MxyntaAaAKzLKfQy/7L/EjXKRwY6HC8TofzXVpWo1jhnb/f+1W5hZBX+WsRLCii+BwgZfur5Sx7PeHM4jVlFu/UY77qostrXgOxCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ShZTzPxPM8T0hA92aGcM/qksrh+bpeNHV8wdJJb7u3g=;
+ b=SuK6D1o/zDEpp5/yC6Z2LOGGqKsXmcB0XD/txPdOSaa0ulB5y3YTpTgT2smdHCcMrzHMEan4J7laGvvH7sFwdt4N/9wPY3qeOfd1c3L5rwQ3PToSqdRtQzH1F91SKd3yvkRye9xnRLdcl8/0FmQ4B17wFzGD51JLnueqSymwvaVXrBE7gFJsdG97Gd7lAfIzJIsNJHwFsYu9FFQqhLryWdq5aXAO4BZtkliAzN5AFLEMMTSTQAk7Xz1gyVZzY5VI40EOTrqPXCYctLW2xEBCjPguOBtuzpB4GwmMs88QY0u/OQ136DIjB9NUhUTaqWqMjwuvOg7ActE9Hzv/L2wKxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microsoft.com; dmarc=pass action=none
+ header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ShZTzPxPM8T0hA92aGcM/qksrh+bpeNHV8wdJJb7u3g=;
+ b=V+luDlxb36HWJFQFhkrYrMAmBbgW01RbBXWnxatspyMY3fZ2HmDwrY0BhR2z8bkGJ7RTS9Iky3eJi6kYSGebMKsx6mjPl2/fgQ5TrYB+042gDiLYJXaUXdmr9NhikcdH7ds/B7jFmtA3S/Wh8XOk0oxV58ezTgMjiDIsVzkqDIA=
+Received: from PH0PR21MB5918.namprd21.prod.outlook.com (2603:10b6:510:379::5)
+ by PH0PR21MB6445.namprd21.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
+ 06:31:34 +0000
+Received: from PH0PR21MB5918.namprd21.prod.outlook.com
+ ([fe80::45cd:b37e:410b:7f9f]) by PH0PR21MB5918.namprd21.prod.outlook.com
+ ([fe80::45cd:b37e:410b:7f9f%4]) with mapi id 15.21.0709.004; Thu, 3 Dec 2026
+ 06:31:34 +0000
+From: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+To: Leon Romanovsky <leon@kernel.org>
+CC: Konstantin Taranov <kotaranov@linux.microsoft.com>, Konstantin Taranov
+	<kotaranov@microsoft.com>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
+	"longli@microsoft.com" <longli@microsoft.com>, Snehal Sanghvi
+	<snsanghvi@microsoft.com>, "linux-rdma@vger.kernel.org"
+	<linux-rdma@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH rdma-next v2] RDMA/mana_ib: Enable RDMA devices on the CDX
+ bus
+Thread-Topic: [PATCH rdma-next v2] RDMA/mana_ib: Enable RDMA devices on the
+ CDX bus
+Thread-Index: AQHdgutXHDWDyInADEuNPlyY5M0ijA==
+Date: Thu, 3 Dec 2026 06:31:33 +0000
+Message-ID:
+ <PH0PR21MB5918F6C9227A2E6AB0A98833BE4B2@PH0PR21MB5918.namprd21.prod.outlook.com>
+References: <20261117182043.149267-1-kotaranov@linux.microsoft.com>
+ <20261122121623.GC14811@unreal>
+In-Reply-To: <20261122121623.GC14811@unreal>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=True;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-12-03T06:03:23.681Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=General;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=1;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;
+drawingcanvaselements: []
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microsoft.com;
+x-ms-traffictypediagnostic: PH0PR21MB5918:EE_|PH0PR21MB6445:EE_
+x-ms-publictraffictype: Email
+client-request-id: 31210a25-7c84-4d9f-a9a3-7950e13275a4
+request-id: 73d0aa91-0f49-428a-3ec1-08df5107134f
+x-ms-office365-filtering-correlation-id: 73d0aa91-0f49-428a-3ec1-08df5107134f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|4143699003|11063799006|18002099003|22082099003|56012099006|10067099003|261026140227099003|261028144727099003|261022113327099003|261026121527099003|261022105027099003|261022075727099003|7146999003|38070700021;
+x-microsoft-antispam-message-info:
+ eZuT7IMH2SiuyFNGEsb+KkN61mkZNAX7TNCrsWagDpjvU38FRkT8+oSiDoXB2xz8zd490e+sPXDteK6PcQZFjpJjGoSwCFXkf3U9gTUH1Zr2G5umC3E1tFcleQjNdS5Lxgk/H34YpEU2At6c4GacOtA5cdv58wO1jbCUs3y82GUPpbhx2LZL8CWMIcpnvYhQr0VzXxV0GjGE7Ljhz0hjg8T2CMJaN4izQyQSPppNxmMfT/ZTkrkirIEYcNRm3yN6p/8MLLL573GYzSsXUCUGAbSx7Bus3diDU8reIJmUv8lhPVjAWzuPq6NZq1q3iGdZOnhU0lqPuFwCRf2Scz74AeEDvQ/Z1UKBAqNMB/XRMBzmBeZ/ukjEHtIKlvBfEiCh19KE+SChP/RJ+PDd8rOEFA89PsF7fmkCn6YAsSXp6QWljqCqCnq3ZSitrnuxElo7zhLXiQbf7mMWSa4YofFnBJII+a5iPYGHzcEI/llC+zH5O1st7ZTPv4SSLmvhM3M4zIn9HEoIGofLdZhuBNuZDzjTg6OnWXQMK/kX2aRkdCnGjAp5k+SzfwAgILZutAb1c6jtxFVu7lBdUEqdcfUO1U+Od67gIJQpcBq0S4WcWHpEebGXQYIf3GFBMnzR7Kj8BlXUd9AtwPHlckC9AhN2hyw5uFe4+PFlit2LHJIKDJ2oqOH0lOxhx9B+623NA4MbZMK3afasd6IIQAsEojdZ8MGv56jRvYL/TYGrAG7wtjE=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(56012099006)(10067099003)(261026140227099003)(261028144727099003)(261022113327099003)(261026121527099003)(261022105027099003)(261022075727099003)(7146999003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?4mfxdvzTpFzWYITXGDuVchCsynHg+ajlqk6sNdZuYfglWGWDhrOwzaOIm1?=
+ =?iso-8859-1?Q?gzfc3+QxCNg+HvLVHy/Y4tnPMMgmXdDwq97hLWNyRudxQGtZd6jSzGzB4Y?=
+ =?iso-8859-1?Q?jXLTn1jk+kKs7ifmDSXXQeB0tTEVMtT2vEVBgalwVh3FXm0BA8NRO5f9GU?=
+ =?iso-8859-1?Q?ELMCE3E56yr+RlPvq8o6VG9TFk3m4xo/YQJFF9hAylRtv2pwZ6msZVPWfE?=
+ =?iso-8859-1?Q?VugJK3N/WgCGCW0Qw125hBqOwBiPJtjtwz0cqhL2KwJA1IUCTmLeLpXkA8?=
+ =?iso-8859-1?Q?KqyKrTm4Z9rFfzj6TGDEWG5m4y6I6GDo+TlDXKLfwsa1fhNikdLr2bMoXk?=
+ =?iso-8859-1?Q?020UddyIee3HkE2nmYwv9Hwxj3j6fd5hfgD8BtTY3ej2lIizXJ1JVV8wWQ?=
+ =?iso-8859-1?Q?hDem0NtkRqjQGQ00stCZr/GgivNvrcldkxJtL9BNWFHigRtFAgQeddhoBu?=
+ =?iso-8859-1?Q?lQ6KSgWH8ZxzJgMiQyPEDuf7vcnRHIbT/y0ocN13Wk0JpXDTAyPKoC180/?=
+ =?iso-8859-1?Q?Khcg0ONBVUjoOCkyE33F1c+TWjlWs0F/ZDN/iNb/I0yKO8k89kQQ340ZGb?=
+ =?iso-8859-1?Q?CRiyP3H2WHjomctxhntdZs20RpACfaEDND+p2ywBTF0K8dGS0COduWDQdq?=
+ =?iso-8859-1?Q?KK2qtS/OE6QWI8T4fhzqTBV0MF7btEv/xID5SobTZYVfmo7tKDi50DTUbW?=
+ =?iso-8859-1?Q?lMSzsLwoRbCd7elPWk45y4XSuSO6eHJBvk6nvstuyCFbqb+terYpjJd9jP?=
+ =?iso-8859-1?Q?7KaY+94RpNvBhidZg+oajLTkJFX7k77ui1zmaR7+Z+uqzdh+AxWqUT9fi8?=
+ =?iso-8859-1?Q?ncCSajSX3J4jTJJ9QXkszE2ELssSGlAP2qir04RhyLejIfQ3bAdoWG3Off?=
+ =?iso-8859-1?Q?46Oo5Ew15olBlGpM0Yb4xfc5mFyeCL0n95Ga5DJuYrWXpxBU2M7xV/BtX6?=
+ =?iso-8859-1?Q?h+U8JUR0Xo2XCjl7b/IHfgHQN6oVcnRlDbs4Dv1aiusTTCrQDPQ7YUXQDy?=
+ =?iso-8859-1?Q?2X6/ssqvul0A21JBVi/OkxF8YsG53W4PyzGy9VQ8CljRqkVkEaI7AQJTR3?=
+ =?iso-8859-1?Q?00o/WedLEGpXxfoZ/umKe7xzG189p+EZfyw24tNdUPIzxHRlsrKCefdEQw?=
+ =?iso-8859-1?Q?7wkTl8aAr7H5kbIxvx6TNF+XdjiENv1DPIMDfsVdA2+WAUHzxgesroZf12?=
+ =?iso-8859-1?Q?TD1+DjoW62uVf28y9j8FrLQqBky9aGYzMx9FUh820J4+lTHYajyYidPDvQ?=
+ =?iso-8859-1?Q?feqJjOFPd/wuiORCxMz2f04A7FUxyC3U8TEw/wHKJBRDqNaZ8UcHFqWiMn?=
+ =?iso-8859-1?Q?b63De4kHByLnScAJ89xML9j6Vdr8WCYrpsc3kgWj/iF3RDCXzBYFsn6g0L?=
+ =?iso-8859-1?Q?XAiFvrGdBq5f6kFHQ/ZQ6Y+XLJ1I4v/lhd9OYhByzFi1atbebQ9RfNadsF?=
+ =?iso-8859-1?Q?lHtFVKyKCTH2YnHKcYn22AfMTKZjCsb65Kn5b5XGZhFYxPoYAd5qYrUtlg?=
+ =?iso-8859-1?Q?dRm9iCTIrx2sf1566Q+7SCU9x1cAo0ToiMkAmAn3zuFKWyJk0kWEnxv3ZA?=
+ =?iso-8859-1?Q?XByHOIIUPBBopTPI115la9I2m/8dwPhK3NHy6XCAiNBA60uDQBFeGHhOuR?=
+ =?iso-8859-1?Q?y0ePe1uj4tFX9ZN1HpSUB+lIrdeaYHAdVCxYQgRgMaW77woXLWb91R/iue?=
+ =?iso-8859-1?Q?9TVBpgv4Bkq6HQRwPLA6DvBGm1Ijo7mPaeFYLR9X0EgiJI2mKtJkSyr0CY?=
+ =?iso-8859-1?Q?qT0A=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,259 +154,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: microsoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR21MB5918.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 73d0aa91-0f49-428a-3ec1-08df5107134f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 06:31:33.9538
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 0Du+gv9/c7WqgqyM8MRhiJMzArUYylp+PCto2uZtcofYPr9gzKqbkigDlBiVKx+5CyRBZwyfm5saLEbnlzTwSw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR21MB6445
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0 (2)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In balance-rr, updelay is ignored for good after the bond has
-  been switched from broadcast mode.
-- [Medium] bonding: stale usable_slaves in bond_change_active_slave() on
-  LINK_BACK promotion
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but ALB mode and
-  TLB with tlb_dynamic_lb=1 have the same stale usable_slaves problem…
-- [Medium] This problem wasn't introduced by this patch, but balance-rr
-  never implements the rule in bonding.rst section 13.1 ('when a bonding…
-- [Low] This problem wasn't introduced by this patch, but two comments
-  are stale.
-- [Low] This problem wasn't introduced by this patch, but
-  bond_miimon_inspect() reads usable_slaves->count with a plain load…
-
---
-
-bonding: update slave array on link change for broadcast mode
-
-In broadcast mode, this patch rebuilds the usable and all slave arrays on
-MII and ARP monitor link-state changes, in bond_open(), and on slave
-NETDEV_UP/CHANGE/DOWN events. The aim is to keep usable_slaves current so
-that bond_miimon_inspect() decides correctly whether to bypass updelay. It
-relies on the preceding revert that makes broadcast mode publish
-usable_slaves again.
-
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index d6675e87d06b6..a8c79fa9f5bf2 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-> @@ -2780,6 +2780,7 @@ static void bond_miimon_link_change(struct bonding *bond,
->  		bond_alb_handle_link_change(bond, slave, link);
->  		break;
->  	case BOND_MODE_XOR:
-> +	case BOND_MODE_BROADCAST:
->  		bond_update_slave_arr(bond, NULL);
->  		break;
->  	}
-
-[Severity: Medium]
-Does this cover every place where a broadcast slave becomes
-BOND_LINK_UP?
-
-bond_change_active_slave() can move a slave that is still in
-BOND_LINK_BACK straight to BOND_LINK_UP, which skips the rest of its
-updelay. In that path it resets new_active->delay and calls
-bond_set_slave_link_state(). After that it only calls
-bond_3ad_handle_link_change() for 802.3ad and
-bond_alb_handle_link_change() for TLB/ALB. Nothing rebuilds the
-arrays for broadcast or xor.
-
-Here is one sequence with updelay > 0. Slave A is curr_active_slave
-and is the only slave that can transmit. Slave B is in BOND_LINK_BACK
-with delay < updelay. Then A loses carrier:
-
-bond_miimon_commit()
-    bond_miimon_link_change(bond, A, BOND_LINK_DOWN)
-        bond_update_slave_arr()       <- B is BACK, count == 0
-    bond_select_active_slave()
-        bond_find_best_slave()        <- returns B
-        bond_change_active_slave(bond, B)
-            bond_set_slave_link_state(B, BOND_LINK_UP, ...)
-
-Releasing A through __bond_release_one() has the same result. That
-path rebuilds the array with A skipped, and only then calls
-bond_select_active_slave().
-
-B is now forwarding, but usable_slaves->count is still 0. B's link is
-already BOND_LINK_UP, so later bond_miimon_inspect() passes skip it and
-bond_miimon_commit() never handles it. The array stays empty until some
-other link event happens.
-
-The next slave to recover then sees count == 0 in
-bond_miimon_inspect(). It sets ignore_updelay and skips updelay while
-B is still forwarding. That is the case the commit message sets out to
-fix.
-
-Balance-xor already has this hole. There the empty array also makes
-bond_3ad_xor_xmit() drop packets while B is up.
-
-Would it be the right fix to call
-bond_miimon_link_change(bond, new_active, BOND_LINK_UP) from
-bond_change_active_slave(), in place of the open-coded 802.3ad and
-TLB/ALB calls? Or should the callers rebuild the array after
-bond_select_active_slave()?
-
-[Severity: Medium]
-This is a pre-existing issue, but do ALB mode and TLB with tlb_dynamic_lb=1
-have the same stale usable_slaves problem that this patch fixes for
-broadcast?
-
-bond_mode_can_use_xmit_hash() includes TLB and ALB. So enslave, release,
-bond_open() and NETDEV_UP/CHANGE/DOWN all rebuild the array for those modes.
-
-On MII link transitions, though, the TLB/ALB case goes through
-bond_alb_handle_link_change(). That function rebuilds only for
-non-dynamic TLB:
-
-drivers/net/bonding/bond_alb.c:bond_alb_handle_link_change() {
-    ...
-	if (bond_is_nondyn_tlb(bond)) {
-		if (bond_update_slave_arr(bond, NULL))
-    ...
-}
-
-This condition is never true for ALB, because bond_option_mode_set() forces
-tlb_dynamic_lb=1. It is not true for dynamic TLB either.
-
-Here is one sequence. Carrier-up raises NETDEV_CHANGE, which is handled
-promptly because bond slaves are lag ports. The array is rebuilt while
-slave->link is still DOWN or BACK, so bond_slave_can_tx() leaves the slave
-out. miimon later commits BOND_LINK_UP, and nothing rebuilds the array.
-
-Wouldn't the array then stay empty while a slave is forwarding? The next
-recovering slave would then bypass updelay in bond_miimon_inspect().
-
-[Severity: Low]
-This is a pre-existing issue, but bond_miimon_inspect() reads
-usable_slaves->count with a plain load while holding only RCU:
-
-	usable_slaves = rcu_dereference(bond->usable_slaves);
-
-	if (usable_slaves && usable_slaves->count == 0)
-		ignore_updelay = true;
-
-bond_skip_slave() can change count in place on the already published array,
-holding only RTNL. This happens on the ENOMEM path of bond_update_slave_arr()
-when it is called from __bond_release_one():
-
-	WRITE_ONCE(slaves->count, slaves->count - 1);
-
-The two sides share no lock and only one access is marked, so KCSAN would
-report this pair. Other readers already use READ_ONCE(slaves->count), for
-example bond_xmit_broadcast(), bond_xmit_3ad_xor_slave_get(),
-bond_xdp_xmit_3ad_xor_slave_get() and __bond_sk_get_lower_dev().
-
-Should bond_miimon_inspect() use READ_ONCE() here too?
-
-[ ... ]
-
-> @@ -4411,7 +4414,8 @@ static int bond_open(struct net_device *bond_dev)
->  			static_branch_inc(&bond_bcast_neigh_enabled);
->  	}
->  
-> -	if (bond_mode_can_use_xmit_hash(bond))
-> +	if (bond_mode_can_use_xmit_hash(bond) ||
-> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
->  		bond_update_slave_arr(bond, NULL);
->  
->  	return 0;
-
-[Severity: Medium]
-Can a bond that is switched from broadcast to balance-rr end up ignoring
-updelay for good?
-
-With the preceding revert, broadcast mode publishes bond->usable_slaves
-again. Releasing the last broadcast slave goes through:
-
-__bond_release_one()
-    bond_update_slave_arr(bond, slave)
-        bond_set_slave_arr()  <- publishes non-NULL usable_slaves, count == 0
-
-The mode option requires BOND_OPTFLAG_NOSLAVES | BOND_OPTFLAG_IFDOWN. But
-neither bond_option_mode_set() nor bond_close() resets usable_slaves or
-all_slaves, so the count == 0 array carries over into balance-rr.
-
-In balance-rr, nothing rebuilds that array:
-
-- enslave, release, bond_open() and bond_slave_netdev_event() are gated on
-  bond_mode_can_use_xmit_hash() || BROADCAST.
-- bond_miimon_link_change() has no rr case.
-
-The check in bond_miimon_inspect() is then true on every pass:
-
-	if (usable_slaves && usable_slaves->count == 0)
-		ignore_updelay = true;
-
-As a result, every recovering rr slave gets delay = 0, even while other
-slaves are still forwarding. This looks like the case the commit message
-says it fixes:
-
-    A stale empty array can
-    make a recovering slave bypass updelay while another slave is still
-    forwarding.
-
-The xor to rr path already had this problem. The broadcast to rr variant is
-new with this series.
-
-It is only mentioned in the "For Sashiko" note below the --- line, which
-won't reach the git log or stable reviewers, even though the patch carries
-Cc: stable.
-
-Should the arrays be reset on mode change or in bond_close()? Or should the
-commit message at least note this limitation?
-
-[Severity: Medium]
-This is a pre-existing issue, but does balance-rr ever follow the
-bonding.rst section 13.1 rule that the commit message cites?
-
-    Note that when a bonding interface has no active links, the
-    driver will immediately reuse the first link that goes up, even if the
-    updelay parameter has been specified
-
-bond_miimon_inspect() derives ignore_updelay from bond->usable_slaves for
-every mode except active-backup. No bond_update_slave_arr() call site covers
-BOND_MODE_ROUNDROBIN:
-
-- enslave, release, open and netdev events are gated on xmit_hash ||
-  BROADCAST.
-- bond_miimon_link_change() covers 8023AD/TLB/ALB/XOR/BROADCAST.
-- bond_loadbalance_arp_mon() covers XOR/BROADCAST.
-
-A bond that has always been in rr mode therefore has usable_slaves == NULL,
-and ignore_updelay stays false.
-
-Doesn't the first recovering link then wait the full updelay, even though
-no slave can transmit? If the bond was earlier in xor or broadcast mode, the
-opposite failure described above happens instead.
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but two existing comments no
-longer match how broadcast mode uses the arrays.
-
-The header comment of bond_update_slave_arr() leaves out
-BOND_MODE_BROADCAST:
-
-/* Build the usable slaves array in control path for modes that use xmit-hash
- * to determine the slave interface -
- * (a) BOND_MODE_8023AD
- * (b) BOND_MODE_XOR
- * (c) (BOND_MODE_TLB || BOND_MODE_ALB) && tlb_dynamic_lb == 0
-
-The comment in bond_enslave() gives all_slaves as the only reason for
-broadcast:
-
-	/* broadcast mode uses the all_slaves to loop through slaves. */
-
-The new broadcast call sites, however, exist to keep usable_slaves current
-for bond_miimon_inspect().
-
-Could these comments be updated as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bond_broadcast_updelay-v2-0-969e1844f2c4%40kylinos.cn
+Hi Leon,=0A=
+=0A=
+> The commit message merely lists the code changes in the patch. It should=
+=0A=
+> explain why you are using pgprot_device() and why you report Microsoft=0A=
+> vendor ID directly.=0A=
+=0A=
+Thanks for pointing this out. The revised commit message now says:=0A=
+=0A=
+    On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE=
+,=0A=
+    but pgprot_writecombine() maps them as Normal-NC in userspace. Using=0A=
+    pgprot_device() to match the kernel mapping fixes the observed CDX=0A=
+    lockup. PCI write-combining is unchanged.=0A=
+=0A=
+    mana_ib_query_device() reads the vendor ID through to_pci_dev(), but th=
+e=0A=
+    GDMA device on CDX is not a pci_dev. Both MANA transport ID tables matc=
+h=0A=
+    only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT=0A=
+    directly so userspace gets the same ID on either bus without a PCI cast=
+.=0A=
+=0A=
+> Instead, you rewrote the entire text. The original text was not limited t=
+o=0A=
+> PCI, so all of the changes above are unnecessary.=0A=
+=0A=
+I have updated the comment=0A=
+=0A=
+> PCI code declares almost same code in probe function and not in=0A=
+> mana_XXX_setup_hwc_irqs().=0A=
+=0A=
+Moving the dma_param setup code to probe function=0A=
+=0A=
+> Will you reuse dev after the device has been released?=0A=
+>=0A=
+> Why do you need devm_XXX interfaces if device can't be accessed after it=
+=0A=
+> is released?=0A=
+=0A=
+The same CDX device can remain registered across driver unbind and=0A=
+rebind, so we clear dev->dma_parms on unbind to avoid leaving a stale=0A=
+pointer.=0A=
+=0A=
+Thanks=0A=
