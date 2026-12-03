@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796337688;
-	b=cOePT+zrp9ZfTm08la+NNpx28SNFgqyOkpA5E4JWKT2dPrOvWfCyBvsZ80hfb6lxOQL4
-	 RumyEWNluI3whoF21v9Lv1ANlL6WjgXfEsqhSf8Yz6mFMcTP1olE8FLeu8YUc9e2PQLMP
-	 Wf+JkXP0+XUvbr9g4F1lArMD57pYqbZsTZwkzmTRULi82swVN0R0RwHCxD+DNBMdpvsk9
-	 Caq62C7RMZ9RjUVtZ71JYWKHVPeQbcwlXDcn7aUF+59xfO+L7RHLWsBcB39R2RkHZFtMb
-	 dLHclcJDcZUi/AeJg9DLjyUYXqBAr3HIUhRW2+ujpLziVIYOI46ydWdpd75zZliDmmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=EJS2YwVRAI9Dpue3VqHOIrRbP9nWJDaNj2DRXRuDPQKbOza6nhDRfSFArWE5uOIt0Oaf
+	 WlN/glS5qEfYcp0NmxZztrhz0whCavxZNtAHfQuVCzylfnVU+F/+WjFU1mQcChiiKS9Gw
+	 szNBMYZ6fQDWsj0C6HnRWrPyNSBduZh2B4swPnO8wBIrNHycXUo+3W3iCjDN3s2cNNLUq
+	 AQMS95ivcDCAI1bzq3WIFZrL7vqpTu548+cNEv3dE5BOFg7Q6du9cpXVwKUPRlrVFYb4e
+	 Uzoukv48mygNvxK0yD+FYcF/BI1a0gjKRQVWvuto+zA0xOTRc3tK2fgp0rkxR4i7SVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796337688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UrHR8LNGnYd146SrWaXr8GqMb6OLDRb5bA1wCQMI84k=;
-	b=rk/bo3iUfY14mUnthaT29tDhwsANHWu8Daxa/mp3+Dd14zQ1N4GrhVQpGY9H7AScnFKX
-	 2y38f7g0yGEip5SgF/2yOONH/3CP3ScZxCBvW4OeSbpEDEacGjXF5ERjACMFixPP8Fh02
-	 xwFPWo6QCEh90E0neUR8gXl8LRMsWzu6vPtDQ2prRWkB39nBtnaSSQPIL2WNBggpNBd3S
-	 Os6VBzNK1mTM/hMfmaF2zefuMtLB5CFWAVYKbYHnFbVime/6sP1gUxevSftyaXgMNn6uA
-	 BV1X4yk9jz1CSStiLLt00gn0c5WlcpgB6l9GpyvkQH1DSnCRNAQuPf9SkAGYjFpE3sQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="grmUTm4/";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cS2Ca/5BxRLAQL3/x7oo1qvDKeBzabVDHWGmCzAgQv8=;
+	b=rAp31+AV0x+xr+M08B6tv8oM22k2wMUdiGMgoPzk5YL7+ImcLc9wggfayl7/TzIgkIOn
+	 2b3B1HK/sK9enPOVoTJwywSwe0bSMDW4t5FNvkXiyH3mS0BMEdFRoSARjyLQVkDnhTHAE
+	 w5zT/BjheNKcrgBLIeeTQ3B/Ybt4Sm+f2f7B5LWdeREW14o3w64hbmu1oB7RRliTYBqWR
+	 x7TmtbLq3DqEYfqfM70KBWdusZKo3KEzwUI5uNfAH+00YHdNWWlu7RUpafXyoidaEu5Su
+	 5YXUPdAgMog75ZfPKLkC53l89v5uswTnEwPi8IxDFtTmz6V1rA+IA10Fa8n2GhiMtAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIA5E1LX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5382D606A332;
+	Thu,  3 Dec 2026 22:41:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIA5E1LX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796337688;
+	b=H1rVcLhG5oGtxMgRP9LkXC7enSYa3XYDwWci06IzR3GQuREs7VHw9cwVdATq6f0yd91v
+	 nKog+CgH4sC2Z06rHp0runlYxA6k1PKRgQVPDc8j6rssul/HGK3d8pG7CF7WenMx82Z7W
+	 tqoq6V8EFRfOD6dUM5z0gXmUcd4fByiZeI9H+VOOKxgNjLIHil5ZNxFhKPzPMpSgDsEpx
+	 FBLH5AOmh5EUJdQK4fMM+DDTW14cvHSZirIQyHw2wfnvn+okmJhuV0TbLfZaa543Xmq6w
+	 xVa+qWgCJ2zJN118bLasT7t6Z4pATxBndFkk8HfiRvu44jTqvc9yKQw/v0kVQRXbt/g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796337688;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cS2Ca/5BxRLAQL3/x7oo1qvDKeBzabVDHWGmCzAgQv8=;
+	b=nPiAmFPvJwOSLfXFOHakmrCvqT6X3YBDy3s2OcolworThoDAt18ZZiv/R8+tvHA2Pfxe
+	 Y22HR8Zo/VNuylM+8iDhfsOiCnnRweupSli6tFKJSwE09eun2Vv0DajyTLVrpQkUr2nWE
+	 +rjqhtF6V+dLLUwFOzt72ZM7hkZq+Qf5rJ36YsvSl2KHclb98FfR4K/WkRlXFhgfwUE3f
+	 E0q1SQReLsfM/0VKyZA2YsjsxFIdun3sMTrAwshT0PGrE/LmCHVDayCGZ9B3cc+Jn6Jpq
+	 EuGb/qMuUosd8AjYexxcVZqv3NDQqJwN174qSFT3oEqRAJUa/La/LBrx6Wu3bOqiBrg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D8B606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D8B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=grmUTm4/
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so1956835e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:41:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796337686; x=1796942486; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UrHR8LNGnYd146SrWaXr8GqMb6OLDRb5bA1wCQMI84k=;
-        b=grmUTm4/tvXjEYjNYLs8J7gxrkpryxwx16WBVThLVTY43c6a51p+C0w7Xf5q+2pxiW
-         mUbfOEULlyi0nXoxStsipVRH3gF1L7Pe+PXKParw+BECSg6NUS6cIIWn2CrMUAeHlARr
-         VFdAJBeeV5afA7UYJ/9paebGSw55jSCSEhFnMXFdZkJHM5/hsnz0pLZsylAtLGDiG6NG
-         rE/GEC1aausJJsnfZQeUzMSc2DgyH8pKdpbMp1TCM+fHKhDK0B8FS6JO+d1cScMMrSMz
-         LkkR8a4RDqPnKsPRffpD2JrQhNVoigQzi9TgGfpQ5mDsiU2KrYRNBhWF+cy3mJjYnNmo
-         S15g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796337686; x=1796942486;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UrHR8LNGnYd146SrWaXr8GqMb6OLDRb5bA1wCQMI84k=;
-        b=QJzveVXJPBzY0STyhqABgDz4wVgIWWJp1hsSJmDWvZEGXIUeeNmNUiDQs8bROjMRbn
-         j7o9L3jyQpvct3tKSXHszCyAM8tYCAEaFIiwBXPnxx9xuythSl8RHyW9l3algTRtwm/u
-         ojWgWhgSKsghktNUSuGD5g3sZFm/7FnlAcMyQKHbMru/RWLqiqdLAGQbs/EThb1e9X3g
-         EiFYFXVDNFvhvho6TtopZktrSVqHou/GIjHr0LodioOS4W2DYPVQtL4bbK+MY8eaWOCa
-         5FGvyy6a1vL+PW79LmvZKzfME+wZ4Recn6Tnx5+OMluXpO5bJ7B1BDJyZmfvuerFHlpg
-         s2Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHSIefqQc/tX7ZWWXEyiOqE+ZCBfZ1kMRqOPxVAP6PRaCh5FRMvHIuiwuRzM/LefpEkPeW7SMP3smhBteM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gX7RmukvRIQRdTp82SCVj0HgolOszQqes7XP8OC2EZ0OsNj8z
-	WAgSJL9L51BXApYQ8+wboNuxHaqC480kAF1q4v4bztDOVpPgaQC6se4F
-X-Gm-Gg: AZFdTZcHvx8Y3CrBYdpSxBwxOvksbBtn7hQze4Wk2QsF/Skr09Vry48NXQufcrqMeWS
-	hOW8u5OKGQNaUujL/XZqZrd9OtktHNgTZ8MvqmNBI44qX9sNSOEEP52pvJQnv3DrJsqsncAnhsH
-	PVSoxGs+3pelCI9C+JG42N6OF0ukbTiiYVm+nzDDnE0/iFipBKoBdDmTfq0bI2YcluQXKNNBKRl
-	VjN80kmDDP2rvpnhWg1EjTRRlRCiDhPE05lvZY8QAuuK6/JoKxdzkzzg+DSIZcGOjXb9NNITtdn
-	8A3Ux9AWzj7miSpOWBz1uVabvTzHLWk6bcqIuXi1k33naadOogwMFdHtLzPrDbvqC0dXpKeQa1F
-	54npICxUrLLbK6XfDmlEJKL34FMupiT9TPId7X8opPsIUEuFpX6q9Eu85Cv2aOBMGZnQ2mr1W5A
-	cM+7B4DwhRNvKvkltO+c414nLKIyEmiftSRVBSCF8kYmVULliMq3D5Ez89jUQjrz0XGtjueSuWk
-	T2Oa6YUMstZOg0ghy2VBGFXXEA/Y/L9CQ4PB8pF+cmstevLwQKDEmcGPP+vrKww8RrWilg6UPpF
-	TcMb7bnT3lf7RqoGExR5tXymgD2AD6AtLIiGsLakj6nYsS7aCAyiYhXyRTyvc/Fn
-X-Received: by 2002:a05:600c:354f:b0:4ab:e27d:e241 with SMTP id 5b1f17b1804b1-4bbeb8dc31cmr1391625e9.15.1796337685943;
-        Thu, 03 Dec 2026 14:41:25 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm175410185e9.11.2026.12.03.14.41.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 14:41:25 -0800 (PST)
-Date: Thu, 3 Dec 2026 22:41:24 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Marco Elver <elver@google.com>, Alexander Potapenko <glider@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- kasan-dev@googlegroups.com, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kernel-team@meta.com, the arch/x86 maintainers <x86@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH v2] kfence: don't allow static keys mode on x86
-Message-ID: <20261203224124.5377af4b@pumpkin>
-In-Reply-To: <axCgNQE5y6jFX8JT@chrisdown.name>
-References: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
-	<CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
-	<axCgNQE5y6jFX8JT@chrisdown.name>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.kernel.org (Postfix) with ESMTPS id 41ABC1F0092B;
+	Thu,  3 Dec 2026 22:41:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796337687;
+	bh=cS2Ca/5BxRLAQL3/x7oo1qvDKeBzabVDHWGmCzAgQv8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RIA5E1LXSLtL/H6lqH6FxPagM8b/F6eKhBMq6pOG4cD1g+yUGViauS/nhSlNal4kP
+	 3cBQtaEn5oZepgKGa3nx0rmNWtXFBNc155Z1/F+ibMKgJgV0VCbvUl8UAQ9BhDjCi2
+	 D/mi2N4L3nfysmqiD5qkWZ4oVkJnKqeSAPzK9twr0q8DMMfvCZAq2nVGfEQVYO56gt
+	 8x5V6RDtSISf8IISpXAGBi1crvDk7sk6sgH/L0m60V625HyJAjx9Kwsv0H4g9/KZE0
+	 kiUBDXW5A0H6JsoCv6smc1MFq8oSg/wkraUw7GkS4kBFQFiFH6RWkwN+x3+bmi2EKg
+	 l4tBejPGPAR5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ADABD4FB3D;
+	Thu,  3 Dec 2026 22:41:26 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 16:41:27 -0600
+Subject: [PATCH v2] libnvdimm/security: Reject malformed security commands
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,41 +82,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-b4-l936-v2-v2-1-75186c6af4aa@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABbwEWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNj3SQT3RxLYzPdMiNdA4skozQjgzSzZAsTJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAGebTYRuAAAA
+X-Change-ID: 20261203-b4-l936-v2-08b2f20f6c84
+To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>
+Cc: Ira Weiny <iweiny@kernel.org>, nvdimm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796337686; l=4890;
+ i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
+ bh=CoMVC1UWG49AmAUDHD/+Rrn3ZuiQcD0i8dKtL/0M9NU=;
+ b=v1Y/zEmkss0lN0fXWevvakZovz6pHg/ejKkiySO9TqfclMFvMGaMX9FrTYvH8/fbbbobRfLYZ
+ taf0TXxjSRwACiVFDIZ5Ip1RmAHgftIYS3efgBZNhNFs0vTGL69VYtX
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
+ auth_id=1645
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On Wed, 02 Dec 2026 14:48:21 -0800
-Chris Down <chris@chrisdown.name> wrote:
+From: Zijie Zhao <zzjas98@gmail.com>
 
-> Hi Marco,
-> 
-> Marco Elver writes:
-> >Having pondered this a bit longer, I'm quite split on what to do. One
-> >option is to leave as-is, but does knowing it's constrained by EXPERT
-> >cover the case you were worried about?  
-> 
-> Hmm, let me think a bit more about this. I agree with you and Peter that
-> losing x86 build and test coverage of those paths is a real cost for the
-> architectures that keep the option.
-> 
-> Thanks for reviewing all the versions. Let me get back on this once I
-> understand a bit more about under what conditions this was set, and why
-> some tiers are using this. But for now feel free to consider this not
-> needed to worry about :-)
+nvdimm_security_store() parses writes to nmemX/security with sscanf()
+and only checks that a command word was found, so it accepts malformed
+commands:
 
-I wondered why it was done at all.
-I can imaging the static key being used to enable/disable kfence, but a
-single extra memory access inside a memory allocater that is running with
-'a bit of extra debug' enabled seems unlikely to be measurable.
+ - A missing key id ("disable", "update <id>") leaves its buffer
+   unwritten, and kstrtouint() parses uninitialized stack.
+ - A key id longer than 10 characters is split in two, so
+   "update 12345678901" is read as an update from key 1234567890 to
+   key 1.
+ - Extra fields are ignored, so "disable <id> 0" disables security.
 
-I was more intrigued to see that is can't actually be turned off, and seems
-to always be enabled (some time after boot) if compiled in.
+ndctl always writes complete commands; only a root process writing the
+attribute directly can send these.
 
-David
+With CONFIG_INIT_STACK_ALL_ZERO, the default where the compiler
+supports it, the missing key id buffer is zeroed and the write fails
+with -EINVAL. Without it, stale stack bytes that happen to form a
+number would be used as the key id (inferred from the code, not
+observed).
 
-> 
-> Thanks!
-> 
-> Chris
-> 
+Observed with nfit_test under QEMU: "disable <id> 0" and "freeze 0"
+succeed and change the DIMM's security state, "update 12345678901"
+fails with -ENOKEY rather than -EINVAL, and on a KMSAN build each
+missing key id write reports "BUG: KMSAN: uninit-value in kstrtoull".
+
+Split the input with argv_split(), require exactly the number of fields
+the command takes, and parse each key id from its whole field.
+
+The missing key id case was found by an AI-powered code analysis tool
+that is still in development.
+
+Fixes: 03b65b22ada8 ("acpi/nfit, libnvdimm: Add disable passphrase support to Intel nvdimm.")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+Changes in v2:
+- Parse with argv_split() and require an exact field count. This also
+  rejects an overlong key id that sscanf() split in two, and trailing
+  extra fields (Alison).
+- Rewrite the changelog: configuration context, what was observed at
+  runtime and what is inferred, which tool found it (Alison).
+- Add an ndctl regression test, sent separately as "[ndctl PATCH]
+  test/security.sh: Test that malformed security commands are
+  rejected".
+- v1: https://lore.kernel.org/all/20261201-kbug-l936-v1-1-a2e78263625c@gmail.com/
+
+Testing (x86_64, QEMU/KVM, nfit_test and cxl_test built from this tree,
+ndctl v85 plus the new test):
+- nfit-security.sh and cxl-security.sh with the new malformed-command
+  case: both fail without this patch (at "update 12345678901": ENOKEY
+  instead of EINVAL) and pass with it.
+- Whole ndctl "ndctl" suite (54 tests): 40 pass, 4 fail, 10 skip with
+  this patch; without it the same, except nfit-security.sh and
+  cxl-security.sh fail. The 4 failures (cxl-translate, daxctl-famfs, dm,
+  firmware-update) and the skips (mostly DAX tests, with CONFIG_DAX=y
+  here) are the same with and without the patch.
+- KMSAN build (clang): the four uninit-value reports above are gone
+  with this patch.
+
+The fix, this changelog and the ndctl test were written with the help
+of an AI coding assistant (Claude Opus 5.5). I have reviewed all of it.
+---
+ drivers/nvdimm/security.c | 39 +++++++++++++++++++--------------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/nvdimm/security.c b/drivers/nvdimm/security.c
+index e41f6951ca0f..07f9026a8371 100644
+--- a/drivers/nvdimm/security.c
++++ b/drivers/nvdimm/security.c
+@@ -511,35 +511,34 @@ static struct {
+ } ops[] = { OPS };
+ #undef C
+ 
+-#define SEC_CMD_SIZE 32
+-#define KEY_ID_SIZE 10
+-
+ ssize_t nvdimm_security_store(struct device *dev, const char *buf, size_t len)
+ {
+ 	struct nvdimm *nvdimm = to_nvdimm(dev);
+-	ssize_t rc;
+-	char cmd[SEC_CMD_SIZE+1], keystr[KEY_ID_SIZE+1],
+-		nkeystr[KEY_ID_SIZE+1];
+ 	unsigned int key, newkey;
+-	int i;
++	ssize_t rc;
++	int argc, i;
+ 
+-	rc = sscanf(buf, "%"__stringify(SEC_CMD_SIZE)"s"
+-			" %"__stringify(KEY_ID_SIZE)"s"
+-			" %"__stringify(KEY_ID_SIZE)"s",
+-			cmd, keystr, nkeystr);
+-	if (rc < 1)
++	char **argv __free(argv_free) = argv_split(GFP_KERNEL, buf, &argc);
++	if (!argv)
++		return -ENOMEM;
++	if (argc < 1)
+ 		return -EINVAL;
+ 	for (i = 0; i < ARRAY_SIZE(ops); i++)
+-		if (sysfs_streq(cmd, ops[i].name))
++		if (strcmp(argv[0], ops[i].name) == 0)
+ 			break;
+-	if (i >= ARRAY_SIZE(ops))
++	/* The command word must be followed by exactly the key ids it takes. */
++	if (i >= ARRAY_SIZE(ops) || argc != ops[i].args)
+ 		return -EINVAL;
+-	if (ops[i].args > 1)
+-		rc = kstrtouint(keystr, 0, &key);
+-	if (rc >= 0 && ops[i].args > 2)
+-		rc = kstrtouint(nkeystr, 0, &newkey);
+-	if (rc < 0)
+-		return rc;
++	if (ops[i].args > 1) {
++		rc = kstrtouint(argv[1], 0, &key);
++		if (rc)
++			return rc;
++	}
++	if (ops[i].args > 2) {
++		rc = kstrtouint(argv[2], 0, &newkey);
++		if (rc)
++			return rc;
++	}
+ 
+ 	if (i == OP_FREEZE) {
+ 		dev_dbg(dev, "freeze\n");
+
+---
+base-commit: 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2
+change-id: 20261203-b4-l936-v2-08b2f20f6c84
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
 
