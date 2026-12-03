@@ -1,93 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332877;
-	b=UinLvYgIC+WJsDh4AaNnNU808DeaTciR3DVYwR4xX3BCOX2StEv0vKGyiSDOF1mYXM4J
-	 3arNXKhJWLWgI/vmKci0XAA/k7PXjObM3xct4dqXl1UIA6SEJv7lG9opLffA/Iqk0lGgi
-	 Y/rFGJBYCslptbYx63TLgeYtcgFT635nGUzEiiPw1TMcaKMW2PDttXIybJn08QI6ZN/w6
-	 nxu4dS4uMwXYleFpxn0VrXG3S708o+dzKxjzO45V1CYd5L/N1fR423QOzxWYIP7MAOM78
-	 N1Rsmj7dwiXt31C1T/AP56fXkZsPtBYRG038AIRwih0T/JtzRFZFjK40sJZ+4AkkzlA==
+	t=1796332880;
+	b=XnyU+MeUXVfeKB2ZBfwNJ8U6NYz6LqTLzgIbT7yzIFKlJvEIfvuH8ChoitsyAwZTd3Dh
+	 K12hLgID3TL2akp5TyICmHe40sfuo7IcS97qeWbq8s/gfRY3QPm/uZoSK6RmI2qZuOaPv
+	 EHws8kG7rkSwtGorpiKgERHegCWBgPi5fgEoAz8eEbOPawHFbNKgDq3+b0JX9IsVq3lt4
+	 9HDcSiN2HmnZyLd7LKsl/TUNQVvaTD1tx4IxrHnVUWPml58bvt81phPBD7w+imgmTQ8fI
+	 CUuXyVc/6I5PjVJFCFeqQXqsWc5wlvy10ZPvhvh9ZkiIdLsGLOq5xlzxzAdl+dGjVlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yFlPPqmXrhGSMNHJJNKNVVNpa2TMIRVICnNkK9QGeoo=;
-	b=JMdx1zPBfaXTFujtVnun9Qt+9v0Q+1fjKEd6TXrh7sMVMZRBagghPTSicKhZaBh0J0ot
-	 8Oyf43vf9q6G++idJvIw0Ij4Lc8GkAdX9GhczAiQBGn/O4Tv91X7Efy8rfa3TN+bBeYAp
-	 smxGaIczPfQcQ5jiWeybNnuC1CqkLSvr6Nn2RoDbaDUqQCY3c1avneeAWLKYRSLRfyiA2
-	 gdgTAyirM9vwelo7y4HLmaM3ZAwF94Ja0IjuNEJdeG0NceDlD74oYfINkoMG012F83AQ0
-	 jd4IhxUu8SFh51fIu4d8H4YSoEqqwvQCiLnUfQlZhM1xKW7UbEn5dbbZJIhkBDxiEzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332880;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
+	b=F/pYjD+JqyHzJtYpfhVriY1bJ22fhWs/I5l/8nK+CBvcYpXXRKg0dYsRKLt5ifPQOGxo
+	 rUvDwPnjomAlX++Bqg/jG5A2SriXrt0OoyNJL4aaOtFoDWhidZp3bTKS0oQeTKccOEwIy
+	 8oTkX2+AivnlGEMbr4q2/CfkdVZjOcI4tC70u4PW31fuN4wJMWGpcFaX4CjxWAynLJtN9
+	 10/nrcZMwhcrj03gmpqA/DlZjmRBfO331+hxOcEp01ty0IIjDU9uef7kilqD38sLQTuXU
+	 0tTZcJ9Qq/CAOfpm9CwXINWmkZOPvmiOkUFX4O17az2Efz5l0y3GcbWTj/qX1JhsjJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=er4NqxMC;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A757606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A757606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525D8606A337;
+	Thu,  3 Dec 2026 21:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525D8606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=er4NqxMC
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so1815975e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:21:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796332876; x=1796937676; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yFlPPqmXrhGSMNHJJNKNVVNpa2TMIRVICnNkK9QGeoo=;
-        b=er4NqxMCz9wkQh1GI2qmBv8/03iPcD8xxUQ8znrBS7ZYdENEr9GipEtWHfIqkOx6V6
-         QYmklK4Q6qsZk1C6JjU8xQFfzRzF05okeSsowNe4qvY5bwijBJYLirWk0fYY6n3a0YQD
-         fApkC4U1zhizTcOW86dw18V0jeQHrnHYT08FtlT4al0L65L3bX4majEP9E8NGVoj0wxN
-         CsRxjTRruyU0+raI5qs9thLJIYBQXiiLWlx+wl8uLFdUHiN6T3BECdbgyPdl1UfxPwZH
-         zZfUlBSUf6Bc8Pmo819NDPWpkwPGJ1cCq/bJ2tS0gWS8lAhWR/JnBnGJPn+axpndH+JF
-         NfUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332876; x=1796937676;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yFlPPqmXrhGSMNHJJNKNVVNpa2TMIRVICnNkK9QGeoo=;
-        b=yY12e6LYCek6D0+gpdW4i1vUrv3m0bhZusGvWXxhamI9nBEEGQxXh/Mv9kpAY65fx/
-         OtlSdMyoFJPGdvc3U8QJhKkBv/btrFAI8dcG/p/dB+7EL+aG3xUW1A0NarJerHXjgxbj
-         wIFAFo2gz0WNAeosMhf4nownKagNzl7GjMTz8guv11+xgN3ldoszxsFL1CAVOF+4tmgs
-         SlDh+TDwvRXmquA/DB4Dz9HAR73ibq+7CrzX8yiiNog2mL1MzjOFmkYJqe3EEirxy200
-         NSWOaxR5RocAMP+MamfhTEd4EB/fdWfURhzsX4+BfnctVLW4rntnBI9eOSVmFhWrPUcx
-         BCSw==
-X-Forwarded-Encrypted: i=1; AL+hErHIu/dMGPyppKxIJupCmZcbu1psqjehYHLVbc5S7yfumlbOPg1dCm9SIcXRLJqfihpKG9EXjcTSkW2bSpc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97grBNkY+t1rC8EXPexz2W/D0OSzZTB1XbEGxFkeXxch4civf7
-	D/TYXp/1AokcA59kv4Wog2isciRQwmVpPERVpx205QcGPC1/zP0qpRLubOTFarT6
-X-Gm-Gg: AZFdTZeQxPIs5/FKmXGMWhhsDdX9dI+WLiGpnk0GWW4WJ/XWufUEel9byrFnaSu37px
-	rxvUKenpizBGWL+cRJYjdbLdEaOvUi76TCdb4vEHjVDN3OYYV3tKxOvR42mXjGG/oUmce7G+yll
-	IreeKlYpNR8rGowOA4J6yUzvhFcka/zmQG6UMWE5Dr7UKodMb1qN3ZINE3OM55+vMDhhsUoiOtg
-	IqIp22ms72J2numziPcibrno2x6+ERfDvgpAAptYG7NIqxlRXjV3wOWBkFAC9E6cj8kUoFuuOhl
-	5T+B1upkAqAu8FznhPgNoyik37FhZNDB7lrJVIqVj66T1nfR/1mTfryu9da2nT0DLjT+p9KK8Rp
-	Bryw8ry5U3+2wPpNHff42k3ediJlVk/aAHH/vADu8AuXCtUfdz/52qf2geyFXjcAG5F7VI64kMh
-	ykyCv/cF9r4rNaUnWj0gNcNL8viPQs30I1hY3gfxApLGL0mGq4PFvNNkotbBGssQQrARu73/QR3
-	0maUE/z49G7Bcyt48a08V7bRn6MyAMkWOHgKYUkIB/8aZyKPrzRGh8Zjoyl/BW4/37faPHxQNlS
-	q5nYCZChJfLEQuwCpJr/8dwWLNHOJN6vymsU9wRmpMPh15af7Gr5hw==
-X-Received: by 2002:a05:600c:64c9:b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bb88804d1cmr921046505e9.5.1796332875650;
-        Thu, 03 Dec 2026 13:21:15 -0800 (PST)
-Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0b6dccsm4177535e9.2.2026.12.03.13.21.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 13:21:15 -0800 (PST)
-From: Orgad Shaneh <orgads@gmail.com>
-To: tsbogend@alpha.franken.de
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] MIPS: OCTEON: size PKO_REG_QUEUE_MODE from the fixed queue map
-Date: Thu,  3 Dec 2026 21:21:14 +0000
-Message-ID: <20261203212114.42640-1-orgads@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202131515.3630964-2-orgads@gmail.com>
-References: <20261202131515.3630964-2-orgads@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E8CD9C026C3;
+	Thu,  3 Dec 2026 21:21:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2FAAA60767;
+	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 045DE11EA18E7;
+	Thu, 03 Dec 2026 22:20:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796332866; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
+	b=q3xlPRvM4Fz2wVO9C7Mcvu7oJF9ymjNjHsy4qMEBJkM8NSvOM7a+nrv0tz+IaB+8rqiv2C
+	sjsdMrfd3RQxxMqESG01pstraqlac7IzufUURLioevwM6tjTsjtZkYFd5G//dCsLb54IQQ
+	zEVSuNgelKsQRpG4plIQw+fUjr0kFv+zFCuogk3e896ka4PNDtscUc3Oy3QjOfQJdk8Zzb
+	0wn6YePEm3BilLlnKq80hdiRc/0QZS+BS9+7ilKU0K5GOaA6je18ekBtQpFgHY+JBlKS8P
+	+02ko48axBbPVzsVE56BW3kKdnA+xihnrz4Zj41OK51nPrUSdPWN1qGiGl9CUg==
+Date: Thu, 3 Dec 2026 22:20:27 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek
+ <michal.simek@amd.com>, Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay
+ Shah <tanmay.shah@amd.com>, Tejas Patel <tejas.patel@xilinx.com>, Rajan
+ Vaja <rajan.vaja@xilinx.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Abhyuday Godhasara
+ <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, Heinrich Schuchardt
+ <heinrich.schuchardt@canonical.com>, Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre
+ Torgue <alexandre.torgue@foss.st.com>, Chris Packham
+ <chris.packham@alliedtelesis.co.nz>, Markus Stockhausen
+ <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla
+ <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, Christian Loehle <christian.loehle@arm.com>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, Suzuki
+ K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, James
+ Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Alexander
+ Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun
+ <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJu?=
+ =?UTF-8?B?IFTDtnBlbA==?= <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>, Etienne Carriere
+ <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian
+ Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han
+ <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger
+ <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer
+ Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Prasanna Kumar T S
+ M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <20261203222027.2f964fe6@bootlin.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+	<20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,13 +117,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-sashiko's review asked for a Fixes tag on this patch. The count has
-been read before the interfaces are probed since the driver was added:
+Hi Srivatsa,
 
-Fixes: 80ff0fd3ab64 ("Staging: Add octeon-ethernet driver files.")
+On Fri, 04 Dec 2026 00:46:36 +0530
+"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu> wrote:
 
-I can send a v3 with it if that is easier.
+> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
+> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
+> Conversely, the Realtek Otto timer labels
+> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
+> 
+> Use ':online' for the ONLINE states and ':starting' for the STARTING
+> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
+> makes the hotplug state names describe the actual callback execution
+> sections.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
+> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
+> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
+> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
+> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/clocksource/timer-econet-en751221.c |  6 +++---
+>  drivers/clocksource/timer-nxp-pit.c         |  6 +++---
+>  drivers/clocksource/timer-nxp-stm.c         |  6 +++---
+>  drivers/clocksource/timer-rtl-otto.c        |  2 +-
+>  drivers/clocksource/timer-rzn1.c            | 10 +++++-----
+>  5 files changed, 15 insertions(+), 15 deletions(-)
+> 
 
-Orgad
+Mainly for timer-rz1 but also for others:
+
+Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+
+Best regards,
+Hervé
