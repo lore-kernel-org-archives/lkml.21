@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294535;
-	b=XlSM0tnzscWGpG2//Oj0Mjdn5W7S3M426b8e87f/pFOTe2sVocbYSZvPNk5tzMbrfqUS
-	 QTIIdtHys/NWv3w0fbxJxlqzaNJi8mKk22xHXzjiBnObFQor87mnjl1+YUJ6APovUYSMf
-	 ot/fI/0lYGlzd49H6KvtSDANoua0V0ERnUgTbCWcIz1KCAgqoTcPB5L4YnKZIEwOqL4Ve
-	 dLmmiSuUGOEZFMht/NKzJNdj+osFCQfOwazxGHUZ55nfq23sC/dqmLGTr+4ROgeOkQNRJ
-	 ybCY953dr/RKuUVjb3ZM7t6JxsE/pI1c7z3h2I+ffUcXhc9awkCBvDW5buEhYc0Icaw==
+	t=1796294555;
+	b=zTYKCAjnSyLeNqaRkzsC4KA9avIkFUTyvgg31t3uILl5M3lEDPxEvbrHUVF/iaK3UxAY
+	 7/HmuBSqRdwdStpz2MJkmTWN4maX6XZHI9Ec0nnrleb8+op7ebxp+OMx0x4Zun9fyyGBr
+	 tNzF9Tu09k4ROrHpjmw6Y2TcUqajforuTdRc3QbuPKnOdqD0LQJabZU3FDjWF96BANPDg
+	 rqdcghid20rxaVLbMB4mNQvO2phc1Oj9MOwangxjYEuyq6RzFV9xYYS+bfRDTFHahhWOQ
+	 ShTg1jzDeQ8fPtZ2qnTe1R7sKAazx6H2oCxXABGoKoeD10Hb8aT3iYnB1yAwvc0xsYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294535;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=5xg0X+X8QxNRtukm4M6/JCOh6sGg/jzDeC5AAB/3NVI=;
-	b=Dl6K9KsBPpqZAi+W+wCcyKFb2qJL6Ax7TGsByHGuQ8XB9Udi+Y0qfKsP7dvd/2NAEUcM
-	 uOkelZMSDbTRGyOfV6ael67kcTwWOdArPqIm+1Kbty26EWfQ/avmchluhEdCPpySvzf+g
-	 hfXSnkrye4J8oeesVbMt/1FrJ83PnqBhVE2KE7l3rohPAc59L3I0c5QR/NF5jXa+FuTOF
-	 HEZUq70oCzzPrSfciAnDWef88l8X0KcgiqnxIN0xW9F3kfaLDqMt2RPGkqOtjOtrBn6nq
-	 36Q5er2kCBs7c95iYZXQQg6U5/++JVUDKlRfYOAO8wzrOOYZstUHwBh2JIs6Vull69g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294555;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
+	b=nEXssiosoWdzbLTQlFkJyfN1jaIahCfhm48kYAKS9qrdo0vQijLUZL+w/bKQqbUNEipU
+	 Ac4wGkWw2zc3tfAdR18SoPx8m/PKQwGxWQhCCKqUL6toyDkYFGld5VuiHZLWIfA6Ud1rC
+	 BVs/1qMnqm7pSnUwofUjavN/2aPgb56ysHDa8R7E3wn5exv4kpYe/EwOxsLnQUCX/2hQo
+	 BIMjbIZQ3Ray00twhWFQek49XBwXx5xh4NrvEjz9OqdFOK2fOLo6ww0w7cFELIVisqm/P
+	 SMOO4MuBFB8A8aM0tRdKb3er4uMZUy60MPGX0f1T9N4O0mABqYIWPmYfMsBmgDmZniQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.217.49
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8F3606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8F3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7d2dbe5c4b0so5465882137.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:42:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294534; x=1796899334;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5xg0X+X8QxNRtukm4M6/JCOh6sGg/jzDeC5AAB/3NVI=;
-        b=meA6J/uDDYUHQf8u0o3SWXtj4GI9IixAVAU82LpwbGPFKR6c1uScBi/k5E4etcQHGI
-         JHmL8OKcp6KWTTNbgU9rj/qXQpZfURj1YO2Un246vYzMdq9Lw4Dd50vvhyA7Bf8O+Fd5
-         o+zR0sC029SRoRFdDjelwmvF2WJT4Zuf8/PBIX3fmwlVYwh7M7ArmjSAmm8vaOcMnaxB
-         KedMIbd3B6F0y3c0k3q5sfECUl8YUM/cegqt7o/iv7AkE8QjFIx0ESbHPA4LcTUTKW5A
-         6LXzmRK2xN2xbFyMC5YTIK+MWENuv8kfSTfIQp1yyxUHiY3MPXTAPMO0SpbUKHvsRZEt
-         9++g==
-X-Forwarded-Encrypted: i=1; AL+hErF0ugzwo7xfxOpzwkvfr3/TvRjbtJkDoUi2qM242yFgm4Ll/eSUzmAxNIHcRoZhiPlQR5x7pEhk4maVpHM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6KI/rHG/HRuprI18hoyBclI/sW0ImXvAi2hKhuEuxJz1WZki7
-	+c8Nsba0sGzz5H4ViMFbf1h1/BpS5qcogbaVCSkK6E1ZhTIr/Dq+fkpBTBDpTSRW
-X-Gm-Gg: AZFdTZd1WGO5Q0IBkazLe6QsZbYt5JsO1OGxX0goA0cWiZYTyoX+LRcJiuNglNL1Dn8
-	myDD9Sh6tnvCndPRs57t2g+p5barGZ4p7nJVWxhOPVlvIIK7w4+WPxGJdDQ5hbAZ7J5/rj+osL2
-	igecLY+tXT5se/w2bysBoeGrnX2aqzDlKGwWIbCIJflF7jPMloK0V3b3Er3r+isJp6BMfkmhsnw
-	HeyrN/zRIu4TPphyPU/T/n/g+t/iyHtraKr2jHpykyeEZQdfCHswEJjx18uddkwCRXnDMTo+RU7
-	yRNhNznyZW7CVLjDLUmoZDz9aDo2Z6DdLaxWrCaUXCBjf/bPDE2TLZXyyWlPmtR8Ng2F3D/1OtY
-	DEJAsLPpkRAqRyDu0kYzQppxuMrzYwRWRtjlQ/e+Wi4VSFGbaCwFQL/1yoQz/tIgp2btnlm0VeN
-	JH7aj+Lhkb6a4MlCRWbeo/KpybCAwS62nWA7U/WfG+DrVLaR19cIgTCuszxaaOq1STV9h/pYEoT
-	w5i7b4NcMI+A1Kpjd/X2MwL6acjXEa/7UFzcnYIE/vs2i01Am6B6TfTUSQ27XdnuvCMwksNcKxM
-	nGBWzyGova4XOeFVTJQTn4mu1+4NuDoWLGnG1VFdfcpl3eF8yYht42ncHaIZVPCZ7DeldMjZRJz
-	8OEpYKmdxgnI=
-X-Received: by 2002:a05:6102:292a:b0:7cc:9f01:1378 with SMTP id ada2fe7eead31-7d7392a493emr27180582137.1.1796294534436;
-        Thu, 03 Dec 2026 02:42:14 -0800 (PST)
-Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com. [209.85.217.44])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e8219b2esm43775032137.9.2026.12.03.02.42.13
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:42:13 -0800 (PST)
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7dad1e3e649so225792137.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:42:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErET/xoHCsIdFODjkzQgUpWGp4Y48+BsdSC5WEQVp1DvWEHERh3fdGL/5TZ/sqFNq+kZHLLcw+upc6Ks/9E=@vger.kernel.org
-X-Received: by 2002:a05:6102:580a:b0:7cb:288a:b68b with SMTP id
- ada2fe7eead31-7d74432e4a1mr27076060137.37.1796294533397; Thu, 03 Dec 2026
- 02:42:13 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89340606A322;
+	Thu,  3 Dec 2026 10:42:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD85F1F000C1;
+	Thu,  3 Dec 2026 10:42:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796294555;
+	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eFYys1lvAVoWQh0DNcC41VnMEUXND3T2A0/7nC4ezi3qPBGieW8PK10wikaLkbo14
+	 +sLbndsZz8dJlu0SpxbLnG8/k+IHMqjuzoU1QcYTSKIjsoXtZYIKdKrrTzToLw1/Lh
+	 Au40shBsYtOZyvetI4Iyg3fstPjXOMZtTB5EW1zS46HvpDb8uqVDFAVSyH+c52BkEj
+	 cviMvUTQt/z/+KtoFI1x2sjfXWeQ3WAmW2XXjueprzetGB/zzUlhZb2DLg6T2PBama
+	 bF8cN8BJYKfzGxrl0zZ1tL2rsm0HY99sgVc1TkmirQKX/Qpa2pw+pqWM+AKZxDCLgc
+	 fNZJFGd90yYxA==
+Message-ID: <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+Date: Thu, 3 Dec 2026 11:42:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,55 +51,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261001094041.135697-1-biju.das.jz@bp.renesas.com> <20261001094041.135697-10-biju.das.jz@bp.renesas.com>
-In-Reply-To: <20261001094041.135697-10-biju.das.jz@bp.renesas.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Thu, 3 Dec 2026 11:42:02 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdWPbhTPf-bcs_92jUtBHXvJEmCSCe1R1oZ47ANU3+sacA@mail.gmail.com>
-X-Gm-Features: Aa3M54oo8SCWxGHLQ9sdwLEMZFUr20enBsfEPnFpSN2DoB-jNtNvL6QsU3blF5c
-Message-ID: <CAMuHMdWPbhTPf-bcs_92jUtBHXvJEmCSCe1R1oZ47ANU3+sacA@mail.gmail.com>
-Subject: Re: [PATCH v5 9/9] arm64: dts: renesas: Add LVDS overlay for RZ/G3L
- SMARC EVK with ITE6263
-To: Biju <biju.das.au@gmail.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Biju Das <biju.das.jz@bp.renesas.com>, linux-renesas-soc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+Content-Language: fr
+To: Todd Bert Freed <toddfreed@meta.com>,
+ Alexandre Cassen <acassen@corp.free.fr>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 1 Oct 2026 at 11:40, Biju <biju.das.au@gmail.com> wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Add a Device Tree overlay (r9a08g046l48-smarc-lvds-ite6263.dtso) for the
-> RZ/G3L (R9A08G046) SMARC EVK board to support LVDS-to-HDMI output via the
-> ITE 6263 HDMI transmitter.
->
-> The overlay enables the LVDS controller and the display unit (DU/LCDC),
-> and configures the ITE6263 on I2C2.
->
-> Update the Makefile to build the overlay as both a standalone .dtbo and
-> a composite .dtb (base DTB + overlay).
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> ---
-> v4->v5:
->  * No change.
-> v3->v4:
->  * Updated license header.
->  * Dropped reg_1v8 and reg_3v3 nodes as they are redundant.
->  * Renamed it6263 node name from it6263 to hdmi.
+Hi Todd, Alexandre,
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.5.
+On 02/12/2026 20:34, Todd Bert Freed wrote:
+>> FYI, this series is conflicting with the one from Alexandre:
+>>
+>> https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+>>
+>> Especially in include/uapi/linux/pkt_cls.h.
+>>
+>> It would be good if you could sync to avoid such conflicts: for the
+>> moment, the CI cannot validate both series at the same time. The same
+>> conflict is visible in the IPRoute2 patches.
+> 
+> Thanks for the heads-up. I've applied both, and the two series are
+> compatible, and can be applied in either order. All of the conflicts
+> are additive.
+> 
+> Is there some kind of change I can make, that allows both to be
+> exercised in CI? I don't think so, but please let me know if so.
 
-Gr{oetje,eeting}s,
+Thank you for having checked. The conflict I had was with Alexandre's
+patch 6/11 and your patch 7/12:
 
-                        Geert
+ https://lore.kernel.org/20261122213200.3207385-7-acassen@corp.free.fr
+ https://lore.kernel.org/20261124221758.3230929-8-toddfreed@meta.com
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+You both adds entries in tcmsg in tc.yaml (which also caused conflicts
+in pkt_cls.h, visible on IPRoute2 side).
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+I understand it is not conflicting in a way that series are not
+compatible, but we still need to respect a certain order for the enum :)
+
+How do you want to solve that? I guess you both don't want to wait and
+are closed to the end? :)
+
+Would it be OK if one sends a new version, and max a week later (or
+earlier if a new version is required -> use pw-bot), the other one sends
+his? That means I will have to update IPRoute2 each time, but that's OK
+if you ping me on time.
+
+>> Before sending a new version, please ping me to know what to put in
+>> place there.
+> 
+> Will do. There will be a v4 of this series in the next couple of days.
+
+Thanks! But in this case, let's already drop this series from PW to
+reduce the netdev maintainers queue:
+
+pw-bot: cr
+
+Cheers,
+Matt
