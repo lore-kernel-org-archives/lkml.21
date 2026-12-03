@@ -1,73 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295523;
-	b=fEBIwXQ0HU8MBIkRYG4vvm43TtrKuoO/VTVqGfEmhiRVU1q6HPthxflQdIK7wYN18IM5
-	 38kHHmzW1r1r2FYVxpTLAfqLebREw2SZfPmTokzcUEQriXiPVnJ1WKzqgt5cTelo73wCP
-	 uAiEE+EL0El4vER8DG/NCyHgLB9Wg+6PaB1LODUMWPCg6n7pqk+meQzjaayQ2AcmEQuGL
-	 ydPFdr0sD9Flxljdcx7xCe2gASuSs94ptvme5Y/Evqb2RWa2GwnENbKDizgobE79QvGz0
-	 Pt3SGp2rCPQ73qjw3r1gjdzePugZp/4Its/iPfAQO+UZ3XIIEkv+XYe9kBVOW2W/yYg==
+	t=1796295596;
+	b=LV7Pc0QPVTa2z5FoR5WWT32Yfudos5DuuuX7RltZRbNDUOj2dkFMFmbI1G7TGQ7IqiFE
+	 Zn41Zp4YnOD4XK9v9+kaf6J04ZTJINat/Ept5xIqjGeoJ6NCBRALIAjB0oUzT6UcXWeJi
+	 1ElekORpxK1BMwHOdHrrYtcMKn+mzzjcoWWH3EnQhZ7zx16uP/bXMYZYB5C+1bdu1RSK5
+	 IjofxWeJnuE+LjEYbZJPtE+SDyY7dsp9ztecpHv6LY83qmSjhkzzb55uPmUueYnr8dRZg
+	 wM7mxNAaBTj1fEqnL4dB0UI3zC5tIQOemiJEmY4J4Ok59TQjcCF7q58H/+Xnq5LcM7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295523;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pP+2iGzuCiOOUsLE5iW8ltE2dIVOncoL61qDF7YHPHY=;
-	b=YQ5gRdCs5ruGkSqPa6qaXrIrB9cKA7UcBYfMNs0DyywhOXmP8y7k+hT2ewUPno1uUsim
-	 P2blYvMOuR50PS27rZeDjXxB111b7P4KcY/5rNuuxiruOZYPQ2Tpya9sFBAG42klfI+wK
-	 QW55j53nNL8Hh5ioKd9dIoZhUvZDod4YVhCFikTQmq6+LCVeWMUJTYalA59T8XhCNbOCt
-	 K0+dJtIW6NkV8+hXQbn9En1t1xtDck0R7G2e3Cuw81GH8jTJbixyqcVvf1R4CJFHvRPS4
-	 SFr1DDcKOmDgKu+pHktxDvBQe9twmak+AJXSOQsyS70nnfugGyxxkURgAiT4djGf5JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295596;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
+	b=glL1VUP0mP0VG2B8/8bzNDFdi3K9GGdX3JQt6c9uXxJ/MGhePGgzZGdfsdMXWdVWN75J
+	 QYaqdUaBL3OEL6igc0I9hehGaZ+o9jWRdCO1YaUwbgaT0B9SE5hsRTiG5KuGEh3sQ7/yN
+	 BicVnsLsctMbDkGB7ouC57mbG2gXYjxBUcxO3sf3IAYMK8nt/XekBsF3M3+nMl6ozrA3y
+	 0mnNn2FDsu8CnWxyRe/xHzDhlHAgaOO56jSFHFAXj3SDy/wFVKCy4mGmaldVBxGa2KcmJ
+	 VkvKHU6U7GFc1mYlk4sNe+J6H8QJYfw8WTSlmOwOKImfbIW8WnqyaqG8pHoBCHXjiWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s9P1aNrW;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A071606A32D;
-	Thu,  3 Dec 2026 10:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A071606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00154606A322;
+	Thu,  3 Dec 2026 10:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s9P1aNrW
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EC19152B;
-	Thu,  3 Dec 2026 02:58:39 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F0B773F86F;
-	Thu,  3 Dec 2026 02:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796295522; bh=0xOYTXCwi9gb3k+3MhjbIG8XWYo5X8rw7hKYYXOLVao=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=s9P1aNrW5KuvMQ92GF8gq6uGj4SgjFzx1t0Z6OfBTToE+OY4NTb/7LYG1xIG8RlEj
-	 EgKK1DWc0JObEw5htTWvlgcYjRFx+nJYCsX1nTg2H3T2WN4DQFU19okvgbb5ES9hxe
-	 KRsXCW6e/8/zvRUisdOTeewlwf4RP/opOUu4+ZEM=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA621F000C1;
+	Thu,  3 Dec 2026 10:59:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796295595;
+	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
+	h=From:To:Cc:Subject:Date;
+	b=OCZuRtuT6pc+KvRImbOEyBXzExkWfytZEqbilrb3YEwuz1o+4rsjnb9baeVjReCHl
+	 XlWi7PnkhVt2XuXOgugDfVDQlzZ+6zSNcHwT9/p7gIJmakWFzMBozieA4QQCL+IOPL
+	 c2MSo0PCzpVpO9c6ebBAV3AsjUme+JiVwYAb8F2jRYh17SLJ8CIEM7xO9qRwn5cGBv
+	 kHF+0xeB/VjF0CcicpdEUoML06ngH1Y4LUmZYlYCDawm2XLfhxthljX26PLrpVqTNn
+	 AEeyhquYsuxt+AKuIoSHa4kTPLGpwJCe4s/aNPLqYWY7sb72IKgdo/fXUiCBtadHSO
+	 LKibyUMJ96eRw==
+From: Sasha Levin <sashal@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>
+Cc: Ajay KV <ajay.k.v@intel.com>,
+	Kiran K <kiran.k@intel.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-bluetooth@vger.kernel.org,
+	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-Date: Thu,  3 Dec 2026 10:58:05 +0000
-Message-Id: <20261203105805.165749-5-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203105805.165749-1-justin.he@arm.com>
-References: <20261203105805.165749-1-justin.he@arm.com>
+Subject: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
+Date: Thu,  3 Dec 2026 05:59:52 -0500
+Message-ID: <20261203105952.3324247-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,146 +67,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An L1 hypervisor can use cacheable PFNMAP memory as RAM and put its
-VNCR page there. KVM currently rejects the PFN if it lacks a linear
-mapping and injects an SEA on the first VNCR access.
+With clang 23 and CONFIG_WARN_CONTEXT_ANALYSIS, which drivers/bluetooth
+is opted into, btintel_pcie_yoyo_send_hcmds() triggers two warnings, and
+with CONFIG_WERROR the build fails:
 
-For PFNs outside the linear map, use the stage-2 VMA cacheability
-check for VM_PFNMAP and VM_MIXEDMAP mappings that KVM can fault in.
-Require FWB and DIC. Use gfn_to_hva_memslot_prot() to look up the
-VMA even for a read-only memslot.
+  btintel_pcie.c:981:2: error: mutex 'data->hdev->req_lock' is not
+    held on every path through here [-Werror,-Wthread-safety-analysis]
+  btintel_pcie.c:1049:3: error: releasing mutex 'data->hdev->req_lock'
+    that was not held [-Werror,-Wthread-safety-analysis]
 
-During a concurrent MAP_FIXED replacement, GUP can fail on the old
-PFNMAP VMA and the fallback can find the new shmem VMA. The existing
-fault-in error path injects an SEA before checking for invalidation.
-The cacheability lookup can also see a replacement VMA. Check the
-invalidation sequence before injecting an SEA for either failure.
+The function takes hdev->req_lock only when its caller does not hold it,
+and releases it at the end under the same condition. The analysis cannot
+match a conditional lock with a later conditional unlock in the same
+function.
 
-Signed-off-by: Jia He <justin.he@arm.com>
+Move the part that runs under req_lock into
+btintel_pcie_yoyo_send_hcmds_locked(). Callers that hold the lock go
+straight to it, and the path that takes the lock releases it
+unconditionally. No functional change.
+
+Fixes: 738af1958d2e ("Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/include/asm/kvm_mmu.h |  2 ++
- arch/arm64/kvm/mmu.c             |  2 +-
- arch/arm64/kvm/nested.c          | 57 +++++++++++++++++++++++---------
- 3 files changed, 45 insertions(+), 16 deletions(-)
+Based on bluetooth-next (738af1958d2e).
 
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..e59c6603b137 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
- 		read_unlock(&kvm->mmu_lock);
+The two mac_access_lock errors of the same kind, in
+btintel_pcie_apply_yoyo_config_sets(), are still there after this
+patch. Rosen Penev's patch fixes those:
+
+  https://lore.kernel.org/all/20261126000439.318058-1-rosenp@gmail.com/
+
+It needs "git am -3" on today's bluetooth-next, and can go in before or
+after this one. With both applied drivers/bluetooth builds on x86_64
+allmodconfig with clang 23.1.6.
+
+ drivers/bluetooth/btintel_pcie.c | 111 +++++++++++++++++--------------
+ 1 file changed, 60 insertions(+), 51 deletions(-)
+
+diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
+index ab24c3c75f1b0..a5bef0b24773f 100644
+--- a/drivers/bluetooth/btintel_pcie.c
++++ b/drivers/bluetooth/btintel_pcie.c
+@@ -923,65 +923,20 @@ static void btintel_pcie_release_mac_access(struct btintel_pcie_data *data)
+ 	}
  }
  
-+bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-+
- /*
-  * ARM64 KVM relies on a simple conversion from physaddr to a kernel
-  * virtual address (KVA) when it does cache maintenance as the CMO
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..cbd563ba4dd9 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
- 	return vma->vm_flags & VM_MTE_ALLOWED;
- }
- 
--static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-+bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
+-/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
+-static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
+-					 enum btintel_pcie_dbg_timepoint tp,
+-					 bool req_locked)
++/* Send the HCI commands configured for @tp. The caller holds hdev->req_lock. */
++static void btintel_pcie_yoyo_send_hcmds_locked(struct btintel_pcie_data *data,
++						enum btintel_pcie_dbg_timepoint tp)
  {
- 	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
- 	case MT_NORMAL_NC:
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 867bcdd69382..e29fb1a8a9ba 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1534,10 +1534,38 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
- 	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
- }
+ 	struct btintel_pcie_yoyo_hcmd *hcmd;
+-	struct hci_dev *hdev;
+ 	struct sk_buff *skb;
+ 	u8 plen;
+ 	u16 opcode;
  
-+/*
-+ * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
-+ * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2.
-+ */
-+static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
-+				  kvm_pfn_t pfn)
-+{
-+	struct vm_area_struct *vma;
-+	unsigned long hva;
-+	bool ret = false;
-+
-+	if (pfn_is_map_memory(pfn))
-+		return true;
-+
-+	if (!kvm_supports_cacheable_pfnmap())
-+		return false;
-+
-+	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-+
-+	mmap_read_lock(current->mm);
-+	vma = vma_lookup(current->mm, hva);
-+	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-+		ret = kvm_vma_is_cacheable(vma);
-+	mmap_read_unlock(current->mm);
-+
-+	return ret;
-+}
-+
- static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- {
- 	struct kvm_memory_slot *memslot;
--	bool write_fault, writable;
-+	bool write_fault, writable, cacheable;
- 	unsigned long mmu_seq;
- 	struct vncr_tlb *vt;
- 	struct page *page = NULL;
-@@ -1591,10 +1619,6 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 	if (!*is_gmem) {
- 		pfn = __kvm_faultin_pfn(memslot, gfn, write_fault ? FOLL_WRITE : 0,
- 					&writable, &page);
--		if (is_error_noslot_pfn(pfn)) {
--			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
--			return -EFAULT;
+-	if (!data)
+-		return;
+-
+-	hdev = data->hdev;
+-	if (!hdev)
+-		return;
+-
+-	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
+-	 * the order setup established. Suspend and resume do not hold it, so
+-	 * take it only when the timepoint has commands to send.
+-	 */
+-	if (!req_locked) {
+-		bool found = false;
+-
+-		mutex_lock(&data->yoyo.lock);
+-		if (data->yoyo.enabled) {
+-			list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
+-				if (hcmd->time_point == tp) {
+-					found = true;
+-					break;
+-				}
+-			}
 -		}
- 	} else {
- 		ret = kvm_gmem_get_pfn(vcpu->kvm, memslot, gfn, &pfn, NULL);
- 		if (ret) {
-@@ -1606,16 +1630,8 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 		writable = !(memslot->flags & KVM_MEM_READONLY);
+-		mutex_unlock(&data->yoyo.lock);
+-
+-		if (!found)
+-			return;
+-
+-		hci_req_sync_lock(hdev);
+-
+-		/* A closed device rejects the commands and a user channel
+-		 * consumes their completion, so __hci_cmd_sync() would only
+-		 * fail or time out into a controller reset.
+-		 */
+-		if (!test_bit(HCI_UP, &hdev->flags) ||
+-		    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
+-			bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
+-				   tp);
+-			hci_req_sync_unlock(hdev);
+-			return;
+-		}
+-	}
+-
+ 	/* Held across __hci_cmd_sync() so cleanup cannot free entries in use */
+ 	mutex_lock(&data->yoyo.lock);
+ 	if (!data->yoyo.enabled) {
+ 		mutex_unlock(&data->yoyo.lock);
+-		goto unlock;
++		return;
  	}
  
--	/*
--	 * FIXME: This check is too restrictive as KVM allows cacheable memory
--	 * attributes for PFNMAP VMAs that have cacheable attributes in host
--	 * stage-1.
--	 */
--	if (!pfn_is_map_memory(pfn)) {
--		kvm_release_faultin_page(vcpu->kvm, page, true, false);
--		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
--		return -EINVAL;
--	}
-+	cacheable = !is_error_noslot_pfn(pfn) &&
-+		    vncr_pfn_is_cacheable(memslot, gfn, pfn);
+ 	list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
+@@ -1044,9 +999,63 @@ static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
+ 	}
  
- 	scoped_guard(write_lock, &vcpu->kvm->mmu_lock) {
- 		if (mmu_invalidate_retry(vcpu->kvm, mmu_seq)) {
-@@ -1623,6 +1639,17 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 			return -EAGAIN;
- 		}
+ 	mutex_unlock(&data->yoyo.lock);
+-unlock:
+-	if (!req_locked)
++}
++
++/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
++static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
++					 enum btintel_pcie_dbg_timepoint tp,
++					 bool req_locked)
++{
++	struct btintel_pcie_yoyo_hcmd *hcmd;
++	struct hci_dev *hdev;
++	bool found = false;
++
++	if (!data)
++		return;
++
++	hdev = data->hdev;
++	if (!hdev)
++		return;
++
++	if (req_locked) {
++		btintel_pcie_yoyo_send_hcmds_locked(data, tp);
++		return;
++	}
++
++	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
++	 * the order setup established. Suspend and resume do not hold it, so
++	 * take it only when the timepoint has commands to send.
++	 */
++	mutex_lock(&data->yoyo.lock);
++	if (data->yoyo.enabled) {
++		list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
++			if (hcmd->time_point == tp) {
++				found = true;
++				break;
++			}
++		}
++	}
++	mutex_unlock(&data->yoyo.lock);
++
++	if (!found)
++		return;
++
++	hci_req_sync_lock(hdev);
++
++	/* A closed device rejects the commands and a user channel
++	 * consumes their completion, so __hci_cmd_sync() would only
++	 * fail or time out into a controller reset.
++	 */
++	if (!test_bit(HCI_UP, &hdev->flags) ||
++	    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
++		bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
++			   tp);
+ 		hci_req_sync_unlock(hdev);
++		return;
++	}
++
++	btintel_pcie_yoyo_send_hcmds_locked(data, tp);
++	hci_req_sync_unlock(hdev);
+ }
  
-+		if (is_error_noslot_pfn(pfn)) {
-+			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-+			return -EFAULT;
-+		}
-+
-+		if (!cacheable) {
-+			kvm_release_faultin_page(vcpu->kvm, page, true, false);
-+			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-+			return -EINVAL;
-+		}
-+
- 		vt->gva = va;
- 		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
- 		vt->hpa_writable = writable;
+ static void
+
+base-commit: 738af1958d2e7205008ca818352199ae8e454509
 -- 
-2.34.1
+2.53.0
 
