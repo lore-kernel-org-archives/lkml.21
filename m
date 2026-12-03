@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265488;
-	b=A5YqmphjCvmFOd24boZBBth/viJhL4daXLScHNtRFZgUdmev51c5vT1mmLzHdwHO9ara
-	 WdPLz8fRCGAYhcgmEmCcSxvlIdVErQIYLWjESD96uPONLZqGpTjJpv6lVZuAG+cK00HgO
-	 KtVnO55NCENbYblWfBzUrNzovkBpoRYtfQEceL0Pvx8nW+O8ZFMEk9126qSjmFFGFMazv
-	 InIrzvVdmNJPI7aydkbAqBeFG91tfZv2FCBXWCy+DjfEMR9SgdMmiYd7aUW4fJQhpDKGJ
-	 o0djT/DeKxIU7k4GouGvTsWA4U0L+3NKrZo0WUO3wLNv5AS9y2AXjavlzDKM9A2OX7w==
+	t=1796265535;
+	b=WkVkjhWZxD/VpAMjpreqJFpvz0z+dMh6txdWeYo7LYKGKJxRCv//1Sbv4Cf8v+1CPbe+
+	 lS37RMqgQnfqi8dPHdLA2hZj3trThbg/l3g05DEUxOmShgP2urkZnBRz6/E0hSM/9MTLZ
+	 DLmjcVP60lfh8ugF/Fbd1cS7++sMjIs3SAo645WhOX6FqqQOwEFV6DqtUG1vynrz5qSJ6
+	 O1JLaU4DSDrwBi8Rku1W4rKRqJYw0pTHjO9Aqiwh9G+QY8jfEVKlF4LACmuAepKV6Al60
+	 pwchqNyvCGTilZhQG348TpIqYTdUBnCCc7kuPWsgd1PtHlDAtZacCCjyvauaaqrhm5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265488;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=k3K/6sd/nY4DW5SYZJAR6Woynf4be4aWchD1KczCh3s=;
-	b=mQxI5yD6hXX9o+jFrBQtiP+RQUOI3Jrbmfeiypqw37hrZwkQS4MDY68x8/jA255YQe1r
-	 g4lVpCMgv5dS/ue830Cn9lTTe5UsSyqrGM+lFjnkNJvLCB7cqMu4J1Vv20oi8FzFRmNt9
-	 OsfXxQRjMqnmDuS6CWNhghwAqwSWTqKvKI1KuHzHXJWZ27xqNgBmObqGXsj49noUdFg0X
-	 U1kZScoyqbR5A93kYoj0w5dff2Uo2d17hXYCL80//jJ97EXH5H/vu/50Usfgd7IHlkOyw
-	 5fVmjjzxplkLyYVeA+qOB2OaCKYoSCCwZeOKNuVBGHCEswF7i0SIizchdeaZ4cDcKTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265535;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
+	b=wUALz7gvux1sgUO3sAQvAr7gOP8N13lzOuELLk0ljKn28Jab6bkXgSu8L+GG0h+wpJSH
+	 I/xZHg/9zntKUOeAg7IvWbJLQZeEdepO9Mc4ef8+Y+rKTwq6sfjD/VmvOR5TOXXfShKyJ
+	 aQkLxfxSebiuEVfEMoJPLIJQ8Y7Xsy78NwPYIA0aJco7Je/WiO6BW1+HNqtYqGztZ96Y7
+	 N7C1NoHz4SYvKLMGJ7jsuAPhx6lX9iDwzkHHBUOwdOqQDUjQKSWenzUhKTeBJsgis+fxU
+	 fPlI6ih50M+UDlBGeOs62r9tF5f7OGvkVUDoV1r5fICiZpMMaRq7ZCMlLR7S9QX7FQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FspFh0Rs;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C749606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:38:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C749606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897F5606A32D;
+	Thu,  3 Dec 2026 02:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 897F5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FspFh0Rs
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305miA639863;
-	Thu, 3 Dec 2026 02:37:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:to; s=pp1; bh=k3K/6sd/nY4DW5SYZJAR6
-	Woynf4be4aWchD1KczCh3s=; b=FspFh0Rs2uwx3rr25mqN9BdCBMJnBj6CpQmgh
-	q6KkjPOLRfqLU7Hys1LEejryEO5wbo5XTSXrn+g+Gy7sMjYkeWZdx482qfJ7LGx1
-	Zg6LquDxiRgEg5ll17Kznua1Nm7p2vZMVlADNePt000059O4lrlEB2VSQ/jF5206
-	67Ihzkez8WRKabEqiySLwbOCZY2aw5m6ALhwnl8czgp6Vdafl5G0oyRj/iRONcsA
-	/dQdN6FtuwmjF9Ru9F2ytWzfNWIoWzqGuHRHPuz24sCgOZxdd+EEHiHa7QnP2yYP
-	8FlzR8ububApEIYiYf0FS7YcfSWcprXDDBYLSe1vaiOzH/k5Q==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchw1wa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 02:37:58 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305CbR798706;
-	Thu, 3 Dec 2026 02:37:57 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv62cs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 02:37:57 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B32buVK30737060
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 02:37:56 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 985375805C;
-	Thu,  3 Dec 2026 02:37:56 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 632CA58051;
-	Thu,  3 Dec 2026 02:37:54 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with SMTP;
-	Thu,  3 Dec 2026 02:37:54 +0000 (GMT)
-Date: Thu, 3 Dec 2026 08:07:52 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: Brian Johannesmeyer <bjohannesmeyer@gmail.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Revert "scripts/faddr2line: Combine three readelf calls
- into one"
-Message-ID: <axDWAK_eMPtmWMXF@linux.ibm.com>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
-References: <20260905012449.3872882-2-srikar@linux.ibm.com>
- <aqhDm60zSZIazrnC@jpoimboe>
- <aqiqScJg8Ey5QnKl@linux.ibm.com>
- <axCo-rpJOROhVCWl@jpoimboe>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796265535; x=1827801535;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
+  b=ausCtpRaRzvfL23lbLVO3IOe89IBm3faattTqT5rByTuyUsm41ZRoXke
+   KoCQRdN+M7924+f8GOSsVUs+Xq1kpZ9cMg56H1LWtFjRkYoQ+2ruHfPXH
+   oAjamIoMvg7o0jXb82SCdX4n7Y/d/BatLNIxrec5P2vFQn1GFAedG2g64
+   dvuGfq8AvSSa9myB3gflUZ2aLgP1aQS46tkSOS5dOXkQjno4HNk/mfD6E
+   KUcC70AWoCa5M+nwX22v8kXTjk5xpHyLvloTaOEYseW9ksg8g2v6TKE5A
+   ZGrkRbc5As1PyaRykmYufjQQ6crGq8KnJivHf5zA+9u06iBz73GPTgkQY
+   w==;
+X-CSE-ConnectionGUID: GEONV2t4Tb2Y2rsRY969yw==
+X-CSE-MsgGUID: IStn7fo/Q6atmVCLIJOuCg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5127727"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5127727"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:38:54 -0800
+X-CSE-ConnectionGUID: RxJ6o7OfSpKiSP3zNCYfOg==
+X-CSE-MsgGUID: TTI9Lk2WTyCRENuOOCDRpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="15427293"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 18:38:48 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYwib-00000001gjn-4AnP;
+	Thu, 03 Dec 2026 02:38:45 +0000
+Date: Thu, 3 Dec 2026 10:38:36 +0800
+From: kernel test robot <lkp@intel.com>
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+	hyc.lee@gmail.com, liubaolin12138@163.com
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>, stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v6 2/6] ntfs: roll back the size update when the
+ attribute lookup fails
+Message-ID: <20261203102615.WgRQ2XEm-lkp@intel.com>
+References: <20261202054112.1138977-3-zenghongling@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,80 +86,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axCo-rpJOROhVCWl@jpoimboe>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxMCBTYWx0ZWRfX1HA+oDcYaDgX
- yMdGcRTgluHEZH6V9qKwqgoMBYmciVh8WsVmrHmnclKu+Ig/j6uRaXky07VJg+wb46ZVwp0WJ+R
- fAaRvSTLWy+93xifFvMpu1ZM8sMBAGV07bEvPf3FiJQQ76Sih+3RgGtLL2iZOsLsc+wdKMLrIIv
- PbFOHFgG1+f3cu0cztOtm+N4LCmwTUXP3VK5dr737fB532jqz67XaURetFJt4ApdFU6zs99Qh3N
- k3LhO8U/vhUF5OIVl5rrFNtjg7/cbksY7JpnjM4KQ/Ovl697D6XlJUYf20RPBxwokFtW2A0Zhlb
- 90C0qQjkEy0SMqz59W+FB4GtPYXqaTwgDt8FxomBpKLXPtCyhMEzcoZjPLrCKAxLkwDbQDsBs7n
- iVHkNL2Eh+wucEhyOu7o02gK5m+DuZW37nt+io7wuJ9Lk75Ikhezn8b4uHVy5z9Mh6wqBsYBe2d
- alzPRBxDLS7jYD6n0Lw==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b10d606 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=kowf6Qjib-YOUsRnH0UA:9 a=wPNLvfGTeEIA:10
-X-Proofpoint-ORIG-GUID: xt90Zkm1E8pNysKlXf9o40oSBLgBskuT
-X-Proofpoint-GUID: p2rKhdCmcx1XfyVpLt2C0vtOlv-xxWgh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxMCBTYWx0ZWRfXwPWXl7c+OrqF
- KEIcIk4EAi3mt79M6pVeKLqSHYoftjn1SWgodPU74DS1VjrPNmGJ75vxaItme6VygUFgn/XMHNX
- kkbeXBONMQsBvitNPuWQZxW35mX/bYY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030010
+In-Reply-To: <20261202054112.1138977-3-zenghongling@kylinos.cn>
 
-* Josh Poimboeuf <jpoimboe@kernel.org> [2026-12-02 15:27:26]:
+Hi Hongling,
 
-> On Tue, Sep 15, 2026 at 07:45:37AM +0530, Srikar Dronamraju wrote:
-> > 
-> > diff --git a/scripts/faddr2line b/scripts/faddr2line
-> > index 622875396bcf..6e867b053ac4 100755
-> > --- a/scripts/faddr2line
-> > +++ b/scripts/faddr2line
-> > @@ -119,9 +119,9 @@ run_readelf() {
-> >  	# This assumes that readelf first prints the file header, then the section headers, then the symbols.
-> >  	# Note: It seems that GNU readelf does not prefix section headers with the "There are X section headers"
-> >  	# line when multiple options are given, so let's also match with the "Section Headers:" line.
-> > -	ELF_FILEHEADER=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/q;p' "$tmpfile")
-> > -	ELF_SECHEADERS=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/,$p' "$tmpfile" | sed -n '/Symbol table .* contains [0-9]* entries:/q;p')
-> > -	ELF_SYMS=$(sed -n '/Symbol table .* contains [0-9]* entries:/,$p' "$tmpfile")
-> > +	ELF_FILEHEADER=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/q;p' "$tmpfile" || true)
-> > +	ELF_SECHEADERS=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/,$p' "$tmpfile" | sed -n '/Symbol table .* contains [0-9]* entries:/q;p' || true)
-> > +	ELF_SYMS=$(sed -n '/Symbol table .* contains [0-9]* entries:/,$p' "$tmpfile" || true)
-> >  
-> >  	rm -f -- "$tmpfile"
-> >  }
-> > 
-> > Note: only the SECHEADERS line needs true but adding true to just that line looks hacky.
-> 
-> Hm, do you have SHELLOPTS=pipefail set in your environment?
-> 
+kernel test robot noticed the following build errors:
 
-No,
+[auto build test ERROR on next-20261130]
+[also build test ERROR on v7.4-rc5]
+[cannot apply to brauner-vfs/vfs.all linus/master v7.4-rc5 v7.4-rc4 v7.4-rc3]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-$ echo $SHELLOPTS
-braceexpand:emacs:hashall:histexpand:history:interactive-comments:monitor
-$ set -o | grep -e fail -e pipe
-pipefail        off
-$ shopt | grep -e fail -e pipe
-execfail        off
-failglob        off
-lastpipe        off
-$ uname -m
-ppc64le
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongling-Zeng/ntfs-roll-back-the-size-update-when-the-attribute-lookup-fails/20261202-134108
+base:   next-20261130
+patch link:    https://lore.kernel.org/r/20261202054112.1138977-3-zenghongling%40kylinos.cn
+patch subject: [PATCH v6 2/6] ntfs: roll back the size update when the attribute lookup fails
+config: s390-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/reproduce)
 
-And I face this problem with scripts/faddr2line only on ppc64le and not on x86 systems.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203102615.WgRQ2XEm-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> fs/ntfs/inode.c:4173:19: error: call to undeclared function 'ntfs_attr_set_data_size'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    4173 |                         rollback_err = ntfs_attr_set_data_size(ni,
+         |                                        ^
+   1 error generated.
+
+
+vim +/ntfs_attr_set_data_size +4173 fs/ntfs/inode.c
+
+  4146	
+  4147	/* Undo the deferred size update like ntfs_write_rollback() does. */
+  4148	static void ntfs_inode_rollback_enlarge(struct inode *vi,
+  4149			struct ntfs_inode *mrec_ni, s64 new_data_size,
+  4150			s64 old_data_size, s64 old_alloc_size)
+  4151	{
+  4152		struct ntfs_inode *ni = NTFS_I(vi);
+  4153		bool stream = ntfs_inode_is_named_stream(ni);
+  4154		unsigned long flags;
+  4155		s64 current_data_size;
+  4156		int rollback_err = 0;
+  4157	
+  4158		if (stream)
+  4159			truncate_setsize(vi, old_data_size);
+  4160	
+  4161		mutex_lock(&mrec_ni->mrec_lock);
+  4162		read_lock_irqsave(&ni->size_lock, flags);
+  4163		current_data_size = ni->data_size;
+  4164		read_unlock_irqrestore(&ni->size_lock, flags);
+  4165		if (current_data_size == new_data_size) {
+  4166			/* Free only what the write allocated. */
+  4167			s64 keep = max(old_data_size, old_alloc_size);
+  4168	
+  4169			if (ni->allocated_size > keep)
+  4170				rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
+  4171						keep);
+  4172			if (!rollback_err && ni->data_size != old_data_size)
+> 4173				rollback_err = ntfs_attr_set_data_size(ni,
+  4174						old_data_size);
+  4175		}
+  4176		mutex_unlock(&mrec_ni->mrec_lock);
+  4177		if (rollback_err) {
+  4178			/* The sizes may be inconsistent now. */
+  4179			read_lock_irqsave(&ni->size_lock, flags);
+  4180			current_data_size = ni->data_size;
+  4181			read_unlock_irqrestore(&ni->size_lock, flags);
+  4182			i_size_write(vi, current_data_size);
+  4183			NVolSetErrors(ni->vol);
+  4184			ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
+  4185					rollback_err);
+  4186		} else if (current_data_size != new_data_size) {
+  4187			/* A concurrent write took over the extension. */
+  4188			i_size_write(vi, current_data_size);
+  4189		} else if (!stream) {
+  4190			/* No folio was dropped. */
+  4191			i_size_write(vi, old_data_size);
+  4192		}
+  4193	}
+  4194	
 
 -- 
-Thanks and Regards
-Srikar Dronamraju
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
