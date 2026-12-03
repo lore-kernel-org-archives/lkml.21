@@ -1,120 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335033;
-	b=eJbgge9EOLx7wsw+3O3qcQTGwtK6/Mrh1Hkzq8I05ANfBn2/JbXshsiZUZIZZDhKyPNe
-	 82NGDoPqpxjjozu+C4/lOocadA+UTeUgN0BGbfpvGrXMwvbZuc/SxV183JNR7v0JvvxcS
-	 4/9ntBfpCa/U6SLgg/bsPGF0EjbNrNutpsemI3lrDpg1QZosx3OidZ8qxvABgdXkbb9Zx
-	 8HDiSJm5w0HszF2oagT4NBtF5iiGeSneS9w9zmxWbX5ny4YvMw19vjbTZ31nXGieCbdqT
-	 ni1cg8MbQ3w9BtH0tGpKWcktZhJxazw5cy/vlbsEC7pBx3N6WokJmK5hexosyAXLyQw==
+	t=1796335032;
+	b=ERgSMAHV0kCe2ei6mGQ4KUWu1qEyBFYk17Ts23UjwCD9gSLISDxneVoWLuc43Oo4CiT+
+	 o/+xMNzhqYYTRwXipIj789PvU6ncdQPZgRPSjUZdk4AS4x4zjM2wMUaB/foHjmlc7neFu
+	 5+D0RGuOPJmyox41z+mkVgia5+vPRsUquzg5biSnxlBHwDRvaznzHVKZpGNDsTAleD05J
+	 eiIULb9cqG3z/pKjE0RNFkJmlPdoaCuTCJ+Hv6TwZIpQLICdIrP78lvRerIyjy9hOlkgP
+	 ZNQjCm/P6CS2yGRvuqMntrXY5m9sDlkUVgKzbwsc+aPtPa26+Z8zPIO4+CF6Mr4xdWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335033;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=;
-	b=kMYSaQc8dxVDA2VzrtgQb+dCsUTmGg023UibilC2zwpUsHMHWIpuF6Tr/3y7AD14rgqW
-	 2f+CWjtFZXzcOavzdfwl0sShBFrch22ejG4vGOCng4642j+wsl/1w1qLNfBG3ffo4hB85
-	 7lF60wvtb/Y9Z3ZGN8zaXlmPC9iyYKYNz5+wiy6e78q2FaTG7wPhgnpHdkOs7s9xbmBd4
-	 7CAGkJ3t7yatE0ujCLIRZUlPXiRXRS9l6XnN486H0N3vmBMqlr5tCftyXQdsLV/Yr4jLe
-	 yigQ7Gbpbrdu6+l3OKcSLDh/7NixF3puDzWKkVYpcuAXRbpnNplfPAhkC1J1OkHXc5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335032;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1jzUkuRQDw1GnKQoS1FuEsJ7HQGau8Gg2R/AFTVLDdE=;
+	b=QyjSQ+EvH8zaLOuggNZPHNrFyL+Z2+xmKijG4LZOXU1Ng2Bgd4x8QDKguaM8TOqE2cmb
+	 fVzgm6xo2J29c/mdtaxu69Nzqoj/uGSHbUFWcd5cRlNPbEmTJOE9kNJfuHYNNZ54WiagE
+	 tyRjMNoEt5EsEmdbnPLYInRZF2FYRxDIsKi036FA3Q5j1BiybIWuRH7cueOnzykBSHcom
+	 oBl/PqEhtXWZNzVlI1PSd4bheDoJ5hW/iemp9kjYE22oJW8wMVQUJZYnw/PR/HivbEnoy
+	 7Rp2EF7I7lP7VaoifOqOOqRhGOQv4LkgMyTshH4yx+adO5kvDfQhFbYMkhetoCouRNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=jQWcET0K;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g1zDKgZE;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rog9pxYk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5050606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5050606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73462606A322;
+	Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=jQWcET0K;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g1zDKgZE
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 0DD7D7A00F2
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:57:12 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 16:57:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796335031;
-	 x=1796421431; bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=; b=
-	jQWcET0K4hs8Ij7O+no7LIpHnZcA77HDRL0OcyeDwU83v96K4zBCn7IJkAwe1uok
-	Q5bXtXRfLMahlZmH/2DIhWXRyBRtxQx9QlipvhX237z9hGz9vZiFPtIwG6BquUY9
-	HU96ezVU9q6Jtqs/WYYl3Rgxi0O/ylil4wbymhRzjrRwIXETwEH7UwQHANuUj6Qt
-	jY3eMKdmBZcRaOHueBckA0K3NWWDpLWl6vKxnrm/Nvjj+7n8LX2qhx0cdIVJ5aK/
-	OZMkaLZ0ezlUzBf55D/YdSJFT6q08JblI0yFL2rr9EFO88PtUtmB8+94GcWqGubo
-	bgtzEIb14usUUg2SOUn09Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796335031; x=
-	1796421431; bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=; b=g
-	1zDKgZELpUipSKFxpvTaznRwwaUaYdFLDP9ifON5YVDqgp7SOwEPfE+VxD7PPPCy
-	JkZvdqi0pkOpj8Q8GwA9Nec3kNxWqir7A2ra7amyIi2+/OBw7/kl3DKf5gV0/wlv
-	TstKI0OvSBS5yje19eeE4awPT8lrFCGGnrvdaNzk3j0OCVvdWf/z2ODRAuIPuY0J
-	gl/rrrZHT05eX9rt0IIwnv0/0db4E5ym8us9NfbVn6CpDir3TaVPs12wCG9sMpTq
-	jSG0UIziyrbCclV/1F3FvzAkPlsdw5Mha3xYg/1eHZbI0nzay4s+ceuYKzh5S11U
-	n0s0f0+MSXqs1RUDO8psw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796335031; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:V6Oi4UwLUAAe/V/0NpuR+jmd3zMlN5665yMg932U3/nrKIK
-	L5ScD1i8ICKElrXuTpZLIJvz5p52k2BcXp2CbH/VpMcd5yNztWNYOoidCdMscZHq
-	tuqV2OdCanTSfVAz541VPCp+WJBWvVtg0oStbp8Ugd7eFAU+/tqMFWXCvaJ1ZVDv
-	P3XoEifAv0ijEH7uZNwZYi/hdXoqgNMUGY5K7s8FJj0KuLlRqfdXDnllb9vxbmnX
-	mEV1NL3j2FaQ8LxDXQXXJe7zKLjYED8DBLml8Uc+6dwaCWPzmY6QBUNN3XabUXQt
-	Yv4XoKo5lfNkrE4CJ4stYkJbPzczCY+P+ITkujg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:QyriLNp0ECzCg6+xrBxueShtKuOgQIN2k+v6NoSWRDA=:I1/N4aRekrwARaBVKEAE58jMqPghMxKUI5K4Nl5zLwc=;
-X-ME-Sender: <xms:t-URa8GA1PL9upwsC1xkGuhhQw5bPpVhQnqojHF04XSm3CSiypPBxA>
-    <xme:t-URazJGNDnIhRRCV6y6773e_sMpYbswUoYRrB5d4UDQ6pxbv8w00gTXB3QsBFZNt
-    Ty92LGvWi3zBc0w-7phdToQ-wQfc_6A37NUTO8lkIvSkhj7AIl1SZ8>
-X-ME-Received: <xmr:t-URawkFrBGWgl_kQKAuFp-0orCczqAdPBz-T8FbSVH7KtOXieH1qRL9GX_1mQ>
-X-ME-Proxy-Cause: dmFkZTFhfCeVJn6MVaTfF2Zg9/0gIecEzmiveyo8/ocRLg5S95y9tN49UmpfUmC7EbRvwS
-    U/xjjLr1M9mBDs6aJ1Pvr2ezoykS9KZYmoC9torp70Joosmwpj54ZxyYlyXwixdHuUFGeI
-    0yUGYEEM9m/Yw3gJ6WsDR3NmCJF149ha/xgdUWsmT7xcJaFSvJO0K8Qal0Q2fZC+1ztTnS
-    fFx/70KsqCU0fgshvIg/nyIJ9F5RWkXWqXL1REwKoMHcIR8h45psDhxy3mM/zftcG0Yf5u
-    XVFsjzlKsxGa/e4RyXWGUd9VQSzS9jWkKKtewc/LRL85uoSbIqXwVyYqiwqkv9Dzfh4CeN
-    75Gmo0gp8isZWJnDwWOHqAn7EGNRrFkVSyYPC+7ml/x8azXKtdcETEeWWikyc3HZunKa0n
-    3rxQi54Jgn13NCWaFIsLHo0B2E1iqpwkRwqseBaOB3XCdzd6geInswWhnsV3Uz9fFAEQnY
-    WjIFbaLPwfsgGbEW45Uj/3cVv2sbbx+yFi375XAWG1yAcbmdeCP0BFsj0tvbmaHqKIjI5l
-    TyuZ6VV18Kfn5rhIgjNzdQdO//NE6wDb6YK9V6d7KlbDCAtwVwbr4ObR3k4DFncDRbec/H
-    4QHhM1STmaTTvqqv8Tq7MnVK9YJF+uqBavdLa78fcXsXXvXyHeePym5DftbA
-X-ME-Proxy: <xmx:t-URa7SIptMREon_lYkxj8-e-wfqxAyb2vHtTTOXotoPOQabDC22qQ>
-    <xmx:t-URayIAlWI_aOChrtgQgy_FSpiOCrd6sPIqQa1SsvYjVW3osUiKyA>
-    <xmx:t-URaxCBFI7NmTFlCOCGIBD19pHeOwP6S7MdJLlPdK6Ulmn2SqJkzg>
-    <xmx:t-URa7DmgWgFRrsfu07pQOdpVLGKN3DzMV5svW132bn1n-AhZ44b7Q>
-    <xmx:t-URa8m8gFB_CKNkyLyueLouJxp9S7BroyD8Lm3QWbYdoMCaaaOKKhJ0>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 16:57:10 -0500 (EST)
-Date: Thu, 3 Dec 2026 14:57:09 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org, alex@shazbot.org
-Subject: Re: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
-Message-ID: <20261203145709.29c06f89@shazbot.org>
-In-Reply-To: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
-References: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rog9pxYk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308EE1F000C2;
+	Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335032;
+	bh=1jzUkuRQDw1GnKQoS1FuEsJ7HQGau8Gg2R/AFTVLDdE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Rog9pxYk6I9OFrw6sBWTwsgTg7DCXwnecYIl+ZPoh5TLLShkEgkXbYqtXVbB/1c/P
+	 no02pQQlX7ZsMh8mNtUOByUo2lWtqB2yFxHKhiwNiASVuLFxDaze40dgJyviVtP5Nh
+	 EDBk2rCRx9ei50LViq0gk5r+8+FRBTUkL9EwNQSrVBWs7NbQPuf6UyWgKAJZx4DUlh
+	 bMAqYfDbxujSOxFJglgnkugMJoC5gdQbi3kRJ3/CmnCn1m5XTuSQsLeo9Q0a8ixA/c
+	 eGsLbcmS0OocuW9h21nhxiwsbFKHeBcR97g6wHtgDQAQPuu7FrVnZUnzVEcOiMLppC
+	 D/tnLTAQF+pHQ==
+Date: Thu, 3 Dec 2026 13:57:11 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v13 4/5] dt-bindings: riscv: Add binding for CBQRI
+ controllers
+Message-ID: <axHlt7EcM_zhpetY@thelio>
+References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
+ <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
+ <sashiko-outbox-247533@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,74 +59,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-247533@kernel.org>
 
-On Thu, 3 Dec 2026 09:35:01 -0500
-"Michael S. Tsirkin" <mst@redhat.com> wrote:
-> +void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
-> +{
-> +	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
-> +	union acpi_object args[] = {
-> +		{ .integer = { .type = ACPI_TYPE_INTEGER } },
-> +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
-> +	};
-> +	struct acpi_object_list params = { ARRAY_SIZE(args), args };
-> +	size_t size = 0, capacity = 0;
-> +	void *rom = NULL;
-> +	acpi_handle method;
-> +	int ret = -EIO;
-> +
-> +	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
-> +		return;
-> +
-> +	/*
-> +	 * Some firmware requires 4 KiB-aligned requests. Snapshot the image
-> +	 * at open so reads never invoke AML and the size and contents agree.
-> +	 */
+On Thu, Dec 03, 2026 at 10:14:27AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] dt-bindings: riscv: redundant word binding in commit subject
+> - [Low] dt-bindings: riscv: unrelated l2-cache node in binding examples
+> - [Low] dt-bindings: riscv: riscv,cbqri omits else disallowing
+>   riscv,cbqri-cache
+> --
+> 
+> commit 63d52e4c1ccf2d770236b537053128d71ffee89a
+> Author: Drew Fustini <fustini@kernel.org>
+> 
+> dt-bindings: riscv: Add binding for CBQRI controllers
+> 
+> This commit adds the Device Tree binding schema for RISC-V CBQRI
+> capacity and bandwidth controllers and registers it in MAINTAINERS.
+> 
+> > dt-bindings: riscv: Add binding for CBQRI controllers
+> 
+> [Severity: Low]
+> The dt-bindings: prefix already states that this patch adds a binding,
+> so Documentation/devicetree/bindings/submitting-patches.rst recommends
+> avoiding the redundant word "binding" in the subject (for example,
+> "dt-bindings: riscv: Add CBQRI controllers").
 
-Can you cite some firmware that has this requirement?  I don't want to
-come back to this in the future without an example of firmware that
-imposes this requirement.
+It already had DT maintainer Rb but Rob raises good points about the
+schema so I will change the subject for v14.
 
-That alone also doesn't feel like it justifies allocating up to 16MB of
-kernel memory and holding it for the whole user session.  We can
-perform reads with 4K alignment and return short reads to get the user
-onto the alignment we require.
+> > diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+> > new file mode 100644
+> > index 0000000000000..160b0bc797b18
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+> 
+> [ ... ]
+> 
+> > +  riscv,cbqri-cache:
+> > +    $ref: /schemas/types.yaml#/definitions/phandle
+> > +    description:
+> > +      Phandle to the cache node whose capacity this controller allocates.
+> > +      Applies to capacity controllers that back a CPU cache. The cache level
+> > +      and the harts sharing it are taken from that node's cache topology.
+> > +
+> > +required:
+> > +  - compatible
+> > +  - reg
+> > +
+> > +allOf:
+> > +  - if:
+> > +      properties:
+> > +        compatible:
+> > +          contains:
+> > +            const: riscv,cbqri-capacity-controller
+> > +    then:
+> > +      required:
+> > +        - riscv,cbqri-rcid
+> > +        - riscv,cbqri-cache
+> 
+> [Severity: Low]
+> Should this allOf conditional include an else branch that sets
+> riscv,cbqri-cache to false?
+> 
+> Because riscv,cbqri-cache is declared at the top level and only applies
+> to capacity controllers, a bandwidth-controller node carrying it would
+> pass dtbs_check once a vendor compatible replaces the not: {}
+> placeholder.
 
-Sashiko notes a couple issues, particularly in this method of sizing
-the ROM.  Why shouldn't we walk the ROM image chain read through _ROM
-to determine the size, save only that size in the init phase, then do
-aligned reads (if necessary), on demand as the user accesses?
+The bandwidth branch of the compatible is "not: {}" for now, so no
+bandwidth controller node can validate at all with this current binding.
+Anyways, Rob has raised concern that means some of this will change
+anyways.
 
-Aside from the alignment, and the device specific region proposed here,
-I basically proposed those mechanics in
-https://lore.kernel.org/all/20261015112719.20d08b4c@shazbot.org/
+> > +examples:
+> > +  - |
+> > +    l2_cache: l2-cache {
+> > +        compatible = "cache";
+> > +        cache-level = <2>;
+> > +        cache-unified;
+> > +        cache-size = <0xc00000>;
+> > +        cache-sets = <8192>;
+> > +        cache-block-size = <64>;
+> > +    };
+> > +
+> > +    qos-controller@a21a00c0 {
+> > +        compatible = "tenstorrent,ascalon-shared-cache-controller",
+> > +                     "riscv,cbqri-capacity-controller";
+> > +        reg = <0xa21a00c0 0xf40>;
+> > +        riscv,cbqri-rcid = <16>;
+> > +        riscv,cbqri-cache = <&l2_cache>;
+> > +    };
+> 
+> [Severity: Low]
+> Should the l2-cache node be dropped from the example?
+> 
+> Per Documentation/devicetree/bindings/writing-schema.rst, binding
+> examples should not include unrelated nodes referenced only by phandles,
+> as phandles in examples do not need to be resolvable.
 
-Architecturally I'm fine with the device specific region approach.
+I don't think this really was an issue and it already had a Rb. But
+Rob's feedback means the example will change anyways.
 
-> diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
-> index e41437fa17ad0..0d77f860020e9 100644
-> --- a/include/uapi/linux/vfio.h
-> +++ b/include/uapi/linux/vfio.h
-> @@ -345,6 +345,15 @@ struct vfio_region_info_cap_type {
->  #define VFIO_REGION_TYPE_GFX                    (1)
->  #define VFIO_REGION_TYPE_CCW			(2)
->  #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
-> +#define VFIO_REGION_TYPE_ACPI			(4)
-> +
-> +/* sub-types for VFIO_REGION_TYPE_ACPI */
-> +/*
-> + * The device firmware's ACPI _ROM image, when available. The region size is
-> + * the exact image length in bytes. This region supports read() and pread()
-> + * only. It is independent of the PCI expansion ROM region.
-> + */
-> +#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
->  
->  /* sub-types for VFIO_REGION_TYPE_PCI_* */
->
-
-Note that the sub-type definitions are in the same order as the types
-are defined.  This jumps the line.  Thanks,
-
-Alex
+Thanks,
+Drew
