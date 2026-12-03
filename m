@@ -1,49 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312250;
-	b=MNnjjzBmFgXExBFEJzJWQZOFlyaVoF6xf825hSbsoOrNj5ZDpI5P+NXlc5x/uWOBEr24
-	 wQm1KZllUBLzRsOhoYBQY0lbikGQtWLUR1to6PSQBXSrmSe64zrBiXjOk6Hq601HAfi6i
-	 rOKZrxGaAOJB9oBlHWWiydKfmikDfhzV09itAaSpJqUqH3cbOS/YZz7P7ZawEMlPag2dZ
-	 iK36CIlajMClRlQkqIdcgHdLhcj5r3/jHahEOqfxI1SpFKm3k4ncXUd6as6s+L8B4Zhsx
-	 t+ah96Ol/yOhZgyK+aP7kJOARxzollPzi357Sb1bJ845Acrt/4+wdGIH6+1KxuNE82Q==
+	t=1796312269;
+	b=uqUR57AQ5YzmooanmhIm2/tDolANqtgJ0epI+jMKDil3ShyrwXax+DcL2Wl8rtIA2W//
+	 WZz2KeMnmWtmEtzggNuby6zb9PHOvVlFEXqfBm7DPTCPOu1ZwNR39oxCqC3wcqjrjwxvm
+	 t3RJh4BbUPBX3o+SEcJlzaoR4fIuX86A/2o8kNRKHDLPfiQgFqc3AZT0KtM3hVDUm0kY3
+	 75FVwOMfl80p4poQcgalU+fescCTSuL3hZZikUwzAYYO59sRakN+vTJv7Wa7xnS0Llbnp
+	 xe9A62pJcrYA/KDfsDr9HWA8kU/sw5sxEC1PSE5L/FL4UlbNG5a49nkVS5gpZeA5CrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312250;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+nT0XjkFnvwJMciWIDcQGVdHVWxqGJQp2Y73khwnoCo=;
-	b=ButrRI9mfSIrNBUBGeG/2b7A2baq5YHB1zAWmn4Jza3cDf04Tbi+vX7gUbXh1uhI2mWr
-	 i9G4cLSaF9cmuNEG2qohjpWiZoa8/Amilf/WAMDJHfs/vUz/VFcQkrQ9NYzp/qHm1SQjv
-	 2XWDmbtyIMe4utEwDuzoifGJXhZEcKsfvZXMLoW/6PBT34IjxnRh2Cerzajcxn0129MdQ
-	 YF9SK03hEc1/QMbq2M2i79XKscFwm8IWdM/mAmC7MPIdYI0YQuxs73ZaohsRiSjTrGd8v
-	 13FVOWm1J882wZ0nfrFAVVwTBcVp3McVP3DQykMLi3+VuAVnswYVi/V/y/v7CprGQtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312269;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6bYDyMOxt/ko6L/+ReVE15XJhW18g1z8aJYKoCjdNGM=;
+	b=ikcO7gttY6va22664DjJBGok5vwc1NZQqb9x/NvDUxJwgsB/TG2CxAYqLnLcsOt4nuqf
+	 8ui5HeFtl6yQ8XdXZCLPaqJFZd8Q40wpFkFieUw7pVP9q8TsHwlCFEj85eqiRgzxkKARi
+	 PeiHxi5WOBHCB8f0QTtCZPzzVAoNoQs16z4+7Ni6XFl6IyThrYt/Oze/dfiJ0GrCxT6vV
+	 1+3h8zUomZdron2Cz21Ef2ihSqN6Asjik9oFeTNfMduVVh1FueHXwoyEOOiHdo6t+8bD8
+	 GtQJrafr1EuWMNuwhEcJvspnqdFwQgwkuCYk08TFUEySaN5K/Nj7OEqRbs4L3fTUkbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mt2tnbtO;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5684C606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5684C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=IvoGhoY3;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F78606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:37:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F78606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mt2tnbtO
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB2C4497;
-	Thu,  3 Dec 2026 07:37:26 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F1AB63F7D8;
-	Thu,  3 Dec 2026 07:37:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796312249; bh=P9jBWh2gvnneSWbJ4NcQNC3z5gmhDCoT24qAkxvOdMM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Mt2tnbtOeTjU+8YXZCNHzMHiuz7q522OtUnx1syoDHO+lzIhobim5LQtVmHaixU/Z
-	 0w/w3mCvGcq5NJVKBXo1SRj/6t+2BZ3LPVimI0Palue7/cEGT+4Jnplpmwn+n4muWF
-	 wAmqwRe44HfqIIm7+SloxjF3DdIlPfe38TDKeF6c=
-Message-ID: <ee9e9f52-d013-4e63-8fe0-0c1e8cd5ef0b@arm.com>
-Date: Thu, 3 Dec 2026 15:37:24 +0000
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=IvoGhoY3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=6bYDyMOxt/ko6L/+ReVE15XJhW18g1z8aJYKoCjdNGM=; b=IvoGhoY3hYD/C0NQsFf3J/O1CR
+	zPf8KKLcJDfeMQx+XJOYY2q5zuTTDltRUpymS2SH/jndrt10U9G6+6mW46Sf9gKRObw+0DHxZ5yUv
+	FS3AkOSnmXs4+iJ3MIfdOCsswK9muXO2s8/79cgeEcYj/JVT5KLIGrZhkIUE2EmcAMfzp/BoWeUZt
+	qTOOpgEHmgCQqa+X5I7rIcvIyMqdHZOfok4SVK64WevhM0zESPCUlst+aFHK1SgsikaQUeTzcJCiv
+	PAFVE7+Ur3YaJPec6saYid9gGRlcxyi5KBB7iGFf2Un3dSqesH/21aB6IL/DtTgnOCa2y9plVCG8n
+	U72rC7kg==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ8sN-0000000DRCG-0igj;
+	Thu, 03 Dec 2026 15:37:39 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 0DBDF300673; Thu, 03 Dec 2026 16:37:38 +0100 (CET)
+Date: Thu, 3 Dec 2026 16:37:38 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>, linux-kernel@vger.kernel.org,
+	syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
+ migration_cpu_stop()
+Message-ID: <20261203153738.GF83911@noisy.programming.kicks-ass.net>
+References: <20261120171658.Cf9qIU-Y@linutronix.de>
+ <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
+ <20261125193735.qrxCdHTx@linutronix.de>
+ <20261126104049.GC49833@noisy.programming.kicks-ass.net>
+ <20261128172430.69629-1-kmehltretter@gmail.com>
+ <20261202144240.GG2668564@noisy.programming.kicks-ass.net>
+ <axDIghJxSZK_eoV2@gmail.com>
+ <20261203130519.GC677025@noisy.programming.kicks-ass.net>
+ <20261203141949.JSxiFc7A@linutronix.de>
+ <20261203143355.GD677025@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,259 +84,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 5/9] drm/panthor: Move register base offsets to the HW
- description
-To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
- Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
- Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <20261124161952.1053586-1-karunika.choo@arm.com>
- <20261124161952.1053586-6-karunika.choo@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261124161952.1053586-6-karunika.choo@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203143355.GD677025@noisy.programming.kicks-ass.net>
 
-On 24/11/2026 16:19, Karunika Choo wrote:
-> Mali v15 reorders several register regions, including GPU_CONTROL,
-> MCU_CONTROL and PWR_CONTROL, so the driver can no longer assume a single
-> fixed base layout across all supported GPUs.
+On Thu, Dec 03, 2026 at 03:33:55PM +0100, Peter Zijlstra wrote:
+> On Thu, Dec 03, 2026 at 03:19:49PM +0100, Sebastian Andrzej Siewior wrote:
+> > On 2026-12-03 14:05:19 [+0100], Peter Zijlstra wrote:
+> > > The below patch boots without burning the machine down.
+> > 
+> > It seems to work, I don't see any fallout.
 > 
-> Add per-GPU register base offsets to the panthor hardware description
-> and switch the GPU, FW and PWR local iomem setup to use those stored
-> values. With the base addresses now owned by the hardware description,
-> drop the corresponding fixed base-offset definitions from the register
-> headers.
+> \o/
 > 
-> This prepares the driver for GPUs with different register layouts
-> without changing the existing behaviour on currently supported parts.
-> 
-> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+> OK, let me go split this into a few patches and commit somewhere.
 
-There's an unrelated change which shouldn't be in this patch (see
-below). But with that split out:
-
-Reviewed-by: Steven Price <steven.price@arm.com>
-
-> ---
-> v4:
-> - Picked up R-b from Boris
-> v2:
-> - Picked up R-b from Liviu
-> v1:
-> - rebased on drm-misc-next
-> - use a generic panthor_hw_regbank structure for all register offsets.
-> 
->  drivers/gpu/drm/panthor/panthor_fw.c       |  2 +-
->  drivers/gpu/drm/panthor/panthor_fw_regs.h  |  2 --
->  drivers/gpu/drm/panthor/panthor_gpu.c      |  4 +--
->  drivers/gpu/drm/panthor/panthor_gpu_regs.h |  2 --
->  drivers/gpu/drm/panthor/panthor_hw.c       | 23 +++++++++++++++--
->  drivers/gpu/drm/panthor/panthor_hw.h       | 29 ++++++++++++++++++++--
->  drivers/gpu/drm/panthor/panthor_pwr.c      |  2 +-
->  drivers/gpu/drm/panthor/panthor_pwr_regs.h |  2 --
->  8 files changed, 52 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-> index 13efed3a2ea72..679ea1d233d53 100644
-> --- a/drivers/gpu/drm/panthor/panthor_fw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-> @@ -1500,7 +1500,7 @@ int panthor_fw_init(struct panthor_device *ptdev)
->  	if (!fw)
->  		return -ENOMEM;
->  
-> -	fw->iomem = ptdev->iomem + MCU_CONTROL_BASE;
-> +	fw->iomem = ptdev->iomem + ptdev->hw->regs.mcu_control.offset;
->  	ptdev->fw = fw;
->  	init_waitqueue_head(&fw->req_waitqueue);
->  	INIT_LIST_HEAD(&fw->sections);
-> diff --git a/drivers/gpu/drm/panthor/panthor_fw_regs.h b/drivers/gpu/drm/panthor/panthor_fw_regs.h
-> index b2e59cfc22b00..a3492f7f913f9 100644
-> --- a/drivers/gpu/drm/panthor/panthor_fw_regs.h
-> +++ b/drivers/gpu/drm/panthor/panthor_fw_regs.h
-> @@ -4,8 +4,6 @@
->  #ifndef __PANTHOR_FW_REGS_H__
->  #define __PANTHOR_FW_REGS_H__
->  
-> -#define MCU_CONTROL_BASE				0x700
-> -
->  #define MCU_CONTROL					0x0
->  #define   MCU_CONTROL_ENABLE				1
->  #define   MCU_CONTROL_AUTO				2
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> index c5c37f22993d6..ab54119314da0 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> @@ -159,7 +159,7 @@ int panthor_gpu_init(struct panthor_device *ptdev)
->  	if (!gpu)
->  		return -ENOMEM;
->  
-> -	gpu->iomem = ptdev->iomem + GPU_CONTROL_BASE;
-> +	gpu->iomem = ptdev->iomem + ptdev->hw->regs.gpu_control.offset;
->  	spin_lock_init(&gpu->reqs_lock);
->  	init_waitqueue_head(&gpu->reqs_acked);
->  	mutex_init(&gpu->cache_flush_lock);
-> @@ -176,7 +176,7 @@ int panthor_gpu_init(struct panthor_device *ptdev)
->  		return irq;
->  
->  	ret = panthor_irq_request(ptdev, &ptdev->gpu->irq, irq,
-> -				  ptdev->iomem + GPU_INT_BASE, "gpu",
-> +				  gpu->iomem + GPU_INT_BASE, "gpu",
->  				  panthor_gpu_irq_threaded_handler);
->  	if (ret)
->  		return ret;
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-> index c7581b6d4c5be..60819c4ace428 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-> @@ -4,8 +4,6 @@
->  #ifndef __PANTHOR_GPU_REGS_H__
->  #define __PANTHOR_GPU_REGS_H__
->  
-> -#define GPU_CONTROL_BASE				0x0
-> -
->  #define GPU_ID						0x0
->  #define   GPU_ARCH_MAJOR(x)				((x) >> 28)
->  #define   GPU_ARCH_MINOR(x)				(((x) & GENMASK(27, 24)) >> 24)
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
-> index 854874a9f322a..4fe9e6aeadf76 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
-> @@ -36,6 +36,14 @@ static struct panthor_hw panthor_hw_arch_v10 = {
->  		.power_changed_off = panthor_gpu_power_changed_off,
->  		.power_changed_on = panthor_gpu_power_changed_on,
->  	},
-> +	.regs = {
-> +		.gpu_control = {
-> +			.offset = 0x0,
-> +		},
-> +		.mcu_control = {
-> +			.offset = 0x700,
-> +		},
-> +	},
->  };
->  
->  static struct panthor_hw panthor_hw_arch_v14 = {
-> @@ -44,6 +52,17 @@ static struct panthor_hw panthor_hw_arch_v14 = {
->  		.l2_power_off = panthor_pwr_l2_power_off,
->  		.l2_power_on = panthor_pwr_l2_power_on,
->  	},
-> +	.regs = {
-> +		.gpu_control = {
-> +			.offset = 0x0,
-> +		},
-> +		.mcu_control = {
-> +			.offset = 0x700,
-> +		},
-> +		.pwr_control = {
-> +			.offset = 0x800,
-> +		},
-> +	},
->  };
->  
->  static struct panthor_hw_entry panthor_hw_match[] = {
-> @@ -195,7 +214,7 @@ static int panthor_gpu_info_init(struct panthor_device *ptdev)
->  {
->  	unsigned int i;
->  
-> -	void __iomem *gpu_iomem = ptdev->iomem + GPU_CONTROL_BASE;
-> +	void __iomem *gpu_iomem = ptdev->iomem + ptdev->hw->regs.gpu_control.offset;
->  
->  	ptdev->gpu_info.csf_id = gpu_read(gpu_iomem, GPU_CSF_ID);
->  	ptdev->gpu_info.gpu_rev = gpu_read(gpu_iomem, GPU_REVID);
-> @@ -221,7 +240,7 @@ static int panthor_gpu_info_init(struct panthor_device *ptdev)
->  	ptdev->gpu_info.gpu_features = gpu_read64(gpu_iomem, GPU_FEATURES);
->  
->  	if (panthor_hw_has_pwr_ctrl(ptdev)) {
-> -		void __iomem *pwr_iomem = gpu_iomem + PWR_CONTROL_BASE;
-> +		void __iomem *pwr_iomem = ptdev->iomem + ptdev->hw->regs.pwr_control.offset;
->  
->  		/* Introduced in arch 14.x */
->  		ptdev->gpu_info.l2_present = gpu_read64(pwr_iomem, PWR_L2_PRESENT);
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-> index c4a490bc39de6..0a82152d772ad 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.h
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
-> @@ -27,14 +27,39 @@ struct panthor_hw_ops {
->  	void (*power_changed_off)(struct panthor_device *ptdev);
->  };
->  
-> +/** struct panthor_hw_regbank - Register offset and instance stride information */
-> +struct panthor_hw_regbank {
-> +	/** @offset: Register offset relative to &struct panthor_device.iomem */
-> +	u32 offset;
-> +
-> +	/**
-> +	 * @stride: Register offset between instances, or 0 for non-instanced
-> +	 * registers
-> +	 */
-> +	u32 stride;
-> +};
-> +
-> +/** struct panthor_hw_regs_layout - Hardware register bank layout */
-> +struct panthor_hw_regs_layout {
-> +	/** @gpu_control: GPU_CONTROL register bank layout */
-> +	struct panthor_hw_regbank gpu_control;
-> +
-> +	/** @pwr_control: PWR_CONTROL register bank layout */
-> +	struct panthor_hw_regbank pwr_control;
-> +
-> +	/** @mcu_control: MCU_CONTROL register bank layout */
-> +	struct panthor_hw_regbank mcu_control;
-> +};
-> +
->  /**
->   * struct panthor_hw - GPU specific register mapping and functions
->   */
->  struct panthor_hw {
-> -	/** @features: Bitmap containing panthor_hw_feature */
-> -
-
-Unrelated change shouldn't be in this patch.
-
-Thanks,
-Steve
-
->  	/** @ops: Panthor HW specific operations */
->  	struct panthor_hw_ops ops;
-> +
-> +	/** @regs: Hardware register bank layout */
-> +	struct panthor_hw_regs_layout regs;
->  };
->  
->  int panthor_hw_init(struct panthor_device *ptdev);
-> diff --git a/drivers/gpu/drm/panthor/panthor_pwr.c b/drivers/gpu/drm/panthor/panthor_pwr.c
-> index b1000001325ea..1cfd4b658c81b 100644
-> --- a/drivers/gpu/drm/panthor/panthor_pwr.c
-> +++ b/drivers/gpu/drm/panthor/panthor_pwr.c
-> @@ -502,7 +502,7 @@ int panthor_pwr_init(struct panthor_device *ptdev)
->  	if (!pwr)
->  		return -ENOMEM;
->  
-> -	pwr->iomem = ptdev->iomem + PWR_CONTROL_BASE;
-> +	pwr->iomem = ptdev->iomem + ptdev->hw->regs.pwr_control.offset;
->  	spin_lock_init(&pwr->reqs_lock);
->  	init_waitqueue_head(&pwr->reqs_acked);
->  	ptdev->pwr = pwr;
-> diff --git a/drivers/gpu/drm/panthor/panthor_pwr_regs.h b/drivers/gpu/drm/panthor/panthor_pwr_regs.h
-> index 80d8e1e522298..e1f3153285bd7 100644
-> --- a/drivers/gpu/drm/panthor/panthor_pwr_regs.h
-> +++ b/drivers/gpu/drm/panthor/panthor_pwr_regs.h
-> @@ -4,8 +4,6 @@
->  #ifndef __PANTHOR_PWR_REGS_H__
->  #define __PANTHOR_PWR_REGS_H__
->  
-> -#define PWR_CONTROL_BASE				0x800
-> -
->  #define PWR_INT_BASE					0x0
->  #define   PWR_IRQ_POWER_CHANGED_SINGLE			BIT(0)
->  #define   PWR_IRQ_POWER_CHANGED_ALL			BIT(1)
-
+git://git.kernel.org/pub/scm/linux/kernel/git/peterz/queue.git sched/urgent
