@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269206;
-	b=CpOlGaVxIip/BjILSTr+qQRq6I71l8yyA9n9FF9Osc0waE/1dGlIBSpfj1lPHFXmwgmT
-	 QDS+Mt7pFE3F5NcUVLCZhezHAg8PiBsuOGwsp78MlAV8MEtmPpDDXdooolo2gfg/48KhD
-	 dFhEYjlLQlvOojNRkd9jvf++VLc4seXCyUF9aWjRtryU6gmxW5BriwcQzuOF5uyxSJEgY
-	 UKRDZMhB537/cKnPQaNlvLOiLVwjXDFSifCDd4Fl1gzp8XJk29i8r3sN56HfQLKjX0eqI
-	 sLqJ0pwuAaDd4201mwxm9g89sAqosoo8CFynpsooBiT2ZgR3cZJCo16b0gaufiBg+UA==
+	t=1796269222;
+	b=iAxQbdCWQUdraZVQZvCX8Ry7FkvuGRazGhRAwfuYv8ornsHNWjxm3uLkMNLcN5EUNoHo
+	 a9ZiHlhHW2Nl6mEDH0bCCcGsrc0syI9fbRWQmjza7z47iikBZP0ar5kZm9GO6vZyz8+Q8
+	 +VfihUPGMaAcNTpsLuQYZAopXzxflNkwG+H2u/gVaJbIdOa5C9a6XqiFaDx++zocG9Z0G
+	 S0zCbhFBXaJcy2GUBIbb1A8aJsWLJnmnmkZxqo5gLRHm7t/XjyNlTUFY0Nre3Uci57hTJ
+	 ft2N05OAPwgd4dcUrhDp4jKPV2OiiOwOAbYn+IM2WaZvKrA68BwzBFrUawNotAwpFUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=FUp94n84Yp0d766lcIOz9pRAfa1w4vTsanmklkcXhZQ=;
-	b=iCGBrE1AmFi9DVfoYOe9RCw++9qjG1XcIu4uBQ3yf+Pv9G56ipTtJPbd+M+SDzNqaVSn
-	 AE2tyTtbjxNXesv/+XT4zX5mptzRTgoVAcqUoz1mT9tonP9om8tALrXC7Iz5VMShJcH9t
-	 MWdh2w53SGVYBPUU6MN6nuNbpERMv0re44T8AQFHNvg0/3ptRSXdh6zLVNpRE0ujHxfIf
-	 oYk9v709CI9zJPMj/EP+R8RgQlbU0VPFlQb0iByknDUdqAmA00hPnMSB68qO6t7yl7uRH
-	 ENWv+Pr0iS0Lgew0JV72u0hApLMkMh7RMzS6TRxaMsQPw16jPMII+Nd2xUuKd53Ws1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269222;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:References:User-Agent:
+	 Content-Type:To:In-Reply-To:From:X-Original-From:Cc:Subject:Date:
+	 Mime-Version:X-Lms-Return-Path:Content-Transfer-Encoding;
+	bh=oysx566u3muLyhL5PlVk5PsXumjmSUaLnSWlsaDpnCA=;
+	b=K+yMuxfgadSVPh/czkTWf1iNBAL5xD18sFNq9SJS6rkOnA/xfneINy7kNmyXAVDQzrWL
+	 sQAs2U77np4qACGXt11nEuXB5F0wHQVBKzaR3liO+63HDe3JSHIrBQ/bxD8D0lkntuwXI
+	 hP/+WMY1xdFHYunLVa07Z3xt4BW5+BUHKPIyWa59Xvj2kfl7jDApMbNxlnE8CL4cILnJ0
+	 841A64cBDD2mbwdFjCFdkaKBEJ0NKs5zUzzOH30P9d22JpH6VBr8yM02OXWXevWcOxHQG
+	 1Gb9D/PSlwoDMwTPQ8NvXOA91my6gYoS2Az6hX5HCxOO1jX4nJRwMp48ITBxw6cUyJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feecpFu9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LmPdNZga;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7F9606A32C;
-	Thu,  3 Dec 2026 03:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2B2606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A2B2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feecpFu9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5831F000C1;
-	Thu,  3 Dec 2026 03:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269206;
-	bh=FUp94n84Yp0d766lcIOz9pRAfa1w4vTsanmklkcXhZQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=feecpFu9ACv1hrI63hbWoNhXeQOMLLSEO9i63cGOnq31EeoGjxREU0yZQBAmLE9zz
-	 3oqNtE0/9zU84aovafzXw6BjVhUF9Y4F4Oq8fd+jDREClBhZtwPsN57LT+pdr4214/
-	 FxC7f10g7MI8JlwJO/s3yXx7IQw3w4pRtEq3iLYbV9anSrOECLSH0nxZB9bUB8wXbn
-	 ucl8RoZ2nPveY9RPE3GFkL+YjnujPZzVcDclzBFyZafFZQugIKryttn7otqc9u7V2O
-	 0Rn5k9FNqWIGs7gOLjOpMs3IdSQnbk1U6NBh++5UtfC8cjiT1eG+uHvWn/ZCP/8LF/
-	 p3bkr18o/rMag==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 349F83808236;
-	Thu,  3 Dec 2026 03:40:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LmPdNZga
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796269216; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=oysx566u3muLyhL5PlVk5PsXumjmSUaLnSWlsaDpnCA=;
+ b=LmPdNZgaP6+PZ2DH6vjvnkm4j4CWLrrOh3F3Hb7TnZpabK/gxa43EDVObFaPKTnmG5Aqad
+ kY3T2auzDFRtTntVoUEYZIo4HnTLjOZqA40G6Wr1Mc8jaW3mNqzY7//G5hUvBddhUF89W8
+ v3K3Qzd+Hi1a5fL1ccyVR1fOlEjbFIwCmosUbXfqmDLv6Bpt+S8rmx98zMplKQQlfXr7EF
+ s2ImWZj3oUmiH0CfpgscnaAJrdEDOgPymH8kcXbVX/fVR3dIAlJ8PuzpYSsaP8KO1Guxne
+ NFZ0r939V+zZn7S+ODy5vIwBs2ph+HYPxpacMPphG8bypHwu+ciXdvoaCEYquQ==
+Message-Id: <377f489c-a391-4414-b189-01857dacd195@bytedance.com>
+References: <20261130125820.37165-1-zhaogongyi@bytedance.com> <axChL0Zz1JvUSIGf@jpoimboe>
+User-Agent: Mozilla Thunderbird
+Content-Type: text/plain; charset=UTF-8
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>
+In-Reply-To: <axChL0Zz1JvUSIGf@jpoimboe>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Cc: <peterz@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>, 
+	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	<hpa@zytor.com>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] x86/unwind/orc: Read the CS slot without KASAN checking
+Date: Thu, 3 Dec 2026 11:39:59 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,47 +64,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf] libbpf: fix return value on memory allocation failure
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179626920500.2339381.8804018354441726136.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 03:40:05 +0000
-References: <20261202180700.3830233-1-bgardon@google.com>
-In-Reply-To: <20261202180700.3830233-1-bgardon@google.com>
-To: Ben Gardon <bgardon@google.com>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, roman.gushchin@linux.dev, laoar.shao@gmail.com,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b10e49e+b50d7e+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-Hello:
+Hi Josh,
 
-This patch was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+On 12/3/26 6:54 AM, Josh Poimboeuf wrote:
+> The fix itself is fine, but the comment is worse, please leave the original
+> comment intact.
 
-On Wed,  2 Dec 2026 10:06:59 -0800 you wrote:
-> From: Roman Gushchin <roman.gushchin@linux.dev>
-> 
-> bpf_map__attach_struct_ops() returns -EINVAL instead of -ENOMEM
-> on the memory allocation failure. Fix it.
-> 
-> Fixes: 590a00888250 ("bpf: libbpf: Add STRUCT_OPS support")
-> Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
-> Acked-by: Yafang Shao <laoar.shao@gmail.com>
-> Signed-off-by: Ben Gardon <bgardon@google.com>
-> 
-> [...]
+Thanks for the review. I'll keep the original comment in v2.
 
-Here is the summary with links:
-  - [bpf] libbpf: fix return value on memory allocation failure
-    https://git.kernel.org/bpf/bpf-next/c/95d104a5e26f
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Gongyi
