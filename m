@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319565;
-	b=LZBpOowsA7q6pmuqHuhfVIhknb8gNBovoUOqqzSLtQGFOlYbVWjXRwyeh3JZqlSD/SI3
-	 DlJdTMdXlQcYU/YUX20CrJoW80jwToXS1Abf6xKkN3IczOz9K5rAen7bDSoxNO4/bIJUz
-	 cKfSmm1AUR+4b618CdO4fj+EDdbLCAEY9k4tIp5TgYdGKJEXVfghHtoolpW55IpfQy+/j
-	 LyDGRovo8OSIy+TgZyS2L1e2a+ZYxdPVHas2UEe67bx9tIblMuyLfsZcy5BotJWDJ3i+X
-	 KOxspqfNqc7wtIEd/NpD6OA8BVt9DEp6n1oO0KNPq5m4uxaAJq1Fi0yAUL+UBrNNykw==
+	t=1796319594;
+	b=TbiyV36U5Nq+74YvsNNh8RfLp0+xOgAg8UFpqn734uSpbpp7PA4N7AbTyLoOgrgTrrIE
+	 RTBqrWV4fc7ZuKx/dgHJI8H+lcr6Izq21q/5Z/AxyPZZjg7lTudnKoB3juJBsh9IP4SO5
+	 zV1QZ9iQ/19DRb2IKBXfzbKizKc9/gtav1Rd7xCJatHXPdt29QlUaCd90jBHtzEj3mO8b
+	 yNmvYB6wl4STiSxuY5eHT1Tl9jsGOhzhI3UHfv3qeD6XHlmRabDBzoL1Yh4Si0cuNg7dN
+	 4sqL07goz46y2IJaSAwBLl9zzDgwa00lYpBZwj7ILZqthAUlDkMfIOHv+y7P2IaU4mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319565;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8DmVDO18Bz+1u6sYNTTXTi5nWbtePqmvGw44gWrEmyo=;
-	b=zJoMCJ3e8LPWB1tjU7HWB0OPkpqlRew6skZ7baTj3Ldw7VJgdMFKWJsIez54CfL00ajH
-	 avldPNk5hVRMgFobtjl+a/ueUs5s3ruSQL6AvkyoZbu9NDRCFXy0YiywH3vwLg7RecQqB
-	 e5y4h+uO/kxQbaA53D8+jteG+RxO7hkgB1ybMqxGJkaOn2fle0zQ8ZIsfm1inLtUsVPy3
-	 1g5sQm8AEVIZXQOLHyuzSLxJ8teG7hAw76dKR0ReGg4OwZbXZAjGxSnH15B2g+Mg/AXRK
-	 kyHUCR7XJEj0oV3No8rS1/zyDEKInujttFavWAh8cl4ARqsaDbEK0dMaiM6A4j7/kCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319594;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OnqpdyhESKIDEev66tOX8dFiZucGe3NhMTlL36dw5ac=;
+	b=L2WYkF3idbNL8M2r+sss/WG9AcNutwyIEv0lZs+LPd3R4JjQaWL59P+0HJzy3ccWXNEO
+	 roV/QqR5Uo2tsmQSJ1VWaHJAR0qA2NdaGtFpq2ff+r5XN62dtJz3UBjgGJJNvUx7SlHHk
+	 2oxvQMyaqH7dx+lgcAHznabRsr7O0bK+mkEaJn2KQJa+e++oqyN1OIhC/XGR8WVby7ux0
+	 GPE2FhAhqqDq0+FcEnqPjucoaYx//8BRrbLJYxJr1RHoH9qRlEuBkpIAC5Ji3bAWd7JGZ
+	 pbRGQVL+BBbRtkfkipmoimvk35pyPCPywITszPb3om84GN5ffgxCsi7sSCAB/V5bgzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EICCBDeP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTva1xRr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F96606A322;
-	Thu,  3 Dec 2026 17:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A70606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:39:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EICCBDeP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01CFC1F000C1;
-	Thu,  3 Dec 2026 17:39:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTva1xRr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5B81F000C1;
+	Thu,  3 Dec 2026 17:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319565;
-	bh=8DmVDO18Bz+1u6sYNTTXTi5nWbtePqmvGw44gWrEmyo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EICCBDeP2UnbVo++VSSV4vB/eQXvRZ8GPj/yb8tstIsL2gx0lwMQ8qVOgKOyB+UKw
-	 LIXyp1PDnROKV7XXPITqBrVxCtaSSjST3/CFMWih+zi0EGGvXMOUiRSEXStd/jZQV6
-	 uQ1Ylxn1Caac1JQ9CUBxLDiiSaXFGKrb3/5STddekFcjxwPyWIQB061iLpFvilV2W4
-	 H17Itly9/FLZqXmut3mLOayu/c5Ptmd+haOkikScgl275Ou2wCpH07F37pae+7cRZM
-	 1S2M3a8v+LqULXp15FOc9RWvAdO8s4U9WXkwi4D+rPtdootuaUSSi/DCEW/N2ngiFq
-	 ly6jQJ0CKqayQ==
-Message-ID: <sashiko-outbox-248271@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 28/39] sched/deadline: Cancel the replenishment
- timer with the parameters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <a964d363f461144804e77eacf4f137ef295041fc.1796296313.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <a964d363f461144804e77eacf4f137ef295041fc.1796296313.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:39:24 +0000
+	s=k20260515; t=1796319593;
+	bh=OnqpdyhESKIDEev66tOX8dFiZucGe3NhMTlL36dw5ac=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=mTva1xRr4FFUebH22u0Sjo8hpd3Ym5jiah3Vw27JH88xR8i+5jRC+MwzpsAZWpPvc
+	 dQ3oM3Z9Bza3wCU6hXvCO9HKdAVsEiTlR2qtRhTMzSUZYTu4NtB0yfL9LNVsdYvPfL
+	 INi5pxFrdufnkHvNRoNSUZcJvZyUqqRTzRO9s9yo1xhyi8InJq9q0MvfmgyVA0jHLr
+	 WhOBCScEXTCsLSubOOcLRlheEoADaZjZJ7UJXdJtgdAyAChCASV1hziuXmNMssiGrO
+	 AXO8qt9VEG1p2p59ivhrcG6XhVHs2jc7Gwik6KpkexkMXZV3ZhSsSG3QPu8isL6POw
+	 lFFZ++pCWdqQA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 53963CE06FF; Thu,  3 Dec 2026 09:39:53 -0800 (PST)
+Date: Thu, 3 Dec 2026 09:39:53 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>, David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from
+ the oom killer
+Message-ID: <d67a9553-e1db-47db-b6d2-203617c988cb@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202095450.296675-10-mhocko@kernel.org>
+ <20261202212147.379270-1-mhocko@kernel.org>
+ <axE2JCDKYtHkXh0r@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,176 +67,173 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axE2JCDKYtHkXh0r@gremlin>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] sched/deadline: double dl_release_params() wipes constrained
-  task deadline
-- [Medium] sched/deadline: switched_from_dl() zeroes preserved
-  constrained deadline
-- [Medium] sched/deadline: dl_task_timer() leaves phantom deadline on
-  departed task
-- [Medium] sched/deadline: dl_task_timer() misses stale callback check
-  when boosted
---
+On Thu, Dec 03, 2026 at 12:24:37PM +0000, Lorenzo Stoakes (ARM) wrote:
+> OK so for this one I think worth bringing in the big guns, i.e. Paul :)
+> 
+> On Wed, Dec 02, 2026 at 10:21:47PM +0100, Michal Hocko wrote:
+> > From: Michal Hocko <mhocko@suse.com>
+> >
+> > OOM victim could have released quite a lot of memory through rcu_call
+> > path (e.g. page tables). Call rcu_barrier before setting MMF_OOM_SKIP
+> > on the victim to wait for those to execute before the oom killer is
+> > allowed to pick another victim.
+> >
+> > Also move MMF_OOM_SKIP in exit_mmap path after page tables are freed
+> > to capture as much memory as possible to be freed. This is safe from
+> > the forward progress POV because oom_reaper will run concurrently in
+> > case the exit path gets stuck. We are going to see less memory freed
+> 
+> Ah OK sorry I only just read this, but commented below.
+> 
+> How certain are we of this though?
+> 
+> Both calls have no timeout and both take rcu_state.barrier_mutex I think so I
+> fear that actually we _might_ have a forward-progress issue here?
+> 
+> Have you been able to somehow pressure test this? I hate to say it but AI is
+> pretty good at coming up with this kind of thing and iterating on it.
+> 
+> We should definitely tread carefully here anyway.
+> 
+> > by the oom reaper because it cannot tear down page tables directly
+> > but that should be acceptable.
+> >
+> > Reported-by: Chris Mason <mason@kernel.org>
+> > Signed-off-by: Michal Hocko <mhocko@suse.com>
+> > ---
+> >  mm/mmap.c     | 19 ++++++++++---------
+> >  mm/oom_kill.c |  7 +++++++
+> >  2 files changed, 17 insertions(+), 9 deletions(-)
+> >
+> > diff --git a/mm/mmap.c b/mm/mmap.c
+> > index 4cb18b217048..0b19c720473a 100644
+> > --- a/mm/mmap.c
+> > +++ b/mm/mmap.c
+> > @@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+> >  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+> >  	unmap_vmas(&tlb, &unmap);
+> >
+> > -	/*
+> > -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > -	 * killer will only skip this mm if it's already freed all it can.
+> > -	 */
+> > +	/* Free batched pages during unmap_vmas ASAP for oom victims */
+> >  	if (mm_is_oom_victim(mm))
+> >  		tlb_flush_mmu(&tlb);
+> >  	mmap_read_unlock(mm);
+> >
+> > -	/*
+> > -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+> > -	 * because the memory has been already unmapped.
+> > -	 */
+> > -	mm_flags_set(MMF_OOM_SKIP, mm);
+> >  	mmap_write_lock(mm);
+> >  	unmap.mm_wr_locked = true;
+> >  	mt_clear_in_rcu(&mm->mm_mt);
+> > @@ -1334,6 +1326,15 @@ void exit_mmap(struct mm_struct *mm)
+> >  	free_pgtables(&tlb, &unmap);
+> >  	tlb_finish_mmu(&tlb);
+> >
+> > +	/*
+> > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > +	 * killer will only skip this mm if it's already freed all it can.
+> > +	 */
+> 
+> Shouldn't we say this is paired with oom_reap_task(). Is it right to say that
+> Paul? :)
 
-commit 3ee57a6bbb822d45131cce62988fa9cdd9ab1948
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+You could say that an rcu_barrier() is paired with every callback function
+that it waits for, and also with every call_rcu*() invocation that queued
+one of those callbacks.  I hadn't really ever thought of it this way,
+but it might well be useful when documenting and analyzing the code.
 
-sched/deadline: Cancel the replenishment timer with the parameters
+> > +	if (mm_is_oom_victim(mm)) {
+> > +		rcu_barrier();
+> 
+> So this is a fairly heavyweight barrier I think, it waits for _all_ in-flight
+> call_rcu() callbacks to complete.
+> 
+> Reading the rcu_barrier() code briefly suggests it does a _lot_ there.
 
-This commit cancels the replenishment timer alongside parameter release
-in task_non_contending() and inactive_task_timer() so a task re-entering
-SCHED_DEADLINE does not inherit a stale timer from its previous
-reservation.
+Oh yes!  ;-)
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 081c5812a063b..82066b2402a95 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -781,6 +781,7 @@ static void task_non_contending(struct sched_dl_entit=
-y *dl_se, bool dl_task)
->  				if (dl_task && READ_ONCE(p->__state) =3D=3D TASK_DEAD)
->  					sub_rq_bw(dl_se, &rq->dl);
->  				dl_task_release_bw(p);
-> +				cancel_replenish_timer(dl_se);
->  				dl_release_params(dl_se);
->  			}
->  		}
+For each and every normal-RCU call_rcu*() callback that has already
+been queued, it waits for that callback function to complete executing
+after having been invoked.  Among other things, this waiting time might
+include up to (almost) two normal-RCU grace periods.  This waiting time
+might also include the invocation of millions of RCU callback functions.
 
-[Severity: Medium]
-Can switched_from_dl() wipe the deadline that dl_release_params() just
-preserved for a constrained-deadline task?
+These are extremes, but they could happen.
 
-When a queued constrained-deadline task (such as one that called
-sched_yield()) leaves SCHED_DEADLINE past its 0-lag time,
-switched_from_dl() calls task_non_contending(&p->dl, false).  That
-cancels the replenishment timer and calls dl_release_params(), which
-clears p->dl.dl_runtime to 0 while keeping p->dl.deadline.  On return,
-switched_from_dl() then executes the boosted-task cleanup:
+> And this is a super sensitive point - will this always result in forward
+> progress? Could it be significantly delayed?
 
-kernel/sched/deadline.c:switched_from_dl() {
-	...
-	if (task_on_rq_queued(p) && p->dl.dl_runtime)
-		task_non_contending(&p->dl, false);
-	...
-	if (!p->dl.dl_runtime) {
-		p->dl.deadline =3D 0;
-		p->dl.runtime =3D 0;
-	}
-}
+Normal grace period latencies tend to be in the tens or hundreds of
+milliseconds.  And RCU CPU stall warnings happen when a given grace period
+extends for more than 21 *seconds*, so long RCU grace periods can happen.
+On the other hand, grace periods this long are (and should be) treated
+as bugs.
 
-With dl_throttled cleared, the replenishment timer cancelled, and
-deadline zeroed, re-entering SCHED_DEADLINE before the next period
-bypasses dl_check_constrained_dl() and grants a fresh period, exceeding
-the task's admitted bandwidth.  Checking !p->dl.dl_runtime before
-calling task_non_contending() (or using else if) would preserve the
-deadline.
+> Are there any lock dependencies that could be problematic?
 
-> @@ -2630,6 +2631,7 @@ static enum hrtimer_restart inactive_task_timer(str=
-uct hrtimer *timer)
->  		}
-> =20
->  		dl_task_release_bw(p);
-> +		cancel_replenish_timer(dl_se);
->  		dl_release_params(dl_se);
-> =20
->  		goto unlock;
+Given that you are asking this, I am assuming that if this rcu_barrier()
+gets stuck, reclaim also gets stuck.
 
-[Severity: Medium]
-Can a racing inactive_task_timer() call dl_release_params() a second
-time and wipe a constrained task's preserved deadline?
+You are not allowed to acquire sleeplocks in RCU callback functions,
+and you are not allowed to hold spinlocks across an rcu_barrier(), so
+at a high level, no.  One theoretical problem would be if RCU allocated
+memory while doing a grace period, and the call to rcu_barrier() blocked
+the grace period that its callback functions were in turn waiting on.
+And there might be something like this that could happen when a CPU
+was coming online for the very first time, especially if that CPU was
+a rcu_nocbs CPU, which needs kthreads to be created.
 
-dl_release_params() is not idempotent: the first call clears dl_deadline
-and dl_period to 0 while keeping dl_se->deadline, so a second call sees
-dl_is_implicit(dl_se) as true (0 =3D=3D 0) and overwrites deadline with 0.
-This can happen when inactive_task_timer() is waiting on task_rq_lock()
-as the task wakes and leaves SCHED_DEADLINE:
+No locks involved, but self-deadlock nevertheless.
 
-CPU0                              CPU1
-----                              ----
-                                  __run_hrtimer(inactive_timer)
-                                  inactive_task_timer()
-                                    task_rq_lock(p)  [waits]
-task_contending()
-  dl_non_contending =3D 0
-  cancel_inactive_timer() =3D=3D -1
-switched_from_dl()
-  task_non_contending(..., false)
-    hrtimer_active() =3D=3D true
-    dl_task_release_bw(p)
-    cancel_replenish_timer(dl_se)
-    dl_release_params(dl_se)
-      dl_deadline =3D dl_period =3D 0
-rq_unlock()
-                                    [acquires rq lock]
-                                    !dl_task(p) is true
-                                    dl_release_params(dl_se)
-                                      deadline =3D 0  <-- wipes deadline
+So maybe make that rcu_barrier() execute asynchronously?  And/or do a
+synchronize_rcu_expedited(), also asynchronously?
 
-Clearing the preserved deadline lets the task bypass
-dl_check_constrained_dl() if it re-enters SCHED_DEADLINE before its next
-period, exceeding its admitted bandwidth.  In addition, when
-zerolag_time >=3D 0 while inactive_task_timer() is running,
-task_non_contending() releases bandwidth and cancels dl_timer before the
-new 0-lag time.  Guarding dl_release_params() with an early return when
-!dl_se->dl_runtime would prevent the second call from wiping deadline.
+> > +		mm_flags_set(MMF_OOM_SKIP, mm);
+> > +	}
+> > +
+> >  	/*
+> >  	 * Walk the list again, actually closing and freeing it, with preemption
+> >  	 * enabled, without holding any MM locks besides the unreachable
+> > diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+> > index 6ff1e93ec6e3..e0c2e3e647aa 100644
+> > --- a/mm/oom_kill.c
+> > +++ b/mm/oom_kill.c
+> > @@ -628,6 +628,13 @@ static void oom_reap_task(struct task_struct *tsk)
+> >  done:
+> >  	tsk->oom_reaper_list = NULL;
+> >
+> > +	/*
+> > +	 * Make sure that pre-exising call_rcu users will get a chance to
+> > +	 * free up memory. This might have been exiting task itself as well
+> > +	 * so call this before we hide the current victim from the oom killer.
+> > +	 */
+> > +	rcu_barrier();
+> 
+> Similar comments here. Paul what do you think?
 
-[Severity: Medium]
-What happens if dl_task_timer() fires before inactive_task_timer() on a
-departed constrained-deadline task?
+If this can block reclaim, same comments as above.
 
-Suppose a constrained-deadline task overruns its runtime (runtime < 0)
-in period [0, P] and leaves SCHED_DEADLINE before P.  Its 0-lag time
-falls after P, so dl_task_timer() fires first at P; seeing !dl_task(p)
-and dl_throttled, it calls replenish_dl_entity(dl_se) and advances
-dl_se->deadline to P + dl_deadline.  When inactive_task_timer() later
-runs at the 0-lag time, cancel_replenish_timer() is a no-op and
-dl_release_params() clears runtime to 0 while keeping that advanced
-deadline.
+Assisted-by: An allegedly well-trained biological LLM.  ;-)
 
-If the task re-enters SCHED_DEADLINE during (0-lag, 2*P) without ever
-having run in [P, 2*P], it is given zero runtime and throttled for an
-extra period until 2*P.
+							Thanx, Paul
 
-[Severity: Medium]
-Does cancel_replenish_timer() handle a dl_task_timer() callback that is
-already running on another CPU?
-
-cancel_replenish_timer() calls hrtimer_try_to_cancel(), which returns -1
-if dl_task_timer() is already executing and waiting on task_rq_lock(p).
-Because __run_hrtimer() already cleared is_queued, a subsequent
-start_dl_timer() for a new reservation R2 re-arms dl_timer while the
-stale callback is still pending:
-
-CPU0                              CPU1
-----                              ----
-__run_hrtimer(dl_timer)
-  timer->is_queued =3D false
-dl_task_timer()
-  task_rq_lock(p)  [waits]
-                                  inactive_task_timer()
-                                    cancel_replenish_timer() =3D=3D -1
-                                    dl_release_params(dl_se)
-                                    rq_unlock()
-                                  p re-enters SCHED_DEADLINE (R2)
-                                  throttles while blocking ->
-                                    start_dl_timer() [queues for T2]
-                                  PI-boosted while asleep
-  [acquires rq lock]
-  !task_on_rq_queued(p) is true
-  replenish_dl_entity(dl_se)  <-- premature replenish
-
-If the PI donor then deboosts the task before T2 and the task wakes up,
-it runs with unearned runtime while the newer dl_timer remains queued,
-violating CBS bandwidth guarantees.  A later patch in this series,
-commit "sched/deadline: Keep the debt of a task across a change of
-parameters", guards the non-boosted case with a dl_next_period(dl_se)
-check, but skips it when is_dl_boosted(dl_se) is true, leaving this
-sleeping PI-boosted case exposed.  Checking hrtimer_is_queued(timer)
-under task_rq_lock(p) in dl_task_timer() would reject any stale callback
-once dl_timer has been re-armed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D28
+> > +
+> >  	/*
+> >  	 * Hide this mm from OOM killer because it has been either reaped or
+> >  	 * somebody can't call mmap_write_unlock(mm).
+> > --
+> > 2.56.1
+> >
+> 
+> --
+> Cheers, Lorenzo
