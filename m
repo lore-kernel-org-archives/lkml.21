@@ -1,126 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318968;
-	b=S9vMsP6H3qjq1LAE4f/XpiywAqNjIwpVgo3RgFsLPqS7mHhBgQaLugLWFhHH8C+F/f3V
-	 hCr95jIPkiDUq+ypQRa31uM0WzNXk52eB/9SrMHxMfjmg8PQOPxSouHHOTKI8EbWnw2JO
-	 w7dBOzyvlrIdqO7qnO2us62BGIG5OpxrB7yZloZ8WujVQi4T0IyT7Ww/mx3pj6XRy45W9
-	 M7haeYPyX3mZ8M7RQwFnjZeR/hn2keWpiaMg4EQEYgf5aPRVEU+rur0OkIK4eoghBAPA1
-	 Iw8wHgyqFSgld1zIpyEtaPTksHNrofJkL/f+JceBmW5C7Q8Y03ZH8lQf39BpWTg+MlQ==
+	t=1796318985;
+	b=XpBFshpI2RPfDe7rRj3M5Qh8a6uEgkTa4bvqteyAIFeKiypTMXyL4RUpavM4j+01QV76
+	 xyKg00Tk6QCdCCktQ99XAwaD1+dyKbM7PbxsJL1Fc69akYvmiOKoI6J52Xc2EnFiMRCpZ
+	 QwudxxBWf9MEHVhtifKpqFmHcEUDvlNjlP6V3hMCT3a5APMe/wOz1329F51zTkbrucg90
+	 ujhf21bio672iiYC6esaweMz7WTiVZI1MAQ0tsMF594La96ZEVgrsPBvrl3GugLAgOht+
+	 1iEW2r7Pq4SOWuT6jAUxmLNppLJmeDy//bjNPiEN3RELYzQdDrvPk77X/9AxO3YX0bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318968;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=;
-	b=OS/xeCDABzSRy7PkdL4nSv4Py/yJL5LLaBCZZpFgT5ELEzysBSb93gZLh/v4JlfaCFmU
-	 hmY2aSjovPQjNa7dBDD3N/mgbytoPMsL8AbAU2SKQJk8644pew8kk5FNlJA/G+xNKqz6h
-	 Cs+N/5N4ulHMxJG6XMNoivRirjnvV/PHfCBCoZPFvTx23nFgWNlxOw49SV442lyfxYw9E
-	 1+YziTbH2BdHEC5ifMFNPyzOfW0Oy7MQUfVoiTTl1mCNAMRwUmM8DZTpVRGrVtxQwFCij
-	 vhbE5FXI4VAl5QOq0SanUTv1mLwi20SJbhh4m9OWulLf7r3hgTFpi6aFvyMMaq8fxtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NpTaSepXGDe6PW8eVUP0hIUnGK0mdwjSTjlfTuXDxEI=;
+	b=1FSn01i77bf/3WhIOer+m701M77iaChHCvEcUTZZSDcw7D2LjtYa9V9llZUAiZNXDh6k
+	 TL7BgYGt2sqdAYr+WMaktRV8VtrtogV496iWWClLI+YKhMIbigLkd4htaZ8iIxpbzpU4M
+	 e3GtqI9gmOkdTiQp3CabE0oOWwUPYCYLuVpC8Q5QaxsEo/Gat5+vA7ZafvSzawPFwvJ2a
+	 DoGxJix8n1LN1iyjUz0piZK8g3Oh9P/EtWKM6Bxo0pKqSWHGvbnQO3mheL+iyFaTSF8y2
+	 nLZ+WBpLWVd9ezlkKvFzXIwPsDFnaNrKqc/ihx4QpannTVaozGsqtxNNvAH7fHtls6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="d1La/KmL";
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdTLbsG9;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC94606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC94606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA61C606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA61C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=d1La/KmL
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B838F7A012E
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:29:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 12:29:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796318965;
-	 x=1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=
-	VGc4+yN2Zw3FquNyAFHfqeBBEiZ6fE6m1G1FUTSp91XuYRUEp89nLzmpcZDMfOVs
-	8eUdMiBYJqDGpHPN/509cDfTQOgkMpKM8wQh3QtrI0kkOV7vJ29b1x/D+gFU5gzy
-	A2liSINmSHNw/Hz5MtkWrbe1kU/l1QSQL+0sgRHNrGUc07ff49YLqEQCT3S3Z+Qa
-	oROZK4eqy8pn3VxOifmfUlfB2HIA4uiX0hpXcW0cK/VT0GNc0+p3dGPZfOq5Wb77
-	hWKsFwxC9A/vGb6Z9GTxeIpk6B+0Lc13GO4Of59Cb7+RSj/AH5/BF13vlpoQNdQi
-	q3wrfWP+IzXhTnaZ/TK4xQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796318965; x=
-	1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=d
-	1La/KmLhxNgAux8Myo7X1SQXRjPcgLPVHkx7XMnH9BXwLX7EYwTrNi/RuvVTO13r
-	az9qNG1MFmOPJSDU8qIWZQJ7wStU9/iFzBiRSLblEetzq2Mb56S/71td3J5fKZdq
-	oMi0rqRRRgDTLWdXk03ymSrnH0G5KYq/eExuOs3IgEYL3JzIwGX7Ozk8p9iAGP7Z
-	mM42PL7BVqPiM73NbHg1ATfc2DM9xL4J95pctiQr+UKFmpxwVLAukD9K4fYMcZzf
-	ohXwTil9h65ZWgLq7+9eun4/GVm8rYfrjYkYxV0mGvqmk6Ss8ZvgqEUrGzE67Cod
-	EEtSlILF6BzJ0EsISE+3w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796318965; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:AFwX1dWWoKifZuDmPLg90aIoZDsouO8UjxKXtY4YzRTCLTJ
-	9+Lfh0UvsA3/RXP/y7lxzKU5wOc07mjhW/FEguoKxe4cSJrZPY/UAQiI9b3ZaPyC
-	mBCZM7c56efcn4A7+DJ6Kw+Xb9PwawErFhrzIC6fL5JQSNuFhjn7xJnc+vAwHTwm
-	AKsmZOGitAbysG9FyBRng9B+P8B889oFUKjU2NXl74NZRmpCiX8VNVz67+Jq7nX7
-	QRVxOS13xHBh8wztIiEdXz02p4zAj5khcf9QC2P3CmNpeq2yoyaASC9KIOnbw+6q
-	kBXsasGqLHHFz+T0VDkaOkmu9H2EtdrFKwmkjPg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mzpoZGq48JXPGLRAf3VOSrAVUzD2wUDR0Y2CVFHMbtQ=:NvTTgRN9B8L4rlfq1gXId0LrHyodd22ItBjpKQo6uT0=;
-X-ME-Sender: <xms:9KYRazUGnibz-xUWqxYgFe3rHdHIzF_seC2qlM8jGHF5ZEmbRlSpwA>
-    <xme:9KYRax_BImxiOwX43Wo3_9zqyDE4FrwAE9Teo0hfl8PLmYDDx-AqnGBWZILL2b0p7
-    JjSSbD_J75N96QPKBlJ188HD-QK3eceQV0qTS2IvcZytb-P3jzFHHrD>
-X-ME-Received: <xmr:9KYRa7o10qv3B8PA4YtiqQ39yTwBFVsLB0ct1cL0iENmpii-VDt08F1y1nlaLnkyz7OZoZtrS-Re4By8Wy0>
-X-ME-Proxy-Cause: dmFkZTFkPidiWVZSrLZFycZG9fF5FypzypnlGjHveUc5AX+9219wASrFOa+JouFp/17R9+
-    Ft5/ZGWUEwbUuz0B0W1Vgp2kn7YINlsV9bvjyAZUuN70VBCQUpZfrziftKd7HKBLkgks8/
-    B1Zr9G1y3Jk141BZg+GsWiUedXmkq1aGR8/mFeJeKwRstJXAqxlXnR3BOdp2bdSKLfLupz
-    nuL8eC8Vp67e9PRdoQt/GOjy5XM3CG5YV69H23CalUXc2mSBWPz50ZoUvFPxwpM9JSKCW9
-    2s23Fs44JYt+l2oP4SCy9YLK5W9kc/+giAYXgtydc+IVDGVzkH4tPj70pVv2TxuUFN5PhR
-    bSR7Jf2X8I3SHmH204B4ebHT9ESVHe2o4DWzLWNFP4gU6o05yKpiOAmIBvxT0xdGy8lSfi
-    0S5CdzvhICFb40Oyav4sWFf1fFPqjRb6piyflJwwExn0yyT9OKzITObw6hu2DxBiTr4oJF
-    h33qOaxaQnmtsqmWuAiXXkSg3uB+HI0m8kwAzTyqHUhIsBya8unnqfRIlYhLBVMZ5TKcUm
-    Qv7Mt9W16cGr0vxU7BEu84D2Zyt4gYF7N4KAqDDBp32p6+T4UwBQ3dvIjJa3mZDz5CPyXz
-    a1lOMxFwtn1ISQNifewK4oy1A6TwNXVNKD7R49NvYeP+CbELyPWQd8aWxOZw
-X-ME-Proxy: <xmx:9KYRa8Kbqz2feUDN6DNYcHed9QzL38SxrRJ2fSDaxbnxByL0EBycnw>
-    <xmx:9KYRa2Oow9t4TUowXtCewci5EACO4c51H5vLHzmNIqWo3-nPSvs6jA>
-    <xmx:9KYRaxrwhX7SdlvUgSMM2TnrM7FThbOynY2Q_KWtfV0Fsnp01ch0SQ>
-    <xmx:9KYRaxJ6pJKLVQsxilDkyfL6wg6Qv-CKMMzPElrel80d49nW4jolaQ>
-    <xmx:9aYRa3_t3M9Nip3hiKbwuiKVMDQhABuNFxeJXAY1q34EeMbu41-peei1>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 12:29:24 -0500 (EST)
-Date: Thu, 3 Dec 2026 09:29:23 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, iommu@lists.linux.dev
-Subject: Re: [PATCH 0/3] dma-debug: skip irrelevant buckets for partial syncs
-Message-ID: <axGmK54eeH7A436k@devvm8761.dkl0.facebook.com>
-References: <CGME20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f@eucas1p1.samsung.com>
- <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
- <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdTLbsG9
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f048476ab9so1103795ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:29:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796318984; x=1796923784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NpTaSepXGDe6PW8eVUP0hIUnGK0mdwjSTjlfTuXDxEI=;
+        b=SdTLbsG9Z2cceZe9wpl5GOE1tFfecdHmTUrlR/QE53hEKkBeWiQOBChlxMsUZrecjA
+         dQTKVH4RdCJ4VAoImIL9KIuCQyaaNUYqR8W2B1fhxlsiotPea78J8L0PW3ULvujeAuO3
+         55rMxgs2fKeo3Pe4hMNnW0Tk/IfBuo/Vu/mJR3KXz7utUrEohcajSrt1/lQeXmZAREl3
+         2cN1oWsYlH97P0Ev/bnDBTYrRm3VUhJw8Z97vRI1Z+j08UkjH+O4yaTtgi/wrTdPXDCw
+         xuWEE3CJm5bBSm5ZzyzEfsLlLDsTHlPfTIXfoQmvvbtjSPBP1LPzPRecAaDpOw020EV8
+         a7lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318984; x=1796923784;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NpTaSepXGDe6PW8eVUP0hIUnGK0mdwjSTjlfTuXDxEI=;
+        b=mkJ7i2+sdvfUptsbBKyxPXGWTkq5vNa5omabuciUJylYD/uZOzBD3puM+wwxJ+QYXa
+         BG2ZxpkwHMBK3hgz8XqL1K7LS3rfsK/kYKkIPDSswM/taA4BFK7lQhdN9NyblaYK45HZ
+         Py5dOcaiMBo5SPgenIfZcJPrV/IPezacuYon7NHArfKZm8mAt46xP+qRXKAxKACWFXrz
+         boKrXdi7wNYZbqL3rSVbWBI7y8Yne4FsQAvUJLLG4FWY4TAcPp8v+HwoaSxZhfkkuao8
+         IwPedRcgnAbx0541qijv4JiytBS+jEGBomcNRwRZdl9qTkKhS5aM8eJj+l2iTGqRooiF
+         vkDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEXnGbeiQIVZDa1yohnZurE49CiOtfKmcBosHZzBV4tv9G0tC6DbSrnIvJCK6Iw9Ewcw87nR+NFOQ7SyxU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JbgP7FOsVY7kB2ST/THx2S5KOt5qmp5TYSt5QpGZ0mLBBYnGy
+	PI3ydEW0hosam3X/A1PwkwHgMEgKMvZz/vNJprw2D71z6WrhP2d7oRUnc/tRQIU=
+X-Gm-Gg: AZFdTZeU6DlDXokG6xSpk36fRoYe3h4PKow7NoLgdDVeuPByt7jDiMV+2YcjHWgqm4+
+	pbhWKqplKH9pEzD21/xaA7yN//3Q/sXVU95ABvbSRiTb1mgvazH17vQTdsJmXVTnsG16TMqrcx0
+	rDAKVabjAqk+42dxLuTkqN+7lCJ7t0mEL+ZCxvDBvGrDBkBD3YN+I26YMobEL6YN4KKpVfspd8L
+	w+2aYiE2lWLMdR8gEP+GC02vPVMaQqpxLd3wB3r8b3v8mLeKcrLrpObdH5SzBA5Md/BNHn1tifx
+	/ivbO0S2aebPsWzfMWn6UlvGkbG0nzVU5OUi4nuI+JIQYUwJw6nEKFLozoyWYQqUoe66X87k97N
+	UBNsLE1CppXGgYvKkyPtX9ExXbzrj3A49zOjP7pyTAhuMuGYBLo5iagoOEwVKDF1Rcjg2M5aYDH
+	ap2Cd3c2Dk7ON5v1yt/sXyg69Qyoff1iw7HB1dcy02eD/66y8IThmVyC4ZXG/aE9Y/LEkCZ0IqT
+	FZbBgpwjuSVHsaU3USzfASKNRa/doxWsI+fMTS1i52beIQhpTdjIFILF3aYsp7MzUtrNj2g1wFo
+	CQuZO0JU53TPYZAmUCJqPmF/u9OTdbFmDHzs37nNxA==
+X-Received: by 2002:a17:903:32c3:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f065762a04mr508391665ad.19.1796318983870;
+        Thu, 03 Dec 2026 09:29:43 -0800 (PST)
+Received: from CONGTHANH ([2405:4802:703:8c30:8dda:609b:7346:d02d])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1f42sm225040105ad.25.2026.12.03.09.29.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 09:29:42 -0800 (PST)
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	mfd@lists.linux.dev
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Peter Geis <pgwipeout@gmail.com>,
+	Quentin Schulz <quentin.schulz@cherry.de>,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] mfd: rk8xx-core: Leave a warm restart to the next handler
+Date: Fri,  4 Dec 2026 00:29:34 +0700
+Message-ID: <20261203172934.130136-1-congthanh.ml.2509@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,45 +98,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
 
-On Thu, Dec 03, 2026 at 01:17:34PM +0100, Marek Szyprowski wrote:
-> On 10.11.2026 22:36, Juanlu Herrero wrote:
-> > Make the ZCRX area size configurable, skip DMA debug buckets that cannot
-> > contain a partial sync, and add KUnit coverage for bucket bounds.
-> >
-> > Earlier Fastio ZCRX registration means with DMA debug enabled:
-> >
-> >   driver   pages    before     after      time saved
-> >   mlx5      65536   4.720 s    0.942 s     3.778 s
-> >   bnxt_en  131072  10.658 s    0.556 s    10.102 s
-> >
-> > These runs used an earlier patch revision and workload. Later
-> > SG-controlled CX7 runs showed no overall registration gain.
-> >
-> > Validation: KUnit with KASAN/lockdep, W=1 build and checkpatch passed.
-> >
-> > Codex assisted with implementation, review and validation.
-> >
-> > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> 
-> 
-> It took me a while to understand this optimization and indeed it looks
-> correct. I would like to take the whole patchset to dma-mapping-for-next.
-> Any objections about taking also the first patch via my tree?
-> 
-> Best regards
-> -- 
-> Marek Szyprowski, PhD
-> Samsung R&D Institute Poland
-> 
+On RK809 and RK817 the restart handler sets DEV_RST, which restarts the
+PMIC. It is registered at SYS_OFF_PRIO_HIGH, ahead of the PSCI handler
+(priority 129), and it runs whatever the reboot mode is.
 
-No objections from my side, but I can also re-send the dma-debug changes
-separate from the zcrx selftest changes to make life easier. Jakub and
-Paolo what do you prefer?
+On an RK3566 board with an RK809 this loses the log of a panic. After a
+restart through this handler, by reboot or by SysRq b, /sys/fs/pstore
+was empty, while the vendor kernel of the board, which restarts through
+the firmware, kept its console log in the same ramoops region. Asking
+for a warm restart after a panic with reboot=panic_warm does not change
+that, as the handler does not look at the reboot mode.
 
+Return NOTIFY_DONE for REBOOT_WARM, so that the next handler restarts
+the system. The default mode, cold, and the other modes still restart
+the PMIC.
+
+The PMIC restart came with commit 56f216d8efbc ("mfd: rk808: Add reboot
+support to rk808.c"), whose submission noted that psci-reset was not
+reliable on RK356x at the time. This change keeps the PMIC as the
+default and only leaves it when a warm restart is asked for.
+
+Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+---
+I used Claude to investigate the issue and draft the patch and commit
+message, and Codex to review the patch.
+
+RFC: Peter, Lee, should the driver leave a warm restart to the next
+handler, given that on some boards the PMIC may be the only reliable
+way to restart? The v3 notes of 56f216d8efbc said psci-reset on rk356x
+was not reliable until the rk356x TF-A source was released. I have not
+yet tried a warm restart on mainline TF-A: v2.16 implements SYSTEM_RESET
+on rk3568 (CRU global soft reset) but not SYSTEM_RESET2, so a warm
+request ends up as SYSTEM_RESET there.
+
+REBOOT_SOFT, which the PSCI handler also turns into a warm reset when
+SYSTEM_RESET2 is there, still goes through the PMIC here: only the mode
+I tested changes.
+
+Tested on v6.18.48 on an RK3566 board with an RK809, vendor BL31 v1.44,
+PSCI 1.1, with an earlier version of this patch that also left
+REBOOT_SOFT to the next handler (the cold and warm paths are the same
+as here):
+
+- reboot=panic_warm panic=10, panic with SysRq c, 18 times: the board
+  came back 18/18. In the second run of 8, the next boot had the panic
+  record (dmesg-ramoops-0) and console-ramoops-0 in pstore, 8/8. In the
+  first run of 10, a bug in our userspace copy script lost the copies,
+  so that run counts only for coming back.
+- plain reboot (mode cold), 3 times: the board came back 3/3 and pstore
+  was empty, as before.
+
+Not measured: rail voltages, including the levels the regulators keep
+across a warm restart, and which PSCI call the firmware received.
+This exact version is build-tested only (arm64, W=1). It differs from
+the version tested above only in no longer leaving REBOOT_SOFT to the
+next handler and in the comment, so the warm and cold paths are the
+ones tested.
+
+ drivers/mfd/rk8xx-core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+index 058cd4ed6..c070d3337 100644
+--- a/drivers/mfd/rk8xx-core.c
++++ b/drivers/mfd/rk8xx-core.c
+@@ -716,6 +716,16 @@ static int rk808_restart(struct sys_off_data *data)
+ 	unsigned int reg, bit;
+ 	int ret;
+ 
++	/*
++	 * Restarting the PMIC is not a warm restart. A warm restart is asked
++	 * for to keep the memory content, for example the log of a panic in
++	 * a ramoops region with reboot=panic_warm, so leave it to the next
++	 * handler, such as the firmware's system reset. Every other mode
++	 * still restarts the PMIC.
++	 */
++	if (data->mode == REBOOT_WARM)
++		return NOTIFY_DONE;
++
+ 	switch (rk808->variant) {
+ 	case RK809_ID:
+ 	case RK817_ID:
+
+base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
 -- 
-Juanlu Herrero
+2.34.1
+
