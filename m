@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=79.135.107.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796284685;
-	b=XIE4IU90dfKllM7k+mZ3kty992RzAov9VsrrOlvZSIeTe6r5n5Th2Opo2HRu26RdmTcr
-	 cqMp30+pJqiaNSXH+XIumyhrRVJmbVyb2eg3MOU+6qEXDw98dvCLoD14YVVeUd5ggFkMR
-	 BleB1FgJvnhXR01EIt3vcBzs2uU5ed7BJQMwhkUA6sLaIOX6eFcLdNpc4zMKc4+1mBC8P
-	 OMdQqhu4EH+U4BnvFEx4GOwbcAWBRPtapHz7X0pggKQjK09xMYJyFjv9ANAeZFU2p5Ekv
-	 LJTidR/wh9uM6Ebc+5xAOohVAW0MRKnZ1z1LqSh+TMruySenElH8b4qwvnVLxzPFhCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284685;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=kwhsOuT8YXtCAxicSHqBqj2gM5nLhACY+P7XlBWInUY=;
-	b=xUqfMHElnIh4q0q1pqnnr/up9X3+VVbHo5npbIqiJcSYlfJj68l63NbgNPJ9Qi/9rfA9
-	 VDSaLP4XpSJt3QXgAUln6YNEKGW4PBAqQ2hAabiEJshg4BNlGPkinldtIdEpzXdxRWcig
-	 f8ZfGTSPoOHYmHhNFXoSCKnfvzpR4DQqrpJYzePMSULLp50AF7xaj1YP5M8cnOFRmesO3
-	 m0UNz3/3psXoxYiWhL1o6/DI5YPBcSlc4oVlLIGT3/nsbGMIDSO3RTtHRuDVu91uZT8a3
-	 JBexwWTTLJbBadkHSkxRiUba/XANHdklbjCo6hCV3qm1RxHnQqpct57grMHt1jRtoUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eldare.de;
-	spf=pass smtp.mailfrom=eldare.de;
-	dkim=pass header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=RnmADuIg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=79.135.107.171
-Received: from mail-107171.simplelogin.co (mail-107171.simplelogin.co [79.135.107.171])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796284701;
+	b=bV9ewwFerQfQyr/OlK9TwR0na/FP8F59KIBi8joUOGMqzShj/sF7s9ZSjzpdP5A8Zo6O
+	 2e4i+difqivol3M/2cM8A3WS+aOMI75AhyV8RiWbZ2MrXnMripZoCQ6fIFagW4rAFaYpw
+	 yaoeptp+Ki+UTy5dX0Co+Mx46vwYvqY4OKzT1GurHkpg3ZniDlLuziq3H8amJieAt9RG4
+	 lU8oRrQc0wnJb8gwYIWlGvYGSU3G+Bpj0ooOsXDxXL9BrVxk3vcoPujr9IV1Rp4chrFbA
+	 c/K2vZ9LM64OzqxWaxSN5yHaUCvISmbsKAdp/BjpsIxXiBM8i769JeA6S4AeLXhMCIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284701;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
+	 X-Spamd-Result:X-Spam-Score;
+	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
+	b=4fRyGiC5KObZ4MpJsTzqWL5l9A1L+m0airhq3y2CB4mIuG/uwkFmfi4NgROBkltBbFhi
+	 tcolyaFeFF+Ozbp+RX8k+351JpxPDt7CD3AHhGKCz0CR0+nd4pZ3ucWvZ+MVVL967S7KV
+	 lnm4712xhZ4n3FGO8eRoAILnFxaQ/FHU3UECmzTKn3Oh0PYL9C4b2hjJExuhx85JvQlMx
+	 8KgDn6Khi12QnHxD3s3gp/nyqsxRmCScMMyBRT1ALlPVxQOHAu+yZyriurrukwIfAKGvL
+	 MNNGs3HayCQOkWAIPQnJNulNf2pHaZugVZ8ZOgwDcNcoCnUWn6f45wplYbvnuWoDCfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gcpIthNd;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=luqCa3Un;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=W7K6Xi2Q;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XhGISvHZ;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A089E606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A089E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eldare.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eldare.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E361606A32D;
+	Thu,  3 Dec 2026 07:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E361606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=RnmADuIg
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796284682;
-	cv=none; b=qhLymYb0mkWyenrsJX8OS92mkMsu+I1AWVNWgOSCj4k3IcuZd4PS6zb0PlahbkbhWmH40q+Ex4qBwLhNJXCwOIKYx042yacyR5vK9NXipa4j+aWDfyiNCkQ7JNkIbMZjtNWBRET6SUEKun4Nbl4wwvJzpUtinrNrPj6hJ6ajDFJSWPCfyzgfsbc7GzhLuZbAGAtV28pH7W5qfyoD2wQyrIwv8PC9EDvv5UbhJafk8ILeqhJ/sdtR5Po/ZCu9RJaw1I1Q7RMep1iwc6TyoLmLHrrMz8QxI3QUdjuojp1nSGB4Lmg8F097+Jnjq3OS8P71iqC1Z96PXjvZ2n3D4YkS3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1796284682; c=relaxed/simple;
-	bh=kwhsOuT8YXtCAxicSHqBqj2gM5nLhACY+P7XlBWInUY=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=Pd9+sCRey6LOyUrSnP5z9K9HzeFseRn8ffDggGPqtLPxAwT//CgBz64oiFm6poWtJtAlZRnk9OA+btOVY5PuNYcaQcKYGSk6pIJFmTi3OcGd8j9vJb/aBTdRMfaEZkkcUq9nMDN0LcQxQFIXK8wSqdPFJKdR9TgMIm2HKgeAK4SaNZZo1GNtJwrM8xhuYIZcqwD/4KrwhbvSVX+D2MNrVNlhkVHcvgPghqo0klcQ9iUbFqZIhY6wmdVs3SsdvROQg4yyJD+pO3jUaccIC0gODjy2FvmuDFu8nhBhOeY6CYXINMS9kyxOur4Y6KiIy+cy2bv4P9/E3JZAF/5v7Vsu/w==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eldare.de; s=dkim;
-	t=1796284682;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gcpIthNd;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=luqCa3Un;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=W7K6Xi2Q;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XhGISvHZ
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id EE9E820517;
+	Thu,  3 Dec 2026 07:58:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796284699; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kwhsOuT8YXtCAxicSHqBqj2gM5nLhACY+P7XlBWInUY=;
-	b=RnmADuIgaclD4VZ1X4VyplwwnhhkMJuhCzENupdV2o4fl5BXjqCz2LJE04orILzSlTX5iP
-	aZI7e4zvQqx5LIQE2X00ZcyXVlmS61UKU635yDQXSzF+YrZMxhbD+mlsO0YHe4URZiXC9Z
-	S6aKH6FFnVRIk69Lu9X+hSgW2TUmKi0=
-Date: Thu, 03 Dec 2026 07:57:55 +0000
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
- read
-In-Reply-To: <aw_g9_8PNUl6BI8o@sgarzare-redhat>
+	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
+	b=gcpIthNdjz3YlxVKbN2MBhdQzaO2O3fsWosh+VbkJZztNB4brh09BkF/DjuOtxQSKlkj++
+	LLuv4l0lxv9rqs/HAPrQkH5ssPiSHK9Kj2CHyHHdhg60xR75hNPtz1S1T2OcDopL51LTpq
+	xkhlL13K3znj/E6AQheAmYFlfJnhCfM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796284699;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
+	b=luqCa3UnBrLX3wJcOSh9Ojqb4ZzKC3LjicHKEq5jw2zhWeNB0Cr/WYLyyXZXca8OuFrDZw
+	fnsSfCIVONAu+HBQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796284697; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
+	b=W7K6Xi2QWc1APTagPN0BC7YdcD8Y4NkCjMXQHFZT5dH2nxzFkxX1ChUkAHkaBrxC6fMlr5
+	uHQ0C0qeWTEmYEklG4Epe9rMOHMvzSrVMuM/z5uKz8v9sIluOEVEJVXoLEcoFM/lnpim5p
+	XkUmpcgLL6QwgRbxMS/LsAMdnwmvgVs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796284697;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
+	b=XhGISvHZAXTtCZb3NrT6YaQO5Z593zyfuffgwosmne3Zr+0TKLCQnUBZ/shu9XjG6R/axs
+	R5c0jND1xxRFBAAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7DF4A134F6;
+	Thu,  3 Dec 2026 07:58:17 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id jDbYERkhEWubAgAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:58:17 +0000
+Message-ID: <2a90a1ed-2e16-4c73-aeec-8e985f7681b6@suse.de>
+Date: Thu, 3 Dec 2026 08:58:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +106,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: jrmmhm.kernel@eldare.de
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,"David S. Miller"
- <davem@davemloft.net>,Eric Dumazet <edumazet@kernel.org>,Jakub Kicinski
- <kuba@kernel.org>,Paolo Abeni <pabeni@redhat.com>,Willem de Bruijn
- <willemb@google.com>,Simon Horman <horms@kernel.org>,"Michael S. Tsirkin"
- <mst@redhat.com>,Alexei Starovoitov <ast@kernel.org>,Michal Luczaj
- <mhal@rbox.co>,linux-kernel@vger.kernel.org,virtualization@lists.linux.dev,netdev@vger.kernel.org,bpf@vger.kernel.org,Sashiko
- <sashiko-bot@kernel.org>,stable@vger.kernel.org
-Message-ID: <179628468236.8.3720263822159590406.1829255724@eldare.de>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
- <aw_g9_8PNUl6BI8o@sgarzare-redhat>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1829255734
-X-SimpleLogin-Want-Signing: yes
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] dm zoned: fix invalid free when reading a tertiary
+ superblock fails
+To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Dan Carpenter <error27@gmail.com>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261130161425.3535695-1-x-professor@outlook.com>
+ <20261130161700.3536656-1-x-professor@outlook.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261130161700.3536656-1-x-professor@outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_EQ_ADDR_SOME(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[outlook.com,redhat.com,kernel.org];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[lists.linux.dev,vger.kernel.org,kernel.org,gmail.com];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,outlook.com:email]
+X-Spam-Score: -13.29
 
-On Wed, Dec 02, 2026 at 10:15:32AM +0100, Stefano Garzarella wrote:
-> IMO this can go after ---
->
-> Anyway, if you are happy with that and net maintainers like it, I'm fine.
+On 11/30/26 5:17 PM, Yingjie Wang wrote:
+> dmz_get_sb() does not leave a block to free when it fails.  If the read
+> fails, it frees the block and sets sb->mblk to NULL.  If the allocation
+> fails, it does not touch sb->mblk, which is either NULL or, after the
+> first iteration of the loop, points to the block that was freed by the
+> previous one.
+> 
+> dmz_load_sb() nevertheless calls dmz_free_mblock() in this case.  A
+> read error on the first block of a zoned device therefore results in a
+> NULL pointer dereference:
+> 
+>    (zoned1): Read tertiary super block failed
+>    KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
+> 
+> An allocation failure can result in a double free, as reported by
+> Smatch.
+> 
+> Remove the bogus dmz_free_mblock() call.
+> 
+> Fixes: 5d2c74f3ddc0 ("dm zoned: allocate temporary superblock for tertiary devices")
+> Reported-by: Dan Carpenter <error27@gmail.com>
+> Closes: https://lore.kernel.org/dm-devel/ahrruAVoUpDmh6Cf@stanley.mountain/
+> Suggested-by: Dan Carpenter <error27@gmail.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> ---
+>   drivers/md/dm-zoned-metadata.c | 1 -
+>   1 file changed, 1 deletion(-)
+> 
+> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
+> index f7aa04954d2f..1168537bb70d 100644
+> --- a/drivers/md/dm-zoned-metadata.c
+> +++ b/drivers/md/dm-zoned-metadata.c
+> @@ -1327,7 +1327,6 @@ static int dmz_load_sb(struct dmz_metadata *zmd)
+>   			if (ret) {
+>   				dmz_dev_err(sb->dev,
+>   					    "Read tertiary super block failed");
+> -				dmz_free_mblock(zmd, sb->mblk);
+>   				goto out_kfree;
+>   			}
+>   			ret = dmz_check_sb(zmd, sb, true);
+> 
 
-Thanks for the review. I am fine either way: I can send a v2 with the
-discovery sentences below the ---, or they can be moved there when
-applying, whatever the net maintainers prefer.
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-Jerome
+Cheers,
 
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
