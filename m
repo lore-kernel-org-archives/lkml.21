@@ -1,69 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293822;
-	b=a9o4LBONjn4Jen4hxW4M7vyWVR5RRe7FarL92lQm6+RN3BYwQlF4jtXnG6cxhOqOH8LX
-	 9p07Q2pRv2yolC9eHaZNGOqn5MNk7p7o5+IvhZ0erdQoH6A03SZAJi+t0YZGhbkSOH3cr
-	 whkHRwh7c2fAqJmax/D8buNz8Mv0eGsqaYuiOQqjTRGflWMNFKac6bVNArmqq3Yd+KTi/
-	 rjStQQLPZKxtA/Sfq40n0u+WdlMVf1OLrJhMyYIUKKdWlW4p/i9Aob/4dNbtPEUrhxK0i
-	 j5CT01QliQ3SxpCr6e1B6shtKkWdCFG5w4NxgV/CqjUFcgn4DxTxjaGABBqdIW7Xp2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293822;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LsI+FxS5bpJ+KBEwSNhaCkPp5cnA8i3HFxihKyNCA8M=;
-	b=qPL5aRfUszLwP9eF9Nj1qwDooWHL5sGb0EqcTgUJfCrrLhMnsr4uK87ymNMmBCS1ILsS
-	 CpKug6igcgXIArbeg23Ioy1IrZgacYI3347+h3tnl6YXpESrKLwraHQ24cllJwjIM9obn
-	 rp5nYof7DAWVMWIrUbqOqonnFj7+HNwprIId0vuwJducwQ4wE+H/GiyHiTqEfndgQKxUV
-	 UKCd77S/H7rInu7htO19m/mqcVUnYoN2xY1xOhLC0tOCWJouZUgAegx4K5TFVB8YASmJr
-	 zdsKsgzw7mawZEZMmjd3q/96ohk9+KhoLOOFdufsw3z3cEsJ4qJXXIF5hUejc3/2khw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RGg2JWHW;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796293857;
+	b=EXHrCoEjmmHfM27/c7rIoxjJgV468wNTHXcU9DumOz68F9NvnkVJvrZEhqes79kXHPZL
+	 rOaVPXRF6d3Cy6fay1rH5TEUIiN4Z9P1Rfaaj1YYSKkUQ411ovZL67PbJWlmJWuAn35ZL
+	 i3E8ms2LFSQ6lA7Xf7Wf5kOhL1mZpJTZDZ+XJBy3PzaTykq4cz+B4aSeYBbaCjWlWSrN6
+	 xd/c/gdlHh9NP52KmXELHb3sJv2dOBR4tJFSNObsISCCTa5Fnaugt4JyaT0Py8nH8IIWH
+	 Uh2t7blPnGeB0Qqv/z9QtSU5Boh92/0cUR16g4NNwBLPg05deyknY0k/oUhaO5RnbNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+	b=ERYBRjaxAIzCsJ/zMlWpl3sS/1hQjxmAfNnUV95p92prb2ZSIsoKc8BF/GEk7mDVlwAQ
+	 Lxw5FMgqZyWbUOYPnkrVde5qlntciGCb8lFQDD9pShY5WPIolNnH3KPCRTFXl+FYtKmi1
+	 4BgzKt4SXZa2xWx363PyzFFrHFKELlK9aI5/tO6wjgDMPRiox8aOXi4jTHCCuCKPy+OXs
+	 qi+JhiHXGPqNRCs+f2NeL7ZcwxvCT2Ue3cQG2Ebnjld8izbfOtZaVle3fZWZkRtyd4MzS
+	 FCE08qdbdy+DW2RJfhrBB7w3cWH5yhCnHlOHZXS/SR1p+XzyQApH1BvOQEjJWj5V/Qw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oFlkRQR3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA97A606A322;
-	Thu,  3 Dec 2026 10:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA97A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CA0606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:30:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93CA0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RGg2JWHW
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9BAB4BC;
-	Thu,  3 Dec 2026 11:27:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796293660;
-	bh=WjUdpM2NZXAkTJiDxWOBSqyoz4VIgRvyLNZ48a2cJ+k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RGg2JWHWmGWIPFHIHEEwZgc25gvdNrJOoJlG1DIXzU5B0IaTg1tnfGUV0sSdVLBgH
-	 v90tlH/FIVEWKPescqu4YGV+w+m0v2hMnnE6ZT2EFpwO9kh3jlhPpsbTdP27T0b0Bn
-	 g4ptVuMZK5m37a4u/WeHNpKfDJed0ybjUTmvYuiU=
-Date: Thu, 3 Dec 2026 19:30:15 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Martin Kepplinger-Novakovic <martink@posteo.de>,
-	Rui Miguel Silva <rmfrfs@gmail.com>,
-	Purism Kernel Team <kernel@puri.sm>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, guoniu.zhou@oss.nxp.com,
-	Frank Li <Frank.Li@nxp.com>, imx@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Alice Yuan <alice.yuan@nxp.com>
-Subject: Re: [PATCH] media: imx-mipi-csis: add support for
- MEDIA_BUS_FMT_YUYV8_1X16
-Message-ID: <20261203103015.GA325850@killaraus.ideasonboard.com>
-References: <20261009-csis_sam-v1-1-81f2b0fb76ef@oss.nxp.com>
- <179443170878.3989516.10436477074407728108.b4-ty@b4>
- <20261111213721.GA449775@killaraus.ideasonboard.com>
- <avTkTKerXE1RoLuO@SMW015318>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oFlkRQR3
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so112211405e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:30:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796293855; cv=none;
+        d=google.com; s=arc-20260327;
+        b=euyBLN9gP1eDHFlDwXxfOEcoOx0wpGq9iCt1rKpgaYAAwXbCw2zztfuS6bN3PRpVVe
+         cTzTwOEg4dcQlTVeiRhiGSAPJyjL6Iz3RtbPZIm2SaykXnNP2NKgKxfeIb8Pw5qIf8aj
+         LmHOfGPGYkraM+ZmPJcnNVX9vcYar2EKoiP+dSG6aj3YVAWCUXVc9JxwE1BJq1Ud2PrV
+         xUbXxGCwOfTMFXG1nPP0X7n9rSS++pLIPoK2ljKJGRNs8o8RsPNJ9pqZ+0f4yasJBdMM
+         4/43vC5+SLxHR8EKLmQwTKijRMOtvAMdUp0sOQvl60IUR1mfK4fxZG0vG1jLVWO3+ZJd
+         fHNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+        fh=kndlVLXQ1SZNhJHKHDKtkF14HweGiAS8taTy+FiyWWY=;
+        b=fT1OH1RR7vg2xwOQTunOqWV22fBObxhFQ65uGKoo5AxCajXJIbkG0LoP/UF8UiSSVi
+         /aLAch5LJI5xSa7gBqdiFhUPs+iaI6w4IwVS2QInomyLUtCD9FF7DQGRnmfMn0vfPoTL
+         sRxOWkT+4Johkq9VJUYc3i11oZTlLfQdajwhrDJXeXsJMRd5oO7DS/cToCgTHnSX64pG
+         JQWZnA2XL7YNTwMZEhiJID+kWcayhpCIL5DsLeghg/4+YVHfylNXYh0f81Qpzs5Hyil4
+         bKnhK6UuOdkaVgtWoVhcR4mvDdN7rYHfvccwPMiiDasvn84etNjDkuLKQKvpc0MB49x0
+         QH9Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796293855; x=1796898655; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+        b=oFlkRQR3otsaOSgti3iAv5eR/+x5Tsf3gvNDtAE6wwJiVHDEY4Xda1BBzxJNFMF44/
+         CjpQTKCMF5RcncEvGkjCb9CXCdiyZupL7Xiij5njbM8KoiHQTFpSqDKb5eRXAwtubYZC
+         2DNmkkcNM03uMvE+Jf2lyfN877Vsey3T2Gl7lIDLBXE2eLEKohTByN3OP7dTQ1e+s3R3
+         5tc6vmXNRaFOZYXk4o2AyJ5zXFE/oz47tgzJf4ZPam+vVFP8HnhuR3N5M9zBnxbHAyVt
+         lAvoWKW7Lz+Ldg9ZOUFNwS4oOt3sLzZMW5yAIODYW8m3e7exOpUGjAfg1ygyhcsL5j+W
+         IRog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293855; x=1796898655;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+        b=nfLhUkf6USxjeCzdZJilS8FEDfza3pFKl0GUTWMSRlNMfmn1NhsMeuZbAGE6MOtIam
+         PTRZuvbdHBJLtXhIz7Fv8/llfUobjmInDCUlCAe10KrJnoKW8IAr0jFf/TEk3oeX3zXU
+         1P22BdVSxvCFB20WEz2c0GukrZI8pVNFRHvpiwXLfA5l02+sK7WtzRmcuSDr4zhwkMbL
+         +IkbeoyMEtsrFsil5RBhQF0vAPv/t/6obUgOyya2E8agYMFP1DEUH+WIco5iG7KuPK7U
+         0dDJN+vqel9fYUMULkk5QYNiLsXaCBnkhUfX74tUXUwyABYJOWB//r+6MY1raCE1hr0d
+         fIWw==
+X-Forwarded-Encrypted: i=1; AL+hErHipAicsdT+OlbQo8IiWb2LbEDM+q2KPaW9MaUx2veHzcPya13d33GIuMTywNkp+q8+nTZDb3Wngxh9NTY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hOJX8IoaZQXToPR6vYZlOclQcF5/kpXWCieQaGidFwLgKFPpZ
+	dahS52VlZAFutngqA0jG3xdPMF5oT23ce0kJPJy/iUDM01aSUHnHpU6Q26ZhKR2XQ94f2P4zURi
+	GQ5uq/VDP3WRX/IawHHabvQJImKEmhH9G9Tbw5GTt
+X-Gm-Gg: AZFdTZfZOo7vNrPyIN1KdWI98BDAc0jXStxF9DsgpLetgMnA9PO+7LAkclhXemHjtkh
+	CrrAl6qbTUeqJw/a98LbkoU0Cm+NWfNfMtop47AyrYqzH4YzrdxG9P7v4HoE9GvL5xoYAc6cE4b
+	mA+zWhtEwd+PQdcrEo20NeJaO8zXGWn6DCeFlKwecf4s3nm/YDMH64L+xGLRZ8UXu4pOkgTZDSa
+	dtqtt7nRvjGBgTZQirNL2ZJNIIvPX66TydrSJLnrUk/MDSc6BuB2e9KfM1gH0Is+Tvg/2mDpvVF
+	Z+kG8dU7dkG8qBBUGVsuPrUeYLiGfOJfurpXlpasQWdXdjxZOQwhCQOQLvvk5R+uaIBlwDDZAON
+	5HgfucQIlmBk6qnj2rvWASD+EcmdKYpOqCip4mVnOKeH2YcLDAFaa8NLUZcTA6H6sFaSZiAkc7W
+	ydHzwqtf+h4yir
+X-Received: by 2002:a05:600c:6749:b0:4a2:d99:3171 with SMTP id
+ 5b1f17b1804b1-4bb8881b52dmr775854345e9.23.1796293853445; Thu, 03 Dec 2026
+ 02:30:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,48 +105,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <avTkTKerXE1RoLuO@SMW015318>
+References: <20261130231950.955224-1-dakr@kernel.org> <20261130231950.955224-2-dakr@kernel.org>
+In-Reply-To: <20261130231950.955224-2-dakr@kernel.org>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Thu, 3 Dec 2026 11:30:40 +0100
+X-Gm-Features: Aa3M54rBVNag4yV1L-YK9i44hQVENyV9O5HU-rysgUZFMUZSYS6BCQfr7JBtJ7M
+Message-ID: <CAH5fLgiAVebt080kacFofoLuTWDei6crXef-3yGvYKF2GsjAiQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] drm/tyr: clarify resource lifetime names
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: daniel.almeida@collabora.com, airlied@gmail.com, simona@ffwll.ch, 
+	lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, boqun@kernel.org, 
+	bjorn3_gh@protonmail.com, a.hindborg@kernel.org, tmgross@umich.edu, 
+	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
+	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Frank,
+On Tue, Dec 1, 2026 at 12:20=E2=80=AFAM Danilo Krummrich <dakr@kernel.org> =
+wrote:
+>
+> Use generic names for covariant lifetime parameters and 'res for
+> invariant device resource lifetimes throughout Tyr's firmware, buffer,
+> VM and MMU code.
+>
+> Apply this convention consistently in preparation for introducing
+> additional borrow lifetimes with self-referential pin-init.
+>
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-On Wed, Nov 11, 2026 at 03:55:24PM -0600, Frank Li wrote:
-> On Wed, Nov 11, 2026 at 11:37:21PM +0200, Laurent Pinchart wrote:
-> > On Wed, Nov 11, 2026 at 04:15:09PM -0500, Frank.Li@oss.nxp.com wrote:
-> > > From: Frank Li <Frank.Li@nxp.com>
-> > >
-> > > On Fri, 09 Oct 2026 18:58:41 +0800, guoniu.zhou@oss.nxp.com wrote:
-> > > > Add MEDIA_BUS_FMT_YUYV8_1X16 to the list of supported bus formats.
-> > > >
-> > > > The format uses the same CSI-2 YUV422 8-bit data type and 16-bit
-> > > > parallel bus width as MEDIA_BUS_FMT_UYVY8_1X16, but with a different
-> > > > component ordering. Supporting YUYV allows sensors and bridge devices
-> > > > that output YUYV formatted YUV422 data to be used with the i.MX MIPI
-> > > > CSIS driver without requiring format conversion.
-> > > >
-> > > > [...]
-> > >
-> > > Applied, thanks!
-> > >
-> > > [1/1] media: imx-mipi-csis: add support for MEDIA_BUS_FMT_YUYV8_1X16
-> > >       commit: 3fccdc8f246af658716b8b64393253b28838f355
-> >
-> > I have applied this to my tree already. Please don't handle
-> > imx-mipi-csis yourself.
-> 
-> It is okay, but
-> 
-> I have not seen you sent out "applied" email and at patchwork, have not
-> marked delegate under your names
-> https://patchwork.linuxtv.org/project/linux-media/patch/20261009-csis_sam-v1-1-81f2b0fb76ef@oss.nxp.com/
-> 
-> If you plan take care it, can you mark it patchwork or send out applied
-> email to avoid confuse?
-
-I'll send better notifications going forward. Sorry about that.
-
--- 
-Regards,
-
-Laurent Pinchart
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
