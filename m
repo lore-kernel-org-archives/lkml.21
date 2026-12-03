@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315981;
-	b=p6xgZb6TcgO0zdOXmW6GgmzKtXwLeji2rPHONh9wCsrlY5fnegKl00W4aHkmsp6HKKrC
-	 HPpo3uK8sGJ2QYJ3xs/kPN8DxtC99CYBsmQRRAVAdGw0Lcf2q2IRnL2H7UVU8iph7/cCZ
-	 zaBzWS2o55Oa3UEazPkAQRsYgI5Yl+aa3CiR91nY/qfenWkf1Q7AOJ82oCjTTeA+6pkSr
-	 XVXh+6ug+a6/336SQzMS2vMp9zXzJ7E8K54Cb5I9b5vJ1/YanTnS4btQ43ZFgtfuh3UX2
-	 nQZb+00bEuatJYX1YfE11G4mHtJk7ne5DDao7YbsCj3htlRvI3CQdVRzaIbxi0QKZlA==
+	t=1796316039;
+	b=MpQTel/q6HZ9jLo7k8SqCLSxaikKfeE9QEpxX0rkXFnWgTG40MTOOvYp39T4grbQlchy
+	 +ocOBQiqUXCpUuY2iLYxuHrsxdwxj1vhoeVHrp6IqKzX49pGxHCSOyME9hH4zzz4cQJLl
+	 buVQT3L6O1Exd7akyB8DUcnkKIMOopvgav30g50yud+2fmJRaL6vtyLfyv/LiJK2x3fxV
+	 qBF7Lzsux8YTPucWUD/OFdBVRGJCCu3cRZX7FSyAo66X9UoQtPRgOy2o+symsFaOM0pt9
+	 NY6m/K2mxVZcrE17zTk0HM+GxuuspQC+KuQEqGyM78eixQh2xBBBA+WLB41GLTZKFXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315981;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cD058g3sJqn/kBmHKLAAMyCzOrkX4p3EoDBnAUulrao=;
-	b=vpVO0tdMIVooj0vkNv2w9h+ujM1e559BboD9gr1T4kqOgNxP23uv3jh2u+/dp47z+R+C
-	 0kOOjxsUCM6xYyaHLzs2YpkhrMbxNf0FUrkx12RhgyTE6VwUmFsynW9pk2Q8/2wpPhVPH
-	 OUBWwwpYiWgLL989L14n8z2/qb5LkVna8GWl78vGc4hlrs5un7Fc+vuN8zqrNdRlvKj3D
-	 yy91UteHXBZCeqXaYrv8TLUleaZ3hJSVYnfVAFbqeh68n9g/D+H9BYs3aGBlpCBrVcVVC
-	 xHqsionTEbBuuMumVtlHEAJnPxl3AiZyZHDc5eoSWB3AIbdzcrZIRLJRxT67+fzmSTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316039;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s0KxolOL1x+4orDJkLc2YVOdMTF5IcW0pOky6giTkiQ=;
+	b=BnY4clKCfqlCdUnOpIXugsOVfPDK+K1Z8lXxYAXG4cpBLg8hepyQSp6TgyamRPPrSK9H
+	 kpU7++49ZKxCGIKbZsoRBeHAEN9gevN1Pv9y+UINBXrnFHlJqQ1Vqdr0cgFqHFs+CeKhC
+	 LTpXVfj9RiF79gyJKmkCiYSGq6SviHMVoi9dVGZyyEY0Yemn1cdlxWvIFs9gUeNU3hpUj
+	 1ry2zECHDSp9miZJ2SIm1Sn+oAjxiS5BZHU4bs7WGC9WIeaMFZAgtijuDos9XHVuG1ftD
+	 99L96sT3qENOypokAm11OZA0jrpRkMyCC1wSpChIoYvC2Q7k6jGLK3xipAMudwIjJnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=M8lZn0oH;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=gUZ0otZd;
-	arc=none smtp.remote-ip=125.209.209.18
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODdns4N5;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158DA606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:39:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158DA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34D8606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C34D8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=M8lZn0oH;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=gUZ0otZd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796315979;
-	bh=yfRhqQhRI+Z+Z10q92zivONyxlXnqfqw0IgcFQDZ9m4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=M8lZn0oHieLsvtPT6/8NUhTVAoEQVSoUVsuSNdPiMNn2pifLWtX+I7Tn6nuGgUT8G
-	 hROYyttUWColGGPdLplYlRPXmVyzq+XqCV3ZAOmqCjyc9CWwz2iz+89zesRjQviMgK
-	 wDzNuE7OV0pylfKgFSS0IAr3tUxFftvFZp2e5MLf7h+A8gR0HwqLfLsAJvEg4SAiJ3
-	 EDpHzhFf6S+0jmnNt3mv642llc5tJKAt1dRgshJq+aYMS5OrCWb7ZM4G1bcrvDGBTp
-	 sFVoFdBBsGhnoojJJzQXjIZEgKuuRGIxG1N9uPani0sWfI2ftA226yhDWEbW60eKgF
-	 7fcqEyBLdtWmg==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id FdneApSeQ++L1ubjy1hE5Q
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:39:39 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796315979; bh=yfRhqQhRI+Z+Z10q92zivONyxlXnqfqw0IgcFQDZ9m4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=gUZ0otZdeZ6i5S8uSbDxUFtpSKHfxAPik62jlNPJ+dVocGTkSKyvH5A7Yg5GTpCev
-	 F+6ZLnFM1EeIB2LOgbJ7dXLg2NVEI1rhLYiuGxpxcuwMjFSOttah6wg9tqgDxDTwu0
-	 aFqSrkM7AvAeR8Lg0a8Rzhp3+FCd1ryCuVK04TH5l08cfLvMzz16IVdHG0YdvoNqsS
-	 3nSpb6Y49989khg/QV2Pkj10bUh5lG3qzYmI1SpggglvuQaID8MWywTqGywgS9l7sU
-	 ObI9adF85amZrhM8TvsfuS9yzQZD12c5wtYms+7i4w77l/b8Ldx22PIf4YqisCvX8B
-	 1ZeizGP09uVxQ==
-X-Session-ID: nYd4qNDJSVqHMpVpWX5JYQ
-X-Works-Send-Opt: wXYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAiYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: I9K/KoMlFqJZ+HmlFqEq+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id nYd4qNDJSVqHMpVpWX5JYQ
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:39:39 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] udf: reject VAT extents on virtual partitions
-Date: Fri,  4 Dec 2026 01:39:38 +0900
-Message-ID: <179620182404.1864269.501775410872007864@skku.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODdns4N5
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f052ae3c86so502125ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:40:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796316038; x=1796920838; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s0KxolOL1x+4orDJkLc2YVOdMTF5IcW0pOky6giTkiQ=;
+        b=ODdns4N5MdgqltAskElDK1zNue3ErzyFs0K6Xf5bpMC61Yj1g4quaT7aNhvR+H3FSR
+         57PfU9PHJ2g9hJ193IKwaFC0B1XAHEFatjAtoCPEfisjBsOATGvOHXXyojOZMHhgWqCD
+         2LzuvaUoDJN8ycKiMqlQ6X+lTPRnFZ0uSKoAMAvRgNne5juvt5Slh3IiiSR+ORGB8vJP
+         VkwMgrk+G4E1w9m2R8X5/vdWdTmR5vMiOJNT+OE+A9Rifl1tn7shdmHOyk6bS39CuIZd
+         cj9CSH5+mqvYMG4eeRguw2h5CUATTBuaz94pov4RqwvWH0cFyVnaPXS07LRMG48xpGcH
+         v94g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316038; x=1796920838;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s0KxolOL1x+4orDJkLc2YVOdMTF5IcW0pOky6giTkiQ=;
+        b=zvIRqmbqnxQUlGc+sZaAFVWBRyWQg/Eo1QsXicNCeHzNhSR1dHzrmgYuy5XV+QDnVZ
+         kXKX7Y/BpvT/qh8TURp+Hx/XkDE4orlSNAsrXjgbjeQ9dB8FeK0MaAZePG40XmD1FY9y
+         tUFw5LsXy6CKttx+0igSQQrSjdLSC9Ns/5wXSlrMFMs3ga5r6VCmbmhYCDcHlbHQ3Nzd
+         N5UCFjQuP4q2wR5WBCIV8KRCmFNEG6gmzLq1eomcsfA9yeciIbPtUpHPPN7SF2I506si
+         0dntylS90ZaWUD+V3kHl/W6KqzWScQxION5QqP1GjT+A7UW+OmYNRJaXKHjFQ0zDe+fJ
+         ILew==
+X-Forwarded-Encrypted: i=1; AL+hErFomgFC0zyZ8lqTW7+K2UIEsQpldHIPJyH+fGMTiioAl3dT+uRXZAt8FVHgCjYjLceggXT27M3rvbOq0JE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Q4iBhAtj0g679C1mkDerpZhqn54q0CpuqQKJi+1IlgdC6XUU1
+	NM22RWUc8GPXSYPcC7wlRx7C43J/MraivK15HPvnnSVumhc05JwaT+bH
+X-Gm-Gg: AZFdTZdkyI2LSieugFnEY0To34MtRv/FsJbrqVnJSCeprp1ICjtNYcBY86I/NUnMQ7r
+	FP7dkRIOH4slr5fPi4b9aQporca1DgSMNVnb77zWPlezSVOqlNjMdZABrdq7zX8uIRhWX7ylOVI
+	iCpgGbywwYD1M0QrAvf68QzoouuzupS7eA0Fp/FToOhK8kFh4ADgg4bHvpm46gOQetr49KAkG+6
+	25mUyDZi50ILcB/yyCbs+Ag3zxtZRCDZiCoIHwXohUgF6Ly5pth8vQC5QGrNgo1mV6Vgm4gi7m7
+	TQohxCHXaQXdi4ijPrV0zLoQJfGidS2TYerjqs7HEMV/ya1NxHSF9CUEH4F49gKWqQ5xyOgEJCW
+	fAbYoWxV2eqcNcBEMWev67e7lsc8+b8ly0mVGxShjGOTVz0F8dFixY4C2Ntqh4FI9rfMdOF8BMg
+	Kwucav/HyrYw+1s36LDysLSmv1ZuCMoBHh6LzQGv/nG8NvyJ2BqdRYrEx3rjmkjW89abUTXuIfM
+	29USfNC/CYHPnogi/pQ0SCMN/KaTL3H1Jt+fZ8pIF95vd+8bxt1iW4TpTiSq3223zA9R3wD34PW
+	KtexjXRnCQKhSqwuQ9LPvb+arAbXyMcpWPhLnCknRpIHrzYLhXU=
+X-Received: by 2002:a17:902:d507:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f1a82eeafamr14229175ad.8.1796316037840;
+        Thu, 03 Dec 2026 08:40:37 -0800 (PST)
+Received: from G7XWH7K1F3 ([139.177.225.224])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f191464sm229475305ad.1.2026.12.03.08.40.33
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 08:40:37 -0800 (PST)
+From: Zhao Li <enderaoelyther@gmail.com>
+To: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Brian Norris <briannorris@chromium.org>,
+	Jeff Chen <chunfan.chen@gmail.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] wifi: mwifiex: validate event lengths before copying bodies
+Date: Fri,  4 Dec 2026 00:40:14 +0800
+Message-ID: <20261203164014.62652-1-enderaoelyther@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203031152.46546-1-pengpeng@iscas.ac.cn>
+References: <20260731141600.2-mwifiex-v4-pengpeng@iscas.ac.cn> <20261121142254.99326-1-enderaoelyther@gmail.com> <20261203031152.46546-1-pengpeng@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,71 +105,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A VAT inode is addressed through a physical partition. Its recorded data
-extents can still name a virtual partition, however. Translating such an
-extent reads the VAT itself and recursively re-enters udf_map_block() until
-the kernel stack overflows.
+Hi Pengpeng,
 
-Reject virtual-partition extents while mapping the VAT inode.
+On Thu, Dec 03, 2026 at 03:11:52AM +0000, Pengpeng Hou wrote:
+> Separate RXBA_SYNC fixes for mwifiex and nxpwifi make sense to me.
+> Both mwifiex event handlers pass event_body with a length derived from
+> event_skb, so changing the SDIO copy alone won't fix that mismatch.
+>
+> I won't resend v4 or duplicate your parser fixes. A transport-side v5
+> would still need to preserve large events parsed from the skb and handle
+> a rejected PCIe event without losing its receive buffer.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+Sounds good, thanks for confirming.
 
-The reproducers create and mount crafted UDF images whose VAT inode has
-a recorded extent on its own virtual partition. Mounting either image
-requires root in the initial namespace. Both the UDF 1.50 and UDF 2.00
-translation paths recurse until the kernel stack is exhausted.
+I will prepare and send the standalone EVENT_RXBA_SYNC parser fixes for
+mwifiex and nxpwifi separately so they can go in independently of your
+transport validation work. Feel free to Cc me when you post v5 for the
+SDIO clamping and PCIe receive buffer handling.
 
-The decoded UDF 1.50 trace is:
-
-  BUG: TASK stack guard page was hit at ffa0000000e87f68
-  RIP: udf_map_block (fs/udf/inode.c:349)
-  Call Trace:
-   udf_bread (fs/udf/inode.c:1252)
-   udf_get_pblock_virt15 (fs/udf/partition.c:79)
-   udf_map_block (fs/udf/inode.c:370)
-   udf_bread (fs/udf/inode.c:1252)
-   udf_get_pblock_virt15 (fs/udf/partition.c:79)
-   udf_map_block (fs/udf/inode.c:370)
-   udf_read_ptagged (fs/udf/misc.c:256)
-   udf_fill_super (fs/udf/super.c:2392)
-   get_tree_bdev_flags (fs/super.c:1821)
-
-The patch was tested on v7.4-rc5 and rebased onto linux-fs commit
-ffe1e23e5036 ("Pull udf partition freeing fix.").
-
- fs/udf/inode.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-index 8f1f7c3da725..c3a54f32847c 100644
---- a/fs/udf/inode.c
-+++ b/fs/udf/inode.c
-@@ -369,6 +369,21 @@ static int udf_map_block(struct inode *inode, struct udf_map_rq *map)
- 		if (ret < 0)
- 			goto out_read;
- 		if (ret > 0 && etype == (EXT_RECORDED_ALLOCATED >> 30)) {
-+			struct udf_sb_info *sbi = UDF_SB(inode->i_sb);
-+			u16 partition = eloc.partitionReferenceNum;
-+
-+			if (inode == sbi->s_vat_inode &&
-+			    partition < sbi->s_partitions &&
-+			    (sbi->s_partmaps[partition].s_partition_type ==
-+							UDF_VIRTUAL_MAP15 ||
-+			     sbi->s_partmaps[partition].s_partition_type ==
-+							UDF_VIRTUAL_MAP20)) {
-+				udf_err(inode->i_sb,
-+					"VAT data extent uses virtual partition %u\n",
-+					partition);
-+				ret = -EFSCORRUPTED;
-+				goto out_read;
-+			}
- 			map->pblk = udf_get_lb_pblock(inode->i_sb, &eloc,
- 							offset);
- 			map->oflags |= UDF_BLK_MAPPED;
--- 
-2.43.0
-
+Thanks,
+Zhao
