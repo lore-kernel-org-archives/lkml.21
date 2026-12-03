@@ -1,96 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796295325;
-	b=3zoIL5SM8QrPGZxNKnUhK62FjmSf7pNnnav4JpcD0WFHj8UQnws2JP5h2I4WreNWALCB
-	 OpcvhG1bnWGOHuEW37PdK9DHYsjycZL/pw5gMEblLbQ+4plk2Mj18OpElLXaPhnuXxOHh
-	 AtHhfDvbqq9TvHYQsj4+HIxbijB6ydIk7ksyUuPvW+VOwqcPmhbF5BmjhDJu56H3NBeGM
-	 Zp3FhYC8Lvak+e/ojndHIh8i9ic8Sufh4/hozw5rwiLtYFL+pV5bmd4cd44YWdC2AOALM
-	 Vm4n2y2xBJVGO18TJkNlcjsAhawOE5aPDWn8v+0IaDmWr1axM7vLVhAHpbr0qd/+UZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295325;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ru4w0MvEwgf2ly10K8e5spwOaASW+ewFboWfRcTLjBE=;
-	b=p9e8Z0RnUdNO77arpH/1U31L2a1eO0binBKAW/4HUbmpYaHydQBdkaVUk5AE/SsET/Nu
-	 RzCF8qj0aAwkqQKeZlVCEEELifNSBmFAR4zTnYyDX0BsfxySJyFxD8qfqml1dGoR7kkZY
-	 sLoGENavu79/OxXcrWy45WKYm/6Zhl4IzhxfptsfX3dzde58uzAZSqBWL6yRvYok14VEo
-	 8S7ampcaboKHirjhDeJSkWEaT3umo06f/7NWSBAcWR01HoaDOjrQ+HjprNEJeDbaVNHHu
-	 fdus9MDQ+SkXYA3VAob4f9bdjiKR/5OsLXqNcp1K+iyFQC+Bd4F71trCISrpNo1f3gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FGRiVcBD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.68
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011068.outbound.protection.outlook.com [40.107.74.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796295342;
+	b=jUw1BM5W4pCkkyNbE+TJcVZxmQPMuELOPLKnNsPdsRvk97vqM+//SAKVa8avyjTDnfi/
+	 dxTCBHUqMC3mdZbzkqdnZs2ck0cLl94j0JJkAAYT/gJjRQCXhxQx+KvKZDL06xXSvzTA8
+	 ImZqGa0VeH209PdS5/lyQhqEJxND0SiCi/VgYRgbiuc3DE4eS9M2YjyXbCfSoUf/E2+jF
+	 8V0xThNVyCWKkTz+oSEhpaEsdH1SBXeR82cycMhf/EmtV8Y6aTMcMFU/yxMCwI/rFo68i
+	 UpKYpnZ0e3l+oZebtoEUdxs7mulD0YxPKYG4osVvR7aHy6iJumjEfJTAPZ3aTyxqNkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295342;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=PHq42ITy1INRUi/SGtHL1564FDkC8/jlaNZHCfEkEaoSZHGqFOx4hQpt3jEC2tQiWBwV
+	 NYackFXJFcYcuBkdHFHUpL/v2DHyCnMVCrvOaR0oUU13N86P9xqKBq6JBnSR0s5tmCTnA
+	 OceANFGdV7xhP3DMVB82jH1UkQCJ4sAbUbjJBn5mw37fAcM/5FR+SrJzMwQYIdmo0YIMm
+	 L6Izyup37EE0sbtPMWg7S2/Aun3l5O3dNnogWIuRbQsP+j+m3Rf8+2EAzHlv5LHA1R7pW
+	 LGrqk2GZfpXdvT3xXDqH/+hN8+7Ol+Wvj/ydkhg9MxghUb2QwjR3YbWi1mywcFRdlmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A9E606A322;
-	Thu,  3 Dec 2026 10:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAE5606A322;
+	Thu,  3 Dec 2026 10:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AAE5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FGRiVcBD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NwOiCRgrVZqSAG6iz0dMCJTj7W1U/4KHk5Kz+hrORJvu/hI3GtVqVSzCwoyKPweGeGVHIJy9Cgs3n4Jdaxcfd9uMXZbaeCsJ7p/uJTC7A7U9muZeITH7k0kXIpVEj7RQopYlRT/9daMPDB3xR8FXDCZlf4t5MRhqdb9m+Dq5qZbxsL4QTv+a8An1e+EX6SHi2GrpJfWLU3wo+XBvXoxWYsW6SRtHxzGvAoAU5kvKNzbUeYpBmQwWYGkUOtrRpx0Mf+xB8BLwzK6sPfjTkWS3BUZ9JNUtCSHaVTBLpBTZFmcwngDs3dgpJWK+ZSsrASgbH3XdGIQ3ndhU35WlrIYvmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ru4w0MvEwgf2ly10K8e5spwOaASW+ewFboWfRcTLjBE=;
- b=iNFMfreG9zCYtQKzbeygm4H9EqsToDlDclTzFtriF8GU0Bjuq1UKXPMJbD+10er5Km7igdIh6rG+1P3yxH9iMvpqPfrdcB4/9SH+xAU/6a13BpUZ2zZ7OWiir14UewV0L5xcSNqV36IgY2HNSbdnkzvthZPBjJbyvPEVh96xlNLNPXGcnDAdVYC4MbzEuOXXFmOG0nsV50uj+HAFtQ9Y3jEfnzWIBbhUr3WOgWVLvhgMBPD/RADtVDBQDPqP7WQrsfGZ6wK3KHrrMMLtfyyUVj0q9XPUSYRu1O2y+F7KhxuWIGbfp5fQwfqj6nTl3WLfRdnVrCTwN5zV+0O9iXTJaA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=bootlin.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ru4w0MvEwgf2ly10K8e5spwOaASW+ewFboWfRcTLjBE=;
- b=FGRiVcBDwZXnqzqfilrTyqipRf0IlXglVEl7Ip5fsQDLa1nCPYVJnptVtWrk28NwH6FgexnGKbOzznXz3yrmxIo3WlVfTvFQTjIIh/4xwmpyOl1kMiU60Usxc3GGh4uNeLVxte9bwSmGrVWWqQxCeLkDaWgd4PrXaOkQnT3bcfg=
-Received: from OS7PR01CA0213.jpnprd01.prod.outlook.com (2603:1096:604:252::14)
- by OSZPR01MB9548.jpnprd01.prod.outlook.com (2603:1096:604:1d5::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 10:55:16 +0000
-Received: from OS1PEPF0000D20F.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:252:cafe::44) by OS7PR01CA0213.outlook.office365.com
- (2603:1096:604:252::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 10:55:16 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D20F.mail.protection.outlook.com (10.167.240.38) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Thu, 3 Dec 2026 10:55:15 +0000
-Received: from [192.168.1.82] (DEU-5CG4161SZR.adwin.renesas.com [10.226.92.194])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id F0222300064F;
-	Thu,  3 Dec 2026 19:55:10 +0900 (JST)
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Date: Thu, 03 Dec 2026 10:54:36 +0000
-Subject: [PATCH v2] i3c: renesas: Fix MDYAD(x) field length
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 575C92214F;
+	Thu,  3 Dec 2026 10:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=OUU01L6d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B10CD134F6;
+	Thu,  3 Dec 2026 10:55:31 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 7Yd3H6NKEWuAPAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:55:31 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: [PATCH v17 4/8] dt-bindings: thermal: lmh: Document SM7250 LMh
+Date: Thu,  3 Dec 2026 11:55:28 +0100
+Message-ID: <20261203105528.226068-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,96 +139,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-divo-ssgrlpcsrc-2966-i3c_mdyad-v2-1-04fc63ce9863@renesas.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dkxbYw2uvAchprQjjBFKOthIC
- He34AVc/MVLft7/i2CMhCyuxSIiJmIKQwZ9KITr7NAikM8stNRGSanAUwrA3MbX6Dg60KUxQCd
- 37/1sPcjGXqRypfW+FFkyRnzQZx+o6h/zu3mimzbr1uiIpxDn/UFSW+/vsaRAgdZnmYPGa3mLO
- CBbPrrQi3pd1y9Zk6pu4AAAAA==
-X-Change-ID: 20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-0ba701c9add9
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
- Diogo Ivo <diogo.ivo.sx@renesas.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796295309; l=1580;
- i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
- bh=CGijNipb909LLi4NlgqRmDT6bNJazj8bG902oYPc4J4=;
- b=Kd+k85UL+LGM6uXGXjcjsHR1PYudnPQt53l+EYjEK1g6jjr3qAjNWuQwClh6jZLjm5bRUDJWD
- 6NpNOQqLx/wBT73X+91Ho3S/z+K5UwLm75T7CemSDD7xzgODl34zwQO
-X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
- pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20F:EE_|OSZPR01MB9548:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5be05169-3ce5-490a-e57d-08df512be9b6
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261021121427099003|261102123227099003|261026121527099003|261021123027099003|261009223027099003|261009221227099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	SUJZpHjdnJjJ3SJ03yRraLEvk40CgQ0rg/e4hk34nA7tj9abL7OiniZDrZRew4xhBEThHS9HLsYX5wt9LbzeO0/hyO1v1DAYfbf//JaHubLBhdkK13YwK2ZiHpyZSqriE173JsEtrvcte4XETfvZY5DDnqxrODKAT3X0pgKCajW5DxroaTWl46ZukXvzpK5I21Zp6wVROVV5+fD5RIp00IWMsx+adkKqG6IeBz+sPu+ptnRsEHxUJwH5y3J1mxL6A9KeJtItt8UoWG5m8oiG7iE95QXxIwnmE1XkgcJUPJ4rD7R8KmBabUo9EY/mg8upGEpVxMHoSUIpv67LVXgRmGAoEmws+hqvOnhRIB09UEmsfoZIYUmMbbdSZg5awWfYg2oJe/t6Y6kPrGkJONVqojth8sQytsODVkNEjj3xtabV4pBMHP3inYssZT610Bhhm11OQ3pk55EdQ3Ll0eLPUazHuPzGbelofKtD94Ut9Gi8qYlKiH1UILrHuL3wMf9TSCl+v6EdnUqEMWbWHxPMNmqWLh2PgJxy6SKQbYe33qG7OFTwyK7S9+EuPmleEvatx7L9hBzKrRX9aDlNp+WsZRB2Ll8gSWhe4oXFB86vCy7UHoaJn8vDfMLrLqidAx+Tc0seDn0Ses88x/cW5uDNBw==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026121527099003)(261021123027099003)(261009223027099003)(261009221227099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	AWKT4kah7sk2ST0ZgK7czvdAKzJRG/SMY1k2cJDId8SD7MLpH49x8totedN8imtWSWcs5wIZWT0pWl0PCKGSEuEmEoH4dIQbDv1mGKmaJSOdDUNq1VLBy8P4fqGZJmvKNCrWa/ifYt8gu1wKYZZCtBG+U8zQ8U3vi5kN+NXMUb8/ZCnzw648D+aiMra7kqC5aXUb66nRxE4ASxEwZOt6qpDhfyoYxlYeVyY5O/xeH1i7VgUGYIzavKNIOfEZ6o1FCT6LgBHEGcdtce4HRELSDYEKxa63jFP+vOu5DIaYv6/GUEgY11PSOi49idypSJ61RV5U9SbCQ9CC5nhDtL9O8cLE86211HXkuhmZtUTXs0uV/6CgiT2i01UKFB/AiMuX8pZFOerxK+5uhoJ0AiCa0h+WHzT9HtLZGV1PqMSnqiG6DUxLvlpIClf1w284/Ew/
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:55:15.5779
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5be05169-3ce5-490a-e57d-08df512be9b6
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20F.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSZPR01MB9548
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 575C92214F
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-10.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[26];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.51
 
-Fix the length of the MDYAD(x) macro to be 7 bits as it represents an
-I3C address, which is 7 bits. The length of this field was confirmed on
-the documentation of the RZ/G3{E,L,S} SoCs.
-
-Fixes: d028219a9f148 ("i3c: master: Add basic driver for the Renesas I3C controller")
-Cc: stable@vger.kernel.org
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
 ---
-Changes in v2:
-- Rebased on top of i3c/fixes
-- Collected R-b from Wolfram Sang, Claudiu Beznea and Frank Li,
-  T-b from Wolfram Sang
-- Link to v1: https://patch.msgid.link/20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-v1-1-2250225e6d20@renesas.com
----
- drivers/i3c/master/renesas-i3c.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/devicetree/bindings/thermal/qcom-lmh.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
-index 28c0927a0179..8b264f72e55c 100644
---- a/drivers/i3c/master/renesas-i3c.c
-+++ b/drivers/i3c/master/renesas-i3c.c
-@@ -37,7 +37,7 @@
- #define  BCTL_BUSE		BIT(31)
- 
- #define MSDVAD			0x18
--#define  MSDVAD_MDYAD(x)	FIELD_PREP(GENMASK(21, 16), x)
-+#define  MSDVAD_MDYAD(x)	FIELD_PREP(GENMASK(22, 16), x)
- #define  MSDVAD_MDYADV		BIT(31)
- 
- #define RSTCTL			0x20
+diff --git a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+index ce72347e2..e1d5cb871 100644
+--- a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
++++ b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+@@ -21,6 +21,7 @@ properties:
+       - enum:
+           - qcom,sc8180x-lmh
+           - qcom,sdm845-lmh
++          - qcom,sm7250-lmh
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-0ba701c9add9
+Obviously correct.
 
-Best regards,
---  
-Diogo Ivo <diogo.ivo.sx@renesas.com>
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
+Kind regards,
+Petr
