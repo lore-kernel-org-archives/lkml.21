@@ -1,112 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285887;
-	b=X9NgSgcG5XhwpMkxt06qrWGQ5rqrmo9L2i5nzylUCs8ipiSkL6u4Busd6nCjv8dp3kTe
-	 IRb506QtuZ8otPb7KTK6/pHg5aVv+x7k1kcX0ujBW/sPxytpDxpklbQjX1/v6NJqShUOa
-	 ntECSZjM1qvvJn1zHZ9KZuwEfkIE+RjnSGKU7J5Tn7bw7x+E3KFZDD2nPt+QGD/vp+uw/
-	 AKIeSLj18kx4AjEtbXkQoxJFw7hyqzdiFwF0Kh/OMjRaX0LqemX9Nwcrv2SANl2nO3CgM
-	 kUXoH9kSefF5wxU3Nl9Sg8xGqQcjO5j4pS7Pu6KB40MhX+Z13iE/SrP4ohRY/JDTpzg==
+	t=1796285891;
+	b=0AwQDER26xDMMtSd851PHHL3WVzhrzH3Lk4SJQEkZHzl5zslgCXJq5uxK41gfdXu1Jhf
+	 BA1GkLtGXoVHKjdIW55bNSZ1j8ZZyqpGVhwX5Mxg2dq35BC4KqEtytxACo3FBMqVbZxdF
+	 xohXX+Zpvyc5mE1KQ7Lo2fJO6OPaHTkiKKA/2gvnwFCnoVynrdNRY1Jl9HOCbnUoNt960
+	 yn33YqiexPkcy0HE10USZFEK3yUVRVcILWTU/eqFzt8H+guZ+mOdDW6NkhYdeZJm+lSWA
+	 R3jG/CtxJxg/aSvaxkhgiAs0IxKUPK6laT3Fm+V41yP6ueLWLY4B0j7mEEv3IDKD/Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285887;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0y1qaKPxnS229mkofGqGDS6VSGv1KGy7bKa2AjWzC5M=;
-	b=Aop0PkBQY7J8ML9/dzyEZGQoR02QHkzPR+ZbqJ8dMakrNelIX2mI/y7BY3BMSgypeRm7
-	 nkt5+8LyBJloEs1KNcFbYt+muy992JQ5UnMv5g8QeYWO/wmEGwlVAJSrnTiX86kUc98uy
-	 /kxz88lX+RtqX/gVtDvApyQRv4xcf5/vH8Qhjf2z7gImjE5EKfLxgFRRi0cdzWzWDjXD8
-	 MKIpf0tHkEs9IXuZkDilmm8iMccR99nBK7LhfB/52TM/EJ2U2SxbpYWFEvoPewJezQ+LX
-	 QUKgiaoAM2ShLu3OrLSsOTMD9ESU+xy4Ya67RWUBv1Qn6Ne46WXH0dSrS2HtoouK4xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285891;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=1K0JIrvFi23hGot0YP6ldLoFrxk4G0/YxXnXBzagHmg=;
+	b=hbGhOwwlEjZYM0AN0BpV2lt6DFsF1DI3e+U3V3ugtt7WomoOuwaiQr1Ur10E/J9WS/bD
+	 QYOVK8Ink/m0Liq1/z6chcLOQlwPqohdK6kFkFYZ4fhX3NilvseaxaFbCg1PH0WVAZd77
+	 H3rGl/Weqvl90J+6G7G40xYX45l7EqCTYNHHVZ9jIL7wWtjIQpf2vD+C5aF4cU33q1g2+
+	 wVoANCu4Vh4KVyltSUwmHEE6Ei4ApQcxe8H4Jiht7bjcdN8xv7MKnHYJzWrO5Go0CDCGg
+	 jKF3D51Rubj2YbnZdBxj/NX5eGNLJh1a3GwU+gAN/9nVG22oKk/tuQXd/Hev/aL+L7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mSDvYBOY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="dfAWOCy/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jJEIU6M2;
+	arc=none smtp.remote-ip=160.236.53.80
+Received: from mail-m1602365380.xmail.ntesmail.com (mail-m1602365380.xmail.ntesmail.com [160.236.53.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD1B606A68C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD1B606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAA3606A688;
+	Thu,  3 Dec 2026 08:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFAA3606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mSDvYBOY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dfAWOCy/
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36k8Zn3897300
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 08:18:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0y1qaKPxnS229mkofGqGDS6VSGv1KGy7bKa2AjWzC5M=; b=mSDvYBOYGzTpeEKV
-	DDp+LXOdjgET8xlulQmV3t/UlbOFEFjFiHnTt1V5XWBO+FcELe48FoX/PgdOjHoD
-	nY+5JtTkS4oIuuX9j4Dv5S+1cfL24Q/NX4qf8/SX6ZXxL+4ix3B/IK06NOsz9mLe
-	Xllft4H6j7B1xjqrJTRgXYGft+LrIsVCWVHT/HpR7IJ6YetFJ1PV1uzTNSjFye6G
-	9av/kE7peTWisqpSGbqDDnKCRuHd7nt7DLK98N/8i/Gz5xUVrX0PawQj4880jfxy
-	YFsJPdfu/TeZgIqPTo+uMLwEF9vu757Yw28b22feUU5n7aiEYILQOxj9tJE6WLce
-	mI7wDQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4janr73t6s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:18:04 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so9253410a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:18:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796285884; x=1796890684; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0y1qaKPxnS229mkofGqGDS6VSGv1KGy7bKa2AjWzC5M=;
-        b=dfAWOCy/6cmZdpORgVe9kg3L3U8SOs5U/hiCwl8fU00BeBw+Z68PcMzcH0MQqFYO6y
-         Wk0VGnFco32iQJ97z+vXQIB+jIaQaU01ndb0DrvRkuTB7ZE6uHxSJV2Ze1tHKmV+PFWj
-         l8vPfSCUZKmpipBBkgw8kEKTaGyAj22icIp96fELLMsM7mxDmMB0Xw3YSnnMX+UVnGYV
-         ufqPlV+KrCZIv2BWaG7N515eon84dA+Jh827gz3l6W7LXi+YYeVk3QooYkPCVgvq/DZN
-         5bmcTd9Xqd3cIUfMEtTPru3hWwF2btEjTLnXPojlNFtzmgfdHo29N7Wz/xq1YElIeoN4
-         CJ6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796285884; x=1796890684;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0y1qaKPxnS229mkofGqGDS6VSGv1KGy7bKa2AjWzC5M=;
-        b=ZzRC/AVl9cyajVBUP+uTjd7YyCjp+Wt06JN8ol6ObeSxoH1tYiJvCC1KHhZNbM8iQF
-         GVPrn2rprEnBModer4Z9OUckUtlWki/5MiqjaYwP3JGYpmDiLROr5q4/mkGTJzyQ0Moi
-         bEBfXwGekn5/AFNMDK61wNC2sSfoDPEw6mmZ9HxsGSAspHpu89AScM+uhMX4sVWb/xn5
-         JGq5j66D35OrNFgrW+RrV5Jwrm7XQ8mYQoCIq9wKxjux9c9MzGePfPjIoFa9wJ3zXXuc
-         JRuK+3GQI27tSQYv5fhJDpNhrBcCnJOYrAfL55RT4z5dywB+l+STGb/oEpsCyxIMveQ5
-         29Zw==
-X-Forwarded-Encrypted: i=1; AL+hErGc8hGFkYpKcODq8YGUgVCtiuKyWd28wtmGxsnEVHdn/XzC3Bz+KjQk7CVn2EkbbBomLx9mGprY8s2LJIQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bgmkqOPJJsm6Mo5UsKhlFu2l6D+vYWSWQ5bn6tyq8v6OW+nm5
-	y8bW4xsSqMRdkBKth32cFMRK6xhY3g6SCL0k3rhH5KZF294YxsICzXbbj2X/2s9x5YvrJ3zbSeX
-	JMV1ERPRO3AMRYaWqbsdTN33uMcDM2pnZUfbDaEIz7GSqACMk0Vi7SxIgY+y+SC8U/9I=
-X-Gm-Gg: AZFdTZdpB3RAW7o6SkAgXcvrwGjfF1JBtZQamfvZl2BQkTfvJK5TxTc9hQNPn+Yz2i0
-	YTxWcR9h5R5ecqpuhy4++ONhZX+3OhCvbkAYm+YdZB5n5BpTK9oiZF9cNUWaH3my7gb7AzxYwo8
-	xolnWJgduY/HSngI6D/k2DwHeknBXq3EuflluwoI7kaezl3PUWPp3uyTFAv2TaFW24ubCL6C7xN
-	3nMRUxXxPlgjNbFF427ram/97N9eQhfAiQNE+RKPdEsujU25KDQenEEjWaufbLzZPQGfeJ9bT4/
-	T4kq6dblfnhsdnVeeddosUYRD4gNT8w3iSPh0uRJ887Ea0DYbmUkFu4SuUahH+vqvv0XYSBLXyv
-	i4mHsZyFw+J9lZUuMc3/bmUvKQ9uvA4vrXNSq8j/TZP5uv+ThjGqBLDSXs6fXOng3SoFzb4F4tf
-	xAPmVZ
-X-Received: by 2002:a17:90b:5287:b0:3b4:402:b3fa with SMTP id 98e67ed59e1d1-3b41c8fe1edmr41766575a91.18.1796285883424;
-        Thu, 03 Dec 2026 00:18:03 -0800 (PST)
-X-Received: by 2002:a17:90b:5287:b0:3b4:402:b3fa with SMTP id 98e67ed59e1d1-3b41c8fe1edmr41766550a91.18.1796285882744;
-        Thu, 03 Dec 2026 00:18:02 -0800 (PST)
-Received: from hu-nihalkum-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm3245530a91.0.2026.12.03.00.17.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:18:02 -0800 (PST)
-From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 13:47:43 +0530
-Subject: [PATCH v6 3/3] media: qcom: camss: Add support for Hawi
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jJEIU6M2
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56f437262;
+	Thu, 3 Dec 2026 16:17:53 +0800 (GMT+08:00)
+Message-ID: <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
+Date: Thu, 3 Dec 2026 16:17:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,1062 +48,2073 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge
+ driver
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>,
+ hero.huang@rock-chips.com, zhibin.huang@rock-chips.com,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com>
+ <20261203013324.30650-3-gianfranco.mariotti94@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261203013324.30650-3-gianfranco.mariotti94@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hawi-camss-v6-3-6a30cc09a064@oss.qualcomm.com>
-References: <20261203-hawi-camss-v6-0-6a30cc09a064@oss.qualcomm.com>
-In-Reply-To: <20261203-hawi-camss-v6-0-6a30cc09a064@oss.qualcomm.com>
-To: Bryan O'Donoghue <bod@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: Suresh Vankadara <svankada@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796285862; l=31118;
- i=nihal.gupta@oss.qualcomm.com; s=20260608; h=from:subject:message-id;
- bh=aUqnATTH/YOeVcTx4BBS6Og3YyH/qrpJZHpEPOlEyig=;
- b=CNCNnUtpDLSFBB8CE4fLG7Z9XFlYfXjpud0rzIBzKPary+K39KpQfbTRVVwegHqO3SSgkp0eV
- 4Mhol5m3+lQDcx89cAsgIUm9WcS37afC/X/kUXMrmHFfBunmirNxApz
-X-Developer-Key: i=nihal.gupta@oss.qualcomm.com; a=ed25519;
- pk=DIbyFMNwqU/iMvU/0pCQp2wmRVgtHFBT3PcSu+A+Ncw=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzMiBTYWx0ZWRfX8BWA9s7gb+uY
- blZfUYMAGF90VZ5MXssceQlZ6c9wNjLJ27+/HzzXOT6gSulmE3992vigdRBwDdcTqAoXT41ktSb
- IluVi2cuLJ7mLhAD0QtpoeUoFjqwNaw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzMiBTYWx0ZWRfX19vnQ3+scCD+
- jkI5DIJ8Rd3eEpQAGiRVxbgQkGrYQJ4nDRH953t+6ta1wsrhXLHF7dcwkfuwao7bWje4qDGFBPO
- uwWfRaiAQ8Gnb5l9IM1AfQGsjiYk/9niP+7aehdxyQ4WZZ3DCoh9BQHjCm94/mMb9LINa8HjbXW
- X1fwLvEVOBeMRQCwaG+SbowT4yVtK7uJ9408lmknDApor8rNe6QsS48iw4Wg0G+5zNWJX6hqsbN
- CYDSylKkq6YBdifq0VG/pIay5NhFI9pxbYg0IjDCZH7wKHLmrxzTMn+Z9QROS4ONHV//2IHfzuq
- a2gfpEZBbN4Kfx/u0cyJ8qcR9FrWTBvEvnSvTpqW7sSAEx0caa4acSU6WHTIyF5qeFEozTi6SQ4
- C1PwMmGAdecsSPABiHQAQE4hKulbVW8FWQizyJhu0cLjs9+xU8DW+l1NO59znbY9gJKb3+23TpI
- yOSZvX94948eIOSGbHA==
-X-Proofpoint-ORIG-GUID: 5juk7BC0h-0YMIOYtt5faCTgnaCjrD75
-X-Proofpoint-GUID: 5juk7BC0h-0YMIOYtt5faCTgnaCjrD75
-X-Authority-Analysis: v=2.4 cv=fYY4WEQF c=1 sm=1 tr=0 ts=6b1125bd cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=h0cg83kO5dGNikamDmUA:9 a=II9370T-Td45Wm49:21
- a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 suspectscore=0 spamscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030032
+X-HM-Tid: 0aa23afb3d7103a7kunm74cc3557174b0fa
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTE8aVhlNSElPTx1CGUpOTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=jJEIU6M2S9XJg1IXj9cazukDuNieVfpkqOWG7hGqgWRwBAKYfs6WsNj83t1PfDrxxBXhj7ROtfw6Elf0uEEKRcC9wvV17HqwC9pOaUXosOOb1fVjuhASi0zk13EmTH9Jiltb89kullqXcgA2rEVMD/aLR8tGzHZf7KoKRL3aEyg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=1K0JIrvFi23hGot0YP6ldLoFrxk4G0/YxXnXBzagHmg=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+Hi Gianfranco,
 
-Add CAMSS support for the Hawi SoC. The CSIPHY resource table is reused
-from Kaanapali and the TPG table from X1E80100.
+Thank you for submitting this series. Please see the comments below.
 
-Hawi calls its front-end blocks TFEs (Thin Front Ends), but the VFE 1190
-driver keeps the VFE naming for consistency. The common CPAS clocks are
-managed as PM clocks of the CAMSS resources rather than per-VFE clocks.
+Cc: hero.huang@rock-chips.com
+Cc: zhibin.huang@rock-chips.com
 
-CSID 1190 splits RUP and AUP updates into separate registers committed
-through a SET register, so the driver provides separate reg_update and
-addr_update operations, and VFE 1190 wires up addr_update. The SOF and
-EOF INFO bits are also defined.
+On 12/3/2026 9:33 AM, Gianfranco Mariotti wrote:
+> Add an atomic DRM bridge driver for the Rockchip RK628 (RK628D and
+> RK628F) video interface bridge. While the RK628 hardware integrates
+> multiple input/output blocks, this initial driver implements the HDMI RX
+> (port@0) to single- or dual-link LVDS TX (port@1, port@2) pipeline and
+> explicitly rejects unsupported port configurations during DT parsing.
+> 
+> Note that the RK628 HDMI receiver requires true HDMI TMDS framing
+> (preambles and guard bands) to lock symbol alignment and color depth;
+> raw DVI signalling from the upstream transmitter is not supported.
+> 
+> The driver supports:
+> - Atomic DRM bridge chain integration (DRM_BRIDGE_ATTACH_NO_CONNECTOR)
+> - Single-link and dual-link LVDS output (odd/even or even/odd pixel
+>   ordering via drm_of_lvds_get_dual_link_pixel_order()) with bus format
+>   negotiation for VESA 24-bit, JEIDA 24-bit, and JEIDA/SPWG 18-bit panels
+> - HDMI 1.4/2.0 RX PHY adaptive equalization and CDR lock (COMBRXPHY on
+>   RK628D and Synopsys HDMI 2.0 RX PHY on RK628F), including automatic
+>   horizontal-blanking expansion in .atomic_check when the panel pixel
+>   clock is not in RK628D's fixed auto-CDR table
+> - Internal CRU fractional clock generation, post-processor timing
+>   retiming/scaling, YCbCr-to-RGB BT.709 CSC, and COMBTXPHY LVDS link
+>   bring-up
+> 
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> ---
+>  MAINTAINERS                             |    1 +
+>  drivers/gpu/drm/bridge/Kconfig          |   16 +
+>  drivers/gpu/drm/bridge/Makefile         |    1 +
+>  drivers/gpu/drm/bridge/rockchip-rk628.c | 1907 +++++++++++++++++++++++
+>  4 files changed, 1925 insertions(+)
+>  create mode 100644 drivers/gpu/drm/bridge/rockchip-rk628.c
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0e0caed96838e..fd9a83ff73cca 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24606,6 +24606,7 @@ L:	linux-rockchip@lists.infradead.org
+>  S:	Maintained
+>  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+>  F:	Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
+> +F:	drivers/gpu/drm/bridge/rockchip-rk628.c
+>  
+>  ROCKCHIP RKVDEC VIDEO DECODER DRIVER
+>  M:	Detlev Casanova <detlev.casanova@collabora.com>
+> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
+> index c7da6b02d7b6b..357a1719ed42a 100644
+> --- a/drivers/gpu/drm/bridge/Kconfig
+> +++ b/drivers/gpu/drm/bridge/Kconfig
+> @@ -296,6 +296,22 @@ config DRM_PARADE_PS8640
+>  	  The PS8640 is a high-performance and low-power
+>  	  MIPI DSI to eDP converter
+>  
+> +config DRM_ROCKCHIP_RK628
+> +	tristate "Rockchip RK628 HDMI/LVDS bridge"
+> +	depends on OF
+> +	depends on I2C
+> +	select DRM_KMS_HELPER
+> +	select DRM_PANEL_BRIDGE
+> +	select RATIONAL
+> +	select REGMAP_I2C
+> +	help
+> +	  Driver for Rockchip RK628 (RK628D/RK628F) HDMI to single- or
+> +	  dual-link LVDS bridge chip.
+> +	  Please say Y if you have such hardware.
+> +
+> +	  Say M here if you want to support this hardware as a module.
+> +	  The module will be named "rockchip-rk628".
+> +
+>  config DRM_SAMSUNG_DSIM
+>  	tristate "Samsung MIPI DSIM bridge driver"
+>  	depends on COMMON_CLK
+> diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Makefile
+> index 15cc821d85b7e..5046fca3ba8e9 100644
+> --- a/drivers/gpu/drm/bridge/Makefile
+> +++ b/drivers/gpu/drm/bridge/Makefile
+> @@ -25,6 +25,7 @@ obj-$(CONFIG_DRM_NXP_PTN3460) += nxp-ptn3460.o
+>  obj-$(CONFIG_DRM_OF_DISPLAY_MODE_BRIDGE) += of-display-mode-bridge.o
+>  obj-$(CONFIG_DRM_PARADE_PS8622) += parade-ps8622.o
+>  obj-$(CONFIG_DRM_PARADE_PS8640) += parade-ps8640.o
+> +obj-$(CONFIG_DRM_ROCKCHIP_RK628) += rockchip-rk628.o
+>  obj-$(CONFIG_DRM_SAMSUNG_DSIM) += samsung-dsim.o
+>  obj-$(CONFIG_DRM_SIL_SII8620) += sil-sii8620.o
+>  obj-$(CONFIG_DRM_SII902X) += sii902x.o
+> diff --git a/drivers/gpu/drm/bridge/rockchip-rk628.c b/drivers/gpu/drm/bridge/rockchip-rk628.c
+> new file mode 100644
+> index 0000000000000..b4b84788a133f
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/rockchip-rk628.c
+> @@ -0,0 +1,1907 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Rockchip RK628 HDMI to LVDS bridge driver
+> + *
+> + * Copyright (c) 2020-2021 Rockchip Electronics Co., Ltd.
+> + * Copyright (c) 2026 SECO S.p.A.
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/delay.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/i2c.h>
+> +#include <linux/iopoll.h>
+> +#include <linux/math64.h>
+> +#include <linux/media-bus-format.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/of_graph.h>
+> +#include <linux/rational.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/slab.h>
+> +
+> +#include <drm/drm_atomic.h>
+> +#include <drm/drm_atomic_state_helper.h>
+> +#include <drm/drm_bridge.h>
+> +#include <drm/drm_connector.h>
+> +#include <drm/drm_crtc.h>
+> +#include <drm/drm_modes.h>
+> +#include <drm/drm_of.h>
+> +
+> +#define RK628_UPDATE(x, h, l)		FIELD_PREP(GENMASK((h), (l)), (x))
+> +
+> +static inline u32 rk628_hiword_update(u32 val, unsigned int high,
+> +				      unsigned int low)
+> +{
+> +	u32 mask = GENMASK(high, low);
+> +
+> +	return ((val << low) & mask) | (mask << 16);
+> +}
+> +
+> +#define RK628_HIWORD_UPDATE(v, h, l)	rk628_hiword_update((v), (h), (l))
+> +
+> +/* General Register Files (GRF: 0x000000) */
+> +#define GRF_SYSTEM_CON0			0x000000
+> +#define SW_VSYNC_POL_MASK		BIT(26)
+> +#define SW_VSYNC_POL(x)			RK628_UPDATE(x, 26, 26)
+> +#define SW_HSYNC_POL_MASK		BIT(25)
+> +#define SW_HSYNC_POL(x)			RK628_UPDATE(x, 25, 25)
+> +#define SW_I2S_DATA_OEN_MASK		BIT(10)
+> +#define SW_I2S_DATA_OEN(x)		RK628_UPDATE(x, 10, 10)
+> +#define SW_OUTPUT_RGB_MODE_MASK		GENMASK(7, 6)
+> +#define SW_OUTPUT_RGB_MODE(x)		RK628_UPDATE(x, 7, 6)
+> +#define SW_HDMITX_EN_MASK		BIT(5)
+> +#define SW_HDMITX_EN(x)			RK628_UPDATE(x, 5, 5)
+> +#define SW_OUTPUT_MODE_MASK		GENMASK(5, 3)
+> +#define SW_OUTPUT_MODE(x)		RK628_UPDATE(x, 5, 3)
+> +#define SW_OUTPUT_COMBTX_MODE_MASK	GENMASK(4, 3)
+> +#define SW_OUTPUT_COMBTX_MODE(x)	RK628_UPDATE(x, 4, 3)
+> +#define SW_INPUT_MODE_MASK		GENMASK(2, 0)
+> +#define SW_INPUT_MODE(x)		RK628_UPDATE(x, 2, 0)
+> +
+> +#define GRF_SCALER_CON0			0x000010
+> +#define SCL_VER_DOWN_MODE(x)		RK628_HIWORD_UPDATE(x, 8, 8)
+> +#define SCL_HOR_DOWN_MODE(x)		RK628_HIWORD_UPDATE(x, 7, 7)
+> +#define SCL_VER_MODE(x)			RK628_HIWORD_UPDATE(x, 4, 3)
+> +#define SCL_HOR_MODE(x)			RK628_HIWORD_UPDATE(x, 2, 1)
+> +#define SCL_EN(x)			RK628_HIWORD_UPDATE(x, 0, 0)
+> +#define GRF_SCALER_CON1			0x000014
+> +#define SCL_V_FACTOR(x)			RK628_UPDATE(x, 31, 16)
+> +#define SCL_H_FACTOR(x)			RK628_UPDATE(x, 15, 0)
+> +#define GRF_SCALER_CON2			0x000018
+> +#define DSP_FRAME_VST(x)		RK628_UPDATE(x, 28, 16)
+> +#define DSP_FRAME_HST(x)		RK628_UPDATE(x, 12, 0)
+> +#define GRF_SCALER_CON3			0x00001c
+> +#define DSP_HS_END(x)			RK628_UPDATE(x, 23, 16)
+> +#define DSP_HTOTAL(x)			RK628_UPDATE(x, 12, 0)
+> +#define GRF_SCALER_CON4			0x000020
+> +#define DSP_HACT_ST(x)			RK628_UPDATE(x, 28, 16)
+> +#define DSP_HACT_END(x)			RK628_UPDATE(x, 12, 0)
+> +#define GRF_SCALER_CON5			0x000024
+> +#define DSP_VS_END(x)			RK628_UPDATE(x, 23, 16)
+> +#define DSP_VTOTAL(x)			RK628_UPDATE(x, 12, 0)
+> +#define GRF_SCALER_CON6			0x000028
+> +#define DSP_VACT_ST(x)			RK628_UPDATE(x, 28, 16)
+> +#define DSP_VACT_END(x)			RK628_UPDATE(x, 12, 0)
+> +#define GRF_SCALER_CON7			0x00002c
+> +#define DSP_HBOR_ST(x)			RK628_UPDATE(x, 28, 16)
+> +#define DSP_HBOR_END(x)			RK628_UPDATE(x, 12, 0)
+> +#define GRF_SCALER_CON8			0x000030
+> +#define DSP_VBOR_ST(x)			RK628_UPDATE(x, 28, 16)
+> +#define DSP_VBOR_END(x)			RK628_UPDATE(x, 12, 0)
+> +
+> +#define GRF_POST_PROC_CON		0x000034
+> +#define SW_TXPHY_REFCLK_SEL_MASK	GENMASK(6, 5)
+> +#define SW_TXPHY_REFCLK_SEL(x)		RK628_UPDATE(x, 6, 5)
+> +
+> +#define GRF_CSC_CTRL_CON		0x000038
+> +#define SW_Y2R_MODE(x)			RK628_HIWORD_UPDATE(x, 13, 12)
+> +#define SW_FROM_CSC_MATRIX_EN(x)	RK628_HIWORD_UPDATE(x, 11, 11)
+> +#define SW_R2Y_EN(x)			RK628_HIWORD_UPDATE(x, 4, 4)
+> +#define SW_Y2R_EN(x)			RK628_HIWORD_UPDATE(x, 0, 0)
+> +
+> +#define GRF_LVDS_TX_CON			0x00003c
+> +#define SW_LVDS_CON_DUAL_SEL(x)		RK628_HIWORD_UPDATE(x, 12, 12)
+> +#define SW_LVDS_CON_CLKINV(x)		RK628_HIWORD_UPDATE(x, 9, 9)
+> +#define SW_LVDS_CON_STARTSEL(x)		RK628_HIWORD_UPDATE(x, 7, 7)
+> +#define SW_LVDS_CON_CHASEL(x)		RK628_HIWORD_UPDATE(x, 6, 6)
+> +#define SW_LVDS_CON_MSBSEL(x)		RK628_HIWORD_UPDATE(x, 2, 2)
+> +#define SW_LVDS_CON_SELECT(x)		RK628_HIWORD_UPDATE(x, 1, 0)
+> +
+> +#define GRF_RGB_DEC_CON0		0x000040
+> +#define SW_HRES_MASK			GENMASK(28, 16)
+> +#define SW_HRES(x)			RK628_UPDATE(x, 28, 16)
+> +
+> +#define GRF_DPHY0_STATUS		0x000064
+> +#define DPHY_PHYLOCK			BIT(24)
+> +
+> +#define GRF_GPIO1AB_SEL_CON		0x000074
+> +#define GRF_GPIO2AB_SEL_CON		0x000078
+> +#define GRF_GPIO2C_SEL_CON		0x00007c
+> +#define GRF_GPIO3AB_SEL_CON		0x000080
+> +#define GRF_GPIO2C_P_CON		0x0000b0
+> +#define GRF_GPIO3A_P_CON		0x0000b4
+> +#define GRF_SW_HDMIRXPHY_CRTL		0x0000f4
+> +
+> +#define GRF_SYSTEM_STATUS0		0x000120
+> +#define I2C_ONLY_FLAG			BIT(6)
+> +
+> +#define GRF_CSC_MATRIX_COE01_COE00	0x0001a0
+> +#define GRF_CSC_MATRIX_COE10_COE02	0x0001a4
+> +#define GRF_CSC_MATRIX_COE12_COE11	0x0001a8
+> +#define GRF_CSC_MATRIX_COE21_COE20	0x0001ac
+> +#define GRF_CSC_MATRIX_COE22		0x0001b0
+> +#define GRF_CSC_MATRIX_OFFSET0		0x0001b4
+> +#define GRF_CSC_MATRIX_OFFSET1		0x0001b8
+> +#define GRF_CSC_MATRIX_OFFSET2		0x0001bc
+> +#define GRF_SOC_VERSION			0x000200
+> +#define GRF_MAX_REGISTER		0x000300
+> +
+> +#define RK628D_VERSION			0x20200326
+> +#define RK628F_VERSION			0x20230321
+> +
+> +/* Combo RX PHY (RK628D HDMI RX PHY: 0x010000) */
+> +#define COMBRX_REG(x)			((x) + 0x010000)
+> +
+> +/* HDMI RX Controller (0x030000) */
+> +#define HDMIRX_REG(x)			((x) + 0x030000)
+> +#define HDMI_RX_HDMI_TIMER_CTRL		HDMIRX_REG(0x0008)
+> +#define HDMI_RX_HDMI_MODE_RECOVER	HDMIRX_REG(0x0080)
+> +#define HDMI_RX_HDMI_ERROR_PROTECT	HDMIRX_REG(0x0084)
+> +#define HDMI_RX_HDMI_SYNC_CTRL		HDMIRX_REG(0x0090)
+> +#define HDMI_RX_HDMI_CKM_EVLTM		HDMIRX_REG(0x0094)
+> +#define HDMI_RX_HDMI_CKM_F		HDMIRX_REG(0x0098)
+> +#define HDMI_RX_HDMI_RESMPL_CTRL	HDMIRX_REG(0x00a4)
+> +#define HDMI_RX_HDMI_DCM_CTRL		HDMIRX_REG(0x00a8)
+> +#define HDMI_RX_HDMI_STS		HDMIRX_REG(0x00bc)
+> +#define HDMI_STS_HSYNC_POL		BIT(8)
+> +#define HDMI_STS_VSYNC_POL		BIT(9)
+> +#define HDMI_RX_HDCP_SETTINGS		HDMIRX_REG(0x00c4)
+> +#define HDMI_RESERVED(x)		RK628_UPDATE(x, 13, 13)
+> +#define HDMI_RESERVED_MASK		BIT(13)
+> +#define FAST_I2C(x)			RK628_UPDATE(x, 12, 12)
+> +#define FAST_I2C_MASK			BIT(12)
+> +#define ONE_DOT_ONE(x)			RK628_UPDATE(x, 9, 9)
+> +#define ONE_DOT_ONE_MASK		BIT(9)
+> +#define FAST_REAUTH(x)			RK628_UPDATE(x, 8, 8)
+> +#define FAST_REAUTH_MASK		BIT(8)
+> +#define HDMI_RX_MD_HCTRL1		HDMIRX_REG(0x0140)
+> +#define HDMI_RX_MD_HCTRL2		HDMIRX_REG(0x0144)
+> +#define HDMI_RX_MD_HACT_PX		HDMIRX_REG(0x0150)
+> +#define HDMI_RX_MD_VCTRL		HDMIRX_REG(0x0158)
+> +#define HDMI_RX_MD_VAL			HDMIRX_REG(0x0168)
+> +#define HDMI_RX_MD_VTH			HDMIRX_REG(0x016c)
+> +#define HDMI_RX_MD_IL_POL		HDMIRX_REG(0x017c)
+> +#define HDMI_RX_SNPS_PHYG3_CTRL		HDMIRX_REG(0x02c0)
+> +#define HDMI_RX_I2CM_PHYG3_ADDRESS	HDMIRX_REG(0x02c8)
+> +#define HDMI_RX_I2CM_PHYG3_DATAO	HDMIRX_REG(0x02cc)
+> +#define HDMI_RX_I2CM_PHYG3_DATAI	HDMIRX_REG(0x02d0)
+> +#define HDMI_RX_I2CM_PHYG3_OPERATION	HDMIRX_REG(0x02d4)
+> +#define HDMI_RX_I2CM_PHYG3_MODE		HDMIRX_REG(0x02d8)
+> +#define HDMI_RX_I2CM_PHYG3_SS_CNTS	HDMIRX_REG(0x02e0)
+> +#define HDMI_RX_I2CM_PHYG3_FS_HCNT	HDMIRX_REG(0x02e4)
+> +#define HDMI_RX_PDEC_CTRL		HDMIRX_REG(0x0300)
+> +#define HDMI_RX_PDEC_ACRM_CTRL		HDMIRX_REG(0x0330)
+> +#define HDMI_RX_PDEC_ERR_FILTER		HDMIRX_REG(0x033c)
+> +#define HDMI_RX_PDEC_ASP_CTRL		HDMIRX_REG(0x0340)
+> +#define HDMI_RX_PDEC_STS		HDMIRX_REG(0x0360)
+> +#define HDMI_RX_PDEC_GCP_AVMUTE		HDMIRX_REG(0x0380)
+> +#define PKTDEC_GCP_CD_MASK		GENMASK(7, 4)
+> +#define HDMI_RX_PDEC_AVI_PB		HDMIRX_REG(0x03a4)
+> +#define VIDEO_FORMAT_MASK		GENMASK(6, 5)
+> +#define HDMI_RX_HDMI20_CONTROL		HDMIRX_REG(0x0800)
+> +#define HDMI_RX_SCDC_I2CCONFIG		HDMIRX_REG(0x0804)
+> +#define HDMI_RX_SCDC_CONFIG		HDMIRX_REG(0x0808)
+> +#define HDMI_RX_CHLOCK_CONFIG		HDMIRX_REG(0x080c)
+> +#define HDMI_RX_SCDC_REGS1		HDMIRX_REG(0x0824)
+> +#define HDMI_RX_SCDC_WRDATA0		HDMIRX_REG(0x0860)
+> +#define HDMI_RX_PDEC_ISTS		HDMIRX_REG(0x0f80)
+> +#define AVI_RCV_ISTS			BIT(18)
+> +#define HDMI_RX_PDEC_ICLR		HDMIRX_REG(0x0f88)
+> +#define HDMI_RX_DMI_DISABLE_IF		HDMIRX_REG(0x0ff4)
+> +#define VID_ENABLE_MASK			BIT(7)
+> +#define VID_ENABLE(x)			RK628_UPDATE(x, 7, 7)
+> +
+> +/* HDMI TX PHY registers used only to power down unused HDMITX block */
+> +#define HDMI_PHY_SYS_CTL		0x070380
+> +#define HDMI_PHY_CHG_PWR		0x070384
+> +
+> +/* Combo TX PHY (LVDS TX PHY: 0x090000) */
+> +#define COMBTXPHY_BASE			0x090000
+> +#define COMBTXPHY_CON0			(COMBTXPHY_BASE + 0x0000)
+> +#define SW_TX_IDLE_MASK			GENMASK(29, 20)
+> +#define SW_TX_IDLE(x)			RK628_UPDATE(x, 29, 20)
+> +#define SW_TX_PD_MASK			GENMASK(17, 8)
+> +#define SW_TX_PD(x)			RK628_UPDATE(x, 17, 8)
+> +#define SW_BUS_WIDTH_MASK		GENMASK(6, 5)
+> +#define SW_BUS_WIDTH_7BIT		RK628_UPDATE(0x3, 6, 5)
+> +#define SW_PD_PLL_MASK			BIT(4)
+> +#define SW_PD_PLL			BIT(4)
+> +#define SW_GVI_LVDS_EN_MASK		BIT(3)
+> +#define SW_GVI_LVDS_EN			BIT(3)
+> +#define SW_MIPI_DSI_EN_MASK		BIT(2)
+> +#define SW_MODULEB_EN_MASK		BIT(1)
+> +#define SW_MODULEB_EN			BIT(1)
+> +#define SW_MODULEA_EN_MASK		BIT(0)
+> +#define SW_MODULEA_EN			BIT(0)
+> +#define COMBTXPHY_CON5			(COMBTXPHY_BASE + 0x0014)
+> +#define SW_RATE(x)			RK628_UPDATE(x, 26, 24)
+> +#define SW_REF_DIV(x)			RK628_UPDATE(x, 20, 16)
+> +#define SW_PLL_FB_DIV(x)		RK628_UPDATE(x, 14, 10)
+> +#define SW_PLL_FRAC_DIV(x)		RK628_UPDATE(x, 9, 0)
+> +#define COMBTXPHY_CON7			(COMBTXPHY_BASE + 0x001c)
+> +#define SW_TX_RTERM_MASK		GENMASK(22, 20)
+> +#define SW_TX_RTERM(x)			RK628_UPDATE(x, 22, 20)
+> +#define SW_TX_MODE_MASK			GENMASK(17, 16)
+> +#define SW_TX_MODE(x)			RK628_UPDATE(x, 17, 16)
+> +#define BYPASS_095V_LDO_MASK		BIT(3)
+> +#define BYPASS_095V_LDO(x)		RK628_UPDATE(x, 3, 3)
+> +#define TX_COM_VOLT_ADJ_MASK		GENMASK(2, 0)
+> +#define TX_COM_VOLT_ADJ(x)		RK628_UPDATE(x, 2, 0)
+> +#define COMBTXPHY_CON10			(COMBTXPHY_BASE + 0x0028)
+> +#define TX7_CKDRV_EN			BIT(7)
+> +#define TX2_CKDRV_EN			BIT(2)
+> +
+> +/* Clock & Reset Unit (CRU: 0x0c0000) */
+> +#define CRU_REG(x)			((x) + 0x0c0000)
+> +#define CRU_CPLL_CON0			CRU_REG(0x0000)
+> +#define PLL_BYPASS_MASK			BIT(15)
+> +#define PLL_BYPASS(x)			RK628_HIWORD_UPDATE(x, 15, 15)
+> +#define PLL_POSTDIV1_MASK		GENMASK(14, 12)
+> +#define PLL_POSTDIV1(x)			RK628_HIWORD_UPDATE(x, 14, 12)
+> +#define PLL_POSTDIV1_SHIFT		12
+> +#define PLL_FBDIV_MASK			GENMASK(11, 0)
+> +#define PLL_FBDIV(x)			RK628_HIWORD_UPDATE(x, 11, 0)
+> +#define CRU_CPLL_CON1			CRU_REG(0x0004)
+> +#define PLL_PD(x)			RK628_HIWORD_UPDATE(x, 13, 13)
+> +#define PLL_DSMPD_MASK			BIT(12)
+> +#define PLL_DSMPD(x)			RK628_HIWORD_UPDATE(x, 12, 12)
+> +#define PLL_LOCK			BIT(10)
+> +#define PLL_POSTDIV2_MASK		GENMASK(8, 6)
+> +#define PLL_POSTDIV2(x)			RK628_HIWORD_UPDATE(x, 8, 6)
+> +#define PLL_POSTDIV2_SHIFT		6
+> +#define PLL_REFDIV_MASK			GENMASK(5, 0)
+> +#define PLL_REFDIV(x)			RK628_HIWORD_UPDATE(x, 5, 0)
+> +#define CRU_CPLL_CON2			CRU_REG(0x0008)
+> +#define PLL_FRAC_MASK			GENMASK(23, 0)
+> +#define CRU_GPLL_CON0			CRU_REG(0x0020)
+> +#define CRU_MODE_CON00			CRU_REG(0x0060)
+> +#define CLK_GPLL_MODE_MASK		BIT(2)
+> +#define CLK_CPLL_MODE_MASK		BIT(0)
+> +#define CRU_CLKSEL_CON00		CRU_REG(0x0080)
+> +#define CRU_CLKSEL_CON02		CRU_REG(0x0088)
+> +#define SCLK_VOP_SEL_MASK		BIT(9)
+> +#define CLK_RX_READ_SEL_MASK		BIT(8)
+> +#define CRU_CLKSEL_CON13		CRU_REG(0x00b4)
+> +#define CRU_CLKSEL_CON14		CRU_REG(0x00b8)
+> +#define CRU_SOFTRST_CON02		CRU_REG(0x0208)
+> +#define CRU_MAX_REGISTER		CRU_REG(0x0210)
+> +
+> +/* GPIO1 Bank (GPIO1_B0 = HDMIRX_HPD, bit 8) */
+> +#define RK628_GPIO1_BASE		0x0e0000
+> +#define GPIO_SWPORT_DR_L		0x00
+> +#define GPIO_SWPORT_DDR_L		0x08
+> +#define GPIO_VER_ID			0x78
+> +
+> +#define RK628_REFCLK_RATE		24000000UL
+> +#define RK628_MIN_HDMI_CLK_KHZ		25000U
+> +#define RK628_MAX_HDMI_CLK_KHZ		297000U
+> +#define RK628_MAX_LVDS_LINK_CLK_KHZ	100000U
+> +
+> +#define COMBRX_MAX_ROUND		6
+> +#define COMBRX_MAX_DATA_NUM		16
+> +#define COMBRX_MAX_CHANNEL		3
+> +#define COMBRX_CLK_DET_TRIES		10
+> +#define COMBRX_ALIGN_CHECKS		100
+> +#define COMBRX_STABLE_LOOPS		10
+> +#define COMBRX_STABLE_THRESHOLD		6
+> +
+> +enum rk628_input_mode {
+> +	INPUT_MODE_HDMI = 0,
+> +};
+> +
+> +enum rk628_output_mode {
+> +	OUTPUT_MODE_LVDS = 2,
+> +	OUTPUT_MODE_HDMI = 3,
+> +	OUTPUT_MODE_RGB = 16,
+> +};
+> +
+> +enum rk628_lvds_format {
+> +	LVDS_FORMAT_VESA_24BIT = 0,
+> +	LVDS_FORMAT_JEIDA_24BIT = 1,
+> +	LVDS_FORMAT_JEIDA_18BIT = 2,
+> +};
+> +
+> +enum rk628_lvds_link_type {
+> +	LVDS_SINGLE_LINK,
+> +	LVDS_DUAL_LINK_ODD_EVEN_PIXELS,
+> +	LVDS_DUAL_LINK_EVEN_ODD_PIXELS,
+> +};
+> +
+> +enum rk628_bus_format {
+> +	RK628_BUS_FMT_RGB = 0,
+> +	RK628_BUS_FMT_YUV422 = 1,
+> +	RK628_BUS_FMT_YUV444 = 2,
+> +	RK628_BUS_FMT_YUV420 = 3,
+> +};
+> +
+> +static const char * const rk628_supply_names[] = {
+> +	"vdd",
+> +	"vccio",
+> +};
+> +
+> +/*
+> + * RK628D COMBRXPHY hardware auto-CDR supported TMDS pixel clock rates (kHz),
+> + * indexed by register 0x16654[20:16].
+> + */
+> +static const u32 rk628d_cdr_rates_khz[] = {
+> +	25170,  27000,  33750,  40000,  59400,  65000,  68250,
+> +	74250,  83500,  85500,  88750,  92812, 101000, 108000,
+> +	119000, 135000, 148500, 162000, 297000,
+> +};
+> +
+> +struct rk628 {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct regulator_bulk_data supplies[ARRAY_SIZE(rk628_supply_names)];
+> +	struct gpio_desc *reset_gpio;
+> +	struct clk *ref_clk;
+> +
+> +	struct drm_bridge bridge;
+> +
+> +	u32 version;
+> +	enum rk628_lvds_link_type lvds_link_type;
+> +
+> +	struct drm_display_mode src_mode;
+> +	struct drm_display_mode dst_mode;
+> +	enum rk628_bus_format input_fmt;
+> +	bool powered;
+> +};
+> +
+> +static const struct regmap_range rk628_readable_ranges[] = {
+> +	regmap_reg_range(0x000000, GRF_MAX_REGISTER),
+> +	regmap_reg_range(COMBRX_REG(0x6600), COMBRX_REG(0x665b)),
+> +	regmap_reg_range(COMBRX_REG(0x66a0), COMBRX_REG(0x66db)),
+> +	regmap_reg_range(COMBRX_REG(0x66f0), COMBRX_REG(0x6790)),
+> +	regmap_reg_range(HDMIRX_REG(0x0000), HDMIRX_REG(0x0008)),
+> +	regmap_reg_range(HDMIRX_REG(0x0080), HDMIRX_REG(0x0084)),
+> +	regmap_reg_range(HDMIRX_REG(0x0090), HDMIRX_REG(0x009c)),
+> +	regmap_reg_range(HDMIRX_REG(0x00a4), HDMIRX_REG(0x00a8)),
+> +	regmap_reg_range(HDMIRX_REG(0x00b4), HDMIRX_REG(0x00c4)),
+> +	regmap_reg_range(HDMIRX_REG(0x0140), HDMIRX_REG(0x0150)),
+> +	regmap_reg_range(HDMIRX_REG(0x0158), HDMIRX_REG(0x015c)),
+> +	regmap_reg_range(HDMIRX_REG(0x0164), HDMIRX_REG(0x0170)),
+> +	regmap_reg_range(HDMIRX_REG(0x017c), HDMIRX_REG(0x0180)),
+> +	regmap_reg_range(HDMI_RX_I2CM_PHYG3_DATAI, HDMI_RX_I2CM_PHYG3_DATAI),
+> +	regmap_reg_range(HDMI_RX_PDEC_CTRL, HDMI_RX_PDEC_CTRL),
+> +	regmap_reg_range(HDMI_RX_PDEC_ACRM_CTRL, HDMI_RX_PDEC_ASP_CTRL),
+> +	regmap_reg_range(HDMI_RX_PDEC_STS, HDMI_RX_PDEC_STS),
+> +	regmap_reg_range(HDMI_RX_PDEC_GCP_AVMUTE, HDMI_RX_PDEC_GCP_AVMUTE),
+> +	regmap_reg_range(HDMI_RX_PDEC_AVI_PB, HDMI_RX_PDEC_AVI_PB),
+> +	regmap_reg_range(HDMI_RX_HDMI20_CONTROL, HDMI_RX_CHLOCK_CONFIG),
+> +	regmap_reg_range(HDMIRX_REG(0x0820), HDMIRX_REG(0x0828)),
+> +	regmap_reg_range(HDMI_RX_SCDC_WRDATA0, HDMI_RX_SCDC_WRDATA0),
+> +	regmap_reg_range(HDMIRX_REG(0x0f80), HDMIRX_REG(0x0f84)),
+> +	regmap_reg_range(HDMI_RX_DMI_DISABLE_IF, HDMI_RX_DMI_DISABLE_IF),
+> +	regmap_reg_range(HDMI_PHY_SYS_CTL, HDMI_PHY_CHG_PWR),
+> +	regmap_reg_range(COMBTXPHY_CON0, COMBTXPHY_CON10),
+> +	regmap_reg_range(CRU_CPLL_CON0, CRU_REG(0x0050)),
+> +	regmap_reg_range(CRU_MODE_CON00, CRU_MODE_CON00),
+> +	regmap_reg_range(CRU_CLKSEL_CON00, CRU_REG(0x00d4)),
+> +	regmap_reg_range(CRU_REG(0x0180), CRU_REG(0x0194)),
+> +	regmap_reg_range(CRU_REG(0x0200), CRU_MAX_REGISTER),
+> +	regmap_reg_range(RK628_GPIO1_BASE, RK628_GPIO1_BASE + GPIO_VER_ID),
+> +};
+> +
+> +static const struct regmap_access_table rk628_readable_table = {
+> +	.yes_ranges = rk628_readable_ranges,
+> +	.n_yes_ranges = ARRAY_SIZE(rk628_readable_ranges),
+> +};
+> +
+> +static const struct regmap_config rk628_regmap_config = {
+> +	.reg_bits = 32,
+> +	.val_bits = 32,
+> +	.reg_stride = 4,
+> +	.max_register = RK628_GPIO1_BASE + GPIO_VER_ID,
+> +	.reg_format_endian = REGMAP_ENDIAN_LITTLE,
+> +	.val_format_endian = REGMAP_ENDIAN_LITTLE,
+> +	.rd_table = &rk628_readable_table,
+> +	.cache_type = REGCACHE_NONE,
+> +};
+> +
+> +static inline struct rk628 *bridge_to_rk628(struct drm_bridge *bridge)
+> +{
+> +	return container_of(bridge, struct rk628, bridge);
+> +}
+> +
+> +static int rk628_power_on(struct rk628 *rk628)
+> +{
+> +	int ret;
+> +
+> +	if (rk628->powered)
+> +		return 0;
+> +
+> +	ret = clk_prepare_enable(rk628->ref_clk);
+> +	if (ret) {
+> +		dev_err(rk628->dev, "failed to enable reference clock: %d\n",
+> +			ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = regulator_bulk_enable(ARRAY_SIZE(rk628->supplies),
+> +				    rk628->supplies);
+> +	if (ret) {
+> +		dev_err(rk628->dev, "failed to enable power supplies: %d\n",
+> +			ret);
+> +		clk_disable_unprepare(rk628->ref_clk);
+> +		return ret;
+> +	}
+> +
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
+> +	usleep_range(10000, 11000);
+> +
+> +	rk628->powered = true;
+> +
+> +	return 0;
+> +}
+> +
+> +static void rk628_power_off(struct rk628 *rk628)
+> +{
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
+> +	regulator_bulk_disable(ARRAY_SIZE(rk628->supplies), rk628->supplies);
+> +	clk_disable_unprepare(rk628->ref_clk);
+> +
+> +	rk628->powered = false;
+> +}
+> +
+> +static void rk628_power_off_action(void *data)
+> +{
+> +	rk628_power_off(data);
+> +}
+> +
+> +static void rk628_hdmirx_hpd_ctrl(struct rk628 *rk628, bool assert_hpd)
+> +{
+> +	/* Configure GPIO1_B0 (offset 8) as output and drive HPD level */
+> +	regmap_write(rk628->regmap, GRF_GPIO1AB_SEL_CON,
+> +		     RK628_HIWORD_UPDATE(0, 8, 8));
+> +	regmap_write(rk628->regmap, RK628_GPIO1_BASE + GPIO_SWPORT_DR_L,
+> +		     RK628_HIWORD_UPDATE(assert_hpd ? 1 : 0, 8, 8));
+> +	regmap_write(rk628->regmap, RK628_GPIO1_BASE + GPIO_SWPORT_DDR_L,
+> +		     RK628_HIWORD_UPDATE(1, 8, 8));
+> +}
+> +
+> +static void rk628_pwr_consumption_init(struct rk628 *rk628)
+> +{
+> +	u32 mask, val;
+> +
+> +	/* Set unused RGB/BT.1120 pins to GPIO input with pull-down */
+> +	regmap_write(rk628->regmap, GRF_GPIO2AB_SEL_CON, 0xffff0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO2C_SEL_CON, 0xffff0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO3AB_SEL_CON, 0x010b0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO2C_P_CON, 0x003f0015);
+> +	regmap_write(rk628->regmap, GRF_GPIO3A_P_CON, 0x00cc0044);
+> +
+> +	if (rk628->version == RK628F_VERSION) {
+> +		mask = SW_HDMITX_EN_MASK;
+> +		val = SW_HDMITX_EN(1);
+> +	} else {
+> +		mask = SW_OUTPUT_MODE_MASK;
+> +		val = SW_OUTPUT_MODE(OUTPUT_MODE_HDMI);
+> +	}
+> +
+> +	/* Power down unused HDMI TX PHY clock/data channels and bandgap */
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, val);
+> +	regmap_write(rk628->regmap, HDMI_PHY_SYS_CTL, 0x17);
+> +	regmap_write(rk628->regmap, HDMI_PHY_CHG_PWR, 0x00);
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, 0);
+> +}
+> +
+> +static void rk628_cru_init(struct rk628 *rk628)
+> +{
+> +	unsigned int val = 0;
+> +	bool mcu_mode;
+> +
+> +	regmap_read(rk628->regmap, GRF_SYSTEM_STATUS0, &val);
+> +	mcu_mode = !(val & I2C_ONLY_FLAG);
+> +	if (mcu_mode || rk628->version >= RK628F_VERSION) {
+> +		regmap_write(rk628->regmap, CRU_MODE_CON00,
+> +			     RK628_HIWORD_UPDATE(1, 4, 4));
+> +		return;
+> +	}
+> +
+> +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff701d);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0004);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0080);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0083);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff3063);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0005);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0003);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff1028);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff008b);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff1063);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> +}
 
-Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Co-developed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
----
- drivers/media/platform/qcom/camss/Makefile         |   2 +
- .../media/platform/qcom/camss/camss-csid-1190.c    | 417 +++++++++++++++++++++
- drivers/media/platform/qcom/camss/camss-csid.h     |   1 +
- drivers/media/platform/qcom/camss/camss-vfe-1190.c | 217 +++++++++++
- drivers/media/platform/qcom/camss/camss-vfe.c      |   1 +
- drivers/media/platform/qcom/camss/camss-vfe.h      |   1 +
- drivers/media/platform/qcom/camss/camss.c          | 233 ++++++++++++
- drivers/media/platform/qcom/camss/camss.h          |   1 +
- 8 files changed, 873 insertions(+)
+Add some comment for these config?
 
-diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
-index 42a14e8fe1b7f28ba5ffcbe59769093b08db4d6b..e48df14933fa0e2b1910de5e68bec0b5c57dd1b2 100644
---- a/drivers/media/platform/qcom/camss/Makefile
-+++ b/drivers/media/platform/qcom/camss/Makefile
-@@ -9,6 +9,7 @@ qcom-camss-objs += \
- 		camss-csid-340.o \
- 		camss-csid-680.o \
- 		camss-csid-1080.o \
-+		camss-csid-1190.o \
- 		camss-csid-gen2.o \
- 		camss-csid-gen3.o \
- 		camss-csiphy.o \
-@@ -27,6 +28,7 @@ qcom-camss-objs += \
- 		camss-vfe-480.o \
- 		camss-vfe-680.o \
- 		camss-vfe-1080.o \
-+		camss-vfe-1190.o \
- 		camss-vfe-gen1.o \
- 		camss-vfe-gen3.o \
- 		camss-vfe-vbif.o \
-diff --git a/drivers/media/platform/qcom/camss/camss-csid-1190.c b/drivers/media/platform/qcom/camss/camss-csid-1190.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..e3eb17b8ec5d335154041caf43ce68b4432295fa
---- /dev/null
-+++ b/drivers/media/platform/qcom/camss/camss-csid-1190.c
-@@ -0,0 +1,417 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * camss-csid-1190.c
-+ *
-+ * Qualcomm MSM Camera Subsystem - CSID (CSI Decoder) Module
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/of.h>
-+
-+#include "camss.h"
-+#include "camss-csid.h"
-+#include "camss-csid-gen3.h"
-+
-+/* Reset and Command Registers */
-+#define CSID_RST_CFG				0x108
-+#define		RST_MODE				BIT(0)
-+#define		RST_LOCATION				BIT(4)
-+
-+/* Reset and Command Registers */
-+#define CSID_RST_CMD				0x10C
-+#define		SELECT_HW_RST				BIT(0)
-+#define		SELECT_IRQ_RST				BIT(2)
-+#define CSID_IRQ_CMD				0x110
-+#define		IRQ_CMD_CLEAR				BIT(0)
-+
-+/* Register Update Commands, RUP/AUP */
-+#define CSID_RUP_CMD				0x114
-+#define CSID_AUP_CMD				0x118
-+#define		CSID_RUP_AUP_RDI(rdi)			(BIT(8) << (rdi))
-+#define CSID_RUP_AUP_CMD			0x11C
-+#define		RUP_SET					BIT(0)
-+#define		MUP					BIT(4)
-+
-+/* Top level interrupt registers */
-+#define CSID_TOP_IRQ_STATUS			0x180
-+#define CSID_TOP_IRQ_MASK			0x184
-+#define CSID_TOP_IRQ_CLEAR			0x188
-+#define		INFO_RST_DONE				BIT(0)
-+#define		CSI2_RX_IRQ_STATUS			BIT(2)
-+#define		BUF_DONE_IRQ_STATUS			BIT(3)
-+#define		TOP_IRQ_STATUS_RDI_OFFSET		16
-+
-+/* Buffer done interrupt registers */
-+#define CSID_BUF_DONE_IRQ_STATUS		0x1A0
-+#define		BUF_DONE_IRQ_STATUS_RDI_OFFSET		16
-+#define CSID_BUF_DONE_IRQ_MASK			0x1A4
-+#define CSID_BUF_DONE_IRQ_CLEAR			0x1A8
-+#define CSID_BUF_DONE_IRQ_SET			0x1AC
-+
-+/* CSI2 RX interrupt registers */
-+#define CSID_CSI2_RX_IRQ_STATUS			0x1B0
-+#define CSID_CSI2_RX_IRQ_MASK			0x1B4
-+#define CSID_CSI2_RX_IRQ_CLEAR			0x1B8
-+#define CSID_CSI2_RX_IRQ_SET			0x1BC
-+
-+/* CSI2 RX Configuration */
-+#define CSID_CSI2_RX_CFG0			0x880
-+#define		CSI2_RX_CFG0_NUM_ACTIVE_LANES		0
-+#define		CSI2_RX_CFG0_DL0_INPUT_SEL		4
-+#define		CSI2_RX_CFG0_PHY_NUM_SEL		20
-+#define		CSI2_RX_CFG0_TPG_MUX_EN			BIT(27)
-+#define		CSI2_RX_CFG0_TPG_MUX_SEL		GENMASK(29, 28)
-+#define		CSI2_RX_CFG0_PHY_SEL_BASE_IDX		1
-+#define CSID_CSI2_RX_CFG1			0x884
-+#define		CSI2_RX_CFG1_ECC_CORRECTION_EN		BIT(0)
-+#define		CSI2_RX_CFG1_VC_MODE			BIT(2)
-+
-+#define MSM_CSID_MAX_SRC_STREAMS_1190		(csid_is_lite(csid) ? 4 : 5)
-+
-+/* RDI Configuration */
-+#define CSID_RDI_CFG0(rdi)	(csid_is_lite(csid) ?\
-+					(0x3080 + 0x200 * (rdi)) :\
-+					(0x5480 + 0x200 * (rdi)))
-+#define		RDI_CFG0_RETIME_BS			BIT(5)
-+#define		RDI_CFG0_TIMESTAMP_EN			BIT(6)
-+#define		RDI_CFG0_TIMESTAMP_STB_SEL		BIT(8)
-+#define		RDI_CFG0_DECODE_FORMAT			12
-+#define		RDI_CFG0_DT				16
-+#define		RDI_CFG0_VC				22
-+#define		RDI_CFG0_EN				BIT(31)
-+
-+/* RDI Control and Configuration */
-+#define CSID_RDI_CTRL(rdi)	(csid_is_lite(csid) ?\
-+					(0x3088 + 0x200 * (rdi)) :\
-+					(0x5488 + 0x200 * (rdi)))
-+#define		RDI_CTRL_START_CMD			BIT(0)
-+
-+#define CSID_RDI_CFG1(rdi)	(csid_is_lite(csid) ?\
-+					(0x3094 + 0x200 * (rdi)) :\
-+					(0x5494 + 0x200 * (rdi)))
-+#define		RDI_CFG1_DROP_H_EN			BIT(5)
-+#define		RDI_CFG1_DROP_V_EN			BIT(6)
-+#define		RDI_CFG1_CROP_H_EN			BIT(7)
-+#define		RDI_CFG1_CROP_V_EN			BIT(8)
-+#define		RDI_CFG1_PACKING_FORMAT_MIPI		BIT(15)
-+
-+/* RDI Pixel Store Configuration */
-+#define CSID_RDI_PIX_STORE_CFG0(rdi)	(0x5498 + 0x200 * (rdi))
-+#define		RDI_PIX_STORE_CFG0_EN			BIT(0)
-+#define		RDI_PIX_STORE_CFG0_MIN_HBI		1
-+
-+/* RDI IRQ Status in wrapper */
-+#define CSID_CSI2_RDIN_IRQ_STATUS(rdi)	(0x224 + (0x10 * (rdi)))
-+#define CSID_CSI2_RDIN_IRQ_MASK(rdi)	(0x228 + (0x10 * (rdi)))
-+#define CSID_CSI2_RDIN_IRQ_CLEAR(rdi)	(0x22C + (0x10 * (rdi)))
-+#define		INFO_RUP_DONE				BIT(23)
-+#define		INFO_INPUT_SOF				BIT(12)
-+#define		INFO_INPUT_EOF				BIT(9)
-+#define		INFO_CAMIF_SOF				BIT(4)
-+#define		INFO_CAMIF_EOF				BIT(3)
-+
-+static void __csid_aup_rup_trigger(struct csid_device *csid)
-+{
-+	/* trigger SET in combined register */
-+	writel(RUP_SET, csid->base + CSID_RUP_AUP_CMD);
-+}
-+
-+static void __csid_addr_update(struct csid_device *csid, int port_id)
-+{
-+	csid->addr_update |= CSID_RUP_AUP_RDI(port_id);
-+	writel(csid->addr_update, csid->base + CSID_AUP_CMD);
-+
-+	__csid_aup_rup_trigger(csid);
-+}
-+
-+static void __csid_addr_update_clear(struct csid_device *csid, int port_id)
-+{
-+	/* Hardware clears the registers upon consuming the settings */
-+	csid->addr_update &= ~CSID_RUP_AUP_RDI(port_id);
-+}
-+
-+static void __csid_reg_update(struct csid_device *csid, int port_id)
-+{
-+	csid->reg_update |= CSID_RUP_AUP_RDI(port_id);
-+	writel(csid->reg_update, csid->base + CSID_RUP_CMD);
-+
-+	__csid_aup_rup_trigger(csid);
-+}
-+
-+static void __csid_reg_update_clear(struct csid_device *csid, int port_id)
-+{
-+	/* Hardware clears the registers upon consuming the settings */
-+	csid->reg_update &= ~CSID_RUP_AUP_RDI(port_id);
-+}
-+
-+static void __csid_configure_rx(struct csid_device *csid,
-+				struct csid_phy_config *phy)
-+{
-+	struct camss *camss = csid->camss;
-+	u8 lane_cnt = phy->lane_cnt;
-+	int val;
-+
-+	if (!lane_cnt)
-+		lane_cnt = 4;
-+
-+	val = (lane_cnt - 1) << CSI2_RX_CFG0_NUM_ACTIVE_LANES;
-+	val |= phy->lane_assign << CSI2_RX_CFG0_DL0_INPUT_SEL;
-+
-+	if (camss->tpg && csid->tpg_linked &&
-+	    camss->tpg[phy->csiphy_id].testgen.mode != TPG_PAYLOAD_MODE_DISABLED) {
-+		val |= FIELD_PREP(CSI2_RX_CFG0_TPG_MUX_SEL, phy->csiphy_id + 1);
-+		val |= CSI2_RX_CFG0_TPG_MUX_EN;
-+	} else {
-+		val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
-+			<< CSI2_RX_CFG0_PHY_NUM_SEL;
-+	}
-+
-+	writel(val, csid->base + CSID_CSI2_RX_CFG0);
-+
-+	val = CSI2_RX_CFG1_ECC_CORRECTION_EN;
-+	writel(val, csid->base + CSID_CSI2_RX_CFG1);
-+}
-+
-+static void __csid_configure_rx_vc(struct csid_device *csid, int vc)
-+{
-+	int val;
-+
-+	if (vc > 3) {
-+		val = readl(csid->base + CSID_CSI2_RX_CFG1);
-+		val |= CSI2_RX_CFG1_VC_MODE;
-+		writel(val, csid->base + CSID_CSI2_RX_CFG1);
-+	}
-+}
-+
-+static void __csid_ctrl_rdi(struct csid_device *csid, int enable, u8 rdi)
-+{
-+	int val = 0;
-+
-+	if (enable)
-+		val = RDI_CTRL_START_CMD;
-+
-+	writel(val, csid->base + CSID_RDI_CTRL(rdi));
-+}
-+
-+static void __csid_configure_rdi_pix_store(struct csid_device *csid, u8 rdi)
-+{
-+	u32 val;
-+
-+	/*
-+	 * Configure pixel store to allow absorption of hblanking or idle time.
-+	 * This helps with horizontal crop and prevents line buffer conflicts.
-+	 * Reset state is 0x8 which has MIN_HBI=4, we keep the default MIN_HBI
-+	 * and just enable the pixel store functionality.
-+	 */
-+	val = (4 << RDI_PIX_STORE_CFG0_MIN_HBI) | RDI_PIX_STORE_CFG0_EN;
-+	writel(val, csid->base + CSID_RDI_PIX_STORE_CFG0(rdi));
-+}
-+
-+static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8 port, u8 vc)
-+{
-+	u32 val;
-+	u8 lane_cnt = csid->phy.lane_cnt;
-+
-+	/* Source pads matching RDI channels on hardware.
-+	 * E.g. Pad 1 -> RDI0, Pad 2 -> RDI1, etc.
-+	 */
-+	struct v4l2_mbus_framefmt *input_format = &csid->fmt[MSM_CSID_PAD_FIRST_SRC + port];
-+	const struct csid_format_info *format = csid_get_fmt_entry(csid->res->formats->formats,
-+								   csid->res->formats->nformats,
-+								   input_format->code);
-+
-+	if (!lane_cnt)
-+		lane_cnt = 4;
-+
-+	val = RDI_CFG0_TIMESTAMP_EN;
-+	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
-+	val |= RDI_CFG0_RETIME_BS;
-+
-+	/* note: for non-RDI path, this should be format->decode_format */
-+	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
-+	val |= vc << RDI_CFG0_VC;
-+	val |= format->data_type << RDI_CFG0_DT;
-+	writel(val, csid->base + CSID_RDI_CFG0(port));
-+
-+	val = RDI_CFG1_PACKING_FORMAT_MIPI;
-+	writel(val, csid->base + CSID_RDI_CFG1(port));
-+
-+	/* Configure pixel store using dedicated register in 1190 */
-+	if (!csid_is_lite(csid))
-+		__csid_configure_rdi_pix_store(csid, port);
-+
-+	val = 0;
-+	writel(val, csid->base + CSID_RDI_CTRL(port));
-+
-+	val = readl(csid->base + CSID_RDI_CFG0(port));
-+
-+	if (enable)
-+		val |= RDI_CFG0_EN;
-+
-+	writel(val, csid->base + CSID_RDI_CFG0(port));
-+}
-+
-+static void csid_configure_stream(struct csid_device *csid, u8 enable)
-+{
-+	u8 i, k;
-+
-+	__csid_configure_rx(csid, &csid->phy);
-+
-+	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_1190; i++) {
-+		if (csid->phy.en_vc & BIT(i)) {
-+			__csid_configure_rdi_stream(csid, enable, i, 0);
-+			__csid_configure_rx_vc(csid, 0);
-+
-+			for (k = 0; k < CAMSS_INIT_BUF_COUNT; k++)
-+				__csid_addr_update(csid, i);
-+
-+			__csid_reg_update(csid, i);
-+
-+			__csid_ctrl_rdi(csid, enable, i);
-+		}
-+	}
-+}
-+
-+static int csid_configure_testgen_pattern(struct csid_device *csid, s32 val)
-+{
-+	return 0;
-+}
-+
-+static void csid_subdev_reg_update(struct csid_device *csid, int port_id,
-+				   bool clear)
-+{
-+	if (clear)
-+		__csid_reg_update_clear(csid, port_id);
-+	else
-+		__csid_reg_update(csid, port_id);
-+}
-+
-+static void csid_subdev_addr_update(struct csid_device *csid, int port_id,
-+				    bool clear)
-+{
-+	if (clear)
-+		__csid_addr_update_clear(csid, port_id);
-+	else
-+		__csid_addr_update(csid, port_id);
-+}
-+
-+/**
-+ * csid_isr - CSID module interrupt service routine
-+ * @irq: Interrupt line
-+ * @dev: CSID device
-+ *
-+ * Return IRQ_HANDLED on success
-+ */
-+static irqreturn_t csid_isr(int irq, void *dev)
-+{
-+	struct csid_device *csid = dev;
-+	u32 val, buf_done_val;
-+	u8 reset_done;
-+	int i;
-+
-+	val = readl(csid->base + CSID_TOP_IRQ_STATUS);
-+	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-+
-+	reset_done = val & INFO_RST_DONE;
-+
-+	buf_done_val = readl(csid->base + CSID_BUF_DONE_IRQ_STATUS);
-+	writel(buf_done_val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-+
-+	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_1190; i++) {
-+		if (csid->phy.en_vc & BIT(i)) {
-+			val = readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
-+			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
-+
-+			if (val & INFO_RUP_DONE) {
-+				__csid_addr_update_clear(csid, i);
-+				__csid_reg_update_clear(csid, i);
-+			}
-+
-+			if (buf_done_val & BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i))
-+				camss_buf_done(csid->camss, csid_index(csid), i);
-+		}
-+	}
-+
-+	val = IRQ_CMD_CLEAR;
-+	writel(val, csid->base + CSID_IRQ_CMD);
-+
-+	if (reset_done)
-+		complete(&csid->reset_complete);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/**
-+ * csid_reset - Trigger reset on CSID module and wait to complete
-+ * @csid: CSID device
-+ *
-+ * Return 0 on success or a negative error code otherwise
-+ */
-+static int csid_reset(struct csid_device *csid)
-+{
-+	unsigned long time;
-+	u32 val;
-+	int i;
-+
-+	reinit_completion(&csid->reset_complete);
-+
-+	val = INFO_RST_DONE | BUF_DONE_IRQ_STATUS;
-+	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-+	writel(val, csid->base + CSID_TOP_IRQ_MASK);
-+
-+	val = 0;
-+	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_1190; i++) {
-+		if (csid->phy.en_vc & BIT(i)) {
-+			/*
-+			 * Only need to clear buf done IRQ status here,
-+			 * RUP done IRQ status will be cleared once isr
-+			 * strobe generated by CSID_RST_CMD
-+			 */
-+			val |= BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
-+		}
-+	}
-+	writel(val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-+	writel(val, csid->base + CSID_BUF_DONE_IRQ_MASK);
-+
-+	/* Clear all IRQ status with CLEAR bits set */
-+	val = IRQ_CMD_CLEAR;
-+	writel(val, csid->base + CSID_IRQ_CMD);
-+
-+	val = RST_LOCATION | RST_MODE;
-+	writel(val, csid->base + CSID_RST_CFG);
-+
-+	val = SELECT_HW_RST | SELECT_IRQ_RST;
-+	writel(val, csid->base + CSID_RST_CMD);
-+
-+	time = wait_for_completion_timeout(&csid->reset_complete,
-+					   msecs_to_jiffies(CSID_RESET_TIMEOUT_MS));
-+
-+	if (!time) {
-+		dev_err(csid->camss->dev, "CSID reset timeout\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static void csid_subdev_init(struct csid_device *csid)
-+{
-+	csid->testgen.nmodes = CSID_PAYLOAD_MODE_DISABLED;
-+}
-+
-+const struct csid_hw_ops csid_ops_1190 = {
-+	.configure_stream = csid_configure_stream,
-+	.configure_testgen_pattern = csid_configure_testgen_pattern,
-+	.hw_version = csid_hw_version,
-+	.isr = csid_isr,
-+	.reset = csid_reset,
-+	.src_pad_code = csid_src_pad_code,
-+	.subdev_init = csid_subdev_init,
-+	.reg_update = csid_subdev_reg_update,
-+	.addr_update = csid_subdev_addr_update,
-+};
-diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
-index a0a4ec41e9264c285a4a510b4e903a7316da1f63..cf77d21ebf039ab65cf8814c40d2c8297728dc57 100644
---- a/drivers/media/platform/qcom/camss/camss-csid.h
-+++ b/drivers/media/platform/qcom/camss/camss-csid.h
-@@ -230,6 +230,7 @@ extern const struct csid_hw_ops csid_ops_4_7;
- extern const struct csid_hw_ops csid_ops_340;
- extern const struct csid_hw_ops csid_ops_680;
- extern const struct csid_hw_ops csid_ops_1080;
-+extern const struct csid_hw_ops csid_ops_1190;
- extern const struct csid_hw_ops csid_ops_gen2;
- extern const struct csid_hw_ops csid_ops_gen3;
- 
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe-1190.c b/drivers/media/platform/qcom/camss/camss-vfe-1190.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..246519c2294b8d5021ebdd95e056f00d20897a0f
---- /dev/null
-+++ b/drivers/media/platform/qcom/camss/camss-vfe-1190.c
-@@ -0,0 +1,217 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * camss-vfe-1190.c
-+ *
-+ * Qualcomm MSM Camera Subsystem - VFE (Video Front End) Module 1190
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+
-+#include "camss.h"
-+#include "camss-vfe.h"
-+
-+/* VFE-1190 Bus Register Base Addresses */
-+#define BUS_REG_BASE				(0x800)
-+#define BUS_REG_OFFSET(n)			(0x1000 + (n) * 0x200)
-+
-+#define VFE_BUS_WM_CGC_OVERRIDE			(BUS_REG_BASE + 0x4)
-+#define		WM_CGC_OVERRIDE_ALL			(0x7FFFFFF)
-+
-+#define VFE_BUS_WM_TEST_BUS_CTRL		(BUS_REG_BASE + 0x144)
-+
-+#define VFE_BUS_WM_CFG(n)			(BUS_REG_BASE + BUS_REG_OFFSET(n))
-+#define		WM_CFG_EN				BIT(0)
-+#define		WM_VIR_FRM_EN				BIT(1)
-+#define		WM_CFG_MODE				BIT(16)
-+#define VFE_BUS_WM_IMAGE_ADDR(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x4)
-+#define VFE_BUS_WM_FRAME_INCR(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x8)
-+#define VFE_BUS_WM_IMAGE_CFG_0(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0xC)
-+#define		WM_IMAGE_CFG_0_DEFAULT_WIDTH		(0xFFFF)
-+#define VFE_BUS_WM_IMAGE_CFG_2(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x14)
-+#define		WM_IMAGE_CFG_2_DEFAULT_STRIDE		(0xFFFF)
-+#define VFE_BUS_WM_PACKER_CFG(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x18)
-+
-+#define VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(n)	(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x30)
-+#define VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(n)	(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x34)
-+
-+/* VFE lite has no such registers */
-+#define VFE_BUS_WM_FRAMEDROP_PERIOD(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x38)
-+#define VFE_BUS_WM_FRAMEDROP_PATTERN(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x3C)
-+
-+#define VFE_BUS_WM_MMU_PREFETCH_CFG(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x64)
-+#define VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(n)	(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x68)
-+
-+/*
-+ * VFE 1190 write master client IDs
-+ *
-+ * VIDEO_FULL_Y			0
-+ * VIDEO_FULL_UV		1
-+ * VIDEO_DC4_Y			2
-+ * VIDEO_DC4_C			3
-+ * VIDEO_DC16_Y			4
-+ * VIDEO_DC16_C			5
-+ * FD_Y				6
-+ * FD_C				7
-+ * RAW_OUT			8
-+ * STATS_AEC_BG			9
-+ * STATS_AEC_BHIST		10
-+ * STATS_TINTLESS_BG		11
-+ * STATS_AWB_BG			12
-+ * STATS_AWB_BFW		13
-+ * STATS_AF_BHIST		14
-+ * STATS_ALSC_BG		15
-+ * STATS_FLICKER_BAYERRS	16
-+ * STATS_TMC_BHIST		17
-+ * PDAF_0			18
-+ * PDAF_1			19
-+ * PDAF_2			20
-+ * PDAF_3			21
-+ * PDAF_4			22
-+ * RDI0				23
-+ * RDI1				24
-+ * RDI2				25
-+ * RDI3				26
-+ * RDI4				27
-+ * C2PA Y			28
-+ * C2PA C			29
-+ *
-+ * VFE Lite 1190 write master client IDs
-+ *
-+ * RDI0			0
-+ * RDI1			1
-+ * RDI2			2
-+ * RDI3			3
-+ * GAMMA		4
-+ * STATES_BG		5
-+ */
-+#define RDI_WM(n) ((vfe_is_lite(vfe) ? 0x0 : 0x17) + (n))
-+
-+static void vfe_wm_start(struct vfe_device *vfe, u8 wm, struct vfe_line *line)
-+{
-+	struct v4l2_pix_format_mplane *pix =
-+		&line->video_out.active_fmt.fmt.pix_mp;
-+
-+	wm = RDI_WM(wm);
-+
-+	/* no clock gating at bus input */
-+	writel(WM_CGC_OVERRIDE_ALL, vfe->base + VFE_BUS_WM_CGC_OVERRIDE);
-+
-+	writel(0x0, vfe->base + VFE_BUS_WM_TEST_BUS_CTRL);
-+
-+	writel(ALIGN(pix->plane_fmt[0].bytesperline, 16) * pix->height >> 8,
-+	       vfe->base + VFE_BUS_WM_FRAME_INCR(wm));
-+	writel((WM_IMAGE_CFG_0_DEFAULT_WIDTH & 0xFFFF),
-+	       vfe->base + VFE_BUS_WM_IMAGE_CFG_0(wm));
-+	writel(WM_IMAGE_CFG_2_DEFAULT_STRIDE,
-+	       vfe->base + VFE_BUS_WM_IMAGE_CFG_2(wm));
-+	writel(0, vfe->base + VFE_BUS_WM_PACKER_CFG(wm));
-+
-+	/* no dropped frames, one irq per frame */
-+	if (!vfe_is_lite(vfe)) {
-+		writel(0, vfe->base + VFE_BUS_WM_FRAMEDROP_PERIOD(wm));
-+		writel(1, vfe->base + VFE_BUS_WM_FRAMEDROP_PATTERN(wm));
-+	}
-+
-+	writel(0, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(wm));
-+	writel(1, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(wm));
-+
-+	writel(1, vfe->base + VFE_BUS_WM_MMU_PREFETCH_CFG(wm));
-+	writel(0xFFFFFFFF, vfe->base + VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(wm));
-+
-+	writel(WM_CFG_EN | WM_CFG_MODE, vfe->base + VFE_BUS_WM_CFG(wm));
-+}
-+
-+static void vfe_wm_stop(struct vfe_device *vfe, u8 wm)
-+{
-+	wm = RDI_WM(wm);
-+	writel(0, vfe->base + VFE_BUS_WM_CFG(wm));
-+}
-+
-+static void vfe_wm_update(struct vfe_device *vfe, u8 wm, u32 addr,
-+			  struct vfe_line *line)
-+{
-+	wm = RDI_WM(wm);
-+	writel(addr >> 8, vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
-+
-+	dev_dbg(vfe->camss->dev, "wm:%d, image buf addr:0x%x\n", wm, addr);
-+}
-+
-+static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_reg_update(vfe->camss, vfe->id, port_id, false);
-+}
-+
-+static inline void vfe_reg_update_clear(struct vfe_device *vfe,
-+					enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_reg_update(vfe->camss, vfe->id, port_id, true);
-+}
-+
-+static void vfe_addr_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_addr_update(vfe->camss, vfe->id, port_id, false);
-+}
-+
-+static inline void vfe_addr_update_clear(struct vfe_device *vfe,
-+					 enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_addr_update(vfe->camss, vfe->id, port_id, true);
-+}
-+
-+static const struct camss_video_ops vfe_video_ops_1190 = {
-+	.queue_buffer = vfe_queue_buffer_v2,
-+	.flush_buffers = vfe_flush_buffers,
-+};
-+
-+static void vfe_subdev_init(struct device *dev, struct vfe_device *vfe)
-+{
-+	vfe->video_ops = vfe_video_ops_1190;
-+}
-+
-+static void vfe_global_reset(struct vfe_device *vfe)
-+{
-+	vfe_isr_reset_ack(vfe);
-+}
-+
-+static irqreturn_t vfe_isr(int irq, void *dev)
-+{
-+	/* nop */
-+	return IRQ_HANDLED;
-+}
-+
-+static int vfe_halt(struct vfe_device *vfe)
-+{
-+	/* rely on vfe_disable_output() to stop the VFE */
-+	return 0;
-+}
-+
-+const struct vfe_hw_ops vfe_ops_1190 = {
-+	.addr_update = vfe_addr_update,
-+	.addr_update_clear = vfe_addr_update_clear,
-+	.global_reset = vfe_global_reset,
-+	.hw_version = vfe_hw_version,
-+	.isr = vfe_isr,
-+	.pm_domain_off = vfe_pm_domain_off,
-+	.pm_domain_on = vfe_pm_domain_on,
-+	.reg_update = vfe_reg_update,
-+	.reg_update_clear = vfe_reg_update_clear,
-+	.subdev_init = vfe_subdev_init,
-+	.vfe_disable = vfe_disable,
-+	.vfe_enable = vfe_enable_v2,
-+	.vfe_halt = vfe_halt,
-+	.vfe_wm_start = vfe_wm_start,
-+	.vfe_wm_stop = vfe_wm_stop,
-+	.vfe_buf_done = vfe_buf_done,
-+	.vfe_wm_update = vfe_wm_update,
-+};
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
-index 3225174c063eb1b351d00d6f369c0c5c80a0b587..4bb6f4515071a2c87a169631db8d9df63cad99ba 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-@@ -2048,6 +2048,7 @@ static int vfe_bpl_align_rdi(struct vfe_device *vfe)
- 	case CAMSS_8550:
- 	case CAMSS_8650:
- 	case CAMSS_8775P:
-+	case CAMSS_HAWI:
- 	case CAMSS_KAANAPALI:
- 	case CAMSS_X1E80100:
- 	case CAMSS_X1P42100:
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
-index c37526caf9a6fc052c3f4ab4215e635167f6da95..d102bf4fa4d67607faef81aa49a91a777283f732 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.h
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.h
-@@ -253,6 +253,7 @@ extern const struct vfe_hw_ops vfe_ops_340;
- extern const struct vfe_hw_ops vfe_ops_480;
- extern const struct vfe_hw_ops vfe_ops_680;
- extern const struct vfe_hw_ops vfe_ops_1080;
-+extern const struct vfe_hw_ops vfe_ops_1190;
- extern const struct vfe_hw_ops vfe_ops_gen3;
- 
- int vfe_get(struct vfe_device *vfe);
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 3a5b7c665d3a913e06489e985348b38af97c2f39..e63d9aacdd2113673a0fcf3fec0af34bbe4b4e65 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -4529,6 +4529,223 @@ static const struct resources_icc icc_res_sa8775p[] = {
- 	},
- };
- 
-+static const struct camss_subdev_resources vfe_res_hawi[] = {
-+	/* VFE0 - TFE Full */
-+	{
-+		.clock = { "vfe0_fast_ahb", "vfe0", "cpas_vfe0",
-+			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-+			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-+		.clock_rate = { { 0 },
-+				{ 238200000, 397000000, 440000000, 480000000,
-+				  630000000, 750000000, 833000000 },
-+				{ 0 },
-+				{ 171428571, 240000000, 300000000, 400000000,
-+				  480000000, 600000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe0" },
-+		.interrupt = { "vfe0" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "ife0",
-+			.hw_ops = &vfe_ops_1190,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE1 - TFE Full */
-+	{
-+		.clock = { "vfe1_fast_ahb", "vfe1", "cpas_vfe1",
-+			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-+			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-+		.clock_rate = { { 0 },
-+				{ 238200000, 397000000, 440000000, 480000000,
-+				  630000000, 750000000, 833000000 },
-+				{ 0 },
-+				{ 171428571, 240000000, 300000000, 400000000,
-+				  480000000, 600000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe1" },
-+		.interrupt = { "vfe1" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "ife1",
-+			.hw_ops = &vfe_ops_1190,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE2 - TFE Full */
-+	{
-+		.clock = { "vfe2_fast_ahb", "vfe2", "cpas_vfe2",
-+			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-+			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-+		.clock_rate = { { 0 },
-+				{ 238200000, 397000000, 440000000, 480000000,
-+				  630000000, 750000000, 833000000 },
-+				{ 0 },
-+				{ 171428571, 240000000, 300000000, 400000000,
-+				  480000000, 600000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe2" },
-+		.interrupt = { "vfe2" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "ife2",
-+			.hw_ops = &vfe_ops_1190,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE3 - IFE Lite */
-+	{
-+		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
-+			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-+			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-+		.clock_rate = { { 0 },
-+				{ 200000000, 400000000, 480000000 },
-+				{ 0 },
-+				{ 171428571, 240000000, 300000000, 400000000,
-+				  480000000, 600000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe_lite0" },
-+		.interrupt = { "vfe_lite0" },
-+		.vfe = {
-+			.line_num = 3,
-+			.is_lite = true,
-+			.hw_ops = &vfe_ops_1190,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE4 - IFE Lite */
-+	{
-+		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
-+			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-+			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-+		.clock_rate = { { 0 },
-+				{ 200000000, 400000000, 480000000 },
-+				{ 0 },
-+				{ 171428571, 240000000, 300000000, 400000000,
-+				  480000000, 600000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe_lite1" },
-+		.interrupt = { "vfe_lite1" },
-+		.vfe = {
-+			.line_num = 3,
-+			.is_lite = true,
-+			.hw_ops = &vfe_ops_1190,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+};
-+
-+static const struct camss_subdev_resources csid_res_hawi[] = {
-+	/* CSID0 */
-+	{
-+		.clock = { "csid", "csiphy_rx" },
-+		.clock_rate = { { 200000000, 300000000, 480000000 },
-+				{ 200000000, 300000000, 480000000 } },
-+		.reg = { "csid0" },
-+		.interrupt = { "csid0" },
-+		.csid = {
-+			.id = 0,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_1190,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID1 */
-+	{
-+		.clock = { "csid", "csiphy_rx" },
-+		.clock_rate = { { 200000000, 300000000, 480000000 },
-+				{ 200000000, 300000000, 480000000 } },
-+		.reg = { "csid1" },
-+		.interrupt = { "csid1" },
-+		.csid = {
-+			.id = 1,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_1190,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID2 */
-+	{
-+		.clock = { "csid", "csiphy_rx" },
-+		.clock_rate = { { 200000000, 300000000, 480000000 },
-+				{ 200000000, 300000000, 480000000 } },
-+		.reg = { "csid2" },
-+		.interrupt = { "csid2" },
-+		.csid = {
-+			.id = 2,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_1190,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID_LITE0 */
-+	{
-+		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-+		.clock_rate = { { 200000000, 300000000, 480000000 },
-+				{ 200000000, 300000000, 480000000 } },
-+		.reg = { "csid_lite0" },
-+		.interrupt = { "csid_lite0" },
-+		.csid = {
-+			.id = 3,
-+			.is_lite = true,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_1190,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID_LITE1 */
-+	{
-+		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-+		.clock_rate = { { 200000000, 300000000, 480000000 },
-+				{ 200000000, 300000000, 480000000 } },
-+		.reg = { "csid_lite1" },
-+		.interrupt = { "csid_lite1" },
-+		.csid = {
-+			.id = 4,
-+			.is_lite = true,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_1190,
-+			.formats = &csid_formats_gen2
-+		}
-+	}
-+};
-+
-+static const struct resources_icc icc_res_hawi[] = {
-+	{
-+		.name = "ahb",
-+		.icc_bw_tbl.avg = 38400,
-+		.icc_bw_tbl.peak = 76800,
-+	},
-+	{
-+		.name = "hf_mnoc",
-+		.icc_bw_tbl.avg = 2097152,
-+		.icc_bw_tbl.peak = 2097152,
-+	},
-+};
-+
- static const struct camss_subdev_resources csiphy_res_x1e80100[] = {
- 	/* CSIPHY0 */
- 	{
-@@ -6403,6 +6620,21 @@ static const struct camss_resources sm8650_resources = {
- 	.vfe_num = ARRAY_SIZE(vfe_res_sm8650),
- };
- 
-+static const struct camss_resources hawi_resources = {
-+	.version = CAMSS_HAWI,
-+	.pd_name = "top",
-+	.pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
-+	.tpg_res = tpg_res_8775p,
-+	.csid_res = csid_res_hawi,
-+	.vfe_res = vfe_res_hawi,
-+	.icc_res = icc_res_hawi,
-+	.icc_path_num = ARRAY_SIZE(icc_res_hawi),
-+	.csiphy_num = 6,
-+	.tpg_num = ARRAY_SIZE(tpg_res_8775p),
-+	.csid_num = ARRAY_SIZE(csid_res_hawi),
-+	.vfe_num = ARRAY_SIZE(vfe_res_hawi),
-+};
-+
- static const struct camss_resources x1e80100_resources = {
- 	.version = CAMSS_X1E80100,
- 	.pd_name = "top",
-@@ -6436,6 +6668,7 @@ static const struct camss_resources x1p42100_resources = {
- };
- 
- static const struct of_device_id camss_dt_match[] = {
-+	{ .compatible = "qcom,hawi-camss", .data = &hawi_resources },
- 	{ .compatible = "qcom,kaanapali-camss", .data = &kaanapali_resources },
- 	{ .compatible = "qcom,msm8916-camss", .data = &msm8916_resources },
- 	{ .compatible = "qcom,msm8939-camss", .data = &msm8939_resources },
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 734023839abe9ec6a89b1a5c2a0bd5e545846c0e..97373d6103d0a50fc435df2f53190bd8b4b8d31a 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -97,6 +97,7 @@ enum camss_version {
- 	CAMSS_8550,
- 	CAMSS_8650,
- 	CAMSS_8775P,
-+	CAMSS_HAWI,
- 	CAMSS_KAANAPALI,
- 	CAMSS_X1E80100,
- 	CAMSS_X1P42100,
+https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_cru.c
+
+> +
+> +static unsigned long rk628_cru_get_pll_rate(struct rk628 *rk628, bool is_gpll)
+> +{
+> +	unsigned int mode = 0, con0 = 0, con1 = 0, con2 = 0;
+> +	unsigned long parent_rate = RK628_REFCLK_RATE;
+> +	u32 postdiv1, fbdiv, dsmpd, postdiv2, refdiv, frac;
+> +	u32 offset = is_gpll ? 0x20 : 0x00;
+> +	u32 mode_mask = is_gpll ? CLK_GPLL_MODE_MASK : CLK_CPLL_MODE_MASK;
+> +	u64 foutvco, foutpostdiv;
+> +
+> +	if (rk628->ref_clk) {
+> +		unsigned long clk_rate = clk_get_rate(rk628->ref_clk);
+> +
+> +		if (clk_rate)
+> +			parent_rate = clk_rate;
+> +	}
+> +
+> +	regmap_read(rk628->regmap, CRU_MODE_CON00, &mode);
+> +	if (!(mode & mode_mask))
+> +		return parent_rate;
+> +
+> +	regmap_read(rk628->regmap, CRU_CPLL_CON0 + offset, &con0);
+> +	regmap_read(rk628->regmap, CRU_CPLL_CON1 + offset, &con1);
+> +	regmap_read(rk628->regmap, CRU_CPLL_CON2 + offset, &con2);
+> +
+> +	if (con0 & PLL_BYPASS_MASK)
+> +		return parent_rate;
+> +
+> +	postdiv1 = (con0 & PLL_POSTDIV1_MASK) >> PLL_POSTDIV1_SHIFT;
+> +	fbdiv = con0 & PLL_FBDIV_MASK;
+> +	dsmpd = !!(con1 & PLL_DSMPD_MASK);
+> +	postdiv2 = (con1 & PLL_POSTDIV2_MASK) >> PLL_POSTDIV2_SHIFT;
+> +	refdiv = con1 & PLL_REFDIV_MASK;
+> +	frac = con2 & PLL_FRAC_MASK;
+> +
+> +	if (!refdiv || !postdiv1 || !postdiv2)
+> +		return parent_rate;
+> +
+> +	foutvco = div_u64((u64)parent_rate * fbdiv, refdiv);
+> +	if (!dsmpd) {
+> +		u64 frac_rate = div_u64((u64)parent_rate * frac, refdiv);
+> +
+> +		foutvco += frac_rate >> 24;
+> +	}
+> +
+> +	foutpostdiv = div_u64(foutvco, postdiv1 * postdiv2);
+> +
+> +	return (unsigned long)foutpostdiv;
+> +}
+> +
+> +static void rk628_cru_set_cpll_rate(struct rk628 *rk628, unsigned long rate)
+> +{
+> +	unsigned long fin = RK628_REFCLK_RATE;
+> +	u8 postdiv1 = 1, postdiv2 = 1, refdiv = 1, dsmpd = 1;
+> +	unsigned int val = 0;
+> +	u64 fout = rate;
+> +	u16 fbdiv = 0;
+> +	u32 frac = 0;
+> +	u8 r;
+> +
+> +	if (!fout)
+> +		return;
+> +
+> +	if (rk628->ref_clk) {
+> +		unsigned long clk_rate = clk_get_rate(rk628->ref_clk);
+> +
+> +		if (clk_rate)
+> +			fin = clk_rate;
+> +	}
+> +
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON1, PLL_PD(1));
+> +
+> +	if (fout < 600000000ULL) {
+> +		u32 div = DIV_ROUND_UP_ULL(600000000ULL, fout);
+> +
+> +		for (postdiv2 = 1; postdiv2 < 8; postdiv2++) {
+> +			if (div % postdiv2)
+> +				continue;
+> +			postdiv1 = div / postdiv2;
+> +			if (postdiv1 > 0 && postdiv1 < 8)
+> +				break;
+> +		}
+> +		if (postdiv2 >= 8) {
+> +			postdiv1 = min_t(u32, div, 7);
+> +			postdiv2 = 1;
+> +		}
+> +		fout *= (u64)postdiv1 * postdiv2;
+> +	}
+> +
+> +	for (r = 1; r <= 24; r++) {
+> +		u64 tmp, frac_rate;
+> +
+> +		if (fin % r)
+> +			continue;
+> +		tmp = div_u64(fout * r, fin);
+> +		if (tmp < 10 || tmp > 1600)
+> +			continue;
+> +		refdiv = r;
+> +		fbdiv = tmp;
+> +		tmp = div_u64((u64)fbdiv * fin, refdiv);
+> +		frac_rate = fout - tmp;
+> +		if (frac_rate) {
+> +			tmp = div_u64((frac_rate * refdiv) << 24, fin);
+> +			frac = tmp;
+> +			dsmpd = 0;
+> +		}
+> +		break;
+> +	}
+> +
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0,
+> +		     PLL_BYPASS(0) | PLL_POSTDIV1(postdiv1) | PLL_FBDIV(fbdiv));
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON1,
+> +		     PLL_DSMPD(dsmpd) | PLL_POSTDIV2(postdiv2) |
+> +		     PLL_REFDIV(refdiv));
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON2, frac);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON1, PLL_PD(0));
+> +
+> +	regmap_read_poll_timeout(rk628->regmap, CRU_CPLL_CON1, val,
+> +				 val & PLL_LOCK, 200, 10000);
+> +}
+
+It would be better to check this return value and print a message if
+it fails.
+
+> +
+> +static void rk628_cru_set_frac_clk(struct rk628 *rk628, unsigned int clksel_reg,
+> +				   u32 sel_mask, unsigned long rate)
+> +{
+> +	unsigned long m = 0, n = 0, parent_rate;
+> +	unsigned int val = 0;
+> +
+> +	regmap_read(rk628->regmap, CRU_CLKSEL_CON02, &val);
+> +	parent_rate = rk628_cru_get_pll_rate(rk628, !!(val & sel_mask));
+> +
+> +	rational_best_approximation(rate, parent_rate,
+> +				    GENMASK(15, 0), GENMASK(15, 0), &m, &n);
+> +	regmap_write(rk628->regmap, clksel_reg, (m << 16) | n);
+> +}
+> +
+> +/* --- RK628D COMBRXPHY (HDMI RX PHY) --- */
+> +
+> +static int rk628_combrxphy_try_clk_detect(struct rk628 *rk628)
+> +{
+> +	unsigned int val = 0;
+> +	int i;
+> +
+> +	regmap_read(rk628->regmap, COMBRX_REG(0x6630), &val);
+> +	val &= ~0x09U;
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x6630), val);
+> +
+> +	val |= BIT(24);
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x6630), val);
+> +
+> +	/* Pulse analog and digital resets */
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f0), BIT(8), 0);
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f4), BIT(0), 0);
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f0), BIT(8), BIT(8));
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f4), BIT(0), BIT(0));
+> +
+> +	/* Trigger auto FSM */
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f0), 0x7, 0x5);
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f0), 0x7, 0x4);
+> +
+> +	for (i = 0; i < COMBRX_CLK_DET_TRIES; i++) {
+> +		usleep_range(1000, 1500);
+> +		regmap_read(rk628->regmap, COMBRX_REG(0x6654), &val);
+> +		if ((val & 0xf0000000U) == 0x80000000U)
+> +			return 0;
+> +	}
+> +
+> +	return -ETIMEDOUT;
+> +}
+> +
+> +static void rk628_combrxphy_reorder_round(const u32 *data, u32 *data_in)
+> +{
+> +	static const u8 perm[COMBRX_MAX_DATA_NUM] = {
+> +		0, 7, 13, 14, 15, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12
+> +	};
+> +	int i;
+> +
+> +	for (i = 0; i < COMBRX_MAX_DATA_NUM; i++)
+> +		data_in[i] = data[perm[i]];
+> +}
+> +
+> +static void rk628_combrxphy_score_round(const u32 *data_in, u32 *max_zero,
+> +					u32 *max_val, int n)
+> +{
+> +	u32 cnt = 0, max_v = 0;
+> +	int i;
+> +
+> +	for (i = 0; i < COMBRX_MAX_DATA_NUM; i++) {
+> +		if (max_v < data_in[i])
+> +			max_v = data_in[i];
+> +		if (data_in[i] == 0)
+> +			cnt += 200;
+> +		else if (data_in[i] < 100)
+> +			cnt += 100 - data_in[i];
+> +	}
+> +
+> +	max_zero[n] = (cnt >= 3200) ? 0 : cnt;
+> +	max_val[n] = max_v;
+> +}
+> +
+> +static u32 rk628_combrxphy_pick_round(const u32 *rd_max_zero,
+> +				      const u32 *rd_max_val)
+> +{
+> +	u32 best_rd = 0, max_z = 0, max_v = 0;
+> +	int i;
+> +
+> +	for (i = 0; i < COMBRX_MAX_ROUND; i++) {
+> +		if (rd_max_zero[i] > max_z ||
+> +		    (rd_max_zero[i] == max_z && rd_max_val[i] > max_v)) {
+> +			max_z = rd_max_zero[i];
+> +			max_v = rd_max_val[i];
+> +			best_rd = i;
+> +		}
+> +	}
+> +
+> +	return best_rd;
+> +}
+> +
+> +static void rk628_combrxphy_set_equ_gain(struct rk628 *rk628,
+> +					 u32 ch0, u32 ch1, u32 ch2)
+> +{
+> +	u32 val = ((ch1 & 0xf) << 20) | ((ch0 & 0xf) << 16) |
+> +		  ((ch2 & 0xf) << 8);
+> +
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x6618), 0x00ff0f00U, val);
+> +}
+> +
+> +static void rk628_combrxphy_start_sample_edge(struct rk628 *rk628)
+> +{
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f0), 0x0e00U, 0);
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66f0), 0x0e00U,
+> +			   0x7U << 9);
+> +}
+> +
+> +static void rk628_combrxphy_sample_edge(struct rk628 *rk628, u32 cdr_mode,
+> +					u32 frame_pixels)
+> +{
+> +	u32 round_max_zero[COMBRX_MAX_CHANNEL][COMBRX_MAX_ROUND] = { };
+> +	u32 round_max_val[COMBRX_MAX_CHANNEL][COMBRX_MAX_ROUND] = { };
+> +	u32 data[COMBRX_MAX_DATA_NUM], data_in[COMBRX_MAX_DATA_NUM];
+> +	u32 ch_round[COMBRX_MAX_CHANNEL];
+> +	u32 dc_gain, rd_offset, edge;
+> +	int ch, i;
+> +	u32 n;
+> +
+> +	for (ch = 0; ch < COMBRX_MAX_CHANNEL; ch++)
+> +		regmap_update_bits(rk628->regmap, COMBRX_REG(0x6634),
+> +				   0xfU << ((ch + 1) * 4), 0);
+> +
+> +	for (ch = 0; ch < COMBRX_MAX_CHANNEL; ch++) {
+> +		regmap_update_bits(rk628->regmap, COMBRX_REG(0x6700), 0x3U, ch);
+> +		regmap_update_bits(rk628->regmap, COMBRX_REG(0x6730),
+> +				   0xffffU, 0x1U);
+> +	}
+> +
+> +	if (cdr_mode < 16) {
+> +		dc_gain = 0;
+> +		rd_offset = 0;
+> +	} else if (cdr_mode < 18) {
+> +		dc_gain = 1;
+> +		rd_offset = 0;
+> +	} else {
+> +		dc_gain = 3;
+> +		rd_offset = 2;
+> +	}
+> +
+> +	edge = frame_pixels ? frame_pixels : (2200U * 1125U);
+> +	for (ch = 0; ch < COMBRX_MAX_CHANNEL; ch++) {
+> +		regmap_update_bits(rk628->regmap, COMBRX_REG(0x6700), 0x3U, ch);
+> +		regmap_write(rk628->regmap, COMBRX_REG(0x6708), edge);
+> +	}
+> +
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x661c), 0x00f0f0f0U,
+> +			   (dc_gain << 20) | (dc_gain << 12) | (dc_gain << 4));
+> +
+> +	for (n = rd_offset; n < rd_offset + COMBRX_MAX_ROUND; n++) {
+> +		rk628_combrxphy_set_equ_gain(rk628, n, n, n);
+> +		rk628_combrxphy_start_sample_edge(rk628);
+> +		msleep(41);
+> +
+> +		for (ch = 0; ch < COMBRX_MAX_CHANNEL; ch++) {
+> +			regmap_update_bits(rk628->regmap, COMBRX_REG(0x6700),
+> +					   0x3U, ch);
+> +			for (i = 0; i < COMBRX_MAX_DATA_NUM; i++)
+> +				regmap_read(rk628->regmap,
+> +					    COMBRX_REG(0x6740 + i * 4),
+> +					    &data[i]);
+> +
+> +			rk628_combrxphy_reorder_round(data, data_in);
+> +			rk628_combrxphy_score_round(data_in,
+> +						    round_max_zero[ch],
+> +						    round_max_val[ch],
+> +						    n - rd_offset);
+> +		}
+> +	}
+> +
+> +	for (ch = 0; ch < COMBRX_MAX_CHANNEL; ch++)
+> +		ch_round[ch] = rk628_combrxphy_pick_round(round_max_zero[ch],
+> +							  round_max_val[ch]) +
+> +			       rd_offset;
+> +
+> +	rk628_combrxphy_set_equ_gain(rk628, ch_round[0], ch_round[1],
+> +				     ch_round[2]);
+> +	rk628_combrxphy_start_sample_edge(rk628);
+> +	msleep(41);
+> +}
+> +
+> +static int rk628d_combrxphy_power_on(struct rk628 *rk628)
+> +{
+> +	u32 cdr_mode, cdr_data, cdr_min, cdr_max, pll_man, tmds_kbps;
+> +	unsigned int val = 0, data_a = 0, data_b = 0;
+> +	u32 frame_pixels = rk628->src_mode.htotal * rk628->src_mode.vtotal;
+> +	int i, j, count = 0;
+> +	u32 state;
+> +
+> +	for (i = 0; i < COMBRX_CLK_DET_TRIES; i++) {
+> +		if (rk628_combrxphy_try_clk_detect(rk628) == 0)
+> +			break;
+> +		usleep_range(1000, 1500);
+> +	}
+> +
+> +	regmap_read(rk628->regmap, COMBRX_REG(0x6654), &val);
+> +	state = (val >> 28) & 0xf;
+> +
+> +	regmap_read(rk628->regmap, COMBRX_REG(0x6620), &val);
+> +	if (i == COMBRX_CLK_DET_TRIES ||
+> +	    !(val & 0x7f000000U) || !(val & 0x007f0000U) ||
+> +	    !(val & 0x00007f00U) || !(val & 0x0000007fU)) {
+> +		regmap_write(rk628->regmap, COMBRX_REG(0x6620), 0x66666666U);
+> +		regmap_update_bits(rk628->regmap, COMBRX_REG(0x6604),
+> +				   BIT(31), BIT(31));
+> +		usleep_range(1000, 1500);
+> +	}
+> +
+> +	for (j = 0; j < COMBRX_STABLE_LOOPS; j++) {
+> +		cdr_min = U32_MAX;
+> +		cdr_max = 0;
+> +		for (i = 0; i < COMBRX_CLK_DET_TRIES; i++) {
+> +			regmap_read(rk628->regmap, COMBRX_REG(0x6654), &val);
+> +			cdr_data = val & 0xffffU;
+> +			cdr_min = min(cdr_min, cdr_data);
+> +			cdr_max = max(cdr_max, cdr_data);
+> +			usleep_range(50, 80);
+> +		}
+> +		if ((cdr_max - cdr_min) <= COMBRX_STABLE_THRESHOLD &&
+> +		    cdr_min >= 60)
+> +			break;
+> +	}
+> +
+> +	if (j == COMBRX_STABLE_LOOPS) {
+> +		if (state == 4) {
+> +			regmap_update_bits(rk628->regmap, COMBRX_REG(0x6628),
+> +					   BIT(31), BIT(31));
+> +		} else {
+> +			dev_err(rk628->dev, "HDMI RX clock not stable\n");
+> +			return -ETIMEDOUT;
+> +		}
+> +	}
+> +
+> +	regmap_read(rk628->regmap, COMBRX_REG(0x6654), &val);
+> +	cdr_mode = (val >> 16) & 0x1fU;
+> +	if (cdr_mode >= ARRAY_SIZE(rk628d_cdr_rates_khz)) {
+> +		dev_err(rk628->dev, "unsupported COMBRXPHY CDR mode: 0x%x\n",
+> +			cdr_mode);
+> +		return -EINVAL;
+> +	}
+> +
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x662c), 0x01000500U);
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x66a8), 0x0000c600U);
+> +
+> +	tmds_kbps = rk628d_cdr_rates_khz[cdr_mode] * 10U;
+> +	if (tmds_kbps < 400000)
+> +		pll_man = 0x7960c;
+> +	else if (tmds_kbps < 600000)
+> +		pll_man = 0x7750c;
+> +	else if (tmds_kbps < 800000)
+> +		pll_man = 0x7964c;
+> +	else if (tmds_kbps < 1000000)
+> +		pll_man = 0x7754c;
+> +	else if (tmds_kbps < 1600000)
+> +		pll_man = 0x7a108;
+> +	else if (tmds_kbps < 2400000)
+> +		pll_man = 0x73588;
+> +	else if (tmds_kbps < 3400000)
+> +		pll_man = 0x7a108;
+> +	else
+> +		pll_man = 0x7f0c8;
+> +
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x6630), pll_man);
+> +
+> +	rk628_combrxphy_sample_edge(rk628, cdr_mode, frame_pixels);
+> +
+> +	/* Reset and enable RX input FIFO */
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x66a0), 0x00000003U);
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x66b0), 0x00080060U);
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x66a0), 0x00000083U);
+> +	regmap_write(rk628->regmap, COMBRX_REG(0x66b0), 0x00380060U);
+> +	regmap_update_bits(rk628->regmap, COMBRX_REG(0x66ac),
+> +			   GENMASK(31, 24), RK628_UPDATE(0x22, 31, 24));
+> +	usleep_range(6000, 7000);
+> +
+> +	for (i = 0; i < COMBRX_ALIGN_CHECKS; i++) {
+> +		usleep_range(1000, 1300);
+> +		regmap_read(rk628->regmap, COMBRX_REG(0x66b4), &data_a);
+> +		regmap_read(rk628->regmap, COMBRX_REG(0x66b8), &data_b);
+> +		if ((data_a & 0x00ff00ffU) == 0x00ff00ffU &&
+> +		    (data_b & 0xffU) == 0xffU)
+> +			count++;
+> +	}
+> +
+> +	if (!count) {
+> +		dev_err(rk628->dev, "HDMI RX channel alignment failed\n");
+> +		return -EIO;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +/* --- RK628F Synopsys Gen3 HDMI RX PHY --- */
+> +
+> +static void rk628f_hdmirx_phy_write(struct rk628 *rk628, u32 offset, u32 val)
+> +{
+> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_ADDRESS, offset);
+> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_DATAO, val);
+> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_OPERATION, 1);
+> +}
+> +
+> +static void rk628f_hdmirx_phy_power_on(struct rk628 *rk628)
+> +{
+> +	regmap_write(rk628->regmap, GRF_SW_HDMIRXPHY_CRTL, 0x17);
+> +	usleep_range(20, 30);
+> +	regmap_write(rk628->regmap, GRF_SW_HDMIRXPHY_CRTL, 0x15);
+> +
+> +	regmap_write(rk628->regmap, HDMI_RX_SNPS_PHYG3_CTRL, 0);
+> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_SS_CNTS, 0x018c01d2);
+> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_FS_HCNT, 0x003c0081);
+> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_MODE, 1);
+> +	regmap_write(rk628->regmap, GRF_SW_HDMIRXPHY_CRTL, 0x11);
+> +
+> +	rk628f_hdmirx_phy_write(rk628, 0x02, 0x1860);
+> +	rk628f_hdmirx_phy_write(rk628, 0x03, 0x0060);
+> +	rk628f_hdmirx_phy_write(rk628, 0x27, 0x1c94);
+> +	rk628f_hdmirx_phy_write(rk628, 0x28, 0x3713);
+> +	rk628f_hdmirx_phy_write(rk628, 0x29, 0x24da);
+> +	rk628f_hdmirx_phy_write(rk628, 0x2a, 0x5492);
+> +	rk628f_hdmirx_phy_write(rk628, 0x2b, 0x4b0d);
+> +	rk628f_hdmirx_phy_write(rk628, 0x2d, 0x008c);
+> +	rk628f_hdmirx_phy_write(rk628, 0x2e, 0x0001);
+> +	rk628f_hdmirx_phy_write(rk628, 0x0e, 0x0008);
+> +
+> +	regmap_write(rk628->regmap, GRF_SW_HDMIRXPHY_CRTL, 0x14);
+> +}
+> +
+> +static void rk628f_hdmirx_phy_prepclk_cfg(struct rk628 *rk628)
+> +{
+> +	unsigned int avi = 0, gcp = 0;
+> +	bool is_8bit = false;
+> +
+> +	regmap_read(rk628->regmap, HDMI_RX_PDEC_AVI_PB, &avi);
+> +	if (((avi & VIDEO_FORMAT_MASK) >> 5) == 3)
+> +		is_8bit = true;
+> +
+> +	regmap_read(rk628->regmap, HDMI_RX_PDEC_GCP_AVMUTE, &gcp);
+> +	if (((gcp & PKTDEC_GCP_CD_MASK) >> 4) == 5)
+> +		is_8bit = true;
+> +
+> +	rk628f_hdmirx_phy_write(rk628, 0x03, is_8bit ? 0x0000 : 0x0060);
+> +}
+> +
+> +/* --- HDMI RX Controller --- */
+> +
+> +static void rk628_hdmirx_pre_init(struct rk628 *rk628)
+> +{
+> +	/* HDMIRX DDC/HPD IOMUX, disable I2S output */
+> +	regmap_write(rk628->regmap, GRF_GPIO1AB_SEL_CON,
+> +		     RK628_HIWORD_UPDATE(0x7, 10, 8));
+> +	regmap_write(rk628->regmap, GRF_GPIO1AB_SEL_CON,
+> +		     RK628_HIWORD_UPDATE(0, 0, 0));
+> +	regmap_write(rk628->regmap, GRF_GPIO3AB_SEL_CON,
+> +		     RK628_HIWORD_UPDATE(1, 14, 14));
+> +
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0,
+> +			   SW_OUTPUT_RGB_MODE_MASK | SW_INPUT_MODE_MASK |
+> +			   SW_I2S_DATA_OEN_MASK,
+> +			   SW_OUTPUT_RGB_MODE(OUTPUT_MODE_RGB >> 3) |
+> +			   SW_INPUT_MODE(INPUT_MODE_HDMI) |
+> +			   SW_I2S_DATA_OEN(1));
+> +
+> +	regmap_write(rk628->regmap, HDMI_RX_PDEC_ICLR, AVI_RCV_ISTS);
+> +	regmap_write(rk628->regmap, HDMI_RX_SCDC_CONFIG, 0x00000001);
+> +	rk628_hdmirx_hpd_ctrl(rk628, true);
+> +}
+> +
+> +static void rk628_hdmirx_ctrl_enable(struct rk628 *rk628)
+> +{
+> +	/* Pulse presetn_hdmirx and resetn_hdmirx_pon */
+> +	regmap_write(rk628->regmap, CRU_SOFTRST_CON02, 0x00040004);
+> +	regmap_write(rk628->regmap, CRU_SOFTRST_CON02, 0x10001000);
+> +	usleep_range(20, 40);
+> +	regmap_write(rk628->regmap, CRU_SOFTRST_CON02, 0x00040000);
+> +	regmap_write(rk628->regmap, CRU_SOFTRST_CON02, 0x10000000);
+> +	usleep_range(20, 40);
+> +
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0,
+> +			   SW_INPUT_MODE_MASK, SW_INPUT_MODE(INPUT_MODE_HDMI));
+> +
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI20_CONTROL, 0x10001f11);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_TIMER_CTRL, 0x00000a78);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_MODE_RECOVER, 0x00000021);
+> +	regmap_write(rk628->regmap, HDMI_RX_PDEC_CTRL, 0xbfff8011);
+> +	regmap_write(rk628->regmap, HDMI_RX_PDEC_ASP_CTRL, 0x00000040);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_RESMPL_CTRL, 0x00000001);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_SYNC_CTRL, 0x00000014);
+> +	regmap_write(rk628->regmap, HDMI_RX_PDEC_ERR_FILTER, 0x00000008);
+> +	regmap_write(rk628->regmap, HDMI_RX_SCDC_I2CCONFIG, 0x01000000);
+> +	regmap_write(rk628->regmap, HDMI_RX_SCDC_CONFIG, 0x00000001);
+> +	regmap_write(rk628->regmap, HDMI_RX_SCDC_WRDATA0, 0xabcdef01);
+> +	regmap_write(rk628->regmap, HDMI_RX_CHLOCK_CONFIG, 0x0030c15c);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_ERROR_PROTECT, 0x000d0c98);
+> +	regmap_write(rk628->regmap, HDMI_RX_MD_HCTRL1, 0x00000010);
+> +	regmap_write(rk628->regmap, HDMI_RX_MD_HCTRL2,
+> +		     rk628->version == RK628D_VERSION ?
+> +		     0x00001738 : 0x0000173a);
+> +	regmap_write(rk628->regmap, HDMI_RX_MD_VCTRL, 0x00000002);
+> +	regmap_write(rk628->regmap, HDMI_RX_MD_VTH, 0x0000073a);
+> +	regmap_write(rk628->regmap, HDMI_RX_MD_IL_POL, 0x00000004);
+> +	regmap_write(rk628->regmap, HDMI_RX_PDEC_ACRM_CTRL, 0x00000000);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_DCM_CTRL, 0x00040414);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_CKM_EVLTM, 0x00103e70);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_CKM_F, 0x0c1c0b54);
+> +	regmap_write(rk628->regmap, HDMI_RX_HDMI_RESMPL_CTRL, 0x00000001);
+> +
+> +	regmap_update_bits(rk628->regmap, HDMI_RX_HDCP_SETTINGS,
+> +			   HDMI_RESERVED_MASK | FAST_I2C_MASK |
+> +			   ONE_DOT_ONE_MASK | FAST_REAUTH_MASK,
+> +			   HDMI_RESERVED(1) | FAST_I2C(0) |
+> +			   ONE_DOT_ONE(1) | FAST_REAUTH(1));
+> +}
+> +
+> +static void rk628_hdmirx_detect_format(struct rk628 *rk628)
+> +{
+> +	unsigned int ists = 0, format = 0, prev = 0;
+> +	int i, stable = 0;
+> +
+> +	rk628->input_fmt = RK628_BUS_FMT_RGB;
+> +
+> +	regmap_read(rk628->regmap, HDMI_RX_PDEC_ISTS, &ists);
+> +	if (!(ists & AVI_RCV_ISTS))
+> +		return;
+> +
+> +	for (i = 0; i < 10; i++) {
+> +		regmap_read(rk628->regmap, HDMI_RX_PDEC_AVI_PB, &format);
+> +		if (format && format == prev) {
+> +			if (++stable >= 2)
+> +				break;
+> +		} else {
+> +			stable = 0;
+> +			prev = format;
+> +		}
+> +		usleep_range(5000, 7000);
+> +	}
+> +
+> +	switch ((prev & VIDEO_FORMAT_MASK) >> 5) {
+> +	case 1:
+> +		rk628->input_fmt = RK628_BUS_FMT_YUV422;
+> +		break;
+> +	case 2:
+> +		rk628->input_fmt = RK628_BUS_FMT_YUV444;
+> +		break;
+> +	case 3:
+> +		rk628->input_fmt = RK628_BUS_FMT_YUV420;
+> +		break;
+> +	default:
+> +		rk628->input_fmt = RK628_BUS_FMT_RGB;
+> +		break;
+> +	}
+> +
+> +	regmap_write(rk628->regmap, HDMI_RX_PDEC_ICLR, AVI_RCV_ISTS);
+> +}
+> +
+> +/*
+> + * Note: The RK628 HDMI receiver requires true HDMI TMDS framing (video/data
+> + * island preambles and guard bands) to lock symbol alignment and color depth;
+> + * raw DVI TMDS signalling is not supported by the hardware.
+> + */
+> +static int rk628_hdmirx_enable(struct rk628 *rk628)
+> +{
+> +	unsigned int status = 0, hact = 0, vact = 0, sts = 0;
+> +	int i, ret;
+> +
+> +	rk628_hdmirx_ctrl_enable(rk628);
+> +
+> +	if (rk628->version == RK628D_VERSION) {
+> +		ret = rk628d_combrxphy_power_on(rk628);
+> +		if (ret)
+> +			return ret;
+> +	} else {
+> +		rk628f_hdmirx_phy_power_on(rk628);
+> +	}
+> +
+> +	for (i = 0; i < 20; i++) {
+> +		msleep(30);
+> +		regmap_read(rk628->regmap, HDMI_RX_SCDC_REGS1, &status);
+> +		regmap_read(rk628->regmap, HDMI_RX_MD_HACT_PX, &hact);
+> +		regmap_read(rk628->regmap, HDMI_RX_MD_VAL, &vact);
+> +		hact &= 0xffffU;
+> +		vact &= 0xffffU;
+> +
+> +		if ((status & 0xfffU) == 0xf00U && hact && vact)
+> +			break;
+> +	}
+> +
+> +	if ((status & 0xfffU) != 0xf00U || !hact || !vact) {
+> +		dev_err(rk628->dev,
+> +			"HDMI RX failed to lock (status=0x%x, %ux%u)\n",
+> +			status, hact, vact);
+> +		return -ETIMEDOUT;
+> +	}
+> +
+> +	/* Update sync polarity flags from the live received HDMI stream */
+> +	regmap_read(rk628->regmap, HDMI_RX_HDMI_STS, &sts);
+> +	rk628->src_mode.flags &= ~(DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NHSYNC |
+> +				   DRM_MODE_FLAG_PVSYNC | DRM_MODE_FLAG_NVSYNC);
+> +	rk628->src_mode.flags |= (sts & HDMI_STS_HSYNC_POL) ?
+> +				 DRM_MODE_FLAG_PHSYNC : DRM_MODE_FLAG_NHSYNC;
+> +	rk628->src_mode.flags |= (sts & HDMI_STS_VSYNC_POL) ?
+> +				 DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
+> +
+> +	rk628_hdmirx_detect_format(rk628);
+> +
+> +	if (rk628->version != RK628D_VERSION) {
+> +		unsigned long cpll_target;
+> +
+> +		rk628f_hdmirx_phy_prepclk_cfg(rk628);
+> +		cpll_target = div_u64(1188000000ULL,
+> +				      rk628->src_mode.clock * 1000UL) *
+> +			      rk628->src_mode.clock * 1000UL;
+> +		rk628_cru_set_cpll_rate(rk628, cpll_target);
+> +		msleep(20);
+> +	}
+> +
+> +	regmap_update_bits(rk628->regmap, HDMI_RX_DMI_DISABLE_IF,
+> +			   VID_ENABLE_MASK, VID_ENABLE(1));
+> +
+> +	return 0;
+> +}
+> +
+> +/* --- Post-processor (CRU, Scaler / Timing Generator, CSC) --- */
+> +
+> +static void rk628_calc_dsp_frm_hst_vst(const struct drm_display_mode *src,
+> +				       const struct drm_display_mode *dst,
+> +				       u32 *dsp_frame_hst, u32 *dsp_frame_vst)
+> +{
+> +	u32 src_hsync = src->hsync_end - src->hsync_start;
+> +	u32 src_hbp = src->htotal - src->hsync_end;
+> +	u32 src_vsync = src->vsync_end - src->vsync_start;
+> +	u32 src_vbp = src->vtotal - src->vsync_end;
+> +	u32 dst_hsync = dst->hsync_end - dst->hsync_start;
+> +	u32 dst_hbp = dst->htotal - dst->hsync_end;
+> +	u32 dst_vsync = dst->vsync_end - dst->vsync_start;
+> +	u32 dst_vbp = dst->vtotal - dst->vsync_end;
+> +	u32 src_pixclock = div_u64(1000000000ULL, src->clock);
+> +	u32 dst_pixclock = div_u64(1000000000ULL, dst->clock);
+> +	u32 bp_in, bp_out, v_scale_ratio, rem, x;
+> +	u64 t_bp_in, t_bp_out, t_delta, tin, t_frm_st;
+> +
+> +	bp_in = (src_vbp + src_vsync) * src->htotal + src_hsync + src_hbp;
+> +	bp_out = (dst_vbp + dst_vsync) * dst->htotal + dst_hsync + dst_hbp;
+> +
+> +	t_bp_in = (u64)bp_in * src_pixclock;
+> +	t_bp_out = (u64)bp_out * dst_pixclock;
+> +	tin = (u64)src->vtotal * src->htotal * src_pixclock;
+> +
+> +	v_scale_ratio = dst->vdisplay ? (src->vdisplay / dst->vdisplay) : 1;
+> +	x = 5;
+> +
+> +	do {
+> +		bool wrapped = false;
+> +
+> +		t_delta = (u64)(v_scale_ratio <= 2 ? x : 12) *
+> +			  src->htotal * src_pixclock;
+> +
+> +		if (t_bp_in + t_delta > t_bp_out) {
+> +			t_frm_st = t_bp_in + t_delta - t_bp_out;
+> +		} else {
+> +			t_frm_st = tin - (t_bp_out - (t_bp_in + t_delta));
+> +			wrapped = true;
+> +		}
+> +
+> +		t_frm_st = div_u64(t_frm_st, src_pixclock);
+> +		t_frm_st = div_u64_rem(t_frm_st, src->htotal, &rem);
+> +		if (!wrapped && t_frm_st >= 2 && t_frm_st < src->vtotal)
+> +			break;
+> +		x++;
+> +	} while (x < 12);
+> +
+> +	if (t_bp_in + t_delta <= t_bp_out || t_frm_st < 2) {
+> +		if (src->vdisplay > 480 && src->hdisplay > 480)
+> +			t_frm_st = 4;
+> +	}
+> +
+> +	*dsp_frame_hst = rem;
+> +	*dsp_frame_vst = (u32)t_frm_st;
+> +}
+> +
+> +static void rk628_post_process_csc(struct rk628 *rk628)
+> +{
+> +	/* BT.709 limited-range YCbCr -> full-range RGB (10-bit fixed point) */
+> +	static const s16 y2r_bt709[3][3] = {
+> +		{ 1196,    0, 1841 },
+> +		{ 1196, -219, -547 },
+> +		{ 1196, 2169,    0 },
+> +	};
+
+Isn't 13-bit used here?
+
+https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_post_process.c#L1556
+
+> +	static const s32 y2r_bt709_dc[3] = { -1018, 307, -1160 };
+> +
+> +	if (rk628->input_fmt == RK628_BUS_FMT_RGB) {
+> +		regmap_write(rk628->regmap, GRF_CSC_CTRL_CON,
+> +			     SW_R2Y_EN(0) | SW_Y2R_EN(0) |
+> +			     SW_FROM_CSC_MATRIX_EN(0));
+> +		return;
+> +	}
+> +
+> +	if (rk628->version == RK628D_VERSION) {
+> +		regmap_write(rk628->regmap, GRF_CSC_CTRL_CON,
+> +			     SW_R2Y_EN(0) | SW_Y2R_EN(1));
+> +		return;
+> +	}
+> +
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_COE01_COE00,
+> +		     ((u16)y2r_bt709[0][1] << 16) | (u16)y2r_bt709[0][0]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_COE10_COE02,
+> +		     ((u16)y2r_bt709[1][0] << 16) | (u16)y2r_bt709[0][2]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_COE12_COE11,
+> +		     ((u16)y2r_bt709[1][2] << 16) | (u16)y2r_bt709[1][1]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_COE21_COE20,
+> +		     ((u16)y2r_bt709[2][1] << 16) | (u16)y2r_bt709[2][0]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_COE22,
+> +		     (u16)y2r_bt709[2][2]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_OFFSET0, y2r_bt709_dc[0]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_OFFSET1, y2r_bt709_dc[1]);
+> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_OFFSET2, y2r_bt709_dc[2]);
+> +	regmap_write(rk628->regmap, GRF_CSC_CTRL_CON,
+> +		     SW_Y2R_MODE(0) | SW_FROM_CSC_MATRIX_EN(1));
+> +}
+> +
+> +static void rk628_post_process_enable(struct rk628 *rk628)
+> +{
+> +	struct drm_display_mode *src = &rk628->src_mode;
+> +	struct drm_display_mode *dst = &rk628->dst_mode;
+> +	u32 dst_hsync = dst->hsync_end - dst->hsync_start;
+> +	u32 dst_hbp = dst->htotal - dst->hsync_end;
+> +	u32 dst_vsync = dst->vsync_end - dst->vsync_start;
+> +	u32 dst_vbp = dst->vtotal - dst->vsync_end;
+> +	u32 dsp_hact_st = dst_hsync + dst_hbp;
+> +	u32 dsp_hact_end = dsp_hact_st + dst->hdisplay;
+> +	u32 dsp_vact_st = dst_vsync + dst_vbp;
+> +	u32 dsp_vact_end = dsp_vact_st + dst->vdisplay;
+> +	u32 scl_hor_mode = 0, scl_ver_mode = 0;
+> +	u32 scl_h_factor = 0, scl_v_factor = 0;
+> +	u32 dsp_frame_hst, dsp_frame_vst;
+> +	u64 src_rate_hz, dst_rate_hz;
+> +	u32 pol;
+> +
+> +	src_rate_hz = (u64)src->clock * 1000ULL;
+> +	dst_rate_hz = div_u64(src_rate_hz * dst->htotal * dst->vtotal,
+> +			      (u64)src->htotal * src->vtotal);
+> +	dst->clock = div_u64(dst_rate_hz, 1000);
+> +
+> +	rk628_cru_set_frac_clk(rk628, CRU_CLKSEL_CON14, CLK_RX_READ_SEL_MASK,
+> +			       (unsigned long)src_rate_hz);
+> +	rk628_cru_set_frac_clk(rk628, CRU_CLKSEL_CON13, SCLK_VOP_SEL_MASK,
+> +			       (unsigned long)dst_rate_hz);
+> +
+> +	pol = SW_VSYNC_POL(!!(src->flags & DRM_MODE_FLAG_PVSYNC)) |
+> +	      SW_HSYNC_POL(!!(src->flags & DRM_MODE_FLAG_PHSYNC));
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0,
+> +			   SW_VSYNC_POL_MASK | SW_HSYNC_POL_MASK, pol);
+> +
+> +	rk628_calc_dsp_frm_hst_vst(src, dst, &dsp_frame_hst, &dsp_frame_vst);
+> +
+> +	if (src->hdisplay > dst->hdisplay) {
+> +		scl_hor_mode = 2;
+> +		if ((src->hdisplay - 1) / (dst->hdisplay - 1) > 2)
+> +			scl_h_factor = ((u32)(src->hdisplay - 1) << 14) /
+> +				       (dst->hdisplay - 1);
+> +		else
+> +			scl_h_factor = ((u32)(src->hdisplay - 2) << 14) /
+> +				       (dst->hdisplay - 1);
+> +	} else if (src->hdisplay < dst->hdisplay) {
+> +		scl_hor_mode = 1;
+> +		scl_h_factor = ((u32)(src->hdisplay - 1) << 16) /
+> +			       (dst->hdisplay - 1);
+> +	}
+> +
+> +	if (src->vdisplay > dst->vdisplay) {
+> +		scl_ver_mode = 2;
+> +		if ((src->vdisplay - 1) / (dst->vdisplay - 1) > 2)
+> +			scl_v_factor = ((u32)(src->vdisplay - 1) << 14) /
+> +				       (dst->vdisplay - 1);
+> +		else
+> +			scl_v_factor = ((u32)(src->vdisplay - 2) << 14) /
+> +				       (dst->vdisplay - 1);
+> +	} else if (src->vdisplay < dst->vdisplay) {
+> +		scl_ver_mode = 1;
+> +		scl_v_factor = ((u32)(src->vdisplay - 1) << 16) /
+> +			       (dst->vdisplay - 1);
+> +	}
+> +
+> +	regmap_update_bits(rk628->regmap, GRF_RGB_DEC_CON0, SW_HRES_MASK,
+> +			   SW_HRES(src->hdisplay));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON0,
+> +		     SCL_VER_DOWN_MODE(0) | SCL_HOR_DOWN_MODE(0) |
+> +		     SCL_VER_MODE(scl_ver_mode) | SCL_HOR_MODE(scl_hor_mode));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON1,
+> +		     SCL_V_FACTOR(scl_v_factor) | SCL_H_FACTOR(scl_h_factor));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON2,
+> +		     DSP_FRAME_VST(dsp_frame_vst) |
+> +		     DSP_FRAME_HST(dsp_frame_hst));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON3,
+> +		     DSP_HS_END(dst_hsync) | DSP_HTOTAL(dst->htotal));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON4,
+> +		     DSP_HACT_END(dsp_hact_end) | DSP_HACT_ST(dsp_hact_st));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON5,
+> +		     DSP_VS_END(dst_vsync) | DSP_VTOTAL(dst->vtotal));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON6,
+> +		     DSP_VACT_END(dsp_vact_end) | DSP_VACT_ST(dsp_vact_st));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON7,
+> +		     DSP_HBOR_END(dsp_hact_end) | DSP_HBOR_ST(dsp_hact_st));
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON8,
+> +		     DSP_VBOR_END(dsp_vact_end) | DSP_VBOR_ST(dsp_vact_st));
+> +
+> +	rk628_post_process_csc(rk628);
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON0, SCL_EN(1));
+> +}
+> +
+> +/* --- LVDS TX & COMBTXPHY --- */
+> +
+> +static void rk628_lvds_enable(struct rk628 *rk628,
+> +			      const struct drm_bridge_state *bridge_state)
+> +{
+> +	bool data_mirror = !!(bridge_state->output_bus_cfg.flags &
+> +			      DRM_BUS_FLAG_DATA_LSB_TO_MSB);
+> +	u32 rate_khz = rk628->dst_mode.clock * 7U;
+> +	enum rk628_lvds_format lvds_fmt;
+> +	u32 rate_div, mask, val, phy_mod;
+> +	unsigned int status = 0;
+> +	int ret;
+> +
+> +	switch (bridge_state->output_bus_cfg.format) {
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
+> +		lvds_fmt = LVDS_FORMAT_JEIDA_24BIT;
+> +		break;
+> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
+> +		lvds_fmt = LVDS_FORMAT_JEIDA_18BIT;
+> +		break;
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
+> +	default:
+> +		lvds_fmt = LVDS_FORMAT_VESA_24BIT;
+> +		break;
+> +	}
+> +
+> +	if (rk628->version == RK628F_VERSION) {
+> +		mask = SW_OUTPUT_COMBTX_MODE_MASK;
+> +		val = SW_OUTPUT_COMBTX_MODE(OUTPUT_MODE_LVDS);
+> +	} else {
+> +		mask = SW_OUTPUT_MODE_MASK;
+> +		val = SW_OUTPUT_MODE(OUTPUT_MODE_LVDS);
+> +	}
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, val);
+> +
+> +	switch (rk628->lvds_link_type) {
+> +	case LVDS_DUAL_LINK_ODD_EVEN_PIXELS:
+> +		val = SW_LVDS_CON_CHASEL(1) | SW_LVDS_CON_STARTSEL(0) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN | SW_MODULEB_EN;
+> +		break;
+> +	case LVDS_DUAL_LINK_EVEN_ODD_PIXELS:
+> +		val = SW_LVDS_CON_CHASEL(1) | SW_LVDS_CON_STARTSEL(1) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN | SW_MODULEB_EN;
+> +		break;
+> +	case LVDS_SINGLE_LINK:
+> +	default:
+> +		val = SW_LVDS_CON_CHASEL(0) | SW_LVDS_CON_STARTSEL(0) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN;
+> +		break;
+> +	}
+> +
+> +	val |= SW_LVDS_CON_SELECT(lvds_fmt) |
+> +	       SW_LVDS_CON_MSBSEL(data_mirror ? 1 : 0) |
+> +	       SW_LVDS_CON_CLKINV(0);
+> +	regmap_write(rk628->regmap, GRF_LVDS_TX_CON, val);
+> +
+> +	/* Power down TX PHY while configuring PLL */
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK | SW_PD_PLL_MASK,
+> +			   SW_TX_IDLE(0x3ff) | SW_TX_PD(0x3ff) | SW_PD_PLL);
+> +
+> +	regmap_update_bits(rk628->regmap, GRF_POST_PROC_CON,
+> +			   SW_TXPHY_REFCLK_SEL_MASK, SW_TXPHY_REFCLK_SEL(1));
+> +
+> +	val = (rk628->version == RK628F_VERSION) ?
+> +	      TX_COM_VOLT_ADJ(3) : TX_COM_VOLT_ADJ(0);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON7,
+> +			   SW_TX_RTERM_MASK | SW_TX_MODE_MASK |
+> +			   BYPASS_095V_LDO_MASK | TX_COM_VOLT_ADJ_MASK,
+> +			   SW_TX_RTERM(6) | SW_TX_MODE(3) |
+> +			   BYPASS_095V_LDO(1) | val);
+> +
+> +	regmap_write(rk628->regmap, COMBTXPHY_CON10, TX7_CKDRV_EN | TX2_CKDRV_EN);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_BUS_WIDTH_MASK | SW_GVI_LVDS_EN_MASK |
+> +			   SW_MIPI_DSI_EN_MASK | SW_MODULEA_EN_MASK |
+> +			   SW_MODULEB_EN_MASK,
+> +			   SW_BUS_WIDTH_7BIT | SW_GVI_LVDS_EN | phy_mod);
+> +
+> +	if (rate_khz < 500000U)
+> +		rate_div = 4;
+> +	else if (rate_khz < 1000000U)
+> +		rate_div = 2;
+> +	else
+> +		rate_div = 1;
+> +
+> +	regmap_write(rk628->regmap, COMBTXPHY_CON5,
+> +		     SW_REF_DIV(0) | SW_PLL_FB_DIV(14) |
+> +		     SW_PLL_FRAC_DIV(0) | SW_RATE(rate_div / 2));
+> +
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0, SW_PD_PLL_MASK, 0);
+> +
+> +	ret = regmap_read_poll_timeout(rk628->regmap, GRF_DPHY0_STATUS, status,
+> +				       status & DPHY_PHYLOCK, 50, 2000);
+> +	if (ret)
+> +		dev_err(rk628->dev, "COMBTXPHY LVDS PLL failed to lock\n");
+> +
+> +	usleep_range(100, 200);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK, 0);
+> +}
+> +
+> +static void rk628_lvds_disable(struct rk628 *rk628)
+> +{
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK | SW_PD_PLL_MASK |
+> +			   SW_MODULEB_EN_MASK | SW_MODULEA_EN_MASK,
+> +			   SW_TX_IDLE(0x3ff) | SW_TX_PD(0x3ff) | SW_PD_PLL);
+> +}
+> +
+> +/* --- DRM Bridge Callbacks --- */
+> +
+> +static int rk628_bridge_attach(struct drm_bridge *bridge,
+> +			       struct drm_encoder *encoder,
+> +			       enum drm_bridge_attach_flags flags)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
+> +		dev_err(rk628->dev, "connector creation is not supported\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	return drm_bridge_attach(encoder, rk628->bridge.next_bridge,
+> +				 bridge, flags);
+> +}
+> +
+> +static enum drm_mode_status
+> +rk628_bridge_mode_valid(struct drm_bridge *bridge,
+> +			const struct drm_display_info *info,
+> +			const struct drm_display_mode *mode)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	unsigned int max_lvds_clk = (rk628->lvds_link_type == LVDS_SINGLE_LINK) ?
+> +				    RK628_MAX_LVDS_LINK_CLK_KHZ :
+> +				    2 * RK628_MAX_LVDS_LINK_CLK_KHZ;
+> +
+> +	if (mode->flags & (DRM_MODE_FLAG_INTERLACE | DRM_MODE_FLAG_DBLCLK))
+> +		return MODE_BAD;
+> +
+> +	if (mode->hdisplay < 2 || mode->vdisplay < 2)
+> +		return MODE_BAD;
+> +
+> +	if (mode->clock < RK628_MIN_HDMI_CLK_KHZ)
+> +		return MODE_CLOCK_LOW;
+> +
+> +	if (mode->clock > min(RK628_MAX_HDMI_CLK_KHZ, max_lvds_clk))
+> +		return MODE_CLOCK_HIGH;
+> +
+> +	return MODE_OK;
+> +}
+> +
+> +static u32 *
+> +rk628_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+> +				       struct drm_bridge_state *bridge_state,
+> +				       struct drm_crtc_state *crtc_state,
+> +				       struct drm_connector_state *conn_state,
+> +				       u32 output_fmt,
+> +				       unsigned int *num_input_fmts)
+> +{
+> +	u32 *input_fmts;
+> +
+> +	*num_input_fmts = 0;
+> +
+> +	switch (output_fmt) {
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
+> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
+> +	case MEDIA_BUS_FMT_FIXED:
+> +		break;
+> +	default:
+> +		return NULL;
+> +	}
+> +
+> +	input_fmts = kmalloc_objs(*input_fmts, 2);
+> +	if (!input_fmts)
+> +		return NULL;
+> +
+> +	input_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
+> +	input_fmts[1] = MEDIA_BUS_FMT_YUV8_1X24;
+> +	*num_input_fmts = 2;
+> +
+> +	return input_fmts;
+> +}
+> +
+> +static int rk628_bridge_atomic_check(struct drm_bridge *bridge,
+> +				     struct drm_bridge_state *bridge_state,
+> +				     struct drm_crtc_state *crtc_state,
+> +				     struct drm_connector_state *conn_state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	struct drm_display_mode *adj = &crtc_state->adjusted_mode;
+> +	unsigned int i;
+> +
+> +	if (rk628->version != RK628D_VERSION)
+> +		return 0;
+> +
+> +	if (adj->clock <= 0)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * RK628D COMBRXPHY auto-CDR only locks to the discrete TMDS frequencies
+> +	 * in rk628d_cdr_rates_khz[]. Match an exact CDR rate when within 0.5%;
+> +	 * otherwise expand horizontal blanking to reach the next supported CDR
+> +	 * rate while preserving the vertical refresh rate.
+> +	 */
+> +	for (i = 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
+> +		u32 r = rk628d_cdr_rates_khz[i];
+> +
+> +		if (abs((long)adj->clock - (long)r) <= adj->clock * 5 / 1000) {
+> +			adj->clock = r;
+> +			return 0;
+> +		}
+> +	}
+> +
+> +	for (i = 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
+> +		u32 r = rk628d_cdr_rates_khz[i];
+> +		u32 new_htotal, extra_hblank;
+> +
+> +		if (r < (u32)adj->clock)
+> +			continue;
+> +
+> +		new_htotal = ALIGN(DIV_ROUND_CLOSEST_ULL((u64)r * adj->htotal,
+> +							 adj->clock), 2);
+> +		if (new_htotal > 4094 || new_htotal < adj->htotal)
+> +			continue;
+> +
+> +		extra_hblank = new_htotal - adj->htotal;
+> +		adj->clock = r;
+> +		adj->hsync_start += extra_hblank / 2;
+> +		adj->hsync_end += extra_hblank / 2;
+> +		adj->htotal = new_htotal;
+> +		adj->flags &= ~(DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC);
+> +		adj->flags |= DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC;
+> +		return 0;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+> +
+> +static const struct drm_crtc_state *
+> +rk628_get_crtc_state(struct drm_bridge *bridge,
+> +		     const struct drm_atomic_commit *state)
+> +{
+> +	const struct drm_connector_state *conn_state;
+> +	struct drm_connector *connector;
+> +
+> +	connector = drm_atomic_get_new_connector_for_encoder(state,
+> +							     bridge->encoder);
+> +	if (!connector)
+> +		return NULL;
+> +
+> +	conn_state = drm_atomic_get_new_connector_state(state, connector);
+> +	if (!conn_state || !conn_state->crtc)
+> +		return NULL;
+> +
+> +	return drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+> +}
+> +
+> +static void rk628_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+> +					   struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (rk628_power_on(rk628))
+> +		return;
+> +
+> +	rk628_pwr_consumption_init(rk628);
+> +	rk628_cru_init(rk628);
+> +	rk628_hdmirx_pre_init(rk628);
+> +}
+> +
+> +static void rk628_bridge_atomic_enable(struct drm_bridge *bridge,
+> +				       struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	const struct drm_bridge_state *bridge_state;
+> +	const struct drm_crtc_state *crtc_state;
+> +	int ret;
+> +
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
+> +	crtc_state = rk628_get_crtc_state(bridge, state);
+> +	if (!bridge_state || !crtc_state)
+> +		return;
+> +
+> +	drm_mode_copy(&rk628->dst_mode, &crtc_state->mode);
+> +	drm_mode_copy(&rk628->src_mode, &crtc_state->adjusted_mode);
+> +
+> +	ret = rk628_hdmirx_enable(rk628);
+> +	if (ret)
+> +		return;
+> +
+> +	rk628_post_process_enable(rk628);
+> +	rk628_lvds_enable(rk628, bridge_state);
+> +}
+> +
+> +static void rk628_bridge_atomic_disable(struct drm_bridge *bridge,
+> +					struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	rk628_lvds_disable(rk628);
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON0, SCL_EN(0));
+> +	regmap_update_bits(rk628->regmap, HDMI_RX_DMI_DISABLE_IF,
+> +			   VID_ENABLE_MASK, VID_ENABLE(0));
+> +	rk628_hdmirx_hpd_ctrl(rk628, false);
+> +}
+> +
+> +static void rk628_bridge_atomic_post_disable(struct drm_bridge *bridge,
+> +					     struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	rk628_power_off(rk628);
+> +}
+> +
+> +static enum drm_connector_status
+> +rk628_bridge_detect(struct drm_bridge *bridge, struct drm_connector *connector)
+> +{
+> +	return connector_status_connected;
+> +}
+> +
+> +static const struct drm_bridge_funcs rk628_bridge_funcs = {
+> +	.attach = rk628_bridge_attach,
+> +	.mode_valid = rk628_bridge_mode_valid,
+> +	.atomic_check = rk628_bridge_atomic_check,
+> +	.atomic_pre_enable = rk628_bridge_atomic_pre_enable,
+> +	.atomic_enable = rk628_bridge_atomic_enable,
+> +	.atomic_disable = rk628_bridge_atomic_disable,
+> +	.atomic_post_disable = rk628_bridge_atomic_post_disable,
+> +	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+> +	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+> +	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+> +	.atomic_get_input_bus_fmts = rk628_bridge_atomic_get_input_bus_fmts,
+> +	.detect = rk628_bridge_detect,
+> +};
+> +
+> +static int rk628_parse_dt(struct rk628 *rk628)
+> +{
+> +	struct device *dev = rk628->dev;
+> +	struct device_node *ep, *port1, *port2;
+> +	struct drm_bridge *next_bridge;
+> +	int dual_order;
+> +
+> +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 0, -1);
+> +	if (!ep)
+> +		return dev_err_probe(dev, -EOPNOTSUPP,
+> +				     "only HDMI input on port@0 is supported\n");
+> +	of_node_put(ep);
+> +
+> +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 3, -1);
+> +	if (ep) {
+> +		of_node_put(ep);
+> +		return dev_err_probe(dev, -EOPNOTSUPP,
+> +				     "HDMI TX output on port@3 is not supported\n");
+> +	}
+
+Missing of_node_put(ep) here.
+
+> +
+> +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 4, -1);
+> +	if (ep) {
+> +		of_node_put(ep);
+> +		return dev_err_probe(dev, -EOPNOTSUPP,
+> +				     "parallel RGB/BT.1120 on port@4 is not supported\n");
+> +	}
+> +
+
+Ditto.
+
+> +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 1, -1);
+> +	if (ep) {
+> +		bool has_data_lanes = of_property_present(ep, "data-lanes");
+> +
+> +		of_node_put(ep);
+> +		if (has_data_lanes)
+> +			return dev_err_probe(dev, -EOPNOTSUPP,
+> +					     "only LVDS output is supported on port@1\n");
+> +	}
+
+Ditto.
+
+> +
+> +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 2, -1);
+> +	if (ep) {
+> +		bool has_data_lanes = of_property_present(ep, "data-lanes");
+> +
+> +		of_node_put(ep);
+> +		if (has_data_lanes)
+> +			return dev_err_probe(dev, -EOPNOTSUPP,
+> +					     "only LVDS output is supported on port@2\n");
+> +	}
+> +
+
+Ditto.
+
+> +	port1 = of_graph_get_port_by_id(dev->of_node, 1);
+> +	if (!port1) {
+> +		dev_err(dev, "missing LVDS output port@1\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	port2 = of_graph_get_port_by_id(dev->of_node, 2);
+> +	if (port2) {
+> +		dual_order = drm_of_lvds_get_dual_link_pixel_order(port1, port2);
+> +		of_node_put(port2);
+> +		of_node_put(port1);
+> +
+> +		if (dual_order < 0)
+> +			return dev_err_probe(dev, dual_order,
+> +					     "invalid dual-link LVDS port configuration\n");
+> +
+> +		rk628->lvds_link_type =
+> +			(dual_order == DRM_LVDS_DUAL_LINK_EVEN_ODD_PIXELS) ?
+> +			LVDS_DUAL_LINK_EVEN_ODD_PIXELS :
+> +			LVDS_DUAL_LINK_ODD_EVEN_PIXELS;
+> +	} else {
+> +		of_node_put(port1);
+> +		rk628->lvds_link_type = LVDS_SINGLE_LINK;
+> +	}
+> +
+> +	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
+> +	if (IS_ERR(next_bridge))
+> +		return dev_err_probe(dev, PTR_ERR(next_bridge),
+> +				     "failed to get LVDS output bridge\n");
+> +
+> +	rk628->bridge.next_bridge = next_bridge;
+> +
+> +	return 0;
+> +}
+> +
+> +static int rk628_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct rk628 *rk628;
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
+> +		return -ENODEV;
+> +
+> +	rk628 = devm_drm_bridge_alloc(dev, struct rk628, bridge,
+> +				      &rk628_bridge_funcs);
+> +	if (IS_ERR(rk628))
+> +		return PTR_ERR(rk628);
+> +
+> +	rk628->dev = dev;
+> +
+> +	ret = rk628_parse_dt(rk628);
+> +	if (ret)
+> +		return ret;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(rk628_supply_names); i++)
+> +		rk628->supplies[i].supply = rk628_supply_names[i];
+> +
+> +	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(rk628->supplies),
+> +				      rk628->supplies);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to get power regulators\n");
+> +
+> +	rk628->ref_clk = devm_clk_get_optional(dev, NULL);
+> +	if (IS_ERR(rk628->ref_clk))
+> +		return dev_err_probe(dev, PTR_ERR(rk628->ref_clk),
+> +				     "failed to get reference clock\n");
+> +
+> +	rk628->reset_gpio = devm_gpiod_get_optional(dev, "reset",
+> +						    GPIOD_OUT_HIGH);
+> +	if (IS_ERR(rk628->reset_gpio))
+> +		return dev_err_probe(dev, PTR_ERR(rk628->reset_gpio),
+> +				     "failed to get reset GPIO\n");
+> +
+> +	rk628->regmap = devm_regmap_init_i2c(client, &rk628_regmap_config);
+> +	if (IS_ERR(rk628->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(rk628->regmap),
+> +				     "failed to initialize regmap\n");
+> +
+> +	ret = rk628_power_on(rk628);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, rk628_power_off_action, rk628);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(rk628->regmap, GRF_SOC_VERSION, &rk628->version);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read SoC version\n");
+> +
+> +	if (rk628->version != RK628D_VERSION &&
+> +	    rk628->version != RK628F_VERSION) {
+> +		dev_err(dev, "unsupported RK628 version: 0x%08x\n",
+> +			rk628->version);
+> +		return -ENODEV;
+> +	}
+> +
+> +	rk628_power_off(rk628);
+> +
+> +	rk628->bridge.of_node = dev->of_node;
+> +	rk628->bridge.ops = DRM_BRIDGE_OP_DETECT;
+> +	rk628->bridge.type = DRM_MODE_CONNECTOR_LVDS;
+> +	rk628->bridge.vendor = "Rockchip";
+> +	rk628->bridge.product = (rk628->version == RK628F_VERSION) ?
+> +				"RK628F" : "RK628D";
+> +
+> +	return devm_drm_bridge_add(dev, &rk628->bridge);
+> +}
+> +
+> +static const struct i2c_device_id rk628_i2c_ids[] = {
+> +	{ .name = "rk628d" },
+> +	{ .name = "rk628f" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, rk628_i2c_ids);
+> +
+> +static const struct of_device_id rk628_of_match[] = {
+> +	{ .compatible = "rockchip,rk628d" },
+> +	{ .compatible = "rockchip,rk628f" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, rk628_of_match);
+> +
+> +static struct i2c_driver rk628_driver = {
+> +	.driver = {
+> +		.name = "rockchip-rk628",
+> +		.of_match_table = rk628_of_match,
+> +	},
+> +	.id_table = rk628_i2c_ids,
+> +	.probe = rk628_probe,
+> +};
+> +module_i2c_driver(rk628_driver);
+> +
+> +MODULE_AUTHOR("Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>");
+> +MODULE_DESCRIPTION("Rockchip RK628 HDMI to LVDS bridge driver");
+> +MODULE_LICENSE("GPL");
 
 -- 
-2.34.1
-
+Best, 
+Chaoyi
