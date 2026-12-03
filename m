@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300376;
-	b=UQcKWGQL2bcS/OzWvmsC9ikWgTzmHowMaizVe+lmypZ2SCzwfm0E4TTW3hjrYl5JcDqR
-	 Hfabe1VX5LZdjrYfnIQKS4ss5/x7YOYJ/eSA2XxC94FdbTFd2CNi224Dh/qOgbbTdbqaG
-	 Y5OZYnyXo4RIvZWAsiRvmsjyjKI3iwZVd4nQL4UWdRcKJ8/GjWVmt9kn3jky6OemlaQB9
-	 AVX97T1HxywMwE8xwaP+4iLFvbdhs+xOxCXzK5cd2zEvMihC+zL/3YGYWExlC3jaDwpvT
-	 08szSSXyUaWfXmZ0tZdigKqbbTQ+mLFy2YcFrhd/ODcNSIYx2pR6vLpEKyEFyeQKJVw==
+	t=1796300444;
+	b=g0jsjWUgcP7WERd98JdgeJz80dMtFOcma8q5UaQKbn5dIyVLEebVTn/5gSoNaQTD7QrV
+	 AhPVuXnFZl1WtlmoePFrjjJ+TNeE17Mi1ZaU+NcTX8n7G5VnRP8gAhKi8bpgqw4Zg+hsJ
+	 i94sQ5oB4l04krUWkygatS2nA/+ugWuxiobf72lAgzjup5kYknRm48okRTpfk0trSzE0H
+	 LOF/aokWe1eGLSfMpQUC5B1/xF6SVIQ5I99VIKM+PCly73PSXao42CYOMn0b49iGKPy6Q
+	 8dqJLFeSqNEZqkzGRb6X9JogOvcPBF+GHfJ7T81m2oP47A5Rw0XBGjLZQ06KzZ6jMEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300376;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=xTabnwWvdwLtWpuvqumGrLFslX8nhWlcnhcb+dC4o/E=;
-	b=jRAWWIaeC3oj3xqYZa6FUEIqI+jn5gqdArOaQC2pbnhL36P74DY3rpTpJmz63LQJZucz
-	 JIX6ALHmMH5xRpN6m3qal2PS99F+po4SK5w4s6XhPknGwUZ3LGmKlQEtD987glVTrhqsG
-	 W0FRH/SRfehmNLWK6vOEXVCfhEEyltHGRg3V/vuKUwfH8l6ntdufF2dZzNwHuNBWvRgQg
-	 d9e9t5M1Fnhm1i5MMtqLOuPfg4pN6xnGK4IguolbtZjZlBXY+iaaE2c2XLpoK/9qf2YYd
-	 6rP4o0vSVAMYGHnBI7w6cHD8EEulb4K6tI6ronhX6zKw+gV4/YDl6WfA/9zOfjHqohg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300444;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D1KliTchzeXM0DxL+4mCKTecYlOzJvuc/mgXwQPGRh0=;
+	b=UzU9bh6e+5Lky8axbk+Pi40V76MA0Mqflkb6qwSKTxGE+lVbvWJmzZXTM/A+PzPEt74d
+	 CVmXMpgF+VdlxBE+wp211/R8S3/9a1skPZe+HKOZjwHBnub6+/WyEc26aD8LJy/k+/Ewg
+	 tjUgNqRr+6pIEPUVkiec22DIOOM7aVri6pYAT79N0MdvB8KCjNjynE4I5wV5PsRrTvSEH
+	 jix6b+G+n16MN6qe06d1dF0+NgG2rGlp4UMyQPzScO1lPAhHziE3VZrlJEALaeWZIC8VL
+	 Ke9Ssc6iooazzHVA86KRuGTZ0c9Mj3PYCX7kE7ZIpBHUwFQyMrPhAlV32rY+TMD+mxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Su0FuCnG;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MesbGAB2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3AB606A32C;
-	Thu,  3 Dec 2026 12:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3AB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF995606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Su0FuCnG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796300376; x=1827836376;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=xTabnwWvdwLtWpuvqumGrLFslX8nhWlcnhcb+dC4o/E=;
-  b=Su0FuCnGi/fHbqp0yXtd4pxdHSFTp3lRLvbja6IuiJHWdP/RAz4zRI5q
-   pMmW4zvh7Jcrv2uJBcWT8f1f3+DAmQtbEAxoQ3aAn+L6TMCvwN7Dy6lib
-   i3c+U0UshEOm7cyd89VGoEcFtbaIRoSPEftQYm3Ief/LDy5pUsR9E/pKc
-   SHtRrAUNORwLkvRng6X83n5oIlKNJEaXAQtyFBPT7+8CrtiurdDXJmds2
-   NgSfx5A/pTOFu0c1lwbOmzVAv5R4iArPrb5kNiAa69lPZcm6l2iwiXsYj
-   YBrKtnjSCTvw0rNu8OX4SYIK07MVMlQRAYy1CJ9YoR137D1pLGH3gmS8B
-   g==;
-X-CSE-ConnectionGUID: KoRROf5+QbG/ZNMh22oYUQ==
-X-CSE-MsgGUID: inK5e1ZsT+CU454m1rka0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5165442"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5165442"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:19:35 -0800
-X-CSE-ConnectionGUID: M4iVvRb5S5CYC3Pczi/F9Q==
-X-CSE-MsgGUID: 02uVEZPJTVaWODTGzYlTwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13838023"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:19:31 -0800
-Date: Thu, 3 Dec 2026 14:19:29 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	linux@analog.com
-Subject: Re: [PATCH 07/16] iio: frequency: ad9523: move the platform data
- into the driver
-Message-ID: <axFeUYAh53pXRGuk@ashevche-desk.local>
-References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
- <20261130-iio-ad9523-fw-v1-7-9aee15b7a7a2@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MesbGAB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9671F0089B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:20:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796300444;
+	bh=D1KliTchzeXM0DxL+4mCKTecYlOzJvuc/mgXwQPGRh0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MesbGAB2rcCmmbXqNb3uHtiF/QLCufKGC2xMX9D/WBWLdTpvsWEBLjTeDB0cLuFRG
+	 FQvVw78YEF8uLWYP6O2btXPy+Eid125guiWZRxCR/okZg62QxIuB4X4UAYctCMpWy4
+	 1l8T18r//A6UJldYgJ8lQFkc8wVXIyeLz/xG23EY9Ihq+/Nvf6qfPeDM5C73qqn7DJ
+	 mz/kMvjITaBg+tJNwfgEwAAnra5U1jgrqbRDfBbmZSpJSZtWGikwUHU1M9VaV8RINV
+	 xQB5PnhUDLhdG0e3fIMDAA19dWJCJusekv507S5gLSMaEvl5LJqhiONTI2pD9t+NmN
+	 iSVIpcVv9HBZQ==
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso5498797a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:20:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEJWzREodJRDxewu/buOdbe0s/OFO+b1xTyFF0ShXSoEFe592QZkeQ7ldiD84ZcNRkyVaLL5mF7rzPu12U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+20xrgiu5M8OmFRAWMHTi66lVmS7ILiL8ky9DGxSXMO/+v0QJ9
+	Csr88kVwl6O89LKHpK4ep61ozhXogwwlhlyiF3Pw4glzuRkf6kOLTAK+lGLu+Z9rSQ7meCfKgS3
+	cm7UWpu9peNLAQFVb5N+VYUrYKK4x0aQ=
+X-Received: by 2002:a05:6402:400d:b0:6b5:9849:e328 with SMTP id
+ 4fb4d7f45d1cf-6ba37ebdda1mr30161094a12.39.1796300443377; Thu, 03 Dec 2026
+ 04:20:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,27 +59,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130-iio-ad9523-fw-v1-7-9aee15b7a7a2@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <C95EAA0918240E5D+20261123131944.77149-1-luoqiu@kylinsec.com.cn>
+In-Reply-To: <C95EAA0918240E5D+20261123131944.77149-1-luoqiu@kylinsec.com.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 3 Dec 2026 20:20:29 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H73=c1++n_XxzAFhdFk0A2XZuQJxFcZoXw8=JtMMfrszQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qo3302gUAJyWXPgJJDqX56zPo_fwkKnyTeZy_D54MY5_JSc69raArOaOE
+Message-ID: <CAAhV-H73=c1++n_XxzAFhdFk0A2XZuQJxFcZoXw8=JtMMfrszQ@mail.gmail.com>
+Subject: Re: [PATCH v3] platform/loongarch: laptop: Fix backlight device
+ lifetime on unload
+To: Luo Qiu <luoqiu@kylinsec.com.cn>
+Cc: Jianmin Lv <lvjianmin@loongson.cn>, Yao Zi <ziyao@disroot.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	"Rafael J . Wysocki" <rafael.j.wysocki@intel.com>, Zixing Liu <liushuyu@aosc.io>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 05:37:05PM +0000, Nuno Sá wrote:
-> There are no in-tree users of struct ad9523_platform_data, and the
-> driver is going to get its configuration from firmware instead. Move
-> the platform data definitions from the header into the driver, so that
-> the switch to firmware properties can be done on top of them, and drop
-> the header.
-> 
-> Only 'unsigned' is turned into 'unsigned int' and the structure
-> members are no longer tab aligned, the rest is moved as is.
-
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
+Applied, thanks.
 
 
+Huacai
+
+On Mon, Nov 23, 2026 at 9:20=E2=80=AFPM Luo Qiu <luoqiu@kylinsec.com.cn> wr=
+ote:
+>
+> The driver registers a platform backlight device during module init but
+> discards the returned pointer. Consequently, the device is never
+> unregistered when the module is removed, leaving its ops callbacks
+> pointing into freed module text. After module removal, reading the
+> backlight's actual_brightness attribute can call the stale callback and
+> crash the kernel. Registration failures are also silently ignored.
+>
+> Store the returned pointer, use it for resume, and unregister it on
+> module exit. Check and report backlight registration failures.
+>
+> Fixes: 6246ed09111f ("LoongArch: Add ACPI-based generic laptop driver")
+> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
+> ---
+> Changes in v3:
+> - Fix continuation line indentation and argument alignment.
+>
+> No functional changes.
+>
+>  drivers/platform/loongarch/loongson-laptop.c | 25 +++++++++++++-------
+>  1 file changed, 17 insertions(+), 8 deletions(-)
+>
+> diff --git a/drivers/platform/loongarch/loongson-laptop.c b/drivers/platf=
+orm/loongarch/loongson-laptop.c
+> index 4ec56621db24..c9170330e630 100644
+> --- a/drivers/platform/loongarch/loongson-laptop.c
+> +++ b/drivers/platform/loongarch/loongson-laptop.c
+> @@ -56,6 +56,7 @@ static acpi_handle hotkey_handle;
+>  static struct key_entry hotkey_keycode_map[GENERIC_HOTKEY_MAP_MAX];
+>
+>  static bool bl_powered;
+> +static struct backlight_device *backlight_dev;
+>  static int loongson_laptop_backlight_update(struct backlight_device *bd)=
+;
+>
+>  /* 2. ACPI Helpers and device model */
+> @@ -194,13 +195,12 @@ static int loongson_hotkey_resume(struct device *de=
+v)
+>  {
+>         int status =3D 0;
+>         struct key_entry ke;
+> -       struct backlight_device *bd;
+>
+> -       bd =3D backlight_device_get_by_type(BACKLIGHT_PLATFORM);
+> -       if (bd) {
+> -               loongson_laptop_backlight_update(bd) ?
+> -               pr_warn("Loongson_backlight: resume brightness failed") :
+> -               pr_info("Loongson_backlight: resume brightness %d\n", bd-=
+>props.brightness);
+> +       if (backlight_dev) {
+> +               loongson_laptop_backlight_update(backlight_dev) ?
+> +                       pr_warn("Loongson_backlight: resume brightness fa=
+iled") :
+> +                       pr_info("Loongson_backlight: resume brightness %d=
+\n",
+> +                               backlight_dev->props.brightness);
+>         }
+>
+>         /*
+> @@ -409,6 +409,7 @@ static int laptop_backlight_register(void)
+>  {
+>         int status =3D 0, ret;
+>         struct backlight_properties props;
+> +       struct backlight_device *bd;
+>
+>         memset(&props, 0, sizeof(props));
+>
+> @@ -426,9 +427,12 @@ static int laptop_backlight_register(void)
+>         props.power =3D BACKLIGHT_POWER_ON;
+>         props.type =3D BACKLIGHT_PLATFORM;
+>
+> -       backlight_device_register("loongson_laptop",
+> -                               NULL, NULL, &backlight_laptop_ops, &props=
+);
+> +       bd =3D backlight_device_register("loongson_laptop", NULL, NULL,
+> +                                      &backlight_laptop_ops, &props);
+> +       if (IS_ERR(bd))
+> +               return PTR_ERR(bd);
+>
+> +       backlight_dev =3D bd;
+>
+>         return 0;
+>  }
+> @@ -622,6 +626,11 @@ static void __exit generic_acpi_laptop_exit(void)
+>                                 generic_subdriver_exit(&generic_sub_drive=
+rs[i]);
+>                 }
+>         }
+> +
+> +       if (backlight_dev) {
+> +               backlight_device_unregister(backlight_dev);
+> +               backlight_dev =3D NULL;
+> +       }
+>  }
+>
+>  module_init(generic_acpi_laptop_init);
+> --
+> 2.56.1
+>
