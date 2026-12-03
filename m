@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262700;
-	b=VPEHlH6vXOfgeWIvxSG/cdjxNRMwTqS34dFhWTb0SrCbFD8uRKF6NooqiVeNYVM7iz9u
-	 7oCCI8fw4Aflo7nxlwTls09FcU7IVmowCzxfv/pAgnAsTgobzVOZVOY4m1nWQZhdw+yRd
-	 9SXj51Z6LFdzfWabUm5PKCuKb8c7YF40h2x+QvGdZNX8q/nrivEBnjwFKRIPS3RASTfMe
-	 pQDRWIMWuLkZS8DhUmZe3Cl118cPLoGDmAWWpFdvMtzO8SMgoF8vTxewMmsuvN4mj3rJS
-	 Ft5eCrGlMFU0rxJEzu24ksYZKlsFUrrsBflE8JbaXKx1kf84STiyZeQjTb7Gyjo5iug==
+	t=1796262702;
+	b=j6z3qRoukgLeFGa0YLYY1fwoHOS9kFGRxsmbqBXibYPwbWZTfoIvnCdNl9aFKMDS+IA6
+	 UDWx1saT8/kSY3pKFnEwq2OGyvmdqZLb3oZqymR4n1sw3kaEoI4JNNuwQYXBg63YjknWF
+	 gzKp87t2uxu9LWWOMSMp9zS5US4evIt+iXElCgsDQ9+NExQ5hoSa+Q0YGZr48ro4NCoGg
+	 IWIn7ot9lo82O93VP0KEvi/YZBzmLGHG0jsm1zXH3yW/MG+u+t7EVTphGww97ozNiFNj4
+	 +9bpD4H0xL6eRkwFsiUGJZlUOiCopjStUow3fMR94LVLz7Smj2ndVhzgxMsdI8EomkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=+nP12sS0Ts4PQtwceTs4z6fiBHnqVWW1JKiEjh8cAKA=;
-	b=gzZrno6CfJetmdf58cGSQHxCKlZ09KLWnKHJMU2ge4vB6bfJygaSk2Kpgdc1JYrVJm6O
-	 8/fhBvR9agEJBBmmOfRAXeKsotTWbB+E8xcznbFxNJDS5rSPk5hZxdIir9s3EQ6v2M3ra
-	 iEMZyqEqIKTDJR61eWsaikCvH6G1jS8QC3WljwVMKk9N7BUaw7WBp1jGPlXU1E/QBRqZP
-	 I83qP/dElPGmLczIqBsZoCXsm7Qgvo6yr/hRT5FjM0YKt+o3Hzk5rOKBULAWgtHCtwdRy
-	 2J8psRg3b0uj1dcBE215+uYzCh6M3gqWPxgY+3Ox2VS/9dbI+HQKrI3jT9pU/vwE/Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262702;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ewbud7oJ8wlGQC7t7L/+VW5GiySS3I6Zi6yKM9CbRPM=;
+	b=PjsgsJOsqhV7HyJvY3mMC6UvMMzvQriqUCVfWfotI6xXjtofgVorsnXncbc9LcE+cJ/d
+	 DGKufOU9kkAU1tw+UXnRvIwZCXCt12Ue1jGD+fRsXQ4LCQNyUP5bq58RuprRk4yesFrHA
+	 XEgeGQHhs3yGkRU+i1VcWVfvemIwV4xm/RAN3DhoDYeIIz+BEkK4Rwsf2Y6+UVFmzAMF/
+	 iHLe+KbGafz2yaCCNL7kYo4WfARAvc8QgO9QpvmyuteXZu7OJb9R5atOmQgrScr9OHV/K
+	 JeaZCMQDSsjfTN6KjbtPwMkuP6wM7UDcUAMu4jWh4qv9/BuvpyDj8SI0ugOAN2AhaUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmFlC5W1;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfUZIm1E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAB6606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAB6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E798606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmFlC5W1
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1186c9e40so18409a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:51:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796262700; x=1796867500; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+nP12sS0Ts4PQtwceTs4z6fiBHnqVWW1JKiEjh8cAKA=;
-        b=HmFlC5W1hAQ0qYKuQCS/76DjLDIXR1e7SX1kpur3M63/sK+EnFSyyNP/4FErJQkd40
-         aIp8/J8wLPIVY9NhU88F0BdMqAGfCKVXnmxTpiY+4KAAp2H7KCiUA9+hIiiTUiptT4xo
-         e7gr4mds97n78CkqwEw4m2SjYGIc+GkJ22z/mhO2B6wG+CDXtlGbyrJB/Djj+UHaUWKF
-         4m9xoWWfqjwaUeEyA7GHXx+jrI/pJgCxqm/wIKkdfTpJSzFWdJMjPS/gxH6k37Dmavsa
-         WHRYxUe0f0a880w9+XF84NK45oM+bp0IOb1y1qg1HhNoFO7ZXLPwYogUAKbidWe6D5C3
-         jRnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796262700; x=1796867500;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+nP12sS0Ts4PQtwceTs4z6fiBHnqVWW1JKiEjh8cAKA=;
-        b=aSS74SB3bsGRU+LIc6gWm8s6feMhBYavVTThv8dNMAr/eqGetJhPAQBuJPMAEHHYq1
-         EIh41pHSTsFmaAA2qyLrVMr0c4kmrLwSWwnZcMmofuIkjxiinzNg8lLHZVqiTyry5oE/
-         2ClWIzM9+IZNYn6OmL7F31/8TWyETivYG+4GhSBKmNzOn7j9F21+FOGCxK/KERs1frm1
-         TuM/xS8APwfRBalafKmGHEQtODYeAdpSQGCQa/yBwaFTbbHnwuQtKenXm+WMUs0L3tFl
-         ZcZUNhGWRHMz6cKLiAG3lL+mP0ub8ygA5HDGPmi4S5zs3AiXV+w8p1LEW6nqhYe30EGM
-         DFPg==
-X-Forwarded-Encrypted: i=1; AL+hErEALttoynem9kcPnr23xjc+V7Aa74mpLds5+Go3nAnIphzJCheZRTlN6uW5Nsu1NlLybNAnaZYHVQUSO40=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/75S+xpK4UPIc3UJ1Hy/SlCuKHHc3y3ZAemesx3AqUN4PRjc4x
-	Y1d7+FozjAzaC5maRyKPaFuyRiVUCOFc/8KSl4c8Z45kA2qlQOcRXL1MmqFMIA==
-X-Gm-Gg: AZFdTZcmsbRn3A+uX9yMQ2KulrcdexOfFaiHxrrKT9k9vswjFLUVrWX9g3Pl2G1BeeB
-	Gq3kMMnr9b9bbMrriXPP8jg2hG2Mj06FP5qnu+9G+3j749450VwyUeQ36MyBVOkCghdgHPuv39d
-	z5kqqKZeR0NjdnjEXFUk56cult+Nq9XgiZlxKE6WSwtemxH7tHeoOLeZkpU3Ytf6bz+wLrD+55O
-	0GoDpLJSYhSwqfMxYFjO7Oru/dugKHCQXQMmN9Ffzd5QMLV5ugCprUpNNXIrgvdaXkC+2GsM6dG
-	DAi9BxpDFDwt7C/fcynpMAInqRukJ38XtcrkDPbDw0hVq9jGdzd2Fr/b1IUTgbz035Lj8D4Jpud
-	SSad9Mp5/PITf2KXk9ELATTq45WQYYHOc7omlOvRHCOAqJSgEXUT8mxY9ZZuPuMgLViA6m/v3ki
-	wr2cLCTtO3CdmOuteKi7N5ck7qoQ8NmiToHV/PBuPiXHasRTecEp/auiRtau0jHBhIpPnfKlViD
-	9xWSSUT6Bg/XlhC6IOp9Rm791vFmM10iMJ/ISQWVler8QtIiNl4nYDZVP4YiowJ151pyADqni4T
-	7d+R3Cg160EvapJRJNDK5XtEGU7ZvyciTV/JxvRXBh13w/2/XF7hAqyIEuPjEF2w4UVhk2h+4Lc
-	8kSZQdIUH2AaeDfmenjTyLmBKENyZdukOh5c=
-X-Received: by 2002:a17:90b:1a90:b0:3b0:e388:d9da with SMTP id 98e67ed59e1d1-3b41c92ce29mr40434175a91.29.1796262699370;
-        Wed, 02 Dec 2026 17:51:39 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d2cec5sm1634574a91.4.2026.12.02.17.51.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 17:51:39 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 01:51:38 +0000
-Message-Id: <DNAPZFULRRWT.3G4DOY5KK9616@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <x86@kernel.org>, "Song Liu"
- <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Quentin
- Monnet" <qmo@kernel.org>, "Alan Maguire" <almagui@kernel.org>
-Subject: Re: [PATCH RFC bpf-next 07/31] bpf: Add support to attach inlined
- functions with kprobe multi link
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Jiri Olsa" <jolsa@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>
-In-Reply-To: <20261202123035.10335-8-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org> <20261202123035.10335-8-jolsa@kernel.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfUZIm1E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF03B1F0089C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796262702;
+	bh=ewbud7oJ8wlGQC7t7L/+VW5GiySS3I6Zi6yKM9CbRPM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jfUZIm1E+gaQesYoavgWuO3+kEnTsPGNXkKNx/lWpsAi/hAp6s52epUckmP3WhL9M
+	 +PkBXNxWy4nQaJeePGu4TGIqZyUtpvXo3BNg8GyGjmuTIZ3t2mE40IvYMhgVOpDe3V
+	 vqeR/8Ruk9wlXl3YLoRkG9ZjVEusOg589nqYlmlA9MHfEiQK11NxrgQVkaO31GyxiY
+	 AZHKOrAyxksSxsr7krmZjDs5Cs0NZk5GZFJdE85Ve3rquj0sDiQCnuNOhxQLHNtms6
+	 QvnZNUEyht0L0g8JUC6Z9l17XkhjgBekHSsOcpXac+wh4DFxvIr5FHO4P1VWOQ3dfu
+	 dfO089LoSG0JQ==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a192844so1688385666b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:51:41 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFRBM9JM/4dpIPDbQ5Rj1WZNP4ha8RXmzP8SbbFeoMhjodYyTu8QJQid96cu2a//rfd2BjvwPlbizCSy+8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GVgYKNnZHnri6xKs4llWkHVaf5aUNqCWRtUesnadEesIleE7E
+	U+C3HtQy5JRYq7lBcPUA4u6qXsvPVODvnEuP4kxikNjzURM81NKxh0cb+Zb18dHoRRbwW/VziH6
+	G90n6g5l9Tx0m/rUxHH23syqFBsjs/zSn9UgRIKwb6g==
+X-Received: by 2002:a17:906:1b45:b0:c4c:f85f:aa2b with SMTP id
+ a640c23a62f3a-c513a817fc7mr2456074966b.24.1796262700940; Wed, 02 Dec 2026
+ 17:51:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,18 +59,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+ <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
+ <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com> <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
+In-Reply-To: <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Wed, 2 Dec 2026 17:51:26 -0800
+X-Gmail-Original-Message-ID: <CACePvbUcTFT0t7nTQ=-RzRQe63Ro9o=qPFwxh=RorDjBaaKRJw@mail.gmail.com>
+X-Gm-Features: Aa3M54ry3uQTrEwZKoPbwbhRiOunbFn6CqDbibvIE3vfq9gr3x-thN1byTU_8xA
+Message-ID: <CACePvbUcTFT0t7nTQ=-RzRQe63Ro9o=qPFwxh=RorDjBaaKRJw@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
-> +	if (!kallsyms_lookup_size_offset(addr, &size, &offset))
-> +		return false;
-> +	addr -= offset;
-> +	return ftrace_location_range(addr, addr + size - 1);
+On Wed, Dec 2, 2026 at 5:12=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
+:
+>
+> On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org> wrot=
+e:
+> I think we still need to go through the swapcache to synchronize
+> incoming page faults on the writeback page, otherwise we could end up
+> with 2 copies of the page, right?
 
-gcc moves unlikely paths of foo() into foo.cold, which has no fentry call.
-An instance in foo.cold is skipped, though foo() is traceable.
-With the strict flag from patch 14 it fails the attach.
-within_notrace_func() handles this case since
-commit c7411a1a126f ("tracing/kprobe: Check whether the non-suffixed
-symbol is notrace").
-can we reuse it ?
+The incoming page fault is still using the current swap cache part. So
+two page faults are fine there.  The write back is using a different
+folio not insert into the swap cache.  However the folio being written
+back is not visible to the process so that is fine. The page fault
+data will load from the zswap entry into the swap cache.
 
+Chris
