@@ -1,78 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288215;
-	b=FW4Qm7a1CfsvI2jw5bCNi0rgPZq2sbcxQnLhpZR09LX+KiuDV31FuqIqFytuKrl1VEG/
-	 7nwyDPJjR2NvpBtEU5GEDID8hdYF+/IROHs32pyhfJwzYaelSCX2ctXvDU9J3ZmzkoXs7
-	 UOIbEIRuQ67p+y0g+vIvlDgunAEjeOzqkklkAUqSlEnCbhdJBNr5An+Dv1idsfcg7ChrP
-	 neCp7tQ/+lPYrKjPEfcuY9qoxzUtRYAg4aJnby2cVRKOtfppu6djIOlXeexOoEO3BfmVs
-	 0vx/8vcMHJpisI7hQfj/0Vjs78qDOTmQ/poItAAxxoUTAvWvNup0n3r3HOOYtjqazSA==
+	t=1796288250;
+	b=laok2BjagDqbs07g++Tu3HD5h9QhagDYg5507HUZDghDnYWQbKehv/BGrvZTH8SenK70
+	 2p2fK5CdqbFXxGDdU4dsNfbG1CdjRcve/qCbltn2qcspbT/DjTTwz7ApDsnydxuc72p5O
+	 zVxWDCPVBOR2QDqJWqjAtk5uYWG0+g2u+zYNvQ2ir1X+zgaNXxF6kpRNiHvdGuZJ71ev9
+	 wS8x7kFzXX+K9nv6hngxOwaHjWXYBDodSgqR90VSweU8dmJWtLALGJMcAKHKqustcW6WK
+	 CcYeTGJZVL8sdQpzG1/D0Dq1qzXUwf+GcpeK0RCAQZATp743t8WXn0uX+674dGcCcCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288215;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=ZSvTkSdQ3Zx+ZrRkm/p9hw/ukHFfNesEHQvajMO8eys=;
-	b=OrLtxDJLPudAOYK2yJ75cCLUULIGFMdpdt3PZvsQj7zewihKsLhZaH3e/9sqRj+/VNu1
-	 zzh8zOv7g2AKS3SB+CVy02PCPZDziexeuCBpXYT1ARYMxIcHq6Vs6sViPP/k2lt53+8k2
-	 ZWEGIu8CgcbQ6zQxiL/w8AwsB+PQfMudx7ip6jPVYKyMRZAhCDSyNAjfzztcd76a9QOEP
-	 Rt6FbeGtByCnMzs8C3x94eq0pfjVXj0LeDfuoZIJ6B1HEzeDVBBR41cmf3FRwkslZbviq
-	 6lan3N+kLGgF966bUcAfmqNqt8EaMTjwdqM3NsNAPfXZSQWjwm26ceC8kWK4nKo7NYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288250;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YOAvfZVUIYNHZuvrMFUf/mRTcAfOIP3f2HB6WBjyr98=;
+	b=QF0lf4SfMqrhZxwyZCKdAOZzoSZjgZs/YPbpSrkWP/kfiTaofJ19JWWCIsWvEjmAcbeJ
+	 QM6KO9r5yP7FnSI4HCPtAIPAddOLZqWiTHdA6Mas5p/yW5KeCH1sFH3Pu5MERpNB/eUpi
+	 4H/m9rM/Eu/9Smyknp9zTHfAyBSwgaGgv3QhQGrtRsaDs+X50nulDcLAcx7KZTYNvy+Ch
+	 1z/MvMOK6zwUhyMTB4jhlGayfokR7OupqXDrdEa3C2OZo86/eE0y43h84dQnoRepQOm5B
+	 9Clcm3rv+wfYcWVxXB5Q/vBvYHMWR3foo4ZcZMraNiOtDRgdbfinlK9GNDiUnj1mRJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=diKrweCF;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzxq8Q2V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2442606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2442606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B719F606A32C;
+	Thu,  3 Dec 2026 08:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=diKrweCF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796288214; x=1827824214;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=ZSvTkSdQ3Zx+ZrRkm/p9hw/ukHFfNesEHQvajMO8eys=;
-  b=diKrweCFwEVVlpckX2YPH3wnMQ+/PIKvuW2dY8rreGIMn3GxTDMjSSJz
-   2/2hdMpEZuzE5DcTQZL2uT6UnnLDlaEWYDspfJf/Vg2SVhO6A8t7HR9JC
-   a2EAL3nHDXItu+CZ6NTuPSbRNBYsvTtgitQgZcxFQTsKNPSOa5nyoDhFk
-   ju4Fpk5uUfPtyp/zR+UtraGBExS59iKTIxM8sVmxGkii0Fy2X3GBVTnTF
-   KDSy2hbeu2WS72sI0M7suuM1rxJ3nGoau9iXLpopsJupTd0Esk2PYYuZx
-   TPbZjxW6HgN4l19Za+LwfKJCMFZcNRo4666Am4hVp5yIY/jFDZfVmhXPv
-   g==;
-X-CSE-ConnectionGUID: go0aJDdbSfy4UGFTx+ReHA==
-X-CSE-MsgGUID: e9pdMonuSS+CR14rwPBq5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5248636"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5248636"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:56:54 -0800
-X-CSE-ConnectionGUID: jDEyLECxTC6C2C6cfSMLow==
-X-CSE-MsgGUID: IAHon4kVRMan/eXYfHzqqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14315647"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 00:56:53 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ2cU-000000003du-34Gy;
-	Thu, 03 Dec 2026 08:56:50 +0000
-Date: Thu, 03 Dec 2026 09:56:42 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?utf-8?Q?"Thi=C3=A9baud?= Weksteen" <tweek@google.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Paul Moore <paul@paul-moore.com>,
- Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: mm/memfd.c:452:26: sparse: sparse: Initializer entry defined
- twice
-Message-ID: <20261203094828.YwLaEPBb-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzxq8Q2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046431F000C1;
+	Thu,  3 Dec 2026 08:57:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288250;
+	bh=YOAvfZVUIYNHZuvrMFUf/mRTcAfOIP3f2HB6WBjyr98=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Lzxq8Q2VO+vSa4MZM4w2MHnVBgoRxAQ+ggYyfvXD6Izn4up1WVjbPe5ICW5e+GXkl
+	 FBLD8/2FFjc7N6bsm4yKYTqL9qX4k8l4YNHVpHcTc74hA3fQ4ttzWWVQYluzHIpGSD
+	 VzTcVeg+UR33UfjrD9GCuqsKa8jPXtWpB7BpWXQuJBMsB/W1vraGz6fVNtcAwJDw76
+	 pOltoBTN+xoGAS5jvL3wshhDjwFtsBH1sVes7gsSoSjCjs6E616y+j4QRIgmWBWEpi
+	 Tq0YD6bRM/kh8KSxR2vXBCrHKKa4c3fzGVZiMzFnCgxXZJdXGJY3F2A8YTZV61fCdF
+	 jtaOvtjxhKCXw==
+Subject: Re: [PATCH net-next v18 2/6] net: dsa: motorcomm: use max_ports in
+ series for port bounds checking
+From: netdev-bot+sashiko@kernel.org
+To: kyle.switch@motor-comm.com
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
+ horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
+ sijia.huang@gl-inet.com
+Date: Thu, 03 Dec 2026 08:57:28 +0000
+Message-ID: <179628824852.3146.765398832831553826@kernel.org>
+In-Reply-To: <20261202084022.3716891-3-kyle.switch@motor-comm.com>
+References: <20261202084022.3716891-3-kyle.switch@motor-comm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,78 +67,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 094e94d13b606b820e3d1383e3a361f680ff023a memfd,selinux: call security_inode_init_security_anon()
-date:   1 year, 1 month ago
-config: um-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203094828.YwLaEPBb-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203094828.YwLaEPBb-lkp@intel.com/reproduce)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 094e94d13b60 ("memfd,selinux: call security_inode_init_security_anon()")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203094828.YwLaEPBb-lkp@intel.com/
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-sparse warnings: (new ones prefixed by >>)
->> mm/memfd.c:452:26: sparse: sparse: Initializer entry defined twice
-   mm/memfd.c:452:26: sparse:   also defined here
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-vim +452 mm/memfd.c
+- [Medium] yt921x_mbus_int_init() in drivers/net/dsa/motorcomm/mdio_bus.c
+  leaks the mii_bus on the new max_ports error path.
+- [Low] The commit message says the patch will "Validate max_ports
+  against the size of priv->ports (and the u32 width of phy_mask) before…
 
-   431	
-   432	static struct file *alloc_file(const char *name, unsigned int flags)
-   433	{
-   434		unsigned int *file_seals;
-   435		struct file *file;
-   436		struct inode *inode;
-   437		int err = 0;
-   438	
-   439		if (flags & MFD_HUGETLB) {
-   440			file = hugetlb_file_setup(name, 0, VM_NORESERVE,
-   441						HUGETLB_ANONHUGE_INODE,
-   442						(flags >> MFD_HUGE_SHIFT) &
-   443						MFD_HUGE_MASK);
-   444		} else {
-   445			file = shmem_file_setup(name, 0, VM_NORESERVE);
-   446		}
-   447		if (IS_ERR(file))
-   448			return file;
-   449	
-   450		inode = file_inode(file);
-   451		err = security_inode_init_security_anon(inode,
- > 452				&QSTR(MEMFD_ANON_NAME), NULL);
-   453		if (err) {
-   454			fput(file);
-   455			file = ERR_PTR(err);
-   456			return file;
-   457		}
-   458	
-   459		file->f_mode |= FMODE_LSEEK | FMODE_PREAD | FMODE_PWRITE;
-   460		file->f_flags |= O_LARGEFILE;
-   461	
-   462		if (flags & MFD_NOEXEC_SEAL) {
-   463			inode->i_mode &= ~0111;
-   464			file_seals = memfd_file_seals_ptr(file);
-   465			if (file_seals) {
-   466				*file_seals &= ~F_SEAL_SEAL;
-   467				*file_seals |= F_SEAL_EXEC;
-   468			}
-   469		} else if (flags & MFD_ALLOW_SEALING) {
-   470			/* MFD_EXEC and MFD_ALLOW_SEALING are set */
-   471			file_seals = memfd_file_seals_ptr(file);
-   472			if (file_seals)
-   473				*file_seals &= ~F_SEAL_SEAL;
-   474		}
-   475	
-   476		return file;
-   477	}
-   478	
+--
+
+net: dsa: motorcomm: use max_ports in series for port bounds checking
+
+This commit replaces the hardcoded YT921X_PORT_NUM with the per-series
+max_ports field. The field is now used in the internal MDIO bus read and
+write bounds checks and in the phy_mask setup in yt921x_mbus_int_init().
+It also adds a validation of max_ports before it is used in GENMASK().
+
+> Validate max_ports against the size of priv->ports (and the u32
+> width of phy_mask) before using it in GENMASK().
+
+[Severity: Low]
+Does the code in yt921x_mbus_int_init() actually check the u32 width of
+phy_mask? The only check is:
+
+    if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
+
+Nothing compares max_ports against 32 or BITS_PER_TYPE(u32). There is
+also no static_assert() or BUILD_BUG_ON() that ties
+ARRAY_SIZE(priv->ports) to the width of mbus->phy_mask.
+
+The u32 bound only holds because struct yt921x_priv still declares:
+
+    struct yt921x_port ports[YT921X_PORT_NUM];
+
+If priv->ports ever grew past 32 entries, GENMASK(max_ports - 1, 0) would
+get an out-of-range shift that this check would not catch.
+
+The commit message also says this "removes family-specific constants from
+the common code path". The new bound is still YT921X_PORT_NUM through
+ARRAY_SIZE(priv->ports), so a family with more than 11 ports would be
+rejected rather than supported.
+
+Could the message be reworded, or an explicit check be added for the u32
+width?
+
+> diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+> index a4062e6b0f000..a06e2cc94a3e2 100644
+> --- a/drivers/net/dsa/motorcomm/mdio_bus.c
+> +++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+
+[ ... ]
+
+> @@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+>  {
+>  	struct device *dev = yt921x_priv_to_device(priv);
+>  	struct mii_bus *mbus;
+> +	u32 max_ports;
+>  	int res;
+>
+>  	mbus = mdiobus_alloc();
+> @@ -167,7 +168,12 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+>  	mbus->read = yt921x_mbus_int_read;
+>  	mbus->write = yt921x_mbus_int_write;
+>  	mbus->parent = dev;
+> -	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
+> +	max_ports = priv->series->max_ports;
+> +	if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
+> +		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
+> +		return -EINVAL;
+                ^^^^
+
+[Severity: Medium]
+Does this early return leak the mii_bus allocated by mdiobus_alloc() just
+above?
+
+mdiobus_alloc() is not devm-managed. priv->mbus_int is only set on
+success, so the caller has no pointer it could free:
+
+drivers/net/dsa/motorcomm/chip.c:yt921x_dsa_setup() {
+    ...
+		res = yt921x_mbus_int_init(priv, child);
+		of_node_put(child);
+		if (res)
+			return res;
+    ...
+}
+
+The of_mdiobus_register() failure path later in the same function does
+call mdiobus_free(mbus) before returning.
+
+The leak is also still there after the later patch in this series, "net:
+dsa: motorcomm: use GENMASK_U32() for mbus phy_mask". That patch only
+changes the phy_mask line.
+
+Could the max_ports check be moved before mdiobus_alloc()? Alternatively,
+mdiobus_free(mbus) could be called before returning -EINVAL.
+
+> +	}
+> +	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+>
+>  	res = of_mdiobus_register(mbus, mnp);
+>  	if (res) {
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202084022.3716891-1-kyle.switch%40motor-comm.com
