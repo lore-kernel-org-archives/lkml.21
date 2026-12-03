@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796326325;
-	b=bsyj9Zsf82bIEjOzyQeTF+OZ5q+HfrYTlUCSd89lCH9rmXDAMp4fkT32ew6ealqhgCME
-	 8dkdbGZKXLSz4vPfPD/Bp11J9LmBDhDhRF70ymDoXAncjBE9j4wfBfV1mGmg5S0NJNLb1
-	 t0NVSxHcRNfe9AMwg/+REf9NrqkJH+VAV0xaTFZRQyOpUpRUIptmLSD02OGoL4/QgTkZh
-	 Ug9eO1QWcLh2XiormleoS9ZQT+h6yJF4yRwh2r/zl5q3hi5M/zPYe2L0yh2sfWrXZybhQ
-	 xpmJvTCBJ0eJ8xJEp/MI9m5Dy6H0XnVNzyhQiddrP6BxZO8kjEMyztG8Jyp7S9Kynfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326325;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796326330;
+	b=HHq2MkL5CJlsfrQXypBBS8tdwq4+M2mOGDyU1xYPGAdXJpWAY3CabC5CjuMFakpYWxJO
+	 80yPMLNPF/BMAzR7H9NJ/b0HFo1sbyy1VS0sf7E2yfNWo62awB3R2FeIDy9OEQh+9IirE
+	 2WX7lz+8adD2cv2+2y1BhwdbwGd0tHsiRGMm8fexrWdmX5JD7GJd9Yx74JiSlqvpbM3fC
+	 SRs50BfrtJln8TkuO5uHLnot6yW4nCOkq8/K5lc/CABvtvuMvlSOypq6XV8RdzfGu7MIn
+	 DwHrHsOdpeMIP8GHDKz4R+XjxRgVzzlGMVMzNpX0Ipf56/6XmbT/ioKl+KBce/nngQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326330;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-	b=V7LpzyT7JJ7NoJJ+3wtgN5zarClLaVokq1g0rZpc0dW/5rXaWk2A0OxCDztrdzS5hfr5
-	 fwKdBdjYvzO43s3qIIB/dRBdeBdq0vF+2xsdhO+Jfceez7WWQ/T4BPdDHrFwu6r+umFQx
-	 3w5mXQlTaTjnsAIrDPC4EwgbyjryaYxWqnFgk2aWUEh2IejHrSCn/coYRWRq5hub0q7Ct
-	 Iygt16LqqK2I0eVx2RGIaiBiOrP4ngcSbaoVa8jpTO/xGT0VSFbQ6r+y+ol3DZGTzfToT
-	 Ljx0kR+e63bDF2wF6FfIuDREzOYDttd4lhDOsPM1SA+5mzaunGCV9MWYbJLivwZtG5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=acyt0Skv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9f+y7aMTyZ6OFzyB9HxD6e83R2XEUFsUTO1dD+oUbdQ=;
+	b=f7tyQoOXHW3djWQEEiD8t1AdnjFDnkdNH9uOzg5QQxeaJ663Zuubg9b8wOSHh+Z5XZ9V
+	 xZM1u7pbm9TiIygik1R9Xe5fm6XUWcnMmmsydaRoxZDjGBWBxLD9qBqtUXTbS4ufFwBOn
+	 vcYpnideKPpT9KaOPundkLtW8zpwFmFbNzLp7YZI8Kb5Fx5Z9YuHugbe6A/io/OzBIlOB
+	 kWC89FjTX8bRnP3PCyPJudiCR93IJZRmY0VUTGozgtbtamGQcI+R7e77mo96xIJen0/1z
+	 t0a5y9FGIDhG+kbsOK4/u7kftvnt32cZA320ofJvyaRiAI2dt4Ola9fPWDokbtMU2TQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izIGZWrD;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6D4606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A6D4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56925606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56925606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=acyt0Skv
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f9938cso188754c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:32:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796326323; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D4R+1PrfSXs+j7XPPznJFrtwzpbM5bcxVE4outurvwIerDulSDDxawzOnV4BhynN//
-         F0A3fF3yuzCMdGHyI2ZdOZRu/5L10yDpJDGIj3GTPBFPaerqjN8GWvpuemykLAoZxKnX
-         Rt2bJIwZpTANt3Qi2hqL5GYDYsuYBofECOLjq3HFyz6gdaiuAD/1sgq5zVl0NrTS4pPm
-         jvUDLWjIDJ7DlavLA9XN632avzTic5IxeJle7mY7OQuicsFfGeU2pBDIZuQXA8Zy9YTF
-         4ZPuNhuepj6Xolm60sEiFaBoj/53Gs0RNFxHBED3n13LCD+/OAW9hjq2NxToFm5jjJxu
-         ChlA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-        fh=bGlomMygSbPJNGEMPfr5u40Q5SC7gJR6sQPi+eXTTxM=;
-        b=bvVCNEQA9/gP5xcPSJ418yHWPxHwKluJx49+QbhOS3AzZJFNw4y/6veNa6v2tUnrNh
-         F2k8H7hr6EKlYJ+O7MGy4TugCmMqd2zGsvh57wZ97gEKsoytmmLMIGiGeHUDjrCmFHGU
-         U20qg1F1AYcSLmszrCE2ue8sBeeqVKHL/Oq4mdCTRfefehe5dlozF/EMrhyvP+cw6u0F
-         yrxAcR94HgpuQ8dVnNlblmwLhoejSN1Asg6oDkJC/IDVlp7xmqM2dx2wgcHQpDULAXvP
-         LrBlo9k2uKny9e+s0y1D0WHCyP3OKDJmHzKyCZ7rFzYtRdfQW/d544aHF5jqck9AJlM0
-         0s/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izIGZWrD
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cc758830601so165019a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:32:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796326323; x=1796931123; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-        b=acyt0SkvwZTTZBMsJ9liBPG6YrgpgNSMsaZ77Yzzvbkt5i8mD+8H6KmIGIFPPI1iOY
-         g3ZKhM1WSJMnVJkTDMNvnDTcLqkW3n9tGxrYL8lcVqKGlvKv82lZrc1Jmpo8zJDDz/1Z
-         VfckL9QEy09cr52lso35p9kn/n0ui1h3jZPmo3zi63SuHLmffMhoWyibC7TitQrgZq/D
-         7jxO30oY7U56Ulelc31D7vJ8rFKrlHNZJ45sT+HyRdM3O21WxfXzEXoIaKEeFncv5NK8
-         S4DxCgjuarhWQvKnNki3zEtsX0l1P28W89YoTKc4uJblahk3T1L5yV5PjH+DIyyCgmGW
-         1A0g==
+        d=gmail.com; s=20260707; t=1796326329; x=1796931129; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9f+y7aMTyZ6OFzyB9HxD6e83R2XEUFsUTO1dD+oUbdQ=;
+        b=izIGZWrD6uI9vDT9bCoxrOYyRk+RdhON9/bd4ydEQekuDe1UM3rdFSmsrJs9ylFEif
+         /3yI1yJwhrNYiSEI3gJnbk/DFx+Te4+1fgmVmalsxPyAmVAaxAIF7+ee+uvlU/v65WVB
+         WYdpC6YITgiW13NQvKuOzRhsWHC2mUg0U4GNg7W4uLc/zjZ+bmrRYbLF/PkkhR6zMdxh
+         ON66yEoEgWPPXzQgtstlcXxM9hSVJP8oXB1e9ZsrNBcd9I2SitR/iql2qJnJHX0WYIY5
+         z2ov4zqHrgnPIFp375/Q+h9oaueGobnAvajdiXjcaqEtGT5/pWbl27sfssHBj+d1B+Mi
+         6foQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326323; x=1796931123;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-        b=MMNusOWQXhU59dKYlxXOhE7ucytD8zVNlOjnxnRkEeWGJCcAh8BICOARTjP7LekS81
-         ZG+aKfHap/9AB/ehykb2t617HiI/rsK/8p6wRN/bn4mCZw1eetEoVkgYy5KOtyYDWHQK
-         Cq/mXsWiH8zdIkt5tcRo2PdnAKZa4v0ZymCla8LE7AudiSHPmdSPoLroDK7ugYJcUUsT
-         04wje4XfL4UUPIaBqtUMwDX1EXOhU7ziDCsI8Go7y1DwH08spw6vPe7ltNzlspyKOuHn
-         ho2+YBj0SVRerYxgjSof4Y9XtGB4MXcLPdc7a0u/R6omPK93CuVVsRsa6ZC1VfZqLEr5
-         lu3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHjsOy7BjqW8/C84QWE5Y2f6lTtry0PC7fVwQQ8xcIBTALYtMqUzyKs6Gbvnao0ifJAmhGjrnMlgDy6XxA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HZGxfb4rI3VXQsVqNGJPl9OnNIiTBtPluRpHH9mRR8HfVj0U+
-	Otq84AIoK3HuDNsQMX4sQLNjV6ZatcwGtXpeCfN1a2TMQ18jK16qfx3hZaXsx3yTjs5U6g++JYd
-	C/R2Xofq+9eKTbOhpVek3gJYeCBQYyuNb7OKrWRFT
-X-Gm-Gg: AZFdTZebQgl0io6j9Mh43/gtaKziNzvRJEhceZXQRisLYBscF59izM1GVgPvK/13qzR
-	gYroT+DLWkuB8VtkTeHOvCwGWSe3EMo286qpnnU2KDBqCKbGOumNx1981A3ryqNsXen51rnBdri
-	BUVPJ7fbkXBSaGp4ssiI/cKb5LK4axNccY4ohWolsEigQOHib9Vo3WWVeoKQzT3MRoiEvU9pYPV
-	Q8RPApRO9F1sS9LlLlxr+742+aWl3PaHogjPd/kOJKDDt9S9cca+GEJ/YQEKCkhxGnPsUuOfN/U
-	9V0d10Ug5qdZbVlDe3NkzHC+7yrD2b8vgY16PWhe0uQWTvh/fRE9X7bve1MSmhEtVyu9n89jzmz
-	goGWOHTm9atYd61OXavG4DZhinYaN+4ASf39qa9fWIEWCGHUB++8wRc05ksJanx7huTlO7+SuMH
-	fFDznPPN90Xzvuv5GXeTldXWTWOqMxvGVAqgT+mLIOiIBNHipG+wn+pr26eh8rzQYPQk5aAZ64g
-	3bMJohAolLfiWDGPisNdGno8ng78C4TPaPAVw==
-X-Received: by 2002:a05:701b:2403:b0:1b5:bcec:8fa8 with SMTP id
- a92af1059eb24-1b5bcec9204mr7829960c88.23.1796326321850; Thu, 03 Dec 2026
- 11:32:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796326329; x=1796931129;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9f+y7aMTyZ6OFzyB9HxD6e83R2XEUFsUTO1dD+oUbdQ=;
+        b=PF8VM/RvwAUnbAcdRlG3ch4K3wG6FOR/soIte8NyZzyMXGsKEV2G/f4/8kbEnb+KsU
+         BUau37h4mzAWwJPnl0nvFW+GUWy+hPYdggPNGxP1VtsxDKVh1NOKYZ5AZw3Qu4K5RoTy
+         NjOj1s2PzlcGkA9Ky5/nWp05XtMgi8/j6xpKD4t6xPmJL0b3zKXdM87lr/crZAYQU8oR
+         bkoETou+lygjMJv1j7ovghGBAtJ7MnIsUAQdYl5Dewr8Aumpe3Z3bLZasymx39pZo1Rh
+         Q1ePSYXvRn8C1szVbcGPqxDhaEDbA2aHQzSREgFADgdUVX6EUUPx1OZnaey+UTdBw5nB
+         SqEQ==
+X-Forwarded-Encrypted: i=1; AL+hErEi29fYQx2TvDL4WXOIlChA37nHuLjLLuAjmVQ7QxkFZgzqx4Lcl1Muf+sdBrY+t5tXQw8Ih/MopNIBJh8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HcM2sPkpvEoR12gHnpzXE4CJtjdNXYVOeMiLUQY7hiV0hDeoL
+	YiWvS3NDcD0sV7YL9q2ll0nS8glFMEwxyZP5XALGi8SNXMjR5gy8K5Ke
+X-Gm-Gg: AZFdTZd8Cv1EZr2NLR+Egqx0L1DtZIqvWv+ZnndTrTlQaVoZx23zcWwczULv8tfOatW
+	EZqcDaM6oAEoRPito6CcRrzYpQ5QnIzeK/az+VFp56jCGxsTD7l7DNiZEzfKWB90XSpWyvRrvYR
+	NmJ0bP2Z52Pd67HZmyJlkY0+DcsdNRzcJFGtoiX0X01NQaUf9Be5xM3+qh4Damsm53owwooETJJ
+	at6unXkjnpvMHsWHX+zmaXGsxXMrQ7+Y3CAI1QjXADvgAJGN6WH7CD9VeLQY/g+D63FBA+PJcoF
+	jEgmqJMWuTsHKe6EWfj/aJRa/uIofXOKsYaBuBwVkzn5tFfuoSvrdDkLulHZE+hY0Be1GNpYpo0
+	Fb0CgYr5qw2Z8p0bR5+dzpowjse9wv0lBOtN3spVL6LJYzFj0OztpsYKF3McxzXpnPAcqJ9ktMw
+	+DpIJMHjvWrVLVWaTBGa6r87MUycqjvnirueDIF+PtxVp9kXwUI7vvXHPUkmCAV7+M4n9muVubI
+	1iKdYb0B0eeAHmX/Iy25Ho/kRD8JaKL2c8bigWUY6ziAtZhpYOA1psv+jDjppxpSjtx4zpeaGxu
+	ZV6QXcM7AHUIXRo4CUYKPrcLtLzV0iD2PtD8w1MOoljq
+X-Received: by 2002:a17:90b:388c:b0:3b4:1c0c:6863 with SMTP id 98e67ed59e1d1-3b41c557600mr45733827a91.0.1796326329499;
+        Thu, 03 Dec 2026 11:32:09 -0800 (PST)
+Received: from dell (ai097146.d.east.v6connect.net. [138.64.97.146])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc55a47sm182189a91.13.2026.12.03.11.32.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:32:09 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Fri,  4 Dec 2026 03:32:02 +0800
+Message-ID: <20261203193202.550807-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,50 +98,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203105952.3324247-1-sashal@kernel.org> <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
- <20261203175322.4123696-1-sashal@kernel.org> <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
- <20261203181504.46492-1-sashal@kernel.org>
-In-Reply-To: <20261203181504.46492-1-sashal@kernel.org>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Thu, 3 Dec 2026 11:31:46 -0800
-X-Gm-Features: Aa3M54pfnhTTWHucWKFV1q3v7vP6Lb7MwHIRkUlFwia3EwttRzqdUBbwdrO1HZ8
-Message-ID: <CAKwvOd=gucwxJKenHmmkJBjbYcLwvJhont-hkfrFVYMDRdRNgA@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
-To: Sasha Levin <sashal@kernel.org>
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, 
-	Ajay KV <ajay.k.v@intel.com>, Kiran K <kiran.k@intel.com>, Rosen Penev <rosenp@gmail.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, linux-bluetooth@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 10:15=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
-te:
->
-> On Thu, Dec 03, 2026 at 01:01:48PM -0500, Luiz Augusto von Dentz wrote:
-> >By clang 23 you mean LLVM=3D1 as well? There is a ton of other errors if
-> >I enable CONFIG_WERROR so I assume this is just checking for new
-> >errors in which case we need some sort of history to compare to.
->
-> LLVM=3D1 is the usual way, but CC=3Dclang is enough since the option only
-> depends on CC_IS_CLANG.
->
-> You don't need CONFIG_WERROR for this. All of these warnings are tagged
-> -Wthread-safety-something, so your CI can just fail if any line in the
-> build output contains "-Wthread-safety".
->
-> Could you send me the build log with the other errors? I've been
-> fixing the new clang 23 warnings around the tree, so I'd like to see
-> what's still there.
+Removing a loop trigger via configfs frees struct iio_loop_info in
+iio_loop_release() while the trigger is still referenced by an IIO
+device, and leaves any running loop kthread behind. Later disabling or
+re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+the freed iio_loop_info via iio_trigger_get_drvdata():
 
-We've been having a few maintainers dragging @$$ on merging fixes for
-nascent compiler diagnostics, such as -Wunsequenced-volatile. See also
-https://github.com/ClangBuiltLinux/continuous-integration2/pull/943.
+  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+  Call Trace:
+   iio_loop_trigger_set_state
+   iio_trigger_detach_poll_func
+   iio_disable_buffers
+   __iio_update_buffers
+   enable_store
 
-We could use help from other kernel devs that also observe these
-warnings help provide reviewed-by and tested-by tags on the
-outstanding patches. :pray:
---=20
-Thanks,
-~Nick Desaulniers
+Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+the trigger's drvdata to NULL before calling iio_trigger_free(). In
+iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+if kthread_run() fails.
+
+Gemini was used to assist with code path verification, QEMU KASAN
+reproduction, and drafting the initial patch; the final code and this
+changelog were reviewed and edited by me.
+
+Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Changes in v2:
+- Rewrite the commit message to be concise (also document the existing
+  ERR_PTR() handling in iio_loop_trigger_set_state(); no code changes).
+- Trim the KASAN backtrace per Documentation/process/submitting-patches.rst
+  (drop hex offsets, addresses, PIDs, and redundant alloc/free traces).
+
+v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
+
+Base: mainline 666539eecdf4 ("Merge tag 'assoc-array-fixes-v2'") with
+commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
+configfs release") applied.
+
+Related hrtimer trigger UAF report:
+  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
+
+ drivers/iio/trigger/iio-trig-loop.c | 43 +++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+index e6bea96cc56..661901ac95e 100644
+--- a/drivers/iio/trigger/iio-trig-loop.c
++++ b/drivers/iio/trigger/iio-trig-loop.c
+@@ -18,8 +18,10 @@
+  * element kfifo buffer.
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/irq_work.h>
+@@ -35,6 +37,12 @@ struct iio_loop_info {
+ 	struct task_struct *task;
+ };
+ 
++/*
++ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
++ * configfs release while a consumer still holds a reference to iio_trigger.
++ */
++static DEFINE_MUTEX(iio_loop_lock);
++
+ static void iio_loop_release(struct config_item *item)
+ {
+ 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+@@ -66,18 +74,29 @@ static int iio_loop_thread(void *data)
+ 
+ static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+ {
+-	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
++	struct iio_loop_info *loop_trig;
++	struct task_struct *task;
++
++	guard(mutex)(&iio_loop_lock);
++
++	loop_trig = iio_trigger_get_drvdata(trig);
++	if (!loop_trig)
++		return state ? -ENODEV : 0;
+ 
+ 	if (state) {
+-		loop_trig->task = kthread_run(iio_loop_thread,
+-					      trig, trig->name);
+-		if (IS_ERR(loop_trig->task)) {
++		if (loop_trig->task)
++			return -EBUSY;
++
++		task = kthread_run(iio_loop_thread, trig, trig->name);
++		if (IS_ERR(task)) {
+ 			dev_err(&trig->dev,
+ 				"failed to create trigger loop thread\n");
+-			return PTR_ERR(loop_trig->task);
++			return PTR_ERR(task);
+ 		}
+-	} else {
++		loop_trig->task = task;
++	} else if (loop_trig->task) {
+ 		kthread_stop(loop_trig->task);
++		loop_trig->task = NULL;
+ 	}
+ 
+ 	return 0;
+@@ -123,7 +142,19 @@ static struct iio_sw_trigger *iio_trig_loop_probe(const char *name)
+ 
+ static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+ {
++	struct iio_loop_info *trig_info;
++
+ 	iio_trigger_unregister(swt->trigger);
++
++	scoped_guard(mutex, &iio_loop_lock) {
++		trig_info = iio_trigger_get_drvdata(swt->trigger);
++		if (trig_info && trig_info->task) {
++			kthread_stop(trig_info->task);
++			trig_info->task = NULL;
++		}
++		iio_trigger_set_drvdata(swt->trigger, NULL);
++	}
++
+ 	iio_trigger_free(swt->trigger);
+ 
+ 	return 0;
+-- 
+2.53.0
+
