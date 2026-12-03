@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310253;
-	b=SacODSmlIiins/UYMMB48mpa9jLy5iqJBzYDNZ4bW0JARwvlfdIHyvcsVBCDKWPtg6RY
-	 GRnUAhiW6ibFyMMem5Ylv7DpAf8bGEs5e3rv4lyt/Ng9IelzJKii1pQXPlLr6Acw+Layc
-	 RMohegZhlrQjTXHsZyhdHEFyZJgNNJ4TOB1ccx3zwwnuEuoSsoqIRKT21voI2vsJYe6zx
-	 UBCDB+Wz+VCEi2ReBsHzCCvPxu1FTz6IeKIVU/rT1O+avli1p/Ao+hAFEHa1p30498XeS
-	 aqE+uYy8jIM1JpX7sK7C7rxeAosHm5bQqN5pZ2wDhdtdFO3p1HRLRvSYdMCB0uTt3cg==
+	t=1796310258;
+	b=Arua/at3OM6OqcUZqCkyVY9vfhhTt0gCK+jKdO9pCK8wbYZh+z0tRXHXIJ2gUilwemz+
+	 QpDjRni5XIX8chjR848/6gkJrVdKYeY+8PcWDVoWcgf4M/hnPf/FU4KpcrD7jRx4wp+88
+	 m4tdJx1WOLs/ZcZQM9uVCTNbLFtfrQQhP+lPNM9LK76HCHkXuSxPtxlDrxCKmnA7yKziz
+	 Mj/xrxLPV8oeMS4oi3aMwr4Dn41araljPRgkUn078inJ4FhvWe3RWNgwXf0JVHgHrttpF
+	 AQ3oHCgPAajArouaVmVnhOy9lLID3YnE1QxeVAAycfl0R8a3/tQyn84FqicC0jOs5jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310253;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5KytoTvkWLnM7TNyJfwrElo2UvJPzWDRAHpU2bLx3Yk=;
-	b=y+AgnHoe5xGUx2ORxwymUX7o+ovaX1zaTqzyAQO/gdmPFspYvcg5gpNVxkmTobgkfxPK
-	 l0DILqQS79Rpyj4S8LM+I6Wwcx3VctQj48xmQNi/fWXxusnzo7aLIYpM/0kfMkzx2WNPl
-	 TaFWRGb88vcSoyERrfTvdc9om9OJ/bDIldh9hh4alY5AMSJndLcWhNKB4wzzJHgbhs1lG
-	 NHLEaNhJBFTm4iJW0iQ6D5GmlZ7OCaXTdJVoUrCHvKy0+NLIpe2BQPFlEaunfx+fDyNKr
-	 KpY6kG1W6nv/+w8nx8gPNHnbsZGNDMR27OohwQbVZ+tNsjoonIfRIatuMHcwSWzeBVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310258;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc;
+	bh=mPV4jH6sOvyc4T1qYd7aMiCSbvDxAKiII1gJXCYu8J0=;
+	b=VUQw82nY6eZ1jCS55VqXu942XYHh1a3ufRQWWTXlUkPPBiiZtb9gkwUwlgQc6vPobdm6
+	 7+3Q25KvtfL6tH4qBsWmhzy4A4TW144MsVNGcnFcEqhGLP96UDkmv9eTZcFn1NPbhqVHb
+	 ZCtrfguV4Ompgl34Nqjk30/FKsU+oLmBkrZyH0JQ70ComsMhzC7IqKLMHW3jMWNDZDOX0
+	 Buynk6Oc7LfiHVq91Nj+BoGFROMyzbkpx/xe88q5wp9y60pRXSdU7620+T2CsMpTyGzRo
+	 uCscLAeJRmLllCu8X8YXETKxQZfzbWT5DG44jYAFyjIK5Jsel87V5ehF6Px4+/X9kiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Xv/2Y6r/";
-	arc=none smtp.remote-ip=91.218.175.77
-Received: from mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="kWo/pPzO";
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6DF606A686
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6DF606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6855D606A686
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6855D606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xv/2Y6r/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5xRYp01W2HSkj0QJYEwtJzfVbLQyl6Om0N3cZVN6IkY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796310251; v=1; x=1796915051;
- b=Xv/2Y6r/et8ib2SfoVPIUR2YgimhsjKE6PXj5WuwKRA4IOBLL+uCLbPtxYkFud2MwR6ypto5
- TiAm61sFqtuUGWkssCOJC2nsckESO0AvytRT6oXL14FCrtSqrUvIpDcfcQ+lEVO8LciXO13Ex7J
- Ame0XlLZSK24DgnqXkadaKQw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bba3f96e46581c2f;
-	Thu, 03 Dec 2026 15:04:10 +0000
-X-Mizu-Trace-ID: bba3f96e46581c2f
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: tj@kernel.org,
-	josef@toxicopanda.com,
-	axboe@kernel.dk,
-	ast@kernel.org,
-	alexei.starovoitov@gmail.com
-Cc: cgroups@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	daniel@iogearbox.net,
-	linux-kselftest@vger.kernel.org,
-	cui.tao@linux.dev,
-	cuitao@kylinos.cn,
-	ameryhung@gmail.com
-Subject: [PATCH v15 4/4] docs: cgroup-v2: document the iocost BPF cost model attachment
-Date: Thu,  3 Dec 2026 23:03:38 +0800
-Message-ID: <20261203150338.2625598-5-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203150338.2625598-1-cui.tao@linux.dev>
-References: <20261203150338.2625598-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=kWo/pPzO
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B38fLKq2179675;
+	Thu, 3 Dec 2026 15:03:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=m
+	PV4jH6sOvyc4T1qYd7aMiCSbvDxAKiII1gJXCYu8J0=; b=kWo/pPzOzL3xCg6hM
+	fgFpEPsrYzAXMG+d3vKielyp4NTy47tVRJ+3LmJmA1t8xTEm50AN/K2qWpNhhC4g
+	208DlOhO73ruohUF/YrWJxpkAOXv2jgR6/J7DBGwiYY55ZN1ls4dlH0nL7KauDEV
+	6BUYHo5tNoBAfTpUkt56MfjGoxe1uwnBaM+vA8Zxq4/IZ8Urti6NxW8y+XKQpeAC
+	Rw056W3PVm04AvXA1ci7FZIkjBlpX8rWrEzNvIAupNafz+pHqC/7BxPBu4wgog2S
+	9ejiRxIh6r0rHgE1hoFYlqTFUsJjMjmzcEsQ0/zT/UR3JrDZ+QkJEIhi5ttVQZLu
+	joB4A==
+Received: from hhmail02.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jaud3gn2g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 03 Dec 2026 15:03:46 +0000 (GMT)
+Received: from NP-A-BELLE.kl.imgtec.org (172.25.4.142) by
+ HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 15:03:45 +0000
+From: Alessio Belle <alessio.belle@imgtec.com>
+To: <luigi.santivetti@imgtec.com>, Suyuan Wang <shyckless@gmail.com>
+CC: <donald.robson@imgtec.com>, <mripard@kernel.org>,
+        <dri-devel@lists.freedesktop.org>, <maarten.lankhorst@linux.intel.com>,
+        <airlied@gmail.com>, <simona@ffwll.ch>, <tzimmermann@suse.de>,
+        <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>
+In-Reply-To: <20261121-pvr-hwrt-common-v2-0-9f53bdf954de@gmail.com>
+References: <20261121-pvr-hwrt-common-v2-0-9f53bdf954de@gmail.com>
+Subject: Re: [PATCH v2 0/2] drm/imagination: Fix leaks in HWRT data set
+ handling
+Message-ID: <179631022508.406113.14315266551864764781.b4-ty@b4>
+Date: Thu, 3 Dec 2026 15:03:45 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,105 +77,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1OSBTYWx0ZWRfX6vY5/T2vWJmt
+ IS8y8tnMmGDdOY4TC/hJFzCA7uM63uUZ99tatTSzsJXVGTgGpsGhSH8ScZmO6gsdKG4fxQe8wXr
+ dNahQlkIN835RpB+8o9bindgDwRdiTU=
+X-Proofpoint-GUID: c1ypNZxxGz2PdTEAhMqQji4BLbq6GTXk
+X-Proofpoint-ORIG-GUID: c1ypNZxxGz2PdTEAhMqQji4BLbq6GTXk
+X-Authority-Analysis: v=2.4 cv=B8csQ+tM c=1 sm=1 tr=0 ts=6b1184d2 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=qUxLKcUkypEA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=UgmMHMaHOTmHacm015cA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1OSBTYWx0ZWRfX5fWa8eQ9bYGC
+ xNgahEj8NArd4t7eyhzas5QO1BHBVyMUiMxTnJ9+mbwoAfNdQDQmu23+l6PWDc0qgH4Ych/NVQE
+ 6PA3BjPOLzM6z0Kk87y27BIqh2bdPBwXUQ79Kk/SRv5SaU/h8CiFq/IYN/+Oe62HVOWSqZDj+kT
+ NRRgQkNVRDIVtLMDDGmS9JYkxSd5+/rBT8/ZULB5L2OGHxIZ6pfR3qBxgyDkR7NjAoca1MMABNN
+ EsZxu6aVL/5LvHWzcIQMSMQnU9HVzf64HB0fj4NcyTcIEQ8qv5CvBtp9P8Z9XFgOk9mNAW8+uw8
+ zseV/O/LfgZC7pTuYy3OzchkepBJPGmy+DfOfXkx7NMRCtPRzuvikJbEja3YDk27G5zc3BL+ErS
+ b8wfbb/hYLfdQwJKGbzCX7ToEMLrWzRMJpedSDWm+EnutsIQwnWwKDCUcjvlFIHjV9ONeqI61KW
+ mTBiyvJP16mpQnRKtkw==
 
-From: Tao Cui <cuitao@kylinos.cn>
+On Sat, 21 Nov 2026 15:47:18 +0000, Suyuan Wang wrote:
+> Patch 1 is v1 with the Fixes tag corrected: the error path that skips
+> hwrt_fini_common_fw_structure() came with f1f55ed3ffe4, not with the
+> commit that added the ioctl (thanks to the Sashiko review).
+> 
+> Patch 2 fixes the other leak that review pointed out: the 32-bit layer
+> count is truncated into the 16-bit max_rts, so the SRTC and RAA objects
+> allocated for layers > 1 can be skipped on destroy.
+> 
+> [...]
 
-Document the BPF cost model attachment in the io.cost.model section
-of the cgroup v2 documentation: attaching an iocost_model_ops
-struct_ops to a device by its major:minor, the model=bpf readback
-while attached (ctrl keeps describing the coefficients), the builtin
-model coming back on detach, and ctrl writes never selecting a model.
+Applied to drm-misc-fixes, thanks!
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- Documentation/admin-guide/cgroup-v2.rst | 56 +++++++++++++++++++++----
- 1 file changed, 48 insertions(+), 8 deletions(-)
+[1/2] drm/imagination: Destroy the common FW object when HWRT data setup fails
+      commit: 804817b9b4fba26c12fb8eb4edad4d4b99a2d848
+[2/2] drm/imagination: Don't truncate the layer count in max_rts
+      commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..a3fafbea9657 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2056,8 +2056,9 @@ IO Interface Files
- 	currently implements "io.weight" proportional control.  Lines
- 	are keyed by $MAJ:$MIN device numbers and not ordered.  The
- 	line for a given device is populated on the first write for
--	the device on "io.cost.qos" or "io.cost.model".  The following
--	nested keys are defined.
-+	the device on "io.cost.qos" or "io.cost.model", or when a BPF
-+	cost model is attached to it.  The following nested keys are
-+	defined.
- 
- 	  ======	=====================================
- 	  enable	Weight-based control enable
-@@ -2111,13 +2112,50 @@ IO Interface Files
- 	implements "io.weight" proportional control.  Lines are keyed
- 	by $MAJ:$MIN device numbers and not ordered.  The line for a
- 	given device is populated on the first write for the device on
--	"io.cost.qos" or "io.cost.model".  The following nested keys
--	are defined.
-+	"io.cost.qos" or "io.cost.model", or when a BPF cost model is
-+	attached to it.  The following nested keys are defined.
- 
--	  =====		================================
-+	  =====		==========================================
- 	  ctrl		"auto" or "user"
--	  model		The cost model in use - "linear"
--	  =====		================================
-+	  model		The cost model in use - "linear" or "bpf"
-+	  name		The name of the attached BPF cost model, shown only while "model" is "bpf"
-+	  =====		==========================================
-+
-+	When BPF cost model support is available, a BPF cost model
-+	can be bound to a device by attaching an
-+	"iocost_model_ops" struct_ops carrying the whole disk's
-+	major:minor as encoded by makedev(3) in its "dev" member (a
-+	partition's major:minor is rejected).  The loader supplies
-+	"dev" when the map is created and it cannot be changed
-+	afterward.  Attaching creates the controller if needed, like an
-+	io.cost.model write does, switches the device's pricing to the
-+	model and populates the device's line in this file and in
-+	"io.cost.qos" if it did not exist yet.  Attaching fails with
-+	-EBUSY if the device already has a model attached, with
-+	-EINVAL if the model fails its attach-time validation, with
-+	-EOPNOTSUPP if dev names a partition or a device without a
-+	multiqueue queue, and with -ENODEV if dev does not name an
-+	existing device or if the device has gone away.  Updating the
-+	link to a different model is not supported and fails with
-+	-EINVAL or -EOPNOTSUPP; switching models requires detaching
-+	first.  The attached model prices IOs only while the
-+	controller is enabled through "io.cost.qos"; attaching does
-+	not enable it.  IOs issued directly by the root cgroup bypass
-+	the model's per-IO pricing; the completion-time sizing of
-+	their requests still uses the attached model's transfer
-+	coefficients.
-+
-+	While a model is attached, "model" selects between it and the
-+	builtin model: "model=bpf" switches to the attached model and
-+	"model=linear" switches back to the builtin model, and neither
-+	detaches the struct_ops.
-+
-+	Detaching removes the model, after which "model=bpf"
-+	fails and the device prices with the builtin model again.
-+	Device removal ejects the attached model as well, while the
-+	struct_ops link remains until userspace destroys it.  "ctrl"
-+	accepts only "auto" and "user" and never selects a model.  The
-+	builtin coefficients take effect again when switched back.
- 
- 	When "ctrl" is "auto", the kernel may change all parameters
- 	dynamically.  When "ctrl" is set to "user" or any other
-@@ -2125,7 +2163,9 @@ IO Interface Files
- 	automatic changes are disabled.
- 
- 	When "model" is "linear", the following model parameters are
--	defined.
-+	defined.  They remain writable while "model" is "bpf"; while
-+	"bpf" is selected, the readback shows only "model=bpf" and the
-+	attached model's "name".
- 
- 	  =============	========================================
- 	  [r|w]bps	The maximum sequential IO throughput
+Best regards,
 -- 
-2.43.0
+Alessio Belle <alessio.belle@imgtec.com>
 
