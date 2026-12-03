@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284461;
-	b=CKRH1g9cUx/IS7jBZr4g4mIgrQ6XxEtHZRzCluJNpHIhhW4nVJRB7KRZycSebGlk0jXY
-	 AU4sLOwTI+si47s4JtDYq/3rfZlTTOuc5ADJ0ri4YsurbO6p52qWIF1XHqdy0u1XhG02b
-	 VsPr2PC+v2qI39YtEW+BVYjvpBsj/PRVIXHsO2WrdkP4J0GLIjvy8y5qnKu3mEiVVARPT
-	 H24Hcfl8FfZTsI3e21sEbl/Yu1TA0ucq2M6aCnSCdwy1V+AYiF2Fu6F3bM/AQcgM3wvVP
-	 AnyP5FYfhLqPkcDucx2XbBerGXPzvUPprRV2iE1zP/54HW+LUAsw26AyKXz0UMUrTIg==
+	t=1796284509;
+	b=IN0pQ8sLYNMoAJsJL4rRkQL7iFYqz9+yf+OwbZbeezksRaTHGTmfzONiO2MHsqDnanDv
+	 UJKtKQJPiJGj03NVk/QEdF2HHAfzXXNiDimJBdu66SWyAYRGlxM3W2lzhyyt3JE4TA+0L
+	 XKh2atgNlkI2TqMEXjPQXEO94Q4mShchJ79BCheeaDZk+vID+qcjAf0zulBVN0ME6HvsM
+	 l7ZPN+55JbYoAO1XS42W7/Aw+r9lNhTDuDffy9dZC/sjEP8UsxphF3SqICBM1GuX3GMZg
+	 90KMZEJnJLAAopsxeK/XKsTqGd8xy/wqvuS0G8CR6xDMatuYeonEDgc6cZQOivEt2ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284461;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vwgX/90pP4p1TuP2IOdPupO8Rtzp2BYVyfX4iAmMHgc=;
-	b=naR8vilOx2WyG5zFh620UlsNSH2ifhn2JaR0ca1ijPhIN4HsFFnQT91Gk/tIvCsEjCci
-	 mtTzTAQghYS5L1HhKnT9A/nCuWSXT72A3Dd/3OJVu4zb7zDgE273ZweHVGYovgNeDGP3J
-	 sE1Krj/oesd71D3nPxzhUazntqOdpPuWbrpZJoRAxJpqOT68tT9QgESS2MDspBVCAUNNO
-	 wuXqR+ST5tPeXWmBsc2O/t0fUMgJ4x5mME/64z0PYWUrORqhBZBn8uz7xJ4l+mvtj8h6n
-	 8OO1oCplMLfuCQ2WwgoWovoqZDonI5NZqBsRHRFiSPC1nsffk6ZomAZyApJEGWkyGkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284509;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yjxDPHpP6nXn9zPtyOQy86qpl6gpbWdhnUIwVwo1eCk=;
+	b=Yo6dGS628iVp2pc0ZrKv9cBEEqiKTc7pO23AZfUa9uEoU8pwGFirqWGl81QNh+NXP+7U
+	 kmysJQjzjVJAdocpsSwI1soPYl6qKx4FR0PNgy7rs0IP+kIA5Fp48Y2LoXfHR+jCFrNtH
+	 U2Qy6Zhdf1+q9vXLYkM1GawXVcu+zeIm6WJTggUSlp8Ciee47IjL71iPHzbbu/Xjh/ybV
+	 jW5ojsfbpbgS/5Im8KZGfRlWEwv4AtTunQIrqlodiPyUIJicI4oL2Y7qDfrlxZoNC5ETY
+	 E9qKC7DRhFFtDCCDboDyfhnChreNEbBToO41R5v4sJ8rrWu4ktMGg3nLdXUe1VSSk4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRI1fhfL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hWOhshgs;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5685606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D18606A32C;
+	Thu,  3 Dec 2026 07:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D18606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRI1fhfL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78ACE1F00919
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:54:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796284461;
-	bh=vwgX/90pP4p1TuP2IOdPupO8Rtzp2BYVyfX4iAmMHgc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YRI1fhfL+1wKS7vQc/PiwdQtBHvtxjm7dIjj8xHqUQCljWnWUoFlAPLGzWMUbW75R
-	 Sg8gFUP/aBmRf/2zJC32Dnvo/HSBRcHg9D8v39c+RHLJ2lMB036xfwkDsB8Qc3vkkC
-	 WEyT1OteaNyIXV4pooI9dnxwJ6f3A2Hdyli6uGU/xMK4NVXEtLa02Vwz5aDAdQiXfY
-	 fDq7UXzAADzCfKsJJ6L+5hc3Wu+cV0iZ0eFlms5UAghyHaLIoOgoRRZeS+sMAPwqiY
-	 gc1YzfolSp49il5TxQ7zJX+9wl6DFMgz8lqbZtjt/x+8GkKt5AjLZSx2otbqv7nZDy
-	 UTGUZBmrUoXcw==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae1fd4252fso141381291fa.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:54:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHC5wYaYXdzaQQshfMuOrLPbcx7jGZgORik+exNEahxrLvOZaJipSrLzQI2aHW5EXijN60LFqSDylR+P1E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8h9jgX156vc/+a/X/oX9DA2u24tdsyMFdIv/pbRiNpPxQtVsOQ
-	O4Eaeb+zY/YJTBy2Fz8lp1klcDkp0KD1PDAT5hL8dQ2rTf6aDgAu0AePPqllm6eEJDBnnb8LsMt
-	y+URuLwBOmezunjOVtVGi1P5qoP9+j4Q=
-X-Received: by 2002:a05:6512:3d0b:b0:5c1:5bc8:ddb9 with SMTP id
- 2adb3069b0e04-5c1bc8215b4mr11914199e87.33.1796284460137; Wed, 02 Dec 2026
- 23:54:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hWOhshgs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796284496;
+	bh=yjxDPHpP6nXn9zPtyOQy86qpl6gpbWdhnUIwVwo1eCk=;
+	h=From:To:Cc:Subject:Date;
+	b=hWOhshgsZUeGoTtMgZ0TjWFGbV7QMxIxI4xcffkZlbn/FzsZTjgLy9t7Y8oSUEhah
+	 6JMg1piOf4nm6DOQT7dg7CMF9N9M8scmCqq0UjQNPu52yAPqL6gcFHSFauVfnpRj7W
+	 RreSMNpV5eHPJU2aAiJArF71AFIQyYmhVV7XTnow=
+Received: from HAPYCAO-MC1.tencent.com ([61.151.228.149])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id DB61762F; Thu, 03 Dec 2026 15:54:54 +0800
+X-QQ-mid: xmsmtpt1796284494tq0qxngl9
+Message-ID: <tencent_B61AF4C554D84F6B2B158F49B6DAA9D2E205@qq.com>
+X-QQ-XMAILINFO: MfnHk2ggLakhkqHG9zU/4Sc7hKMNyK9eBhOtBPJYQhY2SkYJsj5ltLq7tm/FLU
+	 8mSd4HWyHvC2erxNf74kjFNijxi5RWPWc7slA+UixxXX/owCRAaU1n5FpVm+Y1udstfl4CvJuBXT
+	 nFeIj63qZrjQK0epTO4govFmB63PGCQdi+v567Xz6fs//hrLPX4PFZVSjquu0sX6EVesxiM7jDs+
+	 MVoLwkNDQ3d20CnCFRPxATH8Ct7Y7VRjoE5kuvUGjEgppgSTxYTXBvHTheKes5u/11/2eSfujKhg
+	 GsY6yvMH4janFtbgKy6vsOhhS5BBhZ3SirSOw0NHUI5czKO1SkSS/w7pvN60XO9trO1o+vkeJ2Au
+	 r1eWY6SWe7mCMsreP3TTbzW8PhCQ9VBA1NMQBBIu64GtNs3OLJmx0KZw5AqQ/3RiIA9Pcf4VE/+Q
+	 AmU3rSRX+2ZAdFrxe3QwL8u4tBmXWiJOcsCBlex+HQ4coKRxNcVQzdtWcTBZdJ8wD+K4PBz6N2g5
+	 z5H8pHgQYTLYmXhAyuS8S/acn0ShYWnz1LhVu8NhRekxQqc2i5o0HdfPOFNH59gE6tHcmBNBE9KS
+	 dd0FYtBzslZglRkGeUeo5ev64EBRgvtt1rSUZwF5Re8RJ/wCvOhPgmco6Zr06FbIsd3e0/Jy7yPw
+	 3x21hlMAQubbaQ4TqkNfGD7vlpsDIVCIErYi25MEwwGEKUhTZUErXBlbP5+fXfVPUkDBXhDCu7dn
+	 Nwyp62vQojaLh0/Oq0DroL2f9RrhkzV7heSoeNrN8aFdl/7y/jw5OuLMQr29EExTAO8POnl0fGUH
+	 UUvD4Y9MyKmnXk7tMCvRH1SAT1ctFsX0wqg/rIvTGwQmvOCZFP4orZWTPgyJanT5M3cKsbz3p1Y+
+	 3hptwj+YHoxZkr+qDNoz9h3t+FlHQbrzAnoDrC/wwOTi2oJFo0oT8GaC8aJGFtM0s2De/HaUy0GZ
+	 0+72VcS5Rv+qitIM8ti+y+bUcK59l19sQ89IpffOI49KUOqH0C/kco5MZdzmu7Fb81cppYnnPkAA
+	 jD6+WV+lUJgOW7+1EFHSMpNJJBYtnAmZh9sAqXtw+s/UX40A6lNswpnVFRld9HrZ62GV+1cA==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: bo cao <treebacker@foxmail.com>
+To: linux-nfs@vger.kernel.org,
+	trondmy@kernel.org,
+	anna@kernel.org
+Cc: stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bo Cao <treebacker@foxmail.com>
+Subject: [PATCH] pNFS: Fix use-after-free of layout header in pnfs_update_layout()
+Date: Thu,  3 Dec 2026 15:54:52 +0800
+X-OQ-MSGID: <20261203075452.18754-1-treebacker@foxmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,60 +80,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-sf19a2890-pinctrl-v2-0-a10af32bc844@telaak.dev>
-In-Reply-To: <20261123-sf19a2890-pinctrl-v2-0-a10af32bc844@telaak.dev>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 08:54:07 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkRXJT9-mvk=h=LS3asQ5sjWLvLfqOjVqkWOLkkmT+7Gg@mail.gmail.com>
-X-Gm-Features: Aa3M54pxiC1rXPG_PYkiSHn1aVSAl1e3iGkU83mAE-IpSD1VEopjRSMgCElCUx0
-Message-ID: <CAD++jLkRXJT9-mvk=h=LS3asQ5sjWLvLfqOjVqkWOLkkmT+7Gg@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] pinctrl: Add the Siflower SF19A2890 pin controller
-To: joseph@telaak.dev
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Chuanhong Guo <gch981213@gmail.com>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-mips@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 5:42=E2=80=AFAM Joseph Telaak via B4 Relay
-<devnull+joseph.telaak.dev@kernel.org> wrote:
+From: Bo Cao <treebacker@foxmail.com>
 
-> This series adds a binding and a driver for the pin controller of the
-> Siflower SF19A2890, a MIPS SoC for home routers. Each of its 49 pins has
-> a register pair of its own: one for bias, input enable, Schmitt trigger
-> and drive strength, one for the mux.
->
-> The driver is based on Chuanhong Guo's OpenWrt driver, which exposed the
-> four mux modes as functions "func0" to "func3". Here the functions are
-> named after the peripheral they connect, and each lists the pins it can
-> use with the mode that selects it there. The tables cover the functions
-> that the vendor firmware and the OpenWrt port use; the other modes are
-> not documented.
->
-> checkpatch warns about -ENOTSUPP twice. That is what pinconf expects
-> from pin_config_get() and pin_config_set() for a parameter the hardware
-> lacks.
->
-> The SoC support itself (MACH_SIFLOWER_MIPS) goes through the MIPS tree;
-> until then the driver builds with COMPILE_TEST.
->
-> Tested on a GL.iNet GL-SFT1200: pinmux-pins gives every pin its owner:
-> SPI, UART0, I2C0, RGMII and MDIO, and the GPIOs for the switch reset, the
-> mode switch, the SPI chip select and the reset button. The console, the
-> SPI NAND, the ET6326 on I2C and Ethernet work with the mux this driver
-> sets. For all 49 pins, the bias, input enable, Schmitt trigger and drive
-> strength in debugfs pinconf-pins match the pin configuration registers
-> read with devmem; this board uses 6 and 27 mA, the two ends of the drive
-> strength field.
+pnfs_update_layout() drops its reference on the layout header with
+pnfs_put_layout_hdr(lo) and then jumps back to the top of the
+lookup_again loop.  When that was the last reference the header is
+freed through kfree_rcu(), but the local variable 'lo' still points
+to it.
 
-The driver looks good and compact, the bindings are standard compliant,
-Sashiko is just saying nonsense I don't care about.
+The check at the top of the loop for failed open state recovery
+(added in 2fdbc20036ac) passes 'lo' to the pnfs_update_layout
+tracepoint.  Its TP_fast_assign reads lo->plh_flags and
+lo->plh_stateid, so with the event enabled this reads freed memory.
+The tracepoint is the only user of 'lo' at the top of the loop, so
+without tracing nothing is dereferenced.
 
-Patch applied so it gets some rotation in linux-next, if there is some prob=
-lem
-with it we can always pull it out.
+KASAN on v7.4-rc5 with the event enabled, LAYOUTGET failing with an
+error that is retried while open state recovery has failed:
 
-Yours,
-Linus Walleij
+[  282.313103] BUG: KASAN: slab-use-after-free in trace_event_raw_event_pnfs_update_layout+0x5bc/0x5d0
+[  282.313151] Read of size 8 at addr ffff000014d6fe58 by task pnfs_uaf/1905
+[  282.313153]
+[  282.313161] CPU: 0 UID: 65534 PID: 1905 Comm: pnfs_uaf Not tainted 7.4.0-rc5 #8 PREEMPT(full)
+[  282.313164] Hardware name: linux,dummy-virt (DT)
+[  282.313165] Call trace:
+[  282.313173]  show_stack+0x18/0x24 (C)
+[  282.313191]  dump_stack_lvl+0x74/0x8c
+[  282.313214]  print_report+0x118/0x5e0
+[  282.313225]  kasan_report+0xc0/0x12c
+[  282.313227]  __asan_report_load8_noabort+0x20/0x2c
+[  282.313230]  trace_event_raw_event_pnfs_update_layout+0x5bc/0x5d0
+[  282.313232]  __traceiter_pnfs_update_layout+0xa0/0xf8
+[  282.313237]  trace_pnfs_update_layout+0x100/0x19c
+[  282.313238]  pnfs_update_layout+0x490/0x18c4
+[  282.313240]  ff_layout_pg_get_read+0x190/0x324
+[  282.313242]  ff_layout_pg_init_read+0x370/0x890
+[  282.313243]  __nfs_pageio_add_request+0x8e8/0x14d8
+
+Set lo to NULL after each put that is followed by a jump to
+lookup_again, so the tracepoint takes its existing NULL branch.  The
+pointer is re-acquired by pnfs_find_alloc_layout() later in the loop.
+The retry path is the one reported by KASAN; the other four sites
+have the same pattern by inspection.
+
+Fixes: 2fdbc20036ac ("NFS: avoid infinite loop in pnfs_update_layout.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bo Cao <treebacker@foxmail.com>
+---
+ fs/nfs/pnfs.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index 14f4a4b12ffd..80e5cac2906c 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -2235,6 +2235,7 @@ pnfs_update_layout(struct inode *ino,
+ 		if (IS_ERR(lseg))
+ 			goto out_put_layout_hdr;
+ 		pnfs_put_layout_hdr(lo);
++		lo = NULL;
+ 		goto lookup_again;
+ 	}
+ 
+@@ -2252,6 +2253,7 @@ pnfs_update_layout(struct inode *ino,
+ 						 lseg,
+ 						 PNFS_UPDATE_LAYOUT_RETRY);
+ 			pnfs_put_layout_hdr(lo);
++			lo = NULL;
+ 			goto lookup_again;
+ 		}
+ 		trace_pnfs_update_layout(ino, pos, count, iomode, lo, lseg,
+@@ -2288,6 +2290,7 @@ pnfs_update_layout(struct inode *ino,
+ 				goto out_put_layout_hdr;
+ 			pnfs_put_layout_hdr(lo);
+ 			dprintk("%s retrying\n", __func__);
++			lo = NULL;
+ 			goto lookup_again;
+ 		}
+ 
+@@ -2305,6 +2308,7 @@ pnfs_update_layout(struct inode *ino,
+ 			clear_and_wake_up_bit(NFS_LAYOUT_FIRST_LAYOUTGET,
+ 				&lo->plh_flags);
+ 			pnfs_put_layout_hdr(lo);
++			lo = NULL;
+ 			goto lookup_again;
+ 		}
+ 		spin_lock(&ino->i_lock);
+@@ -2397,6 +2401,7 @@ pnfs_update_layout(struct inode *ino,
+ 			trace_pnfs_update_layout(ino, pos, count,
+ 				iomode, lo, lseg, PNFS_UPDATE_LAYOUT_RETRY);
+ 			pnfs_put_layout_hdr(lo);
++			lo = NULL;
+ 			goto lookup_again;
+ 		}
+ 	} else {
+-- 
+2.39.5 (Apple Git-154)
+
