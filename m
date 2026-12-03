@@ -1,105 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796260612;
-	b=RsXJj6knA97RnQOhPeNCr5HsCBsDUY5ZlsH16mW+2bC5Wx8syWmD8p7aQlstmq+SgU1G
-	 hi6tD2BZqUuSPItI+rUgczOoiuj0kvxqGte+rkpuRYsj1ASZYhItDjKkn08RTBfNYSXqa
-	 aY2LveZiIXxMIaYHgDGgbLeFd0BE/QfUm1Cn22Fd1m35CiBRekneUnTtujqCMjwmMBcSk
-	 thXs356aCtAQ+PNnqvR+c/7k4S/LFFZyD8SxEW5WUl/qTN//k1znO2h+een9oXvQtN9ju
-	 pKuk8OMF6YB80cHjwwpz4NrUGI+bhNL1onJ33lCEY8MDead9dS9HGy9Ce/4eKL+S1gA==
+	t=1796260738;
+	b=IZk3oEzk5duynDq5kaUOHc+IlV71j1TLS+VSynIdIg6zCDA2gyk//XtMwVsw52W9Wrqm
+	 slhTWjErsUQQsTWGRHW8u1dDbPPh7LCIsViB3FqJd1mSpAR8KNEerDLJ2tgOnysHkxDPp
+	 YRDMnnFIivW0iKy30ST+i/tTAYmb8yyloC2x+Pdv/XxStmW5TcK4Xa50kz006VR37aTMs
+	 /OKbQfe8yv80xrBTAIVUU+RZdPGc9u20kY5NabnNBGVsChH3j5ZwNRE8UaN978a2JkLH+
+	 qlp//gl6FhDESSLYeQEr1Q+rNDXsY+hqP2pD4uYfhY5OH+lli5xc2fcMyEn6ivuHSrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260612;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EjfAGn9vpk52JIaXvrOcOG4z1svPNUcQoOir3Tlg724=;
-	b=Ye9viKn/iI4eYvXjBM6zqMCk5coKUr5zy6hGilIXYFim8Uqbk+nYScfzfsHJylaTHakJ
-	 ZUicC3lPooD5tdZiyi3tcGMnfwvknwXzdpQdqB3XS8MT58jnuorloGsnVr+0iSsGDc5dw
-	 X2KWsobHR/X4fGD9fALXCQDIO0so6wN6iK9+5rFnsk8TGMvwKxM3qLZN5jn9UBparwVZs
-	 bCpZvdETC+jottANEJGHdu4TKMfSCJIpC1OhvGM8u9RWuuPpAPMqW7yaH5ku53yf8dYN6
-	 TVg9xaFzEsp/iWLi3H6M28CG5ItLmuIeuG9NGGFfuxu6ZemANth6c5L2s7GgN8SlxrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796260738;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
+	b=Ko9Ke8Amfn70ERk5f7rPYocCfi7N0E9GGUw49gXLRm3pgu/2WphfCurmW+WWzPj/8KRQ
+	 M8FJgPOkpyKbKTntJwDtSOqI/u8RW6vqj8vG6u5yK9sGjQUfRQZ16CJVG2QD6WIuEYiK3
+	 31FWg8PiaSN7/mTkibQxHOK+ABjfYZcEu7SWmKnfarvQQtl9sLP8rY31uQJht0slboNrl
+	 xGHIkTDnr7nSIBB/NVjiycIZ9EWHzdDTF04PTFFVS7fJlaBp+mnxEjWbG0MSCeBfjaayq
+	 0CXCFtt4Xx2VcUie1QTtWP8Sfhwd43J6FgIpCyOnAtjSbBR1aEGnD8VKp+BlsbOrDlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRf93obh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovIF99ma;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE40606A338;
-	Thu,  3 Dec 2026 01:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F86606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F86606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRf93obh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B9DE1F00893;
-	Thu,  3 Dec 2026 01:16:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796260612;
-	bh=EjfAGn9vpk52JIaXvrOcOG4z1svPNUcQoOir3Tlg724=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FRf93obhB2tLuxu0uRieIGIWXogiavzAuMcVuebsOsIVYqWUKjw4dj8Yk6/k24cZl
-	 QgTxkxxwGIyQ/CNVEvh8ybgDq0I3tef1MxUxryuViL1K0CI2S1+fybA3mrUAqQGm2o
-	 55eLpOYTPY9aTnOFekjd/N9N24lyZrN9eG4ewuGUga8Vzm0Hrx4Ij1O6vdKsZfMLr/
-	 TxSdx55igKldGGMhp4RR+3E/MmUDb080hoAM1Hxke44/WgctmQ3+UOOUR21H+L2DOL
-	 E5m566UhAAJ+w3zRJNg9tcz9RxNTzEO+YshRw+8JrLYYb2p0ynWJvUKh+MFJSvB36r
-	 wLF//31YCliWA==
-From: SJ Park <sj@kernel.org>
-To: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Cc: SJ Park <sj@kernel.org>,
-	linux-mm@kvack.org,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Chris Li <chrisl@kernel.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Nico Pache <nico.pache@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Gregory Price <gourry@gourry.net>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Hugh Dickins <hughd@google.com>,
-	David Rientjes <rientjes@google.com>,
-	Yu Zhao <yuzhao@google.com>,
-	Vernon Yang <vernon2gm@gmail.com>,
-	Zicheng Wang <wangzicheng@honor.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Kairui Song <ryncsn@gmail.com>,
-	Xiang Liu <liuxiang.277@bytedance.com>,
-	Ehab Ababneh <ehab.ababneh@intel.com>,
-	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>,
-	Lian Wang <lianux.mm@gmail.com>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Kunwu Chan <kunwu.chan@gmail.com>,
-	Hui Zhu <hui.zhu@linux.dev>,
-	Maxim Muzafarov <maxmuzaf@gmail.com>,
-	Tianyi Chen <hi@tychen.cc>,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	damon@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	Kairui Song <kasong@tencent.com>,
-	Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v7 12/19] mm/damon: convert to LRU refs based operations for MGLRU
-Date: Wed,  2 Dec 2026 17:16:37 -0800
-Message-ID: <20261203011638.1143557-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
-References: 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovIF99ma
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38699cf08dfso19237214eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:18:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796260737; x=1796865537; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
+        b=ovIF99ma249joM4qq4ujCp/tMmEQI7KTNsBcRsAueEtzvWQSqOjHqBxysFOPpByD/9
+         1QPRj13svgVUfxHIxlP8+rh+5IxGFf/iA5YhKPhdfDk0C+a6eTLLI9p+PgLlK9MmAHY5
+         p79UY2b9NMV3Ab6QvnRzAormgapubhY7nADUUmUAB8tjHFEwKU87XeZb8/1kh590Wqhl
+         5AYeKnmfc75iGUdFoi8QBaqkKztpsYEVJmpFAP3xnj36DgLuvrZn3gUem/ygsIxz/hik
+         WKLsCWxqpKRLiJqk7U+ilN0HCa63Kh2laCIyX5QwOjpre1uZIwdlzsld6cMOa2Gy4fCS
+         7CZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796260737; x=1796865537;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
+        b=yIM5p9GmBqEF01RYBkalzoUO+OnPVctuyOdNxTisgCIvs08B6u+hRZdqBkog+esNKj
+         gGULHtmR1+2jG4BnsaSXGGhVIqstv0Y0TxK6bJ16pkPZoF05j6lX1xnr1Hy6CEuN0Y0f
+         71J7ztDa3XvOMSLb9p94/YfBadmtFGqW82Nmk5TohLCd9i8YuO/PtS+9dJHavFMUb2cx
+         o+SLVBz6ap8VXqsjsylVbZf0jHo+4q91x5SWeUjG9lMB6c8Rxd/QXwBppivRqj8Jju1D
+         9UOW6HQZEQoPuHNLQsERA5e33Haimrt+/GQaJ3+eG006JFjzOLGhFDMpHWOvjVVC7zL1
+         b2lA==
+X-Forwarded-Encrypted: i=1; AL+hErGO4PmEHvsWiaGmQweRDEAE34CqTjnkOtM+FJyKMBPdxdFc49no3VWKVPTaSli8CFZJbgQGuyDRJzF3ynU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Zc5uI9He67wguGXBl/8ZPQVy7hSX0ufSzu5rKisL51E6UYCgE
+	UPp4C3FRPawE1lagHB2fGYFB9uOE2+I1rtYyTpVy2fJIiLV6BK37ld5A
+X-Gm-Gg: AZFdTZe199eWl/2Je5aeNZzF5rKaOdvmj470d+/58xNsxCLIVzLsjaLScBTxtus62zu
+	L4hGOdfEBKeogLgaziPp9Iccn0DtjtO0fQoo9+u1RB9fCXSbZgKNCzXTAScVark489sXKnYsu/m
+	wnkaTi2q6r+umEv1u9/jQUVLVrvvOvt5Y4GXPYZM1Ue5Wo+eFgfaBFQB5Ya3PoUJHTYdBqoaymL
+	HAELVjxAxTkrjYVCA0vIb5y9O1fbvQmLZtG6zbhkGSnDeDrDXHi1+5e1tjin5BgLhAf1W+vD2KS
+	pEVc9tz+LKVDSj+YzKGrjenE8TrhMPH+Mqfo+EF2NC6l1e2++THVsrR6J1tZBu2l/YNxceUI8cQ
+	QJvckTBLBTE5/0lxPz8xzsTwthF4/vq10GGEnaYK1UMweOshoWl3Fu+GHZWlX25F7Qde1LKyGy3
+	iWjCD+ZBvXM0Td8leT5NfZxUIt7YPTZ60/eH9Kqvss2l9RkyT0rQ9Hm8Ro3iKygifqNTr8NtAr5
+	I8dac1Xlaey6n01In7++cLX6o4qaMFxaH8JfMIrOZOjz13Q8DaeWq3Wzry2LDaW7KIapYRREmFy
+	+BJRUcxQxdjgajKIglvx79WTqS8Yk7R4L3+P/MQ=
+X-Received: by 2002:a05:7300:d509:b0:385:ac93:91f4 with SMTP id 5a478bee46e88-385ac939fc3mr53264158eec.26.1796260736676;
+        Wed, 02 Dec 2026 17:18:56 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm128967690eec.6.2026.12.02.17.18.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 17:18:55 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:18:53 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com,
+	ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com,
+	syzbot@syzkaller.appspotmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH] ntfs: map a read past the end of the runlist as a hole
+Message-ID: <axDDfVgUEmSoO1Te@hyunchul-PC02>
+References: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,31 +98,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
 
-On Wed, 02 Dec 2026 04:18:52 +0800 Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org> wrote:
-
-> From: Kairui Song <kasong@tencent.com>
+On Wed, Dec 02, 2026 at 03:24:45PM +0800, Zhan Xusheng wrote:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 > 
-> damon_pa_pageout() cleared PG_referenced directly, which under MGLRU
-> corrupts the folio's refs count. That flag is now
-> bit 0 of the count (LRU_REFS_FLAGS).
+> ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
+> holding the offset.  At or past the allocated size,
+> ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
+> so the rest of the run comes out negative and is returned as the length
+> of the mapping:
 > 
-> Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
-> also clears PG_young.
-
-Looks good to me, thank you!
-
+>   WARNING: fs/iomap/iter.c:39 at iomap_iter
+>    iomap_readahead
+>    ntfs_readahead
+>    read_pages
+>    page_cache_ra_unbounded
+>    do_page_cache_ra
+>    page_cache_ra_order
+>    filemap_fault
 > 
-> Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+> Readahead gets there when the file shrinks after the readahead window
+> was sized from i_size.  "ntfs: trim the sizes after a short write"
+> makes that easy to hit: a write that runs out of space is rolled back
+> to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
+> 
+> Map the range past the end of the runlist as a hole.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Tested-by: syzbot@syzkaller.appspotmail.com
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-Reviewed-by: SJ Park <sj@kernel.org>
+Looks good to me.
 
-
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+ 
+-- 
 Thanks,
-SJ
-
-[...]
+Hyunchul
