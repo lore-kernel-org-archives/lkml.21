@@ -1,59 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308647;
-	b=ZjGXoTWK9eQ2maJeKSl75nFFYIlJhPWL8qLbCrVicjegikEVBhZulvi0xhlYtJWX/AbI
-	 hx62Nk9hb9Yi0Bg+6hJxyqU+B4dSlm+7TyLkymDG2cBxSY2qfFa+3HRrCv/IS7+KvEVcO
-	 MrV4LMk+4PS2fbZlNvZz8h5K5GracUECl0GBfympmLM5xEO9AT3Ls5GuHlf43/gXvs4cA
-	 yhbLtlOUKgWJqyg/CTs3AtSqefusImC8ih3oOq5yUf7dtXmLSWOZIJvE+FOEURjejEIuh
-	 NpsrC6/qjKwS2UjprekiwWDgC6ngyDadaBeqrIj4z/OEVdfeQQRjf/Ewf6LVz/8gSRg==
+	t=1796308666;
+	b=4dOYwxAF8cg8N+m97AO5UEK/RZo35Joe7JdKo7RQYXMj5uHcZIF/yyWi55BiTpSlPh/B
+	 03Fo4ZryCaB4EV4O+F7kxni6JxQqLhtIu2CUsveyaKY2NS10FBWtXRYtVao+PEKj2FAzl
+	 W99zeh+ncDXfzivnc7ca9wNGqNZ+7NcZTlwVNWxj554txUEkTcp8JmFMfRW/TW7hACOct
+	 BSAL9EDGJajOYStGNCoaBUCQm0NI2mICS0Ih6T/YK2p4g1mTOkS9IIS5rwThnKoYfG/82
+	 Ftip+6mZs2ABHbaEauKSRAiBUg48lQ4Kq7kSvZPNMdAQzT4MOKaW5Mjqa9BnqILt8vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308647;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jsGXWmP9SiIx6xqhRs/+VwA+KVY9w6inkV2I1s66ZjI=;
-	b=ixM9j0/1YRimvnKiTse86w7Dxwj82VL/jOQP83j//Uh2t4JgcevReaOBHXNC/tu07GtG
-	 VGZdcplkh7q8s4YJwtoZTn06HG8Il9fm7zvV+QXfzDMfUSDTmVGU4pvKBbux8MqLAnNJF
-	 Pgw/8j/BYTAgVBt3bA3E+aeIqc6ndaHafPsfHPENAnZW3mSu2DTBvRZq1LcqY/LLiY2wZ
-	 OaQDUfCgL03LUM93t3TOJUp+kvl8pwv8+XK3I/eZdQaY5SPgPmU4jC7wBFcbncRgsGKTL
-	 nuxw+Hy/7lvrFqfDLltavVr6qAflVpv3sMxT2lulWa8zDO7VJ4gX85IL9/hN4XyY25g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308666;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=u/sZ43CtsatgcLByph+Mszo24qr8McsuK03/fpBzrCs=;
+	b=5hx7taLhBtCIdeZBpyf6/v2L/fziAi0LKniHXTrT4FiUyekidXyPUD/+xCuBoM5KHhNP
+	 oeCBPgnjMWiqsE0Qu5wJO6ipmk1nrLrTYDG/Ys+gLSiajL6RUc59lXlS+DaQ5axdLVbTF
+	 Hr+kSRzsasH1q6KJgCc2KMPFrntFfaeEDNXrXLgJGk1/uLinczpVQK/lCnEKH/rCAXBak
+	 DmV8hWb41tPXQZH4KQC5VlccEtXRFuO4NbGQWtgB6r7i/Nbd5Ub/uCKTp5kqLKMPkdmA5
+	 Q+md1nSbeUOcTynEBgnnXqvZnSJ91l/wOsyGA2FtWm9pix2yx5H5PxdXyD4jtuCoTGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CWabeG5E;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iqcgrCtn;
+	arc=none smtp.remote-ip=95.215.58.17
+Received: from mta1.migadu.com (out-17.mta1.migadu.com [95.215.58.17])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FFD606A684;
-	Thu,  3 Dec 2026 14:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61FFD606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0397606A337
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0397606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CWabeG5E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796308643;
-	bh=RxAG+1OWAosbh6A7xOCI1IE/lQvMSOiSrNd8hjK4ED4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=CWabeG5EHHs8YLm56KH/5OsncF0O+iCEhn/I5nwykd3ov4q7eAj1AmZP+c+d9szdy
-	 4mm4vcQQGFihwe3B34o5ynTDFEnaVwNpJRp4Xjf41CpgM7Wy0f+i1AwVzfjTgs0CMK
-	 Z1IJXlzzZyzfjTCDj7KnS4ZYrflglCTxXlp5GPb3vm7MdVI0al2AOgWkqKMTpsW9iK
-	 doI1M5PtmZ0p3A72P+PVnh9cc6DUsG6A7EQ0RKHqfrkym7WfOW9OIaeyBSdsJjDpfY
-	 xwTP+8IQXFIx6ekCGYZgmb9kKL1UbXpElSgNqyKNtD6pszQrX6H9Hcj3oDg3dSUkS3
-	 eXR3Kn+536kCw==
-Received: from johnny.home (unknown [100.64.1.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: aferraris)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3107317E09D8;
-	Thu, 03 Dec 2026 15:37:23 +0100 (CET)
-From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Date: Thu, 03 Dec 2026 15:37:12 +0100
-Subject: [PATCH 2/2] pmdomain: mediatek: Add support for MT8196 Ethernet
- domains
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iqcgrCtn
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3tXayMbI/mYd3TxIlp6Hqm1HgvWj3yM63x9AbrEnjCE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796308662; v=1; x=1796913462;
+ b=iqcgrCtnSGIhv7kR2cVyR/FOMY+O20JonQQFG5lOnT90rwztW3pIZPMg2FbHIjjy05N2V7gC
+ fNzQqtPxONFAxCqsTRPtpgyQ2coPhvdAhDNSKiA6H5z+wjLYCc2Sg9khm9Y9Ib5aKRn/Rb45aCl
+ aulv+XTc5mrfZoSsX+Q68qZM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7f613f6d896ef488;
+	Thu, 03 Dec 2026 14:37:42 +0000
+X-Mizu-Trace-ID: 7f613f6d896ef488
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:36:57 +0000
+From: Hao Li <hao.li@linux.dev>
+To: Harry Yoo <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH slab/for-next v2 14/14] mm/slab: do not set
+ SLAB_MAY_ACCOUNT for all caches
+Message-ID: <axF9JUMywglaob8D@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
+ <axF1jxUBKq0Y00tw@fedora>
+ <axF7O_lIG4zf9L-9@thinkstation>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,138 +88,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mt8196-net-pmdomain-v1-2-5a2afa7a2486@collabora.com>
-References: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
-In-Reply-To: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, kernel@collabora.com, 
- Arnaud Ferraris <arnaud.ferraris@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3570;
- i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
- bh=RxAG+1OWAosbh6A7xOCI1IE/lQvMSOiSrNd8hjK4ED4=;
- b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEX6hMuK3ilVEAIK1adyV4zbxoMFiey6rSIkEG
- 4wuuRohkFiJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxF+oQAKCRDT67WWa7mR
- lllxD/9P0El5n1lW/r+b8NAlSvwmAnrBbJp5aY9PaVpPjLD9G0uePVH228I46SFr0JitHWGLKYq
- I2UFaKnGeDso9hgzyjSvoLxOc8dsK5M0IypC4re9hansy+7m4XcNwlaN903vCOfsSFa4w87biEi
- JzXZqqZilaDTPRmzR2N4moCXKGw7gzWVyRzJol6YzdJQX+zkLiED2ArU/KLf7eIBYNaKIB/BCtn
- B16GWYOMkJ3Sg+T8TJ70ER+CDaCq7gxM9hSWtcBYYZuEvKS1ecSoUYBbA9ftVSOO/GwpXoSv/0U
- jepYNkl60SJo7i8SopuvmwXp3pQzG0suz9GWl3m/fPLWl0lv4FCAzAEsJUneVBTT6skJX6mUHZX
- BqNIW3YAYm2XWMGGYhRuvPmOkRe8cZpDOg8sosLuGBVM0ivl5Sf9IjtlUuDWJpqMSFJbLVPD18H
- YzIJpWHhFuoeiVP8EL/9qH132yP03q7TvR6WggTI5Sngbdo9ASLuBF3U8hwktqX7818Cl7r8vBM
- L2gdwOLg66Dc+ryE/ChrHcevUlTGzsALwjETyE7sm2Ilsv0wq60bAbwDCE6AI1uveJho7lwxbGf
- 0KlnpLRjz+dlOQ7jrVS00dJMvmnMMdG+NAfi7KlBYFlzIFFe32RQSgvlRqWDqix7BtW4sXeujQy
- 1CMU0Eh+aO//qUw==
-X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
- fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axF7O_lIG4zf9L-9@thinkstation>
 
-Add support for the Ethernet-related power domains (MAC & both HSGMII
-PHYs) of the MT8196 SoC.
+On Thu, Dec 03, 2026 at 02:27:25PM +0000, Harry Yoo wrote:
+> On Thu, Dec 03, 2026 at 02:17:21PM +0000, Hao Li wrote:
+> > On Wed, Nov 25, 2026 at 09:37:15PM +0000, Harry Yoo (Meta) wrote:
+> > > Now that all caches whose objects may be allocated with __GFP_ACCOUNT
+> > > specify SLAB_MAY_ACCOUNT (or SLAB_ACCOUNT, which implies it), stop
+> > > assuming any cache may be used with __GFP_ACCOUNT. This avoids wasting
+> > > the objcg slot in slabobj_ext for caches that are never charged to a
+> > > memcg.
+> > > 
+> > > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> > > ---
+> > > diff --git a/mm/slab_common.c b/mm/slab_common.c
+> > > index 193b5a03bc47..464695504248 100644
+> > > --- a/mm/slab_common.c
+> > > +++ b/mm/slab_common.c
+> > > @@ -367,12 +367,10 @@ struct kmem_cache *__kmem_cache_create_args(const char *name,
+> > >  		goto out_unlock;
+> > >  	}
+> > >  
+> > > -	/*
+> > > -	 * For now we assume any cache can be used with __GFP_ACCOUNT and thus
+> > > -	 * may need to store objcg pointers for objects
+> > > -	 */
+> > > -	if (!mem_cgroup_kmem_disabled())
+> > > +	if (flags & SLAB_ACCOUNT)
+> > >  		flags |= SLAB_MAY_ACCOUNT;
+> > > +	if (mem_cgroup_kmem_disabled())
+> > > +		flags &= ~SLAB_MAY_ACCOUNT;
+> > 
+> > Btw, say maple_node/sk_buff/... could be merged with cacheX before. After this
+> > patch, cacheX loses SLAB_MAY_ACCOUNT while we still set SLAB_MAY_ACCOUNT for
+> > maple_node explicitly, so they can't be merged anymore. Not sure if it matters,
+> > though.
+> 
+> Hmm you mean SLAB_ACCOUNT and SLAB_MAY_ACCOUNT should be cleared at
+> run-time during merging decision with cgroup.memory=nokmem? 
 
-Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
----
- drivers/pmdomain/mediatek/mt8196-pm-domains.h | 58 +++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
-
-diff --git a/drivers/pmdomain/mediatek/mt8196-pm-domains.h b/drivers/pmdomain/mediatek/mt8196-pm-domains.h
-index d704c9fa93374..e8d4a6c5bf705 100644
---- a/drivers/pmdomain/mediatek/mt8196-pm-domains.h
-+++ b/drivers/pmdomain/mediatek/mt8196-pm-domains.h
-@@ -30,6 +30,7 @@
- #define MT8196_SPM_BUS_PROTECT_CON_CLR		0xe0
- #define MT8196_SPM_BUS_PROTECT_RDY		0x208
-  #define MT8196_SPM_PROT_EN_BUS_CONN		BIT(1)
-+ #define MT8196_SPM_PROT_EN_BUS_PERI_ETHER	BIT(5)
-  #define MT8196_SPM_PROT_EN_BUS_SSUSB_DP_PHY_P0	BIT(6)
-  #define MT8196_SPM_PROT_EN_BUS_SSUSB_P0	BIT(7)
-  #define MT8196_SPM_PROT_EN_BUS_SSUSB_P1	BIT(8)
-@@ -47,6 +48,13 @@
-  #define MT8196_SPM_PROT_EN_BUS_ADSP_AO		BIT(23)
-  #define MT8196_SPM_PROT_EN_BUS_MM_PROC		BIT(24)
- 
-+/* HSGMII BUS_PROTECT registers */
-+#define MT8196_HSGMII_BUS_PROTECT_CON_SET	0xe8
-+#define MT8196_HSGMII_BUS_PROTECT_CON_CLR	0xec
-+#define MT8196_HSGMII_BUS_PROTECT_RDY		0x20c
-+ #define MT8196_HSGMII_PROT_EN_BUS_HSGMII0	BIT(14)
-+ #define MT8196_HSGMII_PROT_EN_BUS_HSGMII1	BIT(15)
-+
- /* PWR_CON registers */
- #define MT8196_PWR_ACK				BIT(30)
- #define MT8196_PWR_ACK_2ND			BIT(31)
-@@ -94,6 +102,24 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8196[] = {
- 		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
- 		.rtff_type = SCPSYS_RTFF_TYPE_GENERIC,
- 	},
-+	[MT8196_POWER_DOMAIN_PERI_ETHER] = {
-+		.name = "peri-ether",
-+		.sta_mask = MT8196_PWR_ACK,
-+		.sta2nd_mask = MT8196_PWR_ACK_2ND,
-+		.ctl_offs = 0xe14,
-+		.pwr_sta_offs = 0xe14,
-+		.pwr_sta2nd_offs = 0xe14,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			BUS_PROT_WR_IGN(SPM, MT8196_SPM_PROT_EN_BUS_PERI_ETHER,
-+					MT8196_SPM_BUS_PROTECT_CON_SET,
-+					MT8196_SPM_BUS_PROTECT_CON_CLR,
-+					MT8196_SPM_BUS_PROTECT_RDY),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+		.rtff_type = SCPSYS_RTFF_TYPE_GENERIC,
-+	},
- 	[MT8196_POWER_DOMAIN_SSUSB_DP_PHY_P0] = {
- 		.name = "ssusb-dp-phy-p0",
- 		.sta_mask = MT8196_PWR_ACK,
-@@ -343,6 +369,38 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8196[] = {
- 		.caps = MTK_SCPD_ALWAYS_ON,
- 		.rtff_type = SCPSYS_RTFF_TYPE_GENERIC,
- 	},
-+	[MT8196_POWER_DOMAIN_HSGMII0] = {
-+		.name = "hsgmii0",
-+		.sta_mask = MT8196_PWR_ACK,
-+		.sta2nd_mask = MT8196_PWR_ACK_2ND,
-+		.ctl_offs = 0xe94,
-+		.pwr_sta_offs = 0xe94,
-+		.pwr_sta2nd_offs = 0xe94,
-+		.bp_cfg = {
-+			BUS_PROT_WR_IGN(SPM, MT8196_HSGMII_PROT_EN_BUS_HSGMII0,
-+					MT8196_HSGMII_BUS_PROTECT_CON_SET,
-+					MT8196_HSGMII_BUS_PROTECT_CON_CLR,
-+					MT8196_HSGMII_BUS_PROTECT_RDY),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+		.rtff_type = SCPSYS_RTFF_TYPE_GENERIC,
-+	},
-+	[MT8196_POWER_DOMAIN_HSGMII1] = {
-+		.name = "hsgmii1",
-+		.sta_mask = MT8196_PWR_ACK,
-+		.sta2nd_mask = MT8196_PWR_ACK_2ND,
-+		.ctl_offs = 0xe98,
-+		.pwr_sta_offs = 0xe98,
-+		.pwr_sta2nd_offs = 0xe98,
-+		.bp_cfg = {
-+			BUS_PROT_WR_IGN(SPM, MT8196_HSGMII_PROT_EN_BUS_HSGMII1,
-+					MT8196_HSGMII_BUS_PROTECT_CON_SET,
-+					MT8196_HSGMII_BUS_PROTECT_CON_CLR,
-+					MT8196_HSGMII_BUS_PROTECT_RDY),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+		.rtff_type = SCPSYS_RTFF_TYPE_GENERIC,
-+	},
- };
- 
- static const struct scpsys_hwv_domain_data scpsys_hwv_domain_data_mt8196[] = {
+Ah, not really. I mean, assuming kmem is enabled, before this patchset
+all caches have SLAB_MAY_ACCOUNT. After applying it, some have the flag and
+some don't, so `if ((flags & SLAB_MERGE_SAME) != (s->flags & SLAB_MERGE_SAME))`
+in find_mergeable() might not hold anymore.
 
 -- 
-2.53.0
-
+Thanks,
+Hao
