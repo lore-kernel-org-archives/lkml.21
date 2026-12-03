@@ -1,131 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269938;
-	b=I9JJiUXeUAjfx6gOcO3BizSw0fUlH7XMPo6mhPBB92Gv4hX/fXw2nnQc6tY9Lhk+68s+
-	 Ebkv67S+xrxaNKc3N7rt7IKXwhIlHxeyS56rW0Uiux7cQY+/tZvzSs3w4vsKqDGCxMAw8
-	 JeKe5twDN84MBU6YawLkMPyhRY9WfBSJIHi67yYgCyOUIUfkkHivaLPsuU559i7utXNFF
-	 CkXLEl01FQvXHlUa3neDahFcOOuzcXQl+2/0023k73JqrRs0z5tKv9OIsfqOsxxYX0URV
-	 q2JSJGFM6IoPZ+ABy9yupMm0qbEw8PHLDo7BI54cdycy/5ZkS5bJbNbkMNMLJRafSSA==
+	t=1796269940;
+	b=lNuKn3XgaIf6ItH2+g/kmr3fTE+PzBygMkoxv/9y7zvS1fYHIHQO00F+rTRnVB2Cckij
+	 bjMxrGJiDhxPHNusi+ZYEMrwWQnp+1DFU8EFpZInn7rSgvq/Qrnm0xZcYC9X+BuJL5AUJ
+	 4LGan5OLxk+c3JNrhDmjhOWRvM/WZzY0P4960fobq9GdwSVJfRr5EYHctYrh4UNjpiAN+
+	 4mSJnPHTj8Dft9LzTAzmEzv+drO7aV05yTqj9Y9nHxtOMNM3q4ac8Pzs/rHfD5VnIsYwN
+	 X+Iz/TN9hGmC3B2xLL+1rSZ8mmXGHey5tL7JuLMxuY3gz9OaTyLi1+nZpjdz6+d+rmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269938;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=XBQV5myavDrwLg6zHkF0rZXTnZlLPYdCvNXuFqE+qcc=;
-	b=03/jtsZD938dtGTFyBNkRkKyFiFvzZYwsDCUiQvb5h5vDn1SFXgLnLZhN2JHHVUf32cx
-	 y3trTFLmnwvMc1KoQqXJ7s/0D+mYO2/jQwL/Clhqm32jlXlOy3C9jQdx0fD+uTO/PJaYk
-	 GAdxTEDMD5Si+cMo5+Sz+XErwvw5SHf8vHCf7sL1NrWLrB+Unl1lzfxRQm4hZsYgdOYDS
-	 WLxEuqiNWCNGRqITgOJGgk6mpYtVFzd8nSutV/YgjEycXd6Ta/U9gFOFkQL6X2AX11WMI
-	 vJy8kOdI67dLCTd4zUb8Y5Mc51jYDRUOV2aS/yhmwffnaFZ4mb66fQZZ4F6wY8od4Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269940;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=RLXH2hVrupvXJJORPE2xxBLdl5T9VsqDyI5a3rhFS/U=;
+	b=JRk+oSUnLQb5cTnNaWfhoJyWNwoAsCSeB5xv4O08kRgTa8yI9Kzzv8IZEBMT3wcGfnY6
+	 Qy647rOEqWN+fBS0QgSE17J8vp8VlMV/giyYaFbViaQusm9P/IJTvR7mzYyk3iClDJSNj
+	 yfT7t5sxY3gj5L1NZs5CC1OkPiMsunGJlCfqOIfq5/ACAhfjYClcog4ObcHDTbe7s3aLw
+	 +QWpeuL72ChZ8NglUarcB7zs6Gwacy3XToLi/FGEz4iLtp+mUY0h27l6fhCKl1Rz8oYFL
+	 EWJlyUHSl1V6l3TeLhzTM+GzxPq9gOqp9yj/0hW5GXHQnFvLAGk8Ty0BBTQxS8gL2rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ownmail.net;
-	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=KEbvdDVa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NQiUhoGy;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215C3606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215C3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=KEbvdDVa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NQiUhoGy
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7A31A1D0018F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:52:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 22:52:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796269935;
-	 x=1796356335; bh=XBQV5myavDrwLg6zHkF0rZXTnZlLPYdCvNXuFqE+qcc=; b=
-	KEbvdDVavK801ZcR0VMBlcYEtwJ2jbN2BOYwwruHo3DyrbuBTZmEu1hOskQOEcwt
-	plKZyZmG+8nwVGQ2ehs//An8bEv/YNBvpzarB+ZkD2LPMNDa5eP4N3z/twulRIj3
-	UFyNr+540B+vziFiN0LKuX23otclboLjb+KmJTQrqgLoXpSVhzYAp3ox27X+0SEs
-	G2+IHp//lfFMRXL1kcga5N6BxMIJ9vHlyNIIcHMhBXxLspP4upOYn/xgFGaqCJJt
-	Z5w4OPix6vXM+ApU11N8Sls7bTXi+k0b0DH+NQChlgd19Sl0BUD8z3yzRScTp/1Y
-	rPVbVaDF08QRaZ8w0eZpmw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796269935; x=1796356335; bh=X
-	BQV5myavDrwLg6zHkF0rZXTnZlLPYdCvNXuFqE+qcc=; b=NQiUhoGy/ca7M1lWB
-	TciIuqg46IHbMY4GTMREQpsImmELhdDbtNjyuTqGjQkQMqlr4VyTprAW+dAR0IB/
-	vFlMEgbie9BHuqndghLUABNBoR2waA6tXgL4T1p85vSOpMbrS+xorrkpQ2TyNUzv
-	12dagTFeWVsLcf4zZBST5IZ25JOtoqqkSAKd28Bzi3hxqwPxbTY5xuAhI7JT+Xyo
-	C3ye7FC9RwuIV8rdh0JyEPbBr5mMO/dd8e8Y6L/p8AIIhH/Y2pe7waHAI5VTpVOb
-	NF294YBow55NmN0i7IIgt90xpRYYY2KkvzlYId43DqOMvZGO+2Ea16DUdqHkZ+UA
-	P1SJA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796269935; d=ownmail.net;
-	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:YKwPwIEJgk1RYPVUNUQDpPKQivtSBLIJB6bBSF0KJXhQcln
-	EAv7prhO/75L3SKzZLkJ8c4+mGBiyuSB7Ky90P6PE9LZAE1A5jbQZXQSV5cK+2L6
-	Tp8p4KrEgPUvLdxOLg7ooy8dln5XAcpnJZY+kDh1MyY4Ex0XJRPpPoZUkZiXyMLj
-	k8xUnVXqv3WxzDAHuojMnwgWd9auTqlqWCQUndXKyxUEXp3avHZt2uAUa4ml+xmU
-	+CkegAtzRk5WAKB7aEge0kF71Zko+GgJn51msOIBa/5Hj/MKAqmAeieFq5MTRMOQ
-	u2jFPBPqJfT4k4L4xbRaXvh8UYE5RghaWVxlEOQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,reply-to,subject,
-	to;
-Message-Instance: m=1; h=sha256:cz9J2bbB+LKWc+Db7kJCgjsQB4lcQdmw7/wwMwoF6y4=:jMd9RmJ6JLx/1PXnUP4g9LXeohGhd7qBcXh7byS9z54=;
-X-ME-Sender: <xms:bucQa1r3TNP1EwI-xWLJxuTQdmFoGQLKRjm7RiplZ_-Mr3pvjtkKgw>
-    <xme:bucQazeYKe5YQIVrNQtx4fAlOJ6GOanZs2h9ReVW5cS429P1WfnyhHZFc6te84sFd
-    a6GVm3TJOy5FnZb7m_sZRoH4TFnVs7aipJfKpJU8UMsU45rq3jt>
-X-ME-Received: <xmr:bucQa9lyfJPbGPOc43v3sQ7c_Da3_zesL-qyDHp4ZTcSufkDh2oFx2yB_dm_yMBOuAKl5PxO7uBbzcdbPKfexQ1cwY_WQFk>
-X-ME-Proxy-Cause: dmFkZTFyqI9zkowXNE1eK6fs2A2k27GiUePcLEwQ3vaXD34wFLcjjnNGs46JOpjpgh6/43
-    KyQdtvR1sT1vOntwAxwvYJeelKadX4Ct1JsI8c6u/3P1UyrxQjoOLBAEJcPRvkR2SCqcEr
-    IIXB1QRQp8doiBrkIT6RMdW6BggL359LTJLri8E7pmaOwFpFNq6BFOKuEICWe9xsL8y8xb
-    HwZDnpKYtyutasYneIrJDi1KOq6V6bUxzC6Y6nJEpp9mIel15PRrFnLXKHINtp4kKWRub/
-    Bx8vzKK29GDr+21boQ/30B4Q45ZazgwYPbcaIucdoKYEGwhrezqDH03CgZG1fvn9Zbb4Z/
-    iOO6LWs8zhgqUZIGhjtYCsmgZ+Tx2iWlh2cS6q85LFCA00WRCVlRHjijjfWhBD5XkvtQ+W
-    VWK/rn7ibv/Uo+cfKxo/pjVk3CeDJ2GWEOxX9CB2+rToI/UfHuOastkCZo4IYgzFQD5PdD
-    vUFr8q/ZDsfQed+R/YNUAw6kauvdUGD05T3ih8mKpo9OR7GHfZCSb1L9n3s6h9Wst5AbXH
-    29YMAldf2QwnlM5S4nC/dauvPYJ/5WHJOo5RHIL4T3+b9wnEoSmidHJyxhASLani2ieeD/
-    MVbaY2cUlMclRjlKQ8EQKR7eQl9CXC8HCE7sJ2gmJ0ZPRQXjdZ9mosIBo0GQ
-X-ME-Proxy: <xmx:bucQa6YZ5tuj9HJo0Bk9l0jfRGNOI-Df4watrHrjA7RZxA6WbUqh0g>
-    <xmx:bucQay6mljsEDeZYjLLC5OREJghXMF010cXbP5JnYBVu7EFaOnhCgg>
-    <xmx:bucQa0Dn2PkkGa51p-8H4hJ628ttRhbRPNCChNMgG-4TDyJY8TkPPA>
-    <xmx:bucQaw8Et7ljleenyitWoyBPCwQb-xp5mR7Hrx0KXEZSiPXHq6fInA>
-    <xmx:b-cQa0fXJU4ubu3zOSQnJu1AjqLkWIw0KsU6-caW2c4cfKZihiPx1T_4>
-Feedback-ID: i9d664b8f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 22:52:11 -0500 (EST)
-From: NeilBrown <neilb@ownmail.net>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Jori Koolstra <jkoolstra@xs4all.nl>
-Cc: Trond Myklebust <trondmy@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DA7606A68A;
+	Thu,  3 Dec 2026 03:52:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37DA7606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAAn+ppv5xBrX9BFAg--.30263S2;
+	Thu, 03 Dec 2026 11:52:15 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Paul Cercueil <paul@crapouillou.net>,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 7/9] vfs: don't return -ENODEV from vfs_lookup_open()
-Date: Thu,  3 Dec 2026 14:43:09 +1100
-Message-ID: <20261203035012.3171433-8-neilb@ownmail.net>
-X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
-In-Reply-To: <20261203035012.3171433-1-neilb@ownmail.net>
-References: <20261203035012.3171433-1-neilb@ownmail.net>
-Reply-To: NeilBrown <neil@brown.name>
+Subject: Re: [PATCH] memory: jz4780-nemc: publish drvdata before creating children
+Date: Thu,  3 Dec 2026 11:52:13 +0800
+Message-ID: <20261203035213.66415-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <fca00776-1a15-42ab-9c0d-dab0911788ef@kernel.org>
+References: <20260616005713.10474-1-pengpeng@iscas.ac.cn> <fca00776-1a15-42ab-9c0d-dab0911788ef@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,77 +55,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAAn+ppv5xBrX9BFAg--.30263S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8Jw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
+	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcS
+	sGvfC2KfnxnUUI43ZEXa7VUjTKZJUUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-From: NeilBrown <neil@brown.name>
+Hi Krzysztof,
 
--ENODEV is not generally an error meaning "the object is a device"
-and nfsd - the only intended caller of vfs_lookup_open() - does not
-benefit from knowing it was a device file.  So return -EFTYPE in
-that case.
-Also switch to testing the dentry type rather than dereferencing the
-inode to get the type.  This requires d_is_negative_acquire() as no lock
-is held.
+You're right that I combined two different changes. The children are
+created individually with of_platform_device_create(); that doesn't
+set OF_POPULATED_BUS on the parent. My of_platform_depopulate() call
+isn't the inverse of that registration.
 
--EISDIR is widely used to mean "the object is a directory which is
-   not what is wanted".
--ELOOP is sometimes used elsewhere to mean "a symlink was found but
-   cannot be handled".
+The drvdata ordering is separate: a child can probe during device
+registration, before the parent reaches platform_set_drvdata(). My
+evidence for that ordering is source inspection, not a failing board
+test. I'll drop the teardown change rather than claim it fixes removal.
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: NeilBrown <neil@brown.name>
----
- fs/namei.c | 26 ++++++--------------------
- 1 file changed, 6 insertions(+), 20 deletions(-)
-
-diff --git a/fs/namei.c b/fs/namei.c
-index 11e3e1bee05a..45292c152c75 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -4746,9 +4746,7 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
-  * determine the type of file found from the error.
-  * -EISDIR : a directory was found
-  * -ELOOP  : a symlink was found
-- * -ENODEV : a block or character device special file was found
-- * -EFTYPE : any other non-regular file was found, such as FIFO or SOCK.
-- *           or ->atomic_open responded to __O_REGULAR.
-+ * -EFTYPE : any other non-regular file was found, device-special, FIFO or SOCK
-  *
-  * Returns: the opened struct file, or an error.
-  */
-@@ -4792,28 +4790,16 @@ struct file *vfs_lookup_open(struct path *parent, struct qstr *last,
- 	if (IS_ERR(dentry))
- 		return ERR_CAST(dentry);
- 
--	if (d_really_is_negative(dentry)) {
-+	if (d_is_negative_acquire(dentry)) {
- 		error = -ENOENT;
- 	} else if (!(file->f_mode & FMODE_CREATED) && (open_flag & O_EXCL)) {
- 		error = -EEXIST;
--	} else if ((dentry->d_inode->i_mode & S_IFMT) != S_IFREG) {
--		switch (dentry->d_inode->i_mode & S_IFMT) {
--		case S_IFDIR:
-+	} else if (!d_is_reg(dentry)) {
-+		error = -EFTYPE;
-+		if (d_is_dir(dentry))
- 			error = -EISDIR;
--			break;
--		case S_IFLNK:
-+		if (d_is_symlink(dentry))
- 			error = -ELOOP;
--			break;
--		case S_IFBLK:
--		case S_IFCHR:
--			error = -ENODEV;
--			break;
--		case S_IFIFO:
--		case S_IFSOCK:
--		default:
--			error = -EFTYPE;
--			break;
--		}
- 	} else if (!(file->f_mode & FMODE_OPENED)) {
- 		nd.path.dentry = dentry;
- 		error = vfs_open(&nd.path, file);
--- 
-2.50.0.107.gf914562f5916.dirty
+Thanks,
+Pengpeng
 
