@@ -1,60 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311888;
-	b=CCULVLj47H513bzgi2rsvrAXVWPekDrIS2ynAKgUjpRJDTxF9bKNo4e/4KNu+7k/lLkJ
-	 VkIuYIMHfX5R8fpi1ZhMhhZNko8Vgw9JpkLTduioIxN27LcrN9WwPihrMyIvzjAzA65Mx
-	 Wdull8tGuiFpkJrFE6xH7SIP/EHANEhopv1J2YCe6DcNmx/L6ko3rMV7Lh9ZOLFMF0OY4
-	 BIMnPMwUzRUoWBNHBa7l+3sCCEPVnHs5Ytj/3/JTmknb2n7eUB5i0Y6O85cI4zJTqXT+v
-	 FCG9bb8JTtVUz9FjpD3myEmUazTCIErFrs3K6z14Xb4hOuyZ3Jc535AgFS5GNi+vB3Q==
+	t=1796311911;
+	b=rgYJbfIPE9AH7Fi/Gok0lYJnDV1DR9EHYC1nikpjwSqJ4yKQU+IdIOsXgcbvgKtTV6mV
+	 9ml7GEGIwsSwYOKgyuy/Wx9Tm+/Ew/fd1qhmQcyfng5j6N9GX1PbGcR4i3FpxYPoINum6
+	 ig5sNuvlY5/i6EMqgcQmv/9KxdMiJ/uxIL4lhlX/E9s6NGe/t7bjEmlCwOaSXg6zaRWHB
+	 R7uuZplNhMaFczQf0JmaSMgaZMSv+TsBJqIYgss4WnyOLf8Q0ZlyAgtDpsRAPkk51D52H
+	 5CC6cQwU1B6mn2mp9ZJgTF272aKCYVymUCGiggp7Hw+dqWfuLTexRjOd12bXeujgjUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311888;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ylIREuQpDe4vaLqJQaUBqvAuRd6gT9guJd6D3d30kC8=;
-	b=UWNwiSds2JIF/j9THjuVlNEBu72+SbdjW9aVmPaJ4ngFCB6oBf2b3S93NoNF6QG6iWU0
-	 nGuck3Qh+sfxaLcSxBb3lwYNuIkLHNPOWvUHa8tncdTexgWDmcyV5eOuDIQ1Iva0a+9b9
-	 E78sQjZ4uRRzV+Q2sQuymo3LFoLhDpp353DJpmdgXCRBoTndJpMKolG4Rs4HpsfdXIuf4
-	 v9fXxW1qwvabeZzjM0W4BKGiqTdtBl6c/0/jIdmvnM62irTbw6c1kGgnrqEumgec9wNRD
-	 j8uVfP2GqqV7WIkoVo5wHZ0D24p8glUvRKpoyLdP8bp6jX/plZfZxmNsbzkgOY0PUzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311911;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WWpE9yn3EJ4CQt8UqlbcYOResri+enfTE5E3juhPG4o=;
+	b=cNLFI2y+LTPDr68Gwhng/FOWRdRRW3aqJZcQAHDI2ZuwHL4pk813xQ3TFbN+gLqIcctf
+	 w5XpU2mDx9ptTzbeXMkP1P3nCzl/BUYW222U1Ut2ZCYX7TDtvsQerQbb21m+nTUZ/qZSt
+	 gjyXng46WjMvZPnt+TZJgA2MZsapFHSODhfgN8QlMOu4c59072XgoVguXcsqPmA6P1/d8
+	 pik3yg+Aev6v2Of9aYRlhc6SlsxtXRgMh5h6jH/wnFMVSwXqke9XqduCiyJwCS11Wu6w9
+	 RORd67OWkfMkEgDGQYxok50LHae686G8AlaiyC6/CwEuVk/4aqvWJaGnpXnb48AWYuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYtQFvIP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="nlYZZ/eP";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D030606A32F;
-	Thu,  3 Dec 2026 15:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794A4606A32C;
+	Thu,  3 Dec 2026 15:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794A4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYtQFvIP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0461F0089B;
-	Thu,  3 Dec 2026 15:31:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311887;
-	bh=ylIREuQpDe4vaLqJQaUBqvAuRd6gT9guJd6D3d30kC8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fYtQFvIPQgUfueu26QuyHtufuxqjOyRzotrdEJzhkvtOpksDdX1aO1ssFPrx3PFfC
-	 WSnBDgMCQ+F9J5q+0OCHinBMd2faBh94+EKFi1glEAtYC5e+8M7FmAx84rPpZ+x+fz
-	 +rOX4HkDXfrYN97YPPVPxB33B0U7tNQg5qvJ69mtogt+tPx72oE3XBGiGwn8lKmSFY
-	 ENslhi+J8wlD7nrsksRNm0/aMcy8Fk6wJ/3DJy6IyDCkq1EYcNtSdG3hbiQSUq6TjZ
-	 62ooJGfL2H3aLXuldWJs6W8p951hJszju9U+1SdWl0Df4KoHPsTwSN/GzIBheyDdEc
-	 k1nIa4bejpRAQ==
-From: David Hildenbrand <david@kernel.org>
-To: David Hildenbrand <david@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>, 
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261201191644.44219-1-ndokutovich@gmail.com>
-References: <20261201191644.44219-1-ndokutovich@gmail.com>
-Subject: Re: [PATCH v5 0/3] selftests/mm: skip tests when FOLL_FORCE writes
- are not available
-Message-Id: <179631188467.8564.10584230986448999983.b4-ty@b4>
-Date: Thu, 03 Dec 2026 16:31:24 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nlYZZ/eP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=WWpE9yn3EJ4CQt8UqlbcYOResri+enfTE5E3juhPG4o=; b=nl
+	YZZ/ePdOM/WciaLTcgF6/IxtUp3F3uWsiD01e73wQRjSQ6jzeTALopG2dFMx+XGw+RMGzyiqVVD3S
+	ZPH6JPHtveiJc5BhhSy+SxQTB+MaqAqyepW1SW7kLZttE3mHZnDmz6v/dvBpVGzjwvTsvs9rmmQTL
+	04XgIdhENsormE4=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xZ8mG-0033Qj-OI; Thu, 03 Dec 2026 16:31:20 +0100
+Date: Thu, 3 Dec 2026 16:31:20 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Cc: Linus Walleij <linusw@kernel.org>, olteanv@gmail.com, kuba@kernel.org,
+	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+	linux@armlinux.org.uk, luizluca@gmail.com,
+	maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com,
+	gusfmora@gmail.com, kuncy7@gmail.com, fabianotassotti@gmail.com,
+	gabonpivovich@gmail.com, contact@c127.dev, o.rempel@pengutronix.de
+Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
+Message-ID: <4ecdeefb-2f59-4b7e-a697-9bc9bd57f327@lunn.ch>
+References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com>
+ <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
+ <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
+ <c4502673-8701-431d-8ae1-16cb25a163b6@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,48 +71,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c4502673-8701-431d-8ae1-16cb25a163b6@yahoo.com>
 
-On Tue, 01 Dec 2026 22:16:40 +0300, Nikolai Dokutovich wrote:
-> A write through /proc/self/mem into a mapping that is not writable needs
-> FOLL_FORCE, which CONFIG_PROC_MEM_FORCE_PTRACE only grants to a caller that
-> traces the target.  mkdirty and the ksm PROT_NONE test then fail instead of
-> skipping on a distribution kernel:
+> Hi Linus,
 > 
->     not ok 1 write() failed
->     not ok 5 ptrace write failed
+> Thanks for the heads-up! 
 > 
-> [...]
+> I definitely don't plan on splitting this series any further. At this point, 
+> I just want to get it across the finish line—I'm honestly exhausted
+> from fighting the review bots. That said, I do understand why this happens, as 
+> their feedback is often valid and catches real issues.
 
-Applied, thanks!
+It is a common comment we are hearing for bigger patches. The review
+bot is probably slowing things down, more revisions of patchsets, but
+the quality is going up.
 
-tree: mm/core.git
-branch: core-7.5.misc
+It is hard to know where to put the threshold for quality. "exhausted
+from fighting the review bots" might drive developers away, keep
+patches out of mainline, and without even basic review, the quality is
+worse?
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+Hopefully with time, developers will gain personal access to similar
+LLMs, and can avoid the loop via netdev. That should speed things up
+and maybe lead to a more closed loop between the LLM generating the
+code and the LLM reviewing the code, making less work for the
+developer stuck in the middle.
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[1/3] selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
-      https://git.kernel.org/mm/core/c/39aeff5a
-[2/3] selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
-      https://git.kernel.org/mm/core/c/cef3c46b
-[3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-      https://git.kernel.org/mm/core/c/fd420b6f
-
--- 
-Cheers,
-
-David
-
+	Andrew
