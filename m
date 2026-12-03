@@ -1,90 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311233;
-	b=qmDRKLe7BY8RbPXJ39S7Xd0haoaGCneEYPTa57Ygb4vYs9VSJn9EdQvtlvT0/KOoGQM7
-	 WmFy4NPIYQD9BoHY4YZuTQoqNtkH3GqhIcXFqMvjt1HR1R4V2ZSDyuVUWl9dR41J9G0SX
-	 JY25FebEB7RPAPVENC4cjFKyzGlF5b1IIHUqkCzNaxusM4VPEA/vRy7EBddGKKJnGqvRp
-	 k4I14zoa3RYetmbf80H0RDbXKTCb6JK2gpqoKqYEzwDLLUO0MCuasv1lO9XhrgIPz8mEz
-	 hRyTQPaQNDRgGMUjd7hU4P8Yjam5JcmDhZKyblkVrWxcQvGVDOP+BWXAJMCfdwDeTKQ==
+	t=1796311236;
+	b=iDZLZuQSvQ8pFJAgqr0uc/EbsN764IwwkGntt4Qxdr28gkuL3JrMndv7vUlwSMaC/X4V
+	 1AOOb/Djyufc3fAmKEOVN8abh7J9tIXGeAt8rIaUB+n1IwND1zMGxZy/CkRx4Fuua4mU6
+	 BuyleoOmIvLgj7RK0d22XIe5tWLehs1W0nyiURT/R7XPQqiRfd6fZ2PQWmtIrGnJb1bZz
+	 8LOxbMa0kgL8YnDwQ1HJefP/1mT+7Scs84/oNyJDbH+Wtre+IAZIvjFes+3ii/roepnIA
+	 zS20KFBHi+jz26R7omhqgkpVufZp1cBjNRS/KAqG6vz4aryvE6r+IZR9M6GTsvZh/tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311236;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=U35OnhgNb/PjEyt860DczofaOSU26qMloXPtzvCMMm0=;
-	b=b8WVhvEp9JsOCmRvHpp8O4e6dLXJV7um/CxAu3dmKWEDbkvbPFQDakbP+Hdgxo1kFjP+
-	 2fno2+NNy3XzKFzH1VCMMz27lNf1kQXbr8iCcMzM+plMR7k8ZuCYX/JhtYWN0RPhjaN+X
-	 QQIjmRNKJEz7uoOVXNPXDczrsOLgglt9o8DSVQb+Iwx8kz2PQTFLI3FEEOphAgpCDO3Eg
-	 xHCro4VZDJSxHnRghxCQ4MVx2NK8gfWbEXVbyfRghRGlLwj35r4qJIapgy2omMs79ENFg
-	 fXsuyIGGS7SPyz6dKrVcbr/lQR1tgBRw5dDS16wxxZfRabpg1wf/+p6r23OaTB8bSmw==
+	 X-ADIRuleOP-NewSCL:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=L2cQ9pUKgRqcspP0gHwN+jzZLbqIw6LlAu98L+awuLw=;
+	b=Cu/WNqCJ9xkfegram/r6x7zMifg0owmp1HVILzcU0iBT3h+Sb9JjcqNCm9VyDqviKf28
+	 J+KbK8fkBJDJ9ZGIFSVaGMW/l64D0ziJ7p8QU/5p/OgDkycw5I2HpHL68KyymKXKqPsnG
+	 L2vedI7eeyagcM0okTvccMYnD5VZ1QDx0CXwRaoVauDPiCAo34XsF6jAFGbHlIf6TBtIC
+	 r5sBxufpJFCMj0kI7cW9l4sRJQe/kSe+FXivTxwbqfYLQQti5DMPlTc3WX8FQfpu4Xij4
+	 KeM76ZLx0s8wM40gOhbwJbGX7Zj8myWtty4qWR1lG74A0PxwaKRv7RVIW878WaUcjMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=RpEGSNfV;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MFTkq0bf;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=IJ+axlPY;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Y6+ZbS0C;
 	arc=none smtp.remote-ip=148.163.135.77
 Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4719D606A33C;
-	Thu,  3 Dec 2026 15:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4719D606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C333E606A6B9;
+	Thu,  3 Dec 2026 15:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C333E606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=RpEGSNfV;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MFTkq0bf
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EuOKS2235773;
-	Thu, 3 Dec 2026 10:20:11 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=IJ+axlPY;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Y6+ZbS0C
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtPN3010760;
+	Thu, 3 Dec 2026 10:20:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=U35OnhgNb/PjEyt860DczofaOSU26qMloXPtzvCMMm0=; b=RpEGSNf
-	VBeu3VFQiAGCjwruf0+XsiAPwuM3vJ1xQdbvCXgaKJzNO5zpU1WGemdGbVRGLrIC
-	9p6TukrMcbfuoh+8VlgeIIRTv/6ZnOlRXboA5ryY9FtCUGjbvj03odggQKfSO92c
-	53gHH01NL+mV1bklbnDJsFwXxvmhYfYQtR04cYPjXFus6mvOrEAy0OouB1mSGsAd
-	6sB7S304KDS8pyI/sK0Z+J/tv67xeXsdhnBvmgzn5KLkJpma222lDm4bGW4OvWtO
-	PBh864FqQQSOVOVJHrBJDi9q3KD5nQMfFjmhbELaY7ry1qZpEelBAzzVNHR8dpHJ
-	E5wbilBGCv+5hFw==
+	DKIM; bh=L2cQ9pUKgRqcspP0gHwN+jzZLbqIw6LlAu98L+awuLw=; b=IJ+axlP
+	Ym3d4V/WpRWkDpp/tswWUdh4yuS0mB2e+FpzT8vbeq6UUZ9Yv5ZxQaFWI+5iyvG+
+	ji77Hw4oqVZ+DFvUyd2iVp/gCMvH+goPqn3iOIk2r7HxKdYlO+AYDNQUyUtHfQTp
+	Yamb5pmoEF9ceMhHk16oTMlJnBUFNbd/54eCHEj0UJl3Mt+9hkI7sbfT5gdYvAUW
+	D5dm8OkO+l0Ti7k2vZtyGWAOx5xD0rHAa3K0y9STiWchWyP0i0jYXTfm8WlGtf2C
+	Zu3gBVQ8TH8oNDOvUwarIFhrTTr2vxAYMo9KNQWmfXeq0vWm9n/I4cbKTFYFJoRP
+	KCAZpXwfuUpHUdg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=U35On
-	hgNb/PjEyt860DczofaOSU26qMloXPtzvCMMm0=; b=MFTkq0bfnE7LtoAJeS+Bo
-	SHBCXLr2ILK8jIPmpw0rUHQxYoESmD/Cmpi/ug8YELLxuRByvty+e0/XUr+rLDwR
-	33hr/hkzQdQziFRa4LfaPom7pPC9SFB+/QPM+1NNKOhVdLSH9IBnIDK3QQbnguSu
-	sNL9YpRCSbZn5MgxRG+wU+u56AKd0IbeA9/wO3BjcNx0m9OApQxq+APAYFT93A5e
-	Fz/u2uYIRoxfutCrDGUfomttaUNSI/aw1IYYG4MiIkd3QXSDWpkXeXwczGaGcvre
-	QFLH7Szf9kMk2XdpBzuEHVQlkHtXx/4GCfd6oz4fGmqZZeJ/+iaqR7d7WGPtiBqM
-	w==
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=L2cQ9
+	pUKgRqcspP0gHwN+jzZLbqIw6LlAu98L+awuLw=; b=Y6+ZbS0CTE5X2QHHeJ36F
+	yLhGDwplXxjnLCPBQZb9TgDAGVVxPsQ5uiUtfjfNOCLXNg6bApdVHrWxKJ4s7VdL
+	XIRW8xv2nt+3eSEOzlTmxTb781g2Zi5kUiAyRLVeR6owrrQw2Hf7rLeuTXMevLkQ
+	qXmGrBMfbrthyDZhITc3tndZBpK3ChNzYii3o9QxTP39aIJPjoIA58lzPqowNWJr
+	sPzwwCMx+B6YtEj+DAQSQwS6qE8Zo7/ILNJR05a4jMJR3lzBoWehbCRSoizkRC0A
+	2uerAKOEfhQ/HwJoJWcyhHz2KAeQnPALwZWdl/area4EAOn8qArW/A/xaeOPENlc
+	Q==
 Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4janpc6duy-1
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jac7a9867-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:20:11 -0500 (EST)
+	Thu, 03 Dec 2026 10:20:13 -0500 (EST)
 Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKAwe057961
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKCu6057964
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 10:20:10 -0500
+	Thu, 3 Dec 2026 10:20:12 -0500
 Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 10:20:09 -0500
+ 2026 10:20:12 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
  (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 10:20:09 -0500
+ Transport; Thu, 3 Dec 2026 10:20:12 -0500
 Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOl030373;
-	Thu, 3 Dec 2026 10:20:03 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOm030373;
+	Thu, 3 Dec 2026 10:20:05 -0500
 From: Janani Sunil <janani.sunil@analog.com>
-Date: Thu, 3 Dec 2026 16:19:42 +0100
-Subject: [PATCH 02/18] dt-bindings: iio: adc: ad4170-4: Restrict channel
- inputs to valid codes
+Date: Thu, 3 Dec 2026 16:19:43 +0100
+Subject: [PATCH 03/18] dt-bindings: iio: adc: ad4170-4: Allow running from
+ the internal oscillator only
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-ad419x-release-v1-2-18578ab50524@analog.com>
+Message-ID: <20261203-ad419x-release-v1-3-18578ab50524@analog.com>
 References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
@@ -117,138 +116,84 @@ CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
         Janani Sunil <janani.sunil@analog.com>,
         Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=3888;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=1664;
  i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=kgMroepWvmyCle2Jsb/Uwyw/tVcHlpPSOPlHnESUCuQ=;
- b=i5MamezVfVPSFOmIjHfiDdKv8W/GXadCtg56oABLejOXI63EfmWVyzg9Cx5C8lUPu8id3oICx
- YW69LPfR09yBzkrZvp3dCnEacPHvV9ooFfBbLYK0DouLaQx6eh6vYR5
+ bh=YAgAx6LPt/qL4j6FCpfirviaUPDeiQqSQH3AJhSY4gs=;
+ b=sDyCgxdW4SjG8ExGb2GrsEesiKAg6NOehA+jIm0xBSnYap/SCsyKHzQO8uziqONto48dPw6pz
+ OaEoRXUCV1iBVIHvdrXoHmr3OmDvrBnsJ4vhqkAVh/HcJatsNooRhPp
 X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
  pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: oSbrVrSf09kgFKXlcfx6D2aISh9FPc-A
-X-Proofpoint-ORIG-GUID: oSbrVrSf09kgFKXlcfx6D2aISh9FPc-A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfXzNsz/mVIki9S
- wMF3D4e7cB5RG07muDOtzx8UeOO5OhN6kHOzCiMLNmXvIhLej81V4XUXTDkMCAsJq0QxGgNBIG1
- X+W1yNGrcWCWkzcMTbC9RA7uX1iIhngFDhn2Xdhcoyw3n75FI8J0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX+OuULjL/21+s
- JFYMnF2gm++JtgI1H3Wh8Ysd9jKr5EgIbpzvOvkFTMHpKu2TenF6fLpYiPpmtvkv4+Np/CXY6qJ
- 4lRBYqre/hJVT42i6YcmXSGzq31V4edijFEz2unv7pCxYlR9W/tXz0IY3GYGurYOPUW6KO8lbER
- V6vQUo8nMLxOLTaxIEQHiAuxdEx0jEX9ZzQj9yXlFMadgONKze7y+1Q6l5PFeYZ8f9jfONeJjTj
- ErPJzmJaQkZ1i0UEkPQuU8LxYwRvSHu9FPVeyfNFd8UT5QcRKCHum+KtB07Rqkmwoa3k7te+YYA
- Z/OTl4OHEv8N8LJykvJvorS+EgpZj9N9+5THMj3YEBl3yPlCjRyuaBBJXpX6sCxigntOpfWsaO3
- PdcjGfCj9iWliERS+HTqkU6H6ZoYvfQP9Tfr7Ds1L/BhMQlvFecKsuGElYXMIyZheMIYJEx6HEG
- cGfZAkEq4K9xIcwpw3g==
-X-Authority-Analysis: v=2.4 cv=X9fHu2Te c=1 sm=1 tr=0 ts=6b1188ab cx=c_pps
+X-Authority-Analysis: v=2.4 cv=EvJHPicA c=1 sm=1 tr=0 ts=6b1188ad cx=c_pps
  a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
- a=GBJdYiTSo_XtMmiNduIA:9 a=QEXdDO2ut3YA:10
+ a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8
+ a=tP_uV4iHDK584_8jcbgA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX52VE3BU85HFt
+ oDo8/qjK8I5ePEBVrFbEhIpXMkqZYgrxs3LDn4VyQ5D78HGd7OfI4s9o9tbv/+aQJ7IdjfW2ct/
+ wS0eAb1Y/fe7OMWTQzRX/k7JLMZTCLqhrcj8uCUrI/zXFhf0ip44oXLkvPxzKt+3dJzrxIFoxF7
+ xxh+wj1Gttr4lr3nh6AQQ+sbKMdCyaxkHwzwN+4hFSd+hMRV0DBOCruSyw8yIvjfubXIppxsmtT
+ c+HvC4xjUEB5XFb4p0ToxV4yZjBIbF4znK2pB8xUt8ocpdqx+ErR2w4WT36wYNIGjy0M30m7+/V
+ Gjg2NmhPwLgTlgZkspwjTuhTH/BceuRJeve0YHVs+xF/9NNxScyd7vVyZ4EHGG3EeTrgRk47888
+ sBc55xvAo0pwmV8IccGdF1MSkpbotqHbJ2sKkkYWkhw/EKQsG5lpgtuVF003xH/ZV2aCY7V14o3
+ 6BMqWbKWSKRd90z19dw==
+X-Proofpoint-ORIG-GUID: umeeyD2Ucuir-Yz9eFT3tg7lpR9bhbwo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX7660r6/e7m14
+ VKSf/z+oD99BdQcO8O2lN48EN4LUdGapauezyK3QkYvWPdrVBippumsW33ZhCv38VbhWS7EfGyA
+ NSjU0eBmFHMT+78/AG4QnpMbbE/CTBth8WIKLgaswOYCiHUQA5YD
+X-Proofpoint-GUID: umeeyD2Ucuir-Yz9eFT3tg7lpR9bhbwo
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 clxscore=1011
- spamscore=0 phishscore=0 adultscore=0 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030061
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030061
 
-single-channel and common-mode-channel select the CHANNEL_MAPn AINP_N
-and AINM_N inputs just like diff-channels does, but they are not
-constrained at all, so any number passes validation. Likewise, the
-adi,excitation-pin properties accept codes 9 to 16, which
-CURRENT_SOURCEn I_OUT_PIN marks reserved.
+The binding requires exactly one of clocks and #clock-cells, so a node
+that neither takes an external clock nor provides the internal clock
+output is rejected, although the driver supports running from the
+internal oscillator without exposing it.
 
-Apply the diff-channels constraints to single-channel and
-common-mode-channel: AIN0 to AIN8 and the special inputs 17 to 29, with
-no DAC output on devices without an integrated DAC. Restrict the
-excitation pins to AIN0 to AIN8 and GPIO0 to GPIO3.
+Keep the two properties mutually exclusive, since the external clock
+input and the internal clock output share the same pin, but allow both
+to be absent.
 
 Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
 Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 34 +++++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml        | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-index ef5ca2ed8210..90ca4e39c216 100644
+index 90ca4e39c216..cf4064b4def9 100644
 --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
 +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-@@ -153,6 +153,14 @@ allOf:
-                 anyOf:
-                   - maximum: 19
-                   - minimum: 21
-+            single-channel:
-+              anyOf:
-+                - maximum: 19
-+                - minimum: 21
-+            common-mode-channel:
-+              anyOf:
-+                - maximum: 19
-+                - minimum: 21
+@@ -231,14 +231,14 @@ allOf:
+       required:
+         - interrupt-names
  
-   # Only AD4170-4 can be clocked by an external crystal. The other devices
-   # have no XTAL1 and XTAL2 pins.
-@@ -283,6 +291,20 @@ patternProperties:
-           enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-                  26, 27, 28, 29]
+-  # If an external clock is set, the internal clock cannot go out and vice versa
+-  - oneOf:
+-      - required: [clocks]
+-        properties:
+-          '#clock-cells': false
+-      - required: ['#clock-cells']
+-        properties:
+-          clocks: false
++  # An external clock input and the internal clock output share the same
++  # pin, so they cannot be used at the same time. Neither is needed when
++  # running from the internal oscillator.
++  - if:
++      required: [clocks]
++    then:
++      properties:
++        '#clock-cells': false
  
-+      single-channel:
-+        description:
-+          Positive input of a pseudo-differential channel. Uses the same input
-+          numbers as diff-channels.
-+        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-+               26, 27, 28, 29]
-+
-+      common-mode-channel:
-+        description:
-+          Negative input of a pseudo-differential channel. Uses the same input
-+          numbers as diff-channels.
-+        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-+               26, 27, 28, 29]
-+
-       adi,reference-select:
-         description: |
-           Select the reference source to use when converting on the
-@@ -323,8 +345,7 @@ patternProperties:
-           Analog input to apply excitation current to while the channel
-           is active.
-         $ref: /schemas/types.yaml#/definitions/uint32
--        minimum: 0
--        maximum: 20
-+        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
-         default: 0
- 
-       adi,excitation-pin-1:
-@@ -332,8 +353,7 @@ patternProperties:
-           Analog input to apply excitation current to while the channel
-           is active.
-         $ref: /schemas/types.yaml#/definitions/uint32
--        minimum: 0
--        maximum: 20
-+        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
-         default: 0
- 
-       adi,excitation-pin-2:
-@@ -341,8 +361,7 @@ patternProperties:
-           Analog input to apply excitation current to while the channel
-           is active.
-         $ref: /schemas/types.yaml#/definitions/uint32
--        minimum: 0
--        maximum: 20
-+        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
-         default: 0
- 
-       adi,excitation-pin-3:
-@@ -350,8 +369,7 @@ patternProperties:
-           Analog input to apply excitation current to while the channel
-           is active.
-         $ref: /schemas/types.yaml#/definitions/uint32
--        minimum: 0
--        maximum: 20
-+        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
-         default: 0
- 
-       adi,excitation-current-0-microamp:
+ required:
+   - compatible
 
 -- 
 2.43.0
