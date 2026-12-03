@@ -1,109 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312621;
-	b=u2u8HhbIeo1ZEycMiSJdI5juNvm4DCOcr8aQmRs1KbY2x5FDHpKocxB5HDQYIK+jXRRJ
-	 C63lfGTBLVY5SvPBXEkithDTlE3q74Icg4a5i+osPfdygE6OVQSg5CG7G4p03LRwrgr+g
-	 WTn5rmh3KZLntCYTN+IU8Mp/vZYynubK2LNRvqmsjahOjytvrMnR66Gnom0BOPyapg08g
-	 6EKr1O3k5RZtbJXjBvnw4MCLCw1POhLRKhwr9KQeg0Q/+UUM/FsH+W7KkcqQpqqr26mYh
-	 dSKUNaqvIV4B6ePK0uh8yXpAmfNNEFggTH1MKGZd5pDWiyME1OXgzbDViP+dQznMCeQ==
+	t=1796312659;
+	b=dKGuy5ioyai2YXrj3BHoJpu0TeimTjmnYQkbLxnm/zjJp/Zc4bm/g1O3EC+2MVQ245mP
+	 qCRJThXFat5mh0Vi52YCOa6UgZDWIhIYDs8R5zyQaVRMTC6I6N3K6jMUlGNt9g7J0OPLM
+	 18oZUlWRpNPk5PxwmMPsIK8OdkMq96JKOAs1HZ22VGjUDsDFgGujYsDLQyF/v0mMATOfY
+	 y2/sqsKo+GIKGIWjdhGPxKvhEsJzVfEx9oAe67TU2dyci40+K4pL2rzXbmbvherploPen
+	 ZTtzUj2Qb6e0tX2oLAADQTTVUwOzRF6nHubmlJZSgd2c169WK5F5i0qktFJ+tPZHxMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312621;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=;
-	b=OUsVNpbk14S9gdmbD4NemLElbPRcBuy8ILNvIAWAA+0cd44SIrZKfHAFwQRjGZXiiAbb
-	 Qs+YndYXhdvOJXdHFeaqk1uiIGNUHLHgB9uI5QvNM31C9OQegrLQv4QBQx6btkQQQLtkg
-	 ubE2grN7fy42ay9DymvWDpzGe7IDeqmFxkoZviK6lHUS//8JbcTnJQ6A7G2UY3R7MnWm+
-	 nr3e4GEQICugzpIU6z78CRLbfn+cCxBmK/Kr0VWqIWl182MhodROv9DKAACLI9EKlGEai
-	 U23BSaeDJ3mpCW3yGK2duQL+MzDH94Oug1k9bmqD1OJS7I2P8ZJwkqbNjx23f1y5tRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+qJv8HJLE8ms9J0FjZYkbDzUhM6Y8BmrcPrU7ohBsbU=;
+	b=uS7E05sgBYugSHqXKLKr0VxeMBiThstiB5MfZtQiN4utIQwb15DLUeZoXp3zNlT1PNoq
+	 aQBnPLKX3M8IQgnO9rDjpaIETc5lodcH5E+vjPsviT8B5Ped9fq99M3NPpiAIAgjDZsUM
+	 tWqRme0zoeG0Tb2lbhyB5ZpD3ZmM0nYodyn/vn52zDLJpnGZ3fwnLK5HWSrLjwdXQwJdD
+	 y6MAPwCzJLUMAhHnUU0ECFuLSW+ULre2sAuzEeHdyeHheqV1c30yxgDUI94FnryOFgxLQ
+	 qmNrOL11GXj9FXWVboKL09grDYUBYOAqIf2n2pOHZQAfO0RiCKD+JdzfwHAjcTIHb5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=gCa4xKon;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B8D606A322;
-	Thu,  3 Dec 2026 15:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B8D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A127B606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A127B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
-	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
-	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
-	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
-	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
-	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZ8xd-00000002DVm-3LRG;
-	Thu, 03 Dec 2026 15:43:05 +0000
-Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
- WARN() in __cpa_process_fault()
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:43:05 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=gCa4xKon
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b59dfe466bso8348076c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:44:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796312658; x=1796917458; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+qJv8HJLE8ms9J0FjZYkbDzUhM6Y8BmrcPrU7ohBsbU=;
+        b=gCa4xKonmOU0d/vpGCKzW5JpA/VBCl88RfE03zzSK0CJ48Qdz8MLpHpkBA8ijgPHRw
+         vPtWfnLckaQiSR2KhMbsNnp9OCS+uHGJQdZV8sfaZSOxLxKxuJapElbdbzSlfHWbtiJ7
+         0Qqtazrksn/nTovCD9Ibi5bH4pI5GWON1QLibU5sR5zezhSewnPQGa4W9dxc1aJro37C
+         DDwTWfOh2ion2ZdSG9EAEOGcMHM9esbIhRoPRFFftvCIUvnUsES1aDOTwzXHxQ/OAbS3
+         pDZKcG4xyJn4zPYFRBqdcUEpS1nPoOX4lDSLbEdjl3qgSBzGzeJa2Fi3N53IK7ygK1CI
+         X0bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796312658; x=1796917458;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+qJv8HJLE8ms9J0FjZYkbDzUhM6Y8BmrcPrU7ohBsbU=;
+        b=GdccIvRNJiDh7B/rhs3mYP8gL7k2YCGGHDbMWO8zKxbt5gqw4fGcvBRB7V4kfS+rMh
+         BHIc2ONJwgC59GirfsqLrcSPZkTYuefDsLodNEBSP3DM3F2LOmVkpj06iDT3kfN5xMuB
+         ix3MVF94HoxRoqIJQ/dtCK+GMkGqkWxG/5P/Uo+mBx/kqaPzpbsGDnSpcqAlqdfWOQSN
+         XHWoXjx5Zw1Hg8eET74ffkNCiWKDSzbGWWj/+9ju4V6v2gNQloNksJJnBs80acnKnhGa
+         TByL3x0OGRMR9W8wHJdO7mbtioA+gUFlKiikazus0lvioS63CnZYbLcpz/6KgbK7S5eY
+         VPCg==
+X-Forwarded-Encrypted: i=1; AL+hErFvc3ZaDEyUUgA0fqmDfR8MbXQccKksXjmoQfiqsvHevIKjZEA1L/yRpCVqfcqoR82SaDh7le+SZwmYuCA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fu12RncjLCK5Ab2zzkrXHX1mvAMwUuU1XtYhM1pgUiAJ77cCW
+	e8Q6MlfiWsILGGQ6o4iJ6b7KiAvRzq3VSpxYmoJBB23H1ogPkf0y5Xrh+473bJIeD4SJ5ctPfha
+	/KbMX
+X-Gm-Gg: AZFdTZeVNOUO74IAnF3/5rDccHrwcXzGh8V4M6tjVavz3XvxaSSbW6xXFbSLK7TtYuY
+	B722yIHp61uLA6G2NiKtIfdUiA55sK34wtFK4n98QrVcRkzmGLo347miE2zPU0F7eTzmFK54Ddm
+	e64s8BBU+uBuqFuD5UDQxypAE1AStdbyoRF2GXeRJvp8kA2ny4qaxo+HSTDILnatch6cC2TBTtC
+	Zntarz9i3hxiob6o/IKsMRhA+z68btDVjGaPZmW8GPZHbWz2OYtC+XrXWjJQaSTjV7ABAEmUijV
+	LaB6c8Mft9pjctE9F9ijW5FSkgdDXoNcaqfB9SeE1jenYd/Kemp6mJmjg+QAuSedGR8IgCxcVRu
+	guYuV/iKxu0Jg2kh2oJYGLOqrdYgsarkOqT1v0D9PiYLWw+GokFn6WsVf1dPjfoxJaOe+Qwp3mc
+	XbCvDpW9Mog4+rhmv3UGjVHKSn40tgJkH9y6Dkpri8TrrRa3EDz+A/RhIqb79scTt8XrVjzmv7L
+	sqNCB4q9pmc6tUs7pqWZJCD+rL/hNNM6vaLLL/DuWJISsRV95orHbDV/SNUeWkQAPNqHsB5iHoC
+	CxA=
+X-Received: by 2002:a05:701a:c9ca:20b0:14a:8df8:56c5 with SMTP id a92af1059eb24-1b5568fbf33mr38213057c88.26.1796312657404;
+        Thu, 03 Dec 2026 07:44:17 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm100450288c88.3.2026.12.03.07.44.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:44:16 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZ8yl-00000006mBI-48wZ;
+	Thu, 03 Dec 2026 11:44:15 -0400
+Date: Thu, 3 Dec 2026 11:44:15 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>, GONG Ruiqi <gongruiqi1@huawei.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH RFC v2 2/6] firmware: arm_firme: introduce arm_firme
+Message-ID: <20261203154415.GD1074888@ziepe.ca>
+References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
+ <20261127-firme_interface-v2-2-ab88b2d0b4e0@arm.com>
+ <20261202164941.0000329b@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,17 +111,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202164941.0000329b@oss.qualcomm.com>
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> WARN() prints its message at the warning level, so the KERN_WARNING
-> in the
-> format string is redundant.
->=20
-> Drop it.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+On Wed, Dec 02, 2026 at 04:49:41PM -0800, Jonathan Cameron wrote:
+> > +config ARM_FIRME
+> > +	bool "Arm Firmware Interfaces for Realm Management Extension (FIRME)"
+> > +	depends on ARM64 && HAVE_ARM_SMCCC_DISCOVERY
+> > +	default n
+> 
+> Unless something else is forcing things, everything is default n so don't
+> specify it.
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+It is a helper "library" it should be a hidden kconfig selected by the
+actual FIRME using subsystem drivers, like attestation and TSM.
 
---=20
-All Rights Reversed.
+> Use the enum you have so we match them up directly
+> 		[FIRME_ATTEST_SERVICE_ID] = { .dev_name = "arm-firme-attest" },
+
++1
+
+> > +/*
+> > + * FIRME version encoding
+> > + */
+> > +#define FIRME_MAJOR_VERSION_MASK	GENMASK(30, 16)
+> > +#define FIRME_MINOR_VERSION_MASK	GENMASK(15, 0)
+> > +#define FIRME_MAJOR_VERSION(x)		((u16)(FIELD_GET(FIRME_MAJOR_VERSION_MASK, (x))))
+> > +#define FIRME_MINOR_VERSION(x)		((u16)(FIELD_GET(FIRME_MINOR_VERSION_MASK, (x))))
+> > +#define FIRME_PACK_VERSION_INFO(major, minor)			\
+> > +	(FIELD_PREP(FIRME_MAJOR_VERSION_MASK, (major)) |	\
+> > +	 FIELD_PREP(FIRME_MINOR_VERSION_MASK, (minor)))
+> 
+> I'd just use FIELD_PREP / FIELD_GET inline. These sorts of macros
+> often just obscure things.  Only introduce them if they save a lot of code.
+
++1
+
+And if you do want further wrappers use a static inline function.
+
+Jason
