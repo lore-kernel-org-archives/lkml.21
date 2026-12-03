@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286512;
-	b=VP/ViMje+EB7RLiDoKNH3MLV10K7wxHM+RK7UQ+H7Q80CEe6tWo3wGBb3Eu3KMERPy8F
-	 aru0uvqA8FS7tUnptBKwyn7nsX4lCO/wcekby+5BL0FwAQsGaNUTejFtvGEF51nfz8V5D
-	 oPlqOix+NBCCOg2DtoM4Og23FoL1GFyuE22T8a86A/xVY4i/gyJXTRWpgU6WTC/i/kK5h
-	 zBIs5uQRFW11ciZubj/3bIY2oHNM8QCsgW11lx7kN5oH2uHzNtqoEOOw5bmAW1mW9MRcO
-	 W6UAkLaV4ik26hpLld247BCl5Z0DTeQe13dIr1auOCk8GbcJkvffJAw4SKVbYvVaQzQ==
+	t=1796286514;
+	b=l7sp/Ed9yPayYB16eMLpnnvGDF/C+TORkora4Tn0QIIdAsBuXGM6G0XwgZyPdldIbpKU
+	 3x9LtsklidVeqnYtMMonT80HlCwF4edwn/3sLJEPrzRr758zHNg2RuJDlKPIl9QhH05f/
+	 DO3SJG6fPuJJe3rtImQ9cXy+fNXglMeb1u0tFDC/+sSEqnmsFwBgXcyAxlyXd0JsBKR5X
+	 hLxFQ6BXJDweD9xCGUtNMCXday9/NR/3rPF0CHQ0nAEh0M7pwhXQE3QFtogJBcrkhCo4+
+	 Fhzo3M427W6AvoYr1Ab8bIDx/1XEFFpGUkdP80Y+zuKZErZnetaU24xtjZevxf4xUJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286514;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OHHxTT/9Y1B1h+0FduedyiG8SGRCgh37xD+Uk3cWjVI=;
-	b=ScI90n63VpOoulqmBX5j1N1mBKKrCKmEaYRdi5r7H2Hx8VTSVflN64m448n710V7VIyb
-	 qZM0t+qC40GzYfU9YTveeoJF5Uap7wu2NW0QsCVJWnMw7nkx1UlHKr28zKwaZm8Ik5CwH
-	 bvcUAQrONqVQlpalyn6yyZjWgh4HxgZTz+oGPPyGqCJbFI1az7+TfM2Aqy3HfaBgNNQuX
-	 X9flotreAf+B2qfypDqALwPF9w14x032FwGQXO87ERq1uGL53y0IfcZhwI8fU6L2RzwLq
-	 tBEHd4cD/Xw7VP8JjUOEUd9d4GRO6qYBdcxYICxgVsL3tGHgZpqJmsFYenkB9IBi+BQ==
+	bh=vrpjkFn4uASjMhVXaX9h2624Q8OBVNqc9UUECUQvAUA=;
+	b=xbEuBSppSR+4I17nvTOTmtCJ1Shs+gbSKp0+7yxY1TxeNfkk97cxG4+5TJD7Vj3y0Ii6
+	 LwWGnL0jQeDkljtQV2TapUnrbdTqri3RtgqBZ7R4Vfb8rKSDiPrG4FBOPLxkAm3E81DUM
+	 Q7LjjbYm/oRozsIu4aKeMUIuAGG1o1vuqj+pn2DgXPXF9isrzuFMCzHSWrxfDKqKWVX4O
+	 R4AWlR74QwnURHFoxzebh/95kQLv3LrrzHVWbJ65wkDbGgrp2AKWkQnz/6niL0Gn4Ey5g
+	 OsTERZeprkO8C2dVlmWf6Rpg2qjelrcoYpQm92ETZR8jLiVhOIMmKplo9c6PkbkgxyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUrnxMAe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="muog/fO6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE01D606A336;
-	Thu,  3 Dec 2026 08:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A91606A685;
+	Thu,  3 Dec 2026 08:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUrnxMAe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9F51F00893;
-	Thu,  3 Dec 2026 08:28:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muog/fO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9471F00930;
+	Thu,  3 Dec 2026 08:28:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286512;
-	bh=OHHxTT/9Y1B1h+0FduedyiG8SGRCgh37xD+Uk3cWjVI=;
+	s=k20260515; t=1796286513;
+	bh=vrpjkFn4uASjMhVXaX9h2624Q8OBVNqc9UUECUQvAUA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fUrnxMAeOMsrDhUCmm4lP7muhaLTNoysvbvU8P3aXXRPXL3LPRup+40+8ok/SySkt
-	 8736JRfk0EGQRR7i1JeDZYTCwLFcfqSdHGhW6ONNgCGyutvsgtBBTqVhGfKvHjfQrz
-	 ba/UVRWnuhu7KbCbW5DYP9ju3wmzznLWbKz71JOBqHf7ORew4h4/TelsVWJm5GE8VL
-	 qMHDysj331C2NMSCrK03Lqe9zbnlgdM2WCq94xBHA1xC/AcBmtHHctYwRSPw/bhVhR
-	 5QKxSu2gm2x/mqkimQAzucFV2zVa+jQiUfpDZ1BZdVWsbfu1jx0GBZ9xdK5IL4BfXK
-	 jI+xZMg9GuJQg==
+	b=muog/fO6Aufiin1qCY3pjBcKejCOFg/OPB5tj9WW2Uyggb2kwLkiU9T1KIUWEnKmk
+	 kw6rMoXmkpc6TrfTdM7z1Z9lyYoIjw0UYW4C+I4gQ4mkaU+9Js6AcUW/jqvUlUKiJO
+	 x8joPfzUpnuYlA9SxtZV1d7b6faBWA7s2gqPOVXz/jLrdJSUaybkF2D+vUtLguTOly
+	 qThHTqvCC0D1kDVcRvORm9j5Y4TSXIaq1ah8o/nZ5jJPAuKkLFeNGJJfhN81EKPZvE
+	 wtgshgX3tL/SlSjp+yssc1/0N2eFSOYFICFu6Xb845J+EfjP3HgRY0CGcnJdAwIQrd
+	 CneTIpsD5y35w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
+	Beleswar Padhi <b-padhi@ti.com>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>
-Subject: [PATCH 09/10] mailbox: arm_mhu_db: Initialise channel registers before controller registration
-Date: Thu,  3 Dec 2026 08:28:09 +0000
-Message-ID: <248005d026eba0c9fae441bf8032588ba85dc2b6.1796286447.git.lee@kernel.org>
+	Nishanth Menon <nm@ti.com>
+Subject: [PATCH 10/10] mailbox: ti-msgmgr: Return -EIO on queue error in ti_msgmgr_send_data()
+Date: Thu,  3 Dec 2026 08:28:10 +0000
+Message-ID: <8e455ea37e1e8b0f1d477ebceced8e622cc26ecc.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286447.git.lee@kernel.org>
 References: <cover.1796286447.git.lee@kernel.org>
@@ -64,67 +65,39 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mhu_db_probe() registers the mailbox controller via
-devm_mbox_controller_register() before populating mhu->mlink[].irq,
-rx_reg, and tx_reg.  A client binding immediately after controller
-registration can therefore dereference NULL rx_reg or tx_reg pointers
-in mhu_db_startup() or mhu_db_send_data().
+ti_msgmgr_send_data() returns int, yet on a queue error it executes
+return false, which evaluates to 0.  The mailbox core therefore treats
+the failed submission as successful, marks the message active, and
+stalls the channel.
 
-Populate mhu->mlink[].irq, rx_reg, and tx_reg before calling
-devm_mbox_controller_register(), while keeping
-devm_request_threaded_irq() after registration so devres continues to
-free all IRQs before unregistering the controller on unbind or probe
-failure.
+Return -EIO when ti_msgmgr_queue_is_error() reports a queue error.
 
-Fixes: 7002ca237b21 ("mailbox: arm_mhu: Add ARM MHU doorbell driver")
-Closes: https://sashiko.dev/#/bug/linux-2f1b809f-5c0c-4cd3-b99e-53265de37a3f
+Fixes: a2b79838b891 ("mailbox: ti-msgmgr: Add support for Secure Proxy")
+Closes: https://sashiko.dev/#/bug/linux-3733bc16-e5d3-42b3-b348-59454a5c7caf
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
+Cc: Beleswar Padhi <b-padhi@ti.com>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>
 
- drivers/mailbox/arm_mhu_db.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ drivers/mailbox/ti-msgmgr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/mailbox/arm_mhu_db.c b/drivers/mailbox/arm_mhu_db.c
-index 9f1c7bcfdcb4..c825f4ec43cf 100644
---- a/drivers/mailbox/arm_mhu_db.c
-+++ b/drivers/mailbox/arm_mhu_db.c
-@@ -297,12 +297,6 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
+diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
+index d2d917b53c94..531c027edcf7 100644
+--- a/drivers/mailbox/ti-msgmgr.c
++++ b/drivers/mailbox/ti-msgmgr.c
+@@ -408,7 +408,7 @@ static int ti_msgmgr_send_data(struct mbox_chan *chan, void *data)
  
- 	mhu->mbox.ops = &mhu_db_ops;
+ 	if (ti_msgmgr_queue_is_error(desc, qinst)) {
+ 		dev_err(dev, "Error on channel %s\n", qinst->name);
+-		return false;
++		return -EIO;
+ 	}
  
--	err = devm_mbox_controller_register(dev, &mhu->mbox);
--	if (err) {
--		dev_err(dev, "Failed to register mailboxes %d\n", err);
--		return err;
--	}
--
- 	for (i = 0; i < MHU_CHANS; i++) {
- 		int irq = mhu->mlink[i].irq = adev->irq[i];
- 
-@@ -313,6 +307,19 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
- 
- 		mhu->mlink[i].rx_reg = mhu->base + mhu_reg[i];
- 		mhu->mlink[i].tx_reg = mhu->mlink[i].rx_reg + TX_REG_OFFSET;
-+	}
-+
-+	err = devm_mbox_controller_register(dev, &mhu->mbox);
-+	if (err) {
-+		dev_err(dev, "Failed to register mailboxes %d\n", err);
-+		return err;
-+	}
-+
-+	for (i = 0; i < MHU_CHANS; i++) {
-+		int irq = mhu->mlink[i].irq;
-+
-+		if (irq <= 0)
-+			continue;
- 
- 		err = devm_request_threaded_irq(dev, irq, NULL,
- 						mhu_db_mbox_rx_handler,
+ 	if (desc->max_message_size < message->len) {
 -- 
 2.56.1.911.g883d8bcb20-goog
 
