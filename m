@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310977;
-	b=1riC/d+pUwW9svIoLwIaCdVFvWnBnIfB+ZtZDNnOwUhXaUBlEi9YxpweRhDTKJoqbDW/
-	 9Cj6Pa1QYBg3+Yh2dZanEoMTEhtoIB5pWXhuD+kR565wSKuTFJKC2aU5cdFMNmaFcEoLq
-	 HmU1J7WlGQZeIoyQ24A1tgmy10t69x2OrRoVXoCV6eVcPF46/6D0tiGf+D3EaiZYvXevl
-	 wa9dlHj2qDyxd4kVo8zaQzGZmE7hFWQENAUCgfU6v9DC3n2ORk/GLnoAefrykX+QeM20J
-	 mji1pK5BlkoYZolGCS7gGsQ6vWq9PZR1Jhazn4GwNrCFTt3HXgQw0jLJeNTswN5CULg==
+	t=1796311005;
+	b=YVF0oa7h8x9M08gTaAKWwi0Sb8AqsCpfcoQMak7UV0gU1mfDBw9Est2HNn1h5cg+FnbC
+	 w0MKMbTBvB/BZHmpYz8CW4I1XqW/DDH3TnQj3lOgkJZI8A3La2TxTMi9V65vYl5PqFgro
+	 sddMjEslXUqFIb1AvkcnTmnFniGlJztHm8znj4EDKIxAOHhHuBKGkNBEn08VMZbAth2T9
+	 WHhCQwa497FsAoyhywxFdl80dfYU/JGGnJ2d7BwGfyw7Mw7Z/bhGdi7z5oZr/inNEsbRk
+	 fSJfz9eV952ZXPocWVXFkXpOvEu5nhB4nAZcoIyl3yMbTwtSpmw7yTmVam3MqU6J33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310977;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
-	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
-	b=vyQ4g/EWea5Tvg8cQB1Bx2ULRtkE4w+0poPM47aUq0JZSwb8GrrKqZfFyj3YOSfn2jAp
-	 12teY2n3xeywOmxmuUO3haNcR6ThH6SiaM4It09AbNFjj3xp1xJxjUOAUfvTDVyICR6Ix
-	 KP9K2DJpET5MEnaOIpOVV0USC9ol0cqk+G7Vu/iRXFYGkrMqJKMC4vyqcjgNtMdKQ0LEN
-	 WSUxI9Hl2waBDpKe1NFDZpkkAOejWvLiUlrh1XpEH+R0m/VdONoDWZD4MI05zhkJiSIop
-	 BFMytG8jxEJRT5SZ2m0bWHeoX/s9phL7bngO2RedsnYEbeECbgrnTsncB06ezU555ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311005;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=qnDDTRDvP7GyA33zO8h3fraZ2Q0v5Qj6pCSu8FuLfLk=;
+	b=y5jFlQpjQbsfJ75/+zBYP2Bnf7dI6fH5/wHS62aV2QVhfX3ya2ZEPBfWzOScasth0Llm
+	 mA5FnowHpJ1cUQVUfvPwR23S8q2yzOtF2ZmcpoR1Hgk6XDYbbZLMeO5tLMPeFM6Rexulf
+	 azQwkSmtgAN1dWZsVgY5FppBJql2Uu3F6bmhWIOlhrwhUqyYDhdT3iy+nAnW6N/05313s
+	 eylhZoIPkgjYZrQPoq/EcrQhLZIEcfDfLe+jM6Fc4k5GbQ7+ce0dARYVC8ZSFwbu29an+
+	 wyxOAkcybP5ejPmfTIu37u5ltQoU9WoSO5vHLGA7KOqZK8jqQGBvUIuMyldGxxySGZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=GA1Jazb2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=809Ki3uD;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1D8606A322;
-	Thu,  3 Dec 2026 15:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99E0606A33A
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99E0606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926A11F0092B;
-	Thu,  3 Dec 2026 15:16:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310977;
-	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
-	h=Date:From:To:Cc:Subject;
-	b=nq41KXYdPwx0BZNHLfKHwr5AJSOsZ4JNdR0L3j7oZ/QxbgxH81fDPqwYTrtNHUqL0
-	 /E3jos7a0e3q1y7mj5M58pi1T3uCzTmoJ6b52FloGUNIubisYvwjuhZw8NXp0gqzNE
-	 PfbxgMDcymWRQmXxDTXgBTjRL7f0KBLA+VbfpmTz4MfCXM4iDCt5ywTj3Si5FFqlV2
-	 yqCE3ik8+OVN9yEeuf+7tbadnmtQHhn/OGUujrTY2nG54mqeL6zZe2iC7EMeXefIYb
-	 C0yJFfey4BC10SuxpzKMDSz7WyNNqY44RLtIMSJEjQ8t2HWS70J5PUmv69jRze9kn7
-	 rv5sAjolgMWCA==
-Date: Thu, 3 Dec 2026 15:16:11 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Wireless <linux-wireless@vger.kernel.org>
-Cc: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
-	Stefan Metzmacher <metze@samba.org>,
-	Thomas Dreibholz <dreibh@simula.no>,
-	Tyler Fanelli <tfanelli@redhat.com>,
-	Xin Long <lucien.xin@gmail.com>
-Subject: linux-next: manual merge of the wireless-next tree with the net-next
- tree
-Message-ID: <axGHu9L_tsFlccrN@sirena.org.uk>
-Mail-Followup-To: Johannes Berg <johannes@sipsolutions.net>,
-	Wireless <linux-wireless@vger.kernel.org>,
-	David Miller <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
-	Stefan Metzmacher <metze@samba.org>,
-	Thomas Dreibholz <dreibh@simula.no>,
-	Tyler Fanelli <tfanelli@redhat.com>,
-	Xin Long <lucien.xin@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=GA1Jazb2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=809Ki3uD
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796311003;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=qnDDTRDvP7GyA33zO8h3fraZ2Q0v5Qj6pCSu8FuLfLk=;
+	b=GA1Jazb2Cz5u6vkVW98twocu/j5K2AqP7crRNRkVTwN2OHYYathirTXmiE9KOjemore0QI
+	dN2ayG3Ha6aUAnJ7kVR0RFJgXGbBZ6gfidy1wtL+eXb9f5WRAC26Ig3v1dZzbqtVGv22LA
+	7R4QQcm95xJQq4rXFlytL4VnYT8gymlLgd2282FYtdTAh5htTNzAvfAXUZfq10sqVL1xhm
+	S7bD0LgLXkaHPXctKIqGJcOJkAx+sW9NlqFT1s7uKfXA8PNKkkzlXU0XGcJf2sys6Rxrje
+	G/y3zUOhyCukqp7PMYAmUv1WjYJWmEdH+/Mv8DZuPtMtTZnaCEez7aXo3BY1cA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796311003;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=qnDDTRDvP7GyA33zO8h3fraZ2Q0v5Qj6pCSu8FuLfLk=;
+	b=809Ki3uDzUERy6QPDNoijEOvGSVhlsxjtdBiiyKcuWmFLuys3iVWfUIYYKDCTSy3aWAri1
+	gqaOVfHHT8zomSCQ==
+Subject: [PATCH 0/2] timekeeping: Drop some dead conditionals around
+ auxiliary clock IDs
+Date: Thu, 03 Dec 2026 16:12:50 +0100
+Message-Id: <20261203-timekeeping-aux-conditionals-v1-0-e691a3889a80@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,83 +69,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fzentgiNIFL2Lfse"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBG4avIrB1IRmi1VyldhPjXDtooSRRBv
+ LvB5bd476CEqEj0qg6K2DTpHApsXZH/uTCAtS8mMfKwYixn/WMEFg0Du3VnP4dec6nclFjE+Kb
+ tvHvCUFksEV/d7/37c54XlS0kS24AAAA=
+X-Change-ID: 20261201-timekeeping-aux-conditionals-220c389ca7e0
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796310997; l=634;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=96tyePOMi7xdhN/ImIdiBJNSTn88E3NhynnVxZCL0dk=;
+ b=B3LJe6Bqm4sGmdJvX/mlDxL26GtmS79BY4yNibXWAhFYyW74UWJZ+TSVuJb07Scv8AdXIHfO2
+ +8Brcbn1NOCDoa4FkEI/rLVukxWr58i+us2nmgrE5pCa3QO/6MVTVCA
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
+Some checks around auxiliary clock IDs can never happen.
 
---fzentgiNIFL2Lfse
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Drop the dead code.
 
-Hi all,
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+Thomas Weißschuh (Schneider Electric) (2):
+      timekeeping: Drop the clockid_is_aux_clock() check in aux_get_res()
+      timekeeping: Drop the aux_tkd checks in aux_clock_set() and aux_clock_adj()
 
-Today's linux-next merge of the wireless-next tree got a conflict in:
+ kernel/time/timekeeping.c | 8 --------
+ 1 file changed, 8 deletions(-)
+---
+base-commit: b4c794ff2b232e081d8ad3f0575eba2c49442949
+change-id: 20261201-timekeeping-aux-conditionals-220c389ca7e0
 
-  MAINTAINERS
+Best regards,
+--  
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-between commits:
-
-  53f14d30a2a34 ("net: build socket infrastructure for QUIC protocol")
-  b4cf4c9e892e7 ("quic: provide quic.h header files for kernel and userspac=
-e")
-
-=66rom the net-next tree and commit:
-
-  fd20bb0a2e3e3 ("wifi: qtnfmac: remove the driver")
-
-=66rom the wireless-next tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc MAINTAINERS
-index 43d22994e803b,4d56a30eb0e7f..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -23398,22 -23345,6 +23399,15 @@@ S:	Supporte
-  W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/wcn36xx.ht=
-ml
-  F:	drivers/net/wireless/ath/wcn36xx/
- =20
-- QUANTENNA QTNFMAC WIRELESS DRIVER
-- M:	Igor Mitsyanko <imitsyanko@quantenna.com>
-- R:	Sergey Matyukevich <geomatsi@gmail.com>
-- L:	linux-wireless@vger.kernel.org
-- S:	Maintained
-- F:	drivers/net/wireless/quantenna/
--=20
- +QUIC PROTOCOL
- +M:	Xin Long <lucien.xin@gmail.com>
- +L:	quic@lists.linux.dev
- +S:	Maintained
- +W:	https://github.com/lxin/quic
- +F:	include/linux/quic.h
- +F:	include/uapi/linux/quic.h
- +F:	net/quic/
- +
-  RADEON and AMDGPU DRM DRIVERS
-  M:	Alex Deucher <alexander.deucher@amd.com>
-  M:	Christian K=F6nig <christian.koenig@amd.com>
-
---fzentgiNIFL2Lfse
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRh7sACgkQJNaLcl1U
-h9Aj9wf+KruLiv6AMmRZba6gE+mcA7WKHb7QsKcBV7pgo679zXW6IW6sQLeGsiQd
-G5kOSHjlXt7LOxQ4zYerhPEBvQ1WMSe89j5MsUQVf8JZVBSq5w+B7GODrN5xKCf7
-GROb1kftnJA7e4yanShoKqBYIZyVpUFAw6MG1mYDwZNtAX50sKmWsTsGMVj7GBsD
-7RlnXdO+Pzkf+Dmlqg+Ie2qC2N1+XleAFLowDzp2kKOLTCy3UiOcD5d9ECYWqZ41
-7cl+FPnKTRmWPckbbrhPCwS/iUHFw1/Ro5a8DNyV7uYcdrbLvjvz4NT6DFcB1gaA
-sfKxeqyOG9sKog2TOn0fKcH4kGo1zg==
-=9amg
------END PGP SIGNATURE-----
-
---fzentgiNIFL2Lfse--
