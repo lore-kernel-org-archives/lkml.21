@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300030;
-	b=njD6buoDPq8osV2xeqvrwBoLht+87Q5akBIJn7E29zU9n9MHEUqgJMVY4eZyJEGd5WHH
-	 fWUWYr5LQInhfVPbYBcPNXXLZh0G/7T0Vf58RoaTxxl7vccnWpjRxYHEBPwwB/I0IGrU1
-	 AqkmQicxOibq9QtonzTEEeBwXI+YLSaUovm0uOBP95DgMahrEhonltvfph4h3wmhvXbnZ
-	 lX1+CEi0nIpiY6LC27g+QhRjX1ZnWAdbWsj9HM2PLEa2G9Rg/GM89SM2WCVa+nDl4TC79
-	 weoZVtNmIeGrntZpq1b4DaFuk5SdQzvTv5k73PjRyFaPVupfJBUuwXO3QlhARNV3log==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300030;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=hVtOhPclOmelV9npbjBA9vdcaNrO3eRsj4ShE2fW+JM=;
-	b=pF+MUO7NoBko1xFsdnRknCbofzbDfkTEN7ePIMNuNqdpvjs20gw1nyGG/Cq3uviusUCB
-	 3RFZfqxshoupHgEaF0sFazaLUIB4i7ZfU42e5oYEqY+ZvLdtwi6DyDWeOvy33HGv5B0CV
-	 3QGG6IeZreed+dbn8CzXl26/ZrPE7npi+SmgykDUusRiis2flNBW2BK0ofWSJJfatLojg
-	 Z0j6s8j+mPPOMuaDuHpc8ZRIVZzEPg0t4nml+JCgebKhJQqyzUME3Kk3XHtLY+Ic+MSP3
-	 PC11S/QttDixCbfW6MgkAzrVX9SBl2OzlXjYQcKMIdONfGXaF5oEVfYJ457OQmdQ4GQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAC2kxFV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796300042;
+	b=UmDjkNLW0QJjrDupxxkoYnw0TIyH0JLRrbE4wyXEXVBt9qD2DQzfT71QWGX3u0rb7WCP
+	 YWffEUABNaVois9SXvA22FMcWDJvod8GxPkLfhPRs8zaZ53cWPpZCeB/b5R4nXjMkV25h
+	 MfvIEiARMc58Zn2NEcg15kyeFGCjGFIktAfbq+j713YDwntQWHs+YAQ8tcGx9FWlALbMR
+	 mxHakIZsKRq3dtTR/9R0OH5Wz3ivkPoCLYzXHZ/OXLLUcUOTsl/n8ANATRp9KqsyD25GA
+	 m3u5Kb/XBUvbtm9TKAGXMZQNG1rH9pbToubG399jchjMHB6b0f+OWo4c6fX/Fzn0vzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300042;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VW2ezMBB/1laNoTmprT/JZvsonW0K8m3X8JM0LdMxTQ=;
+	b=aro3UfCN2F3CMTXkfdypj+5zVaEawXBkK/RI/XOhbqSaxplu2xyT/RcCKalHqrVJ3Ocr
+	 VOEIakH7NKBYKzczjeTni4XJkESr13AL/BnHf2bRFbZp4xO15AT+n66ESair9JKb257Kf
+	 r+YezP2sbG31d6MSVfcTny/yLNMLieZvc37XMuiCjCRkkO1P4tjKOtAiaWVFllbAyJphI
+	 L0Jf6GyqpdArkEY5xMMwgo4lQEU3vJrthQyPVoWdvM/slJzyW05vTYOeferchtq6YfWyN
+	 Gy4Nwt1hcQjfqJr7c2pnXjytf/XndPO9SQgLJSg6tgKjoQXu9rL8J+zzbYwpLEdPadQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ADuviW/5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4B7606BCF2
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4B7606BCF2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04618606BE85;
+	Thu,  3 Dec 2026 12:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAC2kxFV
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b502b9b702so171369637b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:13:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796300027; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iKxzukF0kaGPANrA2W19uXctiayrxFvv6rO9Jxr1KA5dQgPy4Albzp8QUmBFK0ITEj
-         GJqdVug1u0pNa6He0kfibmnDEJyUbQE+yIhvaWZVA5HRL9X2PKjaHSz9mCx1efgJ0iGm
-         1deQz9I8E462NboHYYg4iLuNJ+jDn/FfTRFUYanzBL+96QvYRWH8TeCugfunPI6iq6+g
-         y9xLRPB72JIo8cxFvI0beFsk/CDZEoCqe/T862uedur+p5pyM0uLKszuc1g3MwHODwnL
-         J56f8hCZ4IJfJN0aQuwTrsX/Vk6F58T3Z0Q+zmv2JyTcWklLvVY44N4aiu4Zqn/Lhyus
-         gp0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=hVtOhPclOmelV9npbjBA9vdcaNrO3eRsj4ShE2fW+JM=;
-        fh=U+URyZp7JSJIt7PKZC0jWL+sqgVsSQudYbNT69EwNxs=;
-        b=tCOjWSII/5FrAO1Swd/mTvL+G1gM4bfQ7U2fALKI9WGMbfX4J/q96/w3b5SdRE2lsp
-         cvvjZ+IAkyayBBjvBaY+uTXqpUdYurUPht45ardnE2MdEdaldVD4d80+GD6668WvwXz3
-         W0qeDk/M0GNi4uJApGlintMSNn0qwyPywbcq4yxaB0gSdDUiQ7jAxIjnr4rJBQ5hClBO
-         e/5sHaFZk+j6LPsEBtQJaogkGwkwkNEQcgcXvJPoy53BUL1W2jLeJsV59tGbFTvJc7KX
-         sRKDc6xjJGKnyR/nexToOW0mNSFe0UsCuyzRn5IsRGIrCkKDze6v1+D64iqrTdYWz8we
-         ThyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300027; x=1796904827; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hVtOhPclOmelV9npbjBA9vdcaNrO3eRsj4ShE2fW+JM=;
-        b=xAC2kxFViZGEQdcTLC2tMnW0MNZ5Wab4iL467TgF4REdOgjan0+voDYDP5tHx/bZb3
-         icJqiz663DHNu1cs8KzN9rgj+ufjQbGHfdMmU1jEgZDJMJjffXaBHLLzUbtAbw/S041w
-         f7Bd7IDyAiuY+i9bBRVrKmE1ns3WI39iUKT7VNLPFqKc/vk/AcbgkTVlUQ56p4Xl4lmQ
-         6E+v96PgCGfbkwYiMECJoddLrBr5Z5x/6aaxiE/hOCyfp3RIn1YatXQoNKz5slYe/F+g
-         nFQtCpHU8rhTd2nU3Y2KjN2WUksxiuratvX+6aVUVKIEtj+0ViGrVXnIJaR9mg8/y1JO
-         KL3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300027; x=1796904827;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hVtOhPclOmelV9npbjBA9vdcaNrO3eRsj4ShE2fW+JM=;
-        b=dJkymm5PvdYqVqrBWLHjyX2TjkM8kkuEKclUxcuSSKWFVWBhJZ6TL7gkgd4izE/8Te
-         +ci/cb2klAou14bCK62KXGHia3lVRoYNpfT0M3kd/LJED6Zxm5FyGwx4Ud226N+U5JXt
-         7WJvlaKXyiXg+Ge/u6vTFo5BEO3zGyn7tODIVDED/Zc11mdhktwCj/uxUTzU4CHIbQAm
-         U5CUM6tKVKOPB1RpQrvF8m3g61mBc0i1cw3sNB+ADx57abf+/Lznw5quQ/+/s+tWj3zy
-         wIQAJTwALlIFsgLBi7H+Q8OcuB/quTyNpimvs4NhsbRI7rLKC5UmWH1zns4ZXuVfo93H
-         Wgjw==
-X-Forwarded-Encrypted: i=1; AL+hErHKgOIWHIwhjvZSq3gqZH0yRu6a8cy9hv6sLemtioC+l5hhXjE8QHTiwbcWpWqIz15p19nL1mlaCyTRYBw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gShm74TYtygdG3SXmSVCgkmk97Jrc+u/TXDbN7QhiGBeG60yr
-	JRgkSf3qBVds4hFHM26ehre9M+uKt/MxkO5KplBROzgqPGA3ffAF2GaVsnyetjjhbSeGvwkie/8
-	qrE2jYPzH8SJobUdyd2YBzkxROjVXxso=
-X-Gm-Gg: AZFdTZcoA+D1Lvyv+oTEl6hbH9kPZ3DeRdT3aWlUBiLVVYBI+zY3rxRWcnEIYvQu4Sp
-	xM+j+Mwx5DEvAiQYqROLCDhSdLysW5vsO1LeYycI3fKVKaAiJZdvHiik1N/+D7Cd8isGnJyN7gj
-	7vyhda/eYYk56rUkgdwo2edwq8Ho29iHpJRyMjp79PtSG1jBXvZp2gDO4+ophj/Tmbw4tBoaMC/
-	6eQ+R2uSSg0FfTXjGf6nkhXJYQbt18Tql2Ji8vBTODVieKmRIurjKoHnjVej75qhJH7wFvI32gd
-	veVbcE1+3Csbho44RhwCeM/Lw2WNSExwmcekA42Grht9IpVYsSXgqT/suTpSExAdBFjd8mRRHv5
-	tRRQHSPugt6xJX57UJvNrTQz+bqMicVpmPxVI36VTlOmk4Pm1xL7gmCpEyQ==
-X-Received: by 2002:a05:690e:1449:b0:67c:b95:6753 with SMTP id
- 956f58d0204a3-67df451a476mr18690854d50.146.1796300027629; Thu, 03 Dec 2026
- 04:13:47 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 3 Dec 2026 04:13:46 -0800
-From: MuXian Chen <a18165943161@gmail.com>
-In-Reply-To: <CA+gYdc1KpQwGfyd6zftf++yTSu3uQxdqCt4rh7vua9OKQR=RVA@mail.gmail.com>
-References: <CA+gYdc1KpQwGfyd6zftf++yTSu3uQxdqCt4rh7vua9OKQR=RVA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADuviW/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01811F00893;
+	Thu,  3 Dec 2026 12:14:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796300041;
+	bh=VW2ezMBB/1laNoTmprT/JZvsonW0K8m3X8JM0LdMxTQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ADuviW/5V5Yfp6f8DP8Uu74qsUHgSOLiGFDb/MDwVEybyOcSMx5CBYtpLZIfOtZox
+	 EyACZjUKmHUwS6pWcmbjfVu7V/3xvBVzWreuhsddjTIYNhD4w7xCtta5x7XRKB0yqc
+	 JwuOv8Zt50VF7u2/WPHyAwv2Jz46ezekEoZFqk0PwDcgKoPs3cGrhDMs27wpD9z6eR
+	 wMAVIkoT17LXZKnjFm3Wvg8ut0gCIIDVS9nKuAmS/qYakIQuYv9fEzGIbvnZk0swpi
+	 pJXI+871/+br//UHQ+b3qeOO9fkqO9GOAB6PHRIfV6LEul+OQLN+qc/pbWMWgcLxyp
+	 y+pcRfCJUy3Yg==
+Subject: Re: [PATCH net-next v3] net: dsa: b53: mirror CPU-bound frames to
+ port 5 when port 8 is unused
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 12:14:00 +0000
+Message-ID: <179630004040.3146.11125368359194350098@kernel.org>
+In-Reply-To: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev>
+References: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,68 +64,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 3 Dec 2026 04:13:46 -0800
-X-Gm-Features: Aa3M54ou516D0Hsv4E8-xLOvwf-YnvPjT7kGa2d-zsKI2bLDKPvqS14mfDvUG4o
-Message-ID: <CA+gYdc2VCQqyXKCyT4HtfHPzwL=V2KCKmkYdq6TcM6CjD=NPJQ@mail.gmail.com>
-Subject: [PATCH v3 5/5] ASoC: amd: yc: allow forcing the ACP DMIC decision
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Mario Limonciello <superm1@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
 
-Board detection can be wrong in both directions: a board may wire the
-DMIC without being listed, and a listed board may have it disabled in
-firmware.  Follow the snd-intel-dspcfg.dsp_driver convention and add a
-read-only module parameter so the decision can be overridden from the
-kernel command line or modprobe.d:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-  snd_pci_acp6x.dmic=0  auto (default)
-  snd_pci_acp6x.dmic=1  force the DMIC path on
-  snd_pci_acp6x.dmic=2  force it off
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-The override is applied inside snd_acp6x_platform_has_dmic(), so the
-flag handed to the machine driver already reflects it.  Forcing it on
-initializes a block that shares its clock domain with HDA; that is the
-caller's choice and may break HDA on boards that do not wire it.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: MuXian Chen <a18165943161@gmail.com>
----
- sound/soc/amd/yc/acp6x-quirks.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+- [Medium] b53_setup_cpu_mirror() changes the hardware on every 531x5
+  part (BCM53101/53115/53125/53128/53134) whenever the CPU port is 5,…
+- [Medium] The egress mirror only needs port 8 to transmit, but
+  b53_setup_cpu_mirror() writes PORT_CTRL(8) = PORT_CTRL_DIS_STATE,…
 
-diff --git a/sound/soc/amd/yc/acp6x-quirks.c b/sound/soc/amd/yc/acp6x-quirks.c
-index d6df3b8..6a07203 100644
---- a/sound/soc/amd/yc/acp6x-quirks.c
-+++ b/sound/soc/amd/yc/acp6x-quirks.c
-@@ -18,6 +18,17 @@
+--
 
- #include "acp6x.h"
+net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
 
-+enum acp6x_dmic_mode {
-+	ACP6X_DMIC_AUTO = 0,
-+	ACP6X_DMIC_ON,
-+	ACP6X_DMIC_OFF,
-+	ACP6X_DMIC_LAST = ACP6X_DMIC_OFF,
-+};
-+
-+static int dmic;
-+module_param(dmic, int, 0444);
-+MODULE_PARM_DESC(dmic, "Force the ACP DMIC path (0=auto, 1=on, 2=off)");
-+
- static const struct dmi_system_id yc_acp_quirk_table[] = {
- 	{
- 		.matches = {
-@@ -857,6 +868,9 @@ bool snd_acp6x_platform_has_dmic(struct pci_dev *pci)
- 	const union acpi_object *obj;
- 	acpi_integer wov;
+This sets up a CPU mirror on 531x5 switches when port 5 is the CPU port,
+Broadcom tags are enabled and port 8 is unused in DT. Port 8 is enabled
+with a forced link and its egress is mirrored to port 5. Frames to the
+bridge group address entering user ports are also mirrored to port 5, and
+tc mirror offload is refused while this is active.
 
-+	if (dmic > ACP6X_DMIC_AUTO && dmic <= ACP6X_DMIC_LAST)
-+		return dmic == ACP6X_DMIC_ON;
-+
- 	if (!ACPI_HANDLE(&pci->dev) ||
- 	    acpi_evaluate_integer(ACPI_HANDLE(&pci->dev), "_WOV", NULL, &wov) ||
- 	    !wov)
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..2b51036d5675f 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+> @@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
+>  	struct b53_device *dev = ds->priv;
+>  	u8 reg;
+>  
+> +	/* Port 8 carries frames for the CPU to the mirror */
+> +	if (port == B53_CPU_PORT && dev->cpu_mirror)
+> +		return;
+> +
+>  	/* Disable Tx/Rx for the port */
+>  	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
+>  	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
+
+[ ... ]
+
+> @@ -1326,6 +1330,65 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+
+[ ... ]
+
+> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
+> +{
+> +	struct b53_device *dev = ds->priv;
+> +	int ret;
+> +
+> +	dev->cpu_mirror = false;
+> +	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested */
+> +	if (!is531x5(dev) || dev->tag_protocol == DSA_TAG_PROTO_NONE ||
+> +	    ds->num_ports <= B53_CPU_PORT ||
+> +	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
+> +	    !dsa_is_unused_port(ds, B53_CPU_PORT))
+> +		return 0;
+
+[Severity: Medium]
+This check covers every 531x5 part (BCM53101, 53115, 53125, 53128,
+53134) whenever port 5 is the CPU port, tags are on and port 8 is not in
+DT. Does "unused in DT" reliably mean that port 8 is physically
+unconnected and can transmit with a forced link?
+
+The commit message says this "relies on port 8 transmitting with nothing
+attached, as it does on the test board", and that board is a single
+BCM53125.
+
+Further down, the link is forced to 1000M full duplex:
+
+	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
+			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
+			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
+
+Nothing here checks or programs the IMP interface mode or the
+B53_RGMII_CTRL_IMP clocking. The only code that programs them is
+b53_adjust_531x5_rgmii(), and phylink only calls it for a port that is in
+use. On an unused port 8 they keep their strap or reset values.
+
+Take a board where port 8 cannot transmit in that configuration, for
+example an MII/RvMII-strapped IMP or one with no TX clock. Would any
+mirror copy reach port 5 there, or would the trapped frames still be
+lost?
+
+On such a board, b53_mirror_add() still refuses every tc matchall mirror
+with -EOPNOTSUPP. Hardware mirroring would be gone and nothing gained.
+
+Now take a board where port 8 is wired to a MAC that the DT does not
+describe. Would trapped frames now go out to that MAC?
+
+Before this patch, b53_setup() disabled port 8 through
+b53_disable_port(). Now b53_disable_port() returns early for port 8
+whenever cpu_mirror is set.
+
+Would an explicit opt-in or opt-out be better than turning this on for
+the whole family?
+
+> +
+> +	/* Rx/Tx on, STP disabled, no flood Rx: only trapped frames leave it */
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
+> +			 PORT_CTRL_DIS_STATE);
+
+[Severity: Medium]
+The egress mirror only needs port 8 to transmit. This write also clears
+PORT_CTRL_RX_DISABLE, and the link is forced up just after it. Does that
+leave port 8 receiving as well?
+
+Port 8's own PVLAN mask is never narrowed. b53_imp_vlan_setup() only ORs
+BIT(cpu_port) into each port's mask:
+
+	b53_for_each_port(dev, i) {
+		b53_read16(dev, B53_PVLAN_PAGE, B53_PVLAN_PORT_MASK(i), &pvlan);
+		pvlan |= BIT(cpu_port);
+		b53_write16(dev, B53_PVLAN_PAGE, B53_PVLAN_PORT_MASK(i), pvlan);
+	}
+
+As a result, port 8 keeps its reset default mask.
+
+Port 8 is also in enabled_ports on 531x5: 0x1ff on 53125/53128 and 0x11f
+on 53101/53115. So b53_setup() adds it to the default VLAN as an
+untagged member:
+
+	b53_for_each_port(dev, port) {
+		vl->members |= BIT(port);
+		if (!b53_vlan_port_needs_forced_tagged(ds, port))
+			vl->untag |= BIT(port);
+	}
+
+Suppose a device the DT does not describe is attached to port 8, and the
+disabled STP state does not drop ingress on this port. Could frames from
+that device be switched to the user ports? That would bypass standalone
+isolation, where user port masks are only {self, CPU}.
+
+That device would also receive copies of all CPU-trapped traffic from the
+user ports.
+
+Before this patch, b53_disable_port() set both RX and TX disable on port
+8. Would it be enough for the egress mirror to keep PORT_CTRL_RX_DISABLE
+set here along with PORT_CTRL_DIS_STATE?
+
+[ ... ]
+
 -- 
-2.56.1
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f%40telaak.dev
