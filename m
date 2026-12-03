@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318859;
-	b=l+2MbLIwJKUFIHra3nHAlyM/vDJ0lhlO/CPiqCAQLcTKljxD0vcRpK/V9VuUZVo7aSmB
-	 jQRNk/pfdqtwXeGE9MEODHRu+4ZxTacXc0uWXPwyyr8KFKZ9wUKJmli6t2kIsIb7FWPzH
-	 bwfuT097ntttZfNtQvVSA6usug0C6BQGijQy+xJ26wUjDwqxs5iM8AjlJX2qpAaGAB1uP
-	 S7f8uG30yMNF1YMHaJsCCC99vTnrJTcIIFIbQ5Oa05uJhlB4HNnyS3/8mFwhXD+ciAXO3
-	 ypXRS+6WEJf7XaEJw7PNLn6F6mkVfTnfvGu+MUopxPg74sHxcJJ7cs1vKPqJXbUPN9g==
+	t=1796318871;
+	b=KWEVPG8XweVon29fhDL6qzqgbwnkToz+mH4SZhOATl5Jk9MzSsCvAH6+2IVB1yw/yiPE
+	 K+U96uLIRK+t+foJyk9vtFodbiUFaMjF6CjgHjS64upnwVkQvJWTYbDRtduVmYSXjj5Tw
+	 bF+r5AVcTgOAuJS4v0Gw4D5rJwiq6M+X8/FzhDWoB31WNPIX34wVma1PGfU2GfZ9uFPkP
+	 8xM8+wzL8I7I7o4Py96hebm8tnaRZaWAa8WFdwHcZbgJpm/hs7Pqush2mUwXwjGB/oPKf
+	 cxCIAOLnXF1VQ7kJ+BNPB6nBWoB29uEu54kXDuyBstJCsm1sS2d1qNOi/mkGVwqQ8tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318859;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=AkBT1UhHFDd5ZN1Y0icT/6ob4NzZoLYhqmzDxjkQX/E=;
-	b=hinuVS2JpHOVigYaispNwfrhFD5Nx5O7tQFxbxeGSIZ6U/h7LxdeoJwLoRyVJYKJzgxI
-	 0O+KJJOMJDYezFLEe/J4u709I78VNSDTCtulbPDv+bBcLCb7Nm514c6cUscNGRsXRwqIr
-	 KyDzGA0nKVLw9dt7BdTt9CKRlr5NuWqyYYRyG67Ywp3t4czo2mMh9dBH/uKtJGd3DHrOE
-	 O8m7IAd53UAB55jbD7x+HnRl+92w9lExmLygiBB0b6vrVorISn2+l0QyBWlwIQMYEB7nn
-	 Hf3SD8uhfwWkJLqsR9VwLNvOrxOwDr0hCg32TSvt+gmpdTiV06FDaLwAFATuOxtWBfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318871;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+89Bk60zP0XeIDSmSEQYvlx6Yvo/s6Y/vMpJdRZ6n3s=;
+	b=m5U+Mh1FeVbYqJygMys2zz5gDDer0xq10FNtdJz8fYqsJ+zOw6Zfgod5ueefqm/Q2aiv
+	 p7Rc+Vel/HZF4JF0Shk2hHcgS6DQSsUX/27D4QmpH4ueBYZjRGYg1zFsulvtwW45TQzJ/
+	 Z1OwmHR27BgFz4dZw7BUtw36wwvhkW8pHmnNYanM/x8+Mjkq3kxVjstqo2f4h1CEPRrqX
+	 4pCeonQDNg3y2G3GyXzZwTrGjDl4Mvfn/zlvxTOXI1vcMwKQEPl6tKEr2SyaA/yfRNFwB
+	 iQbqEVVic060KdQE9ynQJs6XRBal6oYSWRsvHqbq5NavtvtPoBxB7WYJem2ZnZScrpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbZdwgJr;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtV7crni;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C38606A32F;
-	Thu,  3 Dec 2026 17:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C38606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48288606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48288606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbZdwgJr
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtV7crni
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5bbedcdafso10842574c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:27:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796318859; x=1827854859;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=AkBT1UhHFDd5ZN1Y0icT/6ob4NzZoLYhqmzDxjkQX/E=;
-  b=BbZdwgJrVe8uSmoH73tZ9ozlQES0Qg9B5PT+p+u/LaSmqMhr9VQkYt56
-   zojEvHUIqhNdHTF5QkBiwz706LyKXFHxLB/UwsZYRzGT2b9JpsGkGUuAb
-   IzRyS/tdOWWn8wTdkth89NsudZKfCqz1NRuLh/lW5LAbjx2WqSq058nzF
-   QkMNEovhbCskfpVko4N+xCgRbsm1UeZPl8stAiYfaiSYZB1ER896xwdiE
-   4HIlR4qGqZiX06kvyHFVBGLw6uJ29RofWXY1TOM0RA+JKlxegMQd/Y1i5
-   PozkNBkQJbxXIJ3l7o+nBU7E/CUAF7eUy37Cty1gUe8rQ187NGKzY7UAo
-   g==;
-X-CSE-ConnectionGUID: EcwR9ulMSXGafyHVM/ynvQ==
-X-CSE-MsgGUID: FDbt6IrvQRyCGIs+ElBGqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5305128"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5305128"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:27:34 -0800
-X-CSE-ConnectionGUID: ls644Nr+TQS0K+wOB26ekw==
-X-CSE-MsgGUID: L/907BdRRrW69pRGT/owcQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5344619"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:27:31 -0800
-Date: Thu, 3 Dec 2026 19:27:29 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atulya Vats <coffeeisworking2409@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: media: atomisp: replace leading spaces with tabs
-Message-ID: <axGmgdVj5Bh5nvTW@ashevche-desk.local>
-References: <20261202174038.33789-1-coffeeisworking2409@gmail.com>
+        d=google.com; s=20260707; t=1796318870; x=1796923670; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+89Bk60zP0XeIDSmSEQYvlx6Yvo/s6Y/vMpJdRZ6n3s=;
+        b=NtV7crniHkLblPbu1WBeptFt97yIOr3O0a1bhSIEPSEGm0x6EQbdjEyc7027a1lGiZ
+         RW1Cf+jfjOZv1SOdxdjYXixxP4fjiFMZH170S2/jWB2aOcTyMHcymw1jLmY4+Cd80CQ8
+         ecRaAqHxN3MqwiSdi0YeJgLrm5pGrrbrL21HP01WMQ+PFSlZ0EztFAUQS4Kpg9zgtBEN
+         pCz8M99AkH8SZ5KTTYzUv2HQ2TWudEzkVjzV2Gs/XuY6hYYkj0BmBxQWBHUlsPA2hQI2
+         VXo6TldyqtCUBmvwpCBFJyI412pSKyhJGEM7Qe3D7u1hy1inv3Y5BzH4R1RfGL6sr2J7
+         7Zdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318870; x=1796923670;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+89Bk60zP0XeIDSmSEQYvlx6Yvo/s6Y/vMpJdRZ6n3s=;
+        b=ieTvuFgVyQlw/kJ/xAwaDx2KZwLqUjp/a+IsiieREHdrnbzzGLD3AgoWfrJWQxUj1u
+         3GTmpBZLK84ikq0JheMQ2Jn0egPkQHyFzIOm4Af8jfGRLBXmqrm8vT7+hjxpgPgzehzr
+         kKoPCWaCeTnTiM3B2ZIzyJkqpu+KHVT/Ga0zgt6l8nogVMby0PIarHvwfqCeYDyZudAa
+         sNTP9Nu5MA6RFygZhRRXaIdq9661UoCC5PpVf34dCUFdRqDfmb1oq9nPJx0rMs0sMZXh
+         wi4/wwKeJHHB/vqHhawiQhn+AA2YAPvlXbz0yVToe1Fd1dGp9RRWHQEOjxHDKBunCRlx
+         MsXA==
+X-Forwarded-Encrypted: i=1; AL+hErEFBcSJV+zKLQcybOIVwvEbU1s/8nVT/o7f7Oe968OGAyGA7E9qmR65h2PQ1moVgez2n9TcF5uQpUBVVw4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dE5em3POdlpQUn/696EZVI81tOZvdqO84xXWT5pMavqwbJVm4
+	dnosdkc1RCPg9ahuOA5Hx2QMH3gI9Kw+9qNnVGKpCSZpW0SS8oQQvi1PDokNRxmuA2Qy7XvvRZ1
+	uVmrVTNyCYw==
+X-Received: from dlfz4-n1.prod.google.com ([2002:a05:701a:8444:10b0:1b5:d4a9:9c68])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:2207:b0:166:b307:5855
+ with SMTP id a92af1059eb24-1b556688160mr63001218c88.0.1796318870034; Thu, 03
+ Dec 2026 09:27:50 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:27:39 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,22 +75,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202174038.33789-1-coffeeisworking2409@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203172742.470932-1-irogers@google.com>
+Subject: [PATCH v2 0/3] drm/nouveau: Three fixes from Clang warning audit
+From: Ian Rogers <irogers@google.com>
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Lyude Paul <lyude.paul@maintainer.cc>, dri-devel@lists.freedesktop.org, 
+	nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 02, 2026 at 11:10:38PM +0530, Atulya Vats wrote:
-> Replace leading spaces with tabs in function parameter lists in
-> atomisp_cmd.c to fix checkpatch.pl warnings.
+Three fixes in drm/nouveau found while auditing Clang warnings
+(-Wswitch-enum and -Wconditional-uninitialized) on an x86_64
+allyesconfig build:
 
-NAK.
-All the details you may find in the mailing list archives.
+1. Map NVIF_CONN_TV to DCB_CONNECTOR_TV_0 in nouveau_connector_create().
+2. Clean up nv_connector and return ERR_PTR(-EINVAL) instead of NULL on
+   the default branch in nouveau_connector_create().
+3. Initialize primary_crc in crcca7d_set_src() for GB20x RG CRC capture.
+
+Changes in v2:
+- Split v1 patch 1/2 into two patches (NVIF_CONN_TV mapping and default
+  error-path cleanup) and aligned the NVIF_CONN_TV case with the
+  surrounding switch formatting (Lyude Paul).
+- Carried Reviewed-by from Lyude Paul on patch 3/3 (unchanged from v1
+  patch 2/2).
+
+v1: https://lore.kernel.org/r/cover.1795106937.git.irogers@google.com
+
+Ian Rogers (3):
+  drm/nouveau: Handle NVIF_CONN_TV in nouveau_connector_create()
+  drm/nouveau: Fix error cleanup in nouveau_connector_create() default
+    case
+  drm/nouveau/kms: Initialize primary_crc for RG CRC capture on GB20x
+
+ drivers/gpu/drm/nouveau/dispnv50/crcca7d.c  | 1 +
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 5 ++++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1.911.g883d8bcb20-goog
 
