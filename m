@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313543;
-	b=prqkJDSiWO5QzpcxPIi8UNMSCS57pyVHA8Sb621vYL4eQmK2PEe1IW+A36ll/JF3YBgT
-	 50PtqDkf8Xp7v4rSJR1vCWU1XWNTGXn9tC8shg3ty7Rx8joGP8kakLbw/gEnAsszvi8DO
-	 MWSbMkZGLfDiNaY3XBFF9b4UQJRTDwR5g+cIbtFkBlFOP+nhN6EzMODUpKs8JWFocRSBJ
-	 6XUQzL7emwvY+diUXLkwsrEl5jM4RHSEkuhkRYC/C6EuTQ/EcV/zyG/JaOjxW5syudb01
-	 u5gfEU77zF9T046DwkSLSWLieSw5QRhaSCwkI3vRNlafY0dg9YgBz7doFyA6V4AZSLA==
+	t=1796313565;
+	b=t4NiL081Sr7X1B3FAQSuvhH3Y1wEjOEYHnyiKf6jVHnROONT8MfUJdAQpUyL1Hwl37eo
+	 eUq4chj1+a0+JBSPGrFCmqcRhUQM9h+j+aA59C5J6hoTbRFc/Hv+VNO0HEGnz19VjjgU+
+	 9oCviIXtOhe4QxaSLY4zNGi+KbjS5mkcLLnsjnqrrmTh9lvJhuCxeKlHjj12auWAB9uGT
+	 XpOwV+UzRyFKM8Vi2vwIkZyIcj1++1qm4WfZ0sMLkD+w7T3DbN5bvrwYPl+9jGq+lkAU7
+	 LJb/EWNZtc54n/lpzuu9JTlIiBbuR7Us5Yb6I4l0vzlSocrJIKgvaiXXzyQ/3TnDTMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313543;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=77qCDvzQ4+32n4FI+YA66PMAUhT7x2dkE14Vh1MozsI=;
-	b=xpZ1Bx1dCD7D2vauww3oaYnfpOqnvIcM/1scTTyxiQi+KqRNlJixMKLaDJ4F2lEOQuPs
-	 FxdS+VzcZtR6lFGv0DOcdApxvPuq0N2yL8HhaeI8eHMGZNr5PsNT7cm02YT7lMNJxRfb2
-	 FOItNT8E2DDvX87/aTz+4SamR1imLQ5nx3j7l6jvSEHvjvSJfRDbk8dLIA1hI57tlH/k1
-	 sy+WSmQ8LG6BJeIFe1VOj2aVlQa+qh6/q74JgNAzYnBS+0QxT1M6dHMU5iaKk6u9jB3S/
-	 Z+yL2P1uc5dsinCkgfFunbYUbxGXFBHUcjMEr58ilG/GmC8R5pk17fJvPMfiMDgIzuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313565;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PszZlx7aLIDuSxkS452fJKozvVXdJxgu5Hl3OxCyXQQ=;
+	b=cLLN+vmiTfoeQ9c33LC1phZMqh/kPfNKwsS1C1ItTIfUEpHy53NXTbQm2WiN/iCg143G
+	 4QQKwE/Qb8zZAWRgfjFmSeISkfZscPCdolPTv1y35jXeD0P3U59pcrN0GWnJdfwvXUphc
+	 hWqD4LxBsjJ8cXEmuLj/tzlC67ZCoE8Ne0gG/ElbwLesDkgymWtArUFYV40+BhHVRbvGz
+	 4cMSct4m03hJMudelT12ji996geuOMDr7K1KhYoxMX8upbfsxsy5+0Fk8jQe/JgQszacp
+	 2ANjzkI9oK4U0DjO8jnHpgXf2u0LuO9AGEGLxfKIQ4Duz2JOFYjoAyUZJbz2yOeh6Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64B7D606A322;
-	Thu,  3 Dec 2026 15:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B7D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=SdpLN8NL;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC33606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC33606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E24AE1477;
-	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 86F693F99C;
-	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796313542; bh=YK1wS9tQaVF2cAVCPoDryvY5pGg+7J24l3plDfQXV1I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=SOCHI8LNyIyMDAX9gF9sJhmonvFJf8mU7VsKROo9Hq2M1Ufafnw9AexDDj8c09BxP
-	 AiIZTmZGRnl065RUp5AP5jWWWRYSXfmNGNAqqqyBiYRrh6Pcwe97PxuVB/cbN5l40M
-	 stdm0C+in+mEJWnb0sT7PUtRmISvaoGcYV0Ogbw0=
-Message-ID: <143a6606-266c-4778-ae21-4289054d2e40@arm.com>
-Date: Thu, 3 Dec 2026 16:58:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=SdpLN8NL
+Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so8337a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:59:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796313564; x=1796918364; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PszZlx7aLIDuSxkS452fJKozvVXdJxgu5Hl3OxCyXQQ=;
+        b=SdpLN8NLnwi4bTgc06ZxVqNByR43j3TOW9zNub2CaLuj/c0oqPnqtwYAEiZ+K9Pleu
+         hGgGtsd2T0iDa5ecmKsRYx1LLMNWVWNHzh6dJ8g9AoONo8LATh6CLA20bNA0IF4U/TMq
+         aX904ydNN5RwsH6RF49IK9sQCWq34p48k8wIiKFA+7iDxAKVzjRQDaG5GsW5Xu+XN82P
+         9xLqHqsr0/y5pg3ZEqtetgDShltFhwQQuj1b0qWARsZLZyHRxlj+8/KWKzCScKa5ZpSV
+         JyUO39fnCGdXg8rvq9vuJLCCTgqlovQgYscuVVz0dt7r0d+VqlakcaKKsrqCxgG9iQLe
+         fqUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796313564; x=1796918364;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PszZlx7aLIDuSxkS452fJKozvVXdJxgu5Hl3OxCyXQQ=;
+        b=1sHYghfe8PzOKLUZKRz5Kr2shoUy0lsG9+Qopw+GsTgudD1T/4OgAe4N9xRELhV5Xf
+         C6/vW0pLY6L5jErpIURI4VNGnnnafXmxM+aqCyGYxNOG0cqUCfl16MMtYcGxDa256sNT
+         iF8imz9b8jjB4kavUirBwMDpKFKUL6NKGXJdHlnsnqqiGH/PqUbG6rlUz8+serw60wcA
+         O2Za9pcLycGCKxU8OU3SMt5+0hPk+MMJLHqs4aX+Kw6ObAPqpyTYNQje/zBM1i3XYN8u
+         Ot0bSq+Ck7dfKS6Nn4w5RNfZMgdwzTTO2oFQonIm/mAtyTgs40S3rbCtqP+jWPwmiw5K
+         kcyg==
+X-Forwarded-Encrypted: i=1; AL+hErGFbuLjUz6eNJw6oXIRNb3n3REBB8qdLNEGryvCk3GrKkYywx73Fe0bgqar32obQAhHa4gw59VHdtlOHk4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tqE6vjAnBBJjPeSlqMXiYuP8O0mupAhZcmGtqdMfLqHzwrTzj
+	pVZCm/FOZDRUk/3zsVs9PMIC+0n3mCOkXSdht7z4lRqkBwKoe7tikronJw8t7sgA2js=
+X-Gm-Gg: AZFdTZeMcJTTiD2gq9kBZTfPP93okzAOGiXg8DKpOFAmzaJOPVHcd0vMIDb2wFwEfMz
+	zzivdGUgX7aJJgp3ZHMB2doCDw1A//0k62hptnKmMxcaqAtR6nob8bEl1hwx+FodXXl2wo0+0vS
+	zKU2H6ZumhmDK/ycv5PveE+tqkjw8kJKvTd1oJwfKTkQHqJJNOwz+eLqlGoTSuGCmUO9TrtlCy3
+	gpebsXDoeGNpyoarHr5RlgONyNnPMM/o22EMcHDlCX6PIutfvzqhZV4iOG3iHLvFIKLX7crgQp9
+	cB4F/crom9wmQ5A4p7kuBtjdtpfApWYLHAQpETb3TtKJstCXdy0ky8ezIoMXWt1TRs8cw+UrBwE
+	x8v/GMd9mmenMI3S4+SRY0r5K1jryKCEzWkyC8L9EevvdFbuvsqL/5X7kU3z9KXYNC2UAASqIxb
+	vMvv+1amul0f2QwjJannqEDJyB7H12UhlLb79iy9NTwhSNKF53f2JhYcoxtbftDjD3Q6bvAJR+g
+	p+0lUa6UpKbGU8DwSjG0ne31A+9ZTxpAEUGL5WE0DwYyAiIMeHoZFzz8NaW7trl8f9nEBnGLg0X
+	tfy+jRYQjIM0XnCGaCOhx1llkQKvFvWUUTxz2wMeUP6vjOAbB6FjOQ==
+X-Received: by 2002:a05:6830:34a9:b0:81a:adf1:ae71 with SMTP id 46e09a7af769-8631535db09mr48932289a34.4.1796313563560;
+        Thu, 03 Dec 2026 07:59:23 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639242b7eesm16687448a34.24.2026.12.03.07.59.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 07:59:23 -0800 (PST)
+Message-ID: <9f9281b0-c3a0-4496-8a0c-2f2ab433e736@riscstar.com>
+Date: Thu, 3 Dec 2026 09:59:21 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,311 +93,287 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org,
- Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
- Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
- Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
- Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
- Lukas Schmid <lukas.schmid@netcube.li>,
- Cristian Filipescu <filipescu.cristian@gmail.com>,
- Norman Herms <dockseed@proton.me>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
- <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
- <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+Subject: Re: [PATCH v4 1/4] dt-bindings: toshiba: introduce
+ toshiba,tc9564-clock.yaml
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
+ abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
+ daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com,
+ alexandre.torgue@foss.st.com, marex@nabladev.com,
+ changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-2-elder@riscstar.com>
+ <179630594987.3767986.13646328260055227206.b4-review@b4>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <179630594987.3767986.13646328260055227206.b4-review@b4>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Chen-Yu,
+On 12/3/26 7:52 AM, Jerome Brunet wrote:
+>> Define the binding for the clock and reset controller present in the
+>> Toshiba TC9564 SoC.
+>>
+>> Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Alex Elder <elder@riscstar.com>
 
-thanks for devoting some of your precious time on this!
+Thanks for your message.  I respond to your question (and have
+a question of my own) at the end.
 
-On 12/3/26 16:30, Chen-Yu Tsai wrote:
-> On Fri, Nov 27, 2026 at 5:36 AM Enzo Adriano
-> <enzo.adriano.code@gmail.com> wrote:
->>
->> From: Andre Przywara <andre.przywara@arm.com>
->>
->> The Radxa Cubie A7A is a single board computer using the Allwinner A733
->> SoC. It features:
->>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
->>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
->>    - 2-16 GiB LPDDR5 DRAM
->>    - AXP318W PMIC
->>    - eMMC and UFS socket
->>    - single lane PCIe 3.0 via FPC connector
->>    - microSD card slot
->>    - bootable SPI NOR flash
->>    - HDMI 2.0 and MIPI-DSI connector
->>    - MIPI-CSI camera connector
->>    - GBit Ethernet socket, with optional POE support
->>    - unknown Bluetooth and WiFi
->>    - USB-C 2.0 OTG port (also primary power supply)
->>    - USB-A 3.1 host port
->>    - 3* USB-A 2.0 host ports (via hub)
->>    - 40 pin GPIO connector
->>
->> Add initial support for the peripherals we have DT bindings for so far,
->> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
->> The PMIC rails assignment has been determined by the schematic.
->>
->> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
->> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
 >> ---
->> Changes since the DT series v5:
->> - Add Andre's posted Cubie A7A board patch. It now gets its R-I2C1
->>    pin group from the common DTSI. The board DTS is identical to the
->>    posted version. The Makefile context includes the A7Z entry.
+>> v4: - Reset IDs are now defined in a separate header file
+>>      - Clock and reset ID symbols now have a "TC9564_" prefix.
+>>      - A missing space in a guard #endif has been added
 >>
->> Link: https://lore.kernel.org/r/20261126172253.1097838-3-andre.przywara@arm.com
+>>   .../bindings/clock/toshiba,tc9564-clock.yaml  | 74 +++++++++++++++++++
+>>   MAINTAINERS                                   | 15 ++++
+>>   include/dt-bindings/clock/toshiba,tc9564.h    | 26 +++++++
+>>   include/dt-bindings/reset/toshiba,tc9564.h    | 24 ++++++
+>>   4 files changed, 139 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>>   create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+>>   create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
 >>
->>   arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->>   .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++++++++++
->>   2 files changed, 386 insertions(+)
->>   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
->>
->> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
->> index 62fab1d727d0..cdeb966031ee 100644
->> --- a/arch/arm64/boot/dts/allwinner/Makefile
->> +++ b/arch/arm64/boot/dts/allwinner/Makefile
->> @@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
->> +dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
->> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>> diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
 >> new file mode 100644
->> index 000000000000..9017cadf6c6a
+>> index 000000000000..0f55d18c6119
 >> --- /dev/null
->> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
->> @@ -0,0 +1,385 @@
->> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+>> +++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> @@ -0,0 +1,74 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/clock/toshiba,tc9564-clock.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Toshiba TC9564 Clock and Reset Controllers
+>> +
+>> +maintainers:
+>> +  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> +  - Alex Elder <elder@kernel.org>
+>> +  - Daniel Thompson <danielt@kernel.org>
+>> +
+>> +description:
+>> +  The Toshiba TC9564 is an SoC accessed by a host system through the
+>> +  upstream PCIe port on the PCIe switch it implements.  The chip includes
+>> +  an embedded PCIe endpoint that provides access to various peripherals
+>> +  within the SoC via its BARs.  These peripherals include a simple
+>> +  controller to gate internal clocks, and a reset controller.
+>> +
+>> +  The TC9564 chip has a single input clock.  Internally that clock is
+>> +  multiplied by a PLL, and the PLL signal is divided internally into
+>> +  a set of fixed rate, always-on clocks.
+>> +
+>> +  The clock controller exposes a set of simple gated clocks, which are
+>> +  controlled by two registers.  Each is derived from one of the internal
+>> +  fixed-rate clocks.  A total of 21 gated clocks are implemented within
+>> +  the chip, but support for enabling and disabling only a subset of them
+>> +  is provided at this time.  Two clocks (I2C and PCIE) are marked critical
+>> +  to make it clear that they should never be disabled.
+>> +
+>> +  The reset controller uses two other registers to control a set of 13
+>> +  resets that can be asserted or deasserted.  Here too, only a subset
+>> +  of the resets can currently be managed, and the I2C and PCIE resets
+>> +  are treated as critical.
+>> +
+>> +  Clock IDs are defined <dt-bindings/clock/toshiba,tc9564.h>, and reset
+>> +  IDs are defined <dt-bindings/reset/toshiba,tc9564.h>.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    items:
+>> +      - const: toshiba,tc9564-clock
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    maxItems: 1
+>> +
+>> +  "#clock-cells":
+>> +    const: 1
+>> +
+>> +  "#reset-cells":
+>> +    const: 1
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - "#clock-cells"
+>> +  - "#reset-cells"
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    clock-controller@1004 {
+>> +        compatible = "toshiba,tc9564-clock";
+>> +        reg = <0x1004 0x10>;
+>> +        clocks = <&tc9564_xo_board>;
+>> +        #clock-cells = <1>;
+>> +        #reset-cells = <1>;
+>> +    };
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 93abbb315065..ed55ac25ac4c 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -28332,6 +28332,14 @@ F:	Documentation/devicetree/bindings/media/i2c/toshiba,tc358743.yaml
+>>   F:	drivers/media/i2c/tc358743*
+>>   F:	include/media/i2c/tc358743.h
+>>   
+>> +TOSHIBA TC9564 CLOCK CONTROLLER DRIVER
+>> +M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> +M:	Alex Elder <elder@kernel.org>
+>> +M:	Daniel Thompson <danielt@kernel.org>
+>> +S:	Maintained
+>> +F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> +F:	include/dt-bindings/clock/toshiba,tc9564.h
+>> +
+>>   TOSHIBA TC9564 PCI DRIVER
+>>   M:	Alex Elder <elder@kernel.org>
+>>   M:	Daniel Thompson <danielt@kernel.org>
+>> @@ -28339,6 +28347,13 @@ S:	Maintained
+>>   F:	Documentation/devicetree/bindings/misc/pci1179,0220.yaml
+>>   F:	drivers/misc/tc9564-pci.c
+>>   
+>> +TOSHIBA TC9564 RESET CONTROLLER DRIVER
+>> +M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> +M:	Alex Elder <elder@kernel.org>
+>> +M:	Daniel Thompson <danielt@kernel.org>
+>> +S:	Maintained
+>> +F:	include/dt-bindings/reset/toshiba,tc9564.h
+>> +
+>>   TOSHIBA WMI HOTKEYS DRIVER
+>>   M:	Azael Avalos <coproscefalo@gmail.com>
+>>   L:	platform-driver-x86@vger.kernel.org
+>> diff --git a/include/dt-bindings/clock/toshiba,tc9564.h b/include/dt-bindings/clock/toshiba,tc9564.h
+>> new file mode 100644
+>> index 000000000000..540fef71016b
+>> --- /dev/null
+>> +++ b/include/dt-bindings/clock/toshiba,tc9564.h
+>> @@ -0,0 +1,26 @@
+>> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+>> +
 >> +/*
->> + * Copyright (c) 2026 Arm Ltd.
+>> + * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
 >> + */
 >> +
->> +/dts-v1/;
+>> +#ifndef __CLOCK_TOSHIBA_TC9564_H__
+>> +#define __CLOCK_TOSHIBA_TC9564_H__
 >> +
->> +#include "sun60i-a733.dtsi"
+>> +/* Clock IDs */
 >> +
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/leds/common.h>
->> +
->> +/ {
->> +       model = "Radxa Cubie A7A";
->> +       compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
->> +
->> +       aliases {
->> +               serial0 = &uart0;
->> +       };
->> +
->> +       chosen {
->> +               stdout-path = "serial0:115200n8";
->> +       };
->> +
->> +       leds {
->> +               compatible = "gpio-leds";
->> +
->> +               power-led {
->> +                       function = LED_FUNCTION_POWER;
->> +                       color = <LED_COLOR_ID_GREEN>;
->> +                       /*
->> +                        * The LED is connected between VCC and GND, so it
->> +                        * turns on as soon as the board gets power. But a
->> +                        * transistor allows to pull down the anode to GND,
->> +                        * so the LED can be turned off.
->> +                        */
->> +                       gpios = <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
->> +                       default-state = "on";
->> +               };
->> +
->> +               status-led {
->> +                       function = LED_FUNCTION_STATUS;
->> +                       color = <LED_COLOR_ID_BLUE>;
->> +                       gpios = <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 */
->> +               };
->> +       };
->> +
->> +       osc32k: osc32k-clk {
+>> +#define TC9564_CLK_I2C		0	/* critical */
+>> +#define TC9564_CLK_PCIE		1	/* critical */
 > 
-> Name needs to be changed to match the current expected pattern, and
-> then the node moved accordingly.
+> "critical" is a Linux driver policy (CLK_IS_CRITICAL), not part of the
+> ID ABI. Drop the comments from the header; the driver is the place that
+> documents it.
 
-Sure, Enzo did this already (at least the rename).
+OK.
 
-> 
->> +               compatible = "fixed-clock";
->> +               #clock-cells = <0>;
->> +               clock-frequency = <32768>;
->> +       };
+>> +#define TC9564_CLK_MSIGEN	2
 >> +
->> +       /* discrete SY8089A DC/DC step-down regulator */
->> +       reg_vcc2v4: regulator-2v4 {
->> +               compatible = "regulator-fixed";
->> +               regulator-name = "ldo-input";
->> +               regulator-min-microvolt = <2400000>;
->> +               regulator-max-microvolt = <2400000>;
->> +               regulator-always-on;
-> 
-> regulator-always-on on an uncontrollable fixed regulator can be dropped.
-> 
->> +               vin-supply = <&reg_vcc5v>;
->> +       };
+>> +#define TC9564_CLK_MAC0_TX	3
+>> +#define TC9564_CLK_MAC0_RX	4
+>> +#define TC9564_CLK_MAC0_125M	5
+>> +#define TC9564_CLK_MAC0_ALL	6
 >> +
->> +       /* board wide 5V supply from the USB-C connector */
->> +       reg_vcc5v: regulator-5v {
->> +               compatible = "regulator-fixed";
->> +               regulator-name = "vcc-5v";
->> +               regulator-min-microvolt = <5000000>;
->> +               regulator-max-microvolt = <5000000>;
->> +               regulator-always-on;
-> 
-> Same here.
-> 
-> [...]
-> 
->> +&mmc0 {
->> +       bus-width = <4>;
->> +       cap-sd-highspeed;
->> +       cap-mmc-highspeed;
->> +       cap-sdio-irq;
-> 
-> No SDIO.
-> 
->> +       cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
->> +       disable-wp;
->> +       vmmc-supply = <&reg_swout2>;
->> +       status = "okay";
->> +};
+>> +#define TC9564_CLK_MAC1_TX	7
+>> +#define TC9564_CLK_MAC1_RX	8
+>> +#define TC9564_CLK_MAC1_125M	9
+>> +#define TC9564_CLK_MAC1_ALL	10
 >> +
->> +&hosc {
->> +       clock-frequency = <26000000>;
->> +};
-> 
-> References by label should be ordered by the label name. So this goes above
-> &i2c0.
-
-Ah yes, this got renamed, and I missed moving it.
-
+>> +#endif /* __CLOCK_TOSHIBA_TC9564_H__ */
+>> diff --git a/include/dt-bindings/reset/toshiba,tc9564.h b/include/dt-bindings/reset/toshiba,tc9564.h
+>> new file mode 100644
+>> index 000000000000..942a284b0d2f
+>> --- /dev/null
+>> +++ b/include/dt-bindings/reset/toshiba,tc9564.h
+>> @@ -0,0 +1,24 @@
+>> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
 >> +
->> +&pio {
->> +       vcc-pb-supply = <&reg_swout2>;  // via VCC-IO
-> 
-> Use C style (/* ... */) comments.
-> 
->> +       vcc-pc-supply = <&reg_cldo5>;
->> +       vcc-pd-supply = <&reg_swout1>;
->> +       vcc-pe-supply = <&reg_bldo1>;
->> +       vcc-pf-supply = <&reg_swout2>;  // via VCC-IO
-> 
-> Same here.
-> 
->> +       vcc-pg-supply = <&reg_aldo1>;
->> +       vcc-ph-supply = <&reg_swout2>;  // via VCC-IO
-> 
-> And here.
-
-Ack.
-
-> 
->> +       vcc-pj-supply = <&reg_swout1>;
->> +       vcc-pk-supply = <&reg_aldo1>;
->> +};
+>> +/*
+>> + * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
+>> + */
 >> +
->> +&r_i2c0 {
->> +       pinctrl-names = "default";
->> +       pinctrl-0 = <&r_i2c0_pl_pins>;
->> +       status = "okay";
+>> +#ifndef __RESET_TOSHIBA_TC9564_H__
+>> +#define __RESET_TOSHIBA_TC9564_H__
 >> +
->> +       axp318w: pmic@36 {
->> +               compatible = "x-powers,axp318w";
->> +               reg = <0x36>;
-> 
->> +               interrupt-parent = <&nmi_intc>;
->> +               interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-> 
-> Use interrupts-extended.
-
-Will do.
-
-> 
->> +               interrupt-controller;
->> +               #interrupt-cells = <1>;
+>> +/* Reset IDs */
 >> +
+>> +#define TC9564_RST_I2C		0	/* critical */
+>> +#define TC9564_RST_PCIE		1	/* critical */
 > 
-> Drop the empty line.
+> You WARN() and error out on those 2 id. Why expose them then ?
 
-Oh yeah, copy & pasted ...
+Because you suggested it, basically.
 
-> 
->> +               aldo156in-supply = <&reg_vcc5v>;
->> +               aldo234in-supply = <&reg_aldo1>;
->> +               bldoin-supply = <&reg_vcc2v4>;
->> +               cldoin-supply = <&reg_vcc2v4>;
->> +               dldoin-supply = <&reg_vcc5v>;
->> +               eldoin-supply = <&reg_dcdc9>;
->> +               ips-supply = <&reg_vcc5v>;
->> +               vin19-supply = <&reg_vcc5v>;
->> +               vin23-supply = <&reg_vcc5v>;
->> +               vin45-supply = <&reg_vcc5v>;
->> +               vin678-supply = <&reg_vcc5v>;
->> +
->> +               regulators {
->> +                       reg_dcdc1: dcdc1 {
->> +                               /* VCC3V3 on GPIO connector and power LED */
->> +                               regulator-name = "vcc-wifi-hub-pci-gpio-led";
->> +                               regulator-min-microvolt = <3300000>;
->> +                               regulator-max-microvolt = <3300000>;
->> +                               regulator-always-on;
->> +                       };
->> +
->> +                       reg_dcdc2: dcdc2 {
->> +                               regulator-name = "vdd-sys-dram-ve-combo";
->> +                               regulator-min-microvolt = <800000>;
->> +                               regulator-max-microvolt = <800000>;
->> +                               regulator-always-on;
->> +                       };
-> 
-> Child nodes should be in alphabetical order when there are no addresses
-> involved. I know we didn't do this in the past, but the coding style
-> says so. So please fix the order of all the regulator nodes.
 
-Uh, OK.
+Earlier, I "defined" these but commented out the
+definition (this was for clock IDs, but the reset IDs
+are the same situation).
+   https://lore.kernel.org/lkml/20261012152408.3729237-1-elder@riscstar.com/
 
-> [...]
-> 
->> +                       reg_swout2: swout2 {
->> +                               /* SoC VCC-IO and USB 3.3V supply #2 */
->> +                               regulator-name = "vcc-io-sd-emmc-ph-usb";
-> 
-> [...]
-> 
->> +&r_i2c1 {
->> +       pinctrl-names = "default";
->> +       pinctrl-0 = <&r_i2c1_pl_pins>;
->> +       status = "okay";
->> +
->> +       rtc@51 {
->> +               compatible = "haoyu,hym8563";
->> +               reg = <0x51>;
->> +               #clock-cells = <0>;
->> +               interrupt-parent = <&r_pio>;
->> +               interrupts = <0 3 IRQ_TYPE_EDGE_FALLING>;       /* PL3 */
-> 
-> Should be IRQ_TYPE_LEVEL_LOW. And please switch to interrupts-extended.
+In response to patch 2, you said:
 
-Ah, good point. There are examples with both trigger types in the tree, 
-and I just copied from the wrong one. I just checked the datasheet, the 
-description in there reads like level triggered indeed (write-to-clear).
+   > +/*
+   > + * The PCIe and I2C clocks are controllable, but we depend on PCIe
+   > + * and that relies on I2C, so we don't allow them to be disabled.
+   > + */
+   > +static const struct tc9564_clock_init tc9564_clock_init[] = {
+   > +	TC9564_CLOCK_INIT0(MCU, 0),
+   > +	TC9564_CLOCK_INIT0(INTC, 4),
+   > +	/* TC9564_CLOCK_INIT0(PCIE, 9), */
+   > +	/* TC9564_CLOCK_INIT0(I2C, 12), */
 
-Thanks,
-Andre
+   Please don't leave commented-out code. The comment above already
+   explains why these two clocks are not exposed.
+
+   BTW, the comment points more toward CLK_IS_CRITICAL, rather
+   than removing the clocks.
+
+   None of the consumer will ever need those clocks ?
+
+
+We have requested a well-defined clock tree from the vendor,
+and our last request produced nothing new.  I decided it would
+be better to simply avoid defining any clock or reset ID that
+we don't actually use in code, and that includes the PCIe and
+I2C clocks and resets.
+
+I posted a new version of the series, in which the clock driver
+is essentially rewritten.  I see now that I neglected to explain
+the fact that some of the IDs are no longer defined.
+   https://lore.kernel.org/all/20261104004332.2141282-1-elder@riscstar.com/
+
+In response to patch 3 in that series, you asked:
+
+   Could you explain why clock PCIe and I2C that where critical
+   in the previous version have been left out ? they are not critical
+   anymore ?
+
+I explained (as I did above) that I omitted unused clocks, but agreed
+to add these back again based on your comment.
+
+
+Now it seems you might agree that simply not defining the I2C
+and PCIE clock and/or/reset IDs (as I originally did, but without
+any commented-out code) might be OK after all.
+
+
+--> Which do you prefer?  Include them in the binding but mark them
+     as critical?  Or simply omit them from the set of published IDs,
+     thereby not providing a standard way to enable/disable the
+     clocks or assert/deassert the resets?  (Or define the IDs for
+     one and not the other, or something else?)
+
+					-Alex
