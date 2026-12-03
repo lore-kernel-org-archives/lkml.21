@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267311;
-	b=YReU7OcVn0Lw3/CMRNqfza013yPEX+rIX7rXMq7rUhYC9MXUL0MLqZD81sk0cXp6OoIS
-	 Y0kBB+xOntPJzUvDgi0MjN2CS3Hm41uCsFkSTIGVOfjU9fi0r0jl/1RiUpNEUjZIvQxOu
-	 q1PNPHK1Te2g/UISUWoBBEv//sYo9SyBWjr+hKxW24oxgQawAfi9TS1UsXObGHgZI22Tm
-	 kaTlsBObJzzNnBGQQEuIO3SRP3dXvZPQK3WSXqok/kdZ6KF/cKG6ABUh/Y6r44gyKgJoJ
-	 sQYBUUJD2+oJlajBlbedcdQ/HzkpKo/zAJlP5WMSzz/6n3+Lv48mWvu6L6rpjzBz1QA==
+	t=1796267312;
+	b=rkD8OoPip0qOnZpP63159abmjonF3hGPhiIIQOeAZ0CyMaWV0+YWyxdsxzbs26jwoPhT
+	 vjfmjR+Su5Vy0cxyDgxhmUsgeOmlx1QzhIpty0/ZMTwZqU6hLt/j7v2I4eNWcv4NU3Oic
+	 +Di1GMYhQb3UNa3hAf8SjKBFWYV+4f+MCiVL2IrJdyS/5LpB/F/kCmdSpLg/11yzPngCG
+	 XYe2c/VcFtVafQ3fs9Re7rnUR3ZSFISJAVPU7ngPus290I6qshfKOLSWFz/w3Gx749dSc
+	 dIsbEd9q79sGRsRm47YjGYekg926YBsnd8tr6oGS27KYtfdfYEMbw507GRIUawk4OLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267312;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YsJez8/6/UAAho31rhpZBuRlFrlIaf+pv4nkj8vhW7g=;
-	b=R1NgrF2yjAwpTiQPkDys/kJwQEToR50ixtzIDgOKTuL5GECTOMnKhFzIegJsIvWXtChA
-	 wEz/eMTWxY4d6SWvl7OlXfI4XA+nMW3ItaayTC1I+Kuuxt7QyT5I94NzQOLOLj270NAu8
-	 v20fLZcO1LiqU1wAa5mW0Wa/BolRTYTQwdv1GPfGvupdPAmctV7j7soWDgQ+9wz/5D+at
-	 NNqeE8F28Bp1M9rNLXg9oVpGR/r3YMyQas+2u23eKyBB8yhXIG5UQcbA3cF7RXkxIQrgL
-	 ZjYUHzNE8x7CAqOre0L+s4LcyhQ55P8XZnWj38TqbmHM57z1LycSUkYk8pmkweYwV9A==
+	bh=kOsKEHOZ5/HVxgPL95BCeLUItLQr/t+pYgD10cZ/E2g=;
+	b=EvHDWvoFLPvmghOktMhys5wYQt1Qp8qTHUAgaYTUA/63rvcwmTeA5HnwTBXjPPxs3ebW
+	 njhtg3CFDXsITu6OadKJ20FnO0u9JTwBUTquQYTPKLm02NxqOollZoXmvDAOyfqeUegYL
+	 +D9AA1YSVa/46q6kzpXyp1WR0B9jG1ZmMFYzw8QzBV9xU1/9J82GJPJPafV2dD1ZZL8+1
+	 8Du1pysaryap9lNRfChAEFmQ4r+PylqU0p6r3IZII+hptefHYrVEkPMhk1S1G9MLwReK4
+	 JUoTJOw2McQirmdF9TscW8bjP9Ilae4XO/dlZ0sjBwJjpPfLL7kEMPg5cgJ8SQSq81g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,9 +24,9 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B2A606A6BD;
-	Thu,  3 Dec 2026 03:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B2A606A6BD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7B060A260F;
+	Thu,  3 Dec 2026 03:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B7B060A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
@@ -37,9 +37,9 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Thu, 3 Dec 2026 11:08:25 +0800
 From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Thu, 3 Dec 2026 11:07:30 +0800
-Subject: [PATCH v3 05/10] i3c: mipi-i3c-hci: Add a quirk to clear the TX
- start threshold
+Date: Thu, 3 Dec 2026 11:07:31 +0800
+Subject: [PATCH v3 06/10] i3c: mipi-i3c-hci: Split the core IRQ handling
+ into its own function
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-b4-i3c-hci-ast2700-v3-5-e8b9553560ed@aspeedtech.com>
+Message-ID: <20261203-b4-i3c-hci-ast2700-v3-6-e8b9553560ed@aspeedtech.com>
 References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
@@ -65,101 +65,88 @@ CC: <tbevis@amazon.com>, <linux-i3c@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Billy Tsai
 	<billy_tsai@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=3959;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=2691;
  i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=TT6DVgROupJj3o1NofDpSO7UhBTyX4AHTZoi/iJQSlA=;
- b=Q5A/26+TYYkBkIj9J4B/CaSp1HzMhShTZWv4XsMCoibaDsOzMggg2o3YHJZrx7VXVPDenvXcR
- Mi/BGy4m1ExC9exnc2ydsZpWB0C273pH5B3u7jYyblRwfbfExVLx7q8
+ bh=ImhOFz3or6fcO3DnK8jsU3afy4i3/lEnTnkly0zua2k=;
+ b=iGefMDedmCNyyi1RbRZIqG2BbNifruwEAgT0J3wKd8mZpaMMMSaZpvUjwSZmJwsqvZMGKZf1y
+ FJv1XVgGAZnD7fdE7aABc8RvjRoookICChwexIqIWQr5rDrUyTX8hLN
 X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
  pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 
-The DATA_TX_START_THLD field of the PIO data buffer threshold register
-holds off the start of a TX transfer until the FIFO holds a set amount
-of data, which in PIO mode cuts down on the number of software writes.
-The field resets to 0x1, requiring at least (2 ^ 2) DWORDs (16 bytes)
-in the FIFO before transmission starts.
+i3c_hci_irq_handler() takes the per-device lock, checks irq_inactive to
+rule out a shared IRQ meant for a different device, then services
+INTR_STATUS. A controller whose interrupts route through a
+vendor-specific summary register instead needs that same INTR_STATUS
+handling from its own handler, which has already taken the lock and
+identified the interrupt as its own through the summary register, not
+through irq_inactive or IRQ sharing.
 
-HCI controllers that support both PIO and DMA can expose the two as
-separate register blocks; nothing in the specification says selecting
-DMA mode disables the PIO block's own gating logic. On ASPEED
-platforms it doesn't: DATA_TX_START_THLD still holds up transfer
-start regardless of which mode feeds the FIFO, and in DMA mode that
-threshold is never satisfied for some transfer sizes:
-
- - 1-4 bytes: uses the Immediate Data Transfer Command.
- - 13+ bytes: since the hardware fetches data in 4-byte chunks, a
-   13-byte transfer fetches 16 bytes into the FIFO and reaches the
-   threshold.
- - 5-12 bytes: the threshold is never reached and the transfer stalls.
-
-Add HCI_QUIRK_TX_START_THLD to clear the field whenever DMA mode is
-selected. The clear lives in i3c_hci_set_io_mode() rather than in
-probe so the reset-and-restore recovery path also reapplies it after
-a controller soft reset.
+Split the INTR_STATUS handling into i3c_hci_core_irq(), callable with
+the lock already held, and have i3c_hci_irq_handler() do the locking,
+the irq_inactive check, and the per-I/O-mode dispatch around a call to
+it exactly as before.
 
 Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
- drivers/i3c/master/mipi-i3c-hci/core.c | 8 ++++++++
- drivers/i3c/master/mipi-i3c-hci/hci.h  | 2 ++
- drivers/i3c/master/mipi-i3c-hci/pio.c  | 7 +++++++
- 3 files changed, 17 insertions(+)
+ drivers/i3c/master/mipi-i3c-hci/core.c | 34 ++++++++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index 25d0aba6b300..da77384e985c 100644
+index da77384e985c..3aa1c445cbf2 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/core.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -884,6 +884,14 @@ static int i3c_hci_set_io_mode(struct i3c_hci *hci, bool dma)
- 	else
- 		reg_set(HC_CONTROL, HC_CONTROL_PIO_MODE);
+@@ -826,22 +826,12 @@ static const struct i3c_master_controller_ops i3c_hci_ops = {
+ 	.set_dev_nack_retry	= i3c_hci_set_dev_nack_retry,
+ };
  
-+	/*
-+	 * On the ASPEED AST2700 the TX start threshold gates transfer start
-+	 * even in DMA mode. Clear it so DMA transfers are not held back
-+	 * waiting for a PIO FIFO level that will never be reached.
-+	 */
-+	if (dma && (hci->quirks & HCI_QUIRK_TX_START_THLD) && hci->PIO_regs)
-+		mipi_i3c_hci_pio_clr_tx_start_thld(hci);
-+
- 	if (!is_version_1_1_or_newer(hci))
- 		return 0;
+-static irqreturn_t i3c_hci_irq_handler(int irq, void *dev_id)
++static irqreturn_t i3c_hci_core_irq(struct i3c_hci *hci)
++__must_hold(&hci->lock)
+ {
+-	struct i3c_hci *hci = dev_id;
+ 	irqreturn_t result = IRQ_NONE;
+ 	u32 val;
  
-diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-index 18a28360c728..3f28f821bf0d 100644
---- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-+++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-@@ -180,12 +180,14 @@ struct i3c_hci_dev_data {
- #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
- #define HCI_QUIRK_DAT_INDEX_IS_ADDR	BIT(10)  /* DAT entries are indexed by device address */
- #define HCI_QUIRK_DMA_64BIT		BIT(11)  /* Controller DMA supports 64-bit addressing */
-+#define HCI_QUIRK_TX_START_THLD		BIT(12)  /* Clear TX start threshold in DMA mode */
+-	guard(spinlock)(&hci->lock);
+-
+-	/*
+-	 * The IRQ can be shared, so the handler may be called when the IRQ is
+-	 * due to a different device. That could happen when runtime suspended,
+-	 * so exit immediately if IRQs are not expected for this device.
+-	 */
+-	if (hci->irq_inactive)
+-		return IRQ_NONE;
+-
+ 	val = reg_read(INTR_STATUS);
+ 	reg_write(INTR_STATUS, val);
+ 	dev_dbg(&hci->master.dev, "INTR_STATUS %#x", val);
+@@ -864,6 +854,26 @@ static irqreturn_t i3c_hci_irq_handler(int irq, void *dev_id)
+ 		dev_warn_once(&hci->master.dev,
+ 			      "unexpected INTR_STATUS %#x\n", val);
  
- /* global functions */
- void mipi_i3c_hci_resume(struct i3c_hci *hci);
- void mipi_i3c_hci_abort(struct i3c_hci *hci);
- void mipi_i3c_hci_pio_reset(struct i3c_hci *hci);
- void mipi_i3c_hci_pio_reset_all_queues(struct i3c_hci *hci);
-+void mipi_i3c_hci_pio_clr_tx_start_thld(struct i3c_hci *hci);
- void mipi_i3c_hci_dct_index_reset(struct i3c_hci *hci);
- void amd_set_od_pp_timing(struct i3c_hci *hci);
- void amd_set_resp_buf_thld(struct i3c_hci *hci);
-diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-index 439578a6eb54..a95ef7fc351c 100644
---- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-@@ -118,6 +118,13 @@
- 					 STAT_LATENCY_ERRORS | \
- 					 STAT_PROG_ERRORS)
- 
-+void mipi_i3c_hci_pio_clr_tx_start_thld(struct i3c_hci *hci)
-+{
-+	u32 val = pio_reg_read(DATA_BUFFER_THLD_CTRL);
-+
-+	pio_reg_write(DATA_BUFFER_THLD_CTRL, val & ~DATA_TX_START_THLD);
++	return result;
 +}
 +
- struct hci_pio_dev_ibi_data {
- 	struct i3c_generic_ibi_pool *pool;
- 	unsigned int max_len;
++static irqreturn_t i3c_hci_irq_handler(int irq, void *dev_id)
++{
++	irqreturn_t result = IRQ_NONE;
++	struct i3c_hci *hci = dev_id;
++
++	guard(spinlock)(&hci->lock);
++
++	/*
++	 * The IRQ can be shared, so the handler may be called when the IRQ is
++	 * due to a different device. That could happen when runtime suspended,
++	 * so exit immediately if IRQs are not expected for this device.
++	 */
++	if (hci->irq_inactive)
++		return IRQ_NONE;
++
++	result = i3c_hci_core_irq(hci);
++
+ 	if (hci->io->irq_handler(hci))
+ 		result = IRQ_HANDLED;
+ 
 
 -- 
 2.34.1
