@@ -1,116 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294623;
-	b=a6CRbBzrFPVdYL2C8ziSHP35WKK3acIxx1iMVx8DIOm+8MwZxjI4Gz7LI5faANW8Yc5u
-	 pd+v90jUoxfr2256bNt2Tu05HHQLpWJU7sKKXLyIBLUCKX4GFdnB7hE8nxtM9j7xcgpBP
-	 rfCE56gwcoZDeFiJlTqNoJEL7/LU8D7GMQQn051gt1mNx8QNlETOXarwRXpsvryJoH0Ve
-	 pLtigQFvqF/uRHs1D6v3+OlBtwLIY01ZSlwGD/g+myxnc+gf2OGvO3sVumdErxTh69esh
-	 +fc4eiYV4pXx2XdrMS9SmG+9Nsu+6oaqgb+VQvAqd5uw20RbB7mqW81ynIoseRKQnRA==
+	t=1796294640;
+	b=Fap/7ao9uJqROB8BYSrAPClolp2/DMx0T3FG9g3o5W2C+xcEhYVkKqPlf8V60b03+42X
+	 QnvyxtmcZCvu6p3IvuRLnbcwWnBybXHg4y6MsqGS2UO0+M/FHJCF9gPkszIC+U8VjqaiS
+	 71efQtQFkgfBjrVUiFmutkhwhcFkMYUpGERQRMiawSsK1WXjvVxH7c5YwwfdIskzcjE6b
+	 FQ2+zP8ogB7UZuZSn0KC5ikjhD/Q16ckPr7e55eg82Zz6qmd+hDoWaURyedXvCwS1MQen
+	 Jj9LU1YpiOYeQzW/jwsZFdg29HwvHK6UjxwT6cqULW1biAPtfxcBDOSy1XVcWnnmu9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294623;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-	b=f/ePVQld4q9c+dCNIkVDiKmaeZyZoIXIzgu9EFAuZLraruTE8fzhbxc5g/XiIo2tFpPK
-	 v/uM3EqlWP/iv71w+bNGzqhyWAFaO+9zksWWKwJGZx6/VBLxp4JM9xR5vBEXQQ6ifBCjN
-	 egm1SLYztNqfmg5R6kV+jWRvAp7jmhqmpVEolCYcl2LgHOcp5mBb/HAC+IBOn57Sr0cta
-	 IgCmy91Hzc87tHt1CaGg/89aMzOdJNT07M+P0FiGBVvl/oswXSMGtSR/ELCZxLrJ3Ky+v
-	 SU9F+nIqWjFZsc11oiy5V7GwbhehWEh0Fy1t52JmQGNNZ3+9WT9yzGcso7mhhjHnHxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294640;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Utc98cytKCGH0eDHLXOv/oWJKOkq4Q5TzUqh5Ey6U0w=;
+	b=j3q68+Lq2oNcU404FnZtvIZZrLoS6+zfIcJxsAmZQysMXuXaKKC/XiVCePznpz82Xwhd
+	 Me6XawQwh72A/0XlKItcVznUQ4WyFc1RyaWM5mfKDb2dSi5AjZ+wo18c9JjMMbqEv7YUe
+	 ElnXSKTC0q+vVQDFUvM7e2UCaXrQtEcnaavMOFXtMGYpQxeDu8TmUDdkMG/eFeMyHWP1d
+	 dcXiWBiKI1utj+wBWEz57rSHqf/o6z+BS5XpMDF78K5qinfmKl/S9PAyrI7rcFrx0K8VZ
+	 v/PqtutSK0KDhDadmYho9ZZNW/YF9gDt+C/o6/i4E7xrnkWIO4UpIlhrfI6s10C9IcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SPqhbny2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rexBvtzD;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLBsxUZo;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF512606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF512606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED20C606A322;
+	Thu,  3 Dec 2026 10:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED20C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SPqhbny2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rexBvtzD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796294622;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-	b=SPqhbny2AuEKailsQ0by0V0HcRS9EZEgFt/J+ulUnZkJnHJuN3WYxmTiMsNaJc6J87D1nf
-	2YeWtBtQr5fvN/Pu9+cf9vku67TyvtdsjmIQZ6YLLSrPI9Ct9JYS+29blyIyKIIO/5lni3
-	mK1FvVDpEyCwM2jNaUbemaGKPHITXRY=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-106-dpXx-m5rN5aica8xJqf2WQ-1; Thu, 3 Dec 2026 10:43:40 +0000
-X-MC-Unique: dpXx-m5rN5aica8xJqf2WQ-1
-X-Mimecast-MFC-AGG-ID: dpXx-m5rN5aica8xJqf2WQ_1796294619
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0461e040so12000008f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:43:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLBsxUZo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796294619; x=1796899419; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-        b=rexBvtzDiLKoSBqK7pf1kTxX9mgvtCbgPMpVjCN+jM/uz1XpHID5lU0hPg4xC/Qedw
-         sXY+/h1YEhniVgqsuRnfNZnb3xqoAtDgrDVVj6WR2cCzWQ6yX1nbP0K1FmFi9NxyCSpG
-         CBDUqtsUYkB++F6iWN7DYk5iH55U94DiOzxGu+R5najPVGM14LbKW4u/CfSYrUaKdEl8
-         ZLp3U8Jq0QwRFUvDlcN8BaaBIAiHpwW3WDlxrnsoawrXl+i7xHCBA1GT86JhL0t1ZAga
-         AgHPwCcnb4whr6HeRDbZ3mvG67F0cPD0R0vlnv1lNbkdkNPxilhfrJYD3vl1U2ghvShY
-         GGXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294619; x=1796899419;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-        b=Wle/xMIpKXstCrlqJg/CigugpoUAWuRKvx1id+ZkL0X9u5vtsoNIMWdTD9negAGVJG
-         Uxce4VfE0c7X1V9TtqL54Zd7VSR5zVlKTIiIt0z6sfw2Ey8GaCBH4EGLluBWi1OwykjK
-         rfcUkSikCnj7a1KlA4rTKx0pfQTiV8zG5ZKLZWneSW9OFt6RfdBLwLfoKrdj6AzuT18Y
-         c0/sSe03klsyEarz3AUusPER1tt1V3lkg/hplJco5Jqc7saO2U9v40txKU2dPbWxtuzE
-         vJRZs+AZt4HPF0S6SBRLDrvvUxgoP9pbW0JtRd9fNuU2ROKFX5M+/LB57JjtnpTcLZZO
-         aGjA==
-X-Forwarded-Encrypted: i=1; AL+hErGH2w5hY/U6V96xjiPdFpt3H9qem6sRm5y5ow+7sULA8IFKU0XnOBGbXTWhG1X9+OcVyQcQBI0mYE2a1Cc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9H+qEYEWZMR7YRjphmzCnn2Cp2R7OR0DDHyykHB2bU6N7x8+dr
-	bNdYy/9BXBK4dDfGBYm2x7LhhGeAb2C/p9MXr4TNmAUYVkw1edyeRNcU5fdC8mAVv1wLHnYOg4Z
-	EtdL6+7Vnkq/m4OtKz8XPpYpGm/KUPWxWUENn/VOPquKKYJavq3c11YEHT9X+6WrE8A==
-X-Gm-Gg: AZFdTZfD4TYXc03R/54GoJaLgw00QkG2Sy6j/WhnTSqQ3nu8LJRO/gOM/YphNP+IAaO
-	MkKnQUkeXq+IYgtAzMATKzcLuF7eRYBRYZWD9VjflXEJlZnO5ui4LAiUKeXUFI331weqpJ2ypr8
-	exPcqBt2/5/FTCeEJM+8luG+fwhgpaMia95LnCFz30JBZzDYoHZzA8sQsDI/fG47VhV3Lgsefu8
-	vrPipSsQSxaRRJiMssMe1drpoBbJ55sYvUPGZglVemiZ+amlBBrqRLJjyBBpNYmSomctov1+6dE
-	NWvgMni8JJJjlUjpebhlCo7RWjFEFdY/5o0AIXFYJijEowJrO0i+LkScqTLSxJclPXTHiGixprp
-	VRYNFFbZAMd3x04gU/xD9Ho9BQ342RAOmIADNU21vUk9es54sLMA=
-X-Received: by 2002:a05:6000:2f89:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4ae0a0b0809mr75577200f8f.42.1796294618849;
-        Thu, 03 Dec 2026 02:43:38 -0800 (PST)
-X-Received: by 2002:a05:6000:2f89:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4ae0a0b0809mr75577138f8f.42.1796294618245;
-        Thu, 03 Dec 2026 02:43:38 -0800 (PST)
-Received: from sgarzare-redhat ([94.32.63.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm79791226f8f.56.2026.12.03.02.43.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:43:36 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:43:29 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Krzysztof =?utf-8?Q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	Jason Wang <jasowang@redhat.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
- guest_cid
-Message-ID: <axFG8LeimFx1Zrk9@sgarzare-redhat>
-References: <179627895906.335073.17960904565008606745@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796294640; x=1827830640;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Utc98cytKCGH0eDHLXOv/oWJKOkq4Q5TzUqh5Ey6U0w=;
+  b=WLBsxUZoj/WapexEEl25/jXOt/HzUBRhD5peBiIRCDWkS0j9JFhUcgMo
+   2XzzcFtq5Mx1uaXxpslqCGi82TdmOSb6NnUuzMetJQc4FUhchKYYTIK8j
+   hXjVurcvYe6At3e5l9cafYZ2H5C8i3vzELp5MMAk5Z23kF9aYP6A5pxHh
+   eAflhjMlcp5/C6atiUqMXMmsm2CUU3ACZQH3ar1FAkcH/OSGX38ijDAaG
+   93FVxhrHEi1p/rPcA9YCbGnCyoqp81q3hAnMFeL9jrxm4agd4g1GY2ioG
+   3zIoH5jgSRAS9vJoUjgPszI2jG9TTvXG+xs+XczGL+2liIddYTj8Zjf6s
+   A==;
+X-CSE-ConnectionGUID: u+QrFemHSomMn63O+Rz0bg==
+X-CSE-MsgGUID: tfZRpSS5TBerQ/4XKBPjlw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5329485"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5329485"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:43:59 -0800
+X-CSE-ConnectionGUID: i+qUsPIGTUizVe2qD/vH1A==
+X-CSE-MsgGUID: rc7iATU1R0qbD4YNquA24A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13713923"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:43:58 -0800
+Date: Thu, 3 Dec 2026 12:43:55 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Danny Kaehn <danny.kaehn@plexus.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] Documentation: ACPI: Add Silicon Labs CP2112
+ enumeration document
+Message-ID: <axFH65u-XlxugiGf@ashevche-desk.local>
+References: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
+ <20261201-cp2112-docs-v1-2-92156113ac84@plexus.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,71 +80,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179627895906.335073.17960904565008606745@gmail.com>
+In-Reply-To: <20261201-cp2112-docs-v1-2-92156113ac84@plexus.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 03, 2026 at 06:22:39AM +0000, Krzysztof Woś wrote:
->vhost_vsock_set_cid() (drivers/vhost/vsock.c:832-867) updates a struct
->vhost_vsock's guest_cid and re-inserts its embedded struct hlist_node
->hash into the global 256-bucket RCU hash table vhost_vsock_hash
->(DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8), line 46) by calling
->hash_del_rcu(&vsock->hash) followed immediately by
->hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) with no
->intervening synchronize_rcu() grace period.
->
->In addition:
->
->1. No early return when other == vsock: Re-invoking
->   VHOST_VSOCK_SET_GUEST_CID with the device's existing CID falls
->   through to hash_del_rcu() + hash_add_rcu() on the same bucket without
->   a grace period.
->2. Unsynchronized plain accesses to vsock->guest_cid:
->   vhost_vsock_set_cid() performs a plain store (vsock->guest_cid =
->   guest_cid;, line 862) while vhost_vsock_get() (line 81, under
->   rcu_read_lock()) and vhost_vsock_handle_tx_kick() (line 575, under
->   vq->mutex only) perform plain loads without READ_ONCE()/WRITE_ONCE().
->   (By contrast, vsock->ever_started in the same file already uses
->   READ_ONCE() at line 311 and WRITE_ONCE() at line 640.)
->
->Overwriting vsock->hash.next via hash_add_rcu() before active RCU
->readers have exited their read-side critical sections violates the core
->hlist_del_rcu() contract: readers currently positioned on the rehashed
->node are silently redirected into the destination bucket (or back to the
->head of the same bucket). As a result, concurrent lockless lookups for
->unrelated live VMs sharing the same 8-bit hash bucket can falsely return
->NULL—causing dropped packets (-ENODEV), missed cancel_pkt purges,
->erroneous ECONNRESET teardown of healthy VMs' sockets in
->vhost_vsock_reset_orphans(), or repeated/looping traversal within an
->rcu_read_lock() critical section.
->
->Fix summary:
->
->- Return 0 immediately when other == vsock (eliminates redundant
->  same-CID rehash).
->- Serialize per-device CID updates with vsock->dev.mutex.
->- When reassigning an already-hashed vsock (vsock->guest_cid != 0):
->  unlink via hash_del_rcu(), clear vsock->guest_cid to 0 (WRITE_ONCE),
->  release vhost_vsock_mutex, call synchronize_rcu(), re-check
->  vsock_find_cid(guest_cid) and (under vhost_vsock_mutex)
->  vhost_vsock_get(guest_cid, vsock->net) before re-inserting. Clearing
->  vsock->guest_cid to 0 while unlinked ensures that if the re-check
->  loses a race (-EADDRINUSE), vhost_vsock_dev_release() will not
->  double-delete &vsock->hash.
->- Use READ_ONCE()/WRITE_ONCE() for vsock->guest_cid on lockless
->  read/write paths.
+On Tue, Dec 01, 2026 at 12:35:04PM -0600, Danny Kaehn wrote:
+> The hid-cp2112 driver supports describing the CP2112 and its I2C and GPIO
+> functions via ACPI, but there is no documentation of how the device is
+> expected to be described.
+> 
+> Document that the CP2112 is described as a child of the USB port it is
+> attached to, with child device nodes for its I2C controller (_ADR 0) and
+> GPIO controller (_ADR 1), and that the I2C bus speed can be set with the
+> "clock-frequency" property. Include an example ASL showing an LM75
+> temperature sensor on the CP2112 I2C bus and a hog on a CP2112 GPIO.
 
-1 commit for all of those fixes?
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-BTW it seems your LLMs are founding the same issue in the last weeks, 
-so, please, before posting a patch, can you check if there are patches 
-fixing the same issue?
+> Link: https://lore.kernel.org/linux-input/autpMnQT8t0Ecu-m@ashevche-desk.local/
 
-https://lore.kernel.org/netdev/20261129050514.1278990-1-phind.uet@gmail.com/
-https://lore.kernel.org/netdev/179602872770.13688.17108715679213800277@126.com/
+Drop this.
 
-Please test those patches already posted, and comment on them if you 
-think they are not complete.
+And thanks for this one! I always appreciate documentation and test cases updates.
 
-Stefano
+...
+
+> +
+> +                        Device (TMP0)
+> +                        {
+> +                            Name (_HID, "PRP0001")
+> +                            Name (_CRS, ResourceTemplate () {
+> +                                I2cSerialBusV2 (0x48, ControllerInitiated,
+> +                                                400000, AddressingMode7Bit,
+> +                                                "\\_SB.PCI0.SE9.RHUB.CP2.I2C0")
+> +                            })
+> +                            Name (_DSD, Package () {
+> +                                ToUUID ("daffd814-6eba-4d8c-8a91-bc9bbf4aa301"),
+> +                                Package () {
+> +                                    Package () { "compatible", "national,lm75" },
+> +                                }
+> +                            })
+> +                        }
+
+Not sure if we need this, but since there are not too many examples of how to
+cook PRP0001 in the kernel, I'm fine with this additional piece.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
