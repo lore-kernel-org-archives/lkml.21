@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296448;
-	b=pgenZ0DWFizyE1XVl1nTDqOWDjPsSLyh65OFguJQvNdLM/MVDDIDCVOq3vcyFs+m0+7i
-	 zTZKMXgZLS6iT4BT/bfBRstwz1IEA3ri3fgAyzNTbrDclvIO8wziPgtovBZIBzldH2mPc
-	 Ahds+XhETGYkcAm6ah1X2XEKaYhoDMb4aIfL0tdRNSucOs5pgCH/G+N3cylJWTXEans19
-	 OesAbf095/7BxEmfErSP2/sK+0f49+8xmhHbTrjl7O/j/438afIbkoIopzI6Vdkau71wY
-	 wV1MTEJl4zN4WZR4CNs1SIESP3BUnnGzrtvsRSnRsFqm+cZISOOqk6pPN59Y/nHwj5Q==
+	t=1796296454;
+	b=vjEC8VzZ7prgW+TJXwd7hSbatmK4EuHeEAFmdQuf51loS+HDz+WUfekRoiW+pUdQS3k9
+	 h7lEnfHTJf8Smh8uVk+huz+VOhalVc5Zds8CyP8xtA24/xtQO+tMfAOJ3FIks3tqG2Pqz
+	 wKAKn61LZ7yzPUGcDIejIN4XLllTXKpux/mSQklLoRT5tdbyJzt0zuo8idXfERDj6yLZw
+	 VvcfglrDmEtbMVbKUiBlnrOe2+pmSQDiUdJvliihT7vMXjY2e9h/9pUojMNaIh3/Bx04e
+	 01JbV2vzU6KRG3vfyYeVdVfgysGf5QWLoeG3YITYD/traNqmxeixxOU6hdQg30SuOmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296448;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zAeJQX2iEw5f7h2uf7/VwhuTDh2Ya624vYMM+fgp/zM=;
-	b=T5vFVsB8zwwO5zFJUP+vBEFXeP3ZkqAOGcQz/zGqGuZJEnUyXihgEoQrrc8IlrAJr5yY
-	 c/YIcBjU0pctpwUPHCahuV+SUUea3SAFGpgN/a293JVcto3qsNuybEIXCovK1dP1sXSmb
-	 RBwJI+YFuwN/sd5C/IX6jaj8yNZ3T3W98he0U5yk2SKBEf1PwYtVxlG5TJd7bzNCB8dpa
-	 Qi/mkO93XgQjNZXXVdA7wT3p6P0iS7bM5MBuKnD/qkcO64czeMoWCgsDqwvDyzBnjQ0AA
-	 GVbpL9Em3f6UfShsDabGOPSBg5RRU1R4RregTIJi83zcinYZc1483ETLy0DCu2B5LEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296454;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=g259e2OOWWTVSO9UcMbRiwWLodQCeF9dAwkLGHwlvnY=;
+	b=PjDESuPuHgMN1Ek5MyTpQMLUxVPE4kcqOg0lbt6tHEF7qvFoXVcBz2bs96WlyJz+cKIf
+	 7FPWFuTz7bye1r5OVnLV3zYvjh80CfwoO5+WI7IEwfdyeu3RYqOQGgNV29mdz/M+w07iI
+	 md3++11dIKpZoC8BE2K4Gknt1clhtuWB5BydBOWU9g2nyIV79k/a7DrDjPE4RVO/PITqI
+	 LKVuAGoEjqAI94nsfAJ3awXZvUcg7jMKMKRZSuJKPPq5MPTa2u6FO/+ip6Cpg8G5DIqWQ
+	 oNRGZFnAJpMkM+4yc5GUw7Hl/k8Ns95tDx9wBmj1h3LpG9bItiUxGAdw+NeAWbjX9vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOq5DqCo;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k15WsbzE;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A26606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70A26606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1943C606A330;
+	Thu,  3 Dec 2026 11:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1943C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOq5DqCo
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so13508100f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:14:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k15WsbzE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296446; x=1796901246; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zAeJQX2iEw5f7h2uf7/VwhuTDh2Ya624vYMM+fgp/zM=;
-        b=TOq5DqCo4ws1RaDunLC65QHgjnOKtqBUOa3IqrDg9VeEvJCI5f4qtsVFcUp95cWJIr
-         de/y230Srbbq6df1zHHT+uUAAG1j997NG1/fwJ9nTv/EWv5Q8HphbeT4cdwh9W7PWOdg
-         xmI61Hn1flxIdcPKcukcYPu68+thECd5DRZM2V4CQF2Z7ixz7s41JHSjoNPHBWTxY3U4
-         ONPxyOSXH4AcQBS6J298z8w2YgsNqa+yy3lnL9XmyMTbCJA3ZFV1ciMqv2aivBj+ucTs
-         c5zH3uL2tF6deJgIEoSRYdBPQeVb6DUbj1qtnt/24BbX3Q4L8kCiJKeqz0Il8QazG+Yj
-         Myzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296446; x=1796901246;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zAeJQX2iEw5f7h2uf7/VwhuTDh2Ya624vYMM+fgp/zM=;
-        b=OpnMcFNf09iIhahJ13HWfbdmQ5prgiFNEoIw7lHIdR31WuEThD9g4brv1Ms4SxeN1j
-         yYyIYzJcej6uD2e/r5FwFut5hcdl+IygJ9THlNH9ZqVp2MoQu3Rqi/8ioqa21xieceaG
-         4fVzlduC64wyKiFDsbrO+aCjG89XcnVi3xAeUHkWKDt3JHMx1szdoipse9/Vr8QGvb5/
-         VMhxq68Cfr3IXfcFbBRzF2K/W16IG4UXrxEQVlu3iQcFWdRb39PyIlwk6eytPLszzUBS
-         o6BktM09oBQa/f1SRNP2A5E2w6irb+QjTtrJrkt2tbEZ5aVZcz/KuNBe9NV3D0ADrQ8Q
-         MRlg==
-X-Forwarded-Encrypted: i=1; AL+hErFKbNmKvqvYierKqmwHUYd8YmSFnIiS/UTsHNttzukkxuT3MncdBrik+jwTByJsSUxGUvpXQZUtdvhjYR8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GBj10YwYvPrw0sZTM59+ctnA9BOWM/ccnskpFN8ADZqLnoA9h
-	Hes4qrrDZ3xH/6luEgPXHbCvYX10UQI5WR7fKbiu9CsK1Fz7pokKNDo8
-X-Gm-Gg: AZFdTZeJ84clCcRi2HA6DivXi5qaqQM+vr+ml06SRivGOfTT58S7dR15y6QdxoXF1K2
-	azwWYhaiKm0SUWcLC/o3ss/eQ6nn46CMhVmM1/VNo/LfVS1mZUNzDWAVcT7p2D0/ug2f5jA1tVF
-	3E99t8Nn3AV054DErKv2Lmjqa1RSD1R5sEGXWFAetbU6ZmMNZN+ibBCbLj84ForGNXPAa2mYOpi
-	Wliat5k2KJO138rTFHGDTD0biFipbWZA9C0sbsZrgxQFsHNpaZgIxSbNPo0KOuV7YEwdtH/qnT1
-	Hnp3g4eEu3zNejih+QLcqRfkvNI0h6LWcNqoIJNKhJH0qCjgM/07lvZTPQwr3EXHrm+vMLyu30C
-	APKGjIdPHu65CvHVj9MjekBNc/Ss/klQPv0Km+EEk/ekp+wQWffeL6J8W9dfjhWNkaOiz/opMZf
-	uA5qqOoRLIRa3FpP5eQJpC2uZUwq1PBBr9EewdZQhO2cODFqDG5O4wxMBhy14dpmbEqoAqtRrFt
-	ZsA1mEvWmBFwR5qFNIcq8KZjHI7Wg7eRmfmT6r1WA/aflQsxJnzqVoWndnrTFbyXFbPR1TfIlhB
-	E/5dvc8j43dUDlakTh2aTAl1vEQ=
-X-Received: by 2002:a05:6000:4b19:b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4abb3678d71mr78665861f8f.33.1796296445791;
-        Thu, 03 Dec 2026 03:14:05 -0800 (PST)
-Received: from federation.lan ([194.105.5.28])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm80591955f8f.36.2026.12.03.03.14.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:14:05 -0800 (PST)
-From: Mahdi Yari <m.yary16@gmail.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: oneukum@suse.com,
-	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mahdi Yari <m.yary16@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] usbnet: don't lose rx mode updates that arrive during set_rx_mode()
-Date: Thu,  3 Dec 2026 14:43:59 +0330
-Message-ID: <20261203111359.36444-1-m.yary16@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796296455; x=1827832455;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=g259e2OOWWTVSO9UcMbRiwWLodQCeF9dAwkLGHwlvnY=;
+  b=k15WsbzEQFh8MgowY5wuevZknnuxR+z55EfQHTrbnv2cw7qPB197cF0I
+   PV8H2JwGDwDU58mdLW3cmITM+KpAtoH9a7soBAedKTIgKkumm5g1WIPqz
+   4rBLcqV6VDgBwMemi/9GIBxIsO/Eg+cuCfjrg4veWYe9uN7ZVviRBAMt+
+   cCclMXwmYALhPSdSg/BSa/VHsQXBJUSjaEhtsdP7G7Xl5os+92bhPCfjT
+   i22p4IZp3zEMmdhh0QAZqhg3E4F/XsX/3Z+HjXZLgn2jBS3HmVnf+vMYY
+   E8P/xUjQzS/2hu2x+VmLPEy11CHItO/fLDq/rwvJWBBw+4vT0D1rgu5GB
+   w==;
+X-CSE-ConnectionGUID: Z4kZdFBDSnmDUkdmKMJfmg==
+X-CSE-MsgGUID: jplvz4oiS3i8bMlmwQsMRA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5269405"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5269405"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:14:14 -0800
+X-CSE-ConnectionGUID: siovGIBlTJm5O0a0bEgQtQ==
+X-CSE-MsgGUID: 1ZNMUgDuTsag7wIaI7HIEA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14025217"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:14:10 -0800
+Date: Thu, 3 Dec 2026 13:14:08 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: KhaiWenTan <khai.wen.tan@linux.intel.com>
+Cc: Rodolfo Giometti <giometti@enneenne.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>, Thomas Gleixner <tglx@kernel.org>,
+	david.zage@intel.com, weifeng.voon@intel.com,
+	hong.aun.looi@intel.com, christopher.s.hall@intel.com,
+	khai.wen.tan@intel.com, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 0/4] pps: add Intel Timed I/O PPS input support
+Message-ID: <axFPAHmejQCRPzcu@ashevche-desk.local>
+References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,110 +83,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
-minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
-may sleep in a control transfer. If the rx mode changes meanwhile,
-usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
-trailing clear_bit() wipes that request, so the rerun finds the bit
-clear and the new filter is never sent.
+On Thu, Dec 03, 2026 at 01:21:54AM +0800, KhaiWenTan wrote:
+> Intel Timed I/O (TIO) pins can either generate output edges at a
+> programmed time or capture input edges, both timestamped in the ART
+> clock domain. The existing pps_gen_tio driver supports generation only.
+> This series adds capture support as a PPS client, so an external PPS
+> signal on a TIO pin can be used as a regular /dev/ppsN source.
+> 
+> Patches 1-2 prepare the existing generator code:
+> 
+>  - Patch 1 serializes the PPS generator sysfs callbacks with source
+>    removal using the existing info lock, rejects opens and reports a
+>    hangup after removal, and cleans up when cdev_device_add() fails.
+> 
+>  - Patch 2 moves hrtimer_cancel() in pps_gen_tio out of the spinlocked
+>    section, since the timer callback takes the same lock, and serializes
+>    enable, disable and removal with a mutex.
+> 
+> Patch 3 moves ACPI enumeration and register ownership into a new shared
+> pps_tio platform driver. It creates "generator" and "client" auxiliary
+> devices, and pps_gen_tio becomes an auxiliary driver. The platform driver
+> name and the generator's user-visible behavior are unchanged. A new
+> driver_manages_enabled flag in struct pps_gen_source_info lets the
+> driver own the enabled state so the generator core cannot overwrite an
+> asynchronous missed-pulse failure.
+> 
+> Patch 4 adds the pps_tio_client driver. It registers a PPS source per
+> TIO device, polls the latched timestamp and event counter, converts the
+> ART timestamp to system time with get_device_system_crosststamp() and
+> reports the edge as a PPS assert or clear event. Capture is disabled by
+> default and is controlled per device through two new sysfs attributes,
+> capture_enable and capture_edge, documented in
+> Documentation/ABI/testing/sysfs-platform-intel-tio and in
+> Documentation/driver-api/pps.rst.
+> 
+> Generation and capture are mutually exclusive on a pin. Enabling one
+> while the other is active fails with -EBUSY. The hardware retains only
+> the most recent captured edge, so edges arriving between polls are lost;
+> the driver warns when the event counter shows this has happened.
 
-This was observed on a machine in real use: an OpenWrt router whose LAN
-port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
-AP. After boot or a USB replug, WiFi clients could not reach hosts
-behind the USB port. The bridge enables allmulti and promisc while the
-first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
-request as the only one, without promisc:
+We need some synchronisation between teems internally, please hold on on
+this series.
 
-  S Co:1:009:0 s 21 43 000e 0000 0000 0
+-- 
+With Best Regards,
+Andy Shevchenko
 
-so the adapter keeps dropping unicast for other MACs. Setting promisc
-by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
-it. The cause was found by reading usbmon traces and the code, with
-the help of an AI coding assistant (Claude), which also helped write
-and test this patch.
 
-Reproducing it needs no kernel changes: add the cdc_ncm port to a
-bridge, replug the adapter (or reload the usbnet modules) and watch
-usbmon for "s 21 43" requests. The race does not hit every time.
-
-Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
-so a request made while it runs is handled by the requeued kevent.
-No retry is lost: the bit was already cleared whether or not
-set_rx_mode() succeeded.
-
-test_and_clear_bit() is fully ordered, but the set_bit() in
-usbnet_defer_kevent() is not. On weakly ordered CPUs a kevent that is
-already running could see the bit before the rx mode change behind it,
-such as a new multicast address, clear the bit and send the old
-filter, and the requeued kevent would then skip the update. Add
-smp_mb__before_atomic() in usbnet_set_rx_mode() to pair with
-test_and_clear_bit(). It goes there rather than in
-usbnet_defer_kevent() so the other events are unchanged.
-usbnet_defer_kevent() starts with the set_bit(), so no access sits
-between the barrier and the atomic.
-
-Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
-AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
-this change backported. In runs where the race hit, the unpatched
-kernel never sent promisc (4 of 4 module reloads) and bridged traffic
-failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
-2 replugs) and bridged traffic worked. Those runs were without the
-barrier, which compiles to nothing on x86. Not tested on a
-weakly ordered CPU, not run-tested on net and not tested with kernel
-selftests. On net, usbnet.o builds with W=1 for allmodconfig and
-allyesconfig without new warnings.
-
-Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
----
-v2:
-- Add smp_mb__before_atomic() in usbnet_set_rx_mode() so the fix also
-  holds on weakly ordered CPUs (Sashiko review). herd7 with the LKMM
-  allows the lost update without the barrier and forbids it with it.
-- Dropped Oliver's Acked-by because of that code change.
-v1: https://lore.kernel.org/netdev/20261202060513.660741-1-m.yary16@gmail.com/
-
-Note: in net-next, commit 7d573278f9a5 ("ax88179_178a: Add HW support
-for AX179A-based chips") moves the AX88179A off cdc_ncm. The race
-still affects every usbnet minidriver using set_rx_mode: cdc_ether,
-cdc_ncm and int51x1.
-
- drivers/net/usb/usbnet.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index 97a30dd22..5f39e54cc 100644
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -1176,6 +1176,10 @@ void usbnet_set_rx_mode(struct net_device *net)
- {
- 	struct usbnet		*dev = netdev_priv(net);
- 
-+	/* order the rx mode change before the bit, pairs with
-+	 * test_and_clear_bit() in usbnet_deferred_kevent()
-+	 */
-+	smp_mb__before_atomic();
- 	usbnet_defer_kevent(dev, EVENT_SET_RX_MODE);
- }
- EXPORT_SYMBOL_GPL(usbnet_set_rx_mode);
-@@ -1184,8 +1188,6 @@ static void __handle_set_rx_mode(struct usbnet *dev)
- {
- 	if (dev->driver_info->set_rx_mode)
- 		(dev->driver_info->set_rx_mode)(dev);
--
--	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
- }
- 
- /* work that cannot be done in interrupt context uses keventd.
-@@ -1295,7 +1297,7 @@ usbnet_deferred_kevent(struct work_struct *work)
- 	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
- 		__handle_link_change(dev);
- 
--	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
-+	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
- 		__handle_set_rx_mode(dev);
- 
- 
