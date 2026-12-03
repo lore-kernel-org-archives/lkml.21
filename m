@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277863;
-	b=eLFdFm8SKCh04qHpGeKng4CUiieOqwdBzndxPubVkNF9arHWVCY9fNZKa/VvMfrUaJFU
-	 XbSsmyjjsdNB2zEWTgBbO4xCAZeuP28F+8D6j2zSBm7VZnf2zgrpE5ar89jxSPPXcxZQA
-	 PGyK8bZzWs9QhatASToEWmnln7NMZVUkIIqHDpe7PLA3eiOs8XvhWCRy/5mYiLj8AewAG
-	 65TkDNezf7QLNdUuzqNp23TIXnCqV1CVUZ6BUdZelzaXqAnnVX0dwYkSNU62pxQsLrtzS
-	 WNEInGnGfxxN9hHb8O3V9q1HXiEOjFz71Ff3klUImQXWSPm9C5I81A5LvJGIPZcuCwg==
+	t=1796277954;
+	b=LELWBSYMzrTDA7twbkYzdV20S5QmspMMQlPZ/j4jGJ+pQIUt1+9OEbxggqKBv11gIJMN
+	 uXQYvx2XSZIiruyj7SQFskVGkQGKnoJpaCJ9sMHflCoLEyEZjOAMfUTVQ4lk2jpC4Xdr6
+	 0PYN1UaSHbCpXzp4op17JhA3ceqY6f8nAT/5Yrjd2ixYbcUc8Fwm0v/i5AZQCb7vhl5fN
+	 78IrGXaBEJHXi8vSIqB228Eh41uI7TpMQAk87MB0VhVHVCeuTXnJfyR7v+R5CBs4tiHZv
+	 uFGt1J0nm/1armChZ0qi59ldpGNVJdSqdBfcVWy+fhlrlepsD5ItsiWrhfYH8jwyl2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277863;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JRQeo2fAnVKdgy4mq9CFsx+mJy+QLFPYXJdMY12tn1Q=;
-	b=AXF9F6AFQHtdXNW/yGgZSSUXSi3CRUsyGVnyHPvJwizvThY/twRqjonJ6qJ3Ig2bQhNN
-	 KNlMfHhemTxI3gJdMR9KpTjAL2rbPxQJHHbZRhqDqpDe5Hr8sI40/y07hJL3cGyEe0aUi
-	 9Ful+sA3mOvZjOyNU8GjaDPoSrGtpMvnaoWuBNzrMaIv0OvkxjYvDv2o9LLummpt/XjYd
-	 7f5wIuPBJHHZhIQzqj94uzs7vixfn+SSzeNaNETxZ3m7FuWlG4v+y6oOdbhbcF9BDp21L
-	 jMAAdFRrcSHX4BtbwRje5yWDjj61RFFV2Uk1PTtBD/fvNCIB1tLxRbzlZ8vnA+tE0EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277954;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=I9spDgEve2x5rP/EG0vnilQwRYBOFhECe3ymMgDubvE=;
+	b=AF9ZHfia5I0BBhQy5PbDLNoalbUPMBEZtICNgZUXVG687tOw4Xu4SJ2OYjivC19jAAvg
+	 kLOHmXIlJlp35Ca8CA+0GvXphTCuTr4G8Z0EKg1HIDTjEsis8Q5q9nMIM6eLlxdhGn/RY
+	 53KIq114ybMhwCIZ4XNiFyzgSIMqvJvU84kTGbRiKMl9DN8h/QtJWL2BWZQnc1VESVZPT
+	 hYjY77RZSY5w3Wccqnb7Kk59YKktBFr2pfPF+Lplvl0yY1zb1f5fs8Pdb/2AEVHyjfb7t
+	 w5nPwk+tevOurM890sf2STmxwNj8JbbkPOZCptkF7OJkc3WUN3QyUhYQqV2NaGzf1Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRh0lTOt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SF/FApa7";
+	arc=none smtp.remote-ip=74.125.229.129
+Received: from mail-dl2-f1.google.com (mail-dl2-f1.google.com [74.125.229.129])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7291F606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491EC606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491EC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRh0lTOt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0EB1F0089B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796277863;
-	bh=JRQeo2fAnVKdgy4mq9CFsx+mJy+QLFPYXJdMY12tn1Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LRh0lTOtQIwgfczyNwec+xht6cby8+b0ri2oB38airt4MtqeX/MgUeC3NJPEFCpEx
-	 0yoxjD+HY431AYYEEweQ8HDOhmV7gdm/0A29qJTkbLG9+j95YKb0XjuzixXRRM2nE0
-	 YAzht0VHYhsksuXWfco50th+mbVLO9EihglYLzqOVv5c60pXWspBvrLWgooYqx0aRS
-	 uOgPRj/sWqgZJXn8jGP5qAmfmL9rIVhY12s5MSlRmZsc7fg6BeQjqiVz0b0E8iFAlQ
-	 IyHcttSvTRBxSRoN+ZXudHt11dYJh5o4N+zAkDb8vllemrxzkH7yuz6ngadG19NMMQ
-	 i5618HvHyukng==
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-92134c4592dso118895356d6.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:04:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH3BwwxzpIePc2cqLKV7gu6+/N2mt1pl/2Bqep8pElFkadLAdCr2BSOfaYS0y3beJcSRKSnNbpAq3QjmoY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81tLzd/GryUOqPgAXBVDaV6sy7KIjlxnH6S/yaab3E/QZcb3vG
-	OdC80ISuyKmONktHC811R0gneyPo6r3bRTxcobdrjYBD0D7iS3rsUQpCEAU/zFpH2uBXccCBPUj
-	8+G/ZmgV12ExkpsuIHjJUgDnmOPNh9u8=
-X-Received: by 2002:a05:6214:84cf:b0:91c:74be:97ad with SMTP id
- 6a1803df08f44-92134aa5b46mr712046166d6.44.1796277862448; Wed, 02 Dec 2026
- 22:04:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SF/FApa7
+Received: by mail-dl2-f1.google.com with SMTP id a92af1059eb24-1b56273f6d0so764594c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:05:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796277953; x=1796882753; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I9spDgEve2x5rP/EG0vnilQwRYBOFhECe3ymMgDubvE=;
+        b=SF/FApa73cuctte1jIwhRzU+1taHXpyhci8y9oKU35XQtlt4Y/CF2ycaezEHBaKKcQ
+         p/zCxRt8HbEiPgHKYGLVK+v4pNTl31cfG1G81ZwMPxP7S6wZJaPch0F8omRIy0BtvDJE
+         y3qt/iuJbHiefjNImtJKasLw6s+fAuVBRC52MiQxlt0i5rd5k/xrIfCxXkzq+xTODliz
+         LVIJBbC8ycJDfKxTKndPdmxMltmIcBAJF7OfkOzPxrn2swRADIQSdpNn3jWbHhCOzwm9
+         SD/zcg0KiKQ7wuAit50CUacjLvXKb1TjCFBbS+/9CDk4h4fjZG3nTnEbswBLXIkyoy7P
+         w+zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796277953; x=1796882753;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I9spDgEve2x5rP/EG0vnilQwRYBOFhECe3ymMgDubvE=;
+        b=Xfhop9DGRjQZfliOub2iYaSCHt1yc7CvV8Yzt3DGsrBjieeFp18E0kNFflmWTk6Vmf
+         7GKfdva+iL92jZm5Sr7QbZ1aJZvI5LVdWgqXbGz8bQ+/DWvUAzjPWNstSGWUJ+LGx1Gx
+         0bwhaOscAhCWTIXbM326JLhOJ8LELHZxK7rzDSB4lbl/i8ZTW4cLSskqivTTZTpbMNHi
+         HczhJ2Jca33rzZ61iJjzjSz0XSUxEDKKKzsfTEljyUjCSizdzwVP/W95CTvJHdlWei0T
+         4ZuN4pq2932BH1ABZozrAXDbST5gteIXWT9d2F/Gf/kcr3svVmWxZUrmYzJko2OnQDrt
+         Wyiw==
+X-Forwarded-Encrypted: i=1; AL+hErGwmiZeDXhaAGjYNnPTjXrXNEuVsqYZdSc4q+S1Q8zZpMJZ51XKCN1MP6hlxNRgx+537PsOIjZBU0On71E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9OJD179tRQ+5ETM6fFrgU2kFAM7ESdaMEL4fYJblOUh4laK7LL
+	OobLuis2qctHx6vOOq1csJt/eCB40l/XtAkD7D8t+lpGfF9a3Uwjdkke
+X-Gm-Gg: AZFdTZeK/5YHb/iAavYxWR4HpuUMeqFPe4eA/jiyF02G+aR0qWqZL0kwxZe2zULLEcL
+	RDrJwUZiMp17EQGkPAKTgg78FDSUHkycgzLMmUKXF86MFsDyhShAwETlwMvbiRDQxrse9/PDzJN
+	xVPzzVy240qKutQZUCb7OpwEUkQqF8hfvA2iiIOjBHJoaVlfUnQlxSoRR5e1BACA+vZLYnQ15M6
+	5OrmE2jVzD37Ypav6hcE3qq/rKETeWn+UxX4c6LO6Ki1vQhQ2ZqPX0RxoeFbPJYaYvLN3P0VkxR
+	2Etr30dmk+UzuPW4/gRTtZsXKP8ztK7vFf/6CFul8iffJwQjjhXALu9z4hnqFpAmO8u+u8+ZsfJ
+	ZM212sPKq8RZG+f5zRm2lCVpnnOjOCqcr6KtOe0DFB74pixsgUmkttk8pTdYie6VFSafDOZakqZ
+	O1ZVbBpiElGbl1R3IW0MYvZXEIIHcUGHbGnVEL6rQ+DY8KKPOcvSA0J/yuDUJHQI3WWe3z+a0CU
+	E9zMrKmBRohtPGr74eLmZrV2h6mecDpTTfuI53j34o5S/ZBjlH1rBj7BDpWu7ZWgwh5/TAvZlTl
+	Y3Kwpa3g2+4ETdkI9qtiKPxXvVehrNXiuvw6p4/Yoasv7ii3rl8ib+VpwaMkKVX2WofZp5CQ2zB
+	CXYw0HLg=
+X-Received: by 2002:a05:701b:4516:10b0:1b1:251f:d732 with SMTP id a92af1059eb24-1b5568e1e20mr39853317c88.31.1796277953277;
+        Wed, 02 Dec 2026 22:05:53 -0800 (PST)
+Received: from zihui.lxd ([137.132.218.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm96061209c88.2.2026.12.02.22.05.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:05:52 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] KVM: nVMX: Check the event injected into the HLT state on nested VM-Enter
+Date: Thu,  3 Dec 2026 06:05:49 +0000
+Message-ID: <20261203060549.39268-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-247213@kernel.org>
+References: <sashiko-outbox-247213@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,38 +101,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202200056.3555477-1-elkin@google.com>
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 3 Dec 2026 14:04:10 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4ykOo5KK0zHffUrRgXryOk3an3R8rA_ZKque4yqOOjs4Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rkGnrSQeI0ka5_mrah6n6NYs5rNbi3sTpLjlthcSHgJeXNFanOKQvPr9Y
-Message-ID: <CAGsJ_4ykOo5KK0zHffUrRgXryOk3an3R8rA_ZKque4yqOOjs4Q@mail.gmail.com>
-Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
- and insert_pud()
-To: Elkin Cruz <elkin@google.com>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 4:01=E2=80=AFAM Elkin Cruz <elkin@google.com> wrote:
->
-> insert_pmd() and insert_pud() currently check only that addr lies within
-> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-> mapping fits below vma->vm_end.
->
-> All current in-tree callers already validate VMA end alignment/bounds,
-> so no existing user triggers this. Harden both helpers defensively by
-> requiring addr + HPAGE_PMD_SIZE <=3D vma->vm_end in insert_pmd() and
-> addr + HPAGE_PUD_SIZE <=3D vma->vm_end in insert_pud().
->
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
+Right. vm_entry_intr_info_field keeps its valid bit until the next
+nested VM-Exit, so with this patch KVM_SET_NESTED_STATE rejects the
+saved state of an L2 that executed HLT after L1 injected a #PF. v2 will
+check the injected event only when a nested run is pending, as is done
+for the guest's IA32_EFER.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+Thanks,
+Zihui
