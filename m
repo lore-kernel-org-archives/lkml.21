@@ -1,107 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341697;
-	b=QHHdZ/qna266iUP3cOXvvQcRs8e1xRSQj3xJAsSa81+DAs4mcwIhxNEbxXK03v6/oue2
-	 GEUw5C66D70i1PDLK5kOOd7NbmNwqF05oo7CzdWYTyWJLTK8/q5y/uZFa9ojfBdrwWM/j
-	 jLTBhck8CZWEQjjsxNsvfz69bFSB0RjDRh0gmASFD8P4lcw3igdnmD0Owr7Z5VYwkTpkW
-	 0cjsTZnSJN0WNzKIxvDKWvMnbjd0bucVvcOGkdGtw/tPxRgK+BRkpPJz/ywWB1AXKJfyu
-	 6qwy1FeXkhm9eUI1iFKNh0jCxkfwO32tFbfySA3yfQpIgPfFtiiwvWjSsfanmmwRpVQ==
+	t=1796341699;
+	b=H2W97OkAzhq+3A7NGWYWddGL15Z4/NHhHRIBSOrkofJkmWYiiaIuLqAHkEJG11sK8uzb
+	 2vDgK/BphG1VUmYBHETOE09cyKGVHgp6dnezkHQAc+gTgvHqulkwcC4H3W09wpIYKlXWr
+	 1lTgSzZhLoJUqy/e/KzRtoR518BfX4oBTVZaDb5TVEi2aeWLJKtgLjhcsaSz11wiSErQf
+	 H6T4onpTWEIserU3dJFOtnHlxwgQigOoFbXxu10UFaG34jFfeeqU2mNYRX+QuuBsKjtBS
+	 sBRsjqMvFPAapd7w7ibD/7eIZtOQ4nLm1XMGhkV+33LfB611h21Agkg4KMyybChFbUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341697;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O8xFOa40RCEykdyB2pxWOHmDb6mUlvaLZlrcaW3DoJQ=;
-	b=xhFxW55L+FBzoxmdU9MmMySBwi3ZxTAGT8LVDg3tPiTpZqvV0dHb1B5LYdFjZjtc3OaB
-	 wk7lflLjZjiaavWdEShyof/b36YswCfjH2dEIPVyXfda8dNsY1MWjDWYDeqOPHixFlfBi
-	 2jb38tiXUaB+dMfw4aQK4v9extDqblY4zo2fGnoe9eiJZ4HwcHybAuGIGUvKIqejd/zlV
-	 GdKAuEYrNecvnRX2unLglrBgfA52XXyfansDNrxxSmuxtUa10w+U6LcytUTq5NtNI0BpH
-	 rcqTy38A4TmgUj6yrU+t1ujfyYOYhnLAx5KLxT4eHT49tFxEIxlahlnl8L81TeQihRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341699;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=i51XAvSS1mTdTpt0zoxroKeYhRNpNYfRwOKUR/CHINg=;
+	b=r/6sHc77QjF9lCgh1qjF8jbHTQcLVhSpS3T8x7AKPSh+gqBT0eGML8NXnzTZbC6btTlW
+	 u1DdQTM3aL2hOoa6N4xaE8bdchBarhF/u11b0xlr/0ltGLbVFCMMj1FGyzbn/DwygGNiN
+	 A++O6n/BJ4XQ5NPQG9DrRDzpE0L7XLsvpmfnVlNaOpU/YWR0mJY6hlIO6vaBektoj3fGb
+	 tnVkzqMsk6R9N/tvwtLlFMBspiJ3/+66tjFVLhiEX6dGyhGBoEu/oimA8gIZQ0/T3dD7N
+	 1zIbPx8XuVkuxtJPQUxhoiJCn8SHjUD9HJdIdJElWpCPu0h/wW69UjZWENvCFJkJgHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=l0RtYJyT;
-	arc=none smtp.remote-ip=209.85.128.97
-Received: from mail-wm1-f97.google.com (mail-wm1-f97.google.com [209.85.128.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=dOPqpSb4;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9182606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9182606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AFB606A685
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AFB606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=l0RtYJyT
-Received: by mail-wm1-f97.google.com with SMTP id 5b1f17b1804b1-4b467581b98so2261405e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:48:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796341694; x=1796946494; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O8xFOa40RCEykdyB2pxWOHmDb6mUlvaLZlrcaW3DoJQ=;
-        b=l0RtYJyTPPV+rkSbA5Y7qjfuhUcpw+NIAjKT/oHXt/L/qTVRZxMjRjvAZG0IMni3Gy
-         4HJGgPDY0rDvEohD5u+9Y2hRCh7sf3gEiSPL6nfKB56Ya68Ktzx2CQ6OGvdqskylQdVR
-         GktGhNpEjoYrqM/gtvHB/m8H4fRKnlNoKJ4nnTDbTm9Uu2euhruPF4EAXAr+yDSY9Cdt
-         fgtSmPwzwLqnAdVRa1rjtfxHaprdwVFEC4aLX4DgILIfQkHKTsrIiMLY9jn5YoPFlmAp
-         0eZNXHzsl0VobtxN+aOuOfj9ifflqtqFHobCGcX10C4Syc4EPEFPNvsmtrzgqcC1QfOg
-         4BXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796341694; x=1796946494;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O8xFOa40RCEykdyB2pxWOHmDb6mUlvaLZlrcaW3DoJQ=;
-        b=OzQO4W9qC/uDWo1IbBjS8O8nxhOFL+0iRJMKXIU52rF/FYjePNZi95R3Nxa2fffsS9
-         gRFSrZbm2StduzPUPIvoawsQTAamvfJ6MMtIloY2jGCDWO5H5NE8CVrt2GUXjTkci2/E
-         iyYJWPNMv8uuQyohrmnRtj4H7uFDB3oDEXJQ01eVUyOIUwlfZeBK1651e64/s0auYKue
-         xOcywhJFk6nc8EjjixW4XA2NIu1Jn9FoE+b+wYYliz8W5stRIzvyZYPdmZX2MkPkGrNY
-         EX9qtEdk2k+AKBcgvMk49WUOSeQq4LA+rdtLyGI8MW1bdd2GDw7+P6nG9eBDwXUaBtxh
-         HdPg==
-X-Forwarded-Encrypted: i=1; AL+hErHveqLGrM4oRdmLJy7iM2lAx+oft0xoaRkndCH5ctMbtaWl26SNf+61QRWtMT70lf0R0GpnS8JtiedFGRA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/U40KSc7wX1NbDhj7ROmOuGBgS3+jV0DNZ1TsCs+QmIaw6uoHN
-	3GkOoV8WomvbthrpI6XCQLIbxSes9GXcTAyucJe6hJL7ZVnEO2sZRGR443gOpjwMIS4BRED2uD2
-	WAMBUUzZxYnKkzWFskthL3QdPk1a94+W3mCJI
-X-Gm-Gg: AZFdTZcZKiyL5U/yV71w7MsJo91Tu+c2paIiZrtvvT2jzd7U4LDjF6TVvvrEtAaGLeI
-	5051kLDpxzEat7dZPjVi9oLqsHMhfsCLklX2LXe0uGg+DhYJCcmSloEnUXV36nGbdKzRqNG9I7a
-	KcUQcTDQJsNIbRT4vNRN1eci7lvoNo0yxv1uZFTXxpcrOc45MEqBblcds+BVbKHRUv7gfTsI11T
-	TXllLP+Bi0a6V8S2C+Imeo4GkE8PBZc+3pOP5vKWehzCMmaaDroNtGNOYR52GqkeKjGepL4O/zY
-	xGketIJbHN1JdrRSRpo/fTwPkr8qtO9AfVWksHkDcNceo0WSHmeeAweU35TNC59sjsqRjoHFP4F
-	SNOCOfxKGl8rektN3JOzGI2YDVtN2XAKSsxzfTgQ=
-X-Received: by 2002:a05:600c:4692:b0:4bb:7347:d5c0 with SMTP id 5b1f17b1804b1-4bbeb8cf4acmr3681565e9.9.1796341694436;
-        Thu, 03 Dec 2026 15:48:14 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 5b1f17b1804b1-4bbeb6cba6asm115105e9.4.2026.12.03.15.48.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:48:14 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id CB47334050C;
-	Thu,  3 Dec 2026 15:48:12 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: leon@kernel.org
-Cc: jgg@ziepe.ca,
-	bharat@chelsio.com,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	slingappa@everpuredata.com,
-	rpatil@everpuredata.com,
-	linux-rdma@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tim Menninger <tmenninger@everpuredata.com>
-Subject: [PATCH v2 0/3] Spread rdma_cm connections across ECMP paths
-Date: Thu,  3 Dec 2026 23:47:17 +0000
-Message-ID: <20261203234720.2428689-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=dOPqpSb4
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3A8F440E01E1;
+	Thu,  3 Dec 2026 23:48:16 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id vCOZlqtwnOv4; Thu,  3 Dec 2026 23:48:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796341685; bh=i51XAvSS1mTdTpt0zoxroKeYhRNpNYfRwOKUR/CHINg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=dOPqpSb40PlmqtX3sDfXjUNq+ADKRf9Cwn06aqOV2Dltb8vDYc/ys1J71KkxuqG/b
+	 qzpesTTkWr+ZGA5ovam1sm6jJqeXSkPxgvvzb4VbUr6niG7QNF5lvoX8UkTIVahfA7
+	 VQZNHGfudFHSuMT4KxcbP9MUwnnpvXwguw3F5ICm1EOAucKCTau6ONKOn7o1sn/+J9
+	 MkfJILSCRcI99M4uL9lgDPXivGmncHmM3ktKWhzO/hFSsAZxUisDY6IzuMYWJUJqDH
+	 Qgx3PBkcVC6StGbJ5kA0PEDqhhro87jS/m9scfC9d/WEfMaEtdb0yFTS2IbOn0McWd
+	 S+FjprsiWX0MgPoBDR5KK1ZEu/QpYY89HR/V4ROT4V/cLtNajvmRcHVBXdVM/Y3Yo7
+	 BtUtJ3vl6V7Dhz2NX7WFa1ghSmM89ghrqGaW6ATf7MQHn16peKwLqjY7OiKInDqXfe
+	 +MLBpvVfOF5/LFd4q+pPRpFsj9FdHHfVXNBuEWcskcveUiHfRtX1T8kgeKbU2aEYBv
+	 n1B6qfT9G1ulraAyBKPyhHWJoaEYJgi8kYsX8O5ELYkwha3NTdCk2XZRQYgSgQ8rcc
+	 u1qR8U1jYMiufR4bVL3Ew773KliGcsi6Rrqa6EgTxU+J8hqWoodFMnLGFbBdfQuE+R
+	 NeUtCbM+qThf9t5rkr1pGyTg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 09A1540E0140;
+	Thu,  3 Dec 2026 23:47:56 +0000 (UTC)
+Date: Thu, 3 Dec 2026 15:47:53 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Erwan Velu <e.velu@criteo.com>
+Cc: Erwan Velu <erwanaliasr1@gmail.com>, x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] x86/microcode/AMD: Warn when a patch is skipped because
+ of the Entrysign cutoff
+Message-ID: <20261203234753.GIaxH_qS6JsxIIGCil@fat_crate.local>
+References: <20261125175203.1003294-1-e.velu@criteo.com>
+ <20261126004429.GCaweA7XoIaa5k_ZBh@fat_crate.local>
+ <CAL2JzuyqD-2Ka-D4hhURtn892tDvHacz2C6V7a-wFMxQkEe_qg@mail.gmail.com>
+ <20261127013138.GAawjdekyHPeTYi5_C@fat_crate.local>
+ <4b338256-e3e9-4be6-be0b-1c3284a0195e@criteo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,56 +86,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <4b338256-e3e9-4be6-be0b-1c3284a0195e@criteo.com>
 
-rdma_cm resolves routes with the flow's source port left zero, so every
-connection to one destination takes the same ECMP nexthop, even when the
-multipath hash includes L4 ports. On a client with two 400G ports and one
-NFS data server, that leaves one port idle and halves read throughput.
-Patch 3 fills in the CM source port for IPv4 and IPv6, as in v1.
+On Thu, Dec 03, 2026 at 03:29:14PM +0100, Erwan Velu wrote:
+> I'm not sure what you want me to show here since the current code isn't
+> showing anything.
 
-Leon pointed out two problems with v1.
+I wanna see what server system is that, what microcode and BIOS it is using
+in order to figure out why you're even raising this as an issue.
 
-For a multipath nexthop group, IPv6 picks the source address for the
-group's first nexthop rather than the path the lookup selected, so RoCE
-address resolution can fail with -ENODEV. This already happens without
-the series whenever the hash picks another member, and v1 exposed it per
-connection. Patch 1 fixes it in IPv6 source address selection, matching
-IPv6 legacy multipath and IPv4 nexthop groups, and patch 2 adds a
-selftest for it.
+Usually, server machines should simply update BIOS because they do get BIOS
+for waaay longer than client and stuff should JustWork(tm).
 
-Leon also reported that Chelsio iWARP can fail with -EHOSTUNREACH when
-its own route lookup picks a different adapter than rdma_cm. That
-already happens without this series, and as agreed on the v1 thread it
-will be handled separately, since none of us can test on Chelsio
-hardware.
+> But one thing is sure, we cannot silence the fact the microcode is not
+> loaded on purpose.
 
-Patches 1 and 2 also stand on their own.
+Microcode is not loaded because no one updated the BIOS, most likely. But my
+crystal ball doesn't have batteries today so I can only guess.
 
-Changes in v2:
-- Add patches 1 and 2, the IPv6 source address fix and its selftest
-  (Leon)
-- Patch 3 commit message notes the dependency on patch 1 and adds the
-  IPv6 results
+:-)
 
-v1: https://lore.kernel.org/all/20261130193648.3170657-1-tmenninger@everpuredata.com/
+> WDYT of having a single line reporting the microcode isn't loaded because of
+> the cutoff and point to a document where we expose in detail the _why_ ?
 
-Shiva Lingappa (1):
-  RDMA/core: Use the CM source port in IP route lookups
+Maybe. That's what I meant with
 
-Tim Menninger (2):
-  ipv6: Use the selected nexthop for source address selection
-  selftests: fib_nexthops: Check the IPv6 multipath source address
+"Perhaps I can document it in Documentation/arch/x86/microcode.rst."
 
- drivers/infiniband/core/addr.c              |  2 ++
- include/net/ip6_route.h                     |  9 ++++--
- net/ipv6/ip6_output.c                       |  3 +-
- net/ipv6/route.c                            |  2 +-
- tools/testing/selftests/net/fib_nexthops.sh | 35 +++++++++++++++++++++
- 5 files changed, 47 insertions(+), 4 deletions(-)
+But I would like to be absolutely sure what I am documenting in the first
+place and is there even a justification for that.
 
+Thx.
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.53.0
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
