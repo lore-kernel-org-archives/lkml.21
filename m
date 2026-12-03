@@ -1,105 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274630;
-	b=CaH90L6p1t+mNAU0gYO8pCWJ4z1AWmF4cWw5jTajFaV8X3uqueaAJwWXdCvcl9dpQVxD
-	 IB4td1kvxBeaQRJoxO/KfrESD/htzymg2jjuvXeVKpj9L7kVj/G3hF0vG4f7TVJxqyDDc
-	 MefFfmh/TAbcY9l1sXcji0fZsZX25kANii02f9XskyOO/4tVR49P03OylifKcTahWXl/w
-	 WTCnwIFpJf7Q6ZZK5AOgb9BEENF3XiNeInjbplY3tJcbu2cNZjBC6H6ImNOcwLxJLnlti
-	 m/ztGWoFMDTkvyN9SB1uIA7ITrH6nugrEHDgUe/9kyaeTKecaFsiHTWOECJg/2lhu1Q==
+	t=1796274644;
+	b=5cTMIvy+pv49JK5dtnJcWXUsZfcIwcsIyGe3JhY9tmAzqijbWjQDYnBrYjaE3eG+gYw+
+	 jTlUNW2NcZw+BP10tWlyCNluojZvVhznXY/fa4uOnVTCxWxAZlsvAmFrA2u/C4XfGc4MG
+	 8LCWY3E4Bhzq6jgoidNEDPV988y7IA/J4FyO5GeOq+hsFBgzJeo9zU6rd/Bub+Sunsfsy
+	 zqiCMI/RIpg4BeOeOU1MuN5zM/nRME9J6j1UsdzFRsbtsnJO2ZWpvj4ZdVstSyjGDkiF6
+	 ZxQQDg+ELhR43TvMALQ3fCtgxPyWX+IH+CfzBXQ71LdaggLcVqh/qX8IkrGyC5SDwXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274630;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iwTbBF1qBq8V7ennDDVaNzm0QM8H7XHfLab4ese/Ogc=;
-	b=RT37o97UOKs9jg1/2hN4k+i3GNY+Fmhu+xOmRvWhifw7KMk+w6KgTEiohTSYeDnH74o3
-	 7WibTFRmerIrjPs/LQpLe5x81yD026N9UiCCVFOanpaOfjy3eJgTAfqJ6zZ4kVBRNnUPg
-	 VaL4d664jxJv5n6WD3zbYIR3oWTjxwG2ddubLaNykP+R7n/L+RYnBz1ydE6i20DNHxJwT
-	 CoDG2vlEYI1VuA/ynv89ER0TgAo9o1/9npdnb7a+kCpNYvwCZjFK48L++y+39tRppt3xz
-	 6FrvLiV+k8O9FMmDn/ueDZTmIFwu9oAGyPhWDc6EGN/VeHnxYu/171tybUBPz8AGdfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274644;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mzkwPtkM3ZFQOtrMZoXg9QLuo1gXmgSAhVECe9+JRc4=;
+	b=0aXtPzzggAIi2ZPu1nrkGEqIpMSyx9hMyqBcav8VpGclQZjG7v5Rk0uFEgxjQSDkdc3U
+	 Y4vNNTUGnp16Yev3MBfwrD4M2QlZfFJ6o45O7WiVT8xO6fJsV6aSGvfR2y5MfBsa0EGm5
+	 Du9J+eCeS6YyZmIc2kbcnN50FEpu3wWnNRPDq1oTtp6aB46Ij8IZyDj9gqUJq0ViKu6MW
+	 eHpRVWWYBQy86TyPyx8Vjz+fE6GohYPAtPA88aCX/UadasO5scMH3yxDq2En3sEHw0iN0
+	 PLgmj5SdmOH9IU3JrZ1Kh2m08vDlo0azpReaq8/KuZdHH0luwCNuNv7qxZlLvW98+Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Idd7PJZa;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mV7CFmGg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303B3606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 303B3606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD43B606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Idd7PJZa
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so7474997b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:10:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796274629; x=1796879429; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iwTbBF1qBq8V7ennDDVaNzm0QM8H7XHfLab4ese/Ogc=;
-        b=Idd7PJZadOogMAJua2xG+SK9SB5hmaX1C+bewngo6kvAv48zR1624EK8RK0Vp8haij
-         Bg7GMp8A7uYj3giuMuHCdQ4NH2LrSbNISQ7i22U6wtylGLTt5x+z2/EGNHbnK/uNopt8
-         nkRBwfUbyuOC4JWT1avQg6/G36Ge4I69F8kRZGPF2LtC11Ab5UaAJNav+2AQexfHujWD
-         4tyXXMj6BtXvImBHWROW/7DEILsQf2X3aiov8ynDEmsCeWTB1aUUIIcOJs4wjClnEDtd
-         PeHSnskH1r5NSy3475LDtUNduj5GtEyXr5TrdJauwPtC60EluXgyGRcQUfcx2/QQzC2v
-         Bgqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796274629; x=1796879429;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iwTbBF1qBq8V7ennDDVaNzm0QM8H7XHfLab4ese/Ogc=;
-        b=v1b3Jew2hDr7ZaLNNJffXLp3vd93gSqD3sk5NMuV1pdEtTw4JanOXtb1T0Qp6PyDM1
-         w0QYeBgPRnikqNvG/rGMvsIuZzflqHvsYBZ5slH0E+E3WpBV23U7bikr3iNxRT6o1TFg
-         ZIs1K6EPwvijChkDlzLeoOVBCHkI/+uB/ig00BOZ1HOP2loO16LMiUc7vFNmT0W6GVc9
-         bVA5UcGE97+HZA1rczvkqEwSyXfoS/zKpmOcqWCIHhcPwb4KgXLz+83Y4E7LyHx+TTD5
-         d39iVZ2uFcZH2wShrw900mAxXXbDpygdTYA24D3fjIdDN82+GReL0sSzyBckIqdoKZEu
-         NzKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHuWI98uGAOrt+SDdc70DDDq+5X5mdsRyaxxddY04X7BwHdQd8L884KfVQdTqK2b+DI9sstao3H2ySHcX4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/L1QEcmm+nS2UMsTA7JEvA8zYF5uN3RK94NCoArjy+mvCCm0pf
-	u7lPHa4Eo6bwTrcEe3UciEsRS9EdkssRr3j8Tu1kX2/KALl13vgziCvO
-X-Gm-Gg: AZFdTZcFd44SAewsVG3YFfgYHleSIkJRZxUgQpDTkwiEDBFnN2UcADhszzcfXsQeFdS
-	Bw16b/V9T/sE0wyv3J6BrsheZ0PZYuDc+QaPbB/UBE5OYZyQoBq9eTs6XkvgIn4ofpf0osuvxpe
-	qn1ntedvk+eyMIdS49wl1VmCmDU/jNvpcj2urtmNGW9rZELA6Iy/oknlsdiirdhf7CLkF0ivUDX
-	mObqomVjc22oPNtp5QmoiLrcuvI+ljr7S7O+O8YyngFm+xwQKVDys2hgWfFZap6Y79ZbMqH7Qfn
-	dGMSgarn4Keb5F9lvPRz9+A5QciORO3u/pJ4Tvde5cS+L9h9VcHBU5TphEHOVWpOl0hDDLNu8t7
-	PQejU+WcWMkcUVSao1beNwp4CRoQ+i25LKx6WhFceQrn+8rfk1T7s8GOHxttJTzLU0lYBJymrDz
-	5gP8gPD22MxtKVE3PXu3uLr3GwCRHMCSAOVEbO5N7ge/dNagn7rlNiJiN/QEwhnSmWSKbbg3VBZ
-	LiTuaT6vzmr1zayBs904/Xa9RCybs3OrRzxAy8Dg6/u1smCnTh6Q1TyTPI8GrjJZQDS5VKYMe/0
-	SVqw0+X0orytCNET8uW6bPqehB5edoAjPrgBtKV8+uBCz534XAmGg006AM8mO2rwL2/o3oefY1B
-	5ZrQvfvu2jOHoU6O+uN+6KSB7hUFhTCyeu4m6UYVQ+A==
-X-Received: by 2002:a05:6300:6d8a:20b0:409:7f7a:2933 with SMTP id adf61e73a8af0-4097f7a29aemr18830372637.19.1796274629318;
-        Wed, 02 Dec 2026 21:10:29 -0800 (PST)
-Received: from NB150512.ADVANTECH.CORP (180-177-145-62.dynamic.kbronet.com.tw. [180.177.145.62])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm23721870b3a.4.2026.12.02.21.10.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:10:29 -0800 (PST)
-From: Hsieh Hung-En <hungen3108@gmail.com>
-To: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	dianders@chromium.org,
-	akoskovich@pm.me,
-	luca.weiss@fairphone.com
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Hsieh Hung-En <hungen3108@gmail.com>
-Subject: [PATCH 3/3] drm/panel: raydium-rm69220: Use mipi_dsi_*_multi() in prepare()
-Date: Thu,  3 Dec 2026 13:10:11 +0800
-Message-ID: <20261203051011.447841-4-hungen3108@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203051011.447841-1-hungen3108@gmail.com>
-References: <20261203051011.447841-1-hungen3108@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mV7CFmGg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA411F00924
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:10:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796274644;
+	bh=mzkwPtkM3ZFQOtrMZoXg9QLuo1gXmgSAhVECe9+JRc4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mV7CFmGgQJXyx7Inkhsk7Ik2HyIyvkgLR6IBqjH5/3eFJzY0kNn/bz7T2d9rYueCg
+	 BVemsji47T77eKXUfpyaLiIS/qqLegFavEmltsAzNBT4meqqpdZpxxWez+o6YRjJzV
+	 allr8ITQEQJ1OIKltgPTCp3i9Lrfp9R2EyTZ2c4Xj6UKZ7LzTzuMVNhwYDJHPoJH0c
+	 7vPbzKARcd6e1qGDmDgImZOcZJWJnVBH5/UB80Uj2ZixRIJ6MyFwig1BM2EWgc6ic+
+	 qhm1CN6Cvx3PCtvmECYpCtPMV3ddjkEgFDzf3DE+xJdXGrrHryeUZK2+AGe9DOFNxo
+	 j36iQhTDnNWPQ==
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921d556c05dso3400596d6.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:10:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFWAG4ctEYI3xzksi5ZQdVK1d3vjtiJ07uI7a60iZqMVB5G128EoUbzwuXlrNOCUJbG68ngqKQ+B57TF1s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+n/vBro3Sic5mUZKM6XAUYCr5PEfJa0/JjUH7DUSbqLbtY+fyI
+	T0XkmmNW6sjlurHUn2AYWn03ElNKQqBDN/iPsJB925ZUKoyRdZ/8SR3C7jR5natwgnY/TcGUIQ+
+	YpvYd8rCxgfXXmSmckDLQRD/TqpnwWVg=
+X-Received: by 2002:a05:6214:29e6:b0:921:a5d8:a793 with SMTP id
+ 6a1803df08f44-921d4e71a9cmr15767596d6.28.1796274643584; Wed, 02 Dec 2026
+ 21:10:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,64 +59,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+ <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
+ <aw_SotsMY3wHiNcQ@google.com> <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
+ <axDcRh5HUDWJQXfe@google.com> <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
+ <axDhwDyXvP7jRmoP@google.com> <axDknU_Jp0asc1nS@google.com> <axDxrAla_MHEVROJ@google.com>
+In-Reply-To: <axDxrAla_MHEVROJ@google.com>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 3 Dec 2026 13:10:32 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4xFZQ1howBA-_GRwTP7n9MYmxObzAEMaTEzEGrK8FuPGg@mail.gmail.com>
+X-Gm-Features: Aa3M54qQNR176DDnOxrXd-fUwom12ibDSqkVTzztA6cEp0XlXrHKbHcgDttEfLQ
+Message-ID: <CAGsJ_4xFZQ1howBA-_GRwTP7n9MYmxObzAEMaTEzEGrK8FuPGg@mail.gmail.com>
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, 
+	Chris Wiseman <chriswiseman@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Minchan Kim <minchan@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Nanzhe Zhao <nzzhao@126.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Replace the deprecated mipi_dsi_picture_parameter_set() call in
-raydium_rm69220_prepare() with mipi_dsi_picture_parameter_set_multi(),
-as suggested in Documentation/gpu/todo.rst. Also convert the subsequent
-mipi_dsi_compression_mode() and msleep(28) calls to
-mipi_dsi_compression_mode_multi() and mipi_dsi_msleep() so the whole
-DSC setup sequence shares one mipi_dsi_multi_context and a single
-error check.
+On Thu, Dec 3, 2026 at 12:52=E2=80=AFPM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
+>
+> On (26/12/03 13:24), Sergey Senozhatsky wrote:
+> [..]
 
-The _multi() helpers log transfer errors automatically, removing the
-need for the manual dev_err() calls. As before, the 28ms delay is
-skipped on failure. The command sequence and error cleanup path are
-unchanged.
+>
+>  static void __init zs_stat_init(void)
+> @@ -1461,6 +1471,7 @@ void zs_free(struct zs_pool *pool, struct zs_handle=
+ *handle)
+>         struct size_class *class;
+>         int fullness;
+>         struct zspage *zspage_to_free =3D NULL;
+> +       bool kick_compact =3D false;
+>
+>         if (!zs_handle_is_allocated(handle))
+>                 return;
+> @@ -1481,6 +1492,10 @@ void zs_free(struct zs_pool *pool, struct zs_handl=
+e *handle)
+>                 } else {
+>                         kick_deferred_free(pool);
+>                 }
+> +       } else if (READ_ONCE(pool->compact_threshold) &&
+> +                  !delayed_work_pending(&pool->compact_work) &&
+> +                  zs_class_can_compact(class)) {
+> +               kick_compact =3D true;
+>         }
+>
+>         spin_unlock(&class->lock);
+> @@ -1488,6 +1503,8 @@ void zs_free(struct zs_pool *pool, struct zs_handle=
+ *handle)
+>         if (zspage_to_free) {
+>                 __free_zspage_lockless(zspage_to_free);
+>                 atomic_long_sub(class->pages_per_zspage, &pool->pages_all=
+ocated);
+> +       } else if (kick_compact) {
+> +               kick_deferred_compact(pool);
+>         }
+>  }
 
-Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
----
- drivers/gpu/drm/panel/panel-raydium-rm69220.c | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+Hi Sergey,
 
-diff --git a/drivers/gpu/drm/panel/panel-raydium-rm69220.c b/drivers/gpu/drm/panel/panel-raydium-rm69220.c
-index 3030f8b89760..ce680fb38798 100644
---- a/drivers/gpu/drm/panel/panel-raydium-rm69220.c
-+++ b/drivers/gpu/drm/panel/panel-raydium-rm69220.c
-@@ -218,6 +218,7 @@ static int raydium_rm69220_off(struct raydium_rm69220 *ctx)
- static int raydium_rm69220_prepare(struct drm_panel *panel)
- {
- 	struct raydium_rm69220 *ctx = to_raydium_rm69220(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
- 	struct device *dev = &ctx->dsi->dev;
- 	struct drm_dsc_picture_parameter_set pps;
- 	int ret;
-@@ -237,20 +238,13 @@ static int raydium_rm69220_prepare(struct drm_panel *panel)
- 	}
- 
- 	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
-+	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-+	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
-+	mipi_dsi_msleep(&dsi_ctx, 28);
- 
--	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
--	if (ret < 0) {
--		dev_err(dev, "failed to transmit PPS: %d\n", ret);
--		goto err;
--	}
--
--	ret = mipi_dsi_compression_mode(ctx->dsi, true);
--	if (ret < 0) {
--		dev_err(dev, "failed to enable compression mode: %d\n", ret);
-+	ret = dsi_ctx.accum_err;
-+	if (ret)
- 		goto err;
--	}
--
--	msleep(28);
- 
- 	return 0;
- 
--- 
-2.43.0
+Thanks very much for the quick patch! I'm always amazed by how
+quickly you come up with patches :-)
 
+For both zram and zsmalloc deferred compaction, the kick is currently
+in the free path (zs_free() or slot_free()). I wonder whether we
+also need to kick compaction from the allocation path.
+
+For example, if userspace triggers proactive swap-out but no swap-in
+has occurred yet, would we miss the opportunity to kick compaction?
+
+I think compaction after proactive swap-out (e.g., when an app moves
+to the background) could be quite beneficial. It could also help
+reduce future memory pressure by freeing physical pages earlier,
+rather than deferring all automatic compaction until memory pressure
+arises, as we currently do in mainline.
+
+Thanks,
+Barry
