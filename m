@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329446;
-	b=P7LVGYbS4GR5LvrrU2HhsdhmEdbVfcLntfUa2hywlmsQHNGIlFkVsfOlHLNR5KNBgKyS
-	 MZRBs1WVRLIedvYDAhSOgdzghCsCsrsZMGsBR5Jm6Q9DIPvnO76JgoDAoZtcxqkWtvGdD
-	 MfcnvDOkxt3ZOKmX1eEB9xZHvxEqI6I8oHK/21TNKDrDfVrhpsWPNHZ15G5CgfvemYF+I
-	 wwxXaBJQt/9LIlL6Wtv93Np9Tv40gIuFi9ZPo38m6Ax4vGROTtTC7rpkuOhr6iroVisn1
-	 2ruB619NqwjDgqizfLtuEBOomoo7eg00JRMQzbnpPKe1hpVhaNDi6uU9oIdIeIzEaeA==
+	t=1796329525;
+	b=iC2p/GKTCm/hpU/o4DJCf3W5zSreVFRQZPUtHy6H5+5cdw4/yd03W++8RBclT6e5ZFUk
+	 lADPVVBJab8Fyfu/OP610zH0i0+ACoMdEYgvDvCgLfxXX53X04jMe8Rszh701/EEVGrkH
+	 B8ZIGVCmsX6x9EWSjt+obJZ9rV3OnpVe68yJlFpJ5LT9yF33PTXT9npFRwwuD7mUjtZcG
+	 XkFPFsZEWM2GbNVPHy3zN7xrEHYMaeojgKVNUa7C2Xg9P8Z5v3zORXlAB/vVRAcA7F9bE
+	 bKjeH/9MDAewq55yjh1o4knXz4w6mCPp4570Iuge1Vhz8KPcIKAGKM/OVWO7axY87ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329446;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
-	b=KU4zGt0pCdutgyL0hq92GA4irZHZQcAkMlIfaMy5wRDC/OLoEvlqVJHKgTODwu35Iw8f
-	 bO9Z1p5PI/shacscMf5xZQa1A4SjdCEAGKQ1gw5T9VtDCoqQfOi5diiF3+lH9AH9B0Ozy
-	 Wm7cVpnyfi7wODgGAlEw82+KluWBu0zlATzGi4oqFUCHJpY9m9pSLRL4GZuskZHRhF9q5
-	 aADs3ySAib8QmDOW1xNgb1D/yKxs/svFEMF53xMAzGz6kw7t/zhnUDPKEwon0J4WQ8wyr
-	 /9jAI/gaWndoN1x6IjAh0xS+xXGh19YgdhWiqsMqOMCNHg2ezC7OT0y2qkCrGgyI3Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329525;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4DtDBFdimBG+oObUfOubKgC6apfkZBJFzmw/56HwWIo=;
+	b=lLc7KcEsip0URaG+wo+l4l4eAr7/g6ViWv5H/MMl+aveBLg6F/ZXGXDyl3ZY3CdDplVt
+	 NL1r5ofJPIRRjr0qXkYkCB1igD8Nk4x3c54PYOewtB+47Hj0bBLeFbDxtzTFvV/cBIFZo
+	 G/TiSb3hDJEASxlqIlqe/Aw4VpqirHxh2uM/9yjv+uaSeqvVzFC0vuuC5J3rQ+IR51USE
+	 /mssYjhpAordxg+E2fJX5ozT7vEntdvSq+lTcQfqgUBC/6GLmGGnMtN6k/HP4lO+iNrpH
+	 LAh9usdhn/bjJMkdPFNw/Q13+SfrkcO4gdM/t+JxmkKpnx2WYYEgrnlBnYnp9HC1aig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n9b5Xqpg;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKoQe0Ux;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2586960A6F52
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2586960A6F52
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7F6606A322;
+	Thu,  3 Dec 2026 20:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n9b5Xqpg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796329447; x=1827865447;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
-  b=n9b5XqpgMZFwxyMq0aqrrAvlx1TGzGOwGd4SPkAVTX5NgETaHkFi8wus
-   jj9UDwfpxmCbqxF4vNM8nrH3SBTmkvMidUMyr/xmGULmmN/llteoTLk84
-   +VvjJmEYLWe4JiBphMSVvt1xNae9Q1Vxl2JnT90/zsN2Qum+gbZ2SoEVS
-   KZA83N+SW0tmJoV0t8PjB/1bWbm81kZ2hB57iJ2iZLBgnV2E980bBpC1x
-   8YzjNGQtqPZrciyZx0Y6mUaeQWAeJm4XQ7Qx+1Tbyd8QLUwD4ffVGJR/m
-   +LNtYGm/pQ6MBgOMPRRbAqiUJeZJxVEQaaU4Bz8C3bY7MzNS+e5ibZY4T
-   Q==;
-X-CSE-ConnectionGUID: r9WPqDNHTD+URwjvXmTaNQ==
-X-CSE-MsgGUID: t9hYaJO5QP+8mZo2JTH5uQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351199"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351199"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:06 -0800
-X-CSE-ConnectionGUID: 1c5PvQBRSkmG0dGagUoMtA==
-X-CSE-MsgGUID: nj4JIfW0QwWtvQyouDK6lg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862507"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:06 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>,
-	Ryan Neph <ryanneph@google.com>,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v6 25/35] drm/xe: Add IOVA-based xe_res_cursor variant
-Date: Thu,  3 Dec 2026 12:23:42 -0800
-Message-Id: <20261203202352.4153159-26-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKoQe0Ux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCD81F000CE;
+	Thu,  3 Dec 2026 20:25:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796329525;
+	bh=4DtDBFdimBG+oObUfOubKgC6apfkZBJFzmw/56HwWIo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FKoQe0UxAPDE7q3iA7MnuYqz3uxB5trS8CU0jmjHtXh4Xcbcxz/JziCtTvMVJMiRA
+	 +JbJrSJim0msz2QdzurRuNg/k4EXom9CGqN5mmUNkKVCqKn1QqaO3T6g8tNzl/5n9J
+	 tFVw7MwPAIuxA8o1TH5jA7nue0aUExjll8f1YmoLZsfpEfDexsFGQZikpPGrrN/6mK
+	 QAktihXH0iOGfO+Wy2r0ydveqo6VfsqsJR3xbUlxXyQC0FLViULZY+e8yAAj7IdIiK
+	 kJG++Npf+SD12j9szAIVRdHGYx7/LAcd2n1PEZBsTiqOn7tf2rCBWM0eFHiFKVMhlG
+	 JYYLrng9m8SWw==
+Date: Thu, 3 Dec 2026 12:25:23 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Thomas Huth <thuth@redhat.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] crypto: fips - Add back the lost key length
+ checks to the hmac(sha*) algorithms
+Message-ID: <20261203202523.GE2267@sol>
+References: <20261203093316.97847-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,156 +58,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203093316.97847-1-thuth@redhat.com>
 
-Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
-the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
-is described by a struct dma_iova_state and is a single contiguous IOVA
-range, so the cursor walks it as one segment.
+On Thu, Dec 03, 2026 at 10:33:12AM +0100, Thomas Huth wrote:
+> The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
+> keys with less than 112 bits in FIPS-compliance mode. However, this
+> check got lost when the hmac(sha*) algorithms were implemented via
+> the crypto library.
+> 
+> We noticed this behavioral change after backporting the corresponding
+> commits to an older kernel branch: One of our downstream tests checks
+> whether setting key length with less than 112 bits works in fips_enabled
+> mode, and this test started failing. Thus let's restore the same behavior
+> from kernel v6.16 and earlier by adding the key length check to the
+> crypto/sha*.c files, too.
+> 
+> Note: Please don't backport these patches to any kernel before 6.19, see:
+> https://lore.kernel.org/linux-crypto/20261201202148.GA501764@google.com/
+> 
+> v2:
+> - Moved the helper in the first patch out of the #ifdef and removed
+>   superfluous macro
+> - Reworked patch descriptions and added notes to not backport this
+>   to the 6.18 stable trees
+> 
+> Thomas Huth (4):
+>   crypto: fips - Add a wrapper function for checking the HMAC key length
+>   crypto: fips - Add back the lost key length check to the hmac(sha1)
+>     algorithm
+>   crypto: fips - Add back the lost key length check to the hmac(sha256)
+>     algorithm
+>   crypto: fips - Add back the lost key length check to the hmac(sha512)
+>     algorithm
 
-Add an is_iova flag to struct xe_res_cursor to distinguish this case.
-When set, xe_res_dma() returns the IOVA backing the current position
-(state->addr + cursor offset), xe_res_next() advances within the single
-contiguous segment, and xe_res_is_vram() returns false since IOVA
-mappings never point to same-device VRAM.
+Acked-by: Eric Biggers <ebiggers@kernel.org>
 
-The flag is explicitly cleared in the existing xe_res_first(),
-xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
-values cannot leak into the new path.
-
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
----
- drivers/gpu/drm/xe/xe_res_cursor.h | 52 +++++++++++++++++++++++++++++-
- 1 file changed, 51 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
-index c3a037e5f34e..b3ff92b4d837 100644
---- a/drivers/gpu/drm/xe/xe_res_cursor.h
-+++ b/drivers/gpu/drm/xe/xe_res_cursor.h
-@@ -24,6 +24,7 @@
- #ifndef _XE_RES_CURSOR_H_
- #define _XE_RES_CURSOR_H_
- 
-+#include <linux/dma-mapping.h>
- #include <linux/scatterlist.h>
- 
- #include <drm/drm_pagemap.h>
-@@ -67,6 +68,12 @@ struct xe_res_cursor {
- 	u64 dma_start;
- 	/** @dma_seg_size: Size of the current DMA segment. */
- 	u64 dma_seg_size;
-+	/**
-+	 * @is_iova: Whether the cursor walks a single contiguous IOVA
-+	 * mapping described by a struct dma_iova_state. When true, the
-+	 * DMA address is @dma_start + @start and never points to VRAM.
-+	 */
-+	bool is_iova;
- };
- 
- static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
-@@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
- {
- 	cur->sgl = NULL;
- 	cur->dma_addr = NULL;
-+	cur->is_iova = false;
- 	if (!res)
- 		goto fallback;
- 
-@@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
- 	cur->dma_addr = NULL;
- 	cur->sgl = sg->sgl;
- 	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = false;
- 	__xe_res_sg_next(cur);
- }
- 
-@@ -256,6 +265,40 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
- 	__xe_res_dma_next(cur);
- 	cur->sgl = NULL;
- 	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = false;
-+}
-+
-+/**
-+ * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
-+ *
-+ * @state: struct dma_iova_state describing a single contiguous IOVA mapping
-+ * @start: Start of the range
-+ * @size: Size of the range
-+ * @cur: cursor object to initialize
-+ *
-+ * Start walking over the range of an allocation that was DMA mapped using the
-+ * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
-+ * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
-+ * calls to xe_res_next() advance within that range and xe_res_dma() returns
-+ * the IOVA backing the current position. xe_res_is_vram() always returns false
-+ * for such a cursor.
-+ */
-+static inline void xe_res_first_iova(struct dma_iova_state *state,
-+				     u64 start, u64 size,
-+				     struct xe_res_cursor *cur)
-+{
-+	XE_WARN_ON(!state);
-+	XE_WARN_ON(start + size > dma_iova_size(state));
-+
-+	cur->node = NULL;
-+	cur->start = start;
-+	cur->remaining = size;
-+	cur->size = size;
-+	cur->dma_addr = NULL;
-+	cur->sgl = NULL;
-+	cur->dma_start = state->addr;
-+	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = true;
- }
- 
- /**
-@@ -284,6 +327,10 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
- 		return;
- 	}
- 
-+	/* IOVA cursors are a single segment, fully consumed by the above. */
-+	if (XE_WARN_ON(cur->is_iova))
-+		return;
-+
- 	if (cur->dma_addr) {
- 		cur->start += size;
- 		__xe_res_dma_next(cur);
-@@ -335,7 +382,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
-  */
- static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
- {
--	if (cur->dma_addr)
-+	if (cur->is_iova || cur->dma_addr)
- 		return cur->dma_start + cur->start;
- 	else if (cur->sgl)
- 		return sg_dma_address(cur->sgl) + cur->start;
-@@ -352,6 +399,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
-  */
- static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
- {
-+	if (cur->is_iova)
-+		return false;
-+
- 	if (cur->dma_addr)
- 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
- 
--- 
-2.34.1
-
+- Eric
