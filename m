@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264050;
-	b=NvLhfB0AOhW2clYs/o/dMOgKNJOutckXJ2dh37O99TWQqQhrRv8Hj22yEYlR7vqEHixd
-	 IfVzhLFMsv6SvmtlZp8Vfviyd6gYQfTIbcfnz5GPiz4DciE3V/ApDVsKatBKwGvkVaC0o
-	 YQxY47R3KE6sr4bwoIA6wHv6N3aIfAi8WxuSLRBDcxAnQe4R8dMlaFQ9wSwmhNbpPpEUV
-	 al9seocN0gf7cqLJjj7ZFARBLhqCZjAvCanLubvqh63C0dxD/hY8Jdz40bPY1ttRao2ef
-	 6/yX5aglCu9aR04ObX1NwMdGQGGkO+DPRhBdx5EsgTYixskgBDnUkx7EyoEXm5cC7/A==
+	t=1796264136;
+	b=cQ7sQy86VJygmQS2knMSsqcqucIhpwE4VO5zAaLL7kmDmXdGZSk7ObfzUGJ9DDolm50S
+	 l8e4Me3Qwzy0kIcaJ19pI4Az5rxR3HXjtr7xe6gqmW0gvA2vm6KDXeGyjpWuL5LXRJB6q
+	 u+2Du7Eou0DBjMyzOo8ifbagqypSvw/kDrDYQ5cPP5Skfw3hnxxveSRAUT4Cc3a62wE1R
+	 SSfqhxHs0CSLrEwXbTGFPEk/Y0CkqwrkSiLTsvBm7NlIUN/MVtBf7D6bKsKr60OnPgu96
+	 s3lHHhf1mi5HR5Q1UTdDZVHGFdG0zx3Jy7nOBqunvSpSSSX6WKZG+Qwt4NY+BJl2hmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
-	b=pptb79wazAlM8RcCOmy+xh62yqCL7n3savCBfFgYqWlXa2Oyykl29l52xYoBOVRbAHO0
-	 WMPijZwX+YaA/AoIe4Ul/0GY53iRlbM7RKNTeC3FvLDWnLy1/WLkq7W/SjK/9t0rkK8ug
-	 +JJ/IahnNE9M7g7hN0RnyESAffHG+KXmQj3etcPKHM4VZAG3LL8mu7whBTH2tSc2GnK3O
-	 4OjbQTbUbGnf6VRAfffa5HXEQYjK+5B870nfHE4Fr1pEXeob9tYqwP+4KVo8xp/Tn4axm
-	 OTRIZQffoBVMZJIGGfyQ/Cbcv5cSK6HwRB/Bkq3CBXRkBsAx0EZd3YTabCpusuPN6lA==
+	bh=8IFWenM25AvTNvma22yCVKbMzZoxI3SoEh5TyOzyJJk=;
+	b=rKIQnWij9KyFXR1xO+Yyx8RflAUWMnEZ05JKwVuw8v5Hk305Em2/k07BKidwNgMIdSjq
+	 cSMLl+2q3MwaBzEl5FwXndi5Kn4aKI6evA8yt6/Jtq+LwQT/VAEOFanAWPkGjo4o1ypNa
+	 K7hMvnyotxbPlVt3IxloVFTu8uWMFRNmMKSTpbgsVXrQ6fbeolADSslzJSFu8js6Sk7cf
+	 8zPbmnqvyM6nxil1+dVLsTjSPg9mRQcJ2SkmVE5WSeax/BGDOJneydN150MlglFfziaFk
+	 HVIUSTSohYzDOLv1lKFGX2ogJTmDXMIKCvgF3rp0oON2RQmTzNl2RfbBwu6AgGtiHrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtAeMsma;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A322;
-	Thu,  3 Dec 2026 02:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BF0606A32C;
+	Thu,  3 Dec 2026 02:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D2F1F000C1;
-	Thu,  3 Dec 2026 02:14:06 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtAeMsma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B691F00893;
+	Thu,  3 Dec 2026 02:15:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796264050;
-	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
+	s=k20260515; t=1796264135;
+	bh=8IFWenM25AvTNvma22yCVKbMzZoxI3SoEh5TyOzyJJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hTWjlz7WeTyi1vZtgSWmufyW1Zy6oWIS5bMerVx/3WYboc+fxqS5RB2p4LPQHh4Pu
-	 dkejzcLxiEQ0c0orBfraCo+xH4s4nkRnSZYl+Xi63amDEmoZ0CeRBM+HeszImKOet9
-	 cRYNcmgHJUXBVQ/Q+pUfucQrTsXfMh0GkgbuvPyfOmeVLBgoGzFXBlw4TsLKhsR1Vz
-	 ax9bsSIT50z6+RZ7hr9mg1cR40ldJDNmG6Sj1eLSCCFxagP8wX9na8O/Hh7TrYGV5S
-	 DCaj4+z73bgFVAS7a1742CZL5EunUwq0NBIB5biKPInT0fQQMVUz7HgfBQFAG4p5b1
-	 Eku3TTkhnkOKw==
+	b=PtAeMsmaM6fbWIY5SjsaAPtTMA64dAXiYGDIsY+S6eFDREYClHEH+rpt1QobSICMa
+	 W27wn/5xtEnBoakTNX1HzKdUr3fWH12/0llN8aMrqtnLEv3cEwoe1ZoQIzUh/XCwxB
+	 eigsk0q3GSJkXVZ4XdgQuleVRAjr971vxoD/QDAObTr4X7Ey+1MB7UJBBhB0psQUD9
+	 5VWiziz3aeKHLsR6JyCBvjEINWxhmIQp6EJcREis7jOpWuEJosbZzCTi33px1REJyZ
+	 hxZdScRRzkWzx+x+ljufFEmwpUqqAfR/UzhZcp4fBCFv5U5DvQVgnNKU7yA9vtxIUx
+	 tCt0h6Zxc9KAQ==
 From: Yixun Lan <dlan@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -48,18 +48,20 @@ To: Rob Herring <robh@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
 	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Yixun Lan <dlan@kernel.org>
-Cc: devicetree@vger.kernel.org,
+	Guodong Xu <docular.xu@gmail.com>,
+	Yangyu Chen <cyy@cyyself.name>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Yixun Lan <dlan@kernel.org>,
+	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	spacemit@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] riscv: dts: spacemit: Some minor improvements to K3
-Date: Thu,  3 Dec 2026 02:14:01 +0000
-Message-ID: <179626398284.1501460.692683073389952154.b4-ty@b4>
+Subject: Re: [PATCH v2 0/2] riscv: dts: spacemit: Add K3 CoM260 TQ support
+Date: Thu,  3 Dec 2026 02:15:27 +0000
+Message-ID: <179626410387.1502722.4012324169489042731.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
-References: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
+In-Reply-To: <20261117-k3-tq-dts-based-on-com260-v2-0-68b337bd8938@linux.spacemit.com>
+References: <20261117-k3-tq-dts-based-on-com260-v2-0-68b337bd8938@linux.spacemit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,21 +74,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026 07:46:13 +0000, Yixun Lan wrote:
-> Some misc changes combined in this series, the first three
-> patches are quite minor and obvious, the CD pin patch fix
-> an issue in U-Boot side which request explicit bias settings.
+On Tue, 17 Nov 2026 08:48:50 +0000, Troy Mitchell wrote:
+> This series adds device tree support for the K3 CoM260 TQ board, a
+> K3 CoM260 module on the TQ carrier board.
+> 
+> The board uses the CoM260 module description for the UART console,
+> Ethernet, module EEPROM and PMIC, and describes the carrier's Ethernet
+> PHY LEDs.
+> 
+> [...]
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/4] riscv: dts: spacemit: k3: Rename PMIC node
-      commit 7014d2653ac9309118a71fa8002acc9f8c04d0da
-[2/4] riscv: dts: spacemit: k3: Use Pin Macro
-      commit c3e12d0df93a3b5750b2d99b10b4100ec3fd4485
-[3/4] riscv: dts: spacemit: k3: Add alias for MicroSD Card
-      commit e1b2bedbc5143380458e1945b50ce5adc1996047
-[4/4] riscv: dts: spacemit: k3: Set CD pin bias
-      commit aecfbc28a7012c0995e8d384ba17966b08fc81d4
+[1/2] dt-bindings: riscv: spacemit: Add K3 CoM260 TQ
+      commit 173312e66fc714576d5abb4b80c28e25addbbc3b
+[2/2] riscv: dts: spacemit: Add K3 CoM260 TQ support
+      commit 6c3b185d39d2fb8f59d772882e411ed0108408d5
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
