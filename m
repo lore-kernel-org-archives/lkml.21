@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291893;
-	b=04UXGFaiSKvCsww/UGMVPOSOZQ3PdAda+EASXcMLb/Utw0kfQPTyyQkPOuWvyop9cPhS
-	 dfsJz9HuMa0BC/ePK8WEHs4VEnpx+T1l9FFucCWc4H74V5qKIjU2r4kblwops6SAiWuc/
-	 yw5b+m2dBeq2rm/wj8bjWhjREkT7TOmtOrNbSVBb4OK4qtxeJ+RotKnhoX8KElHC0Xg9F
-	 NJk/fuwqejOmcLoxaeK5dOsds4WjBAjPZoUfmskYKZ+Fr/SkFbSCqv4RpLTYpgBMCX6+a
-	 ztD4y8kSNoKOJ6ciUJz1nc2C4xGWy4R3Dj5KKJKxV9t6KEWkFbrYhVYX9WUNV8BBjEQ==
+	t=1796291895;
+	b=rdKfqakSF1A+xOQ308ZrSb0RLL5LvQyE20h8bRBhu0RLIZv7BwpSlqds8l+T+QBcReBE
+	 VJs/vo3V4izs0XiGIcHIN1AvsifMNZ+o7+wePqFhYTPpm9FwFIYIteSBDpTG3MWSa/Yx3
+	 JQT173N9ZuWouXD2DCevz/qWOKCwVc/47fcCuE7j1ES2elNDlcKZE687qaiXUUWXSmkRg
+	 jOYLvyHYH93GHBHPwFJ/5HmG0+nGtfQ2Ap8xRBEyFLhtgh328SMRiTUDUBLdCkuV4aS9p
+	 E/YrfPqffQldfuTXgLgogAtTgmfgO7faEgJsDzXYK0YuOIolkaGqfGS9B1mulNeHlZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291895;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3empPUTqrH49pIdSuErvwgfZMV8U2Qj2G8WAVHzizm4=;
-	b=hpdWTFq9vXPQuQZHx9ht4OnOLY1+AlLBZg3iVWQCSd2fEnvcWZmTXEAoeRdIHt/cFH1x
-	 lAYEwtUCQh/Nk0Qk8fogwCm9hVD/xJ3qomxwBWoHDRW722YGfCxdttXauuR/9xuqb+xNn
-	 VNz77iaupyRtEo5Zpyw+KyHnQY9TlyqTqwyk43DbvBkmFxD+tcD3kD5xUUBKEk0HSFMlr
-	 Cc/4sjBBZZZpJQHLZBEjYS91Cbf8uPJgljj3YkbBVb02ysEa6HfzTZ5YOzDUtzxIIuaA6
-	 SubTcJ87BqluTNXmtRouQmbHeek8h7Lm9U3hHUaxEUuzN4GFslyQIujuvPiNbD7Wlcg==
+	bh=AlmoNw30naaXvyNmGIJAYJc1iIQ81tcdqI6If3ZPm54=;
+	b=xmm++uZd3W67R1zDJRKcGj/I/YdoTYQPcUejslsnqheLJi+xKcKGiP1J6j0k1ndEyBVv
+	 TMUYsc8bYqSx3b7K0ZMOy+OvbTrUiTpuRDaAZDRnfN1rtbl7TBS40Hdh4Un3bgD3CN4G8
+	 o7zYxjgGFVj+AAJN5pkqrTJVKHX8gFjW+HE1dwR+P3lUyD4AmVgNeuGEpMA8T2yhjfehR
+	 PYVXFmYR/SGtPwK9JoQwTXRNqNF+xXqRA+Csndkti6Th241uosN0ANpnedcRuOt/DlsBP
+	 Y9nmZZEK5GH1PTHS8MrCSEhORX5DYKB3nuIJZnEudz1rLGPWTh6F00Rr9ueY94wP0Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbGutJLZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALvU30pD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BBC606A683;
-	Thu,  3 Dec 2026 09:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4007606A6AC;
+	Thu,  3 Dec 2026 09:58:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbGutJLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2C51F00924;
-	Thu,  3 Dec 2026 09:58:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALvU30pD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77851F00923;
+	Thu,  3 Dec 2026 09:58:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291893;
-	bh=3empPUTqrH49pIdSuErvwgfZMV8U2Qj2G8WAVHzizm4=;
+	s=k20260515; t=1796291895;
+	bh=AlmoNw30naaXvyNmGIJAYJc1iIQ81tcdqI6If3ZPm54=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KbGutJLZl3EuEJzWKrva4TsP3J/0a1w8Bn/b/V6YoXuFUvzBLny2cFX1o3NGX7X9O
-	 3aEQ5RDNo+hatmh3slnSidSUW3cruraNQ4uQl4dqmLLFtIUh8O1yDrlPIl8qDntUXL
-	 /DIjRlhpZkZn4T5BAmi3iziOmQoyFhzHq4T4GanoynZiiIVEAPrVAPSLRZweceFcmi
-	 Q5WnhwLpWm2m0FCMEJ3bQ5Qv1eXf7FwLibOrRLwtyDxBmDCar9swv8bshyWroivJf/
-	 xzQaMx2mPojR9Z8j78yzk1rYa5gLZ0aUDpj6udFnOoUoxPkqd7jNMsyo8t/hRwU+oY
-	 4wp5ylqF2Nq1w==
+	b=ALvU30pD/SENMMwRM0mcmBpdQqFTwXWffOEWUgWwA9u+Eg5gmDIN/D6AGU5OGJyou
+	 eJTtVHT/627nKDL7dLOwT6cLrOXUAjplaGC2sw99BZadbOsuhIdPrHvkEZCmsjy+Mf
+	 b4mnxu7iY2hF5JY0cEkzZZFNtG8trMvOZ0wXuOYSK3wfTzxDOFnt7jMqAE/ZOOwwE5
+	 cv12v+N4I2nr6eC13q8x56bZv1joiaf4OkzaQEJJWeGc6mK/ApCpV4MnGYPz9QlK9G
+	 Hx89trkJYcdccTwUHFHgqp0MVHs7FZ3kDzmBDw+ZLyrN3OiDe8lgzHzqqheHP/wwL3
+	 ZBTqOYnFOT90Q==
 From: Drew Fustini <fustini@kernel.org>
-Date: Thu, 03 Dec 2026 01:57:03 -0800
-Subject: [PATCH v13 2/5] riscv_cbqri: resctrl: Add cache allocation via
- capacity block mask
+Date: Thu, 03 Dec 2026 01:57:06 -0800
+Subject: [PATCH v13 5/5] riscv_cbqri: Add CBQRI capacity allocation
+ platform driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-dfustini-atl-sc-cbqri-dt-v13-2-eaa688b1624c@kernel.org>
+Message-Id: <20261203-dfustini-atl-sc-cbqri-dt-v13-5-eaa688b1624c@kernel.org>
 References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
 In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
 To: Adrien Ricciardi <aricciardi@baylibre.com>, 
@@ -88,1128 +88,243 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
  linux-riscv@lists.infradead.org, x86@kernel.org, devicetree@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=33752; i=fustini@kernel.org;
- h=from:subject:message-id; bh=fei7NaJAocVd7VVUOJkYAa1FKnx6LqO2vouKG39pOhA=;
- b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWQL2hpdz1pUdVeY9/9mJov5er+vm9Zd/hQQbNQ50/325
- 2lrbAsvdpSyMIhxMciKKbJs+pB3YYlX6NcF819sg5nDygQyhIGLUwAmcjKVkWHmmk3tk/VTe1oz
- c57PiRbtk0yIfWIvpfTwnIDQ8uDPb2cxMtx48n3dlfmZbfMEaxr2/dv49sENz+Toa2udrllUFj1
- PtWQAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8048; i=fustini@kernel.org;
+ h=from:subject:message-id; bh=Xd5XxeeV6UMtnrDmNMP8MNnISBUgZm01EfsvS61SH3o=;
+ b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWQL2hozvQ3yPODDU7krQ6yjcHqLXHXV+bU39+y4LyIQH
+ 6fv2rW5o5SFQYyLQVZMkWXTh7wLS7xCvy6Y/2IbzBxWJpAhDFycAjAR6YWMDF2zvfRYf52Vmte0
+ 7PvE6MnrY/Rqe7s5r16OCm+9N1lJVpfhr8RaEb9lbyOWb1ltOuee2pQZx5dZtCwWUYq7KJGeuvi
+ VKCcA
 X-Developer-Key: i=fustini@kernel.org; a=openpgp;
  fpr=1B6F948213EA489734F3997035D5CD577C1E6010
 
-Wire CBQRI capacity controllers into resctrl as the L2 and L3 cache
-resources.
+Add a platform driver for CBQRI capacity controllers described in
+device tree with the riscv,cbqri-capacity-controller compatible.
 
-resctrl exposes a single capacity mask per resource, so when more than
-one capacity controller backs a cache level they must report the same
-number of capacity blocks. The same holds for the other capabilities
-resctrl exposes once per resource. A level whose controllers disagree
-is left unexposed. Other levels are unaffected.
+The controller node points at the cache it governs with a
+riscv,cbqri-cache phandle. The driver maps the register block, looks
+that cache up in cacheinfo and uses its cache id as the resctrl domain
+id, so the binding does not need to carry a CPU mask. The controller is
+then handed to the CBQRI core, which probes its capabilities and decides
+whether to expose it through resctrl. Only an L2 or L3 cache is
+accepted, since those are the cache levels resctrl has resources for.
 
-A cache with more than one capacity controller is skipped, since
-programming several controllers of one cache is not supported. Other
-caches of that level are unaffected.
-
-The set of controllers backing each level is fixed when resctrl is set
-up at late_initcall. Control domains are created in the cpuhp online
-callback and keyed on the onlining CPU's cache id from cacheinfo, so a
-CPU that is offline at probe time still joins its domain once it comes
-online, provided a controller for its cache is in that set.
-
-A CPU whose cache has no controller, or whose domain cannot be created,
-still comes online. It is left out of that level and a warning is
-logged, since bringing the CPU up matters more than controlling its
-cache traffic. A domain is published on the ctrl_domains RCU list only
-after it is fully initialized and brought online, and removed from the
-list before it is taken offline, following the documented safe
-traversal rules.
+A controller that reports version 1.x works with the generic fallback
+compatible. CBQRI_QUIRK_VER_0_X in the match data lets a controller that
+reports version 0.x work when it is known to implement the v1.0 register
+layout.
 
 Tested-by: Chen Pei <cp0613@linux.alibaba.com>
-Acked-by: Reinette Chatre <reinette.chatre@intel.com>
-Reviewed-by: Zeng Heng <zengheng@picoheart.com>
 Tested-by: Zeng Heng <zengheng@picoheart.com>
-Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
+Reviewed-by: Zeng Heng <zengheng@picoheart.com>
 Signed-off-by: Drew Fustini <fustini@kernel.org>
 ---
- MAINTAINERS                      |   2 +
- arch/riscv/include/asm/resctrl.h | 149 +++++++
- drivers/resctrl/Kconfig          |   4 +
+ MAINTAINERS                      |   1 +
+ drivers/resctrl/Kconfig          |  15 ++++
  drivers/resctrl/Makefile         |   1 +
- drivers/resctrl/cbqri_resctrl.c  | 873 +++++++++++++++++++++++++++++++++++++++
- 5 files changed, 1029 insertions(+)
+ drivers/resctrl/cbqri_capacity.c | 148 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 165 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 6b3060bdfa89..1ba75a57c77b 100644
+index 636835e313ee..df051086b5dd 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -24138,9 +24138,11 @@ R:	yunhui cui <cuiyunhui@bytedance.com>
- L:	linux-riscv@lists.infradead.org
- S:	Supported
+@@ -24141,6 +24141,7 @@ F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
  F:	arch/riscv/include/asm/qos.h
-+F:	arch/riscv/include/asm/resctrl.h
+ F:	arch/riscv/include/asm/resctrl.h
  F:	arch/riscv/kernel/qos.c
++F:	drivers/resctrl/cbqri_capacity.c
  F:	drivers/resctrl/cbqri_devices.c
  F:	drivers/resctrl/cbqri_internal.h
-+F:	drivers/resctrl/cbqri_resctrl.c
- F:	include/linux/riscv_cbqri.h
- 
- RISC-V RPMI AND MPXY DRIVERS
-diff --git a/arch/riscv/include/asm/resctrl.h b/arch/riscv/include/asm/resctrl.h
-new file mode 100644
-index 000000000000..11b1fa7a8fe6
---- /dev/null
-+++ b/arch/riscv/include/asm/resctrl.h
-@@ -0,0 +1,149 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef _ASM_RISCV_RESCTRL_H
-+#define _ASM_RISCV_RESCTRL_H
-+
-+#include <linux/resctrl_types.h>
-+#include <linux/sched.h>
-+#include <linux/types.h>
-+
-+#include <asm/qos.h>
-+
-+struct rdt_resource;
-+
-+/*
-+ * Sentinel "no CLOSID assigned" used by resctrl_arch_rmid_idx_decode().
-+ * resctrl treats this opaquely. CBQRI uses MCID directly as the linear
-+ * rmid index, so closid is unused on decode.
-+ */
-+#define RISCV_RESCTRL_EMPTY_CLOSID	((u32)~0)
-+
-+/*
-+ * Terminology mapping between x86 (Intel RDT/AMD QoS) and RISC-V:
-+ *
-+ *  CLOSID on x86 is RCID on RISC-V
-+ *    RMID on x86 is MCID on RISC-V
-+ *     CDP on x86 is AT (access type) on RISC-V
-+ */
-+
-+/**
-+ * resctrl_arch_alloc_capable() - any CBQRI controller exposes resctrl alloc
-+ *
-+ * True while at least one resource set up by cbqri_resctrl_setup() has
-+ * rdt_resource::alloc_capable set, so it gives the same answer as walking
-+ * the resources. Only meaningful after late_initcall.
-+ */
-+bool resctrl_arch_alloc_capable(void);
-+
-+/**
-+ * resctrl_arch_mon_capable() - any CBQRI controller exposes resctrl monitoring
-+ *
-+ * The CBQRI driver implements capacity allocation only and wires up no
-+ * monitoring events, so this always returns false. resctrl references it
-+ * unconditionally, hence the stub.
-+ */
-+bool resctrl_arch_mon_capable(void);
-+
-+/**
-+ * resctrl_arch_rmid_idx_encode() - encode (RCID, MCID) into a linear index
-+ * @closid: RCID (resource control id)
-+ * @rmid:   MCID (monitoring counter id)
-+ *
-+ * RISC-V uses MCID directly as the linear index into per-RMID arrays
-+ * managed by resctrl, since a CBQRI controller in direct mode admits
-+ * any MCID for any RCID. closid is unused here. CDP is encoded via the
-+ * AT field on each CBQRI op rather than via the index.
-+ */
-+u32  resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid);
-+
-+/**
-+ * resctrl_arch_rmid_idx_decode() - inverse of resctrl_arch_rmid_idx_encode()
-+ * @idx:    linear index
-+ * @closid: out: always RISCV_RESCTRL_EMPTY_CLOSID
-+ * @rmid:   out: the MCID that @idx encodes
-+ */
-+void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid);
-+
-+/**
-+ * resctrl_arch_set_cpu_default_closid_rmid() - install per-CPU srmcfg default
-+ * @cpu:    CPU number
-+ * @closid: the CPU's default RCID
-+ * @rmid:   the CPU's default MCID
-+ *
-+ * Sets the per-CPU cpu_srmcfg_default that __switch_to_srmcfg() falls back
-+ * to, field by field: a task whose RCID is RESCTRL_RESERVED_CLOSID (0)
-+ * takes the CPU's RCID, and one whose MCID is RESCTRL_RESERVED_RMID (0)
-+ * takes the CPU's MCID. Implements resctrl allocation rule 2 ("CPU
-+ * default") on RISC-V.
-+ */
-+void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid);
-+
-+/**
-+ * resctrl_arch_sched_in() - install the current task's RCID/MCID on this CPU
-+ * @tsk: the task to install, always the current task
-+ *
-+ * Writes tsk->thread.srmcfg into the srmcfg CSR through
-+ * __switch_to_srmcfg(), the same path switch_to() takes. resctrl calls it
-+ * on the task's own CPU after retagging the task or changing the CPU
-+ * default. A zero RCID or MCID field takes the per-CPU default set via
-+ * resctrl_arch_set_cpu_default_closid_rmid().
-+ */
-+void resctrl_arch_sched_in(struct task_struct *tsk);
-+
-+/**
-+ * resctrl_arch_set_closid_rmid() - tag a task with an RCID/MCID
-+ * @tsk:    task to tag
-+ * @closid: RCID to install
-+ * @rmid:   MCID to install
-+ *
-+ * Updates tsk->thread.srmcfg with the encoded (RCID, MCID) pair. The new
-+ * value reaches the CSR at the task's next switch_to(), or right away
-+ * through resctrl_arch_sched_in() when resctrl retags a running task.
-+ */
-+void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid);
-+
-+/**
-+ * resctrl_arch_match_closid() - test whether a task carries a given RCID
-+ * @tsk:    task
-+ * @closid: RCID
-+ */
-+bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid);
-+
-+/**
-+ * resctrl_arch_match_rmid() - test whether a task carries a given MCID
-+ * @tsk:    task
-+ * @closid: unused, MCIDs are not scoped by RCID in direct mode
-+ * @rmid:   MCID
-+ */
-+bool resctrl_arch_match_rmid(struct task_struct *tsk, u32 closid, u32 rmid);
-+
-+/**
-+ * resctrl_arch_mon_ctx_alloc() - allocate per-monitor-event arch context
-+ * @r:     resctrl resource being monitored
-+ * @evtid: which monitor event needs context
-+ *
-+ * The CBQRI driver implements no monitoring events, so there is no per-event
-+ * context to allocate and the stub returns NULL.
-+ */
-+void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r, enum resctrl_event_id evtid);
-+
-+/**
-+ * resctrl_arch_mon_ctx_free() - release context returned by mon_ctx_alloc()
-+ * @r:            resctrl resource
-+ * @evtid:        monitor event id
-+ * @arch_mon_ctx: pointer returned by resctrl_arch_mon_ctx_alloc()
-+ */
-+void resctrl_arch_mon_ctx_free(struct rdt_resource *r, enum resctrl_event_id evtid,
-+			       void *arch_mon_ctx);
-+
-+static inline unsigned int resctrl_arch_round_mon_val(unsigned int val)
-+{
-+	return val;
-+}
-+
-+/* Not needed for RISC-V */
-+static inline void resctrl_arch_enable_mon(void) { }
-+static inline void resctrl_arch_disable_mon(void) { }
-+static inline void resctrl_arch_enable_alloc(void) { }
-+static inline void resctrl_arch_disable_alloc(void) { }
-+
-+#endif /* _ASM_RISCV_RESCTRL_H */
+ F:	drivers/resctrl/cbqri_resctrl.c
 diff --git a/drivers/resctrl/Kconfig b/drivers/resctrl/Kconfig
-index c0c252e6f5e7..0d7ca2dec308 100644
+index ed2e4bedb21b..844dfd75e2aa 100644
 --- a/drivers/resctrl/Kconfig
 +++ b/drivers/resctrl/Kconfig
-@@ -40,3 +40,7 @@ menuconfig RISCV_CBQRI
- 	  RISC-V cache QoS resources. CBQRI exposes cache capacity
+@@ -43,6 +43,21 @@ menuconfig RISCV_CBQRI
  	  allocation through the resctrl filesystem at /sys/fs/resctrl when
  	  RESCTRL_FS is also enabled.
+ 
++if RISCV_CBQRI
 +
-+config RISCV_CBQRI_RESCTRL_FS
-+	bool
-+	default y if RISCV_CBQRI && RESCTRL_FS
++config RISCV_CBQRI_CAPACITY
++	bool "RISC-V CBQRI cache capacity-allocation controller"
++	depends on OF
++	help
++	  Enable driver for a RISC-V CBQRI capacity controller that
++	  governs a CPU cache, matching the "riscv,cbqri-capacity-controller"
++	  compatible. The controller's cache phandle gives the cache level and
++	  id, which the driver registers as a resctrl cache-allocation resource.
++
++	  Say N unless your device tree describes a CBQRI capacity controller.
++
++endif
++
+ config RISCV_CBQRI_RESCTRL_FS
+ 	bool
+ 	default y if RISCV_CBQRI && RESCTRL_FS
 diff --git a/drivers/resctrl/Makefile b/drivers/resctrl/Makefile
-index e86a873208ad..9473b47c93d5 100644
+index 9473b47c93d5..6ce2c8fe8cdf 100644
 --- a/drivers/resctrl/Makefile
 +++ b/drivers/resctrl/Makefile
-@@ -6,3 +6,4 @@ ccflags-$(CONFIG_ARM64_MPAM_DRIVER_DEBUG)	+= -DDEBUG
- 
+@@ -7,3 +7,4 @@ ccflags-$(CONFIG_ARM64_MPAM_DRIVER_DEBUG)	+= -DDEBUG
  obj-$(CONFIG_RISCV_CBQRI)			+= cbqri.o
  cbqri-y						+= cbqri_devices.o
-+cbqri-$(CONFIG_RISCV_CBQRI_RESCTRL_FS)		+= cbqri_resctrl.o
-diff --git a/drivers/resctrl/cbqri_resctrl.c b/drivers/resctrl/cbqri_resctrl.c
+ cbqri-$(CONFIG_RISCV_CBQRI_RESCTRL_FS)		+= cbqri_resctrl.o
++cbqri-$(CONFIG_RISCV_CBQRI_CAPACITY)		+= cbqri_capacity.o
+diff --git a/drivers/resctrl/cbqri_capacity.c b/drivers/resctrl/cbqri_capacity.c
 new file mode 100644
-index 000000000000..997dcb0a8576
+index 000000000000..9e3920b97d6c
 --- /dev/null
-+++ b/drivers/resctrl/cbqri_resctrl.c
-@@ -0,0 +1,873 @@
++++ b/drivers/resctrl/cbqri_capacity.c
+@@ -0,0 +1,148 @@
 +// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Platform driver for a RISC-V CBQRI capacity controller that backs a CPU
++ * cache. The controller is described in device tree by the generic
++ * "riscv,cbqri-capacity-controller" compatible together with a phandle to the
++ * cache node it governs. The driver hands it to the CBQRI core, which probes
++ * the capabilities register and exposes a controller that supports allocation
++ * as the resctrl cache allocation resource for that cache.
++ */
 +
-+#define pr_fmt(fmt) "%s:%s: " fmt, KBUILD_MODNAME, __func__
-+
-+#include <linux/bitfield.h>
 +#include <linux/cacheinfo.h>
-+#include <linux/cleanup.h>
 +#include <linux/cpu.h>
-+#include <linux/cpufeature.h>
-+#include <linux/cpuhotplug.h>
++#include <linux/device-id/of.h>
 +#include <linux/err.h>
-+#include <linux/init.h>
-+#include <linux/rculist.h>
-+#include <linux/resctrl.h>
++#include <linux/ioport.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
 +#include <linux/riscv_cbqri.h>
-+#include <linux/slab.h>
 +#include <linux/types.h>
 +
-+#include <asm/csr.h>
-+#include <asm/qos.h>
++static int cbqri_capacity_of_cache(struct device *dev, u32 *cache_level,
++				   u32 *cache_id)
++{
++	bool found = false;
++	int cpu, ret;
 +
-+#include "cbqri_internal.h"
++	struct device_node *cache_np __free(device_node) =
++		of_parse_phandle(dev->of_node, "riscv,cbqri-cache", 0);
++	if (!cache_np)
++		return dev_err_probe(dev, -EINVAL,
++				     "missing riscv,cbqri-cache phandle\n");
 +
-+struct cbqri_resctrl_res {
++	ret = of_property_read_u32(cache_np, "cache-level", cache_level);
++	if (ret)
++		return dev_err_probe(dev, ret, "%pOF: missing cache-level\n",
++				     cache_np);
++
++	if (*cache_level != 2 && *cache_level != 3)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOF: unsupported cache-level %u\n",
++				     cache_np, *cache_level);
++
 +	/*
-+	 * Capacity controllers picked for this resource at late_initcall,
-+	 * one per cache instance at its level. cbqri_resctrl_pick_caches()
-+	 * only accepts a set that agrees on the capabilities resctrl exposes
-+	 * once per resource, so ctrls[0] speaks for all of them.
++	 * Associate the controller with its cache instance via cacheinfo.
++	 * The matching cache provides the cache id used as the resctrl
++	 * domain id.
++	 *
++	 * Taking the first leaf at the level is sufficient because a
++	 * unified cache node yields one cacheinfo leaf and
++	 * cache_setup_of_node() walks one cache node per leaf past L1, so
++	 * the first leaf at the level has that level's node as fw_token.
++	 *
++	 * get_cpu_cacheinfo_level() returns the leaf only when cacheinfo
++	 * assigned it an id (CACHE_ID), which the resctrl domain id needs.
 +	 */
-+	struct cbqri_controller **ctrls;
-+	unsigned int            nr_ctrls;
-+	struct rdt_resource     resctrl_res;
-+	bool                    cdp_enabled;
-+};
++	cpus_read_lock();
++	for_each_online_cpu(cpu) {
++		struct cacheinfo *ci = get_cpu_cacheinfo_level(cpu, *cache_level);
 +
-+struct cbqri_resctrl_dom {
-+	struct rdt_ctrl_domain  resctrl_ctrl_dom;
-+	struct cbqri_controller *hw_ctrl;
-+};
-+
-+static struct cbqri_resctrl_res cbqri_resctrl_resources[RDT_NUM_RESOURCES];
-+
-+/* Protects ctrl_domain list mutations across CPU hotplug. */
-+static DEFINE_MUTEX(cbqri_domain_list_lock);
-+
-+/*
-+ * Look up the ctrl_domain with this id. When there is none and pos is
-+ * given, pos receives the list position a new domain with this id has to
-+ * be inserted before, so the caller can add it without a second walk.
-+ */
-+static struct rdt_ctrl_domain *
-+cbqri_find_ctrl_domain(struct list_head *h, int id, struct list_head **pos)
-+{
-+	struct rdt_domain_hdr *hdr = resctrl_find_domain(h, id, pos);
-+
-+	return hdr ? container_of(hdr, struct rdt_ctrl_domain, hdr) : NULL;
-+}
-+
-+/* The picked controller backing cache instance cache_id, or NULL. */
-+static struct cbqri_controller *
-+cbqri_resctrl_find_ctrl(const struct cbqri_resctrl_res *hw_res, u32 cache_id)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < hw_res->nr_ctrls; i++) {
-+		if (hw_res->ctrls[i]->cache.cache_id == cache_id)
-+			return hw_res->ctrls[i];
++		if (ci && ci->fw_token == cache_np) {
++			*cache_id = ci->id;
++			found = true;
++			break;
++		}
 +	}
++	cpus_read_unlock();
 +
-+	return NULL;
++	if (!found)
++		return dev_err_probe(dev, -ENODEV,
++				     "%pOF: no online hart reports an L%u cache with a cache id for this node\n",
++				     cache_np, *cache_level);
++
++	return 0;
 +}
 +
-+/* Map a hardware cache level to its resctrl resource id, or -ENODEV. */
-+static int cbqri_cache_level_to_rid(u32 cache_level)
++static int cbqri_capacity_probe(struct platform_device *pdev)
 +{
-+	switch (cache_level) {
-+	case 2:
-+		return RDT_RESOURCE_L2;
-+	case 3:
-+		return RDT_RESOURCE_L3;
-+	default:
-+		return -ENODEV;
-+	}
-+}
++	struct device *dev = &pdev->dev;
++	struct cbqri_controller_info info;
++	struct resource *res;
++	void __iomem *base;
++	u32 rcid_count, cache_level, cache_id;
++	int ret;
 +
-+static int cbqri_apply_cache_config_dom(struct cbqri_resctrl_dom *hw_dom,
-+					struct rdt_resource *r,
-+					u32 closid, enum resctrl_conf_type t,
-+					u64 cbm)
-+{
-+	struct cbqri_resctrl_res *hw_res =
-+		container_of(r, struct cbqri_resctrl_res, resctrl_res);
-+	struct cbqri_cc_config cfg = {
-+		.cbm = cbm,
-+		.at = (t == CDP_CODE) ? CBQRI_CONTROL_REGISTERS_AT_CODE :
-+					CBQRI_CONTROL_REGISTERS_AT_DATA,
-+		.cdp_enabled = hw_res->cdp_enabled,
++	base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	ret = of_property_read_u32(dev->of_node, "riscv,cbqri-rcid", &rcid_count);
++	if (ret)
++		return dev_err_probe(dev, ret, "missing riscv,cbqri-rcid\n");
++
++	ret = cbqri_capacity_of_cache(dev, &cache_level, &cache_id);
++	if (ret)
++		return ret;
++
++	info = (struct cbqri_controller_info) {
++		.type = CBQRI_CONTROLLER_TYPE_CAPACITY,
++		.base = base,
++		.addr = res->start,
++		.size = resource_size(res),
++		.rcid_count = rcid_count,
++		.cache_id = cache_id,
++		.cache_level = cache_level,
++		.quirks = (uintptr_t)device_get_match_data(dev),
 +	};
 +
-+	return cbqri_apply_cache_config(hw_dom->hw_ctrl, closid, &cfg);
-+}
++	ret = riscv_cbqri_register_cc(&info);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to register capacity controller\n");
 +
-+/* True while at least one picked resource offers capacity allocation. */
-+static bool cbqri_resctrl_any_alloc_capable(void)
-+{
-+	int rid;
++	dev_info(dev, "registered L%u capacity controller at %pa (cache_id=%u, rcid=%u)\n",
++		 cache_level, &info.addr, cache_id, rcid_count);
 +
-+	for (rid = 0; rid < RDT_NUM_RESOURCES; rid++) {
-+		if (cbqri_resctrl_resources[rid].resctrl_res.alloc_capable)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+bool resctrl_arch_alloc_capable(void)
-+{
-+	return cbqri_resctrl_any_alloc_capable();
-+}
-+
-+bool resctrl_arch_mon_capable(void)
-+{
-+	return false;
-+}
-+
-+bool resctrl_arch_get_cdp_enabled(enum resctrl_res_level rid)
-+{
-+	if (rid != RDT_RESOURCE_L2 && rid != RDT_RESOURCE_L3)
-+		return false;
-+	return cbqri_resctrl_resources[rid].cdp_enabled;
-+}
-+
-+int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
-+{
-+	struct cbqri_resctrl_res *cbqri_res;
-+
-+	if (rid != RDT_RESOURCE_L2 && rid != RDT_RESOURCE_L3)
-+		return -ENODEV;
-+
-+	cbqri_res = &cbqri_resctrl_resources[rid];
-+	if (!cbqri_res->resctrl_res.cdp_capable)
-+		return -ENODEV;
-+
-+	cbqri_res->cdp_enabled = enable;
 +	return 0;
 +}
 +
-+struct rdt_resource *resctrl_arch_get_resource(enum resctrl_res_level l)
-+{
-+	if (l >= RDT_NUM_RESOURCES)
-+		return NULL;
++static const struct of_device_id cbqri_capacity_of_match[] = {
++	{
++		.compatible = "tenstorrent,ascalon-shared-cache-controller",
++		.data = (void *)CBQRI_QUIRK_VER_0_X,
++	},
++	{ .compatible = "riscv,cbqri-capacity-controller" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, cbqri_capacity_of_match);
 +
-+	return &cbqri_resctrl_resources[l].resctrl_res;
-+}
-+
-+bool resctrl_arch_is_evt_configurable(enum resctrl_event_id evt)
-+{
-+	return false;
-+}
-+
-+void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r,
-+				 enum resctrl_event_id evtid)
-+{
-+	return NULL;
-+}
-+
-+void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
-+			       enum resctrl_event_id evtid, void *arch_mon_ctx)
-+{
-+}
-+
-+void resctrl_arch_config_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
-+			      enum resctrl_event_id evtid, u32 rmid, u32 closid,
-+			      u32 cntr_id, bool assign)
-+{
-+}
-+
-+int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
-+			   u32 unused, u32 rmid, int cntr_id,
-+			   enum resctrl_event_id eventid, u64 *val)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+bool resctrl_arch_mbm_cntr_assign_enabled(struct rdt_resource *r)
-+{
-+	return false;
-+}
-+
-+int resctrl_arch_mbm_cntr_assign_set(struct rdt_resource *r, bool enable)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
-+			     u32 unused, u32 rmid, int cntr_id,
-+			     enum resctrl_event_id eventid)
-+{
-+}
-+
-+bool resctrl_arch_get_io_alloc_enabled(struct rdt_resource *r)
-+{
-+	return false;
-+}
-+
-+int resctrl_arch_io_alloc_enable(struct rdt_resource *r, bool enable)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+void resctrl_arch_mon_event_config_read(void *info)
-+{
-+}
-+
-+void resctrl_arch_mon_event_config_write(void *info)
-+{
-+}
-+
-+void resctrl_arch_reset_rmid_all(struct rdt_resource *r, struct rdt_l3_mon_domain *d)
-+{
-+}
-+
-+void resctrl_arch_reset_rmid(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
-+			     u32 unused, u32 rmid, enum resctrl_event_id eventid)
-+{
-+}
-+
-+int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
-+			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
-+			   void *arch_priv, u64 *val, void *arch_mon_ctx)
-+{
-+	return -ENODATA;
-+}
-+
-+/*
-+ * Note about terminology between x86 (Intel RDT/AMD QoS) and RISC-V:
-+ *   CLOSID on x86 is RCID on RISC-V
-+ *     RMID on x86 is MCID on RISC-V
-+ *
-+ * schemata_list_add() halves this count when CDP is enabled because a
-+ * CDP CLOSID takes two hardware IDs on x86. CBQRI selects the code or
-+ * data allocation with the AT field next to the RCID, so every CLOSID
-+ * resctrl hands out under CDP is already a distinct RCID and the RCIDs
-+ * from rcid_count/2 upward sit idle. Skipping the halving would need a
-+ * resctrl change, so it is left as is.
-+ */
-+u32 resctrl_arch_get_num_closid(struct rdt_resource *res)
-+{
-+	struct cbqri_resctrl_res *hw_res;
-+
-+	hw_res = container_of(res, struct cbqri_resctrl_res, resctrl_res);
-+
-+	if (!hw_res->nr_ctrls)
-+		return 0;
-+
-+	return hw_res->ctrls[0]->rcid_count;
-+}
-+
-+u32 resctrl_arch_system_num_rmid_idx(void)
-+{
-+	return 1;
-+}
-+
-+u32 resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid)
-+{
-+	return rmid;
-+}
-+
-+void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid)
-+{
-+	*closid = RISCV_RESCTRL_EMPTY_CLOSID;
-+	*rmid = idx;
-+}
-+
-+void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
-+{
-+	u32 srmcfg = FIELD_PREP(SRMCFG_RCID_MASK, closid) |
-+		     FIELD_PREP(SRMCFG_MCID_MASK, rmid);
-+
-+	WRITE_ONCE(per_cpu(cpu_srmcfg_default, cpu), srmcfg);
-+}
-+
-+void resctrl_arch_sched_in(struct task_struct *tsk)
-+{
-+	__switch_to_srmcfg(tsk);
-+}
-+
-+void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
-+{
-+	u32 srmcfg = FIELD_PREP(SRMCFG_RCID_MASK, closid) |
-+		     FIELD_PREP(SRMCFG_MCID_MASK, rmid);
-+
-+	WRITE_ONCE(tsk->thread.srmcfg, srmcfg);
-+}
-+
-+void resctrl_arch_sync_cpu_closid_rmid(void *info)
-+{
-+	struct resctrl_cpu_defaults *r = info;
-+
-+	lockdep_assert_preemption_disabled();
-+
-+	if (r) {
-+		resctrl_arch_set_cpu_default_closid_rmid(smp_processor_id(),
-+							 r->closid, r->rmid);
-+	}
-+
-+	resctrl_arch_sched_in(current);
-+}
-+
-+bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
-+{
-+	return FIELD_GET(SRMCFG_RCID_MASK, READ_ONCE(tsk->thread.srmcfg)) == closid;
-+}
-+
-+bool resctrl_arch_match_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
-+{
-+	return FIELD_GET(SRMCFG_MCID_MASK, READ_ONCE(tsk->thread.srmcfg)) == rmid;
-+}
-+
-+void resctrl_arch_pre_mount(void)
-+{
-+	/* All controllers are picked at boot in late_initcall. Nothing to do. */
-+}
-+
-+/* No MB resource is exposed, so there is no bandwidth value to convert. */
-+u32 resctrl_arch_preconvert_bw(const struct rdt_resource *r, u32 val)
-+{
-+	return val;
-+}
-+
-+int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
-+			    u32 closid, enum resctrl_conf_type t, u32 cfg_val)
-+{
-+	struct cbqri_resctrl_dom *dom;
-+
-+	dom = container_of(d, struct cbqri_resctrl_dom, resctrl_ctrl_dom);
-+
-+	if (!r->alloc_capable)
-+		return -EINVAL;
-+
-+	switch (r->rid) {
-+	case RDT_RESOURCE_L2:
-+	case RDT_RESOURCE_L3:
-+		return cbqri_apply_cache_config_dom(dom, r, closid, t, cfg_val);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
-+{
-+	struct resctrl_staged_config *cfg;
-+	enum resctrl_conf_type t;
-+	struct rdt_ctrl_domain *d;
-+	int err = 0;
-+
-+	/* Walking r->ctrl_domains, ensure it can't race with cpuhp */
-+	lockdep_assert_cpus_held();
-+
-+	list_for_each_entry(d, &r->ctrl_domains, hdr.list) {
-+		for (t = 0; t < CDP_NUM_TYPES; t++) {
-+			cfg = &d->staged_config[t];
-+			if (!cfg->have_new_ctrl)
-+				continue;
-+			err = resctrl_arch_update_one(r, d, closid, t, cfg->new_ctrl);
-+			if (err)
-+				return err;
-+		}
-+	}
-+	return err;
-+}
-+
-+u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
-+			    u32 closid, enum resctrl_conf_type type)
-+{
-+	struct cbqri_resctrl_dom *hw_dom;
-+	struct cbqri_controller *ctrl;
-+	u32 at;
-+	u32 val;
-+	int err;
-+
-+	hw_dom = container_of(d, struct cbqri_resctrl_dom, resctrl_ctrl_dom);
-+	ctrl = hw_dom->hw_ctrl;
-+	val = resctrl_get_default_ctrl(r);
-+
-+	if (!r->alloc_capable)
-+		return val;
-+
-+	switch (r->rid) {
-+	case RDT_RESOURCE_L2:
-+	case RDT_RESOURCE_L3:
-+		at = (type == CDP_CODE) ? CBQRI_CONTROL_REGISTERS_AT_CODE :
-+					  CBQRI_CONTROL_REGISTERS_AT_DATA;
-+		err = cbqri_read_cache_config(ctrl, closid, at, &val);
-+		if (err < 0)
-+			val = resctrl_get_default_ctrl(r);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return val;
-+}
-+
-+static int cbqri_init_domain_ctrlval(struct rdt_resource *r, struct rdt_ctrl_domain *d)
-+{
-+	u32 num_closid = resctrl_arch_get_num_closid(r);
-+	enum resctrl_conf_type t;
-+	int err = 0;
-+	u32 i;
-+
-+	/*
-+	 * resctrl does not write group configuration into a domain that
-+	 * comes back after hotplug, so every RCID starts at the default mask.
-+	 */
-+	for (i = 0; i < num_closid; i++) {
++static struct platform_driver cbqri_capacity_driver = {
++	.probe	= cbqri_capacity_probe,
++	.driver = {
++		.name		= "cbqri-capacity",
++		.of_match_table	= cbqri_capacity_of_match,
 +		/*
-+		 * Program the default mask into both AT halves, CDP_CODE and
-+		 * CDP_DATA. With CDP on each write reaches one half only, so
-+		 * both passes are needed for a domain that is created while
-+		 * resctrl is mounted with -o cdp. CDP_NONE selects the same
-+		 * half as CDP_DATA, so it is skipped. With CDP off
-+		 * cbqri_apply_cache_config() mirrors each write into the other
-+		 * half, and non-AT controllers take AT=0 for both, so the
-+		 * second pass is redundant there but harmless.
++		 * The controller is registered permanently into the
++		 * CBQRI core for the life of the system. Block unbind
++		 * so userspace cannot leave a dangling controller.
 +		 */
-+		for (t = CDP_CODE; t < CDP_NUM_TYPES; t++) {
-+			err = resctrl_arch_update_one(r, d, i, t,
-+						      resctrl_get_default_ctrl(r));
-+			if (err)
-+				return err;
-+		}
-+	}
-+	return 0;
-+}
-+
-+void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
-+{
-+	struct rdt_ctrl_domain *d;
-+	int err;
-+
-+	lockdep_assert_cpus_held();
-+
-+	list_for_each_entry(d, &r->ctrl_domains, hdr.list) {
-+		err = cbqri_init_domain_ctrlval(r, d);
-+		if (err)
-+			pr_err_ratelimited("rid=%d reset of domain %d failed (%d)\n",
-+					   r->rid, d->hdr.id, err);
-+	}
-+}
-+
-+static struct rdt_ctrl_domain *cbqri_new_domain(struct cbqri_controller *ctrl)
-+{
-+	struct cbqri_resctrl_dom *hw_dom;
-+	struct rdt_ctrl_domain *domain;
-+
-+	hw_dom = kzalloc_obj(*hw_dom, GFP_KERNEL);
-+	if (!hw_dom)
-+		return NULL;
-+
-+	hw_dom->hw_ctrl = ctrl;
-+	domain = &hw_dom->resctrl_ctrl_dom;
-+
-+	INIT_LIST_HEAD(&domain->hdr.list);
-+
-+	return domain;
-+}
++		.suppress_bind_attrs = true,
++	},
++};
 +
 +/*
-+ * Two capacity controllers at the same cache level are interchangeable to
-+ * resctrl only if they expose identical caps, since resctrl publishes one
-+ * set of caps per rid but any of the level's controllers may service a
-+ * given RCID.
++ * Register at device_initcall so probe runs before the resctrl glue's
++ * late_initcall, which copies the cbqri_controllers list.
 + */
-+static bool cbqri_cc_caps_agree(const struct cbqri_controller *a,
-+				const struct cbqri_controller *b)
-+{
-+	return a->rcid_count == b->rcid_count &&
-+	       a->cc.ncblks == b->cc.ncblks &&
-+	       a->cc.supports_alloc_at_code == b->cc.supports_alloc_at_code &&
-+	       a->alloc_capable == b->alloc_capable;
-+}
-+
-+/* An alloc-capable capacity controller at the cache level rid stands for. */
-+static bool cbqri_ctrl_backs_rid(const struct cbqri_controller *ctrl, int rid)
-+{
-+	return ctrl->type == CBQRI_CONTROLLER_TYPE_CAPACITY &&
-+	       ctrl->alloc_capable &&
-+	       cbqri_cache_level_to_rid(ctrl->cache.cache_level) == rid;
-+}
-+
-+/*
-+ * True when another capacity controller is registered for the cache of
-+ * ctrl. Programming several controllers of one cache is not supported.
-+ */
-+static bool cbqri_cache_is_shared(struct cbqri_controller **all, int nr_all,
-+				  const struct cbqri_controller *ctrl)
-+{
-+	int i;
-+
-+	for (i = 0; i < nr_all; i++) {
-+		if (all[i] != ctrl &&
-+		    all[i]->type == CBQRI_CONTROLLER_TYPE_CAPACITY &&
-+		    all[i]->cache.cache_level == ctrl->cache.cache_level &&
-+		    all[i]->cache.cache_id == ctrl->cache.cache_id)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Fetch the registered controllers once and keep, per cache level
-+ * (L2/L3), every capacity controller (CC) that backs the corresponding
-+ * RDT_RESOURCE_L*. When more than one CC sits at the same level (e.g. one
-+ * per socket) they must agree on rcid_count / ncblks /
-+ * supports_alloc_at_code, since resctrl exposes a single set of caps per
-+ * rid. A level whose controllers disagree is dropped, but the other level
-+ * is still picked. A cache with more than one CC is left out. Controllers
-+ * registered after this point are not part of any set and resctrl never
-+ * sees them.
-+ */
-+static int cbqri_resctrl_pick_caches(void)
-+{
-+	struct cbqri_controller *ctrl;
-+	int nr_all, i, rid;
-+	struct cbqri_controller **all __free(kfree) =
-+		cbqri_get_controllers(&nr_all);
-+
-+	if (!all)
-+		return -ENOMEM;
-+
-+	for (rid = 0; rid < RDT_NUM_RESOURCES; rid++) {
-+		struct cbqri_resctrl_res *hw_res = &cbqri_resctrl_resources[rid];
-+		unsigned int n = 0;
-+
-+		for (i = 0; i < nr_all; i++) {
-+			if (cbqri_ctrl_backs_rid(all[i], rid))
-+				n++;
-+		}
-+		if (!n)
-+			continue;
-+
-+		hw_res->ctrls = kcalloc(n, sizeof(*hw_res->ctrls), GFP_KERNEL);
-+		if (!hw_res->ctrls)
-+			return -ENOMEM;
-+
-+		for (i = 0; i < nr_all; i++) {
-+			ctrl = all[i];
-+			if (!cbqri_ctrl_backs_rid(ctrl, rid))
-+				continue;
-+
-+			if (cbqri_cache_is_shared(all, nr_all, ctrl)) {
-+				pr_warn("CC at %pa shares L%u cache id %u with another controller, skipping\n",
-+					&ctrl->addr, ctrl->cache.cache_level,
-+					ctrl->cache.cache_id);
-+				continue;
-+			}
-+
-+			if (hw_res->nr_ctrls &&
-+			    !cbqri_cc_caps_agree(hw_res->ctrls[0], ctrl)) {
-+				pr_err("L%u controllers have mismatched capabilities, skipping this level\n",
-+				       ctrl->cache.cache_level);
-+				kfree(hw_res->ctrls);
-+				hw_res->ctrls = NULL;
-+				hw_res->nr_ctrls = 0;
-+				break;
-+			}
-+
-+			hw_res->ctrls[hw_res->nr_ctrls++] = ctrl;
-+		}
-+
-+		/* Nothing was picked for this level. */
-+		if (!hw_res->nr_ctrls) {
-+			kfree(hw_res->ctrls);
-+			hw_res->ctrls = NULL;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Fill the rdt_resource fields for one picked rid. An rid with no picked
-+ * controller keeps alloc_capable clear, so resctrl treats it as a dummy,
-+ * not-capable resource and skips it.
-+ */
-+static void cbqri_resctrl_control_init(struct cbqri_resctrl_res *cbqri_res)
-+{
-+	struct rdt_resource *res = &cbqri_res->resctrl_res;
-+	struct cbqri_controller *ctrl;
-+
-+	if (!cbqri_res->nr_ctrls)
-+		return;
-+	ctrl = cbqri_res->ctrls[0];
-+
-+	switch (res->rid) {
-+	case RDT_RESOURCE_L2:
-+	case RDT_RESOURCE_L3:
-+		res->name = (res->rid == RDT_RESOURCE_L2) ? "L2" : "L3";
-+		res->schema_fmt = RESCTRL_SCHEMA_BITMAP;
-+		res->ctrl_scope = (res->rid == RDT_RESOURCE_L2) ?
-+				    RESCTRL_L2_CACHE : RESCTRL_L3_CACHE;
-+		res->cache.cbm_len = ctrl->cc.ncblks;
-+		res->cache.shareable_bits = 0;
-+		res->cache.min_cbm_bits = 1;
-+		/*
-+		 * cc_block_mask is one bit per capacity block with no
-+		 * contiguity rule.
-+		 */
-+		res->cache.arch_has_sparse_bitmasks = true;
-+		res->cdp_capable = ctrl->cc.supports_alloc_at_code;
-+		res->alloc_capable = ctrl->alloc_capable;
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
-+/*
-+ * Create, online, and list-insert a fresh ctrl_domain backing ctrl on
-+ * resource res, seeded with cpu and identified by dom_id. Caller must
-+ * hold cbqri_domain_list_lock, must have already verified that no
-+ * existing ctrl_domain on res carries this id, and passes the list
-+ * position cbqri_find_ctrl_domain() returned for it as pos.
-+ */
-+static struct rdt_ctrl_domain *cbqri_create_ctrl_domain(struct cbqri_controller *ctrl,
-+							struct rdt_resource *res,
-+							unsigned int cpu, int dom_id,
-+							struct list_head *pos)
-+{
-+	struct rdt_ctrl_domain *domain;
-+	int err;
-+
-+	domain = cbqri_new_domain(ctrl);
-+	if (!domain)
-+		return ERR_PTR(-ENOMEM);
-+
-+	cpumask_set_cpu(cpu, &domain->hdr.cpu_mask);
-+	domain->hdr.id = dom_id;
-+	domain->hdr.type = RESCTRL_CTRL_DOMAIN;
-+	domain->hdr.rid = res->rid;
-+
-+	err = cbqri_init_domain_ctrlval(res, domain);
-+	if (err)
-+		goto free;
-+
-+	err = resctrl_online_ctrl_domain(res, domain);
-+	if (err)
-+		goto free;
-+
-+	/*
-+	 * Publish only after the domain is fully initialized and online, so a
-+	 * reader walking the RCU list never sees a half-built domain.
-+	 */
-+	list_add_tail_rcu(&domain->hdr.list, pos);
-+
-+	return domain;
-+free:
-+	kfree(container_of(domain, struct cbqri_resctrl_dom, resctrl_ctrl_dom));
-+	return ERR_PTR(err);
-+}
-+
-+/*
-+ * Remove a CPU from the domain at each level whose cache it shares. The
-+ * domain is looked up by the CPU's own cache id and the lookup returns NULL
-+ * if that level has no domain with this id. Caller holds
-+ * cbqri_domain_list_lock.
-+ */
-+static void cbqri_detach_cpu_from_all_ctrls(unsigned int cpu)
-+{
-+	static const u32 levels[] = { 2, 3 };
-+	struct cbqri_resctrl_res *hw_res;
-+	struct rdt_ctrl_domain *d;
-+	struct rdt_resource *res;
-+	struct cacheinfo *ci;
-+	int i, rid;
-+
-+	lockdep_assert_held(&cbqri_domain_list_lock);
-+
-+	for (i = 0; i < ARRAY_SIZE(levels); i++) {
-+		ci = get_cpu_cacheinfo_level(cpu, levels[i]);
-+		if (!ci)
-+			continue;
-+
-+		rid = cbqri_cache_level_to_rid(levels[i]);
-+		hw_res = &cbqri_resctrl_resources[rid];
-+		if (!hw_res->nr_ctrls)
-+			continue;
-+
-+		res = &hw_res->resctrl_res;
-+		d = cbqri_find_ctrl_domain(&res->ctrl_domains, ci->id, NULL);
-+		if (!d)
-+			continue;
-+
-+		cpumask_clear_cpu(cpu, &d->hdr.cpu_mask);
-+		if (cpumask_empty(&d->hdr.cpu_mask)) {
-+			list_del_rcu(&d->hdr.list);
-+			synchronize_rcu();
-+			resctrl_offline_ctrl_domain(res, d);
-+			kfree(container_of(d, struct cbqri_resctrl_dom,
-+					   resctrl_ctrl_dom));
-+		}
-+	}
-+}
-+
-+/*
-+ * Attach a CPU to the picked capacity controller at each cache level whose
-+ * cache the CPU shares. A missing controller or a failed domain creation
-+ * does not fail the CPU online. The CPU is left out of that level with a
-+ * warning, since bringing the CPU up matters more than controlling its
-+ * cache traffic. Caller holds cbqri_domain_list_lock.
-+ */
-+static void cbqri_attach_cpu_to_all_ctrls(unsigned int cpu)
-+{
-+	static const u32 levels[] = { 2, 3 };
-+	struct cbqri_resctrl_res *hw_res;
-+	struct cbqri_controller *ctrl;
-+	struct rdt_ctrl_domain *d;
-+	struct list_head *pos;
-+	struct cacheinfo *ci;
-+	int i, rid;
-+
-+	lockdep_assert_held(&cbqri_domain_list_lock);
-+
-+	for (i = 0; i < ARRAY_SIZE(levels); i++) {
-+		ci = get_cpu_cacheinfo_level(cpu, levels[i]);
-+		if (!ci)
-+			continue;
-+
-+		rid = cbqri_cache_level_to_rid(levels[i]);
-+		hw_res = &cbqri_resctrl_resources[rid];
-+		if (!hw_res->nr_ctrls)
-+			continue;
-+
-+		ctrl = cbqri_resctrl_find_ctrl(hw_res, ci->id);
-+		if (!ctrl) {
-+			pr_warn_once("no L%u controller for cache id %u, CPU %u is not controlled at this level\n",
-+				     levels[i], ci->id, cpu);
-+			continue;
-+		}
-+
-+		d = cbqri_find_ctrl_domain(&hw_res->resctrl_res.ctrl_domains,
-+					   ci->id, &pos);
-+		if (d) {
-+			cpumask_set_cpu(cpu, &d->hdr.cpu_mask);
-+			continue;
-+		}
-+
-+		d = cbqri_create_ctrl_domain(ctrl, &hw_res->resctrl_res, cpu,
-+					     ci->id, pos);
-+		if (IS_ERR(d))
-+			pr_warn("L%u domain for cache id %u failed (%pe), CPU %u is not in a resctrl domain at this level\n",
-+				levels[i], ci->id, d, cpu);
-+	}
-+}
-+
-+/* Undo cbqri_resctrl_setup(). Only reached before resctrl_init() succeeded. */
-+static void cbqri_resctrl_teardown(void)
-+{
-+	int rid;
-+
-+	for (rid = 0; rid < RDT_NUM_RESOURCES; rid++) {
-+		struct cbqri_resctrl_res *hw_res = &cbqri_resctrl_resources[rid];
-+
-+		kfree(hw_res->ctrls);
-+		hw_res->ctrls = NULL;
-+		hw_res->nr_ctrls = 0;
-+		hw_res->cdp_enabled = false;
-+		hw_res->resctrl_res.alloc_capable = false;
-+		hw_res->resctrl_res.cdp_capable = false;
-+	}
-+}
-+
-+static int cbqri_resctrl_setup(void)
-+{
-+	int rid;
-+	int err;
-+
-+	for (rid = 0; rid < RDT_NUM_RESOURCES; rid++) {
-+		struct rdt_resource *res = &cbqri_resctrl_resources[rid].resctrl_res;
-+
-+		res->rid = rid;
-+		INIT_LIST_HEAD(&res->ctrl_domains);
-+		INIT_LIST_HEAD(&res->mon_domains);
-+	}
-+
-+	err = cbqri_resctrl_pick_caches();
-+	if (err)
-+		goto teardown;
-+
-+	for (rid = 0; rid < RDT_NUM_RESOURCES; rid++)
-+		cbqri_resctrl_control_init(&cbqri_resctrl_resources[rid]);
-+
-+	if (!cbqri_resctrl_any_alloc_capable()) {
-+		pr_debug("no resctrl-capable CBQRI controllers found\n");
-+		err = -ENODEV;
-+		goto teardown;
-+	}
-+
-+	return 0;
-+
-+teardown:
-+	cbqri_resctrl_teardown();
-+	return err;
-+}
-+
-+static int cbqri_resctrl_online_cpu(unsigned int cpu)
-+{
-+	mutex_lock(&cbqri_domain_list_lock);
-+	cbqri_attach_cpu_to_all_ctrls(cpu);
-+	mutex_unlock(&cbqri_domain_list_lock);
-+
-+	/*
-+	 * Seed the per-CPU default RCID/MCID to the reserved (0, 0) pair and
-+	 * notify the resctrl core so it tracks this CPU in the default group.
-+	 */
-+	resctrl_arch_set_cpu_default_closid_rmid(cpu, 0, 0);
-+	resctrl_online_cpu(cpu);
-+	return 0;
-+}
-+
-+static int cbqri_resctrl_offline_cpu(unsigned int cpu)
-+{
-+	resctrl_offline_cpu(cpu);
-+
-+	mutex_lock(&cbqri_domain_list_lock);
-+	cbqri_detach_cpu_from_all_ctrls(cpu);
-+	mutex_unlock(&cbqri_domain_list_lock);
-+
-+	/* The CPU comes back in the default group. */
-+	resctrl_arch_set_cpu_default_closid_rmid(cpu, 0, 0);
-+	return 0;
-+}
-+
-+/*
-+ * Same order as x86: the cpuhp callbacks build the domains first and
-+ * resctrl_init() runs last, so a failure here has no filesystem state
-+ * to unwind and cpuhp_remove_state() takes the domains down again.
-+ */
-+static int __init cbqri_arch_late_init(void)
-+{
-+	int err, state;
-+
-+	if (!riscv_isa_extension_available(NULL, SSQOSID))
-+		return -ENODEV;
-+
-+	err = cbqri_resctrl_setup();
-+	if (err)
-+		return err;
-+
-+	state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "cbqri:online",
-+				  cbqri_resctrl_online_cpu,
-+				  cbqri_resctrl_offline_cpu);
-+	if (state < 0) {
-+		err = state;
-+		goto teardown;
-+	}
-+
-+	err = resctrl_init();
-+	if (err) {
-+		cpuhp_remove_state(state);
-+		goto teardown;
-+	}
-+
-+	return 0;
-+
-+teardown:
-+	cbqri_resctrl_teardown();
-+	return err;
-+}
-+late_initcall(cbqri_arch_late_init);
++builtin_platform_driver(cbqri_capacity_driver);
 
 -- 
 2.43.0
