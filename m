@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267313;
-	b=IhOVabahfsPD4Fo/9R3ypPVoB6640kx5C6YAeGLGZbZSuIZwRfOUS+HTIYJNVRVONMSW
-	 Igc9jsw9ClfWKyvyKB7dPjY5pIBPRvTZQortVhYxXWUk/sBoTiKPvYXC67A0ih6hsmYof
-	 ATJ29Lik9ceHyXPKHTglwALnlQvFEFD1sXlvDwDCIRJnc8lHmDu+Sh5nfcZSlw6HvYHOW
-	 Z/STO2PyVFe/fCqeJ7qx7kyTLttxOLkQbEXwMFOotswvJuoJoBGkk5SmTX1lPBW0Zj5eK
-	 3eKFI6wVOSN5tjhqIIrXSj9LJBX7DDhtPZWHdlVx8ANN/VVp64OvjqwBq8sz32mCFsw==
+	t=1796267314;
+	b=I5Ut5G52PBIzZA3IbfAhmAW/4aWJkCOqX/nJ59a56UTRfhLywaxQkQsxvZruGo4gnuiI
+	 uSIiXcRzThxrSaRi/bE2yohlxmZPAhP84eic5aanNoMVAgguENxBMYVNHpXZd8KraFFnc
+	 el+u0KbkB1vEvT2Pb2FuxkEvJO/Cqn2fyeNNtIsEoCD+Vhb74H0WZmgekmeXDcc0goa4P
+	 ThnDe8/07Z2YMr76zEB06hMKj9cqbhKzaADSpZz9tZjo/a9QlpjQIynV4q6ZElqLPe6bI
+	 s/148SK4azz0F/IEA5c3FF0Tdx1ps4e16bqsz8zEZYKAmVXpIqpmm6618OEVpNVSbQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267314;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tsJlEkpPwOWlAQRgUdHix8N7nUSqHNd8+2gDHe+lzbM=;
-	b=4G2553wXOZgTdwigKyRvXseoO+Q8tRIG4M2ZMqoUkwwO9eXbJtko95NiAgnjcZDSyqq3
-	 sbWiwNu78hMvPCBh9hIqAeagrrRUNnwGyvyXsqKRX2t00VpZYGhxzVpQkAPq+qm5WgxZx
-	 BOU935DX6Fq9mkj9YEULI8T8gejzcv8x/jBM/rH+P9d1U2+r8xGeEeQdxzECdkMgnxqgr
-	 voWbnQ5J3ZGQBx74pv3ARa97XSKUrzD94PUJ8rRuBDa09himFmC1hD1obs9WaYIbC72wM
-	 OvAngcbGTCofwI/vSR/Rsp/ahHzTgTGzf0wa9EawhPkCOtmqFluMIvMyZefmITREM0Q==
+	bh=tFnYmvspbjMN8eZmCevi0/J77akqOSoX6z7gFjiA+FA=;
+	b=EEgKQ2v2hdDnsQIITptsuVe/297h+x5Va2b3Y+BSWQY5HXkWd+WuZkZ4sHcdTAsjAfS4
+	 TOs0RGh6ItlA/aPq+ro//TASMWnokAaYy3Daj+zzuZviyLi2c2A3Cv1BVDhFndzKKAbWZ
+	 nn1fgCneWUavxd/I0euDp6PI3666aFktM+JGSnHWWQd/6/jQx5GVsg+cyBoeAYWaXRwZg
+	 jZknrys7y4bppIxCYGkeQICnMEx/NKRk9JAGR+HQYYXNJCFLY7tyOH6CapNqn//rgXdTZ
+	 yYlG2VV9R6i99sbvtNHdtqvZrusC1mPKzVCkUEmTNPqt/yH/TX2WH8w2ukGWNOdiNqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,9 +24,9 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4002F60A261E;
-	Thu,  3 Dec 2026 03:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4002F60A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280B860A3809;
+	Thu,  3 Dec 2026 03:08:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 280B860A3809
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
@@ -37,9 +37,9 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Thu, 3 Dec 2026 11:08:25 +0800
 From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Thu, 3 Dec 2026 11:07:32 +0800
-Subject: [PATCH v3 07/10] i3c: mipi-i3c-hci: Add support for the AST2700
- I3C controller
+Date: Thu, 3 Dec 2026 11:07:34 +0800
+Subject: [PATCH v3 09/10] i3c: mipi-i3c-hci: Improve AST2700 PIO TX queue
+ utilization
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-b4-i3c-hci-ast2700-v3-7-e8b9553560ed@aspeedtech.com>
+Message-ID: <20261203-b4-i3c-hci-ast2700-v3-9-e8b9553560ed@aspeedtech.com>
 References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
@@ -65,869 +65,155 @@ CC: <tbevis@amazon.com>, <linux-i3c@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Billy Tsai
 	<billy_tsai@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=33789;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=5937;
  i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=uQs69Bgp3OcaZ2vYvw6SkZXAkdAlALgXLd3uzVgaVAc=;
- b=WO4Skp+v9pDtkePUor+S6Qtr8IS1nxt94qBkWq4f7868AI95UGlkzfuby0OxWo7tu5lWwvoiM
- QK/zEZA+HtGBWr3cdaCFXIZCLA+0XM5jYKsutwQ7OgzV6YMFeGzuP9p
+ bh=naI2rndtbyTmC7r/xbkQRTIQB0aXu747KKMILb2YuTU=;
+ b=uvPk3e7mM7Vqgi9lWhKs/KTitCLbC2dzy6Yy8RSrLoPyjFOK/1Gg6Hk7O+SFPXpma06c8tLbV
+ XAxfUqt5r0lAuk4i/IemAm/qpg/Qnch3WA/9XRL7j0qzUAfMdNKHmfd
 X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
  pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 
-The AST2700 I3C controller carries an ASPEED vendor extended
-capability describing an in-house control block and a PHY programming
-window. Recognize the ASPEED MIPI vendor ID in the extended capability
-parser and cache both register bases via the generic vendor_data
-pointer, which other vendors (e.g. NXP) also populate. The capability
-is parsed only for controllers matched with HCI_QUIRK_VENDOR_RESOURCES,
-which allocates vendor_data, and a zero offset leaves the corresponding
-base unset, as for the core HCI sections.
+The PIO TX path only pushes data once STAT_TX_THLD reports that
+tx_thresh_size words are free, with the threshold set to half the TX
+FIFO. The FIFO is therefore never filled beyond half from a single
+wait, which under-utilizes the queue, and sending buffers larger than
+the threshold makes software race against the hardware draining the
+FIFO, resulting in an unstable flow.
 
-Bringing the controller up for transfers needs more than the generic
-HCI reset sequence: the vendor block has to be switched to master
-mode, PHY timing registers programmed from the selected bus rate (with
-i3c-*-ns device tree properties to override values derived under
-nominal bus loading), and all interrupts funneled through a vendor
-summary register whose handler dispatches to the same core and IO
-handlers as the generic path. Master clock stall is enabled alongside
-master-mode init so an underrun pauses and resumes the transfer
-instead of aborting it. Hook this initialization into bus setup and
-resume, and acquire the core clock and reset-names resources the
-binding describes for it; probe fails if the vendor capability was
-expected but the hardware doesn't actually expose the register blocks
-it needs.
-
-During normal operation, the vendor DAA index registers must be told
-which DAT slot is being assigned during ENTDAA, clearing all four
-index register banks each time since the controller scans forward
-across all of them for the first bit set to pick the address to
-assign. The PIO/IBI FIFOs also need resetting after a DMA error or
-abort, which the core already implements behind
-HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET, so set that quirk.
-
-Each of these behaviors gets its own quirk bit
-(HCI_QUIRK_VENDOR_BUS_SETUP, HCI_QUIRK_BOARD_PHY_TIMINGS,
-HCI_QUIRK_VENDOR_INTR_SUMMARY, HCI_QUIRK_VENDOR_RESOURCES,
-HCI_QUIRK_VENDOR_DAA_INDEX), set together for the
-"aspeed,ast2700-i3c-hci" compatible alongside DAT_INDEX_IS_ADDR,
-DMA_64BIT and TX_START_THLD.
+The AST2700 vendor block exposes the TX FIFO read and write pointers,
+which give the exact number of free entries. When HCI_QUIRK_VENDOR_TX_AVAIL
+is set, size each burst from those pointers, using CIRC_SPACE() to
+derive the free-entry count, so the FIFO can be used up to its full
+depth. Other controllers keep the existing threshold-based flow.
 
 Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
- drivers/i3c/master/mipi-i3c-hci/Makefile   |   2 +-
- drivers/i3c/master/mipi-i3c-hci/aspeed.c   | 357 +++++++++++++++++++++++++++++
- drivers/i3c/master/mipi-i3c-hci/aspeed.h   | 160 +++++++++++++
- drivers/i3c/master/mipi-i3c-hci/cmd_v1.c   |   3 +
- drivers/i3c/master/mipi-i3c-hci/core.c     | 112 ++++++++-
- drivers/i3c/master/mipi-i3c-hci/ext_caps.c |   2 +
- drivers/i3c/master/mipi-i3c-hci/ext_caps.h |   1 +
- drivers/i3c/master/mipi-i3c-hci/hci.h      |   7 +
- 8 files changed, 641 insertions(+), 3 deletions(-)
+ drivers/i3c/master/mipi-i3c-hci/aspeed.c | 11 +++++++++++
+ drivers/i3c/master/mipi-i3c-hci/aspeed.h |  6 ++++++
+ drivers/i3c/master/mipi-i3c-hci/core.c   |  3 ++-
+ drivers/i3c/master/mipi-i3c-hci/pio.c    | 25 +++++++++++++++++++++----
+ 4 files changed, 40 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/i3c/master/mipi-i3c-hci/Makefile b/drivers/i3c/master/mipi-i3c-hci/Makefile
-index e3d3ef757035f..ce560b81be01f 100644
---- a/drivers/i3c/master/mipi-i3c-hci/Makefile
-+++ b/drivers/i3c/master/mipi-i3c-hci/Makefile
-@@ -4,5 +4,5 @@ obj-$(CONFIG_MIPI_I3C_HCI)		+= mipi-i3c-hci.o
- mipi-i3c-hci-y				:= core.o ext_caps.o pio.o dma.o \
- 					   cmd_v1.o cmd_v2.o \
- 					   dat_v1.o dct_v1.o \
--					   hci_quirks.o
-+					   hci_quirks.o aspeed.o
- obj-$(CONFIG_MIPI_I3C_HCI_PCI)		+= mipi-i3c-hci-pci.o
 diff --git a/drivers/i3c/master/mipi-i3c-hci/aspeed.c b/drivers/i3c/master/mipi-i3c-hci/aspeed.c
-new file mode 100644
-index 0000000000000..c7abce4f2f990
---- /dev/null
+index dd7a4ba7fe5e..19a8f5b9e6d7 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/aspeed.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/aspeed.c
-@@ -0,0 +1,357 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026 ASPEED Technology Inc.
-+ *
-+ * AST2700 vendor capability handling: resource acquisition, register
-+ * access, PHY timing initialization and DAA index support.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/clk.h>
-+#include <linux/device.h>
-+#include <linux/i3c/master.h>
-+#include <linux/io.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
-+
-+#include "hci.h"
-+#include "aspeed.h"
-+
-+/*
-+ * The AST2700 vendor extended capability points to an in-house control
-+ * block and a PHY programming window inside the controller's register
-+ * space. The core clock and reset lines are only specified in the
-+ * AST2700 binding as well. All of it is ASPEED-specific, so it is kept
-+ * out of the generic struct i3c_hci and reached instead through its
-+ * vendor_data pointer.
-+ */
-+struct aspeed_i3c_vendor_data {
-+	void __iomem *inhouse_regs;
-+	void __iomem *phy_regs;
-+	struct clk *clk;
-+};
-+
-+int hci_extcap_vendor_ASPEED(struct i3c_hci *hci, void __iomem *base)
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/bitfield.h>
++#include <linux/circ_buf.h>
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/i3c/master.h>
+@@ -182,6 +183,16 @@ void aspeed_i3c_ibi_restore_threshold(struct i3c_hci *hci)
+ 		aspeed_i3c_ibi_write_threshold(hci);
+ }
+ 
++/* Free TX FIFO entries derived from the vendor FIFO read/write pointers */
++unsigned int aspeed_i3c_avail_tx_entries(struct i3c_hci *hci)
 +{
-+	struct aspeed_i3c_vendor_data *vd = to_aspeed_vendor_data(hci);
-+	u32 offset;
++	u32 ptr = aspeed_i3c_read(hci, ASPEED_I3C_QUEUE_PTR0);
++	unsigned int w = FIELD_GET(ASPEED_I3C_QUEUE_PTR0_TX_W, ptr);
++	unsigned int r = FIELD_GET(ASPEED_I3C_QUEUE_PTR0_TX_R, ptr);
 +
-+	/* vendor_data only exists for controllers matched with this quirk */
-+	if (!(hci->quirks & HCI_QUIRK_VENDOR_RESOURCES))
-+		return 0;
-+
-+	offset = readl(base + 0x04);
-+	vd->inhouse_regs = offset ? hci->base_regs + offset : NULL;
-+	offset = readl(base + 0x08);
-+	vd->phy_regs = offset ? hci->base_regs + offset : NULL;
-+
-+	return 0;
++	return CIRC_SPACE(w, r, ASPEED_I3C_TX_QUEUE_ENTRIES);
 +}
 +
-+bool aspeed_i3c_vendor_cap_found(struct i3c_hci *hci)
-+{
-+	struct aspeed_i3c_vendor_data *vd = to_aspeed_vendor_data(hci);
-+
-+	return vd->inhouse_regs && vd->phy_regs;
-+}
-+
-+static void aspeed_i3c_core_rst_assert(void *data)
-+{
-+	reset_control_assert(data);
-+}
-+
-+int aspeed_i3c_alloc_resources(struct i3c_hci *hci, struct platform_device *pdev)
-+{
-+	struct aspeed_i3c_vendor_data *vd;
-+	struct reset_control *rst;
-+	int ret;
-+
-+	vd = devm_kzalloc(&pdev->dev, sizeof(*vd), GFP_KERNEL);
-+	if (!vd)
-+		return -ENOMEM;
-+	hci->vendor_data = vd;
-+
-+	rst = devm_reset_control_get_optional_exclusive(&pdev->dev, "core");
-+	if (IS_ERR(rst))
-+		return PTR_ERR(rst);
-+
-+	ret = reset_control_assert(rst);
-+	if (ret)
-+		return ret;
-+
-+	ret = reset_control_deassert(rst);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(&pdev->dev, aspeed_i3c_core_rst_assert, rst);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Unlike "core", "dma" is shared across every I3C instance and the
-+	 * DMA engine behind it does not tolerate being reset once running,
-+	 * so it is only ever deasserted here, never pulsed.
-+	 */
-+	rst = devm_reset_control_get_optional_shared_deasserted(&pdev->dev, "dma");
-+	if (IS_ERR(rst))
-+		return PTR_ERR(rst);
-+
-+	vd->clk = devm_clk_get(&pdev->dev, NULL);
-+	if (IS_ERR(vd->clk))
-+		return PTR_ERR(vd->clk);
-+
-+	return 0;
-+}
-+
-+/*
-+ * The DAA index registers name the DAT slot being assigned during ENTDAA;
-+ * they live in the vendor capability block discovered at probe time. The
-+ * controller scans forward from the named slot across all four banks for
-+ * the first bit set to find the address to assign, so a bit left over
-+ * from a previous round must be cleared or it is mistaken for the current
-+ * one. This assumes exactly one index is armed per ENTDAA attempt,
-+ * matching hci_cmd_v1_daa()'s one-device-per-command loop; it is not
-+ * meant to arm multiple indices ahead of a single multi-device ENTDAA.
-+ */
-+void aspeed_i3c_set_daa_index(struct i3c_hci *hci, unsigned int dat_idx)
-+{
-+	void __iomem *inhouse_regs = to_aspeed_vendor_data(hci)->inhouse_regs;
-+
-+	writel(0, inhouse_regs + ASPEED_I3C_DAA_INDEX0);
-+	writel(0, inhouse_regs + ASPEED_I3C_DAA_INDEX1);
-+	writel(0, inhouse_regs + ASPEED_I3C_DAA_INDEX2);
-+	writel(0, inhouse_regs + ASPEED_I3C_DAA_INDEX3);
-+
-+	if (dat_idx < 32)
-+		writel(BIT(dat_idx), inhouse_regs + ASPEED_I3C_DAA_INDEX0);
-+	else if (dat_idx < 64)
-+		writel(BIT(dat_idx - 32), inhouse_regs + ASPEED_I3C_DAA_INDEX1);
-+	else if (dat_idx < 96)
-+		writel(BIT(dat_idx - 64), inhouse_regs + ASPEED_I3C_DAA_INDEX2);
-+	else
-+		writel(BIT(dat_idx - 96), inhouse_regs + ASPEED_I3C_DAA_INDEX3);
-+}
-+
-+u32 aspeed_i3c_read(struct i3c_hci *hci, u32 reg)
-+{
-+	return readl(to_aspeed_vendor_data(hci)->inhouse_regs + reg);
-+}
-+
-+void aspeed_i3c_write(struct i3c_hci *hci, u32 reg, u32 val)
-+{
-+	writel(val, to_aspeed_vendor_data(hci)->inhouse_regs + reg);
-+}
-+
-+static void aspeed_i3c_phy_write(struct i3c_hci *hci, u32 reg, u32 val)
-+{
-+	writel(val, to_aspeed_vendor_data(hci)->phy_regs + reg);
-+}
-+
-+static u16 aspeed_i3c_ns_to_cnt(unsigned int ns, unsigned long period_ns)
-+{
-+	unsigned long cycles = DIV_ROUND_CLOSEST(ns, period_ns);
-+
-+	/* All PHY counter fields are 11 bits wide */
-+	return min(max(cycles, 1) - 1, ASPEED_I3C_PHY_CNT_MAX);
-+}
-+
-+static u32 aspeed_i3c_get_sdr_ctrl0_reg(struct i3c_hci *hci)
-+{
-+	struct i3c_bus *bus = i3c_master_get_bus(&hci->master);
-+
-+	if (bus->scl_rate.i3c > 8000000)
-+		return ASPEED_I3C_PHY_I3C_SDR0_CTRL0;
-+	if (bus->scl_rate.i3c > 6000000)
-+		return ASPEED_I3C_PHY_I3C_SDR1_CTRL0;
-+	if (bus->scl_rate.i3c > 4000000)
-+		return ASPEED_I3C_PHY_I3C_SDR2_CTRL0;
-+	if (bus->scl_rate.i3c > 2000000)
-+		return ASPEED_I3C_PHY_I3C_SDR3_CTRL0;
-+
-+	return ASPEED_I3C_PHY_I3C_SDR4_CTRL0;
-+}
-+
-+int aspeed_i3c_phy_init(struct i3c_hci *hci)
-+{
-+	u16 hcnt, lcnt, total_cnt, min_tbit_cnt, cas_lcnt, cas_cnt, cbp_cnt;
-+	u32 pp_sda_hold = 0, cas_ns = 0, cbp_ns = 0, sr_p_low = 0;
-+	struct i3c_bus *bus = i3c_master_get_bus(&hci->master);
-+	u32 pp_high = 0, pp_low = 0, od_high = 0, od_low = 0;
-+	struct device_node *np = hci->master.dev.of_node;
-+	u32 sdr_ctrl0_reg, ctrl0, ctrl1, ctrl2;
-+	unsigned long core_rate, period_ns;
-+
-+	core_rate = clk_get_rate(to_aspeed_vendor_data(hci)->clk);
-+	if (!core_rate) {
-+		dev_err(&hci->master.dev, "invalid core clock rate\n");
-+		return -EINVAL;
-+	}
-+
-+	period_ns = DIV_ROUND_UP(NSEC_PER_SEC, core_rate);
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_CAS_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SU_STO_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL0,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL0_CAS, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL0_SU_STO, lcnt));
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SCL_H_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SCL_L_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL1,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL1_SCL_H, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL1_SCL_L, lcnt));
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL2,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL2_ACK_H, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL2_ACK_L, lcnt));
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_HD_DAT_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_AHD_DAT_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL3,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL3_HD_DAT, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL3_AHD_DAT, lcnt));
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_CAS_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_SU_STO_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL0,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL0_CAS, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL0_SU_STO, lcnt));
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_SCL_H_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_SCL_L_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL1,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL1_SCL_H, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL1_SCL_L, lcnt));
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL2,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL2_ACK_H, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL2_ACK_L, lcnt));
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_HD_DAT_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_AHD_DAT_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL3,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL3_HD_DAT, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL3_AHD_DAT, lcnt));
-+
-+	of_property_read_u32(np, "i3c-pp-scl-high-period-ns", &pp_high);
-+	of_property_read_u32(np, "i3c-pp-scl-low-period-ns", &pp_low);
-+	if (pp_high && pp_low) {
-+		hcnt = aspeed_i3c_ns_to_cnt(pp_high, period_ns);
-+		lcnt = aspeed_i3c_ns_to_cnt(pp_low, period_ns);
-+	} else {
-+		/*
-+		 * Each of hcnt/lcnt is programmed as N-1 (the PHY counts N
-+		 * cycles for a stored value of N-1), so pre-subtract 2 here
-+		 * to cancel the two implicit +1s and match the requested SCL
-+		 * period exactly. Clamp the pre-subtraction value so
-+		 * total_cnt cannot underflow when an unrealistically high
-+		 * scl_rate leaves less than 3 cycles per period.
-+		 */
-+		unsigned long cycles_per_scl = DIV_ROUND_UP(core_rate, bus->scl_rate.i3c);
-+
-+		total_cnt = max_t(unsigned long, cycles_per_scl, 3) - 2;
-+		if (hci->master.bus.mode == I3C_BUS_MODE_PURE) {
-+			hcnt = DIV_ROUND_DOWN_ULL(total_cnt * 2, 5);
-+			lcnt = total_cnt - hcnt;
-+		} else {
-+			hcnt = DIV_ROUND_UP(I3C_BUS_THIGH_MIXED_MAX_NS,
-+					    period_ns) - 1;
-+			lcnt = total_cnt - hcnt;
-+		}
-+	}
-+
-+	ctrl0 = FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL0_SCL_H, hcnt) |
-+		FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL0_SCL_L, lcnt);
-+	sdr_ctrl0_reg = aspeed_i3c_get_sdr_ctrl0_reg(hci);
-+	aspeed_i3c_phy_write(hci, sdr_ctrl0_reg, ctrl0);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_SDR0_CTRL0, ctrl0);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_DDR_CTRL0, ctrl0);
-+
-+	min_tbit_cnt = DIV_ROUND_UP(60, period_ns) - 1;
-+	ctrl1 = FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL1_TBIT_H,
-+			   max_t(u16, hcnt, min_tbit_cnt)) |
-+		FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL1_TBIT_L,
-+			   max_t(u16, lcnt, min_tbit_cnt));
-+	aspeed_i3c_phy_write(hci, sdr_ctrl0_reg + ASPEED_I3C_PHY_CTRL1_OFFSET,
-+			     ctrl1);
-+	aspeed_i3c_phy_write(hci,
-+			     ASPEED_I3C_PHY_I3C_SDR0_CTRL0 +
-+			     ASPEED_I3C_PHY_CTRL1_OFFSET, ctrl1);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_DDR_CTRL1, ctrl1);
-+
-+	/*
-+	 * tCAS and tCBP default to a value derived from the SCL low period
-+	 * of the applicable bus context, clamped to the MIPI I3C minima
-+	 * (tCAS >= 38.4 ns, tCBP >= 19.2 ns). Explicit device tree values
-+	 * are used as-is; the binding carries the minima as constraints.
-+	 */
-+	if (hci->master.bus.mode == I3C_BUS_MODE_PURE)
-+		cas_lcnt = lcnt;
-+	else
-+		cas_lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SCL_L_NS,
-+						period_ns);
-+	of_property_read_u32(np, "i3c-cas-period-ns", &cas_ns);
-+	of_property_read_u32(np, "i3c-cbp-period-ns", &cbp_ns);
-+	cas_cnt = cas_ns ? aspeed_i3c_ns_to_cnt(cas_ns, period_ns)
-+			 : max_t(u16, cas_lcnt,
-+				 DIV_ROUND_UP(ASPEED_I3C_PHY_OD_MIN_CAS_NS_X10,
-+					      period_ns * 10) - 1);
-+	cbp_cnt = cbp_ns ? aspeed_i3c_ns_to_cnt(cbp_ns, period_ns)
-+			 : max_t(u16, cas_lcnt,
-+				 DIV_ROUND_UP(ASPEED_I3C_PHY_OD_MIN_CBP_NS_X10,
-+					      period_ns * 10) - 1);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL0,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL0_CAS, cas_cnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL0_CBP, cbp_cnt));
-+
-+	of_property_read_u32(np, "i3c-od-scl-high-period-ns", &od_high);
-+	of_property_read_u32(np, "i3c-od-scl-low-period-ns", &od_low);
-+	if (od_high && od_low) {
-+		hcnt = aspeed_i3c_ns_to_cnt(od_high, period_ns);
-+		lcnt = aspeed_i3c_ns_to_cnt(od_low, period_ns);
-+	} else {
-+		hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_OD_SCL_H_NS, period_ns);
-+		lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_OD_SCL_L_NS, period_ns);
-+	}
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL1,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL1_SCL_H, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL1_SCL_L, lcnt));
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL2,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL2_ACK_H, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL2_ACK_L, lcnt));
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_HD_DAT_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_AHD_DAT_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL3,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL3_HD_DAT, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL3_AHD_DAT, lcnt));
-+
-+	of_property_read_u32(np, "i3c-pp-sda-hold-ns", &pp_sda_hold);
-+	hcnt = aspeed_i3c_ns_to_cnt(pp_sda_hold ?: ASPEED_I3C_PHY_HD_DAT_NS,
-+				    period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(pp_sda_hold ?: ASPEED_I3C_PHY_AHD_DAT_NS,
-+				    period_ns);
-+	ctrl2 = FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL2_HD_PP, hcnt) |
-+		FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL2_TBIT_HD_PP, lcnt);
-+	aspeed_i3c_phy_write(hci, sdr_ctrl0_reg + ASPEED_I3C_PHY_CTRL2_OFFSET,
-+			     ctrl2);
-+	aspeed_i3c_phy_write(hci,
-+			     ASPEED_I3C_PHY_I3C_SDR0_CTRL0 +
-+			     ASPEED_I3C_PHY_CTRL2_OFFSET, ctrl2);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_DDR_CTRL2, ctrl2);
-+
-+	of_property_read_u32(np, "i3c-sr-p-scl-low-period-ns", &sr_p_low);
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_SR_P_HD_NS, period_ns);
-+	lcnt = aspeed_i3c_ns_to_cnt(sr_p_low ?: ASPEED_I3C_PHY_SR_P_SCL_L_NS,
-+				    period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_SR_P_PREPARE_CTRL,
-+			     FIELD_PREP(ASPEED_I3C_PHY_SR_P_PREPARE_HD, hcnt) |
-+			     FIELD_PREP(ASPEED_I3C_PHY_SR_P_PREPARE_SCL_L, lcnt));
-+
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_PULLUP_EN, 0);
-+
-+	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_OD_DAP_NS, period_ns);
-+	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL4,
-+			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL4_DAP, hcnt));
-+
-+	return 0;
-+}
+ static void aspeed_i3c_phy_write(struct i3c_hci *hci, u32 reg, u32 val)
+ {
+ 	writel(val, to_aspeed_vendor_data(hci)->phy_regs + reg);
 diff --git a/drivers/i3c/master/mipi-i3c-hci/aspeed.h b/drivers/i3c/master/mipi-i3c-hci/aspeed.h
-new file mode 100644
-index 0000000000000..7ff1f66b67cd9
---- /dev/null
+index 42ac03176519..d1cff5082c1d 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/aspeed.h
 +++ b/drivers/i3c/master/mipi-i3c-hci/aspeed.h
-@@ -0,0 +1,160 @@
-+/* SPDX-License-Identifier: BSD-3-Clause */
-+/*
-+ * Copyright (c) 2026 ASPEED Technology Inc.
-+ *
-+ * AST2700 specific MIPI I3C HCI definitions
-+ */
-+
-+#ifndef VENDOR_ASPEED_H
-+#define VENDOR_ASPEED_H
-+
-+#include <linux/bitfield.h>
-+
-+#include "ext_caps.h"
-+#include "hci.h"
-+
-+struct platform_device;
-+
-+/*
-+ * The AST2700 vendor extended capability points to an in-house control
-+ * block and a PHY programming window inside the controller's register
-+ * space, plus the core clock and reset lines the AST2700 binding
-+ * specifies. All of it is ASPEED-specific, so struct aspeed_i3c_vendor_data
-+ * stays private to aspeed.c; everyone else reaches it only through the
-+ * functions below.
-+ */
-+struct aspeed_i3c_vendor_data;
-+
-+static inline struct aspeed_i3c_vendor_data *to_aspeed_vendor_data(struct i3c_hci *hci)
-+{
-+	return hci->vendor_data;
-+}
-+
-+int hci_extcap_vendor_ASPEED(struct i3c_hci *hci, void __iomem *base);
-+int aspeed_i3c_alloc_resources(struct i3c_hci *hci, struct platform_device *pdev);
-+bool aspeed_i3c_vendor_cap_found(struct i3c_hci *hci);
-+void aspeed_i3c_set_daa_index(struct i3c_hci *hci, unsigned int dat_idx);
-+u32 aspeed_i3c_read(struct i3c_hci *hci, u32 reg);
-+void aspeed_i3c_write(struct i3c_hci *hci, u32 reg, u32 val);
-+int aspeed_i3c_phy_init(struct i3c_hci *hci);
-+
-+#define ASPEED_I3C_CTRL				0x00
-+#define ASPEED_I3C_CTRL_CLOCK_STALL_EN		BIT(14)
-+#define ASPEED_I3C_CTRL_INIT			BIT(4)
-+#define ASPEED_I3C_CTRL_INIT_MODE		GENMASK(1, 0)
-+#define   ASPEED_I3C_INIT_MST_MODE		0
-+
-+#define ASPEED_I3C_DAA_INDEX0			0x10
-+#define ASPEED_I3C_DAA_INDEX1			0x14
-+#define ASPEED_I3C_DAA_INDEX2			0x18
-+#define ASPEED_I3C_DAA_INDEX3			0x1c
-+
-+#define ASPEED_I3C_INTR_STATUS			0xe0
-+#define ASPEED_I3C_INTR_STATUS_ENABLE		0xe4
-+#define ASPEED_I3C_INTR_SIGNAL_ENABLE		0xe8
-+#define ASPEED_I3C_INTR_SUM_STATUS		0xf0
-+#define   ASPEED_INTR_SUM_INHOUSE		BIT(3)
-+#define   ASPEED_INTR_SUM_RHS			BIT(2)
-+#define   ASPEED_INTR_SUM_PIO			BIT(1)
-+#define   ASPEED_INTR_SUM_CAP			BIT(0)
-+
-+#define ASPEED_I3C_PHY_I2C_FM_CTRL0		0x08
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL0_CAS	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL0_SU_STO	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I2C_FM_CTRL1		0x0c
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL1_SCL_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL1_SCL_L	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I2C_FM_CTRL2		0x10
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL2_ACK_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL2_ACK_L	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I2C_FM_CTRL3		0x14
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL3_HD_DAT	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FM_CTRL3_AHD_DAT	GENMASK(10, 0)
-+
-+#define ASPEED_I3C_PHY_I2C_FMP_CTRL0		0x18
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL0_CAS	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL0_SU_STO	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I2C_FMP_CTRL1		0x1c
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL1_SCL_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL1_SCL_L	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I2C_FMP_CTRL2		0x20
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL2_ACK_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL2_ACK_L	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I2C_FMP_CTRL3		0x24
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL3_HD_DAT	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I2C_FMP_CTRL3_AHD_DAT	GENMASK(10, 0)
-+
-+#define ASPEED_I3C_PHY_I3C_OD_CTRL0		0x28
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL0_CAS	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL0_CBP	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I3C_OD_CTRL1		0x2c
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL1_SCL_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL1_SCL_L	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I3C_OD_CTRL2		0x30
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL2_ACK_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL2_ACK_L	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I3C_OD_CTRL3		0x34
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL3_HD_DAT	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL3_AHD_DAT	GENMASK(10, 0)
-+#define ASPEED_I3C_PHY_I3C_OD_CTRL4		0xd8
-+#define   ASPEED_I3C_PHY_I3C_OD_CTRL4_DAP	GENMASK(26, 16)
-+
-+#define ASPEED_I3C_PHY_I3C_SDR0_CTRL0		0x38
-+#define ASPEED_I3C_PHY_I3C_SDR1_CTRL0		0x44
-+#define ASPEED_I3C_PHY_I3C_SDR2_CTRL0		0x50
-+#define ASPEED_I3C_PHY_I3C_SDR3_CTRL0		0x5c
-+#define ASPEED_I3C_PHY_I3C_SDR4_CTRL0		0x68
-+#define   ASPEED_I3C_PHY_I3C_CTRL0_SCL_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_CTRL0_SCL_L	GENMASK(10, 0)
-+#define   ASPEED_I3C_PHY_I3C_CTRL1_TBIT_H	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_CTRL1_TBIT_L	GENMASK(10, 0)
-+#define   ASPEED_I3C_PHY_I3C_CTRL2_HD_PP	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_I3C_CTRL2_TBIT_HD_PP	GENMASK(10, 0)
-+
-+#define ASPEED_I3C_PHY_I3C_DDR_CTRL0		0x74
-+#define ASPEED_I3C_PHY_I3C_DDR_CTRL1		0x78
-+#define ASPEED_I3C_PHY_I3C_DDR_CTRL2		0x7c
-+
-+#define ASPEED_I3C_PHY_SR_P_PREPARE_CTRL	0x80
-+#define   ASPEED_I3C_PHY_SR_P_PREPARE_HD	GENMASK(26, 16)
-+#define   ASPEED_I3C_PHY_SR_P_PREPARE_SCL_L	GENMASK(10, 0)
-+
-+#define ASPEED_I3C_PHY_PULLUP_EN		0x98
-+
-+#define ASPEED_I3C_PHY_CTRL1_OFFSET		0x04
-+#define ASPEED_I3C_PHY_CTRL2_OFFSET		0x08
-+
-+#define ASPEED_I3C_PHY_CNT_MAX			GENMASK(10, 0)
-+
-+#define ASPEED_I3C_PHY_I2C_FM_CAS_NS		1130
-+#define ASPEED_I3C_PHY_I2C_FM_SU_STO_NS		1370
-+#define ASPEED_I3C_PHY_I2C_FM_SCL_H_NS		1130
-+#define ASPEED_I3C_PHY_I2C_FM_SCL_L_NS		1370
-+#define ASPEED_I3C_PHY_I2C_FM_HD_DAT_NS		10
-+#define ASPEED_I3C_PHY_I2C_FM_AHD_DAT_NS	10
-+
-+#define ASPEED_I3C_PHY_I2C_FMP_CAS_NS		380
-+#define ASPEED_I3C_PHY_I2C_FMP_SU_STO_NS	620
-+#define ASPEED_I3C_PHY_I2C_FMP_SCL_H_NS		380
-+#define ASPEED_I3C_PHY_I2C_FMP_SCL_L_NS		620
-+#define ASPEED_I3C_PHY_I2C_FMP_HD_DAT_NS	10
-+#define ASPEED_I3C_PHY_I2C_FMP_AHD_DAT_NS	10
-+
-+#define ASPEED_I3C_PHY_OD_SCL_H_NS		380
-+#define ASPEED_I3C_PHY_OD_SCL_L_NS		620
-+#define ASPEED_I3C_PHY_HD_DAT_NS		10
-+#define ASPEED_I3C_PHY_AHD_DAT_NS		10
-+#define ASPEED_I3C_PHY_OD_DAP_NS		12
-+
-+#define ASPEED_I3C_PHY_SR_P_HD_NS		16
-+#define ASPEED_I3C_PHY_SR_P_SCL_L_NS		40
-+
-+/*
-+ * MIPI I3C minimum timing for the open-drain start/stop, in tenths of a
-+ * nanosecond to keep the fractional spec values (tCAS >= 38.4 ns,
-+ * tCBP >= 19.2 ns) in integer arithmetic.
-+ */
-+#define ASPEED_I3C_PHY_OD_MIN_CAS_NS_X10	384
-+#define ASPEED_I3C_PHY_OD_MIN_CBP_NS_X10	192
-+
-+#endif
-diff --git a/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c b/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c
-index d267aa19cb75b..04e29313b1fb2 100644
---- a/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c
-@@ -14,6 +14,7 @@
- #include "cmd.h"
- #include "dat.h"
- #include "dct.h"
-+#include "aspeed.h"
+@@ -39,6 +39,7 @@ void aspeed_i3c_write(struct i3c_hci *hci, u32 reg, u32 val);
+ int aspeed_i3c_phy_init(struct i3c_hci *hci);
+ void aspeed_i3c_ibi_grow_threshold(struct i3c_hci *hci, unsigned int ibi_max_len);
+ void aspeed_i3c_ibi_restore_threshold(struct i3c_hci *hci);
++unsigned int aspeed_i3c_avail_tx_entries(struct i3c_hci *hci);
  
- /*
-  * Address Assignment Command
-@@ -338,6 +339,8 @@ static int hci_cmd_v1_daa(struct i3c_hci *hci)
- 		if (ret < 0)
- 			break;
- 		dat_idx = ret;
-+		if (hci->quirks & HCI_QUIRK_VENDOR_DAA_INDEX)
-+			aspeed_i3c_set_daa_index(hci, dat_idx);
+ #define ASPEED_I3C_CTRL				0x00
+ #define ASPEED_I3C_CTRL_CLOCK_STALL_EN		BIT(14)
+@@ -55,6 +56,11 @@ void aspeed_i3c_ibi_restore_threshold(struct i3c_hci *hci);
+ #define ASPEED_I3C_DAA_INDEX2			0x18
+ #define ASPEED_I3C_DAA_INDEX3			0x1c
  
- 		dev_dbg(&hci->master.dev,
- 			"next_addr = 0x%02x, DAA using DAT %d",
++#define ASPEED_I3C_QUEUE_PTR0			0xd8
++#define   ASPEED_I3C_QUEUE_PTR0_TX_R		GENMASK(24, 20)
++#define   ASPEED_I3C_QUEUE_PTR0_TX_W		GENMASK(16, 12)
++#define ASPEED_I3C_TX_QUEUE_ENTRIES		32
++
+ #define ASPEED_I3C_INTR_STATUS			0xe0
+ #define ASPEED_I3C_INTR_STATUS_ENABLE		0xe4
+ #define ASPEED_I3C_INTR_SIGNAL_ENABLE		0xe8
 diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index 3aa1c445cbf22..4637e46446a2f 100644
+index 3dfdaacb9ea6..4b0aa356f463 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/core.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -26,6 +26,7 @@
+@@ -1418,7 +1418,8 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
+ 				  HCI_QUIRK_VENDOR_INTR_SUMMARY |
+ 				  HCI_QUIRK_VENDOR_RESOURCES |
+ 				  HCI_QUIRK_VENDOR_DAA_INDEX |
+-				  HCI_QUIRK_IBI_PAYLOAD_THLD) },
++				  HCI_QUIRK_IBI_PAYLOAD_THLD |
++				  HCI_QUIRK_VENDOR_TX_AVAIL) },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
+index a95ef7fc351c..b58edff234ea 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/pio.c
++++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
+@@ -14,6 +14,7 @@
+ #include "hci.h"
  #include "cmd.h"
- #include "dat.h"
  #include "ibi.h"
 +#include "aspeed.h"
  
  /*
-  * Host Controller Capabilities and Operation Registers
-@@ -140,6 +141,20 @@ struct device *i3c_hci_sysdev(struct device *dev)
- 	return dev->parent && dev_is_pci(dev->parent) ? dev->parent : dev;
- }
+  * PIO Access Area
+@@ -397,11 +398,23 @@ static bool hci_pio_do_tx(struct i3c_hci *hci, struct hci_pio_data *pio)
+ 	p += (xfer->data_len - xfer->data_left) / 4;
  
-+static void aspeed_i3c_bus_setup(struct i3c_hci *hci)
-+{
-+	/*
-+	 * Enable master clock stall: when the controller cannot keep the
-+	 * data pipeline fed it holds SCL low instead of underrunning, so a
-+	 * transfer pauses and resumes cleanly rather than aborting.
-+	 */
-+	aspeed_i3c_write(hci, ASPEED_I3C_CTRL,
-+			 ASPEED_I3C_CTRL_CLOCK_STALL_EN |
-+			 ASPEED_I3C_CTRL_INIT |
-+			 FIELD_PREP(ASPEED_I3C_CTRL_INIT_MODE,
-+				    ASPEED_I3C_INIT_MST_MODE));
-+}
+ 	while (xfer->data_left >= 4) {
+-		/* bail out if FIFO free space is below set threshold */
+-		if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD))
++		unsigned int avail = pio->tx_thresh_size;
 +
- static void i3c_hci_set_master_dyn_addr(struct i3c_hci *hci)
- {
- 	reg_write(MASTER_DEVICE_ADDR,
-@@ -153,6 +168,15 @@ static int i3c_hci_bus_init(struct i3c_master_controller *m)
- 	struct i3c_device_info info;
- 	int ret;
- 
-+	if (hci->quirks & HCI_QUIRK_VENDOR_BUS_SETUP)
-+		aspeed_i3c_bus_setup(hci);
-+
-+	if (hci->quirks & HCI_QUIRK_BOARD_PHY_TIMINGS) {
-+		ret = aspeed_i3c_phy_init(hci);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (hci->cmd == &mipi_i3c_hci_cmd_v1) {
- 		ret = mipi_i3c_hci_dat_v1.init(hci);
- 		if (ret)
-@@ -880,6 +904,47 @@ static irqreturn_t i3c_hci_irq_handler(int irq, void *dev_id)
- 	return result;
- }
- 
-+static irqreturn_t i3c_aspeed_irq_handler(int irq, void *dev_id)
-+{
-+	struct i3c_hci *hci = dev_id;
-+	u32 status, inhouse_status;
-+
-+	guard(spinlock)(&hci->lock);
-+
-+	if (hci->irq_inactive)
-+		return IRQ_NONE;
-+
-+	/*
-+	 * The vendor summary register ORs together the core HCI status
-+	 * (CAP), the PIO/DMA ring status (PIO/RHS) and the in-house block's
-+	 * own status (INHOUSE) into single bits, so each source is
-+	 * dispatched to the handler that knows how to service it.
-+	 */
-+	status = aspeed_i3c_read(hci, ASPEED_I3C_INTR_SUM_STATUS);
-+	if (!status)
-+		return IRQ_NONE;
-+
-+	if (status & ASPEED_INTR_SUM_CAP)
-+		i3c_hci_core_irq(hci);
-+	if (status & (ASPEED_INTR_SUM_PIO | ASPEED_INTR_SUM_RHS))
-+		hci->io->irq_handler(hci);
-+	if (status & ASPEED_INTR_SUM_INHOUSE) {
-+		/*
-+		 * The in-house block has no dedicated handler; just
-+		 * acknowledge its status bits so the summary IRQ clears.
-+		 */
-+		inhouse_status = aspeed_i3c_read(hci, ASPEED_I3C_INTR_STATUS);
-+		aspeed_i3c_write(hci, ASPEED_I3C_INTR_STATUS, inhouse_status);
-+	}
-+
-+	/*
-+	 * Unlike i3c_hci_irq_handler(), this IRQ is not shared
-+	 * (IRQF_SHARED is not passed at request_irq() time), so a nonzero
-+	 * summary status is always ours to handle.
-+	 */
-+	return IRQ_HANDLED;
-+}
-+
- static inline bool is_version_1_1_or_newer(struct i3c_hci *hci)
- {
- 	return hci->version_major > 1 || (hci->version_major == 1 && hci->version_minor > 0);
-@@ -931,6 +996,11 @@ static int i3c_hci_reset_and_init(struct i3c_hci *hci)
- 	 * Bit 0:5 are defined in IP version < 0.8 but not handled by PIO code
- 	 */
- 	reg_write(INTR_STATUS_ENABLE, GENMASK(31, 10));
-+	if (hci->quirks & HCI_QUIRK_VENDOR_INTR_SUMMARY) {
-+		aspeed_i3c_write(hci, ASPEED_I3C_INTR_SIGNAL_ENABLE, 0);
-+		aspeed_i3c_write(hci, ASPEED_I3C_INTR_STATUS_ENABLE,
-+				 GENMASK(31, 0));
-+	}
- 
- 	/* Make sure our data ordering fits the host's */
- 	regval = reg_read(HC_CONTROL);
-@@ -1014,6 +1084,15 @@ static int i3c_hci_do_reset_and_restore(struct i3c_hci *hci)
- 	if (ret)
- 		return -EIO;
- 
-+	if (hci->quirks & HCI_QUIRK_VENDOR_BUS_SETUP)
-+		aspeed_i3c_bus_setup(hci);
-+
-+	if (hci->quirks & HCI_QUIRK_BOARD_PHY_TIMINGS) {
-+		ret = aspeed_i3c_phy_init(hci);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	i3c_hci_set_master_dyn_addr(hci);
- 
- 	mipi_i3c_hci_dat_v1.restore(hci);
-@@ -1191,6 +1270,11 @@ static int i3c_hci_init(struct i3c_hci *hci)
- 	if (ret)
- 		return ret;
- 
-+	if ((hci->quirks & HCI_QUIRK_VENDOR_RESOURCES) && !aspeed_i3c_vendor_cap_found(hci)) {
-+		dev_err(&hci->master.dev, "required vendor capability not found in hardware\n");
-+		return -ENODEV;
-+	}
-+
- 	/* Select our command descriptor model */
- 	switch (FIELD_GET(HC_CAP_CMD_SIZE, hci->caps)) {
- 	case 0:
-@@ -1215,6 +1299,8 @@ static int i3c_hci_probe(struct platform_device *pdev)
- {
- 	const struct mipi_i3c_hci_platform_data *pdata = pdev->dev.platform_data;
- 	struct clk_bulk_data *clks;
-+	irq_handler_t irq_handler;
-+	unsigned long irq_flags;
- 	struct i3c_hci *hci;
- 	int irq, ret;
- 
-@@ -1253,6 +1339,12 @@ static int i3c_hci_probe(struct platform_device *pdev)
- 	if (hci->quirks & HCI_QUIRK_DMA_64BIT)
- 		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
- 
-+	if (hci->quirks & HCI_QUIRK_VENDOR_RESOURCES) {
-+		ret = aspeed_i3c_alloc_resources(hci, pdev);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &clks);
- 	if (ret < 0)
- 		return dev_err_probe(&pdev->dev, ret,
-@@ -1264,9 +1356,15 @@ static int i3c_hci_probe(struct platform_device *pdev)
- 
- 	hci->irq_inactive = true;
- 
-+	irq_handler = i3c_hci_irq_handler;
-+	irq_flags = IRQF_SHARED;
-+	if (hci->quirks & HCI_QUIRK_VENDOR_INTR_SUMMARY) {
-+		irq_handler = i3c_aspeed_irq_handler;
-+		irq_flags = 0;
-+	}
-+
- 	irq = platform_get_irq(pdev, 0);
--	ret = devm_request_irq(&pdev->dev, irq, i3c_hci_irq_handler,
--			       IRQF_SHARED, NULL, hci);
-+	ret = devm_request_irq(&pdev->dev, irq, irq_handler, irq_flags, NULL, hci);
- 	if (ret)
- 		return ret;
- 
-@@ -1301,6 +1399,16 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
- 	{ .compatible = "microchip,sama7d65-i3c-hci",
- 	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
- 				  HCI_QUIRK_RESP_BUF_THLD) },
-+	{ .compatible = "aspeed,ast2700-i3c-hci",
-+	  .data = (void *)(ulong)(HCI_QUIRK_DAT_INDEX_IS_ADDR |
-+				  HCI_QUIRK_DMA_64BIT |
-+				  HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET |
-+				  HCI_QUIRK_TX_START_THLD |
-+				  HCI_QUIRK_VENDOR_BUS_SETUP |
-+				  HCI_QUIRK_BOARD_PHY_TIMINGS |
-+				  HCI_QUIRK_VENDOR_INTR_SUMMARY |
-+				  HCI_QUIRK_VENDOR_RESOURCES |
-+				  HCI_QUIRK_VENDOR_DAA_INDEX) },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
-diff --git a/drivers/i3c/master/mipi-i3c-hci/ext_caps.c b/drivers/i3c/master/mipi-i3c-hci/ext_caps.c
-index 77840fd4aa51f..ab0f18f74a5f7 100644
---- a/drivers/i3c/master/mipi-i3c-hci/ext_caps.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/ext_caps.c
-@@ -14,6 +14,7 @@
- 
- #include "hci.h"
- #include "ext_caps.h"
-+#include "aspeed.h"
- #include "xfer_mode_rate.h"
- 
- /* Extended Capability Header */
-@@ -221,6 +222,7 @@ struct hci_ext_cap_vendor_specific {
- 
- static const struct hci_ext_cap_vendor_specific vendor_ext_caps[] = {
- 	EXT_CAP_VENDOR(NXP, 0xc0, 0x20),
-+	EXT_CAP_VENDOR(ASPEED, 0xc0, 0x08),
- };
- 
- static int hci_extcap_vendor_specific(struct i3c_hci *hci, void __iomem *base,
-diff --git a/drivers/i3c/master/mipi-i3c-hci/ext_caps.h b/drivers/i3c/master/mipi-i3c-hci/ext_caps.h
-index b15e629951f03..46dd83c0d4c54 100644
---- a/drivers/i3c/master/mipi-i3c-hci/ext_caps.h
-+++ b/drivers/i3c/master/mipi-i3c-hci/ext_caps.h
-@@ -12,6 +12,7 @@
- 
- /* MIPI vendor IDs */
- #define MIPI_VENDOR_NXP			0x11b
-+#define MIPI_VENDOR_ASPEED		0x3f6
- 
- int i3c_hci_parse_ext_caps(struct i3c_hci *hci);
- 
-diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-index 3f28f821bf0dc..2b876dfb1087b 100644
---- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-+++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-@@ -181,6 +181,13 @@ struct i3c_hci_dev_data {
- #define HCI_QUIRK_DAT_INDEX_IS_ADDR	BIT(10)  /* DAT entries are indexed by device address */
- #define HCI_QUIRK_DMA_64BIT		BIT(11)  /* Controller DMA supports 64-bit addressing */
- #define HCI_QUIRK_TX_START_THLD		BIT(12)  /* Clear TX start threshold in DMA mode */
-+#define HCI_QUIRK_VENDOR_BUS_SETUP	BIT(13)  /* Vendor block needs setup to bring the bus up */
-+#define HCI_QUIRK_BOARD_PHY_TIMINGS	BIT(14)  /* Apply board-specific PHY timing from DT */
-+#define HCI_QUIRK_VENDOR_INTR_SUMMARY	BIT(15)  /* Vendor interrupts funnel through a summary */
-+#define HCI_QUIRK_VENDOR_RESOURCES	BIT(16)  /* Vendor block needs its own reset lines/clock */
-+#define HCI_QUIRK_VENDOR_DAA_INDEX	BIT(17)  /* DAA needs the DAT slot in a vendor register */
-+#define HCI_QUIRK_IBI_PAYLOAD_THLD	BIT(18)  /* Controller has a payload IBI term threshold */
-+#define HCI_QUIRK_VENDOR_TX_AVAIL	BIT(19)  /* Controller reports exact TX FIFO free space */
- 
- /* global functions */
- void mipi_i3c_hci_resume(struct i3c_hci *hci);
++		if (hci->quirks & HCI_QUIRK_VENDOR_TX_AVAIL) {
++			/*
++			 * The vendor FIFO pointers give the exact free space,
++			 * allowing better TX FIFO utilization than the
++			 * threshold status.
++			 */
++			avail = aspeed_i3c_avail_tx_entries(hci);
++			if (!avail)
++				return false;
++		} else if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD)) {
++			/* bail out if FIFO free space is below set threshold */
+ 			return false;
++		}
+ 		/* we can fill up to that TX threshold */
+-		nr_words = min(xfer->data_left / 4, pio->tx_thresh_size);
++		nr_words = min(xfer->data_left / 4, avail);
+ 		/* push data into the FIFO */
+ 		xfer->data_left -= nr_words * 4;
+ 		dev_dbg(&hci->master.dev, "now %d left %d",
+@@ -418,8 +431,12 @@ static bool hci_pio_do_tx(struct i3c_hci *hci, struct hci_pio_data *pio)
+ 		 * also get some bytes past the actual buffer but no one
+ 		 * should care as they won't be sent out.
+ 		 */
+-		if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD))
++		if (hci->quirks & HCI_QUIRK_VENDOR_TX_AVAIL) {
++			if (!aspeed_i3c_avail_tx_entries(hci))
++				return false;
++		} else if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD)) {
+ 			return false;
++		}
+ 		dev_dbg(&hci->master.dev, "trailing %d", xfer->data_left);
+ 		pio_reg_write(XFER_DATA_PORT, *p);
+ 		xfer->data_left = 0;
 
 -- 
 2.34.1
