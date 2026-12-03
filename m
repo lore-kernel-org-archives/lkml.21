@@ -1,45 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310941;
-	b=TGBqNNbXXc7/ENo4we87aHjhdtslpNsywZKuzK4yztkHkV7Mp233a2vJmeY88SIFFQu4
-	 ynrhLqpI/MZgzZFGlHRyKH/58RGYXGTH6w56eoADZiWR8FIDaNKJFuJFllpMLuSRPDCzt
-	 RIy8dlxPop4K+/ivYCU7ejnIthLcFy4Yv/9wdbqcxOhA/g0h+OveIGjG24LfPhHuUGgVH
-	 xoknpFdWtdUv+dPP80eERfaK+UGjhGsK5iO8oWFVjmExM5Z9ZIQmNCosHn1BwyRs3QrJ5
-	 adgnEtHrAoeeZkve5Fmh54U6NXz5/0K655gQ+9hQ4Fyo1avtuvly5rgdTzVYXgTFlNA==
+	t=1796310956;
+	b=kgwQfcX6LIUOnnPuvBvqWpqYHdglFR/jhNrqb5GYWP7fK0e2q0zI1IEbrcRFbXNZqzkp
+	 5BzcCGHcC7Hi7OcuDboZqBsB+aiS+tqXQ+8mrkJFlCzWJg+lDCLLMy9kJ5flHbNlf9UnX
+	 pI7TkJK+BKYgZCvZJomGsNQWxoeDpRtHKX5gppuNz79dAJZ3J4+iohWLByNCZqcJO4kBF
+	 t3E2fWGJ6DGXqPRS08sQNJKcPAmAtlxJo9XRKl0vqi0OQHXzxUF//Dz0e5zJz5x0Vfo2u
+	 vqspQbAUNTd5vKAoTTxJC7G22crNWaCHeuXtGvuSGXuycYlxNmQb+tdbmXGdXSieHvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310941;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=pZdOEt2vCwreDagRMk7Z2ergusZKm1GcBklNr/cHj0U=;
-	b=Nm4pcWZcVBNx7BMrLXEjq6SWaDv9QZq+ubAKIprCMUZzAEUmv2nBjlYfVFGNG6bcyoeL
-	 HlD3fUn7LHw92jQaKNrvSNAHWM38D56mIo6rC9o4qugJbSyROsTQvxJ/KU8ZyaFKpVUWU
-	 Y5HRodlA4l/yhoUsMPF+qZHkkVVVVI7bSCcZqC6BrNOT0m31ctEqffI7Omm0hTEEQkhOL
-	 KwNAebexHME/4LtclYycuUP+7vn4HmxvT4YSQPvVkSBnVie/OWKU7SYWkotGpjYP5A0Bu
-	 kot9VjiFN5I/m1MIWwVIkPwttxPG/TId6HciiVbOzf/L2uyCv9YeXjeszGP393dePhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310956;
+	h=DMARC-Filter:DKIM-Signature:Received:Content-Transfer-Encoding:To:
+	 X-Lms-Return-Path:Content-Type:References:Content-Disposition:
+	 In-Reply-To:From:Subject:Message-Id:Mime-Version:X-Original-From:Cc:
+	 Date;
+	bh=dPkpli/P5lopw22zzlnn8RD3IwSmD6gHXebR9Nlzmzc=;
+	b=mC0FwID+7CyWnMGru9Hr/NHqL60aEUM2Aef3iWLeAVW4hWARoO/mymAKzJwzkfD9+tTV
+	 NQq6rOQgegIMTOKTM4zAxXVuWGeGrm+dIjIbcqsJPdEu38m52hLiDL+bGsBWRevlj++J6
+	 uRBqMig/tAk+jP/VQeDNIloV35r5badDWqmLNHBdkTLlr+sQrN270JjxFxGmZWIj/evZw
+	 O/4Pdl1hzl+BABtUO0jU7qRJoWkJ8E7rlvBYRtvjnLU3I0uB33q5CD4ujqYvRvuEM40xj
+	 wbIYuuu3fMkuysCT4+UOO08abhDVUdxvyL1zuyymBRE5TRN+pa8Il4Ry1n19vYEbCXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqmFUhfR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=H6EF5LVP;
+	arc=none smtp.remote-ip=209.127.231.20
+Received: from va-2-20.ptr.blmpb.com (va-2-20.ptr.blmpb.com [209.127.231.20])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF19606A322;
-	Thu,  3 Dec 2026 15:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E33606A33A
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E33606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqmFUhfR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110041F000C1;
-	Thu,  3 Dec 2026 15:15:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310940;
-	bh=pZdOEt2vCwreDagRMk7Z2ergusZKm1GcBklNr/cHj0U=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=RqmFUhfR1L6SpkYy2O7YU3gcSkbBq/1V51ENpiKc+NDS9qPXLfEXqJBN3LUstuAYg
-	 Ai+qeT/oqAz6nU8xF9sb1Jq1bMUTOkpL0vitpsbAzCF6omLYmvwrl+LBnshw4dfqFA
-	 +XuFbee2oHB/hFTemzLRymtedELJjBTWjbiyPqgAdTJQKYExqDm5HuCdGHpPU6F9Nu
-	 jpfa+JyPGBZ2Qrt6QptkG5V7M9xoKKz6e+DsFC7Jm6frxyipq7L+Th6G977lbgYEb3
-	 1Xl7Mf07vDhg1tQ15fLzDCoLbUSNzYtto4oSbveiN//ypNmahi0JxKUGep0NwzxfIi
-	 B+eAnTODo7rpw==
-Content-Type: multipart/mixed; boundary="===============2877534546093709418=="
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=H6EF5LVP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796310948;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=dPkpli/P5lopw22zzlnn8RD3IwSmD6gHXebR9Nlzmzc=;
+ b=H6EF5LVPWEIXKW/qLADQ7RTvDPdLfZijcrlh43wsbMFmowVugZku3Zg9Z7c/ea8+ZggcrC
+ NNWQdMaTCf8SiJ22ioBALg4MCVToOmkPQonFaAa6lANMhJd6IFZGBgWfl1A7b/2XRL68UN
+ BrNCJtaqcuuhilK4dtiUzh4Fj3NCOFnRyeZ9ySgV4PXkas3TMS6A1L0sfPboIWT9SO1uvf
+ 5TrBT89ywSC7e8larMjvtvlBUSYdbZ1+g6yXe/k+tT01FFgedOJfKnM3Fq3scIRAnhVqLu
+ VISRYVt7XFSOPrshNse+A2qWA0AJwyTh/q2tSxjc9PPGJkyaxZ7QTLE+LHRraw==
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Thu, 03 Dec 2026 15:15:46 +0000
+Content-Transfer-Encoding: 7bit
+To: "Robert Pang" <robertpang@google.com>
+X-Lms-Return-Path: <lba+26b1187a3+66aa72+vger.kernel.org+colyli@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+References: <20261103070407.1211071-1-robertpang@google.com>
+Content-Disposition: inline
+In-Reply-To: <20261103070407.1211071-1-robertpang@google.com>
+From: "Coly Li" <colyli@fygo.io>
+Subject: Re: [PATCH] bcache: fix available bucket accounting in bucket allocation
+Message-Id: <axGGeIf7cRdA8eAT@studio.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,67 +63,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <d6b5a4455f62d2c550597c698163d4fddb0d45d338eba1448b678c071bc0a457@mail.kernel.org>
-In-Reply-To: <b9e8f1d2f3f419bd739f8b54ba22ccbd677e0a9e.1796304466.git.xukuohai@huawei.com>
-References: <b9e8f1d2f3f419bd739f8b54ba22ccbd677e0a9e.1796304466.git.xukuohai@huawei.com>
-Subject: Re: [PATCH bpf-next v2 2/2] bpf: Reduce branch predictor flush and move it out of pack_mutex
-From: bot+bpf-ci@kernel.org
-To: xukuohai@huaweicloud.com,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,puranjay@kernel.org,pawan.kumar.gupta@linux.intel.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu,  3 Dec 2026 15:15:38 +0000 (UTC)
+Mime-Version: 1.0
+X-Original-From: Coly Li <colyli@fygo.io>
+Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Date: Thu, 3 Dec 2026 23:15:44 +0800
 
---===============2877534546093709418==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Robert,
 
-> bpf: Reduce branch predictor flush and move it out of pack_mutex
+NACK this patch. Let me explain inline.
 
-TL;DR: Commit message only: it doesn't explain why eBPF allocations no longer
-prefer dirty space, and it states the dirty_map/bitmap superset invariant
-three times.
+On Mon, Nov 02, 2026 at 11:04:06PM +0800, Robert Pang wrote:
+> In bch_bucket_alloc(), a cache set's avail_nbuckets is decremented whenever a
+> bucket is allocated, assuming that the bucket becomes unavailable once
+> allocated. However, when a bucket is allocated but the GC mark is unset or
+> reclaimable, it is available still. This false counter decrement leads to an
+> inflated in-use measurement, which triggers cache bypasses once CUTOFF_CACHE_ADD
+> is reached, persisting until the next garbage collection cycle.
+> 
+> Fix this by ensuring avail_nbuckets is only decremented when the allocated
+> bucket is already marked and not in the GC_MARK_RECLAIMABLE state.
+> 
+> Signed-off-by: Robert Pang <robertpang@google.com>
+> ---
+>  drivers/md/bcache/alloc.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
+> index 3ec240ec685d..2d0cb9b414ac 100644
+> --- a/drivers/md/bcache/alloc.c
+> +++ b/drivers/md/bcache/alloc.c
+> @@ -446,7 +446,8 @@ long bch_bucket_alloc(struct cache *ca, unsigned int reserve, bool wait)
+>  		b->prio = INITIAL_PRIO;
+>  	}
+>  
+> -	if (ca->set->avail_nbuckets > 0) {
+> +	if (ca->set->avail_nbuckets > 0 &&
+> +	    GC_MARK(b) && GC_MARK(b) != GC_MARK_RECLAIMABLE) {
 
-> bpf: Reduce branch predictor flush and move it out of pack_mutex
->
-> Currently, predictor dirty tracking in the pack allocator is per pack.
-> Even if all chunks allocated for a cBPF program are clean, a flush is
-> still triggered if they come from a dirty pack.
-> Switch dirty tracking from packs to chunks by maintaining a dirty bit
-> for each chunk. The basic idea is that once a chunk has been used, it
-> remains dirty until it is freed and a subsequent predictor flush
-> is performed. The dirty bit is set when a new pack is allocated or
-> when a chunk is allocated to a BPF program. At predictor flush time,
-> dirty bits are cleared only for free chunks.
-> Therefore, pack->dirty_map is a superset of pack->bitmap. Every bit
-> set in pack->bitmap is also set in pack->dirty_map, while bits not
-> set in pack->dirty_map are also clear in pack->bitmap. Thus, zero
-> bits in the dirty map indicate clean and free chunks. This makes it
-> easy to find clean and free chunks for cBPF programs. eBPF allocations
-> are back to first fit, they no longer steer to dirty packs, as before
-> commit b72e29e0f7ee ("bpf: Prefer dirty packs for eBPF allocations").
-> Additionally, bpf_prog_pack_alloc() flushes branch predictors under
-> pack_mutex. On x86, this involves sending IPIs to all CPUs to perform
-> IBPB and waiting for them to complete. This is expensive, so move the
-> flush out of the global pack_mutex.
-> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-> Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
+An allocated bucket can still have GC_MARK(b) as GC_MARK_RECLAIMABLE.
+Because current bcache code permits a bucket to be reused (if b->pin
+is 0) before gc thread finishes whole garbage collection procedure.
+In this case, the condition
+	'GC_MARK(b) && GC_MARK(b) != GC_MARK_RECLAIMABLE)'
+will be false, so a bucket allocated but avail_nbuckets counter isn't
+decreased.
 
-This isn't a bug, but could the changelog say why eBPF allocations no
-longer prefer dirty space now that tracking is per chunk?  The paragraph
-reports "eBPF allocations are back to first fit, they no longer steer to
-dirty packs" without giving a reason for dropping the preference added by
-b72e29e0f7ee.
+>  		ca->set->avail_nbuckets--;
+>  		bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
+>  	}
 
-Also, the superset invariant is stated three ways ("pack->dirty_map is a
-superset of pack->bitmap", "Every bit set in pack->bitmap is also set in
-pack->dirty_map", and "bits not set in pack->dirty_map are also clear in
-pack->bitmap").  Could these be folded into one statement?
+Thanks.
 
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47131842365
---===============2877534546093709418==--
+Coly Li
