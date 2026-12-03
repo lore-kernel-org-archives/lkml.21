@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280293;
-	b=j9LAcTDmaMLtWJsf+5idBDMlWR++87QNQ4eKSWY4AqWHu90vJXSGc+HhNEi3QqJa7pMs
-	 M09erMSvF6ZLw88kdGWfdDYm+AZAeJt5BAUdtvDSMA1pHPU0/QPOMctmr/gDcbHLHjrcm
-	 6/M0sgI8PEcKd1EiSC5VilmM/hCdktW5rNSwePJK5LbncdevTfX1zJGvM/iZPSexWapQ1
-	 Y67xnq1Q+1CndMNOoqtir0MZn0QeyJOPrKd+udsrxY5eOtb/e6QJnGCa9spapY5FYXV5k
-	 ZWRhr1r7anDyFfqBkQ4q7aoerKyU1JKXAPvi8Fe4kZzFjQeR+AQ8jZSk2eu6Vb+Kk8g==
+	t=1796280377;
+	b=3qeNpPFfM5eW1GSKxAb7p+4vZas0AiWk7S78RQfwDeSYE/XA+VxPIIxxLXfG6qLpDypl
+	 8iUq+D6mWAKkOcq/Eap88dwlmivept4W6sWOV5lZlWtGSEKGDHXzWO81h4OsMiOTGReYq
+	 y0BszK9po8w1NG6H/2Htwr/9DpTl6tQU5UG3trI8atAPZUfzo6u0GTjqMHfXtCMqD5sJl
+	 1RVUqP2qXSBXY1DXuvPyHwcSfKJbTiG48fuoMhuXIxNW3rCipq2xMbDT3P1f5Ee9rTgBH
+	 YYWQwOXUzYoLMBcCzKiBPRlpSltWNB++r5hXJlddyFxEuubRzM71HM0n5zGpKeAAltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Z6zoNs17BNvXLu7RfqNi5c032NfZ3rNar+K2ZAJQeis=;
-	b=hiMUaQDAW0UbD/2pcsc5ZudYGRQaoaGFNcW+JDGav8UkUZcztbq7lMYqdUGh1M6843bQ
-	 ejNbMzKkTgDFqopIf1LupIziXlf44QUPAJuLXxlZqJZTgz8lgU52usKu5YNzDIpxyt0AR
-	 dkAJRIzk/gA7wMlCERdix0xqoYCpv2+QdhMC2LIt5LD/Ix1FSKn3MMkOyJVHXaqJ9AdJO
-	 qggJ+u1T2bM3gWcgxtqxqEoXqouTBb+RbRDnAqwuN48GsVHQZEYq2MFPa0Wa1KYKhwtje
-	 dLIYb9ccCVvZGAZrSBnI01KDqYUxKYb4lE/9Q/ygTUUWy3YhUU5RGZelSu8Yd+ooS3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280377;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6cIzkkltnZp13bpSH7qfiht6O2+EiFahkF1kXO/oqEE=;
+	b=HZxitmGMCvqkzpVH6f9XskxytwdJJ4kbShHL/QqQokD6JId7FQit5qb+wgdR/sA8eTYl
+	 Z8tY8amgc2f4vbuXZCJWTHLrSHFsU6I1oT1spmHf+RS6/0J5KTZVGVwaAtyVATqw4838c
+	 iPyFFYyjfF6uKxURD4B7LZhULAXmTypa9Lq9+28wVmj3ELiCZcYnkP9I4AMYgRrcQ0kk3
+	 8rpDv2VZBrc4fHzwFyRcTkgU4tjzAuoyECYjcQgnExadjNxNGA/XO/UFnwm+G7P1vUeTD
+	 0dfQeEgxsD/sKjqVlCt9MDmSOEz6N4gDe7+x3LdmazOYg3njQWhp0DhsiXdQuxmrGCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=lOAOqTk2;
+	arc=none smtp.remote-ip=109.224.244.123
+Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE0E606A32C;
-	Thu,  3 Dec 2026 06:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE0E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB44E606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB44E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 30A848FD;
-	Thu,  3 Dec 2026 07:42:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796280123;
-	bh=mjv5C1j7gGP+eFSkatwypYdEyCqUsIOwWUTF8gSsRd8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PsnTUEc4foM2qbqIrx7UPWmqH2QrooorDmmvvxJZkphUMaBoVLAze/QrzHqUy1RY+
-	 0/iY/FwHBGb+2Z6FgopgOA2wfCHeQpof4Kg/H0CFkP9TBuQWd0TPAv66+MxDjCHtaB
-	 L6f66/XkzL2nFddbgBmRmp+PiDX+E5Snovim86gw=
-Date: Thu, 3 Dec 2026 15:44:39 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
- probe time
-Message-ID: <20261203064439.GA535199@killaraus.ideasonboard.com>
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
- <20261202025919.GD372687@killaraus.ideasonboard.com>
- <20261202165559.GJ3157946@ragnatech.se>
+	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=lOAOqTk2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796280373; x=1796539573;
+	bh=6cIzkkltnZp13bpSH7qfiht6O2+EiFahkF1kXO/oqEE=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=lOAOqTk2QOd02Z9PcbP9Dqfr6b6szEwiW/MagZe1zEopykfNWGfbmpiukXSmh3lLR
+	 2DO5aLu/lDzcOiGqhRGk+VDLJVc5cHYbDVbGa8u+bqxKE1bpcuTJOYVmh6Csym3CTb
+	 0M6OBff3MgEXGUB/JbCdSw/pq+uNEQePWWwAByJLyZXNNT2RVj2kEUTb1trdx6MoNX
+	 Gte2XlYqwZ5A4MN07EOFyUmLkiSw8bZ52yFiSIwl90Tg5mR5tV16gDdFYj/i0Oz96A
+	 1xSPae4pKbHgibNIrRR2DEXGdarSjem/xFMKwUQbvNa1lqNpSyCTcwxyqfkFRXpBeC
+	 iAULLR0tjjBVQ==
+Date: Thu, 03 Dec 2026 06:46:10 +0000
+To: Maximilian Luz <luzmaximilian@gmail.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+From: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Andre Gilerson <andre.gilerson@gmail.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/surface: gpe: Add support for Surface Pro 11 with Intel
+Message-ID: <20261203064605.32265-1-lsa.uz@pm.me>
+Feedback-ID: 113843758:user:proton
+X-Pm-Message-ID: 071a785e9e050220da1ad65482902684193779b8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,98 +62,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202165559.GJ3157946@ragnatech.se>
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 05:55:59PM +0100, Niklas Söderlund wrote:
-> On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
-> > CC'ing Niklas.
-> > 
-> > On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
-> > > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
-> > > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > >
-> > > > Verify that the device revision register reports a valid value,
-> > > > otherwise reject the device.
-> > > >
-> > > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> > > 
-> > > Thanks for the update!
-> > > 
-> > > > ---
-> > > > Changes since v2:
-> > > 
-> > > You missed the changes since v3...
-> > > 
-> > > > --- a/drivers/media/platform/renesas/rcar-fcp.c
-> > > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> > > > @@ -14,28 +14,80 @@
-> > > 
-> > > >
-> > > > -#define RCAR_FCP_REG_RST               0x0010
-> > > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
-> > > > -#define RCAR_FCP_REG_STA               0x0018
-> > > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
-> > > > +#define RCAR_FCP_REG_VCR                       0x0000
-> > > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
-> > > 
-> > > For R-Car V3U, the revision number is 9 (according to the documentation,
-> > > I haven't boot-verified this), which is missing.
-> > 
-> > Niklas, do you still have a Falkon board ? Would you be able to read the
-> > value of the RCAR_FCP_REG_VCR register ?
-> 
-> I added a print,
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
-> index 93584fdc19cf..132fbc4e0bdf 100644
-> --- a/drivers/media/platform/renesas/rcar-fcp.c
-> +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> @@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
->         /* Check the device version register. */
->         version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
-> 
-> +       pr_err("version: 0x%08x\n", version);
-> +
->         for (i = 0; i < ARRAY_SIZE(versions); ++i) {
->                 if (versions[i].version == version)
->                         break;
-> 
-> And got this,
-> 
-> [    3.010125] version: 0x00000109
-> [    3.040161] version: 0x00000109
-> [    3.057781] version: 0x00000109
-> [    3.075450] version: 0x00000109
-> [    3.093067] version: 0x00000109
-> [    3.110683] version: 0x00000109
-> 
-> So 9 seems to be correct?
+Add the lid GPE used by the Surface Pro 11th Edition with Intel. Its
+_L2E handler notifies LID0; without this entry the tablet does not wake
+from suspend when the Type Cover is opened.
 
-Thank you very much.
+Andr=C3=A9 Gilerson found this GPE first and carries the same entry in his
+linux-surface kernel:
+https://github.com/AndreGilerson/linux-surface-kernel/commit/c0c80569eaa0
 
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
-> > > 
-> > > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
-> > > shows a few more SoCs having FCP blocks.
-> > > 
-> > > Interestingly, the documentation for all of the recent RZ parts (G2UL,
-> > > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
-> > > R-Car V3U.
+Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
+---
+Tested on the Surface Pro for Business 11th Edition with Intel, Ubuntu
+7.0.0-44 with surface_gpe from v7.0 plus this entry. The SAM's own wake
+sources were disabled for the test, so only the GPE could wake it.
+Without the entry, opening the cover did not wake it from s2idle,
+although gpe2E counted. With it, the open woke it: "Triggering wakeup
+from IRQ 9", "ACPI non-EC GPE wakeup".
 
--- 
-Regards,
+Tool use, per Documentation/process/generated-content.rst (Assisted-by
+tags in commits were dropped in 7.4-rc1):
 
-Laurent Pinchart
+* My contributions to this series were prepared with Claude Code
+  (claude-opus-5-5); work by others in it is their own.
+* This replaces any Assisted-by tags in earlier versions.
+
+ drivers/platform/surface/surface_gpe.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/platform/surface/surface_gpe.c b/drivers/platform/surf=
+ace/surface_gpe.c
+index 60c19283c79..04de8644102 100644
+--- a/drivers/platform/surface/surface_gpe.c
++++ b/drivers/platform/surface/surface_gpe.c
+@@ -27,6 +27,11 @@ static const struct property_entry lid_device_props_l17[=
+] =3D {
+ =09{},
+ };
+=20
++static const struct property_entry lid_device_props_l2E[] =3D {
++=09PROPERTY_ENTRY_U32("gpe", 0x2E),
++=09{},
++};
++
+ static const struct property_entry lid_device_props_l4B[] =3D {
+ =09PROPERTY_ENTRY_U32("gpe", 0x4B),
+ =09{},
+@@ -192,6 +197,15 @@ static const struct dmi_system_id dmi_lid_device_table=
+[] =3D {
+ =09=09},
+ =09=09.driver_data =3D (void *)lid_device_props_l4B,
+ =09},
++=09{
++=09=09.ident =3D "Surface Pro 11 (Intel)",
++=09=09.matches =3D {
++=09=09=09DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
++=09=09=09DMI_EXACT_MATCH(DMI_PRODUCT_NAME,
++=09=09=09=09=09"Surface Pro for Business 11th Edition with Intel"),
++=09=09},
++=09=09.driver_data =3D (void *)lid_device_props_l2E,
++=09},
+ =09{ }
+ };
+=20
+--=20
+2.54.0
+
+
