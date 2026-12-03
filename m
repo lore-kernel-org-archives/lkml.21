@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263598;
-	b=3QvaqkwHkxXfA20GNRyOe9nzx9PNepVA8whRXlEtI09cGQuXRxFRHcwQ1/64e5I+e8d/
-	 S56umuN6SPHGDlAW0P0//IBDTzNsTzLI6GIxkyI0YptsO/QAzRjuXPxD02jb3uH366nFv
-	 QdO04aDVuSXkSb+mOoZNY5NUyBBvMKMuINLMbdYu6KAo+JgAyuziyljvmaDVjN1udcNg7
-	 t7FPzMZTNBQxO72HoHl8X73lV1D1aQLf0dQEaOozw6udWpl7R+o2L8FTO4p81x3v+EP2S
-	 OAJD2836RvDLb+6DnJJtKx/crBsqvwBYjpeEo7u6CD9gL+KsFlKKRVcnAJ7o7ZSEYGw==
+	t=1796263629;
+	b=Hv1q81jBtqqn7NcyP873A6ZLkQ1EIEahMczXEpJJKZAwFuVWSgpma9li0yy8CAmnzhmC
+	 aQp8nVjrqGP2lCxzlpTaUFEmMpJwECEs98pMnk5zGkoJ4NQBf8jWNN8qg5GcuWEqcsac7
+	 dzsI9uLvQxMAXAFfluvYrTqd3k9a3uxRx7OImmrADPhW92010zFfZpb7IEp+QNGGJ9NyP
+	 a9xRb5QqeODaU32WTiRX6UEuN06WGxtmeWyd9G6rrQDZ01ZpBttIlHF7wn0vWxjs5ikEF
+	 XHd21Uw7RW8ek3gqGKG0bNdTgASsA4eCFeEj6pZ8n/r+AhKh8JUJCFmCiO1KKVdSc+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263598;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=zlSB+lmzzDn0/8+KdZ5sdGgkBqykrXRuB7kE8+H5uVs=;
-	b=KcM6IdSGpZzK1MOwkHwfpe/6+9uG56sZ4YZjMNbeC5JgZLNnKSuw87mGQM9jKHhxU+u0
-	 SfozOL4/E3acitogHAkYCIBp+G0Z5LKPBHqat3GFom8J5bRDkMU9QjMc9orZBNZnSWmaF
-	 9qsi0GYPZSIFBC+U2cc7sTWYHvXg5j+tv4V904RS+IcEY182CaOqRiwTedL88R+jccris
-	 KwRvVQ0tb2fVJjLDD1IoSs+iFBK2i2fUl6ZTH1N7FtEgyTRKexDLdyMcZPwyQf3s6HXmo
-	 I/t4dt9SLEymAw5u65spgr1UPlzSZhAJh0oeTrzKIZPtijYCG1oiR7fr9L8qxJFdU8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263629;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DpUZIRCVb57f0CPrKccHz0Go7ycSgcHUqObm51WBnHs=;
+	b=MbKV2V+opmoMNsaxIN+e+x2sH+GM96ClmRlHupWIG1pJr9bm59fOjy6CIxfMj1CE9wDZ
+	 6TjfMhpUS49EJjA1JiTbqikPXfkHAUQJCb+v2NJF9YyFM6szhN9xCoPGVtFqPqNB4qR1F
+	 O1ZJi9KUSyqRrsVWmwSPcP769Ggjf2efQZnvEGzoPxBwgGiDc3tL868Jj7VE+ZLvuy2m/
+	 fq8V5+zSinCREbWAfQVXiwfEyhw6FxKkJeUhEz0JPGiM49H4aQwxnyBKM39wNGUeYQY5g
+	 NMe2DDfiSlANq5hMt0kPBNGz0fxbfM2OqbFUMzkmI4zDvLhyKjeEz3EznubAgwGM8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=PjQtWXF5;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+u96osi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BD1606A32D;
-	Thu,  3 Dec 2026 02:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BD1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BA7606A322;
+	Thu,  3 Dec 2026 02:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=PjQtWXF5
-Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A817E12056B;
-	Thu,  3 Dec 2026 02:06:35 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id 4A0332E;
-	Thu,  3 Dec 2026 02:06:33 +0000 (UTC)
-Date: Wed, 2 Dec 2026 21:06:31 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Antoine Tenart <atenart@kernel.org>, mathieu.desnoyers@efficios.com,
- vmalik@redhat.com, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, "Uladzislau Rezki (Sony)"
- <urezki@gmail.com>
-Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and
- event file removal
-Message-ID: <20261202210631.556a1ba8@robin>
-In-Reply-To: <undine-1796260833367088696-43c903a19e497330@undined.local>
-References: <20261202162333.168965-1-atenart@kernel.org>
-	<20261202113356.744159fc@gandalf.local.home>
-	<undine-1796260833367088696-43c903a19e497330@undined.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+u96osi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7011F00896;
+	Thu,  3 Dec 2026 02:07:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796263628;
+	bh=DpUZIRCVb57f0CPrKccHz0Go7ycSgcHUqObm51WBnHs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=O+u96osiPLgb0tSrFcrPOFnswRQMide1sO8rLbxiQzo+QaWYMh8QUfvd3spmF9V/x
+	 5vEicbrmdYvLmlpSoqaZktHEN9aziP9oj3xi3varKc7d6PkO+ekD1W8FpK+DPDvQhZ
+	 9vb2clb113SuRwBM/L7IjyO7yWpX0H9WQXUqpC2KM4tIPq5R06UV4VL26gRTX+U9gj
+	 ENpkNfwPI+3wYSerBL5WwDqqajGs8MMtRZA4jrg+svYzixMhYQ5HWU1nBK6BUges8n
+	 fQzTLvci6flq+a0uB3ye/azwlV8nN2aFj7DN6LFeRjA0yFqmtbbs7tn+O8tcOvWfsG
+	 EgjBY5guH04gw==
+From: Yixun Lan <dlan@kernel.org>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Sandie Cao <sandie.cao@deepcomputing.io>
+Cc: Yixun Lan <dlan@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/3] Enable USB and SD for Deepcomputing FML13V05 board
+Date: Thu,  3 Dec 2026 02:07:02 +0000
+Message-ID: <179626343260.1495621.4156333199166387085.b4-ty@b4>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261117054324.1048767-1-sandie.cao@deepcomputing.io>
+References: <20261117054324.1048767-1-sandie.cao@deepcomputing.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,41 +70,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: efmwr4zgomti7r8x19j8cm1obkpwy5fi
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 4A0332E
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18thgjTCw5voKL57fGgEeTmol3avcP97IY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=zlSB+lmzzDn0/8+KdZ5sdGgkBqykrXRuB7kE8+H5uVs=; b=PjQtWXF5dy1lNSc+Ly0J7Su25O/WeTSZggVTtI6EhwdeUvUk0CChpxbmaRKcfsBx88uRdSq1iGa0QqX/T/GSfXj38vgTfZIN3+sJROx8+zAKWN6NekEApSTHThOipeu6Z/Da9G6tyrcq9ys6WxheYI0BD1U640xAc6op6HBud2I=
-X-HE-Tag: 1796263593-340976
-X-HE-Meta: U2FsdGVkX1+/OhgcCGnS/eKwC3ZauW2KmAySGZK6/9lxXV1eebBw4Rk8FTmAMzyxkZpNs55vSGtKinX0FkzAZm3vlzkQCwh+BGV0iw9Fjl88JVKzLBsONiQZtzei9TrelSmGJaAfR5HAy83wfgccPvmQ223lcmBZ6B7utQqvPiIi5cLLQl5/RwN3zemY1GSmdYQPMywTRXCkvqATkzYnMRx8mc5ngNZBpIu30Z+PPaRUeuhDeh9zfpdy95BbcUJ77X4bqHfiL81CwpM4OfFyFoD448pLEuueTfSjvI5JzcIJtA/xXWsxfdbJbjnQmp9MJglcSFeDQAo3P1QjGZnpr/7NS3ykDc0lyUIHJWFREOmfUHcHtBHWF7kSV8B85nk1eegfACj5yRjTMGFTS0gIwA==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 10:20:33 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-
-> On Wed, 2 Dec 2026 11:33:56 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> > On Wed,  2 Dec 2026 17:23:07 +0100
-> > Antoine Tenart <atenart@kernel.org> wrote:
-> > 
-> >   
-> > > Since v1:
-> > > - Do not add back the synchronize_rcu() call and use Steven's suggestion
-> > >   instead (freeing the object after an RCU grace period).  
-> > 
-> > Masami,
-> > 
-> > If you ack this, I can take this and my patch through the trace/urgent push
-> > I'm working on. Otherwise, you can push this through your branch (if you
-> > have something already brewing) and I'll push my patch through my branch.  
+On Tue, 17 Nov 2026 13:43:24 +0800, Sandie Cao wrote:
+> This series updates Deepcomputing FML13V05 Device Tree: Add P1 PMIC
+> regulator tree, add USB controller and USB phy, Enable SD card.
 > 
-> I can pick this but it still has a sashiko's comment.
-> Should we wait for v3 to fix sashiko's comment?
-> 
+> This series is rebased on next-20261116.
 
-I believe the Sashiko comment is a separate issue that could be handled
-separately.
+Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
--- Steve
+[1/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add P1 PMIC regulator tree
+      commit eefefe2fbae8f84f023f77e69026894f08a5b6b9
+[2/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add USB controller and USB phy support
+      commit 019be69ebeb5e52f2a98522b7941ae281710721d
+[3/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: Enable SD card support
+      commit 7b981cdebdf658387f03632b343b78702b606167
 
+https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
+
+Best regards,
+-- 
+Yixun Lan <dlan@kernel.org>
