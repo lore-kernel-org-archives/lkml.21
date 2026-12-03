@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331318;
-	b=erSY5uHPUIXQlG/FLUb/akP8ENiKbDitGzurdDDV7g0hyL9KfbZudbDGlrFcAAnT4s5/
-	 QTp+RCcVmBwDutzgCUVHA8Yw2tLFIJxrY6wWZ/WVS9I+isR6NTunnmKXE14TV/PQH8aWk
-	 6WDLg12VxdHKH1WwwcMbEqlnIY8ZUE/bl0TzLiiryJTPoMmHSu6JoFVpdR351aOl1Xrf6
-	 HF9/BmjvU5KtXOVDj3QFnyTYgHkCAcIRXML4wsmgYtm9a8zJ2xdYuxxrVlzJdsg9Qw4Mv
-	 ZLWRhBNNJNRbFZMpaJ7UjiuDd2s2kVRbnRjPho5ck62FPGabievXZzGqKlRnerdgfAQ==
+	t=1796331322;
+	b=Nd5lYzKzgDiy1ZyPDYzuxL+s5h2KrqHvvtof5MhHtNC/BwM8TzI2RWScJUf4AxQ6caCr
+	 M/TRuWUxN5qCuFqvlw9aDdv+Q+A3brGzrxEc/JVp/wv/IAd/3wVBZKofbcYi5PlydWQjF
+	 ZazT/bym4424EoyNlYEl+jfwA2UMREl43mVt1yOjLKMZ29uWjYQY7m14BrW21NhS5Vz32
+	 4TPWYSra/1QWCbE3tHhpazwAsTkkBWLxZSquaNZKlDpTy8lw3MAR9oDJuQmtcU/hbrD5C
+	 CQtzBrU4gylAvfaV/hKJqPJ/p5aYH9pagSZluG2VxPfq/2ZbwT/THo6+SRGbIYg1RJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QHjYQ2C08ht6g5TdedWQBHiD71GrIQuuo87AlCrXG+U=;
-	b=w+BQI4VVy+B3elMnnrOkPGRhdoC+ADzZTYIZfQTw1SBunbQNTU3rBr8rXqTYhFT4OhyA
-	 RSlOp8eOOryW+xWs+HHK3zyyXzs1E/tvaeYAwm4Pm7aDdSvcZa0i9GQw10okdm9G0cEez
-	 Ynnbl1ho3B2pbgJLbGE+GjF/TtcxZ1xDKN8CVLQPWlbSsxrL+TPCorkwQgasygwtaioow
-	 lgVepFCvJyAmEOfp0Y0YPlhRuMlHp71N6qKVP03yaqFI+f9USSRM/NlndlJNkCWwSAFjl
-	 Dd4d6Jz/bWSZT7IAyoZDf0pD6uzwbPXqoNs97YOnor+NCg0v2+lWiSlTo/yn8Rj0A9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331322;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=AMXfQlGT6b8+g4XrAlaBGklj/XIObIj+wj078JqJgt8=;
+	b=V9i9m0QHVKe8YN7Dzq17ANut05knyy/oMBhPbmS51B5oUxbXJSegTiEwAcIBiYs+TrvN
+	 RJDihSNQDLpx7i+NbM+R3Iq2K+UsfTdfxrvO5ZKzRm+79xW+B85EXdfoOu2sgCTN3p95M
+	 NfrNJKaztXRjeijNDEh8Dw2Tfwv73uWCAT9JYptj94emCKNa3AxZcjxrLLeUmxFB3lrvH
+	 fn6pmlvMuQaEaggEBQ1+VYyLT50T5X6M6zI5OxxBfjhhBxeJHlDaT44Ti1N3Zd56Sy5KT
+	 dDv+3k4U9Jm1aUDI7C/H4h5yO5rbarRwry2pj1xnED/jC71KKScdVv2r3DG6yba9+dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfTnp4X2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dh3XIdqt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE35606A332;
-	Thu,  3 Dec 2026 20:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B34BE606A683;
+	Thu,  3 Dec 2026 20:55:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfTnp4X2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786111F000C2;
-	Thu,  3 Dec 2026 20:55:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dh3XIdqt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F4D1F00931;
+	Thu,  3 Dec 2026 20:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331317;
-	bh=QHjYQ2C08ht6g5TdedWQBHiD71GrIQuuo87AlCrXG+U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CfTnp4X2xVhAlEGKJopg93Cq9VfSjQSQLXbZwctlVj2oVIKBQcMEqSKg9B8Wrruqt
-	 6aNass5WA5gvc6ph6/+qgBCohPt9LPvKysGbM72eeW/uJXB/VGRs9rZnee9lTy5RxD
-	 4Aw6/P4ucx4crPWZYeeLcD8MyPPfSo3F9SZ7VfIZSVU/+eBtof67rNpOOh2Ca7i0o9
-	 UcDBRHC+9dmK3XBNB7P73Vx+Kexv3CIAHvmoYGZXv5wyCchZlzRNudDYPu8m7ZTRMz
-	 XVGuBF4jhd9Q9fn2U2sWedXO5ufRLpIbJUfGqcoswGzuj3YFFeEnTqFK8bfwiX8YaW
-	 GAnQZX9CHUz/A==
-Date: Thu, 3 Dec 2026 20:55:16 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Yosry Ahmed <yosry.ahmed@linux.dev>
-Cc: Sean Christopherson <seanjc@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, David Kaplan <david.kaplan@amd.com>
-Subject: Re: [PATCH 1/2] KVM: x86: Defer IBPBs for vCPU and nested
- transitions until core run loop
-Message-ID: <axHR-j8zG8dx4zAf@google.com>
-References: <20260128013432.3250805-1-seanjc@google.com>
- <20260128013432.3250805-2-seanjc@google.com>
- <lgsgu5rxioy3zt67i6envq45mdvg2y3kxh26aw6qsqeqogbyho@al24pkui5lt2>
+	s=k20260515; t=1796331322;
+	bh=AMXfQlGT6b8+g4XrAlaBGklj/XIObIj+wj078JqJgt8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Dh3XIdqthBo5cjUkRyo95efZKoGt83HjLy+tuKEFs9D6XAYPM3qANsSYOkK1oVBRV
+	 c983Go3OC6R01cJPxdAofvFJ7aI5jlGjORwE1wflmTCB5u+k2t1T3nl5klCHKc4H6A
+	 uS6KrBH42uu6yaRnPfkKVWand+/vHINkllUNxCKStVGS07yoNtgdQY07x0C0TvKDPS
+	 qGSW2JpgsYPl9nJd0LvY+bAg0x3YHDE5jziDzusfF1HaiMaeyZnbXceXhhZYZMep9g
+	 +4QCKbPSN3nkM0tyrtxGgWAk1rW70L1qLGAUembkZH147IlHEKv2KxLe3K7q7JFj8D
+	 21iH94msrsPVA==
+Content-Type: multipart/mixed; boundary="===============8696996266065567612=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,110 +49,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <lgsgu5rxioy3zt67i6envq45mdvg2y3kxh26aw6qsqeqogbyho@al24pkui5lt2>
+Message-Id: <55fd59dbd3965f7d12b18d7fcc2011a5a87046a7310b1c08bd3ca1cbcd9b1895@mail.kernel.org>
+In-Reply-To: <20261203200612.26376-3-mason@kernel.org>
+References: <20261203200612.26376-3-mason@kernel.org>
+Subject: Re: [PATCH 2/3] exit: don't leave stale parent and leader pointers
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
+Cc: akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,tj@kernel.org,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sched-ext@lists.linux.dev,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu,  3 Dec 2026 20:55:19 +0000 (UTC)
 
-> > diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-> > index 8acfdfc583a1..e5ae655702b4 100644
-> > --- a/arch/x86/kvm/x86.c
-> > +++ b/arch/x86/kvm/x86.c
-> > @@ -5187,7 +5187,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
-> >  		 * is handled on the nested VM-Exit path.
-> >  		 */
-> >  		if (static_branch_likely(&switch_vcpu_ibpb))
-> > -			indirect_branch_prediction_barrier();
-> > +			vcpu->arch.need_ibpb = true;
-> 
-> This means that if we run vCPU A on a pCPU, then load vCPU B without
-> running it, we won't do an IBPB. At least not until vCPU B (or any vCPU)
-> actually runs on the pCPU.
-> 
-> My question would be, is it possible for training done by vCPU A to lead
-> KVM into leaking some of vCPU B's state after loading it, even without
-> actually running vCPU B?
+--===============8696996266065567612==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Revisiting this (I may or may not have been bribed), and asking an LLM
-to verify if the scenario I came up with is legit, the findings were
-interesting:
+> exit: don't leave stale parent and leader pointers
 
-> 
-> Basically this scenario (all on the same pCPU):
-> 
-> 1. Malicious vCPU A runs and injects branch predictor entries.
-> 
-> 2. KVM loads vCPU B to perform some action without actually running
->    vCPU B. The training from (1) leaks some of vCPU B's state into the
->    microarchitectural state.
+TL;DR: Released threads now pin their group leader, which may create a
+reference cycle with BPF task-storage kptrs, leaking both task_structs until
+the map is destroyed. The commit message omits this lifetime change.
 
-According to the LLM, this step is a guest->host attack which should be
-mitigated by guest->host mitigations (IBRS/retpoline/...), so this
-scenario isn't feasible.
+> diff --git a/kernel/exit.c b/kernel/exit.c
+> --- a/kernel/exit.c
+> +++ b/kernel/exit.c
 
-> 
-> 3. Malicious vCPU A runs again and extracts the leaked data.
+[ ... ]
 
-> >  		per_cpu(last_vcpu, cpu) = vcpu;
+> @@ -262,6 +263,17 @@ void release_task(struct task_struct *p)
+>  	 */
+>  	thread_pid = get_pid(task_pid(p));
+>
+> +	/*
+> +	 * A released thread pins its leader, which lockless next_thread()
+> +	 * needs. Until @p is released its leader can neither change nor go
+> +	 * away. notify_count < 0 means mt-exec: @p is the old leader, and
+> +	 * must not pin the new one, or repeated execs could build a chain.
+> +	 */
+> +	leader = p->group_leader;
+> +	pin_leader = leader != p && READ_ONCE(p->signal->notify_count) >= 0;
+> +	if (pin_leader)
+> +		get_task_struct(leader);
+> +
 
-However, I think updating the tracking here is a problem.
+Can this pin create a reference cycle between a thread and its leader?
 
-The following scenario is possible AFAICT:
-1. vCPU#A runs on pCPU#1
-	last_vcpu[pCPU#1] = vCPU#A
+Previously the reference to the leader L held on behalf of a released
+thread T was not counted, so L's task_struct was freed once L itself was
+reaped.  Now T holds a usage reference on L until T's own
+__put_task_struct():
 
-2. vCPU#B is loaded on pCPU#1, but doesn't actually VM-Enter
-	last_vcpu[pCPU#1] updated to vCPU#B
-	vCPU#B->need_ibpb = true
+kernel/fork.c:__put_task_struct()
+	/* release_task() has pinned the leader of a thread */
+	if (tsk->group_leader != tsk)
+		put_task_struct(tsk->group_leader);
 
-3. vCPU#B is migrated to pCPU#2 and does VM-Enter
-	last_vcpu[pCPU#2] updated to vCPU#B
-	vCPU#B->need_ibpb = false
+Anything whose release of T is tied to L's final free now forms a cycle.
+BPF task-local storage looks like one such case, since
+bpf_task_storage_free() is only called from free_task(), and
+map_check_btf() allows BPF_KPTR_REF fields in BPF_MAP_TYPE_TASK_STORAGE
+values.  A program that stores a referenced kptr to thread T in L's task
+storage:
 
-4. vCPU#B is migrated back to pCPU#1 and does VM-Enter
-	last_vcpu[pCPU#1] already vCPU#B
-	vCPU#B->need_ibpb = false
+	v = bpf_task_storage_get(&map, L, NULL, BPF_LOCAL_STORAGE_GET_F_CREATE);
+	old = bpf_kptr_xchg(&v->t, bpf_task_from_pid(tid_of_T));
 
-So vCPU#B ends up running on pCPU#1 after vCPU#A without an IBPB. This
-is because the tracking is updated before the IBPB is actually executed,
-and the vCPU can be migrated in between.
+used to be fine, because L's free released the storage and dropped T.  With
+this patch:
 
-Maybe move some/all of the tracking to vcpu_enter_guest()? Not sure.
+T exits -> exit_notify() -> release_task(T) -> get_task_struct(L)
+L exits and is reaped -> put_task_struct_rcu_user(L) -> delayed_put_task_struct(L)
+  -> put_task_struct(L): usage stays >= 1 (T's pin), L is not freed
+free_task(L) never runs, so L's storage and its kptr to T are never released
+T's usage stays >= 1, so __put_task_struct(T) never drops the pin on L
 
-> >  	}
-> >  
-> > @@ -11315,6 +11315,11 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
-> >  		kvm_make_request(KVM_REQ_EVENT, vcpu);
-> >  	}
-> >  
-> > +	if (unlikely(vcpu->arch.need_ibpb)) {
-> > +		indirect_branch_prediction_barrier();
-> > +		vcpu->arch.need_ibpb = false;
-> > +	}
-> > +
-> >  	fpregs_assert_state_consistent();
-> >  	if (test_thread_flag(TIF_NEED_FPU_LOAD))
-> >  		switch_fpu_return();
-> > diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
-> > index 70e81f008030..6708142d051d 100644
-> > --- a/arch/x86/kvm/x86.h
-> > +++ b/arch/x86/kvm/x86.h
-> > @@ -169,7 +169,7 @@ static inline void kvm_nested_vmexit_handle_ibrs(struct kvm_vcpu *vcpu)
-> >  
-> >  	if (guest_cpu_cap_has(vcpu, X86_FEATURE_SPEC_CTRL) ||
-> >  	    guest_cpu_cap_has(vcpu, X86_FEATURE_AMD_IBRS))
-> > -		indirect_branch_prediction_barrier();
-> > +		vcpu->arch.need_ibpb = true;
-> 
-> I think the same question more-or-less applies here, could an L2 guest
-> lead KVM to leak some of L1's state before L1 is actually run? Although
-> in this case it could be harder for any leaked state to survive KVM
-> running L1 and then going back to L2.
+Both task_structs then stay allocated until the map itself is destroyed,
+along with what __put_task_struct() would have released: creds,
+signal_struct, css_set and LSM blobs.  A cleanup hook on lsm/task_free for L
+also never runs.  A long-running BPF LSM or sched_ext program could leak
+this way once per process.
 
-According to the LLM, this would also be a guest->host attack, but the
-same per-vCPU vs per-CPU tracking problem exists. For example:
+The commit message also does not mention this new lifetime dependency:
+holding any thread's task_struct now keeps its leader's task_struct alive.
+Is that intended?
 
-- L2 runs on pCPU#1.
-- nested VM-Exit, need_ibpb = true
-- vCPU migrates to pCPU#2.
-- L1 runs, clears need_ibpb, executes IBPB on pCPU#2.
-- L1 migrates back to pCPU#1.
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47195022171
+--===============8696996266065567612==--
