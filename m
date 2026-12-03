@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269134;
-	b=fqEQkum87OIgKZ1U5x2EsKyTQW7p0021IQmrV0EYUfBXHYGUSKwhYHJgo8oVIpbFg0Lo
-	 jOEvBVXysbswv3izaRkCEBhonfY+zq4F6MX+3hP7ygp8NKyflTfR1C5OqsKwaHNyRvqeS
-	 GYmehPwHlpG4PQUCb+DE2UjUN6Uwegm1LVObugouJlEWRsEwUAc1Pz1wTb9L9rlTUWEoh
-	 RWQdDPE7gJZpMTmyVbCNnOtCYCNtlQ4cHTljRZBB21Dzcskw9srDwQ1CRq4VZNU6t4Vfb
-	 B/ksqMQKIA9WaybulxLL/uH69Dmo297Oih4cU6WVSrsxsifMYAGsvAGSmlNa5DkixCw==
+	t=1796269151;
+	b=Xzzg2pasxAmRCQsHxWE94bpDG0LPa2C9zrILAJrg1fTqD2kT7sgDJlBUg8xl0wr8GQAP
+	 zgj8yB4OCoXiy8KrsG76NEw6Vby8hrbiy2D/zCIDl7RvGjCo/QaqoWhj7TFH7qPJ3VQtd
+	 SClBC08HJk/UyB5j8INNMQqsW2AybVQ5ImvYHF2av+R2QkyZTYuk2JmlS8SkhHEQ2tTB1
+	 BadC8sz6KH7jUDOAuWMnEf8VJY3n0cs5a+N10xdiOvF2XQaXodMqii+BnOOl7RFPOGRSd
+	 pNwXHALZmG6ZkR2fooIj8YECnrwnulOdk2vuDdBkNZWowArhzpIC1wr+Tr2gFs2NYWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269134;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=SJRvK0vNwCGOZhURpa7MMdGPseQj4RxYNWlKKtxViN8=;
-	b=mUk5AUcn6V6k2sQibNnw4nFjPAgCw+YtNcpsaR7ne91pDzgItk33WCXlryCqxyOMVsqK
-	 u6x7UJaDYfYGvvoI/fYS4oN1iSfdvklb3/rXLbd2lACl8mBZP1rmcG+KYWbVbR7JiR9dV
-	 SIOZt9bgT5vApp1/lreBS4RQY+RbhW0WBDL4CKedXgmbO4Z4fjksW2M8hELUwIXajsW0o
-	 6V8f6wHpHHT3oRvarkP+GrLMU5ivl+UNUQXMJWlTeZ0ttHxleWN4/mPIjrcbNKTHZ3mqa
-	 LgkmEQbHFPnsR4XHbPkOnSBaovN+WJ7KD2Pan3Hud5ALcZhz5Po8OwyJsuzBkze3sKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269151;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=blEO32N6p+D18qnZp4Cbyw2MjATQb+MOP28gHLBkiM8=;
+	b=AHYxLO/4z2ha1ft5OdkNSeCewvL1qY9pxRT0kuZBszntmo/DiZAU+t7064+/GxR3COmG
+	 Iwbtp/+i4bNk7JEYnocqpN4tPQyLUoXGgUDqtpCj0dKFTssfX+S5OFrDo9TKN7MZq4V4f
+	 WdX1tjyP7zzE5rGKqIZQ0jsSYCi1Lc7ODqTBCYxssF/Y8TgrdWQvacQL10LyffnnXhvJB
+	 ONq+rtVCpmGLL1bZkm62wGjK/uUgKKUSS01D5jU4bIyAiBs+JTr5abrBoE4PRdo9SaeqX
+	 h7f1RaFRaFFVmZRJEt6Ja5Oz5J6eAHcyK6S6vkbagmL5LA8I7ZyqDdlkVjUeJc+r5SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pj25nhEK;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CA4606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27CA4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pj25nhEK
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso6067528a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 19:38:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796269133; x=1796873933; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SJRvK0vNwCGOZhURpa7MMdGPseQj4RxYNWlKKtxViN8=;
-        b=Pj25nhEKzLPPCH87e1ZF8vu411bSZrE2Xl6OSpZ/1i8r3KoKu0YZyLyVSLpSykBi2g
-         5BGYenK/CuJmjoN8oMvzgKDQryX/vXqlbhiFHu4z6tmVvSDwwIwzNGiaXgL7Hxt2FSA0
-         2T3tHEcfyKboYtmLQWMcVJiGbFbLTJDFIT5cAbPeAou3QAltm+r4RR4JfcPNlAoJOsaj
-         yMTdUH0mnLdD7vVunmmrxZVwS5pkzMjy00P2MjAclT1Bf/34s05O14jT259GayvGez/o
-         IhKP1UisOHVh5vg/ha+CSoeP5iSeQGyYPbmOA/Mo9igcIrNjrYVFEPZXJVZElkPYBBaf
-         aNuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796269133; x=1796873933;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SJRvK0vNwCGOZhURpa7MMdGPseQj4RxYNWlKKtxViN8=;
-        b=EwciVaLd05Bq5smJCiNfAE5+rCSPD5ojoS6rP7u54vNMMuoT/baTqb7RZ2EzoaFqIj
-         a+vLgozeH4ZCCtmpZTHFHwJpiDLVG9PpzLc/TwULd7B8ankhZ3VYDYHueYQwSNuljsdt
-         Z8Asbp2tkgmhr2n7qD+r7H96mPh41w6cYBeNuYs/cc7eqeHWfEuZn4yVtta4OknNKIGz
-         n4tjH6eXdzw0WsYaQACCAxlmg8ocYZxFICkbxAph7kBxqSYNQ1W52ZyC3VHmLiyYvitU
-         anEx+yQrMRezfqZJ6sMCAfX/0HG0aM4orH7aSP/7ocTujf9ppeKkuhJOsKeYFEemNxfo
-         2aSw==
-X-Forwarded-Encrypted: i=1; AL+hErHohQvzOX/wG2BpCSP3ODI0XyQNMIMMD20IRQ2JZ9VMWZWDQYjVs3HYTYx6JJ1XWx9HTjR2ggG4i5x7gNk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8INjHDmDR00ihO7Eg6UY4rvrJPuxBUTRYgwiYBDV0ivuOBhG9I
-	2U6V5xjkliZtyICexGihHFila3LnNi5W/ho7fjYn40K1lFOAkuzeIqV4
-X-Gm-Gg: AZFdTZdWVgKEHSP0PCVFOuv5kba0OOiYI5CQLULeVsxScyGaYvurDpMW2gW5cacBsnX
-	aeaGgkznRu59bXAYcVGoXlphETUYCaNU2Y63luxrE6iv12AyVgvUl91w1FU2cpHfZZIvH1ANe84
-	PfNMscwdT1AnDcZn8JR8716P7LCHjiRkjC0xJaYpnK4kl1dJETfFF2/RWjY2bf8+pyybF3GGSwy
-	Gw4GObmJnHjaVuxL42XUD/FM9mW9t70A2C90Rla915qUm/IBCJ3e7j2aWpoGmE1i14eZeDk/TqA
-	wt0F6ploe4vbp+AzPTLIj0wGlPV3JAB727uMkW+JpU1957Y+Pr4Oe5vwHPJVWQOmCTkTsUZ78sE
-	wcJfyM6lm/d4yB1b0ijVVGe2p4FZRZ5UbqPdgjFnU/3jlm93fC5pREnf3dKadNKFoyP0f5OFy6/
-	79iA7qckdwfpwiZaKoEDaGbwMXGmbllo7wlYEh4vZtEHqGk9Q1vJ+EZYoCKCQ/09Y5xazIgsZiU
-	3+aT+quyst4JForzEc54SiCrKkICoAanystxK/hC2f9rILwH/d7ZUrIVnKIagdpNiu5x+eMyC7n
-	4ts2udckp7zd0wpBdoLK0SqXAYwXBEa8ZNxXHV0gPXiALX50JcIalRcf9bP8JLwPpFzFct7eDn3
-	yXuYie8ss7Wtkle0ORyt/pa3iCVV1AaW+M/2F9mCrTd/LIQ9xmid+qD8=
-X-Received: by 2002:a17:90b:4a88:b0:3b5:29e:11b0 with SMTP id 98e67ed59e1d1-3b5029e14a7mr23086479a91.17.1796269133087;
-        Wed, 02 Dec 2026 19:38:53 -0800 (PST)
-Received: from localhost ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c79a37b1sm2050300a91.16.2026.12.02.19.38.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 19:38:52 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 03:38:51 +0000
-Message-Id: <DNAS9J70GX93.1CVY6I5L2V9I2@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "John Fastabend"
- <john.fastabend@gmail.com>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>
-Subject: Re: [PATCH bpf-next 1/3] bpf: Move bpf_arch_text_invalidate() out
- of pack_mutex
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Xu Kuohai" <xukuohai@huaweicloud.com>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-In-Reply-To: <8eca5da12269d64986653a069f02f07fc15720eb.1796223449.git.xukuohai@huawei.com>
-References: <cover.1796223449.git.xukuohai@huawei.com> <8eca5da12269d64986653a069f02f07fc15720eb.1796223449.git.xukuohai@huawei.com>
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6B9606A32D;
+	Thu,  3 Dec 2026 03:39:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6B9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAB3f5BW5BBrQaVFAg--.18528S2;
+	Thu, 03 Dec 2026 11:39:02 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Nishanth Menon <nm@ti.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Tero Kristo <kristo@kernel.org>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hari Prasath G E <gehariprasath@ti.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] pmdomain: ti-sci: skip unrepresentable power-domain IDs
+Date: Thu,  3 Dec 2026 11:39:00 +0800
+Message-ID: <20261203033900.60325-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,60 +58,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAB3f5BW5BBrQaVFAg--.18528S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZFWkWw4kur48tr47AF48Xrb_yoW8ArWxpa
+	yDta1Svr4kXF4Utay8Ca48uFy7Kayftry7Ca48Gw4jvr1DXryDWrsYqFW29rnFyrW8tF45
+	ZFnIqFy8Zr1q9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9214x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
+	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYx
+	BIdaVFxhVjvjDU0xZFpf9x0JUyMKtUUUUU=
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-On Wed, Dec 02, 2026 at 07:13 AM Xu Kuohai <xukuohai@huaweicloud.com> wrote:
->  	if (WARN_ONCE(!pack, "bpf_prog_pack bug\n"))
->  		goto out;
-> +	mutex_unlock(&pack_mutex);
+The domain count is the largest DT ID plus one. U32_MAX cannot be
+represented by that scheme: it wraps the count to zero, but the list
+still carries the ID for the final table fill.
 
-> +	mutex_lock(&pack_mutex);
+Skip that reference during collection. Valid domains can still be
+registered, and the existing xlate range check rejects a later lookup of
+the skipped ID.
 
-can we invalidate before the first mutex_lock() ?
-Then a free takes pack_mutex once.
-Puranjay posted the same fix in that form, but it slipped through the cracks :(
-https://lore.kernel.org/bpf/20261103142856.463063-3-puranjay@kernel.org/
+Fixes: efa5c01cd7ee ("soc: ti: ti_sci_pm_domains: switch to use multiple genpds instead of one")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+---
+Changes since v1:
+Add Fixes and stable Cc. Skip just the invalid reference rather than fail
+probe after other domains have been initialized.
+Previous version: https://lore.kernel.org/r/20260722041142.95204-1-pengpeng@iscas.ac.cn
 
-On top of the series, core.c compiles on x86-64, but I didn't run it:
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 1ecf398..2a21470 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -1454,12 +1454,16 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 	unsigned int nbits;
- 	unsigned long pos;
+ drivers/pmdomain/ti/ti_sci_pm_domains.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/ti/ti_sci_pm_domains.c b/drivers/pmdomain/ti/ti_sci_pm_domains.c
+index 50898dc43310cf998660cd93e3b9f5488cc827d4..ca7444a5259d67eb55b4dce78729cac7d3e60f09 100644
+--- a/drivers/pmdomain/ti/ti_sci_pm_domains.c
++++ b/drivers/pmdomain/ti/ti_sci_pm_domains.c
+@@ -248,7 +248,8 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
+ 						   "#power-domain-cells",
+ 						   index, &args)) {
  
--	mutex_lock(&pack_mutex);
- 	if (size > BPF_PROG_PACK_SIZE) {
- 		bpf_jit_free_exec(ptr);
--		goto out;
-+		return;
- 	}
+-			if (args.args_count >= 1 && args.np == dev->of_node) {
++			if (args.args_count >= 1 && args.np == dev->of_node &&
++			    args.args[0] != U32_MAX) {
+ 				bool is_on;
  
-+	/* The caller owns the chunks until bitmap_clear() */
-+	WARN_ONCE(bpf_arch_text_invalidate(ptr, size),
-+		  "bpf_prog_pack bug: missing bpf_arch_text_invalidate?\n");
-+
-+	mutex_lock(&pack_mutex);
- 	list_for_each_entry(tmp, &pack_list, list) {
- 		if (ptr >= tmp->ptr && (tmp->ptr + BPF_PROG_PACK_SIZE) > ptr) {
- 			pack = tmp;
-@@ -1469,16 +1473,6 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 
- 	if (WARN_ONCE(!pack, "bpf_prog_pack bug\n"))
- 		goto out;
--	mutex_unlock(&pack_mutex);
--
--	/*
--	 * The bits of this chunk are still set, so nobody can take the chunk
--	 * or free the pack, no need to hold the mutex.
--	 */
--	WARN_ONCE(bpf_arch_text_invalidate(ptr, size),
--		  "bpf_prog_pack bug: missing bpf_arch_text_invalidate?\n");
--
--	mutex_lock(&pack_mutex);
- 
- 	nbits = BPF_PROG_SIZE_TO_NBITS(size);
- 	pos = ((unsigned long)ptr - (unsigned long)pack->ptr) >> BPF_PROG_CHUNK_SHIFT;
+ 				of_node_put(args.np);
 
-This fix doesn't depend on patches 2 and 3.
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+
