@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324424;
-	b=VZxYpWYrM6/U/92UtEZnRr/Bgyr4vLYYCDwwBsOa0ijN4gvv70GIRmsIvHwje7hQBW6K
-	 YEy80Za2vVodZF2fw047gcKqn23T4fAPrCYqU/KCbDgaMbSliOP9I1Q04IZW971iVHQjq
-	 kIFjXICNRTPIpspQnOEkZy+bZljjIjmhPA9Ntia7NJeZOgmhdGmLKuKGYasjeVsj4ogo6
-	 So5GnmVeShCOxukpCVEps+G1CkEEjzW4yl1B9B7eDCOXCjx/NroavrRNdjzTs80+1mMfc
-	 CZnXu5igOx1WRtMZGXdUrkkxSw0f5nD3Z1dd1HKDUtY/UPg41U3DQiR27HONv8QvpEg==
+	t=1796324421;
+	b=jGTyAZ3mCas7Su+O/+ZL0a05Hq155MjbJE//JTL6ZqEisfDYitd5G8w/EaRh5hg3iJNt
+	 FLXdLUVQ7kXHygwU+Ossx4DhNz+4Z6DYmKHmj7QcwJ6bXvgmlINuSZVVd9sLYpYk8VUOR
+	 Sz0ExtgUMz4dU4Bv43juy0RqcbYswu8yTN4TdcbtnGx/fJNhrFjgh7eNnanHlRkjrbtLG
+	 OLJ12z42NVeX99VlTB0AxVaNorXBH+6+hvLq/A7s0S0GS5glID5W8V6ULZcYsFey6aq90
+	 nVM77pCFldehmk9ZDwzhbXOZDWjihqwUkxZjqv4/H43Q12x4WVbqXxRcSDBzNJlt1Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=gONGv3gsH9fWhLfsV9WXqlNhlcgG6dOwTDMps18fivo=;
-	b=R8IWERiu6JYZIclJFLxTKOitd/0FqQyGLpGcqZnx5QjXsnAI6pTa28Q+7WsYwfiijKlR
-	 AcUek/4YjOpeJbCB3NyMoCyyUuBYilKa1c4aJLcZsoTohKi0/sxN93GL14hJ1CFrDrilV
-	 qWkvnoe+6ZVe5WHfkzF6tUlnI+1ylWFsBOY0WT92twzk3M9EEUFhtlmzQ0XgcbtOPv7uE
-	 38XCcvVOojFEiu1cU6hPT7Ofz6TWtbKq9vn9XOg6Hfky2zadRxNINNceIJl//odp0XTyb
-	 L7UISVjN2fwHOf+dHVgNU2xsj52cKjSr6lh7F5rTQ4jVvbwCcHgvp8ATjepkmUEbpBQ==
+	bh=vJSDv58OtcaRWJA0emqCumw2bU6cm/f2IkY3P8QZDbo=;
+	b=3J4oy3T9EeDvdF8KkVaVh6z+us8oT9nu85vJBS37o5WbuB0AkOcZWJMGF/WRfVakJ3yW
+	 l2t/TkEgZ1JRJtTrqLxa3ZgPYwVoeK3RHFGrEIB9bx3AIAQxp4Gdn47uZQRAu0ZOJ00kA
+	 y1FJWmKH2qklo/+45USMMJ2iOBbVxsHiTmRz6JiN7Jfd79OPufXLZuHkGW1bmHfA1A4P7
+	 GysZFVQwAjXfXl+cdIQ7OxH95PsPgVt9rbq/v2a9M5n6hKspN0/Fh91El4W3ynpaJGfyt
+	 ul7x4SrPcUFQN7r2rCbbY/txfcfw1/patGylNTsZuax/v2snH9nYskN3RaS4rIRI0Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nB22P8MV;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J2yO8zdl;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466DE606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 466DE606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A4A606A686
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44A4A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nB22P8MV
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so611545e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J2yO8zdl
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso721405e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324423; x=1796929223; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796324419; x=1796929219; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gONGv3gsH9fWhLfsV9WXqlNhlcgG6dOwTDMps18fivo=;
-        b=nB22P8MVk1TGkQXwLIjOHEyjkqYjw7rzfu8Xbd+7KbfBcA6c6G7fQe418k4RMpByCi
-         CTia0h5PrdEznGw0kkImIB5h+1u242SkDRICixtrNpoaPIFCJNSK0DV2n4XEI57Z5smC
-         y+0HmPVFCP8hZpk71R1fPOxqlRXWPt3apbWKuF0uFO7rNvOasdrk6N3GH9N4ykXm0FP0
-         /t0a8Pe7DjMBvkhjYOAklOlCQ/9jXLbfN44XMxPYkVcLYa28nSd2qpa9mxze3QnGRTXR
-         pEWit2pQ/xkjCClCq1eu3pTSWXwUcRiPnpro+JgTcM6AGCE3LscSvFBYKMJx/DENZ5A4
-         Y/dA==
+        bh=vJSDv58OtcaRWJA0emqCumw2bU6cm/f2IkY3P8QZDbo=;
+        b=J2yO8zdlm9wzsN9mPCCei3rKq/q8WjTYFbo2iPimKBI8IbX7RAG0+yOOKYmhJl3Z37
+         Ls1PfHXyNhadOiOfD/0U787L5QHKdjpaHETxOF4WBy+kzl+KvqEUlbEey4E9Wo6v9SR2
+         5baK+rFt3yqt0jgKt7f8NtU6XhHGs54AW85oiEACa5jaqE90oSlf0cVnjD/D7J75Fyhq
+         F18v3gWX7b+TbBUBmQOY6TT2QnZoYxfj65N7X+SrF+e/whbUYsqKMJWYlln5Ub2o6qUV
+         cown5z7XDiM0Xha/VvLNeAf1uRgXMDsAO2EXdhNWnPMN71iCjAU9MvRpI0glyHDDxf2V
+         dbAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324423; x=1796929223;
+        d=1e100.net; s=20260707; t=1796324419; x=1796929219;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gONGv3gsH9fWhLfsV9WXqlNhlcgG6dOwTDMps18fivo=;
-        b=Iifa+pr53uuMJCbLN6Pn2ZWD5H6ukzmJoiXfR6B+rXbTG+VeFWcupYcI7hDYHrpH5G
-         Z1dCV3AzUzWXRRWlp3ZGuPqfnsBVz/MQg7b9B7FUmNfgFBoPA6fpKb0BSEIb6+i+hdkY
-         fuPM85Fr7S5vyRzH/CK+uSgNQwSrgLoy6neK28mMUvgFGpCbVQwBeq5EAnyEDMC3Vyb/
-         DAdxhIw8YRJkFH4cfvjZo3KnQp3XTEmZBfMhhP7ApGHUNhQmb2DXGnh4HPCfjT2kA9j/
-         dDxmhOXeIqWTywxkje1XSnDOEntQlR4fs/jRLdzdz+EEsTIy2pMteRBhMO8TUL9D+w/k
-         WIzA==
-X-Forwarded-Encrypted: i=1; AL+hErFn0ogPE2WiZhOyPcqDSnFwT4pppcgdUugXAzWSnNXRatZ0naC2evWoQSSdlsj/Dm6e2FmCM5HNPHjCe/o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/eM+gdBw27JQk54CE1CupnPVGcJHO4j4mdF8QNWBzgLq36adlk
-	26XM6o/ogdN5pB8xlHvmqRDfkT4eApxgrLmZMTZyg2ixqgk6sochMXgPdFt2BYtrsDgMXBA6YpY
-	FT19DR2uI9zDjN/GTdsEUKg==
-X-Received: from wmbd24.prod.google.com ([2002:a05:600c:58d8:b0:4bb:73d5:ab38])
+        bh=vJSDv58OtcaRWJA0emqCumw2bU6cm/f2IkY3P8QZDbo=;
+        b=eD3mJQvhCMcdrvBEuLFlXWz87pBLdEBHmnkV0y4M9QIRP2fbsahzhODbK7rdvqw14Z
+         RC6aWxJx4Q/cg8X5Fa1gXqw6zKIMHoUEQqbiY1Xk7HBRw/1w75RTxTAMeifGiOXWvSsY
+         2iPdrx4W/vbv5AK9G66Ga6T5ygimkAYT0ElIclSAJN6L8By3rq5rv8zKKR7Q0n0SSKiX
+         EqrryrzpUKw3BksK8e4EAq3DhiNDcDQl/g/HsuHBoeL4WL+Fyb5tVem/HcHrTgppqUBS
+         3v/2x0vzzlvPjKic9MNJbz9zZlPxNwabnLi5SdzVUiOHYchdC0ZcNgo8RMS+u6FeRz3h
+         iS7w==
+X-Forwarded-Encrypted: i=1; AL+hErGr933WIzBgYBJqtVFmxUzXfoX++vvZEW5OXaVK9EbiP3c5sLLdezJF68CHqFj/SQ3y1thyySPZ7ldlkd4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9FuHlvFey+TTI0hnM9xRIUSlFte5raBe2/geXkbqfK97FNRn0j
+	eaUCHp566Fj8Lf+ox8uvzNNcJBGlb9e+Tp6SJkQuJf/it/iQrU3kWoxDAia0ko8x7gHDFQV+2n0
+	GCOyKR5t6aZAHUGznY/CL0w==
+X-Received: from wmpd38.prod.google.com ([2002:a05:600c:4c26:b0:4a1:e780:89af])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4e4c:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bb88938d2dmr840094025e9.32.1796324422524;
- Thu, 03 Dec 2026 11:00:22 -0800 (PST)
-Date: Thu,  3 Dec 2026 18:59:55 +0000
+ 2002:a05:600c:c092:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bba5e187bamr487496555e9.15.1796324418486;
+ Thu, 03 Dec 2026 11:00:18 -0800 (PST)
+Date: Thu,  3 Dec 2026 18:59:51 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-8-vdonnefort@google.com>
-Subject: [PATCH v10 07/19] tracing/simple_ring_buffer: Add support for
- compressed length
+Message-ID: <20261203190007.2431041-4-vdonnefort@google.com>
+Subject: [PATCH v10 03/19] tracing/remotes: Use kstrtobool for boolean tracefs files
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -91,118 +90,56 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The array length is the total size in bytes of the data for the current
-event. It is possible to compress this value into the event header type,
-which has 28 unused types, saving 32 bits for sufficiently small events.
-
-The compressed length is expressed as a multiple of the ring-buffer
-alignment, 4-bytes by default. Enforce this alignment.
+Use kstrtobool in trace_remote.c where possible. This is more user-friendly
+as it allows a better variety of input strings.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- include/linux/ring_buffer.h       |  5 +++++
- kernel/trace/ring_buffer.c        |  4 ++--
- kernel/trace/simple_ring_buffer.c | 23 ++++++++++++++++++-----
- 3 files changed, 25 insertions(+), 7 deletions(-)
+ kernel/trace/trace_remote.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/ring_buffer.h b/include/linux/ring_buffer.h
-index 649b2276b557..f0e2be7f5cad 100644
---- a/include/linux/ring_buffer.h
-+++ b/include/linux/ring_buffer.h
-@@ -67,6 +67,11 @@ void *ring_buffer_event_data(struct ring_buffer_event *event);
- u64 ring_buffer_event_time_stamp(struct trace_buffer *buffer,
- 				 struct ring_buffer_event *event);
- 
-+static inline bool ring_buffer_event_needs_ext_len(unsigned long length)
-+{
-+	return length > RB_MAX_SMALL_DATA || RB_FORCE_8BYTE_ALIGNMENT;
-+}
-+
- /*
-  * ring_buffer_discard_commit will remove an event that has not
-  *   been committed yet. If this is used, then ring_buffer_unlock_commit
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index a5a0adc934fa..554013a189b9 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -4146,7 +4146,7 @@ rb_update_event(struct ring_buffer_per_cpu *cpu_buffer,
- 
- 	event->time_delta = delta;
- 	length -= RB_EVNT_HDR_SIZE;
--	if (length > RB_MAX_SMALL_DATA || RB_FORCE_8BYTE_ALIGNMENT) {
-+	if (ring_buffer_event_needs_ext_len(length)) {
- 		event->type_len = 0;
- 		event->array[0] = length;
- 	} else
-@@ -4161,7 +4161,7 @@ static unsigned rb_calculate_event_length(unsigned length)
- 	if (!length)
- 		length++;
- 
--	if (length > RB_MAX_SMALL_DATA || RB_FORCE_8BYTE_ALIGNMENT)
-+	if (ring_buffer_event_needs_ext_len(length))
- 		length += sizeof(event.array[0]);
- 
- 	length += RB_EVNT_HDR_SIZE;
-diff --git a/kernel/trace/simple_ring_buffer.c b/kernel/trace/simple_ring_buffer.c
-index 2dddaef638dc..c64d05d5686e 100644
---- a/kernel/trace/simple_ring_buffer.c
-+++ b/kernel/trace/simple_ring_buffer.c
-@@ -220,7 +220,13 @@ static unsigned long rb_event_size(unsigned long length)
+diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
+index 8a1a0c4ea626..bd1b26cd981a 100644
+--- a/kernel/trace/trace_remote.c
++++ b/kernel/trace/trace_remote.c
+@@ -235,10 +235,10 @@ tracing_on_write(struct file *filp, const char __user *ubuf, size_t cnt, loff_t
  {
- 	struct ring_buffer_event *event;
+ 	struct seq_file *seq = filp->private_data;
+ 	struct trace_remote *remote = seq->private;
+-	unsigned long val;
++	bool val;
+ 	int ret;
  
--	return length + RB_EVNT_HDR_SIZE + sizeof(event->array[0]);
-+	if (!length)
-+		length++;
-+
-+	if (ring_buffer_event_needs_ext_len(length))
-+		length += sizeof(event->array[0]);
-+
-+	return ALIGN(length + RB_EVNT_HDR_SIZE, RB_ARCH_ALIGNMENT);
- }
+-	ret = kstrtoul_from_user(ubuf, cnt, 10, &val);
++	ret = kstrtobool_from_user(ubuf, cnt, &val);
+ 	if (ret)
+ 		return ret;
  
- static struct ring_buffer_event *
-@@ -236,12 +242,15 @@ rb_event_add_ts_extend(struct ring_buffer_event *event, u64 delta)
- static struct ring_buffer_event *
- simple_rb_reserve_next(struct simple_rb_per_cpu *cpu_buffer, unsigned long length, u64 timestamp)
+@@ -1151,10 +1151,10 @@ static ssize_t remote_event_enable_write(struct file *filp, const char __user *u
+ 	struct seq_file *seq = filp->private_data;
+ 	struct remote_event *evt = seq->private;
+ 	struct trace_remote *remote = evt->remote;
+-	u8 enable;
++	bool enable;
+ 	int ret;
+ 
+-	ret = kstrtou8_from_user(ubuf, count, 10, &enable);
++	ret = kstrtobool_from_user(ubuf, count, &enable);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1235,10 +1235,10 @@ static ssize_t remote_events_dir_enable_write(struct file *filp, const char __us
+ 					      size_t count, loff_t *ppos)
  {
--	unsigned long ts_ext_size = 0, event_size = rb_event_size(length);
- 	struct simple_buffer_page *tail = cpu_buffer->tail_page;
-+	unsigned long event_size, array_size, ts_ext_size = 0;
- 	struct ring_buffer_event *event;
- 	u32 write, prev_write;
- 	u64 time_delta;
+ 	struct trace_remote *remote = file_inode(filp)->i_private;
++	bool enable;
+ 	int i, ret;
+-	u8 enable;
  
-+	event_size = rb_event_size(length);
-+	array_size = event_size - RB_EVNT_HDR_SIZE;
-+
- 	time_delta = timestamp - cpu_buffer->write_stamp;
- 
- 	if (test_time_stamp(time_delta))
-@@ -272,9 +281,13 @@ simple_rb_reserve_next(struct simple_rb_per_cpu *cpu_buffer, unsigned long lengt
- 		time_delta = 0;
- 	}
- 
--	event->type_len = 0;
-+	if (ring_buffer_event_needs_ext_len(length)) {
-+		event->type_len = 0;
-+		event->array[0] = array_size;
-+	} else {
-+		event->type_len = DIV_ROUND_UP(array_size, RB_ALIGNMENT);
-+	}
- 	event->time_delta = time_delta;
--	event->array[0] = event_size - RB_EVNT_HDR_SIZE;
- 
- 	return event;
- }
-@@ -297,7 +310,7 @@ void *simple_ring_buffer_reserve(struct simple_rb_per_cpu *cpu_buffer, unsigned
- 
- 	rb_event = simple_rb_reserve_next(cpu_buffer, length, timestamp);
- 
--	return &rb_event->array[1];
-+	return ring_buffer_event_needs_ext_len(length) ? &rb_event->array[1] : &rb_event->array[0];
- }
- EXPORT_SYMBOL_GPL(simple_ring_buffer_reserve);
+-	ret = kstrtou8_from_user(ubuf, count, 10, &enable);
++	ret = kstrtobool_from_user(ubuf, count, &enable);
+ 	if (ret)
+ 		return ret;
  
 -- 
 2.56.1.915.g69d5ec7298-goog
