@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309801;
-	b=bWvAWOGybfBjiU8Tn1OCZtoDcloZHjhWYo54DAGkFpjBNQiSfFHJ4JDlroqG+NBJgtPQ
-	 +0dP/YRJy4RFAYpLenDO607iWh4EPgFFuendqj0Y/S6Q7YPFEMHkT3bFR2uwtfOA+u3GJ
-	 mGiXbRpTURQvLjeDq2JhwTVvAna1yQNnHA9zHtHYh9xcU4lfCoaD2RudWPdLif448og8S
-	 m6kAPrT3nhdMMZtTUUg2yxjwm+NyNvp5prUVcQWkHYv9nEcyUXgAm5w81XK62Ahl+8aXV
-	 wobRdZlD5ysenf+TX+8E8r7xlEBI4TxbY1Q7GRfV5fsJH5otVVM4/poZwY5FYL4Whfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309801;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:References:
-	 X-Lms-Return-Path:To:Date:Message-Id:Content-Type:In-Reply-To:Cc:
-	 Received:Content-Disposition:From:Subject:X-Original-From:
-	 Content-Transfer-Encoding;
-	bh=0NrVvtL+KEyNjegytJS9pxOjxu4S2OKiBr/CisU3c4I=;
-	b=3d9G0i3Kxzv0G7JGH7EK2oin96GWGrEGhvn/fbRUTBiKGUO70JKse/B7makz8PdSgOet
-	 p+UqA0zC9Gk3c37ksCtsdppTydvUzIfh3uGOD82HBTO+8KI+NIIgKV6RucKAgj2qN3wVj
-	 PQou3k7yHYfVfDu6J6VeDbsqLi5m7kHqGBUkCi8ohnVBuWgCk0iH4RLGCKXdVKGgmw3xa
-	 5T+l/HCOoCenG52W/Zg6Y0buzLUgCiV4eejVhviBEvfHXKErTX2crO2NFJztMRMYPKBsn
-	 aPxtmSIuAomCdpvR2DZbowADpmtxvCrWQPVU/PdfJDuHNqAKjeB7V76KQ4+iX4Foirw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=M+w1NLrS;
-	arc=none smtp.remote-ip=209.127.231.55
-Received: from va-2-55.ptr.blmpb.com (va-2-55.ptr.blmpb.com [209.127.231.55])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796309808;
+	b=VQg8+LrwAGTl61Jw/brqpoNcQuxKLMWTtXL/qRUxTCJoqWJKjVyLdK+JJHGtzeVd/FLg
+	 +HcDjUUDpYnubj0mQrkr52frpuImf9c4LPAzPKZa26iPISaCYgsH7xpHwXukaoLfbXp0J
+	 EeL+vWHn7CrTvh1uw1oQzHoBTwRtSabMKeIqf0D3afLSU+j0lCWpy67vhSPXrggT6WhFV
+	 7DPS+wdROkLHMau51y3LBYeOX/jJEiEJP+Koq5/YhkatwsN/WPIIbKeR+jU+RocyJxXeK
+	 /SRBpt8VodSlOVGppV/LkwdVwQGN0JsaRv4TCCJn1D8bKrjO8/2kHF2XYtihsYVFEDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309808;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
+	b=IEZsUaRS4F/1Mej/oY+inpzbeQJ9NO/Vp6cQIcIpAIMYLNTWtnMK1fYRGAwIpucYbXwc
+	 hP2g66Q9nt6EjuB/f0cYHZT4uLaSmLY9xMWNesJmq0j/f/wwj8eVCIxaTb6Ca7m5W5Cd0
+	 m6ge7rCs6HmpNwuaef26ljloAGG5iB20jbfdIH5eWcg7UvTouta509A4Li2F9OJsBNu6b
+	 thXF+GvNR6BpdKvGUwMGkGD9JJJEVp+MKL6KG15VsWWJTuHMp1/2kkkROQD4mFmvRdr2U
+	 JWgN2qKD1tGbxakI1Exf1ZN8EiPPNksfLXyXNX0Rs1VFud6P9v6xoWSGON1SogtXhvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gdmy6HJK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F965606A33E
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F965606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A741606A322;
+	Thu,  3 Dec 2026 14:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A741606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=M+w1NLrS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796309790;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=0NrVvtL+KEyNjegytJS9pxOjxu4S2OKiBr/CisU3c4I=;
- b=M+w1NLrSf9OC4keYDanudKGw4U7KAmj6QJk55TbyjR7NuJcLJRbqZygLkkHq/QALZOg/Km
- aowQkCJzf+Cr3Yw4+l+zhbtUy1dRsE9Apiw8XOy87g4nlmRThvRB8fdCdzE2ANDzypp27n
- 8aO6sL/m3qQtYepj9FZHcmE9idP2GveuehG4ygtNno6QvQM3fNqxLaOtHaN0LuAv7RwmT2
- nEYIwV60WwVyusj436vTCArcAEWgQvmOtMFtUO2nLLR1FpEtPx5MPFELreAHvx39sB6KN5
- iRztTnzaJVJ3UV1jfTgvLw1Okoo0nGr0U4DpYeuuHSKCp5yQUAQpGW7TqEdABw==
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gdmy6HJK
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C67E8201923;
+	Thu, 03 Dec 2026 15:56:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796309800;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
+	b=Gdmy6HJK+9yKsAucvpLMLOiOti8hEsqXFK+MKxYBJj92LKxGVGoZabh18zXMeccJ/gJKqp
+	kB8Xghexm/008y/sZfwAG326+Q+k1g2KM1u5AM6+y02eTxM+qDR9MSdoX+lmzYhwPN1/oI
+	Wm7Fjh8qcdhMH34agOTU9SagCf1mHmuYkUiA/ccchTQoBlCKakXQd7667pCqTQvldjhTm2
+	BR6SSYIvy5thgHJWLv7A1VALk+atQgdOsvHTbawcKk2QMd6oaDKFMepBtPPK9BEGSqHzAH
+	yJH0f3qD/wijhGis885TUugzUUKh4iVtZUqI9AvviKysUpS9V3gaZrYmgpIqQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796309800;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
+	b=QVMu3CkLllTiFb2Qf+wITTaufISOBWZS9t3mzupAG0KxBTHe+SfVb+xLNre83/AUXxbo53
+	3+CrjOTclAWeY7jEiKgLm9p4hIaKJV4+d7Vfc8PTDkwL85QaSD78lx21h8uKet0NjcPna1
+	pxsCHMOe9N8d7ssVYvC87ofzPRquvos+Sgwwh6iJu9fQoyfejD2Fjqp5PQfZXFPbA3dvHg
+	xsZqoUjVYlFmjhGXL4eONpCpiNr1OTbhJ7vI/pZ8HS5clJZJdBIV3QgsbquOGTozN1Rz2W
+	n4BchH10NLwAlXVa0eYyJidoaFEHfYFET8+m61Oq+Qy6nYf23bY8WuZQ/7qyfg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796309800; a=rsa-sha256;
+	cv=none;
+	b=MZFnmNEblmMRl2lJOXGU4BpJs/LzlDOWcGAR87AUYvG2vL1wwTzCqNhjr/KHaQLS8R5Vq1
+	VBZsEQM7g8dSsLvpLoZagiCYOOqGZXZh+dlSqocjBchlMKTJgIlgIrrJXW8LSBPu86z9ZN
+	BINQGyjT7YygUtvy1WR91JMUNC2KjzmzIY8P2+3ZckzweIYFfdVtj1Yipp9ULh4J5cG46I
+	IAU2oO0xKb4YQP+DyBK2kp2B4YmMu12BZbybr5SRF82+1EHzcXL5L3AuwLK3foy0cog9hP
+	G6ba86QpLszFitKv9VLd7hsFlKuEK8JUHwjM2fAcZmt8UzmvptfHV2Z7ITvZ2A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+Message-ID: <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
+Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
+ bmasney+clk@redhat.com, 	jbrunet+clk@baylibre.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, 	andersson@kernel.org,
+ konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, 
+	gregkh@linuxfoundation.org, daniel@riscstar.com,
+ mohd.anwar@oss.qualcomm.com, 	lorenzo.bianconi@oss.qualcomm.com,
+ fabrice.gasnier@foss.st.com, 	alexandre.torgue@foss.st.com,
+ marex@nabladev.com, 	changhuang.liang@starfivetech.com,
+ linux-clk@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 15:56:40 +0100
+In-Reply-To: <179630588443.3767986.11954138491151588195.b4-reply@b4>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+	 <20261201160810.2422466-4-elder@riscstar.com>
+	 <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
+	 <179630588443.3767986.11954138491151588195.b4-reply@b4>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,120 +102,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261103070122.1208383-1-robertpang@google.com>
-X-Lms-Return-Path: <lba+26b11831d+9361b9+vger.kernel.org+colyli@fygo.io>
-To: "Robert Pang" <robertpang@google.com>
-Date: Thu, 3 Dec 2026 22:56:26 +0800
-Message-Id: <axFp0eAJM6Z04MEn@studio.local>
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <20261103070122.1208383-1-robertpang@google.com>
-Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, <dongsheng.yang@easystack.cn>, 
-	<mingzhe.zou@easystack.cn>
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Thu, 03 Dec 2026 14:56:28 +0000
-Content-Disposition: inline
-From: "Coly Li" <colyli@fygo.io>
-Subject: Re: [PATCH] bcache: allow more bucket reclaims during garbage collection
-X-Original-From: Coly Li <colyli@fygo.io>
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
 
-Hi Robert,
+On Do, 2026-12-03 at 14:51 +0100, Jerome Brunet wrote:
+> On 2026-12-01 18:11:39+01:00, Philipp Zabel wrote:
+> > On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
+> >=20
+> > > Define a new auxiliary device driver that manages resets implemented
+> > > by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
+> > > device, which will bind to this driver.
+> > >=20
+> > > The reset controller uses two registers to control a set of 13 resets
+> > > that can be asserted or deasserted.  Only a subset of the resets can
+> > > currently be managed.  The I2C and PCIE resets treated as CRITICAL,
+> > > meaning their state should never change (and any attempt to do so
+> > > results in a warning).
+> > >=20
+> > > The MMIO region containing the two control registers is mapped by
+> > > the clock controller driver, and passed via the auxiliary device's
+> > > platform data.
+> > >=20
+> > > The reset driver should normally be present whenever the TC9564 clock
+> > > driver is enabled, so have the COMMON_CLK_TC9564 config option *imply=
+*
+> > > the reset driver's config option, RESET_TC9564.
+> > >=20
+> > > Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+> > > Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+> > > Signed-off-by: Alex Elder <elder@riscstar.com>
+> > > ---
+> > > v4: - This is a new patch containing a new auxiliary driver for the
+> > >       reset device.  This code was previously included in the clock
+> > >       driver.
+> > >     - Checking for attempts to update "critical" resets is no longer
+> > >       done at assert/deassert time.  Instead, the reset controller
+> > >       defines a new fwnode_xlate callback to check it at "get" time.
+> > >     - The spinlock used to wrap read/modify/write updates to the
+> > >       reset control registers is now handled by guard().
+> > >=20
+> > >  MAINTAINERS                  |   1 +
+> > >  drivers/clk/Kconfig          |   1 +
+> > >  drivers/reset/Kconfig        |   7 ++
+> > >  drivers/reset/Makefile       |   1 +
+> > >  drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++=
+++
+> > >  5 files changed, 200 insertions(+)
+> > >  create mode 100644 drivers/reset/reset-tc9564.c
+> > >=20
+> > > diff --git a/MAINTAINERS b/MAINTAINERS
+> > > index aa52ede9a1aa3..8fe319f72eace 100644
+> > > --- a/MAINTAINERS
+> > > +++ b/MAINTAINERS
+> > > @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qua=
+lcomm.com>
+> > >  M:	Alex Elder <elder@kernel.org>
+> > >  M:	Daniel Thompson <danielt@kernel.org>
+> > >  S:	Maintained
+> > > +F:	drivers/reset/reset-tc9564.c
+> > >  F:	include/dt-bindings/reset/toshiba,tc9564.h
+> > > =20
+> > >  TOSHIBA WMI HOTKEYS DRIVER
+> > > diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> > > index a3d89c55f17a5..c78c5a817adec 100644
+> > > --- a/drivers/clk/Kconfig
+> > > +++ b/drivers/clk/Kconfig
+> > > @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
+> > > =20
+> > >  config COMMON_CLK_TC9564
+> > >  	tristate "Toshiba TC9564 clock support"
+> > > +	imply RESET_TC9564
+> >=20
+> > I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
+>=20
+> That was my suggestion Philipp. Both are Ok Kconfig wise
+> The idea with imply is both reference are on single side
+> Both Kconfig and driver string are on the clock side.
+>=20
+> With default, the Kconfig ref in in reset while aux driver
+> reference is still in clock. It feels a little less neat to me
 
-I started reviewing this patch 2 days ago, finally I have a conclusion
-on this patch.
+If you're fine with this, I won't object. I just got triggered by the
+optics of a "reset:" patch touching drivers/clk/Kconfig. Because of the
+shared dependency on patch 1, I expect this patch to go through the
+clock tree anyway.
 
-I would NACK this patch. Let me explain.
+> The reset needs to select the AUX BUS though
 
-Commit a14a68b76954 ("bcache: allow allocator to invalidate bucket
-in gc") gives the bucket with zero b->pin value a chance to be re-
-used before the gc thread finishes, it is fine.
+Agreed.
 
-But this patch changes the 1 bit reclaimable_in_gc flag to a 8 bits
-value, it means before the gc thread finishes the whole run, this bucket
-has chance to be reused for multiple times.
-
-In the worst case, if I/O load is high and most of buckets are occupied,
-only a few buckets can be invalidated and reused where btree_gc_start()
-calls bch_can_invalidate_bucket(), then this small group of buckets will
-be repeatedly reused much more frequently than other buckets on SSD.
-
-When this senario occurs, the patched code will introduce a regression
-on wear leveling. The unpatched code works fine without such potential
-regression.
-
-IMHO the root cause is current gc is too slow. I am thinking of work
-on a parallel gc by multiple kthreads. It is necessary for larger and
-larger SSD capacity nowadays. Let me try to improve this after finish my
-current bcache size online extension stuffs.
-
-Thanks.
-
-Coly Li
-
-On Mon, Nov 02, 2026 at 11:01:22PM +0800, Robert Pang wrote:
-> In patch a14a68b76954 ("bcache: allow allocator to invalidate bucket in gc"),
-> reclaimable buckets are added to the free list for the bucket allocator
-> at the start of a GC cycle.
-> 
-> However, once these buckets are allocated, they are no longer marked as
-> reclaimable until the GC cycle finishes. Under heavy loads and frequent cache
-> updates, all reclaimable buckets can be exhausted before the GC ends, causing
-> the allocator to wait and stalling incoming I/O.
-> 
-> Address this by allowing reclaimable buckets to be reclaimed during GC up to
-> the number of generations left before BUCKET_GC_GEN_MAX.
-> 
-> Signed-off-by: Robert Pang <robertpang@google.com>
-> ---
->  drivers/md/bcache/alloc.c  | 3 ++-
->  drivers/md/bcache/bcache.h | 2 +-
->  drivers/md/bcache/btree.c  | 5 +++--
->  3 files changed, 6 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
-> index 3ec240ec685d..959d753e7cf6 100644
-> --- a/drivers/md/bcache/alloc.c
-> +++ b/drivers/md/bcache/alloc.c
-> @@ -141,7 +141,8 @@ void __bch_invalidate_one_bucket(struct cache *ca, struct bucket *b)
->  	bch_inc_gen(ca, b);
->  	b->prio = INITIAL_PRIO;
->  	atomic_inc(&b->pin);
-> -	b->reclaimable_in_gc = 0;
-> +	if (b->reclaimable_in_gc)
-> +		b->reclaimable_in_gc--;
->  }
->  
->  static void bch_invalidate_one_bucket(struct cache *ca, struct bucket *b)
-> diff --git a/drivers/md/bcache/bcache.h b/drivers/md/bcache/bcache.h
-> index ec9ff9715081..daae5ac5ffbc 100644
-> --- a/drivers/md/bcache/bcache.h
-> +++ b/drivers/md/bcache/bcache.h
-> @@ -200,7 +200,7 @@ struct bucket {
->  	uint8_t		gen;
->  	uint8_t		last_gc; /* Most out of date gen in the btree */
->  	uint16_t	gc_mark; /* Bitfield used by GC. See below for field */
-> -	uint16_t	reclaimable_in_gc:1;
-> +	uint8_t		reclaimable_in_gc; /* no. of times reclaimable in GC */
->  };
->  
->  /*
-> diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-> index 27a129d47d0a..fc167868c814 100644
-> --- a/drivers/md/bcache/btree.c
-> +++ b/drivers/md/bcache/btree.c
-> @@ -1742,9 +1742,10 @@ static void btree_gc_start(struct cache_set *c)
->  
->  	ca = c->cache;
->  	for_each_bucket(b, ca) {
-> -		b->last_gc = b->gen;
->  		if (bch_can_invalidate_bucket(ca, b))
-> -			b->reclaimable_in_gc = 1;
-> +			b->reclaimable_in_gc =
-> +				BUCKET_GC_GEN_MAX - bucket_gc_gen(b);
-> +		b->last_gc = b->gen;
->  		if (!atomic_read(&b->pin)) {
->  			SET_GC_MARK(b, 0);
->  			SET_GC_SECTORS_USED(b, 0);
-> -- 
-> 2.56.0.398.g882cbad275-goog
+regards
+Philipp
