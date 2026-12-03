@@ -1,66 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305239;
-	b=xv5ZGZEgBYnwXZXTtr5Z4QGc0GKXCJQRiySQO56udgGLNJh8QzwnO+WsalG46HDY32IV
-	 EG7XcK1TfUiWMyP2dKmohSZZtx/RAGtHCc+Mje5TuuBTAVptB8VEACMqED0vqm0PPnMW9
-	 TuBvaL+Wcd257l3v0FFMMdPJmd8PzIxdGvExM+bkRax+C0QRbf0W+SPwdimA/att2Le4m
-	 APFbM40+jYB/DxBcnpw4zV4RmKbWwCagR4XfkNzxpuCdZpdc4jp7MzTVRFFVxq+61WOzW
-	 tD/FecZApnSngX0g+7Q7QMgrAaIIuAMaDe//OoMASPbJ+jfskFm2QIeRvLuYwME+q5g==
+	t=1796305236;
+	b=SUvZ/Ln1vc6qFBmVmE0AG1ZmxMZekidIzNnXEFm/qUEK0Z11sA19yPyNYIEEpj8OYzeT
+	 ZDmFN2sSWpKJPhcE/sHSEFqq42JDOPxpQUVYO3Es0O+uvbM4LXtxHtR5Mca7Y4FqXm+oz
+	 RFFa/VRQSmhG+Gy3M5IEhhjk0/NJFgKdsT7hcv5Mi3MUAMbYfrqN/LQLVADsk7iSX466X
+	 sZ3ZEZWs7nXJtvdLpkADS+2vCw0l7wrDYclBTldCAr32IOblBlA5SyBiauaQ8myKX1JJg
+	 M2dzYAjSnsCzSZ3RKYxHJ24OkOfJtyqI3ewopa6nHJjtNRYyodyPNfjvVeEdkAFFmGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305239;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n0y6V1MmnVusAFACdstj5d+CgJEpAIAtlI3N9KG+zUc=;
-	b=O5waKnlFROnfmynvHMhwnYxAXKJQH5A7m9uy/s4jQqmcdkquUmPGU8NyfYAIN7FL2R/m
-	 aGztZEIZW2Z8KC12UVkGFh16q/TsRa1flDAaAW7Kfn3q4du6EsHuCpKE2YXePlpnU7zfD
-	 96Nloc8CGKzOEHjOePx7w6cHidfbqHBR9Ibd5GVr+2qr4lOj/zwyEQ1Y4+kooOzM/1uvS
-	 AB4ZOxRyywx7/FauSu+AFDq6MYTYUBzulxGSH+lXqaODaEIAofDYggH+dtvA5BUg49g9D
-	 Uo8MrRmCvRkX0ln/W2k3wuVtSLpgwwRRAvQ9RxHDHMlYZN4buzfJ3mlqs0Vhaozoyjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305236;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=Vdh63vGYem7q6ab7/rLqhGnzI/dYak6h8dHj6RawYh8=;
+	b=tBtCEBTCJTs/OktOXgZ2tQ48nm/8XKxFsmrsb/Dyf6FBLHUr7gn1sryAjaGJQOT49zts
+	 YyybdkkuclxHAn4i578NfhMWJYIrkFJkegXeqczEPUH43xppWHmjFwKvB2dFdwVLD2JBN
+	 ntTmvqofxofNrCrBn/9yOlAH73+/KzavqpQUYZKWv0holVcYPqxeiY/J22Ge6M4VZHD0K
+	 VCgDBzEn/zmWvxyKrJ+B02QoETt4jn8XJygtWiB4OiWkfTklTBtd4pp6R9rLgUvYo/2EC
+	 nb3Gns/fMOMj1UW2GaqKqUsp+XqTq5pHnjUBy5csrT8aZSN5N4/1NImydPgnQKjkhZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjE23RSd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD68606A32D;
-	Thu,  3 Dec 2026 13:40:39 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ed8mp79X;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78B17606A332;
+	Thu,  3 Dec 2026 13:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B17606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjE23RSd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54F81F0089A;
-	Thu,  3 Dec 2026 13:40:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305239;
-	bh=n0y6V1MmnVusAFACdstj5d+CgJEpAIAtlI3N9KG+zUc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WjE23RSdun1I/d1W9l1jz9yWrzMvRCfGAt73Ym4HIieeGkAKpafHq7J4PTeWu2JCV
-	 Cx4+fpIieK3dQKTDSJWZEEQT4vqF11BBMsNuWxQ5OWbZ3KiLZX9hO8K1JptXrqaBKI
-	 k8mNy9vUhPv38nXHljU5gHgQqWCgPGhI22l/ma1Vq+UG3HExQizvcayXD6A2MtwHCS
-	 Vc/vr+zWj846wg/WejcsltTvAKG1jWeA8vmqZm/AWjmhGfXQ6VKZXI2N5j6wyqOPLt
-	 s9KtK5INN7fheoKD1UA+dqS4jvUF0w7kXX/w49t5E2mwFOj0Mc9qfFhTrz6Nj7Pirw
-	 JDJkI3M0IFKDA==
-Date: Thu, 3 Dec 2026 15:40:28 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Pankaj Gupta <pankaj.gupta@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
-	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
-	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>
-Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-Message-ID: <axFxTGjnrzmpWVLx@kernel.org>
-References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ed8mp79X
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 168BB1570;
+	Thu,  3 Dec 2026 05:40:32 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2E24C3F7D8;
+	Thu,  3 Dec 2026 05:40:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305234; bh=CcrvxayfpmTS89sLncwCozbzMAYlVnI0Al0l1srWlR0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=Ed8mp79XAjTy6P/8cidq1e+IcdK3iIhRNdRdES4X7h6A9W+iwRJ+baktTzAA3mazW
+	 OXHdvqRz2UxUPhw5ZxLGomfBLGM/qh7N7xwr39v0NN411XjodIm/y7rQPkBk2S/CcC
+	 8kxTOq41Dzzir9REH/OIUwwyAul7kN8EQAcmALEw=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Date: Thu, 03 Dec 2026 13:40:07 +0000
+Subject: [PATCH v8 02/22] EDAC: ghes: avoid traversing the GHES device list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,71 +55,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203113547.250526-1-pankaj.gupta@amd.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-2-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=3077;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=CcrvxayfpmTS89sLncwCozbzMAYlVnI0Al0l1srWlR0=;
+ b=plvvkYtrIX/nKKOHwPJU4PAupV7m3QkZBVckyPtaPazvrcMfa78gxXVED8OMj4veBwLcWtAAX
+ Q8U0JVjOiaXBL/e4Yja5MpqX8g4LHjCJ6wqrRMZye9P1v9U+uJ+eWaa
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-On Thu, Dec 03, 2026 at 05:35:47AM -0600, Pankaj Gupta wrote:
-> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
-> memory bitmap before the command line is parsed. memmap= and mem= edit
-> the E820 table only afterwards, so the two no longer match.
-> 
-> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
-> touch a memmap= hole, which is not mapped, and crashes the guest early
-> in boot. TDX accepts by physical address and does not fault.
-> 
-> Making the bitmap follow these options is not feasible in the current
-> design, as a unit cannot be half accepted. So document that these
-> options are best effort.
-> 
-> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
-> Suggested-by: Ard Biesheuvel <ardb@kernel.org>
-> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
-> ---
->     v2: 
->      - Document mem= and memmap= as best effort, as suggested by Ard,
->        instead of describing the unaccepted memory bitmap.
->     v1: https://lore.kernel.org/all/20261125120301.223907-1-pankaj.gupta@amd.com/
-> 
->  Documentation/admin-guide/kernel-parameters.txt | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index dce9b8f3ae98..9636e662fed1 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -3930,6 +3930,10 @@ Kernel parameters
->  			in above case 3, memory may need be hot added after boot
->  			if system memory of hypervisor is not sufficient.
->  
-> +			This option is best effort and may break the mutual
-> +			consistency of the various memory descriptions provided
-> +			by the platform firmware.
-> +
+ghes_edac_init() and ghes_edac_exit() walk the global GHES device list
+without the mutex used by GHES probe and removal. Concurrent device
+removal can therefore invalidate an entry while EDAC is traversing it.
 
-I'd move it out of x86 part to [KNL,BOOT,EARLY].
+GHES EDAC exposes one logical memory controller and receives reports
+through the global GHES notifier chain, so it only needs one GHES device
+as the parent of the controller. Find a device bound to the built-in
+GHES driver through the driver core and retain the device reference until
+module exit. This removes the EDAC dependency on the lifetime of struct
+ghes and the associated list entry.
 
->  	mem=nn[KMG]@ss[KMG]
->  			[ARM,MIPS,EARLY] - override the memory layout
->  			reported by firmware.
-> @@ -3971,6 +3975,10 @@ Kernel parameters
->  			Example:
->  				memmap=100M@2G,100M#3G,1G!1024G
->  
-> +			This option is best effort and may break the mutual
-> +			consistency of the various memory descriptions provided
-> +			by the platform firmware.
-> +
+Reported-by: sashiko-bot@kernel.org
+Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
+Fixes: 802e7f1dfed7 ("EDAC/ghes: Make ghes_edac a proper module")
+Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+---
+ drivers/edac/ghes_edac.c | 38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-And here I'd mention that other memmap= variants are treated the same.
-
->  	memmap=nn[KMG]#ss[KMG]
->  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
->  			Region of memory to be marked is from ss to ss+nn.
-> -- 
-> 2.34.1
-> 
+diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
+index d80c88818691..df36b3b9d8dd 100644
+--- a/drivers/edac/ghes_edac.c
++++ b/drivers/edac/ghes_edac.c
+@@ -15,6 +15,8 @@
+ #include "edac_module.h"
+ #include <ras/ras_event.h>
+ #include <linux/notifier.h>
++#include <linux/device/driver.h>
++#include <linux/platform_device.h>
+ #include <linux/string.h>
+ 
+ #define OTHER_DETAIL_LEN	400
+@@ -57,7 +59,7 @@ static DEFINE_SPINLOCK(ghes_lock);
+ 
+ static bool system_scanned;
+ 
+-static struct list_head *ghes_devs;
++static struct device *ghes_dev;
+ 
+ /* Memory Device - Type 17 of SMBIOS spec */
+ struct memdev_dmi_entry {
+@@ -505,7 +507,7 @@ static int ghes_edac_register(struct device *dev)
+ 	return rc;
+ }
+ 
+-static void ghes_edac_unregister(struct ghes *ghes)
++static void ghes_edac_unregister(void)
+ {
+ 	struct mem_ctl_info *mci;
+ 	unsigned long flags;
+@@ -541,32 +543,34 @@ static void ghes_edac_unregister(struct ghes *ghes)
+ 
+ static int __init ghes_edac_init(void)
+ {
+-	struct ghes *g, *g_tmp;
++	struct device_driver *drv;
++	int ret;
+ 
+-	ghes_devs = ghes_get_devices();
+-	if (!ghes_devs)
++	if (!ghes_get_devices())
+ 		return -ENODEV;
+ 
+-	if (list_empty(ghes_devs)) {
+-		pr_info("GHES probing device list is empty\n");
++	/* GHES is built in, so the driver cannot be unloaded. */
++	drv = driver_find("GHES", &platform_bus_type);
++	if (!drv)
+ 		return -ENODEV;
+-	}
+ 
+-	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
+-		ghes_edac_register(g->dev);
+-	}
++	/* All GHES sources share one logical EDAC controller. */
++	ghes_dev = driver_find_next_device(drv, NULL);
++	if (!ghes_dev)
++		return -ENODEV;
+ 
+-	return 0;
++	ret = ghes_edac_register(ghes_dev);
++	if (ret)
++		put_device(ghes_dev);
++
++	return ret;
+ }
+ module_init(ghes_edac_init);
+ 
+ static void __exit ghes_edac_exit(void)
+ {
+-	struct ghes *g, *g_tmp;
+-
+-	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
+-		ghes_edac_unregister(g);
+-	}
++	ghes_edac_unregister();
++	put_device(ghes_dev);
+ }
+ module_exit(ghes_edac_exit);
+ 
 
 -- 
-Sincerely yours,
-Mike.
+2.43.0
+
