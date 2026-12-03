@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796335277;
-	b=nmRYBCZrBd4bcMwQkmMWsPca1P2Wh8IlZz9eA2iGRhmvpO9wsqsHE9YR/sdqNiZJcpDK
-	 ATqKF2+6RsA6C7KIBPAnndt1GdonWAHrVPfwhFfH4LKhlQyBZWrN5CoKZ89RevAMjMFic
-	 bnIgDPaWtuqvv2P9Ru0Zvn/coVy7yfxmdjD44onhQcyhIxJuSfJSXvTV3ZEo3pd8fBNiU
-	 RFgtUF+TMvv+F54HVXoDT11KlRjO3Mxa4e1kUmgl49XHYkzGpIc8O+ULbB4xhCpauhUIP
-	 jAJxoDw4HTwQiQ/dHM4K2EgzJVnS/d4M4I4521CyXoR8tRr+os5qviJZ1V5wKcJyODw==
+	b=XRZhlnqpyYu7TM7j7Zo+G2kKzktAn/Sp3iRnsLMCOSYd36W1RKOKw6Hh+eE8gIVuOUWN
+	 R9lXm83VK8AAM95kw3iw8mvsrVhGkLBmtHwdy35HJMzMo6VRBcxKVyJw+KTK3uRXZkW8j
+	 hYBWtn1CjqHFwFzlHOFWBad4JE9Gtkloz0UintgNXiXeqhbqbBcHIykC4uHdIvXsqO9cP
+	 L5Xs4rzpvR/dhlL1vr8tuPvHVwlw1mc+RSNv5V0+BlxHi2W0b7uefa5Q4UNi7BT+KKHYW
+	 rdYZhYAjp+Yq0ozYK12e1t2CMYxVK8t/hkYyWPN+yrBaL6UDcX4eycWzaFgqtrnW/VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796335277;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=t9BW+hn1ShEStTt64l0G8QqmA+zLqFqWGNXarifyuis=;
-	b=axg5xwOxZBJ9Gsp1q9py4AdOM4OsOA3n3orzRQ32PKJmIW46xf72Ye2HVTKwzsbar//8
-	 sJici7s0GxPPLu6s8p+GOh7+BfQakW6HmUnZtDP0/3Fqj3Su17zMf96H/CkkA/15en05c
-	 lJJ32aTnuIBf8smk1b2Tugjzxcgj2Ov4uSxJ/SXIfpGYJK+MX4x0jxm4+mL0pG8ypSvz4
-	 FcRGSAbTNdBG1aVqa2pR0I5LfLb8G8dMqI2JTeAww0tSlr7k4pXahjPV1y7dGaY4nUbYX
-	 i+u7G3Z6gaTBPHWHYAtmO3twL3sOMRgh99EyLQeyW8RRmujgpiqaY4yJ6NTEDo5qmNA==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=B7n5NYWmeOB44NpiROO0YT6LubEvB22ES4mFcT8PQos=;
+	b=AmCkjllGVF8wWrEYz6IGL2mwX+PolLGcsNgLb4+2AACCF9ZJx1SMF8y1mFnQnWUjN9ZK
+	 OiwE6vem8Gd4QWrRWbArrH62Nn/jwqk2Oz99xoxd81BO6Dng9uIHxEZQddPjxred892ue
+	 zHtZZqL3he2UmCQ4aQXDY/wXFzfcf5ENeDeNZK2Qm64un4koT3PFRVyuuye1PQYjB15cw
+	 1obrkweKq8YtX4XD5yh9AF3uIFv4YLADPXDo3/NgouFkdmbT3Dp+VQN4SDsSI+keJYT03
+	 XafclrEkvhQMpgwMKQ6KRyv3ah23/kKHZO7ZyGAqpVszHDOQ9aDMrPdaqsa00o/b3IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=otlAGwvK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ia1sdzVH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C04606A32F;
-	Thu,  3 Dec 2026 22:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FD4606A681;
+	Thu,  3 Dec 2026 22:01:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=otlAGwvK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3881F00A05;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ia1sdzVH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3131F00931;
 	Thu,  3 Dec 2026 22:01:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796335276;
-	bh=t9BW+hn1ShEStTt64l0G8QqmA+zLqFqWGNXarifyuis=;
-	h=Date:From:To:Cc:Subject;
-	b=otlAGwvKc4bhq6S761k5ItdWPeen4nFDoz8pcyaUKzANiZjqfECemzUjUnrxHgMwS
-	 382iWDMKM5C+Xi2mAjxEnoNHOGBCN9pkJAcEST6cycj9PCXCp+QeTdl9aT4M9pWzNU
-	 G4GCYrL5jTAkz7dxNm8PZiW6uEtFoMw5HMSfga/Q=
-Date: Thu, 3 Dec 2026 14:01:16 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-mm@kvack.org, mm-commits@vger.kernel.org,
- linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>
-Subject: [GIT PULL] MM  hotfixes for 7.4-rc6
-Message-Id: <20261203140116.163f7c5d1373ef130e16eeed@linux-foundation.org>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335277;
+	bh=B7n5NYWmeOB44NpiROO0YT6LubEvB22ES4mFcT8PQos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Ia1sdzVH6TGaHps0Ksc5g4kgHfDPMxtW6kfVKQE0XRA+H5ALHi4yVZ0sIKyruNT9X
+	 JD+/PVqJVN7SRHtirW+lWRFl7UX0RVg4M2evxSigkyZpVVfMTuvuKTpYFGxXOOoMhV
+	 XJekZXDioHrbyzkLa37P6HVJRySLkbQsSEm9WqN48yLKD296fz2v0cxvK04XBGU9zW
+	 bMKv6PEik7rsrfdZkp5iguWZR7St+j+bVKsvL81sarweBpijc54iiAZuUFI/J6yEL+
+	 1q+gQazF9tLvJaGcyDe9pSzXW/yPfmzGYJiJCd3dLxEd6vQgb3R/p5lzxyPbn2UZV1
+	 0MBWUoHGL/DTw==
+Subject:
+ Re: [PATCH net-next v2 2/3] dt-bindings: net: Add Siflower SF19A2890 GMAC
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, alexandre.torgue@foss.st.com,
+ joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, gch981213@gmail.com, linux@armlinux.org.uk,
+ linux-mips@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Thu, 03 Dec 2026 22:01:15 +0000
+Message-ID: <179633527571.3146.14559066829679788140@kernel.org>
+In-Reply-To: <20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev>
+References: <20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,130 +67,149 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Linus, please merge this batch of hotfixes, thanks.
+Low priority / nit picks for your consideration:
 
+- [Low] The rgmii-delay calibration cell can only be given if a mac-
+  address nvmem cell comes first.
+- [Low] The reason given for banning rx-internal-delay-ps covers only the
+  TX line.
+- [Low] The concern says no SF19A2890 glue driver exists, so nodes would
+  bind to dwmac-generic through the "snps,dwmac" fallback, and that…
 
-The following changes since commit 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d:
+--
 
-  Merge tag 'staging-7.4-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging (2026-11-27 11:36:48 -0800)
+dt-bindings: net: Add Siflower SF19A2890 GMAC
 
-are available in the Git repository at:
+This adds a binding for the DesignWare GMAC 3.73a in the Siflower
+SF19A2890. The binding has a second reg region for the interface
+configuration block, a fourth clock (byp_ref), and an rgmii-delay nvmem
+cell that holds the factory delay calibration. It rejects
+rx-internal-delay-ps and tx-internal-delay-ps, and it also adds the
+compatible to snps,dwmac.yaml and adds a MAINTAINERS entry.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm tags/mm-hotfixes-stable-2026-12-03-13-49
+> diff --git a/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
+> new file mode 100644
+> index 0000000000000..f42276c25d2c2
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
+> @@ -0,0 +1,119 @@
 
-for you to fetch changes up to 858187069c7923cadd022db0fdbc563a57720287:
+[ ... ]
 
-  mm/hugetlb: charge the copy made at fork to the parent (2026-12-01 19:47:12 -0800)
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: siflower,sf19a2890-gmac
+> +      - const: snps,dwmac
 
-----------------------------------------------------------------
-mm.git review status for linus..mm-hotfixes-stable
+[Severity: Low]
+With only this patch applied, nothing in the tree matches
+siflower,sf19a2890-gmac. A node would bind to dwmac-generic through the
+snps,dwmac fallback, so nothing would use the second reg region, byp_ref
+or the rgmii-delay cell. The new MAINTAINERS entry also lists only the
+binding file.
 
-Everything:
+The next patch in the series, "net: stmmac: Add Siflower SF19A2890 glue",
+seems to cover both points. It adds dwmac-sf19a2890.c, which maps reg[1],
+enables byp_ref, reads rgmii-delay and programs PHY_INTF_SEL. It also adds
+the driver file to the MAINTAINERS entry.
 
-Total patches:       15
-Fixes: tags:         14
-cc:stable patches:   13
-Reviews/patch:       1.87
-Reviewed rate:       80%
+The snps,dwmac fallback needs to stay. devm_stmmac_probe_config_dt() only
+sets the GMAC core type and pmt when the node matches snps,dwmac or one of
+the versioned 3.x compatibles:
 
-Excluding DAMON:
+drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c:devm_stmmac_probe_config_dt() {
+    ...
+	if (of_device_is_compatible(np, "st,spear600-gmac") ||
+		of_device_is_compatible(np, "snps,dwmac-3.50a") ||
+		of_device_is_compatible(np, "snps,dwmac-3.70a") ||
+		of_device_is_compatible(np, "snps,dwmac-3.72a") ||
+		of_device_is_compatible(np, "snps,dwmac")) {
+    ...
+		plat->core_type = DWMAC_CORE_GMAC;
+		plat->pmt = true;
+	}
+    ...
+}
 
-Total patches:       9
-Fixes: tags:         8
-cc:stable patches:   7
-Reviews/patch:       2.78
-Reviewed rate:       100%
+Two smaller points are left. The fallback does not record the 3.73a IP
+version.
 
-Summary of patch series in this merge:
+Also, if the glue is built as a module and dwmac-generic is built in,
+could dwmac-generic bind to this node first? Other glue bindings with a
+fallback that dwmac-generic matches behave the same way.
 
-- "mm/damon: three fixes for idle_time overflow and damos_walk()
-  hang" (SJ Park):
+[ ... ]
 
-  Fix a DAMOS walk which can wait forever when watermarks disable all
-  schemes. Preserve watermark activation state across scheme commits
-  and fix 32-bit idle-time statistics after about 36 minutes.
+> +  nvmem-cells:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  nvmem-cell-names:
+> +    minItems: 1
+> +    items:
+> +      - const: mac-address
+> +      - const: rgmii-delay
 
-Summary of the 12 singletons in this merge:
+[Severity: Low]
+Because the order is fixed, can rgmii-delay ever be given without a
+mac-address cell in front of it? A node with only this would fail
+validation:
 
-Swapoff now drops a large swap-in folio which was never mapped, instead
-of leaving it for a later fault to trip a kernel BUG. cachestat() returns
-zeros for DAX files rather than mistaking DAX entries for workingset
-shadows and crashing. HMM returns the right subpage of a device-private
-PMD; the old offset could give a GPU the wrong application data, and
-Nouveau could select a page before the folio.
+    nvmem-cell-names = "rgmii-delay";
 
-Dropping an mm from the VMA read path is deferred so a BPF VMA iterator
-cannot deadlock while a page-table lock is held. Hugetlb folios copied
-at fork are charged to the parent's memcg, which is the one the child
-belongs to at that point. A swap header with multiple bad pages no
-longer trips UBSAN bounds checking during swapon. Failed cgroup creation
-no longer permanently consumes one of memcg's private IDs.
+The companion change "dt-bindings: net: ethernet-controller: Allow a
+device-specific nvmem cell" also fixes item 0 to mac-address:
 
-Make kdamond freezable so DAMOS cannot reclaim or migrate memory while
-a hibernation image is copied. Fix incomplete DAMOS walk results after
-a cancelled walk, and avoid counting regions rejected by core filters
-as failed quota attempts. Move lengthy vmap drain work to dedicated
-unbound workqueues. An overflowing page-aligned msync() length now
-returns -ENOMEM instead of reporting success.
+Documentation/devicetree/bindings/net/ethernet-controller.yaml:
+  nvmem-cell-names:
+    minItems: 1
+    items:
+      - const: mac-address
+      - description: Named by the device's own binding
 
-----------------------------------------------------------------
-Aveline Noir (1):
-      mm/hmm: account for subpage offsets in device-private PMDs
+A board might get its MAC address another way, such as a mac-address or
+local-mac-address property set by the bootloader, or a random MAC. That
+board would have no way to describe its factory delay calibration. Per
+this binding, the MAC then adds no delays, and in the glue driver it keeps
+whatever the bootloader programmed.
 
-David Carlier (1):
-      mm/damon/stat: avoid 32-bit overflow in idle time milliseconds
+The driver looks the cell up by name with
+devm_nvmem_cell_get(dev, "rgmii-delay"), so the order only matters to the
+schema. Could the schema allow rgmii-delay on its own?
 
-David Hildenbrand (Arm) (1):
-      mm/hugetlb: charge the copy made at fork to the parent
+> +    description:
+> +      rgmii-delay is the factory calibration of the RGMII clock delay
+> +      lines, four ASCII hexadecimal digits giving the TX setting and then
+> +      the RX setting, in the lines' own steps.
+> +
+> +  # The delay of the TX delay line at its lowest setting is not known, so
+> +  # the delays cannot be given in picoseconds.
+> +  rx-internal-delay-ps: false
+> +  tx-internal-delay-ps: false
 
-Henry Martin (1):
-      mm: report all-zero cachestat for DAX mappings
+[Severity: Low]
+The comment here and the commit message both give a reason that applies
+only to the TX line:
 
-Kalesh Singh (1):
-      mm: swap: make swap_header badpages a flexible array
+  The delay of the TX line at its lowest setting is not known, so
+  rx-internal-delay-ps and tx-internal-delay-ps are not accepted: a value
+  in picoseconds could not be honored.
 
-Lorenzo Stoakes (ARM) (2):
-      mm/msync: return -ENOMEM if page-aligned length overflows
-      mm/vma: drop mm asynchronously in vma_start_read()
+Why is rx-internal-delay-ps rejected as well? If the RX line's offset or
+step size is also unknown, could the comment and the commit message say
+so?
 
-Mani Tofigh (1):
-      mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()
+ethernet-controller.yaml describes these properties as the standard way
+to fine-tune MAC delays. Reviewers will probably ask why they can't be
+used here instead of a vendor ASCII-hex nvmem format, so the reason for
+RX matters too.
 
-SJ Park (3):
-      mm/damon/core: make kdamond freezable
-      mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
-      mm/damon/core: do not update stat for core filter rejecting region
-
-Shakeel Butt (1):
-      memcg: free the private ID of a memcg that never comes online
-
-Uladzislau Rezki (Sony) (1):
-      mm/vmalloc: use dedicated unbound workqueues for vmap drain
-
-Yifan Feng (2):
-      mm/damon/core: fix damos_walk() hang with zero watermarks interval
-      mm/damon/core: do not overwrite wmarks.activated in damos_commit()
-
- include/linux/cgroup.h |  5 ++++
- include/linux/swap.h   |  2 +-
- kernel/fork.c          | 16 ----------
- mm/damon/core.c        | 26 ++++++++++++++---
- mm/damon/stat.c        |  4 +--
- mm/filemap.c           |  8 +++--
- mm/hmm.c               |  3 +-
- mm/hugetlb.c           | 26 ++++++++++++++---
- mm/internal.h          |  3 ++
- mm/memcontrol.c        |  7 +++++
- mm/memory.c            | 13 +++------
- mm/mmap_lock.c         | 25 ++++++++++++----
- mm/msync.c             | 10 +++----
- mm/swap.h              | 10 +++++++
- mm/swapfile.c          |  9 ++++++
- mm/vmalloc.c           | 79 +++++++++++++++++++++++++++++++++-----------------
- 16 files changed, 169 insertions(+), 77 deletions(-)
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-sf19a2890-gmac-v2-0-8d2c513db496%40telaak.dev
