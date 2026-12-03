@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267810;
-	b=p1eXDB+E7mbf5DKAKh1XY8M3oiX/9Q2ukZKV2flG0dqihtwEF2kp52LmIDrWtKJbYbOA
-	 GtVB/gULTUdV14LTze31mAfADCApd9s7r3nVkC8toVUyq/CemPYookKjJKrNqDO+WxDBk
-	 SfmCIX/gGim5egc8r9886jM+EbY0L+5HcC+kbqVWmfb+i+PAWu5V2Vkv5bgFFHbPdtphY
-	 UAiLSd5/Us4L0z3ti8HNTANDS72Y+V9jR9G/ORA3jpxU0074LhRgJaPRUmyJWTaQleklq
-	 CaRKVlN7EIibTb+S0q4NifRU8tZIk33KxpIIX+wENZR8cKtEnU8bl9ej8wgGTWbaXKQ==
+	t=1796267894;
+	b=fgqHP0cpNuuYVGcL4tV/qYe57vlKByOG6gEJUCtJPvHnZ6CNHz01gaz233Raujx8GUAj
+	 iqWuLPOGUBG2+8JdO6ubnqnv9nIwBiz7g2xx+QD4huASy0T/S36fua81pRSstS/T+rXk1
+	 SwcADdXskdCMrWHxM1HJEbmXTaEmQYKQBRWjWf52i/V/eTccFf3EAKIcV0hNjUABUliOV
+	 5wXfgOSPvLRT8N8PM8/5oJw6Ld/TDWpJzGtPA4nEFze34s3zab+QBz4C1Q0DhCK43AYfy
+	 x7mCMWDs6lRTaJXSUpfT8d7N86Z+VK7rvvBIsB0s5eZs4+uApMWKBv5JUyejkwTk9Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267894;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=NcoPcX4Ln+mVtOMavd4BYcci+1kJMiNyJnjoEOG9MX4=;
-	b=3ozLU5UqgZV5aB9tc3h4wvaP8MoAWtGDg71W2Cymo3H7u1GsJd1nh+UOAPYVgvNlNzye
-	 Koc7iePbU8/3L++XqZFfmcmB1hGwN42hLW7/lsAPxWxDpsxac3hbPd+yKunzhUH3vr97k
-	 gIItjHuSKVdlxasfEm6OSDiiDmcPEn9I//zLesdxorD5Bl15mdiruetss49+bDahI8jHz
-	 yWpVitX+Kvnyyxlsqk7P0aSFlDiPp+8MD57ijpFK83fU4dIVVWddzci82JfSg7yGwI7pQ
-	 483VEdkEtBiqzySnBF/27vRjrX89fMOLHth2XuYx1+DEuE8hrTQmSQq+zgAQ5NS5WXA==
+	bh=W4NbOkBAyIl8GyK3X5OLeRcv41WlqIvMpk2rQeHg/es=;
+	b=FKl8zWeE2uB+rVQJNyfrldpsp+74ulFNRkWK1+hJF6xzfOKD+3zTpJqlvzi1Eb00lMjv
+	 mjfq3e/eDG8QQFhirJHRF3QMmOYXCC+Y/0ZmJ51Otd93UE63RwBGCoGk8uTLUF7VD+FMR
+	 gCIjfM8eOmaor5PmO4nQT2oqK5KaVKugUpGollLSrqGNhVMtnoJdqYn9WtUkp08dSxTaT
+	 JNeDy4fAara9xERmVW1183CTT13MkltPvvbgwStbFbsm5YNZ5OHqu9PQ0IjU8YhlLUVUy
+	 mazeGLN2a58qFpIXHal5Uf4NPA69qMTGR4ymvLPjO7oyXnXK3NlLo/UDUVGtLyn9NhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,28 +26,32 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83DD606A33F;
-	Thu,  3 Dec 2026 03:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83DD606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA15B606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA15B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAC3wZIc3xBrZF9FAg--.1456S2;
-	Thu, 03 Dec 2026 11:16:44 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowADn75Bu3xBrFGRFAg--.30514S2;
+	Thu, 03 Dec 2026 11:18:06 +0800 (CST)
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Fabrizio Castro <fabrizio.castro.jz@renesas.com>
+To: nayna <nayna@imap.linux.ibm.com>
 Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] i2c: rzv2m: fail probe on reset and runtime-PM errors
-Date: Thu,  3 Dec 2026 11:16:42 +0800
-Message-ID: <20261203031642.49618-1-pengpeng@iscas.ac.cn>
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	kees@kernel.org,
+	srikar@linux.ibm.com,
+	nathanl@linux.ibm.com,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] powerpc/pseries/lparcfg: size the scratch buffer to the system parameter payload
+Date: Thu,  3 Dec 2026 11:18:04 +0800
+Message-ID: <20261203031804.50277-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <TYCPR01MB12093CE7BCF79C0226A971ECAC2A82@TYCPR01MB12093.jpnprd01.prod.outlook.com>
-References: <20260830140709.28745-1-pengpeng@iscas.ac.cn> <TYCPR01MB12093CE7BCF79C0226A971ECAC2A82@TYCPR01MB12093.jpnprd01.prod.outlook.com>
+In-Reply-To: <5f37b3e3b411b8711793b637561326e2@imap.linux.ibm.com>
+References: <20260401160316.88551-1-pengpeng@iscas.ac.cn> <5f37b3e3b411b8711793b637561326e2@imap.linux.ibm.com>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,35 +63,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAC3wZIc3xBrZF9FAg--.1456S2
+X-CM-TRANSID:rQCowADn75Bu3xBrFGRFAg--.30514S2
 X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
 	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
 	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
 	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
 	80aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
 	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r4UMc
 	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
-	4I1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
-	zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr
-	1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
-	sGvfC2KfnxnUUI43ZEXa7VUbKsjUUUUUU==
+	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
+	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
+	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
+	IF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI
+	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z2
+	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUbKsjUUUUUU==
 X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Fabrizio,
+Hi Nayna,
 
-> Did you use an AI tool to generate this patch?
+This was a static finding, not a crash or a particular firmware
+payload. I don't have an example of a shipping system returning a
+single token that long.
 
-This came from static analysis; the patch preparation was
-AI-assisted. I don't have a result from a RZ/V2M running the matching
-firmware. In particular, the shared reset isn't under Linux's
-exclusive control, so checking the API return alone doesn't tell us
-whether aborting probe is correct on a working board.
-
-I'll hold the patch pending that evidence rather than change probe
-behavior on the strength of the static finding.
+The size of the reply does bound any one token, but it does not
+show that the token fits the smaller scratch buffer. In
+parse_system_parameter_string(), w_idx advances until a delimiter. Is
+there a PAPR limit on an individual vendor-defined token that the
+parser can rely on? I would distinguish that from the maximum size of
+the get-system-parameter buffer in the change description.
 
 Thanks,
 Pengpeng
