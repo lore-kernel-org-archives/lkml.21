@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010376;
-	b=YkU7MJWvqm/3+bRZYQDTBQS7WzPDHTASbNBWKWEZ6RRKpqP4gHx52brTqSf6EUDpxfvA
-	 u2QOWIrPXKe1G+J/WMihmpsmUy0YLetqyOqSpTXxyRymvuTsIjXSCxbLmbtlMkaDlPBKG
-	 2Q+c+NCrY2V6zQwQt/BZp5RgphJPug2BKgMGaovWtbjHdXRNDQLQ9cF/Y/jFoEgRKP7CV
-	 lTbhye8K4raK35UEWtHcXC7D2CYOaMBuJwntkp6uXStiWik/DTsYi8ltFpaNLT4+IDUbU
-	 L/PVOMw0DruEoNwWJwuzI2i/NtqxslltqVY8YPwgxnudMfaYFM9aaPXZdnJYqXKz4PQ==
+	t=1797010468;
+	b=mWuWqd/q5KsWGPo5Hl/1x9yF9auvGfaytq6kSJh1e/Ym+6AjZNrd3UZR6mu1sf4NGsoT
+	 oVynmI/BHdzVTE9G6FOVoUOIpRn4t0TPoX2XmkDa+vwh7CQ7bTMgIW46DvQkPm+Idp2BJ
+	 X03zdkHKT0kQSEYgXzDTQ4FWx9u2fb4A47FyYpC8gPwdIKTSwBwT2HrkxOMbRoLo1YSkU
+	 TS3PPin0sJ7WqNikReGB4biAEa0q/Tjnu4OtzCqEUpeeX92bZDNCGDAO10Ay2Qas1iBfX
+	 xKCBV7e/pRibOPVCL8hGjgMdInem39QjiqpATJuy+ZeETKlkBdzvgK6osl4aFRMnN7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010376;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5LAcv/GUNj6X+emHqx38VPImwlN9l9ZJw/oqF49m1Po=;
-	b=x37xCrC+HABgKxE3OXYsey/apDEw+HiN1nVJxO7RpPxcuuBvOzExGdz1ei5IA9E8C37Z
-	 Mlli6FSwrZBA37ljUJr5GiBXPWmk7OdmMDoBO7z+Jk3xXq9BOTClZBtrZdo83oJCTam+Z
-	 Ob3VG4aC89Y4PwiVdpA3Qi7BcsWRc3TNS5uWvJ+ogh6yOfeA0gaBo57Ov/qUCLDLf+gKd
-	 iBKO1EXPz0N1fMAXsj4Jl46hW3baV3HB/5NYXRkD36SDVf04V0Rf1Y/MQVM0UUXoHQt3n
-	 mm10KPztG49sH/sYWW+4IsDg9pneTb0vmFx4/7JRcbzkUu91E2/yXRCWCpSmrfPSykQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010468;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=u3Tyk8JKb5f/IHfSY5rqHzZ17AUA/Y8fve5OkRYYS6M=;
+	b=5Dh/0hjKfagHJQBl1OZB90bpKX4AVw7ehgP08Mp+fTIVAPumxrGAQGW2P0aDN6Vk+Gjm
+	 JTWEbMh8fY8EMzna5XNX8Hku6JTfK+ZjzHcWGq7UTMvEYdfVxsmcVLnH9Lyt88Qa/zD7B
+	 lK/gSFXvBEg7T0wjkhSnKRuasnM1Q50dr4y9gFpce0h9vqPiuSLxGKICEevONZW9e9UY/
+	 W/uF7/gg20IyRzNyFH9Z5WK+NfXhGXnVkXLNfBz9Pdtav0bpk5aRPKoNm3KD2D3f6dAno
+	 QbjyNHiYJ5NKTB/jfnKOZZQAkS6qHGNyLeOcMsCAz5yYlwzypbvoAs3neffBK9BUFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGU4EAB1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yv53CC6h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B2C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94315606A31A;
+	Fri, 11 Dec 2026 17:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGU4EAB1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6AA1F01565
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:32:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yv53CC6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1291F01562;
+	Fri, 11 Dec 2026 17:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010376;
-	bh=5LAcv/GUNj6X+emHqx38VPImwlN9l9ZJw/oqF49m1Po=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KGU4EAB1hy2MeldbJaMCufbEEU/ELkDTUIoN5Hf1WFvH8BOa+OuaT+grhlCLzBmH5
-	 lN4MPf8LjMqBiu665hr0+E5UMF5k+pKj1x8LFufe3fteTj4XMW9+KQyol/RucwGEJR
-	 HQrTL92lmow078mY25mfIbhrhdwbu5zjlgjxHs75SolH0NCt/79hiXp48+TxNc2ifC
-	 7onFw/Da/eGMfbidOrqUKqrxKphyYHNtxGvycb3akMpkvsEAwE5zDwD8n4wkELv234
-	 8WsiyPqM48hnA1oMniC9A26YnOKi+1Trgtkaa3t6xnOIWY2d1fIvKkC9cvYfm8ztEL
-	 R75d/AfC26inA==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c530a7692bcso174881366b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:32:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGcIlOfPEAePOu2jwR3EZQJxs01nFyZBkRNSVv9HEXu5kuxE+f91Sq0YDn4ujDMlvAExYAhIH4nmYVDt34=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8ulxmd7BS4I3G7UxlOBe0c8OklX5FS0OPgnqpMs+2GLiI4CrY
-	7QBpqdTeLxW6stz5u0+BtCbvcKhD6B7lg9bJdLjKm3T7t0CCDmFGekarQqQHiajqjKY4CgK5oSJ
-	UQl8c9uDiQ8xh9lE8f+wvwHZ+MfcLy9o=
-X-Received: by 2002:a17:907:1c8b:b0:c41:285a:46a9 with SMTP id
- a640c23a62f3a-c55d1514db2mr267688566b.46.1797010375020; Fri, 11 Dec 2026
- 09:32:55 -0800 (PST)
+	s=k20260515; t=1797010468;
+	bh=u3Tyk8JKb5f/IHfSY5rqHzZ17AUA/Y8fve5OkRYYS6M=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Yv53CC6h1+NrJ8FeAIzkdrqS3gAfE08e9swS1f4Xx4yYUX0DbXuJ7goXfxEZ14vjF
+	 J94n0woHY3T8nRHnEZRp6aRk5NbvfRM5WmRD3qj/lar/tkXZDFANL4PdelRyLQ1mnH
+	 Zzly00XN7H1hDCDh1O7UiFoQcqvqLEKqCDmgY3YYOx6x1O4t017ADht5jj2Z7CY5vZ
+	 JCnRVZ+HlY1atbBPv0OjgtKs+/vzitL98ZF+HQdhnU4EGNvcQb6Wk5qoJ9/InL27Eq
+	 HpcDa7r4xALwB338TbrMfyktKzpfRsezlcLRvI2nY64hbhJSo6nkKVkjutmyJlmnvO
+	 wEOzB+oUvO27w==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id AB6B035E0A66;
+	Fri, 11 Dec 2026 17:34:24 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matheus Barbosa <code@matheusmbar.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
+In-Reply-To: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
+References: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
+Subject: Re: [PATCH] ASoC: nau8822: reprogram PLL after it has been
+ disabled
+Message-Id: <179629523011.888730.17541178499723783325.b4-ty@b4>
+Date: Thu, 03 Dec 2026 10:53:50 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,119 +63,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
-In-Reply-To: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Fri, 11 Dec 2026 09:32:43 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOW5r2XXuzB46nig6c3Hv5K5M2SfRMMLUyRhe=2DPmy3w@mail.gmail.com>
-X-Gm-Features: Aa3M54oY9YdJ27-50nfGOoOhXyYdFxThdNciNCcR5SI_Ke-A-Q-7vMC9iSybqGQ
-Message-ID: <CAO9r8zOW5r2XXuzB46nig6c3Hv5K5M2SfRMMLUyRhe=2DPmy3w@mail.gmail.com>
-Subject: Re: [PATCH] KVM: SVM: Re-merge L2's MSRPM when recalculating
- intercepts in guest mode
-To: Wenxin Fu <fuwenxin@linux.alibaba.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Maxim Levitsky <mlevitsk@redhat.com>, 
-	Oliver Yang <oliver.yang@linux.alibaba.com>, Xunlei Pang <xlpang@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-On Thu, Dec 10, 2026 at 5:54=E2=80=AFPM Wenxin Fu <fuwenxin@linux.alibaba.c=
-om> wrote:
->
-> Since commit 5a1a726e68ff ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to
-> react to CPUID updates"), the recalc after KVM_SET_CPUID2 is deferred to
-> vcpu_enter_guest().  KVM_SET_NESTED_STATE activates L2 from ioctl context
-> and defers the MSRPM merge to KVM_REQ_GET_NESTED_STATE_PAGES, which is
-> processed before KVM_REQ_RECALC_INTERCEPTS.  On the first KVM_RUN after a
-> nested state restore, the merge snapshots the "intercept everything"
-> msrpm01 from init_vmcb(), and the later recalc never re-merges msrpm02.
-> L2 then runs with a stale bitmap until the next nested VMRUN, exiting on
-> every MSR access that should be passed through.
->
-> On real hardware, a restored L2 exits on every WRMSR/RDMSR FS_BASE that
-> should be passed through, slowing MSR-intensive workloads by orders of
-> magnitude.  The same staleness occurs when userspace changes the MSR
-> filter while L2 runs.
->
-> Re-merge the MSRPM at the end of svm_recalc_intercepts() when L2 is
-> active, and mark VMCB_PERM_MAP dirty.  On merge failure,
-> force_msr_bitmap_recalc stays set so the next merge retries.  Processing
-> RECALC before GET_NESTED_STATE_PAGES would fix restore but not the
-> filter-change case, and would alter the shared x86 request order.
->
-> VMX has an analogous issue (RDPMC exiting written to the loaded vmcs02);
-> it will be addressed separately.
->
-> Tested with a KVM selftests-style reproducer: the spurious MSR exits
-> disappear with this fix.
->
-> Fixes: 5a1a726e68ff256f ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to reac=
-t to CPUID updates")
-> Signed-off-by: Wenxin Fu <fuwenxin@linux.alibaba.com>
-> ---
->  arch/x86/kvm/svm/nested.c | 2 +-
->  arch/x86/kvm/svm/svm.c    | 7 +++++++
->  arch/x86/kvm/svm/svm.h    | 1 +
->  3 files changed, 9 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-> index 07554089ec05b..d83a49cfc86a7 100644
-> --- a/arch/x86/kvm/svm/nested.c
-> +++ b/arch/x86/kvm/svm/nested.c
-> @@ -292,7 +292,7 @@ int __init nested_svm_init_msrpm_merge_offsets(void)
->   * is optimized in that it only merges the parts where KVM MSR permissio=
-n bitmap
->   * may contain zero bits.
->   */
-> -static bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
-> +bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
->  {
->         struct vcpu_svm *svm =3D to_svm(vcpu);
->         nsvm_msrpm_merge_t *msrpm02 =3D svm->nested.msrpm;
-> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> index 2dd05cd6b7571..1803736d4edcd 100644
-> --- a/arch/x86/kvm/svm/svm.c
-> +++ b/arch/x86/kvm/svm/svm.c
-> @@ -1133,6 +1133,13 @@ static void svm_recalc_intercepts(struct kvm_vcpu =
-*vcpu)
->  {
->         svm_recalc_instruction_intercepts(vcpu);
->         svm_recalc_msr_intercepts(vcpu);
-> +
-> +       /*
-> +        * Re-merge L2's MSRPM if it was built before this recalc, e.g. t=
-he
-> +        * deferred recalc processed after KVM_SET_NESTED_STATE on restor=
-e.
-> +        */
-> +       if (is_guest_mode(vcpu) && nested_svm_merge_msrpm(vcpu))
+On Tue, 01 Dec 2026 11:17:19 -0300, Matheus Barbosa wrote:
+> ASoC: nau8822: reprogram PLL after it has been disabled
 
-Can nested_svm_merge_msrpm() ever legitimately fail here? I don't
-think so, and I don't think we should just ignore an unexpected
-failure?
+Applied to
 
-> +               vmcb_mark_dirty(to_svm(vcpu)->vmcb, VMCB_PERM_MAP);
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-It's probably better to move the dirtying into nested_svm_merge_msrpm().
+Thanks!
 
->  }
->
->  static void init_vmcb(struct kvm_vcpu *vcpu, bool init_event)
-> diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-> index cd3242811e430..24a699be38935 100644
-> --- a/arch/x86/kvm/svm/svm.h
-> +++ b/arch/x86/kvm/svm/svm.h
-> @@ -547,6 +547,7 @@ static inline bool vmcb12_is_intercept(struct vmcb_ct=
-rl_area_cached *control, u3
->  }
->
->  void nested_vmcb02_recalc_intercepts(struct vcpu_svm *svm);
-> +bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu);
->
->  static inline void svm_mark_intercepts_dirty(struct vcpu_svm *svm)
->  {
-> --
-> 2.43.7
->
->
+[1/1] ASoC: nau8822: reprogram PLL after it has been disabled
+      https://git.kernel.org/broonie/sound/c/390cdd61a947
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
