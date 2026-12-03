@@ -1,103 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796305193;
-	b=AlPUcfg/UA9sBdKU8lhRGN8MOMAcUN854pfwzH2L7jzDabGPJ06gnK/Vr8ihIXdzLsDM
-	 rpgCzH5oV2uKG2Kg21Tz7m+HDLl9TfWnpaS2OKH+U6zdXqX/uv3iZkAKcqxfJVtrxN0QH
-	 RgV844ji/h/EyYO2BpGZ6djgoFlJpI00W1R9XdQVtbLy/sVTvAcudGpEvYcimqSDTwu6W
-	 bLHGcq3CYUPNc29jMjBs+ci7ufKd5qbojQXq9sNhPunm0FsVGDx+LjEe8mRhJE70lnA6V
-	 CJ3ngzsSLhi85yjQZbBupDSqrVJt7iCfKsi6rlky0twk/GV4Im/AESvCB8UN4EduxWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305193;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
-	b=LWuPAQTyqxAUrcdNainE6YEbg6UX3zdlDXkOQaDy5smdVYmZYipFJSYJlNf/IHYmAiUO
-	 SJZysZWJsM88ktHnN0greLjuzolX4nOxWS95mVjwuGX7aYyBkVwD2VamsMhhy8bKetOt0
-	 RqaG6EDiHReClu8S5sKSx8mhdhKJZYx8k/ZxrK0qrkW56Cv00RdNck0mundAMEQMULMIw
-	 8sfJi3l4lj2vwPuATOGh1MAio/bQh6UQalC1HtTyXX6jw4iotJK9uPmjVXFcmH0GvOGKo
-	 G5lx08avEw6iurqGgjMMGWvafAdK3STzLZvvN4XihtSud6zNGcVrPVzKG+QRyuxg8oA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=rkYBeBvU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.46
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012046.outbound.protection.outlook.com [52.101.66.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107FF606A322;
-	Thu,  3 Dec 2026 13:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107FF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796305222;
+	b=5jRXymIn/XXSVeZMyMpXxEO+YG1ip/vbKfv60VpLwW6pvv5FJvl5C94vnPNcv9igr/ly
+	 nOEXeDuJnopzNtsM7vhXQ+G5DLkZbbbRMr3Y8q5aEJ+DtDoQ+8eHHIxl6q98S1pfvbY3u
+	 5sBLeNJ560ed/s6NgNBo6w8F7Mo75dvWuG3ZS5F73b8dciapCTetSeJ3GNJBbhEQOHDrv
+	 5ml+fb5RLewUi4i2OkgfY7oMbMmmgEGNU5d1XD8IAry38epMjRTHq0PxDsOSLDpBW6PPq
+	 dFjgf6wbGh1qecoplc1eTK5WmFap8ULAZASa5tOVjnIHPwBX4hOEChuP3VmnkPevCgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305222;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dGh78RKLmi8RbEAHquSgrnPjLYsk+/HAD0xmRtzIorg=;
+	b=RwGFjoTuYqpQLkdh3MNd2IoIE0mMQERhhI8W6X9FdgggxDCBtl3j7/ndW3go4z1XgAtz
+	 CJ4CNg0tpta5LDeHdzNvLzPEnzfT2WUXLKNXUVFau/qtnyj30Ma2oUgfDCnIc7y5CDRFR
+	 bop7bhVNRQs+pDIj8PsPHvf512kDTOxntJ30e3McblebyPZC5s5lDgNF+Nr8/+LFiBA1u
+	 8pwy3+/Tl1ZZUSjdoCYSz4azlcq0XZHKGfOfVkjcDT989EkSvhwQ+o0NLc9LCPgzphnPC
+	 IKwYBTfhPbSWDBbI+SbYarbpQUfhxmRZ8JebqXb+P9DSLkqg7P3YiS1EHeLv7gbAvSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="vtdEt2f/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8E0D606A336;
+	Thu,  3 Dec 2026 13:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=rkYBeBvU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gWSn6MrW1PlDcxnTyLI0xzwH4G79q9A7mftu8QFv1U/35kp9V02iIgeLOhCRGHzJ5HmXcklIzicR8ofaBU7zC3nWIeCEKjmH5tkI/sk2z99rd4ojj9nswHKhB+ZefjNFiqENAUGYCX3VBRerdIBMatFJLX3FV/cUVIIRvqsHIE2X8tqRneSZVs/7MjoC4GI5wVQQmyiihmws8xngdHWE+mHxxJ8sz6Tm6KkiO320XOB3r/okLgzjBOVf7fSM8IUZDKsppwhMDshKEQkcCw8/LfwK+mnHAwPkQ438PpO4QZ/itqaoUYxR6AANUs5nZ9rH53WENDTuDuNuqbeQ90kLQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
- b=lh/+Sgqod3bzMIdUsMpa6U8PvTW2IQri8rlfbEMtcss3SqK8HzAX0HLR/RzqOSmgbe6e7yVx73Y2vJ6hYOjskicoVHizMLY0S8UYr7lKy5gak8Q+/0nVHHzXMrCjBZYHcuDqBztQXRt8NQydGdHFtWho6g9DK+8hkw3dWiXYCdOwKFBj5/QUMWunphNjTscWHuHQhRs7PMHvbG6WQ5/HVREgIEs4al+R8EG9EesfYiBPM7J65cbwCNhQR9G6SqI/KaiIF+3lPfHaO+3QhKWtv+CyRFZZOD5xaShcguUThqstq6Cf+JWiX25Ecu79gAAIczk9BlAigKGeMAyq44DpEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=dimonoff.com smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
- b=rkYBeBvUCzGUeblLd+tjLVoZob9j1ViPCPMt55hdvTuSL58llJt43haPGMsimzGHcwh1dInmvAjhDGVtYeDSNEcPk4tNoPkKovZmlr7YCe3pNPQc6mTmhCMbhaUPw1+k1Km8svnxz02bff6B2cxvauQoZNvz2F7F0yFOAhBMMxE=
-Received: from AS4P190CA0019.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:5d0::18)
- by PRAPR02MB7955.eurprd02.prod.outlook.com (2603:10a6:102:294::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Thu, 3 Dec
- 2026 13:39:49 +0000
-Received: from DB3PEPF0000885F.eurprd02.prod.outlook.com
- (2603:10a6:20b:5d0:cafe::10) by AS4P190CA0019.outlook.office365.com
- (2603:10a6:20b:5d0::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 13:39:49 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DB3PEPF0000885F.mail.protection.outlook.com (10.167.242.10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 13:39:49 +0000
-Received: from pc50632-2232.se.axis.com (10.4.0.13) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 14:39:44 +0100
-From: Rickard Andersson <rickard.andersson@axis.com>
-To: <hvilleneuve@dimonoff.com>, <jic23@kernel.org>, <dlechner@baylibre.com>,
-	<nuno.sa@analog.com>, <andy@kernel.org>, <linux-iio@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-CC: <rickard.andersson@axis.com>, <kernel@axis.com>
-Subject: [PATCH 3/3] iio: adc: ti-ads7924: Use fsleep for reset pulse
-Date: Thu, 3 Dec 2026 14:39:22 +0100
-Message-ID: <20261203133922.4047959-3-rickard.andersson@axis.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203133922.4047959-1-rickard.andersson@axis.com>
-References: <20261203133922.4047959-1-rickard.andersson@axis.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vtdEt2f/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 077CC497;
+	Thu,  3 Dec 2026 05:40:18 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 393133F7D8;
+	Thu,  3 Dec 2026 05:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305220; bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+	h=From:Subject:Date:To:Cc:From;
+	b=vtdEt2f/d5mdCE3Qx9vpXB3IgusrfV0fyim3iYIAStTaRy5GSW5yLScC7ztxVBEzX
+	 WSBXoVFvPU8mQQ57b1NgK6pKnJ4qnxogSrJDyt0CI1wpd2zkxwvvldF+vkEjiUuE6x
+	 FAq3NNouNSUkOM3LhfwdYo6sTKlkbmYbH5G14CkQ=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Subject: [PATCH v8 00/22] ACPI: APEI: share GHES CPER helpers and add DT
+ FFH provider
+Date: Thu, 03 Dec 2026 13:40:05 +0000
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,64 +56,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: se-mail11w.axis.com (10.20.40.11) To se-mail10w.axis.com
- (10.20.40.10)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF0000885F:EE_|PRAPR02MB7955:EE_
-X-MS-Office365-Filtering-Correlation-Id: f10e349e-22eb-493e-7f15-08df5142e6f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|10067099003|261022105027099003|11063799006|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261026140227099003|261022075727099003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	y51eaByN1izoJqP90MTXdjq/KHOquBhROotPLnvGK4AaQgVkpkcXZgdsh1aLT5kemCR4blsXmoD2F+JnEhAY78lIqDetDnE6P3ZYOyfv7H1QVxw9UioHRPdVXk8MYzd6l4caG3c4TQx+2s3J3KfvfvN5+s2luJZio5H1tZMgVVKAHhz5aF1+skd4yorRJ2yQB87Zg/k4p0ydGTGiCKgaqSZatx2nWUBXigAkaeKxtCP46Q0IDN2MoicWBJUbZ2Z7NptvJyuoGHQCz1HYGFgGaZ/IJgWBUFEon9z2Dj9fDVSx9CsVETjSEOKhNCBnxay6EzP4g6ARSo8sJ+LOBIQbY0FKxNkGGP80MGWRSdlRdw2XttZlUB6KOe/WWQDxTuG4tl3xQE8cr0jg2a3hDTaMRgZfefdZDLZYoVlwBXmA6MkorsNjJ9QMiOWuKt7Ht01dQrViUnzP+SwLA0oxmmx7p0eK8scczTDm/VZBa9bM32sRJvFJ+2AURNjp44OWJg6CFQkoiaa+Zg+4qaTt2A8yLY+Of156NbLWss8xvM8pKkgTH7IeO9F7EWboF3yDcJboZK1x3ATiQetuR0Oq5KgDM3jdvOf/E6TnYZQzu+2QbdW7BPvPnlK/DBjaqgjazLN64Wdww06I/PcKBOMSLxoLRWQPXkFDp50iMtP/SSeVQd5pik3RWturUhm0EEpckIbeRcg+gSw5iBkKSAlaoE4MfA==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(10067099003)(261022105027099003)(11063799006)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022075727099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	GvE38OlZAf6slNnWj+Z7LyMteRK65WxW+k9PTCyodcqKb40+L2X9HeQlDkW+GCXeL//1qqAb4xXSVFjD/dXeMbqC0dGx/ITwgEqKVZ5UA99Iori1xqy3fD5vIUo7p66h1hcrNqOk48HDgGq5CwtnvEUT80sn8z7Ug/qlN19i1vQWp+ICyxkzARf5WA8v576RHNBPfrINntYTUzdnD+Uw3Np7PXiw47ixceqKJbldV77DFM0eCRsZTNX3eHIwvUWWMylNClf0CgY/HJTbnO61+CZqsWZfa+zIYu5JJ4cy9NemR7u2D2Xss2KMrTB95JZUx37HTqdomPWZ9PxXBjNT5EZlA+uobUEF9oLqeH1rwPlJGXeBBO4B98/lGbcbVvMwXh6OvBEt+QMPmMgAGv4DTa/PP+JF38O90+MoVBoSwGhmXIPDI5Wz5133on4Dx7hM
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:39:49.3807
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f10e349e-22eb-493e-7f15-08df5142e6f3
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB3PEPF0000885F.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PRAPR02MB7955
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADVxEWsC/5XR22qEMBCA4VdZct1IZszJvep7lCI51kBXl0Rsy
+ +K7Ny4U66WXE8j3h8yDlJBTKOR6eZAcllTSNNZBv1yIG8z4EWjydSbIUDJERufpnlyhZrjNyTK
+ g2ZQ+xqE3+dancQ55NJ/9JoUvaqP3TkWnnLGkivccYvp+1t7e6zykMk/55xlfYDvdOgIQFABqL
+ hrQwAE6Clsw+KY2zWtNNW66kY1Y8O/a+ectSBltuYoGvWoF2KPMd1mAPifzKnOUnZZKWCPhKIt
+ /MnbnZFFlDEww5muA41GWuyxBnZNllTuIqi5AcWPYUVa7rNjJ31BV1rY1WiBIF+Iur+v6C9Dq6
+ OmDAgAA
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4377;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+ b=kltb+vqxbvR/VnILY0j6rbxEdlzCvwMDpCuC8l7LY5nItAhVlv0mDhUqeE5edfmh8XosW30Vc
+ oiavTp+WeatBEBl4INnlPrcohbjs/yY/roEscvxJEJXQgxcHPug4sNf
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-From: Rickard x Andersson <rickard.andersson@axis.com>
+This is v8 of the GHES refactor series, rebased onto v7.4-rc5.
 
-The reset pulse in ads7924_reset is generated with mdelay, which
-busy-waits. ads7924_reset is only called from probe,
-which runs in process context, so sleeping is allowed.
+The rebase incorporates the relevant fixes already present in v7.4-rc5.
+Separate preparatory patches address the remaining findings reported by
+Sashiko. These functional fixes are kept separate from the mechanical
+GHES CPER helper movements to simplify review.
 
-Replace mdelay with fsleep to make whole reset function
-being able to sleep.
+Changes in v8:
+- Rebase the series onto v7.4-rc5.
+- Retain the relevant fixes that landed upstream after v7.
+- Add separate preparatory patches for the remaining Sashiko findings.
+- Wait for RCU readers before unmapping GHES error status registers.
+- Avoid traversing the GHES device list from the EDAC driver.
+- Track the error status pool allocation size used for queued records.
+- Drain deferred IRQ work before releasing a GHES source.
+- Apply GHESv2 read-acknowledge masks without an additional shift.
+- Revalidate the error status length after copying the complete record.
+- Free an error status cache entry when no cache slot can be selected.
+- Include architecture ACPI declarations directly from efi/cper.
+- Permit multiple users to extend the shared error status pool.
+- Keep task-work allocations valid until error reporting completes.
+- Reset FRU metadata for every CPER section.
+- Validate the remaining length before reading a CPER section.
+- Keep the original GHES CPER helper movement patches mechanical.
 
-Signed-off-by: Rickard x Andersson <rickard.andersson@axis.com>
+Link to v7: https://lore.kernel.org/r/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef@arm.com
+
 ---
- drivers/iio/adc/ti-ads7924.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ahmed Tiba (22):
+      ACPI: APEI: GHES: wait for RCU readers before unmapping
+      EDAC: ghes: avoid traversing the GHES device list
+      ACPI: APEI: GHES: track error status pool allocation size
+      ACPI: APEI: GHES: drain deferred work before freeing a source
+      ACPI: APEI: GHES: apply read-acknowledge masks directly
+      ACPI: APEI: GHES: revalidate the error status length after copying
+      ACPI: APEI: GHES: free an estatus cache entry when no slot is found
+      efi/cper: include architecture ACPI declarations directly
+      ACPI: APEI: GHES: allow the error status pool to be extended
+      ACPI: APEI: GHES: keep task work valid through error reporting
+      ACPI: APEI: GHES: reset FRU metadata for each CPER section
+      efi/cper: validate the remaining length before reading a section
+      ACPI: APEI: GHES: share macros via a private header
+      ACPI: APEI: GHES: move CPER read helpers
+      ACPI: APEI: GHES: move GHESv2 ack and alloc helpers
+      ACPI: APEI: GHES: move estatus cache helpers
+      ACPI: APEI: GHES: move vendor record helpers
+      ACPI: APEI: GHES: move CXL CPER helpers
+      ACPI: APEI: introduce GHES CPER helper configuration
+      ACPI: APEI: share GHES CPER helpers
+      dt-bindings: firmware: add arm,ras-cper
+      RAS: add firmware-first CPER provider
 
-diff --git a/drivers/iio/adc/ti-ads7924.c b/drivers/iio/adc/ti-ads7924.c
-index 82700cb4e932..8d23b15a384c 100644
---- a/drivers/iio/adc/ti-ads7924.c
-+++ b/drivers/iio/adc/ti-ads7924.c
-@@ -325,7 +325,7 @@ static int ads7924_reset(struct iio_dev *indio_dev)
- 	if (data->reset_gpio) {
- 		gpiod_set_value_cansleep(data->reset_gpio, 1); /* Assert. */
- 		/* Educated guess: assert time not specified in datasheet... */
--		mdelay(100);
-+		fsleep(100 * USEC_PER_MSEC);
- 		gpiod_set_value_cansleep(data->reset_gpio, 0); /* Deassert. */
- 		/*
- 		 * Startup time after reset is not specified in the datasheet.
+ Documentation/admin-guide/RAS/main.rst             |   15 +
+ .../devicetree/bindings/firmware/arm,ras-cper.yaml |   52 +
+ MAINTAINERS                                        |    6 +
+ drivers/Makefile                                   |    2 +
+ drivers/acpi/Kconfig                               |    9 +
+ drivers/acpi/acpi_extlog.c                         |    7 +-
+ drivers/acpi/apei/Kconfig                          |    2 +
+ drivers/acpi/apei/Makefile                         |    1 -
+ drivers/acpi/apei/ghes.c                           | 1129 +------------------
+ drivers/acpi/apei/ghes_cper.c                      | 1159 ++++++++++++++++++++
+ drivers/edac/ghes_edac.c                           |   38 +-
+ drivers/firmware/efi/cper-x86.c                    |    1 +
+ drivers/firmware/efi/cper.c                        |    3 +
+ drivers/pci/pcie/aer.c                             |    4 +-
+ drivers/ras/Kconfig                                |   13 +
+ drivers/ras/Makefile                               |    1 +
+ drivers/ras/cper-esource.c                         |  356 ++++++
+ include/acpi/ghes.h                                |   11 +-
+ include/acpi/ghes_cper.h                           |  154 +++
+ include/cxl/event.h                                |    4 +-
+ 20 files changed, 1825 insertions(+), 1142 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260220-topics-ahmtib01-ras_ffh_arm_internal_review-bfddc7fc7cab
+
+Best regards,
 -- 
-2.43.0
+Ahmed Tiba <ahmed.tiba@arm.com>
 
