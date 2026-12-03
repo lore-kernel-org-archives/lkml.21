@@ -1,93 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796311234;
-	b=vjFFo+ZIC+fp7pTMktJJZC+zl1xsVks7k78ePQUY1mZvGtacm96O1UcnQjy/j8AIyWD9
-	 a3Qh7492WF/F1KpEO4INWCkq3D+0n4N7Pl1ycbfpn1vWOYNAXMWbIG3UJlV76Ki+8la+g
-	 f9fMbX61m+lMcp+wbNI+Vpyvr0L5XqFFXCLXLaNA18pFOab2LauGlZVoUKZWhOi+aiSGN
-	 IDYH0hZp4nK2NgeRTh8PiXJdok5d862C+nR9sK8znJOipGCbIcc5jZtbqyUpkMrpiAUci
-	 lyw+EScnTEqZ6476V5KaPolSHT2OVZGP6MJL2o1Oh0CXcRaYgq7wWXprlxuMadm1Phw==
+	b=rLajAHbYIp2pBA6Jet2AFNTf62PuMvUPo/4IE12gLodx9Ij/EIjnpXAh7Zt8Db4SJpDA
+	 rXfrdjGZAj7Ikk2+E7uwbQEF0oOP0mGHGEV9k0hxAHJo7qC3zA66QXxOFnrxI7iZiDDTF
+	 97jF+Ggo1EdDj7pBBQ1jrDJiJdGqaUQu69y7DidDfyHG1wb2oWFXy95hwqa1puN3ki22d
+	 WZbp7Ksa5gFiC3ONdEpSITISpaQ5g0cdFNv+xr5c5Cn7/mBKPara3EZNXMV1bflsnkS8X
+	 yEQjOf68Bvj7U/ecH0a8JEzxIJrcSsOK9L83Cs45xhw5ud882gawxxeqyRrw/9KH/Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796311234;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=jco7aChv3M/dH6nGuRN4q03whLO/AHDCZrlQeM/aGOA=;
-	b=QV/Ff4ouDyS62hbzbVBihexbmq65mrfJKHcY9S97Lqaew6p9O3gyGUfDM5qKopQIYOWO
-	 UwC4xBgv1JKgedvt6PwOW3TRV8IrjohjreDKbzPjfpsAinwhASfTFUDBuCL7eAi/z6LNW
-	 aW/W85d6OLt1C6Dg4LPBXV7hPqK+xcW0Lcun0fYn+lb3XfzesryCEZowJKamN7WayZ9Lo
-	 DLbTkH13SgJlNcEX7dy4vX3sIkTX67U209R1emZd7b9WlEwJA5T0tgfNFEsPUa754+wUh
-	 6WDzm5O9ZEZt2i8i0VW66T65J2yjI/h9qoZXFE0Xuve5B7e8AGfXnA4NZ5pkOp4ugVw==
+	 Received:Received:Received:Received:Received:From:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+xwsW4sCLkpkbkEYxObY51KphP7bWSVntTap0mAH3sQ=;
+	b=JC/N1lMSQ78kB6ZyDIYw0HF+ToC8bBJ2T1Y4vBU2sEdmS2B+fwGgp3TpgboPsBh8/ITv
+	 bCCZXqBzf8RU/BDGw8RHvh+YsFKZtSwy722YFsscy/0fILq8c3DGGkcigMFJEN4YB8v6X
+	 0Tb4XXt3A29rSmdbhADlY+qQqLpJn071+NfVVaig4kZ0HeooZi1VjqmIyGg/tN4xF5Ffk
+	 WSFKUuPVk3QcB6Qt14UlHSw3AnjgdupKy5LLRYPokfWn/knVlEjo0vdTjAiXpCQUX9nr5
+	 F+LJfxstF5aYVGDvHDj3xKDV5rsJwuldsYiu4UdR6piM6mVbe0TFomd9DZwWuLlIFtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=EFIv3vri;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b="U3/+6ro0";
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=DEBYeTpq;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=TctcIFDG;
 	arc=none smtp.remote-ip=148.163.135.77
 Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2BA606A683;
-	Thu,  3 Dec 2026 15:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E2BA606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4462F606A322;
+	Thu,  3 Dec 2026 15:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4462F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=EFIv3vri;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=U3/+6ro0
-Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtQe7010772;
-	Thu, 3 Dec 2026 10:20:19 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=DEBYeTpq;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=TctcIFDG
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Etkbf137560;
+	Thu, 3 Dec 2026 10:20:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=jco7aChv3M/dH6nGuRN4q03whLO/AHDCZrlQeM/aGOA=; b=EFIv3vr
-	iHvELwYFP3vgTkLZA6Zk/UgLRRkw6tQIitC9DZPtBBnegkDO8Y1RtfNK+pAmiRq+
-	Xh3QsJZz54NxWgDqVLHtI0naC//vkvR6NKTC0u71oC2pNNGeuvOBsDDa9sm17dfb
-	XI0qpVfENiw9AGvAaggaKFjAEN1R8zD/ib6VDMDe4umisTNG1LhxM9bmWqwkyGMv
-	faNd5qVfXHE1Bg6XKMlUfo/1xNClcpdLGPzcAu68xhc4iaPvaDFWZjXSLbi57Sr0
-	xMxPiuic+dIoYlf/VjS6vOnHToABYP6ZRmauPDr2dBIgvunmvYgnLPUNTOTItGR8
-	fQxLe+TlWenWNaw==
+	:message-id:mime-version:subject:to; s=DKIM; bh=+xwsW4sCLkpkbkEY
+	xObY51KphP7bWSVntTap0mAH3sQ=; b=DEBYeTpqbOACoS+I+7XsVr38w5H2hazt
+	8upaG7xClU4+R9iLUPEKD6lztQAQn8YFsaCmSdrqDtIOSolWn57bk7SHUhxW1+0Q
+	rfDWRsJ7lLAcOnV0EONyIOgkUEST6Z0NUNQ6NSTWjkKUs6y1VglCwSLPtm98wHt6
+	9l2gXem/N19eSadjPf2/jijJLavlgGr5G1qJysqULa1OgAvvB21Su0eFLUJt4TDC
+	glQGmJ5PLUPNXrFDO4ndo9IG4E0RJVwUqy7ZHzUoR/RCzw8ObtZ2Aq6ak8UC6tT7
+	nT2mq57hZfHaJ2frFsffjL6X7A4eqcurIEb+ZHYT0Sx0cZjoVaC2Eg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=jco7a
-	Chv3M/dH6nGuRN4q03whLO/AHDCZrlQeM/aGOA=; b=U3/+6ro0vrfV0SSITMW0h
-	qPldERjKlg/FhNRvzLjX2thLTFBymTwjqL8UJfMbiVbB5RYpevv0nz1wjTDnrSgt
-	gptk6Ahs1lgUVXbxC/I+nurhl6HO3LyWEB42nLFY4MnVg72YmUkuJ2yZeCWi8LsA
-	etWls1N9+Z8C/sV2fJZyr0YOW1KsLxKyCqSoJC2TNnQ/aAilfJToeJeRnu7fEGjC
-	kVx+1BerI/fr3vpXzqaRmZsQnVxxstKETawEMM8ikQ+t8QGbeClgl3iYD7AfOCAZ
-	xg+NWEDgRVzirWWLnDWMMbdEfpsWw11/vzslnGRqtNPg6aazfyvSuqoBt3fNngeR
-	g==
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=+xwsW4sCLkpkbkEYxObY51KphP7
+	bWSVntTap0mAH3sQ=; b=TctcIFDGShhx0XsZPzeyJPLs2fTZGJpJetrF+w47c/5
+	q/jHh+BxyAsI6kWtlnzY03OgLFugyA4Z6Tq2qbXV2C3OTnPIXS1ARgkUH+DXp+mS
+	mwbdy6r/CTw03vLZ9CxmwyNOLZr6/53MwUqAVfgHgQM+7jytX6CibBcWiD3EqACu
+	ayo51jM+BQKmszwRIv2LaAVUMpfUe0brGHXUSAPNtASEvFpE8ucpxplbOwYsUXCU
+	1G+VL4zjp0Vm2NhYSQ47HgtKROB0Ck5XtOasxKlZd58F+bjm6opYJ3ldWKwiKeEU
+	Mi3uURTxSslEqIikZTk2UOzKK0YFQGM2Ht2sHIcEMLg==
 Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jac7a986u-1
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jadyk0rus-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:20:18 -0500 (EST)
+	Thu, 03 Dec 2026 10:20:07 -0500 (EST)
 Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKHcr057982
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FK6lf057943
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 10:20:17 -0500
-Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+	Thu, 3 Dec 2026 10:20:06 -0500
+Received: from ASHBCASHYB5.ad.analog.com (10.64.17.133) by
  ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 10:20:17 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
- ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ 15.2.2562.56; Thu, 3 Dec 2026 10:20:06 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by
+ ASHBCASHYB5.ad.analog.com (10.64.17.133) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 10:20:17 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 10:20:17 -0500
+ 15.2.2562.56; Thu, 3 Dec 2026 10:20:06 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Thu, 3 Dec 2026 10:20:06 -0500
 Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOp030373;
-	Thu, 3 Dec 2026 10:20:11 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOj030373;
+	Thu, 3 Dec 2026 10:19:55 -0500
 From: Janani Sunil <janani.sunil@analog.com>
-Date: Thu, 3 Dec 2026 16:19:46 +0100
-Subject: [PATCH 06/18] iio: adc: ad4170-4: Fix voltage bias programming
+Subject: [PATCH 00/18] iio: adc: ad4170-4: Fixes and
+ AD4171-8/AD4190-8/AD4195-8 support
+Date: Thu, 3 Dec 2026 16:19:40 +0100
+Message-ID: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,9 +99,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-ad419x-release-v1-6-18578ab50524@analog.com>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
-In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+X-B4-Tracking: v=1; b=H4sIAIyIEWsC/x3MQQqAIBBA0avErBtQU8GuEi0sxxqICgciiO6et
+ HyL/x8QKkwCffNAoYuFj71Ctw3Ma9wXQk7VYJTx2qgOY7I63FhooyiEoXPOTl7lYCzU6CyU+f6
+ Hw/i+H9yayWpgAAAA
+X-Change-ID: 20261203-ad419x-release-93554b60f924
 To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
         =?utf-8?q?Nuno_S=C3=A1?=
 	<nuno.sa@analog.com>,
@@ -119,110 +120,124 @@ CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
         Janani Sunil <janani.sunil@analog.com>,
         Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=2696;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=4365;
  i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=Sl5FcBzKbmdV7ESoWiQJW6qJ93KheaTXuJJMcUK0MZ8=;
- b=nQaJNDSlTdpRTbiXaT6pIBLBajJVv2GdyIBVV3JhqVLvoqYZGZ9nLKSBHsUS1fmAbtcUwAX3Q
- 7hSfqBTtr+HBe02zegluHbGXENzpSGlVqe67gEyN8uBiFtgPvuWrAk5
+ bh=GBzu+vLQY4mdOW7f/kxbwrs0vR279bY++2QIrGE3TMY=;
+ b=XUfjsVJmUtpyGLRjssLdhF5CgxwMGwMW4xOnUC4SKCU+r2lLf0dXJseUz1rMga98hXRhgLXZs
+ Ppz50Q4/dGMAlCUOeQf2cs8HYnNFN6TF/l9oA5+c8yTwA+HLxoylbDp
 X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
  pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Authority-Analysis: v=2.4 cv=EvJHPicA c=1 sm=1 tr=0 ts=6b1188b2 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfXzc9omPIjv9lF
+ vKfJnQcoOKXRGtVSYbyqaW6mCJQBTIZCHLzt6YjByE5/TJzBD7SHAj6aPpQEyXZ+dUrXyfAo+qV
+ qwot0wvGT80CINaUMHA2n1fsI1PUITuWO1lf6wM5/vtiqBQnFFdd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX1RVu4b36TgAd
+ geeWw/2yZycOSnW7Ry36fFYC/gVK9qXW32HiZW6A/GiTlZHqltVYhEDE3q5VPZSiG3GE3cFleiT
+ 2GeOdhDWCCiJVqSxjhvWvBfqAWM/SmNafnkZNHFFnnLTYopqAaPuqwFvf8YB2qHwQyu5NUc1dYO
+ GTs3K46zm7/vCXP35ibdoLymKFHdsDuPz4JX5zd8lHnQU83YPkxp7ZjAGUx4BxoD0cdGmg1sEth
+ GYorLH/ewD8vo41jVRr2+/bMnftFphFAffk0rNpKMz9z9V4sBwEGLOGFy0zOgC2gE6grnBVjM06
+ 7kJJlOfrc+qRxcE3nGZJWGgp0BR5SE0Vp4Z3UGhtuKWQyLoYnmC7TGcCBFfLA5o0pzkqlLXimYT
+ Ss0j/Hds6LAISFT64tYpK5regMXmGBtYLXQvCz/grkl0kz7jOlbZRVN3Ei7M0jBKZZ7zIf0vklH
+ 80eOnEEJ5LfyUkyy6Xw==
+X-Proofpoint-GUID: 3-FIfW_qA1EMKs4Dxvi8EEp6oBmU8fg_
+X-Proofpoint-ORIG-GUID: 3-FIfW_qA1EMKs4Dxvi8EEp6oBmU8fg_
+X-Authority-Analysis: v=2.4 cv=P9WvFSAu c=1 sm=1 tr=0 ts=6b1188a7 cx=c_pps
  a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8
- a=noRYoQDjn4yVopYnoY0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX/M/N9HXSbMLF
- D3DZnCaoKs60e3zlASKzmln9mByvZ4clTyLc+ldlGjgV1DYod6LwzpMwCYQtzwCUT5PVUFLw6+x
- kZeBFTXkFYuzVjVjiE7DmkO+P1m8ZdA4kRgxvAerYqFbC8abyWb4vaUkFphSOZUzW11gM9DWb6T
- DefaI1/po8v1mauuqs2u9lX4Nd0eOpLq8WFL8LmTs3wl6ls8l/cV/F4EOhvGGH6ifQEKTvwRNid
- RQKVI0n1Wz/waXj4yAX7GP22j3y/TsSIfF1NEUD7PYvgLlSEcLfeJrphTGgs4eTgLULV0z5Bg+4
- 0LdgUuK+FVQEdIvTNMQs45Fmyw412drC6hHksVG+p+lELY7mEwD2CSoeYEA82ONGlyRgUFuFsOa
- h2NPGSp+8YzLWvXjZqb45CBCb/NdjJpCsTwEuV3RI3nIWsJYkXm9z0iLzZeOOP+K7DZkdFisq26
- ygwWjYZLwPknlMvaitg==
-X-Proofpoint-ORIG-GUID: sjqIGnXfvajJbbUotFuv2vIhe-oFdl22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX83+TyXFqIgU/
- kdlb8PUK4SUwXmyx9I4Eg+uQlc33mfHvJg8dTBvQYrm3/KV4vp/aTfP/X5Vv4jGi77lQFWTffHt
- b5y2WjmracuqPMcgMq58if3engUrx3IB+2WgBJoS92tfF7PTYnzG
-X-Proofpoint-GUID: sjqIGnXfvajJbbUotFuv2vIhe-oFdl22
+ a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8
+ a=GaNjYB2KuojdIUml9esA:9 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 adultscore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 clxscore=1015
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030061
+ impostorscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ clxscore=1011 adultscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030061
 
-The adi,vbias-pins are recorded in pins_fn[] when parsing the firmware,
-but V_BIAS is only written while setting up a thermocouple with
-excitation properties. The bias is therefore never applied for other
-channels, each thermocouple write replaces the whole register so a
-later channel clears the bias of an earlier one, and a write failure is
-logged and then discarded.
+This series fixes several issues in the existing AD4170-4 driver and
+binding. The series also adds support for the eight differential input
+AD4171-8, AD4190-8 and AD4195-8.
 
-Program V_BIAS once with all the listed pins after parsing them, and
-fail probe if the write fails.
+Datasheets:
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4171-8.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4190-8.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4195-8.pdf
 
-Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
+**Device Overview:**
+The AD4171-8, AD4190-8 and AD4195-8 are 24-bit, low noise, multichannel
+precision sigma-delta ADCs with an integrated PGA, sinc3/sinc5/sinc5+avg
+digital filters, internal 16MHz oscillator, on-chip temperature sensor,
+bias voltage generator, low-side power switches and four GPIOs.
+
+Compared to the 4 differential input parts, they double the analog front
+end with 16 analog inputs, AIN0 to AIN15, plus a dedicated AINCOM pin,
+configurable as 8 differential or 16 single-ended/pseudo-differential
+inputs.
+
+**Patch Summary:**
+Patches 1-15 are fixes and are placed first so they can be applied
+independently of the new device support:
+1. Restrict DAC, crystal, extra excitation current and GPIO AC
+   excitation properties to AD4170-4 in the binding.
+2. Restrict single-channel, common-mode-channel and excitation pin
+   inputs to valid codes in the binding.
+3. Allow running from the internal oscillator only in the binding.
+4. Fix the voltage bias description in the binding.
+5. Fix out-of-bounds accesses to pins_fn[].
+6. Fix voltage bias programming.
+7. Fix an overflow in the sample rate fractional part.
+8. Fix the output data rate on AD4190-4 and AD4195-4 (CLOCKDIV).
+9. Fix filter_fs adjustment on filter type change.
+10. Fix a lock order inversion between st->lock and IIO direct mode.
+11. Fix the sinc5 FILTER_FS range on AD4190-4 and AD4195-4.
+12. Do not drive XTAL2 (CLK on AD419x) when using the internal clock.
+13. Restrict current sources and GPIO AC excitation to the parts that
+    have them.
+14. Require equal chopped excitation currents.
+15. Fix the channel count with 15 external channels.
+
+Patches 16-18 add the new devices:
+16. Replace ad4170_iout_pin_tbl with range checks (no functional change).
+17. Add the AD4171-8, AD4190-8 and AD4195-8 binding.
+18. Add driver support for AD4171-8, AD4190-8 and AD4195-8.
+
+**Testing:**
+The driver was hardware tested on a Raspberry Pi 4 using the
+EVAL-AD4171-8ARDZ evaluation board, on a v6.12.y kernel with the AD4170-4
+driver and this series backported.
+
 Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- drivers/iio/adc/ad4170-4.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+Janani Sunil (18):
+      dt-bindings: iio: adc: ad4170-4: Restrict AD4170-4 only properties
+      dt-bindings: iio: adc: ad4170-4: Restrict channel inputs to valid codes
+      dt-bindings: iio: adc: ad4170-4: Allow running from the internal oscillator only
+      dt-bindings: iio: adc: ad4170-4: Fix the voltage bias description
+      iio: adc: ad4170-4: Fix out-of-bounds accesses to pins_fn[]
+      iio: adc: ad4170-4: Fix voltage bias programming
+      iio: adc: ad4170-4: Fix overflow in sample rate fractional part
+      iio: adc: ad4170-4: Fix output data rate on AD4190-4 and AD4195-4
+      iio: adc: ad4170-4: Fix filter_fs adjustment on filter type change
+      iio: adc: ad4170-4: Fix lock order inversion with IIO direct mode
+      iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS range on AD4190-4 and AD4195-4
+      iio: adc: ad4170-4: Do not drive XTAL2 when using the internal clock
+      iio: adc: ad4170-4: Restrict current sources and AC excitation to supported parts
+      iio: adc: ad4170-4: Require equal chopped excitation currents
+      iio: adc: ad4170-4: Fix channel count with 15 external channels
+      iio: adc: ad4170-4: Drop ad4170_iout_pin_tbl
+      dt-bindings: iio: adc: ad4170-4: Add AD4171-8, AD4190-8 and AD4195-8
+      iio: adc: ad4170-4: Add support for AD4171-8, AD4190-8 and AD4195-8
 
-diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index 9bad480e69d7..f353b630834e 100644
---- a/drivers/iio/adc/ad4170-4.c
-+++ b/drivers/iio/adc/ad4170-4.c
-@@ -2114,7 +2114,7 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
- 					struct iio_chan_spec *chan,
- 					unsigned int s_type)
- {
--	unsigned int num_exc_pins, reg_val;
-+	unsigned int num_exc_pins;
- 	struct device *dev = &st->spi->dev;
- 	u32 pins[2], exc_pins[4], exc_curs[4];
- 	bool ac_excited;
-@@ -2144,15 +2144,6 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
- 
- 	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
- 
--	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
--		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
--		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
--			reg_val = BIT(chan->channel2);
--			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
--			if (ret)
--				dev_err_probe(dev, ret, "Failed to set vbias\n");
--		}
--	}
- 	if (s_type == AD4170_WEIGH_SCALE_SENSOR)
- 		ret = ad4170_setup_bridge(st, child, setup, exc_pins, exc_curs,
- 					  num_exc_pins, ac_excited);
-@@ -2521,7 +2512,7 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
- 	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
- 	struct ad4170_state *st = iio_priv(indio_dev);
- 	struct device *dev = &st->spi->dev;
--	unsigned int num_vbias_pins;
-+	unsigned int num_vbias_pins, vbias_mask = 0;
- 	int reg_data, ret;
- 	u32 int_pin_sel;
- 	unsigned int i;
-@@ -2577,7 +2568,12 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
- 						     vbias_pins[i]);
- 
- 			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
-+			vbias_mask |= BIT(vbias_pins[i]);
- 		}
-+
-+		ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, vbias_mask);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to set vbias\n");
- 	}
- 
- 	ret = ad4170_parse_channels(indio_dev);
+ .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 193 +++++++++++++--
+ drivers/iio/adc/Kconfig                            |   5 +-
+ drivers/iio/adc/ad4170-4.c                         | 265 +++++++++++++--------
+ 3 files changed, 349 insertions(+), 114 deletions(-)
+---
+base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+change-id: 20261203-ad419x-release-93554b60f924
 
+Best regards,
 -- 
-2.43.0
+Janani Sunil <janani.sunil@analog.com>
 
