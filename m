@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796307477;
-	b=xlDj76eVYCDtO2CLfmx4Mf53fd3fDaU3khFIRBj0TmLzyYbAfEVV+IRthdauxGTzG7Gc
-	 kthLMHmQTy64svHjp6Ty01zRtsgQ/OH83dX2UTrvD2nW8Pi11DqMb2pM3CsVLDW57P9RC
-	 dG3U3hb+yFjQjDJDfbvK2L7yZGE6sW46o2+iAj5WE3iG15LLOoHfjlB/x3YB0hKF9eAKJ
-	 Gb7Cw3NEz5fz/cEbBtg7dqIhcyR2WxVZ2MGYhiLAayRtE7UuYdn48U9YW8CL/0IBEmCJw
-	 SXYRNwq/X0uyoJtPkLWts2gkvE1lDP+I6Hz1OuowEoYqPqfND+p72gi2COUaIg+peXw==
+	b=j+Loh+CJhPRfEk1+DeWZQgMzKk5t+iwYc3A/SK+vVc0cXwrPKwkZBSP44TxmX/qQSm2U
+	 /1NAF3B67zzSnI4jkTNUYQKV/cPyIoXB3fD63BzSgVgtKMo/a/wSylsFE1EfthAAhOzG/
+	 Ebv3ADKPwHtxD0B1ofA9ONqs7HkcSG6wKQbriZjlomMGt6j+K5xWhYPdEhvKJ+69mJDa7
+	 tkIP3gHCx+ioZZfCkaYY8gwSQucgAtrXSh3gJYSSZ9bjuwNuP05jUZ3u1g2eabzrs0USz
+	 j3LjzT4ukjMaEDXpgj8DPe9BaybqOlqwbt+ckK/ZzM5rWkn3om01UJPO12792Pr2h6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796307477;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=H+18jKoxRxU/qbE2KiQ7zNu8zBYgXQWWDqoLAlEd5Cw=;
-	b=xm94gpnAST2BHDmjxwoHXSemwtjAGnFq6au1iXe95M9itieb3fGFtplXUoFBF8dwZhe1
-	 AHAlASGgh7lN0JU/CA2CtPq0bnxEMxOs8ABMV5i3hI+xftXhsTWGmEMzj0W38h1Xq0SI4
-	 ZYaBBdkuPZy7MmRLpUwSOQM+3yCW7gDSEb5CYtNiUWUXvalPIeW6bqWwfYS4TfrjcQHm8
-	 HdiNYriqAfs55SOLLSs4Uioz0pr+oqeBUIHrD3GENFxQWFHzRt1/LkLUao2jHGwA36ZkR
-	 nBkmlvSe+s3sywzjHbYWtJHtDixsk1Sd8xpI6G5w4Hkkut1ipgK6gByPD3Ph8WDEPeA==
+	 Cc:Subject;
+	bh=KPpj09gHyqLaHTMfQ0Q41sHWJWupMo1Ct8litt1YkdU=;
+	b=QNR7sul0ZqdlIqJnrilE8QS1wBE+WExfBLPDADHtTfyt7mWkFb8a558wasuiK4BtkRqN
+	 w6j7XylpeG1V82FO31CpvChj6Pghgs77ireOuZ2wYwNZfdeXqS81HuWdBVP529gstHEH5
+	 QveU9cvRC9QG7YvQ9fpVQqco0zGwCivyqrtOwywOhiQYIjRR3stXA7zmG4sHDY87T4Xi0
+	 cB4yIZTxcI1Bn5ESgbo+JceP5UiWEeLvmzx9Sd5MPY2oomoqNfxyKFut8EV3qBimsZAi1
+	 +0ar3kk4yFzBMICDnxk6KWzN3AzoyC2+n98NtBQvGsobGz0wPwhMq99tmm04Hn5O8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8dZvilV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtfZ4mnr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BCE606A322;
-	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72439606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8dZvilV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C551F00896;
-	Thu,  3 Dec 2026 14:17:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtfZ4mnr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02A921F00898;
+	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796307477;
-	bh=H+18jKoxRxU/qbE2KiQ7zNu8zBYgXQWWDqoLAlEd5Cw=;
-	h=Date:From:To:Cc:Subject:References;
-	b=L8dZvilVi8QmKFMZWwaU5rftsOGf8aUDjKlBN/wOMTtmtypD+Zgdt46e69GswcvIk
-	 o/OUJbkRq3mcBjQWfY5b7NlblMmI4aHi6+ymsQ8wUivB16GyLjhrL3vUX4rIscJ5nJ
-	 OtkX6guY7Q+PMyRLDgv12BNSJJfnW5KmVBVSqe3RNOf4bLhDqC1CtS8RJ0JtERfH+Y
-	 an5uhTpBmju3yeAo+NGf6zDdB+L/piLOZiJ0k8WX/utET6V1kopGJw8is0sDx4dffD
-	 y0SxS5XjUjvsH+0Hqe/x2Fklhs1GgbWPg3n1mr8lsV8Iy/PE62JVrDmfEyBxX5iQiY
-	 XgrAoHHktqwxg==
+	bh=KPpj09gHyqLaHTMfQ0Q41sHWJWupMo1Ct8litt1YkdU=;
+	h=Date:From:To:Cc:Subject;
+	b=GtfZ4mnrQFao87hsBfOAjWKwh+Z0cflGRF1WV9pLsLLrUirtCypdBb4DnxReQnVwJ
+	 wVXhGzbvYx6Eo1Qj8ZD9+8RMc/tsK9Ihen5qL4Z1PItzTrvZncwRtUABr1tCaud3v4
+	 pWlzuo0U099g+XEqi+ra6mce4bdPRZicB9gPHdEsDfSANd4s05T9N5ASDR9xfnf+wB
+	 SoqqDEgd7nNY42EklG6sR14E7WaRBTz/KQOJTNYD5kSt/hHqEZ+MEBo6jm7S+fdyzo
+	 h7N0IX3I9/XYm4vXU/hI3wYLx/Gc5WY/DF893iKCX/jX7IZOrc0Q6nPMm9kqxOeJ5w
+	 TMIH+F+5yKs7Q==
 Received: from rostedt by gandalf with local (Exim 4.100.1)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xZ7dE-0000000C21v-1LrB;
+	id 1xZ7dE-0000000C21J-0OxI;
 	Thu, 03 Dec 2026 09:17:56 -0500
-Message-ID: <20261203141756.126494816@kernel.org>
+Message-ID: <20261203141725.845506016@kernel.org>
 User-Agent: quilt/0.69
-Date: Thu, 03 Dec 2026 09:17:26 -0500
+Date: Thu, 03 Dec 2026 09:17:25 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mark Rutland <mark.rutland@arm.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
- stable@vger.kernel.org,
- sashiko-bot@kernel.org
-Subject: [for-linus][PATCH 1/8] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
-References: <20261203141725.845506016@kernel.org>
+ David Carlier <devnexen@gmail.com>,
+ Lee Jones <lee@kernel.org>,
+ Vincent Donnefort <vdonnefort@google.com>
+Subject: [for-linus][PATCH 0/8] tracing: Fixes for v7.4
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,79 +64,138 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 
-From: Steven Rostedt <rostedt@goodmis.org>
 
-The lseek method for the "recursed_functions" file only handles
-seq_lseek() which is for when the file is opened for reading. If the file
-is opened for WRONLY, it will cause a NULL pointer dereferenced:
+tracing fixes for v7.4:
 
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
- KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
- CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
- Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
- RIP: 0010:__mutex_lock+0x162/0x2550
- Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
- RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
- RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
- RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
- RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
- R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
- R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
- FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
- CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
- CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
- Call Trace:
-  <TASK>
-  ? seq_lseek+0x60/0x3d0
-  ? kmem_cache_free+0x14b/0x610
-  ? __pfx___mutex_lock+0x10/0x10
-  ? do_sys_openat2+0xd8/0x180
-  ? seq_lseek+0x60/0x3d0
-  seq_lseek+0x60/0x3d0
-  ? __pfx___x64_sys_openat+0x10/0x10
-  ksys_lseek+0x3c/0xb0
-  do_syscall_64+0xcd/0x6f0
-  entry_SYSCALL_64_after_hwframe+0x76/0x7e
- RIP: 0033:0x7fb27d33fa17
- Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
- RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
- RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
- RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
- RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
- R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
- R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
-  </TASK>
- Modules linked in:
- ---[ end trace 0000000000000000 ]---
+- Fix lseek crash when reading recursed_functions file
 
-A helper function "tracing_lseek()" already exists for this use case. Have
-the file_operations for the recursed_functions file use that.
+  The recursed_functions file used the normal seq_lseek method for its lseek
+  handler but if the file is open for WRONLY the seq isn't initialized and
+  a call to lseek causes a NULL pointer dereference.
 
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
-Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
-Reported-by: sashiko-bot@kernel.org
-Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
----
- kernel/trace/trace_recursion_record.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Fix filter glob matching on zero size strings
 
-diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
-index 4f63bec052fc..0452c9c4c558 100644
---- a/kernel/trace/trace_recursion_record.c
-+++ b/kernel/trace/trace_recursion_record.c
-@@ -217,7 +217,7 @@ static const struct file_operations recursed_functions_fops = {
- 	.open           = recursed_function_open,
- 	.write		= recursed_function_write,
- 	.read           = seq_read,
--	.llseek         = seq_lseek,
-+	.llseek         = tracing_lseek,
- 	.release        = recursed_function_release,
- };
- 
--- 
-2.53.0
+  Dynamic strings send a length of zero to the match functions to denote
+  that the string is nul terminated and dynamic in size. But an update
+  switched the regex_match_glob() handler to use glob_match_len() which
+  expects a real length of the string. If len is zero, call the original
+  glob_match() that expects a nul terminated string.
+
+- Use irqsave for reader lock in ring_buffer_poll_remote()
+
+  The reader_lock can be taken in interrupt context and there's some places
+  in the code that takes the reader_lock without disabling interrupts.
+
+- Avoid reader_lock deadlock during panic
+
+  On panic, a ftrace dump can be called to see what lead up to the crash.
+  Like in doing the dump from NMI, the reader_lock is not taken (a best
+  effort is used to dump out the buffer when the system has crashed).
+  Do not take the reader lock if the system is in panic.
+
+- Reject non-string fields for synthetic string fields
+
+  A synthetic event is created via commands to the synthetic_event file. The
+  commands specify fields for the new event and their types. Then events can
+  trigger these synthetic events based on various conditions and pass their
+  fields as the synthetic event fields. Reject non-string fields being used
+  in synthetic string fields.
+
+- Free event filters after RCU synchronization
+
+  Event filters are protected by RCU and when the internal code is done with
+  a filter, it tries to do a "delayed free" where it allocates a descriptor
+  to be used in an RCU and work queue lists and attaches the filter to it.
+  Then it calls an RCU callback that processes this descriptor. If the
+  descriptor fails to allocate, it then does the synchronization directly
+  and then frees the filters.
+
+  The issue is that filters can be freed from global functions that can be
+  called from atomic context and these functions can not do the
+  synchronization if the allocation of the descriptor fails. As they
+  currently just free the filters, this is a bug as it leaves a race where
+  the filters could still be used as no synchronization has taken place.
+
+  Instead of allocating a separate descriptor to hold the RCU and work queue
+  fields in a structure, just add those fields to the event_filter structure
+  and always do the RCU call to free the filters.
+
+  Not only does this fix the bug, it also simplifies the code and makes it a
+  little smaller.
+
+- Fix trace_event_file leak on read-only instances
+
+  When an instance is deleted it removes the files that were created from
+  the eventfs file system. Since several files share the same descriptor
+  that needs to be freed, only one of the registered files need to have a
+  "release" method to delete the descriptor. The "enable" file was chosen as
+  all events had this file. When the "enable" file is deleted, its release
+  handler would be called and the descriptor would be freed.
+
+  The issue is the introduction of read-only instances that did not have an
+  "enable" file. When these instances are deleted, the file descriptors were
+  not freed due to none of the registered files having a release method.
+
+  Since all events have a "format" file for both read-only and normal
+  instances, use that file instead for the release method.
+
+- Fix the "free on close" for backup instances
+
+  Backup instances are copies of the persistent ring buffer that is copied
+  on boot up so that the persistent ring buffer content can be saved and
+  then the persistent ring buffer can be used immediately without losing the
+  data from the previous boot.
+
+  The backup instance has a feature that can be set to free it after the
+  last event in its buffer has been read. There's no reason to keep a backup
+  instance around that is empty as they are read-only and can not add more
+  data to them.
+
+  When the last bit of data is read the instance is marked as freed and any
+  new open returns -ENODEV. The issue has been reported by user space
+  applications that read multiple files in the instance directory looking
+  for things like stats and such. When the last event is read the instance
+  is marked as freed even before the file descriptors opened are not closed
+  yet. The instance can not be freed because of open file descriptors but
+  none of its files can be open again.
+
+  Introduce another state to the instance that is autoremove_queued. In this
+  state, files can still be opened, but once the last file is closed the
+  instances is removed and nothing can then open a new file.
+
+
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
+trace/fixes
+
+Head SHA1: a6a40ab36abb91e698b08cc7a0d3dc9455fcfaf4
+
+
+David Carlier (2):
+      tracing/filters: Fix glob matching on zero size string fields
+      tracing: Fix trace_event_file leak on read-only instances
+
+Lee Jones (1):
+      tracing/histograms: Reject non-string fields for synthetic string fields
+
+Masami Hiramatsu (Google) (1):
+      tracing: Reject backup instance opens only after autoremove is queued
+
+Steven Rostedt (2):
+      tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
+      tracing: Free all event filters after RCU synchronization
+
+Vincent Donnefort (2):
+      ring-buffer: Use irqsave for the reader lock in ring_buffer_poll_remote
+      ring-buffer: Avoid reader_lock deadlock during panic
+
+----
+ kernel/trace/ring_buffer.c            |  16 ++--
+ kernel/trace/trace.c                  |  12 ++-
+ kernel/trace/trace.h                  |   9 ++
+ kernel/trace/trace_events.c           |   6 +-
+ kernel/trace/trace_events_filter.c    | 157 ++++++++++++----------------------
+ kernel/trace/trace_events_hist.c      |  11 ++-
+ kernel/trace/trace_recursion_record.c |   2 +-
+ 7 files changed, 93 insertions(+), 120 deletions(-)
