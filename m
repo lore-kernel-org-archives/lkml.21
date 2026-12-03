@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274474;
-	b=yyf+uYO5/Qf2XiEOpQFd24ETQBgw5VooJXh2ClLw0lDE++12T2lWUrhrrd0PyHj5OLX7
-	 MfzFSn7TL1Nuz78hNnYmsP3v/AUax3A1M3oVN9uAGNNXGOey6C5SQ0MXv6aqT2RMkCB22
-	 g1QbtDOf2dakGVXYZp6ukzLknEjJUhJl0k9Ijhz3hpgtXx+VqDvRckRgS0KjNXnYrx0KT
-	 Z3sW/KCcSblLyOpGEd99KYpThIT0D5lKva9nEluEuRUEzOwOxECcOjpM/uEA+DzMLzXpF
-	 DnFNkVFG38uIN5gdDRS4pFQmQNY7Nnn6kIOe7SiwwGLXWB8APjioGcJQKmVWFaG3x4g==
+	t=1796274529;
+	b=hbQioDlyPPuQP0klmMr6KF3v12iKEmJhfogArsPpJmcZDSlXZ4Wqip3UX+PO148QQ/H+
+	 GaQ9jeCvsg118j9aNk5ZHtjoqw7vR7qAiLId0k31yE24ZETeoYG/23vMG7/mw95PfFFzs
+	 IVnPMEFTadj5V4JfowjVNknrTAwgiF8WqFs0n8oOknPa0ZxC4TtqRZxOUsoobPkJwJzo/
+	 /+KAAMZAfuOrQURrT/jUoLNcdwc/onvUVAqFL6tWOqH1SITJaw7ryIoUVJ0pUE25DQL/0
+	 z+b+Q9Ab2irrv5/qYgJDImmxbi4A9X2xjqpesML9rz98+FZDZ50yNY8aNsLN2f+aSgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274529;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5vQt1ISS3ZKzlf9OLYONVsKOVBR3McT4QT/i3zTiq44=;
-	b=4bY0pv/1AwbzzJ64DYe5Qf9fo+fsOPC+odi5g3Acg2nhyh7RpYTwS0Xs2TlB8draP5O6
-	 i0nBVv47dcG2SqmtIvMhsubJa5ZN9J4HS2o7hE7I/5HTx9KAk/aBN2REpYmSEBljccNsK
-	 g1dwLYuCiRH5b4+pvm7Epq4YqDfbLYz85O0G1aBJjHLunJICyJxz2HiF91HoTF2WRRiNI
-	 uMW3Hw8edSvwOVoi4RihWhDJxXApkYuk5lN6KgsUGBFbomgkSpQBBzHiUuZvegWVmaISr
-	 1EVqSFPNmDzd+ejt9fVJ7t2MVb2nq13Vxunw+ggFUJ2sSNJ3NqOgBs+7pXaAb6WWAXA==
+	bh=3Ay7NT/RcW+z76EdeekSdW00zq6I+uVCSTBjnl9hs80=;
+	b=wErq0ky9AAbuGx5K7t4vrmoHU5Pv5Mg2MKqksssjGEbO0dqZBWuv8FcYtOzPDGFSMv9x
+	 0jR4pVhNgHCbJJcfOBhHYuGN+2SkcqgKFubrtHwCxJqnSEIVDeD8ImfAatq8i8tu5aych
+	 4MdldqYxTbES/Oj6zf378NeAaAtIXQmzExHvaxJjYhSey5DUGn7lOE50tdvUgDy+aJNy2
+	 hS/v0FCYj0GMDwbvdMMNk0Xn8OATTU5PMnk+17TWzd+Vr1/6q3WaI0BjYZec9iOWmQnlH
+	 5xPvEZMZlfWpWexbZfAsxQkzrsP72qqnFoo++vJ2/klIwsm23BEhyhQYhni/lTYoGcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVH+YzJZ;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjfHIGbj;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6394E606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6394E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61128606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61128606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVH+YzJZ
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8451a619da7so8491703a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:07:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjfHIGbj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796274473; x=1796879273; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5vQt1ISS3ZKzlf9OLYONVsKOVBR3McT4QT/i3zTiq44=;
-        b=yVH+YzJZMYZSF7hmq2w5iVXs/Oeurvlf2A4T8OtDlNm5Jo4zCUGwa72YDNcqckbTvt
-         v56Vy0X9+LYrz6U6ZaJNb67fW4D4N7VKxusLvYoQXqFGALREGgaje3vXqremyUw4fl+g
-         mHJxJVAcQh58ySk3IuNrrSmlLqLzlAkdAlAHAZYpHL2T3gk/OnEuCKys/R6N2QOKCEBM
-         qX5VRf9zZ3Z2jOoRW+/fXnhXDb7BHQkNRJjbmz0Y7wfouccskjKg/Cf1Q35qphV0Nd1q
-         muhOVDgnFlyqKewlgcJh2+vEdzMBSNDpSw+PKTKIFCfY7hCnKyXxkVrReQJ1woHzAIie
-         e/JQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796274473; x=1796879273;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5vQt1ISS3ZKzlf9OLYONVsKOVBR3McT4QT/i3zTiq44=;
-        b=aX9c3TuSuzwxxxA26wACmUYW3lxi8W63Ey4zEp4/KyD5Lv4BNASkAp0VjcwpwJT7pf
-         auHqCRAtyHWw5vD7VCLi0Y8zBV3B5KtlBJQycTL3u2X+B8+HeQPu7ZUv3P4Nk1UqydRe
-         jJY9cd2H5QbwH3zxbD7CQOYHUPiFLj5TYBMiGY4yuR6d/iLRDVQlx0xa8R/y/c1LzmKB
-         qwCGzuqVqajIs7sFk0qEviUm8Y3RaDmyt43DL1zvjkyvYaXOpsqgbasmurpM+nhSpmFo
-         kUe2tlGR6dxZOa1TCPfR4rcTSa5wqEIUe6OmuXyGlkneC38V2CnOQA2oAot07QtkVRlc
-         DC4A==
-X-Forwarded-Encrypted: i=1; AL+hErGFf+mnEJIbwWBwOEQFIA2KFUorKW2lk0IYRfzfgEzkNoymSWypN9NLQ4UoVca9OPk6hCNIXVKBajzH8nA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+l1J0LtaNAAaGtEXQLlSos1xnwhS5kUiWRzWcSWNzAEqchoGlF
-	OiACWO0lJQ+5hLo9GNpkcJ4ck8l2vCWmDxspuqNZ2N8E6gwaOkExBmdb
-X-Gm-Gg: AZFdTZf4sIsBP8ewA6T5mW/TK7I6L8t0GgGJaCIFaR/j3j/GNPcGPZ/0+3Sj8hiIjrh
-	1uAvk1JtHt2xiFW+qPk32KMwThn6MAzxTBFu37j6UXifgoUWbHZlocOEjdXXsWlTMPupiOceRJU
-	YGGvoOyeCZzqG9OjqPdhlfJxK8WFLlH1kQxts2FJmP6oefA/v8nZOhsMpUmn/qJaQMiseSNB/t9
-	HS1QW7ygOWmliHkutRkAimH12dbWroffY/GKD4reyJ1yhKyNXEeAIO7lsFaCZAAos2MfgwGBBt/
-	d6UuHqLLuaahv0T9rqIn4BtG55RUXPFWnkhga79AdP3+b8IZ11IWH3feEPokVmTDyxWeED5jtcN
-	9JNIbuDRTF3gg+n2aTH68MDTlzpA6qttLUP4H8yhYEulYr2yQpZvsqgA9ir8mMsIytX/e2cY5fL
-	SwR4Yp57qn+9sVP5oMn83evY4WJBq2w+mx+kLEYlI1gOcdfkwhsYXsLXHQnuep3mGkwYEYAx6+u
-	GrtsND4XnRcXgh0IkvM2s9RfrePz3Koo8Ese2NThDacNVmYLuC/XvTTvNx6SFG6JLw+/uRl8pDX
-	lk5OlV3OqyF0DlrJmygVexETwWBhMJ1IqFHI5qdDB4trubfmP3SBJ/0f5bHiURPcD01c7NLf4Us
-	h2MSNEfWylBDg1Xq+T16bKCiFRc0ZdJBA6SGbdehrYUjtMyY1U46m3b/X7YTFEUnx4Hg=
-X-Received: by 2002:a05:6830:a8b:b0:862:a391:3257 with SMTP id 46e09a7af769-86315a2d8c7mr39519301a34.28.1796274473302;
-        Wed, 02 Dec 2026 21:07:53 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863607d0f48sm20847348a34.7.2026.12.02.21.07.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:07:51 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>
-Cc: Ira Weiny <iweiny@kernel.org>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	nvdimm@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] nvdimm: virtio_pmem: reset the device if nvdimm_bus_register() fails
-Date: Thu,  3 Dec 2026 05:07:44 +0000
-Message-ID: <20261203050747.1683432-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796274528; x=1827810528;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=3Ay7NT/RcW+z76EdeekSdW00zq6I+uVCSTBjnl9hs80=;
+  b=bjfHIGbjQo8AiWupEyuuZ9pIJLrEUUMT8H2+e3eVk+t0tlaCoaTAe1ld
+   RPhyxq6TePuswvEXaoYNE69OEnxLBhBAWRKe761LCSBJIHp0AmcvEKyxI
+   ssGJ24TERhPa0IsJfkuVeeC0f5SWqLajNXyXwmODbBN+AsR14hQ88ehl5
+   8QmONQmKkD4Rw3+TmYTLibPyo6no5zfh2XHtOVfY48zScZfvLl5KU4R6S
+   mRZwe0mgCQo9RIG+zIl/ewcI4Ss8iTzNr3wuFy551hCWWAn6QMfKWovZc
+   /QRxDIOBzoYeQqFX3noJX2AY5hAfzQJ1M2TRDP9N1Hi1q94luA0CGl28O
+   g==;
+X-CSE-ConnectionGUID: M/0H0Io9SnyRuZPlIooTzQ==
+X-CSE-MsgGUID: yxAssIspTYixbRfeMzCnWA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5234549"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5234549"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:08:47 -0800
+X-CSE-ConnectionGUID: 3hQVPaA2SZ+WxGacNY0pYg==
+X-CSE-MsgGUID: Nn9+zkMMR+yS4fYBdQRGsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13535199"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 21:08:45 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYz3i-000000003W6-2dAn;
+	Thu, 03 Dec 2026 05:08:42 +0000
+Date: Thu, 03 Dec 2026 06:07:47 +0100
+From: kernel test robot <lkp@intel.com>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: drivers/platform/cznic/turris-omnia-mcu-base.c:230:14:
+ sparse: sparse: incompatible types for 'case' statement
+Message-ID: <20261203060723.CD2wiA1r-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,49 +82,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-init_vq() enables the request queue on the device. If
-nvdimm_bus_register() then fails, probe deletes the queue without
-resetting the device, so the queue stays enabled and the next probe of
-the device fails in setup_vq() with -ENOENT. Reset the device before
-deleting the queue, as the later error path and remove() do.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
+master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 09472f591aa0b72c2dd6c693f48b2d6fea66c7ba bitfield: wire __bf_shf to=
+ __builtin_ctzll
+date:   7 months ago
+config: xtensa-randconfig-r2303-20261203 (https://download.01.org/0day-ci/a=
+rchive/20261203/20261203060723.CD2wiA1r-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 15.3.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261203/20261203060723.CD2wiA1r-lkp@intel.com/reproduce)
 
-Fixes: 6e84200c0a29 ("virtio-pmem: Add virtio pmem driver")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-I used an LLM to write and run the test below.
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
+the same patch/commit), kindly add following tags
+| Fixes: 09472f591aa0 ("bitfield: wire __bf_shf to __builtin_ctzll")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203060723.CD2wiA1r-lkp=
+@intel.com/
 
-Tested on d06ce6f1eb5e in a QEMU/KVM guest with a virtio-pmem-pci device
-and KASAN. A test-only module parameter made nvdimm_bus_register() fail
-in the first probe; after clearing it, binding the driver again gave
-(3 of 3 runs each):
+sparse warnings: (new ones prefixed by >>)
+   drivers/platform/cznic/turris-omnia-mcu-base.c: note: in included file (=
+through arch/xtensa/include/asm/thread_info.h, arch/xtensa/include/asm/curr=
+ent.h, include/linux/sched.h, include/linux/ratelimit.h, ...):
+   arch/xtensa/include/asm/processor.h:105:2: sparse: sparse: Unsupported x=
+tensa ABI
+   arch/xtensa/include/asm/processor.h:135:2: sparse: sparse: Unsupported X=
+tensa ABI
+   drivers/platform/cznic/turris-omnia-mcu-base.c: note: in included file:
+   include/linux/turris-omnia-mcu-interface.h:102:51: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:103:51: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:104:51: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:135:43: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:136:43: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:158:51: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:159:51: sparse: sparse: bad c=
+onstant expression
+   include/linux/turris-omnia-mcu-interface.h:160:51: sparse: sparse: bad c=
+onstant expression
+>> drivers/platform/cznic/turris-omnia-mcu-base.c:230:14: sparse: sparse: i=
+ncompatible types for 'case' statement
+   drivers/platform/cznic/turris-omnia-mcu-base.c:232:14: sparse: sparse: i=
+ncompatible types for 'case' statement
+   drivers/platform/cznic/turris-omnia-mcu-base.c:234:14: sparse: sparse: i=
+ncompatible types for 'case' statement
+   drivers/platform/cznic/turris-omnia-mcu-base.c:230:14: sparse: sparse: E=
+xpected constant expression in case statement
+   drivers/platform/cznic/turris-omnia-mcu-base.c:232:14: sparse: sparse: E=
+xpected constant expression in case statement
+   drivers/platform/cznic/turris-omnia-mcu-base.c:234:14: sparse: sparse: E=
+xpected constant expression in case statement
 
-  without this patch:
-    virtio_pmem virtio0: failed to initialize virtio pmem vq's
-    virtio_pmem virtio0: probe with driver virtio_pmem failed with error -2
-  with this patch:
-    the bind succeeds and nd_pmem namespace0.0 is created
+vim +/case +230 drivers/platform/cznic/turris-omnia-mcu-base.c
 
-No KASAN reports in any run.
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  226 =20
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  227  static const char *omnia_=
+status_to_mcu_type(u16 status)
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  228  {
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  229  	switch (status & OMNIA_S=
+TS_MCU_TYPE_MASK) {
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01 @230  	case OMNIA_STS_MCU_TYPE_=
+STM32:
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  231  		return "STM32";
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  232  	case OMNIA_STS_MCU_TYPE_=
+GD32:
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  233  		return "GD32";
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  234  	case OMNIA_STS_MCU_TYPE_=
+MKL:
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  235  		return "MKL";
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  236  	default:
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  237  		return "unknown";
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  238  	}
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  239  }
+992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  240 =20
 
- drivers/nvdimm/virtio_pmem.c | 1 +
- 1 file changed, 1 insertion(+)
+:::::: The code at line 230 was first introduced by commit
+:::::: 992f1a3d4e88498de04b0b13b94705d8540f3d81 platform: cznic: Add prelim=
+inary support for Turris Omnia MCU
 
-diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
-index 3e06ff34c4af..e2b7fe50d181 100644
---- a/drivers/nvdimm/virtio_pmem.c
-+++ b/drivers/nvdimm/virtio_pmem.c
-@@ -117,6 +117,7 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
- 	if (!vpmem->nvdimm_bus) {
- 		dev_err(&vdev->dev, "failed to register device with nvdimm_bus\n");
- 		err = -ENXIO;
-+		virtio_reset_device(vdev);
- 		goto out_vq;
- 	}
- 
+:::::: TO: Marek Beh=C3=BAn <kabel@kernel.org>
+:::::: CC: Arnd Bergmann <arnd@arndb.de>
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
--- 
-2.56.1
-
+--=20
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
