@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269752;
-	b=V/23d3PDsMVG478LBr1rMLVdO0TEYRNJOWDvBXBcKfCs9cej9jvZVrVKCnVnYVg7BuJK
-	 aXPD6sLZBFDY1s4apg+NMBSQ1RQjcoDgEqwSbORIQyBUoFpfo1AlNhNgJH2oBRTew5mzk
-	 +h7ibEok1OKX4N1stTt+32jYmbl+6QLwP2azBlMHHB9g2ZUT/yAUs+Eu+hOSL1w1bnHox
-	 gK06/0qETBo/2ulnl7AA1IrT0wFICOlGFZ8k4HrTxkBbopIzZrr2nwWxus/AjkQssThHi
-	 hbHCUJhFtsfykHL+4TeGthoL0hTGqCdV42RLyxLidDGp+LVBN2LAJSXKVdejGtMqXwQ==
+	t=1796269748;
+	b=vekygGkWAvo37/iOWyTxus+wTy01bgcJOR/+lexFgXZfbH9Qj+L/9u4acnpo8cudDibE
+	 2ECn127vzE7q+Ne623vRPKhuLqXswI48GkkZx3oS/331Chi5LzQ86qFNFc1qfIFP+hM1z
+	 UJZSu2tTEdxUOmtrQUBUs3D9yhuS+eMKQ9at6yevOv0beAYRz7VBndxpNgirXqkdZ3VbF
+	 cT4gVjDLgTxk16ltp7oBLGh6uvjc8lHe1NicbGbN2PcxVj6985V1rBhY/7CDFzdiehJqf
+	 qUv92BsndB82ui9ga/ux1tcymtT7nBzFcRi+5iir7Vwdmc67K3Zm30q8LP5DczAKoBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=g/zsYqxibywoa6JESGRyVyFRhmKRJ8CW2VZzmAfuMlY=;
-	b=1hJG1dVW12e59L4UrWRdnMYt0epQLBG3gZsPHTwD71CdeWVo+3XA6pEsgOoGU7xkBAFZ
-	 aVOQrqH5vFNYgHWWmhQIh+D8M6tMgZumG0mQTYy0eTCG0F9XzUZuESBcafCftrieDKnoR
-	 c71T57izeMcBdpXSg4dk5tGQtE9fA6IWZmvoc7yHQ6jVeaqPk5XIZwQ1bPjFW9LkXXsmz
-	 CoL+2KQ8BFbcPB5KvfueFfW9D4UwoKm1oN0mJ32ULjeSqAycvAc0MeHLJ9obOcpBsaQH3
-	 CWX/qOIS7W2hUeBvrZFa458QGQUilysSBPyFVLqjUMMhpqEI/O9cDoUhIRg4RQkFV5w==
+	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
+	b=wsTxz2YZazoRyJ+OZcs8qEtnDbbedtwFz454JMbQ9/7/N5X9GaewhglXNSD3BaNhWVib
+	 5Ev1zz8LqLm5ul9zl3UyiLctJJ0GuwUDIirEDc5Z8a8i750QvJsGXo0cXn6bo3CYbSgnC
+	 m2esEcqnPXR/QQcdzYSdgOtT8MPZD4R2SB9XJs6uTT0gzAfqIQhDy50oHU3s0OczOdG0o
+	 PjwbTXF6UOqGqbWtPD3K2mdUYt4vfq4ncOqGNSGH2lnfHVDoDRo5pUKXGQYLeivGDdQ/M
+	 Dxqn/BEdgB5em/LbGA/Pf5ytAP7XNT/78hPg7DTG4axDzr87YXN0hTVKRZ8AL1KLm0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUfcscFq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D903C606A6A2;
-	Thu,  3 Dec 2026 03:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC9A606A336;
+	Thu,  3 Dec 2026 03:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUfcscFq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C58D1F0092F;
-	Thu,  3 Dec 2026 03:49:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F131F008A0;
+	Thu,  3 Dec 2026 03:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269752;
-	bh=g/zsYqxibywoa6JESGRyVyFRhmKRJ8CW2VZzmAfuMlY=;
+	s=k20260515; t=1796269747;
+	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PUfcscFqIKVTV1ZelPYAxJyzq+uI+lm72t8J0awvYHezRZ0aPJmsSyTejqipeIPCo
-	 F2HbQsxT70+mKTZy2KldD5UDZFWLs/Uffv/Hs5Bc05qAkeHSmm1NBSjrXhVPYiDvUl
-	 0sg5sTFyf8BDS/No166PcjnnkGrgHUIMVzE/N2mzEaukwY8DUhaZR9zUBlvRKmpnz1
-	 SIwbXeovhRQVYKcTW2qlLnFrSj6L3CZjsOs6qP8hHQH6aPbnyIsbmi8O83orayuOww
-	 Q76IWrSXstP9p36EDU+jeeWJiTrPR33OAbnYz5rkzzgZ/lElppNK0Apnu0qKUF/dwK
-	 7/KtCUaHbQmQg==
+	b=EnuFm66VgO3EytyJMrqhvWT4lWzuHRn0jB0zXC7P0LuqW0Zcy5oCkP77P/U5h68yW
+	 U6iB/YvBql1vs2/EnrxXyQcOOwEtybchD0ycMTACe3JiKg8eN1RpxboXKeGe/JCLC6
+	 gYWO/LHuU9G7iyN4gSWBi1rCvhdVGHTNNUGRRwhQ2odA89eNrjwhUa/NW1alMRMrqp
+	 kjh3DqJjQ/vh/ovlNa34ZWJgMNV77qz1WekFTwzXylsO2W0p59kobawZhwvqk6MVjV
+	 PY+2IJ2Py+Er+FpUOnrObzpzA8vwCMfixfBnd4xL53IgFJqCzahpIEclPq30ZUtFQQ
+	 Hoek/1uf5gGdA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: abel.vesa@oss.qualcomm.com,
-	abelvesa@kernel.org,
-	taniya.das@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Nabige Aala <nabige.aala@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/4] clk: qcom: Add LPASS clock controllers for Glymur
-Date: Wed,  2 Dec 2026 21:48:41 -0600
-Message-ID: <179626972540.564856.9724686092948959567.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-crd: Enable DisplayPort
+Date: Wed,  2 Dec 2026 21:48:36 -0600
+Message-ID: <179626972595.564856.2273967404711774065.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261125131757.1163466-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261125131757.1163466-1-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
+References: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,30 +69,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 25 Nov 2026 13:17:53 +0000, Srinivas Kandagatla wrote:
-> This series adds the two LPASS clock controllers found on Glymur:
-> LPASS AUDIOCC (SoundWire RX and WSA1..4 resets) and LPASSCC (the TX
-> SoundWire reset). Q6DSP owns most LPASS clocks via Q6PRM, so only
-> resets are exposed here -- enough for the LPASS audio macros and the
-> SoundWire compute-mode controller to leave reset.
-> 
-> The programming model is a near-exact match for the existing SC8280XP
-> controllers, so patches 1 and 2 extend qcom,sc8280xp-lpasscc.yaml with
-> the two Glymur compatibles instead of creating a new YAML file (per
-> Krzysztof's v1 review).
-> 
-> [...]
+On Mon, 09 Nov 2026 21:20:00 +0530, Nabige Aala wrote:
+> Mahua CRD uses the same DisplayPort configuration as Glymur CRD.
+> Enable the two DisplayPort controllers associated with the
+> Type-C ports and define the supported link frequencies for
+> their outputs.
 
 Applied, thanks!
 
-[1/4] dt-bindings: clock: qcom: Add LPASS AUDIOCC reset controller for Glymur
-      commit: aa7e12b70e4fa7f9341ca7845ad2367991cbe9aa
-[2/4] dt-bindings: clock: qcom: Add LPASSCC reset controller for Glymur
-      commit: 2b00cbd28ef7ac6f8f42828a24269e1fc3a28dda
-[3/4] clk: qcom: Add lpass audio clock controller driver for Glymur
-      commit: 7d20ac157dafab436e7d0a4ee4e3cfcfdcd4cb18
-[4/4] clk: qcom: Add lpass clock controller driver for Glymur
-      commit: a26a282a432eafd0c37420f176b1ea293708d8e3
+[1/1] arm64: dts: qcom: mahua-crd: Enable DisplayPort
+      commit: a1f14615c352cc3bc7ada4ecf49d91c9538a443e
 
 Best regards,
 -- 
