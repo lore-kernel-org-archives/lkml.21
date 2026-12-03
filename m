@@ -1,65 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322762;
-	b=ZeTiMC6mENnzv74hBU/5/tK9KQ9hS7hKATkcug3nbAzL7nz1VHzD6QL9GkkLW6Fl2OGC
-	 wi5NhZOpu0Ve+EQltr1YQv8ON6DtNxIi5StQCOyH/g8FyytYZt6DsArH/DR79fXBtbOZd
-	 E39d4PYkD/CaZzmmuaJFHvV8ixU8qe8/hbc8ZDJ3SknsQG6ZfPUhS+/VQkd2hhLdcJEp5
-	 jWFFLMN0NqCH+JT6uvJPgqjX+iPXfiH4wOkHex7uzy2EdB5rs/OriCquS0MPhbEyUy8Y0
-	 9ZTFDAEfYjNm5glmD4nI6lq82YKGgqd95s3960jgSNura/6S1nCnZ6MEkY+7mGZrrIw==
+	t=1796322777;
+	b=u9LYNewS179nWoJW8MDZ+o9PRWUPiw8PZsmXSJxG9c32lvfauZWTi5otRa3tCuvQRVlX
+	 Clfz2aKWtgKcPYfQjPEBSfYi5aY3YA6Oscp1zL57eWxq2OsFYxzlHLsmoaGY3LhcnrlYi
+	 oLbbxfPkicF6QXLQbb7W6LNSKoxi+U73Y8h1okxR/wJr5AG/a4OljGlgdNEeJmFD4DFGm
+	 dOsb33Xy17Xgzw/TqkricyGJQjR8f8/DzseXGN6hpx3jbRFpUs+tfSG9u9fTxmXZIojU7
+	 2NKaF5/WPSXFXL9EqS3c/ZKLXPH1jWfXWuPblSgT2EKz3bdPKehXF0ajdFrG3WakyQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322777;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=azqVtBk5IE3sOsFQb1wV407aYDTE3wBo+gTwrsoNqa8=;
-	b=f9BYYkyEuoqVEPJCe5OyB/ddxFGdKIm5TirzGu0XsEyOobRErXDJHpGgDQpZqnU+DUjA
-	 8yyAVAP/jmE4gIejqYek5N8PXRvdMs/mzfkVMmLdlX2FUgcHh1rhIceEb45ht7qaeJ4nS
-	 GTeO7IQm3lK5GwYseOuof3zxV2tp7+p1FBwH6QKhWSHLKSbJK4fWRGXCleo9axfJaX3eP
-	 7eNoOim+vELgqMKOKddMiWACNMVDMUF+EtoBOoC18hJk3pSi+jagnnN4zCYw6nA8vbK8g
-	 eheiHvsp7Gct1x4muj42m2th1itysiy3dOLP8c3fbQ3pB+B3Li1/aimiFfSFlW2hf+Q==
+	bh=HaStpqMCUdFsuZWX2gBU1Waa7uHWehqBqNJWDFRJfBg=;
+	b=qPN7+xNJNPW7BMPkG4FJfaU08HJWNns9uhqjTeH5Lx6DyKfhsTNybzxvGrPYh332HOxR
+	 FzT5PXZ040Ie5FpXecNOiUF1QQr55H+AkD3WERVYdKLdRcdT11GrKjkYrw53OzmRZN5cY
+	 6X06payBJP/YpfRU2WYeryA80VGg8IRuFzwL6BbdT14f0qyKnB5Z6yQNQ6MpWA7Hjv5vQ
+	 NL9JhpFiUA+7yecPyeoG9jYriQMZY7EQtvCZVyeYbX4hbQ+GUqKMaiYz9B269PcS+o/aT
+	 ihdhKcVZXLP9s9Wn28MtyGOP+wKKASnncT1ebZ9kXrn5ea4FOZcFy7004HVCGpR5OtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+Pn7aCR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jkq+jErP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F1F606A32C;
-	Thu,  3 Dec 2026 18:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DC6606A322;
+	Thu,  3 Dec 2026 18:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+Pn7aCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1945E1F00899;
-	Thu,  3 Dec 2026 18:32:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jkq+jErP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C9D1F00898;
+	Thu,  3 Dec 2026 18:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796322761;
-	bh=azqVtBk5IE3sOsFQb1wV407aYDTE3wBo+gTwrsoNqa8=;
+	s=k20260515; t=1796322776;
+	bh=HaStpqMCUdFsuZWX2gBU1Waa7uHWehqBqNJWDFRJfBg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J+Pn7aCRxvD0yt8Gkqofzg07JskA6G6bfMCeLDuqPsUckdaE1SJvcT0YJYF4/tZvS
-	 U2RhbbHSU5c09VQXZ7791KLb/9msqGlea9bZUi8kPJgFe+L/+k6g3L5YaMs2Qf8b8M
-	 USEHP3SyTc0S2TtZR8h9e0A2BD8W1YUooEAF2JdlGBRR+s1gYSj2LDuEfwvqf/HikU
-	 ntAc05QJr5RjFVwEJagyAqm8pqE6G5kjhOzeWWdo+IPCNREfuJkj4H2vWyADW9HqtA
-	 Dw56FNuKO6vumF3LH9IeMMDhxwAXJ/x76mQxq3lCVyg2mULmpyH8YnjzTmrcUnR1Su
-	 1DRcOc97VmwQA==
+	b=Jkq+jErPzpWdGUH3FBxiBJBKbhxxLusy08Vq9DPdJApZkzfXdZzxe7twNiDSVv5zs
+	 iKo+2Uxx7iwJlkxZ6lZ+jUdOTAXr2Q/lmwyWVMCkuum/tWCwcx9gDRHW0lQdwGk/0O
+	 JdSwHDtdfyif2jvJhwET8HsC0iDQK3oBsfPS77WJ+8ENGOH7UzUR6vqoEh9VnpsiVR
+	 EGksKd5IwbPcmX5Ub1oXofP3Bi9AGiLCTa2TMhbAqHz2g/SP2eQbELZbanYLcfi0dX
+	 XVVVBqGwoWBma6CJKeklRY+VO0815sX6vu4FdPYPiC96eOwcpIdVr/UYgh9+ozzzc9
+	 1aiN52ZSLkNeg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Roja Rani Yarubandi <rojay@codeaurora.org>,
-	Akash Asthana <akashast@codeaurora.org>,
+	Imre Deak <imre.deak@nokia.com>,
+	Juha Yrjola <juha.yrjola@solidboot.com>,
+	Syed Khasim <x0khasim@ti.com>,
+	Nishant Menon <nm@ti.com>,
 	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	linux-i2c@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Felipe Balbi <balbi@ti.com>,
+	linux-omap@vger.kernel.org,
+	linux-i2c@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/10] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-Date: Thu,  3 Dec 2026 18:31:06 +0000
-Message-ID: <20261203183214.1939736-3-lee@kernel.org>
+Subject: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses in data transfer helpers
+Date: Thu,  3 Dec 2026 18:31:08 +0000
+Message-ID: <20261203183214.1939736-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203183214.1939736-1-lee@kernel.org>
 References: <20261203183214.1939736-1-lee@kernel.org>
@@ -74,43 +77,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
-gi2c->dma_buf without setting it back to NULL.  If a subsequent
-transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
-gi2c->dma_buf retains the stale pointer from the previous transfer,
-causing the cleanup helper to unprepare and free the buffer a second
-time.
+omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
+omap->buf without checking omap->buf_len.  On controllers with
+OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
+one byte past msg->buf and underflows omap->buf_len; FIFO counts
+exceeding omap->buf_len also overflow the message buffer.
 
-Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
+Guard all omap->buf accesses and omap->buf_len decrements against a
+zero remaining length, matching omap_i2c_omap1_isr().
 
-Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
-Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
+Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/i2c/busses/i2c-qcom-geni.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/i2c/busses/i2c-omap.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
-index 926bc484ead2..6779719bbefa 100644
---- a/drivers/i2c/busses/i2c-qcom-geni.c
-+++ b/drivers/i2c/busses/i2c-qcom-geni.c
-@@ -505,6 +505,7 @@ static void geni_i2c_rx_msg_cleanup(struct geni_i2c_dev *gi2c,
- 			geni_i2c_rx_fsm_rst(gi2c);
- 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 6a577db3cb64..4684e0d64cff 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -1003,14 +1003,17 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
  
-@@ -517,6 +518,7 @@ static void geni_i2c_tx_msg_cleanup(struct geni_i2c_dev *gi2c,
- 			geni_i2c_tx_fsm_rst(gi2c);
- 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
+ 	while (num_bytes--) {
+ 		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
+-		*omap->buf++ = w;
+-		omap->buf_len--;
++		if (omap->buf_len) {
++			*omap->buf++ = w;
++			omap->buf_len--;
++		}
  
+ 		/*
+ 		 * Data reg in 2430, omap3 and
+ 		 * omap4 is 8 bit wide
+ 		 */
+-		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
++		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
++		    omap->buf_len) {
+ 			*omap->buf++ = w >> 8;
+ 			omap->buf_len--;
+ 		}
+@@ -1023,6 +1026,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 	u16		w;
+ 
+ 	while (num_bytes--) {
++		if (!omap->buf_len)
++			break;
+ 		w = *omap->buf++;
+ 		omap->buf_len--;
+ 
+@@ -1030,7 +1035,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 		 * Data reg in 2430, omap3 and
+ 		 * omap4 is 8 bit wide
+ 		 */
+-		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
++		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
++		    omap->buf_len) {
+ 			w |= *omap->buf++ << 8;
+ 			omap->buf_len--;
+ 		}
 -- 
 2.56.1.911.g883d8bcb20-goog
 
