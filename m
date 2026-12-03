@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308999;
-	b=3Cw6fpSvSSYsD8M7dCXw9pYX6MC/OVICI1s9gp3NwZZXx6oyLcPglEbfN3Uvcj5qk/6F
-	 5Zc2uqsb/PniGoBVX0U0J51Nla3dQz5X4ybQ2YXAQdru/ovpOFWECJr0PDGfljnPgQs0U
-	 T4N6TLShv4ZMwcw0r4arSPstKKDwBigSYipYUZNSffe3hB7aOrW+1wNUjkSvply7YvAp5
-	 Wkwu66fYtcNOkotvxj1oh/X1Lu5FzADaGUxmLgFx2rO27FoTFfAyPaHKMrhDCUzEpliOA
-	 u1F1cTciNN0vhNHvdVZhuBMAc1OTnqTVh20BHLhbAaNJwf340CDxP5UH61CF9r5Tgaw==
+	t=1796309061;
+	b=lfPg5fbdZ9Qvo54/h5/5LCl/ncWXIiBJOKbDuSicaXbHkFgx0w7uc1TAPOp7BiRBx1xL
+	 +GrzmF1KcsyJBV3qh0hEYShLyJxfQIJY5SPJzUfS+o8gNowUVVDYAA9jaxRcNUdN+Bz+6
+	 G2WNqcXfFppO8/X1PYqZDrfXGxw/coIMhLqPZZuJ3Lu9zejVNMRvdlUR5xfRNG+1uFh6n
+	 dwkhVg2zhXQKBDlHbUu5iaTgXDl/toEsO6f/GyhOtV65WJfsBwakgzMyLYa7Ni3fTG8HS
+	 5q/goWsy2EGQylcJqsbkcTAPbGI7ZdJaXiWCnLh53hGSkvrvdvvazu+39jUjusRf7ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308999;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HkdsEQ8kMzI97HeEFmGv2l7S3YVPevaeWOMbQIWxnv4=;
-	b=fcPguM46z11jcvZ8DKbqMgx0PApFgMEwWfxyT5hFgPQzKzX83edp+xBpDkHaZStp/49G
-	 JKnLMxOtUb2QcmbXs/1i6U7+1X/AZpS2aP4cfKq8A4RL2q7d6lUJeeLuyqF9IROn6MNHP
-	 hZSeday4ANL5lf7EqVlUiG0qzlS9ZoIkIUgckWk+bIgSSrDdO28sLKE6F0CtMqWbKBprj
-	 JbGOudNr0uBeQk8oiitqbAMmZR/V/ld77dBr8IoCFrMPt/8X+fZdzoEkzrkXiAZQ6Taqy
-	 1Vcow7eb6R2mDgh1ucefQVplrFWpf2txzs+zeZlBJnrFSLIpbSmFodsh6hHQSD29k/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309061;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=mmGxcC8NbzywPzR8Lk3x2qIYbvrB7APKqNJWCT5881U=;
+	b=xKcTfJlpXqRllXzyVcwxBALpAmE3X0KIaOJrqjKJjDxlo9Ye+BrbN0qjMh6L7izU9wl6
+	 M4hhR/n1a0Vtk8KD2XQ9k1LKjZma4LU3+9O7fgHI8+7lqRyJn5rvYx8R5t+RB2Vb0NZVP
+	 s9Es6j8x2Y4LeObpNOr+lW3881hVv9O6eWNOBFVLOv1reQ5RMFcwCluCExT23dydvVNCJ
+	 yEDXpAJkXiF9cTvxcRCvjpyDaVkRInhyfTFKYYuHVxMuGUHLMMZ1ZVN2DYbGS1ClL5uW7
+	 dg4n3ahdl5D8CkiUna6PlIUca1lcSZPlwNTlDVcu1qYxIA6rLbMiGqlLH6FD4UrjdcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=b202iCYA;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yyqdV3jy;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD14606A322;
-	Thu,  3 Dec 2026 14:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD14606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351EE606A322;
+	Thu,  3 Dec 2026 14:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 351EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=b202iCYA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796308999; x=1827844999;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1WosrzdSK5E/LIrjiPAtCU5dG7m8g1bRyjhskELx+7c=;
-  b=b202iCYAL+TeoOjsXu6VUwPMFTDe4Lg0I70OOLv+/n6NbEZIcyWQuOQz
-   9zEiVHlGajKpQO7w74IB7O7Xrgr6zzh914JVZsMx0SuerzNBd12HjFA2v
-   47kxaxCryLotKT7QX1jQ1ZDyL3sBri/E2/z71SIorgSteFoAR2azqcrW7
-   Dm6Dzv64Hn/B4RaosJh9hb6ePrINIeeNAqElzTn/bpTnYmep6amlJF9Ff
-   a3gImyu4NIuub8VTRvCfPidYVTaNmXA6ZwmUHMJRde56VB95/2I3mdx6g
-   X30cTmNtjiPhKOA+0Vqn8rDp/xqLbETC4Ncb7pfd3SvasMqznTrElSPBd
-   g==;
-X-CSE-ConnectionGUID: 3mQw8cJKTx2bmDbUkPkKYA==
-X-CSE-MsgGUID: V3f1gsgeS+GgKrjeyNaZBg==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
-   d="scan'208";a="67412863"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:43:18 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 07:43:17 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 07:43:14 -0700
-Date: Thu, 3 Dec 2026 15:43:13 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Ziheng Wei <zihengw03@163.com>
-CC: Sunil Goutham <sgoutham@marvell.com>, Geetha sowjanya
-	<gakula@marvell.com>, Ratheesh Kannoth <rkannoth@marvell.com>, Subbaraya
- Sundeep <sbhatta@marvell.com>, Bharat Bhushan <bbhushan2@marvell.com>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net v2] octeontx2-pf: propagate ME IRQ registration
- failures
-Message-ID: <20261203144313.cyw45qatjscfolba@DEN-DL-M70577.microsemi.net>
-References: <20261130134151.1412009-1-zihengw03@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yyqdV3jy
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jgHSl2Rgnz5B7RN;
+	Thu, 03 Dec 2026 22:44:07 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796309047;
+	bh=vfCWeqx5U3+zsN12r514ZBasugcagfZQtmsZn7WCLMw=;
+	h=Date:From:To:Cc:Subject;
+	b=yyqdV3jy+jTFK+aNTK/wf97NHR+l29FFtTpx0wbCIIcHaWy6QWFWZQaEF7d8dMJGr
+	 t+WtNp8/6qfVZJsgTUMXpKjIvOvrVK4XZyLxtxVHsnFGZEIjgdAnZR1+bq2R13I4eW
+	 xVI9gC3xUVeKuy9xPzM2zMatJGu4pFjuKDXBg63WX5De/Nvy/omk6CsGmyu2WIsLU/
+	 +/9moFeiRk+YyBVxDk3sBLMlaMOxpFO8FDN9d2Dcth3+Wd6teciCb+OYq8jxfwMpB3
+	 tFupU2+YqyHqMhssLtNz8CDJZYYpmKwZafDVxtfVPotQZ3wYPV21LA0EwuPXd9UIlo
+	 wlWMWqQPH9pyA==
+Received: from njb2app05.zte.com.cn ([10.55.22.121])
+	by mse-fl2.zte.com.cn with SMTP id 6B3Ei3uH045497;
+	Thu, 3 Dec 2026 22:44:03 +0800 (+08)
+	(envelope-from han.junyang@zte.com.cn)
+Received: from mapi (njb2app07[null])
+	by mapi (Zmail) with MAPI id mid204;
+	Thu, 3 Dec 2026 22:44:07 +0800 (CST)
+X-Zmail-TransId: 2aff6b118037118-b18b9
+X-Mailer: Zmail v1.0
+Message-ID: <202612032244071171OAGR9IOCOfB74ztF1sEb@zte.com.cn>
+Date: Thu, 3 Dec 2026 22:44:07 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,22 +69,167 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261130134151.1412009-1-zihengw03@163.com>
+Mime-Version: 1.0
+From: <han.junyang@zte.com.cn>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
+        <kuba@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>
+Cc: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+        <han.junyang@zte.com.cn>, <ran.ming@zte.com.cn>,
+        <han.chengfei@zte.com.cn>, <zhang.yanze@zte.com.cn>
+Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY4IDAvMl0gZGluZ2hhaTogTVNJLVggaW50ZXJydXB0IHBvb2xzIGFuZCBhc3luYyBldmVudCBxdWV1ZQ==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6B3Ei3uH045497
+X-TLS: YES
+X-ENVELOPE-SENDER: han.junyang@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 22:44:07 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B118037.000/4jgHSl2Rgnz5B7RN
 
-> ME request_irq() failures are only logged. The next request overwrites
-> ret, so SR-IOV is enabled without its ME handler.
-> 
-> Return ME errors like FLR errors and unwind all IRQs already registered
-> by the failing call.
-> 
-> Found by LLM-assisted static analysis. Build tested with allmodconfig;
-> no runtime fault-injection test.
-> 
-> Fixes: 547d20f10dc5 ("octeontx2-pf: Handle VF function level reset")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+From: Junyang Han <han.junyang@zte.com.cn>
 
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+This is v8 of the series. Patch 1 of v6 (firmware version check and
+RISC-V readiness polling) has been applied; this version contains the
+remaining two patches rebased on top of it.
+
+The first patch allocates the MSI-X vector layout and manages the vectors
+in per-purpose pools. The second creates the async event queue through
+which the firmware will report events.
+
+Some notes on the IRQ design:
+
+The vector space is partitioned into per-purpose pools (async, RDMA,
+vq). Event queues share a vector through an atomic notifier chain
+attached to the IRQ, and the sharing degree is governed by pool
+thresholds. The IRQ table hangs off a void *priv in the shared core
+device: the PF, MPF and SF core devices each carry a different pool
+layout behind that pointer, so a type-specific struct in en_pf.c keeps
+the shared header free of PF-only details.
+
+Changes in v8:
+- Include the en_pf.h and Makefile changes that add the IRQ table to the
+  core device and build the new objects. v7 left them out, so patch 1 did
+  not build on its own (kernel test robot).
+
+Changes in v7:
+- Patch 1: select the vector layout from the device ID, so that a VF
+  requests the 20 vectors it exposes instead of the 78 of a PF, and check
+  the MSI-X table size with pci_msix_vec_count() before the vectors are
+  requested. DINGHAI_PF now depends on PCI_MSI.
+- Patch 1: keep the NVIDIA copyright notice on the IRQ pool code that is
+  derived from mlx5's irq_affinity.c, remove the dead affinity == NULL
+  branch, and make the comments and the overload message describe the
+  sharing policy and its units correctly.
+- Patch 2: check the valid flag of the message header before using the
+  event_id, and clear it once the message has been dispatched. Remove the
+  unused eq_table lock.
+- The async event queue has no subscriber until the BAR message channel
+  series; it is kept here because the vector allocation, the IRQ lifetime
+  and the teardown order belong with the interrupt pools.
+
+Changes in v6:
+- Guard the IRQ table teardown in patch 2 rather than deferring the
+  guards to patch 3, so the probe error paths of the MSI-X patch are
+  safe on their own and bisection cannot land on an unguarded cleanup
+  (sashiko review of v5).
+- Review findings not taken from v5:
+  The sashiko automated review of v5 [1], which was not posted to the
+  list, reported four findings. The IRQ table teardown NULL
+  dereferences on the probe error paths were real and are fixed in
+  this revision. The remaining three restate earlier findings or
+  do not apply: the BAR0 bounds item repeats the BAR 0 entry below;
+  the 20 s legacy wait is the legacy-firmware detection itself:
+  firmware that predates the compat region never populates it and
+  the driver reports and proceeds in legacy mode after the timeout
+  (see Changes in v4); and the health_version read cannot race the
+  RISC-V core initialization: the readiness skip fires only for
+  firmware with patch < ZXDH_HPIRQ_PATCH, which never reports the
+  power-on flag, while firmware that does report health_version
+  carries patch >= ZXDH_HPIRQ_PATCH and initializes the health
+  buffer before the compat block reports ready.
+
+  [1] https://sashiko.dev/#/patchset/20261014151200489685SCIlolykW0NGfL5EtQ%40zte.com.cn
+
+Changes in v5:
+- Drop __packed from zxdh_fw_compat and zxdh_health_buffer: both
+  structs are naturally aligned with no padding.
+
+Changes in v4:
+- Fold the irq and eq table create() steps into their init()
+  counterparts and route every probe error path through the same
+  destroy() functions remove() uses, so cleanup has a single
+  authority from the start (review feedback on v3).
+- Give the pool name a buffer bound of its own (16 bytes) instead of
+  sharing the 100-byte IRQ name buffer, so W=1 builds stay clean of
+  -Wformat-truncation (review feedback on v3).
+- Lower the compat region wait from 200 s to 20 s: the firmware
+  publishes the block within 10 s of boot, so twice that leaves
+  margin, and the wait now sits far below the 180 s udev event
+  window raised on the thread (review feedback on v3).
+- Wait for the compat block with a per-field readiness check instead
+  of only the first dword: the firmware fills the fields one by one,
+  and a dword-granular check can read a half-populated block (the
+  "single write" justification given in v3 was wrong).
+- Log the legacy-firmware assumption when the compat region wait
+  times out, making the intentionally ignored timeout visible.
+
+Changes in v3:
+- Unmap the modern config MMIO regions on the probe error paths added
+  in this series; they used to leak when the fw compat check or the
+  RISC-V readiness wait failed.
+- Skip the RISC-V readiness wait for firmware without the compat
+  region: the erased patch field read as 0xffff and defeated the skip.
+- Make fw_minor unsigned so firmware minor versions >= 128 are not
+  rejected through sign wrap.
+- Balance the per-CPU IRQ accounting on release, so pool teardown does
+  not trip its leftover WARN; set the IRQ affinity for real with
+  irq_set_affinity_and_hint() instead of only updating the hint; name
+  IRQs after their pool instead of a hardcoded prefix; assert that the
+  pool is empty at free instead of force-releasing leftovers.
+- Clear eq->irq when the async IRQ request fails, so teardown does not
+  treat the ERR_PTR as a live IRQ.
+
+Review findings not taken:
+
+- xa_alloc() with a NULL entry does not fail: __xa_alloc() turns a
+  NULL entry into the internal zero entry as a reservation
+  (lib/xarray.c), which is the reservation semantics the pool relies
+  on.
+- BAR 0 length checks against a truncated bar: the bar layout is part
+  of the board firmware contract and the driver does not defend
+  against a broken device, as settled during the review of the
+  earlier device bring-up series (Andrew Lunn).
+- IRQF_NO_AUTOEN on the async vector: no firmware notification is
+  expected before the BAR message channel handshake lands. The series
+  that adds the first consumer will switch to it then.
+
+Changes in v2:
+- Convert both firmware readiness polls to readx_poll_timeout()
+  (Andrew Lunn).
+- Read the fw compat block field by field through ioread*() accessors
+  instead of an ioread32_rep() bulk copy, which misplaces the u8/u16
+  fields on big-endian; no __le annotations are needed since each
+  accessor converts from little-endian (Andrew Lunn).
+- Use kref for the IRQ reference count (Andrew Lunn).
+
+Junyang Han (2):
+  dinghai: add MSI-X interrupt pools
+  dinghai: add async event queue for firmware notifications
+
+ drivers/net/ethernet/zte/dinghai/Kconfig    |   1 +
+ drivers/net/ethernet/zte/dinghai/Makefile   |   2 +-
+ drivers/net/ethernet/zte/dinghai/en_pf.c    | 120 ++++++
+ drivers/net/ethernet/zte/dinghai/en_pf.h    |  10 +
+ drivers/net/ethernet/zte/dinghai/zxdh_eq.c  | 142 +++++++
+ drivers/net/ethernet/zte/dinghai/zxdh_eq.h  |  62 +++
+ drivers/net/ethernet/zte/dinghai/zxdh_irq.c | 401 ++++++++++++++++++++
+ drivers/net/ethernet/zte/dinghai/zxdh_irq.h |  77 ++++
+ 8 files changed, 814 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_irq.c
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_irq.h
+
+-- 
+2.27.0
