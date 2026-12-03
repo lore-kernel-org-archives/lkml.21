@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315592;
-	b=nsTaHqZB+TiCKWnzPCUAETPf9lwE4vGvNN/wIxFA1e8KJam2U5WPN1ZRgkHz06TU7QWU
-	 bLXl/E0AeUGRWM76xv3ay1vy0QnSMG9w8IbFYnyqxxjsm7B0+2KIpyIvuDHHNmzfopVdd
-	 h8PfDBUQT+1tcEMlW5LPOaw4DKYp9hXl0Kb0uhSpHjmFYbUrGpGuk6FZntKOyZZ7Wegjx
-	 +zgkQ2wSSdbmtizYvjPdJbqcU6LZMCQ9nJ5DLHeMhgENq0idvrFp60c4WYxyl2zTIX3jE
-	 uEliETr4QdcCA//eLtFNh7bc8q1vARzxyrnKfNtv5ngoG7d8U0VrdCYC45fqXRqF5Ng==
+	t=1796315608;
+	b=Yv4+uIMr8JKMxLEwvj1LmHC1CdKo8X6VAh47MgtHu2Q2+Un7ajSW5YM79atUm38V183b
+	 hbKRYR9hTpsB1TYsZt7TjoZKeUbmb0XPmUvHHjIHNZZCXa59Ok3xRu/RGIMLtPr7Fvd34
+	 JZ8UmFerido5B2ibLspodfK0D6vh4iUq1YbtYiFNpBw4JO6p77sooxEW5njbAK9DrQVHl
+	 dkqSCEWGnvTrGHVR8KnkXO48LT3gA5wtjbW0z3ypTi8tmuaMe5i6cEPfKV5hlpTS/lVXH
+	 DMmsAv7CYL8L9px2N3/HM4MzEWZr+jpVOJqe/pjMeFu2kJuRBsbS2wN/zl1MExU638Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315592;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=o1+uvADwOJYPvJf0h74q6/kSK0kg0dmdrTu02IKfuOQ=;
-	b=xP2Enc2OwKbumfMrP+H91AhDQ0MQpJt+h9D5TrCs7iWhXrw4OiQKECHmHkgV0/jGok81
-	 pwNNpmtjR0VzLIp8wwxe55F+L0pO9+KVjaWvFO9bsZ7i5Q7WKVZ15kGkKG35pm9060HpV
-	 2360oT9Zl/8zW8izZgqNGyoH5BJgVJLfhVV6ylwbttkcQEMhwJGysmYHK8iryVqDszMKQ
-	 ukINvYWcQGfK7miwNko4FwxI+l600V1cRNAtI7PQJmaq29KBIa5jkl9xW6CJKR1RaVedf
-	 cJOAi9IVa8xwqiP2LPouFtR852mIqvjjkOmZ0decECeBRgXkr4VDCb2XzNB7fKXyJCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315608;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=7PwB3RjX+7iUI9QI5hIJgEtQgUDtLy30GLw3gQD8keg=;
+	b=dOx8dwiWV81YtjAJUPtRnixnFY5cXxuXM1Abq6HOKtX7kJObewkrt0gzJk/Kd1GhIGUx
+	 KKxsQRCeeRm2m+FrKIFGWqJD2B4iq1YnwFQlRZ/wK3QiNTPkvMLPkMAZW2CBV1ib7HymG
+	 SFbOThuzIzVT1XB7s17YsnSDVqzdgWuoXXlKlbsjyl4yR1Nd/KkEFU9T3fbwXpovhdyEd
+	 wLGqf9I+C8t1lO7348/CM3MPoK36sYJnXrlVQT6K07FMSfJxyUrNiBifj7P/oJP86f2eW
+	 BPMa4sZF7LdnxwPFozmW1y2oUCbidwSG9axasJWDRFIjFqmoxtGUlJLocqAD3BhVJJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rbox.co;
 	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HLMKzbQx;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="V/L+A/hH";
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08DA606A32C;
-	Thu,  3 Dec 2026 16:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08DA606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076E6606A6B2;
+	Thu,  3 Dec 2026 16:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 076E6606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HLMKzbQx
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=V/L+A/hH
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.93)
 	(envelope-from <mhal@rbox.co>)
-	id 1xZ9k3-00192E-3y; Thu, 03 Dec 2026 17:33:07 +0100
+	id 1xZ9k6-00181m-9a; Thu, 03 Dec 2026 17:33:10 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Message-Id:Date:Subject:From; bh=o1+uvADwOJYPvJf0h74q6/kSK0kg0dmdrTu02IKfuOQ=
-	; b=HLMKzbQx80oaVskSyL+OsoxQzChvnGCe1XLZxmnOuuG+vp0K4N1f7sQB81rF/5YdP/kRHNQty
-	byu2yOPedJ72UUtOdAlSxS0hStIaB2Z/YW6rpQRBU1vJT+p+IlweoXMzAR6/5ExS0IosxSLkwDqRy
-	2nVA87+Zf+vp2bFD1A7SEOTLgXXpfc1fO5wvxDRpySqoabCYV2pqH6xQW29155WkAj7LruXDcLmww
-	YUW08NEHlm25Nf3WT5PjoLq7wcRR6eipSQWrJQKz1f2Y19EoedESdBg1FDkjsHBEQWB1TJNK0FgGm
-	svUpYy96StNdeHuY1Lg7qoHVhS4SsLw+/SAL7g==;
+	s=selector1; h=Cc:To:In-Reply-To:References:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From;
+	bh=7PwB3RjX+7iUI9QI5hIJgEtQgUDtLy30GLw3gQD8keg=; b=V/L+A/hHZtlSaGbJB0XDHaZdgI
+	0EEXIWj8MHOw5w8Mkj7KlhEMhZOr9jpKpbBP/Fp6S3h/NIENua6lEbVWXkPB/SQ7bnRH3JCWBFod+
+	LGNJLAMfL80RPjOhQgVkcAo2/4Vt0DGAr6zp1U77NbTsfyc22QqSBzuIb2OXv9jWyvnGUCu/TzgZB
+	wSZqJrc/Fz6TfPcG8U3Czdzj2iDLzSJuV7nQNcSazGKiM8fB+6vr/AvmwxwN/jKNxLfJLhdU9/TE7
+	TvuMiag/aznHlM5sVicDj7tUclsfSs9+vCJsz2slA0BGd1+82VhdltQCkMYNuX2GgR3EJb4mp2yjh
+	QwvAG0dA==;
 Received: from [10.9.9.73] (helo=submission02.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
 	(envelope-from <mhal@rbox.co>)
-	id 1xZ9jx-0005S6-8N; Thu, 03 Dec 2026 17:33:01 +0100
+	id 1xZ9jv-0001u3-Ro; Thu, 03 Dec 2026 17:32:59 +0100
 Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.95)
-	id 1xZ9jc-000rIn-3Y;
-	Thu, 03 Dec 2026 17:32:40 +0100
+	id 1xZ9je-000rIn-GT;
+	Thu, 03 Dec 2026 17:32:42 +0100
 From: Michal Luczaj <mhal@rbox.co>
-Subject: [PATCH net-next RFC 0/5] vsock: constify transports
-Date: Thu, 03 Dec 2026 17:32:16 +0100
-Message-Id: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
+Date: Thu, 03 Dec 2026 17:32:18 +0100
+Subject: [PATCH net-next RFC 2/5] vsock/virtio: constify virtio_transport
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,10 +69,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQrCMBAAv1L27EITaRCvgg/wKh7SuNFF2JTdU
- Cqlf2/0OAwzKxgpk8G5W0FpZuMiDdyhg/SO8iLkZ2PwvQ+9cwFnK+mDqYhVzl+sGsWmotXQhXz
- MA/nTGEdo/aSUefm/7yBUUWipP3G7XuCxbTuykVGDfAAAAA==
-X-Change-ID: 20260116-vsock-constify-transports-16f3f5e28bab
+Message-Id: <20261203-vsock-constify-transports-v1-2-ed0c08ca9e0c@rbox.co>
+References: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
+In-Reply-To: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
 To: Stefan Hajnoczi <stefanha@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>, 
  Bobby Eshleman <bobbyeshleman@meta.com>, 
@@ -92,53 +91,67 @@ Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org,
  linux-hyperv@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
 X-Mailer: b4 0.15.2
 
-Hardening in the spirit of commit 56130915bbe3 ("VSOCK: constify
-vsock_transport structure"), which constified the only vsock transport of
-its time, but then effectively got reverted in commit c0cfa2d8a788 ("vsock:
-add multi-transports support").
+Struct is never modified. Add `const` qualifier, let it be moved to
+read-only section.
 
-virtio_transport structs are immutable, move them to RO memory. No
-functional change. Value added: less .data, fewer options to take over
-function pointers [1].
+No functional change intended.
 
-File sizes are essentially unchanged (deltas -8 to +64 bytes, <= +0.01%).
-Sizes of .text and .bss are unchanged, only movement being few hundred
-bytes of the transport structs relocating from .data to .rodata:
-
-                                      .rodata  .data
-vsock.ko                              0        0
-vsock_loopback.ko                     +384     -384
-vmw_vsock_virtio_transport.ko         +384     -384
-vmw_vsock_virtio_transport_common.ko  0        0
-vmw_vsock_vmci_transport.ko           +352     -352
-hv_sock.ko                            +352     -352
-vhost_vsock.ko                        +384     -384
-
-[1] https://www.kernel.org/doc/html/v7.4-rc5/security/self-protection.html#function-pointers-and-sensitive-variables-must-not-be-writable
-
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
 ---
-Michal Luczaj (5):
-      vsock/virtio: constify loopback_transport
-      vsock/virtio: constify virtio_transport
-      vsock/virtio: constify vhost_transport
-      vsock/vmci: constify vmci_transport
-      vsock/hyperv: constify hvs_transport
+ include/net/af_vsock.h           | 2 +-
+ net/vmw_vsock/af_vsock.c         | 2 +-
+ net/vmw_vsock/virtio_transport.c | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
- drivers/vhost/vsock.c                   | 2 +-
- include/linux/virtio_vsock.h            | 2 +-
- include/net/af_vsock.h                  | 2 +-
- net/vmw_vsock/af_vsock.c                | 2 +-
- net/vmw_vsock/hyperv_transport.c        | 2 +-
- net/vmw_vsock/virtio_transport.c        | 4 ++--
- net/vmw_vsock/virtio_transport_common.c | 4 ++--
- net/vmw_vsock/vmci_transport.c          | 4 ++--
- net/vmw_vsock/vsock_loopback.c          | 2 +-
- 9 files changed, 12 insertions(+), 12 deletions(-)
----
-base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
-change-id: 20260116-vsock-constify-transports-16f3f5e28bab
+diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
+index 3e28865578eb..0ddcf2325ba5 100644
+--- a/include/net/af_vsock.h
++++ b/include/net/af_vsock.h
+@@ -234,7 +234,7 @@ bool vsock_check_source(const struct vsock_sock *vsk,
+ 			const struct vsock_transport *transport,
+ 			const struct sockaddr_vm *src);
+ void vsock_remove_sock(struct vsock_sock *vsk);
+-void vsock_for_each_connected_socket(struct vsock_transport *transport,
++void vsock_for_each_connected_socket(const struct vsock_transport *transport,
+ 				     void (*fn)(struct sock *sk));
+ int vsock_assign_transport(struct vsock_sock *vsk, struct vsock_sock *psk);
+ bool vsock_find_cid(unsigned int cid);
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 1d7d53542724..22dd45bdfc5f 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -480,7 +480,7 @@ void vsock_remove_sock(struct vsock_sock *vsk)
+ }
+ EXPORT_SYMBOL_GPL(vsock_remove_sock);
+ 
+-void vsock_for_each_connected_socket(struct vsock_transport *transport,
++void vsock_for_each_connected_socket(const struct vsock_transport *transport,
+ 				     void (*fn)(struct sock *sk))
+ {
+ 	int i;
+diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+index b39c001260a9..8e5eac76ea2d 100644
+--- a/net/vmw_vsock/virtio_transport.c
++++ b/net/vmw_vsock/virtio_transport.c
+@@ -25,7 +25,7 @@
+ static struct workqueue_struct *virtio_vsock_workqueue;
+ static struct virtio_vsock __rcu *the_virtio_vsock;
+ static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
+-static struct virtio_transport virtio_transport; /* forward declaration */
++static const struct virtio_transport virtio_transport; /* forward declaration */
+ 
+ struct virtio_vsock {
+ 	struct virtio_device *vdev;
+@@ -554,7 +554,7 @@ static bool virtio_transport_has_remote_cid(struct vsock_sock *vsk, u32 cid)
+ 	return true;
+ }
+ 
+-static struct virtio_transport virtio_transport = {
++static const struct virtio_transport virtio_transport = {
+ 	.transport = {
+ 		.module                   = THIS_MODULE,
+ 
 
-Best regards,
---  
-Michal Luczaj <mhal@rbox.co>
+-- 
+2.56.1
 
