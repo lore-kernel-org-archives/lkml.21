@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310352;
-	b=PEkF75HHeNeqRZXJwlGB99/iDhkWDTjwZ6nqBl0pmPjVJX61hBDcnD1vmKrMy/PaXvx2
-	 bCJooJUCO2nbgl5bzp/wZuwXpt7SzUSGoHH3jjX4ZdwZ4JoLXtgvBJ9lQBO9w6kOeK5t+
-	 I09tIi68NWBM+R2Z1wJkCI0R+0F15hjI1jpweYld98XBYsmQ6kAfrz0JXVNQq2oDMPvfi
-	 pvAJxa6YJF6xswEHjAXayoEKlIHVOl25JnX1Htm8DpU1GT3xJDUP3IR0X9cul4Iqbj8wq
-	 tyqgtCp2OkqGg/3YLprVq8P45xTjhZCl/kNwY5OGOmH8TZ8qmI4WjXoLUIDJMrrbHgw==
+	t=1796310395;
+	b=SSm+K8WUEOfPszSCZzWOv7hMNVGPCP3mDNN+vWvlaNvX3XJg/j1evmCFJgImSMOU4BfH
+	 kKCY/AMZ42FMBWfI0bB7sqRvBXQWzM6RjO4yBN3T+tC13m43jcNTkoYcs/0g/0dVDlNvS
+	 v5/n90Do1N9BnxldDVERN8WFe/YWQD318Ym7aKuh4ITBvpiV8yUa7+g046ni+7M4ftSv9
+	 6QKypXTFB85KL79dmnClfXi5GS0QWMKvV62X/V/JBqaOgvTNLg1PXBRm0nrFFghpyYHx2
+	 cqhHMjCA3Zq3/yridTAGHHKlm5XgPFSAsGg/dQE588GBGva1BKqWhnhJLkYwxgGnhtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310352;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=S0ghRSHtcJcgEWHRKlR3l0lm8i/+lMymn27BBFGaDLU=;
-	b=OY777PI+aysuQHVzVlsMcnS8kbwk+EcCiQkZz9nyawdj3eaqOmVkrltaXIVTtXGfzm1j
-	 wt9D6Yke0Wtk9624URlp1hodi17CyaJbU2eIq2/7tL6wTnUge+nLyucO93XevnOcMnsqA
-	 VRf5/WLne03NgpK/5zSsXaHr8Y9Qo7cwoyhDMsmWvlZTrbs5ZoOFcw5JuaK47E/Ttx/GN
-	 J79l/EMMx4VZiZfmEzWAfJw2VyvDYo8phH2VDyvDka3Y8ddxEhbwgWKjVcD40+cznb+go
-	 XFBKjJVA/j1cZ/NqfJO5ivb52WCaQToob995omwT2wGJuP5WLPGcdVGsGSpV8zknEug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310395;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
+	b=v9Ck2TOtCaGO/JaqPlGSuDaZMG+inbjd1kXDB4CBj7Oz2+lvHaQtPMV1XWLn7Q5+5fgl
+	 +Zw00CYIr5p82Y7cBDmTgo8f69bnRrKS3/U19sg+EDRb9noGTK9awPLmdQ0q/KnLOnkVD
+	 fvtTvaxyjY/WFWQnFUxYyzyrbldE9L1sYZJSSE8v5ee3tg6LVhRB1iaCrLG7YqP1ZTIx0
+	 Tnp/fXYPXkeqm19clVHX2E0O93upyhASNUUsyUDpF6E/rKi/J8s7wP2rRoKdrAGf0BuHa
+	 sraux/KskOnMbT0Q86kVEK2WJzfPfYTO5ys+FTze6tzg6m4GBSI4bdE7wdDOsPDFcwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ip9bLNY0;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA1606A32D;
-	Thu,  3 Dec 2026 15:05:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAA1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EB9606A32C;
+	Thu,  3 Dec 2026 15:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ip9bLNY0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796310360; x=1827846360;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=J0QVzZFGGxuT6e+Di3htab7DBZ7vMTIe5oCs018iVgM=;
-  b=Ip9bLNY0iGmJSBzJ0Hom0UPovVffxbfSd+nNmXYozZnjrmESAEC1OfMX
-   KAMda8+j1p3IzSbVv4Ay6auPLxhWLX/Ow5sxMLC6VCGgJSzWnOux7Nn+k
-   TTgqpC1wbkjJ0kEunGPN43uPWB7ZHtQtnnz36x1hQJMkr+jNUze47X2i4
-   FJBj3aM2NpWQsT6U0C+kMASlAqbG4vTkTyRSQy3AephJaieFGz0k12e5E
-   91FxnP+GkBfIHWrO50PNfKjYDSQqWUKGJFUuKkF5cY69b6JvDM0Unty1E
-   qBGw+dApWEzRGq0jQ16M50uXr1wLZf57ysEhSkwnz0gvivZICzlVqB9Fu
-   g==;
-X-CSE-ConnectionGUID: aQz01xlTRnewyFiXwOmibA==
-X-CSE-MsgGUID: u65kE7Y4TpKBf6N2m+EF7A==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
-   d="scan'208";a="234433924"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:05:58 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 08:05:50 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 08:05:47 -0700
-Date: Thu, 3 Dec 2026 16:05:46 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Ian Rogers <irogers@google.com>
-CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<llvm@lists.linux.dev>, Elkin Cruz <elkin@google.com>
-Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
- request fails in xmit
-Message-ID: <20261203150546.rhaq55k3igtbdbd4@DEN-DL-M70577.microsemi.net>
-References: <20261201174325.1434854-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F168F1F000C1;
+	Thu,  3 Dec 2026 15:06:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310395;
+	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=Z04R78Zg0HVYbnbITGVgOudnlO+2zJPmtMN3dlmTRDzfBnYsdRZGxE45t+ZPFMIOo
+	 fa/nR/r8IWr/1LUZaeUTR06Z686WU9q6N4f3z3jkbB+bEkT9xHkSLRyyT/kkgzPUrN
+	 bitPxLtE99F1IHHD/Kv3OPslvuABL6fDKS5QYGbQBTVQuAioxFOPP0cCSm7CBhySnu
+	 sEVQbqNKUkAJ87cpdJRSXdhO1BSeNQDQh2hcusNqhlu21AmV9zU4bzY/SFtPwvWuZs
+	 FWlqJC6+dj+dqefVnKhEW2tmT9aJcUlfqnr6Jh+tcMjeHlOXhEacLg+YlHcFPaxOeE
+	 oYqBCFln5M9iw==
+Message-ID: <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+Date: Thu, 3 Dec 2026 16:06:22 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,38 +51,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+To: Dave Hansen <dave.hansen@intel.com>, Daniel Golle
+ <daniel@makrotopia.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
-> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
-> skb, and lan966x_port_xmit() returns that negative errno directly from
-> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
-> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
-> is never freed or requeued, leaking the sk_buff and its socket
-> sk_wmem_alloc accounting (which can eventually stall the sending PTP
-> socket once its send buffer fills).
+On 03/12/2026 16:02, Dave Hansen wrote:
+> On 12/3/26 06:39, Krzysztof Kozlowski wrote:
+>> On 02/12/2026 21:55, Daniel Golle wrote:
+>>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+>>> URX641, are network processors built around Atom Airmont cores. They
+>>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+>>> device tree to the kernel. Drivers for several of their peripherals
+>>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+>>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+>>> for any board using them.
+>>
+>> That's a DTS platform, so I propose it should be handled just like other
+>> DTS platforms - via SoC tree. But regardless of that decision, DT
+>> bindings rules are applicable, including clean dtbs_check.
 > 
-> Free skb with dev_kfree_skb_any(), account the drop with
-> dev_core_stats_tx_dropped_inc(dev), and return NETDEV_TX_OK on failure.
-> Using dev_core_stats_tx_dropped_inc() ensures the software drop is
-> included by dev_get_stats() alongside lan966x_stats_get(), which reads
-> hardware counters only and ignores dev->stats.
+> Do you mean the SoC being the one that funnels the code upstream? Or
+> does that imply a different location in the kernel tree?
+
+The first, SoC tree handling the patches.
+
 > 
-> Discovered by compiling an x86_64 allyesconfig kernel with Clang's
-> -Wimplicit-int-enum-cast and verified by code inspection of
-> lan966x_ptp_txtstamp_request(), lan966x_port_xmit(), and
-> dev_xmit_complete(); Gemini assisted with auditing the warning and
-> drafting the patch and commit message. The issue was not triggered at
-> runtime and the fix is compile-tested only (LLVM=1 W=1 -Werror) because
-> Microchip LAN966x hardware is not available.
+> I honestly don't have a strong feeling about it either way. Grepping
+> shows only one other existing .dts file in arch/x86 and it's from 2010,
+> so ancient history:
 > 
-> Fixes: 77eecf25bd9d ("net: lan966x: Update extraction/injection for timestamping")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+> 	arch/x86/platform/ce4100/falconfalls.dts
 
-The v2 looks good.
+Thanks for pointing this - it should be moved to the same place, e.g.
+arch/x86/boot/dts... or this code here should be moved to
+arch/x86/platform/. The first option is however more common across
+entire kernel.
 
-Thanks!
-
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Best regards,
+Krzysztof
