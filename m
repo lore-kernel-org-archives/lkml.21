@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278001;
-	b=zZp9Ml6l+Y3xUr3nRGDqGwZXQooGvUcvq6zA6rsLkVoipKO5tPeZ+SPjD1rYCbqNIuzf
-	 OBxo58a+7aBfduaspNq+/PfOWnE1xcshXKoMbKoupMCU1ZV4XAFwFomvGia0WyOLhfhJM
-	 D/tkjXVMuCbQTDWWBcEGlnV61LP35viPi0ih41NtuelyMatZGGbNE5GQN4lWK+Nxnmpta
-	 n9tZooSYPF2k02lEO9LtFSD6vUVVqSYzZ37k5cWzgdF1QtwkWCVU5LEpo9LQkpMwROeUY
-	 POZliCCU2Ma5g0jSoVOXs+xYcrvqNtUQpLaZvbxv4ztDxHls0t3MjQ6B1zkDDi0vAPQ==
+	t=1796278108;
+	b=fGBppLXnVI0mhsoPqBiVysrWbLfDMye26dXdCk/uPsHBe6R4sZFLw1dI37+BYJtAa5Q+
+	 rGpsUdBFsS6+Qsf6NTZJ6ilO/VqntDeYaP+2ykYtollvBoygvIatiQ1JB3tUw5OW7e+6e
+	 2O+KDjOn4yfi8GSB5fKuZtJJpDKIpGHjTRpvTnLu9XRqSNONzXPAaQnLXQwmpHB3LmSM1
+	 +/hP8V8BihfAqTXfOqKLorCPsZ3o6XbG7DjgxEVsGaL9qytaLPyTA0JPgw0qjUzeexRkr
+	 AkSzEm+lvfusLDFQ4qc28ZH/1NI6RiKspMqpcS1QMWwx8Db/ODCvSdQ+UgNex06a98Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278001;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nE5ynD3OStYeqBBH4mf4uI0Gdjek7K0vlkCsumgE5io=;
-	b=dewIun8mGUth1p35V7PKgA4buJoiGJyHR6dPp6kywtWg/HVgdxWmO9Y4Ag43W+WlGqjU
-	 KkcWZPY7onGBpB9pCyP61ex4bEOe5DPFKu4DEXklUBiZlVIXMLYGLWraAX4jwbXu2A+/G
-	 uZBlIec9RykWobJY5U1E2j0l/nLsCFj+2f7KvaHb7FvU6qbxwInytEYwTNenNgWWPxAqC
-	 AkUo88DeZr34YUXpG7X3yvNmvxMp6pdNGxLIEsRpjJXXEg7Q7HQmz7GuWI3PEdR7LLPaL
-	 92a5iXDY/jQyDm3gci3ko+osjz79oDzzH3csovqlkiA4hQZtybu1/zWYuT6E/Bc9mfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278108;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LMMvWOZn7/lTaMbVtjEUYK+E12AUx39dw/RPBTZcqJk=;
+	b=g3XC9Tw4iZpQy0O55rJ/IDsZLkdII7diLK0U8DzW4HL02HJBmjqXXNhcJZxikJ4rHviz
+	 9KC/8DbMvQsD0LDUGkqf2W8KM6V9OwRlNB1FizpNrnIwLbl1tdZ/sH8HDCm+TwCYqpdvE
+	 nGhG8xzMOADdimJi/sqY7CjVkjUSJO80l2GoyT4Jcmo3UO7Uy96y+80YoakSUqLv+A7/W
+	 IBesMrc+CSftXVDnSWHBRLgdhRxxyjSuwF3nihOiMcNnaM/4FBRFp/gi9gjCm3c0j8QNd
+	 gHFUbRosZOJZjTaqr+aptiw3dj/hOX1z38cYNFZYNZOuZ1wTGOL141KQK2VTN6VmLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=76ghnny5evc27mguyi5medast4.protonmail2 header.b=KTqsh1in;
-	arc=none smtp.remote-ip=109.224.244.16
-Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiBIdaJH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433D4606A32C;
-	Thu,  3 Dec 2026 06:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433D4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D1C606A322;
+	Thu,  3 Dec 2026 06:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=76ghnny5evc27mguyi5medast4.protonmail2 header.b=KTqsh1in
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=76ghnny5evc27mguyi5medast4.protonmail2; t=1796277998;
-	x=1796537198; bh=nE5ynD3OStYeqBBH4mf4uI0Gdjek7K0vlkCsumgE5io=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KTqsh1incTwmqRPJXDkttpJ8u2+miJdYVqfZhLZEaGAmVagz8RQCiLhXpIw18gUE2
-	 k3SVZi0IxMr4+8qfZw6fgqysQAMYdQk0MiomlU+UjfxL+8ym7/lnSar99v7lGwFz7B
-	 CEgTkqr7fc/NL7ZONOT4JEvOWtyOO2sUzwP4Gbzr4J8cjIxE2PCx9qxtTuOYDS4Gsn
-	 UcFgnvyxdm4HEaXeIBo+Y9rqvzhb6AKnGaogkNMQlSKNglw3wl4STYQTt86/cK7cX1
-	 o653ixdbcJ5t6SUWS8hdEjhI+uBcRuXZqy9dcDcXXm6yKQ9PCOe03CC+YrAmsfzNeC
-	 EPGYRGfq+iJSA==
-Date: Thu, 03 Dec 2026 06:06:30 +0000
-To: Alexandra Winter <wintera@linux.ibm.com>
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Jakub Kicinski <kuba@kernel.org>, "D . Wythe" <alibuda@linux.alibaba.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S . Miller" <davem@davemloft.net>, Sidraya Jayagond <sidraya@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>, Dust Li <dust.li@linux.alibaba.com>, Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org, linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
-Subject: Re: [PATCH net v3 2/2] net/smc: do not reuse the DMB of a nocopy device
-Message-ID: <20261203060619.416707-1-hexlabsecurity@proton.me>
-In-Reply-To: <25c88570-8cd6-4058-b82e-cde76dd6cac8@linux.ibm.com>
-References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me> <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me> <25c88570-8cd6-4058-b82e-cde76dd6cac8@linux.ibm.com>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 1571acbc39bebc88fe2702899bd24e1e08c63694
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiBIdaJH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A1941F00893;
+	Thu,  3 Dec 2026 06:08:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796278108;
+	bh=LMMvWOZn7/lTaMbVtjEUYK+E12AUx39dw/RPBTZcqJk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jiBIdaJHjzSBdrE1YONtJYHPgc9O0MTAgkHFcfA4pnhZIxg4kLs4ynGvCUOKkMUr+
+	 vU7dd+JU17OQjzMzyqrHBzkGnfZmpsPYsiq/BxVA0jhs8WELDo/vO04au6raC8UMo7
+	 ENKFPpywxbDpyRnlnWpoikM6KN9dEEeXGGwY2ZHPMVqO6UsuRzUD9Me0N0L+MrLxRj
+	 VNQAPR3SGMEmTmwOfdidViX2pCWR2ge37XqSOgmZSMkv/0YBK/qS9pwgg5gbNbFC4I
+	 H8tSqn6KKAEFldvnpbxMKoyfSjt6fRK58H3CSzjEbX6LnrzFxoDsX0rD6Tcm2KLfJ2
+	 ejsmusSrmfsQg==
+Subject: Re: [PATCH net] usbnet: don't lose rx mode updates that arrive during
+ set_rx_mode()
+From: netdev-bot+sashiko@kernel.org
+To: m.yary16@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, oneukum@suse.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Thu, 03 Dec 2026 06:08:26 +0000
+Message-ID: <179627810686.3146.17258058159289526658@kernel.org>
+In-Reply-To: <20261202060513.660741-1-m.yary16@gmail.com>
+References: <20261202060513.660741-1-m.yary16@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,47 +64,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On 30.11.26 11:24, Alexandra Winter wrote:
-> I think the same concept applies when the smcd device does not support
-> nocopy (ISM devices). When the dmb is in link group's unused pool, while
-> it is still registered with the dibs device, the peer can write into the
-> dmb.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Agreed, by reading: the pooled DMB keeps its token, and a peer that
-still has the token can write to the DMB. I only measured loopback; I
-have no ISM.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-> Isn't there some mechanism in SMC that makes sure old date can never be
-> read in a re-used dmb?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-smc_buf_unuse() zeroes the DMB when the connection ends. That is all I
-found, and it does not cover a write that comes later. On loopback the
-old peer's CDC lands in the DMB after the next connection has taken
-it, and that connection reads EOF while its own client is open.
+- [Medium] On weakly ordered CPUs this fix can still lose an rx-mode
+  update, because only the reader side of the bit handoff has a barrier.
 
-> I don't understand all the observed issues in v3 0/2, but maybe some of
-> them can be solved in __smc_buf_create() instead of smc_buf_unuse() ?
+--
 
-Maybe, with two limits. On loopback the old peer is attached to the
-DMB and writes its data straight into that memory, so a DMB it still
-holds cannot go to another connection, in either function. And a late
-attach finds the DMB by its token, so a pooled DMB would need a new
-token before it is taken again. I have not tried that.
+usbnet: don't lose rx mode updates that arrive during set_rx_mode()
 
-> Would it make sense to postpone 2/2 and proceed with 1/2?
+This patch changes usbnet_deferred_kevent() to clear EVENT_SET_RX_MODE
+with test_and_clear_bit() before it calls the minidriver's set_rx_mode().
+Before this, the bit was cleared after set_rx_mode() returned, and that
+could wipe a request made while set_rx_mode() was sleeping in a control
+transfer.
 
-Yes. v4 is 1/2 alone:
-https://lore.kernel.org/all/20261203-b4-disp-b330a4df-v4-1-bafca73822d0@pro=
-ton.me/
+> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
+> index 97a30dd22c545..74c100c0f0467 100644
+> --- a/drivers/net/usb/usbnet.c
+> +++ b/drivers/net/usb/usbnet.c
 
-2/2 is not ready as it is anyway: Sashiko flagged a stale descriptor
-in it on v3.
+[ ... ]
 
-Thanks,
-Bryam
+> @@ -1295,7 +1293,7 @@ usbnet_deferred_kevent(struct work_struct *work)
+>  	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
+>  		__handle_link_change(dev);
+>  
+> -	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
+> +	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
+>  		__handle_set_rx_mode(dev);
 
-pw-bot: cr
+[Severity: Medium]
 
+The commit message says:
+
+  test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
+  netdev flags only after the bit is cleared.
+
+Is a barrier on the reader side enough on weakly ordered architectures?
+It seems to need a matching barrier on the writer side. The writer,
+usbnet_defer_kevent(), sets the bit with a plain set_bit():
+
+drivers/net/usb/usbnet.c:usbnet_defer_kevent() {
+	set_bit (work, &dev->flags);
+	if (!usbnet_going_away(dev)) {
+		if (!schedule_work(&dev->kevent))
+	...
+}
+
+Nothing orders the earlier store to the state that set_rx_mode() reads
+before this set_bit(). The dev_mc_add() path is one example:
+
+dev_mc_add()
+  __dev_mc_add()
+    __hw_addr_add_ex()
+      list_add_tail_rcu(&ha->list, &list->list);
+      __hw_addr_count_inc(list);
+    __dev_set_rx_mode()
+      usbnet_set_rx_mode()
+        usbnet_defer_kevent()
+          set_bit(EVENT_SET_RX_MODE, &dev->flags);
+
+All of this runs under netif_addr_lock_bh(). A lock acquire does not
+order the count store before the later set_bit().
+
+On the reader side, usbnet_cdc_update_filter() reads the state without
+the addr lock:
+
+drivers/net/usb/cdc_ether.c:usbnet_cdc_update_filter() {
+	...
+	if (net->flags & IFF_PROMISC)
+		cdc_filter |= USB_CDC_PACKET_TYPE_PROMISCUOUS;
+	if (!netdev_mc_empty(net) || (net->flags & IFF_ALLMULTI))
+		cdc_filter |= USB_CDC_PACKET_TYPE_ALL_MULTICAST;
+	...
+}
+
+Suppose the kevent is already running, so PENDING has been cleared.
+Could this sequence happen on arm64 or POWER?
+
+CPU0                               CPU1 (kevent running)
+__hw_addr_count_inc(list)
+set_bit(EVENT_SET_RX_MODE)
+  (visible before count store)
+                                   test_and_clear_bit(EVENT_SET_RX_MODE)
+                                     sees and clears the bit
+                                   usbnet_cdc_update_filter()
+                                     netdev_mc_empty() sees old count
+schedule_work() succeeds,
+kevent requeued
+                                   rerun: EVENT_SET_RX_MODE is clear,
+                                   __handle_set_rx_mode() is skipped
+
+If so, the SET_ETHERNET_PACKET_FILTER request with ALL_MULTICAST for the
+first multicast address would never be sent. That is the same lost update
+this patch is meant to fix, and it would affect cdc_ether, cdc_ncm and
+int51x1.
+
+If schedule_work() fails because the work is still pending, ordering
+holds. The fully ordered test_and_set_bit() on PENDING in queue_work()
+pairs with the worker's barrier, so the gap seems limited to the case
+where the kevent is already running. This can't happen on x86.
+
+The IFF_PROMISC and IFF_ALLMULTI paths from the bridge scenario call
+netdev_info() in __dev_set_promiscuity() and __dev_set_allmulti(). That
+probably adds a full barrier as a side effect, so the mc list path looks
+like the main remaining case.
+
+Would adding smp_mb__before_atomic() before the set_bit() in
+usbnet_defer_kevent() (or in usbnet_set_rx_mode()) pair with the barrier
+in test_and_clear_bit() and close this gap?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202060513.660741-1-m.yary16%40gmail.com
