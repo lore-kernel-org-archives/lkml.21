@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296158;
-	b=mCPN7MCe/LoLRSBWUA9SZWDCmagH/jVhY237GVX22HagWHx3Ax31aGQGUCCgSrP/Csa6
-	 trB41B5TU/39+L+tmIkpvX2nufz5yxYRoVW+vKLNtkEmbX8YtPAaO3HMwsAEN4q+qrDj2
-	 EpvZQcvwk8JT7jZZswjeMLvbjjPkkElVyA+sAAQFQfELHlQfmPCakiE7+UMnR5gMdtjl9
-	 bUxTKkkWbou95FNLqk8zqF4rbJt6U1s/xtJk0D8owFrnRpQ2tA51ZywQJH/+EycZMyPO7
-	 y6wjzyBX7Ah4EJh85Pn45PRRHlAWVkKQ5p+a0sNSZIqwAcXHYcgb5BJcAcb/4ui0gpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296158;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QmSuzKW/qtprs3AHxdwB0m1y80ipi88UpiF/j3iyycE=;
-	b=UGMCmwFM8bUgN3UhBwn7UdJXbw/TXfIxDkALLBa8BKMIZkaFBLpkHEXHp6z55f3wigMa
-	 2iFE8kVmC3+fJ+7kdWXIpENvNuTAZlqJX3oLpbx/wLacaASkRXR2cw8oUjIGsW57akAOS
-	 q66YvGQWpv/jQsYTLkl3mAEPlSD0l00KbOWa1fOq+XXq3C486zPelWhLkVvrQNqdIhOcA
-	 RFwX4QH+MF7uDZTMCRRh2BQ3j5sqWSRS6RJXWqzvfJrythKKI1hyzKCQLL6ijKukLv/nH
-	 2SYB2WwceX7qA/Dyr/Q3KEMnZ7P0At203rBO1yGMXlgsj8SoLqXfmYctqEiou31DY6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZwF6Rus;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796296169;
+	b=YbYSdjjHJGxTVYCAbEgnuUDD/t2tp6Z5aK1JJ4jlpe9xFUyKZh3+4Qf9tiiwQebrV5aB
+	 xK2fKRmpEbsWPEErJzGdLYVgKv1GTEE5cfVzPz/codr+Au7uhf9eSz/zwPM789D+H20M0
+	 7AXOz9doVUkUHP4f/B+JnQeeKMHU2HzSEpgWvSmsGXYGwxm7dS8pcGJtJXs21M4GSQv9S
+	 dIhSx1g9WUoL9AESFDIaxaorAx09iw1b9mz4Af/5hdbKSpBf0/X6umZa3rh31RVNQTFjN
+	 gcUgctHjq4ra8YQLEz3h4sFnqmpd62fRMTOpPFWiRV26fQ/uaF5D0PmVL2OiFsSBT1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296169;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LXxxFdgxFlPzej4uZM6eHb4v7ktCdRAwLICcPH6ikOg=;
+	b=JaSVeXj5HidUn/gcqUAaAOZeYDy39YqKSMo4u2GZqWjK7fTjD/r3R0MmWknT7UDX7+UK
+	 SrNA1jdKG+OQew/nyUb9ZpGkknbLhBYZXl9CI6EPd15VR9oNI8U7hLjyxYwrayK+kuQ0p
+	 QqZj5sSezkInd8efa2qJQ0/cpQ/ijtiPI/1HVVAVaOp5/JZOTRipRivwFI8gRbGXkFekb
+	 S7+eMuRDvigMS2ZzaKM0/Omr7vQ4KyPM2oIUBe9Pgk2pUKJBUzndddDU/M8DcxZ15SZUw
+	 DSP4UBtjJYBe9JYFJXxkprq7So87zI69tn4m+wZi77esKpssZ3eFnYZxiOat91LLLSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pti1tAQx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF26606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B637F606A322;
+	Thu,  3 Dec 2026 11:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZwF6Rus
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16261F00893;
-	Thu,  3 Dec 2026 11:09:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pti1tAQx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796296169;
+	b=3n15l1rwqwWSseIOYYHWlhKKgvxrFgtLIi8humaJFW1UVpIZhivuj9/LT8yKf3ujyJDE
+	 1l9yvSWLUJbb43GspDAyq8NKK9LnfqnpYZH1+L9hOja1ifZaVu+jCoYwV6bSUIWnHtahU
+	 qvvBLSd6q0Ca5x0NZrmEqmVDG7fb2xIZAAH/SKm3riKjTIpDIlTM9ZOwBLhN5hDqSLvqg
+	 M1IXinsBhEy/iHNEHYGBSQS4dr+nS6ZhnEz6fqQp4nrHQ0LbIvzbP9l+vSZWRNOAycyty
+	 CXE8sBeiDSHfXHV+V9Poc8sZHtYrHP8AuTrfej+VFoPM1xXaqrtxXkol1ybEZd2N4Qg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796296169;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LXxxFdgxFlPzej4uZM6eHb4v7ktCdRAwLICcPH6ikOg=;
+	b=wo4HjwwvEF/WLKRsfzQx3dsp9O7qoNM7S04tJwhmhGIYBe5a6YXwng5GEpBbThWSbQDJ
+	 C77+L0GyWs6NX+y1rNe9VBFdsddqX9K2W35SY3yhTxrMv0pPOkygjahEK+OgLzTCSeyx4
+	 lY1c//eEsRs01dXRTkFw3dMg1sCN4fOgTDuLNJ2z23Aj6k4llvcZ1d41zO87wHRZD/V3U
+	 QZfyC3LIr7NobujDbPkfPZpPMzQlMT/TKnfGLJjbKkmKMW1bpHnc1YlguQkxKGsmBMgWr
+	 TV88o4ZmmS088Ql/pli6SBh0/VT3gymL2sPLkGUsB7stPH0uMvo/vLS43CY6vNT1vBw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 214271F000C1;
+	Thu,  3 Dec 2026 11:09:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296158;
-	bh=QmSuzKW/qtprs3AHxdwB0m1y80ipi88UpiF/j3iyycE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iZwF6RusJ+NZ0hVPw3mtALfRtRiy2gBlktCysPKCjaQtGPmjTFDz7hRzTAvvlq3nZ
-	 gZF557JUN4Wmn0RrrYxTk5IBcmEf0lJ9bAxOtzNUvarQsOVlreAqceeGsdULhiQY7i
-	 fgrQ3zFfBgppfdYQdYIQwxi5GgP4rMw1mWHteSquXVgHeht0iyPP2UVkpnwJ9RhKyU
-	 +k58ZfT7xsw7BTKdJqtBfBZUe0PdJwyf6ZL5pd/iZO8YHWtJ+fEK69aLHr3Qgtv7iL
-	 8N9tahTRROiYI0YfTsFvdC/ggCCO/QpW6qssAxLWdS388n48aRsggR4VpxMl/YT7jX
-	 QA5uQ3ZXlYpaw==
-Message-ID: <280f3916-d1fa-48f8-9c26-e0e4ff680a42@kernel.org>
-Date: Thu, 3 Dec 2026 12:09:13 +0100
+	s=k20260515; t=1796296169;
+	bh=LXxxFdgxFlPzej4uZM6eHb4v7ktCdRAwLICcPH6ikOg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Pti1tAQx6vLWD0BDxz2yuUCP9mkYHk+SQxFVNsZXZTr8dX6WfJIO7ShvRfn0IcYWt
+	 j3bW1l8D2aGttPx2OKkqg/6WI3uE3yaTcwHVqmC7B0vflCslO0xlSJRdAKDtzcgMWr
+	 qChbmjL/XHMr0L9DLrqdrKMFANH89lTbgK9r/5jm3V/AjnOUispo1S+5tIu5izxW4R
+	 TFVHZNVznBkFLAipc/zsL3CsokxsqDhEg+SDIHGtvZpOUvVeW6+JkY7gPkDaEELqqy
+	 2KOFQuuJACkW99D1jATvIpmBwg6ibZhub1znmA3hkY+BRfgaBmBrbCyiBnnJ4yjuJj
+	 4gBr4t+eYD8Ag==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 767164F916;
+	Thu,  3 Dec 2026 11:09:28 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Thu, 03 Dec 2026 15:09:20 +0400
+Subject: [PATCH v2] serial: uartlite: Disable the clock after the port is
+ removed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,120 +83,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/compaction: annotate data race for
- zone->free_area[order].nr_free
-Content-Language: en-US
-To: Hui Zhu <hui.zhu@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>, stable+noautosel@kernel.org,
- Dev Jain <dev.jain@arm.com>
-References: <20261102081919.80625-1-hui.zhu@linux.dev>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261102081919.80625-1-hui.zhu@linux.dev>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-uartlite-remove-clk-v2-1-920d6ba90074@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2iG00Rpc+R+GRSlTGeWVtjQq4
+ d8tuHd5knvPWcCTY/JwyRZwFNnzOCSQhwxMq4c7ITeJQRZSCVkInLULHQdCR/0YCU33xLKxRoq
+ zssqUkJ6TI8uv3Xqrfuzn+kEmbKpt0bIPo3vv2Si23f9CFCiwbqw1x/KkUuja159Zc65Nrgmqd
+ V2/RsJY9csAAAA=
+X-Change-ID: 20261201-uartlite-remove-clk-9dfc2176f6c9
+To: Peter Korsgaard <jacmet@sunsite.dk>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796296167; l=2923;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=SNEVlkxenegLIPt1Qh8VIg86t5ZywSWe6yp5wA5gyFQ=;
+ b=R7NUxDxOqINYKQSLRs6GMMAI5Rjf4DlN7YbqQz9uXcaFHXpolriE/72QZdFwjIYceqWJ4QkO2
+ jY05K0DC87PBWE2Dhcp/JBduDMMnCg+qp1SEz1HWkXMxKdiZ0EeNxAb
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Content-Transfer-Encoding: 7bit
 
-On 11/2/26 09:19, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
-> 
-> KCSAN reports a data-race on nr_free which also exists on mainline:
-> 
->   BUG: KCSAN: data-race in fast_isolate_freepages+0x284/0x1550 mm/compaction.c:1589
-> 
->   race at unknown origin, with read to 0xffff9894ff3dcb60 of 8 bytes by task 179078 on cpu 12:
->    fast_isolate_freepages+0x284/0x1550 mm/compaction.c:1589
->    isolate_freepages+0x52/0x650 mm/compaction.c:1722
->    compaction_alloc_noprof+0x36e/0x3e0 mm/compaction.c:1850
->    compaction_alloc+0x21/0x30 mm/compaction.c:1880
->    migrate_folio_unmap+0x7f/0x820 mm/migrate.c:1177
->    migrate_pages_batch+0x37e/0x1200 mm/migrate.c:1762
->    migrate_pages_sync+0xce/0x560 mm/migrate.c:1928
->    migrate_pages+0x8c6/0xc20 mm/migrate.c:2037
->    compact_zone+0x539/0x10b0 mm/compaction.c:2660
->    compact_zone_order+0x1b8/0x230 mm/compaction.c:2795
->    try_to_compact_pages+0x20b/0x630 mm/compaction.c:2851
->    __alloc_pages_direct_compact+0x98/0x2b0 mm/page_alloc.c:3722
->    __alloc_pages_slowpath.constprop.0+0x452/0xdf0 mm/page_alloc.c:4401
->    __alloc_pages_noprof+0x28a/0x2d0 mm/page_alloc.c:4794
->    alloc_pages_mpol_noprof+0x1b1/0x470 mm/mempolicy.c:2270
->    alloc_pages_noprof+0x7a/0xe0 mm/mempolicy.c:2347
->    io_mem_alloc_compound io_uring/io_uring.c:2848 [inline]
->    io_pages_map+0xb9/0x330 io_uring/io_uring.c:2892
->    io_allocate_scq_urings+0x231/0x300 io_uring/io_uring.c:3933
->    io_uring_create+0x29c/0x9c0 io_uring/io_uring.c:4091
->    io_uring_setup+0xb6/0x100 io_uring/io_uring.c:4203
->    __do_sys_io_uring_setup io_uring/io_uring.c:4230 [inline]
->    __se_sys_io_uring_setup io_uring/io_uring.c:4224 [inline]
->    __x64_sys_io_uring_setup+0x66/0xe0 io_uring/io_uring.c:4224
->    x64_sys_call+0x1816/0x1d90 arch/x86/include/generated/asm/syscalls_64.h:426
->    do_syscall_x64 arch/x86/entry/common.c:51 [inline]
->    do_syscall_64+0x70/0x2a0 arch/x86/entry/common.c:81
->    entry_SYSCALL_64_after_hwframe+0x76/0xe0
-> 
->   value changed: 0x00000000000002f4 -> 0x00000000000002f5
-> 
-> nr_free is only updated with zone->lock held, but fast_isolate_freepages()
-> and fast_find_migrateblock() read it locklessly to skip an order that has
-> no free pages.  page_alloc.o is excluded from KCSAN, so the writer is not
-> instrumented and the report is of unknown origin.
-> 
-> The race is benign: a stale zero only skips the order for this round, and
-> a stale non-zero just finds an empty MIGRATE_MOVABLE freelist under the
-> lock.  Annotate both reads with data_race(), following commit
-> af1c31acc853 ("mm/vmstat: annotate data race for zone->free_area[order].nr_free"),
-> and say at each site why both stale directions are harmless.
-> 
-> No functional change intended.
-> 
-> Fixes: 70b44595eafe ("mm, compaction: use free lists to quickly locate a migration source")
-> Fixes: 5a811889de10 ("mm, compaction: use free lists to quickly locate a migration target")
-> Cc: stable+noautosel@kernel.org # KCSAN annotation only, no functional change
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-> Reviewed-by: Dev Jain <dev.jain@arm.com>
-> Acked-by: Zi Yan <ziy@nvidia.com>
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Added to page_alloc/for-next, thanks!
+ulite_remove() calls clk_disable_unprepare() before ulite_release().
+When the port is open, ulite_startup() holds a second clk_enable(), so
+the clock is unprepared while still enabled, and then
+uart_remove_one_port() runs ulite_shutdown(), which writes
+ULITE_CONTROL and calls clk_disable() on the unprepared clock. For a
+console port the clock is gated before the console is unregistered.
+
+The device can also runtime suspend during the remove. The
+pm_runtime_put_sync() that the driver core calls before ->remove()
+arms the autosuspend timer, or suspends at once when
+autosuspend_delay_ms is 0. ulite_runtime_suspend() then disables the
+clock a second time, and after ulite_release() it dereferences the
+cleared drvdata.
+
+Hold a runtime PM reference across ulite_release(), so the device is
+resumed and cannot suspend while the port is torn down. Disable the
+clock after runtime PM is disabled, and only if the device is not
+runtime suspended, then unprepare it.
+
+Fixes: 14288befeb57 ("tty: serial: uartlite: Add clock adaptation")
+Fixes: 5bbe10a6942d ("tty: serial: uartlite: Add runtime pm support")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+I noticed this while reviewing a related fix in the same driver. With
+the help of an AI coding assistant (Claude); I reviewed the analysis and
+the fix. Compile-tested only, not tested on hardware.
+---
+Changes in v2:
+- Disable and unprepare the clock after ulite_release(), so
+  ulite_shutdown() and the console unregister run with the clock on
+  (Sashiko review).
+- Skip clk_disable() if the device stayed suspended because
+  pm_runtime_get_sync() failed.
+- Fixes: add 14288befeb57, which added the clock calls in this order,
+  instead of 6a7ce07d6cb7.
+- New subject.
+- Link to v1: https://patch.msgid.link/20261201-uartlite-remove-clk-v1-1-bdffc49566f6@mbzuai.ac.ae
+---
+ drivers/tty/serial/uartlite.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/serial/uartlite.c b/drivers/tty/serial/uartlite.c
+index b9a14dc2f2fd..b6d5cd462886 100644
+--- a/drivers/tty/serial/uartlite.c
++++ b/drivers/tty/serial/uartlite.c
+@@ -893,9 +893,13 @@ static void ulite_remove(struct platform_device *pdev)
+ 	struct uart_port *port = dev_get_drvdata(&pdev->dev);
+ 	struct uartlite_data *pdata = port->private_data;
+ 
+-	clk_disable_unprepare(pdata->clk);
++	pm_runtime_get_sync(&pdev->dev);
+ 	ulite_release(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
++	if (!pm_runtime_status_suspended(&pdev->dev))
++		clk_disable(pdata->clk);
++	clk_unprepare(pdata->clk);
++	pm_runtime_put_noidle(&pdev->dev);
+ 	pm_runtime_set_suspended(&pdev->dev);
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ }
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-uartlite-remove-clk-9dfc2176f6c9
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
