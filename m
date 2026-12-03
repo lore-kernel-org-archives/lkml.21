@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796299159;
-	b=eWCltBJ7x0ETkrciWoe1nC1hixPpAqtANpE5hifkEWb7sajmd7A/Rh9Gh1MC1rCE+sYJ
-	 tlxT9+9kuu/8dYDXMWe79RLikADA6b1CqhTQ3fjrtZtUifFu4390ObUxxkVsAI5ymmWtM
-	 QZjC8EXDrX2QeVyzdbYfyt/lMb8i1f9BZDio6hIDeMQq0uuVmAHatREK8V8rs2KT2Qlqy
-	 KRdNuhlGSll6H6Yuy6BA2y4uM+dnf6li7UD3mgCSiF4lQqz7tH+KVjmJfDSbvl75YThL1
-	 H5WYrIK0idVN/GPhRmZ7aWlziId4SGBoOprPyr1uSdbqWWx3Ml8I/4saqGBrMHVLc/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299159;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqJscT1GgmwlYPsNBFyi54DdPX3vCZe4sZYhIvFe668=;
-	b=4AWQvT8Mrb2LPPR2U6ohxigGk1feK9XTBg+kkUdX99leMArCzrnA63dhINuC98Nim7MG
-	 p8FDchqHu6FCMq2WiX8+3yaf7mWDFVuJ5xd/vi1CMzxV1F0D8ct5Y75fJBe/ziXzIyfoN
-	 WALVp7YYuX4pGE3q7y6eAYpfImbbfHlEmIdtsKUP7pHeR9rE2CNJ4mXP7qrNXgiWKrDtE
-	 oqur/K57Pu7aYa4mfnA1v+Ak5JyozLLOU5oUrlr8aeb7Aq4bs9AxsBIrEwv3foCjw2aN/
-	 R8c18SXY/jAeCtvS57eEyJ0xANzUnvBEuvU2fQcbn6A3LdmR+7DctyO1RAxZb5Y3Ecw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReArlZ5p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0A1606A322;
-	Thu,  3 Dec 2026 11:59:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReArlZ5p
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299158;
-	b=Oj7QMg9rIzvYgRu31OpDjG2OMd15j4frbsNI1tY0AMx7Uh+Bftgbzr4iJkH5YACPfeyw
-	 ZRaDR0qG2Q+7O3S3mYteqqcFFozRFrbQ5hrC9mJON9HXcmUu89kvnKaiV+ZHKq/8EQvTR
-	 GBoQrkxFylo/GZtw0NC3GHRObIGuCshVhe+RVWtF3CQZ0FnmhBEs4yaqWIj7ujbWQ5/0R
-	 FWPV6MesWgmvylDv7xMVdB7tUWuyn7Ex8KBqlCNcc5MP2TQN04sKx6ihiuBfexCuAX3Up
-	 x5+sw8PJTSSV0WTXjNGtU0V/G7KyqM1qUNSIdmRzNhTWi2Do6diNULO+mzdvsHsxd1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299158;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqJscT1GgmwlYPsNBFyi54DdPX3vCZe4sZYhIvFe668=;
-	b=X3rELheudTSIVZybqobiGz3AEJWwRkCAknvBJ89HozBPA3kUsfFQlbBV81Vp8UVla3p7
-	 Cb+kiUTVGNHbiIpQinNI7UVGYmHZAlroNVCBALt2uH75zbmQqRPitYNJ5m+Yt066xpBht
-	 4eZxwCQBYSq+Hg1v2NWdsFLnZbMjf/MGD5fq3JspawvbjG/4bBavl3tzDyMY2OJgTQnNO
-	 kCn/RMJUJnVGWz4RW7pLOzzczRZbP+X8B5t/JRtmgvmssg6vW7XLr7ot8QKdVrOdEMuvg
-	 vhuIq73fxNoQCURINoSjPnL3DcM7owuWNrbkuybsfjrzEmTGmCCVN2m3UHZOmHAVhTw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796299165;
+	b=R8ZJpexcggN50SvVUwNXy011KpMWX8hgqZYM3AueuCJOK7jJ5R6GIUQkWgL/pec9S794
+	 cfOy7aNXdYK3TO/qAE78Ubph14E06+jsr7C802embBf4/MNcLJAC3+8hu+14M7WST0Nss
+	 /9X3biQXlrjihSTqlwlaq+GlhBS270p0QcwybeCfXBHNdwonDHPZ/OHhGgsFX/0IX/ojg
+	 5f5yRAcNfBOV9Pw00Bdp5kXCcbxO7keNCvPL7bIWTcZmolNJ4DxTuTDUZA71YoI4Wmap1
+	 QXSi0HQ1JaBnWMtw9+txEfMDg8x20B4rJp1HCHw9L3MlxxMKm3MidET8RXbWL1qmXlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299165;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=IzvsRsVuMR2D2wXxAkglJs+ZgF+PSllqhTRh86kEDf8=;
+	b=RPJ8unIGRLT3gqForIM8cKiYMqt/FvJCTwzHGMffZwU+lY96NwR7L3vblyDRL57spzWV
+	 JhN3qS2yjDAQqtWSzaEdoaAEbzm3xMQVli296aiUCWiH+aUAwjsiFjq3x7iINbzinQvaa
+	 HuuIUp9ZD/IQkbL1Fff90D6zuGMJ/0/hJcjxtHzpQRTWe1VAkFwto/5CEZuXGlXIUf+hU
+	 UanACgphdiQWzfjUgo9iauZy6UgvxhB/oiUoaZ6KihiFBEgngK70eKtfgIww7glLaA+wv
+	 HkmI/N3IKIg0nhZdpgvF9BJ0srROQlQz3KbIe8y7aVx6vwA0Ibys0ULdjxOGdUn3WOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nmYIKDVF;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9A6EF1F00893;
-	Thu,  3 Dec 2026 11:59:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299158;
-	bh=bqJscT1GgmwlYPsNBFyi54DdPX3vCZe4sZYhIvFe668=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ReArlZ5pSLKuA9uWZPs7sP11Iqae092fW5FlSTiSzjXVRRA9NJLkOBUz8l4RTxKIi
-	 f1jeXp9a2WoykvMmQtYjlydTyLHKmni7ox5kc513Z9yU2cPS33dyO1paKqOOtNlC5a
-	 /SWCoNdvqdvQbh9jMqFehjJd99L430FrkccHLLHG/IgnsgRmKNeaEaaGTD0ZY3jIKb
-	 PiHbj/CABRyXYivvd6FATMDWFnS3tKb98FLY3Vt2Gm04io937tp6ssxmKqHAHNqVE1
-	 SR+WunRPprjQgYtOOPZoI4hbjeI0WjSbwlkNK4rJwGxfb/NLPR37Xdniqw0GmC+PN+
-	 FRdIrpvTNw7oQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A7054F935;
-	Thu,  3 Dec 2026 11:59:17 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 03 Dec 2026 11:59:13 +0000
-Subject: [PATCH net] ip_tunnel: fragment IPv6 payload when the tunnel MTU
- is below IPV6_MIN_MTU
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC6C606A332;
+	Thu,  3 Dec 2026 11:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC6C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nmYIKDVF
+Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 0F0544C50565AC;
+	Thu, 03 Dec 2026 12:58:33 +0100 (CET)
+Message-ID: <16634e7d-3bf0-41de-b16e-dea539803a3d@molgen.mpg.de>
+Date: Thu, 3 Dec 2026 12:58:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,144 +51,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywqDMBBFf0Vm3QETMZr+SnFhdaJT6lTykIL47
- 6Z1d8+Fc3YI5JkC3IsdPG0c+CMZ1K2AYe5lIuQxM+hSG6XLCnnFmETonddmcGHBJSYcHTZ1a03
- vrLJNBdlfPTn+/tsPEIrQXWdIzxcN8VeF4zgB/8SR/4IAAAA=
-X-Change-ID: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299156; l=4820;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=zdMPKPFA24HxJG4e+ggA4TVzJIkn0/n5S8FWsr+mEbg=;
- b=JPOzDVwtTmZI1w/EbT9G7ajxtz+o0lsG4Uljlkk8YAKR7JwM2zsk0JW1q5nZAcsLUV0mNW0X5
- blNnmBJoqbHDmaPU23yUX6wdnKeb1k0FgffBHtlRTl+9JpftlyNBVGe
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/5] phy: exynos5-usbdrd: support Exynos7885 USB PHY
+To: David Virag <virag.david003@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>, linux-kernel@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org,
+ Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, linux-phy@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261125145458.2594179-1-virag.david003@gmail.com>
+ <20261125145458.2594179-4-virag.david003@gmail.com>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20261125145458.2594179-4-virag.david003@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1796299114; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=IzvsRsVuMR2D2wXxAkglJs+ZgF+PSllqhTRh86kEDf8=; 
+	b=nmYIKDVFUqlH4rUcmADtYooTf4v6M8Y7MpMW0i57MWXWXHbJyAfsGqWfHqn1BDjWxyMhyDyDr7ef
+	nugOGjMjTjRJ3nHdid1CMHLNthAkZRAuiny549vFpfs3CYtpKykIE/gpHnjKb109Tq0eRyimK3uBpR
+	ELIFi88FdnXhLy+95m1U786I6ee7cTYBkIRl8lCwVBmgDmJnUEXQHTn4lU/gdPViznhPQjNEJAVB2C
+	g37MVK+3OkU+ATpeAy3KlVU7JDEJoVG5IZO4uMgsy4FLJ/aGtSRkCFTpPJB4wrcTalAqEVYGWctGxI
+	rtzLGZkq1LZX9OxBifHSvZQiqq1TnoSw==
 
-From: James Sawyer <james@jamessawyer.co.uk>
-
-When the path MTU to the tunnel peer leaves less than IPV6_MIN_MTU for
-an IPv6 payload, tnl_update_pmtu() cannot send a Packet Too Big (IPv6
-has no smaller MTU to report) and returns 0 with the outer DF still
-set. The encapsulated packet is then dropped by ip_fragment() and the
-sender gets no signal at all: IPv6 over GRE silently blackholes every
-packet larger than the remaining MTU.
-
-The path MTU can be lowered this way by one forged ICMP
-fragmentation-needed message to the tunnel endpoint quoting the
-tunnel's outer packet. With plain GRE (24 bytes of overhead) any
-unlocked value from 552 to 1303 triggers it. Values below 552 are
-stored locked, so iptunnel_xmit() already clears DF in that case.
-
-sit already handles this case by clearing DF ("if (mtu < IPV6_MIN_MTU)
-{ mtu = IPV6_MIN_MTU; df = 0; }"). Do the same for ip_tunnel users, so
-the outer packet is fragmented instead of dropped. tnl_update_pmtu()
-now takes df by reference. For collect_md tunnels this also overrides
-IP_TUNNEL_DONT_FRAGMENT_BIT in this one case, as sit does.
-
-Reproduced on 7.0.0-43-generic with network namespaces: after one
-forged ICMP with MTU 1000 to the GRE endpoint, 1232-byte UDP payloads
-over IPv6 were sent without error and 0 of 3 arrived; a capture on the
-sender showed no ICMPv6 Packet Too Big (4 runs).
-
-Tested on v7.4-rc1 in QEMU: unpatched, IPv6 1232-byte payloads over
-GRE after a forged MTU of 1000 were 0 of 3 delivered and ping6 lost
-3 of 3; with this patch 3 of 3 were delivered and ping6 passed. IPv4
-over the same tunnel is unchanged (frag-needed with mtu = 976 is still
-returned). Built with W=1 (net/ipv4/ip_tunnel.o) without warnings.
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: c54419321455 ("GRE: Refactor GRE tunneling code.")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for reviewers (not for the commit):
-- Found and fixed with AI assistance. Measured by me in a lab on
-  7.0.0-43-generic in network namespaces; reproducer available privately
-  on request.
-- Behaviour change to check: for collect_md tunnels with
-  IP_TUNNEL_DONT_FRAGMENT_BIT set, this clears DF in the sub-1280 case,
-  matching what sit does. If that flag should win, the check can be
-  limited to !md.
-- Related, sent separately: "ipv4: do not trust ICMP-locked PMTU while
-  forwarding".
----
- net/ipv4/ip_tunnel.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-index 0875474a578a..6ea2bf14047b 100644
---- a/net/ipv4/ip_tunnel.c
-+++ b/net/ipv4/ip_tunnel.c
-@@ -514,7 +514,7 @@ int ip_tunnel_encap_setup(struct ip_tunnel *t,
- EXPORT_SYMBOL_GPL(ip_tunnel_encap_setup);
- 
- static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
--			    struct rtable *rt, __be16 df,
-+			    struct rtable *rt, __be16 *df,
- 			    const struct iphdr *inner_iph,
- 			    int tunnel_hlen, __be32 dst, bool md)
- {
-@@ -526,7 +526,7 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
- 	pkt_size = skb->len - tunnel_hlen;
- 	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
- 
--	if (df) {
-+	if (*df) {
- 		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
- 		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
- 	} else {
-@@ -553,6 +553,13 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
- 					   NULL;
- 		daddr = md ? dst : tunnel->parms.iph.daddr;
- 
-+		/* IPv6 cannot signal a path MTU below IPV6_MIN_MTU, so no
-+		 * Packet Too Big can be sent below. Fragment the outer packet
-+		 * instead of dropping it, as sit does.
-+		 */
-+		if (mtu < IPV6_MIN_MTU)
-+			*df = 0;
-+
- 		if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
- 			   mtu >= IPV6_MIN_MTU) {
- 			if ((daddr && !ipv4_is_multicast(daddr)) ||
-@@ -632,7 +639,7 @@ void ip_md_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
- 
- 	if (test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags))
- 		df = htons(IP_DF);
--	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, tunnel_hlen,
-+	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, tunnel_hlen,
- 			    key->u.ipv4.dst, true)) {
- 		ip_rt_put(rt);
- 		goto tx_error;
-@@ -807,7 +814,7 @@ void ip_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
- 	if (payload_protocol == htons(ETH_P_IP) && !tunnel->ignore_df)
- 		df |= (inner_iph->frag_off & htons(IP_DF));
- 
--	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, 0, 0, false)) {
-+	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, 0, 0, false)) {
- 		ip_rt_put(rt);
- 		goto tx_error;
- 	}
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+Dear David,
 
 
+Thank you for your patch.
+
+Am 25.11.26 um 15:54 schrieb David Virag:
+> The Exynos7885 SoC has an Exynos USB PHY that theoretically supports
+> USB3 SuperSpeed, but all known devices using it only have USB2 and the
+> vendor driver has USB3 function stubbed out, so we'll only support USB2.
+> 
+> Apart from this mysterius USB3 capability, it's the closest to Exynos850
+
+mysteri*o*us
+
+> out of those supported. Unlike other SoCs though, this one doesn't set
+> the reference clock by default, so we have to set it manually.
+> For this, create a set_ref_clk_rate property in drvdata that can be set
+> to a predefined value to set the clockrate to.
+> 
+> Co-developed-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
+> Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
+> Signed-off-by: David Virag <virag.david003@gmail.com>
+> Tested-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+> Changes in v2:
+>   - Use unsigned long for set_ref_clk_rate
+>   - (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
+>     error.
+>   - Add Umer Uddin's Co-developed-by: tag for his improvement.
+> 
+> Changes in v3:
+>   - Add Tested-by and Acked-by tags
+> 
+>   drivers/phy/samsung/phy-exynos5-usbdrd.c    | 26 +++++++++++++++++++++
+>   include/linux/soc/samsung/exynos-regs-pmu.h |  3 +++
+>   2 files changed, 29 insertions(+)
+> 
+> diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+> index 087d552eb511..77bba791212d 100644
+> --- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
+> +++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+> @@ -483,6 +483,7 @@ struct exynos5_usbdrd_phy_drvdata {
+>   	int n_clks;
+>   	const char * const *core_clk_names;
+>   	int n_core_clks;
+> +	unsigned long set_ref_clk_rate;
+>   	const char * const *regulator_names;
+>   	int n_regulators;
+>   	u32 pmu_offset_usbdrd0_phy;
+> @@ -1847,6 +1848,15 @@ static int exynos5_usbdrd_phy_clk_handle(struct exynos5_usbdrd_phy *phy_drd)
+>   			return dev_err_probe(phy_drd->dev, -ENODEV,
+>   					     "failed to find phy reference clock\n");
+>   
+> +		/* Some SoCs (e.g. Exynos7885) leave the reference clock unset */
+> +		if (phy_drd->drv_data->set_ref_clk_rate) {
+> +			ret = clk_set_rate(ref_clk,
+> +					   phy_drd->drv_data->set_ref_clk_rate);
+> +			if (ret)
+> +				return dev_err_probe(phy_drd->dev, ret,
+> +						     "failed to set ref clock rate\n");
+> +		}
+> +
+>   		ref_rate = clk_get_rate(ref_clk);
+>   		ret = exynos5_rate_to_clk(ref_rate, &phy_drd->extrefclk);
+>   		if (ret)
+> @@ -2095,6 +2105,19 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
+>   	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
+>   };
+>   
+> +static const struct exynos5_usbdrd_phy_drvdata exynos7885_usbdrd_phy = {
+> +	.phy_cfg                = phy_cfg_exynos850,
+> +	.phy_ops                = &exynos850_usbdrd_phy_ops,
+
+`.n_phy_cfg` is missing. Since commit ba6618a1e7c0 ("phy: 
+exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB access"), in 
+Linus’ tree since v7.4-rc5, the driver creates `n_phy_cfg` PHYs, so with 
+this entry it creates none, and `exynos5_usbdrd_phy_xlate()` warns and 
+returns -ENODEV for index 0. The series applies to such a tree without a 
+conflict, so the base used for the Tested-by probably predates that commit.
+
+On a Samsung Galaxy Tab A 10.1 (2019, Wi-Fi) (SM-T510, Exynos 7904), 
+next-20261202 with this series and USB enabled like on gta3xllte, dwc3 
+probes without a PHY (trace below). Adding
+
+         .n_phy_cfg              = ARRAY_SIZE(phy_cfg_exynos850),
+
+fixes it: the WARN is gone, and a configfs ACM gadget enumerates on the 
+host at high speed (an interactive shell over ttyACM0 works).
+
+> +	.pmu_offset_usbdrd0_phy = EXYNOS7885_PHY_CTRL_USB20,
+> +	.clk_names		= exynos5_clk_names,
+> +	.n_clks			= ARRAY_SIZE(exynos5_clk_names),
+> +	.core_clk_names		= exynos5_core_clk_names,
+> +	.n_core_clks		= ARRAY_SIZE(exynos5_core_clk_names),
+> +	.regulator_names	= exynos5_regulator_names,
+> +	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
+> +	.set_ref_clk_rate       = 50 * MHZ,
+> +};
+> +
+>   static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
+>   	.phy_cfg		= phy_cfg_exynos850,
+>   	.phy_ops		= &exynos850_usbdrd_phy_ops,
+> @@ -2929,6 +2952,9 @@ static const struct of_device_id exynos5_usbdrd_phy_of_match[] = {
+>   	}, {
+>   		.compatible = "samsung,exynos7870-usbdrd-phy",
+>   		.data = &exynos7870_usbdrd_phy
+> +	}, {
+> +		.compatible = "samsung,exynos7885-usbdrd-phy",
+> +		.data = &exynos7885_usbdrd_phy
+>   	}, {
+>   		.compatible = "samsung,exynos850-usbdrd-phy",
+>   		.data = &exynos850_usbdrd_phy
+> diff --git a/include/linux/soc/samsung/exynos-regs-pmu.h b/include/linux/soc/samsung/exynos-regs-pmu.h
+> index db8a7ca81080..73d9c509dae6 100644
+> --- a/include/linux/soc/samsung/exynos-regs-pmu.h
+> +++ b/include/linux/soc/samsung/exynos-regs-pmu.h
+> @@ -665,6 +665,9 @@
+>   /* For Exynos990 */
+>   #define EXYNOS990_PHY_CTRL_USB20				(0x72C)
+>   
+> +/* For Exynos7885 */
+> +#define EXYNOS7885_PHY_CTRL_USB20				(0x674)
+> +
+>   /* For Exynos7870 */
+>   #define EXYNOS7870_MIPI_PHY_CONTROL0				(0x070c)
+>   #define EXYNOS7870_MIPI_PHY_CONTROL1				(0x0714)
+
+With the change above feel free to add:
+
+     Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
+
+
+Kind regards,
+
+Paul
+
+
+     [    0.190881] WARNING: 
+drivers/phy/samsung/phy-exynos5-usbdrd.c:1178 at 
+exynos5_usbdrd_phy_xlate+0x2c/0x40, CPU#2: swapper/0/1
+     [    0.190984] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Not tainted 
+7.4.0-rc5-next-20261202-00016-g50142f8cf326 #4 PREEMPT(full)
+     [    0.191065] Hardware name: Samsung Galaxy Tab A 10.1 (2019, 
+Wi-Fi) (DT)
+     [    0.191170] pc : exynos5_usbdrd_phy_xlate+0x2c/0x40
+     [    0.191222] lr : _of_phy_get_with_args+0xa0/0xf0
+     [    0.191948] Call trace:
+     [    0.191978]  exynos5_usbdrd_phy_xlate+0x2c/0x40 (P)
+     [    0.192036]  _of_phy_get+0xb4/0xd0
+     [    0.192080]  phy_get+0x58/0x160
+     [    0.192122]  devm_phy_get+0x50/0x9c
+     [    0.192165]  dwc3_core_init+0x3d4/0x1300
+     [    0.192211]  dwc3_core_probe+0xe14/0x1758
+     [    0.192254]  dwc3_probe+0x78/0xc8
+     [    0.192293]  platform_probe+0x5c/0xa4
+     […] 
+  
+
+     [    0.192963]  dwc3_exynos_probe+0x204/0x340 
+  
+
+     […]
+     [    0.193666] ---[ end trace 0000000000000000 ]---
