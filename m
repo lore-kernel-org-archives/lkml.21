@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267044;
-	b=SxQUCQmFx5ikBFvsuN64cWs9edGkXefcyELDIb4Ne4ZvpTRdxZ59Udn5QSFRvqzJVp+N
-	 afqjwNDb9pNouOF6WXjdEHpGhuYK4qoZpfDG5zI0NG6siYjNt6dzK3WrL0KV7Q+qDqB1n
-	 TUUctBuifN79STNIWR9vj8Aycqchq2zLtMq8Ab6ltT6doU6Z/TTWU+PNMiH272aZwuLVB
-	 K1O1g+K9mmY59OPSctmXrt6rBdNsbH1xRuXNWH0O5DA9jwZms5wgXCMDD0Zjkz08xyURO
-	 gDcvWIwqZQypDTCaoa/GNdNLAQYI+vE0jGyEUNkEvU3Jl7wyAs/JvEBlboO7ohrnvTg==
+	t=1796267055;
+	b=uJwcAO2oMTfy09FA/0m9HDUxsTIXtnypTlrn1qBH9cwksZ54L4iTDBWcroIWNsM+wTW2
+	 qUL7uqpitYaoXT+cyZejYji2o+ibJmEWuyVpVmLsxoAu9AUZBA09aWrXxbkBXd09Xcylr
+	 Q3uOSzSbAOxtgACnTq2g3QD674k4FdeE1DC24guUPTBecufdsrqBoaD5nPWG0l+rskE9N
+	 Llnw1eGOag2S6x1Apvk0H0oIu+U0GQAMKyos6HlxNeTmVE59t7gdFdmg41hCjUKXIEexe
+	 fhK51MsdgybjQQAq6TgvVsIcwmVq1qya16kJAJ4De+KwWYBYSbyodlwxtqVaj78fJwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
-	b=l1R53bV112+LUODoYiQ+AlhGIKIynUmlaa1f0tEhgv6iHRTBuRoQIEW0und2aLqkUwTh
-	 x0YM+M5e1xI+SmFfJ4z5bfxJESaQywfqfUh2mEO3cJpUWrL0MehNU/0zcLCmVPLX+rojq
-	 CoG4684B8+UrzoyCkS3q5sqosNGQLRbH9Dakt0OHzMVOCf2UBLVeUOJGx6jC7qAEg3poO
-	 UJW267WKssfzgAlya6BnQVH8Q3ygSZCnXvvzBvNs+Vr45Ek9O1QsE17WJ+jJZhNLD5lS4
-	 ZEhJtCIlJFc/5WZ32zLrYy+EXId8l2eSyUbxMNSWSDh/Pi/bFpcuUqNhZSf5tSQGWKQ==
+	bh=SsdHUmTtIdEfilDvkpZcCC/Rqbyo8oAthhA9DgvAEGc=;
+	b=2TyJhz1YoXb1lswiaXnHDjW+sdb5FotLaIGjfqM6jeaSTzFR8lbTBvpEcdhThcQygLyd
+	 BnL/E7IY0mZhSDtV54T88a6eyIzcKluDjXScRBO/DtglDDp5odbpFyFRB1NPGlsZ39MVo
+	 fC1v7U06poKlgrW6vKZWutubeP2rsOlKysmiG/UxAaj396Fw6p0p01u7CN2JsQz4qKvoV
+	 PE+daBdIgnvff7ezMxDF4wuoeS+C9z7elw3mySedF6Nnho5nv7KuqFsb0G9iYigz5Vd/u
+	 GVfPx+2dOpM2S2U+HDmNe2Ti/gj6RH4w0y+1WqmL6uOtle7vvGE5GZ6hzq41RYQMxwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQKa11+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02B606A6AD;
-	Thu,  3 Dec 2026 03:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6560606A680;
+	Thu,  3 Dec 2026 03:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AA01F00899;
-	Thu,  3 Dec 2026 03:04:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQKa11+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1AB1F00899;
+	Thu,  3 Dec 2026 03:04:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267044;
-	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
+	s=k20260515; t=1796267055;
+	bh=SsdHUmTtIdEfilDvkpZcCC/Rqbyo8oAthhA9DgvAEGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCe8fpPsW1eL892Mc5bl3mW9lXVOhtg7tJTPt2MM6+XnjcohKb0L8aHv4qwjAzZaI
-	 zyxRNpqe00x4tq0Q2iYnUAjThw2fGid9VMkf6wIYv4A0+fsObBnGTmHZ44+hP4ISl7
-	 +kk5Wqs9j4ST3LDqyby0GDHN6uqPAsFhHfRKYCM1dgBLxHDxXBgp3kvMjCGVo5jBKM
-	 2+1kpL0uMvTlz6DD5MBDkmkl5gnMRQsXiyPuVb0/4ORX05nwXmB1J0i+K9VYZFeVIc
-	 TiwuvuJX2SrhJ6UcwTfUJ3Xv827tWZX354JQVlRWpsWAKs+KgFubz5T/rux5srcSIe
-	 uai88bzkg4Hdw==
+	b=aQKa11+qVPS5bkcizgv718yZsW/knvP2RmCyE9YD445I99ZfvFnEvgS+QtRErnts4
+	 mIHqGYZ1oVYZonu8nERXDqDHw7JJLtP/M6L5cl5XsWHpBqmM3ZuZRmo/90q3bJ7A3N
+	 51RI2FHJZn0qybCtggySTsHX16eSSHPFJLUjuj4U5tp3sNmYOSpoAArqshN1nYqIIk
+	 M5XpDUoCOqmGVa80oMqteldn+RShzNWG4KKuQFZhpsskwIbOOS2GJvbd366L4pUukI
+	 QKLMC4rekYstphIuj2TOg+zxL6ryVA9PNEymP1TkWLiABV7/QHBwBJy24u6YAAewLq
+	 Yihc9qmwGNcGA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?S=C3=A9rgio=20Ferreira?= <ferreira@se-rg.io>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Georg Gottleuber <ggo@tuxedocomputers.com>,
-	Ettore Chimenti <ek5.chimenti@gmail.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: Re: [PATCH v2] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
-Date: Wed,  2 Dec 2026 21:03:37 -0600
-Message-ID: <179626702976.392760.14528641822269100095.b4-ty@b4>
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: linux-kernel@vger.kernel.org,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: Re: [PATCH] clk: qcom: apss-ipq5424: Drop unused qcom,ids.h include
+Date: Wed,  2 Dec 2026 21:03:43 -0600
+Message-ID: <179626703003.392760.2368688258243953776.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
-References: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
+In-Reply-To: <20261123215842.21088-2-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261123215842.21088-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,22 +69,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 25 Oct 2026 08:51:26 +0100, Sérgio Ferreira wrote:
-> The eDP panel (CSOT MNE007ZA3-2, IPS LCD) cannot have its brightness
-> set over eDP AUX. With no backlight phandle on the panel, panel-edp
-> falls back to the DP AUX backlight, which registers dp_aux_backlight
-> with a maximum brightness of 0, so brightness control has no effect.
-> 
-> Brightness is driven by PWM instead. UEFI leaves PM8550 LPG channel 3
-> running and the PWM output configured on PM8550 GPIO 8, and drives
-> PMC8380_3 GPIO 4 high as the backlight enable:
-> 
-> [...]
+On Mon, 23 Nov 2026 22:58:43 +0100, Krzysztof Kozlowski wrote:
+> Driver does not use any Devicetree binding from qcom,ids.h header.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
-      commit: d23b4f82786d51406a99baf8b3fdd010ea5a628e
+[1/1] clk: qcom: apss-ipq5424: Drop unused qcom,ids.h include
+      commit: 4572aa56b2e55e719c3c2529a1a4386cfb5b243b
 
 Best regards,
 -- 
