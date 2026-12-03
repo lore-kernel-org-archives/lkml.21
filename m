@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292222;
-	b=3CTozNolWRaPORx+qd2IvCTwU2A7nKRY6QASF02yezC3rl+mnOUozArDGatvca6il+FL
-	 GVR5Vnsv4pXaprgKKptSPLv6pSqlNVYecAZjO41rUnJObjdiSB7BxtOQrjdiBlyUA9DDJ
-	 EVqtYRR9fOF7SOmiFR9VITeC7/c2QiBdE0y2vGJp/Ts4d7CMKSKuWnj833iAsHBrP9QC7
-	 o9GstAmnseeqL9SjgCYwWEX5yNYTiOoAIlKbQYQUu9OdzWWbFkaI8Qrmmls80fl6DGIsC
-	 Dl4uoa3S8bUZ/62oCzZ2/vDD2YJLReiupgoAYWhcmuW/uzGp5bA2dxl1HtPYM8jQ/Bw==
+	t=1796292240;
+	b=mYb2TaoekdCJ3NsJR71o7MfU3M8cMb/TNCGcKG7ucHYbwG+onD7YpsWCaNg6g2X2Y8hJ
+	 n7VS3FdxipWK9MBWZglla92a771jsFqsBG9+0BP2WAtl/0xW5gnRodSi2C7dlAqovZZ1d
+	 u8QY0hEMus9F3p8fJPUr2GvXDeUcrh+bODRh3p64MxjJr6//kymwBXYu5iq37jkX9ZVFp
+	 6w8UAYpEvIOj7e3pgVoLjSEu1EiRcb++9TIWD/UzLjnnwAUcwcYcEVT5l0W2AGmmagl/e
+	 tz0YCrzB4nsGzwNiDb9UnF6jO/KdPxA/+ufTMuOPrccKv2Gy2h6linXXhnAanGwpK+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292222;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=soWB+TVsRUbyAQiUfBcxHKcvnwwhO/UGyzSjGEdux+Y=;
-	b=nYiti65O7eHQUYywr0xunV7/Lc8OHl+qa6AO8n2FIjzGsmhm2GFkeAIk0OdlX8OJp3Vz
-	 EIDdwAoXh4IWgteLAjOk3MyDFBvKy9+5G6N2vXoBxyW1lSrEReDFZh+O12z/D4StsWGil
-	 mVlipiGUaOy7WK3t8gxpB3d2VkYvv9j8xEeJ1ag8P/GbJtSAkOz88WeXwUzqPtDfeYXZA
-	 uzEbjPa8MsSx0UEO8XC+6tO/zpewnguPS4tKilRquJn+sezMy0YdaBMwlswwNJikX4Yx7
-	 Hq3QoeXZyHgE4T/2PX6///jtFLoKKnU23W3515SXRuWSHpEe6xf4QqfCMpOzFfGFZUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292240;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=Vt5TLHvcY4ZMsnHajRoN7zn1ydNwJYfWPtxO/A7QUJA=;
+	b=j1YQaZMcofPKKtuDckSZUB8bvnZXlzbmtemSJFfRavO5k1EMrYoow/J6nYN+fOW1DY8/
+	 vzq8Gz6Xneni7Lv8A+66uefi9+aUOH4x+1g4e1tm157NXLdyS5XFjGw5bublddLqA8Dqb
+	 Cau9WVntOoYZ7JgEHx/oRDj1s3/ong1L3k+zak8PZIq/56T2DGlZErUZH94tIrFePUJfC
+	 2n1nUlZH5L0ibluNreB5S4iBiMBMz51KaqsTrg3149edW/c4kvB6Hy6UCtEvBLUp3WYvw
+	 ZcrV8Xh8idicLqb60SQS/gGA2P7o7H74u5/eO5BmYM6zAP6VLUf3/T0mXkJkeApVzXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YxcX3A0a;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44AE6606A322;
-	Thu,  3 Dec 2026 10:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44AE6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YxcX3A0a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=YxcX3A0aDIt4dHJ8Xf/rfWmrLrHcEMvhnQW6Zo3KzVYBEfFsGz6W9m31+LBZf/3O2GfNQWFmAYPhT
-	 fixGF5/gxHr5BuRWuC7Lcm20wvf0f5ejUzaDnMDX1+btEmmfxCqsPSbSOaJ3NxcaKSLP+jfp23UxaK
-	 HRiEFQrstLwgG7lY=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b113e72b3f-76ff1;
-	Thu, 03 Dec 2026 18:03:32 +0800 (CST)
-X-RM-TRANSID:2ee16b113e72b3f-76ff1
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b113e616b9-677be;
-	Thu, 03 Dec 2026 18:03:32 +0800 (CST)
-X-RM-TRANSID:2ee56b113e616b9-677be
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] fou: unclone skb before changing the outer header on receive
-Date: Thu,  3 Dec 2026 02:03:11 -0800
-Message-ID: <20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D39606A32C;
+	Thu,  3 Dec 2026 10:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D39606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 7E72168BFE; Thu,  3 Dec 2026 11:03:55 +0100 (CET)
+Date: Thu, 3 Dec 2026 11:03:55 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Naman Jain <namjain@linux.microsoft.com>, hch@lst.de, axboe@kernel.dk,
+	akpm@linux-foundation.org, viro@zeniv.linux.org.uk,
+	osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
+	kbusch@kernel.org, ssengar@linux.microsoft.com,
+	linux-block@vger.kernel.org, linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+Message-ID: <20261203100355.GA6235@lst.de>
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com> <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,63 +53,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
-payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
-holds a copy), that copy sees a wrong outer length.
+On Thu, Dec 03, 2026 at 11:02:29AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/3/26 09:43, Naman Jain wrote:
+> > Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> > in a single bio") made bio_add_page() reject pages from different
+> > dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> > with compatible DMA mapping requirements.
+> > 
+> > Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> > compatible zone device pages") allows these pages in separate bvecs.
+> > Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> > prevents physically contiguous bvecs from different pgmaps from being
+> > merged into one segment.
+> > 
+> > But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+> > without checking their DMA compatibility. Direct I/O uses this helper,
+> > so a non-atomic request submitted as a single bio transfers only the
+> > data before the pgmap boundary and returns fewer bytes than requested.
+> > 
+> > Fix this by moving zone_device_pages_compatible() from blk.h to
+> > memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+> > zone_device_pages_dma_compatible() to make its purpose clear.
+> > 
+> > Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> > ---
+> 
+> [...]
+> 
+> >  static inline bool folio_is_device_coherent(const struct folio *folio)
+> >  {
+> >  	return folio_is_zone_device(folio) &&
+> > diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> > index 56c59a2b589d3..32b57f5747782 100644
+> > --- a/lib/iov_iter.c
+> > +++ b/lib/iov_iter.c
+> > @@ -4,6 +4,7 @@
+> >  #include <linux/fault-inject-usercopy.h>
+> >  #include <linux/uio.h>
+> >  #include <linux/pagemap.h>
+> > +#include <linux/memremap.h>
+> >  #include <linux/highmem.h>
+> >  #include <linux/slab.h>
+> >  #include <linux/vmalloc.h>
+> > @@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+> >  		unsigned int nr_to_add;
+> >  
+> >  		if (*nr_vecs > 0 &&
+> > -		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
+> > +		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+> >  				pages[i]))
+> 
+> Nit: ^ I'd just fit that into a single line to de-uglify.
 
-Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
-guehdr afterwards in gue_udp_recv().
-
-Found by code review. Tested in a KVM guest with FOU and GUE over IPv4
-and IPv6 while an AF_PACKET socket holds the received frames: the outer
-length it reads is no longer modified.
-
-Fixes: 23461551c006 ("fou: Support for foo-over-udp RX path")
-Fixes: 37dd0247797b ("gue: Receive side for Generic UDP Encapsulation")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
-The issue was found with the help of an AI coding assistant.
-
-Zero length fields (BIG TCP, jumbograms) still wrap in the subtraction.
-Nothing reads the outer length afterwards, so I left that for a separate
-change.
-
- net/ipv4/fou_core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
-index bff4dc488de..19d8714aac3 100644
---- a/net/ipv4/fou_core.c
-+++ b/net/ipv4/fou_core.c
-@@ -55,6 +55,9 @@ static inline struct fou *fou_from_sock(struct sock *sk)
- 
- static int fou_recv_pull(struct sk_buff *skb, struct fou *fou, size_t len)
- {
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
- 	/* Remove 'len' bytes from the packet (UDP header and
- 	 * FOU header if present).
- 	 */
-@@ -177,6 +180,12 @@ static int gue_udp_recv(struct sock *sk, struct sk_buff *skb)
- 	if (validate_gue_flags(guehdr, optlen))
- 		goto drop;
- 
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		goto drop;
-+
-+	/* guehdr may change after unclone */
-+	guehdr = (struct guehdr *)&udp_hdr(skb)[1];
-+
- 	hdrlen = sizeof(struct guehdr) + optlen;
- 
- 	if (fou->family == AF_INET)
-
-base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
--- 
-2.43.0
-
-
+No, avoid ureadably long lines.  This is excactly as it should be.
 
