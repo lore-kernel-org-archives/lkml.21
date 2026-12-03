@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298563;
-	b=WvrTm3cEzSWv31WZIDlRBpSH6Vivme/ZoxibOnlG+5Md8fKp0cov6y0b+hu0C/mxnboO
-	 Zhuvj/PZMD9gXI3lk4pCoaUDLGEvSsi8l9UzcGGcwplk4OZPHXRvFakOTHWmOrIu0nYzf
-	 N6kq24RjXKetOryuSEwKhCsXmJP1jzzN2GoeHIHwGzsnXgU8y6ROe6GhppcWBWZNF79V3
-	 h2wJ5TpLDtwnqe+H9012acktmVCjdvJKVHwI6X7xW5on0qIrtSyCkdUZ3KwfbL4/Jo18o
-	 EMQ/W7lZjUaADl28NWUF9ilSHVXhen0TCyUcvJsU4P+yLPgeOzPnGdCfYUWWlDf6nHw==
+	t=1796298565;
+	b=XcKBYv+ijy85zINBpPxp45xCcqLNe9GSyDmis6stImouBVw0ROcEO6rVSAvhd6Kafatp
+	 i0PsleguvQxfl0FQaITrp2CBuIqAtZmvQwhnlJ3kcSUqHjgkJmy12ryTPYFYKlf4zW/DB
+	 qNtnIcG9z+/7kw6foW1C+XUzxb6Ngrn3hDKFpQlzqknM0pGvWT6CLIXxixIQ4YrKKI785
+	 6QHEPUPYyhQNjRLjQmAlpkxQVru1Sww2jh04VysAG4wTvgkeAwwBABaknKrwXVfo5RAWQ
+	 flpj/mJYC5TwoVvjm3xGehohKGoE2vWUlPigLkYoAO4iV0koMg6DQEKc2ual9U9VY3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298565;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=uP1y80dnq6JXOrtvdOw7RKVipAhzXpbMAI3FeuJx/04=;
-	b=B2i4RWu7iusJ0t+0w7PT98yqFesxYMekbiiCUg9dIyy2jCs94ypjE7EcPgPqmF9G852e
-	 zwcQ+gQrcjKap7h+vcj3iBaW6aXPxRubakYQotzYdEfgJ8aqWdHbQJz5i30/x7k1A4EEp
-	 3maeeMJ5v4AoBhP2pv0Vnq3QBNgxM/czXEQJ2Q7NQff6pxi+O1OvjyrK6Cpc5jneOl2iE
-	 wo378tSKAccuuhVvUuklqCk9+MdH4BRTDbppxMOWecHoVH1j/JXOTXnGmdPRwOjXb54Za
-	 JddzJajquEqBu0+v5NAKlSEeAbFg/pv5cEdL0/mAuHLm2UrcoorHBQzevsfW9QevNlQ==
+	bh=i0xqwBXCUObWDgU4n5RyYKK+2iAvp5qoO6AuXuwd7us=;
+	b=lYGK1SR0IF4tuRQ8poZETNohV8EEyOHO4oLs9/UPvpMA4ac1S8R6MWNsV8oME09SmF/I
+	 RiW7eOw7fmNCPp1iVk/7BVVMGwBTxed7cPEuX5VAAmsjVPbJFCkie8Hcw4S/JuDO2+yRQ
+	 HWGTyZ50u9rID43tdkEHNz8QtTpMpfdFQC7bkkaUGSWUfGXAjfwGGdXOo0853C9l1UfX7
+	 pblk37jq/nIOBh+EDfRO24kL/rMKerQbl42fJlSQASE7xP2ta3fsqt2E9yhwRycV3898F
+	 9DXp6n1NcJZjm9tIlpWWymWJyhR49W1ebIf8xJ4DxnVfQwaJ3ZSsgT3pi8SbG+dMJRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKKW6qRh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6HJhKRA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843F1606A32C;
-	Thu,  3 Dec 2026 11:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC1C606A32D;
+	Thu,  3 Dec 2026 11:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKKW6qRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F76C1F00893;
-	Thu,  3 Dec 2026 11:49:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6HJhKRA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFA81F0089B;
+	Thu,  3 Dec 2026 11:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298563;
-	bh=uP1y80dnq6JXOrtvdOw7RKVipAhzXpbMAI3FeuJx/04=;
+	s=k20260515; t=1796298565;
+	bh=i0xqwBXCUObWDgU4n5RyYKK+2iAvp5qoO6AuXuwd7us=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IKKW6qRhvEPZJ07AjqsDzPBh6NCOGTAdaEJA1TzAGzWlp9PFoUeJx4R9p9tK2EfEw
-	 K85ah7zXoSQKm6OCTv+7pCZX358TZsubjAhBzpmWmoLIzW1vlEtsKJ/25FPLZbYNsK
-	 yyngODxyWoGYHdz8p9heg67LmRxGXESDdCs9lFJDsnifb5AVNJtL7M5S/HW6+nT3+w
-	 L1ax4DFRivbEYMjy6AVT+lt4qJrppgbxS5pLrxTz7YIvRpCDMnO7eMuI+x2IatbhDz
-	 kevk6Wu2Bv9vyknlJKd9aAbaFDCkWVJzW+c/2LiYtUeVAfvQbR4RF+dtZavYCmz1Hk
-	 ++ralkW8Bu8qg==
-Subject: Re: [PATCH net-next v29 RESEND 1/3] dt-bindings: net: Document
- Motorcomm YT8824 PHY package
+	b=m6HJhKRALqHSaPvOgdrwSMy826QU6LsPR9FXQ/u4REqk7tF7Xmc6HLrJAjQL87/rU
+	 yyU+eM7m0Td2zbNZK1xiS1bCclpB7IBQDCqvFiH5LpoR4B8snEviJyIqHpo5KSgJ4l
+	 LSISZ+cUOxR9MWaJ4WNVWClnzg4fpWpke73KZ/xRbZ8XFXR3FCQiiwMMcjY4p/WTwb
+	 4loL59KG9vCzOFG1xhuL4m7WfRgUnJNjBUxZTScb5sgL6IZkQnIRKq4Nqm3qt9jU/1
+	 rC92w+f7e3/5hpXnNkwa/zig6tqqQfnE7MGhQXJ90bspuQ3XHomcZdmmVzaeD4A4Cv
+	 mYF+3xxEKDjbg==
+Subject: Re: [PATCH net-next v29 RESEND 2/3] net: phy: Add support for
+ Template Control register for PMA
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -51,11 +51,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
  jianmin.wang@motor-comm.com
-Date: Thu, 03 Dec 2026 11:49:21 +0000
-Message-ID: <179629856189.3146.749241867829105903@kernel.org>
-In-Reply-To: <20261202105259.3767612-2-kyle.switch@motor-comm.com>
-References: <20261202105259.3767612-2-kyle.switch@motor-comm.com>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 11:49:23 +0000
+Message-ID: <179629856356.3146.7532277250694179813@kernel.org>
+In-Reply-To: <20261202105259.3767612-3-kyle.switch@motor-comm.com>
+References: <20261202105259.3767612-3-kyle.switch@motor-comm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,169 +68,104 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-  contradicts itself about the package reg in 10g-qxgmii (external) mode.
-- [Low] The commit message says the new `motorcomm,package-mode` property
-  describes 'whether the package operates in internal or external mode',…
-- [Low] motorcomm,yt8824.yaml says the hardware fixes the member PHY MDIO
-  addresses: 4..7 in internal mode (lines 25-28), and base..base+3…
+- [Low] The commit subject ("net: phy: Add support for Template Control
+  register for PMA") and body ("10GBASE-T PMA Template Test Mode…
+- [Low] genphy_c45_pma_test_mode() in drivers/net/phy/phy-c45.c is
+  documented to select "Normal or one of Test Mode 1..7", but it only…
 
 --
 
-dt-bindings: net: Document Motorcomm YT8824 PHY package
+net: phy: Add support for Template Control register for PMA
 
-This commit adds a devicetree binding for the Motorcomm YT8824, a package
-of four PHYs built on top of ethernet-phy-package.yaml. It adds a new
-motorcomm,package-mode property and defines the package reg as the address
-of the shared top extended register block. It also adds a maintainer and
-the new binding file to the MOTORCOMM PHY DRIVER section in MAINTAINERS.
+This commit adds a genphy_c45_pma_test_mode() helper and uAPI defines for
+the 10GBASE-T PMA test mode register (1.132). The helper selects Normal or
+Test Mode 1..7 by programming bits 15:13 of that register.
 
-> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> new file mode 100644
-> index 0000000000000..1065e5382670f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> @@ -0,0 +1,100 @@
-
-[ ... ]
-
-> +  motorcomm,package-mode:
-> +    description: |
-> +      PHY package can be configured in 2 modes:
-> +      - internal: YT8824 is embedded in the switch, using
-> +        an internal interface to the MAC. The member PHYs are
-> +        fixed at MDIO addresses 4..7 and the shared top
-> +        extended register block is at address 9.
-> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
-> +        connected via 10G QXGMII. The member PHYs start at
-> +        the base MDIO address and the shared top extended
-> +        register block is at base + 4.
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    enum: [ internal, 10g-qxgmii ]
-> +
-> +  reg:
-> +    description:
-> +      The absolute MDIO address of the YT8824 shared top extended
-> +      register block.
-> +      For internal mode, this is fixed at 9;
-> +      For external mode, it is the base MDIO address of the four
-> +      member PHYs plus 4, where base is typically 0x0.
-> +      Note that this is NOT the reg of the first member PHY.
+> net: phy: Add support for Template Control register for PMA
+>
+> Add support for the 10GBASE-T PMA Template Test Mode register
+> field, which allows selecting one of eight test modes (Normal and
+> TestMode1..TestMode7) used for PHY validation.
 
 [Severity: Low]
-This isn't a bug, but the wording here doesn't match the enum. The commit
-message says the property is meant:
+This isn't a bug, but is "Template" the right name for this register?
 
-  "to describe whether the package operates in internal or external mode."
+IEEE 802.3 calls register 1.132 the 10GBASE-T test mode register. The code
+in this patch uses the same name:
 
-This reg description also says "For external mode". The enum values are
-internal and 10g-qxgmii, so there is no external value.
+#define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
 
-The driver later in the series checks these strings against phy_modes() in
-yt8824_phy_package_probe_once():
+The kernel-doc for genphy_c45_pma_test_mode() also says "configure the
+10GBASE-T PMA test mode register".
 
-	} else if (phy_mode_check(mode, PHY_INTERFACE_MODE_10G_QXGMII)) {
-		package_mode = PHY_INTERFACE_MODE_10G_QXGMII;
+Could the subject and body use the test mode name instead?
 
-So the property looks like a host interface selector, not an
-internal/external switch. Could the commit message and the reg description
-say that, or say 10g-qxgmii mode instead of external mode?
-
+> diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
+> index 828af4c4e9d4c..0136727767ace 100644
+> --- a/drivers/net/phy/phy-c45.c
+> +++ b/drivers/net/phy/phy-c45.c
+> @@ -1444,6 +1444,26 @@ int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable)
+>  }
+>  EXPORT_SYMBOL_GPL(genphy_c45_fast_retrain);
+>  
+> +/**
+> + * genphy_c45_pma_test_mode - configure the 10GBASE-T PMA test mode register
+> + * @phydev: target phy_device struct
+> + * @test_mode: test mode to select, one of MDIO_PMA_10GBT_TESTMODE_*
+> + *
+> + * Set the 10GBASE-T PMA test mode to Normal or one of Test Mode 1..7.
+> + *
+> + * Return: 0 on success, or a negative error code on failure (e.g. register
+> + * read/write error).
+> + */
+> +int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode)
+> +{
+> +	if (test_mode & ~MDIO_PMA_10GBT_TESTMODE_MASK)
+> +		return -EOPNOTSUPP;
 > +
-> +required:
-> +  - compatible
-> +  - motorcomm,package-mode
-> +  - reg
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        motorcomm,package-mode:
-> +          const: internal
-> +    then:
-> +      properties:
-> +        reg:
-> +          const: 9
+> +	return phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_10GBT_TESTMODE,
+> +			      MDIO_PMA_10GBT_TESTMODE_MASK, test_mode);
 
 [Severity: Low]
-The mode description says the member PHYs are fixed at MDIO addresses 4..7
-in internal mode. In 10g-qxgmii mode they are at base..base+3, which is
-reg - 4 .. reg - 1. Should the schema also constrain the child
-ethernet-phy@N nodes?
+The kernel-doc says this selects "Normal or one of Test Mode 1..7". The
+helper only writes bits 15:13 of register 1.132, because
+MDIO_PMA_10GBT_TESTMODE_MASK is 0xE000.
 
-The children only get the generic pattern from ethernet-phy-package.yaml:
+In IEEE 802.3, bits 1.132.12:10 are the transmitter test frequencies field.
+That field picks the dual-tone pair sent in Test Mode 4. Several of its
+encodings are reserved, including 000.
 
-patternProperties:
-  ^ethernet-phy@[a-f0-9]+$:
-    $ref: ethernet-phy.yaml#
+What happens when a caller passes MDIO_PMA_10GBT_TESTMODE_4? The
+read-modify-write keeps whatever is already in bits 12:10. Frequency bits
+cannot be passed in either, because the check above rejects them:
 
-As a result, an internal mode DT with member PHYs at 0..3 or 10..13 still
-passes dt_binding_check.
+	if (test_mode & ~MDIO_PMA_10GBT_TESTMODE_MASK)
+		return -EOPNOTSUPP;
 
-realtek,rtl8224-package.yaml uses the same base schema and limits the child
-reg range relative to the package reg:
+The PHY would then send whatever tone pair the stale bits select. That
+could be a reserved encoding, depending on the PHY's reset value.
 
-  - if:
-      properties:
-        reg: { const: 4 }
-    then:
-      patternProperties:
-        "^ethernet-phy@[a-f0-9]+$":
-          properties:
-            reg: { minimum: 4, maximum: 7 }
+The uAPI header also defines MDIO_PMA_10GBT_TESTMODE_4 but nothing for
+bits 12:10.
 
-Would a similar per-mode child reg constraint work here?
+The only caller in this series is the YT8824 code in
+drivers/net/phy/motorcomm.c, added by "net: phy: Add driver for Motorcomm
+Quad 2.5GbE phy". It only uses MDIO_PMA_10GBT_TESTMODE_1 and
+MDIO_PMA_10GBT_TESTMODE_NORMAL, so nothing in the tree triggers this today.
 
-> +  - if:
-> +      properties:
-> +        motorcomm,package-mode:
-> +          const: 10g-qxgmii
-> +    then:
-> +      properties:
-> +        reg:
-> +          const: 4
+Could the kernel-doc say that Test Mode 4 needs the frequency field
+programmed separately? Alternatively, could the header gain defines for
+bits 12:10, with a way to pass them through this exported helper?
 
-[Severity: Medium]
-Does this conditional match the reg description above? The mode
-description says that in 10g-qxgmii mode the member PHYs start at a base
-MDIO address and the top block is at base + 4. The reg description adds
-"where base is typically 0x0". With reg pinned to const 4, only base 0
-passes dt_binding_check and dtbs_check.
-
-Some boards may put a standalone YT8824 at a non-zero base. Two examples
-are members at 8..11 with the top block at 12, or two YT8824 packages on
-one MDIO bus. The schema would reject these, even though the text
-describes that layout as valid.
-
-The only way to get such a DT to validate would be to write reg = <4>.
-But the driver later in the series uses the package reg directly as the
-top block address. Both ytphy_read_top_ext() and ytphy_write_top_ext() do
-this:
-
-drivers/net/phy/motorcomm.c:ytphy_read_top_ext() {
-    ...
-    ret = __phy_package_write(phydev, 0, YTPHY_PAGE_SELECT, regnum);
-    ...
-    return __phy_package_read(phydev, 0, YTPHY_PAGE_DATA);
-}
-
-With that workaround, every shared top block access would go to the wrong
-MDIO address.
-
-If the hardware always puts the external base at 0, should the "typically"
-and "base + 4" text be changed? If not, could the constraint be relaxed,
-for example to minimum: 4 and maximum: 31?
+> +}
+> +EXPORT_SYMBOL_GPL(genphy_c45_pma_test_mode);
+> +
 
 [ ... ]
 
