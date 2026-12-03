@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796326611;
-	b=e2z+8uI0PjD/SRjNqscj07PmXV0rxbjhyVwzQcWzZbNsUKmX8YZJ4eI+gSpPnV38TI+e
-	 FI2hyDNVevRH4GM4T4Zt76LImRC4ceZuABA8uo5GzeoZw9wAIW82JgdTbBsC/SRzRlhfD
-	 Jss2y3HqZZ4O+c54wbKt2t1t0vKEaWyk+4iTW7nXXaBOWyazwyUAfneCxHb1mUzmFZ4MS
-	 0F1K26spKfrhFz7S+/U/CpQwND+aaJuAAFVpirl7B2lYDxXdS51YGaUwipNAMPxWqcoXQ
-	 TojigZzOKFSvRkGmU2mKKsLm6F4YHatlwBHH5oNpPQRl0zQv6pEiocRAtHzv6LT0VDQ==
+	b=MJPfLZqwMoN/zTZYEYlI6t2XgeSq/mZNTxzYqPE4XmjdFxb0ixrZ0KgIAn6WBiuRlzkO
+	 q476qsabRfmxVxny4SQg0WfchB7jzgLdvA83U2wm2BcGPk9tm/7uVuv7wSrNszz62fkFR
+	 MNVjyvooGLTf0XU7zOk7ibznMDKDNEUvSC6FE0xdEf1lOCmWJYOOGsjiT40rnYbyz4UfM
+	 qlGbavDqo3KWdO7v4EeX+20kR24Rw5OOQsJv+oHZ/XqFgcatkbJ2jIJdRTkA75wVHEz7M
+	 WsHmGKkzXHo7Bt117gvVGU6mQ92gCmkrLZJXe1YkbKUdLaVk9Z0rcVhfabLGPaNWJdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796326611;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=e6q/wZsW15JiMSY5LsHwC7Eyk5wcqer6J61V1gNUJG8=;
-	b=HgB02JsyN3YytachnUC5tOTD+CvFAN03eF9/Q/yzQ4XPFmoP6+jnabs2vxYsHUxCIlXe
-	 8/IYPHXkYeupUhDh5Jz7m93CE/s7XkuEwqTygfoDgv1mWpBwixpjfL5XEgCRPne4AOG+a
-	 3ueFH2sS4gx9JapCZfNQjBDhwbtUs4gHQDcTxRVDSAEd+9ydH6Bejo7MndXst1W1nEvB3
-	 9/oPzCqA+3xB68ERIL1EfBaBAXSIvqWz2soJph1DJByBuSSuvuPHx7qiCAQjk00k9aBzv
-	 GyYLI0sjFBPI9BriyV2zNSQX9UCuL5t8t1KPSiLiCqYiwWi4uPEJ9GgfU2duCDQ1Hxg==
+	bh=H/pDpVcMYVNjkSl0+sUYf/qghyB/tGKm5D+9bCAHwV4=;
+	b=ZRg2H76UoiyOS1JuV0w0buKanawEDstM58KndO0G6VGT2T6QMKt202uBXZz2ptyc9ot8
+	 3P0PrSXClIqGlKUt6fSWRuhfOV8GEpr4UmUoMxcYdNp0XOz7IvSXS+YmOe9QSTKB8Huz0
+	 GZOnYxtZth+RfyedaMoLx/NERvBt8I8fqRY/TLcDL9xDRxHjQMW55JVB3stHASqJO1tAX
+	 HyKKV/R0TMUX4H13AK4KAbUsIzu/33bzBAxioju++75qRrQttaBVgQipTfbOBrNzTjKan
+	 F+W4skjQu6SZhxIg72+MT8bFEorg4FBQJ9rtnZk32DfkR12MMFHGYLB6J0YgapELXCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gL+xvt9d;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AcHPcKjB;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B66D2606A6B5
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B66D2606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FCF60A2613
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FCF60A2613
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gL+xvt9d
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so739185e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:36:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AcHPcKjB
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so985575e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:36:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796326609; x=1796931409; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796326610; x=1796931410; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e6q/wZsW15JiMSY5LsHwC7Eyk5wcqer6J61V1gNUJG8=;
-        b=gL+xvt9drmaEstcS8xW5HyUVfWTowrxPpSC8OyB+tQmeokb4V+UhjGznlZmzlfmUrW
-         K+Y5Lh/Fe2DG8Zqdj7h1sLtfxh/CYBTldIvyxeb5bLBM0sWiwurgYIkUGT7aUidz3gjG
-         eVdTweFo9l83HVORbQkYBaaN8BMm5+kajMAtXGHFta88+B8uxNKb4XInkXA+s2yV4WEa
-         MMEZS62XWqbMESf9tnKcvshMkptTj1gn56Si+RzoSSWkZlDWRfvqN65A6xbS5eXxujnj
-         gpoaykeC5rkHOr2VurMJSbtD7ntgJcq2bDLxq9cVS35somJ+/DwERD8mb5MbE39dxuTd
-         P5dw==
+        bh=H/pDpVcMYVNjkSl0+sUYf/qghyB/tGKm5D+9bCAHwV4=;
+        b=AcHPcKjBVry9jxKyK4HzNBUXZuZ0RRazIy8ogoIY+1O/GlvG5kqAJua9GxkAsntI02
+         84eeAR7X/9s8s5lUaCo+hHzTkHF4RBUTnWJY9euN1QuNF2e90Zy8gjjcSbqTu3OIvre6
+         fPnFQ5BFMhnLd48k4Z96+jm53/9WCSTYLvFSTnJhHwFCb5ASCweQUiHvyySezhtm3wI2
+         957gS+TwFX6Ql81osv27yokhVNXQkuok4Ps7usewLSV9QNkHqNFv+LhGbMjLJ4TImgTp
+         We2s06MKH5+wokcZQdwcqBtXp17gReRGAtzqIE9kCseu1sJAjws9SuBYuUvZR2ZZlo8w
+         CN5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326609; x=1796931409;
+        d=1e100.net; s=20260707; t=1796326610; x=1796931410;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e6q/wZsW15JiMSY5LsHwC7Eyk5wcqer6J61V1gNUJG8=;
-        b=QQJXp3ZCkAA7G73vovIFswD1v7Se4jyXGKC/5ATVp4h8E2cUeClrXVNgQxALZJxlTS
-         5niWNC0i6ACCyl9PZwLzVXhH2k7ylsgcIcNp4LyPJf3qm1cbxIiliUMAYv/h8rSpJcA+
-         IbgUJSqv1fwPd15cHh9n8Z8GhYjvB/yaO48K4c4AcUbXirib+MMBQmend9NXBvVOD+/O
-         eBt3w0AhCS6gNXUbh/+3wwvOq8F8KAwUuq7qyOFqaj02S/5HjPMsrYfU3aWRhGXGkiB5
-         KHeCjertbZlW1bCbXP1s5CKhi9LpYGst6J+DNCjXxsxRB7jhts+BSMHEu0BwuvDyxHoD
-         B7qg==
-X-Forwarded-Encrypted: i=1; AL+hErFcjSxM4MljMa/6Llxptjz+LwqU+BnbqLQ3UK3PZJSMcp933JIwbMVL15bDu8L5gRArBWbR45zPp+9QzeY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JPE2/mG3Y1MWibz0MvLf0cSMcISXfxeOucyZYiwvLN8m+pKVp
-	K0pmXZwEStDCG5kiSs0wCKUF8X6wgGTHYubcIov37sLpzPc7L+bZ1JEKzcylP733lZqPCl04X/K
-	dxmi3
-X-Gm-Gg: AZFdTZclz8G7ergm3fNKTeOoSIbnqIXEbUavOwqltZxCyy6HRW5bhvPvIHrDauKGnPb
-	J/bKghqrnK0J3lcqKj/AXsCD2COmVnTkhEf2gs3VnkIeFLNfBRxyjvz2HluWTxw346gdHjxj32W
-	bZ8AclEXKURVpvGqUPQOaGPmlZUZpYCtIzfHaWxM29tnt6Nt2P7Ds80POzzNPr6VaIWy65/zcHQ
-	PCq53gpkV1NFXrKtLMzkkxRT4aGDNrMYMtRzXEZX+CLqVPeUHl6B8xt3hSCYFeku8cxLVG5jglM
-	6of5TJyQPOV2b3qQyb2HLzg88zggIfYcddpcpCtP3QohqYGmBTBjk4TUWquzP+4FY4t8JBPZ+2O
-	XrKDfJ5usId7r4+pahnsRHSM/A0n/iKGQUE+VjhmogufuetA07zr8Zig6G+mexIKVz5UAhsMZZv
-	AnAWV85GNYi76ZPxyiqqQtNj0zkfPY8uC8smJ/yv0outw7HMkBwIpD7ayWhNEJsxRPx7h974PJZ
-	jb7fk55zE9dYeAzwlkganzfAink08uJNWZ2jcSszzq156+4KCbfYAfJl5FtWyKkaMbPOW0L2+hv
-	int4rSlp8pPBH2E3nywYLzmGwTMOtic8L4RpYHvxpf7fC+L4AA==
-X-Received: by 2002:a05:600c:a55:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bb889234a7mr843008435e9.16.1796326609073;
+        bh=H/pDpVcMYVNjkSl0+sUYf/qghyB/tGKm5D+9bCAHwV4=;
+        b=m30tGF9qY6IQIHr/Fw0tYR99yEr4xS7aW3ffa58BBAmSaARtBNJ8TNGbcokiDCNBd4
+         yslpyrpa+nP/VXEczFjZrNesDvIGTqsJ38i5ou1eFzvkL+98cUQLYD0F51FZpii3TBpC
+         upxKwfYVX3t/2uRXkGMjfoAG0oLlfxB3Ce0E04seU+5JSxOsPbqJF8Oc3Y75VQ9Th8Qx
+         0t4ITZCHlES+17pbH69UcS8tcXDNBPIrCjgs/xLUd6u8t/0BRo6BYfJtCSKivCjQ4HlX
+         WpDaLVPZsqW+4Eaf20t62AYilHofuE04NfcPXplnNniFgHdbLd4fbysRSu5C2mUmM9K/
+         npHg==
+X-Forwarded-Encrypted: i=1; AL+hErGoTX6uTx1i8hJL2hoM+eGIa3Ie6S1fc4fnI38iuXXrZBdHbMojXp6EBNnOZMp3i9YmvZOzC9mtRqQY/Ao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yKbxtqfsQ/eU/CfDvvGFg51MUB89pwRqc6w3cLMq/YCo3LUZf
+	/IX2CEwgBAAT6+BC7l7sqzvOjJwOkAkDRH4/t4n4u3754kcVx1Z88CeUbygVzXm+ScHfWjpcEPb
+	zSbYv
+X-Gm-Gg: AZFdTZe9oVPBH3GzP23Kbpdi9EAbvjDHeY7Mfj4pIusTQfUv7pTUOWYL2WKCDWNHHng
+	NwG1/yRV/KmNt/2SBuu8bHvZKoStuq9DZOqpg8/Sk8Ad3OhKRQSt7S9bWyUQr1eLYsANIy/C0Ft
+	tn19XrOoHlYwi/3B8IDI78ATVrqYqB9WK+3MTVF0dIOe+MT1F7V3o20GwUwevY0rbaeb/4vstB9
+	ZGgKlSuYBiYZ2G1stcD3cKU84I+11k2bl6O9E4J7yZnoivg/UP7X5AsfAmpJS6JDsO5TU+r8uQ4
+	J2msI6pEN3aM96F0zG5dEIWaysA28VQX1myH/bL87MzR3HbwEM14XxuRU4zZIVbxKtiBEwskSNT
+	Yzu6b0SYZ2ST1qK2vVtiIDK06fpC6zGuOQfx5CCE791x18/ePcHJkcLABe8Zk6mS4twCuj/QWr8
+	pSxtaoL1W4CP6r/eaPHi+gx9FqkQjI0QJxPNwgtzUVaHsG3Dqh+jm2vj2Rrcw6p0t0g6z0c9naA
+	oxG+xDm2fO3UIa9U9V8aboQu8K+g/9aUfuKdojRhSI8FHKdb11hxW7xkGTEuBkflpHk6XKZx6wb
+	8mux+x2AKSLkQF2CQ9vn7R7cGbQIeQOA4tVpnx+btCVM5/+gaA==
+X-Received: by 2002:a05:600c:46d3:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bb888097b0mr928317125e9.9.1796326609855;
         Thu, 03 Dec 2026 11:36:49 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:36:48 -0800 (PST)
+        Thu, 03 Dec 2026 11:36:49 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>, 
- Leonhard Hesse <leonhard.hesse@bshg.com>, simon.holesch@bshg.com, 
- Valeriy.Yatsenko@bshg.com, linux-amarula@amarulasolutions.com, 
- michael@amarulasolutions.com, David Airlie <airlied@gmail.com>, 
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
-References: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
-Subject: Re: [PATCH 0/3] drm/panel: synaptics-r63353: Sharp LS068B3SX02
- fixes
-Message-Id: <179632660838.1541542.10856268164617313064.b4-ty@b4>
-Date: Thu, 03 Dec 2026 20:36:48 +0100
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261119-b4-ana38407-v2-0-bddc251bd43f@dxdmail.cc>
+References: <20261119-b4-ana38407-v2-0-bddc251bd43f@dxdmail.cc>
+Subject: Re: [PATCH v2 0/3] drm/panel: Add Anapass ANA38407 DDIC
+Message-Id: <179632660915.1541542.15287340253369873833.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,26 +110,27 @@ X-Mailer: b4 0.15.2
 
 Hi,
 
-On Wed, 02 Dec 2026 11:04:20 +0100, Dario Binacchi wrote:
-> This series aligns the timings and the power off sequence of the
-> Sharp LS068B3SX02 panel with the ones used on the BSH products.
+On Thu, 19 Nov 2026 20:01:11 +0100, Nizat Mikayilli wrote:
+> This series adds a driver for the Samsung AMSA10FA01, the 2560x1600
+> AMOLED panel of the Samsung Galaxy Tab S9 Wi-Fi (SM8550). It is a
+> command mode DSI panel with DSC, driven by an Anapass ANA38407 DDIC.
+> The binding and driver are named after the DDIC.
 > 
-> Tested on i.MX8MN (BSH SMM S2 PRO).
-> 
-> 
-> Leonhard Hesse (1):
->   drm/panel: synaptics-r63353: Set the refresh rate to 60 Hz
+> Only the 120 Hz mode of panel revision D is supported. The init
+> sequence comes from the vendor panel data, without the
+> brightness-dependent gamma, HBM and ELVSS writes. A fixed delay
+> replaces the vendor's wait on the TCON_RDY pin.
 > 
 > [...]
 
 Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
 
-[1/3] drm/panel: synaptics-r63353: Fix the last line of the display
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/e3dd92c806fec753dafada1aea60008460cb05b2
-[2/3] drm/panel: synaptics-r63353: Set the refresh rate to 60 Hz
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/bec8a39c855357393953ef754bb430f4e578802a
-[3/3] drm/panel: synaptics-r63353: Fix the power off sequence
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3979ad7d3c20448f7f38c1e78f33dcf7846413a0
+[1/3] dt-bindings: vendor-prefixes: Add Anapass
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/e958fa197d5a5c60ace67aa0aa5cd5cae8d709b1
+[2/3] dt-bindings: display: panel: Document Anapass ANA38407 DDIC
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/175aac4cfd7755679732b78975e196ba1ed1b63a
+[3/3] drm/panel: Add driver for Anapass ANA38407 DDIC
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/ca92eaa7e716b907be6d989a8c4d4e67db04b1f3
 
 -- 
 Neil
