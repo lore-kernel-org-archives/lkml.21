@@ -1,134 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313680;
-	b=bcTbFNP+5SgkotCbvDmScgK6QlmKmoW7IRoIf6QEqV6xV9LiZWfToOXK/IU5DBfBizCe
-	 TA8ZAVG4ecCDdNZE9oaP5q4BqNvTmtfJJ6eMfTMeBYUExRtP5ejK8XcnPQXauxSO9K+9n
-	 pe0kUSdwJCjpTjsvSZp9JyvxKtnv4gbLNdz86+1KhQTe8f9YJvs31O/vTepu6ftAm+pb9
-	 8Fe4t1reS5T67jDgT8KiphVtx4yWlLHt9xqX2O9hk37ID3Cxe67swBR+UIaPvHjIWHOkp
-	 UNI72Tm6/fZ5kCRtQboGAhffLVWVtyYA0ugJFBbkmQThndq4TF9BaDuwHL6/CjeflDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313680;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=YSHEnPKNbxUpiuxiZwJvYr3STajU8siEzU7RCjKK6q8=;
-	b=KtLona5ToBFpVJNN6Nu7wyZRP84astxTTiA+2Js81l0faXXBpWNy9eho27fq2HBuT7Fd
-	 uJfCcAsMpXXOv945hJxFL9mgbrsacIu/3WHxruamhUvTZtKAXCTtjeciB1OBtQtwN+83l
-	 vHEchEozepbSHt7KXZlh0D4Q386MzMkbLFoqrMrbrikoC0HOzjSqHJ6MkeCHOyo/jw5d7
-	 kfl+l4LHGpiFX6YFnwkwp6/fQCGwY0O3VV//7JwxXasoa9LDTS2Vq2v68KvRRiAOnREfD
-	 kemtDjSRwjF+vJuT/VbdZc0crR/MpulA8X11Os0n6El/1quuVhmf0G+zVG6jMMq40cQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HmrFxdNO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796313724;
+	b=JvyZzBE8OPbviX+1XE27AHQUzNsKXhhFgNSkTrngf8sh56h7QxZQTEFloeUs3MuIYu1e
+	 9yW0VVZ9J7ymrV78SweSTaeTnTu4iSLFsSctrTmQ0jUeW5ypMeNuDtQpoTU8RKiKRpM8t
+	 X6f1t+B/+ym2V2yc2F8L5ddaJ2D4OBUgpxWeo0YCyPyVu9Lo1QdND6gAmRbquWtREIUbU
+	 tLSf0jmKZe0KZbIxoFcjDhxlkbqAUyVMsEc7p2pws18LJXj4XEOSAIqCkZ8PTwpmAdNe0
+	 e7AHiiHNuj/ZTA/3RSE8Abn/2VO76D+RQnkDG4brlqKUtJ54UR81fCJ4S6IZU2+7xxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313724;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ZDQqNx1iZ+6l/LykX63jAQTw6ACeEx56BJXH0p0cnDA=;
+	b=TJmYI5T9Pvrxhb/h+AGHRex1HQe4fgw0E5pbmeaFzEsNd5siEvgfzR4lZmM8vXeVhsri
+	 DOxmvg04rqT+P4RIJvq/VFcmV8j6E/AgdrzuOPIpp+oq7YEySXJ2P3Zi3EWWNdMaJ6TbK
+	 HT1Ck4zV9PtWrwkwaD7sS0c2PsTBFQgDlv63SmvZX04oWbCxD6Av9p0A+H7its2Jvq8YQ
+	 4sGYNUEG/bcwjQIiZE1foVa/vAd1vylz8jS+92ln24RMXGaYEjGxgzb3G6crX24n24+nn
+	 hTgQ8EWDGj7kgd+HJzbMGD9UzHSGIlkXMO36TjxxHCQEkqY5ltKFI8nmpbakltfB5Xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rkt1XyZl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TeIuFKXA;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68412606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68412606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB02606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:02:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB02606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HmrFxdNO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796313680; x=1827849680;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=vX8tuvNVxeCblPQTdXycYK1gYhVVZFHakb9jmYsYMJY=;
-  b=HmrFxdNOyJAW6UuHf0UTsjQN0iXec+ZCXcxVW5SCShPAbsgxIQYddZTl
-   YUWioX4bCCMkJMVVAH4VsapCw3659ou82oGW7E64kFRNx8dmZ/njx/eTC
-   4gJm9E94NQTNwM0A1a6zoZdQgcukhXUsZ9rnYZu4kQiHVmXp3opbx31J5
-   z4t0xmBsV5a5NQBPKTFfSpBVPwYMfrxPkDeSKf4AQAjUXhRkZ+/UD24tO
-   uFOiUUkl+B87ccnKisho8by78KmFw98Z5/Jfgwn1GAduSNYBjZZu3ggOM
-   H+w/lN1TRymVio9+QLdyzEuxjGAAypwhz+nzf7YMKDDXaCYCdtNOOarU1
-   A==;
-X-CSE-ConnectionGUID: uO2TO0I7QP2Qx5Jpa4yzyg==
-X-CSE-MsgGUID: iTSPP8G2TGqaDMY14VXmsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="19917"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="19917"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:01:19 -0800
-X-CSE-ConnectionGUID: Jyx5NVQTRfudHj1l1u3tqg==
-X-CSE-MsgGUID: HevVxOhoT/SWJcYvlS0ITQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13643883"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:01:19 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 08:01:17 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 08:01:17 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.21) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 08:01:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Dd6N9tNskP+2zViDVhuR7rJM0DbxTplxTn9dsdawhnJHoG341wuakLE0pS5kH2kBA2GAaBE61bO40Hltu7F/MiQymso+Oln7hcDzOtHUwuEc0rcr6xOE1zwGm6554QJ2YUCejptgiOWp/SPm1uR6aXbUe+mUoc1D8LiMBAlqvjHlzL2TcAyfuheRQl0huBAotf2x6fgIOCD1ihwXeUnOwJPO/rPY2iWnYurAYj1CjC8t82205Ix7PzTh40uYMdE8tkbxUxe4mrdO90eAVQRlc7q9OgULuDlNUuO2t7mr3EzDxiwBbH0XTYGdp5WGhlz9JH1JvXfzurw8huCeTIY+ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YSHEnPKNbxUpiuxiZwJvYr3STajU8siEzU7RCjKK6q8=;
- b=T4y7+5JeQ+6JO/hVu6BrCYq5GIDT/smGkIG3oDFTSqeVSTjVemwUPE7LFXpxQjh9VS1BCmyRnRvb/NaKPZkSXHCbpHD4dxoYLy3oWQtYzx58UJD5ZkRmQPDwpA7lCN+ky0mE4Ry5b9OMbz+ygkB5wDXrXhPRQf70f54s8WvyxadTraoQREn7Ol5K/v/H3A11eZmqK17l1higib41puS/mt58opqnEeYiLbOdRwhLK1CVyIjPv76DIths//sjkeIyDP+qpl5ssR0rOS5E9drJ3p/ENOjWFkYnz+2tgbVM8dk0gzONvd9X8ayBEQtt8xZtYqwFBqfbdzyAZ2VA4gmzMw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
- SA1PR11MB9825.namprd11.prod.outlook.com (2603:10b6:806:4d7::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Thu, 3 Dec
- 2026 16:01:10 +0000
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765%3]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 16:01:10 +0000
-Date: Thu, 3 Dec 2026 23:50:10 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: Reinette Chatre <reinette.chatre@intel.com>
-CC: <tony.luck@intel.com>, <tglx@kernel.org>, <bp@alien8.de>,
-	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <babu.moger@amd.com>, <hongyu.ning@intel.com>,
-	<chen.yu@linux.dev>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v10 05/12] x86/resctrl: Parse ACPI ERDT table and save
- CACD cpumask per RMD
-Message-ID: <axGPslzxHaK9yRKN@chenyu-dev>
-References: <cover.1793864720.git.yu.c.chen@intel.com>
- <f99fa409c6df92c54ce5a76f698154162b6a4e45.1793864720.git.yu.c.chen@intel.com>
- <cf2fb9b6-ff03-4e03-9a7b-e9ff4ceae190@intel.com>
- <awhF4HnnKJDEOSIj@chenyu-dev>
- <f788fa55-9a13-43ad-9456-bd0e4577b119@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f788fa55-9a13-43ad-9456-bd0e4577b119@intel.com>
-X-ClientProxiedBy: SG2PR06CA0237.apcprd06.prod.outlook.com
- (2603:1096:4:c8::20) To DM4PR11MB6020.namprd11.prod.outlook.com
- (2603:10b6:8:61::19)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rkt1XyZl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TeIuFKXA
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Fn7M11839002
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 16:02:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ZDQqNx1iZ+6l/LykX63jAQTw6ACeEx56BJXH0p0cnDA=; b=Rkt1XyZlzF+RlP0o
+	3mfuQHoJwV0bQySOjTivuaWp/nwEIM/u7HWB/I5Y9P5NzrlwbgAmHfXJoVCH8l28
+	Tsc9J/LVV4jVY3Zp5xFFUa2VE/MmQU4N+kteWkVlV7aBu5SNLB3YKFRcbHnMf3c0
+	k466+joaAvfHtoVUplZ0AX/sbsYmaoaiHkBo1SZEuBxbUzf1aVoloXvNee3/ReDm
+	m07DGwyQ1sI8bjmMdGB6UmQZ6C/CNpTWEYJJ3HUYiY2V2F5GIjwM4oF81z7jom3u
+	rv2+Fn7hDaum1gzJIrnlJBvPtimlq3xNuMJlssxFTKA8eWni/XxViovpC662OtM9
+	n96U5A==
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jayjducu8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:01:52 +0000 (GMT)
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67c58f18a42so26173087d50.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:01:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796313712; x=1796918512; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZDQqNx1iZ+6l/LykX63jAQTw6ACeEx56BJXH0p0cnDA=;
+        b=TeIuFKXAsBT07FRXipixUsOZAH+wJ48YtGVvtEqtX8IXoGcBsWkzAYnVOUHqJkuw1n
+         md+eHk4xmHP1+2UEJfp8xcKduxEEmCnkwB0eNwRSwhV5gxdEiaYwpnpAzfYhylCF97/U
+         FC2kecwsKk0EvlPHsjqAIl3kBCGH/MRefm7cw7KD3QnxYBbL7LAlrFWd1M56bpuuUIHV
+         cjz2BeN4QtuJjd+12IqPZyp3GNjwGLnkyzUs6TdIzPHuj1p3y4s3p2wOrx0GxmHHUsuv
+         4OPXJdI4QnSetG57T1+Z0hZOmoLOyLzyQfFaBqnyRAgLbqB2mTyqVC8fdWBxLHzUwWUN
+         X1NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796313712; x=1796918512;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZDQqNx1iZ+6l/LykX63jAQTw6ACeEx56BJXH0p0cnDA=;
+        b=AT0+s86AoAmv46jTNS05/mOTaQcUNjE2WM9hYyJYREI0p4C5xjO8LDpIjwrt5Knyax
+         n4IgGD+6/e17okshEaMvEORuMLdekMt5dro5O4fWgPMZWeU1clKLZJ45F9Vgjdwk0EsP
+         fYzA29vC0iI6KSKY6gLf2lxh8UnV0l3ujZwEa2UjI1le4hoREaZ+Cz6YtNhoFnMSCWd3
+         MqujLxGFtYcrbo38z+0fUZO6+2CW0Vo35taXP7r+G8R5tX+n+dnXMPSBBgGtULCWxDVx
+         RkoeeBeutrn4cfrhRFHGFqA6/pN/t43pokhj9WonxHUm2PlPVeAqfjqJfFjii5guIvlm
+         4GtA==
+X-Forwarded-Encrypted: i=1; AL+hErHUtSIqzi9WPLUUsqXshtVoowyoVBEpCUBYXwbIA8PSAWD9PxUEhhT6DJXxhUHQcAnZd8Wx/By6TsMX2qY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8y1MjerPWoxgtJVgh61/5AIIBHHcsC6bPhKmTeqz3thCS0DocS
+	++xa2eA+g58zwd+vgt1WMu9zavKqN6shkuJy7EcDay51EHmQc9r6zEM2DKP10MOXPY1UcBkaZw9
+	YsI52BHNnqeRYz49FDR1ZOUcTzw0ClWHNCeKIijjQtNAzO4W0/FHNuj9aHqbFZ48AzAU=
+X-Gm-Gg: AZFdTZcJnuVihldXc0qu5+RowN6gW/vJqbv2VMn5mGRzSPWqn7DmFgsnkk+OLSEj7HY
+	wxZzrVGK0psRyDPcP2ettzMrZ9wS71aoKSbAO+21eo1hLCOdPjV5Z24ymMTrj5nZfJmDyRPVRoe
+	aMgyFpYebl1iBQX6DnnQiPn6aWWncn7zbJwkxFnl+jLh4T0gg4IrI/1KpuCLm+HXleUHj8WDDBY
+	3lRUx8KlgxgUQSKPLbFtb2MlrD73A9Heq7f4XD+zuTGI72s271dtLdaX59zLpVYMZWJFCNE5m8x
+	Yv8i0vpFWy4DxwGe0iTCWFFMlaOVbvn+DNpI+95v6mgow7rnlTMeJ7Z4FPWHqM0RhtVKOdKJMNz
+	U46NQVVMkKfwekzya5JaOBE2guK2fgT4PFA93dh8V+BGYzDMA6kPP/yP9U197fl4cWAgKpiOK5X
+	WpWubUT+MBEpg=
+X-Received: by 2002:a05:690e:43cb:b0:67d:a6fc:6bbb with SMTP id 956f58d0204a3-67df44f65admr9337651d50.87.1796313712094;
+        Thu, 03 Dec 2026 08:01:52 -0800 (PST)
+X-Received: by 2002:a05:690e:43cb:b0:67d:a6fc:6bbb with SMTP id 956f58d0204a3-67df44f65admr9337611d50.87.1796313711626;
+        Thu, 03 Dec 2026 08:01:51 -0800 (PST)
+Received: from [192.168.1.35] ([85.196.172.179])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm86818855e9.10.2026.12.03.08.01.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 08:01:50 -0800 (PST)
+Message-ID: <19e03bd1-7532-40cb-a751-b01b930b7073@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 18:01:49 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,280 +116,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|SA1PR11MB9825:EE_
-X-MS-Office365-Filtering-Correlation-Id: f841b236-661f-45e9-f79b-08df5156a5d7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|5023799004|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|3023799007|261022105027099003|56012099006|261026140227099003|10067099003|261026121527099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: KEskPbYm7WaycuXNkihDstxaQdv0tL3M7KhVJuZBzmWmkTdTclpwGtns/EkYVPPl2EUb31S+0FYGJ0jxrt/Hzm5u/99FVW1ETnNE0JZFLAlZCPBwDBAPf8DXkaQfpD77LdesNvNlscA5Ol8NRhCIJk+nZOpDj6fKAOgg/qkyJzo5orz87i9JXSsCVutNa8qc0fNF/ILD0UB6GNkzELhWy7l6lYoP2/XgOZfc8xjtO2AL5WQhAnLeccxkXy6sW7drRKwRojAcAjT1e0vtaFr8d/OjHst3PRWawye6t6nyNgNPRn4LzezWHvNzX3MkA2DoNrkXe4dV+9ugbJgjJsQXoD3M3BSp3FxnhnXBKsJ9ai7iCm7ICCxSBIlNQRBi8PsWsoTLHy48u8KVV9aLBfe+L3oVSVX0iMTix0fTtBVqXZjTMWxSaXdhxSMVFwnjkvqVVu10eJ+OOX4c1svfGrTY/TezeH1zWdwKTZMsCuIqa8jH2tVc816vloxgSYiCTeaTHCcvKp7ckQa2RoovK4+NIGDnmmtV2f0e7MBVi7w2gHVNG8agabn8pgSn4100C7WJlL1ykm5MU6/dGK9x87IUynj6GbV04Q8GlRtLk4U648QAfyXIFjt7USnR2qT9wzTWXUnzuyXDfIkyyDFCOWkn+LOOIQs74awqX7HFpKDGgBQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(261022105027099003)(56012099006)(261026140227099003)(10067099003)(261026121527099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NrcqYhQud1enmwcoaLiExnqymGPK3aBDUp3NS9jcxHrORG61aZgogVJGdPE/?=
- =?us-ascii?Q?P8FOcw2MpIC9wSk6HS8DHlTwb4VIxBuvlgw2iiMsCG6jWeah4REF0sJKpwv5?=
- =?us-ascii?Q?5mAeQNqmrz6sElja94pcPZ/WkIYB6jg1kMptE3B9cd3tPQ1TBSM5K449iRAk?=
- =?us-ascii?Q?4BiHOsYItFY/W/vgAGecmlH543xYI/kdJ+uLHGQYXQrzMaG77QsJ/YPyQ/Td?=
- =?us-ascii?Q?r1+z1+pOXOHg2xWEkfj9BEgfMG3dBmRTnaoa6pH5uAfhuDgTX9Nq0KeLi0mM?=
- =?us-ascii?Q?v77qxLyfTKbcM8QjcTClfYTbPWK/sR8DsNSQOrZOYkJePM4fB2bAe3bbUi4m?=
- =?us-ascii?Q?CqvgSjbsu8MP+p9ZLxOPPtnRgR7JOC4IOtjHEBoR7vBQ0KCSfXVXBxm3j3c+?=
- =?us-ascii?Q?Xj9w5RgwuxSSlhXmbRNGq+hWhgrqcl8Q3IQiyWFXYRBN5IrJpfJ+rdba+iAs?=
- =?us-ascii?Q?O63GC87x4uksoh4z79kV1ETlgEPie5zemokNKzfROHgko7TTO6r6bne2f8FP?=
- =?us-ascii?Q?amPBT7EjoUzY/Guj6gDVme6GdliotHfCF40wt1XqXO2YcwOJrJI8zkYswrwh?=
- =?us-ascii?Q?P8l2Rl09331Zs6TXD5MuH8WkgXf4LJYuiixVLFBG+xHpd9461MSZXW6hvpSc?=
- =?us-ascii?Q?jl78Z4f+6eqWYF1ZMAdjYvkrqS9n/S8j45BOJCDYMwfxkB6H4NHK5I523YDd?=
- =?us-ascii?Q?L1JiKUds99vH97Bg+aqWdKWLmRtFHOOevncZ+UAVkprIbGWU+dPR6z5UgstQ?=
- =?us-ascii?Q?NUQwPQa+xF/Q9/ffy20HlzIMeEjVIXBPhusfDC+BS8mPlibgQ7IR3dMRqMu3?=
- =?us-ascii?Q?LR6ej+H+SpXlWLpC1A4R51kc1yYY027c8g+bFXVlR63luwyNMcNs18Pm0o7t?=
- =?us-ascii?Q?E4SRYFZhgSzCKclls192ibjdVMQlyLArxdHL87j3knqdF9mYiXSb9B0iW4lT?=
- =?us-ascii?Q?qHjlpIb3ogpJfKerTavifWut0brZAeLhtxanfSypz4LjR+nPtoCLxExf8NWe?=
- =?us-ascii?Q?m1+LHzCubGhvh03OEk6BV9aVOYiQSzvdQDqk/uZeLrFtCZgLEL/hxSpsQ3cu?=
- =?us-ascii?Q?SY9iE0de2BTcF+JGr4SdUUkm66a0wT7oYygbDIRXW8+r0t7IF4MkJ08Gi+Of?=
- =?us-ascii?Q?83YtENYuFKNvZ6cdADx+TGDA61UEIBxxAiyOrLJc2/LWho5hsd8IgKciNDvO?=
- =?us-ascii?Q?OT7TmYqqkg1xwOBxJYCB1Z41zyOxa/J0tRxcvOOwpu8FSDeCkDKN3pkyfGRN?=
- =?us-ascii?Q?EFvY+onUlUhWYiUxv4UK6iq8bvIuuVk4XdpwwfS/oNZbcdt23R62sCgL9BcR?=
- =?us-ascii?Q?w2XoEJ7y1YLGqQSvdbRlATHWGU7zrt1ER4RPofskOlFqJ0Ks/S19m46+Z+/l?=
- =?us-ascii?Q?vmF5Lq3FZqX4yJycl3zid87v01Sx1+QixOEirWKCaCDWhMm8snXPh1cDyZ5G?=
- =?us-ascii?Q?XEuPGsddpfMZ4wpwkDpodsFK+Dvqq1WfIFatmOcVQYrp9LJx0EHw4guGYcrH?=
- =?us-ascii?Q?SpPZI6dTj7hpaokeev8LhUqlK7jJN8l5zSbtFPNLqfzJFD5FJbYp9LDSZAKW?=
- =?us-ascii?Q?L1lfgh4LQUgQg5hDB9TNwb0nILSMOgU98ELjvm2LyHek3jDWSW7jk8pxN48y?=
- =?us-ascii?Q?M9qwUBJafWqKKOtMefzMUnr3K9ZJ93oslihRnUi76hNxvYcF+Qvvnojxiz5P?=
- =?us-ascii?Q?Hk9oxJH5vFH34yzqG7FO6KcXoVa1jXwnJYTTWvL+PsDxUDRNifBBCxmGrzdh?=
- =?us-ascii?Q?lDoiGTdUAw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: hVlxTPprG9Us/sUIrlGkrnkMlMIBfJHzzk5iiYTTjGu3MHSQdIrzFXYXkjph8UQOQrs8uShz7DSoVHQb9oizSjeRyMnhPEyqNIrmHp0JjJ8aHawLvFvD8l7d4oqsyo6gv1H73XNvFvzKH0jL3fvgbcXkVtx14COTOzejGOatJbAfsqAbd0RBsIeXaEP1ysy4vhXaUYcMcDODvxrDAKE2mplLh5JBwiscNk1RLfMzeCMSXTppeZcvrNw9HddZMq51jN2U14iPzmwINDHUzDGxtOv+NZrmG16tAPu+3RtJPN/c0RkYTXfS3bAx/feRdyFIFyJCgArzzvvrwqZ+XHGNiA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f841b236-661f-45e9-f79b-08df5156a5d7
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:01:10.4877
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: d9XSRCEF00T+Cc2w13ZwQy8vOLIw5YNJeNx0DNWushBFqJfEQqJB2toYg8i2v9BiuSIvrPdkKqz9QhG4foCPhA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB9825
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 03/12] media: qcom: camss: Add streams enable
+ field to camss resources
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Cc: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        linux-kernel@vger.kernel.org, Hitesh Patel <hitesh@ebytelogic.com>,
+        Atanas Filipov <atanas.filipov@oss.qualcomm.com>,
+        Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+References: <20261125182326.2767771-1-gjorgji.rosikopulos@oss.qualcomm.com>
+ <20261125182326.2767771-4-gjorgji.rosikopulos@oss.qualcomm.com>
+Content-Language: en-US
+From: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>
+In-Reply-To: <20261125182326.2767771-4-gjorgji.rosikopulos@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: VogT0MeJ6ZleDqBbwyWCcFdEV5pB43R1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfXxAwZN2bO5dsW
+ kjWW/xaxhNK+ZxLkq0+nJvCwwihsMBpj17RlEZbU3UidOT/pnsz9EclxI12ot3dfSDBlXgqz3GM
+ 0MsnhJtnaK+8eW/i38Jdghi2ETgzqeQ=
+X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b119270 cx=c_pps
+ a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=Q/e3f29T3Hw2hnAEzBPF7w==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=gmv_cWQL6D0Jf28gQFwA:9 a=QEXdDO2ut3YA:10
+ a=nd2WpGr1bMy9NW-iytEl:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfX1Mp20UMkG+4j
+ XSQ+FLfoveNk42Rd/LzJ82c5rHbbRzYpys1h2A46bjSEVu/vhwRakdMSI1rqgNzaRn663xA6Ybb
+ V+hMNNGIQ99OE0TQ28pfK8rzxFLdsEYIT/lTXtKaJri3IUDE1FhyVcalMfzhr4tjz6wFAeVVoeF
+ X7I8l4qbnZCy0cQEo0fNjd8Y/GSCI+HI52/7HVMU0EIwBx7LmO2/ArLNb6LtDK+3utYkcC/VPY7
+ ayyIfZjZF5bc2yjK3xcqdF2uyOBlvd8kqDkGPgagUjOr+IsMbciz4NPh73eO/Wxkx2Jci4MND6u
+ LyniTcTakFS9Jm+Re9IZnTtDT4NE1axt6V9MmDlyL+N6JU2scLstmsQC+XdmWUrtLub+OpXXbmK
+ 7WubHucbyc4xraC5bnx2s3P2zZ4enQ==
+X-Proofpoint-GUID: VogT0MeJ6ZleDqBbwyWCcFdEV5pB43R1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 spamscore=0 bulkscore=0 adultscore=0
+ phishscore=0 lowpriorityscore=0 classifier=typeunknown authscore=0 authtc=
+ authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2611040001 definitions=main-2612030062
 
-Hi Reinette,
 
-On Wed, Dec 02, 2026 at 11:12:26AM -0800, Reinette Chatre wrote:
-> Hi Chenyu,
+
+On 11/25/2026 8:23 PM, Gjorgji Rosikopulos wrote:
+> Add a per-SoC streams_enable field to struct camss_resources, used by
+> subsequent subdevices to select between the legacy s_stream()-based
+> pipeline and the V4L2 subdev streams API.
 > 
-> On 11/26/26 6:44 AM, Chen Yu wrote:
-> > On Wed, Nov 25, 2026 at 11:04:38AM -0800, Reinette Chatre wrote:
-> >> On 11/5/26 2:08 AM, Chen Yu wrote:
-> >> ...
-> >>
-> >>> diff --git a/arch/x86/kernel/cpu/resctrl/core.c b/arch/x86/kernel/cpu/resctrl/core.c
-> >>> index b5a86e5aa4e3..2b9a13be5975 100644
-> >>> --- a/arch/x86/kernel/cpu/resctrl/core.c
-> >>> +++ b/arch/x86/kernel/cpu/resctrl/core.c
-> >>> @@ -1018,11 +1018,18 @@ static __init void check_quirks(void)
-> >>>  
-> >>>  static __init bool get_rdt_resources(void)
-> >>>  {
-> >>> +	bool ret;
-> >>> +
-> >>>  	snc_nodes_per_l3_cache = snc_get_config();
-> >>> +	erdt_init();
-> >>>  	rdt_alloc_capable = get_rdt_alloc_resources();
-> >>>  	rdt_mon_capable = get_rdt_mon_resources();
-> >>>  
-> >>> -	return (rdt_mon_capable || rdt_alloc_capable);
-> >>> +	ret = (rdt_mon_capable || rdt_alloc_capable);
-> >>> +	if (!ret)
-> >>> +		erdt_exit();
-> >>> +
-> >>> +	return ret;
-> >>>  }
-> >>
-> >> Looking at the solution as a whole I do not think that this enumeration is
-> >> ideal. erdt_init() sets erdt_enabled irrespective of 
-> >> erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC) being true. Specifically, a user
-> >> may boot with "rdt=!cmt", which is the only ERDT enabled feature, and that
-> >> will result in erdt_enabled being true but that does not actually mean "ERDT
-> >> is in use".
-> >>
-> >> I think there is a real problem because of this when looking at the CPU
-> >> online code that gates the domain binding and configuration on erdt_enabled.
-> >> If I understand correctly a CACD inconsistency drops the CPU out of _every_
-> >> L3 CAT, L2 CAT, MBA and MBM domain, even though no ERDT data is ever read. 
-> >>
-> >> This looks to be a recurring problem and so far the solution has been to
-> >> add additional gates based on erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC) at various places,
-> >> but I wonder if this can be simplified by changing the contract.
-> >>
-> >> Instead of erdt_enabled meaning:
-> >> /* True when the ERDT ACPI table describes at least one domain with at least one CPU. */
-> >> could it mean (something like)
-> >> /* ERDT is in use */ ?
-> >>
-> > 
-> > OK, does "ERDT is in use " stand for:
-> > 
-> > At least one ERDT feature in "MMIO-based CMT, region-aware MBM, region-aware MBA"
-> > is enabled on this system?
+> Suggested-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> Signed-off-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/camss/camss.h | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> That is more accurate, yes. I do not know how you intend to use this list, if it
-> is just to replace the existing comment it may be something that could easily become
-> out of date as new features are added.
->
+> diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+> index 7564a7c46fa2..621ea2e3eba1 100644
+> --- a/drivers/media/platform/qcom/camss/camss.h
+> +++ b/drivers/media/platform/qcom/camss/camss.h
+> @@ -121,6 +121,7 @@ struct camss_resources {
+>  	const unsigned int tpg_num;
+>  	const unsigned int csid_num;
+>  	const unsigned int vfe_num;
+> +	const bool streams_enable;
 
-OK, to keep it non-feature-dependent, let me rephrase it to
-" True when ERDT is in use, i.e. at least one feature is backed by ERDT. "
- 
-> >  
-> >> What do you think of changing the enumeration to something like:
-> >> 	get_rdt_mon_resources()
-> >> 	{
-> >> 		...
-> >> 		if (rdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC)) {
-> >> 			erdt_init();
-> >> 			if (!erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC))
-> >> 				erdt_exit();
-> >> 			resctrl_enable_mon_event(QOS_L3_OCCUP_EVENT_ID,
-> >> 						 erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC),
-> >> 						 0, NULL);
-> >> 			ret = true;
-> >> 		}
-> >> 		...
-> >> 	}
-> >>
-> >> Wouldn't this simplify the enumeration and subsequent domain management? For example,
-> >> with ERDT established by the time monitoring enumeration starts the values for RMID and scale
-> >> can be returned directly (since they have been reset, if needed, by erdt_exit()).
-> >>
-> >> I understand this ties erdt_init() to CMT lifetime while ERDT clealy has bigger plans.
-> >> When the ERDT scope expands, so can its initialization.
-> >>
-> >> ...
-> >>
-> > 
-> > I agree that erdt_enabled seems to be independent of whether the system finally
-> > decides to use ERDT - for example, rdt=!cmt will leave erdt_enabled = true, but
-> > the system does not use MMIO-based CMT. The root cause is as you mentioned:
-> > erdt_init() is unaware of whether the user wants to use it or not. Although moving
-> > erdt_init() into get_rdt_mon_resources() and clearing erdt_enabled in erdt_exit()
-> > if the user does not want to use it would be doable, the code would have to be
-> > adjusted when introducing region-aware MBA/MBM. After all, erdt_init() was supposed
-> > to initialize ERDT information for all features, and should be called once. Do you
-> > think it doable to move the erdt_cpu_has() check into erdt_init(), rather than
-> > moving erdt_init() into get_rdt_mon_resources(), and invoking erdt_exit() inside
-> > erdt_init() if the user does not want to use the feature? After this change, we can
-> > remove the erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC) check in erdt_get_cmt_max_rmid()
-> > and erdt_get_cmt_scale()
-> > 
-> > +static __init bool erdt_in_use(void)
-> > +{
-> > +       return erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
-> > +}
-> > +
-> >  __init void erdt_init(void)
-> >  {
-> >         acpi_table_parse(ACPI_SIG_ERDT, enumerate_erdt_table);
-> > +
-> > +       if (!erdt_in_use())
-> > +               erdt_exit();
-> >  } 
-> 
-> This looks good to me. 
-> 
-> I agree that the erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC) check in erdt_get_cmt_max_rmid()
-> can be removed. Even more I think erdt_get_cmt_max_rmid() can now be renamed to
-> erdt_get_max_rmid() (with its function comment reworked).
-> 
+During the internal discussion we have decided to use stream_api by default. 
+This means that no need of additional flag.
+The v4l2 is backward compatible so everything should work as expected.
+We will need to test on all platforms we can test and most probably
+ask for the community members with old available boards to verify this patchet.
 
-Agree, it is shared by all monitor.
+~Gjorgji
 
-> I do not think the erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC) should be removed from 
-> erdt_get_cmt_scale() since it supports that the function is CMT specific. Could you
-> elaborate here?
+>  };
+>  
+>  struct camss {
 
-erdt_get_cmt_scale() should rely on the X86_FEATURE_CQM_OCCUP_LLC check, because this
-scale is tied to the LLC occupancy calculation only. Using erdt_enabled alone can not
-decide whether ERDT CMT is supported.
-
-> 
-> One difference between the two proposals is that above will parse ERDT tables
-> even though it is already known at the time that ERDT will not be used. If user
-> boots with rdt=!cmt then ERDT will be parsed and then immediately torn down. If
-> there are any ERDT related messages printed during parsing then they will appear
-> in the logs while ERDT is never used. 
-
-OK, parsing the ERDT even when asked not to might confuse the userspace.
-
-> 
-> One option to deal with this may be something like:
-> 
-> 	/*
-> 	 * ERDT can only be used for a feature that the CPU enumerates and the user has
-> 	 * not disabled. Keep in sync with erdt_in_use().
-> 	 */
-> 	static __init bool erdt_may_be_used(void)
-> 	{
-> 		return rdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
-> 	}
-> 
-> 	/* ERDT is in use when at least one feature is backed by ERDT. */
-> 	static __init bool erdt_in_use(void)
-> 	{
-> 		return erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
-> 	}
-> 
-> 	__init void erdt_init(void)
-> 	{
-> 		if (!erdt_may_be_used())
-> 			return;
-> 
-> 		acpi_table_parse(ACPI_SIG_ERDT, enumerate_erdt_table);
-> 
-> 		if (!erdt_in_use())
-> 			erdt_exit();
-> 	}
-> 
-> The cost here is that the two functions always need to be kept in sync.
-> This could be supported by a helper but with only one feature it is perhaps
-> something for the next feature.
->
-
-I see. With the above change, it would skip ERDT parsing if none of the ERDT
-features is supported or none of the features are requested by the user.
- 
-> One issue that remains seems unlikely? When more ERDT features are supported
-> then an issue during parsing of a user-disabled feature would impact all ERDT
-> features. One option here is to move the rdt_cpu_has() check into parse_rmdd_table()
-> so that the feature specific table is only parsed when the CPU enumerates the feature.
->
-
-If I understand correctly, what you mean is a case like below.
-Say ERDT later also backs MBM (via MMRC table):
-1. The user boots with rdt=!mbmtotal,!mbmlocal.
-2. CMT is still wanted, so erdt_may_be_used() is true and the whole
-   ERDT table is parsed.
-3. The MMRC is broken, so mmrc_init() fails.
-4. parse_rmdd_table() fails and ERDT is torn down completely, so victim
-   CMT loses its MMIO support.
-
-I'm thinking of adding this erdt_may_be_used() check in erdt_init() in
-the current commit, but in a later commit, when CMRC parsing is introduced
-in ("x86/resctrl: Parse ACPI CMRC table"), remove this erdt_may_be_used()
-in erdt_init(), and delegate to parse_rmdd_table() to skip the CMRC if the
-user asks to do so:
-
-	case ACPI_ERDT_TYPE_CMRC:
-+		if (!rdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC))
-+			break;
-+
-		if (subtbl_mask & BIT(ACPI_ERDT_TYPE_CMRC))
-			break;
-
-		if (!cmrc_init(subtbl, domain_info))
-			goto cleanup;
-
-		subtbl_mask |= BIT(ACPI_ERDT_TYPE_CMRC);
-		break;
-
-By the way, since current commit needs to use erdt_cpu_has(), I'm also
-thinking of moving the commit "x86/resctrl: Introduce erdt_cpu_has() and
-erdt_support()" before current commit.
-
-thanks,
-Chenyu
