@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796310720;
-	b=yMN4VXAvOIGWZ8Hz+6X90X7gJ/0Gu2d0ABHnGE2ZSjX/yBCOkik0UqlaTTujcCUJ62yy
-	 MPYIaVUInV9t3QMXNnZySmRb/uroviD3ErFbVtNqo3jLw2ephzWIe3DSHktqlRh38yIYz
-	 SIOMWVIw7mSja56siNb7+COLBif52CxVwMvGFASvBVYaW3DrlXvuPK9ylD117B3F76ujf
-	 l4yXZJaiWOwO0u/HalcxqiU6+3S9xhylkATzTkuFKgdH2ekoyjdhrtLx8iYNFSPE/QDQN
-	 ms0CF3VBTllXQBjoFvfZlgVDLKT2TapFjzYRZhtpt/WCn6HFrYP2iFcrH9WjNONRV5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310720;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RtkMW5PSaoVAVYR2GZjQmbkx7XW2FqLMXBqxcxKN9+g=;
-	b=cbXTwr6KfO+oXmN7jiM3Hwy3p6SUrM0RIptz4zR4tFLbhpkSmmj3t8Ho1sYzk9T3p9UG
-	 L76EarZZ3oubo1/6/23WbhehID7O5RcFRVt3XB2TjT4Thv8ImWszL1zJY4yqEhBmVHIXX
-	 OHdUQMsi3qrV8I/B2Svd6EJwkSSyNbw0PSp//fr91hu1St4wVD/Cbs3Jc2F+ooaOujVeC
-	 j93LxaMadMkb/2ibLIgHtqzkwYRIorpUY5/Ffo4t2PrpLKWWtAs3/w09VY7+zQl0CJEJH
-	 fgABpG02c0KAJnN/fsutC+3DA5dOAtpwf0vEx0gJld+W3AN+vWOUN3vkyAAW3LFqL3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXKKI1Mr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.23
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012023.outbound.protection.outlook.com [52.101.66.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796310729;
+	b=ghvCfl1OTCIkZPYFF2Ae91pf170hV+LHOgyhEBkH6kQvpDlY26nSVNM2HJdlLCDcE574
+	 464SC/VK+KfWRwd1iGlKTUx+2iYS4Qpr3UoBL+KtLLZ2Pq0eD1NMwOu6P0OQJMIpdTp+K
+	 u/F/jGH+IbK8ZWLrHhBnB4vw7zxLRcevt6EFDsBUkCfPlP8fZ2IEEsyhFUlRmmo1pmgND
+	 V0eMrEylHeOU3h98QPzrLSWwAlH8kS7VgesX2R92YI6eAkdbEF6nbEiC+w9UMKMPGtEuT
+	 AEfWDE1Ps/Ff217RugnLp/gl0dvGxJcyF6Dmns38TjwkKxcTQxrnvJdG94Lo+V46Hew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310729;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
+	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=hhjIXRXaYU9aU7NH4HC9B4C01TGKEW8lVS9RmZbYcKo=;
+	b=5VnBFu4NWVPG9Quizgr1TIoraOj7PJuHaCQExtnqbnXdBt9YKls6JxrJfadrCGyCXuli
+	 yhYvwsL9rSAiWkTyfFrhAQeIPGO1Kv9EMjvy1GWKFzJU4Gf+iwoQVdV2hFWEHKvp86JoP
+	 SyVSX+IMhKiItIYeZYbJGYJMAU9Qi/kBmD3/bB3yc6Q4Tv8i9XzBVLiVOXeje0mdihgz1
+	 OGgAp2FWzFZp5x/KmFRBbfhbOEhC6Dw/PBEbGG6IpcK7q0j5pcuvI4wC8rTXemHl0SWdW
+	 Zsgy/lJdxGEBXxoAZpidrnibZv9uqUZ5it3LtauoCOqT9G8fCjdJC9mgD7AaQUzwLlw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=R06Edv5j;
+	arc=none smtp.remote-ip=203.254.224.33
+Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270A3606A337;
-	Thu,  3 Dec 2026 15:11:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270A3606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94BC606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C94BC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXKKI1Mr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wbHCKHctD8xd2og31LRFb0J+os3YQq7yN/ZLtmxRb1IK7xv24e5jG9SIGvA+MBw/X8mUHTOyNXcDEPot1X2qfAaNT8sc3CYjVniGCrXdTWV2AwglkV14S4RdwbN/DJdLuy9qnGMxyZMQSUx6dNqqgFJlERmRoe26H3gcnwhuWqz6/iPXDY1MVe9ri+u//PvBdoRGx3ljydAxqyYBSzghGWMRumMvUnEsPc4m6BmPf3xuklDxe5UjZJYoCL8mzJBBl+mMmpfb6Jx8NOHQa8/VWi4sCuUDFux3RQIjeeTePO/suEigqaGp5/Y5HQIGOefpumwbAsBfLV1aE+0Ocuky7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RtkMW5PSaoVAVYR2GZjQmbkx7XW2FqLMXBqxcxKN9+g=;
- b=g6WAmLnkaQ4NrPcBLlM/c37reNP7aJ1zdMo4I+34M2sq3fSCBZQJJPdeAkxXzr+c8mfa4RLqt9tze4dgxtSpxgNr3frjjfUfbNQJ7d7+psBnOlL1ugFCun6KhHBFIqDdFhn3DhKiWv+KXYYmLL3+/FGi1n5lcKcHwSq06gr4TlP45UcPz7s+6jv/lgsYR7WN1WPBSLm1QBGsYgNwVZc9xGNWxiu559KQzMWX8s2EP53QO7Cr2vOwbtf0xtTERTl1ZYFQZb+9jGuf2wfUllzLE3cvwBoygYNib59I6W9FrgFX/k1OYwEqn0ZKP1i0bzOvOzC5XA/z6nk+w1bBlfJlMQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=oss.qualcomm.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RtkMW5PSaoVAVYR2GZjQmbkx7XW2FqLMXBqxcxKN9+g=;
- b=gXKKI1Mr/FFS3XmVQnngMUN6Yru4ER/RCi68GQ77dj3bTD0XHumZc+tLCAmVBZvc12+/ySpsaonrNNeLDi+0sP2325hkjz3jqyiHq0WxK7iU/NMBaZ98KtY+NwJatXG6vTF17OKCv9a49qtumcV8gut+yEJH3ejxXnkqT7BopNULDyz2Nsb2B2IrVB5vfXrE+JgRe+A7nxowUVHcRlFQH13+IjZsWzzIXytHjxB/46AGxvHrS1M0gCYkWp3XpwAMyYiaxuBoYfCOVmxYVnXvba+XFcwn1B4VjTg/FRLgkHKcOMjFg8wq6wqC684IacoRbbVN5cgMSy/uk7q8rZzx1g==
-Received: from DUZP250CA0020.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:5ba::39)
- by GVXPR10MB208125.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:3a3::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
- 15:11:54 +0000
-Received: from MA3PEPF00000409.eurprd04.prod.outlook.com
- (2603:10a6:10:5ba:cafe::57) by DUZP250CA0020.outlook.office365.com
- (2603:10a6:10:5ba::39) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 15:11:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MA3PEPF00000409.mail.protection.outlook.com (10.167.241.154) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Thu, 3 Dec 2026 15:11:50 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 16:12:30 +0100
-Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 16:11:09 +0100
-Message-ID: <47eacdef-64e0-4b8a-bb88-fc1a3f07ab81@foss.st.com>
-Date: Thu, 3 Dec 2026 16:11:08 +0100
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=R06Edv5j
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261203151207epoutp0302beffc0627a14be3dae101646bf7f47~txxbX2mLc2233922339epoutp03d
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:12:07 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261203151207epoutp0302beffc0627a14be3dae101646bf7f47~txxbX2mLc2233922339epoutp03d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796310727;
+	bh=hhjIXRXaYU9aU7NH4HC9B4C01TGKEW8lVS9RmZbYcKo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=R06Edv5j/QJkjZlcS4fPx6Mrljn9nabZnNj+RdYMkcaCkiigLZRNyhpt7jZGRVpXV
+	 lISFTFHL5L7OJM4FuP7N5aO9hQKF2hwTsJX9k0YBMiYX+7J35hlk9W1PFB6Xxn1778
+	 aX35su6nB1jruk/advWMoUNy/TsHcbsX7T0pVEYU=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261203151206epcas5p2ee606c5a153f7bc27b305a6d65a5fa29~txxaUGm872118821188epcas5p28;
+	Thu,  3 Dec 2026 15:12:06 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.90]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgJ5116vRz6B9m5; Thu,  3 Dec
+	2026 15:12:05 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2~txhQ18ykb0537805378epcas5p1I;
+	Thu,  3 Dec 2026 14:53:36 +0000 (GMT)
+Received: from bose.samsungds.net (unknown [107.108.83.9]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145333epsmtip19b9e0752ef2f420228f139576a2a03b1~txhOe5h9S3228032280epsmtip15;
+	Thu,  3 Dec 2026 14:53:33 +0000 (GMT)
+From: Raghav Sharma <raghav.s@samsung.com>
+To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	conor+dt@kernel.org, raghav.s@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+	pokala.reddy@samsung.com
+Subject: [PATCH v4 09/14] clk: samsung: exynos8855: add block hsi clock
+ support
+Date: Thu,  3 Dec 2026 20:40:41 +0530
+Message-Id: <20261203151046.1562399-10-raghav.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,78 +84,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: st: Correct white-space style in
- stm32mp2xxx-dhcos
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Christoph Niedermaier
-	<cniedermaier@dh-electronics.com>, Marek Vasut <marex@nabladev.com>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, <devicetree@vger.kernel.org>,
-	<kernel@dh-electronics.com>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261113185402.183367-2-krzysztof.kozlowski@oss.qualcomm.com>
-Content-Language: en-US
-From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261113185402.183367-2-krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MA3PEPF00000409:EE_|GVXPR10MB208125:EE_
-X-MS-Office365-Filtering-Correlation-Id: 746ca28a-d199-43e6-9ea4-08df514fc228
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|7416014|82310400026|376014|22082099003|18002099003|921020|10067099003|56012099006|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	j2f9oCRBQH7TwJC9gnZGgbTjC8/cA1yQCSFko2E4MudlDdrUThGKYwxhrvhs8WSwKA94pUev15Ii5xagR/zRXiY8A/0kVYm8gk9slzRL5suag0eLT+Jm0mX+x5ay1REBBih1TgYyXKWYcR0FXy+/WZ4VNOsIBu9NDvO6GlvZGrSuv0W4bMNw1EmGVvoRdq+NQM95Byajmfx4FHBi4t3jhgNuw5a8kKBNn2dX90WrVJ5K4GuRGQW66TCvGPdjb239A8s4HnHMle86Lw256HpzfWUe4PaNv2FbojhTQgVvpuXvxoCsPRLbxFcMvgH9IPso+Nz+WsNpvakvJl3hXWFn2agoyH3j/hjOvh4woD2RsXYhNb6HKH/9iYaz1AJpGspqRpbIm+HsvAfnsvopmIxvVKkB562JPX1TdVywLMm7f7LEinCZ2XUok7B99pOh4+bNJfvzsDFtMj/uuY0mX8WTw6JNNjHT9HUZFT+Uuin6K1yTjv4Z+D7jFGyNeq4wvwZkEa9Ot8yC9mFiY/IzvwaUSgycmuXqpXCKJCAAdwsTc77cIHuSGFn3hCf3WMBEuJyJyM6X5wOVcBDSlUF1c+CP19+jn/tN4vW2XpcrNPKyG7YRVS1JLkv3StlmoM3WwpdMtBuOPUMGE2C7fI5TXxwM+Z8Dtj8sQTS9M7kiobypY9Ffmi58AFTvLws5h4SrEDGYDHQxzXao/OkZSUKTphvS1SQ40pcPPIAim/b2SZ6VNBIKyfLoCHWudEzesNiSg/y6
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(7416014)(82310400026)(376014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	eXV/nmnsv9jQSQ06Zs6GYpglOb2Ue59ia0fKxx+1KHZx/hnh3mYQhexkBEMy9FxrZKdlKcdkLj9mSwFPFXgwSyTAsAP+0IkV1lq8LWsBo5DTHXWYLxT63B9TE6TLd2qchfIijqZSYy2xG9/nak+wixVw8pqRYtJxEznLqpTiV/sidjURsl5yrFrHESTXaAjvCuSH86rXQMX67LB0Lmn+6Cv2L/UYeID79csFTAmz27mio/+yA9zBl4v7uv1fW9LZM8I7IdbNhKsKnjupk6vVUGeKuzjgZEbtpxU+yG3sx1DS07Z4xfMmiGaEEe0D4n0/qgVu8w5lzODobxnLgL9gSF1rqdaUA1+PkiIB+Sw7sKFNiq5v5SDgAlaort9XlmKAo1fkYCrm2NSkjooi5YPjZEulc5Uriwjo4QukTxGDw1ELJQhSkHwGW9lDAbIhYctW
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:11:50.8337
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 746ca28a-d199-43e6-9ea4-08df514fc228
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MA3PEPF00000409.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB208125
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2
+References: <20261203151046.1562399-1-raghav.s@samsung.com>
+	<CGME20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2@epcas5p1.samsung.com>
 
-Hi Krzysztof
+Register compatible and cmu_info data to support clocks.
+CMU_HSI, this provides clocks for HSI
 
-On 11/13/26 19:54, Krzysztof Kozlowski wrote:
-> Correct minor style issue around white-space - missing space.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> ---
->   arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi b/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi
-> index bcf63e2ea989..5453389c3ef0 100644
-> --- a/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi
-> +++ b/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi
-> @@ -97,7 +97,7 @@ cm0_cube_data: cm0-cube-data@200C4000 {
->   			no-map;
->   		};
->   
-> -		ipc_shmem_2: ipc-shmem-2@200C6000{
-> +		ipc_shmem_2: ipc-shmem-2@200C6000 {
->   			compatible = "shared-dma-pool";
->   			reg = <0x0 0x200C6000 0x0 0x2000>;
->   			no-map;
+Co-developed-by: Alim Akhtar <alim.akhtar@samsung.com>
+Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
+Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+---
+ drivers/clk/samsung/clk-exynos8855.c | 175 +++++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
 
+diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/clk-exynos8855.c
+index 70a3206b569e..53f25b15965d 100644
+--- a/drivers/clk/samsung/clk-exynos8855.c
++++ b/drivers/clk/samsung/clk-exynos8855.c
+@@ -16,10 +16,12 @@
+ #include "clk-exynos-arm64.h"
+ 
+ /* NOTE: Must be equal to the last clock ID increased by one */
++#define CLKS_NR_HSI	(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI + 1)
+ #define CLKS_NR_PERIC	(CLK_GOUT_PERIC_USI05_I2C_IPCLKPORT_IPCLK + 1)
+ #define CLKS_NR_PERIS	(CLK_GOUT_PERIS_TMU_IPCLKPORT_PCLK + 1)
+ #define CLKS_NR_TOP	(CLK_GOUT_CLKCMU_G3D_HTU + 1)
+ 
++#define EXYNOS8855_HSI_GATE_DBG_OFFSET		0x2000
+ #define EXYNOS8855_PERIS_GATE_DBG_OFFSET	0x2004
+ #define EXYNOS8855_PERIC_GATE_DBG_OFFSET	0x2024
+ #define EXYNOS8855_TOP_GATE_DBG_OFFSET		0x20A0
+@@ -2331,6 +2333,176 @@ static const struct samsung_cmu_info peris_cmu_info __initconst = {
+ 	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
+ };
+ 
++/* ---- CMU_HSI --------------------------------------------------------- */
++
++/* Register Offset definitions for CMU_HSI (0x17000000) */
++#define PLL_CON0_MUX_CLKCMU_HSI_NOC_USER	0x0600
++#define PLL_CON1_MUX_CLKCMU_HSI_NOC_USER	0x0604
++#define PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER	0x0610
++#define PLL_CON1_MUX_CLKCMU_HSI_UFS_EMBD_USER	0x0614
++#define CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL	0x0800
++#define CLKOUT_CON_CMU_HSI_CLKOUT0		0x0810
++#define CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK		0x2000
++#define CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK	0x2004
++#define CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK		0x2008
++#define CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK	0x200c
++#define CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK	0x2014
++#define CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK	0x2018
++#define CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK	0x2024
++#define CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK	0x2028
++#define CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK		0x202c
++#define CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK		0x2034
++#define CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK	0x2038
++#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK	0x203c
++#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK	0x2040
++#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO	0x2058
++#define QCH_CON_CMU_HSI_QCH		0x3000
++#define QCH_CON_D_TZPC_HSI_QCH		0x3004
++#define QCH_CON_ECU_HSI_QCH		0x3008
++#define QCH_CON_GPIO_HSI_UFS_QCH	0x300c
++#define QCH_CON_PPMU_D_HSI_QCH		0x3018
++#define QCH_CON_S2MPU_S0_HSI_QCH_S0	0x3020
++#define QCH_CON_S2MPU_S0_PMMU0_HSI_QCH_S0	0x3024
++#define QCH_CON_S2PC_HSI_QCH		0x3028
++#define QCH_CON_SPC_HSI_QCH		0x3034
++#define QCH_CON_SYSREG_HSI_QCH		0x3038
++#define QCH_CON_UFS_EMBD_QCH		0x3040
++#define QCH_CON_UFS_EMBD_QCH_FMP	0x3044
++#define QCH_CON_UFS_EMBD_QCH_FPC	0x3050
++#define QCH_CON_UFS_EMBD_QCH_PCS	0x3054
++
++static const unsigned long hsi_clk_regs[] __initconst = {
++	PLL_CON0_MUX_CLKCMU_HSI_NOC_USER,
++	PLL_CON1_MUX_CLKCMU_HSI_NOC_USER,
++	PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER,
++	PLL_CON1_MUX_CLKCMU_HSI_UFS_EMBD_USER,
++	CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
++	CLKOUT_CON_CMU_HSI_CLKOUT0,
++	CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
++	CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
++	CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
++	CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
++	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
++	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
++	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
++	QCH_CON_CMU_HSI_QCH,
++	QCH_CON_D_TZPC_HSI_QCH,
++	QCH_CON_ECU_HSI_QCH,
++	QCH_CON_GPIO_HSI_UFS_QCH,
++	QCH_CON_PPMU_D_HSI_QCH,
++	QCH_CON_S2MPU_S0_HSI_QCH_S0,
++	QCH_CON_S2MPU_S0_PMMU0_HSI_QCH_S0,
++	QCH_CON_S2PC_HSI_QCH,
++	QCH_CON_SPC_HSI_QCH,
++	QCH_CON_SYSREG_HSI_QCH,
++	QCH_CON_UFS_EMBD_QCH,
++	QCH_CON_UFS_EMBD_QCH_FMP,
++	QCH_CON_UFS_EMBD_QCH_FPC,
++	QCH_CON_UFS_EMBD_QCH_PCS,
++};
++
++/* List of parent clocks for Muxes in CMU_HSI */
++PNAME(mout_clkcmu_hsi_noc_user_p) = { "oscclk", "dout_clkcmu_hsi_noc" };
++PNAME(mout_clkcmu_hsi_ufs_embd_user_p) = { "oscclk", "dout_clkcmu_hsi_ufs_embd" };
++
++static const struct samsung_mux_clock hsi_mux_clks[] __initconst = {
++	MUX(CLK_MOUT_HSI_NOC_USER, "mout_clkcmu_hsi_noc_user",
++	    mout_clkcmu_hsi_noc_user_p, PLL_CON0_MUX_CLKCMU_HSI_NOC_USER, 4, 1),
++	MUX(CLK_MOUT_HSI_UFS_EMBD_USER, "mout_clkcmu_hsi_ufs_embd_user",
++	    mout_clkcmu_hsi_ufs_embd_user_p, PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER, 4, 1),
++};
++
++static const struct samsung_gate_clock hsi_gate_clks[] __initconst = {
++	GATE(CLK_GOUT_HSI_CMU_HSI_PCLK, "gout_hsi_cmu_hsi_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_SYSREG_HSI_PCLK, "gout_hsi_sysreg_hsi_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_UFS_EMBD_ACLK_HSI, "gout_ufs_embd_aclk_hsi",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_D_TZPC_HSI_IPCLKPORT_PCLK,
++	     "gout_hsi_d_tzpc_hsi_ipclkport_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_ECU_HSI_IPCLKPORT_PCLK, "gout_hsi_ecu_hsi_ipclkport_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_GPIO_HSI_UFS_IPCLKPORT_PCLK,
++	     "gout_hsi_gpio_hsi_ufs_ipclkport_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_ACLK,
++	     "gout_hsi_ppmu_d_hsi_ipclkport_aclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_PCLK,
++	     "gout_hsi_ppmu_d_hsi_ipclkport_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_S2MPU_S0_HSI_IPCLKPORT_CLK,
++	     "gout_hsi_s2mpu_s0_hsi_ipclkport_clk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
++	     "gout_hsi_s2mpu_s0_pmmu0_hsi_ipclkport_clk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_S2PC_HSI_IPCLKPORT_PCLK, "gout_hsi_s2pc_hsi_ipclkport_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_SPC_HSI_IPCLKPORT_PCLK, "gout_hsi_spc_hsi_ipclkport_pclk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
++	     "gout_hsi_ufs_embd_ipclkport_i_fmp_clk",
++	     "mout_clkcmu_hsi_noc_user",
++	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
++	     21, 0, 0),
++	GATE(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI, "gout_ufs_embd_unipro_hsi",
++	     "mout_clkcmu_hsi_ufs_embd_user",
++	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
++	     21, 0, 0),
++};
++
++static const struct samsung_cmu_info hsi_cmu_info __initconst = {
++	.mux_clks               = hsi_mux_clks,
++	.nr_mux_clks            = ARRAY_SIZE(hsi_mux_clks),
++	.gate_clks              = hsi_gate_clks,
++	.nr_gate_clks           = ARRAY_SIZE(hsi_gate_clks),
++	.nr_clk_ids             = CLKS_NR_HSI,
++	.clk_regs               = hsi_clk_regs,
++	.nr_clk_regs            = ARRAY_SIZE(hsi_clk_regs),
++	.sysreg_clk_regs	= dcrg_memclk_sysreg,
++	.nr_sysreg_clk_regs	= ARRAY_SIZE(dcrg_memclk_sysreg),
++	.clk_name               = "bus",
++	.auto_clock_gate        = true,
++	.gate_dbg_offset        = EXYNOS8855_HSI_GATE_DBG_OFFSET,
++	.option_offset          = CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
++	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
++	.memclk_offset          = EXYNOS8855_MEMCLK_OFFSET,
++};
++
+ static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+ {
+ 	const struct samsung_cmu_info *info;
+@@ -2344,6 +2516,9 @@ static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+ 
+ static const struct of_device_id exynos8855_cmu_of_match[] = {
+ 	{
++		.compatible = "samsung,exynos8855-cmu-hsi",
++		.data = &hsi_cmu_info,
++	}, {
+ 		.compatible = "samsung,exynos8855-cmu-peric",
+ 		.data = &peric_cmu_info
+ 	}, {
+-- 
+2.34.1
 
-Applied on stm32-next.
-
-Thanks.
-
-Alex
