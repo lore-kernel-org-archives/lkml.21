@@ -1,68 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267063;
-	b=TFoLy9qGaymN8JL9/0ji0ncws+B8LENHPlBlb8cjIZ2TESUWQarDf8pKBFvIsVv6MxML
-	 7tO93xDZlzFz54GJdjJzxC+jt8GWTK28fKBulmuIYA/S6AJsSrlXtbvMGK35GiUhuLFPE
-	 gwyo36DxjG7scPvBKud0IgfoRpSZuPhSnvF5Zw35Wr1pQMT4tWUH8uSm6xjukMCcHl5lu
-	 J1nibvvZpXtvwjVCKfTQghbEszWB0uq1Ri4kWXSkKVStxps4XzwKVj5za4LVq17qI4rBN
-	 S1zhcCyVwcfepAXv0Kvn31jXAtnRXaxW7OfKMVWhc05vGfCKD5wupLv/6n2BZoiYP8A==
+	t=1796267066;
+	b=Z54veMr+wCP53YWgYATocVVaSwf5aoYq1v06uJJXzyQHQP1TGVFMzUweGuTgDDDQyz9x
+	 bQXKoQ+SBYVKwyjbMFTXngjJAKKi5NMZbB2iNsz7IiGmGUYd3YfpLpKRSfiTp2kHLNWM1
+	 /8NRxVWFAX/fhLW5ylm2WaTKGAakA24YKtt8MBoKKmLRntplQDbwkWhivSU83pKwpNcrZ
+	 DlM/ik5PAxwkf0adli6fQBVg/i0LCaVdEeTKcEYWijBxIem57hjXdAVKRCQoYc+hVfi2q
+	 cgG/q3SaQktvmj5HXsXQCN8ZOKZv78uP2WU87E4Yc8Nkvnmo4/itNpZL5i9HY6TYh5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267063;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267066;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0ZZv7J6ho35ZGCeLJN6XyZjRD1AwMhSzBsSM2dH1DII=;
-	b=yq5tw1Dd0bVH88w6Du/LFpJQgB6YLiwbTz49eXmCs2A96JdkTdqRRpfMHe6Hs9UVXGuh
-	 HcnSkEFad+N+YHoAcHhy47IQ9Y1tQQyUOwCeFDtw2Yv3+cBd9UjL6T3UidAQkWU3/nV+U
-	 Nc1IzjeqYLaMDCQo703RlZe3YqT/kaaYdi6MSKm3bWgrwHA6ZHjDsDAP0+UhiKyh17MtP
-	 VmMQG4s6xKcr6g/5CVLb3NXyK+JfejSuMZkNOn+Jp1E52MSpOlSxKQJeEnab2VNv4Z7ZU
-	 yfoAg/JLnZavaBNByTxc2RZ46I4eJw8VBQkkpixOf6V+Jva5AygEx2LZMG5jLozlJWw==
+	bh=tLZn/ybH34c9I1juBZE08JdXyeH4v7VEC4gNq5OMkrI=;
+	b=ZxUv0ilBFmQbNxo1oos6S6GBVrejleR0CvikMYH5k0dVPiT8X2IVWm4Ol/tIjGapmLLE
+	 neJsF9pPIEpWYBJ2l7SXPpu2nTcRZNVNoMW76b65qluxZOXov5ZjBfKoA8WPGuone358N
+	 xCjvmf27lo70nptAigzbForU+rm2FZ5xmOi4NZBOkaHvz3G8RyFObt6YNWfLSTIqrL7Yi
+	 oh+8I3SUc0qv6QODwrUdbjMJWxfzDKsPm0qqyAigxDED7c4zNPHHrPbISZLB4Ak8eKFUO
+	 xLuAJ72iPfPkMO43Tiw/JoOZzq993SDvLjg8VgQoJIYG5avLFIuIc2hvdgUCjzC+tdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPy1bLlH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii+8ogp1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4DD606A68B;
-	Thu,  3 Dec 2026 03:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95E4606A682;
+	Thu,  3 Dec 2026 03:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPy1bLlH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6AC21F00893;
-	Thu,  3 Dec 2026 03:04:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii+8ogp1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4D61F00931;
+	Thu,  3 Dec 2026 03:04:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267063;
-	bh=0ZZv7J6ho35ZGCeLJN6XyZjRD1AwMhSzBsSM2dH1DII=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=hPy1bLlHMMJfIQ9xNxugUBHYjjcQFgj1Q0tIorCh6yeA9OUQsi19tX45eNCSvAgXC
-	 JXKm9oR4QfYZvx+W7xdXQFA9/e8F9HhcQaaw4vffuiaUL6ukN05nibkJ9LpC+Mlkoz
-	 ZAElbz5zdlOllyGjRMhVZFgTT1sgzSKmHcXq37idPKBxDWUD0TAY3jmDnPS6bIxeux
-	 CL0PvaBinjkXZi8cYn4oP0APYWiPZyh/znl8J682slD+poEyNJjTBIsPE2KNPE/1nL
-	 lL5jvCrh/hgIJ+fDAAeU/BmuekPwhfMC9uWOAGQf2GjmP3t7r1iR6N3RwkHJ9HP+dx
-	 r4cnf7J4frBVw==
+	s=k20260515; t=1796267066;
+	bh=tLZn/ybH34c9I1juBZE08JdXyeH4v7VEC4gNq5OMkrI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ii+8ogp1wT3g9FT7+8zvuUFdoXf/K3wGAHkzWlWKMUOcKURiYIOM312SD5ayyAtAe
+	 IVv9blybMPT5fdjQ7g+mcyGxCZ/i4pLom0Q7C84jCl9EllBqccZUFPLz7tSepT0Y5L
+	 LtsGPR96of5emvTYYNVhnqWgKvjn27xkog0jvruumMWmG75AERRTpal003hf48/VmR
+	 +zPb4YG4ywfou14uXPjEYGO7WRmR144I9ZD/I2NmwwmWcOi1yxxUv1OEnevZGaE/X3
+	 hEJ+/jksIkXfFB82qVTSUYkgTaCPRlS/V5s3I6O3ygunWjzAN49yzjoWV+8f/iMaCn
+	 0deTv23OJlETQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: abelvesa@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	konradybcio@kernel.org,
-	taniya.das@oss.qualcomm.com,
-	ansuelsmth@gmail.com,
-	john@phrozen.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Robert Marko <robimarko@gmail.com>
-Subject: Re: (subset) [PATCH v2 1/4] clk: qcom: ipq-cmn-pll: Correct IPQ8074 NSS NoC rate
-Date: Wed,  2 Dec 2026 21:03:49 -0600
-Message-ID: <179626702960.392760.16112093233277129337.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: monaco: reserve firmware carve-outs
+Date: Wed,  2 Dec 2026 21:03:52 -0600
+Message-ID: <179626702973.392760.18095771472389024739.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261026120920.1667982-1-robimarko@gmail.com>
-References: <20261026120920.1667982-1-robimarko@gmail.com>
+In-Reply-To: <20261024-monaco-fw-carveouts-v1-1-1cd68aedf46d@oss.qualcomm.com>
+References: <20261024-monaco-fw-carveouts-v1-1-1cd68aedf46d@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,22 +69,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 26 Oct 2026 13:08:12 +0100, Robert Marko wrote:
-> The IPQ8074 NSS NoC bias output feeds the GCC NSS NoC clock without
-> a divider.
+On Sat, 24 Oct 2026 21:09:44 -0400, Tyler Baker wrote:
+> monaco.dtsi does not reserve the DDR carve-outs used by firmware at
+> runtime.
 > 
-> GCC and SSDK (Qualcomm vendor switch driver from SDK) both configure that
-> clock for 461.5 MHz, while the CMN PLL driver reports its parent at
-> 416.5 MHz.
+> The downstream UEFI hides these from the OS. U-Boot as the EFI firmware
+> [0] builds its memory map from the SMEM DDR banks, which do not list
+> them, so it hands them to Linux as RAM, and the first write to one of
+> those pages takes an SError.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] clk: qcom: ipq-cmn-pll: Correct IPQ8074 NSS NoC rate
-      commit: 26ac51d85cd581b9897e1f1367423cfb3d80db01
-[3/4] clk: qcom: gcc-ipq8074: Align CMN PLL inputs with binding
-      commit: 526b06fd86baadc4c7f437ef75ae7fdb1bf67b1a
+[1/1] arm64: dts: qcom: monaco: reserve firmware carve-outs
+      commit: 2c2e63aeda49cf812b91533a963b5c9646e88eb4
 
 Best regards,
 -- 
