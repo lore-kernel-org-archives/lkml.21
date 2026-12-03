@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284317;
-	b=tqJJLLVSI0DiVJ0pt7bxMdKFIL1MqWJIJbS+wKxlEAZ/F3vhSy63ulaUpMvpESlsY1lL
-	 9PQ7uSNczUQNB0SM5JG9FGn+T+TW2lap0sNUelYXNoLQwkV/L61c4yxrMuEeX0x2vSPtV
-	 7xSGr3CeHz+BNmePgQX/voc07jbIrX6Zm0/cxMJPVjySB23DwcD9fqkoqiEpHR5bKzpdG
-	 kFqK+DGY6DEFDCAHjyyhXVV3aBuJ7qcteN5OHzi4H74wzrALWU3oHF5vYxS+3Yljv4EeJ
-	 BExtyxoShvBdC4ZwtCKKFWkiuHHgIOM665DGgbXGwPnZb9DW/rp7KUoOLOUdrVlJYfw==
+	t=1796284331;
+	b=uKYwL/85tSr1AiDqI+44WsgXOT5ahHVIJkQjf936iJZp3J7NJ+h8zSFubky6TggLbZrY
+	 LtNZuX+XzdH2WMBKhSlqAZ4O8OJHgPOjcKx2BowdToks2SGBu3q2X+GZdnfIvlkTDC1XO
+	 V3mVInrsEUnIemlE+X3zAP/K516+kgQY75yPdJcgGhUlcRHQEswF28JPcttHBpywgm41P
+	 /eIx3YqWNHc4ZyGCkt7GpYlGoDhhDFJcU6oRC/Llkf6MJ/FZ+2okYIEVJ+3F5JFuMSZYo
+	 KqXouATRFBB9SXOS8vQzTbUFf24xMb0kOs0MSxHoTUKh0Xq/uSGjoDihvkwBhDcyYPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284317;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
-	b=5bIMy5gRa51ikwKrmf8kc3tptj1E+GtmjDUtLiGHlRt5cDgZJt+HogVMdDDZkAgZGPJZ
-	 6kAxlhxfep04uBdFc1aaAmvy4n0Jfm/Xx5v6XIHes1BQrUMz+CXqi4JOjPBFAeR4nPHlP
-	 7VXAkmYPz3FIrCRMsCUbhtqvoSs0SreMfQmJsjB8mFS5q1ubYqMD8mVmkfHgEdiF0wqQl
-	 pN+CCjdPoSyXD2G5PWF+vYjqR9o9YKrwf91tXBuMNpYOJg+EehdaGZmHAqFdfzM1HDMyu
-	 Axxm8xGLe9DCYxjhHH6HBavfmMwKVDCbJpTeFyHhfLowqtRn2NIjRtjCss7zQUAB1UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284331;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=elKuqGhRPUKzjOypfsb1UiP7euSbeF4KLcfVnFYNG+M=;
+	b=KdQtU0UqjHlpnc7Ypb/ZbIU4wgzYkgjaeKSlvIYQK1IhHJnx72uflnm5e5VceP6XuTQX
+	 2HwJXiwmOEwE5NL0c1wGLa6Z6DQYRmixY45ibm9yhF9hBCY6hnzf5/PHkjgOJFnVym2cX
+	 CxGnLkSfcbb5uMlVNVEd2jIBpah30XOh7ObpzfK6eSQLsnCbfoSxIQEwTIaYW1W0tQbzH
+	 +svxzcJw08rlHJuxaGwY6eOXWMpVh2KeUBudNC/rtFsyuKqUc5na6/taeT28pavjzEhZX
+	 hOpP13tqjTwPyoUVH+HJvE2Do6jUET2TrUJ4yCtO16nZZ8kGS8tuEObp/xwyFMACLtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R5/laW4K";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WV3wWQS/";
+	arc=none smtp.remote-ip=95.215.58.63
+Received: from mta1.migadu.com (out-63.mta1.migadu.com [95.215.58.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B953606A322;
-	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C3F606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C3F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5/laW4K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACF51F000C1;
-	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796284316;
-	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R5/laW4KlTPFsnym+69XpD7HzgcMuwFrJnQCevaXs+u8o7eeDQYJQ1oB+Olm8w/iW
-	 VH0ADCoDBZpBA1xxlHMTUJncy49Fr+fUdG8yB4nLqoLm10VkqGXQghcXTI9ESYb74e
-	 3rC2MuC9vlwJogZTd9+9UFzWJXNHz/wHF2oaZUqo=
-Date: Thu, 3 Dec 2026 02:51:55 -0500
-From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
-	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
-	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
-	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Shameer Kolothum <skolothumtho@nvidia.com>, Himadri Chhaya-Shailesh <himadrics@protonmail.com>, 
-	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-Message-ID: <20261203-eccentric-industrious-zebu-603cbc@toolbx>
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
- <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
- <axESaU7dczuVf6Jt@gpd4>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WV3wWQS/
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bFPTo9IhJsBPZVzMB08LOhwAq04a4yN5DDn/MsvxvKU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796284327; v=1; x=1796889127;
+ b=WV3wWQS/93UL++GD8pwoT8aE/YpKwKFf81yTzFFHBVKhNBwIP+pl0YiMFFdJih2UmynyIJ87
+ lcSbR/dVzOwwdYbcGv063jD8o9hHY27wLhLMPqvwdj0/Pepx0THBaPSGmoFvzARnz9zk6wT/hR6
+ o8pRRanBAjjdM/qLkb217X2Y=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 9592dc38a39154d5;
+	Thu, 03 Dec 2026 07:52:06 +0000
+X-Mizu-Trace-ID: 9592dc38a39154d5
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 15:51:59 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
+	jiangjiehua1@huawei.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
+ broadcast mode"
+Message-ID: <axEe43xZ6oilYqtp@fedora>
+References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+ <179627939130.3146.1019948269668529702@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,57 +71,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179627939130.3146.1019948269668529702@kernel.org>
 
-On Thu, Dec 03, 2026 at 07:55:37AM +0100, Andrea Righi wrote:
-> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
-> ...
-> > Only half of the patches reached bpf list.
-> > In this shape is unreviewable.
+On Thu, Dec 03, 2026 at 06:29:51AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 > 
-> I'm hitting this issue quite often recently with kernel.org addresses
-> that forward to Gmail. I checked the bounces and Gmail rejected your
-> copies of the cover letter, 2/5 and 5/5 after forwarding through
-> ast@kernel.org, reporting an SPF failure for kernel.org.
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
 > 
-> But it looks like all five patches and the cover letter reached the BPF
-> list:
-> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> Konstantin, is there anything we can do on our side to avoid these
-> delivery failures?
+> - [Medium] Looking only at this commit: after the revert,
+>   bond_set_slave_arr() publishes bond->usable_slaves for…
+> - [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
+> 
+> --
+> 
+> Revert "bonding: do not set usable_slaves for broadcast mode"
+> 
+> This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
+> bond->usable_slaves in broadcast mode again. The goal is to let
+> bond_miimon_inspect() skip updelay when no slaves are usable. The
+> commit message says the follow-up patch, "bonding: update slave array
+> on link change for broadcast mode", handles the stale array side.
+> 
+> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> > index 042d7c75548fa..d6675e87d06b6 100644
+> > --- a/drivers/net/bonding/bond_main.c
+> > +++ b/drivers/net/bonding/bond_main.c
+> > @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
+> >  {
+> >  	struct bond_up_slave *usable, *all;
+> >  
+> > -	all = rtnl_dereference(bond->all_slaves);
+> > -	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> > -	kfree_rcu(all, rcu);
+> > -
+> > -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> > -		kfree_rcu(usable_slaves, rcu);
+> > -		return;
+> > -	}
+> > -
+> >  	usable = rtnl_dereference(bond->usable_slaves);
+> >  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
+> 
+> [Severity: Low]
+> The changelog identifies the reverted commit and carries Cc: stable,
+> but there is no Fixes: trailer. This revert fixes a regression that
+> 45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
+> bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
+> no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
+> pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
+> broadcast mode")?
+> 
+> This matters for more than tidiness. Stable backport tooling uses
+> Fixes: to decide which trees need a patch. Patch 2/3 in this series
+> carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
+> for broadcast mode") and depends on this revert.
 
-Unfortunately, no. Gmail is pretty awful these days.
+Stable tree will backport the whole series.
 
-Take this particular case:
+> 
+> Suppose only the follow-up is picked for a tree that already has
+> 45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
+> still there, so usable_slaves stays NULL. The new rebuild calls would
+> then not change the ignore_updelay decision at all.
+> 
+> Could the Fixes: tag be added in the next revision?
 
-    Dec  2 18:27:25 ... postfix/smtp[207088]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a]:25, delay=0.44, delays=0.03/0/0.27/0.14, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 41be03b00d2f7-cde6ceca70csi69339089a12.1 - gsmtp (in reply to end of DATA command))
+OK, if there is a new version, I can add the Fixes tag.
 
-"This message exceeded its quota for sending messages" is just chef's kiss.
-Even when worded properly, it's just a completely arbitrary metric invented by
-Gmail to stop legitimate mail from getting delivered.
+> 
+> [Severity: Medium]
+> On its own, can this commit leave a stale usable_slaves array in
+> broadcast mode?
+> 
+> At this point in the series, broadcast mode rebuilds the array only in
+> bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
+> rebuilds it for BOND_MODE_XOR:
+> 
+> bond_miimon_link_change() {
+>     ...
+> 	case BOND_MODE_XOR:
+> 		bond_update_slave_arr(bond, NULL);
+> 		break;
+>     ...
+> }
+> 
+> bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
+> only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
+> 
+> With miimon and updelay set, bond_enslave() puts a slave that already
+> has carrier into BOND_LINK_BACK:
+> 
+> 	if (bond->params.updelay) {
+> 		bond_set_slave_link_state(new_slave,
+> 					  BOND_LINK_BACK,
+> 		...
+> 
+> That means the array published at enslave time has count == 0.
+> bond_miimon_inspect() then sees this on every later pass:
+> 
+> 	if (usable_slaves && usable_slaves->count == 0)
+> 		ignore_updelay = true;
+> 
+> Wouldn't updelay be ignored permanently here? That is the behaviour
+> 45fc134bcfad fixed.
+> 
+> It can also go the other way. An array built while slaves were up stays
+> non-empty after every link drops. Wouldn't the first slave to recover
+> still wait out the full updelay, which is the symptom this revert is
+> meant to fix?
+> 
+> The next patch, "bonding: update slave array on link change for
+> broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
+> to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
+> bond_slave_netdev_event() and bond_open().
 
-    Dec  2 18:42:03 ... postfix/smtp[235252]: C0BE3455DF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, delay=0.32, delays=0.01/0.01/0.06/0.24, dsn=2.0.0, status=sent (250 2.0.0 OK  1796236923 d9443c01a7336-2f0472a7856si957428775ad.47 - gsmtp)
-    Dec  2 18:43:15 ... postfix/smtp[235251]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=7, delay=951, delays=950/0.42/0.15/0.16, dsn=5.7.27, status=bounced (host gmail-smtp-in.l.google.com[74.125.195.26] said: 550-5.7.27 Your email has been blocked because SPF authentication didn't pass 550-5.7.27 for this message. Gmail requires all bulk email senders to 550-5.7.27 authenticate Authentication results: 550-5.7.27  SPF [kernel.org] with ip: [172.234.252.31] = did not pass 550-5.7.27  550-5.7.27  To set up SPF for your sending domains, visit 550-5.7.27  https://support.google.com/a?p=setup-spf  550-5.7.27 To learn more about Gmail requirements for bulk senders, visit 550 5.7.27  https://support.google.com/a?p=sender-guidelines. d2e1a72fcca58-8c872c5153csi91938962b3a.70 - gsmtp (in reply to end of DATA command))
+As you said, the later patch fixed the issues.
 
-This one is my favourite -- two back-to-back messages with one passing the SPF
-check and the other, from the exact same IP a minute later, failing the SPF
-check. I'm guessing because some lookup failed and Gmail doesn't believe in
-caching? And then immediately at that exact second:
-
-    Dec  2 18:43:15 ... postfix/smtp[230805]: 450BA441EF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=2, delay=923, delays=922/0.69/0.16/0.1, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[74.125.195.26] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 d9443c01a7336-2f12cd525e6si301869005ad.31 - gsmtp (in reply to end of DATA command))
-
-SPF passes again! But only to trip on the same "too many messages with this
-message-id".
-
-I wish everyone could stop using Gmail as it's rapidly approaching unusable
-for any serious work. Unfortunately, I can't make this happen, and there is
-also nothing I can do to stop Gmail from arbitrarily rejecting legitimate
-mail.
-
-My best recommendation is to switch to using korgalore for mail delivery if
-you must use Gmail.
-
-https://korgalore.docs.kernel.org/
-
--K
+Thanks
+Hangbin
