@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285218;
-	b=1V4haaxdPnQTjCynlRkFv//D2TA7lH+DLr7qgBrWsLM6YYHXuU5qf43bB6OCCzvg0VHP
-	 4kCZoVY+eqLLgDv/f+pXqY8Rae3COyWGoISAVOaVynARXmQIMsM65VmWlUe7sc0ImUKsZ
-	 sw8ykDBw8Zm4wXnjkDcjaGeA5xRKq5Rr0x4BowzsPQ2z1G2pARnNDodPqI1s7+SVYISSy
-	 Cxffptw5d82yyJLb9KctJvZtv6+bkHG7USPxv87+X/JFdGu0wx+fQz2mOse78HOrgkypP
-	 bIhQfPmhFGZIHB4z5MmjA6C0bOBEb0927nlbjBAftcJxuLOD8gfKguCbK4Z3EZ8GBnw==
+	t=1796285246;
+	b=AubRInlcGSPqfTzveJABPAkhsUyjQyPzk0FBtC2RhsOWZ6abd5zjVfeypSc4jJPh113T
+	 5AvAzMRhfFUvEgGdh5oVWeJ7ox1x88F92t1ut3++oRiGxoQSoU36zzntsi/H36R+mXpo9
+	 +rAkmJiM8wb52vUX0DzBVezxqWC/DTR3U2p/Cm0dSSFCxMd1yL9ZFR29TdWPczNZRIDAu
+	 GGbZlJNbC1uGMAK2M4SgqUEdVMaJizpSYSpH+69nnCwD0SGIDHMMTLatEq+rJBX8T66IZ
+	 vBxiQ8+aGHzAnW53/pr+eIpGeFAZwHznif4EzkZiNGdU6jk7Ma8nsLcDmkra8bTG2cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285218;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=OFaWdBitNGUg1tYfMKbIc1fqdMfKFygccQQOT0sAmuA=;
-	b=D2vrcTXvexSH+ZcuXXbZrlXt06tIvzCNiVfdfq0n31sVQ3ArzRN9rvCETZorC4UYb8KC
-	 dHmvyfSIKl4INgOsQ4wYLoQdI0yq37GWpX4z+R+YxBWAuoKShNOcacTziS/8fstZj8gtr
-	 Xkad9KTpnFffIJAcWpuNUTKAzAU7YCxWXv1VWYRQ3PpcZ+HgxoRtgSLHNXY2R51RkBozA
-	 VbD5Fxnty9FeH3arjkbXEIIrzKKuVTiM/veD114Wg5Q7S4Ky7rt1V6ahUxdPmcoC+7NyN
-	 +OleiTvgzAznyk+lbaXcW7f25IN0R/5M13lNZqBKjyl0wcBysDM+C73qzH9idqN+ceA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zszJYzbicInwdOkMRiYU9FUxKnIwd6/Ry1YYyF3EGXc=;
+	b=HHFDFwKBa8tUnX2hq+dSXorM3ON0hnUyT5fqelSywk/rEGXNEyWCLpDV9kN8KM99mWCN
+	 jj9Z/4nXJoVO2fmCuRtv79SQMc/DCe5i1Pke/69gKIrdBWBtXoknuppo7FrERIeRb3ZjU
+	 dfTuXNw/SJxbtyDC57fxUN65bW4UjPkKHCVMGKgm0o/+ITuydO4TMtRak2HCvLHF3A10B
+	 ds0vr1rR64a+SquRY0AHHSbff+LWttQHLSZzdZhmT5afMCuDYybcGp95XdCBUxtdHAqyq
+	 YgH0rDUBmUOX4wXMAj+dvZVvjsbpRRS158dnjH/MElrVH4Dipi7ZHczrnm/5RZThSbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHGjbnOi;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B21606A32C;
-	Thu,  3 Dec 2026 08:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B21606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.163])
-	by APP-05 (Coremail) with SMTP id zQCowADHY7kUIxFrIrp8Ag--.989S2;
-	Thu, 03 Dec 2026 16:06:46 +0800 (CST)
-Message-ID: <bcd122f7d1b4d2d81302011f643ffed9e312e6d0.camel@iscas.ac.cn>
-Subject: Re: [PATCH 3/3] drm/panel: ilitek-ili9881c: Add GPD XD panel
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Romain TISSERAND <romain.tisserand@gmail.com>, Neil Armstrong
-	 <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Pierre-Hugues Husson <phh@phh.me>, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Date: Thu, 03 Dec 2026 16:06:44 +0800
-In-Reply-To: <7e1e58b7766d5a260d9be3a2d83321551e359c5b.camel@iscas.ac.cn>
-References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
-		 <20261202211233.3024959-4-romain.tisserand@gmail.com>
-	 <7e1e58b7766d5a260d9be3a2d83321551e359c5b.camel@iscas.ac.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF10606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF10606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHGjbnOi
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b563e5cbc3so443543c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:07:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796285245; x=1796890045; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zszJYzbicInwdOkMRiYU9FUxKnIwd6/Ry1YYyF3EGXc=;
+        b=tHGjbnOifxruw9q8MsEzgCRokOvVY6qAIzJQ+h7wxU8CIO1BimuI1niJp8pzFU2klw
+         RQt2SPLYIgEwNFmXFqrm8zMYAzJaHSH7nGOG6yHeiIraXCoq5H6i24XmaK4NkmfZqUo6
+         P3AuXprrVcruKBtYNr95E99Akhx+MLGiggeoySw+hE1ElKogRu4/o9NnxgvzJpybSFiy
+         ldJUvK+El8yit3jUaEY/ZRDs1phn8XDzsasD0zAgU3453s2siIufEapaVd2y/b7YBKOd
+         j0V7j0eJUp8Zox5miGwCmkGxZ1xH2cySpFOlKiVrPnobJsdTdkFdep3XaZVT7U24B/f2
+         7/dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796285245; x=1796890045;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zszJYzbicInwdOkMRiYU9FUxKnIwd6/Ry1YYyF3EGXc=;
+        b=zs70ckIPM7mN+hfwz2+/JA+BZQ5AV3qM8IdEqBdDQ77Laght7Jcn/4uE/tAVa3/fJM
+         zmBXkf+IiO8OVadoVmkjaCl/Fcd4/lFmckNApmMOeFkU53EedoYgPSe5TpsnoLt4s5BA
+         Q76FrXVWh4hkkhy8U0BIIxCZyUk6/2QSC4XxJquXhaQ3i7LpDSchYMp8pyPnjTUadPxN
+         9YO648N1L8cv27T9nsEg2tVxB4d485lq3Hdiqrzof/spe4yjqWflsF+xlVdDkDOB9ph3
+         AOvhBNrWIW1Cy6Fe8DvxKfI1P/6Fcuzap5c5fbfos2S1oJeg0jXBYBGVsbOtYOYIlwbE
+         rd1w==
+X-Forwarded-Encrypted: i=1; AL+hErFhHOj3GjPmBalTUm47fwJ/EAsgeo0Fvf588mZybyt3xS+kG3xAFSvM7M2nIq9VwpD+2RiM0+rwv3/JsH0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yl/fHJdTLpdei9wEukJIgOvpTi5vPMdyP/9tfQSVbweH0FUxv
+	GxQRHjLxv024EVl2LFFdLA9gSyrWzuCL0YxOYt+AsS+9qhY76XPgiicY
+X-Gm-Gg: AZFdTZe0Fr8hm2i7R3EnsrS2kx/SkeLSsCdcs25gHC2ZCzdNF6NcC5t326nIKw3+8+c
+	XwRdv+47uPAjL1zbf14DQiSQwSE+/A+DgKrP/SLAv1KBCPwfukGHfxSWxbpmCLPfJoOCVcRKrRA
+	hJi7fNKA8Y8iTHZvfe46IH7MkibmW1NXgdRXllVM41Mzv6DZg44vakdr6YRkXTLu8XWTW2vNYKg
+	qC9CTBkQNmvwLLXNWzkpDzlUQwohsoaMQ0vZn3S6FM9Ts5EE49ZHO+hvc1uAAXPYt7SduMGi1k4
+	fUXwdWF/PcuTrQWxAQ605I0jhtdovgbwQo4JUNBys6gzQEyuhG5t246AZHvbyMekm4ahfDtBpcQ
+	5ekP30pBLffRFPnHkDNgCvO5/bxFRqckNUcseBZJAoQgZQMjvceKMPbFuIScvVwbjnO2q+pAGYl
+	GGcwr7ak67thH1veeHqqnzwfyEzHLhQ+/6qBqb1XNEnV4Bzsu9KztR3GesVxaTzv2x4iYjZNruS
+	7jai7Z52rT06VlwOYnFUhxjVVRnHzVQ1fVMrNkpaWiEzHxr1Lp2Vbrm7CBxIYJx6SJyFUAjvorf
+	DjKW2g6H/kjIpnkzxHeiWom1oId7tIabl1xiNjqPrFVVHWeobz6UWMtNnd5WOB8bQEUtAZPYV8Y
+	Km70n0NeU/hSt7x9SkJ60Z2agewiWC4Bn0nxzwS2qhHBONRYHlm6rakmtqA==
+X-Received: by 2002:a05:7022:294:20b0:1b5:6e28:a2a6 with SMTP id a92af1059eb24-1b5ced718a2mr1126592c88.9.1796285244388;
+        Thu, 03 Dec 2026 00:07:24 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm103186621c88.10.2026.12.03.00.07.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:07:23 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: gadget: midi2: serialize the IN endpoint transmit path
+Date: Thu,  3 Dec 2026 17:07:17 +0900
+Message-Id: <20261203080717.2643096-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,336 +100,393 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADHY7kUIxFrIrp8Ag--.989S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3Zr4kWr1fCw45Ww43Kr15Arb_yoW8JF1DCo
-	WYqFs5Aa9xWrW09wn8G34Syrn7Aanxuw18Kan8tFWvqas3ua10gr1fXrs5JrZIqFyxJFW2
-	yF1xAw4rXrWxXr4fn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYT7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
-	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
-	1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0
-	I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjc
-	xK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUqiFxDUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Content-Transfer-Encoding: 8bit
 
-=E5=9C=A8 2026-12-03=E5=9B=9B=E7=9A=84 15:42 +0800=EF=BC=8CIcenowy Zheng=E5=
-=86=99=E9=81=93=EF=BC=9A
-> =E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 22:12 +0100=EF=BC=8CRomain TISSERA=
-ND=E5=86=99=E9=81=93=EF=BC=9A
-> > Add the 5.0" 720x1280 panel of the GPD XD (RK3288 handheld), an ILI9881=
-C
-> > on 4 DSI lanes.
-> >=20
-> > The initialization sequence and the timings are the ones of the stock
-> > Android firmware (screen-on-cmds and display-timings in its device tree=
-:
-> > 60 MHz, horizontal front porch/sync/back porch 10/13/4, vertical 48/4/8=
-).
-> > The final page 0, TE-on, sleep-out and display-on commands of the stock
-> > sequence are left out: the driver sends them. Pierre-Hugues Husson firs=
-t
-> > used this sequence in "panel ili9881: Add panel for GPD XD", in the
-> > rk3288-2023-09 branch of https://github.com/phhusson/linux
-> > (https://github.com/phhusson/linux/commit/c918f1d0fd1f).
-> >=20
-> > The panel does not display correctly in burst mode; it works in
-> > non-burst mode with sync pulses, with commands sent in low-power mode.
-> > On RK3288, non-burst mode also needs "drm/bridge: dw-mipi-dsi: let the
-> > glue compute the hcomponent lbcc" (under review) for a stable picture.
-> > The physical size is from the 5.0" 16:9 diagonal.
-> >=20
-> > Co-developed-by: Pierre-Hugues Husson <phh@phh.me>
-> > Signed-off-by: Pierre-Hugues Husson <phh@phh.me>
-> > Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
-> > ---
-> >  drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 216 ++++++++++++++++++
-> >  1 file changed, 216 insertions(+)
-> >=20
-> > diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gp=
-u/drm/panel/panel-ilitek-ili9881c.c
-> > index acc560dc5ea5..d962df390815 100644
-> > --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> > +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> > @@ -2387,6 +2387,195 @@ static const struct ili9881c_instr dt300249_ini=
-t[] =3D {
-> >  	ILI9881C_COMMAND_INSTR(0xd3, 0x3f),
-> >  };
-> > =20
-> > +static const struct ili9881c_instr gpd_xd_init[] =3D {
-> > +	ILI9881C_SWITCH_PAGE_INSTR(3),
-> > +	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x02, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x03, 0x53),
-> > +	ILI9881C_COMMAND_INSTR(0x04, 0x13),
-> > +	ILI9881C_COMMAND_INSTR(0x05, 0x13),
-> > +	ILI9881C_COMMAND_INSTR(0x06, 0x06),
-> > +	ILI9881C_COMMAND_INSTR(0x07, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x08, 0x04),
-> > +	ILI9881C_COMMAND_INSTR(0x09, 0x04),
-> > +	ILI9881C_COMMAND_INSTR(0x0a, 0x03),
-> > +	ILI9881C_COMMAND_INSTR(0x0b, 0x03),
-> > +	ILI9881C_COMMAND_INSTR(0x0c, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x0d, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x0e, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x0f, 0x04),
-> > +	ILI9881C_COMMAND_INSTR(0x10, 0x04),
-> > +	ILI9881C_COMMAND_INSTR(0x11, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x12, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x13, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x14, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x15, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x16, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x17, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x18, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x19, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x1a, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x1b, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x1c, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x1d, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x1e, 0xc0),
-> > +	ILI9881C_COMMAND_INSTR(0x1f, 0x80),
-> > +	ILI9881C_COMMAND_INSTR(0x20, 0x04),
-> > +	ILI9881C_COMMAND_INSTR(0x21, 0x0b),
-> > +	ILI9881C_COMMAND_INSTR(0x22, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x23, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x24, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x25, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x26, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x27, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x28, 0x55),
-> > +	ILI9881C_COMMAND_INSTR(0x29, 0x03),
-> > +	ILI9881C_COMMAND_INSTR(0x2a, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x2b, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x2c, 0x06),
-> > +	ILI9881C_COMMAND_INSTR(0x2d, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x2e, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x2f, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x30, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x32, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x33, 0x30),
-> > +	ILI9881C_COMMAND_INSTR(0x34, 0x04),
-> > +	ILI9881C_COMMAND_INSTR(0x35, 0x05),
-> > +	ILI9881C_COMMAND_INSTR(0x36, 0x05),
-> > +	ILI9881C_COMMAND_INSTR(0x37, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x38, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x3a, 0x40),
-> > +	ILI9881C_COMMAND_INSTR(0x3b, 0x40),
-> > +	ILI9881C_COMMAND_INSTR(0x3c, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x3d, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x3e, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x3f, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x40, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x41, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x42, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x43, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x44, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x50, 0x01),
-> > +	ILI9881C_COMMAND_INSTR(0x51, 0x23),
-> > +	ILI9881C_COMMAND_INSTR(0x52, 0x45),
-> > +	ILI9881C_COMMAND_INSTR(0x53, 0x67),
-> > +	ILI9881C_COMMAND_INSTR(0x54, 0x89),
-> > +	ILI9881C_COMMAND_INSTR(0x55, 0xab),
-> > +	ILI9881C_COMMAND_INSTR(0x56, 0x01),
-> > +	ILI9881C_COMMAND_INSTR(0x57, 0x23),
-> > +	ILI9881C_COMMAND_INSTR(0x58, 0x45),
-> > +	ILI9881C_COMMAND_INSTR(0x59, 0x67),
-> > +	ILI9881C_COMMAND_INSTR(0x5a, 0x89),
-> > +	ILI9881C_COMMAND_INSTR(0x5b, 0xab),
-> > +	ILI9881C_COMMAND_INSTR(0x5c, 0xcd),
-> > +	ILI9881C_COMMAND_INSTR(0x5d, 0xef),
-> > +	ILI9881C_COMMAND_INSTR(0x5e, 0x01),
-> > +	ILI9881C_COMMAND_INSTR(0x5f, 0x14),
-> > +	ILI9881C_COMMAND_INSTR(0x60, 0x15),
-> > +	ILI9881C_COMMAND_INSTR(0x61, 0x0c),
-> > +	ILI9881C_COMMAND_INSTR(0x62, 0x0d),
-> > +	ILI9881C_COMMAND_INSTR(0x63, 0x0e),
-> > +	ILI9881C_COMMAND_INSTR(0x64, 0x0f),
-> > +	ILI9881C_COMMAND_INSTR(0x65, 0x10),
-> > +	ILI9881C_COMMAND_INSTR(0x66, 0x11),
-> > +	ILI9881C_COMMAND_INSTR(0x67, 0x08),
-> > +	ILI9881C_COMMAND_INSTR(0x68, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x69, 0x0a),
-> > +	ILI9881C_COMMAND_INSTR(0x6a, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x6b, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x6c, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x6d, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x6e, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x6f, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x70, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x71, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x72, 0x06),
-> > +	ILI9881C_COMMAND_INSTR(0x73, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x74, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x75, 0x14),
-> > +	ILI9881C_COMMAND_INSTR(0x76, 0x15),
-> > +	ILI9881C_COMMAND_INSTR(0x77, 0x11),
-> > +	ILI9881C_COMMAND_INSTR(0x78, 0x10),
-> > +	ILI9881C_COMMAND_INSTR(0x79, 0x0f),
-> > +	ILI9881C_COMMAND_INSTR(0x7a, 0x0e),
-> > +	ILI9881C_COMMAND_INSTR(0x7b, 0x0d),
-> > +	ILI9881C_COMMAND_INSTR(0x7c, 0x0c),
-> > +	ILI9881C_COMMAND_INSTR(0x7d, 0x06),
-> > +	ILI9881C_COMMAND_INSTR(0x7e, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x7f, 0x0a),
-> > +	ILI9881C_COMMAND_INSTR(0x80, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x81, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x82, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x83, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x84, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x85, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x86, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x87, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x88, 0x08),
-> > +	ILI9881C_COMMAND_INSTR(0x89, 0x02),
-> > +	ILI9881C_COMMAND_INSTR(0x8a, 0x02),
-> > +	ILI9881C_SWITCH_PAGE_INSTR(4),
-> > +	ILI9881C_COMMAND_INSTR(0x6c, 0x15),
-> > +	ILI9881C_COMMAND_INSTR(0x6e, 0x3b),
-> > +	ILI9881C_COMMAND_INSTR(0x6f, 0x53),
-> > +	ILI9881C_COMMAND_INSTR(0x3a, 0xa4),
-> > +	ILI9881C_COMMAND_INSTR(0x8d, 0x15),
-> > +	ILI9881C_COMMAND_INSTR(0x87, 0xba),
-> > +	ILI9881C_COMMAND_INSTR(0xb2, 0xd1),
-> > +	ILI9881C_COMMAND_INSTR(0x26, 0x76),
-> > +	ILI9881C_COMMAND_INSTR(0x88, 0x0b),
-> > +	ILI9881C_SWITCH_PAGE_INSTR(1),
-> > +	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
-> > +	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-> > +	ILI9881C_COMMAND_INSTR(0x53, 0x8a),
-> > +	ILI9881C_COMMAND_INSTR(0x55, 0x88),
-> > +	ILI9881C_COMMAND_INSTR(0x50, 0xa6),
-> > +	ILI9881C_COMMAND_INSTR(0x51, 0xa6),
-> > +	ILI9881C_COMMAND_INSTR(0x60, 0x14),
-> > +	ILI9881C_COMMAND_INSTR(0xa0, 0x08),
-> > +	ILI9881C_COMMAND_INSTR(0xa1, 0x27),
-> > +	ILI9881C_COMMAND_INSTR(0xa2, 0x36),
-> > +	ILI9881C_COMMAND_INSTR(0xa3, 0x15),
-> > +	ILI9881C_COMMAND_INSTR(0xa4, 0x17),
-> > +	ILI9881C_COMMAND_INSTR(0xa5, 0x2b),
-> > +	ILI9881C_COMMAND_INSTR(0xa6, 0x1e),
-> > +	ILI9881C_COMMAND_INSTR(0xa7, 0x1f),
-> > +	ILI9881C_COMMAND_INSTR(0xa8, 0x96),
-> > +	ILI9881C_COMMAND_INSTR(0xa9, 0x1c),
-> > +	ILI9881C_COMMAND_INSTR(0xaa, 0x28),
-> > +	ILI9881C_COMMAND_INSTR(0xab, 0x7c),
-> > +	ILI9881C_COMMAND_INSTR(0xac, 0x1b),
-> > +	ILI9881C_COMMAND_INSTR(0xad, 0x1a),
-> > +	ILI9881C_COMMAND_INSTR(0xae, 0x4d),
-> > +	ILI9881C_COMMAND_INSTR(0xaf, 0x23),
-> > +	ILI9881C_COMMAND_INSTR(0xb0, 0x29),
-> > +	ILI9881C_COMMAND_INSTR(0xb1, 0x4b),
-> > +	ILI9881C_COMMAND_INSTR(0xb2, 0x5a),
-> > +	ILI9881C_COMMAND_INSTR(0xb3, 0x2c),
-> > +	ILI9881C_COMMAND_INSTR(0xc0, 0x08),
-> > +	ILI9881C_COMMAND_INSTR(0xc1, 0x26),
-> > +	ILI9881C_COMMAND_INSTR(0xc2, 0x36),
-> > +	ILI9881C_COMMAND_INSTR(0xc3, 0x15),
-> > +	ILI9881C_COMMAND_INSTR(0xc4, 0x17),
-> > +	ILI9881C_COMMAND_INSTR(0xc5, 0x2b),
-> > +	ILI9881C_COMMAND_INSTR(0xc6, 0x1f),
-> > +	ILI9881C_COMMAND_INSTR(0xc7, 0x1f),
-> > +	ILI9881C_COMMAND_INSTR(0xc8, 0x96),
-> > +	ILI9881C_COMMAND_INSTR(0xc9, 0x1c),
-> > +	ILI9881C_COMMAND_INSTR(0xca, 0x29),
-> > +	ILI9881C_COMMAND_INSTR(0xcb, 0x7c),
-> > +	ILI9881C_COMMAND_INSTR(0xcc, 0x1a),
-> > +	ILI9881C_COMMAND_INSTR(0xcd, 0x19),
-> > +	ILI9881C_COMMAND_INSTR(0xce, 0x4d),
-> > +	ILI9881C_COMMAND_INSTR(0xcf, 0x22),
-> > +	ILI9881C_COMMAND_INSTR(0xd0, 0x29),
-> > +	ILI9881C_COMMAND_INSTR(0xd1, 0x4b),
-> > +	ILI9881C_COMMAND_INSTR(0xd2, 0x59),
-> > +	ILI9881C_COMMAND_INSTR(0xd3, 0x2c),
-> > +};
-> > +
-> >  static inline struct ili9881c *panel_to_ili9881c(struct drm_panel *pan=
-el)
-> >  {
-> >  	return container_of(panel, struct ili9881c, panel);
-> > @@ -2699,6 +2888,23 @@ static const struct drm_display_mode dt300249_de=
-fault_mode =3D {
-> >  	.height_mm	=3D 121,
-> >  };
-> > =20
-> > +static const struct drm_display_mode gpd_xd_default_mode =3D {
-> > +	.clock		=3D 60000,
-> > +
-> > +	.hdisplay	=3D 720,
-> > +	.hsync_start	=3D 720 + 10,
-> > +	.hsync_end	=3D 720 + 10 + 13,
-> > +	.htotal		=3D 720 + 10 + 13 + 4,
->=20
-> Comparing to other panels in the same file, this panel seems to have a
-> quite small HBP value.
->=20
-> The ILI9881C datasheet says that Page 1 Reg 27h~28h controls the HBP valu=
-e,
-> the default value is 5 and no panel in this file really sets these values=
-;
-> however all these panels are having a HBP value of at least 20.
+process_midi1_transmit() and process_ump_transmit() run unlocked from
+both the ALSA output trigger and the IN request completion handler,
+and f_midi2_stop_eps() frees IN requests on SET_INTERFACE without
+serializing against them.
 
-BTW another datasheet copy here says that the whole HSA+HBP+HFP has a
-minimum time of 1.6us, which seems to mean 56.25 pixels @ 4 lanes, RGB888,
-60MHz.
+In MIDI 1.0 mode, two concurrent callers of process_midi1_transmit()
+race on port->pending in process_midi1_pending_buf(), underflowing
+port->pending into a huge memmove(). When SET_INTERFACE calls
+f_midi2_stop_eps() while an IN transmit is running, the request being
+filled is freed under the transmitter.
 
-Thanks,
-Icenowy
+Reproduced on dummy_hcd in altset 0 by writing to the UMP device.
 
->=20
-> This seems to be weird, and can be a reason that the panel cannot
-> synchronize to DSI signals.
->=20
-> Thanks,
-> Icenowy
->=20
-> > +
-> > +	.vdisplay	=3D 1280,
-> > +	.vsync_start	=3D 1280 + 48,
-> > +	.vsync_end	=3D 1280 + 48 + 4,
-> > +	.vtotal		=3D 1280 + 48 + 4 + 8,
-> > +
-> > +	.width_mm	=3D 62,
-> > +	.height_mm	=3D 111,
-> > +};
-> > +
-> >  static int ili9881c_get_modes(struct drm_panel *panel,
-> >  			      struct drm_connector *connector)
-> >  {
-> > @@ -2913,11 +3119,21 @@ static const struct ili9881c_desc dt300249_desc=
- =3D {
-> >  	.lanes =3D 4,
-> >  };
-> > =20
-> > +static const struct ili9881c_desc gpd_xd_desc =3D {
-> > +	.init =3D gpd_xd_init,
-> > +	.init_length =3D ARRAY_SIZE(gpd_xd_init),
-> > +	.mode =3D &gpd_xd_default_mode,
-> > +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE =
-|
-> > +		      MIPI_DSI_MODE_LPM,
-> > +	.lanes =3D 4,
-> > +};
-> > +
-> >  static const struct of_device_id ili9881c_of_match[] =3D {
-> >  	{ .compatible =3D "bananapi,lhr050h41", .data =3D &lhr050h41_desc },
-> >  	{ .compatible =3D "bestar,bsd1218-a101kl68", .data =3D &bsd1218_a101k=
-l68_desc },
-> >  	{ .compatible =3D "dcltek,dt300249", .data =3D &dt300249_desc },
-> >  	{ .compatible =3D "feixin,k101-im2byl02", .data =3D &k101_im2byl02_de=
-sc },
-> > +	{ .compatible =3D "gpd,xd-panel", .data =3D &gpd_xd_desc },
-> >  	{ .compatible =3D "startek,kd050hdfia020", .data =3D &kd050hdfia020_d=
-esc },
-> >  	{ .compatible =3D "tdo,tl050hdv35", .data =3D &tl050hdv35_desc },
-> >  	{ .compatible =3D "wanchanglong,w552946aaa", .data =3D &w552946aaa_de=
-sc },
+OOB write because of the underflow:
 
+[   48.568314][ T9607] ------------[ cut here ]------------
+[   48.568330][ T9607] memmove: detected field-spanning write (size 4294967294) of single field "port->buf" at drivers/usb/gadget/function/f_midi2.c:957 (size 32)
+[   48.568336][    C3] BUG: unable to handle page fault for address: ffffed102908202d
+[   48.568344][ T9607] WARNING: drivers/usb/gadget/function/f_midi2.c:957 at process_midi1_transmit+0x1394/0x1930, CPU#1: midi2_m1_race/9607
+[   48.568383][ T9607] Modules linked in:
+[   48.568395][ T9607] CPU: 1 UID: 0 PID: 9607 Comm: midi2_m1_race Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+[   48.568411][ T9607] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   48.568420][ T9607] RIP: 0010:process_midi1_transmit+0x13a3/0x1930
+[   48.568441][ T9607] Code: fc 07 0f 86 18 fe ff ff 31 ed e9 eb f2 ff ff e8 f3 10 e7 f9 48 8d 3d 5c c0 7c 0a b9 20 00 00 00 48 c7 c2 80 ea e4 8c 48 89 ee <67> 48 0f b9 3a e9 ed f8 ff ff e8 ce 10 e7 f9 48 8b 04 24 48 8d 78
+[   48.568464][ T9607] RSP: 0018:ffffc9001279f9c0 EFLAGS: 00010293
+[   48.568478][ T9607] RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000020
+[   48.568487][ T9607] RDX: ffffffff8ce4ea80 RSI: 00000000fffffffe RDI: ffffffff92592ac0
+[   48.568496][ T9607] RBP: 00000000fffffffe R08: ffffffff87dc635e R09: 00000000fffffffe
+[   48.568504][ T9607] R10: ffffffff924c579f R11: 0000000000000000 R12: ffff88804841016c
+[   48.568513][ T9607] R13: ffff888048410000 R14: dffffc0000000000 R15: ffff88804841016e
+[   48.568524][ T9607] FS:  00007fc67a40f640(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
+[   48.568536][ T9607] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   48.568545][ T9607] CR2: 00007fc67bc17000 CR3: 000000004b3ca000 CR4: 0000000000350ef0
+[   48.568553][ T9607] Call Trace:
+[   48.568558][ T9607]  <TASK>
+[   48.568568][ T9607]  ? __pfx_process_midi1_transmit+0x10/0x10
+[   48.568587][ T9607]  ? do_raw_spin_lock+0x12b/0x270
+[   48.568603][ T9607]  ? find_held_lock+0x2b/0x80
+[   48.568619][ T9607]  f_midi2_ump_trigger+0x102/0x120
+[   48.568638][ T9607]  snd_rawmidi_kernel_write1+0x62c/0x8f0
+[   48.568657][ T9607]  snd_rawmidi_write+0x26f/0xc80
+[   48.568683][ T9607]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   48.568701][ T9607]  ? common_file_perm+0x278/0x4f0
+[   48.568725][ T9607]  ? bpf_lsm_file_permission+0x9/0x10
+[   48.568739][ T9607]  ? security_file_permission+0x75/0x230
+[   48.568754][ T9607]  ? rw_verify_area+0xcf/0x6e0
+[   48.568773][ T9607]  vfs_write+0x2b1/0x1140
+[   48.568785][ T9607]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   48.568800][ T9607]  ? __pfx_vfs_write+0x10/0x10
+[   48.568811][ T9607]  ? __fget_files+0x1f1/0x3b0
+[   48.568826][ T9607]  ? __fget_files+0x1fb/0x3b0
+[   48.568841][ T9607]  ksys_write+0x1ef/0x240
+[   48.568863][ T9607]  ? __pfx_ksys_write+0x10/0x10
+[   48.568881][ T9607]  do_syscall_64+0x132/0x7c0
+[   48.568908][ T9607]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   48.568923][ T9607] RIP: 0033:0x45694f
+[   48.568933][ T9607] Code: 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 79 8f 03 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 31 44 89 c7 48 89 44 24 08 e8 bc 8f 03 00 48
+[   48.568945][ T9607] RSP: 002b:00007fc67a40f110 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[   48.568958][ T9607] RAX: ffffffffffffffda RBX: 00000000004fe400 RCX: 000000000045694f
+[   48.568966][ T9607] RDX: 0000000000001000 RSI: 00000000004fe400 RDI: 0000000000000003
+[   48.568975][ T9607] RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffde13a563f
+[   48.568983][ T9607] R10: 0000000000000008 R11: 0000000000000293 R12: 00007fc67a40f640
+[   48.568991][ T9607] R13: 0000000000000010 R14: 000000000041ee60 R15: 00007fc679c0f000
+[   48.569003][ T9607]  </TASK>
+
+UAF while the host toggles altset 0 and 1 rapidly:
+
+[   37.649231][ T9613] ==================================================================
+[   37.649247][ T9613] BUG: KASAN: slab-use-after-free in process_midi1_transmit+0x165f/0x1930
+[   37.649288][ T9613] Read of size 8 at addr ffff888048083218 by task midi2_m1_race/9613
+[   37.649304][ T9613] 
+[   37.649314][ T9613] CPU: 1 UID: 0 PID: 9613 Comm: midi2_m1_race Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+[   37.649339][ T9613] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   37.649360][ T9613] Call Trace:
+[   37.649367][ T9613]  <TASK>
+[   37.649374][ T9613]  dump_stack_lvl+0x116/0x1b0
+[   37.649398][ T9613]  print_report+0xf1/0x5c0
+[   37.649418][ T9613]  ? __virt_addr_valid+0x238/0x430
+[   37.649446][ T9613]  ? process_midi1_transmit+0x165f/0x1930
+[   37.649475][ T9613]  kasan_report+0xca/0x100
+[   37.649494][ T9613]  ? process_midi1_transmit+0x165f/0x1930
+[   37.649525][ T9613]  process_midi1_transmit+0x165f/0x1930
+[   37.649558][ T9613]  ? __pfx_process_midi1_transmit+0x10/0x10
+[   37.649587][ T9613]  ? do_raw_spin_lock+0x12b/0x270
+[   37.649610][ T9613]  ? find_held_lock+0x2b/0x80
+[   37.649635][ T9613]  f_midi2_ump_trigger+0x102/0x120
+[   37.649664][ T9613]  snd_rawmidi_kernel_write1+0x62c/0x8f0
+[   37.649692][ T9613]  snd_rawmidi_write+0x26f/0xc80
+[   37.649716][ T9613]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   37.649737][ T9613]  ? common_file_perm+0x278/0x4f0
+[   37.649767][ T9613]  ? bpf_lsm_file_permission+0x9/0x10
+[   37.649786][ T9613]  ? security_file_permission+0x75/0x230
+[   37.649806][ T9613]  ? rw_verify_area+0xcf/0x6e0
+[   37.649836][ T9613]  vfs_write+0x2b1/0x1140
+[   37.649853][ T9613]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   37.649876][ T9613]  ? __pfx_vfs_write+0x10/0x10
+[   37.649894][ T9613]  ? __fget_files+0x1f1/0x3b0
+[   37.649917][ T9613]  ? __fget_files+0x1fb/0x3b0
+[   37.649940][ T9613]  ksys_write+0x1ef/0x240
+[   37.649958][ T9613]  ? __pfx_ksys_write+0x10/0x10
+[   37.649980][ T9613]  do_syscall_64+0x132/0x7c0
+[   37.650009][ T9613]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   37.650030][ T9613] RIP: 0033:0x45698f
+[   37.650045][ T9613] Code: 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 79 8f 03 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 31 44 89 c7 48 89 44 24 08 e8 bc 8f 03 00 48
+[   37.650065][ T9613] RSP: 002b:00007f185b0500f0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[   37.650084][ T9613] RAX: ffffffffffffffda RBX: 00000000004fe400 RCX: 000000000045698f
+[   37.650098][ T9613] RDX: 0000000000001000 RSI: 00000000004fe400 RDI: 0000000000000003
+[   37.650110][ T9613] RBP: 00007f185b05012c R08: 0000000000000000 R09: 00007fff022429ef
+[   37.650123][ T9613] R10: 0000000000000008 R11: 0000000000000293 R12: 00007f185b050640
+[   37.650135][ T9613] R13: 0000000000000010 R14: 000000000041eea0 R15: 00007f185a850000
+[   37.650154][ T9613]  </TASK>
+[   37.650161][ T9613] 
+[   37.650164][ T9613] Allocated by task 9578:
+[   37.650173][ T9613]  kasan_save_stack+0x24/0x50
+[   37.650200][ T9613]  kasan_save_track+0x14/0x30
+[   37.650226][ T9613]  __kasan_kmalloc+0xaa/0xb0
+[   37.650251][ T9613]  __kmalloc_cache_noprof+0x2da/0x6e0
+[   37.650272][ T9613]  dummy_alloc_request+0xa9/0x1b0
+[   37.650289][ T9613]  usb_ep_alloc_request+0x6e/0x2e0
+[   37.650308][ T9613]  alloc_ep_req+0x28/0x1e0
+[   37.650333][ T9613]  f_midi2_alloc_ep_reqs+0x19b/0x2c0
+[   37.650361][ T9613]  f_midi2_start_eps+0x23a/0x610
+[   37.650382][ T9613]  f_midi2_set_alt+0x2fc/0x610
+[   37.650403][ T9613]  composite_setup+0xb1b/0x9130
+[   37.650419][ T9613]  configfs_composite_setup+0x10f/0x150
+[   37.650445][ T9613]  dummy_timer+0x12ce/0x35c0
+[   37.650463][ T9613]  __hrtimer_run_queues+0x17f/0xa00
+[   37.650491][ T9613]  hrtimer_run_softirq+0x1c9/0x360
+[   37.650517][ T9613]  handle_softirqs+0x20e/0x9e0
+[   37.650541][ T9613]  __irq_exit_rcu+0x184/0x240
+[   37.650563][ T9613]  irq_exit_rcu+0x9/0x30
+[   37.650584][ T9613]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   37.650611][ T9613]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   37.650630][ T9613] 
+[   37.650634][ T9613] Freed by task 0:
+[   37.650642][ T9613]  kasan_save_stack+0x24/0x50
+[   37.650667][ T9613]  kasan_save_track+0x14/0x30
+[   37.650693][ T9613]  kasan_save_free_info+0x3b/0x60
+[   37.650715][ T9613]  __kasan_slab_free+0x61/0x80
+[   37.650730][ T9613]  kfree+0x2ca/0x6e0
+[   37.650747][ T9613]  dummy_free_request+0x56/0x90
+[   37.650763][ T9613]  f_midi2_free_ep_reqs+0x151/0x270
+[   37.650782][ T9613]  f_midi2_set_alt+0x44d/0x610
+[   37.650803][ T9613]  composite_setup+0xb1b/0x9130
+[   37.650818][ T9613]  configfs_composite_setup+0x10f/0x150
+[   37.650840][ T9613]  dummy_timer+0x12ce/0x35c0
+[   37.650858][ T9613]  __hrtimer_run_queues+0x17f/0xa00
+[   37.650884][ T9613]  hrtimer_run_softirq+0x1c9/0x360
+[   37.650910][ T9613]  handle_softirqs+0x20e/0x9e0
+[   37.650932][ T9613]  __irq_exit_rcu+0x184/0x240
+[   37.650954][ T9613]  irq_exit_rcu+0x9/0x30
+[   37.650976][ T9613]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   37.651002][ T9613]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   37.651020][ T9613] 
+[   37.651024][ T9613] The buggy address belongs to the object at ffff888048083200
+[   37.651024][ T9613]  which belongs to the cache kmalloc-128 of size 128
+[   37.651039][ T9613] The buggy address is located 24 bytes inside of
+[   37.651039][ T9613]  freed 128-byte region [ffff888048083200, ffff888048083280)
+[   37.651058][ T9613] 
+[   37.651062][ T9613] The buggy address belongs to the physical page:
+[   37.651071][ T9613] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x48083
+[   37.651088][ T9613] flags: 0x4fff00000000000(node=1|zone=1|lastcpupid=0x7ff)
+[   37.651104][ T9613] page_type: f5(slab)
+[   37.651120][ T9613] raw: 04fff00000000000 ffff88801d042a00 dead000000000122 0000000000000000
+[   37.651137][ T9613] raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+[   37.651148][ T9613] page dumped because: kasan: bad access detected
+[   37.651157][ T9613] page_owner tracks the page as allocated
+[   37.651163][ T9613] page last allocated via order 0, migratetype Unmovable, gfp_mask 0xd2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 40, tgid 40 (kworker/1:1), ts 37471649956
+[   37.651195][ T9613]  post_alloc_hook+0xff/0x130
+[   37.651214][ T9613]  get_page_from_freelist+0xdf0/0x2a10
+[   37.651234][ T9613]  __alloc_frozen_pages_noprof+0x28b/0x2dd0
+[   37.651257][ T9613]  new_slab+0xb9/0x6b0
+[   37.651278][ T9613]  refill_objects+0x10e/0x3d0
+[   37.651299][ T9613]  __pcs_replace_empty_main+0x35a/0x680
+[   37.651319][ T9613]  __kmalloc_cache_noprof+0x592/0x6e0
+[   37.651339][ T9613]  dummy_urb_enqueue+0xa3/0x9a0
+[   37.651366][ T9613]  usb_hcd_submit_urb+0x266/0x1fe0
+[   37.651391][ T9613]  usb_submit_urb+0x8a6/0x18d0
+[   37.651417][ T9613]  do_submit_urbs_locked.part.0+0x197/0x370
+[   37.651440][ T9613]  submit_io_urbs.part.0+0xac/0x130
+[   37.651462][ T9613]  snd_usb_midi_v2_trigger+0x15f/0x1b0
+[   37.651484][ T9613]  snd_rawmidi_kernel_write1+0x62c/0x8f0
+[   37.651503][ T9613]  ump_req_msg+0x158/0x570
+[   37.651523][ T9613]  snd_ump_parse_endpoint+0x104/0xc90
+[   37.651546][ T9613] page last free pid 24 tgid 24 ts 37070428769 stack trace:
+[   37.651559][ T9613]  __free_frozen_pages+0x75e/0x1190
+[   37.651575][ T9613]  rcu_core+0x5f0/0x1260
+[   37.651597][ T9613]  handle_softirqs+0x20e/0x9e0
+[   37.651619][ T9613]  run_ksoftirqd+0x3a/0x60
+[   37.651640][ T9613]  smpboot_thread_fn+0x2bf/0xb40
+[   37.651658][ T9613]  kthread+0x390/0x4a0
+[   37.651677][ T9613]  ret_from_fork+0xb0c/0xdb0
+[   37.651702][ T9613]  ret_from_fork_asm+0x1a/0x30
+[   37.651725][ T9613] 
+[   37.651729][ T9613] Memory state around the buggy address:
+[   37.651737][ T9613]  ffff888048083100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   37.651751][ T9613]  ffff888048083180: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+[   37.651764][ T9613] >ffff888048083200: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   37.651774][ T9613]                             ^
+[   37.651783][ T9613]  ffff888048083280: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+[   37.651796][ T9613]  ffff888048083300: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   37.651806][ T9613] ==================================================================
+
+Run the transmit path from a work item and serialize it with IN
+request allocation and teardown using a per-endpoint lock.
+
+Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) support")
+Fixes: 8b645922b223 ("usb: gadget: Add support for USB MIDI 2.0 function driver")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+---
+v2: rebased on usb-linus, no functional change
+v1: https://lore.kernel.org/r/20261203075318.2517506-1-dreams200260@gmail.com
+
+ drivers/usb/gadget/function/f_midi2.c | 58 +++++++++++++++++++++++---
+ 1 file changed, 53 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
+index c02d6f1..886341a 100644
+--- a/drivers/usb/gadget/function/f_midi2.c
++++ b/drivers/usb/gadget/function/f_midi2.c
+@@ -42,6 +42,8 @@ struct f_midi2_usb_ep {
+ 	unsigned long free_reqs;	/* bitmap for unused requests */
+ 	unsigned int num_reqs;		/* number of allocated requests */
+ 	struct f_midi2_req_ctx *reqs;	/* request context array */
++	spinlock_t tx_lock;
++	struct work_struct tx_work;
+ };
+ 
+ /* Resources for UMP Function Block (and USB Group Terminal Block) */
+@@ -784,7 +786,7 @@ static void f_midi2_ep_in_complete(struct usb_ep *usb_ep,
+ 		return;
+ 	}
+ 
+-	process_ump_transmit(ep);
++	queue_work(system_highpri_wq, &ep->ep_in.tx_work);
+ }
+ 
+ /*
+@@ -1052,6 +1054,23 @@ static void process_midi1_transmit(struct f_midi2 *midi2)
+ 	}
+ }
+ 
++static void f_midi2_tx_work(struct work_struct *work)
++{
++	struct f_midi2_usb_ep *usb_ep =
++		container_of(work, struct f_midi2_usb_ep, tx_work);
++	unsigned long flags;
++
++	if (!usb_ep->usb_ep)
++		return;
++
++	spin_lock_irqsave(&usb_ep->tx_lock, flags);
++	if (usb_ep->ep)
++		process_ump_transmit(usb_ep->ep);
++	else
++		process_midi1_transmit(usb_ep->card);
++	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
++}
++
+ /* complete handler for MIDI1 EP-in requests */
+ static void f_midi2_midi1_ep_in_complete(struct usb_ep *usb_ep,
+ 					 struct usb_request *req)
+@@ -1068,7 +1087,7 @@ static void f_midi2_midi1_ep_in_complete(struct usb_ep *usb_ep,
+ 		return;
+ 	}
+ 
+-	process_midi1_transmit(midi2);
++	queue_work(system_highpri_wq, &midi2->midi1_ep_in.tx_work);
+ }
+ 
+ /* complete handler for MIDI1 EP-out requests */
+@@ -1227,6 +1246,9 @@ static int f_midi2_init_ep(struct f_midi2 *midi2, struct f_midi2_ep *ep,
+ /* Free EP */
+ static void f_midi2_free_ep(struct f_midi2_usb_ep *usb_ep)
+ {
++	unsigned long flags;
++
++	spin_lock_irqsave(&usb_ep->tx_lock, flags);
+ 	f_midi2_drop_reqs(usb_ep);
+ 
+ 	f_midi2_free_ep_reqs(usb_ep);
+@@ -1235,6 +1257,7 @@ static void f_midi2_free_ep(struct f_midi2_usb_ep *usb_ep)
+ 	usb_ep->num_reqs = 0;
+ 	usb_ep->free_reqs = 0;
+ 	usb_ep->reqs = NULL;
++	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
+ }
+ 
+ /* Queue requests for EP-out at start */
+@@ -1264,9 +1287,13 @@ static void f_midi2_queue_out_reqs(struct f_midi2_usb_ep *usb_ep)
+ static void f_midi2_stop_eps(struct f_midi2_usb_ep *ep_in,
+ 			     struct f_midi2_usb_ep *ep_out)
+ {
++	unsigned long flags;
++
++	spin_lock_irqsave(&ep_in->tx_lock, flags);
+ 	f_midi2_drop_reqs(ep_in);
+-	f_midi2_drop_reqs(ep_out);
+ 	f_midi2_free_ep_reqs(ep_in);
++	spin_unlock_irqrestore(&ep_in->tx_lock, flags);
++	f_midi2_drop_reqs(ep_out);
+ 	f_midi2_free_ep_reqs(ep_out);
+ }
+ 
+@@ -1275,6 +1302,7 @@ static int f_midi2_start_eps(struct f_midi2_usb_ep *ep_in,
+ 			     struct f_midi2_usb_ep *ep_out,
+ 			     struct usb_function *fn)
+ {
++	unsigned long flags;
+ 	int err;
+ 
+ 	err = f_midi2_start_ep(ep_in, fn);
+@@ -1284,7 +1312,9 @@ static int f_midi2_start_eps(struct f_midi2_usb_ep *ep_in,
+ 	if (err)
+ 		return err;
+ 
++	spin_lock_irqsave(&ep_in->tx_lock, flags);
+ 	err = f_midi2_alloc_ep_reqs(ep_in);
++	spin_unlock_irqrestore(&ep_in->tx_lock, flags);
+ 	if (err)
+ 		return err;
+ 	err = f_midi2_alloc_ep_reqs(ep_out);
+@@ -1481,10 +1511,11 @@ static void f_midi2_ump_trigger(struct snd_ump_endpoint *ump, int dir, int up)
+ 	if (up && dir == SNDRV_RAWMIDI_STREAM_OUTPUT) {
+ 		switch (midi2->operation_mode) {
+ 		case MIDI_OP_MODE_MIDI1:
+-			process_midi1_transmit(midi2);
++			queue_work(system_highpri_wq,
++				   &midi2->midi1_ep_in.tx_work);
+ 			break;
+ 		case MIDI_OP_MODE_MIDI2:
+-			process_ump_transmit(ep);
++			queue_work(system_highpri_wq, &ep->ep_in.tx_work);
+ 			break;
+ 		}
+ 	}
+@@ -2079,11 +2110,21 @@ static int f_midi2_bind(struct usb_configuration *c, struct usb_function *f)
+ }
+ 
+ /* gadget function unbind callback */
++static void f_midi2_cancel_tx_work(struct f_midi2 *midi2)
++{
++	int i;
++
++	cancel_work_sync(&midi2->midi1_ep_in.tx_work);
++	for (i = 0; i < midi2->num_eps; i++)
++		cancel_work_sync(&midi2->midi2_eps[i].ep_in.tx_work);
++}
++
+ static void f_midi2_unbind(struct usb_configuration *c, struct usb_function *f)
+ {
+ 	struct f_midi2 *midi2 = func_to_midi2(f);
+ 	int i;
+ 
++	f_midi2_cancel_tx_work(midi2);
+ 	f_midi2_free_card(midi2);
+ 
+ 	f_midi2_free_ep(&midi2->midi1_ep_in);
+@@ -2732,6 +2773,7 @@ static void do_f_midi2_free(struct f_midi2 *midi2, struct f_midi2_opts *opts)
+ 
+ static void f_midi2_free(struct usb_function *f)
+ {
++	f_midi2_cancel_tx_work(func_to_midi2(f));
+ 	do_f_midi2_free(func_to_midi2(f),
+ 			container_of(f->fi, struct f_midi2_opts, func_inst));
+ }
+@@ -2854,6 +2896,9 @@ static struct usb_function *f_midi2_alloc(struct usb_function_instance *fi)
+ 	++opts->refcnt;
+ 
+ 	spin_lock_init(&midi2->queue_lock);
++	spin_lock_init(&midi2->midi1_ep_in.tx_lock);
++	spin_lock_init(&midi2->midi1_ep_out.tx_lock);
++	INIT_WORK(&midi2->midi1_ep_in.tx_work, f_midi2_tx_work);
+ 
+ 	midi2->func.name = "midi2_func";
+ 	midi2->func.bind = f_midi2_bind;
+@@ -2873,6 +2918,9 @@ static struct usb_function *f_midi2_alloc(struct usb_function_instance *fi)
+ 
+ 	for (i = 0; i < num_eps; i++) {
+ 		ep = &midi2->midi2_eps[i];
++		spin_lock_init(&ep->ep_in.tx_lock);
++		spin_lock_init(&ep->ep_out.tx_lock);
++		INIT_WORK(&ep->ep_in.tx_work, f_midi2_tx_work);
+ 		ep->info = opts->eps[i]->info;
+ 		ep->info.ep_name = NULL;
+ 		ep->info.product_id = NULL;
