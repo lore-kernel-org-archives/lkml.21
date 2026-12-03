@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315720;
-	b=ncImRHrdEEkQkj834N9PjwhZF3sXH9WaUAqsyqSHTq9DoFVpFD50cWBb0wjIOihecJVe
-	 oYSWTJ1jWeSPt2i4Pwauu5/8BK3I45+I414pPxA8bVuq3WD7yQIPvnnAKd64noJZjVfSX
-	 U33QwYldKyzMIBbVx56DJv8Dgq67WwbcHbVeX95+/ApMuHm02QBWW6V8sa+Ilv/9FTgAv
-	 jMid3qDoHGli8GSGDzlkolSD3wpJSY6iyng1Hi6jNP+e2h1MxWt/cgyLGI65qIHLB0uD9
-	 JMYr2ldX2JcbBa1Qa2ssWZW9DD9fgWQ9cvGnYm2eUyZuFfYaRhZt43kiszWoT3vlQ/A==
+	t=1796315738;
+	b=hynH5rettU82zqpXaY+oAge2hUHbxpH03Gak5mSDFVY0G9qfjHIF0r+VLscxC0Z2DGXB
+	 KKstb2vCClC4HH/lCQ2OvpjJnvQEiyscv26HFq5+GTyjHuDF+h3MsqVl8qtHENlPblooE
+	 yk3Uvra6/9k3PX6bC0Hbo4/LB4rVS7Pb3KxeQrncKtfqwfjm48+7IHzvC+WsabgydbEwf
+	 cefxelF3L6c+b80GRiQQkNHYOj6PohzXTP5NkV/1dr6FQa94queS0JBLzp7CVGkcQmOf7
+	 1XNSGpD4yhWe+pAHKcyAVBCB9qsS4+jzKyTmITlcDCcEQ1sjj5mUK9Dt0Lq8+zVVJng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315720;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=;
-	b=EzYUVXOoAdH9N0PlQdjfEQ9TPSTZKWGSCGtFfEES2RnfXV/vqzpePjnF+y6P9FtEHToC
-	 r8it6YPD/Jnyp/H1q7C3TuhnA0BPpotjMXTIGFNQpTxoNFRB0WHl8/1+WpxrbIa4dxKRV
-	 7s2pm0Dx8/rDa+ozFyC42PzhuAy48ws2LHoqSQpXscBa7JOu+f8LW0eXRQPYRbf0qoqSh
-	 eaXnEiQbEYRkBiWZh3PFuTtezE1bpAjVyj/TIGJ3MwcTlG4tHmXz0ibhDDDg0+eCkCwRs
-	 QKYazs88hb5aJUEY0iAaMDUls9miuHMY/MC7FrSAXpWkSvPDSiQGPi8+GFUnBrtRtWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315738;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=Bvdlu8CAme0vcbBVDSTXfbH3eBKIthWczwrGYLuZJ14=;
+	b=YMlqP1EEaUSxy8xBq6IVIhd1LHQljfQ3mzhvJeofTN9AbK7eMvdTBXSu0LNi73R2li57
+	 q+cxqRzkt1Hn6RswbBvTWpCPcERFdITNsi1AEZG6Nx3dfWi3rk6mcdPY9JrFZ8Cnc50ZD
+	 TKbMlJ3hkD3vTeODZH0tKxm19qSeTyc2viMOgaOKxlXOZetKm120jRIy5d9JLaJ6jqKXT
+	 XQ15K+3ThZeh9SqWLbE6n/81GVfSnZEhcJjcAqWUOfpMQtq6AP+6yQ10G16ReYxbyXfjS
+	 vav7u8P4MwQjqaU/h7EKfr33w2JKGI3+TKFfsi7y8LQsMUTiAw/2NXQQnAdzxzp19Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C7YE0WoP;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2779606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2779606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8AE606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:35:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8AE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1
-Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZ9m3-0018Mp-Ub; Thu, 03 Dec 2026 17:35:11 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:From:Subject:MIME-Version:Date:Message-ID;
-	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=; b=FX4apOo1duIbWeXtuUTtOaWANI
-	9jhCHL1GVQP6SQUCYPX7E6TLGl5C7cW4kl68iCia//htfTx+tJs1FyA0IWHqLBuKDNEuF+rmu5eBR
-	wOEiHxZ5kvOIymfq4g5TG1rrxQetT90a42+uwu/NxYec14HCon88ckEWP/Br00NPE9pVePRmD82CA
-	NpkBa2O4yR//W9e2LFqv5jXgKFm/kOGxQ4/d08ZOLdX555RUaPO9RX0NeJ9PIBeza3yY/wIuCY5/s
-	3MDF2XLnvxeE+f67BZshU5J2iMj4wHVkgKf2ky1ZCWjXwaiBCQBGUHz99x19zD2AKKUCajiVcv0xP
-	GZTazLyA==;
-Received: from [10.9.9.73] (helo=submission02.runbox)
-	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZ9ls-00023k-QW; Thu, 03 Dec 2026 17:35:00 +0100
-Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xZ9lg-000rQi-W8;
-	Thu, 03 Dec 2026 17:34:49 +0100
-Message-ID: <01aa6029-f304-48c7-b4d0-03a33a1e8ea7@rbox.co>
-Date: Thu, 3 Dec 2026 17:34:47 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C7YE0WoP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796315738; x=1827851738;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=AmWLjKzwCKdBm1/aKmeeEitkEu7uvcxAglQFjtkPTIs=;
+  b=C7YE0WoP4z01UbVx/vsTZ+qdEY3cQmMqB/V7pnTAYPrEhT9+LEck62Gb
+   A73ooukOpbasH5SF92OpxH6XrtH6x59l7L3UJOZfM8bH9LWQcu+mjMrDe
+   KHsVH+PM6X4YrdmmJi1ldBVg/mpiE3s8rByCr1iHE4tcjB5l4GFJcNsYE
+   QBwzleLUACDQqmSLK5s3Erm6RFZHeU770F6luAKUEwtY98qf0PYNYzEmc
+   19AiEGIKCm4bJAuhC/Q4f81pT+h59O1OUDdrkhTBdlDUK2LkBOl5tjtTC
+   d6xY+MnRqZm2KEwZWDNrJFnv5lUpBRp7Q8l5k6PenfvR6sdnQ60ZvKZd5
+   g==;
+X-CSE-ConnectionGUID: Olon/fBqQMes2sTHu7gUCQ==
+X-CSE-MsgGUID: +br/7bE/RHGtRykvGXYm/w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="4646"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="4646"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:35:37 -0800
+X-CSE-ConnectionGUID: 0Cn7b9VkTk2no40263B8XQ==
+X-CSE-MsgGUID: nLvxk4PSSj2oy/eOvkLYWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="15516385"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:35:35 -0800
+Date: Thu, 3 Dec 2026 18:35:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>, Andy Shevchenko <andy@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Thomas Fourier <fourier.thomas@gmail.com>,
+	Russell King <rmk+kernel@arm.linux.org.uk>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] auxdisplay: arm-charlcd: propagate ready wait failures
+Message-ID: <axGaVAipJX-kpHE2@ashevche-desk.local>
+References: <20260623135159.38422-1-pengpeng@iscas.ac.cn>
+ <CAD++jLmaHdxbpbggMcBr4XpuqBOYm2UEDt850PNbxOWz10cKGw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,39 +83,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
- vsock_for_each_connected_socket()
-From: Michal Luczaj <mhal@rbox.co>
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
- <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
- <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLmaHdxbpbggMcBr4XpuqBOYm2UEDt850PNbxOWz10cKGw@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 11/30/26 18:14, Michal Luczaj wrote:
-> ...
-> I'm happy to post a patch, just making sure I haven't missed some good
-> reason why not to.
-Here it is. Stamped "RFC" so it won't clash with your in-flight series:
-https://lore.kernel.org/netdev/20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co/
+On Thu, Dec 03, 2026 at 03:28:18PM +0100, Linus Walleij wrote:
+> On Tue, Jun 23, 2026 at 3:52 PM Pengpeng Hou <pengpeng@iscas.ac.cn> wrote:
+> 
+> > The 4-bit read path waits for CHAR_RAW_VALID before reading each nibble,
+> > but the poll/IRQ wait results were ignored. A timeout could therefore
+> > still assemble a byte from CHAR_RD and feed it into the busy-flag path
+> > as if valid data had arrived.
+> >
+> > Return errors from the ready waits and propagate them through the local
+> > 4-bit helpers. Initialization logs delayed-work failures, while suspend
+> > and resume return the command error to the PM core.
+> >
+> > Fixes: ce8962455e90 ("ARM: 6214/2: driver for the character LCD found in ARM refdesigns")
+> > Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+> 
+> Can't test it right now but the hardware exists and is used on still
+> deployed reference designs so:
+> Acked-by: Linus Walleij <linusw@kernel.org>
+
+Thanks, it doesn't apply to my tree.
+
+Pengpeng Hou, if you want still this patch to go, rebase on top of auxdisplay
+for-next branch and resend with Linus tag included (and comment added that
+it was not tested on real HW).
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
