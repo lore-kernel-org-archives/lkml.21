@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305313;
-	b=TZJsG+oP58kPMa/qi76LzWqv72/iuKOuhATeEeH+un0/Y7r1ORfJqg71oNYYMv4i9qpf
-	 V3gBW1ejxtieRAoTxcUXbamRR3ryFgRwLHmKMH+f/HICBJtPydK8Y4OjKZYrhbU80iDnS
-	 aEGlpPSuDzcAqzbaVjgB+J4q/qzAWxCsSLOiwc5LCkFRyVnWjHsr/36mb9Whn5frLD/N5
-	 xIuDxwRuS+JKt2QVZpspyVpGEIcRpJEi3TrgFTwASzYWYA5whBOb9Duu+y42W15TLElOQ
-	 lG6jatkjNYgCiDq+TAjtCgPRkBjLNRirSQhZtuS7jMcghiLB8pZ1QWlDdFENO/HLcpQ==
+	t=1796305326;
+	b=Hhnp8VkKRry+F3D3vE4tz+3fg0jX6go0kD6e8ZQxoc65bUayvPguxYBWwSYcqxD71w3U
+	 ZiwKsN9WbATwS/a3oImBBSylfpRFDbWJMMDV6zImMPkLZoLQUp9wAOJ1ye5zvio/gK5Fn
+	 RD4OAwKGJhy928rP/VCzBWu1wYhSEMgl8KWGoEUVC9oCCJ1lHcrQnZIQB8e0mlKdiVt8T
+	 WXpbc0GEdAAkaulPMYPMUUn13h9h0Os2801uyyOR+t+XuRbDL6Ah9roqu7aBl0zOJELyx
+	 CjHtfLiH6CdTf5n2ZMV8OM7jTXIr5zEYxc49Z9BuB8WjjUfzroaGMS0r56jEvc5qrbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305326;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=oRfcpOoHdyZhsRUtnFl1JpFDAOETGpk7DWvCr3pGcSo=;
-	b=ZXHD5ITCkovzEdP6MqKjqqraZjhamNPHhK1BlIvJPu2WKIkIs+Bc+od22taA5ZDSJt/4
-	 bFyFPZ5F6eP6JBQL2T71HRLSAiGQVpCdkHnRY+ynhLtFIoBYBmUt09ClJVibv6FCIjKbD
-	 1mnWczju0mv4Yb4kb89SpjW9htdSSF67bmy/5uA8jEbzhcGP6YrfaOM7J4xqj4a/xYsJr
-	 xTbpyEFajnA0ZRVePJABsSIpZ7DwEFl85hlsG58yxZylQNoS5vfklRDpj6Wr56t+kG5gg
-	 yLlrtKWUW/uCGuJuTEupx7lhxgrgGL/XRbQ//tW40u8Pu2EYin130fAJNsaM95jgINA==
+	bh=dwaA4yKo4guHxf65j9oSyS3ArnRKCaarZ4Mczl1A4yw=;
+	b=D9WREwb8FteNo50GqEzmkRbv/9l4RKbIxpO6lWH1FQTlqEFFyvjzm2G2TgpgWck6ocH6
+	 aDix4Mz2i/eKEotXTrV063Nb15E395QBRZklp9y7s8AfSRyWCmzQhsuGoN0AaKvJxiSZ6
+	 Cs3hC3tRaoS7POZFFbQtTSx3NbJ+u7nKsLzrZU63qhSAxgmgXkQD4AdDGUfxMJeIHmSCr
+	 zp4NJKmuenli4BMotV08zGGBh6BAiNXC6nyQfZ5QtS/Gf9+Zq/SovdiVjoX3h/zwcVwNT
+	 1YbwRY5sqsugDvYJd8Akwf9yqPn8Cnn5ON9g7Q4jrMMuCzBqCoXkjYCAQCoX092Wjog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="RyFrig/f";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SS25E7xa;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85CDD606A682;
-	Thu,  3 Dec 2026 13:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CDD606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DD08606A333;
+	Thu,  3 Dec 2026 13:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD08606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RyFrig/f
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SS25E7xa
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 226411596;
-	Thu,  3 Dec 2026 05:41:49 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CD49316A3;
+	Thu,  3 Dec 2026 05:42:02 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7DDA43F7D8;
-	Thu,  3 Dec 2026 05:41:45 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 335043F86F;
+	Thu,  3 Dec 2026 05:41:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305311; bh=KrOwbdYmKcmFa6dsZLkIqgBTZLLL6bYtkiIhhEVxcZA=;
+	t=1796305325; bh=ezNosfX0SCbGXiXiH9Y5Fxhuu8VNblJbX+koUltc5Mw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=RyFrig/fy7VqpW0f6Wd5/2DgWGMhrx/DGhddl5RTIt/0+iGRxNnA/P5XYMnPK4uYz
-	 UMqzjzujiPKKvRysl5uJugAnh3J0iqKt6xXsobMS3eS0QsmCasSNux0sjpsIhsiLzf
-	 aZ65Unuf5aGO+Um73uV+MlSKlCegbZ7867IvP2U0=
+	b=SS25E7xaKo0QsbhFHphLajNY7WIdu1Fqz/WW2KTC38LLAplt9Co19tbsCUGgftPmx
+	 aFxEsLpJwYiizo8JZ5UcJqYc64X5uJZc+MfCCZaOT9iVrXJOq5AYeJrZQnBQVRqWoc
+	 h8HMAS9R168lkYblxJ9UTvQYcl+mWIjDRuD2XK0Q=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:18 +0000
-Subject: [PATCH v8 13/22] ACPI: APEI: GHES: share macros via a private
- header
+Date: Thu, 03 Dec 2026 13:40:20 +0000
+Subject: [PATCH v8 15/22] ACPI: APEI: GHES: move GHESv2 ack and alloc
+ helpers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-13-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-15-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -86,319 +86,177 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=10937;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4777;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=KrOwbdYmKcmFa6dsZLkIqgBTZLLL6bYtkiIhhEVxcZA=;
- b=4WyEr3PnraTtWSynl4oRqF46LA/llAFS55MyUFNRmkYKOjnHuhE7GbZuW7ai+62vFVW5HQYvi
- GbHjvDdRDC8DDPGCGLlYmPh9CbokOPwZy1aQmMzH2bmNIyK6NQJTbji
+ bh=ezNosfX0SCbGXiXiH9Y5Fxhuu8VNblJbX+koUltc5Mw=;
+ b=IcbTfpzs6V+UuG0cmcYmS3swP9z5h3aJdBB1xUEVqMp+r/ZIJpxfx/EEzsgn9gZPIfisgotz4
+ WxF4KMQ8kcrADa8YPC/HTBILMdh2vegAp1UlQ+RTumM5Vu1TjiOFqS9
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-Carve the CPER helper macros out of ghes.c and place them in a private
-header so they can be shared with upcoming helper files.
-
-Move the vendor record entry declaration and the prototypes for the CPER
-read and clear helpers along with ghes_new() and ghes_fini() into the same
-header. This requires dropping their local static visibility in ghes.c.
+Move the GHESv2 acknowledgment and error-source allocation helpers from
+ghes.c into ghes_cper.c. This is a mechanical refactor that keeps the
+logic unchanged while making the helpers reusable.
 
 Reviewed-by: Jonathan Cameron <jic23@kernel.org>
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c |  94 +++++++++---------------------------------
- include/acpi/ghes_cper.h | 103 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 121 insertions(+), 76 deletions(-)
+ drivers/acpi/apei/ghes.c      | 65 -------------------------------------------
+ drivers/acpi/apei/ghes_cper.c | 65 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 65 insertions(+), 65 deletions(-)
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 84a8b7ee911f..6726a60f295a 100644
+index 897fb2a9da7f..ee2436ecdcf9 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -49,6 +49,7 @@
+@@ -178,71 +178,6 @@ void ghes_estatus_pool_region_free(unsigned long addr, u32 size)
+ }
+ EXPORT_SYMBOL_GPL(ghes_estatus_pool_region_free);
  
- #include <acpi/actbl1.h>
- #include <acpi/ghes.h>
-+#include <acpi/ghes_cper.h>
- #include <acpi/apei.h>
- #include <asm/fixmap.h>
- #include <asm/tlbflush.h>
-@@ -57,40 +58,6 @@
- 
- #include "apei-internal.h"
- 
--#define GHES_PFX	"GHES: "
--
--#define GHES_ESTATUS_MAX_SIZE		65536
--#define GHES_ESOURCE_PREALLOC_MAX_SIZE	65536
--
--#define GHES_ESTATUS_POOL_MIN_ALLOC_ORDER 3
--
--/* This is just an estimation for memory pool allocation */
--#define GHES_ESTATUS_CACHE_AVG_SIZE	512
--
--#define GHES_ESTATUS_CACHES_SIZE	4
--
--#define GHES_ESTATUS_IN_CACHE_MAX_NSEC	10000000000ULL
--/* Prevent too many caches are allocated because of RCU */
--#define GHES_ESTATUS_CACHE_ALLOCED_MAX	(GHES_ESTATUS_CACHES_SIZE * 3 / 2)
--
--#define GHES_ESTATUS_CACHE_LEN(estatus_len)			\
--	(sizeof(struct ghes_estatus_cache) + (estatus_len))
--#define GHES_ESTATUS_FROM_CACHE(estatus_cache)			\
--	((struct acpi_hest_generic_status *)				\
--	 ((struct ghes_estatus_cache *)(estatus_cache) + 1))
--
--#define GHES_ESTATUS_NODE_LEN(estatus_len)			\
--	(sizeof(struct ghes_estatus_node) + (estatus_len))
--#define GHES_ESTATUS_FROM_NODE(estatus_node)			\
--	((struct acpi_hest_generic_status *)				\
--	 ((struct ghes_estatus_node *)(estatus_node) + 1))
--
--#define GHES_VENDOR_ENTRY_LEN(gdata_len)                               \
--	(sizeof(struct ghes_vendor_record_entry) + (gdata_len))
--#define GHES_GDATA_FROM_VENDOR_ENTRY(vendor_entry)                     \
--	((struct acpi_hest_generic_data *)                              \
--	((struct ghes_vendor_record_entry *)(vendor_entry) + 1))
--
- /*
-  *  NMI-like notifications vary by architecture, before the compiler can prune
-  *  unused static functions it needs a value for these enums.
-@@ -102,25 +69,6 @@
- 
- static ATOMIC_NOTIFIER_HEAD(ghes_report_chain);
- 
--static inline bool is_hest_type_generic_v2(struct ghes *ghes)
+-static int map_gen_v2(struct ghes *ghes)
 -{
--	return ghes->generic->header.type == ACPI_HEST_TYPE_GENERIC_ERROR_V2;
+-	return apei_map_generic_address(&ghes->generic_v2->read_ack_register);
 -}
 -
--/*
-- * A platform may describe one error source for the handling of synchronous
-- * errors (e.g. MCE or SEA), or for handling asynchronous errors (e.g. SCI
-- * or External Interrupt). On x86, the HEST notifications are always
-- * asynchronous, so only SEA on ARM is delivered as a synchronous
-- * notification.
-- */
--static inline bool is_hest_sync_notify(struct ghes *ghes)
+-static void unmap_gen_v2(struct ghes *ghes)
 -{
--	u8 notify_type = ghes->generic->notify.type;
--
--	return notify_type == ACPI_HEST_NOTIFY_SEA;
+-	apei_unmap_generic_address(&ghes->generic_v2->read_ack_register);
 -}
 -
- /*
-  * This driver isn't really modular, however for the time being,
-  * continuing to use module_param is the easiest way to remain
-@@ -165,12 +113,6 @@ static DEFINE_MUTEX(ghes_devs_mutex);
-  */
- static DEFINE_SPINLOCK(ghes_notify_lock_irq);
- 
--struct ghes_vendor_record_entry {
--	struct work_struct work;
--	int error_severity;
--	char vendor_record[];
--};
+-struct ghes *ghes_new(struct acpi_hest_generic *generic)
+-{
+-	struct ghes *ghes;
+-	unsigned int error_block_length;
+-	int rc;
 -
- static struct gen_pool *ghes_estatus_pool;
- static DEFINE_MUTEX(ghes_estatus_pool_lock);
- 
-@@ -281,7 +223,7 @@ static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
+-	ghes = kzalloc_obj(*ghes);
+-	if (!ghes)
+-		return ERR_PTR(-ENOMEM);
+-
+-	ghes->generic = generic;
+-	if (is_hest_type_generic_v2(ghes)) {
+-		rc = map_gen_v2(ghes);
+-		if (rc)
+-			goto err_free;
+-	}
+-
+-	rc = apei_map_generic_address(&generic->error_status_address);
+-	if (rc)
+-		goto err_unmap_read_ack_addr;
+-	error_block_length = generic->error_block_length;
+-	if (error_block_length > GHES_ESTATUS_MAX_SIZE) {
+-		pr_warn(FW_WARN GHES_PFX
+-			"Error status block length is too long: %u for "
+-			"generic hardware error source: %d.\n",
+-			error_block_length, generic->header.source_id);
+-		error_block_length = GHES_ESTATUS_MAX_SIZE;
+-	}
+-	ghes->estatus = kmalloc(error_block_length, GFP_KERNEL);
+-	ghes->estatus_length = error_block_length;
+-	if (!ghes->estatus) {
+-		rc = -ENOMEM;
+-		goto err_unmap_status_addr;
+-	}
+-
+-	return ghes;
+-
+-err_unmap_status_addr:
+-	apei_unmap_generic_address(&generic->error_status_address);
+-err_unmap_read_ack_addr:
+-	if (is_hest_type_generic_v2(ghes))
+-		unmap_gen_v2(ghes);
+-err_free:
+-	kfree(ghes);
+-	return ERR_PTR(rc);
+-}
+-
+-void ghes_fini(struct ghes *ghes)
+-{
+-	kfree(ghes->estatus);
+-	apei_unmap_generic_address(&ghes->generic->error_status_address);
+-	if (is_hest_type_generic_v2(ghes))
+-		unmap_gen_v2(ghes);
+-}
+-
+ static inline int ghes_severity(int severity)
+ {
+ 	switch (severity) {
+diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
+index 0c3f52b2d7f1..9c668725e08a 100644
+--- a/drivers/acpi/apei/ghes_cper.c
++++ b/drivers/acpi/apei/ghes_cper.c
+@@ -63,6 +63,71 @@ static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
  	apei_write(val, &gv2->read_ack_register);
  }
  
--static struct ghes *ghes_new(struct acpi_hest_generic *generic)
++static int map_gen_v2(struct ghes *ghes)
++{
++	return apei_map_generic_address(&ghes->generic_v2->read_ack_register);
++}
++
++static void unmap_gen_v2(struct ghes *ghes)
++{
++	apei_unmap_generic_address(&ghes->generic_v2->read_ack_register);
++}
++
 +struct ghes *ghes_new(struct acpi_hest_generic *generic)
- {
- 	struct ghes *ghes;
- 	unsigned int error_block_length;
-@@ -328,7 +270,7 @@ static struct ghes *ghes_new(struct acpi_hest_generic *generic)
- 	return ERR_PTR(rc);
- }
- 
--static void ghes_fini(struct ghes *ghes)
++{
++	struct ghes *ghes;
++	unsigned int error_block_length;
++	int rc;
++
++	ghes = kzalloc_obj(*ghes);
++	if (!ghes)
++		return ERR_PTR(-ENOMEM);
++
++	ghes->generic = generic;
++	if (is_hest_type_generic_v2(ghes)) {
++		rc = map_gen_v2(ghes);
++		if (rc)
++			goto err_free;
++	}
++
++	rc = apei_map_generic_address(&generic->error_status_address);
++	if (rc)
++		goto err_unmap_read_ack_addr;
++	error_block_length = generic->error_block_length;
++	if (error_block_length > GHES_ESTATUS_MAX_SIZE) {
++		pr_warn(FW_WARN GHES_PFX
++			"Error status block length is too long: %u for "
++			"generic hardware error source: %d.\n",
++			error_block_length, generic->header.source_id);
++		error_block_length = GHES_ESTATUS_MAX_SIZE;
++	}
++	ghes->estatus = kmalloc(error_block_length, GFP_KERNEL);
++	ghes->estatus_length = error_block_length;
++	if (!ghes->estatus) {
++		rc = -ENOMEM;
++		goto err_unmap_status_addr;
++	}
++
++	return ghes;
++
++err_unmap_status_addr:
++	apei_unmap_generic_address(&generic->error_status_address);
++err_unmap_read_ack_addr:
++	if (is_hest_type_generic_v2(ghes))
++		unmap_gen_v2(ghes);
++err_free:
++	kfree(ghes);
++	return ERR_PTR(rc);
++}
++
 +void ghes_fini(struct ghes *ghes)
- {
- 	kfree(ghes->estatus);
- 	apei_unmap_generic_address(&ghes->generic->error_status_address);
-@@ -378,8 +320,8 @@ static void ghes_copy_tofrom_phys(void *buffer, u64 paddr, u32 len,
- }
- 
- /* Check the top-level record header has an appropriate size. */
--static int __ghes_check_estatus(struct ghes *ghes,
--				struct acpi_hest_generic_status *estatus)
-+int __ghes_check_estatus(struct ghes *ghes,
-+			 struct acpi_hest_generic_status *estatus)
- {
- 	u32 len = cper_estatus_len(estatus);
- 	u32 max_len = min(ghes->generic->error_block_length,
-@@ -404,9 +346,9 @@ static int __ghes_check_estatus(struct ghes *ghes,
- }
- 
- /* Read the CPER block, returning its address, and header in estatus. */
--static int __ghes_peek_estatus(struct ghes *ghes,
--			       struct acpi_hest_generic_status *estatus,
--			       u64 *buf_paddr, enum fixed_addresses fixmap_idx)
-+int __ghes_peek_estatus(struct ghes *ghes,
-+			struct acpi_hest_generic_status *estatus,
-+			u64 *buf_paddr, enum fixed_addresses fixmap_idx)
- {
- 	struct acpi_hest_generic *g = ghes->generic;
- 	int rc;
-@@ -415,7 +357,7 @@ static int __ghes_peek_estatus(struct ghes *ghes,
- 	if (rc) {
- 		*buf_paddr = 0;
- 		pr_warn_ratelimited(FW_WARN GHES_PFX
--"Failed to read error status block address for hardware error source: %d.\n",
-+				    "Failed to read error status block address for hardware error source: %d.\n",
- 				   g->header.source_id);
- 		return -EIO;
- 	}
-@@ -432,9 +374,9 @@ static int __ghes_peek_estatus(struct ghes *ghes,
- 	return 0;
- }
- 
--static int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
--			       u64 buf_paddr, enum fixed_addresses fixmap_idx,
--			       size_t buf_len)
-+int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
-+			u64 buf_paddr, enum fixed_addresses fixmap_idx,
-+			size_t buf_len)
- {
- 	u32 len;
- 
-@@ -460,9 +402,9 @@ static int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
- 	return 0;
- }
- 
--static int ghes_read_estatus(struct ghes *ghes,
--			     struct acpi_hest_generic_status *estatus,
--			     u64 *buf_paddr, enum fixed_addresses fixmap_idx)
-+int ghes_read_estatus(struct ghes *ghes,
-+		      struct acpi_hest_generic_status *estatus,
-+		      u64 *buf_paddr, enum fixed_addresses fixmap_idx)
- {
- 	int rc;
- 
-@@ -478,9 +420,9 @@ static int ghes_read_estatus(struct ghes *ghes,
- 				   cper_estatus_len(estatus));
- }
- 
--static void ghes_clear_estatus(struct ghes *ghes,
--			       struct acpi_hest_generic_status *estatus,
--			       u64 buf_paddr, enum fixed_addresses fixmap_idx)
-+void ghes_clear_estatus(struct ghes *ghes,
-+			struct acpi_hest_generic_status *estatus,
-+			u64 buf_paddr, enum fixed_addresses fixmap_idx)
- {
- 	estatus->block_status = 0;
- 
-diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
-new file mode 100644
-index 000000000000..fca7b55ab014
---- /dev/null
-+++ b/include/acpi/ghes_cper.h
-@@ -0,0 +1,103 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * GHES declarations used by both the ACPI APEI GHES driver
-+ * and the firmware-first CPER provider.
-+ *
-+ * These declarations lets GHES and other firmware-first error sources use
-+ * the same helper so the non-ACPI path follows the same
-+ * behavior as GHES instead of carrying a separate copy.
-+ *
-+ * Derived from the ACPI APEI GHES driver.
-+ *
-+ * Copyright 2010,2011 Intel Corp.
-+ *   Author: Huang Ying <ying.huang@intel.com>
-+ */
-+
-+#ifndef ACPI_APEI_GHES_CPER_H
-+#define ACPI_APEI_GHES_CPER_H
-+
-+#include <linux/workqueue.h>
-+
-+#include <acpi/ghes.h>
-+#include <asm/fixmap.h>
-+
-+#define GHES_PFX	"GHES: "
-+
-+#define GHES_ESTATUS_MAX_SIZE		65536
-+#define GHES_ESOURCE_PREALLOC_MAX_SIZE	65536
-+
-+#define GHES_ESTATUS_POOL_MIN_ALLOC_ORDER 3
-+
-+/* This is just an estimation for memory pool allocation */
-+#define GHES_ESTATUS_CACHE_AVG_SIZE	512
-+
-+#define GHES_ESTATUS_CACHES_SIZE	4
-+
-+#define GHES_ESTATUS_IN_CACHE_MAX_NSEC	10000000000ULL
-+/* Prevent too many caches are allocated because of RCU */
-+#define GHES_ESTATUS_CACHE_ALLOCED_MAX	(GHES_ESTATUS_CACHES_SIZE * 3 / 2)
-+
-+#define GHES_ESTATUS_CACHE_LEN(estatus_len)			\
-+	(sizeof(struct ghes_estatus_cache) + (estatus_len))
-+#define GHES_ESTATUS_FROM_CACHE(estatus_cache)			\
-+	((struct acpi_hest_generic_status *)				\
-+	 ((struct ghes_estatus_cache *)(estatus_cache) + 1))
-+
-+#define GHES_ESTATUS_NODE_LEN(estatus_len)			\
-+	(sizeof(struct ghes_estatus_node) + (estatus_len))
-+#define GHES_ESTATUS_FROM_NODE(estatus_node)			\
-+	((struct acpi_hest_generic_status *)				\
-+	 ((struct ghes_estatus_node *)(estatus_node) + 1))
-+
-+#define GHES_VENDOR_ENTRY_LEN(gdata_len)                               \
-+	(sizeof(struct ghes_vendor_record_entry) + (gdata_len))
-+#define GHES_GDATA_FROM_VENDOR_ENTRY(vendor_entry)                     \
-+	((struct acpi_hest_generic_data *)                              \
-+	((struct ghes_vendor_record_entry *)(vendor_entry) + 1))
-+
-+static inline bool is_hest_type_generic_v2(struct ghes *ghes)
 +{
-+	return ghes->generic->header.type == ACPI_HEST_TYPE_GENERIC_ERROR_V2;
++	kfree(ghes->estatus);
++	apei_unmap_generic_address(&ghes->generic->error_status_address);
++	if (is_hest_type_generic_v2(ghes))
++		unmap_gen_v2(ghes);
 +}
 +
-+/*
-+ * A platform may describe one error source for the handling of synchronous
-+ * errors (e.g. MCE or SEA), or for handling asynchronous errors (e.g. SCI
-+ * or External Interrupt). On x86, the HEST notifications are always
-+ * asynchronous, so only SEA on ARM is delivered as a synchronous
-+ * notification.
-+ */
-+static inline bool is_hest_sync_notify(struct ghes *ghes)
-+{
-+	u8 notify_type = ghes->generic->notify.type;
-+
-+	return notify_type == ACPI_HEST_NOTIFY_SEA;
-+}
-+
-+struct ghes_vendor_record_entry {
-+	struct work_struct work;
-+	int error_severity;
-+	char vendor_record[];
-+};
-+
-+#ifdef CONFIG_ACPI_APEI
-+struct ghes *ghes_new(struct acpi_hest_generic *generic);
-+void ghes_fini(struct ghes *ghes);
-+
-+int __ghes_peek_estatus(struct ghes *ghes,
-+			struct acpi_hest_generic_status *estatus,
-+			u64 *buf_paddr, enum fixed_addresses fixmap_idx);
-+int __ghes_check_estatus(struct ghes *ghes,
-+			 struct acpi_hest_generic_status *estatus);
-+int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
-+			u64 buf_paddr, enum fixed_addresses fixmap_idx,
-+			size_t buf_len);
-+int ghes_read_estatus(struct ghes *ghes,
-+		      struct acpi_hest_generic_status *estatus,
-+		      u64 *buf_paddr, enum fixed_addresses fixmap_idx);
-+void ghes_clear_estatus(struct ghes *ghes,
-+			struct acpi_hest_generic_status *estatus,
-+			u64 buf_paddr, enum fixed_addresses fixmap_idx);
-+#endif
-+
-+#endif /* ACPI_APEI_GHES_CPER_H */
+ static void ghes_copy_tofrom_phys(void *buffer, u64 paddr, u32 len,
+ 				  int from_phys,
+ 				  enum fixed_addresses fixmap_idx)
 
 -- 
 2.43.0
