@@ -1,99 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796334985;
-	b=GW+zvslafuwSAJCTHs37lhxPADLHLY3XayplZ0eVCk/u+8m683mUgUJzSJWTwAF185UB
-	 gzr/XRq4GoGK0YkCVsImhSYa0j7smHEyk/f6sOShml1DyxM70pMXistxf5I73tohKL36x
-	 18ZJimFmVzclhMNgCvvDuTHImWiFGKo8aBvE8Jj5GI9/snAzW6qymBl1X22DtweNO9frc
-	 2aoMYwDUPo4FblhlIsJvzSadUe9khNR5Jxo1AA9x2FQSdrRUIPz5yjFjVjnXro2vhdRU0
-	 ONarrGtQmIHFdt3Si8p2SvuTvcC6c8RjMidGXfGHndiQrK5M/W/zF+erHjDZl7b4eFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334985;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uQjXl6gYbhDXjNuWlVuPTZb1tmP8RYvgLuGdlIEAg20=;
-	b=qK9H5nAaRl0EZV4a/sa/GyxoIIk+GIStiyRrw4fXvMNnZXjbVQUOkDSfBxgNBg20Rvqg
-	 fbodd6FRjGlsY3DKu2XUTSqwwk+/XagLFiT3airmwqsHywfGs/4q7z/D6p3tm2rCE0/Ev
-	 RgoOwNdmUmcFwe+uTPTnHOuaZ84CZcWuxDlcAY7ij9fZHQ1uKFBKN7KYdO1GWdiy8XaTw
-	 9R5mTT2MV3bi4p0MQNQRi0siTEp3dNZD4GUiGbbqRiIauRtnbr2s0PA26uYa2Sigjt8c6
-	 tLTHS2a0CMSYzPLqwKWMapxgkLl5pePt4+h+zKS5rqBqm+knq6t9d9t+DGiSVHtwPfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="RVC8d/qb";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.22
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013022.outbound.protection.outlook.com [40.107.159.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796335033;
+	b=eJbgge9EOLx7wsw+3O3qcQTGwtK6/Mrh1Hkzq8I05ANfBn2/JbXshsiZUZIZZDhKyPNe
+	 82NGDoPqpxjjozu+C4/lOocadA+UTeUgN0BGbfpvGrXMwvbZuc/SxV183JNR7v0JvvxcS
+	 4/9ntBfpCa/U6SLgg/bsPGF0EjbNrNutpsemI3lrDpg1QZosx3OidZ8qxvABgdXkbb9Zx
+	 8HDiSJm5w0HszF2oagT4NBtF5iiGeSneS9w9zmxWbX5ny4YvMw19vjbTZ31nXGieCbdqT
+	 ni1cg8MbQ3w9BtH0tGpKWcktZhJxazw5cy/vlbsEC7pBx3N6WokJmK5hexosyAXLyQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=;
+	b=kMYSaQc8dxVDA2VzrtgQb+dCsUTmGg023UibilC2zwpUsHMHWIpuF6Tr/3y7AD14rgqW
+	 2f+CWjtFZXzcOavzdfwl0sShBFrch22ejG4vGOCng4642j+wsl/1w1qLNfBG3ffo4hB85
+	 7lF60wvtb/Y9Z3ZGN8zaXlmPC9iyYKYNz5+wiy6e78q2FaTG7wPhgnpHdkOs7s9xbmBd4
+	 7CAGkJ3t7yatE0ujCLIRZUlPXiRXRS9l6XnN486H0N3vmBMqlr5tCftyXQdsLV/Yr4jLe
+	 yigQ7Gbpbrdu6+l3OKcSLDh/7NixF3puDzWKkVYpcuAXRbpnNplfPAhkC1J1OkHXc5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=jQWcET0K;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g1zDKgZE;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D597606A32C;
-	Thu,  3 Dec 2026 21:56:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D597606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5050606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5050606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RVC8d/qb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dl/cyAsRQD50fdbW894tQdsdRBPxcjWbX1/dCa/D2Ts5WhjvhgQ8R8ONPO6hyoxuIsPh0rWoaTwr7iSMY6oilQaz/rEo0/eKvITfQ24sQNTbDgdgrKIaLlUv7r+x/x3ovyi3a/rHDUOnuPI1N90TFzprynykVqIqMW8EspNeoY660xXeJmkd/iy+ThisymClbdBtxyONF0tVga0muNvylqKV9MVrG242WFjem9vQ36/hEv9Tdj9XTnkyoAx6noY2Bm9B1w5D3HXhWv0ML+dEyh54Ppw7jWCqlTa3Vr44iqIMWd8V/4sVK97njMmge2sKqVy3v0LsykQ+TGGXdWabOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uQjXl6gYbhDXjNuWlVuPTZb1tmP8RYvgLuGdlIEAg20=;
- b=JDTRquJtXh9aC4ZwEe84m07Are1E3KC1HYrGheyGcex2vuh+m6dJ/zzsRTsvcvbl67GMAOUQNGR2l7gvkXXK7r9dFwq/y93M926VQyft0XUeUi8+TWwDEkim1XsmmRKM2+JDUQ6Yh1JLbd3xp7XTQxUqaOtUI+/MVojqM2MUspPbYEt6+V4G6KPw/1oTPIwP4ETcCZULzFtTuGPvqXJLNy6y6J2+SGNCRXUXRjNBwvHCpa81jTh5O8nf3Zo8qxum6gi8lQIoEDNZELe9xgT247cjKEPuoaNllxtsuM31pCz9KbPO1/AGTb8ueTktCsqJlLKaesot+ObLeOumV4v+8g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uQjXl6gYbhDXjNuWlVuPTZb1tmP8RYvgLuGdlIEAg20=;
- b=RVC8d/qb/F6kSiuVHQjmlduqlU4M9x/9H7DtI780wZ8Q//zYuiCr05jXs0GHdIzWse4uKhe98s7pQwnMDbvg82dZaqe70qNADYg+Ai6Yp1JJYcWq68MTlhOAGXMEaZDjDVMB525gm64F9w/2S/txDYe2QxF2fp6KVvJiPxb+ZnnKfuKW8k9ESSqhbB/8mfwblDfBPRhv+tE5f77yqy1wop0Qfuxbv2cl06WyehCK7gIFxYWcaex+tnMsYlqbjLLSFc+R5fyFN4vdXi0qVJG2zJfk/AL5d7tNX3EAkccceZ0KIfQYnm8n+4QLzHlR0RK5zXSc+kMR+YYvIRymM2L2Qw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GVXPR04MB10082.eurprd04.prod.outlook.com (2603:10a6:150:1b5::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 21:56:19 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 21:56:19 +0000
-Date: Thu, 3 Dec 2026 15:56:12 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: s-adivi@ti.com
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Peter Ujfalusi <peter.ujfalusi@ti.com>, Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org, sebin.francis@ti.com
-Subject: Re: [PATCH v13 11/20] dmaengine: ti: k3-udma: move inclusion of
- k3-udma-private.c to k3-udma-common.c
-Message-ID: <axHlfKg30TN48S0T@SMW015318>
-References: <20261124-dma-upstream-v13-v13-0-bd4251fdc6d4@ti.com>
- <20261124-dma-upstream-v13-v13-11-bd4251fdc6d4@ti.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-dma-upstream-v13-v13-11-bd4251fdc6d4@ti.com>
-X-ClientProxiedBy: CPAP307CA0003.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::7)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=jQWcET0K;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g1zDKgZE
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 0DD7D7A00F2
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:57:12 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 16:57:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796335031;
+	 x=1796421431; bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=; b=
+	jQWcET0K4hs8Ij7O+no7LIpHnZcA77HDRL0OcyeDwU83v96K4zBCn7IJkAwe1uok
+	Q5bXtXRfLMahlZmH/2DIhWXRyBRtxQx9QlipvhX237z9hGz9vZiFPtIwG6BquUY9
+	HU96ezVU9q6Jtqs/WYYl3Rgxi0O/ylil4wbymhRzjrRwIXETwEH7UwQHANuUj6Qt
+	jY3eMKdmBZcRaOHueBckA0K3NWWDpLWl6vKxnrm/Nvjj+7n8LX2qhx0cdIVJ5aK/
+	OZMkaLZ0ezlUzBf55D/YdSJFT6q08JblI0yFL2rr9EFO88PtUtmB8+94GcWqGubo
+	bgtzEIb14usUUg2SOUn09Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796335031; x=
+	1796421431; bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=; b=g
+	1zDKgZELpUipSKFxpvTaznRwwaUaYdFLDP9ifON5YVDqgp7SOwEPfE+VxD7PPPCy
+	JkZvdqi0pkOpj8Q8GwA9Nec3kNxWqir7A2ra7amyIi2+/OBw7/kl3DKf5gV0/wlv
+	TstKI0OvSBS5yje19eeE4awPT8lrFCGGnrvdaNzk3j0OCVvdWf/z2ODRAuIPuY0J
+	gl/rrrZHT05eX9rt0IIwnv0/0db4E5ym8us9NfbVn6CpDir3TaVPs12wCG9sMpTq
+	jSG0UIziyrbCclV/1F3FvzAkPlsdw5Mha3xYg/1eHZbI0nzay4s+ceuYKzh5S11U
+	n0s0f0+MSXqs1RUDO8psw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796335031; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:V6Oi4UwLUAAe/V/0NpuR+jmd3zMlN5665yMg932U3/nrKIK
+	L5ScD1i8ICKElrXuTpZLIJvz5p52k2BcXp2CbH/VpMcd5yNztWNYOoidCdMscZHq
+	tuqV2OdCanTSfVAz541VPCp+WJBWvVtg0oStbp8Ugd7eFAU+/tqMFWXCvaJ1ZVDv
+	P3XoEifAv0ijEH7uZNwZYi/hdXoqgNMUGY5K7s8FJj0KuLlRqfdXDnllb9vxbmnX
+	mEV1NL3j2FaQ8LxDXQXXJe7zKLjYED8DBLml8Uc+6dwaCWPzmY6QBUNN3XabUXQt
+	Yv4XoKo5lfNkrE4CJ4stYkJbPzczCY+P+ITkujg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QyriLNp0ECzCg6+xrBxueShtKuOgQIN2k+v6NoSWRDA=:I1/N4aRekrwARaBVKEAE58jMqPghMxKUI5K4Nl5zLwc=;
+X-ME-Sender: <xms:t-URa8GA1PL9upwsC1xkGuhhQw5bPpVhQnqojHF04XSm3CSiypPBxA>
+    <xme:t-URazJGNDnIhRRCV6y6773e_sMpYbswUoYRrB5d4UDQ6pxbv8w00gTXB3QsBFZNt
+    Ty92LGvWi3zBc0w-7phdToQ-wQfc_6A37NUTO8lkIvSkhj7AIl1SZ8>
+X-ME-Received: <xmr:t-URawkFrBGWgl_kQKAuFp-0orCczqAdPBz-T8FbSVH7KtOXieH1qRL9GX_1mQ>
+X-ME-Proxy-Cause: dmFkZTFhfCeVJn6MVaTfF2Zg9/0gIecEzmiveyo8/ocRLg5S95y9tN49UmpfUmC7EbRvwS
+    U/xjjLr1M9mBDs6aJ1Pvr2ezoykS9KZYmoC9torp70Joosmwpj54ZxyYlyXwixdHuUFGeI
+    0yUGYEEM9m/Yw3gJ6WsDR3NmCJF149ha/xgdUWsmT7xcJaFSvJO0K8Qal0Q2fZC+1ztTnS
+    fFx/70KsqCU0fgshvIg/nyIJ9F5RWkXWqXL1REwKoMHcIR8h45psDhxy3mM/zftcG0Yf5u
+    XVFsjzlKsxGa/e4RyXWGUd9VQSzS9jWkKKtewc/LRL85uoSbIqXwVyYqiwqkv9Dzfh4CeN
+    75Gmo0gp8isZWJnDwWOHqAn7EGNRrFkVSyYPC+7ml/x8azXKtdcETEeWWikyc3HZunKa0n
+    3rxQi54Jgn13NCWaFIsLHo0B2E1iqpwkRwqseBaOB3XCdzd6geInswWhnsV3Uz9fFAEQnY
+    WjIFbaLPwfsgGbEW45Uj/3cVv2sbbx+yFi375XAWG1yAcbmdeCP0BFsj0tvbmaHqKIjI5l
+    TyuZ6VV18Kfn5rhIgjNzdQdO//NE6wDb6YK9V6d7KlbDCAtwVwbr4ObR3k4DFncDRbec/H
+    4QHhM1STmaTTvqqv8Tq7MnVK9YJF+uqBavdLa78fcXsXXvXyHeePym5DftbA
+X-ME-Proxy: <xmx:t-URa7SIptMREon_lYkxj8-e-wfqxAyb2vHtTTOXotoPOQabDC22qQ>
+    <xmx:t-URayIAlWI_aOChrtgQgy_FSpiOCrd6sPIqQa1SsvYjVW3osUiKyA>
+    <xmx:t-URaxCBFI7NmTFlCOCGIBD19pHeOwP6S7MdJLlPdK6Ulmn2SqJkzg>
+    <xmx:t-URa7DmgWgFRrsfu07pQOdpVLGKN3DzMV5svW132bn1n-AhZ44b7Q>
+    <xmx:t-URa8m8gFB_CKNkyLyueLouJxp9S7BroyD8Lm3QWbYdoMCaaaOKKhJ0>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 16:57:10 -0500 (EST)
+Date: Thu, 3 Dec 2026 14:57:09 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org, alex@shazbot.org
+Subject: Re: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
+Message-ID: <20261203145709.29c06f89@shazbot.org>
+In-Reply-To: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
+References: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,105 +124,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GVXPR04MB10082:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d0267a8-d0d7-40d9-c0ce-08df51884320
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|366016|376014|7416014|1800799024|4143699003|6133799003|22082099003|18002099003|3023799007|261022075727099003|10067099003|56012099006|11063799006|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261102130727099003|261102123227099003|261009223027099003|261009221227099003;
-X-Microsoft-Antispam-Message-Info:
-	UvVhz49Il5/8rFSlEK8lFQ7HihEnLwKRfB0Fteu724dwU0F/e7klIHVGWAVySR4RKqxPNf/1vUa1M3NSnLozlzMZAqGi8b1SitNGZTm84bzhxiUus02+9wKIiXqsnDBsHWZcGv6EJR5bSuKmgR0Afia08ShY7HjtiOAwYr/lhePL/T86bxQ4iD8CuD+n8v68EprnoH13j9uARhGPC8Erq0cFgxwI/yJP+XH+TZrDU3eY8jPk0US/3ggzSADKPgXRmekCah7J6ED7mFvn5iksDtn+o5G2b60N5aSMd7qCCwDgcgyknsgOg1i3mjKLC4IS3UMKqJ0lTfk61oKutplRd0epmU4F0zR+9x/gPkRMIQXO55LEZb4WUf283kcwudMS7OnhTMYR88ld15BlfsYvnQdBhv6D+mBMCJDaVPLn2yHtuDa9ffdNOqVZC3h5E4vB0xnTvzKtce76SqB52WtrL0gpTKlT6hmUzJCVef7UBcP3MKxTB38NzL4zvdRuubIbcAe8WmSv0h8AOseXTJXwczZGUbYVc0MLSOUs96rRXkW/KCNB9X4skt8LKeD5ZDFesOTO38FIoNVr8CMD5s2Q/pLUwB9Q2dd6ey8/f9dHX9BVsAvTGAsNSBVGAQyDktAjT1ghnwOiO69/r0ErADSwHsw+RD0vHivLde+WQOUfq/A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(376014)(7416014)(1800799024)(4143699003)(6133799003)(22082099003)(18002099003)(3023799007)(261022075727099003)(10067099003)(56012099006)(11063799006)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102130727099003)(261102123227099003)(261009223027099003)(261009221227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?IVTjSUuW+XB0A5c5sPYnqf2XGh2+pecEY+j1PG6OdHIuwT4goIjhQ0Nc9kKj?=
- =?us-ascii?Q?3MUsciGJuh9cLDOWZgxbSJ0hD3hMzpgqGFBXQG0IqGyWn5zf10CZyhj4KSl3?=
- =?us-ascii?Q?ascvPgTqxb8lF7jCl35iI/CQ1ZUKS0+tfYF5BF0pbP1AEYmQGtl7utOPWXM8?=
- =?us-ascii?Q?pnuFK3Y7vSWzlXB4HLpGduqQgXe51N96OMNB/TOMA09heZ5B2AsS0Hh4pt4v?=
- =?us-ascii?Q?w2FTrjhgx0P2maRGfaPEMSkAP2sLewHM1EFv+HBUFbwiXVcCE+M4pImU4oxr?=
- =?us-ascii?Q?T2v/pd+PvbUv9r5lt0uO/bqUuru+3BZxIx29BtcjZLetDgZEKQ2Fz9s2tDLr?=
- =?us-ascii?Q?gkziZNNL/j0Zr0IxqIN5iahkZEjx5c5M81vzJxSvJk34odViPnQLZ6uq0q+Z?=
- =?us-ascii?Q?YqFbyKtUB54ow1P7uginR+PeJBgDumMu1CEUM/En9X96zsQh/fCksk0dDLiu?=
- =?us-ascii?Q?AqYVOV8eY9IKKCqXEMs2QMPWjAHscXDNJI3nhrZBAMZbs+RZDJv/BekVhTZG?=
- =?us-ascii?Q?Fp46Qe5FAQ44zQS4WFUoK/YX9SSSsj9GtedGy8anfZiDWSpoHabORBpTJRpP?=
- =?us-ascii?Q?4KmaBQ1WE5nqsVCBmdW3r2u4feU2De/tKleqf17SJiOlWjKCo71OTfimS4Sh?=
- =?us-ascii?Q?ONFohM6naDg3Dzmhcpsqcx0os8ybPS+5UTlXYfYCpQKUAsxGkIe6VM4eWBAu?=
- =?us-ascii?Q?fokm4HCCL1H/p+FD97HDUCC17Z90x1vpf9hb1x9rdib6BfEi+bPdNQ6WOTtK?=
- =?us-ascii?Q?4pxzFz7nqnlTuQVk5zA3K7rngC/12upqJ6SHRgwakjT8wZWTiROY67jplPKF?=
- =?us-ascii?Q?fT+U1MuBsgeTowwAYhNLp1xJzkcIASCjIw3BYiEVONLNE1uRpgRun+8Gssf/?=
- =?us-ascii?Q?2BIhIzYUSBh0JKnhkIymIoGR3DQ0yfRvSXWliEZEzTNYRl6khTAJL7n2FLhv?=
- =?us-ascii?Q?QYiJko05hmT7UN7VJyEbRQ2MVymw1NCZ+7nITkWGqMQAOeZbdsdayX93QH7w?=
- =?us-ascii?Q?c+YMpgXTeHoSf+rxXu+JfZfyoMj7wydCEGvQJ/PvC/ezwH/RpqCYIHEVmHdz?=
- =?us-ascii?Q?rDy/eDkkbuVYdNjBxutJQELURoGRTLvheP9a/D3C5aB+T4/LftZeZIaRsbZF?=
- =?us-ascii?Q?hdA5yaWMMw1osPB3nSkZXXRFJspGdQG3XT8bV11BFH46MX+/mU3G+UOddHAS?=
- =?us-ascii?Q?70nHuTLLv3N/w7DhvYwQGbmLkjm7S7YQtQq2hFhv/N3itsDW8+o8/X5HzgNk?=
- =?us-ascii?Q?qPEkR/OxWLstngTZgTikzvea9pEZ8jLJELj5YZ3utwOan9tJ6bRFIU3BZF8M?=
- =?us-ascii?Q?87U3oikptUKuQbEsShCh2anbYX3drjy4xBOp7148hCs4E9aefAjXGaR/OYYX?=
- =?us-ascii?Q?xt7pVPA1HHUHVK6ThKBj3LFWaNgj8rKbLJSzujAWNRs7iJAPWvCmkWp9Bw/D?=
- =?us-ascii?Q?mGd0BPWW7ou9NOEyjl+TkTd558L/ztp06KnTRIPpMQ+iLez59EzFaWXTO0LK?=
- =?us-ascii?Q?6JuvBztPaQ8EVCJkytmw/XmLuAO48ghEaTOcBfbUjHEI9oMQt5FSRIls8IYo?=
- =?us-ascii?Q?+AcngtM9vxSjVFmpY7/yxcVBR1EOfZJJs5dpdDy7pVmClMw1273UIBAc2dq9?=
- =?us-ascii?Q?22mZQnJ7EgJpGtXhTlN3tJxl4hOPGtlqHT9k9WlRGqIk1mqjWQlIIJovLzY3?=
- =?us-ascii?Q?o+KzAlOAoDvStNqItkhz3pxX1kYf2xIOOKtfbqyNjgP6653PiwwIay/LeLNw?=
- =?us-ascii?Q?gG//mkpeilA4vYjT3faZqUuTWm7Mno2LjSxLbV4SZQxhpur1WcG7?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d0267a8-d0d7-40d9-c0ce-08df51884320
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:56:19.5662
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ss+T/eKJqRd+MFo8KaZnkK/sWV2fdB+vFQscHgQEaKuczRzQFn0YHmFmpXvkKYKRzL+dAho+dFi/IoTPL85OQvyglBrVb4sRTi03FFxhoW8DDUpDCmrVuG/f65Wr29dN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10082
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 24, 2026 at 05:15:13PM +0530, Sai Sree Kartheek Adivi via B4 Relay wrote:
-> [You don't often get email from devnull+s-adivi.ti.com@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
->
-> Relocate the #include directive for k3-udma-private.c from k3-udma.c to
-> k3-udma-common.c so that the code can be shared between other UDMA
-> variants (like k3-udma-v2). This change improves modularity and
-> prepares for variant-specific implementations.
->
-> No functional changes intended.
->
-> Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
-> ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/dma/ti/k3-udma-common.c | 3 +++
->  drivers/dma/ti/k3-udma.c        | 2 --
->  2 files changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
-> index 7c44f5dcb117c..ff5c9aedaecf3 100644
-> --- a/drivers/dma/ti/k3-udma-common.c
-> +++ b/drivers/dma/ti/k3-udma-common.c
-> @@ -2538,3 +2538,6 @@ EXPORT_SYMBOL_GPL(k3_udma_setup_resources);
->
->  MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
->  MODULE_LICENSE("GPL v2");
+On Thu, 3 Dec 2026 09:35:01 -0500
+"Michael S. Tsirkin" <mst@redhat.com> wrote:
+> +void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
+> +{
+> +	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
+> +	union acpi_object args[] = {
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER } },
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
+> +	};
+> +	struct acpi_object_list params = { ARRAY_SIZE(args), args };
+> +	size_t size = 0, capacity = 0;
+> +	void *rom = NULL;
+> +	acpi_handle method;
+> +	int ret = -EIO;
 > +
-> +/* Private interfaces to UDMA */
-> +#include "k3-udma-private.c"
-> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> index c5de54d2a24a6..8a8e2b5e0f473 100644
-> --- a/drivers/dma/ti/k3-udma.c
-> +++ b/drivers/dma/ti/k3-udma.c
-> @@ -2850,5 +2850,3 @@ module_platform_driver(udma_driver);
->  MODULE_DESCRIPTION("Texas Instruments UDMA support");
->  MODULE_LICENSE("GPL v2");
+> +	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
+> +		return;
+> +
+> +	/*
+> +	 * Some firmware requires 4 KiB-aligned requests. Snapshot the image
+> +	 * at open so reads never invoke AML and the size and contents agree.
+> +	 */
+
+Can you cite some firmware that has this requirement?  I don't want to
+come back to this in the future without an example of firmware that
+imposes this requirement.
+
+That alone also doesn't feel like it justifies allocating up to 16MB of
+kernel memory and holding it for the whole user session.  We can
+perform reads with 4K alignment and return short reads to get the user
+onto the alignment we require.
+
+Sashiko notes a couple issues, particularly in this method of sizing
+the ROM.  Why shouldn't we walk the ROM image chain read through _ROM
+to determine the size, save only that size in the init phase, then do
+aligned reads (if necessary), on demand as the user accesses?
+
+Aside from the alignment, and the device specific region proposed here,
+I basically proposed those mechanics in
+https://lore.kernel.org/all/20261015112719.20d08b4c@shazbot.org/
+
+Architecturally I'm fine with the device specific region approach.
+
+> diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
+> index e41437fa17ad0..0d77f860020e9 100644
+> --- a/include/uapi/linux/vfio.h
+> +++ b/include/uapi/linux/vfio.h
+> @@ -345,6 +345,15 @@ struct vfio_region_info_cap_type {
+>  #define VFIO_REGION_TYPE_GFX                    (1)
+>  #define VFIO_REGION_TYPE_CCW			(2)
+>  #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
+> +#define VFIO_REGION_TYPE_ACPI			(4)
+> +
+> +/* sub-types for VFIO_REGION_TYPE_ACPI */
+> +/*
+> + * The device firmware's ACPI _ROM image, when available. The region size is
+> + * the exact image length in bytes. This region supports read() and pread()
+> + * only. It is independent of the PCI expansion ROM region.
+> + */
+> +#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
+>  
+>  /* sub-types for VFIO_REGION_TYPE_PCI_* */
 >
-> -/* Private interfaces to UDMA */
-> -#include "k3-udma-private.c"
->
-> --
-> 2.55.0
->
->
+
+Note that the sub-type definitions are in the same order as the types
+are defined.  This jumps the line.  Thanks,
+
+Alex
