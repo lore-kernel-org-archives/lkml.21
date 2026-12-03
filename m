@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316569;
-	b=M2n7ev8JVy2RyMylpblrw3tbGedSkeH5s0W1uLJguMLlDW/xixLDgSwdNs3aqXWQwqY+
-	 mLbYdyXqWvBxEw5P4ovS43/rUsQ9LcEiw7afzBVod20qMWd6G2zMYDAj/UT+QgWVmL6Gm
-	 sj5H4HzVpyReWrXlP2vJhWXlqfPQtfaXd5jHGq7aZmjnqXSk8jWKmAk1RllV9C4aiwtrx
-	 nCXVxFvQPSZs+rYIu2O1ySXlcuD6wQc/e5ia8PzUW4ZQYpYF+4w2lbLqeWVLg43oQ0/oc
-	 uLEDzjp83nO2Tq2xRlzxK2IG8jpUs9YpEqyDIDyEwcq9fS3ZXOrLzylSOgHkbOiZRFQ==
+	t=1796316581;
+	b=fuONnBRFMkPA36K49a9/LNY3onpqQRuvr/cVajFPoL10QgyZE1MQ+sFJtgFsp1ZhjbGq
+	 GAfrQfJP4RsNGFZmUARKspYyRo/w6Koej91/SOUAMTY7+u8YTbohoBo3uUs2sp1y0WH9G
+	 NHZpVRHJMXreSjuGx5sbdnaJnwjfz7BePexNKczl8+0ieSDlJpwjPyOQqUdHlWvPflUWI
+	 PzIXcAerOlpOfnQEwxQcb5l+unCbAxMOZYyWaYkADpGL7y5FMnHPHQvzpKmuugdn0w/kV
+	 kFuVF0Q4RK0Bgy2lt0K6ealAoHZ3q3OvGPfRW9D1rPzIWbxF9RoJv8Ow82VtwO27KBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316569;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
-	b=eqqX3TsR05gdCANxXtivzJhPL7/ZTpIa03fMLRPFWqiqvNbSt4XSXS5TvRFixHAhuu02
-	 vRhhQbTtdbqMqS65QwX+QzgBHVcU4Se4SjxbOehGN/z/HGHbDCrMm3fL6/wvf+BVokOHV
-	 7lCBrkhPQ5fasYHvDpQGdY2zp7X+wjELNSpwg/0I1ECV7aVkfiIyiHjlOtUTAqNmVO9Vn
-	 sUtZiJo0n+qbhB5mXk2UFAl5e6s0uKRHUlWzUgQrKMQEXeUN7tD94Rqp7PMBSn3NQtLhJ
-	 xjVPCC6vFQ0H+p6GpBmaShTvacpD4tGW/sxj1z76MBZm415ZX/M9AiGxfyAu2BhPf2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316581;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lsx/R74H70RSkcjTiR7iFM8b1LS0gJyLnRwIN1FVsn8=;
+	b=1eYfkVD2XE7zorlK8EoUQqLhFHXMysj/eZrdqKthy+k7qCrLWKHCkA3GVeEywgjkTQWB
+	 cKSdPEkYk/0+Dyt53CFRJ5zxKOuU+6SGP+k2umMePASm/+IPvJuaIb97q3UK1pGZwxWbq
+	 h7MSuqpFLUxDU0FWPR6HomHzAyDQT0kuwOO0N0yhfWyWDngvshpNvzOJ5qW+XmXIQ7OrR
+	 elO4GeTfq4Mht0rrO5qQjRyv4dF7qnJdgJ8CTYuMpFzGF1x7BrRx+GR4gAzfEKmjhut5E
+	 BJCR8WaZEF/WRc3y1xJQgFg4GQX/Xj3d1sbdQ4EEWr3mb/on8/IV8xZKVNPT5S2S9/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ILWSQgv9;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=bPNOoA+G;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mmC56Hts;
+	arc=none smtp.remote-ip=125.209.209.74
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9BE606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F9BE606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A7A7606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A7A7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ILWSQgv9
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c84abcb549so54238f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:49:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796316567; x=1796921367; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
-        b=ILWSQgv9W9At1CfVyB8p4UsiSqCHWbxn77UUYQZttYr6UcggakgsTJQbCVZGVTRLNe
-         Hbum4wJYcSC2WWjy8c8Iv8c0ye2puCNckpxlq4t2lLvX8n6eQ+bSSKr8VV0DIheV7AYm
-         StbfTlgzdS6w3I2PSlNzmEB8c24NZLk3XLpT5AFkdsTL/Dx0PwSUNjvNtpc8UvLGdBSe
-         JJpdg2C2QcfaGW8DWoC4V2GHHp7n3rFlMZhJcah4C+QIPtGEOQBGE2Ir9kV+inAanuXv
-         1HHx/ayAwhRMQn0hPFowutXPVhOlUXw8KKJDQH7DHgUdPk4AtfmGHjcSdsQLiqFR/YLG
-         3WRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316567; x=1796921367;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
-        b=WrxCH8dL9US9Q32LnfqlmdZMsxubQ6FZ25eZcvJMrOrPfv4chvqy/xY2bJiJjV30BN
-         7TKqsVEbxAP4GTaz9tkkXdvhZv37ifd2cPtrYY4ZTnu4qY7h5QGlm8YDSEOsYprJuN3m
-         IHbPd4hNNzVpcnSLHpUbqPmH6pUhvxR8xSFrxrb4ncd62W5GEF1TqJjOxus9dNasSWyH
-         fVrU+3BugClyWRMG0PplfxLhkGwRTSGkop5Cyw3Ukhrtz8iBq1AOFyV3zwEvi4XR2Oiu
-         kttQYU6Y0phuYLyl6DvmQiK9IJzPgrGr2/e0dsTI1llzTVlJlIZWCOluJMRQgVElGu8n
-         /MFA==
-X-Forwarded-Encrypted: i=1; AL+hErH0XBvyhJcGS2lbNJefH51Q6IAURUI+Qv6upSw2bDI4uxNEpFcraUP6f1Rt7OBnAhVg85s1GgBcYnki0CA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RRj5lGzanz8ztJ3eyQ9o/5WLRVYxE1WT4H5TNew6Mia/ePwOw
-	mwte5i3AAE5GHSd+qGcUX9Pw/Wm4fCYRusVF/vvvTBygbRwdeT7yejk0Rjw3DVScR/c=
-X-Gm-Gg: AZFdTZfWo8hhMJn/95LMVuEBRo0ejiKyQpbtCJWOvJlZEVhbPAYr6ct7zZGOvYWYVFH
-	DTuvRkzwXBj5QO7TomloNCqkXV117VM1VXxlvp7S55Zgyt/GdG2SWoqZP4sXssnwMXWLTuucTOM
-	bKlCGelZdy8WH9XrChi7wOhJZYO1j2UXrm4shJwylrg6Co+2aDNlq1tuQYiPy57O7mJ4Ig+Srvq
-	RXOr6z+rdQtOYVIah1zbQFuomDO5X0UWikRRncUCUz72hDX/SPBLIkWGvc0S2dOFG/WZlpKFjAz
-	2AwxeRGLb4x6A4qN9aRAx6yhSfD8mnr2+2q+oSpaBUJDIpajOXxkNXKuSxjUfPKzYilyFghEP6v
-	yzybUish4u3KCe1w1tmJLoQ++NHx/1oueU/6QpHuTmRey5u1hoe8xCaX4K9iBoGCHE9H6tX8j5n
-	Cqg88k4/nWwv1UZpJPN2raKKG+lTuEQGhN5M6ERpvj3XhpbaC2zbf+5G+phBo1mDTFQbDiQ1JWP
-	q8I6Qr1AjW9stugzJfdqkBATGToSLvldkkEKL9BVyPRj660YdF71e2JHMUk9IQOBGnMt433Df1T
-	oa1ovKedmpr2R27MQZmFriVBGOx19YGMWlN5Kckr
-X-Received: by 2002:a5d:5f08:0:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4abf5b0a8fcmr77712220f8f.4.1796316567557;
-        Thu, 03 Dec 2026 08:49:27 -0800 (PST)
-Received: from [192.168.0.167] ([109.76.79.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm152956f8f.53.2026.12.03.08.49.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 08:49:26 -0800 (PST)
-Message-ID: <05a5ab30-ea60-4bcc-a8db-0a2b2b380a96@linaro.org>
-Date: Thu, 3 Dec 2026 16:49:25 +0000
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=bPNOoA+G;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mmC56Hts
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316579;
+	bh=wWNQLjBpqJfXsGh8qAjYXkk3Q6CpRGeq/OcM8onUd2k=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=bPNOoA+GA420/32hRB4mAaLD1Z0vVAB3NQs79L6VpZqEXgJigtJreyWlS40i5RuGH
+	 fwAZnq09whsHuaY1LUiz2z2XrotXaSU2/sszOrJbU29PhAvheC83/AEwziHuOwXXuY
+	 70oVtA6/dxFUGnn8Dx3xIdes7oAeQ50S6r5QObk4px2N6Buz7oS+F2SANZqYtBrbpD
+	 uJ/7s9eyBkgv8QHaM0LFBlTdZPV7kWbJirgdjaeOEyRSq/Cqb4fIAw2VErM7DbkUvF
+	 W9ns7aUhve/cjAxIm8K4Rs2ZiKiJqa//l2mPexWZLPk+eaY0DmvH16rn0n5fpWOCUo
+	 Vpg6tbaJDOzhw==
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id 6eP9tEYRSeCImJVR9t8iIQ
+  for <linux-kernel@vger.kernel.org>;
+  Thu, 03 Dec 2026 16:49:39 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316579; bh=wWNQLjBpqJfXsGh8qAjYXkk3Q6CpRGeq/OcM8onUd2k=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=mmC56HtsiMN2vzqg+Ep0q/Cl3PjSLnKAeVUoQ3zgTrAaoV+wIU0Mm5nVV6EKaTc/a
+	 zUKHVvns66S0+D6c7z6mzp1lnfPvmoDc8gWV55PsGKtbtWikQ+2CwhWymjzk/lCyap
+	 OC+UxKRvR9AwPoBoExZzQ0mWnfQZyDjiVHfvf+WtY8fQXsAMPksV7p+jnSN+j4Mvsv
+	 p9SUw4E9F/A7O9w45X1AaCyD84ajc/gEK9q8vFm8dBYRyNNaYlI+6hfnZrmQMB4AAx
+	 wJtCsvXFssTaohz85DuZU1z0ejGw2DwKUM4yaq9LTljV+Qir8fbFW37WnD0/ZVAJtd
+	 1SG9+P2Hcr11g==
+X-Session-ID: znlieCD7RSasXy299An5-A
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IdK/KoMlFqJZ+Hm/Fqud+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id znlieCD7RSasXy299An5-A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:49:38 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Chao Yu <yuchao0@huawei.com>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] f2fs: reject a user area smaller than one segment
+Date: Fri,  4 Dec 2026 01:49:38 +0900
+Message-ID: <179621422451.2666571.12437649974941883500@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,38 +87,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] media: qcom: camss: Add Glymur-specific resources
-To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Suresh Vankadara <svankada@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Jesse Casco <jesse.casco@gmail.com>
-References: <20261203-glymur_camss-v5-0-960a6030ca6b@oss.qualcomm.com>
- <20261203-glymur_camss-v5-2-960a6030ca6b@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261203-glymur_camss-v5-2-960a6030ca6b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 16:21, Nihal Kumar Gupta wrote:
-> Glymur has three CSIPHY instances while X1E80100 has four. Reusing the
-> X1E80100 CSIPHY resources also exposes CSIPHY2, which is not present on
-> Glymur.
-> 
-> Add Glymur-specific CSIPHY resources for the three available PHYs while
-> continuing to reuse the common X1E80100 CAMSS resources.
-> 
-> Fixes: 09d6c30d3fae ("media: qcom: camss: Add Glymur compatible")
-> Tested-by: Jesse Casco <jesse.casco@gmail.com> # Asus Zenbook A16
-> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Checkpoint validation accepts any nonzero user_block_count. The debugfs
+status code converts this count to whole segments and uses the result as a
+divisor, so a crafted checkpoint with fewer than one segment causes a
+divide by zero.
+
+Require the user area to contain at least one complete segment before the
+checkpoint is accepted.
+
+Fixes: 9dc956b2c852 ("f2fs: fix to do sanity check with user_block_count")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The reproducer mounts a crafted F2FS image whose checkpoint declares a
+nonzero user area smaller than one segment, then reads the filesystem's
+debugfs status file. Mounting the image and accessing debugfs require root
+in the initial namespace.
+
+The decoded trace is:
+
+  Oops: divide error
+  stat_show (fs/f2fs/debug.c:243 fs/f2fs/debug.c:457)
+  seq_read_iter (fs/seq_file.c:231)
+  seq_read (fs/seq_file.c:163)
+  full_proxy_read (fs/debugfs/file.c:379)
+  vfs_read (fs/read_write.c:552)
+
+With this patch, the reproducer completes without a divide error on
+fe6ff8d5d675. The patch also builds on the current F2FS tree at
+b61a029304bb.
+
+ fs/f2fs/super.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 2f9ef2abfba8..86916ac45b1b 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -4353,7 +4353,8 @@ int f2fs_sanity_check_ckpt(struct f2fs_sb_info *sbi)
+ 	segment_count_main = le32_to_cpu(raw_super->segment_count_main) +
+ 			(f2fs_sb_has_readonly(sbi) ? 1 : 0);
+ 	log_blocks_per_seg = le32_to_cpu(raw_super->log_blocks_per_seg);
+-	if (!user_block_count || user_block_count >=
++	if (user_block_count < BIT_ULL(log_blocks_per_seg) ||
++	    user_block_count >=
+ 			segment_count_main << log_blocks_per_seg) {
+ 		f2fs_err(sbi, "Wrong user_block_count: %u",
+ 			 user_block_count);
