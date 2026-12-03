@@ -1,49 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335530;
-	b=YvzJ/wXDyHJd6VZ7UrRXC+3GL6vCbpgpHEON+IDMbefj4bCCGtfv20HAtX/Xsw5xLIXO
-	 2bV1LXZ1ITMUXP5yBTZNhKnxFRy8lZsob8w8nAGfUrI+c/FtJ3CgdofjkwyS4yZ4HWfaF
-	 Et3msEb8Nax9Pci+3mO1pbwld+gW90nG/sQ1JgLYTeDOH9kKB77xvVgj/nxtR7W0Wp29V
-	 dkd5YlqwMjRy8y5NF2cSebloURp/wY2OL8d06fK+Znj1qRqK7HKas6fWrXPoHiaoeOqII
-	 X8yqTJMK+AmYjxR136kR6g/4A4oZRLNuoEXwaPxOqYdEnLneReUpihZiHO7I6A1UJBA==
+	t=1796335537;
+	b=WquTxtACU5obRPDF+Ir0dEZ1EiAaPSTxSYkpmht1Hh8M1HOV36AsuSiT6UA+32W4CF5d
+	 gv95fVlncxUnJe2Trc8Xkz5KjwNP08tf69yF6mglOIVP15iUW+Y6g3aX+hwhat4FDO+jE
+	 p1vLiNtKw5mEkhCsVu+oFQnWyWhAMsVqCC3ogs97WwtkwfOAEF/V/nuCO2HVTwoz0esfo
+	 hPeLxZbMwV3gApCaAAyzGQOSoRnFIznUXfJAuUMEV4kejNch/mvq0BEeY+6jqNf2tMwj6
+	 6M8nUZn9zQT9VvRH3vjs8A8TiEl0W6B7hiVs6273FDKhJIWuLhrbwHhWRDAfpYNHJDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335530;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=e2Ce4FbGS7l+QuPKDtNXrRldCfwyyuplTLoUwps+9hc=;
-	b=nq3Of8YbkxUjQjLtmChXsDou5ue3nupf0NW0BXnPudGS+mw5B87+qIEzypNqlMkBw4IY
-	 0O+1nZ1UUShQSBNMPUV/RMZMjhWjp/AX+RBA/1IhPosCg/iNmSDlbwjxIq79KCRLpRgby
-	 cwFaZgxUjOWrpfFQd7AKjPDRyTN7pEEArYB4S/HKldZdBzmx0GWKW9LEtxIHSyHEBZJCD
-	 UrsmQEBZIWTVwBC8VaZMhfVFdo5J1t8cPVso+YiCV2veDSEhf/piMEJZwbuB68JDmUcb+
-	 h4eSh4UWtFddLxpbE9dtMqLq1dkPxXTETWY3uDg7QXmsfQOo9dZW5iAnZKGofkP1qjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335537;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CYJosfxzXS/bTPACOb0C7yTpfogRtFIVlC/1sGE/t4Y=;
+	b=D9XNCahbA/vmY+WooEz9oMLKxoxrr/b8OgyEdTUo7uzkv3GkzCiRkLqfB3Iom+GJEpvH
+	 SHQH2+yMRbjTfzxrwJBfHAFltXNmnszRRyTEZf6Quwcl5e5AQnGLbt8fy+hD+XJqepFj+
+	 fxXa/Sp2ZV09aDEoO/jGwC/9h3JOkaMQzaJacvJD5q5oLkOJIq+O8qa+s23eO533MWov0
+	 LGySVDXbBY5rqu3nPG5m6mDBHk4iJIP5r4lETi7D7nFSZe1lMMGuG9xA3YIJGT+H3ewMU
+	 EJLTuAqCmvc1Q6w2Qh5QXtK6sSxJFwyh22INufwt1vSOVFKTvRNhoKy9Ex/ZVqTF0yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1d4V7lIn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNzbSVUz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9204A606A32D;
-	Thu,  3 Dec 2026 22:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED50606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1d4V7lIn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A81B1F000C2;
-	Thu,  3 Dec 2026 22:05:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796335530;
-	bh=e2Ce4FbGS7l+QuPKDtNXrRldCfwyyuplTLoUwps+9hc=;
-	h=Date:From:To:Cc:Subject;
-	b=1d4V7lInN5n4elEFfpBT+4AhQUKfwIlCKygF2mZ0Dsv8KHSRwnR0cPI5fU6ERe/8Z
-	 SmHhRrNW/jXxRJPGG8ecXhQPl5SAsMgB6SxIaY9iAH1zOsaeijOut6o1QNEZkRUHCg
-	 5sW8jglhrva+5Jio+9Pm2sMCyS4YzBAUoyqt6mE8=
-Date: Thu, 3 Dec 2026 14:05:29 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-mm@kvack.org, mm-commits@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [GIT PULL] Non-MM hotfixes for 74-rc5
-Message-Id: <20261203140529.b8e4969ca2250a3dbce3f49f@linux-foundation.org>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNzbSVUz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF0EB1F0092B;
+	Thu,  3 Dec 2026 22:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335536;
+	bh=CYJosfxzXS/bTPACOb0C7yTpfogRtFIVlC/1sGE/t4Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QNzbSVUza2ivdZmbxmsAbXvcqwrmwR6fgEhhT4+V7dESr8GkEywhOBBdsa6xOPftv
+	 1ZNX36wz+rjaQKgIJW5ock1ELzQQ5i+Znqkrz85jZtu9ejuLCenxCuX/MKMhl7MHRS
+	 t7j6Pu3bbKwu2WivGOoSR7gdC9+XTYkWIF1p8ZFrHncYuK5cqatong1pEEvQ8j1N1d
+	 ceAIEKttRC6RWt4jmYCbkoAGNFyHRhO2EdKc7R+sV1yRwiBvK/+xagBheuUJZTc8YL
+	 hiDRcwhX7Hx00nWwJhK5I3EdsDPPdT0CTbH6gJR0ONodIS1KB/D3g7DdoIVOMtxhod
+	 pobZIlONbqzhQ==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 77441198003A;
+	Thu,  3 Dec 2026 17:05:28 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 17:05:33 -0500
+X-ME-Sender: <xms:p-cRa76DK51MAWKqUG9N_qHJz8uPMcKx3EE0VUtY7EP7YDNKcgL8_A>
+    <xme:p-cRa2HODxfkI4T_rrMbhD5MaDCkiP0_kh9UJYjf1Vs2PyEVM_Vw7HLKNpyKW6kA_
+    7HVnXUc6kmRwiB0xPqaGjJFN1ZYSutGfL2OXJMrfa6wEF7rbaePYPzogA>
+X-ME-Received: <xmr:p-cRay2QWadDJlFZ2H7rmcoMjNGlfY3MU9McU73HdrLSu4ovmRZG0qK3qjI>
+X-ME-Proxy-Cause: dmFkZTEE6/L/FrJvnTQI+lqdmizkAo2UYmsbMOPa9Cd5DeGohrQbjq//md289iGoU4lc8b
+    eHuJtnbwee5oztI3eTvnpJpOvYxUf79+8y/23BQQOY6X6R40jopygnK3Lyol3NDUVXVTXU
+    Z+Td9wtipZgO8VnxFU1FrblnZyzQy/5Nwrp5WjYnkDTBmDBk/4freRPKtaCJz+f0K8QEcp
+    t4TAcLd+SxxGTCzzbIh5/7J/DoQcYJk/GQRQJJnxLMOPZ9jFGCwKfRr7pcIWzNt+k6V7Jt
+    PPf3G9neV89cr0HaiyfP5Guf3fUnKTDXkJwv4xOlMDKMpgqd7kicwJzquO0738Y8e+pGSA
+    n/s4WecRcYMBbqGuGV6VvxRwYpljkqQnzxIFQCwQd5rfjV1Cwi4xOd1v/sHKan9wHgAio3
+    2Pc+IY2vNC7RMJ+iH6nfXd2tfM+XGB6gi1GEVHs/WzS8EVFsAbZqUEtjAOCV/WiO+d11hL
+    O2uHb73K1hbx9Pomc88c8b4gxPnbfk138F0fRLxSz86lwbDSidH4wIMUJfGVsWSJpBgUZn
+    xCUxZYQiLgfvxHAIXQKGjJCBhdnqXqxp8G3axtuCUVWCiiN5ZIGOR1FJ3mXpNxBPArwvMS
+    +95E5LMMViSA9YetQ8Qyo2Wkgx9+kv1J3j3ikBJvXqp945uP9iCfdI5RZDrA
+X-ME-Proxy: <xmx:p-cRa1MgSQsTaEce062aiaK5Y2PMCdh5MfMRrosyVNypUt8i5wH9oQ>
+    <xmx:p-cRa_AhQ8lTB6_X89YyBFIK8TAsEYGvPoMZ1PVg78JA1jdpf_H_-g>
+    <xmx:p-cRa8RbiLrwu8Kz-kBxSctmvgKW8Sw1Rkspk7Gm5xXUFbWo7Jp-Zg>
+    <xmx:p-cRazY3kf8p3GDEI5cPvJMjbyR7Io3NKesGtRoCcV32VAcfxKQN2Q>
+    <xmx:qOcRa2czuGXUccBQoov2lkbt7eSXHOnh_C9L43WiV-VP1qwQ3WQ4Ye3l>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 17:05:25 -0500 (EST)
+Date: Thu, 3 Dec 2026 14:05:24 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Harry Yoo <harry@kernel.org>
+Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
+	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
+	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
+	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <axHjfsDZpq0Oj3-W@shutemov.name>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
+ <aw12ZA6QugnWNSnX@thinkstation>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,104 +93,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw12ZA6QugnWNSnX@thinkstation>
 
+On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
+> > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+> >  	bool can_retry_reserves = true;
+> >  	unsigned long alloc_start_time = jiffies;
+> >  
+> > +	/*
+> > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> > +	 */
+> > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> > +	    !(gfp_mask & __GFP_THISNODE))
+> > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+> 
+> Does this apply when the order is not costly but reclaim_compact_order
+> is promoted to a costly order by defrag_mode?
 
-Linus, please merge this batch of other-than-MM hotfixes, thanks.
+No, the check uses the request order and the promotion happens later.
 
+I think the question is whether, under defrag_mode, a __GFP_NORETRY
+request whose reclaim and compaction get promoted to pageblock_order
+should skip direct reclaim like a costly one does.
 
-mm.git review status for linus..mm-nonmm-hotfixes-stable
+Such a request of order 1-3 currently compacts at pageblock_order,
+reclaims at pageblock_order and compacts again, then fails without
+dropping ALLOC_NOFRAGMENT.
 
-Everything:
+Buffered writes to a block device look like they hit this: the bdev
+mapping is GFP_USER, so its large folios are unmovable, and
+__filemap_get_folio_mpol() steps down through orders 3, 2 and 1 with
+__GFP_NORETRY. With this patch the costly orders fail fast, but each of
+the three small ones still pays for a pageblock_order pass.
 
-Total patches:       11
-Fixes: tags:         2
-cc:stable patches:   4
-Reviews/patch:       0.45
-Reviewed rate:       36%
-
-
-
-The following changes since commit 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d:
-
-  Merge tag 'staging-7.4-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging (2026-11-27 11:36:48 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm tags/mm-nonmm-hotfixes-stable-2026-12-03-14-02
-
-for you to fetch changes up to d9472b052944503f2d43787ffdf52fc822b98c5e:
-
-  .mailmap: add aliases for my many identities over the ages (2026-12-01 19:50:15 -0800)
-
-----------------------------------------------------------------
-mm.git review status for linus..mm-nonmm-hotfixes-stable
-
-Everything:
-
-Total patches:       11
-Fixes: tags:         2
-cc:stable patches:   4
-Reviews/patch:       0.45
-Reviewed rate:       36%
-
-Summary of patch series in this merge:
-
-- "ipc/msg: prevent reads after queue permission revocation"
-  (Hyunho Song):
-
-  Prevent a blocked receiver from taking a message sent after IPC_SET
-  revoked its read access. Make it recheck permissions before receiving,
-  including when IPC_SET races with its insertion on the wait list.
-
-Summary of the 9 singletons in this merge:
-
-An OCFS2 quota-file extension failure no longer tries to free a NULL
-chunk, which could oops instead of returning the error. Allocate the
-chunk before extending the file, so allocation failure also leaves
-the file alone.
-
-Unregister the JBD2 shrinker before OCFS2 journal shutdown takes its
-semaphore. This removes a lockdep warning during unmount; the reported
-cycle did not establish an actual deadlock.
-
-----------------------------------------------------------------
-Andrew Morton (1):
-      ocfs2: unregister the JBD2 shrinker before journal shutdown
-
-Atanas Filipov (1):
-      mailmap: add entries for Atanas Filipov
-
-Hyunho Song (2):
-      ipc/msg: keep expelled receivers from taking new messages
-      ipc/msg: serialize receive permission checks with IPC_SET
-
-Lyude Paul (2):
-      .mailmap: fix alphabetic sorting of Lance Yang
-      .mailmap: add aliases for my many identities over the ages
-
-Mukesh Kumar Savaliya (1):
-      .mailmap: update email address for Mukesh Savaliya
-
-Tushar Nimkar (1):
-      .mailmap: update email address for Tushar Nimkar
-
-Vivian Wang (1):
-      mailmap: update Vivian Wang's email address
-
-Yuanfang Zhang (1):
-      mailmap: add entry for Yuanfang Zhang
-
-Zijie Zhao (1):
-      ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
-
- .mailmap               | 18 ++++++++++++++++--
- fs/jbd2/journal.c      | 17 +++++++++++++----
- fs/ocfs2/journal.c     |  1 +
- fs/ocfs2/quota_local.c | 13 +++++++------
- include/linux/jbd2.h   |  1 +
- ipc/msg.c              | 14 +++++++++-----
- 6 files changed, 47 insertions(+), 17 deletions(-)
-
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
