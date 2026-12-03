@@ -1,87 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295220;
-	b=LQ2kT3dhjdGjnETJsGmoHluA/zu57lXyYX0mBrIr0XcGOT9CGvCZqPabt04TlNJDLxF0
-	 aPvEc59QZQ1Mk5xdmgcv0K1rHQJcvYnD8xied6V1GrwLgO8kb3qCVfIVr1eK8spi3UyIY
-	 nXBJ/bW8wtg73txfxiCsJTip3exBjmoKSo93Z8XIDmSpUPR30agSRp8jRSJ++aDe9BljB
-	 fqLDRYxybpg5NkwLDJHYC/nkTSrn8U5Src5Guyb0YTxutR2rkuqsMJynuILkyHGMD+L9S
-	 Huiyi/t8xvU7kt5hBAMR2Dj/BR6Q6xX99wc/Kh5jmxUmsGVwwUQ6/oPqleCL8hs5l9Q==
+	t=1796295222;
+	b=gt7Ipf2HPqA5qubQlLPpNJxQMk6ZppToPCHKENBoLOSMXqjsUmAo7B6l/yBzSzdZ7mG3
+	 ZqtlyIo4vW+Bh62s/JqGQoYfDCVxG6COLIMEwKjpPRS2ZvANk5fvbXt5fxDPa8HpVZP0p
+	 5IE+VGfq55109URP+95GyxIojjrj1qd8T3eWAtgX0FupYZRqfNqeOm835Nmt/G+LWZgpQ
+	 Z9NPPb5pzgZONjP4u0uHdV+sPFRBYacJXmQdrDxZviWyAe/MsBVPBm9jG/KplvWpzSBHt
+	 O+FcDuUCk/zxN3Q85fZPe/FWTabl1ytCVqBt9BH7eb0FPJdA388YBWlNvFlXSNBPsPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295220;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=NM29Oe9t+uesIgTgWUigtrCbxj7SO+U8sg61jgWTob4=;
-	b=D1GnU3FE9yyh15ahxZM1a1/23ILu4EjgfQCIE3/1L/yXit6tl5VaqFzmrsqIlwjLRVE+
-	 gLUTW+8x1vhBTPqMMCOezZA1y62HwYTNfecOMivKZN+Z1kSSIifMjuqY76o0+9Wm75qr5
-	 bJzysrk6E/YQK9zF/HfSFpWcp6v/kSR6ijU0SxmOVu0HJXV6dwNsUg6OsgwZ2+JNmplNC
-	 guG087CAY8WysNnDwKlk62fUFPotvq9yCDLdjXPe7Ms2k4YZ5pjWqOnn0aDHSzFCeorHY
-	 jfjEM3i6TmwRtpNbhwrxU/DzWRf/fTztaQ0ReT8TXoLAyrMORt9xKuoewi1gpOP3E5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295222;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=e5Puiokyf9kESS5YbFlCFsEkM7YjBjNT0Cm/4Ki7Wic=;
+	b=hV43ztXaqonzDA9ezJX+0N1fMrh/UMVlVyVHNBBf3ZXTi16bSwtfrzOzbpBJlWg0c9iJ
+	 yUyIUooo9TTEdnfjq7OGdyuEuI/vO8jsa7HlgKluce/Sv8ytLuQ6K9wGv6H7v2oKcp/GS
+	 Pa2Fr90e65vcOpSO3ceRDJN2iYRmSc39H0uNo/QW1uaFQ2BLN0WQpIAtYJW+tIV/YfsK6
+	 QcJjGE+HQee4LxHOBdxmDtr/mQERod9XxP56IJ2UmOC/s3xSnH4pQY+epqYoUwehhfg3W
+	 bZwnHhlUtoJ9558QM5pQc85+KBhjD6uqfov7sRrgcxxomcrr4tmVFR2wN27a2sbvl+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmXfaDSd;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E7sxWDdO;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5D6606A330;
-	Thu,  3 Dec 2026 10:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5D6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBBE606A681
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBBE606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmXfaDSd
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E7sxWDdO
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so2500085eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:53:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796295221; x=1827831221;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=NM29Oe9t+uesIgTgWUigtrCbxj7SO+U8sg61jgWTob4=;
-  b=TmXfaDSdBgEAL8mDZ/6wy/nZZsuSRKtG22GpsvGCbb1f4you8SK2d46E
-   mYF2tgY1q2FxpQVwS54ahLn3W/nJ7OmS1pj+LXyIfs0AyvGJ9IgaHVu5Y
-   r2/ja8jx3TyYxtxo/yDt+M02CzatlwtEBouO9Fc8szNaOsN7Im9wtncgK
-   lIxMc1/0SVWlnfl7/WIHymT6UoUQHhv4Gzs7qHjNLGv1WcloVIbr+czsD
-   daAAnDHs98o+CueoMgX0sXokpK4f9l+/JvTtb3sa2/OPd7NOdR7HAvgQ5
-   4lHBiF8vMMRD1eoC9knx5B1iFmerweSU44B2Du7TDPIUnujdiU1QwxIe2
-   w==;
-X-CSE-ConnectionGUID: 1UbUJb1EQLCrkKjCfq9GYg==
-X-CSE-MsgGUID: UDGCzFONTFOPRyMrJiuCGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5161781"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5161781"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:53:40 -0800
-X-CSE-ConnectionGUID: 8IOnUxEHSBaBZlX7Rk3V8w==
-X-CSE-MsgGUID: 67QdlHD8Ta2BOs9EYjXb+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13616410"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:53:36 -0800
-Date: Thu, 3 Dec 2026 12:53:33 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 3/4] rust: add minimal IIO subsystem abstractions
-Message-ID: <axFKLYzOloxb9FOO@ashevche-desk.local>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-4-muchamadcoirulanwar@gmail.com>
+        d=linaro.org; s=google; t=1796295221; x=1796900021; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e5Puiokyf9kESS5YbFlCFsEkM7YjBjNT0Cm/4Ki7Wic=;
+        b=E7sxWDdOih5YZ+pDTR+25T0UxxBshiX4YNpPCk+Ns7/7NEpczNq9qYbdqlixyW7hDJ
+         2xZor2bLaKh/jrQyOi8f55/NR4kkpqEXK7rNpW0tlMF36Nf993EfIcgwrWNl++zZIq4Z
+         HhSpxDKLODf2lflzXeVTMfNHdvm7Qwg/9q+WDf0oAPEIkg58vJ9Ms2cXQEARE8YHIzZT
+         xf+ftCkcDXl+5S56IyRTPPiAG8YeVZ9Y/wxkZz0N51ws0fNYgFXOjmQtdJnu1rZo6acj
+         5wmwt5m64Qu15a9CYM4nj+PiGLWC6IGCP1hJpf1HZAZTyeE7hCIpRqjs+Jce6FFFhcRN
+         tdQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796295221; x=1796900021;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e5Puiokyf9kESS5YbFlCFsEkM7YjBjNT0Cm/4Ki7Wic=;
+        b=lHTnhW221u27gXFRHv5kLUgcYU/4ZC+EHF6XPkSgqht1Aid/zFSOCces5OJ5uLQzZA
+         2mcZVruuEjN/WzS+hipGOVoQL5Ga7ULU2lAajWJucsJ20eikU741H/4IvmKBexoK9PH6
+         +FaTbAx6WwzNVlq6nyglmhEzIYsbEpxC6pJLbg3gjIwNftP4DRt/51uYtQUOjFtDpLPT
+         iS9zSAe2wN4i5faOFYqw/I7JFSVGnhwdONFKEF7clodhUu6tqvD0fd2wAkEfP5QrOO36
+         qcYfwCrQ9dqqmIJoWnsx7sILLilGMFvSBPodFV6VdEazwwL8A7nJ/cKPnCLKPjp5x/ro
+         AVpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFycSkHeIFqb4nthxixRxitu+RkagsbBDwRD6xQVwIMPoMJVeonwqpjyFcyw1JvT6/X/VVZ8hWDP5tP2iQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DGc/Sa8yZmKXJOGLOcllgcxdqlfY3zz9AQ1PP0ZCfhx66g72/
+	bPt7cyEhYl2swc+9TXpJr6AduhUEpUuXB9pOMzxCJZ1w1+ALcubj1if9GGKpAtzcRzw=
+X-Gm-Gg: AZFdTZcQa3dVJCYO4h9QmrN/NKzTl5hlIfucMwDcAXpoz6M/o1AV0cGgCDJLpQimSrU
+	xN6Ues66c8Ewi0jCIp0rxnCReSw0NIMD5zQ7GZoayy40bIvO/3QoNveF4d2EKvWNCKb1HdgTDz9
+	59NroUSP8vnGBm0dWQ/VB+jV1wImhyoxXlCJtKS7luWvOJFlobTJwJ5G383H3yzMWLCkZTcqCHc
+	Rns1r1upDf0Fut+QFNtqSQisWD98A9lUOYzTdlxH2iqbL0+NUj13syOlFXBnni8sbDsu0kb+5hF
+	q2NsqkI0QucEdL1VUNRbJxj/es4a3jh+jlUrWbOr8yUGmXmA5TBlDLd3UDhuwXSDt/SH5dr3hJI
+	nU7qjhzRLO+eSPPu7WoDaMlophAZXt8anhgYj8ZKYvvf5CfSfygwRhCkiBPUvABkAKwM4NxW9Ad
+	n9qmFlwE8B6Rkea++hHCCwmZujFROUOJoI3Nsxyiz7l2ods1tpMo0JkuvdBl1VaC7Ly2tkCheFN
+	VtE5BLqjXNv69arWFkGB9KOU4X+wl3ra+KGy+l/A4yOo5PBW83+2lVGmihMSNIWIZXuf+UIevUp
+	Mo7fi0nEjmGbG5xH5CX+YtyZry7A
+X-Received: by 2002:a05:7301:18aa:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-386a0ccbd2fmr37793874eec.4.1796295220839;
+        Thu, 03 Dec 2026 02:53:40 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm110345382eec.1.2026.12.03.02.53.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:53:40 -0800 (PST)
+Date: Thu, 3 Dec 2026 16:23:37 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: rafael@kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, zhongqiu.han@oss.qualcomm.com,
+	christian.loehle@arm.com, ananthu.cv@oss.qualcomm.com,
+	pierre.gondois@arm.com, zhangpengjie2@huawei.com,
+	zhenglifeng1@huawei.com, zhanjie9@hisilicon.com
+Subject: Re: [PATCH 2/2] cpufreq: Keep global boost enabled after partial
+ enable
+Message-ID: <axFKMdliDVkbXG6b@vireshk-B250M-D3H>
+References: <20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com>
+ <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,64 +103,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201165508.39336-4-muchamadcoirulanwar@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
 
-On Tue, Dec 01, 2026 at 11:55:07PM +0700, Muchamad Coirul Anwar wrote:
-> Add minimal Rust abstractions needed to register direct-mode IIO
-> devices exposing read_raw channel information.
-> 
-> Provide a type-safe IioChanInfo selector, IioVal return types, and an
-> IioDriver trait. Add a C callback trampoline that validates the channel
-> information selector, invokes the Rust driver, and converts IioVal into
-> the representation expected by the IIO core.
-> 
-> Use typestate to distinguish unregistered and registered devices.
-> Registration is unsafe because callers must not leak the returned device
-> (e.g. via mem::forget). It returns an owned registered device bound to
-> the parent lifetime, whose destructor unregisters it before destroying
-> its Rust private data and releasing the allocation reference.
-> 
-> Allow private data to borrow resources tied to the bound parent
-> lifetime. This lets drivers capture bus-specific resources during probe
-> and use them directly from subsystem callbacks without recovering them
-> from a generic parent device.
-> 
-> Accept only INDIO_DIRECT_MODE. Other modes require additional state and
-> teardown handling not provided by this initial abstraction.
-> 
-> The initial abstraction intentionally supports read_raw only. It does
-> not expose write_raw, buffers, triggers, events, extended attributes, or
-> available-value attributes.
+On 01-12-26, 10:30, Jiangtian Feng wrote:
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
+>  	struct cpufreq_policy *policy;
+>  	unsigned long flags;
+>  	bool boost_enabled;
+> +	bool policy_success = false;
 
-...
+I would rather name this differently.
 
-> --- a/rust/bindings/bindings_helper.h
-> +++ b/rust/bindings/bindings_helper.h
-> @@ -64,6 +64,8 @@
->  #include <linux/fwctl.h>
->  #include <linux/fs.h>
->  #include <linux/i2c.h>
+bool restore = !state;
 
-> +#include <linux/iio/iio.h>
+>  	int ret = 0;
+>  
+>  	guard(mutex)(&cpufreq_boost_mutex);
+> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
+>  		ret = policy_set_boost(policy, state);
+>  		if (unlikely(ret))
+>  			break;
+> +
+> +		policy_success = true;
 
-> +#include <linux/iio/types.h>
+restore = false;
 
-No need, this is separated header, but it's rarely needed standalone. iio.h
-guarantees that it will provide necessary types.
+>  	}
+>  
+>  	cpus_read_unlock();
+> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
+>  	if (likely(!ret))
+>  		return 0;
+>  
+> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
+> -	cpufreq_driver->boost_enabled = boost_enabled;
+> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+> +	/* On failure, restore old state unless partial enable needs local repair. */
+> +	if (!state || !policy_success) {
 
->  #include <linux/interrupt.h>
->  #include <linux/io-pgtable.h>
->  #include <linux/ioport.h>
+if (restore) {
 
-I would like somebody to revisit this rather cumbersome list of headers here
-and try to balance them for not including implied ones (yes, this is more
-a guesswork, but feel free to Cc Joshua Crofts and me on the discussion mail
-you can start with this matter).
+> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
+> +		cpufreq_driver->boost_enabled = boost_enabled;
+> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+> +	}
+>  
+>  	pr_err("%s: Cannot %s BOOST\n",
+>  	       __func__, str_enable_disable(state));
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+viresh
