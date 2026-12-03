@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273829;
-	b=pO3r9TrzvqEOLB1Zbs0mlWFAHNxcDM31U8E9efHcRum73QlmUN7IgcE16HnSIBZB6lws
-	 rBUDUL5LYqutV5ynrqyc9ElXvrjnTG2Tqp8fYHUWwXF0HyYcKwC5/4A6xkzrmZMEx4YBX
-	 6Fq3TsvmPRjExJb92Xz+y4GsP9pbJP3/9trr3cxIRJjuZdUUzSszT9b4pw5juWFGNq8Lh
-	 OeAkA5hWa/Al9P65jJ3eBl2R9WbPtKz0RIsrROBTCWLtgmZcqAAwXdwox91t4bIPNODqs
-	 X330+ze9l3Eydqaooh0X+2jCtn7X39IYpYvezt/oZCeglM3Z7/BT68gfRSfiOJrRhgg==
+	t=1796273835;
+	b=DyPATqMqMyiLrJ3qys1gwXC4/31YVGIIqIyf2P8oGL/Did7dTWn6ee98ki0qWfjepxU+
+	 XD740a02tIZHeIlNHWcP5aAn/r59mjpgnAbDarcxjFCrMMsbX0fGsXa1r2q94zDMX7JMc
+	 LBFWVoGIcszImy97puZdHjhDvIOzmyg86mfNzZu2peExUSttcvfYkUIVdQbPkFlgrjRcD
+	 QU3nU7jkIGo4FzwN0PCFTfGIncbUE76HH/0FYc47gG9DQNO3qhOy3D1L6JcJX9P06VJw9
+	 Rpmxgf6GCTGtXcpCVbfD2TLwSHFU8s/fdbX2CKv9Lvs3HpCEFYETj6FLjXU68930epw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273829;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4ZsQA6lYT1TN0QXIyT66AgLVHthzVTLpwgHJoOuYnVw=;
-	b=maxt9Hj1VF/RT7FkEVTsjIQzWuyBFyU2FnO2l07IRvsjkomlE57cPOMuhzQ5bT1CXZst
-	 l8uvlIBDXoXyjG2t1ZseZ9a1D+kZIiVZYByUgyk363jcAl1sJBZWDZwklq7qLEC38Z+Je
-	 cTtvKv8/OL9rT2W/rPT7vmwiTgSeJefH9QVOFt67+d/U3v6qPBJqsg1Arud+M+4mWU9N2
-	 uOzfxY5ZsR4YhEtV2q6G1CSOUPOO38BCHVLAz/Wrvw7al4GIGwXOwRDrzDqScqrq5BqM7
-	 tjVE0s+vQdUJkKugwEwq6ugs/GhrxQRS2/6wM1doy5O3FAMjtn/nf3/R9QM98yykvMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273835;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=pSs9AjqN7jP+RG/2D2s8sfE64bURdsZp/Yz1Yc/FWzA=;
+	b=drM2/AEAQF9L6RB/j+pCHbvp3pmVPU0zW3zHobyN83ailM1xK5Cx6zjlgO3bIThI18Oc
+	 xFhH3gFq9bzkACyCEGx0E/+PMDHi2bmTyoUIHuMFVhKHrkg2UOmKoK86BB13ahqBg86B8
+	 H7YfBNgfRApflZquK+NwGYzorojCfh+YmmiZuKFRKqhhK0t0Vbta17MS1Mj7gjJyCbUTn
+	 /UfFnF10FQFLsrAIvCzWZp7PFi1jiQ2PaQXocsPT9a8HhQGH9f3zt9Peal0AYMknyAp8E
+	 J3VAKtD0zFtjJL6nI6wXM3yMbXcbEH7fk9dkLUMwQExnY5myvM2J5/MhXlBIALlzLyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=X0rxH1gD;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CJeBtLZK;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DD8606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:57:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38DD8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B19606A322;
+	Thu,  3 Dec 2026 04:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B19606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=X0rxH1gD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=4ZsQA6lYT1TN0QXIyT66AgLVHthzVTLpwgHJoOuYnVw=;
-	t=1796273828; x=2111633828; b=X0rxH1gDQrxaujIKcK9z1WmkGQxighGUKijFIXFMPxjwzeX
-	RVLUsN4ABNZThzdAwad3IZ4+i7lfp8OH/G2U3265zuT8CWFPqaukPXletJ7ABfF5xRP4coKZvyocy
-	UZxM8Z31tmbuXv3sP5hZ74HFljVadAyHknhWA6ftljV9KHu6lk8zz8IlrU7AKxJtxWeAjxhzBcr8i
-	EKJfbgGSrUVZcSwiUBdgDpyt5JlPUxhIABQ789PJsdVCg9a1oML8Cb2VCyFhs1znkSMJf4jmiFWdS
-	uqSGGJXY+0+8Io81T/EpIT882RZgmuyvNbC+g9cy3F6PjGZiiM+WnI7IJOClr7/w==;
-Received: from [58.29.145.179] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xYysS-00000001TzD-1aHu;
-	Thu, 03 Dec 2026 05:57:04 +0100
-From: Changwoo Min <changwoo@igalia.com>
-To: tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com
-Cc: david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>,
-	kernel-dev@igalia.com,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 8/8] selftests/sched_ext: Test task field reset across sub-scheduler handoffs
-Date: Thu,  3 Dec 2026 13:56:18 +0900
-Message-ID: <20261203045618.982539-9-changwoo@igalia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203045618.982539-1-changwoo@igalia.com>
-References: <20261203045618.982539-1-changwoo@igalia.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CJeBtLZK
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=pSs9AjqN7jP+RG/2D2s8sfE64bURdsZp/Yz1Yc/FWzA=;
+	b=CJeBtLZKT/jh7jJmdgTNJgMsYwHtHFfet+PE/emFqOFDfheZjLYJCsZ9ckrQ5vLxRjqBIud3J
+	rk20moiSiU0Xj8FtPPy18yGVm6um8GmUSB1B8ZBV1Q2kzNaYFTX+BSP8l2Y1QojkBOiuynQfTcR
+	KHHSJL1wy4m7c4DHsGrgy2M=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jg2Q56rM1z1T4Fl;
+	Thu,  3 Dec 2026 12:55:57 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id D8AC84056E;
+	Thu,  3 Dec 2026 12:56:58 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Thu, 3 Dec 2026 12:56:57 +0800
+Message-ID: <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+Date: Thu, 3 Dec 2026 12:56:57 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,421 +62,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
+ dirty-bitmap mode
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <20260929103655.85107-1-zhengtian10@huawei.com>
+ <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
+ <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
+ <au30PSHX_UBIIx_Y@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <au30PSHX_UBIIx_Y@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-A task handed between a root scheduler and a sub-scheduler must not
-carry the bpf_priv and dsq_vtime of the scheduler it left, even when that
-scheduler writes them from ops.exit_task().
 
-Load one scheduler twice, as the root and as a sub-scheduler on a cgroup.
-A task in that cgroup goes to the sub-scheduler when it attaches and
-back to the root when it detaches. Both schedulers set bpf_priv from
-ops.enable(), and from ops.exit_task() they try to set bpf_priv and set
-dsq_vtime. Setting bpf_priv from ops.exit_task() must fail, and every
-ops.enable() must find both fields cleared.
 
-The test skips without CONFIG_EXT_SUB_SCHED.
+On 11/6/2026 11:37 PM, Leonardo Bras wrote:
+> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
+>>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
+>>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
+>>>> pages between VM exits, at the cost of memory. The default of one page
+>>>> per vCPU is a reasonable starting point, so allow userspace to opt
+>>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
+>>>>
+>>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
+>>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
+>>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
+>>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
+>>>> after vCPUs exist, -EBUSY if already set.
+>>>>
+>>>> The capability is rejected in dirty-ring mode, where the size is
+>>>> pinned by kvm_arch_dirty_ring_size_updated().
+>>>>
+>>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
+>>>> when queried globally with a NULL kvm.
+>>>>
+>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>> ---
+>>>>    arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
+>>>>    include/uapi/linux/kvm.h |  1 +
+>>>>    2 files changed, 35 insertions(+)
+>>>>
+>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>> index 5a7046acb62e..eadbf3a88d31 100644
+>>>> --- a/arch/arm64/kvm/arm.c
+>>>> +++ b/arch/arm64/kvm/arm.c
+>>>> @@ -19,6 +19,7 @@
+>>>>    #include <linux/kvm.h>
+>>>>    #include <linux/kvm_irqfd.h>
+>>>>    #include <linux/irqbypass.h>
+>>>> +#include <linux/log2.h>
+>>>>    #include <linux/sched/stat.h>
+>>>>    #include <linux/psci.h>
+>>>>    #include <trace/events/kvm.h>
+>>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
+>>>>    		r = 0;
+>>>>    		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
+>>>>    		break;
+>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
+>>>> +		u64 size = cap->args[0];
+>>>> +
+>>>> +		if (!system_supports_hdbss())
+>>>> +			break;
+>>>> +		if (kvm->dirty_ring_size)
+>>>> +			break;
+>>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
+>>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
+>>>> +			break;
+>>>> +		if (!is_power_of_2(size))
+>>>> +			break;
+>>>> +
+>>>> +		mutex_lock(&kvm->lock);
+>>>> +		if (kvm->created_vcpus) {
+>>>> +			r = -EINVAL;
+>>>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>>>> +			r = -EBUSY;
+>>>> +		} else {
+>>>> +			kvm->arch.hdbss_buffer_size = size;
+>>>> +			r = 0;
+>>>> +		}
+>>>> +		mutex_unlock(&kvm->lock);
+>>>> +		break;
+>>>> +	}
+>>>>    	default:
+>>>>    		break;
+>>>>    	}
+>>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>>>    		else
+>>>>    			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
+>>>>    		break;
+>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
+>>>> +		if (!system_supports_hdbss())
+>>>> +			r = 0;
+>>>> +		else if (kvm)
+>>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>
+>>> This whole thing of allowing hdbss_buf_size to be set only once makes
+>>> everything more complex. Why do we have this limitation again?
+>>>
 
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
----
- tools/testing/selftests/sched_ext/Makefile    |   1 +
- .../selftests/sched_ext/sub_handoff.bpf.c     | 102 +++++++
- .../testing/selftests/sched_ext/sub_handoff.c | 265 ++++++++++++++++++
- 3 files changed, 368 insertions(+)
- create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.c
+Hi Leo,
 
-diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
-index 1ab274250403..1dcaf60c5b33 100644
---- a/tools/testing/selftests/sched_ext/Makefile
-+++ b/tools/testing/selftests/sched_ext/Makefile
-@@ -201,6 +201,7 @@ auto-test-targets :=			\
- 	sched_id			\
- 	sub_caps_kfunc			\
- 	sub_core_caps			\
-+	sub_handoff			\
- 	task_bpf_priv			\
- 	test_example			\
- 	total_bw			\
-diff --git a/tools/testing/selftests/sched_ext/sub_handoff.bpf.c b/tools/testing/selftests/sched_ext/sub_handoff.bpf.c
-new file mode 100644
-index 000000000000..d7ce3f4e150c
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/sub_handoff.bpf.c
-@@ -0,0 +1,102 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A cid-form scheduler for the sub_handoff selftest, loaded twice: as the root
-+ * and as a sub-scheduler on a cgroup.
-+ *
-+ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+ * Author: Changwoo Min <changwoo@igalia.com>
-+ */
-+#include <scx/common.bpf.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+#define PRIV_MAGIC	0x5c7da7a000000000ULL
-+#define VTIME_MAGIC	0x5c7d7173e0000000ULL
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 1 << 4);
-+} arena SEC(".maps");
-+
-+u64 __arena_global arena_touch;
-+
-+/* The task handed between the schedulers, set by user space */
-+s32 target_pid;
-+
-+/* ops.enable() calls on the target, and those that saw a value left behind */
-+u64 nr_enable, nr_stale_priv, nr_stale_vtime;
-+
-+/* ops.exit_task() calls on the target in which setting bpf_priv succeeded */
-+u64 nr_exit_set;
-+
-+UEI_DEFINE(uei);
-+
-+s32 BPF_STRUCT_OPS(sub_handoff_select_cid, struct task_struct *p, s32 prev_cid,
-+		   u64 wake_flags)
-+{
-+	return prev_cid;
-+}
-+
-+void BPF_STRUCT_OPS(sub_handoff_enqueue, struct task_struct *p, u64 enq_flags)
-+{
-+	scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL, SCX_SLICE_DFL, enq_flags);
-+}
-+
-+void BPF_STRUCT_OPS(sub_handoff_enable, struct task_struct *p,
-+		    struct scx_enable_args *args)
-+{
-+	if (p->pid != target_pid)
-+		return;
-+
-+	__sync_fetch_and_add(&nr_enable, 1);
-+	if (p->scx.bpf_priv)
-+		__sync_fetch_and_add(&nr_stale_priv, 1);
-+	if (p->scx.dsq_vtime)
-+		__sync_fetch_and_add(&nr_stale_vtime, 1);
-+
-+	scx_bpf_task_set_priv(p, PRIV_MAGIC | (u32)p->pid);
-+}
-+
-+/*
-+ * @p is still on this scheduler but no longer enabled. Neither write may reach
-+ * the scheduler @p moves to.
-+ */
-+void BPF_STRUCT_OPS(sub_handoff_exit_task, struct task_struct *p,
-+		    struct scx_exit_task_args *args)
-+{
-+	if (p->pid != target_pid)
-+		return;
-+
-+	if (scx_bpf_task_set_priv(p, PRIV_MAGIC | (u32)p->pid))
-+		__sync_fetch_and_add(&nr_exit_set, 1);
-+	scx_bpf_task_set_dsq_vtime(p, VTIME_MAGIC);
-+}
-+
-+s32 BPF_STRUCT_OPS_SLEEPABLE(sub_handoff_sub_attach,
-+			     struct scx_sub_attach_args *args)
-+{
-+	return 0;
-+}
-+
-+s32 BPF_STRUCT_OPS_SLEEPABLE(sub_handoff_init)
-+{
-+	arena_touch++;
-+	return 0;
-+}
-+
-+void BPF_STRUCT_OPS(sub_handoff_exit, struct scx_exit_info *ei)
-+{
-+	UEI_RECORD(uei, ei);
-+}
-+
-+SCX_OPS_CID_DEFINE(sub_handoff_ops,
-+		   .select_cid		= (void *)sub_handoff_select_cid,
-+		   .enqueue		= (void *)sub_handoff_enqueue,
-+		   .enable		= (void *)sub_handoff_enable,
-+		   .exit_task		= (void *)sub_handoff_exit_task,
-+		   .sub_attach		= (void *)sub_handoff_sub_attach,
-+		   .init		= (void *)sub_handoff_init,
-+		   .exit		= (void *)sub_handoff_exit,
-+		   .flags		= SCX_OPS_SWITCH_PARTIAL,
-+		   .name		= "sub_handoff");
-diff --git a/tools/testing/selftests/sched_ext/sub_handoff.c b/tools/testing/selftests/sched_ext/sub_handoff.c
-new file mode 100644
-index 000000000000..18e20416c911
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/sub_handoff.c
-@@ -0,0 +1,265 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Verify that a task handed between a root scheduler and a sub-scheduler
-+ * arrives without the p->scx.bpf_priv and dsq_vtime of the scheduler it left,
-+ * even when that scheduler writes them from ops.exit_task().
-+ *
-+ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+ * Author: Changwoo Min <changwoo@igalia.com>
-+ */
-+#define _GNU_SOURCE
-+#include <bpf/bpf.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <sched.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
-+#include <scx/common.h>
-+
-+#include "cgroup_util.h"
-+#include "scx_test.h"
-+#include "sub_handoff.bpf.skel.h"
-+
-+#ifndef SCHED_EXT
-+#define SCHED_EXT	7
-+#endif
-+
-+#define WAIT_TIMEOUT_MS	1000
-+
-+struct sub_handoff_ctx {
-+	struct sub_handoff *root_skel;
-+	struct sub_handoff *sub_skel;
-+	char sub_cg[PATH_MAX];
-+	u64 sub_cgid;
-+	bool cg_created;
-+};
-+
-+static u64 get_cgroup_id(const char *path)
-+{
-+	union {
-+		u64 id;
-+		unsigned char bytes[8];
-+	} id = {};
-+	struct file_handle *handle;
-+	int mount_id, ret;
-+
-+	handle = calloc(1, sizeof(*handle) + sizeof(id));
-+	if (!handle)
-+		return 0;
-+	handle->handle_bytes = sizeof(id);
-+	ret = name_to_handle_at(AT_FDCWD, path, handle, &mount_id, 0);
-+	if (!ret && handle->handle_bytes == sizeof(id))
-+		memcpy(id.bytes, handle->f_handle, sizeof(id));
-+	free(handle);
-+
-+	return ret ? 0 : id.id;
-+}
-+
-+static u64 now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return (u64)ts.tv_sec * 1000000000ULL + ts.tv_nsec;
-+}
-+
-+/* Wait until *@ptr reaches @val, return its last value */
-+static u64 wait_u64(u64 *ptr, u64 val)
-+{
-+	u64 deadline = now_ns() + WAIT_TIMEOUT_MS * 1000000ULL;
-+	u64 v;
-+
-+	while ((v = __atomic_load_n(ptr, __ATOMIC_ACQUIRE)) < val &&
-+	       now_ns() < deadline)
-+		usleep(1000);
-+	return v;
-+}
-+
-+static void cleanup(void *ctx_ptr)
-+{
-+	struct sub_handoff_ctx *ctx = ctx_ptr;
-+
-+	sub_handoff__destroy(ctx->sub_skel);
-+	sub_handoff__destroy(ctx->root_skel);
-+	if (ctx->cg_created)
-+		cg_destroy(ctx->sub_cg);
-+	free(ctx);
-+}
-+
-+static struct sub_handoff *open_and_load(u64 sub_cgid)
-+{
-+	struct sub_handoff *skel;
-+
-+	skel = sub_handoff__open();
-+	if (!skel)
-+		return NULL;
-+	SCX_ENUM_INIT(skel);
-+	skel->struct_ops.sub_handoff_ops->sub_cgroup_id = sub_cgid;
-+	if (sub_handoff__load(skel)) {
-+		sub_handoff__destroy(skel);
-+		return NULL;
-+	}
-+	return skel;
-+}
-+
-+static enum scx_test_status setup(void **ctx_ptr)
-+{
-+	struct sub_handoff_ctx *ctx;
-+	char root[PATH_MAX];
-+
-+	if (!__COMPAT_struct_has_field("sched_ext_ops", "sub_cgroup_id")) {
-+		printf("SKIP: sub-schedulers not supported\n");
-+		return SCX_TEST_SKIP;
-+	}
-+
-+	if (cg_find_unified_root(root, sizeof(root), NULL)) {
-+		printf("SKIP: cgroup v2 root not found\n");
-+		return SCX_TEST_SKIP;
-+	}
-+
-+	ctx = calloc(1, sizeof(*ctx));
-+	SCX_FAIL_IF(!ctx, "Failed to allocate context");
-+
-+	if (snprintf(ctx->sub_cg, sizeof(ctx->sub_cg), "%s/scx_sub_handoff_%d",
-+		     root, getpid()) >= (int)sizeof(ctx->sub_cg)) {
-+		cleanup(ctx);
-+		SCX_FAIL("Sub cgroup path too long");
-+	}
-+	if (cg_create(ctx->sub_cg)) {
-+		cleanup(ctx);
-+		SCX_FAIL("Failed to create sub cgroup (%d)", errno);
-+	}
-+	ctx->cg_created = true;
-+
-+	ctx->sub_cgid = get_cgroup_id(ctx->sub_cg);
-+	if (!ctx->sub_cgid) {
-+		cleanup(ctx);
-+		SCX_FAIL("Failed to read sub cgroup ID");
-+	}
-+
-+	ctx->root_skel = open_and_load(0);
-+	if (!ctx->root_skel) {
-+		cleanup(ctx);
-+		SCX_FAIL("Failed to load root skel");
-+	}
-+
-+	ctx->sub_skel = open_and_load(ctx->sub_cgid);
-+	if (!ctx->sub_skel) {
-+		cleanup(ctx);
-+		SCX_FAIL("Failed to load sub skel");
-+	}
-+
-+	*ctx_ptr = ctx;
-+	return SCX_TEST_PASS;
-+}
-+
-+static enum scx_test_status handoffs(struct sub_handoff_ctx *ctx, pid_t pid,
-+				     struct bpf_link **root_link,
-+				     struct bpf_link **sub_link)
-+{
-+	struct sub_handoff__bss *root = ctx->root_skel->bss;
-+	struct sub_handoff__bss *sub = ctx->sub_skel->bss;
-+	struct sched_param param = {};
-+
-+	root->target_pid = pid;
-+	sub->target_pid = pid;
-+
-+	*root_link = bpf_map__attach_struct_ops(ctx->root_skel->maps.sub_handoff_ops);
-+	SCX_FAIL_IF(!*root_link, "Failed to attach root scheduler");
-+
-+	/* Step 1: Move the target to the sub-cgroup */
-+	SCX_FAIL_IF(cg_enter(ctx->sub_cg, pid), "Failed to move target into sub cgroup");
-+
-+	/*
-+	 * %SCX_OPS_SWITCH_PARTIAL takes only SCHED_EXT tasks. Switching the
-+	 * target makes the root, the only scheduler yet, enable it and set its
-+	 * bpf_priv.
-+	 */
-+	SCX_EQ(sched_setscheduler(pid, SCHED_EXT, &param), 0);
-+	SCX_EQ(wait_u64(&root->nr_enable, 1), 1);
-+
-+	/* Step 2: Attaching the sub-scheduler hands the target over */
-+	*sub_link = bpf_map__attach_struct_ops(ctx->sub_skel->maps.sub_handoff_ops);
-+	if (!*sub_link && errno == EOPNOTSUPP) {
-+		printf("SKIP: CONFIG_EXT_SUB_SCHED not enabled\n");
-+		return SCX_TEST_SKIP;
-+	}
-+	SCX_FAIL_IF(!*sub_link, "Failed to attach sub scheduler (%d)", errno);
-+
-+	/*
-+	 * The root exits the target before the sub-scheduler enables it. The
-+	 * root's ops.exit_task() tries to set bpf_priv, which must fail because
-+	 * the target is no longer enabled. It also sets dsq_vtime, which the
-+	 * kernel must clear afterwards. Both fields start at 0 on a clean
-+	 * handoff, so the sub-scheduler's ops.enable() must see neither.
-+	 */
-+	SCX_EQ(wait_u64(&sub->nr_enable, 1), 1);
-+	SCX_EQ(root->nr_exit_set, 0);
-+	SCX_EQ(sub->nr_stale_priv, 0);
-+	SCX_EQ(sub->nr_stale_vtime, 0);
-+
-+	/* Step 3: Detaching the sub-scheduler hands the target back */
-+	bpf_link__destroy(*sub_link);
-+	*sub_link = NULL;
-+
-+	/*
-+	 * The same checks in the other direction, from the sub-scheduler's
-+	 * ops.exit_task() to the root's second ops.enable(). The root's stale
-+	 * counters also cover its first ops.enable() in step 1.
-+	 */
-+	SCX_EQ(wait_u64(&root->nr_enable, 2), 2);
-+	SCX_EQ(sub->nr_exit_set, 0);
-+	SCX_EQ(root->nr_stale_priv, 0);
-+	SCX_EQ(root->nr_stale_vtime, 0);
-+
-+	/* Neither handoff may have made the root exit with an error */
-+	SCX_ASSERT_ALIVE(ctx->root_skel, uei);
-+	return SCX_TEST_PASS;
-+}
-+
-+static enum scx_test_status run(void *ctx_ptr)
-+{
-+	struct sub_handoff_ctx *ctx = ctx_ptr;
-+	struct bpf_link *root_link = NULL, *sub_link = NULL;
-+	enum scx_test_status status;
-+	int pfd[2];
-+	pid_t pid;
-+	char c;
-+
-+	SCX_FAIL_IF(pipe(pfd), "Failed to create pipe (%d)", errno);
-+
-+	/* The target sleeps through the handoffs and exits when the pipe closes */
-+	pid = fork();
-+	if (pid < 0) {
-+		close(pfd[0]);
-+		close(pfd[1]);
-+		SCX_FAIL("Failed to fork target (%d)", errno);
-+	}
-+	if (pid == 0) {
-+		close(pfd[1]);
-+		_exit(read(pfd[0], &c, 1) == 0 ? 0 : 1);
-+	}
-+	close(pfd[0]);
-+
-+	status = handoffs(ctx, pid, &root_link, &sub_link);
-+
-+	bpf_link__destroy(sub_link);
-+	bpf_link__destroy(root_link);
-+	close(pfd[1]);
-+	waitpid(pid, NULL, 0);
-+	return status;
-+}
-+
-+struct scx_test sub_handoff = {
-+	.name = "sub_handoff",
-+	.description = "Verify that sub-scheduler handoffs reset the task fields",
-+	.setup = setup,
-+	.run = run,
-+	.cleanup = cleanup,
-+};
-+REGISTER_SCX_TEST(&sub_handoff)
--- 
-2.56.1
+I'll drop the -EBUSY gate on hdbss_buffer_size:
 
+```
++		} else if (kvm->arch.hdbss_buffer_size) {
++			r = -EBUSY;
+```
+
+On the ioctl design itself, I have two points: one on freeing the 
+buffers, one on when the size can change.
+
+**when to free the buffers:**
+
+I will free at vCPU destroy only, which means the buffers live from the
+first enable until the vCPU is destroyed.
+
+The alternative is freeing at disable, but the RELOAD request we send
+when disabling only guarantees that every vCPU has left the guest; the
+flush runs after the request IPI is acknowledged, so freeing right after
+the request returns would race an in-flight drain. Moving the drain
+ahead of the request-ack point would mean draining with interrupts
+disabled, which is milliseconds on a full buffer. So vCPU destroy is the
+simplest correct point.
+
+>>> I mean, if we want to restrict size changes after the first hdbss buffer
+>>> gets allocated, it makes sense, other than that, I would like to understand
+>>> the reason for that.
+>>>
+
+Based on the above freeing design, the second point is about when 
+userspace is allowed to use this ioctl to configure the size.
+
+We adopt lazy allocation to save memory, which means the buffers are
+allocated at the first dirty-logging enable and freed only at vCPU
+destroy, so a VM that never migrates never allocates them. Given that,
+the remaining question is **when the size can be changed** (there are three
+methods):
+
+- Allow changes only before the first vCPU is created. The size is a 
+setup parameter: no extra state, no races.
+
+- Allow changes any time before the first HDBSS enable. This needs a 
+flag recording that the first enable happened, and the ioctl has to take 
+the memslot lock to serialize against a concurrent enable.
+
+- Allow changes any time HDBSS is off, even after an enable. This means 
+freeing the old buffers from the ioctl: serialize against concurrent 
+enables, drain in-flight exit-path drains, then free and let the next 
+enable allocate at the new size.
+
+I think the first two are reasonable. I'd also like to hear your opinion 
+on this, and I'd really appreciate a reply whenever you get a chance.
+
+>>> Thanks!
+>>> Leo
+>>
+>> Hi Leo,
+>>
+>> You're right, I re-examined the whole flow and the "set once"
+>> restriction isn't actually needed. I'll remove it.
+>>
+> 
+> Awesome, thanks!
+> Leo
+
+Thanks,
+Tian
