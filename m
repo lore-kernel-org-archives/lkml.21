@@ -1,132 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796259479;
-	b=FAdEUl7/f4PPES7Qfw9tiztSCv9y0zqQZ4Y1xc5yG/niIt37IhftB9pB1RFZiXCVCsjR
-	 MQtU9riMxirje6cvSpomdq4K0WP22kV2pLJO0j0HhGYkuG1zBMyrSADdDdsmH7Jzhj/wp
-	 90JVrS/TIAWxmtRtbRQprItsbOwsh/fFW2ZrAuT484FzI9mWRsyyBQzwkuJcQ7rMysPYW
-	 CfzKxlKd/6KygrrNnv48E363qT4ErVyRlWvtEAjNNJJbcY8Z3aLWb2BfqoYltojz67835
-	 5De04QmhIeI5SqcU+g8TlqvEfM39H/MRogP9ziYCgcNwNqO7/9g8xno5ZpF4AUMkexg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259479;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796259838;
+	b=PHWE0QugT2AJo5uwaoVLGd15hDAucD7MEqMDprGCOFJsmRAk3E7kQZCAeWjod6DUczv1
+	 0yP1KkMw7gGpFeouQcsG6WMtExNdgPJ9p8HbEEAqVwS6ER4fGvNV7AJCpQXRA35NBglcR
+	 YTc3euJV2xCKiMjNFFHoPDyMQqxSAoatYYVydjbcDZpbCIrwz4y+WPeqJZnPRTTHAfdB/
+	 q3j6GngOVqt9i7jR42jTXeeCEu63LPnFlJLPYs1xCIsKC+eA2t2nKTRyunQlY5k9KFtxR
+	 Q2Xv+zhaL3mkCWQKlno2TzGErwa+7rub5kvzFcfARkO/d4TgNQtqhwUMQR8VtmJ7gLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259838;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
-	b=Z+Me1mFjmCDvQYbZbZYK1XNcr7VXqSO0VJ08WfguCRiUIqJTOBFnBc8kkM7lb3I5kglD
-	 PpGeBhRb7C6YKeDMF6XKvZx8A8aMTwpZHOAwQn4xJrtM4UuEiRVkeR5QyL0GGsgqOxjsh
-	 nC0m09j6ZXLiRYEca4WZRWuW7U5BmqkPBoGVegWG/uE8cYhVzrhXocfZCrKHaygj/W7ov
-	 nh7I3ox1QjTH4WY1YXkDUFK4pz5LZqRR3uRcRlyGsCAcMsEAfGUe60RWJyH1VUgwYZ52R
-	 cfJfbT9ClXHhBGUAnrXevKyheGHmlTaomMOUDgHphGdEPAu/pb/i5gv9+GBAh2JenYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=duJDsPp5MbhHmRclGPvbg5+w6AfJyvD8QlNOnlJwu68=;
+	b=q3/gzh6iE4R/5+hhhKt9BEYCJ/9REM5DqSl618cXm7HDj17hT5kcRSxKL4TKP7zCdnG3
+	 CrZireT6o3tHrKp8lRqkgZk91TspHpnaX4sMzs/+LESFSlDV+B9L4aeGM4phVKRObr+q4
+	 Br/m0aPE4/qNCtWWtkVAQphpTptN8s/5/8aB4R177qUJMQuhLL+RmLaT3q4JUdi20rFuA
+	 eY7PthdfSonlUHex/NvUvU3iRVyiRP5f2afghh0loV7v7BUQFLj3aF0WCs3HumrH98x1n
+	 pgW2HrWNA/bZCBSb0PGpRb5KqhqftBmO6URMbYE8xkZUbqAtH+VFkYrSoEeAq95owFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo5kYcYk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO7jjKmZ;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175AC606A322;
-	Thu,  3 Dec 2026 00:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175AC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8136E606A322;
+	Thu,  3 Dec 2026 01:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8136E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo5kYcYk
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO7jjKmZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796259480; x=1827795480;
+  t=1796259837; x=1827795837;
   h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
-  b=Oo5kYcYkau+50rr3IYMuMIDBAxGKxTdtKBP8R2d8L7XwBi1nDPA5dizn
-   xOhUEijoR/JKc3sdobHQ/dp32XYfdYrOz019zjM0L4h7WQDfiOSvt0vLO
-   6cgHauAmqrdqSXFCMRSPyn5XopQzbYGyga+ghVFruFWRHyXU+MhQgPFqC
-   9UbjgaNNmQqfxeolciGdvmsNn+MwI42zGw4gTsZL0ELtMyQikFwQqqYit
-   KwL8yFlEtwzPJCPZW+sLNya+3lmGSGbElfGkTm/c58c2tfibF9oOxYm2K
-   lbifxH3IEuYVlsaYFfrIend+eCv4CBdmp2N99TZKBwlMPOesq8Wv9YnD4
-   g==;
-X-CSE-ConnectionGUID: HMOo0MrJQj6s8vNUd4OdpA==
-X-CSE-MsgGUID: 16S5ak5QRO29Wy4+cWdFxA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5172547"
+   mime-version:in-reply-to;
+  bh=duJDsPp5MbhHmRclGPvbg5+w6AfJyvD8QlNOnlJwu68=;
+  b=WO7jjKmZ1ymtEWg8GZdb++kwoDSUmEaDbkSlWVpJoxZtUqhKzqiDK+CF
+   3co63aEUeTUbOtT387zDXoh3OZoxNa/uDPMain1uKrzYtb+H3Z/zYvWDT
+   xDGwQbj8vpJ5ml7r4WNmivVf+zbC8Rn/y7TLfAtm2qRytsDAsOmdZxMw5
+   sj5arOJd8QqyydRl1alyxRZn9gAqYGeW9thLIrmaqXGSw0IbCX8CpZ9MH
+   HbADT/rLod633MHAe7XKmb+XrrNWFJ3sQyVkdAIdeS7jVCBNaOjZo29AV
+   xT/DMxe14XNTDciDws2vgsev+dCGijEf/uHCusxQyl5XR3zLmqtjQR4bJ
+   Q==;
+X-CSE-ConnectionGUID: QYdlzYDdT6+APakTL7nlcQ==
+X-CSE-MsgGUID: MGdT9HJYSfGk8tdCrsolBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5141971"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5172547"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:57:59 -0800
-X-CSE-ConnectionGUID: DA3pVgj+Rue5uVRAGIemQQ==
-X-CSE-MsgGUID: YRwq8HOATMSRkxONef+NIQ==
+   d="scan'208";a="5141971"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 17:03:56 -0800
+X-CSE-ConnectionGUID: ZkRKJZvvQP+cXXBpyZHXYw==
+X-CSE-MsgGUID: lCWzfBWhQ8ORl6aoWJa2Sw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13705320"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:57:59 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:57:57 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 16:57:57 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.64) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:57:57 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f04ws0BhwE0n6QGJk/1FaLOUXVMeSttQ94dUxa+bUHjv0FMM4VYDBDzu0sAGgPYFMO6u19Y5OQSOIYdeq16w3QWwcbvyQGQ65u/S+8Gcjl/HqWar9MmgUZKRSGRHM432+jm9dQWFEBd2PcMOcMsyQGIwTCB58euaVv2vptq47jNI2KD+cT/yf7WbBqDEr8AUmvyd3xMD/JwolgoFDTDACaXggy3yBFHiFZGCXg2ZuttJOw9bxt6ek/BrJd52zvm6UN6MJi7FXccX81LlthBinNe2FhSs+Agcjoz5DutCuQ8NQAIVPGrGzdeCIZx88P2eBvNTii+mx9QzvLsXe7SP5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
- b=kZ88EXS8Qpk9m7Yl3nr9HCkjqT8ZW2iXTM2FA/Wfaaj+94debFcmqeJvwnWE65OS/EpRHG8i+csxke2aYfOxcwKhPTf6CHEkC8qjcocrmidAh9btz/EZn7dkvHyewz2/Gr1szz+t5ECnRQLgyDHm7rpPh+b/KHensW/1FV04XVUn2lDxtV99YGv/IL9rTJwTEf/uTSsTff6/M0bnlM5RMqse2Rw6zFhGbImsAHShX+y8xiAt8UJTLWPP/Iv0bSw6MmZpxbh4Fd0AjRQt3zNuekNx0v8KQHfmy0q01ly3La0lQ+krp7Qp8WnyfSUwdJ41Qn2+dZMCEVRmfEB7O0APVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by CHBPR11MB796188.namprd11.prod.outlook.com (2603:10b6:610:40e::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 00:57:55 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 00:57:55 +0000
-Date: Wed, 2 Dec 2026 16:57:51 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Muchun Song <songmuchun@bytedance.com>
-CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>, Andrew Morton <akpm@linux-foundation.org>,
-	Joao Martins <joao.m.martins@oracle.com>, Ritesh Harjani
-	<ritesh.list@gmail.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, "Muchun
- Song" <muchun.song@linux.dev>, <stable@vger.kernel.org>,
-	<nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] dax/pmem: fix unaligned compound devmap initialization
-Message-ID: <axC-j2KkdoNK_fYj@aschofie-mobl2.lan>
-References: <20261107030126.90894-1-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261107030126.90894-1-songmuchun@bytedance.com>
-X-ClientProxiedBy: SJ0PR03CA0386.namprd03.prod.outlook.com
- (2603:10b6:a03:3a1::31) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+   d="scan'208";a="13915739"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 02 Dec 2026 17:03:54 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYvEl-00000001gYH-0Bfq;
+	Thu, 03 Dec 2026 01:03:51 +0000
+Date: Thu, 3 Dec 2026 09:03:45 +0800
+From: kernel test robot <lkp@intel.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>, Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Miklos Szeredi <mszeredi@redhat.com>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] fsnotify: use rcu_access_pointer() to test the mark
+ connector pointers
+Message-ID: <20261203083353.XuNYnFsf-lkp@intel.com>
+References: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,84 +88,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|CHBPR11MB796188:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4563e8c3-b8db-47f2-6b18-08df50d8773f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261102123227099003|261022105027099003|261021135927099003|261028144727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: inFGCY9zU+JlGXC3aAjaTewjDgWmqLBX8Yk6FBFiaVNlvnwBDA0idYjT2JrUfQfUFqY38KESr2E+KD0O4WW/VrMzHT8y59DzZsODP3gCapaHVir1FDsfhsQRISX75LVNlx9aGbMAq0BvGq/Ngo3YYlEYhxJM/X1Mb9NiMQ2OqwtqoDS10lBiEEh++HKU/N1hj3/m9aUa2SgkR/rF2S+FvF5Zozu3etQMnDvYsR/0HIkNUA7tr4XVSEvfrrxTaJ2tAIcG+QNoxagzAqmhQ5dAitct3IVA7oJmOT3S2HWb/nwe9JknTn0OYKZWOu06jIGInR8GkojkRtnZPAOj2Hj+F8jMWchtPY+VwKZtvIbNuwHHL9rwflexGDyZOM//33lvSBgSIM0eYl0J9S7ekD+LP7CtMFq9WfdGvBfJU8fmHSj0PNO3GK6P8kj0qn47L6Rrg3GXJwE5K0iaf3imq8h6k5nT+iJ7pzztZ4mL/yQPDlJYiuF6zY2LIi2DnUvRc7B7WH0kuSFi3vIOnjoY0U2mRWr/QCK2AxSRuiAETF0cdRO+FgQDhw5eMdRvnKQVAe9isX7LzmYlz3+zPrfdf1fHSsX4NFDbGmGTrmFZJy2nAsPIpfLEaVLZKEkh3+uMklje
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021135927099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KV2l5lrlScw0q7glsF1oijah3vCrR9uuchWFJT7DStCLon0jXP3TfdPuQrUv?=
- =?us-ascii?Q?bE5yBVDd0W0InUibOkLyRSDwcMCSnv6fPmyEEhF/7X4gln3B3RWJvWV8NL0j?=
- =?us-ascii?Q?Xck/TQLshgRpnzX187oLusA9LYqDoGZJFsEjGXdhzIPOCyrUhQtG/k7mcFPf?=
- =?us-ascii?Q?PpFdp1mvMvrA86AClvu/EvujbSgVEpnPdGiOpyY1h2R3cTy5EQisaijo1nDd?=
- =?us-ascii?Q?L2cgTXdJIxM4vueym+3WTIhhev5eBmid5V6MUaIDvIVXYXc737O92plHjNwb?=
- =?us-ascii?Q?iScsdzx9qS01XUIWnOBkIOHwdU3jzJrCbCZJIi8mB+DVyYrG/9CVTYbe4CW3?=
- =?us-ascii?Q?r4Y5/ew5ueGmotjM3JctCxP3jKUt7TzmpAqW1w2C/Bt0nyEpYiM8CRFa0pUz?=
- =?us-ascii?Q?wpZNUlWAGYCZwAO2pm1nXizItB8J4s6+WZh+rfanbjNjV/AYUuQFxtI7qv8g?=
- =?us-ascii?Q?X+lhjG/x8N1yk3wNYVBoo28z6Yf2lYDIxazLyQW21Q/IOmk5fBtl9s8E/TiF?=
- =?us-ascii?Q?UmCXePBkaFb7+gcl3mX91FDAtjzm24cqvZqRIJYG83ZiTeO4jJf07mEiZKX5?=
- =?us-ascii?Q?IvKp+69n/RNcclw5rw1yanQhoDFngfHjZmU7U0vGdc/Adsl68kUvkCELknfo?=
- =?us-ascii?Q?yOEj0Ayyp2CxdBAMBh2+QZh05J+rLAmt+rpwIaxvVseHgeIC8e5udJSWIR7Z?=
- =?us-ascii?Q?VKPTfW1qZQruBXc0yKgQ2fivhst6IaNBAWO4QotIuB94FbsbLgvC3cQlDpXX?=
- =?us-ascii?Q?ciBe6DHCV1KmLdSL5Jgi/ofQ7zi24xFpoaehJSztadaXIOFoFAh8IyInvVUw?=
- =?us-ascii?Q?w6Fv1Mr8VX/awAcm8LKtcRvW28dcoUTL2EQ/gWhE39UaRc18d4pklhjjZd1V?=
- =?us-ascii?Q?tPc6EZE0/NV4z/R+gPGw/xENsx/GcYNCLLjCVuFTpWabLuqd/+OLG21NY4XY?=
- =?us-ascii?Q?vpfAvCw2waBFyI4klBo5okJX0uktJ5Iwf3VZHOSmp8v0NqR43W7bV6gCfDNs?=
- =?us-ascii?Q?vCJ8rJtUDtDEvR/WnLu4v4WWBtm/bvm/j4R+6aF/TDNqd4jBppSTxvLjiQV+?=
- =?us-ascii?Q?FMc3B2rP+5sq8XmEshcLAr5qd/Aj0rdcZ2KxV6hDk6vWaRF0c5vL0on+QOl7?=
- =?us-ascii?Q?04+bUOoPToDnxotvpprJ5P+gDPPKwYx4gRdyd3LD5rBBNmNv5C+g9QR/XG+p?=
- =?us-ascii?Q?Dk2JsIrNizSNaqxcXaQU+xeLWMqMpwqxCKJ0YewRSqFbNgI0LZnfpaSHhUwa?=
- =?us-ascii?Q?DXGh+bnYJSODgqA5KxU1Svhei5VfE4FhWTHSNnPNuoH03Fa01DWzEOgO7IsM?=
- =?us-ascii?Q?aVOmk6tkJIRTKOVCagdg++lX9bDeie/4ekajxBQ6cxevd4xIMkHhHoLtVXAe?=
- =?us-ascii?Q?TYfov6TWnlDFJE/1c8fUvtBBAMkPe66HwxRKITHyf/7KkUaGy0KicYTX7BZf?=
- =?us-ascii?Q?xlY/qqiZNzvqfetFNR0GquafFXW616o91IpnvtA9wG+Tiaq+Uxv08ac1Epvs?=
- =?us-ascii?Q?ZlD8FCKBKlHSmN31t0XqohOx98E2Okn/GyikVzwJfkb+2rAKekCa1RN5lcaa?=
- =?us-ascii?Q?gCphtpuTruXpJJ+z5y0uy/1q2iysOaCg0JHgaFPVvHRrOvgjnc253IVw4ky1?=
- =?us-ascii?Q?kd/X16EphTQ/x4xzcLXh9Qt9Y8p6wk+Lw8z5vZGQkFhfr09JlnDaeGrBxIkL?=
- =?us-ascii?Q?tO8ZlLJcpM2leX+sfwJPjPhrgIUyE8ZCsghoBRhvCyK4SghgxhMLAWqgFLDn?=
- =?us-ascii?Q?+QGqK3Kilw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: LDqMcdzAYxaTQDNys3dxkIkT3mze47uwT2FgfAk6ZgIaUXf3yWg1gZqJX9GrjHmfDJVld6kXiHVge359jv+eznJG1ad6RsGebzTeBOJPCDUUgrdaVNxZgIclrrCf4hLkJkWpU2UDoRDEqQ25omM96kKtXHDhc7aMrQ+Iaf1P1s1wtMLql6jAD+V+P06bQp/Y5hTCop6/f8COliygJwtPsZIYkKCom3+ex6DTvkCPLNMZqm6V7Y1AHMJNHvv2VUC5f1V8cuoulwbEWD+9KU++A6SWJvwsfJaMRXvPmVSiDKiqIvbPWooTSYNK5nbWJMzRE1+FpjBqteOzeqqxjYlKRA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4563e8c3-b8db-47f2-6b18-08df50d8773f
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:57:55.5512
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GXS2JDuT4DIn92RgqBuXSRoi52IX4TYpAJHQ9dlGEWWfzO5FXNZl1iWIzl2U00bZzdyDNpSNCrm+w+7WI2NnPi4Uf2XRxOx45E4Gf013QUQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR11MB796188
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 
-On Sat, Nov 07, 2026 at 11:01:26AM +0800, Muchun Song wrote:
-> Static pmem Device DAX namespaces reserve space for namespace metadata
-> before the user-visible data range, and may also include padding needed
-> to satisfy the Device DAX alignment. __dax_pmem_probe() adjusts the
-> dax_region range to start at the data range, but the dev_pagemap range
-> still starts at the beginning of the namespace.
-> 
-> That is not valid for compound devmap mappings whose memmap is stored in
-> system RAM. Compound page initialization requires the start PFN to be
-> naturally aligned to the compound page size, because the head and tail
-> struct pages are initialized according to that geometry. If the pgmap
-> starts before the aligned data range, memmap_init_zone_device() can build
-> compound page metadata from an unaligned PFN.
-> 
-> The resulting struct page layout is inconsistent with the Device DAX
-> mapping. A later mmap fault can then resolve the user-visible PFN through
-> invalid compound page metadata and hit a kernel panic while inserting the
-> DAX folio.
-> 
-> Fix this by rounding the pgmap start up to the Device DAX alignment for
-> non-altmap mappings. This gives compound mappings the required naturally
-> aligned start while retaining full-section vmemmap savings when the
-> original start is already aligned. The altmap path remains unchanged
-> because memmap_init_zone_device() skips the altmap reservation itself.
+Hi Jiayi,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on brauner-vfs/vfs.all]
+[also build test ERROR on jack-fs/fsnotify linus/master v7.4-rc5 next-20261130]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Jiayi-Zhang/fsnotify-use-rcu_access_pointer-to-test-the-mark-connector-pointers/20261202-181338
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git vfs.all
+patch link:    https://lore.kernel.org/r/20261202181338.4162502-1-zhangjiayi1014%40gmail.com
+patch subject: [PATCH] fsnotify: use rcu_access_pointer() to test the mark connector pointers
+config: arm-randconfig-1003-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203083353.XuNYnFsf-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203083353.XuNYnFsf-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from include/linux/compiler_types.h:44,
+                    from <command-line>:
+   fs/mount.h: In function 'mnt_notify_add':
+>> include/linux/rcupdate.h:504:9: error: dereferencing pointer to incomplete type 'struct fsnotify_mark_connector'
+     typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+            ^
+   include/linux/compiler-context-analysis.h:218:2: note: in definition of macro 'context_unsafe'
+     __VA_ARGS__;   \
+     ^~~~~~~~~~~
+   include/linux/rcupdate.h:625:31: note: in expansion of macro '__rcu_access_pointer'
+    #define rcu_access_pointer(p) __rcu_access_pointer((p), __UNIQUE_ID(rcu), __rcu)
+                                  ^~~~~~~~~~~~~~~~~~~~
+   fs/mount.h:247:20: note: in expansion of macro 'rcu_access_pointer'
+     if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
+                       ^~~~~~~~~~~~~~~~~~
+--
+   In file included from include/linux/compiler_types.h:44,
+                    from <command-line>:
+   fs/autofs/../mount.h: In function 'mnt_notify_add':
+>> include/linux/rcupdate.h:504:9: error: dereferencing pointer to incomplete type 'struct fsnotify_mark_connector'
+     typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+            ^
+   include/linux/compiler-context-analysis.h:218:2: note: in definition of macro 'context_unsafe'
+     __VA_ARGS__;   \
+     ^~~~~~~~~~~
+   include/linux/rcupdate.h:625:31: note: in expansion of macro '__rcu_access_pointer'
+    #define rcu_access_pointer(p) __rcu_access_pointer((p), __UNIQUE_ID(rcu), __rcu)
+                                  ^~~~~~~~~~~~~~~~~~~~
+   fs/autofs/../mount.h:247:20: note: in expansion of macro 'rcu_access_pointer'
+     if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
+                       ^~~~~~~~~~~~~~~~~~
 
 
-Thanks! Reviewed and applied to libnvdimm-for-next:
-https://git.kernel.org/nvdimm/nvdimm/c/1f7a1d26280b
+vim +504 include/linux/rcupdate.h
 
+76c8eaafe4f061f Paul E. McKenney        2021-04-21  501  
+573d76f7db5ba05 Paul E. McKenney        2026-06-28  502  #define __rcu_access_pointer(p, local, space) context_unsafe( \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  503  ({ \
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15 @504  	typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+423a86a610cad12 Joel Fernandes (Google  2018-12-12  505) 	rcu_check_sparse(p, space); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  506  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(local)); \
+573d76f7db5ba05 Paul E. McKenney        2026-06-28  507  }) )
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  508  #define __rcu_dereference_check(p, local, c, space) \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  509  ({ \
+ac59853c06993a4 Pranith Kumar           2014-11-13  510  	/* Dependency order vs. p above. */ \
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  511  	typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+f78f5b90c4ffa55 Paul E. McKenney        2015-06-18  512  	RCU_LOCKDEP_WARN(!(c), "suspicious rcu_dereference_check() usage"); \
+423a86a610cad12 Joel Fernandes (Google  2018-12-12  513) 	rcu_check_sparse(p, space); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  514  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(local)); \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  515  })
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  516  #define __rcu_dereference_protected(p, local, c, space) \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  517  ({ \
+f78f5b90c4ffa55 Paul E. McKenney        2015-06-18  518  	RCU_LOCKDEP_WARN(!(c), "suspicious rcu_dereference_protected() usage"); \
+423a86a610cad12 Joel Fernandes (Google  2018-12-12  519) 	rcu_check_sparse(p, space); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  520  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(p)); \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  521  })
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  522  #define __rcu_dereference_raw(p, local) \
+995f1405610bd84 Paul E. McKenney        2016-07-01  523  ({ \
+995f1405610bd84 Paul E. McKenney        2016-07-01  524  	/* Dependency order vs. p above. */ \
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  525  	typeof(p) local = READ_ONCE(p); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  526  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(local)); \
+995f1405610bd84 Paul E. McKenney        2016-07-01  527  })
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  528  #define rcu_dereference_raw(p) __rcu_dereference_raw(p, __UNIQUE_ID(rcu))
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  529  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
