@@ -1,153 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.1.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796286265;
-	b=g+6rC/jp8pTwPIuOViYNQD3wXYrS/FJV4fZHfAueJrPdp13xMNMpY2lCcrwn/EC/1gwA
-	 chrjXlSbEo9HGB/rB18TACPthjWyAMkrAg8KEh491LkKDMAy9qZq55RN9Qo2QOOIkjFuK
-	 80Im2hYlZ1fXLNvafuzyotJIcfiwVWk8argV5YtDfHo4ppMJ4CYqcxQazdibvVwNvW3rt
-	 1jNT+5iRT9kkuRyoXgJYjz2c5L7s6DinpjaQv/cxlzAq0eUl3hDwA46wdpBBGNT0y3f22
-	 viysYH/kn4oiZJKX3pObDIh4m9i+B8qL/2nVJVPkySDZs7xrDnjaxOXVtX1fr2IuMTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286265;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7uzJ84643tnXLEJb/gXDpSdOz5PBve0vAscDEkgFy/U=;
-	b=oCpfw0AVBajut3n/sDRJEZtc8wRTIiiJBTtAKSRruwuHbo2kXF6Xl2OBtKpq8Mn+ftGM
-	 3JWRO2R5FzaFyC2WM0ngdP0RKGej3hvpzAU5PLY+7yts4yJ79YkADn8ry4cIkuQMp14uM
-	 jjs4h5kAcTNd6nByAim4hv/gK7navPFe8Jvsxq2OhwV/qz+irBkVMI/sy6y4ezXmCOL+U
-	 FEa/2nuTFPpbfqGJpRXVrM+LeAdmdReK2ZAl5g4cjuArWS6+tS9YzZjIyCQ15r82+R90S
-	 z4qes6qSgGo8yZsbmrOOoXZUv17OGw5MzZjgeU00LYUZdOUCZYZO6dG05E/SiRiXqjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=LK75EPMa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.1.1
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazolkn19011001.outbound.protection.outlook.com [52.103.1.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796286272;
+	b=wUc9vgriqDU7z/NmjYKFw0S6v9NZlcc8lMoTHa0Mq13uTusP0OjBrwNib2t8Vd0K1K7k
+	 W/bkt71N4o0tFwZl+wcB15xYfQ/7Edj3w571lwkG7bGJ+dFn7LVqe2PcCA/VHkziGUwAs
+	 Zj985gmRoLO+TxsjBERoFEVL92sWXGwKv2aHDFaCdh9KAllICJxhDrqPi5N0BBjfP1RPT
+	 /1pv0kJnpAzQTu9CgJ+CTh1UIb7fA0Nv6VpOG4p0kugX4CB5xpPAH5SSmPbjLg+jx6pJW
+	 ludyd/n3+18lDP39EBqD1AcN9IpaPk1/dO1GiqWXj7fOPcMR9WlcEY4kKtngbm70VhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286272;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8lctGH7PPy3HqPTQLhJ0u2I8hP+cUrj6LNcl6S9mcEs=;
+	b=Ism0m15kNRh9src2ArNNgV7e6r2xvHkX9ZrN0ef4HLjzz5+CCc+r3y5d4mO+tNIx+b7t
+	 y/FlW59NQEhjjtGTixBuFP46P8JE5fO7OetspJCiwwg9hHc9tA5BPQ9WrWrOCyoa15AXo
+	 Yt2BmpXaBkYAgEHtGtiVpFqbS7gZuiW7dqDL2FIjYBxUVlGCx+m3uLV+0xlwcPEmY2Rhf
+	 qbdgC8qqkld2W04H0AlMSkpEd0tPk+IiW6axpfpHXF60W0sMyRsbQWn/gIANIdiSHNDe8
+	 F+3J+AN/bnnYnvqOuVTdqKkYv3qcd7QPLJFjH4XcSVrYdUeqVHumn1QMChRcCG1fusg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXzS2vSD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F872606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:24:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F872606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5CB606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=LK75EPMa
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l62y9BSCBxnrOUi8RRY1Vusv2ms/ohcFQHXqDX1m3dF7XZMJoDznkSb864+XZfULOaQc568l3zMe4ZwytlOItUe2DuXYIotUZHBRIW8SSW749NwttiEUSHQ4RXVbhQpMrsfF2BmMkJKBvPusOACxKJf1/AZavH4Cz2Yo0QFA40Okis58aIkUqfBGeKOr6Raq2izl7noxO5PypcWpL/miyLKzjbSTvTNYthEj8PQZPXBERmwXk2Yrh57jYnAzZT1hi1l9KNmGlirC+H5S2u/f6ImIjPvOi+K+8HxB0AlPeK49r73olRGwBVufOVKsMpUPy80WzA9nVdazfp3ttTLkcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=7uzJ84643tnXLEJb/gXDpSdOz5PBve0vAscDEkgFy/U=;
- b=BClbkQRnu9UDEMjLagssajyBbzLIJhe5zFiOTpjV8+ywi8pn+zEKsQqiSWXYRv+HI/SOqoku+AIAZMthtJfEp/VqTQzgqWvYcdOTW283/aK2hGjXfBDoqti1leKUa8nN4vnNFp/BRA8Fe5Xpi91cUS31kGPqtYegQSN6L85+o43o0ynd+goME2wanOKqA+HK8iNxyH/6dikw2lYF5fhWgM/Cmv7etuAaRiXh05ytqHYW7gdyEGH04ETJJ2v3jkq4dQoHxMAcnHiwZFF4BeYA5dHzXAIb2oMnLzjt3rgnutKpP94Qm+PSyKvbuiSu6ROb6MW1c2yaXq5bL4BSAUlEZg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7uzJ84643tnXLEJb/gXDpSdOz5PBve0vAscDEkgFy/U=;
- b=LK75EPMalZPkdvpYDjqKj8JMwGyVhFuJ4YkwGoDuCkY3gpTC/d7CGPCxqL8trgfO3oLyWQyK7yI5S7UIMuFabLPU9ijc4jSvDBFw9GeiXY1hMv0WrhD4lpdxUHFloz/Y9jm8qKnJ/+Q4ja+lMUxu75zuo/e9xA989G9ftAAnJbBYd+lJ86iknZyxrxBluhitL91pFS+Z4IyNGMVQf2shYPMy7WVHiEiyg5ebP+ijNkGjkPdLHrs+1i1oaxqmE0uTpl1exvBbaXVNfkEKB5RhWDBM5NluCdbPeFZSQb2IKdH9c3TavDnkNGJR28hfdRipLXX5he5WP6XfMacdVO7wGA==
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
- by SA5PR05MB998314.namprd05.prod.outlook.com (2603:10b6:806:476::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 08:24:23 +0000
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 08:24:23 +0000
-From: Yingjie Wang <x-professor@outlook.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Baoquan He
-	<baoquan.he@linux.dev>
-CC: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin
-	<pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, Dave Young
-	<ruirui.yang@linux.dev>, Coiby Xu <coiby.xu@gmail.com>, Sourabh Jain
-	<sourabhjain@linux.ibm.com>, "kexec@lists.infradead.org"
-	<kexec@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 1/2] crash_dump: serialize access to dm-crypt key descriptions
-Thread-Topic: [PATCH 1/2] crash_dump: serialize access to dm-crypt key
- descriptions
-Thread-Index: AQHdgv+zRSFr8LuHo0KZGGCY4N7Y0g==
-Date: Thu, 3 Dec 2026 08:24:23 +0000
-Message-ID: <20261203082421.1165497-1-x-professor@outlook.com>
-References: <20261203082410.1165407-1-x-professor@outlook.com>
-In-Reply-To: <20261203082410.1165407-1-x-professor@outlook.com>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|SA5PR05MB998314:EE_
-x-ms-office365-filtering-correlation-id: 2827c95c-a750-426f-f4c7-08df5116d5ef
-x-ms-exchange-slblob-mailprops:
- WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRA5WI9O8vwhppp8kPO5Nekom5Wn7uATOJN+uvRG1xM95JlrTDb4CSBVHw2Wa2OWa2DicAEeyA+dbMqzp/1sQgQOIicWa7uTdRFw3wNY0kBcm6ULZWXxp/iCkzyEQCvRfZSlNPn9LNgIbyFjnmBOaav1Qt25RtCZhjV7PNovRYV7yi6NbTo0btTSkOXcmNP1CHUmUIuiyU1F2tshMqA+tpHQ6yQcs8D35CtWxvsrGxUiOskzL6+ahuCy/WKkQQiGD2quGPe/BH2/VS0kYDyUSL0jUjSNPpIZHIFvzjS3bSIZejaHHzdHmXGvSIoSTVWG40q3xHL+TsdDyohIpubePBQEIZcYxYHQeY/z7PSLu6Kl11HGbVtUy3TWcpXRs1ux7qYk4x39fXYeHXYGc/KVM3zgtmUR2j1GccJr51ScTVZFFPKcbgsv6tJW4fM8wfRhXJa2WlHQU7w9vjF/m0For4JwHGuh66nCQZ5pxHpW1x9GMfAmiraPyhGJCvwO/E30A1U89nLgnI101I6I/I0BFCTF30y/CV07lqzZpIF9uriPv/nGEKHmrqsmUkVgsERAsLFPYB/vL9nYNF3zNtQRegbBrhguNPsMW3Xso/SJDLjXf/FCe2RTsPMqOq7m9EN0Jhw+0H0W5hIr1yScJFgF2/NymcntzjMw90spoQuKIRQaAfPNuQ0blg/lv2gx/3bdvOa54zfWLNsgqJGx8eIfqH+/QuEzgtp68dSMdRAvhfZoA=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|25010399006|31061999003|4140399003|51005399006|24021099003|8062599012|38102599003|19110799012|8060799015|12121999013|15080799012|41001999006|22091999003|24121999003|12091999003|40105399003|26121999007|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?6ArJCCgl59YeGynBZ0WerFO3Cm08zKHP1OwjKNbaqRFz1rZm07AS2obAv3?=
- =?iso-8859-1?Q?2Me2iEbzX194G5oZvpudGF7zQlHiZO4/TcXtOZ7sii2aogQywoRTvAjZ0y?=
- =?iso-8859-1?Q?Kd1Bgjus1kmhvNUQjpJhq9YZgyiPzY3ywKja9mLVFo8sWGGVjdiSDUGsaY?=
- =?iso-8859-1?Q?wBI/XGP1GNn0/gHwhWthNRJjI+kAyOzPmxHcy7pq4hDVzJERBNkh6RUBzi?=
- =?iso-8859-1?Q?7UxClIeBHYdscXzBgkJMMBr+LbgWeyChT/zG4UWaA7Epe7Nbik1LnpLIou?=
- =?iso-8859-1?Q?Pjj4zwKNNaKnEnGw+A+Fc8nM7rSvYNk75FFYNyVxKOIURHL7EtFWUOgvb+?=
- =?iso-8859-1?Q?sh4DfmXJynF71mdaxeq3/MIwCsYTKj870NDYXKE47EdSQ5U0ws7kYzzqGs?=
- =?iso-8859-1?Q?u/cLBB9iKlSQ2KjUWEAmujOaDe8Rj38YmHEFIj198WRpp95Suou9VGozZH?=
- =?iso-8859-1?Q?4hAlH3iuz7WlsHWM5hY5IQTe92n++0jYvsezm8S8fxLE+JDMMX8AiXCxI3?=
- =?iso-8859-1?Q?/jDH2aov/YaPIRV4A3ZpA6zGXoR8WkDcXupNDAD15nyZqxlSw2Bc0aVCMC?=
- =?iso-8859-1?Q?bIvx0FlvRCHUBsS/BUYrmxwneE8ASweAm3/G8ZMRkY0iZSqdXbIV4oBjQ7?=
- =?iso-8859-1?Q?K/wIvW4ov8iTQIO4T2oWABgL3V0x01F4lkoS6RqmGZx9TDYF8mVnRHwUit?=
- =?iso-8859-1?Q?HmmlX2JTsZs+FUytOifSalnjfqQgb0soLmT1cIsINw246n8HFRNxGT48k6?=
- =?iso-8859-1?Q?r7H1s6046Pb5lhGQ3fIV3DVubH1QIfSFHTJ5uRfNF9BhWzmjxZAY3l1+Lq?=
- =?iso-8859-1?Q?t7GUKuhFXmA3Oifdm6uSeXtVz9njdIGVEMSNs0KZxeIxuW3EP/aAo2mf4+?=
- =?iso-8859-1?Q?KstQIkMCZ5chJF2cW3AMaAUTEZ/MDC4NiGNeSfeJOQ9Ip/Ftfa3L+yzeRn?=
- =?iso-8859-1?Q?WgoNNd1XTSvWkU+TkgiGXWnpyqVEuY0hG9H3JyE44zDoUB9WCvVYIikmXx?=
- =?iso-8859-1?Q?bVPuhsFbBLZCnrSv212//R3xOS/3EBrJgmmwPCFwJueVxDkSndrnaJAyC7?=
- =?iso-8859-1?Q?eRQphFSdScVppABVQ0ejNoI/JIiDPQavpQpaybYvsyhP6sXWI+D7Mn4Rwc?=
- =?iso-8859-1?Q?cJnh1iDho6mSujIxRNazabeWe7w81C++xJciNOVbGaiFWmcc25/t7Hvx99?=
- =?iso-8859-1?Q?iABt+hDqKc2A6TU1rVV5oTcZeG+cVq21p1k=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?28TvquP7NsLftDe2WMdF+TkKHSBkwD+pYnP728WORLqmvmtK7NyGi80BJW?=
- =?iso-8859-1?Q?n81sQnXtv+p+QVMnqgEP9qf4DROzfb3PltmLioTBBouO3bLPNyAvmX+o9L?=
- =?iso-8859-1?Q?Vn7s/owDE+zUZg7A7MPo7H7SteunFrO445VNYyNLjh67LKB1UQhtzLNzmN?=
- =?iso-8859-1?Q?sbwna2+/FKHBCyT/IOg0qG7+Ytn9NJizrlKWZj9TR++FAoVbjbyPlWW1P5?=
- =?iso-8859-1?Q?9zGv5lvfLdiRvzEWHhnypLJP/MclozDia11wgHy6ZM8GTwO+OndkDox6ou?=
- =?iso-8859-1?Q?TRE07y8XfW9Pb2puXchiRiL/kIKY8UZUwZ8n0KuMrfWv0yvcWxU60srKLy?=
- =?iso-8859-1?Q?UU4pQvQXXvUzkdWmxUzKCXmAkb6BS5gHqvWBDlMBR3meCR1uyDs/30WY5A?=
- =?iso-8859-1?Q?hzE0e+Xuv5Bv66ifF2KezCsNIHNAePT4v73/W02Un9NqwaUsdylbk9gJKq?=
- =?iso-8859-1?Q?xbf1xseNQzF5C9siDHN0AfOM7QIZLE6stcO4hOf6fIvK6Nfs3XB440pPSU?=
- =?iso-8859-1?Q?gZi8mS35sHnaBn0tJLMtS3msHalkQujUZXq9+ZtYu+TaIhN9Oa8V0JMSuh?=
- =?iso-8859-1?Q?gDKuY1VwKt7PBymg962BKmrNA3Xb3z20xaozFChhHRRIx6EqkUxakbIzE1?=
- =?iso-8859-1?Q?uemJmWwBOFkcQB1ufFfHagqi5HO9OtSVwdfh79tr0kVJ4HQjhDoAqkUU1O?=
- =?iso-8859-1?Q?zOR1zJcs1pP5PXdnTWV/rZBhbqQcHan6wt3soZ5FpDxfUrXiDhjuYXz+wJ?=
- =?iso-8859-1?Q?WeqB7opzzTXSlNhxhUXekb3T9Zo3aiR470A5tQ6xhWO8PBFcXNnKeG5wCZ?=
- =?iso-8859-1?Q?PUptd3HywqiWiuUKosqGaoeB/qOUVB92fCI3sURQdPSuX5NZhNSTkQKRYn?=
- =?iso-8859-1?Q?e+zPRdr8vduUNUPW0wxb+0QWauJTjna+hnWVn/waK3AA0jGD+RyN8MIEw9?=
- =?iso-8859-1?Q?XvKND2emyYj+CnRj7nhYFI/+riF+EAZR0sHtc+hrasZaYTrxGi1lgUPx52?=
- =?iso-8859-1?Q?meZBqx1vZY2WsXy/IbXlHvPUX2UGK8J59/n4JM/6qrH2eHEprbkOJ0nav3?=
- =?iso-8859-1?Q?+kLoDAJoJGpxjEF59q+aptOrDLN/8cteMZes4pVpV5nejQtp9Ow6V8QhfQ?=
- =?iso-8859-1?Q?Pnf//gXX9wva9oeHB/ydXH2ELWU3eRflVAO6xxxbObIY05mMKugPwEPRBu?=
- =?iso-8859-1?Q?h8ocOYIC7LQ2i11A95AeZTo/yZq9A37PNIZGUbBqjW2ezTyEEkp4AReOVS?=
- =?iso-8859-1?Q?bICAtfKCjND/w4KqgXzddO0y3qZo2xFwSVZVIyC0A7GJ0f+x2S7mBAsbzc?=
- =?iso-8859-1?Q?iAayD6RfO6TazAcli+mXGgDxIzqdPpu3A+4W9keM8tA3JSY+1yw54FiHDB?=
- =?iso-8859-1?Q?VV+QN4H3IlPfd2wCRlRXsCFA/okZqRhuEFYlCZM/nEr4HUD0Ol8/E=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXzS2vSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D84A1F008A0
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:24:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286272;
+	bh=8lctGH7PPy3HqPTQLhJ0u2I8hP+cUrj6LNcl6S9mcEs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OXzS2vSD6Dp5xVNBadYEGOfjiScAsLVimMGGqQHn0hM1xLz28101bLI+BjVdGItbs
+	 iqM9ALaA50AXF/Exvd4CT3e4pEQ5PQmLx1w1q16B0LK1yDGnkcEc4xvJwaGIxIdMzI
+	 q0uVabgGWLbi6d2uF2HRC9TDXrKRduzrSFj+OYHomuNxkWN2VwMTN8fvONEOyAX7r7
+	 tGiOSeTis5Vxt2LJGpogcOFhUgyVhmto3LnzBDjK4DR2SP9uB0C3DWnYXENeuFWUy1
+	 ybQPoeiCPx2KvxgMaII6lzCorovw1Nod+E3jeJZs8x41tGqaW+OIclcyqVnLurLp10
+	 Y3RuwS+J8Au2Q==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3683680edso2187030e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:24:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErELTn89gqPMyGg9pj2hU6kvVmjjWG3rG7hgMA2SLeIdhCQWmbuRz6FAG/lpH5++8Ydo9LYNdJRlZQqrXI4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IX4t8/KJlq+U1LRzkrfVFlzOmmcfxnYYgYply04cHrSAwRef0
+	SfZNut0pgGa7clz/cDbPR6pvXUbEhhLEJWbEBqmA74xxUJ0MfOcZJG6sX3tTqXAsmS6HahOFbOW
+	IhwM6PIYOLrxwwOkRSFdBuxPoqIDt2RA=
+X-Received: by 2002:a05:6512:318e:b0:5c1:5a83:4285 with SMTP id
+ 2adb3069b0e04-5c1bc89ad5emr14517579e87.60.1796286270843; Thu, 03 Dec 2026
+ 00:24:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -157,179 +59,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2827c95c-a750-426f-f4c7-08df5116d5ef
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 08:24:23.0215
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PR05MB998314
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com>
+ <7252b836-e375-4550-90c9-b0e3ab7fbb6d@lunn.ch> <179564372798.5.10006827612276789857@gmail.com>
+In-Reply-To: <179564372798.5.10006827612276789857@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 09:24:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=DtpyBEo0JZB7ki1xfDCHK8LAfxB7ECPQLT08Nv7zU+w@mail.gmail.com>
+X-Gm-Features: Aa3M54orIWFII6VmMC299NYBuxryT_0POzcFa7CxXRYWmHPZBhQLoHy6ypn0AQ8
+Message-ID: <CAD++jL=DtpyBEo0JZB7ki1xfDCHK8LAfxB7ECPQLT08Nv7zU+w@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 0/7] net: cortina: CS7542 wired IPv4 hardware
+ flowtable offload
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Russell King <linux@armlinux.org.uk>, 
+	Christian Marangi <ansuelsmth@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-configfs serializes attribute I/O only per open file:=0A=
-configfs_write_iter() and configfs_read_iter() take the mutex of the=0A=
-configfs_buffer attached to that file, and flush_write_buffer() takes=0A=
-frag_sem only for read. Two file descriptors for the same attribute can=0A=
-therefore call the item's ->show() and ->store() concurrently.=0A=
-=0A=
-config_key_description_store() frees the old description before=0A=
-installing a new one, and config_key_description_show() formats the=0A=
-same pointer without any locking. Concurrent stores can free the same=0A=
-string twice:=0A=
-=0A=
-  BUG: KASAN: double-free in config_key_description_store+0x91/0x130=0A=
-  Free of addr ffff8881085b19c0 by task desc_race/324=0A=
-   kfree+0x269/0x5e0=0A=
-   config_key_description_store+0x91/0x130=0A=
-   configfs_write_iter+0x322/0x4f0=0A=
-   vfs_write+0x6be/0x11e0=0A=
-=0A=
-and a store racing with a show frees the string while sysfs_emit() is=0A=
-reading it:=0A=
-=0A=
-  BUG: KASAN: slab-use-after-free in string+0x4a9/0x4f0=0A=
-  Read of size 1 at addr ffff888108f4f100 by task desc_uaf/324=0A=
-   string+0x4a9/0x4f0=0A=
-   vsnprintf+0x396/0x12a0=0A=
-   sysfs_emit+0x110/0x180=0A=
-   config_key_description_show+0x3f/0x50=0A=
-   configfs_read_iter+0x3b8/0x660=0A=
-=0A=
-build_keys_header() also copies the description while kexec_file_load()=0A=
-assembles a crash kernel image. It runs under neither of the configfs=0A=
-locks above, so a concurrent store can free the string while it is being=0A=
-copied:=0A=
-=0A=
-  BUG: KASAN: slab-use-after-free in strnlen+0x6c/0x80=0A=
-  Read of size 1 at addr ffff888106160100 by task dmc-check/320=0A=
-   strnlen+0x6c/0x80=0A=
-   crash_load_dm_crypt_keys+0x443/0xc10=0A=
-   bzImage64_load+0xd7f/0x2be0=0A=
-   __do_sys_kexec_file_load+0xa7f/0x1600=0A=
-=0A=
-Add a mutex to struct config_key and take it around every access to the=0A=
-description. Allocate the new description before taking the lock, so=0A=
-that an allocation failure also keeps the previous description instead=0A=
-of leaving the key without one.=0A=
-=0A=
-Fixes: 180cf31af7c3 ("crash_dump: make dm crypt keys persist for the kdump =
-kernel")=0A=
-Fixes: 479e58549b0f ("crash_dump: store dm crypt keys in kdump reserved mem=
-ory")=0A=
-Cc: stable@vger.kernel.org=0A=
-Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
----=0A=
- kernel/crash_dump_dm_crypt.c | 32 ++++++++++++++++++++++++++------=0A=
- 1 file changed, 26 insertions(+), 6 deletions(-)=0A=
-=0A=
-diff --git a/kernel/crash_dump_dm_crypt.c b/kernel/crash_dump_dm_crypt.c=0A=
-index c685497cd470..fcfc05edaadc 100644=0A=
---- a/kernel/crash_dump_dm_crypt.c=0A=
-+++ b/kernel/crash_dump_dm_crypt.c=0A=
-@@ -6,6 +6,7 @@=0A=
- #include <linux/cc_platform.h>=0A=
- #include <linux/configfs.h>=0A=
- #include <linux/module.h>=0A=
-+#include <linux/mutex.h>=0A=
- #include <linux/sysfs.h>=0A=
- =0A=
- #define KEY_NUM_MAX 128	/* maximum dm crypt keys */=0A=
-@@ -185,6 +186,7 @@ static int read_key_from_user_keyring(struct dm_crypt_k=
-ey *dm_key)=0A=
- =0A=
- struct config_key {=0A=
- 	struct config_item item;=0A=
-+	struct mutex lock;	/* protects description */=0A=
- 	const char *description;=0A=
- };=0A=
- =0A=
-@@ -195,13 +197,21 @@ static inline struct config_key *to_config_key(struct=
- config_item *item)=0A=
- =0A=
- static ssize_t config_key_description_show(struct config_item *item, char =
-*page)=0A=
- {=0A=
--	return sysfs_emit(page, "%s\n", to_config_key(item)->description);=0A=
-+	struct config_key *config_key =3D to_config_key(item);=0A=
-+	ssize_t ret;=0A=
-+=0A=
-+	mutex_lock(&config_key->lock);=0A=
-+	ret =3D sysfs_emit(page, "%s\n", config_key->description);=0A=
-+	mutex_unlock(&config_key->lock);=0A=
-+=0A=
-+	return ret;=0A=
- }=0A=
- =0A=
- static ssize_t config_key_description_store(struct config_item *item,=0A=
- 					    const char *page, size_t count)=0A=
- {=0A=
- 	struct config_key *config_key =3D to_config_key(item);=0A=
-+	const char *description;=0A=
- 	size_t len;=0A=
- 	int ret;=0A=
- =0A=
-@@ -216,11 +226,14 @@ static ssize_t config_key_description_store(struct co=
-nfig_item *item,=0A=
- 	if (!len)=0A=
- 		return ret;=0A=
- =0A=
-+	description =3D kmemdup_nul(page, len, GFP_KERNEL);=0A=
-+	if (!description)=0A=
-+		return -ENOMEM;=0A=
-+=0A=
-+	mutex_lock(&config_key->lock);=0A=
- 	kfree(config_key->description);=0A=
--	ret =3D -ENOMEM;=0A=
--	config_key->description =3D kmemdup_nul(page, len, GFP_KERNEL);=0A=
--	if (!config_key->description)=0A=
--		return ret;=0A=
-+	config_key->description =3D description;=0A=
-+	mutex_unlock(&config_key->lock);=0A=
- =0A=
- 	return count;=0A=
- }=0A=
-@@ -234,7 +247,10 @@ static struct configfs_attribute *config_key_attrs[] =
-=3D {=0A=
- =0A=
- static void config_key_release(struct config_item *item)=0A=
- {=0A=
--	kfree(to_config_key(item));=0A=
-+	struct config_key *config_key =3D to_config_key(item);=0A=
-+=0A=
-+	mutex_destroy(&config_key->lock);=0A=
-+	kfree(config_key);=0A=
- 	key_count--;=0A=
- }=0A=
- =0A=
-@@ -262,6 +278,7 @@ static struct config_item *config_keys_make_item(struct=
- config_group *group,=0A=
- 	if (!config_key)=0A=
- 		return ERR_PTR(-ENOMEM);=0A=
- =0A=
-+	mutex_init(&config_key->lock);=0A=
- 	config_item_init_type_name(&config_key->item, name, &config_key_type);=0A=
- =0A=
- 	key_count++;=0A=
-@@ -386,13 +403,16 @@ static int build_keys_header(void)=0A=
- =0A=
- 		key =3D to_config_key(item);=0A=
- =0A=
-+		mutex_lock(&key->lock);=0A=
- 		if (!key->description) {=0A=
-+			mutex_unlock(&key->lock);=0A=
- 			pr_warn("No key description for key %s\n", item->ci_name);=0A=
- 			return -EINVAL;=0A=
- 		}=0A=
- =0A=
- 		strscpy(keys_header->keys[i].key_desc, key->description,=0A=
- 			KEY_DESC_MAX_LEN);=0A=
-+		mutex_unlock(&key->lock);=0A=
- 		r =3D read_key_from_user_keyring(&keys_header->keys[i]);=0A=
- 		if (r !=3D 0) {=0A=
- 			kexec_dprintk("Failed to read key %s\n",=0A=
--- =0A=
-2.43.0=0A=
-=0A=
+On Wed, Nov 25, 2026 at 10:55=E2=80=AFPM Fil Dunsky <filipp.dunsky@gmail.co=
+m> wrote:
+
+> The proposed CS7542 Ethernet driver exposes two full Ethernet netdevs,
+> eth1 and eth0, despite sharing the DMA engine. Those are the conduits
+> for the external QCA8337.
+
+The existing gemini driver has the same characteristics so this is an
+indication that the two hardwares are actually somewhat related,
+it also has the same characteristic of building up descriptors in
+memory.
+
+Yours,
+Linus Walleij
