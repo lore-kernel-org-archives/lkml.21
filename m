@@ -1,71 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288829;
-	b=aIlQqrr4f/5XktFGbEddlxb5RX4pscP5ZJ3INk/zsd3xv3QRjzChg2OeWUHkdE8Yt6Aq
-	 OGPRWbR8nq4C6yF9t8PYHqay+IQX0gCLpP0j+wJpTrBxQ6BPf2IzWCEIR72U8SJFc706e
-	 yqR5SO97OQq+1fV2Q8JazXBeBvF3it1Gn18CuQTW1DY1ucxKg8SV0JyQ6IaIfDdn4iclT
-	 8xUfLbczxaRFzXnxYn96ECkHI/BzYOgDlT6tnC6lRdo8A+VmfnBH/pHH8Zo1yfRBo9SUo
-	 31j//d07bak7Eqv/AHcWv3ZevPGUt0NuqX/3Xwy6eEYngOGvQq++KerBRzQdlDGcGcQ==
+	t=1796288900;
+	b=RmnpN2CTTT0fVX3/CayHZvuZ1cnzo491QcV5TtBt3yJjtQXmXOMj6dHSTlQcbNgW63Pc
+	 IXBj168Zao5LY4Im8Xh8mpnHL5pcfRG7kYMpyr1n7njEc7K0Bga0LaFbN3IKWFNfyly3f
+	 plqts9/I6YfFwrLYX51aVHsbcugPRjO62Me1uzJWDAlz+2xUs3JnHJwZNLqSw2Wxsp4Wu
+	 qb+COI4pcmLAvd458hxwKrcFzuFCo1aKFYWpzOjU/nDhQIbT3xiZnbShNgXg3r4iTomut
+	 d9tj8DiDztd+YNu6EfzDxkwhxPfWx59PDfCiNsQqPjVfx9Cm3Syyd9qIf8AKFfieM1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288829;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wpNtQxn4eFQ/htUmt59EO1Z+9m3EqF4sQjYJusYUk3Q=;
-	b=SU972ddATvuuy/ee0GkLnzOSK0mleSK9/pTBNMKoaSJ7iKSJQUv1x4ils+tysNDT6Cdf
-	 r6jZJHljbsx7iCdttGD5gSevQpu0Vs6xMuqz0dAC32WaEHiCbZqz9tKGKlnz/1vZT+5XG
-	 YlobrYyQ5G/gqz5JPwuxIzR+ETZRXqvaQsWyXmw3KjmfqjwLduC/qbVzG9DT9RsTD/ziN
-	 QTyjMFCQAnvMH5ZsLk5a43zuD6ePjRmVDJ0MOFv6TzKoFxnE6dHNtKvNdUPDKTfP4JFN0
-	 1/Ps0eBpXl9Dpk/zGluAOQBxbp247YFw1Y3a6POtdnH4MB5o0YEC+0wWtD4kqoj7QUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288900;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=C9nZ+frO3WnGNYg8csgESuqiRYAS7EtFlaafYahIOFc=;
+	b=yK0ogoWrvGkDtGjTXrMkjmCBH6ybhxEZThaxDitGoE/ltTpsWkwRcBX0/0ex2HCeVXwj
+	 XItGIKZutb7tQB5NqYLR1wSNMg/VzQ3yFobajxkW961HZTr9SwcLh7rjbxN8vp2jIqSCV
+	 /iez7ZC6sY5O+q8oqV/gfMqytkSvW8bx1kdU+gGtgUcmDXkxB/jdGwWi3/8bholW5Zi1R
+	 raWFX5JCgogl20woLmw1t7S8dGfVwU3csvd3/BFY2h9Wyi16RWz1m5MYO8YrjMffXqBBP
+	 B7Xv/JGKdGbCY3w1G2OnYeqTUhad3rsM/eRxMu7l2TVzshR5BvO+LGxJlCzqED9tbtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="Iz4CQ/Tn";
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 469F9606A32C;
-	Thu,  3 Dec 2026 09:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 469F9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y0ah8t4s;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD81606A322;
+	Thu,  3 Dec 2026 09:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD81606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Iz4CQ/Tn
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y0ah8t4s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=Iz4CQ/TnrbqH8wINmbjsISoOwJvgd/feRV5Tw2BDww6GK+ibiNMH49Qq6AitmtACytfE/O+VybfWN
-	 nLPOD3rlTfbESm3aGbspF9kLu1r69AQC5f/M7xT3UULDYjky99FLTpmC/GT2V13zW4tb3cXZbRjxg6
-	 odayBwN9rsgEvX5Q=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b113139484-3a2a1;
-	Thu, 03 Dec 2026 17:07:06 +0800 (CST)
-X-RM-TRANSID:2ee46b113139484-3a2a1
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b11310a2f6-6531d;
-	Thu, 03 Dec 2026 17:07:06 +0800 (CST)
-X-RM-TRANSID:2ee16b11310a2f6-6531d
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: pablo@netfilter.org
-Cc: fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	lvjunyu <lvjunyu@cmss.chinamobile.com>
-Subject: [PATCH v4 2/2] netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
-Date: Thu,  3 Dec 2026 17:05:53 +0800
-Message-ID: <20261203090554.158077-3-lvjunyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203090554.158077-1-lvjunyu@cmss.chinamobile.com>
-References: <20261008054228.752274-1-lvjunyu@cmss.chinamobile.com>
- <20261203090554.158077-1-lvjunyu@cmss.chinamobile.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796288900; x=1827824900;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=C9nZ+frO3WnGNYg8csgESuqiRYAS7EtFlaafYahIOFc=;
+  b=Y0ah8t4svTcvlTdTE8W0EPj22OSCqqqyOGn/Lun0FzGAtVxtbtE7P5n7
+   pNDG5AxQC1sjqlC4XTLhkJNG1+t+cJD2VIybHxBY5Bxq+IB6DHT6/wXGI
+   E5A0trVHdjKPV4Z1tNr7Nmivlyfc3cZ3NM9imPolWddMpkiAN6zYrhVBO
+   Q3wy1LgORnF8wic9kgs5tkBvhMGvmBc5ndz5MFbEDrPnQMbIDDz9z4azF
+   yobabVPT2Tvv5+Hq/1m6wQJbKsXwOK78mRLhAleBRdAhm7qg/UPFWuwc/
+   rjX8Ogs2hTwE3ci5HaocSK3r8A1WRg2lz2UAqyxVV2KTVx2eXT61suRs7
+   g==;
+X-CSE-ConnectionGUID: sCJHG1M1RUKT7K9GPsIuXg==
+X-CSE-MsgGUID: gWc3ElVYQcaj3OEBBGvBuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5236506"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5236506"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:08:19 -0800
+X-CSE-ConnectionGUID: K8+vsKQWSFGwAODCgkw42Q==
+X-CSE-MsgGUID: S+o4tSOOTcGafjf/5rGL4A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13793720"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:08:13 -0800
+Message-ID: <c613bc80-6a25-4237-998c-d6d4aec5e90f@linux.intel.com>
+Date: Thu, 3 Dec 2026 17:08:10 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,140 +72,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] perf/x86/intel: Handle overflows of counters
+ stopped by a throttle
+To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
+ <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ravi Bangoria <ravi.bangoria@amd.com>
+References: <20261203062703.15346-1-john3@mailbox.org>
+ <20261203062703.15346-5-john3@mailbox.org>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261203062703.15346-5-john3@mailbox.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The flowtable software fastpath has the same LCO (Local Checksum
-Offload) defect that was fixed in __udp_manip_pkt() for the classic
-conntrack NAT path.
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-Once the conntrack entry of a VXLAN/Geneve flow is offloaded,
-subsequent packets of the outer flow bypass __udp_manip_pkt() and
-are NATed by the flowtable helpers instead:
-
-  nf_flow_nat_ip() -> nf_flow_nat_ip_udp()
-  nf_flow_nat_ipv6() -> nf_flow_nat_ipv6_udp()
-  nf_flow_snat_port()/nf_flow_dnat_port() -> nf_flow_nat_port_udp()
-
-For locally generated encapsulated packets in the LCO state
-(CHECKSUM_PARTIAL, non-GSO, a complete folded checksum in
-uh->check while csum_start points at the inner transport header):
-
-  - inet_proto_csum_replace4/16(pseudohdr=true) takes the seed
-    branch and applies the address delta with the wrong sign.
-  - inet_proto_csum_replace2(pseudohdr=false) is a no-op, so the
-    port delta is lost.
-
-Locally generated VXLAN packets keep CHECKSUM_PARTIAL across a veth
-pair, so in a netns/container VXLAN deployment where the flowtable
-hook sits at the ingress of the receiving netns these helpers are
-reached with LCO packets.  Packets before the flow is offloaded are
-fixed up by the __udp_manip_pkt() change, but every packet after
-offload corrupts the outer UDP checksum again, the peer drops it
-and the inner TCP flow stalls.
-
-Mirror the __udp_manip_pkt() fix: detect the LCO state via the
-offload target (csum_start + csum_offset does not point at this
-udphdr->check) and temporarily flip ip_summed to CHECKSUM_NONE so
-both the address and port updates use the csum_replace*() complete
-checksum path.
-
-Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
-Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
-Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
----
- net/netfilter/nf_flow_table_core.c | 16 ++++++++++++++
- net/netfilter/nf_flow_table_ip.c   | 34 ++++++++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
-
-diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 2aa2647ed9df..1971ab36134d 100644
---- a/net/netfilter/nf_flow_table_core.c
-+++ b/net/netfilter/nf_flow_table_core.c
-@@ -642,8 +642,24 @@ static void nf_flow_nat_port_udp(struct sk_buff *skb, unsigned int thoff,
- 
- 	udph = (void *)(skb_network_header(skb) + thoff);
- 	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+		/* With pseudohdr=false, inet_proto_csum_replace2() is
-+		 * a no-op under CHECKSUM_PARTIAL, so the port delta
-+		 * would be lost for the same LCO packets that
-+		 * nf_flow_nat_ip_udp() fixes up.
-+		 */
-+		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-+			   !skb_is_gso(skb) &&
-+			   (skb->head + skb->csum_start + skb->csum_offset) !=
-+			   (unsigned char *)&udph->check;
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		inet_proto_csum_replace2(&udph->check, skb, port,
- 					 new_port, false);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
- 		if (!udph->check)
- 			udph->check = CSUM_MANGLED_0;
- 	}
-diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index 19cafae748ab..4b69527942f6 100644
---- a/net/netfilter/nf_flow_table_ip.c
-+++ b/net/netfilter/nf_flow_table_ip.c
-@@ -59,8 +59,28 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, unsigned int thoff,
- 
- 	udph = (void *)(skb_network_header(skb) + thoff);
- 	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+		/* Same LCO state as __udp_manip_pkt() in the NAT
-+		 * OUTPUT path: for encapsulated CHECKSUM_PARTIAL,
-+		 * non-GSO packets, udp_set_csum() writes a complete
-+		 * checksum into uh->check while csum_start points at
-+		 * the inner transport header.  inet_proto_csum_replace4()
-+		 * would take the pseudohdr seed branch and apply the
-+		 * address delta with the wrong sign.  Temporarily flip
-+		 * ip_summed so the complete-checksum path is used.
-+		 */
-+		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-+			   !skb_is_gso(skb) &&
-+			   (skb->head + skb->csum_start + skb->csum_offset) !=
-+			   (unsigned char *)&udph->check;
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		inet_proto_csum_replace4(&udph->check, skb, addr,
- 					 new_addr, true);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
- 		if (!udph->check)
- 			udph->check = CSUM_MANGLED_0;
- 	}
-@@ -951,8 +971,22 @@ static void nf_flow_nat_ipv6_udp(struct sk_buff *skb, unsigned int thoff,
- 
- 	udph = (void *)(skb_network_header(skb) + thoff);
- 	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+		/* Same LCO fixup as nf_flow_nat_ip_udp(), with the
-+		 * IPv6 address delta (inet_proto_csum_replace16()).
-+		 */
-+		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-+			   !skb_is_gso(skb) &&
-+			   (skb->head + skb->csum_start + skb->csum_offset) !=
-+			   (unsigned char *)&udph->check;
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		inet_proto_csum_replace16(&udph->check, skb, addr->s6_addr32,
- 					  new_addr->s6_addr32, true);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
- 		if (!udph->check)
- 			udph->check = CSUM_MANGLED_0;
- 	}
--- 
-2.43.0
+Thanks.
 
 
-
+On 12/3/2026 2:27 PM, Oancea Catalin wrote:
+> handle_pmi_common() tests cpuc->active_mask while it walks the status
+> bits. When perf_event_overflow() throttles a group, in the loop or in
+> the PEBS drain before it, the other events of the group are stopped
+> and the loop skips them, also when they have overflowed in the same
+> PMI.
+>
+> The status bit of such a counter is acked, but its period is not set
+> up again, and the counter is restarted as it is when the group is
+> unthrottled. The event then delivers no samples until it is scheduled
+> in again. Two identical events in one group, on a Core i7-14700T:
+>
+>   $ perf record -c 20000 -e '{cpu_core/cycles/u,cpu_core/cycles/u}' \
+>         -- taskset -c 4 ./spin
+>
+>   cpu_core/cycles/u  349634 samples
+>   cpu_core/cycles/u   60173 samples
+>
+> Take a copy of active_mask on entry, before the PEBS drain, and walk
+> the counters which were active then, as in the AMD and the generic
+> handler.
+>
+> With the change both events deliver 337035 samples.
+>
+> An AI coding assistant (Claude Code) was used in the analysis and in
+> writing the patch.
+>
+> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+> Signed-off-by: Oancea Catalin <john3@mailbox.org>
+> Cc: stable@vger.kernel.org # needs adjustments for <= 7.1
+> ---
+> ./spin is a loop in user space. Debug prints in the handler (not part
+> of this patch) show what happens to a skipped counter without the
+> change: it is started again without a reload at every unthrottle and
+> only gets a new period when the event is scheduled in again, up to 0.9
+> seconds later.
+>
+> The PEBS case: group of cycles (period 20000) and a PEBS instructions
+> event which interrupts for every record. The PEBS drain throttles the
+> group and the cycles event's pending overflow is skipped. It delivered
+> 6257 to 13360 samples per second without the change and 25836 to 26002
+> with it, which is what its counter says.
+>
+> The second hunk sits right above the drain_pebs call in the loop, which
+> Dapeng's pending "perf/x86/intel: Fix draining of un-overflowed PEBS
+> buffer in PMI handler" changes. I can rebase on whatever goes in first.
+>
+> On the Fixes: tag: the skip needs the group stop which 9734e25fbf5a
+> added. The sample numbers were not better before it, though. On its
+> parent the sibling delivers about 2000 samples per second in the same
+> test, as far as I can read because a throttled sibling was only
+> unthrottled when it was scheduled in.
+>
+> On stable: 7.2 and later take the series as it is. In 6.18.y the first
+> hunk of this patch has a different context line. I ran the series with
+> that one change on 6.18.66 on the same machine (same tests, same
+> result) and will send the backport once this is in mainline.
+>
+>  arch/x86/events/intel/core.c | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+> index 88a60d3e4eeb..ea109b262a21 100644
+> --- a/arch/x86/events/intel/core.c
+> +++ b/arch/x86/events/intel/core.c
+> @@ -3821,11 +3821,20 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
+>  {
+>  	struct perf_sample_data data;
+>  	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+> +	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
+>  	int bit;
+>  	int handled = 0;
+>  
+>  	inc_perf_irq_stat();
+>  
+> +	/*
+> +	 * perf_event_overflow() can throttle and thereby stop the whole group,
+> +	 * from the PEBS drain as well as from the loop below. Remember which
+> +	 * counters are active now, so that a pending overflow of a sibling
+> +	 * stopped that way is still handled.
+> +	 */
+> +	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
+> +
+>  	/*
+>  	 * Ignore a range of extra bits in status that do not indicate
+>  	 * overflow by themselves.
+> @@ -3936,7 +3945,7 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
+>  
+>  		handled++;
+>  
+> -		if (!test_bit(bit, cpuc->active_mask))
+> +		if (!test_bit(bit, active))
+>  			continue;
+>  		/* Event may have already been cleared: */
+>  		if (!event)
