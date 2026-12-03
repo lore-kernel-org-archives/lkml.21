@@ -1,65 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308864;
-	b=2ovr9wnveyDrxWk4o+/3vUI/6R2f3MfUm64O4Zhe97eFa1c5eVC/2aECIu/FlfeDydNN
-	 VrboV9GdUfdELGG6dudpWfJ8Dvi/Ay7lMgOcOWINquHQSTno3E6PK6P/cKoEhm5hujDic
-	 j4ObnYTfTbcCSl/xnWjaCj7Ua7FRyviX1HIRobIa47Br+gaOLLASMkX04dBeP6K9pn5pd
-	 y9mnFSUeLTu/jEAaPar+KT8BOl+f2CXJTNqIJzsM53rABdtFl0LMOZ/g8zHKT4ooUoymc
-	 dM+3dn5MZaZt0alYIi9llJhCt87+Ts7zSwfnuB34nDonvAPVibHD3zrtsShW064FLkQ==
+	t=1796308913;
+	b=bPvtnBgqfoeb9Wlb2wlucNrX7bHhuZqBX+u4SwLl3W0jJEvnIwI6Axkv+hthqL4WQWHq
+	 uBQuaeAJ9Of6Mt6BQJiq0zOT/qyGVSimggg0y1n8bL2JYOAxktj/18WwxdJWTBIK8xwe3
+	 ZUXXd0EeshvYhDwWxnsAj88dNbV6yfidi5HjH8B2lsf49ac4StL+2AM/4C6a+8Rdvr5v2
+	 qNvv5jmk+KX2X30jkLZnONz/z0NbDXDq9WGbFanNcMtrIvNwVIXZvEMXtXGXqlMMTvaid
+	 30rjzKZfbboxCGQSKl6zFXpQnfMzunavjD56LtEyRENU+GIh4xubTtZhsDadeDpJjmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308864;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=SBwXiSQ3IrYp0/uBaikmGf5NWy19ZxtrquCGwSDUZKM=;
-	b=XqhyJYhP/U2xYIVQmM7XFgHCRyIztyHHLCgcdoQ0SsZ9FSSnGR6Ac8JnTcadnaAreiPI
-	 aY0+U7/OiZ+/qpGNcIY2SdzLv9/MisevZB3hCK4crTwp9btR7ZeQmLWT6OHUPeWbDk+51
-	 tetqBDactaW0Wyux9nwqq8iDo4Fbi/eGPEktSHmbmJZKoT5UoA2qxTs71xJYgj3mJdSf4
-	 /6pecg14x77ryh/YYjMfmzICIfA3rG2fNyjIjMpuSELIPGyrSpT5A/o1gR7muQxNk0r4g
-	 kesWT5VBTh38/yPFjlC7Qve5megulTN7sVFLLpvFrwIiY1waHK8iKiNNgHDBxWRyYoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308913;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TBhOnFgYVVl2vOi+wznTz0GLuxfTjokxAdQFUiJ8K0c=;
+	b=jDeKiF41Puppdzaj68l1D+EK3GyML5PPfx3gpg+NoCp7ca5RrDadkHlobL60ANggkI8k
+	 gK/nqpJOHS4zjgh2OND9Za2FgwaksKES5CoGbws8nqJAoIpuYahrpa6PgrIjThlFE0TdH
+	 w1Dbt4qgPOqO5jnIkEV5A0HKG+FEzQVif22Bu7zxOajz/bTK9vqF9hmijgJiXCDjzYUJy
+	 1O8qBx/RYByaxRwnmx7N18d+24IQfXwKZRnjwqsh4BT8R8tSq6u5Z7px2iibvrRgVlxHA
+	 X7ZkiJQt51gFaepWq0VTl3wcrXmo7iR0ntcj4MscfmgdrTlMwI80fZ5Hyf0XBfw6I2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BLYhq+zl;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VAEQJJGm;
+	arc=none smtp.remote-ip=95.215.58.106
+Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F125606A32D;
-	Thu,  3 Dec 2026 14:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F125606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF17606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF17606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BLYhq+zl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=SBwXiSQ3IrYp0/uBaikmGf5NWy19ZxtrquCGwSDUZKM=;
-	b=BLYhq+zl06OkY7OZukaAcPJIllC/mK7T2oaVm/0n057wUiqfKROqywAd31XCiO
-	GKrDp0hBwsVUSK4VAAftfJixCZ2htvwLtb/Jh2Gg2yvYa6uh3oDxQ2yCczflRRRy
-	8KDtFL7zJP8I3UwbyFX1kvBjPTRFaaJoKSt8AjbdmMC2Y=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDH8J9EfxFr6XehJg--.28035S2;
-	Thu, 03 Dec 2026 22:40:05 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Petr Machata <petrm@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] mlxsw: spectrum_switchdev: fix wrong list member in flood rollback
-Date: Thu,  3 Dec 2026 22:40:03 +0800
-Message-ID: <20261203144003.1711974-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179630676913.3146.11195765689296855371@kernel.org>
-References: <20261201140545.1572541-1-zihengw03@163.com> <179630676913.3146.11195765689296855371@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VAEQJJGm
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mgtTV/4SPhEw3qyU47XG341nDAbCZIiAOy85oPnANKM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796308910; v=1; x=1796913710;
+ b=VAEQJJGmJfUQUREfkKJm4zjbLWJFspDHW0uSXqzcVf/SpQmpU7nw6eZc/SnOlRWSBqeDJKl9
+ Y2cOFvuBUN9avh6m16TTGBCFdlEqVnhTbfBlo/JGqy/vx0qjba4zkk8s1SWbtaEdKAP6sQcuQoU
+ dHDih9ARa16ZBvElEvcxGL0s=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 68008209e510de5c;
+	Thu, 03 Dec 2026 14:41:49 +0000
+X-Mizu-Trace-ID: 68008209e510de5c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:41:14 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH slab/for-next v2 03/14] lib/xarray: specify
+ SLAB_MAY_ACCOUNT for radix_tree_node cache
+Message-ID: <axF_cSpKs-4U7aCo@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-3-7c680f02a734@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,23 +86,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDH8J9EfxFr6XehJg--.28035S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUaoGQUUUUU
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QYQYGsRf0YbNgAA31
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-3-7c680f02a734@kernel.org>
 
-On Thu, Dec 03, 2026 at 02:06:09PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Should this keep a Fixes: tag?
-> ...
-> I couldn't see the v1 review discussion. If a maintainer asked for the tag
-> to be dropped there, please disregard this.
+On Wed, Nov 25, 2026 at 09:37:04PM +0000, Harry Yoo (Meta) wrote:
+> XArrays with XA_FLAGS_ACCOUNT (e.g. the page cache) allocate nodes with
+> __GFP_ACCOUNT, and xarray/IDR callers can also pass GFP_KERNEL_ACCOUNT
+> directly. Specify SLAB_MAY_ACCOUNT when the object may be charged to a
+> memcg. __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+> 
+> Path: __filemap_add_folio() (i_pages has XA_FLAGS_ACCOUNT)
+>   -> xas_store() -> xas_alloc() (gfp |= __GFP_ACCOUNT)
+>   -> kmem_cache_alloc_lru(radix_tree_node_cachep)
+> 
+> Cc: Matthew Wilcox <willy@infradead.org>
+> Cc: linux-fsdevel@vger.kernel.org
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  lib/radix-tree.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
 
-Good catch — in v1 Petr only requested retargeting from net to net-next
-and did not ask to drop the Fixes: tag. I will restore the Fixes: tag
-and describe the rollback failure impact in v3.
+Looks good to me.
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
-pw-bot: cr
-
+-- 
+Thanks,
+Hao
