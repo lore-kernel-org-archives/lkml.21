@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305393;
-	b=hW4hWjaO7nkp1hhz/sC1epaW6/FiPEI0FV+F7oqeh5I/94iiznMsOEq7F+Vn7mmE6LZ4
-	 EkaEJhVRGtFGvfIkFa5mIFFsDSZhvWJG8wOUMO4DnUrsRSxpo7pnrSOA7UbrKSy3IsGnD
-	 /nyHHTPYcmhebFG9iYv+cMAbIy4switKsy80y7zeXt8Wt0U0a9wAv6U+NzbfC4LVCAvWW
-	 vO05GaUZxNGU6Y8jagyQilTcVqXxxOXNxj/FpNggherZ09hXQGMY4bRwVo9ChDCVCASan
-	 KZ/rXg7jvkHMcvfwxpmUD12toVq30uQwlrwvHfZmXSD+XkmloiU3abm4dhFxDXiaP7Q==
+	t=1796305416;
+	b=TinhTqmQs9WZif+tLYbVsWgh8oGsdPi735GeXa3Mx540V9PCdYlRnOIQvazl3NeyQ7kj
+	 plzLJFWBnGPYFYW3oivcgJb4SQ9DglucZbkPURQh2t8SoyPdETN/KGdT7MwbtF0QDk7/S
+	 HFVg81v68bTUVtSF78oPySxPsrOZh2sacqqBYQkwrdvZwr0yEr6EpCJeaGpoICI/OM1N9
+	 CgrdDD3Rx/1U6jI2uuumP9MTiDhkbL93hBwJ/u91d1OmT9Hb1aohctWdJGvZ2ok3z3l1+
+	 JdAvIErFuovz9MDWz4BkX10+qW+g040RyVPpQmAmm2bAAcf7KE+aZsaoMVeUUy9/tcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305393;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=uNZS0SgJIvQMKDcABJaftPVRiONjRzU/b3YM/DCaE0s=;
-	b=AlWO7C7GensFbImutlrFNMselq7eBC4AyPULzJrGiyx6Kmj/95U0S1TjsPxWOi7vAbIa
-	 mjxrM9iDX8rzTbV4mTpTt5igvujuWXPtftxTykf8wEjMusstby5rOCMdQUunTQt/jQjoK
-	 ZRp7FL3eNmrSR/iM9uZwIDO3eImE/WW88tv2OGeI+uSfVUnHU7XDle7RLB2MGoepU01gi
-	 jV6/TL96xlcOUpI7vhWYCGlkSl717FhQdycl2zv5VRhlCFYS8mPDOMIwMMnww8uLSF94O
-	 WYu6U+N8iwG7Lm7zyE9CW5yaifvvjuyQjQ4CKnl9e5RPI+meF5dH1hGsrMeK5kL/T4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305416;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Z2c6jlI6uwF0qJG4MxFdAjLBJv0n6R5iOkvvMmr8mOw=;
+	b=nBvXMt0R+NkTqpG2OctLKQxHH5x5ERcL1+8MmRlNUFw1j9re1lV8zW5/3ntZoH4McY5m
+	 azGTO8f/0Lv2rX/Vh5vOcj5QSiYmiSyXCM2bi8zoJKTR9Wxw0i7KsbOCRaAqb/wmRk/SU
+	 CcuGGAZqk6pBhXAncJKy7n7EwbN/qMknl5W9HHd09KHK3IihLXvdDZSkxCePK5q8AHIkV
+	 s/YtHkSf9wZhkaxcgQTVxiCzoChpAAM+l51wyCsRF9POql6jV3Zt2jw0sSYN881be8Wud
+	 2o11gOrmeEKJAiD+j2aInY8Cwgi+xqrXDRYhfRle9ZPkgicX9NyIvEciuJff/wOB7RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVCaEM09;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770B6606A32D;
-	Thu,  3 Dec 2026 13:43:13 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IeajqboM;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19EDF606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19EDF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVCaEM09
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F0F1F000C1;
-	Thu,  3 Dec 2026 13:43:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305393;
-	bh=uNZS0SgJIvQMKDcABJaftPVRiONjRzU/b3YM/DCaE0s=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=oVCaEM096CgtavboehtHTiTKMpoRxqvwqtxHKqXNW2CpqixG3dIxOobK8FHfmWsvp
-	 CTqpPP4B0lU5HEg952NKGBw2a47uaCFicMRkHzGRRyltIJXDI7mf21avojBT2O1o3I
-	 xfeqWTuKzt5XDERDW5Stt0CJk4O9kigQcpWJGhOaja+A/f52w3UXPK28dgQiJmWLHy
-	 aKS2knogKJEhNYOYA/0z2C0qnwyn3prNuGK0ntNynaC+E+hTaX1gH10u+QT+qjxGt2
-	 z8+dfsLakAwHEEzlmLkT3JK6WmAeyJgh+9vgBDxoFZurOSBFdGltIwj2pTW+UsgJw0
-	 lymc3RRAjsfpA==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IeajqboM
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AD010497;
+	Thu,  3 Dec 2026 05:43:32 -0800 (PST)
+Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 22A483F7D8;
+	Thu,  3 Dec 2026 05:43:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305415; bh=9atIVMouZKorWK/jevrWgWaLzBAXNQF2gDVVYs/3qQw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=IeajqboMBWwVktnX27/RICALMQJHh9YUAd4aaTBOuWCOCeADYxeeENnvxinkY3PsG
+	 CxfCRaJiOgAeXIev9mxRIPJu+9t1SO4NB8P20B6GQ8xcjtHhE5HpfIPd9s82HViLVa
+	 1RNi42f3oHInPGZ3fLU9RxId7P7gV7H7EkGK7lQw=
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	radu@rendec.net,
+	tglx@kernel.org,
+	lpieralisi@kernel.org,
+	maz@kernel.org
+Subject: [PATCH v2] irqchip/gic-v5: Rename gicv5_hwirq_init() to gicv5_hwirq_set_priority()
+Date: Thu,  3 Dec 2026 13:43:19 +0000
+Message-Id: <20261203134319.126071-1-vladimir.murzin@arm.com>
+X-Mailer: git-send-email 2.24.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,39 +61,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/3] dt-bindings: vendor-prefixes: add phytium
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harry Bit <idleassetsd@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261202083046.13304-2-idleassetsd@gmail.com>
-References: <20261202083046.13304-1-idleassetsd@gmail.com>
- <20261202083046.13304-2-idleassetsd@gmail.com>
-Date: Thu, 03 Dec 2026 14:43:08 +0100
-Message-Id: <179630538808.127483.18060937510239159834.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-02 16:30 +0800, Harry Bit wrote:
-> Add the vendor prefix for Phytium Technology Co., Ltd.
-> 
-> Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
-> 
-> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
+IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
+priority. Rename it to reflect its actual functionality.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Once here add compile time check to prevent accidental misuse.
 
-Best regards,
-Krzysztof
+Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Acked-by: Marc Zyngier <maz@kernel.org>
+---
 
+Changelog:
+
+ v1 -> v2
+    - Turned runtime check into compile time check (Lorenzo)
+    - Added tags, yet please shout if I should have not done that (Marc)
+    - Updated commit message about added check.
+
+ drivers/irqchip/irq-gic-v5.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
+index 8c0303af71e7..f51e94f041ae 100644
+--- a/drivers/irqchip/irq-gic-v5.c
++++ b/drivers/irqchip/irq-gic-v5.c
+@@ -85,16 +85,17 @@ static void gicv5_ppi_priority_init(void)
+ 	isb();
+ }
+ 
+-static void gicv5_hwirq_init(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
++static __always_inline void gicv5_hwirq_set_priority(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
+ {
+ 	u64 cdpri;
+ 
+-	if (hwirq_type == GICV5_HWIRQ_TYPE_LPI || hwirq_type == GICV5_HWIRQ_TYPE_SPI) {
+-		cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
+-			FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
+-			FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
+-		gic_insn(cdpri, CDPRI);
+-	}
++	BUILD_BUG_ON(hwirq_type != GICV5_HWIRQ_TYPE_LPI && hwirq_type != GICV5_HWIRQ_TYPE_SPI);
++
++	cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
++		FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
++		FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
++
++	gic_insn(cdpri, CDPRI);
+ }
+ 
+ static void gicv5_ppi_irq_mask(struct irq_data *d)
+@@ -733,7 +734,7 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *domain, unsigned int vi
+ 	irq_set_probe(virq);
+ 	irqd_set_single_target(irqd);
+ 
+-	gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
++	gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
+ 
+ 	return 0;
+ }
+@@ -824,7 +825,7 @@ static int gicv5_irq_lpi_domain_alloc(struct irq_domain *domain, unsigned int vi
+ 				    NULL, handle_fasteoi_irq, NULL, NULL);
+ 		irqd_set_single_target(irqd);
+ 
+-		gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
++		gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
+ 		gicv5_lpi_config_reset(irqd);
+ 	}
+ 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.34.1
+
