@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796295420;
-	b=EGkGJRQJIvFeJtI8NMDERI3gh20mCQG4AJRzdLdSD9V948xonzpt7TPRZC4LQHnM2eET
-	 Aq2B29AmpnL12n+05cPOMePRc5z/+fVYk1el3ygsmynYhqdUige4yCyBJNLysrNCpcX7c
-	 W/u2odIy//QyFJgetVXqD6H+8FMG35Pc7bvB5VK1bfhDg0PKCXK5XSL+k9vEIql96NF0O
-	 mGhLpohSiCTVw2cYjwR4d896DFeGYbO/jVgWGQwzdX8HGd2yaXnO9VpuHxZ3lQ11GyOJP
-	 zLgvxX+phzCU8ewNGl4NdJDPBWB2Wfy1+CL83CtJWTRQZgxMzaqZsZVLF9Tyhw97XLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295420;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=JAR1IMr84nvXAg/PDpe3VGl4e6gBI5BP2SBhklb7iQM=;
-	b=ByDyukhTF0iLpTV+gxhOHXiih1GAxKsy74xCjRc8qNVMFxpeXGXRBaEKF9AlHAvHwWSp
-	 tP809ADjkvTKHPRTK2gHmwk+xIs7skrXqUeCQ+NyHYZj4VcSdf1O+J3y8fdHBeD9L6kRM
-	 IpAsTjEBthLX6qWXGM73CWNHItUyA5OtI2YGLn3EcVfFmJCkSLPtDCxdgMRGAIxpH7Dxh
-	 InRbeM29JJFvQGLYKIyN6jFWhAjCv1ApdpnPqhnUgR2hhKn3q8vGMk6WxCTWni9ncHBrv
-	 xNcgohixSz5c5BxmhZ0YXEJqJOteHMS2l08iBRJdKVCF8ni54vb/eaSI2IAwsADQJAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OxVT5/4t";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72F2606A322;
-	Thu,  3 Dec 2026 10:57:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxVT5/4t
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796295420;
-	b=EKUOQcUqKFXSXxHyWFJjJ0QIG2pZPe6HpG4UxC8fTTN3l6f+1zeVDxgM6ntquHQyUjC4
-	 ShEBVxNTGD65F8cavlCFTM+vmSShrsQJ3ri7t2u56OyEipeVAlYIymvbnjSLNIBQjtIMD
-	 lKgnXPF+QTgWGVxqYbPU+lwxaKyY+qA9RYcxDZMLmRdaoM6OX92AEbQccl44C3ZHPVG23
-	 FYHErSyQMppAoTO5CBKegKAHnX21vTG51GPtutABQyKsfFUrEh24cM1tc88rUbdiaI0wr
-	 q45sMyS139MEKraC3UtrSnbhO/cOHyUA1g0PP+ow6dEui8ajPWpyWKzG1maqhzp8ehQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796295420;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JAR1IMr84nvXAg/PDpe3VGl4e6gBI5BP2SBhklb7iQM=;
-	b=XOSO0dSUY/HK9S2RYJXfCoZOQW+xeYeHES1OhcBZEyEp6nlGRkY7vd8l+2F4wwYTwNlJ
-	 gsAhnXpfYL4sX4BoCJF2z7RDoRvpcTB3hLxeLjoixGMB89vij7LiLC2Z3xr3teoaphbkF
-	 IfL/CNMY23aD/Clq4xv/jj3CRO68Zbt7QpFhb2yMZaD488lZPeiuxBthyfJ5fnXHJA1kT
-	 UIbqjjSmVW91colNCgLJHNerQ9MneNOVN0mw3tFpptP/Vs/DN9EeiAHW1D7j/J4H3On5v
-	 MhX7eMMyCNvkbxkP0QJrEUmQidnDgAuSxCgNwjP8ooNXvwqAxtXce8hwCTF12Jhh1xg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796295438;
+	b=q2Dmh8yV7LXLd5IgsfjMGaQ25bJ2oiRCIS25CJGJLYkX8Edwf7wMA+TA33bshJu+s7/u
+	 gwTKuI+jzFr5VXvN7c1vkWBheHId1l3WmLGrAhcsTlIzvXed4eK/+NtwuliTPorqBc4PY
+	 e5Cm7ST66Qogl13/+lbQQgmNwPAV9wgsZVJbQnHt1mo0NbXSviWVrzK/QbM3asCxp6j1i
+	 /FD0tcLRQ+uUFvwm7SCsPH1DVtHVoUaf82poKTqOi3kS5mo1sriB8jbfRnFsmmFoYtnZQ
+	 TMulonLkR7kWCL5TnOgi9+B1hNsZRhF9+2z1tUA9quVQ5aYVzeh4H0oZc6zwqy4niFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=9HKn93quecmWcH+ItQ6SeciNgWx5Ex4bLTXmdUE662Q=;
+	b=RMXA102EJfE5769Lfccy7xg/kFuvWymarwThmkROEcKj83n8Ak5Qbg51B/XImS4mAekv
+	 D0VGtoG+gpk02Rw2bfJDXr9azvM0bywuZu+9BOEMcj0yApb9OMbrSlrrQLPBXQPR7VnP2
+	 N9dzzaZt5TfSXvpeE3jH0ryV/YwGUqgMj9hX1mNSXQjDhh4keHp0EK0ArGxYv7rdfO9kA
+	 f7USqUyBLjQt1FDG6z36ZV7yKMlkmVyNWBLuQBpiot3jfr6LDlGXrA75BCnLpcxmrhz3s
+	 sEt6BuSuPNdOH3Xl9XIy2BdO5YIAXb+bbSziGWWxewy5slm0w36FZNYfICcYBU5BCUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TZHhpEpo;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B12C61F00893;
-	Thu,  3 Dec 2026 10:56:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295420;
-	bh=JAR1IMr84nvXAg/PDpe3VGl4e6gBI5BP2SBhklb7iQM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=OxVT5/4tRRD2n/MHyw9kIEgHtKAfRP5dLXFl2sZwWyBApCpG7dTN1aI8FspAA0iZ/
-	 P2U2H0eiPQROjF7iR2csHCiZfqksv09YV9+IJSKX5JLfePxJNIeMsI5a/JrJ0cU0FC
-	 6vbtKNaypXkv8AbSfW2h53BQEPHBxa5Q9wAj6sItcyczGAZh7cinPKnMcv0Un5KaG+
-	 Tnh8wMkKbJJgbAUuRGQ9vKLcZ+Hj6XZfroi2F9HMh3C3UO5lgXOSpoDex385SwfJ86
-	 8L7WUZDyYTq+aeP82Z5rKcM4zZmBdF27t4xNoLzT648MBs61mVyPy9CkBjz5LL+l6A
-	 DGap1bMp3R1TA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 402B34F90E;
-	Thu,  3 Dec 2026 10:56:59 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Subject: [PATCH v2 0/2] soc: qcom: smsm: Don't log an error for hosts
- without a mailbox
-Date: Thu, 03 Dec 2026 11:56:59 +0100
-Message-Id: <20261203-smsm-null-mbox-v2-0-b4b6e224b127@atlr-engineering.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81A8606A338
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81A8606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TZHhpEpo
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb845433b8so41425e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:57:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796295436; x=1796900236; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9HKn93quecmWcH+ItQ6SeciNgWx5Ex4bLTXmdUE662Q=;
+        b=TZHhpEpovKkt/S18SWm5RU70zPk60V2gkVTGQrfeCRcR2wrLkaUDNyKT59CJ3Ft0GA
+         eYxcqZYexMRsdXB0ho2PvaySzNqnzEu1nXR/FHX76GorqZom0Ae4ThH2bErNuZ+FZXyW
+         mSFia7LnE0T7bAlHXd80X4mu7hMoMRcguxPJ3xQBI5fS/+N3XIHznFAw1VfcbBLYrJUi
+         lUTIjad5BhRFdMqPkqmOxTsQAstSjSMmTrSv7edUN6OTKH1+w3x6fZx/VWfBiPucZL9f
+         qDqjLsFiKY1uQH+kojrqtY6xUDPQiT3WdLKYU/19DbP/8XpT3wHqcIW2m9zdWsdTMgr/
+         PD0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796295436; x=1796900236;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9HKn93quecmWcH+ItQ6SeciNgWx5Ex4bLTXmdUE662Q=;
+        b=nQH8WcwF/ZpEbGBzfshenmjPbCZ8gIMTkeyXtX2WSmuyJijmNahigRDqwb/vjYDXDH
+         CeRerwSzvQkVNlhRKK90RyCKk+npcpsyfy9XnLDAsHKv7c8AjeX5k4Oujk+ZB5SGKwaF
+         4Url+siG9RrUJvQZdpRA3hke2L2qNfflNb7dPPZMixH3JAaf/iyEAjpK4gEL+1WKx3DK
+         36v4Cqz2aWUQnKG4oaHlI7vnKBYYJw82znpftnXEVVkER8sG811oBkwNKUMvtC7mbi3P
+         Ud4ICAIBV+umIBOKRDL6JQiLy8w9gVF52jdhIaEUwgsCYRBZn285gWhhdZPglnBIQlJy
+         HPqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXaBcBsFmKWM9hZ4vqCRpulyuHpjeNuehm70OY5Ny3j4KkYB+LXud9ugONeuS6FYq2rP2w/qPX/u7L/Jw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rQ7uKngb6vEjIfSUPPWzwHjXwRMFYfcHdBQ2b7ei6I5GzYDql
+	uPjibYmX4GhidBDILBRJhLsLIlGVzA+F7PCsopXVQAKzVup+YMbCdmAazUNbSfEYHg==
+X-Gm-Gg: AZFdTZesbkpzc72ClI+5p5ylkf1mG61GwqqmZT6Xyt5/+/5mpy5JZHKPlSXTxTAv0od
+	lB6P7yTZK1x276Nx6gAZwN3Bx3MPOxmtFM/RSC5/yIz6gjN2XloM5B38ASMFxn64eFN1/Bh9Jib
+	IWi1E88k5p+uOSQwD5PcvbhOnAco77boaLr3uh4xTzSQc38jEH0061xw+/ZhXVZhGB0Um0y3b6p
+	7oXKFFyothj5JBEDvkzr2fcwQUuJBwLJF0WSNbQ+u3ckPOjp6BrMuAMMrJzLbi7NEED+e/i41YC
+	01su2KRibVi1I0LMdd/yPkyshdwd86TrhnVZeB+3lxQfYW0/vTW6pVOmHkRcvsJx/hmFGPgYXxz
+	ppCooXXGkpf8TVju4I01t2uapQebN0I1Mx8J8PBRoIO6C6lfJp8PfCKsWeii0+nLac8++qx7D7B
+	8Ez3Q+rx/bZEMsZlNJ8PUuw+XdkHVOW0bAhQvdpQ10Z/fWX7G6iDwlPa+V6KrM2/nMz4MEk0Wzm
+	hY7+D34n6Q9ftpj7Stt6jSiRhef9Xz1LCG2M4SWrT81LjXEf3eIetdFV/aBDtXkvEKGosCnO7xJ
+	6K6SKc7WiKfONMM2whR7kNr945PJdcJ73k/eE1pPA6yVh9koUS69vUhvDvUOkWmz+MtQwjlEFCP
+	EIYKMFkW9omkuA+s=
+X-Received: by 2002:a05:600c:5588:b0:4a1:83f5:44ed with SMTP id 5b1f17b1804b1-4bbe1effb95mr479565e9.16.1796295435607;
+        Thu, 03 Dec 2026 02:57:15 -0800 (PST)
+Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm733808655e9.3.2026.12.03.02.57.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:57:14 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:57:09 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: =?iso-8859-1?Q?J=F6rg_R=F6del?= <joro@8bytes.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org, will@kernel.org,
+	robin.murphy@arm.com
+Subject: Re: [PATCH v2 2/2] iommu: debug-pagealloc: Fix mappings starting at
+ phys 0
+Message-ID: <axFLBbMsNf2VPiJ_@google.com>
+References: <20261202112047.509228-1-smostafa@google.com>
+ <20261202112047.509228-3-smostafa@google.com>
+ <axEeaGcZhH5BItiI@8bytes.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,66 +101,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPtKEWsC/3WPwQ7CIAyGX8VwtkbAEfXke5gdgHUbZoCh2zKz7
- N2Fefb4/W2/tisjTA6J3Q8rSzg7cjFkEMcDs70OHYJrMjNxFopzoYA8eQjTMIA3cQFZSd1Ic73
- cKmR56J2wdcsufNY/psm80I7FUjqMJgSTdLB9iXZfyUqtdzTG9NmvmXlx/F08c+DQKqsaa4WWp
- n3ocUiAoXMB80+hO9noWb1t2xeSheUY5QAAAA==
-X-Change-ID: 20261126-smsm-null-mbox-353ad3b8495e
-To: Jassi Brar <jassisinghbrar@gmail.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Luca Weiss <luca@lucaweiss.eu>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796295420; l=1383;
- i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=othWW8pbq3Way9+Nb3Iws+YZIXf3WB1er2k5oosbrbc=;
- b=M7D5zs4n7DkZOT2UVko3sjeCYMsqbMBzldArOEAWHyBePIIheO8DJNhRTpiG5TiWhxR0GbpC0
- ZjWoHh1sAqcD6IiU6v6Z/JrPV/cSbJjL81RxmoIids1F2NWPzpF2cFO
-X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
- pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
-X-Endpoint-Received: by B4 Relay for
- arapaille@atlr-engineering.com/20261118 with auth_id=1560
-X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Reply-To: arapaille@atlr-engineering.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axEeaGcZhH5BItiI@8bytes.org>
 
-On msm8974, smsm logs a mailbox error twice at every boot, once for each
-host that has no mailbox. Patch 1 adds mbox_request_channel_optional()
-to the mailbox core, patch 2 uses it in smsm. Patch 2 depends on
-patch 1.
+On Thu, Dec 03, 2026 at 08:48:54AM +0100, Jörg Rödel wrote:
+> On Wed, Dec 02, 2026 at 11:20:46AM +0000, Mostafa Saleh wrote:
+> > __iommu_debug_map() warns and counts nothing when phys is 0, but unmap
+> > only skips the page that iommu_iova_to_phys() reports as 0 and
+> > decrements the others,
+> > Unmapping a multi-page mapping that starts at physical address 0
+> > therefore underflows every other page.
+> > 
+> > Drop the warning and skip only that page, as unmap does.
+> > 
+> > Fixes: 7e84593795b3 ("iommu: debug-pagealloc: Track IOMMU pages")
+> > Signed-off-by: Mostafa Saleh <smostafa@google.com>
+> > ---
+> >  drivers/iommu/iommu-debug-pagealloc.c | 9 +++++++--
+> >  1 file changed, 7 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-debug-pagealloc.c
+> > index 5faf53aa29f9..348fc4c57ed2 100644
+> > --- a/drivers/iommu/iommu-debug-pagealloc.c
+> > +++ b/drivers/iommu/iommu-debug-pagealloc.c
+> > @@ -102,11 +102,16 @@ void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t siz
+> >  	phys_addr_t end;
+> >  	size_t page_size = iommu_debug_page_size(domain);
+> >  
+> > -	if (!size || WARN_ON(!phys || check_add_overflow(phys, size - 1, &end)))
+> > +	if (!size || WARN_ON(check_add_overflow(phys, size - 1, &end)))
+> >  		return;
+> 
+> Do phys and size need alignment checks for page_size? Otherwise ...
+> 
+> >  
+> > -	for (off = 0 ; off < size ; off += page_size)
+> > +	for (off = 0 ; off < size ; off += page_size) {
+> 
+> ... off can overflow here when the above checked add with size passed but
+> page_size is added here.
+> 
 
-Tested on a Fairphone 2 with next-20261127: without the series the line
-is printed twice at boot, with it not at all. The modem recovered from
-3 forced crashes on both kernels. A boot-time kprobe on
-mbox_request_channel_optional() shows hosts 1-3 get a channel and hosts 0
-and 4 get NULL.
+I see, I haven't thought about unaligned addresses/sizes in that case.
+I see that in iommu.c __iommu_{map, unmap}_domain_pgtbl() check for
+alignment but doesn't cover the iommupt case.
 
----
-Changes in v2:
-- Add mbox_request_channel_optional() to the mailbox core and use it,
-  instead of parsing "mboxes" in smsm (Konrad)
-- Drop Fixes: from the smsm patch, it now depends on patch 1
-- Link to v1: https://patch.msgid.link/20261126-smsm-null-mbox-v1-1-f6c6dcc2a3bf@atlr-engineering.com
+However, iommu_debug_map() is called after pages are mapped with the
+mapped size only so it shouldn't overflow.
 
----
-Alexandre Rapaille (2):
-      mailbox: Add mbox_request_channel_optional()
-      soc: qcom: smsm: Don't log an error for hosts without a mailbox
+iommu_debug_unmap_begin() is called before the unmap and the check so
+it can overflow first.
 
- drivers/mailbox/mailbox.c      | 62 ++++++++++++++++++++++++++++++------------
- drivers/soc/qcom/smsm.c        |  4 ++-
- include/linux/mailbox_client.h |  1 +
- 3 files changed, 48 insertions(+), 19 deletions(-)
----
-base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
-change-id: 20261126-smsm-null-mbox-353ad3b8495e
+I can add the alignment check in __iommu_debug_update_iova() but that
+won't be related to this fix as this existed before the series, it can
+be a new hardening patch.
 
-Best regards,
---  
-Alexandre Rapaille <arapaille@atlr-engineering.com>
+Alternatively, I think in iommu.c we can move the alignment check at
+the top of __iommu_unmap() and that would also cover the iommupt case.
+(and maybe for iommu_map_nosync() also?). AFAIU from
+99fb8afa16ad ("iommupt: Directly call iommupt's unmap_range()"),
+the iommu_pgsize() calculations are not needed for iommupt as it adds
+overhead, but an alignment check should be cheap.
 
+Which of the two would you prefer?
 
+Thanks,
+Mostafa
+
+> -Joerg
