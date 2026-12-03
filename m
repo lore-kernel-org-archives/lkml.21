@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286557;
-	b=TjRZSSbNRdGy56PCx9RDyM7tzPmlJQ8I7gXKPZ6p5dqPD2oNP5D/bbWfUpkLah/kEY9F
-	 gKFR/228r0w50ipkMZR2Lo+zXniGTnf5d9XOfcsstnuqPwJUKE6jurr0d2IzSVoErta9N
-	 Lpxx+/wTYafac40woTS4kLEmUSr34cRuzGkf+E3ANjdGA+whITfW7A27EdpKLMlp1vfbE
-	 BNyCogpKydGL+yoUaKHoyBvL01fntxyCwjmlMR95xvWsQzeXsgB4blGFN3gzI4d+IlBCU
-	 9VG+ZVo4TqrSgcSt4NOOMaY2eDhFYlhuJ6B3XCrgzSLYLRLouqVcGaU6009OcMTiYrQ==
+	t=1796286576;
+	b=IM6N50jT8lDJLVDfqhmQaWrQkLFEONuv4DROfuS8A3zMCmmjpclR11P50fC5A+GA1oqw
+	 10kn2vtboSos7rUAfFVXzuUgglv1gBuIsrb3j8sLj0Wrnwij6219TUKOSJtG1Qu7liRzt
+	 VzccJ/KK0OOsPJK5/BRIij2ezaKHw1PD2G70EsnlqPGp+DVlox6uU79uSGmKraG/C+3g5
+	 a7fH7+hZlkisc1UKU7TFCFDhLBeMtr9fdS1LlzR4U+ndpR+hHl9LYrS6v61euMMF4YfiL
+	 p3fHausyrCRalm6PsQgrxTWeyov0tkgPd7HPQU/lk6vRbxHgQOoh01MgnDjls+k9KtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286557;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:From:
-	 Subject:Cc:X-Mailer:References:In-Reply-To:
-	 X-Last-TLS-Session-Version;
-	bh=syNTwcgxDvlihfyBmgnYuLhHcn8aShX5tJWOYAm7WCM=;
-	b=Y7HPvguCI+BnBuPKQCt1OLgS9oFG/mZZqO+L9zKB4NBCEbbxZ1jByENuX782zO3Nbo3V
-	 H7M3+0ad3DZ4oikRJ5tRMuNMszMhiC5/k/XLkX6aa6UtvBFkCSflhwTUnestCTReYnVwl
-	 uPl3gznFu2f0lAk4CyKS2NiR+NsQ1wXAvPTI9AMu9BBxR+5YZPlcZRSm6r9e1+rRAVay3
-	 HoNxO+Fajl9yi36ZZsJm0CM3FHqksI827ep8M3V8uK1uhsZbYxyZPGkPO9tvOBZyijjyl
-	 GRtTaq5oGea/ZyFAnWu0/u2fQuvHsYTsUpLc2HUnJA/3EL1UCq0ZL+AzDXkEhqMPqfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286576;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=LQCmieAlRot9LmGpeTfd/TIuOgEPDmQ4EZvMbFyOdoQ=;
+	b=LcWXH4o1lNpcOwrrJpnf+OdBa1YLw424B2JLfm23KatFoz3DKGHwPn+tY1qqmIY1/nlb
+	 jUo7/dmvQUx3rmcN/dM8DAYuUW2/AypXPF8TP5zlBbzBd1yHW8pf0LXtmmnFnFIXnhL1s
+	 By63OIHRebP1fMRWlZcggQu0u8JrUKNhxSWTf6g6sljUfUkDqceNHmvn6OiIu9LUX1CdV
+	 uG4Ir+HN/U6GRijajvFfqDn79zsjZ6e0fbe2BvJrDbYhSgos76AHhZG07ECirG2WCAM/1
+	 sxi1pmrHJ6wqNPEcLVZm8ZjhKKAZBMoLxW5h8CNrwxUMqrOtxvwQ53KqAKXz13h7WEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="H/btniZt";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU5S9fGY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70F8606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A70F8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D2C606A332;
+	Thu,  3 Dec 2026 08:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H/btniZt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D079D4E4185B;
-	Thu,  3 Dec 2026 08:29:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9B120604ED;
-	Thu,  3 Dec 2026 08:29:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E837711EA0AE6;
-	Thu, 03 Dec 2026 09:29:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796286553; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=syNTwcgxDvlihfyBmgnYuLhHcn8aShX5tJWOYAm7WCM=;
-	b=H/btniZtnQ6pMsOD0Oifc21GZ3e0A3DrZL/vfatOIaHaoa474sbT/yW+Gbx383Eia4HySO
-	1V+ioEillMTRyA2x6xYMXFSofPV6CupR4biBftrcEpb1cwBS9V+O719tofIke6zod5zmA5
-	XIp+VUFPw5P8032C2QJCzNsBnwGzKvtJxu5LRE5C5oX/fZ4TTmUveZO+Znvh2qSlrKvZCi
-	gHzZtQibFh0bC01SJyem8OBxDKz6/fLzS9/KkLVgprWempIGZZ24xXmtQ0ksHp8/l/KbhR
-	N8fGDYf6W861gyVX4K+FJWoVN8xtlGrGDnnmcI/6DM5SjBNYfdcZ/szgIIf32w==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU5S9fGY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF851F00896;
+	Thu,  3 Dec 2026 08:29:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286575;
+	bh=LQCmieAlRot9LmGpeTfd/TIuOgEPDmQ4EZvMbFyOdoQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jU5S9fGY1oe3MAIhe5rbbp1VIzZ0r9vI0pNozIXUXBwnMGf12wFOJmkxlRjnnDno6
+	 Bj1BcXvx4HDpkJ3PtrN41ZrCjC0T8BSG10j0uwb9cqc1IaqFM7ylPpLAQFoL7xILfU
+	 wvjvu8UidORJFnJNCcnU+9K0Lf+/ypJ7lsdn6Ra8iPI1QXJN+X1yZSubo62DRG++YE
+	 jmpHp4+M1w4n7KGQYgENugR8kGUZ3ilxABTXwZAG51yVK83ycOHGrbvyupMbDmOksf
+	 TNpH/+EKgIb9+go3XAd4U9ovyrjhtEsVZ+P0ei+dwnBdiowU48lpfQuqpIyHOKzLy9
+	 mxxf+HYmcv/eg==
+From: David Hildenbrand <david@kernel.org>
+To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Elkin Cruz <elkin@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ irogers@google.com
+In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
+References: <20261202200056.3555477-1-elkin@google.com>
+Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in
+ insert_pmd() and insert_pud()
+Message-Id: <179628657181.3584.3078051459903025522.b4-ty@b4>
+Date: Thu, 03 Dec 2026 09:29:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,109 +64,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 09:29:07 +0100
-Message-Id: <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
-To: "Mark Brown" <broonie@kernel.org>, "Dave Airlie" <airlied@redhat.com>,
- "DRI" <dri-devel@lists.freedesktop.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: linux-next: manual merge of the drm tree with the
- drm-misc-fixes tree
-Cc: "Intel Graphics" <intel-gfx@lists.freedesktop.org>, "Linux Kernel
- Mailing List" <linux-kernel@vger.kernel.org>, "Linux Next Mailing List"
- <linux-next@vger.kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>,
- "Osama Abdelkader" <osama.abdelkader@gmail.com>, "Simona Vetter"
- <simona.vetter@ffwll.ch>, "Stefan Ghetu" <stefan.ghetu@nxp.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>
-X-Mailer: aerc 0.22.0
-References: <axAaSgBp9AknfglS@sirena.org.uk>
-In-Reply-To: <axAaSgBp9AknfglS@sirena.org.uk>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-Hello Mark,
+On Wed, 02 Dec 2026 20:00:56 +0000, Elkin Cruz wrote:
+> insert_pmd() and insert_pud() currently check only that addr lies within
+> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+> mapping fits below vma->vm_end.
+> 
+> All current in-tree callers already validate VMA end alignment/bounds,
+> so no existing user triggers this. Harden both helpers defensively by
+> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
+> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
+> 
+> [...]
 
-+Cc drm-misc maintainers (Maarten, Maxime, Thomas)
+Applied, thanks!
 
-On Wed Dec 2, 2026 at 2:16 PM CET, Mark Brown wrote:
-> Hi all,
->
-> Today's linux-next merge of the drm tree got a conflict in:
->
->   drivers/gpu/drm/panel/panel-raydium-rm68200.c
->
-> between commit:
->
->   69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
->
-> from the drm-misc-fixes tree and commit:
->
->   9ebe0565cf49d ("drm/panel: Use managed helpers in Novatek and Raydium p=
-anels")
->
-> from the drm tree.
+tree: mm/core.git
+branch: thp-7.5.misc
 
-This has happened already after I pushed to drm-misc-fixes commits
-conflicting with drm-misc-next [0].
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-And just as last time:
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
 
- * I am sorry about the annoyance
- * I had used dim following the correct procedure as far as I know it [1]
-   to apply the patch
- * I had followed the documented procedure to fix the conflict [2]
- * I'd be happy to know what I should do differently
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
 
-Additionally I volunteer to fix the process documentation when I know what
-to fix.
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
 
-Otherwise, I guess this is bound to happen again. :(
+[1/1] mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
+      https://git.kernel.org/mm/core/c/814f1a29
 
-[0] https://lore.kernel.org/all/abq4YV8QgsmpUoHI@sirena.org.uk/
-[1] https://gitlab.freedesktop.org/drm/maintainer-tools/-/blob/94101f796143=
-e7be8d3f584123c529498d8eb375/committer/getting-started.rst?anubis_answer=3D=
-mango#basic-usage
-[2] https://drm.pages.freedesktop.org/maintainer-tools/committer/conflict-r=
-esolution.html
+-- 
+Cheers,
 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
->
-> diff --cc drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> index cc87f587ca78f,07de94ee45606..0000000000000
-> --- a/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> +++ b/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> @@@ -360,14 -343,13 +343,15 @@@ static int rm68200_probe(struct mipi_ds
->   	if (ret)
->   		return ret;
->
->  +	ctx->panel.prepare_prev_first =3D true;
->  +
-> - 	drm_panel_add(&ctx->panel);
-> + 	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-> + 	if (ret)
-> + 		return ret;
->
-> - 	ret =3D mipi_dsi_attach(dsi);
-> + 	ret =3D devm_mipi_dsi_attach(dev, dsi);
->   	if (ret < 0) {
->   		dev_err(dev, "mipi_dsi_attach() failed: %d\n", ret);
-> - 		drm_panel_remove(&ctx->panel);
->   		return ret;
->   	}
+David
 
-This resolution looks correct, and I'm pretty sure it's exactly the same I
-did and I expect to be in drm-rerere.
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
