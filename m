@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.143
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796320305;
-	b=hJ+L4h4d5MYP6XjUMpIgTqFW569GeswVsSPZe9nn/BlAAAAWz5Xd0GW8yRYh+5WxpSH7
-	 FJk6PNlXo46q2s7tK1M7P9ijtPqdHWftlP6vZPydFdbS50w9YNMvcw1npCG3MNSSG2vD4
-	 ZjauLQNOUIuWEOfQ+Lxeaa+G6I7l904ve9vvZhxxYM5fQhigeg3VBBX8SfZmJrpuF2Kag
-	 1QAPJ5PiNRgy72YpV0maDnBcn9OEaseR/8VV+RcwToZqNCvv5eG6+JegxP9enAQk5BcB8
-	 ICkngEJ4YSjcq7j9AR73NxvJmv5YOrECPVa4QDGHLWF/RWKCkUnqlcgb2x1li0qbrfg==
+	t=1796320306;
+	b=pEw69adhwDE7KCMc3PVEnmSy4YEDEam/b/WcXzRIVAWp6qsX03hnH6Yrt1hluorPR167
+	 UpOSVqGfrpvLG6JMy1rlSbVKwyIh4I6gFiL4QtBAgIEyIFsrRgHAmKQCvN0cYzEGcR4HW
+	 wsXY6Se6i3D0ET+bYfGQLZ/wLKqhmvpFyTGCBNnTkLnyBgdArPRbseBrVMX2R2vfCtmEY
+	 hzJnhcQUxeSR9US8xBVm3T6TiHIv07/8tnt9UCCid7Xl6uGJOZ0kW/qBfIOHjIMjq17Lx
+	 FXayCxF4m3wDknDlDJ1VmVNRv0WFnLJVj+AsOsVzqrSJOrW/f4mqnF1nOPfs3gauK5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320306;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -27,35 +27,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BCdjgplvnntCIMleqKrXPVMBA0+gSJgEFo/7Vd6AFzI=;
-	b=aHQs/br3q7PY7GUbWbv5P23wMJ0XmqS72qWZCbUKnpfpiwuJRPkuAVVliP/6E3/lftOm
-	 DlSV3SY5eiGGEao6B0XEyJ5GRKqGUvrYg5/3YnmBqT33GmtLwX5mPr5VNjLCtJisPoKAJ
-	 dgfuFlI45ILxnjvtNYniJgB3viKT++KMH56xEsPmawpHhiNZZAc+Qzpat3NY434h1CteK
-	 4eCShlme8T92evmMeyPxEuoSuS5k+EWXb8YaSys2Nen1pTzSyrtw52QeeoSntegYJKa4C
-	 LNJGI0EPtmiDQzxG3Vh2y+4PoR2Wre2HIlwvrdRlrPd43GEEJrCGY5yZbOjA5Na45vg==
+	bh=R9oqPZsSrXlL4VMI8sNk87y5Lu6nQkwjhk3beWg5Vcc=;
+	b=o8ckCgnlyaypPkUAGCB/uJwJWqHP734VCk7aOar1IXGiNCMnJUCVkCDSSyo8zrKNdl+5
+	 MYunIeT7kDdxRnsZigmnQyd45ZABnM0qnDQ+80FMH46OiZbAiNgdgjBW1TtrjMig2Q39T
+	 mAmp5jq/yLA2wfo41icxICklocdp3/cs8eGIlH33li3nJHL+4V5SqDxpKRLRhWhLEWHnO
+	 aOKjNIW25mUd+U8OIUZ4j210cfTpaHPfBuf3ENZXpy5qHAfB5V99KaS9ncnkhIrttdjxI
+	 ej4ZS1iZrxjjBWCdVCrOwZaPw5BZ2S5sMvgIAgjMV3On6d4Q1cv9PA/n4HgHViBbLOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=phytec.de;
 	spf=pass smtp.mailfrom=phytec.de;
-	dkim=pass header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=n9XX0JdP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.143
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020143.outbound.protection.outlook.com [52.101.69.143])
+	dkim=pass header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=O4eLMmQJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020091.outbound.protection.outlook.com [52.101.69.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAD3606A32C;
-	Thu,  3 Dec 2026 17:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EAD3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D85A606A685;
+	Thu,  3 Dec 2026 17:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D85A606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=phytec.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytec.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=n9XX0JdP
+	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=O4eLMmQJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tLZTi6iPPmf3EiMBC9a3HdTwFtTD9eA2zzJfRd4D3WEgzG+JDMVlQal8vdGNQnBlP7BLFuaigzkqPaPXHzQNMK7T7aA4ZXxvzoy0n8qcKOOFNRRQFJh+MXsmL/ozTYvsNlzPg21IlngVeWPwTFU4MnRNkIN3hV3usjTfEMUV710ukl2bTFuBEyyWFX2J/KLDcRYLD5UlsB23Rj9Cjd3R5Mo+iTQaQkIdrz2EwapLe65Xx9MgzYExmLsd0CEiG66H21iVOW2xWD8PGPraH6IdSRadD5AlHNQKE92/ad1jwlc8FP4LWXoLdPPDSXz01etjdn7uKScbw1JQFDXyi+S48A==
+ b=vnDP/jRfBXEz8gJVzglfXPZmrCEoNpnZQuS/JHsl22jH0DEZoVzzfE1O15GKFnYeLI+Ymk9wEZx5DBybfNT6JYc4aqX678b1cA53e/dXeTdcfq1oihqgwI7gs8gcAZrgQ8321xemtkNW7rQhMbmCINUKi4K3s8g62QpuJz7y+XqbCLnuVd/KOOklYh/FBmJyL8Mjx07NSjlcbNE5Kaal8RcgmxnEr1L9EX+RSXFPHYaCaJ7d0AphGOg+VQmSs2OYHf800/kdX4deTQX4flURlzeI/rHIp1SePZ96pwR5T90NJy7vfH8hKDxhAV2p3Bs/joOh7lH9KFU+jVZ5+zVtPw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BCdjgplvnntCIMleqKrXPVMBA0+gSJgEFo/7Vd6AFzI=;
- b=v9WENN2n9rGekw/q/I7K/LQ1ovl1J6gWSPDVK3j9WNjgiUkh4JlVlmfBMkiEaNoAD67tcKIM5EDPYNu2HBwrRyxOG6X89plkaepxWCmSSboBhv/MYjiWq1etQ7QjXQYUPhBzm8keJW9JHu0AuOCQKAbM1YSFwhFTJxBd43VIpB5+wiCqcgQQh1gv5LfOneKlegJ6WUTmbobz6HJOoZgLuxICRWH2JKURMcm4RveMylJnyYNrRB80v5VjUfmpJthqKm8tCOeCKyHdJj83m65dzbsO/wVeThYwbJ4GvBrluuNFZIyKqW63xUsBEG3DO/looqJZdK5uADwnTET0kmh4GQ==
+ bh=R9oqPZsSrXlL4VMI8sNk87y5Lu6nQkwjhk3beWg5Vcc=;
+ b=asMnHvpXjoKLs6JMMTnfGJ9PAKZtllEwxYRYAoLA/hqszBJ3eYZJiOMPqY9WDwdgtlttND/aRv+B5yOEEx943lgXfgwUMTk7HCqsRikS4+INaSOto+3PrGEcqj3rLO5GEe+eQx/MPcVbrv+rLhxMP275rPyEHZcRGCz56Px5rAWUAlySEOuX/SuWDUGFQ0NYvoqIPmeTXgAtugCZU9m9mEupfBePiIUUOSOP/DmTJF5O2qxNu0BHtB/c7eYuTLGdEMLskNXYBYlXp/tE2cliBkL4QaM84sNXV5tsSrLfv4hqf22hk+zjwCVsjc5DWBCBzunpc2SDizNcGXyI2LX72w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  91.26.50.189) smtp.rcpttodomain=kernel.org smtp.mailfrom=phytec.de;
  dmarc=fail (p=quarantine sp=quarantine pct=100) action=quarantine
@@ -63,18 +63,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BCdjgplvnntCIMleqKrXPVMBA0+gSJgEFo/7Vd6AFzI=;
- b=n9XX0JdPekOTtQFL3M64hEl5xBkcvAH03ZtaMAOVtHpXpBKTV1bhoVrzbsY5T1LTuFXRkIurILQE0l2ClO5zPo6J8eDuMWsmPI02kQOqz69vMuM98eZxOHDvNomd9MxVIecWUD4ClRc+p8/HiYWxYu48DfdTP1LywG6OWNAn92zZqxrfqJB3YvRiuTUkj/0ybQp+tAi0rvkIgKRIQ5BXBa84/GR3c59Yrt3WlSPZP+QvvJTk09WNw8s0l/NMG3fV09aEW7ZZ5Dzu8Y6rx6Vz7hGOuPIaii4URRmFF5NijFwZBm87/3/WjAF58nYuuL6OJsJFYWYX0yKT7UfgLz2Y6w==
-Received: from DUZPR01CA0217.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b4::11) by AM9P195MB0919.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:20b:1fa::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 17:51:41 +0000
+ bh=R9oqPZsSrXlL4VMI8sNk87y5Lu6nQkwjhk3beWg5Vcc=;
+ b=O4eLMmQJg+SWgk9xs8YWOaqssHBOYudfVLFk93MyyTqmQolyR1gvEY1rAZxoMQLn9ZOKIX4QQi5dygwCEjC0ZwZv4Z4YksrjQFxGnBd1vnCK0DcymyAJK5MFYtir//diAyR/JRBGAvf9KWL2BhElgDzSuhna57QO76GIjESnrA3tuud2kMRz8HLsgqN1qSToNt9Kg7ibqIZJ6UoucVA/uFmcwnt3DC1dJUytFubHJBM4w9B/fidIpAeB2I3bj9TPIf+39+Ki8oZke2XiPKHR9k1Xc8soanP6WAuWHaVWrOjAwVq+jQodJvzcD1ucx4yiL35jtuppj14BKf5s9akCqw==
+Received: from DUZPR01CA0224.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b4::20) by MI9P195MB470791.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:290:b5::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 17:51:43 +0000
 Received: from DB1PEPF000509E3.eurprd03.prod.outlook.com
- (2603:10a6:10:4b4:cafe::2d) by DUZPR01CA0217.outlook.office365.com
- (2603:10a6:10:4b4::11) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10a6:10:4b4:cafe::4e) by DUZPR01CA0224.outlook.office365.com
+ (2603:10a6:10:4b4::20) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 17:51:41 +0000
+ Dec 2026 17:51:42 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 91.26.50.189) smtp.mailfrom=phytec.de; dkim=none (message not signed)
  header.d=none;dmarc=fail action=quarantine header.from=phytec.de;
@@ -84,15 +84,15 @@ Received-SPF: Fail (protection.outlook.com: domain of phytec.de does not
 Received: from Postix.phytec.de (91.26.50.189) by
  DB1PEPF000509E3.mail.protection.outlook.com (10.167.242.53) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:51:41 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:51:42 +0000
 Received: from llp-hahn.hahn.test (172.25.39.126) by Postix.phytec.de
  (172.25.0.11) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 18:51:38 +0100
+ 2026 18:51:39 +0100
 From: Benjamin Hahn <B.Hahn@phytec.de>
-Date: Thu, 3 Dec 2026 18:51:22 +0100
-Subject: [PATCH v4 3/6] arm64: dts: imx95-phyflex-fpsc-g-som: Add temp
- sensor overlay
+Date: Thu, 3 Dec 2026 18:51:25 +0100
+Subject: [PATCH v4 6/6] dt-bindings: arm: fsl: remove outdated PHYTEC
+ i.MX95 FPSC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,7 +104,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-wip-bhahn-imx95_upstreaming-v4-3-c5e940fb8e1a@phytec.de>
+Message-ID: <20261203-wip-bhahn-imx95_upstreaming-v4-6-c5e940fb8e1a@phytec.de>
 References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
 In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -114,99 +114,81 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Yannic Moog <y.moog@phytec.de>
 CC: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
-	<upstream@lists.phytec.de>, Benjamin Hahn <B.Hahn@phytec.de>
+	<upstream@lists.phytec.de>, Benjamin Hahn <B.Hahn@phytec.de>, Conor Dooley
+	<conor.dooley@microchip.com>
 X-Mailer: b4 0.16.1-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320290; l=1783;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320290; l=1635;
  i=B.Hahn@phytec.de; s=20240126; h=from:subject:message-id;
- bh=jLpMz6a+C95A1GqF/LIyoYvyTXsz02i9Sxy9ooGwPs0=;
- b=vgNr69R0G6wj76nt2j66huTyK36KnQOT/hJSdv0SG1j+xZvms5EMVcJy9SCCQ+k3uwvyDDZgS
- 26vifCeA977Ck1FfgYFvXhmo427ETLAJgEzD8AjaAw6A/5ydSqF/Q9f
+ bh=0/c2I/TD30KD+sWSuZkQ55WEbbBNvUKzudOn69lzXKQ=;
+ b=ZZjdMIuPx/lr5C5N5YUf99b75q3+GLMXrV6CPNwXJUbcrj6fRaXM7iqWCTG2i+a7Pf0HfgSOA
+ +4H4+3c9unNB9fWOwiO3pNyavWKqS2pk9cA4w3xdZYRleZm1n1ZrrOm
 X-Developer-Key: i=B.Hahn@phytec.de; a=ed25519;
  pk=r04clMulHz6S6js6elPBA+U+zVdDAqJyEyoNd8I3pSw=
 X-ClientProxiedBy: Postix.phytec.de (172.25.0.11) To Postix.phytec.de
  (172.25.0.11)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509E3:EE_|AM9P195MB0919:EE_
-X-MS-Office365-Filtering-Correlation-Id: bcc3197b-2b97-4a20-1dec-08df51661640
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509E3:EE_|MI9P195MB470791:EE_
+X-MS-Office365-Filtering-Correlation-Id: e43a34e2-ca90-4e02-c7a0-08df51661730
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261102123227099003|261022075727099003|261021121427099003|261026121527099003|261021123027099003|261009223027099003|22082099003|18002099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	bRIzap+zZg6nsIKeHbS5u6yI+66JmfyQ38k0VoqHG5fUuKeaLwuES/22K852dEYsmPltGpgCRFHoswjjae4/nJ+TuLig9zA/3jrHPO2i/G4YXAUT5XfqT7RJKvnmfBmrpFp23yDl0l4kQTtPphQdIVrrFZfkLJAjlrJBH+GwG6rqlp3OihK8S214rED37WMGtGXm0Xc1nItFOkIi53TjaLnU9i4eZfCmnn7usruEBtaKrooesWConzP6pm/ZdJw2VGWmWIuwtPFwm0DpD1cB1S9493bSNiGw6p8qevaef3wG3PIzQC85UZWOLPpnvfihs+PMhUUJSlqKiw9ggnnC2glghqfF8IQDVB0DpQZAhkvuAmHqoNmfPkEBPnJJlSvxbMAFr2sX4TdwkM/adzWPLSyXjh4EA/EV4TrZUIlCoMOS2+MMbpQKgIK9eeOnwkmK1rjy4k4C3VieIe0bRJrQFDjssLEUSEu+650dwwlKHPDbTlFx1kxjZALM06pATgJOx4ikxkgoIPq1Ry4CRsS10HYMnO3+4BxTzy5Bqxmtr6aLjXXoFZvo9gejfeDA7/lOi4w8UhynobK9TZcrf2R13LW4GcY/hx4cEKBKrHI/VPNaSfQWn9FDLDHAVLjd3wm+eUvqbWUVgL0OWlOMCcdNGvZcmmxG6ww3EqHL/RuSprJ+aOVJeSEBmHLmV8xthydB0ev6haGB6qy43uQ79EuVSQ==
+	4jhHpYQ6VUspUuYJL3hUJaZIMpR9eTfX4cv0K4+NfqIkpMzTRxHRyp/uXf2Y+vw6rs+KU7FoMkPCeU+I3RAmIvsLMm/i5cflJ+MAV80Ibkkut2ZwjW4VH5m2+iJyH8tPw5mkFqsmXWhMJ4aOpVLsXzwM9g7Gw+5eygLOX+MJ5PrrSdJ3iFPx9xSq5byytYytpXQBxeEc/F+iAi3LyL47BsTGcB7C/AXamL4ETTIiw79Rj3GS0u6BUFKmhwkWNeFzDd1hQvi9bsTWiK5z/BQq5Mbx6PdXuynSc3rgcL3zvhjvn+tU1JBmcjfh1SXx9uyuZWwCpyvH5/Hs9f5tmowxFvQLNax/ywFNzkzC/OwvYgquJn2159bYKEgMxw+reQx1/ulH+JxtsjR3imdO3HJ7VNh7jQMcd16UO4D8a28CTF1MPyRuETWb5Y5I7mhCWYYAVX1KMwrJWl9vmuS6jhdP5Mct8jifBmIgx3W3m6gbt1Yrxw4HosNvak8B7D9YfSRbD1M0bZNhoLY7f/f9laQtTxxE3ICyTp7CHhAe+eg0MH5U5jcgMc2VJnivyiTfH9K/y8Z6wXJSlUEzb18C0y2MLNedgaOIbWNat/ss5CTOyFoXbCnCskkseHfSoEKzUThqWhEkl0r29azf2RlSHr0Fl63QtyLeAIVRcFmK2G+JSr3MWXlFO/FI7EV5YDQwMz+2IRhs/4H96WKfyaLQ6xPMZA==
 X-Forefront-Antispam-Report:
-	CIP:91.26.50.189;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:Postix.phytec.de;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1102;
+	CIP:91.26.50.189;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:Postix.phytec.de;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261021121427099003)(261026121527099003)(261021123027099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Lex0/C7ew1VglugD9JTe345Jf6Pa09al53zQ/71qwKGr8RDJfMhvQ6kNTPTl3NaecmHfs6gv7CA4f7OxbYaFJlENLniAWyTvbdt3zJud6bIAIX6Gdx50Gq5/TsaCaxRLKmH5/GQu8cvl5S/KbSue0q0iXpPHB//UYT7eibh+tbs9cziWMId6RP03XJmr+s/hGIINA9oI58H/rKlAGcF50tyqOvf5DmoyMU8plhBhuACS38/FCZ537XlefdLc/kezLjUEbC2KIYMNog1pLvNfzYOupw83q5BsFVqqHUs506UCq0NYETc7TPXB/OfEsV8ea8rzT3kkJNqY8pOsGi/P5aUnREPD57tOFpCaIpLUZ5rpDuAC9mTwanIebNh+rQf+x5/V3m8hvI5WknkZNH7mnzXmbC+NZo1OTTknkt/+adqp576a3fB5IS+9CWabR91X
+	Aid0O5rZ2BY4UUIpzOb/XNhQJPKUwfs+k0zu2zcRqZEeGzY4eOa9Ee72e/M50vZzXAXhRVc20yL0UtGaykHpdxFY1TGOHdYDLp9AkjODlvz8hgyGQEIgXpi4jkaoXRgqhsaEREKvKMPHg2dzAuW1ALeUh5pr7cCZXGk4RlqNCmcIbJEoVbF2lHSJLFxvzhFwZiWueuKzrdf4IdSILf1//geCuNcYhQo9Cq/UPoewfLhV9eMi2hxaF7DlaEOUXKnBciyNtnp9mgGBADGzOr/ypC/W21LEosedM/CVgS2ufSOe4/hiDicrf7jV+s+XrdqXVpn8Wg2p8ByOnKlBmWNNcKeYhwYw2iRQnXieGWeVOz54h0uhKjkafrB6ksjDd2AcU9ylv1PKtReX+HxL8WY+YDy4f9hM432jFpo6OscBFqk32dby9Gjb/cK1lOHWypa+
 X-OriginatorOrg: phytec.de
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:51:41.0977
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:51:42.6739
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bcc3197b-2b97-4a20-1dec-08df51661640
+X-MS-Exchange-CrossTenant-Network-Message-Id: e43a34e2-ca90-4e02-c7a0-08df51661730
 X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e609157c-80e2-446d-9be3-9c99c2399d29;Ip=[91.26.50.189];Helo=[Postix.phytec.de]
 X-MS-Exchange-CrossTenant-AuthSource:
 	DB1PEPF000509E3.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P195MB0919
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9P195MB470791
 
-Add overlay for SoM temperature sensors. They are optional and will not
-be populated on every SoM.
+Remove the "phytec,imx95-libra-rdk-fpsc" and "phytec,imx95-phycore-fpsc"
+compatibles from the fsl.yaml schema. They were used only by the Alpha
+hardware version of the Libra RDK (1618.0) and phyCORE-i.MX 95 FPSC SoM
+(1620.1) built on i.MX95 silicon revision A1. That hardware is EOL and
+it is superseded by the phyFLEX-i.MX 95 Libra RDK (1618.2) and the
+phyFLEX-i.MX 95 FPSC-Gamma SoM (1620.3), which use the
+"phytec,imx95-phyflex-libra-rdk" and "phytec,imx95-phyflex-fpsc-g"
+compatibles.
 
+The corresponding devicetree sources are removed in the preceding
+"dts: imx95-libra-rdk-fpsc: remove devicetree for old Libra" commit.
+
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Benjamin Hahn <B.Hahn@phytec.de>
 ---
- arch/arm64/boot/dts/freescale/Makefile             |  5 +++++
- .../imx95-phyflex-fpsc-g-som-temperature.dtso      | 23 ++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
+ Documentation/devicetree/bindings/arm/fsl.yaml | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index 5237daaae1f0..999daa0dbf1c 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -1132,7 +1132,12 @@ imx95-19x19-evk-pcie1-ep-dtbs += imx95-19x19-evk.dtb imx-pcie1-ep.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-pcie0-ep.dtb imx95-19x19-evk-pcie1-ep.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-libra-rdk-fpsc.dtb
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index 8bbc4b6da3f6..ec0ef6d1f772 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -1626,13 +1626,6 @@ properties:
+           - const: adlink,lec-imx95           # LEC-iMX95 SMARC module
+           - const: fsl,imx95
  
-+imx95-phyflex-fpsc-g-som-temperature-dtbs := \
-+			  imx95-phyflex-libra-rdk.dtb \
-+			  imx95-phyflex-fpsc-g-som-temperature.dtbo
-+
- dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-fpsc-g-som-temperature.dtb
- 
- dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-evk.dtb
- 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som-temperature.dtso b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som-temperature.dtso
-new file mode 100644
-index 000000000000..84afe1ff9f06
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som-temperature.dtso
-@@ -0,0 +1,23 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2026 PHYTEC Messtechnik GmbH
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+&dram_sense {
-+	status = "okay";
-+};
-+
-+&emmc_sense {
-+	status = "okay";
-+};
-+
-+&ethphy_sense {
-+	status = "okay";
-+};
-+
-+&pmic_sense {
-+	status = "okay";
-+};
+-      - description: PHYTEC i.MX 95 FPSC based Boards
+-        items:
+-          - enum:
+-              - phytec,imx95-libra-rdk-fpsc   # Libra-i.MX 95 FPSC
+-          - const: phytec,imx95-phycore-fpsc  # phyCORE-i.MX 95 FPSC
+-          - const: fsl,imx95
+-
+       - description: PHYTEC phyFLEX-i.MX95 FPSC-Gamma SoM based boards
+         items:
+           - enum:
 
 -- 
 2.53.0
