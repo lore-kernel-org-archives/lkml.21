@@ -1,103 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299747;
-	b=XK5G1Resqk/yJwmanP2R3D4KDAaF0Fv6WT2F+/19BVftiylU0EbIMWtz3qdPKhVpT4uB
-	 EkGX7H1FruqtuHkCGSV6ij+NXqqx0o5UF70iM+Z1lFoajiFMGlW1CUxteukdQYyhbrXG3
-	 iBsCmXNB7RxfMzRgDLZ9rYAvHIfxNOe1Kp25pPWvjoEqM+6S2Pc5MQ22uedTTyglcgQyF
-	 3/rQXTKOFy5gO0ziio9zwbId9abMscBstB5Jdj/vizDCzb4SUIZA/sMe2/0AoNYuz7gYe
-	 UynFetKzi53oinim3lvrmhX0ekDBjdisZLxf1VfUYpWAffKd0fGCytRmfoYZSptr1jQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299747;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WtOtSd2PpoxQhjUiad4SwV8npJrct9XbumcGKPBDC5U=;
-	b=QcxolUXhA4t8lAlxcEtujpJ0Scd17C/Ezm1ebF9XrjelvoCiInsWCZ2FoM235sNDO7MT
-	 r+4Od/nqBaA1j19Cnjq8EUReqsphz2Pahwpy0gRY1cMFqUEubrHoITOa/lbB9Vx7OyKTe
-	 0nqK8okvkHb0nzjiCgREFfC6gqo6vgFYEIgM1+RHaM+iuCCZGHhpgaFK+A7r+Lp9ipGoH
-	 mXjrL22z36YAr8HncysBdNXlfGiogjrYIe3ow0Lhe8YsVq0ZedBZPsAPhIb5GhirgSZLD
-	 Ai6gKNHY59pbam+8R7b7OTJzkdp4q0lKiKY75p6dR7yaOyX8uC/UjxK2hNl2J5TNG3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkejooNb;
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299781;
+	b=Js2M3Na/s9alCPgORQomhTC6wrglsFgvD0QspwglgHhJiZPPu++QHTwHW5teNcC4OOIX
+	 Wp3IcG1QXBq1h3HIb1pYxw0q+OCHjZLE2Yo0RcI3k/xAIePis/2I4MqTMZuwg9hXAUfQn
+	 PkuVI//zARvJLEO3A7YpMmOz3Ci8ciLedM/Rkldp4UUig+Qi20XsF/WwucYzJgBB2lJmd
+	 pW7PwLMqDqEb+4jVpEoxBDBgiZhSDM/TgDVSo60xDRCSsJK8UPZOw+0lOdipuqxSNvkk6
+	 JyujX/KnR4nLao180oZqrLNaGv9RnNBhQH8eVWQmILbZEuSvdqEOZ/+KxuaRmt+Mdiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299781;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=GZeC18spuOZqt+4DU/oSjrm3LINVr9EufOAcazIKnV0=;
+	b=INM5RCxfFb4r6nLBuEB/pES3T8x/DR1PpE4zps3OiNQIbkJXP3m8ysJpoQ/+7y8KhzST
+	 T6P9b1pa9YcA1YEVRVgAwaU+aPiIqHEAwGMymd7vN2trEqH//6P5rp4RYMZfp7/pKLgT1
+	 Kw7F9F+1V/L8VIfVBzWFC0NZ7jY6xsc/WK3tEXhzlNp3+cF62TVPgvvCnBu2eOz6VZGao
+	 HHr57uKiSENaFfIVpb7ZXLVgJQ5HUF44fLLahc9op1Th52ytkBJJvgeal/JUMizBqWzrp
+	 EF80hozXfKvZW6wqi5L9DtsSZaRHSksNat2qTtKTLru4MDxIl4DhjyBdXWuIsA0Mgjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oaqHy0sc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.52
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012052.outbound.protection.outlook.com [52.101.48.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A93606AA61
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A93606AA61
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8B2606A6BD;
+	Thu,  3 Dec 2026 12:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8B2606A6BD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkejooNb
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso11520148c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:09:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299746; x=1796904546; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WtOtSd2PpoxQhjUiad4SwV8npJrct9XbumcGKPBDC5U=;
-        b=mkejooNbhVipHfsEPX9Wc6bDrq3w1+QY5h2ccXhk3gOpArQ4dO84XaJQb+V2f8Lr8Y
-         o9trThjpgfJjDaH5gjNqLXLXnGuLNmjK8xT2Cje+8mSfhUBMr3EqB2wQycH2GUf187u1
-         BNeaWSpFb/7iFknrQs+zaGlC/PPD/8nWvr5H2o82KLJT+3ORCPllZH1M2EmjvMYDyfM6
-         0pKWv8WWQmYIH3ntyusZ2J53lVBI2ldjmknx4JNlKW/X4NbonB07kLdqvHhKOsRAjkou
-         7a1cJMQoF91patWlD3a/69mDRO3Zf32iyqx01eKHr50YKXCZ8Ug8Lr9NYan07Bkh6sBZ
-         /Bzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299746; x=1796904546;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WtOtSd2PpoxQhjUiad4SwV8npJrct9XbumcGKPBDC5U=;
-        b=ArgKn2qxQiKsg8Ig1W6wd6K9DlTLOHJnmyaG+xKblv1WOJXk6ZMMkqRCcQZ1rXEAPi
-         xjqmJpCuTbpfDstrP1XV+PUQPE/KKQUrVkae1vFZRjIqkZJ7ShixTQPn5VbQpbdecA4H
-         8HNzhiknUxiPi/vwMveZehchI53RU0l5Ka15NMTvP2yviJl6kF9CxJ4EYMHGsyByaLs7
-         GlQGY6C7xAOXY883T2cm826IBmtopQrMIhSrQRNldIXAMarnorNwXCQIFc+zD1Y9W84M
-         7HrmMlIB1Pm38RAB75gVUdHulgSSskE7PFpn7dEnfZwT9PKAhPtUAAfAFESTNw/wsf/K
-         FGjQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4oOPZmGLE5Sl3dOV4U/ljfOduTUhZ5ett6R2nZPDa30hprPnkhv8IOq6kbtXOYPDnQwozoifBVJ81qv8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++AqqpJpHQgjnWXsD463wyIJIxHTeC64/aU8oQQ+9CBz6gTxNc
-	Zlj69Vzc/SV6HPbD1e3TE7NJJuOGztig/TFxev6rMclusg8/WrsXjoef
-X-Gm-Gg: AZFdTZdw82XLmmWkHGvP7rygJv0oWbofAEov7zPHC/wJx7wZT5+e5XBZB7GC2BKofIK
-	LtucXa0Eda2GcU1jMHTy69SylTHGr4t3j3uh2eEQFevJsE/2vB7jwvvH0rQ771w7LCvMKYCRcXR
-	PusfM9RCXVDiN6YAQdw7tcDiRt6LxFqrBzNCMcaGavTOrjLZI/b4p0B4BfDiigKU099kdtuFYIP
-	foOEYFYu0LhPwLZiWt7sU1ODdKO1kOAWaRes3TTVn5DxH4yFbb1LBoRDkuiutzwPYr3bKYmzd9J
-	3DPIFjV1nar6SekNM3fKzwayrjQQUWJ6nSiKIgNL3mWmkc7DDJ8lqZzP2L7io6OLtBBL3SfmNo/
-	Ca+IVJxbmXBziIJbz+EtIJxQVm9CwGJpSPRv4sqAhNtCOqaSvlDmvuO4SZ6d8kzgLyhvBmRXMTM
-	nKCi4KYxh3zyYzvrvAln+qHcSyCvhLikaAocJAe3X4py5YioZlGAVQrwHyMztarC3U6hyDl+RCq
-	ojWVk57bk7aQnG6QKsvhq+CghsYhT1BrK4DVHWetrGi1WLubw6ECUEC3dkcT14tihyRRMnsnbUs
-	gbaM0lfLNgt/nOJ0+o109s9K5AQH
-X-Received: by 2002:a05:701a:cccd:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5568234c2mr42304371c88.1.1796299745729;
-        Thu, 03 Dec 2026 04:09:05 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm101600588c88.12.2026.12.03.04.09.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:09:05 -0800 (PST)
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org,
-	vishnuocv@gmail.com,
-	vsankar@lenovo.com,
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
-Date: Thu,  3 Dec 2026 20:06:58 +0800
-Message-ID: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oaqHy0sc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oa3kRFnESku/DPWmhDI95meUfZ94a3+7qMsLPpbDkdMveZ0lkyAyW1Afzrnv5bsy0wy384vFU187AwkPWsEoQRRa9IVtJHCBLzyqWPJR7WM8eXfsAEyLu3o5BOM+ut7ryIV1Prr9vyykHBeUZFnFMgXGndYejcI7qG3/gwKVhficSinQniJvNXxvE7ehDJoJn+5Vxto/J+zaC5YjLBy1mvwMY36/K+IYwJnT3L0ge2k58rZA3edYIU0cODbVeIxOmH8VwZG3W0fdKx/qdXVfk6JMhD0EKUD8iCzVic82upO9Iuj+XVOOcbQeMhoLlS8DkVeU4vCmAJp2llYCbo9E6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GZeC18spuOZqt+4DU/oSjrm3LINVr9EufOAcazIKnV0=;
+ b=aY3nWlMfbmxxg1tdGhU8Zu/AHmsqcUSJDlVk5+YM05PV+DiymDFYak4LGSHnMr1P1TiJkfeiGO34kuIWRW37torat4g/TqQ26GxdMSHvWakBFXIeWy1NOB53S91xl6glfwpYNDUpHogPjEfSxjsDQIKKAgZQLG5y5c3mRrho136HY81ymT/Tgi6DK6GpB5CNxnoA+TQU0Vj9FtJQYz7Z7FyrIQbm33HPPQYoPUzqjM8X8Fhv82jaRyImhhgk4EuXvw0Sg6auYe6qqIbcBI28Da7oGDC679/cQDgW+l3qiaVGy9Y/w23IoAlbSOLi4Rdr6CEsLNIgpFMG3LUF9tLPzA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GZeC18spuOZqt+4DU/oSjrm3LINVr9EufOAcazIKnV0=;
+ b=oaqHy0scrgPZP81I1hgfRd0l63DAkdhup96EGkOdX/Mcp5I+L4zbvLhcEbE3vlQ77g9Ela/qacC3h4+ozpEHSZOqt13SzLvJK5gsZLoZvxNHywzW93HaWKj8H59QAvYvsc999sYOnLtiVuNmZ4kcqEP+4Dy7pNRQ3fFvJv0yXKal2Zpu9onVw6ppHF7kmwMx8VWSP5PJL8T00nMh2X3tplagvZA1b2QRlJnKSYjO8Y29KAxk1d7qv9BnFPeS20gv63MZ7iUkO4sBpf+r7gJ3IMfxw5u7Th/gN84zvD7bzaKUSXDki+4IHisMpMAtc/u5yDZxSrdaANgNVDm1GYxqtQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
+ by LV2PR12MB999073.namprd12.prod.outlook.com (2603:10b6:408:352::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 12:09:38 +0000
+Received: from PH7PR12MB6858.namprd12.prod.outlook.com
+ ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
+ ([fe80::a550:dbcf:2fcf:463d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 12:09:38 +0000
+From: Alexandre Courbot <acourbot@nvidia.com>
+Date: Thu, 03 Dec 2026 21:09:18 +0900
+Subject: [PATCH 01/15] gpu: nova-core: gsp: nvkv: add const constructor for
+ Key
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-b4-r000-switch-v1-1-b1463ec6dae2@nvidia.com>
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+In-Reply-To: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ Alok Kumar <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexandre Courbot <acourbot@nvidia.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: TY4PR01CA0047.jpnprd01.prod.outlook.com
+ (2603:1096:405:372::7) To PH7PR12MB6858.namprd12.prod.outlook.com
+ (2603:10b6:510:1b4::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,102 +116,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|LV2PR12MB999073:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05de52a0-8b36-4367-c019-08df51364d90
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|7416014|376014|22082099003|18002099003|921020|56012099006|10067099003|261021123027099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	z7g31PwaTnJrYdt2kphg5VpuAFkJnvN1RWDia6uk+YJnwl+JfgI9eO4jT73dv3YrRDflc587/DjgBkP/vrz/G9op6aeACZ3cAE6xntO0DMFNcEOdNmokqhREQVD97SsaGJR7QQcHP+60A3cgwXn6CCMYoqU7oH5rBHo8SLkVfsha/Xfg5RoEQz6OClNauX9PavowSrqUIPHAEgViIUUxPOrvzywLAVRZzEdalnyxu31b5DKZHmKTv+DOCfWRKWLiKwOVCGj8mHsc5KeLxGAe/J6vpGM/ethxJYWHtE42JcnG7izI9dAE/mMQ944Azp37xT3JffXlIiVBGV1AKN14hm4penzHeLYZTzDx6mPeFDQ88RD3qhlD+8W0l21abjkTH9lloQAW/MJMF7lVYTwriv/i/nx24SyS+nZxg1T7z1QsRMOcHhwmpnWc/D6fAS/KVY+17xZpCyQifldYe3dhTcaliE9bhKNU1kRHx5IiHx8hW+C1zTvwOcFw8ZIMHwx3WPeFVPQyH7LcuUGgewxBtPVSVq+Wq9/PcAtDQ2tSDCQZCo1xRad1WdGzw6hhFsOeEqbE8FDdnWu2TDTR+kw7RBDA3awhaGLL758daIkd7UQzKCzans+X/kDgKDPzIYYVtlC9tSDbnx8Npyb5GYw379uZWfTAtGE1pHLz83x0hh11F9tbfP+y44fhpum3VJlAdfSH+yM1OVlPKozRSRu/kw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB6858.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(7416014)(376014)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aTUwYm9rQzhocGJnbGsyRmlQQ29PWGdZbVFNdWhHZmVUUUd2bWZ0bG90akVQ?=
+ =?utf-8?B?TTUwcWplclk2emxqL29aMFo0bHpGL2cvclJYbFF2VFZrT1VOS2thK3hpK3c2?=
+ =?utf-8?B?QmtJaHJhWDVla0JMQzJrNGhqNkJKcEpEYnE5VEs5Wjc0dWlNdXI3RTVRZlRJ?=
+ =?utf-8?B?dTlmU2FqcDZNMk9SNG5VcE5vd0NhUHo5bXpRclY2c2ZYdThwTWVoN3EvRDQv?=
+ =?utf-8?B?YUsvblJ0UVhYUERtK3IzRmprVXVCM1JsY3hmYmFnenFESmJxRHZIUnN4OG5P?=
+ =?utf-8?B?NFZWcHpidGwxU3laREJlM3hoSHRMUTc2dXIrSVgzdHR3bktNY3AvL0tNMzFx?=
+ =?utf-8?B?a1Y4eFRQWXNyYUJXTEdtZlEzVElYYThsTnpNV29EL3ByUnRoOElLc0hWVnMw?=
+ =?utf-8?B?YjRCRTZmYmFDYk9SVnNJTjNDTWxZb3NSaW1mY0NzMjhlNGl6NnF3NGlsRlBz?=
+ =?utf-8?B?amhFODVFRzhiWkRMTWYxaU8ya0FKTEY0VGZ6NFBvREZsT0RVbEQ3WWdubUh6?=
+ =?utf-8?B?dkcxcU4yM1hxUkllMURLeG9SeXBET29vRGdQa3V4b2FLd0Jodk5zaHluTURy?=
+ =?utf-8?B?NjVjWm50dGRrQ0F3RW4rYUZjUlkzcVRQdklMSDJHZHg0K1lhdmM1clZtQ3p6?=
+ =?utf-8?B?Sm9HK0ZvYk1wL0MwZUZOZ2pYMnFYMWdLYklzRm93M1pERzdqc3FFME5PeVNX?=
+ =?utf-8?B?dFl2VjJReHczOGMzd3JGOEpvZ3JiRXByaVlIbmdzQ1MxMEZFd0RIUUpFMG4w?=
+ =?utf-8?B?QlRrN1grSkM3LzI5dFFQcHRTOTVxNFVHYm5zaWF3UWJOVE94TzQwSkxPajJ2?=
+ =?utf-8?B?UmRYczhseGM3eEFkMWxPbzg1YWVsazc3MFVvU0xxZnIyYlUwamt0L2YwYzRn?=
+ =?utf-8?B?Ujk1UGI2QTRuVm1ueFJMcGliWWI4ZjFSL2xCOFBnUW00Sm1JcE5ZaXFoRzNN?=
+ =?utf-8?B?VnFkNWxvc09LK201V1hxTE8yUzl0U3Z4V2RYNHdaeTMzTHhuYXVEMEdmQzFN?=
+ =?utf-8?B?am9jbExRQnRzcFJqa2pRT0ZYbFhvNFFqazkyMUlrd2MzL0pDQVhWd3FLOStJ?=
+ =?utf-8?B?dFlvTnhpZldxR3FiNUFPc3pYUVhFcGQ3bCtLeHBrWW5sOEFaM1c0U3ErZWlm?=
+ =?utf-8?B?VmVvK0U3VGFadjJHT1JKNEhHTnFUR1dKS2RNRnpSdm1JbEV4ai9kdm1LUHRu?=
+ =?utf-8?B?S2lGRnJWeFk5Y1EvVjJ3TkU4YllCTEpDYXprMVR6a3h3MGV6elZ5aTB1SlFO?=
+ =?utf-8?B?Q0lZelBwZ2IwbWRRUDhIZFVZbUViOGRtVW4xWG9sNENFRzlwbDNYdVZsQlZL?=
+ =?utf-8?B?RWtZVDFWcDFhQVZhOG1WUWpqNEVuQ1dJZ3YxcU1YNW14VXk3T1pScnF4a2pW?=
+ =?utf-8?B?QWg3TzJGZGdtVGZ3WmZFTkx4UDFwTDlpcE9sVTRqM1d0NGRmNUFtMS9TZGEr?=
+ =?utf-8?B?ZWI1bERYc2RaZEJ6NzBNM250UlQrZlEydStLN3YrWHFjejVDZzJMUS81bDUx?=
+ =?utf-8?B?RmhKcFhqR1J5N1NQQVJiZVJYN0kxcmMyZkh1QXhmNVhTc29jc3o4N1R1TUhp?=
+ =?utf-8?B?ejdEMXpxb3Z2RFFNNHZ0Wm5nZTQ4SGpnSHcxU1JKWXlmQTR1REhqQ0c4bFFo?=
+ =?utf-8?B?OWZySmlIb0IwNmVBT0dyTU92N0ExdnhGbFNRWEJQR2NlRFRsYUNQaXE2UGti?=
+ =?utf-8?B?akVCQjFPaTAyYSs5eUJOc0lmWU5Wb3oyWEhEamF5eXhTZlQwMC9CUENQZlhv?=
+ =?utf-8?B?RDlnWCthbXZsWU5YSGl1djAwZytuSlQrSU5jZkZPeXl1Q205VUVVVjhzaWN3?=
+ =?utf-8?B?clVsZVpGTTFIUU15K1NyTmRXcHJzRnIreHRMSVFSV0oxSVZub2UzSzFtdFMz?=
+ =?utf-8?B?S3kwSzdydTdXNjRYQ01hTVpSaVFaY0ZIbGF1REttWFVtTTVGUGtHeWVuak5O?=
+ =?utf-8?B?bFhTR1N4U3BWRFMxRFRPbXowWjhwYms4SHNvNjEzUzFVWmJHSGhpNFZaTnNn?=
+ =?utf-8?B?amRwY0UvSUdJdVZiMm5hSWZsWlh4Y0ZNUFlnZTNsaXF0NmZzQ1dSL0xoVmlu?=
+ =?utf-8?B?cnMza0llTEEwbVQwRXBZaHdyQWMrQW4xM3VQWWZva2EwbWUzMWNRTTlWbSth?=
+ =?utf-8?B?MlozVjZRNEV4ZlZRK01oSS9SdS9wM1dLVDRxZElZeVVKc0IwY3pnWUF1NGVy?=
+ =?utf-8?B?TUxad3hFOGtXVmF5RjZWMGdIc0Q4a2FrVmZYaGxoTHdjVGNZczVBWXd3OFNm?=
+ =?utf-8?B?eDdSaWJYeFh2VnN5aDRGN0dmRHM0bExiZGhzNCsrTVVLK1loanBOd2NySlo3?=
+ =?utf-8?B?MXhWdXViUmZMc25TMzZWQlNrdzF4d0VmTTErWS9pL045VEtOTTgyOHFpUTJ0?=
+ =?utf-8?Q?FvYN0aBn+xFDng1iOgCuq/Y3h2M02DcfpPZRbpehL+4Ui?=
+X-MS-Exchange-AntiSpam-MessageData-1: 1UuidzMkOz5spA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05de52a0-8b36-4367-c019-08df51364d90
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:09:38.3026
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1IWvDG2iw5ucoHS4p5G2O8S6Wr4bFWNvWM3eGOWVcoBHM6ygz2hLF/9Q6j9jTGhgHYt8CYufBwCx/bNdpbV7Tw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB999073
 
-Hi all,
+It is useful to be able to build keys as constants, which the `From`
+implementation does not allow. Add a const `new` constructor and use it
+where relevant.
 
-On supported ThinkPads, Fn+Space can select automatic keyboard
-backlight control.  This series exposes that mode through the private
-LED trigger "tpacpi-kbd-auto", following the hw control trigger
-framework and its ideapad-laptop example.  The first patch fixes an
-out-of-range brightness value that was reported to make UPower stop
-tracking hotkey changes on a ThinkPad X9-14 Gen 1.
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+---
+ drivers/gpu/nova-core/gsp/nvkv.rs | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-The patches:
+diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gsp/nvkv.rs
+index f81a9e60d89c..20015b5b0509 100644
+--- a/drivers/gpu/nova-core/gsp/nvkv.rs
++++ b/drivers/gpu/nova-core/gsp/nvkv.rs
+@@ -50,17 +50,22 @@ impl<T, const KEY_ID: KeyId, As> Key<T, KEY_ID, As> {
+     /// The maximum size in bytes we allow to materialize on the stack while
+     /// encoding or decoding a [`Key`]. This is checked at compile time.
+     const MAX_STACK_SIZE: usize = 32;
++
++    /// Create a new [`Key`] from `value`.
++    pub(crate) const fn new(value: T) -> Self {
++        Self(value, PhantomData)
++    }
+ }
+ 
+ impl<T, const KEY_ID: KeyId, As> From<T> for Key<T, KEY_ID, As> {
+     fn from(value: T) -> Self {
+-        Self(value, PhantomData)
++        Self::new(value)
+     }
+ }
+ 
+ impl<'a, T, const KEY_ID: KeyId, As, const N: usize> From<&'a [T; N]> for Key<&'a [T], KEY_ID, As> {
+     fn from(value: &'a [T; N]) -> Self {
+-        Self(&value[..], PhantomData)
++        Self::new(&value[..])
+     }
+ }
+ 
 
-  1/6  Report auto keyboard backlight mode as off          (stable)
-  2/6  Extract kbdlight notify helpers                  (refactor)
-  3/6  Don't poke keyboard backlight's LED core brightness (writes)
-  4/6  Restore keyboard backlight level ourselves       (sleep/wake)
-  5/6  Detect auto-mode capability via MLCG             (groundwork)
-  6/6  Add a keyboard backlight auto-mode trigger         (feature)
-
-A few notes on the design:
-
-- The auto mode is EC level 3 and not a brightness, so it is reported
-  as 0 to the LED core.  The trigger is registered when MLCG bit 20
-  says the EC supports the auto mode, and it is attached by default if
-  the EC is already in auto mode when the driver loads.
-
-- 4/6 drops kbdlight_suspend() and has kbdlight_resume() write the
-  cached EC level back on every model: with thinkpad_acpi unloaded,
-  the firmware turned the backlight off for s2idle and hibernation on
-  my machine, and the EC came back at its previous level after s2idle
-  and at 0 after hibernation.  No LED_SUSPENDED gate is kept: this LED
-  does not set LED_CORE_SUSPENDRESUME, and with the suspend callback
-  gone I do not see what would set the flag for it.  With 1/6 on its
-  own, a backlight that went to sleep in auto mode comes back off
-  after resume on kernels that still use the LED core suspend/resume
-  path; the rest of the series restores the level the EC had.
-
-- kbdlight_brightness now holds the raw EC level, including the auto
-  mode, rather than a brightness; a comment above the variable says
-  so, and the name is unchanged.
-
-Changes since v5:
-
-- 5/6 defines TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT with BIT(), as Ilpo
-  suggested; the name is kept.  No other code change, and the
-  Reviewed-by tags are unchanged.  Sent following Ilpo's suggestion on
-  the timing.
-
-Changes since v4, in short: 2/6 now contains the changes to the notify
-helpers that 4/6 used to make, 4/6 shrank accordingly, and 5/6 dropped
-a redundant comment.  Details are in the v5 thread:
-
-  https://lore.kernel.org/r/20261130131252.80436-1-kmatzkaczor244@gmail.com/
-
-Testing was done on a ThinkPad X1 Carbon Gen 14 (linux-next
-next-20261030): the software paths, the trigger following Fn+Space in
-and out of auto mode, and suspend/resume from manual levels and from
-auto mode.  S3-capable models and other models are still untested, and
-testing there would be very welcome.  One observation from testing
-with a desktop session: KDE's power management can write back the
-keyboard brightness it last knew about after resume, so a level
-written directly through sysfs may be replaced by it.  The series also
-applies cleanly to the current linux-next.
-
-The checkpatch.pl --strict warnings I see are for three commit IDs that
-are missing from my shallow clone.
-
-This series was developed with LLM assistance; I reviewed every design
-decision against the framework sources and validated the behavior on
-real hardware myself.
-
-Thank you all for your time and for the reviews of the earlier
-versions.
-
-Regards,
-Qiling Zhu
-
-Qiling Zhu (6):
-  platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as
-    off
-  platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
-  platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core
-    brightness
-  platform/x86: thinkpad_acpi: Restore keyboard backlight level
-    ourselves
-  platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
-  platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode
-    trigger
-
- drivers/platform/x86/lenovo/Kconfig         |   1 +
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 183 +++++++++++++++-----
- 2 files changed, 142 insertions(+), 42 deletions(-)
-
-
-base-commit: 7649ba73f9e7e1e04d0b46213e39c79ae09dd55c
 -- 
 2.56.1
 
