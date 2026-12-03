@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294555;
-	b=zTYKCAjnSyLeNqaRkzsC4KA9avIkFUTyvgg31t3uILl5M3lEDPxEvbrHUVF/iaK3UxAY
-	 7/HmuBSqRdwdStpz2MJkmTWN4maX6XZHI9Ec0nnrleb8+op7ebxp+OMx0x4Zun9fyyGBr
-	 tNzF9Tu09k4ROrHpjmw6Y2TcUqajforuTdRc3QbuPKnOdqD0LQJabZU3FDjWF96BANPDg
-	 rqdcghid20rxaVLbMB4mNQvO2phc1Oj9MOwangxjYEuyq6RzFV9xYYS+bfRDTFHahhWOQ
-	 ShTg1jzDeQ8fPtZ2qnTe1R7sKAazx6H2oCxXABGoKoeD10Hb8aT3iYnB1yAwvc0xsYQ==
+	t=1796294567;
+	b=brU0UFD8rCZZ3Mhl/mlQ5JtpJJjH2oAW0v11OfNugtAyClrlkWGWPnqhGdWuwh/k/3kt
+	 8TkZGDtmciDTcAxbcO2gdu5pgvaBGnIJZyjzMVZ2B1HHZpXJIqu88Ixc+bPrJKEsz3bmo
+	 MvFonA4ZMG1W/JF98LTessUOdwrfXcMN5pa10s+YXuwl8Y6Ck8h+c0MyA+OY0tg+K83Hn
+	 YNUjjWPdL4/mDsRjYODyM4GYp8LbHcV5ApG/OjxBIxGB9EOqWfaQau+9FI+NWWemfuzfg
+	 3X28wBgt/oRIeNUrG3/UL+aPGXkoZN5oUgJ7wVpGf7wDpZhqSJkhCQ9hUNWVxnkSCzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294555;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
-	b=nEXssiosoWdzbLTQlFkJyfN1jaIahCfhm48kYAKS9qrdo0vQijLUZL+w/bKQqbUNEipU
-	 Ac4wGkWw2zc3tfAdR18SoPx8m/PKQwGxWQhCCKqUL6toyDkYFGld5VuiHZLWIfA6Ud1rC
-	 BVs/1qMnqm7pSnUwofUjavN/2aPgb56ysHDa8R7E3wn5exv4kpYe/EwOxsLnQUCX/2hQo
-	 BIMjbIZQ3Ray00twhWFQek49XBwXx5xh4NrvEjz9OqdFOK2fOLo6ww0w7cFELIVisqm/P
-	 SMOO4MuBFB8A8aM0tRdKb3er4uMZUy60MPGX0f1T9N4O0mABqYIWPmYfMsBmgDmZniQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294567;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
+	b=P6iDPBpT+4/qi/8WX0tHMb7aL5/HxsS5GcgZhR/v4PxtfjqVmqFS0YM/OVw307WpBJm6
+	 l2X7KKNzIP+HWRhCpEOYeNUT5WQ+tQSZNZFSOOJujhoI9fh+gxA3u4nx2dkVZKa+pufbI
+	 mNDeDXBtf+wCHxeEe6wJR/aYixDDkYquiLYJMiVlYcek6SWlM2FXx1qGilndPbYz3mHVd
+	 jkfVJGN7Z3D//fSqHwXH0W5scJNWjTIa9KId7mDBo8GDZ/FyQ9lYQI/y+y0tXEleUBcCd
+	 0jXn61v/dMUYheYftBLXktDPdJw2Be/5+96ncVYCMjlcxdFALY9UOPi98Uy6eQIEBuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7a8qRsz;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89340606A322;
-	Thu,  3 Dec 2026 10:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7155606A337
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7155606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD85F1F000C1;
-	Thu,  3 Dec 2026 10:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294555;
-	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eFYys1lvAVoWQh0DNcC41VnMEUXND3T2A0/7nC4ezi3qPBGieW8PK10wikaLkbo14
-	 +sLbndsZz8dJlu0SpxbLnG8/k+IHMqjuzoU1QcYTSKIjsoXtZYIKdKrrTzToLw1/Lh
-	 Au40shBsYtOZyvetI4Iyg3fstPjXOMZtTB5EW1zS46HvpDb8uqVDFAVSyH+c52BkEj
-	 cviMvUTQt/z/+KtoFI1x2sjfXWeQ3WAmW2XXjueprzetGB/zzUlhZb2DLg6T2PBama
-	 bF8cN8BJYKfzGxrl0zZ1tL2rsm0HY99sgVc1TkmirQKX/Qpa2pw+pqWM+AKZxDCLgc
-	 fNZJFGd90yYxA==
-Message-ID: <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
-Date: Thu, 3 Dec 2026 11:42:20 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7a8qRsz
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2e9ae391a05so6202855ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:42:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796294566; x=1796899366; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
+        b=E7a8qRszUmLXtuicTgohQfO3sMCGyb7myf10UfipCHknV6zQfA5ilJz0qGpdmnH3mw
+         ReBc8w5z8PzyxDJseuJ72bvPye3vtuK+ue4vo9CsctArsaKCxwL5L7vN4c2oSUmhOkCx
+         zhDOo80Rn5bi0lbDxiC+7WBSv4HgeM9u16qKmBfCdvTRyOQnJA6cfbIMVq2oJ4Hdfrap
+         biQxcu3eKA1JZdDaDt1ooaBZsfy/Dxyl1iDYtfskbnyQlc/dcsS1iEyo3sZ/ns4D/u0t
+         FFj/uI/oAhjq7QA6YR4jMDhenlrJwrOHntF7tedkGV0pv6JJ9LB6iybmjIJH0Z5QxByC
+         FYmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294566; x=1796899366;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
+        b=kk2eGtrAIKG362yRJjSWzTvTBqmDy70+lj1pWCZ/2bE1YbWcPXPNeaIMc3agumT0vt
+         xSCrreoEu/x27341aFDP/rMwXPn3nTaUc3OZIUtwypR3PD6d6RE6DDE6MMKRFX7dQLCC
+         /vobtzjlFywOXseMSmuWtnAp06qdn4YmVcBSUMS3Erqyj3GqaXbUGhmkXJm2bzwfEBY7
+         VUGY5TrToAL3cFQlBwFg/HT8JuNm7IgPuNZ/jz/xIZJgUS2xnOm+mgcJugxzSAw3gBbm
+         WlhPi7ZpPbNEtxKKpLMKtsp5qeNhOXZ2h9Ohti5CWabMeBgy7bB3daDcFT980AnFYmGq
+         gfpA==
+X-Forwarded-Encrypted: i=1; AL+hErEP44tqe+uHghLBGphWkTZNjFOwnYXDYJa3ZwLfMgY4ZQafaqcLJE9sZZMjuCPlNFsKfgjMIQ3Gm+oMkeg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6SNpJ6urR8ahuEC2u/u9DmADNGCqVPMMB0I7EDVq6GBi8UsTM
+	8Kv8vxuH6Kr+bltIRMzA6Jfhfc+wOlYwcXTTCqm4ushBHVh9D8BgeME=
+X-Gm-Gg: AZFdTZd8TTHv3hpTU5x1hykIOpNCK7uWIrfQVM1HV7TIczC8xNQGJiDVuzVKETPE0J/
+	ZDGLKwCWkFIZKNxLT5Kla56LrgDB4dLKojc39XYZJFq78456OS1TltyAFPmdqwFJn07jcvPUpnG
+	yJTeob4Pr/1v8Ee8K2oLL0mMuh5ximkPSoHncPk9FVtAo+3td3Gz4ojUTxwm6ahUEO+t/fD0txP
+	wqCmHHy4n6yLy88pHFFSWBEv5+BGVTvuK2HrY7CIfK0LIZf2xaXVxAzvXGMkWRMjJleEc7tURAC
+	qXRnj39ZDPV8yuZ76NLM10lRFOk5ig2nVED97fOXFojCMKJd/DZo+Fj3dwbAt4Sj7CpmARLBqyo
+	CbOL1IKHGorszKsEnsgmUQzGkvKH3EsYSXbwshC12KtH5o4W3eDkThrl8CDiE1K8JH20+mJ0fUt
+	3mgGg152VxBJp7aJEtabw7nJyz8o7FzXO418KRp9t3pW84RKX/aXAmKJRvgDCOOc9I/zyxTW4Ph
+	887kpQnzrBj0C9agutkfxUHyfioQ3LZH0WHp163aiZBpKJCMHu6VIFXW26F6svOowM566MvPOCP
+	DQmMwQ+40ELbGcA6Pm8SMrxnZ/bji4CMzvDMSoV1Kzc5zUZxx2ggpmxal8pivyhFvyt1
+X-Received: by 2002:a17:902:f685:b0:2f1:3f2a:d2a8 with SMTP id d9443c01a7336-2f1970dbf05mr13669135ad.29.1796294565957;
+        Thu, 03 Dec 2026 02:42:45 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm60132705ad.36.2026.12.03.02.42.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 02:42:45 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI: mt7621: Release port reset controls on probe failure
+Date: Thu,  3 Dec 2026 18:42:38 +0800
+Message-ID: <rc-b1-20261110-vc-184-61b6257957f3@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,136 +106,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-Content-Language: fr
-To: Todd Bert Freed <toddfreed@meta.com>,
- Alexandre Cassen <acassen@corp.free.fr>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Todd, Alexandre,
+mt7621_pcie_parse_port() takes an exclusive reset control for each
+root port and adds the port to pcie->ports. If a later port then fails
+to parse, for instance because its PHY or reset GPIO returns
+-EPROBE_DEFER, mt7621_pcie_probe() returns without putting the reset
+controls of the ports already on the list. A failure of
+mt7621_pcie_register_host() returns without putting them as well.
 
-On 02/12/2026 20:34, Todd Bert Freed wrote:
->> FYI, this series is conflicting with the one from Alexandre:
->>
->> https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
->>
->> Especially in include/uapi/linux/pkt_cls.h.
->>
->> It would be good if you could sync to avoid such conflicts: for the
->> moment, the CI cannot validate both series at the same time. The same
->> conflict is visible in the IPRoute2 patches.
-> 
-> Thanks for the heads-up. I've applied both, and the two series are
-> compatible, and can be applied in either order. All of the conflicts
-> are additive.
-> 
-> Is there some kind of change I can make, that allows both to be
-> exercised in CI? I don't think so, but please let me know if so.
+On the next probe attempt, of_reset_control_get_exclusive() for an
+earlier port finds its reset control still acquired, warns and returns
+-EBUSY. mt7621_pcie_parse_port() only treats -EPROBE_DEFER as fatal, so
+probe continues with an error pointer as that port's reset control, and
+the later assert and deassert calls warn and fail.
 
-Thank you for having checked. The conflict I had was with Alexandre's
-patch 6/11 and your patch 7/12:
+Jump to remove_resets in both cases, as the mt7621_pcie_enable_ports()
+failure path already does.
 
- https://lore.kernel.org/20261122213200.3207385-7-acassen@corp.free.fr
- https://lore.kernel.org/20261124221758.3230929-8-toddfreed@meta.com
+Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controller driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Based on linux-next next-20261109 (630059a5a632).
+Compile-tested: arm64, GCC 14.2.0, W=1, CONFIG_PCIE_MT7621=y, COMPILE_TEST=y; baseline and patched pcie-mt7621.o, no new warnings.
+No hardware or runtime test was performed.
+Hit when a later root port's PHY or reset GPIO defers (or its DT node is malformed) after an earlier port took its reset, or when pci_host_probe() fails.
 
-You both adds entries in tcmsg in tc.yaml (which also caused conflicts
-in pkt_cls.h, visible on IPRoute2 side).
+Independent of Sreeraj S Kurup's "PCI: mt7621: Fix reset control leak on PHY initialization failure" (now in linux-next as db7c929526a3), which covers the mt7621_pcie_init_ports() path; this patch applies on top of it (checked against next-20261111).
 
-I understand it is not conflicting in a way that series are not
-compatible, but we still need to respect a certain order for the enum :)
+ drivers/pci/controller/pcie-mt7621.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-How do you want to solve that? I guess you both don't want to wait and
-are closed to the end? :)
+diff --git a/drivers/pci/controller/pcie-mt7621.c b/drivers/pci/controller/pcie-mt7621.c
+index 79f973f8a605..2e5f42cbefb0 100644
+--- a/drivers/pci/controller/pcie-mt7621.c
++++ b/drivers/pci/controller/pcie-mt7621.c
+@@ -495,7 +495,7 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
+ 	err = mt7621_pcie_parse_dt(pcie);
+ 	if (err) {
+ 		dev_err(dev, "parsing DT failed\n");
+-		return err;
++		goto remove_resets;
+ 	}
+ 
+ 	err = mt7621_pcie_init_ports(pcie);
+@@ -510,7 +510,11 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
+ 		goto remove_resets;
+ 	}
+ 
+-	return mt7621_pcie_register_host(bridge);
++	err = mt7621_pcie_register_host(bridge);
++	if (err)
++		goto remove_resets;
++
++	return 0;
+ 
+ remove_resets:
+ 	list_for_each_entry(port, &pcie->ports, list)
 
-Would it be OK if one sends a new version, and max a week later (or
-earlier if a new version is required -> use pw-bot), the other one sends
-his? That means I will have to update IPRoute2 each time, but that's OK
-if you ping me on time.
-
->> Before sending a new version, please ping me to know what to put in
->> place there.
-> 
-> Will do. There will be a v4 of this series in the next couple of days.
-
-Thanks! But in this case, let's already drop this series from PW to
-reduce the netdev maintainers queue:
-
-pw-bot: cr
-
-Cheers,
-Matt
+base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
