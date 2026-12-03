@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272683;
-	b=TCyUYikjsV00Z5A/OxFzz1/qSuypFOPvu6K3Pj/gaKQu/1xg8ocYzVRPIaMc7/O6S9vM
-	 rDIqQRuAljmjnpWbgldfJJdENAdi+E/OALf8EZw3nW5V3FsN/g2HajcvsIDOYhF/o29kd
-	 PGIlHczITV33iRA+RYzWPqaqu1gtszR1TKj9obNUYEJLNVftl44o2/Yue273P/aUloqtA
-	 tvh1AFQBSizKSUWbxSM8BOQpea5tvE277H9wuPjMEVLfRDkNOPBoidULCcwX0Tzjr+ZMw
-	 nNB8TFY012KQQ/juPemH6/Mv+DLZXBihrtMuGauY/m+7DEzj1bhgU0yPEsSqNBEkDDg==
+	t=1796272692;
+	b=Ute+cwM/NvfOuEeByxvC3D2+pUQ6oqNFTo1HGrRqfuVHjwqJDUWXREPVnDei1drPIsp5
+	 RrKdiV3+pu3JMiIW3Q19MDJZjdzwfqVIl+CuC1BTiNA26EbbRZhVMEUfP6h9Ve4DQ8PGj
+	 XE/LRj2kmFclPjxWNU5jHcLzyTDk1ltwmxtBqsSBNWGcmWVladBAIjNCCXYo4htxY0/Pt
+	 LWNncoTwdGT6G9G3cDf6YrdfQv0Z/6hPSParow6H0XASmdabYHPnFMDb9XRE6pu/zoQg/
+	 5b+DiwgRAJGQny5ONefmnf9/Ng0c7NuMZHEz0+2rSlpdIwv2mvsgLsZ+zMmR6kxAY2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272683;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VpOC0NDDv0+xxYb0i9hbwBNCAjmj6oZN/HC5Csxh7yg=;
-	b=tqO/TN5GRqaCLPEcUdvartKkK3PG2z/i9czb52ff1fKqNbUCltye3DQXjY2mjrTJKBR1
-	 9IEDKKaqlLYR5BWiqsSfybKIu+0A3HGYR1CXN5/u4zrcZbwAsj4lIjPYssvAlUokwV2Ni
-	 3n64O95pknB7ny3Hfz0/2Ha1iBmJdp25I2UyiQkgJ7QdBg8dpA6mQtdcPUO9h83IXbXj7
-	 Vf+nSnHoMnHG8wVwJEf8FLgc+Tz5MsYQWp9F/wzN7dMauzjXtItVSwiNKmUFcnYe2td0B
-	 Mehiv1bNUeyEZf0b+WjJYPfoXWz7+zYi/uvynlcEWNEjURlaXSmIbW+aOk30mIRxZCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272692;
+	h=DMARC-Filter:DKIM-Signature:EX-QQ-RecipientCnt:X-QQ-GoodBg:X-QQ-SSF:
+	 X-QQ-FEAT:X-QQ-BUSINESS-ORIGIN:X-QQ-Originating-IP:X-Originating-IP:
+	 X-QQ-STYLE:X-QQ-mid:From:To:Cc:Subject:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:X-Priority:Message-ID:X-QQ-MIME:
+	 X-Mailer:X-QQ-Mailer:References:In-Reply-To:X-QQ-ReplyHash:
+	 X-BIZMAIL-ID:X-Address-Ticket:X-QQ-SENDSIZE:Received:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=XdKhEKjjrWtM5Xj7mOpSBUzXkhGuKjDMx4x4hK3zB2g=;
+	b=r/4x8Rj+Oc67CHDP4YoDuUCyV2bO8IV6bvyPG1h5c08UocFgOX9ZW9z284mEOE2zRqKl
+	 IHVyXjXaL7x2Fjwipk1TlILO30RcEQ+6nRXdIBsNtHOk23ry9/C4FmLtflxyQ3ixRg7Xp
+	 ZI93aK29VZAfQibH3yAgjCaJBkeD4eLGIFSGi6YrZlIDXJ6dey8+DaCKkUozdUAUAr1hh
+	 gy3/9KGXFJj/94te7zN2EcmuzN2AH3J4JE85bxRNL0tfrR0sCe6ge0LRv+MVdtFW+oU0G
+	 GNkAGj5aXlvDThPWKQS7NnRZnYl+8RrtEFO9jWE1qYGLgVCKOSwp7HbSnkMeu/osYMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWl+JOq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=IhIp2fp4;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D9A606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEFB606A322;
+	Thu,  3 Dec 2026 04:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEFB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWl+JOq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6383B1F0089A
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:38:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272683;
-	bh=VpOC0NDDv0+xxYb0i9hbwBNCAjmj6oZN/HC5Csxh7yg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YkWl+JOqClI+dAK2bBUJNavQoez85O/4jbYcVeUNJEmkWuvrf7l15GRqAW1/Ysdli
-	 dExbgrRU1kBcvHu712xUTBR63atEO8EvkMqP/3TB40yTW7AM6D96CU/ADj+mXPMq8z
-	 OF3q97kZQnJQ4oPD3wSR018EUPB3JF9XuBkDWhUYiHujBpfp/WE21WU/AaKK1RnSNu
-	 iWuAeAIHkNaOIXJACj0n0Jne1tWhMq5nAk0XzB+h1GYjPg2nNsKcIPkuDqjILRVMLU
-	 ON7emgmggvNTi+dMFYsc7h7rZt8LsUlrxZALf8Xcq0Ez++DEV8xyy0S0M3wuD3ZtLt
-	 hFqgjPgqWfOig==
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9210f2622ccso147456226d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 20:38:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF42DBmrJgKGxNwj0rU6g2sjVuGZtdBdKVQ+QTyYgWiNbN2krJRvpSWpgtCkzvjIbPpsQgk3gP7oI7UHLg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dRUQgXxtxxrqlFFEjC4T4k5T1JlZyqzU8sz8iE9VmfoPhz0c3
-	85xgD9O9DJIT3dQt5S++Nx3YFB1uGLDlBiiFFvqmV31UaIQOS0jKaDNKbXv2ZE4Hb9tAhwQwIx0
-	xO33TkLGIkDpPmSrtTw4TjCapYgGWtpQ=
-X-Received: by 2002:a05:6214:2682:b0:91c:67a7:1373 with SMTP id
- 6a1803df08f44-92134b89818mr819596166d6.54.1796272682566; Wed, 02 Dec 2026
- 20:38:02 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=IhIp2fp4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796272631;
+	bh=XdKhEKjjrWtM5Xj7mOpSBUzXkhGuKjDMx4x4hK3zB2g=;
+	h=From:To:Subject:Mime-Version:Date:Message-ID;
+	b=IhIp2fp4GRHHZVIfHZArkCJkV0Do5ALD0ww22xHSCOEQ53AE0GxYGfFLoHkV+0T6z
+	 0i6XKmmnKLG400u/hOpTshBrHxWw1lNwgkk45JnwNt/zQ7r0iqIEx1Qk0BoKKIAfhG
+	 qxbS7e8wI3ZI2lMgbcFd0FhvdCQNdhlqAEnKqKEA=
+EX-QQ-RecipientCnt: 8
+X-QQ-GoodBg: 1
+X-QQ-SSF: 00400000000000F0
+X-QQ-FEAT: D4aqtcRDiqSlXlpbK7AkXTDcolCrkFqn3C7Hjr8FHuU=
+X-QQ-BUSINESS-ORIGIN: 2
+X-QQ-Originating-IP: D90ZmC6SYZY2yMAYTAILlT+WE6A7a89wpil15XCjTFo=
+X-QQ-STYLE: 
+X-QQ-mid: lv3gz7b-6t1796272629tf45ec07e
+From: "=?utf-8?B?5YWz5paH5rab?=" <guanwentao@uniontech.com>
+To: "=?utf-8?B?SmlheWkgWmhhbmc=?=" <zhangjiayi1014@gmail.com>, "=?utf-8?B?R3JlZyBLSA==?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>
+Cc: "=?utf-8?B?Sm9zaHVhIFJvZ2Vycw==?=" <linux@joshua.hu>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?c3l6Ym90KzA5OGNlZmMwOTExYzY4ZGI1ZGFi?=" <syzbot+098cefc0911c68db5dab@syzkaller.appspotmail.com>, "=?utf-8?B?c3l6a2FsbGVyLWJ1Z3M=?=" <syzkaller-bugs@googlegroups.com>
+Subject: Re:[PATCH 2/2] vt: let the console port hold a reference to its tty
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,94 +63,125 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261125-fix-mglru-kswapd-age-v2-1-4cc37437af9b@tencent.com>
- <CAGsJ_4z-UdXQg0LYqymEZdoHALPmAZC7eGcXbGad6f0sdjmkcw@mail.gmail.com> <axCkraL5KIE_1bl0@chrisdown.name>
-In-Reply-To: <axCkraL5KIE_1bl0@chrisdown.name>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 3 Dec 2026 12:37:51 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w9-YnL0kMg+6KitrpDyoeJxGeY9Yg5CmrAiEeWqah-cg@mail.gmail.com>
-X-Gm-Features: Aa3M54oZ-NvhoHA2OGGdnc7Y1MNVprBI5uANVAuuv2HgyLuO_TLERL8SyF8GVmE
-Message-ID: <CAGsJ_4w9-YnL0kMg+6KitrpDyoeJxGeY9Yg5CmrAiEeWqah-cg@mail.gmail.com>
-Subject: Re: [PATCH v2] mm/mglru: skip oom killing for order != 0 allocs in kswapd
-To: Chris Down <chris@chrisdown.name>
-Cc: bingfangguo@tencent.com, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>, 
-	Bingfang Guo <bfguo@icloud.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 3 Dec 2026 12:37:09 +0800
+X-Priority: 3
+Message-ID: <tencent_5A5B49A41A6B01751C5CEA28@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
+	<20261202180556.4149260-2-zhangjiayi1014@gmail.com>
+	<tencent_3AE33D3111D129544DDAD431@qq.com>
+In-Reply-To: <tencent_3AE33D3111D129544DDAD431@qq.com>
+X-QQ-ReplyHash: 2582620389
+X-BIZMAIL-ID: 16421827781661853313
+X-Address-Ticket:version=;type=;ticket_id=;id_list=;display_name=;session_id=;
+X-QQ-SENDSIZE: 520
+Received: from qq.com (unknown [127.0.0.1])
+	by smtp.qq.com (ESMTP) with SMTP
+	id ; Thu, 03 Dec 2026 12:37:09 +0800 (CST)
+Feedback-ID: lv:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: Od5NkcYPf0eInu9tWCH0oKOBC1tNL00t7oHAgEMVJk25TG+a5LbZzdgg
+	Z/bSV2Ahmq94NM62ck7LSH7YCDAFQgtTMtAE3NpbhTA8R0JTEMCv1s8q5QrTgd7qIlD88cy
+	dhlYGNaQItjG9PXZukSAo1X+yxBiPFHj2akM31JQRlz51y6De3yB0fQMAC4gjiZBpIUKlkC
+	0uhRwEfYZtt+lytTWNA0Jc3kFftp7aH3IjIFSWu7aYK5UBd+pQeUMOGIPRPm0yYxexvFdIt
+	qs8HXRdX5msxJ9HIDafnt+BxcFyVKylTfFDszTIQ8ZJMTHvpTFxZhadKCqAZFy+OLycoSRa
+	uZoetthFwi/JysUcWchYK0YB8dyGmXTwZJ92AWE/phwfy6ZhXUSjWlwxZe+7H7eAC4jxqXM
+	AIczJ2+68EcBHLqeCgICalNi6UXRAOOI4FsIzE+/gQBad+KN5k/K5UBxAfxi54HrvFHl+tG
+	VFLojlLf7SkF8wSsP8wbQD8VL1LChPdqHB3gRUEF8/HShuHNut8av53ilVyVGqarugZp4lw
+	wGULchDZHYb79VE/QRDg0Yp8SAECE2wTJTakr8cu1knIae579f6ZMYwyIOZvOfkkYO/nF63
+	c9KjBfxvXpH6pyiPsFqh70rdkiIEdVOnBz6n1DzwFokGtMyQCd0qfgmetKfX4Ejb1MuQvRi
+	QeeYc1/blCrO1VKBwdWNRm3eM+qyxJsAMc4AXoM6EweuF8YNEfAyGzxkBvWxLocHyN9Q+EE
+	2aiNQxE2EILSIc2J7LK/kqC7k6Jo0u/JXQGyq7/sWzcxzc6r8lvhAncTiZ1zCC0dTFjA/Xj
+	iRSHNW64+8QAIUqhJney7ws5HfEhBwb1R0GI42tzm3Hq+SEM+mZbsFrd9GRkRhr9z2f3R85
+	h7RGFt4zckCRJRY1Vct+zMeFH2Xxf2II8PNs06LtocFFoZ23iZcl9ShcitZtJcdky3U0dmb
+	FfVZ5VkadZWNTEXs12oQ6TPybYkl/nQzPlRV+hssHyB86TMM94G36pOIKCGLehRGAjN6pKF
+	YNlCD3JU+At20p/6aMiR7GRzvnSOB7V7zu8zpLEh2uHpTPqB3VZmhi3yXKIjtJl4eHiIhUQ
+	6etiLIC/enRTizdr6XqggEovGhCfNsOZ7V3zocvYwWH4+aoJ3aYK64=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-On Thu, Dec 3, 2026 at 7:07=E2=80=AFAM Chris Down <chris@chrisdown.name> wr=
-ote:
->
-> Hi Barry, Bingfang,
->
-> Barry Song writes:
-> >I'm not really convinced this is the correct fix. It seems to work
-> >around an issue with min_ttl for higher-order allocations, but it
-> >doesn't appear to address the root cause.
->
-> Hmm... the over-reclaim for high-order wakeups does need fixing, but I
-> think the OOM kills are a separate regression and should be fixed on thei=
-r
-> own. Before 30d77b7eef01 ("mm/mglru: fix ineffective protection
-> calculation"), lru_gen_age_node() returned early for any non-zero
-> sc->order, with a comment saying that this was to exclude
-> compaction-induced reclaim.
+PiA+IFRoZSBrZXlib2FyZCBoYW5kbGVyIHJ1bnMgaW4gYXRvbWljIGNvbnRleHQgYW5kIGNh
+bm5vdCB0YWtlIHRoZSBjb25zb2xlDQo+ID4gbG9jaywgc28ga2JkX2tleWNvZGUoKSBhbmQg
+Zm5faG9sZCgpIGdldCB0aGUgdHR5IG9mIHRoZSBjb25zb2xlIHdpdGgNCj4gPiB0dHlfcG9y
+dF90dHlfZ2V0KCksIHdoaWNoIHJlYWRzIHZjLT5wb3J0LnR0eSBhbmQgdGFrZXMgYSByZWZl
+cmVuY2UgdW5kZXINCj4gPiB2Yy0+cG9ydC5sb2NrLiBjb25faW5zdGFsbCgpIGFuZCBjb25f
+c2h1dGRvd24oKSBzZXQgYW5kIGNsZWFyDQo+ID4gdmMtPnBvcnQudHR5IGRpcmVjdGx5LCB1
+bmRlciB0aGUgY29uc29sZSBsb2NrIG9ubHksIGFuZCB0aGUgcG9ydCBob2xkcw0KPiA+IG5v
+IHJlZmVyZW5jZSB0byB0aGUgdHR5LiBBIHJlYWRlciBjYW4gdGhlcmVmb3JlIHJlYWQgdGhl
+IHBvaW50ZXIgYmVmb3JlDQo+ID4gY29uX3NodXRkb3duKCkgY2xlYXJzIGl0IGFuZCB0YWtl
+IGl0cyByZWZlcmVuY2Ugb25seSBhZnRlcg0KPiA+IHJlbGVhc2VfdHR5KCkgaGFzIGRyb3Bw
+ZWQgdGhlIGxhc3Qgb25lIGFuZCB0aGUgdHR5IGhhcyBiZWVuIGZyZWVkLg0KPiA+IGtiZF9r
+ZXljb2RlKCkgaGFzIGhhZCB0aGlzIHdpbmRvdyBzaW5jZSBjb21taXQgZTI1ZDQ3YTUyNjkz
+ICgidnQ6DQo+ID4gc3RhYmlsaXplIHR0eSByZWZlcmVuY2UgaW4ga2JkX2tleWNvZGUgd2l0
+aCB0dHlfcG9ydF90dHlfZ2V0IikgbWFkZSBpdA0KPiA+IHVzZSB0dHlfcG9ydF90dHlfZ2V0
+KCkuIFdpdGggb25seSB0aGUgcHJldmlvdXMgcGF0Y2ggYXBwbGllZCwgdGhlDQo+ID4gc3l6
+Ym90IHJlcHJvZHVjZXIgdHJpZ2dlcnMgaXQgaW4gZm5faG9sZCgpOg0KPiA+DQo+ID4gICBC
+VUc6IEtBU0FOOiBzbGFiLXVzZS1hZnRlci1mcmVlIGluIHR0eV9wb3J0X3R0eV9nZXQrMHg2
+NC8weGYwDQo+ID4gICBXcml0ZSBvZiBzaXplIDQgYXQgYWRkciBmZjExMDAwMDMwNTI5MDAw
+IGJ5IHRhc2sgc3l6LWV4ZWN1dG9yNjg4LzU1MzYNCj4gPiAgIC4uLg0KPiA+ICAgIHR0eV9w
+b3J0X3R0eV9nZXQrMHg2NC8weGYwIGRyaXZlcnMvdHR5L3R0eV9wb3J0LmM6MzIzDQo+ID4g
+ICAgZm5faG9sZCBkcml2ZXJzL3R0eS92dC9rZXlib2FyZC5jOjUxNyBbaW5saW5lXQ0KPiA+
+ICAgIGZuX2hvbGQrMHgzNy8weGMwIGRyaXZlcnMvdHR5L3Z0L2tleWJvYXJkLmM6NTEwDQo+
+ID4gICAga19zcGVjKzB4ZjAvMHgxNTAgZHJpdmVycy90dHkvdnQva2V5Ym9hcmQuYzo2NTQN
+Cj4gPiAgICBrYmRfa2V5Y29kZSBkcml2ZXJzL3R0eS92dC9rZXlib2FyZC5jOjE1ODAgW2lu
+bGluZV0NCj4gPiAgICBrYmRfZXZlbnQrMHhlMGMvMHgxYTYwIGRyaXZlcnMvdHR5L3Z0L2tl
+eWJvYXJkLmM6MTU5OA0KPiA+ICAgIC4uLg0KPiA+ICAgIHVpbnB1dF93cml0ZSsweGIyNi8w
+eGZmMCBkcml2ZXJzL2lucHV0L21pc2MvdWlucHV0LmM6NjgyDQo+ID4NCj4gPiAgIEZyZWVk
+IGJ5IHRhc2sgMTI3MDoNCj4gPiAgICBrZnJlZSsweDJiOS8weDU4MCBtbS9zbHViLmM6Njgw
+MQ0KPiA+ICAgIHByb2Nlc3Nfb25lX3dvcmsrMHhhYmYvMHgxZTAwIGtlcm5lbC93b3JrcXVl
+dWUuYzozMzk2DQo+ID4NCj4gPiAgIExhc3QgcG90ZW50aWFsbHkgcmVsYXRlZCB3b3JrIGNy
+ZWF0aW9uOg0KPiA+ICAgIHJlbGVhc2VfdHR5KzB4NGNlLzB4NWMwIGRyaXZlcnMvdHR5L3R0
+eV9pby5jOjE1NjYNCj4gPiAgICB0dHlfcmVsZWFzZV9zdHJ1Y3QrMHhiNy8weGUwIGRyaXZl
+cnMvdHR5L3R0eV9pby5jOjE2NjUNCj4gPiAgICB0dHlfcmVsZWFzZSsweGUzYi8weDE0ODAg
+ZHJpdmVycy90dHkvdHR5X2lvLmM6MTgyNQ0KPiA+DQo+ID4gVXNlIHR0eV9wb3J0X3R0eV9z
+ZXQoKSBpbiBjb25faW5zdGFsbCgpIGFuZCBjb25fc2h1dGRvd24oKSwgYXMNCj4gPiB0dHlf
+cG9ydF9vcGVuKCkgZG9lcyBmb3Igb3RoZXIgZHJpdmVycy4gdmMtPnBvcnQudHR5IGlzIHRo
+ZW4gc2V0IGFuZA0KPiA+IGNsZWFyZWQgdW5kZXIgdmMtPnBvcnQubG9jaywgYW5kIHRoZSBw
+b3J0IGhvbGRzIGEgcmVmZXJlbmNlIHRvIHRoZSB0dHkNCj4gPiBmcm9tIGluc3RhbGwgdG8g
+c2h1dGRvd24uIEEgcmVhZGVyIHRoYXQgZmluZHMgdGhlIHR0eSBpbiB2Yy0+cG9ydC50dHkN
+Cj4gPiB0YWtlcyBpdHMgcmVmZXJlbmNlIHdoaWxlIHRoZSBwb3J0J3MgcmVmZXJlbmNlIHN0
+aWxsIGtlZXBzIHRoZSB0dHkNCj4gPiBhbGl2ZS4gVGhlIHJlZmVyZW5jZSBpcyBkcm9wcGVk
+IGluIGNvbl9zaHV0ZG93bigpLCB3aGljaCByZWxlYXNlX3R0eSgpDQo+ID4gY2FsbHMgYmVm
+b3JlIGl0IGRyb3BzIGl0cyBvd24gcmVmZXJlbmNlLg0KPiA+DQo+ID4gV2VudGFvIEd1YW4g
+cHJvcG9zZWQgdGhlIHNhbWUgY2hhbmdlIHRvIGNvbl9pbnN0YWxsKCkgYW5kDQo+ID4gY29u
+X3NodXRkb3duKCkgaW4gQXByaWw7IGl0IHJlY2VpdmVkIG5vIHJlcGx5Lg0KPiA+DQo+ID4g
+Rml4ZXM6IGUyNWQ0N2E1MjY5MyAoInZ0OiBzdGFiaWxpemUgdHR5IHJlZmVyZW5jZSBpbiBr
+YmRfa2V5Y29kZSB3aXRoIHR0eV9wb3J0X3R0eV9nZXQiKQ0KPiA+IFJlcG9ydGVkLWJ5OiBz
+eXpib3QrMDk4Y2VmYzA5MTFjNjhkYjVkYWJAc3l6a2FsbGVyLmFwcHNwb3RtYWlsLmNvbQ0K
+PiA+IENsb3NlczogaHR0cHM6Ly9zeXprYWxsZXIuYXBwc3BvdC5jb20vYnVnP2V4dGlkPTA5
+OGNlZmMwOTExYzY4ZGI1ZGFiDQo+ID4gTGluazogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcv
+YWxsLzIwMjYwNDEwMDY1NTQ2LjIxMDY1OTItMS1ndWFud2VudGFvQHVuaW9udGVjaC5jb20v
+DQo+ID4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcNCj4gPiBTaWduZWQtb2ZmLWJ5OiBK
+aWF5aSBaaGFuZyA8emhhbmdqaWF5aTEwMTRAZ21haWwuY29tPg0KPiA+IC0tLQ0KPiA+IEJv
+dGggcGF0Y2hlcyBhcmUgbmVlZGVkIGZvciB0aGUgc3l6Ym90IHJlcG9ydDsgdGhlIHRlc3Qg
+cmVzdWx0cyBhcmUNCj4gPiBiZWxvdyB0aGUgLS0tIGxpbmUgb2YgcGF0Y2ggMS8yLiBXaXRo
+IGJvdGggcGF0Y2hlcyBhcHBsaWVkLCBub25lIG9mIHRoZQ0KPiA+IDcgVk1zIHRoYXQgcmFu
+IHRoZSByZXByb2R1Y2VyIHJlcG9ydGVkIGFueXRoaW5nLg0KPiA+DQo+ID4gQUkgdG9vbHMg
+YXNzaXN0ZWQgd2l0aCB0aGUgYW5hbHlzaXMsIHRoZSBjb2RlIGFuZCB0aGUgY2hhbmdlbG9n
+Lg0KPiA+DQo+ID4gIGRyaXZlcnMvdHR5L3Z0L3Z0LmMgfCAgICA0ICsrLS0NCj4gPiAgMSBm
+aWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCj4gPg0KPiA+
+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3R0eS92dC92dC5jIGIvZHJpdmVycy90dHkvdnQvdnQu
+Yw0KPiA+IGluZGV4IDZhNmViOGIuLjdjZmI5ZDcgMTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVy
+cy90dHkvdnQvdnQuYw0KPiA+ICsrKyBiL2RyaXZlcnMvdHR5L3Z0L3Z0LmMNCj4gPiBAQCAt
+Mzg3NSw3ICszODc1LDcgQEAgc3RhdGljIGludCBjb25faW5zdGFsbChzdHJ1Y3QgdHR5X2Ry
+aXZlciAqZHJpdmVyLCBzdHJ1Y3QgdHR5X3N0cnVjdCAqdHR5KQ0KPiA+ICAgcmV0dXJuIHJl
+dDsNCj4gPiANCj4gPiAgIHR0eS0+ZHJpdmVyX2RhdGEgPSB2YzsNCj4gPiAtIHZjLT5wb3J0
+LnR0eSA9IHR0eTsNCj4gPiArIHR0eV9wb3J0X3R0eV9zZXQoJnZjLT5wb3J0LCB0dHkpOw0K
+PiA+ICAgdHR5X3BvcnRfZ2V0KCZ2Yy0+cG9ydCk7DQo+ID4gDQo+ID4gICBpZiAoIXR0eS0+
+d2luc2l6ZS53c19yb3cgJiYgIXR0eS0+d2luc2l6ZS53c19jb2wpIHsNCj4gPiBAQCAtMzkw
+OCw3ICszOTA4LDcgQEAgc3RhdGljIHZvaWQgY29uX3NodXRkb3duKHN0cnVjdCB0dHlfc3Ry
+dWN0ICp0dHkpDQo+ID4gICBCVUdfT04odmMgPT0gTlVMTCk7DQo+ID4gDQo+ID4gICBndWFy
+ZChjb25zb2xlX2xvY2spKCk7DQo+ID4gLSB2Yy0+cG9ydC50dHkgPSBOVUxMOw0KPiA+ICsg
+dHR5X3BvcnRfdHR5X3NldCgmdmMtPnBvcnQsIE5VTEwpOw0KPiA+ICB9DQo+ID4gDQo+ID4g
+IHN0YXRpYyB2b2lkIGNvbl9jbGVhbnVwKHN0cnVjdCB0dHlfc3RydWN0ICp0dHkpDQo+ID4g
+LS0NCj4gPiAyLjUzLjANCj4gDQo+IFJldmlld2QtYnk6IFdlbnRhbyBHdWFuIDxndWFud2Vu
+dGFvQHVuaW9udGVjaC5jb20+DQo+IA0KPiBCZXN0IFJlZ2FyZHMNCj4gV2VudGFvIEd1YW4N
+Cg0KU29ycnksIGxhc3QgbWFpbCBoZXJlIGlzIGEgdHlwbyAoUmV2aWV3ZC0+IFJldmlld2Vk
+KS4NClJldmlld2VkLWJ5OiBXZW50YW8gR3VhbiA8Z3VhbndlbnRhb0B1bmlvbnRlY2guY29t
+Pg0KDQpCZXN0IFJlZ2FyZHMNCldlbnRhbyBHdWFu
 
-Hi Chris,
-
-Thanks for your comments. My point is that rapid aging is driven by
-over-reclaim when we already have plenty of free memory but still
-cannot satisfy an order-9 allocation.
-
-Once we fix the over-reclaim issue, we should no longer see such
-aggressive aging that leaves all generations across all memcgs
-extremely young, which in turn leads to the reported OOM.
-
->
-> That commit needed the memcg walk to always run for
-> mem_cgroup_calculate_protection(), so the early return was dropped and th=
-e
-> order check went with it. Its changelog only talks about the DEF_PRIORITY
-> part, so it looks like the order check was lost by accident.
-> should_abort_scan() still has the same check with the same comment.
-
-Meanwhile, if fixing over-reclaim takes longer, I'm perfectly fine
-with addressing the OOM issue first if it is more urgent.
-
-Perhaps we could use the following patch as an interim fix?
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 91b301c9e6fe..5d325c20e9e1 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4569,6 +4569,15 @@ static void lru_gen_age_node(struct pglist_data
-*pgdat, struct scan_control *sc)
-                        reclaimable =3D lruvec_is_reclaimable(lruvec,
-sc, min_ttl);
-        } while ((memcg =3D mem_cgroup_iter(NULL, memcg, NULL)));
-
-+       /*
-+        * Higher-order allocations can cause excessive reclaim and rapid
-+        * aging when memory is fragmented, leaving all generations younger
-+        * than min_ttl despite having plenty of free memory. Avoid
-+        * premature OOM kills in this case.
-+        */
-+       if (sc->order >=3D PAGE_ALLOC_COSTLY_ORDER)
-+               return;
-+
-        /*
-         * The main goal is to OOM kill if every generation from all memcgs=
- is
-         * younger than min_ttl. However, another possibility is all memcgs=
- are
-
-Thanks,
-Barry
