@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320563;
-	b=0U28udpy88BVpWFN+bJ4Z1g3yq5ESh1wCzsNxiDcY4i7QbTuz4UhJUlCTaTF/BMUOxmH
-	 Zo7qSjAIxyt3ouWY4YsygWPQsuejNAuIl1jdUgU/asU4H6voKPElf7IjYJY5NNlCPrd2R
-	 i0uIj5lcBixBS4TY0YPxKoRapYFqbwYlndKeQ9Jr8uJrBneEGpgt/A9kyO96NeeIKtHWs
-	 PbXrio7JeP7bUV9iuVleFQ0ZVWpzYjk4pA1dyRZUipgMReGbmdmJ1/5LnMAPUBJML1abs
-	 omTtXC7zC05A9IJV0+CwFwhWYkn7u/RGXXVOcXxFxrU+q28sj2e2DfmeFzpcyGzu4rw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320563;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zVbpYw51kymTEtfA7ar+8HjWuK5WLxrPkPyZbcnz/Tk=;
-	b=d/fYozgzdyL+MBmmK2cjwn8LdGrXvRsnENOc3voGfBb9UP6hwQpFcZHoHzTVJwzET/3P
-	 bqdzB8COMcD0SMKvk9HgEWjxz/R5eQBC7Sh/gamlDHGT6ZlZfh+AERGWz+fv3Mru3Nkte
-	 yYSwGDvUHJP6pjswUfkms+82oMJPa1vk4fBACN6VvY4DbcPDlA7R4kinSOIavcgCcFjtX
-	 sDIz1y8Srv2SjcVHunRfZfx1wPlhFenezMheFB6uOb7A/ykBFVQMAunfR/JIIZXSTfCr3
-	 a1IIFUnMedxQiUx3ITtp63WhYPHFTgD1BIhvuWASkO86iOPRfOJMykKNzP3+ZJj+kFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0CdutOy;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796320560;
+	b=IPrDhWrMQAhPuEQq0nZwPR/apaPKdO+PNAuBLSk0mEsRYhFOyYXveenuXVIlAsOPpFsT
+	 4EHp88z2dp6ZNDchkivviRfycY/NBKecSKNog0R+dFNMOlIGui15mjBUiOWOG7ToTXbGJ
+	 cTnaNXueFN7gyZW+tq+eTWV32Y3hX6uoqlW73MHgTLZ6n/zmX3vabkl6DR0706qfMVHNm
+	 sZn8xA3audbLTC8eGzk2huTL0T8Qcz7qkR2VqFgVeyWZcHplHoy0tg1p2SlAcdbbaAlEb
+	 Ad1/E4bIspgvnxPmdJULV+NU3jvhERtlM/C6HN+WmNiqcwMXYeFcfeLZjoYXHBTGfTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320560;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=N/r5gZa6hF4Q5Y/Fmk/hzyexBNsC6LX1KIsggqM7dbQ=;
+	b=nFruncxEtXwIYMjxMksqQPYFkfKB+Liqbv8K68guM5Uw0B0M6GGJuH8X17848p1U5mxP
+	 o2J2CC2SF9hFD84JCjIfgiNAOClfe8wBvV3nXsD6d7R/lB99GJw9O/WWSA2/6erGZW1cg
+	 IzihuotXgg6VbpRYuR85ngxtdgJzFVvHhrL6MDuWn60O9KgP4XvPECSGbCVmpTi0rLOfW
+	 AJStNY4WRW/FctcGIZkT2UjdIuUaTW+Igz/DGviciVecbXC/Hg0fZE7igM9jAvqSoks6I
+	 GrlFGvrxFecr150oXGrcExGgopR8K/SOtxFAneelI/ptZzQ/N/PsT3zk2dT0v4La/YQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP78Z00K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C117606A33A;
-	Thu,  3 Dec 2026 17:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3EE606A332;
+	Thu,  3 Dec 2026 17:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0CdutOy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD481F00926;
-	Thu,  3 Dec 2026 17:56:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP78Z00K
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796320559;
+	b=2EsM4VmGoFmJOthkca7+21Rp2Iy/AuK1b/YZ0LkIxkkkMFcrLy2R44cdst8cyOCiELAk
+	 AGgHDmt6ggGTXHDV+1+FmKAIGwt0bJip+7p5Yr7MtHsRIantJV/DXr8Q4iTTPjHMi83if
+	 wMlyTCdm6zkLuGq2ZUeZJPPG1YyzMrsYYBQsA4kU/P8iPDy72RdkM8NKULpBVb2BrJkoR
+	 xv7ZAthDVFuKobPhP3n2x942kyx5OdiJD1x6E6kd2hvRZ1CzY881FSvKNBB+3EWrH19NX
+	 w0/J5K1iN+x24p+910zBi3G9HbH0x+9FmKDT90jGqL5bvOxvYEA2eIfTgr3ASlwGRtQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796320559;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=N/r5gZa6hF4Q5Y/Fmk/hzyexBNsC6LX1KIsggqM7dbQ=;
+	b=i5xndQyWu8QUidcSf6D7SW5DEz9qeX8KmMhe1J5tpFcMOck6IzLV4A+bEhqdTO/CVFi8
+	 lnq6RE2zEERRnB77ex76a7+gqpHLMkNxKU8YF7w25457QCjvUpv8blL4Rybs1zgOPacra
+	 74rFsVKkgm6fW7fFaFWugc9qU+GtwsKWi8S7yM5u6SrGkIBtKdWvWqRbCkT0+SHUM0rMy
+	 pAUx/0R+w9qpkAk/9H65el2MlL7QlWemLNYy9GWC2yw6AV472PQe0Lf+MVR5TgnJ+fL4b
+	 WMam96+zcFR+YnCP6/HucB9T2I6XvN18Rc/D5AsFKgzQtAe17C1vFtHFkjmECSCIrpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6815E1F000C1;
+	Thu,  3 Dec 2026 17:55:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796320562;
-	bh=zVbpYw51kymTEtfA7ar+8HjWuK5WLxrPkPyZbcnz/Tk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C0CdutOyf2WGkMdCPO/h3n2NTSbgN6+8TMW+GAhqBVem4ZM4fKrFwt3qByAy1r+ld
-	 irELSiBqYpe/5yrjUAEomVESO+BTZszGGqPO9yu2zjEMoRZl26qN1ORARnUxaG3mjk
-	 jSh4T1t3lmIzDGp2qkBm5KZeq9FdemCz0uG/vwf0PT0Z+XiHLaogD3h2l3tnfU2rLH
-	 OxiuNOsTkhnTnavsRwqZlT3UGh3Yrr8JYWHR4Hm5UOiQtfWJqm/BXH617Gw7e0y1NX
-	 gV5C5Q06W4VnfvQpZhv74tfmjayWe7+JB+GHxYItcYkk3kYTL7XU2i+XAif6dTTPoR
-	 ZgTwkg8ehvnNg==
-Message-ID: <sashiko-outbox-248315@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 33/39] selftests/sched: Test parameter changes in
- deadline_bw_test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <79fec47f037759dc9473351f7f718bb6f570a6a0.1796296313.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <79fec47f037759dc9473351f7f718bb6f570a6a0.1796296313.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:56:02 +0000
+	s=k20260515; t=1796320559;
+	bh=N/r5gZa6hF4Q5Y/Fmk/hzyexBNsC6LX1KIsggqM7dbQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QP78Z00K9MQE1QpSjZiM294KA95Ajz5H4117IHPOjvLWaLwS/f1QaxrnCNS6/of44
+	 GfXgIrd5SH8mFb0ke//ElzhDyhjRjb1bTjJtDDLOy7QejldP8tij0/MBTEimE9Nz9o
+	 Bdaen7FSw0dc5UKMSpqAZXsXMTY05yEYS2Ajzwm5Bzal318ioYZ0l/V1f1Bk3JKQFM
+	 qTXDExJmWEQ85mn775uUQavlhKpMg3uMeqd9ZFSnS7sPT/OBydtdCZO3nOHu8liHpC
+	 9TeaDgF5PdxKk4G+lUf7S/zWcKnaEbo6dg46bP/BXVYPevbsuyzVVwlmJCPoCBiqRk
+	 BoZdlyjiFpx6g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E5E2D4FA98;
+	Thu,  3 Dec 2026 17:55:52 +0000 (UTC)
+From: Sarath Ganapathiraju via B4 Relay <devnull+sarath.ganapathiraju.oss.qualcomm.com@kernel.org>
+Date: Thu, 03 Dec 2026 23:25:21 +0530
+Subject: [PATCH v16 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,307 +81,322 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-master-v16-2-f946e4c2686a@oss.qualcomm.com>
+References: <20261203-master-v16-0-f946e4c2686a@oss.qualcomm.com>
+In-Reply-To: <20261203-master-v16-0-f946e4c2686a@oss.qualcomm.com>
+To: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, 
+ srinivas.kandagatla@oss.qualcomm.com, sarath.ganapathiraju@oss.qualcomm.com
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ prasad.kumpatla@oss.qualcomm.com, konrad.dybcio@oss.qualcomm.com, 
+ ajay.nandam@oss.qualcomm.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320551; l=8618;
+ i=sarath.ganapathiraju@oss.qualcomm.com; s=default;
+ h=from:subject:message-id;
+ bh=RtCagVcOJoOBJtBN1IY0X6FvuzTMtHSqEM3zVVClwV0=;
+ b=itEC9W6nVkB8RyVnzhKbwJx2i7lSliuOvZiaEaqfhhI5v2e3HYRtWA6iyRdhccociHY9U1ZIG
+ qoVVuvjuNRaAYI9rJaX7ulhwrLnoLLrygpl5fhEG1UWaWWDd+Ha60lF
+X-Developer-Key: i=sarath.ganapathiraju@oss.qualcomm.com; a=ed25519;
+ pk=4p2FWGXM+F2sir13Lu5stw5aKX5trUymK/ttESvgxQg=
+X-Endpoint-Received: by B4 Relay for
+ sarath.ganapathiraju@oss.qualcomm.com/default with auth_id=870
+X-Original-From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+Reply-To: sarath.ganapathiraju@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] selftests/sched: run_p_cases() skips debt wait without
-  debugfs
-- [Low] selftests/sched: reenter_runnable_in_gap() 2ms window races with
-  SCHED_OTHER
-- [Low] selftests/sched: reenter_pi_blocked_in_gap() fails instead of
-  skipping ENOSYS
-- [Low] selftests/sched: constrained_after_job() fails instead of
-  skipping on EBUSY
-- [Low] selftests/sched: params_swap_overload() uses unchecked zero t0
-  on stall
-- [Low] selftests/sched: timeout checked before syscall error in
-  params_return_full()
-- [Low] selftests/sched: ignored negative error from probe() in
-  params_return_full()
-- [Low] selftests/sched: stale exited TID used on admission error in
-  deadline_bw_test
-- [Low] selftests/sched: redundant sched/debug scans and 40s waits in
-  run_p_cases()
---
+From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 
-commit 35a6d94959219214223fe0bdf45f6150f74deca4
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+The HeartBeat Pulse, also known as RateGen Pulse, synchronizes the
+start of DMAs and Codec Interfaces for the audio usecases and can
+serve as a periodic wakeup source for the DSP.
 
-selftests/sched: Test parameter changes in deadline_bw_test
+Add the LPASS VA CSR driver that models the rate generator as a clock
+provider so consumers can enable and disable it through the common
+clock framework.
 
-This commit adds 25 test cases to deadline_bw_test covering SCHED_DEADLINE
-parameter changes, constrained-deadline gap re-entry, and bandwidth
-retention, and adds post-case bandwidth drain waits in run_p_cases().
+Attach the DT vote clocks to runtime PM and program the rate generator
+counter and delay registers from runtime resume after the votes are
+enabled. This restores the state if the LPASS register context is lost
+across runtime suspend.
 
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index dbe0de739e476..58ec444cf1bbf 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+Rely on the clock core provider runtime PM handling around clock
+prepare and unprepare to keep the votes active for regmap gate
+accesses. Use the same runtime suspend and resume callbacks for
+system sleep so the vote clocks are enabled before restoring the
+rate generator after suspend. Track the heartbeat gate state in the
+clock callbacks and restore LPASS_RATE_GEN_CTRL on resume when the
+clock was enabled before the LPASS register context was lost.
 
-[ ... ]
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Reviewed-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Tested-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+---
+ drivers/clk/qcom/Kconfig        |  15 +++
+ drivers/clk/qcom/Makefile       |   1 +
+ drivers/clk/qcom/lpass-va-csr.c | 209 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 225 insertions(+)
 
-> @@ -1455,6 +1477,82 @@ static int params_refused(void)
+diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+index e6c58e8b1849..f4f4b48e1e5d 100644
+--- a/drivers/clk/qcom/Kconfig
++++ b/drivers/clk/qcom/Kconfig
+@@ -2159,6 +2159,21 @@ config CLK_GFM_LPASS_SM8250
+ 	  Support for the Glitch Free Mux (GFM) Low power audio
+           subsystem (LPASS) clocks found on SM8250 SoCs.
+ 
++config QCOM_CLK_LPASS_HEARTBEAT_PULSE
++	tristate "Qualcomm LPASS VA CSR heartbeat pulse clock provider"
++	depends on COMMON_CLK
++	depends on ARM64 || COMPILE_TEST
++	depends on PM_CLK
++	select REGMAP_MMIO
++	default m if ARCH_QCOM
++	help
++	  Qualcomm LPASS VA CSR block contains the rate generator hardware
++	  that produces the HeartBeat Pulse (also known as RateGen Pulse).
++	  This driver models the rate generator as a clock provider so
++	  that consumers can enable or disable it via the common clock
++	  framework, and it can be used to synchronize the start of DMAs
++	  and Codec Interfaces or as a periodic wakeup source for the DSP.
++
+ config SM_VIDEOCC_8450
+ 	tristate "SM8450 Video Clock Controller"
+ 	depends on ARM64 || COMPILE_TEST
+diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
+index f84d7343a3a4..89cdc43a6b03 100644
+--- a/drivers/clk/qcom/Makefile
++++ b/drivers/clk/qcom/Makefile
+@@ -112,6 +112,7 @@ obj-$(CONFIG_QCOM_A7PLL) += a7-pll.o
+ obj-$(CONFIG_QCOM_CLK_APCS_MSM8916) += apcs-msm8916.o
+ obj-$(CONFIG_QCOM_CLK_APCC_MSM8996) += apcs-msm8996.o clk-cpu-8996.o clk-cbf-8996.o
+ obj-$(CONFIG_QCOM_CLK_APCS_SDX55) += apcs-sdx55.o
++obj-$(CONFIG_QCOM_CLK_LPASS_HEARTBEAT_PULSE) += lpass-va-csr.o
+ obj-$(CONFIG_QCOM_CLK_RPM) += clk-rpm.o
+ obj-$(CONFIG_QCOM_CLK_RPMH) += clk-rpmh.o
+ obj-$(CONFIG_QCOM_CLK_SMD_RPM) += clk-smd-rpm.o
+diff --git a/drivers/clk/qcom/lpass-va-csr.c b/drivers/clk/qcom/lpass-va-csr.c
+new file mode 100644
+index 000000000000..7c6301311575
+--- /dev/null
++++ b/drivers/clk/qcom/lpass-va-csr.c
+@@ -0,0 +1,209 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/device.h>
++#include <linux/module.h>
++#include <linux/of_clk.h>
++#include <linux/pm_clock.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++
++#include "clk-regmap.h"
++
++#define LPASS_RATE_GEN_CTRL		0xd000
++#define LPASS_RATE_GEN_COUNTER_0	0xd004
++#define LPASS_RATE_GEN_DELAY		0xd010
++
++#define LPASS_RATE_GEN_MAX_REG		LPASS_RATE_GEN_DELAY
++
++#define LPASS_RG_CTRL_EN		BIT(0)
++
++struct lpass_va_csr_data {
++	u32 counter_0;
++	u32 delay;
++};
++
++static const struct lpass_va_csr_data hawi_csr_data = {
++	.counter_0 = 0x960,
++	.delay = 0x16,
++};
++
++static const struct regmap_config lpass_rate_gen_regmap_config = {
++	.name = "lpass_rate_gen",
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = LPASS_RATE_GEN_MAX_REG,
++};
++
++struct lpass_va_csr {
++	const struct lpass_va_csr_data *data;
++	struct clk_regmap hb;
++	bool hb_enabled;
++};
++
++static int lpass_va_csr_hb_enable(struct clk_hw *hw)
++{
++	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
++					       struct lpass_va_csr, hb);
++	int ret;
++
++	ret = clk_enable_regmap(hw);
++	if (ret)
++		return ret;
++
++	csr->hb_enabled = true;
++
++	return 0;
++}
++
++static void lpass_va_csr_hb_disable(struct clk_hw *hw)
++{
++	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
++					       struct lpass_va_csr, hb);
++
++	clk_disable_regmap(hw);
++	csr->hb_enabled = false;
++}
++
++static const struct clk_ops lpass_va_csr_hb_ops = {
++	.enable = lpass_va_csr_hb_enable,
++	.disable = lpass_va_csr_hb_disable,
++	.is_enabled = clk_is_enabled_regmap,
++};
++
++static int lpass_va_csr_runtime_resume(struct device *dev)
++{
++	struct lpass_va_csr *csr = dev_get_drvdata(dev);
++	const struct lpass_va_csr_data *data = csr->data;
++	int ret;
++
++	ret = pm_clk_resume(dev);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_COUNTER_0,
++			   data->counter_0);
++	if (ret)
++		goto err_pm_clk_suspend;
++
++	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_DELAY, data->delay);
++	if (ret)
++		goto err_pm_clk_suspend;
++
++	if (csr->hb_enabled) {
++		ret = regmap_update_bits(csr->hb.regmap, LPASS_RATE_GEN_CTRL,
++					 LPASS_RG_CTRL_EN, LPASS_RG_CTRL_EN);
++		if (ret)
++			goto err_pm_clk_suspend;
++	}
++
++	return 0;
++
++err_pm_clk_suspend:
++	pm_clk_suspend(dev);
++	return ret;
++}
++
++static int lpass_va_csr_runtime_suspend(struct device *dev)
++{
++	return pm_clk_suspend(dev);
++}
++
++static int lpass_va_csr_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	const struct lpass_va_csr_data *data;
++	struct lpass_va_csr *csr;
++	struct clk_init_data init = {
++		.name = "lpass-heartbeat-pulse",
++		.ops = &lpass_va_csr_hb_ops,
++	};
++	struct regmap *regmap;
++	void __iomem *base;
++	int ret;
++
++	csr = devm_kzalloc(dev, sizeof(*csr), GFP_KERNEL);
++	if (!csr)
++		return -ENOMEM;
++
++	data = of_device_get_match_data(dev);
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	regmap = devm_regmap_init_mmio(dev, base,
++				       &lpass_rate_gen_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "failed to init regmap\n");
++
++	csr->data = data;
++	csr->hb.regmap = regmap;
++	csr->hb.enable_reg = LPASS_RATE_GEN_CTRL;
++	csr->hb.enable_mask = LPASS_RG_CTRL_EN;
++	csr->hb.hw.init = &init;
++
++	platform_set_drvdata(pdev, csr);
++
++	ret = devm_pm_clk_create(dev);
++	if (ret)
++		return ret;
++
++	ret = of_pm_clk_add_clks(dev);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to get vote clocks\n");
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable PM runtime\n");
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret)
++		return ret;
++
++	ret = devm_clk_register_regmap(dev, &csr->hb);
++	if (ret)
++		goto err_pm_runtime_put;
++
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &csr->hb.hw);
++	if (ret)
++		goto err_pm_runtime_put;
++
++	pm_runtime_put_sync(dev);
++
++	return 0;
++
++err_pm_runtime_put:
++	pm_runtime_put_sync(dev);
++	return ret;
++}
++
++static const struct of_device_id lpass_va_csr_dt_match[] = {
++	{ .compatible = "qcom,hawi-lpass-va-csr", .data = &hawi_csr_data },
++	{}
++};
++MODULE_DEVICE_TABLE(of, lpass_va_csr_dt_match);
++
++static DEFINE_RUNTIME_DEV_PM_OPS(lpass_va_csr_pm_ops,
++				 lpass_va_csr_runtime_suspend,
++				 lpass_va_csr_runtime_resume, NULL);
++
++static struct platform_driver lpass_va_csr_driver = {
++	.driver = {
++		.name = "qcom-lpass-va-csr",
++		.of_match_table = lpass_va_csr_dt_match,
++		.pm = pm_ptr(&lpass_va_csr_pm_ops),
++	},
++	.probe = lpass_va_csr_probe,
++};
++
++module_platform_driver(lpass_va_csr_driver);
++
++MODULE_DESCRIPTION("Qualcomm LPASS VA CSR heartbeat pulse clock provider");
++MODULE_LICENSE("GPL");
 
-[ ... ]
+-- 
+2.34.1
 
-> +	err =3D set_other(t_tid);
-> +	if (!err)
-> +		err =3D set_deadline(t_tid, 60 * NSEC_PER_MSEC, PERIOD);
-> +	slept =3D now_ns() - rt_t_slept;
-> +	if (slept > 15 * NSEC_PER_MSEC) {
-> +		/* Too late: the 0-lag time may have passed. */
-> +		ksft_print_msg("T switched back %llums after it slept\n",
-> +			       (unsigned long long)(slept / NSEC_PER_MSEC));
-> +		ret =3D KSFT_SKIP;
-> +	} else if (err) {
-> +		ksft_print_msg("T refused back as a deadline task: %s\n", strerror(-er=
-r));
-> +		ret =3D KSFT_FAIL;
-> +	}
 
-[Severity: Low]
-Should err be checked before slept > 15 * NSEC_PER_MSEC here?
-
-Passing T's 0-lag time releases its old 60% bandwidth, so a late switch can
-only make a zero err inconclusive.  A non-zero err (such as -EBUSY on a
-kernel without the fix) is still a real failure, but checking slept first
-downgrades it to KSFT_SKIP whenever jitter pushes slept past 15ms.
-
-> +	if (ret =3D=3D KSFT_PASS && probe(NULL) >=3D 6) {
-> +		ksft_print_msg("P has room for two tasks of 60%%\n");
-> +		ret =3D KSFT_SKIP;
-> +	}
-
-[Severity: Low]
-What happens if probe(NULL) fails and returns -1 here?
-
--1 >=3D 6 is false, so a probe() error falls through as KSFT_PASS without
-verifying that P lacks room for two 60% tasks.  Capturing the return value
-and handling < 0 (as measured() does) would avoid masking probe failures.
-
-[ ... ]
-
-> @@ -1867,169 +1966,1833 @@ static void *refill_owner(void *arg)
-
-[ ... ]
-
-> +	shrink_tid =3D gettid_();
-> +	err =3D set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD);
-> +	t0 =3D now_ns();
-> +	shrink_t0 =3D t0;
-> +	sem_post(&shrink_ready);
-> +	if (err) {
-> +		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
-> +		return (void *)1;
-> +	}
-
-[Severity: Low]
-Can wake_after_deadline_shrunk() operate on a stale TID when set_deadline()
-fails in shrink_t()?
-
-shrink_t() posts shrink_ready and exits immediately on error without
-recording an error flag, which autoreaps the thread and releases shrink_tid
-before pthread_join().  wake_after_deadline_shrunk() then sleeps until
-105ms and calls proc_state_of(shrink_tid) and
-set_constrained(shrink_tid, ...) on the exited TID.  The same pattern
-appears in widen_t()/deadline_widened_asleep(), shorten_t()/shorten_case(),
-and flip_t()/params_flip_no_gain(); storing err before sem_post() and
-aborting early (as pr_h() and vic_b() do) would avoid it.
-
-[ ... ]
-
-> +static void *cmix_a(void *arg)
-> +{
-> +	int err =3D set_deadline(0, 15 * NSEC_PER_MSEC, PERIOD);
-> +
-> +	if (err) {
-> +		ksft_print_msg("A refused as a deadline task: %s\n", strerror(-err));
-> +		cmix_stop =3D 1;
-> +		sem_post(&cmix_go);
-> +		return (void *)1;
-> +	}
-
-[Severity: Low]
-Should constrained_after_job() return KSFT_SKIP instead of KSFT_FAIL when
-cmix_a() or cmix_b() gets -EBUSY?
-
-Together with the 5% fair server, B (75%) and A (15%) require the full 95%
-default admission limit.  On systems where sched_rt_runtime_us is lower or
-the fair/ext server reserves more than 5%, set_deadline() returns -EBUSY,
-which currently fails the test rather than skipping as
-params_swap_overload() does.
-
-[ ... ]
-
-> +	rb2_t_locking =3D 1;
-> +	if (syscall(SYS_futex, &rb2_pi, FUTEX_LOCK_PI | FUTEX_PRIVATE_FLAG,
-> +		    0, NULL, NULL, 0)) {
-> +		ksft_print_msg("FUTEX_LOCK_PI: %s\n", strerror(errno));
-> +		set_other(0);
-> +		return (void *)1;
-> +	}
-
-[Severity: Low]
-Should reenter_pi_blocked_in_gap() skip on ENOSYS and wake the main thread
-immediately if FUTEX_LOCK_PI fails?
-
-Unlike the other PI cases, this one bypasses pi_init() and invokes
-FUTEX_LOCK_PI directly, which returns -ENOSYS when CONFIG_FUTEX_PI is
-disabled.  Because rb2_t() returns without setting rb2_t_locking negative,
-the main thread stalls for the full 1s wait_for() timeout and returns
-KSFT_FAIL instead of KSFT_SKIP.
-
-[ ... ]
-
-> +	while (!rr_stop) {
-> +		uint64_t t =3D now_ns(), b =3D rr_back_at;
-> +
-> +		if (b && !rr_t_ran && t > b + 2 * NSEC_PER_MSEC)
-> +			rr_t_ran =3D t;
-> +	}
-
-[ ... ]
-
-> +	/* Store it before the switch back. A T given a new period runs at once=
-. */
-> +	rr_back_at =3D now_ns();
-> +	err =3D set_constrained(rr_t_tid, 10 * NSEC_PER_MSEC, 20 * NSEC_PER_MSE=
-C, 5 * PERIOD);
-
-[Severity: Low]
-Can the 2ms grace window in rr_t() expire while T is still running as
-SCHED_OTHER, causing a false failure in reenter_runnable_in_gap()?
-
-Both threads share P's single CPU, and T is already runnable as SCHED_OTHER
-when rr_back_at is published:
-
-reenter_runnable_in_gap()
-  set_other(rr_t_tid)
-  rr_back_at =3D now_ns()
-  <preempted by rr_t as SCHED_OTHER>
-    spins for > 2ms (e.g. EEVDF slice or HZ=3D250/HZ=3D100 tick)
-    rr_t_ran =3D t                       <-- recorded while SCHED_OTHER
-  set_constrained(rr_t_tid, ...)
-
-On systems with 4+ CPUs (where the EEVDF base slice exceeds 2ms) or
-HZ=3D250/HZ=3D100 kernels, T can run past b + 2ms before set_constrained()
-takes effect.  Checking sched_getscheduler(0) =3D=3D SCHED_DEADLINE before
-recording rr_t_ran would avoid the race.
-
-[ ... ]
-
-> @@ -5937,6 +7832,144 @@ static int params_waking(void)
-
-[ ... ]
-
-> +	while (!err && (t =3D now_ns()) < start + SW_SETTLE + SW_WINDOW) {
-> +		if (!t0 && t >=3D start + SW_SETTLE) {
-> +			t0 =3D t;
-> +			cpu0[0] =3D sw_state[2];
-> +			cpu0[1] =3D sw_state[3];
-> +		}
-
-[ ... ]
-
-> +	t1 =3D now_ns();
-> +	used[0] =3D sw_state[2] - cpu0[0];
-> +	used[1] =3D sw_state[3] - cpu0[1];
-> +	if (err) {
-> +		ksft_print_msg("a change refused: %s\n", strerror(-err));
-> +		goto out;
-> +	}
-> +	if (100000 * (used[0] + used[1]) >=3D SW_MAX_SHARE * (long long)(t1 - t=
-0)) {
-
-[Severity: Low]
-What if the main process stalls past start + SW_SETTLE + SW_WINDOW before
-any loop iteration sets t0?
-
-The loop exits with t0 still 0, so t1 - t0 becomes total monotonic uptime
-since boot.  That inflates the denominator and lets the test silently pass
-without measuring the window (and can overflow signed long long if uptime
-exceeds ~3.4 years).  Checking !t0 || t1 <=3D t0 and skipping or failing
-would catch this.
-
-[ ... ]
-
-> @@ -11250,6 +13319,12 @@ static void run_p_cases(void)
->  	}
->  	for (i =3D 0; i < N_P_CASES; i++) {
->  		const struct p_case *c =3D &p_cases[i];
-> +		long long bw0 =3D total_bw_of(top_cpu(1));
-> +		long this0[3];
-> +		int k;
-> +
-> +		for (k =3D 0; k < 3; k++)
-> +			this0[k] =3D this_bw_of(top_cpu(k + 1));
-> =20
->  		if (ok && make_p()) {
->  			remove_p();
-
-[ ... ]
-
-> @@ -11269,6 +13344,34 @@ static void run_p_cases(void)
->  			ret =3D c->fn();
->  		remove_p();
->  		server_restore();
-> +		/*
-> +		 * A task of the case can keep its bandwidth counted after it
-> +		 * exits: until its 0-lag time, or until its debt is repaid. Wait
-> +		 * for that, so that the next case starts from the same total_bw.
-> +		 * A lower total_bw also ends the wait. Bandwidth lost by a case
-> +		 * would never come back, and the wait would then cost the whole
-> +		 * 10s.
-> +		 */
-> +		if (bw0 >=3D 0 &&
-> +		    wait_for_step(10000, 10 * NSEC_PER_MSEC,
-> +				  total_bw_of(top_cpu(1)) <=3D bw0))
-> +			ksft_print_msg("%s: total_bw %lld after the case, %lld before\n",
-> +				       c->name, total_bw_of(top_cpu(1)), bw0);
-> +		/*
-> +		 * this_bw can stay higher than total_bw shows. A task moved to
-> +		 * another cpuset while it sleeps leaves its bandwidth in the
-> +		 * this_bw of its old CPU until it wakes up or dies. Wait for
-> +		 * the three CPUs that random_mix() checks.
-> +		 */
-> +		for (k =3D 0; k < 3; k++) {
-> +			int cpu =3D top_cpu(k + 1);
-> +
-> +			if (this0[k] >=3D 0 &&
-> +			    wait_for_step(10000, 10 * NSEC_PER_MSEC,
-> +					  this_bw_of(cpu) <=3D this0[k]))
-> +				ksft_print_msg("%s: this_bw of CPU %d %ld after the case, %ld before=
-\n",
-> +					       c->name, cpu, this_bw_of(cpu), this0[k]);
-> +		}
->  		report(c->name, ret);
->  	}
-
-[Severity: Medium]
-Does skipping these post-case waits when debugfs is unavailable still leave
-random_mix() failing after params_swap_overload()?
-
-total_bw_of() and this_bw_of() both return -1 without
-/sys/kernel/debug/sched/debug, so both wait loops are bypassed completely.
-params_swap_overload() runs right before random_mix() and exits while its
-reaped children still carry multi-second 0-lag debt on P's CPU; when
-random_mix() falls back to admission-only checks without debugfs,
-probe(cg_p) measures a depressed base_p before the debt drains, and
-admits_in() fails once the debt expires mid-test.
-
-[Severity: Low]
-Can these pre- and post-case sched/debug reads be combined into a single
-pass and guarded by ok?
-
-Right now run_p_cases() does four separate full scans of
-/sys/kernel/debug/sched/debug per case even when !ok causes all cases to
-skip, and each scan walks every thread on every CPU up to top_cpu(1..3).
-After each case, the four sequential 10s wait loops can also stall up to
-40s (4,000 full scans) on a leaking case, risking the 600s kselftest
-timeout; polling all four values in one pass inside a single wait loop
-would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D33
