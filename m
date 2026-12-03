@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286753;
-	b=sht9yT+Q3hAOi/l1JaKOqoJcDEJZQdrvNrZtWZ6SS/kRdC/ip9lxba5jIWZkOHNCszI3
-	 3lOFeyJPnlWe90PJXUmF7xhXkpToUu0smPub2ls9jbhXHMG/2KjHP3hhf/SHy9kqFtgqB
-	 tcURFI2TFSIs/a8TwODCskcl+D2l9Ws7IIuLbz8fVz5NFenDd2mqvx+KpKZSRHhUg9BJ4
-	 wkH+EMN40jiXNiOTt0BKYmxJ39DRdvmLNJiXuztTMtc5qzXWCeOy53Btft82OTSvO4CRQ
-	 Wsj4i7iP2S/HSzAf2GojSaVh7fd6IwGdhox0xw8c5IoMs6mpxeVAIIY8Wox2Anb8zsw==
+	t=1796286797;
+	b=1klGhWlzoWyht2e56G+rFR/UXT95szpsC3/4uElWrOyXOIWMqBdcFmiVrS++vIOAoz8o
+	 PFnl+vGe9gP6kdyGweu88kDFq4b30Rim+4sSSDtxr2slwByHZs82h03PbHdwpbRsGTfP7
+	 0CRu3IaYxxCNvFYuCJjojEqflsSSPSa/mG1+En4b+9/ApRtG4VHoJYkWoFFpXez9PV8ED
+	 tGbU7/oE/JBgG+/KpIDzKUCMOy4i65X6zQ87cj0pY5MkLLjRpTdmX8JiD7a6bUuTI14k4
+	 EN6bTRtfZyE25oierIH3zO83S8F5TQA4gSlbgBGl9JQ6jn/AHJ+nwOxBtQ2tM/XWPHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286753;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
-	 X-Content-Kind-Code:X-CPGS-Detection:X-Drm-Type:X-Msg-Generator:
-	 X-Msg-Type:X-Reply-Demand:Message-ID:Date:X-CMS-MailID:
-	 Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:CMS-TYPE:
-	 X-CPGSPASS:X-CPGSPASS:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=564LcB7PSVAteYO45C7DxWM6VYcAka1LssAdPm2v6zI=;
-	b=VZlXa53A957x7I4HgjvSD3OX1nrSz7ZTYcLjPBitG6VcC9B6E1DNIdxX7avgK0IC6Z6E
-	 20smh3gifw4jZKFbzB6WXnAYkIUHbMXC2nwC+0eSuYJl7dXTZdME6GvbEwBrUBcMGvT/b
-	 12g6hnhgjrzMnhVsMic03advoZ6PDQ6fPc8GvkbvJOZKZJYb28btgSNUz9moblNNXsHXf
-	 3VaWMR5/aZy2Sc5za1ipiqx3J2a+YF9igyCXqQ1CyWeyPJfIDTtCmdecrkAYdIs8Ta7wi
-	 DMwyB++oSkN9gRdeJAsbI1dOoi/V767wyghOixrcdKHIE30BEpBwLM/OTkyVK+r2znw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286797;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nXOGZkEuHxPNapBj0bGTJynhX614S5xcncoMZbDi0Ng=;
+	b=nk9JJuHYZqrHkPdFNvbQ/PtIFLGKs57AEkS2+3chX8QznwRHC9pPGzIkP9ku2b/pfgpx
+	 MSfBhnmQVwogBMTWHadIqrVu62hnSt+4SUgSZdmGMiH+B62xoWcKhep/pjS+3SKauG9hg
+	 vdP2EaI56+UWIXLxcRnAgZuvVFoP5v7X7EVwIyJ2W79mZUNFpZp/+0mgVvTv4Nu/E8J7D
+	 S3sDP0088SvOoi20BP9NUNuH+UQfJqqj2vnLBjQ8WSV3y2x+B/E7M8M3sIdeyHEyYLyVa
+	 v4o1oUaY92kCgDxfwJPQ80I0AB5LedcCM94Yy/cuXA7A0+qk9kib9AUqngnkE9Afm4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="eZpFoXq/";
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BG97oMav;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18167606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18167606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160F8606A33A
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eZpFoXq/
-Received: from epcas2p1.samsung.com (unknown [182.195.41.53])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261203083229epoutp040ada453310bd279e7959097307251fe7~tsUglGFmN1593515935epoutp04B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:32:29 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261203083229epoutp040ada453310bd279e7959097307251fe7~tsUglGFmN1593515935epoutp04B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796286749;
-	bh=564LcB7PSVAteYO45C7DxWM6VYcAka1LssAdPm2v6zI=;
-	h=Subject:Reply-To:From:To:CC:Date:References:From;
-	b=eZpFoXq/GFS9VXhczm0oDM1I44M3/wx48TIjOV+KMB1q64zLlGcs6o+KUWKTKdzqM
-	 cYVH4ajq+qHGR8U77473XSS3h6IT1a/7wuLC7TX1MIGmIZ7pelgD67xdCa5reF7PLr
-	 7HaRFQsPeKfBlKOjI5RExuuGp8MURWeSJKzIsnlc=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas2p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261203083229epcas2p2d51ad3e59d9d9785744483e2a44d7d95~tsUf7WwMi0786007860epcas2p2a;
-	Thu,  3 Dec 2026 08:32:29 +0000 (GMT)
-Received: from epcas2p4.samsung.com (unknown [182.195.38.212]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jg7Cw5Rzqz2SSKY; Thu,  3 Dec
-	2026 08:32:28 +0000 (GMT)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BG97oMav
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB08A1F0092A
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:33:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286796;
+	bh=nXOGZkEuHxPNapBj0bGTJynhX614S5xcncoMZbDi0Ng=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=BG97oMav1Z+bPca02aZqWRTTuzy5XOwmt2PWdmvBWsludgLLkRTyCYLG3qFYLS+m8
+	 0ZsoBH9Bn+YdqQC8MGN+w6t4SfH6krblIiBO8q+jvZlkiDXNZuuuCvoUgJTxIUtS9d
+	 6rH1Ww3oMNX1MH1NAsMUNoxjjEMvA95r2Y6gJ6A6CtzGkTzIdmiVQ3wyGugsDOgBwE
+	 qrR0fBZVZHQ64TUPOVy9jagKWVYwE6jilChRMk5XQ9dRbm2LOGwiuQXBB/GZgHGnuh
+	 9XffEl2U8o6ylMSMpRsSBwDkMs7FfUF9ERO/fhZA2RhGzm4Uk2CuJV4077HmO6fJ1m
+	 9DU81lqIifiUg==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3683264fcso1926260e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:33:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFEyWGz3Lw+Fah2+h+HLXvWz2SGQfN5YxD4wI1AisC0/dQTt/APLMzvdy+dLBMvdgDNpw2OypCx/jAQaes=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6bC+rezO6+fVrm5wTYGvCEO3X38757c4MZVy9E+urJuwvzJzA
+	49J1/pwH+3GSw+VU40LOBgJ17IHyXlRDpdbdIcKVXkscWmAMqdN4ifubBNxIND77M2CYoN0qimU
+	DuEC7l23SR7yMmlMwY2a9r/1e13BITBg=
+X-Received: by 2002:a05:6512:1193:b0:5c1:57d3:efd0 with SMTP id
+ 2adb3069b0e04-5c1bc80fd63mr12170083e87.35.1796286795561; Thu, 03 Dec 2026
+ 00:33:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,56 +58,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: RE: [PATCH 0/2] block: write streams on partitions
-Reply-To: keosung.park@samsung.com
-Sender: Keoseong Park <keosung.park@samsung.com>
-From: Keoseong Park <keosung.park@samsung.com>
-To: "axboe@kernel.dk" <axboe@kernel.dk>, "hch@lst.de" <hch@lst.de>,
-	"kbusch@kernel.org" <kbusch@kernel.org>, "hare@suse.de" <hare@suse.de>,
-	Kanchan Joshi <joshi.k@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>
-CC: Keoseong Park <keosung.park@samsung.com>, Jinyoung Choi
-	<j-young.choi@samsung.com>, Jeuk Kim <jeuk20.kim@samsung.com>, Yunjae Jo
-	<yunjae00.jo@samsung.com>, "linux-block@vger.kernel.org"
-	<linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, SSDR Gost Dev <gost.dev@samsung.com>
-X-Priority: 3
-X-Content-Kind-Code: NORMAL
-X-CPGS-Detection: blocking_info_exchange
-X-Drm-Type: N,general
-X-Msg-Generator: Mail
-X-Msg-Type: PERSONAL
-X-Reply-Demand: N
-Message-ID: <20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d@epcms2p2>
-Date: Thu, 03 Dec 2026 17:32:28 +0900
-X-CMS-MailID: 20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-X-CPGSPASS: Y
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-223,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d
-References: <CGME20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d@epcms2p2>
+MIME-Version: 1.0
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-1-703175c6340c@gmail.com>
+In-Reply-To: <20261125-almondplus-offload-rfc-v1-1-703175c6340c@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 09:33:03 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkMSKSUe75hnaUfm7OcWiHJxcDJ9M2H-TW15gh5di2yKQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qs6TD_yIsrxitpTYGFNFfn_sPVRNWewOA9bc71rnkFKR-CFuP3Hoe31QE
+Message-ID: <CAD++jLkMSKSUe75hnaUfm7OcWiHJxcDJ9M2H-TW15gh5di2yKQ@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 1/7] dt-bindings: net: dsa: allow the QCA
+ four-byte tag protocol
+To: filipp.dunsky@gmail.com
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Fil,
 
-Gentle ping on this series.
+On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
+<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
 
-Some context on why I'd like to get this moving: commit e6c8140bd06d
-("f2fs: map data writes to FDP streams"), merged in v7.2, makes f2fs
-tag its data writes with write streams. But bdev_max_write_streams()
-returns 0 for partitions, so this never takes effect when f2fs is
-mounted on a partition of an FDP-enabled NVMe namespace.
+>      enum:
+>        - dsa
+>        - edsa
+> +      - qca4
 
-The series still applies cleanly to for-7.5/block.
+Why should this be selectable in the device tree?
 
-Jens, Christoph, any comments on the approach? In particular, I'd
-appreciate feedback on whether a per-partition sysfs attribute is an
-acceptable interface for reserving streams, or if you'd prefer it to
-be configured some other way.
+dsa-tag-protocol is documented as:
 
-Thanks,
-Keoseong
+"Useful when a device supports multiple protocols and
+ the default is incompatible with the Ethernet device."
+
+So when does this situation occur? Does this device
+*really* support multiple protocols??
+
+Yours,
+Linus Walleij
