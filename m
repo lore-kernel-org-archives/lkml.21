@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.130
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.73
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796294962;
-	b=5T9sZB2IP1oPyU3Kw7D35ag4VYgJtWgVxlR+W9+CLAjna83LR7r8JA8ZSDW9meGgW8MO
-	 ZWwwpiVn7oH3zc2IPD5j0Xv7iCjkbakeF4/3gbJjfC4SvTknHS0SsXOFm1yDX9yuZyVBk
-	 clU1Vn/WRqKkHnAe5WEembnWQuUDcR3ohMgYdyQOivgkpZtBGCfJ/8qbQ5TI6GdZUOa2r
-	 1FlmBXCrcU7WoWkncC6b+8WYFc9x/b793JDbucoboCE1Z0u3Vfd5BN/u+1/tTxHoKD8Um
-	 QREC7263PADBxAUVTY+J9zRr/Dn1soRkEgwRFdiMov+J53/2OIHg7PfgJKYYx9/xedw==
+	t=1796294968;
+	b=WHgwg6+ceLMeIXcAAkOnp3J32q3cWVWwGttCPmEWUuMfMnKZ82PtuollFaG+5oHPRU5c
+	 3O5zAFBJ8GUjUNweltG3tUvqjW24BHaxpr3BzyVmDUqpFxmaGTaqL69YmPRvqGeWfRJcL
+	 bWNvuqFRvW3j6cLcppKkQfzpIzkWZDQLP90//10jZJGf4q6RudNOxKnawR8HKvx62h0Ge
+	 LH6mwzKzQwz+lgR16PI7DtB1gmJgEbieKviFCV4h/Oi8bxjbV+PJCU1BHet5a0IOzp22O
+	 4Vl/8H4uLFupO/VcRI3P8iJ2kpmccuwlwKJ7bI50/PiflxXFa0vFBxt7zY3N+t5dA3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294968;
 	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
 	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -25,46 +25,46 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=O8cUOkkm6RgRwjSvdc3+6qQ6qxGh8cSWVJ9pzx+ypMo=;
-	b=XxMvoBJODlq4VYOlDDGYc/ZfjgbcZRo2yuQpfoxlnZJsk5qwXt9AxF+3f0r8k8JzjsFE
-	 fQ1478g1AEwK1zMRD5wfcwVX0tBqUyMudK2o7YvzCJmyZelJu267yAB+ul9Um8qEvTYnq
-	 9Ef6wlKR0vWfZCDPQ1zge0SDvYGTxuh9Zty520jM+UJ9DselYTLCIC83x8gSHF4sSo3At
-	 yyXOj88Y0TffftzLlPlbJnOPgXqZPPe6nbYXr11UxxpLTF28+8y3iltY++UV3SbvtWDwB
-	 ni/jSWEvY6Ks9nhUUkH7wCGMx8qGrsrLN7ppitUvASFj5lAgW+YtWC3MGk0VtQekWAA==
+	bh=613pq/3y7otWREK4k0p9WB3ujIowxyH1kxaIMaVB8x4=;
+	b=Oewxkp7s53f6eyNzq3UyaasBs2cCoS1nMT8cBYjt4KoqGO+nN/WwD01umwSBQjPU2+NP
+	 1JE/DYAYEb3Kh5OijWxkZjz3Vh8pRmLldO44WWxVNShn+G9ftsajcYfLZemrPV5brf4Bx
+	 Ow3OjgnKXd3W78G4Kfpz3o3iL16+8qXx64LvvWtrlybj2V3uZHUPcCIjA2S7X1Q5H3HTp
+	 eJe0mWiEWrwfvWzkbhSne+bxe87eX6jQoOipOuCt7Lf6p+8p82gZ+LGXs/e4JHQKUB3ll
+	 OCkb5zepqFn4zL5ByPvUuqUNa/wuytnpBb1v62zXviwc+51DMU4diyYXGXGx+wxzQoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.130
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022130.outbound.protection.outlook.com [40.107.75.130])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.73
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023073.outbound.protection.outlook.com [40.107.44.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B55B606A683;
-	Thu,  3 Dec 2026 10:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B55B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09819606A681;
+	Thu,  3 Dec 2026 10:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09819606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EUJ3cNIVHT5g6iLy09mhFX0BlRhqOMrhKiqor/+h+/A09vVrRCtnE1WzV0HNJVRuL08L9soa8mRbE4ZhwbFdmAQIk/yKLUH3k+GX5yGkrXl8BSGVyi3EGVYGiycbFImX477uyEsQp4VdNJPbC1zB+H1Bf04gnhS7dgUW+alVj/CqAwjKhql8YQdm8I8bagQKJ6b2XTwWVDoKD9tlFPYg/OOYMiwLGGalrVoTDGPaiVbxoVFhXbp8doo0UpW/TnSO1n3o9H0WCog8v1FqeeOOOZaAx5qSCrHL5oo4m7bXSVd0ARtFWCQY2Eb21kQwLNnhJ4bbGrb2J1cID/f4rLujIw==
+ b=cocrvUZ3tXw9IdinfLBcebQWG724sDzkY29s3YuhHGsModDHJrJySbJDtzALTttduOjX1MvrkjRlyJlTQWIGl3Rva8hqhA8il7CTc8MZmkmzeqj/qPy8H/WtIiqm7URvKDFKbZQb2rVJGs/H11O+S58yj483iHJMo4TvEhP1srC6O3QVSEQCScYEAcYWtirR6TgualG0GZIvT8hBAyeg3aHZMwVO4W56butyFMoBu2HgnVdM0H4HobajFy9GbI6/hBnfEP1ifVi/tadQFyH/5x+gyiPO4up4ymcWb8QvjS6CuX3jJ1C3pzS8rC8RjE9nnwcd49rCJn+hqFxutrNJkg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O8cUOkkm6RgRwjSvdc3+6qQ6qxGh8cSWVJ9pzx+ypMo=;
- b=YyGBdr0mj8p665FeGW7PWpDVoLG4C7UpHacEiAF4xJxt24Q91shlpoMNWNpYcOMr41Ai40H49beYQcErNO1HEvddm01M97vOR5udlksx8eCsaeOzfmenMha60kcQdwiuqImfvIHEWIrfZVka8cU/9wlR4VuDLdh2tD7fN5GF76ZLWNlofvvMkGqbQRF1x29DShMihRkPNrZgdvVIkAhoHQZbMjM5jFxvft6Bq0ZV3DRIW4lCv0FSOcxr4bOCirUj1B6gnYMrIZ2GAWmxPVsjvecuNtAU5oHMHbhn17nlqk3q9mhKRMAbz2raBFK3epsK6qkbaBs9u0Wffu6I8jJ6sw==
+ bh=613pq/3y7otWREK4k0p9WB3ujIowxyH1kxaIMaVB8x4=;
+ b=PUrHUxxRv/hL5ADJXJpW9gjfgsRT9gsFCP+Cui+s9DW7HznuMchny7QI3lBjVBaCggKdta2fzFLmpskPa3psO9jnGIU+tQ8rmDJ663dYBOFbOggefcx5nqDJv+00+aQFz52A76R1Zyi+wQ7/X40YBlpgRnlgEmaa0gVSryzNEXc6xnibvOpujZmCjRNr3hlMBCqwy1arOAn5NYmUD6SHBx9RoGHS6GoGkxXiQtA2cquletxIstJbcJtXwO0pYnfmv8gpZ3CE7DXChMI4GUS60mVx0OqRXsuBqKerUO4aeO+mqtx04P3EHdnO7xXH1uo5cz6+0k91K4zRgmFilW8nFA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
  dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
  not signed); arc=none (0)
-Received: from SI2PR04CA0015.apcprd04.prod.outlook.com (2603:1096:4:197::21)
- by KUYPR06MB8723.apcprd06.prod.outlook.com (2603:1096:d10:8e::19) with
+Received: from SI2PR06CA0016.apcprd06.prod.outlook.com (2603:1096:4:186::22)
+ by TYZPR06MB6328.apcprd06.prod.outlook.com (2603:1096:400:363::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
  10:49:18 +0000
-Received: from SG2PEPF000B66CB.apcprd03.prod.outlook.com
- (2603:1096:4:197:cafe::a8) by SI2PR04CA0015.outlook.office365.com
- (2603:1096:4:197::21) with Microsoft SMTP Server (version=TLS1_3,
+Received: from SG2PEPF000B66D0.apcprd03.prod.outlook.com
+ (2603:1096:4:186:cafe::3d) by SI2PR06CA0016.outlook.office365.com
+ (2603:1096:4:186::22) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Thu, 3
- Dec 2026 10:49:17 +0000
+ Dec 2026 10:49:18 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
  header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
@@ -72,11 +72,11 @@ Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
  222.71.101.198 as permitted sender) receiver=protection.outlook.com;
  client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
 Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG2PEPF000B66CB.mail.protection.outlook.com (10.167.240.24) with Microsoft
+ SG2PEPF000B66D0.mail.protection.outlook.com (10.167.240.26) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 10:49:17 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 10:49:16 +0000
 Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 8E8A9427EFDD;
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id B37A340920E1;
 	Thu,  3 Dec 2026 18:49:15 +0800 (CST)
 From: Gary Yang <gary.yang@cixtech.com>
 To: Vinod Koul <vkoul@kernel.org>,
@@ -93,10 +93,12 @@ Cc: Gary Yang <gary.yang@cixtech.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 0/2] phy: cix: add Sky1 USB/DP combo PHY support
-Date: Thu,  3 Dec 2026 18:49:13 +0800
-Message-ID: <20261203104915.231202-1-gary.yang@cixtech.com>
+Subject: [PATCH v8 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
+Date: Thu,  3 Dec 2026 18:49:15 +0800
+Message-ID: <20261203104915.231202-3-gary.yang@cixtech.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261203104915.231202-1-gary.yang@cixtech.com>
+References: <20261203104915.231202-1-gary.yang@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,64 +111,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CB:EE_|KUYPR06MB8723:EE_
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66D0:EE_|TYZPR06MB6328:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 3ed1b6a8-f51d-486c-37d5-08df512b1462
+X-MS-Office365-Filtering-Correlation-Id: a8c8a8a9-c641-4bfa-c737-08df512b1436
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|36860700016|82310400026|1800799024|261022075727099003|10067099003|261022105027099003|5023799004|56012099006|261009223027099003|261021123027099003|261102123227099003|261021121427099003|261022113327099003|261028144727099003|261026121527099003|261026140227099003|18002099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|7416014|23010399003|5023799004|6133799003|22082099003|18002099003|3023799007|10067099003|56012099006|261021123027099003|261028144727099003|261102123227099003|261022113327099003|261022075727099003|261026140227099003|261026121527099003|261021121427099003|261021135927099003|261022105027099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	Y9cdP0zymHPTA2mmFb/P5n7fxsjgJIhcdgK6cSiyIEaKLWl8fJOy+zjYHnl966sz4l+OEBa13Gg3ao+Q5osU9yuUWiQ1kLqOTj+lhEmK5q1ZXuHeuQ7z8cuT9GaDcmRuN6FkIgQf+JoHdhKX8sv1HbdJMoE5qyCXU3AjC74VVlBsMzpa79MB650IkMJFl9rOFVxYiALNb9catzyyLdeou1MkS51wtpZiYBInjv4qPN7VlYuoZpYA0r8e3zTgS6g6Q4rTAFFoBeR2YB8JqJEDcAmpPyQ7SoyaFqo9DXokAOdDLaGMurFRxM9vOYE6sGgEZIgz2t5cz9RUgcp54ZxuvSOTH+h1ABxbq4XSKEFm6Yd7YHubzAgcqUyEX2EaSFt/KH9ctL7K+dUWJFwR2Co04X+En36az7wumNFUhMRhjaEiCNxGn4SaTe10j58cfFM2/JDBuA6OpCYomgkWieKmsl1fC5xyXCZJg67HwgmOhvvyTYWiwY/FkRCYZ6FufSsOoe0WBLP4+ilTlL2FoLjiBNuF+XJh6kqLNsBNMKmELnQE3B/TJfSQnIRh9fPdK8ipmCuDsBnFAVC1sRZ/WZD49zlAt6JBWvqZLJqZR11XeYGL0nrRnxu6GXmkmzfeBXwSXUrwSuWWsU1SUfpXrPMeeaH0NQqnvvEBk/RQexGwJa0=
+	xMb8VOv0h/Ne+T3n8C2/yra0Heaq7dcTrvnJiLbfWzQZ4T0M3LmPrQQHcYGfUJLgNBBQisBWF0iiklrJClVRgfAHc+SNLNqPQdX60loGjrLFJU3K/0xJaEDtNId3LPRXgB789HKUFL5cwjicgHp1auu3WAC+dp1EW41/SXe259L0RiIagiyMCUSQh11weL3tfvllI2VDttqqpgSVay1q33/GDamOwnzkNWRIlbIpkSIkokQ5g+E3q0f2/dSJR1rLNUguDDxnrOjGQheWpfz2pgdgbmLjN73XvU4bgfuTVwcatcbQ0eXulzkdrHk/a2bCB1u2PHAddrL9N1cFeUOLdJKKgTndS6r3lKJqXW+OaO03bmkxMlrAwXBQP657kGB/DWd6ITaROl0A2CKYRFlnN0U+jLPM8QaBxWNzPstVDfQpL4iR8rod7gRci5iI2FSGPNgcvU3qPhlr4iCMA5pOIfAIgLRcpzSZEefQEsUweCWPW2TnaPHpgiVeOR3zd35AGrOBuPQcAIa1JGf8VSXkBV0uipv7q72zhzoPa4ozyXm/RlIQalzdKeP7QRhPeLVLPbhK/pKHyu48ZMhLaIJcztFMqUVuY+GLsWxwv3r2rTqA6gE9oZ14WeL4wgnUkY0H13CTPZoBQRpskP+sv4sYp2h+D9fGk1ZAyC3+h6sp9D8tdLAjreMiSidS/tj4zFOHH0F6wbw5WheSJUT+zb/Htg==
 X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(36860700016)(82310400026)(1800799024)(261022075727099003)(10067099003)(261022105027099003)(5023799004)(56012099006)(261009223027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022113327099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(7416014)(23010399003)(5023799004)(6133799003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261102123227099003)(261022113327099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021135927099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	FZhddn0fLkx1g5YgX/ONr3goukNNTVA4mPTRD8EpjWa3J02yhLjUDm0qz5n37Q8syPWClIsxzVCFS+xwU96bmLHJJXlj7tB5bw+7i3WvQ/YQXpwFQQeacZVltepZJg5GCDfevJEhlAcztSR4ozyIrIFbVjcggCEHSG+N96nY6auBAYBQKg8USvTJmfiq89pW7wTGuaVogRoz37PGLmaPDMsVA2fa0tJy5VS6r9UZ926YwNBmV517p/vew+ZVIrR1Dsr8NwxE2jDmfR1CH6/oIrUXl9VU5e0VAAM6YFCW15OBaXBdzr99KXTbk2khvYJqegsP4YIKmTL/9V8Kctq+K66g84csZubtXSXDO8XpFxyRhkp7W8ncPF3DP8OZx7tGhhsw43P8Z0ZSgHo4yb7wflf5q8MV3xU1ebD8Astl+VMnacU0bQrm53RF8tshtSlu
+	kUMxA3gLjQzx7395siLZAXi1YdOeI0a+5ScYLkklSI6hE+yd+NzWQlAedeN+h/EacTCSfqtQLy0LifhF0NbzN8wZhOjUseaVZ6f+5sQj/EbuoYXYT990mSRdDHcMZN9JvsCIBFE7II/byBgjbyeHd34frpu4EKjBqg7WKOroPwbD7b/988/MwFIXL2zObF7hvAvIr0On2PtI1qK8KJMS+jLGsVUHXhws3ERmnbb+47pd/+x0rSOj0lSJrvVy8X6/AvespTPKuI+iCb86HZGy5p+Rc3x1RUw2mq4X1GZGeYuUlN3pH0lcGrTuxYJW9ZjI53mGMpttNAv8A20cXMzihgairzU8Mwfv4UYcCVxGqPm4267hBn1pTqsOb6kQZdPxHhRxD54Nwp08abel5KSOvdWhTCJ/+rBgkKcKrylB9w5918+3e+5ixCfmgBrlsYnM
 X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:49:17.3074
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:49:16.7999
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ed1b6a8-f51d-486c-37d5-08df512b1462
+X-MS-Exchange-CrossTenant-Network-Message-Id: a8c8a8a9-c641-4bfa-c737-08df512b1436
 X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SG2PEPF000B66CB.apcprd03.prod.outlook.com
+	SG2PEPF000B66D0.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR06MB8723
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB6328
 
-This series adds support for the USB/DP combo PHY of the CIX Sky1 SoC.
-Each PHY instance drives one SuperSpeedPlus USB lane and up to four
-DisplayPort lanes of a USB Type-C port. The USB and the DP controller get
-their own PHY through the PHY_TYPE_USB3 and PHY_TYPE_DP cells. Plug
-orientation and the USB/DP mode decision are taken by the Type-C connector
-driver; the PHY consumes them through the Type-C switch and mux API.
+Add a driver for the USB/DP combo PHY found on the CIX Sky1 SoC. A
+single PHY instance drives one SuperSpeedPlus USB lane and up to four
+DisplayPort lanes of a USB Type-C port, and exposes them as two PHYs
+selected by PHY_TYPE_USB3 and PHY_TYPE_DP, so that the USB and DP
+controllers can bind to them independently.
 
-The USB and the DisplayPort controllers and the Type-C connector are not
-yet described in the CIX device trees. The graph links and the consumers
-will be added together with them.
+The PHY supports Type-C plug orientation switching, which is driven
+through the S5 system controller, and muxing of the PHY lanes between
+USB and DP, which is programmed in the PHY registers. It registers a
+Type-C switch and mux with the Type-C class, so the orientation and
+mode decisions are taken by the connector driver instead of the PHY.
 
-Patch 1 adds the binding and patch 2 the driver. The MAINTAINERS update
-is part of patch 2, so that patch 2 can be applied without patch 1. The
-SoC and board nodes are sent separately as a follow-up, since they go
-through the SoC tree.
+The shared PHY is programmed once per mode combination: the driver
+tracks the current and requested USB/DP mode as well as the plug
+orientation, and reprograms the PHY when the mode combination or the
+orientation changes, but never while the DP lanes are still in use.
 
-Patch 2 builds on Luo Liu's "Add Sky1 DisplayPort PHY support" series:
-
-https://lore.kernel.org/linux-phy/20261102030425.1957585-1-Luo.Liu@cixtech.com
-
-That series creates drivers/phy/cix/ together with the PHY_CIX_DP Kconfig
-symbol and the CIX SKY1 DISPLAYPORT PHY DRIVER MAINTAINERS entry. This
-series adds the PHY_CIX_USBDP symbol and the new binding, and renames the
-entry to CIX SKY1 PHY DRIVERS. It should be applied on top of Luo's series
-to avoid conflicts in drivers/phy/cix/{Kconfig,Makefile} and MAINTAINERS.
-
+Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+Signed-off-by: Gary Yang <gary.yang@cixtech.com>
+---
 Changes in v8:
-- Name the system controller property after the S5 system controller it
-  points to (cix,s5-syscon) instead of cix,usbphy-syscon, which read as
-  if the PHY node referenced a syscon of its own.
-- Drop the redundant type of the orientation-switch and mode-switch
-  properties, which the common USB switch binding already defines.
+- Look up the system controller through its new cix,s5-syscon property
+  and name the regmap after the S5 system controller it belongs to.
 - Limit the voltage programming to the lanes that the programmed
   register table assigns to DisplayPort while the deferred
   reprogramming is still pending. The lane count of a new mode was
@@ -280,77 +273,2090 @@ Changes in v4:
   altmode driver switches the sink back to USB before the DP PHY is
   powered off, so that the controller does not end up driving an
   unpowered PHY.
-
-Changes in v3:
-- Drop the inline keyword from the register access helpers, drop the
-  udphy_write() wrapper and use writel() directly.
-- Return the actual clk_prepare_enable() error instead of initialising
-  the return value to -EBUSY, and reflow the retry comment to use the
-  full 80 columns.
-- Initialise the PHY mutex with devm_mutex_init().
-
-Changes in v2:
-- Replace the hand-written regmap backend over the PHY registers with
-  direct writel()/readl() access.
-- Take the DP link rate in Mb/s, as defined by struct
-  phy_configure_opts_dp, and select the register table from the link
-  configuration entry instead of repeating it per case.
-- Protect the PHY state with guard(mutex) and drop the goto-based unlock
-  paths.
-- Use dev_err_probe() consistently in probe().
-- Fix local variable ordering in probe() and sky1_udphy_init(), and
-  drop the unused register read.
-- Lowercase hex constants, fix overlong lines, add the missing copyright
-  header and a missing newline before return.
-- Move the driver out of ARM/CIX SOC SUPPORT into the CIX SKY1 PHY DRIVERS
-  entry, and drop the commit message claim about the bootloader handing
-  over an initialized port.
-- Validate the DP link rate before the PLL is touched, so that an
-  unsupported rate no longer leaves PLL1 disabled.
-- Honour set_rate, set_lanes and set_voltages independently, and keep the
-  negotiated lane count in the driver, so that a caller that only updates
-  the voltage swing and pre-emphasis levels, as dw-dp does, works with an
-  uninitialised lanes field. Validate all of the options before any of
-  them is applied.
-- Program the TX voltage swing and pre-emphasis levels per lane instead
-  of applying the settings of lane 0 to all lanes.
-- Add .init to the USB3 PHY ops and only touch the PHY registers while
-  the PHY is powered.
-- Track the active and the requested mode separately and reprogram the
-  PHY on the next power-on only when the alt mode or the plug orientation
-  has changed, instead of enabling the APB clock a second time.
-- Reset the PHY when it is reprogrammed, and only reprogram it when the
-  register table actually changes, so that an active USB link is left
-  alone when the mode changes between USB and USB+DisplayPort.
-- Handle the deprecated DisplayPort pin assignment F as a USB+DP state,
-  like the other Type-C mux drivers do.
-- Report the DisplayPort lane count only after the PHY has been powered
-  on.
-- Ignore Type-C mux states of alt modes other than DisplayPort, which
-  used to be mistaken for a DisplayPort state because the state numbers
-  overlap.
-- Describe the two PHYs with #phy-cells = <1> instead of child nodes,
-  reference the common USB switch binding, describe the Type-C graph
-  connection, and drop the cix,default-conf property.
-- Keep the binding example limited to the PHY node and its graph ports,
-  and drop the stubbed USB and DisplayPort consumers.
-
-
-Gary Yang (2):
-  dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-  phy: cix: add Sky1 USB/DP combo PHY driver
-
- .../bindings/phy/cix,sky1-usbdp-phy.yaml      |  148 ++
- MAINTAINERS                                   |    4 +-
- drivers/phy/cix/Kconfig                       |   16 +
- drivers/phy/cix/Makefile                      |    1 +
- drivers/phy/cix/phy-cix-usbdp.c               | 1753 +++++++++++++++++
- drivers/phy/cix/phy-cix-usbdp.h               |  257 +++
- 6 files changed, 2178 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+---
+ MAINTAINERS                     |    4 +-
+ drivers/phy/cix/Kconfig         |   16 +
+ drivers/phy/cix/Makefile        |    1 +
+ drivers/phy/cix/phy-cix-usbdp.c | 1753 +++++++++++++++++++++++++++++++
+ drivers/phy/cix/phy-cix-usbdp.h |  257 +++++
+ 5 files changed, 2030 insertions(+), 1 deletion(-)
  create mode 100644 drivers/phy/cix/phy-cix-usbdp.c
  create mode 100644 drivers/phy/cix/phy-cix-usbdp.h
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d05771fe5bb2..f53c2d9de226 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6522,12 +6522,14 @@ M:	Satish Kharat <satishkh@cisco.com>
+ S:	Supported
+ F:	drivers/infiniband/hw/usnic/
+ 
+-CIX SKY1 DISPLAYPORT PHY DRIVER
++CIX SKY1 PHY DRIVERS
++M:	Gary Yang <gary.yang@cixtech.com>
+ M:	Luo Liu <Luo.Liu@cixtech.com>
+ R:	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>
+ L:	linux-phy@lists.infradead.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/phy/cix,sky1-dp-phy.yaml
++F:	Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+ F:	drivers/phy/cix/
+ 
+ CLANG CONTEXT ANALYSIS
+diff --git a/drivers/phy/cix/Kconfig b/drivers/phy/cix/Kconfig
+index fd3becae2b23..84853a99f42f 100644
+--- a/drivers/phy/cix/Kconfig
++++ b/drivers/phy/cix/Kconfig
+@@ -16,3 +16,19 @@ config PHY_CIX_DP
+ 
+ 	  To compile this driver as a module, choose M here. The module will
+ 	  be called phy-cix-dp.
++
++config PHY_CIX_USBDP
++	tristate "CIX Sky1 USB3/DP combo PHY driver"
++	depends on OF && HAS_IOMEM && COMMON_CLK
++	depends on ARCH_CIX || COMPILE_TEST
++	depends on RESET_CONTROLLER
++	depends on TYPEC
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Enable this to support the CIX Sky1 USB3/DP combo PHY, which
++	  provides one SuperSpeedPlus USB lane and up to four DisplayPort
++	  lanes for a USB Type-C port.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called phy-cix-usbdp.
+diff --git a/drivers/phy/cix/Makefile b/drivers/phy/cix/Makefile
+index cc56c7586ec5..a1bc2b3d7ea2 100644
+--- a/drivers/phy/cix/Makefile
++++ b/drivers/phy/cix/Makefile
+@@ -1,2 +1,3 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_PHY_CIX_DP) += phy-cix-dp.o
++obj-$(CONFIG_PHY_CIX_USBDP) += phy-cix-usbdp.o
+diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-usbdp.c
+new file mode 100644
+index 000000000000..6d655cc0ac07
+--- /dev/null
++++ b/drivers/phy/cix/phy-cix-usbdp.c
+@@ -0,0 +1,1753 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2026 CIX Technology Group Co., Ltd.
++ *
++ * CIX Sky1 USB/DP combo PHY driver
++ */
++
++#include <dt-bindings/phy/phy.h>
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/io.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <linux/usb/typec_dp.h>
++#include <linux/usb/typec_mux.h>
++
++#include "phy-cix-usbdp.h"
++
++/* Distance between the registers of two consecutive PMA lanes. */
++#define PHY_LANE_STRIDE			0x200
++
++enum {
++	UDPHY_MODE_NONE		= 0,
++	UDPHY_MODE_USB		= BIT(0),
++	UDPHY_MODE_DP		= BIT(1),
++	UDPHY_MODE_DP_USB	= BIT(1) | BIT(0),
++};
++
++struct cix_udphy;
++
++struct cix_udphy_con_dir {
++	u16 offset;
++	u8 bit;
++};
++
++struct cix_udphy_cfg {
++	const struct cix_udphy_con_dir *con_dir;
++	int (*udphy_init)(struct cix_udphy *udphy);
++	int (*udphy_reinit)(struct cix_udphy *udphy);
++	int (*udphy_exit)(struct cix_udphy *udphy);
++};
++
++/*
++ * USB 3.0/3.1 Type C Alt Mode
++ *   port 0: USB_TCAM; port 1, DP, 8.1 Gbps by default
++ */
++static const struct reg_sequence sky1_udphy_usbdp_conf_normal[] = {
++	{CMN_SSM_BIAS_TMR,              0x0018},
++	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
++	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
++	{CMN_PLLSM1_PLLPRE_TMR,         0x0030},
++	{CMN_PLLSM1_PLLLOCK_TMR,        0x00f0},
++	{CMN_BGCAL_INIT_TMR,            0x0078},
++	{CMN_BGCAL_ITER_TMR,            0x0078},
++	{CMN_IBCAL_INIT_TMR,            0x0018},
++	{CMN_TXPUCAL_INIT_TMR,          0x001d},
++	{CMN_TXPDCAL_INIT_TMR,          0x001d},
++	{CMN_RXCAL_INIT_TMR,            0x02d0},
++	{CMN_SD_CAL_PLLCNT_START,       0x0137},
++
++	{RX_SDCAL0_INIT_TMR_LANE0,      0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE1,      0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE2,      0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE3,      0x0018},
++	{RX_SDCAL0_ITER_TMR_LANE0,      0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE1,      0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE2,      0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE3,      0x0078},
++	{RX_SDCAL1_INIT_TMR_LANE0,      0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE1,      0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE2,      0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE3,      0x0018},
++	{RX_SDCAL1_ITER_TMR_LANE0,      0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE1,      0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE2,      0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE3,      0x0078},
++	{TX_RCVDET_ST_TMR_LANE0,        0x0960},
++	{TX_RCVDET_ST_TMR_LANE1,        0x0960},
++	{TX_RCVDET_ST_TMR_LANE2,        0x0960},
++	{TX_RCVDET_ST_TMR_LANE3,        0x0960},
++
++	{CMN_PDIAG_PLL0_CLK_SEL_M0,     0x8600},
++	{CMN_PDIAG_PLL1_CLK_SEL_M0,     0x0601},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE0,   0x0041},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE1,   0x0041},
++	{XCVR_DIAG_HSCLK_SEL_LANE2,     0x0001},
++	{XCVR_DIAG_HSCLK_SEL_LANE3,     0x0001},
++	{XCVR_DIAG_HSCLK_DIV_LANE2,     0x0000},
++	{XCVR_DIAG_HSCLK_DIV_LANE3,     0x0000},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE2,   0x0019},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE3,   0x0019},
++
++	{CMN_PLL0_DSM_DIAG_M0,          0x0004},
++	{CMN_PLL1_DSM_DIAG_M0,          0x8004},
++	{CMN_PDIAG_PLL1_ITRIM_M0,       0x003f},
++	{CMN_PDIAG_PLL0_CP_PADJ_M0,     0x0b17},
++	{CMN_PDIAG_PLL1_CP_PADJ_M0,     0x0b17},
++	{CMN_PDIAG_PLL0_CP_IADJ_M0,     0x0e01},
++	{CMN_PDIAG_PLL1_CP_IADJ_M0,     0x0e01},
++	{CMN_PDIAG_PLL0_FILT_PADJ_M0,   0x0d05},
++	{CMN_PDIAG_PLL1_FILT_PADJ_M0,   0x0d05},
++
++	{CMN_PLL0_INTDIV_M0,            0x01a0},
++	{CMN_PLL1_INTDIV_M0,            0x01c2},
++	{CMN_PLL0_FRACDIVL_M0,          0xaaab},
++
++	{CMN_PLL1_FRACDIVL_M0,          0x0000}, /* reset value. */
++
++	{CMN_PLL0_FRACDIVH_M0,          0x0002},
++	{CMN_PLL1_FRACDIVH_M0,          0x0002},
++	{CMN_PLL0_HIGH_THR_M0,          0x0116},
++	{CMN_PLL1_HIGH_THR_M0,          0x012c},
++	{CMN_PDIAG_PLL0_CTRL_M0,        0x1002},
++	{CMN_PDIAG_PLL1_CTRL_M0,        0x1002},
++	{CMN_PLL0_SS_CTRL1_M0,          0x0001},
++	{CMN_PLL1_SS_CTRL1_M0,          0x0001},
++	{CMN_PLL0_SS_CTRL2_M0,          0x0416},
++	{CMN_PLL1_SS_CTRL2_M0,          0x044f},
++	{CMN_PLL0_SS_CTRL3_M0,          0x007c},
++	{CMN_PLL1_SS_CTRL3_M0,          0x007f},
++	{CMN_PLL0_SS_CTRL4_M0,          0x0003},
++	{CMN_PLL1_SS_CTRL4_M0,          0x0003},
++	{CMN_PLL0_VCOCAL_INIT_TMR,      0x00f0},
++	{CMN_PLL1_VCOCAL_INIT_TMR,      0x00f0},
++	{CMN_PLL0_VCOCAL_ITER_TMR,      0x0004},
++	{CMN_PLL1_VCOCAL_ITER_TMR,      0x0004},
++	{CMN_PLL0_VCOCAL_REFTIM_START,  0x02f8},
++	{CMN_PLL1_VCOCAL_REFTIM_START,  0x02f8},
++	{CMN_PLL0_VCOCAL_PLLCNT_START,  0x02f6},
++	{CMN_PLL1_VCOCAL_PLLCNT_START,  0x02f6},
++	{CMN_PLL0_VCOCAL_TCTRL,         0x0003},
++	{CMN_PLL1_VCOCAL_TCTRL,         0x0003},
++	{CMN_PLL0_LOCK_REFCNT_START,    0x00bf},
++	{CMN_PLL1_LOCK_REFCNT_START,    0x00bf},
++	{CMN_PLL0_LOCK_PLLCNT_START,    0x00bf},
++	{CMN_PLL1_LOCK_PLLCNT_START,    0x00bf},
++	{CMN_PLL0_LOCK_PLLCNT_THR,      0x0005},
++	{CMN_PLL1_LOCK_PLLCNT_THR,      0x0005},
++
++	/* usb_part */
++	{PHY_PMA_LANE_MAP,              0x5100},
++	{PHY_LANE_OFF_CTRL,             0x0100},
++	{PHY_PIPE_USB3_GEN2_PRE_CFG0,   0x0a0a},
++	{PHY_PIPE_USB3_GEN2_POST_CFG0,  0x1000},
++	{PHY_PIPE_USB3_GEN2_POST_CFG1,  0x0010},
++	{CMN_CDIAG_CDB_PWRI_OVRD,       0x8200},
++	{CMN_CDIAG_XCVRC_PWRI_OVRD,     0x8200},
++	{TX_PSC_A0_LANE0,               0x02ff},
++	{TX_PSC_A1_LANE0,               0x06af},
++	{TX_PSC_A2_LANE0,               0x06ae},
++	{TX_PSC_A3_LANE0,               0x06ae},
++	{RX_PSC_A0_LANE1,               0x0d1d},
++	{RX_PSC_A1_LANE1,               0x0d1d},
++	{RX_PSC_A2_LANE1,               0x0d00},
++	{RX_PSC_A3_LANE1,               0x0500},
++	{TX_TXCC_CTRL_LANE0,            0x2a82},
++	{TX_TXCC_CPOST_MULT_01_LANE0,   0x0014},
++	{TX_TXCC_MGNFS_MULT_000_LANE0,  0x0007},
++	{RX_SIGDET_HL_FILT_TMR_LANE1,   0x0013},
++	{RX_REE_GCSM1_CTRL_LANE1,       0x0000},
++	{RX_REE_ATTEN_THR_LANE1,        0x0c02},
++	{RX_REE_SMGM_CTRL1_LANE1,       0x0330},
++	{RX_REE_SMGM_CTRL2_LANE1,       0x0300},
++	{XCVR_DIAG_PSC_OVRD_LANE1,      0x0003},
++	{RX_DIAG_SIGDET_TUNE_LANE1,     0x1004},
++	{RX_DIAG_NQST_CTRL_LANE1,       0x00f9},
++	{RX_DIAG_DFE_AMP_TUNE_2_LANE1,  0x0c01},
++	{RX_DIAG_DFE_AMP_TUNE_3_LANE1,  0x0002},
++	{RX_DIAG_PI_CAP_LANE1,          0x0000},
++	{RX_DIAG_PI_RATE_LANE1,         0x0031},
++	{RX_DIAG_ACYA_LANE0,            0x0002},
++	{RX_CDRLF_CNFG_LANE1,           0x018c},
++	{RX_CDRLF_CNFG3_LANE1,          0x0003},
++	/* usb adding to upspeed */
++	{XCVR_DIAG_BIDI_CTRL_LANE0,     0x000f}, /* new add */
++	{XCVR_DIAG_BIDI_CTRL_LANE1,     0x00f0}, /* new add */
++
++	/* dp_part */
++	{PHY_PMA_ISO_PLL_CTRL0,         0x000b},
++	{PHY_PMA_ISO_PLL_CTRL1,         0x2224},
++
++	{TX_PSC_A0_LANE2,              0x00fb},
++	{TX_PSC_A0_LANE3,              0x00fb},
++	{TX_PSC_A2_LANE2,              0x04aa},
++	{TX_PSC_A2_LANE3,              0x04aa},
++	{TX_PSC_A3_LANE2,              0x04aa},
++	{TX_PSC_A3_LANE3,              0x04aa},
++	{RX_PSC_A0_LANE2,              0x0000},
++	{RX_PSC_A0_LANE3,              0x0000},
++	{RX_PSC_A2_LANE2,              0x0000},
++	{RX_PSC_A2_LANE3,              0x0000},
++	{RX_PSC_A3_LANE2,              0x0000},
++	{RX_PSC_A3_LANE3,              0x0000},
++	{RX_PSC_CAL_LANE2,             0x0000},
++	{RX_PSC_CAL_LANE3,             0x0000},
++	{XCVR_DIAG_BIDI_CTRL_LANE2,    0x000f},
++	{XCVR_DIAG_BIDI_CTRL_LANE3,    0x000f},
++	{RX_REE_GCSM1_CTRL_LANE2,      0x0000},
++	{RX_REE_GCSM1_CTRL_LANE3,      0x0000},
++	{RX_REE_GCSM2_CTRL_LANE2,      0x0000},
++	{RX_REE_GCSM2_CTRL_LANE3,      0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE2,    0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE3,    0x0000},
++
++	{CMN_DIAG_GPANA_0,             0x0100},
++};
++
++/*
++ * TYPEC_ALT_MODE_DP
++ *   DP only
++ */
++static const struct reg_sequence sky1_udphy_dp_conf[] = {
++	{CMN_SSM_BIAS_TMR,              0x0018},
++	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
++	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
++	{CMN_PLLSM1_PLLPRE_TMR,         0x0030},
++	{CMN_PLLSM1_PLLLOCK_TMR,        0x00f0},
++	{CMN_BGCAL_INIT_TMR,            0x0078},
++	{CMN_BGCAL_ITER_TMR,            0x0078},
++	{CMN_IBCAL_INIT_TMR,            0x0018},
++	{CMN_TXPUCAL_INIT_TMR,          0x001d},
++	{CMN_TXPDCAL_INIT_TMR,          0x001d},
++	{CMN_RXCAL_INIT_TMR,            0x02d0},
++	{CMN_SD_CAL_PLLCNT_START,       0x0137},
++	{RX_SDCAL0_INIT_TMR_LANE0,      0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE1,      0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE2,      0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE3,      0x0018},
++	{RX_SDCAL0_ITER_TMR_LANE0,      0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE1,      0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE2,      0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE3,      0x0078},
++	{RX_SDCAL1_INIT_TMR_LANE0,      0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE1,      0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE2,      0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE3,      0x0018},
++	{RX_SDCAL1_ITER_TMR_LANE0,      0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE1,      0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE2,      0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE3,      0x0078},
++	{TX_RCVDET_ST_TMR_LANE0,        0x0960},
++	{TX_RCVDET_ST_TMR_LANE1,        0x0960},
++	{TX_RCVDET_ST_TMR_LANE2,        0x0960},
++	{TX_RCVDET_ST_TMR_LANE3,        0x0960},
++	{CMN_PDIAG_PLL0_CLK_SEL_M0,     0x8600},
++	{CMN_PDIAG_PLL1_CLK_SEL_M0,     0x0701},
++	{XCVR_DIAG_HSCLK_SEL_LANE0,     0x0001},
++	{XCVR_DIAG_HSCLK_SEL_LANE1,     0x0001},
++	{XCVR_DIAG_HSCLK_SEL_LANE2,     0x0001},
++	{XCVR_DIAG_HSCLK_SEL_LANE3,     0x0001},
++	{XCVR_DIAG_HSCLK_DIV_LANE0,     0x0001},
++	{XCVR_DIAG_HSCLK_DIV_LANE1,     0x0001},
++	{XCVR_DIAG_HSCLK_DIV_LANE2,     0x0001},
++	{XCVR_DIAG_HSCLK_DIV_LANE3,     0x0001},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE0,   0x0019},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE1,   0x0019},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE2,   0x0019},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE3,   0x0019},
++	{CMN_PLL0_DSM_DIAG_M0,          0x0004},
++	{CMN_PLL1_DSM_DIAG_M0,          0x8004},
++	{CMN_PDIAG_PLL1_ITRIM_M0,       0x003f},
++
++	{CMN_PDIAG_PLL0_CP_PADJ_M0,     0x0b17},
++	{CMN_PDIAG_PLL1_CP_PADJ_M0,     0x0b17},
++	{CMN_PDIAG_PLL0_CP_IADJ_M0,     0x0e01},
++	{CMN_PDIAG_PLL1_CP_IADJ_M0,     0x0e01},
++	{CMN_PDIAG_PLL0_FILT_PADJ_M0,   0x0d05},
++	{CMN_PDIAG_PLL1_FILT_PADJ_M0,   0x0d05},
++	{CMN_PLL0_INTDIV_M0,            0x01a0},
++	{CMN_PLL1_INTDIV_M0,            0x01c2},
++	{CMN_PLL0_FRACDIVL_M0,          0xaaab},
++	{CMN_PLL1_FRACDIVL_M0,          0x0000},
++	{CMN_PLL0_FRACDIVH_M0,          0x0002},
++	{CMN_PLL1_FRACDIVH_M0,          0x0002},
++	{CMN_PLL0_HIGH_THR_M0,          0x0116},
++	{CMN_PLL1_HIGH_THR_M0,          0x012c},
++	{CMN_PDIAG_PLL0_CTRL_M0,        0x1002},
++	{CMN_PDIAG_PLL1_CTRL_M0,        0x1002},
++
++	{CMN_PLL0_SS_CTRL1_M0,          0x0001},
++	{CMN_PLL1_SS_CTRL1_M0,          0x0001},
++	{CMN_PLL0_SS_CTRL2_M0,          0x0416},
++	{CMN_PLL1_SS_CTRL2_M0,          0x044f},
++	{CMN_PLL0_SS_CTRL3_M0,          0x007c},
++	{CMN_PLL1_SS_CTRL3_M0,          0x007f},
++	{CMN_PLL0_SS_CTRL4_M0,          0x0003},
++	{CMN_PLL1_SS_CTRL4_M0,          0x0003},
++
++	{CMN_PLL0_VCOCAL_INIT_TMR,      0x00f0},
++	{CMN_PLL1_VCOCAL_INIT_TMR,      0x00f0},
++	{CMN_PLL0_VCOCAL_ITER_TMR,      0x0004},
++	{CMN_PLL1_VCOCAL_ITER_TMR,      0x0004},
++	{CMN_PLL0_VCOCAL_REFTIM_START,  0x02f8},
++	{CMN_PLL1_VCOCAL_REFTIM_START,  0x02f8},
++	{CMN_PLL0_VCOCAL_PLLCNT_START,  0x02f6},
++	{CMN_PLL1_VCOCAL_PLLCNT_START,  0x02f6},
++	{CMN_PLL0_VCOCAL_TCTRL,         0x0003},
++	{CMN_PLL1_VCOCAL_TCTRL,         0x0003},
++	{CMN_PLL0_LOCK_REFCNT_START,    0x00bf},
++	{CMN_PLL1_LOCK_REFCNT_START,    0x00bf},
++	{CMN_PLL0_LOCK_PLLCNT_START,    0x00bf},
++	{CMN_PLL1_LOCK_PLLCNT_START,    0x00bf},
++	{CMN_PLL0_LOCK_PLLCNT_THR,      0x0005},
++	{CMN_PLL1_LOCK_PLLCNT_THR,      0x0005},
++	{PHY_PMA_LANE_MAP,              0x51d9},
++	{PHY_LANE_OFF_CTRL,             0x0100},
++	{PHY_PIPE_USB3_GEN2_PRE_CFG0,   0x0a0a},
++	{PHY_PIPE_USB3_GEN2_POST_CFG0,  0x1000},
++	{PHY_PIPE_USB3_GEN2_POST_CFG1,  0x0010},
++	{CMN_CDIAG_CDB_PWRI_OVRD,       0x8200},
++	{CMN_CDIAG_XCVRC_PWRI_OVRD,     0x8200},
++
++	{PHY_PMA_ISO_PLL_CTRL0,         0x000b},
++	{PHY_PMA_ISO_PLL_CTRL1,         0x2224},
++	{TX_PSC_A0_LANE0,               0x00fb},
++	{TX_PSC_A0_LANE1,               0x00fb},
++	{TX_PSC_A0_LANE2,               0x00fb},
++	{TX_PSC_A0_LANE3,               0x00fb},
++	{TX_PSC_A2_LANE0,               0x04aa},
++	{TX_PSC_A2_LANE1,               0x04aa},
++	{TX_PSC_A2_LANE2,               0x04aa},
++	{TX_PSC_A2_LANE3,               0x04aa},
++	{TX_PSC_A3_LANE0,               0x04aa},
++	{TX_PSC_A3_LANE1,               0x04aa},
++	{TX_PSC_A3_LANE2,               0x04aa},
++	{TX_PSC_A3_LANE3,               0x04aa},
++	{RX_PSC_A0_LANE0,               0x0000},
++	{RX_PSC_A0_LANE1,               0x0000},
++	{RX_PSC_A0_LANE2,               0x0000},
++	{RX_PSC_A0_LANE3,               0x0000},
++	{RX_PSC_A2_LANE0,               0x0000},
++	{RX_PSC_A2_LANE1,               0x0000},
++	{RX_PSC_A2_LANE2,               0x0000},
++	{RX_PSC_A2_LANE3,               0x0000},
++	{RX_PSC_A3_LANE0,               0x0000},
++	{RX_PSC_A3_LANE1,               0x0000},
++	{RX_PSC_A3_LANE2,               0x0000},
++	{RX_PSC_A3_LANE3,               0x0000},
++	{RX_PSC_CAL_LANE0,              0x0000},
++	{RX_PSC_CAL_LANE1,              0x0000},
++	{RX_PSC_CAL_LANE2,              0x0000},
++	{RX_PSC_CAL_LANE3,              0x0000},
++	{XCVR_DIAG_BIDI_CTRL_LANE0,     0x000f},
++	{XCVR_DIAG_BIDI_CTRL_LANE1,     0x000f},
++	{XCVR_DIAG_BIDI_CTRL_LANE2,     0x000f},
++	{XCVR_DIAG_BIDI_CTRL_LANE3,     0x000f},
++	{RX_REE_GCSM1_CTRL_LANE0,       0x0000},
++	{RX_REE_GCSM1_CTRL_LANE1,       0x0000},
++	{RX_REE_GCSM1_CTRL_LANE2,       0x0000},
++	{RX_REE_GCSM1_CTRL_LANE3,       0x0000},
++	{RX_REE_GCSM2_CTRL_LANE0,       0x0000},
++	{RX_REE_GCSM2_CTRL_LANE1,       0x0000},
++	{RX_REE_GCSM2_CTRL_LANE2,       0x0000},
++	{RX_REE_GCSM2_CTRL_LANE3,       0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE0,     0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE1,     0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE2,     0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE3,     0x0000},
++	{CMN_DIAG_GPANA_0,              0x0100},
++};
++
++static const struct reg_sequence sky1_udphy_dp_8p1_conf[] = {
++	{CMN_PDIAG_PLL1_ITRIM_M0,       0x007f},
++	{CMN_PLL1_SS_CTRL2_M0,          0x0430},
++	{CMN_PLL1_SS_CTRL3_M0,          0x0062},
++	{CMN_PLL1_SS_CTRL4_M0,          0x0004},
++};
++
++static const struct reg_sequence sky1_udphy_dp_partial_conf[] = {
++	{CMN_PDIAG_PLL1_ITRIM_M0,       0x003f},
++	{CMN_PLL1_SS_CTRL2_M0,          0x044f},
++	{CMN_PLL1_SS_CTRL3_M0,          0x007f},
++	{CMN_PLL1_SS_CTRL4_M0,          0x0003},
++};
++
++static const struct reg_sequence sky1_udphy_usbdp_conf_flip[] = {
++	/* common_part */
++	{CMN_SSM_BIAS_TMR,             0x0018},
++	{CMN_PLLSM0_PLLPRE_TMR,        0x0030},
++	{CMN_PLLSM0_PLLLOCK_TMR,       0x00f0},
++	{CMN_PLLSM1_PLLPRE_TMR,        0x0030},
++	{CMN_PLLSM1_PLLLOCK_TMR,       0x00f0},
++	{CMN_BGCAL_INIT_TMR,           0x0078},
++	{CMN_BGCAL_ITER_TMR,           0x0078},
++	{CMN_IBCAL_INIT_TMR,           0x0018},
++	{CMN_TXPUCAL_INIT_TMR,         0x001d},
++	{CMN_TXPDCAL_INIT_TMR,         0x001d},
++	{CMN_RXCAL_INIT_TMR,           0x02d0},
++	{CMN_SD_CAL_PLLCNT_START,      0x0137},
++	{RX_SDCAL0_INIT_TMR_LANE0,     0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE1,     0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE2,     0x0018},
++	{RX_SDCAL0_INIT_TMR_LANE3,     0x0018},
++	{RX_SDCAL0_ITER_TMR_LANE0,     0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE1,     0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE2,     0x0078},
++	{RX_SDCAL0_ITER_TMR_LANE3,     0x0078},
++	{RX_SDCAL1_INIT_TMR_LANE0,     0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE1,     0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE2,     0x0018},
++	{RX_SDCAL1_INIT_TMR_LANE3,     0x0018},
++	{RX_SDCAL1_ITER_TMR_LANE0,     0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE1,     0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE2,     0x0078},
++	{RX_SDCAL1_ITER_TMR_LANE3,     0x0078},
++	{TX_RCVDET_ST_TMR_LANE0,       0x0960},
++	{TX_RCVDET_ST_TMR_LANE1,       0x0960},
++	{TX_RCVDET_ST_TMR_LANE2,       0x0960},
++	{TX_RCVDET_ST_TMR_LANE3,       0x0960},
++	{CMN_PDIAG_PLL0_CLK_SEL_M0,    0x8600},
++	{CMN_PDIAG_PLL1_CLK_SEL_M0,    0x0601},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE2,  0x0041},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE3,  0x0041},
++	{XCVR_DIAG_HSCLK_SEL_LANE0,    0x0001},
++	{XCVR_DIAG_HSCLK_SEL_LANE1,    0x0001},
++	{XCVR_DIAG_HSCLK_DIV_LANE0,    0x0000},
++	{XCVR_DIAG_HSCLK_DIV_LANE1,    0x0000},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE0,  0x0019},
++	{XCVR_DIAG_PLLDRC_CTRL_LANE1,  0x0019},
++	{CMN_PLL0_DSM_DIAG_M0,         0x0004},
++	{CMN_PLL1_DSM_DIAG_M0,         0x8004},
++	{CMN_PDIAG_PLL1_ITRIM_M0,      0x003f},
++	{CMN_PDIAG_PLL0_CP_PADJ_M0,    0x0b17},
++	{CMN_PDIAG_PLL1_CP_PADJ_M0,    0x0b17},
++	{CMN_PDIAG_PLL0_CP_IADJ_M0,    0x0e01},
++	{CMN_PDIAG_PLL1_CP_IADJ_M0,    0x0e01},
++	{CMN_PDIAG_PLL0_FILT_PADJ_M0,  0x0d05},
++	{CMN_PDIAG_PLL1_FILT_PADJ_M0,  0x0d05},
++
++	{CMN_PLL0_INTDIV_M0,           0x01a0},
++	{CMN_PLL1_INTDIV_M0,           0x01c2},
++	{CMN_PLL0_FRACDIVL_M0,         0xaaab},
++
++	{CMN_PLL1_FRACDIVL_M0,         0x0000}, /* reset value */
++
++	{CMN_PLL0_FRACDIVH_M0,         0x0002},
++	{CMN_PLL1_FRACDIVH_M0,         0x0002},
++	{CMN_PLL0_HIGH_THR_M0,         0x0116},
++	{CMN_PLL1_HIGH_THR_M0,         0x012c},
++	{CMN_PDIAG_PLL0_CTRL_M0,       0x1002},
++	{CMN_PDIAG_PLL1_CTRL_M0,       0x1002},
++	{CMN_PLL0_SS_CTRL1_M0,         0x0001},
++	{CMN_PLL1_SS_CTRL1_M0,         0x0001},
++	{CMN_PLL0_SS_CTRL2_M0,         0x0416},
++	{CMN_PLL1_SS_CTRL2_M0,         0x044f},
++	{CMN_PLL0_SS_CTRL3_M0,         0x007c},
++	{CMN_PLL1_SS_CTRL3_M0,         0x007f},
++	{CMN_PLL0_SS_CTRL4_M0,         0x0003},
++	{CMN_PLL1_SS_CTRL4_M0,         0x0003},
++	{CMN_PLL0_VCOCAL_INIT_TMR,     0x00f0},
++	{CMN_PLL1_VCOCAL_INIT_TMR,     0x00f0},
++	{CMN_PLL0_VCOCAL_ITER_TMR,     0x0004},
++	{CMN_PLL1_VCOCAL_ITER_TMR,     0x0004},
++	{CMN_PLL0_VCOCAL_REFTIM_START, 0x02f8},
++	{CMN_PLL1_VCOCAL_REFTIM_START, 0x02f8},
++	{CMN_PLL0_VCOCAL_PLLCNT_START, 0x02f6},
++	{CMN_PLL1_VCOCAL_PLLCNT_START, 0x02f6},
++	{CMN_PLL0_VCOCAL_TCTRL,        0x0003},
++	{CMN_PLL1_VCOCAL_TCTRL,        0x0003},
++	{CMN_PLL0_LOCK_REFCNT_START,   0x00bf},
++	{CMN_PLL1_LOCK_REFCNT_START,   0x00bf},
++	{CMN_PLL0_LOCK_PLLCNT_START,   0x00bf},
++	{CMN_PLL1_LOCK_PLLCNT_START,   0x00bf},
++	{CMN_PLL0_LOCK_PLLCNT_THR,     0x0005},
++	{CMN_PLL1_LOCK_PLLCNT_THR,     0x0005},
++	/* usb_part */
++	{PHY_PMA_LANE_MAP,             0x5100},
++	{PHY_LANE_OFF_CTRL,            0x0100},
++	{PHY_PIPE_USB3_GEN2_PRE_CFG0,  0x0a0a},
++	{PHY_PIPE_USB3_GEN2_POST_CFG0, 0x1000},
++	{PHY_PIPE_USB3_GEN2_POST_CFG1, 0x0010},
++	{CMN_CDIAG_CDB_PWRI_OVRD,      0x8200},
++	{CMN_CDIAG_XCVRC_PWRI_OVRD,    0x8200},
++	{TX_PSC_A0_LANE3,              0x02ff},
++	{TX_PSC_A1_LANE3,              0x06af},
++	{TX_PSC_A2_LANE3,              0x06ae},
++	{TX_PSC_A3_LANE3,              0x06ae},
++	{RX_PSC_A0_LANE2,              0x0d1d},
++	{RX_PSC_A1_LANE2,              0x0d1d},
++	{RX_PSC_A2_LANE2,              0x0d00},
++	{RX_PSC_A3_LANE2,              0x0500},
++	{TX_TXCC_CTRL_LANE3,           0x2a82},
++	{TX_TXCC_CPOST_MULT_01_LANE3,  0x0014},
++	{TX_TXCC_MGNFS_MULT_000_LANE3, 0x0007},
++	{RX_SIGDET_HL_FILT_TMR_LANE2,  0x0013},
++	{RX_REE_GCSM1_CTRL_LANE2,      0x0000},
++	{RX_REE_ATTEN_THR_LANE2,       0x0c02},
++	{RX_REE_SMGM_CTRL1_LANE2,      0x0330},
++	{RX_REE_SMGM_CTRL2_LANE2,      0x0300},
++	{XCVR_DIAG_PSC_OVRD_LANE2,     0x0003},
++	{RX_DIAG_SIGDET_TUNE_LANE2,    0x1004},
++	{RX_DIAG_NQST_CTRL_LANE2,      0x00f9},
++	{RX_DIAG_DFE_AMP_TUNE_2_LANE2, 0x0c01},
++	{RX_DIAG_DFE_AMP_TUNE_3_LANE2, 0x0002},
++	{RX_DIAG_PI_CAP_LANE2,         0x0000},
++	{RX_DIAG_PI_RATE_LANE2,        0x0031},
++	{RX_DIAG_ACYA_LANE3,           0x0002},
++	{RX_CDRLF_CNFG_LANE2,          0x018c},
++	{RX_CDRLF_CNFG3_LANE2,         0x0003},
++	/* usb adding to upspeed */
++	{XCVR_DIAG_BIDI_CTRL_LANE2,    0x00f0},
++	{XCVR_DIAG_BIDI_CTRL_LANE3,    0x000f},
++
++	/* dp_part */
++	{PHY_PMA_ISO_PLL_CTRL0,        0x000b},
++	{PHY_PMA_ISO_PLL_CTRL1,        0x2224},
++
++	/* lane0, lane1 */
++	{TX_PSC_A0_LANE0,              0x00fb},
++	{TX_PSC_A0_LANE1,              0x00fb},
++	{TX_PSC_A2_LANE0,              0x04aa},
++	{TX_PSC_A2_LANE1,              0x04aa},
++	{TX_PSC_A3_LANE0,              0x04aa},
++	{TX_PSC_A3_LANE1,              0x04aa},
++	{RX_PSC_A0_LANE0,              0x0000},
++	{RX_PSC_A0_LANE1,              0x0000},
++	{RX_PSC_A2_LANE0,              0x0000},
++	{RX_PSC_A2_LANE1,              0x0000},
++	{RX_PSC_A3_LANE0,              0x0000},
++	{RX_PSC_A3_LANE1,              0x0000},
++	{RX_PSC_CAL_LANE0,             0x0000},
++	{RX_PSC_CAL_LANE1,             0x0000},
++	{XCVR_DIAG_BIDI_CTRL_LANE0,    0x000f},
++	{XCVR_DIAG_BIDI_CTRL_LANE1,    0x000f},
++	{RX_REE_GCSM1_CTRL_LANE0,      0x0000},
++	{RX_REE_GCSM1_CTRL_LANE1,      0x0000},
++	{RX_REE_GCSM2_CTRL_LANE0,      0x0000},
++	{RX_REE_GCSM2_CTRL_LANE1,      0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE0,    0x0000},
++	{RX_REE_PERGCSM_CTRL_LANE1,    0x0000},
++
++	{CMN_DIAG_GPANA_0,             0x0100},
++};
++
++static const struct cix_udphy_con_dir sky1_udphy_con_dir[] = {
++	{0x420, 0},
++	{0x420, 1},
++	{0x420, 2},
++	{0x420, 3}
++};
++
++struct cix_udphy {
++	struct device *dev;
++	void __iomem *base;
++	struct regmap *s5_syscon;
++	struct reset_control *preset;
++	struct reset_control *reset;
++	struct clk *apb_clk;
++	struct typec_switch_dev *sw;
++	struct typec_mux_dev *mux;
++	struct phy *u3_phy;
++	struct phy *dp_phy;
++	struct mutex mutex; /* mutex to protect access to individual PHYs */
++	const struct cix_udphy_cfg *cfg;
++	u32 id;
++	u8 cur_mode;
++	u8 next_mode;
++	u8 cur_dplane;		/* DP lanes of the programmed register table */
++	u8 dp_lanes;
++	bool flip;
++	bool active_flip;	/* orientation currently programmed */
++	bool lanes_configured;	/* dp_lanes was configured for this mode */
++	bool needs_reinit;
++	bool u3_initialized;
++	bool dp_powered;
++};
++
++static void udphy_update_bits(struct cix_udphy *udphy, u32 reg,
++			      u32 mask, u32 val)
++{
++	void __iomem *addr = udphy->base + reg * 4;
++	u32 tmp;
++
++	tmp = readl(addr);
++	writel((tmp & ~mask) | (val & mask), addr);
++}
++
++static void udphy_write_table(struct cix_udphy *udphy,
++			      const struct reg_sequence *seq,
++			      unsigned int num)
++{
++	unsigned int i;
++
++	for (i = 0; i < num; i++)
++		writel(seq[i].def, udphy->base + seq[i].reg * 4);
++}
++
++/* Link rate change */
++struct phy_link_cfg {
++	const struct reg_sequence *seq;
++	unsigned int num_seq;
++	u32 hsclk_div;
++	u32 clk_sel;
++	u32 pll_intdiv;
++	u32 pll_fracdivl;
++	u32 pll_high_thr;
++};
++
++static const struct phy_link_cfg link_cfg[] = {
++	{ sky1_udphy_dp_partial_conf, ARRAY_SIZE(sky1_udphy_dp_partial_conf),
++	  0x0002, 0x0f01, 0x0195, 0x0000, 0x010e },  /* 1.62 Gbps */
++	{ sky1_udphy_dp_partial_conf, ARRAY_SIZE(sky1_udphy_dp_partial_conf),
++	  0x0001, 0x0701, 0x01c2, 0x0000, 0x012c },  /* 2.70 Gbps */
++	{ sky1_udphy_dp_partial_conf, ARRAY_SIZE(sky1_udphy_dp_partial_conf),
++	  0x0000, 0x0301, 0x01c2, 0x0000, 0x012c },  /* 5.40 Gbps */
++	{ sky1_udphy_dp_8p1_conf, ARRAY_SIZE(sky1_udphy_dp_8p1_conf),
++	  0x0000, 0x0200, 0x0151, 0x8000, 0x00e2 },  /* 8.10 Gbps */
++};
++
++struct phy_voltage_conf {
++	u32 tx_txcc_ctrl;
++	u32 drv_diag_tx_drv;
++	u32 tx_txcc_mgnfc_mult_000;
++	u32 tx_txcc_cpost_mult_00;
++};
++
++static const struct phy_voltage_conf volt_cfg[] = {
++	{ 0x08a4, 0x0003, 0x0028, 0x0000 }, /* swing level == 0 */
++	{ 0x08a4, 0x0003, 0x001f, 0x0014 },
++	{ 0x08a4, 0x0003, 0x0012, 0x0020 },
++	{ 0x08a4, 0x0003, 0x0000, 0x0027 },
++	{ 0x08a4, 0x0003, 0x001f, 0x0000 }, /* swing level == 1 */
++	{ 0x08a4, 0x0003, 0x0013, 0x0012 },
++	{ 0x08a4, 0x0003, 0x0000, 0x001f },
++	{ 0x08a4, 0x0003, 0x0000, 0x001f },
++	{ 0x08a4, 0x0003, 0x0013, 0x0000 }, /* swing level == 2 */
++	{ 0x08a4, 0x0003, 0x0000, 0x0013 },
++	{ 0x08a4, 0x0003, 0x0000, 0x0013 },
++	{ 0x08a4, 0x0003, 0x0000, 0x0013 },
++	{ 0x08a4, 0x0003, 0x0000, 0x0000 }, /* swing level == 3 */
++	{ 0x08a4, 0x0003, 0x0000, 0x0000 },
++	{ 0x08a4, 0x0003, 0x0000, 0x0000 },
++	{ 0x08a4, 0x0003, 0x0000, 0x0000 },
++};
++
++static int udphy_dplane_get(struct cix_udphy *udphy)
++{
++	int dp_lanes;
++
++	switch (udphy->next_mode) {
++	case UDPHY_MODE_DP:
++		dp_lanes = 4;
++		break;
++	case UDPHY_MODE_DP_USB:
++		dp_lanes = 2;
++		break;
++	case UDPHY_MODE_USB:
++		fallthrough;
++	default:
++		dp_lanes = 0;
++		break;
++	}
++
++	return dp_lanes;
++}
++
++static int sky1_udphy_clk_enable(struct clk *clk)
++{
++	int i, ret;
++
++	/*
++	 * If the clock is not enabled after 10 attempts, consider it broken.
++	 */
++	for (i = 0; i < 10; i++) {
++		ret = clk_prepare_enable(clk);
++		if (!ret)
++			return 0;
++
++		usleep_range(5000, 6000);
++	}
++
++	return ret;
++}
++
++static int sky1_udphy_exit(struct cix_udphy *udphy)
++{
++	reset_control_assert(udphy->reset);
++	reset_control_assert(udphy->preset);
++	clk_disable_unprepare(udphy->apb_clk);
++	return 0;
++}
++
++static void sky1_udphy_set_orientation(struct cix_udphy *udphy)
++{
++	const struct cix_udphy_con_dir *con_dir =
++		&udphy->cfg->con_dir[udphy->id];
++
++	regmap_update_bits(udphy->s5_syscon, con_dir->offset,
++			   GENMASK(con_dir->bit, con_dir->bit),
++			   (u32)udphy->active_flip << con_dir->bit);
++
++	usleep_range(10, 20);
++}
++
++static void sky1_udphy_write_mode_table(struct cix_udphy *udphy)
++{
++	u8 dplane = 2;
++
++	if (udphy->next_mode == UDPHY_MODE_DP) {
++		udphy_write_table(udphy, sky1_udphy_dp_conf,
++				  ARRAY_SIZE(sky1_udphy_dp_conf));
++		dplane = 4;
++	} else if (!udphy->active_flip) {
++		udphy_write_table(udphy, sky1_udphy_usbdp_conf_normal,
++				  ARRAY_SIZE(sky1_udphy_usbdp_conf_normal));
++	} else {
++		udphy_write_table(udphy, sky1_udphy_usbdp_conf_flip,
++				  ARRAY_SIZE(sky1_udphy_usbdp_conf_flip));
++	}
++
++	/*
++	 * Remember the lane count this register table assigns to
++	 * DisplayPort. It is not necessarily the one of the requested mode:
++	 * the usbdp table is also used for USB-only operation and always
++	 * routes two lanes to DisplayPort.
++	 */
++	udphy->cur_dplane = dplane;
++}
++
++/* Reprogram the PHY after the mode or the plug orientation has changed. */
++static int sky1_udphy_reinit(struct cix_udphy *udphy)
++{
++	udphy->active_flip = udphy->flip;
++
++	sky1_udphy_set_orientation(udphy);
++
++	/*
++	 * The APB clock is still enabled, so the block can be reset without
++	 * running the full power-on sequence again.
++	 */
++	reset_control_assert(udphy->reset);
++	reset_control_assert(udphy->preset);
++	reset_control_deassert(udphy->preset);
++
++	sky1_udphy_write_mode_table(udphy);
++
++	reset_control_deassert(udphy->reset);
++
++	return 0;
++}
++
++static int sky1_udphy_init(struct cix_udphy *udphy)
++{
++	int ret;
++
++	udphy->active_flip = udphy->flip;
++
++	sky1_udphy_set_orientation(udphy);
++
++	/* usb rcsu reset is default deassert */
++	reset_control_assert(udphy->reset);
++	reset_control_assert(udphy->preset);
++
++	ret = sky1_udphy_clk_enable(udphy->apb_clk);
++	if (ret) {
++		dev_err(udphy->dev, "failed to enable APB clock\n");
++		return ret;
++	}
++
++	reset_control_deassert(udphy->preset);
++
++	sky1_udphy_write_mode_table(udphy);
++
++	reset_control_deassert(udphy->reset);
++
++	return 0;
++}
++
++static const struct cix_udphy_cfg sky1_udphy_cfg = {
++	.con_dir = sky1_udphy_con_dir,
++	.udphy_init = sky1_udphy_init,
++	.udphy_reinit = sky1_udphy_reinit,
++	.udphy_exit = sky1_udphy_exit
++};
++
++static int cix_usbdp_phy_power_on(struct cix_udphy *udphy);
++static int cix_usbdp_phy_power_off(struct cix_udphy *udphy);
++
++/*
++ * Power the PHY on for DisplayPort. The caller must hold udphy->mutex and
++ * have verified that udphy->next_mode contains a DisplayPort mode.
++ */
++static int udphy_dp_phy_power_on_locked(struct cix_udphy *udphy)
++{
++	int ret;
++
++	ret = cix_usbdp_phy_power_on(udphy);
++	if (ret)
++		return ret;
++
++	/*
++	 * Only commit the lane count once the power-on succeeded: on failure
++	 * the register table has not been switched to the requested mode, and
++	 * the lane count of that mode would let the voltage programming reach
++	 * lanes that still belong to USB3.
++	 */
++	udphy->dp_lanes = udphy_dplane_get(udphy);
++	udphy->lanes_configured = false;
++
++	/*
++	 * With 4-lane DisplayPort the DP PHY owns the PMA lanes, so the USB3
++	 * function cannot be active anymore even if its consumer still holds
++	 * phy_init(). Drop the USB bit here so that the combo PHY can really
++	 * be powered off once the DP PHY releases the lanes.
++	 */
++	if (udphy->next_mode == UDPHY_MODE_DP)
++		udphy->cur_mode &= ~UDPHY_MODE_USB;
++
++	phy_set_bus_width(udphy->dp_phy, udphy->dp_lanes);
++	udphy->cur_mode |= UDPHY_MODE_DP;
++
++	/*
++	 * In the USB+DP modes the USB3 controller keeps using its lanes, so
++	 * keep the USB mode accounted for while its consumer is initialized.
++	 */
++	if ((udphy->next_mode & UDPHY_MODE_USB) && udphy->u3_initialized)
++		udphy->cur_mode |= UDPHY_MODE_USB;
++
++	return 0;
++}
++
++/*
++ * The PHY registers are only accessible while the PHY is powered, and the
++ * lanes must not be reprogrammed while the DP PHY is using them. Apply a
++ * deferred mode or orientation change as soon as both conditions are met,
++ * so that the next USB3 session cannot inherit a stale configuration.
++ */
++static int udphy_sync_mode(struct cix_udphy *udphy)
++{
++	int ret;
++
++	if (!udphy->needs_reinit || udphy->cur_mode == UDPHY_MODE_NONE ||
++	    (udphy->cur_mode & UDPHY_MODE_DP))
++		return 0;
++
++	/*
++	 * The DP-only table takes the lanes away from USB3, so do not keep
++	 * the PHY powered for a USB3 function that is disconnected from
++	 * them. The DP PHY powers the block up again, with the DP-only
++	 * table, when it is powered on.
++	 */
++	if (udphy->next_mode == UDPHY_MODE_DP) {
++		udphy->needs_reinit = false;
++		udphy->cur_mode &= ~UDPHY_MODE_USB;
++
++		if (udphy->cur_mode == UDPHY_MODE_NONE)
++			return cix_usbdp_phy_power_off(udphy);
++
++		return 0;
++	}
++
++	ret = udphy->cfg->udphy_reinit(udphy);
++	if (ret) {
++		dev_err(udphy->dev, "failed to reconfigure udphy\n");
++		return ret;
++	}
++
++	udphy->needs_reinit = false;
++
++	return 0;
++}
++
++/*
++ * The USB3 controller might keep the PHY initialized while a 4-lane DP
++ * configuration owns the lanes, and is not necessarily initialized again
++ * when the connector returns to USB. Power the PHY back up from the mux
++ * notification so that the controller does not end up driving an
++ * unpowered PHY.
++ */
++static int udphy_restore_usb(struct cix_udphy *udphy)
++{
++	int ret;
++
++	if (!udphy->u3_initialized || udphy->cur_mode != UDPHY_MODE_NONE ||
++	    !(udphy->next_mode & UDPHY_MODE_USB))
++		return 0;
++
++	ret = cix_usbdp_phy_power_on(udphy);
++	if (ret)
++		return ret;
++
++	udphy->cur_mode |= UDPHY_MODE_USB;
++
++	return 0;
++}
++
++static int udphy_orien_sw_set(struct typec_switch_dev *sw,
++			      enum typec_orientation orien)
++{
++	struct cix_udphy *udphy = typec_switch_get_drvdata(sw);
++	bool flip;
++
++	guard(mutex)(&udphy->mutex);
++
++	if (orien == TYPEC_ORIENTATION_NONE)
++		return 0;
++
++	flip = (orien == TYPEC_ORIENTATION_REVERSE);
++	if (udphy->flip != flip) {
++		dev_dbg(udphy->dev, "plug orientation changed, re-init required\n");
++		udphy->needs_reinit = true;
++	}
++
++	udphy->flip = flip;
++
++	return udphy_sync_mode(udphy);
++}
++
++static int udphy_setup_orien_switch(struct cix_udphy *udphy)
++{
++	struct typec_switch_desc sw_desc = { };
++
++	sw_desc.drvdata = udphy;
++	sw_desc.fwnode = dev_fwnode(udphy->dev);
++	sw_desc.set = udphy_orien_sw_set;
++
++	udphy->sw = typec_switch_register(udphy->dev, &sw_desc);
++	if (IS_ERR(udphy->sw))
++		return dev_err_probe(udphy->dev, PTR_ERR(udphy->sw),
++				     "failed to register orientation switch\n");
++
++	return 0;
++}
++
++static bool usbdp_typec_is_supported_mode(struct typec_mux_state *state)
++{
++	/* Handle Safe State and USB State */
++	if (state->mode < TYPEC_STATE_MODAL)
++		return true;
++
++	/* Handle DisplayPort Alt Mode, other alt modes are not muxed here */
++	if (state->alt && state->alt->svid == USB_TYPEC_DP_SID)
++		return true;
++
++	return false;
++}
++
++static int usbdp_typec_mux_set(struct typec_mux_dev *mux,
++			       struct typec_mux_state *state)
++{
++	struct cix_udphy *udphy = typec_mux_get_drvdata(mux);
++	u8 mode;
++	int ret;
++
++	/* Ignore mux events not involving USB or DisplayPort */
++	if (!usbdp_typec_is_supported_mode(state)) {
++		dev_dbg(udphy->dev, "ignore mux event with mode=%lu\n",
++			state->mode);
++		return 0;
++	}
++
++	if (state->mode < TYPEC_STATE_MODAL) {
++		/*
++		 * The DP altmode driver signals the safe and USB states
++		 * around a mode switch. The USB and the USB+DP modes share
++		 * one register table, so keep the DP lanes available for
++		 * those notifications.
++		 */
++		if (state->alt && state->alt->svid == USB_TYPEC_DP_SID)
++			mode = UDPHY_MODE_DP_USB;
++		else
++			mode = UDPHY_MODE_USB;
++	} else {
++		switch (state->mode) {
++		case TYPEC_DP_STATE_A:
++		case TYPEC_DP_STATE_C:
++		case TYPEC_DP_STATE_E:
++			mode = UDPHY_MODE_DP;
++			break;
++		case TYPEC_DP_STATE_B:
++		case TYPEC_DP_STATE_D:
++		case TYPEC_DP_STATE_F:
++			mode = UDPHY_MODE_DP_USB;
++			break;
++		default:
++			return 0;
++		}
++	}
++
++	guard(mutex)(&udphy->mutex);
++
++	if (udphy->next_mode != mode) {
++		dev_dbg(udphy->dev, "new mode: %u\n", mode);
++
++		/*
++		 * The USB and the USB+DP modes share one register table, only
++		 * the DP-only mode needs a different one.
++		 */
++		if (mode == UDPHY_MODE_DP || udphy->next_mode == UDPHY_MODE_DP)
++			udphy->needs_reinit = true;
++
++		/*
++		 * A lane count configured by the caller belongs to the mode
++		 * it was configured in, so let the lane count of the new mode
++		 * apply from the deferred reprogramming on.
++		 */
++		udphy->lanes_configured = false;
++	}
++
++	udphy->next_mode = mode;
++
++	/*
++	 * The DP controller reads the bus width before it configures the
++	 * link, so report the lane count of the new mode as soon as it is
++	 * known instead of waiting for the deferred reprogramming that runs
++	 * from phy_configure().
++	 *
++	 * Do not update udphy->dp_lanes here: the register table still
++	 * belongs to the previous mode until that reprogramming runs, so the
++	 * outer PMA lanes may still carry the USB3 signals. The lane count
++	 * used to program the voltage levels changes together with the
++	 * table, otherwise a voltage update arriving in between would write
++	 * DisplayPort levels to the USB3 lanes.
++	 */
++	if ((udphy->cur_mode & UDPHY_MODE_DP) &&
++	    (udphy->next_mode & UDPHY_MODE_DP))
++		phy_set_bus_width(udphy->dp_phy, udphy_dplane_get(udphy));
++
++	/*
++	 * The DP controller may have powered the PHY on before the mux
++	 * notification selecting the DisplayPort mode arrived. Complete that
++	 * power-on now that the lanes are available. The PHY core already
++	 * holds the power reference, so keep dp_powered set when this fails
++	 * and retry on the next notification.
++	 */
++	if (udphy->dp_powered && (udphy->next_mode & UDPHY_MODE_DP) &&
++	    !(udphy->cur_mode & UDPHY_MODE_DP)) {
++		ret = udphy_dp_phy_power_on_locked(udphy);
++		if (ret)
++			return ret;
++	}
++
++	/*
++	 * A previous 4-lane DP configuration may have powered the PHY down
++	 * while the USB3 controller still holds it initialized. Power it back
++	 * up as soon as any mux event asks for USB again.
++	 */
++	ret = udphy_restore_usb(udphy);
++	if (ret)
++		return ret;
++
++	return udphy_sync_mode(udphy);
++}
++
++static void udphy_orien_switch_unregister(void *data)
++{
++	struct cix_udphy *udphy = data;
++
++	typec_switch_unregister(udphy->sw);
++}
++
++static int udphy_setup_typec_mux(struct cix_udphy *udphy)
++{
++	struct typec_mux_desc mux_desc = {};
++
++	mux_desc.drvdata = udphy;
++	mux_desc.fwnode = dev_fwnode(udphy->dev);
++	mux_desc.set = usbdp_typec_mux_set;
++
++	udphy->mux = typec_mux_register(udphy->dev, &mux_desc);
++	if (IS_ERR(udphy->mux))
++		return dev_err_probe(udphy->dev, PTR_ERR(udphy->mux),
++				     "failed to register typec mux\n");
++
++	return 0;
++}
++
++static void udphy_typec_mux_unregister(void *data)
++{
++	struct cix_udphy *udphy = data;
++
++	typec_mux_unregister(udphy->mux);
++}
++
++static int cix_usbdp_phy_power_on(struct cix_udphy *udphy)
++{
++	int ret;
++
++	if (udphy->cur_mode == udphy->next_mode && !udphy->needs_reinit)
++		return 0;
++
++	if (udphy->cur_mode == UDPHY_MODE_NONE)
++		ret = udphy->cfg->udphy_init(udphy);
++	else if (udphy->needs_reinit && !(udphy->cur_mode & UDPHY_MODE_DP))
++		ret = udphy->cfg->udphy_reinit(udphy);
++	else
++		return 0;
++
++	if (ret) {
++		dev_err(udphy->dev, "failed to bring up udphy\n");
++		return ret;
++	}
++
++	udphy->needs_reinit = false;
++
++	return 0;
++}
++
++static int cix_usbdp_phy_power_off(struct cix_udphy *udphy)
++{
++	int ret;
++
++	ret = udphy->cfg->udphy_exit(udphy);
++	if (ret) {
++		dev_err(udphy->dev, "failed to exit udphy\n");
++		return ret;
++	}
++
++	udphy->cur_mode = UDPHY_MODE_NONE;
++
++	/*
++	 * The block has been fully powered down, so the next
++	 * sky1_udphy_init() programs the mode table for the requested mode and
++	 * plug orientation from scratch. Any reprogramming that was deferred
++	 * until the lanes were free is applied there as well; do not carry the
++	 * request over into the next session.
++	 */
++	udphy->needs_reinit = false;
++
++	return 0;
++}
++
++static int udphy_dp_phy_power_on(struct phy *phy)
++{
++	struct cix_udphy *udphy = phy_get_drvdata(phy);
++	int ret;
++
++	guard(mutex)(&udphy->mutex);
++
++	/*
++	 * The mux notification that selects the DisplayPort mode may not
++	 * have arrived yet, in which case the lanes cannot be configured for
++	 * DisplayPort now. Remember the request and complete the power-on
++	 * from the mux notification: the PHY core has already taken the
++	 * power reference, so it will not call this again.
++	 */
++	if (!(udphy->next_mode & UDPHY_MODE_DP)) {
++		udphy->dp_powered = true;
++		return 0;
++	}
++
++	ret = udphy_dp_phy_power_on_locked(udphy);
++	if (ret)
++		return ret;
++
++	/*
++	 * The PHY core only accounts the power reference when this callback
++	 * succeeds, so only remember it here. On failure the consumer is told
++	 * that the PHY is not powered and may retry, and the mux path must
++	 * not power the block up behind its back.
++	 */
++	udphy->dp_powered = true;
++
++	return 0;
++}
++
++static int udphy_dp_phy_power_off(struct phy *phy)
++{
++	struct cix_udphy *udphy = phy_get_drvdata(phy);
++
++	guard(mutex)(&udphy->mutex);
++
++	udphy->dp_powered = false;
++
++	if (!(udphy->cur_mode & UDPHY_MODE_DP))
++		return 0;
++
++	udphy->cur_mode &= ~UDPHY_MODE_DP;
++	phy_set_bus_width(phy, 0);
++
++	if (udphy->cur_mode != UDPHY_MODE_NONE)
++		return udphy_sync_mode(udphy);
++
++	/*
++	 * The DP PHY was the last user, but the USB3 controller may still hold
++	 * the PHY initialized. The PHY is still powered here, so account the
++	 * USB mode again and only apply a deferred reprogramming instead of
++	 * running the power-on sequence a second time.
++	 */
++	if (udphy->u3_initialized && (udphy->next_mode & UDPHY_MODE_USB)) {
++		udphy->cur_mode |= UDPHY_MODE_USB;
++		return udphy_sync_mode(udphy);
++	}
++
++	return cix_usbdp_phy_power_off(udphy);
++}
++
++/*
++ * Return the PMA lane the given DP lane is routed to. The two inner lanes
++ * of the Type-C connector are always used first, the outer lanes are only
++ * used by 4-lane DisplayPort operation.
++ */
++static u32 udphy_dp_lane_to_pma(struct cix_udphy *udphy, u32 lane)
++{
++	if (udphy->active_flip)
++		return lane ^ 1;
++
++	return (lane + 2) & 3;
++}
++
++static int udphy_dp_phy_verify_link_rate(struct phy_configure_opts_dp *dp)
++{
++	switch (dp->link_rate) {
++	case 1620:
++	case 2700:
++	case 5400:
++	case 8100:
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int udphy_dp_phy_verify_lanes(struct cix_udphy *udphy,
++				     struct phy_configure_opts_dp *dp)
++{
++	if (dp->lanes > udphy_dplane_get(udphy))
++		return -EINVAL;
++
++	switch (dp->lanes) {
++	case 1:
++	case 2:
++	case 4:
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++/*
++ * Lane count that applies once the deferred reprogramming has switched the
++ * register table to the requested mode. A lane count configured by the
++ * caller only applies to the mode it was configured in, so fall back to the
++ * lanes the new mode assigns to DisplayPort when the mode has changed since.
++ */
++static u8 udphy_dp_lanes_after_reinit(struct cix_udphy *udphy)
++{
++	if (!udphy->lanes_configured)
++		return udphy_dplane_get(udphy);
++
++	return min_t(u8, udphy->dp_lanes, udphy_dplane_get(udphy));
++}
++
++/*
++ * If changing voltages is required, check swing and pre-emphasis
++ * levels, per-lane.
++ */
++static int udphy_dp_phy_verify_voltages(struct cix_udphy *udphy,
++					struct phy_configure_opts_dp *dp)
++{
++	int lanes;
++	int i;
++
++	/*
++	 * When the deferred reprogramming runs in this call, the lane count
++	 * may change before the voltages are applied, so validate the lane
++	 * count that will actually be used.
++	 */
++	if (dp->set_lanes)
++		lanes = dp->lanes;
++	else if (dp->set_rate && udphy->needs_reinit)
++		lanes = udphy_dp_lanes_after_reinit(udphy);
++	else
++		lanes = udphy->dp_lanes;
++
++	/*
++	 * The deferred reprogramming runs from the rate-setting call, so as
++	 * long as it is still pending after this call, the register table
++	 * belongs to the previous mode and only the lanes that the table
++	 * assigns to DisplayPort may be programmed.
++	 */
++	if (udphy->needs_reinit && !dp->set_rate)
++		lanes = min(lanes, udphy->cur_dplane);
++
++	for (i = 0; i < lanes; i++) {
++		if (dp->voltage[i] > 3 || dp->pre[i] > 3)
++			return -EINVAL;
++
++		/*
++		 * Sum of voltage swing and pre-emphasis levels cannot
++		 * exceed 3.
++		 */
++		if (dp->voltage[i] + dp->pre[i] > 3)
++			return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int udphy_dp_phy_set_rate(struct cix_udphy *udphy,
++				 struct phy_configure_opts_dp *dp)
++{
++	const struct phy_link_cfg *conf;
++	u32 i;
++
++	switch (dp->link_rate) {
++	case 1620:
++		conf = &link_cfg[0];
++		break;
++	case 2700:
++		conf = &link_cfg[1];
++		break;
++	case 5400:
++		conf = &link_cfg[2];
++		break;
++	case 8100:
++		conf = &link_cfg[3];
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	dev_dbg(udphy->dev, "lane %u, rate %u\n", udphy->dp_lanes,
++		dp->link_rate);
++
++	udphy_update_bits(udphy, PHY_PMA_PLL_CTRL, BIT(1), 0x0);
++	usleep_range(10, 20);
++
++	udphy_write_table(udphy, conf->seq, conf->num_seq);
++
++	/*
++	 * Program the divider of every lane assigned to DisplayPort, not just
++	 * the lanes of the previous configuration: the caller may raise the
++	 * lane count in a separate phy_configure() call, without repeating the
++	 * rate update.
++	 */
++	for (i = 0; i < udphy_dplane_get(udphy); i++) {
++		u32 lane = udphy_dp_lane_to_pma(udphy, i);
++		u32 reg = XCVR_DIAG_HSCLK_DIV_LANE0 + lane * PHY_LANE_STRIDE;
++
++		writel(conf->hsclk_div, udphy->base + reg * 4);
++	}
++
++	writel(conf->pll_intdiv, udphy->base + CMN_PLL1_INTDIV_M0 * 4);
++	writel(conf->pll_fracdivl, udphy->base + CMN_PLL1_FRACDIVL_M0 * 4);
++	writel(conf->pll_high_thr, udphy->base + CMN_PLL1_HIGH_THR_M0 * 4);
++	writel(conf->clk_sel, udphy->base + CMN_PDIAG_PLL1_CLK_SEL_M0 * 4);
++
++	udphy_update_bits(udphy, PHY_PMA_PLL_CTRL, BIT(1), BIT(1));
++	usleep_range(10, 20);
++
++	return 0;
++}
++
++static void udphy_dp_phy_set_lane(struct cix_udphy *udphy, u32 lane,
++				  const struct phy_voltage_conf *cfg)
++{
++	u32 base = lane * PHY_LANE_STRIDE;
++
++	udphy_update_bits(udphy, TX_DIAG_ACYA_LANE0 + base, BIT(0), 0x1);
++	writel(cfg->tx_txcc_ctrl,
++	       udphy->base + (TX_TXCC_CTRL_LANE0 + base) * 4);
++	writel(cfg->drv_diag_tx_drv,
++	       udphy->base + (DRV_DIAG_TX_DRV_LANE0 + base) * 4);
++	writel(cfg->tx_txcc_mgnfc_mult_000,
++	       udphy->base + (TX_TXCC_MGNFS_MULT_000_LANE0 + base) * 4);
++	writel(cfg->tx_txcc_cpost_mult_00,
++	       udphy->base + (TX_TXCC_CPOST_MULT_00_LANE0 + base) * 4);
++	udphy_update_bits(udphy, TX_DIAG_ACYA_LANE0 + base, BIT(0), 0x0);
++}
++
++static int udphy_dp_phy_set_voltages(struct cix_udphy *udphy,
++				     struct phy_configure_opts_dp *dp)
++{
++	u32 i;
++	u8 lanes = udphy->dp_lanes;
++
++	/*
++	 * The lane count may already be the one of the new mode, while the
++	 * register table still belongs to the previous mode until the
++	 * deferred reprogramming runs. Do not program DisplayPort levels
++	 * onto lanes that still carry USB3 signals in that case.
++	 */
++	if (udphy->needs_reinit)
++		lanes = min_t(u8, lanes, udphy->cur_dplane);
++
++	for (i = 0; i < lanes; i++) {
++		const struct phy_voltage_conf *cfg =
++			&volt_cfg[dp->voltage[i] * 4 + dp->pre[i]];
++
++		dev_dbg(udphy->dev, "lane %u, vs %u, pe %u\n", i,
++			dp->voltage[i], dp->pre[i]);
++
++		udphy_dp_phy_set_lane(udphy, udphy_dp_lane_to_pma(udphy, i),
++				      cfg);
++	}
++
++	return 0;
++}
++
++static int udphy_dp_phy_configure(struct phy *phy,
++				  union phy_configure_opts *opts)
++{
++	struct cix_udphy *udphy = phy_get_drvdata(phy);
++	struct phy_configure_opts_dp *dp = &opts->dp;
++	int ret;
++
++	guard(mutex)(&udphy->mutex);
++
++	/*
++	 * The PHY registers are only clocked while the PHY is up, so there is
++	 * nothing that can be programmed before the link has been powered on.
++	 */
++	if (!(udphy->cur_mode & UDPHY_MODE_DP)) {
++		dev_dbg(udphy->dev, "PHY is down, ignoring configuration\n");
++		return 0;
++	}
++
++	/*
++	 * The connector may have left the DisplayPort alt mode while the DP
++	 * controller still holds the PHY powered.  The lanes no longer belong
++	 * to DisplayPort in that case, so ignore the stale configuration
++	 * request and let udphy_dp_phy_power_off() apply the deferred reinit.
++	 */
++	if (!(udphy->next_mode & UDPHY_MODE_DP)) {
++		dev_dbg(udphy->dev, "connector left DP mode, ignoring configuration\n");
++		return 0;
++	}
++
++	if (dp->set_rate) {
++		ret = udphy_dp_phy_verify_link_rate(dp);
++		if (ret)
++			return ret;
++	}
++
++	if (dp->set_lanes) {
++		ret = udphy_dp_phy_verify_lanes(udphy, dp);
++		if (ret)
++			return ret;
++	}
++
++	if (dp->set_voltages) {
++		ret = udphy_dp_phy_verify_voltages(udphy, dp);
++		if (ret)
++			return ret;
++	}
++
++	/*
++	 * The mode or the plug orientation may have changed while the DP PHY
++	 * was already powered with the previous configuration, in which case
++	 * the reprogramming was deferred until the lanes are free. Reprogram
++	 * the PHY from the rate-setting call, which starts every link
++	 * training run, and not from the voltage updates that follow it:
++	 * resetting the block there would wipe the training progress.
++	 * Otherwise the link would be trained against the previous lane
++	 * mapping.
++	 */
++	if (dp->set_rate && udphy->needs_reinit) {
++		ret = udphy->cfg->udphy_reinit(udphy);
++		if (ret) {
++			dev_err(udphy->dev, "failed to reconfigure udphy\n");
++			return ret;
++		}
++
++		udphy->needs_reinit = false;
++
++		/*
++		 * The lane count configured in the previous mode only applies
++		 * to that mode, so let the new mode's lane count apply unless
++		 * the caller configured one for this mode already. Keep the
++		 * bus width in sync as udphy_dp_phy_power_on() does.
++		 */
++		udphy->dp_lanes = udphy_dp_lanes_after_reinit(udphy);
++
++		phy_set_bus_width(phy, udphy_dplane_get(udphy));
++
++		if (udphy->next_mode == UDPHY_MODE_DP)
++			udphy->cur_mode &= ~UDPHY_MODE_USB;
++		else if (udphy->u3_initialized)
++			udphy->cur_mode |= UDPHY_MODE_USB;
++	}
++
++	/* All of the options are valid, so they can be applied now. */
++	if (dp->set_lanes) {
++		udphy->dp_lanes = dp->lanes;
++		udphy->lanes_configured = true;
++	}
++
++	if (dp->set_rate) {
++		ret = udphy_dp_phy_set_rate(udphy, dp);
++		if (ret) {
++			dev_err(udphy->dev, "failed to set DP link rate\n");
++			return ret;
++		}
++	}
++
++	if (dp->set_voltages) {
++		ret = udphy_dp_phy_set_voltages(udphy, dp);
++		if (ret) {
++			dev_err(udphy->dev, "failed to set DP voltages\n");
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static const struct phy_ops cix_dp_phy_ops = {
++	.power_on	= udphy_dp_phy_power_on,
++	.power_off	= udphy_dp_phy_power_off,
++	.configure	= udphy_dp_phy_configure,
++	.owner		= THIS_MODULE,
++};
++
++static int cix_u3phy_init(struct phy *phy)
++{
++	struct cix_udphy *udphy = phy_get_drvdata(phy);
++	int ret;
++
++	guard(mutex)(&udphy->mutex);
++
++	/*
++	 * Remember that the USB3 controller holds the PHY initialized even
++	 * while the current mode does not allow USB3, so that the PHY can be
++	 * powered back up when the connector returns to USB.
++	 */
++	udphy->u3_initialized = true;
++
++	if (!(udphy->next_mode & UDPHY_MODE_USB))
++		return 0;
++
++	ret = cix_usbdp_phy_power_on(udphy);
++	if (ret) {
++		udphy->u3_initialized = false;
++		return ret;
++	}
++
++	udphy->cur_mode |= UDPHY_MODE_USB;
++
++	return 0;
++}
++
++static int cix_u3phy_exit(struct phy *phy)
++{
++	struct cix_udphy *udphy = phy_get_drvdata(phy);
++
++	guard(mutex)(&udphy->mutex);
++
++	udphy->u3_initialized = false;
++
++	if (!(udphy->cur_mode & UDPHY_MODE_USB))
++		return 0;
++
++	udphy->cur_mode &= ~UDPHY_MODE_USB;
++
++	if (udphy->cur_mode == UDPHY_MODE_NONE)
++		return cix_usbdp_phy_power_off(udphy);
++
++	return 0;
++}
++
++static int cix_u3phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
++{
++	if (mode == PHY_MODE_INVALID)
++		return cix_u3phy_exit(phy);
++
++	return cix_u3phy_init(phy);
++}
++
++static const struct phy_ops cix_u3phy_ops = {
++	.init		= cix_u3phy_init,
++	.set_mode	= cix_u3phy_set_mode,
++	.exit		= cix_u3phy_exit,
++	.owner		= THIS_MODULE,
++};
++
++/*
++ * PHY lane to PMA lane mapping for a normal plug orientation
++ *
++ * PMA LANE     C       D                 E
++ * 0          DP TX2   USB TX0          DP TX2
++ * 1          DP TX3   USB RX0          DP TX3
++ * 2          DP TX0   USB RX1/DP TX0   DP TX0
++ * 3          DP TX1   USB TX1/DP TX1   DP TX1
++ *
++ * PHY lane to PMA lane mapping for a flipped plug orientation
++ *
++ * PMA LANE     C       D                 E
++ * 0          DP TX1   USB TX1/DP TX1   DP TX1
++ * 1          DP TX0   USB RX1/DP TX0   DP TX0
++ * 2          DP TX3   USB RX0          DP TX3
++ * 3          DP TX2   USB TX0          DP TX2
++ */
++static void udphy_set_default_mode(struct cix_udphy *udphy)
++{
++	udphy->cur_mode = UDPHY_MODE_NONE;
++
++	/* Until the connector driver reports the alt mode, expose both. */
++	udphy->next_mode = UDPHY_MODE_DP_USB;
++}
++
++static struct phy *cix_udphy_phy_xlate(struct device *dev,
++				       const struct of_phandle_args *args)
++{
++	struct cix_udphy *udphy = dev_get_drvdata(dev);
++
++	if (args->args_count != 1)
++		return ERR_PTR(-EINVAL);
++
++	switch (args->args[0]) {
++	case PHY_TYPE_USB3:
++		return udphy->u3_phy;
++	case PHY_TYPE_DP:
++		return udphy->dp_phy;
++	}
++
++	return ERR_PTR(-EINVAL);
++}
++
++static int cix_udphy_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *np = dev->of_node;
++	struct phy_provider *phy_provider;
++	struct cix_udphy *udphy;
++	u32 id;
++	int ret;
++
++	udphy = devm_kzalloc(dev, sizeof(*udphy), GFP_KERNEL);
++	if (!udphy)
++		return -ENOMEM;
++
++	dev_set_drvdata(dev, udphy);
++	udphy->dev = dev;
++	udphy_set_default_mode(udphy);
++
++	udphy->s5_syscon =
++		syscon_regmap_lookup_by_phandle_args(np, "cix,s5-syscon", 1,
++						     &id);
++	if (IS_ERR(udphy->s5_syscon))
++		return dev_err_probe(dev, PTR_ERR(udphy->s5_syscon),
++				     "failed to get S5 syscon\n");
++
++	if (id >= ARRAY_SIZE(sky1_udphy_con_dir))
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid S5 syscon id\n");
++
++	udphy->id = id;
++
++	udphy->cfg = device_get_match_data(dev);
++	if (!udphy->cfg)
++		return dev_err_probe(dev, -EINVAL,
++				     "failed to get match data\n");
++
++	udphy->reset = devm_reset_control_get_exclusive(dev, "core");
++	if (IS_ERR(udphy->reset))
++		return dev_err_probe(dev, PTR_ERR(udphy->reset),
++				     "failed to get reset\n");
++
++	udphy->preset = devm_reset_control_get_exclusive(dev, "apb");
++	if (IS_ERR(udphy->preset))
++		return dev_err_probe(dev, PTR_ERR(udphy->preset),
++				     "failed to get preset\n");
++
++	reset_control_assert(udphy->reset);
++	reset_control_assert(udphy->preset);
++
++	udphy->apb_clk = devm_clk_get(dev, NULL);
++	if (IS_ERR(udphy->apb_clk))
++		return dev_err_probe(dev, PTR_ERR(udphy->apb_clk),
++				     "failed to get APB clock\n");
++
++	udphy->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(udphy->base))
++		return dev_err_probe(dev, PTR_ERR(udphy->base),
++				     "failed to remap registers\n");
++
++	ret = devm_mutex_init(dev, &udphy->mutex);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize mutex\n");
++
++	udphy->u3_phy = devm_phy_create(dev, NULL, &cix_u3phy_ops);
++	if (IS_ERR(udphy->u3_phy))
++		return dev_err_probe(dev, PTR_ERR(udphy->u3_phy),
++				     "failed to create USB3 PHY\n");
++
++	phy_set_drvdata(udphy->u3_phy, udphy);
++
++	udphy->dp_phy = devm_phy_create(dev, NULL, &cix_dp_phy_ops);
++	if (IS_ERR(udphy->dp_phy))
++		return dev_err_probe(dev, PTR_ERR(udphy->dp_phy),
++				     "failed to create DP PHY\n");
++
++	phy_set_drvdata(udphy->dp_phy, udphy);
++	udphy->dp_phy->attrs.max_link_rate = 8100;
++
++	phy_provider = devm_of_phy_provider_register(dev, cix_udphy_phy_xlate);
++	if (IS_ERR(phy_provider))
++		return dev_err_probe(dev, PTR_ERR(phy_provider),
++				     "failed to register PHY provider\n");
++
++	/*
++	 * Register with the Type-C class only once the PHYs and the provider
++	 * are in place, so that the switch and mux callbacks cannot run before
++	 * the driver is fully set up.
++	 */
++	if (device_property_present(dev, "orientation-switch")) {
++		ret = udphy_setup_orien_switch(udphy);
++		if (ret)
++			return ret;
++
++		ret = devm_add_action_or_reset(dev,
++					       udphy_orien_switch_unregister,
++					       udphy);
++		if (ret)
++			return ret;
++	}
++
++	if (device_property_present(dev, "mode-switch")) {
++		ret = udphy_setup_typec_mux(udphy);
++		if (ret)
++			return ret;
++
++		ret = devm_add_action_or_reset(dev, udphy_typec_mux_unregister,
++					       udphy);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static const struct of_device_id cix_udphy_dt_match[] = {
++	{
++		.compatible = "cix,sky1-usbdp-phy",
++		.data = &sky1_udphy_cfg
++	},
++	{ /* sentinel */ }
++};
++
++MODULE_DEVICE_TABLE(of, cix_udphy_dt_match);
++
++static struct platform_driver cix_udphy_driver = {
++	.probe		= cix_udphy_probe,
++	.driver		= {
++		.name	= "cix-usbdp-phy",
++		.of_match_table = cix_udphy_dt_match,
++	},
++};
++
++module_platform_driver(cix_udphy_driver);
++
++MODULE_AUTHOR("Chao Zeng <chao.zeng@cixtech.com>");
++MODULE_DESCRIPTION("CIX Sky1 USB/DP combo PHY driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/phy/cix/phy-cix-usbdp.h b/drivers/phy/cix/phy-cix-usbdp.h
+new file mode 100644
+index 000000000000..58b00c100ac8
+--- /dev/null
++++ b/drivers/phy/cix/phy-cix-usbdp.h
+@@ -0,0 +1,257 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2026 CIX Technology Group Co., Ltd.
++ *
++ * CIX Sky1 USB/DP combo PHY register definitions
++ */
++
++#ifndef _PHY_CIX_USBDP_H_
++#define _PHY_CIX_USBDP_H_
++
++#define CMN_SSM_BIAS_TMR             0x0022
++#define CMN_PLLSM0_PLLPRE_TMR        0x002a
++#define CMN_PLLSM0_PLLLOCK_TMR       0x002c
++#define CMN_PLLSM1_PLLPRE_TMR        0x0032
++#define CMN_PLLSM1_PLLLOCK_TMR       0x0034
++#define CMN_BGCAL_INIT_TMR           0x0064
++#define CMN_BGCAL_ITER_TMR           0x0065
++#define CMN_IBCAL_INIT_TMR           0x0074
++#define CMN_PLL0_SS_CTRL1_M0         0x0098
++#define CMN_PLL0_SS_CTRL2_M0         0x0099
++#define CMN_PLL0_SS_CTRL3_M0         0x009a
++#define CMN_PLL0_SS_CTRL4_M0         0x009b
++#define CMN_PLL1_SS_CTRL1_M0         0x00d8
++#define CMN_PLL1_SS_CTRL2_M0         0x00d9
++#define CMN_PLL1_SS_CTRL3_M0         0x00da
++#define CMN_PLL1_SS_CTRL4_M0         0x00db
++#define CMN_TXPUCAL_INIT_TMR         0x0104
++#define CMN_TXPDCAL_INIT_TMR         0x010c
++#define CMN_RXCAL_INIT_TMR           0x0114
++#define CMN_SD_CAL_PLLCNT_START      0x0128
++#define CMN_PDIAG_PLL1_ITRIM_M0      0x01c3
++#define CMN_DIAG_GPANA_0             0x01f0
++
++#define RX_SDCAL0_INIT_TMR_LANE0     0x8044
++#define RX_SDCAL0_INIT_TMR_LANE1     0x8244
++#define RX_SDCAL0_INIT_TMR_LANE2     0x8444
++#define RX_SDCAL0_INIT_TMR_LANE3     0x8644
++
++#define RX_SDCAL0_ITER_TMR_LANE0     0x8045
++#define RX_SDCAL0_ITER_TMR_LANE1     0x8245
++#define RX_SDCAL0_ITER_TMR_LANE2     0x8445
++#define RX_SDCAL0_ITER_TMR_LANE3     0x8645
++
++#define RX_SDCAL1_INIT_TMR_LANE0     0x804c
++#define RX_SDCAL1_INIT_TMR_LANE1     0x824c
++#define RX_SDCAL1_INIT_TMR_LANE2     0x844c
++#define RX_SDCAL1_INIT_TMR_LANE3     0x864c
++
++#define RX_SDCAL1_ITER_TMR_LANE0     0x804d
++#define RX_SDCAL1_ITER_TMR_LANE1     0x824d
++#define RX_SDCAL1_ITER_TMR_LANE2     0x844d
++#define RX_SDCAL1_ITER_TMR_LANE3     0x864d
++
++#define TX_RCVDET_ST_TMR_LANE0       0x4123
++#define TX_RCVDET_ST_TMR_LANE1       0x4323
++#define TX_RCVDET_ST_TMR_LANE2       0x4523
++#define TX_RCVDET_ST_TMR_LANE3       0x4723
++
++#define CMN_PDIAG_PLL0_CLK_SEL_M0    0x01a1
++#define CMN_PDIAG_PLL1_CLK_SEL_M0    0x01c1
++
++#define XCVR_DIAG_HSCLK_SEL_LANE0    0x40e6
++#define XCVR_DIAG_HSCLK_SEL_LANE1    0x42e6
++#define XCVR_DIAG_HSCLK_SEL_LANE2    0x44e6
++#define XCVR_DIAG_HSCLK_SEL_LANE3    0x46e6
++
++#define XCVR_DIAG_HSCLK_DIV_LANE0    0x40e7
++#define XCVR_DIAG_HSCLK_DIV_LANE1    0x42e7
++#define XCVR_DIAG_HSCLK_DIV_LANE2    0x44e7
++#define XCVR_DIAG_HSCLK_DIV_LANE3    0x46e7
++
++#define XCVR_DIAG_PLLDRC_CTRL_LANE0  0x40e5
++#define XCVR_DIAG_PLLDRC_CTRL_LANE1  0x42e5
++#define XCVR_DIAG_PLLDRC_CTRL_LANE2  0x44e5
++#define XCVR_DIAG_PLLDRC_CTRL_LANE3  0x46e5
++
++#define XCVR_DIAG_BIDI_CTRL_LANE0    0x40ea
++#define XCVR_DIAG_BIDI_CTRL_LANE1    0x42ea
++#define XCVR_DIAG_BIDI_CTRL_LANE2    0x44ea
++#define XCVR_DIAG_BIDI_CTRL_LANE3    0x46ea
++
++#define CMN_PLL0_DSM_DIAG_M0         0x0094
++#define CMN_PLL1_DSM_DIAG_M0         0x00d4
++#define CMN_PDIAG_PLL0_CP_PADJ_M0    0x01a4
++#define CMN_PDIAG_PLL1_CP_PADJ_M0    0x01c4
++
++#define CMN_PDIAG_PLL0_CP_IADJ_M0    0x01a5
++#define CMN_PDIAG_PLL1_CP_IADJ_M0    0x01c5
++#define CMN_PDIAG_PLL0_FILT_PADJ_M0  0x01a6
++#define CMN_PDIAG_PLL1_FILT_PADJ_M0  0x01c6
++
++#define CMN_PLL0_INTDIV_M0           0x0090
++#define CMN_PLL1_INTDIV_M0           0x00d0
++#define CMN_PLL0_FRACDIVL_M0         0x0091
++#define CMN_PLL1_FRACDIVL_M0         0x00d1
++
++#define CMN_PLL0_FRACDIVH_M0         0x0092
++#define CMN_PLL1_FRACDIVH_M0         0x00d2
++#define CMN_PLL0_HIGH_THR_M0         0x0093
++#define CMN_PLL1_HIGH_THR_M0         0x00d3
++
++#define CMN_PDIAG_PLL0_CTRL_M0       0x01a0
++#define CMN_PDIAG_PLL1_CTRL_M0       0x01c0
++
++#define CMN_PLL0_VCOCAL_TCTRL        0x0082
++#define CMN_PLL1_VCOCAL_TCTRL        0x00c2
++
++#define CMN_PLL0_VCOCAL_INIT_TMR     0x0084
++#define CMN_PLL1_VCOCAL_INIT_TMR     0x00c4
++
++#define CMN_PLL0_VCOCAL_ITER_TMR     0x0085
++#define CMN_PLL1_VCOCAL_ITER_TMR     0x00c5
++
++#define CMN_PLL0_VCOCAL_REFTIM_START 0x0086
++#define CMN_PLL1_VCOCAL_REFTIM_START 0x00c6
++
++#define CMN_PLL0_VCOCAL_PLLCNT_START 0x0088
++#define CMN_PLL1_VCOCAL_PLLCNT_START 0x00c8
++
++#define CMN_PLL0_LOCK_REFCNT_START   0x009c
++#define CMN_PLL1_LOCK_REFCNT_START   0x00dc
++
++#define CMN_PLL0_LOCK_PLLCNT_START   0x009e
++#define CMN_PLL1_LOCK_PLLCNT_START   0x00de
++
++#define CMN_PLL0_LOCK_PLLCNT_THR     0x009f
++#define CMN_PLL1_LOCK_PLLCNT_THR     0x00df
++
++#define PHY_PMA_LANE_MAP             0xc010
++#define PHY_LANE_OFF_CTRL            0xc011
++
++#define PHY_PIPE_USB3_GEN2_PRE_CFG0  0xc018
++#define PHY_PIPE_USB3_GEN2_POST_CFG0 0xc01a
++#define PHY_PIPE_USB3_GEN2_POST_CFG1 0xc01b
++
++#define CMN_CDIAG_CDB_PWRI_OVRD      0x0041
++#define CMN_CDIAG_XCVRC_PWRI_OVRD    0x0047
++
++#define TX_PSC_A0_LANE0              0x4100
++#define TX_PSC_A0_LANE1              0x4300
++#define TX_PSC_A0_LANE2              0x4500
++#define TX_PSC_A0_LANE3              0x4700
++
++#define TX_PSC_A1_LANE0              0x4101
++#define TX_PSC_A1_LANE3              0x4701
++
++#define TX_PSC_A2_LANE0              0x4102
++#define TX_PSC_A2_LANE1              0x4302
++#define TX_PSC_A2_LANE2              0x4502
++#define TX_PSC_A2_LANE3              0x4702
++
++#define TX_PSC_A3_LANE0              0x4103
++#define TX_PSC_A3_LANE1              0x4303
++#define TX_PSC_A3_LANE2              0x4503
++#define TX_PSC_A3_LANE3              0x4703
++
++#define RX_PSC_A0_LANE0              0x8000
++#define RX_PSC_A0_LANE1              0x8200
++#define RX_PSC_A0_LANE2              0x8400
++#define RX_PSC_A0_LANE3              0x8600
++
++#define RX_PSC_A1_LANE1              0x8201
++#define RX_PSC_A1_LANE2              0x8401
++
++#define RX_PSC_A2_LANE0              0x8002
++#define RX_PSC_A2_LANE1              0x8202
++#define RX_PSC_A2_LANE2              0x8402
++#define RX_PSC_A2_LANE3              0x8602
++
++#define RX_PSC_A3_LANE0              0x8003
++#define RX_PSC_A3_LANE1              0x8203
++#define RX_PSC_A3_LANE2              0x8403
++#define RX_PSC_A3_LANE3              0x8603
++
++#define RX_PSC_CAL_LANE0             0x8006
++#define RX_PSC_CAL_LANE1             0x8206
++#define RX_PSC_CAL_LANE2             0x8406
++#define RX_PSC_CAL_LANE3             0x8606
++
++#define TX_TXCC_CTRL_LANE0           0x4040
++#define TX_TXCC_CTRL_LANE3           0x4640
++
++#define TX_TXCC_CPOST_MULT_00_LANE0  0x404c
++
++#define TX_TXCC_CPOST_MULT_01_LANE0  0x404d
++#define TX_TXCC_CPOST_MULT_01_LANE3  0x464d
++
++#define TX_TXCC_MGNFS_MULT_000_LANE0 0x4050
++#define TX_TXCC_MGNFS_MULT_000_LANE3 0x4650
++
++#define TX_DIAG_ACYA_LANE0           0x41e7
++
++#define DRV_DIAG_TX_DRV_LANE0        0x40c6
++
++#define RX_SIGDET_HL_FILT_TMR_LANE1  0x8290
++#define RX_SIGDET_HL_FILT_TMR_LANE2  0x8490
++
++#define RX_REE_GCSM1_CTRL_LANE0      0x8108
++#define RX_REE_GCSM1_CTRL_LANE1      0x8308
++#define RX_REE_GCSM1_CTRL_LANE2      0x8508
++#define RX_REE_GCSM1_CTRL_LANE3      0x8708
++
++#define RX_REE_GCSM2_CTRL_LANE0      0x8110
++#define RX_REE_GCSM2_CTRL_LANE1      0x8310
++#define RX_REE_GCSM2_CTRL_LANE2      0x8510
++#define RX_REE_GCSM2_CTRL_LANE3      0x8710
++
++#define RX_REE_PERGCSM_CTRL_LANE0    0x8118
++#define RX_REE_PERGCSM_CTRL_LANE1    0x8318
++#define RX_REE_PERGCSM_CTRL_LANE2    0x8518
++#define RX_REE_PERGCSM_CTRL_LANE3    0x8718
++
++#define RX_REE_ATTEN_THR_LANE1       0x8349
++#define RX_REE_ATTEN_THR_LANE2       0x8549
++
++#define RX_REE_SMGM_CTRL1_LANE1      0x8377
++#define RX_REE_SMGM_CTRL1_LANE2      0x8577
++
++#define RX_REE_SMGM_CTRL2_LANE1      0x8378
++#define RX_REE_SMGM_CTRL2_LANE2      0x8578
++
++#define XCVR_DIAG_PSC_OVRD_LANE1     0x42eb
++#define XCVR_DIAG_PSC_OVRD_LANE2     0x44eb
++
++#define RX_DIAG_SIGDET_TUNE_LANE1    0x83e8
++#define RX_DIAG_SIGDET_TUNE_LANE2    0x85e8
++
++#define RX_DIAG_NQST_CTRL_LANE1      0x83e5
++#define RX_DIAG_NQST_CTRL_LANE2      0x85e5
++
++#define RX_DIAG_DFE_AMP_TUNE_2_LANE1 0x83e2
++#define RX_DIAG_DFE_AMP_TUNE_2_LANE2 0x85e2
++
++#define RX_DIAG_DFE_AMP_TUNE_3_LANE1 0x83e3
++#define RX_DIAG_DFE_AMP_TUNE_3_LANE2 0x85e3
++
++#define RX_DIAG_PI_CAP_LANE1         0x83f5
++#define RX_DIAG_PI_CAP_LANE2         0x85f5
++
++#define RX_DIAG_PI_RATE_LANE1        0x83f4
++#define RX_DIAG_PI_RATE_LANE2        0x85f4
++
++#define RX_DIAG_ACYA_LANE0           0x81ff
++#define RX_DIAG_ACYA_LANE3           0x87ff
++
++#define RX_CDRLF_CNFG_LANE1          0x8280
++#define RX_CDRLF_CNFG_LANE2          0x8480
++
++#define RX_CDRLF_CNFG3_LANE1         0x8282
++#define RX_CDRLF_CNFG3_LANE2         0x8482
++
++#define PHY_PMA_PLL_CTRL             0xe003
++
++#define PHY_PMA_ISO_PLL_CTRL0        0xe005
++#define PHY_PMA_ISO_PLL_CTRL1        0xe006
++
++#endif
 -- 
 2.50.1
 
