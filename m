@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321604;
-	b=ZcRGeIizuCGgjgxSZfxmN+jk8NMHX5ge7J7Nc0qe9GRvHOVb3+nx3z+RO9mrUFa/bNV0
-	 BG7OPnnMBo/M9xvVqCIx2fEHkTFhfK8fPDS5lLJitcbo5s7wbT0SYVGdPzh66dMLHW4NY
-	 ylZhVt7x7tweB8ohEU9EggC76Ypqo8IC58l3RAXw+JpwremMURZmDrPR+LvlkRSLkekh1
-	 62hrDsHRAYhylgvjmwDwGVDnJOihZ3rpEj09Mt4TkWnhftjuenRzIgjm1bvBW2ZeOt0q9
-	 BSy6sMXfjk4HroBWS0BnfMeoKXXFPcyr3sZlEl56tuzViez4af5p+uC716lrvo42Wyg==
+	t=1796321641;
+	b=XbG+56lQL0AGfIZJqLVexxxuraUergiEwHfqeeqV6IK4JU8MGt6Yiz6Ut9TClCtj/WY9
+	 ejT4Xu4RP/v9cNZkV5xdbRs8HB50rnX7FCeoT5C6DoZCQD1pBT1G4Z1Yukw5cz34O3lew
+	 s/Dqx+6deK6x5Y7T9pu2cOKxkdGehadr6vKqrDiJrqS/FQ/qxl7LNGrULLZZBp8UduSof
+	 La4BTZNar6bQdBvTx2k2FLJnOiX9X2i4YWy/N7gez8qeT1Ry4QJf2jJKEcAzDBmRcJuw5
+	 q2xNM5V78DjXEZI0cUHl4fDZ/oGjlMD8TM/7R/BmW76STnC+nrJ4ch+ym3aien3VOsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321641;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=bV1iYkZlO70Zprlrqu7ohv67lxs8t8c4Tmp8oEDEBA8=;
-	b=5HpNdjFj3eYCp/f/VIgjHgp0JFa7nC2foag27lonzBLlrLorOspEgsfO/5akvMLtcC75
-	 m7gcUc3J6huiCiOUCpbr+hGDS2MJe0tC1eia99SVs4ZnvXm3OLiR/zyzw8zNgRyi72zSU
-	 oG+mMkid/2Kt4ArFW0d1BJCnEn6hmM5MDs8tqDCCNTLxopp4lpNggMJRxh2o8N8LGTY1r
-	 JI+wu/0FEpRsycfuGj2m55aK8uCaah3wvVHSZv+Qinb7weeuqv9CofmiShe8S/WM+xyKg
-	 1sUDatlUqlGe/zDGFKNAsPu90VbKzLj38YI513IDqy87s4k2Iy1rgWRwleROttLK3qw==
+	bh=YdncYGRfM2LIgxdXQcpJbqjDyc2jElTt3SIUDS8dsUw=;
+	b=UCaJlMdyopwHincIlGEI8H0JLWzSBuAy67xpAMJOhi4AI+d6R3v4fL8yTWr9GfEfkEQX
+	 L7qen+HDtizsjuy2ZxnokrXOx/wej2wkU3+aKL39vxepgwlxVj1jzen6T3/J0GC8M67V9
+	 y2T/9ewy8ck5A7v4/eD99fpcvV5q+QTRR+dSq+MOC7Q3u906OEXCJ2i9pVgYGJxXPYncw
+	 IuSyzW5Nw8t9xxeWoBLjDY0KsJ1uAHvol3NHckXFozfpxbhaSFzAPZgVnA2ydWsYOV2Cx
+	 89AVET5LzkxASUWaDFXBsrYQN0/IqoxUHbDIPJBKG3NL3322FVYuvSTghmLH0UQSTFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lryqzEBE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqApyZdf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF1B606A322;
-	Thu,  3 Dec 2026 18:13:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0588C606A32F;
+	Thu,  3 Dec 2026 18:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lryqzEBE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031391F000C1;
-	Thu,  3 Dec 2026 18:13:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqApyZdf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9778E1F000C1;
+	Thu,  3 Dec 2026 18:13:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321604;
-	bh=bV1iYkZlO70Zprlrqu7ohv67lxs8t8c4Tmp8oEDEBA8=;
+	s=k20260515; t=1796321640;
+	bh=YdncYGRfM2LIgxdXQcpJbqjDyc2jElTt3SIUDS8dsUw=;
 	h=Date:From:To:Cc:Subject;
-	b=lryqzEBE7pi9Gc9XyGfLIAiDxuthAPZqMkq9m5Xutj+jCtkAokqNzw6uNxvUNx1jU
-	 0F20HU9ipa5QFiDjyhvFTOjS60H7uI4D141jk3SgwB0Ex1DlsLEVBcHKD4i2wFhIne
-	 1EllSFcZ1Tcxg1VkBaXGgLzWrFEtXWKgwGc7h2e88Ufe0ZnOZ92mwZhVK4v9GWOrO9
-	 wVxnF4FxHuGn/fTrZqB+eqX2STz0RRQMKFQO/Cd/r2QO/FjOoZlAg74fWrtbqT3xs0
-	 iWXTa+fx3wpJit8zCG9UsRV+TR0KS2AZYDcVdC8sIPcCglNY7zqo9s/HAbBbUYl0kc
-	 HDol49B2z1D4A==
-Date: Thu, 3 Dec 2026 18:13:20 +0000
+	b=IqApyZdfoSZ1sW7+VBUVZaOmn6KOPqCe4kf4vYlDTBIE3EBzEsVVfUY5o0mmiv2SB
+	 i1tMGYDSvhhqEHxxLF74d/GZVhA72cXkDEsmuU7u+AkYbHDKxD0W8598EwC5dTVkFs
+	 GEsWnoq7YFKklLXbBu2pkjLLb2DQt5W9lEagCdb4H4UlL3+BUuKQgb61jPyEzdEiSA
+	 a3jiY3oMO0xgQAaGmMfPWiW639zntQR19fFqBpyhU5+/ZiPBRZ/p5NNgyIB0r9Z2hs
+	 v+9+7X5cuunqGIVOupXfnAy62pDbWoV7eK25k5ujmLcxznWRNQEczW1dRrYJIyk4np
+	 +rdrKsWou2IKA==
+Date: Thu, 3 Dec 2026 18:13:55 +0000
 From: Mark Brown <broonie@kernel.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Tao Cui <cuitao@kylinos.cn>
-Subject: linux-next: manual merge of the vhost tree with the origin tree
-Message-ID: <axGxQL8DpVhvysRk@sirena.org.uk>
+To: Wilson Felipe Pereira <wfelipe@google.com>,
+	Christian Brauner <brauner@kernel.org>, Tejun Heo <tj@kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the cgroup tree
+Message-ID: <axGxY7Wv_pyYykjS@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,95 +57,106 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p4QtljjBXL0c85Pp"
+	protocol="application/pgp-signature"; boundary="qPv/qIVyHEOeFDHG"
 Content-Disposition: inline
 
 
---p4QtljjBXL0c85Pp
+--qPv/qIVyHEOeFDHG
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the vhost tree got a conflict in:
+After merging the cgroup tree, today's linux-next build
+(arm64 kselftest) failed like this:
 
-  drivers/vhost/vhost.c
+  CC       test_memcontrol
+test_memcontrol.c: In function 'test_memcg_oom_group_spawn':
+test_memcontrol.c:1981:13: error: implicit declaration
+of function 'cg_read_key_long'; did you mean
+'cg_read_key_s64'? [-Wimplicit-function-declaration]
+ 1981 |         if (cg_read_key_long(outside, "memory.events", "oom_kill ")=
+ !=3D 0)
+      |             ^~~~~~~~~~~~~~~~ cg_read_key_s64
 
-between commit:
+Caused by commit
 
-  0af298e62e5cf ("treewide: refresh kmalloc_obj() conversions")
+   79922ba71c838 (selftests/cgroup: convert cg_read_*long*() helpers to s64)
 
-=66rom the origin tree and commit:
+interacting with commit
 
-  d0795719d43ea ("vhost: account the per-device kernel allocations to memcg=
-")
+   679e720280335 (selftests/cgroup: test the oom killer with a vfork() chil=
+d)
 
-=66rom the vhost tree.
+=66rom the vfs-brauner tree.  I have applied the fixup below which I can
+carry as needed:
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+=46rom dd5d80673fc48535e672ce92d9a5d1c3659d98f3 Mon Sep 17 00:00:00 2001
+=46rom: Mark Brown <broonie@kernel.org>
+Date: Thu, 3 Dec 2026 18:06:01 +0000
+Subject: [PATCH] selftests: cgroup: Fix up merge due to cg_read_key_s64()
+ transistion
 
-diff --combined drivers/vhost/vhost.c
-index 241a2e2a6e248,662db163d4a95..0000000000000
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@@ -526,10 -526,14 +526,14 @@@ static long vhost_dev_alloc_iovecs(stru
- =20
-  	for (i =3D 0; i < dev->nvqs; ++i) {
-  		vq =3D dev->vqs[i];
-- 		vq->indirect =3D kmalloc_objs(*vq->indirect, UIO_MAXIOV);
-- 		vq->log =3D kmalloc_objs(*vq->log, dev->iov_limit);
-- 		vq->heads =3D kmalloc_objs(*vq->heads, dev->iov_limit);
-- 		vq->nheads =3D kmalloc_objs(*vq->nheads, dev->iov_limit);
-+ 		vq->indirect =3D kmalloc_objs(*vq->indirect, UIO_MAXIOV,
-+ 					    GFP_KERNEL_ACCOUNT);
-+ 		vq->log =3D kmalloc_objs(*vq->log, dev->iov_limit,
-+ 				       GFP_KERNEL_ACCOUNT);
-+ 		vq->heads =3D kmalloc_objs(*vq->heads, dev->iov_limit,
-+ 					 GFP_KERNEL_ACCOUNT);
-+ 		vq->nheads =3D kmalloc_array(dev->iov_limit, sizeof(*vq->nheads),
-+ 					   GFP_KERNEL_ACCOUNT);
-  		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
-  			goto err_nomem;
-  	}
-@@@ -2052,7 -2056,8 +2056,8 @@@ static long vhost_set_memory(struct vho
-  		return -E2BIG;
-  	if (max_iotlb_entries <=3D 0)
-  		return -EINVAL;
-- 	newmem =3D kvzalloc_flex(*newmem, regions, mem.nregions);
-+ 	newmem =3D kvzalloc_flex(*newmem, regions, mem.nregions,
-+ 			       GFP_KERNEL_ACCOUNT);
-  	if (!newmem)
-  		return -ENOMEM;
- =20
-@@@ -3423,7 -3428,7 +3428,7 @@@ EXPORT_SYMBOL_GPL(vhost_disable_notify)
-  struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
-  {
-  	/* Make sure all padding within the structure is initialized. */
-- 	struct vhost_msg_node *node =3D kzalloc_obj(*node);
-+ 	struct vhost_msg_node *node =3D kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
-  	if (!node)
-  		return NULL;
- =20
+Fix up
 
---p4QtljjBXL0c85Pp
+  CC       test_memcontrol
+test_memcontrol.c: In function 'test_memcg_oom_group_spawn':
+test_memcontrol.c:1981:13: error: implicit declaration
+of function 'cg_read_key_long'; did you mean
+'cg_read_key_s64'? [-Wimplicit-function-declaration]
+ 1981 |         if (cg_read_key_long(outside, "memory.events", "oom_kill ")=
+ !=3D 0)
+      |             ^~~~~~~~~~~~~~~~ cg_read_key_s64
+
+Caused by commit
+
+   79922ba71c838 (selftests/cgroup: convert cg_read_*long*() helpers to s64)
+
+interacting with commit
+
+   679e720280335 (selftests/cgroup: test the oom killer with a vfork() chil=
+d)
+
+=66rom the vfs-brauner tree.
+
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ tools/testing/selftests/cgroup/test_memcontrol.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testi=
+ng/selftests/cgroup/test_memcontrol.c
+index 07bb94b375e73..4f2c354abbb79 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1978,7 +1978,7 @@ static int test_memcg_oom_group_spawn(const char *roo=
+t)
+ 		goto cleanup;
+=20
+ 	/* The kill of the child is counted where the child was. */
+-	if (cg_read_key_long(outside, "memory.events", "oom_kill ") !=3D 0)
++	if (cg_read_key_s64(outside, "memory.events", "oom_kill ") !=3D 0)
+ 		goto cleanup;
+=20
+ 	ret =3D KSFT_PASS;
+--=20
+2.47.3
+
+
+--qPv/qIVyHEOeFDHG
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRsT8ACgkQJNaLcl1U
-h9DwSgf+N3gOJEYM7NULtu4IZsbrcrv25QvlxwXeLszZtW5M2Thx7LTXxxdgKlkZ
-FdUkqdqYad3U9vZrOtbs+caOtQfgli4vygNnd6o4hVns3sIykZDnK96Ui5CdT5Er
-y0HsuZEndeu2eQxIL080S68D5dh4QyAwDFea7GCJRpf2w8iljjpsvYPI2twK2eHf
-d3qQvsH8PVhbjzlCt+I6eAVdDSdzQ6l/631+673rVstT3O8RITY+egJ4ShLZYz5+
-BYCmM+ZEZahZCOOe7fGRAL7ED+BBoS55r9UYirFiDZzWBe3bG795M133hqlOaW2x
-SPZoLQtYv0oXW5k0dgbKbIswrAm3uA==
-=jiTZ
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRsWIACgkQJNaLcl1U
+h9DAHgf/alR14/dfxfrPWqf/4b08cBiAsruIWTyeBinRHhbble/j1w86IrzbUU9N
+SWE8NCwfTE8LhnQ9N0++DCbB5xu/JSBzz81k30+9P8yEn4Y0jxO5qdRXK/xOSbpu
+xNsSQSd+RvlReyUFvIuUOGIjH1ebhUtKwQ218mrhenzlpVIaR+qhUp4Mo9FDxxR4
+UcBu7MctxbY+d+U74CiXrvQbwB07UNg5xmikskOf3ucOJsXaQsgOsLQr1CmycfPD
+Kccq2eoWbxArV/J/M5WpXiEN9QgTVXeQQ+r/MtHWlcqCccRpKqrX9K66E2t1AOBu
+bI3QI8DrKD53zsncFVg7QbISh/O1+w==
+=Z2Ss
 -----END PGP SIGNATURE-----
 
---p4QtljjBXL0c85Pp--
+--qPv/qIVyHEOeFDHG--
