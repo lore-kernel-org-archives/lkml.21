@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280119;
-	b=XC7ZVsWe9Hoes2XWBYvB2CYUkNP5nLRizZnvcfNqE4GiYviTzNd/BgMN4rzcoj0XEF2+
-	 wcIZnRxrlo0eADOt4yP2wPyrzOAGac2SzIHAdnrEeIdXJmk7BFTIw6fseBLyBSUW6flXM
-	 rdJI3KEYCi8PB+duQmSviDLNpqOjOBhOj2mfPes6bnVe5TKSZoA7m7kJTSCNrjSB5u1QH
-	 JxvPm8Q+ik6/twGOYMCjMi4IpkCA1pwczTt/V2pm8PD7jNhZ07wl7/sIod/WyKCbSCH21
-	 OeULdABCpUWO5/eiev/KvbbnCq584hqtGemygjuUNqe8qkfj5yVBGNdu2MIEfoovwrA==
+	t=1796280134;
+	b=w31l7Y93Mt6DWNvon58Rz5mdVCABEiO5qmkAzM3y6Wah80y3jfikDbtSJLz4iV2/H1Je
+	 uBDSLkslv2t43eqbi0qs3GjqDZy7Y6yypnPvhfKPr4bqy2I3PgL12AuYWA7A5kqLKcvnb
+	 qCc+FXsGmcgWNpONf9YP/Ua1nJAe7MiK8J/LfRQIEoTTEP/I2KTXX3rxhmMdRaE0sXrK0
+	 RpgogeFE6+toSlnXR0qiQBCeu1mtq6awqrXGXD0zNreqYJygz+hUUOs6Sdtx5CIN0XVMy
+	 dvbbpjp5pavkAlyz1JDBWJwRWkEoQZhSD5p4MnqKLoLDGnned1/Vh6JnmDj/SpfGwYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280119;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Gc9K21NLGpNHpQvg8ghxEr0IMIK29YcPJ2MyIRcSlj4=;
-	b=Ha9EcmNLqHAENuDnerXdy/hv4tyse4dnGhIhXoz1KlecM1wXIl8lqpcCLHXahvYhc86a
-	 qG/UNctlgmgfBrARdd/dWPkvLGxjkYGGm2nTAuZVmKdJZa/UCtW7StmozdxIp32LLf8os
-	 /vGuF9xNvop6EmXHhf9cbB05QwsPDeUGQvAZwPfws9Z0QmrA/m0lK/6odRC5Ti98tMOXN
-	 jrUoIYY7qQ5pWLOo6/7QQe4eo8/9eIypu6tlm/se2aJPG/kY2Jc4r2RrY0BEZ8FlL0NlG
-	 A1Uh9fQedl4KvLQ3Zir/LKtyZ0RA3jCViNqUE/q/4m42b1PBoM42kAx4S92r5HlfDvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280134;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7oEZtfxbnd69cFdmn4aHfpxqdJttsPACfch5UNYvdbQ=;
+	b=3MyeoOd4bVcaqWErHdjAlkUf3wqBu8SyotSOc7izIKsTguj6cFee4kWzdOeSRYtuqzi2
+	 9nKTrJfn5Z/WaLlhmi0rj9Jf7PjW6uZ7WU+LVYl23nLuqP8qEcty2m/6lCgxwS8Lv8CMt
+	 RV23JOisbOuGKY61NIcU2xOr82y3/3DCEA0gypGH3UUT7KS22biYduT+QFkV2c72MzJp3
+	 C7gIm+TZa0ZzRCDqAxhzLTlgNj/xc/uer+pUsrbetD3V3ebviSNjhB1lg+Wiuzhw841cj
+	 uIbW61UFOdQlAZpl9dzkPzfTO5Yq0eqJaDSvSSuF1QtyhAl1QdVoPs6pA/6co4IsPeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gqf5yJ/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90DC606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C0F606A322;
+	Thu,  3 Dec 2026 06:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19831F00925
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gqf5yJ/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC1E1F00893;
+	Thu,  3 Dec 2026 06:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280119;
-	bh=Gc9K21NLGpNHpQvg8ghxEr0IMIK29YcPJ2MyIRcSlj4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=AzGo0teykz4qz+AkljG7mg091pTO72xOwCqYZGW2cQohUkp5MU86DHr4jLLZnJm6f
-	 tnSJsYp4s1pSQbFLysABHqqPq6wNXeT26L4uPTBoqB6ObaPyncRW1LwVf2S4NYXFYK
-	 BSv/uOsF3nihZ8+j/WNpRhRiPgbXNnb7Q73zlB7jWPQ+3TPwVki8rTP79FtlLmhhUU
-	 YXYJymVcT4wCHYmi2xuGyuGjIrSCT8sn7KZsZ7c2+alKkMoC34f3jujjU1wN3g9P/5
-	 xw/9wt9DBVfk18c4t0BfueD13mj0CBETYvHRGNYTtsH1JSusaEWWsyBgfmJtiai1mt
-	 nZI4iFkan0Bkw==
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f20b304c0so1247597285a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:41:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/MMLvypg/4Cx++k7VbfyizQYfPSY1LhB6/9hO7bodTAM/09VJGdFyatW+DZ5JLC2F4pq46nlRXs2dC0c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8MxA5As4xdPFoAluiKHy7nzn07Z6bk7BLUzcAyFBx8KmODq3ra
-	pNbP8CzMl0tr7R2o+uxtWCR2WKNr0ysrQ5hEqaFCS/qlT1EOJQjG4LnnEo67AfW9a82q+LQJB2N
-	nmd8o5QKhxjmd7YlCNIFl/+jRYHIH/Qs=
-X-Received: by 2002:a05:620a:72c6:20b0:949:bbc8:4965 with SMTP id
- af79cd13be357-949bbc851b7mr5448041485a.60.1796280118513; Wed, 02 Dec 2026
- 22:41:58 -0800 (PST)
+	s=k20260515; t=1796280133;
+	bh=7oEZtfxbnd69cFdmn4aHfpxqdJttsPACfch5UNYvdbQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gqf5yJ/xSAMeOJre6eRigPxA6R9uNBs1tWM/LnRfxrh1OUibyeyKOnqYE3Lg7YcQk
+	 MhRu9XxpMYfv4K4aJ2eechFJhbD0RxIiVG/ZYBjPpqpOsXONA0j2ZrCH5g/uNcnkkt
+	 sNWOY9dCdgx1S86GBXpRxEgHCE+bod4qettV7MjMTyKwmi3tsFxXEYjKxFumvbVA2k
+	 1ntt6RMK2yW8AFhgUMH94CPO6IMqvfRQnnbk7ZplSnYmaaZu5DT45ESBMfrwsUEban
+	 82avdwOTtni8otYmV9YEBLLn3lYzLqoPujlPcR8sM0zCDh1YOjuhnbV4NJdK5jNsGB
+	 SLN4iZJAOB8Sw==
+Message-ID: <a3495d62-7bee-4e8a-8b7c-dc1e4f46538c@kernel.org>
+Date: Thu, 3 Dec 2026 15:42:09 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,87 +51,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com> <20261202225643.0004cfb1@pumpkin>
-In-Reply-To: <20261202225643.0004cfb1@pumpkin>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 22:41:45 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW4xRuQBwV6vJB3NJ9j16nkzzAQUhCc_YPVWF9GGgmD=VQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qw8-Bp7v8ylApu1SOGFbXPrqcjRkX3pylXqS_2-pWG_dmnqxr70LRv-Jo
-Message-ID: <CAPhsuW4xRuQBwV6vJB3NJ9j16nkzzAQUhCc_YPVWF9GGgmD=VQ@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: David Laight <david.laight.linux@gmail.com>
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, rostedt@goodmis.org, mark.rutland@arm.com, 
-	peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, 
-	paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, 
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	ojeda@kernel.org, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] dm zoned: handle labels that are not NUL-terminated
+To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Hannes Reinecke <hare@suse.de>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261201105558.117053-1-x-professor@outlook.com>
+ <20261201105625.117301-1-x-professor@outlook.com>
+ <3f39a119-bbb2-40ed-8107-a20f8ea87fd9@kernel.org>
+ <20261201121502.229596-1-x-professor@outlook.com>
+ <bd0bb336-a8f8-42dc-863e-1432e1107572@kernel.org>
+ <20261202163137.843291-1-x-professor@outlook.com>
+From: Damien Le Moal <dlemoal@kernel.org>
+Content-Language: en-US
+Organization: Western Digital Research
+In-Reply-To: <20261202163137.843291-1-x-professor@outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+On 2026/12/03 1:31, Yingjie Wang wrote:
+> Hi Damien,
+> 
+> On 12/2/26 14:53, Damien Le Moal wrote:
+>> No, I think the extra byte is still needed to be able to honor a device name up
+>> to BDEVNAME_SIZE with a NUL terminating character. That needs to stay.
+> 
+> OK, but then I'm not sure the check is still wanted.  With the extra
+> byte, a label that uses all 32 bytes is NUL-terminated in zmd->label,
+> so it can be supported.  If labels without a NUL in the 32 bytes on
+> disk are rejected, a label has at most 31 characters, and the extra
+> byte is never used.
 
-On Wed, Dec 2, 2026 at 3:56=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed, 2 Dec 2026 11:12:09 -0800
-> Song Liu <song@kernel.org> wrote:
-[...]
-> > To clarify, the motivation is not to trace functions marked with
-> > "inline". We observed the issue when we want to livepatch a
-> > function marked with "inline". If the function is actually inlined
-> > by the compiler, we will livepatch the callers of it, which works
-> > as-is. However, if the compiler decides not to inline this function,
-> > we need extra work for the livepatch (basically apply a bunch of
-> > s/inline/__always_inline/). This is not too difficult or too much
-> > work. However, I still don't think "inline" means "if not inlined,
-> > still not traceable/livepatchable".
->
-> Well, the compiler can inline some (but not all) calls to a static
-> function and also inline calls to a non-static function.
-> So unless you force everything either noinline or always_inline
-> you'll always get multiple copies.
-> Not to mention the 'constprop' alternatives it can generate when one
-> argument is constant.
+Yeah, good point. With the extra byte added, the last byte is always NUL and so
+the check can go away. That is better than the alternative as we can honor the
+max name size of BDEVNAME_SIZE, that is, 32 characters.
 
-Yes, it is possible that a function can be inlined at some call sites,
-but not at other callsites. This is very confusing for tracing. But
-this is not an issue for livepatch at all. The binary diff algorithm,
-used by kpatch-build and klp-build, can easily figure out which
-functions need patching. For example, we have func_a called by
-func_b and func_c, and it is inlined in func_b, but not in func_c.
-When we livepatch func_a, the algorithm knows we need to
-patch both func_a and func_b.
+> 
+> So which do you prefer?
+> 
+> 1) Accept such labels: keep the extra byte, and print at most 32
+>    characters of the label read from disk, as in v1.  Volumes created
+>    by dmzadm 2.0.0 to 2.1.3 with long device names can still be loaded.
+> 
+> 2) Reject them: add the check.  These volumes then have to be
+>    relabeled with dmzadm 2.2.0 or later.  The extra byte doesn't hurt,
+>    but it isn't needed.
+> 
+> I'm fine with either, and will do v2 accordingly.
+> 
+> 1/3 and 2/3 don't depend on this patch, in case they can go in first.
+> 
+> Thanks,
+> Yingjie
 
-With current code, if func_a is NOT marked as "inline", this
-livepatch works fine.  However, if func_a is marked as "inline",
-the not inlined version func_a is not ftraceable, and thus not
-livepatch-able. This is the issue we want to address in this set.
 
-IOW, with current code, the following livepatch works:
-
-static int func_a() { ... } /* we livepatch func_a */
-int func_b() { func_a(); } /* inlined by compiler */
-int func_c() { func_a(); } /* NOT inlined by compiler */
-
-But the following livepatch does NOT work:
-
-static int inline func_a() { ... } /* we livepatch func_a */
-int func_b() { func_a(); } /* inlined by compiler */
-int func_c() { func_a(); } /* NOT inlined by compiler */
-
-The compiler makes the same inlining decisions for both
-cases, but the "inline" annotation makes out of line func_a
-not livepatch-able, because "inline" includes "notrace" at
-the moment.
-
-Does this make sense?
-
-Thanks,
-Song
+-- 
+Damien Le Moal
+Western Digital Research
