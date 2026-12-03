@@ -1,91 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305924;
-	b=Eqs28LiXQYCYIa5ezbiraRjjSauJot5xwpxP205tz6u11xzKNAmrDSuxudJJ+HFYP8yX
-	 Sb+33iZgywj9l6KPkZiasmi67ULr8YyEXMAVNKHZH3ay8C0DlmhOJeF1IyPUssACWHRdF
-	 tUqlO7GIPdt5gWWmFbmHSoopR9A0fBOYEYs0jGPhyCbej5FwMM9khbRUG4FbEVgwK3HtZ
-	 FlOyEibqIVl/Dmxs5C7XZCWZ0L8dlr5XdmUl19UcgC9MG6w1b9UKx05n0uuukqmyrW3IW
-	 gC14hsmsvoXy0hAbX5UOTiHsImMs3DNK6UP30b1Aa26enFhUgxXVa2MEh6X9vkpaLnQ==
+	t=1796305939;
+	b=gbqM8NEWW0I5lMjm60mPNkmFDaW0qShl/kkrYqTxjREczKhp6N9mj5PVWODhrUY5GQFK
+	 gm5L8OsgGM9uTNH6Lmyr5HPNCDTS8M07v4Bq6Fay6+WPJ8FTwJAJ2yaJGvcW5STDqFoUz
+	 sOr1qEpgaXV5Atrl0YIPJLFM4QSJ/WZfDv83npd/Ly6PbRGaXsz/yYrZQM68eX3OoCaet
+	 og11/o4roxGDlsgBycoV7o+ZFbPvlqZPcianaGhCrI03cTdB1GSbaIITUlt5uAYIfaWIL
+	 eO/2sne4yT3dch9pcM/0Y23byvkVnEULb6Ado2pFTC71952jYLK6OKw1rEkIx1rPM/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hF+Ym/d86wNDjOf9aom/vNOp+/13VmpxIeE4A/Usx8s=;
-	b=mH/zu2EnXG4M4mvrbEeHQOO4NuHqXvRi+DbvlRq831LZ5vkPPmWVznYljlHFdi+zVOtA
-	 A/lpuKcoz/CFz6B2DscojweeY0fDFkjmztUbIE5xlibGlvFKSOtolpOq1dsBXOYNxZA6V
-	 IatkYtHFI8gQyTsjfVHZMnv8sRtZmyLOpw4purz8kHBvGri4dXnWgqs+owm2XQSIOBxC4
-	 483uUoelpw4dXOMwSi96EOitu+aLVrfZdWM0n2AZNoXkYprcvn4aVU16ayJNjou17Qcyi
-	 7DE59YMF8YsGnOWSt4dp2EqNw9R51QghiKlIE43DjlbW6J1Q2X3Q4pSm431ftnEcLyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305939;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
+	b=uuEzCdDwnMreap/ZE6zAlq+iZM3hQX+ireXznpP5hOmWrJtVTCg5C48f1rtKXfMkIBz0
+	 5IKRrM0+HwURA1v0XcKI4pInqg0E2hL+38wMRGvjZOs8517DTab2N2EkFJ5jBG/FDjRPA
+	 Wtj/+9bAmHD5wRaCNI9R0t5o7SBpNLINuEpwzfS8nSie9alM40qc8QSo3FxVkr1yQEYXO
+	 to+aLC5jznVC4H9Vwk7chvIUhSmXnfojGQvdW6uIFi+wfGkp+CwT+2u1wQ8GgxTnFPp0V
+	 s042tK+KQnEaNIFmoY9OGTbtGOsGiPDgitY2t7cawIGU55yL703986frfszF02t1VdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N2OHa5aV;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N+iZYVBt;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G7qCjDRb;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F24606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F24606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DEB606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:52:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DEB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N2OHa5aV
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so4615444a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:52:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N+iZYVBt;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G7qCjDRb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796305939;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
+	b=N+iZYVBtpWHxEjenBl1HUIpfAuWTIxlHFWEqbG6QbP2MblOFi+nlnbWM+x5nSU/Ck+LSec
+	JTNbW+zJ2i6uEb44HPTdXFkq7w4fvQu6EJjLoWI7qoDmMNLZVlo0e5aWKhwh/xpPFAs08v
+	aMblwh2uJIyWZyONGzzNUmlc/uWKL7g=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-592-WfFEYnGTNomlGF45k9IuXg-1; Thu, 3 Dec 2026 13:52:16 +0000
+X-MC-Unique: WfFEYnGTNomlGF45k9IuXg-1
+X-Mimecast-MFC-AGG-ID: WfFEYnGTNomlGF45k9IuXg_1796305934
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb8ae35aeaso120154835e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:52:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305923; x=1796910723; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hF+Ym/d86wNDjOf9aom/vNOp+/13VmpxIeE4A/Usx8s=;
-        b=N2OHa5aVlKmJFM7ILgd+XgYL6+KzDDaONZXHo8jShAD228I7qBslzZ/CpnXlLVDP8L
-         /aR/Apwc+Eesgn0sdoMxaahdZYeTBUEqmugZfQRDyTCQgveNpXz7xDbusUPalFh/c2W5
-         ViyXvvTVmu5uAHLbIKjXj+O065DOqNd+FUF9k45ORui0JMR45bhBzqxvqrl6qvduOlyn
-         EuVB/EsIYscZ9aF/vepRzlA/LgsKtLB508DnCndgUSoJb22+0IdVTXuAGxRAulsw4Yae
-         XfGP4gmxbkGtpqYzMJEQg/c65oaqMrgrjVUrcuQ/VNJjWycLIKrDvEnrdcs3gJYyJn/i
-         pqSg==
+        d=redhat.com; s=google; t=1796305934; x=1796910734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
+        b=G7qCjDRbBG1qzYcbtnxm4HicRD6r1ZsF2/Go9FP2rZ8sCy2VpvRrPI6NbxOJbUmlf6
+         TrZj29XcaCsdpTqcaxFGCsNgzzYUNKpyTbi7s3ZstPJVp18NeW7+cRBG8aSoQxpPsOOU
+         w7wOAMWE2SijguY9xE2SUXjuXFRPPrgs/OF2zG+WsSvKqzv1i7lC2E+1+RlJ8XFChmDC
+         BFaFRPQ6ge3TRiag69rIx4KvL9aalaLBXU3VZrUJITC6vywAuCApWqnI1InHaNo/HUCe
+         I1M1mMMf2bP8yAKq7QTDZZdKymOtlBR82nAIkpZhe5BPgJfB7uKiatheCnk2PcnWjPKL
+         oysQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305923; x=1796910723;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hF+Ym/d86wNDjOf9aom/vNOp+/13VmpxIeE4A/Usx8s=;
-        b=m0QNZ9iA0Hm8jUI8/WsQShPJnB+a0StamN4ZB4r6oJV7ivjc70mo1ZuSKOJSu4rAX0
-         ycRIqqGi/aQOn7bWcSWRnjDC1li0nTCzj2xeYOZx3/5/osyd1lzDIVfBJEeBzQAWJXGm
-         zsUU8xRKQqtyTOlrk9d7r9MyQJdgCC2zMTfpQ9J17QgyutIeDrMWzVogsXnzRxdBrd0N
-         vSwMQ3VZgihx8P1osjLPvGtt8pOpJb/7wxG/gaIYlbHWzBxIVPsD5D37W9VxB+FzOlA3
-         jvUhGISdITrWePNm4eJgMcfBW+iuT+TjaedTW8E6f7ARqMXZnZwLtA7nzgbXDQNzSD8U
-         Lizw==
-X-Gm-Message-State: APuU4Z9tPDSNj9XZe6aeGLkakotOBYPsuPw67Y7mmvN32K1wpzVU8koW
-	Gy0zKtex5TvSM0kc7UETnWYtfWkYcKi+NHZBhs98U0mzP0BewHJwYEZU
-X-Gm-Gg: AZFdTZdIdvPdRnLGI+hzRrYVIcwNcPisek0xWd3A/oVatzXL6NeLblAUq0IygmRY2R+
-	D/e6/9zZ1OQzN5DxzY6ZOTAJ3sTFRfvdJFYsit3r2jJnN2+cTMq1EzLV8on5dUkHy1Oxzgedxep
-	RLA7jz0fKLejJYXDh8fLACmKWIvpFBOXK/qFEvDgOhKtzOBqrrgyrL/renYFus5jPmbvGL3v0QU
-	nZEEaTimg0KJEdBz6QXI3VPglEtL5iVeKYeKpmyhP7w2s3I37d1TE85H4Ij5/q6cyfCiigYK5Ae
-	gc5yxQ47bZsOegfGDaQGC1rxi3qT0Yc25Vs9LJ0jvlL0Wjtln3cNI0941iY9bT66MjV0PjiGYq8
-	biv1Hn7xAclrwS1trCeoT0v3zxFTHwsQE70Azjo1kIuG3hm2oHzTQpEP3mKusY2FiRO2QNDGaSi
-	V8+ev7zS7IvvyoJrIYRhQco6xvcBZX01ZCoO2Bod5mSDOwunq988xYEgH5Kf7S39xvFmhtCbkX5
-	pvwcWNLVfiYHXKZSI49EPwn+975o+TiLtI3cky4bSD08+wZgPQljslW600/zZS6jjDPAFdzm2aQ
-	8rYGRMoTYCwr2PJyt+FxUFo3
-X-Received: by 2002:a17:90b:5546:b0:3b4:c66d:2633 with SMTP id 98e67ed59e1d1-3b4c66d280emr37040720a91.62.1796305922764;
-        Thu, 03 Dec 2026 05:52:02 -0800 (PST)
-Received: from DESKTOP-UCPRL76.localdomain ([2602:f919:106::b8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65000sm4458804a91.11.2026.12.03.05.51.59
+        d=1e100.net; s=20260707; t=1796305934; x=1796910734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
+        b=FopmA6pf8VeUIFMAKHRFXu8jzr74+cz0KQfCbRboqBXpWCebmn+V32px3snzVOoAZc
+         AiP32N6JXLiVdsgJi6ocANJ2CF+Sh31bwLZmIfoJnZtxD6padJb/bG+A8MM/3UAjm3nZ
+         Oh/By684mZUAVCRnkMJdWAnKCr2YCHf72g2/6cX6EEzXGx+X8gyce2S3WOcYiUEevsjJ
+         re2EdApn0GWsKHAuksgiR7a+UwHrkBgkkq13UNjLllcxnfawx9UHSgG5F2+wjySENNeh
+         H2ZuNUnq+aEm432wZHj7Y9Y9yTQtJygrKkkEjO3aFp7Ja3vHPSLl7tH4O/F4288fQIOE
+         lqsA==
+X-Forwarded-Encrypted: i=1; AL+hErFt8gRBvG60I8m9mouP0oY17RBObQtG5FRN577MpS81K+iG0gKPoIesR9Vq8s6B692q30iLabUreSLO8Oo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rs+IPxgonqkbYvZdR3vu5BtuRikmefKvugnBIJ5anS4Ytygk/
+	kO0rTeff64xnMZi0ZtSEUct4mgV5wU6utU7/dvUo9PT3DQRVSHxZFrstfoLDfe+xJr6v3v08VZk
+	fwh9/GMpaayLVSUIdQ9Y9cYfOxiGjn5Mt6K5Zr0hwYcJZ47RGJtBnHVhO13lioaAP0w==
+X-Gm-Gg: AZFdTZdSAY+RKEXZjw3trEt/EqCPPNzsNzEeB8HOWR0RNezjuqlpmMjMBxRmfgMuqRt
+	FgA/b0BjCGdYSJaI0Ss01ZXzGG6PmBljkkx+jNlc4FTPU9JFACxcm5XcsiLUIov9UmoUG574Lmi
+	JddhW2NrgfsnKL5zQONcZCe6gnZqTfHnWmGfmpinxexC+VX9eHsCs0XW1SsdVf/94ntARvKJpF+
+	CYIvsNSwIasH3Zt3xFD4f7Oi2iFAW+Iu9qMU5LwkKuo+J67Vxr+6I0so9MmoeVCFq9ZdM/524vZ
+	KnDReoIBFtPrCHRPgepJddZwmZozaJKa+/n4SNe/N6ti+QdmQxYTHcY+wYxaFjAYO3ytT7yeD9x
+	9R2W2/z8WC7PijjCYqKgvqq94V1cG8drr570bOMaMMDFX3UHgXnd3WAps/jQFEQyorFuv8J9cDO
+	rcRqI=
+X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr1075172375e9.11.1796305934462;
+        Thu, 03 Dec 2026 05:52:14 -0800 (PST)
+X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr1075172015e9.11.1796305934152;
+        Thu, 03 Dec 2026 05:52:14 -0800 (PST)
+Received: from aconole-thinkpadt14gen4.rmtusnh.csb ([216.212.39.190])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0032c77sm83974435e9.2.2026.12.03.05.52.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:52:02 -0800 (PST)
-From: Zheng Shuhao <viennaoffh@gmail.com>
-To: linux-xfs@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, hch@infradead.org, cem@kernel.org,
- djwong@kernel.org, hemanth.selam@gmail.com, shinsj4653@gmail.com,
- syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Subject: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
-Date: Thu, 03 Dec 2026 21:22:03 +0800
-Message-ID: <179630412330.565.9260762935217160800@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        Thu, 03 Dec 2026 05:52:13 -0800 (PST)
+From: Aaron Conole <aconole@redhat.com>
+To: netdev@vger.kernel.org
+Cc: dev@openvswitch.org,
+	echaudro@redhat.com,
+	aconole@redhat.com,
+	linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ilya Maximets <i.maximets@ovn.org>
+Subject: [PATCH net] MAINTAINERS: Update Eelco Chaudron's and Aaron Conole's email addresses.
+Date: Thu,  3 Dec 2026 08:51:26 -0500
+Message-ID: <20261203135126.3842055-1-aconole@redhat.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,89 +122,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 07:28:34AM +0000, Christoph Hellwig wrote:
-> Using the control flow instead of global state is usually preferable.
-> I.e. check which path can free the autoreap information and treat them
-> differently using a goto or similar. I think the only relevant call is
-> xrep_newbt_free in the xrep_newbt_free loop, but I'm not an expert on
-> this code, so please double check.
+We will use our ovn.org addresses for future review and discussion.
 
-I considered changing the control flow, but found that this would make
-error-path handling more complex because the defer-finish failure paths
-would need to be handled separately.
-
-I therefore kept the existing control flow and used a standard list
-traversal to check whether the exact deferred item is still pending
-before unpausing it.
-
-I compared this with checking:
-
-	if (!list_empty(&sc->tp->t_dfops))
-
-before calling xfs_alloc_commit_autoreap() in xrep_newbt_free(). Both
-approaches produced the same results with the reproducer and relevant
-xfstests. The current patch is more robust because it checks the exact
-item referenced by the autoreap reservation, rather than only checking
-whether the transaction has any pending deferred items.
-
-An autoreap reservation can retain a pointer to a deferred item after a
-failed defer finish cancels that item. This patch checks that the exact
-item is still on the transaction's pending list before unpausing it.
-
-Testing:
-- The focused reproducer triggers the reported KASAN use-after-free on
-  the baseline kernel. No KASAN use-after-free was observed with this
-  patch in the recorded runs.
-- I reran all 150 test IDs extracted from the earlier exact-dfp xfstests
-  run using a corrected 4 GiB guest root filesystem and corrected
-  device-mapper setup. The results were 144 passed, 5 failures, and 1
-  skipped test. All XFS cases passed, and no patch-specific failure was
-  observed.
-- The five failures were also present with the baseline and list_empty()
-  versions: generic/131, generic/571, generic/786, and generic/787
-  failed because guest networking was unavailable; generic/794 found
-  the same EOF-gap issue on the baseline. generic/470 was skipped
-  because the QEMU test device does not support DAX.
-- A five-run 512 MiB benchmark averaged 45.214 seconds on the baseline,
-  44.849 seconds with the list_empty() variant, and 45.439 seconds with
-  this lookup. The measurements showed no meaningful performance
-  difference.
-
-Fixes: 6bb9ea8ecd2c ("xfs: log EFIs for all btree blocks being used to stage =
-a btree")
-Reported-by: syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3De7f24354da9f7915bc54
-Cc: stable@vger.kernel.org
-Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
+Signed-off-by: Aaron Conole <aconole@redhat.com>
 ---
-v3:
-- Keep the existing control flow and check whether the exact autoreap
-  item is still on the transaction's pending deferred list.
-- Compare the exact-item lookup with the list_empty() approach.
+ .mailmap    | 2 ++
+ MAINTAINERS | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/fs/xfs/libxfs/xfs_alloc.c b/fs/xfs/libxfs/xfs_alloc.c
-index f762dcce8d133..74c86c48d7fbf 100644
---- a/fs/xfs/libxfs/xfs_alloc.c
-+++ b/fs/xfs/libxfs/xfs_alloc.c
-@@ -2774,8 +2774,18 @@ xfs_alloc_commit_autoreap(
- 	struct xfs_trans		*tp,
- 	struct xfs_alloc_autoreap	*aarp)
- {
--	if (aarp->dfp)
--		xfs_defer_item_unpause(tp, aarp->dfp);
-+	struct xfs_defer_pending	*dfp;
-+
-+	if (!aarp->dfp)
-+		return;
-+
-+	/* The deferred item might have been canceled by a failed defer finish. */
-+	list_for_each_entry(dfp, &tp->t_dfops, dfp_list) {
-+		if (dfp =3D=3D aarp->dfp) {
-+			xfs_defer_item_unpause(tp, dfp);
-+			return;
-+		}
-+	}
- }
-=20
- /*
+diff --git a/.mailmap b/.mailmap
+index 21af99838271..aa2b1f37b79b 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -11,6 +11,7 @@
+ # Please keep this list dictionary sorted.
+ #
+ Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com> <quic_aarasahu@quicinc.com>
++Aaron Conole <aconole@ovn.org> <aconole@redhat.com>
+ Aaron Durbin <adurbin@google.com>
+ Abel Vesa <abelvesa@kernel.org> <abel.vesa@nxp.com>
+ Abel Vesa <abelvesa@kernel.org> <abel.vesa@linaro.org>
+@@ -301,6 +302,7 @@ Drew Fustini <fustini@kernel.org> <drew@pdp7.com>
+ Easwar Hariharan <easwar.hariharan@linux.microsoft.com> <easwar.hariharan@intel.com>
+ Easwar Hariharan <easwar.hariharan@linux.microsoft.com> <eahariha@linux.microsoft.com>
+ Ed L. Cashin <ecashin@coraid.com>
++Eelco Chaudron <echaudron@ovn.org> <echaudro@redhat.com>
+ Elliot Berman <quic_eberman@quicinc.com> <eberman@codeaurora.org>
+ Enric Balletbo i Serra <eballetbo@kernel.org> <enric.balletbo@collabora.com>
+ Enric Balletbo i Serra <eballetbo@kernel.org> <eballetbo@iseebcn.com>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..9dfda6cf2ba1 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21109,8 +21109,8 @@ F:	include/uapi/linux/ovpn.h
+ F:	tools/testing/selftests/net/ovpn/
+ 
+ OPENVSWITCH
+-M:	Aaron Conole <aconole@redhat.com>
+-M:	Eelco Chaudron <echaudro@redhat.com>
++M:	Aaron Conole <aconole@ovn.org>
++M:	Eelco Chaudron <echaudron@ovn.org>
+ M:	Ilya Maximets <i.maximets@ovn.org>
+ L:	netdev@vger.kernel.org
+ L:	dev@openvswitch.org
+-- 
+2.56.0
+
