@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307167;
-	b=x8sI8Kl3FI2p4aYOsvSf7KXrFri2galsiDQYdjvESwK8GKO0GoXmsG5O92qTjNgMjKxO
-	 YoULBrNb0Y8/+U3DFsUsMoTS/fVsZThZeMG1POQtMyJj7cO4kig4ewFmR/vWwFRbxty0s
-	 ZqY6nj+P+3/GNL+Nq7YfJXWDuk6y4YUSeAYsY8ard3g1yKua3VD9Dup/7tY6lcNDG7cw7
-	 n4BlfO/vEVe6ehZ5wwoRVyYNF53dLRJ0CBblR7B05yrq2eFRJ9/B850ueHJ8YfYKlMGyz
-	 AVWG9wzdVQfoJ1WGaJx+B8JYF904JYe9JEiHAVPlpB+B9uZtQoXH6KA28KvbuZ3Q6Aw==
+	t=1796307187;
+	b=BejxDNMExSChpsbiJUQhvxvcHb1TMhCqjDctexBKHYqD01PG2NfDNmS1shHDzu48qeip
+	 Odf990uLvETWHy4m3ThdG0CSG48A7GzkSQ1O7Q0hFAapKnUIVjSPb+MISprXsDFTY7hkV
+	 d6M2PrS0vF+3x5/Y5rPUWOyK+yL5Z+K1dHftXBcOibbS7dgoMoVItLRFmyQHph0hPcbdE
+	 kDrXIlWqL3AgUMkuLip4We6iowMimMWwp77T7qfWlXswf0i7eWvPKTi9VGKXv2ajE2WCC
+	 aRBA+DkZyTIRezXlnjCofPpfhzMBdvV+oNbjOS0Ei2yxObhyFMToZQF+s5muAkBB3kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307167;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eTOpInW90+6Mmcq7h7+rOHWziHg0EfxeIGky84iL0pk=;
-	b=IbHophyhZ0bSIMoet0eBVOeljbmVOIBSRlWN3BZiJXJ8mRCvWyrswpCNI65zVJP/P9lE
-	 PjUa8x7wzDvSjmbVidiAn1L2voCxK0APMLlfq0vwhFdGBw+7EjJu8wLX8OY9kV0Q/wadi
-	 V5k4/Xg/bCCXAKusClNl+yeLJtdkpq6UBdsW+1PPBnW3u87vMwnQK8oTYbkgjLNu3mFHh
-	 yGoBeNRpVeHZ52d9I/J0nIPWt4FwxLcJ9zl3fXOi7P2kEAJVWLANWCfNqEWTdm5W6Lz/W
-	 xzoPqWfMKwDFjY7lcRrJD/saGYxEp8K7SYEBdPlRQf/tja3GcSG1bs1uLoAkK7+r4SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307187;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qssur+tkpZuYKaxYnk7KT/t10UfDNJAorVpIDkzEDvA=;
+	b=1rZDmwJxk8rf9cmJ1zs+abAiZ1RafAiefQ4c5aF3zUXdwCW09YQbyt8i3EqxhRrJKmSS
+	 ldeaoXlVabW9UYleK0Ci4PYTgcqBOgs1gzqY61Z7tiGZ6p+ip3JulpSveFtGL8NNqdq9G
+	 DwYxNpXZlw9sQBbpiIMMmx4oPq5rYmcTdImLyUHcLobGyLPJHwoU/Z4FMX+s0PL7GC0nr
+	 zFtqeVpbE5LxHubWu4NcoZe4uBFQCdlwJCglS7Mc8OWjU17HUQ7K5VX3mFQpFfnEw13yV
+	 Ao/QenyuNZjTg9r6VHbSxOYT84WxGa/rKijO5QtzSlLemaAt4+vOJuvL6E4uX7vV0rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UhDg+jZ/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ylv0/KaB";
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6757606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:12:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC025606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC025606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhDg+jZ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A161F00923
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:12:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307166;
-	bh=eTOpInW90+6Mmcq7h7+rOHWziHg0EfxeIGky84iL0pk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UhDg+jZ/lEuXZIYmmJbqTbfGxy/6k2b4C4NKLccQ/HSlpmE37gvv3+hSIbAMxDlvb
-	 sUrx41fxnGZNHnnyw2T1mFhWUGoaMaR4osctT/tVqHrEYZtl+1qKbtUA8ALgoYiA9t
-	 e1XFP9RRihzOP5s9OVDG9bZmDbWw4uoTblHyavA7ScHE9n1Q7e038eyNxmtLj1W7Xy
-	 hN2tdwI95mm4OD+QFRztlhtT8muHSvR6dQTXjR+Qr1bHGRqBxRTVXjiPoG7Gsb8X8r
-	 T5Cl+d6FIOuZbOQe3h4DHmlGqru8kbY0trSBqBzwHpaxOaNg/YpK6sp3eJ7EBxyDLN
-	 LqVrnw4ZDpvgQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3acef9307c7so121638841fa.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:12:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHtDMwApHolB1qiuNvkEsCaIce2jgtbQ1pTMwo8Anl/A828NpwHGDfsMzAWSFbd+5m+NAPE9HHnZZYUD5g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+nbbBZlvN+p/ItQKNevPqZ4h9mCzS+8khqVJVdrEZA82VRfSg
-	lCvyu9rtDTD98CNBaU4g+Njaf/ILwRZh8O2dS2gZ3GvIL4XUGDt0uCwdmqtrgYFPyzDRAF6eafs
-	UQZ0jQTARYacJXcYuT8Uw1jhmlW0ANvs=
-X-Received: by 2002:a05:6512:4006:b0:5c3:24fb:4fa9 with SMTP id
- 2adb3069b0e04-5c324fb5137mr8472890e87.29.1796307165722; Thu, 03 Dec 2026
- 06:12:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylv0/KaB
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a3dd785f65so910222f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:13:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307185; x=1796911985; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qssur+tkpZuYKaxYnk7KT/t10UfDNJAorVpIDkzEDvA=;
+        b=ylv0/KaBQYK9UO3/grlQELH7caRc4BNddxCxJidQKvCa+oDTi6iH+BSyhX6pwgfwsq
+         TWIpboSaTUDmHVEDYXkEpPFuZs8UaXMYD5EbI+yNGR4kbdaRSDw3uCF22GbSIZ42mJGZ
+         biPUvevPcGLWdQfg728Jh82TmbrPY7Q6Hg+wNntuDs+6vrG+K4iq8M/n743MqlhHQbcP
+         QPfQ3K3GFQGqgKsBKy4BIDessl6n7E0Nf26rsGNJi6KhTGJCJn6u9rLONXXEYpn0xBRx
+         wDLaAU3Yuvuh01PiKDlnRE14phY0qjDM6ww82dq1f+DL49JbzbntekZuZ3DBDBS7VWYB
+         h0oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307185; x=1796911985;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qssur+tkpZuYKaxYnk7KT/t10UfDNJAorVpIDkzEDvA=;
+        b=xSnUy9MUhoraEyndS8PVccjlxM1HMGv0wcBcHdqV8pwl/aAckNhvo8ttzkfbbkRAQ8
+         CWJAaP5a0qu+2JM3awTAdUg3/7oX7QOh84tbkg1nGhH/lxwCS77TltNzvTsz6ktpenRV
+         EUIPVCPrhklLEVhvaIcZAshH5AhI/9oj50SHsHSPNsasgO3QEptL3CPZ/zwj6TnBS+YY
+         5JVnoQq1kDrWNzi80mqps3I60T5UpS5MjDAbIUsF7Rl8gzpY1YWJIeAAdSovlB7OzusI
+         NgXaiazrC1p5LtiyluRGPsqRXSlr1LOX3Qd+qmB6efmWVpwZOdlsqDrJXZ+tsXK4lSGp
+         90Wg==
+X-Forwarded-Encrypted: i=1; AL+hErH42U5p0HhMlez/tP8lKQ+btEQ4fxdWMS6cKa6ztDHA3iS5Ip44Vh8aLgVweL71vmBRTdC9ZTZiuqvvxOw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DmadVQ3WHCBUgYZHbXTsqyXjKkcUabNT4oSdn8JjVjjR3E1qJ
+	02s11HV6RvXeD5yaadfwphsy+wb+IN0uUvjZZxj3rZuioX5hoF1jS0//
+X-Gm-Gg: AZFdTZe7/2wS98qeMWpzb1HlK55TS7Et6J9xafitxTAl0FVxixbi0cOXB+35OEWLsk/
+	0fBv2RwFbyram2KP/dvS94Tt3Ze5IwIav36diM0WwQDFLt/E5PP/GqZIzIkFRmbd1pAZG1i2Qq2
+	6rgMRBJ6TJ5E53SBfzb0EdbRoT+N1ZPS68KLK5tJlvM7j0M9zY6RE0QbP5JW3+CVmNtM9/gKXxR
+	ihS+SSYRx6MXQzDcNNFdtFXyWVfz+RC8Kp4Dp3HCN2XaZKaeS9Vw1lUuKOo6RZkBBDfVhgTmddH
+	1e9j2MSs6PgkZZDdF80l0mXM18iQqTJWsGFnMDHotktIkunF7mSy1mCkEWOiur1dI6cnflJHW5b
+	C9wB5ld9oAAzZZ01s24xupwWuXitiaTuxz4Y/tnBtlVUyRIDT0xXfth6PeSsGPRNqcRvddPGLrY
+	MdUusuE4qlKSKVRIDLra7gspB+dQcBS70DnHgAx5DW1FxwYQh7IUyCJCYjtvuUznNr+yvjIUhN1
+	uJJbcnHUH8BJ/TJn4jUeXDUlTlgLIcnKFQnON/ErgJQNh+5d5Jh12f+tT8Nn9ZUSStRpDqoxqzx
+	TNAWsfg3+X/KFFd7mTvc1CqJDeULmD87Wnzn7rf4BRGqhNcqqWD3rJEvAaGEkVdVtVw=
+X-Received: by 2002:a05:6000:290c:b0:4c8:1a8:1fb4 with SMTP id ffacd0b85a97d-4cfa9915e1bmr4039548f8f.4.1796307185113;
+        Thu, 03 Dec 2026 06:13:05 -0800 (PST)
+Received: from localhost.localdomain ([193.255.169.14])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm6460162f8f.59.2026.12.03.06.13.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 06:13:04 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Antti Palosaari <crope@iki.fi>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+Subject: [PATCH] media: rtl28xxu: require both TDA18272 ID bytes when probing
+Date: Thu,  3 Dec 2026 17:12:58 +0300
+Message-ID: <20261203141258.37538-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,44 +97,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125222606.1448637-1-elkin@google.com>
-In-Reply-To: <20261125222606.1448637-1-elkin@google.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 15:12:32 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnjoYVRQdiBeV5QF7yvdqiivODMcp+QCVCsBE0sAVNihQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rEYhQ6WGWhQNJQv43XiSKm_spvuRL8jedn2VEfmmwyk1MKLLqs_RFPTyU
-Message-ID: <CAD++jLnjoYVRQdiBeV5QF7yvdqiivODMcp+QCVCsBE0sAVNihQ@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: nomadik: validate DT pin config property read
- and range
-To: Elkin Cruz <elkin@google.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Elkin,
+The TDA18272 probe in rtl2832u_read_config() reads two bytes from I2C
+address 0xc0, and the comment says the expected ID is 0xc760. The
+check, however, accepts the tuner if either byte matches:
 
-On Wed, Nov 25, 2026 at 11:27=E2=80=AFPM Elkin Cruz <elkin@google.com> wrot=
-e:
+	if (ret == 0 && (buf[0] == 0xc7 || buf[1] == 0x60))
 
-> In nmk_pinctrl_dt_get_config(), of_property_read_u32() is only checked
-> for (ret !=3D -EINVAL), passing an uninitialized val to
-> nmk_dt_pin_config() on other error returns. In addition, val is signed
-> and nmk_dt_pin_config() returns 0 even when val is out of bounds for
-> nmk_cfg_params[index].choice.
->
-> Check (!ret) after of_property_read_u32(), make val unsigned (u32), and
-> return -EINVAL when val >=3D nmk_cfg_params[index].size.
->
-> Fixes: e32af8894588 ("pinctrl/nomadik: add device tree support")
-> Cc: stable@vger.kernel.org
+Tuners are probed in order and the first match ends the probe. The
+TDA18272 check comes before the R820T, R828D and Si2157 checks, and
+the Si2157 is later read at the same I2C address and register. A
+device whose reply matches only one of the two bytes is therefore
+taken for a TDA18272. The driver has no frontend or tuner support for
+the TDA18272, so frontend attach fails with -ENODEV and the device is
+unusable.
 
-Nah it's not that urgent.
+Require both bytes, as the two-byte TUA9001 check above already does.
 
-> Signed-off-by: Elkin Cruz <elkin@google.com>
+I found this while reviewing the driver with Claude Code. Not
+reproduced on hardware; compile tested only (W=1 and sparse).
 
-Patch applied as nonurgent fix.
+Fixes: 5cf6631e52ac ("[media] rtl28xxu: support for the rtl2832 demod driver")
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+---
+ drivers/media/usb/dvb-usb-v2/rtl28xxu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yours,
-Linus Walleij
+diff --git a/drivers/media/usb/dvb-usb-v2/rtl28xxu.c b/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
+index d2957e4bf..b13a5ed0c 100644
+--- a/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
++++ b/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
+@@ -501,7 +501,7 @@ static int rtl2832u_read_config(struct dvb_usb_device *d)
+ 
+ 	/* check TDA18272 ID register; reg=00 val=c760  */
+ 	ret = rtl28xxu_ctrl_msg(d, &req_tda18272);
+-	if (ret == 0 && (buf[0] == 0xc7 || buf[1] == 0x60)) {
++	if (ret == 0 && (buf[0] == 0xc7 && buf[1] == 0x60)) {
+ 		dev->tuner = TUNER_RTL2832_TDA18272;
+ 		dev->tuner_name = "TDA18272";
+ 		goto tuner_found;
+-- 
+2.56.0
+
