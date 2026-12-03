@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298693;
-	b=UIpI0aii2CF0Lo1Eq9mGlgl4FbwrHbngmc5KdgFAb0hWVccE+R7MlLbqvee0AydzhZ2I
-	 ujaXcsIpbb8wLXyvtGTtnOHozmD9/o/VQqyONTndDsW+mhWlZLq/IdZZgtF+IQb3UC3y6
-	 3/i58LFufPyeUfjV7CGF24qzzSKbv4/xC8+o/ChtqlSSFvtK7P32+kPWpXD+xCz7g8zFt
-	 5jpEiIT2gXnrRuZIo6JviNCR5Nic5Sw0GkTkjsCyFx2ToDyxFsw0TtYbnDPw8PbGRp6gB
-	 hShVkyc/W4GPZNIJdiR+NNj77OcQ1y+A+9o802dcyrYr8/csWQJR2H+vgpb5HB/TaJg==
+	t=1796298736;
+	b=Z3Wnr1I4sPU9wDl2X35ekEOQ4v9yWoAMhkHaKWKhBQAmpnCBuT84k/p3/rrmZsE3xUdp
+	 /5V4emitumHHOFO8uHq0NZJuTbyV3BgbKGBmsFKTXfwVvSZYShcgbaIySNGx7e5zyWQkP
+	 li57hJqkmZns0hlvbvTzDBmck4zp5TQ10gDGR78tkioxn/S6G3sAzUPznqnsmvJQusjA+
+	 QHw7bc1mfUdVUDvMBSph82rTadrqPfeyQCZEJkaZka+OE6Fc+AoppI45w3OV9BYersU1V
+	 zDAf3QXzsRilwx8ItRyk8Wz67cJH0hMIrwi6XU6EnD+LLcYWyjKwtyPEfR/jD0pOP1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298693;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=zfrO8y13cyswqjTu5j/l2etYiEybHUVXjTTEx3qCZaw=;
-	b=n15j7crDqAmFvclKd2gJllff8agNOyHKE1DP945+HaOVLB1BmBTENiN9zHJyO8HxxxGq
-	 79GqfM6kJRPN1rRH7x4Ai1VWXYo5JRYtEPe7S/9PYKDdb25AAhNw7WlioFdHzWC7XBLrq
-	 XcyDKO6jleoCZ5iRhugL/TbdUF4eOEiBUA0UDDOJVb2FLWagscZw1PnKm9KHWqflcNXIR
-	 i2ckSQd4yQP7BCCpHZziFBeo1nDbVi9cbFqX5lo2TxNTNGis/khmBGH1oLFJj1SclF6XZ
-	 NM3VZc0ZZAArr7kzamUazMJLYz0hkjQKE9QmLfSmqtEdl268b+1lac3tK/YaiFUTN9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298736;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=i0XSPtTOw51t4BR9XV5Z5GZrL4W9WZHULTVxGWJmIoA=;
+	b=DLH6mvHvqGWOZxepKjynCiA441TWmixJss0v+OoQyvOyu5xnhCrjskZjoHIP+5+kKp0m
+	 wZ2G8cY5kL5EyBCeZ3EXccuV2Moy1w/t6nI9aLgzjrkMQFR6NnbmNrXgH7T2lQ5z4xhXd
+	 fGKoxXo6i/r3Bs+3YSM+iJffBwaAAQrqBBWMJcts4KhuCsTSQFL98o2hlnf4/aUzg7nh5
+	 NGr6kmg8waadrj55ZYYWTqapSooZUfjQ51kw687XzkjZN608M7OQdl1VWDzY0yMU+bhAE
+	 tGph6Z7Tc1ftegnBtzz93v+6Latt9F/XrIDrrk5m3vAWTNLMiThNd8HmTxT8rmethEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QoWFTeEG;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=At838JYg;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3490606A322;
-	Thu,  3 Dec 2026 11:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3490606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC756606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:52:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC756606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QoWFTeEG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=At838JYg
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so9011228a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:52:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796298694; x=1827834694;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zfrO8y13cyswqjTu5j/l2etYiEybHUVXjTTEx3qCZaw=;
-  b=QoWFTeEGKFkZyA56NafWgbqRnBVnF41jdeHkpZ35f2uOZfV9Stp1lgRb
-   w/lumygBsLstPMGLRBkIDTWmAoNY94qKV1/ql3b/W+Fk1D6JQ3sOyy/fU
-   NihnnEveZXdQ1bOmC/FVaYmQBueXQBg9nzTWl7J4CXjiUC+iEx/Hbe0o+
-   KNy+q8HrK3j9BviAgpZaYW1vSMqYxY1x8eBkAC2Zh3fMH5uqr6tLHom7U
-   I4j+2MQ5mjr1v26wfk1IG/L/Ce78BUZCLJSqVMWM5TwVVOxvDr/3RjE4o
-   4b+2TTC3kNUuNW0eo2aJq5IGWFkaOGeS+p4samq9td5RK49eR+L9djAeR
-   Q==;
-X-CSE-ConnectionGUID: s9UBfRw2SMyPh7QyOiemmA==
-X-CSE-MsgGUID: 8zESsV2CT+WBEWVvFdHdfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5192487"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5192487"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:51:33 -0800
-X-CSE-ConnectionGUID: L5BkAP69QvGWA8KgCa0VcQ==
-X-CSE-MsgGUID: QL2EJ2kuQR2+syis+4FXLA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13719632"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:51:30 -0800
-Date: Thu, 3 Dec 2026 13:51:27 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	Mathieu Othacehe <othacehe@gnu.org>
-Subject: Re: [PATCH v3 3/3] iio: proximity: isl29501: Fix division by zero
- and overflow in isl29501_set_freq()
-Message-ID: <axFXvzvauaPm067g@ashevche-desk.local>
-References: <cover.1796242847.git.lee@kernel.org>
- <d152e7b47f288cb36136dfb3bbb715807a8da137.1796242847.git.lee@kernel.org>
+        d=gmail.com; s=20260707; t=1796298735; x=1796903535; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i0XSPtTOw51t4BR9XV5Z5GZrL4W9WZHULTVxGWJmIoA=;
+        b=At838JYgfP1f8ppzi8B5iW7kkX28o1s5Bu9PBDb3E01wTaZwOOE0bagJBoecf9DljB
+         0njw/jacXSRT3InAmtobCyGrUCN5A3J3mela93AUdxdrG9qAo3vLsIvi+fuDhNqWbAG4
+         RvQY2054gS7UIAggmu3/f1/zvdfVtpC/pzyPQ0YObhbXTqPNUelug32NFedFsSktphsK
+         ny9lIdp0WZBEkJyrzZ0EkIMEQJHfaAsCVIjCJSI7q0/2SMkyHqpSdnTasi/B1QSytZSG
+         LeVXHRzxOuzavZgUCgkIR+EhauE1oPGVyUv8KAPhSFoVPBPcIsaC2mvzF06/POYjpO8+
+         J4dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796298735; x=1796903535;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i0XSPtTOw51t4BR9XV5Z5GZrL4W9WZHULTVxGWJmIoA=;
+        b=BPh41I5+b93Ftx0VBJxWZiS0pcGjGlTmBJHn6aNfTFMOv0kLDQFxEd/ZGo35LO+ObI
+         m5NSgAGNiHv7n/32l10jbfGdXJQYH4Jq/CJ8/kzAfzTPh94wxrHfqDLvo7UiNJMC87CK
+         P3DtLeVYks21thE/IHWDjH12lXBlYgv1ISwKcDptBZIJRY33JkX1GYkh+VeMOfnqxw86
+         NzYDyLb8zXmTI/JswvPCfOBoVaRRzIUUB3CjgGwQftUUfPFfUFRFaqNe2K0ElASOFuUX
+         20v0hkLX/KAKhIYhfEXnLehVpnT61hm060a2o8RrMMQ45D3gAjddVrgVDtMWVqijlIrC
+         lUOA==
+X-Forwarded-Encrypted: i=1; AL+hErE/ZOjNS95TlDPnWiY5fC8EEIqiAyy7YIw2ZH+gT67BYN66lDsuifSOn2pR/ix+uBueObG0VidAWm2qIVo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uHk5I1yadmdvr0JtxqXN8VdCnGxAIIcfIH6bncunZb5b4xeRb
+	bXgBvY50aNv30BuF+Kf5/CYCPG7kg/tOuuRBWZRF+bc1tX5gww9ASEJY
+X-Gm-Gg: AZFdTZf15AiTWvaE7pKrLVQLHgj7Vp5v1kOmKfOJxUQByiqZEjGObs2bHjpHwP8/lmx
+	nBn3z4zWWfHjjK5JVPfKV3cr1H/WFxqKzIGECRPijNmiqhqMmGE5aaDTSuMmU95nbkCpK86f3W2
+	7hllzki7TTkWEa7uSMhcEUZ1iJ5RJk7cFBGM6Y5zuCwLUw3aSScvWV2mchmALNVMyi1vjyFAwpD
+	OSb1MI3QEICqcNlLED4NE8W1aVZEXxv3xwLdOkwepQQOjqA0xaf+QxWQXmNzUxAO6ObZ6pJ25b5
+	TFnZs27/T8mpgsAX38K1aDX+Mya44Cd9DURCWfv8ICXR3piVrXPmtH2VXm3pX+yaDsafPkHGL4m
+	BL5TkN64WASXwnA15GjDwPW8IDn78GccRpMF243JzeuHO1zPCjBWlLRIz4A2ll38/cYe9ngKVej
+	K6Ci3Y1vxYyHvYDs5Ru6rVzCQkEdXm+70sIXNCByuAay8lj7ch0YyIEB1aBSOtQFZh3hC0ZUZgD
+	Vwrs71FU67avd3DkmW5J4u9ScY3j5OYHmtFCbjTxVNEJ2KC9T4K5F3hFiTAT09MkK+uFxZ0cHCp
+	H3MywR/6Xo3ZBqgircoIfyF0y792Z9y8Acqf4/P2NWg8Fm0u9qML74lXRaIT
+X-Received: by 2002:a17:90b:4a88:b0:3b5:29e:11ac with SMTP id 98e67ed59e1d1-3b5029e1483mr27613271a91.37.1796298734803;
+        Thu, 03 Dec 2026 03:52:14 -0800 (PST)
+Received: from localhost.localdomain ([64.118.140.61])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm4026470a91.9.2026.12.03.03.52.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 03:52:14 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: tytso@mit.edu,
+	adilger.kernel@dilger.ca
+Cc: jack@suse.cz,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	hughd@google.com,
+	david@fromorbit.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] ext4: punch hole beyond i_size
+Date: Thu,  3 Dec 2026 19:51:59 +0800
+Message-ID: <20261203115201.48810-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,53 +102,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d152e7b47f288cb36136dfb3bbb715807a8da137.1796242847.git.lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 08:21:12PM +0000, Lee Jones wrote:
-> isl29501_set_freq() computes freq = val * 1000000 + val2 % 1000000 in a
-> signed 32-bit int and passes it directly to do_div() without checking
-> for zero or negative inputs.  Writing 0 to the sampling_frequency
-> attribute triggers a division by zero in the kernel, while valid
-> frequencies above 2147 Hz up to the sensor's 2222 Hz limit overflow
-> signed int.
-> 
-> Validate val and val2 up front so that the requested frequency lies
-> within (0, 2222] Hz with val2 in [0, MICROHZ_PER_HZ), compute freq as
-> an unsigned int using MICROHZ_PER_HZ, and return -ERANGE otherwise.
+ext4 cannot punch out blocks that FALLOC_FL_KEEP_SIZE allocated past
+EOF: ext4_punch_hole() returns early for a hole that starts at or past
+i_size, and ends any other hole at the block that holds i_size. Patch 2
+lifts that limit. Patch 1 fixes the range the punch records for fast
+commit, which wraps to 0 once a hole can run to s_maxbytes.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Changes since v1 [1], from the Sashiko review [2]:
 
-...
+- New patch 1. With v1 on a fast_commit filesystem, punching
+  [0, s_maxbytes) over a 1 MiB file, then fsync and a shutdown, brought
+  the punched data back after replay (st_blocks 2048, the old bytes);
+  with v2 the blocks stay freed. The review suggested moving
+  ext4_fc_track_range() under "if (end_lblk > start_lblk)"; patch 1
+  also moves ext4_fc_track_inode() out of it, so that a hole within one
+  block still queues the inode, as the old call at the end did.
+- Patch 2: zero partial blocks only for a hole that starts below i_size,
+  so a hole that starts in the tail of the EOF block writes nothing.
+- Patch 2: Fixes: 2be4751b21ae, which added the i_size checks, instead
+  of a4bb6b64e39a.
 
-> +++ b/drivers/iio/proximity/isl29501.c
+Tested on v7.4-rc5, x86_64 under QEMU, ext4 with 4k blocks:
 
->  #include <linux/iio/trigger_consumer.h>
->  #include <linux/iio/buffer.h>
->  #include <linux/iio/triggered_buffer.h>
-> +#include <linux/units.h>
+- fstests -g punch: 24 run, 27 not run; generic/042 fails with and
+  without the series, nothing else fails.
+- "generic: punch a hole past EOF over preallocated blocks" (v2 sent to
+  fstests) fails without the series and passes with it; it passes on
+  XFS.
+- The fast commit crash check above passes on v7.4-rc5 and with v2.
 
-Yes, the headers are mess in the driver, but please make them as
+[1] https://lore.kernel.org/all/20261203091435.73786-1-dingf3ng@gmail.com/
+[2] https://lore.kernel.org/all/sashiko-outbox-247494@kernel.org/
 
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/i2c.h>
-#include <linux/err.h>
-#include <linux/units.h>
+Ding Feng (2):
+  ext4: fix the fast commit range of a punched hole
+  ext4: punch hole beyond i_size
 
-#include <linux/iio/iio.h>
-#include <linux/iio/sysfs.h>
-#include <linux/iio/trigger_consumer.h>
-#include <linux/iio/buffer.h>
-#include <linux/iio/triggered_buffer.h>
-
-(this will be a minimal intrusion with a small step towards an improvement).
+ fs/ext4/inode.c | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+2.39.5
