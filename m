@@ -1,54 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302843;
-	b=CvSqhEwQ9+q5d+yodFjYyo92rXKqdZBc2x1ynLmD7uY/Bb0ZLmk7IAd/HB1DIatBtooO
-	 IBI22ZPG8RnRPTgJBGJCUwDcO0bbSSS1BiXJYp2HC5EaHJdkfU/q7CBC3gLSzGPWqeWXA
-	 UExjX0MJUHp+iiAMSR8pNO2JQUBLMyuz3LPT9nNG1OcUet5Q+fxYYS4F0zBi121VEwUfo
-	 hJJUillBk4zzl2Re4s2NCvKaNh23I7EjSed0WkiAmNGYUGjoKWJoaP4EE/uHHnoombyWF
-	 /FGxUAlK7ZXkVExznSOWNMhnSlgZou63fu3BjGlL2VwVcO/H2T0FCSyBNKGUIIibXCA==
+	t=1796302846;
+	b=1GTTFY/X2Ue9Fg0DWd3NoXrTJTTjDjRdj1vaoMiHHHzoDJBrXx8/y+4y0FLbBCpwUIlx
+	 dUYlOEqCBTAANmWkFUmnNME2D3U6L38dtbLhTjjtQg1Hkv0dQ/qCMi8CzffAxr6iHIJk6
+	 QWGmQ70rjLK5dXA9dqDmx75K8kH8GnVd1d1J9hFLmKDPoDOJZ6AMtPJiuzBPQee5uvB05
+	 lolJP6a4a0XO9J0bKR+X6V+uqO1jEMYaXEsePsiLC/iry3vwwSZh93mwtCw1dbfrg0qoX
+	 R8BQQzkIT8mLUCnbucydcTwmr40bu20SlZlDMEnPuExDLAwZJLL2H7qxFUretAp4WdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302843;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1zav2tsWK1RACeeqoPAbRdFHzAX6xygqCU7XNF2amJ0=;
-	b=VNPfD5cGsI1i/u4I8K2JJU7lOur6Eh1uRpeepELGYVdfRymQj/fuiQJBZpqQZ/Tjk8dV
-	 cl/KaNkYTrtPjXco7MD8GfXYflzul8nAKMoWYrBim8RXNynkqgWGkbK5yAt9JeJF5aEuI
-	 CSN2FmCS3V9AHLSfRmS2/SX9ivQfl9PvdyeSVk2/6lplVnV3CO6zLc0W/u52xqZ5yKoL5
-	 +MwsqWuySXdq1cHB39xTC6Ph9QEOiQ1xT0U4oFuywcvs8F5xl62iHqmqC2xvGjB0ts3Bo
-	 CF9640xbhEaTgFEu/VuIbKSVMtGztESlGYxuBEUieKAJgccwnUa2zHAXtMrxtIXWILA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302846;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=S7qJH1JhKaNolYS2nx5fJQPCHh6pF5oeZbeK17JaXzI=;
+	b=UGvXYCZkiYPfRvzgGhmKuNoeH+68qGeJP/1MG1+2TlPR/3Y1indisg5WtRNBHOAsj/HG
+	 eJNFWlKHrU9bK76sk0i+Q/WPZPG1pcx4NOVIURDCD190Nhxk2MxoLs8/A3Kf7t4cDRe1K
+	 RPT1xdL84vl3Q2EIKE6MpEX6iNrmBvj0i+qFFbrSqIx9dUaceSuFZHRrJ5pioxkDt4Qp0
+	 3RxM7MzD2FpN5ceKK2U4hzP3KImEGSCghm38+ZQSlVVy8WKtDEWrWNY/4B1BP9WBeKisf
+	 xMIBA1ljGU9PsIZNt3AIq/FNfxy31fcvnXD+EZLhfDbRduFTr/CnUDG+W3xi+CFVZ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn;
-	arc=none smtp.remote-ip=91.218.175.157
-Received: from mta0.migadu.com (out-157.mta0.migadu.com [91.218.175.157])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDzyzqdB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D10606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D10606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4A4606A33C;
+	Thu,  3 Dec 2026 13:00:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6ENR+qaBLcyKyLk3r5eej1yBKZWOpXYvpn4gACI5ujM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796302840; v=1; x=1796907640;
- b=W6u2S+Rnvt90XxQ1dBfXyV+h15sNvmGboc2075RKt+9V56fJDrZGVpIKKwcwfhgRVqXSMLJs
- M18I1OIwbeEM++WJvvq8BOPsKGlAtY2mDmSOZZD8IDns+GCIwrzgxlpU2O+927aErf3Q75ylvO9
- 5etKF94m82AHyL/oHlzyARmQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 936803bbff5e718a;
-	Thu, 03 Dec 2026 13:00:36 +0000
-X-Mizu-Trace-ID: 936803bbff5e718a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <72aa22d6-9212-4778-9657-c52bdca3f159@linux.dev>
-Date: Thu, 3 Dec 2026 21:00:25 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDzyzqdB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EF51F00898;
+	Thu,  3 Dec 2026 13:00:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796302845;
+	bh=S7qJH1JhKaNolYS2nx5fJQPCHh6pF5oeZbeK17JaXzI=;
+	h=From:Date:Subject:To:Cc;
+	b=fDzyzqdBIGtrIyJ2pT/Dv4o6f3Q0qoOZJ842wdIOR/3Qk9F7CEGSJVcYfZYwvkwal
+	 Ub9RGHhoYIsU9rtHpVdneKQByvNq9RBRtzuBiVu8KFD80upPUflUWZOR18nzvBbEEO
+	 dPS4CBArfCiuzxgsEM/tEK8Tsh6E31bc73em7a5HEsAiv5JqCUVZLOizma5mQysqyf
+	 FomLDiW0R5m0syuXOEsYr8H54BBQ8y3oxZULHRCp2itabCArhlhMEGilqdiCI36XoT
+	 7Fq+QaWJ4eC8D8AePmCOfd5tAww1BRPfVe/Mdi3khYWOe1TbtFBuLSeIhiEyUtJtrH
+	 0nEK885qX/gWw==
+From: Yixun Lan <dlan@kernel.org>
+Date: Thu, 03 Dec 2026 13:00:37 +0000
+Subject: [PATCH v6] riscv: dts: spacemit: k3: Add UFS support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,278 +52,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 02/11] mm/kmsan: undo the shadow mapping when the
- origin mapping fails
-From: Hao Ge <hao.ge@linux.dev>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261116071325.263682-1-hao.ge@linux.dev>
- <20261116071325.263682-3-hao.ge@linux.dev>
- <CAJuCfpHOZS6mp_no3wKmU3-S4HKspnbriUw8Mwtxf3nmw0-pfw@mail.gmail.com>
- <CAJuCfpFv=sCeib+SDWJNW6oqbNnhT+m3YjnfKh8jNkquzuYORg@mail.gmail.com>
- <793d63ff-c48b-431d-8a2a-4044feb45721@linux.dev>
- <81b05a10-1b20-4132-8cc6-c71b88f21414@linux.dev>
- <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
-Content-Language: en-US
-In-Reply-To: <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5EQBBA0atIrVXSuocwV5FZNFUoEiZdTCTi7
+ tNYvsX/BygHYYV3ckDgn6gsc0SRJtAOfu4ZhaLBGltk1jg0JU4Ot07REyGtihVnOZkX2cp5iN0
+ 3cCf7/aw/j3VrRm7XawTn+QcEVltodQAAAA==
+X-Change-ID: 20261203-08-k3-ufs-add-dts-9e15d04d293a
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Sandie Cao <sandie.cao@deepcomputing.io>, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Yixun Lan <dlan@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2910; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=zeEyRcMmRPCFNq66eFS1VSLYmAKciv3y4sEhjDyNTUw=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrEWf2v9lnr2hJLJXVimn+UQcXtxSF3v/yNsIFI
+ yvjBYhufPyJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxFn9hsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+0cXA/9F2OxVykwKpYcEF+gIeUzHzQEqb/g6F9Q0szhEDKe9EppCYMH7D2wF
+ tt4PqpS1eA5LlRWYuhfbbF+MP0Ciq5UO5k+G5o2eQgLThiDz2BWOamOgFeOx9mHfZalZdW3t38C
+ mtju5XSMn7IX5qPwXP73xjWgqO1OmGnJvrhzPMDjyIDmBZqCPE8n7OTnd+b+xMqZanLZJ9xWleO
+ 6z3zZX/MB7SWPRCtKnNC9t4TD17GnCMH6j2SKOMIsoeSs2ydGLIvlA+QoND1/HrH2w1V/i/pktj
+ nSxzs2ccOEvIVUSIu7ADwrqMc+YLVP7nlnCWFntFbxZA8GZAlGi8kM9meaisw5XyfIXOscInCPi
+ S8edVw0EElN9VGUxVsk43BqIrCneoD55Z0ESeJmcUjSBAo1gA367SnkQSnKH1VMgH0Y+rvlRo3K
+ GiuJu/oM7FQoWy+zzJDm2KofglZMhdAcgzhVyy1BpwX4LTQ1B0dLs8A22FZnQAixZ6k4HUVXra4
+ ChpiuyuyuyeUxSPf8aE6qLujTRk0ade/6kvVxueGCi6veY5rxFZAm43XX6FVRzgDlJC1PEJA4X8
+ vy4e9lRAF9p3peOeLBDjNcYxlMnBrYCqhL4JamxYeXP/m0bJPOdOkr1JX/Tuaq/FwGOhg0Uqy+q
+ d6g8uoBXGeqsJwhVr8LHKG0sDofnHo=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-Hi Suren
+Add UFS Host Controller support for SpacemiT K3 SoC, and enable
+it both on Pico-ITX and CoM260-IFX boards.
 
-On 2026/11/25 16:20, Hao Ge wrote:
-> Hi Suren
-> 
-> 
-> On 2026/11/23 18:15, Hao Ge wrote:
->>
->>
->> On 2026/11/23 16:12, Hao Ge wrote:
->>> Hi Suren
->>>
->>> On 2026/11/21 05:49, Suren Baghdasaryan wrote:
->>>> On Fri, Nov 20, 2026 at 9:14 PM Suren Baghdasaryan <surenb@google.com> wrote:
->>>>>
->>>>> On Mon, Nov 16, 2026 at 7:13 AM Hao Ge <hao.ge@linux.dev> wrote:
->>>>>>
->>>>>> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
->>>>>> the origin pages. If the second mapping fails, the first one is left
->>>>>> mapped, and the callers do not roll it back. The next vmap of the
->>>>>> same metadata range hits the stale PTEs again and fails with a
->>>>>> WARN_ON() and -EBUSY in vmap_pages_pte_range().
->>>>>>
->>>>>> Undo the shadow mapping on that error path, the same way
->>>>>> kmsan_ioremap_page_range() cleans up after a partial failure.
->>>>>> __vunmap_range_noflush() only clears the PTEs; nothing has touched
->>>>>> the shadow mapping, so no TLB flush is needed.
->>>>
->>>> After a second thought, kmsan_ioremap_page_range() does not skip TLB
->>>> flushing. __vunmap_range_noflush() comment at
->>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/mm/vmalloc.c#L497
->>>> says:
->>>>
->>>> The caller is responsible for calling flush_cache_vmap() before
->>>> calling this function, and flush_tlb_kernel_range after it has
->>>> returned successfully ...". There are no mentions of guarantees that
->>>> mapped PTEs require explicit access to be cached. Please double-check
->>>> if this is safe.
->>>
->>> That's a subtle detail. I've looked up the relevant documentation.
->>> You are right, and my "no TLB flush is needed" was wrong.
->>>
->>> The Arm "Learn the architecture" AArch64 memory management guide says it
->>> in "TLBs and Changing translations":
->>>
->>> https://support.arm.com/documentation/101811/0106/TLBs-and-Changing-translations
->>>
->>> If you change a translation table entry, or the controls that affect how entries
->>> are interpreted, then you need to invalidate the affected entries in the TLB. If
->>> you do not invalidate those entries, then the processor might continue to use the
->>> old translation.
->>>
->>> The undo changes the shadow PTEs, so the TLB has to be invalidated.
->>>
->>> I also checked the Arm Architecture Reference Manual:
->>> https://support.arm.com/documentation/ddi0487/md/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-16-Translation-Lookaside-Buffers
->>> rule R SQBCS:
->>>
->>> If a stage of translation is enabled for a translation regime that is not out-of-context,
->>> any translation table entry for that stage that does not cause a Translation fault,
->>> an Address size fault, or an Access flag fault is permitted to be cached in a TLB or
->>> intermediate TLB caching structure as the result of an explicit or speculative access.
->>>
->>> So it may already be cached by speculative access even if there was no explicit access.
->>>
->>> For the kernel side,  Documentation/core-api/cachetlb.rst
->>> https://elixir.bootlin.com/linux/v7.4-rc1/source/Documentation/core-api/cachetlb.rst
->>> says that The "TLB" is abstracted under Linux as something the cpu uses to cache
->>> virtual-->physical address translations obtained from the software page tables.
->>> Meaning that if the software page tables change, it is possible for stale translations
->>> to exist in this "TLB" cache. Therefore when software page table changes occur, the kernel will
->>> invoke one of the following flush methods _after_ the page table changes occur:
->>>
->>> The condition there is the page table change, not whether the range was accessed.
->>>
->>> Likewise, I believe flush_cache_vmap() is also required.
->>> The sequence in cachetlb.rst is
->>> flush_cache_range()
->>> change_range_of_page_tables()
->>> flush_tlb_range()
->>> so the cache flush has to happen before the unmap.
->>> This is exactly the contract that the __vunmap_range_noflush() comment you quoted spells out,
->>> the caller is responsible for calling flush_cache_vmap() before the call and flush_tlb_kernel_range()
->>> after it.
->>>
->>> The code will do:
->>>
->>> --- a/mm/kmsan/shadow.c
->>> +++ b/mm/kmsan/shadow.c
->>> @@ -258,6 +258,13 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
->>>                                             o_pages, page_shift);
->>>         kmsan_leave_runtime();
->>>         if (mapped) {
->>> +               /* Undo the shadow mapping set up above. */
->>> +               flush_cache_vmap(shadow_start, shadow_end);
->>
->> Sorry, this should be flush_cache_vunmap.
->>
->>> +               kmsan_enter_runtime();
->>> +               __vunmap_range_noflush(shadow_start, shadow_end,
->>> +                                      gfpflags_allow_blocking(gfp_mask));
->>> +               kmsan_leave_runtime();
->>> +               flush_tlb_kernel_range(shadow_start, shadow_end);
->>>                 err = mapped;
->>>                 goto ret;
->>>         }
->>>
->>> Thanks a lot for catching this, I learned quite a bit about the TLB
->>> along the way. 
->>>
-> 
-> Let's revisit this. Unless I'm missing something, the unmap counterpart,
-> kmsan_vunmap_range_noflush(), appears to be missing its TLB flush.
-> 
-> Taking vmalloc as the example:
-> 
-> vmalloc
->     __vmalloc_area_node()
->         vmap_pages_range()
->             vmap_pages_range_noflush()
->                 kmsan_vmap_pages_range_noflush()
-> 		    installs the shadow/origin and flushes
-> 		    their TLB at the tail /* flushed */
-> 
-> vfree
->     remove_vm_area
->         free_unmap_vmap_area
->             vunmap_range_noflush /*shadow/origin PTEs cleared,
-> 				   no TLB flush */
->             free_vmap_area_noflush() /* area -> lazy list
-> 
->     ... later, when the lazy list is settled: 
->     __purge_vmap_area_lazy
->         flush_tlb_kernel_range(start, end);
->         /* no shadow/origin tlb flush */
-> 
-> So unlike the normal paths, KMSAN performs the TLB flush when the range
-> is reused and re-mapped, rather than flushing it immediately after unmap.
-> 
-> I'm not sure this is safe. Reading the documentation, this should not be safe,
-> perhaps I have misinterpreted the documentation.
-> If this was intentional, maybe a TLB flush is not required here, but if so I would
-> expect it in the purge instead, together with the main range. After all, vmalloc is
-> frequently called, and lazy TLB flushing is an existing optimization for vmalloc.
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Just send out the dts part of UFS driver, it would be easy for people
+to pick and test. I've only enabled for Pico-ITX and Com260 board,
+leave other boards for the owner to test and report back.
 
-Update this point. While the logic is shown here, this change is not present in v6.
-I originally expected this to be relatively straightforward, so I've spent the past
-few days working on it. The code change is not large.
+This patch depend on UFS driver [1] which still pending for merge.
 
-However, I've noticed one subtle detail about the x86 TLB.
+Link: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org [1]
+---
+Changes in v6:
+- rename clock to 'ref_clk'
+- Link to v5: https://lore.kernel.org/all/20260916-08-k3-ufs-support-v5-3-1f5d71f1027d@kernel.org/
+---
+ arch/riscv/boot/dts/spacemit/k3-com260.dtsi  |  4 ++++
+ arch/riscv/boot/dts/spacemit/k3-pico-itx.dts |  4 ++++
+ arch/riscv/boot/dts/spacemit/k3.dtsi         | 22 ++++++++++++++++++++++
+ 3 files changed, 30 insertions(+)
 
-static void init_flush_tlb_info(struct flush_tlb_info *info,
-				struct mm_struct *mm,
-				unsigned long start, unsigned long end,
-				unsigned int stride_shift, bool freed_tables,
-				u64 new_tlb_gen)
-{
-	/*
-	 * If the number of flushes is so large that a full flush
-	 * would be faster, do a full flush.
-	 */
-	if ((end - start) >> stride_shift > tlb_single_page_flush_ceiling) {
-		start	= 0;
-		end	= TLB_FLUSH_ALL;
-	}
+diff --git a/arch/riscv/boot/dts/spacemit/k3-com260.dtsi b/arch/riscv/boot/dts/spacemit/k3-com260.dtsi
+index 598a53461afc..10fdad55c9a7 100644
+--- a/arch/riscv/boot/dts/spacemit/k3-com260.dtsi
++++ b/arch/riscv/boot/dts/spacemit/k3-com260.dtsi
+@@ -257,3 +257,7 @@ &uart0 {
+ 	pinctrl-0 = <&uart0_0_cfg>;
+ 	status = "okay";
+ };
++
++&ufshc {
++	status = "okay";
++};
+diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+index a74e76ee75e4..a79c61b88093 100644
+--- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
++++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+@@ -321,6 +321,10 @@ &uart0 {
+ 	status = "okay";
+ };
+ 
++&ufshc {
++	status = "okay";
++};
++
+ &usb2_host {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
+index e89d2cc5ca8c..a2c1cf69eeee 100644
+--- a/arch/riscv/boot/dts/spacemit/k3.dtsi
++++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+@@ -570,6 +570,28 @@ usb2_phy: phy@c0a20000 {
+ 			status = "disabled";
+ 		};
+ 
++		ufshc: ufshc@c0e00000 {
++			compatible = "spacemit,k3-ufshc";
++			reg = <0x0 0xc0e00000 0x0 0x40000>;
++			clocks = <&syscon_apmu CLK_APMU_UFS_ACLK>,
++				 <&syscon_apmu CLK_APMU_UFS_REFCLK>;
++			clock-names = "axi", "ref_clk";
++			resets = <&syscon_apmu RESET_APMU_UFS_ACLK>;
++			interrupts = <135 IRQ_TYPE_LEVEL_HIGH>;
++			lanes-per-direction = <2>;
++			operating-points-v2 = <&ufs_opp_table>;
++			status = "disabled";
++
++			ufs_opp_table: opp-table {
++				compatible = "operating-points-v2";
++
++				opp-1 {
++					opp-hz = /bits/ 64 <491520000>,
++						 /bits/ 64 <19200000>;
++				};
++			};
++		};
++
+ 		eth0: ethernet@cac80000 {
+ 			compatible = "spacemit,k3-dwmac", "snps,dwmac-5.40a";
+ 			reg = <0x0 0xcac80000 0x0 0x2000>;
 
-	info->start		= start;
-	info->end		= end;
-	info->mm		= mm;
-	info->stride_shift	= stride_shift;
-	info->freed_tables	= freed_tables;
-	info->new_tlb_gen	= new_tlb_gen;
-	info->initiating_cpu	= smp_processor_id();
-	info->trim_cpumask	= 0;
-}
+---
+base-commit: 0bb077931e079d8061e33df94909fd5dd5967ad6
+change-id: 20261203-08-k3-ufs-add-dts-9e15d04d293a
 
-On x86, when we call flush_tlb_kernel_range, a full TLB flush will be performed
-if the range exceeds tlb_single_page_flush_ceiling (which defaults to 33).
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
 
-void kmsan_flush_tlb_range(unsigned long start, unsigned long end)
-{
-
-	flush_tlb_kernel_range(vmalloc_shadow(start), vmalloc_shadow(end));
-	flush_tlb_kernel_range(vmalloc_origin(start), vmalloc_origin(end));
-}
-
-@@ -2447,6 +2448,7 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
-
-        if (nr_purge_nodes > 0) {
-                flush_tlb_kernel_range(start, end);
-		kmsan_flush_tlb_range(start, end);
-
-If the lazy region being purged actually exceeds 33 pages, we will end up issuing three consecutive
-full TLB flushes, two of which are unnecessary. I still need to think about how to optimize this,
-so I will defer this part for now.
-
-That said, it has been a really good learning process for me.
-
-Thanks
-Best Regards
-Hao
-
-> 
-> Would you mind taking a look at this concern, or letting me know who I could ask?
-> This would be a good opportunity for me to brush up on my TLB knowledge, and I would
-> greatly appreciate your input.
-> 
-> Thanks
-> Best Regards
-> Hao
-> 
->>> Thanks
->>> Best Regards
->>> Hao
->>>>
->>>>>>
->>>>>> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
->>>>>> Cc: stable@vger.kernel.org
->>>>>> Suggested-by: Suren Baghdasaryan <surenb@google.com>
->>>>>> Signed-off-by: Hao Ge <hao.ge@linux.dev>
->>>>>
->>>>> Reviewed-by: Suren Baghdasaryan <surenb@google.com>
->>>>>
->>>>>> ---
->>>>>>  mm/kmsan/shadow.c | 5 +++++
->>>>>>  1 file changed, 5 insertions(+)
->>>>>>
->>>>>> diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
->>>>>> index 0c88d89bf0d6..212449db34a1 100644
->>>>>> --- a/mm/kmsan/shadow.c
->>>>>> +++ b/mm/kmsan/shadow.c
->>>>>> @@ -258,6 +258,11 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
->>>>>>                                             o_pages, page_shift);
->>>>>>         kmsan_leave_runtime();
->>>>>>         if (mapped) {
->>>>>> +               /* Undo the shadow mapping set up above. */
->>>>>> +               kmsan_enter_runtime();
->>>>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
->>>>>> +                                      gfpflags_allow_blocking(gfp_mask));
->>>>>> +               kmsan_leave_runtime();
->>>>>>                 err = mapped;
->>>>>>                 goto ret;
->>>>>>         }
->>>>>> --
->>>>>> 2.25.1
->>>>>>
