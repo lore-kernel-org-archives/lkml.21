@@ -1,55 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341800;
-	b=B8g2avJtIHV9335rrRGIp6yZ9RmBPk7Tq5u/YlN3/tYAvv1VRPKKKdEDH9WS/IeSrxeL
-	 +Kzo4BJmyhj0gxbR3pO1U/aU/IgLkLf8sgaDYT4MA2HTUo5oDrwY91adrzqMRi9OmanpE
-	 YlDneMtpZ37upupv678y4hRdJU0BLakzicLbj41mzVI9KxSSDAnRfdlDrE/c0ZrZa04zJ
-	 0crrkZwFZV6T0CInMOwZVlQdA4dsCnQP2i31vCzpqZ0mSe4DdOYTOTN/T3kDlhCiZ6y6D
-	 cAXvhNTTvk16Eut7ZEKg0B9gZC77y+PFey230dCM2GHlV4aoTYfIz4GVPVUFs11NCcg==
+	t=1796341923;
+	b=KD5fZUjwK74pKChwrNwfrMUnWh/vK3KmNtfopUBZOWRKl1rc0ZAZ0S/R8Mh/b68iUdhi
+	 PVOMHV9EkqfnrEmVMIQdHw6+5KmNuAjx+AvMtTYQsHD8jVlJmknvOUv/rhdxlC54tu+mB
+	 SlBq/53qLH3rnxcf5E8XgtNYyz5XMvbfyRft7JPwZlTFcGUoVcacBukTC6sqDwDDF+hIw
+	 oeo1xkcCkLpRE/BtOPhURiktI9KYKpSvqw3ywIbIF1pvqSFBhaJFCMeud3HXRX0s45OFm
+	 1VSYahWKMAr6Ux2IjT0ZwIzR8bhkVazJNmXYPF305magebxs8rZjG4xh80TuppnmRRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341800;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=+14/CoYr5z/l5UPPBzzF9Vob7ADhFHPdRzIq5kXZ8DY=;
-	b=lxDzAZ3XculZeLsOtl61pQftgbTPqF6su11Qryy87u/f4pNmcFUhMfkYwrDzMouV+FNu
-	 NIokNuN9SWpGJGtmatdrM1JpArlsWGG5mkwj/RSgtsMtos9EQWoxRF9m4JzUpCrUHnjBp
-	 p3bfNG+eORzqc89xtRgLe59PKW9OFweAzvj/LdYUMuS/H1QfDxvxZY+5bVdRi9BAL+DMM
-	 6uiHjdYGqceVrkY1rHo45Pa/XEsd+1B/KGiAFmCAjmmFxqNPq3om44P9vb+OgMr7+S6Z+
-	 fBKVFlPVP5QtmI0LDrLnw4zhsvxn64PcGxeJj//52+EYu6RgYi5F8iQAhXEIuz+AGlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=oEcHEPQ4IQQPK44ByK5FmfyCJcDo+jAu4fGVdQgFBo0=;
+	b=YoralH0KhhW9mmyXIYMowoRaYTOYXaz1W/tnsL5AXBvTHkHfBHcIguWRZ9NczJFsXwsU
+	 UvI69NIzu5rvuzhHAK5gUkVsmemTT2TkqP31viy5uOKjQ+XcN9OOqkDpmZGuYx39cqnCI
+	 8iLG+n0AXILAH1cv7FfmWBoeeDaKeJCqOR1634LHWVIk9XXzlGo2DuYiEyYht5wH6RNMf
+	 7EUKDKkCR/8OED8ftaaLKLoGnLgpX/NAZvqna6nlAAsdft8CARoKUV5G98ZQAD2iTA14g
+	 PZk7+2ritymnIDk9WgtJIbQNJAomIL4c0vCCko+hCw7KWElJoAByPDp54MdHUbsltHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=reusswig.codes;
-	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=SCT0WSiu;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OqtIbqTq;
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665EF60A2602;
-	Thu,  3 Dec 2026 23:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665EF60A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8EA606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8EA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=SCT0WSiu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796341797; x=1796600997;
-	bh=+14/CoYr5z/l5UPPBzzF9Vob7ADhFHPdRzIq5kXZ8DY=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=SCT0WSiu3fIlWqMKOqSA1uQ5r17rw2MKl7jN0GNVgH1fnoL44qmhdbB6wuga8rnVq
-	 8vaBiDyTug1zdb1lY7KMICTUVC//rSz/AqgCJzIJAmkyEQgsBzzZhUZihM2XHsgN5k
-	 y+gmGexqbpHmGVFGHWez8rlPkyU9fwYB5D/r/8Ik9a9zi7PFFnLh3jXSRR+r2AxdyW
-	 +vU3LTF0AXsjjfFYlE2kPZFrr+c8oAtprhD7LAzQrHR1Wo2oN/Ec7UB+u4LHz0ol1Q
-	 ZJVe9uagHGGgmOZonaPxaD80UUQmt/+83PYLBjkPoxsJMiWgJgWYGLtNUw+839MEDL
-	 DW5ook3I4faqw==
-X-Pm-Submission-Id: 4jgWZR4WThz2ScNb
-From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 04 Dec 2026 00:49:21 +0100
-Subject: [PATCH 08/10] KVM: selftests: Add nested EPT supervisor
- shadow-stack test
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OqtIbqTq
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b0d126f631so3118617b3.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:52:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796341921; x=1796946721; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oEcHEPQ4IQQPK44ByK5FmfyCJcDo+jAu4fGVdQgFBo0=;
+        b=OqtIbqTq9cWNvmFuaT/vzx08W4iWRMiw2iR1MG6LwN9hrngZyiJDj3OBZVHPbdwhW6
+         ic9KSyE4p+BtmnBqFytE7cKcUPVoiFXd8fxfSjMOx7yhAzPzHaGzGe4vyeZxMoy7ICWs
+         R+wbVSGK4gRE1F9iVFwH3Mh17Kzgf6XFt0uM2Q7Z23H/veqeMYxTvU5EmIV+Fwb2V4jT
+         eP9uP4pC4X+DFeBNEPG3Js5xQ2rpiiArqvbd1cLXAOAKkkPKDBIakKhu6ZynHPTsD/1g
+         QrQ5aii8EfGFrcEfJQIbUvK3HWvTiZoTBAJLqCPpE1O2JYOpbnWDv9gZid0647lnx3QR
+         POjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796341921; x=1796946721;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oEcHEPQ4IQQPK44ByK5FmfyCJcDo+jAu4fGVdQgFBo0=;
+        b=qLpbsgo1FMcrGRPatlbyd54sJluxkYZuaGyzKmZLuqryaBmmymOjIzsfFO9D+l5Esv
+         WzmJgI4ECwaey1iEjQIn//NYxuaCddcPtIcYgHmouN/Tp7ciFEk284VTJNj1sT8btqpi
+         DSSpPXvqBPp/uoAh8NDwYr2zlOY3jfKJo+I9lJWKS4s16MrqRpzzSDPJgu/9EhRxgfvr
+         I1X3hWmVUNzu1NKcKPwLezHJTPiMyVRmEdA/bR3Sf3e/XA5dKNvg/O5ThfDJSNP3Axef
+         27fqm3D/YgrgAw9eQqiTNq3Gv9kv1YKpTJNRtDYeVxMlvVjiFh1wsQxHw+Ibn4SDMhY2
+         e1fg==
+X-Forwarded-Encrypted: i=1; AL+hErHiBPFfwhRcij7u4kNslYfNnGtSIbIsMx82ph5DMicLqVMHdSyu36UNRvpj6i8QUwWlIEfx/gn1QyNEVpM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Rd5f7P20nNyULMbgoCdJWJ6ZAC+k/b84rhUgPu9WPs3MU9Z7v
+	IPqdzvqZ60AP7GsBm0a6+BjAMxX9uCGdLKs0tLgKiB8mWkXbkQRdlBFQ7jffztTLIvAPGGqwObg
+	0FXA8R6I=
+X-Gm-Gg: AZFdTZfIH+YHMyaoxz9EZeLxKw9U9OxAga84Ug96mDOs0XHhqkLPfJ0oY0jXKhL7AbK
+	bkPK44lLUhi8NV4sWDwZEbBKfCB68O4QrjYzJU/tb4aH4hxkV+PSNcfjD1eMu1eJtAZ8Bm/epY/
+	sKcxGnMGjgbfnfXhIwkobU1XAczLaQcEfo0RiU9zhs3/WNlm3/pbJaXyPICBgI/qJZ0jUOVW4+t
+	ihMY1/I7iWEw5/jXNRTVphZrySP9ZBxCZr+xSphrjc2FaFO88M2iUua1oHEbQgUbwY3KY024Aft
+	osyRR29CrdZdFDPWeYJndpgXSFa6VYTQIiYZ5APjdYcrfVD86iUK4o2qPveqTmyrf0sq8F7xE2O
+	rhJRxYyc5jZKsfIlrimFqIHMhOxVLyW8T7/gtcF0CIjS2k5TfRWxwVPWoqCM8HiPR6MY7u9oGQk
+	aIEFhUygnV06lfUOaiisvHteuGggKpmP9bcHlhS3YrNr6darKisLDCh0N01gE+PQ0ZHvANYFbyt
+	zRztazSi2VLicYrWQDZFKYvrlDA8Fy420XKkM3noQPdv75YC8u1Rre1rSKPkomjMYltGZN8+7tC
+	Wp9hdL1GId5YD1yJkACShpxtvTK2dl51OLT9KjDLyTTNyTbf0hoERu+RYvonmxF4hnJToWvg66C
+	TRiJWOTPSu9dAPgHnA9qg3xyhS7fCpqpGGl2/mcLaCQafv0pFPdIUD1xw5k6u4s0Px9khLr5FC6
+	feBxgun08qZmS6VM3BpPg=
+X-Received: by 2002:a05:690c:c96:b0:8b3:1fab:fbdc with SMTP id 00721157ae682-8b660de5d2dmr2692387b3.64.1796341921316;
+        Thu, 03 Dec 2026 15:52:01 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:8a82:9efd:4df6:308d? ([2600:1700:6476:1430:8a82:9efd:4df6:308d])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm2617167b3.0.2026.12.03.15.52.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 15:52:00 -0800 (PST)
+Message-ID: <1eff926161520f9dd05def25e20bfd4e6c97fc20.camel@dubeyko.com>
+Subject: Re: [PATCH] hfsplus: validate attribute key name length
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 15:51:59 -0800
+In-Reply-To: <c2d95803c40af074c4ea04773aef31b6b1fb9d3f.camel@dubeyko.com>
+References: <179619831256.1663618.16544869010167759924@skku.edu>
+	 <c2d95803c40af074c4ea04773aef31b6b1fb9d3f.camel@dubeyko.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,286 +137,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-nested-sss-v1-8-57de06f58b2b@reusswig.codes>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
-In-Reply-To: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Jon Kohler <jon@nutanix.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Chao Gao <chao.gao@intel.com>, Maxim Levitsky <mlevitsk@redhat.com>, 
- Vitaly Kuznetsov <vkuznets@redhat.com>, 
- Panayotis Katsaloulis <panayotis@panayotis.com>, 
- =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8280; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=w+OC0gN4Nuvut2avGj6W1WAaux8kzC6XMcBaHUFhQvY=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAQjOn6Qg20+F9Z0KKpwsUSrCt45s1o/CFB5
- BXMALCkgRWJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIAEAAKCRBgbnKEZUxr
- gnccD/9M2q+ULmUdw9ilYsDkGLQ2gUlFj1kpg9gQ3OMOyXtEKfD9zDqa7cCRLy4YEhgg8WcbWIt
- vzlOTUntTr2117ICLomiWMr+3cOPTs/dfrgQcubZ0jcpi8+bGSVWDbN1o7Eag+t2qVhQ/Y+Kis0
- 0VsPEoiWe6M7LEs+ShJq61jWaBJB+ZfiFPuNvmpr2g4rWm+fInSqMDLqrQNFO4ljYtlXRJyxuFs
- j60j+HnKEw0XLNuKCVOCn8GgTx3Go71ILIyViNZTgymoMmQpl0QHXiPwIQS2wnT9/2nPIIjtZX6
- LOJyBk2ejoRBMXAKIep8WcucElsWccl0Is+MOjytRMDnVuOj5GmHg+kqG2tzh+iqIyqerJ3JTir
- EfRpTz+wzSpzk1nJ6uTlrreuiO1pkrzWaOV7Ll4pfAsnoGeID1UF4cT4XWJcOlg+MBmoLCbnZrz
- 0qzShigXv+QYJQ5D1GAiTd0V0BTwz6K7AQit2XwwAcYtcOMKn9Ro8SmJEOvbAZ7mXFXi3hDAgDh
- nnpQrTc2SNUw6Vfx4hc5N46i+5YHRErr+iHkCMrnMaEHMeGYGzfaf3/6ZnIMcstjV/vZjATSQ5h
- wThp/s9UKi1DuCWIJ6j/eYvTUths51Ozhz6NbSzHh54C0wgozAb/oq2hcR8XW5qQWB51ZUTnV+q
- YYkE967d4FKp6jw==
-X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
- fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-L1 runs L2 with supervisor shadow stacks.  L2 does a CALL and RET whose
-shadow-stack push and pop hit a page whose L1 EPT permissions vary per
-case, with and without EPTP bit 7.  Check that the accesses succeed or
-cause EPT violations as the SDM defines, and that the violations reach
-L1 with exit qualification bits 13 and 14 set as expected.
+On Thu, 2026-12-03 at 15:34 -0800, Viacheslav Dubeyko wrote:
+> On Fri, 2026-12-04 at 01:48 +0900, Kyuwon Cho wrote:
+> > An attributes B-tree key carries both an outer key length and an
+> > embedded
+> > Unicode string length. hfs_brec_keylen() bounds the former, but
+> > hfsplus_attr_bin_cmp_key() trusts the latter. A corrupted
+> > attributes
+> > tree
+> > can therefore make hfsplus_strcmp() read beyond the key buffer.
+> >=20
+> > Require the embedded name length to fit the format limit and to
+> > describe
+> > the same key size as the outer length before copying the key out of
+> > the
+> > B-tree node.
+>=20
+> Thanks for the report and the patch. The issue is real. The
+> attributes
+> tree's max_key_len is fixed at HFSPLUS_ATTR_KEYLEN - 2 by
+> hfs_btree_open(), so the key buffer has room for only 127 Unicode
+> characters, while hfsplus_strcmp() clamps the length to
+> HFSPLUS_MAX_STRLEN (255) only.
+>=20
+> However, I believe the fix is incomplete. Please, see my comments
+> below.
+>=20
+> >=20
+> > Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by
+> > records in attributes tree")
+> > Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> > ---
+> > The issue was found by an LLM-guided test generator that we are
+> > developing as a research prototype.
+> >=20
+> > The reproducer creates and mounts a crafted HFS+ image, then
+> > removes
+> > a
+> > file whose attribute record has an embedded name length larger than
+> > its
+> > key. Mounting the image requires root in the initial namespace.
+> >=20
+> > The decoded trace is:
+> >=20
+> > =C2=A0 BUG: KASAN: slab-out-of-bounds in hfsplus_strcmp
+> > (fs/hfsplus/unicode.c:107)
+> > =C2=A0 Read of size 2 at addr ff11000012fa4a18 by task test/116
+> > =C2=A0 Call Trace:
+> > =C2=A0=C2=A0 hfsplus_strcmp (fs/hfsplus/unicode.c:107)
+> > =C2=A0=C2=A0 hfs_find_rec_by_key (fs/hfsplus/bfind.c:90)
+> > =C2=A0=C2=A0 __hfsplus_brec_find (fs/hfsplus/bfind.c:129)
+> > =C2=A0=C2=A0 hfsplus_brec_remove (fs/hfsplus/brec.c:224)
+> > =C2=A0=C2=A0 __hfsplus_delete_attr (fs/hfsplus/attributes.c:339)
+> > =C2=A0=C2=A0 hfsplus_delete_all_attrs (fs/hfsplus/attributes.c:444)
+> > =C2=A0=C2=A0 hfsplus_delete_cat (fs/hfsplus/catalog.c:415)
+> > =C2=A0=C2=A0 hfsplus_unlink (fs/hfsplus/dir.c:400)
+> >=20
+> > The patch was tested on v7.4-rc5 and rebased onto the HFS tree
+> > commit
+> > a2c27efbbd43 ("hfsplus: fix UAF in hfsplus_cat_write_inode()").
+> >=20
+> > =C2=A0fs/hfsplus/brec.c | 12 ++++++++++++
+> > =C2=A01 file changed, 12 insertions(+)
+> >=20
+> > diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+> > index f416e562d439..b75dbadbab9b 100644
+> > --- a/fs/hfsplus/brec.c
+> > +++ b/fs/hfsplus/brec.c
+> > @@ -66,6 +66,18 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16
+> > rec)
+> > =C2=A0				retval);
+> > =C2=A0			retval =3D U16_MAX;
+> > =C2=A0		}
+>=20
+> If the outer key length is too large, retval is already U16_MAX here,
+> but we still fall through into the new check and print a second error
+> for the same record. Could we return early (or use else if) here?
+>=20
+> Frankly speaking, the function becomes grow. We need to refactor the
+> code. Even now the code looks not very clear.
+>=20
+> > +		if (node->tree->cnid =3D=3D HFSPLUS_ATTR_CNID) {
+>=20
+> We check tree CNID in multiple places. Probably, we need some helper
+> function(s).
+>=20
+> > +			u16 name_len =3D hfs_bnode_read_u16(node,
+> > recoff +
+> > +				offsetof(struct hfsplus_attr_key,
+> > key_name.length));
+>=20
+> The record length (len) is not checked against
+> offsetof(struct hfsplus_attr_key, key_name.unicode) before reading
+> the
+> name length. hfs_bnode_read_u16() stays within the node, so this is
+> not
+> a memory safety issue, but for a short record we read the name length
+> from the next record or from the offset table. I would prefer to
+> reject
+> such a record explicitly instead of relying on the equality check
+> below
+> failing by accident.
+>=20
+> Frankly speaking, logic looks confusing. I think we need to make the
+> code more easy to understand.
+>=20
+> > +
+> > +			if (name_len > HFSPLUS_ATTR_MAX_STRLEN ||
+> > +			=C2=A0=C2=A0=C2=A0 retval !=3D offsetof(struct
+> > hfsplus_attr_key,
+> > +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 key_name.unicode) +
+> > +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 name_len *
+> > sizeof(hfsplus_unichr)) {
+>=20
+> It looks like we need a dedicated function for this check.
+>=20
+> retval !=3D offsetof(struct hfsplus_attr_key,
+> +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 key_name.unicode) +
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 name_len *
+> sizeof(hfsplus_unichr)
+>=20
+> Are you sure that this is correct? This logic is complicated and
+> require more clean code.
+>=20
+>=20
+> > +				pr_err("invalid attribute name
+> > length\n");
+>=20
+> Could you please make the message more informative? For example,
+> the name length, key length, node ID and record index. It would help
+> a lot in analyzing corruption reports.
+>=20
 
-Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
----
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- .../selftests/kvm/x86/vmx_nested_sss_test.c        | 213 +++++++++++++++++++++
- 2 files changed, 214 insertions(+)
+The main problem: hfs_brec_keylen() is not the only path that copies
+a key from a b-tree node into a key buffer. hfs_bnode_read_key() reads
+keys into fd->search_key without calling hfs_brec_keylen():
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 95867977beb3..dc890dbe48d1 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -146,6 +146,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_exception_with_invalid_guest_state
- TEST_GEN_PROGS_x86 += x86/vmx_msrs_test
- TEST_GEN_PROGS_x86 += x86/vmx_invalid_nested_guest_state
- TEST_GEN_PROGS_x86 += x86/vmx_nested_la57_state_test
-+TEST_GEN_PROGS_x86 += x86/vmx_nested_sss_test
- TEST_GEN_PROGS_x86 += x86/apic_bus_clock_test
- TEST_GEN_PROGS_x86 += x86/apic_id_routing_test
- TEST_GEN_PROGS_x86 += x86/xapic_ipi_test
-diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c b/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c
-new file mode 100644
-index 000000000000..a685fba0af7f
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c
-@@ -0,0 +1,213 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Nested EPT supervisor shadow-stack control (EPTP bit 7, EPT bit 60).
-+ *
-+ * L1 runs L2 with supervisor shadow stacks enabled; L2 does a CALL/RET whose
-+ * shadow-stack push and pop hit a page whose L1 EPT permissions vary per test.
-+ * With EPTP bit 7 set, supervisor shadow-stack accesses are allowed iff every
-+ * EPT entry is readable, every non-leaf entry is writable and the leaf sets
-+ * bit 60; the write bit of the leaf does not matter.  Without EPTP bit 7 they
-+ * follow the normal write rules.  Denied accesses must reach L1 as EPT
-+ * violations with exit qualification bit 13 (shadow-stack access) and, with
-+ * EPTP bit 7, bit 14 (bit 60 of the leaf).
-+ */
-+#include "test_util.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "vmx.h"
-+
-+#define SS_GVA 0x30000000ULL
-+/* Alone in its 2M region, so the non-leaf EPT entries above it are its own. */
-+#define SS_L2_GPA 0x80000000ULL
-+
-+#define EPT_SSS_PAGE BIT_ULL(60)
-+#define VMX_EPTP_SSS BIT_ULL(7)
-+
-+/* Paging attributes of L2's linear address, not under test. */
-+#define QUAL_IGNORE (BIT_ULL(9) | BIT_ULL(10) | BIT_ULL(11))
-+
-+#define QUAL_SS_WRITE (EPT_VIOLATION_ACC_WRITE | EPT_VIOLATION_GVA_IS_VALID | \
-+		       EPT_VIOLATION_GVA_TRANSLATED | EPT_VIOLATION_SHADOW_STACK)
-+
-+struct sss_test {
-+	const char *name;
-+	bool eptp_sss;
-+	bool leaf_writable;
-+	bool leaf_sss;
-+	bool pde_writable;
-+	/* 0 if L2 must reach its VMCALL. */
-+	u64 qual;
-+	u64 qual_ignore;
-+};
-+
-+static const struct sss_test tests[] = {
-+	{
-+		.name = "SSS page, leaf read-only",
-+		.eptp_sss = true, .leaf_writable = false, .leaf_sss = true,
-+		.pde_writable = true,
-+	},
-+	{
-+		.name = "not an SSS page, leaf read-only",
-+		.eptp_sss = true, .leaf_writable = false, .leaf_sss = false,
-+		.pde_writable = true,
-+		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ | EPT_VIOLATION_PROT_EXEC,
-+	},
-+	{
-+		.name = "not an SSS page, leaf writable",
-+		.eptp_sss = true, .leaf_writable = true, .leaf_sss = false,
-+		.pde_writable = true,
-+		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ |
-+			EPT_VIOLATION_PROT_WRITE | EPT_VIOLATION_PROT_EXEC,
-+	},
-+	{
-+		.name = "SSS page, non-leaf read-only",
-+		.eptp_sss = true, .leaf_writable = false, .leaf_sss = true,
-+		.pde_writable = false,
-+		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ | EPT_VIOLATION_PROT_EXEC |
-+			EPT_VIOLATION_SSS_PAGE,
-+	},
-+	{
-+		.name = "no EPTP bit 7, leaf read-only",
-+		.eptp_sss = false, .leaf_writable = false, .leaf_sss = true,
-+		.pde_writable = true,
-+		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ | EPT_VIOLATION_PROT_EXEC,
-+		/* Bit 14 is undefined without EPTP bit 7. */
-+		.qual_ignore = EPT_VIOLATION_SSS_PAGE,
-+	},
-+	{
-+		.name = "no EPTP bit 7, leaf writable",
-+		.eptp_sss = false, .leaf_writable = true, .leaf_sss = true,
-+		.pde_writable = true,
-+	},
-+};
-+
-+static void l2_guest_code(void)
-+{
-+	/* The CALL pushes to and the RET pops from the shadow stack. */
-+	asm volatile("call 1f\n\t"
-+		     "jmp 2f\n\t"
-+		     "1: ret\n\t"
-+		     "2:" ::: "memory");
-+	vmcall();
-+}
-+
-+static void l1_guest_code(struct vmx_pages *vmx, u64 eptp_sss, u64 qual,
-+			  u64 qual_ignore)
-+{
-+	u64 actual;
-+
-+	prepare_for_vmx_operation(vmx);
-+	load_vmcs(vmx);
-+	prepare_vmcs(vmx, l2_guest_code);
-+
-+	if (eptp_sss)
-+		vmwrite(EPT_POINTER, vmread(EPT_POINTER) | VMX_EPTP_SSS);
-+
-+	/* CR4.CET requires CR0.WP. */
-+	vmwrite(GUEST_CR0, vmread(GUEST_CR0) | X86_CR0_WP);
-+	vmwrite(GUEST_CR4, vmread(GUEST_CR4) | X86_CR4_CET);
-+	vmwrite(GUEST_S_CET, CET_SHSTK_EN);
-+	vmwrite(GUEST_SSP, SS_GVA + PAGE_SIZE);
-+	vmwrite(GUEST_INTR_SSP_TABLE, 0);
-+	vmwrite(VM_ENTRY_CONTROLS, vmread(VM_ENTRY_CONTROLS) | VM_ENTRY_LOAD_CET_STATE);
-+	vmwrite(HOST_S_CET, 0);
-+	vmwrite(HOST_SSP, 0);
-+	vmwrite(HOST_INTR_SSP_TABLE, 0);
-+	vmwrite(VM_EXIT_CONTROLS, vmread(VM_EXIT_CONTROLS) | VM_EXIT_LOAD_CET_STATE);
-+
-+	vmlaunch();
-+
-+	if (!qual) {
-+		__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_VMCALL,
-+			       "Expected VMCALL, got exit reason 0x%lx, qualification 0x%lx",
-+			       vmread(VM_EXIT_REASON), vmread(EXIT_QUALIFICATION));
-+		GUEST_DONE();
-+	}
-+
-+	__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_EPT_VIOLATION,
-+		       "Expected EPT violation, got exit reason 0x%lx",
-+		       vmread(VM_EXIT_REASON));
-+
-+	/* The CALL pushes the return address just below the top of the page. */
-+	__GUEST_ASSERT(vmread(GUEST_PHYSICAL_ADDRESS) == SS_L2_GPA + PAGE_SIZE - 8,
-+		       "Expected GPA 0x%llx, got 0x%lx", SS_L2_GPA + PAGE_SIZE - 8,
-+		       vmread(GUEST_PHYSICAL_ADDRESS));
-+
-+	actual = vmread(EXIT_QUALIFICATION) & ~(QUAL_IGNORE | qual_ignore);
-+	__GUEST_ASSERT(actual == qual, "Expected qualification 0x%lx, got 0x%lx",
-+		       qual, actual);
-+	GUEST_DONE();
-+}
-+
-+static void run_test(const struct sss_test *t)
-+{
-+	struct kvm_mmu *ept;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	gva_t vmx_gva;
-+	struct ucall uc;
-+	gpa_t ss_gpa;
-+	u64 *pte;
-+
-+	pr_info("%s\n", t->name);
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, l1_guest_code);
-+	vm_enable_tdp(vm);
-+	vcpu_alloc_vmx(vm, &vmx_gva);
-+	ept = &vm->stage2_mmu;
-+
-+	/*
-+	 * Map the shadow-stack page into L2's (and L1's) page tables as a
-+	 * supervisor shadow-stack page: read-only and dirty.
-+	 */
-+	ss_gpa = vm_phy_page_alloc(vm, MEM_REGION_DATA);
-+	virt_pg_map(vm, SS_GVA, SS_L2_GPA);
-+	pte = vm_get_pte(vm, SS_GVA);
-+	*pte &= ~(PTE_WRITABLE_MASK(&vm->mmu) | PTE_USER_MASK(&vm->mmu));
-+	*pte |= PTE_DIRTY_MASK(&vm->mmu);
-+
-+	tdp_identity_map_default_memslots(vm);
-+	tdp_map(vm, SS_L2_GPA, ss_gpa, PAGE_SIZE);
-+
-+	pte = tdp_get_pte(vm, SS_L2_GPA);
-+	if (!t->leaf_writable)
-+		*pte &= ~PTE_WRITABLE_MASK(ept);
-+	if (t->leaf_sss)
-+		*pte |= EPT_SSS_PAGE;
-+
-+	if (!t->pde_writable) {
-+		pte = __tdp_get_pte(vm, SS_L2_GPA, PG_LEVEL_2M);
-+		*pte &= ~PTE_WRITABLE_MASK(ept);
-+	}
-+
-+	vcpu_args_set(vcpu, 4, vmx_gva, (u64)t->eptp_sss, t->qual, t->qual_ignore);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	int i;
-+
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SHSTK));
-+	TEST_REQUIRE(kvm_cpu_has_ept());
-+	TEST_REQUIRE(kvm_get_feature_msr(MSR_IA32_VMX_EPT_VPID_CAP) &
-+		     VMX_EPT_VPID_CAP_SSS);
-+
-+	for (i = 0; i < ARRAY_SIZE(tests); i++)
-+		run_test(&tests[i]);
-+
-+	return 0;
-+}
+  - hfs_brec_insert(): updating the parent key (brec.c:151) and reading
+    the index key from the new node after a split (brec.c:169);
+  - hfs_brec_update_parent(): brec.c:467 and brec.c:479.
 
--- 
-2.53.0
+Then __hfs_brec_find() compares fd->key against fd->search_key, and
+hfsplus_strcmp() trusts the name length of fd->search_key as well.
+During a node split, the first record of the new node has been moved
+from the old node and has not necessarily passed through
+hfs_brec_keylen(). So I think a crafted attributes tree with a
+setxattr that triggers a split could reach the same out-of-bounds read
+via fd->search_key.
 
+Could you please move the name length validation into a small helper
+and call it from both hfs_brec_keylen() and hfs_bnode_read_key()?
+
+Please also note that Ozgun Kultekin's series ("hfs/hfsplus: pass
+the key buffer size to hfs_bnode_read_key()") is changing
+hfs_bnode_read_key() right now. It would be easier to rebase v2 on top
+of that series.
+
+Finally, could you please share the reproducer (or the crafted image)?
+It would be useful for checking v2 and for regression testing.
+
+Thanks,
+Slava.
