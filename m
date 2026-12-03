@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279392;
-	b=u/QJx/2/L2jQm35SxSSR8ZrMjOWRzj0ClYWNH77vh0bX7/odRvDuIxK/DdOk/iiLYTGI
-	 JqM5b6v/WZKV8LbiJuKPDbq4h6C9+9m+KCYcjxeujtokVph081GQVNmj97+uk0IlrHLKd
-	 Hj8RBtNssAAi4WNM5r1Ypityoh0WOzVgam0kczC1/ii3Z8i3LE52jCzlUm1bUW9I4i+mC
-	 226nSYeNA7nIqVFBcGRSmRkxzCUY8LxQ7HBy4rNfLt4H8UgPLs5C+a0RE5sVn9qfVhUDf
-	 2xkYxRUPDtM2KN9yq2rUrUjdkCKQ025tJZqQ4etdKaASmS4FdGaKEqm9glQtUMx/qOg==
+	t=1796279395;
+	b=nE/Y/w/4pxb3Qp+C/w58LDx59vWnziCYscrunbAU0nkGtvGRP+XgU4S87D8hvKOBklyX
+	 vbveXgrpR809PgYZUVAU7ZmfIRn1BsyibpEC8e2YjX4ZFWtv4zKU44U17kRkpwVhKOwGH
+	 E8zF1lCi7/UIpfOPQ+KlUFScXcbjjYj8BSWpxrFdGbNtjlBAlHIDdbLb1qqJ1XQwgN0Uc
+	 gArq7bPK49ZC6L3c/7qY23hFF3nPUTsjyDAWf9xuNhkqs3qCUxT3ZIMOX1NK9RwuUSW2B
+	 4zo9NUGK4BK9NB1hax2AHOqyToCO+IF8y6AssligAsppS5GKIA5NLz/l1swmqslxFTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279395;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tjrtLV41OvAWP4ovG//rlgmAKkHswDYFXA93luwTKFM=;
-	b=FukxmhBXXsnfnpyudOPP16bQb2mdoDLFyjeqXVVZ6YzJzeg+rpRU5fPmE94EPSaDZBPi
-	 Fv1HJhOAQTrg5OQAx9cDRfabO/4856QNKbdutSbhj4T+cit9iy5iixRF5uVhMtoQa/a3u
-	 ee0UQ3aEYdLBy281FgkGqerixQvJhBQN9Zdw+PyE7Heec0PBNZywKDgWli/nWrqYDWBCm
-	 VVI+swdLjoejvIqLy/XZ0mFxK09ypm/Y84aGSv9xweqmaaUq1kpsCOq116h4WV0/tDZIM
-	 JsCtz7rG9y4ImNNKHKSWlYhRD0vQZnciXYgHVzmMcbwg2lEAEw4sc/JXwYkJFHzNchQ==
+	bh=nPmQwSoOx0gLsiw7YEhcsf9iIYAGmWLIJHzYXpGWnfo=;
+	b=Ykj7GyELEkb/5KUTumk+r9N6MT8QtMSIXBRTuzUo79Wzba+2Bt2Cwev3i0g8oeSFM2ya
+	 K5Bkp1NkTQRnVwihGx2OOK2XZcqfBxN164fYArP3wS+LRjHLxLMWMQ6jKytvym1jfVrFC
+	 x6xa/GGbjNh7jC+cSExcO92lKb9pmSpzQrt0U4bEJKfA9Rf7YHtLeqMSd4fHJcJOidrY3
+	 dvwKHag2tuinYACQ8MCPx6f5CXJWxGizE/nHZqmaWMDipdZY1JzbDOOQmlY4i2f9oAv7y
+	 jANzsueAkcZZuU3qes6xRmZAUNAVohLqCJHagmMokDRkMbNsYXp4yYpODqFL2/m15oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP3bgAEl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRNXjcl5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC933606A322;
-	Thu,  3 Dec 2026 06:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801EA606A697;
+	Thu,  3 Dec 2026 06:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP3bgAEl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C514B1F000C1;
-	Thu,  3 Dec 2026 06:29:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRNXjcl5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA47E1F000C1;
+	Thu,  3 Dec 2026 06:29:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279392;
-	bh=tjrtLV41OvAWP4ovG//rlgmAKkHswDYFXA93luwTKFM=;
+	s=k20260515; t=1796279395;
+	bh=nPmQwSoOx0gLsiw7YEhcsf9iIYAGmWLIJHzYXpGWnfo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OP3bgAElTCC1wmMPC9ZlbO45zWj7lsXji1VL3drEcj/zPpagFFZgoWLxja4+KWeMH
-	 FQV2UOtYOW7CiktHpFl5QtesVKPpuLzSHLq3bHIujhfNyvaBi3vPQz3+HDSCepjoGh
-	 orulLLfBF1URWzJbHQBTuRqX2Cg87xomIdzO4XwfrailhRv3zwuv0Dsh16ICWCQYny
-	 YMutqUU+pa2HvkkvZtcKPTUBXmUsoXJqbBBfqn5MF+uGnpXUGoXFC8MiMmf49gAVxq
-	 ewkvS+D9wZpM4gfYuO1kUvMCtrd8n6OCc80xOUEj5M9hQfyp3wldeL6gZxx7nV6XVP
-	 7+1bgnxl0GFNw==
-Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
- broadcast mode"
+	b=HRNXjcl53fTM8zHpt7sg482kaX2nMmp3kx9U32oAwvxd3H+N1bGjbxS+615p7Wro8
+	 ZLoEnow6qeux/4GK6ZI1KOy5CfOyzdxuL6qrXfUO3DpbnswC4H8b4ulzMKIh43SP52
+	 WeL42QYC7jPUavkEC0+QGVMQ5O2umwB9GLnftgfIVa0ZK9/8cL8zJsExAe0ICEnhnu
+	 vbu7lML6KhiIEUgimHrCKzLNIQhmB4Zy6aZkimBoy+Woej34eXfQOcDOpb9DqV0dTQ
+	 V/GqTpSgNiut1r8CeD9ljyAMLJ0v5OrgP6fAGrZso/WDKvv619eqURrl7xvP2+4IRl
+	 ZeNVxS0XKqVlw==
+Subject: Re: [PATCH net v2 3/3] selftests: bonding: add recovery updelay test
+ for broadcast mode
 From: netdev-bot+sashiko@kernel.org
 To: hangbin.liu@linux.dev
 Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
  tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
  jiangjiehua1@huawei.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 06:29:51 +0000
-Message-ID: <179627939130.3146.1019948269668529702@kernel.org>
-In-Reply-To: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
-References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 06:29:54 +0000
+Message-ID: <179627939427.3146.1212423331497238818@kernel.org>
+In-Reply-To: <20261201-bond_broadcast_updelay-v2-3-969e1844f2c4@kylinos.cn>
+References: <20261201-bond_broadcast_updelay-v2-3-969e1844f2c4@kylinos.cn>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,130 +66,121 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Looking only at this commit: after the revert,
-  bond_set_slave_arr() publishes bond->usable_slaves for…
-- [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
+- [Low] The new mode-3 (broadcast) cases in recovery-updelay.sh cannot
+  detect a regression of the fix in commit "bonding: update slave array…
+- [Low] The commit author identity 'Hangbin Liu <hangbin.liu@linux.dev>'
+  has no matching Signed-off-by.
 
 --
 
-Revert "bonding: do not set usable_slaves for broadcast mode"
+selftests: bonding: add recovery updelay test for broadcast mode
 
-This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
-bond->usable_slaves in broadcast mode again. The goal is to let
-bond_miimon_inspect() skip updelay when no slaves are usable. The
-commit message says the follow-up patch, "bonding: update slave array
-on link change for broadcast mode", handles the stale array side.
+This commit adds broadcast mode (mode 3) to the bonding recovery updelay
+selftest. It merges the mode 1 and mode 2 scripts into a single
+recovery-updelay.sh, which loops over modes 1, 2 and 3 and a set of
+updelay values.
 
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index 042d7c75548fa..d6675e87d06b6 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-> @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
->  {
->  	struct bond_up_slave *usable, *all;
->  
-> -	all = rtnl_dereference(bond->all_slaves);
-> -	rcu_assign_pointer(bond->all_slaves, all_slaves);
-> -	kfree_rcu(all, rcu);
-> -
-> -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
-> -		kfree_rcu(usable_slaves, rcu);
-> -		return;
-> -	}
-> -
->  	usable = rtnl_dereference(bond->usable_slaves);
->  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
 [Severity: Low]
-The changelog identifies the reverted commit and carries Cc: stable,
-but there is no Fixes: trailer. This revert fixes a regression that
-45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
-bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
-no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
-pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
-broadcast mode")?
+The Author: address (hangbin.liu@linux.dev) doesn't match the only
+Signed-off-by: address (liuhangbin@kylinos.cn). checkpatch reports this
+as FROM_SIGN_OFF_MISMATCH.
 
-This matters for more than tidiness. Stable backport tooling uses
-Fixes: to decide which trees need a patch. Patch 2/3 in this series
-carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
-for broadcast mode") and depends on this revert.
+The two earlier patches in the series have the same mismatch:
+"Revert "bonding: do not set usable_slaves for broadcast mode"" and
+"bonding: update slave array on link change for broadcast mode".
 
-Suppose only the follow-up is picked for a tree that already has
-45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
-still there, so usable_slaves stays NULL. The new rebuild calls would
-then not change the ignore_updelay decision at all.
+Could the series be resent with a matching From:, or with an added
+Signed-off-by: for the author address?
 
-Could the Fixes: tag be added in the next revision?
+> diff --git a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+> similarity index 72%
+> rename from tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
+> rename to tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+> index 9d26ab4cad0b3..05edf9915cc0a 100755
+> --- a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
+> +++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+> @@ -34,12 +34,11 @@ cleanup()
+>  trap cleanup 0 1 2
+>  
+>  lag_setup_network
 
-[Severity: Medium]
-On its own, can this commit leave a stale usable_slaves array in
-broadcast mode?
+[ ... ]
 
-At this point in the series, broadcast mode rebuilds the array only in
-bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
-rebuilds it for BOND_MODE_XOR:
+> +
+> +for mode in 1 2 3; do
+> +	for delay in 0 200 500 1000 2000 5000 10000; do
+> +		test_bond_recovery mode "${mode}" miimon 100 updelay "${delay}"
+> +	done
+> +done
 
-bond_miimon_link_change() {
+[Severity: Low]
+Would the new mode 3 cases catch a regression of the follow-up fix
+"bonding: update slave array on link change for broadcast mode"?
+
+test_bond_recovery() in lag_lib.sh only checks ping before and after the
+flap:
+
+tools/testing/selftests/drivers/net/bonding/lag_lib.sh:test_bond_recovery() {
     ...
-	case BOND_MODE_XOR:
-		bond_update_slave_arr(bond, NULL);
-		break;
+	ip netns exec ${SWITCH} ip link set eth0 down
+	sleep 2
+	ip netns exec ${SWITCH} ip link set eth0 up
+	ip netns exec ${SWITCH} ip link set eth1 down
+
+	# re-verify connectivity
+	slowwait 2 ip netns exec ${CLIENT} ping ${SWITCHIP} -c 2 -W 0.1 &> /dev/null
     ...
 }
 
-bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
-only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
+Without the follow-up commit, only bond_enslave() and
+__bond_release_one() rebuild the broadcast usable_slaves array.
 
-With miimon and updelay set, bond_enslave() puts a slave that already
-has carrier into BOND_LINK_BACK:
+When updelay is non-zero, bond_enslave() puts a slave whose carrier is
+up into BOND_LINK_BACK. bond_update_slave_arr() skips slaves that fail
+bond_slave_can_tx(), so the array is built empty.
 
-	if (bond->params.updelay) {
-		bond_set_slave_link_state(new_slave,
-					  BOND_LINK_BACK,
-		...
+For broadcast mode, bond_open(), bond_miimon_link_change() and the
+NETDEV_CHANGE handler do not rebuild the array. So bond_miimon_inspect()
+always takes this branch:
 
-That means the array published at enslave time has count == 0.
-bond_miimon_inspect() then sees this on every later pass:
+drivers/net/bonding/bond_main.c:bond_miimon_inspect() {
+    ...
+		if (usable_slaves && usable_slaves->count == 0)
+			ignore_updelay = true;
+    ...
+}
 
-	if (usable_slaves && usable_slaves->count == 0)
-		ignore_updelay = true;
+In that state, updelay is skipped even while a peer slave is still
+forwarding. The recovery step still succeeds at once, so every mode 3
+case passes.
 
-Wouldn't updelay be ignored permanently here? That is the behaviour
-45fc134bcfad fixed.
+So if someone removed the case the follow-up adds to
+bond_miimon_link_change():
 
-It can also go the other way. An array built while slaves were up stays
-non-empty after every link drops. Wouldn't the first slave to recover
-still wait out the full updelay, which is the symptom this revert is
-meant to fix?
+	case BOND_MODE_XOR:
+	case BOND_MODE_BROADCAST:
+		bond_update_slave_arr(bond, NULL);
 
-The next patch, "bonding: update slave array on link change for
-broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
-to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
-bond_slave_netdev_event() and bond_open().
+none of these cases would fail. The only state they seem to catch is a
+kernel without the revert, where usable_slaves is never published for
+broadcast.
 
-Both patches carry Cc: stable, but the dependency is only stated in
-prose. Could the revert be squashed into the follow-up, or could the
-follow-up be referenced explicitly for stable? Either way, a bisect or
-a backport of only this commit would not land on the broken
-intermediate state.
+Separately, the updelay 0, 200, 500, 1000 and probably 2000 cases finish
+inside the roughly 2.3 second slowwait/ping window even when updelay is
+honoured. Only the 5000 and 10000 cases exercise the "ignore updelay
+when nothing is up" logic.
 
->  	kfree_rcu(usable, rcu);
-> +
-> +	all = rtnl_dereference(bond->all_slaves);
-> +	rcu_assign_pointer(bond->all_slaves, all_slaves);
-> +	kfree_rcu(all, rcu);
->  }
+Could the test also check that updelay still applies while another slave
+is up, for example by reading the slave link state or measuring timing?
+That would cover both directions described in the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bond_broadcast_updelay-v2-0-969e1844f2c4%40kylinos.cn
