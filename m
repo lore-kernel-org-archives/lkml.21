@@ -1,89 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294145;
-	b=h/lLv9FTAvd3h/VgF5WLRquY3wLwMsytBEtC4oAGGKIoqzrKsLUlEWVOQeuFwlJUt507
-	 3cpfvCE0+AGrIXVaNr0mKgZoOTn5BuxTd5mWbtI3IjxcRRmnX32AWe9fK/WdMpjRGZL0y
-	 CaFj+J3OSrNaNKXgthl9xrsQzv+WxZsVhj7e3DG3mxRE217WsRMTWK+CpnMoR1CUEeLmP
-	 HcQZ79RKlPSEJjqSRdezu09qE1XgLHyVVhGaenxuAp2gHFkP7AglAkKojJB0mEWGkG7jY
-	 KHGK+X7eJ8x2tmQCgo8lPtPAKW2qU98QTHLNgAFhZpF4gLvyzpsBoAV6mEXUu+ev9mQ==
+	t=1796294160;
+	b=xWuFcibSQRIb/VYfCv9vCKUkNeNauY9LdHwplnGsQ8eM3akHgNiI5Jo29UF996qUtsHe
+	 V+7oclUykpnHDqFCdaPgxysFYIfF2IsJFwTXav4HJupsvtor0RcsSCvDxZuWN7uq6MADJ
+	 MfHZPM0GgCukGj+jbxBEoEHY50dzDSY24hZzsvLzhvnG2CY1dpDq/QqfBtARlBg5ywn0/
+	 EOTVCFe4iF2C37RI3iFDkKSJYmJIHY+pzeWDYDxsKon+e9NnyidZ8dpp+mCfeFL5LbgQd
+	 84SjfhM8EwxcQerhaLhr2Um/vVjgzPpRFRyi4GtzX6yDcXHi08QIL7qb4ZQK3FX3Fag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294145;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-	b=Pkvty+DhXa7BGEb+hbTJ1IGw9rXfUYddNJOIcFLYtiQsRekiHlzUxZWWjIxottSkCn2K
-	 rU9L71m1Uj70PuF5ufp8sR1VEKa4bFNFf84hm7HIB4R2aVbGCBlPwFY+4nhI2ZueaXDnc
-	 2QV31kkA2WvdW5Mqfb/ki1tsbFt3IXK89aLc6o9A/VG5PQDV0n+CkPQ7AiW5uKAZRx6i1
-	 30kVS9JI9/hjAtnJkSJF8uNBI2QY4ZxjGD6crEfZz78+pti39hpP45mqPCVP82BZEaL2y
-	 FUVKc1sQJZFEsR9ujisO8V+MlOjxe+hSuewY43uHd0ZDlI1YOev0dBKdqjHJhLa2AcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294160;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=vgrWGh1Nm0gRIcOT4sVAdTnUBzOwg8lQZTXB/4Z1VMQ=;
+	b=jr5VdM+s+VRuJh+rT3HEpIVrnVvh7HrvV3vSr/NbNb0V0dcWXyjhDmtIirXt/Uvglp2Y
+	 s9Py35pRio2n+ZOyu72P8PleFJgBAJS1uOZEPqSmt5GDSl2JaGy0m85WCuUW1mybZl9DP
+	 VfWfikO3PwlfPoKU/aNfLpKMgEfCWmnfVriXjqAuul0bc1sjpEmeJOq6flAPJDGWupEX6
+	 bGOpG2gmKHWhHIyvk+PrduHKE0IbhiztJEsXZrEI9ywpkOfyTOxDYlLBUq3ULZ0fNsJ13
+	 hzpqeYVqSiTbWCLP7BeLbV/JFMLnUxnBzFDOWIXpxHD9eTsv57chiGeHVrQgiTWqJWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XZeiyFcP;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HhmE1CdL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QWmjtuiK;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB736606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB736606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E46606A335
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53E46606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XZeiyFcP
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so12067950f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:35:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HhmE1CdL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QWmjtuiK
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGBKv1683718
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 10:35:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	vgrWGh1Nm0gRIcOT4sVAdTnUBzOwg8lQZTXB/4Z1VMQ=; b=HhmE1CdLytLZ9Hsb
+	NWjZtVd7I7mWBEvx8e5l00CKHKurg19LQBFFkPK1IIWg7Am0U1czhv24OYfTwSFd
+	T6z8vpN/YwJ2u0pox/fTV2a9GLX+mEJeNJr2o/umi48qPahzKxQfUZMujHT9ImRc
+	xyWWZmpqi+VMg9aMfTntPDgdP9qnDbWZYnuET5eA7gHKrSw+O17+WXNkoV/reNjE
+	ZjdA7aAT0ym9YJKdTTPxIfgcuKyxiIRUQNE4oZaUwjqrBt6UuLZ26J5IJkLh9nj/
+	HqUfsByVxCC8NXUWI1mWuwQ9IfJDiA92PkRMKrA6QwOZEWRUHNx9Nn9MBBv4tZZi
+	Fu5mgw==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6dur408-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:35:59 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0f5721453so62496355ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:35:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796294143; x=1796898943; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-        b=XZeiyFcPwbdapTRP1MxYGe/oHPt8Y8EfrHgXRr1108nApKuKt2HoLMpNUPp5QOiErB
-         FpJDI4oYITPCvE7HBbgjxPp6lxq8CwPycbROryE+WhGnva8GoYi/vn7DEulGB+l621Th
-         SwN4k05FG2u7wzai65+fGVoypfy0/TSU1pKDbAvzz8ALBkxTgivJmUVpL9zuIryzA+ob
-         bbLkqUA5BTUyCVVVnWtq5HvISUMxrE8WxqjPO3d9Pwq8ENC5shyQ/zmHX8ZOgdfJc/49
-         7BzITRQtEfjsB+ttbqhcTJZxK6E8Y55H0J8IfPQJbR0Om+8cxU8GVx9j0qzzCvFZJLVF
-         tm7w==
+        d=oss.qualcomm.com; s=google; t=1796294158; x=1796898958; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vgrWGh1Nm0gRIcOT4sVAdTnUBzOwg8lQZTXB/4Z1VMQ=;
+        b=QWmjtuiK2t2n/CzZBi8Kdz0rFHDmUTYMC0R+0Gh4N2FYZTnTCf8UD190lDmUm7aesd
+         8l3IWO7yDotQIIDNKW8lljk2mJ2GymEJCf9fYUh6+nnsfUCz8PQnneTh7vkgEi6wh26I
+         ZZrBXEZ+2Uocebs2hWI06YRfBk9UtcR1c1ChoTR6kT8ZvXa6bXJKvoOXniuAt9Fa2jYI
+         lyMQ+lXa1hibPjM1wDiRQ8FwThJK2hP6QLw91cQO3Yfpa/nDGEaFOsVfIIDgeZcIP7Al
+         coy7bUAtRIL3Gl+tmcjv5e6yLk5PDveefKzl12MyYbc1phrdsSCYJLjn2t3/9hsVjfKM
+         dFHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294143; x=1796898943;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-        b=TcVDEjTj2mrjKU3dQRn/59VbCztorr/kNLsvrSBSVRQZtRLrTPRh1I7Rmft1p/mDYg
-         s9upDv5t7/4L49RbwSWyhaI9kpG6540Q0xvz3YCJekFu/YNcB0y78giPanLAF38ub/Es
-         oz/MEotueBOy/6zcsix5neaH5G7daqlmSvyuW5Jv/f7sRidvkzc57z+KYDGT8BXaLvHj
-         gCcivxQzYdzlMokustDAV0D0CmW2qjtEubZDFKmhQnS1DNzfGqv50aHtUTvGlUhefoTQ
-         T8zY8/NGMybWrEueALMbGOPhcrTRudIrKVc33myAXWCwOevWiMx+4AVGGcdvFiZP/5rX
-         wMMA==
-X-Forwarded-Encrypted: i=1; AL+hErFku55e1pKFnlqjfMpXKCEDcu7KN0AvVVeeYMtTNoUthZpyEWkjCfQbKYjgW3PjaN/ijl/exqhbmTRVRiI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81o7wuIkcQT1Cp0ZECtW8OIWvk1PjT/F737RbpQ+oGX9v7aIz+
-	yxE1U7qUchCGhwiotfk56hEfcXh8qPKffvseTadgtAxfrro5xYCO68fmwUXA5J+khfo=
-X-Gm-Gg: AZFdTZffGTzvNS2Rk+vUR97wrm1dLwJaCQYPhwUq4wgr2F9SQfq8fBDxQys1cQ1Aws1
-	WoFzgwoiKwwqDJ5sbGpEOgs3SLTsu77a1PxQk3bxoREnNbzSyirBjjyNBtzdCy9mOlKtFzziSkI
-	iy5iBHEDfO3s9h1hwN6LpOIstI1ZjJEj1GPQbCAC42aSgf/DszcOcXNW2qWdbwYzs6HNB5UfJAi
-	zYM525IRIjBUdr60qTP2SJdCTFwbnW+efJzQw/NgwdHoGMxlkLWjppwMd0YEKVz6dKuXuSfnKYW
-	E3lgc1eHxjYYyw3XrvFBnP/bFAFiYZ9OiKH4nJ5bWTJPg0BLANg0BYZjs2u5f8L3hhofXwWwzBZ
-	u/oEAy3gQQxl2qaofEBOVRD90vq+1K9bUFKKrTaj+ezcaXuk108zK/IjXZX6Rjjb+xH+CeorUMQ
-	a/tYuxIP6AhLM/QOjBKCF4xB8MeLSKXbQAHxjodqAAVvGcxjSkiA7tA5WX694KP/GkDtdXH2C9R
-	Pw7ZHUhIZZmicveJIrhLl92XY2JcWCD4RCgRTFJ3RELZnX6QBzbDerKr7Y7MSHd11nRnTjM31bX
-	dgqMmBenqGNMH+PHFkCgog3mMNGodUPeW2IhnBknsvACUsvNjbaKJ8Ko1UVRoZaAXY2mRYFiBxC
-	O3Bgs5Xc=
-X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr726321265e9.5.1796294143080;
-        Thu, 03 Dec 2026 02:35:43 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm70252125e9.2.2026.12.03.02.35.42
+        d=1e100.net; s=20260707; t=1796294158; x=1796898958;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vgrWGh1Nm0gRIcOT4sVAdTnUBzOwg8lQZTXB/4Z1VMQ=;
+        b=Lf0pnN4cQVLRA08M5O8sjZ7v+WSNJok9yPgX2zBRr9lUcYosvDgsMscZmexG25rICh
+         2XyQC6DzBavpIolUOJAEDnoG7nrDYDOcCOfG3AQxHJMLd0upblRaZ8FrztlCD6O0bGjF
+         HL7VNJGtNPQEmYbGJqp1Yy/oyVS0vVJZIrmtbHkqlMHV8FHihKJ4uLasEVlroJGP8M16
+         CSpHTAP6wmpGoEWHkhzYT/kn5l+xolejZdoWy1aEQUDmKuLhWRDybfcMpKUcVU8JOCWj
+         z/LQjEtVxe70/qTE82F5x81nDX8aDQSd6gTDV7+VYiQys2wpd/CCe0GEse8SlP+MlPFb
+         qsLA==
+X-Forwarded-Encrypted: i=1; AL+hErEUOv7taDFQbCOH6n+i77Yhe0rkwNdr8Bas9nvGHuborC2K9AxlZ9ADmzyn2Fee8Otb55JHEKx2VsvRUlA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xKAd43nM0s8gI7Eee284BL3j41WhKNN0J1SN0kfdNAuS9N2Ec
+	LCgGZ5ufXEQYv3hZYb9JPN8iuT+aoDt9Fuf1fKjIyvEHS/LCG5k66HxwFnK4kcQiOfv6GLXOkc1
+	J1MB6gWgouxciGZixnQmzsctZ7yiLvJgU0gbT8XdAYSDzcozi/zEdeiNiSvTa7VWeTbQ=
+X-Gm-Gg: AZFdTZdQnX6SbUy41m28anFpfTAhDr6psxGzCdDkXDaKr406bz06ATaw3lOZ597xJMk
+	53Lf/4QIulpvRABaR4908SDrd6og1t8abbLLYR9jKQJ5fjA9EzEDod9CDMOrnSIjY373XoYMpqx
+	4TUjCD4Cw9h4/ysWZQd4X8p4fMHEDMUfRKgSxuC+Expxsv42c+M0aCw4iDPNB4+2GCRx3fR9m2E
+	4UVMUBgXM0Y7PdWjdXTO0VP0iWvfBu82qN6xQS+z+I0KJRlkIUfOBlmdUv6sp9+0XSHSalwSwhi
+	8E3Y1693vqDyZE56yc7dMc8GjKlQDM8aM0ORaOfAfJE0Fr7o5Ou4/Ub4ebeE75UZNQqN/2vCLmz
+	xw8UTTPERsJFV6cEpxFiHmuQ3HAwH9MQQDC7G4VRUZOitkuKjY+7GNgvtpCOFf/5FJsxp1YZphJ
+	Q2
+X-Received: by 2002:a17:902:cf0a:b0:2f1:6255:589e with SMTP id d9443c01a7336-2f162555ab5mr89016985ad.27.1796294158269;
+        Thu, 03 Dec 2026 02:35:58 -0800 (PST)
+X-Received: by 2002:a17:902:cf0a:b0:2f1:6255:589e with SMTP id d9443c01a7336-2f162555ab5mr89016715ad.27.1796294157741;
+        Thu, 03 Dec 2026 02:35:57 -0800 (PST)
+Received: from [10.218.31.111] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0bc695f31sm160536525ad.49.2026.12.03.02.35.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:35:42 -0800 (PST)
-Message-ID: <13d4ebe3-6ccb-414d-8401-93411077b71a@linaro.org>
-Date: Thu, 3 Dec 2026 11:35:41 +0100
+        Thu, 03 Dec 2026 02:35:56 -0800 (PST)
+Message-ID: <05aae74e-ee93-40db-91b1-a46319d0351f@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 16:05:51 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,195 +115,175 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 3/5] drm/panel: lg-sw43408: split enable/disable from
- prepare/unprepare
-To: david@ixit.cz, Abel Vesa <abelvesa@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
- <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
+Subject: Re: [PATCH 1/2] dt-bindings: mmc: sdhci-msm: Document bindings for
+ Nord SDCC
+From: Anjana Hari <anjana.hari@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Adrian Hunter <adrian.hunter@intel.com>, linux-arm-msm@vger.kernel.org,
+        linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Shazad Hussain <shazad.hussain@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Nitin Rawat <nitin.rawat@oss.qualcomm.com>,
+        Ram Gupta <ram.gupta@oss.qualcomm.com>
+References: <20261102-sdcc_scmi-v1-0-244dbd893051@oss.qualcomm.com>
+ <20261102-sdcc_scmi-v1-1-244dbd893051@oss.qualcomm.com>
+ <20261104-sticky-perch-from-sirius-d3ebb3@quoll>
+ <90ad258b-00f3-45b2-bf7d-5865a9d66258@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <90ad258b-00f3-45b2-bf7d-5865a9d66258@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: iQrt8_TAKG5qmoBKYORAzB08xOTOHWZv
+X-Proofpoint-ORIG-GUID: iQrt8_TAKG5qmoBKYORAzB08xOTOHWZv
+X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b11460f cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=P-IC7800AAAA:8 a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=BntnSAYOUdLHH6-3uYwA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
+ a=d3PnA9EDa4IxuAV0gXij:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfXyH4UUe5dBLgg
+ oLB9LzvZeKLMeC5PjTfMFLU6FAKG6ESvVmaXWluJy6TnM/IlPW275E+kYswFaua/TSDh9rX6moc
+ HYfBUnLVYrb/Rak34chNPmAGi+gyVgd154/odd459bEDK03+U4Yu3B83c+OMbzu9lrS+3VHihnh
+ 2GhrNpX3TP5fYf8fmorGXsuubeFS7JwHvmTm2de8hQjeLmCAJYWQizakRysxWqKt4ZK+n32Vp6k
+ oNeKknzCX7HnJsKhbCuVvXijH6BuYLLNGULTHpAc+/K1JT2ZCFtUFAWVRggY7jKo9qG9kaidPL/
+ yPryNB+qSBvo94iHIATLvvoHOMtP+71m1rTQTueYgkLQWPZjDPByg/fWdLWJTPKQM/AUCRiTAk6
+ keGok87s4stXlg0qv0eWCXRHdK4dGizIAHGnei7KJPCGv71T5LWN8INzWJ6s65krSQpCreYoLda
+ ZPK1mJCmfRx2Xp6g9bg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX99wEEfI15zo4
+ 1OL8Dzjpj5dfhBTBmx1dT01uVQJ6oeuvfRrwpP5Q47QeRwmXfLC7jJBborZ7Tb6KTPu1rvHA4zP
+ Gsv9o/ZwH8x97//zfXPMbBdsplDbI68=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030042
 
-On 11/25/26 14:08, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
+
+
+On 11/6/2026 4:06 PM, Anjana Hari wrote:
 > 
-> Separate display blanking (enable/disable) from panel power sequencing
-> (prepare/unprepare), matching DRM panel conventions and other SDM845
-> AMOLED panel drivers:
 > 
-> - Move MIPI_DCS_SET_DISPLAY_OFF, MIPI_DCS_ENTER_SLEEP_MODE, and the
->    100 ms sleep into sw43408_disable(), leaving sw43408_unprepare() to
->    handle panel power-down.
-> - Move MIPI_DCS_SET_DISPLAY_ON and the 50 ms delay into sw43408_enable().
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->   drivers/gpu/drm/panel/panel-lg-sw43408.c | 32 +++++++++++++++++++++++---------
->   1 file changed, 23 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-sw43408.c b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> index 7f7d7b6b17f61..7123ad18744cf 100644
-> --- a/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> +++ b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> @@ -38,33 +38,38 @@ struct sw43408_panel {
->   	struct drm_dsc_config dsc;
->   };
->   
->   static inline struct sw43408_panel *to_panel_info(struct drm_panel *panel)
->   {
->   	return container_of(panel, struct sw43408_panel, base);
->   }
->   
-> -static int sw43408_unprepare(struct drm_panel *panel)
-> +static int sw43408_disable(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> -	int ret;
->   
->   	mipi_dsi_dcs_set_display_off_multi(&ctx);
->   
->   	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
->   
->   	mipi_dsi_msleep(&ctx, 100);
->   
-> -	gpiod_set_value(sw43408->reset_gpio, 1);
-> +	return ctx.accum_err;
-> +}
-> +
-> +static int sw43408_unprepare(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   
-> -	ret = regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies), sw43408->supplies);
-> +	gpiod_set_value(sw43408->reset_gpio, 1);
->   
-> -	return ret ? : ctx.accum_err;
-> +	return regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies),
-> +				      sw43408->supplies);
->   }
->   
->   static int sw43408_program(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
->   	struct drm_dsc_picture_parameter_set pps;
->   
-> @@ -97,20 +102,16 @@ static int sw43408_program(struct drm_panel *panel)
->   			       0x00, 0x00, 0x00, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x16, 0x16);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xcb, 0x80, 0x5c, 0x07, 0x03, 0x28);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xc0, 0x02, 0x02, 0x0f);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0x55, 0x04, 0x61, 0xdb, 0x04, 0x70, 0xdb);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xb0, 0xca);
->   
-> -	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> -
-> -	mipi_dsi_msleep(&ctx, 50);
-> -
->   	sw43408->link->mode_flags &= ~MIPI_DSI_MODE_LPM;
->   
->   	drm_dsc_pps_payload_pack(&pps, sw43408->link->dsc);
->   
->   	mipi_dsi_picture_parameter_set_multi(&ctx, &pps);
->   
->   	sw43408->link->mode_flags |= MIPI_DSI_MODE_LPM;
->   
-> @@ -119,16 +120,27 @@ static int sw43408_program(struct drm_panel *panel)
->   	 * PPS 1 if pps_identifier is 0
->   	 * PPS 2 if pps_identifier is 1
->   	 */
->   	mipi_dsi_compression_mode_ext_multi(&ctx, true,
->   					    MIPI_DSI_COMPRESSION_DSC, 1);
->   	return ctx.accum_err;
->   }
->   
-> +static int sw43408_enable(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
-> +	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> +
-> +	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> +	mipi_dsi_msleep(&ctx, 50);
-> +
-> +	return ctx.accum_err;
-> +}
-> +
->   static void sw43408_reset(struct sw43408_panel *ctx)
->   {
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
->   	gpiod_set_value(ctx->reset_gpio, 1);
->   	usleep_range(1000, 2000);
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
-> @@ -217,18 +229,20 @@ static int sw43408_backlight_init(struct sw43408_panel *ctx)
->   	if (IS_ERR(ctx->base.backlight))
->   		return dev_err_probe(dev, PTR_ERR(ctx->base.backlight),
->   				     "Failed to create backlight\n");
->   
->   	return 0;
->   }
->   
->   static const struct drm_panel_funcs sw43408_funcs = {
-> +	.disable = sw43408_disable,
->   	.unprepare = sw43408_unprepare,
->   	.prepare = sw43408_prepare,
-> +	.enable = sw43408_enable,
->   	.get_modes = sw43408_get_modes,
->   };
->   
->   static const struct of_device_id sw43408_of_match[] = {
->   	{ .compatible = "lg,sw43408", }, /* legacy */
->   	{ .compatible = "lg,sw43408-lh546wf1-ed01", },
->   	{ /* sentinel */ }
->   };
+> On 11/4/2026 7:28 PM, Krzysztof Kozlowski wrote:
+>> On Mon, Nov 02, 2026 at 07:33:41PM +0530, Anjana Hari wrote:
+>>> Add Device Tree binding for the Nord SDHCI variant of the Qualcomm
+>>> sdhci-msm controller, where platform resources are managed by firmware
+>>> through the SCMI power protocol rather than being directly accessible
+>>> to Linux.
+>>
+>> A nit, subject: drop second/last, redundant "bindings". The
+>> "dt-bindings" prefix is already stating that these are bindings.
+>> See also:
+>> https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/ 
+>> devicetree/bindings/submitting-patches.rst#L23
+>>
+> Acked, will address in the upcoming v2 patch.>>
+>>> Unlike existing sdhci-msm variants, this binding does not require
+>>> clock, interconnect, reset, or regulator properties. Instead, platform
+>>> resource control is abstracted behind two logical power domains:
+>>>
+>>>    - "power": controls the SDCC rail power state. The kernel requests
+>>>      power-on and power-off transitions via the runtime PM framework;
+>>>      these are forwarded to firmware as SCMI power-state messages.
+>>>
+>>>    - "perf": exposes the supported clock frequencies as OPPs populated
+>>>      dynamically by the SCMI perf domain driver at probe time via the
+>>>      SCMI performance protocol. The driver selects operating points via
+>>>      dev_pm_opp_find_freq_floor() and dev_pm_opp_set_opp().
+>>>
+>>> Both domains must be listed under power-domains with their names
+>>> declared in power-domain-names.
+>>>
+>>> The compatible string "qcom,nord-sdhci" selects this variant at probe
+>>> time and causes the driver to attach the two power domains via
+>>> dev_pm_domain_attach_list() with PD_FLAG_DEV_LINK_ON, ensuring correct
+>>> suspend/resume ordering between the SDCC controller and the firmware
+>>> power domain devices.
+>>
+>> Do not describe driver. How is it exactly relevant here for the hardware
+>> description?
+>>
+> Agreed, will be addressed.>>
+>>> Signed-off-by: Anjana Hari <anjana.hari@oss.qualcomm.com>
+>>> ---
+>>>   .../devicetree/bindings/mmc/qcom,nord-sdhci.yaml   | 89 +++++++++++ 
+>>> +++++++++++
+>>>   1 file changed, 89 insertions(+)
+>>>
+>>> diff --git a/Documentation/devicetree/bindings/mmc/qcom,nord- 
+>>> sdhci.yaml b/Documentation/devicetree/bindings/mmc/qcom,nord-sdhci.yaml
+>>> new file mode 100644
+>>> index 000000000000..c512628617b0
+>>> --- /dev/null
+>>> +++ b/Documentation/devicetree/bindings/mmc/qcom,nord-sdhci.yaml
+>>> @@ -0,0 +1,89 @@
+>>> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+>>> +%YAML 1.2
+>>> +---
+>>> +$id: http://devicetree.org/schemas/mmc/qcom,nord-sdhci.yaml#
+>>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>>> +
+>>> +title: Qualcomm Nord SDHCI Controller
+>>> +
+>>> +maintainers:
+>>> +  - Anjana Hari <anjana.hari@oss.qualcomm.com>
+>>> +
+>>> +description:
+>>> +  SDHCI (SD Host Controller Interface) present on Qualcomm Nord SoC.
+>>> +  Clock and power resources are managed by firmware through an SCMI
+>>> +  server, so no clock entries are required in the device tree node.
+>>> +
+>>> +properties:
+>>> +  compatible:
+>>> +    const: qcom,nord-sdhci
+>>> +
+>>> +  reg:
+>>> +    maxItems: 1
+>>> +
+>>> +  reg-names:
+>>> +    items:
+>>> +      - const: hc
+>>
+>> Where is CQHCI?
+>>
+SDC4 node on Nord supports only SDIO/ SD card connectivity, hence CQHCI 
+is not present.
+>>> +
+>>> +  interrupts:
+>>> +    maxItems: 2
+>>> +
+>>> +  interrupt-names:
+>>> +    items:
+>>> +      - const: hc_irq
+>>> +      - const: pwr_irq
+>>> +
+>>> +  iommus:
+>>> +    maxItems: 1
+>>> +    description: phandle to the apps SMMU node with SID mask.
+>>
+>> Drop description
+>>
+>>> +
+>>> +  dma-coherent: true
+>>> +
+>>> +  power-domains:
+>>> +    maxItems: 2
+>>> +
+>>> +  power-domain-names:
+>>> +    items:
+>>> +      - const: power
+>>> +      - const: perf
+>>
+>> Best regards,
+>> Krzysztof
 > 
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Thanks,
-Neil
