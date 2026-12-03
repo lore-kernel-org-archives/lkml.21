@@ -1,146 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306171;
-	b=xDA9InoPIbQohcOh5GXcnj4mLLCdfjDvgna6QQ6RU4Hteg3ODA1To9Xf/tmlITGVvEBo
-	 xVWRN8X73R3yDweshju1+ZB3HHcB7xxvzHuf6RSzXS4UQNKyRPPu+DMhTYCO/arCV0dWI
-	 d/Utii3OOihP1RmFAFyXTFb80FECTi7VqWnB+up4i7hFnji0nBxo16TxhQe/7uJUWKyFv
-	 KLjp9WQVy1jl9y59h1sn4dpg5WFGyRuWO9cboAQJf0F6mlMx4G9Bp2ng6J2sQslLUNAAX
-	 4vXjqtwkIWmT0Kx6xODc/4HgXci3/VB6S3zDsNunD5Ng/9xrLRyuf7V9I13ZYdeBTFg==
+	t=1796306172;
+	b=lH1j3i3khxq5rV48yRYCwBdkkXqVJpAyBHmqE0ciV81+ArFFG70nb8I4C6Nk9KyIhQiJ
+	 DY86J5AHS9unt9A4ZUduf1nSY2dv2qfRANAZSi7pwcmcIcrmtseSAV2aDoJb3Ik0iq6Cy
+	 EG5RHJX1EdTXPInLsdcMKP50uBEuHUL8dPalME2U27iUg6fTqhPGxv0iOGGaGfMRCxhbH
+	 AY9xslQqbumPXoLMzVnbT/D3+chO/tcEbg6cH//LXtX9tGHcugcntM8JRRTFLkWlhb//R
+	 NdIfM22deoBbVDtyqUPDxQegNDkjw2HoVLKgtF/4OF8PD6DmU3N8WxRxkiY4UN/FkXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=P8gjs213wPm9AsAsan+ImixfWsy99jSbMi2Kexkg7uU=;
-	b=kEPwrfTJ5yt6dpgzSEH3jLwWp5O4Mr/LBsXSk1RFHqvdYGCJytN+rxB3kSAXnqUX9xp9
-	 U6wzUWxNLpsXS9fawgKnB63fOF3LmCZ5fry9fEea66/nJaMRLu3cdnQGWXJr4vzxDgOQP
-	 vv15/TPNhzMK67Dhx5v/kNBJSyuDSaRB5P+wZTnnyuKf3n/odm8ZEZVlUv6mzHxl/Fqpl
-	 vbR8hCY16etGAQNqgWFQGOgYaw5cQ9hYHKxGBRYEQU3Ys3GIaFZOHfD3GcRJuh7IpCERH
-	 PrSYWf6icqJcpk7MhdMjYZ7bPEnjwugoWoJgfK59Qa04z0a0F8b+kmOIY0N7NwCB5Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306172;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Ch9btgGR+zqxLCbMl5L4LoVgSWxBmuAnLEaxG1JCgbQ=;
+	b=fGRkCZvPD6CIRspyaJ5+GQZiEh3/YI7D9fcuRKubvraOsAVBpeQ/sS9bXMk92lM5N5hG
+	 4FEpMxxlUmbTlPc0OAa4pQRdn/Rk/kvGVBM3O/Wy0z6CvZ8J8J4D6YI0Th0MfuzHjxWxa
+	 cEfaAzx/4dnmBtZIk8s2jyMCUszfaW+uRn6r/U+KKaeFkWMbY3aCGMj2jTSNUHXTDOlwB
+	 z/9E8NCqmsb7k62Pkf1M6/hU47qnNNwhJTHH/2U7UdxK+vSgLSMQjObBIafZKOmYxAYFQ
+	 2aoePv0pcYnHPC0WNhgsvxJOYHauF6UHt6vWjPFsqvfMiEoNWDlJbYcgk2riXbKrzYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="b/i+ORzw";
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B29E606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:56:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B29E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3292606A33B;
+	Thu,  3 Dec 2026 13:56:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3292606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=b/i+ORzw
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1186c9e40so297785a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:56:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796306170; x=1796910970; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=P8gjs213wPm9AsAsan+ImixfWsy99jSbMi2Kexkg7uU=;
-        b=b/i+ORzwkZGJnu6upH4006nDVvtng2AO6WPJTtz84cvKbEOcPAYB8ExRY1xIKcIss0
-         EWhZJpnLf+7FwqwfUD62x5J0FeUAVR35nr5YMccXHGMsc6mmezyUciNFYod5l/dNadJt
-         NvF64lihFUm5aSNsJKgt/M1dyi05Dj6eebLpBY2UL4rTsGeXafbXeqHV7oYviNupLi2q
-         gCrUyiX0QF23+yaCdD8oT0YuVJP9D10M2eIqIXK68PpiRBF16BDvWW9MqP1zEdO738KY
-         IVsh9OeLNEXoOA6e72k1XuXEZJMArEmf0LROg/jumhz2RBJUrooGFuAqNMZNx7hpKJ0A
-         7dHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306170; x=1796910970;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=P8gjs213wPm9AsAsan+ImixfWsy99jSbMi2Kexkg7uU=;
-        b=smlsCqP/c4vk8FQyUgxlH2xF7aoT94g2l5awWh8cUNqKwCbgwx61mKpnmZUodQVtQ2
-         l9d2oqEb/sSId/hB6JbUys8om8g8Dzm5ohGks+VjfTEjWwq2bHDvaRldXZSJnEmj542d
-         aFDY7ciNEC/w4ML75A+5BsGKgCPRQ/KLA+hhnEZNAjRR20lhC9NU5KByLfznp4BIcE/5
-         mWs7IwKKSNK6MCbqHdBCGOgmG2vrHGZUKrdA0lNS9QYZbyAk/rkzgOp0vlWzn8l7aAhs
-         Q+iJHtoBE1jQXIwb6bczqEcpOPKgXv4Ia1UiumYXXqAlzN2Q0d/O0qmML6Uk/sFemzZQ
-         y6ew==
-X-Forwarded-Encrypted: i=1; AL+hErFSGt5sTPhbqBeiW/3iAy2u2oSYDATpTYXPoUvIKnfBPLH6C2wxNsFJXzltSpBnQt4WdsrWiMO7aZt7Klw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ClePTNHe2VcOjQyABJY9RJ/qJ/rRUGOzgkdJMgDWHt//HPoKx
-	5fJJ3zVkfhd8EMBMzLxbrWrQu/4KiRZUR52GP0fT45AAwaICk2z9j946uhovBVXPS64=
-X-Gm-Gg: AZFdTZebJyPHcKXLPcEoHmsQRBZA5zywtEhi9zI4Wjc+T/tsCByJ8d8Raes7nfkd+FQ
-	emEDWF/305wbUQ/lzqvzLH5iMllxQauHtNguChQ8ziUJBBmDKKDnjPRwENTasnTDRopcFS2jd2b
-	CTY/IVE0KMTgxv+mD0Nk04fODqYBPCk1mal3yyTt9qfY0ZcHBE0zoAhLUKFOHjYvcxEj1sNZEiP
-	isj0AKwwPnayt60F1egtaGQIb2M6tfuTe05no67C2klOrNT4W62onOOvw+mZRtJpuZcp2LLeWJF
-	8lVH24pBhhmZpBw/e1tgDOQvdmXG7TzFPwo9GzaWgGl/HuuiToIscBW7C7Y7akcSjn9Nj4PvslZ
-	qIQqsLN7IAqrlHqlNRl0NAr6TXWOy1oyTD3f9LMwYiz8l3PfFr2o6tigU9sb9DDpf5Ah/7jfeLo
-	2q9PW0QJMj10TZHoOqel9vi7/Xp7edasd4y6xmB0/X+bOitdaljXUwYlYpdFNO5migT+rn/l4se
-	Zl/mIkzCHD7DR244Ut+jyfog9p6InYsRDENHiHrk9AkTQTP1ua/J3esMesGPapf3BHVgBEEVPdG
-	dFQ8htkSxJZJdpv1DzLP1ivTSq03TKwHQ4qUQydtsEKy1q3k1BU4PKqeyhdnLNsQC9JA2NjBPpi
-	8cRfSXBgYgkj1+g==
-X-Received: by 2002:a05:6a21:9191:b0:3fb:1bfb:ff29 with SMTP id adf61e73a8af0-4014e74d624mr52106577637.69.1796306169610;
-        Thu, 03 Dec 2026 05:56:09 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm23807023b3a.32.2026.12.03.05.55.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 05:56:09 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v11 03/10] riscv: add common primitives for preemptible this_cpu operations
-Date: Thu,  3 Dec 2026 21:53:21 +0800
-Message-Id: <20261203135328.32990-4-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261203135328.32990-1-cuiyunhui@bytedance.com>
-References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A70D41477;
+	Thu,  3 Dec 2026 05:56:07 -0800 (PST)
+Received: from [10.164.19.62] (unknown [10.164.19.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8086A3F7D8;
+	Thu,  3 Dec 2026 05:55:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796306170; bh=ZR1u/Hwqo13TRHCguYl7U0WO7eWBgUEKIc8+lTsfyl4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uDfjz5+ODkO5acKnpXujwQlizR2EBDz0qdND36w3PXIf7vpbhlJ+kWZS9MJ6mSWMr
+	 RLjR8U1hnHHJmHwFJMnKlg7EpGENifVcn9ppiijm9HUIPbnEe+3/tqxP1RefwzYCad
+	 3MPNhG4RqBai3GFK0/9u6mon5ABNmV7WrY1pqia0=
+Message-ID: <cf57ebc4-25f8-4532-9b2b-853630c289e6@arm.com>
+Date: Thu, 3 Dec 2026 19:25:47 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -150,171 +53,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Void RMW and add-return operations need the same atomic updates, while
-exchange operations can share the AMO execution. Provide common
-primitives for these paths to avoid separate implementations of the
-same address handling and atomic instructions.
 
-Link: https://lore.kernel.org/r/20261112120928.24145d44@pumpkin
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/riscv/include/asm/percpu.h | 131 ++++++++++++++++++++++++++++++++
- 1 file changed, 131 insertions(+)
 
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index 3cd60ef18815e..a5ceedc934b54 100644
---- a/arch/riscv/include/asm/percpu.h
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -4,12 +4,15 @@
- #define __ASM_PERCPU_H
- 
- #include <linux/bits.h>
-+#include <linux/compiler.h>
- #include <linux/stringify.h>
- #include <linux/thread_info.h>
- 
- #include <asm/asm.h>
-+#include <asm/cpufeature-macros.h>
- #include <asm/current.h>
- #include <asm/gpr-num.h>
-+#include <asm/hwcap.h>
- 
- #define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
- 
-@@ -55,6 +58,134 @@
- #define __PCPU_GPRS_END(gprs)						\
- 	"sh zero, " gprs "\n"
- 
-+#define __PCPU_OP_CONTEXT()						\
-+	struct thread_info *__ti = (struct thread_info *)current;	\
-+	unsigned long __off, __addr
-+
-+#define PERCPU_8_16_GET_SHIFT(pcp)					\
-+	(((__force unsigned long)(pcp) & 0x3) * BITS_PER_BYTE)
-+#define PERCPU_8_16_GET_MASK(sz)	GENMASK((sz) - 1, 0)
-+#define PERCPU_8_16_GET_PCP32(pcp)					\
-+	((void __percpu *)((__force unsigned long)(pcp) & ~0x3UL))
-+
-+#ifdef CONFIG_AS_HAS_OPTION_ARCH
-+#define __PCPU_AMO_OPTION(isa)					\
-+	".option push\n"					\
-+	".option arch, +" isa "\n"
-+#define __PCPU_AMO_OPTION_END					\
-+	".option pop\n"
-+#else
-+#define __PCPU_AMO_OPTION(isa)
-+#define __PCPU_AMO_OPTION_END
-+#endif
-+
-+/*
-+ * Keep address generation and the AMO in one recoverable region. A real
-+ * output register is required even when the caller discards the old value,
-+ * to favor execution near the CPU for CPU-local data.
-+ */
-+#define __PERCPU_AMO(insn, isa, ret_arg, pcp_arg, val_arg)		\
-+do {									\
-+	__PCPU_OP_CONTEXT();						\
-+									\
-+	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)		\
-+		__PCPU_AMO_OPTION(isa)					\
-+		insn " %[ret], %[val], 0(%[addr])\n"			\
-+		__PCPU_AMO_OPTION_END				\
-+		__PCPU_GPRS_END("%[gprs]")				\
-+		: [gprs] "=m" (__ti->pcpu_gprs),			\
-+		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
-+		  [ret] "=&r" (ret_arg)					\
-+		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-+		  [pcp] "r" (pcp_arg), [val] "r" (val_arg)		\
-+		: "memory");						\
-+									\
-+} while (0)
-+
-+/* Generate RMW helpers returning the new value; void interfaces discard it. */
-+#define __PERCPU_AMO_OP_CASE(name, sz, sfx, op)				\
-+static __always_inline unsigned long					\
-+__percpu_##name##_amo_case_##sz(void __percpu *pcp, unsigned long val)	\
-+{									\
-+	u##sz tmp;							\
-+									\
-+	__PERCPU_AMO("amo" #name #sfx, "a", tmp, pcp, (u##sz)val);	\
-+									\
-+	tmp = tmp op val;						\
-+	return tmp;							\
-+}
-+
-+#define __PERCPU_8_16_OP_CASE(name, sz, sfx, op)			\
-+static __always_inline unsigned long					\
-+__percpu_##name##_amo_case_##sz(void __percpu *pcp, unsigned long val)	\
-+{									\
-+	__PCPU_OP_CONTEXT();						\
-+	const u32 field_mask = PERCPU_8_16_GET_MASK(sz);		\
-+	const unsigned long shift = PERCPU_8_16_GET_SHIFT(pcp);		\
-+	const u32 mask = field_mask << shift;				\
-+	const u32 val_trunc = val & field_mask;				\
-+	void __percpu *pcp32 = PERCPU_8_16_GET_PCP32(pcp);		\
-+	u32 old, new, field;						\
-+									\
-+	if (IS_ENABLED(CONFIG_RISCV_ISA_ZABHA) &&			\
-+	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA)) {	\
-+		u##sz tmp;						\
-+									\
-+		__PERCPU_AMO("amo" #name #sfx, "zabha",			\
-+			     tmp, pcp, (u##sz)val);			\
-+									\
-+		tmp = tmp op val;					\
-+		return tmp;						\
-+	}								\
-+									\
-+	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)		\
-+		"0: lr.w %[old], 0(%[addr])\n"				\
-+		"and %[field], %[old], %[mask]\n"			\
-+		"srl %[field], %[field], %[shift]\n"			\
-+		#name " %[field], %[field], %[val]\n"			\
-+		"and %[field], %[field], %[field_mask]\n"		\
-+		"sll %[field], %[field], %[shift]\n"			\
-+		"and %[new], %[old], %[inv_mask]\n"			\
-+		"or %[new], %[new], %[field]\n"				\
-+		"sc.w %[new], %[new], 0(%[addr])\n"			\
-+		"bnez %[new], 0b\n"					\
-+		__PCPU_GPRS_END("%[gprs]")				\
-+		: [gprs] "=m" (__ti->pcpu_gprs),			\
-+		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
-+		  [old] "=&r" (old), [new] "=&r" (new),			\
-+		  [field] "=&r" (field)					\
-+		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-+		  [pcp] "r" (pcp32), [mask] "r" (mask),			\
-+		  [shift] "r" (shift), [val] "r" (val_trunc),		\
-+		  [field_mask] "r" (field_mask),			\
-+		  [inv_mask] "r" (~mask)				\
-+		: "memory");						\
-+									\
-+	return (u##sz)(field >> shift);					\
-+}
-+
-+#define _pcp_wrap(op, pcp, ...)						\
-+({									\
-+	(void)op(&(pcp), __VA_ARGS__);					\
-+})
-+
-+#define _pcp_wrap_return(op, pcp, args...)				\
-+({									\
-+	__auto_type __pcp_ptr = &(pcp);					\
-+									\
-+	(TYPEOF_UNQUAL(*__pcp_ptr))op(__pcp_ptr, ##args);		\
-+})
-+
-+#undef __PERCPU_AMO
-+#undef __PERCPU_AMO_OP_CASE
-+#undef __PCPU_AMO_OPTION
-+#undef __PCPU_AMO_OPTION_END
-+#undef __PERCPU_8_16_OP_CASE
-+#undef PERCPU_8_16_GET_SHIFT
-+#undef PERCPU_8_16_GET_MASK
-+#undef PERCPU_8_16_GET_PCP32
-+#undef __PCPU_OP_CONTEXT
-+
- #include <asm-generic/percpu.h>
- 
- #endif /* __ASM_PERCPU_H */
+On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
+> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
+> the rest of the range. Consequently, the exit of the task can be delayed
+> for a while for a large range.
+> 
+> Let's fix it by checking for a fatal signal before each PMD, simply
+> breaking out of the loop. User space will never see the return value,
+> so no need to return -EINTR.
+> 
+> This has low urgency, as it only delays the exit of the task. No need to
+> CC stable.
+> 
+> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+
+Reviewed-by: Dev Jain <dev.jain@arm.com>
+
+
+>  mm/khugepaged.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> index 091e4136ba037..0495fb1a9e31c 100644
+> --- a/mm/khugepaged.c
+> +++ b/mm/khugepaged.c
+> @@ -4,6 +4,7 @@
+>  #include <linux/mm.h>
+>  #include <linux/sched.h>
+>  #include <linux/sched/mm.h>
+> +#include <linux/sched/signal.h>
+>  #include <linux/mmu_notifier.h>
+>  #include <linux/rmap.h>
+>  #include <linux/swap.h>
+> @@ -3372,6 +3373,9 @@ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
+>  	for (addr = hstart; addr < hend; addr += HPAGE_PMD_SIZE) {
+>  		enum scan_result result = SCAN_FAIL;
+>  
+> +		if (fatal_signal_pending(current))
+> +			break;
+> +
+>  		if (mmap_unlocked) {
+>  			cond_resched();
+>  			mmap_read_lock(mm);
+> 
+
