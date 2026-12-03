@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288252;
-	b=UHVxuFIS1vq4i4KpL36og8M9HPl7scn+NYgBd0719+a7gUU3MNUcVbwjVGMCsv24O76v
-	 wdhnbwMvZMZ+PV2ufH+ij26BxQRxJBNx0dMcjIzNWIWyAu5JqdH1wxd7vdCwuInnzIgcB
-	 mtlDA7HSXO/6kmJN+VBJXs6+WfDMHH9GE2fxN3kZAFATpSJPWJtnn5QaMuDigN7bX3lnh
-	 1AgcQVU5uuwHyPb4KjJaX36xODDTUCPLz5ve2GjDd8eXS5bKbVNAdASnpOWusD7zjLEYy
-	 CzHiQgfKyzoLRA75x6VKGuOfGrWMw/H/TiPSm1j2dgKXatTNcGCRFyzG6BLnuAztUmg==
+	t=1796288280;
+	b=xnsVFNv4kjzWd/JA4ggOgmUhgTqw6JWpvDUPTWRR7PZDsoWDnvbfpSf5FSSXKUVtoRhe
+	 4xIH4lTTJ/qUMAVuWewcaF5+6M2382qibWAXhZezyfJbMqxXN2PPCalyJ329vTqXAnltU
+	 qdefnX2haJphBjRqhGhNCBMiU9wY7ss+F53gX4Cq4rnxNM4cDZo7QjxP8xPfsyygkvSSb
+	 7hoqVmBXbxYC5FF2bNYphBK8Gc7vtCOvZnpRfmQLSNMc/+3YX2+BwMSKk0IkCFYYwtznE
+	 nsokAxk1Pp8Pdnzdi+65fiSOmDhy4dFtEP0NsUBkXGJTlwh9Skt45jMHvDrDPr0QYgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288252;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BhX9tfjVnj5Xwdqob1uena9CTmmAyd1+Aihh31GrZyY=;
-	b=rmLiBbBp3Ml4TQQHLRBiQzuv12EVANJWQz4h+q63M3IH56xG2rkpCSbAkp7hsUYGvYED
-	 gBXWE7JQrsQSgqrUlF8/f87QdrOZ6PvR4bMxmPmbX7JHeq9jfXxQ561IErikiRIk2LfPB
-	 iI5uqFZ1bz5YzOJqSI92Ku5vRzKAS7SSi3BQ78HgY7Nr0xiD+sQVCWk6ekW2ouNsTwSA1
-	 WUodyj4EZVEf+NWz22Os27wwWNlFrmpq8gAGlwt3KQlsfauPFYzn52l9o7FczIHENlRS+
-	 109aXPPmo5r8FAQUmdscN89hzzaVDhm4J2jM/X45IXfUTJt4USPuJv49EK4lG+7P7uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288280;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3a49wv4GO16DYQJFDB0TCI7LDUhN+oN/Y30lzZYK3/A=;
+	b=sSpD5KXJP9OW440Kw3IWHt9tP0G8EsHdCfoaWJKc8f8Yj8XCBIc8RZJt3A8hluxhoSVe
+	 oh1XNJTfLILE1QGvVyW68/UEgZLdKlgYleyhGlMK4ikiBm732DV516V1v5YrTEnIMjOf5
+	 0Ym5mJgP3FdTa/6L9Uug/BheT0IwXe+f3uuYOPFC2fe0MWnPoG0ZdfAUhdzO7P+bPFIco
+	 V0s4+vyzO4Z//svUdUBzlYILg2cXLYAsU5o+l/ztJyq3bRvzvAU55xu5m/P3k1aPf97A2
+	 52Qn2P8CUqG+z2GVdbUOw2zTdnDJrOq6x6chstjQiNnqgCr005IirxrfikfQjnmFa/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kyxz/vIk";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=MZOgTdLt;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B37606A33D;
-	Thu,  3 Dec 2026 08:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC14606A322;
+	Thu,  3 Dec 2026 08:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC14606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kyxz/vIk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5BF1F000C1;
-	Thu,  3 Dec 2026 08:57:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288252;
-	bh=BhX9tfjVnj5Xwdqob1uena9CTmmAyd1+Aihh31GrZyY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Kyxz/vIkb+3VcFDBN6/ttblab2QJq0HR0lI1N3aRGWzh001LxNg5yGPbHf9KbtXv8
-	 xWCdCLJVa6QaYP7WUE9Nyu8mqVNHBAyXkchOHe5OKrmrXW2JFQZO7EZKtkCJx90Kft
-	 hd6y8l9f9JLaYV+lOMU0diRqUVZaSMTbb0i9QzVFculzS7d2BgiYbjGBW4UdX5ryZE
-	 M6R6EwUL3o4EYHC6Fny95FrQC9It34+oFX0JhipUHpAZoeOCxhajh+KFBMhzkssiRV
-	 DslSKXAVisD2SBygO7A0DUAG39719j0woOc7wQkF0C4axREQOoBuZLvLnP+E+t2Z3M
-	 THC/Nl8eFkwcg==
-Subject: Re: [PATCH net-next v18 3/6] net: dsa: motorcomm: use GENMASK_U32()
- for mbus phy_mask
-From: netdev-bot+sashiko@kernel.org
-To: kyle.switch@motor-comm.com
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
- sijia.huang@gl-inet.com
-Date: Thu, 03 Dec 2026 08:57:30 +0000
-Message-ID: <179628825045.3146.10499037245243838808@kernel.org>
-In-Reply-To: <20261202084022.3716891-4-kyle.switch@motor-comm.com>
-References: <20261202084022.3716891-4-kyle.switch@motor-comm.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=MZOgTdLt
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B38u5yB51777053, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796288165; bh=3a49wv4GO16DYQJFDB0TCI7LDUhN+oN/Y30lzZYK3/A=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=MZOgTdLtxwr3Yom5EFCczbcJM0K4jG7Yx9B6COBSpJuJOh2Jt6FkBPSYk+/ztZtnO
+	 MisaDbRLPskJJEgdTaD09Jy90VepWb603dcHXwVX7KhoFbCs0QOJH8+w+bJgmtcfYL
+	 QXfYTce/5MH3mPjRsUGYfGGj3X5vNfNmmRbv1LrhPjaxSSHiPLMXcH5/lNeCfLiqVs
+	 zJXr+fZi2+U5QrcHVlqnELHzf2svo2ofvrfH3EhoEZRInGEPKgTvWJUdQvX4GeazJ+
+	 yoCUw1YErbDVHcch4s56o/LJNl+0o2TyJa7VyWyITaNnPhiDzrq+zOIf7m9g5Px1o9
+	 Dg4CrpglEfW0Q==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B38u5yB51777053
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 16:56:05 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 16:56:05 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Thu, 3 Dec 2026 16:56:05 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Martin <martin@rfdeck.de>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Luka
+ Gejak" <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH rtw-next v2] wifi: rtw88: restore channel when leaving
+ idle in monitor mode
+Thread-Topic: [PATCH rtw-next v2] wifi: rtw88: restore channel when leaving
+ idle in monitor mode
+Thread-Index: AQHdgwLuQPSLfFe+fkq01phYFD65g7dLAfjA
+Date: Thu, 3 Dec 2026 08:56:05 +0000
+Message-ID: <60d55dcb7aeb4767ae3106478f51d84e@realtek.com>
+References: <20261203084644.39269-1-martin@rfdeck.de>
+In-Reply-To: <20261203084644.39269-1-martin@rfdeck.de>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,96 +84,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Martin <martin@rfdeck.de> wrote:
+> After a monitor interface is set up a second time on the same channel
+> (down, monitor, up, same frequency), the chip no longer works on that
+> channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
+> the RTL8812AU does not transmit. Setting up the interface on a
+> different channel works.
+>=20
+> Tested with RTL8814AU and RTL8812AU (USB).
+>=20
+> Closes:
+> https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Km=
+e7KFHo6v7B@mail.your-serv
+> er.de/
+> Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
+> Signed-off-by: Martin <martin@rfdeck.de>
 
-Low priority / nit picks for your consideration:
+Please use your full name. I can edit it during committing if you can share=
+.
 
-- [Low] The commit message of "net: dsa: motorcomm: use GENMASK_U32() for
-  mbus phy_mask" says "GENMASK_U32() also lets the compiler reject out-…
-- [Low] yt921x_mbus_int_init() (drivers/net/dsa/motorcomm/mdio_bus.c)
-  leaks the mii_bus on the invalid-max_ports error path.
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
---
 
-net: dsa: motorcomm: use GENMASK_U32() for mbus phy_mask
 
-This commit changes how yt921x_mbus_int_init() builds the internal MDIO
-bus phy_mask. It now uses GENMASK_U32() instead of a (u32) cast of
-GENMASK() and drops the explicit cast. It is described as no functional
-change.
-
-> GENMASK_U32() also lets the compiler reject out-of-range masks at build
-> time.
-
-[Severity: Low]
-Does this hold for the call site changed here? In yt921x_mbus_int_init()
-the high bit is max_ports - 1, and max_ports is read at runtime:
-
-	max_ports = priv->series->max_ports;
-
-GENMASK_U32() goes through GENMASK_TYPE(), whose input check is:
-
-include/linux/bits.h:
-#define GENMASK_INPUT_CHECK(h, l) BUILD_BUG_ON_ZERO(const_true((l) > (h)))
-
-const_true() is 0 for non-constant expressions. -Wshift-count-overflow
-also only fires for constant shift counts. So no build-time check applies
-here.
-
-The only bound on the shift is the runtime check:
-
-	if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
-
-This works today only because YT921X_PORT_NUM is 11. Nothing ties
-ARRAY_SIZE(priv->ports) to BITS_PER_TYPE(u32). If ports[] ever grew past
-32 entries, the shift inside GENMASK_TYPE() would get a negative count,
-and the compiler would not warn.
-
-The earlier commit "net: dsa: motorcomm: use max_ports in series for port
-bounds checking" has a similar problem. It says it validates "the u32
-width of phy_mask", but it only compares against ARRAY_SIZE(priv->ports).
-
-Could this sentence be dropped? Alternatively, adding
-BUILD_BUG_ON(ARRAY_SIZE(priv->ports) > BITS_PER_TYPE(u32)) would make the
-claim true. The code change itself looks correct for max_ports in 1..11.
-
-> diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
-> index a06e2cc94a3e2..94087c9962cca 100644
-> --- a/drivers/net/dsa/motorcomm/mdio_bus.c
-> +++ b/drivers/net/dsa/motorcomm/mdio_bus.c
-> @@ -173,7 +173,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
->  		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
->  		return -EINVAL;
->  	}
-
-[Severity: Low]
-Does this return leak the mii_bus? Earlier in yt921x_mbus_int_init() the
-bus is allocated:
-
-	mbus = mdiobus_alloc();
-	if (!mbus)
-		return -ENOMEM;
-
-The return -EINVAL above does not call mdiobus_free(mbus). mbus has not
-been stored in priv->mbus_int yet, so yt921x_mbus_int_cleanup() cannot
-free it either. The of_mdiobus_register() failure path just below does
-call mdiobus_free().
-
-The current yt92xx_series_table entries cannot reach this path, since
-max_ports values of 11 and 9 both pass the check. The check came from the
-earlier commit "net: dsa: motorcomm: use max_ports in series for port
-bounds checking" in this series, and the leak is still there at the end
-of the series.
-
-Could the max_ports check move before mdiobus_alloc()? Calling
-mdiobus_free(mbus) before returning -EINVAL would also work.
-
-> -	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
-> +	mbus->phy_mask = ~GENMASK_U32(max_ports - 1, 0);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202084022.3716891-1-kyle.switch%40motor-comm.com
