@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304646;
-	b=kiJBMAAIZ42JeBXJzx/emZUhx89/nLkrFsGpEvfqNUWOTe99mFKxSkeVKE4RcJh2zlPu
-	 Og/EXvM+YFl49omHTcVnJEoIPUtYB/zEDcCHyswtgy5HGlMVx/f3pvMzVNQtbmbrHTeQw
-	 Xzjgi2b2iG/GoXrXIPUL8Nk+mPT0g651y0/WPt/U3z0WOQNEqSrnFHRbDjhkmvSKgHWqL
-	 yvyWcwCJxRqs70RoFDCWTfOnerktTpdwJN8IPpGe+8G9jEPn6LhoQWAUNNie6t5ctwrv7
-	 HofOXQKdi84QfgL3hvAnVLhU5PV+RxoeD/ZgYjpfVv7G6+B8obdU74PYE992POwwHKQ==
+	t=1796304677;
+	b=t4B4BDKCrhB8XPNp2SvSqyOxHRqss50ZNGmjF5FMDTK9rPzCgp+L3nb4MAeQME8aOyks
+	 FNZ/msBMZcRmLPveUuubuD+snHjL946Pa3C1TxXTU/bCkCYNyxYa0GdFBvp06tsgTnLip
+	 whDwKNeiI1mNXl0HU+QXkSgXYThVmc+dCAcwuqsxpgwcKr08phfzMjC5pY2kdZ38uT6S0
+	 kfx4n7+U+f3IaULCQ5fzWC6LHMC2SYbWc78fNSfopfTh0mybME/tNaUgZ0xRSaRIWzURv
+	 7a3MXSE3xTqcEdC4zl9r0PZymTk+M8S/o7aMkYOuf9MfhLPgnROHU4+YvG2I3dY++6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304646;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ItPtWAMO2gArBviYFsayfdyKcmL2gtkeZE+UIqrFGF0=;
-	b=PsOFG86oD3PNEFsrPqcY0wqtaUCtIFb010dVIooFMWTBOrJqXAx/dWGGkdADrxMu67Hl
-	 qUJSoKbqJAyTQbhqcZHV4CdJCbNw9uoUItVvuy8GowN1qMO8dvMWhoBh3rnnHQ+OI1FGQ
-	 f5dkM+oZT7BVTIWxgFDiOiQLkNoITF1BUwsYa3ewOcQB2yCxDpCDLsbagFKxM0dYiVCZb
-	 ACKpYhNlG35wbJB682goLX7twDcqwtei/z18E3sg/+Lyj8LnhC8AqRvLmZcGv9/I8jjIt
-	 J9Ee6qRu49EBwWqhmwziMM+R7WTzRlMn3M0n/2Kcr0BztFMcWeeUcnyXH+1YdLlubAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304677;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=cSplIuQNWgvw/Bh6UOt6Gd2MhGpsepIfcdPRUdZ5y0A=;
+	b=UBvY+OIaNODUBrPfU15iX7S4UD0b6HRqv3aPuhLKOFGfdIQsAScyvSikzS0nAmkUnENk
+	 0qisdsMJH7vv8r6+94v+ZTCY76KEFrYAxqJ2edTSRCvVmWtdB+NqlUBG705yIYwcNjXFv
+	 NTQNFfPaIw+QusFGlHhePcEFGRktL5pve3fzdyhHNNCNMKPQ/lFhEMa/60dO61pK9qySO
+	 GSqPOMdCBX0Kx5Jbn5qwD5sCFDZ/UYlA49GVW2ZsrqwbIu0AmJ2KyRdcGicfQgjk42qcp
+	 wN3LtvtAE/tk4ReyFPWo+Nz+/mgzxcz57VXfcwQVW+pcNqhadL831b6n3dBJ/pEKgMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQ4P8Fzl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=listout.xyz;
+	spf=pass smtp.mailfrom=listout.xyz;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3976606A32C;
-	Thu,  3 Dec 2026 13:30:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQ4P8Fzl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61EB1F00893;
-	Thu,  3 Dec 2026 13:30:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304646;
-	bh=ItPtWAMO2gArBviYFsayfdyKcmL2gtkeZE+UIqrFGF0=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QQ4P8Fzl1S3vXrnKJUh9ejlrzoEi9Mzph/gmtosYo5S5TF1Hw/B9wnBkSoAilIy5v
-	 WgIxF/u3ZA5zI2Z+9vIfK6jGbVKy7amx1U/0pS78Rp8gV9pTt85yJSONaeqKgV3nZU
-	 3Z+6qPMXOc+3cnPXLKI97c3lA0CLbkjPeIle4DtnMz9tVzXCaT/tzZiUBrF7q2cuBe
-	 m8TQWTTPQWKxYHjcdCEC17e5ZTTz+foBNBn1BOvuyDZzOGZ65bXtSmMsoNC+FeUBR6
-	 Z+vc5X3st2PuMc2MmDOYpYhdPZFwOom2+56FToUt7p7YuArhcFyFqvnCahTbr2rPMm
-	 ccJTOJBxBbCcw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DA7606A322;
+	Thu,  3 Dec 2026 13:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DA7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jgFrc3C2Lz8vZQ;
+	Thu, 03 Dec 2026 14:31:12 +0100 (CET)
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=listout@listout.xyz
+From: Brahmajit Das <listout@listout.xyz>
+To: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org
+Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>,
+	Chris Mason <mason@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
+	Brahmajit Das <bdas@suse.de>
+Subject: [PATCH v3 0/3] btrfs: fix dirtying of folios that lost their private
+Date: Thu,  3 Dec 2026 19:00:56 +0530
+Message-ID: <20261203133059.2193197-1-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
+References: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,69 +68,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RESEND] ASoC: tas2783-sdw: restore the stereo split
- when no SDCA function data
-From: Mark Brown <broonie@kernel.org>
-To: Lee Mann <leepaulmann@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- linux-sound@vger.kernel.org, Baojun Xu <baojun.xu@ti.com>, 
- Shenghao Ding <shenghao-ding@ti.com>, Niranjan H Y <niranjan.hy@ti.com>, 
- Thorsten Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev, 
- Antoine Monnet <antoine@montane.tech>, 
- Andrey Golovko <andrey.golovko@gmail.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261202145540.121442-1-leepaulmann@gmail.com>
-References: <20261202145540.121442-1-leepaulmann@gmail.com>
-Date: Thu, 03 Dec 2026 13:30:41 +0000
-Message-Id: <179630464101.72655.15909228019943221613.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1679; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EYwsUAO9+23n3Q5ObuFXbpoPtKqx5/OHI8dt0Ck227g=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIF8xnnx3IF/qlqDOIsfb/SqmbKAZbcwM9RubxOxqqX/
- s5OZEvuKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETq1Rn+V9VyX977w+Dzw3Vz
- dm3ZflemYM6HReWLn2m9Tb3IKLk3pY3hn/rz3FtWs9+H7IrbpuJitMT4wheuLo6E/86Zyj2fZuc
- zsgIA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jgFrc3C2Lz8vZQ
 
-> Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
-> check") removed the per-amp channel mask from tas_sdw_hw_params(), on
-> the basis that the channel is selected by the SDCA init table from
-> ACPI DisCo.
+From: Brahmajit Das <bdas@suse.de>
 
-> That only holds when the SmartAmp function is parsed. On the ASUS
-> ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
-> declares the function type without a DisCo constant, so
-> sdca_parse_function() fails, sa_func_data stays NULL and the init
-> table is never written. Both amps keep ClusterIndex 0x01 from
-> tas2783_init_seq and, with the full playback mask, the right speaker
-> is silent.
+syzbot hit an ASSERT() in wait_subpage_spinlock() when writeback
+invalidates a beyond-EOF folio that has no folio::private.  The folio
+lost its private while it stayed in the page cache, pinned by an
+O_DIRECT read, from btrfs_release_folio() during a partial invalidation
+or a failed large folio split.  When the read completed, the folio was
+dirtied again through btrfs_data_dirty_folio(), still without private.
 
-> Restore the split for that case only: when sa_func_data is NULL, give
-> each amp a single channel from its machine-assigned prefix, as before
-> f42fbd560cd8. When the function data is present, keep the full mask
-> and let the init table select the channel, so platforms that parse
-> the table are unchanged.
+Patch 3 is the fix: it re-attaches the private in
+btrfs_data_dirty_folio() with GFP_NOWAIT, and as a fallback in the
+beyond-EOF branch of extent_writepage().
 
-> +	if (!tas_dev->sa_func_data &&
-> +	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-> +	    params_channels(params) == 2 && component->name_prefix) {
+Patches 1 and 2 fix problems that already exist and that patch 3 relies
+on.  Both were found by Sashiko AI review of v2:
 
-Does this handle cases like tas2783_2_adr in amd-acp70-acpi-match.c
-correctly?  That has four devices on one link.  Though if they're broken
-already perhaps we should just apply this and then do any fixes they
-need incrementally.
+- Patch 1: the -EUCLEAN path of extent_writepage() for a dirty folio
+  without private dereferences the NULL private for the bs < folio
+  size case.  After patch 3, this path is reached if the GFP_NOWAIT
+  allocation fails for a folio inside EOF.
 
-> +		const char *idx_str = strrchr(component->name_prefix, '-');
-> +		unsigned long idx;
-> +
-> +		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx)
-> +			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
+- Patch 2: attaching a new folio state to a released folio that is still
+  uptodate leaves its uptodate bitmap empty.  This is now synced in
+  btrfs_attach_folio_state() for all callers instead of only in
+  btrfs_data_dirty_folio().
 
-Do we need to update stream_config.ch_count as well?
+Open question: if the GFP_NOWAIT allocation fails for a folio inside
+EOF, and some other path such as btrfs_page_mkwrite() attaches the
+private before writeback, the folio passes the -EUCLEAN check but only
+the caller's range is marked dirty.  The rest of the data written by
+the O_DIRECT read is then silently not written back.  This was already
+the case before this series for any folio dirtied without private.  I
+can mark the in-EOF range for fixup in btrfs_attach_folio_state() if
+the folio is already dirty, if that is wanted.
 
+The series is build tested only.  syzbot has no reproducer.
+
+It was written with the help of an AI coding assistant (Claude).
+
+v3:
+- Split into a series, adding patches 1 and 2 (Sashiko AI review)
+- Drop the explicit uptodate bitmap sync from btrfs_data_dirty_folio(),
+  now done by patch 2
+
+v2: https://lore.kernel.org/linux-btrfs/20261202041853.4184717-1-listout@listout.xyz/
+v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
+
+Brahmajit Das (3):
+  btrfs: don't dereference a missing folio private on writeback error
+  btrfs: sync the uptodate bitmap when attaching a data folio state
+  btrfs: re-attach folio private when a released folio gets dirtied
+
+ fs/btrfs/extent_io.c | 35 ++++++++++++++++++++++++++++++-----
+ fs/btrfs/extent_io.h |  1 +
+ fs/btrfs/inode.c     | 16 +++++++++++++++-
+ fs/btrfs/subpage.c   | 18 ++++++++++++++++--
+ fs/btrfs/subpage.h   |  3 ++-
+ 5 files changed, 64 insertions(+), 9 deletions(-)
+
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-Mark Brown <broonie@kernel.org>
+2.56.1
+
