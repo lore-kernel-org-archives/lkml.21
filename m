@@ -1,66 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262040;
-	b=gFIIrH23AdQYOLjwBqLy3CReIiwEms/sZGOVwWUHBvCErmJUgRAI+EaDXnB+v5p+kfwO
-	 xZ037/ZXhy45Guqaj0LMoh62mr8jqbqqewsI0yCtSOKzjm4Lilz711yz032wIJejkXW4d
-	 E4p8J0G1L+TBGm71uUfTrztLhuvsk1mUOazCjJLyTCC1Tsv3+9O6A3JTanhiY+hJB4WNd
-	 gAujor8vvfmIYRzKuQ5c0qSulCK7sqBNkFB9Aqa8Dk7+r5vfiySZGaoeBJCZZi//tYqGh
-	 GIg7DHlLpbuKpKegBX+dH8bIBR3tUj4qtFHrTO1G0sx8Grbg88mUk0ti7P49VKt++xQ==
+	t=1796262053;
+	b=iwaDOs1kpaGPpILd4Nxg8iTemu+VrMf4RAOW8C5NPIGD/K/mI9rxznybSbP2Q90Adora
+	 NhNSOI6/Kr/wODaWrbG/kZgPmt7BrLYyjPm61JlfvTSF5GFJ+m7Tz1ziXop/06jI5vekF
+	 FpUsd4jo1f7ptvMDczDln7tHBSdOwRqrV5/xZx5ZZwn67N+iUXl/kKnX8MlxJkosHayqE
+	 YOYyODkJOCLNi6T2pPd1ee060Tr3FyCdqGv0Ey8R4nduK8tJanXOaemnhT0w2oOgUWiWm
+	 4cgqbBbqx1v2y1C0ZJhA50ibpP03rO/ZZ5KceEJ8BLtwqBi52fSacfa2k8/tJdq/XOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262040;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=huC0mFuE9hgIizHPyb9CsOzvHs54HVj3+0iJOPmXQNs=;
-	b=s2U4JI9thkMESj5Jd5tuk0YdPVFHS2xkEmymUVzBp4WcY7m3RxGnk0jjVPwDRYjHlO+O
-	 ic9kjBJqxy1z7hnJUeSdh3kPhpAFa2dKMRklxKKuPpR0cnostAgeAgerc53Fz0cOGZwud
-	 G1mvse2fEWBKcAh95rUfvdwKyKOGho32VuERYmv11hw5yElRR+iyWSORRNImRGlhoFFoU
-	 +m7efLYfnScfnBnC6kEKEsK01kTZ+kjVHt6cUDtAyDwTl6ct/jpHncvV+siJjHMvzE0+3
-	 1325vQ8gUH7yV/8caWqiWEVGLMzSScJAkvEdVnyiLaJpVPY5QoWrwSykLb7jmpuFk7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262053;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=g2yHHKswGUO7Rp6unIjMTP4walSGHDMOMK+qip3SO4s=;
+	b=xLRq+K0/3BFzo0QUMt5PxvH/epiS2CIZdJV12RXBp+7RWN2C3sKdiSn0fBNQKaFa2Lvy
+	 oartV9XZumwBf70U6dQ16QC2jgpeHFPtI9BgDdvuI2PWJkVm+Bj5QMr4zMzUsW3eGl3Ll
+	 uu0R4X8uyuxt1828bEfjIeIhMV7GX0Wv96jSOdCDHA8dnYEep8JnnPwux/ViGfu0Fnfzz
+	 xeKqYmf1xrIgAH4QOo6OaKkEvvRGn81SED1cxPiE12K9pmNypvpQ/g6042Rmn90IEKNO0
+	 /CWwDFt3hiU9rs2qp2zPIwaLqCJ4Bx5bLRg3BGSYfJgVPFSajHfOhxe5DsC341ifYvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPHA27A3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FIj1doZT;
+	arc=none smtp.remote-ip=95.215.58.81
+Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBB6606A322;
-	Thu,  3 Dec 2026 01:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4663A606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4663A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPHA27A3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA731F000C1;
-	Thu,  3 Dec 2026 01:40:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796262040;
-	bh=huC0mFuE9hgIizHPyb9CsOzvHs54HVj3+0iJOPmXQNs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iPHA27A3ZlnIyveI2LKt5bTUWYwuG2Ok/io7gsNnr3XIGXMPe3ynWQXe6z3pWGYAh
-	 7kdd7aejanOpCpKAj1iENAwN4rdD/BLIvbCoWE+IvDx4UZ0fZfo5Al8oqO+e7/z72e
-	 RxEcmhd/i6+vU2njwIV1oWgn1SESTCL8Qbszv9i1lOWd6cThxdNWeFEy0Qi6pSFnf8
-	 tqCuaAvxAIncSKZq8TppPq7iais0aeNmtNfeLPH7yNQ4hPDPh8qpQKDAFT6oSCKNm9
-	 6WQn9w8aeBpKTXZAV2/jZESj5RwmvfqMPo0mfqD8GXP0aCIYOIUPUIMEv3quMpGwhd
-	 G3VjDKbhCkIyQ==
-From: Yixun Lan <dlan@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Hung-Chun Tseng <alan.tseng.cs@gmail.com>
-Cc: Yixun Lan <dlan@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	E Shattow <e@freeshell.de>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FIj1doZT
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=f77DSBFyyoz8vhG4srljna96UGyKHYq51rPtQDDZa+Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796262050; v=1; x=1796866850;
+ b=FIj1doZTt3rTPOYGIr7zqbbRIv9AsiIcAYagz5/lf4o3cVY7hKCNSx81I+6XHtiTrj7Imrhm
+ RwneLiak5xJrPuKqN3IqJR3aw2Rak6F1ivUmg6GMeiRovEyRgWqlLCE4O3A0MQRpJuLp9Bsv8+s
+ 2Bu85Ac7tkNyIZoi3pMXEj3I=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id dd0ec7c90abeaeab;
+	Thu, 03 Dec 2026 01:40:49 +0000
+X-Mizu-Trace-ID: dd0ec7c90abeaeab
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 09:40:39 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sinfo@kernel.org, Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes bootph-pre-ram
-Date: Thu,  3 Dec 2026 01:40:34 +0000
-Message-ID: <179621270331.1046624.5197123054883667308.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
-References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+Subject: Re: [PATCH net-next] bonding: roll back fail_over_mac if enslave
+ fails
+Message-ID: <axDIJYh7OVeBqfQl@fedora>
+References: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
+ <179552388563.3294.14587394953378202358@kernel.org>
+ <7b2988d2-732c-4de2-8f54-8e6ecb08ef3b@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,32 +71,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <7b2988d2-732c-4de2-8f54-8e6ecb08ef3b@redhat.com>
 
-
-On Sat, 24 Oct 2026 17:25:56 +0800, Hung-Chun Tseng wrote:
-> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
-> that stage sets up DRAM. This series marks the nodes it needs for that
-> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
-> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
-> the PMIC rails and the SPI NOR in the board files.
+Hi Paolo,
+On Wed, Dec 02, 2026 at 10:35:53AM +0100, Paolo Abeni wrote:
+> On 11/24/26 13:38, netdev-bot+sinfo@kernel.org wrote:
+> > Hi!
+> > 
+> > This is an automated message. This series looks like a fix, but its
+> > commit messages seem to be missing some information:
+> > 
+> >   - How the issue was discovered, e.g. hit in production, hit during
+> >     development, syzbot report, manual code inspection, LLM or static
+> >     analysis tool scan.
+> > 
+> >   - Whether the issue was actually triggered, or is only theoretical
+> >     (e.g. found by LLM and not proven at runtime). If it was triggered
+> >     please include the symptoms, like the stack trace or kernel messages.
+> > 
+> > Please do not repost the series just to address the above. Instead,
+> > reply to this email with the missing information, so that reviewers
+> > can take it into account.
+> > 
+> > *IMPORTANT*: If you do repost (for other reasons) - please include
+> > the relevant info in the cover letter or commit messages.
 > 
-> The vendor confirmed that the BootROM itself does not access the
-> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
-> sets up SDRAM, and DRAM cannot be trained without it.
-> 
-> [...]
+> Please answer the above questions.
 
-Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
+Oh, I thought this is only for fixes to net.
 
-[1/2] riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
-      commit: bfce125f1a9d61b3120973caa02f464d61d2d6aa
-[2/2] riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
-      commit: bbc743e6ff16746fc2ec9654b64d64906151552d
+The issue is discovered when I tried to restruct bond_enslave().
+It could be reproduced via
 
-https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
+bash-5.3# ip link add wg0 type wireguard
+bash-5.3# ip link add bond0 type bond mode active-backup
+bash-5.3# ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
+bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
+                "fail_over_mac": "none",
+bash-5.3# ip link set wg0 master bond0
+Error: Slave does not support XDP.
+bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
+                "fail_over_mac": "active",
 
-Best regards,
--- 
-Yixun Lan <dlan@kernel.org>
+
+After the patch, the fail_over_mac will not be changed by a failed enslave.
+
+bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
+                "fail_over_mac": "none",
+
+> Also any changes to have this scenario covered by self-tests?
+
+We generally try our best to avoid failures during enslavement, since we have
+a lot of rollback work to handle. The reproducer for these bond_enslave
+rollback paths relies on XDP checking failures. I’ve moved that XDP check
+earlier in bond_enslave with the patch:
+"bonding: check XDP support before enslaving changes state" [1].
+
+Once that XDP patch is applied, this class of issue will become difficult
+to reproduce. Therefore, I do not plan to add a selftest for it.
+
+[1] https://lore.kernel.org/all/20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn/
+
+Thanks
+Hangbin
