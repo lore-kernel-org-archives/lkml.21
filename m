@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280550;
-	b=m+M4aU+1gSfoCA11rXo7UljasCNOZj6jEpU3OsSr8ztAIUENAiuyn1DdUEG3aOt/Sb0H
-	 pqfh5OO+3yuUOlBQIQy22UiFexVyyWShQzlrebes2nAt2J0Or7OK0rSxhRKq+Ji+7Dfob
-	 9ftVldYwLxuPKft0I4AvQvoCSpI5RmMJP2z+y8kQRVQDQa0D6pc04LVDsHJDaY22oaDoI
-	 00DVLIgLLlUgKdwV5QQeUslPf2NhqJBgvSead5PzcN9Y+iY8zeGkQDpUZeIwpN5OTMbVF
-	 ItymYuHqTLUxY9SCx0Oqw3Y9dxGxmPDHeOpG8HyS8utmT7CaYolSQuBrx4VcvvABUzQ==
+	t=1796280587;
+	b=N3vRbr+KlLVBA6XOZCn92a1Z9ylf0dQQOd0lhSY7iBzTO0gmdNk/clOg9dwfKZF6t6+e
+	 haDoQ/uU9XDq0GwlgAObNNWyvDS5AYwu37dVym0iEgaLHWg8PrXFcuoT4ZS/MKOCMNFN7
+	 H3Oy5htA2DNmVb2KlDbriYuxBJaxmLrsp3zjqKVxZMlemlNbuhqk3BkF1jjpETzIbkYTJ
+	 Vn4QXpJq1iPGYzdhgCFRGu6C5ZLQ5Tc5Ms5TmCryE2/fmJzo7NVuKI5k1au4B0k1g1ZYX
+	 jBT+WDRA1qFOnpU/Q+g4+80A1RQ7nmfpfRLOD7I4F4PrIUPR72a+tE82vppWsjspiKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280550;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=7b3izGe4e7k+J3ptJDW8NRtppEOc82jkw2FsNCAaITA=;
-	b=ouEQ3F+5FoNf/p1LC+Y1It26Z54MTiQR51hNdNaHtLAojzZCjSCcqBzq/8ciEma9u5M2
-	 C97nehIuwalKrvkCiyX4NRSfTmzBmVeJK9H4GlxPcI9b/emJe9eQsGpTHEV8kiOU5fTpp
-	 rImt6nnpkmdPsqZmdP1yvOcDy6VmtzOuydujk/HLqh/bQe3E7jLH5u3BID7xym+yaadWc
-	 XQra+xWPkx89U1TzEyt6RxY/cBOAaD4UsWMFNcN8SoBHMcZd5+oy7XuUpoGbXNiLL9Nd2
-	 2EruXC0nSfxStTvbV/1uS98iHkkVbz30SUJ/LI/4kkpgXp3ziG6mTviQtIYTttAjtKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280587;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
+	b=LraqmRZBP9wXAa5O0Sl2Lmb9byhNHV5zrcJCOYCcUk3j9bskBZBbiDh5J+wbdEN81e5X
+	 a+MRR5tBuoa90yn7qNO5xFxlKMsO0NsqRlwz6vnGLyZTfz8uAIwIOzqd1rK2v/fFUJq4D
+	 tcemskER5faABcuEoM2SmFzoCEuOFWi+df1k4YeA0FfgLMvAZUA+9TL9U1fox5VaQ0tEA
+	 0CAac5P/Gim5No86ZqW8SzUMyh6qXs29t9piBfu5I5Rn6elNERyKasDebaQC4ArMs9WN6
+	 l3xrl3/8WhzRxfuOvLLjOwxwLp1pC7v74djJJP8VnXO/0L2uYAnefDT3g+FpEIuel5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kqQMpGDD;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65C5C606A32D;
-	Thu,  3 Dec 2026 06:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C5C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA5F606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kqQMpGDD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=7b3izGe4e7k+J3ptJDW8NRtppEOc82jkw2
-	FsNCAaITA=; b=kqQMpGDDd6tsGlZIyIyZCrbgYCMSVb2rOAGtY12DxIkD77iRAz
-	x6EwufcSR63mVYIkEdQR6EF2hbmiTU23aFwZNXLiFLMENH2jMwS4zsahFG6ufjlh
-	Wf37GGPzptlJcDGySm+7qj0MdUQKVGWQiJrh4gF+ShATYhmw/S46jJTlE=
-Received: from mt7530_v2_final_03.eml (unknown [58.206.202.11])
-	by web4 (Coremail) with SMTP id ywQGZQCHSAbNEBFrk3J4Ag--.23689S2;
-	Thu, 03 Dec 2026 14:48:45 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Chester A. Unal <chester.a.unal@arinc9.com>, Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
-Cc: David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 3/5] net: dsa: mt7530: register the GPIO controller last in setup
-Date: Thu, 03 Dec 2026 14:48:23 +0800
-In-Reply-To: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
-References: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
-Message-ID: <179628050300.1224.1177004205751897262@mail.zgclab.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD951F0089A
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:49:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796280587;
+	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Zl4LxSjM+sqt7uBGElj38ej6U4fbhItNp0ExhK/agkd9ceqHddUtdcYCjwcTrs10N
+	 6zPcEBETEycoh2SnaFXknsip6bg251q1lzHoTT/6+xDQqHiXFDLrYT7Ia7FPAHhEq+
+	 cWU9unAgcHiFVqVcxVnH82NvZsBfIRzjARHsk49q6YcRyL1Yuc9KwwDXKDFMKCqXYh
+	 yrJ4VTRjW7RqX4S22N01MMYzOGAapoZuE9YRTfmru1LHzX//mKrZh7AuVUnWOSVmg7
+	 ZH75rnveoeS4p8bIMKM6e6KPH+NVAp/I5Sgp8HrCy5SJn6OvQztzU3ArRcgnsvIIt9
+	 YEpIHsBirfvBA==
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91ebf4cd218so122375636d6.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:49:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErETKbtLk756JgP8ixGgRsWffePtp9XSxKxf7ReMAIcEFjFOsjOxn0Fv+GI5Gtl0j/O3o1A6tGbs86OhPG4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+r/rdUsa7A2k/wyWIYweSTquUr0iFYogsP4ni0zuYbIVhOkKiS
+	Tz7peT70xQLjNgcKpOKLEifyhfrwUfbGCeQ5i8yh0LEElM7PHGg6FNL9HWQcfpqMswMEtYzNIKy
+	3jcO3MymxQKO4vtmDCtbK/4q40Bk/eG8=
+X-Received: by 2002:a05:6214:495:b0:921:230d:4aeb with SMTP id
+ 6a1803df08f44-9213497c411mr830253406d6.3.1796280586255; Wed, 02 Dec 2026
+ 22:49:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,69 +59,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCHSAbNEBFrk3J4Ag--.23689S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4rtr1xJr4UXFyfXw4fXwb_yoW8Gw1UpF
-	W7Za4SgrWktF4rGa48Aa18ZF98trn7GFy7C397Z390vw1ayrW7Kry5JFy8ur17GrWxGF4S
-	yr4fZFWruFZxXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r47Mx
-	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8
-	Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
-	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jFKZJUUUUU=
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAQYKD2sQnBnyyAAAsG
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
+In-Reply-To: <undine-1796261589185057774-8ff3144da289638c@undined.local>
+From: Song Liu <song@kernel.org>
+Date: Wed, 2 Dec 2026 22:49:34 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+X-Gm-Features: Aa3M54q6jR9x-lACfgwhVAjFNHY_u_nV6eO9coevV2Uavf09HAZDX2CQkuA5pPc
+Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mt7530_setup_gpio() publishes a GPIO controller that userspace and other
-drivers can use immediately, but it currently runs before the FDB flush,
-the last fallible step of mt7530_setup().
+On Wed, Dec 2, 2026 at 6:33=E2=80=AFPM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
+>
+> On Wed, 2 Dec 2026 12:11:50 -0500, Steven Rostedt <rostedt@goodmis.org> w=
+rote:
+> > On Wed, 02 Dec 2026 22:49:41 +0900
+> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> >
+> > > More importantly, there is a structural maintainability problem.
+> > > It is impossible to know in advance whether a `static inline` helper
+> > > function will actually be inlined or generated as standalone code.
+> > > Unlike `noinstr` on x86, there is no compile-time check tool
+> > > (such as objtool) detecting - across different architectures -
+> > > calls from a function marked `notrace` to a function that is
+> > > traceable.
+> > >
+> > > So, I am opposed to making global semantic changes before such tools
+> > > are in place.
+> >
+> > Could simply add a config to make all inline nops. If you really need
+> > something inlined, you use __always_inline.
+>
+> As David mentioned, depends on the optimization level, normal
+> "static" functions can be inlined silently. Maybe what Song need is
+> a config option to set "-fno-inline". :(
 
-Move the GPIO controller registration after the FDB flush so that the
-controller is not published when mt7530_setup() fails. This matters from
-the next patch on, where a failed mt7530_setup() disables the regulators
-and returns an error, and the controller must not be registered across a
-failed setup.
+Static functions being inlined silently is not an issue for livepatch.
+The binary diff algorithm will figure out which function(s) really need
+livepatching.
 
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
----
- drivers/net/dsa/mt7530.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The issue is "inline annotation" plus "not inlined" (compiler decision)
+means not livepatch-able. The proposed fix is to make inline
+annotation does NOT automatically include "notrace".
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index 17c62b53ca06..e784123fb79c 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -2594,6 +2594,11 @@ mt7530_setup(struct dsa_switch *ds)
- 		}
- 	}
- 
-+	/* Flush the FDB table */
-+	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
-+	if (ret < 0)
-+		return ret;
-+
- #ifdef CONFIG_GPIOLIB
- 	if (of_property_read_bool(priv->dev->of_node, "gpio-controller")) {
- 		ret = mt7530_setup_gpio(priv);
-@@ -2602,11 +2607,6 @@ mt7530_setup(struct dsa_switch *ds)
- 	}
- #endif /* CONFIG_GPIOLIB */
- 
--	/* Flush the FDB table */
--	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
--	if (ret < 0)
--		return ret;
--
- 	return 0;
- }
- 
+Does this make sense?
 
+Thanks,
+Song
