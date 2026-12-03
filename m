@@ -1,53 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304874;
-	b=Jln7rrrg7LL38t/iHj+HRSvW0j161gvCmCfliN2wjh0pPayFMnElg/rG5EmrZroJLWPK
-	 4hW2w3lVzQ6D7j2aHhyvNoQsb0aXhNdl4wodFJhvmrzl3SOa0xtUdcNBtRih0bQAzkxx+
-	 pXI0xpxCnp4gVRTieUdYROaD4GIWKoTDqOxHr8ji6WCP+N7EkST4O3REnVtf1ZKqqsDWS
-	 vaHorA1hE6ntZa4mELV35/lb2YjqVZMdbN5ZaU/jf0Y97EtEcYC5Q/MMs4U1Cxef2Njr/
-	 oFM1Wo6gRbGd9hx5088C/IxMaMjUdM01ojlA4HLg5FcafH3MpwG7+ShxOXSGrqqH/1g==
+	t=1796304890;
+	b=vAtRIXY/Kiy26B+blhPCSXVRzwaGMPoHk0V9XP8N2wzTweZlw1y+pYG73nc4Kq2QbuBS
+	 91b8jCM2H2jukN1PYx5k7BSFcBzQUS8t7MeRNXu+MIgQQMAkVv/wXipszjEhtNhRP+cW6
+	 8NCM+P9/v8CRDRmC/5VVqZqeTor7U3+GFFt8rEdHIE2B1qgBVwbwAj1S85rbEiNQOelxb
+	 XJIKIp/7Gk/vPWPh0KR3EWAUjIBwCyLiDkBGCgKsAXDOPePi4WfoIK0thQGtsP7/1m15Y
+	 PCFaOlc7HQIB6n7rR16Zd6pbTYgwvapqyov5Kamltdvy3BOhBrZyBScs8TAe+Mawasg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304874;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=l+la1X0JKdOPe8aNLZIiCmTIiceRdo7sb5DCNrV7JyI=;
-	b=11mLHga3nQz5j0f9VeT+WsN4g4tXtrLbfEGKaSV6shCuF64ax3zLEzugxE6UW6aflwqr
-	 O0qYFU0eEP13YgQqO1s3hrC5w4vOWQh7R5eodYh0qdujQvM4vshGydudLuvMXM16caJHw
-	 ygTSk/o9hxA27rmr4U4EhjQMfvO5F2lQbX9pUHSULQzbX1mot7XJSv1B/MJfHaoser0tL
-	 0RG81TSBIGKjAJcfHPcHgyXPf7OYHVKuVacDLq6h9XB+6V7zXUqOw0WVbcKEnUCTHSpcl
-	 +SF00WVFTwmhmgU51/DXes0BL9LDWx6YphJ8K8fMgqvJdyS8aY12iMf6E+gpVMba8cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304890;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+oN4VbTjiJCQetda9qlYZK7ttzQ24YXfw5diaeTqCnY=;
+	b=PMEUmDnYx0wWfTQfPgHoivt9T1qltnMrh8J5CXJ6/ocWnFlJBg7h3ZswszzOXvfASa7u
+	 55Gc+XryHFjbSVAX+YeXacY+S4rjLemR0qXxNvBnyLUGOO5BaNPdR2agi/d9fBPL5Yi/A
+	 WF9c1VmbplNVXkg0i8QoxCiuBRU5QXso+7zLtlne3ziKxgcOto49o8HpS88we65dMgWHB
+	 0C/ZrVIEJFN+7k4ef1bPlDpYDlN1m8c4PMyq6ncFYjSSsLFHoCthWq5ZEn2lBOrgCrAmg
+	 /EtH86l+DEId7y0QoZzDk2csG7wxZFb1XF3/kU1vTbmv71xXAZQucHwa1lNl4tNZuEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSKx67LL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VHKeY7HS;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87D6606A33A;
-	Thu,  3 Dec 2026 13:34:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7331F606A322;
+	Thu,  3 Dec 2026 13:34:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7331F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSKx67LL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B181F000C1;
-	Thu,  3 Dec 2026 13:34:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304874;
-	bh=l+la1X0JKdOPe8aNLZIiCmTIiceRdo7sb5DCNrV7JyI=;
-	h=From:To:Cc:Subject:Date;
-	b=aSKx67LLqUHeapXIGcj7y77WuqwzzHVC3VrpXMb2+Njxl+MiHU5IBzHxSRb4KKnRs
-	 nvSDt4kgwMTIp2aiiisP/50dNx2tV/d01A+XMic6/DQLR+NdoC9N6BoIDGn4L6SHz+
-	 dncDXO0vVZ0EJT53aXYa6cjEnhAeACDC24s6Or1OrwHDE2x0rIxOmHfspwHjPzkyv1
-	 r3YkyFu9XHYyoFw1LWJhKwsOOH34hQSgVUTNG8P1rfaa8uWiMMe/hNl777RXbxgkcq
-	 +XKfqP/QAxuBSLhaEyfbrz/ROEyJtRYwcoP02RUvWE4ZOGbyHnQHNepvsQFQh9+GBg
-	 vonNLDK5nlAaA==
-From: Sasha Levin <sashal@kernel.org>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VHKeY7HS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796304890; x=1827840890;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+oN4VbTjiJCQetda9qlYZK7ttzQ24YXfw5diaeTqCnY=;
+  b=VHKeY7HSOiHuuGfXUBYTD4ajuYlS/nBuiyEx7OYvBoVL44+k7uUBmpF/
+   RRA9QKUQzg8NeFTCdOdlk0p740hHngveGxRpOjinXVf/LOF91rdBeupya
+   6ObF7TG9zmL2WV3/zHqEC4OYEWhH/tzgG4VV0Gc/pIGe1qXK4AfMaKPjf
+   2V03fyqf8aDTpHgFTMWExG6jbmNVl+zwrx2oLCRzN8Y2G1tTJn05f+WvJ
+   nINHc/I/TXiaNzx6pmydyk5NjfTJvlhKJdPgxiNWMnrNUUuCi5Ua7ceVy
+   nYKZwOJ5boEowEyCQKGq2MKWPj9bgQwGkyyq4CpiRdYKbPVfwgyc0+2nI
+   A==;
+X-CSE-ConnectionGUID: /Uma77F4SsS6z3Q2gsSlLA==
+X-CSE-MsgGUID: 462Ofu5mS0SaZd2YXO2ikA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5201507"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5201507"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:34:49 -0800
+X-CSE-ConnectionGUID: 8/hY2DHoT/WnYDtCELk6ng==
+X-CSE-MsgGUID: CmFK4rCFTFKfWOJMJqe5Jw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13650444"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.74])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:34:47 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 2D2481225B3;
+	Thu, 03 Dec 2026 15:34:45 +0200 (EET)
+Date: Thu, 3 Dec 2026 15:34:45 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Jake Steinman <j@metarealtyinc.ca>
+Cc: bingbu.cao@intel.com, antti.laakso@linux.intel.com, mchehab@kernel.org,
+	hansg@kernel.org, linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH iwlwifi-next] wifi: iwlwifi: mld: remove unused variables in iwl_mld_remove_sta()
-Date: Thu,  3 Dec 2026 08:34:32 -0500
-Message-ID: <20261203133432.3922118-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH] media: ipu6: Don't stop or close a stream that failed to
+ start
+Message-ID: <axFv9Yg4IcDvwiO_@kekkonen.localdomain>
+References: <20261106121905.42571-1-j@metarealtyinc.ca>
+ <avLwlhbOg-9EJo7g@kekkonen.localdomain>
+ <20261110192341.1305587-1-j@metarealtyinc.ca>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,41 +86,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261110192341.1305587-1-j@metarealtyinc.ca>
 
-Commit ebcebe390b9c ("wifi: iwlwifi: mld: request per-STA GTKs for the
-AP") removed the only user of 'vif' in iwl_mld_remove_sta(), and 'vif'
-was the only user of 'mld_sta'. With CONFIG_WERROR the build fails:
+Hi Jake,
 
-  drivers/net/wireless/intel/iwlwifi/mld/sta.c:918:24: error: unused
-    variable 'vif' [-Werror,-Wunused-variable]
+On Tue, Nov 10, 2026 at 02:23:41PM -0500, Jake Steinman wrote:
+> Hi Sakari,
+> 
+> On Tue, Nov 10, 2026 at 12:23:18PM +0200, Sakari Ailus wrote:
+> > Please be careful with git send-email arguments in the future.
+> 
+> Sorry, that was a quoting mistake in my Cc list. It's fixed for future
+> sends.
+> 
+> > I wonder if any firmware communication failure, a timeout or other error
+> > should trigger the IPU reset (once the users are gone). The functions
+> > communicating with the firmware should also probably check that condition.
+> > I just sent a PR on IPU reset changes, they probably don't address this
+> > problem though.
+> 
+> Agreed. This patch also applies cleanly on top of your ipu6 branch. With
+> "media: ipu6: Return errors from stream stop and close" there, a failed
+> start already marks need_reset in ipu6_isys_start_stream_firmware(), and
+> this patch only skips the stop and close calls that can't succeed.
+> 
+> One thing I've seen on Panther Lake: the PSYS is a child of the ISYS, and
+> as far as I can tell the ISYS isn't runtime suspended while the PSYS is in
+> use. So need_reset can stay set until the last PSYS user goes away, which
+> in practice means restarting PipeWire.
+> 
+> "media: ipu6: Don't mark need_reset based on returned buffers" covers the
+> IPU7 case from my need_reset RFC, so please drop that one. I'll test your
+> ipu6 branch on Panther Lake and report back.
 
-Remove both variables.
+Can you resend this so everyone gets to be cc'd? The process effectively
+requires the patch to reach LMML as well.
 
-Fixes: ebcebe390b9c ("wifi: iwlwifi: mld: request per-STA GTKs for the AP")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Based on iwlwifi-next (0cc6bdc71e9d). Built mld/sta.o on x86_64
-allmodconfig with clang 21: it fails before this patch and builds after.
-
- drivers/net/wireless/intel/iwlwifi/mld/sta.c | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/sta.c b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
-index 745f26dfcb545..167a96f80e98f 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/sta.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
-@@ -914,8 +914,6 @@ void iwl_mld_wait_sta_txqs_empty(struct iwl_mld *mld, struct ieee80211_sta *sta)
- 
- void iwl_mld_remove_sta(struct iwl_mld *mld, struct ieee80211_sta *sta)
- {
--	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
--	struct ieee80211_vif *vif = mld_sta->vif;
- 	struct ieee80211_link_sta *link_sta;
- 	u8 link_id;
- 
-
-base-commit: 0cc6bdc71e9d855b90a002280939dfc264a65543
 -- 
-2.53.0
+Regards,
 
+Sakari Ailus
