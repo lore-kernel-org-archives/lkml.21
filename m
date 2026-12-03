@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.208.246.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267155;
-	b=hfAW643h5EzxexaYtrQdNaOrsp1MR/wiEUUPT8IZvJ7aw3tQZXiIXIr2WVBgWxluB3Ok
-	 bLZt8IxeNLl6E5IenVRJgXwQzAfGVHf4ZFe6xawumhH3ldfobP6pCs5Z7ay1fGIo7MDr2
-	 ZGOtfimAEf7YEGXaiZ9L1a1KPeHCXeCz+Zatobm9cxSOBs+EKQwQoA0ZpngUUwpIDn7sb
-	 b5pSKZbjqf8Ww2CDfi3n4TSEb0QntbJ1SKbJd6qnY0Omu3Lj4iuuD3rDQVSqz2E26hUKJ
-	 AKtJ4zCSurJGEnSaftydauDvG0BRLuvE0Iaga1ozmBraqH4XBPMTEunyA2mf1nyHufw==
+	t=1796267289;
+	b=gAXkJAd5DSURC9im+QbfgCXlRqlpgiH4slD3Po/PWLl8eKDte9n8jtiuY7OXZkE95c6W
+	 6pCP5QHtZU7bl835W6zbzP2DQOJ6VAo66tTAUnkv1cwbxlpJc1/gvDrV/YDKV/31E2+c1
+	 vYz4XQ1LWZC+qlqBYMyHjvJ9Gk/wYe1/PSpraTARsrcY1wKWy3bW1MQg7Fybh9xoD16Md
+	 DTAPkm8+0GSDHn5SsmUQII23Q975Y2HETbI931FKA2lxxftu1MQ9UMEZ3xaFTcVYFIeQa
+	 OeKDX68fF3Cy8vqKNX5EwC+Y3WZSeEwLiWiHg036/V+L836SW6ChWfXRLsEtX2aX/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267155;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=qv3o5lsw0SRtTfb70Bv0QgPMcr6stTL3nEuFOuY+6M0=;
-	b=rWV0AVZdQmGYbeKnO/ypZnvrwVhWDwoXtuiZCT/jK8t2d2Fu1OSl3L1P70bPwr0p1/fh
-	 zjMWf2Ps2Vq6nbu52Db+cHb59TGGlWGXOkGywF5tNr/E3X/2vy/QK5ZYUgKZQg6ZVtufY
-	 m4Pa0rLr8gqRgqVgNuCOSuENvFJqAr+pL809WaID1G8A74g2VhpJMvM8G1KD1yMRbLvsQ
-	 YzKO/Nm7yhmDrctfaU7youLVVAcyB8pridPGjmn0Qu80d39jqN00EHFAyVjJqbviOuZkO
-	 5YIhpLJzmOCOod7xbypO5BG74yCpe0AsfxXPWBaLT//H4sc9ScJE1WX2FF+F8/1AvDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267289;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=1jh+0fYuv5u/zLNCljG8Rk3audI0Im2V1iJ0xMY0Ias=;
+	b=Eb0+QaMR/dd3YgjkLxtLZZmk9+DCPK6wb0yXyngz3NYStm+UqaAxZfxH8d3OnvU++ayx
+	 oH15fiUbUfNuJTNSyGc0ixHJRHYbAquh56WIuXIvfHhdjMEHdPITbHXhx44MOtW3XRLeF
+	 MMCpGOzjFFf5GSbZFVbpQxUh5ZQ9zW3kS6eqWXGdIRNgaPOIX43K5OFVeniiLGrcs7NLv
+	 c6zpE1GN8Oq4uKCDNql3y63OVOynqfXUSRrOfbco9kMk0Y7zjOdnMvdH5M3KyLTeRr+DU
+	 R6Ag7L1FUtCEth7CiVyIKqLtMkNJANYLMPLkOLnyewtRImqzUrfp/dWnvMHLpb3Q4nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=ITGfwXpF;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=xry111.site;
+	spf=pass smtp.mailfrom=xry111.site;
+	dkim=pass header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=ZqAccJBj;
+	arc=none smtp.remote-ip=89.208.246.23
+Received: from xry111.site (xry111.site [89.208.246.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20745606A335;
-	Thu,  3 Dec 2026 03:05:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20745606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BE8606A322;
+	Thu,  3 Dec 2026 03:08:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4BE8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xry111.site
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xry111.site
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=ITGfwXpF
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B334upP61577835, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1796267097;
-	bh=qv3o5lsw0SRtTfb70Bv0QgPMcr6stTL3nEuFOuY+6M0=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=ITGfwXpFzQONZYPmdjjksU2Kct5P7l1h7WAzLqiB7sPcL5ZaCZ4I34nzaRI/Qq0mT
-	 9AcHsbCIKRLmMteyWTl+aZFhlncisYCp+jgtiLJz+o3gdrSVTfKvInV1yu8v7BxTMg
-	 8yCMQj0blgdAi3voiURb9y/cPm3q6QgrPUPEH3rrPKQX8dl5PStRm8bu99tyvL1zqP
-	 wtzAT8bjbtxG3kQx/CtwENyDbCscCUlZhye8IqjL8jIdCrAFwxKUQ+yBRmwZTbkyI2
-	 GX0UUjf5AOrK699IcN/og883K1GKbD2GK9NbLbGOMVleQ882PX46AvtIpj9dH8OScN
-	 IAP2MdMSUbcOg==
-Received: from RS-EX-MBS1.realsil.com.cn ([172.29.17.101])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B334upP61577835
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 11:04:57 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS1.realsil.com.cn (172.29.17.101) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 11:04:56 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Thu,
- 3 Dec 2026 11:04:56 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: "hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
-	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>, "kuba@kernel.org"
-	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de"
-	<nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
-	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
-	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: RE: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Thread-Topic: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Thread-Index: AQHdgXihFBjiA5JQPEmfm0L2ky3ffLdJNdiAgAFZ3RD//4XHAIAAitxw
-Date: Thu, 3 Dec 2026 03:04:56 +0000
-Message-ID: <442df8997b3e455894e44c59418822b6@realsil.com.cn>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
- <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
- <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
- <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
-In-Reply-To: <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key, unprotected) header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=ZqAccJBj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xry111.site;
+	s=default; t=1796267282;
+	bh=1jh+0fYuv5u/zLNCljG8Rk3audI0Im2V1iJ0xMY0Ias=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=ZqAccJBjDVsOqSUaLswQryVty0EABmfsC+36f1iG9TsXn22G5s5wEVKuWadRTLsqS
+	 Rp9wl2zxe/u+CpYI7D+bioH5ITGayh9adbaCtfg/3TCteUBFn0ytwCD+01ImhXGBdH
+	 5uQvWMdlYY4Se1VFIJXMlr5Ib4cM1/ReDyK3dZWo=
+Received: from [127.0.0.1] (2607-8700-5500-e873-0000-0000-0000-1001.16clouds.com [IPv6:2607:8700:5500:e873::1001])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (secp384r1) server-digest SHA384)
+	(Client did not present a certificate)
+	(Authenticated sender: xry111@xry111.site)
+	by xry111.site (Postfix) with ESMTPSA id 5261C65EC3;
+	Wed,  2 Dec 2026 22:07:59 -0500 (EST)
+Message-ID: <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
+Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
+From: Xi Ruoyao <xry111@xry111.site>
+To: Huacai Chen <chenhuacai@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, Guo Ren	
+ <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, Jiaxun Yang	
+ <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Thu, 03 Dec 2026 11:07:57 +0800
+In-Reply-To: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,47 +71,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
->
->> I agree. But most of Realtek nics are single chip, mac and phy are
->> highly integrated. Some of the chips share the same PHY ID, but they
->> have different mac version which should be applied different firmware.
->> In this case, I think firmware here can not be moved into PHY driver
->> for the bad design.
->
->We have dealt with bad vendor design before, where ID 2 and 3 are not
->sufficient, or not even filled in.
->
->Look at the Marvell mv88e6xxx switch driver. Some generations of its
->integrated PHYs have the OUI part, but the model is 0. The data sheet even
->says this was intentional!?!?. So the MDIO driver, which knows the switch =
-ID,
->traps reads to ID2, and if it finds the ID value is not reasonable, it rep=
-laces it
->with the ID of the switch. The Marvell PHY driver then knows what sort of =
-PHY
->it is dealing with.
->
->Please don't use bad design as an excuse for layering violations.
->
->If there are other design issues, just describe them, and we can figure ou=
-t a
->workaround.
->
->But step by step you need to move all PHY code out of the MAC driver and i=
-nto
->the PHY driver. And i will not accept any new code which touches PHY regis=
-ters
->from the MAC driver.
->
+On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
+> PCIe host controller from Loongson-3B6000/3C6000 and newer revisions
+> of LS7A2000 supports WriteCombine (WUC) now.
 
-Understand.
+We've accidentally enabled WriteCombine in AOSC OS kernel configuration
+and we still observed display artifacts with AMD GPUs and crashes with
+Intel GPUs on 3B6000/3C6000.  I don't think this is real.
 
-But for single chip, the firmware contains mixed configurations for both MA=
-C and PHY. It has strict timing requirements. During execution, it uses PHY=
-_MDIO_CHG to dynamically switch the access target. The sequence is interlea=
-ved and cannot be split to into two separated phases.
-
-How do you suggest we handle this issue? Any suggestion will be helpful.
-
-Thanks,
-Javen
+--=20
+Xi Ruoyao <xry111@xry111.site>
