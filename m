@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302979;
-	b=mjAa1yWTIAKUb7rTGDa52t3otaUvjRIEVx8NzA6EqRSwSGfqBZI2wfv8O3s6MT2Izhq2
-	 1DOPXjTwwSe20xHhIU+vLYPzz7CTrD4/12SG9ipWi9XzlddRRe9r6WuueCh4/CUYVRzK2
-	 v3s7M3ljX2R54sdJ9oFuhBvjNWwXavWliO/wvpt0JuBIS8u96lw0LmxKiybzQmqdvgorr
-	 7ssXwWzwlLyMR2YnKjEcN9LE3TIDTnPEmDEZ0MLg8s1EsONbZDx7ZJ/WVa8jwlpS9AxaE
-	 Ud42wEpzUhfGTFvbZIa7klx+z8/mmi9A/mZ4T3p/6QSKhW/AKutASq+Z4FjFATYO8MA==
+	t=1796302981;
+	b=K0QE/7UR+77IMpqZTHV1P3LszFzkLSHDL9riVE5lIRhu+oQXLktRB8I3k58pJYnOI/Bf
+	 R0GdyPVJVdQyGsd78qVBoZzjomkdvMSWj6VlovYyzF9ZCLIhJLghmovu1cdvZDnDiafUa
+	 6pOSYa2EryjiUj7scG9GxVWJpsvbLYNwTlawIdQXkR7PuiJTB05+U79jMOxdVV4e1mfNn
+	 8dG/3rvif7jM4N3oBhF1YqPs09qvYcjhtJpQNx5uYX1MyWZO6J49vIAUDRzwrO7FGdgnh
+	 RzGwy2PacUa80UO6NF690GPlONC26WPAZntDtJOA8Vvg4arFVawT65iRCSYrzQxtM/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302981;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-Zmail-TransId:X-Zmail-LocalSMTP:X-Zmail-RealSender:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-ZMAIL-USEORIGINALEMLTOOUTBOUND:Content-Transfer-Encoding:X-MAIL:
 	 X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:
 	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=SsTiUKKH3N7WS3PDqzZ28/JKz1al2b3mGlBoFKGo/jQ=;
-	b=YIzfmk3tYJhl8SuXNmJ1Io9ykpblI7HuzSbp0W2cM96FO5RZdjEfiA+A5gSVeaD0HRr0
-	 J8sAUlLJ9L9Q85QjqI5cmJOEbetZJFPG8i6MYgTVRGyli46lVhbPi84WvLQk6W4gIywSF
-	 jAjJR+ac8NAHxHZKogV4zXoOILZkGHU5PXg1pDzmZfcCNrEFqs/NsmXA4MvIrNydotcjN
-	 yC1wNY8I0kNbpq2XRXTEm/DkIqZPIMPj453IWgwiXf5gAxw31cevmZm/ubcI65rnlJQWx
-	 Y3NHANDJl70/wJrsXKKn+hdjK6J7mJefKc9TVq0V0Yqix7S0dnFWhu90kJAVFWYAXgQ==
+	bh=r5oPvXYg36qr5esPptlAa6bobc6JVfJ2ELqEAi6IQ5k=;
+	b=puSIDq64rLi+tKUnXwDluPB1Q3i9Y3R2Xq3ISLdVqa2GBbJhvoygcXfBaHiIECX3ntXa
+	 eZoWs+VGVTJWfYlDRtmJgnf94ErZVR7NiQf20HA1UTlE0s+lQtFNDKBxNVt44/l//nADr
+	 XaIfJwSsYudlteXk9LEY6vITKe0UyNatCslf1IuPLp1dFPdqi6cQITZHYtavYJfMKZyv/
+	 P24CfNqHoY5UUB940aoAZwQCH8u0BJbAen9p5gu+zo/0PYiZN/OJlA9//t8IsM9wpiepf
+	 G9kqfbKNIJ5U0JONVa1o9uBxOdbvlWDib8iljaRUVAkbZHDphGdQK356v8vyskwJxaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=gn3A5xxs;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=lf08lKnn;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E772606A6A6;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CC606A33D;
 	Thu,  3 Dec 2026 13:02:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E772606A6A6
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650CC606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=gn3A5xxs
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=lf08lKnn
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jgFCv73W0z5B1Hr;
-	Thu, 03 Dec 2026 21:02:51 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jgFD25Hg0z5B108;
+	Thu, 03 Dec 2026 21:02:58 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796302972;
-	bh=06qFwkN1Jcuk3n+c0gKFG8cUfYn4k+2c9H9GUyzoo8g=;
+	s=z202610; t=1796302978;
+	bh=0kvKJKbk3uEKeXdBJLNnMR2EWM9yTbGwqULKvbCgT7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gn3A5xxs4k/AJO2xnDk2E+dgtEzZ1gH6IlTO0lEJJXHjyOMOiKHLBLqbnJ2aEz9xL
-	 iGx8i/9uTmMM4B4EI9RGmGDnaJ0qJoxaAQwbx/9/Q4QsO0reOn7wCskgZMIixB/Kw3
-	 uZAbaBzyv+ANI4UzvusXd+PKpZLFwKyeQ6H2DUOLrGHQ9tHZ18H8JHA6Wb1vuhdMg7
-	 vQ5HH5xu4x40mhPl1npY8UtJX9kSdkLNj8dkgCMo1P0IJtsmjMbcvsJ3+hXe+aSUE4
-	 TxqNeW/KMS6pRQ1Vv1BFhRNNUOdF4K7nDkpvP4ZgM89i/Y4h7A5noQAJ2y7ENu/4Wc
-	 giYJdBdFRj0XQ==
-Received: from szxlzmapp04.zte.com.cn ([10.5.231.166])
-	by mse-fl1.zte.com.cn with SMTP id 6B3D2eXP061341;
-	Thu, 3 Dec 2026 21:02:40 +0800 (+08)
+	b=lf08lKnn0UefAOt4XHG3yT6gn4dRicMk+2TF7bT6XjcBtFhOUwqpaMii0gpUD6NEg
+	 6LNomSBMjKMgqVRjGMJHR9rqXnDmq7+UdwYv0ccLy1ZSUd5M/o2cTF1ar/YndaQyRn
+	 rkElvPvTxVNYq1KfYTh2KiCW/NjPmXSGtOVG77OT56lVYlhYAj4Ta2NwtBQKKZdxiR
+	 uf2HMlYst04IqHRCYL0NC9iogZtPPbmqSpw/h2M79FTBI6GVn/Yaxo5RP/AY9cA6Fp
+	 QtAqe0qsNu+PPrcBFbk0T7tQg5yGoZQ0q0lK//qgHUrIH3ZnVo2yk99qqGDWol5fxi
+	 ZYJUUgbpfSxAw==
+Received: from szxlzmapp03.zte.com.cn ([10.5.231.207])
+	by mse-fl2.zte.com.cn with SMTP id 6B3D2gb4077301;
+	Thu, 3 Dec 2026 21:02:42 +0800 (+08)
 	(envelope-from zhang.yanze@zte.com.cn)
 Received: from localhost.localdomain (unknown [192.168.6.15])
 	by smtp (Zmail) with SMTP;
-	Thu, 3 Dec 2026 21:02:43 +0800
-X-Zmail-TransId: 3e816b116873034-8599b
+	Thu, 3 Dec 2026 21:02:45 +0800
+X-Zmail-TransId: 3e816b116874034-859be
 X-Zmail-LocalSMTP: 1
 X-Zmail-RealSender: zhang.yanze@zte.com.cn
 From: Yanze Zhang <zhang.yanze@zte.com.cn>
@@ -69,9 +69,9 @@ Cc: Markus.Elfring@web.de, lkp@intel.com, linux-kernel@vger.kernel.org,
         linux-rdma@vger.kernel.org, wei.quan@zte.com.cn,
         han.junyang@zte.com.cn, ran.ming@zte.com.cn, han.chengfei@zte.com.cn,
         zhang.yanze@zte.com.cn
-Subject: [PATCH rdma v10 3/7] RDMA/zrdma: Add internal headers and hardware register definitions
-Date: Thu,  3 Dec 2026 20:49:24 +0800
-Message-ID: <20261203124928.48716-4-zhang.yanze@zte.com.cn>
+Subject: [PATCH rdma v10 6/7] RDMA/zrdma: Add device probe and remove logic
+Date: Thu,  3 Dec 2026 20:49:27 +0800
+Message-ID: <20261203124928.48716-7-zhang.yanze@zte.com.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
 References: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
@@ -86,254 +86,333 @@ Precedence: list
 MIME-Version: 1.0
 X-ZMAIL-USEORIGINALEMLTOOUTBOUND: 1
 Content-Transfer-Encoding: 8bit
-X-MAIL:mse-fl1.zte.com.cn 6B3D2eXP061341
+X-MAIL:mse-fl2.zte.com.cn 6B3D2gb4077301
 X-TLS: YES
 X-ENVELOPE-SENDER: zhang.yanze@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Thu, 03 Dec 2026 21:02:52 +0800
+X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 21:02:58 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B11687B.000/4jgFCv73W0z5B1Hr
+X-Fangmail-MID-QID: 6B116882.001/4jgFD25Hg0z5B108
 
-Add internal header files for main driver logic and hardware registers.
-These headers define the structures and constants used by the subsequent
-implementation patches.
+Implement the auxiliary bus probe and remove functions, including device
+initialization, hardware resource setup, and IB device registration.
+This replaces the stub probe from the initial skeleton patch. The file
+is modified rather than deleted, so every commit of the series builds on
+its own.
+
+The device ops are installed right after ib_alloc_device(), so that the
+dealloc_driver hook is in place before any resource is taken. The hook
+releases the hardware resources and the address handle list lock, and it
+only destroys the lock when it was actually initialised. The pci device
+is owned by the PF driver, so the driver does not release it.
+
+The netdev is bound to the IB device and the DMA capable device is
+handed to the core before the device is registered, so that the port
+queries read the netdev the auxiliary device belongs to and the core
+does not have to fall back to the kernel virtual address of the
+scatterlists.
 
 Signed-off-by: Yanze Zhang <zhang.yanze@zte.com.cn>
 ---
- drivers/infiniband/hw/zrdma/zrdma_hw.h   |  21 +++
- drivers/infiniband/hw/zrdma/zrdma_main.h | 177 +++++++++++++++++++++++
- drivers/infiniband/hw/zrdma/zrdma_type.h |   6 +
- 3 files changed, 204 insertions(+)
- create mode 100644 drivers/infiniband/hw/zrdma/zrdma_hw.h
- create mode 100644 drivers/infiniband/hw/zrdma/zrdma_main.h
+ drivers/infiniband/hw/zrdma/zrdma_main.c  | 172 +++++++++++++++++++++-
+ drivers/infiniband/hw/zrdma/zrdma_verbs.c |  56 +++++++
+ 2 files changed, 225 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/hw/zrdma/zrdma_hw.h b/drivers/infiniband/hw/zrdma/zrdma_hw.h
-new file mode 100644
-index 0000000000000..16c5041ac0757
---- /dev/null
-+++ b/drivers/infiniband/hw/zrdma/zrdma_hw.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
-+ *
-+ * ZTE DingHai Rdma driver
-+ * Copyright (c) 2022-2026, ZTE Corporation
-+ */
-+
-+#ifndef ZRDMA_HW_H
-+#define ZRDMA_HW_H
-+#include "zrdma_main.h"
-+
-+#define ZXDH_MAX_CQE 0x200000
-+#define ZXDH_MAX_QP 0x4000
-+#define ZXDH_MAX_MR 0x10000
-+#define ZXDH_MAX_CQ 0x4000
-+#define ZXDH_MAX_SRQ 0x2000
-+#define ZXDH_MAX_PD 0x100000
-+#define ZXDH_MAX_AH 0x10000
-+#define ZXDH_MAX_MCG 0x4000
-+#define ZXDH_MAX_8K_IDX 0x1c0
-+
-+#endif /* ZRDMA_HW_H */
-diff --git a/drivers/infiniband/hw/zrdma/zrdma_main.h b/drivers/infiniband/hw/zrdma/zrdma_main.h
-new file mode 100644
-index 0000000000000..d65811735e74e
---- /dev/null
-+++ b/drivers/infiniband/hw/zrdma/zrdma_main.h
-@@ -0,0 +1,177 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
-+ *
-+ * ZTE DingHai Rdma driver
-+ * Copyright (c) 2022-2026, ZTE Corporation
-+ */
-+
-+#ifndef ZRDMA_MAIN_H
-+#define ZRDMA_MAIN_H
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/pci.h>
-+#include <linux/spinlock.h>
-+#include <rdma/ib_user_verbs.h>
+diff --git a/drivers/infiniband/hw/zrdma/zrdma_main.c b/drivers/infiniband/hw/zrdma/zrdma_main.c
+index da42494a43c69..fe4187cef68f5 100644
+--- a/drivers/infiniband/hw/zrdma/zrdma_main.c
++++ b/drivers/infiniband/hw/zrdma/zrdma_main.c
+@@ -6,11 +6,96 @@
+ 
+ #include <linux/module.h>
+ #include <linux/auxiliary_bus.h>
++#include <linux/types.h>
++#include <linux/netdevice.h>
 +#include <rdma/ib_verbs.h>
-+#include <rdma/zrdma_abi.h>
-+#include <net/addrconf.h>
 +
-+#include "zrdma_type.h"
-+#include "zrdma_ctrl.h"
-+#include "zrdma_defs.h"
-+
-+#define ZXDH_FUNC_TYPE(vport_id) (((vport_id) >> 11) & 0x1)
-+#define ZXDH_PF_ID(vport_id) (((vport_id) >> 8) & 0x7)
-+#define ZXDH_EP_ID(vport_id) (((vport_id) >> 12) & 0x7)
-+
-+#define ZXDH_RST_TIMEOUT_HZ 4
-+
-+#define ZXDH_RDMA_COMMON_FUNC_CAP 1
-+#define ZXDH_RDMA_COMM_FUNC BIT_ULL(24)
-+
-+extern const struct ib_device_ops zxdh_dev_ops;
-+
-+struct zxdh_pci_f;
-+
-+enum zxdh_func_type {
-+	ZXDH_FUNC_NUM_REQUIRE = 0,
-+	ZXDH_FUNC_IRQ_FREE = 3,
-+};
-+
-+enum init_completion_state {
-+	INVALID_STATE = 0,
-+	INITIAL_STATE,
-+};
-+
-+enum zxdh_rdma_vers {
-+	ZXDH_GEN_2,
-+};
-+
-+struct zxdh_gen_ops {
-+	int (*zxdh_common_func)(void *in_param, void *out_param, u32 opcode);
-+};
-+
-+struct zxdh_pci_f {
-+	u8 ftype : 1;
-+	u8 *mem_rsrc;
-+	u8 rdma_ver;
-+	u8 rst_to;
-+	u8 pf_id;
-+	u8 ep_id;
-+	u32 msix_count;
-+	u32 max_mr;
-+	u32 max_qp;
-+	u32 max_cq;
-+	u32 max_ah;
-+	u32 max_mcg;
-+	u32 max_pd;
-+	u32 next_pd;
-+	u32 max_cqe;
-+	u32 max_srq;
-+	u32 max_pri;
-+	u16 max_8k_idx;
-+	u32 *qp_cnt_8k_idxs;
-+	u32 ceqs_count;
-+
-+	unsigned long *allocated_qps;
-+	unsigned long *allocated_cqs;
-+	unsigned long *allocated_mrs;
-+	unsigned long *allocated_pds;
-+	unsigned long *allocated_mcgs;
-+	unsigned long *allocated_ahs;
-+	unsigned long *allocated_srqs;
-+	unsigned long *allocated_pris;
-+	unsigned long *allocated_8k_idx;
-+
-+	struct zxdh_sc_dev sc_dev;
-+	struct pci_dev *pcidev;
-+	struct zxdh_rdma_core_dev *zdev_info;
-+	struct zxdh_hw hw;
-+
-+	spinlock_t rsrc_lock; /* protects resource allocation arrays */
-+
-+	struct msix_entry *msix_entries;
-+	struct zxdh_gen_ops gen_ops;
-+	struct zxdh_device *zdev;
-+	u16 qp_index;
-+	bool net_irq_cap;
-+	int common_func_num_max;
-+	void *dh_dev;
-+};
-+
-+struct zxdh_device {
-+	struct ib_device ibdev;
-+	struct zxdh_pci_f *rf;
-+	struct net_device *netdev;
-+	struct list_head ah_list;
-+	struct mutex ah_list_lock; /* protects ah_list operations */
-+	u8 ibdev_status;
-+	u8 roce_mode : 1;
-+	enum init_completion_state init_state;
-+	struct zxdh_auxiliary_dev *zxdh_adev;
-+	atomic_t tx_port_affinity;
-+	atomic_t sport_counter;
-+};
-+
-+static inline struct zxdh_device *to_zdev(struct ib_device *ibdev)
++#include "zrdma_main.h"
++#include "zrdma_verbs.h"
+ 
+ MODULE_LICENSE("Dual BSD/GPL");
+ MODULE_AUTHOR("Yanze Zhang <zhang.yanze@zte.com.cn>");
+ MODULE_DESCRIPTION("ZTE Ethernet Protocol Driver for RDMA");
+ 
++/* Must be called after zxdh_get_common_func_num_max(). */
++/* The firmware supports the interrupt request and the interrupt free
++ * opcodes when the highest opcode it reports is beyond the free one.
++ */
++static void zxdh_get_net_irq_cap(struct zxdh_pci_f *rf)
 +{
-+	return container_of(ibdev, struct zxdh_device, ibdev);
++	if (rf->common_func_num_max > ZXDH_FUNC_IRQ_FREE &&
++	    rf->common_func_num_max != 0xFF)
++		rf->net_irq_cap = true;
 +}
 +
-+static inline int zxdh_alloc_rsrc(struct zxdh_pci_f *rf,
-+				  unsigned long *rsrc_array, u32 max_rsrc,
-+				  u32 *req_rsrc_num, u32 *next,
-+				  const char *rsrc_name)
++static void zxdh_get_common_func_num_max(struct zxdh_pci_f *rf)
 +{
-+	u32 rsrc_num;
-+	int ret;
++	int num_max;
 +
-+	/* The pool is searched and the resource is taken under the lock, so
-+	 * that two callers cannot pick the same resource. The lock is
-+	 * taken with a guard, so that it is released on every exit path.
-+	 * The exhaustion log is printed once the lock is released again,
-+	 * because printk must not run while a spinlock is held.
-+	 *
-+	 * The search starts at the position after the last allocation, so
-+	 * that the resources are handed out in turn. After the wrap-around
-+	 * the position points after the last allocation again, which
-+	 * affects the order of the allocations only.
-+	 */
-+	{
-+		guard(spinlock_irqsave)(&rf->rsrc_lock);
-+
-+		rsrc_num = find_next_zero_bit(rsrc_array, max_rsrc, *next);
-+		if (rsrc_num >= max_rsrc)
-+			rsrc_num = find_first_zero_bit(rsrc_array, max_rsrc);
-+		if (rsrc_num < max_rsrc) {
-+			__set_bit(rsrc_num, rsrc_array);
-+			*next = rsrc_num + 1;
-+			if (*next == max_rsrc)
-+				*next = 0;
-+			*req_rsrc_num = rsrc_num;
-+			ret = 0;
-+		} else {
-+			ret = -EOVERFLOW;
++	if (rf->gen_ops.zxdh_common_func) {
++		num_max = rf->gen_ops.zxdh_common_func(NULL, NULL,
++						       ZXDH_FUNC_NUM_REQUIRE);
++		if (num_max >= 0 && num_max != 0xFF) {
++			rf->common_func_num_max = num_max;
++			return;
 +		}
 +	}
-+
-+	if (ret)
-+		pr_err("zrdma: %s pool exhausted (capacity %u)\n",
-+		       rsrc_name, max_rsrc);
-+
-+	return ret;
++	rf->common_func_num_max = -1;
 +}
 +
-+static inline void zxdh_free_rsrc(struct zxdh_pci_f *rf,
-+				  unsigned long *rsrc_array, u32 rsrc_num)
++static void zxdh_fill_device_info(struct zxdh_device *zdev,
++				  struct zxdh_rdma_core_dev *zdev_info)
 +{
-+	guard(spinlock_irqsave)(&rf->rsrc_lock);
++	struct zxdh_pci_f *rf = zdev->rf;
 +
-+	__clear_bit(rsrc_num, rsrc_array);
++	rf->ftype = ZXDH_FUNC_TYPE(zdev_info->vport_id);
++	rf->pf_id = ZXDH_PF_ID(zdev_info->vport_id);
++	rf->sc_dev.ep_id = ZXDH_EP_ID(zdev_info->vport_id);
++	rf->ep_id = rf->sc_dev.ep_id;
++	rf->sc_dev.driver_load = true;
++
++	rf->zdev_info = zdev_info;
++	rf->pcidev = zdev_info->pdev;
++
++	rf->msix_count = zdev_info->msix_count;
++	rf->msix_entries = zdev_info->msix_entries;
++	if (rf->msix_count)
++		rf->sc_dev.max_ceqs = (rf->msix_count - 1);
++	else
++		rf->sc_dev.max_ceqs = 0;
++	/* The number of completion vectors is reported to the core as
++	 * ib_device.num_comp_vectors. The core divides by it and
++	 * rejects every uverbs CQ creation when it is zero, so the count
++	 * is never allowed to drop below one.
++	 */
++	rf->ceqs_count = rf->sc_dev.max_ceqs ? rf->sc_dev.max_ceqs : 1;
++	rf->rdma_ver = ZXDH_GEN_2;
++	rf->rst_to = ZXDH_RST_TIMEOUT_HZ;
++	rf->qp_index = 0;
++	rf->gen_ops.zxdh_common_func = NULL;
++	rf->net_irq_cap = false;
++	rf->dh_dev = NULL;
++	if (FIELD_GET(ZXDH_RDMA_COMM_FUNC, zdev_info->ver.support) ==
++	    ZXDH_RDMA_COMMON_FUNC_CAP) {
++		if (zdev_info->ops && zdev_info->ops->zxdh_common_func)
++			rf->gen_ops.zxdh_common_func =
++				zdev_info->ops->zxdh_common_func;
++	}
++
++	zxdh_get_common_func_num_max(rf);
++	zxdh_get_net_irq_cap(rf);
++
++	rf->zdev = zdev;
++
++	atomic_set(&zdev->tx_port_affinity, 0);
++	atomic_set(&zdev->sport_counter, 0);
++
++	INIT_LIST_HEAD(&zdev->ah_list);
++	mutex_init(&zdev->ah_list_lock);
++	zdev->init_state = INITIAL_STATE;
++	zdev->roce_mode = true;
 +}
 +
-+int zxdh_ctrl_init_hw(struct zxdh_pci_f *rf);
-+int zxdh_ib_register_device(struct zxdh_device *zdev);
+ /* The name has to match the auxiliary device that the DingHai PF
+  * driver creates.
+  */
+@@ -26,14 +111,95 @@ MODULE_DEVICE_TABLE(auxiliary, zxdh_auxiliary_id_table);
+ static int zxdh_probe(struct auxiliary_device *aux_dev,
+ 		      const struct auxiliary_device_id *id)
+ {
+-	/* Placeholder: Real probe logic will be added in subsequent patches */
+-	dev_info(&aux_dev->dev, "ZTE DingHai RDMA device detected (stub)\n");
++	struct zxdh_auxiliary_dev *zxdh_adev =
++		container_of(aux_dev, struct zxdh_auxiliary_dev, adev);
++	struct zxdh_device *zdev;
++	struct zxdh_pci_f *rf;
++	struct net_device *netdev;
++	int err;
 +
-+#endif /* ZRDMA_MAIN_H */
-diff --git a/drivers/infiniband/hw/zrdma/zrdma_type.h b/drivers/infiniband/hw/zrdma/zrdma_type.h
-index ded4052453455..c6ad2be17c159 100644
---- a/drivers/infiniband/hw/zrdma/zrdma_type.h
-+++ b/drivers/infiniband/hw/zrdma/zrdma_type.h
-@@ -21,6 +21,12 @@ enum zxdh_function_type {
- 	ZXDH_FUNCTION_TYPE_VF,
- };
++	if (!zxdh_adev->rdma_ops || !zxdh_adev->rdma_ops->get_rdma_netdev) {
++		pr_err("zrdma: rdma_ops or get_rdma_netdev is NULL\n");
++		return -EINVAL;
++	}
++
++	if (!zxdh_adev->zxdh_info) {
++		pr_err("zrdma: zxdh_info is NULL\n");
++		return -EINVAL;
++	}
++
++	/* The pci device is the DMA capable device of the IB device and
++	 * the source of the vendor id, so it has to be there.
++	 */
++	if (!zxdh_adev->zxdh_info->pdev) {
++		pr_err("zrdma: pci device is NULL\n");
++		return -EINVAL;
++	}
++
++	netdev = zxdh_adev->rdma_ops->get_rdma_netdev(zxdh_adev->parent);
++	if (!netdev) {
++		pr_err("zrdma: failed to get netdev\n");
++		return -ENODEV;
++	}
++
++	zdev = ib_alloc_device(zxdh_device, ibdev);
++	if (!zdev)
++		return -ENOMEM;
++
++	/* Install the device ops before anything can fail, so that every
++	 * ib_dealloc_device() below runs the dealloc_driver hook and the
++	 * resources allocated so far are released.
++	 */
++	ib_set_device_ops(&zdev->ibdev, &zxdh_dev_ops);
++
++	zdev->zxdh_adev = zxdh_adev;
++	zdev->netdev = netdev;
++
++	zdev->rf = kzalloc_obj(*zdev->rf);
++	if (!zdev->rf) {
++		ib_dealloc_device(&zdev->ibdev);
++		return -ENOMEM;
++	}
++
++	zxdh_fill_device_info(zdev, zxdh_adev->zxdh_info);
++
++	rf = zdev->rf;
++	err = zxdh_ctrl_init_hw(rf);
++	if (err)
++		goto err_dealloc;
++
++	err = zxdh_ib_register_device(zdev);
++	if (err)
++		goto err_dealloc;
++
++	dev_set_drvdata(&aux_dev->dev, zdev);
++
+ 	return 0;
++
++err_dealloc:
++	ib_dealloc_device(&zdev->ibdev);
++
++	return err;
+ }
  
-+/*
-+ * The structures below describe the auxiliary device of the DingHai PF
-+ * driver. Their layout has to match the definition of the PF driver
-+ * exactly, because the probe path reads them through the auxiliary device
-+ * that the PF driver provides.
+ static void zxdh_remove(struct auxiliary_device *aux_dev)
+ {
+-	dev_info(&aux_dev->dev, "ZTE DingHai RDMA device removed (stub)\n");
++	struct zxdh_device *zdev = dev_get_drvdata(&aux_dev->dev);
++
++	if (!zdev) {
++		dev_err(&aux_dev->dev, "%s: zdev is NULL\n", __func__);
++		return;
++	}
++
++	/* Clear the drvdata before the device is freed, so that it does
++	 * not point to the released ib_device any more.
++	 */
++	dev_set_drvdata(&aux_dev->dev, NULL);
++
++	/* No 'get' on the ib_device, so the _and_put variant would
++	 * underflow ib_device.refcount; see cover letter.
++	 */
++	ib_unregister_device(&zdev->ibdev);
+ }
+ 
+ static struct auxiliary_driver zxdh_auxiliary_drv = {
+diff --git a/drivers/infiniband/hw/zrdma/zrdma_verbs.c b/drivers/infiniband/hw/zrdma/zrdma_verbs.c
+index b5322a8e129bb..a410ef4521ad5 100644
+--- a/drivers/infiniband/hw/zrdma/zrdma_verbs.c
++++ b/drivers/infiniband/hw/zrdma/zrdma_verbs.c
+@@ -11,6 +11,31 @@
+ #include <linux/etherdevice.h>
+ #include <linux/rtnetlink.h>
+ 
++/* Release everything the probe path may have allocated. The hook is
++ * called from ib_dealloc_device(), so it must tolerate a partially
++ * initialised device.
 + */
- struct zxdh_rdma_core_dev;
++void zxdh_ib_dealloc_device(struct ib_device *ibdev)
++{
++	struct zxdh_device *zdev = to_zdev(ibdev);
++
++	if (!zdev)
++		return;
++
++	if (zdev->rf) {
++		kvfree(zdev->rf->qp_cnt_8k_idxs);
++		kvfree(zdev->rf->mem_rsrc);
++		kfree(zdev->rf);
++		zdev->rf = NULL;
++	}
++
++	/* ah_list_lock is only initialised by zxdh_fill_device_info(),
++	 * which is skipped when the probe fails earlier.
++	 */
++	if (zdev->init_state != INVALID_STATE)
++		mutex_destroy(&zdev->ah_list_lock);
++}
++
+ /* Fetch the driver info for @zdev->netdev, or for its first lower device
+  * when it is a bond. The lower device list is protected by rtnl_lock.
+  *
+@@ -317,6 +342,17 @@ static int zxdh_init_rdma_device(struct zxdh_device *zdev)
+ 	return 0;
+ }
  
- struct zxdh_rdma_core_ops {
++static void zxdh_port_ibevent(struct zxdh_device *zdev)
++{
++	struct ib_event event;
++
++	event.device = &zdev->ibdev;
++	event.element.port_num = 1;
++	event.event = zdev->ibdev_status ? IB_EVENT_PORT_ACTIVE :
++						 IB_EVENT_PORT_ERR;
++	ib_dispatch_event(&event);
++}
++
+ int zxdh_ib_register_device(struct zxdh_device *zdev)
+ {
+ 	int ret;
+@@ -325,13 +361,32 @@ int zxdh_ib_register_device(struct zxdh_device *zdev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = ib_device_set_netdev(&zdev->ibdev, zdev->netdev, 1);
++	if (ret)
++		goto error;
++
++	zdev->rf->hw.device = &zdev->rf->pcidev->dev;
++	dma_set_max_seg_size(zdev->rf->hw.device, SZ_1G);
++
++	/* Publish the link state before the device becomes visible to
++	 * userspace, so a racing ULP never observes a stale status.
++	 */
++	zdev->ibdev_status = 1;
++
+ 	ret = ib_register_device(&zdev->ibdev, "zrdma%d", zdev->rf->hw.device);
+ 	if (ret)
+ 		goto error;
+ 
++	zxdh_port_ibevent(zdev);
++
+ 	return 0;
+ 
+ error:
++	/* There is nothing to undo here: ib_device_set_netdev() only fails
++	 * before it takes the netdev reference, and the reference it takes
++	 * on success is released by free_netdevs() when the device is
++	 * deallocated.
++	 */
+ 	pr_err("zrdma: Register RDMA device fail, ret=%d\n", ret);
+ 
+ 	return ret;
+@@ -341,6 +396,7 @@ const struct ib_device_ops zxdh_dev_ops = {
+ 	.owner = THIS_MODULE,
+ 	.driver_id = RDMA_DRIVER_ZRDMA,
+ 	.uverbs_abi_ver = ZXDH_ABI_VER,
++	.dealloc_driver = zxdh_ib_dealloc_device,
+ 	.query_device = zxdh_query_device,
+ 	.query_port = zxdh_query_port,
+ 	.query_pkey = zxdh_query_pkey,
 -- 
 2.43.5
 
