@@ -1,86 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284166;
-	b=bkyPSVMhovn8a+Vbqu3Ru6bTK3l06Cv7e/a2L1Fbwq/eUuNas1aU9TA6D7aOk13da7Gg
-	 BJKyf4mXUypOmyjWZ1fcHmEgaX0FM2IDbHYEaei3ND8G8QreN0mta9z1lRYy2RjNx4YWI
-	 hyfztDE61C5gKispYqQmbq7C1tl/5b5uQGOSTzcUpx4PYz2idTVacJF3sJZ3qEdOyM3OX
-	 mjRDvtESZSIuYsFpIyzUpzFBmuJ6vxgyhwSkGGA238Mjw3qBOxu2Z6GP3nfiYeqYJwB/h
-	 bxI1pN/gt8EPC/gEPIXqyicSbA+NgsncyFPXU+9iQEqs9xiX4HQLRQB6gk1yHKUYdaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vfZIULogg+4koJQbd5UatPvVdPEOD1OgBPvhb1QjaAg=;
-	b=ixdKLY0sjaPbH+I7X1vrW908dlvFiMbh2Iy2YY8nflkVj//pWqCfzCLQtNhIzFDXXC1A
-	 Gf7Kl90gRaxqmKkpLW7NHszrSkVETmnd0JHw/Zz30CKLM+p6IvRX2lQJl9x0sH1BEmKAS
-	 HdsEnjZScskyqobUfNnjx1+78jwFwYnpzzbxZAdpyNa3w2pPKL8GNCMqGYMmixkSVbEyX
-	 aPjf7LNtqETAmYWGzcmXUAjIj8K9mTLbKM8IeNudZU4SYN08SQ2/vNFxfTLoM86Vzb8tj
-	 VZlVuhu/69BmdxEkF/nOKtC6bzzl3I41nbis1H0ddkli1pqwNzK/xXh3nTtD8MgMLIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IpLHDa02;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796284212;
+	b=i0/Mcqfxh5WeDHWpajkeE8aprQwa7jtpkYo3HSm6hPAfNwe31Spx9Vr3J1l7oQxxUNms
+	 Wf54w2scVLcr3xNqMKI74Kvxu8oL9kfIQZhq7K5zHYhyNgCozHgP6s75/zEejUmc+Ca1O
+	 p9EMqgqtgA2QyStQuIySUasqpEN8xc9DMbJJ0i0i/SgK2HeMlYwpYP1fJNQYz/NOnEWL4
+	 T9UYCeeh6It5s0NueEdZwW0A0ooiLCR1NAd3LRuhgjv+aKK9ajMtWkGOAym1FUx3J8BJG
+	 JGya+vz0ow1hshfJ380bUQOJ8sNvmlcafWcoReTxyHXRbc0FGhGwlSlaZKEVnHUmgSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284212;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VT3OF/m0TxmMg21Qi6VJcEMLkEzQfnGylJeAaRKaRJw=;
+	b=ng4wpEugYGgksi9fmp7eqFuhp3asGsBzl7T0FG9/X5l4AJUIOyFialyiSCThE1/OHHXz
+	 v2tFhOgraySCR4y2PkUvfulMnzgzxZh9Z3P1XY9PWe+0Mh3N05H6SywTE6kUfTdwHck6X
+	 hjsugVR9fhhYDQZqS1egl72qHPh5kuL2wn5IOWLb1lftsnuysBjaudewXTj/7tImWvJ5U
+	 TrN8N1E5HcW4yTNG8tnmH28aU/+qzPfKm16NdVHP/crf2rzuMN9KF3kedVH1SxHLiE5+1
+	 GC+PXisaPSXJ1EH7s37VRaURi1GEBKUs/zxTDIqA9UVRjnbU4vrSMqTk4mQlOxlKBaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=I6gCE5D4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.48
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011048.outbound.protection.outlook.com [52.101.57.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08750606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08750606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB50606A322;
+	Thu,  3 Dec 2026 07:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB50606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IpLHDa02
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c524aaf5f23so4996866b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:49:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796284164; x=1796888964; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vfZIULogg+4koJQbd5UatPvVdPEOD1OgBPvhb1QjaAg=;
-        b=IpLHDa02aubYWL4R/radk9czmqdfnJbE+wP7xt0yO+XVBEAuHCnUbUKoPf4u1SAwTP
-         v6x5BqeNfe/AhRoiX6D5Al2tLea2Pu0Mo1qRS0PfAE8mp2E1Q3Q7MVwqsKaTzbBS+Ocm
-         DbwyCnDb4BYvaDAiASjw26WDx/d8kx+4cCy2b+r9kQe/HoSdSELlsio+dYiJqkpfaZpg
-         87VgyFDUvOrYo0/uoOPVge5NXxZsMEtnxKtmjeBdQBIWRQE+ZGcmYLUczMTfcCv+4ORg
-         ytxln5wdvQ6VC3iMHTufwDeddWwGAKMWWhins1rYAF+DiJdjLgGT3Tg5h+BN/QpObBh/
-         zQsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284164; x=1796888964;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vfZIULogg+4koJQbd5UatPvVdPEOD1OgBPvhb1QjaAg=;
-        b=uX3O4LL73vmMeANHV+CzyX5uubKHhI/pt7MdQaKutrwrglmUXQ7lMQhSHo6jWwkohe
-         +fPQRc5OGd7wMPZ03KAQ2zn34l7urAf4ahb+baHOkenXtrEZH5jHcRonWLrZKUQJM+oS
-         LdFgN33XYDit2aovX23yuG8QI5TwgdMQETI5jKgAC7y79abI0PIZu6y+RF/uBfxt4kAU
-         teFadx+Tk51OsuXPA+QLvAEiSY/sQmq8jlA7x5a2YgdG7fG0qxt0lqYTOVpwKW7+X8Yt
-         UHVNLeK4Y5QPa6bdFsTJkWYiBS45D78pGzvEibScMhkXeRlXMQGsMfc2fQaqQLzjLg2a
-         SRMA==
-X-Forwarded-Encrypted: i=1; AL+hErEvxzhvG2gEblwKujGJWAk0wG/EQx00J0HyDdyhjYiSMnDd7IDSmmfraKn5jPAS0GHyENTDpo8HD9m4/1A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QNjXidds/jFll+id3ioQetcQjnyyBVUjqCKnK6Pm/u/HL+Q7C
-	rhoEFqIaxsUwDywHPsDvQ82kobNWLuGIX0vVyN/FBwL3f2ojgoNtNtlhugm8gzO+AGU=
-X-Gm-Gg: AZFdTZehVHiAPo81LhKyvfMs5rB/dlcvPHaYrAv3O7aiTZOoOWFwxtjmnpO8tfRkNTM
-	BkVwLOfjetv76yiTMwNN7SXYLFCYXMQWNGzldhRpdb7YondTgWZ4BFFQWra3QOJTbY03EDWcjRx
-	wP2+0PYE1QDy+0qac+D/J8YeME1tocndjWx6O/dT3T98NpF2YlCpirpKYtUuwhwbgfn9HhKNYL7
-	do4Cxq5hCIYkUET1HQDaJUPI2xUJBsP53O701TBN3ozjMMmhOwhvvY6fUo1oGIrklmh5Evlk+F0
-	Z8M+DahMeFQx6hlNinZRqLgnD2zREYRobwoLJnDylhyvr2rGLqfH5vfRNQ1EkFMtBCDrhuBsHM1
-	LTTWVw48BaAyrX8Tm7ARF7PuxcmyfIytgbJL2cV/8uvtjH9tvRC/xMWzw7KZ9AQL0Qllu5HNfpE
-	6u+b+Dv9hHjb0wZvRdMQVKYHthqc8+Hs09foETuRTejmo62L6U3FhCaZsIzB5sM3NOa6tt3BG4d
-	dPYZduRXj3IFNfUAwdcirGlDk7zGT/HVa/1/75L3SG7gqVyvct1bdsjUTop5eulpt9Ok2r7scbP
-	6N1+LcLO/NUo82s7P+9lMmcJ63GwyIPo8w==
-X-Received: by 2002:a17:907:a608:b0:c52:3341:b4f1 with SMTP id a640c23a62f3a-c524ab93d7emr74540766b.1.1796284164374;
-        Wed, 02 Dec 2026 23:49:24 -0800 (PST)
-Received: from [10.202.112.30] ([202.127.77.110])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm3019258a91.6.2026.12.02.23.49.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 23:49:23 -0800 (PST)
-Message-ID: <d076a20b-b51f-4888-b809-614ed66f233a@suse.com>
-Date: Thu, 3 Dec 2026 15:49:18 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=I6gCE5D4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nMcQNBP4s9tCk4B4LBgLfaLnp5gF4aD62zKCrnc5Rrzwwhqv1EOBAmUnf97HF+rkZdCe5grpqWgGBRHup4O/ZX7DUrm7g3+GYTZLrNoByAKXpHsi6qTV6QhE/uuVq4UvStIvwgF5zeqY8YekMOaj4cV1aJRlFKYNtAOnRbSF19C28uBFjO6zPJn89Gf20swn+LjdszE7PG+1PEVNiUOtQeGLofrZePVZGtDGklv5PBAlYPXXRNHCdfe0TVUl4ziIw8Nri992IOBBn98iugwypmSUQIvomZlBeCbRIEvaaJDzRKp0cn0w73QrVdcSMVPNzdHzUo2fjoY2mRjovYdBlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VT3OF/m0TxmMg21Qi6VJcEMLkEzQfnGylJeAaRKaRJw=;
+ b=wuAQqA1rp+G9hKdOYYj93R68LMFNnjjLNXuDuj74NIL+WQvJ7Wd9WCXtvZSbhBRsXhgmhXuksPeNS8YJwUENB/IHtUEcqBrEYPZTAgMUKuvvcA0oOti533UcU6wmnlXLNc9M635dte5uXIkrsPF1wLTuV4WLw2XyZVm0lw/YJ2L7Z2VtEd4DX5XNoHS1xb3E+0OtT1wnGV+0l0rqMU4i3s+zUvX+rYIdFz4Jxh0VOWtjG+TBlOyJ7CdgnmwuFqF84lJFUx0dnzvLC8a9smwMu+6y5MDuedB6Pv4WeIejQsEnZpfAthaqFQE5x6xTunmMOGJQHOPwmOpcWnYyo/abgw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VT3OF/m0TxmMg21Qi6VJcEMLkEzQfnGylJeAaRKaRJw=;
+ b=I6gCE5D4sDsqPz8E31LGyRPoUvS7W91zelh+oKeXVtEWWOllNLDtkVUxy9mf7qatt4iqXKt+I+Mrmnsy18CEPQdRgYtruyuNZ16sf17O7hDMnMQ0fr4EFUmnPlTkXe177cdA5jrVgM/eh8lVDTXuF+HL317O7V0Ui5GyzEDIoo9jgJiX03IqWhCrsakpmFpq4gmW15ndfMnirvM5RJtbpQ/h7fZbpvDKk0rdOiwluupNKubr1GeS4TLpXZCW6t3oMMQ+DbFMXxp6Cz7diVoturYDMqtKhRIqHkfiOXN1bf44qiJJl9blPf5vPodM7FHuidlsf8PoDkamKKB8oZEfcw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
+ by PH0PR03MB6399.namprd03.prod.outlook.com (2603:10b6:510:b3::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 07:50:07 +0000
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 07:50:07 +0000
+Message-ID: <bfdd3c1a-70e4-4839-873b-ca21e488ebc7@altera.com>
+Date: Thu, 3 Dec 2026 15:50:01 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] fpga: altera-cvp: Handle truncated bitstream with
+ padding buffer
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: Moritz Fischer <mdf@kernel.org>, Xu Yilun <yilun.xu@intel.com>,
+ Tom Rix <trix@redhat.com>, linux-fpga@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com>
+ <awriD1uAiBgmq0Rk@yilunxu-OptiPlex-7050>
+ <17e00dfd-c744-45e3-aba9-e404210bc481@altera.com>
+ <axATq9NJip66ac8Y@yilunxu-OptiPlex-7050>
+Content-Language: en-US
+From: "NG, TZE YEE" <tze.yee.ng@altera.com>
+In-Reply-To: <axATq9NJip66ac8Y@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ClientProxiedBy: SI3PR02CA0010.apcprd02.prod.outlook.com
+ (2603:1096:4:295::19) To SJ0PR03MB5950.namprd03.prod.outlook.com
+ (2603:10b6:a03:2d3::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,213 +101,246 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v15 07/10] ocfs2: switch dio write path from
- buffer_head to iomap
-To: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org, hch@lst.de
-References: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com>
- <20261202143507.1754776-8-joseph.qi@linux.alibaba.com>
-From: Heming Zhao <heming.zhao@suse.com>
-Content-Language: en-US
-In-Reply-To: <20261202143507.1754776-8-joseph.qi@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|PH0PR03MB6399:EE_
+X-MS-Office365-Filtering-Correlation-Id: c56e8d4b-0917-483a-29cb-08df51120ca0
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|4143699003|6133799003|18002099003|22082099003|4133799003|55112099003|5023799004|10067099003|261021133027099003|56012099006|11063799006|261102123227099003|261028144727099003|261026130827099003|261026135527099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261021135927099003|261021123027099003|261021130227099003|261022075727099003|261022115727099003|261022113327099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	jLASpmqn37QuRMF4uDITtXQ2H9BEgR8Y9U1J98gj/lA4ZQxwC87U/5F2ltwbvgVyW4CeOG1aIGJwXwmsaASdEzDhvphD6XV36LaPpunZ33ZftCZuBjMrkcrHMDGdwVTcuW/I8GpJ1Afa0KxgH3YyLrx1cJkghf8Wvz2zkXvMZBf3iqd7UPzM0JV56CKLpOX1NJ1DQ3FKTRDo5aqTswc0Q3o9o8ZRqEcCesPFyPek0CwHOR7KRTNBhOj7miL51UxpkY6TYHHEwXQIzX7jaEPjwcUSov69aNXTJtRTl+c0DwQ3qiHBLggPXythbP17mEty2wtPQc8BmxsSKw1FmR7wQjNTV67hX/A8vLu+v4wsTmPpU016ChSDCH/BZwc/unm4Fu3qvBaQRWo0MSFosyQJJmZ1qYiu8gsYoyL4d7geCwut1WBbgarJ2zkoCBqeTcJFfyWGXHLIA0VMTmzKwtmp3A4doLNra93whmH4zH4xgOG6BGg8InkyPUGcBxIGyzbdL/jRFEFGUnhSIMLtaO8/rJnA6zBSLBxRnTCUCe2LkvOnbuLLHLdd9jFCXmXy4hYp4xwQ15eSQIny1B54AnEmL8P/hKzTVLrsXzU9T+DPt0k=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(4143699003)(6133799003)(18002099003)(22082099003)(4133799003)(55112099003)(5023799004)(10067099003)(261021133027099003)(56012099006)(11063799006)(261102123227099003)(261028144727099003)(261026130827099003)(261026135527099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021135927099003)(261021123027099003)(261021130227099003)(261022075727099003)(261022115727099003)(261022113327099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UXMzb2dKaDc1MXU2eHUxd0YzbmdlaUtTc2toOGtaZHg4RlZEWnZnaVBCYU1Q?=
+ =?utf-8?B?dm5jWDlsYitBU0FtRk5CREp3MFJvNnFsancwelpZSzZVS0NPZEMrVktqQmZn?=
+ =?utf-8?B?SDRVQzQ4SjhwcjNQRGkrek0vV0tHZmdnMkFPRHplR0VjQkoyd3ZRY2RWYmQ1?=
+ =?utf-8?B?UWY2b0lNMzJ5NmxYSmlZMm5XSzhla0xKUUhCb3oxcmx2WWhuTE9CZmRWK1ky?=
+ =?utf-8?B?eTZGY2RSNXhIU1FnMWtxQzhseWx4c1h0ZTV4SkF6QXJlMTVQd05rdVBnWkdX?=
+ =?utf-8?B?RThGVXVMR3kzcjR0OXh6YmtPaS9lREZteXF4NVFsTUJoYnBRRXExbXhjYnFS?=
+ =?utf-8?B?Mmtvc2JGSHZpeHhTNU5wQlBzekJ1cXdvZ1YxWW9tZW4rRzdjS2hqbm5OVGpJ?=
+ =?utf-8?B?RHY0aXNDaUhlb09US2d5MytLQW1NNHgzckFKODBsMitnRUtEOTV4VHorQ2NI?=
+ =?utf-8?B?TFZyOE5Bd0Rnc3lUZG1iVE9EZWMvN1VobjZtd2MyY2FyZ1JpYmdoTDFyUXph?=
+ =?utf-8?B?Y1hWS0VIcWhBcjJKQnQ3TC9odTY0K3VsdFNXZU5SUXg5NXNRM1lnV0QrcDdO?=
+ =?utf-8?B?bHgxbWo3L1NkdXdOOHZqL1RRYjhnMGNNK0VGQnIyNkpzTVpsZHNOVXNNdGRW?=
+ =?utf-8?B?dVZ5aUczWVVLVS9lRkd1TnNaNExPam5jR0tpQW9BS3VRNnFsdUhHNHJybTBT?=
+ =?utf-8?B?Z003dDRYRFZ4ZHV1d3ZKVEQxMk1FNVFrVUdRZk5RdGUwSG94dDVPcCtpdkZM?=
+ =?utf-8?B?WlRydmtqNVFTMTBWWGhxZklZSURCd29aTjJhdXpjaVh5OWhVV0NYT29yMjBn?=
+ =?utf-8?B?eW1IdUQ2blh2WjIvWHh4ZnpGS0xHeXJiRE0yeHJtZTdIUXpWK0RwT1E2UlhJ?=
+ =?utf-8?B?bGplZk9EYnRsSk43NmllNC82N1BhM1BmQUxkLzJ4VXRxVDlzUll1WHhrSUFn?=
+ =?utf-8?B?K3hQbHFxOEttTUpUelc1NFFRT1hnQ1RvN1B3cFVVaHptQVFqMnFNVUlwY0lu?=
+ =?utf-8?B?U0szZVl3aUFoTmFXQlpsU1pHU25FWHNOUkhSZnl6R1A2anBIR2VDYlM5c3hi?=
+ =?utf-8?B?Q3Axd1M5U3drb0F2b2tQRm13YTdiYjBGQUZNMThMSDRDMVE4WENSaDUyaHJR?=
+ =?utf-8?B?NmMwcTROS3VqVlFCRTF4MUVSeXZpS0UyaUcwcE43NzNMcWpxK1gwcEZUUUFQ?=
+ =?utf-8?B?QnB2RE9taU1ZUWkvcythVGhkVCtZbHgzZFNVMU9UN3pORURVMGthMmdVU0lC?=
+ =?utf-8?B?YjUyKyt0Slh0YzBtS3V3UCtPYTljUmRDUmhoaGRKdm14ZFVEb0dkSHBEL3pU?=
+ =?utf-8?B?QkxBRXlOalVXODRpRUVEWkhTNXNrdURtbHBJbVA3WnFFSHZsM3Z6UHZrRlNP?=
+ =?utf-8?B?RTRNbW5ZdlVwNjN4dFp3cGlXQTViQTZLTEY0dmNHb3lkcUJNUUdFMDl5ajNU?=
+ =?utf-8?B?N1o1Q2pKTjRPbGpKUnRIenJOazQ1NGRTUDU5aEtrbzJvKytzMWRJR3FCdHhR?=
+ =?utf-8?B?NVpqVU1mUnlZRmR1V0FBRjlFT0FPdDlWdUEzenhSK213MWNycDFybnJXMU5s?=
+ =?utf-8?B?eE9reUg4akFTWHdXWi9rRytWVVlHSE5vbkRRUnVsS2NBc0xMVTJGSzRxYzgz?=
+ =?utf-8?B?b2p2NVJXL1hsZllqWnk1OHlEZUF5OGhTTEZXSTJuVTA2dEpRUG16Q1JvbDk3?=
+ =?utf-8?B?NG5rV2Z5MjllMjlhMjI2OGRnM3NPdjl4NmMvTWRRZTZrUGplUGRCcUVKTXF0?=
+ =?utf-8?B?YWRTNVJUbnZkRTVLNktWcDZPMzQwQTFZWW9iSjY1MmpmS2RjeFRPYjNrYm9P?=
+ =?utf-8?B?cWtRQVIxblo4cW1zTm1zblZoem5jL2p5VjU4MWJ1U2hlZG51M0VKQXNJZGpq?=
+ =?utf-8?B?NnFLTFdmdkdEWW1mY2tSUUxYd0dJT1ZGS0RNRW9zYmtrYWlvd2xGaXlpcFJu?=
+ =?utf-8?B?MHBlZ3FWSFdlZnZmWGdHekQzNC9MdjhLd2JMcnEwWWM4OU1aQzhBUHQ1T1Iz?=
+ =?utf-8?B?K0NSdEhkYXlFS1p3K1NoWnkzVHQ2STBNdjVza21GRjBmNlMyZjBGODFMMjAy?=
+ =?utf-8?B?UlRtRkVuc1QvbWhmNEJWeEpBVHQ3NEpTVTdvOThOcVNCUml5SW5FYlRCU09L?=
+ =?utf-8?B?Ykw4UzhRMmJBWTNiTHAzekprZXdSQW11WGl0K0tvTGpLYkZtQkRJOERWK1dX?=
+ =?utf-8?B?TWVTa0FUR25JeHFqUStTWDJwZTgzeVZneXFCYUhhZ2pNOEc0QlNkdGxEU2k2?=
+ =?utf-8?B?SkZVeWZlN2I1a1Y1QW9kZURVcStuWW5HeWgxOTF5eDBBcitkdllMNmxaeXhQ?=
+ =?utf-8?B?aWhZSE1BeGtJYjNxY3haTjVpWDF5VU1ydEhUdVNFUDBSa0VDRGVGZz09?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c56e8d4b-0917-483a-29cb-08df51120ca0
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:50:07.4311
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RlINc5x568Xufzp6cuvalbXUDiVVwFnbBN25i2yxBxec3ID4HaKBpCPENhDK065wdt1k2LhJ6aXYrT7X74pRWA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR03MB6399
 
-On 12/2/26 22:35, Joseph Qi wrote:
-> From: Heming Zhao <heming.zhao@suse.com>
-> 
-> Replace ocfs2_dio_wr_get_block() with ocfs2_dio_wr_map_blocks(), which
-> hands iomap a mapping of as many clusters as can be described by a single
-> struct iomap: up to 16MB, stopped at the first cluster that is not of the
-> same kind as the first one.  ocfs2_iomap_begin() serves writes through it,
-> and ocfs2_dio_end_io() converts the unwritten extents the write recorded
-> and updates the inode size.
-> 
-> In the buffer_head path, ocfs2_dio_wr_get_block() stores dwc in
-> bh->b_private, which lets it detect the first call for an I/O chunk and
-> invoke ocfs2_add_inode_to_orphan() to protect the extent allocation.
-> iomap provides no similar private field, so ocfs2_add_inode_to_orphan()
-> moves to ocfs2_file_write_iter().
-> 
-> It is also impossible to pass the dwc to iomap_dio_ops.end_io: the
-> callback cannot distinguish between I/Os initiated by different threads
-> concurrently, and without that context it could delete an orphan entry
-> created by another thread.  The orphan removal therefore moves to
-> ocfs2_file_write_iter() as well, where inode_lock() serializes the writers
-> and IOMAP_DIO_FORCE_WAIT makes an extending write complete before the
-> function returns, so i_size is already updated when the entry is removed.
-> 
-> iomap calls ->iomap_begin() once per mapping but ->end_io() once per I/O,
-> and the latter only gets the kiocb, so the kiocb is the identity of the
-> I/O: ocfs2_file_write_iter() passes it in iomap_iter.private,
-> ocfs2_iomap_next() forwards it to ocfs2_dio_wr_map_blocks(), and each
-> unwritten record stores it in ue_owner.  ocfs2_dio_collect_unwritten()
-> finds the records of one I/O by that owner.
-> 
-> A direct write waits for unwritten records belonging to another dio before
-> it takes the re-write fast path, not after.  A completion which fails part
-> way through its conversion has already made some clusters written and
-> dropped ip_alloc_sem and the inode lock, but it still owns the records and
-> is about to write the zeroed head/tail buffers over those clusters.  The
-> fast path would see them as MAPPED and hand them out, and the new data
-> would be overwritten by those zeroes.  The records are only removed after
-> that cleanup, so waiting first excludes the whole window.  Under
-> IOMAP_NOWAIT the wait becomes -EAGAIN.
-> 
-> Unlike ocfs2_dio_wr_get_block(), the zeroing of the gap between i_size and
-> the write is done once per dio by ocfs2_dio_zero_eof() before the io is
-> issued.  Zeroing it per mapping would zero blocks that earlier mappings of
-> this same dio have already written, because i_size is only updated at
-> completion; that made xfstests generic/538 fail.
-> 
-> On failure only the first and the last cluster of the touched range are
-> cleaned up, through ocfs2_dio_cleanup_clusters(): those are the only
-> clusters ocfs2_grab_folios_direct() fills folio windows for, and the
-> clusters in between can hold dirty folios of other writes sharing the
-> cluster.  ocfs2_write_range_buffers() writes the buffers directly when some
-> clusters may already have been converted, because generic writeback
-> refuses to submit folios beyond i_size.
-> 
-> ocfs2_dio_clear_orphan_locked() only removes the orphan entry.  Clusters
-> beyond i_size are left alone: there is no on-disk way to tell what this
-> write allocated from unwritten extents preallocated with
-> fallocate(FALLOC_FL_KEEP_SIZE), so truncating to i_size would free the
-> preallocated space as well.  They stay until a later truncate or recovery.
-> The in-memory marker is only dropped once the entry is really gone, so a
-> failed write leaves it for the next extending write to recover, which
-> ocfs2_add_inode_to_orphan() already does before adding its own.
-> 
-> The pid marker is a strict ownership token: every path that leaves the
-> entry behind zeroes ip_dio_orphan_pid, so a later write by the same task
-> cannot match it and remove the entry without the truncate recovery.
-> ocfs2_dio_clear_orphan() only removes the entry once i_size covers the
-> range the write meant to write, or nothing is allocated beyond i_size;
-> otherwise it leaves the entry for recovery and gives up ownership.
-> 
-> Writes that span EOF may trigger an i_size update at completion, and
-> within i_size there can still be uncommitted metadata such as the CoW done
-> by ocfs2_prepare_inode_for_write().  Both set IOMAP_F_DIRTY so iomap cannot
-> take the FUA-only fast path, which would clear IOMAP_DIO_NEED_SYNC and skip
-> generic_write_sync(), leaving that metadata uncommitted for O_DSYNC.
-> 
-> With the write path on iomap, ocfs2 no longer needs LEGACY_DIRECT_IO.
-> 
-> A buffered write needs the rw lock EX, so every path that falls back to
-> generic_perform_write() upgrades first: the -ENOTBLK / zero-length bounce
-> inside the direct branch as well as the demoted direct branch.  Under
-> coherency=buffered a PR lock would let another node write the same range
-> directly while this node does a read-modify-write in the page cache.
-> ocfs2_dio_upgrade_rw_lock() drops PR and takes EX rather than asking for
-> one upgrade, which can deadlock in the cluster lock manager when two nodes
-> upgrade at once.
-> 
-> ip_dio_orphan_pid is reset in ocfs2_alloc_inode(), not only in the slab
-> constructor.  The slab object is reused for a new inode, and a stale pid
-> that happens to be reused by another task would let an unrelated write
-> match the marker and delete a crash-left orphan entry without the truncate
-> recovery, leaking the clusters beyond i_size.
-> 
-> Clearing the orphan entry takes the inode cluster lock, which blocks, so
-> IOCB_NOWAIT does not go there.  The marker stays for a later write or for
-> the recovery.
-> 
-> ocfs2_free_write_ctxt() runs the cached deallocs after unlocking the
-> folios, like ocfs2_write_end_nolock() does.  Without it the error paths
-> that free a write context lose the extents it had cached for deletion.
-> 
-> A write that hits an error does not convert its unwritten extents.
-> iomap keeps dio->size counting bios that failed at completion, and a
-> short write can leave the tail of the last cluster unzeroed, so
-> converting [offset, offset + size) would mark uninitialized disk blocks
-> written and expose stale data.  Leave the extents unwritten, drop the
-> zeroed folios and return the error, as ext4 and xfs do; the extents read
-> back as zeroes until a later write converts them.
-> 
-> Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-> ---
->   fs/ocfs2/Kconfig |    1 -
->   fs/ocfs2/aops.c  | 1062 +++++++++++++++++++++++++++++++++-------------
->   fs/ocfs2/aops.h  |   33 +-
->   fs/ocfs2/file.c  |  275 ++++++++++--
->   fs/ocfs2/inode.h |    8 +-
->   fs/ocfs2/super.c |    2 +
->   6 files changed, 1032 insertions(+), 349 deletions(-)
-> 
-> diff --git a/fs/ocfs2/Kconfig b/fs/ocfs2/Kconfig
-> index bf1678a5eb01e..74bc2008ef0bf 100644
-> --- a/fs/ocfs2/Kconfig
-> +++ b/fs/ocfs2/Kconfig
-> @@ -9,7 +9,6 @@ config OCFS2_FS
->   	select QUOTA_TREE
->   	select FS_IOMAP
->   	select FS_POSIX_ACL
-> -	select LEGACY_DIRECT_IO
->   	help
->   	  OCFS2 is a general purpose extent based shared disk cluster file
->   	  system with many similarities to ext3. It supports 64 bit inode
-> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-> index 4b76be5909689..8d903c55749a9 100644
-> --- a/fs/ocfs2/aops.c
-> +++ b/fs/ocfs2/aops.c
-> @@ -951,6 +951,8 @@ static void ocfs2_free_write_ctxt(struct inode *inode,
->   ... ...
-> +
-> +/*
-> + * Undo the orphan dir entry an extending direct write has added.
-> + *
-> + * Clusters beyond i_size are left alone.  There is no on-disk way to tell
-> + * what this write allocated from unwritten extents preallocated with
-> + * fallocate(FALLOC_FL_KEEP_SIZE), so truncating to i_size would free the
-> + * preallocated space as well.  They stay until a later truncate or recovery.
-> + *
-> + * TODO: ocfs2_recover_orphans() still truncates to i_size, so dead-slot
-> + * recovery can still free FALLOC_FL_KEEP_SIZE extents.  That predates the
-> + * iomap conversion.
-> + */
-> +static void ocfs2_dio_clear_orphan_locked(struct inode *inode,
-> +				   struct buffer_head *di_bh)
-> +{
-> +	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-> +	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-> +	struct ocfs2_dinode *di = (struct ocfs2_dinode *)di_bh->b_data;
-> +	int ret = 0;
-> +
-> +	if (di->i_flags & cpu_to_le32(OCFS2_DIO_ORPHANED_FL))
-> +		ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh, 0, 0);
-> +	if (ret < 0) {
-> +		mlog_errno(ret); /* leave the entry to the recovery */
-> +		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
-> +		return;
-> +	}
+Hi Yilun,
 
-Regardless of the "ret" value, the code clears oi->ip_dio_orphan_pid.
-I suggest removing the above WRITE_ONCE() and return.
+On 2/12/2026 8:48 pm, Xu Yilun wrote:
+> On Tue, Dec 01, 2026 at 03:32:38PM +0800, NG, TZE YEE wrote:
+>> Hi Yilun,
+>>
+>> Thanks for the review.
+>>
+>> On 28/11/2026 10:15 pm, Xu Yilun wrote:
+>>> On Wed, Nov 18, 2026 at 03:43:15PM +0800, tze.yee.ng@altera.com wrote:
+>>>> From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+>>>>
+>>>> The AIB CvP firmware requires a minimum transfer size of 4096 bytes.
+>>>> When a bitstream smaller than this is sent, the firmware DMA engine
+>>>
+>>> Only when < 4096? E.g. if a bitstream is 4096 + 1, it is good?
+>>>
+>>
+>> No, the log was wrong. The CvP firmware moves data in 4096-byte blocks,
+>> one per TX credit, and requires the host to send exactly 4096 bytes per
+>> block. The driver sends the last block with only the remaining bytes,
+>> so any image whose size is not a multiple of 4096 stalls on the last
+>> block, 4096 + 1 included. I'll correct this in v3.
+>>
+>>>> stalls waiting for the remaining data, causing a hang.
+>>>>
+>>>> Allocate a 4096-byte send_buf at probe time and copy host data into
+>>>> it before each block transfer, ensuring the full block size is always
+>>>> sent regardless of the actual data length. Also improve error
+>>>> detection in write_complete() by checking VSE_CVP_STATUS_CFG_ERR
+>>>> instead of VSE_UNCOR_ERR_CVP_CFG_ERR to catch truncated or
+>>>> mismatched bitstream errors.
+>>>
+>>> What VSE_CVP_STATUS_CFG_ERR checks? and what VSE_UNCOR_ERR_CVP_CFG_ERR
+>>> checks? why it is an improvement? Please specify in log.
+>>>
+>>
+>> VSE_UNCOR_ERR_CVP_CFG_ERR (CVP_CONFIG_ERROR_LATCHED) is a sticky RW1CS
+>> copy of CVP_CONFIG_ERROR, set whenever CVP_CONFIG_ERROR rises in CvP
+>> mode. The driver never clears it, so after one failed configuration every
+>> later attempt is reported as failed, even with a good image. On
+>> newer devices it is also only reported on PCIe port 0.
+>>
+>> VSE_CVP_STATUS_CFG_ERR (CVP_CONFIG_ERROR) is driven by the configuration
+>> firmware, which keeps it set until the next configuration starts, so it is
+>> still valid in write_complete(). Since the latched bit is only a sticky copy
+>> of it, checking CVP_CONFIG_ERROR covers every error the latched bit reports.
+>> I'll explain this in the v3 log.
+> 
+> Then what's the connection to this 4096-byte requirement? Other errors
+> doesn't trigger VSE_UNCOR_ERR_CVP_CFG_ERR?
+> 
 
-> +
-> +	/*
-> +	 * Only drop the marker once the entry is gone.  Keeping it while the
-> +	 * entry survives lets the next extending write recover it, see
-> +	 * ocfs2_add_inode_to_orphan().
-> +	 */
+They are independent. Any configuration error sets the latched bit, and
+since the driver never clears it, every later load fails after one
+failed configuration, even with a good image. The padding lets the
+firmware detect a truncated image; the CVP_CONFIG_ERROR check lets the
+driver recover afterwards. Recovering from a truncated image needs both,
+which is why they are in one patch.
 
-This comment also needs updating if we drop above codes.
+>>
+>>>>
+>>>> Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+>>>> Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
+>>>> ---
+>>>> Note: I am taking over this patch from Nazim Amirul, who is no longer
+>>>> working on it. Nazim is kept as the author.
+>>>>
+>>>> Changes in v2:
+>>>> - Rebase from linux-fpga/for-next without code changes.
+>>>
+>>> I'm wondering if you agree with all his code/log so you don't change, or
+>>> you just wait for me to find all the issues anyway.
+>>>
+>>
+>> That's fair. I should have reviewed the patch properly before resending
+>> it instead of only rebasing it. I've gone through it now and reworked
+>> it as described below.
+>>
+>>>>
+>>>> v1: https://lore.kernel.org/all/20260619040811.20038-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
+>>>> ---
+>>>>    drivers/fpga/altera-cvp.c | 18 +++++++++++++-----
+>>>>    1 file changed, 13 insertions(+), 5 deletions(-)
+>>>>
+>>>> diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
+>>>> index 103446465e0c..c9357cbe7fc0 100644
+>>>> --- a/drivers/fpga/altera-cvp.c
+>>>> +++ b/drivers/fpga/altera-cvp.c
+>>>> @@ -82,6 +82,7 @@ struct altera_cvp_conf {
+>>>>    	u8			numclks;
+>>>>    	u32			sent_packets;
+>>>>    	u32			vsec_offset;
+>>>> +	u8			*send_buf;
+>>>>    	const struct cvp_priv	*priv;
+>>>>    };
+>>>> @@ -518,7 +519,9 @@ static int altera_cvp_write(struct fpga_manager *mgr, const char *buf,
+>>>>    		}
+>>>>    		len = min(conf->priv->block_size, remaining);
+>>>> -		altera_cvp_send_block(conf, data, len);
+>>>> +		memcpy(conf->send_buf, data, len);
+>>>
+>>> So you copied the whole bitstream just because of some bytes of unalignment?
+>>>
+>> Agreed, that was unnecessary. The copy was there so the last block
+>> could be sent at full length without reading past the end of the
+>> image. It also meant the last block was padded with leftover data from
+>> the previous block rather than zeros.
+>>
+>> v3 drops it: full blocks are written directly from the image buffer,
+>> and the last short block is completed with zero words in
+>> altera_cvp_send_block(), so nothing is read beyond the data. V1 devices
+>> use a 4-byte block size and are not affected.
+>>
+>>> Frankly speaking, I really think the image or the firmware should fix,
+>>> you can't produce a image that the FW can't handle.
+>>>
+>>
+>> The firmware side has been fixed: when the host terminates early, the
+>> firmware now completes the session, reports CVP_CONFIG_ERROR, and
+>> accepts a new configuration afterwards. But the CvP host interface
+>> requires every block to be exactly 4096 bytes, and the driver currently
+>> breaks that rule for the last block. With full blocks, a truncated
+> 
+> No, it's not the driver's responsibility. If you want the rule, the
+> image should obey the rule, otherwise it's a broken image.
+> 
+>> image is rejected with CVP_CONFIG_ERROR and a good image can be loaded
+>> afterwards. Without them, the firmware is left waiting for the rest of
+>> the last block and the device cannot be reconfigured.
+>>
+>> A truncated or corrupted image is input the driver can't rule out, so
+>> it should report an error rather than leave the device stuck.
+> 
+> The corrupted image are expected to fail, is it? As you said the
+> firmware can already fail the case correctly. Why adding zero words?
+
+Yes, a broken image is expected to fail, and the padding does not make
+it pass.
+
+The rule is on the transfer between the host and the device, not on the
+image. The CvP specification says:
+
+   The device transfers data between internal elements in exactly 4096
+   byte blocks. [...] the internal FIFO sizes combined with the Credit
+   Tracking Mechanism [...] drive the requirement that transfers occur in
+   4096 byte blocks. Sending less than 4096 bytes at a time can result in
+   a CVP stall due to a DMA waiting for completion.
+
+This is a hardware requirement of the CvP host interface, set by the
+device's internal FIFO sizes and credit tracking. The driver splits the
+image into blocks and sends one block per credit, so keeping every block
+at 4096 bytes is the driver's job, whatever the image contains. Today
+the driver sends the last block with only the remaining bytes, which
+breaks this requirement whenever the image size is not a multiple of
+4096.
+
+The firmware can only fail an image on data it receives. A short last
+block can leave its DMA waiting for the rest of the block, as the
+specification describes, so the firmware may never raise
+CVP_CONFIG_ERROR and the device cannot be reconfigured. With the zero
+words, the firmware receives a full block, finds the image is bad and
+raises CVP_CONFIG_ERROR.
+
+Valid images are always a multiple of 4096 bytes, so the padding never
+triggers for them. The driver already zero-fills the last 1-3 bytes up
+to a full word; this extends it to a full block.
+
+v3 is already posted with these changes, and its commit log explains
+the 4096-byte requirement and the two error bits:
+https://lore.kernel.org/all/20261202082654.91189-1-tze.yee.ng@altera.com/
+
+Could you take a look at v3 when you have time? If the explanation
+above should be in the commit log in more detail, I'll add it in v4.
 
 Thanks,
-Heming
-
-> +	WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
-> +}
-> +
-> +/*
-> + * Does nothing when this task is not the one which added the entry.
-> + * The rw_lock has to be held.  @end is the end of the range this write
-> + * meant to write, 0 when it added no orphan entry.
-> + */
-> +void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end)
-> ... ...
+Tze Yee
 
