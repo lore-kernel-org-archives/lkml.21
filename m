@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.74
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.20
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796288589;
-	b=dmRUf8LM+Hjl5tTBPCx48QLPtKFOF8nWJpDpWZBa/mOFjwU/RW/BpJxtDtx+AGMhRHjK
-	 weyQ/OkJz0I5oGOk9ozF4QM8ag+N70koKrCglBWl4B5FmC3ghanvcZEmDrsf6SaXH3Hj7
-	 8fgS7LB8TU7pQP7HEF7DZ6gwFm2CnqDDp9rH0vrIttWwqLng9nFlwkJ5GMphp4rFVt0ko
-	 SkeUMxPYx9jPCziFnV/yEwZ5QMaAbTfW+YFalnQnT+8kScyvPiJUv5hqLioNzutEO8ACi
-	 s/CV6R2OsKYsa3fKtCsyJRmmU3coP2Nb/9YeuGA3R94vTKLFYigu2ETFYhA3bOjrqvQ==
+	t=1796288598;
+	b=lERG2wqRcXtgDI+Te+q9GgF/rbqviI6CLwmVEmVTWO6+2XgCw/FnJgp3hWZOkNSYkh3K
+	 UdxXQ2oUVzE1d+ROba5ccxGWFAqtkk7zceLMjUlharTVjM6+9DzqeizN9vr7SJNkYRGb0
+	 gEiJu4gig6Zgi3OXX19n0BXxQt5qfbT+Ja1rjnYZPgBgTquGAXchozQH7BimU6ef7mVqL
+	 dyUythPuTpmEzBIRtv05p4gu93TPATTkGxLKQS+UaGsOPtOjyRMqGCsZBN+FbF0F2nqPd
+	 Vefoy0VniM3EU2QGOjpMSZbR8ye1nrIH7rVCEg1VslJLqWyivbyoEjMmq1rOv96rw6w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288598;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
 	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -26,127 +26,129 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=v0rNhTTwjTErNrNj2aHvWOGKz7qVuX8KWXD3oU9lD/s=;
-	b=FuOP7oXGou+Yr9qCLeQcE7eySCohlGF2RsifBNXGS505LwScksat0581oLVE1d02D1HR
-	 mVsh9I0V8WYvHY/wu3MNJpmjsQazwaC95iweA2lCDSMRSnKNxUNVJanxKVU8mlx225VRm
-	 NTi/emTYiBD+6zYdo8uwX6r5UAafovH3LugcE7JzZ1bGDkYMA4XTRPsSDhbQPKfFjAhyE
-	 0QY7vEBHk7rPvund45kBjgpam7uLFVIDcg+caGvTRMfkNCs3zFRPmyDlCb2/fdIsYb53y
-	 CvmY9NKxAriGcMWOX6u64ebb0Utop8u+ndjGnLe0Syep+0FGdJCdWIgFLay7IkIZZ/Q==
+	bh=lRJegyJjVxMEfzvATggI6nGRuxEko9UIIoo9hntmoeY=;
+	b=uNfG+gHBROGi0Pnthx1M2g2F9mR4XYqzknGJCG+IwvE3RrztlSwmglSYcILIKJyQy1sD
+	 7QnIslVpN7NyzZYb16qW8TvoyfFofQG0zVIveRm7HUif+aEl5bd0+JQvpTC0HeFkveOzQ
+	 waIMh92VQeUarSScHALBl0KnlmgpW09FAD9ovV/vn+ZvuE1PFRQy8V1N5Rvsmyz1bIdty
+	 cPBsBbqb0QDwyyTmNi7Cl1TCLL8vUjtTm9VIklb4yQr1UL6hrJMi3DqCREpK6l6nJoYtG
+	 PP7Csu6mjZj3inVbTcxBFVr8idDZpET9YoKpgqnaeZqV/Js2X0vzJqyPlMb+cWoFjCg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=HPx16B52;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.74
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19013074.outbound.protection.outlook.com [52.103.7.74])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=uBgfvJIv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.20
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010020.outbound.protection.outlook.com [52.103.2.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63705606A332;
-	Thu,  3 Dec 2026 09:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63705606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D90606A32D;
+	Thu,  3 Dec 2026 09:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D90606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=HPx16B52
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=uBgfvJIv
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r5YFl1zBZyiT6SSBXWVARgJBnZ6Uh2Kn95NFQoOnKvJBadwJNe9Fz3xwTlD10Ljzy2ymD1QvHf3TenHVuOjMTKImVqRQqXt5uDMadkD3Ri0bwZLFVvs5y85wPOuKa0TzIG1cCYBTY4ud/vrco8AZYFog1cbAMswYgmvO/f0wHk0v5Y4i8guG0Fs+0fwbndobeiAHlwCt6PpvwkJLBsDUfQ2A6BEptq+QBbvC9L1LNGlu+7Z1iIPSkaLJxqk1ii83HeF22GTXslII72cdqnI4oHqWJgba0JrMXMNC5ixdZ5Nr7LVqHMJ7brZJ3+FZK8cc7dqIS/eb77h4AN1dhe3fFA==
+ b=BNJEN66vsJO27T9pUqaxEnQY5cVLQh9c9131kgtvvpiIhhkMlc4aQx2nNd/ekDAAVdzNNiEiv0xx4vkOU9K6a8CwiJK232/ZwvqvaMqRU7aqFbT68f4o1vG/Io+8QItLEqCwZOfDlIEZ1APaynrpe7pOnP3r4HV+k7JKUIv7r+WUB6M8o6N45iS98rph9Md0+XT8S1fb5UPENlzNjDVZmTQZzG/1oqz/R/qyIcvsFhy+IVcYdBlgIf/vsK8Sk4ssl27DoPFFw4cbXnGfvdZopR0ukqMitVGsHDyj/j0IJhO0CFB4/dVq6Jh4IbwjBBV7Lmyt3jCr/XQRkqsOhpI0Fw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=v0rNhTTwjTErNrNj2aHvWOGKz7qVuX8KWXD3oU9lD/s=;
- b=AIjYxwYDzK+Ymumy4cUwfgIERYFjMRwzlhDe9L2+YHNZlzsKdm/YeeRRtt2WRGd6MCcgn75UzGHDW2BK5ToZwM1lggyJjBPiVlSzD+3MjQ6ghzZKA5PoQUCLJ6GKmA8bBZdJO1f2TpZEcHaSkSMgjUcig12U3TGsOXOBFoRzUbp/zhr2Xw4xFOSMlpKmDIL8yQ39jeCsHFNT/235kL9EvTG8L/K9P7fK2MdTKbbPOVja7PImxBV1e/5o/+aMRx/PmTtRKpZyawNFSIZokSAEqTuC5k/Xesb7lmKPqLBJLXLGrRpzxNiGH6hb6ZdWURxN43qMqBjSdLtrzC72A/4cSg==
+ bh=lRJegyJjVxMEfzvATggI6nGRuxEko9UIIoo9hntmoeY=;
+ b=MG7uIvBQ/Z24hCV6Al3pGWX50yw7Ed7pKA1LX1bEVXHMNfanzYJENXa/0B+rs2M8iDLdTgNHO21a+t4J0Ac7Cw7cihAvE0uE75YB3p5dzT9734/7KK4618lcRvb9HWGJfLK18dnUPg1ebMiFv930LPR4Ew7OIaiKCN4u30SjhukV+A+PtWMHFpx4xuxyiib8U/z/HvBl3VWrXFvHX0VPJYwA1AXJzV7k+popgrZkqEGujxuj1njn51YLPi8coU/c2mvYYUO2cTcadq3knBSFupu0c0TcR4xrlqt2qez9eaggBwuUgrY0nT0KKQ9QR/zkwH4/sdbhbkL70ROqkjYDpg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v0rNhTTwjTErNrNj2aHvWOGKz7qVuX8KWXD3oU9lD/s=;
- b=HPx16B520TdLrych3H7RAvKeyj5Yc9IvmV+L9GDu1X6Uv6Z3Yzya2LWPyyviTRnwvYz4g0GQOn/DPlowTS/IK89kR7dX64pIPCw7BpoqZ/YuXp3KfywS9tNLzVC7r69MKcNR3+h7gI29eO2C+w+NEtdGQmztDD+56MVJWvURKrvxichICsIlsZLtBmITHv1SPCXUaDo3n3+YFaPgccj+kjFyB48Wt7IdNZPn0/ajiJlf84czjTKA7psNM5l+8H+uXh9nHwPtcSOMzeVYoe+Tj9RHbK/z7P31mi6Q0E3sjjFhJCcFSzjGpX8cmROFd3tZXfENpAzdFHxGGJizqPCkrA==
+ bh=lRJegyJjVxMEfzvATggI6nGRuxEko9UIIoo9hntmoeY=;
+ b=uBgfvJIv6mY0cSyafBQoFUs0Kj1A3HVLvWP6XBhpQ/ztKXJPPWIwJAhrd77hT6uU8qXD0I3x7KLvC9GutCIiyG7bPVtcOpCDTd3f+tfqzylbiXwVgrWHDK5gfwMZ2qIWB48+byDmMd4MXXx0A1ovCJrwhvDIN6yCom1aYvn6seDS5YAL+agmFY/FPXIy0LGMQYff61/874ztvudDNhDCsOMvBhyALX99OD4rzrnXWqZWWhxWT5YYuBWxSGfhOvPmJdRrqcM2pMMQgYnuFcQHcssGJT0U9YcqEi4zq3a5Q5j6jwI5U6s2OQCW3DuHWIhyuhi3i+HIPbD2NArrezL3Og==
 Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
  by PH7PR05MB9755.namprd05.prod.outlook.com (2603:10b6:510:275::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 09:03:07 +0000
+ 2026 09:03:16 +0000
 Received: from BN6PR05MB3281.namprd05.prod.outlook.com
  ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
  ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 09:03:07 +0000
+ 09:03:15 +0000
 From: Yingjie Wang <x-professor@outlook.com>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski
-	<bmarzins@redhat.com>
+To: Hannes Reinecke <hare@suse.de>, Alasdair Kergon <agk@redhat.com>, Mike
+ Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>, Benjamin
+ Marzinski <bmarzins@redhat.com>
 CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Damien Le Moal
-	<dlemoal@kernel.org>, Hannes Reinecke <hare@suse.de>, Yingjie Wang
-	<x-professor@outlook.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH v2 3/3] dm zoned: handle labels that are not NUL-terminated
-Thread-Topic: [PATCH v2 3/3] dm zoned: handle labels that are not
- NUL-terminated
-Thread-Index: AQHdgwUcVPUK6fkOTkauBm2QfOucgA==
-Date: Thu, 3 Dec 2026 09:03:07 +0000
-Message-ID: <20261203090306.1181043-1-x-professor@outlook.com>
-References: <20261203090240.1180833-1-x-professor@outlook.com>
-In-Reply-To: <20261203090240.1180833-1-x-professor@outlook.com>
+	<dlemoal@kernel.org>, Dan Carpenter <error27@gmail.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH 2/3] dm zoned: check the metadata zones before recovering
+ a metadata set
+Thread-Topic: [PATCH 2/3] dm zoned: check the metadata zones before recovering
+ a metadata set
+Thread-Index: AQHdgOY//8Gzs/C9QkyB1LWx+AMK4bdK9yiAgAARTQA=
+Date: Thu, 3 Dec 2026 09:03:15 +0000
+Message-ID: <20261203090314.1181105-1-x-professor@outlook.com>
+References: <20261130161425.3535695-1-x-professor@outlook.com>
+ <20261130161707.3536733-1-x-professor@outlook.com>
+ <900973fd-f91a-4645-817e-b9f7b308c3cf@suse.de>
+In-Reply-To: <900973fd-f91a-4645-817e-b9f7b308c3cf@suse.de>
 Accept-Language: en-US, zh-CN
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|PH7PR05MB9755:EE_
-x-ms-office365-filtering-correlation-id: 06785589-df60-402d-7ab0-08df511c3f53
+x-ms-office365-filtering-correlation-id: efd2a8ab-1b38-42f9-1192-08df511c446d
 x-ms-exchange-slblob-mailprops:
- dx7TrgQSB6cUe9t9Fs5HiQGsDL5YS4QsLifjTgZD7TMkGyN9Plme8+EIJearHWKX2kQG325WK8CgKzJEUCbczcgAT0rXnCT2z0sHrfc2kBVigMETy4wDQGRRb/zErv0+T09MuhAnPc3Sng/So4yO7UrkNSpvIh6y8TIE0lNmy7jWlrcMg9VhoyJ6KvDsNvh2/I0iPyN9zhwRLe8rvM4LZKUhTQhA5TtHz3mn25neWLRM/9cJIabI/lr8gFp1mxtEAyJMzbW0WQqbOkt1vXlxBVDku3qHfU+sp1lBNuVOekJVyJkJdZGIuZ4fJpfTti3d3C3dmZxYyTf2Bn824lZQfaput+ZKJHdFC7ligsjxbGQYofN6FiQni5hNYwjw3DQpR71yXdni8UzTXVbjMzYqUkn5xcyG/djRGPt91IV2DgJA8kF1UrkUiHc9v6lkMzQC5YxwVis6UCmL+NVg3a9VI1Wwdbxw1xaVJbIERz/J+yHE7cF20DmW/Vj7qPnOlNwlUPWIuLwuqLFC5Xv2bA0q8IMWnr83xELTSra1AYpACkdrrcHZfDgVvSO7frU+oftCnYeSSfH+u3mDcl2R6zOz2FTag0DQteaeMpgaEFGM5CXc02TKygdqGHhZ8Idol/Ky0G7Xj5Qz3U9/iV7G3UgToveLcd8pj6rI2CLKyzJggSfXhgarisjcSEjrEIAMuWE5EURxorZhr5pfGPwaNm2XHIInpUzJCnj91cDeAxwk2zxOyuIT0RJhN+8Reey1KSaPgSDKlTbThZc=
+ Cq7lScuPrnrlC5lHdFGci+YUsdS3F/CIC0/KQ0tUHwuoayNHQPT9R3Sx0mGnJtrd+RI5EmFE2iMsJ9XrgzwqbxCo+xY/sTciIRi5MSL2wPulHrD79L/mKRmyEF+eQ0j7a73SqbQyUyCewhxVjfnpKh4RMCp2YM6h48yrV6R/Qtjl6JDscczkedDiIW4S095dT6KxwCOgVSXqaTTbe81afZ0bryGxBfKnzFt2brDkIoh2BiTRhj5BNWUReMz4XXhBajmnz5PS148QfnMHMs4JkxmYQugoJmHy0UlWZSRGjn19QP8jZYtDZFb0sx36pcsM4U2G26g4SIAOEYzZZP5cPHpHRix0Wcs1Pz9GhYVX4flEiSh4wvEI8zjFHFwWuidRYotOVwtoawvIIKEIWd7uOJZky2LFXoeMPSLIFezxDjLpe+P2HZX10dG9s6X4sDFhPRGgPlvqu+FGfQ8eBUr3dBf5IoE9q3CJQ8Mvw3q1mlBxUrwtt8f7BMDLbRC0Dfo8RyziCpuDxU9LNvztJ63pPikXtAk2kSG2WntW2TGRbChQSsjIssEhrpzEiqsq492w2j+QDKCPAEn9hYQvLMMj9L01hepNtFwRtnW202E5EDHqPoQCWRdP7UNcDUB74byG7YqvZlhMTDBOpEKtQw9ep5JQt14Ei25bVRYE0lkCVUlOQ938EYlZtUaEvJ4ay2PrqpsS1IdMxFjs3zkd2ekDdqnMuMATJCShNMQiP4CtKjgesUNjt+n8hi92xmJHbksBVSCLLMRRY/c=
 x-microsoft-antispam:
- BCL:0;ARA:14566002|24121999003|8062599012|8060799015|38102599003|4140399003|51005399006|41001999006|25010399006|22091999003|19110799012|15080799012|12121999013|31061999003|24021099003|16051099003|3412199025|440099028|102099032|12091999003|26121999007|40105399003|1710799026;
+ BCL:0;ARA:14566002|24121999003|8062599012|8060799015|38102599003|4140399003|51005399006|41001999006|25010399006|22091999003|19110799012|15080799012|12121999013|31061999003|24021099003|16051099003|3412199025|440099028|102099032|26121999007|40105399003;
 x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?KOhkQynMfD7hYEIHMSLVvfGgpmzg7qfeuFoFl7UvDao3gRJQ8D+kAr2E0j?=
- =?iso-8859-1?Q?WSZwblQDhDI02qhW7sC/rF3M01ankB8X3AuF/kYPk1kVnIrW2FBp2nm58u?=
- =?iso-8859-1?Q?xo86QVEamoBBGH3CGC89hUviqfFi6cCjHxFOmcF708sFNpnQ92i7LVWQ1Z?=
- =?iso-8859-1?Q?HKa5hpMSmZAb8abhKTOM7en6Bdlci24f7vLZZ6cI9+KMqt3OjTpyLcK+vn?=
- =?iso-8859-1?Q?DBRIt3+2ngk8Vtpst0ZviTlNqx/CIJ1cC1T64HA9idL7yp0Vwn5qVUJJEb?=
- =?iso-8859-1?Q?x2KgyFRAB0ot1+VicKbIRu5VryoeHOp9rLPOJJY2JLUL6a9WqlO1/BB7EB?=
- =?iso-8859-1?Q?QXJqbqixhFrMiRU8jbyCkIa6u+o+4fkpBShU53m9W3ykTEIcseVArAIVmH?=
- =?iso-8859-1?Q?nA0l9mc+YgFXz/hj0nScVo6Ck+g5VKozedGsu8bCBsRvJBx14OMsR5WeIA?=
- =?iso-8859-1?Q?nQbKBe0JRr07pHp0Z0PhywGZrrLQX0N86KjnfpfFy3pn5QvrNujTOrfRHk?=
- =?iso-8859-1?Q?tN+4kkPfYctectU7bqwDI2bBTzaZWXkcYRi9U9RWcS8GU/q5jip5C/+2xL?=
- =?iso-8859-1?Q?MlV1U+UMvLZPcu/PaVtXUeTdU6392L+x7owZmtRnEMGhyL33OU0sfOgtC6?=
- =?iso-8859-1?Q?OlQN/ffDRTI70ZjU/o8bqRbdWAZg5l5wsK4QIml1bhmMhA5SfPt/AutUxn?=
- =?iso-8859-1?Q?Z/laxtJvWnjoJmkxJjUDe90ywqMu2R9328KzH4cJTX1drEkn7/KhenqDT7?=
- =?iso-8859-1?Q?I6ohqrIBmd7cuymt1V8O0Pt/EJO6Clp4MwCjcZyQ4QMhSx+R5kUGoRPUgM?=
- =?iso-8859-1?Q?9NM23JteNbnH9q8W04kBAw8KiTwfl+G/wFTxlhZm8l4pWaJrUQpNCMAN5v?=
- =?iso-8859-1?Q?c+46xL0zweAtw+Guw9bfvnH7nRNDIBCMi2ytQqUZB7Eoaxp88cVv7LqFFn?=
- =?iso-8859-1?Q?FK08Q2pdhfsF0SvsumS1zUlPJKpYjtUVfTx8Emja2WvHNxPtEPqr4JsGC3?=
- =?iso-8859-1?Q?q7cCa2aIMdU3j50LcYSXNxxER1gnKO7t3YxZSq6oR8mACRBzOxJnifWGSI?=
- =?iso-8859-1?Q?tgVYX7oJNhTxWxgySyFdWpZ74Zh4Ek6N8xqoDjcrQkPh5twH08offJ7u0b?=
- =?iso-8859-1?Q?Wp6EgMDSkkM8w3zx2itHU8wvkAGb7clGwzp3wKh4mZfES8CKlK3JP7HjF2?=
- =?iso-8859-1?Q?pTXyZbqPlaGdFsRQcp/o28q77xCQ90pz8HEmQhBhKY0CPm1DasXeBL7C+6?=
- =?iso-8859-1?Q?3kFAQOYDsMgdszR/YdfA=3D=3D?=
+ =?iso-8859-1?Q?znj/lyVyJ2UpfD54qB5hsn8aJjO/H1JVFJuiaCDGunj6U6x3DhWKcUqvbm?=
+ =?iso-8859-1?Q?P7TzhkE54WZaTBy4krwZd73gmx0cqQM7sNidr/vnkEHIdDG+yFNV17phXl?=
+ =?iso-8859-1?Q?0fh82l62y5V6GlXaowBgMslg+9684bhLtJcmju5RluPzLgJZlM1nygUICM?=
+ =?iso-8859-1?Q?o4wmDQFxXQOfB1qG9Ddr3RWlrBdRq9MIiBOiyF2V9S7AWCQp5LvhV3E2VF?=
+ =?iso-8859-1?Q?WFrdo75MDdACkLUtSzvdysfxlomcc/C33vr/Lbui9A8GRmoonI/EjnH+3h?=
+ =?iso-8859-1?Q?zjHkYUIFMGJfr7TdBa1HlpNYYvhMBZ0AfN0uFfLyjkzBLuU/GU9N0Xb7ut?=
+ =?iso-8859-1?Q?yhQ2FA7HKlBaFz7JJUw81bhyrgbBO6Cv/GRj3umUI9MVXb2ejggYnnm8la?=
+ =?iso-8859-1?Q?GtpPCiltNeHk7olzFCFPPOKcNg6K5hR88j3hc4NtJUyHbgsHM01YEjolFR?=
+ =?iso-8859-1?Q?eb3W5uQr1xD/OuPbxEVmo32/9TUcJB1BqtlSR+jEuXjYhGJCuW69GnxfGI?=
+ =?iso-8859-1?Q?zRvhjM8QsiKywO7/fHDFZL9H5CXlH4JpgdyoN9vdTr2RRbyS0d0T9d22US?=
+ =?iso-8859-1?Q?ZvVfFaSdg/iJ3BbLRVj8R5DM0AMspdwCb61tJ9DP8TkotXFquDWYrwvKYR?=
+ =?iso-8859-1?Q?DKQ3BG8Jp3SmX1D9FTR4yNnNN4qUiEhNnR3VGiNzF/y6f/jJjdh71vdWP4?=
+ =?iso-8859-1?Q?pcFwIZA0+aQ2lbV0iH6rgNYjOMYhV7zboh0irWk4OspOLJzbFI/Uhlg8Ga?=
+ =?iso-8859-1?Q?At2UpLPg5O/p32B+0M0rJRpPXtge5pi1STj1hcl8NqcONcrAvqRfRlgBEe?=
+ =?iso-8859-1?Q?rpy+pwT8/h/tx1rYTJIrUBM9kh6jv4XgnPrAbKJtygB2nZ0Z3X+fiXO76I?=
+ =?iso-8859-1?Q?uhqwG3miTRYLJYK+bsFZ1G4dXGfEIbJTN01Pbll2u0PPyKcc4v6ObBKFhk?=
+ =?iso-8859-1?Q?2YXv4L4SYNNplxRDT3VgZziNKzXuCXTQBnLCwrfRmr8TaAxlsnCNRj3CIG?=
+ =?iso-8859-1?Q?mYT8Knp1qDF7i/wJIGLzvaV+B+xkqN7y8B4UScY5EqMI9t120ig3Gd67Fq?=
+ =?iso-8859-1?Q?IZlNp2mdwfKeXMvTJzBCp/UFNzEu2g4W5EQobe7VlJhrztJ2FK62PoFxSG?=
+ =?iso-8859-1?Q?9dUOYvGGPLRosqLIO9+TBHCpN+5LR/wvMk9IhuGCsWMWV5u2PNmBgg4RCw?=
+ =?iso-8859-1?Q?Fq9gcE+NsHjoPVMOON13cHVBGhdganogbVM=3D?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?+xIX9VdKaLhEwRk8HzXuUVCfKVLNw+Y+yFCDvIMGe7eXILoihydAbpDjvq?=
- =?iso-8859-1?Q?I9PexCo0Rk3F4b9gfSPPVSsYTcoMKfqotS/WEx+SFJLavO8ClhkqtViK3b?=
- =?iso-8859-1?Q?EBp1pavlerzkskwrurQchMQIzZi/65/8g+g5SAxK6KblC0Q7gHnwCj/gIx?=
- =?iso-8859-1?Q?pLMInjMdk4BpDNrYRsdA05NaWms05DM+Rhe0Fg089Nn/cI8z8rdWIDTIaI?=
- =?iso-8859-1?Q?/Lu5xOM4J+pMQuGTgjgFfmXd++wy8y4dyfuN1okES9dpxtr+H4Gia8UlOb?=
- =?iso-8859-1?Q?Y29XnLs0M7kinRE+Uv5u4uCNo6bqOUefH634N4QnShZ3pWlsB3mtjdONcF?=
- =?iso-8859-1?Q?9NzrTC5s9DMVAShdvPV7W0Z6cvJRFGLRsmj7tP0khyc+KiOaB6LPbulCc5?=
- =?iso-8859-1?Q?4swLYkhSSrFPgiJiWiM3CbrIfzd09xxvLh7yI8ZIVMt/TctEr1cGjzNYIA?=
- =?iso-8859-1?Q?1Kc4/Bc0brKGRyyXSLxpzoXSYL6o1ee4FCIERpzCYyn0xmvWVbk3qjMEDJ?=
- =?iso-8859-1?Q?WGa1qNDpcnNSQVGxXO/SFk912DXRllyTZZQAPMM2ZS+VizMs1neyb6W/+6?=
- =?iso-8859-1?Q?GbOy2PBp/MLdUn4v2KDAhDJVQkOy0nHE2k0jGdqamu0aQMcV0tzfkMDBjP?=
- =?iso-8859-1?Q?0gMJlQnx3mmz6Ez+zLkfEplaCs9Z5DEW8YGofqg8v2/v1UlyKz8+E8ibRt?=
- =?iso-8859-1?Q?ZnoW0i8pHCuYhfxA0MYZHVxKNzIysLEI735Ygth3azubGJx9YMQda8G3i3?=
- =?iso-8859-1?Q?0ypD/orbz139nFkeU5Y41c+FhMPwqvwjPe06SSLdntzPkuuCpfG4GQtb0g?=
- =?iso-8859-1?Q?tLRzrfQz8yX+EA4W2HZUeoJzBzh4BxeZ7WyoZuGn9mXRNTxUmuT+HlykM1?=
- =?iso-8859-1?Q?NqkGPNSvjUkgoRVw5Jwc9ppaqrG3nhuo4UmawEvHmweh3PgTb4+mHHbDX3?=
- =?iso-8859-1?Q?p5b3C1Sc173mCH4AAbCzvzeD0XiG3MVy3q8jcQv4+5qT9qIuufqi/X5gv8?=
- =?iso-8859-1?Q?QNKtFM1+CFGyig8vMAcXaAUUO2l4zTbgTKXKfCuYI7mYs/IZ9C/GOCpFrp?=
- =?iso-8859-1?Q?bVGopmRQu5ARLjG++i32eRye/MMUyfYLx9W+i4IH7Ijja2UPAduhHzE4xN?=
- =?iso-8859-1?Q?VqElrCZrAFoiZVJMANV+xZUl6SFs4Etrrq8G56VxT/q8vXVASDUj/Rt0vO?=
- =?iso-8859-1?Q?8ez52ptFC0cyVizd22LueWQEaozB0ZI44GY20myNrjXW0aNs2TcL6GnNGu?=
- =?iso-8859-1?Q?TS6QoqmkKDaTUJjQXmNrXsgeGm7nbzsR8eYvXsixXCBlYb+wMyubhxPhJ8?=
- =?iso-8859-1?Q?zuQSWqi54bZKFocHdT402pZPsu58780x1T1t8ZiyPLSnslvajSF7gBGW6N?=
- =?iso-8859-1?Q?444l9+7IGq/D8f/cCvf9EjLDeemynzSDVbppf4g2+S6zFFGEf7DNlllxan?=
- =?iso-8859-1?Q?zQVM4YBSUmtfcQXl?=
+ =?iso-8859-1?Q?yHuau/Q9SMau5Hlfa+JzeIZmsce9hsGVuz8hopbk/WljrUhJed9C/lPKMY?=
+ =?iso-8859-1?Q?p97Nuf9QtvBmHqdZF3I5gjS6Gzq424K4cAoJhyJnpQncIwFWHXxU3RniE6?=
+ =?iso-8859-1?Q?FFd9u7Ldg4XhTHGL1PzOkKTibTimNF2rGPiHjnDUT2/zh5/k7tHR5YTeBr?=
+ =?iso-8859-1?Q?R5V+t+nF2EDmM69WbxrbbF9kVAVBKYobh32HE3v8HYSNpgwnR93zz00nxp?=
+ =?iso-8859-1?Q?6Cpt6kNbN7ynvLFoN/S4NW8DA1Pd9G371n/z9tn/t4kh9lIqFv66Yk9ID0?=
+ =?iso-8859-1?Q?jNFsVEnxFwnNj5JhacOHIvNeEQrl7EOsDqsiSWKyfVuXEUtMMRuX/KGeBY?=
+ =?iso-8859-1?Q?iA7SkwLYFrghFn1JUFljB6sXzNrV3Hj6iUMsHtHz2N181a+DtS+QA+idI8?=
+ =?iso-8859-1?Q?9gimolS7rniEC7v/MEBX5ewcrpQ7lk4nZ/Y9RkZqfs51BkvOD9Iqi4SSuq?=
+ =?iso-8859-1?Q?CXJe3lUBSnbA3hHH7s17XYRYQgfDbclNUyvHeuISdgNdlMET2sdi0i2TXA?=
+ =?iso-8859-1?Q?Oc8v8T8IiC09W1EBpdx0Ftn6abkbiNWpB4Dqrev2UH4xY98AwMJUGUkAwO?=
+ =?iso-8859-1?Q?V6adg1aAUGpSK8wP/t3dxcvqhLsy7ZKpncM/lQII7eden5UbXVTn6MxTVJ?=
+ =?iso-8859-1?Q?jE3LKWOcVqfB22tTrRGGKSxb0HahGV8e5guAjCebg00Uh0vwD3VgshC3ZT?=
+ =?iso-8859-1?Q?jJcUFiZwx2t8XYF4rlLEri/xYFTTJ3CHZFh2H84iMHQP0aRQaHGEOGLQ7R?=
+ =?iso-8859-1?Q?3BV2Ti6ZNp0ah0ppi1x4SrjiWmYzuNTHgLTAsdY4pJRa7HOvOpwhBYoieZ?=
+ =?iso-8859-1?Q?S9G5DyskFR75M933arLr6lkx7xDi2qKDNsHdvYieBk47xEmGqELABUQGk3?=
+ =?iso-8859-1?Q?SEuzb9jEY7N3TjDhzfOuyTTJ8Y7I4D4v3PaUMSb9CkOdcGIhY7fXKpdaVQ?=
+ =?iso-8859-1?Q?qX9b9dDuWuvUG0ORPmYCrkbISwAx/3lGRWdd35WTvpmrr0zeSTLTYLGOvf?=
+ =?iso-8859-1?Q?qkkF5rTDsU/J7uMQu2AowFUjAJosUeKrQ9ZrbX6o3VWFhUGNhwUzHlXq3e?=
+ =?iso-8859-1?Q?cq/UavJLC9uh/xAXwEI06BnB3NfhQw4pcYYp7uxka/WSFKDSRLiWtt1e5Q?=
+ =?iso-8859-1?Q?Q/tvHe3s09Hp97pRzXs8LCADesEvPRv10TDZyCP+7pXuTnHNNbU5zDemTv?=
+ =?iso-8859-1?Q?PmLfLzzqvjlXiVUFNHiORs85gxSSW6bLIw0FS7M4oocGarwXuecp7jCBXc?=
+ =?iso-8859-1?Q?onBQVXQDges6LyGlEhTjrYOC116/47X0IEaQrPvE3EIBKnemcRRhTW/RX4?=
+ =?iso-8859-1?Q?BXcZr9LX+dIvWcn2YGyp3goBWR8MF6dfC5NvxJ4SJ7ufYNXDbPyRA5OWEP?=
+ =?iso-8859-1?Q?VY4rPvuqHN1eBPblu9+Ti7ZVLbklnL4bcxSkk0wqw/0XwtBbtM/bUQdEZ/?=
+ =?iso-8859-1?Q?mFJBuwWRsORoGRfu?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -162,71 +164,38 @@ X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06785589-df60-402d-7ab0-08df511c3f53
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 09:03:07.2644
+X-MS-Exchange-CrossTenant-Network-Message-Id: efd2a8ab-1b38-42f9-1192-08df511c446d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 09:03:15.8434
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR05MB9755
 
-If the label in the superblock uses all 32 bytes, it is not=0A=
-NUL-terminated.  It is copied to zmd->label, which has the same size and=0A=
-is used as a string.  With CONFIG_FORTIFY_SOURCE, the next call of=0A=
-dmz_check_sb() crashes:=0A=
+Hi Hannes,=0A=
 =0A=
-  strlen: detected buffer overflow: 33 byte read of buffer size 32=0A=
-  kernel BUG at lib/string_helpers.c:1044!=0A=
+On 12/3/26 09:01, Hannes Reinecke wrote:=0A=
+> But now the second iteration looks odd. Surely dmz_get() can fail here,=
 =0A=
-If the label does not match, it is also printed directly from the=0A=
-superblock, which can read past the end of the block:=0A=
+> no? But can't we move the 'set_bit' call in the first iteration?=0A=
 =0A=
-  BUG: KASAN: use-after-free in string=0A=
-  Read of size 1=0A=
+I don't think dmz_get() can fail there: it walks the same zones as the=0A=
+new loop in dmz_check_sb().  zmd->nr_meta_zones is only set at the end=0A=
+of a successful dmz_check_sb() of the primary or secondary superblock,=0A=
+and zmd->sb[0].zone doesn't change after the zones are initialized.=0A=
+dmz_load_sb() fails unless one of these two superblocks passed, and the=0A=
+tertiary superblocks return from dmz_check_sb() before the loop without=0A=
+setting nr_meta_zones.=0A=
 =0A=
-dmzadm 2.0.0 to 2.1.3 create such a label by default if the name of=0A=
-the device has at least 28 characters.=0A=
+I didn't move set_bit() into dmz_check_sb() because a superblock can=0A=
+still be rejected after that loop, and the two superblocks can describe=0A=
+different numbers of metadata zones.  For example, if the primary=0A=
+superblock fails the nr_reserved_seq check and describes more metadata=0A=
+zones than the secondary one, set 0 is recovered from set 1, and the=0A=
+zones that only the primary counted would stay marked as metadata.  So=0A=
+the zones are only marked once dmz_load_sb() has succeeded.=0A=
 =0A=
-Add space for the terminating NUL byte to zmd->label, so that labels=0A=
-of up to 32 characters are supported, and limit the length of the=0A=
-label that is printed from the superblock.=0A=
+I can add a comment to the second loop in a follow-up if you like.=0A=
 =0A=
-Fixes: bd5c40313a14 ("dm zoned: metadata version 2")=0A=
-Cc: stable@vger.kernel.org=0A=
-Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
----=0A=
-v2: Fix the commit message, the code is unchanged.  Volumes with such a=0A=
-label from dmzadm 2.0.0 and 2.1.3 (28-character device name, single and=0A=
-two devices) now load and work; without the patch, they hit the strlen()=0A=
-BUG above with CONFIG_FORTIFY_SOURCE.=0A=
-=0A=
- drivers/md/dm-zoned-metadata.c | 4 ++--=0A=
- 1 file changed, 2 insertions(+), 2 deletions(-)=0A=
-=0A=
-diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.=
-c=0A=
-index 64e0edaa0044..04ae8e2b3627 100644=0A=
---- a/drivers/md/dm-zoned-metadata.c=0A=
-+++ b/drivers/md/dm-zoned-metadata.c=0A=
-@@ -145,7 +145,7 @@ struct dmz_metadata {=0A=
- 	unsigned int		nr_devs;=0A=
- =0A=
- 	char			devname[BDEVNAME_SIZE];=0A=
--	char			label[BDEVNAME_SIZE];=0A=
-+	char			label[BDEVNAME_SIZE + 1];=0A=
- 	uuid_t			uuid;=0A=
- =0A=
- 	sector_t		zone_bitmap_size;=0A=
-@@ -1026,7 +1026,7 @@ static int dmz_check_sb(struct dmz_metadata *zmd, str=
-uct dmz_sb *dsb,=0A=
- 		}=0A=
- 		if (strlen(zmd->label) &&=0A=
- 		    memcmp(zmd->label, sb->dmz_label, BDEVNAME_SIZE)) {=0A=
--			dmz_dev_err(dev, "mismatching DM-Zoned label, is %s expected %s",=0A=
-+			dmz_dev_err(dev, "mismatching DM-Zoned label, is %.32s expected %s",=0A=
- 				    sb->dmz_label, zmd->label);=0A=
- 			return -ENXIO;=0A=
- 		}=0A=
--- =0A=
-2.43.0=0A=
-=0A=
+Thanks,=0A=
+Yingjie=0A=
