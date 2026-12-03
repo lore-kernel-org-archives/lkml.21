@@ -1,57 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312999;
-	b=0SGc7lb4O9X0iWLcjotfkJ5ewj+fjrX+vqb4WZqfFed6kZm3JOU/gz1RANMoC+kyjmUN
-	 hrxQTvQrIKJ0gJaw4evr58Nh9YopTwMrKdVjEV13oZUoPRH4sw5Lzh1yftrw9Nq1rFK9l
-	 CEfj3AfkZusTUR0tx1EKpltuYxLrU3TQq/sqektLntXdWrAj/ZsZSyKj+6BwCIC+qFe+z
-	 disAyen5xIZCZhVUc4Lo4dz3Y4oYbIfLP1uVbXmq3/J8ryx2QtrPMdo+2XBf1P1Q9eME3
-	 et3daAXCuOZyEl2j/FDVe6flZobKMkEOHMcldxCL02p3SYdQatzcDqb2SYbTameFhrg==
+	t=1796313088;
+	b=OHIBK8PA9+pLi2o4d3IqlzWtzqB+CoZZZ2JeUMJxCazxxj5PZY31rcf1diH7VuH957VU
+	 dn+eRgXZYu9MUdHVykhcfVG6JHWYs74lNbc+EHM0lEx9hpeQvd68W+ksXPGlpAe0SR87F
+	 n8upVst/UDjbksN7ZpCLsFsIuI6SOqS8SCAHKfacsia7xnV6OT3O3sBidCrQx3Y4B4kCB
+	 8SR7/1LyX3zl4NhxiZAmZGV08AEm82ss4tNiQGu/a5Rg5ue+JpRDAmyQRgBK92XVfAam8
+	 mN0/4TLC4AANLPBj4/sMg0ncvrUmXXIRRW2fqkIRUBALHh768bhztBH59iEgDJJ0/zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312999;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gEOfc8PQ5720Bp3cxSBTbjOjySydkScnrbjl8JJsjIU=;
-	b=RrOhwfYKWDUXpr3XjWJsLF/sXrG4bWxxjpBPRuqq/yJor+OZMJbgkPaYOUWryis3wD5P
-	 AGmlvvaFLmH8UobsjKSlu4RFMIxHuGOjxZtCkZuUGr3G4cn5GSXuTsNNTnEF67ZJ9psYn
-	 Ikb58Llzy+R6tb6iFT9E7IO8qcjdlLvHQ2Yt062HPXaPxkn8jFPHViIv87MDbflRA1nXA
-	 +7Srms4HWzv8l85oSN+UIg2P+1FM0f0iwb3Uux89R095dmuHC15oiPP3GaF3im42rOBuO
-	 MsgyHcVp2KGcuBR5/0b1fBbcMzUcgGtvqYWcPaVGhGw2RXPTLR5Wh4UhKs9fULMDD6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313088;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IAM2drU6Kj+I5LuFa7FlP0DtdVv8LLSEmHX9synh+30=;
+	b=0YgJNUGzXdG0bKsiR1/gctTFjvrd2tDyQuYOm3f81dr3lFTc1CiOF0nd53oNVZljpQWS
+	 53uasGPGCsM7VE7lJ1KxH1S6nqHDRp7kl/2GEUYGJ9kHkIrTCZ97WOc2VB6tGRTc+XYej
+	 sAHS44NHD9yySNUxamz6MgV42ewc+N0e5HjG4Nsf0bJuF2eYjksfYRSOixAhJ0cwDHo4N
+	 RNWEJpVO3giYUXHo5bATdQxxcwMwjdaR+YrNc+MxhqfvRwgUvH6CCZhgufon66VZZTe9D
+	 jGK/VgCFlCx7e7blikQoJ2RZr+p7eYgSP49OCBQB9yvbhMLgf1xP0qut9kDql7xe6vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD7mCEAF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Fd+QBNBx;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=H1PaLI4H;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94057606A32D;
-	Thu,  3 Dec 2026 15:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF91C606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:51:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF91C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD7mCEAF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C3B1F00893;
-	Thu,  3 Dec 2026 15:49:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312999;
-	bh=gEOfc8PQ5720Bp3cxSBTbjOjySydkScnrbjl8JJsjIU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iD7mCEAFrE8PAmRY3xq46rXlnbZfbLGImkTvE92fu8TSC1sR7F2/8xOOHWJXMwsDM
-	 fL6jO1/0IoCT2FoJM+6E4Ypamw2jJ4MCbCcs29V4Cgh6AlAh0pXO13BSlBo0LQ+k31
-	 j93wc01y2EJhZXWTV8hVZzczoEgTe7cGYAZfe4BE2+3rlom05Jmfs6/Lzn1JWiyxkQ
-	 FS1fzR4RXwKBUYm9iPdJf2QIz5O2aIFrgn/EcnxTSsVvBAGORYpagjAB5jXtpgJ2YW
-	 flxn0QdtHsCa4F+uGTZQ0stw8zA52SMymPYMGKZ2B5T5jhYlo7loGgtmAMpIn+Z6pq
-	 Nx1/aGyvNwlWQ==
-Message-ID: <sashiko-outbox-248147@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 09/39] sched/deadline: Keep departing bandwidth
- across a root domain rebuild
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <9ab68e7bb2bf0a109ac26f8976820f96354193f1.1796296313.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <9ab68e7bb2bf0a109ac26f8976820f96354193f1.1796296313.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:49:58 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Fd+QBNBx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=H1PaLI4H
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 0DF541380373
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:51:27 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 10:51:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796313087; x=1796316687; bh=IA
+	M2drU6Kj+I5LuFa7FlP0DtdVv8LLSEmHX9synh+30=; b=Fd+QBNBxUqtfMFmEai
+	34/+KH4pTsTwGy+O6XLOSmGyvZb9OO8qnjnFJT3AqiJjvZv0JUhEedsoV9m4cEt0
+	bHFk0/0GU6ovFqGcYAJjDRbwwE4erQOVtGOx9rBi2FzAdokSH+x57L9s8Rx0TYXB
+	Msi0uxJ/kIPRT6UbNnCP2n9QKoh4hjqkU3j6Q/hkd0Z8LIlf7TG0GdP35s1nmHPP
+	G8OQjGSfDpaQ3SUZCedNsLYQmcP4abF2uMRRQ0dhB2s19tzP4bnASxy1kmVjwV3J
+	txp9VzJ3sNxkVqJ++4uea3ZUijPXnDmrGgc08/Ut6DBJPD2rC701buctlCnI+yxU
+	VHOQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796313087; x=1796316687; bh=IAM2drU6Kj+I5LuFa7FlP0DtdVv8
+	LLSEmHX9synh+30=; b=H1PaLI4H1s5QutfqMSu9si7Jfyzx9VpsDTOjaq0Gq6ps
+	rE7W7ekiHz/zU1VL6FyrNg8VY+gKUCyRQ6PJHDmbsioN5rQaAKagJ6vdAM7E/uEJ
+	vET+IsYvIAVss7oUqfERZ3TKWa4wUsGU0RDImdNSHVUysyihLBI/iX4XGmv5SnUv
+	n/mTGc3994myctJ+SY0r7fcqLoSBJTSQxJXG6fcz0+migYTSpnT95kIf9dtwS+j6
+	/dnkn/stpKnnmNEx9eCwcTon8rDaXnmWFI+z3loENbOVE0kExW6riXQyVtonE8KR
+	dMfP0CGppkvyiuF0hktdXXeNXFzcDf/6usYPeILDPw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796313087; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:haadKzsdps8IreVuI1xBwRN0PyTRm172eSC5o0ksSaMjEek
+	gUF/9n7Ij0HTvVJzhx7r0hbymMLjQx5449JsOPOf/ea/iEcJmc3cXuv0+3Sg/K1D
+	e4A630vq5nXmC5hKxGUQtanreGHjOcs9QUL71MBYTfTxfEGYchEQLbUqBaPlXRKk
+	LV75uCcyWNZ02ag4385N3hLgu0mNUdexlR1w2VqvL1QnkCI1wX9PyL4V5eCdE5wy
+	j9OZDkT8Xqq8Ko0Xqi3sYGgi5iNqqaGhiQC5Sb24pMU+qBfng3HeO3Jwk++grw3a
+	Prb+0ZnU7VjWUX7seZp/O5QJbG+C/PFlvqPkjHA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:8MOo0o3PKC0a0qGi7hUbLi+ke9df28jJkhLQmQY1HWk=:uSi+M9ZtSsYSkNS5yyo+Vfg+XAghq7fHcd8gNvU4cDo=;
+X-ME-Sender: <xms:_o8RaxZZ7el6Q_9laYqXaoowRzW626WAr-J86WKh3EGIiJmbinqzzA>
+    <xme:_o8RazOG7-d4pIB6iF1rb21FrjzGtslW5fhmONBLpbdOCD0RZm80doCBPXZg4LYsA
+    Kfyxrvmdi8pJfUGDCJGalxV0uKTUialrZCchjKUN9o1mXQlYEuIa8Kv>
+X-ME-Proxy-Cause: dmFkZTFypRZ432JCGNx2ftxj2RG79sZMmyp4eH9ZlIWVJZQWZeJYI+6Me7+eu0MzLcw/7G
+    KPgb2Tbrq0cVJj8igAwsu/I1Ukya/ccm7o9Uhkkrx8F+2IOKH1Ip8S/+XOJHnk+Elusi0P
+    rytMp+p8hC1PV2gThg7N3lD14pyGUSdHMkoaTbOQzeOKE6gsX90hAZaIuTsn5T0ZDU3y1A
+    AFK6MeY6s4TboVCr4Jk2qKjpiQSRgSexHpjQ7WeGtA1jFq56kK2UIxabeersnfaKExd+/l
+    etvt6tJh1Fo01AB3kJnxwMRLQcZRukVAKbfs77kvmrDsrGbVrYnU3B+QfqWFbJN4YrFGYI
+    hNTEay8h8zGhyWA6JCBf7N7bfcXJiul7n0v6N36flrQpsCIZ4TU1bLs6p00A9rqaawgZel
+    Uf8NPinWwOvjSnpfuut6WZ+/6PxvU97b/hWlEJRZ2w1hnV8rG9N2yPvDOXW+yimjG67cgU
+    4sffziPYIhjfesVHJDFrts/lMOimjyWRggmpE5Etx2LyyZhjQmt0FxU4I893zVSvrR0cT6
+    vJo0a7TTpZBDWDdKX0/kOQoFD1CnmIamdVUkV728XARLqRsPQhUfcvbCqf3nhrPkVm2LeD
+    XcyVYE/G76WF35vt3VR8mct8kqf7ZYwUQOjvr3j4i/fsYAO4RfyqbHNqw4Dw
+X-ME-Proxy: <xmx:_o8Ra7-QX_5zk2AWPX2iQ-v4iWm8VQao5nfEnD9Wktney-dbbGLLhA>
+    <xmx:_o8Ra58_njviXnTYmImPsqbEz-vw1TDe9S-_sM3F76ck3bUPqhz3-Q>
+    <xmx:_o8Ra7TMYQPUcjII633hlGr158TuKX-weF0TfKh0z2v4otdIOnHuLA>
+    <xmx:_o8Ra9dOLasFRx0sNu_9kt1PJagLPZAfoyxFkjQfnk8U4_AJmvcSRg>
+    <xmx:_o8Ra8W1bBTMCJNX4U59Ot64mpp1_pGBpAfjYl5lq0-hrsKOzjj2k-dy>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id ADE3AB6006E; Thu,  3 Dec 2026 10:51:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,167 +113,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: AnZqEJCjWyzF
+Date: Thu, 03 Dec 2026 10:51:06 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Tejun Heo" <tj@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
+Subject: [PATCH] kernfs: refresh the inode before changing attributes
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] sched/deadline: global raw spinlock held across all root
-  domains in dl_clear_root_domains()
-- [Medium] sched/deadline: global dl_departed_lock wraps dl_b->lock and
-  __dl_update()
-- [Medium] sched/deadline: departed bw misattributed in
-  dl_clear_root_domains()
---
+The owner and mode of a node are kept in the kernfs_node. An inode only
+has a copy, which ->permission() and ->getattr() bring up to date.
+kernfs_iop_setattr() does not, so setattr_prepare() can go by old values
+and, for one, fail a chmod by the owner of the node with EPERM.
 
-commit a0e3318afb889030b52c3d3e246d5783369fcb93
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Refresh the inode first. notify_change() has looked at the copy as well
+by then, so compute the mode for ATTR_KILL_S[UG]ID and check ATTR_TOUCH
+again.
 
-sched/deadline: Keep departing bandwidth across a root domain rebuild
+Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory support.")
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ fs/kernfs/inode.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-This commit tracks tasks that leave SCHED_DEADLINE or exit before their
-0-lag time on a global dl_departed_list with their departing CPU and a
-rebuild generation counter, so root domain accounting rebuilds and
-inactive_task_timer() account their bandwidth against the right root domain.
-
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 422a8120454a3..7d1e305049c25 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-
-[ ... ]
-
-> +static void dl_task_release_bw(struct task_struct *p, int cpu)
-> +{
-> +	struct sched_dl_entity *dl_se =3D &p->dl;
-> +	struct dl_bw *dl_b;
-> +
-> +	lockdep_assert_irqs_disabled();
-> +	guard(raw_spinlock)(&dl_departed_lock);
-> +	if (dl_se->dl_departed_cpu >=3D 0) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-> +		dl_se->dl_departed_cpu =3D -1;
-> +		list_del_init(&dl_se->dl_departed_node);
-> +	}
-> +	if (dl_se->dl_bw_gen =3D=3D dl_bw_gen) {
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +	}
-> +	dl_se->dl_bw_gen =3D dl_bw_gen;
-> +}
-
-[Severity: Medium]
-Can holding the global raw spinlock dl_departed_lock across dl_b->lock and
-__dl_sub() -> __dl_update() stall unrelated root domains?
-
-Previously, bandwidth accounting was isolated per root domain via
-rd->dl_bw.lock.  Now dl_task_release_bw() holds dl_departed_lock while
-__dl_update() loops over every active CPU in rd->span touching remote
-rq->dl.extra_bw cachelines.
-
-sched_dl_overflow() also acquires dl_departed_lock unconditionally on every
-entry into SCHED_DEADLINE (even when dl_departed_cpu < 0) and holds it
-across dl_b->lock, dl_bw_capacity(), and __dl_update().
-
-When a large housekeeping root domain runs sched_dl_overflow() or releases
-departed bandwidth, inactive_task_timer() hardirqs in an unrelated isolated
-RT partition spin on dl_departed_lock with rq->__lock held and IRQs
-disabled.
-
-[ ... ]
-
-> @@ -3670,9 +3805,51 @@ void dl_clear_root_domain(struct root_domain *rd)
->  		dl_server_add_bw(rd, i);
->  }
-> =20
-> -void dl_clear_root_domain_cpu(int cpu)
-> +/*
-> + * Clear every root domain before a rebuild of their accounting, and cou=
-nt
-> + * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
-> + * back the bandwidth of the tasks on dl_departed_list, which no cpuset
-> + * holds as deadline tasks. Put each in the root domain of the CPU
-> + * recorded for it, or drop it if that CPU is not active.
-> + * dl_add_task_root_domain() then adds the deadline tasks of the cpusets.
-> + */
-> +void dl_clear_root_domains(void)
->  {
-> -	dl_clear_root_domain(cpu_rq(cpu)->rd);
-> +	struct sched_dl_entity *dl_se;
-> +	u64 cookie =3D ++dl_cookie;
-> +	struct dl_bw *dl_b;
-> +	int cpu;
-> +
-> +	guard(raw_spinlock_irqsave)(&dl_departed_lock);
-> +	dl_bw_gen++;
-> +	for_each_possible_cpu(cpu) {
-> +		if (!dl_bw_visited(cpu, cookie))
-> +			dl_clear_root_domain(cpu_rq(cpu)->rd);
-> +	}
-
-[Severity: Medium]
-Does holding dl_departed_lock with IRQs disabled across all root domains
-here introduce long IRQ-off stalls on large SMP systems?
-
-Previously, dl_rebuild_rd_accounting() walked root domains with IRQs
-enabled and locked each rd->dl_bw.lock separately.  Now one
-raw_spinlock_irqsave section spans every root domain's O(|rd->span|^2)
-dl_server_add_bw() -> __dl_update() loop plus the dl_departed_list walk.
-
-During a cpuset partition change or CPU hotplug, this creates a long
-non-preemptible IRQ-off stall (even on PREEMPT_RT) and stalls unrelated
-isolated RT partitions whenever their CPUs hit dl_departed_lock from
-inactive_task_timer() or switched_from_dl() while holding rq->__lock.
-
-> +	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-> +		/*
-> +		 * Skip bandwidth that an earlier rebuild dropped. It is not
-> +		 * counted now, and its release removes nothing
-> +		 * (dl_task_release_bw()).
-> +		 */
-> +		if (dl_se->dl_bw_gen !=3D dl_bw_gen - 1)
-> +			continue;
-> +		/*
-> +		 * Drop the bandwidth of a task whose CPU is inactive. A CPU
-> +		 * that goes offline is in the default root domain by then.
-> +		 * The root domain that counted the task cannot be found
-> +		 * from the recorded number. The release then removes
-> +		 * nothing, and no later rebuild restores it.
-> +		 */
-> +		if (!cpu_active(cpu))
-> +			continue;
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +		dl_se->dl_bw_gen =3D dl_bw_gen;
-> +	}
->  }
-
-[Severity: Medium]
-Will splitting a CPU into a child cpuset partition root misattribute
-departed bandwidth and wrap rq->dl.extra_bw below zero?
-
-dl_task_depart() records only task_cpu(p) in dl_departed_cpu, and
-dl_clear_root_domains() charges dl_se->dl_bw to dl_bw_of(dl_departed_cpu)
-whenever that CPU is active.
-
-If two 60% deadline tasks on CPUs 0-2 leave SCHED_DEADLINE or exit on
-CPU 2, and CPU 2 is split into a 1-CPU child partition root before their
-0-lag timers fire, both tasks' bandwidth is charged to the child partition
-instead of the original root domain.
-
-Until inactive_task_timer() fires, the original root domain can over-admit
-deadline tasks while the child partition rejects valid admissions.  Worse,
-__dl_add() -> __dl_update() subtracts the misattributed bandwidth from the
-unsigned u64 rq->dl.extra_bw, wrapping it near U64_MAX.
-
-While rq->dl.extra_bw is wrapped, grub_reclaim() sees
-u_inact + rq->dl.extra_bw > rq->dl.max_bw - dl_se->dl_bw as true and
-grants maximum GRUB reclamation to SCHED_FLAG_RECLAIM tasks in the
-overcommitted partition.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D9
+diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
+index 6630b29d7c078..88d0c0c875184 100644
+--- a/fs/kernfs/inode.c
++++ b/fs/kernfs/inode.c
+@@ -107,6 +107,31 @@ int kernfs_setattr(struct kernfs_node *kn, const struct iattr *iattr)
+ 	return ret;
+ }
+ 
++static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode);
++
++/* Redo what notify_change() decided by the inode as it was cached. */
++static int kernfs_setattr_refresh(struct kernfs_node *kn, struct inode *inode,
++				  struct iattr *iattr)
++{
++	unsigned int ia_valid = iattr->ia_valid;
++
++	kernfs_refresh_inode(kn, inode);
++
++	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
++		iattr->ia_mode = inode->i_mode;
++		if (ia_valid & ATTR_KILL_SUID)
++			iattr->ia_mode &= ~S_ISUID;
++		if (ia_valid & ATTR_KILL_SGID)
++			iattr->ia_mode &= ~S_ISGID;
++	}
++
++	/* may_setattr() would take kernfs_iattr_rwsem again */
++	if ((ia_valid & ATTR_TOUCH) &&
++	    !inode_owner_or_capable(&nop_mnt_idmap, inode))
++		return generic_permission(&nop_mnt_idmap, inode, MAY_WRITE);
++	return 0;
++}
++
+ int kernfs_iop_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		       struct iattr *iattr)
+ {
+@@ -120,6 +145,10 @@ int kernfs_iop_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 
+ 	root = kernfs_root(kn);
+ 	down_write(&root->kernfs_iattr_rwsem);
++	error = kernfs_setattr_refresh(kn, inode, iattr);
++	if (error)
++		goto out;
++
+ 	error = setattr_prepare(&nop_mnt_idmap, dentry, iattr);
+ 	if (error)
+ 		goto out;
+---
+base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
+change-id: 20261203-b4-kernfs-setattr-refresh-b66a2529427e
