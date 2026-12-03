@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796334743;
-	b=C2TVNlvUhU+mJULfJauU16/05EU/g3tCOF7TwL8Su0tgdGfScNXkblzzdZ698FEtmKSw
-	 lVa1Eae6vgmBQmxlWgKAdnUC3k/fKVtovpkLW7FMAk9cUEDopP+dgxo9g9TPIKgxSrN0B
-	 06VzOC4T4RXtEjQRI+DgUSL9sU7VIbzeGMOiFo4wi2lAkgiCyaqm0UtfzsWRq6JuUI0pp
-	 G3dr98wS8SCTQPg6ey7ay8OJ3oPdGV7f28xHMbiQy5ucOvIn2ZboqLIO5B606FkqVfdB3
-	 qpeg88dMB/GWeLDkOCUh5TxGEANPXUCR2vNv2Kf+571iZSabNmcTS2DtmymqcSy0MSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334743;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
-	b=JRF1LFtvtiBYNQzCKHSvc9+mLwBvvSuxmC1dGR0q5KBWb+nDe1ps8Re1wWDF4l+MDC+l
-	 GLN6e8bVL5Xh2yswzdNWO0Bv4/93MfjgzQgnKqKGHWYfQoHJ8Its0dgy/AU3zZsanUaQn
-	 6A+K7yC6Yam6bjFTO6Zt/iyCeaX28cp9yCSKMjkNrUnVsk/hJ2TsmpIrkH9qL4JUe4uCX
-	 XKU/aFwloOFlG3ViJP8BSexOWN08z+xhrmRPLomlE17Hwm+6COZkZfI4u+OlYRctgnYs+
-	 vquq9ICB5MjvXJtiS/v0wWg+7BEXY2ECM3UM+bMP4MXEKv3BU4gZGtt6hl6zj0exCrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=RScnBT9x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.16
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010016.outbound.protection.outlook.com [52.101.69.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796334751;
+	b=jRtZi3EWohu2S3FnBf8HqD+i8O3oylSg1ATtvSP4D7cuk83hG3LGw0zgNuLt9RO50HNq
+	 ngsRTH+FVV1j3mktIHLtuh2rPiAzoYeyzXzTviA7aAKLo9GFy3fGgeu3sGrQo+VXUlkZP
+	 1wmdCfSGQWeq2xrTm/AMFsPm9A7WrL2W3orNEz1MOIiBUVLm5DHhovcukPGdEioMYztUO
+	 b52Dr13v7LgsKEMTv9+dSw+msEqCJFbk38ZixkSltCqQynCv61ZvR6BmYupf2fTosQo7m
+	 7THMI9Vr82EaT1W3EeSLzBrqyslk3bdiabPKkiMeFI0btna91EcQWivmUZbJICmdluw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334751;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FacDyyYoqzS6p3VmhiY/agauWJ9u/jFQVuQS4LBOCnc=;
+	b=DpAue8SjObZH8MBbWj/WDVLBI1Fu5MyxyaHPSkuqIqpKws8WgfY+JOBnAlno0GeHRvNf
+	 dkNVrskDgzXlvy0i5Q1GwvAkA+eM0Rplv6BOXYkQZaqLoEREQYei7OMGpYpKHnckfrHza
+	 GZxuSWUmj0aWq2Q7CSa+98eq9gLt6Qc9aSUgupyI51ZP5d6tPzqCBABcziSwAkdAqKJY0
+	 ZnC9H7q5y4BlBwc61D4CoAPCjkaROm7h6KRlW3L58FacgDVWHp71GR8RSe/3rpuMI8XIC
+	 3qhpVamWH1OvQVPsaH7UqHiTQFPASHRyT4R1Fi2Ubv3xFY0jrNZkOQ/mEXiR2PmORLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gksakHfT;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3B0606A322;
-	Thu,  3 Dec 2026 21:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3B0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C98E606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C98E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=RScnBT9x
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iyMUPkxW675c62CIKD/BEZmjt/UMAbFN3WpyH5Im6ruzlvq2lmrv1mzlcBO/jY25XESBQD3cinr5xRfF3FpDqyAep7lBTydMdzH+LbWkAzA8IOcst8IDSpdEQDFUjJMhuJavJ5XXi1J+NjT7IDXZrk9qZur44yO2jCZ34XHorHMKwnmBGyPrIZRUTeEr75oz5uf7r452JQXHmVyxhAqC3/4df58WETzYttzLtpe13oXlYJtdg+0zYN8Ful7HVNYzUrdGUuT9u0SRoNA+4wM0A2da8u3gfzZKC1MgWE0VCAAtBpVXxhQtxiavd6sN9BAhd1rOn8Ohs4LJnWZLFnXITA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
- b=TjvqMb8tAcnIXMBrKVz6HvAMKTxXqWFvXViQ5E24SD4JQ0gDfdyyRBrm4eFlL3VJx6JgP6hPhWZV7WvjhX7TlTJ1N6Fg50IbgfjyXCiiNBIOYbq+Jq55yrCZdpm4FCRsbU/c2ZoS232rw5+N9P8HgAVqiuA+0JbQwU8TPD3UFgkx3NuAE2nWQV4FlbueTWwTefcZxq4tmsHHIpWvwaEzg58LQFdBxeSnM30nwo4HvTXjgHL7itrUqMEYozP+VKCRZyMyyDcS9m4eK9v6C+pbDF7I4awsAv9pNLmu5KJu3JKYgXbXxUHoLinD8U6GuboxEDWBB5dOYjnEakS7ilr3HQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
- b=RScnBT9x6q+MX5d40uRRaC/JX4Fi1Nel1TWPHev2v/OVh5WH4EGaEmIxdz92Ol8yn5kzwtKamzl0/oQOb2QPD6BxBbk1wH9qM2O7xWzrgmZeLJUJmpwrW4a8khN0IBYEdbphyaHiwGV+58t7rIRDk46rJ9+VeonTMEsBQcEEhUr0ObbQ8hV4zfphQHAswsqYncOswedNSDY2EK5fkVWzbwJyGgASVsI1wVUI2hqK14WSCdOYl2wiCir7aSujwIAzVf6imOTKdPDT+QQfCO1KhDyTSv9SigAqS1Amtmeg5+Zp7rMGBxeLlFynHKRjpfd2nmNGk0/U0sogT4BHxO5zeQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM7PR04MB6902.eurprd04.prod.outlook.com (2603:10a6:20b:107::20)
- by AMDPR04MB912755.eurprd04.prod.outlook.com (2603:10a6:20b:749::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 21:52:20 +0000
-Received: from AM7PR04MB6902.eurprd04.prod.outlook.com
- ([fe80::6d09:9d2a:f8c2:25e6]) by AM7PR04MB6902.eurprd04.prod.outlook.com
- ([fe80::6d09:9d2a:f8c2:25e6%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 21:52:19 +0000
-Date: Thu, 3 Dec 2026 23:52:15 +0200
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
-	Camelia Groza <camelia.groza@nxp.com>, linuxppc-dev@lists.ozlabs.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
- enabling QMan and BMan
-Message-ID: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
-References: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <20261203185901.1734264-1-anthony.pighin@nokia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203185901.1734264-1-anthony.pighin@nokia.com>
-X-ClientProxiedBy: AS4PR10CA0013.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:5dc::20) To AM7PR04MB6902.eurprd04.prod.outlook.com
- (2603:10a6:20b:107::20)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gksakHfT
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33713e5e6daso419524eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:52:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796334749; x=1796939549; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FacDyyYoqzS6p3VmhiY/agauWJ9u/jFQVuQS4LBOCnc=;
+        b=gksakHfTqWiABDtfri2qhmWLSLWqmwcJn6wAON+6AQFMfhI/qU585OKk7UQo3xRSgu
+         1VVOMPHPcOVxum6por8Xbsr9LqCDrlXFTogk0oNhybP4YZ+1dIthsC4kcSY/lsG+Fyq3
+         aGbf4VidPisuA5qozA644LDRXukoomkRWlqlt5nbgiEgOIopT3JSVMNqD+fywU9y3oKV
+         Rn/obwrC07WI/+y8D4PPkGYBrKyKXSmCrtFfkPu3SqgJjKVtpXLq7ejhyHP8nogGqxZU
+         Q3oltMvXUwof4OGbK+a6NYgGp/BM7uogbkeaGhw+uxptUaLE4SCgWyMStYqPP6wwuQbs
+         HDIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796334749; x=1796939549;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FacDyyYoqzS6p3VmhiY/agauWJ9u/jFQVuQS4LBOCnc=;
+        b=kPDU+16EbNiX3pBcZylxDROQjoT79Qs9uQzMK7nM4npyLCMteQQJ1jQ2FWaO8af/vX
+         Ik37AxDO1CR/u5VhQ243pAVMJKM69OvhJHjMlX4EgOpn2qLHqUmgDrLF4CHMZDdmp7iU
+         Y/CfM5ARjyyV8Go8tL7HabWVkqJ9+nElF3sF4Jj/qT42LhFbClynhVtM7OiuM+vbMQ+W
+         Z9J/GXNJ6LzeWUYWA1iyneYXoN7ZZxFG0NWobuFR+1iulzxFGTwdoP+4Vx7Vv1EnkPVC
+         Go2lvh0oMrgKBjdN56dK5lbtH/ktRL0wEruftE+PHX7I1v11lBn5Uv1X/noL4d+mw8Db
+         V6Rg==
+X-Forwarded-Encrypted: i=1; AL+hErEkZNLN6eU42PPJrE78hsMFzQ5muR8i05Dc8Exfzs3vSVJCR6deJQMGIop5c2XewB06R91S4fedlxZf0X0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XXjW9Q+38N54ad5vRu350JWoOR5dhqSaWksDP/Tj/qU4FWpar
+	H2VSzbMtrtCw2FgXynrK3ZYY3Vywy067m3LzSj6CbcSE4xZRj9ac6HiXaSSs8LQ386K/mJqcPem
+	ta8kBfKJ/Bg==
+X-Received: from dycjx24.prod.google.com ([2002:a05:7300:fd18:b0:36a:17c6:6824])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:41d3:20b0:387:2e08:8085
+ with SMTP id 5a478bee46e88-387521f255bmr106875eec.31.1796334748989; Thu, 03
+ Dec 2026 13:52:28 -0800 (PST)
+Date: Thu,  3 Dec 2026 13:52:09 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,72 +75,162 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM7PR04MB6902:EE_|AMDPR04MB912755:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4fe8be17-82da-4474-5bfa-08df5187b3c5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|10070799003|376014|1800799024|366016|23010399003|11063799006|4143699003|22082099003|18002099003|56012099006|10067099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	0S8rZcp0WM5FCUMBngJJoi9TvCLj/m3qdyIBhUmqj91O+VlL+ch95VBlspL0Y7KY9fPnEyo0sJmx8aXjK91F7jaTe8Hj1XE0DWLwn5WIwZ7J7Akh8/qTskS/5bNvkCbRAr+H34q+Zm25FFUqpU/DlizlDaoTeKIxDGtvYRF+kWRL32TJaWhAFlDp/KGR/arpnyB0j2RgAQ00hmEaJwK2VFJvTSgVmz95FcQFfz/CbJ/SwElL6Ba2uAxFXQ0xlaLmmSxUpwGx1+rzHnE8kGH2D9Ih9pfNaQenFBoiDZZOIssvWET5wxnaKtKwaVMHiRBeNSO2hEWj8657TjcLWd+qyrS6YUA0SCIUsLYffcKDqfU5ucsZH984sjYy7nXZF3fNlvSwyqxa3nf/MD96HTU0krynQ/KhnuH+wbTVPK/Teff6ya3aCdQRH3rpAzU0tPl9GuQwXo3grgxaP7JLS6Sx+eCOxwjzXJZpu3gkA8rc072Y6/8U5IfdSrD7Tt8YXs3cPNosafn/sHQ6Ao8l63glPxnOznhT6Cu7s9ySf8CcDmQKi9tQMaa6nRfG0XHTtIXOTTIq0PlRe2Lst9eOYVndJ6x0koJI7zq5KMLyIBtQR/CUtX2+P4J5gb3zcuNDGKsNRGHuNFwRnxTo8PJGOCVm1SN3W52dqr7QF67R9YCZTa8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM7PR04MB6902.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?o8fg/Is1pTJN3+hmJ9FiXrBdLcPEjZxBnO+sYrcMptx6cWfU0f1dnzfYl0lv?=
- =?us-ascii?Q?Gt49Xg11xApPMZQu8aU13QrJsVf3Z9oqLnhU/28CuXOKkwPihfSZt6NZoXVd?=
- =?us-ascii?Q?mrhm5F4e9ovym51BJ7zY5v2/1WUwi8vWkde0XUvkLc3smlNiYm/djsN47/T1?=
- =?us-ascii?Q?RkcshvvW+WeqpjfmOuNv234ryhNiO+LN00FLnPBPg8kjBDr7vUMUZf8KUtu7?=
- =?us-ascii?Q?MomDD1UmClJiSbQ8Ccc3jbdnERhpGYIs5y+CBgepfKzYKIMD9KdcCpybIerl?=
- =?us-ascii?Q?ai5JuA+YC65LhakZtiwssvYfJ4HsXeiRMcGjXsN6V1eLqYmMjN09/PX4LHNK?=
- =?us-ascii?Q?gBxABOnXx9F333NvUAoOYrQsQIOxrOSqmdqsS5bKr3LXsbkZqPxWXgC7ZKuy?=
- =?us-ascii?Q?JKOdQHzwRTCZBlrBuRn4vFx9Xe33crdVcRxcqVT++RuUhU3B9LKjCsOexXTv?=
- =?us-ascii?Q?BM5+YRa5RKj/HmlOKCgyey6plqqsKBWK2SzcG3JQa2ysxdQrF/j2v7kXy8XX?=
- =?us-ascii?Q?VSOAPsyh1c4fW2fyazjNdj16EHEuK1BRH7+C6S2w8qbNWVwDWm5diMOe+h3F?=
- =?us-ascii?Q?LX8w7HxMiT3u+qxH49eZnN/GQzqBa6sjh5QPNMsTCHWt3tVhjshDdRedtiV5?=
- =?us-ascii?Q?yhj92IhvWrRny6NMXGyaSCCB/abynlgVGduA/SsKCRiEutoOZJOru9NL1qAm?=
- =?us-ascii?Q?1tXcKqaCfq0HVF01MY3Ep41thcRMR8PqkDee9OJLeWml4jhCuKQzGD1L4/bH?=
- =?us-ascii?Q?Uno4v4xD8+Tx4CjK4+KQAOQTO/z7lKDRvQrXdVLYb1iy2Vd9uXHTrOZoa/va?=
- =?us-ascii?Q?AS4Mp47MPyleIM7eS8TZOIRNJM4q2DmdGBO06Ur2mebltKJij2oIE/hj7nQX?=
- =?us-ascii?Q?FvVjdjPDC9I1Or1eyTR/dLwquvQ9tVrprRsfsR5cIKTrmAQQC32+KRa6xLtm?=
- =?us-ascii?Q?z7Y+62mGuBnjzBobyyEofe+4MrZfB2edGKqs+1mrvfVF1xLYj3SPIqrYXndj?=
- =?us-ascii?Q?TU6Wa+0MeDHFQZQ/lC+Qy0TovWjwxk++b7MOI8ZY8gLBCA5dansvXW8kC60S?=
- =?us-ascii?Q?vxUY2I87C0y8EUmvc6J9yoV+NM++/UiPM9Gz8lr0g61qPMrDXMipnKGLgrFN?=
- =?us-ascii?Q?a8G0JjJ05vN0tL2Rd2WlFmzeSkVqb8Ib10f4hM0XHB1XdfQK8HJTxu6l6ZCb?=
- =?us-ascii?Q?Zn188TIH6GPYK80ArYueBQeIPsbC7pZ0QjBc4n0pmkzaiGvgtLVC4/J4+mcW?=
- =?us-ascii?Q?zZIxCtEnbMBUk/rTHaLfKJMPNwpN6Q3iPxaP2E3U397dvFfKR5TqvRrZvTW6?=
- =?us-ascii?Q?0B9/Do9hr4wPJaB9IjG+VpuNNsYIRxXRZqVtcqFMOkE591awGwc75emsCiN3?=
- =?us-ascii?Q?33ePW0j0cp4t8TRChbrH6gJ0nvVVD3adCTxh27Jdp6lbRwJMo/YRFvArqm+r?=
- =?us-ascii?Q?YNtZcAK7Cg64Id13aRXrxiRLc4MYYZRMnVex3fsYha4VuHfGAuH6UgwtPVJ2?=
- =?us-ascii?Q?XTjEfZhqTlbgjSctZDsvX7BxiazHuYN5xltggEe0aNFY9xkUyJzAXRMVtf1K?=
- =?us-ascii?Q?VHfSounn5P3MWwsPK2tkTz4zVeA7JEoqTAptQ28JLRpNhI8YzAZQqPxXGNhJ?=
- =?us-ascii?Q?/lOw7h0hm23/jLXl1W9oFVsJO27QVIBUb7CmJd35SZW2FYbUIPEDzkP6IRVQ?=
- =?us-ascii?Q?zX/qa28aDPcIAeTIR/DX5ptph8T7D2WxJc6dzDR9/gJBnUEjNu9lOnNI+/M6?=
- =?us-ascii?Q?HWH2Rpf+OSvfEkg1rZAguVNM1EqErJ7KSLvr3opwpgJR0Cs5cC4tX1NAl2kL?=
-X-MS-Exchange-AntiSpam-MessageData-1: dH6z8QEcW4EBKcrMCa65ggjnXr6SFPp/7SA=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4fe8be17-82da-4474-5bfa-08df5187b3c5
-X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6902.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:52:19.6213
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1Yh1nVDHNq8GqIJJjxFb4K5UvLdXzH8zMbbn9RwNEwd/MpRg0T4fqQMNRVv2l6ayygwOI0/spY4y/Tl4tTZ70A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR04MB912755
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203215222.1392035-1-irogers@google.com>
+Subject: [PATCH v2 00/13] perf fixes: off-cpu, stat, tool PMU, bperf, and
+ bpf-filter fixes
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>
+Cc: Athira Rajeev <atrajeev@linux.ibm.com>, TAKANO Mitsuhiro <takano32@gmail.com>, 
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>, Howard Chu <howardchu95@gmail.com>, 
+	Thomas Falcon <thomas.falcon@intel.com>, Song Liu <songliubraving@fb.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Anthony,
+This series collects standalone bug fixes across perf off-cpu, libperf
+evlist, perf stat, the tool PMU, bperf (--bpf-counters), and perf
+bpf-filter, rebased onto perf-tools-next (tmp.perf-tools-next) plus
+TAKANO Mitsuhiro's pending patch "perf stat: Refuse a group mixing tool
+and kernel events" (v12):
 
-On Thu, Dec 03, 2026 at 01:59:01PM -0500, Anthony Pighin wrote:
-> Yes. Only a dirty line written back over data the hardware has stored
-> does harm. Clean lines are never written back, and the CPU does not read
-> these regions.
+1. 'perf off-cpu' fixes (patches 1-2):
+   - Zero the stack trace buffer before lookup and bound callchain
+     length by MAX_STACKS in off_cpu_write() so full 32-frame stacks do
+     not read and write past off_cpu_raw.
+   - Fix swapped PID and TID packing in direct off_cpu_dump() BPF
+     samples so multi-threaded direct off-CPU samples match
+     off_cpu_write() and __set_offcpu_sample().
 
-You're not being clear. Does your UEFI boot firmware actually produce
-such a dirty cache line for FBPR? It means the firmware has also written
-in the FBPR DRAM area, it's not sufficient to have mapped it.
+2. 'libperf', 'perf stat', 'tool' PMU, and '--bpf-counters' fixes
+   (patches 3-9):
+   - Drop any existing per-evsel CPU map and re-propagate all evsels in
+     perf_evlist__go_system_wide() so evlist->all_cpus is rebuilt
+     without retaining the "any CPU" (-1) placeholder.
+   - Assign unique synthetic IDs to non-perf_event_open events (tool,
+     hwmon, drm, retire_lat) for 'perf stat record' so counts are not
+     all attributed to ID 0.
+   - Serialize and restore per-evsel 'cpus' (rather than 'pmu_cpus')
+     across 'perf stat record' and 'perf stat report', retaining
+     backward compatibility for older perf.data files and supporting '-A'
+     / CPU aggregation modes on per-CPU counters recorded with a
+     workload.
+   - Respect group leader attr.disabled in evsel__tool_pmu_open() and
+     map reads_only_on_cpu_idx0 / mismatched CPU maps in
+     evsel__enable_cpu() and evsel__disable_cpu() for grouped tool
+     events (such as '{user_time,system_time}' and
+     '{duration_time,user_time}'), and exclude fake PMUs from
+     evsel__is_non_perf_event_open_pmu().
+   - Move enable_on_exec tool PMU event enablement from builtin-stat's
+     enable_counters() into evlist__start_workload() so tool events
+     start right when the workload pipe is uncorked (including
+     non-leader tool events in groups) across all evlist workload
+     callers.
+   - Compute enabled time in the wait4 rusage fallback for exited
+     user_time and system_time events (e.g. with -D delay).
+   - Restrict bperf (--bpf-counters / :b) to compatible counters and fix
+     mixed, hybrid, cgroup, and repeat (-r) counter lifecycle bugs.
 
-What problem were you actually seeing that led you to send this patch?
+3. 'perf bpf-filter' and tracepoint filter fixes (patches 10-13):
+   - Attach unpinned BPF sample filters via PERF_EVENT_IOC_SET_BPF
+     instead of bpf_program__attach_perf_event_opts() to fix the
+     bpf_link memory/FD leak reported by LeakSanitizer.
+   - Deep-copy evsel->bpf_filters in evsel__clone() (fixing
+     --for-each-cgroup) and release runtime BPF filter state in
+     evsel__close() (fixing 'perf stat -r' and '--bpf-prog' runs).
+   - Add SEC("tracepoint") perf_tp_sample_filter for
+     PERF_TYPE_TRACEPOINT events (with !CONFIG_CGROUPS CO-RE guards and
+     selective pinning) so context-independent BPF filter terms (uid,
+     gid, tid, pid, cpu, time, cgroup) do not fail with -EINVAL.
+   - Route tracepoint --filter strings to BPF filters only when
+     referencing non-field BPF terms (with tracefs format fallback when
+     built with NO_LIBTRACEEVENT=1) and reject ambiguous mixed filters.
+
+Changes in v2:
+- Rebased onto perf-tools-next (tmp.perf-tools-next) plus TAKANO
+  Mitsuhiro's pending patch "perf stat: Refuse a group mixing tool and
+  kernel events" (v12).
+- Patch 4: Start synthetic IDs at ~0ULL - 1 (skipping 0 and ~0ULL) so
+  the first synthetic ID cannot collide with the -1ULL unset sample.id
+  sentinel in __evsel__parse_sample() (Sashiko).
+- Patch 5:
+  - Fall back from user_requested_cpus to evlist->all_cpus when building
+    stat_config.aggr_map (and check all_cpus for pure task data in
+    process_stat_config_event()) so 'perf stat report -A' displays
+    per-evsel CPU counters recorded alongside a workload (Athira
+    Rajeev).
+  - Avoid setting evsel->core.pmu_cpus when the recorded CPU map uses
+    the "any CPU" (-1) placeholder and document why pmu_cpus is
+    populated for concrete recorded CPU maps (Athira Rajeev).
+  - Guard NULL counter->counts in perf_event__process_stat_event() and
+    check exit status directly in stat.sh (including a 'report -A' test
+    case) instead of piping stderr into grep (Sashiko).
+- Patch 6: Drop the perf_pmu__is_software() / parse-events regrouping
+  changes in favor of TAKANO Mitsuhiro's refusal patch, keeping the
+  tool_pmu group leader disabled check, reads_only_on_cpu_idx0 CPU-map
+  handling in evsel__enable_cpu()/disable_cpu(), and fake PMU exclusion
+  in evsel__is_non_perf_event_open_pmu() (Namhyung Kim, TAKANO
+  Mitsuhiro).
+- Patch 7: Rebase onto commit 0228a8013de2 ("perf stat: Start tool
+  events when enable_on_exec is used") and TAKANO Mitsuhiro's v12,
+  moving the enable_on_exec tool PMU enablement from builtin-stat's
+  enable_counters() into evlist__start_workload() and dropping the
+  overlapping !member->core.fd guards in evsel.c.
+- Patch 11: Check !evsel__is_bperf(evsel) in evlist__close() and
+  evsel__close(), and only clear evsel->bpf_skel in
+  bpf_counter__destroy() for bperf counters so BPF sample filters used
+  with '--bpf-prog' (bpf_program_profiler_ops) do not leak their
+  sample_filter_bpf skeleton (Sashiko).
+- v1: https://lore.kernel.org/linux-perf-users/20261123071913.653315-1-irogers@google.com/
+
+Ian Rogers (13):
+  perf off-cpu: Bound callchain length in off_cpu_write()
+  perf off-cpu: Fix swapped PID and TID in direct off_cpu_dump() samples
+  libperf evlist: Recompute CPU map when an evsel goes system wide
+  perf stat: Give non-perf_event_open events unique IDs for stat record
+  perf stat: Preserve per-evsel CPU maps across stat record and report
+  perf tool_pmu: Respect group leader disabled state and CPU maps
+  perf evlist: Enable tool PMU events when starting a workload
+  perf stat: Respect the enabled time of exited user_time/system_time
+    events
+  perf stat: Fix --bpf-counters with non-bperf, hybrid, and mixed events
+  perf bpf-filter: Fix bpf_link leak by using PERF_EVENT_IOC_SET_BPF
+  perf bpf-filter: Copy bpf_filters in evsel__clone() and close on
+    evsel__close()
+  perf bpf-filter: Support BPF sample filters on tracepoint events
+  perf parse-events: Route non-field tracepoint filter terms to BPF
+    filter
+
+ tools/lib/perf/evlist.c                      |  12 +-
+ tools/perf/Documentation/perf-record.txt     |  14 +-
+ tools/perf/builtin-stat.c                    |  60 +++--
+ tools/perf/tests/event_update.c              |  43 +++-
+ tools/perf/tests/shell/stat.sh               |  33 ++-
+ tools/perf/util/bpf-filter.c                 | 225 ++++++++++++++++---
+ tools/perf/util/bpf-filter.h                 |  10 +
+ tools/perf/util/bpf_counter.c                | 121 +++++++---
+ tools/perf/util/bpf_counter.h                |  14 ++
+ tools/perf/util/bpf_counter_cgroup.c         | 145 ++++++++----
+ tools/perf/util/bpf_off_cpu.c                |   4 +-
+ tools/perf/util/bpf_skel/off_cpu.bpf.c       |   2 +-
+ tools/perf/util/bpf_skel/sample_filter.bpf.c | 101 +++++++++
+ tools/perf/util/evlist.c                     |  36 ++-
+ tools/perf/util/evsel.c                      | 120 ++++++++--
+ tools/perf/util/evsel.h                      |   2 +-
+ tools/perf/util/header.c                     |  20 +-
+ tools/perf/util/parse-events.c               | 155 ++++++++++++-
+ tools/perf/util/stat-display.c               |   6 +-
+ tools/perf/util/stat.c                       |  22 ++
+ tools/perf/util/synthetic-events.c           |   7 +-
+ tools/perf/util/tool_pmu.c                   |  30 ++-
+ tools/perf/util/tool_pmu.h                   |   2 +
+ tools/perf/util/tp_pmu.c                     |  55 +++++
+ tools/perf/util/tp_pmu.h                     |   1 +
+ 25 files changed, 1071 insertions(+), 169 deletions(-)
+
+-- 
+2.56.1.915.g69d5ec7298-goog
+
