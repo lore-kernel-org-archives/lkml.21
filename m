@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312106;
-	b=Eye4zH2fjdjdZbknF7iJ0SGmmxS49PoUpQfjxFhbY15trI/tTy529L7hF33PuDk8wY3I
-	 FZPM1Y6tUpdt4AGPL2DoHq9I03qSop7y/82SVSMjfGvmZSx7zVs07VcXOLOBZyLXumSau
-	 ObQkEBbZp3I7Ov161bqlvGPqaGbgZN8htkcMSVWBBEM+wQVsplSXOAOAUwT7FxmPK2l/q
-	 xR6aSYLcivoPtTSGH70Ul7SZswmY9KaUzbOs0osRIaa+JEGTu6PfqEGCPxPj7yhI3BudT
-	 PYPY6eZ/n0zi5fG5VjHXfyaz8D9XulH6iJt2mxkg1wMaX4olnnS+pHIm/hR66C55hsA==
+	t=1796312119;
+	b=Coew9/fKdphLrXxpOy2fOjFdNDeA6bzsGEgnG9UpmCM8Lq8wBuiktylCJpIYzw9WPG6w
+	 D493CGaRptNcOCzvmV5LO69BbkQxOqbRlTl0kfebvej98UHKyUvLjRaRdKhe5vJdA+sAD
+	 F94MTEolTp6n0S4eRn2Uh71Sh5KD6x3Y5VVQa5eR0W4jf/Wf5Mq187V/YxFok40MwETOs
+	 5154NWzcz1gLYaax5IyyWsTxqNmCpfC8RHiB+DKIalNsIhMqaaFPzrMn/fZsX3fcRgzDp
+	 ufY8fY3JjHQ1CH4gJtCxY4jSS74bQa8npQGj4AxyWai8aaqCyvu4grn9LeAh38OrIoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312106;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=MS4ftMlK+nCE0d1OCG1v0yY931qdP+kpDA2EvDBYVbw=;
-	b=Ki3Aj/ToT5bHBSJJeCdTApPX8dOkHWUFlKpg1JDGgMEuhQEsqoNdsE/eXKH+cS8lpuBl
-	 81Fkqx4UL+qPCwkNdJGc4FjQ5EcMmdJXgtLUA2iQRKcviDrQyojWDVasnEeQFiYmEDOVo
-	 +5tfcXCYXytI6S3XGq7oNkZa6ehdlMdLuuUH/P8mtqrUd7ScJwZXJltqB+sseqk0PGkje
-	 FGzEb5x5eFEj7t70EqeR/xSuhLfjQgqo2TGBZ5d4ixzy4Keg4ey+kXyWiMg2obSedZlM7
-	 S5lHJAvXrsUae8PZb0FWZ/d6RmpYVu7e5rMS+HBZ81H/r8/sP7E9ikZ1SU4yfZipbPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312119;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nZSjP6HkEuq8MLOBg6ujKlo74cPVekkvQPq21aAQbmU=;
+	b=hazu0FjET+13y/KfsEUfVBDJ05ji4umO5NSl6MtNejSVJYiJVZmyP32g+5b4MqYqjYWi
+	 q7RoZi+9tFyF1F3IooV8aDjEYIJOzbfTpahU40OyQ+pFJ9eS4+ksCf83DDuyMEuUsm+Lw
+	 ePKmEm19yeMsN/n86PFDsUKCdionmSK4yhcyTVNeQByR3sFO/vgqs2UdKwm6/QXNSEG/b
+	 Jec1byuhWrVQfm0J8Ae3d45kKHLoQ3hT7F/ofh6hrlXQNoxlOPeWbp1cElHHT5NQxoMlV
+	 wf3dvN/AoWmFcVTsjupy5tlQ7HlUamhZJkaYskCIJN3qsw2t7LpEVOzIk2TaABld7Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ehHZXpzL;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15A6606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F15A6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WBabNOjk;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6501A606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6501A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ehHZXpzL
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7B0D9C003C2;
-	Thu,  3 Dec 2026 15:35:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EC11D604ED;
-	Thu,  3 Dec 2026 15:35:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2E92211EA1873;
-	Thu, 03 Dec 2026 16:34:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796312102; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=MS4ftMlK+nCE0d1OCG1v0yY931qdP+kpDA2EvDBYVbw=;
-	b=ehHZXpzL6X8DFdhG5/d9Q/0cHf7dm430fH3VWALhnVe/E2nTk5nWpn0uwDg/LWA76u2AGp
-	/N59Wn5BTKhfxw/XYeK5HRLzEC4srDTQe/eXYdAmnv9Dmvlqn9zvp+C45nEVa9q7rnLuGX
-	yDc5LNxUXgvjGVtNw7RjAqX470lxvDvPek83N6WymVGuCOMfHrTU5o6Rmm80HIy43ymZA5
-	ydFa5h6S6jZAG+4pHN0wzDTQoxGyZW/wifGL/qYOWSXuQHiLPDFjtx/GW9/OIg15a3tNN7
-	ynLFz1xpV0Bzp1gfbdzgBiWknFIMnLDQVk5qExuUbvKFJaLzBFJZzd7giFTOYg==
-Message-ID: <aeeefaaf-d6c6-482c-963c-f84f3b4e1399@bootlin.com>
-Date: Thu, 3 Dec 2026 16:34:57 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WBabNOjk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 09B58497;
+	Thu,  3 Dec 2026 07:35:16 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5032C3F7D8;
+	Thu,  3 Dec 2026 07:35:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796312118; bh=7seqBmwhElrQCzScyXQmjKs6CE27DblhDJtXC7ap12w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WBabNOjkaISwTW98yhuM0vSksZnOFyKbdgt8UXHRiE9SUM9vHUi2+6YaDpJcb0y6K
+	 3MSu1a1PGtzw85xHFmQO9eSHhCPLDn6ijgwHI1H90aaKHaEUiS4NtDum/q87+/QXSP
+	 w2TUo1wSselq7HX0leYUqrSvS1Q4M3EOjOBaueSQ=
+Message-ID: <f24f9534-87f2-4d89-b913-2c3e5e5513f7@arm.com>
+Date: Thu, 3 Dec 2026 15:35:13 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,100 +53,230 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
-To: netdev-bot+sashiko@kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-References: <20261202-feat_tps23861-v1-8-7d8320369817@bootlin.com>
- <179630770354.3146.335449007968453480@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179630770354.3146.335449007968453480@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 4/9] drm/panthor: Parse and store GPU_ID fields
+To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
+Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
+ Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-5-karunika.choo@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261124161952.1053586-5-karunika.choo@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
-
-On 12/3/26 15:21, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
+On 24/11/2026 16:19, Karunika Choo wrote:
+> Prepare for Mali v15, where GPU_ID expands to 64 bits and its field
+> layout changes.
 > 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+> Introduce a small panthor_gpu_id structure and parse the GPU_ID fields
+> once during hardware initialization. Convert existing users to consume
+> the cached fields instead of extracting them repeatedly from the raw
+> register value.
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> This centralizes GPU_ID decoding and makes it easier to support both the
+> existing and v15 formats.
 > 
-> - [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
->    calls devm_regulator_bulk_get_enable(dev, 2, {"vdd", "vpwr"}) on the…
-> - [Medium] tps23881_i2c_probe() now powers the TPS2388x itself with
->    devm_regulator_bulk_get_enable() (line 1443), but the only wait after…
-> - [Low] In tps23881_i2c_probe() the devm-managed regulator enable (line
->    1443) is registered before the reset GPIO (devm_gpiod_get_optional at…
-> 
-> --
-> 
-> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
-> 
-> This commit adds handling for the Vdd and Vpwr supplies to the TPS23881
-> PSE controller driver. tps23881_i2c_probe() now gets and enables both
-> supplies with devm_regulator_bulk_get_enable() before the reset GPIO is
-> requested.
-> 
->> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
->> index 5736f052732a2..759b3039ce21c 100644
->> --- a/drivers/net/pse-pd/tps23881.c
->> +++ b/drivers/net/pse-pd/tps23881.c
->> @@ -1419,6 +1419,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
->>   
->>   static int tps23881_i2c_probe(struct i2c_client *client)
->>   {
->> +	static const char * const regulators[] = { "vdd", "vpwr" };
->>   	struct device *dev = &client->dev;
->>   	const struct tps23881_info *info;
->>   	struct tps23881_priv *priv;
->> @@ -1439,6 +1440,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->>   	if (!priv)
->>   		return -ENOMEM;
->>   
->> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
->> +					     regulators);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret,
->> +				     "Failed to enable regulators\n");
->> +
-> 
-> [Severity: Medium]
-> On device trees with no controller-level vpwr-supply, which regulator does
-> the "vpwr" consumer end up with?
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 
-Already reply to this on first patch.
+One nit below, but otherwise
 
-> [Severity: Medium]
-> Now that probe can power up the chip itself, is there still a power-on
-> delay when no reset GPIO is present? The only wait after power-on is
-> inside the reset block later in tps23881_i2c_probe():
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-This is right. I will move the msleep outside of the reset.
+> ---
+> v4:
+> - Picked up R-b from Boris
+> v2:
+> - Picked up R-b from Liviu
+> - Avoid modifying the printed id field for existing GPUs.
+> - Link: https://lore.kernel.org/all/20260922205659.3C4F21F000FF@smtp.kernel.org/
+> v1:
+> - changed struct panthor_gpu_id into a flat structure instead of
+>   inconsistent groupings.
+> 
+>  drivers/gpu/drm/panthor/panthor_device.h | 29 ++++++++++++++++++++++++
+>  drivers/gpu/drm/panthor/panthor_fw.c     |  4 ++--
+>  drivers/gpu/drm/panthor/panthor_gpu.c    |  2 +-
+>  drivers/gpu/drm/panthor/panthor_hw.c     | 24 ++++++++++++++------
+>  drivers/gpu/drm/panthor/panthor_hw.h     |  4 ++--
+>  5 files changed, 51 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
+> index 4add31b12cfd7..f0a96ff0f13da 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.h
+> +++ b/drivers/gpu/drm/panthor/panthor_device.h
+> @@ -111,6 +111,32 @@ struct panthor_irq {
+>  	enum panthor_irq_state state;
+>  };
+>  
+> +/**
+> + * struct panthor_gpu_id - Parsed GPU_ID fields
+> + */
+> +struct panthor_gpu_id {
+> +	/** @arch_major: Architecture major revision */
+> +	u8 arch_major;
+> +
+> +	/** @arch_minor: Architecture minor revision */
+> +	u8 arch_minor;
+> +
+> +	/** @arch_rev: Architecture patch revision */
+> +	u8 arch_rev;
+> +
+> +	/** @prod_major: Product identifier */
+> +	u8 prod_major;
+> +
+> +	/** @ver_major: Major release version number */
+> +	u8 ver_major;
+> +
+> +	/** @ver_minor: Minor release version number */
+> +	u8 ver_minor;
+> +
+> +	/** @ver_status: Status of GPU release */
+> +	u8 ver_status;
+> +};
+> +
+>  /**
+>   * enum panthor_device_profiling_mode - Profiling state
+>   */
+> @@ -170,6 +196,9 @@ struct panthor_device {
+>  	/** @mmu_info: MMU info */
+>  	struct drm_panthor_mmu_info mmu_info;
+>  
+> +	/** @gpu_id: Parsed GPU_ID fields */
+> +	struct panthor_gpu_id gpu_id;
+> +
+>  	/** @hw: GPU-specific data. */
+>  	struct panthor_hw *hw;
+>  
+> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
+> index 4f1fab66a13bf..13efed3a2ea72 100644
+> --- a/drivers/gpu/drm/panthor/panthor_fw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
+> @@ -809,8 +809,8 @@ static int panthor_fw_load(struct panthor_device *ptdev)
+>  	int ret;
+>  
+>  	snprintf(fw_path, sizeof(fw_path), "arm/mali/arch%d.%d/%s",
+> -		 (u32)GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id),
+> -		 (u32)GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id),
+> +		 (u32)ptdev->gpu_id.arch_major,
+> +		 (u32)ptdev->gpu_id.arch_minor,
+>  		 CSF_FW_NAME);
+>  
+>  	ret = request_firmware(&fw, fw_path, ptdev->base.dev);
+> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+> index b8df5663f04e4..c5c37f22993d6 100644
+> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
+> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+> @@ -74,7 +74,7 @@ static void panthor_gpu_l2_config_set(struct panthor_device *ptdev)
+>  	if (!data || !data->asn_hash_enable)
+>  		return;
+>  
+> -	if (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) < 11) {
+> +	if (ptdev->gpu_id.arch_major < 11) {
+>  		drm_err(&ptdev->base, "Custom ASN hash not supported by the device");
+>  		return;
+>  	}
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
+> index 34dc4b9d9dc09..854874a9f322a 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
+> @@ -119,9 +119,9 @@ void panthor_hw_power_status_unregister(void)
+>  
+>  static char *get_gpu_model_name(struct panthor_device *ptdev)
+>  {
+> -	const u32 gpu_id = ptdev->gpu_info.gpu_id;
+> -	const u32 product_id = GPU_PROD_ID_MAKE(GPU_ARCH_MAJOR(gpu_id),
+> -						GPU_PROD_MAJOR(gpu_id));
+> +	const struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
+> +	const u32 product_id = GPU_PROD_ID_MAKE(gpu_id->arch_major,
+> +						gpu_id->prod_major);
+>  	const bool ray_intersection = !!(ptdev->gpu_info.gpu_features &
+>  					 GPU_FEATURES_RAY_INTERSECTION);
+>  	const u8 shader_core_count = hweight64(ptdev->gpu_info.shader_present);
+> @@ -245,9 +245,9 @@ static int panthor_hw_info_init(struct panthor_device *ptdev)
+>  	if (ret)
+>  		return ret;
+>  
+> -	major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
+> -	minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
+> -	status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
+> +	major = ptdev->gpu_id.ver_major;
+> +	minor = ptdev->gpu_id.ver_minor;
+> +	status = ptdev->gpu_id.ver_status;
+>  
+>  	drm_info(&ptdev->base,
+>  		 "%s id 0x%x major 0x%x minor 0x%x status 0x%x",
+> @@ -273,7 +273,7 @@ static int panthor_hw_info_init(struct panthor_device *ptdev)
+>  static int panthor_hw_bind_device(struct panthor_device *ptdev)
+>  {
+>  	struct panthor_hw *hdev = NULL;
+> -	const u32 arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
+> +	const u32 arch_major = ptdev->gpu_id.arch_major;
+>  	int i = 0;
+>  
+>  	for (i = 0; i < ARRAY_SIZE(panthor_hw_match); i++) {
+> @@ -295,10 +295,20 @@ static int panthor_hw_bind_device(struct panthor_device *ptdev)
+>  
+>  static int panthor_hw_gpu_id_init(struct panthor_device *ptdev)
+>  {
+> +	struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
+>  	ptdev->gpu_info.gpu_id = gpu_read(ptdev->iomem, GPU_ID);
+> +
 
-> [Severity: Low]
-> What state is the RESET pin in when the supplies are turned off during
-> teardown?
+NIT: Blank line in the wrong place - it should be after the declarations
+- i.e. after gpu_id is defined, not after the (non declaration) assignment.
 
-The RESET pin is rated −0.3 to 4 V absolute rating voltage so I think 
-it's fail safe.
+You might also want to consider using a compound literal assignment here
+instead and a local variable for the ID, e.g.:
 
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+  ptdev->gpu_id = (struct panthor_gpu_id){
+        .arch_major = GPU_ARCH_MAJOR(gpu_id32),
+        .arch_minor = GPU_ARCH_MINOR(gpu_id32),
+        /* ... */
+  };
+
+Thanks,
+Steve
+
+>  	if (!ptdev->gpu_info.gpu_id)
+>  		return -ENXIO;
+>  
+> +	gpu_id->arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
+> +	gpu_id->arch_minor = GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id);
+> +	gpu_id->arch_rev = GPU_ARCH_REV(ptdev->gpu_info.gpu_id);
+> +	gpu_id->prod_major = GPU_PROD_MAJOR(ptdev->gpu_info.gpu_id);
+> +	gpu_id->ver_major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
+> +	gpu_id->ver_minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
+> +	gpu_id->ver_status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
+> +
+>  	return 0;
+>  }
+>  
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
+> index f770dc40e6216..c4a490bc39de6 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.h
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
+> @@ -58,12 +58,12 @@ static inline void panthor_hw_l2_power_off(struct panthor_device *ptdev)
+>  
+>  static inline bool panthor_hw_has_pwr_ctrl(struct panthor_device *ptdev)
+>  {
+> -	return GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14;
+> +	return ptdev->gpu_id.arch_major >= 14;
+>  }
+>  
+>  static inline bool panthor_hw_has_neural(struct panthor_device *ptdev)
+>  {
+> -	return (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14 &&
+> +	return (ptdev->gpu_id.arch_major >= 14 &&
+>  		ptdev->gpu_info.gpu_features & GPU_FEATURES_NX);
+>  }
+>  
 
