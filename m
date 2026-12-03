@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323292;
-	b=Ut2FQAJMwBV42HGgE2G101Q63niT0Wl9Z8is1blnQHP+AU0Jer5DHAi0X7v+mK7GZDlL
-	 ra6ugP6RzkTXcJAffRpws1nTtN+lTtmZqTWcnc3zD0Wl4RFoL2FZahnrxwDNO3jcd8XBp
-	 5JwwpuJj7zeBSEU1tnjBPwDzg9knZVCtc6sK0pWPcB7BYnhI0lkNXHCtKNoNpwtYOxuvg
-	 ehY8Bxw1xSse4evxdmABMflGZDIfCnNctkxQSCgH6HEZoGq2j7vdprGzCljddpOJbnp1i
-	 JPbYWExU+cm8nT7TGbNUfT6VKGAhj5eC5mBZzP9hkMp5AUGKvdkbLkKSsFOsb1EeDbA==
+	t=1796323389;
+	b=UCS2x8I3RFiXW/YKSLDdx81XYrSriD4U74P+Yl7r18XjNIeiIxTJeUx8gF07bb71+Ds+
+	 lVLIe7cqelCA1ooIa3R4p9B2vBVRIE1xIgGOOzdcZIWVl5T39dfH0QLdErfhYTQMkdRPQ
+	 WyWJ+byKAxKc7X8AyxoIQqbuGSed9UBVw3KS4UzV3vdqendiM/BqavQRgmDA7jaDnHPgK
+	 PRQLsl/Qq7uBaGJYYV2BgwAOaCEg41XYLSwdnLNCorb0UWvNK+DqKYEYC8w4vOFZAfkEN
+	 1g682Hx3pScBrDWohl/fPMrQyw1X/RDdZoIKYdutImvuyRLIujbmLfzRMjoihBMzChg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-	b=2Yptk8I41UEBJ8eZYoqhPPGTZ4+UBMhXoFYR9NbUaVC9KioAVi6/UTR4miP43NT1yvJE
-	 X/X1z1s1CLSsDq9dJ5+f+yWU9ORQrcLrwN0Ok3Fn9Afc0wzxpvgthGzQ2fRLLOifndQKS
-	 UbaMi1kXTVu037LN5PgZJlC9Qm1kwCl3/l8IJ8EAnWotLlI2H4+Ti7kdVXK0yuQJ1KNHt
-	 o9gM49yJem1gk3QMLcAo3k9NBPaAr/oKSSl4f30IUeuNzNhxyq0K87CzemAbLdVvlifq0
-	 jNjjL0qY4cEfqSCJSA7Cl0Rsrpc6jCya8KsXpH9JWmcGoL9+/0R9p1seRPPDhPhDwsQ==
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hjI3Ro/1fy44ja8XmXtuQ9y3CqJ1KNnqOzXTeLTnl/w=;
+	b=YVk3m32aB3B13XIEnGoJfyKLEe8qLeyRocXJx9Y6X54lCaWYTYtihTzx16sauq41903T
+	 cTRIgPrReDYOGKJpmC9vwtoMRFshEPbAyyP4oIkc0/mBOgnU4fin5JnyShjy/2t7WYE/Y
+	 i9HEUbJDn2i8MWFXjObypjChle8sfzYLjZxW1TiIWtRWC7RonPmAfto/E4eP1YTtYd6EL
+	 ubJd+pSsGg8++D8b9aZmIGZXJMWtojD7OWwYZtYtpNTQrphWY7zQ9+IlQa1AIV40MICYG
+	 VFLimuFAd/WjRVJJ9+w1aGNTm8RcB6Nrp7mpn96bC4dkjj2Ld6QvCGmIDiWZ10Ycg+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqu89rj8;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wY0Vzma1;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57915606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57915606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4394B606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4394B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqu89rj8
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so128792c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:41:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wY0Vzma1
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso607375e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:43:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323291; x=1796928091; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=gqu89rj86TX6kIByQxq5DE3q5sLKPjI64DeL9TmMR5B2X4MF2xu82SgAT/Saramzrm
-         rUZRFTznythwclRafcZxfR7fX6WIdspy86055f5qafCtir5TtEBNh0EL/MXWxvpQOVEI
-         ltOUCVrD0vkhDmNR7PbXMwFW89S/mtM7Y+G59Dk03ysh0C9yqVqaQ2s6fyi/pCo1ruWb
-         6RBC3qLRb81l7rq8fl9s2Ma24tFOYyemSHb8TBxlogG12EQth9MfIa5KJ1fiaOOaBgBk
-         It8pXcyIi4CXSy9nfH7pOCDZQmm8J7F5iViiFVqTzt+yYBHUB1LKMDpJWJ+EM7Cjg7iH
-         ry2Q==
+        d=gmail.com; s=20260707; t=1796323388; x=1796928188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hjI3Ro/1fy44ja8XmXtuQ9y3CqJ1KNnqOzXTeLTnl/w=;
+        b=wY0Vzma1TX4ULzNUuS9crNsX0CL45NcX/K5kQbtTLfTUhTL9f8/ZiyN+W3IyeF2rDw
+         c1P52lke4YNBJLhf1Hfn6gWoeQH1Q272bgbUrxCgixEVP80HWvIJ/emlSzG6TfaP5Ztw
+         hZ9WC8olmiNBeFDIn+cfMEuaj0iMKixuC+EV19tAYLNvK6QIADpqPe8dUgR9ctGJ32KL
+         LOtSyxI+fEXtjQapww1Ie/fj3Fg8f7ZDV0qVerAFrXo/M4yhnqgAFmIyO41DnM5urNen
+         ZnHLwBEKah4qV73TeYUGZLUGURQaKal/6oAVMZd9qXIijuKahIHdJSiQW9ZG9kGU+/lN
+         Ebig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323291; x=1796928091;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=kAczHKTEexb56ZVRUTfj2yAceP7kvCRSuUINOWrGkWR/QtM103YvVVLv/X41rKvwLf
-         p9SfgRgSDI3Onb/Fc9CD+4Z1+2wAyLiMpvh9D1EqGGqIpBHCSGD2laWVUCFyvBbWjuuu
-         cC6q4f4ZMcIhvK/AcGGqB4nIO0NHZ4WB67IOuMDOYEG8YYgjYv/d4Nw+u8tDoUImydSU
-         e4Fi3EinMHtCsQTYF2l2wPZM+plqsVFD4S1ONGK7uz1ttv17Ui1wXNR2lcsGrISq7uiB
-         QnQM2xyPLNlWNs0e73N8T/3VA67rqzsRuBnkYWFH7oBUSKjtpI/y8xQV0i+CVJOuzFuo
-         outw==
-X-Forwarded-Encrypted: i=1; AL+hErHUIZ2/FO+4h7Kzn3QsRUWuganGmhThX1hFe05hZdJg/rPPenvLQER9yL/detlCbiKLImRrrIOJEbSf3ls=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FYaJhIFULvmb2ECYqDHxs4rM6n/EyVcT1VXpfN+MShQC60Bh6
-	JlOEt9ibn2r50mh+7feD+6qbR8zWB4lZ8VLZ8Iz6ut7rjPkZZh5ywhSJzcXVJw==
-X-Gm-Gg: AZFdTZeHyMcI9pmtLTFp4hz5e5Tm+S2mDQetv9QdCsSth0MQI7BHgnYdd75sMJRKY0P
-	t6lkLbKemvtGfIt39UiIprOjekzMu4agg0YOA06YwBuy6P1LfY/x1x6L7FbJzxk2E7wgpNJ7sgO
-	+NQ3MOHozXzweosN66URmW36toD5bYTY0SivVlOyjaCBPiUbof2KHSD8702LzK6ebtMLPZKFRLF
-	hJeHhJk+1rtKHb3UsfHWazL9ww1c0Q9clQvRa2ocFz6dF7eejjBheZIbjjNxmW+tZ1JC95RcoHm
-	L5ka+bQPC72d7NfwVzzTl+hMXD7W1dmS+xqilq7O6AhuN6WxE1Ei1xy90IKq5GJ1NTALd4bEpHb
-	IFCUCKqZFOw27DNOvD2NgJItH19m9JtJL7e+KrMFLAKa7wpZmsSdsuk88M0pJJ3Q9xDUi+gi+Lr
-	Tn3zgP+w13IX80x5WesbeYFtqeIEIQOIeLb+e8ZM6l2e+4Ps8/PknN64r3tZZoHT1xcyzEAqb/6
-	SD6qcPd7a/zi9vkuqgAv/Yy4BnpOuue4NKK+or+/EpsW2GtvweorbLqHU/8Y9CT+5jb/BYethxg
-	/xgifQzTHhbzb755aORfu9DzLG7cd0gg8xGwlgE/fmegOhBaAkMLn3L4fYfDlUi/avQGM8yfLg=
-	=
-X-Received: by 2002:a05:701b:4555:20b0:187:c940:21b9 with SMTP id a92af1059eb24-1b5568d53d4mr43673702c88.30.1796323291319;
-        Thu, 03 Dec 2026 10:41:31 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm116212363c88.13.2026.12.03.10.41.27
+        d=1e100.net; s=20260707; t=1796323388; x=1796928188;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hjI3Ro/1fy44ja8XmXtuQ9y3CqJ1KNnqOzXTeLTnl/w=;
+        b=eHLq3DwstlXQNzkB0WztWB8+nr5YZP2cUB4GwyQIX8qsouivqGBZ1UcqfJg3w0YSDN
+         2J0PmIssVF3M6yquQExmIGj65Aep33z+J8VuTvjtFdzftSibZw6V1vmlU4/gyxB/FeN3
+         z2UQuPGPDekdl778OMMyL5G9IwhP0ZELRv6OqUZvliSzs32Hbz//yBhpWAWryZ/iUck3
+         KTtmrFI0ZZ/4cowk/cJRq+SkALEzU7gjqvN9TXPnEkdLC8QZDrn0prQzXZlfQfwscrAu
+         M/GF/JSkDWtHXIYTZFafoXUOTNpMQhuKQ6mOoaNHYwzeHbGOjzER8KlmPLenXG4DLKu1
+         fMFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHe+iShptwS2FmpEx2Q08PlDpzGd30F9CgPTkOiW8MqyaZMAu4D6ASw+pHH9EQmhGHREG/8XwjYVhY/jos=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Pjl9we4PAh21xBsHyorhuHSpmWtwumzvb7Jx6DfwQXMKpH8jK
+	xGzovLJ6oaz55pv9YxWbRmSGIy5mIx1ZrrgQzH8hkE8Dfpu4Ce26sVth
+X-Gm-Gg: AZFdTZeIW7jY/98P89LO2TcReojNI1rsPG8borwQqAjPvjgqJIkqJ7mM8XK5RVcS0ng
+	xx49+y4SiRj4y7EfzsHIkmToITrawfySOY+HoY6gucH0YTRpQqGqIcke7HBdyI1QdKrJ3uilbSA
+	Iyzjt/I4YvXGUeTXVnZc3XVsnNLEihCwMAY23EMPxsllLX5N8FytBX80Ckb9nCKZtqWiMOXs/t7
+	h8UndHTmtucBiymDPXiTin7n8wi569oe7cGDggoqFFrneMPMTK18uuR1/q+NdjVX03/D0vQKkup
+	t/TSi/m7sByeWnJkXosPIbRH1+OdEHwIwYEbmR0X7BrjcuozMqfMtqNJ44kdtEtD0XTWnSq1/AF
+	raauRgKcALVafP7TPXV+ySM8RivPv7CrjFk3vMq18ghmxYKCcf1gI9UooMc72SwZdfGVEyOyJSL
+	jMK5oAmT923lpMoYbdLWaPZHlA9gnUKVT2pGfxewbKWOtoaWi8RG5D4ONSbPKDRdaFUy1aWpbl/
+	ltGJE5hqNTR/d7GFB2PVQEs1bhZtrd+ZpVsl8QRIec1dMBrX22WRPDGLysP/OtjYUH7ZJ1C2UFv
+	sjYbL2qI1oQUXzcxEmrHwJd0XMnYHXeG7dE/4crFT80XYSr4RTwqbmvw9ipFtjOaL4XCYPxZZAl
+	R9J00JF6mB9B96U2z5mI=
+X-Received: by 2002:a05:600d:8402:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bb88806287mr723531895e9.14.1796323387621;
+        Thu, 03 Dec 2026 10:43:07 -0800 (PST)
+Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fc7sm715878f8f.57.2026.12.03.10.43.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:41:30 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: jonathanh@nvidia.com,
+        Thu, 03 Dec 2026 10:43:07 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+To: maddy@linux.ibm.com
+Cc: mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com,
-	thierry.reding@kernel.org
-Subject: Re: [PATCH] ALSA: hda: tegra: Fix shortname truncation warning
-Date: Thu,  3 Dec 2026 18:41:03 +0000
-Message-ID: <20261203184103.6272-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <877bhrwtm3.wl-tiwai@suse.de>
-References: <877bhrwtm3.wl-tiwai@suse.de>
+	Julian Braha <julianbraha@gmail.com>
+Subject: [PATCH] powerpc/powernv: cleanup dead opal-tracepoints.c
+Date: Thu,  3 Dec 2026 18:43:04 +0000
+Message-ID: <20261203184304.2549750-1-julianbraha@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,9 +105,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+opal-tracepoints.c is currently dead code.
 
-Thanks for applying the patch!
+Commit 75d9fc7fd94e ("powerpc/powernv: move OPAL call wrapper tracing
+and interrupt handling to C") removed the Makefile rule to build this
+target, but missed the file itself.
 
-Best regards,
-Sreeraj
+Let's remove this dead code.
+
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+---
+ .../platforms/powernv/opal-tracepoints.c      | 87 -------------------
+ 1 file changed, 87 deletions(-)
+ delete mode 100644 arch/powerpc/platforms/powernv/opal-tracepoints.c
+
+diff --git a/arch/powerpc/platforms/powernv/opal-tracepoints.c b/arch/powerpc/platforms/powernv/opal-tracepoints.c
+deleted file mode 100644
+index 91b36541b9e5..000000000000
+--- a/arch/powerpc/platforms/powernv/opal-tracepoints.c
++++ /dev/null
+@@ -1,87 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-#include <linux/percpu.h>
+-#include <linux/jump_label.h>
+-#include <asm/trace.h>
+-
+-#ifdef CONFIG_JUMP_LABEL
+-struct static_key opal_tracepoint_key = STATIC_KEY_INIT;
+-
+-int opal_tracepoint_regfunc(void)
+-{
+-	static_key_slow_inc(&opal_tracepoint_key);
+-	return 0;
+-}
+-
+-void opal_tracepoint_unregfunc(void)
+-{
+-	static_key_slow_dec(&opal_tracepoint_key);
+-}
+-#else
+-/*
+- * We optimise OPAL calls by placing opal_tracepoint_refcount
+- * directly in the TOC so we can check if the opal tracepoints are
+- * enabled via a single load.
+- */
+-
+-/* NB: reg/unreg are called while guarded with the tracepoints_mutex */
+-extern long opal_tracepoint_refcount;
+-
+-int opal_tracepoint_regfunc(void)
+-{
+-	opal_tracepoint_refcount++;
+-	return 0;
+-}
+-
+-void opal_tracepoint_unregfunc(void)
+-{
+-	opal_tracepoint_refcount--;
+-}
+-#endif
+-
+-/*
+- * Since the tracing code might execute OPAL calls we need to guard against
+- * recursion.
+- */
+-static DEFINE_PER_CPU(unsigned int, opal_trace_depth);
+-
+-void __trace_opal_entry(unsigned long opcode, unsigned long *args)
+-{
+-	unsigned long flags;
+-	unsigned int *depth;
+-
+-	local_irq_save(flags);
+-
+-	depth = this_cpu_ptr(&opal_trace_depth);
+-
+-	if (*depth)
+-		goto out;
+-
+-	(*depth)++;
+-	preempt_disable();
+-	trace_opal_entry(opcode, args);
+-	(*depth)--;
+-
+-out:
+-	local_irq_restore(flags);
+-}
+-
+-void __trace_opal_exit(long opcode, unsigned long retval)
+-{
+-	unsigned long flags;
+-	unsigned int *depth;
+-
+-	local_irq_save(flags);
+-
+-	depth = this_cpu_ptr(&opal_trace_depth);
+-
+-	if (*depth)
+-		goto out;
+-
+-	(*depth)++;
+-	trace_opal_exit(opcode, retval);
+-	preempt_enable();
+-	(*depth)--;
+-
+-out:
+-	local_irq_restore(flags);
+-}
+-- 
+2.56.1
+
