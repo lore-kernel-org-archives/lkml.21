@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270145;
-	b=QH1WAvsnD36ZuhMz6jkS+tTxxPSg2ZcuKjdZ0K3fbhAyi9kRWUI7Nrwa6OZDgqRlJvmp
-	 gBlTMttu6d/ySMkUNK9ww9JugLc3Ief5ALpOva6WYuZvjfM3NHxJj+xh1PtEJn51k1f+W
-	 TIecWZcteEK4dvmLkJl1UpYwWjInUSAiazfwFI2m409x4JOtmuJeiQikOAmuACoFT2ip2
-	 rKJGoFGjw3fb5Xa47GZtdmz6B5OkpSiAd6ee1Y0uLhIpMuPZdpz66IgeNpOHUppiL17gU
-	 0KTGqs+6kaCzRTxKqrQpOuSNFXmRfC7tEh06k+u2W/ljQQf64UsZY9bauUQ8nkwzFCw==
+	t=1796270151;
+	b=AOdogowVnOZpY8+iy1vye7HNP2y+FsEORWBr07X3FMjC1CN3QZbvyBndTF6noTcx5I+U
+	 3YVlef5pbguEE2dbT1jdhCdZKzReXIQkAtBhYOdxS2vl0K7g4iDHiS/WTsh0QjwF5F7ok
+	 F9thOne6q9v3u3mYPpy6PiKZES7BVIY/bfd3qt05P8JE6c2w0ZhNbTPQ2shvPyc4O1RqG
+	 jUHUNv92qGYCd0kQLhBFQcqHrycQoBVo8Bxuk1H6xdWavds7HHZ0lCxsmm9bYP86Hjnlu
+	 QrBPc7B12mdX+LP6fh2KQ0+6jjwJe3ztEmLRpKpURjVW6h3Foj+MMQOSynv4PgOF8GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270145;
-	h=DMARC-Filter:DKIM-Signature:X-Mailer:X-Original-From:
-	 X-Lms-Return-Path:From:Cc:Subject:Date:Message-Id:
-	 Content-Transfer-Encoding:Content-Type:To:Mime-Version;
-	bh=4iHTBekpZl+HQ9fA0YdJpJytNF0MG7KfNrA2MTIr+zQ=;
-	b=IlGyULE7mSSN3sywnqJ9+FEsJEYYIEyvFFSEWZbeiIbIH620sXSNJdBsy455q7xW9yXF
-	 n+6jzVuB0cDhaa9v0Rq86+RabVOeli3N3agg5hdgfE7BEEUvfKt+KRL3KPH1ZWtoZqERL
-	 cl5yN4FTrHZazEj6O6XKramrlK5V/82RIkGSCf9SxzrKLVhojofPf4fgfe8qEdWv1u00J
-	 oVo1ETMtZy8W0ULD5X19XrRZMeRBfXTAOSSFvST+cHXGlLNfXk1tIyrekD/g0ak6CNlgN
-	 H3Qq8cYjCyltG6RDWLDysCwUb6ftBkE4mPpcwIkRJc6xFeh9eT+ZutoIcLFPiv+FHbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270151;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=O9ATpPrFobm3fyLixNLHXv2n7cgyWuerGxAi2CIhu14=;
+	b=LJhgFVvR7/0iL3vgEV6/lkOJb+moxPmXyZM16viQ5PfRcGpgFD0b4f8ZHlOCiv0qxVKO
+	 WKXJU5kIrD+mrqCvBQVQRMl0fyq4zQSWqP8oaYvHkk+SePlV7Uz2X9ZQK3Wk9lmZYy4qD
+	 EYUXIqcayeD/qKRgzTG4n8ctr1VQy2uKKlbsMpqBntc2aMvbhJokpKQCm2hjpb6UPIfrS
+	 gCtf+Mg/k8l5XMVMmRgFddLwjvLGnX1rlRbllhQ2CTHfnObX5quqNs6mPm7i6aLvkSP4T
+	 ojUvqIlvSu/hFs5MLMobAoVlwcP8K1TDRs3ak6IVO3hKz1KLrpUp/SeNpTGyEYCgVUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dj+lA1EN;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34CF0606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34CF0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dj+lA1EN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796270135; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=4iHTBekpZl+HQ9fA0YdJpJytNF0MG7KfNrA2MTIr+zQ=;
- b=dj+lA1ENPyd2sTju57pWeETSy5xlR1jqo8Jb+IrgU6w3WWSeOqeAo4O2beVcDtar+l4CWF
- oCsK+yK4ddkgBTyFtfKAmaywTtWLcL/g4mdaOA9CvGMworlsA3MUoAsY8zlmx6BYHeu/r6
- VO4QmhC6g1JTJw0hnrGnv5q5M66NMAahPLVJJlPLosXftGrnSsVLbB1T2/Dq0H06iY+Y7C
- fI2SkAtTrfR/QUBw58DEtuPD18p1eqLZAZ5m/hYUKLjCGJ89xc2SFuxY04KNN4873qpC29
- jpuNsvULTzNB1HyX6Rv7xSob/xl9ynbG0JRs6OBWXzwoAUBvi5Yp9p4M/mF0dQ==
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b10e835+f70cd6+vger.kernel.org+zhaogongyi@bytedance.com>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Cc: <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>, 
-	<dave.hansen@linux.intel.com>, <x86@kernel.org>, <hpa@zytor.com>, 
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v2] x86/unwind/orc: Read the CS slot without KASAN checking
-Date: Thu,  3 Dec 2026 11:54:54 +0800
-Message-Id: <20261203035454.7191-1-zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-To: <jpoimboe@kernel.org>, <peterz@infradead.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E0F606A322;
+	Thu,  3 Dec 2026 03:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAB3hJU76BBr_tpFAg--.18614S2;
+	Thu, 03 Dec 2026 11:55:40 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	linux-mmc@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: Re: [PATCH] mmc: sdhci-of-aspeed: depopulate slots before disabling clock
+Date: Thu,  3 Dec 2026 11:55:38 +0800
+Message-ID: <20261203035538.67990-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <076d773e-85fd-44ab-9665-2598b770b2a7@intel.com>
+References: <20260616004953.3469-1-pengpeng@iscas.ac.cn> <076d773e-85fd-44ab-9665-2598b770b2a7@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,73 +59,36 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAB3hJU76BBr_tpFAg--.18614S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwACI402YVCY1x02628vn2kIc2xKxwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7
+	AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7VUbjQ6JUUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-The end-of-stack check in unwind_next_frame() calls user_mode(), leaving
-the recovered CS read instrumented by KASAN. Commit e504e74cc3a2
-("x86/unwind/orc: Disable KASAN checking in the ORC unwinder, part 2")
-converted other recovered register reads to READ_ONCE_NOCHECK(), but
-left this read unchanged. Best-effort unwinding can visit poisoned slots
-within a valid stack range.
+Hi Adrian,
 
-Reading /proc/<pid>/stack has reported a two-byte stack-out-of-bounds
-read at this check:
+I checked the create and remove paths. The controller registers each
+slot with of_platform_device_create(), while of_platform_depopulate()
+checks OF_POPULATED_BUS on the parent before walking its children.
+The slot creation loop doesn't set that flag. So the ordering I
+proposed would not actually unregister those slots before clock-off.
 
-  BUG: KASAN: stack-out-of-bounds in user_mode [inline]
-  unwind_next_frame
-  arch_stack_walk
-  stack_trace_save_tsk
-  proc_pid_stack
+Please drop this version. The placement of the platform PM callbacks
+is a separate question; moving them wouldn't fix that mismatch.
 
-Read the CS slot with READ_ONCE_NOCHECK() as well. Use the word-sized csx
-member to satisfy the macro's size requirement, and test its low two bits
-to preserve the x86-64 user_mode() predicate. The existing stack range
-checks remain in place.
+Thanks,
+Pengpeng
 
-Fixes: ee9f8fce9964 ("x86/unwind: Add the ORC unwinder")
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-Link: https://syzkaller.appspot.com/bug?extid=d081d4f4ee906c359975
----
-Changes since v1:
-- Restore the original end-of-stack comment as requested by Josh.
-  The code change is unchanged.
-
-v1: https://lore.kernel.org/r/20261130125820.37165-1-zhaogongyi@bytedance.com
-Review: https://lore.kernel.org/r/axChL0Zz1JvUSIGf@jpoimboe
-
-Testing:
-- Built baseline and patched unwind_orc.o on d430c96a291a with GCC 12.2,
-  KASAN_GENERIC, KASAN_STACK and UNWINDER_ORC; no compiler diagnostics.
-  Disassembly confirmed the nocheck CS read, NULL check and low-bit test.
-- Built and booted baseline and patched kernels on 8bf5d77a8edacc under
-  x86-64 QEMU/KVM with identical embedded configs and KASAN stack
-  instrumentation. Five sampled proc-stack dump symbol sequences matched
-  between the two kernels.
-- In a 300-second QEMU/KVM run per kernel with the same workload (48
-  churn threads, 12 readers), the baseline logged a two-byte KASAN
-  stack-out-of-bounds read in unwind_next_frame() via proc_pid_stack();
-  the patched kernel logged no KASAN report during that run.
-- The target task and the ORC entry that produced the recovered regs
-  pointer were not captured, so why the read hit a redzone is not
-  diagnosed here.
-
- arch/x86/kernel/unwind_orc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
-index 6407bc9..7c755e7 100644
---- a/arch/x86/kernel/unwind_orc.c
-+++ b/arch/x86/kernel/unwind_orc.c
-@@ -495,7 +495,7 @@ bool unwind_next_frame(struct unwind_state *state)
- 	guard(rcu)();
- 
- 	/* End-of-stack check for user tasks: */
--	if (state->regs && user_mode(state->regs))
-+	if (state->regs && (READ_ONCE_NOCHECK(state->regs->csx) & 3))
- 		goto the_end;
- 
- 	/*
-
-base-commit: d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9
--- 
-2.39.5 (Apple Git-154)
