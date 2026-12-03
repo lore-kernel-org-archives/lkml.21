@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307988;
-	b=XwNcR4yizHQcePbjiJfOnw8XhlnxiKPH9OrrXXjZdew3scqZZQQ6WmcsnqSPuCpv8ljd
-	 E43jj/9093U+ve7X1XXa8E85WwD0siYSh0UdaRdYaXVDt1E53HP9ZiwnC5wQfBWnv4uML
-	 Ew2mVDhEB/4BMBJC8egzE/YbiFvNa5wS+ihtS6Xq7fnmDbcda3hVdeB/PRFUIqajpNqoB
-	 Ek0Hh4i1Ki2HkHvNC05QbFxokga7RE9ji5AMQzbPfl8q9lBSsoGCpA1eotXEjR12qa4+e
-	 vaRXOcKMw33gNUtBdT3ytAnxPP1dH+e/Z8x/C8tm42CByhkQ0AP4SsbBwlut8ARqDaA==
+	t=1796308001;
+	b=Yh37rybPicdhoWSktAtQVhe4MgKVMCjF1AvJOimI/6zP8GiCiTZ+4SQ0XXq+gTdioeJ4
+	 6uCDOR2eNhkW7tGsxUEyPrJoEbExaDUK2RVJEMwNTm2BO+LWanpT5KzpJyV0uY2yyeIJb
+	 K8q4M1yJNPxFvBCA1oJYp37WJc89Pi/6Z0r2yjrHc+XZmycC4k1ENEbNsuzB3tQlY6dv4
+	 q0rCNhS8FHAfZgDoc92FaeHVwCsk37snwdx/LLHtQLdJN4APjMdfGDWMO7Ca6pHkVEki2
+	 D2LrMHDy7KbkxUjP3cca9AFbDp77TSzqaQoLQr7JHbhy84W6R89IlYVpPvFzgCQ5AeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307988;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=96nMNz4eBPVfhJs76UQC0+J7jgYW1EUN8RqkSBfXYuU=;
-	b=14LDtYyF4A5zIIynSoPJvoh2MuGBT/qT8/mdB6DxyihKXA0Upg7uKAWLVKET+6tdjr4d
-	 V0fC9wHB2mhjco8BKbxb7YqXgiTyfz0ipbujOf15c4V5saSBG4cJxbhSVpXcJJnxSom1v
-	 1ya9mkgOOx2IGq1VTeKBcWx6I1clXg4Dd04VH1EN4twnfjXPmDFiOE2gn9x8JslLwCcDE
-	 JMrbwtOogrf0jXbD++DC3+2gmsYbFnTTOO6hCXmKsnTMam5I/qf7Zvj/At51OJPixkyxx
-	 6/rax50XITqLfKKVkws5NB3yIvmK/mIWAEUwXRgRZmBr2XNkFb0/BiEcUFzTkApY02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308001;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qyJVvIyk4Vvd9Icgowu2tVT5t9ToKY4G5SmapyvFFt8=;
+	b=yzqu0rbtqKkhWxfHeear85FtYRpAkjNWeP6HMyhPaEMS+iB6ZO9WNe+G83NDjia5hi9O
+	 BMWoeXAwRRJkAvMFrtevr8pRRP3sb9helbc8vD4h8StthC7d8kJYK3WLLI5stxcGcXZeU
+	 qT1UsJq7okiW7RBYzBz6HZ/zgY9eKqYJ/rT21oJPxepXIdYbD1+3dxIOgmkyfH7Kr5Mzn
+	 vKJHJWWVJ7eKZ5TPYaRWJ2GOePrLYXSQh6DF/LCSWr/1aruvAw2r1+vO6IaQBxscdTClx
+	 P+VoQYmXGnhBB0JI893lln8tlrmJcse1wrBpvvb+TmVpaFD4lF5gEYkAi4+Pk/xc4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UrcUM9t7;
-	arc=none smtp.remote-ip=95.215.58.51
-Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsfbtXFy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B198606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B198606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2DF606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UrcUM9t7
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fPq2xnPdH0E7yQqlP8WOy11TG6TE8WLMLPP0+q6c4Ck=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796307986; v=1; x=1796912786;
- b=UrcUM9t7FnuSXIT+S8NOf1WX3rVDGuCtBuqospQhLdBEaDcqhQ1rLuFvXcVX3gTDssyqM9fC
- 7pFQKBRhFQbrDy1PHhxsTjZUdo9CxAeLSdaYAGh+GVTDQyqtPyTUHXo4izcMk7b4/Y491wgqu3M
- 95aVqET/rUg9izV5ietzRRoo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0d80a69b2cc2e80c;
-	Thu, 03 Dec 2026 14:26:26 +0000
-X-Mizu-Trace-ID: 0d80a69b2cc2e80c
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:25:43 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	maple-tree@lists.infradead.org
-Subject: Re: [PATCH slab/for-next v2 02/14] lib/maple_tree: specify
- SLAB_MAY_ACCOUNT for maple_node cache
-Message-ID: <axF70-_7sA3e-82n@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-2-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsfbtXFy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 044301F00893
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:26:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308000;
+	bh=qyJVvIyk4Vvd9Icgowu2tVT5t9ToKY4G5SmapyvFFt8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WsfbtXFyisoTz2hCHgfLNFrz/vIR57OyGNsM1TL+igQyd1CHOHK/6XNIJiEev5rdZ
+	 3rmMSzVDdRokV4aZ47dqRqRYjuM9KsnYQcaxL+XWVBl0Xyu7sEhQTQY118yjPPi1Bv
+	 Yz3egqjS7PRCAsfaJ/bhzuOnSmnBZbNLbVmX7/9w/Kg7tVxLDPaiF84LrLHVWM6Tb1
+	 BtQ4DqNITEohfCL5+cfjF5UdviA1G1mM4hWa7VEzmoTVRJtjA8NJBjBiLuQED3zBPN
+	 8ydbkBjgMcqQ6hWhqrIGN2ZNeBCyC3mrD8s0gDJUATlMFNJG5U8GrecSIuZDJ/M1T3
+	 Tj8XhuCl3MwRQ==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c335ff461aso4054477e87.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:26:39 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHE5rGl/R7jFe7TiT/2mS9O/AgKOprg0g5l8J5735Enl5cWhK4yIlvZkXCCOvX+/N539NvPxdGIyxyn6qA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lV2M85SW8z3ofP2UBp+LDstek6/9v/yaB0nWgUWCKN9A6Gp3L
+	hJ9J3lVEQGnwyf279yNpkjkHVCtFHErFQBcqruAKYmIplDLLNPTVxjlqp50HoGiGPTzTlXdG1cd
+	/AkEeCxeK0ju+KYASLPaOmlfO1ROrpyg=
+X-Received: by 2002:a05:6512:4011:b0:5c3:7e6a:2e9d with SMTP id
+ 2adb3069b0e04-5c37e6a318bmr581506e87.43.1796307998843; Thu, 03 Dec 2026
+ 06:26:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,31 +59,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-2-7c680f02a734@kernel.org>
+References: <20261203142228.35144-1-bartosz.golaszewski@oss.qualcomm.com>
+In-Reply-To: <20261203142228.35144-1-bartosz.golaszewski@oss.qualcomm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 15:26:24 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmMypB_keDYO1zgvP6ejA+11J9_vgy4t=EzbQv+fEHTYg@mail.gmail.com>
+X-Gm-Features: Aa3M54qYrGyw_s_7rvLIEPAXSeaZWKJA1IiTK7YzprK4n6z5Rbk9iQKtW72jbIQ
+Message-ID: <CAD++jLmMypB_keDYO1zgvP6ejA+11J9_vgy4t=EzbQv+fEHTYg@mail.gmail.com>
+Subject: Re: [GIT PULL] Qualcomm pin control fixes for v7.4-rc6
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, brgl@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 09:37:03PM +0000, Harry Yoo (Meta) wrote:
-> Maple tree users can pass accounted gfp flags down to node allocations
-> (e.g. arm64 KVM's smccc_filter uses GFP_KERNEL_ACCOUNT). Specify
-> SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
-> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
-> 
-> Path: mtree_insert_range(GFP_KERNEL_ACCOUNT) -> mas_nomem()
->   -> mas_alloc_nodes() -> kmem_cache_alloc(maple_node_cache)
-> 
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Alice Ryhl <aliceryhl@google.com>
-> Cc: Andrew Ballance <andrewjballance@gmail.com>
-> Cc: maple-tree@lists.infradead.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  lib/maple_tree.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+On Thu, Dec 3, 2026 at 3:22=E2=80=AFPM Bartosz Golaszewski
+<bartosz.golaszewski@oss.qualcomm.com> wrote:
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+> Please pull the following set of Qualcomm pin control fixes for the next
+> RC.
 
--- 
-Thanks,
-Hao
+Pulled in, gah so much fixes, I don't even dare to think what the big
+pull request for v7.5 will look like.
+
+Thanks a LOT for offloading me the Qualcomm drivers flood!
+
+Yours,
+Linus Walleij
