@@ -1,58 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286500;
-	b=1PfQ7fPyFfXzJhZ3uWViB8QDjueYObV7opCprDnT4U+TtfhajvuMcN5hM248hXMd3L0/
-	 zvCujUwd8tDj+tu+SrPTRRa6DA1r34tYf3XaDSW23ZAk+JSN6REU2iHs+CPwjZUjtIVxn
-	 DXXT5/1YTo7KYXl5CeWPDc15h32NncK8GlqnzmsmIZIm5pGg91xVVHjzBjbP9DlrFP1uf
-	 6/BXMTXO5EVqavYsKiXnn7KaEXqi9Cxkshs+VOhiuYEuKSkWIln+awVlqIM/DQVWuzv6+
-	 osbXUMfRWdge4YLTXyrteceaugorHzh9jg4ccQ/Rm4uBoZSHAIn06g/FL8ezHpmRdRw==
+	t=1796286497;
+	b=K0NnbQPcJ/CrfYtAlG8RI5k/QLMFgVI9i28pWdYzvC/g534l1igAnxyZVY+UQl9LNKb6
+	 bJ4rEe7gDuPbpDr6vlWq+MPdxgzPHf5QwFL1+ilTkmbgzu1LLWocWZZNs1KYs10ra0Tj1
+	 OzsVERiMNDY5Nl4BXIC5omTLe/gqW8wTpaYUkPXkdyfK6XJBxtgsxljXMIanACrh7ZK4L
+	 +UtzqzhdSkqWVHF6CMdsZ5lOxfVsmsZ8xE0wYsrceTdcd4aFPIYCt7MM6/heKGNUy/TMV
+	 AuHuQjwkTDT8SCOZpxSAdbL7JaHAWXln/MmCeYcHMrxiABNXP04k569aB//TmlSZfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KkmTLauBAjNjI94UkV7xfLqji+m7mZBQXmHztF175kE=;
-	b=WlhLfL065nxnpV1i9JwFW9LJUR/s9zjXe06RLnlH7sB3Twa0c1llzc5HHH+oCFfT/0C1
-	 mTCALER0NQ1wV0OCjlzDlG5G1ZrsdTN55Dd4oTUxxjkhsIP9l1Ar0F4YiAsp72PkP8HGx
-	 bIwP5ltnqZEBNZ0jXzhOMvcBwkrh2B931XVsquoi7sq9oF026sQwqC7BmSSVQQBJgeFLy
-	 sVUu/FEFVesm3U56Bp9xcpA+RBaXKURzfhHOTS9UxHjMtT2iqFCJRZaGPRJ58DcdejsJC
-	 zRs//GnYxcUXdyilO8GRpbXWyUN0d/7PG22Kzw9Ij6HcpoBANHOGwGDPHM4Cq2DsPeA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DatgsA5EaljqCHgQ8FUsfDTcoR9lmkFvMQNAARs26vk=;
+	b=YQK+FFqePXYvnQYCTa9Abh7FIzD/BIZAgNVQ6r6xqq1rKBIC5jHTZWJzoo7OmndodEMC
+	 WgdSwlyOyiksOenBJ6rZLC6rpkkijaJF8wy+DaM9WyRevZXWV4cd9xZtagII75MXLUm1/
+	 HThLYDeraSi/QmwFTw0pXF3lgsQ/MvOJMUwW8Cf05Z3v7XKZz2tCUbGZtvud1yfGCk8b7
+	 TWk4DB24qQrYyhNihbQddYQoVy89YigTPEUUIv1n6z/RbLm5J1Y8rqKDoGcXR2BZKYhpK
+	 XhE4aTpwVjhGiHhIWxvbsHi+WafVrQhOFwhcyTgWHr0Og+7v6TkTJ0DV8jEE9dXuB7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSWJ2fSB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYMd2cS0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B3F606A330;
-	Thu,  3 Dec 2026 08:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D3A606A322;
+	Thu,  3 Dec 2026 08:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSWJ2fSB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0181F000C1;
-	Thu,  3 Dec 2026 08:28:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYMd2cS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE10F1F00893;
+	Thu,  3 Dec 2026 08:28:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286499;
-	bh=KkmTLauBAjNjI94UkV7xfLqji+m7mZBQXmHztF175kE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lSWJ2fSBKh9DGc06kf69jrUfVvdZFLBCap+FGDc1ZB4M05K73NfYbLGs7W5uO1xNo
-	 enG7YAg/12EwUT8HUDZqdKeSOc/+kei+BjM5WV5ABYcBDTAJuabWOAwtFIOiOWMUvd
-	 7syj20+uZR5GZ64e+bCBfrOFIsU/yxwbmotqGzVTiEYf31EDOSfQ5YyhaPSJT+k/zN
-	 1BMa1XuY+4TtU8LOOTmZebEUm/84CJ6pk57Qbl2OGfWdX6zq6LOuSLq0Eir2MpHG6f
-	 nUBsk+FcW6/6+gRIpf2xXLeA3e3dqEaL30Xj6/g/Qvr0TFV5K+VD0yDTq5Ac53kUrJ
-	 sTO4jkMsUJVaA==
+	s=k20260515; t=1796286496;
+	bh=DatgsA5EaljqCHgQ8FUsfDTcoR9lmkFvMQNAARs26vk=;
+	h=From:To:Cc:Subject:Date;
+	b=CYMd2cS0fWX0IROdi1r84i7pudQwLrwEohGYxt3ywZOJIEbgY62spWTIvFpW14Prb
+	 c3QefLge/O294mbkL43rkmTovYvgi9Z9QAVd2KDf5U/dt1o031JoQINGYP7AAWnwK0
+	 yCXNJfgyWrC//MPopuix4im0ZC7pdrrDlo3mkEgG2Yd1OC5CdzjFqweSU6VNJTLRFT
+	 axISEpgZylUI5/FB8KV3R30JSr5u6KsXMJT2GWHWo+7yKhTgFq5IESsnDSxLmeQwAE
+	 urSqGeOTPbILPuUaEatpbLXLDvYLtCXklPQpvgy/6PnXk0VddWEfL3zpZiDaP44mcp
+	 k7ROB7N53piUA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Anup Patel <apatel@ventanamicro.com>,
 	Beleswar Padhi <b-padhi@ti.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
-	Nishanth Menon <nm@ti.com>
-Subject: [PATCH 02/10] mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
-Date: Thu,  3 Dec 2026 08:28:02 +0000
-Message-ID: <ab24e9ba0e02ca9cee85977de09bfb219f2cecd8.1796286447.git.lee@kernel.org>
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Nishanth Menon <nm@ti.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Pan Chuang <panchuang@vivo.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	Rahul Pathak <rahul@summations.net>,
+	Rob Rice <rob.rice@broadcom.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH 00/10] mailbox: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 08:28:00 +0000
+Message-ID: <cover.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796286447.git.lee@kernel.org>
-References: <cover.1796286447.git.lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,59 +84,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ti_msgmgr_of_xlate() stores u32 Device Tree phandle arguments in signed
-int variables req_qid and req_pid.  On Secure Proxy instances, a
-malformed DT argument greater than INT_MAX becomes negative, bypasses
-the upper-bound check, and indexes inst->qinsts[req_pid] out of bounds
-before the start of the array.
+This series fixes 10 Critical and High issues across mailbox controller
+drivers (qcom-ipcc, ti-msgmgr, riscv-sbi-mpxy, bcm-pdc, sun6i-msgbox,
+and arm_mhu_db), covering uninitialised phandle puts, signed index and
+shmem out-of-bounds accesses, per-CPU hardirq races, DMA pool and IRQ
+domain teardown use-after-frees, IRQ/clock/shutdown synchronisation
+races, premature controller registration, and silent queue-error
+returns.
 
-Use u32 for req_qid and req_pid, validate req_pid against
-inst->num_valid_queues, and update the error format specifiers to %u.
+These issues were reported by Sashiko.
 
-Fixes: a2b79838b891 ("mailbox: ti-msgmgr: Add support for Secure Proxy")
-Closes: https://sashiko.dev/#/bug/linux-bc6deda6-efad-4f90-b213-85bb3fd21eca
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anup Patel <apatel@ventanamicro.com>
 Cc: Beleswar Padhi <b-padhi@ti.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>
+Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Kumar Gutta <vnkgutta@codeaurora.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: linux-sunxi@lists.linux.dev
+Cc: Manivannan Sadhasivam <mani@kernel.org>
 Cc: Nishanth Menon <nm@ti.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Pan Chuang <panchuang@vivo.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
+Cc: Rahul Pathak <rahul@summations.net>
+Cc: Rob Rice <rob.rice@broadcom.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Thierry Reding <treding@nvidia.com>
 
- drivers/mailbox/ti-msgmgr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Lee Jones (10):
+  mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+  mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
+  mailbox: riscv-sbi-mpxy: Protect per-CPU shmem access with irqsave
+  mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
+  mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA
+    pools
+  mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR
+    use-after-free
+  mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
+  mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
+  mailbox: arm_mhu_db: Initialise channel registers before controller
+    registration
+  mailbox: ti-msgmgr: Return -EIO on queue error in
+    ti_msgmgr_send_data()
 
-diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
-index 2079996092f5..d2d917b53c94 100644
---- a/drivers/mailbox/ti-msgmgr.c
-+++ b/drivers/mailbox/ti-msgmgr.c
-@@ -596,7 +596,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 					    const struct of_phandle_args *p)
- {
- 	struct ti_msgmgr_inst *inst;
--	int req_qid, req_pid;
-+	u32 req_qid, req_pid;
- 	struct ti_queue_inst *qinst;
- 	const struct ti_msgmgr_desc *d;
- 	int i, ncells;
-@@ -625,7 +625,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 	}
- 
- 	if (d->is_sproxy) {
--		if (req_pid >= d->num_valid_queues)
-+		if (req_pid >= inst->num_valid_queues)
- 			goto err;
- 		qinst = &inst->qinsts[req_pid];
- 		return qinst->chan;
-@@ -638,7 +638,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 	}
- 
- err:
--	dev_err(inst->dev, "Queue ID %d, Proxy ID %d is wrong on %pOFn\n",
-+	dev_err(inst->dev, "Queue ID %u, Proxy ID %u is wrong on %pOFn\n",
- 		req_qid, req_pid, p->np);
- 	return ERR_PTR(-ENOENT);
- }
+ drivers/mailbox/arm_mhu_db.c          |  19 ++--
+ drivers/mailbox/bcm-pdc-mailbox.c     |   4 +-
+ drivers/mailbox/qcom-ipcc.c           |  33 ++++---
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c | 121 ++++++++++++++------------
+ drivers/mailbox/sun6i-msgbox.c        |  25 ++++--
+ drivers/mailbox/ti-msgmgr.c           |   8 +-
+ 6 files changed, 118 insertions(+), 92 deletions(-)
+
 -- 
 2.56.1.911.g883d8bcb20-goog
 
