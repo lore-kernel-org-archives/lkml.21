@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285917;
-	b=zpP36SU1tUcfF8MlywA7E4RXTxGTSf8nqgJ0sBFh5AyuQw0QNt/AKi9KohYIv1QoejvZ
-	 rXHgzaFzNXsB/gcKbsdlNPd7sx0mwSkp+VD3t6i5h1Cg/Rlm5gtEQpX6kBjR2ytWe3sS0
-	 Nrwi66FSF/DBdWCxotiSh5o8y1MKUxlkwvqaC2doGfr/tlPa6noYgkG2mlmRpxgeoiGMF
-	 Ek2cxffZz8YYwb4myMhB4MHrNeWZbbGX8ksYePucD/ChXfkoZYEw/FUFgWZskUV1ZA0qO
-	 FHKY4iRQpamPXbkpcimaA7sr8E6XbSWkgXx2rvzlR5Hus3UlHgtzmmrSmI4FOhu5FkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285917;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
-	b=1AQ7m7TAJ+5vQqpFJ82itcFoIKvre8OgnoNKJNrYpvjAErmakafqQr5egVjb1wEmCFyT
-	 NtDYZClL5f9aM1tOmJs66OGBrmBgZrnVNT8v9UJY5rwTLzLZu/pQ67qsli3Cz1KRkp/AK
-	 BeAV4X+dwbXJwsRxzP9+xgs+NLoq7Rsrq9nvVaosaJ48P3glvfwQb7XX0UwR4rxqpTc5s
-	 AbC+kb3AD7Bva/tMm6Kln+xuhL9yypSkb/kvg39xA4+F65+UnJ+tv1VlJS1bMjPzlNCP6
-	 Gb4kqKI54dNoPy/8mnThyiY+xyrctdR2FAv4LRoY3HcdlYMnkT+3iNHyOeMc/ErzEew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796286011;
+	b=ZHKFt2mf7bdVgnlKedo3OwswU11X8npkmaZnHn3HNueV4LuhDt2w5MqyIwWVQDEEPjkO
+	 8VsOK2fvpvZ6J/XCi/HFoMlqdd68a0oyPWGf0pZjUk2x/rVEW/oFbK8dSJpjo86rlRZcJ
+	 IkO4y00tnVNrXICZZiEYXIEUUNjAMGwlsdDBW0c5KiwKuhT23h4EXV5aA4dsFra36T6AA
+	 igRD4KYamj8EIGFmFU1QVFVCL98MRkjfXDW6iOXU4E35MBW27DbzCyI/m2EPqI+lSRju5
+	 Ia8IocaD379v7MURFcrv0JIIC5BFVOrMF4n3/6nb2dGi4PppeRVUF8R9l3/4p8CDonQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
+	b=BLCknIvB7arDbJkbIMKaHdLOzgLt+PQAchSGoSKkTVtVobqgnUeXgogRMZWp3xqf/z0C
+	 sS95tnJNsHNPiuNo44MNGw/nIFLp4y7JOavX7M5whFoGSlSoVV58+yVd3w2ccJptstKC2
+	 G/AUbkPoSdrcFvsLxRE2WmcgVgsSCqxctPaPiUv+DHXrZZoWMNbayjTdfQdMfWipDlOOs
+	 y6fRxBqhFDIsEbmFWE20wr0qAcNoIH/YveD87n7sB3p0ncCQ2sc442XuUsdseWEx16XJi
+	 CdV587KYJrqBF5Y1A/2Kz9VRUWFOhfwQLLutBk/akoa+YY9lzpINdcVQ6fCiWZtM7Pg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Yt/76qlg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54C0606A322;
-	Thu,  3 Dec 2026 08:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC525606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC525606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380531F00893;
-	Thu,  3 Dec 2026 08:18:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285917;
-	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fu0leyP+wxsG3ucQQ53qDnpyji0xCw31XY2HH0GQew0M66KBRy66QcPVOnhKWDnnP
-	 NR/v8SX8cpOkv1T7wTCC8EqYE+AVtYfnqc5O1Hwn4hC1QyvOx6PjeDJTQaQDnrkKIE
-	 d1sh/+3lGQTvEmbKujqwzMHewst35jmnv1TuqglM/Uwsfvk/qDiaGAbkGLpoYGcMIL
-	 rkUcFxcALW+ykFtLmMipHucJsNTOdSrr40n9yoFyzo+X3BkLnWXGrqlV9yMPvGKLux
-	 F6xPsHeWZYqW4nmhiuRAoPvJjj9RPG8BKmr9Z8M8Mt33MGVgeLb4RUGFwpsCW2To+A
-	 pNMhS9bWgIdCQ==
-Date: Thu, 3 Dec 2026 08:18:32 +0000
-From: Lee Jones <lee@kernel.org>
-To: Ju Nan <junan76@163.com>
-Cc: Antonio Borneo <antonio.borneo@foss.st.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 11/12] pinctrl: stm32: Protect irqmux restore with
- hwspinlock during resume
-Message-ID: <20261203081832.GI98551@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
- <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
- <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yt/76qlg
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-49412eb1474so9394741f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:20:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796286009; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MUdQBykip10C495+8YKUo6PjpsEQ3FhOJ5RuTosX93bBM7LCurNEqTEz/VlwlpVeEQ
+         YzhvnJ/7eznx1+eAJBVYzaUsby4Z3IUAU/ALUJyaXgovc0mzZlgfl4oqp604JbvyoF9s
+         LG6h0KrRcpbY1S9dkDqd4Fv0F8cIXr9aRgzsXfjXfHLD8QI6yrKbeCZy7sk93v8rYyHE
+         4nK8bnyr3wZcNLcxh6hhugp2riDRNp+Eu+sgehTmwwiZsFXkun/h/b2S6lM+VrRoyP16
+         C58dfI/O6IxFyYS+kTjAPCcPn7UuYw4SJsmpNjxo05QrxxmgfIWsVSzcErPh2sAJ0RSg
+         cuQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
+        fh=ONIC2Eb7p5uvDKNSfpSPsPqdT3x8GmE8HyjPqC2Nbz8=;
+        b=H01AYgEvEp3iTLXuZqKpYAdLN7XYI7vCEeHTds5V7onjRMnKuJmSskIdKNKROkn7jl
+         kV6z+NvFfjUvax+KTDT55OmoF0rppoSNTxpGbuPR1+YiBdwRwDvd4m8MNESLauU1LoRL
+         KuIpv0M8RUy+bHQ17ddpbYjAA9iztKsc84vnfMYPeNjySb4PAInONtKqHM2dTXKSYiDE
+         mZag4dQfYs9hbDBjYDUT9bujo/AEhtyjkXC/2LKj7s47XV7A7Wxgy5wZcdJX58SSLBvw
+         4j7wfSBu1LHLp5rQw+u8q38aEkwyy5lIC0yuv6EZQW7jKnLLHbgCgFiSHF0EHw1jrmEC
+         f2qg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796286009; x=1796890809; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
+        b=Yt/76qlgCri7TzdBOt2IvEGa+zCC/fxiBNJ01WPufBFPIxkjJCLw2nbsKgQOKTkR9w
+         ZYCIQ6+r0+9r1pAmiB5MH6CXmFqL/0SlDFNgbQEJ47ELgbktD2LSFen0VP64hQpZcLNV
+         yxSpB1WOzd+2ISYdNHdiYHFgC8xtHRl9CoCWLYwHFMetLkKs+pIfhyTRuVIEWWjTO0oc
+         H/NOVQSCJms37bIUWoKjY9ZaO84TjxP1WhWOslheXRnAzUZVNe20ZajjAAxOMVg4f7dv
+         S8y+89YE9w/iPOHoiZKvjtbwfJOSBodL+z9pM29YGMpJ30f17pjwJ8gYWD1GZp01nhyo
+         5CeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796286009; x=1796890809;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
+        b=iUWT1kKIUNgwPK5hywq/ZH1OJqqo140Mx95aaonyGyS73ZjhBew3zdn4Mn2dB9HBEe
+         y/RNCxhqalBMUwqEn8Kq9KLq2rZ54vcUDY2qh5CmapQhxnhhaEBW6XEnA3JEpmp/W4dj
+         xVsM61/fB5yTBk1ppRdBh2iX8VOw5dQUWRvvOlPx4wyuNTwg6ze0V8YAZFGt+5dDZKYP
+         0h4o6PKIDJdHknhhGdTSgy5KuiPgsBjsNYBDegHmosMY7HpI9D0B+5iIBo3ryryyiwBh
+         Gok+ONad93h/O3u4Y/supq2qK4ROQmcPkokc0V5Oawoun+IvQGzup+QZmnFAQ61MbvC+
+         77gg==
+X-Forwarded-Encrypted: i=1; AL+hErHfR/yP5r3Pjo+E6I7RvdSDJIdKi77KpGCN9EB4dtFUwau9gGOYKawU7N5qXG8m5QoovUsX59Jx5SMJ0qY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9nAiLS1S8jqu+apRPtyNoq5t2BWPLy/cdMlO6obilfAC7lqKO/
+	KnXk/xav1eWxkVLObmSWPlr+ggUuQBbEZflWQ3j1zBLdaCxkh6g1CaqNwZjv8N2RTmEPgUg9lcl
+	NZXZkKed/wuU2li4EdzaP6wPXP85by5Vt6irJlYLn
+X-Gm-Gg: AZFdTZdIM80pFIJdFou74NjQPQPw2xcWgSZypbZy9G8o5uK/XQsCKMxfX/lEN1YtWjk
+	O3ep9hIo32FtHLwYJ55KRXtACNGEfhInzGRMA3AHd88XruEizjSHI7r0SnVGkJcgQ3simu5NgoB
+	p5as4RDEPyGrIeFrmADVNSySc7lx9i27rqcbZh2lNIzLrX//deCMPYqxgBC8dBlmXYdkPO8or7y
+	cluT7iMWbREaI8RCfmjWfRpA2/TzqaGlMbHDWpWQm+1Ip8CyBAu5cW2l00L2QPRRyapXLsXOmpg
+	JPytWa6dDeAr75U4VSuLZmUBCe5TOB/3auDHkfCONztjDkrzI0FiCw4iuNaGrluPaQQzJC7RhBA
+	jcSpfafql0686YgnQNo5BpUtEiZ8J9fiV9KqEcHDtUtMPRODS0JLerdkhu7C/ItQC8s8P4MU9cp
+	8pI0ILJxHPLezN
+X-Received: by 2002:a05:6000:470c:b0:4a6:ad0e:6cd4 with SMTP id
+ ffacd0b85a97d-4abb759dd4dmr79704656f8f.48.1796286008512; Thu, 03 Dec 2026
+ 00:20:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,87 +105,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
+References: <20261203032206.1039135-1-poilandgginchi@gmail.com>
+In-Reply-To: <20261203032206.1039135-1-poilandgginchi@gmail.com>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Thu, 3 Dec 2026 09:19:56 +0100
+X-Gm-Features: Aa3M54r6FfohZ0gZo-1d1eu9YSfZ_6Jg9qYTxCi4dZcIBvU3XUvE8cTsVw_wsmg
+Message-ID: <CAH5fLgjDuAi6-QQ9q9X20oKZdOPr_j71Ncnzpyzmk+dY2jhbxQ@mail.gmail.com>
+Subject: Re: [PATCH v4] rust_binder: unregister shrinker if binderfs
+ initialization fails
+To: Poil Zero <poilandgginchi@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+	Carlos Llamas <cmllamas@google.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> At 2026-12-02 17:30:05, "Lee Jones" <lee@kernel.org> wrote:
-> >Four IRQ lines share each 32-bit EXTI mux register in SYSCFG, and on
-> >heterogeneous multi-core SoCs (such as STM32MP1) those registers are
-> >shared with a remote coprocessor.  While stm32_gpio_domain_alloc()
-> >serialises regmap_field_write(pctl->irqmux[...]) with both
-> >pctl->irqmux_lock and pctl->hwlock, stm32_pinctrl_restore_gpio_regs()
-> >updates pctl->irqmux[offset] during resume without acquiring either
-> >lock, risking a read-modify-write race with the coprocessor.
-> >
-> >Acquire pctl->irqmux_lock and pctl->hwlock around the irqmux register
-> >restore in stm32_pinctrl_restore_gpio_regs().
-> >
-> >Fixes: e2f3cf18c3e2 ("pinctrl: stm32: add suspend/resume management")
-> >Closes: https://sashiko.dev/#/bug/linux-f428a25e-342d-4e81-bdba-0948cff6c22d
-> >Cc: stable@vger.kernel.org
-> >Signed-off-by: Lee Jones <lee@kernel.org>
-> >---
-> > drivers/pinctrl/stm32/pinctrl-stm32.c | 20 +++++++++++++++++++-
-> > 1 file changed, 19 insertions(+), 1 deletion(-)
-> >
-> >diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-> >index 01c8a646d9a0..897da5fafaf4 100644
-> >--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-> >+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-> >@@ -2094,9 +2094,27 @@ static int __maybe_unused stm32_pinctrl_restore_gpio_regs(
-> > 			return ret;
-> > 	}
-> > 
-> >-	if (pin_is_irq)
-> >+	if (pin_is_irq) {
-> >+		unsigned long flags;
-> >+
-> >+		spin_lock_irqsave(&pctl->irqmux_lock, flags);
-> >+		if (pctl->hwlock) {
-> >+			ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
-> >+							    HWSPNLCK_TIMEOUT_MS);
-> >+			if (ret) {
-> >+				dev_err(pctl->dev, "Can't get hwspinlock\n");
-> >+				spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
-> >+				return ret;
-> >+			}
-> >+		}
-> >+
-> > 		regmap_field_write(pctl->irqmux[offset], bank->bank_ioport_nr);
-> > 
-> >+		if (pctl->hwlock)
-> >+			hwspin_unlock_in_atomic(pctl->hwlock);
-> >+		spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
-> >+	}
-> >+
-> > 	return 0;
-> > }
-> > 
-> >-- 
-> 
-> Hi Lee,
-> 
-> Can we do this without holding `&pctl->irqmux_lock` ? since `pctl->irqmux_map` is not touched.
+On Thu, Dec 3, 2026 at 4:23=E2=80=AFAM Poil Zero <poilandgginchi@gmail.com>=
+ wrote:
+>
+> BinderModule::init() registers the Binder shrinker before initializing
+> binderfs. If init_rust_binderfs() fails, the driver returns an error
+> but leaves the shrinker registered and its list_lru allocated.
+>
+> Unregister the shrinker on this error path before destroying its
+> list_lru so that active reclaim callbacks finish before teardown.
+> Return the original binderfs error.
+>
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
 
-No, I don't think so.  For two reasons.
+I think it'd make sense to also update the safety comment on the
+shrinker's new() method to say that the shrinker must not have been
+unregistered. Or just make unregister() unsafe.
 
-1. hwspin_lock_timeout_in_atomic() and hwspin_unlock_in_atomic() do not
-acquire the 'hwlock->lock' and do not disable preemption or interrupts
-themselves.  As their name implies, they require the caller to already
-be in an atomic context so that the CPU cannot be preempted or
-interrupted whilst holding the hardware spinlock (which could otherwise
-stall the remote coprocessor past timeout).
-
-2. In stm32_gpio_domain_alloc(), 'pctl->irqmux_lock' is the local lock
-used to serialise CPUs on the Linux side before acquiring 'pctl->hwlock'
-and calling regmap_field_write().  Acquiring 'pctl->irqmux_lock' here
-maintains the exact same locking strategy and prevents two local CPUs
-from racing on the same 'pctl->hwlock' without its internal spinlock.
-
-> Reviewed-by: Ju Nan <junan76@163.com>
-
-Thank you.
-
--- 
-Lee Jones
+Alice
