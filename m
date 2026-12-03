@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302283;
-	b=BRRJCuaWxouN327j8QSX4yb/55efFswSbvMbYulWYP881c0enun4TSOABt67TaSRvhIM
-	 Ac0iOuf5pIPPuzD5P1lP+xQnhFLTIdDwbGhgYKZzPXCXS6Z6YWzDJK2yB4KKpXn3Bxwdh
-	 EfnSm3v1jGfh6o5lOsceybmlEdlWXN+73XcgWUiwEV5hVjnU3Og30S9e36cGOFT5avtEb
-	 s5hZd/kKlJMGH8xFGachY3VuUO1+hBaYl4QK2dNGmJZHFG43jc8FBtX0CK8I2TB+Hube+
-	 dVo8vkPIN9bVEvbcLKjHK1yNQOo4BJfqVSEV+6baK6xyucKPBHQ4SKNMNvUsfonzmEQ==
+	t=1796302288;
+	b=FgxyPsrR5Wedj+nzG2uw+2pvBMVZA757Vs2Zd3k4Vx0B893EVIP2Ch94hr0xv2uaPO3/
+	 3MHBsShi3daD2GjsMoBx9YAeHfhc3dkAymAqfel++Sdx3sehqP+CAkmF021XfXT6AK+nb
+	 lyMhkbshnLQSULGRZ+Ni4TgyRUqbFnIgn2/FVIbYpxYqowS0pp0FCcwdcAQDP6vEC3oOK
+	 ZYJthyzrEPfJOhdFNENOwSsU+PkU1wm7wKaF7P4HiE14jm+4s4m3tZQ5aiSFivvQEU4aZ
+	 a6+t1rRrnrsMXJIxzBSuC9ajpSIHdgyUJPIt1tIu3ySXof2yDRuyubqOl9+bHtwy3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NGK0h65GIxqTRBVTPQD3WbqZHz8bthgOGfYxP0HDRBc=;
-	b=4cZkGqnkS3qC6MwSM3dFRxdiyzsvZODn3096tDQ48XXiJapgovYfWWYHrrCYBB3H4sLr
-	 2XDyXjWDZ8899x0xI69nxtJpg6djHVdpvRQ08SepeW7egmNoGUF3+dO4+HVTW0x42VhRV
-	 sRXwbdkn0s2ZmL51fT0GfIRCigJHbyefEJQlwDrz0hWuyCcvI422c23T6wNBeMGc/XTZw
-	 U18+haZskHpcwPWWQLE7Zd4Mr9fy8lXXT6awDcWmaqoKsktrb43bVEEXm0wWY4ItwlxhW
-	 bRvLuqvYCoEkoVYQWYk3GtGS2VJj2dIvkppalJBV1aTjWx0mnZUuyP19S+SBezujacg==
+	bh=FAPXjYvraGHKIqrvvBIRv5B3odhK+DGpR2mOwTLQkwQ=;
+	b=o/8mz+HkdKVasUQfvjTZajMzc6auvPs96hVoWviz5lRD8XM8XEpc5pCGhFxkCpC/cumo
+	 9DgkXftrI1JZrOP8Icf8bwYPs925O3FIVZS0zUDR85KnRROESe6TVSjomnKEpeMEK1/Wg
+	 MuXV649fmR2LkhdQEjMnqvrez0ZkkSSDuzRZzcCVyuAhdZCEaqcgUH7miRpqsYjyaHlHA
+	 zAjtvVyjI2mLUVDNLP0XM491MrVUyHsJ9whBvLmfVkEsCrURvVJp+XB5OrRu8umIgiwi4
+	 NvxU5cavAywee4xc8inMjUh23EobDykWaVcTHS0QFaDgSzMWaz0iATio83SAckem1BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF4ZATAX;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2QHMZRR;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62A2606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A62A2606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3A1606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:51:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE3A1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF4ZATAX
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so117941845e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:51:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2QHMZRR
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so148248255e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:51:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302281; x=1796907081; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796302286; x=1796907086; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NGK0h65GIxqTRBVTPQD3WbqZHz8bthgOGfYxP0HDRBc=;
-        b=TF4ZATAXQOfeA/w7h7ANHTmuW26jgzsXGGzlGWtlucIdkkHKBTU5qVoefN7v9Ev8gV
-         IvuuYdi4JXz6VUvkq0q/2XAegZpYNGcsWzcl1tHo3qz+FqI108rhIbUZo89j7nrRV4zN
-         KRGm3EiW64F759lvrnerjmrpYAoypDyADFBh/FcFsVNnTtTKYX/baHVvmSzwOS0fPtDi
-         j0cVn3N2seD6TMTyaFOVYAyYfKXmpFwDKAU42CpsRKoU9sLJKa0iYqvgvrTNePAoUCQ0
-         AqPmPh0orngypWq0h60PtX6XJ0+Ni4ry7agjKtIYSi+vddDhZ/EX0OSOQwi1q2Fu8knF
-         rDkQ==
+        bh=FAPXjYvraGHKIqrvvBIRv5B3odhK+DGpR2mOwTLQkwQ=;
+        b=L2QHMZRRYFS5RezxvU3Ib3G+75efZPy0A19D0bHj8TDIStEZYQMTZlCFezcrB5QrOF
+         U3Da0hQ4vvEncdmgK42Ccy7y/4GX/5C1ICElyWR7PLrs1YXtrE3CzAxoCuxnNIR40cFd
+         0E6wEC6/MTDGYFcAUxNfkqfeMLzam7HFGpruQzjgGbXZEhy9ePJSNV09n0XCKTBUc2Wy
+         A5rtR8FXSvATC3KwgOBLfOP39Hwxivbdsq3k3+plYZS1rW3HJfnhyky86W2snah7F//p
+         KbRA+mBmjynd22+pDqiqFllwQqwrNTv28OUY7o/PwYxZxA7GqZZbo85//d4EOA44odhX
+         LRjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302281; x=1796907081;
+        d=1e100.net; s=20260707; t=1796302286; x=1796907086;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NGK0h65GIxqTRBVTPQD3WbqZHz8bthgOGfYxP0HDRBc=;
-        b=mHh7GRDMg8hL+v8a5vytbb9CAD8WgzFan2Z5i+Sb1D+f7/mjtvERd1SfPqJ7BbTss5
-         Nb/N3iAMJosTasXWsxsp26NopvqKlo1MwmDb0aK7Z2Oo8JA/VLdIwK43srBEdOKEyltq
-         tu2FTwVe0pecDaZ16ZWrGpE1lf02Gs+VEF61oSOTg9mPIzJRoyVQfBOqExylqm1C9X78
-         X42IMbJDB97AyvKnBpu4iWsa0LvO6PCWqncVaGJPalTUE4AuQVL8AcWDXYlBjCJNVLjE
-         o81+eMuriqAIBHQVAWqr38qtUP8QC9OUlDL12MBNENScW+bn8SzDRL1ViyYWLIZdJ11t
-         FyqA==
-X-Forwarded-Encrypted: i=1; AL+hErFi93AZFqgdFNio2vJc9C99m3wsuIB1SuPEjR+U5ktjAdp1BygoHz07rNYL9OU5EU6QKYazKXlhoeM32q4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jjrqjSHHlko04ayCd3fKEVNusknZslqX39EUEiVpzpIpY6f1J
-	P+H6dWLSp9Q3ItZuGRiSt5lZ8lwUjchLZmjfx3cJ6wBZkdt2qPdb3SHBmXyDgZls4COmcA+i
-X-Gm-Gg: AZFdTZfe8RGSFPS+UgZwXtYh5Yw2Ir8BZYBmbZnPPU12j2tKxzZYRq41RVAWaUax9cq
-	ugm35e+TZ4ZjCEEBRgNc9a1wTEBsKKK1Wwd6K74IY/Vl3kk4tOxRiUKMgv3UQabQfInxFlq+i+P
-	ulpssEiXGw+dqyQhaojp6Bjs05FliQvJVHgcPyttGgYsHZT61NMkWSNvEugVa0rYzr9LNaP7vyr
-	xl8z4LmpoDYKpk1KI1ulWGQwBH7EV+cChIGdsr3bJypp7PVc0NcK+9KKD5pBfuaPCrtX5VfOe4O
-	XFO+o8IHNpFg453sLF4dvjJbIL9migVtKR1z7Jm1bi38pKi4zMXIZoniCDd0fS4ZqsR5IkewSAC
-	Z+Tnd34VgosonPneVIQZy3LCLJsfO3EUVOMdXMn4LYaMNDs3PaN/fSBx8aNLhg3/h7o6zcgu5zB
-	ahkcdqO2fY7xwudAOQtIiGskvq+Hy7FCW3ijKhcU8sQElpummVyileqlwlVNqKPXX+pNa/f7hiu
-	pLKdfFNF3Pd8U9gxm/TR7Ss+Q3YWkEaoMMQQs7GJld9OulCpTH85CHA2VZTFzI/3h/celD4TIB1
-	wQ9I6Pl0+C5EXMUZz7YWgZlxJIFIa5RkTWRa8heI+H26SfpHtiS2Mf05P4/Cmb6YetGrVIXf
-X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr850764005e9.33.1796302280851;
-        Thu, 03 Dec 2026 04:51:20 -0800 (PST)
+        bh=FAPXjYvraGHKIqrvvBIRv5B3odhK+DGpR2mOwTLQkwQ=;
+        b=lRjsYd2v8+iwfUl/SWDxfOpnRIDHzXAnEMxRG/8vdDDvR4L6K57cXL8CmxAFCjiJq9
+         7qOP3vUxUy9TFj9EwgO9ez7yZYrZP7EcPxZ1o3pRPk1zve16G79AzvmdmrpvlcOnCXuL
+         G3Ij2Kobw0rblgLXTU80m3pu116YLm/yEuOOnFnr70HfzZ5sYJ5IzM2KWP47bwC+72GU
+         V+MAQBZsRpXOaJJLH8GZ+mH7Q1Db7nF/fEI2Qado/2sO7KmH1XTDlHKtBpgEbNyKzH8a
+         aDklfp/wXbwzSKDYyNadHr383OpPWFPsBLC3ukajsA5a3rWJu7d2dB5q3pPGYFQG8oat
+         D6rw==
+X-Forwarded-Encrypted: i=1; AL+hErFBAhW5rEvNoaufKWvGSrp/i9w7hZDPzIwam7GuMqxO48jH9kYDxGMKs8+Uy3LRibvPbpZha2giIsxeYnM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cHgYcEigv3KepmGgC5UEcESV9FKoRhraVZ6lMeowO3elCB7E7
+	6bB+ROe+uAlKEnr9B0i/+zArQZ41z6UnuL/a3qbuFbOGi3xUSDkXMg4R
+X-Gm-Gg: AZFdTZfEDt/OaEWJnu1g16v4CnDC/wu9fDTTXTRuqxXkSMsLdM75S7Q50JKWcAqShhb
+	GilRE6ri3xdoa8CRMlE4YbgrAtsseACmQRwMxMeLtis6Q/j4RbLJ05hVYY7f3IU8ovmkRcD7Rw6
+	96g7kyC93oaOCv82HEHH03rd17pNOGHYj7JDTP2oCFwFhvyi+HfhS4g4X7khhFMBBsEK9OHoSOb
+	cmkIxEMrJYwbHqDvUfbuHVES7jJpin+KLEhLM4r/O0FqHKqv9mYFsS8I+29qdBzy/Q+7UWz/47k
+	lEn/LltvH/E0YrTIi2LFJfvb+89I4kZRgZJvdUMcXb/hckc785vVD5oeoOutLlrZ03k2Hx/EhbN
+	RchstdtiC3nB8zqlgq1+DJ3kXPs0oHM8dl1Vttv+kMVFn4x48YgoAUL4LMKtZv51MRM2gQ4Yhzc
+	Rx8NrrQ89zG/7lywLNPJCziPQt9c8YvSh5esPA79W9hIJ6nB5uah2yRkaB0apKyWtJpRKlKa+kH
+	cQ3j+OMXpP4mlk8acp4h9WOML7Me+mxwP95QypYzZJDpu3nN7H0aT8PJz7Gucv/ofmhYO0SgHPx
+	m2oUItdeGulnJeWXjR9YlDZn0gbbwuLBl7RJXjYNtD8VvBiQBk88/64xCuctwzWzhcQk3ZqeAj4
+	UBdLgbNdSRjhOlavYvQ==
+X-Received: by 2002:a05:600c:5306:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bb887ca0bamr763659305e9.3.1796302286321;
+        Thu, 03 Dec 2026 04:51:26 -0800 (PST)
 Received: from ahmad-HP-ZBook-17-G3 ([185.224.3.16])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm76430275e9.3.2026.12.03.04.51.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm76430275e9.3.2026.12.03.04.51.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:51:20 -0800 (PST)
+        Thu, 03 Dec 2026 04:51:25 -0800 (PST)
 From: ahmad baghereslami <ahmad.b1995@gmail.com>
 To: dmitry.torokhov@gmail.com
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	ahmad baghereslami <ahmad.b1995@gmail.com>
-Subject: [PATCH 1/2] Input: synaptics-rmi4 - support the LEDs of function $30
-Date: Thu,  3 Dec 2026 16:20:44 +0330
-Message-ID: <1fa0ea288e9a119c8a1add0e46885d92deff2574.1796302238.git.ahmad.b1995@gmail.com>
+Subject: [PATCH 2/2] Input: synaptics - enable SMBus for HP ZBook 17 G3
+Date: Thu,  3 Dec 2026 16:20:45 +0330
+Message-ID: <223fcc5db06a1f50833790b60f7715024c94f75c.1796302238.git.ahmad.b1995@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796302238.git.ahmad.b1995@gmail.com>
 References: <cover.1796302238.git.ahmad.b1995@gmail.com>
@@ -100,201 +101,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Function $30 can drive LEDs: query 0 says whether it has any, control 0
-selects which of its GPIO/LED pins are LEDs (all of them when the
-function has no GPIOs), a bit per pin in control 4 turns the LED on that
-pin on, and control 6 holds a brightness byte per pin. rmi_f30 already
-works out where these registers are, but does nothing with the LEDs.
+The touchpad on the HP ZBook 17 G3 (PNP: SYN3040 SYN0100 SYN0002
+PNP0f13, board id 2706, fw id 2017334) reports that it supports
+InterTouch, and the kernel suggests reporting it:
 
-Register an LED class device for each LED pin, named
-"rmi4-XX.fn30::ledN" after the pin. Setting the brightness writes it to
-control 6 and sets the pin's bit in control 4, and brightness 0 clears
-that bit. The values are kept in ctrl_regs, so rmi_f30_config() puts
-them back after a reset; a mutex keeps the two from interleaving. A
-pin's LED starts with the brightness in control 6 if its bit in control
-4 is already set.
+  psmouse serio3: synaptics: Your touchpad (PNP: SYN3040 SYN0100 SYN0002
+  PNP0f13) says it can support a different bus. If i2c-hid and hid-rmi
+  are not used, you might want to try setting psmouse.synaptics_intertouch
+  to 1 and report this to linux-input@vger.kernel.org.
 
-The Synaptics TM2706-002 touchpad of the HP ZBook 17 G3 has an LED in
-its top left corner that HP's Windows driver lights while the touchpad
-is disabled. It is pin 3 of four, with the control registers at 0x55 on
-page 1, and HP's driver uses brightness 0x0b.
+With psmouse.synaptics_intertouch=1 it binds over SMBus as
+"Synaptics TM2706-002" through rmi4_smbus (i2c-i801). Pointer motion,
+tapping, the physical buttons, two-finger scrolling and the pointing stick
+with its three buttons all work, as they do over PS/2, and the LED in
+the top left corner of the touchpad is available through rmi_f30.
 
-Tested on an HP ZBook 17 G3 over SMBus with Ubuntu's 7.0.0 kernel: the
-firmware leaves the LED off with brightness 0x05; brightness 1 lights it
-dimly and 11, 40 and 255 brightly, 0 turns it off; the LED goes off when
-the driver unbinds, and comes back after reloading the driver and after
-suspend and resume. The touchpad and the pointing stick keep working.
+Over SMBus the touchpad's reports no longer pass through the embedded
+controller, which turns the keyboard backlight back on when it sees PS/2
+input after the backlight timed out; touching the touchpad no longer
+does that, typing still does.
+
+Add its PNP ID to smbus_pnp_ids so it uses SMBus by default.
+
+Tested on an HP ZBook 17 G3 (BIOS N81 01.62) with Ubuntu's 7.0.0 kernel and
+psmouse.synaptics_intertouch=1.
 
 Assisted-by: LLM
 Signed-off-by: ahmad baghereslami <ahmad.b1995@gmail.com>
 ---
- drivers/input/rmi4/rmi_f30.c | 113 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 110 insertions(+), 3 deletions(-)
+ drivers/input/mouse/synaptics.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/input/rmi4/rmi_f30.c b/drivers/input/rmi4/rmi_f30.c
-index b2155c8e2..55428e9a9 100644
---- a/drivers/input/rmi4/rmi_f30.c
-+++ b/drivers/input/rmi4/rmi_f30.c
-@@ -6,6 +6,8 @@
- #include <linux/kernel.h>
- #include <linux/rmi.h>
- #include <linux/input.h>
-+#include <linux/leds.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include "rmi_driver.h"
- 
-@@ -54,6 +56,15 @@ struct rmi_f30_ctrl_data {
- 	u8 *regs;
- };
- 
-+struct f30_data;
-+
-+struct rmi_f30_led {
-+	struct led_classdev cdev;
-+	struct rmi_function *fn;
-+	struct f30_data *f30;
-+	unsigned int pin;
-+};
-+
- struct f30_data {
- 	/* Query Data */
- 	bool has_extended_pattern;
-@@ -71,6 +82,8 @@ struct f30_data {
- 	struct rmi_f30_ctrl_data ctrl[RMI_F30_CTRL_MAX_REG_BLOCKS];
- 	u8 ctrl_regs[RMI_F30_CTRL_REGS_MAX_SIZE];
- 	u32 ctrl_regs_size;
-+	/* Serializes LED updates of ctrl_regs with writing them back. */
-+	struct mutex ctrl_mutex;
- 
- 	u8 data_regs[RMI_F30_CTRL_MAX_BYTES];
- 	u16 *gpioled_key_map;
-@@ -182,8 +195,11 @@ static int rmi_f30_config(struct rmi_function *fn)
- 		drv->clear_irq_bits(fn->rmi_dev, fn->irq_mask);
- 	} else {
- 		/* Write Control Register values back to device */
--		error = rmi_write_block(fn->rmi_dev, fn->fd.control_base_addr,
--					f30->ctrl_regs, f30->ctrl_regs_size);
-+		scoped_guard(mutex, &f30->ctrl_mutex)
-+			error = rmi_write_block(fn->rmi_dev,
-+						fn->fd.control_base_addr,
-+						f30->ctrl_regs,
-+						f30->ctrl_regs_size);
- 		if (error) {
- 			dev_err(&fn->dev,
- 				"%s: Could not write control registers at 0x%x: %d\n",
-@@ -363,6 +379,92 @@ static int rmi_f30_initialize(struct rmi_function *fn, struct f30_data *f30)
- 	return 0;
- }
- 
-+/*
-+ * Control 4 has a bit per pin that turns the LED on that pin on, and
-+ * control 6 a byte per pin with the brightness of its LED. The values are
-+ * kept in ctrl_regs, which rmi_f30_config() writes back after a reset.
-+ */
-+static int rmi_f30_led_set(struct led_classdev *cdev,
-+			   enum led_brightness value)
-+{
-+	struct rmi_f30_led *led = container_of(cdev, struct rmi_f30_led, cdev);
-+	struct rmi_device *rmi_dev = led->fn->rmi_dev;
-+	struct rmi_f30_ctrl_data *on = &led->f30->ctrl[4];
-+	struct rmi_f30_ctrl_data *level = &led->f30->ctrl[6];
-+	unsigned int reg = led->pin >> 3;
-+	u8 mask = BIT(led->pin & 0x07);
-+	int error;
-+
-+	guard(mutex)(&led->f30->ctrl_mutex);
-+
-+	if (value) {
-+		error = rmi_write(rmi_dev, level->address + led->pin, value);
-+		if (error)
-+			return error;
-+
-+		level->regs[led->pin] = value;
-+		on->regs[reg] |= mask;
-+	} else {
-+		on->regs[reg] &= ~mask;
-+	}
-+
-+	return rmi_write(rmi_dev, on->address + reg, on->regs[reg]);
-+}
-+
-+static bool rmi_f30_is_led(struct f30_data *f30, unsigned int pin)
-+{
-+	/* Without GPIOs there is no LED select register: all pins are LEDs. */
-+	if (!f30->has_gpio)
-+		return true;
-+
-+	return f30->ctrl[0].regs[pin >> 3] & BIT(pin & 0x07);
-+}
-+
-+static int rmi_f30_register_leds(struct rmi_function *fn, struct f30_data *f30)
-+{
-+	struct rmi_f30_led *led;
-+	unsigned int pin;
-+	int error;
-+
-+	if (!IS_REACHABLE(CONFIG_LEDS_CLASS) || !f30->has_led)
-+		return 0;
-+
-+	for (pin = 0; pin < f30->gpioled_count; pin++) {
-+		if (!rmi_f30_is_led(f30, pin))
-+			continue;
-+
-+		led = devm_kzalloc(&fn->dev, sizeof(*led), GFP_KERNEL);
-+		if (!led)
-+			return -ENOMEM;
-+
-+		led->fn = fn;
-+		led->f30 = f30;
-+		led->pin = pin;
-+		led->cdev.name = devm_kasprintf(&fn->dev, GFP_KERNEL, "%s::led%u",
-+						dev_name(&fn->dev), pin);
-+		if (!led->cdev.name)
-+			return -ENOMEM;
-+
-+		led->cdev.max_brightness = U8_MAX;
-+		led->cdev.brightness_set_blocking = rmi_f30_led_set;
-+		if (f30->ctrl[4].regs[pin >> 3] & BIT(pin & 0x07))
-+			led->cdev.brightness = f30->ctrl[6].regs[pin];
-+
-+		rmi_dbg(RMI_DEBUG_FN, &fn->dev,
-+			"%s: LED on pin %u, on %#x, brightness %#x\n", __func__,
-+			pin, f30->ctrl[4].regs[pin >> 3], f30->ctrl[6].regs[pin]);
-+
-+		error = devm_led_classdev_register(&fn->dev, &led->cdev);
-+		if (error) {
-+			dev_err(&fn->dev, "Failed to register LED %u: %d\n",
-+				pin, error);
-+			return error;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int rmi_f30_probe(struct rmi_function *fn)
- {
- 	struct rmi_device *rmi_dev = fn->rmi_dev;
-@@ -386,12 +488,17 @@ static int rmi_f30_probe(struct rmi_function *fn)
- 
- 	f30->input = drv_data->input;
- 
-+	error = devm_mutex_init(&fn->dev, &f30->ctrl_mutex);
-+	if (error)
-+		return error;
-+
- 	error = rmi_f30_initialize(fn, f30);
- 	if (error)
- 		return error;
- 
- 	dev_set_drvdata(&fn->dev, f30);
--	return 0;
-+
-+	return rmi_f30_register_leds(fn, f30);
- }
- 
- struct rmi_function_handler rmi_f30_handler = {
+diff --git a/drivers/input/mouse/synaptics.c b/drivers/input/mouse/synaptics.c
+index b007e642e..62765222a 100644
+--- a/drivers/input/mouse/synaptics.c
++++ b/drivers/input/mouse/synaptics.c
+@@ -198,6 +198,7 @@ static const char * const smbus_pnp_ids[] = {
+ 	"SYN1221", /* TUXEDO InfinityBook Pro 14 v5 */
+ 	"SYN3003", /* HP EliteBook 850 G1 */
+ 	"SYN3015", /* HP EliteBook 840 G2 */
++	"SYN3040", /* HP ZBook 17 G3 */
+ 	"SYN3052", /* HP EliteBook 840 G4 */
+ 	"SYN3221", /* HP 15-ay000 */
+ 	"SYN323d", /* HP Spectre X360 13-w013dx */
 -- 
 2.53.0
 
