@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272397;
-	b=iArSOhVsyr+zxdl7WywvoqksRsYA3p4SsSiU3Tn9StQ2PPbBuuUIAnbcJ1/g9dv2GDSc
-	 UOrlsaJBmbkiNubPIOUueMDZ/ZAtTyfozGF2l50aizASL5sHyzPQXF+x4zalybWmWFm8Y
-	 E04an7qimHQI2Srbi3/X1fh27LCmTdUmFlR6o3bbSvAzYd4KC7187KYc1es5ONE70LMjA
-	 SsdqtkXFE1eD03VDsOGA5vV9thuS0YlStYMXJQdZLx8N4ULeH5Up7onxMKp5VbI7bFIkb
-	 yrJcde6Wm1KFASxc1Nn0/mTWGEYxkEKku4cKW8PrfxgC/tRxRCW6rZVshBJCAAUKY8g==
+	t=1796272534;
+	b=f5FaX07O1gxugyoAELuG4/8KGEOz86WdPiVpz7C40G09857q7fpmK2qHECmizBnzN0IZ
+	 mKXhg+iWJA3VJiZUYCaE4BoO4+uGivV4XKvZ5/dZsE1lAzG89XNVDAFlQ/zkE7jl5RbdV
+	 965t9w3O3QoWTpMCs76rcpYmvchXjtR6Q54VO7s+Iq/mfnoL+Pq2CAAC/FkM8Bk0Ahv5S
+	 fmEF68mQ1JEZ8TRA4QFUTsUpX/UKcLPN53FVXFtAuGVhCiwFgVCP29mcVYmKv4PJ0RBSj
+	 ET/+TdcJgRX/0z/WjsZILw5+cKdWK4/eMHJZ7PxpWxrZr7QLlu9D09eIyvscRjccTJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272397;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lqJ2IISMlUrKLRWJ6F2jDQZnOkjao+w9i/91S1rHNNo=;
-	b=qxsIHvSW00IjM8nB8Wefl099kYITZ1XbaSKE7v3qpKJ1UY0Eu85IjBDh65fJxWZd95D5
-	 YjWR3kWdNZAwf7bKxLQQy/kYun/CSrE9N0McFoS5qptsk6CaFM2rM8BqBU8bznGia3YqV
-	 nVraFXyapnd8nIucUfd+wxum1WERsFDEvVEswZGxRhM20E5rWUsp5uNyaFsIfGj6VTDAs
-	 4rYvMnwV91mapx7of/JNrCSjbzK52oJOysOQymdaLTySY/tMKbadabTPQuUK4ay8vJnT5
-	 BRfwZHmlv1C2zGSReyY5wdSXyrBNXjStafEsU86x0NZwzPoa2JC6jlN4oBXw68QGZPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272534;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tRgs5HsJ/d7Un6arFQQPbXp3KfG4C6Rk6Mmxv1QFBcg=;
+	b=dw9B6cyNEjfPr+kiiGu2QoqmzV3YOno8ht9o4/FD3zue4fTwHOWSySG+DykpTKXvDBlv
+	 QXvc9q7PePZj7LFYnxwbIp8c+3MHbKhY6S8xRow9M7Y4AyhNT9T20h4Y3Fu4eHw0OZkQ2
+	 3ZSWExRY7gevWz9xQX0WVPY9mDMr2cKLeY5RLFWdhJJaCrVUAEMIa57L3JyBikwKzmgZa
+	 xhA6ZjgJKhQxIAhbsIiUVfw/7cQq33GU6xVDLUJu8lYHBnwE6wvZwIVYCLImLyuBg/0yB
+	 PnCNFLnkYy3Gjx2cEv0+S81WWNRrRNmAy6KligbWHjvXOCohXocmIssyFQYK65WqmPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf9pXAyk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Gl4suUhQ;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7AC606A332;
-	Thu,  3 Dec 2026 04:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACB7606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACB7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf9pXAyk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5721F000C1;
-	Thu,  3 Dec 2026 04:33:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272397;
-	bh=lqJ2IISMlUrKLRWJ6F2jDQZnOkjao+w9i/91S1rHNNo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Hf9pXAyk36rM+yCmnBO/aunn8IG96+Ldt7uYgC/F2ZMEgTa4D4F6bcIGGUOJd+J43
-	 VDKPXLZt6RoWtlsjwOhRJiJIdsC474pHUM5JSHyC5mCURjSkGpWKOFXXA1H6Z4A5OF
-	 T2TYVfq5snpZltHP+AwTQVncRnwuB2UIJlOoElsnB4UBpBh4XgmMP7UAwSoX8zWAIs
-	 AXRrEdLvcQ1oDPAWb+iFvbDLA42YUfmNLCnT/3SjJazWpjLyNvqo6sKN67jkM9i1Yo
-	 uc8faF4Uoz8Ky7dfVS97xRS/D89bFYHdEXJyjuF/kXwm+9z2uuYYTCzwL8NXrdH4Ac
-	 hSePNU41vHNfw==
-Subject: Re: [PATCH net-next v6 03/12] amt: key relay tunnels on a union
- amt_addr endpoint
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
- idosch@nvidia.com
-Date: Thu, 03 Dec 2026 04:33:16 +0000
-Message-ID: <179627239603.3146.14932561535978359931@kernel.org>
-In-Reply-To: <20261202043200.286260-4-omar@blockcast.net>
-References: <20261202043200.286260-4-omar@blockcast.net>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Gl4suUhQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796272528; bh=tRgs5HsJ/d7Un6arFQQPbXp3KfG4C6Rk6Mmxv1QFBcg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Gl4suUhQtPJtXuvVipE1qP3oaXHHgiaOzmMo1j98i0D7jnCwaV1TzLTx5cCe70ebD
+	 AiOM1vXH8ud5yvMv0Oett+XCM9Bu+7cwWKMrBwt7Hnc/4T7bReTupt/UMif8S+GLtN
+	 q2xxDWkRBuPFw25r613DOlwUeRcC8mfAhVVyEzqE=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 8DA3B8D8; Thu, 03 Dec 2026 12:35:26 +0800
+X-QQ-mid: xmsmtpt1796272526tj0f2yda5
+Message-ID: <tencent_B79ADDB1A5FD58D6E4639B9A7185C4EE2609@qq.com>
+X-QQ-XMAILINFO: NxF5De9alh3HU8uQt57ONrwMi1Lc4xwVbsHEnHfgY3OYf8dJbkVRSMDhSsZeil
+	 YcBkeJ/tvl5rz7RbIU9TlfLT3wglKBzgZTnB1VQhrciWxRg4du25bl+Mrl6pWU7z77+6Y7bXwePE
+	 J5zzkApGPws1lQKZwdL00GAaIe/DswPzmJgGYuRW9y7Rfn59ALnsQnjpO6QWbd4vGjfKMi9SJCF3
+	 rV94oqnlxH/tDytgyX5WpbZIJJMEg4WgHYin4WBQaZuTacV0XVsiry8AR0Hx53nPkbI3KAC1/nYX
+	 tlpyGfnZQE6kxdwd4RZjGKXo0OgHSVQZarkcyH5AbEUf47Pk9KdGXA1X0fm4XMabpY0Zi1s8yjGT
+	 7jtLQ7d+OhSfVV8ouIORx/Iq18hFVsWjOPN+F8uiYf40lvAshbfICWM7DAhu5jUUyenN7K72foVt
+	 IGiTqCQEtG6H1w70pVhfMlI2Po0/zOZlwvnFyF1kVMTx1Bl1knk5gjYLjTqAq5pmL+WIxLSRfy44
+	 ssOL5lRSqi2eN0MC7s6jgltPSKltRuhy/574kCA6AnQDC2/k9YLMl2476kfPvgBZVn7d87MaNc6H
+	 i1Rn24By5vOkRZOo5/6pMF2io0Hb0X2s1/vv0N/80vRHmkRK+P0L6V+Tt1FHgRBP3qgjW3JNr6CX
+	 k2GTF37qjTYsRaxf351ZHWP4eJnEgGfy0e0ceKTYfXOd2eUgdD78qBM5f5TAH/V8tJb0kQf/rjr+
+	 l5pWBYKqjMlagTLT9tfZsfII9n61Y+YGflXgVeXMnZ0tX5Am6uRNv3+ZBKKGtNlMjEVP7a4yQc0W
+	 v3ePi0hjMaNE+ZxhvwqwRV4vvRXp2Z/YH7+ugn+chEdxOzrVpXXHhm/0oJHwZmIFu5dFY+3MIo3O
+	 H/u6lrn8qU8MXT3P12E2M7XFgxf9kas+lMrOU/uXgXbm3Piq6Il3Bh9bJXVvvHw/AV9z9fVo2UjZ
+	 Wh3t5+SX4JhGGq4Je9opcWc97FLcU4MDAmqVi4+Yvt9uVSxJdh8+msFvGDhE3tECVHzPHSZ3KTjE
+	 N5vnqlqyp1/sh8FkOzkCnGispz4wAsZUNtoO/guT5S6VqMH/vQcPvQeezlMlemCPTGAGl6b64UnC
+	 lsUh9+RpAlLlQSu+0=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Shuai Liu <847807867@qq.com>
+To: shaggy@kernel.org
+Cc: jfs-discussion@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	syzbot+a2748ba908c108e7e525@syzkaller.appspotmail.com,
+	yogeshgaur.83@gmail.com,
+	Shuai Liu <847807867@qq.com>
+Subject: [PATCH] jfs: fix out-of-bounds write in jfs_readdir() with multibyte names
+Date: Thu,  3 Dec 2026 12:35:25 +0800
+X-OQ-MSGID: <20261203043525.231440-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6ac3be67.34119e79.2f92f3.0035.GAE@google.com>
+References: <6ac3be67.34119e79.2f92f3.0035.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,95 +83,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+jfs_readdir() converts each on-disk UTF-16 name into a struct jfs_dirent
+in a PAGE_SIZE buffer and only fills the next entry when it believes it
+fits:
 
-Low priority / nit picks for your consideration:
+	if (((long) jfs_dirent + d->namlen + 1) >
+	    ((long)dirent_buf + PAGE_SIZE)) {
 
-- [Low] The commit message's reason for the IPv6 per-source tunnel cap is
-  wrong, so the trade-off it describes is misjudged.
+The check undercounts twice.  The name is written at jfs_dirent->name,
+past the 14-byte header, not at jfs_dirent.  And d->namlen counts UTF-16
+units, while jfs_strfromUCS_le() lets codepage->uni2char() emit up to
+NLS_MAX_CHARSET_SIZE bytes per unit; with iocharset=utf8 a non-ASCII
+unit takes two or three bytes.  An entry that passes the check can thus
+be written past the end of the buffer, which KASAN reports as a
+slab-out-of-bounds write in utf32_to_utf8():
 
---
+  BUG: KASAN: slab-out-of-bounds in utf32_to_utf8+0x24d/0x3d0 fs/nls/nls_base.c:111
+  Write of size 1 at addr ffff888039ad7000 by task syz-executor304/5946
+   utf32_to_utf8+0x24d/0x3d0 fs/nls/nls_base.c:111
+   uni2char+0x35/0xa0 fs/nls/nls_utf8.c:21
+   jfs_strfromUCS_le+0xd2/0x3d0 fs/jfs/jfs_unicode.c:31
+   jfs_readdir+0x16fd/0x33f0 fs/jfs/jfs_dtree.c:2984
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
 
-amt: key relay tunnels on a union amt_addr endpoint
+Check against the worst case instead: the name starts at
+jfs_dirent->name and each unit can take NLS_MAX_CHARSET_SIZE bytes.
+The largest entry is 255 * NLS_MAX_CHARSET_SIZE +
+sizeof(struct jfs_dirent) bytes, so an empty buffer always takes at
+least one entry and readdir keeps making progress.
 
-This commit changes the relay tunnel key from a __be32 IPv4 address to a
-union amt_addr, so that an IPv6 outer source can be stored and compared in
-full. It replaces siphash_3u32() for the Update MAC with amt_relay_mac().
-It also makes the per-source tunnel cap count an IPv6 /64 instead of a
-single address, via amt_same_source().
+Two fixes for this bug were posted
+(https://lore.kernel.org/all/20261006072656.11800-1-kartikey406@gmail.com/
+and
+https://lore.kernel.org/all/20261006124112.1703-1-yogeshgaur.83@gmail.com/)
+but received no maintainer response in over two months and the bug is
+still reproducing.  The buffer-fit check follows Yogesh's patch, which
+anchors the bound at jfs_dirent->name.
 
-> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index e3c69ebf78f20..bfdce6897f7cd 100644
-> --- a/drivers/net/amt.c
-> +++ b/drivers/net/amt.c
+Verified with the syzbot C reproducer under QEMU with KASAN: the
+unpatched kernel reports slab-out-of-bounds in utf32_to_utf8 via
+jfs_readdir(), the patched kernel runs the same reproducer cleanly
+(two runs, no KASAN/Oops/WARNING).
 
-[ ... ]
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+a2748ba908c108e7e525@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a2748ba908c108e7e525
+Suggested-by: Yogesh Gaur <yogeshgaur.83@gmail.com>
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+ fs/jfs/jfs_dtree.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-> @@ -187,6 +210,19 @@ static bool amt_addr_equal(union amt_addr *a, union amt_addr *b)
->  	return !memcmp(a, b, sizeof(union amt_addr));
->  }
->  
-> +#define AMT_SRC_PREFIX6_LEN	8
-> +
-> +/* One source for the per-source tunnel cap: an IPv4 address or an IPv6
-> + * /64, so that one host cannot reach the cap from each of its addresses.
-> + */
-> +static bool amt_same_source(const struct amt_dev *amt,
-> +			    const union amt_addr *a, const union amt_addr *b)
-> +{
-> +	if (amt_v6(amt))
-> +		return !memcmp(&a->ip6, &b->ip6, AMT_SRC_PREFIX6_LEN);
-> +	return a->ip4 == b->ip4;
-> +}
-
-[Severity: Low]
-Is the premise behind this grouping accurate? The commit message says:
-
-  "one host normally owns a /64 and could otherwise hold the cap from
-  each of its addresses"
-
-A /64 is usually the size of one link, not one host. SLAAC gives every
-host on a LAN an address from the same /64. Many cloud subnets and VPS
-providers also put many hosts or customers in one /64.
-
-On an IPv6 relay, all gateways in such a /64 would share a single cap
-from amt_max_tunnels_per_src():
-
-	return clamp_t(u32, amt->max_tunnels / 8, 1,
-		       AMT_MAX_TUNNELS_PER_SRC);
-
-That cap can never go above 16, whatever max_tunnels is set to.
-
-Once that many tunnels exist in the /64, amt_request_handler() stops
-sending the Membership Query:
-
-	if (!have && (full || per_src >= amt_max_tunnels_per_src(amt)))
-		return true;
-
-and amt_tunnel_get_or_create() refuses to create a tunnel:
-
-	if (amt->nr_tunnels >= amt->max_tunnels ||
-	    per_src >= amt_max_tunnels_per_src(amt)) {
-
-Would every later gateway on that link then get no service? It also
-looks like one party in a shared /64 could use up the cap and lock out
-its /64 neighbours. That can't happen for IPv4 hosts that have separate
-public addresses.
-
-The commit message does say "Gateways in one /64 share the cap", but it
-treats this as the unusual case when it is probably the common one.
-
-This patch can't reach the path yet, because amt_v6() is still false. The
-behaviour stays the same once the later patch "amt: add netlink
-attributes for an IPv6 outer transport" makes amt_v6() reachable.
-
-Could the commit message rationale be corrected, or the /64 grouping be
-reconsidered?
-
-[ ... ]
-
+diff --git a/fs/jfs/jfs_dtree.c b/fs/jfs/jfs_dtree.c
+index 8ce6e4458cc25..7de2faf33ff99 100644
+--- a/fs/jfs/jfs_dtree.c
++++ b/fs/jfs/jfs_dtree.c
+@@ -2910,9 +2910,9 @@ int jfs_readdir(struct file *file, struct dir_context *ctx)
+ 
+ 			d = (struct ldtentry *) & p->slot[stbl[i]];
+ 
+-			if (((long) jfs_dirent + d->namlen + 1) >
+-			    ((long)dirent_buf + PAGE_SIZE)) {
+-				/* DBCS codepages could overrun dirent_buf */
++			if ((long)jfs_dirent->name +
++			    d->namlen * NLS_MAX_CHARSET_SIZE + 1 >
++			    (long)dirent_buf + PAGE_SIZE) {
+ 				index = i;
+ 				overflow = 1;
+ 				break;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202043200.286260-1-omar%40blockcast.net
+2.43.0
+
