@@ -1,65 +1,175 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.63
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284331;
-	b=uKYwL/85tSr1AiDqI+44WsgXOT5ahHVIJkQjf936iJZp3J7NJ+h8zSFubky6TggLbZrY
-	 LtNZuX+XzdH2WMBKhSlqAZ4O8OJHgPOjcKx2BowdToks2SGBu3q2X+GZdnfIvlkTDC1XO
-	 V3mVInrsEUnIemlE+X3zAP/K516+kgQY75yPdJcgGhUlcRHQEswF28JPcttHBpywgm41P
-	 /eIx3YqWNHc4ZyGCkt7GpYlGoDhhDFJcU6oRC/Llkf6MJ/FZ+2okYIEVJ+3F5JFuMSZYo
-	 KqXouATRFBB9SXOS8vQzTbUFf24xMb0kOs0MSxHoTUKh0Xq/uSGjoDihvkwBhDcyYPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284331;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=elKuqGhRPUKzjOypfsb1UiP7euSbeF4KLcfVnFYNG+M=;
-	b=KdQtU0UqjHlpnc7Ypb/ZbIU4wgzYkgjaeKSlvIYQK1IhHJnx72uflnm5e5VceP6XuTQX
-	 2HwJXiwmOEwE5NL0c1wGLa6Z6DQYRmixY45ibm9yhF9hBCY6hnzf5/PHkjgOJFnVym2cX
-	 CxGnLkSfcbb5uMlVNVEd2jIBpah30XOh7ObpzfK6eSQLsnCbfoSxIQEwTIaYW1W0tQbzH
-	 +svxzcJw08rlHJuxaGwY6eOXWMpVh2KeUBudNC/rtFsyuKqUc5na6/taeT28pavjzEhZX
-	 hOpP13tqjTwPyoUVH+HJvE2Do6jUET2TrUJ4yCtO16nZZ8kGS8tuEObp/xwyFMACLtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WV3wWQS/";
-	arc=none smtp.remote-ip=95.215.58.63
-Received: from mta1.migadu.com (out-63.mta1.migadu.com [95.215.58.63])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796284361;
+	b=as6zaMUz5SeA8Y9yTs1Aq8q4Vym3QyoIQ09CBwLH3eyBV8R+Q17c/tsxR3ZDR528X16G
+	 VlArBV6P3ImSatBCCdqUto76fqs1VsLIUisabxyhe0FW+YxRJ14iUH/wFaTgOAlZLxBkE
+	 IOUtQsK0wPaRI4sDmITDCQPZutFLNOCsUe/Zr2iP/K5rMof1o0cxoZnvKx8WEN7yzmKbW
+	 TsVAg2PDFSo/1io82iZF0o+x+FCnktzKq32UUjOhEBX1mFzoYn7h6T24M+z4vC1btHAcf
+	 sxfwL2+yO7Qy6F1zwr+qcu6nT3dT12BKOcXzvTJoh4e1+lWrG2j+5G0QXO6bqSGeLPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284361;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=3gW2uT3iqMGEbkHIUWi4jfAyAZpZxtOIl6q/JD/fcX0=;
+	b=qrPcGmH3xbVLAfH1p0eqHcgWGTgDno+/XRA1PnIAGAn0Futheoc5rbFvT4DNjctu+Lm8
+	 zBTXcwLt2/w1Cl5cIYTkllgc8jhDkQGp45YhMZIydDg50jWZsJ2RR+rk1xSypjlYP/uOe
+	 2q4AjA+p/MKaEfMYeRPMnRI2zun3wSrYhycyF2uaYMZtXxp2jrp9ZPuH6eH+9qPgNiTkj
+	 NwytoZVOhwTboMdgLa3222y+rlc8j+on2x7Lpbbv6Mt5/VXjbVJYMfhfkEEFFlNysEdmx
+	 DERTjJabj923+Zj/qFPWROzwygn1twj0lLRtzyth6bOfKQbozcfsbf56NGOwQm7I+bg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VPuNO1CU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C3F606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C3F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9D0606A32C;
+	Thu,  3 Dec 2026 07:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF9D0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WV3wWQS/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bFPTo9IhJsBPZVzMB08LOhwAq04a4yN5DDn/MsvxvKU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796284327; v=1; x=1796889127;
- b=WV3wWQS/93UL++GD8pwoT8aE/YpKwKFf81yTzFFHBVKhNBwIP+pl0YiMFFdJih2UmynyIJ87
- lcSbR/dVzOwwdYbcGv063jD8o9hHY27wLhLMPqvwdj0/Pepx0THBaPSGmoFvzARnz9zk6wT/hR6
- o8pRRanBAjjdM/qLkb217X2Y=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 9592dc38a39154d5;
-	Thu, 03 Dec 2026 07:52:06 +0000
-X-Mizu-Trace-ID: 9592dc38a39154d5
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 15:51:59 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
-	jiangjiehua1@huawei.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
- broadcast mode"
-Message-ID: <axEe43xZ6oilYqtp@fedora>
-References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
- <179627939130.3146.1019948269668529702@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VPuNO1CU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796284360; x=1827820360;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=3gW2uT3iqMGEbkHIUWi4jfAyAZpZxtOIl6q/JD/fcX0=;
+  b=VPuNO1CUYNFMhzQJoe1WEN0Ig46S6K3Iv7OtC70RVvdgPkBuoO8kDUMv
+   /2DDJC75/ZlypS0QdJTBA35MbWcqgq/K9PM5RZjikiTWkrmAiG2XFc8pr
+   d43BkbJj2hD3jlBSz9uFwEHRQ8tdl9WhVpsBPqcLY1By99UGOBFKzn+TD
+   VjMfo3Bkvnc7/eqjeBBDOx0CDciND1tGRhabcstZ1P7pGle0jtKf43qbC
+   ms12XONlLUFg/YQc/oJUfYbl6u2IG4WxEYyWalY5i1JfgImXS7vlZu2do
+   PzTgwB+79MchhHnlD2pls/HvbposPTrtN3tWp/xCM8mPd//l6hQLo1ooV
+   w==;
+X-CSE-ConnectionGUID: VpnClGHoS+G+uDAAKVyHEg==
+X-CSE-MsgGUID: Pwip9nbJSsKXaxp37lIJ+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5246320"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5246320"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:52:03 -0800
+X-CSE-ConnectionGUID: 1+O5gdazRYybIEsdE/xS0g==
+X-CSE-MsgGUID: pfSBs5aKQ2KK28xm6u/KwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13988014"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:52:02 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 23:52:02 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 23:52:02 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.9) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 23:52:01 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XmS4xYQTlxNmaIMf5zNCbi0ClK/iz5s82mLuiKxAyh1r8hCpKVFeqQFu8KmHMTrAOHdBjbrtorU4LofWy205/MOzefwz/cf9dEI5q7EYOVvONDg3RYelc1eQqatIcZ0zvZYM+UeRaJJAbIX2i6zTapUH3Tfrxn/zD2nGthgztTRKnyuaJ2c3VSMxAKaIGegrwK8nIMiFKq1OwVL7GxkFIDoaE0FJdeDbywFdiLRXqs8PVZngRTskpbMg3TG2Vv+iTKV6dTyBrbsW2AiGHxerq1BdPgQ25KWjwFN/EUJCulLP5nhsDMBeHNJmUaxfZyBvaQDRQAm/trt+WlUgSvdDNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3gW2uT3iqMGEbkHIUWi4jfAyAZpZxtOIl6q/JD/fcX0=;
+ b=yBoC2mmnsG9Upv3mcJCEGhfP2uDPJ1BPCz3KDtYgR08X/cm15GtpfqbdkHMgp2YQ5dYVR/ZBVx1euE/B+EVuzEe0yfRW4W6PqqNMqJxRma7CheZYJ15TqiWwuOGTR0nDV70cpKBhFqoGx3wlU4UyB1bO/gCNWteKHnLVLx+jv9TR2TylZumWSX8Qnxw2p4rxhpVGon442+LTdJ/qzIP7LEDdQ4XuYQIkq+WbpoqKAelyBhgtKF0z44bgYrOm+jcGw7aL9MbYzj7Ru2rHx9uTcGsP+b5V5WZEdGZZ/7WjBHKpSO9FatHk8/wqYtyeO6a4/Y15VbcnRJY7eYG+CHFceQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by CH3PR11MB8773.namprd11.prod.outlook.com (2603:10b6:610:1cb::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 07:51:58 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 07:51:57 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Peiyang He <peiyang_he@smail.nju.edu.cn>, "jgg@ziepe.ca" <jgg@ziepe.ca>
+CC: "robin.murphy@arm.com" <robin.murphy@arm.com>, "will@kernel.org"
+	<will@kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"joro@8bytes.org" <joro@8bytes.org>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] iommufd/selftest: Fix UAF in
+ iommufd_test_pasid_check_hwpt
+Thread-Topic: [PATCH] iommufd/selftest: Fix UAF in
+ iommufd_test_pasid_check_hwpt
+Thread-Index: AQHdgjnr2AiaZdbst06hR4aX7Tlrx7dK8cPA
+Date: Thu, 3 Dec 2026 07:51:57 +0000
+Message-ID: <CO1PR11MB483540F3F686D7B18BBD6E7E8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <F41D7341E306F6F5+20261202084740.2071261-1-peiyang_he@smail.nju.edu.cn>
+In-Reply-To: <F41D7341E306F6F5+20261202084740.2071261-1-peiyang_he@smail.nju.edu.cn>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|CH3PR11MB8773:EE_
+x-ms-office365-filtering-correlation-id: fc843667-4a90-4240-bd2d-08df51124e71
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|18002099003|22082099003|38070700021|10067099003|56012099006|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261009223027099003|11063799006;
+x-microsoft-antispam-message-info: VQ0diQHC1e4dtaXlVactdmWD/FguzJr95z1KUArvA3EmtG3hSPL7HJIXBE+2oGEWr2+7mB7IRA3pJPbPE0Fq0x4GVMcdQncO3hKN8XXSdCIDE2D4jGWhbMG/o2YPhhsnhvZYEY6d+BskmUkC4BrCLLQj9ojPemGg2Iyj+ax9lkR0GItG6WOWK+Osp91/HSYWuzYezWwqlNc+FJtICNd8+KgYS6utyKYICWL5JpEXa20q66Wgq9VUZB+eP/NbTZ2s6X52Ewr5g8o+pDgphuxFNYx7WogJjuWpBT43u3KHthWRyADxY/sxZ+2DLmVezx9GWK/okWylE99m/0hzkBOFzX6TiP+kaQ/Wsz4/+yWIuRe6PToOcZhfzGbuwZoZn1Jf5dTsJboOiIxM9Gxxps1t92mzOIEIGpUBgOb+hOWgsdNTtwksuiIRk7eqwedamd060Sq7Osc7/l8cLIlAD4ZmRRaXRfqUT+D8Qgoe45WHkdeR3CSXeyi2cZCNxtDCEXmteQLyRe5+xElCVwuNgmv2wPx+sBQNITkDg2jS5EzknEx3TZSlM5j5SGOBTDt2964bDGfMvQMhVeTep3DUw3Sl62H0VyZFpz3fq8oX//8JnnGEfV3s1PIlHgtULTIJQhaR41vonDW+AGv7/Yfh1pzybzuPbtIT8rXCo0t8/GsFClmLYknHlpUE6UUduyntcK+jq3MLQVLy6LD0dqVDR18vcshe9japZzqgEJsu6V2BPAg=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?qA2eYW71XSeZQ7C+7Yd1b72XuZYosy6ScF+MY3VhOxgj4MuRzSb7ibxsF9W2?=
+ =?us-ascii?Q?iLffr9ucn738d5OCRrg0Zb66mPBgOKfrG4zq7BF787fyy5aH6lyzyK00/Q+0?=
+ =?us-ascii?Q?5WFUCQ+xpMettswYbWrhANd4ozz2MJITUIKP7gHtXiUO117KZ8Cqug/C4Det?=
+ =?us-ascii?Q?jT4RpNR3sJNV8jKxjyPacybJGK2pCPhdBhGG55zNrLQPtsrRMDUTC8q8cv2A?=
+ =?us-ascii?Q?nIsUQmyscm1K6ZxexQi25sVDaLJhw3hzWwrfmodQvH8epvs1bT2lk0BwBzSF?=
+ =?us-ascii?Q?AzX///eWtgXn8m1B4ALUWoZCae1w7ctKcqXBepGDiCQkc22ZmQxZtsmo7efH?=
+ =?us-ascii?Q?GrgRXhMdu3JRUK2YGeAP1c2yrVLKcWtkTy/hniPLorN0O25Ezr43eHhKV8Sb?=
+ =?us-ascii?Q?SVhIDYa4zwnRrkNkpnGqFSMIVbq9Wgmx+6mSoLEUrzUVwPeItezLT/eM0QsB?=
+ =?us-ascii?Q?qQpdR83Nz9hzfmnGhKyJyzD6cbGy5HJkIZrOWrWNDXi8UkZStJjCQbhFcCQW?=
+ =?us-ascii?Q?3ri9w7kA5/tKb1cQDFHn4R/mVvgITHR+KLAbGfBuH9QKYrE8bL6sTrW/GE89?=
+ =?us-ascii?Q?cQCpfg5DzX30CNe2bssWgovwThNQhThwTMv4YbAsnZ0p8wnzQ/2YUro2hzTs?=
+ =?us-ascii?Q?Dd86Fl9lHAE1IidIjhkZS4Yb4I4mu3bq/Eu4BVU0VFMVElaxor8DEcAPcFTM?=
+ =?us-ascii?Q?Tytd1h4BYfhdZ02q0gkFLHNBvxy/cFybmTr7wpP+cCjU9Tp1g/DhDhMM+m4y?=
+ =?us-ascii?Q?YtNtyhx4GvJy0Z/LrOnek7hCXeKwJ7ttxYpNLGcfkwCESizejPJaGNRSlN/v?=
+ =?us-ascii?Q?rHHf1N3Qmhtcsf/2c0z/0lqkJwaKqT6+uJJbskKR6+zwiSiifJbXtD9q5LUH?=
+ =?us-ascii?Q?pQ5A4odTNociRGqQZX2OEAfmZsANeMcT79NxXmszya59OWRk+jwaBPndm5Jl?=
+ =?us-ascii?Q?f2djlQ9xYmuSMCwYlRIh002GJEnVu7riftnNKmz8SYM6O80+gSZwbmYKBAzO?=
+ =?us-ascii?Q?xlqHupQlEaZIIph2TMCulpba6QOVwexI+CkreTRQAfwWkD5VUmdjccrNdUrL?=
+ =?us-ascii?Q?SNTdL4TUjoxYG/32sEHVtqGCCS72M8rcJJdsipr1AJzpy+ufLCmcWhtnFumx?=
+ =?us-ascii?Q?zwVkKyOnl5cOy4I78dcP6llAyNnjcW9Cuhynvy7nI8cq9+cUPH0RRnbgJPfe?=
+ =?us-ascii?Q?dVhYJ7x44iKGVdlmLo5IMxVA7RtPUvQM1rMhuySiEXMWHzPn+318BSaBPCmG?=
+ =?us-ascii?Q?/A8qTzxZdsumVgn2nL+5ypQkCpepCcxuwdnzys00vW1uuBqtWyZ/f1ljEpAA?=
+ =?us-ascii?Q?YoPC+KOP6TerPiDwgEvWXyyasw4CDifsuouOppB9tdUSTkPjvJMZuLoH2upz?=
+ =?us-ascii?Q?gwyODt1Ty7GX3pTHI+CT+AJ5dM+4mmhzSv01rGfGvbPV/f2c9WOVmuGlfCD3?=
+ =?us-ascii?Q?eo7Q3Yso7UDUF8Xzohbe/yUJAhBWD+7l9ONzcGQ4brjdwb8sOy92o0knttEA?=
+ =?us-ascii?Q?++f9dSabDuUMZAOsyliDdveEJQpfhTMF5K5UGJONWjodZXGPBxcpD94ltFmV?=
+ =?us-ascii?Q?dgPwE92P3GmixG4rgb2Ztj9fylnisv8e982o3VWTwO7BGaRNJINlcVKELtge?=
+ =?us-ascii?Q?h0evtb2TRZZUO8MtoVAVQJpaImGABpCpJkVfQ+/oR7+OrKebisi263c2Y3Zp?=
+ =?us-ascii?Q?IvMP7ATl3s55HCJDyvWAH3ylAjJV4UCseN+qAinue6aNmlei?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,131 +179,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179627939130.3146.1019948269668529702@kernel.org>
+X-Exchange-RoutingPolicyChecked: kyV+kdQV82epEYEzNSP72GgJDVRBviqQhSe6YZRM7bVweqcLTfAf9Nm27tdR65yD3fRjOrk5ACCy2L/dny4mzWACqXgJ32DSUmxq2VFRkEFobDtJSjLUY5xFXjqafUzybWrgu70/+web0SWlauP2JZyBOxO/LB2XeQVJGYUi6evRO80wbiBvPNcPOIhwXzlFHW79PLLGZ4seyXCtSy/uviX5uSztuCRkxcZ9+bh8rLxKNn05YF+ZnlsAwuQGW9o2PpfqUErbhGEwrKqhm2eDZSGrBFP7pY4KnY90ID+B9iaKesXR+bOgksF3PdJKHWx7Gaj+KMjDFSciTUWCOeaApA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc843667-4a90-4240-bd2d-08df51124e71
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 07:51:57.6258
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: We/c/4ZiznSgrHTEOLm96et+OU49h/iAAbvkCUGESTE5t5GZNmxvOgL7mivbhSzUN751/l6pEN0zVDWwNLmtKQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8773
+X-OriginatorOrg: intel.com
 
-On Thu, Dec 03, 2026 at 06:29:51AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] Looking only at this commit: after the revert,
->   bond_set_slave_arr() publishes bond->usable_slaves for…
-> - [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
-> 
-> --
-> 
-> Revert "bonding: do not set usable_slaves for broadcast mode"
-> 
-> This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
-> bond->usable_slaves in broadcast mode again. The goal is to let
-> bond_miimon_inspect() skip updelay when no slaves are usable. The
-> commit message says the follow-up patch, "bonding: update slave array
-> on link change for broadcast mode", handles the stale array side.
-> 
-> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> > index 042d7c75548fa..d6675e87d06b6 100644
-> > --- a/drivers/net/bonding/bond_main.c
-> > +++ b/drivers/net/bonding/bond_main.c
-> > @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
-> >  {
-> >  	struct bond_up_slave *usable, *all;
-> >  
-> > -	all = rtnl_dereference(bond->all_slaves);
-> > -	rcu_assign_pointer(bond->all_slaves, all_slaves);
-> > -	kfree_rcu(all, rcu);
-> > -
-> > -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
-> > -		kfree_rcu(usable_slaves, rcu);
-> > -		return;
-> > -	}
-> > -
-> >  	usable = rtnl_dereference(bond->usable_slaves);
-> >  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
-> 
-> [Severity: Low]
-> The changelog identifies the reverted commit and carries Cc: stable,
-> but there is no Fixes: trailer. This revert fixes a regression that
-> 45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
-> bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
-> no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
-> pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
-> broadcast mode")?
-> 
-> This matters for more than tidiness. Stable backport tooling uses
-> Fixes: to decide which trees need a patch. Patch 2/3 in this series
-> carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
-> for broadcast mode") and depends on this revert.
+> From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+> Sent: Wednesday, December 2, 2026 4:48 PM
+>=20
+> iommufd_test_pasid_check_hwpt() calls iommu_attach_handle_get() and
+> dereferences handle->domain without synchronizing against concurrent
+> PASID detach or replace. Since iommu_attach_handle_get() only holds
+> xa_lock during the lookup and takes no reference on the handle, a
+> concurrent IOMMU_TEST_OP_PASID_DETACH or
+> IOMMU_TEST_OP_PASID_REPLACE
+> can erase the entry and free struct iommufd_attach_handle before
+> handle->domain is read, causing a UAF.
+>=20
+> Hold idev->igroup->lock across iommu_attach_handle_get()
+> and the handle->domain dereference, matching the locking used by
+> iommufd_device_get_attach_handle(). Also pass idev->igroup->group
+> directly to iommu_attach_handle_get().
+>=20
+> Fixes: c1b52b0a97ae ("iommufd/selftest: Add test ops to test pasid
+> attach/detach")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
 
-Stable tree will backport the whole series.
-
-> 
-> Suppose only the follow-up is picked for a tree that already has
-> 45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
-> still there, so usable_slaves stays NULL. The new rebuild calls would
-> then not change the ignore_updelay decision at all.
-> 
-> Could the Fixes: tag be added in the next revision?
-
-OK, if there is a new version, I can add the Fixes tag.
-
-> 
-> [Severity: Medium]
-> On its own, can this commit leave a stale usable_slaves array in
-> broadcast mode?
-> 
-> At this point in the series, broadcast mode rebuilds the array only in
-> bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
-> rebuilds it for BOND_MODE_XOR:
-> 
-> bond_miimon_link_change() {
->     ...
-> 	case BOND_MODE_XOR:
-> 		bond_update_slave_arr(bond, NULL);
-> 		break;
->     ...
-> }
-> 
-> bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
-> only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
-> 
-> With miimon and updelay set, bond_enslave() puts a slave that already
-> has carrier into BOND_LINK_BACK:
-> 
-> 	if (bond->params.updelay) {
-> 		bond_set_slave_link_state(new_slave,
-> 					  BOND_LINK_BACK,
-> 		...
-> 
-> That means the array published at enslave time has count == 0.
-> bond_miimon_inspect() then sees this on every later pass:
-> 
-> 	if (usable_slaves && usable_slaves->count == 0)
-> 		ignore_updelay = true;
-> 
-> Wouldn't updelay be ignored permanently here? That is the behaviour
-> 45fc134bcfad fixed.
-> 
-> It can also go the other way. An array built while slaves were up stays
-> non-empty after every link drops. Wouldn't the first slave to recover
-> still wait out the full updelay, which is the symptom this revert is
-> meant to fix?
-> 
-> The next patch, "bonding: update slave array on link change for
-> broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
-> to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
-> bond_slave_netdev_event() and bond_open().
-
-As you said, the later patch fixed the issues.
-
-Thanks
-Hangbin
+Reviewed-by: Kevin Tian <kevin.tian@intel.com>
