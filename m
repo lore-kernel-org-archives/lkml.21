@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298159;
-	b=CupE48a4mDxd2HThnnG+nONqkDJvCe0wfDH8zHFdAgU2GjkpZQvFv48FbMB3WKakd9zJ
-	 VPfhpb/V7MgDwcQY1J521xjd7nTq8igS5wzHTv/2r4f8ojfXQcuF3Di/RNZTaPc03AUQn
-	 M4lIF6siC2wEsOS3MXrHR7WalAz11a02MDue6JK6ym4+YXPozQPPgKUdPSMyg+sEZk8xV
-	 Ti3ctPQixDvutN30D41je+Bm5vy8D8BBan7+Mp4+9rgGHwvLsENU9KcKvTJ8Q+nb1u78P
-	 aM0f8w7iltI0v2cLmFQkIOdSHyRMeC4UWZuRBAE6dTzeKmwz4KEtsYqMVhUmNWa2IWQ==
+	t=1796298167;
+	b=E5/l5jPaMKvi3e+qHpCKEs1TgPtY8sllppLnjM/70eQG9LAYApXGI6ZY+ppQPGCDiNRP
+	 muSpafyxYlalKj07CqyFfaqWS2jqBg5bfjrpFFEmpCQ/ujhjOv76JBRmzY7yhE+TQGegb
+	 HFwGXyS5+Ov8UYG1MPEhfWdxuGWUsPMnSdoDiXMgXTzyD6k9soL2lS8Locp1qVR3dNufu
+	 3NySQfxdRkz59bLMJ0ROQHlESjseqeKVboFTsMgl9LTffSxCetqQhQxF2uvfA0cCTnE0r
+	 N1tIOQ+xtP2+QR02T7BgtmpGwGMPRpjhFxVHkeXFDTnN3mVnLQOvexFqOcajhAhJVcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298167;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qe28CtrTSnYUJIN9Ey5Snc84xxZlrND5jcM3onHLZw4=;
-	b=ar7Lw9ZjY+NzCAr3BV+icc8XYBGWF/XHmm1x2jX2U3J+hLY0mgXzqHPW3iVeb3ipkqjy
-	 pz881I/zAAK0XuMh57gHSkKDvawlMxi3Gt/n8JNpQSQIM1k27Xch8d+QHyeW+Goba3IGh
-	 0Apo1+LHiPagbe+6bW1VgaXsPfeAJS6sagHtiVzPg27f71zXXkEXjBspCxxwOZ5O8uZcT
-	 yqNbfcMyv/8Z/KgVi4X2sxTrvngNsXW/zN9fXRumIQYCek6qCP8cmvzJ5i+RIMFBWpO56
-	 +XnLD8r29rTxF/gMJ7T4gm39exaDe0bGSOZA/0fSCTIdFNuNgYhGe3jFzZEgZfNKJXA==
+	bh=FwvQ0hYQI7Rxb6ETFUeyLCv1fMomZvXoUwIjyC3asIs=;
+	b=WeAi546grrXl1aIPw55OT+x/C+5d13xMdATd6tNbNX6YzdMfP/JY36NDQj1Hh+BFjV+Z
+	 LeHmCYdng2MGQ/mQ4vBQXYdWNr9YWUbYyzI71s6RzPS3YNgkKBO+J8eNKLOZVtnpzZgjY
+	 6lhOgEnpsys0uah7yG6y9YUV5RVV7/mERhFuXdLPD9XN5MlSP3LHNcAFafYCeK/v8S5O7
+	 5HpSDIZ0kNV3zGN2bu/v/vYLDf2kSx5S9elCloG6qYBKZvSsYbCfziigh8gVxRX0Msl1V
+	 ftqSZpXrndABbC2T55/N33Zan3zudPV07algkdkJEpokYiEx4HUI99JIeA5YkylRVfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoKnYCwD;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB6dahaQ;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 249F8606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 249F8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C6E606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C6E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoKnYCwD
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso3624620a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB6dahaQ
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04b676219so77799805ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:42:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796298157; x=1796902957; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796298166; x=1796902966; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qe28CtrTSnYUJIN9Ey5Snc84xxZlrND5jcM3onHLZw4=;
-        b=BoKnYCwDA+IWjd/D3IQp6wz8qIZ2xZECEWEPCOjAu5Pm0u8SKvpUujeGuxGprx5xO1
-         PcYI4VrUz5zOiA3kSl0FIOYSl/TL34KU0vHINcjWkjifZ8WgdM8jMLVDnFc67zJGgrMO
-         U2HtgVrMH64L0S/nOwjZgLB+KHmod4tyYs2FxklcfzyW+dv5bcf2sa26luyw8miHD2vp
-         vXGbUPId3grPuXEe1tbmzDf9Fh/EEHynkXjet8iJQDY/gmFZha9GTB6QJrMnbJQj9Uc1
-         1fVGP77DRcFT6iP5DXswTDDvSI6m67YN+Ie0ckpv/vJCYdxY2cdHT7GETG8VrQi6mYAz
-         52Ow==
+        bh=FwvQ0hYQI7Rxb6ETFUeyLCv1fMomZvXoUwIjyC3asIs=;
+        b=dB6dahaQbI1AHNZuXnHmKVx/5jhUI6dknqCa5wDHiFWFn9nWXwRHW5fm/TvZZSv2GT
+         2rQUUi/GEyHh8XfDFQQ/TBPpDk/Y72cwYl6NKLsgBAx4rLoab/BOxB7KA2VJ6d/atNkX
+         8hIMfVMu4epFT6XpTJoE2QfmWSkSHwYCBevPqJn7dx5xgHkerszGnZB6bsCqwHtvoWyA
+         M114s3q5W3sWZIE9sdOgApoW5aFc0zNUT3ExxEWNIXPi6P3VeNlbcFwDEI0rKNTyQuiZ
+         iPGVBYlqvzDgBDg2BfdVngw9DaHUC9nJg5jARJAgoPDODYP+rAh0xTQNn9w+ZVO3d/hc
+         R7iA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298157; x=1796902957;
+        d=1e100.net; s=20260707; t=1796298166; x=1796902966;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qe28CtrTSnYUJIN9Ey5Snc84xxZlrND5jcM3onHLZw4=;
-        b=tX+TdGdRRl4spAOiEELxAtO62/d72PiMw6lMCNEaNqLV0bQFiSAwEF/9E9keDWPGu8
-         juIGcJuWUzNQ7L3TDNZytevcmF/li2VjhP/Ki23fw78ac1Q2I2UM9kswlZmXkJjzvupn
-         I4qu+X7t5e2l153rjaH4Zl6q1wRZu1WmSFvDnQRhMMFMztYJl+B712GHaUWfOO0D6s5A
-         XyIAMlVPjNlxJqc/tv6Jb0dW6M4QgFwnn0kZ+hZz6SLUvwA+WB6ytVtS7mbyX3OBGq5N
-         uJqiXqtMVxxX+F5Mu4bQdEjzoalpXCLuGfRdL1YhpMOnp+Hw+0PiVWoVChS5XTUZEXzw
-         HugQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBl+IZDYoVLNtpYRmgd1XRIvL3B4ABxshiW0/qQkNIWjA9woHo27SbrpPFh+2x2nWhn1mw5yej4goh54g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Z7nSVF2An3m/9hAHBrJeSlHLQ+U272jHWR1NtuNDfkFeFMl7t
-	ABUcuWn1faBmEsAH9+eXPKk/PYvaFL8DRrDO8uosWvv6qahMacvJJOxO
-X-Gm-Gg: AZFdTZfywFAW+SDcaHKlDYs4Cz2naqzaipdrR4bOw21V3rUHp4yLm/d11mH+uk/q+Pi
-	ax3H9P9Dvg8i672mlBH7FpSp+RbY3rvwHaZ9ThF0wqFWFj0cgpgrBtaEI2dpiP3nS7mPCkzhCCP
-	Y82Uvn08FmsohABZJ6kPp8A9gVRsZQk9+19q1/U2dAIhlykF2sSM7J++GfvW33vl7dDzR3NV9wo
-	HmbTirRfDzok7A2Jmfzq/fRTQYRMShIjVgKptXyDDjnpH33wu5+CNPXx2CGm6G35FxC7OMqlWDg
-	D3ZrY5Kx/8i1SY+S8aeMHJB+uPQUw2ehAnPm2QP2J1lFGdoWKquzgsw2AI0WOT1TFI3/387IRs0
-	Zxe0KcwlvHo7HiWl+kNEcpWpiE6Jil8ZqsTpKXCBZ5W9zoXB0tUEvXMrf6PgXkM7WiklLSpGZzO
-	BeiLWwl4e1iYY2XVE8dsfpZamZvylqm2XQ1o7gYtw7iQZLxbJEmUOqky2jMkMe5bqy3AYVL8AkT
-	wO0FVU45gY6gQuL3+3IaPx+vcOSF1ebg8+dvCuSKsfnGCKnLjNCWYoAjAod8E7kih6nYEUtSHvQ
-	bdo6sdKWuvYKm832dc9u644NnlQ78Sk1HgQSgw==
-X-Received: by 2002:a17:90a:d2cf:b0:3b3:b595:2473 with SMTP id 98e67ed59e1d1-3b41c906b61mr41122194a91.24.1796298157029;
-        Thu, 03 Dec 2026 03:42:37 -0800 (PST)
-Received: from cfe_v1_final.eml ([177.2.22.201])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm3920259a91.16.2026.12.03.03.42.34
+        bh=FwvQ0hYQI7Rxb6ETFUeyLCv1fMomZvXoUwIjyC3asIs=;
+        b=kd3+KC8tO8zUVrmHZy7v9lkuvyvZVXB0MzYn/xJievWkckVY1qu3uOrh4qWsNRwbn0
+         aoEBvAtKueAGHPYqjtr7uiljik7nf797D5+9RkatHoOm+OspbEWsW1bs0fX300lKOdlW
+         6/GymfLfbExv2+X63XiY1cAM01fAXVcRFhq9Mm4r5IEpRMlekiXsR7TnvPF3UfROcolM
+         rBSq/qg0ISjxyWEl7yGWt1KOEVqLQPcA7IXonNoNCvvRLfSvJZz4ZtDplkYKjaIszFqd
+         ug6blEII1pusAqqUFt28Mg0zYNLr0mhzCn/UnEdWu+4GDvc/4g4/20lIgj4mho3zuqQd
+         sLSQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4ATX2OlUQD9KgX7tt5zg6KQGAmQPEMPqPDMAfSZ7/g74Oywc61VUkGjNMSge7YX6Z4/zohGUj3YZaojk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+w/Q4DlbjlMaEeBWd6cAr5TrOjOfl1nMpNIgLALj+m6u2CV4o/
+	XlcsFWgjyfzvlq9zlOFwtAOU2owzvlucoTrYFeLQ/4bZfxTZMIv3pNAm
+X-Gm-Gg: AZFdTZdeyXynKhGAgQx3xi0/JZ0YbpjoaM4RY0Z/wjwAn/sRzTT4jwdwIzPChkcNtTv
+	rtVqdO/58rlx6iH6U6/MQcD5x1jIKHtW7HYz/Mjxc3MNyEUlSPAeO79gfiSeQddfofQNjVXFhD2
+	BuTXrBGg7LF2XU8RuPK5gr17y7F8GocOhnyyKb7GS2q0zbSyBv8urIQnrnDxKDPpj5W6q+zkF6a
+	3ox6BYPBx8lrRC79uovtvZmwcRT8Fho6oWFoFLY+j+noLcy5I+IKJ8I0TbcOJbLCTVbyPQ6Y6p4
+	a6j4q+vxq0M2e5+4pq3DZ8LovI1liA34+Q5jsFrpv+xmwUG9hBWB9KTfyf3z7rsWMR0AyYJlFFv
+	heTrSPzy4R8CR/W1QmvAr4elGoiAlWjE5AXD/kk5fsV/iRyW8y72SxzCtpcwXxGoXcEwYC/u406
+	RcH71eCSoqQgVdbiXZO7P2oUzJlQNKmmdY0bznjkEmLdeZWzlu6gmUp1PXtjAtf7ITcNXayOy6Q
+	hqZFJDyyIT/ZzHR+ESN5ARuAqKmmpFSYQiwZY9AJLbwYD+9G2keUZK7uozctBSNPWf4vsBpplAu
+	BwW35H/NYc+9Btvc/hsRbYU6FNZUg6CqgHdTEJM=
+X-Received: by 2002:a17:903:b4f:b0:2ef:e680:4a02 with SMTP id d9443c01a7336-2f03f1d188bmr459850505ad.61.1796298166255;
+        Thu, 03 Dec 2026 03:42:46 -0800 (PST)
+Received: from mei_v1_final.eml ([177.2.22.201])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm217854035ad.76.2026.12.03.03.42.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:42:36 -0800 (PST)
+        Thu, 03 Dec 2026 03:42:45 -0800 (PST)
 From: Haoran Wang <haoranwangsec@gmail.com>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] media: raspberrypi: cfe: guard against empty dma_queue when scheduling
+To: Alexander Usyskin <alexander.usyskin@intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org
+Subject: [PATCH] mei: bus-fixup: fix data_size in NFC interface version request
 Date: Thu, 03 Dec 2026 19:42:27 +0800
-Message-ID: <179629814789.16896.15718250883599448511@gmail.com>
+Message-ID: <179629814789.16896.11637331982626645638@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,57 +96,32 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-cfe_schedule_next_csi2_job() and cfe_schedule_next_pisp_job() call
-list_first_entry() on node->dma_queue without checking that the queue
-is non-empty.  Both run only when cfe->job_ready is true, which
-cfe_check_job_ready() establishes by requiring every enabled node to
-have a non-empty queue, so the invariant currently holds but there is
-no guard at the scheduling site.  If it is ever broken, list_first_entry()
-returns a pointer into struct cfe_node instead of a struct cfe_buffer,
-list_del() corrupts the empty list head and the CSI2 path programs a
-garbage DMA address into the hardware.
+mei_nfc_if_version() sets .data_size = 1 but sends the command with
+sizeof(cmd), which excludes the flexible array member data[], so the
+firmware is told to consume a payload byte that the kernel never sends.
+IF_VERSION carries no payload, so set data_size to 0 to match the
+actual message length, as the reply side already treats data[] as the
+payload.
 
-Use list_first_entry_or_null() and skip the node, or abort the FE
-submit for the PISP path, if the queue is unexpectedly empty.  A broken
-invariant then yields a WARN_ON() instead of wild dereferences, list
-corruption and a bogus DMA address.
+This was found by static analysis and the trigger is theoretical,
+since the kernel never sends the declared payload byte.
 
-This was found by static analysis and the trigger is theoretical, so
-the change is a defensive guard at the scheduling site only.
-
-Fixes: 6edb685abb2a ("media: raspberrypi: Add support for RP1-CFE")
+Fixes: b39910c2e0ac ("mei: bus: simplify how we build nfc bus name")
 Signed-off-by: Haoran Wang <haoranwangsec@gmail.com>
 ---
- drivers/media/platform/raspberrypi/rp1-cfe/cfe.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/misc/mei/bus-fixup.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c b/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c
-index 8375ed3e97b9..9d0ac4262bb4 100644
---- a/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c
-+++ b/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c
-@@ -532,8 +532,10 @@ static void cfe_schedule_next_csi2_job(struct cfe_device *cfe)
- 		if (!check_state(cfe, NODE_STREAMING, i))
- 			continue;
- 
--		buf = list_first_entry(&node->dma_queue, struct cfe_buffer,
--				       list);
-+		buf = list_first_entry_or_null(&node->dma_queue,
-+					       struct cfe_buffer, list);
-+		if (WARN_ON(!buf))
-+			continue;
- 		node->next_frm = buf;
- 		list_del(&buf->list);
- 
-@@ -565,8 +567,10 @@ static void cfe_schedule_next_pisp_job(struct cfe_device *cfe)
- 		if (!check_state(cfe, NODE_STREAMING, i))
- 			continue;
- 
--		buf = list_first_entry(&node->dma_queue, struct cfe_buffer,
--				       list);
-+		buf = list_first_entry_or_null(&node->dma_queue,
-+					       struct cfe_buffer, list);
-+		if (WARN_ON(!buf))
-+			return;
- 
- 		trace_cfe_fe_schedule(node->id, &buf->vb.vb2_buf);
- 
+diff --git a/drivers/misc/mei/bus-fixup.c b/drivers/misc/mei/bus-fixup.c
+index bea7a47d216e..59daeddeab55 100644
+--- a/drivers/misc/mei/bus-fixup.c
++++ b/drivers/misc/mei/bus-fixup.c
+@@ -371,7 +371,7 @@ static int mei_nfc_if_version(struct mei_cl *cl,
+ 	struct mei_device *bus;
+ 	struct mei_nfc_cmd cmd = {
+ 		.command = MEI_NFC_CMD_MAINTENANCE,
+-		.data_size = 1,
++		.data_size = 0,
+ 		.sub_command = MEI_NFC_SUBCMD_IF_VERSION,
+ 	};
+ 	struct mei_nfc_reply *reply = NULL;
