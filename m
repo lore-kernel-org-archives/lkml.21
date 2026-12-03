@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264037;
-	b=TDMaduvMUhYd0/vELpL4bToazQDpkyVPnP58+xh3rjeGAJThxSWBogC242G1gTf0M+Hw
-	 myaCgoAUDOCfSUBaSjueN1rGRzJMQKQ7flXFB/PNY3i7QL7utl/EX6YHjc4zfP1sKxrzO
-	 fM7JC11KrvTI9LQlNFQRtVnwWkRUbdWoSC5OqscJSDG5BEXp2nrWeSuCrkxsRPZ+pTvDA
-	 +Ty+xkYfJPSNiFQZs99DZDeEGVVgId/sRPtjsvAKA9FdGzDpsXfI1gErMnAhTbvbHFCp7
-	 clPjyTk3Y/D3ln0U6lYoje/LZCsRqJHtnODoMlVIysqqTeO5XEI/23CufBdl4EGgJ3g==
+	t=1796264050;
+	b=NvLhfB0AOhW2clYs/o/dMOgKNJOutckXJ2dh37O99TWQqQhrRv8Hj22yEYlR7vqEHixd
+	 IfVzhLFMsv6SvmtlZp8Vfviyd6gYQfTIbcfnz5GPiz4DciE3V/ApDVsKatBKwGvkVaC0o
+	 YQxY47R3KE6sr4bwoIA6wHv6N3aIfAi8WxuSLRBDcxAnQe4R8dMlaFQ9wSwmhNbpPpEUV
+	 al9seocN0gf7cqLJjj7ZFARBLhqCZjAvCanLubvqh63C0dxD/hY8Jdz40bPY1ttRao2ef
+	 6/yX5aglCu9aR04ObX1NwMdGQGGkO+DPRhBdx5EsgTYixskgBDnUkx7EyoEXm5cC7/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264037;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NTY3MpSYRrgE7SrkPrkMmI/UB6zhWGfwos6oSLcjK1s=;
-	b=JfJdCJfbRmBivqyCS3TJh8fGSXbIjqox5ny3otb0MhqhstDA+1PMGvpaSi/Al5xrQQHu
-	 v1tdlZ9rJVu715m2La6PXfCvHW/0yenxWMBWux+np3FwQvox6BW688+iG0vCxKkoYt58i
-	 GErj0YJzhT+v8UHXjQ6P21e+1Wt0cxPznFH4IIpIaIf0fBxVdhRku1pxIE0h5Bb+mkHBG
-	 vIUySjPw+cBXHmI4rm0lbgZWyR21yquWGS5+dyn8uq8O6yZ7A0mhqF7GDuZ+SIdhFDiIY
-	 SPITY80rkbOc3YbenynrS/E54ZJp/ugKBpI6jxEdvAhMGBl4u1+l+7R6z61604muojA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264050;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
+	b=pptb79wazAlM8RcCOmy+xh62yqCL7n3savCBfFgYqWlXa2Oyykl29l52xYoBOVRbAHO0
+	 WMPijZwX+YaA/AoIe4Ul/0GY53iRlbM7RKNTeC3FvLDWnLy1/WLkq7W/SjK/9t0rkK8ug
+	 +JJ/IahnNE9M7g7hN0RnyESAffHG+KXmQj3etcPKHM4VZAG3LL8mu7whBTH2tSc2GnK3O
+	 4OjbQTbUbGnf6VRAfffa5HXEQYjK+5B870nfHE4Fr1pEXeob9tYqwP+4KVo8xp/Tn4axm
+	 OTRIZQffoBVMZJIGGfyQ/Cbcv5cSK6HwRB/Bkq3CBXRkBsAx0EZd3YTabCpusuPN6lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=GAiBoTTC;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B915606A322;
-	Thu,  3 Dec 2026 02:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B915606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A322;
+	Thu,  3 Dec 2026 02:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=GAiBoTTC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=GAiBoTTCeVS3ZdYnCtdVO/GQvwE6ikPGFcVl2pCgd7q5UI4J9/FqtTRUazQ3XUreU+4XUTBMuTR9u
-	 A3+RFnWNXO9ZHxt8vpRuv7Cm2ocspDa027b3l3R9Zc+e9aTWC98zrPkshTIWZ8xTWcy09nV4dZUaD7
-	 QNCv0m4QVWgh6Hr0=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b10d0605e4-352f2;
-	Thu, 03 Dec 2026 10:13:52 +0800 (CST)
-X-RM-TRANSID:2ee46b10d0605e4-352f2
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b10d05e375-59302;
-	Thu, 03 Dec 2026 10:13:52 +0800 (CST)
-X-RM-TRANSID:2ee56b10d05e375-59302
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-edac@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D2F1F000C1;
+	Thu,  3 Dec 2026 02:14:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796264050;
+	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hTWjlz7WeTyi1vZtgSWmufyW1Zy6oWIS5bMerVx/3WYboc+fxqS5RB2p4LPQHh4Pu
+	 dkejzcLxiEQ0c0orBfraCo+xH4s4nkRnSZYl+Xi63amDEmoZ0CeRBM+HeszImKOet9
+	 cRYNcmgHJUXBVQ/Q+pUfucQrTsXfMh0GkgbuvPyfOmeVLBgoGzFXBlw4TsLKhsR1Vz
+	 ax9bsSIT50z6+RZ7hr9mg1cR40ldJDNmG6Sj1eLSCCFxagP8wX9na8O/Hh7TrYGV5S
+	 DCaj4+z73bgFVAS7a1742CZL5EunUwq0NBIB5biKPInT0fQQMVUz7HgfBQFAG4p5b1
+	 Eku3TTkhnkOKw==
+From: Yixun Lan <dlan@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Yixun Lan <dlan@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC: enlarge the DIMM label buffer to cover the worst case
-Date: Thu,  3 Dec 2026 10:13:49 +0800
-Message-ID: <20261203021349.462-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261202211435.GAaxCKO984UgP1llg5@fat_crate.local>
-References: <20261202211435.GAaxCKO984UgP1llg5@fat_crate.local>
+Subject: Re: [PATCH 0/4] riscv: dts: spacemit: Some minor improvements to K3
+Date: Thu,  3 Dec 2026 02:14:01 +0000
+Message-ID: <179626398284.1501460.692683073389952154.b4-ty@b4>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
+References: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,43 +69,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Hi Boris,
+On Wed, 25 Nov 2026 07:46:13 +0000, Yixun Lan wrote:
+> Some misc changes combined in this series, the first three
+> patches are quite minor and obvious, the CD pin patch fix
+> an issue in U-Boot side which request explicit bias settings.
 
-On Wed, Dec 03, 2026 at 05:14:35AM +0100, Borislav Petkov wrote:
-> So you're basically saying that we should "fix" the code in order to
-> accomodate gcc's wrong estimate? I.e., wag the dog?
+Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-Fair point - src_id and lmc are u8 and the channel/DIMM indices are small,
-so the labels always fit in practice.  The change only tries to keep the
-build green.
+[1/4] riscv: dts: spacemit: k3: Rename PMIC node
+      commit 7014d2653ac9309118a71fa8002acc9f8c04d0da
+[2/4] riscv: dts: spacemit: k3: Use Pin Macro
+      commit c3e12d0df93a3b5750b2d99b10b4100ec3fd4485
+[3/4] riscv: dts: spacemit: k3: Add alias for MicroSD Card
+      commit e1b2bedbc5143380458e1945b50ce5adc1996047
+[4/4] riscv: dts: spacemit: k3: Set CD pin bias
+      commit aecfbc28a7012c0995e8d384ba17966b08fc81d4
 
-> And a W= build should be -Werror?
-> A W= build is there to issue those additional, false positive
-> warnings and -Werror should be explicitly off there.
+https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
-I don't think W=1 should imply -Werror either.  What I hit is a different
-thing: CONFIG_WERROR has "default COMPILE_TEST", so an allmodconfig build
-with W=1 does turn these warnings into errors:
-
-  $ make allmodconfig
-  $ make W=1 drivers/edac/skx_common.o
-  drivers/edac/skx_common.c:790:87: error: '_DIMM#' directive output may be
-    truncated writing 6 bytes into a region of size between 0 and 9
-    [-Werror=format-truncation=]
-  cc1: all warnings being treated as errors
-
-Given that, the options I see:
-
- 1. drop the patch - the labels are fine, gcc is just conservative;
- 2. use scnprintf() at the two call sites, which bounds the write and
-    does not grow struct dimm_info / edac_raw_error_desc;
- 3. keep the EDAC_MC_LABEL_LEN bump as sent.
-
-I'm fine with 1 or 2 - which do you prefer?
-
-Thanks,
-Aibing
-
-
+Best regards,
+-- 
+Yixun Lan <dlan@kernel.org>
