@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304349;
-	b=k3IOh4DcUPARhxEBj+q/z0ylxmAnSsGiN+NnEdqPIlIskiWCUSlXoQmC95JDmlbPrv6u
-	 8fd3VVE/6IDEqUtoZj2Nm/f6/6wZEmXILyGvwKs4+iHOOJLf5ckkCHDbtZB/vRjo4Ohi7
-	 aC0K/ikYDkZ/94ntyRnk0O/PlOYBGbpWcqMtA19qKDk2bInnyX8matKhEdKOODBFBvRet
-	 zUPSGua9J09cgovjKfd04b4dytd9IPCyvSXMplMVHgWw9XSulUFW1Dz15BnH2EbzKeEOD
-	 871oz0R1QtNmxc05tl3QAXjTo07EwS5HznhDCvfHxAa+OK++r85adbN3O6oWIpdeYGg==
+	t=1796304448;
+	b=Tb2FjwwTp9iqKB4eo95uhts17AM/x3D32a1d/jgusmDaHWXLYP68DLMmv/5dRvGm/tKp
+	 wTDxurhzCzxCB/61upV2PqRPXoPZkGavgf9k1DluetHhcMFkKTIKBcpNcuoMH4T98ErJE
+	 3ifvUK7AFO+9WeBeqwzZSHhjxoURylPf+wpzZbXnGuj4qRp0VnLEIouPeaYsIry0dwwjj
+	 ivqQPDKsuVXiYWM+kyz7w/S42RMaWy+VwCgYOi+7jCnw9IfgWOLA3Iq8PxgNiqewOLOoR
+	 sbPsdxjzFowD+lml0HrBw8nerDvsRMM3CBdTjYUXbiSeC43ltaDo2QruqywKmkfmPLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cpBXWWwXNi/f5xrzmRlT4ItLfDI3QgqUdKM4k0vsKjY=;
-	b=qrjruAsRWhqosa2w8rXyHWrtC6IKSlB8QfniFGq1AWBF4rB63koo4q8wfh4cbAiHVbIL
-	 nV0uZseY+UklXylZQDbZ3Brs4hl4oFcs2gD8hFI/obQoMzwk8sgYfjWZRVpfceOH+eus+
-	 RWb7qgFOIN+CuQxoPbKjLqEhScD8d7rl10SPx+klTnbkdISiNLXcFSxsSZfeD6A6rv3zy
-	 XZop4vw7YaLczjhuHnCZmBTXdm/OHAiqKjyqo7TLbhukzo5ZMS++gkH7+d6CYumXdtwSr
-	 taaOI7rmi9roWp75GwdbnFiUa5QvI2EfDMwYAh7ZqqpdRsCV66Z7u0TMCNh1/SUYnUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304448;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=PNQR6NX43+8WvZs5yysmtckgABB6+rNeHM0uNv5sPuY=;
+	b=i0w0Ea6Z+a1YZiO2o5F3vwEw1o6B7h8RmSl12yIIwAkHLQkl3k7wRJDz8xExysGc96Ls
+	 rv6XGaLfhnm+ODtjZx+I4DoRYR62Z+3CxXHWf/eIRNyR5OuYXm4pxLCKpjD7Hs8+FSCaq
+	 knqwfD/7K9O4ewb/UDWDmMv4caqKE/GKvdCMA+vMRZ+BbLRdI+bkHbUcxp4/WQQzAh/1B
+	 jr0AJ2XC/5WJDkjsSGWzZKukeTBNEbKWbD2Jt57g7AY/K8FWyy+TC2He3kJg7yTS/MZ/A
+	 +mTNA94MiMwJVDpAmFIA1oznkCiLPlOVGkVLFm/PbznU1270z4Rm4pduCrgn8w5nFZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MC+1u9op;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O3FsGPUM;
+	arc=none smtp.remote-ip=91.218.175.104
+Received: from mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1255B606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:25:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1255B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966E2606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:27:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 966E2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MC+1u9op
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso7406415a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:25:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796304348; x=1796909148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cpBXWWwXNi/f5xrzmRlT4ItLfDI3QgqUdKM4k0vsKjY=;
-        b=MC+1u9opBxEvK5Rzbl3hmLUb55cT0Zm0uauBYOshgHui3AOpXxM6TCAKDOTVbnJRdz
-         uzFtgn5G/kvHA+5nSLvTVKernIX3t2J5fhcSCPHDBRZOa6IOy772ZhxG94+F0XR0KXwS
-         MR9LgaRkhGka1ATgbWTNJOMHY7GIsJ1nnI8g0nr9Hrc2waFKtSAQ5NajDWOhvOaUxVZ3
-         NpxJKEHw38bWE9XjCV15kCpRIkiOGTmzxL+VMURfWL653SBXgsOiJ6LJVrox8omNAZ+O
-         tNhQxgm7jR9jCZc19pL3hrBVgBVUMA6yjt7n5Z3c1R5eN8xAzGHIjRd0C9EhjCvAY95l
-         ATkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796304348; x=1796909148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cpBXWWwXNi/f5xrzmRlT4ItLfDI3QgqUdKM4k0vsKjY=;
-        b=XW30/R6mM0Q7X6jBCOCKbHoFzwegJ0H2ldydBvJvrr20jkwJHHiESHturY1nIj+Zg+
-         dri4MVYvnS6xAoMR0c68j1P6DZRj1TrdTe7SlNeJOkzrNP9qzOL9tceG8sh70eKrxq83
-         sj3fXB5yh8qwtksSYeILemIdIKO5nOk6mj6V8zx3+d+yG63XQyHWQNxsXXxqlTmr0mFP
-         /C/1uJs8SkmIutvUMyGwSoRntaDqlMcRrOcVllXcnmCuVXxgMtgfXLHpOQLhhyZ+MNxc
-         HuXECIt8GSyWQZ/Q+uNe09Ju9ThgGNirbRguMygl2SoleQbLqicAQo14/+EUVR4bBWJn
-         rW9Q==
-X-Forwarded-Encrypted: i=1; AL+hErF5vdH5Qnm+02MeJpqQ4AqTnOw+5GxXguNJpOtKKThonwji9iinoHWs98jGIyN8lbikEpGjguQCUhby+hM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nAvrZ4lZKk4BT8h0o41wnqT7FXusVHGQjxko1ut3xcOHwmEOX
-	FIAfPxV0P6PCtp0+Er/KTLJD8cYQVspzrcE80EEsVK2/fk9HJ432YzAY
-X-Gm-Gg: AZFdTZfT/3+mJxJJVBWjuVncHqdz6Bw37x26VoKweAXHsygtTzhsZYA2slvHpBMnKvI
-	RJKAsS0b4BalGtrRw7XSR8sEGXNd3oEZeVVFd5cm6mRm+WQzjUb3R6/zM7ZYVKEgeO+E7MCmxkJ
-	u2z3IzItTXvEI4Qho63+au9MldGaHu/wJeBdBiiRsM3zb1eMO2NJn0WQtQGO5InBYFirE7bnltm
-	XUhYfAZFDcui1k7UYReHNpDrbg2cxXnFbx9MCUfhwiXBnI46eiYbgPyy9+T5dw/EGJ4lzkkEmn8
-	doZ8Y5ywJSMecqa+wDki/3YrZS8a7HKJ6q6BUILtM78HrkbJrw42ndhu26XXZ5ZkaHfEZ0u0z1o
-	alkgfAckH2NrmzbIUni8CNGY/df3nIT2oPkIsk7pEcuqP6LrpXdQiCvAXTpFTFahJXXS6y6Puw3
-	/dYAzY5j/gEbzLyAC77NrBMRByRN91VCXMCLlnZwE2ru5sl/I1xZXk34xX82aYoxwgV5t8/oWpy
-	ZXvhQOxtrmb7/4j/QcFszOD+no3wXtKDa47N/jQwqwGxcATMdjJYYEcF9QlWCT+3fql0Z6ZSDO9
-	7EFg/BaUV4Q31dg2ux+61zraQE5vbPOAIg==
-X-Received: by 2002:a17:90b:2f8c:b0:3ab:3437:554f with SMTP id 98e67ed59e1d1-3b41c92a519mr43367317a91.29.1796304348004;
-        Thu, 03 Dec 2026 05:25:48 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5d0e49285sm2426729a91.11.2026.12.03.05.25.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:25:47 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Max Filippov <jcmvbkbc@gmail.com>,
-	Chris Zankel <chris@zankel.net>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xtensa: bitops: use the builtins for __ffs(), ffs(), ffz() and __fls()
-Date: Thu,  3 Dec 2026 21:25:36 +0800
-Message-Id: <20261203132536.3260535-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <axDUaobzJVd2s5nz@yury>
-References: <20261201142253.1986402-1-shingekinocore@gmail.com> <axDUaobzJVd2s5nz@yury>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O3FsGPUM
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=w4FyNqyGG3bQvOf+1OAjwSIXo/QCZutbp8hj4kXyps8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796304445; v=1; x=1796909245;
+ b=O3FsGPUMSyiiYC+X4eEnwiNV/ITYzySB0mGMvT2D7J7pL7jWH8hvlJsGpz3etB882OMtFPI1
+ xAiYs240zxWYOlai2VqSJV8Oc75/7xZAyISkz1qcYNHhBPzf97QQkdUWlLhaymwHSirk8qa5kvY
+ DIAvGlLgHcc8pHNc2gRp3l00=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 118d74ed16e12f63;
+	Thu, 03 Dec 2026 13:27:25 +0000
+X-Mizu-Trace-ID: 118d74ed16e12f63
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c35549daeaso7905e87.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:27:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHfeg8jJT2nLtSdy8SiNMIwcj3AhxZdwX8tXnvugCFWMB4NciTcwL8Zh9MFo9tzeKZGaiNEll28i91i5ls=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Osizg04yvg42fQoKb7Eyhq3mIhI+wiDYI79K4FneDk2U5APR/
+	Dm/ezV1GRh2BCpEXioDi6LwaRFDvkZFgzf5CN5Xt8iawwiWS6IPByU5vc9Gug8G1TWVtIb0bORi
+	ji6e2bMi6N1PAU6YASsYFOgoyx7oxZT8QuMf3Ya7Y
+X-Received: by 2002:a05:6512:b06:b0:5c3:6caf:669b with SMTP id
+ 2adb3069b0e04-5c37b2cff07mr117429e87.8.1796304444355; Thu, 03 Dec 2026
+ 05:27:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,30 +66,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125153911.106793-1-fuad.tabba@linux.dev> <20261125153911.106793-2-fuad.tabba@linux.dev>
+ <axFWzuGkaLuUajj4@google.com>
+In-Reply-To: <axFWzuGkaLuUajj4@google.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Thu, 3 Dec 2026 13:26:48 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwaen4fgbuFQ-P2M=EUUXuhH4DhGtZd8N-feS+ivy8krw@mail.gmail.com>
+X-Gm-Features: Aa3M54qbAgs1_J-cMXqzVeZmQsAMOhwufY49O7HNdXkww77A5jgG_OSJNnHyTvI
+Message-ID: <CA+EHjTwaen4fgbuFQ-P2M=EUUXuhH4DhGtZd8N-feS+ivy8krw@mail.gmail.com>
+Subject: Re: [PATCH v2 01/20] KVM: arm64: Only allow ptrauth for a pVM on a
+ system with full ptrauth
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 02 Dec 2026, Yury Norov wrote:
-> Your work is to read it yourself, make your own decision and explain
-> it in your own words.
+Hi Vincent,
 
-You are right. I did not state the purpose and the effect clearly and
-briefly in the commit message. Instead I had an AI put the results of
-several approaches and experiments into text, and submitted it after
-reviewing and adjusting it. For the several approaches I had in mind,
-I should also have made the decision myself, instead of handing the
-data and the options to the reviewers. I am sorry for the trouble this
-caused you and the other reviewers.
+On Thu, 03 Dec 2026 11:47:26 +0000, Vincent Donnefort
+<vdonnefort@google.com> wrote:
+[...]
+> If we mandate both GENERIC and ADDRESS on the host, do we need to also update
+> vm_has_ptrauth() to
+>
+>   system_has_full_ptr_auth() && (kvm_vcpu_has_feature(kvm, KVM_ARM_VCPU_PTRAUTH_ADDRESS) ||
+>                                  kvm_vcpu_has_feature(kvm, KVM_ARM_VCPU_PTRAUTH_GENERIC)
 
-> OK... The patch itself looks clean. I'll take the code in bitmap-for-next,
-> but not that word salad in the commit message. Please write better
-> commit messages next time if you want to move your patches with me.
+I don't think we need to. EL2 masks a protected VM's vCPU features with
+kvm_pkvm_vcpu_allowed_features(), so with this patch the VM only has
+the ptrauth features on a system with full ptrauth.
 
-Thank you for taking the code change of this patch, and for your advice
-and criticism. I have read the commit message you wrote for this patch.
-It is clear and to the point, and it is what I should keep in mind.
+> and pvmid_aa64isar1 to
+>
+>   MAX_FEAT_FUNC(GPA, IMP, vm_has_ptrauth),
+>   MAX_FEAT_FUNC(GPI, IMP, vm_has_ptrauth),
 
-For later commit messages I will take this patch as a lesson, and let
-my future patches show it.
+That's already in mainline, as commit 50e9e6b6eb3d ("KVM: arm64: Hide
+generic ptrauth from protected VMs without ptrauth").
 
-Thanks,
-Tzu-Ching
+Cheers,
+/fuad
