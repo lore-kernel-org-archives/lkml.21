@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287522;
-	b=Hqn315UNAv6JIAYt/0bXLMqtFuW5nvvyYa9GFTRVFa+3gq02YPVtXzvNzTlW0ybcQIlq
-	 P7utbj63TOpj9p4Ll3sdzgmlufdnO4+r969C78t2EYVvbS73t7qck8w7O66BZWYqULF25
-	 dq8Btun1FtIuoPl621sR3eXAa8va3pvaYgcL2Cl43n7yYrJMzcwkUjD9rhObtBCahA3xp
-	 y2mcOaCsRDdc5H7ZE7AVXU227WuybjLHk8QGenuuLT1KtLuTIvvwbHkn4NMHZoO0Nh4HG
-	 9HfQZZ9YnwQZBQKOIpcwhRV0872lBeO9tOEyU1JkXvikzlnpyPphbqwbj6moI6HeArQ==
+	t=1796287528;
+	b=IHGzSS4smy9+w1FfBVc9fuA3Qgee/SuJfscCmCU3dVyOms8+jLzkCbJoVol8/eC1lRQS
+	 ffcdEAeERt7FcmR5TcgaVd+BYc7QJRsu3EFAS+GikRnQ2oAPcC7EyXmO6tm343rgsIKgK
+	 sRZaxMjneUAY7AjWR9BWwbwxgP/LjkDljI5cBvD3E6XeP624pikUOUCfxiQ84Q1yJmEP3
+	 kyihljqF/o+wTLL0hpP4oYnBCYttYPZb6TzRuOIMIBXFSXsmGa/CiO7K5XMoStc9uoUij
+	 T4b+5MeVHGsA2Z/DQQmSrdc99ltMG56s+h7iAcY02X43jemQCflWAq63MUpxWmknF6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287522;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1QXIBVUF/e0pilsNUQc1/K6OmgZ9DFyYozg0KKY0+uc=;
-	b=X/2GJI+SnTq7YdgluYP98sK341BaGfaVOVKsYjGjuemN1SHO/FpcNlhlfwRJH9n5RbO0
-	 H2y70utIOp/mtV99a6de/UpgZLCNB8UtnD2ChK2dqBSYu947L84VdO5jbE+jme3bXRhzl
-	 7XTf4SkN+Dlo+BjI9M/FNWDTXTLq/6kwA05DoNLjQ5jItqBgwoXTF6Yuwx5HiZs90hLsD
-	 3wZYyY+79q9QhMvGFVxz616KzIwQFQPH1RR6rdeeMy70nNp0oAFg6+SuJ/L9iV4ir+Msn
-	 kLLW4nQ4Y6f6nBsRzVby8H7BxcozTX/qpuM/os9+7il2ifNMySvOol+9bI77MCSslFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287528;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VJTtxbY3gU8a0HufJTXh0lf/QLAeDLuVxRK2ciwm8m4=;
+	b=fnU4u0XhEukt2LZr/10K9dh2nbGKOvSdGs90Hbcub1bugDPljXW6crrbpfTePxRIqRzG
+	 sWzX3lgHLD6961lxpkKgKcc9ujLODLps4jni+A51P+malFTuEccoc5MBhbzuLRVgFzS3+
+	 dRmb3Pd368ijMgIROkGfHSXeOPXmeo/QatjKJqxBfXcOobK2iYBj+bdM5HJW883mnAYVk
+	 SsdMnd9guWHg5avbNuO1Y82aoIEoa46CPktVpVM3NBzz8ftQs+2oJ3JbRND/ZaFBT98kx
+	 9dM+RpiycoYWOnCCdS9o1mmT8SupkFlewn7CHkd/+ueZmJaDH6cVzZx12gDHfmU2MOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jDdN9WjQ;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B68606A32F;
-	Thu,  3 Dec 2026 08:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B68606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 394F05F5;
-	Thu, 03 Dec 2026 09:45:14 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 01917602178B; Thu,  3 Dec 2026 09:45:13 +0100 (CET)
-Date: Thu, 3 Dec 2026 09:45:13 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Brett Creeley <brett.creeley@amd.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Eric Joyner <eric.joyner@amd.com>,
-	"Nikhil P. Rao" <nikhil.rao@amd.com>
-Subject: Re: [PATCH RFC 0/3] PCI: Allow a device more time for its link to
- return after a reset
-Message-ID: <axEsGQFPAB64sahC@wunner.de>
-References: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93E0606A334
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93E0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jDdN9WjQ
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so306289eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:45:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796287527; x=1796892327; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VJTtxbY3gU8a0HufJTXh0lf/QLAeDLuVxRK2ciwm8m4=;
+        b=jDdN9WjQ4+4aSfBKRjSX1/KyC8AWLSNCmp8ibD28NWlrT577sERsCwoqN59cBd08mQ
+         9VEIwmblIsMz6HbouoDJNQ4EULWwSevJgZXgNqZFbphqdKXDgwbrhR+KqscuIvkvECj6
+         WtOWnFfEgTRhccdR6ZtQ7JZyM7fjl2ud+sf8ihbCUlZUyRqLIkgySkdl3+49Q4A07qyv
+         rGFezg6NbZpgRjwzP0yTgootaCzRlSEfK/n+DFEdYjAH05EXYkoDdMtXntACjW769bg4
+         d6MNlFas3mRwNKX+XYKloJ4DmDO//y3mCHNMeTcvlg5vVxLJYJ6MUIRxRtYXxhGQvnZ9
+         PDaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796287527; x=1796892327;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VJTtxbY3gU8a0HufJTXh0lf/QLAeDLuVxRK2ciwm8m4=;
+        b=DAAH3Dj7Xxk+iIuUGVVc/MMs+lnunimk6owfB+ljpQvqz1NaFHBL1W+6283Z5LVL+u
+         HJW5JKobqGJmPOApwltELsZ0lVSNrz9eNFmiPRVn2Ko5i6uXdpse6zbVzSTT+6nH/zG+
+         KKkbtggbQY+ld1jBmgQHnitrjiWRK80rJ+kLmedTCiBzQ6yB5QgPVJrHUTnW9hwky73P
+         rtXPEMs2MACLWy6mGC6UNIMPQI833Ly7rHT/9r5oa30dtpDPyD/k3WShkj1IPnAQO7Hc
+         FVSDKpHl6a2XyefYAllC1xgoXIDWLj3aQIGjyvRhnJp61dDBopXCDexwMCPXm3T48sKr
+         OPHA==
+X-Forwarded-Encrypted: i=1; AL+hErFxH1frryO1K2lQ4u56CSamCYfyaJ9K1Cpj1HardAfSdDVaPmJVzACk38CxAfAeuiHDLR6I6yKTCZWB2D8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Q/NTCzb6T36OLHmTEIhWnIzO84jJ+v/y2ddO87RFHGI/azkkv
+	W9OdE8lP195OCtw7liAG5s17m5tMjrG6C3OhsyTBPhZtOFkuaARM43ud
+X-Gm-Gg: AZFdTZfT8m7V5UOwlswVFaqo1Fb/arfTvyEvDJJp1tFHS4tZ+UQB8o8L4UXFIBb6zOa
+	Ew1QdLJ/gHhg9EJwlym4dPVRfreoyhm0F9PIhUa+LD3//lNDaOu6GlwzWX7v3wXyOF5KPR/IurQ
+	Urn7o3OvUCTdasrj1r++I200zMMBa5T0H41SGTDB7caNKZ3oFp0Hh/Al1FL4kR5+u+gEGsQdPJA
+	zwLppk/D2ZaSQMblAJT0slLZjc1hhmUUal19Nw+pOoJQm8ooGtAz0p7tKsiZqPV55KVlRdPHPzt
+	kpX+bAlywz9NQgrBwMgrr4kff/Z3AF31+7LRs4BFsD8g6RQJu7OeJvn2J5Mkc+jDIP+w0T/1yIp
+	Q5brk9Dp7nS8+Ph0ShVg92M/en2PohPiK6Gubgl//cQWYPztSvzceffl1fGCB/c9cSE1ic0oiLf
+	fj/8loW4gS9bOR4e2cn5a7nuNKe8gwy8ZIID+50VqnFl9oJduR3FHSPnTIEtwVz3rZuUsWbzGq6
+	xe9Q9BARXZ+BBnBtOeusNUYyiFWMKnkkEBOvQbLzlyG7vjTiljfADpeXdtWJCKGbr4rYAJUfa8x
+	B4vzxBdjvYP1s+9xtyB0xYoDbYikKIGPPLyL2DNjImT3OSGdHSie+uogWYCDbX5r2pBwD0jb/0n
+	1TsZ4bjwxf7j5fcQJY1LuUmu6VlwQFca26OM56G+14QOo4PtrTQ==
+X-Received: by 2002:a05:7301:2419:b0:367:185e:867a with SMTP id 5a478bee46e88-38571027a5dmr45910302eec.38.1796287526754;
+        Thu, 03 Dec 2026 00:45:26 -0800 (PST)
+Received: from [127.0.1.1] (M106072044160.v4.enabler.ne.jp. [106.72.44.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm126578272eec.23.2026.12.03.00.45.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:45:26 -0800 (PST)
+From: Krzysztof =?utf-8?q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
+To:
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: x86/mmu: Skip hugepage recovery on ranges with active
+ invalidations
+Date: Thu, 03 Dec 2026 08:07:33 +0000
+Message-ID: <179628525375.378593.18062933948337352088@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,50 +98,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
 
-On Wed, Dec 02, 2026 at 04:43:25PM -0800, Brett Creeley wrote:
-> - Is a device quirk the right place for this, rather than having the
->   device's driver set the value at probe?  A quirk covers the card even
->   when no driver is bound to its functions, and it is set before any
->   driver probes.
+Skip promoting a non-leaf TDP MMU SPTE in recover_huge_pages_range() if
+an in-progress mmu_notifier invalidation overlaps the candidate hugepage
+GFN range [iter.gfn, iter.gfn + KVM_PAGES_PER_HPAGE(iter.level)).
 
-It's the right place.
+host_pfn_mapping_level() requires callers installing new mappings under
+mmu_lock to ensure no mmu_notifier invalidation is in progress for the
+target HVA range (either via mmu_invalidate_retry_gfn() or by already
+holding a valid mapping covering the entire HVA range).  Unlike
+kvm_mmu_zap_collapsible_spte(), which only zaps 4 KiB SPTEs,
+recover_huge_pages_range() promotes a non-leaf SPTE to a present 2 MiB
+or 1 GiB leaf SPTE in place via tdp_mmu_make_huge_spte() and
+tdp_mmu_set_spte_atomic().
 
-> - Should the core cap link_up_timeout (e.g. at
->   PCIE_RESET_READY_POLL_MS), or is the quirk's value trusted as is?
+Because tdp_mmu_make_huge_spte() succeeds as soon as any single child
+leaf SPTE in the range is shadow-present, having a shadow-present
+non-leaf parent SPTE does not guarantee the absence of an active
+sub-range invalidation on another GFN within that hugepage.  If the
+primary MMU runs kvm_mmu_notifier_invalidate_range_start() on a 4 KiB
+sub-range of a 2 MiB THP (zapping that 4 KiB SPTE and releasing mmu_lock
+while mmu_invalidate_in_progress remains non-zero and before the host
+PMD is split or cleared) concurrently with disabling dirty logging,
+recover_huge_pages_range() can still observe PG_LEVEL_2M from
+host_pfn_mapping_level(), synthesize a 2 MiB leaf SPTE from a surviving
+sibling 4 KiB SPTE, and install a stale present mapping covering the
+invalidated sub-range that persists past invalidate_range_end().
 
-It's trusted.
+Checking the full hugepage GFN span against mmu_invalidate_in_progress
+and mmu_invalidate_range_start..end while holding mmu_lock for read
+prevents installing huge SPTEs over actively invalidated sub-ranges, as
+starting or expanding an invalidation range requires holding mmu_lock
+for write.  When tdp_mmu_iter_cond_resched() drops and re-acquires
+mmu_lock (or tdp_mmu_make_huge_spte() / tdp_mmu_set_spte_atomic()
+retries), control loops back to retry: and re-evaluates the overlap
+check under the newly acquired lock.
 
-> - Hotplug-capable slots are not handled yet.  Vulcano cards are deployed
->   in slots that support hotplug, and there pciehp waits only 4 s in
->   pci_dpc_recovered() for DPC recovery before treating the Link Down as
->   a removal, so a ~12 s outage still ends in the card being torn down.
->   That wait covers the DPC recovery which, with this series, already
->   includes link_up_timeout, so one possible approach is to reuse the
->   same field: have pci_dpc_recovered() extend its 4 s by the amount a
->   quirked device below the port adds to the link-up wait, leaving other
->   devices unchanged.  Bjorn has suggested instead that this wait match
->   PCIE_RESET_READY_POLL_MS for everyone [2].  Which would you prefer?
->   This part is not implemented or tested yet.
+Found via TLA+ concurrency model checking and LLM-assisted static review
+of TDP MMU invalidation paths on commit d06ce6f1eb5e, and manually
+verified against the mmu_notifier locking protocol.  Build-tested on
+x86_64 (GCC 15.2.0) with KVM_INTEL=m, KVM_AMD=m, KVM_WERROR=y,
+KVM_SMM=y, KVM_XEN=y, and PROVE_LOCKING=y; no runtime reproducer was
+executed for the concurrent dirty-log teardown and sub-range THP
+invalidation race.
 
-I don't really know.
+Fixes: 13e2e4f62a4b ("KVM: x86/mmu: Recover TDP MMU huge page mappings in-place instead of zapping")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Woś <krzysztof.wos@gmail.com>
+---
+Base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-> - Ports at or below 5 GT/s still use the fixed 1 s budget.  Is it worth
->   extending that path too, or is it fine to leave it until a device
->   needs it?
+ arch/x86/kvm/mmu/tdp_mmu.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-Leave it until a need arises.
-
-I'm wondering if it would be possible to detect in the driver's
-->error_detected() callback that the card is undergoing a power cycle,
-wait 12 sec if so, then when dpc_reset_link() brings the port out of
-containment, the link comes back quicker?  Maybe the ->error_detected()
-callback has a way to talk to some OOB management controller on the card
-to detect a power cycle?
-
-Thanks,
-
-Lukas
+diff --git a/arch/x86/kvm/mmu/tdp_mmu.c b/arch/x86/kvm/mmu/tdp_mmu.c
+index 44dad106f..ce496e3d3 100644
+--- a/arch/x86/kvm/mmu/tdp_mmu.c
++++ b/arch/x86/kvm/mmu/tdp_mmu.c
+@@ -1750,6 +1750,22 @@ static int tdp_mmu_make_huge_spte(struct kvm *kvm,
+ 	return -ENOENT;
+ }
+ 
++static bool tdp_mmu_invalidate_in_progress(struct kvm *kvm,
++					   gfn_t start, gfn_t end)
++{
++	lockdep_assert_held(&kvm->mmu_lock);
++
++	if (likely(!kvm->mmu_invalidate_in_progress))
++		return false;
++
++	if (WARN_ON_ONCE(kvm->mmu_invalidate_range_start == INVALID_GPA ||
++			 kvm->mmu_invalidate_range_end == INVALID_GPA))
++		return true;
++
++	return start < kvm->mmu_invalidate_range_end &&
++	       end > kvm->mmu_invalidate_range_start;
++}
++
+ static void recover_huge_pages_range(struct kvm *kvm,
+ 				     struct kvm_mmu_page *root,
+ 				     const struct kvm_memory_slot *slot)
+@@ -1796,6 +1812,16 @@ static void recover_huge_pages_range(struct kvm *kvm,
+ 		if (iter.gfn < start || iter.gfn >= end)
+ 			continue;
+ 
++		/*
++		 * Do not promote to a huge SPTE if an in-progress mmu_notifier
++		 * invalidation overlaps the hugepage range, as only a subset of
++		 * child SPTEs may have been zapped while the host mapping is
++		 * still huge, violating host_pfn_mapping_level()'s contract.
++		 */
++		if (tdp_mmu_invalidate_in_progress(kvm, iter.gfn,
++						   iter.gfn + KVM_PAGES_PER_HPAGE(iter.level)))
++			continue;
++
+ 		max_mapping_level = kvm_mmu_max_mapping_level(kvm, NULL, slot, iter.gfn);
+ 		if (max_mapping_level < iter.level)
+ 			continue;
