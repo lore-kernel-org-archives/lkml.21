@@ -1,82 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307783;
-	b=kRhbWvEnEEZp66Q9pHEwCxzgeMXlC4daAQQR1xAvgLu1SITHk6K7THzcEfr9zy4fvLn1
-	 m5so9Sy0PWI6slVk8wxhPN3p5jIbjSGb1b3GXYlCtvuXfTDAsayiY4kObwCWPWh/h0mg/
-	 XdKPA1o2+tkosRrmPR6CXD4Lr3r5kvUGrqObkWxLfyPRxfLgnuH5oVbt4oNWtsxrYTGNg
-	 w1bUBtfAqEDhT8KFoqa6LHSAO9umkS+vxMk2SU3BELN4479Rl6KSW90kitw/DioVQ2lNh
-	 nk3RZqZmwgYakGe6Tw08VFI+xWY3+u6nSTuItbtLl+hWb5K5WPZ4UFIR/9GyR5Sws7A==
+	t=1796307854;
+	b=UWImYMZAA80vqfCKp4HvKAvO0gfVGrzZcJJFdZdiw3NO/PFkt3MlAwdFS/3KM4QR+Wpk
+	 AuJWHqNZ3KqT7SB/X0bGNUpCneTkQmKW2NUhSvobs7sYugS8qwJmKlRHa+gzNFJfjHWgi
+	 wlUzyTzKsgJ50HsTuF7RvMmQFXzPaulqCS4pV1/TJI4uOwHDN2AvAKa/YfUTYrEWSnSo4
+	 aB1Pbs0QRuTqKM6eVLNqjs2/oByFtdDCQfzP2EksqWl2XodNBQN1imwACHjPVmT+gq9hO
+	 f6PESEKwVDxemx30BGOs0vbaA6rUbmbhWAVrUnOEE9JVW20EKXptMjXA0CI/Wo1utuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307783;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:X-Mailer:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 X-MS-Reactions;
-	bh=y7Qa13suC3i7liMoPRVlEabCIPMFbAG3t66wuFuL/Z0=;
-	b=DA83ZvSfxdrmYir4f7+pHB9lKlKzEgM3PEGd7xC4lpj8E8I+Ip0TfDeGC1AZFd2UOWub
-	 DAyVShMWSUmd0gjpuilshPDnBr3sNgxJ3CKvPudzMUenpZRf+bUozglXtpWZx0Ll7Lur0
-	 QEIuurd6vWwLBfnsKqh/dLjOzC+vweJt5nwkr936JcnS5+lN0q44e6vWNDMR/54z8Ci4d
-	 Qce3H+R/e/6BhrMH00BCDCjuwjH7L86kp4kVpMIClwLtND9q071oYomkFGLxok0YqJz2Q
-	 zdw3Mx0ONfpVhfxA7kMrZ+K5QXB+ndQfl8E6OnV0hGMN1107tACCeUz9ZPDooB8h3sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307854;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=/8D4+8w/E+DmSScHobGkDqM+kQ0/WDW0i7Ia5q2QPe0=;
+	b=TDs2lUGjlq+ZLzoAODAngNy9vfucRneNGmL2lQ8GY6493uTdF87baeuTfxIx+bmhFL6g
+	 tuxe5i7A3q6ca0CDehDHXpEDBKY8JJ80YE0ttc67wuyXcROud89qIeROcwgkflCcPgdzb
+	 GAr7yJZxLIOd0CTygJLssVoBNgYincrhpwxBGPM/rpm7JjjnKupq69oQdu1gFHH0nCEPV
+	 G7InS2H3GuAeeE8+ACXTZGF+ec+DtMc04l64M4BbxywqGUmjmX16O1X9qF/DPZtyNzLSL
+	 5p2jBWRjZeai7Hpce7p5reD4ODo/nP5IsTvVLbmG39APCdbR5VhL/fRlGYfHVoCZKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=VU9yS9Xz;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=MVTr54kD;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpn1HuJS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A0D606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:23:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A0D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F1A606A322;
+	Thu,  3 Dec 2026 14:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=VU9yS9Xz;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=MVTr54kD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1796307781;
- bh=y7Qa13suC3i7liMoPRVlEabCIPMFbAG3t66wuFuL/Z0=;
- b=VU9yS9XziOcQf9Q0nm2uuigJnJN376SqhnxzPKe65ssDNwX8J5QB+0EL5OexHU6rEK2Y9zojJ
- 8pJZ+OoRMDQtVjCOI0MBvnBG7Oa3e8G4+ePJta1CejMbo7MYoWGgd+ieZn8UE8kHgPWgatyU0eH
- mCKrbEhHyGbsOAXJ/KsaQLg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1796307781; bh=y7Qa13suC3i7liMoPRVlEabCIPMFbAG3t66wuFuL/Z0=;
- b=MVTr54kDw2Avgh/gf/G3p3xwiDEWonvuP4GXtREnKXlWvCg591PCZaKFucs/Hw6Z9IzVNVYCY
- HtEJ2PMcxbKefRuGbZkNFsmsxxektYTvii6Bg7fElewrsNfE6PDX7I15zWhmKKxjKLQJ91nrqMw
- YxFAeQoadNIYi+6k4kkIJbU=
-CFBL-Feedback-ID: 6b117b434da82926e24c583c:a397d8eb41068d273e4328207dc16f7c
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b117b434da82926e24c583c
-X-Forward-Email-Sender: rfc822; echaudron@ovn.org, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Eelco Chaudron <echaudron@ovn.org>
-To: Aaron Conole <aconole@redhat.com>
-Cc: netdev@vger.kernel.org, dev@openvswitch.org, echaudro@redhat.com,
- linux-kernel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>
-Subject: Re: [ovs-dev] [PATCH net] MAINTAINERS: Update Eelco Chaudron's and
- Aaron Conole's email addresses.
-Date: Thu, 03 Dec 2026 15:22:55 +0100
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <E8BAB59E-FD3A-4392-AF10-D0E5C1E1E523@ovn.org>
-In-Reply-To: <20261203135126.3842055-1-aconole@redhat.com>
-References: <20261203135126.3842055-1-aconole@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpn1HuJS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4561F00893;
+	Thu,  3 Dec 2026 14:24:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307853;
+	bh=/8D4+8w/E+DmSScHobGkDqM+kQ0/WDW0i7Ia5q2QPe0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Jpn1HuJS/cNS5GFxjbfswtW2G6kPtVdoYaq8HvqylDkkNCR70ebqi5MAJxVFpuIxD
+	 IRc+6qJJ0XsKSfwU1hp3Zo8ls567iBwSnuPgutO+u9F3uQ7bCNG1/kE6JFwMxe+RfP
+	 MQLy8yv84vb15qgyOprTI+UpMW2m6Pzfc0DYjfWXqYFc4q5GhUdXKAx5Y5xkn27VYl
+	 cPQMlyG8lOb4EOky1jPO3YcV5K1rzlJrhHSL0UueU0QRruN5tLXp1XeZ+htABb8fDh
+	 v0mtq87CtI8MLYr5cmfu9DwQWmOGBkzUN389++9niAX11dEIwID2ciyCA3bQEcfMRJ
+	 ME1qzU/n7RYBg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,15 +49,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-MS-Reactions: disallow
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 1/3] dt-bindings: power: supply:
+ samsung,s2mu005-fuel-gauge: add S2MU106
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Kaustabh Chakraborty <kauschluss@disroot.org>, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Yassine Oudjana <y.oudjana@protonmail.com>
+In-Reply-To: <20261128-s2mu106-fg-v2-1-2c3142e05aaf@gmail.com>
+References: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
+ <20261128-s2mu106-fg-v2-1-2c3142e05aaf@gmail.com>
+Date: Thu, 03 Dec 2026 15:24:10 +0100
+Message-Id: <179630785007.127483.5667054817653920066.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
+On 2026-11-28 01:32 +0300, Adil Hüsrev Tepe wrote:
+> The fuel gauge in the Samsung S2MU106 PMIC has the same direct voltage,
+> current and state-of-charge registers as the S2MU005 one, but lacks the
+> MONOUT averaging registers, so it is not fully compatible. Add its own
+> compatible.
+> 
+> Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+> ---
+>  .../devicetree/bindings/power/supply/samsung,s2mu005-fuel-gauge.yaml     | 1 +
+>  1 file changed, 1 insertion(+)
 
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-On 3 Dec 2026, at 14:51, Aaron Conole via dev wrote:
+Best regards,
+Krzysztof
 
-> We will use our ovn.org addresses for future review and discussion.
->
-> Signed-off-by: Aaron Conole <aconole@redhat.com>
-
-Reviewed-by:  Eelco Chaudron <echaudron@ovn.org>
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
