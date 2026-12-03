@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310395;
-	b=SSm+K8WUEOfPszSCZzWOv7hMNVGPCP3mDNN+vWvlaNvX3XJg/j1evmCFJgImSMOU4BfH
-	 kKCY/AMZ42FMBWfI0bB7sqRvBXQWzM6RjO4yBN3T+tC13m43jcNTkoYcs/0g/0dVDlNvS
-	 v5/n90Do1N9BnxldDVERN8WFe/YWQD318Ym7aKuh4ITBvpiV8yUa7+g046ni+7M4ftSv9
-	 6QKypXTFB85KL79dmnClfXi5GS0QWMKvV62X/V/JBqaOgvTNLg1PXBRm0nrFFghpyYHx2
-	 cqhHMjCA3Zq3/yridTAGHHKlm5XgPFSAsGg/dQE588GBGva1BKqWhnhJLkYwxgGnhtA==
+	t=1796310451;
+	b=oupyrMiJsYIiB7EvPBiD9xX6v70thaFgHRHmpNCPl+kmVjQrpg8QeBUdDHkQSxM9miI7
+	 eahotP4792uGnnvjvT693AxX+FfowkmCBpTBosV1/EG+k/88qiswMJwIDrjZ9Xqo1Rs9J
+	 YBr9gcjZkBsEasTI4xuTEXxjdlEqdstF75swtAqcdk/FCXpjBkbDBqVGG1wB0K4K7IXv1
+	 lLlspCwm9w200mYpodsLk0a+C97dXuGpIg+DFP3DTpWHST2EhpnFcwqLvi8IvcEbnYKZ2
+	 OpyyxwA5QqzblOxO0WKsENE8fpHJ/ZoVynHjKtBqBymFh0wKddBRZfVSi5ohzTSmWdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310395;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
-	b=v9Ck2TOtCaGO/JaqPlGSuDaZMG+inbjd1kXDB4CBj7Oz2+lvHaQtPMV1XWLn7Q5+5fgl
-	 +Zw00CYIr5p82Y7cBDmTgo8f69bnRrKS3/U19sg+EDRb9noGTK9awPLmdQ0q/KnLOnkVD
-	 fvtTvaxyjY/WFWQnFUxYyzyrbldE9L1sYZJSSE8v5ee3tg6LVhRB1iaCrLG7YqP1ZTIx0
-	 Tnp/fXYPXkeqm19clVHX2E0O93upyhASNUUsyUDpF6E/rKi/J8s7wP2rRoKdrAGf0BuHa
-	 sraux/KskOnMbT0Q86kVEK2WJzfPfYTO5ys+FTze6tzg6m4GBSI4bdE7wdDOsPDFcwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310451;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=cDPP3PyTwz6fyREpKQRjF+rHeg11nXwZhKRP5VQBbiM=;
+	b=0ZOKuuX4CzyHYXuqpl+TIzkxiZmUlRsQ5unc1A7MuUW2RBm0IhRgPQoVrfM43V2SkjCt
+	 VgMLwlS2JMK1Pwigdr275rFNr6DFDbMy61N6Q8PndEDBISddhyh5OlOBUkvZqAk2kwHIO
+	 WIFyJ4PVs2C1iotRnecLQwMA/ssiEPKMRrw8uIshEeEh3FSLPBAU7MFlJP+drssNEu4t6
+	 gxtod/2Z2Hv1WrlKCdmc2c2b3OYXDpfYA2bzqNyc4CFewle2pVa9nw+LgZs6wozww4n9Z
+	 0zie4h+cSXM8fKbH3I90QiyTNtEnrpKb+u48d4LlXbBB/pvi+yN69Jw1CWKNqt4Fr/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="Lj/kChs6";
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EB9606A32C;
-	Thu,  3 Dec 2026 15:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AB2606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71AB2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F168F1F000C1;
-	Thu,  3 Dec 2026 15:06:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310395;
-	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=Z04R78Zg0HVYbnbITGVgOudnlO+2zJPmtMN3dlmTRDzfBnYsdRZGxE45t+ZPFMIOo
-	 fa/nR/r8IWr/1LUZaeUTR06Z686WU9q6N4f3z3jkbB+bEkT9xHkSLRyyT/kkgzPUrN
-	 bitPxLtE99F1IHHD/Kv3OPslvuABL6fDKS5QYGbQBTVQuAioxFOPP0cCSm7CBhySnu
-	 sEVQbqNKUkAJ87cpdJRSXdhO1BSeNQDQh2hcusNqhlu21AmV9zU4bzY/SFtPwvWuZs
-	 FWlqJC6+dj+dqefVnKhEW2tmT9aJcUlfqnr6Jh+tcMjeHlOXhEacLg+YlHcFPaxOeE
-	 oYqBCFln5M9iw==
-Message-ID: <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
-Date: Thu, 3 Dec 2026 16:06:22 +0100
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Lj/kChs6
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261203150727epoutp0277a1675843d9385b55dbe53f683b7fff~txtWwSHiz2104121041epoutp02T
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:07:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261203150727epoutp0277a1675843d9385b55dbe53f683b7fff~txtWwSHiz2104121041epoutp02T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796310447;
+	bh=cDPP3PyTwz6fyREpKQRjF+rHeg11nXwZhKRP5VQBbiM=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=Lj/kChs6fBJMrnG6O8rU9LpGgMC33X2wZsYIEQWQc9YTdDv0cCp9tXWfVDaMeY3yY
+	 BE2rDnKLTF2d/TMlNepyfB80mpMt4hi8BdSSlebqPt0ZAFIfCFUK6NYFSV4t7hV8po
+	 mXomUfhbqkzgEyVhZSgOSELSihgi49e/lv3HtAdc=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261203150726epcas5p15a8f76ade35a645b76d7c293cd7db583~txtV6vQ-12533725337epcas5p1j;
+	Thu,  3 Dec 2026 15:07:26 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.86]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgHzd5Rdxz6B9m7; Thu,  3 Dec
+	2026 15:07:25 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497~txg43TY7u0535305353epcas5p10;
+	Thu,  3 Dec 2026 14:53:10 +0000 (GMT)
+Received: from bose.samsungds.net (unknown [107.108.83.9]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145308epsmtip108b8a9af71a671c2f906ddd0ab77116b~txg2fb4a43144431444epsmtip1e;
+	Thu,  3 Dec 2026 14:53:08 +0000 (GMT)
+From: Raghav Sharma <raghav.s@samsung.com>
+To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	conor+dt@kernel.org, raghav.s@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+	pokala.reddy@samsung.com
+Subject: [PATCH v4 00/14] Add clock support for Exynos8855 SoC
+Date: Thu,  3 Dec 2026 20:40:32 +0530
+Message-Id: <20261203151046.1562399-1-raghav.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,106 +82,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-To: Dave Hansen <dave.hansen@intel.com>, Daniel Golle
- <daniel@makrotopia.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
- Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
- Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497
+References: <CGME20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497@epcas5p1.samsung.com>
 
-On 03/12/2026 16:02, Dave Hansen wrote:
-> On 12/3/26 06:39, Krzysztof Kozlowski wrote:
->> On 02/12/2026 21:55, Daniel Golle wrote:
->>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
->>> URX641, are network processors built around Atom Airmont cores. They
->>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
->>> device tree to the kernel. Drivers for several of their peripherals
->>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
->>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
->>> for any board using them.
->>
->> That's a DTS platform, so I propose it should be handled just like other
->> DTS platforms - via SoC tree. But regardless of that decision, DT
->> bindings rules are applicable, including clean dtbs_check.
-> 
-> Do you mean the SoC being the one that funnels the code upstream? Or
-> does that imply a different location in the kernel tree?
+This patch series adds clock support for below blocks
+found in Exynos8855 SoC
+TOP & PERIC
+PERIS
+HSI
+USB
+There are many other blocks, for which the support will be
+added in a forthcoming patch series.
+Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+---
+Changes in V4:
+- Addressed Peter Griffin comments about adding QCH clocks etc
+- splited CMU_PERIC to a seperate patch
+- collected Reviewed-by tags
+- no change in dt-binding, only .h in include/dt-binding is
+  updated with new clock defination, so kept all earlier Rb tags
+Chanegs in v3:
+ - Addressed Sashiko review comments
+ - Collected Reviewed-by tags
+ - In patch#2, added samsung,sysreg property to the binding,
+   somehow this was not cought by dt_binding_check
+   Have kept reviewed-by of Krzysztof on this patch  
+Changes in v2:
+- Removed name duplicates login, as pointed by Krzysztof Kozlowski
+-Corrected the sequence of binding, driver and DT entries
+- Removed <linux/mod_devicetable.h>, as pointed by Uwe
+- Added all the TOP clocks in single patch
+- Organised the patches in the order: dt-bindings → clk-driver → dtsi
+- Added Automatic Clock Gating, as suggested by Peter Griffin
+-Since we are adding ACG, we need to add SYSREG, hence, added that
+- Followed the name mangling strategy as mentioned in clk-gs101
 
-The first, SoC tree handling the patches.
+Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-raghav.s@samsung.com/
+Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-raghav.s@samsung.com/
+Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-raghav.s@samsung.com/
 
-> 
-> I honestly don't have a strong feeling about it either way. Grepping
-> shows only one other existing .dts file in arch/x86 and it's from 2010,
-> so ancient history:
-> 
-> 	arch/x86/platform/ce4100/falconfalls.dts
 
-Thanks for pointing this - it should be moved to the same place, e.g.
-arch/x86/boot/dts... or this code here should be moved to
-arch/x86/platform/. The first option is however more common across
-entire kernel.
+Alim Akhtar (2):
+  clk: samsung: clk-pll: Add support for pll_4313
+  clk: samsung: exynos8855: add block peric clock
 
-Best regards,
-Krzysztof
+Raghav Sharma (12):
+  dt-bindings: clock: exynos8855: add top & peric clock definitions
+  dt-bindings: clock: exynos8855: add peris clock definitions
+  dt-bindings: clock: exynos8855: add hsi clock definitions
+  dt-bindings: clock: exynos8855: add usb clock definitions
+  clk: samsung: exynos8855: add block top clock support
+  clk: samsung: exynos8855: add block peris clock support
+  clk: samsung: exynos8855: add block hsi clock support
+  clk: samsung: exynos8855: add block usb clock support
+  arm64: dts: exynos8855: add cmu_top & cmu_peric clock DT nodes
+  arm64: dts: exynos8855: add cmu_peris clock DT nodes
+  arm64: dts: exynos8855: add cmu_hsi clock DT nodes
+  arm64: dts: exynos8855: add cmu_usb clock DT nodes
+
+ .../clock/samsung,exynos8855-clock.yaml       |  196 ++
+ arch/arm64/boot/dts/exynos/exynos8855.dtsi    |   95 +
+ drivers/clk/samsung/Makefile                  |    1 +
+ drivers/clk/samsung/clk-exynos8855.c          | 2752 +++++++++++++++++
+ drivers/clk/samsung/clk-pll.c                 |   11 +-
+ drivers/clk/samsung/clk-pll.h                 |    1 +
+ .../dt-bindings/clock/samsung,exynos8855.h    |  396 +++
+ 7 files changed, 3451 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
+ create mode 100644 drivers/clk/samsung/clk-exynos8855.c
+ create mode 100644 include/dt-bindings/clock/samsung,exynos8855.h
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+-- 
+2.34.1
+
