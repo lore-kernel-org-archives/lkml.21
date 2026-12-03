@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.41.104
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265419;
-	b=aya5DgUef5Nv140Jp+/eYiAlC8NMYztVmAmjrVNgXEZh0FHHJmgyqzFBvKQneo/si3KN
-	 WOL2IA2yBH+BEuBsXRpayAaT8Hn4EGqx59nmtK10IgFqn1gsycpH1vUlaJjQkC4q4qlH3
-	 ukcJMda/sd9qjoW0a2YF4bPZfiQiSW8Lu01l4OwH8NHOuciYGJZgzLdBi14SW8zgJeuXF
-	 PnsBeNZ/rtOptG6a4O+COKMywaBvsQkOk7gYVKmgYBjAbJHL3laL87uUp72Rmp1r64mEq
-	 /Pytjrh+x1FBTE2Cl6klK7KToKX0mUNmq3ixX7ukeMLjSnpJNL0lzgX4o1phLpDM39w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265419;
-	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
-	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
-	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
-	bh=vBBNk5yCR/XFBQEogUHCnmODraF+LfzkPgpCOMnGKZU=;
-	b=bQn/DWC1ydViKWh77gKBq9a3fafT6wH0r/p5wWY6CM9+tfpGyXQpnSxVuOGrr850UyQP
-	 v1vE3XBr8quJKPhBaizkCtwGXTV6XvDdaKw5Sgw4JTpa7D3T0aGJjipJab6yIIHpM6+4d
-	 K/ls7ShTOh4swJct/9osHtpp8alXEqpm1OE8cwlwClrbtoYJKRK7mEZ2yRH/peSHZ/qWu
-	 SN+rvdWnIH45w2Kuzn4j0ZJwVhw4TtcZO8vQi+oQhMXPYJCe4lwA4Z3riXO5KEeqYLg4S
-	 TzKQJ0KBv5DL5DNKfyhnmXRF2jOQE7YWqNrUihQD0kPsgwkcy0++y0EmigyMVP6mIWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pribit.com;
-	spf=pass smtp.mailfrom=pribit.com;
-	arc=none smtp.remote-ip=35.216.41.104
-Received: from prod-dose-smtp-2.daouoffice.com (prod-dose-smtp-2.daouoffice.com [35.216.41.104])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796265483;
+	b=1C4Hm3KBxHqPghJQKtllm0rUKC6Bwg12G32w113nBpp2JupZhIxyc7KCbafJVovfo68p
+	 PRi1uHX6ln5RZJ281RgBg/4dJeEHTRlDZdldtfWyysS07OeHKLDrytOJWitwVQn3TCPz0
+	 +Bcpj58MKogydbsz6iz8sR3iHY0UslYhwBYUqVUD+C+dbpyZJd3ox80FF4VTR7yGoueT9
+	 F/ygjc6Lr8qdF1mDc4vjVZYGZrDo6XmepNxfUmiw5yIjdt76szIGxDygxrkfymCI6rYbX
+	 0Q5sCsoEzDtf7hbHA547J5Ipk52zrte4t8RDisS75KticBN4ObG8AFxqJEqBQXYhzkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265483;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=cFqqSwOWskUZsbu0uWI2YF/cfh0W1OAY6+s9PWNFthw=;
+	b=cN04o+Pn59QDJ5i4ZeRqYn0BjKj7v9I5ndJLifGvifU9zNLiwgPVMPdUEd917/MSbrLU
+	 ND0TMQKFbb+UNqLOVKExXmmGAIPQcdVEyKNfZ4LpwPjHt/WUM75hVDywTaJhCYARxHT0/
+	 5YG9x/GtHiRREVRmJdUfmNMFmHlf0VGpOEijiNhzAX3kSYblwkGqO5MDZKcdg4GEHmx5v
+	 a7XnZ1dUSigRUp5cifcBpxqot5N7bo1GtbS0FmiKrj45EofZYDSYPcIX+BxwiKPg90ZdC
+	 6Hil+ABnsjaxgzHBS+C4SCT6bO/quooaQvPzkJoWQYJ2DQZHVQfHTZhXOTXDNwEEN1g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KK6WprtL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F102A606A322;
+	Thu,  3 Dec 2026 02:38:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KK6WprtL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796265482;
+	b=RVbdEJ2fYgspBO4Zk/1oA1HCkTYGi+7ILIlrfuR8J5GD8+DTWYKwj65heTyeoy6Sq4Zb
+	 M6wkQV9yUI7yJ6YE9Z8cbLCWLZqz6/MnZtJHDadUDmRZV46sykV4U2haGH+Wm+SdaW1QP
+	 M/qbHVuaA3HW0Wc4k9hlcH/CkV7sD6p4PwrHsZuhwtG1VPIgh7V1jaFt+oB0gS0EFFac3
+	 nEblxlQiCenwCA+uEmOno9Qqh0nozcs/NP4x6DDOV/lpYx0ebTP/ic2GufuICn5uA6Sq2
+	 1VkIrYlwoLdnhXblfjjRYAl5no9FyDcbDuvc1Reqy6Y1cyYZWuW4eIJruJWc1msV12Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796265482;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=cFqqSwOWskUZsbu0uWI2YF/cfh0W1OAY6+s9PWNFthw=;
+	b=OKMOJkBx4aIKZae/gukQlSZXLWL7eUkhTkMs4aCMmUq2iMv48lq1H4VqpX+6g2KmfIqA
+	 7u6dXSQFLpncf+GI9WOgae6iNLmC39tUR1YHTZ0ZFxSogGL3qtPkJC8h0sT0dSPxiK9rt
+	 3wHq/p+hH7KJ5y5TNZ0N7P7Vy+oOMmY1/wK75RWUPcGg3QxNEznYJKYoLWBssjh4EaK3o
+	 NUB3hoipL7a4UEfP+4BPLhw2Aqbf+uQB+Xh2HJPZ5WODCbGpUqK0wwgQr4LxIYcb4mlLm
+	 bXLkxgUN1wtboKYkauCHdtnyXW3idbDy/er8okkNMBszPIcfZnE9MuBS7OdXaT+U3Ow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62EF8606A322;
-	Thu,  3 Dec 2026 02:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62EF8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
-Received-SPF: SoftFail 
-	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
-Received: from [106.245.249.210] ([106.245.249.210]) 
-          by prod-dose-smtp-2.daouoffice.com ([10.37.10.9]) 
-          with ESMTP id 1796265289.103939.140287189849664.prod-dose-smtp-2
-          for <>; 
-          Thu, 03 Dec 2026 11:34:49 +0900 (KST) 
-From: Hong In-su <his1415@pribit.com>
-To: steffen.klassert@secunet.com,
-	ebiggers@kernel.org
-Cc: antony@phenome.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	sd@queasysnail.net,
-	andrew+netdev@lunn.ch,
-	csh0052@gmail.com,
-	oss-drivers@corigine.com,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	his1415@pribit.com
-Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
-Date: Thu,  3 Dec 2026 02:34:48 +0000
-Message-ID: <20261203023448.64310-1-his1415@pribit.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aw_YINcm2NPEPSl4@gauss4>
-References: <aw_YINcm2NPEPSl4@gauss4>
+	by smtp.kernel.org (Postfix) with ESMTPS id DA17C1F000C1;
+	Thu,  3 Dec 2026 02:38:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796265482;
+	bh=cFqqSwOWskUZsbu0uWI2YF/cfh0W1OAY6+s9PWNFthw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KK6WprtLQVkc/JDcclB1XHhACdP4iW8e0mC/Wm4qYJU8DFIGT/4MvsS3A60qhEzO7
+	 mhjUeQmAojO3OlHCracJs7Bg6qbyU9q9Cuvucv3VYzkiTGBoNcjluhNIlyBaIq/iPj
+	 0EwpN5gb7PmvxHWkDVg44J5JVov5Y7ZAlGHxFOxqHqkOL19PFSgXLKVDn0+tBxslwq
+	 6VSUN+dEEzE0DmKZZYUbKrRYpRvoZkeH0gAoRAlwDE2Z+7ja3JxgzOovKyqYsZmYDq
+	 MEFiyueYd3kbvtsOMLuyNc8i58OYARETVY8pqeGHE3VdFC9XAlLUvjXppRAkDizu4y
+	 dfYU7DWONBElw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 356814F774;
+	Thu,  3 Dec 2026 02:38:01 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v2 0/3] iommu/rockchip: page fault and reset handling fixes
+Date: Thu, 03 Dec 2026 02:38:00 +0000
+Message-Id: <20261203-iommu-rockchip-faults-v2-0-40e11e3132ef@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,94 +83,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TERRACE-SPAMMARK: NO       (SR:31.14)                     
-  (by Terrace)                                                  
-X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
-X-TERRACE-SID: 1796265289.103939.140287189849664.prod-dose-smtp-2
-X-TERRACE-CLASSID: Terrace Spam system                                      
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0K6dkwHUIwr7mFY9GeAUUpJC0RDu
+ LuAB3D5kve9bxGRAlMU92QRgWaO7PsN0lMiTKv6hoDtxiKV6RURJbB3boLgzcu0PECtpm6MIA1
+ SjibLyBZi2w6Ban4f3Uf14zjpJ5lxj+1Gy3H04XMcz7h7/z5mBAkarVWXIrda38rGKe7OxjtRr
+ ev6BX9jIxrMAAAA
+X-Change-ID: 20261110-iommu-rockchip-faults-0c1e41c33ed7
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Jeffy Chen <jeffy.chen@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>
+Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796265480; l=1861;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=VlM6nvv6bE2mo4PRTBD4H58lsnLLEF2vi5gjYqMeDvo=;
+ b=otyUFKSZRoaeqoXz3wuHgKza0iY8Y2JEj7Xyby/YCgF0SmOZK1+jXET+/M4mbUXjrSJBpakGI
+ f9Syo+gmUetBDxbczUVjLzp1AZ3aV7O/wyPqr50vLdbSG82i2TBy/ek
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-Hi Steffen, Eric,
+Fixes for the Rockchip IOMMU, found on an Orange Pi 5 (RK3588S) with
+codec jobs that fault (Hantro VEPU121 JPEG encoder, rkvdec VDPU381):
+the fault reports are rate-limited, FORCE_RESET had its poll period and
+timeout swapped, and the stall/paging helpers skipped a bank whose
+state differed from the other bank's.
 
-Thank you for your feedback.
+The faulting encoder job itself is recovered by the Hantro series
+"media: verisilicon: Recover the Rockchip VPUs from faults and
+timeouts":
+https://lore.kernel.org/r/20261113-hantro-robust-v3-0-82383c722ad2@gmail.com
 
-I understand the concerns about interoperability and the
-maintenance cost of supporting additional algorithms.
-However, I would like to clarify a few points.
+Tested on the same board with bad JPEG encode jobs.
 
-WireGuard and IPsec have different design philosophies.
-While WireGuard deliberately uses a fixed set of cryptographic
-algorithms to reduce complexity, IPsec is designed to provide
-cryptographic algorithm independence and flexibility.
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
 
-RFC 4301, Section 2.1 explicitly describes cryptographic
-algorithm independence as a design goal of IPsec, including
-the ability for different user communities to select different
-sets of cryptographic algorithms.
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Changes in v2:
+- Drop v1 patch 1 (log_iova() on a reset IOMMU): superseded by
+  b62f4603b0d5 ("iommu/rockchip: do not walk the page tables of a
+  disabled MMU").
+- Drop v1 patch 5 (hold the master in a fault storm): it masked the
+  fault interrupt, and Sashiko found races in it; the cause is fixed in
+  the Hantro series above.
+- Rebase on iommu next.
+- Add a Fixes tag to the bank patch (Sashiko).
+- Shorter commit messages and comments.
+- Link to v1: https://patch.msgid.link/20261110-iommu-rockchip-faults-v1-0-b1dda574dbb8@gmail.com
 
-https://www.rfc-editor.org/rfc/rfc4301.html#section-2.1
+---
+Arun Iyengar (3):
+      iommu/rockchip: Rate-limit the page fault reports
+      iommu/rockchip: Fix the poll period and timeout of FORCE_RESET
+      iommu/rockchip: Don't skip a bank whose state differs from the others
 
-While AES is currently well supported and considered secure,
-no cryptographic algorithm can be assumed to remain secure
-indefinitely.
+ drivers/iommu/rockchip-iommu.c | 82 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 59 insertions(+), 23 deletions(-)
+---
+base-commit: 052bac98639386c83fc5d6d74a645fd993855fbc
+change-id: 20261110-iommu-rockchip-faults-0c1e41c33ed7
 
-DES, MD5 and SHA-1 were once widely accepted and standardized,
-but advances in cryptanalysis and computing capabilities
-eventually led to their deprecation in security-sensitive
-applications.
-
-This is not to suggest that AES is currently insecure or that
-ARIA is inherently more secure than AES. Rather, I believe
-that relying exclusively on a single block cipher may limit
-our ability to respond to future cryptographic developments.
-
-Preserving cryptographic agility and maintaining viable
-alternatives, rather than converging on a single block cipher,
-is consistent with the design goals of IPsec.
-
-Furthermore, ARIA is not a new cipher implementation being
-introduced into the kernel. It is already supported by the
-Linux crypto API and has been supported by kTLS since commit
-62e56ef57c04 ("net: tls: Add ARIA-GCM algorithm").
-
-The proposed XFRM changes reuse these existing implementations.
-I acknowledge that extending their use to XFRM introduces
-additional testing and maintenance requirements.
-
-Regarding IKEv2 codepoints, I agree that standardized
-assignments are important for interoperability between
-independent IKEv2 implementations.
-
-However, XFRM is independent of the key management protocol.
-With these changes, users can configure ARIA-based IPsec SAs
-and policies directly using "ip xfrm state" and "ip xfrm policy",
-without involving an IKEv2 implementation.
-
-To verify this, I tested ARIA-CBC ESP tunnel communication
-with HMAC-SHA256 on Linux 6.8 with the corresponding XFRM
-algorithm descriptor backported, using only iproute2 commands
-without an IKE daemon.
-
-All five ICMP echo requests and replies succeeded with no
-packet loss. Both XFRM SA counters and packet captures
-confirmed successful bidirectional ESP communication.
-
-While manually configured SAs are not a substitute for
-automated key management in production, the absence of
-assigned IKEv2 codepoints does not make ARIA support in
-XFRM technically useless.
-
-Nevertheless, following your feedback, I have contacted IANA
-to inquire about obtaining the necessary IKEv2 transform IDs
-based on the existing ARIA IPsec Internet-Draft:
-
-https://datatracker.ietf.org/doc/draft-nsri-ipsecme-aria-ipsec/
-
-IANA has acknowledged receipt of my inquiry, and I will wait
-for their response before proceeding with the next revision
-of this series.
-
-Thanks,
-Hong In-su
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
