@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270056;
-	b=rG9fe/ii2e7SOxwVFqJLRfE9R6tF3xtyKDpUqy5PLOB7Pc5qKx3EJXv65QOQo6zrz9BJ
-	 tX1/qtcpxsq/fQaGalk7VwQu9giIieFpafhIdvxLiB3+zpFJqMAqxSnClDbImKXAJSSdV
-	 SxSoAowpKFBjr5pV97k1cjMGFZgjFifEpMRonxgFOs3+62e/pN0DC5+ce37xBtDh750rm
-	 DCKA61ONFMgg4XQiISmRyga0GK388+Pgg6pSfMHExB0F2a9t504noZswQOC/NLYgvNpKS
-	 NjtK9RR0nRNVW91lGI6hsX0rM+eo1nK02OJcOp8q/3gicP6frBpmxQJQGQ3G2CAsjng==
+	t=1796270076;
+	b=B9uFTec76aG6APcrawW6I37LriZ84pbdYfkh9skZ6Kupep/GOFfeBsoxZaZZaB977HhZ
+	 VhKM/YsbWH4TnnQjkVQgo0ZWxxsC5BAGqpQ/SdL7iZaQJ8rpAgrVfl4MHjA8wStCSc/iW
+	 Gfpdr1nov1iEwVm75EG4uziNMVLK3THc7aOy4kmzZKNenn7FKwRS6kw6kt9fz0qKn+oGD
+	 jI5QohfJd3lAyPfubfhhDrtOBJC/yB3q4X3vULjt4mUu5NtkVSQ9KomT8iTdy2N1d29nE
+	 LDaje42nZ4gLsUDEwQwHPZuURFocuwEVgONj82bGm2u8WCZM1v3bD3dDOKXLuS1IfnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270056;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=V3QTuK9rr2mbwhpQuNRFZFr7sbRH0SuIzEgoKmcggnc=;
-	b=SxJmSYTPqZ5CymUldckbp/g+AT34nHXO2IthKb3bziZksPUVUC6Pm7qLlwMY4tXFGdCl
-	 FF5gIxcSPggZNK+QMTPh1tW+dDj+PwSV5CH/WG8peylADnwWqAFr62qP4XqPwUKOGtAKr
-	 W7YI+zFKhP8bFSTFQ5SWARiYz1IDLRR8juBp+NpQBXk3Jw4V44ohTQRprIYhz56j5aLxA
-	 6jUeRjumE78heSeqcsu1nvt+NI47+SvI5amgh9Kkd6VG4JV45ilCNpN9qxpbQP8piabtv
-	 IAQMI8ZzU3ZM6LKvAaRxb9d/2xxyqkUNBBRVRHmMdDAjQxKaGh6Cv720m+i1xbVUDmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270076;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=BQw5mDz8rlD0yYQ/AKB5dty+bq1MLR2LOEbrkFcJjWQ=;
+	b=cgP3RlZK41FbbFpOP0qiAUbi2wlXnNWI5ckU6VTFT/dgeT2ewo3151AYUrvM30jLegDm
+	 YsHZWVoPjvYdU8PwpW/LJkPXlhHvWZ+QtLj6Zy30WM9nFs1Q6xMRJSuM91B4oBnQtnMk8
+	 OyWjPqU3SxAY7jx2zuDi/9YWX6Kcqx2gOlIBFHDZvVePwwusLCv2Y/xUIBZ+eC5o686xL
+	 Y4w0zhcPC5G/hwegomXdW9gWV5WXIRhteoEZWB+sxZl5EmLaZtVwOm0sJZYZRMT2s7KX6
+	 KtPDxt0rMxc6lZhkuK+IvRu7MgdnX0A7XWU2vIDNFr+u5LAwDA0zK77qmPfBx6x0P7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m59k3F3q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A522E606A32C;
-	Thu,  3 Dec 2026 03:54:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m59k3F3q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C4B1F00899;
-	Thu,  3 Dec 2026 03:54:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796270056;
-	bh=V3QTuK9rr2mbwhpQuNRFZFr7sbRH0SuIzEgoKmcggnc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m59k3F3qfaaY8CE5hNAvK9FNazi8nIHzf3Ixj5W+GuzVqatLIhBPvdrRF1fBWkt5u
-	 VRPif2U1SSjizuGyyQUbE8wDFH09Fst6nBQVR2e1Ese0NGLCy6qr0or+OvGJYuC0U4
-	 NGhmemd2xMV7SMAcrgvRAcv2q2fhYwzVcpq0CtBKB8R2ikSbP0c5sB8JcmiSJdLgP3
-	 FnNOjbrspAxVjvxk35k2lNAvhMZYByY+/8nFTh90YpJcuYwqwMk5T2ojMJ+Blz+kbq
-	 J+bnGQSQFtRuVbe31vyKOxd1P7Z6msjMM2mxB4zopFT79N8ChbJZQK7DsRtY/ZPpUq
-	 5fQJKJ73E14+A==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Luca Weiss <luca.weiss@fairphone.com>,
-	Alexander Koskovich <akoskovich@pm.me>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Subject: Re: [PATCH v8] arm64: dts: qcom: milos: Add Adreno 810 GPU and GMU nodes
-Date: Wed,  2 Dec 2026 21:54:12 -0600
-Message-ID: <179627004851.566700.10631468777190838769.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261001-milos-gpu-dts-v8-1-98b14721b7e4@pm.me>
-References: <20261001-milos-gpu-dts-v8-1-98b14721b7e4@pm.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD49606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD49606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAC3wJH45xBretdFAg--.1964S2;
+	Thu, 03 Dec 2026 11:54:32 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Lee Jones <lee@kernel.org>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	patches@opensource.cirrus.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mfd: wm8350: return an error for AUXADC timeouts
+Date: Thu,  3 Dec 2026 11:54:30 +0800
+Message-ID: <20261203035430.67459-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20260702160019.GZ2108533@google.com>
+References: <20260624144227.75230-1-pengpeng@iscas.ac.cn> <20260702160019.GZ2108533@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,25 +53,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAC3wJH45xBretdFAg--.1964S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Xr4DWrWkJw1kJFy5uF1rJFb_yoWxCrc_uw
+	1aq3WrJw1DArySva1DGF1jyrW8tasruryYqw10qry2ya48ZFW8X3yDZrn3Z348W3s7Kr12
+	kFn5urW7try3WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbzkFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_
+	Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
+	2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJV
+	W8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw2
+	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x02
+	67AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUsiSdUUUUU=
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
+Hi Lee,
 
-On Fri, 02 Oct 2026 01:33:39 +0000, Alexander Koskovich wrote:
-> Add GPU and GMU devicetree nodes for the Adreno 810 GPU found on
-> Qualcomm SM7635 (Milos) based devices.
-> 
-> The qcom,kaanapali-gxclkctl.h header can be reused here because
-> Milos uses the same driver and the GX_CLKCTL_GX_GDSC definition
-> is identical.
-> 
-> [...]
+I checked the callers. show_voltage() and the power-supply voltage
+helpers scale the value returned by wm8350_read_auxadc() without first
+checking for an error. Returning -ETIMEDOUT in the core alone would
+turn that error into a voltage reading instead of propagating it.
 
-Applied, thanks!
+There is a separate read-error issue: wm8350_reg_read() logs a failed
+regmap_read() but doesn't return its error to the caller. In particular
+the AUXADC power-down read/modify/write can't tell if it has a valid
+register value. My timeout patch doesn't fix that.
 
-[1/1] arm64: dts: qcom: milos: Add Adreno 810 GPU and GMU nodes
-      commit: 3c8aaf4ec2ac1c450e284fa0d8817eba101d146a
+Please drop this version. A change to the ADC return contract has to
+include its consumers.
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Thanks,
+Pengpeng
+
