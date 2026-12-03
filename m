@@ -1,110 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.95
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313489;
-	b=bU+Cz9mWqgpbA77Uw7ouHMeOgioh39nB6Zc86Gt+paBA00gWK+pzDFY/iH/xrKvSD9Lc
-	 8Qtu2iF9NcS6WrLatkESLMZFq1yeDfFsDR+DBP+0BoqWtJc8rYiFksKs4Xx6A4iyTeYn+
-	 NpAbyvSQ/REvflKEv6Pi6HrHi+PPErr202rBQRvJiRc4QYwxFzamgdvae75NWb1/p7YS2
-	 YW7PInl5pdFXc354nFYLGGqrTZjS2RSAtMl0K/q9IRQqvusD414LT4w77aDsdukC+XLG2
-	 83G/aLBlxdfei3PogPoXOS/Lfqi3gjP98A5Dbanf1o3k4u7nvKe7SJu3nXqq3c5cGFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313489;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SZBz7KqjvPRLii0lM7GkK06qORNsnb/u6GuFyjcyDEQ=;
-	b=GcTbqBqJMBN/Q9rxldNGvsAOiHISFl65rnwutNtCbVnbF2G3pWtqwcOU0IIi9iEuFWwS
-	 yD2T6clplqCDD5P9ixJwgpZvkhUS04CLB+QrVb5ouA6c6s8+mOtqeyEHRGEEs7kzBFHa2
-	 aP6ZdBTXFzswsLVkBCyVQZKjBh1z9gT04u+sC/FeMDDDC/oMTlu1WPVnMBXXaZCPnYB8r
-	 zEC/DFYzBIUVFgKBCHkASffiUPYoKa9TUig9mfd5t4QmiTHd5q2kc2vaFHWt/ricSPF3n
-	 DHp4miKKspF07oPwi3xAO0aqzFlSOsvYBg5EQYM95Mag7WzuR0f5zwf32frharAhQ+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=kJklBV3q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.95
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021095.outbound.protection.outlook.com [52.101.95.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0382260A2604;
-	Thu,  3 Dec 2026 15:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0382260A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796313543;
+	b=prqkJDSiWO5QzpcxPIi8UNMSCS57pyVHA8Sb621vYL4eQmK2PEe1IW+A36ll/JF3YBgT
+	 50PtqDkf8Xp7v4rSJR1vCWU1XWNTGXn9tC8shg3ty7Rx8joGP8kakLbw/gEnAsszvi8DO
+	 MWSbMkZGLfDiNaY3XBFF9b4UQJRTDwR5g+cIbtFkBlFOP+nhN6EzMODUpKs8JWFocRSBJ
+	 6XUQzL7emwvY+diUXLkwsrEl5jM4RHSEkuhkRYC/C6EuTQ/EcV/zyG/JaOjxW5syudb01
+	 u5gfEU77zF9T046DwkSLSWLieSw5QRhaSCwkI3vRNlafY0dg9YgBz7doFyA6V4AZSLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313543;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=77qCDvzQ4+32n4FI+YA66PMAUhT7x2dkE14Vh1MozsI=;
+	b=xpZ1Bx1dCD7D2vauww3oaYnfpOqnvIcM/1scTTyxiQi+KqRNlJixMKLaDJ4F2lEOQuPs
+	 FxdS+VzcZtR6lFGv0DOcdApxvPuq0N2yL8HhaeI8eHMGZNr5PsNT7cm02YT7lMNJxRfb2
+	 FOItNT8E2DDvX87/aTz+4SamR1imLQ5nx3j7l6jvSEHvjvSJfRDbk8dLIA1hI57tlH/k1
+	 sy+WSmQ8LG6BJeIFe1VOj2aVlQa+qh6/q74JgNAzYnBS+0QxT1M6dHMU5iaKk6u9jB3S/
+	 Z+yL2P1uc5dsinCkgfFunbYUbxGXFBHUcjMEr58ilG/GmC8R5pk17fJvPMfiMDgIzuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64B7D606A322;
+	Thu,  3 Dec 2026 15:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B7D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=kJklBV3q
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N3GEH3IzMVA3XMjP+aAE2+jg2XZ0l07Xwi4iXV1lPVr+aqZZ/iS6B3SedAhxNLgw/EbMNh94WSYpfduvNaB5qqwxzNcHsPxFUY9pgjPSi8PhDAxjhmf2vFctFU7aGNo3bpUTFcDssvqAWfB0Rh5ynglpkhIZFWH2tVyuFkiALWjZ5CKwxslBZWdH2gi/kEEdKy+PCtuINXj+lIlm9t+V1sfO1QIWPftbL19NzluzIJvIjTgK8knS0eZwUMcRRrm6pqrwbwV7/QqVWdsPC2rO23w3bISEygXQK7Tzx6Y77GBkzctTvZcnCD7A5oiDuabgoa91qR0Eb+A+G4Ma+aOtgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SZBz7KqjvPRLii0lM7GkK06qORNsnb/u6GuFyjcyDEQ=;
- b=nJJLkfnQq9aNs+Tb3mm/UIA8G+jFoga9TtAdddqLMh7ib9Wb5HFF+znR7Oqj1AIRTlqS+I4m43xuZp6wT/DVlo2q+SzX+DCoiQeqe5swj5VWW3RRLIMNrUCoWXGuU8v++3u7Xs6ru57CtRcluudl9/5eHjpfX+MxfxY3WnGFpTIUnubEC+Rqx2G+AXUdLuc3htX+idGGRGweX0G+wTv2jwEGWvvfh7oApYqE0gnE/v8hns+oz5CsqxFbF12VoNfVv8Vw0wSOncAFHpYQdffnQHlAqR6UuY5B+oZgtpwahDmWwDQNE64M0M7Df/0wOT4N14oX8+Gn6pn4ong+P1XjKg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SZBz7KqjvPRLii0lM7GkK06qORNsnb/u6GuFyjcyDEQ=;
- b=kJklBV3qM061YUyLCWahUpMNLYUmKbIVUHKfz8KyMS8tB8iAIZ8ZXQLQmsyEAccCN/Ab93lOjd8n0MJmKVvDRSqaCNroFpWClbFu4uKZeg/J9lqQ3YNK2OVfzBNs/jtfdU5zumvipgsKN8nkfcYgJPdgJ2JhcUhxcFmP7KjUhYg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO0P265MB7377.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2d6::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 15:57:59 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 15:57:59 +0000
-From: Gary Guo <gary@garyguo.net>
-Date: Thu, 03 Dec 2026 15:57:46 +0000
-Subject: [PATCH v2 4/4] rust: io: convert to use `#[macro_export_scoped]`
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-macro_export_scoped-v2-4-55d1b09238e2@garyguo.net>
-References: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
-In-Reply-To: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Breno Leitao <leitao@debian.org>, Luis Chamberlain <mcgrof@kernel.org>, 
- Russ Weight <russ.weight@linux.dev>, Lyude Paul <lyude@redhat.com>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- driver-core@lists.linux.dev, Gary Guo <gary@garyguo.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796313475; l=4386;
- i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
- bh=8sfBEzd8ilIkxzxkYCzb2yxONwBY4Vp2VRKrr+tkIdA=;
- b=K2UQN4IJWA4NdEid+KuScDTOdsqooE7fu8/AAR3YhxuIMkuT7EwducMHEubYO8GAZyIEFMU97
- EFx9wtnHLVKBuIFOScODNvLr/5veikGhE4v392wPYaUZyX+WKSXY16+
-X-Developer-Key: i=gary@garyguo.net; a=ed25519;
- pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
-X-ClientProxiedBy: LO4P265CA0136.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2c4::12) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E24AE1477;
+	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 86F693F99C;
+	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796313542; bh=YK1wS9tQaVF2cAVCPoDryvY5pGg+7J24l3plDfQXV1I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SOCHI8LNyIyMDAX9gF9sJhmonvFJf8mU7VsKROo9Hq2M1Ufafnw9AexDDj8c09BxP
+	 AiIZTmZGRnl065RUp5AP5jWWWRYSXfmNGNAqqqyBiYRrh6Pcwe97PxuVB/cbN5l40M
+	 stdm0C+in+mEJWnb0sT7PUtRmISvaoGcYV0Ogbw0=
+Message-ID: <143a6606-266c-4778-ae21-4289054d2e40@arm.com>
+Date: Thu, 3 Dec 2026 16:58:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,188 +53,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB7377:EE_
-X-MS-Office365-Filtering-Correlation-Id: 507b7f5c-0849-44c3-8516-08df5156335a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|10070799003|5023799004|261009223027099003|10067099003|921020|22082099003|18002099003|56012099006|261021123027099003|261102123227099003|261021121427099003|261026121527099003|261021135927099003|261102130727099003;
-X-Microsoft-Antispam-Message-Info:
-	mMiBweDXnA2TzYrrykn3IM31mmzOKCHZXgYQ4qJd+MnE5YD4cMgOrOdi4mydpBf0ngGk8OL67xlNsJbVZdxcIaFQfXF9nns6XxBpFj276maJPpTYL6cN4CiC3aqtx17pD+w3hELQaWLluLukS10tMqnNDirWtZcnbL8VtfHgYB8aO0vMItPVoOcRqxgZgwzdwFGrZ4GBzptJ0fc0A5DAbwojy+uViAJaKL9YN4Vtx8joYYGnrqd2nT9npQ/Gu+SbIbfQFg3p/MY+9XDJbV5SFsaQPNg/IzYYo8WTvbgOeAXO5bYd73N+BrK+UaJDggjqxbQuptFnuK8W6ix/ofSvaAmPlF3GrUIJ6CTCGU2JJ5k8u2OF1veJJ9G3lQjsO4oLwi7P72NXUWxPgtoFhJBE1N7LKiIBgCcwmubLKJ8xwMLyOgs4ugYOI9x6PkcWcCITWfgNxZ1CPbE7/00X+LQROPzLncU5/6AZZ4FO44Oa2SgVH3QPuDrUodlTh8irClxOEWIVcLxeGd9g53vGuGF6PpBNcOpUyeHFdudwfK1H8EQCM21Rwia6/k1Q8cO56oQszKwopRSedS/r21G0Qy4A13xyftN6wpmytfFIQZBCn94t17U60tsWo3vdL9pZrfd1hqmRdeXRjyaJ+1NGD7Q/W4lKzDQe/k2DkkRh7FWiqEmEvauzaH5fGQFXPnicNJdOLBYy2P5u259Q19V58LHZVA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(10070799003)(5023799004)(261009223027099003)(10067099003)(921020)(22082099003)(18002099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261021135927099003)(261102130727099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bXZWeDFXbHFZRnRDOTRtTUNQVUsvY09FV2l6b3c3SzdmMVEwWUJaRWswYkda?=
- =?utf-8?B?UVAxRXVjT2pLcnFNSmpjaTM2bFgwTHhiMzhKYzY4RXBHY214MnFnKy9aZWxQ?=
- =?utf-8?B?ZFEwQnhtbXJxRFR0OTZVeHlJaDRyTStvSjNqdG43eitsWWNsR1A1NUdUSUcr?=
- =?utf-8?B?SDFSOGo3NjBSUUZESVNMNTQ2L2pyaG5IVVJ4UEg4RzE1dzBmQ1dZOFovbC90?=
- =?utf-8?B?S2ZLMFJyK0czeTRKOGlsM1BqM0FvaC85VmNsN3J0YjBrcGpmT2RVQVdwaVUw?=
- =?utf-8?B?Wk1LM1U1dmpBUTluVzZsUHRGMkNnMHk4Z29UYWEvc05HS2R2NGxvOFRQczJp?=
- =?utf-8?B?VkVJTVprb0dML1orbWpJSFppR1BabmhWdUNyQzkyY0YvS0ZLVThCT0EvNytG?=
- =?utf-8?B?bEtHYzY1N3dqajlaTWtDd2hDVG1EckNVb3RaRWY2Mlhib1d4d3owUkNrTFRZ?=
- =?utf-8?B?bWk1dTVlcE5rTGtybUVaRUNwenkzQklsTmFzc2F2a3RzTDdSaEU4WnBGb0ho?=
- =?utf-8?B?dzU1NzFZdWxjWVlySXVrWnV5RjBSQW5GemVmVTBvNEo1bGhLamxndFgxV2lY?=
- =?utf-8?B?RTI0MGRrTUhBb0JHN2UxRU5KbjRlSkZHTDhXTGljdGg3bjRseEVDaXRYeHds?=
- =?utf-8?B?S1RJMGJrQ1hIV1F1TS8yWEFNR1BVQTNtUUsxUmVMQjltRTFvQ2EwQ1B5S0FM?=
- =?utf-8?B?VGE0K01Tb0hRSG9PRUkzUGVpYnBqOEdqRGxzSUFZektmajl4N2VvWFFWejZx?=
- =?utf-8?B?elVYeEpBM3h4V0J0TkEvN3VMaTZtNnQ0VGlYNElpVVRoUjJ6NUN4L2F3OHlj?=
- =?utf-8?B?WTY0bitIVSt6UEIyVmR5N2lveHN5dDF2WG1pY3dPc2h1YzhuZ0locHgzeGJL?=
- =?utf-8?B?b3RRUHBieDdGenFJRW0rOFFkcUpKVy8xK0Y5WTlnbGEzc25GZEFIZTFDL3FG?=
- =?utf-8?B?Q3JMWjUvbjFVZXpaUWJOa2tXV3BzeXdMVE9BSkhvYWNRbGh2NzlZRVNRYllP?=
- =?utf-8?B?N1IvY3dPUzVSQy9OSmNIMGptbmJmTE9qYlBPOVRta0Z4SFR2OEJER1F3UG9R?=
- =?utf-8?B?TFFPOThKaHFvMUUxWUVXSVMxVE40U3ZiWmU5Wm1ISDJ5YWVyaS9LZmNHYVRk?=
- =?utf-8?B?ck5RRnU1ZGJqWGJZZmJvVHJjN3hwaEFTNThjYnh4T0toMDgwQTk0S3d5d3VQ?=
- =?utf-8?B?Y0g2Ry9uZEFUR1B5aFRRNlRoY0VqaStRcXpVdDQvdmg3OUlEMW5hc3k3TldV?=
- =?utf-8?B?NnVBUUVTRHZDR0poVjM3ZjJVSzV2bGVSOWZ5MEtFTnVtTHhKUEhhWnBrOFBP?=
- =?utf-8?B?WEUwMlJaeGlGZmpnbTNIMUtPRVVUZ1VLblhndHl4RXRrTjVnNUJudlRlQXVP?=
- =?utf-8?B?L093czVEYjJEdmllQUMrQmYrZ2hMSkxzL1BhNnlzUUN6a3cvMHRmNG1SbmNF?=
- =?utf-8?B?d0VpRzJRdERoc3IvL28rcVRaZlFPakRESTZqcUVuL1ZQYUZHb3JzRkpQVEdL?=
- =?utf-8?B?ZnVQaldmTFZyRXMzMzF0aEgvVTJpTkFnQ0pkajVOTnBYZ3FNQzdTdVA0VFZR?=
- =?utf-8?B?N084QUVTYTZVWSs2ajdVWXZlUFUzQmI5OFlQWGs0SmI5RXJtaGRjVzkxRjc2?=
- =?utf-8?B?TXhCcDNGTklLMlpqQkxzOGZPemhtd3dCSlp2VWhYNktkN1FRd3dWcW5FY0dB?=
- =?utf-8?B?bDZFVDZVVnduZ1ZMeVUra2NGbmtEWU05eXg1VGdlRGM1c0UyemFJckJjNUJj?=
- =?utf-8?B?VkJJWVQzRG1ZMWR1ZVZhczJtSmF3L3VEZ28zT0JXZ2N4dFI4eGJOL01GeERw?=
- =?utf-8?B?QzRxc3JjbkdoNk9MZTdyc2oyTWtNc3A4ZDFhYThoSjJWaE80RVFJRGxFS2o2?=
- =?utf-8?B?YzREdVhmL01zaWFidTJkSXU2UTJodEpqK1dyM1RvaFlVNGxIdWk1ZzVFWjla?=
- =?utf-8?B?dGpGSGt1QW1wbTFDZTdUeVN0R3U5YkZyOUVNMk9qWHFxc0JlNDdZb0pLVWI1?=
- =?utf-8?B?MGtTVXdSZVF3azIzaWlxTERlZ1hTc3pjTlY2YWJUSHlQSnZ6dUVxWnZIRFhW?=
- =?utf-8?B?VExNeHVoSTNkNk5CamtzQTVMWXgwbE8ySC9QOVBteWw4ZXBEWTBxNTdmaW0v?=
- =?utf-8?B?TnYzcWRRbDhQUU5DUFFDTmFYZytxMzFLTkpXSEkzU242NUJrUGJ3R05qZ0lU?=
- =?utf-8?B?amxQMHpKaGd4SkwxRXNHNXdCcEFHMG5YcGcvTnNwT0pjNzl5NFBINHJNZThC?=
- =?utf-8?B?cTIydDNOOGtaYTJuME50L0NJbG5jQ0tZOWFiZzVQem1pNWhGT0x4YmpBREhu?=
- =?utf-8?B?ZENPSUpIZVJqanM0a1FxMnlvVlZ0cGIwNVZqNCsrTTRQVFhlU3hqQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 507b7f5c-0849-44c3-8516-08df5156335a
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:57:58.2535
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: akWdF4mmZPavvaPff8zE+WFDIMhQeK+9sQ24Jc0O4Dtf8qrivji7Wvg+nuwDwJPK045Xc/Xag86YsMV67XlGuA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB7377
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org,
+ Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
+ Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
+ Lukas Schmid <lukas.schmid@netcube.li>,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ Norman Herms <dockseed@proton.me>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
+ <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
+ <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Convert I/O macros that use `#[macro_export]` + `#[doc(hidden)]` trick to
-use the `#[macro_export_scoped]` macro.
+Hi Chen-Yu,
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Gary Guo <gary@garyguo.net>
----
- rust/kernel/io.rs      | 31 ++++++++++++-------------------
- rust/kernel/pci/cap.rs |  4 ++--
- 2 files changed, 14 insertions(+), 21 deletions(-)
+thanks for devoting some of your precious time on this!
 
-diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
-index a877df11a03e..746187cf49f4 100644
---- a/rust/kernel/io.rs
-+++ b/rust/kernel/io.rs
-@@ -10,6 +10,8 @@
-     num::TryFromIntError, //
- };
- 
-+use macros::macro_export_scoped;
-+
- use crate::{
-     bindings,
-     fmt,
-@@ -1818,8 +1820,7 @@ pub fn project_loc<U, L>(self, location: L) -> <T::Backend as IoBackend>::View<'
- /// let reg: Mmio<'_, FIELD> = io_project!(whole, build: FIELD);
- /// # Ok::<(), Error>(()) }
- /// ```
--#[macro_export]
--#[doc(hidden)]
-+#[macro_export_scoped]
- macro_rules! io_project {
-     // Register projection
-     ($io:expr, try: $ioloc:expr) => {{
-@@ -1848,8 +1849,6 @@ macro_rules! io_project {
-         unsafe { view.project_view(ptr) }
-     }};
- }
--#[doc(inline)]
--pub use crate::io_project;
- 
- /// Read from I/O memory.
- ///
-@@ -1867,15 +1866,12 @@ macro_rules! io_project {
- /// let field: u32 = kernel::io::io_read!(mmio, [try: 2].field);
- /// # Ok::<(), Error>(()) }
- /// ```
--#[macro_export]
--#[doc(hidden)]
-+#[macro_export_scoped]
- macro_rules! io_read {
-     ($io:expr, $($proj:tt)*) => {
--        $crate::io::Io::read_val($crate::io_project!($io, $($proj)*))
-+        $crate::io::Io::read_val($crate::io::io_project!($io, $($proj)*))
-     };
- }
--#[doc(inline)]
--pub use crate::io_read;
- 
- /// Writes to I/O memory.
- ///
-@@ -1894,27 +1890,24 @@ macro_rules! io_read {
- /// kernel::io::io_write!(mmio, [try: 2].field, 10);
- /// # Ok::<(), Error>(()) }
- /// ```
--#[macro_export]
--#[doc(hidden)]
-+#[macro_export_scoped]
- macro_rules! io_write {
-     (@parse [$io:expr] [$($proj:tt)*] [, $val:expr]) => {
--        $crate::io::Io::write_val($crate::io_project!($io, $($proj)*), $val)
-+        $crate::io::Io::write_val($crate::io::io_project!($io, $($proj)*), $val)
-     };
-     (@parse [$io:expr] [$($proj:tt)*] [.$field:tt $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [$($proj)* .$field] [$($rest)*])
-+        $crate::io::io_write!(@parse [$io] [$($proj)* .$field] [$($rest)*])
-     };
-     (@parse [$io:expr] [$($proj:tt)*] [[$flavor:ident: $index:expr] $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [$($proj)* [$flavor: $index]] [$($rest)*])
-+        $crate::io::io_write!(@parse [$io] [$($proj)* [$flavor: $index]] [$($rest)*])
-     };
-     (@parse [$io:expr] [] [try: $ioloc:expr, $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [try: $ioloc] [, $($rest)*])
-+        $crate::io::io_write!(@parse [$io] [try: $ioloc] [, $($rest)*])
-     };
-     (@parse [$io:expr] [] [build: $ioloc:expr, $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [build: $ioloc] [, $($rest)*])
-+        $crate::io::io_write!(@parse [$io] [build: $ioloc] [, $($rest)*])
-     };
-     ($io:expr, $($rest:tt)*) => {
--        $crate::io_write!(@parse [$io] [] [$($rest)*])
-+        $crate::io::io_write!(@parse [$io] [] [$($rest)*])
-     };
- }
--#[doc(inline)]
--pub use crate::io_write;
-diff --git a/rust/kernel/pci/cap.rs b/rust/kernel/pci/cap.rs
-index 62f263ada1b3..81e59798ab1c 100644
---- a/rust/kernel/pci/cap.rs
-+++ b/rust/kernel/pci/cap.rs
-@@ -237,7 +237,7 @@ impl ExtSriovCapability<'_> {
-     /// VF Offset itself.
-     #[inline]
-     pub fn first_vf_offset(&self) -> u16 {
--        crate::io_read!(*self, .vf_offset)
-+        crate::io::io_read!(*self, .vf_offset)
-     }
- 
-     /// Returns an iterator over decoded VF BAR register encodings.
-@@ -252,7 +252,7 @@ pub fn first_vf_offset(&self) -> u16 {
-     /// memory BAR, or if a 64-bit encoding has no upper DWORD.
-     pub fn vf_bars(&self) -> Result<impl Iterator<Item = ExtSriovVfBar>> {
-         let slots: [u32; NUM_VF_BARS] =
--            core::array::from_fn(|slot| crate::io_read!(*self, .vf_bar[panic: slot]));
-+            core::array::from_fn(|slot| crate::io::io_read!(*self, .vf_bar[panic: slot]));
-         let mut slots = slots.into_iter();
-         let mut bars = [None; NUM_VF_BARS];
-         let mut count = 0;
+On 12/3/26 16:30, Chen-Yu Tsai wrote:
+> On Fri, Nov 27, 2026 at 5:36 AM Enzo Adriano
+> <enzo.adriano.code@gmail.com> wrote:
+>>
+>> From: Andre Przywara <andre.przywara@arm.com>
+>>
+>> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+>> SoC. It features:
+>>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>>    - 2-16 GiB LPDDR5 DRAM
+>>    - AXP318W PMIC
+>>    - eMMC and UFS socket
+>>    - single lane PCIe 3.0 via FPC connector
+>>    - microSD card slot
+>>    - bootable SPI NOR flash
+>>    - HDMI 2.0 and MIPI-DSI connector
+>>    - MIPI-CSI camera connector
+>>    - GBit Ethernet socket, with optional POE support
+>>    - unknown Bluetooth and WiFi
+>>    - USB-C 2.0 OTG port (also primary power supply)
+>>    - USB-A 3.1 host port
+>>    - 3* USB-A 2.0 host ports (via hub)
+>>    - 40 pin GPIO connector
+>>
+>> Add initial support for the peripherals we have DT bindings for so far,
+>> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+>> The PMIC rails assignment has been determined by the schematic.
+>>
+>> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+>> ---
+>> Changes since the DT series v5:
+>> - Add Andre's posted Cubie A7A board patch. It now gets its R-I2C1
+>>    pin group from the common DTSI. The board DTS is identical to the
+>>    posted version. The Makefile context includes the A7Z entry.
+>>
+>> Link: https://lore.kernel.org/r/20261126172253.1097838-3-andre.przywara@arm.com
+>>
+>>   arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>>   .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++++++++++
+>>   2 files changed, 386 insertions(+)
+>>   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>>
+>> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+>> index 62fab1d727d0..cdeb966031ee 100644
+>> --- a/arch/arm64/boot/dts/allwinner/Makefile
+>> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+>> @@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
+>> +dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
+>> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>> new file mode 100644
+>> index 000000000000..9017cadf6c6a
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>> @@ -0,0 +1,385 @@
+>> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+>> +/*
+>> + * Copyright (c) 2026 Arm Ltd.
+>> + */
+>> +
+>> +/dts-v1/;
+>> +
+>> +#include "sun60i-a733.dtsi"
+>> +
+>> +#include <dt-bindings/gpio/gpio.h>
+>> +#include <dt-bindings/leds/common.h>
+>> +
+>> +/ {
+>> +       model = "Radxa Cubie A7A";
+>> +       compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
+>> +
+>> +       aliases {
+>> +               serial0 = &uart0;
+>> +       };
+>> +
+>> +       chosen {
+>> +               stdout-path = "serial0:115200n8";
+>> +       };
+>> +
+>> +       leds {
+>> +               compatible = "gpio-leds";
+>> +
+>> +               power-led {
+>> +                       function = LED_FUNCTION_POWER;
+>> +                       color = <LED_COLOR_ID_GREEN>;
+>> +                       /*
+>> +                        * The LED is connected between VCC and GND, so it
+>> +                        * turns on as soon as the board gets power. But a
+>> +                        * transistor allows to pull down the anode to GND,
+>> +                        * so the LED can be turned off.
+>> +                        */
+>> +                       gpios = <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
+>> +                       default-state = "on";
+>> +               };
+>> +
+>> +               status-led {
+>> +                       function = LED_FUNCTION_STATUS;
+>> +                       color = <LED_COLOR_ID_BLUE>;
+>> +                       gpios = <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 */
+>> +               };
+>> +       };
+>> +
+>> +       osc32k: osc32k-clk {
+> 
+> Name needs to be changed to match the current expected pattern, and
+> then the node moved accordingly.
 
--- 
-2.56.1
+Sure, Enzo did this already (at least the rename).
 
+> 
+>> +               compatible = "fixed-clock";
+>> +               #clock-cells = <0>;
+>> +               clock-frequency = <32768>;
+>> +       };
+>> +
+>> +       /* discrete SY8089A DC/DC step-down regulator */
+>> +       reg_vcc2v4: regulator-2v4 {
+>> +               compatible = "regulator-fixed";
+>> +               regulator-name = "ldo-input";
+>> +               regulator-min-microvolt = <2400000>;
+>> +               regulator-max-microvolt = <2400000>;
+>> +               regulator-always-on;
+> 
+> regulator-always-on on an uncontrollable fixed regulator can be dropped.
+> 
+>> +               vin-supply = <&reg_vcc5v>;
+>> +       };
+>> +
+>> +       /* board wide 5V supply from the USB-C connector */
+>> +       reg_vcc5v: regulator-5v {
+>> +               compatible = "regulator-fixed";
+>> +               regulator-name = "vcc-5v";
+>> +               regulator-min-microvolt = <5000000>;
+>> +               regulator-max-microvolt = <5000000>;
+>> +               regulator-always-on;
+> 
+> Same here.
+> 
+> [...]
+> 
+>> +&mmc0 {
+>> +       bus-width = <4>;
+>> +       cap-sd-highspeed;
+>> +       cap-mmc-highspeed;
+>> +       cap-sdio-irq;
+> 
+> No SDIO.
+> 
+>> +       cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
+>> +       disable-wp;
+>> +       vmmc-supply = <&reg_swout2>;
+>> +       status = "okay";
+>> +};
+>> +
+>> +&hosc {
+>> +       clock-frequency = <26000000>;
+>> +};
+> 
+> References by label should be ordered by the label name. So this goes above
+> &i2c0.
+
+Ah yes, this got renamed, and I missed moving it.
+
+>> +
+>> +&pio {
+>> +       vcc-pb-supply = <&reg_swout2>;  // via VCC-IO
+> 
+> Use C style (/* ... */) comments.
+> 
+>> +       vcc-pc-supply = <&reg_cldo5>;
+>> +       vcc-pd-supply = <&reg_swout1>;
+>> +       vcc-pe-supply = <&reg_bldo1>;
+>> +       vcc-pf-supply = <&reg_swout2>;  // via VCC-IO
+> 
+> Same here.
+> 
+>> +       vcc-pg-supply = <&reg_aldo1>;
+>> +       vcc-ph-supply = <&reg_swout2>;  // via VCC-IO
+> 
+> And here.
+
+Ack.
+
+> 
+>> +       vcc-pj-supply = <&reg_swout1>;
+>> +       vcc-pk-supply = <&reg_aldo1>;
+>> +};
+>> +
+>> +&r_i2c0 {
+>> +       pinctrl-names = "default";
+>> +       pinctrl-0 = <&r_i2c0_pl_pins>;
+>> +       status = "okay";
+>> +
+>> +       axp318w: pmic@36 {
+>> +               compatible = "x-powers,axp318w";
+>> +               reg = <0x36>;
+> 
+>> +               interrupt-parent = <&nmi_intc>;
+>> +               interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+> 
+> Use interrupts-extended.
+
+Will do.
+
+> 
+>> +               interrupt-controller;
+>> +               #interrupt-cells = <1>;
+>> +
+> 
+> Drop the empty line.
+
+Oh yeah, copy & pasted ...
+
+> 
+>> +               aldo156in-supply = <&reg_vcc5v>;
+>> +               aldo234in-supply = <&reg_aldo1>;
+>> +               bldoin-supply = <&reg_vcc2v4>;
+>> +               cldoin-supply = <&reg_vcc2v4>;
+>> +               dldoin-supply = <&reg_vcc5v>;
+>> +               eldoin-supply = <&reg_dcdc9>;
+>> +               ips-supply = <&reg_vcc5v>;
+>> +               vin19-supply = <&reg_vcc5v>;
+>> +               vin23-supply = <&reg_vcc5v>;
+>> +               vin45-supply = <&reg_vcc5v>;
+>> +               vin678-supply = <&reg_vcc5v>;
+>> +
+>> +               regulators {
+>> +                       reg_dcdc1: dcdc1 {
+>> +                               /* VCC3V3 on GPIO connector and power LED */
+>> +                               regulator-name = "vcc-wifi-hub-pci-gpio-led";
+>> +                               regulator-min-microvolt = <3300000>;
+>> +                               regulator-max-microvolt = <3300000>;
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       reg_dcdc2: dcdc2 {
+>> +                               regulator-name = "vdd-sys-dram-ve-combo";
+>> +                               regulator-min-microvolt = <800000>;
+>> +                               regulator-max-microvolt = <800000>;
+>> +                               regulator-always-on;
+>> +                       };
+> 
+> Child nodes should be in alphabetical order when there are no addresses
+> involved. I know we didn't do this in the past, but the coding style
+> says so. So please fix the order of all the regulator nodes.
+
+Uh, OK.
+
+> [...]
+> 
+>> +                       reg_swout2: swout2 {
+>> +                               /* SoC VCC-IO and USB 3.3V supply #2 */
+>> +                               regulator-name = "vcc-io-sd-emmc-ph-usb";
+> 
+> [...]
+> 
+>> +&r_i2c1 {
+>> +       pinctrl-names = "default";
+>> +       pinctrl-0 = <&r_i2c1_pl_pins>;
+>> +       status = "okay";
+>> +
+>> +       rtc@51 {
+>> +               compatible = "haoyu,hym8563";
+>> +               reg = <0x51>;
+>> +               #clock-cells = <0>;
+>> +               interrupt-parent = <&r_pio>;
+>> +               interrupts = <0 3 IRQ_TYPE_EDGE_FALLING>;       /* PL3 */
+> 
+> Should be IRQ_TYPE_LEVEL_LOW. And please switch to interrupts-extended.
+
+Ah, good point. There are examples with both trigger types in the tree, 
+and I just copied from the wrong one. I just checked the datasheet, the 
+description in there reads like level triggered indeed (write-to-clear).
+
+Thanks,
+Andre
