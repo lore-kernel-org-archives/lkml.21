@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294940;
-	b=iqYJehpZflADW5FT59vp7JayvbGoTTpXDD7dFLC2Wfv+ZsbaKfKGouginSf+ZkYP0/vJ
-	 0skzuXACZOU3+p7+mFLRa4antJ5n19m6qHdrr3or7E38u4I/Kbr1dkE1uWnxs0F4sPrSc
-	 g14f9fzZ6MJKmK4kHO+e/bBiSghDrbUYB89l/fmYrUhNIKo7Wi5VMZmrd0oEQ5s1E/0IS
-	 NypQMSx6JgfVNYx5TbHSt7eYqeL09cU4MZgNu8F1VhvBgqCv6EaYLGA8bV19P7cqop5F7
-	 p+WZb2pf2DneN7T+HbIh/JB9eYKSUUT17xe5r4qY95WUZ6pmPQlnKVC96IiwUsNOUvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294940;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sR2adctQbMOSgAMqvCzeC7vNGczwokSdrTupNOrimx0=;
-	b=p9CZM3+W4WoR/8zP+o6h/f5no2IXzCcav1k2nznq3oduBWqUx7bt5oCB/Mp5Ab9HDXi2
-	 QfQVbjh4trs4gMsVxXI8NxLNzNm2v+FX2fC/kGEFmfCnsDXM+U0RBug6frtzSfsTYA6kh
-	 PCBNLRBQjxgmQtyOmaZ2IbURov7eQBfNU2M7wvJskYN+JoI9OYglsZS/61VzDvBUYdQ82
-	 RmOuxMTlctBJeQbMi6KDMpAlqf4WVIZAkfy1BPLGDXNmMGM0Xib8Vvnlu8dZ7fZGclOZT
-	 IXcbrcQhPg82VNOlGL9c9iRCvfdvrRxeSrMefTVrfcsRPNidalGufddJsQDYOOViOjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4oK2X7c;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.125
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796294961;
+	b=XPR766QN+cV9NA0zdeFNyOEGtH0yia1QENt/AduqwYH+PjNFpVUmWKcxE5ShdvgtUeu5
+	 IuHwTXWF6UqXdaWE4sDMteyhi96I0w1eOiclTEU1j+PJn3ZPlY72jgaGAnObB0E9Sj4TB
+	 4ssjDUFmzLnbWgNpqta3NLzBpOjaKO/S1uGlxw+leICJUv4912mF5v+X6ImujBnrc/XH6
+	 9++qyj3hUqiFyWZhb7m3ETJZ0s22nuB8Jt+5665T4UUlKQvLi+gzWeZCUUjkArbHBb/Y9
+	 K6ZCiZcEOfnUZwz8d477MJRSGa2UpkeHeOukafTpZ/OaWRt4z6HCVm7y+bmFpmOGuGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294961;
+	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SJ8EzGiU9TfdAv4RFPNDqB667GgL6IsfCpVFqQ4sKGo=;
+	b=ofIS4TbWCXZSxRsL/b2XD332p2wzwS0eIdt8Sm+GPAxEFaeP25C4+0VKofWYI4kLELCN
+	 nAH+LDBvawLxLlBsYaN4p/e3k6ft8A/XJriM/DFY/B4ci0lgfO6ylzKlA+suwR8HZ/5eH
+	 Gth5TNeTiQZl94XRXdZ0Zf1KyF5XvP6R+shu2TZMolZa+rH6Ghn0MGqq4PS+WSQNiBI2R
+	 CtddljLip016BsASCEOQUdMya+ljPT2n4i3eWCJtwsDkYQfm4mV9BIGlYgxuOI0PqgCRX
+	 AlV5ydR85974dfMoSdamiSa8m89jpa3dKgJQsWQ/10Rd3qxeiN3VKhunfcCAA3VCu2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.125
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022125.outbound.protection.outlook.com [52.101.126.125])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15358606A32C;
-	Thu,  3 Dec 2026 10:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15358606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4oK2X7c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796294941; x=1827830941;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=sR2adctQbMOSgAMqvCzeC7vNGczwokSdrTupNOrimx0=;
-  b=f4oK2X7ctJAcCK3LaBq9zj/pwZEkbRyQ6AAdmGyixLhPUwonER8aegEZ
-   GDkf7H+6loCiKpoN5lBSKw6zGmYVle09rlg4C5EgpeFT+klqWgNqhpZks
-   1ZDzGLAiJ1Etlw52OoQyJ/C4mTkhK87Cc0zvMQlA0x/liM6cs7XwZvUFM
-   1O/Y1RJD3Nsw7yYoy1HBX5bl8Jx1qO9Z3PLmtMOSOrwg7fwl4W4Ir4zJd
-   AgGeskCOVoX87SrhHQDxgGY3KdG31YQDPigmuFGdR2Ge+SWhZsRUNhZK0
-   Ib4tpuFxlqN/u/zh96u/pjJmjlZiSzFrdoo2x7AV1HQdA/qwUhpfIHsA/
-   A==;
-X-CSE-ConnectionGUID: 5wuEheyLTT2v1PyxuMoEyA==
-X-CSE-MsgGUID: iLP1KvqLRASNh3qkZB5y6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5149495"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5149495"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:00 -0800
-X-CSE-ConnectionGUID: VazRgu4AQ6mquRXCrJjuVA==
-X-CSE-MsgGUID: FiJAKyFOSjqwn5MxTED1fg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13915171"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.95]) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:48:57 -0800
-Message-ID: <beafce26-aeb4-4d69-ae9f-74510d603d3e@linux.intel.com>
-Date: Thu, 3 Dec 2026 12:48:55 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0286B606A32D;
+	Thu,  3 Dec 2026 10:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0286B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k0EoBBvfzgo4CD6yjR+Rzl7xhsSv6fk3GB/X8gTn8i7BPZ5GZ1FDXrzzycxsbhKJIMwjQM0Oh7MU/nwheDKSzwCQzr4L5hpHugxMejSQIvwGNuQIjHvTXOZSUjkIHmNbmqRywR37uVt0ajOEDRFKsPE0LfVbLDIZIDftxm4bGk/Qf1zWf2PuV2k4l0ulpV635WSvPGylL+VrncwgBdjZ0CAck68vgJGrul6kqIhJOO80uH59oriygc18ZggSDkvQw9KKvqI5U1mTilyBYAL7O1sWDfqh3em6L6FT61eNGutXw98JkaCgVWFGt1xzyHtN7DnIRrRMuwEb0pl59dzuDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SJ8EzGiU9TfdAv4RFPNDqB667GgL6IsfCpVFqQ4sKGo=;
+ b=b/BtNabuwDHJC2d7Qt6yHJAHqkWdCxAC1fTtCm0630+Z820CJYlSx3oZu+7/yfiiw7y6QG6ks6XA7RALLCP0Do2IclPmKB4uwz5D+ERer+ykMd3ocB3gOTHK6zSZDIB9VesATZRoDynDO3j8AnN39H9r25gG48AQDZGnQG3Ll0yxyz07HRVD/AqFH0Vyfopm34SC5ybF3/h/ItcBA05lB8QHFXlKgwDrLsKR+rCRU+wOJgihlNzSAVWCw8arUKOR00N1MvDsoY/L9zyCtJmR892qS1VepERsFoHi6sPHT5FMCpMiLIIJViZ7qruL9MdvGcvx/A0VeDmJRayRVf36EA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from JH0PR01CA0051.apcprd01.prod.exchangelabs.com
+ (2603:1096:990:5d::17) by KUYPR06MB9015.apcprd06.prod.outlook.com
+ (2603:1096:d10:74::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
+ 10:49:16 +0000
+Received: from SG2PEPF000B66CC.apcprd03.prod.outlook.com
+ (2603:1096:990:5d:cafe::6a) by JH0PR01CA0051.outlook.office365.com
+ (2603:1096:990:5d::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 10:49:16 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG2PEPF000B66CC.mail.protection.outlook.com (10.167.240.25) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 10:49:16 +0000
+Received: from gary-System-Product-Name (unknown [172.16.66.27])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id A01A9427EFDF;
+	Thu,  3 Dec 2026 18:49:15 +0800 (CST)
+From: Gary Yang <gary.yang@cixtech.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fugang Duan <fugang.duan@cixtech.com>
+Cc: Gary Yang <gary.yang@cixtech.com>,
+	Luo Liu <Luo.Liu@cixtech.com>,
+	cix-kernel-upstream@cixtech.com,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Date: Thu,  3 Dec 2026 18:49:14 +0800
+Message-ID: <20261203104915.231202-2-gary.yang@cixtech.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261203104915.231202-1-gary.yang@cixtech.com>
+References: <20261203104915.231202-1-gary.yang@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,91 +108,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Fwd: [PATCH] usb: xhci: dbc: advance transfer ring dequeue
- pointer on completion
-To: matthew Boyle <mcboyle1865@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Niklas Neronin <niklas.neronin@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Michal Pecio <michal.pecio@gmail.com>
-References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
- <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
- <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CC:EE_|KUYPR06MB9015:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 96322cc9-0b12-47a7-f481-08df512b13b1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|82310400026|1800799024|7416014|376014|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022075727099003|261022105027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	odqaKwD1VHtNWm+xt9vdaBstztxN8UU2ajYsPUTZjnLP0a3Wn3hryB3G2YOedK6iAl6qhXQHyCuV6Veqp5R1tdIg3velIhi6Cq52tKgECKPRSNgeiHDCGktaKQaa9k/OASlsjQ4125aAb6OwYEOw0jpuK4EmfsUlblSuaW5lnZMVD7a186wqWfc+7SS6T8c0CQGOLLe7FpwHNel2etAf1/w+3+aVUSUkKGME2gau6K89ofNk0U6sK2l9t+SlAzo+q84y2OIJh7EesWJ1BOXW3W2BZicCn+diE7KvvS7xVvKVDMNCcWqxdWsB2qA9TSVJLf50A4OLYRO4sjNadCV4x21XOSarjKjZSixZ6lakrjgTW5jfykoFIqff7fEHtNTnyS7H9d5Ceso4PuZuB9qrHi4l0pYjcce90vNmDvaxqr5vU3IhConu7Go60NnE2ItDqU0TcAUvMzRsb3thCxUa/MmA3ADpq0HzJ7qUjhjokwfPz2Wpp6ax2RY5Fk69BMubKgwF9pzoXcXAO25ZJ0wBZY7i/TN34eJMGo81ast2bpMpiT2lWEF9x78hRcQ8bi5x/4KWmz3G8KD/AWfxRGjrrgtyEW7Pmbz9jAQz4hIFb59O/aaGy4TCie7LSZ40VYLb1iuXEdR4yQcqM3pM2VrFVw==
+X-Forefront-Antispam-Report:
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(82310400026)(1800799024)(7416014)(376014)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022075727099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Z3ZEpK++3TReB3y0qeT3ssTSlu62vwCAeEa/D0bweJvsrODJuCffgMzoiwgfifZ4TK5KExANAWdLKOd6Y/TcXceGF2p/j/CIz3llFVuPF+63xvEItj2xOWzbjOgx+iDYvZammB1Y3MsYrEBZ27hUC4cEpIdpByaYEP3FOP7cP55WA4x62DvPN4g+cqbzdaNjw8be/U528Q0jT8Zt/ij0ECxn/foSRG2zJ4MJqytFv6H2lSraWd5im+fC6mpY0FAw++wqFex0AfiLzo0IshR51njp0kSJn+EgTS1YRXf9QNolraiz0tmm6OQQyDGhpcHLQp7+6P0PcoMHv0gJELU1jK/c0zA+o0PsL9r+V07Lp1/7xYhdzkbrFZNSgdldU7aHkp6maR1iBaZzzHjI5DDuCA9DLx0m5raz5B6sMGEvxpcWzicgcxdIg2uANWH6M0oA
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:49:16.3443
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 96322cc9-0b12-47a7-f481-08df512b13b1
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SG2PEPF000B66CC.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR06MB9015
 
-On 12/2/26 18:32, matthew Boyle wrote:
-> Good Morning,
-> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
-> tracking") removed ring->num_trbs_free and switched
-> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
-> free space from ring->enqueue and ring->dequeue.
-> 
-> However, DbC transfer rings never updated ring->dequeue on transfer
-> completion; previously only ring->num_trbs_free was incremented in
-> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
-> the start of the single-segment ring while ring->enqueue advances.
-> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
-> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
-> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
-> fails permanently with -EBUSY ("failed to queue trbs").
+Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+a USB Type-C port; consumers select the part they need with a PHY type
+cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
 
-nice catch, thanks
+The PHY performs Type-C plug orientation switching and USB/DP lane
+muxing in hardware and is therefore described with the properties of
+the common USB switch binding. The plug orientation is switched through
+the S5 system controller, identified by the "cix,s5-syscon" phandle
+followed by the PHY instance index.
 
-> 
-> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
-> wraparound and call it in dbc_handle_xfer_event() before giving back
-> completed and stale stalled requests (while dbc->lock is still held,
-> before completion callbacks can re-queue new TRBs).
+Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+Signed-off-by: Gary Yang <gary.yang@cixtech.com>
 
-The transfer event contains the dequeue TRB DMA address, how about setting
-the ring->dequeue directly based on it instead.
+---
+Changes in v8:
+- Rename the system controller property to cix,s5-syscon, after the S5
+  system controller it points to. The previous name read as if the PHY
+  node referenced a syscon of its own.
+- Drop the redundant type of the orientation-switch and mode-switch
+  properties, which the common USB switch binding already defines.
+---
+ .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 148 ++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
 
-Does this work for you:
+diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+new file mode 100644
+index 000000000000..0dd518768f33
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+@@ -0,0 +1,148 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/cix,sky1-usbdp-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: CIX Sky1 USB/DP Combo PHY
++
++maintainers:
++  - Gary Yang <gary.yang@cixtech.com>
++
++description:
++  The CIX Sky1 USB/DP combo PHY provides one SuperSpeedPlus USB lane and
++  up to four DisplayPort lanes for a USB Type-C port. Which of the two
++  functions is in use depends on the Type-C alt mode and on the plug
++  orientation.
++
++allOf:
++  - $ref: /schemas/usb/usb-switch.yaml#
++
++properties:
++  compatible:
++    const: cix,sky1-usbdp-phy
++
++  reg:
++    maxItems: 1
++
++  "#phy-cells":
++    description: |
++      Cell allows setting the type of the PHY. Possible values are:
++      - PHY_TYPE_USB3
++      - PHY_TYPE_DP
++    const: 1
++
++  clocks:
++    maxItems: 1
++    description: PHY APB clock.
++
++  resets:
++    items:
++      - description: PHY core reset
++      - description: PHY APB preset
++
++  reset-names:
++    items:
++      - const: core
++      - const: apb
++
++  orientation-switch:
++    description:
++      The PHY handles Type-C plug orientation switching.
++
++  mode-switch:
++    description:
++      The PHY handles multiplexing of the USB and DisplayPort lanes.
++
++  cix,s5-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: phandle to the S5 system controller
++          - description: PHY instance index within the system controller
++    description:
++      Phandle to the S5 system controller, which holds the Type-C plug
++      orientation control register, followed by the PHY instance index.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      "#address-cells":
++        const: 1
++
++      "#size-cells":
++        const: 0
++
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Output endpoint of the PHY for USB, or for DisplayPort when
++          configured into 4-lane mode, which should point to the
++          SuperSpeed port of a USB Type-C connector.
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the USB controller.
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the DisplayPort controller.
++
++    additionalProperties: false
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - clocks
++  - resets
++  - reset-names
++  - cix,s5-syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/cix,sky1.h>
++    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
++
++    phy@9030000 {
++        compatible = "cix,sky1-usbdp-phy";
++        reg = <0x09030000 0x40000>;
++        #phy-cells = <1>;
++        clocks = <&scmi_clk CLK_TREE_USB3C_DRD_PHY3_GATE>;
++        resets = <&s5_syscon SKY1_USB_DP_PHY0_RST_N>,
++                 <&s5_syscon SKY1_USB_DP_PHY0_PRST_N>;
++        reset-names = "core", "apb";
++        orientation-switch;
++        mode-switch;
++        cix,s5-syscon = <&s5_syscon 0>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    remote-endpoint = <&usb_c_connector>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&usb3_controller>;
++                };
++            };
++
++            port@2 {
++                reg = <2>;
++
++                endpoint {
++                    remote-endpoint = <&dp_controller>;
++                };
++            };
++        };
++    };
+-- 
+2.50.1
 
-diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
-index 48ee6a4f9e1c..a9c011194cd8 100644
---- a/drivers/usb/host/xhci-dbgcap.c
-+++ b/drivers/usb/host/xhci-dbgcap.c
-@@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
-  	/* Match the pending request: */
-  	list_for_each_entry(r, &dep->list_pending, list_pending) {
-  		if (r->trb_dma == event->trans_event.buffer) {
-+			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, NULL);
-  			req = r;
-  			break;
-  		}
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 7ccd89a4b995..bc9a162617dd 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -85,7 +85,7 @@ dma_addr_t xhci_trb_virt_to_dma(struct xhci_segment *seg,
-  	return seg->dma + (segment_offset * sizeof(*trb));
-  }
-  
--static union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
-+union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
-  				       dma_addr_t dma,
-  				       struct xhci_segment **match_seg)
-  {
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 6201b6b24252..42cc7e592ccd 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1963,6 +1963,8 @@ void xhci_cleanup_command_queue(struct xhci_hcd *xhci);
-  void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
-  unsigned int count_trbs(u64 addr, u64 len);
-  unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
-+union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg, dma_addr_t dma,
-+				struct xhci_segment **match_seg);
-  void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
-  void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
-  			      struct xhci_interrupter *ir,
-
-   
-Thanks
-Mathias
