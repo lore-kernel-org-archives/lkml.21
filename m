@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281846;
-	b=OvmlKlvZ5k6/DnwdVoE+CDiyLfzU5JRS3yiIPxWnqSdLiJ5xld7nGeM+lNlWt0zUEYyP
-	 9Pw2pQpUTZSuEMeIJVGYLxPksFImpNz/DNqmZYmWE55gsX7DYoAS0sidNYmTmjHhE58lk
-	 M25Ifgi9HwyIN5wohcNwU3I/SYv6hBvTGr5UsA2EbJ+noAPvleEiz9n8BJVOWpXac0FD3
-	 4SUcwBkuHKKWotKSpcdzEMNGx7I25RUwtbFCJJE9Q484QDTOzbyQfVev4egpkON4H75SO
-	 yylAuBJn1t/vD+HPRtnyi7oUvBDCYM/HBtzxBnwOB/hQClA4btA8PQlFHNXFTvh8GoA==
+	t=1796281856;
+	b=4JMP8WL8G2OZ/lbEJeZ1YefYzUpFFjdsvjekVCgQHeUIU7ZQ+9L3fs37guIclu1+eunS
+	 T7t5fFBlLnhSiJ3T+WcHxaQz1JzxhpM+dujD/xNvF4g90LxWReOOvkGWhA8GpJoCaAv6A
+	 R0R8Do5AT78j/c2f6qYwI2vQI5kmDaArclpS5sjiZicHBfZAs5tJ5GeGJdHJwMD3MH8+g
+	 YfEKriYuvUNqCW6u63pfnt/wVz2sxBPiZitZI/wdyuK5Bn9d4K6EjTgCodUT17mwe7FDK
+	 y8KgzwBKr+S3a1FwSITRGwRHqlofFEaMVioVyDs4z2pHHDxTpqi9096Im+luARnrR/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281856;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
@@ -26,57 +26,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=5rFesbAuxotuQ9Z2YubvxVN+WGV00owO3E1CaixeCRs=;
-	b=BNJ4CMO4uZHDCu5UFVZnPnDZX85Qb32k/nwgHTmEE+bdA6jsk9Q8ZlQTNMT2rFirRtB1
-	 r11FBzKypSBKhc5yrwxVg984d1m9qmQIlycSLoyYm/zr1TrYva18/3Av3hrvWg5fR6JzT
-	 L/hFZfc7QMXYfdevrA35IvIOwjtYK85ovzcx5jCkmlop3raoL66jobp/XZPo7XBOaPiyI
-	 v1Ap3PkYevsiefgvJDlOuiO8A0/rgQ+cMd/iLm70ZfSwnxrousYK+8recr0BAzSjwoBvB
-	 R5/9OSKl0eOAh1M6P3RU0917XJSZLP7nayDdse2zQlXw1qQB+aH6ey1AvaZeQgxGuYg==
+	bh=9nYQn3SvvI4Q627bj/F5YvKxIUWIH+vXfUDUVKHwoLA=;
+	b=fmeDFa44TiCn60v5wfTUcaYcUOfNK/GmSxo9xVB3SLWAbrx7dvnF6nEDJi25QnlPkFBC
+	 NWPE7saY1C4v/RmCEvVdL5ANioWAR68ww9ZIyQHkmzbiu7gaeRlGoCOWvgzk+ftlSxBmp
+	 P/xWqYn8vnwrsyh/23WzTkky97BGwP0ynw1v2BVxDUuaD0J3X6BXplqR5zy9g+HInfas5
+	 s7q3TEOwWllK4LODZUYdnRm2PxEnYA/LQV38odpOfiK9x/szwCgG9kZAvDzdO8v4P6gAV
+	 BymRO6X0rUA9MNC/NeSclaw5zTVbBG4RjHVXsj5SSioimttIGwVuy7tgoZoDRQ7NfQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=O4qMIyv5;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WkqgJdaA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=mvOXRWsS;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=CqNYuPHW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB0E606A693;
-	Thu,  3 Dec 2026 07:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB0E606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B2E606A338;
+	Thu,  3 Dec 2026 07:10:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B2E606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=O4qMIyv5;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WkqgJdaA
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kJjV1413591;
-	Thu, 3 Dec 2026 01:10:39 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=mvOXRWsS;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=CqNYuPHW
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B36jLZM512237;
+	Thu, 3 Dec 2026 01:10:34 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=5rFesbAuxotuQ9Z2YubvxVN+WGV00owO3E1CaixeC
-	Rs=; b=O4qMIyv5f3fpHaOh4vFswTpu8Zn06RusNIVVGwQCHEE7EGVya7dA9DkZq
-	SHXzDjftbn0ovzcVgZJ5s1q16TYEPd2CKJEB3E9KnwR8Gx3eoMQufV0fdOfF448g
-	SPT5in/fsyaUnztyyyYX+xsk34oHiLqcPr4ZjRcXbgYKyrxZLL6pgooBktGcvYhQ
-	utnW+6wfhdASpQD08WrHxNP5gHOYodc+0F2hy9Si5R1iDBvHrFxhT4DvaN/8Wx4b
-	vo9dECnKczzFKvuw+C3ldZu6gyMuANhvyiQIDUQ4IFQo6dSG5NLXszA9/RMblASS
-	lKhzd+9dO0YZ7ZDsnbiCbrjj16UKQ==
-Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012038.outbound.protection.outlook.com [40.107.200.38])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jansy4gxg-1
+	proofpoint-05-2026; bh=9nYQn3SvvI4Q627bj/F5YvKxIUWIH+vXfUDUVKHwo
+	LA=; b=mvOXRWsS8+I1qDdmklOVKOjpzKRbLlG7VuLl3Xcu7hx2iYvvKnYwKSVZy
+	o3sjqpEkCkJ+uGs/unBZBU0QJWSJkFDrIngj19rD06vNFoZdWHywBXdGea3tFfro
+	uyixJTeX2CZJUGvcQE4tC0jPqv6Y9oQOLZdB7XTAdYKHkTUKnDYy6ZyTYFWeAXUV
+	ytCVLGydqm4/xacXbl1PoqcgkrPPh2ROuklflfcp4IJpLxA5TUSuqu6QgNVGfIsi
+	pAUuoJ7aGuj1RqC0zqgj5EjqPVd5xuEfY6RQIaT08Mrxd/4x3ihj7TQWm96dUA0Z
+	azCwcHE+VhGN6S3fMomrbjiViYZ3w==
+Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013005.outbound.protection.outlook.com [40.107.201.5])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jant74gwa-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 01:10:38 -0600 (CST)
+	Thu, 03 Dec 2026 01:10:34 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HvCphINonctxkRt3LyYIoA4nwwikBw1RPF5N5MOH+6V4SbndX18IT1zn5j813B0xuVUEZUTZNacS9bVHys4+zizsdyqH2oRVScX1kutIjYXea2X+iCAldlXQGslqcCQcz/beJB2z9OTulK2U3oF0cPs1sVM6I6GApMslh4fm3aR6DeQd6x7hQChAk9ZvIAhHqjC0hAU4/bN3k0C4xXSKAqZ3PAT6L+b9SH5AE1TuMrG4BsX50h9pt/0ZMp2GNDseOANjh3aknkH/vntJc0PIqNOveNPoNg5ao7tiQdLNKCYHXc40TXe3XeM4f2HlgdNroMmoiro6QD8aLzyLLncc0A==
+ b=GO9DpLzT5PyzexvR1kqK4w96awutJm+S/yJEQmdkwr2Qcdqt9Fzj8KFuujoUgvVbrgKnwncwL9XuhffcAfqTYlg1i2YMWZtTvc5lsjlnXC+f7LKZ9VlA7Agnc6YRXRLJPfasZlX0wEHnCy6eWRVsAJ5vP2JRgWRQ01xJmYT/S/FAuffSRAwG92Tiv4VxwGke4lEP5+eYrX7+elrKGv/z0lW3zPZwQU34GfIqoFOtJklabRpDIASBR8nBnbn1NYRub7DiupNUAW5ZSVQxgEYPYX0WWdjyartO7BZlyYMuPdjo5L0Y/x8v+jR29E/y2fa/HpKVAHPT/4kfA9Pi1nm5ng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5rFesbAuxotuQ9Z2YubvxVN+WGV00owO3E1CaixeCRs=;
- b=PdSieyUVGPqvgckaJX75c2EZEDztRan4ZrLw7B6NiN849/bKstFp8nc3jz3vhQEhDOdxwFwC18xKqTSjj3Q1q69joufDTXiBbIfYeabwjH33Qupip7gRiUZJb9hvj399u9RwOscxxhUDUjd7IlkuwTu6Ezi0/d2Q32r3P/4gme9vleyXcuBqQuV8dun3Doj2I2+XxsypRpeukW4aWIU8jPmy/5txzQIK97rbw/PeuCcPj7QS32IgQXs6lr7o2XVT3B61qjdHBii3azCe2NWmrP/gh76+4cIlQZNxVCI/pr4pMWlr4cTCGs0pYc8VilXwTDinMqCeC8pR9dh6Zl9NGg==
+ bh=9nYQn3SvvI4Q627bj/F5YvKxIUWIH+vXfUDUVKHwoLA=;
+ b=sqtU8pp77K15812sIDXwJFBiXLUrLM9sXl17/8pjT2SDIu/Y/pRmO8diorKO0+JVKzF0Gp0ZSSnV0T6p7Q08M9n2lBHju1/8t2fWWFExxnAe6NDi9eTIN+9KYPP2robeh5/3O4BseuJUw1fMXYYrabl9NZtPfNS0IpBfeELzMN1rtk809yCIUAH3fEt9WDV6Sc+mPuuJhQQabwP6OZfuOtBkNI69v2qz6IBbEvMg1VlWhabYJQNxQS5fZnUZz1LOHM960uRShaANxqvTsrdAaflzaHzLnWOjzlDLosUxYCcjSZ/7JamsFoKzmAACJoPstSAIwOIzgy0CIGQZzQN0Vg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
@@ -84,18 +84,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5rFesbAuxotuQ9Z2YubvxVN+WGV00owO3E1CaixeCRs=;
- b=WkqgJdaAER/JjTj0O3jC/ZyabWTw3EQalG4eGgHTWb7WLYv21Cd2uj1gZViMjT+aYZW96j7q2OAmXAteX3tgfyQPqhzd9hR1hz0NXjzXfCGoF9uUavxQMSATyad350nCR1yG836r6ifn1pDXY+RbIZZzLDoecXLO+An04y46aJA=
-Received: from SJ0PR05CA0203.namprd05.prod.outlook.com (2603:10b6:a03:330::28)
- by IA0PR10MB7381.namprd10.prod.outlook.com (2603:10b6:208:442::18) with
+ bh=9nYQn3SvvI4Q627bj/F5YvKxIUWIH+vXfUDUVKHwoLA=;
+ b=CqNYuPHW2YK1tAlMFs7mGlxLiFLiJ99i/9AQXA5r1rNSCE1vPllGUugRLVNgeL0KNaNkbWyeusHz8UziOalL8W9/Hear6bFhSK33anr+yzsGCbQ+4B4+fNW3lCbLJdyn/wGGTbRrcrD+DSv11QlPY7IfqxhZdIJWGUHGyGgtad4=
+Received: from SJ0PR13CA0220.namprd13.prod.outlook.com (2603:10b6:a03:2c1::15)
+ by CH0PR10MB5177.namprd10.prod.outlook.com (2603:10b6:610:df::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 07:10:35 +0000
-Received: from SJ1PEPF00002319.namprd03.prod.outlook.com
- (2603:10b6:a03:330:cafe::41) by SJ0PR05CA0203.outlook.office365.com
- (2603:10b6:a03:330::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Thu, 3
- Dec 2026 07:10:34 +0000
+ 2026 07:10:30 +0000
+Received: from SJ1PEPF0000231E.namprd03.prod.outlook.com
+ (2603:10b6:a03:2c1:cafe::19) by SJ0PR13CA0220.outlook.office365.com
+ (2603:10b6:a03:2c1::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Thu, 3
+ Dec 2026 07:10:30 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -103,32 +103,32 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.21.194 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
 Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- SJ1PEPF00002319.mail.protection.outlook.com (10.167.242.229) with Microsoft
+ SJ1PEPF0000231E.mail.protection.outlook.com (10.167.242.230) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:10:33 +0000
-Received: from DFLE213.ent.ti.com (10.64.6.71) by flwvzet200.ext.ti.com
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:10:28 +0000
+Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet200.ext.ti.com
  (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 01:09:56 -0600
-Received: from DFLE207.ent.ti.com (10.64.6.65) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 01:09:51 -0600
+Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 01:09:56 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE207.ent.ti.com
- (10.64.6.65) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 01:09:50 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE210.ent.ti.com
+ (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 01:09:56 -0600
+ Transport; Thu, 3 Dec 2026 01:09:50 -0600
 Received: from uda1263461.dhcp.ti.com (uda1263461.dhcp.ti.com [10.24.51.245])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797Wn3069243;
-	Thu, 3 Dec 2026 01:09:54 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797Wl3069243;
+	Thu, 3 Dec 2026 01:09:48 -0600
 From: Ramesh Ramalingam <r-ramalingam@ti.com>
 To: <johannes@sipsolutions.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
         <conor+dt@kernel.org>, <r-ramalingam@ti.com>
 CC: <linux-wireless@vger.kernel.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>
-Subject: [PATCH v6 16/17] wifi: cc33xx: Add testmode.c, testmode.h
-Date: Thu, 3 Dec 2026 12:39:05 +0530
-Message-ID: <20261203070906.1294171-17-r-ramalingam@ti.com>
+Subject: [PATCH v6 14/17] wifi: cc33xx: Add conf.h
+Date: Thu, 3 Dec 2026 12:39:03 +0530
+Message-ID: <20261203070906.1294171-15-r-ramalingam@ti.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203070906.1294171-1-r-ramalingam@ti.com>
 References: <20261203070906.1294171-1-r-ramalingam@ti.com>
@@ -145,400 +145,1319 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002319:EE_|IA0PR10MB7381:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8a77fac4-e043-4b42-5795-08df510c8593
+X-MS-TrafficTypeDiagnostic: SJ1PEPF0000231E:EE_|CH0PR10MB5177:EE_
+X-MS-Office365-Filtering-Correlation-Id: 86f79acb-2277-405c-a56e-08df510c82e1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|6133799003|261009223027099003|3023799007|13003099007|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261026130827099003|261021135927099003|261021130227099003|261021123027099003|261021121427099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003;
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|6133799003|10063799003|261009223027099003|3023799007|13003099007|22082099003|18002099003|56012099006|10067099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261022113327099003|261022105027099003|261022075727099003|261022115727099003|261026121527099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	QR++KOQ5CPlJjmOooFJIKKaQGEZITgWuGfvoRYsdHXoLgYJEdm4glZjGDjDtIN4NMp9wewbHPzUz05gw+q6bBa3D0k3J3fOCPuIni0iPgHP0IoelChEyybzo0PtKiDhGDR5Arq98saaTVZsXKxJFqL4vfJtB1fyuUCINmX15Zw11EtHX2ffNDlple0C+Af8kvJQc/Ac1bm+WjQg5HaQHZkfODqG9IcLmj/cQOqAvGxjumDgFBnybmREc6of53XlfZILd78Z/vEOntUFhrOE6doUhvHIt6Gc1c5ZYcEbhXkPUswIWc+37COK5OqgQpzPWuCgV/Z+TTCprMH09G21fNU/gSHsw8AWsMcXkFNFUJUtPL5myzvOWW6bf2BGl/6SFtHELI7lv+eyKg9NEMw6FE9l+LxRWZHEC3Swa5/Sv92Ij82H4l7+xdh/wT8+gxTvWOKsLE7zUVkq7D87U1EjExIH0AUnl/ORJExfHp1apOxnCkOQ1XR9dEHXHc78UiHVoQVmOiVs4XABSipQVW6J1mu7e5SRozIFn5qx+RE7Fdsjpcv5/sOjzyXbbuzrihxbYPKnSASxZ5FWRBKQ7vYOFJfOotZ4f7ZXbllofhL87Stu0p+ASdcMXHbXvbbt7ItzsxAy0jah0XEXiGGogS3pwiw==
+	vW4UrtyieCih7rbCmv4varInWGy4yjofNBHz12nPy6Jb44IvyJggm/4L3n2jAHlKO5katoUZg9feaBL7oMHAR78WDftLWpRCayDQC99bIePlZMw4hlka6U9CpPpKdyByi5AddDkqnF4S5kF/ssGV9M/MtOiR5YkHTlj1ZACIeNZyiDOZIdGgVHcCkkSMK2ikJWa6VMzTp3fIfkn30EP3HYaZSsnJdt4z2Z6iCjel7xuVZEqkG6LMn6WYHgAn/aB2HaLZ/GU2MV/VZKiwFgjnaREOuanjrpMrUH3WqK2miMoJ1cjnde+stTT6D/ERbrt3jAZnI/CjVxEGpo2eBUlNHq9vBVFmMlg8XLljGJ6YhfnOzT3C3QWm3G9k/9UIHHx16iR772Zeofij/grgYIZBAbE1m6fdOHC4o5MX2JkTtFUbXuCYruPh/8qOFDafGJC1dj26e9QqOgduCewtVo86HH5/YZ0WZv8KX4oFw8MtA1jaXEu8juZaSllpUntDgmve4ZoBR+wNoj3+t+3Sw15OSoGH/K7XHs2I0tmoMb1IgYVDVxXeCNZTQeiYONAd481LPib5fuMGydsM2OyDGpH+wnp5besvmz9hRDmwQhTHjvYtWdvwBs2lPWkjpyfmLEGK1GMXrReQwMGqtTqJVJp48w==
 X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(6133799003)(261009223027099003)(3023799007)(13003099007)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261026130827099003)(261021135927099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(6133799003)(10063799003)(261009223027099003)(3023799007)(13003099007)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261022115727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	gJg8FJCBQ6eSdwzUQm7VSJ0eB0uVA8jvVA793Q9sbiwvWTw7FBmO07AURk5EE55YYf4jJs77UB3UhrCBmmpwFD2vBOen0EQNNqZs2ndJWBDuaPdIIgBYTi3JngDOQ6xlTZp3s/HXR9KAnhz2xSSEjS+zMmOaNTZljc5i/P4VGDN2yT3/0yo4O6Lpqsk6FlVtS1PXwAXrYRpdMLh8vWTN5lMJPnK9cac3Hwlv6rSh7HuHIhaNWZnfYqUYdehgANIwycOZQeAyahnlZslJdq7ZgOtLuPJFiOHUtxSzify5ftC71W9XmJ9QXS+hhFQKsVewnicFDoBhyGhX9rEmXMSNSaWnTCCIhrSt9lfO5AbBbyNZ4BkbxWig7DlYJjTwpK+gllYWZlPfHPSFF2TeQc5QvI1kngkSc6xyvetAONCmAy5g0+IE30Kd+d/1IMOYJC+3
+	mawDTdrYCLTvA0xMRSOr5uVvDpLlvXoKiSIVvBYdTyXLtFXooop4iCj5Jt7r2S/dXq0J874wzS7D5pv7yinAes0b2TEzFXoW+/l0S0frPL+PwOZzQkLfE8EmHaUBgX3aeDof5aF+FzlTyOUfad9lfPlJ4vdrK0GQRd5XefGcJT/XDkkkzRg3FDDZZd8l5yPkjhQGinQzSS9duz7FTaYOwqUjv6E+JEGZcLVrmzQ4V2s9FTEnR0jrGS6ZBRKHBM/kywKtTfHn+yep6S/65mOJersGhrMaaq+0QPQhgC0txeU4jPbDC00mHBdsAdMwJY0YC9nwSLu4fiNJ8JUWdyhY4s+DxrMN22kxCD7CB7ZrAmRwLeKgvtgCkBnJ2QJtVHkz+mdejJHKByXntpfiKxjQP6S8KCq+ZYIM8/aRsm3xOh2o3i2Dn44CBdoqFR7IDsJk
 X-Exchange-RoutingPolicyChecked:
-	IPikhbnyAKDVAlVpfiCo82/Bp31Go+pcOvXzvGzT63ofsphUJI4WnnYcIR58buqXSpyS8erGYc/Q12w5HnMrGHlkdt1se7crpYC8NjhnhaDR/9/Bpq95ldI3QGxj5mPzZQKGGN52/KqYzBXfyxyyOlzrAOFeRgOZfEiaS2NC6QVEq5MW9oYXOLdAX76eW420n4M+Lhzr3jP6Q7iM7aySEBFEoYqO4ZaEkoQYuFvrabfeLWA8KUHokRFl4Xb9BQXtAtmO1bhFqZjqgbW1X017XVambPHmPx12MhHcd2NI2cor/DcGxr68ypueg4u9q31OAohTqwrEWWReWKc+XqUz2w==
+	FFs53VU6q/9Jlxteij9b4pnbjCG0DyosiUKjYZ9ipua+d0HXLfr/pBJI+K8BQkw9f0P3RJn/c2SZbHp6Lc6tcToPp2b2KKDoJp6dO42/GFEZupnDlA+fr7K5D3vpF+wvTJm9SLNQlhpATBUPsbN2B9pTaLCbPoPPoON8Bok10i8LqbkBh+ayVq9feMfb6Ecud3AM506vGo4kGUaDPCU3dw00qRa7H+AvRGEF1LRNgjjDkaDPurn41WqYjOQ+A77/VWwLpsaW0+82fAzTAHpP0rJqoVc/7fUR4ll7LCO1SCvz615BIY3IJ9+znRJsjFBppEpF7Sg+5GYZo/h2v+tVVA==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:10:33.1140
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:10:28.5882
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8a77fac4-e043-4b42-5795-08df510c8593
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86f79acb-2277-405c-a56e-08df510c82e1
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF00002319.namprd03.prod.outlook.com
+	SJ1PEPF0000231E.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR10MB7381
-X-Proofpoint-GUID: RAT5t7U_KCc6qIykuyeW7hWu-V1Um0c2
-X-Proofpoint-ORIG-GUID: RAT5t7U_KCc6qIykuyeW7hWu-V1Um0c2
-X-Authority-Analysis: v=2.4 cv=FaqiV5+6 c=1 sm=1 tr=0 ts=6b1115ee cx=c_pps
- a=xHz2x/H0+t1Z4EfVAX8SiQ==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR10MB5177
+X-Proofpoint-GUID: JRR8FgDD31BrlXW5ggYY9ImU_AclOFoP
+X-Authority-Analysis: v=2.4 cv=YJIKWhGx c=1 sm=1 tr=0 ts=6b1115ea cx=c_pps
+ a=RM5EPw/H4l4S9ahloXzS7w==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22
- a=sozttTNsAAAA:8 a=h64AREN2Lj0kyWvUCjEA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX21ZrDxxfvqhl
- fY+gw1QXkzqMOr+gPgmobHat4fryjKLBh5eTIB0M4VuXAAVwBh/bACY7ZtIxJOQrVi8lohGfTQX
- fIr2FEdmvKuCjydyHYK6xaCbS9ZsUTU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX5d/MGfH0Dxae
- AD1lYXsMEy5ZnZNioJcT4POIJAWR9S9X94I2TsUIK0PMlcoSYEQV4qd6yJoPcIARPs7b/qNZbYa
- +BUeTKd1Ae98TrVGLsAuksiL4NXCIXCmoxKBLEjx09clnmcQf+O4utg8P3PdS8iM+3jAeKp9LE4
- NryzZM0d613AfaiuBrRdyX001JhDAofoUJSNDQHtvaaea5bSvSxaY7BXOI/Hb7Y855N4C6+whEP
- L8eMdXWQ5LEiSuws3a2K56pmDmwz0xeRU+sxRfp10rE3G2TgPN55ZUFWrXiqKz6JfTWAZlPjPo+
- 7MNTfuo8YkioHc++xGR/VbTPVeVIKeorlwjQZaTkcEI2ca0/jGLKXH6IIsnB786I+tT8PMVEcnD
- lhOGPmE5opLjZkau/9BMzChXVvYsaRrxi5eM29oO4130o0h7lLHoIzL177wH7RCxxaPT+vuIAmn
- kfo0aZDT07PTr6H9sEA==
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
+ a=sozttTNsAAAA:8 a=k8EJXlPrQ5rR_Sl1FPQA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfXw+KZnq9xwCjx
+ ObP3aTNjpy+hfJle26ZrMlrwzfXEV0dp9VjpVKLWQQIZMrv+n9SIjp8RaZ4GtW4R2wIbMKx4bQg
+ UvMJB1NCjPSNiNRceq1xdaFy6t7SHIo=
+X-Proofpoint-ORIG-GUID: JRR8FgDD31BrlXW5ggYY9ImU_AclOFoP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX7rHh5TZr/itu
+ 2/UxvBGLARmNEEe7DoDQZ6DsWHjlLwkXEwyk+aggKin9TL6lO5JPXoNSI6ougCGVsVqzl+dSQf/
+ K7WOWJeBuRdMGYu5ddkQ6rrAzptbYS8Fx7evlVpkNSuyTI1+eXFh9x+yWKmS9gAwRVq7ChmPsaF
+ 6zDbbcCOwOOt+GAjBxSRCDF3YLodZUMsj4RcRcU8j6o0gUtZTm5HPenZEDrYOrYV4duPAvPfLWi
+ d//pmxnPAcSy95kK6XLCgGJq18e5N/VUKN+pniuKkVLY1rXKFt/E5SRJMc/WKyH+9ltUYZbyZQR
+ sOzvecXPNHlnVVB36s81qkf2gi2H23/9VLKnSc4j7gAGAKHdWiNlpITF/7nM2AVPXGZo07Hc6kJ
+ K7L5Ryttbbutqs9k5sIyjiCw0wwh1Y5f6O55YG1HSEPBsDPrkAEuVmFUr2g4/0rKPXgNIRcZIqc
+ 5E4kQP059C60ei0v1qw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030028
+ clxscore=1015 bulkscore=0 malwarescore=0 spamscore=0 suspectscore=0
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030028
 
 From: Michael Nemanov <michael.nemanov@ti.com>
 
-Allows a user-space tools to access FW APIs via CFG80211_TESTMODE
-infrastructure.
+Various HW / FW / Driver controls unique for the CC33xx that
+can be set by OEMs.
 
 Signed-off-by: Michael Nemanov <michael.nemanov@ti.com>
 Signed-off-by: Ramesh Ramalingam <r-ramalingam@ti.com>
 ---
- drivers/net/wireless/ti/cc33xx/testmode.c | 303 ++++++++++++++++++++++
- drivers/net/wireless/ti/cc33xx/testmode.h |  12 +
- 2 files changed, 315 insertions(+)
- create mode 100644 drivers/net/wireless/ti/cc33xx/testmode.c
- create mode 100644 drivers/net/wireless/ti/cc33xx/testmode.h
+ drivers/net/wireless/ti/cc33xx/conf.h | 1241 +++++++++++++++++++++++++
+ 1 file changed, 1241 insertions(+)
+ create mode 100644 drivers/net/wireless/ti/cc33xx/conf.h
 
-diff --git a/drivers/net/wireless/ti/cc33xx/testmode.c b/drivers/net/wireless/ti/cc33xx/testmode.c
+diff --git a/drivers/net/wireless/ti/cc33xx/conf.h b/drivers/net/wireless/ti/cc33xx/conf.h
 new file mode 100644
-index 000000000000..5d149f958b69
+index 000000000000..a6aa2c0dc963
 --- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/testmode.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
-+ */
-+
-+#include <net/netlink.h>
-+
-+#include "cc33xx.h"
-+#include "acx.h"
-+#include "io.h"
-+#include "testmode.h"
-+
-+#define TM_MAX_DATA_LENGTH 1024
-+
-+enum cc33xx_tm_commands {
-+	CC33XX_TM_CMD_UNSPEC,
-+	CC33XX_TM_CMD_TEST,
-+	CC33XX_TM_CMD_INTERROGATE,
-+	CC33XX_TM_CMD_CONFIGURE,
-+	CC33XX_TM_CMD_NVS_PUSH,		/* Not in use. Keep to not break ABI */
-+	CC33XX_TM_CMD_SET_PLT_MODE,
-+	CC33XX_TM_CMD_RECOVER,		/* Not in use. Keep to not break ABI */
-+	CC33XX_TM_CMD_GET_MAC,
-+
-+	__CC33XX_TM_CMD_AFTER_LAST
-+};
-+
-+enum cc33xx_tm_attrs {
-+	CC33XX_TM_ATTR_UNSPEC,
-+	CC33XX_TM_ATTR_CMD_ID,
-+	CC33XX_TM_ATTR_ANSWER,
-+	CC33XX_TM_ATTR_DATA,
-+	CC33XX_TM_ATTR_IE_ID,
-+	CC33XX_TM_ATTR_PLT_MODE,
-+
-+	__CC33XX_TM_ATTR_AFTER_LAST
-+};
-+
-+#define TM_ATTR_MAX (__CC33XX_TM_ATTR_AFTER_LAST - 1)
-+
-+static struct nla_policy cc33xx_tm_policy[TM_ATTR_MAX + 1] = {
-+	[CC33XX_TM_ATTR_CMD_ID] =	{ .type = NLA_U32 },
-+	[CC33XX_TM_ATTR_ANSWER] =	{ .type = NLA_U8 },
-+	[CC33XX_TM_ATTR_DATA] =		{ .type = NLA_BINARY,
-+					  .len = TM_MAX_DATA_LENGTH },
-+	[CC33XX_TM_ATTR_IE_ID] =	{ .type = NLA_U32 },
-+	[CC33XX_TM_ATTR_PLT_MODE] =	{ .type = NLA_U32 },
-+};
-+
-+static int cc33xx_tm_cmd_test(struct cc33xx *cc, struct nlattr *tb[])
-+{
-+	int ret, len;
-+	u16 buf_len;
-+	struct sk_buff *skb;
-+	void *buf;
-+	u8 answer = 0;
-+
-+	if (!tb[CC33XX_TM_ATTR_DATA])
-+		return -EINVAL;
-+
-+	buf = nla_data(tb[CC33XX_TM_ATTR_DATA]);
-+	buf_len = nla_len(tb[CC33XX_TM_ATTR_DATA]);
-+
-+	if (tb[CC33XX_TM_ATTR_ANSWER])
-+		answer = nla_get_u8(tb[CC33XX_TM_ATTR_ANSWER]);
-+
-+	if (buf_len > sizeof(struct cc33xx_command))
-+		return -EMSGSIZE;
-+
-+	if (unlikely(cc->state != CC33XX_STATE_ON))
-+		return -EINVAL;
-+
-+	ret = cc33xx_cmd_test(cc, buf, buf_len, answer);
-+	if (ret < 0) {
-+		dev_warn(cc->dev, "testmode cmd test failed: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (answer) {
-+		if (buf_len >= sizeof(struct cc33xx_cmd_cal_p2g)) {
-+			/* If we got bip calibration answer print radio status */
-+			struct cc33xx_cmd_cal_p2g *params =
-+				(struct cc33xx_cmd_cal_p2g *)buf;
-+			s16 radio_status =
-+					(s16)le16_to_cpu(params->radio_status);
-+			if (params->test.id == TEST_CMD_P2G_CAL &&
-+			    radio_status < 0) {
-+				dev_warn(cc->dev, "testmode cmd: radio status=%d\n",
-+					 radio_status);
-+			}
-+		}
-+
-+		len = nla_total_size(buf_len);
-+		skb = cfg80211_testmode_alloc_reply_skb(cc->hw->wiphy, len);
-+		if (!skb)
-+			return -ENOMEM;
-+
-+		if (nla_put(skb, CC33XX_TM_ATTR_DATA, buf_len, buf)) {
-+			kfree_skb(skb);
-+			return -EMSGSIZE;
-+		}
-+
-+		ret = cfg80211_testmode_reply(skb);
-+	}
-+
-+	return ret;
-+}
-+
-+static int cc33xx_tm_cmd_interrogate(struct cc33xx *cc, struct nlattr *tb[])
-+{
-+	int ret;
-+	struct cc33xx_command *cmd __free(kfree) = NULL;
-+	struct sk_buff *skb;
-+	u8 ie_id;
-+
-+	if (!tb[CC33XX_TM_ATTR_IE_ID])
-+		return -EINVAL;
-+
-+	ie_id = nla_get_u8(tb[CC33XX_TM_ATTR_IE_ID]);
-+
-+	if (unlikely(cc->state != CC33XX_STATE_ON))
-+		return -EINVAL;
-+
-+	cmd = kzalloc_obj(*cmd);
-+	if (!cmd)
-+		return -ENOMEM;
-+
-+	ret = cc33xx_cmd_debug_inter(cc, ie_id, cmd,
-+				     sizeof(struct acx_header), sizeof(*cmd));
-+	if (ret < 0) {
-+		dev_warn(cc->dev, "testmode cmd interrogate failed: %d\n", ret);
-+		return ret;
-+	}
-+
-+	skb = cfg80211_testmode_alloc_reply_skb(cc->hw->wiphy, sizeof(*cmd));
-+	if (!skb)
-+		return -ENOMEM;
-+
-+	if (nla_put(skb, CC33XX_TM_ATTR_DATA, sizeof(*cmd), cmd)) {
-+		kfree_skb(skb);
-+		return -EMSGSIZE;
-+	}
-+
-+	ret = cfg80211_testmode_reply(skb);
-+
-+	return ret;
-+}
-+
-+static int cc33xx_tm_cmd_configure(struct cc33xx *cc, struct nlattr *tb[])
-+{
-+	int ret;
-+	u16 buf_len;
-+	void *buf;
-+	u8 ie_id;
-+
-+	if (!tb[CC33XX_TM_ATTR_DATA])
-+		return -EINVAL;
-+	if (!tb[CC33XX_TM_ATTR_IE_ID])
-+		return -EINVAL;
-+
-+	ie_id = nla_get_u8(tb[CC33XX_TM_ATTR_IE_ID]);
-+	buf = nla_data(tb[CC33XX_TM_ATTR_DATA]);
-+	buf_len = nla_len(tb[CC33XX_TM_ATTR_DATA]);
-+
-+	if (buf_len > sizeof(struct cc33xx_command))
-+		return -EMSGSIZE;
-+
-+	ret = cc33xx_cmd_debug(cc, ie_id, buf, buf_len);
-+
-+	if (ret < 0) {
-+		dev_warn(cc->dev, "testmode cmd configure failed: %d\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int cc33xx_tm_detect_fem(struct cc33xx *cc)
-+{
-+	/* return FEM type */
-+	int ret, len;
-+	struct sk_buff *skb;
-+
-+	ret = cc33xx_plt_start(cc, PLT_FEM_DETECT);
-+	if (ret < 0)
-+		return ret;
-+
-+	len = nla_total_size(sizeof(cc->fem_manuf));
-+	skb = cfg80211_testmode_alloc_reply_skb(cc->hw->wiphy, len);
-+	if (!skb) {
-+		ret = -ENOMEM;
-+		goto out_stop;
-+	}
-+
-+	if (nla_put(skb, CC33XX_TM_ATTR_DATA, sizeof(cc->fem_manuf),
-+		    &cc->fem_manuf)) {
-+		kfree_skb(skb);
-+		ret = -EMSGSIZE;
-+		goto out_stop;
-+	}
-+
-+	ret = cfg80211_testmode_reply(skb);
-+
-+out_stop:
-+	/* We always stop plt after DETECT mode */
-+	cc33xx_plt_stop(cc);
-+	return ret;
-+}
-+
-+static int cc33xx_tm_cmd_set_plt_mode(struct cc33xx *cc, struct nlattr *tb[])
-+{
-+	u32 val;
-+	int ret;
-+
-+	if (!tb[CC33XX_TM_ATTR_PLT_MODE])
-+		return -EINVAL;
-+
-+	val = nla_get_u32(tb[CC33XX_TM_ATTR_PLT_MODE]);
-+
-+	switch (val) {
-+	case PLT_OFF:
-+		ret = cc33xx_plt_stop(cc);
-+		break;
-+	case PLT_ON:
-+	case PLT_CHIP_AWAKE:
-+		ret = cc33xx_plt_start(cc, val);
-+		break;
-+	case PLT_FEM_DETECT:
-+		ret = cc33xx_tm_detect_fem(cc);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+static int cc33xx_tm_cmd_get_mac(struct cc33xx *cc)
-+{
-+	struct sk_buff *skb;
-+	u8 zero_mac[ETH_ALEN] = {0};
-+	int ret = 0;
-+
-+	if (!cc->plt)
-+		return -EINVAL;
-+
-+	if (memcmp(zero_mac, cc->efuse_mac_address, ETH_ALEN) == 0)
-+		return -EOPNOTSUPP;
-+
-+	skb = cfg80211_testmode_alloc_reply_skb(cc->hw->wiphy, ETH_ALEN);
-+	if (!skb)
-+		return -ENOMEM;
-+
-+	if (nla_put(skb, CC33XX_TM_ATTR_DATA,
-+		    ETH_ALEN, cc->efuse_mac_address)) {
-+		kfree_skb(skb);
-+		return -EMSGSIZE;
-+	}
-+
-+	ret = cfg80211_testmode_reply(skb);
-+
-+	return ret;
-+}
-+
-+int cc33xx_tm_cmd(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
-+		  void *data, int len)
-+{
-+	struct cc33xx *cc = hw->priv;
-+	struct nlattr *tb[TM_ATTR_MAX + 1];
-+	u32 nla_cmd;
-+	int err;
-+
-+	err = nla_parse_deprecated(tb, TM_ATTR_MAX, data, len,
-+				   cc33xx_tm_policy, NULL);
-+	if (err)
-+		return err;
-+
-+	if (!tb[CC33XX_TM_ATTR_CMD_ID])
-+		return -EINVAL;
-+
-+	nla_cmd = nla_get_u32(tb[CC33XX_TM_ATTR_CMD_ID]);
-+
-+	/* Only SET_PLT_MODE is allowed in case of mode PLT_CHIP_AWAKE */
-+	if (cc->plt_mode == PLT_CHIP_AWAKE &&
-+	    nla_cmd != CC33XX_TM_CMD_SET_PLT_MODE)
-+		return -EOPNOTSUPP;
-+
-+	switch (nla_cmd) {
-+	case CC33XX_TM_CMD_TEST:
-+		return cc33xx_tm_cmd_test(cc, tb);
-+	case CC33XX_TM_CMD_INTERROGATE:
-+		return cc33xx_tm_cmd_interrogate(cc, tb);
-+	case CC33XX_TM_CMD_CONFIGURE:
-+		return cc33xx_tm_cmd_configure(cc, tb);
-+	case CC33XX_TM_CMD_SET_PLT_MODE:
-+		return cc33xx_tm_cmd_set_plt_mode(cc, tb);
-+	case CC33XX_TM_CMD_GET_MAC:
-+		return cc33xx_tm_cmd_get_mac(cc);
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-diff --git a/drivers/net/wireless/ti/cc33xx/testmode.h b/drivers/net/wireless/ti/cc33xx/testmode.h
-new file mode 100644
-index 000000000000..adb98c117b60
---- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/testmode.h
-@@ -0,0 +1,12 @@
++++ b/drivers/net/wireless/ti/cc33xx/conf.h
+@@ -0,0 +1,1241 @@
 +/* SPDX-License-Identifier: GPL-2.0-only
 + *
 + * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
 + */
 +
-+#ifndef __TESTMODE_H__
-+#define __TESTMODE_H__
++#ifndef __CONF_H__
++#define __CONF_H__
 +
-+int cc33xx_tm_cmd(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
-+		  void *data, int len);
++struct cc33xx_conf_header {
++	__le32 magic;
++	__le32 version;
++	__le32 checksum;
++} __packed;
 +
-+#endif /* __TESTMODE_H__ */
++#define CC33XX_CONF_MAGIC	0x10e100ca
++#define CC33XX_CONF_VERSION	0x01070070
++#define CC33XX_CONF_MASK	0x0000ffff
++#define CC33X_CONF_SIZE	(sizeof(struct cc33xx_conf_file))
++
++enum {
++	CONF_HW_BIT_RATE_1MBPS   = BIT(1),
++	CONF_HW_BIT_RATE_2MBPS   = BIT(2),
++	CONF_HW_BIT_RATE_5_5MBPS = BIT(3),
++	CONF_HW_BIT_RATE_11MBPS  = BIT(4),
++	CONF_HW_BIT_RATE_6MBPS   = BIT(5),
++	CONF_HW_BIT_RATE_9MBPS   = BIT(6),
++	CONF_HW_BIT_RATE_12MBPS  = BIT(7),
++	CONF_HW_BIT_RATE_18MBPS  = BIT(8),
++	CONF_HW_BIT_RATE_24MBPS  = BIT(9),
++	CONF_HW_BIT_RATE_36MBPS  = BIT(10),
++	CONF_HW_BIT_RATE_48MBPS  = BIT(11),
++	CONF_HW_BIT_RATE_54MBPS  = BIT(12),
++	CONF_HW_BIT_RATE_MCS_0   = BIT(13),
++	CONF_HW_BIT_RATE_MCS_1   = BIT(14),
++	CONF_HW_BIT_RATE_MCS_2   = BIT(15),
++	CONF_HW_BIT_RATE_MCS_3   = BIT(16),
++	CONF_HW_BIT_RATE_MCS_4   = BIT(17),
++	CONF_HW_BIT_RATE_MCS_5   = BIT(18),
++	CONF_HW_BIT_RATE_MCS_6   = BIT(19),
++	CONF_HW_BIT_RATE_MCS_7   = BIT(20)
++};
++
++enum {
++	CONF_HW_RATE_INDEX_1MBPS      = 1,
++	CONF_HW_RATE_INDEX_2MBPS      = 2,
++	CONF_HW_RATE_INDEX_5_5MBPS    = 3,
++	CONF_HW_RATE_INDEX_11MBPS     = 4,
++	CONF_HW_RATE_INDEX_6MBPS      = 5,
++	CONF_HW_RATE_INDEX_9MBPS      = 6,
++	CONF_HW_RATE_INDEX_12MBPS     = 7,
++	CONF_HW_RATE_INDEX_18MBPS     = 8,
++	CONF_HW_RATE_INDEX_24MBPS     = 9,
++	CONF_HW_RATE_INDEX_36MBPS     = 10,
++	CONF_HW_RATE_INDEX_48MBPS     = 11,
++	CONF_HW_RATE_INDEX_54MBPS     = 12,
++	CONF_HW_RATE_INDEX_MCS0       = 13,
++	CONF_HW_RATE_INDEX_MCS1       = 14,
++	CONF_HW_RATE_INDEX_MCS2       = 15,
++	CONF_HW_RATE_INDEX_MCS3       = 16,
++	CONF_HW_RATE_INDEX_MCS4       = 17,
++	CONF_HW_RATE_INDEX_MCS5       = 18,
++	CONF_HW_RATE_INDEX_MCS6       = 19,
++	CONF_HW_RATE_INDEX_MCS7       = 20,
++
++	CONF_HW_RATE_INDEX_MAX        = CONF_HW_RATE_INDEX_MCS7,
++};
++
++enum {
++	CONF_PREAMBLE_TYPE_SHORT	= 0,
++	CONF_PREAMBLE_TYPE_LONG		= 1,
++	CONF_PREAMBLE_TYPE_OFDM		= 2,
++	CONF_PREAMBLE_TYPE_N_MIXED_MODE	= 3,
++	CONF_PREAMBLE_TYPE_GREENFIELD	= 4,
++	CONF_PREAMBLE_TYPE_AX_SU	= 5,
++	CONF_PREAMBLE_TYPE_AX_MU	= 6,
++	CONF_PREAMBLE_TYPE_AX_SU_ER	= 7,
++	CONF_PREAMBLE_TYPE_AX_TB	= 8,
++	CONF_PREAMBLE_TYPE_AX_TB_NDP_FB	= 9,
++	CONF_PREAMBLE_TYPE_AC_VHT	= 10,
++	CONF_PREAMBLE_TYPE_BE_EHT_MU	= 13,
++	CONF_PREAMBLE_TYPE_BE_EHT_TB	= 14,
++	CONF_PREAMBLE_TYPE_INVALID	= 0xFF
++};
++
++#define CONF_HW_RXTX_RATE_UNSUPPORTED 0xff
++
++enum conf_rx_queue_type {
++	CONF_RX_QUEUE_TYPE_LOW_PRIORITY,  /* All except the high priority */
++	CONF_RX_QUEUE_TYPE_HIGH_PRIORITY, /* Management and voice packets */
++};
++
++struct cc33xx_clk_cfg {
++	u32 n;
++	u32 m;
++	u32 p;
++	u32 q;
++	u8 swallow;
++};
++
++struct conf_rx_settings {
++	/* The maximum amount of time, in TU, before the
++	 * firmware discards the MSDU.
++	 *
++	 * Range: 0 - 0xFFFFFFFF
++	 */
++	u32 rx_msdu_life_time;
++
++	/* Packet detection threshold in the PHY.
++	 *
++	 * FIXME: details unknown.
++	 */
++	u32 packet_detection_threshold;
++
++	/* The longest time the STA will wait to receive traffic from the AP
++	 * after a PS-poll has been transmitted.
++	 *
++	 * Range: 0 - 200000
++	 */
++	u16 ps_poll_timeout;
++	/* The longest time the STA will wait to receive traffic from the AP
++	 * after a frame has been sent from an UPSD enabled queue.
++	 *
++	 * Range: 0 - 200000
++	 */
++	u16 upsd_timeout;
++
++	/* The number of octets in an MPDU, below which an RTS/CTS
++	 * handshake is not performed.
++	 *
++	 * Range: 0 - 4096
++	 */
++	u16 rts_threshold;
++
++	/* The RX Clear Channel Assessment threshold in the PHY
++	 * (the energy threshold).
++	 *
++	 * Range: ENABLE_ENERGY_D  == 0x140A
++	 *        DISABLE_ENERGY_D == 0xFFEF
++	 */
++	u16 rx_cca_threshold;
++
++	/* Occupied Rx mem-blocks number which requires interrupting the host
++	 * (0 = no buffering, 0xffff = disabled).
++	 *
++	 * Range: uint16_t
++	 */
++	u16 irq_blk_threshold;
++
++	/* Rx packets number which requires interrupting the host
++	 * (0 = no buffering).
++	 *
++	 * Range: uint16_t
++	 */
++	u16 irq_pkt_threshold;
++
++	/* Max time in msec the FW may delay RX-Complete interrupt.
++	 *
++	 * Range: 1 - 100
++	 */
++	u16 irq_timeout;
++
++	/* The RX queue type.
++	 *
++	 * Range: RX_QUEUE_TYPE_RX_LOW_PRIORITY, RX_QUEUE_TYPE_RX_HIGH_PRIORITY,
++	 */
++	u8 queue_type;
++} __packed;
++
++#define CONF_TX_MAX_RATE_CLASSES       10
++
++#define CONF_TX_RATE_MASK_UNSPECIFIED  0
++#define CONF_TX_RATE_MASK_BASIC        (CONF_HW_BIT_RATE_1MBPS | \
++					CONF_HW_BIT_RATE_2MBPS)
++#define CONF_TX_RATE_RETRY_LIMIT       10
++
++/* basic rates for p2p operations (probe req/resp, etc.) */
++#define CONF_TX_RATE_MASK_BASIC_P2P    CONF_HW_BIT_RATE_6MBPS
++
++/* Rates supported for data packets when operating as STA/AP. Note the absence
++ * of the 22Mbps rate. There is a FW limitation on 12 rates so we must drop
++ * one. The rate dropped is not mandatory under any operating mode.
++ */
++#define CONF_TX_ENABLED_RATES       (CONF_HW_BIT_RATE_1MBPS |    \
++	CONF_HW_BIT_RATE_2MBPS | CONF_HW_BIT_RATE_5_5MBPS |      \
++	CONF_HW_BIT_RATE_6MBPS | CONF_HW_BIT_RATE_9MBPS |        \
++	CONF_HW_BIT_RATE_11MBPS | CONF_HW_BIT_RATE_12MBPS |      \
++	CONF_HW_BIT_RATE_18MBPS | CONF_HW_BIT_RATE_24MBPS |      \
++	CONF_HW_BIT_RATE_36MBPS | CONF_HW_BIT_RATE_48MBPS |      \
++	CONF_HW_BIT_RATE_54MBPS)
++
++#define CONF_TX_CCK_RATES  (CONF_HW_BIT_RATE_1MBPS |		\
++	CONF_HW_BIT_RATE_2MBPS | CONF_HW_BIT_RATE_5_5MBPS |	\
++	CONF_HW_BIT_RATE_11MBPS)
++
++#define CONF_TX_OFDM_RATES (CONF_HW_BIT_RATE_6MBPS |             \
++	CONF_HW_BIT_RATE_12MBPS | CONF_HW_BIT_RATE_24MBPS |      \
++	CONF_HW_BIT_RATE_36MBPS | CONF_HW_BIT_RATE_48MBPS |      \
++	CONF_HW_BIT_RATE_54MBPS)
++
++#define CONF_TX_MCS_RATES (CONF_HW_BIT_RATE_MCS_0 |              \
++	CONF_HW_BIT_RATE_MCS_1 | CONF_HW_BIT_RATE_MCS_2 |        \
++	CONF_HW_BIT_RATE_MCS_3 | CONF_HW_BIT_RATE_MCS_4 |        \
++	CONF_HW_BIT_RATE_MCS_5 | CONF_HW_BIT_RATE_MCS_6 |        \
++	CONF_HW_BIT_RATE_MCS_7)
++
++/* Default rates for management traffic when operating in AP mode. This
++ * should be configured according to the basic rate set of the AP
++ */
++#define CONF_TX_AP_DEFAULT_MGMT_RATES  (CONF_HW_BIT_RATE_1MBPS | \
++	CONF_HW_BIT_RATE_2MBPS | CONF_HW_BIT_RATE_5_5MBPS)
++
++struct conf_tx_rate_class {
++	/* The rates enabled for this rate class.
++	 *
++	 * Range: CONF_HW_BIT_RATE_* bit mask
++	 */
++	u32 enabled_rates;
++
++	/* The dot11 short retry limit used for TX retries.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 short_retry_limit;
++
++	/* The dot11 long retry limit used for TX retries.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 long_retry_limit;
++
++	/* Flags controlling the attributes of TX transmission.
++	 *
++	 * Range: bit 0: Truncate - when set, FW attempts to send a frame stop
++	 *               when the total valid per-rate attempts have
++	 *               been exhausted; otherwise transmissions
++	 *               will continue at the lowest available rate
++	 *               until the appropriate one of the
++	 *               short_retry_limit, long_retry_limit,
++	 *               dot11_max_transmit_msdu_life_time, or
++	 *               max_tx_life_time, is exhausted.
++	 *            1: Preamble Override - indicates if the preamble type
++	 *               should be used in TX.
++	 *            2: Preamble Type - the type of the preamble to be used by
++	 *               the policy (0 - long preamble, 1 - short preamble.
++	 */
++	u8 aflags;
++} __packed;
++
++#define CONF_TX_MAX_AC_COUNT 4
++
++/* Slot number setting to start transmission at PIFS interval */
++#define CONF_TX_AIFS_PIFS 1
++/* Slot number setting to start transmission at DIFS interval normal
++ * DCF access
++ */
++#define CONF_TX_AIFS_DIFS 2
++
++enum conf_tx_ac {
++	CONF_TX_AC_BE = 0,         /* best effort / legacy */
++	CONF_TX_AC_BK = 1,         /* background */
++	CONF_TX_AC_VI = 2,         /* video */
++	CONF_TX_AC_VO = 3,         /* voice */
++	CONF_TX_AC_CTS2SELF = 4,   /* fictitious AC, follows AC_VO */
++	CONF_TX_AC_ANY_TID = 0xff
++};
++
++struct conf_sig_weights {
++	/* RSSI from beacons average weight.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 rssi_bcn_avg_weight;
++
++	/* RSSI from data average weight.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 rssi_pkt_avg_weight;
++
++	/* SNR from beacons average weight.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 snr_bcn_avg_weight;
++
++	/* SNR from data average weight.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 snr_pkt_avg_weight;
++} __packed;
++
++struct conf_tx_ac_category {
++	/* The AC class identifier.
++	 *
++	 * Range: enum conf_tx_ac
++	 */
++	u8 ac;
++
++	/* The contention window minimum size (in slots) for the access
++	 * class.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 cw_min;
++
++	/* The contention window maximum size (in slots) for the access
++	 * class.
++	 *
++	 * Range: uint8_t
++	 */
++	u16 cw_max;
++
++	/* The AIF value (in slots) for the access class.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 aifsn;
++
++	/* The TX Op Limit (in microseconds) for the access class.
++	 *
++	 * Range: uint16_t
++	 */
++	u16 tx_op_limit;
++
++	/* Is the MU EDCA configured
++	 *
++	 * Range: uint8_t
++	 */
++	u8 is_mu_edca;
++
++	/*  The AIFSN value for the corresponding access class
++	 *
++	 * Range: uint8_t
++	 */
++	u8 mu_edca_aifs;
++
++	/* The ECWmin and ECWmax value is indicating contention window maximum
++	 * size (in slots) for the access
++	 *
++	 * Range: uint8_t
++	 */
++	u8 mu_edca_ecw_min_max;
++
++	/* The MU EDCA timer (in microseconds) obtaining an EDCA TXOP
++	 * for STA using MU EDCA parameters
++	 *
++	 * Range: uint8_t
++	 */
++	u8 mu_edca_timer;
++} __packed;
++
++#define CONF_TX_MAX_TID_COUNT 8
++
++/* Allow TX BA on all TIDs but 6,7. These are currently reserved in the FW */
++#define CONF_TX_BA_ENABLED_TID_BITMAP 0x3F
++
++enum {
++	CONF_CHANNEL_TYPE_DCF = 0,   /* DC/LEGACY*/
++	CONF_CHANNEL_TYPE_EDCF = 1,  /* EDCA*/
++	CONF_CHANNEL_TYPE_HCCA = 2,  /* HCCA*/
++};
++
++enum {
++	CONF_PS_SCHEME_LEGACY = 0,
++	CONF_PS_SCHEME_UPSD_TRIGGER = 1,
++	CONF_PS_SCHEME_LEGACY_PSPOLL = 2,
++	CONF_PS_SCHEME_SAPSD = 3,
++};
++
++enum {
++	CONF_ACK_POLICY_LEGACY = 0,
++	CONF_ACK_POLICY_NO_ACK = 1,
++	CONF_ACK_POLICY_BLOCK = 2,
++};
++
++struct conf_tx_tid {
++	u8 queue_id;
++	u8 channel_type;
++	u8 tsid;
++	u8 ps_scheme;
++	u8 ack_policy;
++	u32 apsd_conf[2];
++} __packed;
++
++struct conf_tx_settings {
++	/* The TX ED value for TELEC Enable/Disable.
++	 *
++	 * Range: 0, 1
++	 */
++	u8 tx_energy_detection;
++
++	/* Configuration for rate classes for TX (currently only one
++	 * rate class supported). Used in non-AP mode.
++	 */
++	struct conf_tx_rate_class sta_rc_conf;
++
++	/* Configuration for access categories for TX rate control.
++	 */
++	u8 ac_conf_count;
++	/*struct conf_tx_ac_category ac_conf[CONF_TX_MAX_AC_COUNT];*/
++	struct conf_tx_ac_category ac_conf0;
++	struct conf_tx_ac_category ac_conf1;
++	struct conf_tx_ac_category ac_conf2;
++	struct conf_tx_ac_category ac_conf3;
++
++	/* AP-mode - allow this number of TX retries to a station before an
++	 * event is triggered from FW.
++	 * In AP-mode the hlids of unreachable stations are given in the
++	 * "sta_tx_retry_exceeded" member in the event mailbox.
++	 */
++	u8 max_tx_retries;
++
++	/* AP-mode - after this number of seconds a connected station is
++	 * considered inactive.
++	 */
++	u16 ap_aging_period;
++
++	/* Configuration for TID parameters.
++	 */
++	u8 tid_conf_count;
++	/* struct conf_tx_tid tid_conf[]; */
++	struct conf_tx_tid tid_conf0;
++	struct conf_tx_tid tid_conf1;
++	struct conf_tx_tid tid_conf2;
++	struct conf_tx_tid tid_conf3;
++	struct conf_tx_tid tid_conf4;
++	struct conf_tx_tid tid_conf5;
++	struct conf_tx_tid tid_conf6;
++	struct conf_tx_tid tid_conf7;
++
++	/* The TX fragmentation threshold.
++	 *
++	 * Range: uint16_t
++	 */
++	u16 frag_threshold;
++
++	/* Max time in msec the FW may delay frame TX-Complete interrupt.
++	 *
++	 * Range: uint16_t
++	 */
++	u16 tx_compl_timeout;
++
++	/* Completed TX packet count which requires to issue the TX-Complete
++	 * interrupt.
++	 *
++	 * Range: uint16_t
++	 */
++	u16 tx_compl_threshold;
++
++	/* The rate used for control messages and scanning on the 2.4GHz band
++	 *
++	 * Range: CONF_HW_BIT_RATE_* bit mask
++	 */
++	u32 basic_rate;
++
++	/* The rate used for control messages and scanning on the 5GHz band
++	 *
++	 * Range: CONF_HW_BIT_RATE_* bit mask
++	 */
++	u32 basic_rate_5;
++
++	/* TX retry limits for templates
++	 */
++	u8 tmpl_short_retry_limit;
++	u8 tmpl_long_retry_limit;
++
++	/* Time in ms for Tx watchdog timer to expire */
++	u32 tx_watchdog_timeout;
++
++	/* when a slow link has this much packets pending, it becomes a low
++	 * priority link, scheduling-wise
++	 */
++	u8 slow_link_thold;
++
++	/* when a fast link has this much packets pending, it becomes a low
++	 * priority link, scheduling-wise
++	 */
++	u8 fast_link_thold;
++} __packed;
++
++enum {
++	CONF_WAKE_UP_EVENT_BEACON    = 0x00, /* Wake on every Beacon */
++	CONF_WAKE_UP_EVENT_DTIM      = 0x01, /* Wake on every DTIM */
++	CONF_WAKE_UP_EVENT_N_DTIM    = 0x02, /* Wake every Nth DTIM */
++	CONF_WAKE_UP_EVENT_LIMIT     = CONF_WAKE_UP_EVENT_N_DTIM,
++	/* Not supported: */
++	CONF_WAKE_UP_EVENT_N_BEACONS = 0x03, /* Wake every Nth beacon */
++	CONF_WAKE_UP_EVENT_BITS_MASK = 0x0F
++};
++
++#define CONF_MAX_BCN_FILT_IE_COUNT 32
++
++#define CONF_BCN_RULE_PASS_ON_CHANGE         BIT(0)
++#define CONF_BCN_RULE_PASS_ON_APPEARANCE     BIT(1)
++
++#define CONF_BCN_IE_OUI_LEN    3
++#define CONF_BCN_IE_VER_LEN    2
++
++struct conf_bcn_filt_rule {
++	/* IE number to which to associate a rule.
++	 *
++	 * Range: uint8_t
++	 */
++	u8 ie;
++
++	/* Rule to associate with the specific ie.
++	 *
++	 * Range: CONF_BCN_RULE_PASS_ON_*
++	 */
++	u8 rule;
++
++	/* OUI for the vendor specifie IE (221)
++	 */
++	u8 oui[3];
++
++	/* Type for the vendor specifie IE (221)
++	 */
++	u8 type;
++
++	/* Version for the vendor specifie IE (221)
++	 */
++	u8 version[2];
++} __packed;
++
++enum conf_bcn_filt_mode {
++	CONF_BCN_FILT_MODE_DISABLED = 0,
++	CONF_BCN_FILT_MODE_ENABLED = 1
++};
++
++enum conf_bet_mode {
++	CONF_BET_MODE_DISABLE = 0,
++	CONF_BET_MODE_ENABLE = 1,
++};
++
++struct conf_conn_settings {
++	/* Enable or disable the beacon filtering.
++	 *
++	 * Range: CONF_BCN_FILT_MODE_*
++	 */
++	u8 bcn_filt_mode;
++
++	/* Configure Beacon filter pass-through rules.
++	 */
++	u8 bcn_filt_ie_count;
++	/*struct conf_bcn_filt_rule bcn_filt_ie[CONF_MAX_BCN_FILT_IE_COUNT];*/
++	/* struct conf_bcn_filt_rule bcn_filt_ie[32]; */
++	struct conf_bcn_filt_rule bcn_filt_ie0;
++	struct conf_bcn_filt_rule bcn_filt_ie1;
++	struct conf_bcn_filt_rule bcn_filt_ie2;
++	struct conf_bcn_filt_rule bcn_filt_ie3;
++	struct conf_bcn_filt_rule bcn_filt_ie4;
++	struct conf_bcn_filt_rule bcn_filt_ie5;
++	struct conf_bcn_filt_rule bcn_filt_ie6;
++	struct conf_bcn_filt_rule bcn_filt_ie7;
++	struct conf_bcn_filt_rule bcn_filt_ie8;
++	struct conf_bcn_filt_rule bcn_filt_ie9;
++	struct conf_bcn_filt_rule bcn_filt_ie10;
++	struct conf_bcn_filt_rule bcn_filt_ie11;
++	struct conf_bcn_filt_rule bcn_filt_ie12;
++	struct conf_bcn_filt_rule bcn_filt_ie13;
++	struct conf_bcn_filt_rule bcn_filt_ie14;
++	struct conf_bcn_filt_rule bcn_filt_ie15;
++	struct conf_bcn_filt_rule bcn_filt_ie16;
++	struct conf_bcn_filt_rule bcn_filt_ie17;
++	struct conf_bcn_filt_rule bcn_filt_ie18;
++	struct conf_bcn_filt_rule bcn_filt_ie19;
++	struct conf_bcn_filt_rule bcn_filt_ie20;
++	struct conf_bcn_filt_rule bcn_filt_ie21;
++	struct conf_bcn_filt_rule bcn_filt_ie22;
++	struct conf_bcn_filt_rule bcn_filt_ie23;
++	struct conf_bcn_filt_rule bcn_filt_ie24;
++	struct conf_bcn_filt_rule bcn_filt_ie25;
++	struct conf_bcn_filt_rule bcn_filt_ie26;
++	struct conf_bcn_filt_rule bcn_filt_ie27;
++	struct conf_bcn_filt_rule bcn_filt_ie28;
++	struct conf_bcn_filt_rule bcn_filt_ie29;
++	struct conf_bcn_filt_rule bcn_filt_ie30;
++	struct conf_bcn_filt_rule bcn_filt_ie31;
++
++	/* The number of consecutive beacons to lose, before the firmware
++	 * becomes out of synch.
++	 *
++	 * Range: uint32_t
++	 */
++	u32 synch_fail_thold;
++
++	/* After out-of-synch, the number of TU's to wait without a further
++	 * received beacon (or probe response) before issuing the BSS_EVENT_LOSE
++	 * event.
++	 *
++	 * Range: uint32_t
++	 */
++	u32 bss_lose_timeout;
++
++	/* Beacon receive timeout.
++	 *
++	 * Range: uint32_t
++	 */
++	u32 beacon_rx_timeout;
++
++	/* Broadcast receive timeout.
++	 *
++	 * Range: uint32_t
++	 */
++	u32 broadcast_timeout;
++
++	/* Enable/disable reception of broadcast packets in power save mode
++	 *
++	 * Range: 1 - enable, 0 - disable
++	 */
++	u8 rx_broadcast_in_ps;
++
++	/* Consecutive PS Poll failures before sending event to driver
++	 *
++	 * Range: uint8_t
++	 */
++	u8 ps_poll_threshold;
++
++	/* Configuration of signal average weights.
++	 */
++	struct conf_sig_weights sig_weights;
++
++	/* Specifies if beacon early termination procedure is enabled or
++	 * disabled.
++	 *
++	 * Range: CONF_BET_MODE_*
++	 */
++	u8 bet_enable;
++
++	/* Specifies the maximum number of consecutive beacons that may be
++	 * early terminated. After this number is reached at least one full
++	 * beacon must be correctly received in FW before beacon ET
++	 * resumes.
++	 *
++	 * Range 0 - 255
++	 */
++	u8 bet_max_consecutive;
++
++	/* Specifies the maximum number of times to try PSM entry if it fails
++	 * (if sending the appropriate null-func message fails.)
++	 *
++	 * Range 0 - 255
++	 */
++	u8 psm_entry_retries;
++
++	/* Specifies the maximum number of times to try PSM exit if it fails
++	 * (if sending the appropriate null-func message fails.)
++	 *
++	 * Range 0 - 255
++	 */
++	u8 psm_exit_retries;
++
++	/* Specifies the maximum number of times to try transmit the PSM entry
++	 * null-func frame for each PSM entry attempt
++	 *
++	 * Range 0 - 255
++	 */
++	u8 psm_entry_nullfunc_retries;
++
++	/* Specifies the dynamic PS timeout in ms that will be used
++	 * by the FW when in AUTO_PS mode
++	 */
++	u16 dynamic_ps_timeout;
++
++	/* Specifies whether dynamic PS should be disabled and PSM forced.
++	 * This is required for certain WiFi certification tests.
++	 */
++	u8 forced_ps;
++
++	/* Specifies the interval of the connection keep-alive null-func
++	 * frame in ms.
++	 *
++	 * Range: 1000 - 3600000
++	 */
++	u32 keep_alive_interval;
++
++	/* Maximum listen interval supported by the driver in units of beacons.
++	 *
++	 * Range: uint16_t
++	 */
++	u8 max_listen_interval;
++
++	/* Default sleep authorization for a new STA interface. This determines
++	 * whether we can go to ELP.
++	 */
++	u8 sta_sleep_auth;
++
++	/* Default RX BA Activity filter configuration
++	 */
++	u8 suspend_rx_ba_activity;
++} __packed;
++
++struct conf_itrim_settings {
++	/* enable dco itrim */
++	u8 enable;
++
++	/* moderation timeout in microsecs from the last TX */
++	u32 timeout;
++} __packed;
++
++enum conf_fast_wakeup {
++	CONF_FAST_WAKEUP_ENABLE,
++	CONF_FAST_WAKEUP_DISABLE,
++};
++
++struct conf_pm_config_settings {
++	/* Host clock settling time
++	 *
++	 * Range: 0 - 30000 us
++	 */
++	u32 host_clk_settling_time;
++
++	/* Host fast wakeup support
++	 *
++	 * Range: enum conf_fast_wakeup
++	 */
++	u8 host_fast_wakeup_support;
++} __packed;
++
++struct conf_roam_trigger_settings {
++	/* The minimum interval between two trigger events.
++	 *
++	 * Range: 0 - 60000 ms
++	 */
++	u16 trigger_pacing;
++
++	/* The weight for rssi/beacon average calculation
++	 *
++	 * Range: 0 - 255
++	 */
++	u8 avg_weight_rssi_beacon;
++
++	/* The weight for rssi/data frame average calculation
++	 *
++	 * Range: 0 - 255
++	 */
++	u8 avg_weight_rssi_data;
++
++	/* The weight for snr/beacon average calculation
++	 *
++	 * Range: 0 - 255
++	 */
++	u8 avg_weight_snr_beacon;
++
++	/* The weight for snr/data frame average calculation
++	 *
++	 * Range: 0 - 255
++	 */
++	u8 avg_weight_snr_data;
++} __packed;
++
++struct conf_scan_settings {
++	/* The minimum time to wait on each channel for active scans
++	 * This value will be used whenever there's a connected interface.
++	 *
++	 * Range: uint32_t tu/1000
++	 */
++	u32 min_dwell_time_active;
++
++	/* The maximum time to wait on each channel for active scans
++	 * This value will be currently used whenever there's a
++	 * connected interface. It shouldn't exceed 30000 (~30ms) to avoid
++	 * possible interference of voip traffic going on while scanning.
++	 *
++	 * Range: uint32_t tu/1000
++	 */
++	u32 max_dwell_time_active;
++
++	/* The minimum time to wait on each channel for active scans
++	 * when it's possible to have longer scan dwell times.
++	 * Currently this is used whenever we're idle on all interfaces.
++	 * Longer dwell times improve detection of networks within a
++	 * single scan.
++	 *
++	 * Range: uint32_t tu/1000
++	 */
++	u32 min_dwell_time_active_long;
++
++	/* The maximum time to wait on each channel for active scans
++	 * when it's possible to have longer scan dwell times.
++	 * See min_dwell_time_active_long
++	 *
++	 * Range: uint32_t tu/1000
++	 */
++	u32 max_dwell_time_active_long;
++
++	/* time to wait on the channel for passive scans (in TU/1000) */
++	u32 dwell_time_passive;
++
++	/* time to wait on the channel for DFS scans (in TU/1000) */
++	u32 dwell_time_dfs;
++
++	/* Number of probe requests to transmit on each active scan channel
++	 *
++	 * Range: uint8_t
++	 */
++	u16 num_probe_reqs;
++
++	/* Scan trigger (split scan) timeout. The FW will split the scan
++	 * operation into slices of the given time and allow the FW to schedule
++	 * other tasks in between.
++	 *
++	 * Range: uint32_t Microsecs
++	 */
++	u32 split_scan_timeout;
++} __packed;
++
++struct conf_sched_scan_settings {
++	/* The base time to wait on the channel for active scans (in TU/1000).
++	 * The minimum dwell time is calculated according to this:
++	 * min_dwell_time = base + num_of_probes_to_be_sent * delta_per_probe
++	 * The maximum dwell time is calculated according to this:
++	 * max_dwell_time = min_dwell_time + max_dwell_time_delta
++	 */
++	u32 base_dwell_time;
++
++	/* The delta between the min dwell time and max dwell time for
++	 * active scans (in TU/1000s). The max dwell time is used by the FW once
++	 * traffic is detected on the channel.
++	 */
++	u32 max_dwell_time_delta;
++
++	/* Delta added to min dwell time per each probe in 2.4 GHz (TU/1000) */
++	u32 dwell_time_delta_per_probe;
++
++	/* Delta added to min dwell time per each probe in 5 GHz (TU/1000) */
++	u32 dwell_time_delta_per_probe_5;
++
++	/* time to wait on the channel for passive scans (in TU/1000) */
++	u32 dwell_time_passive;
++
++	/* time to wait on the channel for DFS scans (in TU/1000) */
++	u32 dwell_time_dfs;
++
++	/* number of probe requests to send on each channel in active scans */
++	u8 num_probe_reqs;
++
++	/* RSSI threshold to be used for filtering */
++	s8 rssi_threshold;
++
++	/* SNR threshold to be used for filtering */
++	s8 snr_threshold;
++
++	/* number of short intervals scheduled scan cycles before
++	 * switching to long intervals
++	 */
++	u8 num_short_intervals;
++
++	/* interval between each long scheduled scan cycle (in ms) */
++	u16 long_interval;
++} __packed;
++
++struct conf_ht_setting {
++	u8 rx_ba_win_size;
++	u8 tx_ba_win_size;
++	u16 inactivity_timeout;
++
++	/* bitmap of enabled TIDs for TX BA sessions */
++	u8 tx_ba_tid_bitmap;
++
++	/* DEFAULT / WIDE / SISO20 */
++	u8 mode;
++} __packed;
++
++struct conf_memory_settings {
++	/* Number of stations supported in IBSS mode */
++	u8 num_stations;
++
++	/* Number of ssid profiles used in IBSS mode */
++	u8 ssid_profiles;
++
++	/* Number of memory buffers allocated to rx pool */
++	u8 rx_block_num;
++
++	/* Minimum number of blocks allocated to tx pool */
++	u8 tx_min_block_num;
++
++	/* Disable/Enable dynamic memory */
++	u8 dynamic_memory;
++
++	/* Minimum required free tx memory blocks in order to assure optimum
++	 * performance
++	 *
++	 * Range: 0-120
++	 */
++	u8 min_req_tx_blocks;
++
++	/* Minimum required free rx memory blocks in order to assure optimum
++	 * performance
++	 *
++	 * Range: 0-120
++	 */
++	u8 min_req_rx_blocks;
++
++	/* Minimum number of mem blocks (free+used) guaranteed for TX
++	 *
++	 * Range: 0-120
++	 */
++	u8 tx_min;
++} __packed;
++
++struct conf_rx_streaming_settings {
++	/* RX Streaming duration (in msec) from last tx/rx
++	 *
++	 * Range: uint32_t
++	 */
++	u32 duration;
++
++	/* Bitmap of tids to be polled during RX streaming.
++	 * (Note: it doesn't look like it really matters)
++	 *
++	 * Range: 0x1-0xff
++	 */
++	u8 queues;
++
++	/* RX Streaming interval.
++	 * (Note:this value is also used as the rx streaming timeout)
++	 * Range: 0 (disabled), 10 - 100
++	 */
++	u8 interval;
++
++	/* enable rx streaming also when there is no coex activity
++	 */
++	u8 always;
++} __packed;
++
++struct conf_fwlog {
++	/* Continuous or on-demand */
++	u8 mode;
++
++	/* Number of memory blocks dedicated for the FW logger
++	 *
++	 * Range: 2-16, or 0 to disable the FW logger
++	 */
++	u8 mem_blocks;
++
++	/* Minimum log level threshold */
++	u8 severity;
++
++	/* Include/exclude timestamps from the log messages */
++	u8 timestamp;
++
++	/* See enum cc33xx_fwlogger_output */
++	u8 output;
++
++	/* Regulates the frequency of log messages */
++	u8 threshold;
++} __packed;
++
++#define ACX_RATE_MGMT_NUM_OF_RATES 13
++struct conf_rate_policy_settings {
++	u16 rate_retry_score;
++	u16 per_add;
++	u16 per_th1;
++	u16 per_th2;
++	u16 max_per;
++	u8 inverse_curiosity_factor;
++	u8 tx_fail_low_th;
++	u8 tx_fail_high_th;
++	u8 per_alpha_shift;
++	u8 per_add_shift;
++	u8 per_beta1_shift;
++	u8 per_beta2_shift;
++	u8 rate_check_up;
++	u8 rate_check_down;
++	u8 rate_retry_policy[13];
++} __packed;
++
++struct conf_hangover_settings {
++	u32 recover_time;
++	u8 hangover_period;
++	u8 dynamic_mode;
++	u8 early_termination_mode;
++	u8 max_period;
++	u8 min_period;
++	u8 increase_delta;
++	u8 decrease_delta;
++	u8 quiet_time;
++	u8 increase_time;
++	u8 window_size;
++} __packed;
++
++enum {
++	CLOCK_CONFIG_16_2_M	= 1,
++	CLOCK_CONFIG_16_368_M,
++	CLOCK_CONFIG_16_8_M,
++	CLOCK_CONFIG_19_2_M,
++	CLOCK_CONFIG_26_M,
++	CLOCK_CONFIG_32_736_M,
++	CLOCK_CONFIG_33_6_M,
++	CLOCK_CONFIG_38_468_M,
++	CLOCK_CONFIG_52_M,
++
++	NUM_CLOCK_CONFIGS,
++};
++
++enum cc33xx_ht_mode {
++	/* Default - use MIMO, fallback to SISO20 */
++	HT_MODE_DEFAULT = 0,
++
++	/* Wide - use SISO40 */
++	HT_MODE_WIDE = 1,
++
++	/* Use SISO20 */
++	HT_MODE_SISO20 = 2,
++};
++
++struct conf_ap_sleep_settings {
++	/* Duty Cycle (20-80% of staying Awake) for IDLE AP
++	 * (0: disable)
++	 */
++	u8 idle_duty_cycle;
++	/* Duty Cycle (20-80% of staying Awake) for Connected AP
++	 * (0: disable)
++	 */
++	u8 connected_duty_cycle;
++	/* Maximum stations that are allowed to be connected to AP
++	 *  (255: no limit)
++	 */
++	u8 max_stations_thresh;
++	/* Timeout till enabling the Sleep Mechanism after data stops
++	 * [unit: 100 msec]
++	 */
++	u8 idle_conn_thresh;
++} __packed;
++
++#define CHANNELS_COUNT 39 /* 14 2.4GHz channels, 25 5GHz channels*/
++#define PER_CHANNEL_REG_RULE_BYTES 13
++#define REG_RULES_COUNT (CHANNELS_COUNT * PER_CHANNEL_REG_RULE_BYTES) /* 507 */
++
++/* TX Power limitation for a channel, used for reg domain */
++struct conf_channel_power_limit {
++	u32 reg_lim_0;
++	u32 reg_lim_1;
++	u32 reg_lim_2;
++	u8  reg_lim_3;
++} __packed;
++
++struct conf_coex_configuration {
++	/* Work without Coex HW
++	 *
++	 * Range: 1 - YES, 0 - NO
++	 */
++	u8 disable_coex;
++	/* Yes/No Choose if External SoC entity is connected
++	 *
++	 * Range: 1 - YES, 0 - NO
++	 */
++	u8 is_ext_soc_enable;
++	/* External SoC grant polarity
++	 *
++	 * 0 - Active Low
++	 *
++	 * 1 - Active High (Default)
++	 */
++	u8 ext_soc_grant_polarity;
++	/* External SoC priority polarity
++	 *
++	 * 0 - Active Low (Default)
++	 *
++	 * 1 - Active High
++	 */
++	u8 ext_soc_priority_polarity;
++	/* External SoC request polarity
++	 *
++	 * 0 - Active Low (Default)
++	 *
++	 * 1 - Active High
++	 */
++	u8 ext_soc_request_polarity;
++	u16 ext_soc_min_grant_time;
++	u16 ext_soc_max_grant_time;
++	/* Range: 0 - 20 us
++	 */
++	u8 ext_soc_t2_time;
++
++	u8 ext_soc_to_wifi_grant_delay;
++	u8 ext_soc_to_ble_grant_delay;
++} __packed;
++
++struct conf_iomux_configuration {
++	/* For any iomux pull value:
++	 * 1: Pull up
++	 * 2: Pull down
++	 * 3: Pull disable
++	 * ff: Default value set by HW
++	 * ANY other value is invalid
++	 */
++	u8 slow_clock_in_pull_val;
++	u8 sdio_clk_pull_val;
++	u8 sdio_cmd_pull_val;
++	u8 sdio_d0_pull_val;
++	u8 sdio_d1_pull_val;
++	u8 sdio_d2_pull_val;
++	u8 sdio_d3_pull_val;
++	u8 host_irq_wl_pull_val;
++	u8 uart1_tx_pull_val;
++	u8 uart1_rx_pull_val;
++	u8 uart1_cts_pull_val;
++	u8 uart1_rts_pull_val;
++	u8 coex_priority_pull_val;
++	u8 coex_req_pull_val;
++	u8 coex_grant_pull_val;
++	u8 host_irq_ble_pull_val;
++	u8 fast_clk_req_pull_val;
++	u8 ant_sel_pull_val;
++} __packed;
++
++struct conf_ant_diversity {
++	/* First beacons after antenna switch.
++	 * In this window we asses our satisfaction from the new antenna.
++	 */
++	u8 fast_switching_window;
++
++	/* Deltas above this threshold between the curiosity score and
++	 * the average RSSI will lead to antenna switch.
++	 */
++	u8 rssi_delta_for_switching;
++
++	/* Used in the first beacons after antenna switch:
++	 * Deltas above this threshold between the average RSSI and
++	 * the curiosity score will make us switch back the antennas.
++	 */
++	u8 rssi_delta_for_fast_switching;
++
++	/* Curiosity punishment in beacon timeout after an antenna switch.
++	 */
++	u8 curiosity_punish;
++
++	/* Curiosity raise in beacon timeout not after an antenna switch.
++	 */
++	u8 curiosity_raise;
++
++	/* Used for the average RSSI punishment in beacon timeout
++	 * not after antenna switch.
++	 */
++	u8 consecutive_missed_beacons_threshold;
++
++	/* Used in the curiosity metric.
++	 */
++	u8 compensation_log;
++
++	/* Used in the average RSSI metric.
++	 */
++	u8 log_alpha;
++
++	/* Curiosity initialization score.
++	 */
++	s8 initial_curiosity;
++
++	/* MR configuration: should the AP follow the STA antenna or use the default antenna.
++	 */
++	u8 ap_follows_sta;
++
++	/* MR configuration: should the BLE follow the STA antenna or use the default antenna.
++	 */
++	u8 ble_follows_sta;
++
++	/* The antenna to use when the diversity mechanism is not in charge.
++	 */
++	u8 default_antenna;
++} __packed;
++
++struct cc33xx_core_conf {
++	u8 enable_5ghz;
++	u8 enable_ble;
++	u8 enable_at_test_debug;
++	u8 disable_beamforming_fftp;
++	u32 ble_uart_baudrate;
++	u8 enable_flow_ctrl;
++	u8 listen_interval;
++	u8 wake_up_event;
++	u8 suspend_listen_interval;
++	u8 suspend_wake_up_event;
++	u8 per_channel_power_limit[507];
++	u32 internal_slowclk_wakeup_earlier;
++	u32 internal_slowclk_open_window_longer;
++	u32 external_slowclk_wakeup_earlier;
++	u32 external_slowclk_open_window_longer;
++	struct conf_coex_configuration coex_configuration;
++	/* Prevent HW recovery. FW will remain stuck. */
++	u8 no_recovery;
++	u8 disable_logger;
++	u8 mixed_mode_support;
++	u8 sram_ldo_voltage_trimming;
++	u32 xtal_settling_time_usec;
++	struct conf_ant_diversity ant_diversity;
++	struct conf_iomux_configuration iomux_configuration;
++} __packed;
++
++struct cc33xx_mac_conf {
++	u8 ps_scheme;
++	u8 he_enable;
++	u8 ap_max_num_stations;
++} __packed;
++
++struct cc33xx_phy_conf {
++	u8 insertion_loss_2_4ghz[2];
++	u8 insertion_loss_5ghz[2];
++	u8 reserved_0[2];
++	u8 ant_gain_2_4ghz[2];
++	u8 ant_gain_5ghz[2];
++	u8 reserved_1[2];
++	u8 ble_ch_lim_1m[40];
++	u8 ble_ch_lim_2m[40];
++	u8 one_time_calibration_only;
++	u8 is_diplexer_present;
++	u8 num_of_antennas;
++	u8 reg_domain;
++	u16 calib_period;
++} __packed;
++
++struct cc33xx_host_conf {
++	struct conf_rx_settings rx;
++	struct conf_tx_settings tx;
++	struct conf_conn_settings conn;
++	struct conf_itrim_settings itrim;
++	struct conf_pm_config_settings pm_config;
++	struct conf_roam_trigger_settings roam_trigger;
++	struct conf_scan_settings scan;
++	struct conf_sched_scan_settings sched_scan;
++	struct conf_ht_setting ht;
++	struct conf_memory_settings mem;
++	struct conf_rx_streaming_settings rx_streaming;
++	struct conf_fwlog fwlog;
++	struct conf_rate_policy_settings rate;
++	struct conf_hangover_settings hangover;
++	struct conf_ap_sleep_settings ap_sleep;
++
++} __packed;
++
++struct cc33xx_conf_file {
++	struct cc33xx_conf_header header;
++	struct cc33xx_phy_conf phy;
++	struct cc33xx_mac_conf mac;
++	struct cc33xx_core_conf core;
++	struct cc33xx_host_conf host_conf;
++} __packed;
++
++#endif
 -- 
 2.34.1
 
