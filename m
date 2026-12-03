@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267331;
-	b=OlFcQ/e6FkKafUBTdTqp+sDGqbZILjclGlpXtfp/vHVHFpBwKwBLqHEFiAdRZZNXCHnB
-	 3gppk8OBDWC0kZYyQae+Ds5CILpygWGivaXSGy/TsLHId6cq158r5jgl4HXO8elgmlKy5
-	 k6rfHJFpdWxAQ62qOIpGrwdUadzuE8mS8MvHqM+O3dwUnqEZU/Y5XO4n4iGnQhDBxs3wF
-	 S6jGkqi0TrIh8xFYAEd0WS7c+EpUBwWamgw0h7w13SuvylWc/1OoBsbl39zuJePUkwMRS
-	 O9zZMrB0HUdJmeepq9WzQ6fgbdkrOTsJJ7u5e7pLjmGlRSXkqKwj0EUCvlZUE+K8ccA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267331;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vqCW5PUMNPKnrfzbhTX1NX9dQ8LnbNoQF9yInqnjMwg=;
-	b=xbtfzHAT0IG5qXAWAaGn2915Ye0MQPa+RyMlnIYIq2ioyp166V/RbTI4iwkN7zduZyem
-	 gGTdf69SjPk1oZ4C1azfc9rbElfxH7DN0Vt9GTruaCEPZMkR9qBRybDoszVb2w6E2bB6/
-	 TNO0ZOnE8uEKv7HXjV4FPI7p6U2s5Jz910sXzZeeCke/JbUV2tPX2UPwyLbA14sbwrYkp
-	 Sd+tTWYe10btTHOHKhCyG2LZAhyV0eRYUW2xEtio7hSWcs6ETJDPe0sMcTsqvhEn7y1rN
-	 K8EWSGNKk/h0+zqzrCCSgsWaKPs2v5y+o0bLFutviAnP2K66DRT7kyPh9r46stU+doQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6lbVcqo;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796267353;
+	b=U3qezxX4SOFVd0jlj7t9KdARTgAj/KtNzCFL0en5Fjq2Gb5oeFd40H2JMN0zbSbGdW81
+	 nfyKULg8qH11Q8dhBz9MsE2nMbgTXqE6blZJzJW+Aul9dCwwbuVZX/roqfdjHTh4DcCRN
+	 W+aEiNaWoClNft8Wd9+s8NLS5HP/yqLKkfzyP2OHPt5sxHUJWHYdaQZFlaNrI/zTWIYmL
+	 5dUtkcxkgJeeShinlKtdlDGC4yoMue32fQ28jWAnflPK/LouQlLaWQPVx3DProJM4i32H
+	 r0HFe7qNO/nA6MyAJU5XAJmDY077HAMRxJ+Sn1VCV70DfRDnzXuGqMywSXGOdyp+rTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267353;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WxguzU5HhPWunRmwsl/ahollNgzRm9XOJ9cAHeWciD0=;
+	b=vp1cO/y4GLpUFLp3A1bgVT6rt3/26U3y/WInpOLndT2Np9gOCEmP+s9d+KEZxs18NpEG
+	 4ubb88lXqWkUADZEg/CS4pVGly8NnqK+MFS7krnfODTZwfrAVk6+FfCxSVybteOi3YMjj
+	 An+cPKoEUnaatnsqsfenb3RXgIhwQeZ9HOP8LJDTPBR7dvg/AiDGF4OYyLU/5RQPeQdMo
+	 whC64JvcI6sIkL4tlRTNonjmRBurddjZG1YJMoZGmT7GldA5n1giXLOvxcwMw0G8IHYlF
+	 uYI7aMkYkdVyCJbmv+q+jWfwZRm2HBbedMPqoeNzGigVoC/nuUImSXDMOzwGfUwb9mQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNIf0hxo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138DF606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF4C606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6lbVcqo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB5591F00924
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:08:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNIf0hxo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796267352;
+	b=jFtkLn6ho1tlq9kj5EutP/iAkxKwJvxi/b3eDXNkSSxkUtQ7hmzyQDdkk89iNz6OmEuJ
+	 HrLof3eaC40vsUtjz1UPnYFouYBBylKevMN3r3FNQiQD3wnNo44jxT3AOzZXRnB3Ly8bg
+	 /X1f0E5Cq49rRMZZ0Y5mU7hWXN1MzFZwp7tKxn59GQZKSMPZjoqHDGDtocwpBYlvRcqN5
+	 mp2T/BZSlyymf2zeHfV03sdGSg3lRCGTuTIczqw3bU9+tUU/zQ8kR9W4t7GPw5A1u7X85
+	 LcoCtXv5gEd9kUSwnFUjw0iu+Jrgd1CzaS+jrs/pdP2HWpfekHI7yUAb7A3IbOtOpEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796267352;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WxguzU5HhPWunRmwsl/ahollNgzRm9XOJ9cAHeWciD0=;
+	b=y7gyx50VaXov/O22lT0CtmMGX7JG+vH4p4GBQkMQw3qYJKAfHlzZ1CgcnJLf9PV+EPWq
+	 Fp7qmk/+DRM0eCA8/Iom8CQKYDSvByfrOOsOWFAXETGCYuBbWT8+pvFbuhYzEQ/4rc32Q
+	 GdX8I7KgI3YwG8ZZ/uhib4xp2n5yTMEbblySzPIzqu3sFATdi+kMdRqMapqlw5dmHhxph
+	 nKw4yqPepLmuXe+0wG5CPikABejoWkuD1e//b+9E2L+a1WcuQ3tUEMfXL5v7LNFoVPf4P
+	 oMjIZhMHgskG0KYlctFC5jkA4vxmmtWa2tME1KWp1bDEo8ne74wICkmtMNh52l5hAAg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A73F1F000C1;
+	Thu,  3 Dec 2026 03:09:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267330;
-	bh=vqCW5PUMNPKnrfzbhTX1NX9dQ8LnbNoQF9yInqnjMwg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=K6lbVcqo3NxuXmeR8Vcd1i/TuP0kdLCdyStxebA4dTgU9H/6Ofp7F7kPgZWYmeG91
-	 sKgOE5Vn3CU4Mox45h8Bps7eA5yTpBIirxeDlO+45G3pLB59k3O+EioTd7fSzTfScB
-	 58oOcRTR9IwsDAR9rjHCmqzA0NBXft3oq9Invl4f+jZh4Vf2FAE9MGTqlv4VM7tBtL
-	 Nivm2PRStgwPZ5/UETgKydcdo+fqej/oomri9rFuuOzGEz45ZNR8UAFQMc/7cpXgaM
-	 ZsoluLhmtI2mmGShL1DExvGYyBRob4xIWRlaQi7C0xtqjcbSTzEoO+EvL2U3WqFID0
-	 4SdRa0DUHNprA==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso16563961a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 19:08:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFaAXS/PWG4DTDVNVovfOP9k8k6jrTqnmNJBRkZgkRpBpjIOYe1w3Izmrv+YjhUbPwoG8trSQSwTovpVz4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nIULlr4ATld9HdnGZq+pHNJb7bLHfZEfES3xqQXuy3kNyYh/1
-	54kW67ZdAjBKqvPmRNqYK7rlbZSnAK7iXOJpOjpQ+CmK6SnXEtKZr7NTOer4dHsFoCZ8Td9gH29
-	m+HuNj3/euEf71o6pY9UFxwQtJNDelJM=
-X-Received: by 2002:a05:6402:270d:b0:6bc:a422:faaf with SMTP id
- 4fb4d7f45d1cf-6bca422fdb9mr46812a12.16.1796267329315; Wed, 02 Dec 2026
- 19:08:49 -0800 (PST)
+	s=k20260515; t=1796267352;
+	bh=WxguzU5HhPWunRmwsl/ahollNgzRm9XOJ9cAHeWciD0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TNIf0hxoi7C+vMIK/GOqhdjmUprol79nkCU6IVMm3M/vSh36YHabrG6fNgDwnDVOr
+	 +ozzl7P8Gh+AkADf7imlzoWWvE5pFqBCNaPhYTugP7SVlBjcEQg05Rnc7BRQNfXgKE
+	 r/5WOsZeK6Ymtc/mQsVrDon7QvUWzl8uf4RYnZgEpP3lYkGSwfqw1a2zXf/Bdo7xA2
+	 bacjj76NIss1vr2U15pThGRTEqgMy38ivZkJ8zE5zs43m3Co0AHwILt6HGl9AGHbGZ
+	 4f99sTP+s2rFvcpvW/yVLBlvnDNczhoEy9CXipT3JzSd3J8xktb1HGcago6yWQAc9J
+	 td27AnH3T13Hg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AF8294F784;
+	Thu,  3 Dec 2026 03:09:11 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 21:09:12 -0600
+Subject: [PATCH] drm/gem-dma: Read vaddr before dropping the object
+ reference
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,72 +83,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126050352.1957454-1-gokul02k@gmail.com> <b5d4b059-6561-a68c-e00d-247566a081f8@loongson.cn>
-In-Reply-To: <b5d4b059-6561-a68c-e00d-247566a081f8@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 3 Dec 2026 11:08:39 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H6MGz2WeXFER4eT5oa1Hccgn1fXboNq_cJrnVVyVJBNeA@mail.gmail.com>
-X-Gm-Features: Aa3M54rr9cAKZnzsza_1cJGeelV5NFXwAlYbG-i8Xumcnnwpf_wTWC5XLFyFC20
-Message-ID: <CAAhV-H6MGz2WeXFER4eT5oa1Hccgn1fXboNq_cJrnVVyVJBNeA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] KVM: LoongArch: selftests: MAINTAINERS coverage
- and a VM leak
-To: Bibo Mao <maobibo@loongson.cn>
-Cc: Gokul K <gokul02k@gmail.com>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Shuah Khan <shuah@kernel.org>, kvm@vger.kernel.org, 
-	loongarch@lists.linux.dev, linux-kselftest@vger.kernel.org, 
-	Sean Christopherson <seanjc@google.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-kbug-l955-v1-1-54b0fdfb7a63@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFfdEGsC/yXM0QpAMBTG8VdZ59rK6Kh5FblgjjlotCEl7264+
+ epXX/8LAnmmAKW4wNPBgRcXoRIBZmicJcldNGRpVqg4cmp3K2eNKJHyAnWnDKKC+F899Xx+rar
+ +HfZ2JLO9AbjvB1NlTIttAAAA
+X-Change-ID: 20261202-kbug-l955-5e3659d1c551
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Benjamin Gaignard <benjamin.gaignard@linaro.org>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267351; l=1789;
+ i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
+ bh=pFtV0QooInId6POhS3tCXX787Pgi5aRJ177beMCiVhw=;
+ b=NXCB3TtHPXsNQuAdT2bLiqw7s1TALPVJ2mXWUFQv5AEsQbm9AsH7m9UOtMfQqx/gWBZaPahMQ
+ 8WkDq60hGojCe5ogHTEBks9jYos1tWFXoxFZdw4lklaFYtvFuvA07KT
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
+ auth_id=1645
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 9:12=E2=80=AFAM Bibo Mao <maobibo@loongson.cn> wrot=
-e:
->
-> On 2026/11/26 =E4=B8=8B=E5=8D=881:03, Gokul K wrote:
-> > Two small fixes to the LoongArch KVM selftests. Patch 2 frees the VM on
-> > the PMU test's skip path. Patch 1 came out of routing it:
-> > get_maintainer.pl did not name the LoongArch KVM maintainers for
-> > tools/testing/selftests/kvm/loongarch/, because the MAINTAINERS entry
-> > does not cover that directory, so this series would otherwise have
-> > gone to Paolo, Sean and Shuah only.
-> >
-> > Based on loongarch-kvm in linux-loongson.git.
-> >
-> > Patch 2's hunk sits next to the one in "KVM: selftests: Convert comma
-> > to semicolon" [1], which is not applied yet. They do not overlap and
-> > apply in either order.
-> >
-> > Compile-tested only. Patch 2 builds: tools/testing/selftests/kvm/loonga=
-rch/
-> > pmu_test links for loongarch64 with a GCC 15.2.1 cross compiler, using
-> > glibc from Debian's loong64 port as the sysroot. The binary was not run=
-.
-> > Patch 2 changes the PMU-not-enabled skip path, which only runs on a
-> > LoongArch host whose VM config leaves the PMU off.
-> >
-> > Changes in v2:
-> > - 1/2: also drop the lib/loongarch/ line, which */loongarch/ already
-> >    covers, so the entry matches the other arches (Zenghui Yu)
-> > - 2/2: unchanged
-> >
-> > v1: https://lore.kernel.org/all/20261123100701.1679376-1-gokul02k@gmail=
-.com/
-> >
-> > [1] https://lore.kernel.org/all/20260428053204.1018608-1-nichen@iscas.a=
-c.cn/
-> >
-> > Gokul K (2):
-> >    MAINTAINERS: Add the LoongArch KVM selftests directory
-> >    KVM: LoongArch: selftests: Free the VM when the PMU test skips
-> >
-> >   MAINTAINERS                                      | 2 +-
-> >   tools/testing/selftests/kvm/loongarch/pmu_test.c | 3 ++-
-> >   2 files changed, 3 insertions(+), 2 deletions(-)
-> >
-> For this series.
-> Reviewed-by: Bibo Mao <maobibo@loongson.cn>
-Applied, thanks.
+From: Zijie Zhao <zzjas98@gmail.com>
 
-Huacai
+drm_gem_dma_get_unmapped_area() reads dma_obj->vaddr after
+drm_gem_object_put(), which may have dropped the last reference and
+freed the object. Read it before the put.
 
->
->
+Found by a static analysis tool.
+
+Fixes: 62a0d98a188c ("drm: allow to use mmuless SoC")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/gpu/drm/drm_gem_dma_helper.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/gpu/drm/drm_gem_dma_helper.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/drm_gem_dma_helper.c b/drivers/gpu/drm/drm_gem_dma_helper.c
+index 7d9612075d31..8c305f7ad969 100644
+--- a/drivers/gpu/drm/drm_gem_dma_helper.c
++++ b/drivers/gpu/drm/drm_gem_dma_helper.c
+@@ -355,6 +355,7 @@ unsigned long drm_gem_dma_get_unmapped_area(struct file *filp,
+ 	struct drm_file *priv = filp->private_data;
+ 	struct drm_device *dev = priv->minor->dev;
+ 	struct drm_vma_offset_node *node;
++	unsigned long ret;
+ 
+ 	if (drm_dev_is_unplugged(dev))
+ 		return -ENODEV;
+@@ -390,10 +391,11 @@ unsigned long drm_gem_dma_get_unmapped_area(struct file *filp,
+ 	}
+ 
+ 	dma_obj = to_drm_gem_dma_obj(obj);
++	ret = dma_obj->vaddr ? (unsigned long)dma_obj->vaddr : -EINVAL;
+ 
+ 	drm_gem_object_put(obj);
+ 
+-	return dma_obj->vaddr ? (unsigned long)dma_obj->vaddr : -EINVAL;
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(drm_gem_dma_get_unmapped_area);
+ #endif
+
+---
+base-commit: 4d6d0a4639a335df10598e6a4373299bc3f167c0
+change-id: 20261202-kbug-l955-5e3659d1c551
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
