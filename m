@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289536;
-	b=hH/g8CPSQgcnv2HDdWaDpuYhQ04s4xiZLWqYHO4o/lub4LaDen/1cIpaFYG5UoIV36nQ
-	 l4N0AvZL5ydqSvv6PBTi7U1zf22gUJGsSLfsGqy/Y+Fei4sYLEUiLDSXmngzhinoAPV+p
-	 2/D5ou/FmTYaeqfzK7nP8MFPY98XHnAclYkclw3A9f7Lbz6xgjYytOyJwqNgW60ECC4PK
-	 LyXCpVfXt4oEh9aNtynm6V6sjs2g+0cjOT6s1ABe8SyIUZwMttrbig3HKjfz5gai0ZntN
-	 Uhk4SER7wffmrpJLaSNEhsaLVCN5mFEDAApg3+ckqg2gYgC+xygmTGlleraER7EPskQ==
+	t=1796289569;
+	b=V7VtLmGIY1JIY8F2TEIOJCWZyOC5jznouroNBcOpwZyfvexRty6gtbF1ER5cQyhragI4
+	 eCyfzQ7sF4ldEqihdlb+P9vaWkc45ad5ytxRCXG//4MZy+tTsQYzm6jsULTNK2wu3NE6p
+	 KKZp+8IAw327abS5nGM9eSe5Adu8qDLcH+4c2XtpTEJRn7cHlbEdX1+X+KWLjL8CtbhZ2
+	 6lBL2tFictif3u642pJOyBbxibMKPDmN/h+GIZCVEtMIGhEYnldk58G+SfQqY5AKZ0VXj
+	 LV2QJnM9DHoPUW3f5FpXa2mdN5b3IBxNtY9Bf0TXyLxejUdVO9wnEH09ThxI35geAhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289536;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=JL2FsMXMwB+l4zy9ic92Mh5pD7D/ARkcfYqfm7XEDhY=;
-	b=T2VdxmC1usyRE05YxqwvoXlsH5KjcCfopNNNRbDU79BRK6AYqidVzlOk/K7m6/f8A5y9
-	 QBMqXyDWacGOA0jSvkep2/J1D8iNGRzLxe3+Rjm/ROLBwbZDWuPkPUqTfk8k9jEgEehrh
-	 YoaAF66oobMwarK6qv0Snt5y1bFL97wokxMev8Ve6SU9SLrej/xWwAQBGmn3BoVjeyzGi
-	 vlK5icTagOdUte5URmJbCtjJ6WM8rv+cg997vsgjqDkJ0zAyLCoWnkuNX8Rl8yVfdbW+u
-	 Y0g6oir+N9mGWShPaQ2a27UmnNzdp0ViGyGyDESJDpbtMh3G5TzH6948WWvn4hYhAhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289569;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=oC6zlLZ4dH7eaQ9z1t/DRh6bUjzs7LqwqxzzMdLpmvw=;
+	b=G50NdiHQfm6XrkQZm2pDoHv7plA21Hdk1X/bR6/Yu2j5Cc50iABC0yxXcmfzroXhk0Da
+	 Yu/Vj2jr/zKGY1LWt6XPbwVSsYrLXl4F21Hx3Np5w5ssyLqpDB0+H8WyQ1hjKXtL6LIeL
+	 Tl/bitUJBoIZsOGJY1puslJ+KG7xYGOfQJAmUT2bNa3JprfGR2KE67a86AyUIKoPH4Pbo
+	 wCmfEVaLs0ivq/iQrhKRs/D6XVIjLyjc7E6p58VQuauNukiDbqtXTIrB9karMOYRyP51s
+	 elJ+rVRVZFSE7DeMj0nFKp6jhG70jEUeLkQihLn4qgLAmgo1VXBJcZmYoIy8cASthCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HuhEtGjr;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GTODtos5;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73958606A68B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73958606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5878606A688;
+	Thu,  3 Dec 2026 09:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5878606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HuhEtGjr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796289536; x=1827825536;
-  h=date:from:to:cc:subject:message-id;
-  bh=JL2FsMXMwB+l4zy9ic92Mh5pD7D/ARkcfYqfm7XEDhY=;
-  b=HuhEtGjrseebmDA3481y4FZcl6AXz6TNdyHHEe/XB/WN0EWmO2HdLF4y
-   sk04qn+rXKD/RS4mgRCtFqznyC9PmddLdKNrXQLh/9FEk/gEGGRwJwDTu
-   GnjzDVgDEmYfXK9cKkUXPzcfZA2cw4XEVHCV4p63pVuYijGbztYhPw1xA
-   ZeOeUd13PTM+TYqSn8nEWcS7uZJ2nY0el2NMpg41YvyA6jo9rE2w/zzrK
-   USUAkQGbky1z1iHh9aS83PmFZEAGp/MK9LBJjbiwlGMKiT7R4F28Xo8/0
-   NNO4teHAhv+7yIZCdAwIAotLVRyhgR6yO4/E4Yu1Nm0gfJ8UtM7zeYtrq
-   g==;
-X-CSE-ConnectionGUID: rKmhuJBaQuOxshzWiAHuyA==
-X-CSE-MsgGUID: 93G3/r0PRxOyiBAkMKq7Tg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5251186"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5251186"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:18:55 -0800
-X-CSE-ConnectionGUID: lY1017avQf23ARrO/pwfmg==
-X-CSE-MsgGUID: lxAB5iB6RtqpmzTGQmBiQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14082629"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 03 Dec 2026 01:18:53 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ2xn-000000003eM-0TEe;
-	Thu, 03 Dec 2026 09:18:51 +0000
-Date: Thu, 03 Dec 2026 10:18:06 +0100
-From: kernel test robot <lkp@intel.com>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Subject: drivers/dma/bestcomm/bestcomm.c:31:9: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203101404.t3TCDPyS-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GTODtos5
+Received: from ideasonboard.com (unknown [93.65.100.155])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3EF7782A;
+	Thu,  3 Dec 2026 10:16:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796289406;
+	bh=yymc/ttLBGNyoKB+HWailB9vluQA6WykzS27rDdeP0g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=GTODtos5ngJZNFgauEqpT03YkVGZLhTsJX5jJMzM9fwF+7d1aFXq7HAEnJSywgtZg
+	 PJ7I4Nfdhq4n/aEoXUbDyKj7EStjtNbmTvn6OtkvLbUEtIw7vYggRwifDL/td2uNb/
+	 YG5D+xBpLZx34uDRDU0uBX78v06SueC99mpNTzwE=
+Date: Thu, 3 Dec 2026 10:19:22 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Yaohan Li <shunsheng1218@gmail.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: renesas: rzv2h-ivc: stop interrupt before
+ disabling clocks on suspend
+Message-ID: <axEyoRy2-xx3BmwU@zed>
+References: <20261203085319.2392838-1-shunsheng1218@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,79 +61,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203085319.2392838-1-shunsheng1218@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 57946765c242005bdb16d17944c27662c8c5b013 dmaengine: bestcomm: Enable compile testing
-date:   8 weeks ago
-config: powerpc64-randconfig-r2300-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203101404.t3TCDPyS-lkp@intel.com/config)
-compiler: powerpc64-linux-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203101404.t3TCDPyS-lkp@intel.com/reproduce)
+On Thu, Dec 03, 2026 at 04:53:19PM +0800, Yaohan Li wrote:
+> rzv2h_ivc_runtime_resume() enables the clocks, deasserts resets, unmasks
+> RZV2H_IVC_REG_FM_INT_EN, and finally requests ivc->irqnum.
+>
+> rzv2h_ivc_runtime_suspend() tears these down in the wrong order: it
+> asserts resets and disables all three clocks while RZV2H_IVC_REG_FM_INT_EN
+> is still enabled and before calling free_irq().  If an interrupt arrives
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 57946765c242 ("dmaengine: bestcomm: Enable compile testing")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203101404.t3TCDPyS-lkp@intel.com/
+How can an interrupt arrive ater the reset signal has been asserted ?
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/dma/bestcomm/bestcomm.c:94:30: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got struct bcom_bd *bd @@
-   drivers/dma/bestcomm/bestcomm.c:94:30: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:94:30: sparse:     got struct bcom_bd *bd
-   drivers/dma/bestcomm/bestcomm.c:185:19: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *[assigned] var @@
-   drivers/dma/bestcomm/bestcomm.c:185:19: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:185:19: sparse:     got unsigned int [usertype] *[assigned] var
-   drivers/dma/bestcomm/bestcomm.c:186:19: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *[assigned] inc @@
-   drivers/dma/bestcomm/bestcomm.c:186:19: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:186:19: sparse:     got unsigned int [usertype] *[assigned] inc
-   drivers/dma/bestcomm/bestcomm.c:192:21: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] *[assigned] desc @@
-   drivers/dma/bestcomm/bestcomm.c:192:21: sparse:     expected void volatile [noderef] __iomem *d
-   drivers/dma/bestcomm/bestcomm.c:192:21: sparse:     got unsigned int [usertype] *[assigned] desc
-   drivers/dma/bestcomm/bestcomm.c:193:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] * @@
-   drivers/dma/bestcomm/bestcomm.c:193:25: sparse:     expected void volatile [noderef] __iomem *d
-   drivers/dma/bestcomm/bestcomm.c:193:25: sparse:     got unsigned int [usertype] *
-   drivers/dma/bestcomm/bestcomm.c:194:21: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] *[assigned] inc @@
-   drivers/dma/bestcomm/bestcomm.c:194:21: sparse:     expected void volatile [noderef] __iomem *d
-   drivers/dma/bestcomm/bestcomm.c:194:21: sparse:     got unsigned int [usertype] *[assigned] inc
-   drivers/dma/bestcomm/bestcomm.c:301:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got struct bcom_tdt *tdt @@
-   drivers/dma/bestcomm/bestcomm.c:301:27: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:301:27: sparse:     got struct bcom_tdt *tdt
-   drivers/dma/bestcomm/bestcomm.c:302:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *ctx @@
-   drivers/dma/bestcomm/bestcomm.c:302:27: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:302:27: sparse:     got unsigned int [usertype] *ctx
-   drivers/dma/bestcomm/bestcomm.c:303:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *var @@
-   drivers/dma/bestcomm/bestcomm.c:303:27: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:303:27: sparse:     got unsigned int [usertype] *var
-   drivers/dma/bestcomm/bestcomm.c:304:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *fdt @@
-   drivers/dma/bestcomm/bestcomm.c:304:27: sparse:     expected void volatile [noderef] __iomem *a
-   drivers/dma/bestcomm/bestcomm.c:304:27: sparse:     got unsigned int [usertype] *fdt
-   drivers/dma/bestcomm/bestcomm.c:307:35: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] * @@
-   drivers/dma/bestcomm/bestcomm.c:307:35: sparse:     expected void volatile [noderef] __iomem *d
-   drivers/dma/bestcomm/bestcomm.c:307:35: sparse:     got unsigned int [usertype] *
->> drivers/dma/bestcomm/bestcomm.c:31:9: sparse: sparse: Initializer entry defined twice
-   drivers/dma/bestcomm/bestcomm.c:32:9: sparse:   also defined here
-   drivers/dma/bestcomm/bestcomm.c:456:9: sparse: sparse: Initializer entry defined twice
-   drivers/dma/bestcomm/bestcomm.c:457:9: sparse:   also defined here
-
-vim +31 drivers/dma/bestcomm/bestcomm.c
-
-2f9ea1bde0d12d8 arch/powerpc/sysdev/bestcomm/bestcomm.c Sylvain Munaut   2007-09-16  27  
-66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  28  /* MPC5200 device tree match tables */
-57c0342239b028d drivers/dma/bestcomm/bestcomm.c         Fabian Frederick 2015-03-16  29  static const struct of_device_id mpc52xx_sram_ids[] = {
-66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  30  	{ .compatible = "fsl,mpc5200-sram", },
-66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24 @31  	{ .compatible = "mpc5200-sram", },
-66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  32  	{}
-66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  33  };
-66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  34  
-2f9ea1bde0d12d8 arch/powerpc/sysdev/bestcomm/bestcomm.c Sylvain Munaut   2007-09-16  35  
-
-:::::: The code at line 31 was first introduced by commit
-:::::: 66ffbe490b6156898364b3f20a571a78f8d77bc8 [POWERPC] mpc5200: normalize compatible property bindings
-
-:::::: TO: Grant Likely <grant.likely@secretlab.ca>
-:::::: CC: Grant Likely <grant.likely@secretlab.ca>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> or is still running during that window, rzv2h_ivc_isr() can call
+> rzv2h_ivc_transfer_buffer() and write MMIO registers while the block is
+> held in reset with its clocks gated.
+>
+> Mask RZV2H_IVC_REG_FM_INT_EN and free ivc->irqnum before asserting resets
+> and disabling the clocks, matching the resume path in reverse.
+>
+> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+> ---
+> Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on media-committers fixes
+> and next.  Scoped strictly to the rzv2h_ivc_runtime_suspend() teardown
+> order; active-remove / V4L2 lifetime is left untouched.
+>
+> I don't have physical Renesas RZ/V2H hardware, so I tested this in QEMU
+> (x86_64, KASAN + PROVE_LOCKING) with the in-tree rzv2h-ivc.ko bound to a
+> platform device backed by reserved MMIO, three CCF clk_hw clocks, and a
+> virtual IRQ across 5 runtime suspend/resume and system force-suspend/resume
+> cycles (unmodified driver disables all three clocks while FM_INT_EN is still
+> set and ivc->irqnum is still bound; patched clears FM_INT_EN and frees the
+> IRQ first with 0 KASAN or lockdep warnings).  Also build-tested on x86_64
+> and arm64 with W=1 (0 warnings).
+>
+> AI assistance: Claude and Gemini helped check the runtime PM ordering, write
+> the QEMU test module, and draft the changelog.  I reviewed the driver code,
+> test logs, and final patch myself.
+>
+>  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
+> index e2a14ebeb1141..937891e45e38b 100644
+> --- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
+> +++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
+> @@ -164,9 +164,10 @@ static int rzv2h_ivc_runtime_suspend(struct device *dev)
+>  {
+>  	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
+>
+> +	rzv2h_ivc_write(ivc, RZV2H_IVC_REG_FM_INT_EN, 0x0);
+> +	free_irq(ivc->irqnum, dev);
+>  	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
+>  	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
+> -	free_irq(ivc->irqnum, dev);
+>
+>  	return 0;
+>  }
+> --
+> 2.34.1
+>
