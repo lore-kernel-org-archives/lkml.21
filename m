@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288978;
-	b=oHZPh0DFuTTXJREXIkZmciumRAOBlYXn1A8fIxrYbBhrjvgZ+zpJmX80WHSUiLXPivH6
-	 RhDX1vPBtpcdWu+AVgPnxYiIgDzHoYkJCIzFOEGnh78AEaVPsos78ynp2VGL/XGYTsvtY
-	 2MzCj9g/BQVNFrrB3/Vc4Qnxpsm3X4L2/Ki4mFTdyaiJUMniRBFR393MPuY8DS1zKuRNs
-	 V/8rxk0UHIbBsvy1uj1xmS5/NhsHQkclYyrgbkFBK2+3vfhiBUES/zw23PCoXVlUOyrRO
-	 5Puhv+Csgo3Mkh9Zv8P0IaBSqTXrJ3Xi5DkYiKlqyYWA0ZHCEDn8C6xYb7rtexkEE+A==
+	t=1796289156;
+	b=xV2RG2xME/CwmEP3ik3zkEuPRm3CY+Y0H5hCiUzlVUU2IpuFstSbaUV4nF6p6nhvTIXB
+	 pztwYhwx7ZYqQ6TUD0W0PHf9XNhvfn6QcN0VP+uyVMRvsMcRZxZW5KvcCiIU1mS8McqTb
+	 5XrvSENtMMS4B8WAO2ox9gS0rREzHG+xU4TqyFNBEb3dPjHfNkfEJcGZMKTaQWDc/8Q8e
+	 mR6KvG/aNY2429z4W5ugUSsaswySy+bUdID5n0D9pDVbI2EAQkCWSfpVMQcnA+O6zDM7q
+	 tK84PfXmMUNO1uksR+YiGYqmEs3e5+r8LbkbtxHPzZAVwcZ24sSdxoulHD3WIQI3qQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288978;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=VmcSP2CP0Gyw8YOpqG74VnAMcyM5bXTG/WJjyrIh/lQ=;
-	b=LHuZNwzK8UHuIQcKrVDnBlOpLdwJwGhlFavDvzPyskweqHE09RQfIgAHOPVrXgtnlX62
-	 o6umvnazbInlssbjXax/LwWRI5T2BkOez32xrIGwcNB5EbIS8Zr+pAu32MARQemW1DZKc
-	 ss2xEm1Jd63+1O2DDzeJS0QxKAZ47zbBQEwejsLbwJ7ZxgMiWV9gGdRL3/NZRnohgWErf
-	 nHvjzrySxTg13HghKAUI60euH1gZ0Pfg6vU1I7sp6b63Qdmbvai/VEvJR5cAXUxATZ1jl
-	 5BIqrLeNDonK/pUybGBK8fW5/3Whla+/G5KO6lYb4XlBrMtdD4jTUyuawrEdfZIN02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289156;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=u4rGscN/FD/7Y1lQBwXNORFOe2gGL88pRdp1Gw8+XV8=;
+	b=ocBUwcJ0o+a6c+cjcsBm8thnv6qyIOIKKnfPvJIz2tIgqkhIGBhXtoz96eGbADBb8iae
+	 UVr/kTwDrpTBct4YiszZjh/Tbg6VaZ8qx3b/8mrVHZOqrtnUmPYpLLzOZX5zPu6eJO9f5
+	 pynQa7evF0ukrW/+fLuSjD4lB9eWoHns7orMV8KKyBh7WDIIFACXQ+6lUTglYI5GAN+U1
+	 dm3cLH8LnsZvEInjdc0oEJX1b5ecjclIvLgkVSNtsexjASFsOO24K68Ysws9EeWCmR+2O
+	 1wnGqPy1JBOkbnkKEcXW4RP49N21GLwGWuQ4TDHCJv3uGtE4a0o/wXk/n/H6TRXmnCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=KOo5JNcE;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOkt1UCS;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1D4606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:09:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1D4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49668606A322;
+	Thu,  3 Dec 2026 09:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49668606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=KOo5JNcE
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jg82k55S2zKnCL;
-	Thu, 03 Dec 2026 10:09:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796288974; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VmcSP2CP0Gyw8YOpqG74VnAMcyM5bXTG/WJjyrIh/lQ=;
-	b=KOo5JNcE7dT2SSNHPEnBSNan7hz6o0Ue8yMT4UELjkWMcs0V9bL1rMGKwdz7iBBugJqrmI
-	oRWjGV7dZ7tfvauAHoZ7F/HxX3tvl0qj5cdmH539hd7fWHLK0FyeAhUdJTR0hM2ajQWBNe
-	HTAlSF6QeLkM5Yi+jlmsLWzJ2wtrKUExhSz4sPmD+JZoTt+Xmzbl0pMbub78A9BJdtQrRr
-	npdo/fVCPHv3PaHwbxQuIN1q59lQJlFwfjjSLE7lqHVhiltbYVCLpiKyt9Wx/9Nm+o/HN6
-	D63QLeKAX3Mj+m6U5IwplB9jDcagWpH0hPn/6Jax3vxAzsLV+/g6rGd5mND8sg==
-Message-ID: <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Gyeyoung Baek <gye976@gmail.com>, Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
- Heiko Stuebner	 <heiko@sntech.de>, David Airlie <airlied@gmail.com>, Simona
- Vetter	 <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, Philipp
- Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Christian
- =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>
-Date: Thu, 03 Dec 2026 10:09:31 +0100
-In-Reply-To: <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
-References: <20261202100555.3122236-1-gye976@gmail.com>
-	 <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
-	 <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net>
-	 <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOkt1UCS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=u4rGscN/FD/7Y1lQBwXNORFOe2gGL88pRdp1Gw8+XV8=;
+	b=nOkt1UCSKsEUfXYYb+tSilIRsA8Z7ZhifNcNxuHawOY97pR6uICUtGWxsJoP2v
+	/ZTxY3GaAzFX7evHHRR7CCX9rTaHCBmfLoEcP9wGL4tNbTqZUs4HY7OtuBM6Et1b
+	O4dKQ4zcvTvKOAHY2MxsUVmQCo5ytdGy+yFp2YhI9h35Y=
+Message-ID: <31e7f688-fa8d-4aad-b7ed-d03a06758ac1@163.com>
+Date: Thu, 3 Dec 2026 17:11:12 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,66 +51,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: c44bb118151934b02b0
-X-MBO-RS-META: bde373gwpeoi3mh6bjbyet3cddb8y19d
-
-+Cc Christian
-
-On Thu, 2026-12-03 at 13:12 +0900, Gyeyoung Baek wrote:
-> > > In general, the problem with why a single entity does not work really=
- is
-> > > that drm_sched_entity_select_rq() has this artificial coupling
-> > > preventing run queue / scheduler changes while there are queued or
-> > > active jobs in the entity. In the ideal world it should work.
-> >=20
-> > Scratch this, I got confused due context switching. One entity shouldn'=
-t
-> > execute in parallel to itself is fundamental.
->=20
-> Yes. So an entity alone can't run jobs that don't depend on each other
-> concurrently on the cores of hardware like rocket.
->=20
-> I think drm_sched needs a new queue object, separate from the entity,
-> that orders jobs only by their dependencies:
->=20
-> - An entity orders its jobs in two ways:
-> =C2=A0 1. the dependency fences of each job
-> =C2=A0 2. the order in which the jobs were queued
-
-I don't think that's a formally correct description. jobs within an
-entity are always ordered as FIFO, hence point 2 from your list.
-
-Dependency fences merely determine which entity is runnable.
-
->=20
-> - The problem is 2. Because of it, a job waits for the job queued before
-> =C2=A0 it even without a dependency, so rocket had to work around it with=
- one
-> =C2=A0 entity per core.
-
-Can you elaborate a bit more how your hardware works. So what other
-drivers call their ring, for you consists of multiple cores, and each
-core can process 1 job in parallel?
-
-If my description above is correct, then it would seem that having one
-entity per core is the right thing to do. Or do they then not match the
-user(space) queues?
-
-> - 1 can express 2: if each job depends on the previous one, we get 2.
-> =C2=A0 So an interface that orders jobs by 1 alone is the more general on=
-e.
->=20
-> I also think drm_sched should provide this, as other multi-core
-> accelerators need the same (e.g. the thames driver). I only did it in
-> rocket to start small.
->=20
-> Please let me know if I got anything wrong so far. Otherwise I'll send
-> an RFC.
-
-drm_sched is unfortunately not a very stable code base, so if we can
-avoid a big rework completely re-conceptualizing the concept of an
-entity, that would be kind of nice :(
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] PCI: dw-rockchip: Enable async probe by default
+To: Robin Murphy <robin.murphy@arm.com>, Danilo Krummrich <dakr@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Heiko Stuebner <heiko@sntech.de>, Niklas Cassel <cassel@kernel.org>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Wilfred Mallawa <wilfred.mallawa@wdc.com>, linux-pci@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Anand Moon <linux.amoon@gmail.com>,
+ Grimmauld <grimmauld@grimmauld.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, driver-core@lists.linux.dev,
+ Lukas Wunner <lukas@wunner.de>, Andrew Lunn <andrew@lunn.ch>,
+ dmitry.torokhov@gmail.com
+References: <20260226101032.1042-1-linux.amoon@gmail.com>
+ <177260693908.10259.13055467642416391434.b4-ty@kernel.org>
+ <87bc37ee-234c-4568-b72e-955c130a6838@arm.com>
+ <f7tfshf7riljjibuqge4ubfjmludubpyh3ppdf6lasurzdzbtj@sw4xxagfhnn3>
+ <5d88fb5b-e771-4ea6-8d2c-c5cfd21e5860@arm.com>
+ <qwanhqrpztzkudik5fmberhabnzaly7v53677dohqzj5nq4wi2@6ndpiubyxcbi>
+ <DGZXF3LPSRK6.2QYN63QTKUQAX@kernel.org>
+ <cp5uktfqdf6zs53qsye57ior2ikmssgevxxdtevkzpisaif22h@7mrxspkuibow>
+ <DH09EDBW3X6T.2996UB1CFCAW2@kernel.org>
+ <55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com>
+ <DH0TM60TVX5D.20W4O1X696ALA@kernel.org>
+ <6cfe4bda-036f-4bb9-8a08-ed75f61cae24@arm.com>
+ <DH1QCLS89ADR.3H0XABP0GEFQT@kernel.org>
+ <4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDHjJgwMhFrDOB1Jg--.21591S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKrWkGw43KF1fZFW7WrW7urg_yoWxGFWxpF
+	W5JayYvFZ8JrWxZr17tF4SvFyFyw4xAr45Wrn5JryUZas0yFnavrWxtay5uFyDur18Ga4j
+	vr1jga43uFyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZ0eLUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BK3W2sRMjLG8gAA3c
 
 
-Thx
-Philipp
+
+On 3/14/26 01:36, Robin Murphy wrote:
+> On 2026-03-13 2:39 pm, Danilo Krummrich wrote:
+>> On Fri Mar 13, 2026 at 2:15 PM CET, Robin Murphy wrote:
+>>> On 2026-03-12 12:59 pm, Danilo Krummrich wrote:
+>>>> On Thu Mar 12, 2026 at 1:48 PM CET, Robin Murphy wrote:
+>>>>> On 2026-03-11 9:09 pm, Danilo Krummrich wrote:
+>>>>>>    From a driver-core perspective I think we're rather limited on 
+>>>>>> what we can do;
+>>>>>> we are already in async context at this point and can't magically 
+>>>>>> go back to
+>>>>>> initcall context.
+>>>>>>
+>>>>>> So, the only thing I can think of is to kick off work on a 
+>>>>>> workqueue, which in
+>>>>>> the end would be the same as the deferred probe handling.
+>>>>>
+>>>>> Hmm, in fact, isn't the deferred probe mechanism itself actually quite
+>>>>> appropriate?
+>>>>
+>>>> Yes, I've also mentioned this in [1], including the fact that it 
+>>>> technically
+>>>> even complies with the guarantees given by PROBE_FORCE_SYNCHRONOUS. 
+>>>> I.e. the
+>>>> documentation says:
+>>>>
+>>>>     Use this to annotate drivers that need their probe routines to run
+>>>>     synchronously with driver and device registration (with the 
+>>>> exception of
+>>>>     -EPROBE_DEFER handling - re-probing always ends up being done
+>>>>     asynchronously).
+>>>>
+>>>> However, I'm still not sure how I feel about this, since I consider 
+>>>> this to be
+>>>> more like a workaround that just moves things to a "more approprite" 
+>>>> async
+>>>> context.
+>>>
+>>> I guess the underlying problem there is that there are at least 3
+>>> different significant aspects to what "synchronous" can mean:
+>>>
+>>> - literally in the context or device/driver registration as documented.
+>>> Off-hand I'm not really sure what useful property may be *specific* to
+>>> those conditions that a driver might rely on, other than for
+>>> super-special cases like platform_driver_probe().
+>>
+>> I'm not worried about this one, as it is already special by not being 
+>> compatible
+>> with deferred probe. I.e. the caller already has to promise that the
+>> corresponding probe() call will never return -EPROBE_DEFER.
+>>
+>> This is a much more error prone requirement than just "don't call this 
+>> from
+>> async" already.
+>>
+>>> - serialised, i.e. probes of multiple devices won't happen concurrently
+>>> on multiple threads. This is probably the one hiding the most driver
+>>> bugs, e.g. internal shared/global state without sufficient
+>>> synchronisation. I guess this falls out as a side-effect of the first
+>>> condition, but AFAICS it *can* also still provided by deferred probe
+>>> (given that it's a single work item iterating a list one-by-one)
+>>>
+>>> - in some regular thread context that isn't liable to have issues
+>>> synchronising against other async_func workers (i.e. the request_module
+>>> case). Again, deferred can't have a problem here, or it wouldn't have
+>>> worked properly in general for the last decade.
+>>>
+>>> So it's not that we'd be relying on some dubious "deferred is always
+>>> synchronous" assumption - AFAICS deferred *can* launch async if the
+>>> driver permits it - more just ratifying that deferred is still able to
+>>> effectively honour all the useful properties of PROBE_FORCE_SYNCHRONOUS
+>>> other than "during registration of the thing".
+>>
+>> Yes, and as mentioned above, EPROBE_DEFER has always been a valid path 
+>> for
+>> PROBE_FORCE_SYNCHRONOUS, which is why I brought it up as a a 
+>> workaround in the
+>> first place.
+>>
+>> (The reason why I still say "workaround" is because nothing actually 
+>> needs to be
+>> deferred.)
+>>
+>> Anyways, as I mentioned...
+>>
+>>>> On the other hand, eventually we want everything to work with
+>>>> PROBE_PREFER_ASYNCHRONOUS, so maybe it's also good enough for the 
+>>>> time being.
+>>
+>> ...plus there are not a lot of PROBE_FORCE_SYNCHRONOUS left anyways.
+>>
+>> Do you want to send a patch?
+> 
+> Sure, I just wanted to check that you didn't see anything obviously 
+> wrong with my reasoning-by-inspection - if you're sufficiently happy 
+> then I'll write this up as a proper commit message and post the patch 
+> (likely on Monday now) so we can all nit-pick the details :)
+> 
+
+
+Hi Robin, Danilo, Dmitry,
+
+I have the exact async-probe-vs-phylib case on the Cix Sky1 SoC: the 
+PCIe controller (pci-sky1.c) sets PROBE_PREFER_ASYNCHRONOUS, and probing 
+a Realtek RTL8126A NIC behind it hits WARN_ON_ONCE(wait && 
+current_is_async()) in __request_module(), reached from 
+phy_device_create() -> phy_request_driver_module().  So I tested the 
+deferred-probe idea from [1].
+
+As posted, it doesn't actually work: the child device is silently 
+dropped — never probed and never queued.  driver_deferred_probe_add() 
+bails out immediately when dev_can_match() is false, and in this path 
+that flag is only set later in __driver_probe_device(), which the early 
+return in __device_attach_driver() never reaches.  The device ends up 
+neither bound nor on the deferred list.
+
+The one-line fix is to set the flag first:
+
+         if (!async_allowed && current_is_async()) {
+                 dev_set_can_match(dev);
+                 driver_deferred_probe_add(dev);
+                 return 0;
+         }
+
+With that, on Sky1 (two RTL8126A NICs) both NICs bind and link up, the
+__request_module() WARN is gone, and boot time is unchanged (both NICs 
+up at 2.13s / 2.15s, vs 2.22s / 2.44s with the WARN in the baseline).
+
+Dmitry, this respects the principle you raised: a driver's probe type is
+its own property, not the parent's — the defer makes the driver core 
+honor a synchronous child even when the parent probes asynchronously. 
+Deferred reprobing is already the documented exception to 
+PROBE_FORCE_SYNCHRONOUS's synchronous-registration guarantee.  The 
+separate question of why PCI does initial probing differently from every 
+other bus is a deeper issue, but this patch is the general driver-core 
+fix for the child-context problem.
+
+Robin, you mentioned [2] writing this up as a proper patch — do you 
+still want to send it yourself, or would you like me to post it?  Either 
+way I can provide a Tested-by (Sky1 / RTL8126A) and the 
+dev_set_can_match() delta.
+
+[1] 
+https://lore.kernel.org/driver-core/55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com/
+[2] 
+https://lore.kernel.org/driver-core/4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com/
+
+Thanks,
+Hans
+
+
+
+
+
