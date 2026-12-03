@@ -1,68 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796333811;
-	b=jV2kwdB+hu1byIxAOPP4e3J4N1LPsIV3DpO2LHJfGjuZxweuENullw6+pC3TNzT/yjrH
-	 UCRA3ODLSBkwAlqBmGQPM/GQpJ6XCt9qUiZ7Ey/bci5see/5+uulKg70Fwgdighli9gfL
-	 wnebrL8hT71+QP502z+7tWylKeTDe6bZeY9sOhyKtK8Uuogele9idTvOQj67cPKSRcgJ9
-	 5I/y2/T/VFyCucPEMvVIeBu9ugLGuc+yotodPEQi2ohG8GrKmU4Tcv2S8yyt260gxkg76
-	 Z4we/I9G0JFDa8b3MxDlaYZVV3XpMrCnSPiov3LmFGJkpL2QA8pvxsXNjIsW47i1jww==
+	b=piWLezSplQG576cLp/kgH4/RTFHDyyQ5RpaqKpxTezaS/ghdkHJ5WFs0bT3XyPs0CLY7
+	 GbWVXePskdxHyU0B7LP5JX5l5xfFnDFKn5YIjtEr8wZz35AaseUj9AHvim2oIFNiZUk6G
+	 4JqGgVjcmCbJPtuKxXusOeVbfOLkiZ4Kx4btSfSsjjTlbGn/85g0FYYU9jtBGf5GoqObX
+	 4I2ebixhaF3cvbsxaeW0FMHZLRMe8EnC/XCG+NgDNthafIXVh5YFA6M+nzZ6eBx88bhls
+	 HeHc8EToc7eOHC6ku+x2xfXtxdWVJa6Zs6S0kRmHOwxcOJlbdushK7NYl/C18ARwbeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796333811;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=GLu2VRArok/F/eVVlVa0yxeOJjm9OKATV0pRJTVlD0k=;
-	b=AVycGVM+QS50RQx1hqgy1UT1As2YKYJ9G+qNg8rmNzO4m9xJb9WZURkBbuWoEyFs3DIG
-	 OgkSD2sLytZcr/HRMmG5xJFVySsll9Qe/Cpw0AiniEugBDR8IKQuQEnZpYlNLjs0AqrJB
-	 4q946riKxRhEQybxTclYA4JNxTRdE2Y7FxXkcvaoBMOKD2KOd3jhfb9XWqId3eEb3b3DA
-	 151sv2kNOjC1b83KEreUB2sEn2ITD6/s6Dv43lY4fFqWUZcshhQKUJ+Vt6zymkbot3sMN
-	 3jwWdU5cyznDICCJ5oh6x/ih6iEhVexIGsynzQ8DsCOVvhpasOUxL1lYskjLex2kTPg==
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
+	b=G7U2UEdnphzQvl8gkwHKjsBrwya20v2kSv7+dSLA1lBh8fOJYhA+coOrnvmG7FDDtGIM
+	 UH+358V6/ouMDjnWbz0jMuIWYQrZfq0Isg/HJaO3wYQGe5Ru46xWb4KcoxL4TszPEm6l/
+	 ax7TDSRrrLl7YwBFEglD2S68+RB9UoPHhXmh35krOi5TUu+lErS6dlcMSePC2kemsfXqb
+	 lvZ0OngYlNbf+AskpDocOiGMm6nJGIQ+SrDZ7AdWqOCjf1tzWUyiaiEWgPcdi6RFBolNJ
+	 +muKDt144nP2qjibWkiTYenOYziBO5lcchhW+yo/s5JUUp44XUq9myqtmlM+zZTgrYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKR+suwB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=REoaWz4g;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27783606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81082606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:36:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81082606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKR+suwB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22581F000C2;
-	Thu,  3 Dec 2026 21:36:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796333811;
-	bh=GLu2VRArok/F/eVVlVa0yxeOJjm9OKATV0pRJTVlD0k=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=cKR+suwB4uhWDMPs1rdF+FV1PgF6hwgwwqiZcV5RNqENCij2BRinp0ptTj6pea4oW
-	 44FHLiJN8CU3XFP0BpSyDSiJEnrj0fcXMkcjRzExexUau4r1ARK4jFQSZsYkPhXfae
-	 4Iiko+Jffe3e5ULWeW99lzQuvR2473PT7UEDHvSR0ZP1QDS0A7M0pOxUFoThxvwflY
-	 +DkFPT+nzubdih1ZRA+0yIILuF9c4hkU38I0ngo2gaP9Sh03/1vlT6lDUBHoQWXLM1
-	 NhI5DncraYUpZoNyM/EUaJ0VIg3SpsI1XX7kOcdOdlrARS2y5tXtjAn6I9KaxAAN3G
-	 EYKQgWF8lZ3Gw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id BA5FBCE08CF; Thu,  3 Dec 2026 13:36:50 -0800 (PST)
-Date: Thu, 3 Dec 2026 13:36:50 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from
- the oom killer
-Message-ID: <ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261202095450.296675-10-mhocko@kernel.org>
- <20261202212147.379270-1-mhocko@kernel.org>
- <axE2JCDKYtHkXh0r@gremlin>
- <d67a9553-e1db-47db-b6d2-203617c988cb@paulmck-laptop>
- <axGw2wieU-VXyFdF@tiehlicka>
- <71c575f6-60e6-48cf-9673-2727458733f4@paulmck-laptop>
- <axHUMPDrfaKgT7VR@tiehlicka>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=REoaWz4g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796333809;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
+	b=REoaWz4gvleByc/MSn6hUd5U799HZSvTMGaBbN3CLJyh6WldtQd2i5MZuU/GHqsybJotB2
+	tF211z92tMPlaMaRRn4El9nhMxlCvxP76spRXPq3J0kAr59E2ceIbRGPFc91fA31smH/Qd
+	z3Eu/dOV2L7o/VuByZwI+gXau6TlI7g=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-426-0YXBaEc4N2-5Icv3JprwLw-1; Thu,
+ 3 Dec 2026 21:36:43 +0000
+X-MC-Unique: 0YXBaEc4N2-5Icv3JprwLw-1
+X-Mimecast-MFC-AGG-ID: 0YXBaEc4N2-5Icv3JprwLw_1796333801
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5A47D18FE266;
+	Thu,  3 Dec 2026 21:36:41 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5A1C03002D1F;
+	Thu,  3 Dec 2026 21:36:40 +0000 (UTC)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,118 +67,118 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axHUMPDrfaKgT7VR@tiehlicka>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Thu, 03 Dec 2026 18:36:38 -0300
+Message-Id: <DNBF6QTUHJ47.1DKL5YSHI4K2V@redhat.com>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Eric Biggers" <ebiggers@kernel.org>
+Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
+ template type check
+Cc: <linux-crypto@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <herbert@gondor.apana.org.au>, <davem@davemloft.net>,
+ <stable@vger.kernel.org>
+References: <20261203210119.42352-1-bmeneg@redhat.com>
+ <20261203211816.GA601100@google.com>
+In-Reply-To: <20261203211816.GA601100@google.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Thu, Dec 03, 2026 at 09:42:24PM +0100, Michal Hocko wrote:
-> On Thu 03-12-26 12:02:00, Paul E. McKenney wrote:
-> > On Thu, Dec 03, 2026 at 07:11:39PM +0100, Michal Hocko wrote:
-> > > On Thu 03-12-26 09:39:53, Paul E. McKenney wrote:
-> > > [...]
-> > > > > And this is a super sensitive point - will this always result in forward
-> > > > > progress? Could it be significantly delayed?
-> > > > 
-> > > > Normal grace period latencies tend to be in the tens or hundreds of
-> > > > milliseconds.  And RCU CPU stall warnings happen when a given grace period
-> > > > extends for more than 21 *seconds*, so long RCU grace periods can happen.
-> > > > On the other hand, grace periods this long are (and should be) treated
-> > > > as bugs.
-> > > 
-> > > Yes, I guess it is expected that this can take a long time. And this
-> > > particular patch adds it to two places: 
-> > > 	- exit_mmap for an oom_victim
-> > > 	- oom_reaper
-> > > 
-> > > The former is dying and if that takes longer while it is guaranteed to
-> > > release its own memory from page tables which are freed through RCU then
-> > > this is good. We do not even need a guarantee of a fwd progress here.
-> > > 
-> > > The latter is more sensitive as it needs the guarantee of fwd progress. 
-> > > Although it doesn't hold any locks explicitly it ensures that the
-> > > currently selected oom victims will be torn down - either through them
-> > > exiting or remotely through the reaper. In either case they are declared
-> > > MMF_OOM_SKIP in the end.
-> > > If that takes longer then still not anything really earth shattering as
-> > > long as this cannot block for unbound amount of time.
-> > 
-> > OK, good to know!
-> > 
-> > > > > Are there any lock dependencies that could be problematic?
-> > > > 
-> > > > Given that you are asking this, I am assuming that if this rcu_barrier()
-> > > > gets stuck, reclaim also gets stuck.
-> > > > 
-> > > > You are not allowed to acquire sleeplocks in RCU callback functions,
-> > > > and you are not allowed to hold spinlocks across an rcu_barrier(), so
-> > > > at a high level, no.
-> > > 
-> > > Thanks for the confirmation. That was my understanding.
-> > > 
-> > > > One theoretical problem would be if RCU allocated
-> > > > memory while doing a grace period, and the call to rcu_barrier() blocked
-> > > > the grace period that its callback functions were in turn waiting on.
-> > > > And there might be something like this that could happen when a CPU
-> > > > was coming online for the very first time, especially if that CPU was
-> > > > a rcu_nocbs CPU, which needs kthreads to be created.
-> > > > 
-> > > > No locks involved, but self-deadlock nevertheless.
-> > > 
-> > > Could you clarify a bit please? So this would be possible only during
-> > > early boot while hitting OOM because RCU internals would be blocked on
-> > > the memory allocation which cannot be resolved?
-> > 
-> > Also when bringing a CPU online during runtime, potentially.  There are
-> > some oddball configurations that bring up only some of the CPUs initially,
-> > and bring up the rest later.  One way to do this is to have qemu and
-> > the kernel have different ideas about the number of CPUs that exist.
-> > 
-> > And yes, my concern is that RCU grace periods are blocked on reclaim
-> > while reclaim blocks on an RCU grace period.  But maybe this code is
-> > guaranteed to run in its own kthreads or similar?
-> 
-> Yes, oom_reaper itself is running in a dedicated kernel thread. Is that
-> sufficient? I thought we could have an indirect dependency chain
-> 
-> RCU grace period			oom_reaper		oom_victim
-> allocates memory						[blocked]
-> 	looping in reclaim		rcu_barrier();
-> 					[blocked]
-> 					MMF_OOM_SKIP
+--cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
 
-Good point, RCU would need to do non-blocking allocations to avoid
-that dependency chain.
+On Thu Dec 3, 2026 at 6:18 PM -03, Eric Biggers wrote:
+> On Thu, Dec 03, 2026 at 06:01:19PM -0300, Bruno Meneguele wrote:
+>> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API=
+"),
+>> crypto_ahash_init_tfm() allocates a fallback for every async driver by s=
+etting
+>> CRYPTO_ALG_REQ_VIRT flag in both type and mask.
+>>
+>> However, the cmac, xcbc and cbcmac templates validate the request with:
+>>
+>>   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
+>>
+>> which compares the whole flag word, including the previously set
+>> CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causin=
+g it to
+>> return -EINVAL.
+>>
+>> The error propagates to crypto_ahash_init_tfm(), even before a driver's =
+own init
+>> runs, causing the driver to fail on its self-test.  For instance, on NVI=
+DIA
+>> Tegra:
+>>
+>>   alg: hash: failed to allocate transform for tegra-se-cmac: -22
+>>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=3D-22)
+>>
+>> With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_R=
+EQ_VIRT
+>> instead, so requests that need REQ_VIRT set are accepted, and requests t=
+hat need
+>> it clear, are still rejected.
+>>
+>> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>> ---
+>>  crypto/ccm.c  | 3 ++-
+>>  crypto/cmac.c | 3 ++-
+>>  crypto/xcbc.c | 3 ++-
+>>  3 files changed, 6 insertions(+), 3 deletions(-)
+>
+> The "Handle partial blocks in API" design is still a bit perplexing to
+> me.  But I *think* a better for this issue would actually be
+> crypto_check_attr_type() itself:
+>
+>     if (type =3D=3D CRYPTO_ALG_TYPE_SHASH || type =3D=3D CRYPTO_ALG_TYPE_=
+SCOMPRESS)
+>             type |=3D CRYPTO_ALG_REQ_VIRT;
+>
+> That would be consistent with the documentation for
+> crypto_check_attr_type()'s type parameter, which says it's the algorithm
+> type.  It doesn't say that you can pass other flags too.  It would also
+> ensure that other templates like hmac-shash aren't missed.
+>
 
-> > Either way, I freely confess that I have not traced out an actual
-> > failure scenario.
-> > 
-> > > > So maybe make that rcu_barrier() execute asynchronously?
-> > > 
-> > > Well the thing is that we need to use it to order MMF_OOM_SKIP setting
-> > > in the oom_reaper case.
-> > 
-> > OK, that would rule out asynchrony.  ;-)
-> > 
-> > > > And/or do a
-> > > > synchronize_rcu_expedited(), also asynchronously?
-> > > 
-> > > As this is mostly a best effort to ensure a lot of memory is not sitting
-> > > to be freed in rcu callbacks then I would much rather just drop the
-> > > rcu_barrier from oom_reap_task.
-> > 
-> > The main advantage of doing an rcu_barrier() would be in kernels built
-> > with CONFIG_RCU_LAZY=y, in which case rcu_barrier() would "motivate"
-> > lazy callbacks, potentially large numbers of them.
-> > 
-> > On the other hand, RCU does a shrinker_register() in that case, so
-> > maybe those lazy callbacks are already covered.
-> 
-> That only involves k[v]free_rcu ones right? So for example page tables
-> wouldn't fall into that category.
+Well pointed and agreed.
+I'll prepare a v2.
 
-This one registers lazy_rcu_shrink_count() and lazy_rcu_shrink_scan()
-in kernel/rcu/tree_nocb.h, which look to me like they are dealing with
-lazy callbacks.
+> Of course, if we take a step back, this issue also makes it clear that
+> ~6 drivers in drivers/crypto/ (the ones that register one of the
+> affected algorithms) haven't been tested in the last 18 months.  Such
+> untested crypto drivers do not belong in the kernel in the first place.
+>
 
-							Thanx, Paul
+I found it while testing NVIDIA Tegra Secure Engine driver and made me wond=
+er
+the same thing (I do have another patch to submit specifically for this dri=
+ver).
+
+
+
+--
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
+
+
+--cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsR4OYSHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDQl8H/A2GstHfnoI4pl9qQFqulrr8stI4ixa6
+PtycfaAVoK3CDu2AC7YySwRIJ+llTIoh29nIyQHFFQdT8XAIG1Jo+n3ckfKDDtCm
+1AvDderOgV4pRb6FNE3HClpTl/ehtr98MA4+FauXuCrFxa6RBKoOLbMANVZlkXm2
+8vRl9stWEj//We2E/+t9AcjIzkaqox6a5DUCEIIJFUQ1AiXgYObNGNf5+spm5SPz
+PCkqqxRnDe6MJTz9PaiXeaF4gRJb+ceuMD79GpOGJ5Vojr6RzIBo8EPr/iTk5T12
+qlSf0lzdXhUjBS9npMOEM1w6izc+itPkrSsifcNXeSKgjuvJi1wttU8=
+=EFkd
+-----END PGP SIGNATURE-----
+
+--cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee--
+
