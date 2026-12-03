@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301146;
-	b=foiuOaE5Hq+hJgy+vyGVgCVpAdPmu8oWEancb2kFXQFPrPQbESs+IGWQ6vGsQS4LqFoN
-	 gTHhGZ5WbXe493EY9JoGfu65Dif6fooYTUcXRm4wfzqsxkVqIQqt6IzMI0910q4ExdP92
-	 PxWoreUY/Ts78OUJpdbHz53P7kf4F1ERxfi3gplrcV7TYMds+KTv5/yYQt+jkNj5GOW8G
-	 V/smUrxKWiE9xRtttNUkv6//tMSLopu+52NFDM0bPXCLahHchodLp0OL8aBcAwcDClQ6D
-	 zWcSvN/vL7Gno6YP9WjJIQUqa2D5vyuZENhtVxQWwDvDqEIyW6hz0QA+Uph0IYlw0HQ==
+	t=1796301150;
+	b=n3RvwbdXfHVToEdwY+8CKnuespEt4p9ydrZab0Ym9Zj23gAe5Cr0Wx/KKcZk1xlDqion
+	 N12DDRSFi0RSGJIAGswHtWGXRO3Ixsy1U4bQst3EMbqLTv7YXQ1bErHfbDp5sTpE+pnOd
+	 YTLqcp0tv0Y6dxhq6U+K2iZyngp8mhw6MjSm06lviIF0MER2nadF9OcTDmzCz28dd0f5E
+	 YbDrAjE3jr0ujZQedSovFF4NZZVB1Q2baReoFTN07VFwvYgRJEwu7wUjwKO+zJqs93UD3
+	 d3DYMkl2UB5o4WkcxhLEqq6Ufu/eXJMKhK+cAxfqBRFWfA9SK+47oDrqByp8uqbroFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c5L+4xgQm4mclTQl36i0jf9wk150hFElKaSsTsQLcSk=;
-	b=j+MGQeV0SW/HO1NX8mrk2rUCve/VHgx22hizInqES6dJgLgWfEVAANfpfL7p4z3xnn+A
-	 2sSUep0rK7x9vsaio3q5bunuQqwyA+t850ko0CSM2iqyGWRZ4rrao/Bz8qxMD0A8aNvie
-	 FX2MvbNqrqFSVlJ6P2CNOTSPBMAS4ACptYvUf0/jhHQnN3ViTo+a9tV1SKEdXRPNTFTxx
-	 ANf3wvTvB+mXVi1rtuiIq8Mf3u34ggjRvQIhbJVDdGuwtCCjUOKmL8nUyRET8MUa/pHF/
-	 qW9rlq1HyyB2KpLZT22UWn2OGBZVhdUgNITiS3mvdAzV6+ndf63sHHAyabJT0Ji+o/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301150;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3e3wfl3YxAKGp2oj24w7qE8T0iWDFeCzerFSvefYYec=;
+	b=2U/OI5spc21VZcFvJffJIXh8eeAbauXvpw+e8DLseW/1I+uTaGayixHErA9eep9Ok7Bo
+	 NeNdxkNz4vCttLbRgACS/N4HsJvEDkAYGrG5SqTyhOtBE5bbeQtEBDLGpfTOldcJeh75f
+	 6yYdldAZe62WKOzWju7Blw0EitkzAUv/3WRE80ri8eAeuvKv05s+RaHQV3BwhDusHiF4t
+	 tILusr/yJ/+IaajM2aFVixK6XyHXJJmWAqaVG6iTKDBys8l4vhEsWnAeKE3HoRmQJTXj4
+	 UJc4eVMj7yC+xiUyekheIfDvNL/qM09RC6M3PXKTN2txzi/OkAjcdPeLW3ueCz/jO1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GX5GkFEa;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+ixbNIy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D11606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D11606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD74606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:32:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GX5GkFEa
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f04b676219so78074515ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:32:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796301145; x=1796905945; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c5L+4xgQm4mclTQl36i0jf9wk150hFElKaSsTsQLcSk=;
-        b=GX5GkFEaMfVvAwQI8r1CkOQVICkZiHD+7P0jXXVivuudNBE1Gz+TSQhAnMXiU9pLep
-         MQqEq1FRo84nOzMMxV4L7CSiRZitm8jJrdP7Vo1UhS9hdqI0pE97J5p6caol9V41snpZ
-         v3BDp/bBKrstqXCw0f/0OaAGqMoGj9gqXcbDp8kVkBdrPLj0GH2DkjdQxa2fc8m+UWZo
-         Xc4cNHkSDMmWRdRODezYALzdFLDA/zia8wQPy1uDgO8G14ZA577VxclwvxIKXkthtrTQ
-         z8+mkEdPyRxLLpmQ2f7sSs2qHYAWjZvcPxyqo0tVCzpdnzfrj0cIUHET5WJndtOj4sMW
-         Dw8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796301145; x=1796905945;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c5L+4xgQm4mclTQl36i0jf9wk150hFElKaSsTsQLcSk=;
-        b=wxbUBzOqiunKBgYK5JKs/TPrDWrdYeQjHjQmqqZDhkrKXhezUwUSXkqYc+uLZlTHxr
-         X5cyOeB9Fkv+52390s+dP2UfjGR58VCDorFtlUw/mZGGuBbw/tLpYI4xwlC6KsYeZXG7
-         nZs0+ug1qf4J3ZC24vqvIioy97hWneXVxL+uLgkT6DpzukT8jZv07p9FsjGsQPbxGhgc
-         6MpgxyktR1L0GhqVsIj7jGeQCf3VItVOnozv22B0505nIt115pnGj+iGO15m3HGRJovZ
-         IMOnP+YlXDzKYTr9Qj7m2kcJuVcEXCbHx1cc7/MUsiNXo24D1U/gVwY/C3oWw/HSvrMr
-         RPpg==
-X-Forwarded-Encrypted: i=1; AL+hErE8Wt1kFvfygSsRr85m6iKr3CP7FEiMfV4yZvFrg6cgEb+r0NWudVN57phNRGyFUSYf9KNu0MwZaeasK6w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QlxgPSzZdBySZWPj8USZy/e/6D5aXHwSTVfKwAmZCjkdqVNpe
-	vm7K8T5+IvjO8huVPIRQtgtIAPtK8qXsXGcLRAYVt6M7ZAQ/fdBX4YO0j9p95yG0Sdk=
-X-Gm-Gg: AZFdTZf9LRt2SGIfq27eCEfDCbwBp4GoNL78le4OlW+w2UQvMfYxIMw5nopw5PvmPb3
-	gNU8p+ZCqxEYMNsgLLL7UnLj6V7l6SmTLZWZKrh1sPWrE5z61qW2qvM0dt4x/VwP93JQPknbSWA
-	d0EqOQw7kUifXhCkQtGNIkbMuCq5xp4Sn+3xxvCO9FF1peImpCvSvNhz2S4eNSNXA5v1M0xdS6r
-	PaM7Lu3wNPyJ6n5CGCgKk9qEaqzsjkHRGlM+9WViMjrgn1Q8kFpZJDfsU7W+lkXyiaElP3+T5LL
-	YphDH3tRwBO4MdbGnTWZkBqq5eCBQURaL1cT+eYwCceEEv/Cnt6PTdVts+OSxfQss3ZfH8jKY+o
-	xKl9BqnlTkbjD9n4jpO/5jz4jHHQcPyDQl2/uI8mOXzqIepPprnm51q9jFaNemIZgFi8043YnZd
-	ncLy1JfjG019x3P3VGIXPPjb7CbJpWykaBuQpk771ixkJlSwhRcNfnbXFDvKBGZjFK5AwNt2HhQ
-	k1/Hsv1zexS+lACsw7BVkwRZt9uVIzXBFzjcjMzlxlAzLJCknKOROvq2VcfTFw9+elCPGnTCWbI
-	1l1KmqgOPbqJhtidXyHQS4DcuxJnlEjSVmDZmVYgRhQqMANzee6K3LheGksJEF00NkHjgMVdlQg
-	Nun2xJg==
-X-Received: by 2002:a17:902:f642:b0:2ed:fdb:b37a with SMTP id d9443c01a7336-2f03ef84acbmr452977005ad.4.1796301144925;
-        Thu, 03 Dec 2026 04:32:24 -0800 (PST)
-Received: from FJ7FR2JRQ3.bytedance.net ([63.216.146.179])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f138ca45a6sm81745605ad.30.2026.12.03.04.32.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 04:32:23 -0800 (PST)
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-To: anup@brainfault.org,
-	tglx@kernel.org
-Cc: radu@rendec.net,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-Subject: [PATCH v2 5/5] irqchip/riscv-imsic: Use the recorded temporary MSI ID at completion
-Date: Thu,  3 Dec 2026 20:31:47 +0800
-Message-ID: <20261203123147.32183-6-zhangzhanpeng.jasper@bytedance.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
-References: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+ixbNIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B00A01F000C1;
+	Thu,  3 Dec 2026 12:32:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796301150;
+	bh=3e3wfl3YxAKGp2oj24w7qE8T0iWDFeCzerFSvefYYec=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=H+ixbNIy0d8plHNNuomAAKzEYLUH1cGDQ+Nf617Kb5Xam0aK8J8VX/SagOf4zvq9+
+	 g5QSOddX8XJbNPbi59zR6rdUWwZYJYRCWW4iFeolbDd5e6AeM4M0MhE6ipsxQDkpOk
+	 NBEI/hrKOiKvP0yVHngz7s2jkitfMiY9kkYvLCuW/lacd/LjMbGZ8L3vT6GzS7ZjuF
+	 k7FFSyJ0t6Lspz2evL3msERH7jf1IIpQcKeMJmxBi+RSrOutcedLsHInYcBv8bMtP0
+	 VTOzvcT/s5QSqDWKxK2qb4W2Rtgn/7yIZ+r5II7t2TodtmtL8cYZkT9jOd6ZppEYCq
+	 T5EnDmJq+T8fQ==
+Message-ID: <12bfa898-77e4-445a-a2e6-c5d191105fe7@kernel.org>
+Date: Thu, 3 Dec 2026 13:32:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,112 +51,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
+ MADV_DONTNEED
+To: Alexandre Ghiti <alexghiti@meta.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton
+ <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261202102818.1317130-1-alex@ghiti.fr>
+ <d613d0af-f924-4da8-803d-3c955870214e@kernel.org>
+ <CAEmasaXHshPc4tOap+QfJHje8nSaLLyydabeXpML37LOTsSdog@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <CAEmasaXHshPc4tOap+QfJHje8nSaLLyydabeXpML37LOTsSdog@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The IRQ core can replace the IRQ chip before entering the domain
-free callback. If the old CPU finishes a move in that interval, the
-chip flags no longer describe how the device's MSI was programmed.
-The old CPU can consequently leave the temporary ID's pending bit
-set and a later owner of an otherwise free ID can receive it.
+On 12/2/26 15:26, Alexandre Ghiti wrote:
+> Hi David,
+> 
+> On Wed, Dec 2, 2026 at 12:22 PM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
+>>
+>>>
+>> On 12/2/26 11:28, Alexandre Ghiti wrote:
+>>
+>> Hi,
+>>
+>>> MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
+>>> the PMD and zaps the PTEs of the range. The THP itself is not freed: it
+>>> stays allocated and charged as a whole, now partially mapped, until the
+>>> deferred split shrinker splits it under memory pressure. Until then the
+>>> process has lost the PMD mapping, and the TLB reach that comes with it, for
+>>> no memory benefit.
+>>
+>> Right. User space should avoid doing stupid things.
+> 
+> I think it's hard for userspace when a hugepage becomes partly used,
+> it can either keep it whole and waste its free memory, or give the
+> free pages back with MADV_DONTNEED and lose the PMD. I see
+> MADV_DONTNEED as an honest hint from userspace: "I have used this THP
+> for a while, but I'm not sure I'll need all of it in the near future,
+> but I'd like to keep the TLB benefits as long as possible. But under
+> memory pressure, the kernel can take it."
 
-Use the temporary ID recorded before programming the device instead
-of looking up the IRQ descriptor. If another IRQ or another move is
-using that ID, sample its pending bit without clearing it. Otherwise
-consume the pending bit before releasing the old vector.
+MADV_DONTNEED means "zap". We'd have to introduce something new with different
+semantics. Which I am not a fan of.
 
-Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
----
- drivers/irqchip/irq-riscv-imsic-state.c | 49 +++++++++++++++----------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+If you care about THP benefits, don't shatter THPs with MADV_DONTNEED.
 
-diff --git a/drivers/irqchip/irq-riscv-imsic-state.c b/drivers/irqchip/irq-riscv-imsic-state.c
-index 840e83fde..d4db4a481 100644
---- a/drivers/irqchip/irq-riscv-imsic-state.c
-+++ b/drivers/irqchip/irq-riscv-imsic-state.c
-@@ -65,7 +65,7 @@ const struct imsic_global_config *imsic_get_global_config(void)
- }
- EXPORT_SYMBOL_GPL(imsic_get_global_config);
- 
--static bool __imsic_eix_read_clear(unsigned long id, bool pend)
-+static bool __imsic_eix_read(unsigned long id, bool pend, bool clear)
- {
- 	unsigned long isel, imask;
- 
-@@ -74,17 +74,20 @@ static bool __imsic_eix_read_clear(unsigned long id, bool pend)
- 	isel += pend ? IMSIC_EIP0 : IMSIC_EIE0;
- 	imask = BIT(id & (__riscv_xlen - 1));
- 
--	return !!(imsic_csr_read_clear(isel, imask) & imask);
-+	if (clear)
-+		return !!(imsic_csr_read_clear(isel, imask) & imask);
-+
-+	return !!(imsic_csr_read(isel) & imask);
- }
- 
- static inline bool __imsic_id_read_clear_enabled(unsigned long id)
- {
--	return __imsic_eix_read_clear(id, false);
-+	return __imsic_eix_read(id, false, true);
- }
- 
- static inline bool __imsic_id_read_clear_pending(unsigned long id)
- {
--	return __imsic_eix_read_clear(id, true);
-+	return __imsic_eix_read(id, true, true);
- }
- 
- void __imsic_eix_update(unsigned long base_id, unsigned long num_id, bool pend, bool val)
-@@ -147,10 +150,29 @@ static bool imsic_tmp_id_shared(struct imsic_local_priv *lpriv,
- 	return false;
- }
- 
-+static void imsic_forward_pending_tmp_msi(struct imsic_local_priv *lpriv,
-+					  struct imsic_vector *src,
-+					  struct imsic_vector *dst)
-+{
-+	struct imsic_local_config *local;
-+	u16 tmp_id = READ_ONCE(src->move_tmp_id);
-+
-+	if (!tmp_id || !__imsic_eix_read(tmp_id, true, false))
-+		return;
-+
-+	/* Leave a shared pending bit set for its other users. */
-+	if (!imsic_tmp_id_shared(lpriv, src, tmp_id) &&
-+	    !__imsic_id_read_clear_pending(tmp_id))
-+		return;
-+
-+	local = per_cpu_ptr(imsic->global.local, dst->cpu);
-+	writel_relaxed(dst->local_id, local->msi_va);
-+}
-+
- static bool __imsic_local_sync(struct imsic_local_priv *lpriv)
- {
--	struct imsic_local_config *tlocal, *mlocal;
--	struct imsic_vector *vec, *tvec, *mvec;
-+	struct imsic_local_config *mlocal;
-+	struct imsic_vector *vec, *mvec;
- 	bool ret = true;
- 	int i;
- 
-@@ -218,20 +240,7 @@ static bool __imsic_local_sync(struct imsic_local_priv *lpriv)
- 			 *
- 			 * For details, see imsic_irq_set_affinity().
- 			 */
--			tvec = vec->local_id == mvec->local_id ?
--				NULL : &lpriv->vectors[mvec->local_id];
--
--			if (tvec && !irq_can_move_in_process_context(irq_get_irq_data(vec->irq)) &&
--			    __imsic_id_read_clear_pending(tvec->local_id)) {
--				/* Retrigger temporary vector if it was already in-use */
--				if (READ_ONCE(tvec->enable)) {
--					tlocal = per_cpu_ptr(imsic->global.local, tvec->cpu);
--					writel_relaxed(tvec->local_id, tlocal->msi_va);
--				}
--
--				mlocal = per_cpu_ptr(imsic->global.local, mvec->cpu);
--				writel_relaxed(mvec->local_id, mlocal->msi_va);
--			}
-+			imsic_forward_pending_tmp_msi(lpriv, vec, mvec);
- 
- 			if (__imsic_id_read_clear_pending(vec->local_id)) {
- 				mlocal = per_cpu_ptr(imsic->global.local, mvec->cpu);
+> 
+>>
+>>>
+>>> Besides, a THP is checked for being underused only once: it is queued on
+>>> the deferred split list when it is created, and the shrinker drops it from
+>>> the list for good once it has found it not underused. A long-lived THP
+>>> whose pages are freed later is never looked at again, so its unused memory
+>>> can't be reclaimed.
+>>
+>> The job of the underused shrinking is to detect over-allocation. Not "user space
+>> used it and then partially freed it".
+> 
+> I thought the goal of the underused shrinker was broader than just
+> over-allocation, which raises these questions:
+
+No. It's all about over-allocation right now. That's why we scan exactly once.
+
+-- 
+Cheers,
+
+David
