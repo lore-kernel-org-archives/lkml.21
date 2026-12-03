@@ -1,66 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.3.219.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319068;
-	b=kFtUGEyDCUty5BXOSaZ+5rSc62lwkvR58EmkbUkOBwcsTl0Zt7Ook6hAZLpk2YMmYLB7
-	 66SgJC5wGEJTdJzTtukg4C1jh8QA6okX5Iq6TjNpPonukCmyq2HJ2m7T90skAPQbsSOJY
-	 YqvzDOrL6KgSqQuSc3q/Xk/Nh/pV70LnNH8G+QLyWybfj2aiye5OBiLfjmW1eLjsFWWdW
-	 eDUssoMnYuEGoJGqJLpvfVjID3FFCT2D2/gdUfN7yRvISDf9++I41Iwb1Skea2V9pspri
-	 DAHqX8XBmX5vGGKTYDAfCnuLZ934A56cjztnsHAQaXjn6FWq/HsMs5kgZZ8StJ21IoA==
+	t=1796319074;
+	b=C0QAUXdNGtaNOSDknRkuwrY37q2LXSsAzETjnRkthWPeraAnMOYjaXg4XW0dhUu+gnaF
+	 pUicvhma8D5qPugVM8kYnDuGviV/YAfe4PT+SSOVs2KonSpMkBXTS7kmOKyRryBcE2DUq
+	 q52P3GO9F6m6+ttSWjhZ8aAUJdzGJ9RpJq/abe6X65aU/5TllKh8tJAcwRbMJWghYTIzc
+	 fSNO3VB8IKDGsPOgKW14wKQqMb/Mjo05PcpPuP3oXAEOfVzLdwFzxdaDwMtMEhUBJWrmL
+	 R7pjIideC49zelJ6BSh03yQr8X2DEkfOWjI6kkU66TG79I4JKTAXFeLAF2yz3f7+aaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319068;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gvVNka/tCXVPNAbTSDE3djE9X4kYO0PWg5pnBXGvUGs=;
-	b=NlpMexYMryntCBn917+vS3vYbhCPPvVg/y/S6VGsdazmWwJwi/vyFh0tim+WnLJ4fB97
-	 uoyJxPkcm1HwDB8qcn7q5fgvvvq5VdLuii7kID+CIRjk6jKxFj+jsaGMRBLbOIlCegSCb
-	 5EAz/sSHJG3+CMa7uYsqKLu2Ol1xpAmZcyZdE1Ho63m4InX7qZEWajTkfIW2kccoi9VFE
-	 ter+siw725ssbDU/EAiLgXs4Hgm2Vxt9l95Y9rvpRwdGOLQdvnA+frFP+i6rc477YVBEg
-	 WSBmx9x8TTbL+mvLxhYRyuF3vtexCW2nRZFnSPQTe19kGwyFe9W/8hdu6fiwt1fSeOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319074;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:DKIM-Signature:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Originating-IP:X-ClientProxiedBy:X-KSMG-AntiPhishing:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:X-KSMG-KATA-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
+	bh=UmSrUyx6GktHzJw0LEa19r3TG59xQEqO/ajHQ+HKSxA=;
+	b=0FINYjtcIpOAc46jPL9AR1NKMLPfnHICrALT5vLatRxNDn39/KaGEuWm+jTtPzBnpqmI
+	 7ZaWl48bb/0pXNvZGpOCvmLJfUNl+aaPw7xo+bt2GDJiVKScKyP+ykXPlutJ+N3s8fU+S
+	 MTLx1o2TrnxkTzwkI5+sf97PuLNimdT0WBPwTesYD0paYi/q6HC3TGPCCM7PTDpFd82lI
+	 0lQYvZXpsVPPS6GcA3QQFzldATMHWGPi2TzCcEkPDA6uNkTyr9FvSplDl0uqQxzxn/j9Q
+	 bfXbis+klUKhU/NCARp+MigqPmymGQKN6X+ZScCYyVBPR710CjSPXMivqWZKY2SEXLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/ahsPLR";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yadro.com;
+	spf=pass smtp.mailfrom=yadro.com;
+	dkim=pass header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-02 header.b=dYvSsAsv;
+	dkim=pass header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-03 header.b=O2CKbhMb;
+	arc=none smtp.remote-ip=195.3.219.148
+Received: from mta-01.yadro.com (mta-01.yadro.com [195.3.219.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A4F606A32D;
-	Thu,  3 Dec 2026 17:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A698606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A698606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yadro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yadro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/ahsPLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA6F1F00893;
-	Thu,  3 Dec 2026 17:31:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319068;
-	bh=gvVNka/tCXVPNAbTSDE3djE9X4kYO0PWg5pnBXGvUGs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R/ahsPLRSR1xz4RJVkR4MCOqWdQgioijtqGyR9uyHqtNgbsP++HItX5hP84HSmAGr
-	 2CxMJTOsNVQC7wwZDk9Rhg/PpZcl8MW+5aIWCnJwRJK2xpZ1w1T+aoznlm9NXcQUEo
-	 KOWnZu8Ux0+72fvLOPp60/8Mv6i73ZOFsScC1XWIL+MZeP0cH3krgN3RvID2gti5MY
-	 20DwTC1Jk1LwgU3K9MBXT2vY2V9IJX4hBKDK1QIsuqKE1qRvkVR3IRKDu1vxIV28Jk
-	 JP1tOrr+rccoN6wR/r5jIxhvJGCJJSMj1kY/0HZSdjzI0dAwN19MjmnRf7N80AXBt7
-	 fGlxmaMRj+VZA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	openbmc@lists.ozlabs.org,
-	linux-watchdog@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 3/6] watchdog: npcm: Enable clock before checking running state in probe
-Date: Thu,  3 Dec 2026 17:30:06 +0000
-Message-ID: <20261203173039.1142495-4-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
-References: <20261203173039.1142495-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-02 header.b=dYvSsAsv;
+	dkim=pass (2048-bit key, unprotected) header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-03 header.b=O2CKbhMb
+Received: from mta-01.yadro.com (localhost [127.0.0.1])
+	by mta-01.yadro.com (Postfix) with ESMTP id 9CB622001F;
+	Thu,  3 Dec 2026 20:31:04 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mta-01.yadro.com 9CB622001F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yadro.com; s=mta-02;
+	t=1796319064; bh=UmSrUyx6GktHzJw0LEa19r3TG59xQEqO/ajHQ+HKSxA=;
+	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:From;
+	b=dYvSsAsvrpBpS9/PdOI2bx09mzn42llTBmplcN3JeDeQ1JVoo2e48tuCNvhFmZsNH
+	 yv+sCwEqTEI4kezR7/zVUtChkKSZDr1YmmDIrbunoA/6wz0z8NEqM4p2XUtAyFHCj0
+	 +wmpDMbtMvDpArvppa3bmK/ITlQgfPrJ7tdSDga44d50oEViVNnF2WPc4pWxoVy8Cm
+	 Ls/1OgTzUQQ1u8uzv5SihLYO9OsNcsXg4aSU5XZJKSAtYcZCNjIN+TOw8sgMfSwGi/
+	 t4DG0qVkc2s4pBiREZZfFEVEhs4DUoON69D5938L42Ktw7h6VkEAqtzn2hI9bD4sA9
+	 fCVUYqNweaK/w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yadro.com; s=mta-03;
+	t=1796319064; bh=UmSrUyx6GktHzJw0LEa19r3TG59xQEqO/ajHQ+HKSxA=;
+	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:From;
+	b=O2CKbhMbGCgi90lYaeTMKv/A06pL4uhwVC/Mt+e0LoTcStEgdlrfeiYV2czv2ERQl
+	 6Qcfms7a/mvHRj/I/pbASdiVoAr0Ie6k2Gq3GWbFsWMtDRyZjuB2IV5f6o00uzShUk
+	 4vvAww2lMPXndAfVXl09ODVsbGLGEl1YV3JE5fKZcgsoNOHDLkgjsWU+qnwePjZgLf
+	 YC60DX8uCYhG49h/X2KvHkdFqeA1ChVH/A0bddocwP5med92TAxvPXFhnEPnAcp8aA
+	 JBSpact3zIg3EUdJFwtghEkier5O2vdwSIZ5E/rSOZ/M5y/k+Em2hF5RsidnIC0NqC
+	 AtSzvBaQO5gLA==
+Received: from RTM-EXCH-06.corp.yadro.com (unknown [10.34.9.206])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mta-01.yadro.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 20:31:02 +0300 (MSK)
+Received: from yadro.com (10.34.9.247) by RTM-EXCH-06.corp.yadro.com
+ (10.34.9.206) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 20:31:02 +0300
+Date: Thu, 3 Dec 2026 20:31:02 +0300
+From: Dmitry Bogdanov <d.bogdanov@yadro.com>
+To: Mohamed Khalfella <linux-nvme-bounces@lists.infradead.org>
+CC: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph
+ Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Justin Tee
+	<justin.tee@broadcom.com>, Naresh Gottumukkala
+	<nareshgottumukkala83@gmail.com>, Paul Ely <paul.ely@broadcom.com>, Hannes
+ Reinecke <hare@kernel.org>, Chaitanya Kulkarni <kch@nvidia.com>, James Smart
+	<jsmart833426@gmail.com>, Randy Jennings <randyj@purestorage.com>, Mohamed
+ Khalfella <mkhalfella@purestorage.com>, Daniel Wagner <dwagner@suse.de>,
+	<linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v7 07/17] nvme: Introduce FENCING and FENCED controller
+ states
+Message-ID: <20261203173102.GA19520@yadro.com>
+References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
+ <20261114030454.2836543-8-mkhalfella@purestorage.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,70 +95,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261114030454.2836543-8-mkhalfella@purestorage.com>
+X-ClientProxiedBy: RTM-EXCH-04.corp.yadro.com (10.34.9.204) To
+ RTM-EXCH-06.corp.yadro.com (10.34.9.206)
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Interceptor-Info: not scanned
+X-KSMG-AntiSpam-Status: not scanned, disabled by settings
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.1.8310, bases: 2026/12/03 15:02:00 #29030354
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-KATA-Status: Not Scanned
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 5
 
-npcm_wdt_probe() obtains the watchdog clock via
-devm_clk_get_optional_prepared() and immediately calls
-npcm_is_running(), reading the watchdog register before clk_enable() has
-been invoked.  On platforms with a gated peripheral clock, this causes
-an unclocked MMIO access during probe.
+Hi Mohamed.
 
-Enable the clock before calling npcm_is_running(), start the watchdog
-via __npcm_wdt_start() if it is already running (disabling the clock
-otherwise), and disable the clock on subsequent probe error paths if it
-was left enabled.
+On Fri, Nov 13, 2026 at 07:04:21PM -0800, Mohamed Khalfella wrote:
+> 
+> Introduce two new controller states, FENCING and FENCED, and the state
+> machine transitions needed to support them. Transports will move a LIVE
+> controller into these states when an error is encountered; this patch
+> only adds the states themselves.
+> 
+> FENCING is entered from LIVE. While in FENCING the queues remain alive
+> but new requests are not allowed to be sent, and the controller cannot
+> be reset, since a reset cancels inflight IOs that must be held until
+> either CCR succeeds or time-based recovery completes. A new request
+> issued to a controller in FENCING or FENCED is failed with a host path
+> error, so a multipath request is retried on another path.
+> 
+> FENCED is a short-lived state entered from FENCING once fencing is
+> over. It is the only state from which RESETTING is reachable, so a
+> manual reset cannot take effect while the controller is in FENCING.
+> 
+> Deletion is allowed from both states. Callers of nvme_delete_ctrl()
+> assume deleting a live controller cannot fail, and they cannot wait for
+> the fence either. RDMA device removal and the TCP/RDMA module exit
+> paths hold the transport's controller list mutex, which ->free_ctrl
+> needs when the fence drops the last reference on another controller.
+> Instead the transport's ->stop_ctrl flushes the fencing works, so the
+> delete path waits the fence out without holding any lock.
+> 
+> A controller deleted while fencing does not keep the fence's hold on
+> its inflight requests. Once the state leaves FENCING they complete as
+> in any other delete and may be retried on another path before the
+> fence would have ended. This is a known limitation, to be addressed
+> separately.
+> 
+> Update nvme_available_path() to treat a controller in FENCING/FENCED
+> as an available path, both states are non-terminal, add the state
+> names to the sysfs state attribute and document them in
+> Documentation/ABI/stable/sysfs-nvme.
 
-Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
-Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/watchdog/npcm_wdt.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+For the case when the the last path is in FENCING state the new request
+will be added to requeue list and will hang there until the inflight IO 
+has been failed by nvme_failover_req(), i.e. until RESETTING state. 
+That might be unexpected behavior for some applications.
 
-diff --git a/drivers/watchdog/npcm_wdt.c b/drivers/watchdog/npcm_wdt.c
-index df7f66e77965..7a05673da4fc 100644
---- a/drivers/watchdog/npcm_wdt.c
-+++ b/drivers/watchdog/npcm_wdt.c
-@@ -448,24 +448,35 @@ static int npcm_wdt_probe(struct platform_device *pdev)
- 
- 	npcm_get_reset_status(wdt, dev, data, start);
- 
-+	ret = clk_enable(wdt->clk);
-+	if (ret)
-+		return ret;
-+
- 	if (npcm_is_running(&wdt->wdd)) {
- 		/* Restart with the default or device-tree specified timeout */
--		npcm_wdt_start(&wdt->wdd);
-+		__npcm_wdt_start(&wdt->wdd);
- 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
-+	} else {
-+		clk_disable(wdt->clk);
- 	}
- 
- 	ret = devm_request_irq(dev, irq, npcm_wdt_interrupt, 0, "watchdog",
- 			       wdt);
- 	if (ret)
--		return ret;
-+		goto err_disable_clk;
- 
- 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
- 	if (ret)
--		return ret;
-+		goto err_disable_clk;
- 
- 	dev_info(dev, "NPCM watchdog driver enabled\n");
- 
- 	return 0;
-+
-+err_disable_clk:
-+	if (watchdog_hw_running(&wdt->wdd))
-+		clk_disable(wdt->clk);
-+	return ret;
- }
- 
- #ifdef CONFIG_OF
--- 
-2.56.1.911.g883d8bcb20-goog
+fail_fast_tmo might help here, but it does not take FENCING state into
+acccount in your patchset.
+Could you, please, include FENCING time into fail-fast timer logic?
 
+
+BR,
+ Dmitry
