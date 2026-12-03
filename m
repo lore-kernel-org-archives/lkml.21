@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796258625;
-	b=jDWp23vCUIktWqdGvNDn3v+1BemdFjBON9St11Du81yu2JvdyfTTyKdVbi0YmGDa+x1p
-	 ZhAVT3w6elUiWEV8xhD+nQKEYFdaHp8cc7a/NDgL1ucdoo6v5gvwAgFVzFy2+40gxVUR/
-	 LqR4ZU4tBUHEMxd722izy06f9SZs/pDCY6Adw1RmXnfU2c045BdZJy04D5WrDR0m2wi4d
-	 A82pNGlr87mrry2IlV3X/NbnCoOXKyq8a6Nd8n8E/tXriLoW08VHzQO/GGBA5pO906dW8
-	 ZQ1x88Fwu69+WinAQjFsYI5qwLvyXdlYG0fcRviiKqFXM43InTLh8DSL5oRr5sm8/QQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.43.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796258623;
+	b=nVJWrcGnNrExWacOfxnjst/woksJhcdpb0WMP9Cnpl2nA+fZ2Uzft1/QNu9ZfGT5CNAw
+	 W0/b4B04Rz0lA0godin259k1mPMfSeYbYUoNhAuKIPWlewATmnF4z2VEE8P2hDwWc3o1W
+	 G+7TMqpr/hGcfgJg1ZjgSy1GHfT+eMYrfpxPoTG75M9PydFRyAvgD2X6lTtEWFOPd4tKj
+	 XVvOwccwxXo3KYGo2PS4fiq9VCalqZTu09aIyE1BmnJzQJR5zv7pInyH+i9oBBoKjwNb0
+	 HeytnluGH4NTO1HbPshb2wXSrRdWRpuwBwbO1YGsC0cvnXVDsknfsVPsKAIFVMYTsUQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258623;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5oK8mgZIqbqWD21LrHWC1s0/4G5Dh83M2PqB2H5jPEk=;
-	b=SBJXrVQP6cQ53irMC3vPNHbddUz1n9wwveqYy62coHoZL41xXgCME/4XCrXMV1hk8oZe
-	 BIMbQU32rT5r3CchqsApFUrcxx4xkuUhWKKzZkaJ8DbWSepRJ/SYt04O9EsyEBqlrcoWv
-	 U33gjeWaaEMCPt75wNmw75/Lox+AT/DW1BCfexfXN7n3DhHzFM6z3QadZFWbLiP8hZSZa
-	 n5aOEYWQk1qCv+04orft6CInXsl+Cmp0vi58U6Yw4PHoeClYlKCyjsRluV2n+be3dnJN1
-	 SJyX+cyZOFfUelPlTrSWVpULGe9nVIU5DHKQgBPCt2vfh6iGN6w8Ot6sSYI1un6NYaQ==
+	bh=tlXQt99yc8uUvbMmH32xFYwHiGdDAXSSWLdVDq9FS9E=;
+	b=tiVVI+iy6uNwBGSMxDC+bpJ/kXjI0ac3xrb4DwURtGK7fc5nl22g5240ouUHCvEkDGSr
+	 EhRzV6qJ0pC6JB4lzDwhXeCB5WNMeSdsOnjCVQdeOueHF7fPAqew2aJoRJA32NrDFNedH
+	 GfSAAPx3yQu86gr51bHoHTt/8E9PtA0Ik9eafWfFBbQQpi8gEsaluVespDq1TJ1fWr5GI
+	 K4lpAMdSjeOtb5JDeDEAegBHjq7CJhTuhwe0Gi4mj/YZIggQpxmTgmC0+eePRsfeJpaTS
+	 05r2Piz4h5J85pZhIyNActkuV/918EHNodltnxeXmIUx5pRcfARJ6oAgVD9Y1enUjAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=er6whZxR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.57
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013057.outbound.protection.outlook.com [40.107.201.57])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uqnrEZZ+;
+	arc=fail smtp.remote-ip=52.101.43.42
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012042.outbound.protection.outlook.com [52.101.43.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9516F606A69E;
-	Thu,  3 Dec 2026 00:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9516F606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2927D606A688;
+	Thu,  3 Dec 2026 00:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2927D606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=er6whZxR
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uqnrEZZ+
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e5ORmIXZxf4C9OyeBTv5nR1iVRjnikKT2GTI3RZtra+iPaVMoynb16YfOw+S1xzVskn9hgls9mLtiZexgqiiy275Vy/iK2A7VryWugbiNbW78RtBXg5UAh7kNo5jFxPibDxdBYKdMZMchHCBCX9RbaQhaw0/gTsGb4swsajVXDrgEtmPCWrXqSzbDuNieq9rJkVdyY7FkClUV3oXJPDLYmoC8Qqt0f6JJw3c14jPacPl6pSq+regoDGrlNX8zb17KD6grIk2v+J0URUMwRJSza6ocQ8OSl/uzbrHOff20SpO4LJNyOFrBlRP716iKDoSPc9a+weeskQg78u4J1MwVQ==
+ b=RFB94P36a3OWTOkqAjEnvUI0Mosn7YFaRiLwnsvRMm1rDNQkVR3PbU35QzFFsbO2W4KSGrIlgEBUXKYsQO2Dh/mmgQHOgdR3WzdbmilzvNWizifx9oPjo9nKZNg38rFvfXUFXLki29Q5pHTo2GuR3fufhexClHvExDp2lmsU+pVrjv4i/Dz/4v/vrvst/xpuLXuSJgLy59Ats3cMXHWdgljWFzuR1DNlWu11YQmIL9rM4uYQnZeI4r4u+6ysb+5jtx9F0GeH7hkWftrgcQcwcsc303qw6pgn8ytga4UDNbGo21aGvEZz79ZdZh4yLfF7fXVvxEwgg0VblwYIwu3CPQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5oK8mgZIqbqWD21LrHWC1s0/4G5Dh83M2PqB2H5jPEk=;
- b=rAKEGEmuv8XZlnoC3/N1WaCk9LIqzMZqvAphJyp1gsg1yi3a1Qtr6WeEbo6kneYjl+GT2bpI/omqjXROG3s6nES4GWWqYmeSyVv0wNqnE4vH71tNpunYo4lfZBn28ttpY61Rw6KUVAOVhUaLZo1dYqr7BhW81ukIDI5sJHqJWr6xMvCNejbiTJ3VtlbwX3V9HK6zw/8ikcUNK2bSDGk1KXWwJ/SGsC1sMklU2b5xRHE4K3Kvq1YO6VKdWkoXz+uoB5fSzIeoptSv4QiRujbXrrWZpw05zjsM+9h/a552TOSoUKUFqfR2PwHqit/VV64kP7unxgNlCNOuFneUKanHHQ==
+ bh=tlXQt99yc8uUvbMmH32xFYwHiGdDAXSSWLdVDq9FS9E=;
+ b=AqJvAV0l8eWBwaAPtsPx3dlP3P/snrBRZcc2YjtFl2JpbDy4SsCV9YFHpq4a216hi2+jWU/k0ZiBICg4sXEtB8vJcEK9DbeGfRfPKmpU9tGKtK/LH7SWrr1uo2lISGH5JfaUXXH7X990/X2TfVuIq4ACO6POhOP7NM7NNbuBtEmrILZVjZbgw+bfTsDNEyEOz6s735L7+piIkRFQXZQFKFwLsUK9MjAyiVqMqXh5UYn+wR4AD8SYX9NSESTgT8Pufz9VnG0cZs2wgMCCaxpxphiaH+OZ8bO1JfqCN0u+rYX7Zryq87JtqkKNSDUOkePm8v1fdR/mkKh0HssgLyZURw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5oK8mgZIqbqWD21LrHWC1s0/4G5Dh83M2PqB2H5jPEk=;
- b=er6whZxRXvYlWxJZY+x4k8qqvMc8WIZnmqO2WSsz4q+keVutcbggbu1SzFJ7ZYYsGk/XcAkJ3TdApx8Pnmd0lAeWADnxbtLeUi0wopM4Y067l7r5Kr54diFcw3E5zG3x1EBc3inF36EAy/zsnexyAr295D6M58M/BTDWon2UA6Y=
-Received: from BN9P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:13e::12)
- by DS0PR12MB8368.namprd12.prod.outlook.com (2603:10b6:8:fe::20) with
+ bh=tlXQt99yc8uUvbMmH32xFYwHiGdDAXSSWLdVDq9FS9E=;
+ b=uqnrEZZ+ATFegiuv8z+T5dPspPKuaAdnWGtekVNH0YwAAPSIGIAfYVWaa1HZNhmJj/+agOWXqIEbGvpYZgzGlT+Z1iFyl+5dWn+ywzQfGz5J51HxGMI4XgN7pnKrSeX19h0dBqD7iTL4Yz4l8Am5HdLicMAzvvANSsNsK4WJjIY=
+Received: from BN9P220CA0008.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:13e::13)
+ by DM6PR12MB4218.namprd12.prod.outlook.com (2603:10b6:5:21b::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
  2026 00:43:39 +0000
 Received: from BN1PEPF00018070.namprd04.prod.outlook.com
- (2603:10b6:408:13e:cafe::14) by BN9P220CA0007.outlook.office365.com
- (2603:10b6:408:13e::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Thu, 3
- Dec 2026 00:43:39 +0000
+ (2603:10b6:408:13e:cafe::ae) by BN9P220CA0008.outlook.office365.com
+ (2603:10b6:408:13e::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Thu, 3
+ Dec 2026 00:43:38 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,15 +82,15 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  BN1PEPF00018070.mail.protection.outlook.com (10.167.245.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 00:43:39 +0000
+ 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 00:43:38 +0000
 Received: from BELBCREELEY01.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 18:43:35 -0600
+ 2026 18:43:34 -0600
 From: Brett Creeley <brett.creeley@amd.com>
-Date: Wed, 2 Dec 2026 16:43:28 -0800
-Subject: [PATCH RFC 3/3] PCI: Extend link-up timeout for AMD Pensando
- Vulcano upstream port
+Date: Wed, 2 Dec 2026 16:43:27 -0800
+Subject: [PATCH RFC 2/3] PCI: Allow quirks to extend the link-up wait after
+ reset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,7 +102,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-b4-pci-link-up-timeout-v1-3-04fba0824d63@amd.com>
+Message-ID: <20261202-b4-pci-link-up-timeout-v1-2-04fba0824d63@amd.com>
 References: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
 In-Reply-To: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
 To: Bjorn Helgaas <bhelgaas@google.com>
@@ -115,72 +115,246 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF00018070:EE_|DS0PR12MB8368:EE_
-X-MS-Office365-Filtering-Correlation-Id: c15c1570-8c7d-4fca-2da4-08df50d67906
+X-MS-TrafficTypeDiagnostic: BN1PEPF00018070:EE_|DM6PR12MB4218:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8cd94760-d1d9-4399-975c-08df50d678a6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|23010399003|36860700016|82310400026|10067099003|56012099006|261021121427099003|261021123027099003|261026121527099003|261021135927099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|11063799006|261009223027099003|22082099003|18002099003|6133799003;
+	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|22082099003|56012099006|10067099003|261021123027099003|261022075727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|261013131602099003|261009223027099003|18002099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	r3G4VCNYJRztFT4hZe8rQO8Azjj+YRzYkJkPBDv+05dvIsYHsWw/BFuFyZOxiaas0nrKmB6CWHZekCNkb/cARwK6+CKXrZAYKstDexGhI0/UPcPtEvKUtt1PzI/nSKF77VsYOiYjQvrVb/5r33UywBbp1WV0NtRxeVLl/zxQb/Igo055OJt3LxoaI1/qSI3lXIjzRuyS7EIvOW31wYXScN14flnSGDUMdfPcSJJKt8N+f70KtDLymwEovVHbN55jJNqtz68pEXf6J05ao+ZlGjiCXXx9X9Ni64VZJ1oAAp7Oj9kqfPYV35nteC4Z5wecMUFoDOtiF8+P6FTV7m4JuAV9mjzkHHWXqUXKFI7pCvP5cZD8kB6oa5Hy8yKJHpYyfKWHwnkhKKoneYmNABQTO9mkfBIERaB42HOYrs8b5yThQsbVUR4/JL63QWMuFBbPBvdyb7Lb6IVkUTzzfs3zXtBX9kcPCGMlDBTjhnk7UuE0rk7BeJJmeqUy7acj+VhdGw0bzlqqLfmWd7gh9xup9fvKpf1jGlygCySMbIdjkeEDH1ihFEqRHMfxAHJOl+BzgjWE2mFCYLIRX+56UVD5dmlhKF86BApqAkZhaXtrelpqkjfl80MtvEw5zr4NdOh9AYCZ2PtJAoGM0oA+/v1bt6OeksA3bWqol0QqOWagPul2t7/eSULdaxrRGr8MdnzJWO4cmm+7JHMFwHeVTJcJSQ==
+	zRvMbWgv21FdKIjIE366mtsPrmDbB4gv6vDi7yurbzC5Nj9VNgiPg1cdLDMeNhrApTTr1uMg02DGE5P2GGNcvk/4ZMvds8GMfPYULIeUap9A6qIJlHXSC2cdEpE11KN13CFLXldEUUkODb6WTcRldcOkRDM0pJqW1Co5o2tdeIPlBRIImPfHN9ITePPMNuhJrt425A3UGQpqoujKYpK2fKqTTieeLxwFzwNaD+uUUCdac+E+1CtIrRqSPoM7HD6d/aZsrInyEeiTxbUdpntSMVsZdK+Hq7mmOKFLeHMAjw2/7hZ0xw/GNYKRWcbX9n+5ByF/hAa4AJajSJNaodQDaD2wPz98IjxcQnPFDPTO3P0/PNxYVu6/ZNfuzEU/VziZWTUfbRZg8RwA5TX1/swo3obw8k47qc469LRZFqqwMrRjbwR5JhKqepMHROk76gmxd6Y2FHLCOHaSskgGLzD8enaoLeebLb4IByvFn9D0zZwCf0QHZKQddnevgZQU64pSuyxTGMwsBRd1+jAILzte/nPC5Ri18QJdzlRkEclZ9fXBaqTSOMX79/6sOuqI+9M20RWRfGMFmA9qrHf9I1Pb3aFJE3CKlp3VCqGfCWytqEDKA+TN3B6FWjsKPZ8bnG9QXjMm7OTAKKWTsKMYsOkLzSMDhHE4FcNL7tKVfXqZfffseNuh7+nZ/O1tv8CHoQrylm7acBuwC2oaX+jbeFdPjw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(36860700016)(82310400026)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261026121527099003)(261021135927099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(22082099003)(56012099006)(10067099003)(261021123027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261013131602099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	mB0H7R/+GhwW25aYFO/0euweuWeZSa3mCFEXi8fi/qoptFXcK9BFWA+xSx33QOe4tfoZFB/B9E5L11qsupHMzXzgllXjjQLyJsqYIRnMviRDCXlANMy5HAgUXy+P//uNgK3DjpZ8kiNrGNiqtBLllqHyKSCQ1Hp/rYwCXaTmG1m0dcnhSpjd4g+hUGYuQPSBa+ngU0SfpJwF/XyiRT+Fq0KBXlUpMGgXHPIGNEnCKX+54keGud1mehmktVy26lfyU/hoBu5VpNwnM5MiZ4oOeScyarXkne/SNq8mTbGWIjMQAUGC6rjiMEfvo+4Mvz26ncyIE4ZfaRilhBzRTYLbe2qSkfIpPt7QiE/w4kCsPjKxdgtqe+tZjgghjshzcYj8emwXtPinHD9k1tSxjHdu5Z0AY844Qmo6d35tI7fWmqB6QAyjSZoW0QrEN7FcPaHQ
+	o8boMsNGoYZZ1xPHTzo1BHRjErCLtGSd+SHkUFYqhKeSXWYbyVn5L3k09UQQf3YzQ0q9VnQWFSOOWDQ/o39dd5xUj+gWw2gYS630Pxo2AiAekxvvw7q6GDNDI99H+we4aqcmQsz9jbWW6+7bgpoxySlasDbPc8u5wm0cAtqt2S7wQYhCsavn2BuPTUGUCspAXy2/GaZXnbfk7Owh6q8/p8YXRUzbcTJquYG1d/ZNsoXJcZD+WkJTvs7V62kyVPdiZu7LetaNTZMYyfx95kCCZQSz5ivWvBi7S7fB1t1kBx/heAeHXIstSBcPYQEv8nyOv2HDv2rpqpSXvtQ64Mywhgb4o0HexxCpAPP/qn1+u5+Ah9Pf56c5GJzNrH26/AU9tXOT2mLbr9ivQJAmLHCq/6jAqwcbOK1QA77c2uCQ/ZQkO+day8WIsNAL8zV8FtRL
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:43:39.3152
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:43:38.6881
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c15c1570-8c7d-4fca-2da4-08df50d67906
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8cd94760-d1d9-4399-975c-08df50d678a6
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	BN1PEPF00018070.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8368
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4218
 
-AMD Pensando cards present a PCIe switch upstream port directly below
-the host Downstream Port, with the card's endpoints behind it.
+After a DPC event, Secondary Bus Reset or D3cold->D0 transition,
+pci_bridge_wait_for_secondary_bus() waits for the link below the
+Downstream Port to become active again.  On ports faster than 5 GT/s,
+the wait is bounded by PCIE_LINK_RETRAIN_TIMEOUT_MS (1 s).  If the link
+has not trained by then, the device is considered gone and, for DPC,
+error recovery fails with PCI_ERS_RESULT_DISCONNECT.
 
-When the SoC of an AMD Pensando Vulcano 800 AI NIC is reset, for
-example when the card's management controller power-cycles it after a
-fatal error, the link stays down for up to ~12 seconds.  The Root Port
-sees a Surprise Down and DPC contains the port, but after releasing DPC
-the kernel waits only 1 s for the link to return, so recovery fails and
-the card is disconnected even though it would have come back.
+PCIe r5.0 sec 6.6.1 requires that, within 1.0 s of a Conventional Reset,
+a device can receive a Configuration Request and return a Successful
+Completion, independent of how quickly link training completes, so 1 s
+is enough for compliant devices.  Some devices need much longer to bring
+the link up, for instance when the reset also restarts embedded firmware
+that controls the link.  The Readiness Time Reporting Extended
+Capability (sec 7.9.17) cannot describe this: its times are capped at
+about 1.006 s and are only meant to shorten the spec-mandated waits.
 
-Allow the Vulcano upstream port 20 seconds for the link to come up.
+Add a link_up_timeout member to struct pci_dev that quirks can set for
+such devices.  When waiting for the secondary bus, use the largest
+value of the devices on that bus, falling back to the existing 1 s, so
+devices without the quirk see no change.  The value lives in the
+child's struct pci_dev, which persists across DPC recovery and bus
+resets, so it remains available even though the device's config space
+is inaccessible while the link is down.
+
+The extended timeout is only used where the link can be polled:
+Downstream Ports faster than 5 GT/s that report Data Link Layer Link
+Active.  Everywhere else the existing waits apply unchanged; ports
+without that reporting can only sleep, and would otherwise sleep for
+the full extended timeout on every reset.  Where it is used, the
+device is waited for even when firmware has zeroed every d3cold_delay
+on the bus (e.g. via the ACPI reset delay _DSM), which otherwise skips
+the wait entirely: firmware cannot account for a device erratum.  A
+separate message reports when the extended wait expires.
 
 Signed-off-by: Brett Creeley <brett.creeley@amd.com>
 ---
- drivers/pci/quirks.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/pci/pci.c   | 73 +++++++++++++++++++++++++++++++++++++++++++++--------
+ include/linux/pci.h |  1 +
+ 2 files changed, 63 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 6038b35d4a2d..281eaeae7055 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6615,6 +6615,19 @@ static void pci_fixup_d3cold_delay_1sec(struct pci_dev *pdev)
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index f89ad49e61e6..c387a564d997 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -4614,12 +4614,14 @@ static int pci_pm_reset(struct pci_dev *dev, bool probe)
+  * @pdev: Device whose link to wait for.
+  * @use_lt: Use the LT bit if TRUE, or the DLLLA bit if FALSE.
+  * @active: Waiting for active or inactive?
++ * @timeout_ms: How long to wait for the status change (in ms)
+  *
+  * Return 0 if successful, or -ETIMEDOUT if status has not changed within
+- * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
++ * @timeout_ms milliseconds.
+  */
+ static int pcie_wait_for_link_status(struct pci_dev *pdev,
+-				     bool use_lt, bool active)
++				     bool use_lt, bool active,
++				     unsigned int timeout_ms)
+ {
+ 	u16 lnksta_mask, lnksta_match;
+ 	unsigned long end_jiffies;
+@@ -4628,7 +4630,7 @@ static int pcie_wait_for_link_status(struct pci_dev *pdev,
+ 	lnksta_mask = use_lt ? PCI_EXP_LNKSTA_LT : PCI_EXP_LNKSTA_DLLLA;
+ 	lnksta_match = active ? lnksta_mask : 0;
+ 
+-	end_jiffies = jiffies + msecs_to_jiffies(PCIE_LINK_RETRAIN_TIMEOUT_MS);
++	end_jiffies = jiffies + msecs_to_jiffies(timeout_ms);
+ 	do {
+ 		pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
+ 		if ((lnksta & lnksta_mask) == lnksta_match)
+@@ -4667,7 +4669,8 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+ 	 * avoid LTSSM race as recommended in Implementation Note at the end
+ 	 * of PCIe r6.1 sec 7.5.3.7.
+ 	 */
+-	rc = pcie_wait_for_link_status(pdev, true, false);
++	rc = pcie_wait_for_link_status(pdev, true, false,
++				       PCIE_LINK_RETRAIN_TIMEOUT_MS);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -4681,7 +4684,8 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+ 		pcie_capability_clear_word(pdev, PCI_EXP_LNKCTL, PCI_EXP_LNKCTL_RL);
+ 	}
+ 
+-	rc = pcie_wait_for_link_status(pdev, use_lt, !use_lt);
++	rc = pcie_wait_for_link_status(pdev, use_lt, !use_lt,
++				       PCIE_LINK_RETRAIN_TIMEOUT_MS);
+ 
+ 	/*
+ 	 * Clear LBMS after a manual retrain so that the bit can be used
+@@ -4709,11 +4713,12 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+  * @pdev: Bridge device
+  * @active: waiting for active or inactive?
+  * @delay: Delay to wait after link has become active (in ms)
++ * @timeout_ms: How long to poll for the link to change state (in ms)
+  *
+  * Use this to wait till link becomes active or inactive.
+  */
+ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
+-				     int delay)
++				     int delay, unsigned int timeout_ms)
+ {
+ 	int rc;
+ 
+@@ -4737,7 +4742,7 @@ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
+ 	 */
+ 	if (active)
+ 		msleep(20);
+-	rc = pcie_wait_for_link_status(pdev, false, active);
++	rc = pcie_wait_for_link_status(pdev, false, active, timeout_ms);
+ 	if (active) {
+ 		if (rc)
+ 			rc = pcie_failed_link_retrain(pdev);
+@@ -4763,7 +4768,8 @@ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
+  */
+ bool pcie_wait_for_link(struct pci_dev *pdev, bool active)
+ {
+-	return pcie_wait_for_link_delay(pdev, active, 100);
++	return pcie_wait_for_link_delay(pdev, active, 100,
++					PCIE_LINK_RETRAIN_TIMEOUT_MS);
  }
- DECLARE_PCI_FIXUP_FINAL(0x5555, 0x0004, pci_fixup_d3cold_delay_1sec);
+ 
+ /*
+@@ -4791,6 +4797,40 @@ static int pci_bus_max_d3cold_delay(const struct pci_bus *bus)
+ 	return max(min_delay, max_delay);
+ }
  
 +/*
-+ * The AMD Pensando Vulcano 800 AI NIC's link can stay down for up to ~12
-+ * seconds after the card's SoC is reset.
++ * Find the longest time any device on the bus needs for its link to come
++ * up after reset.  Quirks may extend it for devices whose link takes longer
++ * than the spec allows to train.
++ *
++ * Context: Called with @pci_bus_sem locked for reading.
 + */
-+static void pci_fixup_pensando_link_up_timeout(struct pci_dev *pdev)
++static unsigned int pci_bus_max_link_up_timeout(const struct pci_bus *bus)
 +{
-+	pdev->link_up_timeout = 20000;
-+	pci_dbg(pdev, "extending link-up timeout to %u ms\n",
-+		pdev->link_up_timeout);
-+}
-+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PENSANDO, 0x1478,
-+			pci_fixup_pensando_link_up_timeout);
++	unsigned int timeout = PCIE_LINK_RETRAIN_TIMEOUT_MS;
++	const struct pci_dev *pdev;
 +
- #ifdef CONFIG_PCIEAER
- static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
++	lockdep_assert_held(&pci_bus_sem);
++
++	list_for_each_entry(pdev, &bus->devices, bus_list)
++		timeout = max(timeout, pdev->link_up_timeout);
++
++	return timeout;
++}
++
++/*
++ * An extended link-up timeout is only used where the link can be polled:
++ * Downstream Ports faster than 5 GT/s that report Data Link Layer Link
++ * Active.  Elsewhere the existing waits apply unchanged.
++ */
++static bool pcie_link_up_timeout_extended(struct pci_dev *bridge,
++					  unsigned int timeout)
++{
++	return timeout > PCIE_LINK_RETRAIN_TIMEOUT_MS &&
++	       pcie_downstream_port(bridge) &&
++	       pcie_get_speed_cap(bridge) > PCIE_SPEED_5_0GT &&
++	       bridge->link_active_reporting;
++}
++
+ /**
+  * pci_bridge_wait_for_secondary_bus - Wait for secondary bus to be accessible
+  * @dev: PCI bridge
+@@ -4810,6 +4850,8 @@ static int pci_bus_max_d3cold_delay(const struct pci_bus *bus)
+ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
  {
+ 	struct pci_dev *child __free(pci_dev_put) = NULL;
++	unsigned int link_up_timeout;
++	bool extended;
+ 	int delay;
+ 
+ 	if (pci_dev_is_disconnected(dev))
+@@ -4833,7 +4875,9 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
+ 
+ 	/* Take d3cold_delay requirements into account */
+ 	delay = pci_bus_max_d3cold_delay(dev->subordinate);
+-	if (!delay) {
++	link_up_timeout = pci_bus_max_link_up_timeout(dev->subordinate);
++	extended = pcie_link_up_timeout_extended(dev, link_up_timeout);
++	if (!delay && !extended) {
+ 		up_read(&pci_bus_sem);
+ 		return 0;
+ 	}
+@@ -4897,9 +4941,16 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
+ 
+ 	pci_dbg(dev, "waiting %d ms for downstream link, after activation\n",
+ 		delay);
+-	if (!pcie_wait_for_link_delay(dev, true, delay)) {
++	if (extended)
++		pci_dbg(dev, "allowing %u ms for downstream link to come up\n",
++			link_up_timeout);
++	if (!pcie_wait_for_link_delay(dev, true, delay, link_up_timeout)) {
+ 		/* Did not train, no need to wait any further */
+-		pci_info(dev, "Data Link Layer Link Active not set in %d msec\n", delay);
++		if (extended)
++			pci_info(dev, "Data Link Layer Link Active not set in extended %u msec\n",
++				 link_up_timeout);
++		else
++			pci_info(dev, "Data Link Layer Link Active not set in %d msec\n", delay);
+ 		return -ENOTTY;
+ 	}
+ 
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index aee6a178a535..33de05d509e4 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -434,6 +434,7 @@ struct pci_dev {
+ 	unsigned int	no_bw_notif:1;	/* BW notifications may cause issues */
+ 	unsigned int	d3hot_delay;	/* D3hot->D0 transition time in ms */
+ 	unsigned int	d3cold_delay;	/* D3cold->D0 transition time in ms */
++	unsigned int	link_up_timeout; /* Link-up wait (ms), >5 GT/s ports */
+ 
+ 	u16		l1ss;		/* L1SS Capability pointer */
+ #ifdef CONFIG_PCIEASPM
 
 -- 
 2.43.0
