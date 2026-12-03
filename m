@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312722;
-	b=mfJvptH6jUjng9HhYTVVql5RCmXuNiVAOBON+feu9QRe1tGNl55T3S12g/Hpo6kTOJJx
-	 zIxE3wZDGPGugsXuX5nZNoJP9HbdaqOLF2vN10w4QL0wfD5iute8F0HaNfG95g8i+98Qu
-	 FLzRepfegqQfYfpsUDh1OiVnxsnu3QmAjufyNRGzA5jWYXivvBNgaONd405kgndik47Ek
-	 IKULPb/oPBWmMy3eGGZLOXoKP2ywXOrdtgGuXkSZybbYK3jMqZbTyJ/hTtipQ8tMrTNV7
-	 9Mtdfg2RYtywAPpuEVErFIZJAueeTG7SRki3ltl0B4LwgIbVJYYkGnV9XrAVDEEJ2Yw==
+	t=1796312725;
+	b=e6HlEGkvFw6i9m80a9X+pTT5litOhg3VoIEsfGR3WeWQDJLgah9hweY63f6cH1dm4SxD
+	 Kx/cu0zhNtr/G3RW17j/o0aU5cjtZ5bGKnNcJf6stD5sziHzKXF4J2N/lb/+pP+Oa4h2l
+	 9uY508AXxOYtyP80imtjc5v7zFjTCD9K6ORVFi1N9ZWtGbqxSsihkPpKa7RItnXH4056l
+	 bWohC1cm1ThCkdes/YQyplRZrZuwnxQLuQe9vgoNxDvrOpyOjSc7w1Qe8evMJvVzDhJKP
+	 8gPQfCXZ/xzELangrBRuXUronfoRD98FTGvwNjwALPOIyAgJ1f1caT8FJn1Vw7TuC7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312722;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Tested-by:
-	 Content-Transfer-Encoding;
-	bh=tycrH24XbSnfqhk0SFZrv7y01d7Pf9WzcCvarWniYK0=;
-	b=sCPdhmvncd9ArnrTQTy+O6/mCnc2ha1bsEb0pvUWiD5FdCfsCATVBTTW/mdtbcnaSZa6
-	 +qo12UtFwTdw3dyZ8aBz1Odvq0PHOn73OQ6taokC+IN9QpTujDL+yHvHa/JhsP5tjrzzs
-	 Zc6adj6khhCNQnt6DFGjzZqyrzenMTXXQVQkwi8eTxVs1cQQhJC0d0hOSdt3S6JrJ/Lss
-	 rHZXHlCEz9PaPddScpa0v5qSB0PGI95tqXi8nLKz3q5EOiTtqjqXYDUWtjDZs+aNW0isP
-	 HDKAbZxygEzxp6I/lbTejkpDaCPkM09X4icDW28XBQDPSzF+VSmoY9YYhTV5V4AUz8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312725;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xoMRWDOrq9stUnnG35a8LDdEbVOQ7yu5+y0Q7Cbk7AE=;
+	b=MzDbcPLYWaiO4d6fwwO6ZhTHmWU47o5Fy8qmlIGBYwEBm914ioLXmTZqw/zJGB4p2dEu
+	 LCyhY8yiPf7kNl5WQl6CAmnG3o1QPl/FXSN9fwq2JkH0Hg4/2mtRq8RhB8C3ET448FCT+
+	 +b6PBWi+siGSSPvsZn+pyVHnvW3hGG3k3pXAaKQO0lFV1BI4uHxSmlqHQyT0dQP5ZkhQl
+	 K3JTWZjO9ib8+7YLPLkSGtr83VOmoRrKqapy8exmFS8DZKeHQTQpF0RBBakzHEvClKipf
+	 aQX4oWdfTgeo4djEYpKYrrtbADxrvHi4pjLIDYLVwmaKN6IifeYq0DbTgYQr4rUWUnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=qMLJYVja;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJbAmrHu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0155A606A337
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0155A606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7578D606A322;
+	Thu,  3 Dec 2026 15:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=qMLJYVja
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796312713; bh=tycrH24XbSnfqhk0SFZrv7y01d7Pf9WzcCvarWniYK0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qMLJYVjar0INM9bxnXTYJY/7qKBSrPt5LoWP2h/Si8D0K3363iFNs9AR0A54ERE9K
-	 gFEXTOw38/PAcQDVF9MOpP6sMYyGjPCVLtDvVr0BiA7dSmP2ypKAo32oydLXdXm5oP
-	 ipv03jjhIsfqxcrUbBprqRx7RRdYSc3sTPK761DU=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id B4A902A0; Thu, 03 Dec 2026 23:45:10 +0800
-X-QQ-mid: xmsmtpt1796312710tk2egyhwx
-Message-ID: <tencent_7AE9551612F994263DDC0FB1F1891AF76B07@qq.com>
-X-QQ-XMAILINFO: NDiTMgVNbn1g7XyEA8Q222P2DH8d7agNv0PuxUt/gk/nSqR9A0197B/1qZnIsi
-	 6AkyjWXXUUgCQBNKdGmDRWpiPNI7Te9dcEunNZYzjXmEY8GJLOEknUwADMKFGAkhoN8gfGT3x8mJ
-	 TXPUPSm4ZZcwchps/KIp97xw4LaXm3++Zj+1VFE0inrXeeY7AFjGyVQDeMoHm5p8r9Gera9K6RaG
-	 R67VlYuk6wI0qkL6U88QdJjdC4DD7d3JSLfLa1zw0VFEqjxJWK7EDMoUECdtoSWaZtgdG9j5ylWv
-	 DHUCKduWqZRq9OGJYHYlTCuR1AWvGu7Dn3bwERgQfTimpeheeZAxwjj5lu75xqmAPaaJVN4QPnE2
-	 zyTdMkPxRB6W/mHl7fe10BoU5zfzJdkDxG4gPKMSIcXtdgj2t47M2Wyb5g5XoH8s3w4Z2+U1lYcW
-	 Jhz7frcK6pVitfhIxfg67bI/lJ+tZ9uH5g+c0dnKXRDnA8XXdf3k1H8iqvmN6Pmgu+3M6CKnlFAK
-	 0A66XXDp8XjALSh7y/ZBWWWDr5IlSnLMWC3Pv5ApyZf8m1zhRHpGoa/8iQcgOrd/oIRgZXAEHHan
-	 YpPHKHKDE/kh97Wa6rJRDPA1JztNsoW/DnJff+5nYaCslWa4nSnLUIRyXWf+A7KEB1FYkHJb1MP8
-	 nhE9ZyFf3a8dSr64w/kaO6vdRJ7UHAFZzn3lPH7bdJ+e7WfzHx5bypOK067PsH0scokv6WlaRIEM
-	 yMEGoE4HJRnE5NXsAUB0VtArFbr0PGXnaTp9kfXYBPNY0M08kkzP2j4hqyKlQ1FSNh6Qiq3GOLWl
-	 pojcH6Tt5jxjS5uE9O1cnQahb5squaTQ24DsA26HKI34qdc/gkrzfXeD5m/0NFflWVHXe8azBijz
-	 Hu6b+Zq64SFncFFaBW+uT/4nlFQpvo7m9F9liPZ5fhWNqTttipFSLot5N7VdbrGmH4W6P47aIPUY
-	 Etz+ssNpSoaaIxApWo6fxKWzOqvaeqrISfDrMXL2C3qP5Py087bEC9fCUfMnFUjyGFL9ZuzoQyp1
-	 +NyZ3SDnc4KopjNH5oZ9rgofam1rts/nYfWFihYwLCpEUqyV5l9xTWNoRwN74=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Shuai Liu <847807867@qq.com>
-To: chenaibing@cmss.chinamobile.com
-Cc: almaz.alexandrovich@paragon-software.com,
-	ntfs3@lists.linux.dev,
-	syzbot+7f14bc1da1f4da6518e5@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ntfs3: avoid freeing the primary MFT record during attribute list removal
-Date: Thu,  3 Dec 2026 23:45:10 +0800
-X-OQ-MSGID: <20261203154510.620238-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261114153319.658-1-chenaibing@cmss.chinamobile.com>
-References: <20261114153319.658-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJbAmrHu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0A81F0089B;
+	Thu,  3 Dec 2026 15:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312725;
+	bh=xoMRWDOrq9stUnnG35a8LDdEbVOQ7yu5+y0Q7Cbk7AE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XJbAmrHuGkRAHzW+tox0k1cM1Khk/rPzkfWnGOcLgPKQO5kMljRBs05j4bx8RhFrE
+	 7SJdV+oCbwIvaz38+nT6tZ4icP2SkK2reYpg1YljKomqvHkQl5qThMHPIbzEj11wY2
+	 VMLS3tlQX2RLRNw/uCGe6ocrLhIPKNIqu3w5TVOAolipYUk1Wekz37Z4Oe5/LajXzC
+	 Q0wFCiRsHkfFThTnuTxuRPGeEHWLrBfhnMyjyLIuOZakvitc7z1ABb/2KWOP+k/FcQ
+	 J0JxrAG56XhWkBfz6IVRLDVv7ETIP24d9i8YYhQusaV34X+4Z/4qJnUGfaA7C/ouaH
+	 pPgXHDPP88Ovg==
+Message-ID: <sashiko-outbox-248143@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 08/39] sched/deadline: Keep the deadline of a
+ departed constrained task
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <65864008a1fdbd111bd0612860a4ccad3f4c7a75.1796296313.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <65864008a1fdbd111bd0612860a4ccad3f4c7a75.1796296313.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:45:24 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,37 +60,226 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Tested-by: Shuai Liu <847807867@qq.com>
-Content-Transfer-Encoding: 8bit
 
-Hi Aibing,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] sched/deadline: switched_from_dl() wipes preserved deadline of
+  queued task
+- [Medium] sched/deadline: non-idempotent dl_release_params() wipes
+  preserved deadline
+- [Medium] sched/deadline: preserved deadline breaks PI boost in
+  update_dl_entity()
+- [Medium] sched/deadline: dl_release_params() retains stale deadline
+  across reentry
+- [Medium] sched/deadline: dl_release_params() leaves future deadline
+  with zero runtime
+- [Medium] sched/deadline: dl_release_params() keeps replenished
+  next-period deadline
+--
 
-I verified this patch against the syzbot report [1] on top of master
-commit d06ce6f1eb5ee, using the syzbot kernel configuration
-(CONFIG_KASAN=y with KASAN_INLINE, CONFIG_PROVE_LOCKING=y) and the
-syzbot C reproducer running in QEMU.
+commit 6e0cda7a366c85d079b40022ecc95931ec1d4f8d
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Baseline (unpatched), reproduced twice:
+sched/deadline: Keep the deadline of a departed constrained task
 
-  BUG: KASAN: slab-use-after-free in ntfs_read_hdr+0xa1f/0xb70
-  Freed by task ...:
-   kfree
-   ni_write_inode            <- inlined ni_try_remove_attr_list()
-   __writeback_single_inode
-   write_inode_now
-   ntfs_file_fsync
+This patch introduces dl_release_params() and calls it from
+task_non_contending() and inactive_task_timer() in place of
+__dl_clear_params() so that a departed constrained SCHED_DEADLINE task
+keeps its deadline after its bandwidth is released.
 
-which matches the syzbot report: the free comes from the error path of
-ni_try_remove_attr_list() during writeback while ntfs_readdir() walks
-the root index header with ni_lock already dropped (7a5aa6c45072).
+Link: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.r=
+emote.csb/
 
-With this patch applied, two consecutive runs of the reproducer are
-clean: the error path still executes (restore path reached), the
-primary record buffer stays alive, and no KASAN report appears.
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index c88cac6bc5fe7..422a8120454a3 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
 
-Thanks,
-Shuai Liu
+[ ... ]
 
-[1] https://syzkaller.appspot.com/bug?extid=7f14bc1da1f4da6518e5
+> @@ -2341,7 +2342,7 @@ static enum hrtimer_restart inactive_task_timer(str=
+uct hrtimer *timer)
+>  		raw_spin_lock(&dl_b->lock);
+>  		__dl_sub(dl_b, p->dl.dl_bw, dl_bw_cpus(task_cpu(p)));
+>  		raw_spin_unlock(&dl_b->lock);
+> -		__dl_clear_params(dl_se);
+> +		dl_release_params(dl_se);
+> =20
+>  		goto unlock;
+>  	}
 
+[Severity: Medium]
+Can a race between inactive_task_timer() and task_non_contending() call
+dl_release_params() twice and wipe the preserved deadline?
+
+CPU0                              CPU1
+inactive_task_timer()
+  (waits on task_rq_lock)
+                                  switched_to_dl()
+                                    cancel_inactive_timer() -> -1
+                                  switched_from_dl()
+                                    task_non_contending(&p->dl, false)
+                                      hrtimer_active() is true
+                                      dl_release_params(dl_se)
+                                        (zeroes dl_deadline/dl_period,
+                                         keeps deadline)
+                                    task_rq_unlock()
+  task_rq_lock()
+  !dl_task(p) is true
+  dl_release_params(dl_se)        <-- wipes deadline to 0
+
+On the second call, dl_deadline and dl_period are both 0, so
+dl_is_implicit(dl_se) evaluates to true and __dl_clear_params() overwrites
+the preserved deadline with 0.  If the task re-enters SCHED_DEADLINE before
+its next period, it bypasses dl_check_constrained_dl() throttling and can
+exceed its reserved bandwidth.
+
+Returning early when !dl_se->dl_runtime in dl_release_params() or
+inactive_task_timer() would keep parameter release idempotent.
+
+[Severity: Medium]
+When a throttled constrained task leaves SCHED_DEADLINE with an overrun,
+does inactive_task_timer() preserve the replenished next-period deadline
+with zero runtime?
+
+When dl_se->runtime < 0, dl_time_to_zerolag() places the 0-lag time strictly
+after dl_next_period(dl_se).  At dl_next_period(dl_se), dl_task_timer()
+fires first and calls replenish_dl_entity(), advancing dl_se->deadline into
+the next period.
+
+When inactive_task_timer() then runs at the 0-lag time, dl_release_params()
+clears dl_se->runtime to 0 while keeping that next-period deadline.  If the
+task re-enters SCHED_DEADLINE during that next period after already waiting
+out its previous period and overrun, it has zero runtime and is throttled
+for an entire extra period.
+
+[ ... ]
+
+> @@ -3682,7 +3683,8 @@ static void switched_from_dl(struct rq *rq, struct =
+task_struct *p)
+>  	 * the "inactive timer" fires, it can continue to consume its current
+>  	 * runtime using its current deadline. If it stays outside of
+>  	 * SCHED_DEADLINE until the 0-lag time passes, inactive_task_timer()
+> -	 * will reset the task parameters.
+> +	 * will reset the task parameters. A constrained task keeps its
+> +	 * deadline: see dl_release_params().
+>  	 */
+>  	if (task_on_rq_queued(p) && p->dl.dl_runtime)
+>  		task_non_contending(&p->dl, false);
+
+[Severity: High]
+Does switched_from_dl() immediately wipe the deadline that
+dl_release_params() just preserved for a queued constrained task?
+
+When a queued constrained task leaves SCHED_DEADLINE after its 0-lag time
+has passed, task_non_contending(&p->dl, false) calls dl_release_params(),
+which zeroes p->dl.dl_runtime while keeping p->dl.deadline.  The block
+right below then sees !p->dl.dl_runtime and clears p->dl.deadline back to 0:
+
+kernel/sched/deadline.c:switched_from_dl() {
+	...
+	if (task_on_rq_queued(p) && p->dl.dl_runtime)
+		task_non_contending(&p->dl, false);
+	...
+	if (!p->dl.dl_runtime) {
+		p->dl.deadline =3D 0;
+		p->dl.runtime =3D 0;
+	}
+}
+
+Without its deadline, re-entering SCHED_DEADLINE before the next period
+immediately starts a new period with full runtime, allowing the task to
+exceed its reserved bandwidth.  Moving the !p->dl.dl_runtime reset for
+PI-boosted tasks above task_non_contending() would avoid wiping it.
+
+[ ... ]
+
+> @@ -4155,6 +4157,29 @@ static void __dl_clear_params(struct sched_dl_enti=
+ty *dl_se)
+>  	dl_se->dl_bw_oncpu		=3D 0;
+>  }
+> =20
+> +/*
+> + * Clear the parameters of a task which left the class, once its
+> + * bandwidth is released. A task with a constrained deadline keeps its
+> + * deadline. Leaving the class and coming back before its next period
+> + * then gives it no new runtime. Back in the class, it waits for that
+> + * period, as a task asleep in the class does:
+> + * - between its deadline and its next period, dl_check_constrained_dl()
+> + *   throttles it;
+> + * - before its deadline, it has no runtime left.
+> + *
+> + * An implicit deadline task keeps nothing. In the class too, a wakeup
+> + * after its 0-lag time starts a new period.
+> + */
+> +static void dl_release_params(struct sched_dl_entity *dl_se)
+> +{
+> +	u64 deadline =3D dl_se->deadline;
+> +	bool constrained =3D !dl_is_implicit(dl_se);
+> +
+> +	__dl_clear_params(dl_se);
+> +	if (constrained)
+> +		dl_se->deadline =3D deadline;
+> +}
+
+[Severity: Medium]
+Can keeping a future dl_se->deadline with runtime =3D=3D 0 break priority
+inheritance when the departed task is later boosted while asleep?
+
+For a constrained task whose 0-lag time precedes its absolute deadline,
+dl_release_params() leaves a non-DL task with dl_runtime =3D=3D 0, runtime =
+=3D=3D 0,
+and a future dl_se->deadline.  If a short-deadline waiter boosts the task
+while it is asleep, rt_mutex_setprio() sets pi_se and ENQUEUE_REPLENISH,
+but sched_change_end() skips the enqueue because the task is not queued.
+
+When the task wakes up before its preserved deadline, update_dl_entity()
+sees dl_time_before(dl_se->deadline, rq_clock(rq)) is false and
+dl_entity_overflow() is false (because runtime =3D=3D 0 makes left =3D=3D 0=
+).  It
+skips replenish_dl_new_period() and enqueues the boosted task onto dl_rq
+with its stale future deadline and zero runtime instead of the donor's
+earlier deadline, causing priority inversion and deadline misses for the
+donor.
+
+[Severity: Medium]
+Does retaining dl_se->deadline indefinitely without clearing it on re-entry
+corrupt period calculations when the task returns with a longer dl_period?
+
+Nothing clears the preserved deadline after the old period expires, and
+__setparam_dl() installs new dl_deadline and dl_period values without
+resetting it.  If a task that ran a short constrained period (such as 10ms)
+re-enters seconds later with a longer dl_period (such as 4000ms),
+dl_next_period() combines the stale deadline with the new dl_period and
+produces a timestamp still in the future.
+
+On wakeup, dl_check_constrained_dl() then spuriously throttles the task for
+up to the new dl_period even though its old period ended seconds earlier.
+If the task instead re-enters asleep and switches back to SCHED_OTHER
+without running, dl_time_to_zerolag() sees the future dl_next_period(),
+arms inactive_timer, and pins the newly admitted bandwidth in total_bw.
+
+[Severity: Medium]
+When a departed constrained task re-enters SCHED_DEADLINE before its
+preserved future deadline, does runtime =3D=3D 0 let it run unbudgeted and
+trigger spurious overruns?
+
+If the task's 0-lag time passed before dl_se->deadline (for example, 10ms
+runtime, 50ms deadline, 100ms period after running 1ms gives a 0-lag time
+of 10ms), dl_release_params() leaves a future deadline with runtime =3D=3D 0
+and dl_throttled =3D=3D 0.  Re-entering SCHED_DEADLINE before that deadline
+skips both dl_check_constrained_dl() and update_dl_entity(), so
+enqueue_dl_entity() queues the task unthrottled with zero runtime.
+
+When scheduled, the task executes unbudgeted until the next tick or hrtick,
+accumulates negative runtime debt in update_curr_dl_se(), and spuriously
+sets dl_overrun (delivering SIGXCPU under SCHED_FLAG_DL_OVERRUN).  Even
+with the zero-runtime throttling added later in commit "sched/deadline:
+Keep the debt of a task across a change of parameters", re-entering with a
+shorter period where dl_next_period(dl_se) <=3D rq_clock < dl_se->deadline
+still clears dl_throttled without replenishing when start_dl_timer()
+returns 0 and enqueues the task with zero runtime.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
+t.mathieu.desnoyers@efficios.com?part=3D8
