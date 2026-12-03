@@ -1,101 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315664;
-	b=shOQmfnKVCWpfo3GCOoQ9MHIaszgSbHkzf3FpgU6pMHWkRgoYB4+7L35999tRjnjpi9C
-	 1t5zfZ/D5cEB0e/LqwabQSHAeMoabwZMZ0u4hfevdvX9G0tGbjIMeVuh6o3k3SZqbzk/7
-	 rNPpNwnWGMSCaebmBmJeTwXPY+iBkIcw9z6MrlK+CUHFg12rMiQy6FnqMMjv7vHcNTNud
-	 8/r7/CU9naOR5tcdguxl7gPMVlOiP0/NeLCmHeR4EnNCbnuKX2tCUrqp9KJ72U6HDeRn5
-	 OtMS5KLuyQUlmnvXjNNstr6dcBrw0fyw4l0nTzuANHqlcB4reSsaXb5dxVIOGjIgZlQ==
+	t=1796315683;
+	b=kQlQ1uWeiuaLgyZVPRxsVsfNjQJLjpWOqKx9MWoqEWgyVMDMAX5Lqi2LoERUFD3smJx6
+	 DoUsYsuy4pa6v1wc1o9TrvbnMMl7gMj+hNJyO1IrX5VgeC5rJRA88dCsiMYo1jdY7ts3P
+	 BaUcyr2379tpfWIaFoGNtD+t/MWfEz7NMMn6GiuS4VVF1YBR61tq+pPuiutQneCp9r7qS
+	 YVtsfPOarurltir2QLC5PdBCesz6TbQX6aJhysc7rGdwd/fVBFa7VAEWkSAQhp6Cj1ud5
+	 fq3VyrC8LciEv6L3zE9VBWezCB7unwnoiPNI4QvtNDsFv/Xl/8loyG6dSIq8Qw0VBYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
-	b=J087ydcUW917Wh8Mwf+zibgwx1tyJBks0WcB5zogHy5HazhMkYgm3wWNu3OR9pD8o2GR
-	 wNm5KtMmvLvK3JWpV+8D8/oVsZUR6snJXel7NSQl5DcKcUv6TV69SnsL3zfADT4KUt8np
-	 kNEYQ2ksPI4qNTL6y2TTI0KJdx7TEVkHxD+FTcrUX7EjaqjQkySRTjWoi8o3Nr6PtppDR
-	 f0X/a0BLrri2XU3DE6ke6G99eLESM3eX9GbM9T59yQCus70MJJ3rdgvmtuud5BfpOvbie
-	 yxlTdeOjR8F0DkGc1e6EvEhpL7savV7E1ZquBnxblPHhnGKRd2B45c819YAO13MCszA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315683;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=1HwyMNSrSKE0dbcvjQLk1PwSS8dmzV1WSyJ5Ouax9F8=;
+	b=RAUQ7qTRwU8CO7Pt3GP/GDo4UdYHMCZuLrh/mp3snQkwScex2cZvb00avNdxfPAbWu19
+	 L6et9MVpIhsGPtvyfOq3M35/j5evIGY1mtRbENSrKIAxMPM3BO2U40C1tJEs0AEknwr3b
+	 gMho+eYMz4fp0groPtYkp2r99yL2Ek8GG5ijPbmvM0AJJ4WcM+Qf5dF3lzDvRBeaAkSgf
+	 RJwFC3v9UOquwbN2DsifJohMi9VbqxqSWX7w8JEfk5NpvFxxz/MkHcc/uE0iX49EVPGE/
+	 mLF6QWuDaOBnluwCKeat3aeQ8jHCLt2E/1qrlub/mSshABa3WgFe2LUJsT5d+djUoUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY1SzC81;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0Rqq3Zd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12643606A339
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12643606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39C2606A32C;
+	Thu,  3 Dec 2026 16:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY1SzC81
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b589050416so8188925c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:34:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315663; x=1796920463; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
-        b=vY1SzC81tlZ//9jzAYXg6QEUdE8MtOl3o+x6XCUdtl4cBZxd/JDb2NVtAk3e4y3W4z
-         6VOS6Q8BPSULpkT2Vx10LwJttN5PDTGrKTyjitkmRo9RBVKk5ncQh1dBPXZgSVkHfUh5
-         fZ2voDqTYkInMuRE2/v4nOOnbsNqcStCUxT7hF70ZC64KhD6BGKZDsJFdnuwW6POeQ1o
-         NDqWcFcv5Run+2Ryp5RG97ULAWgEWLD+h8swQwkBjsLBNofKxofzKcPytsTaDgHUxl1H
-         nA0cxMfGSfpsJpVj5KvfLGSscXMEkqaNlqiXjKf7PBxb0oQ9s/+kYom0vDOo/FXLnAxF
-         z29g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315663; x=1796920463;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
-        b=LFiBdKjnQYH8YaSeU5tJopfX3nNPC8/ZpYqyak1wWK8mVQT49IAMefk+orDAg6g15m
-         Jbsk6PK8ZWzlQ4NCqpOtS7kkJpvEB6gj0ZEnTH72Z3ONqZ9WVmkY1Fe7Y3nXJFolJa8l
-         zZRNqkGiwKxoObIbp2rnJREt8BATMsY2xwvLihMdRki+we3Sva5ccGIykSWbTbs1EUE5
-         MIYcAt1PLG9Ye2fSEkFL7LT/0Lee3pmCuGeU+ljmgsjemUIb2D6LYk5z/oLkivyUm9G7
-         F3AOTMNyquBs8+4TINPrtZIUt5QTBazvIUsCCbPMCTxmi1YDAn+rMoxk1QNnJaGB1yoQ
-         fdxw==
-X-Forwarded-Encrypted: i=1; AL+hErHclte6opBJ20J8KcFrKRyf8FmwuBhq2rDkbLqwaj2VbkhVmrF02+7R0NMmAtjWwZQalrehLEn5Gnj9hsA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9umewRuc6fw0hFk2m/P1MAwqpREcqSLmpURhrqIAk48rb5aHJI
-	T6x0IZCFJBRu+fXKoSPzdEBcGOrKj+gIlMtAOxQol6SwDapKbi6ve9Bw
-X-Gm-Gg: AZFdTZcA3rVptcpgzNCkeBKyfx9OYEmEYQDrMeEf92WktXvL1Rr7ugSiJYomrs/0prQ
-	YxuQHq6UxWdmOvFOEUyTmpkbkbl/0tOgHdOn4EuKht7qoOxae0xFB8KSt1nDZ8Nin9TZcVcOliK
-	t0nURp/KxXQ+YMiOQMceXPsQHflu7QsuM8GXJejVTBttlTDXp/Mv0Q0Cd4/DW/Ypvh1kN3Ys0ra
-	IYrVkYLorUEKO624qG3FdcqMCy3/5CO8LK5gEEmEvKxT2xg4K6s5QYhNTx8ZbODQRwhgUEhkLcW
-	Bzs4gkS/7fXMIwrRB9arcUgY6u7nRazxH5+MImuNnZ4IS7ixyKxxcoR2QS2aevF/YQgK+MRbtxf
-	wLyStlt6zk1VBugvZ1mT/kL1ycef26eNjJ8y8EJBtBqa8a7S85sS9sXGOglCqARnMx1q8P/KMtY
-	griFVR2vdOsbMIFebPy30YhXpOJm36vkUd3mEwbsoYYfTFP7wk9sBeKdpI57xrX1U1/CxvSjchX
-	NPyFCmC3KXC7jR1uD0lijVW3STIyZaI7ZiJXJpxj8k0DJTlMDv8+aVU2E2zryWFDBuXQS07RI+a
-	g2IvH5w0lAMcdjxW
-X-Received: by 2002:a05:7022:3a8c:b0:1b5:3490:d715 with SMTP id a92af1059eb24-1b55691e0camr42514959c88.34.1796315663131;
-        Thu, 03 Dec 2026 08:34:23 -0800 (PST)
-Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm95469607c88.11.2026.12.03.08.34.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:34:22 -0800 (PST)
-Date: Thu, 03 Dec 2026 08:34:22 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Rustam Mustafin <rmustafin@cloudlinux.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Christian Hopps <chopps@labn.net>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
- frame's own socket
-In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
-References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
-Message-ID: <179607493115.673138.3309220324418518327@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0Rqq3Zd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446F81F000C1;
+	Thu,  3 Dec 2026 16:34:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796315683;
+	bh=1HwyMNSrSKE0dbcvjQLk1PwSS8dmzV1WSyJ5Ouax9F8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=I0Rqq3ZdGOPtXKARWCPVwS9OPvatI+CkfaETpf/79dqTW/2LXEw376ICzSrARWRxh
+	 ztpXbULri2e+8TDBnD7x9llkR8lJ8bFzjKnw2uvl38UyP8GeDRUnAmCiyn+LBCf8Vo
+	 +5MR4pso1QDDyGeHOhiY+KklECgZX1yDrTCkv7yGTplRQCpd/6k5pHyaSbe+ICHGzl
+	 Zk2sXyjATcbX+K6f5tjEgrpcMn7yXyXmlqkbXfhGliVlbgZopLmxZArpYCktz1LAKR
+	 UazgCTGShu8xwcuAP1FK6/kmTFMo9Ao5Su4tyQYZ+Gy+Qct2CnvGbXF/SY3noGY6nM
+	 Sbb/rOUUQ40IA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,15 +49,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] ASoC: es8316: fix MCLK_DIV clearing and 20dB mic boost
+ routing
+From: Mark Brown <broonie@kernel.org>
+To: Harry Bit <idleassetsd@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Daniel Drake <drake@endlessm.com>, 
+ Katsuhiro Suzuki <katsuhiro@katsuster.net>, 
+ Matteo Martelli <matteomartelli3@gmail.com>, 
+ Binbin Zhou <zhoubinbin@loongson.cn>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261128034210.746029-1-idleassetsd@gmail.com>
+References: <20261128034210.746029-1-idleassetsd@gmail.com>
+Date: Thu, 03 Dec 2026 16:34:38 +0000
+Message-Id: <179631567854.72655.8284459888803499467.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=341; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=DbbR7ayhce2Qb9ib7Rc24GeqgJmvzBEczXddFjCy3Hc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFZ8knyyt0bEtmFHlk9KNT7KGAQnEl59yZMo8TW3+rf
+ mOaM1+ko5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABM5co3hn/b/rlubdLhC2f35
+ VoW9vy38t+nwQzZ+wbNWHkIyZUssyhkZpokFqr4N6midX77q6Uc1j2ztJMui5kvHM9OUty2JUa9
+ nAwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, Nov 27, 2026 at 09:25:50PM +0700, Rustam Mustafin wrote:
-> iptfs_is_too_big() calls xfrm_local_error() when its sk argument is set,
-> but xfrm_local_error() reports to skb->sk and dereferences it.
+> Clear ES8316_CLKMGR_CLKSW_MCLK_DIV when switching from a halved MCLK
+> back to an unhalved MCLK rate, and wire the missing 20 dB microphone
+> boost Differential Mux DAPM routes for MIC1 and MIC2.
 
-I hit the same oops independently and sent it to Steffen and Herbert
-privately on 2026-11-18, with a patch that checked skb->sk in
-xfrm_local_error() instead. My reproducer, an unowned skb on an IP-TFS
-SA with dont-frag, oopses in xfrm_local_error() on v7.4-rc5 and runs
-clean with this patch, so please take this one rather than mine.
+As covered in submitting-patches.rst this should have been two separate
+patches, one per issue.
 
-Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+-- 
+Mark Brown <broonie@kernel.org>
