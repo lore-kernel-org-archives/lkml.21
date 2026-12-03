@@ -1,111 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302801;
-	b=cnDP/ZbSveZM5ajGTxyLpKoQ27WSXOV9rN1wh508KOtnaDBsaTUujQWIhI+gf2jqdwvg
-	 g88wnVc3/w0hnR3lEnFKg2J2DShw0NpTnfBMFQod6bL+ZUn/7Tvnvw5F6svcGbocdVCpo
-	 kDuqMxAEuQFEseB34afhE6YkAawiAaBW5t4eish0OHYny7FSETb8ne31cddfFgYfMPQpS
-	 vE7ssvx1VUR1BQdgJ43/D0GZfQTW5DiT1ljduDWoV+bwfbp6IW9S1MeWFslidoQ4iVHNJ
-	 h4SJqUKDzMJkm9/x3LcQMxWPTzUCftRZDlUTCVCHoF+Esu5j8o/InWGy4ekDfz4QLxg==
+	t=1796302802;
+	b=Paxr1gYNirWXZPLusD/GyiECOuSIVeKWTgw/KPyyMCsQCwPTMn1HVP1ScRCEbUL+J8rK
+	 c56Ys0bGZ4bTSgWS66BE2BF8ZAgQbkS9Qs6fspL85UAfBqBeI0j5i/d0QcKUoD/AjdML5
+	 UQkmkR3YQzmuXGjRJjg2ZQyIvFhMDTsyYbPJ9qHsnqhgGRcxI4TWJou7cSVsXXO3OzqQx
+	 U5ryprMt6DsbUKKCEdmUmTZn3gmdc0gckLEIy4UpJVcrOTATuuj8MVa/6I/038ajhl65k
+	 JyaKpbfmdkt4g3M1l/rOUPO3d1H2Vbg49vNoSmsWcc8SjweOMgirT8CY72pIN5ZUiRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302801;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Jlf4/MpU89BU6CGBJyStYztp4hzY/ngSvqcimvVhyC0=;
-	b=VF8JBFPKwlBBnkFT4hgB01GHI589l9ea6XnXwcDblLbwQhut2jDgREvJkbPY0YYOLVgs
-	 7esfqaOPXFbMk85veThtJYrEaRp8zw1MXOyI4DAHQv2XxhzxUrwL7pZBuq3rlQ6cQ3n0K
-	 q8ZQP57LO8FLQtr+WTcabAmi/xQR1pof3suqv5nk5pLNaVEd0ryZkh3whvEQ0ePG4EKKN
-	 OZoZnHiVXEQT1dTDW8KxTN41iUu6N+9oGX7otP5w3r9J78DvPXIr/tygDmqtmiJ7v2Qgw
-	 yXvpX/Oo23V/fZ85z2G6TlZPHl/3u82B0VVykDruadWrdBgfvqJZ9Obr8ZY2ma+2kQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302802;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=y76DtkQU87RW5Jm0rtuSdsXudhZc62fvADer6XJZK3A=;
+	b=v/E8z/p4MANqwS5dgQzBtOeHwDoTWt+Vubga7cPUqHs/DI471AscZrhu+DKyJR4IfeCn
+	 3aHPPD1frXTD34Outjr3safvg2SQWmATQTOkfbpTWROPyeZndR53DHGWAcd1u0PPM4dkb
+	 KyJKG6IBSsc0B/CnLoMmN7V4ZwFeY8CH3KJCDPT4NFMplbqipqABJ2q9T/h9ISmmO1jut
+	 8aMgvgV/ccBbH6iiNhuz24Lb7CyiIkW49J76frLiV4gi8S2aiIolxojPF/spvibnQqK15
+	 tlWfzQZIVL5zgq+R8Vd/U6QAqq8FVZ+b8tGfBQMbjF1EAKuxCqNLMY//Cen3Ud68UyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZkPrUoU4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A+5XQo+C;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WW4LzWR/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345CF606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345CF606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DC6606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZkPrUoU4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A+5XQo+C
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGOET1684259
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 12:59:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Jlf4/MpU89BU6CGBJyStYztp4hzY/ngSvqcimvVhyC0=; b=ZkPrUoU4XSlVOjK0
-	MqzpP2Z4MFycaXnzabSQYdi+b+XqUmBIp5p76XKomEvq4y2KWFKJIop5NTAEnJQN
-	nBupbsdiY8niL74wEr4D9VLQLhW6PN+SQwh1bN1dFqWP1u6S5SJnXqaaEE1VO1eL
-	hVvq+nO4qJDMIEUOhM1TIOQRyTBBsx3lH7ccatI2kzIEw31b/KYBl/Cy1Y2Kh1tH
-	PY96DrPNehERl3ITt5xFlVIUVn+EjO4q0oTvtfrTGYuV8yMcAdrtAx10fdgRmVgF
-	xk7HVFOkl/y7YnPx6Lzsr4c/kFY639viaeTlpCm6aarHPOFT+gKHGtlTiuMuqcwN
-	Z2I1Yw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6durns6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:59:57 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55c4997063aso37632001cf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:59:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796302797; x=1796907597; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jlf4/MpU89BU6CGBJyStYztp4hzY/ngSvqcimvVhyC0=;
-        b=A+5XQo+C9anTl0EFhwv/YT6XY6NxIKa6JxV7ArLvZGjKKLpXt7Lk2dIkwZ4d+PtcbP
-         tR2UvvVo3hKdRoSSB7AKIWc1J3l9xu8m5DmdpIJZImYyen2mYGVXfwGM0mM0OMMJU+sL
-         j7kBMC+WKWHcZvlNXv5OpWOxVDJaXLYZ857MexJefwmUOmMtemqlZj9Pc2znMkuROfia
-         z+5wvEqG2+JbyXVDh/ix3Mamc57Hawio3eG/lE8sqFENdfphhzuaDjt5Lokn8vP5ya13
-         N2wC1RiYmF+jJJQx7xO8DymTB8hUedIxGG8fWZbKan5RzYS1N7Fa3emgu9OnqkZL73+2
-         K4wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302797; x=1796907597;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Jlf4/MpU89BU6CGBJyStYztp4hzY/ngSvqcimvVhyC0=;
-        b=dMIKsVYbkxfcm/uC29CscUf/4qPMAqZlcrqE1LZxUNI9Jqci9Ib2a9M6FTKYmBT75H
-         vBnvr6vBq24sltBBsj3qQOMHSGUfk4455YLubYz1I0hweahNpBZwZxaxp3k8stUEDssz
-         uePM3ckgtzKjDazmE91NnjrmvUdrmq78xhYwM6rfVxrHwRLSONpNQoPj9+aXOfqBkhxf
-         fAZMtK8ZOss22pEcFQisq1gnAC/WbWbpPQ9uIaaWtV51prJz13rL3w6QseS7emyrZMB7
-         b42iOiMXb07MRnOJ4IicgTFALuN9lg/s2kX8cf1YmQDWaHkp+Wqqz/5bo8X77LpCjJ80
-         XBOA==
-X-Forwarded-Encrypted: i=1; AL+hErH0P3yJlHNfm/gABpFUQdm9HHeyjmFOb3qUlzSIRobSOr1ICwSoz8g6QJ0Jtka4ckDEI1iO7dSUfzFUUGM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+t4CEftePdwODVnBlQOd1ANUzMPfVlNC5/JRr1WJIw8T6VtbLF
-	o7QqNoKPSdamkji5+g3Wnhzd/JDYLcQePM27PCwUdjCm0hgaz1JS81M3FhNIXm4vQdyb9UG3W6U
-	yhVpKn80FsnMMLPMVkDH1ri0xHXHpUMG5zq+SsVGkcFZErHXFXBvmMxJY5MirGqp8xn0=
-X-Gm-Gg: AZFdTZetJzFqZIq2vYg6gfP9E6IJ3k7aDgiv4LIh1bE8dps+cl0EXzYbDhrD0mdNSD4
-	5GYteDcFBAA1L7PHh8L5yEgD+nqqJBpKrOBXKFUUqiu83lCPzCyaiJSYH6pmXfsq+fGwB3t3vUu
-	AGEW+bz1PLjmMMf39djkFLT9LNZr7NOZpg5ZyQxOKGDxRAFJZDw7svwDHKE1gREZyfDHlEGp5o5
-	+BBUYNoBHGcebgnqz/Q456UVqndOUb4rzDikfoFpuF7N6StjdHv7P+RpcMV8kyig33/Sy2AkBt/
-	k4KT39XVZ+odyePc8fIWtFcWKENlhePFOvuAdg4SP5inkorsKtHdRKXJ+qYhd13pQcdY3L5lt7l
-	MB+xsHqXgtDE4bJa1uoOPMp75bdkXtQ1dSchA39vPxNqK0MTwSKPs9GHLJu9e8jDl9S+uwA==
-X-Received: by 2002:a05:622a:6f1c:10b0:54c:f895:e4b4 with SMTP id d75a77b69052e-55e2a7af03emr21303351cf.1.1796302797403;
-        Thu, 03 Dec 2026 04:59:57 -0800 (PST)
-X-Received: by 2002:a05:622a:6f1c:10b0:54c:f895:e4b4 with SMTP id d75a77b69052e-55e2a7af03emr21303141cf.1.1796302796977;
-        Thu, 03 Dec 2026 04:59:56 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51f086ac2dsm539285766b.52.2026.12.03.04.59.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:59:55 -0800 (PST)
-Message-ID: <2d9225dc-161e-4efd-b8f8-0ce33c5c0137@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 13:59:53 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW4LzWR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794A1F000C1;
+	Thu,  3 Dec 2026 12:59:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796302801;
+	bh=y76DtkQU87RW5Jm0rtuSdsXudhZc62fvADer6XJZK3A=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WW4LzWR/MAsUbvZAaJD9RFqSZ9D72Y/buRMdAq1DsxvTKF1ZAtk7E+7i76AfSGViu
+	 2k21Q/moHa5aqTblw2oj5zrAjaHr9d9OVSMd98Er9BxT9yJIaEBu6TLGKbz4SAn3Bx
+	 ZqT1YUNLTyPUQvQBksMyPCeW/i8FKlAGzhjbQS66Jsg6piJ+JoaHJAXzCgK+Y6Jkhx
+	 NSpPSp1JR0v5P3Eq4s24y9tWt2DiB5U/ejxEuqoslLcNB4WYCS/1VbAKqJHMiVjeTF
+	 w9juN9wtKwiwceGbON2KkquZ7H2iuwIK4BdS6epJ+EBe4gaWFsBdIceEc/vfxF6Cju
+	 vh1K7jDzF/9fQ==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Samiullah Khawaja <skhawaja@google.com>,  Pratyush Yadav
+ <pratyush@kernel.org>,  Tarun Sahu <tarunsahu@google.com>,  Pasha Tatashin
+ <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,  Alexander
+ Graf <graf@amazon.com>,  "Andersen, Tycho" <Tycho.Andersen@amd.com>,
+  Anthony Yznaga <anthony.yznaga@oracle.com>,  Baolu Lu
+ <baolu.lu@linux.intel.com>,  David Hildenbrand <david@kernel.org>,  David
+ Matlack <dmatlack@google.com>,  "Heyne, Maximillian" <mheyne@amazon.de>,
+  James Gowans <jgowans@amazon.com>,  Jason Gunthorpe <jgg@nvidia.com>,
+  Pankaj Gupta <pankaj.gupta.linux@gmail.com>,  Praveen Kumar
+ <kpraveen.lkml@gmail.com>,  Sagi Shahar <sagis@google.com>,  Vipin Sharma
+ <vipinsh@google.com>,  Vishal Annapurve <vannapurve@google.com>,
+  "Woodhouse, David" <dwmw@amazon.co.uk>,  Luca Boccassi
+ <luca.boccassi@gmail.com>,  Jork Loeser <jloeser@linux.microsoft.com>,
+  Chenghao Duan <duanchenghao@kylinos.cn>,  Zhu Yanjun
+ <yanjun.zhu@linux.dev>,  Sourabh Jain <sourabhjain@linux.ibm.com>,
+  linux-mm@kvack.org,  kexec@lists.infradead.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: KHO bootmem without pre-reservation
+In-Reply-To: <axB_E-nx98Y57s8q@chrisdown.name> (Chris Down's message of "Wed,
+	02 Dec 2026 12:26:59 -0800")
+References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
+	<axB_E-nx98Y57s8q@chrisdown.name>
+Date: Thu, 03 Dec 2026 12:59:53 +0000
+Message-ID: <2vxzmrqmtt86.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,99 +75,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] soc: qcom: pmic_glink: Add GIO pmic_glink instance
-To: Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
-        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-        Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
-References: <20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com>
- <20261118-gio-framework-rtc-driver-2026-10-12-v3-2-52d78a8f43ee@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261118-gio-framework-rtc-driver-2026-10-12-v3-2-52d78a8f43ee@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: OPQf09jjIMqEUv7MQTKvpHfP5gd6NtXU
-X-Proofpoint-ORIG-GUID: OPQf09jjIMqEUv7MQTKvpHfP5gd6NtXU
-X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b1167cd cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=Z6V4XK7dVeOJASsImWgA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MSBTYWx0ZWRfX5Ud7lln7jGC2
- twnevc8FiJbqdNJ2OkNhij4ywM9+5O1SNi3BROGD5oUdrGQcCBm19lIek5FZTLSFx/x+2ykrGP+
- COXXWvF1raFne1g+h0NbJrdics7M8saCqR0K/mN65SnBKPlhDjFojxjE0upcFOsO7myTNbHoJkP
- K96CLhqEZuk6bMvmFTu0XJafc4KXGaHZ/HQbbUBI4dPLoW4R0i8E69dccvDrLyHpsqZ/ZmTw94N
- +7XHAIPHs24CBS+uRnNWtaYbaeIqgeqtE5nTn0NXNjuiOpSUNgU6fiSzsu3huc36tQ8QBNYxzra
- cpeCvC2EZo9fN/VRbpBOGWLwjhdMDwTJIV4wOKcbiTMW5mYn5CZwHXGvzzKN+gh1Yw+aMR5v1nU
- m3OiVtIpSuvfMUKPmFnMJn1SLD5XyXvSJDubJDVOyFxXqlUjvaqK0esXEveVukXR41R0LL14xN0
- epSawrwpBMUMED03W1Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MSBTYWx0ZWRfXwGioxQFPSnow
- /kERsimw/g1ThuA0WRZgcvp1BN0tqVw2jF5oHxbzy2fNleeuk8hw+0ITuRptPPc1Hui49r1l1vx
- FQ8GB4b9r3AyluOIxfz8j35rOZT6QVk=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030051
+Content-Type: text/plain
 
-On 11/19/26 7:55 AM, Fenglin Wu wrote:
-> Add a PMIC GLINK transport instance for GIO (General I/O) which is a
-> new communication model used by the SoCCP battery-management firmware
-> on some of the Qualcomm platforms (e.g. Glymur): it turns the
-> GIO_OPCODE_BLOCK_READ/_WRITE requests and the GIO_OPCODE_ALERT_IND
-> notification exchanged over the pmic-glink rpmsg channel into a regmap
-> and per-alert IRQ delivery. It registers as a "pmic_glink.gio"
-> auxiliary driver and bound to a new "gio" auxiliary device that's created
-> on GIO-capable platforms.
-> 
-> Also, update the client_mask to additionally request the GIO client on
-> Glymur, which is the 1st platform to support GIO. Even through the legacy
-> clients (battmgr, ucsi, altmode) can also be supported using the new GIO
-> interface, their per-client bits are still kept with the functionalities
-> continue to be provided by the existing pmic_glink.* auxiliary devices
-> using the pmic_glink interfaces, to minimize the risks associated with
-> transitioning all of them to use the new GIO interface.
-> 
-> Co-developed-by: Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
-> Signed-off-by: Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
-> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-> ---
+Hi Chris,
 
-[...]
+On Wed, Dec 02 2026, Chris Down wrote:
 
-> +static int pmic_glink_gio_write_sync(struct pmic_glink_gio *pgio, u32 addr,
-> +				     const u8 *data, size_t length)
+> Hi Samiullah, Pratyush, Tarun,
+>
+> At Meta, the size of the bootmem reservation is currently the main thing
+> stopping us from enabling KHO more widely, so I'd like to spend some time
 
-Fold into pmic_glink_gio_write, its only caller 
+Why? What exactly breaks due to bootmem size? Did you try with Mike's
+sizing fixes?
 
-[...]
+> on reducing it. Before I start, I want to make sure that I don't duplicate
+> or get in the way of what's already planned or in motion.
+>
+> Here is my understanding of the situation as it is right now. Please let me
+> know if I have anything muddled!
+>
+> - On 21 Sep [0] there was discussion about dropping the pre-reserved
+>   areas and relying on dynamically extended bootmem instead, perhaps with
+>   a small bootstrap region. Samiullah wrote up the initial ideas.
+> - On 19 Oct [1] there was discussion about the report about CMA pinning,
+>   and Tarun's work with David on migrating movable pages into CMA.
+> - Mike's sizing fixes are now in the liveupdate tree, and the notes in
+>   this thread say that the bootmem layout is still expected to change.
+>
+> I have a few questions:
+>
+> 1. Samiullah, is the design doc public, or could you share it? I couldn't
+>    find a link to it on the list. I also saw there's a mention of a Google
+>    Doc attached to the calendar invite, but I didn't find a link to that,
+>    only to the Meet link itself.
 
-> +static void pmic_glink_gio_init_work(struct work_struct *work)
-> +{
-> +	struct pmic_glink_gio *pgio = container_of(work, struct pmic_glink_gio, init_work);
-> +
-> +	if (!READ_ONCE(pgio->service_up))
-> +		return;
+I don't know if the design doc is public, but I can share a brain dump
+of the ideas we discussed.
 
-We check for this, under a lock, couple lines below
+The main idea is to use kho_discover_noprsrv() as the primary source of
+early boot memory. So we probably keep a very small bootmem size to
+bootstrap, and then try to discover unpreserved blocks of memory at
+boot.
 
-[...]
+The algorithm currently works with 1G blocks of memory since the main
+user is hugetlb 1G pages. But the 1G is a pure hueristic and we can tune
+it to something that works better, or perhaps even search at a smaller
+block size if larger blocks don't provide enough memory.
 
-> +	case GIO_OPCODE_ALERT_IND:
+I think it is a promising idea, but the main concern I have with this
+approach is reliability. The number of blocks the discovery algorithm
+can find depends on the placement of preservations. If the preservations
+are fragmented enough, you might not end up with enough memory to boot
+at all. You are unlikely to run into these situations in testing. In
+production, I am worried that a few machines in a large fleet will fail
+live update, and it will be quite annoying operationally.
 
-no 'default' case below this
+You could further optimize things by computing these unpreserved blocks
+from the previous kernel. This also lets you make sure there is enough
+memory for the next kernel to actually boot. It is slightly better than
+failing the live update _after_ kexec.
 
-Konrad
+If we can solve the reliability problem, I think it is the way to go.
+
+I explored another option that is much simpler but has some big
+tradeoffs. We could simply turn off bootmem-only mode right after
+memblock is allowed to resize. The cost you pay is that now all
+preservations are in memblock so all reservations need to do more work.
+You also run into the risk of memblock array not being able to fit in
+available bootmem.
+
+If you only do large preservations primarily, like 1G, this idea isn't
+too bad. With a large number of 4k allocations though, the performance
+really starts to drop.
+
+For the VM use case we have today, I think that is fine because most of
+the memory is in 1G pages anyway. But other use cases that need 4k pages
+might suffer.
+
+>
+> 2. Is anyone working on an implementation at the moment? If not, I'm
+>    happy to take this on.
+
+Not that I'm aware of.
+
+>
+> 3. Is the main open problem still how to guarantee that the next kernel
+>    can boot when the preserved memory is badly fragmented, or has the
+>    thinking moved on since LPC?
+
+Yes, that is the main problem in my mind.
+
+>
+> 4. Would smaller reductions to the current scheme be welcome in the
+>    meantime? I haven't measured anything yet, so please tell me if I'm
+>    missing something. :-)
+
+Yes, if the changes are simple enough.
+
+Here's one thing to try. Currently there is a single global bootmem
+allocation. This means on NUMA systems, one unlucky node gets the
+allocation. This node has more CMA memory than others, and is more
+likely to run into memory pressure. We could spread the global bootmem
+evenly across nodes to reduce this a bit.
+
+I haven't ever looked at the actual numbers, so I suppose the first
+thing would be to measure if it is even worth doing.
+
+>
+> Either way, I can measure on top of Mike's fixes and test with our
+> workloads, and I'm glad to pick up whichever pieces are useful.
+
+I think you should try Mike's fixes. They reduce bootmem size a lot. You
+can also tune down bootmem_scale, but that's a heuristic because you
+have to guess how much memory future kernels would need.
+
+>
+> I'd also like to propose that as a topic for the next call if that sounds
+> good? Is that scheduled yet, by the way?
+>
+> Thanks,
+>
+> Chris
+>
+> [0]: https://lore.kernel.org/r/20260925143000.2729890-1-pasha.tatashin@soleen.com
+> [1]: https://lore.kernel.org/r/20261025143601.2564170-1-pasha.tatashin@soleen.com
+
+-- 
+Regards,
+Pratyush Yadav
