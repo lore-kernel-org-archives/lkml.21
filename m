@@ -1,87 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265669;
-	b=1drDhJsFP08FOfNIchRlpafuyRknyy5uAo3sw5fSUDgDBir/gBKVbehXnTDzahmE274B
-	 2lSvK/z+VQm9SqAMY4sa1Q1LuZ3tiyEidRiaviP4krrb0qM1vVCEAL8Zy+ngW9TGt56zq
-	 uHVAaddQGOrQl3oP5Uo9dPWyxEgWLjbnz6Thb39tQow7J+pt4kKwvYXfnFeFLWyWO02+T
-	 s+sGFr/nF2Zif2UFUsXxrfSOsL4p2k+Vmf4vnJ08lK6Ylj8kDD9oGm1mjttZBUb3eUOFf
-	 m7BxmA9leyfqw8mjfzyfiLAoWA6kYonf1ov0GlE+Eq8pclYhPKqZ7rQImqEn8MvGBtA==
+	t=1796265679;
+	b=pJSF9oseBwiNkfTRrdwjeNe6BCZRgymv+HTqxaWa5BFvIDj3+Ibx26ORCOwWbqWL8rjX
+	 4WnspeKx10ZKQXywvbE6PVMVkGmNsgT3JaBYF5HEkN/YifuTKkUzlylqOvflKX3LsJgiZ
+	 8Q+hF0uoxamDXoq3EHX6oFoAg5aKGtfUhnviGNKqefEDdaWy4M4ozn7WIv53dsc/t9rjt
+	 b56tvpLYAob3GAHyLac7o05ffdbH8X0XejYk4jvfE7nvb895tP/jH5xMZ4Jxf6eNun7IU
+	 D+WovuNYfEj2mG8/JE6eMQGiCzrbykbJswv9S1biHsnSVVJvGOjB/IAY10GPYT/49Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265669;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
-	b=RjQ3ibMn7DfdPVK/bmrQVO0OCwiNmGDOWp1ho5QpsKcs92MbOg1tar0ccavyuJwAFH9G
-	 tVjkPVh9w3Fkdni555wOFaNFAcKGnsy6UQm8dyHDWW138fIOgicnUvLusKD486qtw/1No
-	 x28tOYcltvnXmTWGBOa0w/qZJo+VPKDaKglNx63gF+2G4MCpbTaUcPC86N1+NOOrIokx5
-	 KehyKQmobLGyjNNmlvKLxd2uL/+kiUgrwm6fMbm6s5whoGHxz5k7kS0i6/9ldZwLaHngl
-	 wiVpMPJe0olFjcctLMrzkXugeT4DhiTiS28MmnfpxzXO84Z5G7co4dpFgiDZFiDsXJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
+	b=3TPWgVtKMOGSbY9/rIH27/NDZVjFRx8meZOGFpVQoUZYt1TWD3FT3MrzWzDy+OgfbSac
+	 PQDIPglj1+08FYGzI30Ya+J+3xGR9koz+Pja6H5r/C8fnmuVV3HtOyXtJqDkp0omRcW3J
+	 vD6kSSumUYkPp+ZldLqQg45PszsdIKI7AGwgO1TEnhXpD3TfknZLesnb8wa/nQ3E4jsUG
+	 g5qGGE2lBPAbl7orst5NagD9KbvTI75HOyg8/y8H0v6at8q6I5ZbmJ9yhCr5VH2zLQr5b
+	 T8p9rRgGUlDSu3RegnXGVtCiD1Aq1FhyaGdQkzHddz8uM1MyvSudkOZA2XLQ8ic5whg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=THm4nHUi;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CheIBSiY;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86A1606A322;
-	Thu,  3 Dec 2026 02:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C86A1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC2E6606A335
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC2E6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=THm4nHUi
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CheIBSiY
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so18783525eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:41:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796265669; x=1827801669;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
-  b=THm4nHUi0SrLgz1pUfz8xlHpfu7LEVHUccJArJLEFFa8S+jww6YVxtFE
-   eLYiYGkSnTt0hCBh+M8vS/9jcPjqb0Gj68pi0wQPq2vQYjB/rkXylnECJ
-   liy7QsYbrrmDLRMAnOl5OxSaUX4rY7FZuLjZlL3WyUyuesxDzZM/Hy2HS
-   245bILJZcTYbWu7N6ejkqDlrzDNXoNMlEbh7RpJKlCn3F5LQxLRLpWugx
-   YXJXHdD9BzZeGQYfRIMYmGhB6m3rNUQSeu8g7zCxEQgEM0y+X4675PzMk
-   fSych8+liyp+XUtnKXvdQOr0RydQBCQwj5ag1QEB6G4035JK+mtiwVfIw
-   Q==;
-X-CSE-ConnectionGUID: 46QwR2ALRtellhqn0Oqe7g==
-X-CSE-MsgGUID: Q/MtvqkKRFiw/JnaOsrSsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5058520"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5058520"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:41:07 -0800
-X-CSE-ConnectionGUID: NKOox1LwQQK9nV1F48eGdA==
-X-CSE-MsgGUID: WIUQRO72Qj2SPqphQkF6Tg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13511327"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa004.jf.intel.com with ESMTP; 02 Dec 2026 18:41:04 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYwkn-00000001gkz-3Bmz;
-	Thu, 03 Dec 2026 02:41:01 +0000
-Date: Thu, 3 Dec 2026 10:40:51 +0800
-From: kernel test robot <lkp@intel.com>
-To: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-	quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-	jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-	Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on
- WCN6750/6855/7850/QCC2072
-Message-ID: <20261203103436.SmEVip6z-lkp@intel.com>
-References: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
+        d=chromium.org; s=google; t=1796265678; x=1796870478; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
+        b=CheIBSiYEzGHXgAklL1J2Lh1hd9EwOZ3lKXDO7xlBVfQu3r4e79EzTkPAfLc1Jywpx
+         wPQKbsd1l3bY6l9OMxNdq+Pcqzya5155KYmeuhqxYkcE7/hx+QsgO+vu67vEJ6xH/2ET
+         imjdxp/ZPktaXMwp6j2bd6CBYLKE3hTG4IWQ4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796265678; x=1796870478;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
+        b=BI4MynWi+DaFYmVzXAbOHYv9OJfR3f/IprfxYJd3Y3OXn5rMHMfwX5w2wJdHTL9Xyn
+         UCCOe/Xnf2wu7/7S7HR/xjVUsRl3TP22dWs15NCQi57TJarqgdcAspuG83RL87R6BL1u
+         rUn5j8XJhcsPWXVPmPxRWybd4jXbW+U64xkk5gbdARyC5yISI8vqi9SBOHiiiNfeBZoP
+         zpo9uFP9Cjrer14vVgf+buFkFNXYHY/TizupeQCFS2CNBCoPAZ32dq6Ajep4YHe7Grp8
+         JWtlEIzuOKRxUq+1RQ60lmg0bQKtT2oJEUEk+4kmlt6ULusSARx1ad6w9JpMBsK/g96C
+         zoNw==
+X-Forwarded-Encrypted: i=1; AL+hErHzj6j2hCR3sgzFnL6o/Xd+WkVHVTsFUhORC1GRxhVKq+KPJLhbADUumoJS4s5NboQUTbPMRV8NFMlvY0M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gXsND22eS7b0970Ufmk1pi9+XQjIaPzY9uKjwnIW/dZx8objO
+	65bmJoTi4x6aBx+nJrf4ObdjbiVfeYkjXOPYXp+LU7n1UZ+aW75f4LwxllENaLyJlg==
+X-Gm-Gg: AZFdTZdIELhE28WONZWWfmSwBHo4DQmABmMP5fgL6G1WvUCCTA6uJVX/kN8+pCBgJct
+	WtecnOLY/nvf5HXpkHVA+iTULkm3rE/ONLeZwjBJKMle+jIAfFqe3ig5uNVw7M2Sa5MX7KO+1Pi
+	J7gGutVU3YCC/5WthBmOVq7g6/0k/qhCyKrTN9rNCoFGxmTyw96Lc5ToG1OErk3gBZ7VqfCntFy
+	9C2gKv96Lau/gBlMWYmeFfGI0Lf2sIScehSkaHPzVMBb+iQGFnM70LsWz5kPdot82NvLfwRw4+b
+	1n8HnsKqpAK+iaSovlZptLJnCGMatcD7QOjE1zr5QM7WcIF6lQjMq/a1IGoIaLHQEhxnj/3G9al
+	R7eYlP4Q3b6FtvcuEq9jtNgLfYCF1hOkTIKX5xMUh9Hv9jgRD0W7rN6srSBqu5rC4wAOKoRDtAR
+	pE8MPE9w0nsjCR7xW7wAuMvrxBgBwTo6mDd6/TemJeUXpzPS5ZkFgmg77W++sDjkhagNrKXNNma
+	PnKkroiyU0w7ymsneItGeeNxog79TdLm2dyXJq6OO9qxKAOVS7riUct+p+PejX1soEcvyjENGla
+	rR3XxDsHq1o7V50sHYvDzsM99vrnH0umDlFbQiAQTsFm6MU7CCRvtN2V4WVZ2x1Q+P+M8YHxru1
+	otTY64YUgyYiw6Q==
+X-Received: by 2002:a05:693c:65c5:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-386b5ce496bmr29584568eec.30.1796265677994;
+        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm89953363eec.9.2026.12.02.18.41.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:41:08 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 04/18] zram: lz4/lz4hc: size the streams by the
+ library's constants
+Message-ID: <axDWqh9eKrEwPl26@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173352eucas1p2d976742de8a458d459de6650e3771c89@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,159 +120,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
+In-Reply-To: <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
 
-Hi Shuai,
+On (26/12/02 18:32), Michal Wilczynski wrote:
+> <linux/lz4.h> gives the size of a compression stream as
+> LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
+> lz4hc_create() allocate by them. The dictionary streams and the per-page
+> memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
+> 
+> Use the constants throughout. The vendored library that replaces the
+> fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
+> incomplete types, as upstream does, so sizeof() stops compiling; the
+> library asserts the constants against upstream's layout at build time
+> instead.
+> 
+> lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
+> the vendored library, levels 10 and up need a workspace after the state.
+> The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
+> alone, since the workspace holds nothing between calls.
+> 
+> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on bluetooth/master]
-[also build test ERROR on bluetooth-next/master linus/master v7.4-rc5 next-20261202]
-[cannot apply to linux-review/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-190933]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-211436
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git master
-patch link:    https://lore.kernel.org/r/20261202131436.3448000-1-shuai.zhang%40oss.qualcomm.com
-patch subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
-config: i386-randconfig-1000-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203103436.SmEVip6z-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/bluetooth/hci_qca.c:1540:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
-    1540 |                 case QCA_QCC2072:
-         |                      ^~~~~~~~~~~
-         |                      QCA_QCA2066
-   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
-     156 |         QCA_QCA2066,
-         |         ^
-   drivers/bluetooth/hci_qca.c:1580:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
-    1580 |                 case QCA_QCC2072:
-         |                      ^~~~~~~~~~~
-         |                      QCA_QCA2066
-   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
-     156 |         QCA_QCA2066,
-         |         ^
-   2 errors generated.
-
-
-vim +1540 drivers/bluetooth/hci_qca.c
-
-  1497	
-  1498	static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
-  1499	{
-  1500		unsigned int speed, qca_baudrate;
-  1501		struct qca_data *qca = hu->priv;
-  1502		int ret = 0;
-  1503	
-  1504		if (speed_type == QCA_INIT_SPEED) {
-  1505			speed = qca_get_speed(hu, QCA_INIT_SPEED);
-  1506			if (speed)
-  1507				host_set_baudrate(hu, speed);
-  1508		} else {
-  1509			enum qca_btsoc_type soc_type = qca_soc_type(hu);
-  1510	
-  1511			speed = qca_get_speed(hu, QCA_OPER_SPEED);
-  1512			if (!speed)
-  1513				return 0;
-  1514	
-  1515			/* Disable flow control for wcn3990 to deassert RTS while
-  1516			 * changing the baudrate of chip and host.
-  1517			 */
-  1518			switch (soc_type) {
-  1519			case QCA_WCN3950:
-  1520			case QCA_WCN3988:
-  1521			case QCA_WCN3990:
-  1522			case QCA_WCN3991:
-  1523			case QCA_WCN3998:
-  1524			case QCA_WCN6750:
-  1525			case QCA_QCA2066:
-  1526			case QCA_WCN6855:
-  1527			case QCA_WCN7850:
-  1528				hci_uart_set_flow_control(hu, true);
-  1529				break;
-  1530	
-  1531			default:
-  1532				break;
-  1533			}
-  1534	
-  1535			switch (soc_type) {
-  1536			case QCA_WCN3990:
-  1537			case QCA_WCN6750:
-  1538			case QCA_WCN6855:
-  1539			case QCA_WCN7850:
-> 1540			case QCA_QCC2072:
-  1541				reinit_completion(&qca->drop_ev_comp);
-  1542				set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
-  1543				break;
-  1544	
-  1545			default:
-  1546				break;
-  1547			}
-  1548	
-  1549			qca_baudrate = qca_get_baudrate_value(speed);
-  1550			bt_dev_dbg(hu->hdev, "Set UART speed to %d", speed);
-  1551			ret = qca_set_baudrate(hu->hdev, qca_baudrate);
-  1552			if (ret)
-  1553				goto error;
-  1554	
-  1555			host_set_baudrate(hu, speed);
-  1556	
-  1557	error:
-  1558			switch (soc_type) {
-  1559			case QCA_WCN3950:
-  1560			case QCA_WCN3988:
-  1561			case QCA_WCN3990:
-  1562			case QCA_WCN3991:
-  1563			case QCA_WCN3998:
-  1564			case QCA_WCN6750:
-  1565			case QCA_QCA2066:
-  1566			case QCA_WCN6855:
-  1567			case QCA_WCN7850:
-  1568				hci_uart_set_flow_control(hu, false);
-  1569				break;
-  1570	
-  1571			default:
-  1572				break;
-  1573			}
-  1574	
-  1575			switch (soc_type) {
-  1576			case QCA_WCN3990:
-  1577			case QCA_WCN6750:
-  1578			case QCA_WCN6855:
-  1579			case QCA_WCN7850:
-  1580			case QCA_QCC2072:
-  1581				/* Wait for the controller to send the vendor event
-  1582				 * for the baudrate change command.
-  1583				 */
-  1584				if (!wait_for_completion_timeout(&qca->drop_ev_comp,
-  1585							 msecs_to_jiffies(100))) {
-  1586					bt_dev_err(hu->hdev,
-  1587						   "Failed to change controller baudrate\n");
-  1588					ret = -ETIMEDOUT;
-  1589				}
-  1590	
-  1591				clear_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
-  1592				break;
-  1593	
-  1594			default:
-  1595				break;
-  1596			}
-  1597		}
-  1598	
-  1599		return ret;
-  1600	}
-  1601	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
