@@ -1,102 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284883;
-	b=fO3SehV24cNS/NZt53+NbIjRmz0nKmZiQfgcFTAc0CadZ8HdHVQqZQPFV7GPboLmKAJT
-	 sxqb6pETb14LZP6w4ECVXfscm27ncPE8ufSA8ygz50CrOoaQB7Sx2H/Pc4K7zq5Pmte3U
-	 v+QvLTBzx4Qtuxz09CGsvpbAF25eG7IW64eY30Dcy4MogFyncuGnRABWBo8PrukzVDQP1
-	 EIjsFcsqC5ZYECPIPkBF4KP92zPmXOCtTfFnqbkwoCZkdU8/jbMB/8hHFj9IS0F6CuSwS
-	 UZ3RiSdd/U6EA6u8VhH8ye5U2IVDAKJf1a4aSodaH0t6UqjqA8kawM4H6RlGqt5nSIQ==
+	t=1796284915;
+	b=WI4sIYANiBsr/FaDzTb2dMXd9wnKc7CfGjjxj6AXA0wpJsby6927L7WEJnH5TVH0Kwrr
+	 WDR+SMuaXAPnR83htXchd3dvJ1WJKLBWWQofCoACThcDbFct1l1IcVXp3+KsMGlaISlu+
+	 mz5kZBGUVPP8jSVxMJy+PMRVa05DB2QfYTVMm5SCtHk48sDb7iKfl7DgdzXH1ZlhrD+nW
+	 E8IexkmTMpEZZTF+qTJnQKffo5bfZutRl5qxZdkCjt+NZQ8TU6/AkynpE3rZIaafh7QTu
+	 N76cGuH98C7Kv3ris8X4buSbwAOCkqRiluJlDaj2O+EUp4/2QaUqQ9r11+ogK20pw4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284883;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=j2IFOTzj8Z2KvwsrKcXKi+oTvK4SLDApLfw+Zo09hdOjeCBaubba5LuG8x4N4LIhqsR0
-	 D7tkszYma7FNSqe8Nb3oy/b1GNp8ppzOKeWI4KuHsfG4sB99hQmOOTazrESBlfhU3x4a+
-	 Fl4Yuk7CP3r2GoSbo+LHqJSASRFzUIQyVbx5zXdLZqc2EcsqfdnNkdfs3akOFoiz+Mip3
-	 8fnsZw/tJMrHYc5z7uO+FWXkTz3iYNtYbuNzip6ySlWev8rLn4PB+gSRLMBHDxGJX21gR
-	 lB4xbHBkTAnnIDLNpbC46600ONzf1S34UJmjFxneGGnxJb1gyvwh0PsIqCvzHYw+bRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284915;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
+	b=UIRAZ/l3MLc2vAn01lBucDrU1ZbeQJNe331ewiemLK2Zi50l/IuivGqqS7HHmyTR10Lv
+	 Txmb/Qy+HzblBGkCCItmVec+gYb2zaqQ4892Mit6FtGWvifDDuwDYLiJOeCjei6RnV8KI
+	 Yp/8B3bkmCs5U5bfwurLMmcY5K0jvfL5jqslr9VOQJxVxoie2c8b7xorpRCiLSn2DnWwC
+	 59gTT9iUWAMrGxYcy7qtK2BcvYkDgt+bM/GSZywZFwQipOwd+utsD47cpKfOyB59Hwad1
+	 h3XkbraXAUWZBIU7BYeRWgv3PYN0LAEMIjupD7g32Qky2lacoHWoSrDrzCGzzmupD9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2lyKwJu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF48606A32C;
-	Thu,  3 Dec 2026 08:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF48606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62C4606A322;
+	Thu,  3 Dec 2026 08:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 9B37D5C781;
-	Thu,  3 Dec 2026 08:01:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284880; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=zqAYtpQayufskrFUs5UXmjjLrE5zwXai1v/+0dfmiu5Fcx6YfurDy/8pwK2Tz1Bih8ZujC
-	f58A4yt0D3tFfTpuQ3QMJSgax4roZRbCen5vxPna90QL5/p2Fz62WkiBxK1hY500tezKH4
-	FbTcssEI5hbhewcbwqSYbAYeC3Gk6OY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284880;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=RkgcOrUSzCUTeBxKIx5tjOvXkCvREX3F1rJC7A6DYLizKFVsVDnGCI4IhfbXPsxztT6ZJH
-	sLbqBcj7sYfvGcCg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284880; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=zqAYtpQayufskrFUs5UXmjjLrE5zwXai1v/+0dfmiu5Fcx6YfurDy/8pwK2Tz1Bih8ZujC
-	f58A4yt0D3tFfTpuQ3QMJSgax4roZRbCen5vxPna90QL5/p2Fz62WkiBxK1hY500tezKH4
-	FbTcssEI5hbhewcbwqSYbAYeC3Gk6OY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284880;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=RkgcOrUSzCUTeBxKIx5tjOvXkCvREX3F1rJC7A6DYLizKFVsVDnGCI4IhfbXPsxztT6ZJH
-	sLbqBcj7sYfvGcCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 239C2134F6;
-	Thu,  3 Dec 2026 08:01:20 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 6ayCOc8hEWv5BQAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 08:01:20 +0000
-Message-ID: <900973fd-f91a-4645-817e-b9f7b308c3cf@suse.de>
-Date: Thu, 3 Dec 2026 09:01:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2lyKwJu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEF41F00893;
+	Thu,  3 Dec 2026 08:01:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796284915;
+	bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=c2lyKwJukTOHLliy6cbufOB9zNTm+K60oEoA8xhTqs0FNA/IBj8jjp1bVpT0/lnNz
+	 VH7HPSySxZNeiFPtCg+wZExgKtFc7N3v0TnqF18aYxx9FLkJrIAQvrIXKgo/tz+i8D
+	 IDgLN/ZFrNKHl9msptHUG7IFRwD+j0UMdFfUeY0gUrOmSlMeCCeE2DQMTopVnfY+ri
+	 Ede+S0wpQmG+09gnILdHVHj1WTdoBCBwoLDItAxsVMO97Ap5KqH4jsg9BhR0pVBS5A
+	 T/txqf/wnmVSsjmGQUKGutW20GXgRovK0PYaSFPo/tT+9BT/5r/gPgJAv9khnIx0/t
+	 8AFdtvyaZCr5A==
+Subject:
+ Re: [PATCH net v7 1/4] ice: stop the service task before the PF is unloaded
+From: netdev-bot+sashiko@kernel.org
+To: poros@redhat.com
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ aleksandr.loktionov@intel.com, horms@kernel.org,
+ michal.swiatkowski@linux.intel.com, grzegorz.nitka@intel.com,
+ pmenzel@molgen.mpg.de, wojciech.drewek@intel.com,
+ marcin.szycik@linux.intel.com, martyna.szapar-mudlaw@linux.intel.com,
+ ivecera@redhat.com, alice.michael@intel.com, jacob.e.keller@intel.com,
+ jbrandeb@kernel.org, patryk.holda@intel.com, sx.rinitha@intel.com,
+ aaron.ma@canonical.com, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 08:01:53 +0000
+Message-ID: <179628491355.3146.6554967854382312283@kernel.org>
+In-Reply-To: <20261202071642.2527605-2-poros@redhat.com>
+References: <20261202071642.2527605-2-poros@redhat.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,150 +71,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dm zoned: check the metadata zones before recovering
- a metadata set
-To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Damien Le Moal <dlemoal@kernel.org>, Dan Carpenter <error27@gmail.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130161425.3535695-1-x-professor@outlook.com>
- <20261130161707.3536733-1-x-professor@outlook.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261130161707.3536733-1-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,outlook.com:email,suse.de:email];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[outlook.com,redhat.com,kernel.org];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_EQ_ADDR_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[lists.linux.dev,vger.kernel.org,kernel.org,gmail.com];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[outlook.com:email,imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -13.29
 
-On 11/30/26 5:17 PM, Yingjie Wang wrote:
-> dmz_ctr_metadata() verifies that the zones of both metadata sets exist
-> and are random or cache zones, but only after dmz_load_sb() has
-> returned.  By then, dmz_recover_mblocks() may already have written to
-> these zones.
-> 
-> The position of the secondary superblock is not checked against the
-> number of metadata zones it describes either.  If
-> dmz_lookup_secondary_sb() finds it in the first zone searched and it
-> describes two metadata zones per set, for example, recovering the
-> primary set overwrites the secondary superblock that it is recovering
-> from, and the table is loaded.
-> 
-> Move the zone checks to dmz_check_sb(), and also check there that the
-> zones are on the device that holds the metadata and that the secondary
-> superblock is where it is expected to be.  Volumes formatted with dmzadm
-> are not affected, because it places the secondary set right after the
-> primary one and requires both to fit on that device.
-> 
-> This is needed before fixing dmz_lookup_secondary_sb().  Otherwise, more
-> superblocks would be found and used for recovery without these checks.
-> 
-> Fixes: 3b1a94c88b79 ("dm zoned: drive-managed zoned block device target")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
-> ---
->   drivers/md/dm-zoned-metadata.c | 35 +++++++++++++++++++++-------------
->   1 file changed, 22 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
-> index 1168537bb70d..91cc8d28e524 100644
-> --- a/drivers/md/dm-zoned-metadata.c
-> +++ b/drivers/md/dm-zoned-metadata.c
-> @@ -974,7 +974,7 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
->   {
->   	struct dmz_super *sb = dsb->sb;
->   	struct dmz_dev *dev = dsb->dev;
-> -	unsigned int nr_meta_zones, nr_data_zones;
-> +	unsigned int nr_meta_zones, nr_data_zones, i;
->   	u32 crc, stored_crc;
->   	u64 gen, sb_block;
->   
-> @@ -1059,6 +1059,27 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
->   		return -ENXIO;
->   	}
->   
-> +	/* The secondary set immediately follows the primary set */
-> +	if (dsb == &zmd->sb[1] &&
-> +	    dsb->zone->id != zmd->sb[0].zone->id + nr_meta_zones) {
-> +		dmz_dev_err(dev, "Invalid secondary superblock zone %u",
-> +			    dsb->zone->id);
-> +		return -ENXIO;
-> +	}
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] The patch fixes a second, older bug in the recovery mode branch
+  of ice_remove() (drivers/net/ethernet/intel/ice/ice_main.c), but the…
+- [Low] ice: clear_bit(ICE_SERVICE_SCHED) before disable_work_sync() in
+  shutdown
+
+--
+
+ice: stop the service task before the PF is unloaded
+
+This patch moves the service task stop and the AdminQ waiter cancel in
+ice_remove() back to right after ice_free_vfs(). It adds
+ice_service_task_shutdown(), which also calls disable_work_sync() and
+timer_shutdown_sync() so nothing can re-arm the work or the timer. The
+recovery mode branch of ice_remove() now uses the same final stop.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+> index 47c6798c97e8f..b05eda1bf50ae 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+
+[ ... ]
+
+> @@ -5375,7 +5391,7 @@ static void ice_remove(struct pci_dev *pdev)
+>  	}
+>  
+>  	if (ice_is_recovery_mode(&pf->hw)) {
+> -		ice_service_task_stop(pf);
+> +		ice_service_task_shutdown(pf);
+>  		scoped_guard(devl, priv_to_devlink(pf)) {
+>  			ice_deinit_devlink(pf);
+>  		}
+
+[Severity: Low]
+This change looks right, but it seems to fix a second, older bug that
+the Fixes tag doesn't cover. Should this also carry a Fixes tag for
+1de25c6b984d ("ice: support FW Recovery Mode")?
+
+The recovery mode branch of ice_remove() comes from 1de25c6b984d, and
+8a37f9e2ff40 never changed it. Before this patch the branch called
+ice_service_task_stop() once and returned. That function runs
+timer_delete_sync() first and cancel_work_sync() second.
+
+If ice_service_task_recovery_mode() is running at that moment, it
+re-arms the timer unconditionally after the delete:
+
+ice_service_task_recovery_mode() {
+    ...
+	ice_service_task_complete(pf);
+
+	mod_timer(&pf->serv_tmr, jiffies + msecs_to_jiffies(100));
+}
+
+cancel_work_sync() only waits for that run to finish. After that,
+ice_service_timer() keeps re-arming itself no matter what
+ICE_SERVICE_DIS says:
+
+ice_service_timer() {
+    ...
+	mod_timer(&pf->serv_tmr, round_jiffies(pf->serv_tmr_period + jiffies));
+	ice_service_task_schedule(pf);
+}
+
+So the timer can still fire after the PF has been freed and the module
+has been unloaded.
+
+The commit message only says "The recovery mode branch of ice_remove()
+gets the same final stop". Trees that have 1de25c6b984d but not
+8a37f9e2ff40 would not see that this fix applies to them. Could the
+message also say that this path is fixed, and add the extra tag?
+
+Fixes: 1de25c6b984d ("ice: support FW Recovery Mode")
+
+[ ... ]
+
+> @@ -1707,6 +1707,22 @@ static int ice_service_task_stop(struct ice_pf *pf)
+>  	return ret;
+>  }
+>  
+> +/**
+> + * ice_service_task_shutdown - stop the service task for PF removal
+> + * @pf: board private structure
+> + *
+> + * A caller that passed the ICE_SERVICE_DIS test before the stop can
+> + * still queue the work after it, and a run in progress can arm the
+> + * timer after its delete. The PF is going away, so make both
+> + * permanently dead, nothing restarts them.
+> + */
+> +static void ice_service_task_shutdown(struct ice_pf *pf)
+> +{
+> +	ice_service_task_stop(pf);
+> +	disable_work_sync(&pf->serv_task);
+> +	timer_shutdown_sync(&pf->serv_tmr);
+> +}
 > +
-> +	for (i = 0; i < nr_meta_zones << 1; i++) {
-> +		struct dm_zone *zone = dmz_get(zmd, zmd->sb[0].zone->id + i);
-> +
-> +		if (!zone || zone->dev != dev) {
-> +			dmz_dev_err(dev, "metadata zone %u not present", i);
-> +			return -ENXIO;
-> +		}
-> +		if (!dmz_is_rnd(zone) && !dmz_is_cache(zone)) {
-> +			dmz_dev_err(dev, "metadata zone %u is not random", i);
-> +			return -ENXIO;
-> +		}
-> +	}
-> +
->   	if (!le32_to_cpu(sb->nr_reserved_seq) ||
->   	    le32_to_cpu(sb->nr_reserved_seq) >= (zmd->nr_useable_zones - nr_meta_zones)) {
->   		dmz_dev_err(dev, "Invalid number of reserved sequential zones");
-> @@ -2900,18 +2921,6 @@ int dmz_ctr_metadata(struct dmz_dev *dev, int num_dev,
->   	/* Set metadata zones starting from sb_zone */
->   	for (i = 0; i < zmd->nr_meta_zones << 1; i++) {
->   		zone = dmz_get(zmd, zmd->sb[0].zone->id + i);
-> -		if (!zone) {
-> -			dmz_zmd_err(zmd,
-> -				    "metadata zone %u not present", i);
-> -			ret = -ENXIO;
-> -			goto err;
-> -		}
-> -		if (!dmz_is_rnd(zone) && !dmz_is_cache(zone)) {
-> -			dmz_zmd_err(zmd,
-> -				    "metadata zone %d is not random", i);
-> -			ret = -ENXIO;
-> -			goto err;
-> -		}
->   		set_bit(DMZ_META, &zone->flags);
->   	}
->   	/* Load mapping table */
+>  /**
+>   * ice_service_task_restart - restart service task and schedule works
+>   * @pf: board private structure
 
-But now the second iteration looks odd. Surely dmz_get() can fail here, 
-no? But can't we move the 'set_bit' call in the first iteration?
+[Severity: Low]
+ice_service_task_shutdown() starts with ice_service_task_stop(), and
+that clears ICE_SERVICE_SCHED right after cancel_work_sync(), before
+disable_work_sync() has run. That leaves the window this helper is
+meant to close still open for the SCHED bit.
 
-Cheers,
+ice_service_task_schedule() tests the bits and queues the work in
+separate steps:
 
-Hannes
+	if (!test_bit(ICE_SERVICE_DIS, pf->state) &&
+	    !test_and_set_bit(ICE_SERVICE_SCHED, pf->state) &&
+	    !test_bit(ICE_NEEDS_RESTART, pf->state))
+		queue_work(ice_wq, &pf->serv_task);
+
+So this interleaving looks possible:
+
+  1. CPU0 in ice_service_task_schedule() passes the ICE_SERVICE_DIS
+     test and sets ICE_SERVICE_SCHED.
+  2. CPU1 in ice_remove() runs ice_service_task_stop(), which sets
+     ICE_SERVICE_DIS, finds nothing queued in cancel_work_sync() and
+     clears ICE_SERVICE_SCHED.
+  3. CPU0 calls queue_work(), so pf->serv_task is now pending while
+     ICE_SERVICE_SCHED is clear.
+  4. A worker starts running it before CPU1 reaches
+     disable_work_sync(), which then waits for that run to finish.
+
+ice_service_task() and ice_service_task_recovery_mode() both finish
+through ice_service_task_complete(), which then hits:
+
+	WARN_ON(!test_bit(ICE_SERVICE_SCHED, pf->state));
+
+If CPU0 instead does its test_and_set_bit() after the clear, the work
+is cancelled by disable_work_sync() and ICE_SERVICE_SCHED is left set
+on a PF that is going away.
+
+Neither case is a use-after-free, since disable_work_sync() still
+drains the run before the VSIs are freed, but rmmod can splat a
+warning. Would it be cleaner to open code the final stop so the bit
+is cleared last: set ICE_SERVICE_DIS, timer_shutdown_sync(),
+disable_work_sync(), and only then clear_bit(ICE_SERVICE_SCHED)? Once
+the timer is shut down, a run that calls mod_timer() on its way out
+is a no-op, and once the work is disabled nothing can queue it again.
+
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202071642.2527605-1-poros%40redhat.com
