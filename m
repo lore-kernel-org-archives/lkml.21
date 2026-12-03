@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325461;
-	b=z4nh7g0qvJiaMBfx8nU60MfVbid/Cd+2tkZ1+D7WePeErNBF60AE/5cI6FuIfigFOcxX
-	 AU8kApWd17ruc5vVixtyu4FmOnigoZM6EpkgFesBrsDs93QMmlfwr53KPrWJualjYBTJ7
-	 bkWGpW9XEspuPMRnteFNEz97U5UhpKUYU7fEfnZysw7qWF3+fMzOMuhrvYJPorcnCRwZ6
-	 74BJvukJ8hC5A8U094EEKjt6c8S0oGMW8vsDt4wSy9bEqxJpOh0pC2Gm895XPGebccQpE
-	 fvfTfkfB47xRYSoq8izRjane8EmFgCCMkJnc1f3J0rcBjIaywI4T6LsoLswgToxjgzQ==
+	t=1796325462;
+	b=VfQOUZdd28EjVQtYt3rTlnc9JYcBiWLRnNewM6quZnQ7Uk5G15XTUsGlQP3UEUj9ccDN
+	 0YV2PTACS8PkVhs5Y9aed3qlgyyAcaWhnKIdSZZLpyT/E9zFK5TPzBugoqq8RtdOFpNN3
+	 ZBjjrAr5BQsj7N9hsnzm7t8BdCtfWxw289u9obobijgAMU3MklpePjPH+RWKRwXeHPpRQ
+	 xwM3u8z/Z7dWWzUH/+Q7Z3hgqcqXjEgzbdeRqeQ0KN7oLe2xeBIcH80sZTopFAOSrz1Tp
+	 LQYA+nOj7QR//aBdvdWEPY+aigplwj2/jwnEGWCNLHpPM+35CRQOuNa/6Bxxu6tvFGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325461;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0wcbovyh+DvTjUpW+pC8xJJ8LOqLQeMj16viTgifkGM=;
-	b=cAu/R9pWKkrsGETNQ6mWoJn6aeYTliYIwDoNwYNy/SSHYF0gstClcWlDOy7xoHoWVsyg
-	 L8jF/LxrH20vBZy5plF4cPnaKcAXENqG0trYkqZdsVrjIWDY2IpE03zJNiAQ0RClCpIDj
-	 pzTv24qPQdRM8SjCITjw1+sUYUX34XDHrJgTEdXoRIyAfUIoSCuFWdn4KK33wcL0NuF9+
-	 ZqMi+hJnh4kjjCcliEY9BCm8uuqqXGD2AaFxBURWWU3cWU7DaYnTFKwL/XmOspYEsrDYj
-	 XJmQWGsH/spimhfB/Ken5x7hGUdTFTwMKoFg0P9ONTiIGDA5BG7YVLuOs7ZsU4gYaxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325462;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=s5FxKngy20ouE0B8KEns3ykb/ShxIILDng/sOMSho6I=;
+	b=Xl5eIwnx1WUn4WXWTu+wz7QsRgPOYhJHhnl7dL0Pz7PCukb+Zlb5ZcwlCYRbcmHn87X1
+	 x/mqonh7rhVtCfjMUMDRegLyvbqKIVURhA+KCdV1D2iehdJKDis9x4VhPn9WUC/8hNI5E
+	 jllUSPGykT+/+s+5zvAw5tb8bUqTUy0lRdc3vGsucooYXMp7MFovCNKYrdV2Nw4UJejN7
+	 TeGxalL2IMuhKOzII+R+PV/06FAfCojUDmiz8lFd38iOiBQXDk+u3pMz5QXsZDuoOqhTY
+	 JBe8uWTUlli9GsTSgeVqtYmLyDpqcZb9CwYZynMu6lUW8V9FzwSIyNb2hXG5vOHLhxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzU+G1Ai;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="zWAt/szy";
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F86606A333;
-	Thu,  3 Dec 2026 19:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838B6606A68E;
+	Thu,  3 Dec 2026 19:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 838B6606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzU+G1Ai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5AD1F000CE;
-	Thu,  3 Dec 2026 19:17:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325460;
-	bh=0wcbovyh+DvTjUpW+pC8xJJ8LOqLQeMj16viTgifkGM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OzU+G1AiZ7gps7T6eJhaoF8+/c16l3fp3zvNr5hUq3C513pD3WQy1f+EhwCMMQTCE
-	 8SDuU9sE2WQSGvVIZ9HTu5g+2OuaZnWk8JMmvDOZNpoJppGKSl8/iZCxKlI1wokEsr
-	 iqbh9TgxfqKfWWm+koshgEvmt6UcAYMOvW5FaCYLQqkXeKo99NjjuMxSQSp8KzgNOa
-	 SjBhdmbqljH9jkt63oC0jbppNarHmc305xSjUbth/OjyaOWGqEX80k4usjA1r5prjD
-	 Bv8elSGRrtPvZn5VNQp4W89wS+bFlc92PA2WRqZfgRFNZsUgeNq1dMYyPUs1R+SxVf
-	 rnOAmfHGFUWZA==
-From: Sasha Levin <sashal@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Pauli Virtanen <pav@iki.fi>,
-	linux-bluetooth@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
-Date: Thu,  3 Dec 2026 14:17:38 -0500
-Message-ID: <20261203191738.638924-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CABBYNZ+LeyRQSiVR4EbLvqtMbH6OMPp-ZCaMPY5w8ygWP0gFtg@mail.gmail.com>
-References: <20261203105952.3324247-1-sashal@kernel.org> <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com> <20261203175322.4123696-1-sashal@kernel.org> <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com> <acb768544cbba05a6e97134d3b70756e1a7f1719.camel@iki.fi> <CABBYNZ+LeyRQSiVR4EbLvqtMbH6OMPp-ZCaMPY5w8ygWP0gFtg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=zWAt/szy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=s5FxKngy20ouE0B8KEns3ykb/ShxIILDng/sOMSho6I=; t=1796325462; x=1797189462; 
+	b=zWAt/szyhSGVBYXimK2rkOZNH8t9ZeogBs80TL0brhlI1AkL6750lcAc3jd3B367JK/8XovJAhV
+	J6CVy9IFDEBQGERJmli47Y5AaQzyrq9iQvgNNk9JLxVzXGU/1uZob5FPvqxJe4P1EHB2PiFAh0s7a
+	cAMxeRuakceoruC/FTSPU64NQj7H7uHTqhnufCLhw+I+rHypw2Dn7JWrvAsNMGAgzE4wQhOz7UUuA
+	zjf0Q59VoE/PtyZZg+Z+IyWS/P6DDpjZtPZjjRe4bCwEGSWBF53fRPVuIXEusluzHefeB4B0M7t+j
+	Rn6+rW2M2GepMkG8vbwCOkvf0TwmFT38rtqQ==;
+Received: from [49.207.236.52] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xZCJF-0028Iw-Q6;
+	Thu, 03 Dec 2026 14:17:38 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Date: Fri, 04 Dec 2026 00:46:34 +0530
+Subject: [PATCH 02/14] soc/xilinx, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,20 +64,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Etienne Carriere <etienne.carriere@linaro.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-On Thu, Dec 03, 2026 at 01:55:12PM -0500, Luiz Augusto von Dentz wrote:
->On Thu, Dec 3, 2026 at 1:52 PM Pauli Virtanen <pav@iki.fi> wrote:
->> There is LLVM build test (CheckKernelLLVM) with context analysis +
->> Werror enabled in the bluez CI.
->
->Is that using clang 23? Or do we need to update the container to use
->that version?
+The event manager registers its SGI callbacks at CPUHP_AP_ONLINE_DYN,
+but names the state "soc/event:starting". This is misleading because the
+'starting' suffix denotes the earlier, interrupts-disabled STARTING
+section, and not the ONLINE section.
 
-It needs clang 23. With an older clang CONFIG_WARN_CONTEXT_ANALYSIS
-just gets turned off, so the test passes without checking anything.
+Rename it to "soc/event:online", following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
---
-Thanks,
-Sasha
+Also, rename the registered CPU hotplug startup and teardown callbacks
+to match the states that they are associated with.
+
+No functional change intended, except for the update to the name string,
+which gets reflected in sysfs output and instrumentation.
+
+Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
+Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+---
+ drivers/soc/xilinx/xlnx_event_manager.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+index f733dc42b3b1..41ea6774a851 100644
+--- a/drivers/soc/xilinx/xlnx_event_manager.c
++++ b/drivers/soc/xilinx/xlnx_event_manager.c
+@@ -550,14 +550,14 @@ static irqreturn_t xlnx_event_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int xlnx_event_cpuhp_start(unsigned int cpu)
++static int xlnx_event_cpu_online(unsigned int cpu)
+ {
+ 	enable_percpu_irq(virq_sgi, IRQ_TYPE_NONE);
+ 
+ 	return 0;
+ }
+ 
+-static int xlnx_event_cpuhp_down(unsigned int cpu)
++static int xlnx_event_cpu_offline(unsigned int cpu)
+ {
+ 	disable_percpu_irq(virq_sgi);
+ 
+@@ -660,8 +660,8 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	/* Setup function for the CPU hot-plug cases */
+-	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
+-			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
++	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:online",
++			  xlnx_event_cpu_online, xlnx_event_cpu_offline);
+ 
+ 	ret = zynqmp_pm_register_sgi(sgi_num, 0);
+ 	if (ret) {
+
+-- 
+2.43.0
+
