@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.130
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796322310;
-	b=3BS+BObqER0NDKCM1Nb/Weaus5Zapgedg4m786zeIYpWyw0xFJ7hdR34+LxsAPbhVeM/
-	 oOf0oeO1T/8PrjC2YsBIfTt6Hc9h6qq733ri7snU3hAtNcfu/Kn1xYLaLCM+CV9nLLZno
-	 CuYfRL0GUs+z07gT3M1+0iu1bqUajVzzJ4R20ysCBgjArBDgU9WG7+HnVRel8qfxKjt1M
-	 b1DArp+ae2EpQjZH7o2mStjKhyxz7UB8CmSzkj2XVrwlH5q8aCzKPuMORjrjozTcnXK5o
-	 3gfPwE6BZHmovGEsIssFgeoaVQbrbwhuOBJVgAlhbWGnyf02Hq/yXMiQ8OGoZlR9Esw==
+	t=1796322311;
+	b=gF4p8k3Uh8jzU+85zqFbc4FtQmKhhBjke2JserE3rp+j0jVfYOlELKAXYm7x9TvkNFAr
+	 8KNdvvuyuDqedNssz202heA3qfWz6j/6UKM938ybsRleqcnUow2qj6OciimMeQb4y1EXR
+	 yfRWPm9BkABa4u1Imk2vnFvvNEw5WwQu8XMmnatdI86FBd3SGHddqaZx5mA1f1dP/vIyQ
+	 8+UFrhyWdYbDPaCgXjL8xxBYfrlijqHaX36CC8MSjS01WSLEJqucRgXmer53szgcN5wMB
+	 KEOOEByOKZp3sCvYJ2VHXnQXIR/MjOzpqL3YhmoD8poc7EIqDGhpShnrklF1k32AGmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322311;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -25,60 +25,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0vNA1CXMMMgg9mVmG6CIi9oUL4OjI7vI1NDJ1D0phPM=;
-	b=YkJNVHtLa34PoRLKsucZcy0201+2WXjKbX4ep2/9mSzkbGJrURh7jdKF4t9HIGZMcM68
-	 tOXjNUfEzClt2I6uNXzUHKL++B5P0/qADoj6dtxFWm+oZUfbWQJPW5dxmsQvNS7uIu6Ou
-	 FmRoNrV2sBWit+7KExMXZ++LRxEoDjZcyPetaLcbdSTGKRwv81Xc8/x5ZoJZJdTdU5kyA
-	 TghOGwOGyfnJsZ91b9L+1hUPLxsURnvxuYsXawqxRzzwAVJqHm5c4VZGpQK/vreptdDka
-	 80xfxJW2GOjfdACLMEP/yJG/BiTQJVsRNOJw6xlkwaRgn+kPyoRe5xB422ZuWBHec1w==
+	bh=5/rETWwmjyl6uqzoRKMOKWzJ0SVZB+CKZT+q27ot2zE=;
+	b=a9Hcebr8TLbEnxQY+0wvh72PbOaBKWgywI9a1kTH3d8SQCSIWvIGhtcVoz+QEyfkexx0
+	 2tV1+m/abIc+B3mNw4pnRL7+VGNBbPs4bgNyN5iSjBoyznvMpCcg/q1LSOZm/bpAyX144
+	 yl/IBs5Oyh0t9tpf82SMqRoYbvnyTg4Vf+SynPLR+nDYrTwyIQCXOKmE4kxVZR+zqj2L8
+	 ckBgAtye2uraTGZAILA8JuXVvAcjfWrKR65RLZzVQ13Se+SFb+6WfK3oyPUpFDFsVJwQL
+	 QhlNLfzwKLvp99T1mXrNT7+fnmum5iDOcqwBeP13LUiYaF3AKLs3QN4qoG9kH0oU7YQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=garyguo.net;
 	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=vMS6dT1a;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=RfucGyV+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.130
 Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022130.outbound.protection.outlook.com [52.101.96.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BFE606A333;
-	Thu,  3 Dec 2026 18:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BFE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A14B606A681;
+	Thu,  3 Dec 2026 18:25:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A14B606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=vMS6dT1a
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=RfucGyV+
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P9zb933HJZusN7QRLaj7RXDOjNWVV/0crjyQ1Y47ItJzx3VSogT3UHSIewZCWnCiaWDJKIeM3jIqsDJPNTUohpeeBs00A6lu1Jf8DwXiwSA0P6lcs/6ghP/9zrwPysrC7V/GmP0xaD7GfdyjNsOe9LY072gkcwSkgoqJ/2SvYz4oC5lVQMb3iQlU2DIZGPAM/UrtxAzE/h9vRbzFzVqKFPZE8iyog0bQQIAGTCOB7i9Ui9/l8dR31lUKnuMU31Kdu1KcFmfAX0EcISi7+e2FUTjO6ldBNL5e6gSjcTrS7gB2Q6faCa0vRVKl0UMVIJx5UQ/3C81i61Q4bQqV5+d0nQ==
+ b=KPgndiM+MdlICWxnnUwBvmnV2x7zQf0IMlvF5itDo+5WQKqF7OL//HpJ2g+HWa81lzyQ46YgTr3mkEH2Emm2yzw+SwOTIk9JWT8CJWhEDtzjYGkMjzi2Euv+TFqQVkf8hnrIDn2h4wh6wXYU0K6B8SvrKGW+cY/9N48ZJnXhTPn/8KqZsMYUKTaLXi6OguhWtypKHae1y7ygBcmAOm8pwBE1ljrSXhvlKeaEDbMAJ5JhhPgWU6SxvCbreFDRjk80lVgCHML+yUiGlgtUekxT3s42NlbQvvJrrbmOOtp1lZcS91sHKoYMjn+fnpfJ57ZHZQ28gw3o3VpunFKoT6vEVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0vNA1CXMMMgg9mVmG6CIi9oUL4OjI7vI1NDJ1D0phPM=;
- b=B58J0XZnui6nqVGZw2A+F4Tz7ZePGzPomn0mRqvpCmiqr57mAdC47LOoaRNanb7NgSbVMpnCllxXZ27m4Qu3QoxcPz0YrMfCDiavM3AesE3R0RT/S51UQFmFLFnze7HvPNNGk/QqXwbnefkju6QoIlPyUIIgygDJvDmzsOFK/E/H2wzcBRNfgkrmxerZ+RYsgxndE8f4bbZuCumiv9xpX1QX5wzKDyPFWfKqywWq3VlX6lW6PPQBOvY98t2Mho4v2qZa8AjqY5xfKIwgbda3aw7XDYfaEsMUbRBeJqFeeFb6w0LuxTP8ej6YWqHaoaTXPG/lY2CqBK47dwQz3KIMsw==
+ bh=5/rETWwmjyl6uqzoRKMOKWzJ0SVZB+CKZT+q27ot2zE=;
+ b=Qcvx8tsNx1amiIx29CNh1ATAxf4359n8D+zfMNbPGtJBSRNDClmp8Ab9LrmrDBdRp50MqrXb85+LhymQ/fisSJsN7GR/eZGvJaUt5wvBHf8dF90fLqGaUkAuSp21XdLaIZBSWXRAsYaW+0SxzQ7TAKdIGjBM8pesdDLtMwnobvVPLtUGNGY3FQnkaHnTe+SSsnlEOEHrwEKS+WAgjkPcnJ8oZXIeluBgTCmie+BXuG1rMmglExVoQeuK+opBDFzshrsY4pEgkubkYiGJ8wG/hjYANTt5tyIK9vf2wl5Ha+SCWmLde2wvuCy2NROICX3SyEnrg0y4eS2jJ7yf+C/5vQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
  dkim=pass header.d=garyguo.net; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0vNA1CXMMMgg9mVmG6CIi9oUL4OjI7vI1NDJ1D0phPM=;
- b=vMS6dT1aZ5TSkMFddgx9lPHS0I3KkrBY/hAouh878zJ7+dlKL5MVbhwaSaEivv0hU3UUWPTsbsL9XHDEgyxfynKVyCejXgALuPaRtuTGMcuR8udKVsLfnHsvkWyUGSbxsM0VelE+zuRAHppB7Y7bxiRTqczxjDUmG8VqCFxSTCo=
+ bh=5/rETWwmjyl6uqzoRKMOKWzJ0SVZB+CKZT+q27ot2zE=;
+ b=RfucGyV+cybNm14igOAajuEPUsE1G1vpKJ6IjH7O2a01YWV8pz9erDCbbOJ7W3jcq70vXyndjei0LMKmQYqaexCZpvHoG3zmsclMAWseD9TYh23bln3Ifj7GEiWff3CTSC5Utr80PWMrKLUHY+mUiNhS7ueTa5AQ8MweyueRhws=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=garyguo.net;
 Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
  by CWLP265MB6909.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1f9::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 18:25:04 +0000
+ 2026 18:25:03 +0000
 Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 18:25:04 +0000
+ 18:25:03 +0000
 From: Gary Guo <gary@garyguo.net>
-Date: Thu, 03 Dec 2026 18:24:43 +0000
-Subject: [PATCH v3 2/2] rust: const_eval: add `#[const_only]` attribute
+Date: Thu, 03 Dec 2026 18:24:42 +0000
+Subject: [PATCH v3 1/2] rust: generalize `build_error` to
+ `const_eval_select`
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-cv-v3-2-bf8bfa2593cf@garyguo.net>
+Message-Id: <20261203-cv-v3-1-bf8bfa2593cf@garyguo.net>
 References: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
 In-Reply-To: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
 To: Eliot Courtney <ecourtney@nvidia.com>, Miguel Ojeda <ojeda@kernel.org>, 
@@ -94,11 +95,11 @@ To: Eliot Courtney <ecourtney@nvidia.com>, Miguel Ojeda <ojeda@kernel.org>,
 Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  Gary Guo <gary@garyguo.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796322302; l=5557;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796322302; l=14168;
  i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
- bh=cTnX3hJ7dtRfotv+iWr7wzgTr2+73bhEKud1U+bwBcY=;
- b=CD/8U/O0dBeDzXdz7yYHA4D36lKOkGiqJO/F1pJUcmQS1VgZPsDPHE6GyntZNm/IQaUf8Oeh9
- x6uzAyyaY2GDXRazIwfGQjGdOMPkFjoamGzkwn5ZKecqmt01fKpGagH
+ bh=vryf0JAzEDeuHU4U7rASims0oRWpQEliLyf+AYvGvtw=;
+ b=nktOkFqGmx9Bjn3SQY2DkQ9iDsvMG8UpaCAdvuXdoKpaFJq5EqaHjQbzHeIewzu8gzCRV2psS
+ 2w+B3TdQX1ADUDje2GCj9WnahOrgonQWAV7B0aUOnVlFjgCYl5AmVAV
 X-Developer-Key: i=gary@garyguo.net; a=ed25519;
  pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
 X-ClientProxiedBy: LO4P123CA0349.GBRP123.PROD.OUTLOOK.COM
@@ -115,235 +116,379 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB6909:EE_
-X-MS-Office365-Filtering-Correlation-Id: d5cdb6c9-8cfb-4887-daad-08df516abfd6
+X-MS-Office365-Filtering-Correlation-Id: 94d2fd17-3735-4cac-5df7-08df516abf8e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|10070799003|23010399003|18002099003|22082099003|921020|10067099003|261026140227099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261022115727099003|261102130727099003|261022105027099003|261022113327099003|261021135927099003|261021130227099003|261021121427099003|261021123027099003|261026121527099003|261009223027099003|5023799004|6133799003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|10070799003|23010399003|18002099003|22082099003|921020|10067099003|261026140227099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261102130727099003|261022105027099003|261021135927099003|261021121427099003|261021123027099003|261026121527099003|261009223027099003|5023799004|6133799003|13003099007;
 X-Microsoft-Antispam-Message-Info:
-	84JrNHDnctaYv80O3DSg/79SSSi8yBUt/JYaTJG2QxugwbGAMKRXNGa7iUxvevtg8vut0XPRwBHmuJjzJUdbd/cqIgvf9Sg49OTyJiHpQHbL4Rw7JsdrPuJPM9VeQBfHri7BVxfmryciSb1dyUqBDKRYExUwvYV4k/1Sc86zv9Pv4NFVBqQULMgTjWJCIKcDUzc1bYwCIRMUb7fquARvn2UTcFCtjv5TT+Is6Sh+PqMr/sN2Dc96ly8gNpx7sQVG8lL3LXNVFhpCsfvnEiBQAzadR04sN0fvFTt+eUlW5Vi/xamZU8JeH3H2ZKkqUIA+TZI8GQjv5aT/0by9ulC3gABuaK6nOrikyzCbbNVMVNCGaKXDP2ojspZXUZKVmT5+PCMVP5LdKH3wkr6UJzEiLXQgJnG7VihYq5TrzH4F7Wo9ZvcvLfF5bmaBA2M9kI9ALvalfS6wzNVY2TIF4Yj9hGn/DZ62abOrvnKT7QOk+VazWsO903iy00eeXA6reJFPlkootSiGtvdw+B94jmFKeJ6vmQTWgg0QqaBgZvuBGirXLP9DnZdnV1lkUS4hQKNUEmDq0sVS5rxf4mXwgBgNn41rjlacqc57OZ/yfVluXwdBU/TmPz6wqquq5wpWKG1FLVxjxPepVcfmESWdbpbgg2tw9Mwk1oDoJ3vR/4RBn4QQuAMjhOL2bl7I5hM+OM3c1CIIgIfQU+kfaSfOt7SXfw==
+	QgaKpCgH91WFN8mKpJNxOeI5Lr/qL/+SkwHi5vEjSwmLX7csiB9kYprLkdUOjS5M5rv5zs6q9GXnVxv8TgpygTPWeP3j9eG2B66M55TYDn1oBmwInAGUwwM7Na99tCmQ2a+CfO/Sf8zwhGlgoMBlTDB0j2sCFflYru0ouGDeBRBoh8YqC+axinTLgaPP9fbvCIMhg+4h9Gr225670fmctGe1KQp433DLyowaTvC0IgDpt2hNv5IAckHoXz4sxEgpvFCd+ZBuC/fWbYwKLVcLsY0Kpg2QMQAo9RCXcuoB3YV82opzJSRv7N+XmaMZWHuPHCCh0WZS5era5wYybc/dAl9/AfdSw/UPOFfha9jFCSFke+hyr+2dtfdUWg7Eq5gvWDqYkN0YCYASzyq8rqd40q1XIaYlPyR8XqX38dHOh3uqazJ/Vx3jLTwMDrJLmkz6hEN5HPKoVd3yCSVQU1MIzQQHj3Mmd1BruFSGk16YJFREClPmhleLYMZXslwzTa+LfklcojV5yNyEBsvzRV/JNJO18MjOF6kPblSiG2dEXACFRSaF63uFxfT4+ORfOR825yGCgpkz3GIeq5G2FkYLA03PwXux3cC9O+EEkKBgtRcMXgRIiYeY/aStGZXwrEU6leh/J2BShAw5rqOph8IrjBZgaf+/SC8l6Me1yYKpUmk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(10070799003)(23010399003)(18002099003)(22082099003)(921020)(10067099003)(261026140227099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261022115727099003)(261102130727099003)(261022105027099003)(261022113327099003)(261021135927099003)(261021130227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009223027099003)(5023799004)(6133799003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(10070799003)(23010399003)(18002099003)(22082099003)(921020)(10067099003)(261026140227099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261102130727099003)(261022105027099003)(261021135927099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009223027099003)(5023799004)(6133799003)(13003099007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Rm9OYkFic3ltbjFTaHNBcUJXZkpBVHAyYWlpL2VXS2FHd04yNDdvaThmUm5p?=
- =?utf-8?B?M3ptY3VDVUwxZmRzY3ByRWRWRThBbFMwejQ1bWhCTkNtdExIYzFtdkk0c1Zk?=
- =?utf-8?B?a0p1UG9XWVhRM213SnBMVmp4ZkQvaWxtNXpWang4eW1zUnN0TDFMOTRQRGZr?=
- =?utf-8?B?T0NYZXNmMXY0LzRIZ01nT0VOcEl3THA3bWNydDNtWU1wcERuMjJtNmY2b1Rw?=
- =?utf-8?B?QTNuZVJ4RVN5NEpQc1JUWFczbXJleVdDNzlPS21nNmtjaEphQjQ4SjVNdGN3?=
- =?utf-8?B?VzFkbjFIdlR2WlY5Kys2UFdDOC9uN1lzTmYvRnZ4ZzZWVjB1eE92YzFoaDlp?=
- =?utf-8?B?SGdoTUNjTnNBRk51cGpsMmR5czBnVWVkUFprTjljUUo5VUx1bzFVdXdpNE5N?=
- =?utf-8?B?NVdoL1YwSjNrNVRVQWRqaGtCTlkzNThrZWhYSGZhYitJWXJGZ3I1Q3VHZzB4?=
- =?utf-8?B?ZlkxanZpN0Q4NkdBbUxiWGowZFJtRW01Yzl5WXpXU0VRVHNXd29qdEcxQkdn?=
- =?utf-8?B?Sm9pQVNwYXVhYXVXZGUrcGFjWmhLZkd6eFFwaUY1bnZFUS9tTXVGSlI1ZHBv?=
- =?utf-8?B?WXBPbmN4bVlsbWVWdjJFQ1BNWWh6VktZdm4xVVZzeEExWGZkbTBGQ1VjT3RW?=
- =?utf-8?B?SFBNa2cwdWNOY3gyZ1ducTdBdnNiRzZmWjJWbDBWMHRFRDl5UFhtK3MxdlFI?=
- =?utf-8?B?RjZvWFZrZ2RmbHBMQ3IrTzZ5ZXNVRU9IUHNCbjVXdmpnTkJvZTg3L3MzamRr?=
- =?utf-8?B?d2syS0xaV1NLemVSL2VaOTVaQjVYZW9QejFHVnFESkcrNHFPajMvbi9jaW9S?=
- =?utf-8?B?S0M1YS85VytzVTFGcWV5bVl4VDBCRitydXlvajNuT1V5dG9yc3dqRW5QSkhQ?=
- =?utf-8?B?blVkcnVYSk5USk1YQnpaM1RaYzJDVU1rcVpBSkJNWDlGREJHMjB5VjU2WVBo?=
- =?utf-8?B?L3ppaVN5RzRNb21NMUpwRkw1bzB2ME02aGtuNytKS2dVY1VJejdrdXlhU2g1?=
- =?utf-8?B?WGt4VWZZM1ZYM3pjbWQ4REdYRG8wVHR3a0xTTEV5b3p3R0Qya3dLNEZlNjNR?=
- =?utf-8?B?SUFFaEtNYVNOd281MDdIY2VCRUErWUlQSWxVSDRMOWRhSEsxS25JK1VIZFJ4?=
- =?utf-8?B?YWxLaUYzeVVRZDduUnpabFhQT3V4bDdZTGxhSmVtbjlxb1E1a0p5SGRzd1Zj?=
- =?utf-8?B?TmpjMWFsNlpoMFRsMXJMbG5HYmNFZ2M4WTZ6TzNQR2k3ejdFbkVRYlZNTlhC?=
- =?utf-8?B?SjZhTnpYc0hOaE1YRXhsYW5FQlo3c2dBbXRkSW5aMXVvUnNUdzNaT1NXQ1dw?=
- =?utf-8?B?MHM1U2JoTHpOekdoTzR3L0pjMG91R3lDRVBCTTI4ZTd3bmtHNjNCQjNISGZy?=
- =?utf-8?B?YS9oZEI5RFIwRzR3L0s4aGY4QWdRUEdTSzVVOFRXM1VNUmJXdVMwWHRLWlFy?=
- =?utf-8?B?NVUwOVpvSnA0YUtTZUZNcGRZUGl6UnpOL1JIL1ozdUErSkhETmsrODdHOXlu?=
- =?utf-8?B?bUtBdTZXUTdEdDJoelZvZUw5VmhuTENYK3V3UERPOFZwd1hDaXJ6d3k5bGtI?=
- =?utf-8?B?NzN1dUtkWXpJNmNneDZGR2I4aHppSWNyaDdGOEEzaDJaUVB4OVBGS0FOTUtC?=
- =?utf-8?B?WVczKzBHZHBDeG1nb3VXYmdReEhIQ0d4SER3QUxILzd2emFIMG9wVi9OSEdi?=
- =?utf-8?B?VmdBM1lBdTk4dkdLdWJISmV5MkdsMjlsVUVsV3dqa0EwT29UU1lONjFZa0Mx?=
- =?utf-8?B?RzhZTnRqR0dHNzBDWGRjd1dKQjloeFBhaGNlS0dSaGxMSFBhelAwNlQ5OVJK?=
- =?utf-8?B?c3g4bkVmMWpDNktzZ0hSTUtBOWlSZFdUZGpHMlArY0taTE5ZakVoQmNSZ0NG?=
- =?utf-8?B?Y1k0dWhobncwa3ZxUmlNb0JDQ2pnRWt1UTI4SkdWRG1uZW1KSzhCWWpyckFT?=
- =?utf-8?B?MlhLcElLZ0JoVFlrYW1hKzhPc0NaYWdzUXorQ3prMXpSRHV5UkhDSXQrMmFs?=
- =?utf-8?B?MkdwS2NobG9qSHZPOCt4emdzVGw3bWd6bHkzVjBnVE8vSTR5RlQxV1hGN200?=
- =?utf-8?B?OXZhVkNWYVlEV3dJaDZ5d0lOVXgzM2xhMml1NllyUjR4ckd4WFlyZ2NGd0h5?=
- =?utf-8?B?aG1ZUWZPeStqbkRiTlptd3Ixa1pmQWxtYVQyVkNqUjR4V1JPS0tscUEvbERT?=
- =?utf-8?B?dFA0NmJIKzJoK0dXTEpkNzlJVlA3QU80eUNEN1NQK0dWblZ6QXN5TFdHZ1FE?=
- =?utf-8?B?czNYWG9tVTRyUzBqK3JicFBHREI1b3lsMzlHbTd6cHE4S0ZsT1ZKZ0JDSXg1?=
- =?utf-8?B?aURhd3EzSVBWcTFRdFdzUXJWZHBNZ25HeEtiVXM4Y0ZZd3ZmRjV2Zz09?=
+	=?utf-8?B?OGpMVzY3OEFsTDVPNDRWa21TNUcrcC9wTkdwVHhxUnZZUWRUby9JaU5EMFM0?=
+ =?utf-8?B?K2poQ084OGI0SXUzMGpmTmhnTmp5Nnp6VDZXMklaYy9EVDd2QWRzaWUzWitu?=
+ =?utf-8?B?dUhRT1djQUZqb1plVWxzVWk1aDgzTkd2WWRwWFZEYVhqTEZiZjNZSEYrYnhK?=
+ =?utf-8?B?ZTlBc3NyUE5wM000N2UxSFhBR0t1ZEJYU0hKV1BYZ3pnUkJHODVONklIeUpl?=
+ =?utf-8?B?TWljWVFnZktwT1pod3d6cWsya3BLV2lTc0EwQ0hiZjBBdXVLcFlqTlVWcVMw?=
+ =?utf-8?B?RTNZQkwwT1huN3A1QlIxeG5sSjIvL1VUYkFlWHk4TktvQ3pBU1N0T3kzN0Fa?=
+ =?utf-8?B?V243VDAyY1RTTUNRNmE2RFlZTndTVVRJa1pmTmQwWFBiKzBKVWN5eHd3Y0Uw?=
+ =?utf-8?B?MUR2UXR0YmxpQ0JQZGhnNVhKN0JOeDA4M0doNjVLa2lLWGo3WUE3WnV2c2JX?=
+ =?utf-8?B?alRmdFZvak1ibnA3VWxIV0U0ei9OeWdlRXZwb3MzOUp1WlduOUdXejE2aks2?=
+ =?utf-8?B?ZktMTCt6eE1IOGcxYVRRcFZ6clgzcVFOYzFRYUVvSkJSa3JqdFozWGV5aFJy?=
+ =?utf-8?B?ajZBdVJlNGxrelY4Ykt4elA4Y0puR3E1WFBTZXF6eVAxN2tuaGxrMkF0aUdQ?=
+ =?utf-8?B?THZqaDVnUmNMS3RTQlZqRFdWL1RBbVlmVmowdmdvZlJMSG9kcFl3bkFRMTYy?=
+ =?utf-8?B?dG1KWWZucUg1azYwUFJLcW43ZldpT0xkZENacHp1c3VTcUtzVVlyMzlPUFhl?=
+ =?utf-8?B?NUJSYXBYNlhZemx5K3oweUN6bjkyTnhYNFBkeW9TOG13WjZ2dDZvSDd3TWdj?=
+ =?utf-8?B?VGh6V3kzbzNoVFNWQk54NGl5Unhwb1ZZSmc1Q0hrSHJaU2FaUzd0MVhuM0Rt?=
+ =?utf-8?B?ay8rNmg3aTZ6UGprNFMwRGhZOXJBY3RCR3h4amg0YmwzK3lGekJxeDFDWlFv?=
+ =?utf-8?B?YjZvNGJ4UHR1ZjFYQkhoMzFIUmRISDBpY0Z6clpJczhRZTNEVTJ2dlNWL0VD?=
+ =?utf-8?B?a2lSUjBsbDg1WCtsSEVzTHBFMHY3VG9sd3hUbGVTSWNzTjBkQm1Ga3JxN3Ny?=
+ =?utf-8?B?KzM5b2MzMkN5SGVrVisyRzlUUk8rTVVOUlNoZWNjYmVMK2pyTFBmWnV2M2lu?=
+ =?utf-8?B?QjdYOEFxbnUwUkJBSUc2MW1GbnpCNlZqeWtVZkxTaEtDZHpQQWxiNWxOdTFU?=
+ =?utf-8?B?aDFkTE83M0FrZmFFc3pqZUJDZEFvMFZsa1dwZVM2ZGhRb3oxdnRhd1BnamV6?=
+ =?utf-8?B?RURGM1FGQTN3eWxMeWJFRUVZbTZEZ2U3cXdnbWlaU1N0MU1CRWFOWDdkem9v?=
+ =?utf-8?B?Y3JBSzJFZ29DR1hNdlhKMURoQmtNRWtoamMwMlRnK3BEZHZNMmo4VmNUTDNp?=
+ =?utf-8?B?SnNGeDk0dXBuZ2NxVTh1WVFLMzFPbEtVU0JKVUN2RTVKV0pmOXdEOFNWTkkx?=
+ =?utf-8?B?U1BsWVBiQzJXazJxRGtqSG1lVzJwbFlpOEhSYVdvMkNEaTA0KytzZ3kvb1E2?=
+ =?utf-8?B?SjEyS1VOb3QvakxtbGNETkoxMEh2NG9kODh0bXZVUzFGT01HRUtxeW9rN3pS?=
+ =?utf-8?B?NndVMjV1UDI3YzB0VmFaeWJIRGhNL2kvTzR6YnpzZkdhWGNua3lab1AwYTBX?=
+ =?utf-8?B?aWx2enJ6OUx4Z1QxbWl4dzZqOENIL3M3NUJOY2Y0bUpsSFhuaGhVVTBheHpt?=
+ =?utf-8?B?elVPbWVUcDR2bEFTTlFxZnRtUE9XRGo2USs4bkI5dmJ4bFJqRU5KaVJCZDVQ?=
+ =?utf-8?B?MW9NS015cVd3KzNxTG8wZzRQV0ZTSEQrTWhoZ29hYUZxc3RaYkkwZWRMUDZH?=
+ =?utf-8?B?NlFrRzN2RWRuZUh2cEtPR3F2Umk4SU0zVHg3MEVaZnJBbzFSNndudEx6ZTZP?=
+ =?utf-8?B?UG1xaVVGYmVVZmJtOUxFOTFXRFJVQVZYZXU0bm10TW0rSXdkVTUvL245Tm81?=
+ =?utf-8?B?UkhzU1dtS25DWTBsYTBsWWwzVDBjUHA0WWRrc1dRUm90cnJ2ekJyZlhoUndB?=
+ =?utf-8?B?WWVzbUg0cU03R08zdDZEd3BLU0tNL25Ic2tqMGZPaXpESnk1MDNmbzhnTjhu?=
+ =?utf-8?B?UUZBZG5MMS9lUEZTS1Rnc1VaU3RmVDBwWnphMFgvNks4TnZSWDVDZjB0YkFJ?=
+ =?utf-8?B?Y3FpUGFEOEZaNXF6RERMZmtsVW9XRUMxZjY3Uk1LMXlPK3M3Vyt4T0xtQ3R1?=
+ =?utf-8?B?dmcvQlJ5TW9mT1BDYTFzNmpIZ1RzSCs2NEVjSThYS3E3aUFUbE1zWDlySDlE?=
+ =?utf-8?B?NnNSTmFXemJ2OThpaE5iQXc1Mm44L1g3dVJJNXk0NVFYR0twampHYkJRclVn?=
+ =?utf-8?B?VmR3dG1ndjA2aSt2MktQZVRneExKalJRMEVvTXc0WUJFa01TWUlBdz09?=
 X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: d5cdb6c9-8cfb-4887-daad-08df516abfd6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 94d2fd17-3735-4cac-5df7-08df516abf8e
 X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:25:03.8244
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:25:03.3189
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FqmsYszaKUxip1CGVf6DgTIlu/+rdxn9dsGp71xrR1SqDdWlmoVSHIk4r0M1Mu6TJW/FC98Ly6HETcW1k8dE7Q==
+X-MS-Exchange-CrossTenant-UserPrincipalName: OXU3pVMZZmvRHhdnJcTDetTaJEbjEesiB6aD7of8gL57kiRql0ivTcJ56zuQ2H4u/pnIPyddnzn4RtfvFwD+IA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB6909
 
-We have a lot of helper const functions which are intended to be used
-during const evaluation only and runtime calls should not be generated. Add
-a macro to denote this explicitly.
+Generalize the `build_error` crate to be a general-purpose
+`const_eval_select` instead, which will be the home for everything that we
+want to behave differently depending on whether it's in const-eval or
+runtime.
 
-This is similar to C++'s consteval keyword; however, I did not use
-`consteval` as the name of the attribute as it fails to capture that
-annotated functions *must only* be used in const evaluation.
-
-Convert device_id.rs as an example.
+For this to work, the build is reworked so rmeta/obj generation are split
+with different cfgs. The object file generated is always linked; in the
+absence of CONFIG_RUST_BUILD_ASSERT_ALLOW, `rust_build_error` will simply
+be absent from the object file.
 
 Signed-off-by: Gary Guo <gary@garyguo.net>
 ---
- rust/const_eval_select.rs | 12 ++++++++++++
- rust/kernel/const_eval.rs |  9 +++++++++
- rust/kernel/device_id.rs  |  4 ++++
- rust/kernel/lib.rs        |  1 +
- rust/macros/const_eval.rs | 24 ++++++++++++++++++++++++
- rust/macros/lib.rs        | 23 +++++++++++++++++++++++
- 6 files changed, 73 insertions(+)
+ rust/Makefile                     | 64 ++++++++++++++++++++++++++-------------
+ rust/build_error.rs               | 31 -------------------
+ rust/const_eval_select.rs         | 32 ++++++++++++++++++++
+ rust/exports.c                    |  6 +---
+ rust/kernel/build_assert.rs       |  2 +-
+ scripts/generate_rust_analyzer.py |  8 ++---
+ 6 files changed, 81 insertions(+), 62 deletions(-)
 
-diff --git a/rust/const_eval_select.rs b/rust/const_eval_select.rs
-index fb0670a8d925..b80221347d66 100644
---- a/rust/const_eval_select.rs
-+++ b/rust/const_eval_select.rs
-@@ -30,3 +30,15 @@
- pub const fn build_error(msg: &'static str) -> ! {
-     panic!("{}", msg);
- }
+diff --git a/rust/Makefile b/rust/Makefile
+index 80028738e51d..d938b9e9e0ad 100644
+--- a/rust/Makefile
++++ b/rust/Makefile
+@@ -28,11 +28,9 @@ always-$(CONFIG_RUST) += exports_bindings_generated.h exports_kernel_generated.h
+ always-$(CONFIG_RUST) += uapi/uapi_generated.rs
+ obj-$(CONFIG_RUST) += uapi.o
+ 
+-ifdef CONFIG_RUST_BUILD_ASSERT_ALLOW
+-obj-$(CONFIG_RUST) += build_error.o
+-else
+-always-$(CONFIG_RUST) += build_error.o
+-endif
++obj-$(CONFIG_RUST) += const_eval_select.o
++always-$(CONFIG_RUST) += libconst_eval_select.rmeta
++always-$(CONFIG_RUST) += exports_const_eval_select_generated.h
+ 
+ obj-$(CONFIG_RUST) += exports.o
+ 
+@@ -280,7 +278,7 @@ rustdoc-pin_init: $(src)/pin-init/src/lib.rs rustdoc-pin_init_internal \
+ 
+ rustdoc-kernel: private is-kernel-object := y
+ rustdoc-kernel: private rustc_target_flags = --extern ffi --extern pin_init \
+-    --extern build_error --extern macros \
++    --extern const_eval_select --extern macros \
+     --extern bindings --extern uapi \
+     --extern zerocopy --extern zerocopy_derive
+ rustdoc-kernel: $(src)/kernel/lib.rs rustdoc-core rustdoc-ffi rustdoc-macros \
+@@ -307,7 +305,8 @@ rusttestlib-zerocopy: private rustc_target_flags = $(zerocopy-flags)
+ rusttestlib-zerocopy: $(src)/zerocopy/src/lib.rs FORCE
+ 	+$(call if_changed,rustc_test_library)
+ 
+-rusttestlib-build_error: $(src)/build_error.rs FORCE
++rusttestlib-const_eval_select: private rustc_target_flags = --cfg const_eval
++rusttestlib-const_eval_select: $(src)/const_eval_select.rs FORCE
+ 	+$(call if_changed,rustc_test_library)
+ 
+ rusttestlib-ffi: $(src)/ffi.rs FORCE
+@@ -352,12 +351,12 @@ rusttestlib-pin_init: $(src)/pin-init/src/lib.rs rusttestlib-macros \
+ 	+$(call if_changed,rustc_test_library)
+ 
+ rusttestlib-kernel: private rustc_target_flags = --extern ffi \
+-    --extern build_error --extern macros --extern pin_init \
++    --extern const_eval_select --extern macros --extern pin_init \
+     --extern bindings --extern uapi \
+     --extern zerocopy=$(objtree)/$(obj)/test/libzerocopy.rlib \
+     --extern zerocopy_derive=$(objtree)/$(obj)/test/$(libzerocopy_derive_name)
+ rusttestlib-kernel: $(src)/kernel/lib.rs rusttestlib-bindings rusttestlib-uapi \
+-    rusttestlib-build_error rusttestlib-pin_init $(obj)/$(libmacros_name) \
++    rusttestlib-const_eval_select rusttestlib-pin_init $(obj)/$(libmacros_name) \
+     $(obj)/bindings.o rusttestlib-zerocopy rusttestlib-zerocopy_derive FORCE
+ 	+$(call if_changed,rustc_test_library)
+ 
+@@ -390,7 +389,7 @@ quiet_cmd_rustdoc_test_kernel = RUSTDOC TK $<
+ 	OBJTREE=$(abspath $(objtree)) \
+ 	$(RUSTDOC) --test $(filter-out --remap-path-scope=%,$(rust_flags)) \
+ 		-L$(objtree)/$(obj) --extern ffi --extern pin_init \
+-		--extern kernel --extern build_error --extern macros \
++		--extern kernel --extern const_eval_select --extern macros \
+ 		--extern bindings --extern uapi \
+ 		--extern zerocopy --extern zerocopy_derive \
+ 		--no-run --crate-name kernel -Zunstable-options \
+@@ -577,6 +576,9 @@ $(obj)/exports_helpers_generated.h: $(obj)/helpers/helpers.o FORCE
+ $(obj)/exports_bindings_generated.h: $(obj)/bindings.o FORCE
+ 	$(call if_changed,exports)
+ 
++$(obj)/exports_const_eval_select_generated.h: $(obj)/const_eval_select.o FORCE
++	$(call if_changed,exports)
 +
-+/// Assert that the code is in const evaluation.
+ $(obj)/exports_kernel_generated.h: $(obj)/kernel.o FORCE
+ 	$(call if_changed,exports)
+ 
+@@ -636,18 +638,22 @@ $(obj)/$(libpin_init_internal_name): $(src)/pin-init/internal/src/lib.rs \
+ 
+ # `rustc` requires `-Zunstable-options` to use custom target specifications
+ # since Rust 1.95.0 (https://github.com/rust-lang/rust/pull/151534).
+-quiet_cmd_rustc_library = $(if $(skip_clippy),RUSTC,$(RUSTC_OR_CLIPPY_QUIET)) L $@
+-      cmd_rustc_library = \
++rustc_library_common = \
+ 	$(rustc_target_envs) \
+ 	OBJTREE=$(abspath $(objtree)) \
+ 	$(if $(skip_clippy),$(RUSTC),$(RUSTC_OR_CLIPPY)) \
+ 		$(filter-out $(skip_flags),$(rust_flags)) $(rustc_target_flags) \
+-		--emit=dep-info=$(depfile) --emit=$(if $(link_helper),llvm-bc=$(patsubst %.o,%.bc,$@),obj=$@) \
+-		--emit=metadata=$(dir $@)$(patsubst %.o,lib%.rmeta,$(notdir $@)) \
++		--emit=dep-info=$(depfile) \
+ 		--crate-type rlib -L$(objtree)/$(obj) \
+-		--crate-name $(patsubst %.o,%,$(notdir $@)) $< \
+ 		--sysroot=/dev/null \
+-		-Zunstable-options \
++		-Zunstable-options
++
++quiet_cmd_rustc_library = $(if $(skip_clippy),RUSTC,$(RUSTC_OR_CLIPPY_QUIET)) L $@
++      cmd_rustc_library = \
++	$(rustc_library_common) \
++	--emit=$(if $(link_helper),llvm-bc=$(patsubst %.o,%.bc,$@),obj=$@) \
++	$(if $(skip_rmeta),,--emit=metadata=$(dir $@)$(patsubst %.o,lib%.rmeta,$(notdir $@))) \
++	--crate-name $(patsubst %.o,%,$(notdir $@)) $< \
+ 	$(if $(link_helper),;$(LLVM_LINK) --internalize --suppress-warnings $(patsubst %.o,%.bc,$@) \
+ 		$(obj)/helpers/helpers$(if $(part-of-module),_module).bc -o $(patsubst %.o,%.m.bc,$@); \
+ 		$(CC) $(CLANG_FLAGS) $(filter-out $(CC_FLAGS_LTO),$(KBUILD_CFLAGS) $(modkern_cflags)) \
+@@ -656,6 +662,15 @@ quiet_cmd_rustc_library = $(if $(skip_clippy),RUSTC,$(RUSTC_OR_CLIPPY_QUIET)) L
+ 	$(if $(rustc_objcopy),;$(OBJCOPY) $(rustc_objcopy) $@) \
+ 	$(cmd_objtool)
+ 
++# `--emit=obj=/dev/null` is needed to avoid rustc complaining about
++# "missing optimized MIR for an item" on dependent crates.
++quiet_cmd_rustc_rmeta = $(if $(skip_clippy),RUSTC,$(RUSTC_OR_CLIPPY_QUIET)) M $@
++      cmd_rustc_rmeta = \
++	$(rustc_library_common) \
++	--emit=obj=/dev/null \
++	--emit=metadata=$@ \
++	--crate-name $(patsubst lib%.rmeta,%,$(notdir $@)) $<
++
+ rust-analyzer:
+ 	$(Q)MAKEFLAGS= $(srctree)/scripts/generate_rust_analyzer.py \
+ 		--cfgs='core=$(core-cfgs)' $(core-edition) \
+@@ -666,6 +681,7 @@ rust-analyzer:
+ 		--cfgs='zerocopy_derive=$(zerocopy_derive-cfgs)' \
+ 		--cfgs='pin_init_internal=$(pin_init_internal-cfgs)' \
+ 		--cfgs='pin_init=$(pin_init-cfgs)' \
++		--cfgs='const_eval_select=const_eval' \
+ 		--envs='zerocopy=$(zerocopy-envs)' \
+ 		$(realpath $(srctree)) $(realpath $(objtree)) \
+ 		$(rustc_sysroot) $(RUST_LIB_SRC) $(if $(KBUILD_EXTMOD),$(srcroot)) \
+@@ -755,11 +771,17 @@ $(obj)/pin_init.o: $(src)/pin-init/src/lib.rs $(obj)/compiler_builtins.o \
+     $(obj)/$(libpin_init_internal_name) $(obj)/$(libmacros_name) FORCE
+ 	+$(call if_changed_rule,rustc_library)
+ 
+-# Even if normally `build_error` is not a kernel object, it should still be
++# Even though `libconst_eval_select.rmeta` is not a kernel object, it should still be
+ # treated as such so that we pass the same flags. Otherwise, for instance,
+ # `rustc` will complain about missing sanitizer flags causing an ABI mismatch.
+-$(obj)/build_error.o: private is-kernel-object := y
+-$(obj)/build_error.o: $(src)/build_error.rs $(obj)/compiler_builtins.o FORCE
++$(obj)/libconst_eval_select.rmeta: private is-kernel-object := y
++$(obj)/libconst_eval_select.rmeta: private rustc_target_flags = --cfg=const_eval
++$(obj)/libconst_eval_select.rmeta: $(src)/const_eval_select.rs $(obj)/compiler_builtins.o FORCE
++	+$(call if_changed_dep,rustc_rmeta)
++
++$(obj)/const_eval_select.o: private skip_rmeta = 1
++$(obj)/const_eval_select.o: $(src)/const_eval_select.rs $(obj)/compiler_builtins.o \
++    $(obj)/libconst_eval_select.rmeta FORCE
+ 	+$(call if_changed_rule,rustc_library)
+ 
+ $(obj)/ffi.o: private skip_gendwarfksyms = 1
+@@ -783,9 +805,9 @@ $(obj)/uapi.o: $(src)/uapi/lib.rs \
+ 	+$(call if_changed_rule,rustc_library)
+ 
+ $(obj)/kernel.o: private rustc_target_flags = --extern ffi --extern pin_init \
+-    --extern build_error --extern macros --extern bindings --extern uapi \
++    --extern const_eval_select --extern macros --extern bindings --extern uapi \
+     --extern zerocopy --extern zerocopy_derive
+-$(obj)/kernel.o: $(src)/kernel/lib.rs $(obj)/build_error.o $(obj)/pin_init.o \
++$(obj)/kernel.o: $(src)/kernel/lib.rs $(obj)/const_eval_select.o $(obj)/pin_init.o \
+     $(obj)/$(libmacros_name) $(obj)/bindings.o $(obj)/uapi.o \
+     $(obj)/zerocopy.o $(obj)/$(libzerocopy_derive_name) FORCE
+ 	+$(call if_changed_rule,rustc_library)
+diff --git a/rust/build_error.rs b/rust/build_error.rs
+deleted file mode 100644
+index fa24eeef9929..000000000000
+--- a/rust/build_error.rs
++++ /dev/null
+@@ -1,31 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-
+-//! Build-time error.
+-//!
+-//! This crate provides a [const function][const-functions] `build_error`, which will panic in
+-//! compile-time if executed in [const context][const-context], and will cause a build error
+-//! if not executed at compile time and the optimizer does not optimise away the call.
+-//!
+-//! It is used by `build_assert!` in the kernel crate, allowing checking of
+-//! conditions that could be checked statically, but could not be enforced in
+-//! Rust yet (e.g. perform some checks in [const functions][const-functions], but those
+-//! functions could still be called in the runtime).
+-//!
+-//! For details on constant evaluation in Rust, please see the [Reference][const-eval].
+-//!
+-//! [const-eval]: https://doc.rust-lang.org/reference/const_eval.html
+-//! [const-functions]: https://doc.rust-lang.org/reference/const_eval.html#const-functions
+-//! [const-context]: https://doc.rust-lang.org/reference/const_eval.html#const-context
+-
+-#![no_std]
+-
+-/// Panics if executed in [const context][const-context], or triggers a build error if not.
+-///
+-/// [const-context]: https://doc.rust-lang.org/reference/const_eval.html#const-context
+-#[inline(never)]
+-#[cold]
+-#[export_name = "rust_build_error"]
+-#[track_caller]
+-pub const fn build_error(msg: &'static str) -> ! {
+-    panic!("{}", msg);
+-}
+diff --git a/rust/const_eval_select.rs b/rust/const_eval_select.rs
+new file mode 100644
+index 000000000000..fb0670a8d925
+--- /dev/null
++++ b/rust/const_eval_select.rs
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Functions that behave differently between const evaluation and runtime.
++//!
++//! This crate serves the same purpose as the `const_eval_select` Rust compiler intrinsic, but
++//! implemented using linking tricks.
++//!
++//! For details on constant evaluation in Rust, please see the [Reference][const-eval].
++//!
++//! [const-eval]: https://doc.rust-lang.org/reference/const_eval.html
++
++#![no_std]
++
++/// Panics if executed in [const context][const-context], or triggers a build error if not.
 +///
-+/// Triggers a build error if called at runtime.
++/// This will trigger a build error if the optimizer does not optimise away the call.
++///
++/// It is used by `build_assert!` in the kernel crate, allowing checking of
++/// conditions that could be checked statically, but could not be enforced in
++/// Rust yet (e.g. perform some checks in [const functions][const-functions], but those
++/// functions could still be called in the runtime).
++///
++/// [const-context]: https://doc.rust-lang.org/reference/const_eval.html#const-context
++/// [const-functions]: https://doc.rust-lang.org/reference/const_eval.html#const-functions
 +#[cfg(any(const_eval, CONFIG_RUST_BUILD_ASSERT_ALLOW))]
 +#[inline(never)]
-+#[export_name = "rust_const_eval_called_at_runtime"]
++#[cold]
++#[export_name = "rust_build_error"]
 +#[track_caller]
-+pub const fn assert_in_const_eval() {
-+    #[cfg(not(const_eval))]
-+    panic!("#[const_only] function called at runtime");
++pub const fn build_error(msg: &'static str) -> ! {
++    panic!("{}", msg);
 +}
-diff --git a/rust/kernel/const_eval.rs b/rust/kernel/const_eval.rs
-new file mode 100644
-index 000000000000..78ac1c6480fa
---- /dev/null
-+++ b/rust/kernel/const_eval.rs
-@@ -0,0 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! Utilities for const evaluation.
-+
-+#[doc(inline)]
-+pub use const_eval_select::assert_in_const_eval;
-+
-+#[doc(inline)]
-+pub use macros::const_only;
-diff --git a/rust/kernel/device_id.rs b/rust/kernel/device_id.rs
-index f0b9cb84e58e..126be49d9ecb 100644
---- a/rust/kernel/device_id.rs
-+++ b/rust/kernel/device_id.rs
-@@ -10,6 +10,8 @@
-     mem::MaybeUninit, //
+diff --git a/rust/exports.c b/rust/exports.c
+index 1b52460b0f4e..47aacc1f817b 100644
+--- a/rust/exports.c
++++ b/rust/exports.c
+@@ -17,13 +17,9 @@
+ 
+ #include "exports_core_generated.h"
+ #include "exports_bindings_generated.h"
++#include "exports_const_eval_select_generated.h"
+ #include "exports_kernel_generated.h"
+ 
+ #ifndef CONFIG_RUST_INLINE_HELPERS
+ #include "exports_helpers_generated.h"
+ #endif
+-
+-// For modules using `rust/build_error.rs`.
+-#ifdef CONFIG_RUST_BUILD_ASSERT_ALLOW
+-EXPORT_SYMBOL_RUST_GPL(rust_build_error);
+-#endif
+diff --git a/rust/kernel/build_assert.rs b/rust/kernel/build_assert.rs
+index c3acb9b68a65..f7f44e381cd8 100644
+--- a/rust/kernel/build_assert.rs
++++ b/rust/kernel/build_assert.rs
+@@ -70,7 +70,7 @@
  };
  
-+use crate::const_eval::const_only;
-+
- /// Marker trait to indicate a Rust device ID type represents a corresponding C device ID type.
+ #[doc(hidden)]
+-pub use build_error::build_error as build_error_fn;
++pub use const_eval_select::build_error as build_error_fn;
+ 
+ /// Static assert (i.e. compile-time assert).
  ///
- /// This is meant to be implemented by buses/subsystems so that they can use [`IdTable`] to
-@@ -108,6 +110,7 @@ impl<T: RawDeviceId + RawDeviceIdIndex, U: 'static, const N: usize> IdArray<T, U
-     /// Creates a new instance of the array.
-     ///
-     /// The contents are derived from the given identifiers and context information.
-+    #[const_only]
-     pub const fn new(ids: [(T, &'static U); N]) -> Self {
-         let mut raw_ids = [const { MaybeUninit::<T::RawType>::uninit() }; N];
+diff --git a/scripts/generate_rust_analyzer.py b/scripts/generate_rust_analyzer.py
+index dc1219736f77..ef7180a797ec 100755
+--- a/scripts/generate_rust_analyzer.py
++++ b/scripts/generate_rust_analyzer.py
+@@ -258,9 +258,9 @@ def generate_crates(
+         [std, proc_macro, proc_macro2, quote, syn],
+     )
  
-@@ -144,6 +147,7 @@ impl<T: RawDeviceId, const N: usize> IdArray<T, (), N> {
-     ///
-     /// The contents are derived from the given identifiers and context information.
-     /// If the device implements [`RawDeviceIdIndex`], consider using [`IdArray::new`] instead.
-+    #[const_only]
-     pub const fn new_without_index(ids: [T; N]) -> Self {
-         // SAFETY: `T` is layout-wise compatible with `T::RawType`, so is the array of them.
-         let raw_ids: [MaybeUninit<T::RawType>; N] = unsafe { crate::mem::transmute(ids) };
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 482fef8be2e8..d0bc584948e8 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -57,6 +57,7 @@
- pub mod clk;
- #[cfg(CONFIG_CONFIGFS_FS)]
- pub mod configfs;
-+pub mod const_eval;
- pub mod cpu;
- #[cfg(CONFIG_CPU_FREQ)]
- pub mod cpufreq;
-diff --git a/rust/macros/const_eval.rs b/rust/macros/const_eval.rs
-new file mode 100644
-index 000000000000..b65d23c9e420
---- /dev/null
-+++ b/rust/macros/const_eval.rs
-@@ -0,0 +1,24 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+use proc_macro2::TokenStream;
-+use quote::ToTokens;
-+use syn::{
-+    parse_quote,
-+    ItemFn, //
-+};
-+
-+pub(crate) fn const_only(mut input: ItemFn) -> TokenStream {
-+    // Prevent code generation as the function is for const evaluation only.
-+    input.attrs.push(parse_quote!(
-+        #[inline(always)]
-+    ));
-+
-+    input.block.stmts.insert(
-+        0,
-+        parse_quote!(
-+            ::kernel::const_eval::assert_in_const_eval();
-+        ),
-+    );
-+
-+    input.into_token_stream()
-+}
-diff --git a/rust/macros/lib.rs b/rust/macros/lib.rs
-index f448e7f21c83..6550ffc5d0a9 100644
---- a/rust/macros/lib.rs
-+++ b/rust/macros/lib.rs
-@@ -10,6 +10,7 @@
- #![feature(extract_if)]
+-    build_error = append_crate(
+-        "build_error",
+-        srctree / "rust" / "build_error.rs",
++    const_eval_select = append_crate(
++        "const_eval_select",
++        srctree / "rust" / "const_eval_select.rs",
+         [core, compiler_builtins],
+     )
  
- mod concat_idents;
-+mod const_eval;
- mod export;
- mod fmt;
- mod for_lt;
-@@ -319,6 +320,28 @@ pub fn concat_idents(input: TokenStream) -> TokenStream {
-     concat_idents::concat_idents(parse_macro_input!(input)).into()
- }
+@@ -316,7 +316,7 @@ def generate_crates(
+     bindings = append_crate_with_generated("bindings", [core, ffi, pin_init])
+     uapi = append_crate_with_generated("uapi", [core, ffi, pin_init])
+     kernel = append_crate_with_generated(
+-        "kernel", [core, macros, build_error, pin_init, ffi, bindings, uapi, zerocopy, zerocopy_derive]
++        "kernel", [core, macros, const_eval_select, pin_init, ffi, bindings, uapi, zerocopy, zerocopy_derive]
+     )
  
-+/// Mark a function as usable from const evaluation only.
-+///
-+/// Build will fail if the function is used in runtime code.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// use kernel::const_eval::const_only;
-+///
-+/// #[const_only]
-+/// const fn call_for_const_eval_only() {
-+///     // This code will be executed only during const eval!
-+/// }
-+///
-+/// const _: () = call_for_const_eval_only();
-+/// ```
-+#[proc_macro_attribute]
-+pub fn const_only(attr: TokenStream, input: TokenStream) -> TokenStream {
-+    parse_macro_input!(attr as syn::parse::Nothing);
-+    const_eval::const_only(parse_macro_input!(input)).into()
-+}
-+
- /// Paste identifiers together.
- ///
- /// Within the `paste!` macro, identifiers inside `[<` and `>]` are concatenated together to form a
+     scripts = srctree / "scripts"
 
 -- 
 2.56.1
