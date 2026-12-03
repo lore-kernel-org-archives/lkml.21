@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308913;
-	b=bPvtnBgqfoeb9Wlb2wlucNrX7bHhuZqBX+u4SwLl3W0jJEvnIwI6Axkv+hthqL4WQWHq
-	 uBQuaeAJ9Of6Mt6BQJiq0zOT/qyGVSimggg0y1n8bL2JYOAxktj/18WwxdJWTBIK8xwe3
-	 ZUXXd0EeshvYhDwWxnsAj88dNbV6yfidi5HjH8B2lsf49ac4StL+2AM/4C6a+8Rdvr5v2
-	 qNvv5jmk+KX2X30jkLZnONz/z0NbDXDq9WGbFanNcMtrIvNwVIXZvEMXtXGXqlMMTvaid
-	 30rjzKZfbboxCGQSKl6zFXpQnfMzunavjD56LtEyRENU+GIh4xubTtZhsDadeDpJjmQ==
+	t=1796308939;
+	b=CQeRQCeUdoPh/P/GqAt+4BnPOebckMTLznRN/t3h/fusKEyPxi1w4R098ImRAoiW0Keu
+	 JfJ1JwT4GtPBUdHPvMoDG5Q1fIa0eJgoNLf1hQqF+7JiIIAeX0dPyWyyPpOmfbITYNkAy
+	 bod5STM0Aco3SK92ZieM67Q3DThbSQ6U0C0xq01wcQ5Y9S9rOYgJpDi1Ek5/uGbS7fe1X
+	 SoKaQ6EfttYKM6gCnOzM3IxJojhzz2ihg84hcgD8z5E88fS52jmNQvOzM/0gAAZsG/+97
+	 YmDFALasubzMZc3Hx+UTbz211PUao9m12qpERTbLD8a6avOnrlztmP+yDSSppSU+ZsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308913;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TBhOnFgYVVl2vOi+wznTz0GLuxfTjokxAdQFUiJ8K0c=;
-	b=jDeKiF41Puppdzaj68l1D+EK3GyML5PPfx3gpg+NoCp7ca5RrDadkHlobL60ANggkI8k
-	 gK/nqpJOHS4zjgh2OND9Za2FgwaksKES5CoGbws8nqJAoIpuYahrpa6PgrIjThlFE0TdH
-	 w1Dbt4qgPOqO5jnIkEV5A0HKG+FEzQVif22Bu7zxOajz/bTK9vqF9hmijgJiXCDjzYUJy
-	 1O8qBx/RYByaxRwnmx7N18d+24IQfXwKZRnjwqsh4BT8R8tSq6u5Z7px2iibvrRgVlxHA
-	 X7ZkiJQt51gFaepWq0VTl3wcrXmo7iR0ntcj4MscfmgdrTlMwI80fZ5Hyf0XBfw6I2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308939;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=B7daROZFgvZiIrD6grSXP69NCEyTx5NAtFYAiBy51BE=;
+	b=Yc569Sprz+XPHnJI5hHfbiSTiagiDFDk6KoiaeYED7H+7gPUn2ki0furji3WPcVBmMmQ
+	 qDS2KRtPjy1f6YBsiLnaKd9HxAZdbK/WY68YCJuLSbo72FB8sotRfqVxdDrQcpaW30iAv
+	 CtdK5OOm1OgibKTyrSANwrXWuZ4xQruJM6eX9Hb9ESahniC8HjgaXUwEqqiqg7wmwzxDI
+	 qKJWPXik/LWMhCFtQ5gsHdJ9k3sXj9e6YI055r6EPuW+d4rEf7puZA9jhSBzoLS8YimoY
+	 ePsKWKB9FkHIbvV/womb+CGmXQ5cKazu5aoruKJXUjNs6OGCPxbTGeMbY7lsr5GHiAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VAEQJJGm;
-	arc=none smtp.remote-ip=95.215.58.106
-Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odQSlOO5;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF17606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF17606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80F9606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:42:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E80F9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VAEQJJGm
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mgtTV/4SPhEw3qyU47XG341nDAbCZIiAOy85oPnANKM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796308910; v=1; x=1796913710;
- b=VAEQJJGmJfUQUREfkKJm4zjbLWJFspDHW0uSXqzcVf/SpQmpU7nw6eZc/SnOlRWSBqeDJKl9
- Y2cOFvuBUN9avh6m16TTGBCFdlEqVnhTbfBlo/JGqy/vx0qjba4zkk8s1SWbtaEdKAP6sQcuQoU
- dHDih9ARa16ZBvElEvcxGL0s=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 68008209e510de5c;
-	Thu, 03 Dec 2026 14:41:49 +0000
-X-Mizu-Trace-ID: 68008209e510de5c
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:41:14 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 03/14] lib/xarray: specify
- SLAB_MAY_ACCOUNT for radix_tree_node cache
-Message-ID: <axF_cSpKs-4U7aCo@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-3-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odQSlOO5
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so80453515e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:42:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796308937; x=1796913737; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B7daROZFgvZiIrD6grSXP69NCEyTx5NAtFYAiBy51BE=;
+        b=odQSlOO5/S+0LGPtJa4JSvlZrG+reGHj3s9QHBCeOIv3j2gm62U3jdZEYeNBHDQDT9
+         Gg4mpXpe7+BTn0QAljfBlG3TU7YoTJiKKXHn4hIvIcHdUKB0My0rEuWPR8wl4kLB1SuH
+         YJjC062meMKYu/OM3hWJP6bJlMIBU84S8iLBgKkIYCDy7dXkqcfSi8jPH04iwbiUQMfF
+         Cl6s8n9Kf0J1mpTFabJU5AD7Fi7paET/z8UXk12B4uaAEieQtg/fed3pu3PpJMhOM0wP
+         PbtcGCNqYOrVhTg+M5DnHpzI43W9PHJk/jzLZ3RkRz/1FfZ/3a+97qZe0+nKeTMmCx9H
+         hM1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796308937; x=1796913737;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B7daROZFgvZiIrD6grSXP69NCEyTx5NAtFYAiBy51BE=;
+        b=27pTPcfJYJk7h7WWN1HWs5L7OFB4w+hc4ZIEyGOMLKi7FhB107ymL+hHMX9yh3S7l7
+         SdFBEgc/CqU26M7JGq9vwboEWPygWTFao5qytqr0BMYk8I8o6dMd/rU2jpESjnc5VmYJ
+         BXeGJ5agLwUEaFaKrbS3nOWiXdT6S0ysX8YVo2p5+MGFnT/PSXf23tEndTq3LJZyA6x6
+         Pk936bniksK2pGsEbcdPx8GnGbOih3P1sdayiYHX19O8j4HnhbB4/rPDa2DAAaixTtz3
+         Dg585VdXEEuA2LQNThzi57kAGwM4QIF98okKcv7SkCyJOYvt/Bf6r/bmAQ5lZcpeoKVk
+         N5OQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWjd0foiK/tyWHD3W/nFXVgJcIVFMqdveHmY04URnAJkispbmcVcrtg27/THG6YkMR22uhROshVsD14yQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ER+xrawnm1iZoqokWFP0KSjq0H6cxkNRz1WaoDxYh/Nu6yUUd
+	Jpm9Q8weox9FSH3ghNsWI7Fsxy69gONuHyuGAC/IjrB89Yv/dLgLRfv3
+X-Gm-Gg: AZFdTZezgUlkMN+iKtHK8JQb07PcFtOxzwrZWx96eEKvg6+TlOlAKvAwaSvFN2TTxe2
+	pHvqBXcOVKarEzkJtrwzRxy+BXzKMd1nZ0itwpDjnAZ17y+zgyoURhETKZOL895L1fPuaVwVYqA
+	GL6cNPFqNbrMjrSC/XztLCy8BNj5ccpjJAyubzkPbRVfF60fEUp3poaNTidLQz8d9zZNIMRiH5O
+	OW0bRyQX3ZTviEeFF05FIip2H//mj4KnT0GPme7583WKqNTdZePoYp32xebBNcKAvAFedKdF6/q
+	pFjXiMZbpXb8Q55WhR3TqXpg1YN+XJjnKntD0Qw9Zf24yHetXbbAdnHdsQ85OGOjn+2XTDOecbY
+	sXxwipVW6FoGskWPp0YE4MbezH1uMdgbkG97qGaFQB2fquRepl/QkWM2xFQvNz+LpEwg5chmd19
+	RogUF7QON5KQmY0fkApy4cUxE2krD1/N8rAWUHklaLkK0hUf2VDukETFLZNIvGW2xpU6NAaUucv
+	pInpGcrrDzzgX/m+I2VXf35C/FHMeJwwpwrDvOFh2fr4220UQ0bZKDYiSHyk6WwPSfLEhk36oVZ
+X-Received: by 2002:a05:600c:848d:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bb8880c7f1mr905781005e9.19.1796308937157;
+        Thu, 03 Dec 2026 06:42:17 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm824549455e9.2.2026.12.03.06.42.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:42:16 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Thu, 3 Dec 2026 15:42:14 +0100
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 15/31] bpf: Add get_func_arg[_cnt] support
+ for kprobe multi functions
+Message-ID: <axF_xnfy7sEFkQ5d@krava>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-16-jolsa@kernel.org>
+ <DNAQ0MPM7SRU.V7FHAKJTZJT0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,29 +106,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-3-7c680f02a734@kernel.org>
+In-Reply-To: <DNAQ0MPM7SRU.V7FHAKJTZJT0@gmail.com>
 
-On Wed, Nov 25, 2026 at 09:37:04PM +0000, Harry Yoo (Meta) wrote:
-> XArrays with XA_FLAGS_ACCOUNT (e.g. the page cache) allocate nodes with
-> __GFP_ACCOUNT, and xarray/IDR callers can also pass GFP_KERNEL_ACCOUNT
-> directly. Specify SLAB_MAY_ACCOUNT when the object may be charged to a
-> memcg. __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+On Thu, Dec 03, 2026 at 01:53:11AM +0000, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
+> > +	cnt = kprobe_multi_entry_args_cnt(run_ctx);
+> > +	if (cnt < 0)
+> > +		return cnt;
+> > +	if (n >= cnt)
+> > +		return -EINVAL;
+> > +	*value = ftrace_regs_get_argument(run_ctx->fregs, n);
 > 
-> Path: __filemap_add_folio() (i_pages has XA_FLAGS_ACCOUNT)
->   -> xas_store() -> xas_alloc() (gfp |= __GFP_ACCOUNT)
->   -> kmem_cache_alloc_lru(radix_tree_node_cachep)
+> cnt is the number of args, but n selects a register.
+> They differ when a struct takes two registers. sockptr_t has 16 bytes:
 > 
-> Cc: Matthew Wilcox <willy@infradead.org>
-> Cc: linux-fsdevel@vger.kernel.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  lib/radix-tree.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>   sk_setsockopt(sk,  level, optname, sockptr_t optval, optlen)
+>                 rdi  rsi    rdx      rcx:r8            r9
+> 
+>   n  fentry       entry, this patch  inlined, patch 16
+>   -  -----------  -----------------  -----------------
+>   3  optval, rcx  optval, rcx        -EOPNOTSUPP
+>   4  optval, r8   optval, r8         optlen
+>   5  optlen       -EINVAL            -EINVAL
+> 
+> optlen can't be read at the entry.
+> The same prog gets a different arg for n == 4 at an inlined instance.
+> Should n mean the same as in fentry?
 > 
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+right, it should.. helpers go away with the addrs[] change, but the
+arg specs have the same problem, user space would need its own copy
+of bpf_jit_place_args with the arch tables to get the slots right
 
--- 
-Thanks,
-Hao
+hum, I need to check more, but I wonder if we should keep the
+bpf_get_func_arg helpers in the kernel after all.. it's a lot of
+complicated code for user space tracer, while kernel can reuse
+what fentry already has
+
+thanks,
+jirka
