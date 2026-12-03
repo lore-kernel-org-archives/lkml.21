@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269072;
-	b=FsLRnjSx9Hix+h5KRcHUMTqSgsC6/lCNUbaUo8Qh0bH+HZECrmsrJoIPgEu8ogmrRuWX
-	 /4dLxMn0Emvk27myD1Rv/exTObzeCB20PaYqilez1d4h8VZexuc89JEfI1huZVmPOtbTz
-	 teFzdhNEd3RZaE27Te9LJompotzzB1TAqR8NLUuDPDpGb4ZrlDYiKDLaMVqhwVlsrVpw8
-	 FM2vJ9X/HSrVaDBJQk8wFuEKcl29ViDnGcWnHpKbAqkiiZa0sKYuPFQDcGg56m9iBpm66
-	 UOWBbHR0JdyDyAGdMNJWDtwNxZy43lj1DkBfw8VHc78cWWQTJKR+UwgZD7uodk8P1nw==
+	t=1796269089;
+	b=5bb83LD7mQKEqQtsa2XdEP2/wRdQU5+Y6isnaxBJjCytu6sjSjPiIP+bph/5qMqMGEY2
+	 PRx8MHckLrsI/T4UsqqexKBJxCLR/ysH7GpLByOb+NZM9mTJ17dqlvnAn5t0k7WiAiR8i
+	 LiBRIv1EK+Lpmebb/OwfNqkx7n43w2IQ+UVxJjdJCyAQf39fgw2rRSnRr9ps2yjcVRsx6
+	 eE9G+wKWoShpXUcQ7dbfEEJs6WhE2OnRuVfT2g7JYr9RtrkdvLQM7TmrG7G0g06gAyLgb
+	 wyy8Y8c/1iGc4n93KxWBTxyFGW5XuiM8eM+bYOPEHSzH4+5CBgdOW7yUtEF1N6OlvVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269072;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=LVf1IOwoiBM6UVA1LxKVgWdoimP15/n+CIvlH8p73+c=;
-	b=MZ9o6AQSn9Y7Hgr0Ad+ew/JFJ9+ZrQsh2Ek/N9/28RcY9wz80687FZQ5I7W04y6GBfgg
-	 pqRv7Fp8tRRjkun1DBUj66/nvWYE3LjKHwzqsgsUQhn5gvprX0IrfLmIrGYBmaTSQXR3v
-	 De1cAGt2XVY9aUrdFaT9Uha+ZIZuE8kmIYJKhJ+K9peFz387RcRfVB36Lnccl7toNw/PW
-	 gMasv4/rmiyytLnPjWo6FZO8YrTSQSoQfk+tJFDbUueKn8wUsyqra0a1p7ycG+t11HkGt
-	 rsiK108J+SHc3X289JBRaXt9vEUelDb3RL7OYVL7oTuiRvKRlxaZgKKvu+p0I5ULyyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269089;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=APMPKaOQWAQjNOpwNudo3iJ00eYdbNDrwsdPC7ApbVs=;
+	b=vj+t6SUH1CkFWmO/GJ14qRRHQBuhdZFvNnITm/h+xgZ6cT8L4sICaZEPWh9m6vFHCdZa
+	 BzBrNw/OXcBMBCD/o7UggHFpnZ87h9+kqJuT0L+K8oyFwQ1WxZvUGEYNaxd8mNX+excsV
+	 mkd8ABNuOMfQFth34W2IBR/Ab1M+G2cJnioBsJRP2rmLmG1MFYyGCpMHNfoHPWGF3FVXQ
+	 8PMSKT2Nr8PQFuzcuOL5jM6DnvuYxrrPqao980Fl9rVaANQElMZWFQxh0WeUVfLdZKEgl
+	 RGcdDH2kGjn614vpal78ZFIbnYERsutWZrQ8MwC+4Zh0PQBq7nx7nOfV7cR9zniGA+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdKy28FA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9F7606A684;
-	Thu,  3 Dec 2026 03:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9F7606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAB3iJkM5BBrm6FFAg--.18343S2;
-	Thu, 03 Dec 2026 11:37:48 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] media: ov7670: propagate clock enable failures
-Date: Thu,  3 Dec 2026 11:37:46 +0800
-Message-ID: <20261203033746.59774-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7AD606A682;
+	Thu,  3 Dec 2026 03:38:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdKy28FA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0002C1F00896;
+	Thu,  3 Dec 2026 03:38:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796269089;
+	bh=APMPKaOQWAQjNOpwNudo3iJ00eYdbNDrwsdPC7ApbVs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WdKy28FA9CoE1Y2wr7yXTDB8fQlvKRghzshMb0Foh5vpxe1GcT9udraAIbBFLEIUB
+	 rUoUS5dMxIStQGPH382tHpfSATRQ5ZwjoHBGOmE2eEfWE2KG5OSiLDm0GCB0GueylS
+	 QZcdZFozeEfLjC3dvGkD2lsWC3mp6NgiREA7NWdv3l8Fia0oumxcsG6kH4yQmPnOiX
+	 z6KguUoFG4CwsIv+TyCdhL/CGd3AmoCFAVwL6JHu8kQ7sawg1iW5xd/670vRpHz34j
+	 4NHKFioBk4oWlrYDbR2a67LlX3pA0fu/4mVyG2b6KSbo4QWKpRGwJWBSKQi63N4TSV
+	 aQKaoYgZfuBtQ==
+Subject:
+ Re: [PATCH net v6 1/2] net/rds: drop rds_trans_sem around laddr_check()
+From: netdev-bot+sashiko@kernel.org
+To: chenaibing@cmss.chinamobile.com
+Cc: achender@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kuba@kernel.org
+Date: Thu, 03 Dec 2026 03:38:08 +0000
+Message-ID: <179626908850.3146.14670637682082504192@kernel.org>
+In-Reply-To: <20261202024054.1945-2-chenaibing@cmss.chinamobile.com>
+References: <20261202024054.1945-2-chenaibing@cmss.chinamobile.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,107 +62,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAB3iJkM5BBrm6FFAg--.18343S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJw13Xr4ftF18Zw1fGFWxZwb_yoW5GFy3pa
-	98Ka4Yyr4Fqa4Sga92yF48AF15G3yfCFy7GFWxJ34xZwsxtrnFqF48tFyYvFsxKryxC3Wa
-	yr40qr4rCrW3uaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkE14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v2
-	6r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
-	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI
-	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267
-	AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
-	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUxcT
-	PUUUUU=
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-ov7670_power_on() sets the powered state even when clk_prepare_enable()
-fails. Return the error before toggling GPIOs or setting info->on, and
-stop probe and the subdevice power operation if the clock could not be
-enabled.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The issue was identified via static analysis and manually reviewed.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Fixes: 030f9f682e66 ("media: ov7670: control clock along with power")
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
----
-Changes since v1:
-Keep the existing power-state checks, scope ret to the power-on block in
-s_power(), and leave runtime PM conversion out of this fix.
-Previous version: https://lore.kernel.org/r/20260828091506.6732-1-pengpeng@iscas.ac.cn
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The v1 mail recorded LLM assistance without identifying the model.
-I can't identify that version from the submission record.
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+- [Medium] rds_trans_get_preferred() (net/rds/transport.c) now takes the
+  transport's module reference with try_module_get(), drops…
 
- drivers/media/i2c/ov7670.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+--
 
-diff --git a/drivers/media/i2c/ov7670.c b/drivers/media/i2c/ov7670.c
-index 5a553d50f3a367de1b7d7d7e299181b7b4b78d79..c6ebc0abf71e15b6c924054b421df42401770d06 100644
---- a/drivers/media/i2c/ov7670.c
-+++ b/drivers/media/i2c/ov7670.c
-@@ -1648,14 +1648,17 @@ static int ov7670_s_register(struct v4l2_subdev *sd, const struct v4l2_dbg_regis
- }
- #endif
- 
--static void ov7670_power_on(struct v4l2_subdev *sd)
-+static int ov7670_power_on(struct v4l2_subdev *sd)
- {
- 	struct ov7670_info *info = to_state(sd);
-+	int ret;
- 
- 	if (info->on)
--		return;
-+		return 0;
- 
--	clk_prepare_enable(info->clk);
-+	ret = clk_prepare_enable(info->clk);
-+	if (ret)
-+		return ret;
- 
- 	if (info->pwdn_gpio)
- 		gpiod_set_value(info->pwdn_gpio, 0);
-@@ -1668,6 +1671,8 @@ static void ov7670_power_on(struct v4l2_subdev *sd)
- 		usleep_range(3000, 5000);
- 
- 	info->on = true;
-+
-+	return 0;
- }
- 
- static void ov7670_power_off(struct v4l2_subdev *sd)
-@@ -1693,7 +1698,10 @@ static int ov7670_s_power(struct v4l2_subdev *sd, int on)
- 		return 0;
- 
- 	if (on) {
--		ov7670_power_on(sd);
-+		int ret = ov7670_power_on(sd);
-+
-+		if (ret)
-+			return ret;
- 		ov7670_init(sd, 0);
- 		ov7670_apply_fmt(sd);
- 		ov7675_apply_framerate(sd);
-@@ -1873,7 +1881,9 @@ static int ov7670_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
--	ov7670_power_on(sd);
-+	ret = ov7670_power_on(sd);
-+	if (ret)
-+		return ret;
- 
- 	if (info->clk) {
- 		info->clock_speed = clk_get_rate(info->clk) / 1000000;
+net/rds: drop rds_trans_sem around laddr_check()
 
-base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
+This commit changes rds_trans_get_preferred() so that it takes the module
+reference for each candidate transport while holding rds_trans_sem. It then
+drops the semaphore before calling ->laddr_check(). The goal is to break a
+lockdep-reported circular dependency between rds_trans_sem and rdma_cm's
+handler_mutex.
 
+Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2bc.camel@kernel.org/
+
+> diff --git a/net/rds/transport.c b/net/rds/transport.c
+> index f8001ec808671..904b9351e7613 100644
+> --- a/net/rds/transport.c
+> +++ b/net/rds/transport.c
+
+[ ... ]
+
+> @@ -101,15 +100,26 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
+>  	for (i = 0; i < RDS_TRANS_COUNT; i++) {
+>  		trans = transports[i];
+>  
+> -		if (trans && (trans->laddr_check(net, addr, scope_id) == 0) &&
+> -		    (!trans->t_owner || try_module_get(trans->t_owner))) {
+> -			ret = trans;
+> -			break;
+> -		}
+> +		if (!trans ||
+> +		    (trans->t_owner && !try_module_get(trans->t_owner)))
+> +			continue;
+> +
+> +		/*
+> +		 * ->laddr_check() may create and destroy an rdma_cm id, which
+> +		 * takes rdma_cm's handler_mutex.  Don't hold rds_trans_sem
+> +		 * across it: the module reference keeps trans alive.
+> +		 */
+> +		up_read(&rds_trans_sem);
+> +
+> +		if (trans->laddr_check(net, addr, scope_id) == 0)
+> +			return trans;
+
+[Severity: Medium]
+Does the module reference keep trans and ->laddr_check() alive while
+rds_rdma is still in MODULE_STATE_COMING? The commit message says:
+
+  "The module reference keeps the transport and its callback alive"
+
+However, try_module_get() only refuses modules that are in
+MODULE_STATE_GOING:
+
+include/linux/module.h:module_is_live() {
+	return mod->state != MODULE_STATE_GOING;
+}
+
+rds_ib_init() publishes rds_ib_transport through rds_trans_register() during
+module init. rds_rdma_init() can still fail after that point:
+
+net/rds/rdma_transport.c:rds_rdma_init() {
+    ...
+	ret = rds_ib_init();
+	if (ret)
+		goto out;
+
+	ret = rds_rdma_listen_init();
+	if (ret)
+		rds_ib_exit();
+    ...
+}
+
+rds_rdma_listen_init() can fail with -ENOMEM from rdma_create_id(). It can
+also fail if rdma_bind_addr() or rdma_listen() fails, for example when
+RDS_PORT is already bound in RDMA_PS_TCP.
+
+On that failure, do_init_module() frees the module and does not wait for
+references taken by try_module_get() during COMING:
+
+kernel/module/main.c:do_init_module() {
+    ...
+fail:
+	mod->state = MODULE_STATE_GOING;
+	synchronize_rcu();
+	module_put(mod);
+    ...
+	free_module(mod);
+}
+
+Before this patch, laddr_check ran under down_read(&rds_trans_sem). The
+down_write() in rds_trans_unregister() therefore waited for it to finish.
+Now that the semaphore is dropped, can this interleaving happen?
+
+CPU1 (unprivileged, bind() on AF_RDS without SO_RDS_TRANSPORT)
+rds_bind()->rds_trans_get_preferred()
+    try_module_get(trans->t_owner)    /* succeeds in COMING */
+    up_read(&rds_trans_sem);
+    trans->laddr_check()              /* rds_ib_laddr_check() */
+
+CPU2
+rds_rdma_init()
+    rds_rdma_listen_init()            /* fails */
+    rds_ib_exit()
+        rds_trans_unregister()        /* down_write no longer waits */
+do_init_module() fail path
+    free_module()
+
+In that case CPU1 would run freed module text and touch freed module data,
+such as rds_ib_devices and rds_rdma_cm_event_handler.
+
+The follow-up patch in this series, "net/rds: defer the probe cm_id destroy
+to rds_wq", seems to make the window larger. With that patch,
+rds_ib_laddr_check_cm() queues module text on rds.ko's workqueue:
+
+	INIT_WORK(&pw->work, rds_ib_probe_work_fn);
+	pw->cm_id = cm_id;
+	queue_work(rds_wq, &pw->work);
+
+rds_ib_exit() flushes that workqueue right after unregistering:
+
+	rds_trans_unregister(&rds_ib_transport);
+	...
+	flush_workqueue(rds_wq);
+
+A probe that is still running in the window above can queue its work after
+that flush. rds_wq belongs to rds.ko and outlives rds_rdma. Could
+rds_ib_probe_work_fn() then run after rds_rdma has been freed? It would also
+be touching rds_ib_probe_pending.
+
+> +
+> +		rds_trans_put(trans);
+> +		down_read(&rds_trans_sem);
+>  	}
+>  	up_read(&rds_trans_sem);
+>  
+> -	return ret;
+> +	return NULL;
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202024054.1945-1-chenaibing%40cmss.chinamobile.com
