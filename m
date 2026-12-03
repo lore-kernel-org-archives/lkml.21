@@ -1,145 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291705;
-	b=dS0FolvGuioAdtRP5B0i332sAtkge49unadjmnwmJ3idZGPPJ1SnpNeJ6/3hdU/N/QX4
-	 QfOFKbfKjNbW9EqkrMrGwjFeCzBezCpLUnyZN1aoeTVX7PM+rMVAdDS9c6bgCgWZLnipu
-	 e1kW03K+qK6HVaKfkchs/xA45HZeeIx5D5dCme4vasSpNJ/sI3TLtEWMEalJ/wg589uBM
-	 Xxk4NUrpRBIJ0K61rXf8MrqjeGT2nMyhwkUWdwXwgxWkVLdS0BA5uIl/PH+pRjrEOiaTV
-	 u5iiPRJ/oAc62UpEO+7GWmjMP0Cbx64/p3f5GDeWcMXi0ZcXbxRN0UPuIr+g60liRAA==
+	t=1796291736;
+	b=1clyXIHdVjkqTXlHjEBfMToAO69nZPrCAsirK4W4fvEQfwr1Gx0fc0f3rzwqv5soIBAx
+	 2yKNEyV/I+NqbkaiZGWiPuA79XGNYRhMpOD3UYNlhX5Cp7gpLauY81L6MpI4/4qWPL0qF
+	 5SJ9XpBg3rueIH/l+bLEEJFxYrQvCdDLroUr6IQfvLKs+WY4+8LzGqCliZadYU2H+tUpk
+	 S7Pt/YjCoD7HotzKr85sAYs3RiqNoe98I0XGUq3FG2NU6GhkvFMCvQXeMufkjs/iHhG99
+	 x1mHby1C1V/90iCflpzXYAVGW28bRMwA4myPKaAUNKeQS8IYp0VUzueAitZPx74jaxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=DuJH8oNIFG77nFLDgeAcwshTnckCrnr1QIaHl68whUE=;
-	b=kQZFoxGfkdG98NGOlvoKAoywAwbSA5sI7XM8iQFCWFOxGa1zrHfDb1YbctTPc36bI/x2
-	 ljAT/KsRvnANa0FCet3gKJxPWZUzgCSxXZeYx2nWiz13Xyu7wJZVYaTcih4u8SQvnaqaO
-	 U5x9YD/pEeuaovZ2xQFM/Fyzq+f1faQOxzcucXhWTKhTGQsaqEpdn1trOnmoc0ZyF8Egu
-	 dCpfM1aF4NWBiECF3bDQ7aU9NIdP+MCuJWNF2BdPKFq8cNavUzZAtbKm+8Lqk3RWhwZKD
-	 bv7fMshVeP06EC91znaLrjmPDOIZs/SEOqHwE2zxCuHSH29vU8Q7++AHlKOx0APAdZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291736;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+2OS/zmq/phT08xeIno6p+ydcbdlph6hTREhq6U3+XU=;
+	b=X91HhgYPxnyERlOsWhAD1b3xf40J/1DdhseYC0RKcemzdJah1escnPRBppUK8S6SeD3c
+	 VOGsrVJEcNTAYp7Z+AdBazyeBfqPFV0X1gvRbL/zH2thf3Pzs0oyeeT6ypBkCEEmO/3Mj
+	 LAmu5sILmaDPafKnPcyDNCIAJDOoxGaMxAMSzBtHYudPgBslgmoLwr564jewKjPlGTxId
+	 sKSctYkLbLmjneANKiQJ3iO2K0OhLGSVFJ6DF/5csNHDLArC8XLJ7ArpOZmLy+g7p8mQf
+	 mojbpv3qJDvtSQHVjg7XCuzitqFrymaMHU+4LZnjaH4CJG3JaOwJ4PMkuW2o89f+q1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+Tklw1J;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZXOAtJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E257606A334
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:55:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E257606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FB0606A322;
+	Thu,  3 Dec 2026 09:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+Tklw1J
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdece95eca4so3053584a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:55:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291704; x=1796896504; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DuJH8oNIFG77nFLDgeAcwshTnckCrnr1QIaHl68whUE=;
-        b=x+Tklw1JdYfSuALwkyfpAS1KFioJQ9v1r6ebxCw6JZFoO+v7DgS4NW2UHxwLzLcO77
-         yiTpxiL4wJslafouYBg0ah+wQsJApw3yn7ltfitXq0TYsMtFd/Xj71RQjymaMgdFDXcd
-         QLrVrSG0jIGMlhPX14mnd0tOpHVF1Mwy343Bglw3dbcVG4wFdGvhDQ5fNKtFHqUHBs9+
-         lFpFjDjHQgLg+xhYKMBfT2O0dKac+JyWTUDljf6JudDLg79oEbNXGLGwptLnl+Bs/GtG
-         bNG+XTeQCYvNpPGuBSpTo3r7X0JcLMq5XArK4SNWLCWIjH6j3dwcj0OqgSNAh0OUKRsi
-         Re+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291704; x=1796896504;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DuJH8oNIFG77nFLDgeAcwshTnckCrnr1QIaHl68whUE=;
-        b=2oXfCMEFQmW8kJphghMWOvtAvJ6FKDiEWbuPrty9VsEaGOLZ7yO8r/R2g0zmJN9oXV
-         hhD7CPzaNl9NWqVUf5Yxm8SCJ/reswS3utG14H7BR5sTSoF/RvuRpqtR8dJ1EkSjs/iV
-         Zcib+r4l1NpuAARXiNU5A17gLfEeRRc9zUo/+y0nc5ykkZmmRXxNKppZz/qH8JU/mx/9
-         GOOGnWBOtq92qvcDxVSDEtPMC2OEJdSStNzaDsri9D+zV5PacAToGT6M722oMokLX8wQ
-         aDjXXrEaKVy5qSX45ymOGrEG2ar+nRxXQF0xl2DB6W8GxzuV2FzH1LQzB6bF5eg4rPUh
-         7pTA==
-X-Forwarded-Encrypted: i=1; AL+hErEswp+whePKMfR+qerDxPfKn1A4TtKsjsewtGtz8Brafu9EE5SG5WookTUV4sz5wH4XH17njwuOQBOAo9Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BWiHWHRD/11nPpvofzwLUsMQQvMEaO3DhQMNBUs53zVj6/kv4
-	3mXhpYYlVWWuzt0I4LKK9KA5mWISlSTdirjXV9DcFa0GznBv3ZZdpTwu
-X-Gm-Gg: AZFdTZecC28TS6lgrJTKAjfkz8RiwYknNemzwm1OsvO69KRxi4pZrhEup40TO0aFBwz
-	YnfYVpxk3PQoVKtYZi1qNxYDi9a69X7w6TH6klEo0M8y8VmqeJQEuHQRxfhNsiivCVRm8uSMQLL
-	S+r97OF7I2r37FAX0FNohPoQBbbrRZ1mAGyC7/UcNWkFn8sEtgeZmJlDifSfyXlKoEi+GaAv0Yu
-	dyLLByeV7tl6h7V2hIs7Yc77S6B2hFMOu7RofMQXaNSrAJ6aOVHDn8Ac+Pi1dT89I/k9EjNoOJ3
-	fQbSItnLLGyc/Ye04CIDbYvlYurh4Ze8sotSQqb2YW93V1hsDKxtQsXjpMiAa91sHV/LqCHQuO+
-	CMbGCBxKEDiR0Lw0a6YgaHxgcP7ejPTpIzYe6FEHaNhAMIq+twVi+rvKCDxUNQnaizTYXSfUmwG
-	hxK7AK0IRiHntS3u3xDJKXBrnWTx5GKzqPdBTRE/DrWbpAm5gyRyOBAUrfHjJTLZekvuywyAPkk
-	znLwBk2x1jPm83vJJbrajyAQ61g1E/q05APOTpV6wWr/w/xT9J5S6acCcA6rvKxYzHzx3RtdMXN
-	mipT2XuvA2grWujmfE5W7QHbB+yD+crIQXBqd+zOj/oUXoajbQWljduTqLJFSg==
-X-Received: by 2002:a05:6a20:244b:b0:3ed:bbab:9386 with SMTP id adf61e73a8af0-4014d35ab9cmr43413275637.42.1796291703712;
-        Thu, 03 Dec 2026 01:55:03 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.13])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm14888567a12.20.2026.12.03.01.54.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 01:55:03 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Kairui Song <kasong@tencent.com>
-Cc: linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Chris Li <chrisl@kernel.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Nico Pache <nico.pache@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Gregory Price <gourry@gourry.net>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Hugh Dickins <hughd@google.com>,
-	SJ Park <sj@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Yu Zhao <yuzhao@google.com>,
-	Vernon Yang <vernon2gm@gmail.com>,
-	Zicheng Wang <wangzicheng@honor.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Kairui Song <ryncsn@gmail.com>,
-	Xiang Liu <liuxiang.277@bytedance.com>,
-	Ehab Ababneh <ehab.ababneh@intel.com>,
-	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Kunwu Chan <kunwu.chan@gmail.com>,
-	Hui Zhu <hui.zhu@linux.dev>,
-	Maxim Muzafarov <maxmuzaf@gmail.com>,
-	Tianyi Chen <hi@tychen.cc>,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	damon@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v7 12/19] mm/damon: convert to LRU refs based operations for MGLRU
-Date: Thu,  3 Dec 2026 17:54:22 +0800
-Message-ID: <20261203095442.49295-1-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com> <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZXOAtJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D111F000C1;
+	Thu,  3 Dec 2026 09:55:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796291736;
+	bh=+2OS/zmq/phT08xeIno6p+ydcbdlph6hTREhq6U3+XU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TPZXOAtJoS5m2RXZ8CcgKaeUXexTibYqqmOxIa/IN9BaI13jvbmxy7ge5kKftQ3lz
+	 OgLnK3qKrVdSkt/68OA+gFx2XX6mAUQ1y8QzuJ1vqvSgaxVy0umGQf1q/h1F+7CJAN
+	 Bs1nq40UV/asE9qDsaDW/lOFdVD3jy9/SWlZ3JYHj6gmze876i0WyoYci3mhZuQ3C2
+	 1CHKn1MUhthz2hC2ImX+hSt3WkILX5RKGrnTao7fiAk4iuclagr7zay8sPK2Q36lCa
+	 BGvrTqyyR0wRuOK7r2KopZFJW+t9csSvRsW2Y4iAUwWc7HjFl6BZtLg5XtJEfESS2E
+	 d9eFdfK0HtIXw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xZ3XJ-0000000511E-3Wm2;
+	Thu, 03 Dec 2026 10:55:33 +0100
+Date: Thu, 3 Dec 2026 10:55:33 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Dave Ertman <david.m.ertman@intel.com>,
+	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of
+ class and bus_type name
+Message-ID: <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
+References: <20261130225340.96859-1-irogers@google.com>
+ <20261130225340.96859-2-irogers@google.com>
+ <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
+ <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,18 +72,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
 
-Hi Kairui,
+On Tue, Dec 01, 2026 at 08:36:26AM -0800, Ian Rogers wrote:
+> On Tue, Dec 1, 2026 at 12:26 AM Johan Hovold <johan@kernel.org> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
+> > > class_register() and bus_register() pass .name to kobject_set_name() to
+> > > register the subsystem kset in sysfs, which fails with -ENOMEM if .name
+> > > is NULL.
+> > >
+> > > Annotate .name on struct class and struct bus_type with __must_init so
+> > > missing names are caught at compile time.
+> >
+> > I don't see the point in doing this as any superficial testing
+> > (i.e. registering the bus or class) will catch this.
 
-> Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
-> also clears PG_young.
+> You are right. The hope is to push a run time problem into a compile
+> time failure. If we have good run time test coverage a compile time
+> attribute won't catch anything new.
+> 
+> For context, I gave this presentation at LPC:
+> https://lpc.events/event/20/contributions/2392/
+> And the series adding the attribute is here, with the first user being
+> kobject::release:
+> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
 
-Makes sense. Clearing only PG_referenced can leave a nonzero refs count
-under MGLRU. Using folio_clear_lru_refs() resets the full count and keeps
-the PG_young clearing. LGTM.
+Thanks for the pointers.
 
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+> The patches here come from a desire to try to capture this __must_init
+> behavior as much as possible. kobject::release showed issues with
+> users not initializing kobjects properly, these changes did not. I
+> think there are 3 things I can do:
+> 
+> 1) try to adopt __must_init widely based on inspecting runtime code to
+> try to make runtime problems compile time ones (the approach here),
+> 2) adopt __must_init only when bugs were encountered and __must_init
+> would have prevented them,
+> 3) just avoiding __must_init altogether.
+> 
+> For (2) it is also evidence that we can add runtime checks. For (3)
+> the feedback from people like Kees and Greg was that the attributes
+> were useful and we should add them.
 
-Thanks,
-Lian
+I can see it being useful for fields like .release and other callbacks
+not used during registration/probe, but for the first two patches here
+it really only helps a developer with recent clang before the very first
+test run (e.g. in the theoretical case that they forget to name their
+new bus or class).
+
+So maybe start with a variant of 1 by adding it to structs where there
+is a potential benefit?
+
+> I feel this change doesn't introduce much noise. There are advantages
+> in terms of documentation and for new users, so overall, I prefer the
+> change (and approach 1 in general).
+
+It does add some newlines and clutter to the declarations, but I guess
+that's not too much of an issue.
+
+> Do you feel the change is excessively noisy and creates churn, so you
+> don't want to see it land or are you just kind of meh on the
+> __must_init attribute idea?
+
+No, I'm fine with this. It was just seeing this applied to two instances
+where the benefit is essentially zero that threw me off.
+
+Johan
