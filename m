@@ -1,102 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796272716;
-	b=yQ06nDgRJ/FiAGLYO/m3z1XzVAZr8moQb+gZRT47SNd/tc500+KbIJkTgH5Xl5GKRqnQ
-	 L58xGIkKUOs09t/JQsTXm8GGrO7r05GXS5cG0h0Tppu7alkqeeB9YV1CQf5ga7SRgnGdm
-	 XXSL/VAH/QXHYoRzHiRc4Km6Rn2Z15X+TtwrkhPoD4idstYj4YYP8VCMavg6ZLGxFHYAb
-	 ljFDppTpVGtq8Qf4qa7CtPVssXNqggknP1D5WLghb8I29grphwNfGLgyRl8CFwyQR3JNH
-	 GlKUCIE6rKVYcodSESsmd79hKstU7JJYLHCpxbS2FkGx4wYWYUcnGbDp47QsBw0e+hg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=VkUMhT2QMRnAKuHKVR0S+uozo4yR0LiHIfJ4kZ4z55/U7UkzVjAWhah/pqcTQ150ZLTo
+	 wENiUoWlnQu9JfuyK/A7+WwGfV+Iy+n9w7erEY4t9zzFG0uluXpVmiuj+lx+91d4Jdsxa
+	 JBc+/vMxEbXJrxfTg7uZtFGSF4d1jDq8EP459BdDaEczmJ7On1W6ylk/tZk6vX3LV5LQc
+	 WLNxYzKWpv9h1bnvD9cioeuQYkAR+HfKKDy2M33b4pIl3AmELhTMV8ZRPZiLZ40mYNaSl
+	 kE/qFe54kt3w2eaYV7Ma3pvs5/XbKTytsvfwCbXggAgRxswF9uHg4A8hRCGWkcw817A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796272716;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=b0uh64sPTB1j2bXBT6uim4/4QnCa/WyTOqH5f8BVnhs=;
-	b=rFjwYSLuXmNg86HByNCuv3pi5mj3m14StC/4yP/TuxLSi/nUKHYVxjsrLLeBU35Sx9CJ
-	 cH4QyboOadxYwDTRTFzfJ4ka1iMrjPp3X+O8zcxtdGO3ogNgbuLShf3j7P1DAPWJHsZiO
-	 W3LReK0P0+pluKMZLl8u4Em56ayU8xxqrxM7SooABbkb9ueTpOo8SfQIBWMX2gfuKWoix
-	 GNuv6HE2ieGIe4CCXYh7ODJDfFDcdEuW5ZMqCu6o/SWi4Ej5mRjyCyOkTp5Mg76BwYU4/
-	 GScp3aQsJlwWlMja15djjCKVpmdg9plnc974LFYZojz6+7weeaaGTEV/7RXMiEb37Ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KNSIJy6k;
-	arc=none smtp.remote-ip=209.85.160.225
-Received: from mail-qt1-f225.google.com (mail-qt1-f225.google.com [209.85.160.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=KBhZKC3cl0voACDQkTu1x6cpBCyVxyw6mDB2adMJYQ8=;
+	b=Wd0z4JYmi0R9Ac4CIDeLtp4WymXULLRJz247FJ4d5ybQ98X9F9FW0x5VcRjsEA/RJMeW
+	 7/XBPfMN05B38nwWiY+jfIeBukVeqYEbF7dNv/dO6l+aoDSgU740ld5m3EH376p6BTHUd
+	 Qcg4FMIMzowxy2ZIeSELwjwlcrXPKQlO9TjzIGWRZHyQ8Kf3JANsTIgaQGmUTfiu+sIAi
+	 MejsRK/oiY1QoDn1BfBC/Y/DZFClUk0ks1n90NuHgZ3dR7TO4maMNWztuBv63s3WKqx74
+	 F8ZaJKUKkeEypnyF1s7iLU1RftNyUODqUiMPV4+J1cfvQgLXqhHkFmoRk5YP8iAm0HA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpRx7i2x;
+	arc=fail smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA9D606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA9D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDE0606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CDE0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KNSIJy6k
-Received: by mail-qt1-f225.google.com with SMTP id d75a77b69052e-53644b28706so193021951cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 20:38:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796272715; x=1796877515;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=b0uh64sPTB1j2bXBT6uim4/4QnCa/WyTOqH5f8BVnhs=;
-        b=kXKDi85QDxRZDICnfFlvV+ccCfuXRmmfum3qU8Wmfrp/CxSA8b0gD30l9MwfhEhddP
-         Jin5QPUpI0u7IKWim/zz9uebXMgCijQ9tWWtXTU27XQ2ZF778vXqqp5sEWnmcsnvoKy8
-         kHVKQoY44RxspJk+yKlqjaZgT/zUEIGWvIeMxk+OCm5Pl86nx6+aZFrDo0F1jK2ioFfN
-         7wTbuS9848NhImv+YB3+qRWBeoc8WbN9KHepry8fPN+iznQz9CNEmWfEGEYWPqLIwCKA
-         guDfSjyRUx0euoCUhewVI9qPv86Gwu/wkXqgEDjOtGFE96x+2wESejTuxKXsQGInPnza
-         XGjA==
-X-Forwarded-Encrypted: i=1; AL+hErG+n2IRRm+YjpwPYJ/lBpyeVcNNOX3u5HoYVGIvwN5PoDp2KydsJy9DCgvnbMy6qRendv9l/oioh2u17r4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YZOoXkWa7rhCmWkHdaDCuv/O2TikHzRC6fxaetDOOyFjv1OhL
-	CKWfm4BH1BfGx8fKLBSnMmYvAcwoQQWy2lszBq9ix1HDdiSj5dynpT0TjQ6k7ctScx54sI6o1j5
-	Gq1piSSmnyyspqP6ZxrPob0/crmHSOZXs0j+gjls/ArWgfwPiNVbX2LWWu4p7pTfHbxB5pPCWzT
-	mouWywqs+FSBDvfoGENEhT2lhvyYtJi6vbRBPy9OdZovv5nTL0tlThyyqTtGkDbewmKB6p1Y+X7
-	a+0eoYZIJ9w9k37gRhM9eIT
-X-Gm-Gg: AZFdTZfdV5Bv8kIBLHLXQ87dcpKDESHd+TnMjbF7s6L3S7qsoqMS5luWszBOV7ZjxXF
-	aLrFxcq9zjZxwT8z9NTXVKxTRsQcwh/mK/YFMbEeqmvUbwe1q/m3SzyVWX4rJihRY95P+YTHKFe
-	lQ5JekwlMkxeWE/Bm5mphzuiRkvBWzkyj3b3xm7H3JAf9qvnymsXaKzkeLcJ71HECtp9kCW1h16
-	ezqZHaA5HIb9C6Zg9T2YL2BJhT2KoeFjax22yomDEYT/N3XfJ7KqDaN4QNBwv7w20VKKBSrOYS0
-	Xhl9ZDUMPuwu32pcn6wYl45aP/51/JyIR2tkFPHm9mELXDebJbqB2f7KCSSOlLl5rWz4HZPOvPm
-	UH0HVPEwiU+MDwl36dgnoXV63LbFyynUTgxnxDvFgY7ZMbQGrU3UHe9mbkmNr0ibvHyNtmt7Ael
-	r46G5ceNYi4c7sgupL60LV8SiNMj5j2jZ+YanQZqVstEM=
-X-Received: by 2002:ac8:5d55:0:b0:55d:34f7:3d19 with SMTP id d75a77b69052e-55d76a5ddeamr797186641cf.56.1796272714705;
-        Wed, 02 Dec 2026 20:38:34 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-55d7880eb01sm2203081cf.12.2026.12.02.20.38.33
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 02 Dec 2026 20:38:34 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-383ec96a7deso16688062eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 20:38:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpRx7i2x
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796272713; x=1796877513; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b0uh64sPTB1j2bXBT6uim4/4QnCa/WyTOqH5f8BVnhs=;
-        b=KNSIJy6krVya+cRlXDPE/Kd0lEQfUJgRmT0XIVcX9km8u1IBfJqdhTiQ6JXS3mSu5+
-         twu4mT7xN2CNQRkocWFeP+SJ8xMh/mmMFaJHOt8QAV7ZC0TRjiJbL/8KGqK+hLdk16Y5
-         icgOLxkCXJ2ivc4NgawfdNlfMNmLxRvFFGrCI=
-X-Forwarded-Encrypted: i=1; AL+hErFZ5/kGCKqYTeO5/Ka7anBzvnDr6h8NwGRkWlYqUyDelFwzcTv4697ji1yRU2+AuD3rzkuI0e0cSlH+Irs=@vger.kernel.org
-X-Received: by 2002:a05:7300:51d3:b0:387:217d:98d with SMTP id 5a478bee46e88-387217d0b6fmr7520002eec.32.1796272712777;
-        Wed, 02 Dec 2026 20:38:32 -0800 (PST)
-X-Received: by 2002:a05:7300:51d3:b0:387:217d:98d with SMTP id 5a478bee46e88-387217d0b6fmr7519972eec.32.1796272711960;
-        Wed, 02 Dec 2026 20:38:31 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm109321801eec.19.2026.12.02.20.38.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 20:38:31 -0800 (PST)
-Message-ID: <6c32c119-26be-4217-ac8f-e74f543070d5@broadcom.com>
-Date: Wed, 2 Dec 2026 20:38:30 -0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796272715; x=1827808715;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=KBhZKC3cl0voACDQkTu1x6cpBCyVxyw6mDB2adMJYQ8=;
+  b=cpRx7i2xQdloM7WMyns6X6HyPky5tACXZ0F5aIFTpcFu5cP8nLvRZQrx
+   oR4KqEFzSojT7qXreINR1hjgy+eiHMTr6L41zSbGAHK6xEPzfdkUtJZ9b
+   tRzkwxXz+AyrQxbExovTu2Dt9CmnKfyU9N/F1sT/1We1/++Eq3Ck5ETek
+   VK9QGwsjx0Ya3NvKcYJyGJVQPVY6DJ6yA1wPU57Jxfm3pEYmo97gB7Y4Q
+   +pJbbUdYPS+TR8lzfvFnZd/HEt8PUEWxF0/VCIuAvD36EDoBUnu1I9HKt
+   4EbGYKYyxYTtnMwfN3L5DuA3lgIV152pdrqtsrWEKNEEMnoLKZ5cWYMtN
+   Q==;
+X-CSE-ConnectionGUID: rAORcwThTUq4LfHhP7k1JQ==
+X-CSE-MsgGUID: H/MJLRdZSkmhpiycrtAP3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5098421"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5098421"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:38:28 -0800
+X-CSE-ConnectionGUID: 51ehxnllSX2AynXIAjZyIw==
+X-CSE-MsgGUID: 4KnqLUI4QqSGFFnv10C0SA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="15459868"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:38:28 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 20:38:27 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 20:38:27 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.24) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 20:38:27 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=B+qSXtg75ZlXL9hLKPi/cIwxnZfcSzMwD9rlkxvmLm49eSPojRtqRdMOP08Bdezqi8+Q39NxmViROcLCaC7eOZHUsJxDrGRNG4mvF1NDQKOBRSjPPC1+QkUHPVi+T1D/DLS4Hu0hY9j6GFgF+IFC6xsBjHcF3+/PnAQhHUjtrF59n54Zbv1KKPJby7djKP1qKudRVHAooqfXZg3l7Bze/KYNMC+/kWlBPB44H0jSR2s6Gn8Y9zpHWDO5z5+MrBJzvBcUExE3C7uS5enEh6vrWQF4B8ms/y5AeNDI6icmQ2elpFAJHR+caYS7YR439pczUPOK9eMaMh3nuwx32S19lQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FKWIt2NWhiddhdnkldNUNsb9YK2vk7AGtDBjsehL+rg=;
+ b=Damz5pmLrEi4aBNuqAw5pn4QaMn2a9hXyA1Yxei21mKvMiJ/IAEITTkxM+dx0JmtGmBKUp3rf1Dmu4+kKGWIPUJdUIoUnAAH0qxj/lSbk/bWpkkWaguFRRX6CW0htTXBkZdsSswXr26C/Od+CvWd2/phxtMNlMYYi+ybwBFqBQxnYpbObyvq9xr8pXazX9wvi2ZfHi5bY44ydHml++xe5UXhj20YvdKh+AshEJ7Ri5wCUXIEn66nyhN2NuM+hhtDeXkW5QjtjEsh6e0TH2wjB/3EoPIpUmHHCH2GkKvXv+uknArKi4hX7xLU7AfJzwo2C8mKrmlzIMLHWd121UT10g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
+ by IA1PR11MB6266.namprd11.prod.outlook.com (2603:10b6:208:3e6::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 04:38:21 +0000
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 04:38:21 +0000
+Date: Wed, 2 Dec 2026 20:38:19 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+	Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+	<arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	<linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+	<thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v5 23/36] drm/xe: Preallocate system BO backing outside
+ the dma-resv lock
+Message-ID: <axDyO00fs7oo_yrb@nvishwa1-desk>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
+ <20261202233323.3743190-24-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202233323.3743190-24-matthew.brost@intel.com>
+X-ClientProxiedBy: SJ0PR13CA0094.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c5::9) To MW3PR11MB4684.namprd11.prod.outlook.com
+ (2603:10b6:303:5d::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,89 +141,626 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 2/2] net: bcm4908_enet: keep the RX buffers when the
- RX channel does not stop
-To: Kordian Chmielewski <kudzo51@gmail.com>, netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, bcm-kernel-feedback-list@broadcom.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-kernel@vger.kernel.org
-References: <20261202095611.156840-1-kudzo51@gmail.com>
- <20261202095611.156840-3-kudzo51@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261202095611.156840-3-kudzo51@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|IA1PR11MB6266:EE_
+X-MS-Office365-Filtering-Correlation-Id: 73315416-5646-45df-2ff9-08df50f742a5
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|4143699003|22082099003|18002099003|3023799007|11063799006|10067099003|260925021311599003|56012099006|260925022911599003|260925021911599003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261102124527099003|261102123227099003|261009221227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: oRraqK68KiCC2ExbvaedlKjwG1mzKJzKlH2FW7bkCxEXip+efxmnJ9rQzctahCfDPbCfXi7dEzgepzczzuLwxYeBoMeL7YVNkot5gapWxX3aSMkLQg3CYblI2IxHj3A/m8XF7xAZOOeVo2LI+q9g0wwYQL5ivHfviA2qG0eDpt3NiSO/31yXux3ciV+xu45mMExO39s2h981F/7dVpR4c0cYJwuvc8blRB7yzXIMFsn4ZhdX6NC3kkWovbWkQphAv5peMHJBknfExVjl2MX7iBTjTldM/f6VgBgx78FcqwlAWfegIGwz/IYnO6d9qfRy8L+8sXMdldN9mzvCCdmnAos+CqITw6X1D0mtvKy04df6snzBfPPiUOtO03T/xEXuBstk4kLnyA3EsdUjdTF06aXtT8h3YW/cmSSPpYV3kBwSuGclKFa5K1cdLeD8TZNlfzkHmKsdOod5nxYhwNwPl2s84BNediTZkrsXuM2fzKNKs4qYdx6OnIfzm5Oi4Zjw7UWCSNH1z0VCROZpt3K1V/MIpeOIDBgn2/oFLWRHnjKziPPMC+7lf0HW/zZxrBrSTFJuhbE6P53C0Cd1K/wcNYC3xi5zPwuvJWglBqMu1ofJsGjBDJB0H/eFsxPOJwyp0C/GTcngYGIgXo7XEiQjVeBxX+Ove7WC27dMbJGIJeU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW3PR11MB4684.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(4143699003)(22082099003)(18002099003)(3023799007)(11063799006)(10067099003)(260925021311599003)(56012099006)(260925022911599003)(260925021911599003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102124527099003)(261102123227099003)(261009221227099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?UgEx2JkG8374mORAslghehXRAtAABFV00ds4VymtJK5pzJVCXskN1rbwgZ?=
+ =?iso-8859-1?Q?UEPoqwLo6hHC1DRAjSrVHgzeMdXWMEJh+RLsXqamU9HLtnKdikND7P2cJK?=
+ =?iso-8859-1?Q?zLKUZ7lYItP30N3xX7M9Ex2gZtv6Q9Hvj2lO/4GG7kwf8Lgfi2956QFKsW?=
+ =?iso-8859-1?Q?WKs+WKRvB/nVyewgmOpl3oiJF7I1UzXYVgcGANYISgZ5pRhnu+JeNgt96F?=
+ =?iso-8859-1?Q?vl0j26A4oKqi6KoACOo/6yrByko6FCo2h/8HErQDxA/rShUYPhe68eAN34?=
+ =?iso-8859-1?Q?tLitcSLzc+kQ3d6R5sTXiTL9/2lM0Ryuipn5rB6FEUMap9uN3kaeEC2HRs?=
+ =?iso-8859-1?Q?FeHQSvykZY302EM+InjwkzXwCETjtOCuJWSNLmE2wyJdzhz8C1xd2qR5Dh?=
+ =?iso-8859-1?Q?l7V/g8gM+8stMKHQw8bZfvFDRFvC+veNkrlFRrZ/PDXuK2nOWZwXjN7Ubu?=
+ =?iso-8859-1?Q?LzRfCX/vQapF5Z3si8r2HaazOWIrbrJAgreJSJfpSt3IWGf1upL4tex0vm?=
+ =?iso-8859-1?Q?ab+AggJ7+1lVI5mzMnKdpDGJeClOcqHQKEXo7np3UB+rIku/4xOUsYy2vU?=
+ =?iso-8859-1?Q?wuTVFFmkbQhXjbYMDVKIBEZNPSlHwe4i2kO9hIg1X9sFsNzP30nyd/UDVf?=
+ =?iso-8859-1?Q?ezuDdpmjT+z2uKV5lV7AWpWF7X/FpTS/SDgIrxpNgm9L2ddOcpGLGLkVJf?=
+ =?iso-8859-1?Q?5MUHZy4A6vqo5bmpZmV4UooRYxPeKYe66WuifV5WgGGvHgPbQgfbkqSUU9?=
+ =?iso-8859-1?Q?xclN6eIddP0XUnwzIvFmSEQyZEaKSx4rpuw3nINhxcycBIsk540VqNwfZb?=
+ =?iso-8859-1?Q?syL2sz30LApv/VFYqq3SOWnCDwbGjNWCF6vNzM4WnVU4/cqoXbfVfpCr+8?=
+ =?iso-8859-1?Q?ELCgU/J7m6ZKrqAZpQfSuasq1Bs5lSUpFWcg/Wwk6QcG8yIA/FAsuycj7E?=
+ =?iso-8859-1?Q?XRv0Qa282cdjqBIKa7pf4+1s5tg3tKuBmbwjHnzeDQ8EZ08Hx6mYow89vo?=
+ =?iso-8859-1?Q?RL0RZwgklyrw6/mY7Xw3ilmeCZwZd6X4S4wxUAvT57N9ENg0uGz1dDjYNr?=
+ =?iso-8859-1?Q?+KeQ09HxIdb4Mq6L9BMnmoSICuUfg9GyPaKx5jM/PaaHlt55KYYs3H3yOW?=
+ =?iso-8859-1?Q?cZFqyYz2NQDHqM70ct+c0KkP9fpki+eVo+uckr8R+MozBnPQ5+h14FvJH4?=
+ =?iso-8859-1?Q?kO4ffmR1eVftsaWfiP3iAYimUnJD1LIoFRH4iUt7K3d6d4B05r4gLWHwmU?=
+ =?iso-8859-1?Q?+SFm9e2nleudJ6faeBw3NCDMxbGAfkqcpWXPRddMAhbk3/1VnK6AXyFh/w?=
+ =?iso-8859-1?Q?twqEeuJ5PEbKieCKMGIgs2a1PgVY1crgTtTRyijMyAQ6d+c4s+V724DEIt?=
+ =?iso-8859-1?Q?6gAKac/BKFaEJKsMhxCtw1FilioesW9HODEnnSmxOoWKN5wfj3T5+DSwyc?=
+ =?iso-8859-1?Q?KolhDlJpJoPaSSHpG9c+PgDeVGDL6YygjK64+geZ70cZq2WmlQHhQb7xu+?=
+ =?iso-8859-1?Q?CMu1Zj3ca4mopwKhEOwy2ksE4atG4CMcdQpzMf/LBkI3D8ORaze3hbr7Cj?=
+ =?iso-8859-1?Q?t4Ss1TOacvHJLv13mebnvF4HAWzCREBwS/ziaFe2KZHSycpecnEfixTEw3?=
+ =?iso-8859-1?Q?9wda46birW5QQHsryk/Km4jntAQmZQkJ2tq2rthgldF7zU4EDycGpA7OwF?=
+ =?iso-8859-1?Q?XVKJ1v2rXmQdnn/KGP+M6j5KmDeqJl+pd2MWezqD154amZXQlgL2OtYGUQ?=
+ =?iso-8859-1?Q?90H/jbh9M1c71DEMEZ715rcwRXsn7DC2TpFvAPLBFYGuVm+A4YAdAGIJM2?=
+ =?iso-8859-1?Q?td9CTWro4OpCIxf5tzaU3biYvU5qmjpkRGNtKmVkDr1Qchxf0FOp?=
+X-Exchange-RoutingPolicyChecked: hxXds1wB836M+KQ+Oyma2cAjnNV+EjksAfIHHj4Or11ElCJPo2TLry+k864Q34ZmMd0QpmZ+bCjArMvhZf3iBwIHqfh77BW3ArS6Rh8ANV3ZhPseCrWHjinCdqfI7YECH02/GPpiVruqTunNRl+e8jBE3ZYpmZO9fZCs1CJm+ZSB2dVQ5FjX7X/MHYxx+mmfbJPA+0xJG53bOHj1SvgUSAmnsgGFTlTZiLhPMqH17q5IzYjI9lUVZrWk1D/Y7KbNnk6Fd2XW3sYkTeL6GSssgdVdYW0yCLTi14SAPxuzRZ5vzOZkc1uwhA4goKvGAl452yMQxS7UWzdktc+u9tE40w==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 73315416-5646-45df-2ff9-08df50f742a5
+X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 04:38:21.6866
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vl5FFNnA7i6xUxW3T3PT+VJepD31A6QoEeOelBboQNAb3R6IQ/ngOl05DyEapvdXgEbzCPjUDA2CFN39CqKP9CrjmcOug+8T6hySV9UaJeN09vMDCSVxqGkfKT86QF+q
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6266
+X-OriginatorOrg: intel.com
 
+On Wed, Dec 02, 2026 at 03:33:10PM -0800, Matthew Brost wrote:
+>xe_gem_create_ioctl() populates a buffer object's backing store inside
+>xe_validation_guard(), i.e. under the dma-resv lock.  For a system-memory
+>buffer that means the whole page allocation - potentially stalling in
+>reclaim or compaction - happens in the critical section, holding the
+>reservation and blocking anything that contends on it.
+>
+>Use the TTM full-preallocation mechanism to move that work out of the
+>lock.  For a system-only, non-deferred user BO, allocate the entire tt
+>backing up front, before entering the validation guard, and hand the bag
+>down to the populate so it merely installs the pages:
+>
+>  - Thread an optional struct ttm_pool_prealloc through xe_bo_create_user()
+>    -> __xe_bo_create_locked() -> xe_bo_init_locked(), which stashes it in
+>    ttm_operation_ctx::prealloc.  All other callers pass NULL.
+>
+>  - In xe_gem_create_ioctl(), for XE_BO_FLAG_SYSTEM BOs that are not VRAM,
+>    stolen or deferred-backing, call ttm_pool_prealloc_fill_full() before
+>    the guard and ttm_pool_prealloc_fini() after it.  The bag size covers
+>    both the data pages and the appended CCS backup pages, matching the tt
+>    layout in xe_ttm_tt_create(), and the caching mirrors the same path.
+>
+>The fill is best-effort: on a short fill (or if it is skipped) the pool
+>allocates the remainder in-line as before, so this is purely an
+>optimisation with no behavioural change to the created BO.  fini() only
+>releases the unconsumed tail, so it is safe on every success, error and
+>OOM-retry path (consumed pages are owned by the tt).
+>
+>The fill requests reclaim backoff for higher-order chunks
+>(@beneficial_reclaim_backoff) when defragmentation is supported: Xe runs
+>a background defragmenter that upgrades suboptimal pages to beneficial
+>order in place, so there is no need to stall this user context
+>reclaiming/compacting for contiguity.  When defrag is disabled (VF CCS)
+>there is no later upgrade, so reclaim backoff is left off and
+>beneficial-order pages are taken up front.
+>
+>To size the preallocation before the xe_bo exists, factor the CCS-pages
+>decision in xe_bo_needs_ccs_pages() into a parameterised helper,
+>__xe_bo_needs_ccs_pages(), and query it directly from the ioctl.
+>
+>v4:
+> - Use helper function in xe_gem_create_ioctl (Niranjana)
+>v5:
+> - Fix build for certain Kconfig (Sashiko)
+> - Rework math to avoid overflow (Sashiko)
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
+LGTM.
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-On 12/2/2026 1:56 AM, Kordian Chmielewski wrote:
-> bcm4908_enet_stop() frees the RX buffers even when
-> bcm4908_enet_dma_rx_ring_disable() timed out, so the DMA may still
-> write a frame into a buffer that has been freed.
-> 
-> Do for RX what commit e2785f0ff0a2 ("net: bcm4908_enet: release the TX
-> ring on stop") did for TX: return the timeout and, when the channel did
-> not stop, leave the buffers to the DMA. They are leaked: the slots
-> forget them, so that nothing frees them later, not even the error path
-> of the next open().
-> 
-> The wait itself can also give up too early. Its 2 ms deadline is counted
-> in jiffies, which is a single tick at HZ=100 or HZ=250, so it can pass
-> after the first read of the channel config. With the change above, such
-> an early timeout would leak all the RX buffers. Wait with
-> read_poll_timeout() instead, and still clear ENABLE on every read that
-> finds it set, as the loop did.
-> 
-> Sashiko's reviews of the TX ring series pointed out both problems, the
-> second one in a TX copy of this loop in v2 of that series. I have not
-> seen the RX channel time out on the hardware.
-> 
-> bcm4908_enet_remove() still frees the descriptor ring, which the DMA may
-> also write to, after a stop() that timed out. This patch does not
-> change that.
-> 
-> Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
-
+>---
+> drivers/gpu/drm/xe/tests/xe_bo.c      |  12 +-
+> drivers/gpu/drm/xe/tests/xe_dma_buf.c |   4 +-
+> drivers/gpu/drm/xe/tests/xe_migrate.c |   9 +-
+> drivers/gpu/drm/xe/xe_bo.c            | 151 +++++++++++++++++++++-----
+> drivers/gpu/drm/xe/xe_bo.h            |   6 +-
+> drivers/gpu/drm/xe/xe_dma_buf.c       |   3 +-
+> 6 files changed, 146 insertions(+), 39 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/xe/tests/xe_bo.c b/drivers/gpu/drm/xe/tests/xe_bo.c
+>index 22a2e8f8143a..68a7d5eb74bb 100644
+>--- a/drivers/gpu/drm/xe/tests/xe_bo.c
+>+++ b/drivers/gpu/drm/xe/tests/xe_bo.c
+>@@ -89,7 +89,7 @@ static void run_only_leaf(struct kunit *test,
+>
+> 	bo = xe_bo_create_user(xe, NULL, li->alloc_size,
+> 			       DRM_XE_GEM_CPU_CACHING_WC,
+>-			       XE_BO_FLAG_VRAM0, NULL);
+>+			       XE_BO_FLAG_VRAM0, NULL, NULL);
+> 	if (IS_ERR(bo)) {
+> 		page_size_alloc_restore(xe, &saved);
+> 		if (PTR_ERR(bo) == -ENOSPC) {
+>@@ -183,7 +183,7 @@ static void xe_bo_page_size_alloc_mixed_bos(struct kunit *test)
+> 		 */
+> 		bo = xe_bo_create_user(xe, NULL, SZ_1G,
+> 				       DRM_XE_GEM_CPU_CACHING_WC,
+>-				       XE_BO_FLAG_VRAM0, NULL);
+>+				       XE_BO_FLAG_VRAM0, NULL, NULL);
+> 		if (IS_ERR(bo)) {
+> 			int err = PTR_ERR(bo);
+>
+>@@ -366,7 +366,7 @@ static void ccs_test_run_tile(struct xe_device *xe, struct xe_tile *tile,
+> 		kunit_info(test, "Testing system memory\n");
+>
+> 	bo = xe_bo_create_user(xe, NULL, SZ_1M, DRM_XE_GEM_CPU_CACHING_WC,
+>-			       bo_flags, exec);
+>+			       bo_flags, NULL, exec);
+> 	if (IS_ERR(bo)) {
+> 		KUNIT_FAIL(test, "Failed to create bo.\n");
+> 		return;
+>@@ -445,7 +445,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
+> 		xe_vm_lock(vm, false);
+> 		bo = xe_bo_create_user(xe, vm, 0x10000,
+> 				       DRM_XE_GEM_CPU_CACHING_WC,
+>-				       bo_flags, exec);
+>+				       bo_flags, NULL, exec);
+> 		xe_vm_unlock(vm);
+> 		if (IS_ERR(bo)) {
+> 			KUNIT_FAIL(test, "bo create err=%pe\n", bo);
+>@@ -454,7 +454,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
+>
+> 		external = xe_bo_create_user(xe, NULL, 0x10000,
+> 					     DRM_XE_GEM_CPU_CACHING_WC,
+>-					     bo_flags, NULL);
+>+					     bo_flags, NULL, NULL);
+> 		if (IS_ERR(external)) {
+> 			KUNIT_FAIL(test, "external bo create err=%pe\n", external);
+> 			goto cleanup_bo;
+>@@ -719,7 +719,7 @@ static int shrink_test_run_device(struct xe_device *xe)
+> 		/* We can create bos using WC caching here. But it is slower. */
+> 		bo = xe_bo_create_user(xe, NULL, XE_BO_SHRINK_SIZE,
+> 				       DRM_XE_GEM_CPU_CACHING_WB,
+>-				       XE_BO_FLAG_SYSTEM, NULL);
+>+				       XE_BO_FLAG_SYSTEM, NULL, NULL);
+> 		if (IS_ERR(bo)) {
+> 			if (bo != ERR_PTR(-ENOMEM) && bo != ERR_PTR(-ENOSPC) &&
+> 			    bo != ERR_PTR(-EINTR) && bo != ERR_PTR(-ERESTARTSYS))
+>diff --git a/drivers/gpu/drm/xe/tests/xe_dma_buf.c b/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+>index 792376e965f1..dae03a4f6af1 100644
+>--- a/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+>+++ b/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+>@@ -127,7 +127,7 @@ static void xe_test_dmabuf_import_same_driver(struct xe_device *xe)
+>
+> 	kunit_info(test, "running %s\n", __func__);
+> 	bo = xe_bo_create_user(xe, NULL, size, DRM_XE_GEM_CPU_CACHING_WC,
+>-			       params->mem_mask, NULL);
+>+			       params->mem_mask, NULL, NULL);
+> 	if (IS_ERR(bo)) {
+> 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+> 			   PTR_ERR(bo));
+>@@ -215,7 +215,7 @@ static void xe_test_dmabuf_move_notify_no_resource(struct xe_device *xe)
+>
+> 	kunit_info(test, "running %s\n", __func__);
+> 	bo = xe_bo_create_user(xe, NULL, PAGE_SIZE, DRM_XE_GEM_CPU_CACHING_WC,
+>-			       params->mem_mask, NULL);
+>+			       params->mem_mask, NULL, NULL);
+> 	if (IS_ERR(bo)) {
+> 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+> 			   PTR_ERR(bo));
+>diff --git a/drivers/gpu/drm/xe/tests/xe_migrate.c b/drivers/gpu/drm/xe/tests/xe_migrate.c
+>index 7feb704b0984..eba991e28af0 100644
+>--- a/drivers/gpu/drm/xe/tests/xe_migrate.c
+>+++ b/drivers/gpu/drm/xe/tests/xe_migrate.c
+>@@ -649,7 +649,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+> 				   DRM_XE_GEM_CPU_CACHING_WC,
+> 				   XE_BO_FLAG_SYSTEM |
+> 				   XE_BO_FLAG_NEEDS_CPU_ACCESS |
+>-				   XE_BO_FLAG_PINNED, NULL);
+>+				   XE_BO_FLAG_PINNED, NULL, NULL);
+>
+> 	if (IS_ERR(sys_bo)) {
+> 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+>@@ -675,7 +675,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+> 	ccs_bo = xe_bo_create_user(xe, NULL, SZ_4M,
+> 				   DRM_XE_GEM_CPU_CACHING_WC,
+> 				   bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+>-				   XE_BO_FLAG_PINNED, NULL);
+>+				   XE_BO_FLAG_PINNED, NULL, NULL);
+>
+> 	if (IS_ERR(ccs_bo)) {
+> 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+>@@ -700,7 +700,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+> 	vram_bo = xe_bo_create_user(xe, NULL, SZ_4M,
+> 				    DRM_XE_GEM_CPU_CACHING_WC,
+> 				    bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+>-				    XE_BO_FLAG_PINNED, NULL);
+>+				    XE_BO_FLAG_PINNED, NULL, NULL);
+> 	if (IS_ERR(vram_bo)) {
+> 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+> 			   PTR_ERR(vram_bo));
+>@@ -979,7 +979,8 @@ static void access_memory_test_run_tile(struct xe_device *xe,
+>
+> 	bo = xe_bo_create_user(xe, NULL, ACCESS_MEM_BO_SIZE,
+> 			       DRM_XE_GEM_CPU_CACHING_WC,
+>-			       bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL);
+>+			       bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL,
+>+			       NULL);
+> 	if (IS_ERR(bo)) {
+> 		KUNIT_FAIL(test, "Failed to create bo: %pe\n", bo);
+> 		goto free_buf;
+>diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+>index bf8078635932..7b9017e9c758 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.c
+>+++ b/drivers/gpu/drm/xe/xe_bo.c
+>@@ -2321,7 +2321,7 @@ int xe_bo_notifier_prepare_pinned(struct xe_bo *bo)
+> 		backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL, xe_bo_size(bo),
+> 					   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+> 					   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+>-					   XE_BO_FLAG_PINNED, NULL, &exec);
+>+					   XE_BO_FLAG_PINNED, NULL, NULL, &exec);
+> 		if (IS_ERR(backup)) {
+> 			drm_exec_retry_on_contention(&exec);
+> 			ret = PTR_ERR(backup);
+>@@ -2463,7 +2463,7 @@ int xe_bo_evict_pinned(struct xe_bo *bo)
+> 						   xe_bo_size(bo),
+> 						   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+> 						   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+>-						   XE_BO_FLAG_PINNED, NULL, &exec);
+>+						   XE_BO_FLAG_PINNED, NULL, NULL, &exec);
+> 			if (IS_ERR(backup)) {
+> 				drm_exec_retry_on_contention(&exec);
+> 				ret = PTR_ERR(backup);
+>@@ -3266,6 +3266,8 @@ void xe_bo_free(struct xe_bo *bo)
+>  * @flags: XE_BO_FLAG_ flags.
+>  * @dma_buf: The dma-buf to reference for the BO lifetime (imported BOs),
+>  * or NULL.
+>+ * @prealloc: Optional pages preallocated outside the dma-resv lock to back the
+>+ * bo (see ttm_operation_ctx::prealloc), or NULL.
+>  * @exec: The drm_exec transaction to use for exhaustive eviction.
+>  *
+>  * Initialize or create an xe buffer object. On failure, any allocated buffer
+>@@ -3278,12 +3280,14 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+> 				struct ttm_lru_bulk_move *bulk, size_t size,
+> 				u16 cpu_caching, enum ttm_bo_type type,
+> 				u32 flags, struct dma_buf *dma_buf,
+>+				struct ttm_pool_prealloc *prealloc,
+> 				struct drm_exec *exec)
+> {
+> 	struct ttm_operation_ctx ctx = {
+> 		.interruptible = true,
+> 		.no_wait_gpu = false,
+> 		.gfp_retry_mayfail = true,
+>+		.prealloc = prealloc,
+> 	};
+> 	struct ttm_placement *placement;
+> 	uint32_t alignment;
+>@@ -3479,7 +3483,8 @@ __xe_bo_create_locked(struct xe_device *xe,
+> 		      struct xe_tile *tile, struct xe_vm *vm,
+> 		      size_t size, u64 start, u64 end,
+> 		      u16 cpu_caching, enum ttm_bo_type type, u32 flags,
+>-		      u64 alignment, struct drm_exec *exec)
+>+		      u64 alignment, struct ttm_pool_prealloc *prealloc,
+>+		      struct drm_exec *exec)
+> {
+> 	struct xe_bo *bo = NULL;
+> 	int err;
+>@@ -3504,7 +3509,7 @@ __xe_bo_create_locked(struct xe_device *xe,
+> 			       vm && !xe_vm_in_fault_mode(vm) &&
+> 			       flags & XE_BO_FLAG_USER ?
+> 			       &vm->lru_bulk_move : NULL, size,
+>-			       cpu_caching, type, flags, NULL, exec);
+>+			       cpu_caching, type, flags, NULL, prealloc, exec);
+> 	if (IS_ERR(bo))
+> 		return bo;
+>
+>@@ -3579,7 +3584,7 @@ struct xe_bo *xe_bo_create_locked(struct xe_device *xe, struct xe_tile *tile,
+> 				  struct drm_exec *exec)
+> {
+> 	return __xe_bo_create_locked(xe, tile, vm, size, 0, ~0ULL, 0, type,
+>-				     flags, 0, exec);
+>+				     flags, 0, NULL, exec);
+> }
+>
+> static struct xe_bo *xe_bo_create_novm(struct xe_device *xe, struct xe_tile *tile,
+>@@ -3595,7 +3600,7 @@ static struct xe_bo *xe_bo_create_novm(struct xe_device *xe, struct xe_tile *til
+> 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {.interruptible = intr},
+> 			    ret) {
+> 		bo = __xe_bo_create_locked(xe, tile, NULL, size, 0, ~0ULL,
+>-					   cpu_caching, type, flags, alignment, &exec);
+>+					   cpu_caching, type, flags, alignment, NULL, &exec);
+> 		drm_exec_retry_on_contention(&exec);
+> 		if (IS_ERR(bo)) {
+> 			ret = PTR_ERR(bo);
+>@@ -3754,6 +3759,9 @@ static void xe_bo_debug_mixed_mode_cur_index_advance(struct xe_device *xe,
+>  * @size: The storage size to use for the bo.
+>  * @cpu_caching: The caching mode to be used for system backing store.
+>  * @flags: XE_BO_FLAG_ flags.
+>+ * @prealloc: Optional pages preallocated outside the dma-resv lock to back the
+>+ * bo (see ttm_operation_ctx::prealloc), or NULL. Only consumed on the locked
+>+ * (@vm or @exec) path.
+>  * @exec: The drm_exec transaction to use for exhaustive eviction, or NULL
+>  * if such a transaction should be initiated by the call.
+>  *
+>@@ -3764,7 +3772,8 @@ static void xe_bo_debug_mixed_mode_cur_index_advance(struct xe_device *xe,
+> struct xe_bo *xe_bo_create_user(struct xe_device *xe,
+> 				struct xe_vm *vm, size_t size,
+> 				u16 cpu_caching,
+>-				u32 flags, struct drm_exec *exec)
+>+				u32 flags, struct ttm_pool_prealloc *prealloc,
+>+				struct drm_exec *exec)
+> {
+> 	struct xe_bo *bo;
+> 	int err = 0;
+>@@ -3781,7 +3790,7 @@ struct xe_bo *xe_bo_create_user(struct xe_device *xe,
+> 		xe_assert(xe, exec);
+> 		bo = __xe_bo_create_locked(xe, NULL, vm, size, 0, ~0ULL,
+> 					   cpu_caching, ttm_bo_type_device,
+>-					   flags, 0, exec);
+>+					   flags, 0, prealloc, exec);
+> 		if (!IS_ERR(bo))
+> 			xe_bo_unlock_vm_held(bo);
+> 	} else {
+>@@ -3820,7 +3829,7 @@ struct xe_bo *xe_bo_create_pin_range_novm(struct xe_device *xe, struct xe_tile *
+>
+> 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {}, err) {
+> 		bo = __xe_bo_create_locked(xe, tile, NULL, size, start, end,
+>-					   0, type, flags, 0, &exec);
+>+					   0, type, flags, 0, NULL, &exec);
+> 		if (IS_ERR(bo)) {
+> 			drm_exec_retry_on_contention(&exec);
+> 			err = PTR_ERR(bo);
+>@@ -3859,7 +3868,7 @@ static struct xe_bo *xe_bo_create_pin_map_at_aligned(struct xe_device *xe,
+>
+> 	bo = __xe_bo_create_locked(xe, tile, vm, size, start, end, 0, type,
+> 				   flags | XE_BO_FLAG_NEEDS_CPU_ACCESS | XE_BO_FLAG_PINNED,
+>-				   alignment, exec);
+>+				   alignment, NULL, exec);
+> 	if (IS_ERR(bo))
+> 		return bo;
+>
+>@@ -4456,6 +4465,80 @@ static int gem_create_user_extensions(struct xe_device *xe, struct xe_bo *bo,
+> 	return 0;
+> }
+>
+>+static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
+>+				    enum ttm_bo_type type, u32 flags,
+>+				    u16 cpu_caching);
+>+
+>+/*
+>+ * For system-only BOs, preallocate the whole backing outside the dma-resv lock
+>+ * so the populate under the validation guard does not stall in
+>+ * reclaim/compaction. The caching mirrors the system-BO path in
+>+ * xe_ttm_tt_create(); the pool falls back to in-line allocation for any
+>+ * shortfall, so a failed fill is harmless.
+>+ *
+>+ * Return: true if @prealloc was filled (possibly partially) and must be
+>+ * released with ttm_pool_prealloc_fini(), false if preallocation was skipped.
+>+ */
+>+static bool xe_gem_create_prealloc(struct xe_device *xe,
+>+				   const struct drm_xe_gem_create *args,
+>+				   u32 bo_flags,
+>+				   struct ttm_pool_prealloc *prealloc)
+>+{
+>+	struct ttm_resource_manager *tt_man =
+>+		ttm_manager_type(&xe->ttm, XE_PL_TT);
+>+	enum ttm_caching caching = ttm_cached;
+>+	u64 num_pages = args->size >> PAGE_SHIFT;
+>+	u64 used, shift_size, avail;
+>+
+>+	if (!(bo_flags & XE_BO_FLAG_SYSTEM) ||
+>+	    (bo_flags & (XE_BO_FLAG_DEFER_BACKING | XE_BO_FLAG_VRAM_MASK |
+>+			 XE_BO_FLAG_STOLEN)))
+>+		return false;
+>+
+>+	if (!tt_man)
+>+		return false;
+>+
+>+	if (!IS_DGFX(xe) && args->cpu_caching == DRM_XE_GEM_CPU_CACHING_WC)
+>+		caching = ttm_write_combined;
+>+
+>+	/*
+>+	 * Cover the CCS backup pages appended to the tt (see
+>+	 * xe_ttm_tt_create()) so the whole tt is preallocated.
+>+	 */
+>+	if (__xe_bo_needs_ccs_pages(xe, ttm_bo_type_device, bo_flags,
+>+				    args->cpu_caching))
+>+		num_pages += DIV_ROUND_UP(xe_device_ccs_bytes(xe, args->size),
+>+					  PAGE_SIZE);
+>+
+>+	/*
+>+	 * Only prealloc when the backing fits the currently-available TT space
+>+	 * (manager size minus current usage). This skips the up-front
+>+	 * reclaim/compaction both for over-large, user-controlled sizes and
+>+	 * when TT is already near full; the populate under the validation
+>+	 * guard handles those cases. Compare in pages: a user-controlled size
+>+	 * plus the CCS pages can overflow a byte count, and the fill takes an
+>+	 * unsigned int page count.
+>+	 */
+>+	used = ttm_resource_manager_usage(tt_man);
+>+	shift_size = tt_man->size << PAGE_SHIFT;
+>+	avail = shift_size > used ? shift_size - used : 0;
+>+	if (num_pages > (avail >> PAGE_SHIFT) || num_pages > UINT_MAX)
+>+		return false;
+>+
+>+	/*
+>+	 * Back off aggressive reclaim/compaction for higher-order chunks here:
+>+	 * Xe runs a background defragmenter that upgrades suboptimal pages to
+>+	 * beneficial order in place later, so there is no need to stall this
+>+	 * user context reclaiming for contiguity. When defrag is disabled there
+>+	 * is no such later upgrade, so do not back off reclaim here: take
+>+	 * beneficial-order pages up front.
+>+	 */
+>+	ttm_pool_prealloc_fill_full(&xe->ttm.pool, caching, prealloc,
+>+				    num_pages, xe_bo_defrag_supported(xe));
+>+
+>+	return true;
+>+}
+>+
+> int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 			struct drm_file *file)
+> {
+>@@ -4466,6 +4549,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 	struct drm_exec exec;
+> 	struct xe_vm *vm = NULL;
+> 	struct xe_bo *bo;
+>+	struct ttm_pool_prealloc prealloc = {};
+>+	bool have_prealloc;
+> 	unsigned int bo_flags;
+> 	u32 handle;
+> 	int err;
+>@@ -4548,6 +4633,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 			return -ENOENT;
+> 	}
+>
+>+	have_prealloc = xe_gem_create_prealloc(xe, args, bo_flags, &prealloc);
+>+
+> 	err = 0;
+> 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {.interruptible = true},
+> 			    err) {
+>@@ -4558,7 +4645,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 				break;
+> 		}
+> 		bo = xe_bo_create_user(xe, vm, args->size, args->cpu_caching,
+>-				       bo_flags, &exec);
+>+				       bo_flags, have_prealloc ? &prealloc : NULL,
+>+				       &exec);
+> 		drm_exec_retry_on_contention(&exec);
+> 		if (IS_ERR(bo)) {
+> 			err = PTR_ERR(bo);
+>@@ -4566,6 +4654,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 			break;
+> 		}
+> 	}
+>+	if (have_prealloc)
+>+		ttm_pool_prealloc_fini(&xe->ttm.pool, &prealloc);
+> 	if (err)
+> 		goto out_vm;
+>
+>@@ -4883,21 +4973,19 @@ int xe_bo_evict(struct xe_bo *bo, struct drm_exec *exec)
+> 	return 0;
+> }
+>
+>-/**
+>- * xe_bo_needs_ccs_pages - Whether a bo needs to back up CCS pages when
+>- * placed in system memory.
+>- * @bo: The xe_bo
+>- *
+>- * Return: true if extra pages need to be allocated, false otherwise.
+>+/*
+>+ * Whether a bo with the given attributes needs to back up CCS pages when placed
+>+ * in system memory. Split out so callers can query before the xe_bo exists (see
+>+ * xe_gem_create_ioctl() preallocation).
+>  */
+>-bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
+>+static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
+>+				    enum ttm_bo_type type, u32 flags,
+>+				    u16 cpu_caching)
+> {
+>-	struct xe_device *xe = xe_bo_device(bo);
+>-
+> 	if (GRAPHICS_VER(xe) >= 20 && IS_DGFX(xe))
+> 		return false;
+>
+>-	if (!xe_device_has_flat_ccs(xe) || bo->ttm.type != ttm_bo_type_device)
+>+	if (!xe_device_has_flat_ccs(xe) || type != ttm_bo_type_device)
+> 		return false;
+>
+> 	/* On discrete GPUs, if the GPU can access this buffer from
+>@@ -4905,24 +4993,37 @@ bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
+> 	 * can't be used since there's no CCS storage associated with
+> 	 * non-VRAM addresses.
+> 	 */
+>-	if (IS_DGFX(xe) && (bo->flags & XE_BO_FLAG_SYSTEM))
+>+	if (IS_DGFX(xe) && (flags & XE_BO_FLAG_SYSTEM))
+> 		return false;
+>
+> 	/* Check if userspace explicitly requested no compression */
+>-	if (bo->flags & XE_BO_FLAG_NO_COMPRESSION)
+>+	if (flags & XE_BO_FLAG_NO_COMPRESSION)
+> 		return false;
+>
+> 	/*
+> 	 * For WB (Write-Back) CPU caching mode, check if the device
+> 	 * supports WB compression with coherency.
+> 	 */
+>-	if (bo->cpu_caching == DRM_XE_GEM_CPU_CACHING_WB &&
+>+	if (cpu_caching == DRM_XE_GEM_CPU_CACHING_WB &&
+> 	    xe->pat.idx[XE_CACHE_WB_COMPRESSION] == XE_PAT_INVALID_IDX)
+> 		return false;
+>
+> 	return true;
+> }
+>
+>+/**
+>+ * xe_bo_needs_ccs_pages - Whether a bo needs to back up CCS pages when
+>+ * placed in system memory.
+>+ * @bo: The xe_bo
+>+ *
+>+ * Return: true if extra pages need to be allocated, false otherwise.
+>+ */
+>+bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
+>+{
+>+	return __xe_bo_needs_ccs_pages(xe_bo_device(bo), bo->ttm.type,
+>+				       bo->flags, bo->cpu_caching);
+>+}
+>+
+> /**
+>  * __xe_bo_release_dummy() - Dummy kref release function
+>  * @kref: The embedded struct kref.
+>@@ -5029,7 +5130,7 @@ int xe_bo_dumb_create(struct drm_file *file_priv,
+> 			       DRM_XE_GEM_CPU_CACHING_WC,
+> 			       XE_BO_FLAG_VRAM_IF_DGFX(xe_device_get_root_tile(xe)) |
+> 			       XE_BO_FLAG_FORCE_WC |
+>-			       XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL);
+>+			       XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL, NULL);
+> 	if (IS_ERR(bo))
+> 		return PTR_ERR(bo);
+>
+>diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+>index ff99bed7089b..48298a372e70 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.h
+>+++ b/drivers/gpu/drm/xe/xe_bo.h
+>@@ -115,6 +115,7 @@ enum xe_madv_purgeable_state {
+> struct drm_printer;
+> struct sg_table;
+> struct ttm_tt;
+>+struct ttm_pool_prealloc;
+>
+> struct xe_bo *xe_bo_alloc(void);
+> void xe_bo_free(struct xe_bo *bo);
+>@@ -124,13 +125,16 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+> 				struct ttm_lru_bulk_move *bulk, size_t size,
+> 				u16 cpu_caching, enum ttm_bo_type type,
+> 				u32 flags, struct dma_buf *dma_buf,
+>+				struct ttm_pool_prealloc *prealloc,
+> 				struct drm_exec *exec);
+> struct xe_bo *xe_bo_create_locked(struct xe_device *xe, struct xe_tile *tile,
+> 				  struct xe_vm *vm, size_t size,
+> 				  enum ttm_bo_type type, u32 flags,
+> 				  struct drm_exec *exec);
+> struct xe_bo *xe_bo_create_user(struct xe_device *xe, struct xe_vm *vm, size_t size,
+>-				u16 cpu_caching, u32 flags, struct drm_exec *exec);
+>+				u16 cpu_caching, u32 flags,
+>+				struct ttm_pool_prealloc *prealloc,
+>+				struct drm_exec *exec);
+> struct xe_bo *xe_bo_create_pin_map(struct xe_device *xe, struct xe_tile *tile,
+> 				   struct xe_vm *vm, size_t size,
+> 				   enum ttm_bo_type type, u32 flags,
+>diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+>index 90c9b90de552..f860221c7e53 100644
+>--- a/drivers/gpu/drm/xe/xe_dma_buf.c
+>+++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+>@@ -345,7 +345,8 @@ xe_dma_buf_create_obj(struct drm_device *dev, struct dma_buf *dma_buf)
+>
+> 		bo = xe_bo_init_locked(xe, NULL, NULL, resv, NULL, dma_buf->size,
+> 				       0, /* Will require 1way or 2way for vm_bind */
+>-				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf, &exec);
+>+				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf,
+>+				       NULL, &exec);
+> 		drm_exec_retry_on_contention(&exec);
+> 		if (IS_ERR(bo)) {
+> 			ret = PTR_ERR(bo);
+>-- 
+>2.34.1
+>
