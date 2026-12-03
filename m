@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268902;
-	b=FsLEttTCVF7JLiy12wc0+5zzOLOTpaN9vnFRC1xyiIBLLsXQkRyuPSJVcrPywPbPvAv0
-	 yNrE98QKD9Nyi7ChWMO/IPG0Luuz3GHxSURn5fCy5sTbGMn85tnPuMIQJTTWR2kxFlfs9
-	 bIMSv1EwFo1/atNS0kkLUoA70GZTBccnQEf7LY4l+ALnY0SwArA4nF8qQ+XEgEcWmCawe
-	 owCWsZi7WAYKJV9EkU6oMzOp680Ogg3BATHh/Yt3zZM93EJaF52mbZfh/tgUn1wRJ841G
-	 jXyiBEjJglcUi7wLcflkUmVH1VtFzG8EsEO1yMSen7oGzMzT1pJJT/cuN4s74KdYRZQ==
+	t=1796268909;
+	b=3lFujsHg5SRu2FcC92QApDyyAZ2sNL1VKFR3DE9ziMgJi5gS6sNTlqb026OEJM7zMaPU
+	 52qcvqqvLL0V0tcDw86PcUtaI5nrRz4HGm3VJvktjWoj+csmgNEUe1wr9wYiPbWhquLXd
+	 2hTLVzflMg1Fy6fOlYOM9bbOmO3Xl7CCxcs9uf4jmQO7xfbJVc0Be01aHOlgLdFEXpJfW
+	 d9v8MhHnvgfaCZe6HVd5QFg2RqobniL1DE7wqSTN0Tn+VzTdI5/NraYZgf1N9VwPhTX0n
+	 jJ3NhHAL9qwsT+lUqOAP8rkAnkTRlt6dstXEk8B6J/VbwNptLZQr5ixKoxzZ1o+ow2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268902;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=asIarur4VWnPRCepF9pyQCNkY+x88S+EEvPeRPoyiyw=;
-	b=hu8c6yM+78v/bjjxsCM23XFP/JYvS75OmENrZ1Qn0Hq/Mg8HKjxvvfpMosA0vy6QA+i2
-	 qz8FhndjDG+iUMOSqcw7QsgPyUkaAVoe8q5SHrdq3KBw9nsBIwUUNdzCJhvQoWikFlEuU
-	 FmjLTrgyXcdDTThsEbaSTAYsJ0C5WOhdK9plggbtPl/vBdXRnj1WtAi3K4kxAA18hNbXw
-	 K1X7XkMyPpH1vM14gMyF+ErqQFvjjBnNkSwUP97GSzcbzm//WkIUzBFgRY5WdWiORqRGz
-	 FWrfR5qAiXzqQ10XzZZsMvtsIfJP21QcyIhRevgv3InCzkmIV3kGEiJv6z4MvlUYYnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268909;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=jTjy2cKKRL7JYj1do7S4DOgL+jh9ziFlEtKQ2zi7Mio=;
+	b=Yqc+Qiz4u3hJ7KkghYPVXmOlmRm4g/dg0hHN6QYRR7/gNr9o+5xSvg0et0YIQg7v98vE
+	 ujEcztKJncmiw6sCsk2Sh1ZVHgs7YJ6VpMgaSvpRUREfKMpCWskOPs3Hy9p7iJ5FOSbwP
+	 6G7bAVeMpXN2DJhM4HjyEZKVuAjc3AmvEC6YjQuYWc96wSyPoIes0TI4rstA2vQKK2WcL
+	 g5j50A/7tFL0Y+48rxhJf8L9qyK6AqJ6sDEbI5eU/THDkDrrg1IClkTqJQu3LgwC4ETOB
+	 0UCI6a9P6q/QDL9BFmWqiPB0dszXX3gX7n49oF99fQpRUzDVT8EcA+cP31RjPPgrmLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3lZcVWM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZT+XfPgJ;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906FE606A684;
-	Thu,  3 Dec 2026 03:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9FD606A322;
+	Thu,  3 Dec 2026 03:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9FD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3lZcVWM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E7D1F00899;
-	Thu,  3 Dec 2026 03:35:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796268902;
-	bh=asIarur4VWnPRCepF9pyQCNkY+x88S+EEvPeRPoyiyw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q3lZcVWMDst/fPn21ZNt6IG5fTUr+JClzw4OqqHOFTWrve5mSbq9BYtTgXBoAkv5E
-	 nVT+Gq92o+QYZBVtwrCQsZZV4wmGWh1b/7MFyhlJL+3aaCH4Ib/D5NCys3B2oyGfro
-	 XwWe9l4BKu7UZ6o4pH/k7tigHHQBcPH8Y8M+fTKWAPkQQtKbKVeOT+Mjh1b82j01If
-	 cyQRwDp8IyCCLhskUUHnUAXhH4OW3eFwaPEK7y9apy6qFOUqNo19impJc1fNMHthcW
-	 R8aEO584/f44CLcC7+CFXvXKV8Zmr1C8ztI3shMCT/2XB7v/FmWzp5hVaPv6iIZicL
-	 1oFeP88Xas9WQ==
-Subject: Re: [PATCH net-next 2/2] selftests: bonding: test that the ARP
- monitor keeps UP slaves when it starts
-From: netdev-bot+sashiko@kernel.org
-To: ramses@well-founded.dev
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, jbohac@suse.cz, edumazet@kernel.org,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- razor@blackwall.org, hangbin.liu@linux.dev, shuah@kernel.org
-Date: Thu, 03 Dec 2026 03:35:01 +0000
-Message-ID: <179626890111.3146.588026340804732751@kernel.org>
-In-Reply-To: <20261201-bonding-arp-reseed-v1-2-984d4a3991cb@well-founded.dev>
-References: <20261201-bonding-arp-reseed-v1-2-984d4a3991cb@well-founded.dev>
-X-sashiko-severity: Low
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZT+XfPgJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=jTjy2cKKRL7JYj1do7S4DOgL+jh9ziFlEtKQ2zi7Mio=;
+	b=ZT+XfPgJX6EddFkGhwPSsJ2Y4dRL8iWH2KvzVkTmbUpKFFevA9aRWFVPiVAozC
+	n2wldAP+swgSVNV+BFhkaRR5T+Nd0CdJk4EdAfeaTNkBFo8paCJoLSwD+zDI4IJY
+	VJG3f5ZVFvHAgIEUHnRSSuQM4Fof/oa0LY2NkZdOzcxso=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDXf6ZJ4xBrcgpAJg--.16247S2;
+	Thu, 03 Dec 2026 11:34:34 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: neil.armstrong@linaro.org
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	mchehab@kernel.org,
+	khilman@baylibre.com,
+	jbrunet@baylibre.com,
+	martin.blumenstingl@googlemail.com,
+	linux-media@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] media: meson-ge2d: select REGMAP_MMIO
+Date: Thu,  3 Dec 2026 11:34:31 +0800
+Message-ID: <20261203033431.58268-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,86 +68,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDXf6ZJ4xBrcgpAJg--.16247S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4kGFW7uw4xArWDCF4Durg_yoW8Xw1UpF
+	WxKa47Ary7Xw48Kw4Yva43WFWrAwn3tFW7Gryruw1Ivr98ZFnrCrWjkayagr98Ars7Aaya
+	qFWFg3yavFWYvFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRME_ZUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QrpsmsQ40qXQAAA35
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+The GE2D driver maps its registers with devm_regmap_init_mmio(). Select
+the MMIO regmap backend when enabling GE2D so that it does not depend on
+an unrelated driver to supply it.
 
-Low priority / nit picks for your consideration:
+The issue was found by our static-analysis tool and manually reviewed.
 
-- [Low] The comment in arp_monitor_start_on_interval_set()…
+Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+Changes since v1:
+Rebase on the media fixes branch.
+Previous version: https://lore.kernel.org/r/20261130133037.84849-1-hppiscas@163.com
 
---
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
 
-selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
+ drivers/media/platform/amlogic/meson-ge2d/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-This adds a selftest for two ways the ARP monitor can start after the
-slaves are enslaved. In the first, the bond is brought up after slaves
-were enslaved while it was down. In the second, arp_interval is set on a
-running bond that uses miimon. In both cases the test checks that the
-primary stays active and that no slave records a link failure.
+diff --git a/drivers/media/platform/amlogic/meson-ge2d/Kconfig b/drivers/media/platform/amlogic/meson-ge2d/Kconfig
+index 312c4169e3c23dadcfbdb71a707b610abf4196ed..ba51bd679194d106e1875fca8372a70441e327e3 100644
+--- a/drivers/media/platform/amlogic/meson-ge2d/Kconfig
++++ b/drivers/media/platform/amlogic/meson-ge2d/Kconfig
+@@ -5,6 +5,7 @@ config VIDEO_MESON_GE2D
+ 	depends on ARCH_MESON || COMPILE_TEST
+ 	select VIDEOBUF2_DMA_CONTIG
+ 	select V4L2_MEM2MEM_DEV
++	select REGMAP_MMIO
+ 	help
+ 	  This is a v4l2 driver for Amlogic GE2D 2D graphics accelerator.
+ 	  GE2D is a standalone 2D graphic acceleration unit, with color converter,
 
-> diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
-> new file mode 100755
-> index 0000000000000..a718292172244
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 
-[ ... ]
-
-> +arp_monitor_start_on_interval_set()
-> +{
-> +	RET=0
-> +
-> +	bond_create miimon 100
-> +	ip -n "$h_ns" link set bond0 up
-> +	bond_enslave
-> +	slowwait 5 active_slave_is eth0
-> +	check_err $? "eth0 did not become the active slave with miimon"
-> +	sleep "$ENSLAVE_WAIT"
-> +	# arp_validate cannot be set while miimon is in use. bond_changelink()
-> +	# sets arp_interval first, which turns miimon off.
-
-[Severity: Low]
-This isn't a bug, but does this comment match what bond_changelink()
-does?
-
-In drivers/net/bonding/bond_netlink.c, the miimon that the
-arp_validate check uses is local to the request. It starts at 0, and
-it is only assigned when the same netlink message carries
-IFLA_BOND_MIIMON:
-
-bond_changelink() {
-    int miimon = 0;
-    ...
-    if (data[IFLA_BOND_MIIMON]) {
-        miimon = nla_get_u32(data[IFLA_BOND_MIIMON]);
-    ...
-    if (arp_validate && miimon) {
-        NL_SET_ERR_MSG_ATTR(extack, data[IFLA_BOND_ARP_VALIDATE],
-                    "ARP validating cannot be used with MII monitoring");
-        return -EINVAL;
-    }
-    ...
-}
-
-bond_option_arp_validate_set() does not check miimon either. So the
-bond's current miimon state never blocks arp_validate. Handling
-IFLA_BOND_ARP_INTERVAL first, which clears bond->params.miimon, has no
-effect on whether arp_validate is accepted.
-
-It looks like a plain "ip link set bond0 type bond arp_validate all" on
-a bond running miimon would also be accepted. The combined command
-works because iproute2 does not send IFLA_BOND_MIIMON in that request.
-
-Could the comment be reworded or dropped so it does not describe a
-constraint and an ordering dependency that the kernel doesn't have?
-
-> +	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
-> +		arp_validate all
-> +	check_err $? "Failed to switch to the ARP monitor"
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bonding-arp-reseed-v1-0-984d4a3991cb%40well-founded.dev
