@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286673;
-	b=BoV0DrvjZ5sY2WnJjFpgZGwP3NwmwoSWdbQPmlvjRjlt23BIfaOPsVFZF/9unZbuOtJ7
-	 c6HuVmEL31BF0nsCy57OAnpCN9yoBPe+weu1p9Yiri+VJWGWZdX7e6BIOkpTDkjHb5FyJ
-	 It/ynrb6mQ4NQp2dGL+up4aNGJcnCBGsE3QrufgCo+VzW52RUwwlpoTMOmt2UwSYqmJs5
-	 /TxOySWRWQ6v0M36eF8W3iT2eQQUV6VlFcGoP3Fyvp0A9CgnEbIKZbkBEDOQOSL80ZSms
-	 vpcAI1LJkTfLR1mFtEQD7oS4n3sqg8dX/jsCCH4zvk/ctee3knHhjWsAf/Ke3jMCXOw==
+	t=1796286753;
+	b=sht9yT+Q3hAOi/l1JaKOqoJcDEJZQdrvNrZtWZ6SS/kRdC/ip9lxba5jIWZkOHNCszI3
+	 3lOFeyJPnlWe90PJXUmF7xhXkpToUu0smPub2ls9jbhXHMG/2KjHP3hhf/SHy9kqFtgqB
+	 tcURFI2TFSIs/a8TwODCskcl+D2l9Ws7IIuLbz8fVz5NFenDd2mqvx+KpKZSRHhUg9BJ4
+	 wkH+EMN40jiXNiOTt0BKYmxJ39DRdvmLNJiXuztTMtc5qzXWCeOy53Btft82OTSvO4CRQ
+	 Wsj4i7iP2S/HSzAf2GojSaVh7fd6IwGdhox0xw8c5IoMs6mpxeVAIIY8Wox2Anb8zsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286673;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xXc4Zttg/dpPwf1RUHTnIHXI6IaiTa+3GCvqII4jSos=;
-	b=JzAPkr0TMOZnMaBIoPo8RLuoUxJ1FPyZGAcu8qnZ0kY3mgl2EBGm7rweBeSUbCsSq+H5
-	 nAZ/czq4YI6QmMDvJCMMm8QgBlz+xMXnWH6d8lK11bHLd5bER2N6TcsIs/ZITvZDCWtp/
-	 aZ8OpGzJ7YIWDQwed4oTQXzrAVvBnp+yjKdAf5TvZ8hFLZF/WqsB5jc1mxXgvHGwpILEU
-	 aaFTe9H4kYthQR1zlwqqxikrNaNNyNuOXScADmKDjlnN53H+P9yidGUD/RfizDUgR19KU
-	 ZD2Y200wJBoiq6ZhQPE6nEexPYDM/WjBgtuaDMs2yaM6XidDpf9tqYLQviH1QgdZ9oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286753;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
+	 X-Content-Kind-Code:X-CPGS-Detection:X-Drm-Type:X-Msg-Generator:
+	 X-Msg-Type:X-Reply-Demand:Message-ID:Date:X-CMS-MailID:
+	 Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:CMS-TYPE:
+	 X-CPGSPASS:X-CPGSPASS:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=564LcB7PSVAteYO45C7DxWM6VYcAka1LssAdPm2v6zI=;
+	b=VZlXa53A957x7I4HgjvSD3OX1nrSz7ZTYcLjPBitG6VcC9B6E1DNIdxX7avgK0IC6Z6E
+	 20smh3gifw4jZKFbzB6WXnAYkIUHbMXC2nwC+0eSuYJl7dXTZdME6GvbEwBrUBcMGvT/b
+	 12g6hnhgjrzMnhVsMic03advoZ6PDQ6fPc8GvkbvJOZKZJYb28btgSNUz9moblNNXsHXf
+	 3VaWMR5/aZy2Sc5za1ipiqx3J2a+YF9igyCXqQ1CyWeyPJfIDTtCmdecrkAYdIs8Ta7wi
+	 DMwyB++oSkN9gRdeJAsbI1dOoi/V767wyghOixrcdKHIE30BEpBwLM/OTkyVK+r2znw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOtw5SKI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="eZpFoXq/";
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C28606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18167606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18167606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOtw5SKI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33ED91F00893;
-	Thu,  3 Dec 2026 08:31:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286673;
-	bh=xXc4Zttg/dpPwf1RUHTnIHXI6IaiTa+3GCvqII4jSos=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cOtw5SKI80k3o2l/JK6Qd3fM1TXxl6M/kAhYWydLl12MSkGxqnOudWc2Kh9dP3LYs
-	 A2db7ucxRonefq8QBO3Yhri7cjEw3Howwo3PSHxXYpuWUnkdl+yab8EVBahx/hhd8m
-	 evS3C1PsTYJY+4d22iaIb6ac2nyv8j7BQ4CYUjLBf3LesTFKHg1vS4CdE7c9PIGC7Y
-	 JPXUyez1k12ZlpZho2PELWkJKYD9/fNXcDYQ5dszxv1fsV5YhndniRw/JYvuBBhi4e
-	 KDd/UFJ7ZHLwC5NkxIlhs5KIq9P0jzVUozyrEq+rr5HxoOnI+0OMrfspwTTvywRSQh
-	 QdrghOocVUl4w==
-Message-ID: <cd1dc451-84ad-4abf-89b3-2571470838b0@kernel.org>
-Date: Thu, 3 Dec 2026 09:31:04 +0100
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eZpFoXq/
+Received: from epcas2p1.samsung.com (unknown [182.195.41.53])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261203083229epoutp040ada453310bd279e7959097307251fe7~tsUglGFmN1593515935epoutp04B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:32:29 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261203083229epoutp040ada453310bd279e7959097307251fe7~tsUglGFmN1593515935epoutp04B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796286749;
+	bh=564LcB7PSVAteYO45C7DxWM6VYcAka1LssAdPm2v6zI=;
+	h=Subject:Reply-To:From:To:CC:Date:References:From;
+	b=eZpFoXq/GFS9VXhczm0oDM1I44M3/wx48TIjOV+KMB1q64zLlGcs6o+KUWKTKdzqM
+	 cYVH4ajq+qHGR8U77473XSS3h6IT1a/7wuLC7TX1MIGmIZ7pelgD67xdCa5reF7PLr
+	 7HaRFQsPeKfBlKOjI5RExuuGp8MURWeSJKzIsnlc=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas2p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261203083229epcas2p2d51ad3e59d9d9785744483e2a44d7d95~tsUf7WwMi0786007860epcas2p2a;
+	Thu,  3 Dec 2026 08:32:29 +0000 (GMT)
+Received: from epcas2p4.samsung.com (unknown [182.195.38.212]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jg7Cw5Rzqz2SSKY; Thu,  3 Dec
+	2026 08:32:28 +0000 (GMT)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,128 +62,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: use softleaf_migration_mkreadable() in
- change_protection()
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Tal Zussman <tz2294@columbia.edu>
-References: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+Subject: RE: [PATCH 0/2] block: write streams on partitions
+Reply-To: keosung.park@samsung.com
+Sender: Keoseong Park <keosung.park@samsung.com>
+From: Keoseong Park <keosung.park@samsung.com>
+To: "axboe@kernel.dk" <axboe@kernel.dk>, "hch@lst.de" <hch@lst.de>,
+	"kbusch@kernel.org" <kbusch@kernel.org>, "hare@suse.de" <hare@suse.de>,
+	Kanchan Joshi <joshi.k@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>
+CC: Keoseong Park <keosung.park@samsung.com>, Jinyoung Choi
+	<j-young.choi@samsung.com>, Jeuk Kim <jeuk20.kim@samsung.com>, Yunjae Jo
+	<yunjae00.jo@samsung.com>, "linux-block@vger.kernel.org"
+	<linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, SSDR Gost Dev <gost.dev@samsung.com>
+X-Priority: 3
+X-Content-Kind-Code: NORMAL
+X-CPGS-Detection: blocking_info_exchange
+X-Drm-Type: N,general
+X-Msg-Generator: Mail
+X-Msg-Type: PERSONAL
+X-Reply-Demand: N
+Message-ID: <20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d@epcms2p2>
+Date: Thu, 03 Dec 2026 17:32:28 +0900
+X-CMS-MailID: 20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: AUTO_CONFIDENTIAL
+CMS-TYPE: 102P
+X-CPGSPASS: Y
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-223,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d
+References: <CGME20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d@epcms2p2>
 
-On 12/2/26 05:59, Chris Down wrote:
-> change_protection() downgrades a writable migration entry to a readable
-> one in change_softleaf_pte(), change_non_present_huge_pmd() and
-> hugetlb_change_protection(). Each of them open codes the same choice:
-> the new entry is readable exclusive if the folio is anonymous, since a
-> writable anon migration entry implies AnonExclusive, and plain readable
-> otherwise.
-> 
-> PAGEMAP_SCAN's write-protect path needed the same downgrade, so
-> softleaf_migration_mkreadable() was added to leafops.h for it. Let's use
-> it in change_protection() too. Each site still handles the soft-dirty
-> and uffd bits itself as before. hugetlb_change_protection() only looked
-> up the folio for this choice, so its local goes away.
-> 
-> The other places that choose between readable exclusive and readable
-> migration entries, such as try_to_migrate_one() and
-> __split_huge_pmd_locked(), carry over the exclusive state of the page or
-> of the old entry rather than downgrade a writable one, so they are left
-> alone.
-> 
-> No functional change intended.
-> 
-> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  mm/huge_memory.c | 7 +------
->  mm/hugetlb.c     | 8 +-------
->  mm/mprotect.c    | 7 +------
->  3 files changed, 3 insertions(+), 19 deletions(-)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 4fc888ddfb69..ce028838bdba 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -2704,16 +2704,11 @@ static void change_non_present_huge_pmd(struct mm_struct *mm,
->  
->  	VM_WARN_ON(!pmd_is_valid_softleaf(*pmd));
->  	if (softleaf_is_migration_write(entry)) {
-> -		const struct folio *folio = softleaf_to_folio(entry);
-> -
->  		/*
->  		 * A protection check is difficult so
->  		 * just be safe and disable write
->  		 */
-> -		if (folio_test_anon(folio))
-> -			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
-> -		else
-> -			entry = make_readable_migration_entry(swp_offset(entry));
-> +		entry = softleaf_migration_mkreadable(entry);
+Hi,
 
-softleaf_migration_mkreadable is not upstream yet, so this change best goes
-through Andrew's tree.
+Gentle ping on this series.
 
--- 
-Cheers,
+Some context on why I'd like to get this moving: commit e6c8140bd06d
+("f2fs: map data writes to FDP streams"), merged in v7.2, makes f2fs
+tag its data writes with write streams. But bdev_max_write_streams()
+returns 0 for partitions, so this never takes effect when f2fs is
+mounted on a partition of an FDP-enabled NVMe namespace.
 
-David
+The series still applies cleanly to for-7.5/block.
+
+Jens, Christoph, any comments on the approach? In particular, I'd
+appreciate feedback on whether a per-partition sysfs attribute is an
+acceptable interface for reserving streams, or if you'd prefer it to
+be configured some other way.
+
+Thanks,
+Keoseong
