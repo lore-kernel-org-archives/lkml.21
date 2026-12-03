@@ -1,53 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322702;
-	b=H3xqueU9cupqdxHxn6KrqaDli8lUOT5ONQlcdKTEbSJMpKUjbHCT2eEMnOqwIDWk4WeI
-	 7mKzhIej1RiqTokU8kmAlCjJY98DpxHgop8gD9u7Z+aW0rxGRI28s3xaKrO6uwPbpxvn9
-	 it6EtwByatsBrx6oWRiGIKmiJtulitbwxywVyHBEIfJdX6LuHBRatzPMTjJC/WV+CJ5Bo
-	 XpqzCiQrNEoAOvdlUAX8RppL43p/aqzGhC28A2iYa7hmdBsuJ2VYaiTTN2FPvHnD+i1sY
-	 2LDG7O5N1mj87gtPI+nvigilOAeWru4jscYel7oum1tQxYLqrx1oOh0Tsxoz8JXOPUA==
+	t=1796322718;
+	b=LzAxVpwRAtxzeyaumt4/ycp8yppkiU1YzIrdoslxBOYaK/LsKKQNvsr5tIY+spii8w06
+	 nuhQltjCST2sOcfIq1hX2JE8bsKvbTs7shqS9ex2t5R+qBIaQkBtAu/Rf0R5ntnrsAW6y
+	 S8d22FyRWT9OuwPhxHMvC0pFHoRXqUtfyPN5ycn2D8hmdI2ucYLkT7/4P8IQs860s7QsQ
+	 MyRC7Y5OP9r6Vo1WiMccUZ+VIQTWyLl8i5DILRn9eqVJ4KuKpKnKlslIysxZDAS7X0s+W
+	 QdJsxdnC7OZS8eggRDkmbzvrU86+ket1xuNjiWlHM1s2w21IbjHX1foD2ChMnhYFqTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322702;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jcaxpjlxbYjTKqKjGJUG0ngL8sxlL/1VO6AG4BK4Luw=;
-	b=fa/cSkYy2SPDbBWAMC8M9mQIW5XQXNzwIrdGGV2CwfT10Ckst8u+O3beepyEMKTxfh7D
-	 0SQTWyNEd79dTypixpII0NXXUGwI1D0RSrRrQjmEhQHPIhE00wBi2nIpZ9GyiXoyEcqz4
-	 tm3p3iQvkKnXltMBoTV1rKSs0YHoRe8BKdFEBUyujEEdfvXEM6c3JqqlKkeiGqPNaTnVc
-	 DxxOlbS7w3lGE2GT9YLYKT2rDsCFcamPWtSFhfs/coImxDBNopeGC7Pmx4VWH6H9xgRFS
-	 cTuwECIIL/yWDEiANIY76oOEedaOJeGFK792057UIYyb7FUKZfHHjKd0cTFsyPfbrTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=inme9VoR90A3SmgjQRnJiGLZDOVvpskZgo7DZs890g0=;
+	b=t8NcFB8HNpUrwGRW1qtAjIRDJG0C1OiVPVHU3LsoGQadDLuSU+xiZOiE+UI2Mt+hxRGS
+	 mfSnJkBUxifNVqOyOoHPQLlLsTGO+XsPYBccQcKepQiaoftzMJxDdlzCq7lk0RoHV+die
+	 F2z71mtBCgkOjYyyyhhcFSCzzyTkN6Se+kcPiLZB5HeJYwCBC7vi323FOIyY3OxY5pGV0
+	 zxJwnMTsvkPzB16d2qqS6PeMBgSBVyOo6wkqodTM+Se5TOeW5ZRlb9RcEGSKyCBjWcD/B
+	 aXxKy4RhOBJTOrxM8iTUfzDjLktsT3LCUw8qROemMWaWrNvuhQZ4jcQ4wJ7Pwkg3n8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=202507r header.b=J6O7s6hW;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=202507e header.b=qFz2IBhx;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyzsym6Q;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D676C606A332;
-	Thu,  3 Dec 2026 18:31:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D676C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6050B606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6050B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=202507r header.b=J6O7s6hW;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=202507e header.b=qFz2IBhx
-DKIM-Signature: v=1; a=rsa-sha256; s=202507r; d=mainlining.org; c=relaxed/relaxed;
-	h=From:To:Subject:Date:Message-ID; t=1796322700; bh=jcaxpjlxbYjTKqKjGJUG0ng
-	L8sxlL/1VO6AG4BK4Luw=; b=J6O7s6hWVoJgke0lUF/uFV+K8IYX4K6rBTIbceGzt/fO84q0iU
-	bE8bbwLP/CHz4vYGg+lQ4zrxKnATsaKaMh/p/JcLNwCOIFnP1IND5sCCXFIk3Tn6SUrhpBWqJo2
-	65LogmDTYKXmpeaq+MRlMmWUdDh9WOtf2NDm9847N8b/zrAPLNAbFLPzRq6TsWA1xHOwmQeKhPN
-	hEx5I8yr9rtdQR9LQEp+xUhteoug6Z2tZB7euO/1CYJ5w6xlIOkNfsiE//AMj00Ao57hlqj6v0G
-	/F3NH+fPfDBYhWXl2vxXI3L1NG+WXI84PNZHKdrEvfvbyWGarh0ctBnQvvvkHHEFYTg==;
-DKIM-Signature: v=1; a=ed25519-sha256; s=202507e; d=mainlining.org; c=relaxed/relaxed;
-	h=From:To:Subject:Date:Message-ID; t=1796322700; bh=jcaxpjlxbYjTKqKjGJUG0ng
-	L8sxlL/1VO6AG4BK4Luw=; b=qFz2IBhxGv58iN9WOkHmrDO60hI3Rc9Ipw8tpedzVRyCbkMJEM
-	2UvFznhLe6veFa7mQUPa2uP0yju8C1RF8bBA==;
-Message-ID: <a8fb94db-69fe-41b1-a6d0-d85b23d47784@mainlining.org>
-Date: Thu, 3 Dec 2026 21:31:39 +0300
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyzsym6Q
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so133034c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:31:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796322717; x=1796927517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=inme9VoR90A3SmgjQRnJiGLZDOVvpskZgo7DZs890g0=;
+        b=dyzsym6QRJ51QTGJu6tfhKH4bC+U1kD/fUWr1YJUxrZBjZEROtGavIfLHLEQ2FqlJw
+         0sMoroxNEMCYnbrKhFj+xLzBbFMvtv5IwiwesuRoIBNFj0LmIqic9Opq18uVGnTjBUA9
+         q8CN0QHK/+edVFTg1v6i+GmbkIV5StRq9qPN0r+emRYFzmkFxE0Jq447sGm52vOb4/fL
+         9wkCY9VF5r84SP0bqfCOkMi7OnTqqwfPJGzWSXNVRBtkKjpHMlxhpR0IF9GuSgY7R986
+         PBdMMWhjVoOUb/tyQ8xhgDV4bn2mLLV5nD5jQwxVmH+vla0awvYQxR2w2qGPIpB6efzV
+         sWEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322717; x=1796927517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=inme9VoR90A3SmgjQRnJiGLZDOVvpskZgo7DZs890g0=;
+        b=PLLUYaA6HRQJLL/KhbZnF/a+vgFEhUv+6wzcHNxInuPYsCcT9nRGipkSW/EcJNEAsq
+         VpsKGSM79UToSovYkaUqCwpvgOSPbcHl1DF/L3RizHnF4rZBnmmZQiTbiEKyDGsXGCK6
+         k8RT27y/jAXoH4sb/KP9IDW5DJOP/G87s5gUrcxlIDPJ/CYw8I6vMVXf/fjjbX1J32jO
+         jXdbx1hHnmHIeEceXwRMxRC2IXEPFzptvYolYMX5lvOZCxupRg+sAEkwa1D8mYnprxwK
+         BBDUrLWtD3d30OcR4/ie8arktGLul4NYG7UDsAB4+SRhz2NY9E7j1O+Q5bStyZnnGUFQ
+         jsfA==
+X-Forwarded-Encrypted: i=1; AL+hErG5kR7U6mu6rY+dJou7ZRTfz18cIYlkZc/SIQeMwdJr7gbXY+er8cahd2Xr2ck40nob6630RxA2N+8gyg8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cdw8SP7bzeu7tFSv8fWY1wsSUyA4KslkqVtRbZ5+RIADcH9BV
+	WJ8knzByt/c/T9yldmsdzjZnCDJjTSrVNzqL7ABQde+CoVdnKF44B/uF
+X-Gm-Gg: AZFdTZceXO0Ygwru09bdSyA3+oQri8OR1crKuUHmxJgsokBaS0kanGZY+igUqVNKck3
+	3JnIvjjoCAPzgIqVmWJ7OoA80G0JYpIn7yVdSMaoWzJluOXuvqywgj6Fgd7Auo6is2Niuzdn9SY
+	sybvbUnS/q2ZHnlOEwRByozJWnYhlfXDeGzzAUKdU17yE22DegQnLOa2vr+5FtwUHg9X1nzcK01
+	paMynQhOIwdjjRUfEAeAscs5+8zGfxFS9OyS0C752152rxOgyqz8OotCsMdF2rq0xRgJEFOhTPw
+	D16DlqbOQmD/GMW3FnUwxMIqw+/Fr+MTZ/azv8IgfXy7a9B2RPuQLhCKUGq7LnrYRAgHu42QNLC
+	lZrbBs3y6im76ewDkBcpPvMXw/RyyrevKyCf5I5SJ8Ic+J7ukmVnpJR/grfTDzuvtMwJNNiqvXP
+	0t1thRM+mYVZCp0HE6WaHaZd262C+Zx+2r/avksn7EqiNm1Cj/Ny0FUEN7qWDfQ8rMcvKEnixjF
+	zYsOmvTpczsOHjgRhVhVjNJElfNCX2O1Lhqob4iqrDPEWazqkvFqRhg+/Bnrqg8aV+SvEmA2bpp
+	7vY+u5hrylgHD7yCZVEP/UCIJWIZI6IsCitmsBRYR+or80iI9HvwuC0j+sUJSo0I2hRR0mEvtVj
+	Ac//XR4Q3nbZ4SEJymJL710ap1iR4H8QC
+X-Received: by 2002:a05:701b:4588:10b0:195:76af:b810 with SMTP id a92af1059eb24-1b5972b4691mr19601528c88.25.1796322717546;
+        Thu, 03 Dec 2026 10:31:57 -0800 (PST)
+Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm95971474c88.11.2026.12.03.10.31.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 10:31:56 -0800 (PST)
+From: Qian Xiao <heyheyco@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
+Date: Thu,  3 Dec 2026 10:31:55 -0800
+Message-ID: <20261203183155.4079893-1-heyheyco@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
+References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org> <20261129235255.848478-1-heyheyco@gmail.com> <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,123 +101,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] dmaengine: qcom: bam_dma: Report the residue of packet
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261116-qcom-bam-dma-metadata-v2-1-aade3a42fcb4@mainlining.org>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <20261116-qcom-bam-dma-metadata-v2-1-aade3a42fcb4@mainlining.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+On Wed, 2 Dec 2026 17:06:44 -0800 Andrew Morton wrote:
+> The bug is legit and your patch (after fixing the Sashiko thing) fixes
+> it.
 
-16.11.2026 16:49, Nickolay Goppen пишет:
-> The BAM writes back the number of bytes actually received into the
-> descriptor that ended an RX transfer. Report this through the standard
-> dmaengine_result (residue = length - transferred) so clients get the
-> packet length from callback_result().
->
-> Assisted-by: LLM
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
-> IPA v2.x uses BAM to send and receive IP packets, to and from the AP.
-> However, unlike its predecessor BAM-DMUX, it doesn't send information
-> about the packet length, but ipa2 driver will need that. To find the
-> length of the packet, one must instead read the difference between
-> packet length and residue.
-> ---
-> Changes in v2:
-> - Fixed residues of old patch (sashiko)
-> - changed readl_relaxed to readl for offset reading in proccess_channel_irqs (sashiko)
-> - Link to v1: https://patch.msgid.link/20261115-qcom-bam-dma-metadata-v1-1-52e4de54ffd3@mainlining.org
->
-> To: Vinod Koul <vkoul@kernel.org>
-> To: Frank Li <Frank.Li@kernel.org>
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: dmaengine@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->   drivers/dma/qcom/bam_dma.c | 33 ++++++++++++++++++++++++++++++++-
->   1 file changed, 32 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> index e62e411dc8f8..bf0c25d7c111 100644
-> --- a/drivers/dma/qcom/bam_dma.c
-> +++ b/drivers/dma/qcom/bam_dma.c
-> @@ -65,6 +65,7 @@ struct bam_async_desc {
->   
->   	u32 num_desc;
->   	u32 xfer_len;
-> +	size_t transferred;
->   
->   	/* transaction flags, EOT|EOB|NWD */
->   	u16 flags;
-> @@ -447,6 +448,31 @@ static inline void __iomem *bam_addr(struct bam_device *bdev, u32 pipe,
->   		r.ee_mult * bdev->ee;
->   }
->   
-> +/**
-> + * bam_fifo_xfer_len - bytes transferred for a completed descriptor chunk
-> + * @bchan: BAM channel the chunk was queued on
-> + * @async_desc: BAM async descriptor owning the chunk
-> + *
-> + * For RX pipes the BAM overwrites the size field of the descriptor that
-> + * ended the transfer with the number of bytes actually written to memory,
-> + * which can be less than the buffer size (e.g. an IPA packet).  Those
-> + * values live in the FIFO copy, not in async_desc->desc[].
-> + */
-> +
-> +static u32 bam_fifo_xfer_len(struct bam_chan *bchan,
-> +			     const struct bam_async_desc *async_desc)
-> +{
-> +	struct bam_desc_hw *fifo = PTR_ALIGN(bchan->fifo_virt,
-> +					     sizeof(struct bam_desc_hw));
-> +	u32 len = 0;
-> +	unsigned int i;
-> +
-> +	for (i = bchan->head; i < bchan->head + async_desc->xfer_len; i++)
-> +		len += le16_to_cpu(fifo[i % MAX_DESCRIPTORS].size);
-> +
-> +	return len;
-> +}
-> +
->   /**
->    * bam_reset() - reset and initialize BAM registers
->    * @bdev: bam device
-> @@ -865,7 +891,7 @@ static u32 process_channel_irqs(struct bam_device *bdev)
->   
->   		guard(spinlock_irqsave)(&bchan->vc.lock);
->   
-> -		offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
-> +		offset = readl(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
->   				       P_SW_OFSTS_MASK;
->   		offset /= sizeof(struct bam_desc_hw);
->   
-> @@ -881,6 +907,11 @@ static u32 process_channel_irqs(struct bam_device *bdev)
->   			if (avail < async_desc->xfer_len)
->   				break;
->   
-> +			async_desc->transferred +=
-> +				bam_fifo_xfer_len(bchan, async_desc);
-> +			async_desc->vd.tx_result.residue =
-> +				async_desc->length - async_desc->transferred;
-> +
->   			/* manage FIFO */
->   			bchan->head += async_desc->xfer_len;
->   			bchan->head %= MAX_DESCRIPTORS;
->
-> ---
-> base-commit: 2cc223d6ffadd48e25eff0c8a03108a5d7a61c41
-> change-id: 20261115-qcom-bam-dma-metadata-f34e592d400c
->
-> Best regards,
-> --
-> Nickolay Goppen <setotau@mainlining.org>
-Can someone take a look at this?
-
--- 
-Best regards,
-Nickolay
+Thanks for reproducing this, including with a tmpfs page-cache XArray.
