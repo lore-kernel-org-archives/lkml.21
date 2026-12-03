@@ -1,49 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297973;
-	b=Ivvu0/vrPLMQYMdzy7D6ODx6F4F+bZegeARXeQgC38C4Lc6HbU167lxQgW00ddOZSI02
-	 EU+ExS9Ya53/babiPBWHZV3TaPrsDJJ9GAlvMZOvvi0niwQEhH1A3KphyBy6bYbyh7nik
-	 0iUohGwtnytsA1I0/+kkr4Z4NR6C4dUBT6iKGqNn0BLRerSGXBP7Z9YDQBQBF0EhGbDwu
-	 J9Vf7jTGvYuUcQBnmH+1P8saXswDJTsPbnNMsd4rqMbOwgkgMyUvXqDWVS+0g0zvAJQ/h
-	 Xche8yjkhG0M+rPPiyijMyoAzzP1+mjqp9YZM3Ih0EU6I0KsY2OMyTI3sN52Q9uOv4Q==
+	t=1796297975;
+	b=jIP09lbRiice9oQP1uCPGsNxD6SABIFmaIr+nMAs84X/Q+kRraF4eczGfzWIhla0y+14
+	 MQSx09YZvRXvMucJeJ8kyr1F/xtxGOEXf9xQuziAdrBwp/oM3RE+zzC+uBbNa7ihYTYjp
+	 fqRCRceRqmlu9teejj9v9Uekn+GK+fxnRQlO+TYEBpmoAgJKXsUeiKIjFJKGKYXQLkRru
+	 j0wV1UACD2hgfKmmLGQ5zZxeveM5Znwk2YVrY0oW+YtKw+N/xEdPgOoqP8JmHlJhX2sX7
+	 RxbidOqTRukdulsDGABui0CS9/ogiQo7okTfQDrSiY6cswBDwlz3KaazNaO0ZKTFCEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297973;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
-	b=O+rJpetYzwAPdnJAOcNsGso0EPJ6hYEohYVIgdGZpwKjnaqbrFwjaBwOYDXi8YfF3Cxn
-	 3JyZTa9WPIPRDGZXb7fkEu2Sp+7CNcsT30QjibRXZf9C0ykHDyM4W/DEZvD8gfkK2DYUI
-	 7myMZ7E/M5VAbLblPLrejo47rCD9owuZ27A9GIdAM6JE48jDiWA9QklP2bNd28Zn7CRCi
-	 YRbim157TvOJtGLIMasMY+z38cEuBl8Z1k+mJNcjOgbq4h3WTWVggOPSF9aKNC+b479D4
-	 8qoGlxKHIxMIMXAcZ+kf0VtUGxz42uy0PCZGhmlK8MaczkW1Rm3dQjDOtViu3l0oSsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297975;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=C8IdeXkckM/Ftp76RKi0yNK5DFo3QDUpFzjawLjsIqM=;
+	b=0KryxSMTS4cod4KTI7EkYwdZPT472+Ot0z5o3hJNri5u7cdkeFtnVUFuBgdDYYsoT+WX
+	 DpUnkvQUcxMTkhcsnQWk4W8rVNajVqaXZT5ET5M9X8iDKVUkh8CZp1i3l+EyFXsMHZQTq
+	 cTo9NXwtbptWBpWK4KsoGr8GDHkmIvZK6oYt09FkNxNSy5LdeDDtEVG0/AoZnq+wj7HLO
+	 uNGIsQsMc4LsOFYFfNkbJnoGN1wENd8ELimkXBn1vwHLQmJL+SsGa0GAompkq96w8sHDO
+	 MpDFfcMVg7WPNEVZayhZKfFHG9owmfZzP43pxfxr+STAPed2ZxGDF6DB+1Y1g8pjzag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L4n4uLh+;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39CF606A333;
-	Thu,  3 Dec 2026 11:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFAA606A685;
+	Thu,  3 Dec 2026 11:39:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFAA606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751031F00898;
-	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297973;
-	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=H+aZlFIgFbGuk6DYREm9rH8YJRWxT6KvDnyTdj0Bu/TABAfvTO2H4Hl0MgA6D7FG8
-	 uU3PedyHkM0OWN1aWh7ThhknYefyO+lb0BX8TQudmT+pr6smXWZstfpIPprLu7/06t
-	 DNhPwQfSPzAg2sUCC51dWBYkRH1MVWQ/dqqWV3JIr20C36P+7ekBVZCkW7c6KZdi9C
-	 ZBaYl+ey9tWvEzRl6UuCdjTcFnAmdI5IC7yhzarGcCd59RJLeMEg4IPlSoa5Ub7pq3
-	 jbSoNSGAwlG6Ys1iAuK7xPUbJeQGYO65li2u0jCrvdWHQimz1JVDfqROdKoaASAMxH
-	 h+OZrUL8uR6ZA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:30 +0100
-Subject: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
- migratable
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L4n4uLh+
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jgCMk4bwRzMllg;
+	Thu, 03 Dec 2026 12:39:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796297970;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=C8IdeXkckM/Ftp76RKi0yNK5DFo3QDUpFzjawLjsIqM=;
+	b=L4n4uLh+psljQKqkn8st5exXltSnB45qs7IMJZHYuevaFHSxvD34R957wrRvs1jCE/y/4K
+	4Ddesz+NNkjlGCA03c0xYYKdYXGmNbtNftM0DXpUOBloTo4a2T6qX9Le1XHlWPJFUi3NlC
+	Xb+Bgr1sanApmCRdH+0vq7qVlR59HjMfN3OlN0AAt+oTI/fNI4GOranVGXFqMoTGAwh0pe
+	0wLXpHWS4zZ5AzT/UrMbyJ1Nahxw/Jby6teZkCCdVNWCgRNXGMsfOAZtclCMbXwv/6UrmT
+	OVxxf+sWeNCJsi0GfUfCRUkMJIVIAIOoVg0Ss4h4HDC7wO2LWjRqZ4pSh/SW9g==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [PATCH v4 2/4] perf/x86/amd/core: Handle overflows of counters stopped by a throttle
+Date: Thu,  3 Dec 2026 13:39:20 +0200
+Message-ID: <20261203113922.77972-3-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203113922.77972-1-john3@mailbox.org>
+References: <20261203113922.77972-1-john3@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,167 +87,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4096; i=david@kernel.org;
- h=from:subject:message-id; bh=5YsqrIJExRkIYUACTunrH/pCGkN9bLOfPb6x2tkfXEg=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q25U8vTuXwOJj++5Gq0IPe+hdZPrvnuN7+aqaUe
- atCx/JvRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABNpv83wP+SvzUZh3famCVkW
- qdrmO6N+r39ynuXWNccTCa9iElz3nWP4pxul+VtyIfeJBGMWlTlVD8ND+fae1yh6xeSTLSF2seU
- bCwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 7ae0b3318f3ebcaecee
+X-MBO-RS-META: x6p5pkk7957cmf5y4oippym1n99qcu3p
 
-hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
-hugetlb_migratable for a new folio once they installed the PTE.
+Since commit 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+a throttle stops the whole event group. perf_event_overflow() can
+therefore stop counters which the NMI handler has not reached yet.
 
-If they back out after adding the new folio to the page cache, for
-example because the PTE changed or is no longer empty, the folio will
-stay in the page cache without the migratable flag set.
+amd_pmu_v2_handle_irq() tests cpuc->active_mask while it walks the
+counters. It skips a sibling which was stopped that way, also when the
+sibling has overflowed in the same NMI. The overflow is not handled,
+the status bit stays set and the handler warns:
 
-Later faults will find it as an existing folio and never reset the flag.
-Such a folio can never be isolated for migration, which breaks memory
-offlining, alloc_contig_range(), longterm pinning and memory failure
-handling.
+  New overflows for inactive PMCs: 2
+  WARNING: arch/x86/events/amd/core.c:1031 at amd_pmu_v2_handle_irq+0x86e/0x9a0
 
-Worse, if the folio is not longterm pinnable, because it resides in
-ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
-forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
-be fixed independently.
+An unprivileged task can trigger this with perf_event_paranoid at its
+default of 2: a group of two sampling events with short periods on the
+task itself, which spins in user space.
 
-Let's fix it by setting hugetlb folios migratable whenever (1) a new
-anon folio gets mapped; or (2) a new folio was added to the page cache,
-like hugetlbfs_fallocate() already does.
+Take a copy of active_mask before the loop and walk the counters which
+were active on entry. The overflow of a counter which was stopped in
+the meantime is then handled like any other.
 
-This has low urgency.
+The problem was found with syzkaller. An AI coding assistant (Claude
+Code) was used in the analysis and in writing the reproducer and the
+patch.
 
-Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+Signed-off-by: Oancea Catalin <john3@mailbox.org>
 Cc: stable@vger.kernel.org
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+The reproducer, reduced from a syzkaller program:
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index f64c3293fd109..662cb87fe740a 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5972,12 +5972,11 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- {
- 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
- 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
--	bool new_folio, new_anon_folio = false;
-+	bool folio_locked = true, new_anon_folio = false;
- 	struct vm_area_struct *vma = vmf->vma;
- 	struct mm_struct *mm = vma->vm_mm;
- 	struct hstate *h = hstate_vma(vma);
- 	vm_fault_t ret = VM_FAULT_SIGBUS;
--	bool folio_locked = true;
- 	struct folio *folio;
- 	pte_t new_pte;
- 
-@@ -5997,7 +5996,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 	 * Use page lock to guard against racing truncation
- 	 * before we get page_table_lock.
- 	 */
--	new_folio = false;
- 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
- 	if (IS_ERR(folio)) {
- 		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
-@@ -6067,7 +6065,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 		}
- 		folio_zero_user(folio, vmf->real_address);
- 		__folio_mark_uptodate(folio);
--		new_folio = true;
- 
- 		if (pagecache_folio) {
- 			int err = hugetlb_add_to_page_cache(folio, mapping,
-@@ -6088,6 +6085,7 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 				goto out;
- 			}
- 			filemap_invalidate_unlock_shared(mapping);
-+			folio_set_hugetlb_migratable(folio);
- 		} else {
- 			new_anon_folio = true;
- 			folio_lock(folio);
-@@ -6170,11 +6168,10 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 	}
- 
- 	/*
--	 * Only set hugetlb_migratable in newly allocated pages.  Existing pages
--	 * found in the pagecache may not have hugetlb_migratable if they have
--	 * been isolated for migration.
-+	 * We must set hugetlb folios migratable whenever (1) a new anon folio
-+	 * gets mapped; or (2) a new folio was added to the pagecache.
- 	 */
--	if (new_folio)
-+	if (new_anon_folio)
- 		folio_set_hugetlb_migratable(folio);
- 
- 	if (folio_locked)
-@@ -6668,6 +6665,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 		if (ret)
- 			goto out_release_nounlock;
- 		folio_in_pagecache = true;
-+		folio_set_hugetlb_migratable(folio);
- 	}
- 
- 	ptl = huge_pte_lock(h, dst_mm, dst_pte);
-@@ -6716,7 +6714,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 	/* No need to invalidate - it was non-present before */
- 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
- 
--	if (!is_continue)
-+	if (!folio_in_pagecache)
- 		folio_set_hugetlb_migratable(folio);
- 	if (vm_shared || is_continue)
- 		folio_unlock(folio);
+---- repro.c ----
+// Reproducer for "WARNING in amd_pmu_v2_handle_irq" (New overflows for inactive PMCs).
+// Reduced from a program found by syzkaller.
+//
+// Each worker opens a group of two hardware sampling events on its own task,
+// both with a short fixed period, enables them and burns CPU in user space
+// for a moment, then exits. NPROC workers do this in a loop.
+//
+// Build: gcc -O2 -static -o repro repro.c        Run: ./repro   (stop with ^C)
+#define _GNU_SOURCE
+#include <linux/perf_event.h>
+#include <string.h>
+#include <sys/prctl.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
+#define NPROC 6
+
+static int ev(unsigned long long config, unsigned long long period, int group)
+{
+	struct perf_event_attr a;
+
+	memset(&a, 0, sizeof(a));
+	a.type = PERF_TYPE_RAW;		/* CPU hardware counter */
+	a.size = sizeof(a);
+	a.config = config;
+	a.sample_period = period;	/* short fixed period: many interrupts per tick */
+	a.sample_type = PERF_SAMPLE_IP;
+	a.disabled = 1;
+	a.exclude_kernel = 1;		/* what an unprivileged user may ask for */
+	return syscall(SYS_perf_event_open, &a, 0 /* this task */, -1 /* any CPU */, group, 0);
+}
+
+static void once(void)
+{
+	volatile unsigned long n;
+	int leader = ev(0x76, 20000, -1);	/* 0x76: CPU cycles */
+
+	ev(0x76, 20011, leader);
+	prctl(PR_TASK_PERF_EVENTS_ENABLE, 0, 0, 0, 0);
+	for (n = 0; n < 30000000; n++)
+		;
+}
+
+int main(void)
+{
+	int i;
+
+	for (i = 0; i < NPROC; i++) {
+		if (fork())
+			continue;
+		for (;;) {
+			pid_t p = fork();
+
+			if (p == 0) {
+				once();
+				_exit(0);
+			}
+			waitpid(p, NULL, 0);
+		}
+	}
+	pause();
+	return 0;
+}
+---- end of repro.c ----
+
+ arch/x86/events/amd/core.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
+index 49b6b8fce566..c1e2d169210a 100644
+--- a/arch/x86/events/amd/core.c
++++ b/arch/x86/events/amd/core.c
+@@ -958,6 +958,7 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 	static atomic64_t status_warned = ATOMIC64_INIT(0);
+ 	u64 reserved, status, mask, new_bits, prev_bits;
++	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
+ 	struct perf_sample_data data;
+ 	struct hw_perf_event *hwc;
+ 	struct perf_event *event;
+@@ -994,8 +995,15 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
+ 	/* Clear any reserved bits set by buggy microcode */
+ 	status &= amd_pmu_global_cntr_mask;
+ 
++	/*
++	 * perf_event_overflow() can throttle and thereby stop the whole group.
++	 * Walk the counters which are active now, so that a pending overflow
++	 * of a sibling stopped that way is still handled.
++	 */
++	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
++
+ 	for_each_set_bit(idx, x86_pmu.cntr_mask, X86_PMC_IDX_MAX) {
+-		if (!test_bit(idx, cpuc->active_mask))
++		if (!test_bit(idx, active))
+ 			continue;
+ 
+ 		event = cpuc->events[idx];
 -- 
 2.56.1
 
