@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340015;
-	b=x5S/nk0P3d64Z8KldE9W7T8NzQGdJEi5wcqyK8WorBUl+q+qgbbUaQ6f7diShVkybCul
-	 ZCAtYRGd+vwPQsR0LOd1aPp9Y5RJ0xYwF78VGaIWEYGS/7wBr0dEvNdDVzAD/f+wHR2mX
-	 YdGhUUcO3KVYuBPOAkAzPhjF3sHtvNKOfOGFjq+tsQoSs68KzEZtGqAdY4g7Sbxp2V82W
-	 C8Ztsp7J2PujtUeGFT8xpLkefo/U1pryIVdLdmMDZJTS+w3gunZuINHbMEBZeSVG14jJM
-	 yjBH3UXlLHLebir5c3dvGS/+BwdPukl0VKx0ZlxkZIKyswgjBRShj9AzoWW6abXUu3w==
+	t=1796340016;
+	b=iHlWUNvzNG/+G8wdtcyDebZQmefyJOR2kkASwOoYgvC4OB5sblCorLbIOuDKbr+RnJut
+	 9gQv32sQ9aEg7kzPwLOVy0qMnW12KOxYNeafNd1xVmV0RM0naIbHQJd2INx8HxFbfHcsX
+	 nk5trbhp0v8lL/Whl0wo2tB0HbtPjjInjPliooBJigmFsVdz9932zU46ETxKQzOLco1OE
+	 kLYJEIZL7xSAt4AS9tcvaMzzCVvnb1uL4yPrimOcKgH9kK3DtfrEDLnL6aNLa6dlHxaNr
+	 /jLzlcB5RE3Wmb5Ps32jO9RZKP0EsoZaQYrcjTR6MYxJiXMNkNCnO00RAHH+JI6ggnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796340016;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=SWZdKEzZZXYhMbR/yKsU4wotHtOYNTZL0H16FCbxL4k=;
-	b=ATkLUjUi777OZALrMVECndWolOXNoVagZ5Dnr8FLJOrPkTfsTM0mmVw9N/F2woioSZRg
-	 3wCfRlOhdlYRdyXxl5EBTlXa7TnqQIsGuV7pjJ9HU3K6S0VicU/1f7H80rmUAkRP/ET3k
-	 se/Cxv1jMsYJ+h7YR/8pzjxt10d3Zt0f/7M+ezXydewydPRGOzMN62bESFgQhIeZPhDph
-	 SgxmgWgg65csxNihRqQ82cOPDd/ehvjmNv1IJY7ywBBRxX4U+lboRbIvUHKEyR9hRwWFZ
-	 sRHKlv303lFGQo+LDrvHeXdICn2NKm7UZi51a0g4XLf4N9UYdHAcfgTtKguBPmBDWiw==
+	bh=AvOlj9jrMYyN9mJ4gvlzzNkGUR+9ftGgB7zSjhujna8=;
+	b=aCEl/bcoo3C45b9CCrlMVYK43EUfAOpb0drA6sK3o88szgDUqBVYUZ9Sja7GPeh4VI54
+	 W1qV+87xTMYDglFQ8GdymJHock0Nb7t4J/lhqfEwtuIZT/EkEN5HiSOOj7OPvvz1wqhrG
+	 rTNpEX2+TfNu7DV6nSJ2aTYSM26xAEq73vwvucEmwZUqY7JY7pDOOuNaPlMppH9WxUvdZ
+	 9a1c4eL9uCwGWY4NNlztFlcb77iIP8DhsiEJm/DLDdHdund2omfdoHOVP8jXZ0HwTDSVl
+	 EIFtTMSh43Tbp1YueR+tna4p1/kH5C3qfPK5gmg9Wn9EnzwB63FVmXf1tNSklQ+SCcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooCFUpQR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am7zhziz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3FB606A337
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D654606A685;
+	Thu,  3 Dec 2026 23:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooCFUpQR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1CF1F000C2;
-	Thu,  3 Dec 2026 23:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am7zhziz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254011F0093B;
+	Thu,  3 Dec 2026 23:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796340014;
-	bh=SWZdKEzZZXYhMbR/yKsU4wotHtOYNTZL0H16FCbxL4k=;
+	s=k20260515; t=1796340016;
+	bh=AvOlj9jrMYyN9mJ4gvlzzNkGUR+9ftGgB7zSjhujna8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ooCFUpQRzcPRtf9EYJBUM8gWv1ijaeCuk/x2zVtkBL9dyz7RzRjSWkkQQvxiOWa74
-	 /sfn3Tw2C0MhRnxjqeVtAoaCYIpUcaT9KCeS6hmAtfbprsbosh1ndAtmbTywYVi0Tn
-	 7nP/278D+QHe1kW7XsEhhqOTLqkSaDjwE1z6aOy0JWpA1OOP+6JlnF+pZu0LEPpguL
-	 7XXFZWGf5NCrTDX1d6gAmsPb5y7N3p1BNKxzi14hwSyC1xKvDX3MPQH1VmE6gWF+Q3
-	 LI0lH0c50589XW5N5MUkbQb9nhBO6gAuKD5U0M6wRJbC5w/s8gNVxOqIbzv9WCVzw/
-	 Y0WIfuW0VtpSQ==
+	b=am7zhzizXPfmS951as32C4I7iwJIxpWXLn8Ycz51RaA0OBhWA+aCGT5EAVGnyfl3e
+	 PFN+vLxDv8G9WbCkFXAO1Y7H2DItIiCWE8KwKgOBt+RdDI5EvqCpH0vmNaHallYDrD
+	 3uzzTCVSPros24iICQKeM+yal0BzWfTqI6ZvnU7C8uKdLLnqMXVKfCKk080ALdjFlJ
+	 6axksbk/SbYDcPb2m0NJq3Qg3IQhGVeznqG+UwcqCOqbiDTRUUjpXYf2aBL+Bc/+vJ
+	 LJ+0lFMoME4/6qcQuiPKKkUIZKUHHyQcSoVO4Xh68dt/DN4hioxvMiDGKp4yORAh36
+	 7X1Xj2apVM5gQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A05391B141;
-	Thu,  3 Dec 2026 23:20:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C906391B141;
+	Thu,  3 Dec 2026 23:20:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,37 +54,36 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH] f2fs: expose subpage_block feature via sysfs
+Subject: Re: [f2fs-dev] [PATCH] f2fs: avoid underflow in
+ get_available_block_count()
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179634001314.710291.2529725512823788076.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 23:20:13 +0000
-References: <20261202214535.972456-1-daeho43@gmail.com>
-In-Reply-To: <20261202214535.972456-1-daeho43@gmail.com>
+ <179634001464.710291.9991043901048783305.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 23:20:14 +0000
+References: <20261114011734.3806377-1-daeho43@gmail.com>
+In-Reply-To: <20261114011734.3806377-1-daeho43@gmail.com>
 To: Daeho Jeong <daeho43@gmail.com>
 Cc: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- kernel-team@android.com, daehojeong@google.com
+ kernel-team@android.com, daehojeong@google.com, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Wed,  2 Dec 2026 13:45:35 -0800 you wrote:
+On Fri, 13 Nov 2026 17:17:34 -0800 you wrote:
 > From: Daeho Jeong <daehojeong@google.com>
 > 
-> f2fs can mount a filesystem whose block size is smaller than the page
-> size, down to 4KB. A kernel without this support rejects such a
-> filesystem at mount time, and userspace has no way to tell the two
-> apart. A tool that formats a device needs to know it before picking the
-> block size, e.g. to choose between 4KB and 16KB blocks on a 16KB page
-> kernel.
+> get_available_block_count() subtracts current_reserved_blocks,
+> alias_reserved_blocks and root_reserved_blocks from user_block_count
+> without checking the result. Only unusable_block_count is handled so
+> that the result does not go below 0.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev] f2fs: expose subpage_block feature via sysfs
-    https://git.kernel.org/jaegeuk/f2fs/c/da17865fca96
+  - [f2fs-dev] f2fs: avoid underflow in get_available_block_count()
+    https://git.kernel.org/jaegeuk/f2fs/c/9d6bed44b6ed
 
 You are awesome, thank you!
 -- 
