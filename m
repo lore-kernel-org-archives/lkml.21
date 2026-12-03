@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257513;
-	b=RDdnAZ1qtUQsNHdbCHDBDC91+dgsPMLRwypxoL/uAK8MZV5UFIuOJnVipa4C2maOKyg5
-	 owK8cH1NLDeXE0GIsF6hdDws2l38RdLR69Ql8tA6FLi5CMyGzzxP2vDRJioMjh26SBoEH
-	 SLK+uI/2nARUlIReudBTJ4iOVx6OgNwrqlvDSljfVpBiD8bcoM1Hw7m7PXwrqoV5jh3rq
-	 PeRMHdPzdHy7B0ycewvEl/t8cDlsXAKaemb/GQ3XOp5ktg3qIODbJKxIx3+EvuqJUaPVC
-	 5Psb9Fv+9Pptm0qAf8qB6VPUvY+Yf5vMFo2aeAcU5ZSn9qkfp1QIcASNH9bKGXtm3Og==
+	t=1796257675;
+	b=zVPTK94+UqZGLWoNDjRoA1XoEVr12CVFl6w2yJp89cyoXHI0KCQMCxZ7+ylhiHB/qrsh
+	 OSOzW1+YaEN4P2kpPWUGTi63f9brAccBgw4AOjXCbamvj8jZFW6hhcI0jFP+9NXhBURKz
+	 /J7umkCDBCPTv8QD4LjadmVNGE8bOGcHqWNLpBSoNfLnNDfFm2Flk8W7qsNFmYfVUBLhR
+	 CDhKvRP0wuJNX+Yq8c5xo+NzzAlPb1RvmjnyM4MQdKQTJ9474AD+2dOTdms5PepbiYWYz
+	 nKi0gUqvllhiQDr15qR1vlt7rJ764yZlrN+WtoruLcqeDzNIhRC6IVVqzBtJ0XTHj9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-	b=XTghWo0Mp87nTGvQnkSHSDI5eAz3PAmQpn7W9rCU16RzRLjUDNO9/GkpVq4HrEVDX334
-	 ARO++hU24haHKxCAaZ2DcjjoSTTHhtA3jWfJFQ4mvwVt59P0hBui29eTh8rew2+5I6/gh
-	 A+j+OFACYpFXoSAQIOvX4cTDq+FmG5nhVxA3+FG14n1SeLqBHQzly88wAqs6Nv4OVmsDM
-	 3u/GU51FLn2q/qFl4d4DjGe247EDWVaxAq40n9K+pB1s/tYyhUSqi+rflGw03+vEHb54d
-	 +s68A0vnMZXA6KFLmCzknj4MAJQStdCVl/V/NoDEUyVf5UqicMzzjIG8Le02yGy/hNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257675;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=73pBN9DmJibP6nPvgJoiQB3HFdWW8tPWGjJrx/JVUt8=;
+	b=pFxeIvq1w/QOwD7j+9+23bgPdFE9buzQV80lmM7KoVj9iTXG49tSXSW1Siz2YcFOSASV
+	 YtVYJQGuCn2AD7FzO+wfdlYpXjqSkfHaTkM6oAa20BO8Hl1m+AU3WafwYIvKxw1OZxVCc
+	 RHB8zyUihJFHind3Rfo6ziSVdDWWqyIr1FO/16mY49JHkE+iu3W5GoW7TssfrvYHEE0RZ
+	 0TpXRaONOR7hnxpZNupbEOB6ckCR6ec2Pp+RKebqUkTMj7LoPvMCOZAHlTGv5t7Wr0jdx
+	 ObQHDoZkNRaiq8jMPFTap+3ESZv9KG7yXbg5KCxLdTOfGiNYWdxXPSy6ryOQ7u7I8Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qc33hpPM;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqJbOqRf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6DC606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F6DC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA28606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qc33hpPM
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a0619b1fe5so11179416b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:25:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796257512; x=1796862312; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-        b=Qc33hpPMX/AuMtfePlZg/qFYLi+oncWtZ/re/X1tpssntEVyL9BqrxSJdREvWlwB04
-         RCW4p8UVENtETwBKT14k/IVr5HzJSDDYHv4DOD/IOfMV4/+/d36KNSQbsc+oMXInscR4
-         TWDRmY1L1Vyud7mZ8dZ2V4F5lh4h6RqksnZOtuNmbexgZCUtWfB61ollQlvN01jfEzP7
-         z6hnBEl0bpcrSqPdtlFddhZ52fiRoeqHe2weokbgxMetqxCpt5LjjJVTHSxOHPmtTobN
-         qKiM6IsLHEz5GeNx1EnT5J1tFWZiBw7F83oIvrZlexls1AhJ6dVHZ4JN9881xf1s6q4g
-         9+wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257512; x=1796862312;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-        b=09mXhDJsUSPGmgGVGNPjAq8d4eZ9Xzri8ZQF8yj21NQF2htOVOzYC+VCxjszX/Q5Aj
-         D3KjKPq+VEMrj04o7u+oL3xKJwpis9dSPc+7CHH9d8AS4VZZm1y67eAguwq6hbyxGjaK
-         bTo9D8gG2reswqt1wfLJdmbw4dSgxbvwtrkI+88lyU943US7vr3Q0FHA9fPJ2XvmdNBC
-         I9+TDdq02np+GEALhDAl53X2lTvneHk/beePRfQa4eN1c+tfub2CkZrczSQCj2RupeMw
-         GwwutH6kO9ToZjDeG3SD6dt6RihpehK6mSL9Jo91bY6h2vS/6XypaJhFLu8+pN9hU9L+
-         TJcg==
-X-Forwarded-Encrypted: i=1; AL+hErHnJYkpUzrj1WJGOwp+KQugFnDcmFqpmNRsJA3s2sH3YTPV6PeNAQlmDkVRD9HNFzxoU+Czw+Ycl9EqMlw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Oknfr1M71bg/gahqNQ82TSR+/2ir833uhpYVWXybLOsk3qp4K
-	+TG3MUQ+0rPs9SjkiWlRfN17f8PEayJHkQfycgoWhVRui6rcJprT61gz9uU5AhKUokb3AyNX1ft
-	u8bV1U9fZA2xu1g8NSezwS8LuXQ==
-X-Received: from pfoa6.prod.google.com ([2002:aa7:8646:0:b0:8a1:6f:7af2])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:2c94:b0:893:32df:ebdd with SMTP id d2e1a72fcca58-8c8792a48d8mr40145387b3a.4.1796257511490;
- Wed, 02 Dec 2026 16:25:11 -0800 (PST)
-Date: Thu,  3 Dec 2026 00:24:37 +0000
-In-Reply-To: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqJbOqRf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1EF1F00893;
+	Thu,  3 Dec 2026 00:27:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796257675;
+	bh=73pBN9DmJibP6nPvgJoiQB3HFdWW8tPWGjJrx/JVUt8=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=XqJbOqRfAT7jvVzX0j4iU0Aemkg0Hy2DYJ5JGJWU4sx/X98Pk8kY90JJEResjm7TQ
+	 S+NbKHayNLLyuj0becDFRxSCzQ9pqYXSCaBZqMIFHg05Q43TfyFBQojLATmkc3vEo1
+	 e7VonEIWx8hqFTF7n6BEHc/ChFrkyTgKXkF8BQyRDzr/ml5YxIkjUs99BgfDwvBgAx
+	 FMac/8YUoaSh3sfjFfKo/gmeDxlrkF0vmttM3ZFzLGzefq2lCKIImI/tZUx6VbcJyT
+	 EcwTZlnmJATK0/3Be0X5a9ocl/MvPzO7nwNgpWqrWOrNDeV0RSM5GF/TBPtddFhQBx
+	 MIXEZgfHICnOg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 4BE64CE10F5; Wed,  2 Dec 2026 16:27:55 -0800 (PST)
+Date: Wed, 2 Dec 2026 16:27:55 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: dave@stgolabs.net, josh@joshtriplett.org, jfern@kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] locktorture: Invoke synchronize_rcu() before
+ rcu_barrier() in chain cleanup phase
+Message-ID: <ea46b2f4-c149-4954-8605-f39a98946dfe@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261126084249.17746-1-qiang.zhang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,84 +60,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <axAvBGwomUIAwRLo@kernel.org> <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203002447.1164611-1-suseendranb@google.com>
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams <djbw@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126084249.17746-1-qiang.zhang@linux.dev>
 
-Hi Mike, David,
+On Thu, Nov 26, 2026 at 04:42:49PM +0800, Zqiang wrote:
+> A currently-executing chain callback can read the old crc_stop=false and
+> re-enqueues itself via call_rcu() only after rcu_barrier() has been
+> inserted barrier callback. the late callback is invisible to rcu_barrier(),
+> so kfree() races with loading the freed crcp->crc_stop:
+> 
+>           CPUA                                        CPUB
+> call_rcu_chain_cleanup()                         rcu callback run:
+>                                                  call_rcu_chain_cb()
+>                                                  ->smp_load_acquire(crc_stop) is false
+> 
+> ->smp_store_release(crc_stop, true)
+> ->rcu_barrier() start
+> 
+>                                                  ->call_rcu() after rcu_barrier() start
+>                                                  and rcu_barrier() miss this rcu callback
+> 
+> ->rcu_barrier() return
+> kfree(chain_list)
+>                                                  call_rcu_chain_cb() run again and
+>                                                  load crcp->crc_stop //UAF
+> 
+> This commit add a synchronize_rcu() between the flag store and rcu_barrier(),
+> it makes crcp->crc_stop visible on all CPUs once the RCU grace period has
+> elapsed and also wait any in-flight rcu callback to re-enqueue before it
+> completes. so rcu_barrier() can see and waits for that last callback complete
+> before kfree().
+> 
+> Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 
-Thanks for taking a look and sharing your feedback.
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
-> I agree that we need a generic way to define memory carve-outs, but I
-> doubt that a command line parameter is the way to go.
-
-The primary requirements I am trying to address are:
- 1. An arch-agnostic way to carve out memory across ACPI x86_64,
-    ACPI arm64, and DT arm64 without per-host firmware changes.
- 2. NUMA-aware carving without hardcoding machine-specific physical
-    addresses or firmware holes.
- 3. Preserving the exact carved ranges across KHO kexec.
-
-Specifying the carveout via the kernel command line was the most
-straightforward way I could see to satisfy those across both ACPI and
-DT platforms. If you have a different mechanism in mind, I would be
-glad to hear it and explore that direction.
-
-> That sounds backwards to me. These ranges should not be mapped from
-> the start.
-
-Agree that not mapping them in the first place would be much cleaner.
-Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
-run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
-kernel meant RAM was already mapped and had to be unmapped pre-SMP.
-
-Please let me know if there is a cleaner way to avoid mapping them from
-the start (for example, parsing NUMA topology before setting up the
-direct map, if that's an option).
-
-On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
-> And I am also not convinced that we want more of special+weird core-mm
-> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
-> kexec").
-
-The motivation here is live-updating hosts where carved regions back
-running VMs and the exact same physical ranges and contents must survive
-KHO kexec.
-
-Existing KHO preservation mechanisms (reserve_mem= and
-kho_preserve_pages()) operate on System RAM tracked in memblock.memory
-with boot struct page arrays, whereas carved external regions are
-removed from memblock.memory before struct page allocation. Because cold
-boot specifies sizes rather than fixed physical addresses, Patch 11
-saves the resolved region descriptors in a KHO subtree so the next
-kernel revives the exact same ranges.
-
-If there is a cleaner way to preserve those resolved ranges across kexec
-without adding KHO support to core mm, I would be happy to explore it.
-
-Thanks,
-Suseendran
+> ---
+>  kernel/locking/locktorture.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/kernel/locking/locktorture.c b/kernel/locking/locktorture.c
+> index e618bcf75e2d..665fa79c93e6 100644
+> --- a/kernel/locking/locktorture.c
+> +++ b/kernel/locking/locktorture.c
+> @@ -1148,6 +1148,7 @@ static void call_rcu_chain_cleanup(void)
+>  		return;
+>  	for (i = 0; i < call_rcu_chains; i++)
+>  		smp_store_release(&call_rcu_chain_list[i].crc_stop, true);
+> +	synchronize_rcu();
+>  	rcu_barrier();
+>  	kfree(call_rcu_chain_list);
+>  	call_rcu_chain_list = NULL;
+> -- 
+> 2.17.1
+> 
