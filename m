@@ -1,100 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796319793;
-	b=zQ7S3A0MaJuZdRHVhh8FjZCH3IFJLfXNKXNuwG9k1kGCvuz/cjvj4Lqh1ds1qax4VWO1
-	 368ICq2NtqRDXGN5opJDSZ2uWZFzuG28YbbwNtECCZUKAT1CX5kjXHklh9dHZZdL3x40s
-	 yl5cqMJVNvfA9c5BVPr8sKU4JdbQBvgZtcRE2dTToetU6leoqOI8ky52gLYvuKQ813TL9
-	 TBoHWKbvAlqei7Lm11S3I5OfeCblOdBPwqDW5l2q7Gpm4zikFlQuYJZSQ1LmBdXBRmU6P
-	 lVi3AxCUxuh1TOOkZ/be/84E+AX6AkPaEw8KoKRpmP5agKDZf6FRDtxlDi2ss9APNHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319793;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
-	b=us/BbOGlkHViZWky2ITC9NdwXZI3xH33QNhAk8FG9utsJFzQgzx8RMr5ma6NsyxOJCEH
-	 e4N10/bndZTBeZsZAyPLUgGCi3hP1XwpzZqFuGHjI3sEOUNxbC3pC7YwRbQncAHMqwdOe
-	 oI6ZxXrQRbykPsLDjmZWPIPU04AE8P5O9tU7mGESrp0mjUL8eZINuONzB+01/8q0e0d76
-	 AmJbxH7M7LSWvE5uJPZOYYxYGy+j56qxJ0rgdPH3iRYs4GSkHBfQbDn7UQ5wxs8DVD+Gy
-	 v1sYwrFyF8ZPyYWjXphXWooNr5gk0nCbVvujW2h38NcDws5AQcIpRXi+d3aBIpwlevA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=HcCUBcFn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796319844;
+	b=202CzKAVfhpXOvvLe9TNpYTJwm+WGp9uY5QyqrFEWfqojwlL6jFn06fu8e0/Eezb3nny
+	 p32Vy6cmPD/JcGQiFw9aPWdx/TUoOlJwBzYv5Y+yTOrzdK+2wpjnxAzXvs6ebKGnoiVfG
+	 wtvC4UlcwQJpKHSpei+AhmNvFuE7DLpbN4lcQmMYWAiFWih4yxfiOycm/mTBj+smS0rye
+	 UXqGAZJj8SvU00Gb3JtydGD7uKmE2oxs+ZqNLNMQzKvhr6nMVWniI0fdqxEqVr2JRm9ny
+	 3T/nakLtdNa6jwRJD6Xwq9kgnEO3mKO538hRMOwsqjUC9tOFx2K0hdC2tGIcnp81gsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=1MJVKRffHEbc+UAh88Nv1hw90HVFo+txKY2+fEs/vwg=;
+	b=cKq6kUp7Nn5fk33VHpkhUVeEimBTO7xtiTSZMFXUPGGvW7sWT5MYk1CWNMPpBky/dKwA
+	 ILmSORSKoYXq55pHidURCZ5v9LMdkUeVfF2oteiCEuq+fQaA1ENUpdiI6EYxIxLO5owSH
+	 f6KTEISVHx3pGBAUtMPt7ImvCoUdy+hoDev8bHjWXPugFB289qhnbVcqI8o2m01MxQCTo
+	 4VU/3u0UYzJe4YwPlWCy0NkyCeFDq742+c7TQfbfNg1wgnGJBjjwJ1mBX7xC220w1ghA3
+	 6oz0X45c1EiVhNYvBORvwRYwcC49JFDedjPPCy+N9ZMeBznCJ5xJMeYa//cYA7/eb2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eo+hI+l7;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF7A4606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF7A4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41093606A322;
+	Thu,  3 Dec 2026 17:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41093606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=HcCUBcFn
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0464dd6b6so1086245ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:43:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796319792; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HMdoiGaS6Ez5m38o5GTRjnjqOEgy6bmkf/TxUqnMzQ34V6d6y5WU/LgR6VEnjqruJQ
-         9mlsv15HbbEmyF36sLwEUe7BcGGWqBAPL3ksPteekvCxHjCADAesOZHptaiNGgTV5mYj
-         T1D/kljaTR5W+nwA08FkqyWNrt9QLkSaQlqTKLxDZUl1UK7VT3+Rtge6g/5PGAxRboJS
-         bfOnOUmAdJSp5raaKKWtn1+++HAC2X+JhuIcJaVWyO/XMtLv1Bz8hZswPDEKteVQATCc
-         yokLJJuQEXTE/H8mJCS2KAg7/5VERbkpC91OocmHhGeykWs9ZWF7DmdbqTtTAJH9jToi
-         NR3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
-        fh=wiNIuG1zLBTCgw2ZZAv5rMx023rI6uSoBM7MO9BkmSg=;
-        b=sIGECXqE62eAhGlrfgrH589KKDOIEQseH81q3AKUXw/n0wBk0DEHaC0kEiY5u/8M8D
-         oJrqXmyzwpDaT3KMIfeK9aIeYNs4hsTnlogU3j2yOMybsr3s04gyw1USzKeLOg9o/zJ+
-         pgwt8odCivZIxmslZWt2xe7PhSyV67ZsygpeCXdlQ3yCuK9XTbJIBquSYYU0xwgeLTXd
-         nLi32/ctyMZ2qM4VbQo7I18G95d9uTZieQBPdQtxrGH2rSUi9vDqr6Qwg7odt1rclYDf
-         7Fv+24m6/v0HgDXXt+pNudghvMXMmb8mIaS94KuJEaLbQvJO9oAIgW0T7E3N11pwV1xU
-         0k5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eo+hI+l7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796319792; x=1796924592; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
-        b=HcCUBcFn/Ex3dGMnOOlskXJX1QsVM85MFyvljfy8mqFgo9EzVMjkmuGyNUjrL/41oE
-         FzWDXZqokWM9F93JAq6B1oyrRFuKzCy1GPmWaViUnGigRnSQOUtzBucvU4i8dTDNgPhF
-         ljJxfE/ae6Mdhv55OhmimHUCNTp4XZu1Z1+zc8q0TppBoxIRkdgh7mDlfKN19BZ79tjZ
-         hTu0F3MHJzmTSSi/Wb0bQeiAAjiiTyfAlqxtnuw+2ixFMZ5t1XTCXRi6VyM8qwTYeikB
-         VXLcgF8w6l0ZoycuPdnV5kGWWTwgvpTDLR9+OJkIUAM30rLjiXF5MuWsjzPzgeCA+9mo
-         BGDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319792; x=1796924592;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
-        b=dlf/UlJbGuf4C0PQqCE3ZVye8bcacVF2TyYDrrPqdGErxElMBOys7l/4P64jRLvWO7
-         puC+lLjNfrv9AbXXZB/PWuj6St5fB0hJhRY4JcMFNkDpNKs6jKBLOmW60uslRoDSi9sn
-         IwLdmh3HN1DLCpSoDIwZ80LaXq4f7fEYrP/4zWtCOEaVym5mYDIarWIKM9bPvRvtiS2z
-         WQ6Pe2Eu1bHmuDf4d6cWC1roXWwrg4yXVz3if/gaBkuY4Pn1y96+PUa+2jh2BygoLO/0
-         ZthvpRQc6KO4mG55AzrCD7UaML22WTEZs4PgVbR3ICH8Dl35ncIKYnGMPb6pU+cx+FDU
-         C0Uw==
-X-Forwarded-Encrypted: i=1; AL+hErEU7+eb6XKrN+62SI4YvMW92r7iiZksP7LePHte5UW2vrWi9ekGMvxHHplqop8B9yk5fQe2yKGXGQUnQ88=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KE8W72eXFWI4otZDiU3VpZ5cgU/SfB18Lxp+KtK0bLjzf8nQ1
-	Bw6VjVW+9XtJJJdjSjdy1ArkoQMGINisdUYl5y75aNgMMGUfCTVEBul87y2SqpVgsdaOVCwy081
-	tTYvsw6AUuVb7trUUEblpIY5Ga9bnADCd/0EkBbp8cazkEodC8tlnng==
-X-Gm-Gg: AZFdTZdt7XbnnDszBikL4Wchxqjs4wryd3src2DGRpMLMbcXzj0PSjLiyzDgi1ATZvZ
-	U45NZIsD7SF58tmYjgJDaBXxmVBPZ9pTKYUzMcPAVXZ+N47cVG+Rvi2Hnyjr2DFaHyM5DEW7IvH
-	GOXBOODawRujllc/NkydOpr0PoJbbPCLSQpBSxWWFuVjXm9iJtHDCm4HwxcQBjfAAFL67HKEb7K
-	KfI6XLdQNTM2YMhN0E/iIhjXHUNQoKFDZuAw3dNi5r3mX96/Yn0V94QIielchYbA+3m2nbp+Gq/
-	KRWYDGt728bejZwp2zColtOzkCBT/i9/rBWl/5eP5NbltCKXewAyD2WbzmYYqTIxY8Nd0TLgY0r
-	aL189V3MczYU1tWm5z3Q9X6bDj0JKVq2nX/g4rp64E2cJP1ntvHehaTiRS0C0FUBxwhNm
-X-Received: by 2002:a17:902:ea0c:b0:2ef:f3fc:e610 with SMTP id
- d9443c01a7336-2f03f1cf406mr529008105ad.57.1796319791874; Thu, 03 Dec 2026
- 09:43:11 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796319844; x=1827855844;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=1MJVKRffHEbc+UAh88Nv1hw90HVFo+txKY2+fEs/vwg=;
+  b=eo+hI+l7WO7biZJ/0Oo5DHzLbs4p6A3kGgePj1LLJrI/LZFt+qXvT49A
+   S0611SnuJunVCIBNBqSaC8GNfAsIPqg2TEYVzNZTQEaKHgSvqk+8lhk3L
+   5eLQjBf2msJi6w8xhKCYA6mQ8Ig6xHoOud64F1VZpP1KieLxdKGJJe2ZT
+   dvNSMyUgXpWU68PD20pLdyIJsos2yF4FpHFJSkb+DJi/BnTpkpgQmAXly
+   jNgwiqWiHJgoFS8nMAfdCSUtrjAqDG96u4cehRJAPPY1A59dpZVRHPZlF
+   MudA3N9TLBUV5ClY/9uGvyg48RoI2/EUulRPn5TOd6Aa3SOtcGl16ZA+E
+   A==;
+X-CSE-ConnectionGUID: 8FeD8HzURKyuO4qLILhOFw==
+X-CSE-MsgGUID: /SmH5RzyRtKqE6PWDj2otw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5307722"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5307722"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:44:03 -0800
+X-CSE-ConnectionGUID: IZ9hLI7GTmCFR3B60+ZWEQ==
+X-CSE-MsgGUID: U6TG5IZ+SHevB5AlbjURlA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13940740"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:44:01 -0800
+Date: Thu, 3 Dec 2026 19:43:58 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
+Cc: Mark Brown <broonie@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Lukas Wunner <lukas@wunner.de>, Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v17 5/6] spi: pxa2xx-pci: restore LPSS private register
+ state across S3 resume
+Message-ID: <axGqXpO5w6ozSGoZ@ashevche-desk.local>
+References: <20260930160629.1822-1-fourdollars@debian.org>
+ <20260930160629.1822-6-fourdollars@debian.org>
+ <ar4Ju6oGkWGCOlct@ashevche-desk.local>
+ <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,77 +87,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
- <CAOQ4uxiK4fFWXXjfT00HKX2Ew+ns=MxT8jKGVYwnhz--M-ZFtg@mail.gmail.com> <CAGn_itxFkmKYsg3iCti5KkO7f2Mz3DXS0VUQN9Q8nmmbEHAMyA@mail.gmail.com>
-In-Reply-To: <CAGn_itxFkmKYsg3iCti5KkO7f2Mz3DXS0VUQN9Q8nmmbEHAMyA@mail.gmail.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Thu, 3 Dec 2026 12:42:59 -0500
-X-Gm-Features: Aa3M54rGYBfehvLjqkiVrewoykZ17Vud8UAqw1KoTcaQpm2iOaXiWPw81sBBe8k
-Message-ID: <CAHC9VhSbwe8HRr1FZ963SEF=FJ6t90_gteeoxvy6NRR9n9PFKQ@mail.gmail.com>
-Subject: Re: [PATCH] ovl: put the copy-up credentials when the copy_up hook fails
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Christian Brauner <brauner@kernel.org>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Vivek Goyal <vgoyal@redhat.com>, linux-unionfs@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 3, 2026 at 10:12=E2=80=AFAM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
-> On Thu, Dec 3, 2026 at 4:05=E2=80=AFPM Amir Goldstein <amir73il@gmail.com=
-> wrote:
-> > On Thu, Dec 3, 2026 at 11:31=E2=80=AFAM Anton Protopopov
-> > <a.s.protopopov@gmail.com> wrote:
-> > >
-> > > The security_inode_copy_up() function calls the inode_copy_up hook of
-> > > every LSM in turn and stops at the first error. SELinux and Smack
-> > > allocate new credentials with prepare_creds() and return them in
-> > > *new. If an LSM which runs after them fails the hook, for example a
-> > > BPF LSM program which denies the copy-up, ovl_prepare_copy_up_creds()
-> > > returns the error and the credentials leak. Nobody puts them: the
-> > > cleanup of the copy_up_creds class skips error pointers.
-> > >
-> > > Put the credentials before returning the error. put_cred() accepts
-> > > NULL, so this is also right when no LSM allocated them.
-> > >
-> > > Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security h=
-ook for unioned files")
-> > > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> > > ---
-> > >  fs/overlayfs/copy_up.c | 4 +++-
-> > >  1 file changed, 3 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-> > > index c147ad155b79..6195e5d47174 100644
-> > > --- a/fs/overlayfs/copy_up.c
-> > > +++ b/fs/overlayfs/copy_up.c
-> > > @@ -732,8 +732,10 @@ static const struct cred *ovl_prepare_copy_up_cr=
-eds(struct dentry *dentry)
-> > >         int err;
-> > >
-> > >         err =3D security_inode_copy_up(dentry, &copy_up_cred);
-> > > -       if (err < 0)
-> > > +       if (err < 0) {
-> > > +               put_cred(copy_up_cred);
-> > >                 return ERR_PTR(err);
-> > > +       }
-> > >
-> > >         if (!copy_up_cred)
-> > >                 return NULL;
-> > >
-> > > base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> >
-> > Hi Anton,
-> >
-> > A fix is already staged, by the LSM maintainer:
-> >
-> > https://lore.kernel.org/linux-fsdevel/7695c09e696343176f9d1e1c3a3f4105@=
-paul-moore.com/
->
-> Great, thanks!
+On Wed, Dec 02, 2026 at 08:00:23PM +0800, Shih-Yuan Lee (FourDollars) wrote:
+> On Thu, Oct 1, 2026 at 3:20 PM Andy Shevchenko
+> <andriy.shevchenko@linux.intel.com> wrote:
+> > On Thu, Oct 01, 2026 at 12:06:28AM +0800, Shih-Yuan Lee wrote:
 
-FYI, it's in Linus' tree as of December 1st.
+...
 
---=20
-paul-moore.com
+> > No, as I told earlier please find a way how to not add a code duplication.
+> 
+> Agreed — I will avoid duplicating the LPSS private register save/restore
+> logic in v18.
+> 
+> As noted in my reply to Mika, on MacBook8,1 (Wildcat Point-LP) the
+> controller at 00:15.4 [8086:9ce6] is enumerated as an independent PCI
+> function rather than via intel-lpss-pci, and drivers/acpi/x86/lpss.c
+> also skips its ACPI companion (\_SB_.PCI0.SPI1 / INT33C1) because it
+> uses PCI BAR0 on pci_bus_type.
+
+Yes, I have just read that.
+
+> For v18, I am preparing a prerequisite patch that extracts the common
+> LPSS private register definitions (LPSS_RESETS*, LPSS_PRV_REG_COUNT) and
+> helpers (lpss_deassert_reset(), lpss_save_ctx(), lpss_restore_ctx())
+> from drivers/acpi/x86/lpss.c into include/linux/platform_data/x86/lpss.h,
+> so both drivers/acpi/x86/lpss.c and drivers/spi/spi-pxa2xx-pci.c share
+> the exact same implementation without duplication.
+
+At least it sounds better than v17 approach. Let's see v18 how it will look
+like.
+
+> Would extracting these helpers into <linux/platform_data/x86/lpss.h> be
+> acceptable, or would you prefer unifying the PCI-mode LPT/WPT LPSS
+> save/restore at the PCI PM layer (similar to drivers/pci/pci-mid.c)?
+
+Maybe. Let's research your v18 approach first and then we can see if further
+improvements are possible.
+
+> (Also, for the other patches in the series: I have dropped Patch 2
+> entirely as you and Mark suggested, fixed the probe ordering in Patch 3,
+> and applied your style cleanups to Patch 1.)
+
+OK.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
