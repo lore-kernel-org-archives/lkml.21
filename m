@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796299173;
-	b=NMucckxrQZdZdgo76Bl0/a8OsrMuoEvSqhKfGykYmMx1Zsy4RIaRF6R/vJ+plWznIXfF
-	 6/at7ZysdKRPEcDP2cjdeIzYkR/tvg/R4HXr2Vn88gUduD1m91+S382ZCfnPYGKdJSOzC
-	 3TGcgtkfrOB81chKn1PlGZcxcY39xTMXtYEjWJXyvo1TAtXukhgDtbUxk73i64agoqlP3
-	 cU0hw1j+Wt9TP0HP+twYXvkxauQofMPDVJi+wji9dLCHphcm+nx6DDJasj/mF1lJgmHXP
-	 qmx6SWrBHXfENiMG76OzW2W3a3Asy7461S68XJH3XwojdbNiZ6VKsbX+KTmUv4SOI6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299173;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
-	b=aK9AjMJVyIKVXhC9xSkJZpyCZ7laseAHcnMOuKXQPwOhq0xq/WrKRBmg2dZ6xPu+xd9t
-	 sQeJ1uh/Qv1IxoKIgHf2mQYrcuHYLVJ0RsH/MX1ya0uCpZ40Vws+b05xySFURPhn3gv2E
-	 egO7j0e1K7u3BLvHB0kfVv20S0e88fi/rXD0FVWl7MGRPTo6LW2AyIxJtOTx7rhm3z0lE
-	 +AOF4zAM0ckk0kyt+8tKtyQMsT1dm146L8Qa048M7Cs7WtWrrzOXx/tEsQWjhDeVOocot
-	 y12RzKphd1s2/ibG39/M9+655xOY3aSN2KIz6P57RWzHGT99f85j7RVy96Ill31Fe0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MddxUw0B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796299181;
+	b=pzLZW88rAuPT0PZHC1/sFlDZqSHDTMqg7xBgYM0jQ4xrz0xNqMMVkXHeF53mOWu58URr
+	 4+RdArmnIDayRBM3mFMLTSxPkylCWGd7y1MhT4m33mp4RywL7mekd2QNd3JWwyP+Z20I/
+	 uOubzROUkFScGs4mhlLFNMm3n+ttVh6CsWLE2hH/CcaWk9mx6YoMLkOAdx6pmg7drNK2d
+	 7zA0DEm+6r6oH/MpQ/Lh8CX1FHmS0rWvFX65CbqCjy8haHwfw+jwLfeNdd8hrDeIWolu1
+	 P99A/QpStKf3IfybTy4mEnc4YIN11Kh9piWDEfPj2l5fye8CDcHapmNupjFkp6HW7GQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299181;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
+	b=z1YFRcGmLkKKdTZrlb1IoB1/vuRlEDQf7O8YkWcOfE6XqhK3D8twebgf8iG9Z1E+h5xa
+	 4/DawDMX2dzLpiYtrcuw4Uv59SRtqbyyBBj7n4rkARYcQo+qfMWjXkUE/hlb1lXHujrSd
+	 +mY8PlnTlp1Qz+AeVkgipgnl5GI4mBQuoByrI+4q/99NDt6IAZZYyeKnrBxrbP5U0O+8j
+	 AuYzD4jma2TmITkF9c7icAUhHmsuQmrI85kBDW5tkNdwDT8Zi9dGTARXbYR3YY31UaKb5
+	 Jrt2S6vuzL9W/yjQjpgjdLNdNWNQ21BNCPkwFq+E69xU9AZoQ2t6O3OGIXS8w3YqIbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E41606A322;
-	Thu,  3 Dec 2026 11:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CE0606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MddxUw0B
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299173;
-	b=Cnm22XkWat1XVqfYrWh2PIhSzM8ScuW4aN+zntGUUg3vRV0KgNTI7lgb+lA9uSbzJLwK
-	 Tdg7rVnbu8I6NZYWB3CFn9auiFeIO0I2PYDtjn0rmROEH9PkHv0NfaD7nZ99cFwepyzE7
-	 ugTVa718XaKB8JhOWXg2eywU+TqNt3dY9da5OY7A5a14Oye1PCaRKMfKoNcbQcPCdTMuE
-	 dbcwpne6oLn8H8I5UrFogJvNUosMNmUe83UopuoX7+NNtxaRrJ2Py36oQjXQgdb1htZZ9
-	 3KqQwxv0HX9OWZHbuRM0UIIdJllzKpnlxB/O1OYEZkhIO+aC9THeWlPHxvAcQBTH2OA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299173;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
-	b=kFqQGIS6UTYbRDdZtfL/miXAHSMPPPVZWmrUE4G28L+oPlmfShZaGmnsYMVw+f+pvNfo
-	 VAIQVmGduy6jRLS80miTRptQnllaFa6+I5BaPCd9DGIU8nb/tF0dx9BURrfg4KM7rdOS2
-	 pU4NYoa9iQPF32X25/P8OE287N0jvc9JoNtezaOfcY1EdS9DM9shrT+jdmWMaFAifkvcX
-	 /O1n2FENWNNULi8jLWCLzemjerF6ipknNO/iEHC5Dq4cBTNiem+XU0AfLgaN2BSp49R8O
-	 SpB92JWTppmIVVwtHPcPwYKnxE7eMnA+g6nstCNUG4peEFhT5kUJ/x+8UMmJylL0tIA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F0B3D1F0089B;
-	Thu,  3 Dec 2026 11:59:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD3F11F008A0
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299173;
-	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MddxUw0BV6sGMV9y3ou2jSisMNhXIda18w/CyrSaY6o3w6TwrEGhFHZGp+/OeMny5
-	 GNsiYoM4b9Q+07dyBf1xN4YMPdA0u81LKkyoGE034AtTCPx/KNSLjmf2J5ZqeJUO6Q
-	 vE8CccLqUiGU9VsZz103D0OcLVGHQ3C2qNM0FpnINoHiuu1JcfZC+1QiKvNV4co2+Q
-	 2jo0LVtYZPBwsdQ48H2WGmh4eCr0L7I7LHOqrei+wtvJvLku1rp1FPhxkIHCRXMuTb
-	 DWDSfXgUnV3D1ipohh0sUZHj0jfqsPOi3tVBMk64fT/jqpydr+tMjmW7+/wUWIO/KV
-	 RMeTyafoJPj1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 823CC4F935;
-	Thu,  3 Dec 2026 11:59:32 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 03 Dec 2026 11:59:24 +0000
-Subject: [PATCH] scsi: target: iscsi: do not re-add a listed command on
- Text continuation
+	s=k20260515; t=1796299180;
+	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PEOJdvhQuudWpuirbkktdKpu/YT7XOKuqCudoM2NJuoz6JaMnZww3WNlMpClClnn7
+	 I9oap5in/zpsXAjeIwipkjds6QGXJRh+2d8XTaXVsoSk6xJSbzLUH0C6HPDkcPpsAi
+	 NHXrWc/XqNRkxarjpDwRM74clEo2PbG28m/h1Lkf51jRjr7xp1n/Q/y1LMZOHu8prm
+	 MlP9AKcpVAGjEznsLPAMGOja3hhRA+IHjMvk2uWz6BfcMnCvm5EC8E+5gMd0gI2h86
+	 VYQfPupFp1TWSmNFIdxnBunRE4f1EiR8CCyf5LWGqQ8XsbakzPVzp7bgjTXcME9JAq
+	 m+5e+fNdBcR2w==
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67921b515a7so14406447d50.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:59:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGkrTdE2lyqIkYdqIa53DGKpW3HgVb1ouone6Bv9CurmF3jE71bnXykWdNXyRHynKZgZoSv6nUxh28Gcwg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pw3bg/cA4u0lT/loSb6R6+OacIe9B9eH4mMz0mUgn/KAE4uBc
+	IUaMwye/TucNW2qN+wo+9hyJzW30WpekVJZC+sTs5+rtBW75llo5/99cryF3rBLPn0A8GNpYCXt
+	FdJZ1FFTLPVsPSPMCDbTtE6qgRkr2+co=
+X-Received: by 2002:a05:690e:169f:b0:67c:1da0:6bd5 with SMTP id
+ 956f58d0204a3-67df42bcd33mr22831416d50.13.1796299180119; Thu, 03 Dec 2026
+ 03:59:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,103 +59,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-iscsi-text-double-listadd-v1-1-dff966a10cf0@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqEMAyF4VeRrA3UCl7mVcSFNlEziEpTRRDff
- eq4/Dic/wJlL6zwSS7wfIjKukRkaQJu6paRUSgarLFFZk2Ook4FA58Bad37mXEWDR0RxtVQbaq
- yrgqI/83zIOe/3bSvde+/7MIThPv+AQUttRx9AAAA
-X-Change-ID: 20261203-iscsi-text-double-listadd-2030d9087986
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, security@kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299172; l=3320;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=2wN0amuf+/CaIhqKuSBECMgTwMVxwXpZQ2gbFga8oA8=;
- b=cNWXx3pbvdD9VwH7Dksvax5n6Mjbhy03DfK8fP9jfAErfqtvVv9rH1H3cTqBwDzTjgRDC7kub
- NtEIhTvYUOQADW6bjMneZr4MBGolD9Zx1rfdNNxUVnqx4zTDUBkEL+s
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+References: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 20:59:25 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
+X-Gm-Features: Aa3M54r0l-Gleds-hhNCBEjsA3S7C7UBwpcZma6bKAy2vG8saOUqhqudX2yCSq8
+Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: zero up to a page that a shared mapping makes writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ernest.borowski.git@proton.me, 
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Tue, Dec 1, 2026 at 9:51=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmail.=
+com> wrote:
+>
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+>
+> A page fault that makes a page of a shared mapping writable moves the
+> initialized size to the end of that page.  If the page starts past the
+> initialized size, nothing zeroes the range in between, and the
+> allocated tail of the cluster holding the old initialized size becomes
+> readable with whatever the disk held before.  This needs clusters larger
+> than a page.
+>
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+> through the mapping.  After msync() and a remount, [4K, 64K) reads back
+> the old contents of the cluster.
+>
+> Zero the gap with ntfs_extend_initialized_size() before the fault takes
+> the invalidate lock, as a write past the initialized size does.  A
+> truncate can shrink the file between the fault and the zeroing, so have
+> ntfs_extend_initialized_size() check the file size under that lock, or
+> the initialized size ends up past the end of the file.
+>
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> ---
+> v2: check the file size under the invalidate lock, as a truncate
+> between the fault and the zeroing left the initialized size past the
+> end of the file (Baolin).  The check is in
+> ntfs_extend_initialized_size(), so it also covers
+> ntfs_file_mmap_prepare(), which reads the file size without the lock as
+> well; that path is not tested.
+>
+> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@=
+gmail.com/
+>
+> Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
+> with a known pattern first.  The example above, bytes of old data in
+> [0, 64K) after remount:
+>
+>                    ntfs-next  v2
+>   4K clusters      0          0
+>   64K clusters     61440      0
+>
+> With a test-only msleep() before the zeroing, the store at 2M waiting
+> there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
+> both versions.  After remount, v1 leaves "initialized size 2097152,
+> data size 65536" and the inode cannot be read; v2 leaves 65536 for
+> both.
+>
+> Shared mappings made writable with mprotect(), the killed and stalled
+> writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
+> the partial O_DIRECT cases give the same results with and without the
+> patch.  No lockdep or KASAN reports.
+>
+>  fs/ntfs/file.c  | 15 +++++++++++++++
+>  fs/ntfs/inode.c |  9 +++++++--
+>  2 files changed, 22 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e05..213a867dd2a4 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct =
+vm_fault *vmf)
+>         struct inode *inode =3D file_inode(vmf->vma->vm_file);
+>         struct address_space *mapping =3D inode->i_mapping;
+>         bool stream =3D ntfs_inode_is_named_stream(NTFS_I(inode));
+> +       loff_t pos;
+>         int err;
+>         vm_fault_t ret;
+>
+> @@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct=
+ vm_fault *vmf)
+>                 file_update_time(vmf->vma->vm_file);
+>         }
+>
+> +       /*
+> +        * Making the page writable moves the initialized size up to its =
+end.
+> +        * If the page starts past the initialized size, zero what lies b=
+etween
+> +        * first, as a write there would, or the tail of the last initial=
+ized
+> +        * cluster becomes readable with whatever the disk held.
+> +        */
+> +       pos =3D (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +       if (NInoNonResident(NTFS_I(inode)) &&
+> +           pos > NTFS_I(inode)->initialized_size) {
+> +               err =3D ntfs_extend_initialized_size(inode, pos, pos);
+> +               if (err)
+> +                       goto out_error;
+> +       }
+Can this race with an O_DIRECT read? iomap_zero_range() zeroes the gap
+in the page cache. __ntfs_extend_initialized_size() then advances
+initialized_size before those zeroes have been written back. The
+direct read holds i_rwsem shared, and this fault uses invalidate_lock.
+The read can therefore complete its kiocb_write_and_wait() check
+before the gap is dirtied, then see the new initialized_size at iomap
+lookup time. That can map the still unwritten gap as IOMAP_MAPPED and
+return stale disk contents.
 
-A Text Request with TTT != 0xFFFFFFFF reuses the command found by ITT
-through iscsit_find_cmd_from_itt(), which walks conn->conn_cmd_list, so
-that command is already linked there. If the PDU carries a
-"SendTargets=" payload, iscsit_process_text_cmd() calls
-list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list) on it again.
-
-A Text command stays on conn_cmd_list until the initiator's ExpStatSN
-acknowledges it, so the initiator controls whether it is still listed.
-Discovery sessions accept Text Requests and do not require
-authentication by default (iscsit_load_discovery_tpg()).
-
-With another command after it (H -> X -> Y), re-adding X passes the
-CONFIG_LIST_HARDENED checks and leaves H->next == X, X->next == H,
-X->prev == Y. When X is later acknowledged and freed, list_del_init(X)
-also passes the checks and H->next still points to the freed command,
-so the next walk of conn_cmd_list uses freed memory. If X is the tail,
-hardened kernels warn and skip the add; others create a self-loop.
-
-Only link the command if it is not already on the list. i_conn_node is
-initialised in iscsit_allocate_cmd() and every removal uses
-list_del_init(), so list_empty() is a valid test. This covers
-iscsi_target, isert and cxgbit, which all reach this function.
-
-Found by source review only; no reproducer was built. The fix was
-compile-tested only: built with W=1 (drivers/target/iscsi/iscsi_target.o)
-on v7.4-rc1 without warnings; no iSCSI traffic was run.
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: e4f4e8016e68 ("iscsi/iser-target: Support multi-sequence sendtargets text response")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for reviewers (not for the commit):
-- Found by source review with AI assistance and not reproduced: I did not
-  build a trigger. The fix is compile-tested only. Please treat the list
-  analysis in the commit message as reasoning, not observation.
-- Related point I have not analysed: in a logged-in session the same
-  ITT lookup can return a non-Text command (e.g. SCSI), which
-  iscsit_setup_text_cmd() then re-initialises. Rejecting the PDU unless
-  cmd->iscsi_opcode == ISCSI_OP_TEXT in the TTT != 0xFFFFFFFF branch
-  (iscsi_target, isert, cxgbit) would close that too.
----
- drivers/target/iscsi/iscsi_target.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 124ff269b8e7..1cbec5f1447f 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -2226,8 +2226,13 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
- 		goto reject;
- 	}
- 
-+	/*
-+	 * A Text Request with TTT != 0xFFFFFFFF reuses the command found by
-+	 * ITT, which is already on conn_cmd_list. Only link new commands.
-+	 */
- 	spin_lock_bh(&conn->cmd_lock);
--	list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list);
-+	if (list_empty(&cmd->i_conn_node))
-+		list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list);
- 	spin_unlock_bh(&conn->cmd_lock);
- 
- empty_sendtargets:
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261203-iscsi-text-double-listadd-2030d9087986
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+And please check Sashiko's review comments:
+https://sashiko.dev/#/patchset/20261201125126.1651071-1-zhanxusheng1024%40g=
+mail.com
+Thanks.
