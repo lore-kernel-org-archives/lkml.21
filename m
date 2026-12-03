@@ -1,106 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328333;
-	b=JgRnPAgyrIVNP+78ywnOGBj9kX2Eo1OQ6fPHxzrLGZyt5VMGwZC0YYlh1CnJLYQ6f/W6
-	 ezRMc2pRAa2QpVzOIAdIwYmeaQwRKxDxy3R0xOAlZ1h6Odtm8q5WIRA1OFzBUKdLxryyj
-	 M+rNbbdwhhNYcWrTOHIL1cCcuB2JvmG+uRNODgAVQB6GIlJrRtSvtAcOYARTMk3Ip5082
-	 rk6G+zjLZYXWkkZyhzSB/s1aGrSA3Q9XAB2F6h9nIPBAU8Be6ppiQ1/dHI92oirGRyiU4
-	 KhP+cckmxZrCEkZ9VLMo1CJ0LGZpMEpweSFdIW4hWa5GkAcXRPvE26RG2OOSPdVuTAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328333;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=O1otwlP2sk6odBabRoIqGMger1g7qZltQM7Az/CbuWo=;
-	b=rQiGodnMdwY2ufgRaZMBYgyeCrZbKyU3jfGOaGQkoFs2WvoH0Waaayx687T8dRJq68cS
-	 YWPqs8KtYMOLhyUTMSV7QsWv1zYKKnNK1itXnXyGfnzCgjy2ZZCN1ir7kHQUdEpzd9vDr
-	 mwr4dqsyY66g1OcycRgnrCr0yjtOqpmZmEIvYD6jPdLy6CJWTKl9JYZNEFB9teVVAWeqm
-	 7d38YbXeV4SnVp7hhRbOAH7l2Z+cobYwXBBL9wHT6ZtbPNfL5ZV/aItmvlieJwdj9XLX/
-	 44nvJAMdP4SMOPgXfz+Huh3IzPf9n7e+4Zd7+/5SGZbFVj+Uzg4C+oYJ4X+2L90ztTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijzItvsB;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796328339;
+	b=a4v22KqkGM83T+Sh2EBoSX+a7bulzhAAHin3jNV2TZToa80swRsAGNz29qySh/6KtOBs
+	 NxQ26R/iFtHswBfDNmc/ZfQ82vYzazCrts2uKTUREr+VhtFioqUxP29sOzqziu2MsyzKv
+	 w0XlmIoc+HJMRsEOlium5KAqAdaL+9AXIJR5oK2AbaCkd+AUuf7prOmIKgkHGhaLFFOCz
+	 3/hjoDvojN49qp7SXpblKBMs99Bf7cU8y6iFHc46vnffJRNyRDZEOyNooxqjFyMi3g8pk
+	 vgXAoq2nNkEuKjfri7VziYu3JwfN7YkzJVyll5rXqyTyS8/2OVnrnk7R+zxGJq9Xe5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328339;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DBbA5M6CmfQTJZNsk2bxVtc7dlfWpq2OJgVYSNTJmO0=;
+	b=gcdAHqBosJCDXkOn6m5D0xwyLyK1h/IiF2cj72zVRmtZzVIacfWyeskiuGmC1c4AZS0Q
+	 WiPNR/GoCMxncGvIijXD2oaoZSU9a5nze661HSHg/6d/MghV+Djbvr5OJR5B45DK5HGS7
+	 bvRvb0uNS/hGthq93/Xw46/B4YWGPrPghHkB5Ivdpr3BKYlUe/dDOKg84rL1Hcw3ub7Mp
+	 VDvlysm/NUphyHjkhFI8iicJJnBQR83Q9uh+hdZb0sbcH6UQwXzUT/n2S5+HFpzPvOgs/
+	 TUAW7z/U9JiMaezy6hzX4+HBHjW/gxliCjYVd0PHZVvjvOVukWqPiZurB/JrOLgDeMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VflkeSTn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.13
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011013.outbound.protection.outlook.com [52.101.70.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D04606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D04606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FEB606A322;
+	Thu,  3 Dec 2026 20:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FEB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijzItvsB
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b595601695so1849277b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:05:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796328333; x=1796933133; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O1otwlP2sk6odBabRoIqGMger1g7qZltQM7Az/CbuWo=;
-        b=ijzItvsBJfKMWwR2IOgrQprN8gJmzk2ySootZt30jLW3RsBv8NUO5Av7KY++g0ZfIF
-         v2X8PD3d88RpX2C9Zyy6Wu/YgT6qhNwVWN05F3mCmvM9jENy9Lb3uekC3tq2fqfr1ugm
-         gUcblOqPa29ktgnPa9DtSX73R1mJfO78dFBj1DswVWAojWMxif7qLp0jGic1k84bdqNP
-         P+ZBoEPCBc8GY6NE4fl7CZWXosneQZkXtc616zzYrmwajWoWsy0iBWA3yKFSQcyPyS9h
-         rMAZSniflYGanQLi8Hj+nx+QXNo7Gw49sZW9ks3bBf5WchZWukvJ6a4wEn84iLEelQoF
-         SmjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328333; x=1796933133;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O1otwlP2sk6odBabRoIqGMger1g7qZltQM7Az/CbuWo=;
-        b=bZeg/UmiOJdLqtZLZl7hWGvy2IxkkjUSyfkR1infmUGjqPxH8xO41MTinhkLSKiSTb
-         0QpNd6naIyuMZwszEM4lqM8CeYOngjdVWWfGxo7hascXtSzvWfE2YAhKeDZVFLqMv8tb
-         eVouHOVcCrPAG4HmOpBZYeT8PCzOIFGUazQpYKt792yVkUdWXbrujwcAqci4SYcyWFL1
-         zc5BpLyxKo+SFyiS2//VIAfPkqnm4A7dfSFh9e+KdbYzb2ErzFX62D5dy6qVnLlIyxJ2
-         c2RGljM/gX/K1ctY96bbdwcryLBGe/qQZYcueKRt+R3PcYDEegMtaRqfLEPCEkn/Yohv
-         a6LA==
-X-Forwarded-Encrypted: i=1; AL+hErFYvUl2XYJJb4LFa2AveXg55BfY6AkRqHwZB3z4RItddvem2LuO16F3YXNPE7e+VKWciqyYPBgya7a0B+E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+e//lECZw19qoRCNsNBO6y1GT6pxByivtgZceD14rmThlpx9qr
-	OutOyShTGsFH9Gr/Nl1xUBT1TTeG1hxA9PpP/4ens1pBYWbyzSU/lxuk
-X-Gm-Gg: AZFdTZdJJiScLW0KDs5i5BFdUSph+58Sn9yi/9FUmfa8CZHH0+ASaQ88B4/mIkx+fxf
-	xI8JY1qNJfs5yLgZmPYMQpS/lwGUW9nHjEtzhrw1l0VrgtB1aXMu726HD6uqz1yv/HfLqQqjjBK
-	dTKbB3UbHIynIOSG3Vy53uNAXpfb0Zp+b/a6r52KU+tv2V4f89ubpnDTHtOJow6bjv1OAI2jldC
-	KWGQn8LO9APvFEz2SDSFP3FMpkjWRldJdy0g+nH3aw0E58ZrNb8+CXOwUPiAXDCEP/SndhweNwL
-	N8KfRlaz+lGeKU0wfE+vEEm0mewseoOfB2oi1UVv+waQdW8IWSjF/MxbuhDg9HGLJxfUeletgWb
-	4ng2L3HI3lGBDuNGhTUOu1xadDRARNr5jBJ9FOr04xD9y1S3uiUN1y8Y2S2TORp6Tk+Ms7J99J5
-	RYzCIFAV59iQpcl6zugQYupwzG0BRMbckj85APxBjhBU+dMbVAizolr6BNgEkZWjJX3WXz/Td5J
-	ZHWOE4ceUXhURo4L19dRWXuD1t7QbFGX0Hbl6lz+zs6VblmOmH1E8PXPQjOO7zwvRLS/q6W3s47
-	jfFbIFWQCGazYiAb4FL4Kg7ArmQlFa+hhyaUp/Y+kZAjtJuhY+5Ke4VABec=
-X-Received: by 2002:a05:690c:442:b0:8b1:567c:e7b2 with SMTP id 00721157ae682-8b5204a1eb1mr178013017b3.39.1796328332530;
-        Thu, 03 Dec 2026 12:05:32 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:a::])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202bf474sm176147447b3.21.2026.12.03.12.05.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 12:05:32 -0800 (PST)
-Date: Thu, 3 Dec 2026 12:05:31 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "Huang, Ying" <ying.huang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
- while the node has room
-Message-ID: <20261203200426.3155944-2-joshua.hahnjy@gmail.com>
-References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
- <20261130215258.2202513-3-joshua.hahnjy@gmail.com>
- <87qzg1yv12.fsf@DESKTOP-5N7EMDA>
- <20261201155714.294531-1-joshua.hahnjy@gmail.com>
- <87fqwgzau0.fsf@DESKTOP-5N7EMDA>
- <20261202150538.294531-6-joshua.hahnjy@gmail.com>
- <871p7zxaxb.fsf@DESKTOP-5N7EMDA>
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VflkeSTn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sr44PmdILQZPmw+EWiqorDCgiFnDX7p2mJ5/cucT3puQoriqNT6LSh/1oBrCc+JJx3vjZVZ83VGLzvdqSLmZGhXnLsIq6wf+q7gRH8P79dTBMT/DkwIKV0J7QUqSORVjFV9gZLK44CcR0KsmdKkXt2K/r6vXKV111Tlr/ZsYgq32DcjvH8XB68Bro6U0lRGBoLt9WUDL+BVL9pUA11w8g1uGB68o6AsDA7FDWKMspjqfMsGYnU0R55trQcmsjrmqtpTwahsSPu1qfS8c8XzpYgvbtnndIP4x+dUknDCiED/RgttRmZqCX9KyAhgnxZYD8eUdXueE+dkOFucbgU7X6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DBbA5M6CmfQTJZNsk2bxVtc7dlfWpq2OJgVYSNTJmO0=;
+ b=qO6rAmH3p+HMGdkutJMi01ujgAD1miiUHlH6MFnpF4F0kAQ839KmvlFCiES3o26n32WtEOoFRBdz76bXIw/8Hp8QZez9dU1p9PpTh70Fy8aPsTkOL/D/rYKVxsjWnLxGaV9f7g9TLb9KG4FNVekhNQfzD8ruwFlT6b/QnlJDIqjIFDKkZRzhx2ur+WR1vWm/qjXTmQ2WXM5/9ZiMtcP4ruLUhmOOZddBrfN18c7BRVxVz7SA4gbEc3LFAy2ReO/HyUNRg2BEC0l320P6tfd/dB5R1QTCIjRpdfma3x/PfKpHv00dfMyHnCdsnup/97/UH2vI/gvhXktnntd2RX23bQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DBbA5M6CmfQTJZNsk2bxVtc7dlfWpq2OJgVYSNTJmO0=;
+ b=VflkeSTnHCRI6WtjF0TD5evqI/1TkahnlglEvHR5vGZC6tmjKq0t40Vcg06QKs6W4yPVT3Wr/4uFoDqCLpFBadiQU7WI3ftG1HtL3ObFKbqRpxxZtL9DSRnrRO0pNuj06oNR0ndhq69kDX27dyEVBbX2avSpqhJCbaOST1ckOpLfXxKqcBbYqJIdGdYhtju1k19aF2k6tATpYAgcFXt8mAZhT8u3hdHMplt2yIsOTzlmuSt5hX6nyWKapMS5gKykOWnBfbOw+4hcC3ePsgDYlCwT4d3BXrm5ZyvWT6mGfUaA7iRksNbOKWScDK8/xyeBnmE4YITSVX4SnNmGoBqCZw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10528.eurprd04.prod.outlook.com (2603:10a6:102:445::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 20:05:35 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 20:05:35 +0000
+From: Frank.Li@oss.nxp.com
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Yannic Moog <y.moog@phytec.de>,
+	Benjamin Hahn <B.Hahn@phytec.de>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	upstream@lists.phytec.de,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v4 0/6] arm64: dts: update imx95 Libra for the newest hardware version
+Date: Thu,  3 Dec 2026 15:05:29 -0500
+Message-ID: <179632832159.1022101.10442691774109153302.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CPCP307CA0012.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::13)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,103 +108,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <871p7zxaxb.fsf@DESKTOP-5N7EMDA>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10528:EE_
+X-MS-Office365-Filtering-Correlation-Id: 82157e69-be8a-4778-006e-08df5178cb0e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|56012099006|261026140227099003|261022105027099003|261028144727099003|10067099003|261009223027099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	n6GGolQWsF9ncr1ooA7mpdlRythaX7CHWwpojd0ZUGIcmJYva97Ulyf1W+tr6V/nZUbpfa2tfkzHiWvUL6QBmZawgB2lguGxtwzxn4ujDMP48avLiwcXC210TTm+6Ggv5lAhnqV18ONI8Lqt1vbxJrDWZZiGP78vtCUqUrgTRC/QsbMHKMXWLXvMZbItRg+yysAzUrVhnIxzy09UPA8lQBgsqMRq55bMVAco4dwp5eJ3/E6bcXh7sazVWHDWeC2JHdyaU5ESxIwDKl7l+phNYqgbRdFVjYId0i1kZwa5hoJRp09LPDvtRR4xxHecfPqj1YUGcuUvUfrZZuy8opnSLdWTXkPwioiETXXoX3eZA7RviE3KA3Soz8ML/Vet3qIDXDiUUFHPhaECh05ncF4JDUIwwpfvBR50lbdu0FVnCHzKglEtni1cY2/rR5HUry7FEZTcIrYjNXUCDLQkI/IxReD0BISsN4Sf3SnOvzK0VCnwInj+5rjldJaeeEKQ+Ab0PoHR2fUFdZPG1Y1b0PoqA5uJVW2zIRI7Z/cWoQuxC4XUc+U/Zvz9O2ZO+nF4PI3CEZGrvmgdpXnnWXAk9GFXoLU5jkM9x3CSldTufSqXN2WXpy+ZPEp4RvhJD+Yk+kgrC0+Zfkq2XVp3/Dw7F16ZDpsQpgtM376G2SBAa6kYYNo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WTkyeHl0Mk9iOFh2a0UrK09CRExlQ0FJQjBCZzVIZHp1enorTGRiYmwvRndI?=
+ =?utf-8?B?NTZ5UXdPTkZkNFVIbUhqUy9IUXJCUkdGOWNhWVpRUHFwMklmS0UyVzBnZVh0?=
+ =?utf-8?B?Q0d1djM5V2RHcnFDc1l3N1hwWXBJT2lTT0wwcGZsWlRpUnNyOTRrSDhLSnZB?=
+ =?utf-8?B?TjJtMWd2cXE0SXg1Rlp4elE0Wko3cVhHUEp1dXpMMTIwSWk2UVdXeW54bHZY?=
+ =?utf-8?B?ZEJTd2V0Z1BEYTRJeHJ3UXBGdlBrT2ZEaXlnQUVVczQ2YnlRSklXUlRIcC8y?=
+ =?utf-8?B?Z2ZucTUvcGRmczEyMm50UkdySkkyV0RQV3ZvTTRzSC9Va3JpQlpJaE5qL1gr?=
+ =?utf-8?B?MlVWMUxPN3greUw2RE16QkhCVnA3M1FlOVZFTGpxU1hJa0JOaWlYRDhsV25S?=
+ =?utf-8?B?c3E3M01EcTg0RUJ1QUliSHVTbUt1T2RKbUNFK2tkQXd0QmJMN3Z2WUN1YWo4?=
+ =?utf-8?B?MTRDcEV0dzg4RnIvSGlxNFZ6UlRXcUh4eXpYbmJZVndBd2pNNVYxTEFRK2J2?=
+ =?utf-8?B?elRRdG5FSUVHR2ZlL01YYTFtK0lkUkZGeVFJOXpFWklxZktrYlJLUXo4aFVj?=
+ =?utf-8?B?bEtVdENMa1ZBdjRyN0RRSGM5ZzJaOWxCdjErSjdNV2l3c1pLWlNkVW1rdUx4?=
+ =?utf-8?B?TGNpVnRJbjhMN3pad0s0ZjZMV0ZBaU9GTHVKR2x4SWdtRHg1eTM0eUthVDMx?=
+ =?utf-8?B?MlU5bThubktJWkhQNThoWjg2YUE1ejlNSVNiVEY2cEZuOFhBb29ycmVpc3VO?=
+ =?utf-8?B?L21qeW5JNFhIck9TVVhVMFRZRTBhWXhCMkxlSmZ3djBiYzFSTnZJOThTTVpY?=
+ =?utf-8?B?OGV6VXBrWjZkVkdTam1Fb0IvMnllVm9VY1puS3VzRFAyS3Y3SUhzQ1pTMHEr?=
+ =?utf-8?B?cHF2KzJqOFYxQkxFaHc5b1IyL2lNTm9JUUU5Q2oxWVpZTlhMSmRRUWxnUEUx?=
+ =?utf-8?B?T0JRb2Z4clBxT1J4enA5eUdwYWtTbWN0aFhmakdockN1Yk5aZFhQaTV3Ykow?=
+ =?utf-8?B?eDRQWW9Xb2hGdm5ESjdJYWE4SlZNR1hHb2xROWE2RTI2WHJjb1NpRjlOQlV3?=
+ =?utf-8?B?b25GM2hmUFVLN0lybnNUY2Vkd09SZTE1RXZLQ2JjQkw5bXd5YUZRUHo2OXFL?=
+ =?utf-8?B?Mkg5UkZaL05Ec0Z4UjlrRDRMbkY2SVZjcENzR3JVd1FwTDJiUXZzbXN2U1hO?=
+ =?utf-8?B?S0dSTHAyMVFObGRMUk51bGtqRytwbWxTbVN1TThzN1FPczZiL2FHaDBaakNz?=
+ =?utf-8?B?cE5rQjErT3l5Yk1KZUUvTTZzajF0VERVMFp1RU8zVnZkZjJvU054bmQrZ3ZR?=
+ =?utf-8?B?NnNHWlh1a3d6OFRKMTd1S1N0dGpRRlBWVTFCbTlFd25OdG1vOHpIekRXMlpO?=
+ =?utf-8?B?K2dVTWpucWZkNklsekFReFVkZmxNQWpvK0dseC95RDBKTlpxVGRiOG9zY3p2?=
+ =?utf-8?B?Z0ZIUVhrNk1IV0RZWXhhZFZHZDc4Z1lXTTBNUTloTm55VGNXL1F0RTFoc1lo?=
+ =?utf-8?B?ZjNmMmdPbUJld0VzRENZOEx6ZXdSOUtlc3R3dk1adFNJQkQwSG50a3VDeS8w?=
+ =?utf-8?B?TkZrMGdVS2QxRlJhUzZGb1ZMQjdlanJXZHpsNnVBVXRaZTRWeENOY0VBNVR6?=
+ =?utf-8?B?dzY4cVA4VzMvZ2NRTDBQYnFYc3c1MDNVTmtQZHlLaTdPVnVXQmU1STFFSitx?=
+ =?utf-8?B?SU1FK2NZNWtQMVN5czVxaWRERFhiampJcVMvOGlQQ2w4ckxFeWVBYjJmYnE1?=
+ =?utf-8?B?SlRaS1QyZTk2eDZ2VGNuTGlCc25pWENzTTdPWmFPT1pxQ28vVlVHL3FjVlA5?=
+ =?utf-8?B?ak1FMWRNUFlJYlBCTEJBbTlER3ZFQ1NuSUU2cWNXRHJrTnp6SzlMcEQzbFRv?=
+ =?utf-8?B?dFU1dGhsSGZrNmVPV3lTRGx2UU1BZW5aRXlBaTR6YzBjR09NRWtEcHkzQ3Z3?=
+ =?utf-8?B?M0FnUGNlZU9CTnZ3clNIV1dMN0g5c2EwSHBrVXhZLzZRaDVOQjBEWlIvMldk?=
+ =?utf-8?B?dWVZbFpONGIyZ2Z4V2FBcmlCc0t3LzVvS2g1eVYwTkNrN3M5ZmFGenV6NlZx?=
+ =?utf-8?B?elR5WGxUSit6cWU3TjFpTVhqTDIzQ1hxM2xJN2QvcjhCMG9lNEd1NG9hUzFI?=
+ =?utf-8?B?MEloWmJLckp6Um9SK0NJK24xZFU1Yy95anIxVndTZUtPL0djbm56WWFmNjMw?=
+ =?utf-8?B?YXZ1cERZb0tTWEZRaTEzTmtUa05OQ25nSjV3TUdEcDZVZk9lK0h2VXNub1NM?=
+ =?utf-8?B?c0xLNVE0c1VhYmFBOWlLZWR4SithS0NKZmpoVCszYXFnM1VsNDN2QWVBT1JI?=
+ =?utf-8?B?VGZ2VFkzSjA5M29sTlQwS1gxYnhvUGZHNUhyZEZCeEZUY3lsNDMyZ3RzUnBk?=
+ =?utf-8?Q?ntMF7iqF8qsWbWOAzRMmReT+aj7bnOGmBRk+b?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 82157e69-be8a-4778-006e-08df5178cb0e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:05:35.5390
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4qYrryrKJ7ByA/RHJDhztROQAtpnDKldkgI4jv4KzRv3W1EWb1OHpjk7RnpxSYFMB9pGHRAoVsaOBLYWilYf8K4fI5El+wBPd8AJmrZtTosUTyAjDOinpId5AGDqejnn
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10528
 
-On Thu, Dec 03, 2026 at 12:09:20PM +0800, Huang, Ying wrote:
-> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
-> 
-> > On Wed, Dec 02, 2026 at 10:16:07AM +0800, Huang, Ying wrote:
-> >> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
-> >> 
-> >> > On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
-> >> >> Hi, Joshua,
-> >> >> 
-> >> >> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
-> >> >> 
-> >> >> > When a memcg hits a memory limit, reclaim demotes folios from toptier
-> >> >> > nodes and only swaps out the ones it fails to demote. Demoted folios
-> >> >> > stay charged, so it does not bring the memcg closer to the limit.
-> >> >> > It still counts towards reclaim progress though:
-> >> >> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
-> >> >> >   pages are not swapped out.
-> >> >> > - try_charge_memcg(): Demoted pages count towards progress, so retries
-> >> >> >   are not used up.
-> >> >> >
-> >> >> > When toptier nodes have room, this is the undercommit case that commit
-> >> >> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
-> >> >> > describes at the end. A memcg at its limit keeps demoting its own memory
-> >> >> > to the lower tier with no bound, as long as demotion target nodes have
-> >> >> > capacity to take the demotions. This leads to memcg-limit bound
-> >> >> > workloads on otherwise empty machines to run mostly out of the lower
-> >> >> > tier. If NUMA balancing tiering mode is on, the demotions constantly
-> >> >> > churn against promotion that then brings those pages back to DRAM.
-> >> >> >
-> >> >> > This has been observed in Meta production workloads, where we see
-> >> >> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
-> >> >> > continuously being hammered while DRAM still has 60% of its memory free.
-> >> >> >
-> >> >> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
-> >> >> > node that pgdat_free_space_enough() considers to have enough room, as
-> >> >> > long as memcg can swap. This is the same check that promotion makes
-> >> >> > to determine when the toptier is full.
-> >> >
-> >> > [... snip ...]
-> >> >
-> >> >> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
-> >> >> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
-> >> >> > +	    pgdat_free_space_enough(pgdat))
-> >> >
-> >> > Hi Ying, I hope you have been doing well, thanks a lot for taking a
-> >> > look at the patch!
-> >> >
-> >> >> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
-> >> >> to use a watermark that is closer to it?
-> >> >
-> >> > Yeah, that's a good point. Thinking about it again, I guess space_enough
-> >> > is only the ratelimiting threshold, so it wouldn't make much heuristic
-> >> > sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
-> >> > this check here will be in agreement with kswapd.
-> >> 
-> >> I'm not sure whether it's good to use pgdat_balanced() directly.  Could
-> >> we use a simplified version with just some extra free space to deal with
-> >> stats drift?
-> >
-> > I think you could have an iterator that just checks the usage against
-> > the promo watermark, maybe like:
-> >
-> > for (zone) {
-> > 	if (!managed_zone(zone))
-> > 		continue;
-> > 	if (zone_watemark_ok(zone, 0, promo_wmark_pages(zone),
-> > 	                     ZONE_MOVABLE, 0))
-> > 		return true;
-> > }
-> >
-> > As for if we need the extra free space I'm not really sure. It would be
-> > there to prevent an accidental demotion skip, but given that the drift
-> > can be at most 125 pages per cpu, I'm not sure if it's big enough to
-> > cause too much concern? Also I think this would push the error in the
-> > other direction where we demote when we have enough room.
-> >
-> > I don't feel particularly strongly about this, just wanted to think out
-> > loud. FWIW I think migrate_balanced_pgdat() does something similar.
-> > If you think this will be a concern, I'd be happy to just change that
-> > watermark check above to promo + step.
-> 
-> [snip]
-> 
-> IIUC, if memory usage < DRAM size, we want reclaiming; if memory usage >
-> DRAM + CXL size, we want demotion to create DRAM -> CXL -> swap memory
-> hotness tiers.  And we demote in between as well.
-> 
-> If so, I think it's better to use WMARK_PROMO + drift margin, to avoid
-> missing the second situation.
+From: Frank Li <Frank.Li@nxp.com>
 
-Ah yeah, that makes sesne. In that case I'll go ahead and send a new
-version out that uses a step size as the drift margin? So it would check
-for promo + (promo - high) for the zones.
 
-Thanks for explaining this to me, Ying. Have a great day!!
-Joshua
+On Thu, 03 Dec 2026 18:51:19 +0100, Benjamin Hahn wrote:
+> The Libra RDK and i.MX95 FPSC SoM have been updated with new hardware
+> revisions 1618.2 and 1620.3. With these new hardware revisions they also
+> got renamed slightly, as they have been integrated in the phyFLEX
+> series. The baseboard is now named phyFLEX Libra RDK and the SoM is now
+> named phyFLEX-i.MX 95 FPSC Gamma. Add the new devicetrees and bindings
+> and remove the old versions. The old versions of the baseboard (1618.0)
+> and SoM (1620.1) were only ALPHA hardware and are not longer supported
+> or manufactured, as they were based on the i.MX95 silicon revision A1,
+> which is no longer available.
+> 
+> [...]
+
+Applied, thanks!
+
+[1/6] dt-bindings: arm: fsl: Add phyFLEX-i.MX 95 Libra RDK
+      commit: 0d0ba4714d2c086c129414660762b1b38b6bd64f
+[2/6] arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+      commit: def8b389c303623689d42d80d7f9d650bfd7f663
+[3/6] arm64: dts: imx95-phyflex-fpsc-g-som: Add temp sensor overlay
+      commit: d5315f1922c44a256becfa7046c1c1c723b3801c
+[4/6] arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
+      commit: 8789091fb6e7174a2042d7fb37d4e6b41e91a995
+[5/6] arm64: dts: imx95-libra-rdk-fpsc: remove devicetree for old Libra
+      commit: e271874572105e88a9855bd3e5dca7d0bec67bfb
+[6/6] dt-bindings: arm: fsl: remove outdated PHYTEC i.MX95 FPSC
+      commit: ee632742ae09863a6c0f2d6b12c3d20fd93fa255
+
+Best regards,
+-- 
+Frank Li <Frank.Li@nxp.com>
