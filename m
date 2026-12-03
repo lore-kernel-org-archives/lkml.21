@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304473;
-	b=o0i+kASCcUqMZ4ph/mp3JJq0CIHjNbHDdfh87IyydbrqdzklEQiHB3F2ppR9f8AQbwu7
-	 gamhaPb4L6nRBknVR2yQzKsl5ttmRWtAFk1I/lkKDKPhzdQU0hYkvvdFCzFWeLub+kMrD
-	 HJnaxaVJ44SdwKMcdd2vmYa76O8JIkQ1RUZYEbIOuI8+P8Rr6+cWPPhgW/QtMiXlW0VqQ
-	 ch4XHqPVGS2VVTVLWiyos8ibPrOpN19fNieEDQ/MbG4ZF84ZYsnLMYDB8oOz6M0+5HVnM
-	 NJjro5pS/RtmWmivsUh50ydhiE0XenmXoATWxWhGP6nqTn9dxk5I+otQgcUU2qiBYew==
+	t=1796304516;
+	b=YcHqajUFpx5IBX1bPSBqNEx4ZTw/YE1NJTUkZHwiesM5HqBqorpFsX7Ov7Ck8gJQY935
+	 79/2UkhEVSfqhcV47AI9O6CxPIW6jJjdfMxBrkejAI5L7fhCamHSB6HYZnXStShvLm05N
+	 Wbno2KXTVVj/ikoLivVkLcD3JHB+6WTmKRDF7F0eI4GDy4Lv/TGVwbMJpQwhGta6Nr9DI
+	 riRNDWZ20h7DhEFrVHbTgt/X26GSHj85hCAf7yLih5hUyoLid8HAheJrZiLOIUzX+BUda
+	 36ft/1YSxKzpFY4BJXjXiWzkWhD8olLiPLf97hhj714aNcpPomnxq4My/oUxKGRbVEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304473;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V3rZ9xmOSsa6yLhanB5UTYHaBD/cF1qlGnKppDmAli4=;
-	b=4h/TghJDU2uEM4L/mBCy47Xrf/9N04+cWjUSyJrnlO08BIa2JAgj7j4jM/wgc/fEVKsZ
-	 XNpU/CQIp1tOMGKKrd/X7uvDUksouSW2ckPogpPPNNTWz8jkgbBA6nQRxPIdsmtonV+60
-	 Xvym5OJwSZagtOW93tg9u9cpRKJpUUkuaCudLHmK4SkOkg1DWaG1CsNraEdM4Tb9YHgiQ
-	 PBAz/nKVudMOCYYGqnxJvJEW/oncPlmjzs6y0QPWMRFNMTnuFGX0opHAli35bT00tZKbn
-	 52KsiVfWDaiuVFEsAkgcNXLKnw2GAAiUhVGJPdB+W8qYIgIqIec9eIpjjFveGb/f7Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304516;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=GixTchxndVWIITo+L1PL3EcF+QHL/5EewdQMwUpkNE+0w6x+U/NMHIKi+VPe8W2x5T7i
+	 KPHQ7lghtjkmbm15L0m0WSyBBeETfHLxBU0I237lLrbAq66pu/dnaOVx6ciA+zaVsjuvh
+	 GKhMR2lh4vilOBkcE9RYHmnyqCP/NtE3GTMaA+MrFhud9vzBGlDNKFiqbOJjPC5Zy7zcg
+	 8cRca3B2Rtqmr+sVumxU5YNKBwb9yPQ9htTKBoGKGQcGmPuc6T4ktk7Qkj2tihnZXokQE
+	 QklOnb6n8YRnNPjWJoy1nwPRc5+NMi3cEVrGgzen+yI3+za0miASR+D0e03JVPaVzfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WStiv5Yr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gGY8VHYc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nZ0w4Vy8;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0cNaybu;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTva1eyT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C47606A322;
-	Thu,  3 Dec 2026 13:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EE4606A322;
+	Thu,  3 Dec 2026 13:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EE4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WStiv5Yr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996AC1F000C1;
-	Thu,  3 Dec 2026 13:27:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304473;
-	bh=V3rZ9xmOSsa6yLhanB5UTYHaBD/cF1qlGnKppDmAli4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WStiv5YrkPPyLyNpHB2zVI9SGfALFzmN+63GyMJG1l9Y05ISGT+Au6uTN6EqQlzSF
-	 8D/719Z67Q5WHCU++WTLw4Cub8el+PODKTVtrPDFcS5MA+ndgWJUvDySvKKXLZYFeF
-	 WPUB+LfHzlqstbWKSCfFVFJ/CY0jpQ/tDgzQk7I1SYEZLn5vnCEKma26oYXoxV6iVD
-	 lOdPyo0s06BYLTM4LfU6YO2551Xc1JM84BcCZKewc8KtlzegsqLadyTfdac//hy62C
-	 yF4KpmFFFmVvrTc4GSmvtneSyIX16QH6MVTb4WfEozoB2KAStsUCxk3XcMffPumico
-	 8SwaDLxn0mP8w==
-Date: Thu, 3 Dec 2026 14:27:48 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: "pstanner@redhat.com" <pstanner@redhat.com>,
-	Damien Le Moal <dlemoal@kernel.org>, linux-ide@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
-Message-ID: <axFuVO4jACEk5HT3@ryzen>
-References: <022e98e0c153e1e306fd06bf9198c25f32645389.camel@redhat.com>
- <20261201201504.1308278-1-weidongw@illinois.edu>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gGY8VHYc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nZ0w4Vy8;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0cNaybu;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTva1eyT
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id CF6145CDCF;
+	Thu,  3 Dec 2026 13:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796304513; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=gGY8VHYca9B7IqEmvySNybT57n40CDAw+pyluWqdus82PvdakwCPD+uzkpvbHYfjtPMMXe
+	PSeGkEIEQGMj504MZ8M7juvcBXqWNzqgUH2xkY2KUNolfim04jqxvXgKbII23mwBoQlFpQ
+	5Vm5S/bk7iyzXvaC+5Lwl8VFCEv13Xs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796304513;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=nZ0w4Vy8fWbGXFjTgOTy05Z0jAsAYoWhKyb6VWsT9xTOEQ1JzsoLXTWUhxhCdyZyU/BSK3
+	Z0/AWvRxoUoCYtAA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796304510; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=G0cNaybuJC8YqgJop3WGW0kT9x8L1cNEFr2+g8O8FJJGx28YMhHMr5cjRriGh9n5UiSZ6A
+	yzZnNZUUrkRPu6wZ4vUntpGXkmPsvLfWenWJWSNVBoFVbitQsx/EjfSAM+lFEDqibFRYpp
+	EFfUmaNPogQuTNKNYwBS0KTOOj3Gyqw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796304510;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=KTva1eyTnlW4nwCKTA13+7U9nX5v9x189mxf79zITgu0Ii+2UBX8suiMDqCcAXUbo0Kld8
+	FqZ02QccWmQsiGBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B4FD3134F6;
+	Thu,  3 Dec 2026 13:28:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id zKroGH1uEWsBXQAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Thu, 03 Dec 2026 13:28:29 +0000
+Date: Thu, 3 Dec 2026 13:28:27 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Brahmajit Das <listout@listout.xyz>
+Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, quwenruo.btrfs@gmx.com, 
+	clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
+	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>, 
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+Message-ID: <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+References: <20261202041853.4184717-1-listout@listout.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,47 +113,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201201504.1308278-1-weidongw@illinois.edu>
+In-Reply-To: <20261202041853.4184717-1-listout@listout.xyz>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	ARC_NA(0.00)[];
+	TAGGED_RCPT(0.00)[d6f123d4060990f0f3ff];
+	FREEMAIL_ENVRCPT(0.00)[gmx.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.com,vger.kernel.org,gmx.com,fb.com,kernel.org,ziepe.ca,nvidia.com,redhat.com,kvack.org,googlegroups.com,suse.de,syzkaller.appspotmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -11.80
 
-Hello Weidong,
-
-On Tue, Dec 01, 2026 at 02:15:04PM -0600, Weidong Wang wrote:
-> On Mon, 2026-11-30 at 14:00 +0100, Philipp Stanner wrote:
+On Wed, Dec 02, 2026 at 09:48:53AM +0530, Brahmajit Das wrote:
+> From: Brahmajit Das <bdas@suse.de>
 > 
-> Most of them suspend through ata_pci_device_suspend(), which disables
-> the device, so the enable on resume matches it. The exceptions are
-> drivers whose suspend leaves the device enabled: pata_cs5520,
-> pata_triflex, and the broken-suspend path of ata_piix. ata_piix already
-> skips ata_pci_device_do_resume() there and uses pci_reenable_device().
-> I missed pata_triflex (sashiko pointed it out); v2 will handle it the
-> same way as pata_cs5520.
+> syzbot reported an assertion failure in wait_subpage_spinlock():
 > 
-> > That change looks suspicious. I would expect it to be unnecessary if
-> > all that were changed in ATA were replacing the pcim_ functions with
-> > the pci_ ones.
+>   assertion failed: folio_test_private(folio) && folio_get_private(folio),
+>   in fs/btrfs/inode.c:7616
+>   kernel BUG at fs/btrfs/inode.c:7616!
+>   Call Trace:
+>    btrfs_invalidate_folio+0x26e/0xc50
+>    extent_writepage fs/btrfs/extent_io.c:2058 [inline]
+>    extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
+>    btrfs_writepages+0x129f/0x28c0
+>    do_writepages+0x338/0x560
+>    filemap_fdatawrite_range+0x1ef/0x2f0
+>    btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
+>    btrfs_page_mkwrite+0x856/0x1a40
+>    ...
+>    __gup_longterm_locked+0x1032/0x15c0
+>    ...
+>    blkdev_direct_IO+0x121d/0x17b0
+>    aio_read+0x33a/0x4d0
 > 
-> pata_cs5520 does not disable the device on suspend, so any resume path
-> that calls pci_enable_device() raises the enable count without a
-> matching disable, whether probe used pcim_ or pci_. That is why its
-> resume must not go through ata_pci_device_do_resume().
+> The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
+> file, while the same file is being truncated.
 > 
-> Moving all of libata to the unmanaged API would touch the probe and
-> remove paths of every PCI ATA driver, so I kept the fix to the resume
-> path. Damien, Niklas, let me know if you would prefer that instead.
+> A dirty folio of a btrfs data inode is expected to have folio::private,
+> but a folio can lose it while it stays in the page cache and is pinned
+> by an in-flight O_DIRECT read, e.g.:
+> 
+>   truncate_inode_partial_folio()
+>     folio_invalidate(folio, offset, length)
+>       btrfs_invalidate_folio()
+>         btrfs_release_folio()          /* folio is clean */
+>           __btrfs_release_folio()
+>             clear_folio_extent_mapped()
+>     folio_split_or_unmap()
+>       folio_split()                    /* fails, the folio is pinned */
+> 
+> or from any failed large folio split, as __folio_freeze_split_file()
+> calls filemap_release_folio() before folio_ref_freeze().
+> 
+> When the read completes, the folio is re-dirtied without notifying the
+> fs:
+> 
+>   bio_release_pages()
+>     folio_mark_dirty()
+>       btrfs_data_dirty_folio()
+>         filemap_dirty_folio()
 
-Philipp is the author of f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
-so I trust his judgement.
+FWIW, this sounds like a variant of
+https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
+(which I will respin soon)
 
-But to me it makes sense to make libata consistent, either fully use the
-pci_* APIs or fully use the pcim_* APIs.
+> 
+> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+> touch any btrfs state, and the next writeback calls folio_invalidate()
+> on a folio without private, triggering the above ASSERT() in the
 
-Without looking at the patches, it is hard to know if it is more wise to
-convert everything to pci_* or to convert everything to pcim_*.
+? why is writeback calling folio_invalidate()?
 
-(I assume that there was some weird corner case that caused someone to mix
-the APIs in the first place... So personally I would prefer the solution
-which untangles this mess with the most logical/beautiful end result.)
+> bs < folio size case.  If the folio straddles EOF,
+> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
+> instead.
+> 
+> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
+> if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
 
+NAK to this approach. I need to think about folio_invalidate() and its
+interaction with GUP a little harder.
 
-Kind regards,
-Niklas
+-- 
+Pedro
