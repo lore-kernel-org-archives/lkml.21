@@ -1,46 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284774;
-	b=ir3VPFHSvoJM6K4dP7cB3Bwf9fwqYZnj9BRZkfi5tJoR7N9ZDS3l7e5/2vsYnt2gL4fr
-	 5IgTw0n2mrB3t3xXts9uTg50weNNeJDtupmEFCgRizB5KF7WtatvSqVDQm59OYC7V6Rzu
-	 qCg0oxhxiwF+UHX+vWs+A1BaNaxaaLSdymjL+8NtaUo1o7DmVAPua0FUSVgda5z76NbuP
-	 zkaoo0ruxEtfphZjs8oGZulldJaK+cl8/c+rhSq/esCG/3Ojvt7uTakeH6Xj1YCo0O/TR
-	 Xw/Pszc3autECj1yxZ3bjy1pH3J69nQOPu3X6m7ouvenEfc6FDn5YM82ARpI27aTdHw==
+	t=1796284767;
+	b=K8hUCB2Wev+6j0CzD4/5mOVgZ7n67KmQK35FlzMUho0WGBHRzUFHLK8ZfqxqjXaPfBM1
+	 k6ivuHFvwIeUj9jDnuDsN3xAtKQcqmw0jwyNB2fMhlxkUsxKNEsraK9L40iwFe7O2CZg/
+	 jg24RgadLojJbPmY0IJxXJIyIqEKlE5+jALnDwy1KCql2Txi3NAmE2JI4WM3mc5TC//6t
+	 Q1duJyM8KaZXi5fmQfDotRnVndnRq+aS4Ysmq7hW4T/0u2/fAuPxt/rnSoszGKh82RMzz
+	 QD3HEFyzjo966T4V0UBfS/kyhLvg0/K3PsUHKXP+ejIYJC9PHtp3C6qEjx/0X+OsULQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284774;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=VokGimzoD311fXv+6ffyqUl86Juvdwv1g5n0o4FId+A=;
-	b=xvvkQ9l3TYFaxrQBUDwvETHpBnCLT+t3TlvXSNDev045j0v851Teyr94h2EJ9Oe12/Ad
-	 32dn63xT30Aa3gaJMIBDaUc3SEz9wirYZbDH9Cy74EKVLaDWeFiyrcP02BJxfh3+T7Skt
-	 4HeXIgpqfC+pjLeudwU0b2XngMrE14B6gPei++d6hMcVhLeVhPgJyhdy5I6prnHW+IPJM
-	 vo3AoXJVIucTmqWjxL34nYW5DPg7xWvyBgbTLUkSECzQS5M3Ue7mAzME5YTlaYwi7Rodv
-	 dCZ1bTpt8b0pX50eFbuS2ORTFscfDvZW2bu38hdc6OrAazmdo524mFlu3MUgVHElovg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284767;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=y6rwliEUSGC6wzVbG32QWc2QtSOtbbxQIB+ZnbvgO0M=;
+	b=U1gZSpRR2ArQe3kdqBCJpnrqKIwH4HptR8B80E31o0q5HxF8JAV2QtdUAsDxrY3zW1b8
+	 4ovfAjP1uwhyWAyY2anpmQL1Ue4wbzYxJQzyVXS+ucvI0NXrOHUx8uqIlDiHCyDvtUnKp
+	 jAW5uYurINxv0qCyfyUrmWFTXskcPv+VzFcXVZmjnqm8bBpEsWRHGz0Wdzjs/I4b6sfoI
+	 T6mmKtsBBHqiP/UvM9UvpeoQGjNhSGXpn3unjt6f3GU9NBdkIhBf/X4tqTdBYO938uS3S
+	 bVP3N2/dqdmDyJprtFtBsCNwJwy4PddlZphQ2F0LGeaoy9XIRDqc1f6peWJQRwz2lQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LZ9bajNz;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7870A606A32F;
-	Thu,  3 Dec 2026 07:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7870A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 1982968BFE; Thu,  3 Dec 2026 08:59:28 +0100 (CET)
-Date: Thu, 3 Dec 2026 08:59:27 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: moncef.mechri@gmail.com
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
-Message-ID: <20261203075927.GA29002@lst.de>
-References: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D19C606A322;
+	Thu,  3 Dec 2026 07:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D19C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LZ9bajNz
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id E94C41FA58;
+	Thu,  3 Dec 2026 08:59:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796284762;
+	bh=y6rwliEUSGC6wzVbG32QWc2QtSOtbbxQIB+ZnbvgO0M=; h=From:To:Subject;
+	b=LZ9bajNzRrojO8YDN5yrJhgPhcKZQ7Vt3C/bYt3bdBWQfJ1Rw0zlt9zQfypxJi16V
+	 yL8rfPA2WqooZgXpPxE9anmND05iTfP9jC3Jr0OlSDg4RvY2NE/ZAR6HdkMmYTTh+2
+	 6YAQyhDDcPdg0Q5Q/iKF8Wd60qFv/JXfdTavfBqPYTL1jEmrqMLcwVU1+U0WSH71W0
+	 vD4p3MBtbM3ZMU38c85ig57pes59gU5LeUzYdtKhQaSX5zhbyKBsrlCn9ai77oWyMS
+	 FaAYkFvcAW/RdUchp5nq3KGS6q5eHEFvhKI2+lB1gCC+JEsKbK4naSxu9rrpehR3l/
+	 GwsJbNk8fBiHQ==
+Date: Thu, 3 Dec 2026 08:59:18 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Matheus Barbosa <code@matheusmbar.com>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Matheus Barbosa <matheus.barbosa@toradex.com>,
+	Leonardo Costa <leonardo.costa@toradex.com>
+Subject: Re: [PATCH 0/4] arm64: dts: ti: k3-am69-aquila: Add Lotus carrier
+ board
+Message-ID: <20261203075816.GA24263@francesco-nb>
+References: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,10 +71,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
 
-Assuming we don't get any feedback that implicies this should be keyed
-off the PCH:
+On Wed, Dec 02, 2026 at 12:42:17PM -0300, Matheus Barbosa wrote:
+> Add Lotus Carrier Board mated with Aquila AM69.
+> 
+> This patch series adds support for the Lotus Carrier Board with the
+> Toradex Aquila AM69 SoM. Lotus is a carrier board for the Aquila family
+> featuring a small form factor (Nano-ITX 120mm x 120mm) and built for
+> volume production.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+
