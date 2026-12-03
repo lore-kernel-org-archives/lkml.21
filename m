@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289835;
-	b=06TgaAgt90vbLfZ7CUM0OAVZvXNrejA0bUal98LDKAX0hRuuRTLLh5n3TzUFGiJ1JDWa
-	 mxH6v7ELIrPEUA+LSSKpCBcMhxDBzgHbbbocLe+jEkEBIVUh3d0WJ/Daq08X8m66gk1ZH
-	 pszrITNHj9zmB9wB3K8hEMpzYOvFas5nwlbNMs9LHyCPLx3hACr8XEgbYwX9s/dsXQtTX
-	 MTRh0gI2TwLEVqh642j36ivhZLT2vR1DjrzXAeUkHVC6+n9ocBH23AfvlEq56C49GvbPp
-	 Cjq0A+Bh41pEk6wU1Hgn6kvwKu986rLlYhlJ/UJbsq73Fzo1iGy25C/0aeBjpBUQvZw==
+	t=1796289871;
+	b=uFjvqgHSaJ20zuGQAXDzCLgdbbG4V/CexxCdHqCQOUXIEewp+75MpT13wdCRrOQrrle4
+	 ABY7Bl03DACjsrMtVKuY193k285X5bxaZKAmIIf7XAsQezsUt+vxfmutBIUgkq4bseTWG
+	 07bAJvvivMJCqmC/hPfsq3xKk9CQuJ2qkpqbcLNYtug0LaLRJGjdUwopO2AqJNcGHaWAK
+	 IF0NAafuYRyIdoT+aFZnONRRRruePB8iXGHgD8DcdTsJM1H9zWi5YomaDqC7tXVpfIRYi
+	 TXbUrepM6yAJbS+KEITgtg2b//JSV9T5dYAzRE2Yg96ka4maaOQytH6QbJ5qdDFxg2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
-	b=BFccEg3qImPZYUU9BcgQ4GZ0sXoG4Er5jzbLyY+bGOtD6dYsBLvbbP3y1Pf5mbPN9h11
-	 cYYWNWIn65wgSdjnHO8QHxh8rTUMQtcwFzjmrRgurSehwwLlMKxSt8vqOj0MNPqTkIM/P
-	 GjaDRSILQDmOtGUwUbXFuoDIzdZzBkqo1V7HzLEfXV1UyZCTop6IfyHlYJxzRZ4HFxRmx
-	 M4CJ8aeEEhm3r+9LvbzjouR31bVF4gRvmRIp/0WkcQ389BD417ajZ7yqkTQEJ1hcLKrL4
-	 BM26q0rmzNoYArF8FYujJ2SH5Vu3kLi8QuTbMk/PR+Ml2MJM1KlUzzwsv7pLR2TE5oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289871;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KFWjxDQvLyGcYgiE5mQdQgKWG3HqTZy8mO/CbAnZQfc=;
+	b=aOMy4b7XwkrH4cuvGajaTQlmFyPcIjLlIawLGqwCUB5zuhbkr/IHBDeHV2oq6tllE8xI
+	 ILcKb/BCX0Emfap/1sdbt8PijYgWyytHeMSPZyYYL7q4Vj29JHz8e0mozED+nCafS6bEc
+	 ZkvHH/M5aHCjyq1Tt54xdXJfXkbAahgjvch6/GWE+k4medFkl78+qCuhi3iGPcU9VDMF3
+	 IVMoF22HtlTKxZUExJkY642eMgQNvhbIJe1oCTfnxuijrTV3haZU6n0/vH1eN+BA7uQh9
+	 oH0z/4xm/WbYD1Vbj0pnAU0Mo5Lel+oqWOYgMKHrpAq4d2ueewtIEVFqZDGc6Nzog+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rE2TAerr;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5F3606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:23:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F5F3606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60622606A32F;
+	Thu,  3 Dec 2026 09:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60622606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rE2TAerr
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff85737d8so113381fa.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:23:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796289833; x=1796894633; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
-        b=rE2TAerrnCu3Qwiqs5UDSRYRBfgPNo5cJVTLWl9me5ZvSARpBUQUFn1evYi38ogkWQ
-         vXCvgYJNFpimCB86PIASN2YHmzgXer0EiBrkTyYky6rfu5owMHyG46C6+pvjbr2pqmME
-         Q/W7WIYHS599Q5A6zvpj8nrq8i0pH5xm2RLzFkRDuoHe+t/wdYr6+w/VdKwvay/c5DZK
-         yIdIRFj1/2fj9Be+Mjs+GS5bKXbx1kVgcgvjyFqnFRTiSYIcMGjdBDJD9iF3aQ+O78B7
-         HYpNFY01xmOGlNxGViTdUtQ/uPoXYfBLWOVq8hW54nLNco+0OYTrmH8KdHuvdoo+xl49
-         4tVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289833; x=1796894633;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
-        b=T6VsqNNVUbQgQ0GAKWYcJsAu5YnSoLm5AWwmwe30HorkZR3S1zpFPVITkAiXjJy3yl
-         u1nHhwpuU3ZuNtKsz8a4ItQf4cp1tSUuW/MbcU0EqGDIFHhyweL6E9XxNn722HQA0jwJ
-         GwsRPy5QZV09hMAzzUXl2SEmJNH4V5WLdwl0jOJ2V7cTjGQWWcKURvExIinm72zZce+p
-         b6Kc0rPEW6KGLPnKNn0bQx3Kj9XbAlL1sFz6bxp29H5NKQfStFzcOW+hda4WfKECK8WO
-         m3o23PudYzBQrl2mkHxNcgoxHX+b3sE7z0P+gAnQYzp8oXe6vLiPJYX93sUelTTv/jIe
-         mVTg==
-X-Forwarded-Encrypted: i=1; AL+hErG2O+UJdU+s004ScsJ1gU81u/cF3DUCxLsHhLEKrAOrci5F5CV07UmzbAZXaDE+BcKNmhgqCzPVjcHCSEo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/b39hF3yvkl0n4qbnIj0MQl06EeNHS9DfAODZPlMjmsfGpiW60
-	d1/mKxHjsYqbLrazdQcKC9IX58r5VRXr/gAHMIQhnJgOUCDCcA9flRPyrLVpB0y/GjQ=
-X-Gm-Gg: AZFdTZdJ7KbmoXs6E6mm/e4EUbr30OaQdTT+5KYASPnKlaGXMs0iCT14koezdrEszN7
-	MlnM0x5qrQy+M5HLDl8Kosb3FVNC+pCu2gRmDMshlZsRZRbgJUVhjDi2j77LPdaoLIxBK9KKb3q
-	CR7Xcfxm1Esqkk6XFaDKHvqY1W2CWxwVUkirMaYwxLG9wEjUxHYr4DVGGmpu5cS5LCc8Y2yf+4Z
-	25F6W2haXywMhX2ab/tRmfX9TErEwIMXKdc22Bqb+QRLBKkeMCp28SjCpr1F5FLWhm4wCouV32+
-	GufG/Rkar99oInGuX/8ZjwLvD2N9R5FBsHfs0ljx0HGdkCfQzgJpQT7XoHFbL7LYpvmdWekrNAL
-	jcttxGCWqugAKikDbKZXeF4uWjbC2r2Io3BCXN1XhJInyd/bJCGpUo1lDERS9SdoCj6geKVT0qk
-	sHrpRjYM5R5+naYpAPUI6JpyekeKaRmc/HHgxEpKVk0Zk/s1DrFTvijz6+nNYkRdm2CYLnQxC2t
-	yLPe5bD01T/4yAgCY15wjFD9aGTz9d1uJcCm4vsC+kylJFupubH2WPbdJqektH6l2p8WWfXatSH
-	DKksUBBL8SmhjVfGd+sa2ioc4MWDR5LvX5izmFQdmTq9De6DRsZxxGXJhffwI2Xog2gH3AvAati
-	pP+3XlDlPXDyKvkazDK+5zbHZdBdu
-X-Received: by 2002:ac2:51cf:0:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c37afa9cd9mr456462e87.2.1796289832969;
-        Thu, 03 Dec 2026 01:23:52 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd079047sm10302679e87.76.2026.12.03.01.23.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:23:52 -0800 (PST)
-Message-ID: <a17130c5-4ee8-4b0b-9d21-ac1bb6ee220e@linaro.org>
-Date: Thu, 3 Dec 2026 11:23:51 +0200
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D77B1516;
+	Thu,  3 Dec 2026 01:24:27 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 910AD3F7D8;
+	Thu,  3 Dec 2026 01:24:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796289870; bh=Rc/FwDt4eRZx+5f4aR/vcMVgyfDlmaJ5X7bvd1juEvc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lK46zahogXSxXKWMBXLmg1QYjA1A3/3kBaP+LzzyfoLZHr+S2KrStG0F7Zc1gZU6h
+	 CYXcxsDWknRnaSvi04JSlKYkFbe51V8QtaDWDw/Iy39WHZaxDpzCzyrjI96ArymcMg
+	 Idgx1Woy98ppjUa8DDqqwHA65PISk+VB3pGxyhWo=
+Message-ID: <89d7e4e1-cf29-456a-af25-c78484bb15e4@arm.com>
+Date: Thu, 3 Dec 2026 09:24:20 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,53 +54,68 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/8] dt-bindings: media: Add qcom,sm8150-camss
-To: gauravsuman007@gmail.com, Andrew Gigena <mail@andrewgigena.dev>
-Cc: Bryan O'Donoghue <bod@kernel.org>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261109-sm8150-camera-v1-0-3d2e7b407516@gmail.com>
- <20261109-sm8150-camera-v1-1-3d2e7b407516@gmail.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261109-sm8150-camera-v1-1-3d2e7b407516@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hello Gaurav.
-
-On 11/10/26 00:38, Gaurav Suman via B4 Relay wrote:
-> From: Gaurav Suman <gauravsuman007@gmail.com>
+On 02/12/2026 04:45, Kohei Enju wrote:
+> On 11/30 14:25, Steven Price wrote:
+>> This series adds the memory management plumbing for CCA, building on the
+>> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+>> earlier versions.
+>>
+>> The patches introduce internal Realm VM state, prepare Realm stage-2
+>> setup and teardown, and provide RTT mapping and invalidation helpers.
+>> Realm memslots are restricted to the lower half of the IPA space because
+>> the protected and shared halves alias each other. The final patch
+>> connects the helpers to KVM's stage-2 MMU operations.
+>>
+>> This is the memory management portion of the larger Realm host series.
+>> Realm descriptor creation, REC entry and exit, activation, and the new
+>> uAPI follow in the integration stack. This series alone does not enable
+>> Realm creation.
+>>
+>> The integration branch [2] includes Realm creation, REC entry and exit,
+>> and the remaining host support on top of this series. The MM branch [3]
+>> contains just this series.
 > 
-> Add bindings for the camera subsystem on the Qualcomm SM8150
-> (Titan 175): four CSIPHYs, two CSIDs and two VFEs, plus two lite
-> CSID/VFE pairs. Like the SDM670 binding, only the CAMSS core blocks
-> are described.
+> Hi Steve,
 > 
-> SM8150's camera clock controller has no SOC_AHB branch clock; the
-> slow AHB clock source is listed instead, as the downstream driver
-> does.
+> I've tested the v5 integration branch on our real hardware, and I
+> haven't seen any issues so far.
 > 
-> This was written and tested with the help of an AI coding assistant
-> (Claude Opus 5.5, Anthropic); I reviewed the change and the results.
-> 
-> Signed-off-by: Gaurav Suman <gauravsuman007@gmail.com>
+> For the series:
+> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-Thank you for your time and efforts, apparently this series competes
-with the SM8150 CAMSS support done by Andrew:
+Thanks!
 
-https://lore.kernel.org/linux-media/20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev/
+> I'd also like to review the series if time permits, but unfortunately
+> I've only had enough bandwidth for testing so far :D
 
-In many aspects the latter works seems to be cleaner than this one,
-perphaps you would like to combine your efforts to bring the CAMSS up
-on the SM8150 platform and boards, participate in patch reviews and
-so on.
+No worries - having someone test this on real hardware is very valuable.
 
--- 
-Best wishes,
-Vladimir
+Thanks,
+Steve
+
