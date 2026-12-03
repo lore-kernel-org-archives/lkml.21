@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311548;
-	b=MF6jwXSYryVemAehCxzPyt1G6CM1XSAJASPQgYavEg1dW3OrOBxwSfotSiQPMC+sIFFG
-	 ojdq0SgaB6ctCI8I37QYvnN1hzMdbvCktI514DxZs+02KCtrDqz2Yu4Sm9m/+Z8WD02b+
-	 t+5baVSmOJb5qITQyU+UzjMrm2/fHemTA9uZJA6oahaFRbzSbtmud5vUvPfuC8wnLppwn
-	 seuR2mXRiuwS6sICRgY7Uf56ZWc8zDacOBAysZ4OiIX6gmod7Jvtd23edljR2CZniUFWl
-	 073oXmVDUYxugVwx4KgLQw3+oE/552KekQuLLfYxcTPg71uc78gjUK+CWXENmIfTA1A==
+	t=1796311549;
+	b=vZjKIBZSCIXptlkkiEeN6D0YIhHkIvbW2MWnx6fCKTEVT8WlSJBhMjSTOJO0VgBIpEOv
+	 1a9aor0UN6paHASL+x/ehMK/2mgTIlvX+XHZmDWUrRX921KjaLJvQHmwDl8zZbp3LXUrs
+	 sJ9PC7m/UjOzV1jgbkBPbykQaCShbZujwTSTOO0u4OUez0598RDqVtxp0vxB9oKWs5OVf
+	 EJFJI2s98Vf/MhgHSs9pWzOCzLsMb3567bHxuMp3Ihz04K0yXJ+6apgaTTE+dUe9AFVXi
+	 la0iV9KtHEWW/UFe88fbRdRqj3gq78isOab5wPUQukL0mqsN4DQ2QPh2KPNoiB87atQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311548;
-	h=DMARC-Filter:DKIM-Signature:Cc:Subject:In-Reply-To:References:
-	 Content-Disposition:Content-Type:From:Mime-Version:X-Lms-Return-Path:
-	 Received:X-Original-From:Content-Transfer-Encoding:To:Date:
-	 Message-Id;
-	bh=2wlXFHh0Jry+CYsQIWT8lm8uaL7U7e29cVdREbZWjjc=;
-	b=20BWZOnV5UPjoMeCJbDV9DzBTgHhnNS+uZB+M1Kv8uIDto3u3nLMfl0CtxpEd7Qt68OO
-	 wW0j5u+Ubyv+rbp2Euo9gelFVc0xQLQ25NLHavl1kQS8M5OaZnrfIDRh+EO2qWJF5axD/
-	 6a2GEfbglUpO4UbOByQ/AuDC1WYYJ8ws2T9H9CgeV/OOhoF2P9l163ChFy8c7rKXTNA2Z
-	 svw9+wIW+L9zE26BPmjXICOrAweKpUup19q1cdQWv5KUFLCg/eCfw4xR0Hl7aTagYZsHK
-	 LkZ9D4S9UtNrwxjBE/oumdp1p15eHpPiQ+6epnoR9ptNZ+m4c6CwFrVjk31xRaAmpZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311549;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=HHAyGoYQm9VcA+9KUccSoLOYWDTb4gmemWir4rvFjd0=;
+	b=d/HJj02rlSmhx/CgrJ0N8rp7YMEUKRK2R6uPWXDHH7kdv/KxP1YusBIbVV/UDLs0C/6x
+	 AjsY0f2JE76SvrAcqgC15JtOvRb7bCpVF3ThPz/CtnIfMdsv39JrYNl8H5V6HvDi2s3vM
+	 OGou6yEJSqWmQijQZuS9BpTAut/QDpucZfj9Vp95dKmebx1LefOr4Q0X3hRxo61DZ32sv
+	 RcTFHPbCDV20FGF+F89bGVVoE+TjIWAD+He1CucCoi1gpwG+olC7uhGvUd1OhfV4qvcPT
+	 0VhK3bA0l3cLAgKfjSaXaTZAkF/5IOQN7ezB/xd9VyDUf9L1OTrBVBM2bb8dfUnVljA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b="b1n/g6n7";
-	arc=none smtp.remote-ip=209.127.231.46
-Received: from va-2-46.ptr.blmpb.com (va-2-46.ptr.blmpb.com [209.127.231.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzmqCpqn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6715606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:25:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6715606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF930606A334;
+	Thu,  3 Dec 2026 15:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=b1n/g6n7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796311540;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=2wlXFHh0Jry+CYsQIWT8lm8uaL7U7e29cVdREbZWjjc=;
- b=b1n/g6n7ydTBIHs5/m9W53/GatgvuCPdxzE63XerOzrrfMrHtCTfs74zv4j1iT2ddgh+B4
- 2RodAI7hEmsCIb5fqwz80CbIYHs3FZCERhgRbkwrWB0q3CyO5FCUeAAeuAk0RAVM82myR/
- B6+m5FOmHM0wICWO2sp5r33pVSu5Z9BaR19DICV0CHm5V80z7vJh11irva4Qym1dC1wYiD
- L13rZw4FcaDVJ2fWdSZpMynS6hv4TisFq5hvb7yDe40p4DuGxdLvYnzk5XefAtD9mYT7Bc
- zLd8FETfIPV1+Ipuy4xK9b5pdHTH3Ct69z0s/Us5BxFJT2IAJn+DHcVXGu62oA==
-Cc: "Kent Overstreet" <kent.overstreet@linux.dev>, 
-	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] bcache: wait for RCU grace period before rehashing btree node
-In-Reply-To: <179614284577.19856.1541329382006666124@126.com>
-References: <179614284577.19856.1541329382006666124@126.com>
-Content-Disposition: inline
-Content-Type: text/plain; charset=UTF-8
-From: "Coly Li" <colyli@fygo.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzmqCpqn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BECF1F0089B;
+	Thu,  3 Dec 2026 15:25:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311549;
+	bh=HHAyGoYQm9VcA+9KUccSoLOYWDTb4gmemWir4rvFjd0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hzmqCpqnZAduKWmwJZ1lCaMbHefwi0xzrGsWdMwj4wN4iS4+YVuGoCOAW9sgcLGBP
+	 aVEKs8HWc8k+pWoBlandoM8GY7GvGFAsMlG9VmpJTHXBc25uoTfenJYfuAllgIQcj7
+	 XXxrqqnyN3udD7RBRrsmTME0vQp1u8jcOLyF9g0RXmYbfZTyKhWtGEUoemwgdUjvsE
+	 H+x7cuxV2rbk7o2bg7whof1HXPB6aoD4XFnnt4kyCJPXGKE61aCHU53/mHiwaaX6O2
+	 K1dL8WT/Vy+FsdelEJaekoHlyvJCkj65/O+2i+XGehuqv+5G6Gk51KoZoHkzcqPxcI
+	 X/+oBY+sU8rFA==
+Date: Thu, 3 Dec 2026 15:25:45 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Stefan Binding <sbinding@opensource.cirrus.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	patches@opensource.cirrus.com
+Subject: Re: [PATCH v3 2/8] ASoC: cs35l41: Prevent software reset when using
+ SPI
+Message-ID: <8683c82f-934a-432d-bec2-e786ecffd811@sirena.org.uk>
+References: <20261203141359.150688-1-sbinding@opensource.cirrus.com>
+ <20261203141359.150688-3-sbinding@opensource.cirrus.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,86 +59,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b1189f3+a196de+vger.kernel.org+colyli@fygo.io>
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Thu, 03 Dec 2026 15:25:39 +0000
-X-Original-From: Coly Li <colyli@fygo.io>
-Content-Transfer-Encoding: 7bit
-To: "Bilal Hashim" <AeeSec@126.com>
-Date: Thu, 3 Dec 2026 23:25:37 +0800
-Message-Id: <axGJjXXl8-OvB5P9@studio.local>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tQRZcFdmEKvJj/Vh"
+Content-Disposition: inline
+In-Reply-To: <20261203141359.150688-3-sbinding@opensource.cirrus.com>
+X-Cookie: Great minds run in great circles.
 
-Hmm, I am not able to identify whether you are real human being ...
 
-Coly Li
+--tQRZcFdmEKvJj/Vh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 12:34:05AM +0800, Bilal Hashim wrote:
-> In mca_alloc(), when a cached struct btree node is reused from
-> c->btree_cache_freeable, c->btree_cache_freed, or cannibalized from
-> c->btree_cache via mca_cannibalize(), b->hash is unlinked with
-> hlist_del_init_rcu() (either earlier in mca_bucket_free() or at the
-> out: label in mca_alloc()) and immediately re-inserted into
-> c->bucket_hash[] with hlist_add_head_rcu(&b->hash, mca_hash(c, k))
-> without waiting for an RCU grace period. In addition, bkey_copy(&b->key, k)
-> overwrites b->key before b->hash is unlinked.
-> 
-> Meanwhile, bch_btree_node_get() looks up nodes via mca_find() under
-> rcu_read_lock() without holding c->bucket_lock, traversing
-> c->bucket_hash[] with hlist_for_each_entry_rcu() and comparing
-> PTR_HASH(c, &b->key).
-> 
-> Reusing an hlist_node without a grace period overwrites b->hash.next
-> while concurrent RCU readers may still be traversing the old hash bucket.
-> This can cause mca_find() to jump into a different hash bucket (missing
-> valid cached nodes) or loop indefinitely inside an RCU read-side critical
-> section (RCU stall / soft lockup).
-> 
-> For reused btree nodes in mca_alloc(), unlink b->hash with
-> hlist_del_init_rcu() and wait for an RCU grace period with
-> synchronize_rcu() before overwriting b->key and inserting b->hash into
-> the new bucket. Freshly allocated nodes from mca_bucket_alloc() were
-> never hashed and skip the grace period.
-> 
-> Found by manual code inspection. Verified in a 4-vCPU QEMU guest with
-> CONFIG_BCACHE=y, CONFIG_PROVE_LOCKING=y, and CONFIG_DEBUG_ATOMIC_SLEEP=y
-> under concurrent writeback I/O and drop_caches shrinker pressure without
-> lockdep, RCU, or sleeping-in-atomic warnings.
-> 
-> Fixes: cafe56359144 ("bcache: A block layer cache")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
-> ---
->  drivers/md/bcache/btree.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-> index 27a129d..7d4a11c 100644
-> --- a/drivers/md/bcache/btree.c
-> +++ b/drivers/md/bcache/btree.c
-> @@ -923,6 +923,7 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
->  			       struct bkey *k, int level)
->  {
->  	struct btree *b;
-> +	bool reused = true;
->  
->  	BUG_ON(current->bio_list);
->  
-> @@ -957,12 +958,17 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
->  	BUG_ON(!down_write_trylock(&b->lock));
->  	if (!b->keys.set->data)
->  		goto err;
-> +	reused = false;
->  out:
->  	BUG_ON(b->io_mutex.count != 1);
->  
-> +	if (reused) {
-> +		hlist_del_init_rcu(&b->hash);
-> +		synchronize_rcu();
-> +	}
+On Thu, Dec 03, 2026 at 02:13:04PM +0000, Stefan Binding wrote:
+> If there is any SPI Bus activity during a software reset, even if the
+> chip select is not set for that Amp, the amp may not boot.
+>=20
+> This affects both CS35L41 ASoC and HDA drivers. For HDA this also
+> affects system resume.
+
+> +static bool cs35l41_is_spi_regmap(struct regmap *regmap)
+> +{
+> +	struct device *dev =3D regmap_get_device(regmap);
 > +
->  	bkey_copy(&b->key, k);
->  	list_move(&b->list, &c->btree_cache);
-> -	hlist_del_init_rcu(&b->hash);
->  	hlist_add_head_rcu(&b->hash, mca_hash(c, k));
->  
->  	lock_set_subclass(&b->lock.dep_map, level + 1, _THIS_IP_);
+> +	if (!dev) {
+> +		dev_err(dev, "Failed to get device from regmap\n");
+
+Probably dev_err() isn't the best choice here...  otherwise
+
+Acked-by: Mark Brown <broonie@kernel.org>
+
+--tQRZcFdmEKvJj/Vh
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRifgACgkQJNaLcl1U
+h9AR5wf/WI9hFfmYh8rr53CfOiqqbxjn9CyUFY9sqvzpCVfmodGCwSczwlJfNPVH
+ejz+gi5jYPkwTrN4ZhJwWT5XSMDdQHY37M8rPIkvyKLMs07Y9KUxHBjkaAxwDsE8
+VUcabJfr8m9KO1wov6XwdZAdc/1t/XIXNio67Ctk5akAGRsfuL5DciuEKn7WPsqz
+us/OpogdnN+/Nwr3h4xJhIGyVcDgzCS5Z777pmSWN9KeYLY6x8sqdhrMyKkbcoTa
+DZzqtel6FwFRmXbzBHOlmfrO/N4xSSPmiyMZ8+6ORUNhQx7llqvC5W/ts0qZrIB4
+ks9Vb328fRXCnCNekPpuFxmHlyUKVQ==
+=uWWw
+-----END PGP SIGNATURE-----
+
+--tQRZcFdmEKvJj/Vh--
