@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336066;
-	b=Dh4HBLmgpkh2Jtvu+H7ubnMpLQQUcCWNm7ExJDOVGBNr9blUV+pmPNeDj0pM/F14rYng
-	 m80hIg/+BalSehDlqxo8QuTMtb5cttTfEnTvHiEiPn8zt+gZDQ9/dusdWL1cQd4RExx1f
-	 ZkY2/eW1hL4Q4EvJQo2KqnhWz3Q7ALVg8+DLpGKkoAlRVw9Ry5TVZ98F11VL9kc7VYDJj
-	 z4NKo7v0jYLS5T/+8TRhoRfrlT2au/0SdZiOFmrEQnOeTVoslwmWmpof0vjULO4JQmgSR
-	 6LwKJmOrzfb2rQMDNNC2N8cB0/L7eOt+DVWOLZHNHNGnieCG49Ser3wvd2T1w0sfjfw==
+	t=1796336085;
+	b=P27rbC0zxk1Kbk54l5wc0JZIXgMlDY6TzncGbvaoxdzuukR6d7WhHliv8Gphn4ayzkbt
+	 jjVKALqD4VGEy+rm1y1sj0pEg+97dxb7SWcdyF6erapojIFooeB1Igv3H/fo9D3aZ14nx
+	 vH7EqIPuXCsRGH3yZUVNeH8lrDZAavQ+FWbRfY4jzxXQ5aGS7t7AmncUtE0vM7qfg6e1g
+	 dX38Pit3XjPzv1nsVKF7chl459mk5V6UQWDSfwjxFNiJsWTk/d1HwjL/LXuK4hwZsDdSK
+	 0ZfF0JkHlRO3/vJUMqLSXqAb6eISL5+3DLosdat2xUu3uDzGZIdeo3VdwJAjYNeQDhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336066;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=/7V062uEYdpvIqtHNrDlVXSpRlcK3t2RsGrQXg+ddAE=;
-	b=vthLb7hpWaak2GG0JwRCoU1OcUTia0ffUGH+mbhz29qWm4CGHDMKamm2Buz02jfqfp9d
-	 d6x5K+i5t4x+FR1sknOSiS29Hji+nU6JsIhEIVHFkj/Ub51EmcmYlfysyiHANa+NrJaB7
-	 D68ihF5X1Rz154y/H20mqaQCUhCnNiwNx0lG9tPw+rc+CKACJzy6M4krMXF9IZXX73oLQ
-	 zpXFCezx5QypRQjlAyrPDslYmGzKaZOLRtDjE+DbCNzSaNCXRrs+ag93fqSF8fTHm2oDR
-	 B/7vz9M3bW51P3oQ1sbYeJoJyptSJSChW/CKsctYJBojzcTN26Jiqs6TSEhCxNHWd6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336085;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=K6RtAfQrLKoDLaU/zBvV4op02/vOsrpo/SCi6ICUI1M=;
+	b=s781FX8rR4oK/+oXRk4FYhszXoss4a8MJljhC3cRcENOwSEDZ+BT7wpuUIx92lHsk9JL
+	 QeyEVw+MAVJnOcYfkmhaXAEHVRg9u2NDfYw5gefPLdLOHqw3+QUzEzHjPgjcZDoT1LjG0
+	 d+1x/3Q1X6CH0qMQ8sovwWyI/q8A9xsq8uwaf1Ge+pAa86XuexPbCrzrDYqRBUn1/yiaL
+	 LjJ/vJBp9BCmNbxV8UQ2qozqF6b4xbbEbdXRnBVfr2zE0M5zKjZH2KynfrVFFDaJLBjhm
+	 KGc1s7nFagfb1LfPW2Ie8ibu7qM6zFXgp+ULJugskCi4ARGO3goI5psxm9o0pnv7aDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b="H/8ImiGe";
-	arc=none smtp.remote-ip=34.218.115.239
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8VOPIxb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0705D606A333;
-	Thu,  3 Dec 2026 22:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0705D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFBF606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=H/8ImiGe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1796336066; x=1827872066;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=/7V062uEYdpvIqtHNrDlVXSpRlcK3t2RsGrQXg+ddAE=;
-  b=H/8ImiGeD0x8S5WIzMpteQ5B6xZxXpInOld7R8jsi5xH6nAA1zjPzrOE
-   fjG/Sw0HUDYlyjMgFlbWQYKmyewiWvP+JsF3joZtkso543MieRahCZHth
-   C/aROazqIdFPfI8wE4VwjYWO0TkuXsfCJSdxwG6k0MibsbsgN2IV43W/3
-   5xHdvVDyHWGQnRbj5lNa50decHVX9T76vimEmNsIADMNzzk8/22bicNqB
-   OUDktHJjAQwht//36M8lEMzjQjQ11NVCc91zBBOhnJu/dZMsmKW0qnW9T
-   JPKqY798BOMe1hS40fUIo+FMUNGjx4sz0xSVDrS5fWTesa9oBq7Npdm68
-   A==;
-X-CSE-ConnectionGUID: nYe5c3CmSbewfg9ijxuq2w==
-X-CSE-MsgGUID: NXm+BFAVTHCqis/Kn9ATTg==
-X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
-   d="scan'208";a="35680447"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:14:25 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:10713]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.59.220:2525] with esmtp (Farcaster)
- id adf3466f-ec71-46ab-8e81-da3f17dd0860; Thu, 3 Dec 2026 22:14:24 +0000 (UTC)
-X-Farcaster-Flow-ID: adf3466f-ec71-46ab-8e81-da3f17dd0860
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 22:14:24 +0000
-Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 22:14:21 +0000
-From: Ahmed Abdelraoof <araoof@amazon.de>
-To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
-CC: Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
- Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
- Prateek Nayak" <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Anselm Busse
-	<abusse@amazon.com>, Ahmed Abdelraoof <araoof@amazon.com>
-Subject: [PATCH 3/4] sched/core: Gate core scheduling on the isolation unit
-Date: Thu, 3 Dec 2026 22:13:06 +0000
-Message-ID: <20261203221307.86078-4-araoof@amazon.de>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203221307.86078-1-araoof@amazon.de>
-References: <20261203221307.86078-1-araoof@amazon.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8VOPIxb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA001F00935
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:14:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796336084;
+	bh=K6RtAfQrLKoDLaU/zBvV4op02/vOsrpo/SCi6ICUI1M=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=c8VOPIxbCvlUJU7MRKLCdzUrpt2grJ7kous6h4DIV9y0mtQl1vQqBn4zClU77SqGP
+	 E8U9kKk+8dFmlp0zVwdbajLxrjJKs6NDLfALMgzR6tVmL+BYD0QABuljkhFEnBq99Y
+	 XOpitgg6GRtamEjZozUVLIvQUe9cxnwlZ0QEc49KR09x1fE/MlV0Ke/KpRSJVC22ZF
+	 tt+keFCaPVg7KvBcQmsGPEgYv8+tFoSMLo1jdaZi2v40zU1M5hiZTuZS+Hd7WBNiuh
+	 2gqyOm8RS+WvbrUkwGbaFHfaX9SfP59O7y99jn8y4Jez4xXuD/a/Fw6S1ElEd9RwQu
+	 W0UZrDFaouafA==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c523a954b36so56126966b.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:14:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHNjuMiG3JheIwKRuXKG7hgk1fr+MiljeRmUNOGPFAqMne92DoxFTgsWXMNFO+1HqKeXcs2Wz0E/GFsqBw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/A9FNh+eCdTBhDsnMVelR+1CXPl843tLYS4o0F7gKekcAOr1hV
+	5P9V+eAp4tvKU3ZfNZkZHyPWZFoYJaux3VXQuqjfbQzEPGt8RtJ0rpvLUy8o7eYTqNyVWwFAvPf
+	FC3EEL45d5h1qDSP6jwEJKFADX3BmIAY=
+X-Received: by 2002:a17:907:6093:b0:c52:5b03:6224 with SMTP id
+ a640c23a62f3a-c52624b581bmr283466b.21.1796336083589; Thu, 03 Dec 2026
+ 14:14:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,120 +59,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+References: <20261203220010.1302207-1-nphamcs@gmail.com>
+In-Reply-To: <20261203220010.1302207-1-nphamcs@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 3 Dec 2026 14:14:31 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
+X-Gm-Features: Aa3M54r_bI-qhKgyb0xJU4fZxfvxnV0Rm2v4ZaAngFg0HLXFAmFD37sdQacoDzw
+Message-ID: <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
+Subject: Re: [PATCH v7 00/20] mm: mandatory virtual swap
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Hugh Dickins <hughd@google.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Arnd Bergmann <arnd@arndb.de>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
+	Marco Elver <elver@google.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
+	"Borislav Petkov (AMD)" <bp@alien8.de>, Jeff Layton <jlayton@kernel.org>, linux-doc@vger.kernel.org, 
+	cgroups@vger.kernel.org, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Anselm Busse <abusse@amazon.com>
+On Thu, Dec 3, 2026 at 2:00=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
+>
+> Changelog
+>
+> * v6 [v6] -> v7
+>     * Append five patches that make vswap mandatory after the optional
+>       implementation. Keep all swap counts, cache entries and ordinary
+>       cgroup ownership at the virtual slot.
+>     * The mandatory conversion removes 437 lines net across 19 files.
+>       Calls to swap_is_vswap() or is_vswap_entry() fall from 61 to 25,
+>       excluding definitions and assertions. Physical cluster metadata
+>       shrinks by 16 bytes on x86-64 with CONFIG_MEMCG.
+>     * Rebase onto mm-unstable. Keep the cluster XArray in this series;
+>       the v7-compatible VM_SPARSE variant is evaluated separately.
+>     * Restructure the patches for review. Keep I/O preparation ahead
+>       of virtual-entry storage and allocation, and split allocation
+>       from the zswap/zero backends.
+>     * Split physical backing into allocator, backing-lookup, swapoff
+>       preparation and final wiring patches. Register the physical
+>       backend with the virtual layer.
+>     * Walk PTEs and shmem for physical swapoff. Extend cache-only
+>       backing reclaim to allocation-range scans.
+>     * Fix cgroup v1 accounting and failed zswap writeback rollback.
+>       Register the vswap statistic only in swap builds.
+>     * Enable 32-bit with a one-word vtable.
+>     * Expand the zswap shrinker benchmarks and add MariaDB read/write
+>       results.
 
-prctl(PR_SCHED_CORE) fails with -ENODEV unless sched_smt_present is set.
-Once the isolation unit can be wider than the SMT siblings, core
-scheduling has something to isolate on systems without SMT.
+Not sure what others prefer, but I usually put the changelog at the
+end, and only the most recent one with a link to the previous version.
+This avoids the cover letter getting too large.
 
-Add a separate sched_core_unit_present key, counted once per unit as its
-second CPU comes up, and gate the prctl on it.
+[..]
 
-Keep sched_smt_present as it is used to report kernel suseptability to
-SMT related vulnerabilities (TAA, L1TF ..etc).
+> II. Design
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> Patches 1-15 build the optional vswap implementation, roughly equivalent
+> to v6 in functionality. Patches 16-20 then make it the common layer for
+> ordinary swapping.
 
-No functional change intended.
+I assume that if we decide to go this route we will fold these patches
+into the series (i.e. start with always-on vswap to begin with)?
 
-Signed-off-by: Anselm Busse <abusse@amazon.com>
-Co-developed-by: Ahmed Abdelraoof <araoof@amazon.com>
-Signed-off-by: Ahmed Abdelraoof <araoof@amazon.com>
----
- kernel/sched/core.c       | 26 ++++++++++++++++++++++++++
- kernel/sched/core_sched.c |  2 +-
- kernel/sched/sched.h      | 11 +++++++++++
- 3 files changed, 38 insertions(+), 1 deletion(-)
+[..]
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index b62716094445..c69f40e7b93a 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -8725,6 +8725,30 @@ static inline void sched_smt_present_dec(int cpu)
- 		static_branch_dec_cpuslocked(&sched_smt_present);
- }
- 
-+#ifdef CONFIG_SCHED_CORE
-+DEFINE_STATIC_KEY_FALSE(sched_core_unit_present);
-+
-+/*
-+ * Fire once per isolation unit, as its second CPU comes up and again as the
-+ * unit shrinks back through two, which keeps the refcount balanced for any
-+ * unit width. When the unit is SMT this tracks sched_smt_present exactly.
-+ */
-+static inline void sched_core_unit_present_inc(int cpu)
-+{
-+	if (cpumask_weight(sched_core_isolation_mask(cpu)) == 2)
-+		static_branch_inc_cpuslocked(&sched_core_unit_present);
-+}
-+
-+static inline void sched_core_unit_present_dec(int cpu)
-+{
-+	if (cpumask_weight(sched_core_isolation_mask(cpu)) == 2)
-+		static_branch_dec_cpuslocked(&sched_core_unit_present);
-+}
-+#else
-+static inline void sched_core_unit_present_inc(int cpu) { }
-+static inline void sched_core_unit_present_dec(int cpu) { }
-+#endif
-+
- int sched_cpu_activate(unsigned int cpu)
- {
- 	struct rq *rq = cpu_rq(cpu);
-@@ -8739,6 +8763,7 @@ int sched_cpu_activate(unsigned int cpu)
- 	 * When going up, increment the number of cores with SMT present.
- 	 */
- 	sched_smt_present_inc(cpu);
-+	sched_core_unit_present_inc(cpu);
- 	set_cpu_active(cpu, true);
- 
- 	if (sched_smp_initialized) {
-@@ -8817,6 +8842,7 @@ int sched_cpu_deactivate(unsigned int cpu)
- 	 * When going down, decrement the number of cores with SMT present.
- 	 */
- 	sched_smt_present_dec(cpu);
-+	sched_core_unit_present_dec(cpu);
- 
- 	sched_core_cpu_deactivate(cpu);
- 
-diff --git a/kernel/sched/core_sched.c b/kernel/sched/core_sched.c
-index d56be1c31435..ba4d608c0d80 100644
---- a/kernel/sched/core_sched.c
-+++ b/kernel/sched/core_sched.c
-@@ -136,7 +136,7 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
- 	struct pid *grp;
- 	int err = 0;
- 
--	if (!sched_smt_active())
-+	if (!sched_core_unit_active())
- 		return -ENODEV;
- 
- 	BUILD_BUG_ON(PR_SCHED_CORE_SCOPE_THREAD != PIDTYPE_PID);
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 948f70af6fa6..97126c1dcb09 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -1598,6 +1598,17 @@ static inline const struct cpumask *sched_core_isolation_mask(int cpu)
- 	return cpu_smt_mask(cpu);
- }
- 
-+DECLARE_STATIC_KEY_FALSE(sched_core_unit_present);
-+
-+/*
-+ * True once some isolation unit spans more than one CPU, i.e. once core
-+ * scheduling has something it can actually exclude.
-+ */
-+static inline bool sched_core_unit_active(void)
-+{
-+	return static_branch_likely(&sched_core_unit_present);
-+}
-+
- /*
-  * Helpers to check if the CPU's core cookie matches with the task's cookie
-  * when core scheduling is enabled.
--- 
-2.47.3
+> III. Mandatory vswap
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> In the v6 version, vswap keeps separate virtual and direct physical swap
+> paths.
+>
+> At the last vswap sync, we discussed making vswap mandatory to simplify
+> the implementation. Patches 16-20 apply this conversion after the
+> optional vswap implementation.
+> Anonymous and shmem swapping use virtual entries throughout, with swap
+> counts, swapcache and cgroup ownership held at the virtual slot.
+>
+> Physical swap supplies disk backing and raw hibernation slots. Its swap
+> table records reverse mappings to virtual slots, so backing reclaim can
+> find the owner directly. Compressed zswap entries live in the vtable,
+> removing per-device zswap trees. Initialize vswap automatically when
+> CONFIG_SWAP is enabled, and move virtual-only fields out of physical
+> clusters.
 
+This section should call out the extra memory overhead when zswap is
+not used. More generally, I think the cover letter should call out the
+memory overhead for zswap and non-zswap cases (I believe the former is
+0?).
+
+>
+> IV. Benchmarks
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> Highlights
+> ----------
+>
+> The largest gain is with zswap and its shrinker. Host usemem throughput
+> rises about 47% and wall time falls about 32%; kernel build wall time
+> falls 3.6%. With zswap, usemem free time falls about 10-11%. MariaDB TPS
+> rises 11.7% with the shrinker and 6.8% without it. Mean p95 latency
+> falls 12.0% and 6.2%, respectively.
+>
+> Overall wall-time and throughput regressions are mostly a few percent in
+> tight-memory microbenchmarks. Some separate costs are larger: cgrouped
+> SSD usemem free time rises 3.8% and host-zram free time rises 7.0%.
+> These overheads are a tradeoff for simplification: ordinary swapping
+> shares the virtual layer, removing separate direct physical paths.
+
+Do we know what the specific cause of regression is? Is it something
+that can be optimized later while keeping vswap always-on?
