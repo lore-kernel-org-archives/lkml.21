@@ -1,68 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288380;
-	b=gRgnrVVQHJPqW9PrlY8aSARo/SHXNHyovxiqeyqysOJp4TNcTJpzT7ETySWIrJEr60zj
-	 9QN3jikzZxIWw2mDD94SDk9CXX8ZWmM7Ft8uSPfmMg8H+Ag4BCxtQVP2wIXsS42U1Acf5
-	 zKzVYlKv3rd2mMOO7iyFKeNpuZXHFbM+z0PT6jzPBl2bFLTX8hSeTfOWIHBNC5koog5nU
-	 A75JQs3sVHsxyHAnJtQm/n5QVxCqjxOJdxYt4SkeX06ISI81OECDjCcLCke9v7QBwBruM
-	 85LEg7KbHsRB8udTPuX3GaeAUflhpY+FoP+yc7H7JagQABQpkQjWsdhRZRsb6CatQLA==
+	t=1796288403;
+	b=gfUhX/98tGTnGmaeMOa/5Yjr3AehMzxxLMTRT+YaAqJrvqgrdFsMI0qoLdxYCIyR27Ip
+	 1qrt1lXAnzGbPtAga0sDG9QQ0pwvz9NC9jOfvQ8P9lLAVxF8Iq6KEHvDb1vmb5SqScJwU
+	 KgFkifJjmIa41XLf06DT34MRCMlHfbe64CLbNjYuYUqnGcfB6P51FYIzrO5Sffb5y5hhy
+	 PNfNa1eko0hrgjOgg5ULUE5cJdKaEuBk9kSu6lamujfeAI9bmyKM4B70TD4aRuy+QdH48
+	 DW51IldeJAFZ1P9owyGkZCFTGDXyZ23xWFDluWwGUh+Uc8V6His4D57S9UrYUgW7dNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288380;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WzsdxamSQlVS18fkQsOGAvPieqvBdsv9aY3Rl6gJeO0=;
-	b=1C3lY1LMaAE22OvptRrv24z5/KPdDtaA5PiSK/HKztzr6aA/cohd4xz+9tvjK2QPuWm/
-	 3rzR/7ioJR2LL7CpoTmwDzzcXgUiqssVw9mpo+i3qy8Wj5MT0oXA9J6KLVc9CmqP81d1b
-	 tBiUM2mGFJHhAD4yfylZddEFiAc0TFbukxu5+3Cy9n6qXQb40cgtasuDG9iVFHB6qoONQ
-	 i5MrQBDd6qc/Uh42vGHiKWzADuEjwWX8GkBSYPpKKb6phFjG7f78arhvQS8pnqXPCjxN0
-	 66keef56RCB44zUI3WfzWh6gpsn/zXrGYnlkj3LhDcZrDAjgMOsqdEvwTCJK3cQlniA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288403;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EReCOiYYecSqZ/590+WLX8okimeeffMnJWHkIpiAFkA=;
+	b=M1AdJ/N3QDGyvlehC+kcv3VGxTH4lgautYNYeI3YLdMGNeMe6z16eQCH5QITGTaV9bp5
+	 50eg2yu3wRpuB4CmjMTCaCZWvlYoc5yw+EY7MqcgmZRZiYa1uv+nJYFitF65+PpPTtT1P
+	 joipZdlMjqnKKGpQnREGm+IOD7wXjKarz6EJBFyESMziVHs0fGlWT0dfMevULAc+g7Bwb
+	 atefBWu2Ocm4UT+aWbxr0lIV0YOMb3zFx1SpnpmdvoRCBZTNZ0iZEt0PrEoxwqS/DKwOe
+	 9IAT2uzP/8oOKmJJdvdPI9Onv46dOw1+vrpYdpFT1CwM5X4NxSWvZkaysCs3SIooiaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDBoZzQO;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHajMeM9;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280DC606A322;
-	Thu,  3 Dec 2026 08:59:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 280DC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08839606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08839606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDBoZzQO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHajMeM9
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0464dd6b6so86767875ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:00:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796288380; x=1827824380;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WzsdxamSQlVS18fkQsOGAvPieqvBdsv9aY3Rl6gJeO0=;
-  b=QDBoZzQOkkZdyQDFF3Hen/AIrAE7JVYStD9QSJ6ibjS5f+w8QBOAUGLf
-   21UiJMrJyK9ANwzmfhC2iXN8/eAnAzJydsq7I7/X6bbTFTJyFjkTan/Wr
-   gTOzKywmndFnSjhKnJ2X2iAaky2oRKmITPk50lm489bUUepRoKPWF/i/O
-   +GAujrKT1qs9MIJf7eOd8H4vVNySupO8mr7J5B4LHsoh2RnlJwdpw09AG
-   ep8m6W5l0not55ZIJxyA8/IpWlF8tn9yKOfu1S7TtmLLEzuCTWPPmal9M
-   n3Ph+WWUOTfs/nyrgOlKLXcbtHUWf8AUowGETGpXC7uHeOMYofglqTYYw
-   A==;
-X-CSE-ConnectionGUID: aorfG9G0SC6LkOUWF06Sww==
-X-CSE-MsgGUID: ixj+ThGVTF6ACKii185Wtw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5247055"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5247055"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:59:39 -0800
-X-CSE-ConnectionGUID: G75Rn9NjR+22e6ziBuZ1VA==
-X-CSE-MsgGUID: AQ4yx1tFSCaNmT0y+po/GQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13739057"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:59:34 -0800
-Message-ID: <2c1bb759-0808-4bee-a60a-022141097aca@linux.intel.com>
-Date: Thu, 3 Dec 2026 16:59:32 +0800
+        d=gmail.com; s=20260707; t=1796288402; x=1796893202; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EReCOiYYecSqZ/590+WLX8okimeeffMnJWHkIpiAFkA=;
+        b=rHajMeM9+1T5cX3hbP70duYzrciiquOMQ5BVtfsMwfBD77BsHpe7SjviinS1LOgHry
+         /wtJN4Kv1/i2Kl+fJbXzbAcyiybSvRo+orC++CLduUadPnaEkc3DTktt6rn61Ekd6bCe
+         7axru8S7ta9IvXqgoYqpu5uk39mO7Pyb05V3BzF/WB4LYNl6+FJx0ZgUItK/FN/M72Ib
+         lGgqn0ZWQ3t0PvNshcuOfOyEtbK9S8f2xsoeRdRZLKSfiFmSaz0lSfGhB+ximFRNkd8z
+         i+u1YXk8OdGutifnmVVKqN0gE26Y0W13s1RoI2X5UVOkxsgXHqbLXwdLi4ThWO2L5z4+
+         9cyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796288402; x=1796893202;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EReCOiYYecSqZ/590+WLX8okimeeffMnJWHkIpiAFkA=;
+        b=v+J1OX7BoMo0lQL3oTbel5DHIaPT7Bl6Q30VFjRncAGI+jyAm9bl2m64aNI4Tuaawo
+         AyWKzBD572fHbOPZpYzQANi/SY6MQtYqbeDttqzfHI17HVY3INUjbqmZTMS0/ldg+mpr
+         vxZ+9c+9SBw0KBFDTY1nIY8WS2Z3+tDtoOIk4oms4XyHF42JJL6uRjk9FHyg81ns4YwW
+         A60XEi1KVvy3BHl4sK5UOA/VG1XFzO7TYgc4q9fXkVT0gMujTFYz4ropZZOl4MRfw9VG
+         5PcOK6GehL64deCaMs7fSo9Zg/4SrWAGn8tk+EUi3PZaJJR0AxE8r23gb/Ac2zpcRZZY
+         jyWw==
+X-Forwarded-Encrypted: i=1; AL+hErF1duC3CNPSRspi5JMx2OQex0CAUrAny9QrBO8wmNI0Sr2B0Pc/f/8co8AEi/2IKSOR9YEaQ94BiZsdwqY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1fZHZgkA3uWhdsO33YatujzlZIrz4pgegWfeF995GzIMpE41g
+	6CTV0/+Wl+1uOXWAYUHHFg3vuQJUFNMaaaTdaT+lOHy/9uPMwOoiI2wy
+X-Gm-Gg: AZFdTZeCw9q1bpXIit2DAQjM2u21oWhoJhgpmkTECdp7WhTxrm/izhruRGSIdqaKB7k
+	vu3tFxfSbS8FZyi1LDbj1ThiN0YiCTRL0QJN7PiEBFg2kWIhVgUS10Kuge2Qb6wfpU1Rlf2msc2
+	Um8S0scRsB1lO1LU+YhoEiObKGcPqu/xLoubtnv7vugoI3E1sVQDxHOrWK6Fy7xm6T4nKegi7Hx
+	sJxPOrW4hQycAK3uHUec6q6LiGG4eUEfhGCe7ioRu93iJbmT1YPR0x2SRz8aWko4OmFKJSxAW3i
+	iQkO5Dgb0x/R3HpFJTtJfPX8nFcAWzSrfIJgGqscoAN4eryh3WfbfDiFFY+yPZoOHpvZnwKqCIH
+	fvUko0Ts96LfZ0ccDN4OXMr90n0ZpV36dduJTZHCPC6odgXAac82rotPD0eVk0fda3Aa8gGIiY/
+	PqQpmua1b4YweK+0ajkI/f+KP6vD/tHBTWjd0BemNiHoS5X+0myJuznpTIpXaGKD1dug3M9R0za
+	Eoz8zr+FVGpZeOQh7aZdX8FgaRXm1p/04rXSG/EA0DtRkgpOc+/99M3sx+doBoQ1Z9eE6QCozys
+	gh8MOSCGgnIi4yjWtEDTIeF8RiSmdjjaVlTRRVBz/Jpb2E047IGeEDJh6K0K
+X-Received: by 2002:a17:902:d2c6:b0:2ef:f312:b842 with SMTP id d9443c01a7336-2f03f1b426emr449729815ad.46.1796288402124;
+        Thu, 03 Dec 2026 01:00:02 -0800 (PST)
+Received: from localhost ([112.204.100.142])
+        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f03f147a9esm213845645ad.72.2026.12.03.00.59.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:00:01 -0800 (PST)
+From: Alex Yeo <alexyeo362@gmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: alexyeo362@gmail.com,
+	zepwu@foxmail.com,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Kenneth Chan <kenneth.t.chan@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/2] platform/x86: panasonic-laptop: add platform_profile support
+Date: Thu,  3 Dec 2026 16:58:53 +0800
+Message-ID: <20261203085856.1005881-1-alexyeo362@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,114 +98,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/4] perf/core: Do not account overflows of a throttled
- event
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261203062703.15346-1-john3@mailbox.org>
- <20261203062703.15346-2-john3@mailbox.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261203062703.15346-2-john3@mailbox.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add platform_profile support for Panasonic Let's Note laptops.
 
-On 12/3/2026 2:27 PM, Oancea Catalin wrote:
-> A throttle marks every event of the group with hw.interrupts ==
-> MAX_INTERRUPTS and stops it. The tick unthrottles the group when it
-> finds that mark on the group leader.
->
-> __perf_event_account_interrupt() counts the overflow of an event which
-> is already throttled like any other. This overwrites the mark, and if
-> the event is the leader, the group stays stopped until it is scheduled
-> in again.
+Patch 1 maps the firmware fan mode and TDP limit onto
+platform_profile for the models tested here. Patch 2, from Wu,
+adds the CF-SV1-2 quirk.
 
-I'm fine with the code change, but the change log is very confusing. It
-take me long time to figure out what the issue is.
+Tested on CF-RZ6 (2016), CF-SV8 (2019), CF-QV9 (2020) and
+CF-SR4 (2024). CF-SV1-2 was tested by Wu.
 
-Could you please refactor the change log and clearly say what the issue is
-first, then what causes the issue and how to fix the issue at last?
+This patch series adds support for mapping firmware thermal and CPU power
+operating policy to platform_profile for Panasonic Let's Note laptops.
+This originally started as a hwmon and thermal patch, but further
+analysis had revealed that these are firmware power and thermal
+policies as opposed to fan control.
 
-If possible, give an example to show how the issue is triggered, e.g.,  a
-event group with {instructions, instructions} is created, generally the
-leader instructions event is programed on fixed counter 0 and the sibling
-instructions event is programmed to GP counter 0. If they are overflowed at
-the same time, the sibling event is handled first and then hwc->interrupts
-of the 2 events is set to MAX_INTERRUPTS if the sibling event triggered
-throttle. Then the leader event is handled and hwc->interrupts++ wraps to 0
-from MAX_INTERRUPTS for the leader.
+Panasonic firmware exposes firmware operating policy through two
+methods:
+ - Fan cooling policy (active/passive)
+ - Processor TDP limit (capped/uncapped)
 
-It blocks the subsequent unthrottle since the hwc->interrupts of the leader
-event is not MAX_INTERRUPTS any more.
+At boot, firmware defaults to an active cooling policy with the
+CPU TDP capped. Vendor drivers / DPTF normally unlocks this on
+Windows.
 
-Thanks.
+These 2 methods map to 4 possible distinct states. Only states that
+correspond to the platform_profile ABI are mapped and exposed as
+choices. Unmapped states will be returned as "custom" by the driver.
+
+State to platform_profile mapping:
+
+ Profile                         | Fan Mode  | TDP
++--------------------------------+-----------+------------+
+ PLATFORM_PROFILE_COOL (SR4/SV1) | Active    | Locked
+ PLATFORM_PROFILE_BALANCED       | Active    | Locked
+ PLATFORM_PROFILE_QUIET          | Passive   | Locked
+ PLATFORM_PROFILE_PERFORMANCE    | Active    | Unlocked
+ CUSTOM (unmapped on all)        | Passive   | Unlocked
+
+Across all of them, the fan and TDP modes are toggled by the same ACPI
+methods. However, there is a slight variation in its interpretation based
+on testing results.
+
+These methods are normally called by the DPTF/IPF _OSC handshake.
+Depending on the capability bits, the firmware will alter its thermal
+and power policy.
+
+\_SB.IETM Implementation A:
+ - CF-RZ6 (2016)
+ - CF-SV8 (2019)
+
+\_SB.IETM Implementation B:
+ - CF-QV9 (2020)
+ - CF-SR4 (2024)
+
+Models belonging to the same group share what appears to be identical
+AML code for the _OSC.
+
+This patch only exposes the ability to read and set these firmware
+toggles. The get() callback queries current firmware state and returns
+the mapped platform_profile. The set() callback sets the target state
+regardless of current state.
+
+Mappings in this patch are defined in the quirks struct.
+Activation of platform_profile is gated by DMI checks.
+
+By default, only balanced and performance profiles are defined.
+This is because the aggressive fan paired with the locked TDP
+on the SV1 and SR4 more appropriately correspond to the cool profile.
+
+Test results for the mappings are below.
+
+Test results:
+================
+(CPU PkgWatt: peak / sustained)
+(Sysbench CPU: all available threads)
+
+CF-RZ6: (i5-7Y57, Startup default: Balanced)
+
+ Platform Profile |  CPU PkgWatt    |  Sysbench CPU  | Stress Temp (CPU)
++-----------------+-----------------+----------------+-------------------+
+ BALANCED         |  10.0W / 9.0W   |    19712       |   57C
+ PERFORMANCE      |  18.9W / 14.9W  |    29132       |   72C
+
+CF-SV8: (i5-8365U, Startup default: Balanced)
+
+ Platform Profile |  CPU PkgWatt     |  Sysbench CPU  | Stress Temp (CPU)
++-----------------+------------------+----------------+-------------------+
+ BALANCED         |  9.9W  / 9.9W    |    44695       |   58C
+ PERFORMANCE      |  29.0W / 19.9W   |    71747       |   81C
+
+CF-QV9: (i5-10310U, Startup default: Balanced)
+
+ Platform Profile |  CPU PkgWatt     |  Sysbench CPU  | Stress Temp (CPU)
++-----------------+------------------+----------------+-------------------+
+ BALANCED         |  10.0W / 9.9W    |    46545       |   59C
+ PERFORMANCE      |  18.9W / 14.9W   |    57416       |   70C
+
+CF-SR4: (i5-1345U, Startup default: Cool)
+
+ Platform Profile |  CPU PkgWatt     |  Sysbench CPU  | Stress Temp (CPU)
++-----------------+------------------+----------------+-------------------+
+ COOL             |  12.0W / 12.0W   |    177139      |   66C
+ QUIET            |  12.0W / 12.0W   |    176315      |   73C-75C
+ PERFORMANCE      |  29.6W / 21.3W   |    247602      |   98C-100C
+
+CF-SR4 Notes:
+ - QUIET: downclock/throttle at 75C, no increase in package_throttle_count
+ - PERFORMANCE: stable boost clock, package_throttle_count increase
 
 
->
-> A PMU interrupt handler can report such an overflow: one interrupt can
-> carry the overflows of several events of a group, and the first of
-> them may throttle the group. The following patches make the x86
-> handlers report the others too. Without this change a group with its
-> leader on a fixed counter of an Intel CPU then got 32 THROTTLE records
-> and no UNTHROTTLE record in 4 seconds.
->
-> Return early for an event which is already throttled. Its sample is
-> still delivered.
->
-> An AI coding assistant (Claude Code) was used in the analysis and in
-> writing the patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org
-> ---
-> The numbers are from a test kernel with patches 2 to 4 but without
-> this one, on a Core i7-14700T: two instructions events with period
-> 20000 in one group, pinned task. It delivered 1600 to 4046 samples per
-> second instead of 100000.
->
-> I looked for the same on mainline as it is, through the PEBS drain,
-> which also delivers for an event stopped earlier in the same PMI. Two
-> PEBS events in a group with one PMI per record did not show it.
->
-> perf_event_account_interrupt() has other callers (Intel PEBS, AMD IBS,
-> powerpc). For them the early return means that an event which is
-> already throttled is not throttled a second time.
->
->  kernel/events/core.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4ab3919ac78e..cfe9ec01fdff 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -10773,6 +10773,15 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
->  	int ret = 0;
->  	u64 seq;
->  
-> +	/*
-> +	 * A PMU handler can report an overflow which was pending when a
-> +	 * throttle stopped the event together with its group. Accounting it
-> +	 * would overwrite MAX_INTERRUPTS, and the tick would no longer
-> +	 * unthrottle the group if the event is its leader.
-> +	 */
-> +	if (unlikely(hwc->interrupts == MAX_INTERRUPTS))
-> +		return 0;
-> +
->  	seq = __this_cpu_read(perf_throttled_seq);
->  	if (seq != hwc->interrupts_seq) {
->  		hwc->interrupts_seq = seq;
+Other notes:
+===============
+
+Additional notes about thermald:
+During testing, I have observed that running thermald for the first time
+since boot will trigger an _OSC negotiation that will unlock CPU TDP for
+new models (IETM Implementation B). Once thermald is running, exits or
+runs again, these bits were not observed to change again during testing.
+
+Running thermald on older models (IETM Implementation A) does not touch
+the fan curve or TDP mode setting.
+
+Suspend: observed to not alter the values set prior to suspend
+
+The SV1 (CF-SV1-2) was tested by Wu. More details and data:
+https://github.com/numuly/cf-sv1-2-platform-profile-evidence
+
+Alex Yeo (1):
+  platform/x86: panasonic-laptop: add platform_profile support
+
+Wu Zhipeng (1):
+  platform/x86: panasonic-laptop: add CF-SV1-2 platform_profile entry
+
+---
+v5:
+ - rewritten as a series
+ - commit message reformatted
+ - rebased onto platform-drivers-x86/for-next
+ - dropped RFC
+ - CF-SV1-2 added as a separate patch
+
+v4: https://lore.kernel.org/platform-driver-x86/20261025191300.1259541-1-alexyeo362@gmail.com/
+ - Consolidated separate quirk structs for the RZ6, QV9 and SV8 into a
+   quirk_default struct.
+
+v3: https://lore.kernel.org/platform-driver-x86/20261007190446.38862-1-alexyeo362@gmail.com/
+ - Removed sysfs.h import
+ - Refactored platform profile probe function to use a different pattern
+   (check warn_on, continue on double unset, then set)
+
+v2: https://lore.kernel.org/platform-driver-x86/20261006085021.853827-1-alexyeo362@gmail.com/
+ - Refactored code to use its own platform_driver
+ - Removed DEFINE_FREE and its corresponding __free as its addition
+   in this module is inappropriate
+ - Removed pr_fmt line as its addition to this patch is inappropriate
+ - Added DMI check during __init to prevent attempt of platform profile
+   device loading on unsupported hardware
+ - Fixed use of enums as truth values by adding explicit comparisons
+ - Added *profile_pdev to keep track of new platform_driver
+ - Removed extra spaces in the quirk definitions
+ - Added helper function for calling EC methods for simplicity
+ - Use ARRAY_SIZE() for for loops and added include for array_size.h
+ - Refactored pcc_profile to be a pointer in platform profile set
+   function
+ - Use WARN_ON() when a malformed quirk is detected in the platform
+   profile probe function
+ - Avoid use of status as variable name if not acpi_status
+ - Added Kconfig line for ACPI_PLATFORM_PROFILE
+ - Removed bool .use_platform_profiles from the quirks struct as it is
+   no longer needed as a result of the platform_driver being separate.
+ - Moved DMI quirk matching in probe function before devm_kzalloc of
+   driver struct
+
+v1: https://lore.kernel.org/platform-driver-x86/20260805180544.1134916-1-alexyeo362@gmail.com/
+
+ drivers/platform/x86/Kconfig            |   1 +
+ drivers/platform/x86/panasonic-laptop.c | 381 +++++++++++++++++++++++-
+ 2 files changed, 381 insertions(+), 1 deletion(-)
+
+-- 
+2.56.1
+
