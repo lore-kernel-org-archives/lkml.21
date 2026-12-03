@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305362;
-	b=Ac7Nic6uP4U1SllQiTTN2RwWOjAO8oOvwGeB43rAJ1KUb8wNJqDHT1Owun7Bu/jSRisN
-	 X0C3QsMOPqqJwy/2r55VW/G+OMe4/Jj0ceJoVidhEftGvMQ+zYPj6LqIRHRTl/51gACql
-	 tpofyl0+Xc0eTsr/QnIvNlN2L/sm5Up2eczxI1yD9XvLd+0j9YRt5OP20Pk9cxpIx1D4Z
-	 9i0L8rLH6YDYJawyxUhhVf2fXKRgfC7HxDUqQ0t9npNvotmnSQypKiD+7RAyd8Q5SHHuN
-	 kDhdNaj1wHNsfMgFSLQ6IomgVie/kTFtfZzxoFWZmD7mkTVMSjxgWtAWS3rZD40MJvg==
+	t=1796305375;
+	b=vE9fG/kdVh0wETn/KehFRYCxCH/Fyi5qiwTZS52XqlGCrDYswaf7EUkYDhp5PYOzdwKj
+	 jugWrZed/yFpK22qx7f6k2LsZzGq3IrW1v2aC5ZRtJLLFy/8gkWDO5H2HL6gCC/+C0jtn
+	 hN5mnuz7caIkK+0kcazZmpU7doidZPTfJ2fr6oJeYzy7RqF0FZPd35rcN7GHvevjoakn8
+	 jm5Nek1LqsFY+YjIB+T0fsQkDkoT4S0j4w9zXFw6Mm/PvfhUkBOoAaERnqr4ui8W4BC6m
+	 ptR8zHvxMniB7wAJAeCm0IV6bBMJO/0B8FGe3ZmM8fmFamabyR/HQhClT1wXPKDu8EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305375;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=lpEEw6/DE7HTYkGZO4SvWkkR+orDuOEzsoc81I8HqoY=;
-	b=GC2imdn890t58NnItQkjzZoajv/VVPVtLM9UGP4xX5fFnOs8Imap8FoxurJN38iS/mzq
-	 D2Ooi/3mNEOYoKp8x2G/AEsFFMv5NKE9gDYVYhRwGExwf0G9qrRp012M9bJ3EDkxcYrvz
-	 P0Izm1zQO9gbPuMe07vO6hsgyFn8gEXqV166IarP6SO9BeZ++naUmfe30BDUfgzsQI4eI
-	 2caKfNdWa0AFE4iYq71w/u9j8eO82Hfvoh3cnvlEv1nAJugSEhLbSo2t0Xns3yhl0fET5
-	 jix585B6fM9lWDWHxnvYcxM6CD2lGFPCfJ/i8Z1Sj4rzdchCNNbaVPtmFaYIaL+sodg==
+	bh=2mp6twFHHnWRDLIjzneay1CSdY2zzLeqigcGMdkfLU4=;
+	b=bUJTPLYHouvkBoTcIIPyDC/uCfAVw7OPhx7AB1NsIkunf2CbX/aqM2m0xDOnwLN/uDkJ
+	 8ommftWvHD2/lNvtxkPCmxvWOT+eoN61DsLXnRBru+kgVZTJBTBqc+/nOhHfTrYMEVP/T
+	 ZPlEqsMgNuRetzWTmapQtqxmxAMORjjU127pPLDNA6hZQcwPMUu84U1YRpo7tVBDmYeqW
+	 Y4hEKLweDcVwT/TYVipZTbAh+8xa9GqDHbOOH35SG0bvtyxKP0N73cP9MqEHD8vS3kjWe
+	 fwK2wRMc3CBdeS2C0LnoGbOMuygR/vH6C29ZjcDM8S/JkxFUYMYCozSqttz+76f7q4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fkYEdF6N;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="TZ/aO91+";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 772B6606A686;
-	Thu,  3 Dec 2026 13:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772B6606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63D51606A687;
+	Thu,  3 Dec 2026 13:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D51606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fkYEdF6N
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TZ/aO91+
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3528A16A3;
-	Thu,  3 Dec 2026 05:42:37 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E6DB2152B;
+	Thu,  3 Dec 2026 05:42:50 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6070E3F7D8;
-	Thu,  3 Dec 2026 05:42:33 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 425213F7D8;
+	Thu,  3 Dec 2026 05:42:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305360; bh=+Dkrx3Cad6Yl4TXnBpe3Ib3NzUX6xd0vHZ0alofvsOM=;
+	t=1796305373; bh=Vda1msqNsWytdsNOIvApnsBnQhakqv0gKRl4SNMYsH4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=fkYEdF6Nb7o0lfrYgKlV9rpA7AiRluw9XlR50CdV2zXU2SvpNYq8Se1+LJRHJ0Z6E
-	 YYLJ3wx/A0HdFMRQo2KuM42/Begpft4NGz3KQ2T9cn7Utm7sNp8Gvhe4/Vt9v4q/UJ
-	 QneMwHNYQfVf0FmeYA60hJ5LNqBGgX7W2dlVDPSM=
+	b=TZ/aO91+7tl4ty+ZhTGcrbbzDHXVCYjDY6XN73WJsy797JlR1syeLkY+kV2ERwdnG
+	 KYep+fdJj1TsSPMyimPX9/BV+mJ45vfFREnZx6Kv0yawnfr2aLkWFmUXmYEP3XUdPA
+	 NFd6HGu3eKq7Hbgoj/7v11GGqd00eOAZZ1PKCBm8=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:25 +0000
-Subject: [PATCH v8 20/22] ACPI: APEI: share GHES CPER helpers
+Date: Thu, 03 Dec 2026 13:40:27 +0000
+Subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-20-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -85,1122 +85,801 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=35141;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=26048;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=+Dkrx3Cad6Yl4TXnBpe3Ib3NzUX6xd0vHZ0alofvsOM=;
- b=K/PZ1/Ns9iDVieSj8Rsw/QgNXy008yXSi8agEcqrrthCJ9pIjSZRyatRdv2i4MszHRKgivbBf
- xPEai5l5258CHHgEFEiuXo8AAclA6PodhTK41uoxLXlyambXNZ5Vmxs
+ bh=Vda1msqNsWytdsNOIvApnsBnQhakqv0gKRl4SNMYsH4=;
+ b=8EGNFVUu1zxUBJISJhI+6yWZfX3jttM89wL70ab+7ywSjFj4hgIzcic250uTHyIsaZCD1hYpE
+ eCHJAlV+ONTAFGsivyVonE5+p82X7kTHRsUaCrbhpVY83WUdkQLnvYF
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-Move the remaining GHES CPER status-processing and error-status pool
-helpers from ghes.c into ghes_cper.c. Replace the local processing entry
-point with a wrapper that supplies the device, source descriptor, and
-notification context to the shared implementation.
+Add a firmware-first CPER provider that reuses the shared
+GHES helpers, wire it into the RAS Kconfig/Makefile and
+document it in the admin guide.
 
-Export the pool and notifier interfaces needed by other firmware-first
-providers. Provide the architecture memory-error fallback required when the
-helper is built without ACPI APEI.
+Update MAINTAINERS now that the driver exists.
 
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c      | 482 +---------------------------------------
- drivers/acpi/apei/ghes_cper.c | 503 ++++++++++++++++++++++++++++++++++++++++++
- include/acpi/ghes_cper.h      |  20 ++
- 3 files changed, 525 insertions(+), 480 deletions(-)
+ Documentation/admin-guide/RAS/main.rst |  15 ++
+ MAINTAINERS                            |   1 +
+ drivers/Makefile                       |   1 +
+ drivers/acpi/Kconfig                   |   5 +
+ drivers/acpi/acpi_extlog.c             |   7 +-
+ drivers/acpi/apei/Kconfig              |   1 +
+ drivers/acpi/apei/Makefile             |   1 -
+ drivers/acpi/apei/ghes.c               |   9 +-
+ drivers/acpi/apei/ghes_cper.c          |  46 +++--
+ drivers/pci/pcie/aer.c                 |   4 +-
+ drivers/ras/Kconfig                    |  13 ++
+ drivers/ras/Makefile                   |   1 +
+ drivers/ras/cper-esource.c             | 356 +++++++++++++++++++++++++++++++++
+ include/acpi/ghes_cper.h               |  23 ++-
+ include/cxl/event.h                    |   2 +-
+ 15 files changed, 456 insertions(+), 29 deletions(-)
 
+diff --git a/Documentation/admin-guide/RAS/main.rst b/Documentation/admin-guide/RAS/main.rst
+index c1040e5a5b35..b75c27f1e3c1 100644
+--- a/Documentation/admin-guide/RAS/main.rst
++++ b/Documentation/admin-guide/RAS/main.rst
+@@ -205,6 +205,21 @@ Architecture (MCA)\ [#f3]_.
+ .. [#f3] For more details about the Machine Check Architecture (MCA),
+   please read Documentation/arch/x86/x86_64/machinecheck.rst at the Kernel tree.
+ 
++Firmware-first CPER providers
++-----------------------------
++
++Some systems expose Common Platform Error Record (CPER) data through
++platform firmware, with the error source described in DeviceTree.
++Enable ``CONFIG_RAS_CPER_ESOURCE`` to support those providers. The
++current in-tree binding is
++``Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml``.
++
++The DeviceTree node describes the firmware-owned status buffer and ack
++buffer used to exchange CPER data with the OS. The driver reuses the
++shared GHES CPER handling helpers, so parsing, logging, notifier
++delivery, and memory failure handling follow the same paths as ACPI
++GHES whether the error source is described by ACPI or DeviceTree.
++
+ EDAC - Error Detection And Correction
+ *************************************
+ 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 8be23ad6d2c0..7426c0406ace 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23405,6 +23405,7 @@ RAS ERROR STATUS
+ M:	Ahmed Tiba <ahmed.tiba@arm.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml
++F:	drivers/ras/cper-esource.c
+ 
+ RAS INFRASTRUCTURE
+ M:	Tony Luck <tony.luck@intel.com>
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 27a664cb45ea..1a62b5aa718c 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -32,6 +32,7 @@ obj-y				+= char/ipmi/
+ 
+ obj-$(CONFIG_ACPI)		+= acpi/
+ obj-$(CONFIG_GHES_CPER_HELPERS)	+= acpi/apei/ghes_cper.o
++obj-$(CONFIG_GHES_CPER_PCIEAER_HELPERS) += acpi/apei/ghes_helpers.o
+ 
+ # PnP must come after ACPI since it will eventually need to check if acpi
+ # was used and do nothing if so
+diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
+index 3cec674cf788..1687b819bdff 100644
+--- a/drivers/acpi/Kconfig
++++ b/drivers/acpi/Kconfig
+@@ -8,8 +8,13 @@ config ARCH_SUPPORTS_ACPI
+ 
+ config GHES_CPER_HELPERS
+ 	bool
++	select GENERIC_ALLOCATOR
+ 	select UEFI_CPER
+ 
++config GHES_CPER_PCIEAER_HELPERS
++	bool
++	depends on PCIEAER
++
+ menuconfig ACPI
+ 	bool "ACPI (Advanced Configuration and Power Interface) Support"
+ 	depends on ARCH_SUPPORTS_ACPI
+diff --git a/drivers/acpi/acpi_extlog.c b/drivers/acpi/acpi_extlog.c
+index bf5f7b1a9aea..27c32f7b1f08 100644
+--- a/drivers/acpi/acpi_extlog.c
++++ b/drivers/acpi/acpi_extlog.c
+@@ -235,9 +235,10 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
+ 			struct cxl_cper_sec_prot_err *prot_err =
+ 				acpi_hest_get_payload(gdata);
+ 
+-			cxl_cper_post_prot_err(prot_err,
+-					       gdata->error_severity,
+-					       gdata->error_data_length);
++			if (IS_ENABLED(CONFIG_ACPI_APEI_PCIEAER))
++				cxl_cper_post_prot_err(prot_err,
++						       gdata->error_severity,
++						       gdata->error_data_length);
+ 		} else if (guid_equal(sec_type, &CPER_SEC_PCIE)) {
+ 			struct cper_sec_pcie *pcie_err = acpi_hest_get_payload(gdata);
+ 
+diff --git a/drivers/acpi/apei/Kconfig b/drivers/acpi/apei/Kconfig
+index ddb62638eb02..3a858b10f14c 100644
+--- a/drivers/acpi/apei/Kconfig
++++ b/drivers/acpi/apei/Kconfig
+@@ -38,6 +38,7 @@ config ACPI_APEI_GHES
+ config ACPI_APEI_PCIEAER
+ 	bool "APEI PCIe AER logging/recovering support"
+ 	depends on ACPI_APEI && PCIEAER
++	select GHES_CPER_PCIEAER_HELPERS
+ 	help
+ 	  PCIe AER errors may be reported via APEI firmware first mode.
+ 	  Turn on this option to enable the corresponding support.
+diff --git a/drivers/acpi/apei/Makefile b/drivers/acpi/apei/Makefile
+index 66588d6be56f..378863dfec77 100644
+--- a/drivers/acpi/apei/Makefile
++++ b/drivers/acpi/apei/Makefile
+@@ -5,7 +5,6 @@ obj-$(CONFIG_ACPI_APEI_GHES)	+= ghes.o
+ ifeq ($(CONFIG_COMPILE_TEST)_$(CONFIG_CC_IS_CLANG)_$(call clang-min-version, 180000),y_y_)
+ KASAN_SANITIZE_ghes.o := n
+ endif
+-obj-$(CONFIG_ACPI_APEI_PCIEAER)	+= ghes_helpers.o
+ obj-$(CONFIG_ACPI_APEI_EINJ)	+= einj.o
+ einj-y				:= einj-core.o
+ einj-$(CONFIG_ACPI_APEI_EINJ_CXL) += einj-cxl.o
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 7b460d6fa0d2..3a3a864ac5f6 100644
+index 3a3a864ac5f6..6833edd819de 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -67,8 +67,6 @@
- #define FIX_APEI_GHES_SDEI_CRITICAL	__end_of_fixed_addresses
- #endif
- 
--static ATOMIC_NOTIFIER_HEAD(ghes_report_chain);
--
- /*
-  * This driver isn't really modular, however for the time being,
-  * continuing to use module_param is the easiest way to remain
-@@ -113,487 +111,11 @@ static DEFINE_MUTEX(ghes_devs_mutex);
-  */
- static DEFINE_SPINLOCK(ghes_notify_lock_irq);
- 
--struct gen_pool *ghes_estatus_pool;
--static DEFINE_MUTEX(ghes_estatus_pool_lock);
--
--int ghes_estatus_pool_init(unsigned int num_ghes)
--{
--	unsigned long addr, len;
--	int rc;
--
--	len = GHES_ESTATUS_CACHE_AVG_SIZE * GHES_ESTATUS_CACHE_ALLOCED_MAX;
--	len += (num_ghes * GHES_ESOURCE_PREALLOC_MAX_SIZE);
--
--	mutex_lock(&ghes_estatus_pool_lock);
--
--	if (!ghes_estatus_pool) {
--		ghes_estatus_pool = gen_pool_create(GHES_ESTATUS_POOL_MIN_ALLOC_ORDER, -1);
--		if (!ghes_estatus_pool) {
--			rc = -ENOMEM;
--			goto out_unlock;
--		}
--	}
--
--	addr = (unsigned long)vmalloc(PAGE_ALIGN(len));
--	if (!addr) {
--		rc = -ENOMEM;
--		goto err_pool_alloc;
--	}
--
--	rc = gen_pool_add(ghes_estatus_pool, addr, PAGE_ALIGN(len), -1);
--	if (rc)
--		goto err_pool_add;
--
--	mutex_unlock(&ghes_estatus_pool_lock);
--	return 0;
--
--err_pool_add:
--	vfree((void *)addr);
--
--err_pool_alloc:
--	if (!gen_pool_avail(ghes_estatus_pool) &&
--	    !gen_pool_size(ghes_estatus_pool)) {
--		gen_pool_destroy(ghes_estatus_pool);
--		ghes_estatus_pool = NULL;
--	}
--out_unlock:
--	mutex_unlock(&ghes_estatus_pool_lock);
--	return rc;
--}
--
--/**
-- * ghes_estatus_pool_region_free - free previously allocated memory
-- *				   from the ghes_estatus_pool.
-- * @addr: address of memory to free.
-- * @size: size of memory to free.
-- *
-- * Returns none.
-- */
--void ghes_estatus_pool_region_free(unsigned long addr, u32 size)
--{
--	gen_pool_free(ghes_estatus_pool, addr, size);
--}
--EXPORT_SYMBOL_GPL(ghes_estatus_pool_region_free);
--
--static inline int ghes_severity(int severity)
--{
--	switch (severity) {
--	case CPER_SEV_INFORMATIONAL:
--		return GHES_SEV_NO;
--	case CPER_SEV_CORRECTED:
--		return GHES_SEV_CORRECTED;
--	case CPER_SEV_RECOVERABLE:
--		return GHES_SEV_RECOVERABLE;
--	case CPER_SEV_FATAL:
--		return GHES_SEV_PANIC;
--	default:
--		/* Unknown, go panic */
--		return GHES_SEV_PANIC;
--	}
--}
--
--
--/**
-- * struct ghes_task_work - for synchronous RAS event
-- *
-- * @twork:                callback_head for task work
-- * @pfn:                  page frame number of corrupted page
-- * @flags:                work control flags
-- *
-- * Structure to pass task work to be handled before
-- * returning to user-space via task_work_add().
-- */
--struct ghes_task_work {
--	struct callback_head twork;
--	u64 pfn;
--	int flags;
--};
--
--static void memory_failure_cb(struct callback_head *twork)
--{
--	struct ghes_task_work *twcb = container_of(twork, struct ghes_task_work, twork);
--	int ret;
--
--	ret = memory_failure(twcb->pfn, twcb->flags);
--	if (!ret || ret == -EHWPOISON || ret == -EOPNOTSUPP)
--		goto out;
--
--	pr_err("%#llx: Sending SIGBUS to %s:%d due to hardware memory corruption\n",
--			twcb->pfn, current->comm, task_pid_nr(current));
--	force_sig(SIGBUS);
--
--out:
--	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
--}
--
--static bool ghes_do_memory_failure(u64 physical_addr, int flags)
--{
--	struct ghes_task_work *twcb;
--	unsigned long pfn;
--
--	if (!IS_ENABLED(CONFIG_ACPI_APEI_MEMORY_FAILURE))
--		return false;
--
--	pfn = PHYS_PFN(physical_addr);
--
--	if (flags == MF_ACTION_REQUIRED && current->mm) {
--		twcb = (void *)gen_pool_alloc(ghes_estatus_pool, sizeof(*twcb));
--		if (!twcb)
--			return false;
--
--		twcb->pfn = pfn;
--		twcb->flags = flags;
--		init_task_work(&twcb->twork, memory_failure_cb);
--		task_work_add(current, &twcb->twork, TWA_RESUME);
--		return true;
--	}
--
--	memory_failure_queue(pfn, flags);
--	return true;
--}
--
--static bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
--				       int sev, bool sync)
--{
--	int flags = -1;
--	int sec_sev = ghes_severity(gdata->error_severity);
--	struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
--
--	if (!(mem_err->validation_bits & CPER_MEM_VALID_PA))
--		return false;
--
--	/* iff following two events can be handled properly by now */
--	if (sec_sev == GHES_SEV_CORRECTED &&
--	    (gdata->flags & CPER_SEC_ERROR_THRESHOLD_EXCEEDED))
--		flags = MF_SOFT_OFFLINE;
--	if (sev == GHES_SEV_RECOVERABLE && sec_sev == GHES_SEV_RECOVERABLE)
--		flags = sync ? MF_ACTION_REQUIRED : 0;
--
--	if (flags != -1)
--		return ghes_do_memory_failure(mem_err->physical_addr, flags);
--
--	return false;
--}
--
--static bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
--				     int sev, bool sync)
--{
--	struct cper_sec_proc_arm *err = acpi_hest_get_payload(gdata);
--	int flags = sync ? MF_ACTION_REQUIRED : 0;
--	int length = gdata->error_data_length;
--	char error_type[120];
--	bool queued = false;
--	int sec_sev, i;
--	char *p;
--
--	sec_sev = ghes_severity(gdata->error_severity);
--	if (length >= sizeof(*err)) {
--		log_arm_hw_error(err, sec_sev);
--	} else {
--		pr_warn(FW_BUG "arm error length: %d\n", length);
--		pr_warn(FW_BUG "length is too small\n");
--		pr_warn(FW_BUG "firmware-generated error record is incorrect\n");
--		return false;
--	}
--
--	if (sev != GHES_SEV_RECOVERABLE || sec_sev != GHES_SEV_RECOVERABLE)
--		return false;
--
--	p = (char *)(err + 1);
--	length -= sizeof(*err);
--
--	for (i = 0; i < err->err_info_num; i++) {
--		struct cper_arm_err_info *err_info;
--		bool is_cache, has_pa;
--
--		/* Ensure we have enough data for the error info header */
--		if (length < sizeof(*err_info))
--			break;
--
--		err_info = (struct cper_arm_err_info *)p;
--
--		/* Validate the claimed length before using it */
--		length -= err_info->length;
--		if (length < 0)
--			break;
--
--		is_cache = err_info->type & CPER_ARM_CACHE_ERROR;
--		has_pa = (err_info->validation_bits & CPER_ARM_INFO_VALID_PHYSICAL_ADDR);
--
--		/*
--		 * The field (err_info->error_info & BIT(26)) is fixed to set to
--		 * 1 in some old firmware of HiSilicon Kunpeng920. We assume that
--		 * firmware won't mix corrected errors in an uncorrected section,
--		 * and don't filter out 'corrected' error here.
--		 */
--		if (is_cache && has_pa) {
--			queued |= ghes_do_memory_failure(err_info->physical_fault_addr, flags);
--			p += err_info->length;
--			continue;
--		}
--
--		cper_bits_to_str(error_type, sizeof(error_type),
--				 FIELD_GET(CPER_ARM_ERR_TYPE_MASK, err_info->type),
--				 cper_proc_error_type_strs,
--				 ARRAY_SIZE(cper_proc_error_type_strs));
--
--		pr_warn_ratelimited(FW_WARN GHES_PFX
--				    "Unhandled processor error type 0x%02x: %s%s\n",
--				    err_info->type, error_type,
--				    (err_info->type & ~CPER_ARM_ERR_TYPE_MASK) ? " with reserved bit(s)" : "");
--		p += err_info->length;
--	}
--
--	return queued;
--}
--
--/*
-- * PCIe AER errors need to be sent to the AER driver for reporting and
-- * recovery. The GHES severities map to the following AER severities and
-- * require the following handling:
-- *
-- * GHES_SEV_CORRECTABLE -> AER_CORRECTABLE
-- *     These need to be reported by the AER driver but no recovery is
-- *     necessary.
-- * GHES_SEV_RECOVERABLE -> AER_NONFATAL
-- * GHES_SEV_RECOVERABLE && CPER_SEC_RESET -> AER_FATAL
-- *     These both need to be reported and recovered from by the AER driver.
-- * GHES_SEV_PANIC does not make it to this handling since the kernel must
-- *     panic.
-- */
--static void ghes_handle_aer(struct acpi_hest_generic_data *gdata)
--{
--#ifdef CONFIG_ACPI_APEI_PCIEAER
--	struct cper_sec_pcie *pcie_err = acpi_hest_get_payload(gdata);
--
--	if (gdata->error_data_length < sizeof(*pcie_err))
--		return;
--
--	if (pcie_err->validation_bits & CPER_PCIE_VALID_DEVICE_ID &&
--	    pcie_err->validation_bits & CPER_PCIE_VALID_AER_INFO) {
--		struct aer_capability_regs *aer_info;
--		unsigned int devfn;
--		int aer_severity;
--
--		devfn = PCI_DEVFN(pcie_err->device_id.device,
--				  pcie_err->device_id.function);
--		aer_severity = cper_severity_to_aer(gdata->error_severity);
--
--		/*
--		 * If firmware reset the component to contain
--		 * the error, we must reinitialize it before
--		 * use, so treat it as a fatal AER error.
--		 */
--		if (gdata->flags & CPER_SEC_RESET)
--			aer_severity = AER_FATAL;
--
--		aer_info = (void *)gen_pool_alloc(ghes_estatus_pool,
--						  sizeof(struct aer_capability_regs));
--		if (!aer_info)
--			return;
--
--		aer_cap_regs_unpack(aer_info, pcie_err->aer_info, sizeof(pcie_err->aer_info));
--
--		aer_recover_queue(pcie_err->device_id.segment,
--				  pcie_err->device_id.bus,
--				  devfn, aer_severity, aer_info);
--	}
--#endif
--}
--
--static void ghes_log_hwerr(int sev, guid_t *sec_type)
--{
--	if (sev != GHES_SEV_RECOVERABLE)
--		return;
--
--	if (guid_equal(sec_type, &CPER_SEC_PROC_ARM) ||
--	    guid_equal(sec_type, &CPER_SEC_PROC_GENERIC) ||
--	    guid_equal(sec_type, &CPER_SEC_PROC_IA)) {
--		hwerr_log_error_type(HWERR_RECOV_CPU);
--		return;
--	}
--
--	if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR) ||
--	    guid_equal(sec_type, &CPER_SEC_CXL_GEN_MEDIA_GUID) ||
--	    guid_equal(sec_type, &CPER_SEC_CXL_DRAM_GUID) ||
--	    guid_equal(sec_type, &CPER_SEC_CXL_MEM_MODULE_GUID)) {
--		hwerr_log_error_type(HWERR_RECOV_CXL);
--		return;
--	}
--
--	if (guid_equal(sec_type, &CPER_SEC_PCIE) ||
--	    guid_equal(sec_type, &CPER_SEC_PCI_X_BUS)) {
--		hwerr_log_error_type(HWERR_RECOV_PCI);
--		return;
--	}
--
--	if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
--		hwerr_log_error_type(HWERR_RECOV_MEMORY);
--		return;
--	}
--
--	hwerr_log_error_type(HWERR_RECOV_OTHERS);
--}
--
--/*
-- * The fields from "extended" on are absent from the 73-byte UEFI 2.1/2.2
-- * layout that older firmware still emits. Return the length needed for the
-- * fields the validation bits claim, so over-claiming is rejected without
-- * rejecting an honest short record.
-- */
--static u32 ghes_mem_err_min_len(u64 validation_bits)
--{
--	u32 len = sizeof(struct cper_sec_mem_err_old);
--
--	if (validation_bits & (CPER_MEM_VALID_ROW_EXT | CPER_MEM_VALID_CHIP_ID))
--		len = offsetof(struct cper_sec_mem_err, rank);
--	if (validation_bits & CPER_MEM_VALID_RANK_NUMBER)
--		len = offsetof(struct cper_sec_mem_err, mem_array_handle);
--	if (validation_bits & CPER_MEM_VALID_CARD_HANDLE)
--		len = offsetof(struct cper_sec_mem_err, mem_dev_handle);
--	if (validation_bits & CPER_MEM_VALID_MODULE_HANDLE)
--		len = sizeof(struct cper_sec_mem_err);
--
--	return len;
--}
--
+@@ -114,8 +114,15 @@ static DEFINE_SPINLOCK(ghes_notify_lock_irq);
  static void ghes_do_proc(struct ghes *ghes,
  			 const struct acpi_hest_generic_status *estatus)
  {
--	int sev, sec_sev;
--	struct acpi_hest_generic_data *gdata;
--	guid_t *sec_type;
--	const guid_t *fru_id = &guid_null;
--	char *fru_text = "";
--	bool queued = false;
--	bool sync = is_hest_sync_notify(ghes);
--
--	sev = ghes_severity(estatus->error_severity);
--	apei_estatus_for_each_section(estatus, gdata) {
--		sec_type = (guid_t *)gdata->section_type;
--		sec_sev = ghes_severity(gdata->error_severity);
--		fru_id = &guid_null;
--		fru_text = "";
--
--		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
--			fru_id = (guid_t *)gdata->fru_id;
--
--		if (gdata->validation_bits & CPER_SEC_VALID_FRU_TEXT)
--			fru_text = gdata->fru_text;
--
--		ghes_log_hwerr(sev, sec_type);
--		if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
--			struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
--
--			/*
--			 * Check once for all three consumers below. The 73-byte
--			 * UEFI 2.1/2.2 layout is the floor, matching
--			 * cper_estatus_print_section() and making
--			 * validation_bits safe to read.
--			 */
--			if (gdata->error_data_length <
--			    sizeof(struct cper_sec_mem_err_old))
--				continue;
--
--			/* Then require what the claimed fields actually need. */
--			if (gdata->error_data_length <
--			    ghes_mem_err_min_len(mem_err->validation_bits)) {
--				pr_warn_ratelimited(FW_WARN GHES_PFX
--						    "memory error section too small (%u) for the fields it claims\n",
--						    gdata->error_data_length);
--				continue;
--			}
--
--			atomic_notifier_call_chain(&ghes_report_chain, sev, mem_err);
--
--			arch_apei_report_mem_error(sev, mem_err);
--			queued |= ghes_handle_memory_failure(gdata, sev, sync);
--		} else if (guid_equal(sec_type, &CPER_SEC_PCIE)) {
--			ghes_handle_aer(gdata);
--		} else if (guid_equal(sec_type, &CPER_SEC_PROC_ARM)) {
--			queued |= ghes_handle_arm_hw_error(gdata, sev, sync);
--		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
--			struct cxl_cper_sec_prot_err *prot_err = acpi_hest_get_payload(gdata);
--
--			cxl_cper_post_prot_err(prot_err, gdata->error_severity,
--					       gdata->error_data_length);
--		} else if (guid_equal(sec_type, &CPER_SEC_CXL_GEN_MEDIA_GUID)) {
--			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
--
--			cxl_cper_post_event(CXL_CPER_EVENT_GEN_MEDIA, rec,
--					    gdata->error_data_length);
--		} else if (guid_equal(sec_type, &CPER_SEC_CXL_DRAM_GUID)) {
--			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
--
--			cxl_cper_post_event(CXL_CPER_EVENT_DRAM, rec,
--					    gdata->error_data_length);
--		} else if (guid_equal(sec_type, &CPER_SEC_CXL_MEM_MODULE_GUID)) {
--			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
--
--			cxl_cper_post_event(CXL_CPER_EVENT_MEM_MODULE, rec,
--					    gdata->error_data_length);
--		} else {
--			void *err = acpi_hest_get_payload(gdata);
--
--			ghes_defer_non_standard_event(gdata, sev);
--			log_non_standard_event(sec_type, fru_id, fru_text,
--					       sec_sev, err,
--					       gdata->error_data_length);
--		}
--	}
--
--	/*
--	 * If no memory failure work is queued for abnormal synchronous
--	 * errors, do a force kill.
--	 */
--	if (sync && !queued) {
--		dev_err(ghes->dev,
--			HW_ERR GHES_PFX "%s:%d: synchronous unrecoverable error (SIGBUS)\n",
--			current->comm, task_pid_nr(current));
--		force_sig(SIGBUS);
--	}
--}
--
--static void __ghes_print_estatus(const char *pfx,
--				 const struct acpi_hest_generic *generic,
--				 const struct acpi_hest_generic_status *estatus)
--{
--	static atomic_t seqno;
--	unsigned int curr_seqno;
--	char pfx_seq[64];
--
--	if (pfx == NULL) {
--		if (ghes_severity(estatus->error_severity) <=
--		    GHES_SEV_CORRECTED)
--			pfx = KERN_WARNING;
--		else
--			pfx = KERN_ERR;
--	}
--	curr_seqno = atomic_inc_return(&seqno);
--	snprintf(pfx_seq, sizeof(pfx_seq), "%s{%u}" HW_ERR, pfx, curr_seqno);
--	printk("%s""Hardware error from APEI Generic Hardware Error Source: %d\n",
--	       pfx_seq, generic->header.source_id);
--	cper_estatus_print(pfx_seq, estatus);
--}
--
--static int ghes_print_estatus(const char *pfx,
--			      const struct acpi_hest_generic *generic,
--			      const struct acpi_hest_generic_status *estatus)
--{
--	/* Not more than 2 messages every 5 seconds */
--	static DEFINE_RATELIMIT_STATE(ratelimit_corrected, 5*HZ, 2);
--	static DEFINE_RATELIMIT_STATE(ratelimit_uncorrected, 5*HZ, 2);
--	struct ratelimit_state *ratelimit;
--
--	if (ghes_severity(estatus->error_severity) <= GHES_SEV_CORRECTED)
--		ratelimit = &ratelimit_corrected;
--	else
--		ratelimit = &ratelimit_uncorrected;
--	if (__ratelimit(ratelimit)) {
--		__ghes_print_estatus(pfx, generic, estatus);
--		return 1;
--	}
--	return 0;
-+	ghes_cper_handle_status(ghes->dev, ghes->generic,
-+				estatus, is_hest_sync_notify(ghes));
++	unsigned int recovery = 0;
++
++	if (IS_ENABLED(CONFIG_ACPI_APEI_MEMORY_FAILURE))
++		recovery |= GHES_CPER_RECOVER_MEMORY;
++	if (IS_ENABLED(CONFIG_ACPI_APEI_PCIEAER))
++		recovery |= GHES_CPER_RECOVER_PCIE;
++
+ 	ghes_cper_handle_status(ghes->dev, ghes->generic,
+-				estatus, is_hest_sync_notify(ghes));
++				estatus, is_hest_sync_notify(ghes), recovery);
  }
  
  static void __ghes_panic(struct ghes *ghes,
 diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
-index 2037046d9be8..bceac27ac274 100644
+index bceac27ac274..330150f43f5e 100644
 --- a/drivers/acpi/apei/ghes_cper.c
 +++ b/drivers/acpi/apei/ghes_cper.c
-@@ -13,7 +13,9 @@
-  */
- 
- #include <linux/aer.h>
-+#include <linux/bitfield.h>
- #include <linux/cleanup.h>
-+#include <linux/device.h>
- #include <linux/err.h>
- #include <linux/genalloc.h>
- #include <linux/io.h>
-@@ -21,11 +23,20 @@
- #include <linux/kernel.h>
- #include <linux/math64.h>
- #include <linux/mm.h>
-+#include <linux/mutex.h>
-+#include <linux/string.h>
-+#include <linux/uuid.h>
-+#include <linux/sched/signal.h>
-+#include <linux/task_work.h>
- #include <linux/notifier.h>
-+#include <linux/ras.h>
-+#include <ras/ras_event.h>
- #include <linux/ratelimit.h>
- #include <linux/rcupdate.h>
- #include <linux/sched/clock.h>
- #include <linux/slab.h>
-+#include <linux/vmcore_info.h>
-+#include <linux/vmalloc.h>
- 
- #include <acpi/apei.h>
+@@ -42,8 +42,10 @@
  #include <acpi/acpi_io.h>
-@@ -36,9 +47,500 @@
+ #include <acpi/ghes_cper.h>
+ 
++#ifdef CONFIG_ACPI_APEI
+ #include <asm/fixmap.h>
+ #include <asm/tlbflush.h>
++#endif
  
  #include "apei-internal.h"
  
-+ATOMIC_NOTIFIER_HEAD(ghes_report_chain);
-+
-+#ifndef CONFIG_ACPI_APEI
-+void __weak arch_apei_report_mem_error(int sev, struct cper_sec_mem_err *mem_err) { }
-+#endif
-+
- static struct ghes_estatus_cache __rcu *ghes_estatus_caches[GHES_ESTATUS_CACHES_SIZE];
- static atomic_t ghes_estatus_cache_alloced;
+@@ -169,12 +171,12 @@ static void memory_failure_cb(struct callback_head *twork)
+ 	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
+ }
  
-+struct gen_pool *ghes_estatus_pool;
-+static DEFINE_MUTEX(ghes_estatus_pool_lock);
+-static bool ghes_do_memory_failure(u64 physical_addr, int flags)
++static bool ghes_do_memory_failure(u64 physical_addr, int flags, bool recover)
+ {
+ 	struct ghes_task_work *twcb;
+ 	unsigned long pfn;
+ 
+-	if (!IS_ENABLED(CONFIG_ACPI_APEI_MEMORY_FAILURE))
++	if (!IS_ENABLED(CONFIG_MEMORY_FAILURE) || !recover)
+ 		return false;
+ 
+ 	pfn = PHYS_PFN(physical_addr);
+@@ -196,7 +198,7 @@ static bool ghes_do_memory_failure(u64 physical_addr, int flags)
+ }
+ 
+ bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
+-				int sev, bool sync)
++				int sev, bool sync, bool recover)
+ {
+ 	int flags = -1;
+ 	int sec_sev = ghes_severity(gdata->error_severity);
+@@ -213,13 +215,14 @@ bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
+ 		flags = sync ? MF_ACTION_REQUIRED : 0;
+ 
+ 	if (flags != -1)
+-		return ghes_do_memory_failure(mem_err->physical_addr, flags);
++		return ghes_do_memory_failure(mem_err->physical_addr, flags,
++					      recover);
+ 
+ 	return false;
+ }
+ 
+ bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
+-			      int sev, bool sync)
++			      int sev, bool sync, bool recover)
+ {
+ 	struct cper_sec_proc_arm *err = acpi_hest_get_payload(gdata);
+ 	int flags = sync ? MF_ACTION_REQUIRED : 0;
+@@ -270,7 +273,8 @@ bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
+ 		 * and don't filter out 'corrected' error here.
+ 		 */
+ 		if (is_cache && has_pa) {
+-			queued |= ghes_do_memory_failure(err_info->physical_fault_addr, flags);
++			queued |= ghes_do_memory_failure(err_info->physical_fault_addr,
++						 flags, recover);
+ 			p += err_info->length;
+ 			continue;
+ 		}
+@@ -304,11 +308,14 @@ bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
+  * GHES_SEV_PANIC does not make it to this handling since the kernel must
+  *     panic.
+  */
+-void ghes_handle_aer(struct acpi_hest_generic_data *gdata)
++void ghes_handle_aer(struct acpi_hest_generic_data *gdata, bool recover)
+ {
+-#ifdef CONFIG_ACPI_APEI_PCIEAER
++#ifdef CONFIG_GHES_CPER_PCIEAER_HELPERS
+ 	struct cper_sec_pcie *pcie_err = acpi_hest_get_payload(gdata);
+ 
++	if (!recover)
++		return;
 +
-+int ghes_estatus_pool_init(unsigned int num_ghes)
-+{
-+	unsigned long addr, len;
-+	int rc;
+ 	if (gdata->error_data_length < sizeof(*pcie_err))
+ 		return;
+ 
+@@ -403,7 +410,7 @@ static u32 ghes_mem_err_min_len(u64 validation_bits)
+ void ghes_cper_handle_status(struct device *dev,
+ 			     const struct acpi_hest_generic *generic,
+ 			     const struct acpi_hest_generic_status *estatus,
+-			     bool sync)
++			     bool sync, unsigned int recovery)
+ {
+ 	int sev, sec_sev;
+ 	struct acpi_hest_generic_data *gdata;
+@@ -451,16 +458,23 @@ void ghes_cper_handle_status(struct device *dev,
+ 			atomic_notifier_call_chain(&ghes_report_chain, sev, mem_err);
+ 
+ 			arch_apei_report_mem_error(sev, mem_err);
+-			queued |= ghes_handle_memory_failure(gdata, sev, sync);
++			queued |= ghes_handle_memory_failure(gdata, sev, sync,
++						     recovery & GHES_CPER_RECOVER_MEMORY);
+ 		} else if (guid_equal(sec_type, &CPER_SEC_PCIE)) {
+-			ghes_handle_aer(gdata);
++			ghes_handle_aer(gdata,
++					recovery & GHES_CPER_RECOVER_PCIE);
+ 		} else if (guid_equal(sec_type, &CPER_SEC_PROC_ARM)) {
+-			queued |= ghes_handle_arm_hw_error(gdata, sev, sync);
++			queued |= ghes_handle_arm_hw_error(gdata, sev, sync,
++						   recovery & GHES_CPER_RECOVER_MEMORY);
+ 		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
+-			struct cxl_cper_sec_prot_err *prot_err = acpi_hest_get_payload(gdata);
++			if (recovery & GHES_CPER_RECOVER_PCIE) {
++				struct cxl_cper_sec_prot_err *prot_err;
+ 
+-			cxl_cper_post_prot_err(prot_err, gdata->error_severity,
+-					       gdata->error_data_length);
++				prot_err = acpi_hest_get_payload(gdata);
++				cxl_cper_post_prot_err(prot_err,
++						       gdata->error_severity,
++						       gdata->error_data_length);
++			}
+ 		} else if (guid_equal(sec_type, &CPER_SEC_CXL_GEN_MEDIA_GUID)) {
+ 			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
+ 
+@@ -868,7 +882,7 @@ struct work_struct *cxl_cper_prot_err_work;
+ void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
+ 			    int severity, u32 len)
+ {
+-#ifdef CONFIG_ACPI_APEI_PCIEAER
++#ifdef CONFIG_GHES_CPER_PCIEAER_HELPERS
+ 	struct cxl_cper_prot_err_work_data wd;
+ 
+ 	if (cxl_cper_sec_prot_err_valid(prot_err, len))
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index 8708ca3257bb..ee41fd43e5fc 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -1014,7 +1014,7 @@ void aer_print_error(struct aer_err_info *info, int i)
+ 	}
+ }
+ 
+-#ifdef CONFIG_ACPI_APEI_PCIEAER
++#ifdef CONFIG_GHES_CPER_PCIEAER_HELPERS
+ int cper_severity_to_aer(int cper_severity)
+ {
+ 	switch (cper_severity) {
+@@ -1343,7 +1343,7 @@ static void handle_error_source(struct pci_dev *dev, struct aer_err_info *info)
+ 	pci_aer_handle_error(dev, info);
+ }
+ 
+-#ifdef CONFIG_ACPI_APEI_PCIEAER
++#ifdef CONFIG_GHES_CPER_PCIEAER_HELPERS
+ 
+ #define AER_RECOVER_RING_SIZE		16
+ 
+diff --git a/drivers/ras/Kconfig b/drivers/ras/Kconfig
+index 070e17639faa..f416b71ea80a 100644
+--- a/drivers/ras/Kconfig
++++ b/drivers/ras/Kconfig
+@@ -56,6 +56,19 @@ config RAS_CEC_DEBUG
+ 
+ source "drivers/ras/amd/atl/Kconfig"
+ 
++config RAS_CPER_ESOURCE
++	bool "Firmware-first CPER error source block provider"
++	select GHES_CPER_HELPERS
++	select GHES_CPER_PCIEAER_HELPERS if PCIEAER
++	depends on OF_RESERVED_MEM && !CPU_BIG_ENDIAN
++	help
++	  Enable support for firmware-first Common Platform Error Record
++	  (CPER) error source block providers. The current in-tree user is
++	  described by the arm,ras-cper DeviceTree binding. The driver
++	  reuses the existing GHES CPER helpers so the error processing
++	  matches the ACPI code paths, but it can be built even when ACPI is
++	  disabled.
 +
-+	len = GHES_ESTATUS_CACHE_AVG_SIZE * GHES_ESTATUS_CACHE_ALLOCED_MAX;
-+	len += (num_ghes * GHES_ESOURCE_PREALLOC_MAX_SIZE);
-+
-+	mutex_lock(&ghes_estatus_pool_lock);
-+
-+	if (!ghes_estatus_pool) {
-+		ghes_estatus_pool = gen_pool_create(GHES_ESTATUS_POOL_MIN_ALLOC_ORDER, -1);
-+		if (!ghes_estatus_pool) {
-+			rc = -ENOMEM;
-+			goto out_unlock;
-+		}
-+	}
-+
-+	addr = (unsigned long)vmalloc(PAGE_ALIGN(len));
-+	if (!addr) {
-+		rc = -ENOMEM;
-+		goto err_pool_alloc;
-+	}
-+
-+	rc = gen_pool_add(ghes_estatus_pool, addr, PAGE_ALIGN(len), -1);
-+	if (rc)
-+		goto err_pool_add;
-+
-+	mutex_unlock(&ghes_estatus_pool_lock);
-+	return 0;
-+
-+err_pool_add:
-+	vfree((void *)addr);
-+
-+err_pool_alloc:
-+	if (!gen_pool_avail(ghes_estatus_pool) &&
-+	    !gen_pool_size(ghes_estatus_pool)) {
-+		gen_pool_destroy(ghes_estatus_pool);
-+		ghes_estatus_pool = NULL;
-+	}
-+out_unlock:
-+	mutex_unlock(&ghes_estatus_pool_lock);
-+	return rc;
-+}
-+EXPORT_SYMBOL_GPL(ghes_estatus_pool_init);
-+
-+/**
-+ * ghes_estatus_pool_region_free - free previously allocated memory
-+ *				   from the ghes_estatus_pool.
-+ * @addr: address of memory to free.
-+ * @size: size of memory to free.
+ config RAS_FMPM
+ 	tristate "FRU Memory Poison Manager"
+ 	default m
+diff --git a/drivers/ras/Makefile b/drivers/ras/Makefile
+index 11f95d59d397..0de069557f31 100644
+--- a/drivers/ras/Makefile
++++ b/drivers/ras/Makefile
+@@ -2,6 +2,7 @@
+ obj-$(CONFIG_RAS)	+= ras.o
+ obj-$(CONFIG_DEBUG_FS)	+= debugfs.o
+ obj-$(CONFIG_RAS_CEC)	+= cec.o
++obj-$(CONFIG_RAS_CPER_ESOURCE)	+= cper-esource.o
+ 
+ obj-$(CONFIG_RAS_FMPM)	+= amd/fmpm.o
+ obj-y			+= amd/atl/
+diff --git a/drivers/ras/cper-esource.c b/drivers/ras/cper-esource.c
+new file mode 100644
+index 000000000000..221b5f97e335
+--- /dev/null
++++ b/drivers/ras/cper-esource.c
+@@ -0,0 +1,356 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Firmware-first CPER error source provider.
 + *
-+ * Returns none.
++ * This driver shares the GHES CPER helpers so we keep the reporting and
++ * notifier behaviour identical to ACPI GHES.
++ *
++ * Copyright (C) 2026 ARM Ltd.
++ * Author: Ahmed Tiba <ahmed.tiba@arm.com>
 + */
-+void ghes_estatus_pool_region_free(unsigned long addr, u32 size)
-+{
-+	gen_pool_free(ghes_estatus_pool, addr, size);
-+}
-+EXPORT_SYMBOL_GPL(ghes_estatus_pool_region_free);
 +
-+int ghes_severity(int severity)
-+{
-+	switch (severity) {
-+	case CPER_SEV_INFORMATIONAL:
-+		return GHES_SEV_NO;
-+	case CPER_SEV_CORRECTED:
-+		return GHES_SEV_CORRECTED;
-+	case CPER_SEV_RECOVERABLE:
-+		return GHES_SEV_RECOVERABLE;
-+	case CPER_SEV_FATAL:
-+		return GHES_SEV_PANIC;
-+	default:
-+		/* Unknown, go panic */
-+		return GHES_SEV_PANIC;
-+	}
-+}
++#include <linux/bitops.h>
++#include <linux/cper.h>
++#include <linux/device-id/of.h>
++#include <linux/idr.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of_address.h>
++#include <linux/of_reserved_mem.h>
++#include <linux/panic.h>
++#include <linux/platform_device.h>
++#include <linux/slab.h>
 +
-+/**
-+ * struct ghes_task_work - for synchronous RAS event
-+ *
-+ * @twork:                callback_head for task work
-+ * @pfn:                  page frame number of corrupted page
-+ * @flags:                work control flags
-+ *
-+ * Structure to pass task work to be handled before
-+ * returning to user-space via task_work_add().
-+ */
-+struct ghes_task_work {
-+	struct callback_head twork;
-+	u64 pfn;
-+	int flags;
++#include <acpi/ghes.h>
++#include <acpi/ghes_cper.h>
++
++static DEFINE_IDA(cper_esource_source_ids);
++static DEFINE_MUTEX(cper_esource_pool_lock);
++static bool cper_esource_pool_ready;
++
++struct cper_esource_ack {
++	void __iomem *addr;
++	bool present;
 +};
 +
-+static void memory_failure_cb(struct callback_head *twork)
++struct cper_esource {
++	struct device *dev;
++	void __iomem *status;
++	size_t status_len;
++
++	struct cper_esource_ack ack;
++
++	struct acpi_hest_generic generic;
++	struct acpi_hest_generic_status *estatus;
++
++	int irq;
++};
++
++static void __iomem *cper_esource_map_region(struct device *dev,
++					     unsigned int index, size_t *size,
++					     resource_size_t *start)
 +{
-+	struct ghes_task_work *twcb = container_of(twork, struct ghes_task_work, twork);
-+	int ret;
++	resource_size_t resource_len;
++	struct resource res;
++	void __iomem *addr;
 +
-+	ret = memory_failure(twcb->pfn, twcb->flags);
-+	if (!ret || ret == -EHWPOISON || ret == -EOPNOTSUPP)
-+		goto out;
++	if (of_reserved_mem_region_to_resource(dev->of_node, index, &res))
++		return ERR_PTR(dev_err_probe(dev, -EINVAL,
++					     "unable to resolve memory-region %u\n",
++					     index));
 +
-+	pr_err("%#llx: Sending SIGBUS to %s:%d due to hardware memory corruption\n",
-+			twcb->pfn, current->comm, task_pid_nr(current));
-+	force_sig(SIGBUS);
++	resource_len = resource_size(&res);
++	if (!resource_len)
++		return ERR_PTR(dev_err_probe(dev, -EINVAL,
++					     "memory-region %u has zero length\n",
++					     index));
++	if (resource_len > SIZE_MAX)
++		return ERR_PTR(dev_err_probe(dev, -EOVERFLOW,
++					     "memory-region %u is too large\n",
++					     index));
 +
-+out:
-+	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
++	*size = resource_len;
++	if (start)
++		*start = res.start;
++
++	addr = devm_ioremap(dev, res.start, *size);
++	if (!addr)
++		return ERR_PTR(dev_err_probe(dev, -ENOMEM,
++					     "failed to map memory-region %u\n",
++					     index));
++
++	return addr;
 +}
 +
-+static bool ghes_do_memory_failure(u64 physical_addr, int flags)
++static void cper_esource_release_source_id(void *data)
 +{
-+	struct ghes_task_work *twcb;
-+	unsigned long pfn;
++	struct cper_esource *ctx = data;
 +
-+	if (!IS_ENABLED(CONFIG_ACPI_APEI_MEMORY_FAILURE))
-+		return false;
-+
-+	pfn = PHYS_PFN(physical_addr);
-+
-+	if (flags == MF_ACTION_REQUIRED && current->mm) {
-+		twcb = (void *)gen_pool_alloc(ghes_estatus_pool, sizeof(*twcb));
-+		if (!twcb)
-+			return false;
-+
-+		twcb->pfn = pfn;
-+		twcb->flags = flags;
-+		init_task_work(&twcb->twork, memory_failure_cb);
-+		task_work_add(current, &twcb->twork, TWA_RESUME);
-+		return true;
-+	}
-+
-+	memory_failure_queue(pfn, flags);
-+	return true;
++	ida_free(&cper_esource_source_ids, ctx->generic.header.source_id);
 +}
 +
-+bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
-+				int sev, bool sync)
++static int cper_esource_init_pool(void)
 +{
-+	int flags = -1;
-+	int sec_sev = ghes_severity(gdata->error_severity);
-+	struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
++	struct device_node *np;
++	unsigned int count = 0;
++	int rc = 0;
 +
-+	if (!(mem_err->validation_bits & CPER_MEM_VALID_PA))
-+		return false;
++	mutex_lock(&cper_esource_pool_lock);
++	if (cper_esource_pool_ready)
++		goto out_unlock;
 +
-+	/* iff following two events can be handled properly by now */
-+	if (sec_sev == GHES_SEV_CORRECTED &&
-+	    (gdata->flags & CPER_SEC_ERROR_THRESHOLD_EXCEEDED))
-+		flags = MF_SOFT_OFFLINE;
-+	if (sev == GHES_SEV_RECOVERABLE && sec_sev == GHES_SEV_RECOVERABLE)
-+		flags = sync ? MF_ACTION_REQUIRED : 0;
++	for_each_compatible_node(np, NULL, "arm,ras-cper")
++		if (of_device_is_available(np))
++			count++;
 +
-+	if (flags != -1)
-+		return ghes_do_memory_failure(mem_err->physical_addr, flags);
++	rc = ghes_estatus_pool_init(count ?: 1);
++	if (!rc)
++		cper_esource_pool_ready = true;
 +
-+	return false;
++out_unlock:
++	mutex_unlock(&cper_esource_pool_lock);
++	return rc;
 +}
 +
-+bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
-+			      int sev, bool sync)
++static size_t cper_esource_estatus_len(struct acpi_hest_generic_status *estatus)
 +{
-+	struct cper_sec_proc_arm *err = acpi_hest_get_payload(gdata);
-+	int flags = sync ? MF_ACTION_REQUIRED : 0;
-+	int length = gdata->error_data_length;
-+	char error_type[120];
-+	bool queued = false;
-+	int sec_sev, i;
-+	char *p;
-+
-+	sec_sev = ghes_severity(gdata->error_severity);
-+	if (length >= sizeof(*err)) {
-+		log_arm_hw_error(err, sec_sev);
-+	} else {
-+		pr_warn(FW_BUG "arm error length: %d\n", length);
-+		pr_warn(FW_BUG "length is too small\n");
-+		pr_warn(FW_BUG "firmware-generated error record is incorrect\n");
-+		return false;
-+	}
-+
-+	if (sev != GHES_SEV_RECOVERABLE || sec_sev != GHES_SEV_RECOVERABLE)
-+		return false;
-+
-+	p = (char *)(err + 1);
-+	length -= sizeof(*err);
-+
-+	for (i = 0; i < err->err_info_num; i++) {
-+		struct cper_arm_err_info *err_info;
-+		bool is_cache, has_pa;
-+
-+		/* Ensure we have enough data for the error info header */
-+		if (length < sizeof(*err_info))
-+			break;
-+
-+		err_info = (struct cper_arm_err_info *)p;
-+
-+		/* Validate the claimed length before using it */
-+		length -= err_info->length;
-+		if (length < 0)
-+			break;
-+
-+		is_cache = err_info->type & CPER_ARM_CACHE_ERROR;
-+		has_pa = (err_info->validation_bits & CPER_ARM_INFO_VALID_PHYSICAL_ADDR);
-+
-+		/*
-+		 * The field (err_info->error_info & BIT(26)) is fixed to set to
-+		 * 1 in some old firmware of HiSilicon Kunpeng920. We assume that
-+		 * firmware won't mix corrected errors in an uncorrected section,
-+		 * and don't filter out 'corrected' error here.
-+		 */
-+		if (is_cache && has_pa) {
-+			queued |= ghes_do_memory_failure(err_info->physical_fault_addr, flags);
-+			p += err_info->length;
-+			continue;
-+		}
-+
-+		cper_bits_to_str(error_type, sizeof(error_type),
-+				 FIELD_GET(CPER_ARM_ERR_TYPE_MASK, err_info->type),
-+				 cper_proc_error_type_strs,
-+				 ARRAY_SIZE(cper_proc_error_type_strs));
-+
-+		pr_warn_ratelimited(FW_WARN GHES_PFX
-+				    "Unhandled processor error type 0x%02x: %s%s\n",
-+				    err_info->type, error_type,
-+				    (err_info->type & ~CPER_ARM_ERR_TYPE_MASK) ? " with reserved bit(s)" : "");
-+		p += err_info->length;
-+	}
-+
-+	return queued;
-+}
-+
-+/*
-+ * PCIe AER errors need to be sent to the AER driver for reporting and
-+ * recovery. The GHES severities map to the following AER severities and
-+ * require the following handling:
-+ *
-+ * GHES_SEV_CORRECTABLE -> AER_CORRECTABLE
-+ *     These need to be reported by the AER driver but no recovery is
-+ *     necessary.
-+ * GHES_SEV_RECOVERABLE -> AER_NONFATAL
-+ * GHES_SEV_RECOVERABLE && CPER_SEC_RESET -> AER_FATAL
-+ *     These both need to be reported and recovered from by the AER driver.
-+ * GHES_SEV_PANIC does not make it to this handling since the kernel must
-+ *     panic.
-+ */
-+void ghes_handle_aer(struct acpi_hest_generic_data *gdata)
-+{
-+#ifdef CONFIG_ACPI_APEI_PCIEAER
-+	struct cper_sec_pcie *pcie_err = acpi_hest_get_payload(gdata);
-+
-+	if (gdata->error_data_length < sizeof(*pcie_err))
-+		return;
-+
-+	if (pcie_err->validation_bits & CPER_PCIE_VALID_DEVICE_ID &&
-+	    pcie_err->validation_bits & CPER_PCIE_VALID_AER_INFO) {
-+		struct aer_capability_regs *aer_info;
-+		unsigned int devfn;
-+		int aer_severity;
-+
-+		devfn = PCI_DEVFN(pcie_err->device_id.device,
-+				  pcie_err->device_id.function);
-+		aer_severity = cper_severity_to_aer(gdata->error_severity);
-+
-+		/*
-+		 * If firmware reset the component to contain
-+		 * the error, we must reinitialize it before
-+		 * use, so treat it as a fatal AER error.
-+		 */
-+		if (gdata->flags & CPER_SEC_RESET)
-+			aer_severity = AER_FATAL;
-+
-+		aer_info = (void *)gen_pool_alloc(ghes_estatus_pool,
-+						  sizeof(struct aer_capability_regs));
-+		if (!aer_info)
-+			return;
-+
-+		aer_cap_regs_unpack(aer_info, pcie_err->aer_info, sizeof(pcie_err->aer_info));
-+
-+		aer_recover_queue(pcie_err->device_id.segment,
-+				  pcie_err->device_id.bus,
-+				  devfn, aer_severity, aer_info);
-+	}
-+#endif
-+}
-+
-+void ghes_log_hwerr(int sev, guid_t *sec_type)
-+{
-+	if (sev != GHES_SEV_RECOVERABLE)
-+		return;
-+
-+	if (guid_equal(sec_type, &CPER_SEC_PROC_ARM) ||
-+	    guid_equal(sec_type, &CPER_SEC_PROC_GENERIC) ||
-+	    guid_equal(sec_type, &CPER_SEC_PROC_IA)) {
-+		hwerr_log_error_type(HWERR_RECOV_CPU);
-+		return;
-+	}
-+
-+	if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR) ||
-+	    guid_equal(sec_type, &CPER_SEC_CXL_GEN_MEDIA_GUID) ||
-+	    guid_equal(sec_type, &CPER_SEC_CXL_DRAM_GUID) ||
-+	    guid_equal(sec_type, &CPER_SEC_CXL_MEM_MODULE_GUID)) {
-+		hwerr_log_error_type(HWERR_RECOV_CXL);
-+		return;
-+	}
-+
-+	if (guid_equal(sec_type, &CPER_SEC_PCIE) ||
-+	    guid_equal(sec_type, &CPER_SEC_PCI_X_BUS)) {
-+		hwerr_log_error_type(HWERR_RECOV_PCI);
-+		return;
-+	}
-+
-+	if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
-+		hwerr_log_error_type(HWERR_RECOV_MEMORY);
-+		return;
-+	}
-+
-+	hwerr_log_error_type(HWERR_RECOV_OTHERS);
-+}
-+
-+/*
-+ * The fields from "extended" on are absent from the 73-byte UEFI 2.1/2.2
-+ * layout that older firmware still emits. Return the length needed for the
-+ * fields the validation bits claim, so over-claiming is rejected without
-+ * rejecting an honest short record.
-+ */
-+static u32 ghes_mem_err_min_len(u64 validation_bits)
-+{
-+	u32 len = sizeof(struct cper_sec_mem_err_old);
-+
-+	if (validation_bits & (CPER_MEM_VALID_ROW_EXT | CPER_MEM_VALID_CHIP_ID))
-+		len = offsetof(struct cper_sec_mem_err, rank);
-+	if (validation_bits & CPER_MEM_VALID_RANK_NUMBER)
-+		len = offsetof(struct cper_sec_mem_err, mem_array_handle);
-+	if (validation_bits & CPER_MEM_VALID_CARD_HANDLE)
-+		len = offsetof(struct cper_sec_mem_err, mem_dev_handle);
-+	if (validation_bits & CPER_MEM_VALID_MODULE_HANDLE)
-+		len = sizeof(struct cper_sec_mem_err);
-+
-+	return len;
-+}
-+
-+void ghes_cper_handle_status(struct device *dev,
-+			     const struct acpi_hest_generic *generic,
-+			     const struct acpi_hest_generic_status *estatus,
-+			     bool sync)
-+{
-+	int sev, sec_sev;
-+	struct acpi_hest_generic_data *gdata;
-+	guid_t *sec_type;
-+	const guid_t *fru_id = &guid_null;
-+	char *fru_text = "";
-+	bool queued = false;
-+
-+	sev = ghes_severity(estatus->error_severity);
-+	apei_estatus_for_each_section(estatus, gdata) {
-+		sec_type = (guid_t *)gdata->section_type;
-+		sec_sev = ghes_severity(gdata->error_severity);
-+		fru_id = &guid_null;
-+		fru_text = "";
-+
-+		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
-+			fru_id = (guid_t *)gdata->fru_id;
-+
-+		if (gdata->validation_bits & CPER_SEC_VALID_FRU_TEXT)
-+			fru_text = gdata->fru_text;
-+
-+		ghes_log_hwerr(sev, sec_type);
-+		if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
-+			struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
-+
-+			/*
-+			 * Check once for all three consumers below. The 73-byte
-+			 * UEFI 2.1/2.2 layout is the floor, matching
-+			 * cper_estatus_print_section() and making
-+			 * validation_bits safe to read.
-+			 */
-+			if (gdata->error_data_length <
-+			    sizeof(struct cper_sec_mem_err_old))
-+				continue;
-+
-+			/* Then require what the claimed fields actually need. */
-+			if (gdata->error_data_length <
-+			    ghes_mem_err_min_len(mem_err->validation_bits)) {
-+				pr_warn_ratelimited(FW_WARN GHES_PFX
-+						    "memory error section too small (%u) for the fields it claims\n",
-+						    gdata->error_data_length);
-+				continue;
-+			}
-+
-+			atomic_notifier_call_chain(&ghes_report_chain, sev, mem_err);
-+
-+			arch_apei_report_mem_error(sev, mem_err);
-+			queued |= ghes_handle_memory_failure(gdata, sev, sync);
-+		} else if (guid_equal(sec_type, &CPER_SEC_PCIE)) {
-+			ghes_handle_aer(gdata);
-+		} else if (guid_equal(sec_type, &CPER_SEC_PROC_ARM)) {
-+			queued |= ghes_handle_arm_hw_error(gdata, sev, sync);
-+		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
-+			struct cxl_cper_sec_prot_err *prot_err = acpi_hest_get_payload(gdata);
-+
-+			cxl_cper_post_prot_err(prot_err, gdata->error_severity,
-+					       gdata->error_data_length);
-+		} else if (guid_equal(sec_type, &CPER_SEC_CXL_GEN_MEDIA_GUID)) {
-+			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
-+
-+			cxl_cper_post_event(CXL_CPER_EVENT_GEN_MEDIA, rec,
-+					    gdata->error_data_length);
-+		} else if (guid_equal(sec_type, &CPER_SEC_CXL_DRAM_GUID)) {
-+			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
-+
-+			cxl_cper_post_event(CXL_CPER_EVENT_DRAM, rec,
-+					    gdata->error_data_length);
-+		} else if (guid_equal(sec_type, &CPER_SEC_CXL_MEM_MODULE_GUID)) {
-+			struct cxl_cper_event_rec *rec = acpi_hest_get_payload(gdata);
-+
-+			cxl_cper_post_event(CXL_CPER_EVENT_MEM_MODULE, rec,
-+					    gdata->error_data_length);
-+		} else {
-+			void *err = acpi_hest_get_payload(gdata);
-+
-+			ghes_defer_non_standard_event(gdata, sev);
-+			log_non_standard_event(sec_type, fru_id, fru_text,
-+					       sec_sev, err,
-+					       gdata->error_data_length);
-+		}
-+	}
-+
-+	/*
-+	 * If no memory failure work is queued for abnormal synchronous
-+	 * errors, do a force kill.
-+	 */
-+	if (sync && !queued) {
-+		dev_err(dev,
-+			HW_ERR GHES_PFX "%s:%d: synchronous unrecoverable error (SIGBUS)\n",
-+			current->comm, task_pid_nr(current));
-+		force_sig(SIGBUS);
-+	}
-+}
-+
-+void __ghes_print_estatus(const char *pfx,
-+			  const struct acpi_hest_generic *generic,
-+			  const struct acpi_hest_generic_status *estatus)
-+{
-+	static atomic_t seqno;
-+	unsigned int curr_seqno;
-+	char pfx_seq[64];
-+
-+	if (pfx == NULL) {
-+		if (ghes_severity(estatus->error_severity) <=
-+		    GHES_SEV_CORRECTED)
-+			pfx = KERN_WARNING;
-+		else
-+			pfx = KERN_ERR;
-+	}
-+	curr_seqno = atomic_inc_return(&seqno);
-+	snprintf(pfx_seq, sizeof(pfx_seq), "%s{%u}" HW_ERR, pfx, curr_seqno);
-+	printk("%s""Hardware error from APEI Generic Hardware Error Source: %d\n",
-+	       pfx_seq, generic->header.source_id);
-+	cper_estatus_print(pfx_seq, estatus);
-+}
-+
-+int ghes_print_estatus(const char *pfx,
-+		       const struct acpi_hest_generic *generic,
-+		       const struct acpi_hest_generic_status *estatus)
-+{
-+	/* Not more than 2 messages every 5 seconds */
-+	static DEFINE_RATELIMIT_STATE(ratelimit_corrected, 5*HZ, 2);
-+	static DEFINE_RATELIMIT_STATE(ratelimit_uncorrected, 5*HZ, 2);
-+	struct ratelimit_state *ratelimit;
-+
-+	if (ghes_severity(estatus->error_severity) <= GHES_SEV_CORRECTED)
-+		ratelimit = &ratelimit_corrected;
++	if (estatus->raw_data_length)
++		return (size_t)estatus->raw_data_offset +
++		       (size_t)estatus->raw_data_length;
 +	else
-+		ratelimit = &ratelimit_uncorrected;
-+	if (__ratelimit(ratelimit)) {
-+		__ghes_print_estatus(pfx, generic, estatus);
-+		return 1;
-+	}
++		return sizeof(*estatus) + (size_t)estatus->data_length;
++}
++
++static int cper_esource_get_estatus_len(struct cper_esource *ctx, size_t *len)
++{
++	if (!ctx->estatus->block_status)
++		return -ENOENT;
++
++	if (ctx->estatus->data_length >
++	    ctx->status_len - sizeof(*ctx->estatus))
++		return -EINVAL;
++
++	if (cper_estatus_check_header(ctx->estatus))
++		return -EINVAL;
++
++	if (ctx->estatus->raw_data_length &&
++	    (ctx->estatus->raw_data_offset > ctx->status_len ||
++	     ctx->estatus->raw_data_length >
++	     ctx->status_len - ctx->estatus->raw_data_offset))
++		return -EINVAL;
++
++	*len = cper_esource_estatus_len(ctx->estatus);
++	if (*len < sizeof(*ctx->estatus) || *len > ctx->status_len)
++		return -EINVAL;
++
 +	return 0;
 +}
 +
-+#ifdef CONFIG_ACPI_APEI
- static void __iomem *ghes_map(u64 pfn, enum fixed_addresses fixmap_idx)
- {
- 	phys_addr_t paddr;
-@@ -284,6 +786,7 @@ void ghes_clear_estatus(struct ghes *ghes,
- 	if (is_hest_type_generic_v2(ghes))
- 		ghes_ack_error(ghes->generic_v2);
- }
-+#endif /* CONFIG_ACPI_APEI */
- 
- static BLOCKING_NOTIFIER_HEAD(vendor_record_notify_list);
- 
++static void cper_esource_ack(struct cper_esource *ctx)
++{
++	u32 val;
++
++	if (!ctx->ack.present)
++		return;
++
++	val = readl(ctx->ack.addr);
++	writel(val | BIT(0), ctx->ack.addr);
++}
++
++static void cper_esource_clear_status(struct cper_esource *ctx)
++{
++	ctx->estatus->block_status = 0;
++	writel(0, ctx->status);
++}
++
++static void cper_esource_fatal(struct cper_esource *ctx)
++{
++	__ghes_print_estatus(KERN_EMERG, &ctx->generic, ctx->estatus);
++	add_taint(TAINT_MACHINE_CHECK, LOCKDEP_STILL_OK);
++	cper_esource_clear_status(ctx);
++	cper_esource_ack(ctx);
++	panic("GHES: fatal firmware-first CPER record from %s\n",
++	      dev_name(ctx->dev));
++}
++
++static irqreturn_t cper_esource_process(struct cper_esource *ctx)
++{
++	unsigned int recovery = 0;
++	size_t estatus_len, snapshot_len;
++	int rc;
++	int sev;
++
++	if (!readl(ctx->status))
++		return IRQ_NONE;
++
++	memcpy_fromio(ctx->estatus, ctx->status, sizeof(*ctx->estatus));
++
++	rc = cper_esource_get_estatus_len(ctx, &estatus_len);
++	if (rc == -ENOENT)
++		return IRQ_NONE;
++	if (rc)
++		goto invalid;
++
++	memcpy_fromio(ctx->estatus, ctx->status, estatus_len);
++	rc = cper_esource_get_estatus_len(ctx, &snapshot_len);
++	if (rc || snapshot_len != estatus_len)
++		goto invalid;
++	if (cper_estatus_check(ctx->estatus))
++		goto invalid;
++
++	sev = ghes_severity(ctx->estatus->error_severity);
++	if (sev >= GHES_SEV_PANIC)
++		cper_esource_fatal(ctx);
++
++	if (!ghes_estatus_cached(ctx->estatus) &&
++	    ghes_print_estatus(NULL, &ctx->generic, ctx->estatus))
++		ghes_estatus_cache_add(&ctx->generic, ctx->estatus);
++
++	if (IS_ENABLED(CONFIG_MEMORY_FAILURE))
++		recovery |= GHES_CPER_RECOVER_MEMORY;
++	if (IS_ENABLED(CONFIG_PCIEAER))
++		recovery |= GHES_CPER_RECOVER_PCIE;
++
++	ghes_cper_handle_status(ctx->dev, &ctx->generic, ctx->estatus, false,
++				recovery);
++	cper_esource_clear_status(ctx);
++	cper_esource_ack(ctx);
++
++	return IRQ_HANDLED;
++
++invalid:
++	dev_warn_ratelimited(ctx->dev, FW_WARN GHES_PFX
++			     "Invalid error status block\n");
++	cper_esource_clear_status(ctx);
++	cper_esource_ack(ctx);
++	return IRQ_HANDLED;
++}
++
++static irqreturn_t cper_esource_irq(int irq, void *data)
++{
++	struct cper_esource *ctx = data;
++
++	return cper_esource_process(ctx);
++}
++
++static int cper_esource_init_ack(struct cper_esource *ctx)
++{
++	struct device *dev = ctx->dev;
++	resource_size_t start;
++	size_t size;
++
++	ctx->ack.addr = cper_esource_map_region(dev, 1, &size, &start);
++	if (IS_ERR(ctx->ack.addr))
++		return PTR_ERR(ctx->ack.addr);
++
++	if (size < sizeof(u32))
++		return dev_err_probe(dev, -EINVAL,
++				     "ack resource is smaller than 4 bytes\n");
++	if (!IS_ALIGNED(start, sizeof(u32)))
++		return dev_err_probe(dev, -EINVAL,
++				     "ack resource is not naturally aligned\n");
++
++	ctx->ack.present = true;
++	return 0;
++}
++
++static int cper_esource_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cper_esource *ctx;
++	resource_size_t status_start;
++	size_t size;
++	int source_id;
++	int rc;
++
++	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
++	if (!ctx)
++		return -ENOMEM;
++
++	ctx->dev = dev;
++
++	ctx->status = cper_esource_map_region(dev, 0, &size, &status_start);
++	if (IS_ERR(ctx->status))
++		return PTR_ERR(ctx->status);
++
++	if (!IS_ALIGNED(status_start, sizeof(ctx->estatus->block_status)))
++		return dev_err_probe(dev, -EINVAL,
++				     "status resource is not naturally aligned\n");
++
++	ctx->status_len = min_t(size_t, size, GHES_ESTATUS_MAX_SIZE);
++	if (size > ctx->status_len)
++		dev_warn(dev, "using the first %zu bytes of the status region\n",
++			 ctx->status_len);
++	if (ctx->status_len < sizeof(*ctx->estatus))
++		return dev_err_probe(dev, -EINVAL,
++				     "status region is smaller than a CPER header\n");
++
++	rc = cper_esource_init_ack(ctx);
++	if (rc)
++		return rc;
++
++	rc = cper_esource_init_pool();
++	if (rc)
++		return rc;
++
++	ctx->estatus = devm_kzalloc(dev, ctx->status_len, GFP_KERNEL);
++	if (!ctx->estatus)
++		return -ENOMEM;
++
++	/* Keep source_id 0 unused so a zeroed header is never treated as valid. */
++	source_id = ida_alloc_min(&cper_esource_source_ids, 1, GFP_KERNEL);
++	if (source_id < 0)
++		return source_id;
++	if (source_id > U16_MAX) {
++		ida_free(&cper_esource_source_ids, source_id);
++		return -ENOSPC;
++	}
++
++	ctx->generic.header.type = ACPI_HEST_TYPE_GENERIC_ERROR;
++	ctx->generic.header.source_id = source_id;
++
++	rc = devm_add_action_or_reset(dev, cper_esource_release_source_id,
++				      ctx);
++	if (rc)
++		return rc;
++
++	ctx->generic.notify.type = ACPI_HEST_NOTIFY_EXTERNAL;
++	ctx->generic.error_block_length = ctx->status_len;
++
++	ctx->irq = platform_get_irq(pdev, 0);
++	if (ctx->irq < 0)
++		return ctx->irq;
++
++	rc = devm_request_irq(dev, ctx->irq, cper_esource_irq, 0,
++			      dev_name(dev), ctx);
++	if (rc)
++		return dev_err_probe(dev, rc, "failed to request interrupt\n");
++
++	disable_irq(ctx->irq);
++	cper_esource_process(ctx);
++	enable_irq(ctx->irq);
++
++	return 0;
++}
++
++static const struct of_device_id cper_esource_of_match[] = {
++	{ .compatible = "arm,ras-cper" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, cper_esource_of_match);
++
++static struct platform_driver cper_esource_driver = {
++	.driver = {
++		.name = "cper-esource",
++		.of_match_table = cper_esource_of_match,
++	},
++	.probe = cper_esource_probe,
++};
++
++module_platform_driver(cper_esource_driver);
++
++MODULE_AUTHOR("Ahmed Tiba <ahmed.tiba@arm.com>");
++MODULE_DESCRIPTION("Firmware-first CPER provider");
++MODULE_LICENSE("GPL");
 diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
-index 5821eca46d63..eb07ec98cc94 100644
+index eb07ec98cc94..8183652257a4 100644
 --- a/include/acpi/ghes_cper.h
 +++ b/include/acpi/ghes_cper.h
-@@ -16,6 +16,8 @@
+@@ -16,14 +16,18 @@
  #ifndef ACPI_APEI_GHES_CPER_H
  #define ACPI_APEI_GHES_CPER_H
  
-+#include <linux/device.h>
-+#include <linux/notifier.h>
++#include <linux/bits.h>
+ #include <linux/device.h>
+ #include <linux/notifier.h>
  #include <linux/workqueue.h>
  
  #include <acpi/ghes.h>
-@@ -57,6 +59,7 @@
- 	((struct ghes_vendor_record_entry *)(vendor_entry) + 1))
+-#include <asm/fixmap.h>
+ #include <cxl/event.h>
  
- extern struct gen_pool *ghes_estatus_pool;
-+extern struct atomic_notifier_head ghes_report_chain;
++#ifdef CONFIG_ACPI_APEI
++#include <asm/fixmap.h>
++#endif
++
+ #define GHES_PFX	"GHES: "
  
- static inline bool is_hest_type_generic_v2(struct ghes *ghes)
- {
-@@ -107,6 +110,23 @@ void ghes_estatus_cache_add(struct acpi_hest_generic *generic,
+ #define GHES_ESTATUS_MAX_SIZE		65536
+@@ -40,6 +44,11 @@
+ /* Prevent too many caches are allocated because of RCU */
+ #define GHES_ESTATUS_CACHE_ALLOCED_MAX	(GHES_ESTATUS_CACHES_SIZE * 3 / 2)
+ 
++enum ghes_cper_recovery {
++	GHES_CPER_RECOVER_MEMORY = BIT(0),
++	GHES_CPER_RECOVER_PCIE = BIT(1),
++};
++
+ #define GHES_ESTATUS_CACHE_LEN(estatus_len)			\
+ 	(sizeof(struct ghes_estatus_cache) + (estatus_len))
+ #define GHES_ESTATUS_FROM_CACHE(estatus_cache)			\
+@@ -108,14 +117,18 @@ void ghes_clear_estatus(struct ghes *ghes,
+ int ghes_estatus_cached(struct acpi_hest_generic_status *estatus);
+ void ghes_estatus_cache_add(struct acpi_hest_generic *generic,
  			    struct acpi_hest_generic_status *estatus);
++int ghes_register_vendor_record_notifier(struct notifier_block *nb);
++void ghes_unregister_vendor_record_notifier(struct notifier_block *nb);
++int devm_ghes_register_vendor_record_notifier(struct device *dev,
++					      struct notifier_block *nb);
  void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
  				   int sev);
-+int ghes_severity(int severity);
-+bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
-+				int sev, bool sync);
-+bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
-+			      int sev, bool sync);
-+void ghes_handle_aer(struct acpi_hest_generic_data *gdata);
-+void ghes_log_hwerr(int sev, guid_t *sec_type);
-+void __ghes_print_estatus(const char *pfx,
-+			  const struct acpi_hest_generic *generic,
-+			  const struct acpi_hest_generic_status *estatus);
-+int ghes_print_estatus(const char *pfx,
-+		       const struct acpi_hest_generic *generic,
-+		       const struct acpi_hest_generic_status *estatus);
-+void ghes_cper_handle_status(struct device *dev,
-+			     const struct acpi_hest_generic *generic,
-+			     const struct acpi_hest_generic_status *estatus,
-+			     bool sync);
+ int ghes_severity(int severity);
+ bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
+-				int sev, bool sync);
++				int sev, bool sync, bool recover);
+ bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
+-			      int sev, bool sync);
+-void ghes_handle_aer(struct acpi_hest_generic_data *gdata);
++			      int sev, bool sync, bool recover);
++void ghes_handle_aer(struct acpi_hest_generic_data *gdata, bool recover);
+ void ghes_log_hwerr(int sev, guid_t *sec_type);
+ void __ghes_print_estatus(const char *pfx,
+ 			  const struct acpi_hest_generic *generic,
+@@ -126,7 +139,7 @@ int ghes_print_estatus(const char *pfx,
+ void ghes_cper_handle_status(struct device *dev,
+ 			     const struct acpi_hest_generic *generic,
+ 			     const struct acpi_hest_generic_status *estatus,
+-			     bool sync);
++			     bool sync, unsigned int recovery);
  void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
  			    int severity, u32 len);
  void cxl_cper_register_prot_err_work(struct work_struct *work);
+diff --git a/include/cxl/event.h b/include/cxl/event.h
+index 91fb76d052b5..75d5e3013901 100644
+--- a/include/cxl/event.h
++++ b/include/cxl/event.h
+@@ -311,7 +311,7 @@ static inline int cxl_cper_prot_err_kfifo_get(struct cxl_cper_prot_err_work_data
+ }
+ #endif
+ 
+-#ifdef CONFIG_ACPI_APEI_PCIEAER
++#ifdef CONFIG_GHES_CPER_PCIEAER_HELPERS
+ int cxl_cper_sec_prot_err_valid(struct cxl_cper_sec_prot_err *prot_err, u32 len);
+ int cxl_cper_setup_prot_err_work_data(struct cxl_cper_prot_err_work_data *wd,
+ 				      struct cxl_cper_sec_prot_err *prot_err,
 
 -- 
 2.43.0
