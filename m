@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.62
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796331503;
-	b=dvlmsEeJD2BwoL1cc3vjkfqL0SAxVznYda41cpE8sz8hh0Zxf3zOwxsu8+ApKQfPHA8y
-	 fawf0JiuneorPx9EnCzc8oYtdzxI8qDTQSWyXR4RFJ4EynFF/WDr2rYm4vLdKj5KiLYZc
-	 ayJeeARAKPjNUluY1DSKdSfHoLJ5k+ZdhKCQbWr9UFshoHRR2XsDIfXbk2AVrs5WGsxey
-	 WMypzPm7jM8FzhC/vTH75seN0RNAgZAy2tG2eaXmoXGhF8QmdpNtb3QL01/LPF17wuxBS
-	 WpWBXJXfiIP820sxmngJ1gso4bpjRfFvXD7UdZfTtmGJbWL8HYp6TikFhVA8hKK/xCg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.201.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796331494;
+	b=tC3gXxIszNpHXIKWn4KVMbRlsZKaySUukGe2B1Xj3WWBPZBh9M/fE/xcuu7RTQcyxt+E
+	 eDvhLKTKJamFfE1txFLct0TGadF5wDqXvXtDpAOS3DaldrTmnM//A14qP72pkoXg80Z2+
+	 dT9k7HSLQW8tbaRskmqa1Q7eCvkVTn4jGfh9pgMPDVSjXP0ZSzucC3TFnTkIJos9BX6Hi
+	 ZL5HRJDnCWvTaSTc36blxCIvwzVJP8QhUCeKFoVTeIV0WBLNzaRFdfWMszXANrNwKK+AN
+	 00Kval95lVRKT80ZPp8a3ZDHjOdRekbW2Mc7HGIC7uAaRs/YUdmXliJ/nT4jcBMfDhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331494;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xTTJjalM0kcLlvjCocTRcoy2BHcq0JNL6HVZIlk5WFg=;
-	b=tOYj63llvzeS63Grt31q1+iEnS5D6heF5kTEa0Pkh4ordY3vfpTjV7KL6EcI2IdX4Acg
-	 hWiTlTbA5SW2ebvPXwGyhpjbRoFlJy7f/MMzIBU0Rdw6F/w498wFbR/AJx7KzWNF5iGwv
-	 QbUFlo+u//WfrAfdZWSHm8+ENEnhafVoKvxkGrr+gB7glAof7E/t2i8fyiixLAkgZxg6f
-	 xadd3O/yH1mpEdg1CzBELy09kRc+Sga49MV86qQ9fE/PX69hlCKLa9+MwtfuUnbPYeEV2
-	 hfHhuQdKsJ3oAyP27Xsxjn9G4//XjHdXlpG1fkkW7gbUnAfU6tQ0+xAvbeOU+0ndRsA==
+	bh=lFuRwcUptqVV3qvgqnAoSaRTFFe4qNDgd8Stf8qgS6A=;
+	b=SW5uOrVANykuHGcxwM82/lfN5oA8EyY47TYrFS//9PzaVzPmnncaG1MAVvmdvy6akMSK
+	 v7ZS+qAY2nFfJdW//GTdixg5QgF109ZYy9Gh9ueNe1esw48OycBx59u0Et218varH7v9K
+	 AOu96jNSJ3viVig69Lx9IiyvvCu/OdJJ8mPNo/0v3Ia3PH/oysx00QyZaupikHqRowN2t
+	 ue+VQeelnYPL5n31IBCvWYvrZdqGDivkuH1gJm4ya4fdIkARMBI1doGMrmHa8v5IYz/YC
+	 kkS0xhdQw12fUF+FjXQTvfx0kk5mNsv6+jukJP8FhLKzck4n/yLtDYAaFw6CNGPt0uw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=saZmvaQH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.62
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011062.outbound.protection.outlook.com [52.101.52.62])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MuTl2H9x;
+	arc=fail smtp.remote-ip=40.107.201.59
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013059.outbound.protection.outlook.com [40.107.201.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6266606A32F;
-	Thu,  3 Dec 2026 20:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6266606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4968A606A32C;
+	Thu,  3 Dec 2026 20:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4968A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=saZmvaQH
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MuTl2H9x
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iNZ/XmJqfUitaQFNoKYoXtV3oca0DL8XlNmvdY0evaALfBieJrhkgCg5H3agkXyOUjpq5L368rxb16tht3PLMLkl5i1RPBlVwggB2f8rpXNv3XN9GMwhFuLS1T/L4pHYBqfvulk8MgM+kbaJa6CPIs5TaGGzSLD7CrkH3QVFAicGrx7RJXzvFVmjLk5rYDxue4DlX7KbQipfJDLLFWGpaa7iogulckmzy+qK1mz/v/lqZzcA/bsqb+yG/Hh0x3olSB25OORLkgMGGY3sFfeDpS3VMnEzD6FHiN1ilQVkHwK6VPczJHVmvMdze02UQPHrE2BB10YJQdSwIQfds1m1TQ==
+ b=IxitSNClgcDmLab+qYU5SOHWKZZGIn1GkSxL82oas5Imn/amAISSpjvVfIu+fAPdVibY5ZGawI7VUDGcuEZab2iVZN6j5KocKBWcWs0XKj66RXyLeOdSq8nDpUR/hRMUb+VWobdWg73YMfh6vskJ/Sq7BqTJEafE+bu1ESb7s1Y5B5hBpBw53heM94zfS2qmjZ1/Debj7GPMF1eldORqLyMjNtG9IMpoNdfzzvDsUjYbZFocvt1xs6VodhEk5g9TZrJ/iJGukvOyBODcYDzv1oWZjQGe/a2Rt/E7veJ7WxsEo4K1C9qmMprkC2/ETYsgtwuRy4HATvnoNlmy5hZ8Cw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xTTJjalM0kcLlvjCocTRcoy2BHcq0JNL6HVZIlk5WFg=;
- b=k24Aktt8sUUVyOkQTs01Tq9V/S5A2GhdG9a4z/TvQtynWar2wNx3pE62xZhk5ZKJ2HLECWpswSCzo45UdZ+p4iib1PMiPUWivKk77QhgWvDgW56iezDhTdTogPVePgOSkVNfteRCeCkbPnV5scx4d+dlcMD+vPOlN2IYJqoNuVZ0E+4gy7AbSpdlqd1eDFREJQgRyRpt19K8XMWBnU2O87BIUIOMRCPWnPiXXTTiHkw+WBWOOuc2G0vgxwXzef/t5AhE/ac6nlvwL1NBMN0sp9sY6Q83+uxUSpaioyEDv/k6nfA3Q4sjYMzM7/JcZ7uKiGqejN5xfLJPBA9UsXDe4A==
+ bh=lFuRwcUptqVV3qvgqnAoSaRTFFe4qNDgd8Stf8qgS6A=;
+ b=ns+CA/6c5HQU4nsw+3BdQGq63qjkmJjXzIT2JT3Lfp0Ac30fB0q9FmEyphAkA6w1+m/IkNn9oiGLlqIpSVSsZzg58QbrNvb5BLy5vYogWZXxvRVbqxc3PActBIn7pznjnB+ZyFSu1zlWjwDK3u/AxNOtE4wMYm3DEUNPXQHmkYHc7/LajRnvYNciHAZUgNPb5koQhojDnaz8v2KivOv6KZtfOU2CvdhUKp1sv7I5lHRBxo49+GIIN1do46NpyWEYh/xmzirPyhDaTE6qjsIWwwWOnNjf760TjKSZ9sUzCC6DL+uRd7ocFd7gg3EQEMgM49N+q/jF4cmKOl7Y/2fhFQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xTTJjalM0kcLlvjCocTRcoy2BHcq0JNL6HVZIlk5WFg=;
- b=saZmvaQHtnqlXGzSgqck/4H+Fx5WsTyvU7x+Kn1Ds9EdUD3VCnoD2LoBRoAaiMxHLGAYjKX2O+phNmdmWbh2kCcfQeGgS3ezs8sQx0TdB9ZdvsqSc8rtKXB1XaMSBcEvIamrpPIxZ184Wid2xil3/Uotu34m+fX8vEhNWazB1t6HQ4lT+gmcLqDzjc13ucRFx07NXrUgWOuosHnNgsm0ho7WOEarMoFPRaBVamFQxdKQUgsS2X0jk3zv+VLE7q6ujbe5nXBtMpceSDi5CBnv8IWsL3Dk6jxGqoRKtX+tt0tftD2hI00pIqQkKj7EQn5+NvvL7ebzfZthTv+xb8jMiQ==
-Received: from IA4P221CA0007.NAMP221.PROD.OUTLOOK.COM (2603:10b6:208:559::17)
- by SJ0PR12MB5662.namprd12.prod.outlook.com (2603:10b6:a03:429::9) with
+ bh=lFuRwcUptqVV3qvgqnAoSaRTFFe4qNDgd8Stf8qgS6A=;
+ b=MuTl2H9xYKTHw2T1+uLRoxNoARgPc83eQ4M6YeSOB4H7fnnOmMpJZPDW5TMKw/oK6pMkhKkKF+FkCiwEV8v7Y3fCoLVTcfVSg3HtMCEMD0Kb5060Ys0RpDtz6PWP9ANVdAt7lrSO9zzKIvemSKRBJA8OqRynr7qxs2yoaJPQB355vZtQ0PXGYyDHrAGJUeYvEoxt6j/1Me/S2LCscUl7P210+ZV/DtscTq7qOh2ci/ylXysQdvz5dJDgHKmJ/g3wy9BoAj9ThffSrOoZ7VTZXU5iGVimmMeZJxxPiLIVMqdGBa/1XNAqOFrSq4JsJ146zAZEmaX8uQaQ+GuAPV+/nw==
+Received: from IA4P221CA0011.NAMP221.PROD.OUTLOOK.COM (2603:10b6:208:559::14)
+ by CY8PR12MB7491.namprd12.prod.outlook.com (2603:10b6:930:92::15) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 20:58:04 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 20:58:08 +0000
 Received: from BN7PEPF00000096.namprd03.prod.outlook.com
- (2603:10b6:208:559:cafe::3f) by IA4P221CA0007.outlook.office365.com
- (2603:10b6:208:559::17) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:208:559:cafe::11) by IA4P221CA0011.outlook.office365.com
+ (2603:10b6:208:559::14) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 20:58:04 +0000
+ Dec 2026 20:58:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -83,18 +83,18 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
 Received: from mail.nvidia.com (216.228.117.160) by
  BN7PEPF00000096.mail.protection.outlook.com (10.167.245.74) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 20:58:04 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 20:58:07 +0000
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 12:57:36 -0800
-Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 12:57:40 -0800
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail203.nvidia.com
+ (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 12:57:36 -0800
+ 2026 12:57:39 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.7)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Thu, 3 Dec
- 2026 12:57:33 -0800
+ 2026 12:57:36 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -103,9 +103,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 CC: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, "open
  list" <linux-kernel@vger.kernel.org>, Shahar Shitrit <shshitrit@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next V4 1/5] net/mlx5: nodnic: Introduce the mlx5_nodnic driver
-Date: Thu, 3 Dec 2026 22:57:17 +0200
-Message-ID: <20261203205721.4090361-2-tariqt@nvidia.com>
+Subject: [PATCH net-next V4 2/5] net/mlx5: nodnic: Implement data path
+Date: Thu, 3 Dec 2026 22:57:18 +0200
+Message-ID: <20261203205721.4090361-3-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261203205721.4090361-1-tariqt@nvidia.com>
 References: <20261203205721.4090361-1-tariqt@nvidia.com>
@@ -123,2811 +123,1397 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF00000096:EE_|SJ0PR12MB5662:EE_
-X-MS-Office365-Filtering-Correlation-Id: 890f27f0-26d8-4d19-769d-08df51801ffb
+X-MS-TrafficTypeDiagnostic: BN7PEPF00000096:EE_|CY8PR12MB7491:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2acc9792-34b0-4753-6e76-08df518021e5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|30052699003|1800799024|82310400026|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261022075727099003|261021123027099003|261026121527099003|261102123227099003|261021121427099003|261021135927099003|261022105027099003|261022113327099003|261028144727099003|261009223027099003|11063799006|6133799003|13003099007|3023799007;
+	BCL:0;ARA:13230040|1800799024|376014|36860700016|23010399003|82310400026|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021135927099003|261022105027099003|261102123227099003|261022075727099003|261022113327099003|261026121527099003|261021123027099003|261026140227099003|261021121427099003|261009223027099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	opNSoRDR6XOKIVwRb9FYqYQrKS8MmCsKCe8+jbfrnBYUCF1UYjlE5Rra4mhFLXjSCt/vXYXGbvs3APM5DwL0Sy/1WAcGdRtEJ4QghE5/X1pvIgGjBZjarxiSt9gxpHg30xOWtfFYlW8rB8qx7RkiMCU/sGE4Bu2q+IgYahRRyGUMPrO7KPft9DyAuJ8mHOpeENSIJNeysKSlriqPSK4oTirGcGoRRpd5mQdnnzKf0jlpge4ggjUnJzDDiFWP0nlnNzXt86OKClY4+pKYOOV0ZnxvWgfJQ1VtW/dGnfdtWuodPa0xbaiuR/pcndV6QzDi6ORyRsztjjLtBipBvpEbEragm4qETJNICM1R3U/r8tUA7ulsj4Y4CMy90ZKv5d5IxB5rvXkcPyxppJAoui7CV0vIyLpzm/54rEIDfPuGB6C0eWzNDF6lUM3X6pTgQt0bW46IRsP9U3dLmK0Wij23JKPUm8PEN4rDeL4OIfpx04Dvm7bBtLoxPa/GxhjMMPNsz39KC6dQUxceu3chqOZy5pXA53VFHPE+mDBPBZazMkKXJqr3He7dtU+XWd2Uz2WvbuRpxWNuyZduGyzXTuG2dM1cMth/MVkBtVIYwSQVxckK3RHG5J2n7Id0qtvufIuIVyiVndQNwFfubwL0hG9/b7JBz4mo5WYwCTTKvd6yrtRlMzotPBejXO//YyTf65jSyIyUxGvl7wGeCt839w68KQ==
+	w/5taTXBNNqjPuv3IjbXFcry76LzzGnGHBolDeG9klLrQE0DbCZSfO69Y+D8Zgf3gJZyIvRFL5W1LAeUNZKFyAI8IFPd+r/7CIuRfnaXwcrIM1L4OfaHfRmWGixQ3hDYBtxiMLsJxaKNFwxymk75rRIhs5QULCabso8Ho6z+aAPIhalEKyVEXMybekdUwSDbzMXdzng7//Jk5+ylQUWeI/6EPA6W15kV/jX9xOGWOLIh6nwjidSk1T+QSEJ4G9fwgifMJmVrNtq9J7i8DagXmMKfUuq23ssijvuU/w3/RgzUQPhwANwF5pMLMDeC/fo+jiJ1IvQ4N/XLfXyIcWpiZD2LXwGR2m39ELAIvazj+LVPyJOvRVjjT6BzCYeUYe5q2sO2OG60SoPwYmeBQD8DV7CfxSBEuoDIGOkRcl5FZw9tVFYYexoHfovpSiJJ6pbA0rusNKlZrsUMom5UtKcbb8nifqZEjcIo0CRt2IhxW6jN+03yPpFFgdf1a2/Y45GgXAFP4aOwq1PllRTPoyVg8m857XvPySdek7T3kePC8xYaeejNHRSfXBzl7hmW6cu2O40aK2r/hlG3JlWuTGzVRgAqWI2CFHrWDBkwUXb6n2IuRpEeTEQlulNBczUkCJ2oaPJRNaEQxzc7BThnwBChKUdY44nbb1tfLS9VW18QhoKeMebq0+b1s00F0IzldpK8jPFKyq1fmM/LfB0WLtb0UA==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(30052699003)(1800799024)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261021121427099003)(261021135927099003)(261022105027099003)(261022113327099003)(261028144727099003)(261009223027099003)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(376014)(36860700016)(23010399003)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021135927099003)(261022105027099003)(261102123227099003)(261022075727099003)(261022113327099003)(261026121527099003)(261021123027099003)(261026140227099003)(261021121427099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	EZXyL2dLnmuJrOTwuBguRwvjR5PwVBdiHcvkkkNK0GUjFjL2aMPdNTfyi3OT1MsHzQKiSMLXxYbibSoKinp4sgf4rsjX3Ha7RK8lqbERgDDhQmQgaLbeSqyZK7bk+gqWstsnluUbrclY6LO+H7HXgjA6Y0oJBnYlWazyXplNqGc/TzOrC7qkaB4WSQNXbLjXNST2EQ0jIownsMYmQkGy5ZK5Hcu+OaOArNK9YgVjgkfXVSKXCpIMqQSjeMS23GcnCBKEksnXbIbT7+2mFB1TZk+GSeWXGELTEq8UlyH7/geBvQJNWHQChmskKm3VfEh+gXOmrnctCB6wLFE82sbuDkFxXSJAM5IFedODXRve35NuXyj7Hf6RhpWNVgxgDAsxFYe7kALqj7o6aMHuM45JDfBhiytYlbIlPCmWj/3TuGLKOhdT7wbUBeGh//fxae3b
+	nuQG4u0BHZyqrHBXTejuC5D85//HDJLx9qg6uc191JUy7Ay08ItFlDq/Uc3ZNg874PGo+l9aBASL71BT1Wsne2GzTpSpjO0kAZ9JLbcqG39pezH4PMYoSuErCBALHclr7qh39VsPf+/fbki+OLITGqwN54qjqQw1STOCxFrDLKyAYTNzGHAdJpqAbuZJmU4JZt9BVkIcT9ZfIhd/fmvStKqDoK0hGSd2ksBNSQhtNbMJs7hTohstnr+jnxKgmKUSsYQPU7ujTuswR4AkxDwVfzuIILHAzmq38B5XeST/Oh1nbLBl/rdyxAj4+fGP8gDY+Us33P7rreFxt2iTvwvkE7mZBH5Y0ShudRYHhC679EhyjB/cR+YPArdY3jSAMS2UuMgJsr6osElN1Qgt3bYMSftiqU3lg2cj9icMBLAY1+ebaoq5fIYEKGFtXnCA5LAT
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:58:04.2391
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:58:07.4578
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 890f27f0-26d8-4d19-769d-08df51801ffb
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2acc9792-34b0-4753-6e76-08df518021e5
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	BN7PEPF00000096.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB5662
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7491
 
 From: Shahar Shitrit <shshitrit@nvidia.com>
 
-Introduce mlx5_nodnic, a driver for DRAM-less NVIDIA Mellanox NIC
-functions.
+Implement the TX and RX data paths for the mlx5_nodnic driver.
+Add TX handling to build and post WQEs, DMA-map packets, ring the
+BlueFlame doorbell, and process send completions. Handle SQ exhaustion
+by stopping and waking the TX queue as needed.
 
-It defines a lightweight NIC function intended for contexts where local
-DRAM is unavailable or too costly: embedded controllers, management
-planes, pre-boot environments, or any resource-constrained instantiation
-of a ConnectX NIC. The hardware sends and receives ordinary Ethernet
-frames via SQs, RQs and CQs. There is no encapsulation, no private
-protocol, and no FW interposition: packets are forwarded as standard
-Ethernet between whatever peers are connected to the function. The
-interface is documented in the HW spec and has been in production in
-non-Linux OS drivers for over a decade.
+Add page pool backed RX handling to allocate and post receive buffers,
+process receive completions, build SKBs, and deliver packets through
+NAPI/GRO.
 
-This patch implements the PCI probe and remove flows, including FLR,
-firmware readiness, interface negotiation and capability discovery,
-followed by port and ring configuration.
-
-It also adds the VSC access layer for PCI configuration-space accesses
-to the initialization segment and to the NODNIC configuration registers.
-Set up the event IRQ for link-state notifications, retrieve the port MAC
-address, and implement the netdev lifecycle, including ndo_open and
-ndo_stop.
+Implement NAPI polling and CQE dispatch for TX and RX completions,
+including RX WQE reposting and CQ re-arming.
+Wire up ndo_start_xmit and ndo_features_check, and enable TX/RX
+checksum offload support.
 
 Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
 Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
- MAINTAINERS                                   |   9 +
- drivers/net/ethernet/mellanox/Kconfig         |   1 +
- drivers/net/ethernet/mellanox/Makefile        |   1 +
- .../net/ethernet/mellanox/mlx5/nodnic/Kconfig |  18 +
- .../ethernet/mellanox/mlx5/nodnic/Makefile    |   8 +
- .../net/ethernet/mellanox/mlx5/nodnic/en.h    |  97 ++
- .../ethernet/mellanox/mlx5/nodnic/en_cfg.c    | 841 +++++++++++++++++
- .../net/ethernet/mellanox/mlx5/nodnic/main.c  | 867 ++++++++++++++++++
- .../ethernet/mellanox/mlx5/nodnic/nodnic.h    | 105 +++
- .../mellanox/mlx5/nodnic/nodnic_ifc.h         | 306 +++++++
- .../mellanox/mlx5/nodnic/nodnic_pci_vsc.c     | 347 +++++++
- .../mellanox/mlx5/nodnic/nodnic_pci_vsc.h     |  45 +
- 12 files changed, 2645 insertions(+)
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.h
+ .../net/ethernet/mellanox/mlx5/nodnic/Kconfig |   1 +
+ .../ethernet/mellanox/mlx5/nodnic/Makefile    |   2 +-
+ .../net/ethernet/mellanox/mlx5/nodnic/en.c    | 290 ++++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/nodnic/en.h    |  41 +++
+ .../ethernet/mellanox/mlx5/nodnic/en_cfg.c    | 242 ++++++++++++++-
+ .../ethernet/mellanox/mlx5/nodnic/nodnic.h    |   2 +-
+ .../net/ethernet/mellanox/mlx5/nodnic/rx.c    | 169 ++++++++++
+ .../net/ethernet/mellanox/mlx5/nodnic/rx.h    |  25 ++
+ .../net/ethernet/mellanox/mlx5/nodnic/tx.c    | 252 +++++++++++++++
+ .../net/ethernet/mellanox/mlx5/nodnic/tx.h    |  62 ++++
+ 10 files changed, 1081 insertions(+), 5 deletions(-)
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/rx.h
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..e4026b2c2f39 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17409,6 +17409,15 @@ F:	drivers/infiniband/hw/mlx5/
- F:	include/linux/mlx5/
- F:	include/uapi/rdma/mlx5-abi.h
- 
-+MELLANOX MLX5 NODNIC DRIVER
-+M:	Shahar Shitrit <shshitrit@nvidia.com>
-+M:	Tariq Toukan <tariqt@nvidia.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+W:	https://www.nvidia.com/networking/
-+Q:	https://patchwork.kernel.org/project/netdevbpf/list/
-+F:	drivers/net/ethernet/mellanox/mlx5/nodnic/
-+
- MELLANOX MLX5 VDPA DRIVER
- M:	Dragos Tatulea <dtatulea@nvidia.com>
- L:	virtualization@lists.linux.dev
-diff --git a/drivers/net/ethernet/mellanox/Kconfig b/drivers/net/ethernet/mellanox/Kconfig
-index b4f66eb9ddb9..979a029c0171 100644
---- a/drivers/net/ethernet/mellanox/Kconfig
-+++ b/drivers/net/ethernet/mellanox/Kconfig
-@@ -23,5 +23,6 @@ source "drivers/net/ethernet/mellanox/mlx5/core/Kconfig"
- source "drivers/net/ethernet/mellanox/mlxsw/Kconfig"
- source "drivers/net/ethernet/mellanox/mlxfw/Kconfig"
- source "drivers/net/ethernet/mellanox/mlxbf_gige/Kconfig"
-+source "drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig"
- 
- endif # NET_VENDOR_MELLANOX
-diff --git a/drivers/net/ethernet/mellanox/Makefile b/drivers/net/ethernet/mellanox/Makefile
-index d4b5f547a727..ec46837fa729 100644
---- a/drivers/net/ethernet/mellanox/Makefile
-+++ b/drivers/net/ethernet/mellanox/Makefile
-@@ -8,3 +8,4 @@ obj-$(CONFIG_MLX5_CORE) += mlx5/core/
- obj-$(CONFIG_MLXSW_CORE) += mlxsw/
- obj-$(CONFIG_MLXFW) += mlxfw/
- obj-$(CONFIG_MLXBF_GIGE) += mlxbf_gige/
-+obj-$(CONFIG_MLX5_NODNIC) += mlx5/nodnic/
 diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig b/drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig
-new file mode 100644
-index 000000000000..461750a9c97c
---- /dev/null
+index 461750a9c97c..f53f68a98228 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig
 +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig
-@@ -0,0 +1,18 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config MLX5_NODNIC
-+	tristate "Mellanox NODNIC core driver"
-+	depends on PCI
-+	depends on NETDEVICES && ETHERNET
-+	help
-+	  This driver provides core support for Mellanox NODNIC (NO DRAM NIC)
-+	  devices. NODNIC is a lightweight network
-+	  interface driver that uses Vendor Specific Capability (VSC) for
-+	  PCI communication with Mellanox network adapters.
-+
-+	  This driver enables basic Ethernet networking functionality for
-+	  supported Mellanox NODNIC hardware.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called mlx5_nodnic.
-+
+@@ -4,6 +4,7 @@ config MLX5_NODNIC
+ 	tristate "Mellanox NODNIC core driver"
+ 	depends on PCI
+ 	depends on NETDEVICES && ETHERNET
++	select PAGE_POOL
+ 	help
+ 	  This driver provides core support for Mellanox NODNIC (NO DRAM NIC)
+ 	  devices. NODNIC is a lightweight network
 diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile b/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
-new file mode 100644
-index 000000000000..4955f0427c79
---- /dev/null
+index 4955f0427c79..25865d7244d8 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
 +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
-@@ -0,0 +1,8 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Makefile for Mellanox NODNIC driver
-+#
-+
-+obj-$(CONFIG_MLX5_NODNIC) += mlx5_nodnic.o
-+
-+mlx5_nodnic-y := main.o en_cfg.o nodnic_pci_vsc.o
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
+@@ -5,4 +5,4 @@
+ 
+ obj-$(CONFIG_MLX5_NODNIC) += mlx5_nodnic.o
+ 
+-mlx5_nodnic-y := main.o en_cfg.o nodnic_pci_vsc.o
++mlx5_nodnic-y := main.o en.o en_cfg.o tx.o rx.o nodnic_pci_vsc.o
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
 new file mode 100644
-index 000000000000..90dc57695e1b
+index 000000000000..6cbdfaf7cc01
 --- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
-@@ -0,0 +1,97 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
-+// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+#ifndef __MLX5_NODNIC_EN_H__
-+#define __MLX5_NODNIC_EN_H__
-+
-+#include <linux/if_vlan.h>
-+#include <linux/mlx5/device.h>
-+#include <linux/mutex.h>
-+#include <linux/netdevice.h>
-+#include <linux/timer.h>
-+#include <linux/types.h>
-+
-+#define MLX5_NODNIC_RING_ENTRIES	1024
-+#define MLX5_NODNIC_CQE_SIZE_B		64
-+#define MLX5_NODNIC_SQ_WQEBB_B		64
-+#define MLX5_NODNIC_RQ_STRIDE_BYTES	16
-+
-+enum {
-+	MLX5_NODNIC_STATE_OPENED,
-+};
-+
-+enum {
-+	MLX5_NODNIC_RCV_DBR,
-+	MLX5_NODNIC_SND_DBR,
-+	MLX5_NODNIC_DBR_WORDS,
-+};
-+
-+struct mlx5_nodnic_ring {
-+	void *wq;
-+	dma_addr_t dma_handle;
-+	u32 size;
-+	u32 num_entries;
-+	u32 qn;
-+	u32 lkey;
-+};
-+
-+struct mlx5_nodnic_sq {
-+	struct device		*device;
-+	struct net_device	*netdev;
-+	struct mlx5_nodnic_ring ring;
-+
-+	u16 pc;
-+	u16 cc;
-+};
-+
-+struct mlx5_nodnic_rq {
-+	struct mlx5_nodnic_ring ring;
-+	u16 pc;
-+	u16 cc;
-+};
-+
-+struct mlx5_nodnic_dbr {
-+	__be32 *db;
-+	dma_addr_t dma_handle;
-+	u32 alloc_size;
-+};
-+
-+struct mlx5_nodnic_cq {
-+	struct mlx5_nodnic_ring ring;
-+	int			cqn;
-+	int			num_entries;
-+	int			log_num_entries;
-+
-+	struct mlx5_nodnic_dbr	dbr;
-+
-+	int cc;
-+};
-+
-+/* for FW use only */
-+struct mlx5_nodnic_working_buffer {
-+	dma_addr_t dma_handle;
-+	u32 alloc_size;
-+};
-+
-+struct mlx5_nodnic_priv {
-+	struct mlx5_nodnic_core_dev *core_dev;
-+	struct net_device *netdev;
-+
-+	struct mutex state_lock; /* protects Interface state */
-+	unsigned long state;
-+
-+	struct mlx5_nodnic_sq	sq;
-+	struct mlx5_nodnic_rq	rq;
-+	struct mlx5_nodnic_dbr	dbr; /* one shared dbr for TX and RX */
-+	struct mlx5_nodnic_cq	cq;
-+	struct mlx5_nodnic_ring	working_buffer;
-+};
-+
-+void mlx5_nodnic_build_netdev(struct net_device *netdev);
-+struct net_device *mlx5_nodnic_create_netdev(struct mlx5_nodnic_core_dev *dev);
-+void mlx5_nodnic_refresh_carrier(struct mlx5_nodnic_priv *priv);
-+void mlx5_nodnic_cleanup_netdev(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_open(struct net_device *netdev);
-+int mlx5_nodnic_close(struct net_device *netdev);
-+
-+#endif /* __MLX5_NODNIC_EN_H__ */
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-new file mode 100644
-index 000000000000..738722671090
---- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-@@ -0,0 +1,841 @@
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+@@ -0,0 +1,290 @@
 +// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
 +// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 +
-+#include <linux/bitops.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/etherdevice.h>
-+#include <linux/ethtool.h>
 +#include <linux/interrupt.h>
-+#include <linux/log2.h>
-+#include <linux/pci.h>
-+#include <linux/sizes.h>
-+#include <net/netdev_lock.h>
-+#include <net/net_namespace.h>
++#include <linux/mlx5/cq.h>
 +
 +#include "en.h"
-+#include "nodnic_ifc.h"
 +#include "nodnic.h"
-+#include "nodnic_pci_vsc.h"
++#include "rx.h"
++#include "tx.h"
 +
-+#define MLX5_NODNIC_CQ_INIT_CMD_SN cpu_to_be32(2 << 28)
++#define MLX5_NODNIC_TX_CQ_POLL_BUDGET        128
 +
-+static int mlx5_nodnic_write_ring_addr(struct mlx5_nodnic_core_dev *dev,
-+				       dma_addr_t dma_handle, u32 offset_h,
-+				       u32 offset_l)
++enum mlx5_nodnic_cqe_result {
++	MLX5_NODNIC_CQE_TX,
++	MLX5_NODNIC_CQE_RX,
++	MLX5_NODNIC_CQE_IGNORED,
++};
++
++static const char *mlx5_nodnic_cqe_err_syndrome_str(u8 syndrome)
 +{
-+	__be32 addr_h, addr_l;
-+	int err;
++	switch (syndrome) {
++	case MLX5_CQE_SYNDROME_LOCAL_LENGTH_ERR:
++		return "LOCAL_LENGTH_ERR";
++	case MLX5_CQE_SYNDROME_LOCAL_QP_OP_ERR:
++		return "LOCAL_QP_OP_ERR";
++	case MLX5_CQE_SYNDROME_LOCAL_PROT_ERR:
++		return "LOCAL_PROT_ERR";
++	case MLX5_CQE_SYNDROME_WR_FLUSH_ERR:
++		return "WR_FLUSH_ERR";
++	case MLX5_CQE_SYNDROME_MW_BIND_ERR:
++		return "MW_BIND_ERR";
++	case MLX5_CQE_SYNDROME_BAD_RESP_ERR:
++		return "BAD_RESP_ERR";
++	case MLX5_CQE_SYNDROME_LOCAL_ACCESS_ERR:
++		return "LOCAL_ACCESS_ERR";
++	case MLX5_CQE_SYNDROME_REMOTE_INVAL_REQ_ERR:
++		return "REMOTE_INVAL_REQ_ERR";
++	case MLX5_CQE_SYNDROME_REMOTE_ACCESS_ERR:
++		return "REMOTE_ACCESS_ERR";
++	case MLX5_CQE_SYNDROME_REMOTE_OP_ERR:
++		return "REMOTE_OP_ERR";
++	case MLX5_CQE_SYNDROME_TRANSPORT_RETRY_EXC_ERR:
++		return "TRANSPORT_RETRY_EXC_ERR";
++	case MLX5_CQE_SYNDROME_RNR_RETRY_EXC_ERR:
++		return "RNR_RETRY_EXC_ERR";
++	case MLX5_CQE_SYNDROME_REMOTE_ABORTED_ERR:
++		return "REMOTE_ABORTED_ERR";
++	default:
++		return "UNKNOWN";
++	}
++}
 +
-+	addr_h = cpu_to_be32(upper_32_bits(dma_handle));
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx, offset_h, addr_h);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write ring addr high: %d\n",
-+				     err);
-+		return err;
++static void mlx5_nodnic_handle_err_cqe(struct mlx5_nodnic_cq *cq,
++				       struct mlx5_cqe64 *cqe64,
++				       int napi_budget)
++{
++	struct mlx5_nodnic_priv *priv = container_of(cq,
++						     struct mlx5_nodnic_priv,
++						     cq);
++	struct mlx5_err_cqe *err_cqe = (struct mlx5_err_cqe *)cqe64;
++	u8 vendor_syndrome, syndrome;
++	const char *queue_type;
++	u16 wqe_counter;
++	u8 opcode;
++
++	opcode = err_cqe->op_own >> 4;
++	syndrome = err_cqe->syndrome;
++	vendor_syndrome = err_cqe->vendor_err_synd;
++	wqe_counter = be16_to_cpu(err_cqe->wqe_counter);
++
++	queue_type = (opcode == OPCODE_CQ_SEND_ERR) ? "SQ" : "RQ";
++
++	if (net_ratelimit()) {
++		netdev_err(priv->netdev,
++			   "%s CQE error: syndrome=0x%02x (%s), vendor_syndrome=0x%02x, wqe_counter=%u, cq_ci=%d\n",
++			   queue_type,
++			   syndrome, mlx5_nodnic_cqe_err_syndrome_str(syndrome),
++			   vendor_syndrome, wqe_counter, cq->cc);
++
++		print_hex_dump(KERN_ERR, "mlx5_nodnic err CQE: ",
++			       DUMP_PREFIX_OFFSET, 16, 1, err_cqe,
++			       sizeof(*err_cqe), false);
 +	}
 +
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, offset_l, &addr_l);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read ring addr low: %d\n",
-+				     err);
-+		return err;
++	if (opcode == OPCODE_CQ_SEND_ERR) {
++		struct mlx5_nodnic_sq *sq = &priv->sq;
++		u16 sq_pi = mlx5_nodnic_sq_get_pi(sq, wqe_counter);
++
++		mlx5_nodnic_complete_send_wqe(sq, &sq->wqe_info[sq_pi],
++					      napi_budget);
++	} else {
++		struct mlx5_nodnic_rq *rq = &priv->rq;
++		u16 ci = wqe_counter & (rq->ring.num_entries - 1);
++
++		mlx5_nodnic_release_rx_wqe(rq, ci);
++	}
++}
++
++static u32 mlx5_nodnic_cq_get_ci(struct mlx5_nodnic_cq *cq)
++{
++	return cq->cc & (cq->num_entries - 1);
++}
++
++static u8 mlx5_nodnic_cq_get_sw_ownership_val(struct mlx5_nodnic_cq *cq)
++{
++	return (cq->cc >> cq->log_num_entries) & 1;
++}
++
++static struct mlx5_cqe64 *mlx5_nodnic_cq_get_cqe(struct mlx5_nodnic_cq *cq)
++{
++	u8 cqe_ownership_bit, sw_ownership_val;
++	struct mlx5_cqe64 *cqe;
++	u32 ci;
++
++	ci = mlx5_nodnic_cq_get_ci(cq);
++	cqe = (struct mlx5_cqe64 *)cq->ring.wq + ci;
++
++	cqe_ownership_bit = cqe->op_own & MLX5_NODNIC_CQE_OWNER_MASK;
++	sw_ownership_val = mlx5_nodnic_cq_get_sw_ownership_val(cq);
++	if (cqe_ownership_bit != sw_ownership_val)
++		return NULL;
++
++	/* ensure cqe content is read after cqe ownership bit */
++	dma_rmb();
++
++	return cqe;
++}
++
++static u8 mlx5_nodnic_cq_get_opcode(struct mlx5_cqe64 *cqe)
++{
++	return cqe->op_own >> 4;
++}
++
++static bool mlx5_nodnic_cqe_is_rx(struct mlx5_cqe64 *cqe)
++{
++	u8 opcode = mlx5_nodnic_cq_get_opcode(cqe);
++
++	return opcode == OPCODE_CQ_RECV || opcode == OPCODE_CQ_RECV_ERR;
++}
++
++static enum mlx5_nodnic_cqe_result
++mlx5_nodnic_handle_cqe(struct mlx5_nodnic_cq *cq, struct mlx5_cqe64 *cqe,
++		       int budget)
++{
++	struct net_device *netdev =
++		container_of(cq, struct mlx5_nodnic_priv, cq)->netdev;
++	u8 opcode = mlx5_nodnic_cq_get_opcode(cqe);
++	enum mlx5_nodnic_cqe_result result;
++
++	switch (opcode) {
++	case OPCODE_CQ_SEND:
++		mlx5_nodnic_handle_send_cqe(cq, cqe, budget);
++		result = MLX5_NODNIC_CQE_TX;
++		break;
++
++	case OPCODE_CQ_RECV:
++		mlx5_nodnic_handle_recv_cqe(cq, cqe);
++		result = MLX5_NODNIC_CQE_RX;
++		break;
++
++	case OPCODE_CQ_SEND_ERR:
++		mlx5_nodnic_handle_err_cqe(cq, cqe, budget);
++		result = MLX5_NODNIC_CQE_TX;
++		break;
++
++	case OPCODE_CQ_RECV_ERR:
++		mlx5_nodnic_handle_err_cqe(cq, cqe, budget);
++		result = MLX5_NODNIC_CQE_RX;
++		break;
++
++	case OPCODE_CQ_INVALID:
++		/* Invalid/stale CQE - silently consume it.
++		 * This can occur after device restart when stale CQEs
++		 * from the previous session are still in the hardware CQ.
++		 */
++		result = MLX5_NODNIC_CQE_IGNORED;
++		break;
++
++	default:
++		netdev_err(netdev,
++			   "unexpected CQE opcode 0x%02x at cq_ci=%d\n",
++			   opcode, cq->cc);
++		result = MLX5_NODNIC_CQE_IGNORED;
++		break;
 +	}
 +
-+	MLX5_SET(nodnic_q_addr_l, &addr_l, q_addr_l,
-+		 lower_32_bits(dma_handle) >> 12);
-+
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx, offset_l, addr_l);
-+	if (err)
-+		mlx5_nodnic_core_err(dev, "failed to write ring addr low: %d\n",
-+				     err);
-+	return err;
++	cq->cc++;
++	return result;
 +}
 +
-+static u32 mlx5_nodnic_calc_ring_size(struct mlx5_nodnic_core_dev *dev,
-+				      int stride)
-+{
-+	u32 ring_size = MLX5_NODNIC_RING_ENTRIES * stride;
-+	u32 max_supported = 1U << dev->log_max_ring_size;
-+
-+	return min(ring_size, max_supported);
-+}
-+
-+static int mlx5_nodnic_write_ring_size(struct mlx5_nodnic_core_dev *dev,
-+				       int offset, int size)
-+{
-+	__be32 addr_l;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, offset, &addr_l);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read ring size: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	MLX5_SET(nodnic_q_addr_l, &addr_l, log_size, ilog2(size));
-+
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx, offset, addr_l);
-+	if (err)
-+		mlx5_nodnic_core_err(dev, "failed to write ring size: %d\n",
-+				     err);
-+	return err;
-+}
-+
-+static int mlx5_nodnic_read_qn(struct mlx5_nodnic_core_dev *dev,
-+			       struct mlx5_nodnic_ring *ring, u32 offset)
-+{
-+	__be32 qn_dword;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, offset, &qn_dword);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read queue number: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	ring->qn = MLX5_GET(nodnic_ring_q_number, &qn_dword, queue_number);
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_write_ring_dbr_addr(struct mlx5_nodnic_core_dev *dev,
-+					   u32 ring_offset)
-+{
-+	int off_h = ring_offset + MLX5_NODNIC_RING_DBR_ADDR_H;
-+	int off_l = ring_offset + MLX5_NODNIC_RING_DBR_ADDR_L;
-+	struct mlx5_nodnic_dbr *dbr = &dev->priv->dbr;
-+	__be32 dbr_h, dbr_l;
-+	int err;
-+
-+	dbr_l = 0;
-+	MLX5_SET(nodnic_ring_dbr_addr_l, &dbr_l, db_record_addr_l,
-+		 (u32)(dbr->dma_handle >> 2));
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx, off_l, dbr_l);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write ring DBR addr low: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	dbr_h = cpu_to_be32(upper_32_bits(dbr->dma_handle));
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx, off_h, dbr_h);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write ring DBR addr high: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_alloc_ring(struct mlx5_nodnic_core_dev *dev,
-+				  struct mlx5_nodnic_ring *ring, int size)
-+{
-+	dma_addr_t dma_handle;
-+	void *buf;
-+
-+	buf = dma_alloc_coherent(dev->device, size, &dma_handle, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	*ring = (struct mlx5_nodnic_ring) {
-+		.wq		= buf,
-+		.dma_handle	= dma_handle,
-+		.size		= size,
-+	};
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_free_ring(struct mlx5_nodnic_core_dev *dev,
-+				  struct mlx5_nodnic_ring *ring)
-+{
-+	dma_free_coherent(dev->device, ring->size, ring->wq,
-+			  ring->dma_handle);
-+	memset(ring, 0, sizeof(*ring));
-+}
-+
-+static int mlx5_nodnic_init_ring(struct mlx5_nodnic_core_dev *dev,
-+				 struct mlx5_nodnic_ring *ring, u32 ring_offset,
-+				 int stride)
-+{
-+	int ring_addr_h = ring_offset + MLX5_NODNIC_RING_ADDR_H;
-+	int ring_addr_l = ring_offset + MLX5_NODNIC_RING_ADDR_L;
-+	int size, err;
-+
-+	size = mlx5_nodnic_calc_ring_size(dev, stride);
-+
-+	err = mlx5_nodnic_alloc_ring(dev, ring, size);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_write_ring_addr(dev, ring->dma_handle, ring_addr_h,
-+					  ring_addr_l);
-+	if (err)
-+		goto err_ring_free;
-+
-+	err = mlx5_nodnic_write_ring_size(dev, ring_addr_l, size);
-+	if (err)
-+		goto err_ring_free;
-+
-+	ring->num_entries = size / stride;
-+
-+	err = mlx5_nodnic_read_qn(dev, ring,
-+				  ring_offset + MLX5_NODNIC_RING_QUEUE_NUMBER);
-+	if (err)
-+		goto err_ring_free;
-+
-+	err = mlx5_nodnic_write_ring_dbr_addr(dev, ring_offset);
-+	if (err)
-+		goto err_ring_free;
-+
-+	return 0;
-+
-+err_ring_free:
-+	mlx5_nodnic_free_ring(dev, ring);
-+	return err;
-+}
-+
-+static int mlx5_nodnic_alloc_dbr(struct mlx5_nodnic_core_dev *dev,
-+				 struct mlx5_nodnic_dbr *dbr)
-+{
-+	const u32 bytes = MLX5_NODNIC_DBR_WORDS * sizeof(__be32);
-+	dma_addr_t dma_handle;
-+	void *buf;
-+
-+	buf = dma_alloc_coherent(dev->device, bytes, &dma_handle, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	*dbr = (struct mlx5_nodnic_dbr) {
-+		.db		= (__be32 *)buf,
-+		.alloc_size	= bytes,
-+		.dma_handle	= dma_handle,
-+	};
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_free_dbr(struct mlx5_nodnic_core_dev *dev,
-+				 struct mlx5_nodnic_dbr *dbr)
-+{
-+	if (!dbr->db)
-+		return;
-+
-+	dma_free_coherent(dev->device, dbr->alloc_size, dbr->db,
-+			  dbr->dma_handle);
-+}
-+
-+static int mlx5_nodnic_init_cq_dbr(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_dbr *dbr = &dev->priv->cq.dbr;
-+	__be32 dbr_h, dbr_l;
-+	int err;
-+
-+	err = mlx5_nodnic_alloc_dbr(dev, dbr);
-+	if (err)
-+		return err;
-+
-+	dbr_l = cpu_to_be32(lower_32_bits(dbr->dma_handle));
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx,
-+					     MLX5_NODNIC_CQ_DBR_ADDR_L,
-+					     dbr_l);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write CQ DBR addr low: %d\n",
-+				     err);
-+		goto err_free_dbr;
-+	}
-+
-+	dbr_h = cpu_to_be32(upper_32_bits(dbr->dma_handle));
-+	err = mlx5_nodnic_vsc_cfg_write_be32(dev->vsc_ctx,
-+					     MLX5_NODNIC_CQ_DBR_ADDR_H,
-+					     dbr_h);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write CQ DBR addr high: %d\n",
-+				     err);
-+		goto err_free_dbr;
-+	}
-+
-+	dev->priv->cq.dbr.db[1] = MLX5_NODNIC_CQ_INIT_CMD_SN;
-+
-+	return 0;
-+
-+err_free_dbr:
-+	mlx5_nodnic_free_dbr(dev, &dev->priv->cq.dbr);
-+	return err;
-+}
-+
-+static void mlx5_nodnic_cleanup_cq_dbr(struct mlx5_nodnic_core_dev *dev)
-+{
-+	mlx5_nodnic_free_dbr(dev,  &dev->priv->cq.dbr);
-+}
-+
-+/* log_cq_size should be read after rq and sq ring sizes were set. */
-+static int mlx5_nodnic_read_cq_ring_size(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_cq *cq = &dev->priv->cq;
-+	__be32 cq_addr_l;
-+	u32 log_cq_size;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx,
-+					    MLX5_NODNIC_PORT_CQ_ADDR_L,
-+					    &cq_addr_l);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read CQ ring size: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	log_cq_size = MLX5_GET(nodnic_q_addr_l, &cq_addr_l, log_size);
-+	cq->num_entries = 1ULL << log_cq_size;
-+	cq->log_num_entries = log_cq_size;
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_init_cq_ring(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_cq *cq = &dev->priv->cq;
-+	struct mlx5_nodnic_ring *ring;
-+	int err;
-+
-+	ring = &cq->ring;
-+
-+	err = mlx5_nodnic_read_cq_ring_size(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_alloc_ring(dev, ring,
-+				     cq->num_entries * MLX5_NODNIC_CQE_SIZE_B);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_write_ring_addr(dev, ring->dma_handle,
-+					  MLX5_NODNIC_PORT_CQ_ADDR_H,
-+					  MLX5_NODNIC_PORT_CQ_ADDR_L);
-+	if (err)
-+		goto err_free_cq;
-+
-+	return 0;
-+
-+err_free_cq:
-+	mlx5_nodnic_free_ring(dev, &cq->ring);
-+	return err;
-+}
-+
-+static void mlx5_nodnic_cleanup_cq_ring(struct mlx5_nodnic_core_dev *dev)
-+{
-+	mlx5_nodnic_free_ring(dev, &dev->priv->cq.ring);
-+}
-+
-+static int mlx5_nodnic_read_cq_n(struct mlx5_nodnic_core_dev *dev)
-+{
-+	__be32 cq_n;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, MLX5_NODNIC_CQ_N,
-+					    &cq_n);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read CQ number: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	dev->priv->cq.cqn = MLX5_GET(nodnic_cqn, &cq_n, cq_n);
-+
-+	return 0;
-+}
-+
-+int mlx5_nodnic_init_working_buffer(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_ring *work_buf = &dev->priv->working_buffer;
-+	u32 size = SZ_1K << dev->log_working_buffer_size;
-+	int err;
-+
-+	err = mlx5_nodnic_alloc_ring(dev, work_buf, size);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_write_ring_addr(dev, work_buf->dma_handle,
-+					  MLX5_NODNIC_PORT_WORK_BUF_ADDR_H,
-+					  MLX5_NODNIC_PORT_WORK_BUF_ADDR_L);
-+	if (err)
-+		goto err_free_working_buffer;
-+
-+	return 0;
-+
-+err_free_working_buffer:
-+	mlx5_nodnic_free_ring(dev, work_buf);
-+	return err;
-+}
-+
-+int mlx5_nodnic_open_cq(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_cq *cq = &dev->priv->cq;
-+	int err;
-+
-+	cq->cc = 0;
-+
-+	err = mlx5_nodnic_init_cq_ring(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_init_cq_dbr(dev);
-+	if (err)
-+		goto err_cleanup_ring;
-+
-+	err = mlx5_nodnic_read_cq_n(dev);
-+	if (err)
-+		goto err_cleanup_dbr;
-+
-+	return 0;
-+
-+err_cleanup_dbr:
-+	mlx5_nodnic_cleanup_cq_dbr(dev);
-+err_cleanup_ring:
-+	mlx5_nodnic_cleanup_cq_ring(dev);
-+	return err;
-+}
-+
-+static void mlx5_nodnic_close_cq(struct mlx5_nodnic_cq *cq)
++void mlx5_nodnic_arm_cq(struct mlx5_nodnic_cq *cq)
 +{
 +	struct mlx5_nodnic_core_dev *dev =
 +		container_of(cq, struct mlx5_nodnic_priv, cq)->core_dev;
++	__be32 doorbell[2];
++	u32 sn, ci, val;
 +
-+	mlx5_nodnic_cleanup_cq_dbr(dev);
-+	mlx5_nodnic_cleanup_cq_ring(dev);
-+}
++	sn = cq->arm_sn & 3;
++	ci = cq->cc & 0xffffff;
++	val = sn << 28 | MLX5_CQ_DB_REQ_NOT | ci;
 +
-+int mlx5_nodnic_open_sq(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_priv *priv = dev->priv;
-+	struct mlx5_nodnic_sq *sq = &priv->sq;
-+	struct mlx5_nodnic_ring *ring;
-+	int err;
++	/* arm_db is the second dword of the CQ doorbell record */
++	cq->dbr.db[1] = cpu_to_be32(val);
 +
-+	sq->netdev = priv->netdev;
-+	sq->device = dev->device;
-+	sq->pc = 0;
-+	sq->cc = 0;
-+	ring = &sq->ring;
-+
-+	err = mlx5_nodnic_init_ring(dev, ring, MLX5_NODNIC_SEND_RING_OFFSET,
-+				    MLX5_NODNIC_SQ_WQEBB_B);
-+	if (err)
-+		return err;
-+
-+	ring->lkey = dev->lkey;
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_close_sq(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_sq *sq = &dev->priv->sq;
-+
-+	mlx5_nodnic_free_ring(dev, &sq->ring);
-+}
-+
-+int mlx5_nodnic_open_rq(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_rq *rq = &dev->priv->rq;
-+	struct mlx5_nodnic_ring *ring;
-+	int err;
-+
-+	rq->pc = 0;
-+	rq->cc = 0;
-+	ring = &rq->ring;
-+
-+	err = mlx5_nodnic_init_ring(dev, ring, MLX5_NODNIC_RECEIVE_RING_OFFSET,
-+				    MLX5_NODNIC_RQ_STRIDE_BYTES);
-+	if (err)
-+		return err;
-+
-+	ring->lkey = dev->lkey;
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_close_rq(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_rq *rq = &dev->priv->rq;
-+
-+	mlx5_nodnic_free_ring(dev, &rq->ring);
-+}
-+
-+static int mlx5_nodnic_open_queues(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
-+	int err;
-+
-+	/* one doorbell record shared by both SQ and RQ */
-+	err = mlx5_nodnic_alloc_dbr(dev, &dev->priv->dbr);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_vsc_context_acquire(vsc_ctx);
-+	if (err)
-+		goto err_free_dbr;
-+
-+	err = mlx5_nodnic_open_sq(dev);
-+	if (err)
-+		goto err_release_vsc;
-+
-+	err = mlx5_nodnic_open_rq(dev);
-+	if (err)
-+		goto err_close_sq;
-+
-+	err = mlx5_nodnic_open_cq(dev);
-+	if (err)
-+		goto err_close_rq;
-+
-+	err = mlx5_nodnic_init_working_buffer(dev);
-+	if (err)
-+		goto err_close_cq;
-+
-+	mlx5_nodnic_vsc_context_release(vsc_ctx);
-+
-+	return 0;
-+
-+err_close_cq:
-+	mlx5_nodnic_close_cq(&dev->priv->cq);
-+err_close_rq:
-+	mlx5_nodnic_close_rq(dev);
-+err_close_sq:
-+	mlx5_nodnic_close_sq(dev);
-+err_release_vsc:
-+	mlx5_nodnic_vsc_context_release(vsc_ctx);
-+err_free_dbr:
-+	mlx5_nodnic_free_dbr(dev, &dev->priv->dbr);
-+
-+	return err;
-+}
-+
-+static void mlx5_nodnic_close_queues(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_priv *priv = dev->priv;
-+
-+	mlx5_nodnic_free_ring(dev, &priv->working_buffer);
-+	mlx5_nodnic_close_cq(&priv->cq);
-+	mlx5_nodnic_close_rq(dev);
-+	mlx5_nodnic_close_sq(dev);
-+	mlx5_nodnic_free_dbr(dev, &priv->dbr);
-+}
-+
-+static void mlx5_nodnic_update_carrier(struct mlx5_nodnic_priv *priv,
-+				       __be32 event)
-+{
-+	u32 port_state = MLX5_GET(nodnic_port_event, &event, port_state);
-+	bool up = port_state == MLX5_NODNIC_PORT_STATE_ACTIVE;
-+
-+	/* Force re-notification if state is unchanged */
-+	if (up == netif_carrier_ok(priv->netdev)) {
-+		netif_carrier_event(priv->netdev);
-+		return;
-+	}
-+	if (up) {
-+		netif_carrier_on(priv->netdev);
-+		netdev_info(priv->netdev, "Link up\n");
-+	} else {
-+		netif_carrier_off(priv->netdev);
-+		netdev_info(priv->netdev, "Link down\n");
-+	}
-+}
-+
-+static int mlx5_nodnic_refresh_carrier_locked(struct mlx5_nodnic_priv *priv)
-+{
-+	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
-+	struct mlx5_nodnic_vsc_ctx *vsc_ctx;
-+	__be32 event;
-+	int err;
-+
-+	vsc_ctx = dev->vsc_ctx;
-+	err = mlx5_nodnic_vsc_context_acquire(vsc_ctx);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(vsc_ctx, MLX5_NODNIC_PORT_EVENT,
-+					    &event);
-+	mlx5_nodnic_vsc_context_release(vsc_ctx);
-+
-+	if (!err)
-+		mlx5_nodnic_update_carrier(priv, event);
-+
-+	return err;
-+}
-+
-+void mlx5_nodnic_refresh_carrier(struct mlx5_nodnic_priv *priv)
-+{
-+	mutex_lock(&priv->state_lock);
-+	if (test_bit(MLX5_NODNIC_STATE_OPENED, &priv->state))
-+		mlx5_nodnic_refresh_carrier_locked(priv);
-+	mutex_unlock(&priv->state_lock);
-+}
-+
-+int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
-+	__be32 val = 0;
-+	int err;
-+
-+	/* data_msix_en, event_msix_en must be set before activating port */
-+	MLX5_SET(nodnic_port_network, &val, data_msix_en, 1);
-+	MLX5_SET(nodnic_port_network, &val, event_msix_en, 1);
-+	err = mlx5_nodnic_vsc_cfg_write_be32(vsc_ctx, MLX5_NODNIC_PORT_NETWORK,
-+					     val);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write port network (msix): %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	MLX5_SET(nodnic_port_network, &val, network_en, 1);
-+	MLX5_SET(nodnic_port_network, &val, receive_filter_en, BIT(0));
-+
-+	err = mlx5_nodnic_vsc_cfg_write_be32(vsc_ctx, MLX5_NODNIC_PORT_NETWORK,
-+					     val);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write port network (enable): %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	/* Enable bus mastering only now, after the writes above, so the
-+	 * device can't resume DMA with stale state.
++	/* Make sure that the doorbell record in host memory is
++	 * written before ringing the doorbell via PCI MMIO.
 +	 */
-+	pci_set_master(dev->pdev);
++	wmb();
 +
-+	/* dma enabling requires a separate write */
-+	MLX5_SET(nodnic_port_network, &val, dma_en, 1);
++	doorbell[0] = cpu_to_be32(val);
++	doorbell[1] = cpu_to_be32(cq->cqn);
 +
-+	err = mlx5_nodnic_vsc_cfg_write_be32(vsc_ctx, MLX5_NODNIC_PORT_NETWORK,
-+					     val);
-+	if (err)
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write port network (dma): %d\n",
-+				     err);
-+
-+	return err;
++	mlx5_write64(doorbell, dev->uar_base + MLX5_CQ_DOORBELL);
 +}
 +
-+void mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev)
++int mlx5_nodnic_napi_poll(struct napi_struct *napi, int budget)
 +{
-+	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
-+	__be32 val;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(vsc_ctx, MLX5_NODNIC_PORT_NETWORK,
-+					    &val);
-+	if (err)
-+		goto out;
-+
-+	MLX5_SET(nodnic_port_network, &val, dma_en, 0);
-+	MLX5_SET(nodnic_port_network, &val, network_en, 0);
-+	err = mlx5_nodnic_vsc_cfg_write_be32(vsc_ctx, MLX5_NODNIC_PORT_NETWORK,
-+					     val);
-+	if (err)
-+		goto out;
-+
-+	/* data_msix_en, event_msix_en can't be modified while port is active */
-+	MLX5_SET(nodnic_port_network, &val, data_msix_en, 0);
-+	MLX5_SET(nodnic_port_network, &val, event_msix_en, 0);
-+	err = mlx5_nodnic_vsc_cfg_write_be32(vsc_ctx, MLX5_NODNIC_PORT_NETWORK,
-+					     val);
-+
-+out:
-+	if (err)
-+		mlx5_nodnic_core_warn(dev,
-+				      "failed to read/write to vsc err %d\n",
-+				      err);
-+}
-+
-+static int mlx5_nodnic_init_uar_map(struct mlx5_nodnic_core_dev *dev)
-+{
-+	void __iomem *base;
-+	phys_addr_t paddr;
-+	u32 uar_page_size;
-+
-+	uar_page_size = 1U << dev->log_uar_page_size;
-+
-+	paddr = dev->bar_addr +
-+		((phys_addr_t)dev->send_ring0_uar_index * uar_page_size);
-+
-+	base = ioremap(paddr, uar_page_size);
-+	if (!base) {
-+		mlx5_nodnic_core_err(dev, "failed to map UAR\n");
-+		return -ENOMEM;
-+	}
-+
-+	dev->uar_base = base;
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_cleanup_uar_map(struct mlx5_nodnic_core_dev *dev)
-+{
-+	if (!dev->uar_base)
-+		return;
-+
-+	iounmap(dev->uar_base);
-+	dev->uar_base = NULL;
-+}
-+
-+static int mlx5_nodnic_open_locked(struct net_device *netdev)
-+{
-+	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
-+	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
-+	int err;
-+
-+	err = mlx5_nodnic_init_uar_map(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_open_queues(dev);
-+	if (err)
-+		goto err_uar;
-+
-+	set_bit(MLX5_NODNIC_STATE_OPENED, &priv->state);
-+
-+	err = mlx5_nodnic_refresh_carrier_locked(priv);
-+	if (err)
-+		netdev_err(netdev, "Failed to query carrier, err=%d\n", err);
-+
-+	return 0;
-+
-+err_uar:
-+	mlx5_nodnic_cleanup_uar_map(dev);
-+	return err;
-+}
-+
-+int mlx5_nodnic_open(struct net_device *netdev)
-+{
-+	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
-+	int err;
-+
-+	mutex_lock(&priv->state_lock);
-+	err = mlx5_nodnic_open_locked(netdev);
-+	mutex_unlock(&priv->state_lock);
-+
-+	return err;
-+}
-+
-+static int mlx5_nodnic_close_locked(struct net_device *netdev)
-+{
-+	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
-+	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
-+
-+	clear_bit(MLX5_NODNIC_STATE_OPENED, &priv->state);
-+	netif_carrier_off(netdev);
-+	netdev_info(netdev, "Link down\n");
-+	mlx5_nodnic_close_queues(dev);
-+
-+	return 0;
-+}
-+
-+int mlx5_nodnic_close(struct net_device *netdev)
-+{
-+	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
-+	int err = 0;
-+
-+	mutex_lock(&priv->state_lock);
-+	if (!test_bit(MLX5_NODNIC_STATE_OPENED, &priv->state)) {
-+		mutex_unlock(&priv->state_lock);
-+		return 0;
-+	}
-+
-+	err = mlx5_nodnic_close_locked(netdev);
-+	mutex_unlock(&priv->state_lock);
-+
-+	mlx5_nodnic_cleanup_uar_map(priv->core_dev);
-+
-+	return err;
-+}
-+
-+static const struct net_device_ops mlx5_nodnic_netdev_ops = {
-+	.ndo_open		= mlx5_nodnic_open,
-+	.ndo_stop		= mlx5_nodnic_close,
-+};
-+
-+void mlx5_nodnic_build_netdev(struct net_device *netdev)
-+{
-+	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
-+	struct mlx5_nodnic_core_dev *core_dev;
-+
-+	core_dev = priv->core_dev;
-+
-+	SET_NETDEV_DEV(netdev, core_dev->device);
-+
-+	netdev->netdev_ops = &mlx5_nodnic_netdev_ops;
-+	netdev->request_ops_lock = true;
-+
-+	eth_hw_addr_set(netdev, core_dev->mac_address);
-+}
-+
-+static void mlx5_nodnic_init_priv(struct mlx5_nodnic_priv *priv,
-+				  struct net_device *netdev,
-+				  struct mlx5_nodnic_core_dev *core_dev)
-+{
-+	priv->netdev = netdev;
-+	priv->core_dev = core_dev;
-+	mutex_init(&priv->state_lock);
-+}
-+
-+static void mlx5_nodnic_cleanup_priv(struct mlx5_nodnic_priv *priv)
-+{
-+	mutex_destroy(&priv->state_lock);
-+}
-+
-+struct net_device *mlx5_nodnic_create_netdev(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_priv *priv;
-+	struct net_device *netdev;
-+
-+	netdev = alloc_etherdev_mqs(sizeof(struct mlx5_nodnic_priv), 1, 1);
-+	if (!netdev)
-+		return NULL;
-+
-+	priv = netdev_priv(netdev);
-+	mlx5_nodnic_init_priv(priv, netdev, dev);
-+	dev->priv = priv;
-+
-+	netif_carrier_off(netdev);
-+	netif_tx_disable(netdev);
-+	dev_net_set(netdev, &init_net);
-+
-+	return netdev;
-+}
-+
-+void mlx5_nodnic_cleanup_netdev(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_priv *priv;
-+	struct net_device *netdev;
-+
-+	if (!dev->priv)
-+		return;
-+
-+	priv = dev->priv;
-+	netdev = priv->netdev;
-+	if (!netdev)
-+		return;
-+
-+	if (dev->netdev_registered) {
-+		netif_device_detach(netdev);
-+		unregister_netdev(netdev);
-+		dev->netdev_registered = false;
-+	}
-+
-+	mlx5_nodnic_cleanup_priv(priv);
-+	dev->priv = NULL;
-+
-+	free_netdev(netdev);
-+}
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-new file mode 100644
-index 000000000000..b905deda56dc
---- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-@@ -0,0 +1,867 @@
-+// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
-+// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+#include <linux/dma-mapping.h>
-+#include <linux/etherdevice.h>
-+#include <linux/init.h>
-+#include <linux/module.h>
-+#include <linux/pci.h>
-+
-+#include "en.h"
-+#include "nodnic_ifc.h"
-+#include "nodnic.h"
-+#include "nodnic_pci_vsc.h"
-+
-+MODULE_DESCRIPTION("Nvidia Mellanox MLX5_NODNIC core driver");
-+MODULE_LICENSE("Dual BSD/GPL");
-+
-+#define MLX5_NODNIC_FW_INIT_TIMEOUT_MS 120000
-+#define MLX5_NODNIC_FW_INIT_WARN_MS 20000
-+#define MLX5_NODNIC_FW_PRE_INIT_WAIT_MS 2
-+
-+static int mlx5_nodnic_pci_enable_device(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct pci_dev *pdev = dev->pdev;
-+	int err = 0;
-+
-+	mutex_lock(&dev->pci_status_mutex);
-+	if (dev->pci_status == MLX5_NODNIC_PCI_STATUS_DISABLED) {
-+		err = pci_enable_device(pdev);
-+		if (!err)
-+			dev->pci_status = MLX5_NODNIC_PCI_STATUS_ENABLED;
-+	}
-+	mutex_unlock(&dev->pci_status_mutex);
-+
-+	return err;
-+}
-+
-+static void mlx5_nodnic_pci_disable_device(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct pci_dev *pdev = dev->pdev;
-+
-+	mutex_lock(&dev->pci_status_mutex);
-+	if (dev->pci_status == MLX5_NODNIC_PCI_STATUS_ENABLED) {
-+		pci_disable_device(pdev);
-+		dev->pci_status = MLX5_NODNIC_PCI_STATUS_DISABLED;
-+	}
-+	mutex_unlock(&dev->pci_status_mutex);
-+}
-+
-+static int request_bar(struct pci_dev *pdev)
-+{
-+	int err;
-+
-+	if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
-+		dev_err(&pdev->dev, "Missing registers BAR, aborting\n");
-+		return -ENODEV;
-+	}
-+
-+	err = pci_request_regions(pdev, KBUILD_MODNAME);
-+	if (err)
-+		dev_err(&pdev->dev, "Couldn't get PCI resources, aborting\n");
-+
-+	return err;
-+}
-+
-+static void release_bar(struct pci_dev *pdev)
-+{
-+	pci_release_regions(pdev);
-+}
-+
-+static int set_dma_caps(struct pci_dev *pdev)
-+{
-+	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64))) {
-+		int err;
-+
-+		dev_warn(&pdev->dev,
-+			 "couldn't set 64-bit PCI DMA mask\n");
-+		err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-+		if (err) {
-+			dev_err(&pdev->dev,
-+				"can't set PCI DMA mask, aborting\n");
-+			return err;
-+		}
-+	}
-+
-+	dma_set_max_seg_size(&pdev->dev, 2u * 1024 * 1024 * 1024);
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_pci_close(struct mlx5_nodnic_core_dev *dev)
-+{
-+	pci_free_irq_vectors(dev->pdev);
-+	iounmap(dev->iseg);
-+	release_bar(dev->pdev);
-+	mlx5_nodnic_pci_disable_device(dev);
-+	mlx5_nodnic_vsc_cleanup(dev->vsc_ctx);
-+}
-+
-+static int
-+mlx5_nodnic_pci_init(struct mlx5_nodnic_core_dev *dev, struct pci_dev *pdev)
-+{
-+	int err;
-+
-+	mutex_init(&dev->pci_status_mutex);
-+	pci_set_drvdata(dev->pdev, dev);
-+
-+	dev->bar_addr = pci_resource_start(pdev, 0);
-+
-+	err = mlx5_nodnic_pci_enable_device(dev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "cannot enable PCI device, aborting\n");
-+		return err;
-+	}
-+
-+	err = request_bar(pdev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "error requesting BARs, aborting\n");
-+		goto err_disable;
-+	}
-+
-+	err = set_dma_caps(pdev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed setting DMA capabilities mask, aborting\n");
-+		goto err_release_bar;
-+	}
-+
-+	dev->iseg = ioremap(dev->bar_addr, sizeof(*dev->iseg));
-+	if (!dev->iseg) {
-+		err = -ENOMEM;
-+		mlx5_nodnic_core_err(dev,
-+				     "failed mapping initialization segment, aborting\n");
-+		goto err_release_bar;
-+	}
-+
-+	dev->vsc_ctx = mlx5_nodnic_vsc_init(dev->pdev);
-+	if (!dev->vsc_ctx) {
-+		err = -EINVAL;
-+		goto err_unmap;
-+	}
-+
-+	if (!pci_find_capability(dev->pdev, PCI_CAP_ID_MSIX)) {
-+		mlx5_nodnic_core_err(dev,
-+				     "msi-x support is not supported in pci, aborting\n");
-+		err = -EOPNOTSUPP;
-+		goto err_vsc_cleanup;
-+	}
-+
-+	err = pci_alloc_irq_vectors(pdev,
-+				    MLX5_NODNIC_NUM_MSIX, MLX5_NODNIC_NUM_MSIX,
-+				    PCI_IRQ_MSIX);
-+	if (err < 0) {
-+		mlx5_nodnic_core_err(dev, "pci_alloc_irq_vectors failed: %d\n",
-+				     err);
-+		goto err_vsc_cleanup;
-+	}
-+
-+	return 0;
-+
-+err_vsc_cleanup:
-+	mlx5_nodnic_vsc_cleanup(dev->vsc_ctx);
-+err_unmap:
-+	iounmap(dev->iseg);
-+err_release_bar:
-+	release_bar(dev->pdev);
-+err_disable:
-+	mlx5_nodnic_pci_disable_device(dev);
-+	return err;
-+}
-+
-+int mlx5_nodnic_get_fw_initializing(struct mlx5_nodnic_core_dev *dev,
-+				    u8 *initializing)
-+{
-+	__be32 data;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_read_be32(dev->vsc_ctx,
-+					MLX5_NODNIC_ISEG_INITIALIZING,
-+					&data);
-+	if (err)
-+		return err;
-+
-+	*initializing = MLX5_GET(nodnic_iseg_initializing_word, &data,
-+				 initializing);
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_wait_fw_init(struct mlx5_nodnic_core_dev *dev,
-+				    const char *init_state)
-+{
-+	unsigned long timeout =
-+		msecs_to_jiffies(MLX5_NODNIC_FW_INIT_TIMEOUT_MS);
-+	unsigned long warn_interval =
-+		msecs_to_jiffies(MLX5_NODNIC_FW_INIT_WARN_MS);
-+	unsigned long warn = jiffies + warn_interval;
-+	unsigned long end = jiffies + timeout;
-+	u8 fw_initializing;
-+	int err;
-+
-+	do {
-+		err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
-+		if (err)
-+			return err;
-+
-+		err = mlx5_nodnic_get_fw_initializing(dev, &fw_initializing);
-+		mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
-+		if (err) {
-+			mlx5_nodnic_core_err(dev,
-+					     "failed to read FW initializing state: %d\n",
-+					     err);
-+			return err;
-+		}
-+
-+		if (!fw_initializing)
++	struct mlx5_nodnic_cq *cq = container_of(napi,
++						 struct mlx5_nodnic_cq, napi);
++	struct mlx5_nodnic_priv *priv = container_of(cq,
++						     struct mlx5_nodnic_priv,
++						     cq);
++	int tx_work_done = 0, rx_work_done = 0;
++	enum mlx5_nodnic_cqe_result result;
++	struct mlx5_cqe64 *cqe;
++
++	while (true) {
++		cqe = mlx5_nodnic_cq_get_cqe(cq);
++		if (!cqe)
 +			break;
 +
-+		if (time_after(jiffies, end)) {
-+			mlx5_nodnic_core_err(dev,
-+					     "timeout waiting for FW to exit %s state (%u ms)\n",
-+					     init_state,
-+					     MLX5_NODNIC_FW_INIT_TIMEOUT_MS);
-+			return -ETIMEDOUT;
++		/* RX and TX share the CQ. With budget == 0 (netpoll) only TX
++		 * completions may be processed, leave RX CQEs in place.
++		 */
++		if (unlikely(!budget) && mlx5_nodnic_cqe_is_rx(cqe))
++			break;
++
++		result = mlx5_nodnic_handle_cqe(cq, cqe, budget);
++		switch (result) {
++		case MLX5_NODNIC_CQE_TX:
++			if (++tx_work_done >= MLX5_NODNIC_TX_CQ_POLL_BUDGET)
++				goto poll_done;
++			break;
++		case MLX5_NODNIC_CQE_RX:
++			if (++rx_work_done >= budget)
++				goto poll_done;
++			break;
++		case MLX5_NODNIC_CQE_IGNORED:
++			break;
 +		}
-+		if (time_after(jiffies, warn)) {
-+			mlx5_nodnic_core_warn(dev,
-+					      "FW still in %s state, %u ms remaining (state=0x%x)\n",
-+					      init_state,
-+					      jiffies_to_msecs(end - jiffies),
-+					      fw_initializing);
++	}
 +
-+			warn = jiffies + warn_interval;
-+		}
-+		msleep(MLX5_NODNIC_FW_PRE_INIT_WAIT_MS);
-+	} while (true);
++poll_done:
++	cq->dbr.db[0] = cpu_to_be32(cq->cc & 0xffffff);
 +
-+	return 0;
++	/* The CQ consumer index must be visible to the device before send
++	 * slots become reusable, otherwise a CQ overrun may occur.
++	 */
++	dma_wmb();
++	mlx5_nodnic_sq_publish_cc(&priv->sq);
++
++	if (unlikely(!budget))
++		return 0;
++
++	if (!mlx5_nodnic_rq_post_wqes(priv))
++		return budget;
++
++	if (rx_work_done >= budget ||
++	    tx_work_done >= MLX5_NODNIC_TX_CQ_POLL_BUDGET)
++		return budget;
++
++	if (napi_complete_done(napi, rx_work_done))
++		mlx5_nodnic_arm_cq(cq);
++
++	return rx_work_done;
 +}
 +
-+int mlx5_nodnic_check_supported(struct mlx5_nodnic_core_dev *dev)
++netdev_features_t
++mlx5_nodnic_check_features(struct sk_buff *skb, struct net_device *netdev,
++			   netdev_features_t features)
 +{
-+	__be32 initializing_word;
-+	int err;
++	features = vlan_features_check(skb, features);
 +
-+	err = mlx5_nodnic_vsc_read_be32(dev->vsc_ctx,
-+					MLX5_NODNIC_ISEG_INITIALIZING,
-+					&initializing_word);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed reading NODNIC initializing word: %d\n",
-+				     err);
-+		return err;
-+	}
++	/* Tunnel checksum offload isn't supported, use software checksum */
++	if (skb->encapsulation && (features & NETIF_F_CSUM_MASK))
++		return features & ~NETIF_F_CSUM_MASK;
 +
-+	if (!(MLX5_GET(nodnic_iseg_initializing_word, &initializing_word,
-+		       nic_interface_supported) &
-+		       BIT(MLX5_NODNIC_ISEG_NIC_INTERFACE_NO_DRAM_NIC))) {
-+		mlx5_nodnic_core_err(dev,
-+				     "NODNIC is not supported, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
++	return features;
 +}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
+index 90dc57695e1b..f2d52cfe91c0 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
+@@ -4,10 +4,12 @@
+ #ifndef __MLX5_NODNIC_EN_H__
+ #define __MLX5_NODNIC_EN_H__
+ 
++#include <net/page_pool/helpers.h>
+ #include <linux/if_vlan.h>
+ #include <linux/mlx5/device.h>
+ #include <linux/mutex.h>
+ #include <linux/netdevice.h>
++#include <linux/skbuff.h>
+ #include <linux/timer.h>
+ #include <linux/types.h>
+ 
+@@ -16,16 +18,32 @@
+ #define MLX5_NODNIC_SQ_WQEBB_B		64
+ #define MLX5_NODNIC_RQ_STRIDE_BYTES	16
+ 
++#define MLX5_NODNIC_ETH_HARD_MTU    (ETH_HLEN + VLAN_HLEN + ETH_FCS_LEN)
++#define MLX5_NODNIC_HW_MTU          (ETH_DATA_LEN + MLX5_NODNIC_ETH_HARD_MTU)
++#define MLX5_NODNIC_SKB_HEADROOM_BYTES  (NET_SKB_PAD + NET_IP_ALIGN)
 +
-+int mlx5_nodnic_write_nic_interface(struct mlx5_nodnic_core_dev *dev,
-+				    int interface)
+ enum {
+ 	MLX5_NODNIC_STATE_OPENED,
+ };
+ 
++enum {
++	MLX5_NODNIC_CQE_OWNER_MASK = 1,
++};
++
+ enum {
+ 	MLX5_NODNIC_RCV_DBR,
+ 	MLX5_NODNIC_SND_DBR,
+ 	MLX5_NODNIC_DBR_WORDS,
+ };
+ 
++enum mlx5_nodnic_cqe_opcode {
++	OPCODE_CQ_SEND,
++	OPCODE_CQ_RECV     = 0x2,
++	OPCODE_CQ_SEND_ERR = 0xD,
++	OPCODE_CQ_RECV_ERR,
++	OPCODE_CQ_INVALID,
++};
++
+ struct mlx5_nodnic_ring {
+ 	void *wq;
+ 	dma_addr_t dma_handle;
+@@ -35,17 +53,30 @@ struct mlx5_nodnic_ring {
+ 	u32 lkey;
+ };
+ 
++struct mlx5_nodnic_tx_wqe_info;
++
+ struct mlx5_nodnic_sq {
+ 	struct device		*device;
+ 	struct net_device	*netdev;
++	struct netdev_queue	*txq;
+ 	struct mlx5_nodnic_ring ring;
+ 
++	struct mlx5_nodnic_tx_wqe_info  *wqe_info;
++
+ 	u16 pc;
+ 	u16 cc;
++
++	/* Completions released in the current NAPI poll, not yet returned
++	 * to xmit through cc. Touched by NAPI only.
++	 */
++	u16 cc_pending_pkts;
++	u32 cc_pending_bytes;
+ };
+ 
+ struct mlx5_nodnic_rq {
++	struct page_pool	*page_pool;
+ 	struct mlx5_nodnic_ring ring;
++	struct page		**pages;
+ 	u16 pc;
+ 	u16 cc;
+ };
+@@ -62,9 +93,13 @@ struct mlx5_nodnic_cq {
+ 	int			num_entries;
+ 	int			log_num_entries;
+ 
++	int			irqn;
+ 	struct mlx5_nodnic_dbr	dbr;
++	unsigned int		arm_sn;
+ 
+ 	int cc;
++
++	struct napi_struct	napi;
+ };
+ 
+ /* for FW use only */
+@@ -94,4 +129,10 @@ void mlx5_nodnic_cleanup_netdev(struct mlx5_nodnic_core_dev *dev);
+ int mlx5_nodnic_open(struct net_device *netdev);
+ int mlx5_nodnic_close(struct net_device *netdev);
+ 
++void mlx5_nodnic_arm_cq(struct mlx5_nodnic_cq *cq);
++int mlx5_nodnic_napi_poll(struct napi_struct *napi, int budget);
++netdev_features_t mlx5_nodnic_check_features(struct sk_buff *skb,
++					     struct net_device *netdev,
++					     netdev_features_t features);
++
+ #endif /* __MLX5_NODNIC_EN_H__ */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+index 738722671090..b6adec5fc50d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+@@ -16,6 +16,8 @@
+ #include "nodnic_ifc.h"
+ #include "nodnic.h"
+ #include "nodnic_pci_vsc.h"
++#include "rx.h"
++#include "tx.h"
+ 
+ #define MLX5_NODNIC_CQ_INIT_CMD_SN cpu_to_be32(2 << 28)
+ 
+@@ -354,6 +356,46 @@ static int mlx5_nodnic_read_cq_n(struct mlx5_nodnic_core_dev *dev)
+ 	return 0;
+ }
+ 
++static irqreturn_t mlx5_nodnic_cq_irq_handler(int irq, void *data)
 +{
-+	__be32 dword;
-+	int err;
++	struct mlx5_nodnic_cq *cq = data;
 +
-+	err = mlx5_nodnic_vsc_read_be32(dev->vsc_ctx,
-+					MLX5_NODNIC_ISEG_NIC_INTERFACE,
-+					&dword);
-+	if (err)
-+		return err;
-+
-+	MLX5_SET(nodnic_iseg_cmdq_addr_l, &dword, nic_interface, interface);
-+
-+	err = mlx5_nodnic_vsc_write_be32(dev->vsc_ctx,
-+					 MLX5_NODNIC_ISEG_NIC_INTERFACE,
-+					 dword);
-+
-+	return err;
-+}
-+
-+int mlx5_nodnic_set_nic_interface(struct mlx5_nodnic_core_dev *dev)
-+{
-+	int interface = MLX5_NODNIC_ISEG_NIC_INTERFACE_NO_DRAM_NIC;
-+	int err;
-+
-+	err = mlx5_nodnic_check_supported(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_write_nic_interface(dev, interface);
-+	if (err)
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to write nic_interface err %d\n",
-+				     err);
-+
-+	return err;
-+}
-+
-+static int mlx5_nodnic_read_general_caps(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u8 hardware_format, revision;
-+	bool support_receive_filters;
-+	__be32 caps;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx,
-+					    MLX5_NODNIC_GENERAL_CONFIG_CAPS,
-+					    &caps);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read general caps: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	revision = MLX5_GET(nodnic_gen_cfg_caps, &caps, revision);
-+	hardware_format = MLX5_GET(nodnic_gen_cfg_caps, &caps, hardware_format);
-+	if (revision != 1) {
-+		mlx5_nodnic_core_err(dev, "revision is not 1, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (hardware_format != 1) {
-+		mlx5_nodnic_core_err(dev,
-+				     "hardware format is not 1, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	dev->log_working_buffer_size = MLX5_GET(nodnic_gen_cfg_caps, &caps,
-+						log_working_buffer_size);
-+	support_receive_filters = MLX5_GET(nodnic_gen_cfg_caps, &caps,
-+					   support_receive_filter);
-+	if (!support_receive_filters) {
-+		mlx5_nodnic_core_err(dev,
-+				     "receive filters are not supported, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_read_ring_config(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 addr = MLX5_NODNIC_GENERAL_CONFIG_LOG_MAX_RING_SIZE;
-+	__be32 data;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, addr, &data);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read ring config: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	dev->log_max_ring_size = MLX5_GET(nodnic_gen_cfg_log_max_ring_size,
-+					  &data, log_max_ring_size);
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_read_lkey(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 lkey;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_cpu32(dev->vsc_ctx,
-+					     MLX5_NODNIC_GENERAL_CONFIG_LKEY,
-+					     &lkey);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read lkey: %d\n", err);
-+		return err;
-+	}
-+
-+	dev->lkey = lkey;
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_read_cqe_format(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 addr = MLX5_NODNIC_GENERAL_CONFIG_CQE_FORMAT;
-+	u8 cqe_format;
-+	__be32 data;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, addr, &data);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read CQE format: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	cqe_format = MLX5_GET(nodnic_gen_cfg_cqe_format, &data, cqe_format);
-+	if (cqe_format != 0) {
-+		mlx5_nodnic_core_err(dev,
-+				     "cqe format is not legacy (0x0), aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_read_uar_index(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 addr = MLX5_NODNIC_PORT_SEND_RING0_UAR_INDEX;
-+	u32 uar_index;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_cpu32(dev->vsc_ctx, addr, &uar_index);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read UAR index: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	dev->send_ring0_uar_index = uar_index;
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_read_uar_size(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 addr = MLX5_NODNIC_GENERAL_CONFIG_LOG_UAR_PAGE_SIZE;
-+	__be32 uar_size;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, addr, &uar_size);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read UAR size: %d\n", err);
-+		return err;
-+	}
-+
-+	dev->log_uar_page_size = MLX5_GET(nodnic_gen_cfg_log_uar_page_size,
-+					  &uar_size, log_uar_page_size);
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_validate_feature_caps(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 addr = MLX5_NODNIC_GENERAL_CONFIG_FEATURE_CAPS;
-+	u8 support_uar_tx_doorbell, support_bar_cq_ctrl;
-+	u8 data_msix_support, event_msix_support;
-+	__be32 data;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, addr, &data);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read feature caps: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	support_uar_tx_doorbell = MLX5_GET(nodnic_gen_cfg_feature_caps, &data,
-+					   support_uar_tx_doorbell);
-+	if (!support_uar_tx_doorbell) {
-+		mlx5_nodnic_core_err(dev,
-+				     "UAR tx doorbell is not supported, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	support_bar_cq_ctrl = MLX5_GET(nodnic_gen_cfg_feature_caps, &data,
-+				       support_bar_cq_ctrl);
-+	if (!support_bar_cq_ctrl) {
-+		mlx5_nodnic_core_err(dev,
-+				     "UAR cq arming is not supported, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	data_msix_support = MLX5_GET(nodnic_gen_cfg_feature_caps, &data,
-+				     data_msix_support);
-+	if (!data_msix_support) {
-+		mlx5_nodnic_core_err(dev,
-+				     "data MSI-X is not supported, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	event_msix_support = MLX5_GET(nodnic_gen_cfg_feature_caps, &data,
-+				      event_msix_support);
-+	if (!event_msix_support) {
-+		mlx5_nodnic_core_err(dev,
-+				     "event MSI-X is not supported, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
-+int mlx5_nodnic_read_config(struct mlx5_nodnic_core_dev *dev)
-+{
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_read_offset(dev->vsc_ctx);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to read VSC offset, err=%d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	err = mlx5_nodnic_read_general_caps(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_read_ring_config(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_read_lkey(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_read_cqe_format(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_validate_feature_caps(dev);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_read_uar_size(dev);
-+	if (err)
-+		return err;
-+
-+	return mlx5_nodnic_read_uar_index(dev);
-+}
-+
-+static void mlx5_nodnic_dev_cleanup(struct mlx5_nodnic_core_dev *dev)
-+{
-+	int interface = MLX5_NODNIC_ISEG_NIC_INTERFACE_DISABLED;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
-+	if (err)
-+		return;
-+
-+	err = mlx5_nodnic_write_nic_interface(dev, interface);
-+	mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
-+	if (err)
-+		return;
-+
-+	mlx5_nodnic_wait_fw_init(dev, "teardown");
-+}
-+
-+static int mlx5_nodnic_dev_init(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
-+	int err;
-+
-+	err = mlx5_nodnic_wait_fw_init(dev, "pre-FLR");
-+	if (err)
-+		return err;
-+
-+	err = pci_save_state(dev->pdev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "pci_save_state failed: %d\n", err);
-+		return err;
-+	}
-+
-+	err = pcie_flr(dev->pdev);
-+	pci_restore_state(dev->pdev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "pcie_flr failed with error code %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	err = mlx5_nodnic_wait_fw_init(dev, "post-FLR");
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_vsc_context_acquire(vsc_ctx);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_set_nic_interface(dev);
-+	mlx5_nodnic_vsc_context_release(vsc_ctx);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_set_nic_interface failed with error code %d\n",
-+				     err);
-+		goto disable_nic;
-+	}
-+
-+	err = mlx5_nodnic_wait_fw_init(dev, "post-MLX5_NODNIC setup");
-+	if (err)
-+		goto disable_nic;
-+
-+	err = mlx5_nodnic_vsc_context_acquire(vsc_ctx);
-+	if (err)
-+		goto disable_nic;
-+
-+	err = mlx5_nodnic_read_config(dev);
-+	if (err)
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_read_config failed with error code %d\n",
-+				     err);
-+
-+	mlx5_nodnic_vsc_context_release(vsc_ctx);
-+	if (err)
-+		goto disable_nic;
-+
-+	return 0;
-+
-+disable_nic:
-+	mlx5_nodnic_dev_cleanup(dev);
-+	return err;
-+}
-+
-+int mlx5_nodnic_validate_port_link_type(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u8 link_type;
-+	__be32 event;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx,
-+					    MLX5_NODNIC_PORT_EVENT,
-+					    &event);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev, "failed to read port event: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	link_type = MLX5_GET(nodnic_port_event, &event, link_type);
-+	if (!link_type) {
-+		mlx5_nodnic_core_err(dev, "port is not Ethernet, aborting\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
-+int mlx5_nodnic_read_mac_address(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 mac_h, mac_l;
-+	u64 mac;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_cfg_read_cpu32(dev->vsc_ctx,
-+					     MLX5_NODNIC_PORT_MAC_ADDR_H,
-+					     &mac_h);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to read MAC address high: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	err = mlx5_nodnic_vsc_cfg_read_cpu32(dev->vsc_ctx,
-+					     MLX5_NODNIC_PORT_MAC_ADDR_L,
-+					     &mac_l);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "failed to read MAC address low: %d\n",
-+				     err);
-+		return err;
-+	}
-+
-+	mac = ((u64)mac_h << 32) | mac_l;
-+
-+	u64_to_ether_addr(mac, dev->mac_address);
-+
-+	return 0;
-+}
-+
-+static int mlx5_nodnic_port_init(struct mlx5_nodnic_core_dev *dev)
-+{
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_validate_port_link_type(dev);
-+	if (err)
-+		goto release;
-+
-+	err = mlx5_nodnic_read_mac_address(dev);
-+	if (err)
-+		goto release;
-+
-+release:
-+	mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
-+	return err;
-+}
-+
-+static irqreturn_t mlx5_nodnic_event_irq_thread(int irq, void *data)
-+{
-+	struct mlx5_nodnic_priv *priv = data;
-+
-+	if (!netif_device_present(priv->netdev))
-+		return IRQ_HANDLED;
-+
-+	mlx5_nodnic_refresh_carrier(priv);
++	cq->arm_sn++;
++	napi_schedule_irqoff(&cq->napi);
 +
 +	return IRQ_HANDLED;
 +}
 +
-+static int mlx5_nodnic_event_irq_setup(struct mlx5_nodnic_core_dev *dev)
++static int mlx5_nodnic_setup_data_irq(struct mlx5_nodnic_cq *cq)
 +{
++	struct mlx5_nodnic_priv *priv = container_of(cq,
++						     struct mlx5_nodnic_priv,
++						     cq);
++	struct net_device *netdev = priv->netdev;
 +	int irqn, err;
 +
-+	irqn = pci_irq_vector(dev->pdev, MLX5_NODNIC_EVENT_MSIX);
++	irqn = pci_irq_vector(priv->core_dev->pdev, MLX5_NODNIC_DATA_MSIX);
 +	if (irqn < 0) {
-+		mlx5_nodnic_core_err(dev,
-+				     "pci_irq_vector for event failed: %d\n",
-+				     irqn);
++		netdev_err(netdev, "pci_irq_vector failed: %d\n", irqn);
 +		return irqn;
 +	}
 +
-+	err = request_threaded_irq(irqn, NULL, mlx5_nodnic_event_irq_thread,
-+				   IRQF_ONESHOT, "mlx5_nodnic-event",
-+				   dev->priv);
++	err = request_irq(irqn, mlx5_nodnic_cq_irq_handler, 0,
++			  "mlx5_nodnic-cq", cq);
 +	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "request_threaded_irq for event failed\n");
++		netdev_err(netdev, "request_irq failed\n");
++		return err;
++	}
++	cq->irqn = irqn;
++
++	return 0;
++}
++
++static void mlx5_nodnic_cleanup_data_irq(struct mlx5_nodnic_cq *cq)
++{
++	free_irq(cq->irqn, cq);
++}
++
+ int mlx5_nodnic_init_working_buffer(struct mlx5_nodnic_core_dev *dev)
+ {
+ 	struct mlx5_nodnic_ring *work_buf = &dev->priv->working_buffer;
+@@ -383,6 +425,7 @@ int mlx5_nodnic_open_cq(struct mlx5_nodnic_core_dev *dev)
+ 	int err;
+ 
+ 	cq->cc = 0;
++	cq->arm_sn = 0;
+ 
+ 	err = mlx5_nodnic_init_cq_ring(dev);
+ 	if (err)
+@@ -396,8 +439,19 @@ int mlx5_nodnic_open_cq(struct mlx5_nodnic_core_dev *dev)
+ 	if (err)
+ 		goto err_cleanup_dbr;
+ 
++	netif_napi_add_config_locked(dev->priv->netdev, &cq->napi,
++				     mlx5_nodnic_napi_poll, 0);
++
++	err = mlx5_nodnic_setup_data_irq(cq);
++	if (err)
++		goto err_napi_del;
++
++	netif_napi_set_irq_locked(&cq->napi, cq->irqn);
++
+ 	return 0;
+ 
++err_napi_del:
++	netif_napi_del_locked(&cq->napi);
+ err_cleanup_dbr:
+ 	mlx5_nodnic_cleanup_cq_dbr(dev);
+ err_cleanup_ring:
+@@ -410,6 +464,8 @@ static void mlx5_nodnic_close_cq(struct mlx5_nodnic_cq *cq)
+ 	struct mlx5_nodnic_core_dev *dev =
+ 		container_of(cq, struct mlx5_nodnic_priv, cq)->core_dev;
+ 
++	mlx5_nodnic_cleanup_data_irq(cq);
++	netif_napi_del_locked(&cq->napi);
+ 	mlx5_nodnic_cleanup_cq_dbr(dev);
+ 	mlx5_nodnic_cleanup_cq_ring(dev);
+ }
+@@ -434,14 +490,28 @@ int mlx5_nodnic_open_sq(struct mlx5_nodnic_core_dev *dev)
+ 
+ 	ring->lkey = dev->lkey;
+ 
++	sq->wqe_info = kvcalloc(ring->num_entries,
++				sizeof(struct mlx5_nodnic_tx_wqe_info),
++				GFP_KERNEL);
++	if (!sq->wqe_info) {
++		err = -ENOMEM;
++		goto err_free_ring;
++	}
++
+ 	return 0;
++
++err_free_ring:
++	mlx5_nodnic_free_ring(dev, ring);
++	return err;
+ }
+ 
+ static void mlx5_nodnic_close_sq(struct mlx5_nodnic_core_dev *dev)
+ {
+ 	struct mlx5_nodnic_sq *sq = &dev->priv->sq;
+ 
++	mlx5_nodnic_sq_free_pending(sq);
+ 	mlx5_nodnic_free_ring(dev, &sq->ring);
++	kvfree(sq->wqe_info);
+ }
+ 
+ int mlx5_nodnic_open_rq(struct mlx5_nodnic_core_dev *dev)
+@@ -580,6 +650,156 @@ void mlx5_nodnic_refresh_carrier(struct mlx5_nodnic_priv *priv)
+ 	mutex_unlock(&priv->state_lock);
+ }
+ 
++static int mlx5_nodnic_activate_rq(struct mlx5_nodnic_core_dev *dev)
++{
++	struct mlx5_nodnic_priv *priv = dev->priv;
++	struct net_device *netdev = priv->netdev;
++	struct mlx5_nodnic_rq *rq = &priv->rq;
++	struct page_pool_params pp_params = {
++		.flags    = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
++		.order    = 0,
++		.pool_size = rq->ring.num_entries,
++		.nid      = dev_to_node(dev->device),
++		.dev      = dev->device,
++		.napi     = &priv->cq.napi,
++		.netdev   = netdev,
++		.dma_dir  = DMA_FROM_DEVICE,
++		.offset   = MLX5_NODNIC_SKB_HEADROOM_BYTES,
++		.max_len  = MLX5_NODNIC_HW_MTU,
++	};
++	int err;
++
++	rq->page_pool = page_pool_create(&pp_params);
++	if (IS_ERR(rq->page_pool)) {
++		err = PTR_ERR(rq->page_pool);
 +		return err;
 +	}
 +
-+	dev->event_irqn = irqn;
-+
-+	return 0;
-+}
-+
-+static void mlx5_nodnic_event_irq_cleanup(struct mlx5_nodnic_core_dev *dev)
-+{
-+	if (dev->event_irqn < 0)
-+		return;
-+	free_irq(dev->event_irqn, dev->priv);
-+	dev->event_irqn = -1;
-+}
-+
-+static int mlx5_nodnic_probe_one(struct pci_dev *pdev,
-+				 const struct pci_device_id *id)
-+{
-+	struct mlx5_nodnic_core_dev *dev;
-+	struct net_device *netdev;
-+	int err;
-+
-+	dev = kzalloc_obj(struct mlx5_nodnic_core_dev, GFP_KERNEL);
-+	if (!dev)
-+		return -ENOMEM;
-+
-+	dev->device = &pdev->dev;
-+	dev->pdev = pdev;
-+	dev->event_irqn = -1;
-+
-+	err = mlx5_nodnic_pci_init(dev, pdev);
++	err = mlx5_nodnic_rq_alloc_pages(rq);
 +	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_pci_init failed with error code %d\n",
-+				     err);
-+		goto err;
++		netdev_err(netdev, "failed to alloc RX pages, err=%d\n", err);
++		goto err_destroy_page_pool;
 +	}
 +
-+	err = mlx5_nodnic_dev_init(dev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_dev_init failed with error code %d\n",
-+				     err);
-+		goto err_pci_cleanup;
-+	}
-+
-+	err = mlx5_nodnic_port_init(dev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_port_init failed with error code %d\n",
-+				     err);
-+		goto err_dev_cleanup;
-+	}
-+
-+	netdev = mlx5_nodnic_create_netdev(dev);
-+	if (!netdev) {
-+		err = -ENOMEM;
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_create_netdev failed with error code %d\n",
-+				     err);
-+		goto err_dev_cleanup;
-+	}
-+
-+	mlx5_nodnic_build_netdev(netdev);
-+
-+	err = mlx5_nodnic_event_irq_setup(dev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "mlx5_nodnic_event_irq_setup failed with error code %d\n",
-+				     err);
-+		goto err_netdev_cleanup;
-+	}
-+
-+	err = register_netdev(netdev);
-+	if (err) {
-+		mlx5_nodnic_core_err(dev,
-+				     "register_netdev failed with error code %d\n",
-+				     err);
-+		goto err_irq_cleanup;
-+	}
-+	dev->netdev_registered = true;
-+
-+	dev->state = NODNIC_DEVICE_STATE_UP;
-+
-+	pci_save_state(pdev);
++	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, &priv->cq.napi);
 +
 +	return 0;
 +
-+err_irq_cleanup:
-+	mlx5_nodnic_event_irq_cleanup(dev);
-+err_netdev_cleanup:
-+	mlx5_nodnic_cleanup_netdev(dev);
-+err_dev_cleanup:
-+	mlx5_nodnic_dev_cleanup(dev);
-+err_pci_cleanup:
-+	mlx5_nodnic_pci_close(dev);
-+err:
-+	kfree(dev);
++err_destroy_page_pool:
++	page_pool_destroy(rq->page_pool);
++
 +	return err;
 +}
 +
-+static void mlx5_nodnic_remove_one(struct pci_dev *pdev)
++static void mlx5_nodnic_deactivate_rq(struct mlx5_nodnic_core_dev *dev)
 +{
-+	struct mlx5_nodnic_core_dev *dev = pci_get_drvdata(pdev);
++	struct net_device *netdev = dev->priv->netdev;
++	struct mlx5_nodnic_rq *rq = &dev->priv->rq;
 +
-+	if (!dev)
-+		return;
++	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
 +
-+	mlx5_nodnic_event_irq_cleanup(dev);
-+	mlx5_nodnic_cleanup_netdev(dev);
-+	mlx5_nodnic_dev_cleanup(dev);
-+	mlx5_nodnic_pci_close(dev);
-+	kfree(dev);
++	mlx5_nodnic_rq_free_pages(rq);
++	page_pool_destroy(rq->page_pool);
 +}
 +
-+static const struct pci_device_id mlx5_nodnic_core_pci_table[] = {
-+	{ PCI_VDEVICE(MELLANOX, 0xc2d6) }, /* BlueField-4 nodnic rshim PF */
-+	{ }
-+};
-+
-+MODULE_DEVICE_TABLE(pci, mlx5_nodnic_core_pci_table);
-+
-+static struct pci_driver mlx5_nodnic_core_driver = {
-+	.name = KBUILD_MODNAME,
-+	.id_table = mlx5_nodnic_core_pci_table,
-+	.probe = mlx5_nodnic_probe_one,
-+	.remove = mlx5_nodnic_remove_one,
-+};
-+
-+static int __init mlx5_nodnic_init(void)
++static void mlx5_nodnic_tx_disable_queue(struct netdev_queue *txq)
 +{
-+	return pci_register_driver(&mlx5_nodnic_core_driver);
++	__netif_tx_lock_bh(txq);
++	netif_tx_stop_queue(txq);
++	__netif_tx_unlock_bh(txq);
 +}
 +
-+static void __exit mlx5_nodnic_cleanup(void)
++static void mlx5_nodnic_activate_sq(struct mlx5_nodnic_core_dev *dev)
 +{
-+	pci_unregister_driver(&mlx5_nodnic_core_driver);
++	struct mlx5_nodnic_priv *priv = dev->priv;
++	struct mlx5_nodnic_sq *sq = &priv->sq;
++
++	sq->txq = netdev_get_tx_queue(priv->netdev, 0);
++	netdev_tx_reset_queue(sq->txq);
++	netif_tx_start_queue(sq->txq);
++	netif_queue_set_napi(sq->netdev, 0, NETDEV_QUEUE_TYPE_TX,
++			     &priv->cq.napi);
 +}
 +
-+module_init(mlx5_nodnic_init);
-+module_exit(mlx5_nodnic_cleanup);
++static void mlx5_nodnic_deactivate_sq(struct mlx5_nodnic_sq *sq)
++{
++	netif_queue_set_napi(sq->netdev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
++	mlx5_nodnic_tx_disable_queue(sq->txq);
++}
++
++static void mlx5_nodnic_init_cqes_ownership(struct mlx5_nodnic_cq *cq)
++{
++	struct mlx5_cqe64 *cqe;
++
++	for (int i = 0; i < cq->num_entries; i++) {
++		cqe = (struct mlx5_cqe64 *)
++		      ((u8 *)cq->ring.wq + i * MLX5_NODNIC_CQE_SIZE_B);
++		cqe->op_own = 0xf1;
++	}
++}
++
++/* If the port can't be disabled, stop the device from mastering the bus,
++ * so it can't DMA into the buffers that are about to be freed.
++ * Bus mastering is restored on the next open.
++ */
++static void mlx5_nodnic_quiesce_port(struct mlx5_nodnic_core_dev *dev)
++{
++	int err;
++
++	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
++	if (!err) {
++		err = mlx5_nodnic_disable_port(dev);
++		mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
++	}
++
++	if (err)
++		pci_clear_master(dev->pdev);
++}
++
++static int mlx5_nodnic_activate_queues(struct mlx5_nodnic_core_dev *dev)
++{
++	struct mlx5_nodnic_cq *cq = &dev->priv->cq;
++	int err;
++
++	mlx5_nodnic_init_cqes_ownership(cq);
++
++	err = mlx5_nodnic_activate_rq(dev);
++	if (err)
++		return err;
++
++	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
++	if (err)
++		goto err_rq;
++
++	err = mlx5_nodnic_enable_port(dev);
++	mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
++	if (err)
++		goto err_port;
++
++	mlx5_nodnic_activate_sq(dev);
++
++	napi_enable_locked(&cq->napi);
++	mlx5_nodnic_arm_cq(cq);
++	napi_schedule(&cq->napi);
++
++	return 0;
++
++err_port:
++	mlx5_nodnic_quiesce_port(dev);
++err_rq:
++	mlx5_nodnic_deactivate_rq(dev);
++
++	return err;
++}
++
++static void mlx5_nodnic_deactivate_queues(struct mlx5_nodnic_core_dev *dev)
++{
++	napi_disable_locked(&dev->priv->cq.napi);
++	mlx5_nodnic_deactivate_sq(&dev->priv->sq);
++	mlx5_nodnic_quiesce_port(dev);
++	mlx5_nodnic_deactivate_rq(dev);
++}
++
+ int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev)
+ {
+ 	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
+@@ -610,8 +830,10 @@ int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev)
+ 		return err;
+ 	}
+ 
+-	/* Enable bus mastering only now, after the writes above, so the
+-	 * device can't resume DMA with stale state.
++	/* Bus mastering may have been cleared by mlx5_nodnic_quiesce_port().
++	 * Restore it only now, after the writes above cleared any dma_en left
++	 * set by a failed close, so the device can't resume DMA with stale
++	 * state.
+ 	 */
+ 	pci_set_master(dev->pdev);
+ 
+@@ -628,7 +850,7 @@ int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev)
+ 	return err;
+ }
+ 
+-void mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev)
++int mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev)
+ {
+ 	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
+ 	__be32 val;
+@@ -657,6 +879,7 @@ void mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev)
+ 		mlx5_nodnic_core_warn(dev,
+ 				      "failed to read/write to vsc err %d\n",
+ 				      err);
++	return err;
+ }
+ 
+ static int mlx5_nodnic_init_uar_map(struct mlx5_nodnic_core_dev *dev)
+@@ -706,12 +929,19 @@ static int mlx5_nodnic_open_locked(struct net_device *netdev)
+ 
+ 	set_bit(MLX5_NODNIC_STATE_OPENED, &priv->state);
+ 
++	err = mlx5_nodnic_activate_queues(dev);
++	if (err)
++		goto err_close;
++
+ 	err = mlx5_nodnic_refresh_carrier_locked(priv);
+ 	if (err)
+ 		netdev_err(netdev, "Failed to query carrier, err=%d\n", err);
+ 
+ 	return 0;
+ 
++err_close:
++	clear_bit(MLX5_NODNIC_STATE_OPENED, &priv->state);
++	mlx5_nodnic_close_queues(dev);
+ err_uar:
+ 	mlx5_nodnic_cleanup_uar_map(dev);
+ 	return err;
+@@ -734,6 +964,7 @@ static int mlx5_nodnic_close_locked(struct net_device *netdev)
+ 	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
+ 	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
+ 
++	mlx5_nodnic_deactivate_queues(dev);
+ 	clear_bit(MLX5_NODNIC_STATE_OPENED, &priv->state);
+ 	netif_carrier_off(netdev);
+ 	netdev_info(netdev, "Link down\n");
+@@ -764,6 +995,8 @@ int mlx5_nodnic_close(struct net_device *netdev)
+ static const struct net_device_ops mlx5_nodnic_netdev_ops = {
+ 	.ndo_open		= mlx5_nodnic_open,
+ 	.ndo_stop		= mlx5_nodnic_close,
++	.ndo_start_xmit		= mlx5_nodnic_xmit,
++	.ndo_features_check	= mlx5_nodnic_check_features,
+ };
+ 
+ void mlx5_nodnic_build_netdev(struct net_device *netdev)
+@@ -778,6 +1011,9 @@ void mlx5_nodnic_build_netdev(struct net_device *netdev)
+ 	netdev->netdev_ops = &mlx5_nodnic_netdev_ops;
+ 	netdev->request_ops_lock = true;
+ 
++	netdev->hw_features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM;
++	netdev->features = netdev->hw_features;
++
+ 	eth_hw_addr_set(netdev, core_dev->mac_address);
+ }
+ 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-new file mode 100644
-index 000000000000..2fcae95988d8
---- /dev/null
+index 2fcae95988d8..c44b0fdbe601 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-@@ -0,0 +1,105 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
-+// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+#ifndef __MLX5_NODNIC_H__
-+#define __MLX5_NODNIC_H__
-+
-+#include <linux/mlx5/device.h>
-+#include <linux/pci.h>
-+#include <linux/sched.h>
-+
-+struct mlx5_nodnic_priv;
-+
-+#define mlx5_nodnic_core_dbg(__dev, format, ...)		\
-+	dev_dbg((__dev)->device, "%s:%d:(pid %d): " format,	\
-+		 __func__, __LINE__, current->pid,		\
-+		 ##__VA_ARGS__)
-+
-+#define mlx5_nodnic_core_err(__dev, format, ...)		\
-+	dev_err((__dev)->device, "%s:%d:(pid %d): " format,	\
-+		__func__, __LINE__, current->pid,		\
-+	       ##__VA_ARGS__)
-+
-+#define mlx5_nodnic_core_warn(__dev, format, ...)		\
-+	dev_warn((__dev)->device, "%s:%d:(pid %d): " format,	\
-+		__func__, __LINE__, current->pid,		\
-+		##__VA_ARGS__)
-+
-+enum {
-+	MLX5_NODNIC_PORT_STATE_DOWN,
-+	MLX5_NODNIC_PORT_STATE_INITIALIZE,
-+	MLX5_NODNIC_PORT_STATE_ARMED,
-+	MLX5_NODNIC_PORT_STATE_ACTIVE,
-+};
-+
-+enum mlx5_nodnic_pci_status {
-+	MLX5_NODNIC_PCI_STATUS_DISABLED,
-+	MLX5_NODNIC_PCI_STATUS_ENABLED,
-+};
-+
-+enum mlx5_nodnic_device_state {
-+	NODNIC_DEVICE_STATE_UP = 1,
-+	NODNIC_DEVICE_STATE_INTERNAL_ERROR,
-+};
-+
-+enum mlx5_nodnic_msix {
-+	MLX5_NODNIC_DATA_MSIX,
-+	MLX5_NODNIC_EVENT_MSIX,
-+	MLX5_NODNIC_NUM_MSIX,
-+};
-+
-+struct mlx5_nodnic_vsc_ctx;
-+
-+struct mlx5_nodnic_core_dev {
-+	struct mlx5_nodnic_priv		*priv;
-+	struct device			*device;
-+	struct pci_dev			*pdev;
-+	bool				netdev_registered;
-+
-+	/* sync pci state */
-+	struct mutex			pci_status_mutex;
-+	enum mlx5_nodnic_pci_status	pci_status;
-+
-+	struct mlx5_init_seg __iomem	*iseg;
-+	phys_addr_t			bar_addr;
-+	struct mlx5_nodnic_vsc_ctx	*vsc_ctx;
-+	void __iomem			*uar_base;
-+
-+	u8				log_working_buffer_size;
-+	u8				log_max_ring_size;
-+	u8				log_uar_page_size;
-+	u32				send_ring0_uar_index;
-+
-+	u8				mac_address[6];
-+	u32				lkey;
-+
-+	int				event_irqn;
-+
-+	enum mlx5_nodnic_device_state	state;
-+};
-+
-+void mlx5_nodnic_start_health_poll(struct mlx5_nodnic_core_dev *dev);
-+void mlx5_nodnic_stop_health_poll(struct mlx5_nodnic_core_dev *dev);
-+
-+/*
-+ * VSC-gated helpers: the caller must hold the VSC context across these calls.
-+ */
-+int mlx5_nodnic_open_rq(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_open_sq(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_open_cq(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_init_working_buffer(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev);
-+void mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_get_fw_initializing(struct mlx5_nodnic_core_dev *dev,
-+				    u8 *initializing);
-+int mlx5_nodnic_set_nic_interface(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_check_supported(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_write_nic_interface(struct mlx5_nodnic_core_dev *dev,
-+				    int interface);
-+int mlx5_nodnic_read_config(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_validate_port_link_type(struct mlx5_nodnic_core_dev *dev);
-+int mlx5_nodnic_read_mac_address(struct mlx5_nodnic_core_dev *dev);
-+
-+/* end of VSC-gated helpers */
-+
-+#endif /* __MLX5_NODNIC_H__ */
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h
+@@ -89,7 +89,7 @@ int mlx5_nodnic_open_sq(struct mlx5_nodnic_core_dev *dev);
+ int mlx5_nodnic_open_cq(struct mlx5_nodnic_core_dev *dev);
+ int mlx5_nodnic_init_working_buffer(struct mlx5_nodnic_core_dev *dev);
+ int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev);
+-void mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev);
++int mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev);
+ int mlx5_nodnic_get_fw_initializing(struct mlx5_nodnic_core_dev *dev,
+ 				    u8 *initializing);
+ int mlx5_nodnic_set_nic_interface(struct mlx5_nodnic_core_dev *dev);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
 new file mode 100644
-index 000000000000..18dc8f326def
+index 000000000000..7736a1f24ea5
 --- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h
-@@ -0,0 +1,306 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
-+// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+#ifndef __MLX5_IFC_NODNIC_H__
-+#define __MLX5_IFC_NODNIC_H__
-+
-+#include <linux/mlx5/device.h>
-+#include <linux/types.h>
-+
-+enum {
-+	MLX5_NODNIC_ISEG_NIC_INTERFACE_FULL_DRIVER,
-+	MLX5_NODNIC_ISEG_NIC_INTERFACE_DISABLED,
-+	MLX5_NODNIC_ISEG_NIC_INTERFACE_NO_DRAM_NIC,
-+	MLX5_NODNIC_ISEG_NIC_INTERFACE_SW_RESET = 0x7,
-+};
-+
-+enum {
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_FW_INTERNAL_ERR	= 0x1,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_DEAD_IRISC		= 0x7,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_HW_FATAL_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_FW_CRC_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ICM_FETCH_PCI_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ICM_PAGE_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ASYNCHRONOUS_EQ_BUF_OVERRUN,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_EQ_IN_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_EQ_INV,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_FFSER_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_HIGH_TEMP_ERR,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ICM_PCI_POISONED_ERR = 0x12,
-+	MLX5_NODNIC_ISEG_HEALTH_SYNDROME_TRUST_LOCKDOWN_ERR,
-+};
-+
-+/* ISEG */
-+#define MLX5_NODNIC_ISEG_NIC_INTERFACE MLX5_BYTE_OFF(nodnic_iseg, cmdq_addr_l)
-+#define MLX5_NODNIC_ISEG_INITIALIZING \
-+	MLX5_BYTE_OFF(nodnic_iseg, initializing_word)
-+#define MLX5_NODNIC_ISEG_NO_DRAM_NIC_OFFSET \
-+	MLX5_BYTE_OFF(nodnic_iseg, no_dram_nic_offset)
-+
-+/* General configuration */
-+#define MLX5_NODNIC_GENERAL_CONFIG_CAPS MLX5_BYTE_OFF(nodnic_gen_cfg, caps)
-+#define MLX5_NODNIC_GENERAL_CONFIG_LOG_MAX_RING_SIZE \
-+	MLX5_BYTE_OFF(nodnic_gen_cfg, log_max_ring_size)
-+#define MLX5_NODNIC_GENERAL_CONFIG_LKEY MLX5_BYTE_OFF(nodnic_gen_cfg, lkey)
-+#define MLX5_NODNIC_GENERAL_CONFIG_CQE_FORMAT \
-+	MLX5_BYTE_OFF(nodnic_gen_cfg, cqe_format)
-+#define MLX5_NODNIC_GENERAL_CONFIG_FEATURE_CAPS \
-+	MLX5_BYTE_OFF(nodnic_gen_cfg, feature_caps)
-+#define MLX5_NODNIC_GENERAL_CONFIG_LOG_UAR_PAGE_SIZE \
-+	MLX5_BYTE_OFF(nodnic_gen_cfg, log_uar_page_size)
-+
-+/* Port */
-+#define MLX5_NODNIC_PORT_OFFSET \
-+	MLX5_BYTE_OFF(nodnic_config_seg, port)
-+#define MLX5_NODNIC_PORT_FIELD_OFFSET(field) \
-+	(MLX5_NODNIC_PORT_OFFSET + MLX5_BYTE_OFF(nodnic_port_settings, field))
-+
-+#define MLX5_NODNIC_PORT_EVENT		MLX5_NODNIC_PORT_FIELD_OFFSET(event)
-+#define MLX5_NODNIC_RECEIVE_RING_OFFSET	\
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(receive_ring0)
-+#define MLX5_NODNIC_SEND_RING_OFFSET MLX5_NODNIC_PORT_FIELD_OFFSET(send_ring0)
-+#define MLX5_NODNIC_PORT_NETWORK	MLX5_NODNIC_PORT_FIELD_OFFSET(network)
-+#define MLX5_NODNIC_PORT_MAC_ADDR_H	MLX5_NODNIC_PORT_FIELD_OFFSET(mac_h)
-+#define MLX5_NODNIC_PORT_MAC_ADDR_L	MLX5_NODNIC_PORT_FIELD_OFFSET(mac_l)
-+#define MLX5_NODNIC_PORT_CQ_ADDR_H	MLX5_NODNIC_PORT_FIELD_OFFSET(cq_addr_h)
-+#define MLX5_NODNIC_PORT_CQ_ADDR_L	MLX5_NODNIC_PORT_FIELD_OFFSET(cq_addr_l)
-+#define MLX5_NODNIC_PORT_WORK_BUF_ADDR_H \
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(working_buffer_addr_h)
-+#define MLX5_NODNIC_PORT_WORK_BUF_ADDR_L \
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(working_buffer_addr_l)
-+#define MLX5_NODNIC_PORT_ARM_CQ		MLX5_NODNIC_PORT_FIELD_OFFSET(arm_cq)
-+#define MLX5_NODNIC_PORT_SEND_RING0_UAR_INDEX \
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(send_ring0_uar_index)
-+#define MLX5_NODNIC_CQ_DBR_ADDR_H	\
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(cq_dbr_addr_h)
-+#define MLX5_NODNIC_CQ_DBR_ADDR_L	\
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(cq_dbr_addr_l)
-+#define MLX5_NODNIC_CQ_N		\
-+	MLX5_NODNIC_PORT_FIELD_OFFSET(cqn)
-+
-+/* Port ring */
-+#define MLX5_NODNIC_RING_ADDR_H MLX5_BYTE_OFF(nodnic_ring_config, q_addr_h)
-+#define MLX5_NODNIC_RING_ADDR_L MLX5_BYTE_OFF(nodnic_ring_config, q_addr_l)
-+#define MLX5_NODNIC_RING_QUEUE_NUMBER \
-+	MLX5_BYTE_OFF(nodnic_ring_config, q_number)
-+#define MLX5_NODNIC_RING_DBR_ADDR_H \
-+	MLX5_BYTE_OFF(nodnic_ring_config, dbr_addr_h)
-+#define MLX5_NODNIC_RING_DBR_ADDR_L \
-+	MLX5_BYTE_OFF(nodnic_ring_config, dbr_addr_l)
-+
-+/* mlx5_nodnic configurations are read and written from VSC
-+ * in a dword granularity
-+ */
-+
-+struct mlx5_ifc_nodnic_iseg_cmdq_addr_l_bits {
-+	u8 cmdq_addr_l[0x14];
-+	u8 reserved_at_14[0x1];
-+	u8 nic_interface[0x3];
-+	u8 log_cmdq_size[0x4];
-+	u8 log_cmdq_stride[0x4];
-+};
-+
-+struct mlx5_ifc_nodnic_iseg_initializing_word_bits {
-+	u8 initializing[0x1];
-+	u8 nic_interface_supported[0x7];
-+	u8 embedded_cpu[0x1];
-+	u8 driver_reset_ack[0x1];
-+	u8 recovery[0x1];
-+	u8 pre_boot_bios_hold[0x1];
-+	u8 initializing_state[0x4];
-+	u8 reset_state_machine[0x4];
-+	u8 reserved_at_14[0x1];
-+	u8 pre_boot_action[0x3];
-+	u8 reserved_at_18[0x8];
-+};
-+
-+struct mlx5_ifc_nodnic_iseg_health_buffer_bits {
-+	u8 reserved_at_0[0x100];
-+	u8 assert_existptr[0x20];
-+	u8 assert_callra[0x20];
-+	u8 reserved_at_140[0x20];
-+	u8 time[0x20];
-+	u8 fw_version[0x20];
-+	u8 hw_id[0x20];
-+	u8 rfr[0x1];
-+	u8 crr[0x1];
-+	u8 reserved_at_1c2[0x2];
-+	u8 valid[0x1];
-+	u8 severity[0x3];
-+	u8 reserved_at_1c8[0x18];
-+	u8 irisc_index[0x8];
-+	u8 synd[0x8];
-+	u8 ext_synd[0x10];
-+};
-+
-+struct mlx5_ifc_nodnic_iseg_bits {
-+	u8 fw_rev[0x20];
-+	u8 cmdif_rev[0x20];
-+	u8 reserved_at_40[0x40];
-+	u8 cmdq_addr_h[0x20];
-+	struct mlx5_ifc_nodnic_iseg_cmdq_addr_l_bits cmdq_addr_l;
-+	u8 command_doorbell_vector[0x20];
-+	u8 reserved_at_e0[0xefe];
-+	u8 traffic_state[0x2];
-+	struct mlx5_ifc_nodnic_iseg_initializing_word_bits initializing_word;
-+	struct mlx5_ifc_nodnic_iseg_health_buffer_bits health_buffer;
-+	u8 no_dram_nic_offset[0x20];
-+	u8 reserved_at_1220[0x6e60];
-+};
-+
-+struct mlx5_ifc_nodnic_q_addr_l_bits {
-+	u8 q_addr_l[0x14];
-+	u8 reserved_at_14[0x6];
-+	u8 log_size[0x6]; /* SQ/RQ: in bytes; CQ: in entries */
-+};
-+
-+struct mlx5_ifc_nodnic_ring_db_reg_bits {
-+	u8 reserved_at_0[0x8];
-+	u8 ring_pi[0x10];
-+	u8 reserved_at_18[0x8];
-+};
-+
-+struct mlx5_ifc_nodnic_ring_q_number_bits {
-+	u8 reserved_at_0[0x8];
-+	u8 queue_number[0x18];
-+};
-+
-+struct mlx5_ifc_nodnic_ring_dbr_addr_l_bits {
-+	u8 db_record_addr_l[0x1e];
-+	u8 reserved_at_1e[0x2];
-+};
-+
-+struct mlx5_ifc_nodnic_ring_config_bits {
-+	u8 q_addr_h[0x20];
-+	struct mlx5_ifc_nodnic_q_addr_l_bits q_addr_l;
-+	struct mlx5_ifc_nodnic_ring_db_reg_bits	db_reg;
-+	struct mlx5_ifc_nodnic_ring_q_number_bits q_number;
-+	u8 q_key[0x20];
-+	u8 pkey[0x20];
-+	u8 dbr_addr_h[0x20];
-+	u8 dbr_addr_l[0x20];
-+};
-+
-+struct mlx5_ifc_nodnic_port_event_bits {
-+	u8 driver_reset_needed[0x1];
-+	u8 port_management_change[0x1];
-+	u8 reserved_at_2[0x19];
-+	u8 link_type[0x1];
-+	u8 port_state[0x4];
-+};
-+
-+struct mlx5_ifc_nodnic_port_network_bits {
-+	u8 network_en[0x1];
-+	u8 dma_en[0x1];
-+	u8 promisc_en[0x1];
-+	u8 promisc_multicast_en[0x1];
-+	u8 vlan_stripping_en[0x1];
-+	u8 protocol_filter_ip_ver[0x1];
-+	u8 data_msix_en[0x1];
-+	u8 event_msix_en[0x1];
-+	u8 reserved_at_8[0x8];
-+	u8 protocol_filter_en[0x8];
-+	u8 reserved_at_18[0x3];
-+	u8 receive_filter_en[0x5];
-+};
-+
-+struct mlx5_ifc_nodnic_port_mac_h_bits {
-+	u8 reserved_at_0[0x10];
-+	u8 mac_h[0x10];
-+};
-+
-+struct mlx5_ifc_nodnic_port_arm_cq_bits {
-+	u8 cq_ci[0x18];
-+	u8 reserved_at_18[0x8];
-+};
-+
-+struct  mlx5_ifc_nodnic_cqn_bits {
-+	u8 reserved_at_0[0x8];
-+	u8 cq_n[0x18];
-+};
-+
-+struct mlx5_ifc_nodnic_port_settings_bits {
-+	struct mlx5_ifc_nodnic_port_event_bits event;
-+	struct mlx5_ifc_nodnic_port_network_bits network;
-+	struct mlx5_ifc_nodnic_port_mac_h_bits mac_h;
-+	u8 mac_l[0x20];
-+	u8 mac_filters[0x200];
-+	u8 gid[0x80];
-+	u8 reserved_at_300[0x20];
-+	u8 sm_sl_lid[0x20];
-+	u8 cq_addr_h[0x20];
-+	struct mlx5_ifc_nodnic_q_addr_l_bits cq_addr_l;
-+	u8 working_buffer_addr_h[0x20];
-+	u8 working_buffer_addr_l[0x20];
-+	struct mlx5_ifc_nodnic_port_arm_cq_bits arm_cq;
-+	u8 pkey[0x20];
-+	struct mlx5_ifc_nodnic_ring_config_bits send_ring0;
-+	u8 reserved_at_500[0x100];
-+	struct mlx5_ifc_nodnic_ring_config_bits receive_ring0;
-+	u8 reserved_at_700[0x100];
-+	u8 protocol_filter_tftp_port[0x20];
-+	u8 reserved_at_820[0x20];
-+	u8 send_ring0_uar_index[0x20];
-+	u8 send_ring1_uar_index[0x20];
-+	u8 cq_dbr_addr_h[0x20];
-+	u8 cq_dbr_addr_l[0x20];
-+	struct mlx5_ifc_nodnic_cqn_bits cqn;
-+	u8 reserved_at_8e0[0x320];
-+};
-+
-+struct mlx5_ifc_nodnic_gen_cfg_caps_bits  {
-+	u8 revision[0x8];
-+	u8 hardware_format[0x8];
-+	u8 support_receive_filter[0x1];
-+	u8 support_promisc_filter[0x1];
-+	u8 support_promisc_multicast[0x1];
-+	u8 support_protocol_filter[0x1];
-+	u8 reserved_at_14[0x1];
-+	u8 log_working_buffer_size[0x3]; /* given in kB */
-+	u8 log_pkey_table_size[0x4]; /* IB */
-+	u8 reserved_at_1c[0x4];
-+};
-+
-+struct mlx5_ifc_nodnic_gen_cfg_log_max_ring_size_bits {
-+	u8 reserved_at_0[0x2];
-+	u8 log_max_ring_size[0x6]; /* given in bytes */
-+	u8 reserved_at_8[0x18];
-+};
-+
-+struct mlx5_ifc_nodnic_gen_cfg_cqe_format_bits {
-+	u8 cqe_format[0x4];
-+	u8 reserved_at_4[0x1c];
-+};
-+
-+struct mlx5_ifc_nodnic_gen_cfg_feature_caps_bits {
-+	u8 reserved_at_0[0x2];
-+	u8 support_uar_tx_doorbell[0x1];
-+	u8 support_bar_dma_en[0x1];
-+	u8 support_bar_cq_ctrl[0x1];
-+	u8 vlan_stripping_supported[0x1];
-+	u8 data_msix_support[0x1];
-+	u8 event_msix_support[0x1];
-+	u8 reserved_at_8[0x18];
-+};
-+
-+struct mlx5_ifc_nodnic_gen_cfg_log_uar_page_size_bits {
-+	u8 reserved_at_0[0x18];
-+	u8 log_uar_page_size[0x8];
-+};
-+
-+struct mlx5_ifc_nodnic_gen_cfg_bits {
-+	struct mlx5_ifc_nodnic_gen_cfg_caps_bits caps;
-+	struct mlx5_ifc_nodnic_gen_cfg_log_max_ring_size_bits log_max_ring_size;
-+	u8 lkey[0x20];
-+	struct mlx5_ifc_nodnic_gen_cfg_cqe_format_bits cqe_format;
-+	u8 reserved_at_80[3][0x20];
-+	struct mlx5_ifc_nodnic_gen_cfg_feature_caps_bits feature_caps;
-+	struct mlx5_ifc_nodnic_gen_cfg_log_uar_page_size_bits log_uar_page_size;
-+};
-+
-+struct mlx5_ifc_nodnic_config_seg_bits {
-+	struct mlx5_ifc_nodnic_gen_cfg_bits general;
-+	u8 reserved_at_120[55][0x20];
-+	struct mlx5_ifc_nodnic_port_settings_bits port;
-+};
-+
-+#endif /* __MLX5_IFC_NODNIC_H__ */
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
-new file mode 100644
-index 000000000000..6312380e0e7e
---- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
-@@ -0,0 +1,347 @@
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+@@ -0,0 +1,169 @@
 +// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
 +// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 +
-+#include <linux/bitfield.h>
-+#include <linux/delay.h>
-+#include <linux/pci.h>
-+#include <linux/slab.h>
++#include <linux/errno.h>
++#include <linux/if_vlan.h>
++#include <linux/kernel.h>
++#include <linux/netdevice.h>
++#include <linux/skbuff.h>
++#include <linux/types.h>
 +
-+#include "nodnic_ifc.h"
-+#include "nodnic_pci_vsc.h"
++#include "en.h"
++#include "nodnic.h"
++#include "rx.h"
 +
-+struct mlx5_nodnic_vsc_ctx {
-+	struct pci_dev		*pdev;
-+	u32			 addr;   /* VSC init segment address */
-+	u32			 offset; /* NODNIC config offset */
-+};
-+
-+#define VSC_MAX_RETRIES 2048
-+
-+enum {
-+	MLX5_NODNIC_VSC_CTRL_OFFSET = 0x4,
-+	MLX5_NODNIC_VSC_COUNTER_OFFSET = 0x8,
-+	MLX5_NODNIC_VSC_SEM_OFFSET = 0xc,
-+	MLX5_NODNIC_VSC_ADDR_OFFSET = 0x10,
-+	MLX5_NODNIC_VSC_DATA_OFFSET = 0x14,
-+};
-+
-+/* MLX5_NODNIC_VSC_CTRL_OFFSET fields */
-+#define MLX5_NODNIC_VSC_CTRL_SPACE	GENMASK(15, 0)
-+#define MLX5_NODNIC_VSC_CTRL_STATUS	GENMASK(31, 29)
-+
-+/* MLX5_NODNIC_VSC_ADDR_OFFSET fields */
-+#define MLX5_NODNIC_VSC_ADDR_SYND	BIT(30)
-+#define MLX5_NODNIC_VSC_ADDR_FLAG	BIT(31)
-+
-+static int mlx5_nodnic_vsc_pci_read(struct mlx5_nodnic_vsc_ctx *ctx,
-+				    unsigned int offset, u32 *val)
++int mlx5_nodnic_rq_alloc_pages(struct mlx5_nodnic_rq *rq)
 +{
-+	int ret = pci_read_config_dword(ctx->pdev, ctx->addr + offset, val);
++	int entries = rq->ring.num_entries;
++	struct page *page;
 +
-+	return pcibios_err_to_errno(ret);
-+}
++	rq->pages = kvcalloc(rq->ring.num_entries, sizeof(*rq->pages),
++			     GFP_KERNEL);
++	if (!rq->pages)
++		return -ENOMEM;
 +
-+static int mlx5_nodnic_vsc_pci_write(struct mlx5_nodnic_vsc_ctx *ctx,
-+				     unsigned int offset, u32 val)
-+{
-+	int ret = pci_write_config_dword(ctx->pdev, ctx->addr + offset, val);
++	for (int i = 0; i < entries; i++) {
++		page = page_pool_dev_alloc_pages(rq->page_pool);
++		if (unlikely(!page))
++			goto err_free_pages;
 +
-+	return pcibios_err_to_errno(ret);
-+}
-+
-+struct mlx5_nodnic_vsc_ctx *mlx5_nodnic_vsc_init(struct pci_dev *pdev)
-+{
-+	struct mlx5_nodnic_vsc_ctx *ctx;
-+
-+	ctx = kzalloc_obj(struct mlx5_nodnic_vsc_ctx, GFP_KERNEL);
-+	if (!ctx)
-+		return NULL;
-+
-+	ctx->pdev = pdev;
-+	ctx->addr = pci_find_capability(ctx->pdev, PCI_CAP_ID_VNDR);
-+	if (!ctx->addr) {
-+		dev_err(&ctx->pdev->dev,
-+			"failed to get valid vendor specific ID\n");
-+		kfree(ctx);
-+		return NULL;
++		rq->pages[i] = page;
 +	}
 +
-+	return ctx;
-+}
-+
-+void mlx5_nodnic_vsc_cleanup(struct mlx5_nodnic_vsc_ctx *ctx)
-+{
-+	kfree(ctx);
-+}
-+
-+int mlx5_nodnic_vsc_read_offset(struct mlx5_nodnic_vsc_ctx *ctx)
-+{
-+	u32 offset;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_read_cpu32(ctx,
-+					 MLX5_NODNIC_ISEG_NO_DRAM_NIC_OFFSET,
-+					 &offset);
-+	if (err) {
-+		dev_warn(&ctx->pdev->dev,
-+			 "failed to read no_dram_nic_offset err %d\n", err);
-+		return err;
-+	}
-+
-+	ctx->offset = offset;
 +	return 0;
++
++err_free_pages:
++	mlx5_nodnic_rq_free_pages(rq);
++	return -ENOMEM;
 +}
 +
-+static int mlx5_nodnic_vsc_gw_lock(struct mlx5_nodnic_vsc_ctx *ctx)
++void mlx5_nodnic_rq_free_pages(struct mlx5_nodnic_rq *rq)
 +{
-+	struct pci_dev *pdev = ctx->pdev;
-+	u32 lock_val, counter = 0;
-+	int err, retries = 0;
++	u32 i;
 +
-+	pci_cfg_access_lock(pdev);
-+
-+	do {
-+		if (retries > VSC_MAX_RETRIES) {
-+			err = -EBUSY;
-+			goto pci_unlock;
-+		}
-+		if (pci_channel_offline(pdev)) {
-+			err = -EACCES;
-+			goto pci_unlock;
-+		}
-+
-+		/* Check if semaphore is already locked */
-+		err = mlx5_nodnic_vsc_pci_read(ctx, MLX5_NODNIC_VSC_SEM_OFFSET,
-+					       &lock_val);
-+		if (err)
-+			goto pci_unlock;
-+
-+		if (lock_val) {
-+			retries++;
-+			usleep_range(1000, 2000);
++	for (i = 0; i < rq->ring.num_entries; i++) {
++		if (!rq->pages[i])
 +			continue;
-+		}
 +
-+		/* Read and write counter value, if written value is
-+		 * the same, semaphore was acquired successfully.
-+		 */
-+		err = mlx5_nodnic_vsc_pci_read(ctx,
-+					       MLX5_NODNIC_VSC_COUNTER_OFFSET,
-+					       &counter);
-+		if (err)
-+			goto pci_unlock;
-+
-+		err = mlx5_nodnic_vsc_pci_write(ctx, MLX5_NODNIC_VSC_SEM_OFFSET,
-+						counter);
-+		if (err)
-+			goto pci_unlock;
-+
-+		err = mlx5_nodnic_vsc_pci_read(ctx, MLX5_NODNIC_VSC_SEM_OFFSET,
-+					       &lock_val);
-+		if (err)
-+			goto pci_unlock;
-+
-+		retries++;
-+	} while (counter != lock_val);
-+
-+	return 0;
-+
-+pci_unlock:
-+	pci_cfg_access_unlock(pdev);
-+	return err;
-+}
-+
-+static int mlx5_nodnic_vsc_gw_unlock(struct mlx5_nodnic_vsc_ctx *ctx)
-+{
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_pci_write(ctx, MLX5_NODNIC_VSC_SEM_OFFSET,
-+					MLX5_NODNIC_VSC_UNLOCK);
-+	pci_cfg_access_unlock(ctx->pdev);
-+
-+	return err;
-+}
-+
-+static int
-+mlx5_nodnic_vsc_gw_set_space(struct mlx5_nodnic_vsc_ctx *ctx, u16 space)
-+{
-+	u32 val;
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_pci_read(ctx, MLX5_NODNIC_VSC_CTRL_OFFSET, &val);
-+	if (err)
-+		return err;
-+
-+	val = u32_replace_bits(val, space, MLX5_NODNIC_VSC_CTRL_SPACE);
-+	err = mlx5_nodnic_vsc_pci_write(ctx, MLX5_NODNIC_VSC_CTRL_OFFSET, val);
-+	if (err)
-+		return err;
-+
-+	err = mlx5_nodnic_vsc_pci_read(ctx, MLX5_NODNIC_VSC_CTRL_OFFSET, &val);
-+	if (err)
-+		return err;
-+
-+	if (!FIELD_GET(MLX5_NODNIC_VSC_CTRL_STATUS, val))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+int mlx5_nodnic_vsc_context_acquire(struct mlx5_nodnic_vsc_ctx *ctx)
-+{
-+	int err;
-+
-+	err = mlx5_nodnic_vsc_gw_lock(ctx);
-+	if (err) {
-+		dev_warn(&ctx->pdev->dev, "failed to lock vsc, err %d\n", err);
-+		return err;
++		page_pool_put_full_page(rq->page_pool,
++					rq->pages[i], false);
 +	}
 +
-+	err = mlx5_nodnic_vsc_gw_set_space(ctx, MLX5_NODNIC_VSC_SPACE_NODNIC);
-+	if (err) {
-+		dev_warn(&ctx->pdev->dev,
-+			 "failed to set vsc space, err %d\n", err);
-+		mlx5_nodnic_vsc_gw_unlock(ctx);
-+		return err;
++	kvfree(rq->pages);
++}
++
++static void mlx5_nodnic_rq_push_db(struct mlx5_nodnic_priv *priv)
++{
++	struct mlx5_nodnic_rq *rq = &priv->rq;
++
++	/* ensure wqes are visible to device before updating dbr */
++	dma_wmb();
++
++	/* update local DB record */
++	priv->dbr.db[MLX5_NODNIC_RCV_DBR] = cpu_to_be32(rq->pc & 0xffff);
++}
++
++static u16 mlx5_nodnic_rq_get_pi(struct mlx5_nodnic_rq *rq)
++{
++	return rq->pc & (rq->ring.num_entries - 1);
++}
++
++static int mlx5_nodnic_rq_post_one(struct mlx5_nodnic_rq *rq)
++{
++	u16 pi = mlx5_nodnic_rq_get_pi(rq);
++	struct mlx5_nodnic_rx_wqe *wqe;
++
++	if (!rq->pages[pi]) {
++		rq->pages[pi] = page_pool_dev_alloc_pages(rq->page_pool);
++		if (unlikely(!rq->pages[pi]))
++			return -ENOMEM;
 +	}
 +
-+	return err;
-+}
-+
-+void mlx5_nodnic_vsc_context_release(struct mlx5_nodnic_vsc_ctx *ctx)
-+{
-+	mlx5_nodnic_vsc_gw_unlock(ctx);
-+}
-+
-+static int mlx5_nodnic_vsc_wait_on_flag(struct mlx5_nodnic_vsc_ctx *ctx,
-+					u8 expected_val)
-+{
-+	int err, retries = 0;
-+	u32 flag;
-+
-+	do {
-+		if (retries > VSC_MAX_RETRIES)
-+			return -EBUSY;
-+
-+		err = mlx5_nodnic_vsc_pci_read(ctx,
-+					       MLX5_NODNIC_VSC_ADDR_OFFSET,
-+					       &flag);
-+		if (err)
-+			return err;
-+		flag = FIELD_GET(MLX5_NODNIC_VSC_ADDR_FLAG, flag);
-+		retries++;
-+
-+		if ((retries & 0xf) == 0)
-+			usleep_range(1000, 2000);
-+
-+	} while (flag != expected_val);
++	wqe = (struct mlx5_nodnic_rx_wqe *)
++	      ((u8 *)rq->ring.wq + pi * MLX5_NODNIC_RQ_STRIDE_BYTES);
++	wqe->byte_count = cpu_to_be32(MLX5_NODNIC_HW_MTU);
++	wqe->lkey = cpu_to_be32(rq->ring.lkey);
++	wqe->addr = cpu_to_be64(page_pool_get_dma_addr(rq->pages[pi]) +
++				MLX5_NODNIC_SKB_HEADROOM_BYTES);
++	rq->pc++;
 +
 +	return 0;
 +}
 +
-+static int mlx5_nodnic_vsc_read(struct mlx5_nodnic_vsc_ctx *ctx,
-+				unsigned int address, u32 *data)
++bool mlx5_nodnic_rq_post_wqes(struct mlx5_nodnic_priv *priv)
 +{
-+	int err;
++	struct mlx5_nodnic_rq *rq = &priv->rq;
++	u32 avail;
++	int i;
 +
-+	/* Write the address with the flag and syndrome bits cleared */
-+	address &= ~(MLX5_NODNIC_VSC_ADDR_FLAG | MLX5_NODNIC_VSC_ADDR_SYND);
++	avail = rq->ring.num_entries - (u16)(rq->pc - rq->cc);
++	for (i = 0; i < avail; i++) {
++		if (mlx5_nodnic_rq_post_one(rq))
++			break;
++	}
 +
-+	err = mlx5_nodnic_vsc_pci_write(ctx,
-+					MLX5_NODNIC_VSC_ADDR_OFFSET,
-+					address);
-+	if (err)
-+		goto out;
++	if (i)
++		mlx5_nodnic_rq_push_db(priv);
 +
-+	err = mlx5_nodnic_vsc_wait_on_flag(ctx, 1);
-+	if (err)
-+		goto out;
-+
-+	err = mlx5_nodnic_vsc_pci_read(ctx, MLX5_NODNIC_VSC_DATA_OFFSET, data);
-+out:
-+	return err;
++	return i == avail;
 +}
 +
-+static int mlx5_nodnic_vsc_write(struct mlx5_nodnic_vsc_ctx *ctx,
-+				 unsigned int address, u32 data)
++static void nodnic_handle_rx_csum(struct net_device *netdev,
++				  const struct mlx5_cqe64 *cqe,
++				  struct sk_buff *skb)
 +{
-+	int err;
++	skb->ip_summed = CHECKSUM_NONE;
 +
-+	err = mlx5_nodnic_vsc_pci_write(ctx, MLX5_NODNIC_VSC_DATA_OFFSET, data);
-+	if (err)
-+		goto out;
++	if (unlikely(!(netdev->features & NETIF_F_RXCSUM)))
++		return;
 +
-+	/* Write the address with the flag bit set and the syndrome bit
-+	 * cleared.
-+	 */
-+	address &= ~(MLX5_NODNIC_VSC_ADDR_FLAG | MLX5_NODNIC_VSC_ADDR_SYND);
-+	address |= MLX5_NODNIC_VSC_ADDR_FLAG;
-+
-+	err = mlx5_nodnic_vsc_pci_write(ctx,
-+					MLX5_NODNIC_VSC_ADDR_OFFSET,
-+					address);
-+	if (err)
-+		return err;
-+
-+	/* Wait for the hardware to clear the flag to 0x0,
-+	 * indicating the write operation has completed.
-+	 */
-+	err = mlx5_nodnic_vsc_wait_on_flag(ctx, 0);
-+
-+out:
-+	return err;
++	if (likely((cqe->hds_ip_ext & CQE_L3_OK) &&
++		   (cqe->hds_ip_ext & CQE_L4_OK)))
++		skb->ip_summed = CHECKSUM_UNNECESSARY;
 +}
 +
-+/* The PCI config space accessors already convert between the little-endian
-+ * bus and CPU byte order. The *_cpu32 accessors hold the dword value in CPU
-+ * byte order. The *_be32 accessors hold it in the big-endian layout used by
-+ * MLX5_GET() and MLX5_SET().
-+ */
-+int mlx5_nodnic_vsc_read_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+			      unsigned int address, __be32 *data)
++void mlx5_nodnic_handle_recv_cqe(struct mlx5_nodnic_cq *cq,
++				 struct mlx5_cqe64 *cqe)
 +{
-+	u32 val;
-+	int err;
++	struct mlx5_nodnic_priv *priv = container_of(cq,
++						     struct mlx5_nodnic_priv,
++						     cq);
++	u32 byte_count = be32_to_cpu(cqe->byte_cnt);
++	struct mlx5_nodnic_rq *rq = &priv->rq;
++	u16 wqe_counter, ci;
++	struct sk_buff *skb;
++	struct page *page;
 +
-+	err = mlx5_nodnic_vsc_read(ctx, address, &val);
-+	if (!err)
-+		*data = cpu_to_be32(val);
++	wqe_counter = be16_to_cpu(cqe->wqe_counter);
++	ci = wqe_counter & (rq->ring.num_entries - 1);
++	page = rq->pages[ci];
 +
-+	return err;
++	page_pool_dma_sync_for_cpu(rq->page_pool, page, 0, byte_count);
++
++	skb = napi_build_skb(page_address(page), PAGE_SIZE);
++	if (unlikely(!skb))
++		goto err_recycle;
++
++	skb_mark_for_recycle(skb);
++	rq->pages[ci] = NULL;
++
++	skb_reserve(skb, MLX5_NODNIC_SKB_HEADROOM_BYTES);
++	skb_put(skb, byte_count);
++	skb->protocol = eth_type_trans(skb, priv->netdev);
++	nodnic_handle_rx_csum(priv->netdev, cqe, skb);
++
++	napi_gro_receive(&cq->napi, skb);
++	rq->cc++;
++
++	return;
++
++err_recycle:
++	mlx5_nodnic_release_rx_wqe(rq, ci);
 +}
 +
-+int mlx5_nodnic_vsc_read_cpu32(struct mlx5_nodnic_vsc_ctx *ctx,
-+			       unsigned int address, u32 *data)
++void mlx5_nodnic_release_rx_wqe(struct mlx5_nodnic_rq *rq, u16 ci)
 +{
-+	return mlx5_nodnic_vsc_read(ctx, address, data);
++	page_pool_put_full_page(rq->page_pool, rq->pages[ci], true);
++	rq->pages[ci] = NULL;
++	rq->cc++;
 +}
-+
-+int mlx5_nodnic_vsc_write_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+			       unsigned int address, __be32 data)
-+{
-+	return mlx5_nodnic_vsc_write(ctx, address, be32_to_cpu(data));
-+}
-+
-+int mlx5_nodnic_vsc_cfg_read_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				  unsigned int address, __be32 *data)
-+{
-+	return mlx5_nodnic_vsc_read_be32(ctx, ctx->offset + address, data);
-+}
-+
-+int mlx5_nodnic_vsc_cfg_write_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				   unsigned int address, __be32 data)
-+{
-+	return mlx5_nodnic_vsc_write_be32(ctx, ctx->offset + address, data);
-+}
-+
-+int mlx5_nodnic_vsc_cfg_read_cpu32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				   unsigned int address, u32 *data)
-+{
-+	return mlx5_nodnic_vsc_read(ctx, ctx->offset + address, data);
-+}
-+
-+int mlx5_nodnic_vsc_cfg_write_cpu32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				    unsigned int address, u32 data)
-+{
-+	return mlx5_nodnic_vsc_write(ctx, ctx->offset + address, data);
-+}
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.h
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.h
 new file mode 100644
-index 000000000000..b56d7abc4a90
+index 000000000000..ccdfa3e69824
 --- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.h
-@@ -0,0 +1,45 @@
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.h
+@@ -0,0 +1,25 @@
 +/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
 +// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 +
-+#ifndef __MLX5_NODNIC_PCI_VSC_H__
-+#define __MLX5_NODNIC_PCI_VSC_H__
++#ifndef __MLX5_NODNIC_RX_H__
++#define __MLX5_NODNIC_RX_H__
 +
-+#include <linux/pci.h>
++struct mlx5_nodnic_priv;
++struct mlx5_nodnic_cq;
++struct mlx5_nodnic_rq;
++struct mlx5_cqe64;
++
++struct mlx5_nodnic_rx_wqe {
++	__be32 byte_count;
++	__be32 lkey;
++	__be64 addr;
++};
++
++int mlx5_nodnic_rq_alloc_pages(struct mlx5_nodnic_rq *rq);
++void mlx5_nodnic_rq_free_pages(struct mlx5_nodnic_rq *rq);
++bool mlx5_nodnic_rq_post_wqes(struct mlx5_nodnic_priv *priv);
++void mlx5_nodnic_handle_recv_cqe(struct mlx5_nodnic_cq *cq,
++				 struct mlx5_cqe64 *cqe);
++void mlx5_nodnic_release_rx_wqe(struct mlx5_nodnic_rq *rq, u16 ci);
++
++#endif /* __MLX5_NODNIC_RX_H__ */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+new file mode 100644
+index 000000000000..c0dba88b49e0
+--- /dev/null
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+@@ -0,0 +1,252 @@
++// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
++// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++#include <linux/dma-mapping.h>
++#include <linux/errno.h>
++#include <linux/kernel.h>
++#include <linux/mlx5/doorbell.h>
++#include <linux/net.h>
++#include <linux/netdevice.h>
++#include <linux/skbuff.h>
 +#include <linux/types.h>
++#include <net/netdev_queues.h>
 +
-+struct mlx5_nodnic_vsc_ctx;
++#include "en.h"
++#include "nodnic.h"
++#include "tx.h"
 +
-+enum mlx5_nodnic_vsc_state {
-+	MLX5_NODNIC_VSC_UNLOCK,
-+	MLX5_NODNIC_VSC_LOCK,
++#define MLX5_NODNIC_OPCODE_SEND		0x0a
++#define MLX5_NODNIC_DS_COUNT		3
++#define MLX5_NODNIC_CE_ALWAYS		0x2
++#define MLX5_NODNIC_SQ_STOP_ROOM	1
++
++static void mlx5_nodnic_tx_build_wqe_eseg(struct sk_buff *skb,
++					  struct mlx5_nodnic_wqe_eth_seg *eseg)
++{
++	u8 flags = 0;
++
++	if (likely(skb->ip_summed == CHECKSUM_PARTIAL))
++		flags |= MLX5_NODNIC_ETH_WQE_L3_CSUM |
++			 MLX5_NODNIC_ETH_WQE_L4_CSUM;
++
++	eseg->cs_flags_mss = cpu_to_be32((u32)flags << 24);
++	eseg->inline_hdr_sz = 0;
++}
++
++static void
++mlx5_nodnic_tx_build_wqe_ctrl(struct mlx5_nodnic_sq *sq,
++			      struct mlx5_nodnic_wqe_ctrl_seg *ctrl)
++{
++	ctrl->opmod_idx_opcode = cpu_to_be32((sq->pc << 8) |
++				 MLX5_NODNIC_OPCODE_SEND);
++	ctrl->qpn_ds = cpu_to_be32((sq->ring.qn << 8) | MLX5_NODNIC_DS_COUNT);
++	ctrl->fm_ce_se = cpu_to_be32(MLX5_NODNIC_CE_ALWAYS << 2);
++	ctrl->general_id = 0;
++}
++
++static void mlx5_nodnic_tx_fill_wqe_info(struct mlx5_nodnic_sq *sq,
++					 struct sk_buff *skb,
++					 dma_addr_t dma_addr)
++{
++	u16 pi = mlx5_nodnic_sq_get_pi(sq, sq->pc);
++
++	sq->wqe_info[pi].skb = skb;
++	sq->wqe_info[pi].num_bytes = skb->len;
++	sq->wqe_info[pi].dma = dma_addr;
++}
++
++static int
++mlx5_nodnic_tx_build_wqe_ds(struct mlx5_nodnic_sq *sq, struct sk_buff *skb,
++			    struct mlx5_nodnic_wqe_data_seg *dseg)
++{
++	dma_addr_t dma_addr = 0;
++
++	dseg->byte_count = cpu_to_be32(skb->len & 0x7FFFFFFF);
++	dseg->lkey = cpu_to_be32(sq->ring.lkey);
++	dma_addr = dma_map_single(sq->device, skb->data, skb->len,
++				  DMA_TO_DEVICE);
++	if (unlikely(dma_mapping_error(sq->device, dma_addr)))
++		return -ENOMEM;
++
++	dseg->addr = cpu_to_be64(dma_addr);
++
++	mlx5_nodnic_tx_fill_wqe_info(sq, skb, dma_addr);
++
++	return 0;
++}
++
++static __always_inline int
++mlx5_nodnic_tx_write_wqe(struct mlx5_nodnic_sq *sq, struct sk_buff *skb,
++			 struct mlx5_nodnic_tx_wqe *wqe)
++{
++	int err;
++
++	memset(wqe, 0, MLX5_NODNIC_SQ_WQEBB_B);
++	mlx5_nodnic_tx_build_wqe_ctrl(sq, &wqe->ctrl);
++	mlx5_nodnic_tx_build_wqe_eseg(skb, &wqe->eth);
++	err = mlx5_nodnic_tx_build_wqe_ds(sq, skb, &wqe->data);
++	if (err)
++		return err;
++
++	/* Ensure WQE stores are visible to the device before ringing the db */
++	dma_wmb();
++
++	return 0;
++}
++
++/* pc is written by xmit and cc by NAPI, see the barriers in
++ * netif_txq_maybe_stop() and netif_txq_completed_wake().
++ */
++static u16 mlx5_nodnic_sq_room(struct mlx5_nodnic_sq *sq)
++{
++	return sq->ring.num_entries -
++	       (u16)(READ_ONCE(sq->pc) - READ_ONCE(sq->cc));
++}
++
++static int mlx5_nodnic_tx_get_next_sq_offset(struct mlx5_nodnic_sq *sq)
++{
++	u16 pi;
++
++	pi = mlx5_nodnic_sq_get_pi(sq, sq->pc);
++	return pi * MLX5_NODNIC_SQ_WQEBB_B;
++}
++
++static void mlx5_nodnic_tx_notify_hw(struct mlx5_nodnic_priv *priv,
++				     void __iomem *uar_base, u16 pc,
++				     struct mlx5_nodnic_wqe_ctrl_seg *ctrl)
++{
++	/* ensure wqe is visible to device before updating doorbell record */
++	dma_wmb();
++
++	priv->dbr.db[MLX5_NODNIC_SND_DBR] = cpu_to_be32(pc);
++
++	/* ensure doorbell record is visible to device before ringing the
++	 * doorbell
++	 */
++	wmb();
++
++	mlx5_write64((__be32 *)ctrl, uar_base + MLX5_BF_OFFSET);
++}
++
++netdev_tx_t mlx5_nodnic_xmit(struct sk_buff *skb, struct net_device *netdev)
++{
++	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
++	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
++	struct mlx5_nodnic_sq *sq = &priv->sq;
++	struct mlx5_nodnic_tx_wqe *wqe;
++	u16 next_offset;
++	int err;
++
++	/* netif_txq_completed_wake can falsely wake while the ring is full, so
++	 * check for room before touching the next descriptor.
++	 */
++	if (unlikely(!netif_txq_maybe_stop(sq->txq, mlx5_nodnic_sq_room(sq),
++					   MLX5_NODNIC_SQ_STOP_ROOM,
++					   MLX5_NODNIC_SQ_STOP_ROOM)))
++		return NETDEV_TX_BUSY;
++
++	next_offset = mlx5_nodnic_tx_get_next_sq_offset(sq);
++
++	wqe = (struct mlx5_nodnic_tx_wqe *)((u8 *)sq->ring.wq + next_offset);
++
++	err = mlx5_nodnic_tx_write_wqe(sq, skb, wqe);
++	if (err) {
++		dev_kfree_skb_any(skb);
++
++		return NETDEV_TX_OK;
++	}
++
++	WRITE_ONCE(sq->pc, sq->pc + 1);
++
++	netdev_tx_sent_queue(sq->txq, skb->len);
++
++	mlx5_nodnic_tx_notify_hw(priv, dev->uar_base, sq->pc, &wqe->ctrl);
++
++	netif_txq_maybe_stop(sq->txq, mlx5_nodnic_sq_room(sq),
++			     MLX5_NODNIC_SQ_STOP_ROOM,
++			     MLX5_NODNIC_SQ_STOP_ROOM);
++
++	return NETDEV_TX_OK;
++}
++
++u16 mlx5_nodnic_sq_get_pi(struct mlx5_nodnic_sq *sq, u16 pc)
++{
++	return pc & (sq->ring.num_entries - 1);
++}
++
++void mlx5_nodnic_handle_send_cqe(struct mlx5_nodnic_cq *cq,
++				 struct mlx5_cqe64 *cqe, int napi_budget)
++{
++	struct mlx5_nodnic_priv *priv = container_of(cq,
++						     struct mlx5_nodnic_priv,
++						     cq);
++	struct mlx5_nodnic_sq *sq = &priv->sq;
++	struct mlx5_nodnic_tx_wqe_info *wi;
++	u16 pi;
++
++	pi = mlx5_nodnic_sq_get_pi(sq, be16_to_cpu(cqe->wqe_counter));
++	wi = &sq->wqe_info[pi];
++
++	mlx5_nodnic_complete_send_wqe(sq, wi, napi_budget);
++}
++
++void mlx5_nodnic_complete_send_wqe(struct mlx5_nodnic_sq *sq,
++				   struct mlx5_nodnic_tx_wqe_info *wi,
++				   int napi_budget)
++{
++	u32 num_bytes = wi->num_bytes;
++
++	dma_unmap_single(sq->device, wi->dma, num_bytes, DMA_TO_DEVICE);
++	napi_consume_skb(wi->skb, napi_budget);
++
++	/* The slot is handed back to xmit by mlx5_nodnic_sq_publish_cc(),
++	 * after the CQ consumer index has reached the device.
++	 */
++	sq->cc_pending_pkts++;
++	sq->cc_pending_bytes += num_bytes;
++}
++
++void mlx5_nodnic_sq_publish_cc(struct mlx5_nodnic_sq *sq)
++{
++	if (!sq->cc_pending_pkts)
++		return;
++
++	WRITE_ONCE(sq->cc, sq->cc + sq->cc_pending_pkts);
++
++	netif_txq_completed_wake(sq->txq, sq->cc_pending_pkts,
++				 sq->cc_pending_bytes,
++				 mlx5_nodnic_sq_room(sq),
++				 MLX5_NODNIC_SQ_STOP_ROOM);
++
++	sq->cc_pending_pkts = 0;
++	sq->cc_pending_bytes = 0;
++}
++
++void mlx5_nodnic_sq_free_pending(struct mlx5_nodnic_sq *sq)
++{
++	struct mlx5_nodnic_tx_wqe_info *wi;
++	unsigned int completed_bytes = 0;
++	unsigned int completed_pkts = 0;
++	u16 sqcc = sq->cc;
++	u16 ci;
++
++	while (sqcc != sq->pc) {
++		ci = mlx5_nodnic_sq_get_pi(sq, sqcc);
++		wi = &sq->wqe_info[ci];
++
++		dma_unmap_single(sq->device, wi->dma,
++				 wi->num_bytes, DMA_TO_DEVICE);
++
++		completed_pkts++;
++		completed_bytes += wi->num_bytes;
++
++		dev_kfree_skb_any(wi->skb);
++
++		sqcc++;
++	}
++
++	if (completed_pkts)
++		netdev_tx_completed_queue(sq->txq, completed_pkts,
++					  completed_bytes);
++	sq->cc = sqcc;
++}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
+new file mode 100644
+index 000000000000..baffa6f2b92b
+--- /dev/null
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
+@@ -0,0 +1,62 @@
++/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
++// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++#ifndef __MLX5_NODNIC_TX_H__
++#define __MLX5_NODNIC_TX_H__
++
++#include <linux/netdevice.h>
++#include <linux/types.h>
++#include <linux/skbuff.h>
++
++struct mlx5_nodnic_sq;
++struct mlx5_nodnic_cq;
++struct mlx5_cqe64;
++
++struct mlx5_nodnic_tx_wqe_info {
++	struct sk_buff *skb;
++	u32 num_bytes;
++	dma_addr_t dma;
 +};
 +
 +enum {
-+	MLX5_NODNIC_VSC_SPACE_NODNIC = 0x4,
++	MLX5_NODNIC_ETH_WQE_L3_CSUM            = 1 << 6,
++	MLX5_NODNIC_ETH_WQE_L4_CSUM            = 1 << 7,
 +};
 +
-+struct mlx5_nodnic_vsc_ctx *mlx5_nodnic_vsc_init(struct pci_dev *pdev);
-+void mlx5_nodnic_vsc_cleanup(struct mlx5_nodnic_vsc_ctx *ctx);
-+int mlx5_nodnic_vsc_read_offset(struct mlx5_nodnic_vsc_ctx *ctx);
-+int mlx5_nodnic_vsc_context_acquire(struct mlx5_nodnic_vsc_ctx *ctx);
-+void mlx5_nodnic_vsc_context_release(struct mlx5_nodnic_vsc_ctx *ctx);
++struct mlx5_nodnic_wqe_ctrl_seg {
++	__be32  opmod_idx_opcode;
++	__be32  qpn_ds;
++	__be32  fm_ce_se;
++	__be32  general_id;
++} __packed;
 +
-+/* base address - init segment copy in VSC */
-+int mlx5_nodnic_vsc_read_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+			      unsigned int address, __be32 *data);
-+int mlx5_nodnic_vsc_write_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+			       unsigned int address, __be32 data);
-+int mlx5_nodnic_vsc_read_cpu32(struct mlx5_nodnic_vsc_ctx *ctx,
-+			       unsigned int address, u32 *data);
++struct mlx5_nodnic_wqe_eth_seg {
++	__be32 swp_offsets;
++	__be32 cs_flags_mss;
++	__be32 flow_metadata;
++	__be32 inline_hdr_sz;
++} __packed;
 +
-+/* base address - nodnic configuration registers in VSC */
-+int mlx5_nodnic_vsc_cfg_read_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				  unsigned int address, __be32 *data);
-+int mlx5_nodnic_vsc_cfg_write_be32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				   unsigned int address, __be32 data);
-+int mlx5_nodnic_vsc_cfg_read_cpu32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				   unsigned int address, u32 *data);
-+int mlx5_nodnic_vsc_cfg_write_cpu32(struct mlx5_nodnic_vsc_ctx *ctx,
-+				    unsigned int address, u32 data);
++struct mlx5_nodnic_wqe_data_seg {
++	__be32 byte_count;
++	__be32 lkey;
++	__be64 addr;
++} __packed;
 +
-+#endif /* __MLX5_NODNIC_PCI_VSC_H__ */
++struct mlx5_nodnic_tx_wqe {
++	struct mlx5_nodnic_wqe_ctrl_seg ctrl;
++	struct mlx5_nodnic_wqe_eth_seg eth;
++	struct mlx5_nodnic_wqe_data_seg data;
++} __packed;
++
++netdev_tx_t mlx5_nodnic_xmit(struct sk_buff *skb, struct net_device *dev);
++u16 mlx5_nodnic_sq_get_pi(struct mlx5_nodnic_sq *sq, u16 pc);
++void mlx5_nodnic_handle_send_cqe(struct mlx5_nodnic_cq *cq,
++				 struct mlx5_cqe64 *cqe, int napi_budget);
++void mlx5_nodnic_complete_send_wqe(struct mlx5_nodnic_sq *sq,
++				   struct mlx5_nodnic_tx_wqe_info *wi,
++				   int napi_budget);
++void mlx5_nodnic_sq_publish_cc(struct mlx5_nodnic_sq *sq);
++void mlx5_nodnic_sq_free_pending(struct mlx5_nodnic_sq *sq);
++
++#endif  /* __MLX5_NODNIC_TX_H__ */
 -- 
 2.44.0
 
