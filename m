@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274529;
-	b=hbQioDlyPPuQP0klmMr6KF3v12iKEmJhfogArsPpJmcZDSlXZ4Wqip3UX+PO148QQ/H+
-	 GaQ9jeCvsg118j9aNk5ZHtjoqw7vR7qAiLId0k31yE24ZETeoYG/23vMG7/mw95PfFFzs
-	 IVnPMEFTadj5V4JfowjVNknrTAwgiF8WqFs0n8oOknPa0ZxC4TtqRZxOUsoobPkJwJzo/
-	 /+KAAMZAfuOrQURrT/jUoLNcdwc/onvUVAqFL6tWOqH1SITJaw7ryIoUVJ0pUE25DQL/0
-	 z+b+Q9Ab2irrv5/qYgJDImmxbi4A9X2xjqpesML9rz98+FZDZ50yNY8aNsLN2f+aSgQ==
+	t=1796274545;
+	b=EkbrBtCR4IJsjBHg9SEHi7/ZDCAEDG70UeiVUM2NAssEOU4tm9NCWdp/nB+PK0GpKy3A
+	 BTFyQwZLU+R1UZvL2huTUd7rLSIeyJWnfPMFoO/9sW4icajk8d2mqDXWS+SEU+QkWSMvM
+	 mVsuLpi5Ud0OlOrreJsDpeBH6BGk07gJbNoh6sOK35c317WrKbvBRHkTmKNu+aTqzJpoj
+	 RLaPdy1+r90kRybnrMcyJrNXhlYDHyX1v49RnOIQimVYyMd2m+dkIaHGwBPSDFtGP3Lfu
+	 U/IZ+6IXvJYTJbSggImB5VDCeTwpk28x7uWEXejVkmY9V/Bu8Mu4q5Guud8aqdMmXhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274529;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3Ay7NT/RcW+z76EdeekSdW00zq6I+uVCSTBjnl9hs80=;
-	b=wErq0ky9AAbuGx5K7t4vrmoHU5Pv5Mg2MKqksssjGEbO0dqZBWuv8FcYtOzPDGFSMv9x
-	 0jR4pVhNgHCbJJcfOBhHYuGN+2SkcqgKFubrtHwCxJqnSEIVDeD8ImfAatq8i8tu5aych
-	 4MdldqYxTbES/Oj6zf378NeAaAtIXQmzExHvaxJjYhSey5DUGn7lOE50tdvUgDy+aJNy2
-	 hS/v0FCYj0GMDwbvdMMNk0Xn8OATTU5PMnk+17TWzd+Vr1/6q3WaI0BjYZec9iOWmQnlH
-	 5xPvEZMZlfWpWexbZfAsxQkzrsP72qqnFoo++vJ2/klIwsm23BEhyhQYhni/lTYoGcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274545;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=3IgyC3cRWqHoVSzQf7KkyqnQNPTBy4aioQKudvMHvE4=;
+	b=A+10vKCpUQyWGCsHP7UQgRIO5OBFHuZLAgAdo9W/0tLhi5gwoIoaADugLaFiLFijKZbS
+	 O/IfCfPj9dZUm6aGHyGMLCNnAPIAXUSiuU+ysJ1/PdVc7s8T1OWwnCdq4YtmoY/NDns4R
+	 owBx0qdHAl6f84WGl8w4WpBxpmZ9NB2BrUupz2DIu6EyrE8mhJPyBe1UdRCdFG3ZKnjY1
+	 SPmAG3GLPQcF8VgqD3LCjFeHblM1YlAqh3KDqyhjJ9t8aRN/fH+wrjhfdyguaHwzleIeQ
+	 eAKvmnQbtx6AyDXktP2ldBGiaBZurIRcBTVZN9lFQG10Wg3YSW5g8/HmMmS+vDkPDAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjfHIGbj;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61128606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61128606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjfHIGbj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796274528; x=1827810528;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=3Ay7NT/RcW+z76EdeekSdW00zq6I+uVCSTBjnl9hs80=;
-  b=bjfHIGbjQo8AiWupEyuuZ9pIJLrEUUMT8H2+e3eVk+t0tlaCoaTAe1ld
-   RPhyxq6TePuswvEXaoYNE69OEnxLBhBAWRKe761LCSBJIHp0AmcvEKyxI
-   ssGJ24TERhPa0IsJfkuVeeC0f5SWqLajNXyXwmODbBN+AsR14hQ88ehl5
-   8QmONQmKkD4Rw3+TmYTLibPyo6no5zfh2XHtOVfY48zScZfvLl5KU4R6S
-   mRZwe0mgCQo9RIG+zIl/ewcI4Ss8iTzNr3wuFy551hCWWAn6QMfKWovZc
-   /QRxDIOBzoYeQqFX3noJX2AY5hAfzQJ1M2TRDP9N1Hi1q94luA0CGl28O
-   g==;
-X-CSE-ConnectionGUID: M/0H0Io9SnyRuZPlIooTzQ==
-X-CSE-MsgGUID: yxAssIspTYixbRfeMzCnWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5234549"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5234549"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:08:47 -0800
-X-CSE-ConnectionGUID: 3hQVPaA2SZ+WxGacNY0pYg==
-X-CSE-MsgGUID: Nn9+zkMMR+yS4fYBdQRGsQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13535199"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 21:08:45 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYz3i-000000003W6-2dAn;
-	Thu, 03 Dec 2026 05:08:42 +0000
-Date: Thu, 03 Dec 2026 06:07:47 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/platform/cznic/turris-omnia-mcu-base.c:230:14:
- sparse: sparse: incompatible types for 'case' statement
-Message-ID: <20261203060723.CD2wiA1r-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63613606A32C;
+	Thu,  3 Dec 2026 05:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63613606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8BxLNJo+RBrS0olAA--.38922S3;
+	Thu, 03 Dec 2026 13:08:56 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAx3c5k+RBrKvc4AA--.46405S2;
+	Thu, 03 Dec 2026 13:08:53 +0800 (CST)
+Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected failures
+ on unsupported hardware
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261116035907.4215-1-yangtiezhu@loongson.cn>
+ <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
+ <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
+Date: Thu, 3 Dec 2026 13:08:52 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,98 +59,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJAx3c5k+RBrKvc4AA--.46405S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxZrWDZw45WF4rWrWxtFyfKrX_yoW5WFy8pw
+	4Fka9rCr47tr1rArZrJw18WFW0q39YgrWfZa18Kay5CFy5Z34UCr1jgF17Ja4DKrs7Z3yI
+	gryfKanF93W3XwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1c
+	AE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8Zw
+	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
+	67AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
+	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7_Ma
+	UUUUU
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 09472f591aa0b72c2dd6c693f48b2d6fea66c7ba bitfield: wire __bf_shf to=
- __builtin_ctzll
-date:   7 months ago
-config: xtensa-randconfig-r2303-20261203 (https://download.01.org/0day-ci/a=
-rchive/20261203/20261203060723.CD2wiA1r-lkp@intel.com/config)
-compiler: xtensa-linux-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261203/20261203060723.CD2wiA1r-lkp@intel.com/reproduce)
+On 12/3/26 12:00 PM, Alexei Starovoitov wrote:
+> On Mon, Nov 30, 2026 at 05:29 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
+>> On 11/16/26 11:59 AM, Tiezhu Yang wrote:
+>>> v3:
+>>>     - Introduce SKIP_TESTS() as a generic utility to avoid fragile
+>>>       hardcoded string arrays in test runners.
+> 
+> Every runner still has to call it. The series changes one runner.
+> More than 20 objects with an arena map go through test_loader.
+> verifier_arena, verifier_ldsx, verifier_zext, compute_live_registers
+> and stream fail the same way on 3A5000:
+> 
+>    run_subtest()
+>      bpf_object__load()              creates all maps of the object
+>        arena_map_alloc()
+>          bpf_jit_supports_arena()    false without SCQ, -EOPNOTSUPP
+> 
+> I'm not going to accept any selftest tweaks because loongarch
+> doesn't support some feature.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Fixes: 09472f591aa0 ("bitfield: wire __bf_shf to __builtin_ctzll")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203060723.CD2wiA1r-lkp=
-@intel.com/
+Understood, thanks for the clear explanation. I will drop the
+SKIP_TESTS() and arena skipping patches (patches 1 and 2).
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/platform/cznic/turris-omnia-mcu-base.c: note: in included file (=
-through arch/xtensa/include/asm/thread_info.h, arch/xtensa/include/asm/curr=
-ent.h, include/linux/sched.h, include/linux/ratelimit.h, ...):
-   arch/xtensa/include/asm/processor.h:105:2: sparse: sparse: Unsupported x=
-tensa ABI
-   arch/xtensa/include/asm/processor.h:135:2: sparse: sparse: Unsupported X=
-tensa ABI
-   drivers/platform/cznic/turris-omnia-mcu-base.c: note: in included file:
-   include/linux/turris-omnia-mcu-interface.h:102:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:103:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:104:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:135:43: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:136:43: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:158:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:159:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:160:51: sparse: sparse: bad c=
-onstant expression
->> drivers/platform/cznic/turris-omnia-mcu-base.c:230:14: sparse: sparse: i=
-ncompatible types for 'case' statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:232:14: sparse: sparse: i=
-ncompatible types for 'case' statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:234:14: sparse: sparse: i=
-ncompatible types for 'case' statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:230:14: sparse: sparse: E=
-xpected constant expression in case statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:232:14: sparse: sparse: E=
-xpected constant expression in case statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:234:14: sparse: sparse: E=
-xpected constant expression in case statement
+CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not always set on arm,
+loongarch, m68k and riscv:
 
-vim +/case +230 drivers/platform/cznic/turris-omnia-mcu-base.c
+$ grep "select HAVE_EFFICIENT_UNALIGNED_ACCESS" arch/*/Kconfig
+arch/arc/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+arch/arm64/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+arch/arm/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if (CPU_V6 || 
+CPU_V6K || CPU_V7) && MMU
+arch/loongarch/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if 
+!ARCH_STRICT_ALIGN
+arch/m68k/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if 
+!CPU_HAS_NO_UNALIGNED
+arch/powerpc/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+arch/riscv/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+arch/s390/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+arch/x86/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
 
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  226 =20
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  227  static const char *omnia_=
-status_to_mcu_type(u16 status)
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  228  {
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  229  	switch (status & OMNIA_S=
-TS_MCU_TYPE_MASK) {
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01 @230  	case OMNIA_STS_MCU_TYPE_=
-STM32:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  231  		return "STM32";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  232  	case OMNIA_STS_MCU_TYPE_=
-GD32:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  233  		return "GD32";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  234  	case OMNIA_STS_MCU_TYPE_=
-MKL:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  235  		return "MKL";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  236  	default:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  237  		return "unknown";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  238  	}
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  239  }
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  240 =20
+$ grep -B 4 "select HAVE_EFFICIENT_UNALIGNED_ACCESS" arch/riscv/Kconfig
+config RISCV_EFFICIENT_UNALIGNED_ACCESS
+	bool "Assume the system supports fast unaligned memory accesses"
+	depends on NONPORTABLE
+	select DCACHE_WORD_ACCESS if MMU
+	select HAVE_EFFICIENT_UNALIGNED_ACCESS
 
-:::::: The code at line 230 was first introduced by commit
-:::::: 992f1a3d4e88498de04b0b13b94705d8540f3d81 platform: cznic: Add prelim=
-inary support for Turris Omnia MCU
+What about the following three patches that fix verifier alignment
+rejections when CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not set:
 
-:::::: TO: Marek Beh=C3=BAn <kabel@kernel.org>
-:::::: CC: Arnd Bergmann <arnd@arndb.de>
+selftests/bpf: Fix unaligned access failure in fexit_bpf2bpf
+https://lore.kernel.org/bpf/20261116035907.4215-4-yangtiezhu@loongson.cn/
 
---=20
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+selftests/bpf: Allow unaligned access in jit_insns/tail_call
+https://lore.kernel.org/bpf/20261116035907.4215-5-yangtiezhu@loongson.cn/
+
+selftests/bpf: Allow unaligned access in callx_rodata_misaligned_read
+https://lore.kernel.org/bpf/20261123045008.23691-3-yangtiezhu@loongson.cn/
+
+Would you be open to taking these three patches as a separate series?
+If yes, I will send v4 for them; if not, I will drop them too.
+
+Thanks,
+Tiezhu
+
