@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294041;
-	b=GSuhp9Ia/Kh693jBxbG4i2hxmUbtcCdlFm4SIo5l9fwkI5FAlKTY0U8KGMI9o6eu/LpB
-	 vnTKTjyk3qJP/n5J+rsLyrPqhE6j4bEVqo8gJxwVven2DgzguCsdTiJz7ys6wCChMmrki
-	 gb5QZNB2wLsouMvPUc5f3AbU5EMFHm+VrZB3Q274nuxk1xf2Km20y2yQY/mkZfIqxFi42
-	 +QOXYuN54MwzmqX730EFkVGh/jcvu1yUuMMCG5xU5wAIF47sxwsmbkgYLPARigTZM0f8i
-	 jPCKieEEKS4wWEJOjimMnnViiIgNCPxDN0y7v/JR7SPWgQIbcv1pjdPm7LkwRDmHeWA==
+	t=1796294035;
+	b=1ruLDvFafvshCezB0irLkdC/piOKyNschGJDPvEJAObvG4M8X7H2KD0KOVVKiLVnYQNN
+	 CX/7pYp1mIrRtvqXHw6I6rXU9zKp+iIlRhUVzQ1fxm5MPUvlM/iHOXjVWOna8qGnXG1te
+	 3o6iMvdoeQUAkFZdzuTuDT6C2WFXOVEGwSWTuEAvqnU9acTVg3kBnd1gc09ABnQGStQIG
+	 X2wUa/cUZ4klbBdZmnHu0V6t6A9VFZbSeYVnpHy8sHG+lMH8iLGzkZDOGqiKsn480rNtC
+	 I8MDLhI7SF7rmeBy9+yUSJDxJzE6i/5KLw+ukwA1YDh4b//O7u9IrJS+RW3G/3yXoFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294035;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=WWRyGOrFPRcVogdS+yFCvkxNlFfFxRIxr9qIhYT+y6o=;
-	b=GaMjYTJ5++OACNYJbewA6M7UHFhxdfQn3tk55FpKONtNsNsmRnvTNpBiy4o7zZSJnwQH
-	 HyA0vEoj1l5oOd2x1Oq8rL25Noiy6gtkdFISwlAYLXidY7DYkSM4nTFHs76ewOrKWewq7
-	 bgR8+X6gYAbesTrvcGvs8uZGLYPkE9mNkK5NTG8x1i+v1c9qfLqg3Dzz7taYVgAo45huh
-	 C8AYmQtSeoZ8qcOG5QY2bzOh3oOVDqtsAkRMeixG+d5oca4q+R4oQswPFcpW2iuWmuBbo
-	 9tT5eWq6VNp/7Y8SBmbN8iQVKenIZ6LzhDl336So/DoM1JA86Wewj/e0ak/f04BUZwg==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=/zjjhG9jVihThUI8QWuqmF9Y2L26HT6MetLmWvVhIlU=;
+	b=rNuvPBsv2CIgYjHMGy3I7LcYLJyFU9IzPHZuEzK7q8IB3XGnxRbsoniYfJbvxPkb/O3M
+	 9sTckQw7VYibi+ouLjeX8IHf44BkpdwnOJtvffQiHBDkRCrXXODayleOgXfDMvqmRre6g
+	 0W/V3pS1zSPUoNBxRH+Nk+bgxm1FZ+qui9ZGV2GdXD6Jvvr9y+j1/iN2tVzoP0C9Vtm3R
+	 2WZj4YvPhv48y/D3c61ZekcqvXRpdPYnhbPi0a4d+ev4qhJWcAk8+Tf1IWhCEoULmcn6p
+	 EIEUEhudeQ/yLOVehJDiHxTHOX+XkPMEb9eXu16QiCnRLKxTbenJfhWc/yPlmxNMMvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LrQw0CTk;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sPffb03u;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FAC606A33B;
-	Thu,  3 Dec 2026 10:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0FAC606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99EF606A68A;
+	Thu,  3 Dec 2026 10:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C99EF606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LrQw0CTk
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374pB02699877;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sPffb03u
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374WJt2872240;
 	Thu, 3 Dec 2026 10:33:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=WWRyGOrFPRcVogdS+
-	yFCvkxNlFfFxRIxr9qIhYT+y6o=; b=LrQw0CTkByRgec8qCbHmOSrHCJrlPCtJX
-	8cNgxGtIwc3BtTYLhS+5JPlL+qR9kxso/yhXaDc3rvu5JS78/wYbbgn4bhMrRvTG
-	q7fvodSUIByPprF+WK5EZObjx/FQt4/7zjiKTJzBvKsRwYZnzya+gVMPbmzfgz1N
-	oNBly3hxXCdx0QBByaYYYYZjBFDGSCJhVmOobXheuQlXWgGx+MMUprq2j5hE9wBj
-	df6tG6BezxDM7ktHUA7t1ZunG02uMznNCyrNINJ3ky+6iVDJ5OTHEze9TU0O+LRO
-	h6kxkOoECoRHop8yQPV5LxwuyhX6sZJezGgKesO0plOnkl4IwjXAg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uveax-1
+	:mime-version:references:subject:to; s=pp1; bh=/zjjhG9jVihThUI8Q
+	WuqmF9Y2L26HT6MetLmWvVhIlU=; b=sPffb03u2JyiPxIjCXdSUlgSHbhXYU+T7
+	mIw4uo7DL8WauFWwz09pEC30vLDYLcV/jtVMHC7orU5G7672X8Dzcdm6VcQEp6EZ
+	NUBnZYzy949/EF6vraUIO/exO4q83Yl41opWLM9RGijNQJOXJ6BIrT9RJANLY/AP
+	6tlX+xMiipMl5eQniK+WhR22iInACjGZ27uo/iYEQpfhjGY3vVjez/FECW6mb7r1
+	4wYr9bLAPWZLY2sUSaqye98fN2t4bBYYgYp3Fbz94cdhMan9zbc8Cmj4TkPzn5h7
+	5zV7eNoPy2g4sLFOSilZPzL0WqSKPROIP47mDGURst3rQuGIMjicg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf46g1e-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:33:53 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJEqG1469297;
+	Thu, 03 Dec 2026 10:33:52 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJG7Z3433151;
 	Thu, 3 Dec 2026 10:33:52 GMT
 Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv7fh8-1
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq818a-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
 	Thu, 03 Dec 2026 10:33:52 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXmGH32572094
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXmap8323402
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
 	Thu, 3 Dec 2026 10:33:48 GMT
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 76C582004E;
+	by IMSVA (Postfix) with ESMTP id 558CA2004D;
 	Thu,  3 Dec 2026 10:33:48 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 589D52004F;
+	by IMSVA (Postfix) with ESMTP id 36DF72004E;
 	Thu,  3 Dec 2026 10:33:48 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
@@ -80,9 +80,9 @@ To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Mike Rapoport <rppt@kernel.org>,
         Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH 15/17] s390/execmem: Add EXECMEM_KPROBES range
-Date: Thu,  3 Dec 2026 11:33:43 +0100
-Message-ID: <20261203103345.1206548-16-hca@linux.ibm.com>
+Subject: [PATCH 14/17] s390/mm: Add PAGE_KERNEL_ROX
+Date: Thu,  3 Dec 2026 11:33:42 +0100
+Message-ID: <20261203103345.1206548-15-hca@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203103345.1206548-1-hca@linux.ibm.com>
 References: <20261203103345.1206548-1-hca@linux.ibm.com>
@@ -97,96 +97,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b114591 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX5qXZ/g2Gu19J
+ Xdv8DFSpdyHLbCFTzM9uTHvqEUOerqxP+2+zq9KzTiDVSoT9uLsIKaFiGYoI/ECdpA8oSg4icBf
+ xkmUE1mhyQciXZmzDLFvO14MJwzGoqQ=
+X-Proofpoint-ORIG-GUID: KOpwNP5Lvi2Et1ImPi-kgcjgo19jyoJa
+X-Proofpoint-GUID: KOpwNP5Lvi2Et1ImPi-kgcjgo19jyoJa
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b114590 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=fbxGYmi4lHmiu3_RZewA:9
-X-Proofpoint-GUID: 20_5yq3EakpHB4PWUFbc48_p_BWcft0e
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfXyuSRl2OZtqTl
- VGUNDnw8yhvKg6f2ZBCTyWN3mHgnz3bMozeSLumXtOjVFtGde8+ESF+xOhjGXeasTNlLRNsgp26
- 1RrhdUD0ZuqiW9solAjzOUyNjRiaf04=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX5fTSq9c75WeU
- 9nZQiWHbrQBGVJ3T2Eeg2NyOQvyqNO8yeUDublAcGS0KEYqNwtuNujOs9c7bNEVeE2y4peA/qgZ
- a9LH/YplkDVcPCiEzsSg1RS+En/jaucjwaBptaiplhQk1FOLGhAVmnJen9C5dk82kWe+9tMZHM4
- FWO+8B26XXa8kB2p1IFKk25WXAs/mvX9rmmPvKOJ/ksDyPGXqIiEFNbqYc2SjDcSrtmpRwmgouq
- lBXBzeI3XLZCXl3yshy7B/04WSF/MdKXDSWmMMX9Up23NJlowe9FjCvsuT+9Eg7Lr1CgqYo7Eht
- edZJYL8UYjM0oUtn3XP0aH9u8uqtpzoI1i8vT35TtDa+amjHO1rffgdEDX7mfaDTKaokB25iz0e
- AkboJhCoN6p9g+WDKY9nCAV5gAyeR9nJOlohQg4RLvMFCL2umml7fNTWetZeEGNDy1olvtdB6rW
- v9hfBbxzWMR9ZOzxQ+A==
-X-Proofpoint-ORIG-GUID: 20_5yq3EakpHB4PWUFbc48_p_BWcft0e
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=2QPXFEUW8o2LLzz8VZUA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX5JnC74fKlMgz
+ gEzy1sgbd52pjuGCD1RkGodMNXoOM43578tZvbvmtL2BXYOmtylFCaMR65FbUeHSoXfJ2Wx5mTe
+ nf8dtGxONautrZoLlu38R+ccctrcUsZmH4I9TSNippqjnigvGVsbfyvmfvUo981TDMeoAEXZVtQ
+ TbggcvbTqtiztatnjCi3xt3dJHehYd+tbYFrMyL+JLJTVZ6DK+1yMtS2f1/okU52AwjddzmKF3T
+ fUt8TpViGAgIDS8foClgSk0gzwgn/elO2jrHRVIS9QPuYaIxYiB4M8o/AU/ahnaNM+gt8ya2yeN
+ RFVe1Jass2mP9knFQYE0NwS95tG4t9+mGbN8HFOV+qSw+U2ULjUycP338cUdMeaA1m9HQ11t1Ay
+ vBlegBaFlfAo3Q5GJGl2BaJCFKWyQQAPbQ282m1PUOMfKmPWXWbO1kLQ2fHfmxteKJ7tBagnn30
+ 3h3eRRfxfzTMOQzpXAg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030040
 
-Add an EXECMEM_KPROBES range with PAGE_KERNEL_ROX protection, so that
-execmem_alloc(EXECMEM_KPROBES, ...) returns ROX memory. This makes the
-s390 specific alloc_insn_page(), which calls set_memory_rox(),
-obsolete. Remove it in favor of the generic implementation.
+Add PAGE_KERNEL_ROX, which is PAGE_KERNEL_RO without the no-execute
+bit, i.e. the read-only and executable kernel mapping that
+set_memory_rox() creates. This allows to allocate read-only and
+executable kernel mappings directly, without the need to change the
+permissions afterwards.
 
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/s390/kernel/kprobes.c | 16 ----------------
- arch/s390/mm/init.c        |  7 +++++++
- 2 files changed, 7 insertions(+), 16 deletions(-)
+ arch/s390/include/asm/pgtable.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/s390/kernel/kprobes.c b/arch/s390/kernel/kprobes.c
-index 9bfff628c9bf..d97fd3b9e3db 100644
---- a/arch/s390/kernel/kprobes.c
-+++ b/arch/s390/kernel/kprobes.c
-@@ -21,9 +21,7 @@
- #include <linux/slab.h>
- #include <linux/hardirq.h>
- #include <linux/ftrace.h>
--#include <linux/execmem.h>
- #include <asm/text-patching.h>
--#include <asm/set_memory.h>
- #include <asm/sections.h>
- #include <asm/dis.h>
- #include "entry.h"
-@@ -33,20 +31,6 @@ DEFINE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
+diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
+index 2f21ce7b545e..52ee989ac88a 100644
+--- a/arch/s390/include/asm/pgtable.h
++++ b/arch/s390/include/asm/pgtable.h
+@@ -432,6 +432,8 @@ void setup_protection_map(void);
+ 				 _PAGE_YOUNG | _PAGE_DIRTY | _PAGE_NOEXEC)
+ #define __PAGE_KERNEL_RO	(_PAGE_PRESENT | _PAGE_READ | _PAGE_YOUNG | \
+ 				 _PAGE_PROTECT | _PAGE_NOEXEC)
++#define __PAGE_KERNEL_ROX	(_PAGE_PRESENT | _PAGE_READ | _PAGE_YOUNG | \
++				 _PAGE_PROTECT)
  
- struct kretprobe_blackpoint kretprobe_blacklist[] = { };
+ extern unsigned long page_noexec_mask;
  
--void *alloc_insn_page(void)
--{
--	void *page;
--
--	page = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
--	if (!page)
--		return NULL;
--	if (set_memory_rox((unsigned long)page, 1)) {
--		execmem_free(page);
--		return NULL;
--	}
--	return page;
--}
--
- static void copy_instruction(struct kprobe *p)
- {
- 	kprobe_opcode_t insn[MAX_INSN_SIZE];
-diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-index b9fd795cf788..062b2b5325af 100644
---- a/arch/s390/mm/init.c
-+++ b/arch/s390/mm/init.c
-@@ -331,6 +331,13 @@ struct execmem_info __init *execmem_arch_setup(void)
- 				.pgprot	= PAGE_KERNEL,
- 				.alignment = MODULE_ALIGN,
- 			},
-+			[EXECMEM_KPROBES] = {
-+				.flags	= EXECMEM_KASAN_SHADOW,
-+				.start	= start,
-+				.end	= MODULES_END,
-+				.pgprot	= PAGE_KERNEL_ROX,
-+				.alignment = MODULE_ALIGN,
-+			},
- 		},
- 	};
+@@ -445,6 +447,7 @@ extern unsigned long page_noexec_mask;
+ #define PAGE_SHARED		__pgprot_page_mask(__PAGE_SHARED)
+ #define PAGE_KERNEL		__pgprot_page_mask(__PAGE_KERNEL)
+ #define PAGE_KERNEL_RO		__pgprot_page_mask(__PAGE_KERNEL_RO)
++#define PAGE_KERNEL_ROX		__pgprot_page_mask(__PAGE_KERNEL_ROX)
  
+ /*
+  * Segment entry (large page) protection definitions.
 -- 
 2.53.0
 
