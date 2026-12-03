@@ -1,118 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310523;
-	b=oVssNKv69TVs5izJnKuunC/B05nkHTACSRhRyU9/nZWmKNWYjF/sAzE7JuYmdSw6T/M8
-	 M9IfiN5eIiQzKv3d9VRA9oZXCNu3dwcFPsIFY08oY1sNQ1PTOBtzHPQacTqc4NOW0q0Lj
-	 J3+xLQskgRjV6JoPQbchajf8bFfPN/u76kc+POJF1XVD99vhwEF1KX5dyX35Zyupr0Yok
-	 qMMHhkyOPHclCJIjfDcPXMS24x39WVp3JbwhaFqwaTl9ynq93YZ6PC8exEZ90dLWTGjjX
-	 e3+geHDtaoRf1Qkyv8jPM+jeACVclzoYd7KQAFn6jz6n+F5VJ2VH01CFOoDIb4+0fNQ==
+	t=1796310574;
+	b=IWHq32CHSb0DqOgk8ltbiJRXycyF2NP010oJrywz+/bBLGI3FJl+IyC4wT9MU+oyp39Z
+	 ij7vBC9dnY5kSB/7h0ZbzjH+PLUGEPumqYHr5DgiSx1sBoJAZgNBssAybBjelqngXAGwF
+	 MU1dlJC++ZLDTYroSI9TffQIT7XSWhiXOMeQO0rkzXuezQPzGAiujtYi3h02Tm8mDkKi2
+	 swkxiIQe7HPS5rlqjhh2FJuj9B6NG4w9PoeKxnm6gzBr6jCmJWIsp39KCxm3N8qU3x3jA
+	 caQGCDStsdkE0wR14FekMjpBUucMqb/6G1QRWpjukRtU/uMU0cgt0Y5G/Jp11fZ1pKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310523;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=sFRjcguj4cUFRKcLey+YAZUaiWbX70v7QYanjudXpN3evgbeEbi5Lz0b4T5bFiOj7aKx
-	 WdyEREyh7NP+XrKY4NAExBVAXNRMo2fk+kzCmdL2fVgN2flPFnCts4EqqrqRm13bhyLv5
-	 GH0sO/bB8V0NqHVvGBiRc1fKHW0w7zQB0HXsGuJNTL6efsapqaNIWHd5NRre/UrJVsV00
-	 ktjCYbEf8GurqBgUUDwbcKdcDk3h0spCLuxw0RQkkr1VKR9buEWkrTrHPeeaE4L2q6NUQ
-	 2ENScnC+POaITx7sRjMnSSNTC2QClk9WHtaoS+viCgNr1r+A4hZa2rt/I0AzdCdTncw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310574;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
+	b=4WlRyljv1wKyqR9IVtOTCN8PIlPHMOfQwjCnxb2NtN5ksfa2tLOoA5oX8vTHGDMwWKIG
+	 rc8FatSnqE7t4oBRZyCkbX0MyQmKNImntqsx40Oi66BMNoCooXfWh1dZOD2rjsKKWRLd6
+	 iXZRTb1iddgyw4BRZ8BFcnoIdtp+Aasxc+FAMea4QijVS+3WsF/cuu0HK/lQEMil5lXBY
+	 nViBjj9D18H90hll4S+78T+rEBEYydmHTziWn8g57WfwyYXF5w+TbVoUFBTRIFhsNEMRf
+	 Z3EGznHczS0aGrek4y+n7GtWz/icYyPQFWzchrMT2XXpUMKrSW45/w40uw6jA5F00gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cXZx3BEa;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/hqGHNg";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5511A606A683
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5511A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74E5606A322;
+	Thu,  3 Dec 2026 15:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cXZx3BEa
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9675C371AE;
-	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796310515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=vlgJub6H7LB9F/HtzXdc+9Vuu6Z0oBWVHVqaic3UJMXCdkItzDODChdp83m13QFIptXbPK
-	YdYL3WVZkGV5nEk6ZdR0GhNxELJi9hS65v1YU7nhMfcYbu6cO2PXHQO4t4AHlP3MS6lSmy
-	L0sU8udEj7Vw4y9uRxR3mpOeu6Km0Rk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796310515;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=cXZx3BEag3cPoxV3nnltuyLKvaNNQsG0NsH8zGPLA07ftQHY9oBe+pCGWdMeABOREvTls1
-	Wf9HWo1J96KZBVDw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796310515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=vlgJub6H7LB9F/HtzXdc+9Vuu6Z0oBWVHVqaic3UJMXCdkItzDODChdp83m13QFIptXbPK
-	YdYL3WVZkGV5nEk6ZdR0GhNxELJi9hS65v1YU7nhMfcYbu6cO2PXHQO4t4AHlP3MS6lSmy
-	L0sU8udEj7Vw4y9uRxR3mpOeu6Km0Rk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796310515;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=cXZx3BEag3cPoxV3nnltuyLKvaNNQsG0NsH8zGPLA07ftQHY9oBe+pCGWdMeABOREvTls1
-	Wf9HWo1J96KZBVDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 12C3B134F6;
-	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OMq7M/GFEWsRRwAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Thu, 03 Dec 2026 15:08:34 +0000
-Date: Thu, 3 Dec 2026 15:08:32 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Jann Horn <jannh@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
- MADV_DONTNEED
-Message-ID: <axGEZylbb6Xx2sbT@pedro-suse.tail5790ac.ts.net>
-References: <20261202102818.1317130-1-alex@ghiti.fr>
- <axBclzdTGie9Szz2@linux.dev>
- <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/hqGHNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E481F00893;
+	Thu,  3 Dec 2026 15:09:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310574;
+	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A/hqGHNgfAsy+XA+u0DZ7GXCRnkQ1BdWxQO5UEayFhq7RbCarFFNbB3e5h/cmHcx7
+	 uNKnRgSUSz0gyEFxxqNUHeGpm3TRHhzyNp5qluPmiuYRGdeig5ZUQEW28EeBDJLSJK
+	 V9rk8PmAySHmJ9rkNjmFQkcZqP3wYQqB30cK2Rri5vE5KFtEPcvTKGTcFdKmtHgUld
+	 bxGsqKfMqPSIkHej02QWCJpkD0F4FjVFlJW/7lxPG/2jugvRPg5c/tBKG9QOrX2IcT
+	 ruCqE7YWln1pe9PkZvmwcfwaKjzuJHWRHnzrXH/wDCcUAze0FeFglCbATPPblrTppc
+	 Nm5FZkSnAyZvg==
+Date: Thu, 3 Dec 2026 15:09:24 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+Message-ID: <axGF4UXgFUXe6YHC@gremlin>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,84 +70,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com>
-X-Spamd-Result: default: False [-13.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[23];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,linux.dev:email]
-X-Spam-Score: -13.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
 
-On Thu, Dec 03, 2026 at 03:53:08PM +0100, Alexandre Ghiti wrote:
-> Hi Shakeel,
-> 
-> On Wed, Dec 2, 2026 at 7:04 PM Shakeel Butt <shakeel.butt@linux.dev> wrote:
-> >
-> > >
-> > On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
-> > > MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
-> > > the PMD and zaps the PTEs of the range. The THP itself is not freed: it
-> > > stays allocated and charged as a whole, now partially mapped, until the
-> > > deferred split shrinker splits it under memory pressure. Until then the
-> > > process has lost the PMD mapping, and the TLB reach that comes with it, for
-> > > no memory benefit.
-> >
-> > Isn't the actual problem higher and unexpected memory usage? Application or the
-> > malloc implementations do madvise(MADV_DONTNEED) to release memory and expect at
-> > least decrease in RSS. Why not fix the cgroup memory usage as well by
-> > synchronously break the THP as well. See
-> > https://lore.kernel.org/all/20211120201230.920082-1-shakeelb@google.com/
-> >
-> >
-> 
-> The memcg charge is not the problem I'm facing (though it exists!). My
-> issue is that the allocator leaves many partially mapped THPs, even
-> when that memory may be reused soon after (which userspace can't
-> easily know), and the TLB benefit  goes away.
+On Thu, Dec 03, 2026 at 01:33:24PM +0100, David Hildenbrand (Arm) wrote:
+> Uprobe writes breakpoints and updates the reference counters of SDT
+> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
+> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
+> "struct page".
+>
+> However, valid_vma() and valid_ref_ctr_vma() never excluded such
+> mappings. For example, cramfs XIP file mappings use either
+> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
+> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
+> enabled before such a mapping appeared fails with -EFAULT as well,
+> leaking the uprobe.
+>
+> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+> the VMA flags, assuming that a trap instruction in a VMA implies that we
+> installed a breakpoint there. But we never install breakpoints into
+> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+> trap instruction at the offset of a uprobe, executing it in such a VMA
+> will find the uprobe, and instead of delivering SIGTRAP, we let the task
+> loop on that trap instruction forever.
+>
+> Let's fix it by only considering VMAs managed by core mm, using
+> vma_is_mm_managed().
+>
+> Move the existing VMA flag checks in valid_vma() into a new helper
+> valid_vma_flags(), and call vma_is_mm_managed() from there.
+>
+> Then, check valid_vma() also in find_active_uprobe_rcu(), and
+> valid_vma_flags() in find_active_uprobe_speculative(), essentially
+> reverting 83e3dc9a5d4d.
+>
+> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
+> valid_vma_flags() would be wrong as we don't need exec permissions.
+>
+> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
+> covers VM_IO mappings as well for anything we would probe. For example,
+> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
+>
+> This has low urgency and is likely not stable-worthy.
+>
+> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
+> Cc: Andrii Nakryiko <andrii@kernel.org>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I would say doing a madvise() *at all* is silly; at least every time a range
-is free.
+Looks sensible, but obviously defer to the uprobe folks, so:
 
-> 
-> If the allocator stops purging hugepages that are only partly free,
-> the THPs stay intact (along with the TLB benefit) but RSS grows
-> noticeably, which is also unacceptable.
-> 
-> So what I'm looking for is a way for userspace to tell the kernel
-> which parts of a THP are free, so that the kernel can reclaim that
-> internal fragmentation when the memory is actually needed.
-> 
-> But since David says MADV_DONTNEED means zap, I'll try something else.
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-MADV_NOHUGEPAGE? But that requires a VMA split, which sucks. I had the
-idea (from Kiryl IIRC) on my post-LPC list that splitting off these
-hints onto a separate tree (freeing us from VMA splitting) could be a
-good idea.
+> ---
+>  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
+>  1 file changed, 20 insertions(+), 10 deletions(-)
+>
+> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+> index 6015289fd92c6..a6c178f99ea11 100644
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+>  	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
+>  }
+>
+> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
+> +{
+> +	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+> +					     VMA_MAYSHARE_BIT);
+> +
+> +	/* We can only write breakpoints to mappings managed by core mm. */
+> +	if (!vma_is_mm_managed(vma))
+> +		return false;
+> +
+> +	if (is_register)
+> +		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+> +
+> +	return vma_test(vma, VMA_MAYEXEC_BIT) &&
+> +	       !vma_test_any_mask(vma, forbidden);
+> +}
+> +
+>  /*
+>   * valid_vma: Verify if the specified vma is an executable vma
+>   * Relax restrictions while unregistering: vm_flags might have
+> @@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+>   */
+>  static bool valid_vma(struct vm_area_struct *vma, bool is_register)
+>  {
+> -	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+> -					     VMA_MAYSHARE_BIT);
+> -
+> -	if (is_register)
+> -		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+> -
+> -	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
+> -		!vma_test_any_mask(vma, forbidden);
+> +	return vma->vm_file && valid_vma_flags(vma, is_register);
+>  }
+>
+>  static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
+> @@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+>
+>  	return uprobe->ref_ctr_offset &&
+>  		vma->vm_file &&
+> +		vma_is_mm_managed(vma) &&
+>  		file_inode(vma->vm_file) == uprobe->inode &&
+>  		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
+>  		vma->vm_start <= vaddr &&
+> @@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
+>  	 * that whatever we speculatively found is correct
+>  	 */
+>  	vm_file = READ_ONCE(vma->vm_file);
+> -	if (!vm_file)
+> +	if (!vm_file || !valid_vma_flags(vma, false))
+>  		return NULL;
+>
+>  	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
+> @@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
+>  	mmap_read_lock(mm);
+>  	vma = vma_lookup(mm, bp_vaddr);
+>  	if (vma) {
+> -		if (vma->vm_file) {
+> +		if (valid_vma(vma, false)) {
+>  			struct inode *inode = file_inode(vma->vm_file);
+>  			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
+>
+>
+> --
+> 2.56.1
+>
 
-Either way, you still pay the system call, which still sucks.
-
-*Something something *transparent* huge pages*
-(I didn't have time lately to work on this :/)
-
-
--- 
-Pedro
+--
+Cheers, Lorenzo
