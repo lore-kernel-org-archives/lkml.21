@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796275345;
-	b=iO75e+EP+ydKvqribHKsmP5pfXnSuQ3t7MpDoU0PJq+Tka73KKaId+FAxxYXLuOITvK0
-	 8Es/Xj6XruLT7uENDTQLu34to3UOuYGp7Bak7xg7ziT878J+O4w4Tc6LGEZcg4hlIVElV
-	 Ggdp+gfr2Q0Mk6tGT+fRRjlbflWYtyP1/3N3SwLkg967slrxVtlX0NsztxDAmoLP5GtK8
-	 tltcBOMehC375Lc4rjahWXkecohuB41bLZHKQacnYOVQUwyDFxITm0TLdiuauuKpcGJlo
-	 37Tvq7nAwr4nTbDMb6IWGfSSS49JcZxRu0/vsnHD4aHmfYFGoSFFiNtUgmhesMD4u4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275345;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
-	b=mlYGrP+FhIgkYpUySSyfltQKRtTq9M8lv9dieo4y9QXBm/sMRKmVeTgszM6mD2DvhOQU
-	 R2QQjtsCZdytWkPqS9s0wBEKeTRunEmRTzvcVxjlEbB0v13OOmkscxjqcbbdxKmd/xcSR
-	 TLKUpfAa1nN+h3w3bwCvayyE9MfF/OvzvVGaUfN18x2GQpZqss3OU/1J9GhgOWOs2JInJ
-	 R4tGWoR8G5w6nfMJCwsrEvU3q1WjC0kNJVnv7cFxOX0BLbI4I7+pyZX0p7UzTWVoRGtFW
-	 IWgyPKlV0dzcGv1nqvq5KYAAMgzr74ovBc1iOEotzpY0bDzjhRkvlZU2L5u5y1y1O2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5882606A322;
-	Thu,  3 Dec 2026 05:22:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796275345;
-	b=J4HrahTlC7bcveQ3N4nzurVWifxbFFOkwd/z79+7xCDb+W3JllBDlXDjvOSqTPW3UQBM
-	 51CaYZpP2bXBUfb0FD2j67zsuQO1wVd0l2HUNpVJC5VLrWrVD6bz4GYjhQFRZrpEHpFpf
-	 y5Cm2kihLyQJEEDGapUoXuSQP+aOQc8iSvvsrogBVFdcWvyvDE5S4PShqs9kFkdExCrMl
-	 T68IQZndZJ5zw7lX7r84w8gAHqEwtGzpcdMDBIINepY8dgUbdwskNe12ROBklZn3HmEJw
-	 lAEDjY1DQoSF/C+JAvex+uc3DzlA1ZRAwGk5ZQh9SK1HhYvqpxH2hLrnadcrLVuC5rQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796275345;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
-	b=L3fZAhMD9kwUoSUi6+TAkpeif0LAa6grbcHnrXI6Q9IkHY7/MMYtLqT+O077wqPi9Agb
-	 +aaNqlkhNE+6z5uEYYZ1M0UHEsxHuFDphLkcDOOmisipGNlMPXpst2cGg2lD+hn9dXY+0
-	 eWHILKuC5f1oz4lzUozkjHyTDUyPftimabiZ6D5Qtq96xsuz9ZDF38au5nW1Iav1cKSSl
-	 Ke3LHPvKnAmhmuwo7sGO0gFoM1uvl0pakzsqSPe065NrRbNR4q5hMUkx35Ccbu951ihDt
-	 3hRkkM1oJpWBKLp4MzzETdlKXDDhy3bwxyrKU/VoqiWCxEBOifJCAmYaUGEZ7Xpe0Yg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796275496;
+	b=i8w3o6984YDrB3VFhvQjv+nCdHLf0q+dDiIAKel9jHl6SprclZQ5NIWONIaRZgiIKaga
+	 IgKt8SUgH9ysMndBVDKrs45Ikn0HU6BnUI0jlxFR4d+JnSBGX1XhwllcjjKj1PS6LRlyq
+	 KC57NeY7CWY/isjWfAL7AJpSvvhRh8jyNdV17k1spFoT+UtcjTF072rEoAtWw0AL9kDMM
+	 ra1HJw+oxMAJAeODRys3EBKldYG/m+TRZQBcLwg+IUtnWnmP84ksCWtqHibfKrj4j4/pa
+	 rIqZgFzfDrmlns23frIuvDwUFFjQLRZCeG90i8rEEA6/c26h/bhTd+nOmOSZryvpDSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1ZMrKUT07XBMlO5yBHCsJx5Sfj8KaYSyJWLzhIs2m/U=;
+	b=22vvQbIrM82w75At4NwUePgDkFCUUfZcxbhEER/uRSLNnCaZW6bXH4a6+NMUdkEPXW5o
+	 R8oDQP37xtEFH9PR1+9QRlcxd+SKt4xy0jJj/yxJYepkUfEh7w1Jz9qqpQOgGR6VAobu8
+	 NM2JwBNTO8jdJKE/+afGsHEW/B3jytAd2xbPvYiquB4TX+d16P4HNhHPYGSInG3edKXjE
+	 wwoTmJ1A73LwL9JUjlx8so8GTtkv/dtBNF+pgotUZWE8GUmFhCnyQ7XhRfqMdbn4wl4ue
+	 uYSi+8NeujWWABdoQWPCAvGgpn4HOiYif6LhtxxLGXYbgzbC8f0YvVV4YxZxqx3uYgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5Ybjbtk;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B88B91F00896;
-	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796275345;
-	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Gf1sWc50fQCa7kwyxMXu9/jnLUkYK5V9fBuntNaUx0U9dEf3EDN5GchYAmQVklSF7
-	 NVJmv08mI5MOAYCJsRjb6gwSGhx4XjzwGnSrdy88IgXB1AGd0YwZKLjMTOgyL9nIb8
-	 QuB5/HXLm/221dan2K//q173uZXP4qD4pktaRfCYDzCILNRnd2tIkfD/KoauhpGP3N
-	 0pk1uzLJYFsO6kzSEuXPcptXfBbXaXI3khY5dLtKSt8j04YgFcfB1lbl6UxZp95fiF
-	 3PArAyzFcbOfarvsBw6NUh+mdyeiH8ZziX5zgBIrBBeP4Y6tBX16XLfP4yz6/c6ap9
-	 NyrMl7koDaHnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1474F4F7EA;
-	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Thu, 03 Dec 2026 13:20:42 +0800
-Subject: [PATCH v2] dt-bindings: serial: snps-dw-apb-uart: Add RK3572
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FF2606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FF2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5Ybjbtk
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso9035948a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:24:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796275496; x=1796880296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1ZMrKUT07XBMlO5yBHCsJx5Sfj8KaYSyJWLzhIs2m/U=;
+        b=t5Ybjbtk4Tg9Qo9mEhyN3u4Xz8qlPlIkm5Eh/xxQtsSUWSJRFD0dycC0LSa/breF3d
+         LlwfXpfjmBhAyjF1NtCR3+ejg3fHvhSykAQBJnkh18yv4f+oeXdjkHy6mpAs4XmCIHS3
+         2vc3xXYPFk90kyewohU93IN5nAYm+9LkWKnzINDctcrCrBwjrn7koai3PD5dqe195Rd1
+         cX6+VjMy5tTxMFg/AP6yUzNxWfdaST+i+mCQKXjy/jJPzi2kcDISIlarpnKE5s3CkVIF
+         ERukFERQybexZvFUuJEEs6gF/mWvGzURE7LHIYsI3l3YPu2cT2ivQR3e6phFEq08ls2C
+         G8AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796275496; x=1796880296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1ZMrKUT07XBMlO5yBHCsJx5Sfj8KaYSyJWLzhIs2m/U=;
+        b=oTurZaN8QGj07dHyqJ74/jHxcBAfuANowvARqxv7mdnNtNM1kHc5oZEFafzvEPQPOj
+         E93LvSCTh0m6bTLS7bG5sumMQW16idzh2ZCoX/1pnSb1oQg17k0XL+Brrj0XqS/3SMVb
+         vxRnInryw3yhJcYD3bwgMSSo17c2Nx9zdSuR9CLR/Kj1NMtbpoyFTMYYFEZLgY7yA/cj
+         rDYcUlUKp78Ow7zVsoCs3N/lxnD75cqKCJD//y7p5DHcjtXTWlyzMS7AGhT8k1WalElL
+         Boylp1j94WVleSst24r1ZXxRSbxdFZ5IqpkCq6T6NJWV/bKF1oUinMmWGJCLLTCsRmBh
+         /6EA==
+X-Forwarded-Encrypted: i=1; AL+hErEJAPJSjIuQZEh4me/Lf27pcxU+x2joWiAAZE59rEXDh+uM1bODoOieguy3HAYmLX8S9G6ARRarkIi58f4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82ZrW818ihX7foMrT5eW9r4ANQ+0qa+FZoHCYQsysB5f0lIUYD
+	suLcbM71aaghMEWikk62t1ean3Wuh1+WGmxt31tjNUTnDWSN7B64hrea
+X-Gm-Gg: AZFdTZeDrPL7H5YzIVKj/+NGEbYYh55rDXqnO8rzjAeyLUHSKK56D74x5MG1gxiYxUa
+	w+goeenR4DnGSU1BZJj/gCudKv0XfcmW02Gv3fAi3Ut8pfV3j1jTy33CHAxGmMdnCLuVbgDlU7P
+	SCAgd7tNxmsX/UP6IYwKM733kQUeA8LkIpRo2sm5udmC/edEGsYYIq2BRMc3TLznLEOD0c+NRO+
+	zJsqYCvk5aTIi98RE+zRg0ygfmTNITZfcXybUSmHufnSIkUF0TQukOArwpiyzR0RL+YjJXw8BFa
+	58y8hzKT3W300VP67KN/dzuo1DU65cR/5ufCML1v2W3XG8gf7M6fDCCdgGUZ633GLakETsekKKY
+	UGlYxoHiQkUrGlno53ckvUrGHhpToB6Nsf0yTnEYIFQtN02x3xj3/nOE2X80bnMHNN7y4tiQoeD
+	68uuq1fGKKFc9oHkceCcGlYISGFuepiEKFmDIfiBNne7N9XkVpYRW54ITn9DGnmufqpvxUOmzOl
+	pb3cb1FtXgl8tvWxS+GY/Kd2+FC5dGhqBBJSL8IKyCEMfzfiuJmwXHZi9OlhFlvyigdifsiqZp2
+	POoOk/lKJtm2nEti0waoK+HCZg==
+X-Received: by 2002:a17:90b:5287:b0:3b4:d22:8601 with SMTP id 98e67ed59e1d1-3b41c8fa9c8mr40935872a91.23.1796275495711;
+        Wed, 02 Dec 2026 21:24:55 -0800 (PST)
+Received: from localhost.localdomain ([2404:c140:2100:6::1b:9648])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm2376754a91.12.2026.12.02.21.24.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 21:24:55 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: "Theodore Ts'o" <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Ding Feng <dingf3ng@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ext4: apply RLIMIT_FSIZE to FALLOC_FL_INSERT_RANGE
+Date: Thu,  3 Dec 2026 13:24:48 +0800
+Message-ID: <20261203052448.53714-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,73 +101,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-board-ok3572-c-serial-v2-1-4e5205e92e43@qq.com>
-X-B4-Tracking: v=1; b=H4sIACn8EGsC/22Nyw6CMBBFf8V07ZiZNiBx5X8YFn0MUh9UWiQaw
- r9LYevyJPeeM4nE0XMSp90kIo8++dAtIPc7YVvdXRm8W1hIlCVJVKCdAxN0dBDuqjhKsJAV+gG
- VUdSgIyZViuX/itz4z+q+1Bunt7mxHbIwL1qfhhC/a3ykvNs6KOW/zkiAgAYbVxVaEfO57w82P
- EU9z/MP6l9w48oAAAA=
-X-Change-ID: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796275341; l=1440;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=qAARlx264eMG+GLqpq+OxuW42qg7i8K1mcTKXIAKYY0=;
- b=Z1uSgmSAjeq6eMg0OuA747mpZekf/rSY+ARHSUUTaxNVLzgF6gg0n4l6WOdZXes3codTmPNBV
- hw+LlL7w6nPB6fzJqMUaO+ne2KMvYl7jkyv6LflFKjPYdWd4QpB9wy4
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
-Reply-To: 1579567540@qq.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Cunhao Lu <1579567540@qq.com>
+ext4_insert_range() grows i_size by len but checks the new size only
+against s_maxbytes, so an insert can take a file past the caller's
+RLIMIT_FSIZE. On the same file, ftruncate() and an extending fallocate()
+fail with EFBIG and SIGXFSZ, and XFS refuses the insert.
 
-Add the RK3572 UART compatible using the Synopsys fallback.
+With a 4096-byte file and RLIMIT_FSIZE 4096, on v7.4-rc5 (x86_64, QEMU):
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+  ext4  FALLOC_FL_INSERT_RANGE(0, 4096)  ->  0, size 8192
+  xfs   FALLOC_FL_INSERT_RANGE(0, 4096)  ->  EFBIG, size 4096
+
+The same gap in the SMB client was fixed as CVE-2026-98127 ("smb/client:
+validate new EOF for insert range").
+
+Check the new size with inode_newsize_ok(), which sends SIGXFSZ and
+returns -EFBIG when it exceeds RLIMIT_FSIZE.
+
+Fixes: 331573febb6a ("ext4: Add support FALLOC_FL_INSERT_RANGE for fallocate")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 ---
-This is one of the subsystem submissions for RK3572 support.
+Reproducer, run as ./insert_range /mnt/ext4/file. With this patch ext4
+gives EFBIG and keeps the size at 4096, like XFS; an insert with no
+limit still succeeds.
 
-This patch documents the RK3572 UART compatible. The controller uses
-the existing snps,dw-apb-uart fallback in Devicetree.
----
-Changes in v2:
-- Split the original RK3572 support series by subsystem.
-- Link to v1:
-  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
----
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
+	/* A 4096-byte file under RLIMIT_FSIZE 4096: FALLOC_FL_INSERT_RANGE of 4096 bytes at 0. */
+	#define _GNU_SOURCE
+	#include <fcntl.h>
+	#include <signal.h>
+	#include <stdio.h>
+	#include <string.h>
+	#include <sys/resource.h>
+	#include <sys/stat.h>
+	#include <unistd.h>
+	
+	int main(int argc, char **argv)
+	{
+		struct rlimit rl = { 4096, RLIM_INFINITY };
+		char buf[4096];
+		struct stat st;
+		int fd;
+	
+		fd = open(argc > 1 ? argv[1] : "file", O_CREAT | O_RDWR | O_TRUNC, 0644);
+		memset(buf, 'a', sizeof(buf));
+		pwrite(fd, buf, sizeof(buf), 0);
+		signal(SIGXFSZ, SIG_IGN);
+		setrlimit(RLIMIT_FSIZE, &rl);
+		if (fallocate(fd, FALLOC_FL_INSERT_RANGE, 0, 4096))
+			perror("INSERT_RANGE");
+		fstat(fd, &st);
+		printf("%s: size %lld\n", argv[1], (long long)st.st_size);
+		return 0;
+	}
 
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index e2ca126d58ba..777abf72bcd0 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -79,6 +79,7 @@ properties:
-               - rockchip,rk3528-uart
-               - rockchip,rk3562-uart
-               - rockchip,rk3568-uart
-+              - rockchip,rk3572-uart
-               - rockchip,rk3576-uart
-               - rockchip,rk3588-uart
-               - rockchip,rv1103b-uart
+ fs/ext4/extents.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
-
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
-
-
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -5875,6 +5875,10 @@ static int ext4_insert_range(struct file
+ 	/* Check whether the maximum file size would be exceeded */
+ 	if (len > inode->i_sb->s_maxbytes - inode->i_size)
+ 		return -EFBIG;
++	/* The insert grows the file by len, so RLIMIT_FSIZE applies */
++	ret = inode_newsize_ok(inode, inode->i_size + len);
++	if (ret)
++		return ret;
+ 
+ 	/*
+ 	 * Persist the pending zeroed EOF block to ensure i_disksize
