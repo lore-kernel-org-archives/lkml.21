@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796306529;
-	b=xrN7sE3aXNITFyFIL0cULNFVW32bW+SuJQF2n9wezHBJ003BNAPi7MAu0uxSDcHK13oE
-	 RfquzBQ6N+zQiRZfcBDUHuJmJUggtSQ+nGNW4vlVPSNzZiZ1BO0yeo3IznVqRJG8hLANk
-	 6n6nm3yMX2Cx4UbgVmZboyOYaL3NdfblsK1YrzZ0fazXaddk3KntPwdbEdzsr85/J5Fge
-	 GaiQiXPQOefOQYaT553/l7Io86zxEmJLoxXgcgGhFlFdLH64KcgKCoabz5zhIAkhGeqwR
-	 DGiA2uINZepIRdLcOXYZ8gWOdknCJlNU4r/uNNadvQ1sDsUICQoNf0s9yM1/HHFR+3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306529;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rThg5+plYnlofF2L9/fRN3Le81p7CX5a7hIQrxZxdmI=;
-	b=w/09nK8H7/My2sofmiBDipwXSjF1IqPGKUSO5cND9jbCoY12o9Qt45O4vcs+Xj0F/Nzv
-	 SZFOdxgMDLXD4T4Oz9DQOE6aeHysapueSUbI2ycKRLLrKTnCrbhCh5do9TdjhwxbjhgGQ
-	 aPB/H8TuGNo92cMegRLa1KbEOwRnm9X0gArkBzAWs2CIiqF0ewj4OKbpwbENyoV85yeVV
-	 7OJd2+9BkMY2spFEQMUBGBOamhTfCdK4YX96r6Kljst51fkMmzxgHUJsxfQ3aAq1Yb4+C
-	 pLmPorFOdpORVaVm6AsMPr5LNBHbWWU0sUG/y/ZcezMyCq9lW8zAHjAKcO8fQj55+dA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=K6VA7zAr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796306548;
+	b=4QR80H0X/DBlXGk8dDeY5D+a/L4+8l/g241BH4N9oLE3Q2/6OHLGXRX6P3xoC7mbS7xn
+	 wTp9wpsY06UMz2y9UtYDQNCqJpnZct8iGY7sjK2jMVlW8eUmKDIkzjtBhvnD1h3ytt+Fj
+	 HGPciZ8vLW+HEIwunmSJ3Rex6+PU94DRq+FXlSgt80WiSDagC9uLmEeLpI6MKsP15eojE
+	 7et/PZDwRx4MPkXQ4b3r1495tdAVTZzVVy5wQLzX0xrmGczAzatQO9GPjYR28fO4Tusg/
+	 hnUQAM/Ak6sEoKQzKvxGJSFPCKyKxI5uE/UXrlmyWDDZhdj33NymZeP9a9QUlS1vWzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306548;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xUB3pwOnoBU2yc4kBSXZWxZvrFCRSc0oLaoQnsgZ0II=;
+	b=imLvOdpaYnmhwM9PAXVoDPQZCjoY5dvAUT9oN4bflHvrfq0S9vqXL0Ffm4biAQ0dCrBG
+	 dyt3C5kOONg1JuBrjulRijW1UrZeFulFLyxku+qNATFGo8i65f7biFkLld9QwD1p3Dvyq
+	 a7Q1rcPZ8ONXjqFeCzRCXiCPFUoM6aLrw+0vnow2PSQvS7+iyClVRAFbZEQ/MCefvW6t1
+	 pFhHciuak9Re8+QJ8Ztpa+U5Q+1DNoohLWklbeRHt0IV33JRXMMBySKfZEjTSxg5kIbFl
+	 hbPh7iPW1rziZx8sLWSlFzFrUCfRSfGC1LbFd4TIuXMPZCqsbghW+rdUXrdWZtLuMvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o80VSo4Y;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ya9Vvm9K;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D90606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D90606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381DE606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:02:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 381DE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=K6VA7zAr
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-702fd86d674so9857480eaf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:02:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796306528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Lj12dyM1Dq5O2rfspJ7+IsPRAL7rxdVQVGRH7cF2umoYuhRvVXl6PdnYd3y7qyMP0Q
-         wv9i+ValrQ7h1j0R5htbbNa78FEaIbnHIwXNfFp3BcO2EjQTfqX6/E9AFU3PiLM3MANw
-         d/SmbTUMdEHgmEEhBPJqbaGGuEDWI9KT3sePgwh+bf+MDVUaXcoqUFAVeJiscF9dIE95
-         Cdhh/Yx9ZG0wg0RBBaCvMbziBxxPd2D0nKA6Ns8nfqqO00R/wt5IGTVcmQpmPIWA0dBZ
-         kO06e8IKtvshguI1weyCceRxACoMCetPpSw5aHxdJrSso4NX6Nla/aQPfLETz3q7srBi
-         qOsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rThg5+plYnlofF2L9/fRN3Le81p7CX5a7hIQrxZxdmI=;
-        fh=d9t0ZTxwuOE57eGIKymTgBcr9qor2GR3GXgOvKXaBWY=;
-        b=O1WS/JI1RFRzcXOMOIAaNc8ZKFimyr1baMqH7iXJWBA/2ajh66JxtQK6r/lQEUg2tb
-         SIz/U6aaCLVuOz3RNLE/WRqLkWNk0ks4Nc3DZYc59TNK689s6zAjQ+/EM5J2LDSYjS2D
-         Zfsr3L+f/u/SO9c1RttDY82D/rq2QJmqYTsttAq06Escz3tEDKvnNzWpnalZ0Y78gtc4
-         oaWPDiPZ3TMUT7mROtHqUOBylPlbLh7gfXWv/Yr087WZdKIoPSHkxyUrRIsISkncVYtv
-         d+QPTWazKhMN5WfeF4lq0U3ZsrJ/OoR9XWYkPNgnpm/z90fCg5d4ZvgH+hl+ru3qgdfh
-         Gmjg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o80VSo4Y;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ya9Vvm9K
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DmNkT4187718
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 14:02:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	xUB3pwOnoBU2yc4kBSXZWxZvrFCRSc0oLaoQnsgZ0II=; b=o80VSo4YtPi1p//C
+	J8fMQJOT7JfeditmTsFtWPiQqB230R3Y+d77uci2kwVr2uOOA0HafCV3FdnARmfS
+	WEFGMvidPlf4rq7cHD6lyMjbuXNjd7Ap5GQ9VNNUViUWRCRmDRs5V6fiuZ+eJD/J
+	IigYvaKd+IADqhaxRMSHruafCcjmN/SJI58G1Ug9CLmEaHvu4h2B6ZOdILwK8q0a
+	N/PNa6qd/2sQFFELDPTokpnEdK0UXGuIXoad/s12xNNjBQVWYogsQklDu7GQRlZj
+	04MxlZoxGCOenCG+Yka3HCxaXTN6OsEfuWzHXrDgqM+yElQN9+aXv2MDplkhqerx
+	SafQXQ==
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb5q5s5hu-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:02:27 +0000 (GMT)
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-7ffe90b2cfdso5281746a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:02:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796306528; x=1796911328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rThg5+plYnlofF2L9/fRN3Le81p7CX5a7hIQrxZxdmI=;
-        b=K6VA7zAr6NLPXIypPue4AceShbu8tCAc7YINaPLIHuqEuKr+GdNGgsqq9P9ml3ZIfu
-         7tzQKUu81+MvuLzSkbfyyW6PxbyyZLIagI9q6C+4+SpKT779RpVtBZ5caE2pE7HQ5pJ3
-         Wll8D2SiouuUQjxXPcptRPupnS72un6bg/WjS/nHbwBGAUTaRLigfkzf1xF8k27XXnmi
-         cMBHfDDO0Wu+Nwf7QNPfK7S5wlEFTieIISMk7OIK3TMhXxisl1NVQB6877Y8Zu35xUDg
-         dhGtii8YgvofzURcd20LwBwMJiOgx3kE4w6lSeYFtJUYLIV6Rqr8F1iANPo1c4QOsc3c
-         JjfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306528; x=1796911328;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796306546; x=1796911346; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rThg5+plYnlofF2L9/fRN3Le81p7CX5a7hIQrxZxdmI=;
-        b=Q/14HutvIEzqR4OX3dWM2Aqy8JFOZeg7krhNlZBQG0Hq6ws1cojZ4AnQfe7Lu4pXEl
-         cciPjUfoDsVw/hXoUv6vzNLIMjUVXhTB9oQeru4GC1+3FAXGy5fRvnVu+XCcw0osO0xf
-         A2hq5Wh+mJoGPvJ4YF9ZruEHSeJu81+tSxwBk6YRUmeIi7SUbcH3aG/Agt9VphGaWjCg
-         n2S9IFSEzAMcW+nl0/S1ydW629cw9k6JWILSOF0ne0fFOfbWZrMjzBf3F5jTlCvJiWYJ
-         KvkyiobLPqJtu7n5M9LsASxw5PIegjnx/wq5Qbbk9rB2CtPxW24XOpddWGUQpGvbxcqB
-         2Wog==
-X-Forwarded-Encrypted: i=1; AL+hErEJYAqQgpsp4PM4tBLOBho7ltbpgHodDq+pJYqd4vgvXAGC+4mOrCBC0MKEgurHa1YscwwFUaCxo02lDWY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+jl6m06+8QCRW2n7VJZJoq+L+ZVmp2UcfqoPtC4g/3qfd07t9G
-	I93aLiFj09oxmbFdljwkaFjCw4Z+y1lIR8lq54uuMu8ZhbaGnmZ9eWc8uNt0ocIC9hjEgoXruXp
-	IcVF+wy9OylU5rGUOxsU1BLeds0v1MQEw3T4l8gud8Q==
-X-Gm-Gg: AZFdTZeUr0Q3Ze7Hg3nr+EwOUbsilKSH0KKoiXg0vxg+KmQM6omzH5nef0CL3T8iAaO
-	jQ0FA+e5BuqnRt6XKdXHDqA/tUSxXrOgXA+Qdmx6yut6wWvIz6jtRqREFS87Go4BKi3YHQfdcTf
-	eaiOZ5UPzF7CkBz+M0Dl0W75sPzSSDNMclUJbm0ahYUxtTBh4dNzgXUMIyUkBZd6yxV/uCbqpG4
-	JeWoC4kEiw/iTfJ/mXDEqrNeAYHF+XW7X+7NcZavfJEZKYYK9uv9s0szX1LQ5epRiX9IalCZG4e
-	ucEw0sS40Km8asSr8mdqPiIOJVYZpMug9S3OU473rK2i8YbjsLzFr51Ilc1yBlGA/rUJhj/R7Xw
-	ok4UwlHWGeUWNUCXz97Bzgy7AcApp3ZopS7fcTMrvZMQ=
-X-Received: by 2002:a05:6820:1342:b0:71b:78a4:3892 with SMTP id
- 006d021491bc7-71b78a43e5emr25854487eaf.85.1796306527954; Thu, 03 Dec 2026
- 06:02:07 -0800 (PST)
+        bh=xUB3pwOnoBU2yc4kBSXZWxZvrFCRSc0oLaoQnsgZ0II=;
+        b=Ya9Vvm9Ka46gMGM/HOfWeUxaD4p9x/HRxUoXRRfxoUOnmfiAZIUqL6sQqlZWaJoUeK
+         2cv0R+fyA6vqLcO2ElExuXEs+H6Du2wFq69mKQZVOUGx0gIwmhZTjqOGGn3LnOLBUk5h
+         DbcSi6KW3ZqNPB8xMsNwtyO1vj0+vPaUrA1ElHlyuhgUSiH6Oqsn/nXJh1CMZ/MUIWKa
+         TwOu8NnuC2QUyi+cBxuZysCO2cNJ8IQJXXyLOD0KV8154AnPFl8nmMWmD5oUQnGtblh0
+         ops9AcltrVXv8gnuPb4cI9jSpCwgOt40CxWvvWF+EPm49PAXF2vVXRXJFA3lk7b1xizI
+         waPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796306546; x=1796911346;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xUB3pwOnoBU2yc4kBSXZWxZvrFCRSc0oLaoQnsgZ0II=;
+        b=NE2n3Rm5KuYIyDc+8U0TITVA2ILu/mkuZmY7WUxoiosgcv3/ogREiEI+l6mZJQNfFT
+         XIS2GwrSSyQUPDavedsN5io7wwWpYTAWD6fmt2nmUTNeyqC4uAPhDemo1BueWFvF5+An
+         cbIfXb3SCp+3thGqCCtN+3XbINREuYZ2lhF1nPqYThLO/NJufqDMhfXZ7Pjs27l38r2J
+         0klr7GZbF+xAZWFoYB9SY1pZM02tfJxoRtrDeeGCW5IQtLe08wCZYW7LUqIm4Tmpi5aZ
+         1mhevZLlLvpqWcAgIeDz+XROF0Vr45P0HDGtiIIqWNBKLi/JJhOpByoX6KvtNJcJVOQt
+         HgQw==
+X-Forwarded-Encrypted: i=1; AL+hErGKW7Qf6B0RH9+I8xbqk3gtVPKxplIiwyJeCl4MckOe+I3Oo2EeKo87GnH1LPov1wRcbN7ifePKaxe54Nc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ig2Qhf6YSgx0sFVemXv6rIMjBCIsxYcLoZ/lT3KsA5SIpUCms
+	h3Cnxt7N7qtr25bhK9h78Tqfjx4HL4UulrBcSUuolBziTzX8sxemiMr+qgdS/zwQpNS/7MCa7cE
+	9+sC8laGcnmx2pmlqfaJllKDTJuURrSCHUM0XmfISJvffeuW8/EQHKhT/pTWrDgotdsw=
+X-Gm-Gg: AZFdTZf75bdl61/K3Mw/tvD8n7eb7wVjnMcBsWyDPo6z6R7FAWY8JLAIQcVgq7s9yYN
+	iu2Qu9HnTucrXfSAntqPC4uFtYOTmtpr8eZ7zPESu/h8jsuNzzYz0KJDoW09hF/HD2kzTIEKERP
+	hzu7rn1/GZZ9BVzF1T4fVexkzKOlMmSHi3H84S4+sF/DZMXczjiVrScs2RpdMSNbEL+jcwboX5w
+	ZssjyJMDh92xldkwazlENqi5LC1q/irjbQs2RvWWO+mA0ZmTACAikiH+megw13at+swov0QhBrm
+	xaECJDlOpZjMtsyKRpSJmrSNYut+a64wkTRA0UGk8KcyQKvl+qG4h3/Zfdcrov+A+0Ll1BUSTZ8
+	y0hXn6GE+BODpY0BOOBFrG0Dv+1UYAHY8HhQ/AKr3/Hgd+U/GlKclJr33uQKT9gyfAyQNNw==
+X-Received: by 2002:a05:6820:a28d:10b0:71a:c9f5:2e01 with SMTP id 006d021491bc7-71be2c21729mr1615028eaf.2.1796306546389;
+        Thu, 03 Dec 2026 06:02:26 -0800 (PST)
+X-Received: by 2002:a05:6820:a28d:10b0:71a:c9f5:2e01 with SMTP id 006d021491bc7-71be2c21729mr1614854eaf.2.1796306544532;
+        Thu, 03 Dec 2026 06:02:24 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae65965sm1463462166b.23.2026.12.03.06.02.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 06:02:23 -0800 (PST)
+Message-ID: <c6bb1f59-9da1-4782-9791-0ebc1b722a16@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 15:02:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,189 +115,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261112104149.38589-1-cuiyunhui@bytedance.com> <avWsuYF7R5Qiowp_@xhacker>
-In-Reply-To: <avWsuYF7R5Qiowp_@xhacker>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Thu, 3 Dec 2026 22:01:55 +0800
-X-Gm-Features: Aa3M54qxhVHGfg4bHy1f6JJ2CKy7ltyfY6POCa28KLdEsYM5ixF2iuahTwEB4yo
-Message-ID: <CAEEQ3wkEo4CRZ-V1DLK=b38YdMQJH2W22KGtTMYQVAN0N4UzMA@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH v10 0/9] riscv: optimize percpu access
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
-	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
-	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
-	david.laight.linux@gmail.com, tglx@kernel.org, conor.dooley@microchip.com, 
-	thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, 
-	rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, 
-	debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, 
-	menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, 
-	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, 
-	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com, 
-	justinstitt@google.com, qingfang.deng@siflower.com.cn, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 06/11] arm64: dts: qcom: ipq5210: Add ICE support to
+ SDHCI
+To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112-08-dts-v9-0-c34de4f78fbb@oss.qualcomm.com>
+ <20261112-08-dts-v9-6-c34de4f78fbb@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112-08-dts-v9-6-c34de4f78fbb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: _eZMx7-b5C7gblGyrdVpzI7GWNpBEsHw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NCBTYWx0ZWRfX6G+pPEV3XGnY
+ mNIChZsJuIFh67M3f9Xo43IR3/afQX119oAA00uZ9H+3GbFVOJw61SyhT93kLAOCSlK18OnT/Zr
+ nocznYxZzzuAlU/zRAbNWI+vxd77DVyaPnJ0oE3dTyF7udsvTuac62exs4Ashzpa/gM94QMfd3/
+ 638875/O57qLFGIUwha2jjV6pmISiFar7uXIzpchdm/2gE2NvBPACDoKx3cLdHZDumPiOZAqy1W
+ 27FaEAnLDrXkVnzjpTor2+JRn+A6OgX6I/R+qDU7SF0v1qDokVw5yvI7WaDwCiyYw0prHpq+wHa
+ gY58sykw5fduF2eGG87um6KtdaqrJv/EdN0O03xghn9qEfizgGLe8xtBkOG9d2p5Gqber3/Dyv6
+ Y4T91/d+ty6iq5kM3IYuWqhNXKldgQBACHyRj+zUXYeMDCanxhgL+xmWvPcVhFgITQZJlx29mu/
+ GSwoWwD0lCsnxZ1ev9Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NCBTYWx0ZWRfX2VeaM40nHx6+
+ 4JQuw7cCvaELBSOd+XZsKYuK3/8hOlaqshxOT9N7oedNNl1ysxnJEWcwNRcocVWkLB0IhIPCcfw
+ aJv3ALJXJpS29LtWidnzHlWdaXSfyJg=
+X-Proofpoint-ORIG-GUID: _eZMx7-b5C7gblGyrdVpzI7GWNpBEsHw
+X-Authority-Analysis: v=2.4 cv=Sa5i5fRu c=1 sm=1 tr=0 ts=6b117673 cx=c_pps
+ a=7uPEO8VhqeOX8vTJ3z8K6Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=JlmL0V_uTdHqst6myCQA:9 a=QEXdDO2ut3YA:10
+ a=EXS-LbY8YePsIyqnH6vw:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-03_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ impostorscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030054
 
-Hi Jisheng,
+On 11/12/26 5:36 AM, Varadarajan Narayanan wrote:
+> Describe the SDHCI ICE register region and clock, and enable CQE support
+> for the IPQ5210 SDHCI controller.
+> 
+> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+> ---
+[...]
 
-On Thu, Nov 12, 2026 at 8:31=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> =
-wrote:
->
-> On Thu, Nov 12, 2026 at 06:41:40PM +0800, Yunhui Cui wrote:
-> > RISC-V has no asm/percpu.h, so this_cpu_*() read-modify-write
-> > operations use generic fallbacks that disable local interrupts. Per-CPU
-> > addressing also derives the current offset from the CPU number and
-> > __per_cpu_offset[].
-> >
-> > Cache the per-CPU offset in thread_info and implement preemptible this_=
-cpu
-> > operations using recoverable GPR critical sections. Each operation reco=
-rds
-> > the registers used to form its per-CPU address so exception return can
-> > repair them if the task resumes on a different CPU. Use AMOs for
-> > native-width operations. Use Zabha for 8-bit and 16-bit operations when
-> > available, or a 32-bit LR/SC fallback otherwise. Finally, select
-> > HAVE_CMPXCHG_LOCAL so common per-CPU counter users can use
-> > this_cpu_try_cmpxchg().
-> >
-> > The recoverable-GPR scheme follows the arm64 design. Only the protocol =
-is
-> > common, however: RISC-V uses a cached offset in thread_info, its own GP=
-R
-> > encoding and exception entry code, and AMO/LR/SC operation sequences.
-> > Factoring these pieces into generic code would share little beyond the
-> > field layout while coupling architecture entry paths, so keep the
-> > implementation under arch/riscv.
-> >
-> > As with arm64's SDEI path, independent NMI-like entry paths must
-> > participate in the entry-state protocol directly. Keep the save, clear =
-and
-> > restore operations in common RISC-V assembly macros so SBI Supervisor
-> > Software Events (SSE) can preserve an interrupted per-CPU operation. SB=
-I
-> > SSE support is developed separately and is not a dependency of this
-> > series.
-> >
-> > With CONFIG_PREEMPT_LAZY=3Dy, GCC 15, the same linux-next base and
-> > configuration, an in-kernel microbenchmark pinned to one CPU ran each
-> > operation 2,000,000 times for 15 rounds. The table reports the median
-> > empty-loop-adjusted time; lower is better.
-> >
-> >   operation                 v9 (ns/op)   v10 (ns/op)   change
-> >   this_cpu_read(u64)            5.668         0.333     -94.1%
-> >   this_cpu_write(u64)           5.668         0.395     -93.0%
-> >   this_cpu_add(u64)             8.002         8.004      +0.0%
-> >   this_cpu_add_return(u64)      8.335         8.004      -4.0%
-> >   this_cpu_xchg(u64)            8.278         8.004      -3.3%
-> >   this_cpu_cmpxchg(u64)        18.713        16.133     -13.8%
->
-> Hi Yunhui,
->
-> Thanks for this series. Could you plz run some benchmark to compare the
-> performance between v9 and v10? We can use some benchmarks used in arm64
-> version:
-> https://lore.kernel.org/linux-arm-kernel/28978498-348e-4cfd-af72-1146a106=
-e96b@arm.com/
+> +		sdhc_ice: crypto@7808000 {
+> +			compatible = "qcom,ipq5210-inline-crypto-engine",
+> +				     "qcom,inline-crypto-engine";
+> +			reg = <0x0 0x07808000 0x0 0x2000>;
+> +
+> +			clocks = <&gcc GCC_SDCC1_ICE_CORE_CLK>,
+> +				 <&gcc GCC_SDCC1_AHB_CLK>;
+> +			clock-names = "core",
+> +				      "iface";
+>  
+>  			status = "disabled";
 
-The v9 vs. v10 benchmark results are in the v11 cover letter:
-https://lore.kernel.org/all/20261203135328.32990-1-cuiyunhui@bytedance.com/
+There's no harm in keeping it enabled by default, please do that
 
-Thanks,
-Yunhui
-
->
-> Something in my mind: hackbench, kernbench, sysbench-cpu, sysbench-mutex,
-> sysbench-thread, perf/futex , perf/sched and perf/syscall.
->
-> I will read the code during this weekend.
->
-> Thanks
->
-> >
-> > With the same configuration, vmlinux .text decreased from 14,369,618 to
-> > 14,212,882 bytes (-156,736 bytes, -1.09%). percpu_counter_add_batch()
-> > decreased from 330 to 228 bytes.
-> >
-> > Changes since v9:
-> >
-> > - Rework the this_cpu operations to remain preemptible using recoverabl=
-e
-> >   GPR critical sections, as suggested by David Laight and Jisheng Zhang=
-.
-> > - Put the cached per-CPU offset first, then split the exception/fixup
-> >   infrastructure and operation classes into independently reviewable
-> >   patches.
-> > - Keep GPR-state save and restore in reusable assembly macros for NMI-l=
-ike
-> >   entry paths such as SBI SSE.
-> > - Keep masked LR/SC cmpxchg operands XLEN-wide so RV64 high-byte and
-> >   high-halfword comparisons are not affected by LR.W sign extension.
-> > - Force both halves of the AMOCAS.Q new value into fixed registers so t=
-he
-> >   implicit register pair remains valid when either half is zero.
-> > - Use TYPEOF_UNQUAL() in wrappers and fully parenthesize this_cpu_write=
-()
-> >   values.
-> >
-> > Changes since v8:
-> >
-> > - Drop the PIO helper patch, which has already been merged.
-> > - Rename the first patch and update its changelog as suggested by
-> >   Davidlohr Bueso.
-> > - Use value-returning AMOs instead of rd=3Dx0 for CPU-local operations.
-> > - Remove unnecessary memory clobbers from the new relaxed AMO and LR/SC
-> >   code.
-> > - Use .option arch,+zabha for the Zabha inline asm, matching the
-> >   existing RISC-V cmpxchg implementation.
-> > - Isolate arch_cmpxchg_relaxed() behind typed always-inline helpers to
-> >   avoid macro variable capture while preserving atomic instrumentation.
-> > - Make the cmpxchg128 fallback use the already resolved per-CPU pointer=
-,
-> >   avoiding the same macro variable capture.
-> > - Copy the cached per-CPU offset from prev to next during context switc=
-h,
-> >   as suggested by Thomas Gleixner.
-> > - Initialize secondary idle tasks in the common startup path, covering
-> >   parallel bringup and CPU hotplug, and remove the duplicate initializa=
-tion
-> >   from smp_callin(), as reported by Sashiko.
-> > - Select HAVE_CMPXCHG_LOCAL in a separate patch.
-> >
-> > Yunhui Cui (9):
-> >   riscv: store percpu offset into thread_info
-> >   riscv: add infrastructure for preemptible this_cpu operations
-> >   riscv: implement preemptible this_cpu read and write operations
-> >   riscv: implement preemptible this_cpu void RMW operations
-> >   riscv: implement preemptible this_cpu add_return operations
-> >   riscv: implement preemptible this_cpu xchg operations
-> >   riscv: implement preemptible this_cpu cmpxchg operations
-> >   riscv: implement preemptible this_cpu cmpxchg128
-> >   riscv: select HAVE_CMPXCHG_LOCAL
-> >
-> >  arch/riscv/Kconfig                   |   1 +
-> >  arch/riscv/include/asm/asm.h         |  25 +-
-> >  arch/riscv/include/asm/percpu.h      | 701 +++++++++++++++++++++++++++
-> >  arch/riscv/include/asm/ptrace.h      |  15 +
-> >  arch/riscv/include/asm/switch_to.h   |   9 +
-> >  arch/riscv/include/asm/thread_info.h |   4 +-
-> >  arch/riscv/kernel/Makefile           |   1 +
-> >  arch/riscv/kernel/asm-offsets.c      |   4 +-
-> >  arch/riscv/kernel/entry-common.c     |  32 ++
-> >  arch/riscv/kernel/entry.S            |  10 +
-> >  arch/riscv/kernel/smpboot.c          |  10 +-
-> >  arch/riscv/net/bpf_jit_comp64.c      |   9 +-
-> >  12 files changed, 805 insertions(+), 16 deletions(-)
-> >  create mode 100644 arch/riscv/include/asm/percpu.h
-> >  create mode 100644 arch/riscv/kernel/entry-common.c
-> >
-> >
-> > base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
-> > --
-> > 2.39.5
-> >
+Konrad
