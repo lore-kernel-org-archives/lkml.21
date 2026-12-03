@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796270847;
-	b=Aq3MtrMEbJNc1jueRupvFy2+aJZje4iv7q0ZKFpxZiK3T/x7hevaRBoJICNpWCR5mFWt
-	 94+TKokRURPp2FjlWsSDM9G/DeUGB1HqJO+FY3kpJvDDkLNs1wvYyVMx6RM3YMo0W7JdU
-	 O6x3egFjVDHbWsRrz5MFTerQJzBiBTllSTr7LKqDMvkoJa6Ca8519ilympan6Y+Ff3jHW
-	 G4676zMztKOmPUkGXvMvUl26390UutZGkPnq6QLVNHQ2I/ZTlCd03j9mWaVcXfXZ8Xy2x
-	 7WTuBbF+Gjnv2eN48lY34FL8b2A8HQ77XHJPVeKC7E+GV9I0F8UzG3OoMM+uDeav3XQ==
+	b=TseD9MlsVZ0CcW0/mXUY7Ch4UKfX37sOWncIoywp8sFJBKGB3ndaCjcQLsIkPxmabigz
+	 ylz/CqkXse5j6niIlkGPPujgVFUaO55mJi1pBH8laN/qyPHOKIZZn3oBRRrzFEygwtihx
+	 eFsICm1mfGmrMORq+F1UPz1ORyVKlu965oepLUYHuzuDpYboYov35zBwnrbN55tQuMBX5
+	 YZJ00M766Cw+9kWzMfhVM8Ib6bPAxk4S/3THnf/Ko9AGAiksBrRv23zke7Ljp1ySTAM50
+	 xqHJB3foOyb7mfzc6XocHhdq1PR7y8I/IrP3v1SZeQNexsVI9un6cC+nWi+VOtMYJbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796270847;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=2NRw+QVAAUewOVLpXEqYnLEWXxD3N938jiPK9QjL5jE=;
-	b=uY8toud3uxdnbDXZkSYCjjVaWbF+14/dcgUa1NZ7ka9d/olti1eBiTi3AIL55zRzSJaL
-	 fWLxgsSNM/3FNUk4PC68rlJrbHnUjMJEqLR1JqXJDVBxZhM3j+7vCT0ucZfH7JcR7uSGY
-	 Z7TP2wzv9+Bdam614u9OM6zl0a7j1oAaaWhgo8zASxMWGYhdYjZoyn+9BMk9WyuIvcZHG
-	 M2L13zMKD62JSiM347nRp9Jg5XoZkq0sl6QyxCEZt1XJscpPVj680rhOqoM/EZEMs9uze
-	 1tJgmaICKCOWSefRZFMRdLg1qe3yPzrouMxWMR5Q60NM2ImxxSkv/LMeXPwV/XypjtQ==
+	bh=9AWw0MXMAWqsmAxzmwRSDa0bXmMXi110fKryJsn5K1g=;
+	b=rc2LyqZACXeFlbvatj45cMjDphnC++xI3U7EQmPf5/wEmUY34sbZYyuhchTQS5Bg2JNi
+	 z5G4F2xUWFnRsewbER0KhhkqMjyH/LS6kXvmMiKRm9nrNRnCmQN4HNmSobFEoSZlHxiOh
+	 GrB3p+nlmDTEPN8aD6j4gdlQB7zSS17EgVnVxqm6VkAbXKojPivOLx0m3oMiN4qHQKSyf
+	 YUFrkzBu8QT1lX1n4579h5H4OVstXZ1o/C/bW9P7EVnser0N39Ya9B2T0UiyffnGrFmhL
+	 DMJb2ppXKZtqvPWG+DgTHYpvStL+KvZFqDlyoPptavvMkUFUGYR2fIYZsUO+oL1XO6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qP9JnoSa;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmj3Lh7U;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B497B606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:07:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B497B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA60606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA60606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qP9JnoSa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmj3Lh7U
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2N
-	Rw+QVAAUewOVLpXEqYnLEWXxD3N938jiPK9QjL5jE=; b=qP9JnoSatobdxhRgx7
-	cFbbasQgpE2tj9HUbmX4xN2X2cyyOVjFNmxuP+A0CHj9d1m3FviNxY4ChaQF6Dz+
-	o1a4LzIi6oeieytUeVdXqRqQin/mUT8gNtpLG6SdjDl/EzbSxUIMyz7Z3d36eKBw
-	KaCgRhfzM/0AF3/g2+TlKGJbE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9A
+	Ww0MXMAWqsmAxzmwRSDa0bXmMXi110fKryJsn5K1g=; b=Rmj3Lh7UEPg13Q75uw
+	L0NDAkzHOjBjHNKID0jJzEETSJlPFmuZjbZc9nvaYjlovnXq1QGj3FH1kNgPGgLB
+	l2MPyVBfgPoTPvUzTrrMuJQxP4h8l7Y2eAb4lhIKkM9rQToBqkuP0/9grdV/sUYa
+	q7JmuvDqEyQ9M8GfiOsG5T0R0=
 Received: from liubaolin-ROG-Strix-G713PV-G713PV (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD33yfs6hBrK9w8MA--.17535S3;
-	Thu, 03 Dec 2026 12:07:10 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD33yfs6hBrK9w8MA--.17535S7;
+	Thu, 03 Dec 2026 12:07:13 +0800 (CST)
 From: Baolin Liu <liubaolin12138@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 09/13] ntfs: serialize compression changes with file access
-Date: Thu,  3 Dec 2026 12:03:48 +0800
-Message-ID: <20261203040352.1161120-10-liubaolin12138@163.com>
+Subject: [PATCH v1 13/13] ntfs: enable large folios for ordinary files
+Date: Thu,  3 Dec 2026 12:03:52 +0800
+Message-ID: <20261203040352.1161120-14-liubaolin12138@163.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203040352.1161120-1-liubaolin12138@163.com>
 References: <20261203040352.1161120-1-liubaolin12138@163.com>
@@ -65,109 +65,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33yfs6hBrK9w8MA--.17535S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZryxuFy8Cr43uryDCF45KFg_yoW5Kr1Dpr
-	ZIkFy5Kr4xX347WrZ2kr4DXa15uw18G3y8Zry5G3W8A3WkGrn3Ka18tFn2qF4rJFyfA3yD
-	WF4UtFWDGrWYv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j7xhdUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g7Un2sQ6u4YrwAA3n
+X-CM-TRANSID:_____wD33yfs6hBrK9w8MA--.17535S7
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXr1xAw43XF1furWrtr4ruFg_yoWrJF48pa
+	9Yk34fKrs7Xry3Krs2kw4Igr43XFykJw4UJFWxXr1UJ3Z8Xw1F9a4ftw1kXFW8GryfAa90
+	qr40gFyUur4jy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcPEfUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hHVoGsQ6vEZYAAA3X
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-An empty file can change native compression through system.ntfs_attrib
-or system.ntfs_attrib_be while a VMA still references its page cache.
-Serialize the attribute update with faults using the mapping invalidate
-lock, and discard the old cache after a successful compression change.
+Enable large page-cache folios for ordinary, unnamed regular-file data
+streams. The iomap read, readahead, buffered-write and writeback paths
+already support them. Keep the minimum order at zero for base-page
+fallback.
 
-Check direct-I/O eligibility under the inode lock so compression cannot
-change between the check and the operation. Return SIGBUS for writes
-through shared writable VMAs retained across compression enablement;
-iomap must not write compressed data. Retained VMAs can still read, while
-new mmap requests for compressed files remain unsupported.
+At inode initialization, exclude metadata, SYSTEM-marked files,
+directories, named/internal streams, MST-protected data, encrypted files,
+and files already using native or WOF compression. Newly created files,
+O_TMPFILE files and resident files that grow nonresident use the same
+initialization path. The preceding compression changes handle empty
+files that change compression state without changing their folio policy.
 
-Keep the mapping's folio-order limits unchanged after initialization.
+Document the CONFIG_TRANSPARENT_HUGEPAGE dependency and retained-VMA
+restrictions. No mount option or on-disk format change is needed.
 
-Fixes: fc053f05ca28 ("ntfs: add reparse and ea operations")
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/ea.c   |  7 +++++++
- fs/ntfs/file.c | 23 +++++++++++++++--------
- 2 files changed, 22 insertions(+), 8 deletions(-)
+ Documentation/filesystems/ntfs.rst | 19 +++++++++++++++++++
+ fs/ntfs/inode.c                    | 10 ++++++++++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 08a053be3e30..3f88baa8ff15 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -950,9 +950,16 @@ static int ntfs_setxattr(const struct xattr_handler *handler,
- 			goto out;
+diff --git a/Documentation/filesystems/ntfs.rst b/Documentation/filesystems/ntfs.rst
+index f4c1a281f76d..31f91589bc74 100644
+--- a/Documentation/filesystems/ntfs.rst
++++ b/Documentation/filesystems/ntfs.rst
+@@ -12,6 +12,7 @@ The Linux NTFS filesystem driver
+    - Linux file attributes
+    - Temporary files
+    - Space accounting
++   - Large folios
+    - Supported mount options
  
- 		if (S_ISREG(inode->i_mode)) {
-+			bool compression_changed = (ni->flags ^ fattr) &
-+						   FILE_ATTR_COMPRESSED;
+ 
+@@ -93,6 +94,24 @@ an allocation policy, not an on-disk allocation; it is independent of the
+ placement preference controlled by ``mft_zone_multiplier``.
+ 
+ 
++Large folios
++============
 +
-+			filemap_invalidate_lock(inode->i_mapping);
- 			mutex_lock(&ni->mrec_lock);
- 			err = ntfs_new_attr_flags(ni, fattr);
- 			mutex_unlock(&ni->mrec_lock);
-+			if (!err && compression_changed)
-+				truncate_pagecache(inode, 0);
-+			filemap_invalidate_unlock(inode->i_mapping);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 4a837c599c82..f78405bd373f 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -708,11 +708,12 @@ ssize_t ntfs_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (NVolShutdown(NTFS_SB(sb)))
- 		return -EIO;
++With ``CONFIG_TRANSPARENT_HUGEPAGE`` enabled, ordinary regular files support
++large page-cache folios through iomap. This includes newly created files,
++``O_TMPFILE`` files and resident files that grow into non-resident data.
++The minimum folio order remains zero; allocation may fall back to base pages.
++No mount option or on-disk format change is needed.
++
++System metadata, directories, named streams, encrypted files and files loaded
++with native or WOF compression retain their existing folio policy. Empty files
++can still switch native compression on or off through ``system.ntfs_attrib``
++or ``system.ntfs_attrib_be``. The mapping keeps its original folio order limits;
++the native compression paths also handle large folios encountered after a
++switch. Shared writable mappings created before enabling compression cannot
++write compressed data; such writes fault with ``SIGBUS``.
++
++
+ Supported mount options
+ =======================
  
--	if ((NInoCompressed(NTFS_I(vi)) || NInoWofCompressed(NTFS_I(vi)) ||
--	     NInoEncrypted(NTFS_I(vi))) && iocb->ki_flags & IOCB_DIRECT)
--		return -EOPNOTSUPP;
--
- 	inode_lock_shared(vi);
-+	if ((NInoCompressed(NTFS_I(vi)) || NInoWofCompressed(NTFS_I(vi)) ||
-+	     NInoEncrypted(NTFS_I(vi))) && iocb->ki_flags & IOCB_DIRECT) {
-+		ret = -EOPNOTSUPP;
-+		goto inode_unlock;
-+	}
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 4fbdcd459652..05733cda433c 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -684,6 +684,8 @@ static struct lock_class_key ntfs_dir_inval_lock_key;
  
- 	if (iocb->ki_flags & IOCB_DIRECT) {
- 		size_t count = iov_iter_count(to);
-@@ -867,15 +868,17 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		return -EOPNOTSUPP;
+ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
+ {
++	struct ntfs_inode *ni = NTFS_I(inode);
++
+ 	if (S_ISDIR(mode)) {
+ 		if (!NInoAttr(NTFS_I(inode))) {
+ 			inode->i_op = &ntfs_dir_inode_ops;
+@@ -708,6 +710,14 @@ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
+ 		else
+ 			inode->i_mapping->a_ops = &ntfs_aops;
  	}
- 
--	if (NInoCompressed(ni) && iocb->ki_flags & IOCB_DIRECT)
--		return -EOPNOTSUPP;
--
- 	if (iocb->ki_flags & IOCB_NOWAIT) {
- 		if (!inode_trylock(vi))
- 			return -EAGAIN;
- 	} else
- 		inode_lock(vi);
- 
-+	if (NInoCompressed(ni) && iocb->ki_flags & IOCB_DIRECT) {
-+		ret = -EOPNOTSUPP;
-+		goto out_lock;
-+	}
 +
- 	ret = generic_write_checks(iocb, from);
- 	if (ret <= 0)
- 		goto out_lock;
-@@ -1012,7 +1015,11 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 	 * exclusively while invalidating pagecache and changing extents.
- 	 */
- 	filemap_invalidate_lock_shared(mapping);
--	ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
-+	/* A mapping created before an empty file was made compressed survives. */
-+	if (NInoCompressed(NTFS_I(inode)))
-+		ret = VM_FAULT_SIGBUS;
-+	else
-+		ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
- 	filemap_invalidate_unlock_shared(mapping);
- 	sb_end_pagefault(inode->i_sb);
- 	return ret;
++	/* Enable large folios only for ordinary, uncompressed data streams. */
++	if (S_ISREG(mode) && ni->type == AT_DATA && !ni->name_len &&
++	    !NInoAttr(ni) && ni->mft_no >= FILE_first_user &&
++	    !(ni->flags & FILE_ATTR_SYSTEM) && !NInoMstProtected(ni) &&
++	    !NInoCompressed(ni) && !NInoWofCompressed(ni) &&
++	    !NInoEncrypted(ni))
++		mapping_set_large_folios(inode->i_mapping);
+ }
+ 
+ static bool ntfs_non_resident_sizes_inconsistent(struct inode *vi,
 
