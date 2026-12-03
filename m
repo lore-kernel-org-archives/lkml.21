@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329444;
-	b=lNNV25iseAVWVZ+Cqj+aZqhVxnxGgEgUzxdc26lPpxgo0e7bT0iYWucsQcRm9Pp/vnhe
-	 a1J07ZAfJ8RpXf2QUx1yeORXza4knixHTXmx5G3MeWcyz+YGq8tJSnV2IxFps0Ap96GTq
-	 VOiMVuQyuEECJkuF22517EBSHFpw/itr1moIwWyCCcwf0r3ma3Xy3yPIGLvud4t9+3lX/
-	 jt2so2oPdHfSZtu2IpGvKf1vVhM2UA3S37TFRwjuz4idbKfkqixdxw34NKXbdgE6j2RYw
-	 CLXaCOo3UB6VGTmI68qj7xFEjrF37H9jTp6A3XInDGYaJo25VMzukFCM8lFgFQY9CnA==
+	t=1796329445;
+	b=ZOIwsRwDsPcPMxUdBGcVROGwVt9AXqpInTmB6r4pe3sDfTQ0qe2AH/0wUwJzG8+DP6qd
+	 KlfrZ0KcnwgtQQQQI+TrhrKyqJ6oqBGLCuAO6NCPqOWMOIXrwVZypoDpqsvOoJQk7Wtmr
+	 z2d4JhJJmzwBsKM1DlRcjeMye08YlW7zrvR6zAqXNXU9Dgq5Oa5J2Fj6gOum/kiVwrIWl
+	 3L53GzkIdIn9SzEsm/Gt4ftJYjTrjcJ1tqj1jI9WIUJchyyTLzVRtwNf7Cc8HBAqlG6yD
+	 qu+Bc6Igq/RCFlM3eEqFpZ5NT9AQL7KVSpqeG0ycdYoxkofNe06bQEmDWM+NnzezqCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329445;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=MHyw1e4b2fltc4bR0ZX0Ic5frLAZg7I1DkTDGOSktvg=;
-	b=QXsfvSQ+AhFSvxWo2zEqipUYUrDcwrsQ0GKMkHu86fPiVzERbPDT52U/SInd4K/lqfLY
-	 LDzUPjYqDTF2qHki1msJ2T64ldoiPksY5XkWa2CWrGa9bQZsEZKZvZz5w87BsWV2Bxt52
-	 D601m/q6pg6lv4Wi0rFs2fgIMcHfD8O8472grIGaKzFZtgeiOq1hRg/UbT2oZTPwVRsTM
-	 OpO9Z1IRMyYiMJnR4Cno1eP+h3nkfUlDaueIkiwFYLFBRUNbvrJ57RvvaU59ztMAEy4xv
-	 JVZEmPg7bW77qTXXYJhy7I9mWg/bupzkhs8foUBn3zpICQeDcXlY932Sw8O3DFvEIlQ==
+	bh=ucm7k/FEsJZQCttpyHAllAWhkvvHQk32FEvkLIeqaDQ=;
+	b=PfXzd+XBSiR/R5lfEauicCz1JBEHKZnc//ImEvL8bvEC6X+bhYpiDSLGYqr6NNn5r0Ol
+	 5pbaSk7vRV1JjW50VpxLS0Z/cQXqHfN+3Efkj6Fa4J6tr/EMFL8qRek4xdmuqOaIM20mL
+	 FmUo1oyRsbShrcxBPNJDQSFOsMZg5l8NuMG/2DkDnYGN7RMYdTDhDcFoJ/nj9wp2DWnuj
+	 XXj3IcqTqhQd3d3UvF0UbXnd6jtmZeY16nFqtFyhYB9gWjAeXCmp4eSwElkyqkFLxvX5q
+	 9hEKa7wqL6K3J5pGBx4iZgcCUC1TV+b9DJmX5gizpOoyMekLDYwecGeg6AwVue+a4ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nyPXLhv8;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMZICKz+;
 	arc=none smtp.remote-ip=198.175.65.20
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A884760A3816
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7CB60A382D
 	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A884760A3816
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E7CB60A382D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nyPXLhv8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMZICKz+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796329444; x=1827865444;
+  t=1796329445; x=1827865445;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=MHyw1e4b2fltc4bR0ZX0Ic5frLAZg7I1DkTDGOSktvg=;
-  b=nyPXLhv87j+2hU0BqNRBbVKVYd0FibCZ+R7ZmebhIM8lxGzb95gcrTXH
-   Hfow96g0jGahJJ86iy1zomnIfFPtLv8wwtXCngzYud5C605qXgcZWGtN4
-   TOO3ikkHa7kXK3b77FegsZQA9eeiPUhjk8Ize+u5dT8I8nYCXjFTJ6bCf
-   /VDwTPpr/HRyVXj32giOJ8QDqw72Lwmt13bpoX4+kxnLA+YOULCDidHcJ
-   nnGmjw0OVoirHiqHwCOPY1kaxvIMKJhlgTCcrV3CXUUvuG6o7ObH5IU5i
-   Whn6FKRs/QgNhviLdjeMjbDh6mwWj51iwIeFVNqtmmFeUiCBiKV0vBdJT
-   w==;
-X-CSE-ConnectionGUID: bYx3BSb2RmyxmX5E5ZbQxw==
-X-CSE-MsgGUID: WF0ZXk+bQaaC6tpJ05YClQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351125"
+  bh=ucm7k/FEsJZQCttpyHAllAWhkvvHQk32FEvkLIeqaDQ=;
+  b=ZMZICKz+it3OZoFweRHgNlTNBBlCajv72RBldRBsBBS1poFKxKkGtsrl
+   JxkiETO0JcwXGkAfpZl64kARDTYuVs2QvyzLDXuWMRRAzc0lu1YjdpSU/
+   n/TuvS3X7m3euyzIhUncyOzq5/j9nPRBM3nO7GshXmgyNpgagJg4BqNoX
+   h5cjQM8QIxzhxgaCUDYsZqPu80PEd8tClbogAwSAB2Jqp6fNE1vc0H4Vo
+   sj0ahCHjRNxNhmRtGUVKYIW5/+NpsCpKGwh0n5KUGTTzdmlfs9sUnEdMd
+   mMbLp5XA4nKvat5AN8QXYrP0G7WmvDF8TBW/iBREBVOB2iXIYj+yAfoht
+   g==;
+X-CSE-ConnectionGUID: 8rqprXspRwGFaM1BOtMtLg==
+X-CSE-MsgGUID: owVL8khFSQ+JCXcMDz92Hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351135"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351125"
+   d="scan'208";a="5351135"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:03 -0800
-X-CSE-ConnectionGUID: V9F0n2ICSUqT634TsraDLQ==
-X-CSE-MsgGUID: 0hBSOHTLRaSO9fOBmcsjrQ==
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:04 -0800
+X-CSE-ConnectionGUID: yY92iLf0Q3uJoeswvqsTdg==
+X-CSE-MsgGUID: EDR1QFgCQKufInIlPqXINQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862474"
+   d="scan'208";a="15862479"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:03 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -76,9 +76,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v6 17/35] drm/xe: Skip self-copies for borrowed pages on defrag moves
-Date: Thu,  3 Dec 2026 12:23:34 -0800
-Message-Id: <20261203202352.4153159-18-matthew.brost@intel.com>
+Subject: [PATCH v6 18/35] drm/xe: Add a page defragmentation worker
+Date: Thu,  3 Dec 2026 12:23:35 -0800
+Message-Id: <20261203202352.4153159-19-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
 References: <20261203202352.4153159-1-matthew.brost@intel.com>
@@ -94,49 +94,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A defrag move may harvest already beneficial-order chunks from the old
-tt, so the freshly reallocated backing borrows (references) some of the
-same physical pages. For those pages the source and destination GPU
-mappings alias the same memory, making the data blit a pointless
-self-copy.
+BOs whose backing TT pages were allocated below the device's beneficial
+order (tracked via the TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag)
+are added to a per-device defrag list. Add a delayed worker that
+periodically walks this list and attempts to re-back each BO with
+beneficial-order pages, improving TLB efficiency for long-lived objects
+that were initially allocated under memory pressure.
 
-Pass the source (old) tt into __xe_migrate_copy() instead of just its sg
-table, so the data pass can compare the src and dst tt page arrays at the
-matching offset and only blit runs of pages that actually differ. A new
-emit_copy_chunks() helper walks each L0 chunk, skips borrowed-page runs,
-and coalesces contiguous to-copy pages into a single emit_copy(). It runs
-twice per chunk: once with a NULL batch buffer to count the blits for
-batch sizing, then again to emit them.
+The worker is kicked when the list first transitions to non-empty and
+reschedules itself while work remains. On a failed pass it backs off
+exponentially (XE_BO_DEFRAG_INTERVAL_MS up to
+XE_BO_DEFRAG_INTERVAL_MAX_MS) and retries the whole list later; the
+interval is reset to the default on the next fresh enqueue. The worker
+stops scheduling once the list drains.
 
-When an entire L0 chunk turns out to be borrowed, skip it outright: no
-batch buffer is allocated and no GPU commands are issued, the cursors are
-just advanced past the chunk. A defrag move always reallocates at least
-one chunk, so a job carrying the resv dependencies is emitted unless that
-chunk lies wholly in the trailing CCS backup pages beyond the BO data,
-whose contents are stale while in TT. Then no copy is needed and the BO's
-existing resv fences are returned as a singleton, so the old tt is not
-torn down under in-flight GPU work.
+A defrag move synchronously reallocates and re-copies a BO's backing
+store, which is not free. To avoid stalling concurrent active work when
+many BOs (or one very large BO) become eligible at once (e.g. after a
+burst of memory pressure, which would otherwise manifest as a large FPS
+drop while the worker churns through the whole list), cap the number of
+newly (re)allocated bytes processed per run to XE_BO_DEFRAG_SIZE_LIMIT
+and reschedule. Only the pages a move actually reallocates are charged -
+pages harvested (borrowed) from the old backing are free and do not count
+- so the budget tracks real defrag work and an object larger than the
+budget is upgraded in budget-sized slices across runs. This spreads the
+defrag effort over time, keeping it in the background and yielding to
+userspace progress.
 
-The comparison is a cheap per-page pointer test (src page != dst page)
-that coalesces contiguous to-copy pages into a single blit. PTEs are
-still emitted for partially borrowed chunks, since that setup is cheap and
-only the data copies are worth skipping. Only the defrag data pass is
-affected; the separate CCS pass still migrates all aux state.
+Defragmenting a BO forces a TTM move (ctx.defrag) that reallocates the
+backing at the beneficial order and relocates the contents on the GPU
+(see xe_bo_move()). The per-BO move is bounded by the run's remaining
+byte budget via ctx.defrag_bytes_remaining; the pool allocator reports
+how much it spent so the worker can charge it accurately. When
+beneficial-order pages cannot be obtained the new allocation is
+discharged during populate and the BO keeps its original backing, staying
+on the list for a later retry.
 
-Since the Xe tt sg lives in the xe_ttm_tt subclass rather than the base
-ttm_tt, add an xe_tt_sg() helper to fetch it from a struct ttm_tt.
-
-v3:
- - Fix start_page page-shift and blit pitch for src-natural to
-   dst-packed copies (Sashiko)
 v4:
- - Drop L0 naming (Niranjana)
- - Assert src_tt/dst_tt (Niranjana)
+ - Only enter reclaim from defrag worker
+ - Disable worker with early cleanup handler too (Sashiko)
 v5:
- - Assert a copy always occurs (Sashiko)
+ - Fix suspend / resume by pausing defrag worker (Sashiko)
+ - Clear TTM_PL_FLAG_TEMPORARY after defrag (Sashiko)
+ - Use xe_pm_runtime_get_if_active in defrag worker (Sashiko)
 v6:
- - Return resv singleton when only CCS backup pages were reallocated,
-   fix commit message (Sashiko)
+ - Skip defrag when the device is wedged (Sashiko)
+ - Stop the defrag worker in xe_device_shutdown() (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -153,372 +156,657 @@ Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c      |  22 ++++-
- drivers/gpu/drm/xe/xe_bo.h      |   2 +
- drivers/gpu/drm/xe/xe_migrate.c | 161 ++++++++++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_migrate.h |   3 +-
- 4 files changed, 163 insertions(+), 25 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c           | 412 ++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_bo.h           |   6 +-
+ drivers/gpu/drm/xe/xe_device.c       |  25 +-
+ drivers/gpu/drm/xe/xe_device_types.h |  17 ++
+ drivers/gpu/drm/xe/xe_pm.c           |  12 +
+ 5 files changed, 463 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 886029c0f90d..01667dfba78f 100644
+index 01667dfba78f..d5153c40bc32 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -496,6 +496,22 @@ struct sg_table *xe_bo_sg(struct xe_bo *bo)
- 	return xe_tt->sg;
+@@ -34,6 +34,7 @@
+ #include "xe_pat.h"
+ #include "xe_pm.h"
+ #include "xe_preempt_fence.h"
++#include "xe_printk.h"
+ #include "xe_pxp.h"
+ #include "xe_res_cursor.h"
+ #include "xe_shrinker.h"
+@@ -45,6 +46,35 @@
+ #include "xe_vram_types.h"
+ #include "xe_wedge.h"
+ 
++/*
++ * Maximum number of bytes of newly (re)allocated backing the defrag worker will
++ * produce in a single run before yielding and rescheduling itself.
++ *
++ * A defrag move synchronously reallocates and re-copies a BO's backing store,
++ * which is not free. If a large number of BOs (or one very large BO) become
++ * eligible at once (e.g. after a burst of memory pressure), processing them all
++ * in one worker run would hold things up for a long, unbounded stretch and can
++ * visibly starve concurrent active work (e.g. a large FPS drop). Instead, cap
++ * the bytes actually upgraded per run and requeue, spreading the defrag effort
++ * out over time so it stays in the background and yields to userspace progress.
++ * Only pages a move truly reallocates are charged; pages harvested from the old
++ * backing are free, so an object larger than the budget is upgraded in
++ * budget-sized slices across runs.
++ */
++#define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++
++/* Default delay before (re)running the defrag worker, in milliseconds. */
++#define XE_BO_DEFRAG_INTERVAL_MS		25
++
++/*
++ * Upper bound for the (exponentially backed off) defrag worker interval, in
++ * milliseconds, so repeated failures don't push the retry arbitrarily far out.
++ */
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++
++static void xe_bo_defrag_worker(struct work_struct *w);
++static void xe_place_from_ttm_type(u32 mem_type, struct ttm_place *place);
++
+ const char *const xe_mem_type_to_name[TTM_NUM_MEM_TYPES]  = {
+ 	[XE_PL_SYSTEM] = "system",
+ 	[XE_PL_TT] = "gtt",
+@@ -727,9 +757,12 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
+ 	return tt;
  }
  
-+/**
-+ * xe_tt_sg() - Return the DMA scatter-gather table backing a ttm_tt.
-+ * @tt: The ttm_tt to query.
-+ *
-+ * Like xe_bo_sg(), but takes the ttm_tt directly. Used by the defrag copy
-+ * path which needs the old (source) tt's sg table without a backing xe_bo.
-+ *
-+ * Return: The sg table, or NULL if the tt is not currently mapped.
-+ */
-+struct sg_table *xe_tt_sg(struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
++static bool xe_bo_defrag_supported(struct xe_device *xe);
 +
-+	return xe_tt->sg;
+ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
+ 			      struct ttm_operation_ctx *ctx)
+ {
++	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
+ 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
+ 	int err;
+ 
+@@ -741,6 +774,10 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
+ 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
+ 		return 0;
+ 
++	/* Only defrag will enter reclaim at higher orders */
++	ctx->beneficial_reclaim_backoff = !ctx->defrag &&
++		xe_bo_defrag_supported(xe);
++
+ 	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
+ 		err = ttm_tt_restore(ttm_dev, tt, ctx);
+ 	} else {
+@@ -1183,17 +1220,140 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
+ 	return 0;
+ }
+ 
++static void xe_bo_defrag_fini_early(void *arg)
++{
++	struct xe_device *xe = arg;
++
++	disable_delayed_work_sync(&xe->mem.defrag.worker);
 +}
 +
- /*
-  * Account ttm pages against the device shrinker's shrinkable and
-  * purgeable counts.
-@@ -1487,11 +1503,9 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		fence = xe_migrate_clear(migrate, bo, new_mem, flags,
- 					 ctx->interruptible);
- 	} else if (has_defrag_old_tt) {
--		struct xe_ttm_tt *old_xe_tt =
--			container_of(ttm_bo->defrag_old_tt, struct xe_ttm_tt, ttm);
--
- 		fence = xe_migrate_copy_defrag(migrate, bo, old_mem, new_mem,
--					       old_xe_tt->sg, handle_system_ccs);
-+					       ttm_bo->defrag_old_tt,
-+					       handle_system_ccs);
- 	} else {
- 		fence = xe_migrate_copy(migrate, bo, bo, old_mem, new_mem,
- 					handle_system_ccs, ctx->interruptible);
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 4ec3a2dbaf68..f6b8b71228c6 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -114,6 +114,7 @@ enum xe_madv_purgeable_state {
- 
- struct drm_printer;
- struct sg_table;
-+struct ttm_tt;
- 
- struct xe_bo *xe_bo_alloc(void);
- void xe_bo_free(struct xe_bo *bo);
-@@ -565,6 +566,7 @@ void xe_bo_dev_init(struct xe_bo_dev *bo_device);
- void xe_bo_dev_fini(struct xe_bo_dev *bo_device);
- 
- struct sg_table *xe_bo_sg(struct xe_bo *bo);
-+struct sg_table *xe_tt_sg(struct ttm_tt *tt);
- 
++static void xe_bo_defrag_fini(void *arg)
++{
++	struct xe_device *xe = arg;
++
++	disable_delayed_work_sync(&xe->mem.defrag.worker);
++}
++
  /**
-  * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-index e1ca896c0f31..1516985c9387 100644
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -1228,6 +1228,63 @@ static void emit_copy(struct xe_gt *gt, struct xe_bb *bb,
- 		emit_xy_fast_copy(gt, bb, src_ofs, dst_ofs, size, pitch);
+  * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
+  * @xe: The xe device
+  *
+- * Initialize the list and lock used to track BOs whose backing TT
+- * pages were allocated at a sub-optimal order.
++ * Initialize the list, lock and delayed worker used to track and
++ * defragment BOs whose backing TT pages were allocated at a sub-optimal order.
++ *
++ * Return: 0 on success, negative error code on failure.
+  */
+-void xe_bo_defrag_init_early(struct xe_device *xe)
++int xe_bo_defrag_init_early(struct xe_device *xe)
+ {
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
++	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++	INIT_DELAYED_WORK(&xe->mem.defrag.worker, xe_bo_defrag_worker);
++
++	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini_early, xe);
++}
++
++/**
++ * xe_bo_defrag_init() - Register defrag worker teardown
++ * @xe: The xe device
++ *
++ * Register the devm action that disables and drains the defrag worker on
++ * device teardown. This must be called after xe_migrate_init() so that, with
++ * devm's reverse-order cleanup, the worker is stopped before the migrate
++ * contexts it relies on (via xe_bo_defrag_one() -> ttm_bo_validate() ->
++ * xe_bo_move() -> xe_migrate_copy_defrag()) are torn down.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int xe_bo_defrag_init(struct xe_device *xe)
++{
++	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
++}
++
++/*
++ * Queue the defrag worker at the current interval. Called under
++ * @mem.defrag.lock so it cannot race xe_bo_defrag_suspend() setting
++ * @mem.defrag.suspended and cancelling the worker. A @kick (list became
++ * non-empty or the device resumed) uses mod_delayed_work() so that it pulls in
++ * a pending, backed-off timer rather than leaving it in place.
++ */
++static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
++{
++	unsigned long delay;
++
++	lockdep_assert_held(&xe->mem.defrag.lock);
++
++	if (xe->mem.defrag.suspended)
++		return;
++
++	delay = msecs_to_jiffies(xe->mem.defrag.interval_ms);
++	if (kick)
++		mod_delayed_work(system_percpu_wq, &xe->mem.defrag.worker,
++				 delay);
++	else
++		queue_delayed_work(system_percpu_wq, &xe->mem.defrag.worker,
++				   delay);
++}
++
++static void xe_bo_defrag_kick_locked(struct xe_device *xe)
++{
++	lockdep_assert_held(&xe->mem.defrag.lock);
++
++	if (list_empty(&xe->mem.defrag.list))
++		return;
++
++	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++	xe_bo_defrag_schedule_locked(xe, true);
++}
++
++/**
++ * xe_bo_defrag_suspend() - Stop the defragmentation worker for suspend / FLR
++ * @xe: xe device instance
++ *
++ * Block the defrag worker from being queued and wait for any running instance
++ * to finish, so no defrag move (and its GPU copy) can run while the device is
++ * being suspended or reset. Idempotent; undone by xe_bo_defrag_resume().
++ */
++void xe_bo_defrag_suspend(struct xe_device *xe)
++{
++	scoped_guard(spinlock, &xe->mem.defrag.lock)
++		xe->mem.defrag.suspended = true;
++
++	cancel_delayed_work_sync(&xe->mem.defrag.worker);
++}
++
++/**
++ * xe_bo_defrag_resume() - Re-enable the defragmentation worker
++ * @xe: xe device instance
++ *
++ * Undo xe_bo_defrag_suspend() after system resume or FLR (or an aborted
++ * suspend) and re-arm the worker if BOs are still pending. Idempotent.
++ */
++void xe_bo_defrag_resume(struct xe_device *xe)
++{
++	guard(spinlock)(&xe->mem.defrag.lock);
++
++	xe->mem.defrag.suspended = false;
++	xe_bo_defrag_kick_locked(xe);
++}
++
++/**
++ * xe_bo_defrag_kick() - Re-arm the defragmentation worker
++ * @xe: xe device instance
++ *
++ * The defrag worker bails without rescheduling when it cannot take a runtime
++ * PM reference (the device is runtime suspended/suspending). Call this when the
++ * device becomes runtime active again (runtime resume, or a failed runtime
++ * suspend) so the worker is re-armed if BOs are still pending, rather than
++ * polling a wakeup timer while suspended. A no-op if the tracking list is empty
++ * (the next xe_bo_defrag_add() will kick the worker) or while
++ * xe_bo_defrag_suspend() is in effect.
++ */
++void xe_bo_defrag_kick(struct xe_device *xe)
++{
++	guard(spinlock)(&xe->mem.defrag.lock);
++
++	xe_bo_defrag_kick_locked(xe);
+ }
+ 
+ /*
+@@ -1251,9 +1411,14 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 	if (!list_empty(&bo->defrag_link))
+ 		return;
+ 
+-	scoped_guard(spinlock, &xe->mem.defrag.lock) {
+-		if (list_empty(&bo->defrag_link))
+-			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
++	guard(spinlock)(&xe->mem.defrag.lock);
++	if (list_empty(&bo->defrag_link)) {
++		/* Kick the worker when the list transitions to non-empty. */
++		bool kick = list_empty(&xe->mem.defrag.list);
++
++		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
++		if (kick)
++			xe_bo_defrag_kick_locked(xe);
+ 	}
+ }
+ 
+@@ -1300,6 +1465,235 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ 		xe_bo_defrag_remove(bo);
  }
  
 +/*
-+ * emit_copy_chunks() - Emit the data blits for one defrag chunk, skipping
-+ * borrowed pages.
-+ * @gt: The GT.
-+ * @bb: The batch buffer to emit into, or NULL to only count the blits needed.
-+ * @src_ofs: GPU offset of the source pages mapped for this chunk.
-+ * @dst_ofs: GPU offset of the destination pages mapped for this chunk.
-+ * @src_bytes: Byte size of the chunk (page aligned).
-+ * @src_tt: Source (old) tt providing the page pointers.
-+ * @dst_tt: Destination (new) tt providing the page pointers.
-+ * @start_page: Page offset of this chunk within the tt page arrays.
-+ *
-+ * A defragmentation move may harvest already beneficial-order chunks from the
-+ * old tt, so the new tt references (borrows) some of the same physical pages.
-+ * For those pages the source and destination GPU mappings alias the same
-+ * memory and the data blit is a pointless self-copy. Walk the chunk and
-+ * only blit runs of pages that actually differ (src page != dst page),
-+ * coalescing contiguous to-copy pages into a single blit.
-+ *
-+ * Return: The number of blits emitted (or that would be emitted when @bb is
-+ * NULL).
++ * Attempt to defragment a single BO by forcing a move that reallocates its
++ * backing at the device's beneficial order. @budget bounds how many bytes of
++ * new pages the move may (re)allocate; the remainder of the object is completed
++ * by harvesting the old backing, and the BO stays flagged for a later pass. On
++ * return *@consumed holds the bytes actually (re)allocated (0 on failure or
++ * when nothing needed reallocating). *@needs_more is set to true when the move
++ * succeeded but the BO still has sub-beneficial backing (partial upgrade) and
++ * should be revisited; it is computed under the BO lock so the caller does not
++ * need to re-inspect bo->ttm.ttm after the lock is dropped. Returns 0 if the BO
++ * no longer needs to be tracked (either defragmented or no longer eligible), or
++ * a negative error code if the attempt should be retried later.
 + */
-+static u32 emit_copy_chunks(struct xe_gt *gt, struct xe_bb *bb,
-+			    u64 src_ofs, u64 dst_ofs, u32 src_bytes,
-+			    struct ttm_tt *src_tt, struct ttm_tt *dst_tt,
-+			    pgoff_t start_page)
++static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
++			    u64 budget, u64 *consumed, bool *needs_more)
 +{
-+	u32 npages = src_bytes >> PAGE_SHIFT;
-+	u32 i = 0, nblits = 0;
++	struct ttm_operation_ctx ctx = {
++		.gfp_retry_mayfail = true,
++		.defrag = true,
++		.defrag_bytes_remaining = budget,
++	};
++	struct ttm_buffer_object *ttm_bo = &bo->ttm;
++	struct ttm_placement placement;
++	struct ttm_place place;
++	int ret = 0;
 +
-+	while (i < npages) {
-+		u32 run = 0;
++	*consumed = 0;
++	*needs_more = false;
 +
-+		/* Skip a run of borrowed pages (src and dst alias). */
-+		if (src_tt->pages[start_page + i] ==
-+		    dst_tt->pages[start_page + i]) {
-+			i++;
-+			continue;
-+		}
++	xe_bo_lock(bo, false);
 +
-+		/* Coalesce a run of pages that actually need copying. */
-+		while (i + run < npages &&
-+		       src_tt->pages[start_page + i + run] !=
-+		       dst_tt->pages[start_page + i + run])
-+			run++;
-+
-+		if (bb)
-+			emit_copy(gt, bb, src_ofs + (u64)i * PAGE_SIZE,
-+				  dst_ofs + (u64)i * PAGE_SIZE,
-+				  run * PAGE_SIZE, XE_PAGE_SIZE);
-+		nblits++;
-+		i += run;
++	/* Re-check eligibility under the BO lock. */
++	if (!xe_bo_needs_defrag(bo)) {
++		xe_bo_defrag_remove(bo);
++		goto unlock;
 +	}
 +
-+	return nblits;
++	xe_place_from_ttm_type(ttm_bo->resource->mem_type, &place);
++	place.flags |= TTM_PL_FLAG_TEMPORARY;
++	placement.num_placement = 1;
++	placement.placement = &place;
++
++	/*
++	 * On success the move reallocates the backing at beneficial order and
++	 * drops the BO from the defrag list. On failure the BO keeps its
++	 * original backing and stays on the list for a later retry.
++	 */
++	ret = ttm_bo_validate(ttm_bo, &placement, &ctx);
++
++	/*
++	 * TTM_PL_FLAG_TEMPORARY only lets the new XE_PL_TT resource bypass the
++	 * sys manager's size check while the old and new resources are
++	 * transiently both charged. ttm_resource_init() copied it into the new
++	 * resource's placement, where it would make ttm_resource_compatible()
++	 * reject the resource on the next validate and force a needless move.
++	 */
++	if (!ret)
++		ttm_bo->resource->placement &= ~TTM_PL_FLAG_TEMPORARY;
++
++	/*
++	 * The pool allocator decremented defrag_bytes_remaining as it
++	 * (re)allocated pages, so the unused budget tells us how much was spent.
++	 * Only meaningful when the move succeeded, in which case TTM has
++	 * (re)allocated at least one chunk.
++	 */
++	if (!ret) {
++		s64 spent = (s64)budget - ctx.defrag_bytes_remaining;
++
++		*consumed = spent > 0 ? spent : 0;
++	}
++
++	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
++	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
++
++	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
++		*needs_more = true;
++
++unlock:
++	xe_bo_unlock(bo);
++	return ret;
 +}
 +
- static u64 xe_migrate_batch_base(struct xe_migrate *m, bool usm)
- {
- 	return usm ? m->usm_batch_base_ofs : m->batch_base_ofs;
-@@ -1302,14 +1359,15 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
-  * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
-  * always uses the compression PAT index for the data copy.
-  * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
-- * between two distinct page sets (old @src_sg pages -> new pages) without
-- * touching the CCS aux state. The data pages are mapped without the
-- * compression PAT so the (possibly compressed) bytes are copied verbatim
-- * rather than being decompressed and recompressed, and no CCS aux copy is
-- * appended; the aux state is migrated separately by the
-- * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
-+ * between two distinct page sets (old @src_tt pages -> new pages) without
-+ * touching the CCS aux state. Pages the new tt borrowed from @src_tt
-+ * (harvested already beneficial-order chunks) alias the same memory on both
-+ * sides and are skipped. The data pages are mapped without the compression PAT
-+ * so the (possibly compressed) bytes are copied verbatim rather than being
-+ * decompressed and recompressed, and no CCS aux copy is appended; the aux
-+ * state is migrated separately by the @XE_MIGRATE_COPY_DEFRAG_CCS pass.
-  * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
-- * state between two distinct page sets (old @src_sg pages -> new pages). The
-+ * state between two distinct page sets (old @src_tt pages -> new pages). The
-  * data blit is skipped (the data was copied by the
-  * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
-  * pages are mapped with the compression PAT so the aux state is copied
-@@ -1329,7 +1387,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 					   struct xe_bo *dst_bo,
- 					   struct ttm_resource *src,
- 					   struct ttm_resource *dst,
--					   struct sg_table *src_sg,
-+					   struct ttm_tt *src_tt,
- 					   enum xe_migrate_copy_mode mode,
- 					   bool intr)
- {
-@@ -1359,6 +1417,14 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		!defrag_copy;
- 	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
- 		!defrag_ccs && !defrag_copy;
-+	/*
-+	 * On the defrag data pass the new (destination) tt may have borrowed
-+	 * already beneficial-order pages from the old (source) tt, so skip the
-+	 * self-copy for any page they share. Compare the tt page arrays at the
-+	 * matching offset.
-+	 */
-+	struct ttm_tt *dst_tt = dst_bo->ttm.ttm;
-+	bool skip_borrowed = defrag_copy;
- 
- 	/*
- 	 * For decompression operation, always use the compression PAT index.
-@@ -1371,10 +1437,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 
- 	/*
- 	 * The defrag CCS pass migrates the aux state from the old pages
--	 * (@src_sg) to the new pages with both sides accessed indirectly, so
-+	 * (@src_tt) to the new pages with both sides accessed indirectly, so
- 	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
- 	 */
- 
-+	/* Defrag passes compare the old (@src_tt) and new tt page arrays. */
-+	xe_assert(xe, !(defrag_copy || defrag_ccs) || (src_tt && dst_tt));
++static void xe_bo_defrag_worker(struct work_struct *w)
++{
++	struct delayed_work *dwork = to_delayed_work(w);
++	struct xe_device *xe =
++		container_of(dwork, struct xe_device, mem.defrag.worker);
++	u64 defrag_bytes = 0;
++	bool requeue = false;
++	int idx;
 +
- 	/* Copying CCS between two different BOs is not supported yet. */
- 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
- 		return ERR_PTR(-EINVAL);
-@@ -1383,7 +1452,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		return ERR_PTR(-EINVAL);
- 
- 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
-+		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo), 0, size, &src_it);
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
-@@ -1392,7 +1461,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		xe_res_first(dst, 0, size, &dst_it);
- 
- 	if (copy_system_ccs)
--		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
-+		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo),
- 				xe_bo_ccs_pages_start(src_bo),
- 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
- 				&ccs_it);
-@@ -1406,6 +1475,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		u64 ccs_ofs, ccs_size;
- 		u32 ccs_pt;
- 		u32 pte_flags;
-+		pgoff_t start_page = (xe_bo_size(src_bo) - size) >> PAGE_SHIFT;
-+		u32 ndata_blits = 1;
- 
- 		bool usm = xe->info.has_usm;
- 		u32 avail_pts = max_mem_transfer_per_pass(xe) / LEVEL0_PAGE_TABLE_ENCODE_SIZE;
-@@ -1443,9 +1514,30 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 			xe_assert(xe, IS_ALIGNED(ccs_it.start, PAGE_SIZE));
- 		}
- 
--		/* Add copy commands size here */
++	if (!drm_dev_enter(&xe->drm, &idx))
++		return;
++
++	if (!xe_pm_runtime_get_if_active(xe)) {
 +		/*
-+		 * Add copy commands size here. On the defrag data pass the blit
-+		 * is split into one command per run of non-borrowed pages, so
-+		 * size for the number of runs actually needed.
++		 * The device is (runtime) suspending/suspended. Do not spin a
++		 * wakeup timer here: the worker is re-armed via
++		 * xe_bo_defrag_kick() once the device is runtime active again
++		 * (runtime resume or a failed runtime suspend), so tracked BOs
++		 * are picked up without polling while suspended.
 +		 */
-+		if (skip_borrowed)
-+			ndata_blits = emit_copy_chunks(gt, NULL, 0, 0, src_L0,
-+						       src_tt, dst_tt, start_page);
-+
-+		/*
-+		 * If every page in this chunk was borrowed there is nothing to
-+		 * copy: don't build a batch or issue any GPU commands, just
-+		 * advance the cursors past the chunk. The non-vram tt cursors
-+		 * would otherwise be advanced by emit_pte().
-+		 */
-+		if (skip_borrowed && !ndata_blits) {
-+			xe_res_next(&src_it, src_L0);
-+			xe_res_next(&dst_it, src_L0);
-+			size -= src_L0;
-+			continue;
-+		}
-+
- 		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
--			       emit_copy_cmd_len(xe)) +
-+			       ndata_blits * emit_copy_cmd_len(xe)) +
- 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
- 
- 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
-@@ -1474,7 +1566,10 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
- 		update_idx = bb->len;
- 
--		if (!copy_only_ccs && !defrag_ccs)
-+		if (skip_borrowed)
-+			emit_copy_chunks(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0,
-+					 src_tt, dst_tt, start_page);
-+		else if (!copy_only_ccs && !defrag_ccs)
- 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
- 
- 		if (needs_ccs_emit)
-@@ -1530,6 +1625,29 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		return ERR_PTR(err);
- 	}
- 
-+	/*
-+	 * A defrag move always (re)allocates at least one chunk (TTM fails a
-+	 * zero-progress defrag move), but that chunk may lie entirely in the
-+	 * trailing CCS backup pages (extra_pages) beyond the BO data, which
-+	 * hold stale contents while in TT and need no copy. Every data page
-+	 * was then borrowed and no job was emitted, so hand back the BO's
-+	 * existing fences instead: the job would have depended on exactly
-+	 * these, and a signaled stub would let the old tt be torn down under
-+	 * in-flight GPU work. Any other copy always emits a job.
-+	 */
-+	if (!fence) {
-+		if (XE_WARN_ON(!(defrag_copy || defrag_ccs) ||
-+			       !xe_bo_needs_ccs_pages(src_bo)))
-+			return ERR_PTR(-EINVAL);
-+
-+		err = dma_resv_get_singleton(src_bo->ttm.base.resv,
-+					     DMA_RESV_USAGE_BOOKKEEP, &fence);
-+		if (err)
-+			return ERR_PTR(err);
-+		if (!fence)
-+			fence = dma_fence_get_stub();
++		drm_dev_exit(idx);
++		return;
 +	}
 +
- 	return fence;
++	/*
++	 * A wedged device (declared wedged or prepared for a PCI reset) skips
++	 * GPU submission, so a defrag move would commit uncopied backing and
++	 * free the old pages. Leave the BOs alone; retry with backoff if the
++	 * wedge may clear (PCI error recovery), stop if it is permanent.
++	 */
++	if (xe_wedged(xe)) {
++		if (!xe_wedged_permanent(xe)) {
++			guard(spinlock)(&xe->mem.defrag.lock);
++
++			xe->mem.defrag.interval_ms =
++				min(xe->mem.defrag.interval_ms * 2,
++				    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
++			xe_bo_defrag_schedule_locked(xe, false);
++		}
++		goto out;
++	}
++
++	/*
++	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
++	 * backing per run rather than draining the whole list in one go. Only
++	 * the pages a move actually reallocates are charged - pages harvested
++	 * (borrowed) from the old backing are free and do not count - so the
++	 * budget tracks real defrag work. A single object larger than the
++	 * budget is upgraded in slices across successive runs. Each defrag is
++	 * synchronous and relatively expensive, so bounding the work per run
++	 * keeps the worker from monopolising resources and lets concurrent
++	 * active work make progress; any remaining work is handled by a
++	 * follow-up run scheduled below.
++	 */
++	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
++		struct xe_bo *first, *bo;
++		u64 consumed = 0;
++		bool needs_more = false;
++		int ret;
++
++		scoped_guard(spinlock, &xe->mem.defrag.lock) {
++			bool again;
++
++			/* Progress, reset interval */
++			if (defrag_bytes)
++				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++
++			do {
++				first = list_first_entry_or_null(&xe->mem.defrag.list,
++								 struct xe_bo,
++								 defrag_link);
++				bo = first ? xe_bo_get_unless_zero(first) : NULL;
++				again = first && !bo;
++				if (again)
++					list_del_init(&first->defrag_link);
++			} while (again);
++		}
++
++		if (!bo)
++			break;
++
++		/*
++		 * Bound the per-BO move to the run's remaining byte budget. A
++		 * large object is upgraded in budget-sized slices across runs;
++		 * the slices already upgraded come back as free already-
++		 * beneficial harvests, so each run only spends budget on new
++		 * forward progress.
++		 */
++		ret = xe_bo_defrag_one(xe, bo, XE_BO_DEFRAG_SIZE_LIMIT - defrag_bytes,
++				       &consumed, &needs_more);
++		defrag_bytes += consumed;
++
++		if (ret || needs_more) {
++			scoped_guard(spinlock, &xe->mem.defrag.lock) {
++				if (ret)
++					/*
++					 * Abort the pass and retry the whole
++					 * list later, backing off exponentially
++					 * on every failure.
++					 */
++					xe->mem.defrag.interval_ms =
++						min(xe->mem.defrag.interval_ms * 2,
++						    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
++				else
++					/* Progress, reset interval */
++					xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++			}
++
++			xe_bo_put(bo);
++			requeue = true;
++			break;
++		}
++
++		xe_bo_put(bo);
++	}
++
++	/*
++	 * Decide whether to reschedule:
++	 *
++	 *  - The loop hit its per-run limit (defrag_bytes >=
++	 *    XE_BO_DEFRAG_SIZE_LIMIT): we stopped early to spread the work out,
++	 *    so requeue at the default interval (reset here since this run made
++	 *    progress) whenever the list still has entries.
++	 *
++	 *  - The loop aborted on a failed defrag (requeue): retry later at the
++	 *    backed-off interval computed above.
++	 *
++	 *  - The loop drained the list (broke on the empty list): nothing left to
++	 *    do, so stop scheduling. A fresh enqueue will kick the worker again.
++	 */
++	if (defrag_bytes >= XE_BO_DEFRAG_SIZE_LIMIT) {
++		guard(spinlock)(&xe->mem.defrag.lock);
++
++		xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++		if (!list_empty(&xe->mem.defrag.list))
++			xe_bo_defrag_schedule_locked(xe, false);
++	} else if (requeue) {
++		guard(spinlock)(&xe->mem.defrag.lock);
++
++		xe_bo_defrag_schedule_locked(xe, false);
++	}
++
++out:
++	xe_pm_runtime_put(xe);
++	drm_dev_exit(idx);
++}
++
+ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		      struct ttm_operation_ctx *ctx,
+ 		      struct ttm_resource *new_mem,
+@@ -1364,6 +1758,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	 */
+ 	if (has_defrag_old_tt) {
+ 		xe_assert(xe, bo->flags & XE_BO_FLAG_SYSTEM);
++		/*
++		 * Wedged queues skip submission; fail so TTM restores the old
++		 * tt instead of committing uncopied backing.
++		 */
++		if (xe_wedged(xe))
++			return -ENODEV;
+ 		move_lacks_source = false;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index f6b8b71228c6..ff99bed7089b 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -232,7 +232,11 @@ void xe_bo_unpin_external(struct xe_bo *bo);
+ void xe_bo_unpin(struct xe_bo *bo);
+ void xe_bo_pin_account(struct xe_bo *bo);
+ void xe_bo_unpin_account(struct xe_bo *bo);
+-void xe_bo_defrag_init_early(struct xe_device *xe);
++int xe_bo_defrag_init_early(struct xe_device *xe);
++int xe_bo_defrag_init(struct xe_device *xe);
++void xe_bo_defrag_suspend(struct xe_device *xe);
++void xe_bo_defrag_resume(struct xe_device *xe);
++void xe_bo_defrag_kick(struct xe_device *xe);
+ int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+ 		   struct drm_exec *exec);
+ 
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 081a34425181..1dd9d39837da 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -549,7 +549,9 @@ int xe_device_init_early(struct xe_device *xe)
+ 	if (err)
+ 		return err;
+ 
+-	xe_bo_defrag_init_early(xe);
++	err = xe_bo_defrag_init_early(xe);
++	if (err)
++		return err;
+ 
+ 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
+ 						       WQ_MEM_RECLAIM);
+@@ -1071,6 +1073,15 @@ int xe_device_probe(struct xe_device *xe)
+ 	if (err)
+ 		return err;
+ 
++	/*
++	 * Register the defrag worker teardown now that the migrate contexts it
++	 * depends on are initialized, so devm's reverse-order cleanup stops the
++	 * worker before those contexts are torn down.
++	 */
++	err = xe_bo_defrag_init(xe);
++	if (err)
++		return err;
++
+ 	err = xe_pagefault_init(xe);
+ 	if (err)
+ 		return err;
+@@ -1191,6 +1202,9 @@ void xe_device_shutdown(struct xe_device *xe)
+ 
+ 	xe_hwmon_unregister(xe);
+ 
++	/* No defrag moves (GPU copies) across GT shutdown and FLR. */
++	xe_bo_defrag_suspend(xe);
++
+ 	xe_display_shutdown(xe);
+ 
+ 	xe_irq_suspend(xe);
+@@ -1458,9 +1472,12 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+ 	u8 id;
+ 	int err;
+ 
++	/* No defrag moves (GPU copies) while suspending or across FLR. */
++	xe_bo_defrag_suspend(xe);
++
+ 	err = xe_pxp_pm_suspend(xe->pxp);
+ 	if (err)
+-		return err;
++		goto err_defrag;
+ 
+ 	xe_late_bind_pm_suspend(&xe->late_bind);
+ 
+@@ -1508,6 +1525,8 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+ 	xe_display_pm_resume(xe);
+ 	xe_pxp_pm_resume(xe->pxp);
+ 	xe_hwmon_suspend_abort(xe);
++err_defrag:
++	xe_bo_defrag_resume(xe);
+ 	return err;
  }
  
-@@ -1572,18 +1690,21 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
-  * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
-  * @src: The source TTM resource (the old backing).
-  * @dst: The dst TTM resource (the freshly reallocated backing).
-- * @src_sg: Scatter-gather table of the source (old) backing pages.
-+ * @src_tt: The source (old) backing tt, providing both the scatter-gather
-+ * table and page pointers of the old pages.
-  * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
-  *
-  * Used by the defrag path where a single BO has its backing reallocated at a
-  * more beneficial page order. The contents are relocated from the old pages
-- * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
-+ * (@src_tt) to the new pages (the BO's current backing) entirely on the GPU,
-  * in up to two passes:
-  *
-  *  - Data pass (always): copy the data pages verbatim. The pages are mapped
-  *    without the compression PAT, so the (possibly compressed) bytes are copied
-  *    as-is rather than being decompressed and recompressed, and no CCS aux copy
-- *    is appended.
-+ *    is appended. Pages the new backing borrowed from @src_tt (harvested
-+ *    already beneficial-order chunks) alias the same memory on both sides and
-+ *    are skipped.
-  *
-  *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
-  *    and new data pages are mapped with the compression PAT so the copy engine
-@@ -1604,17 +1725,17 @@ struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
- 					 struct xe_bo *bo,
- 					 struct ttm_resource *src,
- 					 struct ttm_resource *dst,
--					 struct sg_table *src_sg,
-+					 struct ttm_tt *src_tt,
- 					 bool need_ccs)
- {
- 	struct dma_fence *fence2, *fence =
--		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
-+		__xe_migrate_copy(m, bo, bo, src, dst, src_tt,
- 				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
+@@ -1605,5 +1624,7 @@ int xe_device_resume(struct xe_device *xe, bool flr)
+ 	xe_late_bind_pm_resume(&xe->late_bind);
+ 	xe_hwmon_resume(xe, false);
  
- 	if (IS_ERR(fence) || !need_ccs)
- 		return fence;
++	xe_bo_defrag_resume(xe);
++
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index 5273d5663570..1c3f4b5c9232 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -339,6 +339,23 @@ struct xe_device {
+ 			spinlock_t lock;
+ 			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
+ 			struct list_head list;
++			/**
++			 * @mem.defrag.worker: Delayed worker that walks
++			 * @mem.defrag.list trying to reallocate BO backing
++			 * store at the device's beneficial order.
++			 */
++			struct delayed_work worker;
++			/**
++			 * @mem.defrag.interval_ms: Reschedule interval for
++			 * @mem.defrag.worker, in milliseconds.
++			 */
++			unsigned int interval_ms;
++			/**
++			 * @mem.defrag.suspended: The device is suspending,
++			 * suspended or undergoing FLR; @mem.defrag.worker must
++			 * not be queued. Protected by @mem.defrag.lock.
++			 */
++			bool suspended;
+ 		} defrag;
+ 	} mem;
  
--	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
-+	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_tt,
- 				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
- 	if (IS_ERR(fence2))
- 		dma_fence_wait(fence, false);
-diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
-index 70451392e0a7..c410652641f5 100644
---- a/drivers/gpu/drm/xe/xe_migrate.h
-+++ b/drivers/gpu/drm/xe/xe_migrate.h
-@@ -13,6 +13,7 @@ struct drm_pagemap_addr;
- struct iosys_map;
- struct sg_table;
- struct ttm_resource;
-+struct ttm_tt;
+diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
+index 51e020fbf9a6..0d1a118afa91 100644
+--- a/drivers/gpu/drm/xe/xe_pm.c
++++ b/drivers/gpu/drm/xe/xe_pm.c
+@@ -389,6 +389,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
+ 		struct xe_validation_ctx ctx;
  
- struct xe_bo;
- struct xe_gt;
-@@ -64,7 +65,7 @@ struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
- 					 struct xe_bo *bo,
- 					 struct ttm_resource *src,
- 					 struct ttm_resource *dst,
--					 struct sg_table *src_sg,
-+					 struct ttm_tt *src_tt,
- 					 bool need_ccs);
+ 		reinit_completion(&xe->pm_block);
++		/* Don't defrag BOs we are about to evict or tear down under. */
++		xe_bo_defrag_suspend(xe);
+ 		if (!xe_pm_needs_bo_evict(xe, action == PM_HIBERNATION_PREPARE))
+ 			break;
  
- struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+@@ -416,6 +418,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
+ 	case PM_POST_SUSPEND:
+ 		complete_all(&xe->pm_block);
+ 		xe_pm_wake_rebind_workers(xe);
++		/* Also covers a suspend aborted after PM_*_PREPARE. */
++		xe_bo_defrag_resume(xe);
+ 		if (!xe_pm_needs_bo_evict(xe, action == PM_POST_HIBERNATION))
+ 			break;
+ 
+@@ -614,6 +618,12 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
+ 	xe_pxp_pm_resume(xe->pxp);
+ 	xe_hwmon_suspend_abort(xe);
+ out:
++	/*
++	 * The runtime PM core puts the device back to active without calling
++	 * xe_pm_runtime_resume(), so re-arm a defrag worker that bailed while
++	 * we were suspending.
++	 */
++	xe_bo_defrag_kick(xe);
+ 	xe_rpm_lockmap_release(xe);
+ 	xe_pm_write_callback_task(xe, NULL);
+ 	return err;
+@@ -702,6 +712,8 @@ int xe_pm_runtime_resume(struct xe_device *xe)
+ 	if (IS_VF_CCS_READY(xe))
+ 		xe_sriov_vf_ccs_register_context(xe);
+ 
++	xe_bo_defrag_kick(xe);
++
+ out:
+ 	xe_rpm_lockmap_release(xe);
+ 	xe_pm_write_callback_task(xe, NULL);
 -- 
 2.34.1
 
