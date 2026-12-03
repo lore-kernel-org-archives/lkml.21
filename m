@@ -1,124 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336951;
-	b=yxTuNKOFYxF43O4YOe5SBEB9BhSjjPZpg29gdAUymJuoBTL+7wPyL7/F1RomMb8L+xTL
-	 hlKgabVHEK3fQft88X0ei1CrAWMEYQTKwYl7ggr/dM72vqrLvn4irynsqCWfxRiaQ+xeq
-	 xntDNt373svvStR/WyqnW9mL58dPXd4OKkuttZkqiHR5jTQdc4kYppPYiYKFGPphnLeLS
-	 DwQvM2SqXCa/NYIAxTIcbRN6J6F6au98L/lVHSN+bwte4Md/UMw3UjhY1OOY1h4OycnxU
-	 +xqcTASSBONOG+nqrxr2xO+ucVkkdJZqriXXHeDVGKOWaBFYmsYbVWSzyelaEqXi5Vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336951;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2ufiospkU=;
-	b=C3WkEIo1C9IZCcz8bvGF4HsHTu4aciHybdVY00G1kErhVoxlOxSmYpVrxGI1ONwuaVA6
-	 91ZWvQUrWvTqT93AkpO93wwv4ZwRecmaJcm36QBcKXxK4NPU5djveXV/Mx6jO95BSjGN9
-	 9Ye6q7d48lKZy2hs4tdtXvjTocQJK3PaOshqAKHuzxAJqfTT35IxGYL+OBQf4IlHJz7JR
-	 KLLMK7i99KG2VlmStR/7JZUnFeYRfDBCJTCqNnXPMW6W1c0nejPpjnEVv55WeJCtCyW90
-	 Vs2KePjyFW33JzpogQJoK2q8QTz7y+Bp5M3RfNHNgzKrTTgJi9E1rKKIVtnnazqiIPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IRRZqdDW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PONGLPmX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796336996;
+	b=N6ZCE1seU253z/dBCUKshw1DW69gCx2jb5Y8vkostxBjMy0/9YT5QDS95qI0NE6gUPoN
+	 LS1+3Fl3Qokn+5YLQCAhT3JugBG2HyCGSuYPz9Ip+SbMMavfVDK59GDVbRI7SDAKnHDhE
+	 ftu4IiKYSZUmQrdAsC1rGb4w+4PyavCQKx8KJFKob4c6g7DGwj5J2lOLGmb+vJUTvW/Wl
+	 +jz2mP4tR2xSyV55Xa+LohFEXRA+/HE0aRcyA2inmWvkup2pZrWq134/2SbrPhDPsmrkA
+	 IFWKd4M/6UUz5uyKIvLR1rDYGn740qVoS1SBzwXBnT5EcooZ+BLTJ4rFiV0sv2dtmoA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SBSJAUI1e/4yqLAr7BKO87IybMSIAutkjMsHcAt3Dic=;
+	b=XKyujeCi41tM5xxgwiyyaroZYBHR8v8muNseoL6bNJbwR/EIs+2V8XYJLysZY+8h9A+W
+	 TNtUlZdWt9mmr7yK3DGRsDspzv6llTULXINY0wVacgoAsogx6i4EmZl4sceHiEI+lnRh9
+	 zLEm2RMrG1nSkZn38SB/6k6O6l4y+fOGpd62Nb/lGG9j81DOh9phv0f5cQxblYUgIgX0z
+	 I0K/AtaZfZkYDBcCwH28ltv3iJhSvysYSvtrC5DjhKliZplTc8L4YpN4FHttq771vSMXW
+	 ZL7YWEkRq8k6+fP6X1gbljXSTgATc+16FhFT/oX2T4VvjEleO7TpINWhfp9QTf34V1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuqW24Vq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7FE606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE7FE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BF3606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BF3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IRRZqdDW;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PONGLPmX
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L725p2564295
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 22:29:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2
-	ufiospkU=; b=IRRZqdDWptf59JnJDsOjELZTT2Z7fOnZ1cDlDxNMQwZDFyBoKwW
-	ymYb7ae9stOp3zrmaOM+rYAKzjNngqIiJ12ivM/MnjWNXnQdk9wpIjAso0unO481
-	tBejwgyf/9LEnNJGc6eBgIya/3nets08xmyVf1slMJwJp5Yniht+X808oHLl5BpF
-	lhW9RQkYUbNfYAb4nmmZfqF9o9ZR5FLxGF/fW5Whv6SE/+3DvL5COJAO/avlCjtT
-	j40N32E9WG6SKSm6hro3khEsOEwNsNNmohxXh3IYPeHgJZ1vJxnr4gXparxQdCME
-	Se4gjFx5MGhS0C4vFOz90zPds8FM73tnVEw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg250bwk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:29:09 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f08196b148so3294955ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:29:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuqW24Vq
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso373941a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:29:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796336994; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z3k3UAhWhvwsSOs8eiOY1TlWB5OAqkioz2FDR2VxKLa84o7PpDe5JC3fCfMAuhfjh6
+         mXrvCyVDUVR7Mo1BjxdEKePvvBYVopTzMaesjgh5ULHgjFxDrP/mx1NwpvAsJ4wZsHL2
+         vqx0LXouIj5kvfycNsYkMd9C3BpRhKJ7rbT+rh5xi0Koc0U9k4ggZCXH+x45G1SyfJbQ
+         XqxtFB36Y/t13ftgC84/8NJjS7qcpiLNf7e4BATY09P8amTpUxeqltiiLdVKbmktPpeT
+         9g+8JEHakkCPyo66IB1zfLmd5XOf8141qjmg9xuRBK3hcWidRLU+7bNluD9iGJ8TVpSe
+         vYGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SBSJAUI1e/4yqLAr7BKO87IybMSIAutkjMsHcAt3Dic=;
+        fh=CKjScSD/RaPEXZ+sktDx3XresTdGuIpDrwGFlEOhNoA=;
+        b=O8TYKOGNe3IxYJyA8wib/5C2kYammgnPSQCl5kmFMKrHeLnCRarqVHYak7YWXetjA0
+         taSCcnhUJ2e+nWU3izNbFWDYzYzzbn49DIR4C2jwmaU9q8YmmR8JSEXcx2EsXE4HTfz1
+         /bulS6ZInae2FI0HbBM72GSlJ2VtInFrHdkPUlX0nf6OE03Zp4QOX4BOHkoiO2PRuIWR
+         Zpy2aLMlslwHr5Ezd5ZTLkgRluJqz2MzCJycjgTQsgJxk0toM0A1zLdHQ3ovZub/Fpih
+         ElOzmvW8/KLc8CWk3iXpCJHON9i3ZP8NvtFwitDeCQA0poI3VzqfH6V5l7Fy4sYASYf9
+         h0UA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796336948; x=1796941748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2ufiospkU=;
-        b=PONGLPmXcUm9JgiFg6whk1WSLU3V+POle+0egCXCOQsWmnHMIgBtqZeabPjJu/T/xc
-         tX8030koAf3RhRLjCdHz0SGvBun6sktob7yLk1gFPnVmvlVv7Qs0dVl1bjXA9f6nmi8G
-         hkcyTBC8/JSo4KgrfjlnUPrIB5tt3cbEZlr6Z4bdEBwp2dl3qlyfEFhw/trPogMvPIkv
-         q0C+tjmIKPJWksyByZJN8+U3am1LeOGfo1okL1TuJmGcW8dnsPNs0OiT/3Xkx+aLg3sY
-         fowEonSBBQejYkdHH6gyewUWhPDdVwp3L9uYovwpfNPhFKRAic/CJbajWqdoUnazRHrm
-         qniQ==
+        d=gmail.com; s=20260707; t=1796336994; x=1796941794; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SBSJAUI1e/4yqLAr7BKO87IybMSIAutkjMsHcAt3Dic=;
+        b=uuqW24Vq7Q/oJM3HAPuyMiSbyKmXaaM0VkIC5nOI/6khjXbMxxUOrgKdx3MAKgcLrU
+         wOlREhi7CIOeecoXDuDZ98DGnf7Gpq7rfX3v6dUWXFj9lOL9a1NONWCEO6Ca2V9BUA+h
+         r0NREZ4tOHRXuui0EjzushpfZROnedOBIBaIDXp89Pi1rDynSZNyMw0iJiuGAYz40sH0
+         VEDrrIjtRNiznSMmCBjDk02RD2vWSqk/TRrtFdx1nwV6e2UTsgvUf7mECatwSHq2kMay
+         VZEKhLzgYnX4aOmSm0ocWjW0fYOXO4chtOSGj493CqiY1cwyZgrgpFqYg3pevS0g558Z
+         PR7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796336948; x=1796941748;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2ufiospkU=;
-        b=rYdA2HXMKo5jnBm9R2FER9iyx0Gz3HL7XfaQk0VMr+RRorFInn4fPWHNrMi3clRzHG
-         ZJLorvJxtYgI4f91Vz8911XX/uH/hipSIXpZ+JMMFkLGLPnVKUxtrZbqxEV4C8VVdeuu
-         /hy/O6ztx9d72M132JJERgRikpb+Bwinm6PX8c8uS0q8xost29m8/bZlPMFYIJiwqXOL
-         16FLq2wEYDyrW+y//UALVpJoEAyAe0tboEEv4YNi9bV064m49Ox/ZVnKMp55yV/zdoI2
-         6BLbV3I+cCr2UTT0OC7tbhgVo2bdxGnytCXQRtf3IDKgT+Nt5iS8bsA/DQTnAfLm6zdd
-         BKFg==
-X-Forwarded-Encrypted: i=1; AL+hErGwi9lrJpIs3uKvzu9K6mBw+QBM3O9+i0wf9Y+nJHCXYGw+PgbH6fCsa9QpWpafjbtBnersE8PtKThHfsY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gjryZCk+D7sjySR1j2cmU+VIr3JlfjMHXRw7mEEwl5A9aGEdv
-	HNHT/XwH4NJh8uqBpoiqIxE2WFbtu9Jj3YKErUQFC4qby67whqkI9W7tQxm0KoX53RCjC7INNDk
-	wZG+vcUazAdekQvhhG7/QrkUX03RejLWWgu0FzS2sZCIwthOAfc9V4xReLOUsFSYZqL6cH/0yCh
-	0=
-X-Gm-Gg: AZFdTZeFcU7/Cr7rz8606us+pyPI7L9vclrJodWw7999+JulJu2F0xwdJAA4DyDajN6
-	MYMqzcTTg3mWNaB5dY7UliWgGPIa/6dNcPrdNfvDhmE30UHtb0NOBI2QYhirejN4pwxykB70/v+
-	0DqhTET45SNi4AlxtfMCnx3rQDGFh2DC8XeiX8IwedltuDrdU35s2EcWTT1fE5UghjuI++AGpSL
-	jPbnMSA2aZ6h51eklwbRLuqAyPAJWqHh+EvUbKZyQoxBUocpkXu9VH1GWSvbdfsc5SJKYoASeTz
-	XVW+f3v/e27RKPTdCZ5Ka8iPc69N+5V09nQckLUjqLTl8Dng1AXeWg5N+HQKBdoLgBrDtgP1q//
-	Fd2/xSv6hKzUGA/cq1kycpr97v/7aHkoyAsD3BqTFPpWzalN7G6osxg4WB766CegG8ETGa/wuvD
-	1ruFtteMf74Zt7QOEzyx/zTYwinPRLqhqeGQ2HKhxcWpclr2UgaMr+XKyShbtJ
-X-Received: by 2002:a17:903:40d1:b0:2f0:b599:8c98 with SMTP id d9443c01a7336-2f0b5998f1emr380925215ad.42.1796336948355;
-        Thu, 03 Dec 2026 14:29:08 -0800 (PST)
-X-Received: by 2002:a17:903:40d1:b0:2f0:b599:8c98 with SMTP id d9443c01a7336-2f0b5998f1emr380925065ad.42.1796336947838;
-        Thu, 03 Dec 2026 14:29:07 -0800 (PST)
-Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net. [67.168.198.145])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ef28sm1132245ad.74.2026.12.03.14.29.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 14:29:07 -0800 (PST)
-From: Rob Clark <robin.clark@oss.qualcomm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        linux-kernel@vger.kernel.org (open list)
-Subject: [RFT PATCH v2] drm/msm: Fix separate_gpu_kms for multi-gpu
-Date: Thu,  3 Dec 2026 14:28:58 -0800
-Message-ID: <20261203222900.28311-1-robin.clark@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796336994; x=1796941794;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SBSJAUI1e/4yqLAr7BKO87IybMSIAutkjMsHcAt3Dic=;
+        b=JuDjMD37evsk3KC2ObkD/gmSSGuPvyQo0SYhIJygyEqfwJQ/M/aQM2+sAoDYCmvS3K
+         AJxpkN0jmfqhDEdhWaq+QK1pRUP2P05zTOlI5VvGHqA+7KdTOOYuUPFhtovPPLBRbtAQ
+         hvoNQZkboJRcJQRuap8hAAaBStO3t2RVoVSSS3bd5qY0lTife2j02vs9MmnkqwvRFZYW
+         gr1BvFm/tDABDEkJeA7ISMbYS67Fe2Df25V4I1asynwcyj3Mek/c10fAzKXGQmbClAX+
+         J4niM3Rdn98BnvK8uFuDUKw/clti8p0ps9e5hR/zZvOzR/pIK8oBKHxWd+P8nMYAJWc8
+         0jbg==
+X-Forwarded-Encrypted: i=1; AL+hErHb9x/MViFS2Boan7YIcELlPIPuL49LTlQa0myOgjnd1UOJx59DQVp+hAmJAJMLvwnKA+sy6v8j3QthL7k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YdEBu4wQ3SU+SkwDJdDn2OyBk/UQL5G0/4K74sqIR9QIe/fAm
+	AjrMGljMtMy8Jz5WwiKhVBWa7e175QKpSrlrlyHLizhEoLw6Gz7ARtF9hKX4CWPUipgm4pOl2CE
+	+gisr4ZRv21q3jH9+9xnbCX6OzEg3LOk=
+X-Gm-Gg: AZFdTZcfeA7LAU4gheWmm/89jGDFt2fc0C1X0cNr6u41u5LdV0cfhkxw2kk98+NHJpB
+	ruQSOwezroN4nEDXRUeq0tRm6Zhboy2FKFzzZV0ObkQJh1oxj+MI8BcI1hZBbhGbCetSdzZc+o6
+	Z6Okp3kU2S15xK545sTMFUYG5hAnSfJWzV/4MPTuL37O2SFk3uuckfke1BnAKeFxzGFd7n3YgSE
+	BSQS55ZGZ2plGa0K3cCqU+TnjJlhKJ4IfyQg3TAc9S7JWflgam7dZnG20gbiedOCLG6oES9T5Pd
+	ZYu3fWuH+yjiXmFuLKYmX9VcFzn4tAB5k3CUcmlWyKcUyr+eGX7NZJyydcrsd8zNrDalW5FFD95
+	mqbPs7CjGeDJ/H5QZCXEgNhzOJ+Kh6jdqi3iJRFEBj1KZEIWZwhKAZBZ7fiqzdXHZaMuPFOL2tq
+	4MP/UwfX2qJNIQWHo=
+X-Received: by 2002:a05:6402:1941:b0:6bc:6bba:1e5b with SMTP id
+ 4fb4d7f45d1cf-6bcc0d6badfmr142019a12.17.1796336994124; Thu, 03 Dec 2026
+ 14:29:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,313 +105,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4OSBTYWx0ZWRfX75wF1gAUWdt0
- jewIwlYntZJBSVnOHJ5SWQvRjEHQuzAT6KsHguMuWWXAKqyhWhaex1vvfUFLl0+mWOXjrSimLUm
- wFpfZdjO7oUmqe9tiN15P42uzzoZ9kE=
-X-Authority-Analysis: v=2.4 cv=Z655j3RA c=1 sm=1 tr=0 ts=6b11ed35 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=BjBqa_MPbRxcjjDCQNoA:9 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: nee395THhEJfwKJS-pVlmyOxYDJB5LgC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4OSBTYWx0ZWRfX3WDzjchM0gPp
- NqpTntwl2KNRdxcD2Zs3HoOnk8oB39iNFrxyo9+9UfKFRuMDIcvwA2HQ6oClhtrfWgLdYc5QUzj
- 4z/Lvt8VBUr8/0bomlkyT+iYZGZvKIGTd4ITCzgN9L/6JLeqXMjv8iZl0v7nl4CqgG8VricC9DF
- LI+i2TGUL/SdUR7hqRvCntOzqnNI5zJIBf1XDCt77MByojr6WdAynTetg0F6LEn0jN2pWL3Rfkr
- PViFwW6GRf5RAhrH/ClgSvODue2ln4fvtjD0hMPV8EfPEibQyIxHgddWoTq5nBLZFgnDEgUbQBA
- jsHfzxg8Wy/4kFX3KSVkLX0aXMJROJuyp5T6NBO1TOGolvKvJYj7lNh+zet+XU6pJjLNPGytY/K
- 8SYcaTtyIYAnUtGNm62X8omqTYldRkbIVfXF+w+Ob88OrfPn0Wko1Dl3bB2a5n+SBK6t7z20r9r
- WNu5FFb2vxZ9HtS3Y/g==
-X-Proofpoint-GUID: nee395THhEJfwKJS-pVlmyOxYDJB5LgC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 clxscore=1015 suspectscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030089
+References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-7-koray.fra@gmail.com>
+ <CAOQ4uxj-fy+Js_03YGQdpgb=nje6K583wZC_wRgrEbwShPqEAA@mail.gmail.com> <DNBFX0TWI3EJ.11K0JQ9YMMN1T@gmail.com>
+In-Reply-To: <DNBFX0TWI3EJ.11K0JQ9YMMN1T@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 3 Dec 2026 23:29:43 +0100
+X-Gm-Features: Aa3M54pbxisTPwmpy2035Buz2I7JAmJXU132WkIiYWZ2ql5VAedUmq8KzvgdZfs
+Message-ID: <CAOQ4uxgRSEoRD97_KY2X0aoYRwnzE9r7xbr4b7TaodAnEQVbsQ@mail.gmail.com>
+Subject: Re: [PATCH v4 6/7] ntfs: support the fileattr API masks in ntfs_fileattr_get/set()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The auto mode was falling back to separate devices if the # of GPUs
-or # of displays was greater than 1.  Rework this so that we pair
-up displays and GPUs until we run out of one or the other, and then
-create standalone devices for anything remaining.
+On Thu, Dec 3, 2026 at 11:11=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> On Thu Dec 3, 2026 at 5:55 PM CET, Amir Goldstein wrote:
+> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com=
+> wrote:
+> >>
+> >> Add support for the new fileattr API with masks in ntfs_fileattr_get()
+> >> and ntfs_fileattr_set().
+> >>
+> >> To check for unsupported xflags, add fileattr_has_invalid_fsx_masks()
+> >> helper and use it in place of the previous checks in ntfs_fileattr_set=
+().
+> >>
+> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >> ---
+> >>  fs/ntfs/file.c           | 72 +++++++++++++++++++++++----------------=
+-
+> >>  include/linux/fileattr.h | 31 +++++++++++++++++
+> >>  2 files changed, 72 insertions(+), 31 deletions(-)
+> >>
+> >> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> >> index ca088e7d636b..44c025c7280a 100644
+> >> --- a/fs/ntfs/file.c
+> >> +++ b/fs/ntfs/file.c
+> >> @@ -150,6 +150,11 @@ int ntfs_file_release(struct inode *vi, struct fi=
+le *filp)
+> >>         return 0;
+> >>  }
+> >>
+> >> +#define NTFS_RO_XFLAGS (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT | \
+> >> +                       FS_XFLAG_CASEFOLD)
+> >> +#define NTFS_RW_XFLAGS (FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+> >> +                       FS_XFLAG_NOATIME | FS_XFLAG_NODUMP)
+> >
+> > I think you may have misunderstood or missed my comments about introduc=
+ing those
+> > in the prep patch, or maybe I missed your answer, so I will repeat it h=
+ere.
+> > Include the above and below in the prep patch...
+>
+> Ah, yeah, completely forgot about that.
+>
+> > #define NTFS_XFLAGS (NTFS_RO_XFLAGS | NTFS_RW_XFLAGS)
+> >
+> >> +
+> >>  /*
+> >>   * ntfs_fileattr_get - inode_operations::fileattr_get
+> >>   * @dentry: dentry to report the flags of
+> >> @@ -180,6 +185,9 @@ int ntfs_fileattr_get(struct dentry *dentry, struc=
+t file_kattr *fa)
+> >>                 xflags |=3D FS_XFLAG_CASEFOLD;
+> >>
+> >>         fileattr_fill_xflags(fa, xflags);
+> >> +       fa->fsx_xflags_ro_mask =3D NTFS_RO_XFLAGS;
+> >> +       fa->fsx_xflags_rw_mask =3D NTFS_RW_XFLAGS;
+> >> +       fa->has_masks =3D true;
+> >>         return 0;
+> >>  }
+> >>
+> >> @@ -207,65 +215,67 @@ int ntfs_fileattr_set(const struct mnt_idmap *id=
+map, struct dentry *dentry,
+> >>  {
+> >>         struct inode *vi =3D d_inode(dentry);
+> >>         struct ntfs_inode *ni =3D NTFS_I(vi);
+> >> -       u32 allowed =3D FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | FS_XFLA=
+G_NODUMP |
+> >> -                     FS_XFLAG_NOATIME;
+> >> -       u32 readonly =3D 0;
+> >> -       u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
+> >> -       unsigned int new_fl =3D 0;
+> >> -       bool forced_immutable;
+> >> +       u32 linuxflags =3D ni->linuxflags;
+> >> +       u32 rw_user_mask =3D fa->fsx_xflags_rw_mask;
+> >> +       unsigned int new_fl =3D 0, mask_fl =3D 0;
+> >> +       unsigned int new_linuxflags =3D 0, mask_linuxflags =3D 0;
+> >> +       bool forced_immutable =3D false;
+> >>         int err;
+> >>
+> >>         err =3D ntfs_emergency_state(ni->vol);
+> >>         if (err)
+> >>                 return err;
+> >>
+> >> -       if (fa->fsx_extsize || fa->fsx_cowextsize || fa->fsx_projid)
+> >> -               return -EOPNOTSUPP;
+> >> -
+> >> -       /* chattr passes the unchanged read-only flags back to us too.=
+ */
+> >> -       if (NInoCompressed(ni) || NInoWofCompressed(ni))
+> >> -               readonly |=3D FS_XFLAG_COMPR;
+> >> -       if (NInoEncrypted(ni))
+> >> -               readonly |=3D FS_XFLAG_ENCRYPT;
+> >> -       if ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_E=
+NCRYPT))
+> >> +       if (fileattr_has_invalid_fsx_masks(fa, NTFS_RW_XFLAGS, NTFS_RO=
+_XFLAGS))
+> >
+> > If has INVAL flag return EOPNOPSUPP? do you read how weird that sounds?
+>
+> Personally I find it fine lmao, but I can see what you mean.
+>
+> > Why not has_unsupported_?
+>
+> I did it with has_unsupported_ originally, but
+> fileattr_has_unsupported_fsx_masks() is a bit too long and I'd have had
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
----
- drivers/gpu/drm/msm/adreno/adreno_device.c |  4 +-
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c   |  9 ++-
- drivers/gpu/drm/msm/msm_drv.c              | 91 ++++++++++++++--------
- drivers/gpu/drm/msm/msm_drv.h              | 10 +--
- drivers/gpu/drm/msm/msm_mdss.c             |  9 ++-
- 5 files changed, 79 insertions(+), 44 deletions(-)
+Yes it's a mouthful. If you prefer shorter something like:
 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_device.c b/drivers/gpu/drm/msm/adreno/adreno_device.c
-index a3b2440a1a27..bf401dcceb30 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_device.c
-+++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
-@@ -272,7 +272,7 @@ static int adreno_probe(struct platform_device *pdev)
- {
- 	int ret;
- 
--	if (!msm_separate_gpu_kms_components())
-+	if (!msm_separate_gpu_kms_components(&pdev->dev, true))
- 		return component_add(&pdev->dev, &a3xx_ops);
- 
- 	if (!adreno_has_gpu(pdev->dev.of_node))
-@@ -292,7 +292,7 @@ static int adreno_probe(struct platform_device *pdev)
- static void adreno_remove(struct platform_device *pdev)
- {
- 	component_del(&pdev->dev, &a3xx_ops);
--	if (msm_separate_gpu_kms_components())
-+	if (msm_separate_gpu_kms_components(&pdev->dev, true))
- 		msm_gpu_remove(pdev);
- }
- 
-diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-index ad08a040982f..8bff3a075c79 100644
---- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-+++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-@@ -16,14 +16,19 @@
- #include "mdp4_kms.h"
- 
- static const struct of_device_id mdp4_dt_match[];
--int msm_count_mdp4(void)
-+int msm_count_mdp4(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, mdp4_dt_match) {
--		if (of_device_is_available(np))
-+		if (of_device_is_available(np)) {
- 			count++;
-+			if (target_np == np) {
-+				of_node_put(np);
-+				return count;
-+			}
-+		}
- 	}
- 
- 	return count;
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index cd59daa02bf9..f7a0d43cd06b 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -56,16 +56,15 @@ MODULE_PARM_DESC(modeset, "Use kernel modesetting [KMS] (1=on (default), 0=disab
- module_param(modeset, bool, 0600);
- 
- /*
-- * separate_gpu_kms (tristate):
-- *   -1 (default): decide automatically based on hardware topology. Split devices
-- *                 if there is more than one GPU or more than one display master.
-- *    0: force single DRM device (bind display + GPU)
-- *    1: force separate DRM devices
-+ * When not using separate gpu and kms devices, the display and gpu devices
-+ * are #'d, with the n'th gpu being paired off with the n'th display, until
-+ * we run out of gpu or display devices at which point any remaining devices
-+ * are stand-alone (ie. either gpu-only or display-only).
-  */
--static int separate_gpu_kms = -1;
-+static bool separate_gpu_kms = 0;
- MODULE_PARM_DESC(separate_gpu_kms,
--		 "Use separate DRM device for the GPU (-1=auto (default), 0=single DRM device, 1=separate DRM devices)");
--module_param(separate_gpu_kms, int, 0400);
-+		 "Use separate DRM device for the GPU (0=single DRM device per pair of GPU+DPU, 1=separate DRM devices)");
-+module_param(separate_gpu_kms, bool, 0400);
- 
- #ifdef CONFIG_TRANSPARENT_HUGEPAGE
- static bool transparent_hugepage = true;
-@@ -98,43 +97,53 @@ static inline bool msm_gpu_node_present(struct device_node *np)
- 	return np && of_device_is_available(np) && adreno_has_gpu(np);
- }
- 
--static int msm_count_gpus(void)
-+static int msm_count_gpus(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, msm_gpu_match) {
--		if (msm_gpu_node_present(np))
-+		if (msm_gpu_node_present(np)) {
- 			count++;
-+			if (target_np == np) {
-+				of_node_put(np);
-+				return count;
-+			}
-+		}
- 	}
- 
- 	return count;
- }
- 
--static bool msm_separate_gpu_kms_auto(void)
-+static int msm_display_idx(struct device *dev)
- {
--	int gpus = msm_count_gpus();
--	int display_subsystems = msm_count_mdss() + msm_count_mdp4();
-+	int disp_idx = msm_count_mdp4(dev->of_node);
- 
--	/* Single card if there is exactly one GPU and one display subsystem */
--	if (gpus == 1 && display_subsystems == 1)
--		return false;
-+	if (dev->parent)
-+		disp_idx += msm_count_mdss(dev->parent->of_node);
- 
--	return true;
-+	return disp_idx;
- }
- 
--bool msm_separate_gpu_kms_components(void)
-+bool msm_separate_gpu_kms_components(struct device *dev, bool is_gpu)
- {
--	if (msm_count_gpus() == 0)
-+	if (separate_gpu_kms)
- 		return true;
- 
--	switch (separate_gpu_kms) {
--	case 0:
--		return false;
--	case 1:
--		return true;
--	default:
--		return msm_separate_gpu_kms_auto();
-+	if (is_gpu) {
-+		int gpu_idx = msm_count_gpus(dev->of_node);
-+		int num_disp = msm_count_mdp4(NULL) + msm_count_mdss(NULL);
-+
-+		pr_err("%s: gpu: %u > %u\n", __func__, gpu_idx, num_disp);
-+
-+		return gpu_idx > num_disp;
-+	} else {
-+		int num_gpu = msm_count_gpus(NULL);
-+		int disp_idx = msm_display_idx(dev);
-+
-+		pr_err("%s: display: %u > %u\n", __func__, disp_idx, num_gpu);
-+
-+		return disp_idx > num_gpu;
- 	}
- }
- 
-@@ -1099,8 +1108,7 @@ static int add_gpu_components(struct device *dev,
- 			      struct device_node *gpu_np,
- 			      struct component_match **matchptr)
- {
--	struct device_node *np __free(device_node) = gpu_np ?
--		of_node_get(gpu_np) : of_find_matching_node(NULL, msm_gpu_match);
-+	struct device_node *np __free(device_node) = of_node_get(gpu_np);
- 
- 	if (!np || !msm_gpu_node_present(np))
- 		return 0;
-@@ -1121,7 +1129,7 @@ static int msm_drm_bind(struct device *dev)
- 
- 	if (!priv->kms_init)
- 		drv = &msm_gpu_driver;
--	else if (msm_separate_gpu_kms_components())
-+	else if (msm_separate_gpu_kms_components(dev, false))
- 		drv = &msm_kms_driver;
- 	else
- 		drv = &msm_driver;
-@@ -1164,10 +1172,27 @@ int msm_drv_probe(struct device *master_dev,
- 			return ret;
- 	}
- 
--	if (!kms_init || !msm_separate_gpu_kms_components()) {
--		ret = add_gpu_components(master_dev, gpu_np, &match);
--		if (ret)
--			return ret;
-+	if (!kms_init || !msm_separate_gpu_kms_components(master_dev, false)) {
-+		if (gpu_np) {
-+			ret = add_gpu_components(master_dev, gpu_np, &match);
-+			if (ret)
-+				return ret;
-+		} else {
-+			int disp_idx = msm_display_idx(master_dev);
-+			struct device_node *np;
-+
-+			/* If we are the display, try adding the matching gpu: */
-+			for_each_matching_node (np, msm_gpu_match) {
-+				if (disp_idx != msm_count_gpus(np))
-+					continue;
-+				ret = add_gpu_components(master_dev, np, &match);
-+				if (ret)
-+					return ret;
-+				pr_err("%s: matched: %s + %s\n", __func__,
-+					of_node_full_name(master_dev->of_node),
-+					of_node_full_name(np));
-+			}
-+		}
- 	}
- 
- 	/* on all devices that I am aware of, iommu's which can map
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index b65702ac0140..628eb9965704 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -394,11 +394,11 @@ static inline bool msm_dp_wide_bus_available(const struct msm_dp *dp_display)
- #ifdef CONFIG_DRM_MSM_MDP4
- void msm_mdp4_register(void);
- void msm_mdp4_unregister(void);
--int msm_count_mdp4(void);
-+int msm_count_mdp4(struct device_node *target_np);
- #else
- static inline void msm_mdp4_register(void) {}
- static inline void msm_mdp4_unregister(void) {}
--static inline int msm_count_mdp4(void) { return 0; }
-+static inline int msm_count_mdp4(struct device_node *target_np) { return 0; }
- #endif
- 
- #ifdef CONFIG_DRM_MSM_MDP5
-@@ -420,11 +420,11 @@ static inline void msm_dpu_unregister(void) {}
- #ifdef CONFIG_DRM_MSM_MDSS
- void msm_mdss_register(void);
- void msm_mdss_unregister(void);
--int msm_count_mdss(void);
-+int msm_count_mdss(struct device_node *target_np);
- #else
- static inline void msm_mdss_register(void) {}
- static inline void msm_mdss_unregister(void) {}
--static inline int msm_count_mdss(void) { return 0; }
-+static inline int msm_count_mdss(struct device_node *target_np) { return 0; }
- #endif
- 
- #ifdef CONFIG_DEBUG_FS
-@@ -539,6 +539,6 @@ void msm_kms_shutdown(struct platform_device *pdev);
- 
- bool msm_disp_drv_should_bind(struct device *dev, bool dpu_driver);
- 
--bool msm_separate_gpu_kms_components(void);
-+bool msm_separate_gpu_kms_components(struct device *dev, bool is_gpu);
- 
- #endif /* __MSM_DRV_H__ */
-diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
-index fb0261ae9c78..506ae31c5587 100644
---- a/drivers/gpu/drm/msm/msm_mdss.c
-+++ b/drivers/gpu/drm/msm/msm_mdss.c
-@@ -77,14 +77,19 @@ static int msm_mdss_parse_data_bus_icc_path(struct device *dev,
- 
- static const struct of_device_id mdss_dt_match[];
- 
--int msm_count_mdss(void)
-+int msm_count_mdss(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, mdss_dt_match) {
--		if (of_device_is_available(np))
-+		if (of_device_is_available(np)) {
- 			count++;
-+			if (target_np == np) {
-+				of_node_put(np);
-+				return count;
-+			}
-+		}
- 	}
- 
- 	return count;
--- 
-2.56.1
+  if (!fileattr_check_fsx_{flags,masks}
 
+Is also fine IMO.
+
+Thanks,
+Amir.
