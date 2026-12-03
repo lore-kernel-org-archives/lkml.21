@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290817;
-	b=eHUcUwq8nwoZIjrgXIIhrFJ0bHfT5OYieSi72wGphicb+n9XboUNf4KNJVGIP9M1P8tZ
-	 Pd1pMYUE97CJynNb7cmGFuRR3KP8WbkRYg3Hq9BcuZBaDVBdl0Ph6a8p9BjLuXj96V5Sj
-	 1VE37MJRskhJyEzf/GbC4wG30Hvqayyy/yWPnqWFB8oMvxVQus/9Prqzz5MKJNhVzBWI0
-	 JgpwBpbXpOVJ+dAezT7P6pCXfqos5JRzJsTyGl4eA6+FxxzMik9w31qbaPI2rm5uEfvlk
-	 8BpC8IcrAfYDoDQsMwuXHQybmGM/aEX7FQ4hUbwHhuRnQe2Pq8/KQn1apbG/UYJiFbQ==
+	t=1796290905;
+	b=3GCXwbR6xVmbXn6jh6/9iifeoXd3MA2QemJIhz1/sXftydVq6tuyVSFRmYjGh4bl3+4q
+	 McqFzQywbNB33mOGrHGuRGOPehS9Ic4v4nj+dsUQY/dgjCszon/e4xT8CcB4mzhNqcTv+
+	 RbOgbybIM45zcAEas8zsIVcABfME0gFGkO3Gx9ZaCOfaGxUjUdO0u/M+ECYL0kmkAd9h6
+	 OzsA+WmpZgsxs2E8uBVBpqSHINzvb/ay6JdK6YcLalzzc3NLTFfFFbBPZKYpZbJ0Hy9VX
+	 0KRf9aRSB6PIscXEUJMJbXPXxnjQobhQ+P+GYlAN/L7QkCUOgpQGHLMNdOIq+Y9TFmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290905;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+JXbsJz8zutJBBoi6nJj6LXYWdH7Lt10+uEHN7Dr4NA=;
-	b=pNygeKD/6x3Yh756idbSw6OrFg4bDeeB1qJ1hd37BtGUVd4Gswespyja1Hq49u1HNlwn
-	 cmooJ4P1q7hv/zj13q9Pys5SH75B0Q0Fze+Ay2zVxfMFnty3e9cGFG47iFz4r4AI+6XWJ
-	 jKLFhLywzZLgfnHHY27Zw1ZlXOFWC7iDzjGdeBQ7W69NcFxehFNy5skLRS7rCqtqkj/Dt
-	 XCUfRar0rAO9EqqabzYDOoOY/VYXDMyb8dBnaTTHXK0S98/DCkYuTVm6nkgJiBaqp9nxv
-	 y8JFW7Axhh/inYrqR87bRf3FYt14u9YuT3i7AHvoH2Df2S+nQuaUPjV9pb3LcU9QVJQ==
+	bh=E8yItthxEGpNKxO4V1u22xeKpjOW/FL7zCSi5I6vDPI=;
+	b=jsSzkfP9hwbqQl42uybycNtnDKcW6qzLwbPCbhni1yrkdgd5Ut+oghd2XnZktaR/+YRY
+	 ClP9MXwHFQOQTB71/Ofo+cWutJ9r2zdK7b0mNjY+Nw5a85ERCpy/mXRlAeGqrvdu/X2+o
+	 +pgC0oGJ9JwxDtPYSmdy7Ppn3uM3jTLwzU0k97PYEPf9ywV9WD5yWLa6EZgGwlJdoHZwD
+	 HSz+nfW8FMHGZGPJ3J89MWyUNSLRULgJfWsxYqGElIrnmmVr4VfA0b1gha3tim+bLXMZ1
+	 jEs3/uCaksjpDmzF8hJT43oAHG1vg7u5xqUwT1mMWH4fpo1vAHvxznqTdtyVIvdhKVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hdZt2KFy;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtTLCCgA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E63606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E63606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37602606A322;
+	Thu,  3 Dec 2026 09:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hdZt2KFy
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso11770605e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:40:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796290816; x=1796895616; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+JXbsJz8zutJBBoi6nJj6LXYWdH7Lt10+uEHN7Dr4NA=;
-        b=hdZt2KFyY13IkVtbOLXkEb7PlODGNL/UiV6lqj+xibC2Flz5E/R6xr2nOyDkktjIEH
-         FQkfR+9BIDw3hEwBk7ADVCeDCwLOJ/X9C178n1NAf6BH2fmd27msDWkXLA7kR0aPsk67
-         iLODyJX9ChE0EdPxBG2XpiN+Qe1ME2mWGH4/wbBHczOf+7B3G9267vhHG2q/zW/mhUEb
-         mc6cQHXh+WARcv1B0fRA4v8wdYfTVX1lcahafgEbGE5UDhRUwRuzF5QthyhslM6sP/+M
-         Gkvct9WhHLGtBYSfmJ9rKRzdUWmgGdlVxJz7PNg2lxp2PP8FErf0yKeHk4RjCQLjYRiG
-         Co2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796290816; x=1796895616;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+JXbsJz8zutJBBoi6nJj6LXYWdH7Lt10+uEHN7Dr4NA=;
-        b=R1q6SW14avujqDqYVi7kG3CIA2REUqVlRUkI01O1ChzQytbWmP7zZ6kD0Xeb/oNiPI
-         e1g/KRJEP7V3hISUd0juKWvEAywQL/taD0lnQYEaiU9cxju4MM40/iiwzFQEXnMw8vgF
-         /CUM/HTpP2YFNniZB5Thxzb8gzvUKDcveGWIajolAbMUD5F71dEE+zEO+aj5gQ/iMYVg
-         YJ/OUaWQ6fsFnVA6QDIHK4UZ8oj5wILj2pIgPLOkLVdRE03dVDsmhGVqP4a2yHeKpMhD
-         BRbqwrnaBv0jne4atwsPadhWGCeiAGs18RUWiIsLduOVT/zX2Qyh4brF+xG+hz+gauiN
-         ZKag==
-X-Forwarded-Encrypted: i=1; AL+hErFaFXlhBJj38Ix7qqO/3C1suasdiwJTQDmxP99HRVjg0dWmK+CMhtFB1f2WT/Js5Hi/AYVCI4nGy7wKhyQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cn5R3mqcfVY8BKqY0WweA7DW1q1vMbOcV+VOboqVSUIySZcn3
-	oGaFT1S/FB0g+tMmW5UtsW4Lvx1cHMSzaTYpPJlh+s9G7T1tPr7xYtLbnjnR6FPoZjQ=
-X-Gm-Gg: AZFdTZdsRFUAJTxQ10Ue0RoJWEnyH+iEVKtik5G0q9tRKsgrJCY+lvMGft28KuRpAUN
-	qF1MgrcpIbgPHg0revINepD7NLtKfkOMIwn0YUvmUcisNC4tvAiyD7t6qYi4TFHjrcSagQnGxkO
-	ZxK2ihzv4LkSRb87k8qM/LAgsRykshWF41p5cRrqhilO+IJvGKgEVg5/mDosSUTWNG1DjbMtlDA
-	ZjXhjjcZasT6fTnI23lmq1lfd0yYoTqaJ+jETnG9/5blRteGX9jXtII+KXsWbZVJXbehgiRevL4
-	lnrWQyDrH7TQuuvfPIx+Vvq3ZIhzKFTIIfrqo72aYzgIJSDoRuSAU9TE9dr0eGsPtFnsEJCZVu0
-	iG1c8Lx+3+vUI9T06RQ/RZp5BL3su58nm/N7/ea+3CF4qEhcTKJNYdOG6ij9FTEYYBY4kkjdqt6
-	c5aeLGbkxD/AgxxnwmNqcaRKJMS/kO1Oj8QclWDFMuEVcaHpLKv9lUISVPGHOmC3IwhMXJ5zy1K
-	C25p8OzYh1kRdai1k35APgZOUbprwYQrX+QX8dJodWwrm37b3+WhVqdn3u6jlYq8fA8PYHSwB8W
-	feu3VdnnGmCz6JUESkhzQ4pU0kbwCqTleYBxBdTqEZx0Lmms4/R17LZOaSi3W2zVYuWX4jNjKMW
-	q0QUA
-X-Received: by 2002:a7b:cb42:0:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbe2ec4eddmr11993775e9.2.1796290815881;
-        Thu, 03 Dec 2026 01:40:15 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005543esm66182145e9.5.2026.12.03.01.40.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:40:15 -0800 (PST)
-Message-ID: <46e0e7bc-a521-464c-83ed-5e119696064f@6wind.com>
-Date: Thu, 3 Dec 2026 10:40:14 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtTLCCgA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266E91F00893;
+	Thu,  3 Dec 2026 09:41:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290904;
+	bh=E8yItthxEGpNKxO4V1u22xeKpjOW/FL7zCSi5I6vDPI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GtTLCCgA5Bap2VqSoxAgNgnGD+u7MLqC5L0ycbU9NsxX/hqXRq4cKmXbxJ/DZqlYG
+	 I8/U2PNRr4k8yFdwfNAikW+TRQuiptWZRPc+IHz47LDyKhtohvEB1Pav5rrIl6saws
+	 XIb5K7hJqv7s4ZEo9KEFxSKDm96mKLHg0xfSgfch6yPEOnb0vMitSIXm6cIdC4MIes
+	 TOqw5Vx8VgrBLX3HEcrBG4McALLBeG5Xyg6bJapa+B31w6ryUX3Wt7bZqbNCe4WOg2
+	 5rY/dgrOnoY8NiCa7EPJuyg9KKI2pX2Vrik0S5L481lgPZpSwc+KEgw6y7m5zLcMge
+	 +vfkbWWro3OVg==
+Message-ID: <30fbd121-8ada-4619-bb61-08ded9af6268@kernel.org>
+Date: Thu, 3 Dec 2026 10:41:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,33 +52,123 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH ipsec v3 2/2] selftests: net: add a test for xfrm policy
- removal
-To: Ralf Lici <ralf@mandelbit.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1796200887.git.ralf@mandelbit.com>
- <1894c17e6f839d233000b58186131d442d3e9672.1796200887.git.ralf@mandelbit.com>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <1894c17e6f839d233000b58186131d442d3e9672.1796200887.git.ralf@mandelbit.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
+ Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-2-nysal@linux.ibm.com>
+ <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+ <20261202095747.0009eb79@pumpkin>
+ <2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+ <20261202175227.68aedaa6@pumpkin>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261202175227.68aedaa6@pumpkin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Check that a connected UDP socket
-that cached its route through an allow
-> policy stops sending in plaintext once that policy is deleted, deleted
-> by index, expires or is flushed.
-> 
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+
+Le 02/12/2026 à 18:52, David Laight a écrit :
+> On Wed, 2 Dec 2026 11:13:24 +0100
+> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+> 
+>> Le 02/12/2026 à 10:57, David Laight a écrit :
+>>> On Mon, 30 Nov 2026 18:58:11 +0100
+>>> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+>>>    
+>>>> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no
+>>>> direct hidden memory modification in the sequence.
+>>>
+>>> I found something horrid during testing:
+>>> The compiler (gcc) will spill the value of a memory operand to stack.
+>>> So:
+>>> long f(long *p)
+>>> {
+>>>       register long x asm("r3");
+>>>
+>>>       asm( "opcode %[x],%[p]" : [x] "=&r" (x) : [p] "m" (*p));
+>>>       return x;
+>>> }
+>>> compiles to:
+>>> f:
+>>>           ld 9,0(3)
+>>>           std 9,-16(1)
+>>>           ori 2,2,0
+>>>           opcode 3,-16(1)
+>>>           blr
+>>
+>> What 'opcode' is that ? Because powerpc is a RISC processor, there is no
+>> way ALU operation can operate on something else than registers.
+> 
+> A memory read would do.
+> I was playing around trying to get the compiler to generate addressing
+> modes that lq doesn't support.
+> The point is that the asm block isn't given a reference to the address
+> it expects.
+> It also means that the size of the variable has to be right.
+> If it can do the same for an output then asm blocks that try to do
+> atomic operations will do them on a copy.
+> 
+> Or consider (with -mno-altivec) this:
+> u128 f(int xx, u128 *p)
+> {
+>      register u128 x asm("r4");
+> 
+>      asm( "lq %[x],%[p]" : [x] "=&r" (x) : [p] "m" (*p));
+>      return x;
+> }
+> generates:
+> f:
+>          ld 9,0(4)
+>          ld 10,8(4)
+>          std 9,-16(1)
+>          std 10,-8(1)
+>          ori 2,2,0
+>          lq 4,-16(1)
+>          mr 3,4
+>          mr 4,5
+>          blr
+> 
+> A little contrived and the byte order is wrong but it is failing to
+> do the expected atomic read of the 128bit value.
+
+Looks like the "m" generates the copy.
+When you use "+m" it doesn't.
+By the way you should use "+Q" instead of "+m" I think.
+
+With:
+
+u128 f(int xx, u128 *p)
+{
+     register u128 x asm("r4");
+
+     asm volatile("lq %[x],%[mem]" : [x] "=&r" (x), [mem] "+Q" (*p));
+
+     return x;
+}
+
+I get
+
+0000000000005490 <f>:
+     5490:       78 23 89 7c     mr      r9,r4
+     5494:       00 00 89 e0     lq      r4,0(r9)
+     5498:       78 23 83 7c     mr      r3,r4
+     549c:       78 2b a4 7c     mr      r4,r5
+     54a0:       20 00 80 4e     blr
+
+Christophe
