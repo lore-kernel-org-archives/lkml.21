@@ -1,129 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307596;
-	b=ygXEfLJPYiYnpxJBNmur9IOOUdRXoQwNUX05GAm84tRi0f6o9vZ3SPBBG/KWcSnvJSwo
-	 ti0WXe/sPx2fNgH6BOvijeRetEsYBsWH45kx1ulZrBOM56EVTNpVKIkt5/z8+4StSy1Fm
-	 IBloqjqIpqqjfRHnisEIUK39o9LpydoqXjjblEwfAdwJ58z4mNMEhebgRWtYHsnl0M+I/
-	 XmB2H+O9S7+rqV5+sPYDd7dSGMi5lITTOHTkl1FaQ9l4gLtHtsY+50ZlFY0u7e/jDfAv2
-	 /G+tb9iFBDUyBidC6ndFrw81qZQD3SJ+hCuzJ5X1kpYl4Sg/upL2MehHFEl0rZ6sXSw==
+	t=1796307656;
+	b=d3quhODi0CL+IRR152e65JWvO0Mz6lUJk4inpCIaHJS25VH1XIjOBfxOka3vjtels5t9
+	 7F9TdVeDpUS8A+xgUkrFLiA1jvHoP9NV4fG6gu5BUTN5rbCCLixDXgn6L691dMR1lJKqf
+	 1rwrTYNODpgHa7sF5PAgYPDKa03zEXfUDw5QLa4enVCj2PwvEamLrgcfVBh9lOmoxEnow
+	 /Jvqa1dTdsA9NhlZXVLKkHEr9B0U95eFMqlQlFxNkGVJGl0WVrH4LBjzWfj1Ufg8kThpR
+	 UCJ/r7uj1Q0bze6oiwg6eKf/94GoBMgflNBTKDcSMXVh7KCk0f9/rpvCwsMKICmtUkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307596;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=W4Iq8qF6M9TnHyfoMOX7iDsUg5/iQWzbxKqjt5UR6Hs=;
-	b=ToRghofaqzvodq5XiOgZ4DxZ/BnnZDPqhq/Y0xUUewnqay+c0rj+gd5lucJXJtKcncd2
-	 dVVoT7b3O7DsVxnkHV3gVXkxJPpmTyxDo2yY7a6m7cJ5sZMdBEcM2JMfzGdfMnkMeLo0M
-	 KBBGmv9JYa+fuWJ4wHZuF4ijYiEbjS+hHtdv0M/LclfOuXVjTv1JU01xGzFpXBRCVoRma
-	 LS6mR0knS07TJvFl7I5HnTHbXWDZmrUa7T6zx1pLoPzgWoeNKuaBPBpOP+dfJsIBOHOE1
-	 MtHM8tOF/C2JeKAkDONzS38x2v1s+Wy+WFt399tBeT2QBShEWAg7lrljDDVMBBdrJfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iVUmzG6J2/rficyQtYSwxVGwhUZz3/UKxzR+2T2WCTA=;
+	b=gUf8RTqG+0w8+Elow703MXG1vvqgD9INBByKH6PNdQnN+M3lN2LfRoo7ZJYdtShLBJLU
+	 MkmF4Gl2O0jt+cUFewIvVpIMHnxLyi2/XyG13z5mrMHu2AH6V1gIbbIZmyN/dFlBQ1HT/
+	 2TILRN6PXzL8zQVVIycr2mjdAOylil7TX13kBuT0b+AV2pkkMbj7xW4MWPm0CVK4JTKaI
+	 yMupPFYgz5QzA8zZa25U3A8XH4AMQ9qtlu2rORm7WB6CoDSNQGT8ecaUvYAg/z4xuLgZ+
+	 T2YNovHjfl3we39SS1PnfvoazVU1cpRse6luhJqEJ2uuTgBTalyO07g6/vOnAmULpZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xc3kA6QN;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dOszJbo6;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hN/YWP/2";
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B14606A338
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40B14606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890D3606A336
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890D3606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xc3kA6QN;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dOszJbo6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796307594;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=W4Iq8qF6M9TnHyfoMOX7iDsUg5/iQWzbxKqjt5UR6Hs=;
-	b=Xc3kA6QNCCsTFQITHzarGHUdUbkMtPeMladRCx6Hz5Z+vQeuFDewbRbqH6S+02g3E4wlKg
-	ftvvd/InEzOLjYDJKienL8Wxatsg1BKVxQLkZf924NACxsbeoiJnAUUtz578yt3Ur3ITIv
-	mpkXFZFaDwxwEhINJfQxUfi3KGrAMZ4=
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
- [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-590-zjm9wajpNJ-3GurfuZiFyw-1; Thu, 3 Dec 2026 14:19:52 +0000
-X-MC-Unique: zjm9wajpNJ-3GurfuZiFyw-1
-X-Mimecast-MFC-AGG-ID: zjm9wajpNJ-3GurfuZiFyw_1796307591
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5246a2f3d9so84690066b.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:19:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hN/YWP/2
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48e3b22e971so7404620f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:20:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796307591; x=1796912391; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W4Iq8qF6M9TnHyfoMOX7iDsUg5/iQWzbxKqjt5UR6Hs=;
-        b=dOszJbo68adocrLzg6ZtuVARZ6ZmQWM69wJ4inc3qy6G7vYvIirmMuiVJKfS1II16R
-         q55c/2j/if/yN9hzORlJ9FfLfYM8Ou/8V8MujytAshZ89RlcQySo/pls2BEz66SSh81d
-         la2aj+hsYAPZYGXN754D+z01u/Aq+WveHGHDW1f4jAvmn1wfuuK3ooIO85u8KNvX8U6Y
-         owqJFUlyYQXUckMstUZiyR5lUmFVfpuycWPxmGwLhxch1KJL3UCKLVkDXst90QXQWYGA
-         pXjtFZNnaWnk4h9DeRdbqLWLTHxO5n9LPyDU3JuqjWs+pq9kXVal1yOYtxmrN9nuQ9pD
-         zLww==
+        d=gmail.com; s=20260707; t=1796307655; x=1796912455; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iVUmzG6J2/rficyQtYSwxVGwhUZz3/UKxzR+2T2WCTA=;
+        b=hN/YWP/2aP6TD4trG2ezi0HJiAY83OleXBAoq6oYipetlEiLzMbTN+t5BGBfIIFzr4
+         D07i/lwvBStMdREdTtHHlq2x5yzlIS5DfXFz6F+FKUJC+EH6TTWjh3IpBxDjndgIbTF2
+         3KTPBg8WhJFr2ZXTbFC3vvleslaqEHV9JSdOwOrmG2ocNNx44WwygJFZpBcNMyHAJ+J1
+         ZqdREjT+bhDgbMeKv8FvbDty8YCUZcgkYzFTjYdvrS4xYUomrIM3Ubyi9PxcUZ7jM2bW
+         9x/i9cnVckoWziQcDkkD21gP2ZAVOJXPiTw8eB5CmS0DJjvMXMNd8KJFwffRD2QVhcN3
+         l/gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307591; x=1796912391;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=W4Iq8qF6M9TnHyfoMOX7iDsUg5/iQWzbxKqjt5UR6Hs=;
-        b=PVBlKu/OxsTbGGA+XC9mK1ENqrdviMbgIl8wNpcFCx4leZOkaVoS7hAJOW7iUR85vA
-         LUMZWjHSuVMIaZ5LfRRozWW1bDHB/UvtqXrHfH4kYEC5LnPP+y8CkUqry1ij+yjyt6Vj
-         JWvWUBC8T8ueuWKSwh/8UOYA3wlpA0xwCFZwcRrhOnbYVKyCCNuLThhhYGZ2QvBZLZig
-         HjveqRvPybTvzdkEwjiHIs8CymOppat0UAsPq2OfLas05B+qbWf/j4yW/iHRcO6eaaOA
-         KneZWudTFO8aIhZ6rOu1xmqHOFKbG8aV16++ayHr9XASwt4HOrYoAEHx0aMOGI7OzmQs
-         HY5w==
-X-Forwarded-Encrypted: i=1; AL+hErGSyWrAGiv4t4nfmKjIXK4enxvbkjSVhTfyuaa5e9rAdIo1gOyGdCNXHHHztaSghsYjh76yzVRVdfagPO0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Gnm6aK4C4rodL/QR1OdcFqphxbgP7YlepecQJXiuMLD2Gtv7x
-	ykJXQma+pTNB1xgVgLMqi/mBn1UR4Qn9EDfonb4eX9xLh48ht0xiSPSnPSWIjm7GQce7wbZ0cI5
-	Z4mkQqIZ6kF5GZjZZxa4F1wxz5Y7BaneK8B3nMKk4YTvz7ovwQ0Dsvm4m0iP2mVxkam14XEYmXM
-	+WKG0=
-X-Gm-Gg: AZFdTZeWPxPS5MTQw2Vhp4sVAk+sFTYxgM9o7MhOZKKKWENnOzVY52Xe8nkFfJfyLTW
-	DW3n5FGrHQ/3aMrE85EEjAZWXXW8oquUwyp46ZNh7h+63hIsFuI81uOz9GE5pUg9oEo3buBRpO8
-	yXerAd/PhsUnwISsmQdMm+SqtZSuuR5errprXfjb4FPOaBdZGiOFk0vxZghrwxdRv+YuhAFa3LE
-	th85+GbbINg7EVp3JvH8clN5tsl7bFypvdW2UK9bQohVlGCpcuGafbZifTBQZGvQyzMGTI/6REl
-	zgJZC0Xo0FjDTklB7xu7/4hxh4hnuzAySKh3flub+L8gU5gvfUxwVHTfz85+7exGzQMBbX+kR6U
-	KTKBNpwkVtutt3ZCOd88tqjpkimR4k1Uj8fKtQy4LFy16/a25GHDJ4N73jvoP3GkVJNdSMZJ5bN
-	sDBg==
-X-Received: by 2002:a17:907:934c:b0:c51:282b:5489 with SMTP id a640c23a62f3a-c513a4aea3bmr3367616466b.3.1796307591239;
-        Thu, 03 Dec 2026 06:19:51 -0800 (PST)
-X-Received: by 2002:a17:907:934c:b0:c51:282b:5489 with SMTP id a640c23a62f3a-c513a4aea3bmr3367614966b.3.1796307590873;
-        Thu, 03 Dec 2026 06:19:50 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae66053sm1472484866b.19.2026.12.03.06.19.49
+        d=1e100.net; s=20260707; t=1796307655; x=1796912455;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iVUmzG6J2/rficyQtYSwxVGwhUZz3/UKxzR+2T2WCTA=;
+        b=Fwvu80kD0bSK+XbjiFiYzcKI8yYBPTPJ//md+pgp+qnVnBjpyhCRzoIhLC5wS4uCbm
+         BGnJ2oRJODhwvH3iDbJWtzJaEw3wqpuPdwJW9B5VuyNbqzL00HOuVEXRJ7sUTEL0gQpm
+         q1rnpYiLBOrp4VpxIxbGZc0iSfk3fW95VT6RaLTN5Of1S8qGywGXBXV6wKkbaJJyNnzH
+         rTAptd1YDzgwFr33RMusO6jImM7DuRqkZIjLixCiFVoW0hXMwlY317HbIogLH+ikxH2/
+         NTjt/DHQpQnLMu0JCJ/+mUybomly9cMrJH6U+OLSpznfPdQHyQyK23zTQ/0R5zEUtBXA
+         P90w==
+X-Forwarded-Encrypted: i=1; AL+hErHQb6i+mliwumfyoFZ+vaoF64210M5EoSEvZ6YNfmkvGisfvAIbAsmh4IUfL128FQ0I60koeus3YKahNnU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Qo/qRKMwe7oyhX/PSOmOcH/7ftX95CdPu2UqvqaE/pg/5SYPK
+	YIs+9atDzdDZue2vVqCsSkdO3wCJ1ijmlpZJzNVXjDWsA9wE1FUfXPG2
+X-Gm-Gg: AZFdTZeQUTFkm8/bsfvhN7uoCcgHLQBaM/sktxqFKMkDCyMdeC5QzFMosag6GyCaIY0
+	+0HRmBExlaytRTMD6C8oAGY5NOJZx0UUtQqUQnx9vdG4fGR8u4YS31GxdPrA8046wJ1dP6f+b7K
+	ygg+RkqDl3uB1t0TDCdq+FNzHXIApGTeGa+squx7yQyAapNahKbktqA7bxOofN/Bq8ufwMDgXHq
+	Pf1c/X5NZFsoGr/rIrJ4H+i0ik3A8MvZbRXPME4QdMX0K2LipCIu5L8WwzPQfRDgzzfnumpr5jB
+	p2KH7t43mISZeUtkp6gQD5teW+vm0QCxf23eZuYm04sXoQlZglbImRUS8XVFjwTQXlcquN3QcK/
+	m8hN8Ra3uEiSEGHXmhlh5sHOOkN4ou2JVL+VuTViYynORwNRhXWOS/HG/SSqa9CB+fUg2KJivJS
+	MplFNP8u6X/LhbRuhYG/zmSCFAQGGqmtUgFK2irRNU5GZIgIQfv5Bp0xVzYPrpkIWlzvrzJ3abK
+	lUXpw8YB22hA87AqTllep0giXReyqa7clC6LZGFkq0DD2xPF4Am/61RMiNSO72RxW4JS2zmtR2p
+X-Received: by 2002:a05:6000:4028:b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4abb3956374mr85794583f8f.42.1796307654747;
+        Thu, 03 Dec 2026 06:20:54 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm84106115f8f.51.2026.12.03.06.20.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:19:50 -0800 (PST)
-Message-ID: <8c22154d094f05c36e2907d16b3ef9931e406ecc.camel@redhat.com>
-Subject: Re: [PATCH] rv: Represent uninitialised and dying DA monitors
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Wen Yang <wen.yang@linux.dev>, linux-kernel@vger.kernel.org, Steven
- Rostedt	 <rostedt@goodmis.org>, Nam Cao <namcao@linutronix.de>, 
-	linux-trace-kernel@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-Date: Thu, 03 Dec 2026 15:19:49 +0100
-In-Reply-To: <085b03b4-ec33-4032-a50c-9774d4205d6e@linux.dev>
-References: <20261201073453.56226-2-gmonaco@redhat.com>
-	 <085b03b4-ec33-4032-a50c-9774d4205d6e@linux.dev>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+        Thu, 03 Dec 2026 06:20:54 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Thu, 3 Dec 2026 15:20:51 +0100
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 00/31] bpf: Attach kprobe multi link to
+ inlined functions
+Message-ID: <axF6w9jOkUL2IJD8@krava>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <DNAQ3Q8ARTHT.OWF2VDJ3X7T8@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,43 +103,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNAQ3Q8ARTHT.OWF2VDJ3X7T8@gmail.com>
 
-On Thu, 2026-12-03 at 02:15 +0800, Wen Yang wrote:
-> Hi Gabriele,
->=20
-> Thanks, this is exactly what we need.
-> We v9 series will rebase on top of it.
->=20
-> One question: started now guards the timer instead of monitoring, which
-> was published with release/acquire. Should it follow the same pattern?
->=20
-> =09...
-> =09smp_store_release(&da_mon->started, true);
-> =09return smp_load_acquire(&da_mon->started);
->=20
-> Reviewed-by: Wen Yang <wen.yang@linux.dev>
->=20
+On Thu, Dec 03, 2026 at 01:57:14AM +0000, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
+> > This patchset adds BPF_F_KPROBE_MULTI_INLINE flag that attaches also
+> > the inlined instances of the functions in the syms array. The
+> > instances are resolved from inline BTF (CONFIG_DEBUG_INFO_BTF_INLINE)
+> > of vmlinux and modules and each gets its own kprobe.
+> 
+> I like the idea. kprobes behind the kprobe multi link is the piece
+> that was missing.
+> But the lookup by name in the kernel is kinda heavy.
+> 
+> In Alan's RFC thread I leaned towards the kernel doing the whole thing.
+> The reason: kprobe multi could not attach to arbitrary IPs.
+> Patch 7 shows that it can. That changes the trade off.
+> 
+> Lets start with the mechanism only.
+> addrs[] takes any address that kprobes accept.
+> fprobe gets the ftrace locations. Every other address gets a kprobe.
+> Such addrs fail with -ENOENT in fprobe_init() today, so no need for
+> a flag.
+> User space reads vmlinux.inline from sysfs and passes the sites.
 
-Hi Wen,
+ok, makes sense, more comments below
 
-thanks for the review.
+> 
+> libbpf works this way already. It resolves "tcp_*" in user space and
+> passes addrs. In this series wildcards can't use inline (patch 19).
+> To match fully inlined functions libbpf has to read vmlinux.inline
+> anyway.
+> 
+>                      this series              addrs[]
+>   -----------------  -----------------------  -------------------------
+>   name -> sites      kernel, exact names      user space, wildcards too
+>   subset of sites    no                       yes
+>   vmlinux.inline     2nd copy, ~10 Mbytes,    mmap in user space
+>                      never freed
+>   cookie             per function             per site
+>   args               bpf_get_func_arg()       cookie -> arg spec, like
+>                                               usdt.bpf.h
+>   arch               x86-64                   any with kprobes
+>   link info          5 new fields             as is
+>   fdinfo             2 new lines              as is, %pS
+>   bpftool            new table, BTF lookup    print sym+off
+>   new flags          2                        0
+> 
+> Your use case from Alan's v2 thread works too: trace foo() only where
+> it is inlined in bar(). User space picks the sites.
+> 
+> Then there is no need for BTF parsing in the kernel, module_sect_addr(),
+> regs_get_dwarf_register(), inline_* in bpf_link_info, STRICT, etc.
+> Patches 2 and 3 stay.
+> 
+> If tracers show that the lookup has to be in the kernel we add it
+> on top of addrs[]. uapi doesn't go the other way.
 
-I'm still ruminating on this solution.
-Certainly we need release/acquire semantics here too.
+initially I thought that doing the lookup in user space might be a
+security concern for shirudo, but it's probably just more work for
+the loader, not a security risk
 
-I'm a bit in doubt with the other reader of started: ha_monitor_init_env()
+> 
+> What the diff doesn't do:
+> It is all or none. imo that's the right default.
+> It doesn't say which address kprobes refuse. The link_create log can
+> name it. A flag to skip such addresses can come later. link info shows
+> what is attached.
 
-Here I'm trying to fix another potential race that runs double initialisati=
-on by
-using the same started flag.
-I got paranoid about it, but I now believe that if there cannot be concurre=
-nt
-start events for the same monitors, this patch should solve that too.
+I think we need the skip flag. kprobes refuse some of the inlined
+sites (jump label, static call, bug table, NOKPROBE_SYMBOL, noinstr)
+and finding those in user space would need vmlinux and a copy of
+the kprobe checks, which seems too much
 
-That's already an assumption we have, though I probably need to make it mor=
-e
-explicit in a comment.
+I changed the bench test to print out the stats:
+ 
+  inlined instances             20695
+  attached                      19947
+  skipped, notrace function       563
+  skipped, refused by kprobes     185
 
-Thoughts?
+it's the worst case, normal attach with just a few functions would
+hit much less, but it's still inconvenient, because user space has
+to retry the attach for each address the log names
 
-Gabriele
+> It calls register_kprobes(). enable_kprobes() goes on top.
+
+ok
+
+> Two functions inlined at one address share one cookie.
+
+I think we can still allow same addresses having their own cookie,
+if we keep the cookie in the kprobe struct and pass it through the
+run context instead of looking it up by the address
+
+it's probably needed for the arg specs too, two inline functions
+on the same address would otherwise end up with the same spec
+
+thanks,
+jirka
