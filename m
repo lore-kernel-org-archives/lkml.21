@@ -1,109 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296996;
-	b=vQESAiCQF4elE0JAU1MRvvE92zVz/hfrJ3L5euHbRFDjtupRpSzxPdmFrylJw+eb76Tg
-	 +CSBW8RiqjM5hBG8xYUiK4DnheyvkTM8zG7cOuKoEfTap6iB1EL3PkzDg01JHTo4m4JwS
-	 h+5BmUGdHphayO1Ei6vVcWFMZ9UMLOzCAF0gNNyVA2EpEyGnc/rrV0uOBBqy+Ew3Rhwj/
-	 muhdJjflhMpTwBD7xpXMn/asOIn1ut56E+4waM7k+HjnJBG00xMho713UUFg9/15NAPne
-	 XJClT4GFU3YfsDJgFeqbSsgfr2mGkUKcOviQnukSUjvOVr9YH89g37CDjwCBsk/25Vg==
+	t=1796297004;
+	b=Ixxm1ePSLkW1p2EiZ3TiUGCoHkYeY+lqF74wkCto523tCZsfy0VK9C/pp0e2zu4ijDzk
+	 e0aJvw94OieP0ZnONfaq2fgErjGTiJ1j4Rv82KUuN4mqaELr3xMAVy2dryDnxL733K2L6
+	 Nz1+fiFACY0lmpHZuMpgM8o1fctclNfeJxoseXNKBwP/u3BPf9zY829u/OALvnN05Y1s1
+	 d8NmtRDemUYdU0//zWq0BUxQ2iK41rt5+jb77FhDMrFcGsxOI5PsZ31zfA395hHqG8OQW
+	 MoA/ceoSaczoxj9uSEE7e4yEIxgxpWdtZJoCDWKM4TiceDaOADdgASCn3ykkXUsRhxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296996;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=PaqEO3B0OEFRwQj43iZM4+jBjJMBzrfbjPr5J2pEEiA=;
-	b=aZRoM7FjAm0XU7uFJeRz+1pFgEDWhpjqcoNul5/DADRp1ytgTFtemKwJ9p9M8CRS5M1l
-	 YxypjkNE356oFbSaYzDOoFMnyYwVeKOuQD2DL/c4xtezMBJ/WRp0NJZtGXlopvYn0kaIw
-	 xPKduKDXEuDHYxBbSYDEg1n2thU6VDGlCp/MfNES7r2LbVRLwJ/qAGKpkDzFBltjR0o+L
-	 4x/zqe3CswiCXYvfIA5idVFjq1CeFq38t/Xz1jkn66FAwBbuGgimNDDu4mA8YvimK+OxZ
-	 kP93RoymfCVNXl8B1r4Sp4bkKq6ZTLFVCofwSlrytFhilkaR6oUIw5F4DGw7c+MsY3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297004;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8GgjJRxMW+xpF60JgNPK2Q1xdbCKS4FNikG/NM5Dd/M=;
+	b=lqwo7gdTzMeO9UUHvvR4VBy0qw2cnZfbaUSwLMpxqwltaiJF54PG1kJTeT46qWh4w3ju
+	 p6jTYA7tx2s//gmaT9tAfsXEPmsYICrhvoTptIraHpLJzYdZu3TtlIiMfSOLnwtHgUNJZ
+	 eQuDb0W/72G8JVFTN45tYC9Ia3cgsVP05P/kUcKbsyyPR2xQmCtFYn3X9v5L3MWjOI821
+	 LTBi6PiJJE7EArGskYDj15D/mO9+GMzR8zHohW2O8wGaPcYYdcHgS17YQpKQarnSJIL5H
+	 xV0atYjjoUrFuswcx67IEE53awMJ7KBY2HrZnSxOpIZ1PJfwZkWN9TsNDqneya4PHbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1wdkz3PH;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vw9FCepP;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1wdkz3PH;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vw9FCepP;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3IKBLPk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0ED606A330;
-	Thu,  3 Dec 2026 11:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A0ED606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A088606A332;
+	Thu,  3 Dec 2026 11:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1wdkz3PH;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vw9FCepP;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1wdkz3PH;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vw9FCepP
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 8821D20CAB;
-	Thu,  3 Dec 2026 11:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796296993; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PaqEO3B0OEFRwQj43iZM4+jBjJMBzrfbjPr5J2pEEiA=;
-	b=1wdkz3PHG79qV+pR884ANiewLE0X8mHdSE8V6yhJeb/yM0wsW5PYOB8ku9pfgOFW3dEHGD
-	gY2Kkq7FAv7u+U4qpS/7NllM7eUB4SGeMh2owL9kz0mX1v0WFYAPQIGIM+T+mjneo1SUH3
-	aDY1IdTTBzVtZB7/jiRSPu2xzjI4p0I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796296993;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PaqEO3B0OEFRwQj43iZM4+jBjJMBzrfbjPr5J2pEEiA=;
-	b=Vw9FCepPv3hYUAR54LnSshV7OswlsTg9Mzz6H7qE7qQwe0yTso7MoPzFHLoU8x6SZvqvVK
-	sKuej/+l9zsV/yBg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796296993; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PaqEO3B0OEFRwQj43iZM4+jBjJMBzrfbjPr5J2pEEiA=;
-	b=1wdkz3PHG79qV+pR884ANiewLE0X8mHdSE8V6yhJeb/yM0wsW5PYOB8ku9pfgOFW3dEHGD
-	gY2Kkq7FAv7u+U4qpS/7NllM7eUB4SGeMh2owL9kz0mX1v0WFYAPQIGIM+T+mjneo1SUH3
-	aDY1IdTTBzVtZB7/jiRSPu2xzjI4p0I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796296993;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PaqEO3B0OEFRwQj43iZM4+jBjJMBzrfbjPr5J2pEEiA=;
-	b=Vw9FCepPv3hYUAR54LnSshV7OswlsTg9Mzz6H7qE7qQwe0yTso7MoPzFHLoU8x6SZvqvVK
-	sKuej/+l9zsV/yBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3B0EA1348F;
-	Thu,  3 Dec 2026 11:23:13 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 0fPLBCFREWswWQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 11:23:13 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id BD71F8D816; Thu, 03 Dec 2026 12:23:12 +0100 (CET)
-Date: Thu, 3 Dec 2026 12:23:12 +0100
-From: Jan Kara <jack@suse.cz>
-To: Jiahao Xu <xujiahao@cmss.chinamobile.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Guikun Yang <yangguikun19@qq.com>
-Subject: Re: [PATCH] ext4: fix out-of-bounds read in ext4_inlinedir_to_tree()
-Message-ID: <b5ourxvmuqp3yt27gnnsd7wxsneaw5nehbqmhp3gcfxnkdphdy@nzanp7r35gkq>
-References: <tencent_4F47889D184C7FA2287DC2A33A52F3BE9F09@qq.com>
- <20261112091303.723243-1-xujiahao@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3IKBLPk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34841F0089C;
+	Thu,  3 Dec 2026 11:23:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796297003;
+	bh=8GgjJRxMW+xpF60JgNPK2Q1xdbCKS4FNikG/NM5Dd/M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y3IKBLPkZgl9FOC3muAjkfFzJeQ6xDHRE0C7d9v0PDj8Fjasp+cfbimdyPuCA9432
+	 xv6cBSZUEtjiI/lzoPwcn+/MkGdS6nBtupJvqK90B1HltGV9UYbFBKAG5WEzDU1IaW
+	 i+FEfPkxjyiZqoDVcQxjrYvdXX9TIfZDTPQqRamd+DO5t+MZSTedDi4P7eUmZp5W9O
+	 1N1+MLr3FaJrgxcsVUtk7HdfG4ADeMDqcdtC5adGN4r5HazQuXXgON14+VvMNabrVs
+	 4tHs38phErQyw4LSzt+1DYD0GId456fDXux2IdOi+5uDPonuo6D0H1r6DV23jOCcgs
+	 7FqmgIeEvwkuQ==
+Date: Thu, 3 Dec 2026 12:23:20 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Markus Probst <markus.probst@posteo.de>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
+	Christoph Niedermaier <cniedermaier@dh-electronics.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Lino Sanfilippo <l.sanfilippo@kunbus.com>, Hugo Villeneuve <hvilleneuve@dimonoff.com>
+Subject: Re: [PATCH 2/7] dt-bindings: serial: Add the line transceiver enable
+ GPIO
+Message-ID: <20261203-arrogant-finicky-impala-c4ee7b@quoll>
+References: <20261111-serial-transceiver-supply-v1-0-40bad0f912f2@vaisala.com>
+ <20261111-serial-transceiver-supply-v1-2-40bad0f912f2@vaisala.com>
+ <20261123-transparent-coucal-of-persistence-8cfbdd@quoll>
+ <9a659dc6-2ba0-4f97-86b4-ded8a48ac7e0@kernel.org>
+ <f00b7050-ac43-4c50-b702-575d37c26d7e@vaisala.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,146 +66,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261112091303.723243-1-xujiahao@cmss.chinamobile.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,qq.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org,qq.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,qq.com:email]
-X-Spam-Score: -11.30
+In-Reply-To: <f00b7050-ac43-4c50-b702-575d37c26d7e@vaisala.com>
 
-On Thu 12-11-26 09:13:03, Jiahao Xu wrote:
-> ext4_inlinedir_to_tree() reads the on-disk dirent hash trailer without
-> checking that it lies inside the inline directory payload:
+On Tue, Nov 24, 2026 at 08:48:04AM +0200, Tapio Reijonen wrote:
 > 
-> 	if (ext4_hash_in_dirent(dir)) {
-> 		hinfo->hash = EXT4_DIRENT_HASH(de);
-> 		hinfo->minor_hash = EXT4_DIRENT_MINOR_HASH(de);
-> 	}
 > 
-> EXT4_DIRENT_HASHES() derives the offset of the trailer from
-> de->name_len alone, so for an entry whose rec_len ends exactly at
-> inline_size the read starts past the kmalloc(inline_size) buffer that
-> holds the payload.  Listing such an image with getdents64() gives:
+> On 11/23/26 10:08, Krzysztof Kozlowski wrote:
+> > On 23/11/2026 09:03, Krzysztof Kozlowski wrote:
+> >> On Wed, Nov 11, 2026 at 12:28:01PM +0000, Tapio Reijonen wrote:
+> >>> A UART's line transceiver (RS-232, RS-485, an isolated or a
+> >>> multiprotocol part) is a dumb device with no node of its own, yet on
+> >>> many boards it is the largest consumer behind the port and can be
+> >>> switched off, through a shutdown input of the part or a switch in its
+> >>> supply. Device trees have no way to say so, and the transceiver stays
+> >>> powered for as long as the system is up, whether or not the port is
+> >>> open.
+> >>
+> >> To me transceiver is part of the UART device node, so this should be
+> >> handled by device schema. Commit msg lacks actual hardware names
+> >> justifying the change.
+> > 
+> > Feel free to reference at least two devices/schematics etc showing they
+> > have separate transceiver pin for that...
+> Thanks for the review. Boards that are already in the tree:
 > 
-> 	BUG: KASAN: slab-out-of-bounds in ext4_inlinedir_to_tree+0xb6c/0xc00
-> 	Read of size 4 at addr ffff8880052496bc by task init/1
-> 	...
-> 	The address is at offset 0x3c of a kmalloc(60) object
+> - Toradex Iris carrier board (Colibri modules). The published V2.0
+>   schematics show two MAX3243 RS-232 transceivers; FORCEOFF# of the
+>   first (UART_A) is on module pin SODIMM 102 and FORCEOFF# of the
+>   second (UART_B and UART_C) on SODIMM 104, each with a pull-up.
+>   arch/arm/boot/dts/nxp/imx/imx6dl-colibri-iris.dts has the pin groups
+>   uart1_forceoff and uart23_forceoff and two hogs that hold the lines
+>   high. The comment there says that to turn the transceiver off the
+>   hog has to be deleted and the GPIO handled in userspace.
+>   vf-colibri-iris.dtsi, imx6ull-colibri-iris.dtsi and
+>   imx7-colibri-iris.dtsi do the same.
 > 
-> A 12-byte entry only gets that far because __ext4_check_dir_entry()
-> classifies it as fake and then validates rec_len against
-> ext4_dir_rec_len(de->name_len, fake ? NULL : dir), a length that does
-> not account for the 8-byte trailer:
+> - Toradex Ixora carrier board (Apalis modules). In the published
+>   V1.2 schematics the transceiver for UART2 and UART3 is an
+>   SN65C3243 (a MAX3243 from V1.3 on), with FORCEOFF# on the signal
+>   UART2/3_RS232_FOFF#, module pin MXM3 180. That is the line
+>   imx6q-apalis-ixora-v1.2.dts hogs high, with the same kind of
+>   comment, and UART24-FORCEOFF in imx8-apalis-ixora-v1.2.dtsi.
 > 
-> 	else if (unlikely(rlen < ext4_dir_rec_len(de->name_len,
-> 							fake ? NULL : dir)))
+> - Sierra Wireless mangOH Green. In the DV4 schematic the RS-232
+>   transceiver of the console port (U700) has FORCEON and FORCEOFF on
+>   the signal RS232_Enable, which is output 15 of the SX1509 GPIO
+>   expander in qcom-mdm9615-wp8548-mangoh-green.dts. The vendor's
+>   developer guide lists it as "Enable/disable console port". The
+>   devicetree only names that output in a comment and leaves it
+>   unused, so the transceiver stays on through the board's pull-up.
 > 
-> is_fake_dir_entry() is true for a "."/".." name or for
-> file_type == EXT4_FT_DIR_CSUM (0xDE); the crafted entry in the report
-> uses the latter.  An ordinary entry with the same rec_len is rejected
-> by "rec_len is smaller than minimal" instead, because for it
-> ext4_dir_rec_len() does include the trailer.  Reaching the read also
-> needs ext4_hash_in_dirent(), i.e. S_CASEFOLD and S_ENCRYPTED on the
-> directory.
-> 
-> Guard the read where the entry is known to be a real one, right after
-> ext4_check_dir_entry() in the entry loop, by requiring that the entry
-> including its rounded trailer fits in the payload.  This is the same
-> bound ext4_check_dir_entry() enforces for non-fake entries, so no
-> well-formed entry is rejected, and it is the shape of c7e6b863d298
-> ("ext4: check dir entry fits before reading the hash trailer in
-> ext4_search_dir()") and 9333cc809f ("ext4: fix out-of-bounds read in
-> ext4_read_inline_dir()"), which fixed the lookup path and the plain
-> inline readdir path.
-> 
-> The check is deliberately not added to the shared
-> "if (ext4_hash_in_dirent(dir))" block in front of both reads.  That
-> block is also reached by the synthesized "." and ".." entries, for
-> which de points at the on-stack fake buffer instead of into dir_buf,
-> and whose fake.rec_len is ext4_dir_rec_len(name_len, NULL) = 12 while
-> the trailer bound is ext4_dir_rec_len(name_len, dir) = 20.  A bound
-> written as "rec_len does not cover the trailer" fires on the first loop
-> iteration, and a bound against dir_buf + inline_size compares unrelated
-> addresses.  Either way ext4_inlinedir_to_tree() would return 0 for
-> every casefolded and encrypted inline directory, and ext4_dx_readdir()
-> takes a 0 return as end-of-directory, so getdents64() would silently
-> report the directory as empty.
-> 
-> Only this read is guarded here.  The hash of the synthesized entries
-> above is taken from uninitialized stack bytes, which is a separate
-> issue, and the remaining trailer readers that bypass
-> ext4_check_dir_entry() are left for their own fixes.
-> 
-> Fixes: 471fbbea7ff7 ("ext4: handle casefolding with encryption")
-> Reported-by: Guikun Yang <yangguikun19@qq.com>
-> Closes: https://lore.kernel.org/all/tencent_4F47889D184C7FA2287DC2A33A52F3BE9F09@qq.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jiahao Xu <xujiahao@cmss.chinamobile.com>
 
-Thanks for the patch. One comment below:
+Please capture pieces of above - device names and pins, not more than 2-3
+sentences - in the commit msg.
 
-> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-> index ceee69a66..a48db32f9 100644
-> --- a/fs/ext4/inline.c
-> +++ b/fs/ext4/inline.c
-> @@ -1342,6 +1342,18 @@ int ext4_inlinedir_to_tree(struct file *dir_file,
->  				ret = count;
->  				goto out;
->  			}
-> +			/*
-> +			 * ext4_check_dir_entry() accepts an entry it treats as
-> +			 * fake (file_type == EXT4_FT_DIR_CSUM, or "."/"..")
-> +			 * without room for the hash trailer, so make sure the
-> +			 * trailer is inside the inline payload.
-> +			 */
-> +			if (ext4_hash_in_dirent(dir) &&
-> +			    (char *)de + ext4_dir_rec_len(de->name_len, dir) >
-> +			    (char *)dir_buf + inline_size) {
-> +				ret = count;
-> +				goto out;
-> +			}
 
-Hum, I think we rather need to tighten up the checks
-__ext4_check_dir_entry() makes to not accept fake entries where we don't
-expect them. There are other places (e.g. dx_make_map()) that will crash
-the same way because ext4_check_dir_entry() will unexpectedly accept entry
-without a hash. So __ext4_check_dir_entry() should validate that checksum
-entry (EXT4_FT_DIR_CSUM) is at the end of block (not inline space), . and
-.. entries are at appropriate offsets in the first block of a directory.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-								Honza
+Best regards,
+Krzysztof
 
->  		}
->  
->  		if (ext4_hash_in_dirent(dir)) {
-> -- 
-> 2.43.0
-> 
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
