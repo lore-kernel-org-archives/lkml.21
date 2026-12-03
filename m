@@ -1,73 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796305726;
-	b=Vca7nDNYa8g6l3lUbpKoSili01N/3tU2NBtYej2iaKOnKbvsHUaH7dvxOZbQYoDwt553
-	 wZxY8/CX4th4ASP4oAj4uivmYX9QmZcXGiRVn4NR8pApXSyhm+Yci+sAoJ9pLsNClSRLR
-	 mIDd7hfHt/9vKnX1ymhsZmfLPGsDvxsOK0QB0mGjf2Wtn31iUruKd6NSako5zw1jKPczD
-	 o/uzGll1F5DWq4zJCAm9G7Gn/5JvRveBul48s+1f0BSpREu/pS/qWzKKvj+7q0ymmnTd9
-	 RNvKZo605LfRrSC/00F0wsY0iOxKJXUPoI4EbHxfwkNbGfaM7c1EYK+oMp80BuTZzlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305726;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=Qu/2rPRpIDjaM002FbLH6mHwlpQKG4Q+3QsOCKzEVWc=;
-	b=PGSL4fMAEXlkS6S3er+W200wFMgRXFFYQLOpTz3nRPqfVBZwECHOcdb83TPDiLGZAcvC
-	 cRSxW37aVweDIsUdcANTfM7MxsPW5F6AkJOmGorpFy4lIr5in2W/yVXQ1wDRlceVPKYlJ
-	 UILNZmGJVoVlAaWZw5BJ/rOB24ncCLnzobuaKtiVYfUXTfYI5YJ9sOcTkXxpnizDGF5qX
-	 eReJnW8xJxtsyhoOHVaULaVW75J+YoBZSietcAeWcC1lPjglvNl5jGqz2xAdZVzNqnN49
-	 euZ6VKlk2R9CZF1DclH6MVgYKM++QLyppwVV3IEfTr6Uo2GD7yuZvIGmPVcLdWJrRVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=QzQNI1YE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796305749;
+	b=LN/V2fHZKAKVfhdO4jVnxPexEokA/2Seio3RnS63pqCpeCm0ZQ8oPtSFE+tSi+ou0SDr
+	 lMRAjhRXQ2bolknDbE3r8GbtgBLL8uLMGNiWcJLjk/uxHZD5TG9B+qiqqnmNPnv5lyVWH
+	 lgwQ4zN6FTA+3Co/0kSBBJ/P+4z6WsTH+UiOGyC6ZHIwmnm42EhFvGIvMGoB0Nzpy2Hhq
+	 k9x5orDLjTddtFZNNP2Wgti/LcYUN0s2E2wm3Ds8TFK1eOnfwEY0JbxuCSpJEFx5LC7u+
+	 1YVqq/ehwwjGvsFHRnG+iEYyIiF9u3YqWpcRO3yXw0TX4wY41bM3kXZ+LqKHPv0K4iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305749;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
+	b=ec7xz7KjriQgUQIWZJXMSjs7P58Lj98OtVazoynPdifaaCXz6eordTYpUnvLDd7jmjeJ
+	 WaJZkEmarvAWwkOnIZAmJMHoP7LpXhma5INNDfrTPCGBo7EQ/ZEEc/miBt/xHX9NJHCZl
+	 0mEUnvzUUTdAQp2LAUR0dHnk4V9ccrZUy4OJjmM5BGbMXPmfRw49BI6ELjFlQ1a2F+lt1
+	 O/WlEQU+X5n8HzO/h8swBfy8PxYtMD6rgqPYNItog6hHKZZTieCLCqzYysN2ls2OK8VDK
+	 cmiQIPPRXu+hhxLgTqPCiBwCBBZMfrddt5j0fA9RyFeeQLnVEyYDMdD2IC0MqOStHbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jm9O9U6V;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4C9606A322;
-	Thu,  3 Dec 2026 13:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BB8606A687
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:49:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BB8606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=QzQNI1YE
-ARC-Seal: i=1; a=rsa-sha256; t=1796305712; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=PJEZD2x+H5vdnNrRgXskvKbkcUX7bv5pbwv2mguj1NfpmLTU4bU8zJhEStxmPw62Wx5oLRL4EJAB8jUhKvipxWsPXwXdJM3/wtUhsmXm8QDyAYham+A2y3YIfqJvJ3VBTMCttvTTAvFOCgHrJPwZ3pb2nsEmw1iJTHM8ge8Gk38=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796305712; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Qu/2rPRpIDjaM002FbLH6mHwlpQKG4Q+3QsOCKzEVWc=; 
-	b=KagiaFH6QGu6zpf5Vp4qv19FheW0e6qjPEpCsqYDDj4P5I3euM9mx/+tDtkaMk/ZYTT6xbvZc2Nbv6kvKR/ji7i2AdAhLM5EDLD4JR0zUbiPxbarzXNz/2ti2WvYstikYIEtmup273uz/jk82eMuhNgsdou+uri/INrJQbw61l0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=QzQNI1YEe1nQayVypCdkO9G/3bvCTVc5V12uWQNMx+hYKvzlj5lx9sS7SWga4AOppA6OMfPQFtmGPVDMP/EdlrHKXXhVixUWdoCYK2cpZRr8YkYnkY88kg+4XZ9rGETSVo7Bpr31LuHZojuRh6250QxIIHSpRudi6pbNVzOh+bgskvBcstQ0xrOE450UTHQQzNlNNR+HQUzpbm+vkEreH0MWC4KiziyQ4R0LBMc+tM+YuBMJzpsySYooimCRvi4n7WHIfsn6teAZuY7Ga04DD/iG+/g8jTBpFGVL0E5UCLrUj8iUV1mYwtX5Os1pUchqOcLYDKBr1aiwcQSNX2xx7w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Qu/2rPRpIDjaM002FbLH6mHwlpQKG4Q+3QsOCKzEVWc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796305710349726.1324425672292;
-	Thu, 3 Dec 2026 05:48:30 -0800 (PST)
-Message-ID: <963145252959e5a490e99b6f9229dd21abb31aa7.camel@rong.moe>
-Subject: Re: [PATCH] platform/x86: ideapad-laptop: Do not warn if KBLC
- reports no backlight
-From: Rong Zhang <i@rong.moe>
-To: Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Punnay Sharma <punnaysharma805@gmail.com>, Artem <temmi556@mail.ru>, 
- Arnav Kapoor <kapoorarnav43@gmail.com>, Mark Pearson
- <mpearson-lenovo@squebb.ca>, Hans de Goede	 <hansg@kernel.org>, Ike Panhc
- <ikepanhc@gmail.com>, "Derek J. Clark"	 <derekjohn.clark@gmail.com>, Stuart
- Hayhurst <stuart.a.hayhurst@gmail.com>, 
-	platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-In-Reply-To: <00a57def60bd172cb2f3a90ade1b1a34bacb95c5.camel@rong.moe>
-References: <20261107140700.16036-1-punnaysharma805@gmail.com>
-		  <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>
-		  <CANw-i3kPwm=Evpp8EZJCs4ckUu9v+hbeg6UxKnUZg9DWUnYZ9g@mail.gmail.com>
-		 <bf894bacb95bbae42d96892a34783302bab5cc9b.camel@rong.moe>
-		 <5c787d5d-ae91-a98d-e742-c0e51258e9dd@linux.intel.com>
-	 <00a57def60bd172cb2f3a90ade1b1a34bacb95c5.camel@rong.moe>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 21:43:23 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jm9O9U6V
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso6398504f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:49:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796305747; x=1796910547; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
+        b=jm9O9U6VTatsVAkJiI+WbB70lzPEv6/o6rksbpNnZR4zZpo8Zan1tWiKqjPzDBnUE2
+         FS2oHmKbabcey3mCEUbxYG1CqhJQEJ/BUNc4W0hoyCk/MFaUnBtQprZfw1ul4KO/Esa+
+         BeRVzLkU6Yo85pXtBGDa9arZl028fU/jOnAFtDPcTk20sU8rW+HbWs9OlOhXXrnK0WEf
+         P18Lh38V715BmCSXADNMOPJYMXGbCmmdW4UcOZpQVit0w5gstnSrM93ijm6VKNHXR5Uq
+         +N9etZh0oxo0GvZycdpWOPWih7/GJbj0Fqe9ICBsT3QqBjUC2rkrsGVhnghjeHzpZmAb
+         27tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796305747; x=1796910547;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
+        b=mr9P+65rbfo6gGJbKc8F6iBB22jLunQFWPcwZKCR4Nk1j16Ej7+oLmBFTCzDj/+YPi
+         28NQC2yMIIeQqITvvtX7rlfjl0I2YHUBpfHiHl41EhwbPJcNgQ3E7y86Ydp+jkeNxtGG
+         ouNLtQj3/rkgO3cI7Ow4jlPOrJ07Fmwoch1bphNQtDkUPPsdJ8r0t1pPKtveEtv32Nr0
+         ncBNRqLVtKT8bV2W1u95XZ++kV76XhcbCfzZ+d6bDU7FT9cusm5azN8xsd1k9mj7P26U
+         ZixL3oc9gXMJiIWpzkhlZ+RJXpW2a+eZemkZwyJxhyzlx8LPLi6LwKq/tYKi/wCE4kj/
+         dlDw==
+X-Forwarded-Encrypted: i=1; AL+hErHV1Tk88sMWu/GWO8d4Ic/JEJSd081bx/ioQ5EWhKsbsihZZN3aQMb65buLPr9xBJCh2FUrh4KMg7JIRWk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DQ1JuPsxPAv+HS36QinNtch+Gtz+rahLJaDMhKVEwFQPH/HpA
+	Yg5uyf9tPqGwLyaK/DD/UBB2zekdsllDuzZr/jFPUOrnT+O5A/pwtkkq
+X-Gm-Gg: AZFdTZcwMCeF56cdEbDpqeuhAUj8SUZlHYX6f8xNtbb+Ahpgc1gMbUCMtSRChN1CaxK
+	PNZ3KkF7T7chsSkIZF9cdTniEP9vpYp+o+BO1cqJhBb3HgzWzyPV6fMfUNkKvkmzQfQ2PJ7PXTl
+	st/S/vRJihhWu7LqIAxlBvu6VCmPQfJ0DRuPTGXTlSsBonLlcrmZXgc1yEeq9++rXgDgxPTmVxg
+	qwFgyeU1OafQ33LPIXzMijKJHICoUipf9cqD03fMBeSnn5+xamSkUX/7DeRElzp5oy4oaaLiG6T
+	iBc2ReUUWSxe/GU9kgscfGsB0pdJmZ0qHo3/8Wf5eBLkalr+ZRswL4RJ55Mq8Uhz1ajNcC8ua0M
+	8Xa+B8J/jh2hK6VV5lBLMsPFPwoP48Yx0h6xtj7CiT0EkRA1Fcl3GnXXAm1rdhJtUWBAc7S8ARd
+	iVbgIEKLYxZ6Rv2yA+8VsTgTpV+ZTo9OdaF1+TuBgkFdhSyivXmnXyte4NotsU7WvjJlWQsvwXA
+	N1se+sRbcHWK+VmW4/JlEwPQSh/zujcTcCbg77TkPhoruZaL1XkvL+d6DcE0tiVGyqE+gHwJyTg
+	JbCRqceWYdZ//fj+GoVoiGR02ZG7KE05bFUDs0GZZ3zmadBe9raXx7ydYTOQ4AsnrYdVQi8vUJv
+	KiwM+5QeZDmiL4EdnY159Yi/nMafavgzlEwstb2/AMiTCCBig1WEUJc3KXFT64SZKI/KwMh7Qpf
+	R6wCTXba65K+iDOazzf/bNLzdpHhejdFyPIAoVaSoZ05XRu1TsilEfer5Skpk8+QJHKnMT1TZ0W
+	DTiklNcf1OWyyP2RkvN4Z9Rs/DRdkts9Dj1oMfv
+X-Received: by 2002:a05:6000:2406:b0:4af:e519:ccd1 with SMTP id ffacd0b85a97d-4afe519ced4mr82547607f8f.49.1796305746906;
+        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
+Received: from px13.tail3a7e86.ts.net (91-201-160-62.ip4.as24916.net. [91.201.160.62])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm86640669f8f.8.2026.12.03.05.49.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
+From: Lee Mann <leepaulmann@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	linux-sound@vger.kernel.org
+Cc: Baojun Xu <baojun.xu@ti.com>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Niranjan H Y <niranjan.hy@ti.com>,
+	Waldemar Hamm <waldemarhamm@gmail.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	regressions@lists.linux.dev,
+	Antoine Monnet <antoine@montane.tech>,
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
+Date: Thu,  3 Dec 2026 13:48:57 +0000
+Message-ID: <20261203134857.11614-1-leepaulmann@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,149 +108,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi All,
+Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
+check") removed the per-amp channel mask from tas_sdw_hw_params(), on
+the basis that the channel is selected by the SDCA init table from
+ACPI DisCo.
 
-On Thu, 2026-12-03 at 21:23 +0800, Rong Zhang wrote:
-> Hi Ilpo,
->=20
-> On Thu, 2026-12-03 at 15:02 +0200, Ilpo J=C3=A4rvinen wrote:
-> > On Thu, 3 Dec 2026, Rong Zhang wrote:
-> >=20
-> > > Hi Punnay, Ilpo,
-> > >=20
-> > > On Tue, 2026-12-01 at 19:30 +0530, Punnay Sharma wrote:
-> > > > On Tue, 1 Dec 2026 at 18:33, Ilpo J=C3=A4rvinen
-> > > > <ilpo.jarvinen@linux.intel.com> wrote:
-> > > >=20
-> > > > > Hi all,
-> > > > >=20
-> > > > > Given what Punnay says above about BIT(0) and what Arnav's device=
- reports
-> > > > > [1], does the BIT(0) have anything to do with the backlight type?=
-=C2=A0
-> > > > >=20
-> > >=20
-> > > We don't know. While we believe it's safe to assume that (KBLC(whatev=
-er)
-> > > & BIT(0)) =3D=3D 0 implies a stubbed KBLC method, the opposite case s=
-eems
-> > > more complicated.
-> > >=20
-> > > Basically BIT(0) is always 1 on devices implement the method (i.e., n=
-ot
-> > > stubbed), so by stripping it (>> 1) we got:
-> > >=20
-> > > 0 - unknown (none?)
-> > > 1 - unknown (off, on?)
-> > > 2 - off, low, high
-> > > 3 - off, low, high, auto
-> > >=20
-> > > While it's quite natural to make the assumptions in the parentheses,
-> > > firmware is usually unnatural.
-> >=20
-> > We don't need that derivation for case 1 for deciding if BIT(0) counts =
-or=20
-> > not? And we do have some evidence on what case 0 means.
-> >=20
-> > I'm not asking guessing the remaining case 1 is but how to solve the bo=
-th=20
-> > reported issues when it comes to the warning in what looks most logical=
-=20
-> > way given the existing, known cases.
->=20
-> Hmm, I think I understand your words better now.
->=20
-> For this cycle, I will submit a patch to=C2=A0extract the really meaningf=
-ul
-> type value, drop KBD_BL_TRISTATE_TYPE and KBD_BL_TRISTATE_AUTO_TYPE in
-> favor of KBD_BL_TRISTATE and KBD_BL_TRISTATE_AUTO, and refine the warning
-> message. This should also supersede Arnav's patch.
+That only holds when the SmartAmp function is parsed. On the ASUS
+ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
+declares the function type without a DisCo constant, so
+sdca_parse_function() fails, sa_func_data stays NULL and the init
+table is never written. Both amps keep ClusterIndex 0x01 from
+tas2783_init_seq and, with the full playback mask, the right speaker
+is silent.
 
-I just check a random DSDT dump collected online, and it seems that
-BIT(0) actually means "successful".
+Restore the split for that case only: when sa_func_data is NULL and
+the link has one amp per channel, give each amp a single channel from
+its machine-assigned prefix, as before f42fbd560cd8, and set ch_count
+to match the mask. Links with more amps than channels, such as the
+four-amp tas2783_2_adr boards, keep the full mask: there the split
+pushes amps 3 and 4 past the two-channel payload. Platforms where the
+init table is applied are unchanged.
 
-I will refine the exec_kblc() helper function to take the advantage of
-it, too.
+Tested on the PX13 on v7.3.7 with the v7.4-rc5 driver plus this patch,
+speaker-test -c2 -t wav: left and right correct.
 
-Thanks,
-Rong
+Fixes: f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status check")
+Closes: https://lore.kernel.org/all/20261107212552.10990-1-leepaulmann@gmail.com/
+Link: https://github.com/thesofproject/linux/issues/6037
+Assisted-by: LLM
+Signed-off-by: Lee Mann <leepaulmann@gmail.com>
+---
+v2:
+ - only split when the link has two amps (Mark: four-amp tas2783_2_adr;
+   Waldemar Hamm's report from a four-amp HP board shows amps 3/4
+   silent with the split and correct stereo with the full mask)
+ - set stream_config.ch_count to 1 to match the mask (Mark). On AMD it
+   only sizes the port slot reservation (offsets come from the mask);
+   the generic allocator used by Intel doesn't read it.
 
->=20
-> Punnay, if you are not in a hurry to fix the false positive warning on
-> your device, let's wait until the next cycle to see if we can get some
-> more information. By then if we don't get any useful information, you can
-> mute the warning for the 0 case above with a quirk table entry for
-> ThinkBook 16 G6+ IMH.
->=20
-> Thanks,
-> Rong
->=20
-> >=20
-> > --=20
-> >  i.
-> >=20
-> > > > > If not,
-> > > > > why are we using that bit while reporting an error about unknown =
-backlight
-> > > > > type?
-> > > > >=20
-> > > > > [1] https://lore.kernel.org/all/20261126073107.765676-1-kapoorarn=
-av43@gmail.com/
-> > > >=20
-> > > > Hi all,
-> > > >=20
-> > > > So, to answer Ilpo's question: on my LOQ 15IRX10 the answer is No, =
-KBLC sets
-> > > > BIT(0) first (RETD |=3D One) and only then checks the command, so e=
-very
-> > > > result has BIT(0) set and the actual data sits in the bits above it=
-,
-> > > > like 0x5 -> 2 (KBD_BL_TRISTATE), 0x7 -> 3 (KBD_BL_TRISTATE_AUTO) an=
-d
-> > > > 0x1 -> 0, and the brightness read already drops BIT(0) with
-> > > > FIELD_GET(KBD_BL_GET_BRIGHTNESS, value), it's only the type check t=
-hat
-> > > > uses it
-> > > >=20
-> > > > Arnav's V14 G2 ITL is a bit different though, as his patch says its
-> > > > type query always returns Zero, so BIT(0) is just clear there
-> > > >=20
-> > > > so I thought of a v2 where the type check looks at BIT(0) and gets =
-the
-> > > > type from the bits above this, but I need your guidance on it
-> > > >=20
-> > > > btw the ThinkBook question from bug 221198 is still open
-> > >=20
-> > > Yeah, that's the exact reason why this is still pending. AFAIK the
-> > > reported device (ThinkBook 16 G6+ IMH) comes with keyboard backlight,=
- see
-> > > https://www.notebookcheck-cn.com/Lenovo-ThinkBook-16-G6-IMH.859769.0.=
-html
-> > >=20
-> > >=20
-> > > According to the Chinese manual on Lenovo's website, this model also =
-has
-> > > an ambient light sensor, which is not even optional, see
-> > > https://iknow.lenovo.com.cn/detail/419589
-> > >=20
-> > > Based on the information, even if we finally should treat
-> > > KBLC(KBD_BL_QUERY_TYPE) =3D=3D 1 as no KBLC control, a quirk table en=
-try
-> > > would still be required to work around ThinkBook 16 G6+ IMH.
-> > >=20
-> > > So my suggestion is to take Arnav's patch (KBLC(KBD_BL_QUERY_TYPE) =
-=3D=3D 0)
-> > > this cycle and defer the KBLC(KBD_BL_QUERY_TYPE) =3D=3D 1 case until =
-the next
-> > > cycle to see if we can get more information.
-> > >=20
-> > > Thanks,
-> > > Rong
-> > >=20
-> > > >=20
-> > > > Thanks,
-> > > > Punnay
-> > >=20
+Baojun, could you check v2 on your two-amp boards? I expect them to
+log "Found Smart Amp function", in which case nothing changes there.
+
+v1: https://lore.kernel.org/all/?q=s%3A%22restore+the+stereo+split%22
+
+AI note: written with Claude Code; I reviewed, built and tested it.
+
+ sound/soc/codecs/tas2783-sdw.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
+index 3f21700..76280f6 100644
+--- a/sound/soc/codecs/tas2783-sdw.c
++++ b/sound/soc/codecs/tas2783-sdw.c
+@@ -995,6 +995,30 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
+ 	snd_sdw_params_to_config(substream, params,
+ 				 &stream_config, &port_config);
+ 
++	/*
++	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
++	 * init table that selects each amp's channel is never written and both
++	 * amps keep the ClusterIndex from tas2783_init_seq, so with the full
++	 * mask from snd_sdw_params_to_config() the pair renders one channel.
++	 * With one amp per channel, give each amp its own channel, keyed off
++	 * the machine-assigned prefix (tas2783-1 left, tas2783-2 right).
++	 * Links with more amps than channels keep the full mask, as do
++	 * platforms where the init table selects the channel.
++	 */
++	if (!tas_dev->sa_func_data &&
++	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
++	    params_channels(params) == 2 &&
++	    snd_soc_substream_to_rtd(substream)->dai_link->num_codecs == 2 &&
++	    component->name_prefix) {
++		const char *idx_str = strrchr(component->name_prefix, '-');
++		unsigned long idx;
++
++		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx) {
++			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
++			stream_config.ch_count = 1;
++		}
++	}
++
+ 	/* port 1 for playback */
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+ 		port_config.num = 1;
+-- 
+2.56.1
+
