@@ -1,111 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796315201;
-	b=T/B6VySf/m8mO5Tis6bJ+DXGp8Jq8wHrDWTJqItU2w+CHdnQYMHq5TXneJeyz4DRT4fA
-	 fEaQ8iCwkqH8/vcB4+NIRo0AfKO0+nShz1Z9vbWOriEI04GXfbkESh42ElBQWtM44WwAk
-	 yWR3W2aDNxGHs/xAG8/sGSHiHR7fL0d6S9ynfnDKeCuANDH2jL8k9gEU+cEIzALGUCZ/I
-	 vBE5PM4arZrDjhBNpHk4SFQ1MniwGx2TK8jOEkalhDgAdGl8Gayhop1tsZm0rJHoAdtFC
-	 RdSXXnH9TrmNkHmJd8KNs7fY5ZBM7+j6Rnh6EkDDembTNjJDnUUbEKHRfbUj/NB32zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315201;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=G9pY7nA9EUY1SD6ykJudfsftobH2FJ+lzs0UpWOCVSk=;
-	b=Oroidfb4xdcF81+3xwzRZjjC7k/ZQV0YjpzXQ5QOlT1BfGrAxBcoD7xXJtDy9G9ca3VI
-	 V5aAxynyb3FPvWnR8SMK+WQfznZrxfHfF4VZwfmVBEYkMlEXsvJ3bWc6fqUBKJlE97I9M
-	 QrPv1mdz4PmXBHmfBnP/jupIPkHYdiSCA1EbHktfjkq2tV0otyecIkUpZxVq1O5AW5dNi
-	 zAVnlAGZQxrlxI2JCVkP38gvwmYO4C+pvKJ9hDOD8N3gFMCFhnkg86pydUsfMVqTed/aF
-	 8iOTF+yOi53ZLPhGC0w/TBbWGmJ1za/uzVa3/4PijPGl0ddlC5rl3Mx8WhZXXof3myQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=V7kY9fHA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.49
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011049.outbound.protection.outlook.com [40.93.194.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796315199;
+	b=2U+7g7UknFH7+RfMjDHWPXX47XG6zSyOUHdaHJ85JqwSZTR1bv0/8w64HUBfzawBwCyn
+	 /xAcF/oZ0QV3yqVzl/tyUf9kaEoVBP2D/eYQzeeujgyLvvAMVvoA9NmbpF5SsYZjWfp11
+	 8LYuge6cCCeAQj5fjPp0d/PNpTng5PJWgp3NWw9cN7hc5wOGmpdZ4ZfijRiK9v/ZcT+Vc
+	 bRu/M2fr0JMkFfYzT6KRWAEmlrqKLpZFuxgjETBX84QU416sE4YBxJCVDlZO77mzGT38d
+	 CqfzdZGKVyr7GZ+YXaZpw6NVJQHHgzCj43iCPFet/yxQrNdP1Bmhht3uQ0wVY4hH49A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315199;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=+V49upMGjRWy7WXINhjdDpgdKxz6nxwYKpu3XH0f03o=;
+	b=UBiNE6I+k8kP/v3AdSrHveBZ8hmXi0B30xSUoJlVTkFTjHbNByKkajxU/g0WLFsYJJIP
+	 3n5JbH4sqm2uOO1XWmQaegHXoTONBqNU6jfea1Bttq0CA1rNMrO03fSYVboSjffz35E/u
+	 YSxmCGf0/WVj3O7AGW7RYqcRzGBGrQMZT1Q+38YRZnj7yST2KcgHdV+eKnz/m/ysxjJnS
+	 RYdrLDv73sRWf0udcRBimpMkAXiKDZC3WMo9p6fNEbTrjoEzUKHfIUWAut/+zgXKnl/SS
+	 S2FUKhmvOC9l4Sc579iGfMzhDVg6GLZ+6TONqQD8+1d17z42W+WfSpK6dYNrRdNw8Ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nAmQx8ig;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADB1606A336;
-	Thu,  3 Dec 2026 16:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ADB1606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00021606A32C;
+	Thu,  3 Dec 2026 16:26:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00021606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=V7kY9fHA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nXtuYy8Z/4EUzz2JBEYAOecdRk4VQ+g571WGmwDeT/RJQSwcH1AZB0jjPndEW9lsrcCtHqYm0tp9QZ/GO82XRlT573t19CVJZeVRyAx/RCfNb7BbXbUuBwyqvST9vHVgRXiI+SwQ2RlYP8g3aRCpaX5P3KPUheETq9MOsXQE13EQ5QzaPlQJfrd+T7KdvoDsOC4pAeVsa65BcnMhVXeGw8qJfr3dtcXWKV4vTau35t4Tuh9Dg8gbP7QLXRS1KI/0fkAYyKCnTCbVnlume56eOcNS4jttrBnHoLSY3Ym0czGAqamX+h569iAoFgCQ8hsrr4yEIAJH/BaxaaEwGRDu8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G9pY7nA9EUY1SD6ykJudfsftobH2FJ+lzs0UpWOCVSk=;
- b=QkjhtmdlUedXS/NV2U05c+OKGOJ2sO1JCN5twO/ranYXJtiuKbtCcXaU1/rmxgTwaLZu0M4XlIa2Yfj792dlzKZ+gOZMC5VnTR5aCvlcq5yimOTNhZJKBuQAwKBzALCSPFpQT3dHFtwh7XdJjGPOYHQrn6HT8i0K1RI7p12JICY45TmCB4Elv2yUh8CEnF6iFgQab4zTQMGVP85Vu+bBxm+CF/2N0tcIIn1L6NhgTScx64PMvuKrbAdnKWoDw6ExA7hQFXx83yVb92XYCWTmX9zGYp8hN7/zn8XQUBjM4FoxXzO8jo+SH7vMWddMCsvqMy4ZngAajDYdKXdzJmVtyA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G9pY7nA9EUY1SD6ykJudfsftobH2FJ+lzs0UpWOCVSk=;
- b=V7kY9fHAzRPWXD/AnWD2qb7Ipk2izGwzPSJ7zipgyiFNhuB+HpyoIIqHdXYOVH4eiODq88ffYnFuUZGE3uw3EGK/tmlQOtPbAouUfILguigBEcfW9iKi+Bv2IZ7beoDsAS+7rlhVlrD7inWV74tEXMosYbZcpAGGLrmKTQoFDTZru4OsTFzn+7UJ87hUF4GDSyLtYs1NrLvou4lxBVxUOQ6hRHwuPgcPmoe/QAdzxoRasM6g7I6ziruggMQW9r10rb2DjcHleSAabqv+6MPwidpJ6fwZil208bQfu9U7p5XKBcgSnjNjxwIWjDISo8ny2zX8ymY5RwWmZSQcfbtlMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
- by SA1PR12MB7344.namprd12.prod.outlook.com (2603:10b6:806:2b7::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 16:26:35 +0000
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 16:26:35 +0000
-Message-ID: <30de192f-8bc5-421f-9dd8-c1054a13575d@nvidia.com>
-Date: Thu, 3 Dec 2026 11:26:25 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-To: Gary Guo <gary@garyguo.net>, Danilo Krummrich <dakr@kernel.org>
-Cc: acourbot@nvidia.com, kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
- nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org,
- Zhi Wang <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com,
- yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com,
- airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
- boqun.feng@gmail.com, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com,
- aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
- linux-kernel@vger.kernel.org, zhiwang@kernel.org, boqun@kernel.org,
- daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev,
- jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org,
- "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
- <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
- <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
-Content-Language: en-US
-From: Simon Song <xinmengs@nvidia.com>
-In-Reply-To: <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SJ0PR05CA0088.namprd05.prod.outlook.com
- (2603:10b6:a03:332::33) To CY5PR12MB6549.namprd12.prod.outlook.com
- (2603:10b6:930:43::6)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nAmQx8ig
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B3FoXxo2954897;
+	Thu, 3 Dec 2026 08:26:10 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=+V49upMGjRW
+	y7WXINhjdDpgdKxz6nxwYKpu3XH0f03o=; b=nAmQx8iga6K3Hv9Obmf/K9+ibGq
+	qf/mrJ31YSrS56jG1L9CqfkMvzXtDcpn/L8GRtF/Rb+o+SRpRGQBz9qKLd1uYjqh
+	mAnPVmWRm/WKsKIX/jj4RfC6Vez49HtYnWGu0PcfNekqsfuttpEUBAYWlVnbzc9C
+	dB+4VDzHmV91MB1KLP0HfwdqJ64qKBwzdLKSPfiXXIc4zRuqZvx0e/iAR81QHant
+	dgtmXOCQMHvOw2Wxrte4G7EsCP8oHbhhMPOWWTRwsRTuKmI7cRuMrkIcquKXUBqG
+	YAcvjm2PImW61akkM/1JhGCHsqxFGgtWUxNmJTk2jpkpmNnls71RSXWg8lQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jawr7vqfb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 03 Dec 2026 08:26:10 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
+ 2026 16:25:56 +0000
+Date: Thu, 3 Dec 2026 08:25:56 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <jrmmhm.kernel@eldare.de>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>,
+        "Michael S. Tsirkin"
+	<mst@redhat.com>,
+        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
+	<mhal@rbox.co>,
+        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
+        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
+ to read
+Message-ID: <axGYFHiXNu7+T7gR@devvm29614.prn0.facebook.com>
+References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+ <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
+ <179628461880.7.9850109758188110811.1829254461@eldare.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,268 +90,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|SA1PR12MB7344:EE_
-X-MS-Office365-Filtering-Correlation-Id: e2182c6a-e3fa-4c81-5af3-08df515a3281
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|376014|366016|1800799024|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261021121427099003|11063799006|4143699003|56012099006|10067099003|261009223027099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	UpBJJBvFzd31KOxoluE1CcSdSGIX+l4ooc9JzlfkgJuLbME963c4J8iFokWdpppctGCAreT38Z616uSIdVHrJXi0l+1PnE/8moJvQ+3xpFyhwMPDBNvDCNGi0iSOSLcrdU8ZVJhGniEVi1NfDZ7G3xd/JLNx40tGo+AZLbN9RI+3yyLB3DtdbIKCzsJG0uaHliYA5Cr0LawMBNJDL79PKaVYiD75oM6laWix3nkNSYBvgnjz9jqExSze8EVCpnCrO+miEhJAgASPepP5kn1ZiKO/HJynl0Q/P62rfobQuL1+wbmlAOTFmqGcKl4MXkoLXl1XtKz/H2oqFRefmJjRvejak0GFKt4uj4lI5qIgkPN1BLYOvs/2zM8yOND4oC4w4jWvylDtjiAtSBcPf/ZP8a9amX6gsm44bANO1eufcXGGi+gqQK/v03yRm/Q5/Jl9l8NXCuuaA3B5Ygz+CripXnwElf3gFBL9ELG6mHtNCRS/08A5mCgxYJld/JZQgT9NUweA0yF6VIzrppchYbtdiWurZjC9mGkuo9OAz1esMS6N5hRZNaMcsc9j3Ocjj9XRZf9FNWAs0AYrFA0rbI3Kw9kJnd01TwVJq7/JFuqZMbAT/ZLx3zMhccntTmlQX89GiXERkAsRBm5wTX3llUf7mkU9bJwt55IgDmgmhn9pIg8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(366016)(1800799024)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021121427099003)(11063799006)(4143699003)(56012099006)(10067099003)(261009223027099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cFM0K3pDZnV4NHUrRUZLemNtckhrRWZ4V3RURW9HY0pIckxmTnNRc3VVS2s0?=
- =?utf-8?B?SVN3Nk8rWGVyanU3ejd3RVNQT24ydEVaSGZNSGFSWnJBVXd3SllMcVFuL05I?=
- =?utf-8?B?Y3A1dXZGS1BsZW9Hd2dqeTljUWxzWmF0cGV4eU9UUHpKYnI4bTdoOTBJSGpK?=
- =?utf-8?B?OFlzS3JuWDNwU2VVVXdaNEhYaHF0SG9pKzZMenMzUmZxSzFKTmVETEo1dktV?=
- =?utf-8?B?clhDQUdpd083eG9PL0NtR0k0aElYS0JtOHkwYllkZzV0dGxUVlBWdnBSZDNM?=
- =?utf-8?B?NzYwcGhWOUptU0RiUjdnOHFvTXBlaCtKcEZBQUpDVnQxYTFadjhKS3h6NEJz?=
- =?utf-8?B?TSs5L1NwakdVdEtYUTg0L05sK0x1QW01WkFaU2NuaEl1dGl5ZFVjRlVDV0U2?=
- =?utf-8?B?QzRVTU1WYm5NSjU5akdTMGxSdjlMKzNOM0hKTE1VMk0xK3prc3FUdkdGZlRI?=
- =?utf-8?B?WmFNVmJha1BVZjRTZmh4N3BXc1dGdUNodlY4LzRxN1BUckc0L1paN0NHckRP?=
- =?utf-8?B?Mi92TDQrQW5GQ0pKMmI0T3NUZ2FZMUZrdjdibVZ1YlgzZWlSWDI2NTlOb0Yr?=
- =?utf-8?B?VTAvOGNyem5QUGdDUUJ6YWhpSnUwalcrY3NiR1ZKdnZRdXdyZ25lZWlMTlox?=
- =?utf-8?B?K0xkWFgrVks0UERqckRvSTliNkVmT2drMkNaeVlMeC9jZlVFdEdDaU1YR0Vm?=
- =?utf-8?B?WGdXUTN2ai9waWNCYWNaRHdWcGdOcUd4OXRzN2ZwWDl1RDBsNi9rc0VuQ2dT?=
- =?utf-8?B?QzYzSE42TUFEc01NN2FXelRJQmo4UzFOUlJBS3pqNW84NTlpQWJZaG9nWk1F?=
- =?utf-8?B?NFVCbkI4MnFjRElaQ0tWRkNCV2ZIRW1QWlEzdW0zSmpqNVJmeUo0a3R2Y0Qr?=
- =?utf-8?B?RUNtWCttajVXclBGSFNtOUl6ai9oSzdObVdDY0Z2SWpjbUN5TTA0M01XR3FZ?=
- =?utf-8?B?ejBTL1ZqUFEwVm5jWndBVXBUNXplTEFPK2xjaHNpRkE4aCt5Y3EvQUEydzlw?=
- =?utf-8?B?akJuN01YaCszRk9YSHJINXk0N0dQOFZENkw1c2tjdFFTNzUyckhManRxSVpQ?=
- =?utf-8?B?RUNqUEVScHkwbndFK1hYQzBRTjBvYmpwOTcvUlNPdkZ5MVhJVkRZZXhNZ2Rk?=
- =?utf-8?B?ZDlIWkQ4Zi9oUkdqdkYvQU9yMkJCRktVTkFwQkUrdllyZ3B3aGl3TnN3cWkv?=
- =?utf-8?B?QVhsWVp3MVdySVRJNlk1aVVoa3Z6czc2ZWwrOUI3bW5QcVBGTi80dkw2c1F6?=
- =?utf-8?B?dFVXbml5cVBKSnFUaUNPa2FrU0YyWWM2UGRpSnpnUGhsZm1kQW9pYjNNWkts?=
- =?utf-8?B?ek0wWTFuVWJuUVcrT1l6TEFJYWFQS3pObHQwck45TkJtcjdHMFhCSERTWnNq?=
- =?utf-8?B?NUhXaFpJOXVSV2FvVDkyaTlGYjI5L2VyWkg2VnlneGl5am12Q1VtNzR3czIy?=
- =?utf-8?B?M3NRb0RZWVhUdWY3QUwwbTR4WUZvL0lzRGlSTGVJWFVFdFdsay9NVEZhRmNP?=
- =?utf-8?B?VEd1QzFla3NwMFBUQnAzbWQ4aElRUWdqOTN0S3VwY1F1T25YandlTEozcE0y?=
- =?utf-8?B?TC9mei9lYjNaRFczNFoydG5ObFlxbG5uYWc5N2FORkgrWEpGSjJkNkhZNHpD?=
- =?utf-8?B?ZUE0TG5oZUs0UmFTZGpWMUdCd1NpdTJyWHZMR09EdGc0T2JraE8va3gzWVIx?=
- =?utf-8?B?QUtDVGJDdFk4am9oZUVldjRNbkkyR3ZoTTBOYWw5SXpSM1NrWFJaRGVOUkZU?=
- =?utf-8?B?VHZWTW16VHdyenQ1VkpNMmNpQ0N3YUNib241VHJaQ29KRUx2Q2M5VGFaTUkr?=
- =?utf-8?B?K1pjN0dRTHorb2dHMGRmaitBYTc0REJ2UjdyQnF6cGtUNDlHTHFFd3VYOUNL?=
- =?utf-8?B?b0c5UkNCa0IxNWtWOFB4TkJCR2VCNlpIL1lQZ0Z3dkZiL2Jkc2RjV0Q2THdD?=
- =?utf-8?B?RTJUL3RQUWVReitmMHhMeG9aenBMdDdlV0RpRDZDQldhajZBdkZNc0NERHp1?=
- =?utf-8?B?eDlEQzgrL1k5K2IySGFRNml6TXp6Qjl4OWZGK0ZKTzhxU1lYOE05Y2JvMnBD?=
- =?utf-8?B?R1A2Q3NHMGFDT1ZEZG15aDQvdHk1TEdYRXd1bWF6M1ZiMlBxeURCeVRaU3B2?=
- =?utf-8?B?TCtPMEtBa1hhR1g1Q1VPYVF5RGpGOVgrL3hBNHBVQkw2eUhLclFRLzlWL1gv?=
- =?utf-8?B?QU5ER21BN0ZWZkgyaEI1Vi9pZmd1ajVYeTdFbkgwdXFmMHNRckJxN2tRQ3J5?=
- =?utf-8?B?NDBSSWhXOFlDMytLL0IrcDV3UW5wSGpiU3VibDVNcGx5WFBuc2NNVHVUdkc5?=
- =?utf-8?B?WDNUcVNSWGluNk01RnVDY1ZZNXh3WVRMYjIwa3BONEF3WnpOVVNzdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e2182c6a-e3fa-4c81-5af3-08df515a3281
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:26:34.8573
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: q5/ppJUd0U1Gf4cUJi9wMT7qfi7Ykpoc8L/PVNjPSee2xEuQio9m0Ej+dFKbxEb9qAwFpJWYKAudTz8Mn1cVrQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7344
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <179628461880.7.9850109758188110811.1829254461@eldare.de>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfX2OT6KLEgDeIE
+ /pPRT4muN7466kfs1KRCGkRfO7NzSEWP+iLXtwxkEo6DwnJnaL3nCjyD0D4ZBsOF34fkIESE0SU
+ Cx94Q5trKU/kVhIf16wUdIa12sPQktM=
+X-Proofpoint-GUID: u-fdmybjq3sM6oHjygmt0UjdhxbUNiTJ
+X-Authority-Analysis: v=2.4 cv=Woy+otfv c=1 sm=1 tr=0 ts=6b119822 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=PuHwaXIBNscIcK2IwSsA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfX0sdKU5CqYcih
+ vC5BUtIrld3ZNHGPZguSvghp2C+i5vjitZbnMJtoF5ZYf3cOaia9MgK3HSU0DtT8q9OaZorBIz0
+ 0ruLneK5IEsHarh+8SEyJTVfMoTSnzRDajHrhJFMksNlixMA6NqC448W+jo1KKsxnm3qw1pV3wC
+ gv5/r2+o0skKzZCXzoqt8E90uUWxHZ40Sw9CyaH24gbkfuAvrl7pd8vD8ZoMnVorSaPTojJFvOG
+ /g/xhkRZzoSeToDgrJF57VzFKZHKreNr/2Yv61+lXxBX4YGM83xCX4qyaLfANJgq0WIWOnD6jfp
+ 6cbaa8iqnNgarwA5jqJbmPmZh2hoYlUacmWz9SQ4ipPGm+5K3Z0SgB/bYZEzlaGXIQiPfS1eulf
+ Jjlv1/6eW9XKLOZstA5pqKrA4cfN/kd1rEM4FIBLZfd8wcSzrejFUA89ivwHaO3JxjcuFt+ULMT
+ B43geGNR5ueWkOElLhg==
+X-Proofpoint-ORIG-GUID: u-fdmybjq3sM6oHjygmt0UjdhxbUNiTJ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
 
-On 12/2/2026 1:43 PM, Gary Guo wrote:
-> On Wed Dec 2, 2026 at 5:55 PM GMT, Danilo Krummrich wrote:
->> On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
->>> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->>>>  rust/bindings/bindings_helper.h |   2 +
->>>>  rust/kernel/lib.rs              |   2 +
->>>>  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
->>
->>>> +/// The data the driver of a [`Device`] shares with its callbacks.
->>>> +///
->>>> +/// Bus-specific operations traits extend this trait.
->>>> +pub trait Operations: Sized + Send + Sync + 'static {
->>>> +    /// Data owned by the registration and passed to VFIO callbacks.
->>>> +    ///
->>>> +    /// It can borrow resources of the driver's binding for `'reg`. Per-device state lives here.
->>>> +    type RegistrationData<'reg>: Send + Sync + 'reg;
->>>> +
->>>> +    /// Data shared by callbacks from the first successful open until the last close.
->>>> +    ///
->>>> +    /// It can borrow the registration data, of lifetime `'reg`, for `'open`.
->>>> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
->>>
->>> The lifetime here is confusing. `'open` is actually the lifetime borrowed from
->>> `'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
->>
->> I think it's reasonable if this is read as 'reg is the lifetime RegistrationData
->> is constrained by and 'open is the lifetime OpenData is constrained by; since
->> OpenData may borrow RegistrationData, we require 'reg: 'open.
->>
->> With that reading, I think the above shouldn't say "the registration data, of
->> lifetime `'reg`" though, as this is misleading.
->>
->> That said, I can see why you say it is confusing if you read it as "borrows".
->>
->> In this case we'd probably want something like
->>
->> 	type RegistrationData<'a>: Send + Sync + 'a;
->>
->> 	type OpenData<'reg, 'a: 'reg>: Send + Sync + 'reg;
->>
->> 'a is usually the lifetime of borrowed device resources, so it could also be
->> called 'res.
+On Thu, Dec 03, 2026 at 07:56:53AM +0000, jrmmhm.kernel@eldare.de wrote:
+> On Tue, Dec 01, 2026 at 05:36:24PM -0800, Bobby Eshleman wrote:
+> > I remember modeling this after unix (and I think udp?) which seems to
+> > still use ingress_skb too. I wonder if the issue exists there too?
 > 
-> That's okay to me.
-will rename to 'res / 'reg
+> Thanks for asking, I tried unix and udp with test programs in a VM on
+> the base this patch was sent on (net 656683f2e292). unix is affected:
+> with data only in ingress_skb, a blocking recv() on a stream or datagram
+> socket (seqpacket cannot be in a sockmap) returns -EAGAIN at once, and a
+> reader that slept first sleeps until its timeout although its data
+> becomes readable once the backlog has run. udp does not hang but spins
+> at full CPU and ignores its timeout, which Yuan Chen already reported on
+> bpf-next on 2026-09-29, where Alexei sent his fix back for changes. I
+> tested no fix for either, and all of this is from one build on one
+> machine. I can prepare a unix patch if that is welcome.
 > 
->>
->> I'm fine with both; but in case of the latter I'd probably prefer 'res over 'a.
->>
->>>> +#[expect(dead_code)]
->>>> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
->>>> +    /// Publishes the registration data passed to callbacks.
->>>> +    ///
->>>> +    /// Returns [`EBUSY`] if registration data has been published before, so that a device can
->>>> +    /// be registered at most once.
->>>> +    ///
->>>> +    /// # Safety
->>>> +    ///
->>>> +    /// The caller must serialize calls for this device. `data` must point to pinned data that
->>>> +    /// remains valid until the device has been unregistered or, if registration fails, is not
->>>> +    /// accessed through this device.
->>>> +    unsafe fn publish_registration_data<'reg>(
->>>> +        &self,
->>>> +        data: NonNull<T::RegistrationData<'reg>>,
->>>> +    ) -> Result {
->>>> +        // SAFETY: The caller serializes publication, and callbacks only read the slot.
->>>> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
->>>> +            return Err(EBUSY);
->>>> +        }
->>>
->>> This looks quite strange.
->>>
->>> I believe this is only here so you can never call `Registration::new()` twice.
->>> But this raises the question on why you'd want the user to create the device
->>> first before giving it to the registration.
->>>
->>> I think this should be one of the either approach:
->>>
->>> - Never allow user to create the device directly. Create it inside registration
->>>   and expose it to the user via registration only.
->>>
->>> - (drm approach) If there're some configuration needed on the device before
->>>   registering, create a `UnregisteredDevice` (or `UnpublishedRegistration`)
->>>   type. It is then converted to a `Registration`.
->>
->> I think this is fair and in my PoC I did it that way to make it a bit more
->> accessible reading it coming from C; I think it should be the former for now.
+> Jerome
 > 
-> From patch 5 it does seem that there's no use case currently for an unregistered
-> device, so yeah we should go for first approach (even if we need to do
-> configruation on unregistered device, we can add that while keeping the direct
-> registration creation as a shorthand).
-> 
-for the respin, will make Device::new() internal and allow Registration::new() allocate the device itself
-this also gets rid of the EBUSY path in publish_registration_data() since it cannot fail
 
+Thanks for checking, I'd probably submit a follow up to unix too. Maybe
+some tests to the sockmap selftests too if it is simple enough to add
+there?
 
->>
->>>> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or write callback.
->>>> +///
->>>> +/// Provides bounds-checked copying of kernel data into the user-space buffer.
->>>> +///
->>>> +/// This type cannot be constructed by driver code — it is only created by the
->>>> +/// callback trampoline.
->>>> +pub struct UserBuf {
->>>> +    ptr: UserPtr,
->>>> +    count: usize,
->>>> +}
->>>
->>> No ad-hoc infrastructure for what's supposed to be in uaccess please. This looks
->>> like like it should just be `User<[u8]>` (the generic user pointer type that
->>> integrates with I/O projection); I have that in my plan and I can prioritize it.
->>
->> IIRC, I did bring this up previously too. I don't think adding the User type
->> should be a blocker for this series though.
->>
->> We should be able to pass a UserSlice in the callbacks and take it from there
->> with UserSliceReader and UserSliceWriter, e.g. with core_read() taking a
->> UserSliceWriter as argument.
->>
->> The only change we need in uaccess is something like this:
->>
->> diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
->> index f1aecda7a90c..5e95d017b52e 100644
->> --- a/rust/kernel/uaccess.rs
->> +++ b/rust/kernel/uaccess.rs
->> @@ -15,7 +15,13 @@
->>      ptr::KnownSize,
->>      transmute::{AsBytes, FromBytes},
->>  };
->> -use core::mem::{size_of, MaybeUninit};
->> +use core::{
->> +    cmp,
->> +    mem::{
->> +        size_of,
->> +        MaybeUninit, //
->> +    }, //
->> +};
->>  
->>  /// A pointer into userspace.
->>  ///
->> @@ -217,6 +223,16 @@ pub struct UserSliceReader {
->>  }
->>  
->>  impl UserSliceReader {
->> +    /// Returns the current userspace pointer.
->> +    pub(crate) fn as_ptr(&self) -> UserPtr {
->> +        self.ptr
->> +    }
->> +
->> +    /// Limits the remaining buffer to at most `length` bytes, keeping its current address.
->> +    pub fn truncate(&mut self, length: usize) {
->> +        self.length = cmp::min(self.length, length);
->> +    }
->> +
->>      /// Skip the provided number of bytes.
->>      ///
->>      /// Returns an error if skipping more than the length of the buffer.
->> @@ -449,6 +465,25 @@ pub struct UserSliceWriter {
->>  }
->>  
->>  impl UserSliceWriter {
->> +    /// Returns the current userspace pointer.
->> +    pub(crate) fn as_ptr(&self) -> UserPtr {
->> +        self.ptr
->> +    }
->> +
->> +    /// Limits the remaining buffer to at most `length` bytes, keeping its current address.
->> +    pub fn truncate(&mut self, length: usize) {
->> +        self.length = cmp::min(self.length, length);
->> +    }
->> +
->> +    /// Skips the provided number of bytes without writing to them.
->> +    ///
->> +    /// Returns an error if skipping more than the length of the buffer.
->> +    pub fn skip(&mut self, num_skip: usize) -> Result {
->> +        self.length = self.length.checked_sub(num_skip).ok_or(EFAULT)?;
->> +        self.ptr = self.as_ptr().wrapping_byte_add(num_skip);
->> +        Ok(())
->> +    }
->> +
->>      /// Returns the amount of space remaining in this buffer.
->>      ///
->>      /// Note that even writing less than this number of bytes may fail.
-> 
-> So there's no need to actually do read/write at arbitrary position? The existing
-> helpers added feel like it's needed.
-> 
-> Also, I don't understand the name `read_overlapping` and `write_overlapping` as
-> currently defined in the patch.
-> 
-> But if vfio can work with the diff above that you have, I think that's
-> reasonable addition to unblock the series (with `#[inline]` added, that is).
-> 
-> Best,
-> Gary
-
-I will pick up this change by Danilo in next series, also I agree with Danilo that forward
-traversal will suffice for now, and will add the #[inline] as suggested.
-
-
+Best,
+Bobby
