@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267485;
-	b=Cjxc3KABabzkXHXW0PlnN2ndnXI90uDvvDeUdzC1Gluo9CQr5GWqtwu9nqr38AmCrnBy
-	 mcNwR+D0ZmRf9JsSkwtk3O59Yrzn4mi6HDuA9mybtXQa97AOTILYUw4nI0ELXFi+tbq9D
-	 jDgokBqC8ABXUfVc6g6HZUefi1kE99WVWkBAL0CMTIsGWx8O9aONfoslt+9TQYjMz8wAA
-	 Hei23dkfvAM3FIAQkC9HK4bEMdYfe/0FJkbeF9Is1stlx2nKV/3SyIbPUz34OfY2+Cord
-	 RuIKabPa5u2Nv09u6RmaGhbtfxriMKfjG0ErL1vLfBBQX/plFO7iqmFiSS94BcvA19w==
+	t=1796267530;
+	b=ZOb2oGulbYjigMpc4+hvRcz275jVJzg+Ah3S9in1mTpdSxahf2Tcd9CEPD+k8P5VfVIS
+	 FNZNZ2rz5W8lUJoASr8V9VQVfnUMExXJ7eaNjLO0JfJCk6C6oG1TbKPYw3KbUHnDT2hEn
+	 9RyLvv8M3ItA3oeiQJej12tMeFkhQNBuTyTWxbiQ0Khjl3Pj3Joz5mzoiVQIDaSyL4iJS
+	 Lla/pNtJBPnDHb6Dj5dzcwXpzlxGnHxxKqhXi0tItHsE98QTBMaaRZEoEvCWuAT3aZ+6K
+	 nIkmS/3Lfm54AGMH95WNoNaO0eb4h4coURxtmq6l+j5xelCwSZ9M2FWHf9XYb0vfX+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267485;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267530;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=clmJEs+BAmNJiFSwiDAfMeZHMuRKlKQda+fmOI944Y0=;
-	b=0R7hsTfylg+o9fuooayHRtvXmXIpge4jMEZwjII7K73PPkGGZgu+g01KaNzlCxHPZX46
-	 WVgXdKQP1L2usC6TcLJdcvbry+EvK7rNzEYYTPxYWIkMvLPihFCcDHfmxEyllMqtEw9FM
-	 /iONevAOFmF6O+YrIFuP5MFT4FogjJ3MkjE6SBHI2cR2ZEUvkNpb4s9LxYecoN9VAfsUx
-	 qvLrl2P+A9zBWd382zF0752r9bNh3S7V/X/gnQCEHiXdnJKrvI2vVWlq+GC6j1CDSwdTR
-	 wZS20QVVKmz3/LvelyfjO4EQ1yPnGqe783KWjjJxn2txrYQnNUijE8iMMda43MNdohg==
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=6wsosxs1CdNI2oBtrhcFYy3fXNiK5+4G1OdBu8L5hZo=;
+	b=CHOKxpIzaMgBfOGGXbRvhauJ7xrRMsfduhYHhG4zzZpduwpWBR0rWdPnKKGUomNrQzyw
+	 WYHqGRqqGnOm5uIZS1hprOyFSgN+0aL0ZqLNHynVqoTfIDHZaSyhHBSgOHYTU/TYegVII
+	 NLY4Dqb0GvQc6uWrOW8E0Bu4RXa+AMkxxax3WixjRczEacbHRGyfFJ1kF1p836foGIJKA
+	 NTXjbsCoQZEEocKPxRcDNHckACWiLqR3bi5W9rdCjnq7foquUnIYOJVrxJucAtXjn0lSo
+	 DVh5zqAPG9dg9FMy1TjonZYbBW/Hd0Ar/GwTBN3eYmh5kR+iHQewOcsbPBYYFAxeuQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bgXL88mj;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08349606A68D;
-	Thu,  3 Dec 2026 03:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08349606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bgXL88mj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=clmJEs+BAmNJiFSwiDAfMeZHMuRKlKQda+fmOI944Y0=;
-	b=bgXL88mjV4NdSmAX3hIHR/Z6k9NLA4UOoq4VA/O3z0IftRY0D/FexSxLfqSks9
-	5nzskyCnOFX4EPbGLiHdPPkRAjYiZPyxd6f+w6q38nEBFoGVwayd74WCHekpyBZr
-	RToeRMdqgmNv1Fil2mr1yMEgx1HZTRcNswamnmtR6wjFk=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXPyO33RBrDtX_Lg--.18661S2;
-	Thu, 03 Dec 2026 11:10:48 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Michael Zhang <zhangyi@everest-semi.com>
-Subject: Re: [PATCH v2] ASoC: es9356: defer IRQ readiness until cache replay
-Date: Thu,  3 Dec 2026 11:10:45 +0800
-Message-ID: <20261203031045.46006-1-hppiscas@163.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D74B606A322;
+	Thu,  3 Dec 2026 03:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D74B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAAXIpP63RBrTFFFAg--.1498S2;
+	Thu, 03 Dec 2026 11:11:54 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Zhao Li <enderaoelyther@gmail.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Brian Norris <briannorris@chromium.org>,
+	Jeff Chen <chunfan.chen@gmail.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] wifi: mwifiex: validate event lengths before copying bodies
+Date: Thu,  3 Dec 2026 11:11:52 +0800
+Message-ID: <20261203031152.46546-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <fc5d79f1-c83d-4c3a-917e-2dd2c017abb6@sirena.org.uk>
-References: <20261014032334.12227-1-hppiscas@163.com> <fc5d79f1-c83d-4c3a-917e-2dd2c017abb6@sirena.org.uk>
+In-Reply-To: <20261121142254.99326-1-enderaoelyther@gmail.com>
+References: <20260731141600.2-mwifiex-v4-pengpeng@iscas.ac.cn> <20261121142254.99326-1-enderaoelyther@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -69,26 +62,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXPyO33RBrDtX_Lg--.18661S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruF15Jw4fGrW5Wry7Cw4fuFg_yoWxuFc_Wa
-	97tF98Kw4DZF4FyF17Cr1vyFn3CrWq9ry7t3yvq347ZrZ3CF1fXr10vrs09w4fWa1YgFnr
-	Crsxtr1I9w1DujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUU3l15UUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hiETWsQ3bghewAA37
+X-CM-TRANSID:rQCowAAXIpP63RBrTFFFAg--.1498S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYQ7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
+	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
+	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
+	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUouWlDUUUU
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Mark,
+Hi Zhao,
 
-You're right: v2 doesn't guarantee that the work runs. The interrupt
-callback saves SDCA_INT1 and acknowledges the interrupt before testing
-disable_irq. If it sees a cascade during cache replay, it can skip
-queueing interrupt_handle_work. Clearing disable_irq later doesn't
-queue it, and a subsequent callback can overwrite sdca_status.
+Separate RXBA_SYNC fixes for mwifiex and nxpwifi make sense to me.
+Both mwifiex event handlers pass event_body with a length derived from
+event_skb, so changing the SDIO copy alone won't fix that mismatch.
 
-I wouldn't rely on another hardware interrupt to recover that event.
-The attached-device path needs to retain the pending status under the
-same lock and hand it to the worker after successful replay. On failed
-replay it must not advertise readiness. I'll keep v2 on hold rather
-than treat the flag move alone as a fix.
+I won't resend v4 or duplicate your parser fixes. A transport-side v5
+would still need to preserve large events parsed from the skb and handle
+a rejected PCIe event without losing its receive buffer.
 
 Thanks,
 Pengpeng
