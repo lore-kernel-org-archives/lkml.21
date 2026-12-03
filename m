@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269749;
-	b=rxFoP4J1nGZup3UkhxnyOMKjc1iSf3aXWF6HqYWs3vpJEYv+oxAxBe8oXCQZiwE+n3Gs
-	 1NhJm4CSZlyshe6xZG3S8pkgqVZBoWUc9vjfs4Ptsy/Twuol1uSPLdbPUM2Hg2Cqss9Jw
-	 k0DwO+pix9HV+AW1ZqIve+jEfJUbJ0383xu0euJZTOrk1cXeB11Ds+kxvihxPBLc3T0oE
-	 rL2fEUsm0uw99ER7FKNwj0zPsJS1XLa19CYCpogEQcAV/US3zI6cNfqJ4gaZ7yyhmiXVP
-	 f8HjzK8ku0oQ3/Q7OnGtHpJ0ICBKj8q7VzUHa65akBWLyhvUeRHgNMg3qLB6kw0HZrw==
+	t=1796269750;
+	b=rxSX7gHTWiZYu0QiQwWi1/UCKvZGUcfZHe6VwAh65CIuB57nCZWAqYczokv1myeA5D+D
+	 2Y6EEWV8XjExikZHd6VXY7LUBUjfX1AuwSB8sTVu4fGTqwrOKmMqhsZsGzX6US+o4NyAC
+	 GMEqiZPQCwGydbUwWwO/vIhZcnzDIx/cmW96cPMRNv4PfqhCnrQqH7EceO54GogvJDXN/
+	 7DKzAc5IDc3oS34uvTm6GbxIXAhm2li9xvuaPjUK8TLIvWgdx6D0H/t5TeynhYb7WRV+X
+	 EOsyG9/IkxQoBql6z2rj/Gxc4ep4A2p7ebLs91xBqxL67A2nN7/6mUdiDMABMq2cLfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269750;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6V1sZDA5oPI9DSeaH7eWf3FFYdes/lHaRoGgKO5gsJE=;
-	b=yqyVVd6n7VZJ3Pg/swAMDnh4cf3f34X2UI8Ot2ItHm3cXFjnvLMCoZS3j/EsTsjmqjBF
-	 UCaUQmtpnUVHFVforYWnbkIgOH1JdWkUlCQ79c6bvtiT6Ofkz9QJOuNqHMREkSqPQisOq
-	 dIy6F/kmjfFivEEyuZHe61d7ovdth02fIBC20VEe0Btjv+sheq9YI0wV0PezeAMNbcPNc
-	 q0BbNXd15mu3vx/RuaIExIz1CkGszCQhL84Xh2g7r6B6USMLAr8BLUD3wLL+DiI6evNYU
-	 NYNHqV+G7cUzF8DPLU4U6DO5znrmHdREzwAhf4sGzRbTVzSxSAA7lzRlJUCkohG1sNQ==
+	bh=WPnyqoMDDSFhu3hiuXsIZWmLwfmrj54ynFIURj6+Dp0=;
+	b=tPGx5quaoEf/7KyEHkCH9YIk61o60flT/HHCCHNBXS1ogHqIzn6XvOvcF4l67+JFuirW
+	 bPrCB4pLXZMwn7YIHGM8jCw7M7iNG4YsT5JaNU/yrMHXhw9Z9yCrz+s60ctHfXu5zntPD
+	 BP2utaAIb/NCKP8HdWPUP/CIRlufpPzKyrBm0OTCrZC5qvx3wZQQIbgyKWImOkeHRNcd2
+	 cPIPE4tg69HsXOEQAf5T1NXfn7vxzR8KvMN22NcUDbecHGayMICRUDj4vtg1ki7TzbMnO
+	 yJt4mad7BFPouM6q/ZaaPQ3CJOXO4I72WR4F49pGjdt81iMxjFwJCnDhW2O/Yz+0Y/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCVd1KOF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdKzthOm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A341D606A6A2;
-	Thu,  3 Dec 2026 03:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E4B606A68A;
+	Thu,  3 Dec 2026 03:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCVd1KOF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1C11F0089C;
-	Thu,  3 Dec 2026 03:49:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdKzthOm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83CB1F0092C;
+	Thu,  3 Dec 2026 03:49:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269749;
-	bh=6V1sZDA5oPI9DSeaH7eWf3FFYdes/lHaRoGgKO5gsJE=;
+	s=k20260515; t=1796269750;
+	bh=WPnyqoMDDSFhu3hiuXsIZWmLwfmrj54ynFIURj6+Dp0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCVd1KOFm4UtSbosIGoe+xZZ3B1JOllRsR+9jehjNYO2A6Fh7R/lJAJbssR/910Hf
-	 a3S7sHlw6oDSyC9DcqPoiB+RG2xHnmuUTRI0vLfTH1bPOMakam8Gehy8z4o9ul3VQS
-	 aT4Xme5SmvMcvTJ3UVmRszzV5hQ0BcTAAfOCw7r+FvvvZq8sfhRhmu+5rnFYppndqP
-	 0aLqm008mGrCFShn+7pwbUQoXcCcJ43dSYi4tLdlA/8dLkMrmAG0BDjbczol9ESdD+
-	 pYTsUkElZanlQN50fPnAr6WK6Xz4I4GTcngsnhw7nR3jn3+XaKTnuiUwsceddKb3Wf
-	 hp5AxT0o32f8w==
+	b=kdKzthOmwUHYppb2VkeFXvUvJPeEFEksoQwS1eLb97bJ8HwoT+I8MN8H9R7fLiy/0
+	 Mz16T2+Po0n5fMrxOHHOCljPuBsI3vRMeaCJL5ZUMdwR1bKRodMUMgahbQO5WXPI8t
+	 N7cMf5a/dEngaGDPIkI2tfwC19Wnb0wWW9wyZbDHVGVzckeSvOERQ4BOPiygxWQE5Z
+	 L06MPixMXPmxLcMkGejDy+F19Udoa6wUfmgWj+u+jfIgyiWQyeseuehQ1/QH2in1yc
+	 FV9LHO7WLobhZiFiH3k8+51fR2Rfa50AMlo1DgFXjnwW0iOgpsrNntF2g/Skv7jN1d
+	 jqiDYa27j7iCA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 Cc: Konrad Dybcio <konradybcio@kernel.org>,
@@ -47,16 +47,18 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
 	Bartosz Golaszewski <brgl@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: nord: Sort adreno_smmu_0 node by unit address
-Date: Wed,  2 Dec 2026 21:48:38 -0600
-Message-ID: <179626972590.564856.1611803740061353084.b4-ty@b4>
+Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: Add audio support for Nord platform
+Date: Wed,  2 Dec 2026 21:48:39 -0600
+Message-ID: <179626972588.564856.8470778934196181612.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111034756.3632469-1-shengchao.guo@oss.qualcomm.com>
-References: <20261111034756.3632469-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
+References: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,16 +72,27 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 11:47:56 +0800, Shawn Guo wrote:
-> The adreno_smmu_0 node at 0x3da0000 was placed after ipcc0 at 0x9007000,
-> breaking the unit address ordering of nodes under /soc.
+On Wed, 11 Nov 2026 15:31:16 +0800, Shawn Guo wrote:
+> This series enables audio playback and capture on the Nord RRD and
+> Nord Ride (nord-ride-embedded) boards.
 > 
-> Move it between syscon@1f60000 and remoteproc@4c00000.
+> Changes in v3:
+> - Rebase on next-20261110
+> - Drop RFC tag as dependencies are cleared
+> - pd-mapper: Add adsp2 root PD (instance 124)
+> - pd-mapper: Add missing NULL terminator to nord_domains[]
+> - pd-mapper: Explain ADSP root PD and shared CDSP root PD in commit
+>   message (Konrad, Bjorn)
+> - gpr: s/nord/Nord/ in commit message (Abel)
+> - ride-embedded: Add missing space in vcc-supply (Konrad)
+> - Link to v2: https://lore.kernel.org/all/20261021073633.2163128-1-shengchao.guo@oss.qualcomm.com/
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: nord: Sort adreno_smmu_0 node by unit address
-      commit: a58191ccc1cca3d68be82b2093054845da5e9c64
+[1/5] soc: qcom: pd-mapper: Add support for Nord
+      commit: 6efbc32fc895c62709113d489f20dbc6f638155c
 
 Best regards,
 -- 
