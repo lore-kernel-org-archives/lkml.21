@@ -1,45 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283028;
-	b=X08crRQEKFfj57moKgfWd7gG9e+b3UD6DWkxydyeARg9lsjls1W73rOGrAEjqbv6/qBl
-	 vTE8OXm3kOjasV/GhJMvyZeFlZIvDgrK05brYnXawVqRc+IVaZz4jVExs5I4HvPUENIsf
-	 4Cn4wGWgy2bdN6RZFq0fEE3ZpEx/SLKeJGwasaulnG5Qdq7F+aWfrPiF+7/93KFAfI3+D
-	 5hMpskFMr4HD0kBhmWTozz+ci5DLPLj3NUgZJbDqp00oQ6Yk/PmE8vzoFIsE2DQhvFuoz
-	 D1Fmdt5G0aPvuaEaZijhGf5cVodlX4Z2U10Ur1baqrEIv1PxEmSH3dRSGO6+ExGJNoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283028;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2xsl/ke1UBB9/u9Iu0LZIngp3gBCzMpYcQUeGyeSHAU=;
-	b=1nbCbkaAak97e4VXPbXwcRsuLh1b3Rf1SgQUKbmMgUfPZ69j2f5MJswlSFQ4IDucj3a3
-	 OgB6ueK3pV4RzgvVFTuc/ncrwXKLdmAIzJbHIoBYR4retZOoXt7YQjnLl2n/XmZaGkQju
-	 f7PWxqlg77ndXjj3CeqCVOqjJ/tUtJGmgsMOvlekRmL7RIH9IBRG+zK+omRU/zVHat6qo
-	 med7XbnJBaaxeysms3I42qwzlSwR7YkCXVCjY03LGWrsXCIPl58gX5Nr35wjnEyWbiH0d
-	 T3jQ9bGlP32TDM659pnfBLNSM8mdeKtjbHpdWM7d68ZXQCrdDmKXBeX0/4l47VnXTCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fzuQNKuO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.107
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796283035;
+	b=jT1rfJtOwUBKYomXuHOWsrbiAgEpbzf+o7omY3nimH6EmP9vd90mcmXygg90fAbgEKO2
+	 6D4Yvs+wNiNjADr6LFHik5GlNrZIgdLRJkjb6Ij5jxlwMxcq/RZjnUt+DbogLzNenjur6
+	 kwjC+lHPHLZDKz5R4QZNgFuQ9eq7efS5jMfe5hMPZP+j/A5UBTEQEGf9RZP4vOpcZ7SHd
+	 pom2Pb4SSmcFZG/c6i6mT+XQ3IqNHgZUlJ8E1aOo2DlagxhZ2su+jEZ3t5Dkp5jEcpbP1
+	 TrkbbF0HdZN32mOnacLksXQe93nYB0T15F87EaBXy3TCtr8HxZzR+2oJQa4pCGGapWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283035;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=;
+	b=ETTsCOahI2P0eygS64CKXrfFdM3PgIB1FgbkWtvpF+bqiehVSvVe4+HH5b0MMvrqbQqw
+	 0kXRrzFuJC7CiTx8KxmiMuH4AheJRmSc7nAjxPoxp5z5IPwxU2S+u758xYIh2CnLWzriU
+	 32khDAWeoT+yj7eWdxV3HcKn1Qmh7dOCoIGbSa4Wzxedh5027x6pEmEvj9xd/cCnBVdqA
+	 fK3eIaeNh3WJ9Xs/GPjR4uHn4TbVDBAOyvzFi8mB5nnWZZP0VbZaJ34a7eFXk6daczJ18
+	 zoB75KmFgBKhlt4ICuUYXcnLACGebBZWckN9CDf2ufK+E2TLdKK4ZDmrcStlmLprEkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=ZRmICv8p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.107
+Received: from sender6-pp-e107.zoho.com (sender6-pp-e107.zoho.com [165.173.180.107])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E32C606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3261D606A332;
+	Thu,  3 Dec 2026 07:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3261D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fzuQNKuO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735CE1F00893;
-	Thu,  3 Dec 2026 07:30:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796283028;
-	bh=2xsl/ke1UBB9/u9Iu0LZIngp3gBCzMpYcQUeGyeSHAU=;
-	h=From:Date:Subject:References:In-Reply-To:To;
-	b=fzuQNKuOvQpVl8sn7M7R563mP3e6WouUuP3uOy0JFltv2ozcDp74WV62mXnt7DyH1
-	 wME5kwhfW4vHbnCbeSQrrEyLud5F2Zqton0nV8UcKdBHtR6GyQ+eU6b2Vk31ezLrnZ
-	 bjTooIqJhFTKWtawe3pGDeTBcP+mEHB95Ye22wVg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 08:29:45 +0100
-Subject: [PATCH 05/21] lib/zlib: update deflate to zlib 1.2.0.2 release
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=ZRmICv8p
+ARC-Seal: i=1; a=rsa-sha256; t=1796283014; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=BMlLPb5VdhfPOpuYGPKev55qsm2c0zKSGzb1/haxmnJZEvU4edJJlsUOoRRaUDvgauHLU/zU+fTa6cHMU7bxm75JOK/fGrbaOeA9b8PGSxMSs6ahZi/x1FT264hv75JkRvTSegVMltIRnX+JhHFHwFyyi6xBYO4aPGAInfA2Oh4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796283014; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=; 
+	b=WQWJqtL7VzdTQtZe+uvw2Ki1rhymIKyHPsdS/Jpg7Dgjv5wuWp3cxllf6FILPvEIZZRPj/vRxarPBDS95iUXizE/XZ+76HEvJVBRAOUk3907+Jx2Ab7EQNHtDVMsNAC5SeFxq+Kif/8dC8V6RZrIrmb8lSFpMRw1hxpw4pq4vow=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=ZRmICv8pVd8JNxejiNn+zxjqPl+C2p1eSrbvy2iNXe7yhBYFjFWaaAlQacqsksWeNSlp2CamcFRuJVeXn7AjOlycFLB/3nHV+q19zo9G6AW/5ceIZRz7k3TGpte779nbFLwes2FaOod2URNrayULUBuODabvxKN4KESHIerTD1yF0qk+O4Kkatn0WQ66b0zqbZXA+4Dla1BjPcZHys3+0oRP0uwEljL3/r4u1QSoBzamVdpMT+d9hqzx6BOXGhVnq8F7llYwGk10tuDJAX3usKZaUGK03khrDJLzn9A4LHW7N5Oc9RifIwKm9Tf5H0lDZhA/Bbn8oNrIXNIdIwdYTg==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796283011435865.8657013774646;
+	Wed, 2 Dec 2026 23:30:11 -0800 (PST)
+Message-ID: <bbfb1cf8aa3b75d48961ecd62f48b7179b0c4b0e.camel@icenowy.me>
+Subject: Re: [PATCH v2 1/3] dt-bindings: display: panel: ilitek, ili9488:
+ make the port optional
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Romain TISSERAND <romain.tisserand@gmail.com>, Krzysztof Kozlowski
+	 <krzk@kernel.org>
+Cc: Igor Reznichenko <igor@reznichenko.net>, Neil Armstrong	
+ <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, 	dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev
+Date: Thu, 03 Dec 2026 15:29:57 +0800
+In-Reply-To: <20261202212408.3031755-1-romain.tisserand@gmail.com>
+References: <20261109160706.2272332-1-romain.tisserand@gmail.com>
+	 <20261109160706.2272332-2-romain.tisserand@gmail.com>
+	 <20261110-comical-adder-from-saturn-8c8fbb@quoll>
+	 <68b5a51d767248a71c050110d5faf6c50c964d50.camel@icenowy.me>
+	 <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
+	 <20261202212408.3031755-1-romain.tisserand@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,227 +82,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-zlib-sync-v1-5-0d4ec56f1afb@linuxfoundation.org>
-References: <20261203-zlib-sync-v1-0-0d4ec56f1afb@linuxfoundation.org>
-In-Reply-To: <20261203-zlib-sync-v1-0-0d4ec56f1afb@linuxfoundation.org>
-To: linux-kernel@vger.kernel.org, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-X-Mailer: b4 0.17-dev-73bef
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8154;
- i=gregkh@linuxfoundation.org; h=from:subject:message-id;
- bh=JBw4OUjMAKPBOCggfnjNxy0tnfoOzhRy/KsRAdEiI98=;
- b=owGbwMvMwCRo6H6F97bub03G02pJDNmCUlnOV10D1p9l3X2stWvvjnq94LOLGu5vW6n2xplhb
- f6bdQeWdcSyMAgyMciKKbJ82cZzdH/FIUUvQ9vTMHNYmUCGMHBxCsBEdJIZFszotL6l+PANC4vg
- vpT0DfeOd1r2VTPMj3Rpy80qjAjeb2j9ueT+8X2Pe796AwA=
-X-Developer-Key: i=gregkh@linuxfoundation.org; a=openpgp;
- fpr=F4B60CC5BF78C2214A313DCB3147D40DDB2DFB29
+X-ZohoMailClient: External
 
-Sync the kernel deflate code with the zlib 1.2.0.2 release.
+=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 22:23 +0100=EF=BC=8CRomain TISSERAND=
+=E5=86=99=E9=81=93=EF=BC=9A
+> On 11/11/2026 11:28, Krzysztof Kozlowski wrote:
+> > Yes, the same for Qualcomm. So I actually wonder who needs the change h=
+ere.
+>=20
+> Sorry for the late answer. The Allwinner sun6i-a31-mipi-dsi host needs
+> it, and the PocketGo S30 of patch 3 uses that host (A33). Its binding
+> has only the input port, no output port for a panel endpoint, and the
+> driver finds the panel from the DSI child node with
+> of_drm_find_panel(device->dev.of_node), as Icenowy described. Panels on
+> this host are described that way upstream today, e.g. the PinePhone
+> one in sun50i-a64-pinephone.dtsi, without a port.
 
-This involves:
-  - accept windowBits == 8 in zlib_deflateInit2() again, silently
-    forcing it to 9 until the 256-byte-window bug is fixed (matching
-    upstream).  The kernel's zlib_deflate_workspacesize() applies the
-    same change so a caller passing 8 sizes the workspace for the 9 that
-    init will actually use.
-  - compute the zlib header compression-level flags from the strategy
-    and level directly: Z_HUFFMAN_ONLY/Z_RLE and levels < 2 now mark the
-    stream as "fastest", matching what the data actually contains.
-  - restructure the 64K-limit handling in fill_window() under a
-    sizeof(int) <= 2 test so the window-slide check is no longer chained
-    behind the 16-bit-only cases.
-  - compile out the TOO_FAR heuristic in deflate_slow() when TOO_FAR is
-    configured >= the window size, but this results in no real change
-    with the default value of 4096.
-  - add missing (uInt) casts in longest_match_fast()'s return.
-  - rename the header guards _ZLIB_H/_Z_UTIL_H to ZLIB_H/ZUTIL_H and fix
-    an RFC URL in a comment.
+Personally I would consider the panel without port practice legacy, see
+[1].
 
-There were some 1.2.0.2 changes that were not relevant to the kernel
-copy:
-  - ZLIB_VERNUM/zlibCompileFlags
-  - _WIN32_WCE fdopen and vsnprintf detection
-  - the NO_DUMMY_DECL guard for the dummy struct in deflate.c
-  - inflateInit2() documentation updates were already present from the
-    kernel's 1.2.3-based inflate code.
+Maybe it'd be better to allow ports at sun6i-mipi-dsi binding and add them
+to allwinner DTs.
 
-The kernel is now in sync with zlib commit 8e34b3a8024c ("zlib 1.2.0.2").
+Thanks,
+Icenowy
 
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- include/linux/zlib.h       | 10 +++++-----
- include/linux/zutil.h      |  6 +++---
- lib/zlib_deflate/deflate.c | 47 ++++++++++++++++++++++++++++++----------------
- 3 files changed, 39 insertions(+), 24 deletions(-)
+[1]
+http://patch.msgid.link/dki5db5xizrwwijmjbnbx7irg6if24l7punctr2wx35j4toi5c@=
+4rip7azwzt2k
 
-diff --git a/include/linux/zlib.h b/include/linux/zlib.h
-index fe5f7a68fc1a..64a0ceafbb2c 100644
---- a/include/linux/zlib.h
-+++ b/include/linux/zlib.h
-@@ -27,12 +27,12 @@
-   (zlib format), rfc1951.txt (deflate format) and rfc1952.txt (gzip format).
- */
- 
--#ifndef _ZLIB_H
--#define _ZLIB_H
-+#ifndef ZLIB_H
-+#define ZLIB_H
- 
- #include <linux/zconf.h>
- 
--/* zlib deflate based on ZLIB_VERSION "1.2.0.1" */
-+/* zlib deflate based on ZLIB_VERSION "1.2.0.2" */
- /* zlib inflate based on ZLIB_VERSION "1.2.3" */
- 
- /*
-@@ -591,7 +591,7 @@ extern int zlib_deflateInit2(z_streamp strm, int  level, int  method,
-                                       int strategy);
- extern int zlib_inflateInit2(z_streamp strm, int  windowBits);
- 
--#if !defined(_Z_UTIL_H) && !defined(NO_DUMMY_DECL)
-+#if !defined(ZUTIL_H) && !defined(NO_DUMMY_DECL)
-     struct internal_state {int dummy;}; /* hack for buggy compilers */
- #endif
- 
-@@ -599,4 +599,4 @@ extern int zlib_inflateInit2(z_streamp strm, int  windowBits);
-  * return len or negative error code. */
- extern int zlib_inflate_blob(void *dst, unsigned dst_sz, const void *src, unsigned src_sz);
- 
--#endif /* _ZLIB_H */
-+#endif /* ZLIB_H */
-diff --git a/include/linux/zutil.h b/include/linux/zutil.h
-index c77a8d43d12f..2197ac6cff70 100644
---- a/include/linux/zutil.h
-+++ b/include/linux/zutil.h
-@@ -10,8 +10,8 @@
- 
- /* @(#) $Id: zutil.h,v 1.1 2000/01/01 03:32:23 davem Exp $ */
- 
--#ifndef _Z_UTIL_H
--#define _Z_UTIL_H
-+#ifndef ZUTIL_H
-+#define ZUTIL_H
- 
- #include <linux/zlib.h>
- #include <linux/string.h>
-@@ -97,4 +97,4 @@ static inline uLong zlib_adler32(uLong adler,
-     return (s2 << 16) | s1;
- }
- 
--#endif /* _Z_UTIL_H */
-+#endif /* ZUTIL_H */
-diff --git a/lib/zlib_deflate/deflate.c b/lib/zlib_deflate/deflate.c
-index a703adf97820..66b4bfd260a8 100644
---- a/lib/zlib_deflate/deflate.c
-+++ b/lib/zlib_deflate/deflate.c
-@@ -38,7 +38,7 @@
-  *  REFERENCES
-  *
-  *      Deutsch, L.P.,"DEFLATE Compressed Data Format Specification".
-- *      Available in ftp://ds.internic.net/rfc/rfc1951.txt
-+ *      Available in http://www.ietf.org/rfc/rfc1951.txt
-  *
-  *      A description of the Rabin and Karp algorithm is given in the book
-  *         "Algorithms" by R. Sedgewick, Addison-Wesley, p252.
-@@ -215,10 +215,11 @@ int zlib_deflateInit2(
-         windowBits = -windowBits;
-     }
-     if (memLevel < 1 || memLevel > MAX_MEM_LEVEL || method != Z_DEFLATED ||
--        windowBits < 9 || windowBits > 15 || level < 0 || level > 9 ||
-+        windowBits < 8 || windowBits > 15 || level < 0 || level > 9 ||
-         strategy < 0 || strategy > Z_RLE) {
-         return Z_STREAM_ERROR;
-     }
-+    if (windowBits == 8) windowBits = 9;  /* until 256-byte window bug fixed */
- 
-     /*
-      * Direct the workspace's pointers to the chunks that were allocated
-@@ -352,9 +353,16 @@ int zlib_deflate(
-     if (s->status == INIT_STATE) {
- 
-         uInt header = (Z_DEFLATED + ((s->w_bits-8)<<4)) << 8;
--        uInt level_flags = (s->level-1) >> 1;
-+        uInt level_flags;
- 
--        if (level_flags > 3) level_flags = 3;
-+        if (s->strategy >= Z_HUFFMAN_ONLY || s->level < 2)
-+            level_flags = 0;
-+        else if (s->level < 6)
-+            level_flags = 1;
-+        else if (s->level == 6)
-+            level_flags = 2;
-+        else
-+            level_flags = 3;
-         header |= (level_flags << 6);
-         if (s->strstart != 0) header |= PRESET_DICT;
-         header += 31 - (header % 31);
-@@ -753,7 +761,7 @@ static uInt longest_match_fast(
-     if (len < MIN_MATCH) return MIN_MATCH - 1;
- 
-     s->match_start = cur_match;
--    return len <= s->lookahead ? len : s->lookahead;
-+    return (uInt)len <= s->lookahead ? (uInt)len : s->lookahead;
- }
- 
- #ifdef DEBUG_ZLIB
-@@ -808,19 +816,22 @@ static void fill_window(
-         more = (unsigned)(s->window_size -(ulg)s->lookahead -(ulg)s->strstart);
- 
-         /* Deal with !@#$% 64K limit: */
--        if (more == 0 && s->strstart == 0 && s->lookahead == 0) {
--            more = wsize;
-+        if (sizeof(int) <= 2) {
-+            if (more == 0 && s->strstart == 0 && s->lookahead == 0) {
-+                more = wsize;
- 
--        } else if (more == (unsigned)(-1)) {
--            /* Very unlikely, but possible on 16 bit machine if strstart == 0
--             * and lookahead == 1 (input done one byte at time)
--             */
--            more--;
-+            } else if (more == (unsigned)(-1)) {
-+                /* Very unlikely, but possible on 16 bit machine if
-+                 * strstart == 0 && lookahead == 1 (input done one byte at time)
-+                 */
-+                more--;
-+            }
-+        }
- 
-         /* If the window is almost full and there is insufficient lookahead,
-          * move the upper half to the lower one to make room in the upper half.
-          */
--        } else if (s->strstart >= wsize+MAX_DIST(s)) {
-+        if (s->strstart >= wsize+MAX_DIST(s)) {
- 
-             memcpy((char *)s->window, (char *)s->window+wsize,
-                    (unsigned)wsize);
-@@ -1118,9 +1129,12 @@ static block_state deflate_slow(
-             }
-             /* longest_match() or longest_match_fast() sets match_start */
- 
--            if (s->match_length <= 5 && (s->strategy == Z_FILTERED ||
--                 (s->match_length == MIN_MATCH &&
--                  s->strstart - s->match_start > TOO_FAR))) {
-+            if (s->match_length <= 5 && (s->strategy == Z_FILTERED
-+#if TOO_FAR < 32768
-+                || (s->match_length == MIN_MATCH &&
-+                    s->strstart - s->match_start > TOO_FAR)
-+#endif
-+                )) {
- 
-                 /* If prev_match is also MIN_MATCH, match_start is garbage
-                  * but we will ignore the current match anyway.
-@@ -1193,6 +1207,7 @@ int zlib_deflate_workspacesize(int windowBits, int memLevel)
- {
-     if (windowBits < 0) /* undocumented feature: suppress zlib header */
-         windowBits = -windowBits;
-+    if (windowBits == 8) windowBits = 9;  /* until 256-byte window bug fixed */
- 
-     /* Since the return value is typically passed to vmalloc() unchecked... */
-     BUG_ON(memLevel < 1 || memLevel > MAX_MEM_LEVEL || windowBits < 9 ||
-
--- 
-2.56.1
-
+>=20
+> The S30 board devicetree is not posted yet; it will follow with the
+> panel as a child of the DSI host in the same way. With the port
+> required, it could not pass dtbs_check, as there is nothing on this
+> host for the port to point at.
+>=20
+> The Rockchip and Qualcomm hosts keep linking their panel through the
+> graph; panel-common still allows the port for them.
+>=20
+> Thanks,
+> Romain
