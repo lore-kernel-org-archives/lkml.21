@@ -1,81 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265820;
-	b=xaO5vTrkfzLt6xnsTRIKbKqUuLVeg9oXQe2rOfIWw9dBbC7ftPH1mZihZsQAqvGYcP8H
-	 9+8xWRXuBUMxD+SyvmAZDBMwh9h0D7vmVTVt3shg3jUh/InjNS1NqgFkC1Xp/x82ZjRpP
-	 XD4gan4JvhhDw1BEVXY9eaYcx1n48weLbz7L7XN8f1aJRvYss+uEqc2cZLB7r2W25oXV0
-	 aECe0US94M66RozwGqOMLexIMaAiwZSg0orImBd4t/Mxthp++nDsMOPm9P3G54J+rAwYY
-	 rff6sg2brCxEC/cBD6iqegaysz7GB+SAVbjyofoonea8pTHXKYoqI1eEuFF3Mm7PEbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265820;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fXwvXLcNua5I1YqH6D8mCaA+TZSDoxSVXxyTyDYxOds=;
-	b=MHP9WYAGmp674Kp6ui0oScr0i0t5GOcgy8h5wnyPckwyvXEcLWKPczfXW5PHS2XWWxAj
-	 eZE2a1VihpD1Jb2mYcLjyFdoaFs87tQS6mDtMmJ8b0NIKMJLdpUG1JDl9/kQam3wmSmxt
-	 NirX4BzX5uxNouI2nF8JtY77Tz22L9RP3qy1HmSjbooCHLGRJFjyoabifvrDeJRiTser/
-	 +uZj3HJqAwMcEUWu4nzCA/EiBFe5pyv66trd5GIYAhnw5YG5R0MmFKBuB/6Ga84ArzGtO
-	 BYYhP+S3i2533GJUPrVJqfJoTfpPXAfFr3m4SDxAvaMiNvqAWQwkSw6KGZi1TOQXrDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pl74JnHB;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796265867;
+	b=SxCx846cb9zrpkCb7/dMSPy67qp5jKPjZSpC2w6hMUVZk/zE3Oc79hcx+deKsqbX30Zb
+	 eHMpUQnolOqpidThJ3mCtwdwCkgPD9qzTV63QhhxI33bjC1AOzP5wa7NgXE6XT4wv/jff
+	 Vu1QyGS4UKDtrtSqOa3PxYGXo8siQHzyenO+LO4v17IdFghKSUmxUISm2M8f1HHX/+te4
+	 YPk9AUMIU2k27JS/TWJBv6GyPha5KnuhEKtG7h7Un3VQvMdjMWfteaPG1MIffA/5JxdZC
+	 7MoftbJj3Hw8oFzUdW07hqkPK/+urdeF0jn7Ab7B+tpDtvshmkWXs1e19XNwftyaWKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265867;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZVv/F72NeJTHKY4XKCL7G+S+gM3h/Lpo5jbCxRZe/+k=;
+	b=BJvxKy1lHiXAD/RLug4vFtigAnNxCV8QP1jFdaMOkYLKBmAiy5tdX4s+Sj1JNGtUdwEZ
+	 sAUldCTFPKUTvADK9Sezwph3BKIm5LgS9PesC1poVW9PVQucy99l3Bd4eUOHG73a5HQ5p
+	 xkPXQPqc2ysmHw+bJn3/VaToiQI2OiPbfLeLxtVxfkI18vngpjMpdHCsg5qo/QD0E09RC
+	 Ueq18QDyJJAlap4Oq9diON430Zm5bTxEkJMpojeLZIxADFUOH18ABhNNy1Yh8P/kEDXXi
+	 dZv8VQchgNHG+fkO90zW5lqCBIuSwvfa3M8FnrRVG0JJoQW15CWxDdvWaCU97rMVlTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=E69OPMqS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.45
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013045.outbound.protection.outlook.com [52.101.83.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C21606A322;
-	Thu,  3 Dec 2026 02:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C21606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B695606A322;
+	Thu,  3 Dec 2026 02:44:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B695606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pl74JnHB
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3065Fo306544;
-	Thu, 3 Dec 2026 02:43:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=fXwvXLcNua5I1YqH6D8mCaA+TZSDoxSVXxy
-	TyDYxOds=; b=Pl74JnHBIYDXErqemz0pbnEU5tAJT7SBZyqGb6mgPaTXeKNJ7WB
-	UNbzMWdLQ3q101PGTprP1v+BWKaYD4W7PFHN4F5XsPipjfOtKWm3UcS1UQR3FDlH
-	2Vr2J5MPKrJxRGeKzKED79/tIqqyKS7XRDcgN5Cyuw3JrWVbX6v1x7586L9rglQO
-	tnvCpomJO/iy1nzPBgoKyblvcJUDT0j6YtCnOfSyXbH6DR3Fa7EZ/tdw9IXlwo2O
-	MaDORLav4lXf/8zxbn94N3S7do0ibDDCLyt/5T32443iLsUIN8VAtzJhwbcl+qwN
-	cXuifH/u7sy90YQTpMDz5xFDehC3odIHJQw==
-Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaqrt9wkq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 02:43:31 +0000 (GMT)
-Received: from pps.filterd (aptaippmta01.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B32hTqO2811359;
-	Thu, 3 Dec 2026 02:43:29 GMT
-Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B32hS9P2811352
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 02:43:28 +0000 (GMT)
-Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
-	id 76B4768D; Thu,  3 Dec 2026 10:43:28 +0800 (CST)
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH v3] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850
-Date: Thu,  3 Dec 2026 10:43:27 +0800
-Message-Id: <20261203024327.2187822-1-shuai.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=E69OPMqS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nQgdjY3PZUUB2UrjG3bLMjv/W0NxT2EO0t3Bm0xVOftld6drZ7eB8cCmLsevwGjsJIyn8QRBr9C94AhM4NOAVdZP5WTmZPb+t9Xbq+IudphNTxndQ6SBIMzPfsCyzwvIMfA1hYWv+cFJM6tsEf3NTfgEWknuvRm8VbzMDLL2yrWt9aKYEvh9Kj9H0Jx5Yhi2xvZ22E0rZ5q2XLNpOJhLT9Up+aVKb7KXtirXSCXq80CSShhSikPCYlR57Y02Z71g/upCmbHsZ/cS11ts8lgZLgUqUwg/cvE4nI9uz17NJed1THtlSyaodyPE3gkpVlUDfUUfXsDEKqtLkAi9VxEaug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZVv/F72NeJTHKY4XKCL7G+S+gM3h/Lpo5jbCxRZe/+k=;
+ b=nTXFTut3MYm4Ssp07vSdyy9+tN8KzJsbdV6lHuWB2OgUKsp8xfRRk3IWM8Fx47OLgTrcJiTIpKSomnNJlODCa793EX86DZvFIqjwX2sVHPjf/QaB+XeaKEtc8B6X2GmQV2CejYKkMnKOL3D/tmcicHqjYfzStrpti2yuc7GJ5nW3T7mqqjgVfj+F1J0uYn1gU8juaEWyXXiJaiKaRIluQcB1XkHbtI++Berbe0LtOq9vv/Qntz5PJ15gFHApbYPRpTGf4y0TmdZgk7ZzSHmAZvjCKnbWGEqBry0W8mBfN4HzGCBRdBBniHjsyC22vQShdrpF0m5LY0upcFtFTI9L7w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZVv/F72NeJTHKY4XKCL7G+S+gM3h/Lpo5jbCxRZe/+k=;
+ b=E69OPMqSflM/QNQN7C2PoDZ4Oi9IORJBqnxpOB1pwRgbRzNEoCi7l0o6h/pMjypmcedycz50luguqQ2wZvIrutYtXP4rfJDi64QaF8y9t4DmlhTF3fLAFbFii+RmdeTN80fmE1yRnBMMzE56HgoGEb3W4MnR6YXTHSrHE00B5S36Ombaf+owBllTnFP9sXtF80d9JS79ymsFvFoZE9E6KktNnNNXPkYayVebgmR2plrB47BmAdDBdURf6a7Q2ElwHzSVokW0MoMTc2HZmbTW7s14jnTUJFmD8rOWXQaOqfL/6jPjycr8HzDnqWFYwbFumieL6QLQhZ+3nKs1fSk0mw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA3PR04MB11203.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
+ 2026 02:44:22 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 02:44:22 +0000
+Date: Wed, 2 Dec 2026 20:44:08 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 06/28] dt-bindings: dma: brcm,bcm2835-dma: Allow the
+ generic dma-channel-mask
+Message-ID: <axDXeNzYi_cmdHNU@SMW015318>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-7-andrea.porta@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127122236.4976-7-andrea.porta@suse.com>
+X-ClientProxiedBy: PH8PR15CA0012.namprd15.prod.outlook.com
+ (2603:10b6:510:2d2::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,103 +109,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: JQw2cSXcKHPyx2G1ELk-V3sJrk8lFnVW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxMCBTYWx0ZWRfX7wrooSbo6u2s
- PnW0WANJvPx6gRWO/Mw15Sa46gmMRZoiDxMLmZe9wn3cLyD2pa9QJI1xkM9qKZym32OczQ+Jkh/
- VGWWq+dDwaWjpzldE5z19i5pdWthFhU=
-X-Proofpoint-ORIG-GUID: JQw2cSXcKHPyx2G1ELk-V3sJrk8lFnVW
-X-Authority-Analysis: v=2.4 cv=B54sQ+tM c=1 sm=1 tr=0 ts=6b10d753 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=kjT_PE3ImQTsrNBdYyAA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxMCBTYWx0ZWRfX0kAR/40tWsmZ
- 4f7niYdW9WkawcN/pNFLBbuUkj4SM8DMzBg2s5hetw9K6kZ0SztKBnFxLGL5w9NF30gcL4PavRC
- pxhStrhpaspD63vyD0kXBETF4GsavxJjhorii0XnQnjItk08tp4DCHHzfoNSC0kqPB0Jyxlp1NM
- uzzce6BrbFVqw4kUjmzLY06So5Nse7ld6rwhPWw7dsCcpNjyPPtmsY8cASdw2e75oxMcP7zSDtg
- zQNCaoWMAsizH6txSflPW3jvSONeo04zYsWBNvis7C36R5in+MFeN1/kptkjvZhqvh6/IAS/Xo4
- o0Im2RzFj0P+3VgTfo58Y7Nq7x7VHOAeu4FcEVSpA0A9bfCDqDJPNBAMZfJ75ti7QzSJcTMjPP5
- lKBckE4tZOif8BvH/xhyin3w+yHymSth4M2d1XauiSF0yYQ4KG4KtRVCrSj2mxMR7uvbd4mwygH
- KNgfvsgzEQXk8P6h+ug==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- spamscore=0 bulkscore=0 clxscore=1015 malwarescore=0 phishscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030010
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA3PR04MB11203:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 84380464-2030-4d82-a95f-912a10152132
+request-id: 3aac32b0-bf88-4c21-6491-08df50e75624
+X-MS-Office365-Filtering-Correlation-Id: 3aac32b0-bf88-4c21-6491-08df50e75624
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|19092799006|10067099003|56012099006|11063799006|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003|22082099003|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	qJgTcg1c3QBvdnTwB27h57AxTFPhMhA8oim361On453LedP74cOs/3R60CwG3+3179X/TIrw2GwonqwPGSnYDIlfGzN7Ig8ETusNKR7ZRD8mzNaxhmmxvrJSE0a2JticMEDNWfeDGHp2GgrQsHIpcybosng9HrrXQjEQ0R3tYGDxlx94SW06+muco3YYSJaFNdTvRNSXXtdzQDrVwycgIVdxosolo3CvOWsS+0t9420A6ElWi9heEfcH10TO3aQsozZaid9FAGnMZ6HdTQZXodWwFtRHGdJr8Yq5REaL2kMOh0Sasa8yaTFdFMim4BKImRN6LOhioteX/ec4ZgDJJZs5NJtJbCMbrUqX/r1PoPX3O+W6YamOiG+UTj3I0QS2GUNrtlE16PxpX/XYfA1ibpugNCsUCBlTBnVQs8x0kIaqmwMc/0xQHBdgFlmnwQnMHR8jy0T3492N3qTwiuobOIbZ3keOYncygy7hFwESRXVdWrdKme4SE30Bo093krXI/NQkPvibWXRlCpWrxiglqfIdjD/hQNTJr+2/eXBo+7PBSZuCglJpjUIOSsho8H+WEZAUX1Ashf42/ALfT+tWqnyoqecz0A0kaax6K5hO/bspiXXxyYguc7vuYXFKwEYJHoEn9q5DWWP9YBtjTB4XMtfSB2VCanW0zxCaffOSc6M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(19092799006)(10067099003)(56012099006)(11063799006)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?bIHycv/EtTBOuBuxXip0GjAcWNKp7c7E6WGa+iNi8Ywm5hdPPxfYyV2dN/F4?=
+ =?us-ascii?Q?4hFZm/J9RSDapNtVVIbzt0azCaxpqJ9VxX4aWgVLVV3z+l+YNfmtN1W/BsAz?=
+ =?us-ascii?Q?KcNhEFgjibfJlROqRzR6EX5jKQa5tVegdA/Km7dNeRnGzaTYPs4Mrh+C30Ag?=
+ =?us-ascii?Q?vRL72ic2ppvOaQLdhkyATXPv4+4o7niQbnJ1s88aNulE1mLpUXxO2ptrqvOp?=
+ =?us-ascii?Q?UKWcA/X3Z5ePCfnSS8mTTSZSaaSjGbfav8xdDclJa+KxFPFxUlIbz+O8GD0Z?=
+ =?us-ascii?Q?kHeAdU75xKTV/oNhtTHJuT1EGGJAZiZ/gNzkqnIWaFytp93na7P8sULLNXrM?=
+ =?us-ascii?Q?dbvCOVv8Lqe30bmeRP8MsyalnU2Gs1yPqBbwIW/9qQHDYhHU+Bp+pfejMcBU?=
+ =?us-ascii?Q?cJWWmG25FiNbXt7jaA2V8i+HpBKm/04eAGIqp5YxI3oe8CCFizrcpC/u2NYp?=
+ =?us-ascii?Q?tGQ3DLhGgXGoYEUkCPDOe1ftgrOAxMUUIke5Nbp7EnkWS7fqJEOxCqGneQi4?=
+ =?us-ascii?Q?w2Fmpv02J/A/vdiWw8Mlr5T/6S9gg81tksyAzvfPIWLv5Q7Jh/YepDwktd+m?=
+ =?us-ascii?Q?koBFeA7JxoLYn+vhgN9eVPaICkPGk1i53v948YAJETmhKlAi/GOoPL5zMB+V?=
+ =?us-ascii?Q?VfcRrp4vC1pqvtwRwzYUxpDuQ7olcRN6x1zRPLHJhjs1kO8l/uCT8aqNNq6F?=
+ =?us-ascii?Q?khZEWONx66lF62N+1MvHfazGZwdz4MQbz4JsY4X/wNMoN9a6V1QQHSs5qn0r?=
+ =?us-ascii?Q?iDF0R0tuSTNRCS0qI7odBl/1kZ1J9WSOWpi6CwGiuSK9pkTylyNcGMumaVST?=
+ =?us-ascii?Q?NTMSz7ZgMUhnUJE1kYd1v3Tpj2pKe09KqiKCfyYzyz4Z6DbqUFAg/Z61oiCa?=
+ =?us-ascii?Q?6obJ8/pvcumw7WqgcE4QGIch8kT0Gr01IwMOgrwfqOiRhCQ88DNLHDapAnvJ?=
+ =?us-ascii?Q?jou6w89GivQEV6QZ/SZ9ycCdKpsOs0H9eS4J54c6KbuhTsFYbpzvgx78VwMe?=
+ =?us-ascii?Q?IXMkzs9QObbXdcoez0pDjS6xewK21805KSA4qvtXZuihcbvJYIkgwFO9F1MO?=
+ =?us-ascii?Q?FuzzHS5RooNGBIa1vqolfrcKs1z3Mkm5ctTYAB9LZPBCPc99CgLC5Br2rqtu?=
+ =?us-ascii?Q?ZpE3EW8gz6JYilosgKXcRyaWi1U0oAqpfScMHvOh+/dGk6edyDkKboNS15nl?=
+ =?us-ascii?Q?TIZ2K5jqhLB3iQlwptv/Esn+b2hGDD8J3smTgr91wa37w866rGQJtWeKPOqC?=
+ =?us-ascii?Q?JA0KMtiq62s9KMpltj6BQrePjT7p4CP3apP+JafnVDyizM5YdnU7gu/ljmIy?=
+ =?us-ascii?Q?KhcEoj7YkRhFCaWawIaocoej2nHu0DIShKPGU3X2sBJYB4nSfOL8RhH2arfj?=
+ =?us-ascii?Q?brgWA8Lfgqy6nnACOgt73VKHFyjaDUbML3abjN+MjOe9N2dfJm8aFH1MBwll?=
+ =?us-ascii?Q?G/jZ1a1MdN3Nr/rNxv13gA5mfvHjw0vMvPQaUDv7EMEtTPCflht4c159AlrR?=
+ =?us-ascii?Q?RcDozpCB7KHnsbNXuTNGsLMKQUD8g44sWLdEy6dx2WMYnAZneFPcG0lhQ3Sr?=
+ =?us-ascii?Q?qIyL2m282EwoDh/Ey8WDGhM4jBOKW2Plic0sx0Jvkas6YGfU/h5dM1eve4fJ?=
+ =?us-ascii?Q?XK2Xzxsufq5Qg1zT53RACo4OCs0mwsGrXpOewLK1x7aF5jO92PCpzWRyKCWQ?=
+ =?us-ascii?Q?du5eq27EgvipX576fEC8SinYOaytZSt6734Eg1tvBVWBdJJYinIs8I5bqp8P?=
+ =?us-ascii?Q?LdTvM1VypGDRhxCAdqtYst2aJJwUAucyqhBa/BZFAOzIuZQ0epfX?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3aac32b0-bf88-4c21-6491-08df50e75624
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:44:22.4935
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5F540xXaRqVf6huRmv5gkUpnV61p+jxuere65F6b/jjR8Zwowjr8g3GTMTAJUiWvxXvvPBG8ChVRn21k3ixUQqXpZwLhg9TRjY0Ulrc1pExKZmm+J0aVLqdBc8gX85rP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA3PR04MB11203
 
-From: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+On Fri, Nov 27, 2026 at 01:21:56PM +0100, Andrea della Porta wrote:
+> The available channels are currently described by the vendor specific
+> brcm,dma-channel-mask property, while the generic dma-channel-mask
+> property from dma-common.yaml carries exactly the same information.
+> Allow the generic property and mark the vendor one as deprecated,
+> requiring at least one of them, so that device trees can provide both
+> for compatibility with older kernels.
+>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
 
-The baudrate change command (0xfc48) is written straight to the UART, so
-the HCI core does not track it. WCN6750, WCN6855 and WCN7850
-answer it with a Command Complete event. The event arrives while the
-first firmware download command is pending and ends up as:
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-  Bluetooth: hci0: unexpected event for opcode 0xfc48
-
-Handle these SoCs like WCN3990: drop the event in
-qca_recv_event() and wait for it in qca_set_speed().
-
-Getting the event also confirms that the controller really switched to
-the new baudrate. Without the wait, a mismatch between host and
-controller only shows up later as a firmware download timeout.
-
-Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
----
-changes for v3
- -- Drop QCC2072, it will be resubmitted once QCC2072 support is upstream
-Link v2 https://lore.kernel.org/all/20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com/
-changes for v2
- -- Change the commit author
-Link v1 https://lore.kernel.org/all/20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com/
----
- drivers/bluetooth/hci_qca.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index b6d7d0120..5c65ae44a 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 		 * vendor command).
- 		 */
- 
--		if (hdr->evt == HCI_EV_VENDOR)
-+		/* Newer SoCs answer the baudrate change with a Command Complete
-+		 * instead of a vendor event. Drop it too.
-+		 */
-+		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
- 			complete(&qca->drop_ev_comp);
- 
- 		kfree_skb(skb);
-@@ -1527,6 +1530,9 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
- 			reinit_completion(&qca->drop_ev_comp);
- 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
- 			break;
-@@ -1563,6 +1569,9 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
- 			/* Wait for the controller to send the vendor event
- 			 * for the baudrate change command.
- 			 */
--- 
-2.34.1
-
+>  .../devicetree/bindings/dma/brcm,bcm2835-dma.yaml  | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
+>
+> diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> index f81740e49301..51ad8bc33d5b 100644
+> --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> @@ -51,12 +51,17 @@ properties:
+>          bit 30: use multi-beat bursts
+>      const: 1
+>
+> +  dma-channel-mask:
+> +    maxItems: 1
+> +
+>    brcm,dma-channel-mask:
+>      $ref: /schemas/types.yaml#/definitions/uint32
+> +    deprecated: true
+>      description:
+>        Bitmask of available DMA channels in ascending order that are
+>        not reserved by firmware and are available to the
+>        kernel. i.e. first channel corresponds to LSB.
+> +      Use the generic dma-channel-mask property instead.
+>
+>  unevaluatedProperties: false
+>
+> @@ -65,7 +70,12 @@ required:
+>    - reg
+>    - interrupts
+>    - "#dma-cells"
+> -  - brcm,dma-channel-mask
+> +
+> +anyOf:
+> +  - required:
+> +      - dma-channel-mask
+> +  - required:
+> +      - brcm,dma-channel-mask
+>
+>  examples:
+>    - |
+> @@ -107,7 +117,7 @@ examples:
+>                          "dma14",
+>                          "dma-shared-all";
+>          #dma-cells = <1>;
+> -        brcm,dma-channel-mask = <0x7f35>;
+> +        dma-channel-mask = <0x7f35>;
+>      };
+>
+>  ...
+> --
+> 2.51.0
+>
