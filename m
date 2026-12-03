@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270787;
-	b=u/l9vmsXBBiA00ogsXsV7jsB07ku+Pr1ytSa/jMyp1UyizEZSKsiELehzB3K77g/0kah
-	 zgICFh7qQzvo6Imd326jKRqYBCCWhbnL1Y7MSUbsWxHzZTY6Zv3Iuhc8lMReR4ujBZV8o
-	 lj1Tq0bDhT15QZNKFL8+O6JK74bWeh4b1U8tE0691lKBKdO2kGpx2PRWja9J3PYdF3n4D
-	 yHUtxGuN2QLtZj+A/tbQksl9+QPPyodMYtS+jhY1ZgUysEDhz4xHtrz370IhFCsO6Fw7M
-	 m5/Du3HTQ2n4Caarh442M9YcYfL6f+QazOMCg612Ukc/7nyH8XmyMwVVYGo7uOZxf8g==
+	t=1796270793;
+	b=ohVerl8H2oKqF2/osrCRP/Wo/P/wuGr+zrpIU6j/IaOjjASpo7mrgLXVMVMKFqeUfyEw
+	 TXrvjxUsXVTM5Qh1dAmGLFTBby1FFgV6rciITLgPx1yTE9YeBcw+KeiVXJOSD94R5OAxu
+	 8jtQdL2CbDvRGcbDwMOCvrXGeHSTKFhuV2B5FIHmSPaM9gBeMiNXLG4LnWjPdo1oFV16j
+	 eXblQgtlBODkb1fAFjHj+R1f5jkpGEk1Py9UAAU7g/8HQgo/+zMdJ5xIj936cF3yFKHfy
+	 pZqoU7Y1Tbr9owNchcmZ7bPCo/DFLk35BUIrDxtAS7WYH3nvbImoWt4OxjT1ftuLCVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270787;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=+ZOt0yfs8N8OJBrxayZCebaNAA5SKHJ2nCL3DUzFEQs=;
-	b=tjebyl1XAYtlJk2cjbDevcM0F/fLYhLG+7BRYPm07pQZIHEyxuUxdUWA+afDVvW5aL9c
-	 CRLl65bLjq2j/dHZkcNv2EZku5on8uVYRz4cF2kXYnsz7x7sADsyRoQijSvUI/P0HiCNV
-	 YN8rU0u3piW9codRrFmFJn5yyNezQQ+QNMUuELCHVuueZVdmQcJLZmNuKYpaozKB+gt60
-	 stq36xDUe8NzEJlmjYNwXriGWlxaUYr5uhNinz3Sny1wme6osvAhJAU87mURHdS2e5D2H
-	 E1DgfSPV0pvg6kafBQcBdPqr4/mXXXivNtryWtP8cb78qyzlncPZ/xFoQDCSX++M+Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270793;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=4RJfsm88h0nniI2ghTHJrIJBES2rSiWj61miqGICoq8=;
+	b=jWY30sSAPvzB4X9nW2eGw8zkCdafmwIO7ZWcnMlEinCaU8i0bSIo2OKweUSQKYaCcwdu
+	 qOS+a2Jwna/uRjRiJnc7DHrsgFyVv/SwX3cbBjOBR05T4TkvdirNuut1J104y2bPeIcCo
+	 bhlAhpOd3kPrD0G/CnoTML6FlFC6HRCdoVZsB2sTJE0exHbDL0VLm6/aJaeb6OlGAFnzt
+	 ouK+DkEo5G4uWcbSqHM2iWKZTOMGvlJmHhlxNQFq0tT5lBRCV5VLYfgkRyMk2EA7Ye7gg
+	 R6RkAMcp5vRnvoYVSmx1m+QpAboL0tnB1HGQ8wZMbA0PkwHJEcx4YsNxMRX/tb75d0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fs7pPvQ+;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD8860A260B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD8860A260B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fs7pPvQ+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+Z
-	Ot0yfs8N8OJBrxayZCebaNAA5SKHJ2nCL3DUzFEQs=; b=fs7pPvQ+PzPuSbf9Wx
-	jC7MZRiYA0ThsoKG79WuGumW8nATf041/8p43gUqYO4dyj/sDpMevvrXqSVGP82r
-	3UTPpr70GXXmPVdggKoB7754f5iuT7tEI4vhn4Ah62PCqF1xirvWBqVhA1D75V49
-	LVLBpV7qQDK9iYAMrWLOOPmCA=
-Received: from liubaolin-ROG-Strix-G713PV-G713PV (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgC3F7Cp6hBr4BFFJg--.15232S8;
-	Thu, 03 Dec 2026 12:06:07 +0800 (CST)
-From: Baolin Liu <liubaolin12138@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB37606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB37606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAAXIpO56hBr1wFGAg--.2146S2;
+	Thu, 03 Dec 2026 12:06:17 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jorge Ramirez-Ortiz <jorge.ramirez-ortiz@linaro.org>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 06/13] ntfs: serialize delalloc reservations with cluster allocation
-Date: Thu,  3 Dec 2026 12:03:45 +0800
-Message-ID: <20261203040352.1161120-7-liubaolin12138@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203040352.1161120-1-liubaolin12138@163.com>
-References: <20261203040352.1161120-1-liubaolin12138@163.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] mtd: nand: mtk-ecc: drop inline from mtk_ecc_wait_idle()
+Date: Thu,  3 Dec 2026 12:06:15 +0800
+Message-ID: <20261203040615.73775-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,95 +60,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgC3F7Cp6hBr4BFFJg--.15232S8
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF13XrWkKF47JF4ktrykuFg_yoW5ZrWrpr
-	9akryaqw18XwnrXrsrGanYqryFkw18K34UG3Z7XF1fXFnxuF4ak3ZFkas5ZFyxKF48Jr1D
-	Xr4jg3y3u3WjvwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcb1bUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g-Ej2sQ6q8JjgAA3X
+X-CM-TRANSID:rQCowAAXIpO56hBr1wFGAg--.2146S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7XryUKF1kCF1fuw13Gr1kAFb_yoWDKrc_ur
+	1SgrW0kF1UCrs7KF1Skw1fZFWY9340gFy0qFyqq34av39xt3s7C34kWrnxJF4DCr409rs8
+	Cw1UZa4Iywn7ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
+	6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6r
+	yUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJb
+	IYCTnIWIevJa73UjIFyTuYvjfU5byZUUUUU
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+mtk_ecc_wait_idle() is local to this translation unit. Drop the
+inline hint and let the compiler decide whether to inline the poll.
 
-The cluster allocator reads free_clusters before taking lcnbmp_lock, so
-competing allocators can both pass the space check using the same free
-space. The buffered iomap path also checks space and records its
-reservation separately. Both races can let direct writes consume space
-promised to buffered writes, causing ENOSPC and data loss at writeback.
-
-Read free_clusters under lcnbmp_lock and hold that lock while checking
-and taking a delayed-allocation reservation. Wait for the initial
-free-space scan before locking, and release the reservation if runlist
-allocation or merging fails.
-
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
 ---
- fs/ntfs/iomap.c    | 13 ++++++++++---
- fs/ntfs/lcnalloc.c |  3 +--
- 2 files changed, 11 insertions(+), 5 deletions(-)
+Follow-up to Miquel's request after the idle-timeout fix:
+https://lore-kernel.gnuweeb.org/linux-mtd/87se6dmjrx.fsf@bootlin.com/
+Patch preparation and review: Codex (Assisted-by: gpt 5).
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 8d4dc339b436..b4c9e854676e 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -466,8 +466,16 @@ remap_rl:
+ drivers/mtd/nand/ecc-mtk.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
+index f26097dab049..b6ecc95185ee 100644
+--- a/drivers/mtd/nand/ecc-mtk.c
++++ b/drivers/mtd/nand/ecc-mtk.c
+@@ -123,8 +123,7 @@
+ 	[ECC_DECIRQ_STA] =      0x144,
+ };
  
- 	if (lcn <= LCN_DELALLOC) {
- 		if (lcn < LCN_DELALLOC) {
-+			if (!NVolFreeClusterKnown(vol))
-+				wait_event(vol->free_waitq,
-+					   NVolFreeClusterKnown(vol));
-+			/* Reserve space before a competing allocator can take it. */
-+			down_write(&vol->lcnbmp_lock);
- 			max_clu_count =
- 				ntfs_available_clusters_count(vol, max_clu_count);
-+			if (max_clu_count > 0)
-+				ntfs_hold_dirty_clusters(vol, max_clu_count);
-+			up_write(&vol->lcnbmp_lock);
- 			if (max_clu_count < 0) {
- 				err = max_clu_count;
- 				up_write(&ni->runlist.lock);
-@@ -485,6 +493,7 @@ remap_rl:
- 			rlc = kmalloc(sizeof(struct runlist_element) * 2,
- 					GFP_NOFS);
- 			if (!rlc) {
-+				ntfs_release_dirty_clusters(vol, max_clu_count);
- 				up_write(&ni->runlist.lock);
- 				mutex_unlock(&mrec_ni->mrec_lock);
- 				return -ENOMEM;
-@@ -502,6 +511,7 @@ remap_rl:
- 					&new_rl_count);
- 			if (IS_ERR(rl)) {
- 				ntfs_error(vol->sb, "Failed to merge runlists");
-+				ntfs_release_dirty_clusters(vol, max_clu_count);
- 				up_write(&ni->runlist.lock);
- 				mutex_unlock(&mrec_ni->mrec_lock);
- 				kfree(rlc);
-@@ -515,9 +525,6 @@ remap_rl:
- 		up_write(&ni->runlist.lock);
- 		mutex_unlock(&mrec_ni->mrec_lock);
- 
--		if (lcn < LCN_DELALLOC)
--			ntfs_hold_dirty_clusters(vol, max_clu_count);
--
- 		rl_length = ntfs_cluster_to_bytes(vol, max_clu_count);
- 		if (length > rl_length - vcn_ofs)
- 			iomap->length = rl_length - vcn_ofs;
-diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
-index 7e00016f42ad..a4fe5077dd7f 100644
---- a/fs/ntfs/lcnalloc.c
-+++ b/fs/ntfs/lcnalloc.c
-@@ -219,10 +219,9 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
- 
- 	if (!NVolFreeClusterKnown(vol))
- 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
--	free_clusters = atomic64_read(&vol->free_clusters);
--
- 	/* Take the lcnbmp lock for writing. */
- 	down_write(&vol->lcnbmp_lock);
-+	free_clusters = atomic64_read(&vol->free_clusters);
- 	if (is_dealloc == false)
- 		free_clusters -= atomic64_read(&vol->dirty_clusters);
- 
+-static inline int mtk_ecc_wait_idle(struct mtk_ecc *ecc,
+-				    enum mtk_ecc_operation op)
++static int mtk_ecc_wait_idle(struct mtk_ecc *ecc, enum mtk_ecc_operation op)
+ {
+ 	struct device *dev = ecc->dev;
+ 	u32 val;
+
+base-commit: b3b86fbd14b98c6a1786308ba0ecd666827dcb0e
 
