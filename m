@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311843;
-	b=PC0LNNWEoiS8pfkC6oaPylpwXVaR551UmHLzhp3Df9BQsoUYKeXzQe4RSgKc/L75q3ML
-	 Gr25++Lnn3zFHZdmnkvaHaoa6FW2DMMqVM6gWGCgUvqaLu63TeUjvpKQqdNRt11ZdjuOW
-	 np5XduEqYZhzQAE9+AjkTOG6cI2/I3HSHaMU+bWik1kjCVPzw+KJaWGvSpjEZgCtcVKh3
-	 Hx/xdvO9RdkmAY052JGaIByURmudgihaFPjMJOFkoYmK7pvPBQbo52rvtkRttxnQqvIdp
-	 Ium/AohnDrhFW1wlSHSuw/xYvxWr16+5PAZJrIdrYbFi5U7gsEDFfW3XYbvvpudNj+Q==
+	t=1796311871;
+	b=ZuaV7MVM2JDxiBv9ZXg+55yTi/mVj9gF755Bbcm4/vmbBPdSX4jYHm+fcnujjMZE93mz
+	 ILM82Ed6ngNXWYs+Kdqj6PLTHxLzhTFGi5DMdNek3HKtYvb/9K4iKYEG4+WVkcp6+aekB
+	 WVb9LpmBLyF+B4/+PP2ZjGgN8frrUO85VuH35Ezc93Im4w9R2zkXwdZaZ6xzyVrqkNuc4
+	 mUu3fiL1ZPygBgjJhCkerTUf0m8eDGFZ16BYEipp3II3b0SZJJjcEnU2uOAjVj197e6xF
+	 epxJ9GyrqLRN9ZUFILSnRifw8C8pYDS1ZJ9ykSmav1sgQvdHl+fdXl09tz3RnjDK71g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311843;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5wLPqBpo+jMPk4TlMkYbqwDSCz1LhOzpwgFaWrW0FUs=;
-	b=4IdqDcsC2Z0PivXR0eWvUqETXc2GpSrqBT8ztxiVDqB5tIWmVJKrcbJ/oh6LIrdDMAQQ
-	 3JKvmcKDQsiksmbznDoLxDXXM4LJhi+9vkY3WItcJ9r7ODRNU4hqGeuJFadMcG4vN8hpd
-	 70LyN1SdtHKEdvR+a41Yyg+OOC+6g3TLhBaCAaBWNs7dCh6UMs8DlBaoJhxMgBADb9BvK
-	 tU8JBVHR/g/d/N/32MR/YrVf5Zh2RUqKz1hywvSiE9QrjucdQ/dbfw6oe3bB1VRg0x3/y
-	 c182JWSV8p5heG7hpM9DG6Qqe2vRYHYxI+cJQc+LwPuagDvfnGyYF/hu2el/buqPLwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311871;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=X3PGrvqSsOKG/weJVBZ/eJWccqB//LFdL7H/fcb31tE=;
+	b=kT+kYhpX8s6P6bmtDF93WLcw8D1BmL2buAIMZLvi0/PMgorSl4rwdTQRCcwG99WK6/OQ
+	 VdTkYgLALIQTscN0ixfI3Wuc+Yrj1g2utwTp7GjtInQvYeliNaheG5/gYvU7YpdDG1gFr
+	 xhIMCB4XtIGHrjYmnmjmPA5bapo8xBldZYyMILDpy3dMaazGvg3onr4lOHuRRqM87J/zs
+	 A2nfkS2tuI9k9AnAXJ5lke0Vw7TpXPi/jnGg+Vb2Bhc9ZI4spcAd9NXwGTmbURaAD34z5
+	 hEvF1ZznpLPaoYifqY2pBZHExP9X0j2s6QaEdTeNohw/BrGDQkM8N3UqvH2QAbgIw0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH8k5dPN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=P002e9+s;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8963606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420FE606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 420FE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH8k5dPN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768391F00924
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:30:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311843;
-	bh=5wLPqBpo+jMPk4TlMkYbqwDSCz1LhOzpwgFaWrW0FUs=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=AH8k5dPNnSpS7MQd6odhq7YGuefG7RyIGU22A5spy/Tb/ZbjBAq2QwETZSURXi/53
-	 c8ZA9KnD+3T8VuDjAMCkjAykrl93+E29q2x3r3G4zGDhBPM1QJlfnG0MGm4O/U6BuM
-	 LfMb24WMx3Z7n3VtzV61ZPtDkdAd4bpwrJ/wjoh+DGC2sE3y6OrVtteYsyV6kmqlWQ
-	 ivbz7mY5S00jg1T7DCdS6k6PLChtvoV6TvsZhIIWP3qsAawLARqmh3jmXuPvVhriPX
-	 x6iMunzVbWKG7fne6qX44rj4mJtoLLeh+atOvSciumwDvF8xrlGOSHpzUMblK+oN0O
-	 rJ+61ZETCFWgA==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae417eb235so124561421fa.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:30:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF5wCYmVyb49nK/3hEvW5Dz2RlBUcynU8juagRX/M05AObb3FaWEsAw0nvvNJwCKn63A9cfUNhgO2NGKdI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lGN6kce++NxoulkaDgzTV9ssVaBNHdE+RZchGdBCwOTU8UO2K
-	JQYeBn50KPzA+WZL9tNA2khOphT/Az1HJ2I4gylHCruPXKAVDfKr6oCg6mC0obbdnsGGsnR8sLG
-	wzy/2fGlfeSz95utrDWMqRwK7ktYmYwY=
-X-Received: by 2002:a05:6512:1193:b0:5c3:36ad:3736 with SMTP id
- 2adb3069b0e04-5c336ad3898mr6841353e87.52.1796311841719; Thu, 03 Dec 2026
- 07:30:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=P002e9+s
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso135929365e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:31:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796311869; x=1796916669; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=X3PGrvqSsOKG/weJVBZ/eJWccqB//LFdL7H/fcb31tE=;
+        b=P002e9+seK3kKdXpY/d35W6oXYu96F31zz3HnKwhfXgEW/AbNkj4S1pkRr9UydjTct
+         F/bEgn5rdP8EKut6DDm4QSr8bys2Bnn/a/t3Uu0Ll3j5C1FE+9yQuN83dx1IxptQkeCq
+         KVp+WNSP15c08y7k6QaGcMPldSfB0yUorXG0aE3uwhEkrO1DfNOO/o5uaMWEX+TxUQ3k
+         9cUZasvrLG8qsb5ypSI7O1/AgQOf+ZP8sPUA9UIyX3B7l/jiu1kYN43Wa0VjUoNOGJKT
+         9iHWbJARWTEYKFNJnoElAEJr8Wdo+wCXPGy+ZDK1PysSoMGvYY32AWKhnWiCLtWeByL4
+         A3sQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796311869; x=1796916669;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X3PGrvqSsOKG/weJVBZ/eJWccqB//LFdL7H/fcb31tE=;
+        b=pLLylnv8ee0+LAIX51uRsA7WMAMptJif/cZ+zQ0EFsD6hWCwdo+9T0FLcxWcDG/Mv9
+         cBkUdBNaTPeukm17IP38pg69objc+d96/semiJseKLk9z2l6ZOSYPQrOY6tPmtl9xrAl
+         n510uLUUEN8iOEMt+ZyIp7xC2FbJMWBbozGnXN+yk03iHki0JrCf6q5c6YaHhaM++X/N
+         DEDQ0r7uY1Gr9XwdwblCC1qa4WimEf6W6HyT3UvEIR05Dy06CeyxJIWNQSxumaiKRTem
+         DZpoq2KJ3yAFHWB+BpOIalzB9bqRE+InrN6lrHRfkbwDzEb7Qu/4hJq6PLZ4WsmTfdO7
+         z5VA==
+X-Forwarded-Encrypted: i=1; AL+hErFQT3wzO6xPDphu00ECKMQ3QLYAiP3KVwo5t3Q3oAXWP3rBXYks66mjTys6CWJ/CA9Gu8DSB++Eq0e5kVE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jCiOKhn31KKe5w1pJJFOJRLiOCCtIZ83ts4xQmsDCDMWiQp1x
+	6iqqoZ0quuXdLj3KJR3+kk63wYk6GFtEKhnvEKutHfUR4S2dFWWBQ8s6lZaA/1nUGic=
+X-Gm-Gg: AZFdTZceMV/hH/5AkjpiuyGjKK+3oNy7drK13sHkT9abyRddaBDZUI8cbzNJtgeawST
+	prIffNIfB/u/56ohmMTi36OUSa+oa0yQ3hmeCpQ3UFdJDMfVNr+iTPDsIzcKadsEPR+5NOSl5SQ
+	M3HX6DPdbXIFwWplQ2SYYyLoMJt+DUs5Z2egIWMK/LbQKzmbwOq3h4n1+vrmOjpveMIpRdCzPx9
+	Y3Q8FX3GC0cz4q8wjnpP5tu8k3gNZhbY+q8ujfB4APlxiAlCnfqTOQqgWRQSayOeTQQ3DdQLuVL
+	7hiMDxflbWopuhmmPBL//KldfWcR8r0WUFwZdSDa/tGXe4O6LqnsbDbAkUuMf28RH8JblK68oNe
+	bWw6V37gKBW8ObglibMQaQgaWI9LA0rhe2MHU8aIGn9JM2Qh0o/Vk+vwSK/ZJXLZUwsHjU6teXF
+	zIExr5jb08NY1njzGB3Wzr7gTIf1IshnJzYNmx1KbHZOtxCiVeCMpzttN5DQWC+iZ2/RsT4dwSe
+	bdzE0Oy7ogyTXBo6A6XtNk3XPUpxtyEeht8npZQd5NY8vX4ji5q21ZP1p2NT8Dz4TXGNsGDdnMx
+	nLea0/XJoodbeLdxq/WU1KrqFPUc/KNhvFYCJMo3Q7bbfiMGqnMkeHb5On1vz61sxrKgMg==
+X-Received: by 2002:a05:600c:4689:b0:4bb:d8f0:20a4 with SMTP id 5b1f17b1804b1-4bbd8f021b1mr96518265e9.26.1796311868581;
+        Thu, 03 Dec 2026 07:31:08 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm91009205e9.14.2026.12.03.07.31.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:31:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,300 +89,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:30:29 +0900
-X-Gmail-Original-Message-ID: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
-X-Gm-Features: Aa3M54oVRlwY8SyZCOTw09kMWg_rieTpTidwL5GurZG3u1uZDV8gaJvaiXqazwg
-Message-ID: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
-Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC RFT v3 01/13] clk: divider: Add
+ CLK_DIVIDER_INVALID_ZERO flag
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+Date: Thu, 03 Dec 2026 16:31:04 +0100
+Message-Id: <179631186462.3767986.11395022103142864090.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1281; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=4pQBtQyrL4Ien+n4DVVIisDdPXpMKyLpo8BuATMSa0U=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3VZ9VqZGxWVafj16G2/OOdUZMqVUr2JLrHCPhm7qh
+ j06G490lLIwiHExyIopstRwV4u/k9T6Mmu6zm2YOaxMIEMYuDgFYCJKbxn+yn7kmytZ2/Cw25lJ
+ sLC4vHL7h0sbdu5d8IBl4+JHt1v2yDP8r814ceKz2iQtq+qeA7IsqQdW7d4VcKnhUqhu5q/1P/d
+ z8QMA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
+> When a divider register reads zero, divider_recalc_rate() currently
+> emits a warning (unless CLK_DIVIDER_ALLOW_ZERO is set) and returns
+> the parent rate.
+> 
+> This behaviour assumes a zero divisor acts as a pass-through, which
+> does not apply to all hardware. Some dividers, for example PLL
+> pre-dividers on Amlogic SoCs, come out of reset with a zero value
+> that does not produce a usable clock. Returning the parent rate
+> hides this fault behind an incorrect, plausible value.
+> 
+> CLK_DIVIDER_ALLOW_ZERO only suppresses the warning while still
+> reporting the parent rate, so it cannot represent this hardware
+> behaviour.
+> 
+> Add CLK_DIVIDER_INVALID_ZERO for dividers where a zero divisor value
+> is invalid. When this flag is set, recalc_rate() returns 0, making
+> the faulty state visible to the clock framework rather than hiding it
+> as a pass-through.
+> 
+> Return -EINVAL when the decoded divisor is zero in
+> divider_ro_determine_rate, rather than dividing by zero or reporting
+> a rate which does not exist.
 >
-> From: Andre Przywara <andre.przywara@arm.com>
->
-> The Radxa Cubie A7A is a single board computer using the Allwinner A733
-> SoC. It features:
->   - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
->   - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
->   - 2-16 GiB LPDDR5 DRAM
->   - AXP318W PMIC
->   - eMMC and UFS socket
->   - single lane PCIe 3.0 via FPC connector
->   - microSD card slot
->   - bootable SPI NOR flash
->   - HDMI 2.0 and MIPI-DSI connector
->   - MIPI-CSI camera connector
->   - GBit Ethernet socket, with optional POE support
->   - unknown Bluetooth and WiFi
->   - USB-C 2.0 OTG port (also primary power supply)
->   - USB-A 3.1 host port
->   - 3* USB-A 2.0 host ports (via hub)
->   - 40 pin GPIO connector
->
-> Add initial support for the peripherals we have DT bindings for so far,
-> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
-> The PMIC rails assignment has been determined by the schematic.
->
-> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
-> ---
-> Changes since the DT series v5:
-> - Add Andre's posted Cubie A7A board patch. It now gets its R-I2C1
->   pin group from the common DTSI. The board DTS is identical to the
->   posted version. The Makefile context includes the A7Z entry.
->
-> Link: https://lore.kernel.org/r/20261126172253.1097838-3-andre.przywara@a=
-rm.com
->
->  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++++++++++
->  2 files changed, 386 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.d=
-ts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index 62fab1d727d0..cdeb966031ee 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a527-cubie-a5e.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7a.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-> new file mode 100644
-> index 000000000000..9017cadf6c6a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-> @@ -0,0 +1,385 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-> +/*
-> + * Copyright (c) 2026 Arm Ltd.
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "sun60i-a733.dtsi"
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/leds/common.h>
-> +
-> +/ {
-> +       model =3D "Radxa Cubie A7A";
-> +       compatible =3D "radxa,cubie-a7a", "allwinner,sun60i-a733";
-> +
-> +       aliases {
-> +               serial0 =3D &uart0;
-> +       };
-> +
-> +       chosen {
-> +               stdout-path =3D "serial0:115200n8";
-> +       };
-> +
-> +       leds {
-> +               compatible =3D "gpio-leds";
-> +
-> +               power-led {
-> +                       function =3D LED_FUNCTION_POWER;
-> +                       color =3D <LED_COLOR_ID_GREEN>;
-> +                       /*
-> +                        * The LED is connected between VCC and GND, so i=
-t
-> +                        * turns on as soon as the board gets power. But =
-a
-> +                        * transistor allows to pull down the anode to GN=
-D,
-> +                        * so the LED can be turned off.
-> +                        */
-> +                       gpios =3D <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
-> +                       default-state =3D "on";
-> +               };
-> +
-> +               status-led {
-> +                       function =3D LED_FUNCTION_STATUS;
-> +                       color =3D <LED_COLOR_ID_BLUE>;
-> +                       gpios =3D <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 *=
-/
-> +               };
-> +       };
-> +
-> +       osc32k: osc32k-clk {
 
-Name needs to be changed to match the current expected pattern, and
-then the node moved accordingly.
+Suggested-by: Jerome Brunet <jbrunet@baylibre.com>
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 
-> +               compatible =3D "fixed-clock";
-> +               #clock-cells =3D <0>;
-> +               clock-frequency =3D <32768>;
-> +       };
-> +
-> +       /* discrete SY8089A DC/DC step-down regulator */
-> +       reg_vcc2v4: regulator-2v4 {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "ldo-input";
-> +               regulator-min-microvolt =3D <2400000>;
-> +               regulator-max-microvolt =3D <2400000>;
-> +               regulator-always-on;
+Brian, could you let us know what you think about this ?
 
-regulator-always-on on an uncontrollable fixed regulator can be dropped.
+-- 
+Jerome
 
-> +               vin-supply =3D <&reg_vcc5v>;
-> +       };
-> +
-> +       /* board wide 5V supply from the USB-C connector */
-> +       reg_vcc5v: regulator-5v {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "vcc-5v";
-> +               regulator-min-microvolt =3D <5000000>;
-> +               regulator-max-microvolt =3D <5000000>;
-> +               regulator-always-on;
-
-Same here.
-
-[...]
-
-> +&mmc0 {
-> +       bus-width =3D <4>;
-> +       cap-sd-highspeed;
-> +       cap-mmc-highspeed;
-> +       cap-sdio-irq;
-
-No SDIO.
-
-> +       cd-gpios =3D <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
-> +       disable-wp;
-> +       vmmc-supply =3D <&reg_swout2>;
-> +       status =3D "okay";
-> +};
-> +
-> +&hosc {
-> +       clock-frequency =3D <26000000>;
-> +};
-
-References by label should be ordered by the label name. So this goes above
-&i2c0.
-
-> +
-> +&pio {
-> +       vcc-pb-supply =3D <&reg_swout2>;  // via VCC-IO
-
-Use C style (/* ... */) comments.
-
-> +       vcc-pc-supply =3D <&reg_cldo5>;
-> +       vcc-pd-supply =3D <&reg_swout1>;
-> +       vcc-pe-supply =3D <&reg_bldo1>;
-> +       vcc-pf-supply =3D <&reg_swout2>;  // via VCC-IO
-
-Same here.
-
-> +       vcc-pg-supply =3D <&reg_aldo1>;
-> +       vcc-ph-supply =3D <&reg_swout2>;  // via VCC-IO
-
-And here.
-
-> +       vcc-pj-supply =3D <&reg_swout1>;
-> +       vcc-pk-supply =3D <&reg_aldo1>;
-> +};
-> +
-> +&r_i2c0 {
-> +       pinctrl-names =3D "default";
-> +       pinctrl-0 =3D <&r_i2c0_pl_pins>;
-> +       status =3D "okay";
-> +
-> +       axp318w: pmic@36 {
-> +               compatible =3D "x-powers,axp318w";
-> +               reg =3D <0x36>;
-
-> +               interrupt-parent =3D <&nmi_intc>;
-> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
-
-Use interrupts-extended.
-
-> +               interrupt-controller;
-> +               #interrupt-cells =3D <1>;
-> +
-
-Drop the empty line.
-
-> +               aldo156in-supply =3D <&reg_vcc5v>;
-> +               aldo234in-supply =3D <&reg_aldo1>;
-> +               bldoin-supply =3D <&reg_vcc2v4>;
-> +               cldoin-supply =3D <&reg_vcc2v4>;
-> +               dldoin-supply =3D <&reg_vcc5v>;
-> +               eldoin-supply =3D <&reg_dcdc9>;
-> +               ips-supply =3D <&reg_vcc5v>;
-> +               vin19-supply =3D <&reg_vcc5v>;
-> +               vin23-supply =3D <&reg_vcc5v>;
-> +               vin45-supply =3D <&reg_vcc5v>;
-> +               vin678-supply =3D <&reg_vcc5v>;
-> +
-> +               regulators {
-> +                       reg_dcdc1: dcdc1 {
-> +                               /* VCC3V3 on GPIO connector and power LED=
- */
-> +                               regulator-name =3D "vcc-wifi-hub-pci-gpio=
--led";
-> +                               regulator-min-microvolt =3D <3300000>;
-> +                               regulator-max-microvolt =3D <3300000>;
-> +                               regulator-always-on;
-> +                       };
-> +
-> +                       reg_dcdc2: dcdc2 {
-> +                               regulator-name =3D "vdd-sys-dram-ve-combo=
-";
-> +                               regulator-min-microvolt =3D <800000>;
-> +                               regulator-max-microvolt =3D <800000>;
-> +                               regulator-always-on;
-> +                       };
-
-Child nodes should be in alphabetical order when there are no addresses
-involved. I know we didn't do this in the past, but the coding style
-says so. So please fix the order of all the regulator nodes.
-
-[...]
-
-> +                       reg_swout2: swout2 {
-> +                               /* SoC VCC-IO and USB 3.3V supply #2 */
-> +                               regulator-name =3D "vcc-io-sd-emmc-ph-usb=
-";
-
-[...]
-
-> +&r_i2c1 {
-> +       pinctrl-names =3D "default";
-> +       pinctrl-0 =3D <&r_i2c1_pl_pins>;
-> +       status =3D "okay";
-> +
-> +       rtc@51 {
-> +               compatible =3D "haoyu,hym8563";
-> +               reg =3D <0x51>;
-> +               #clock-cells =3D <0>;
-> +               interrupt-parent =3D <&r_pio>;
-> +               interrupts =3D <0 3 IRQ_TYPE_EDGE_FALLING>;       /* PL3 =
-*/
-
-Should be IRQ_TYPE_LEVEL_LOW. And please switch to interrupts-extended.
-
-
-Thanks
-ChenYu
