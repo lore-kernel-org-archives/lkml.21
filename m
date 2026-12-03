@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258932;
-	b=xuv/QH+95W9M//0e6+Fkcvb5L+Rm70Su+qic4RhlogK+Qhy0ixqTqmZlvSW923bFbSrB
-	 iYeFynMVsT5GYJUKGrUuUxxqbSmLKbBlYp9jJFrIN6zwlakj8sH+Dhky3WMaOdsEymytR
-	 p/7TKnmbgnNxHbxAjpNmYm0M3o3JOyiKR09S2B0uMGCTyrwtfkNC3Lj99J7Q9O33PRfTy
-	 sC7ucMRdgBZTG1EjxLe50m7UuorWgrXCgdwwoSZiN08xUqPLFxG2/jEXdMppS4GDweQjp
-	 Cqc0MfXGliNLSYb9s5gEzawjtDzt7rn8tnNZ2i3M1IxHOPvzR3IxS9/+y/1Zrmi+kvg==
+	t=1796258934;
+	b=kFvc0LqSvy3rjQNcrbj1IsxprmhcXuFoT3QKEr8jkHWqIuvkPSxOSo/O/U69LJ83xleN
+	 z67fr0sYhM69cpatLG70aO0by13wnDaLX74Kh6vcKKDUj6d9cq/hsZ9DqoB7ZNJhtoABi
+	 ddQE+09laF1xSo9LvzlwpvO/ufAL5rBuA706SU+UGDC2NEakTukBeuUNgcJrUJ+sl4719
+	 BSo2l70h+iQ1v9odr134SlsGAJzaxSikS248hTJSBLaaM27dgQ8W9EOaZAHiGoxBYI08j
+	 CxGCqZw6lHpiZqSQCFXh2nHwj/mpKnjwgbJjKzTeKrZLI76iVPsIGp4nfOxecpvWJmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258932;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=acsD355jsPdh8TdTQBNiKgt8e1YQHwJi6awBi0snayU=;
-	b=wfLpQsgUJxq67jqTwEtKLfOyNWkrMgYhj/VIqnIgBwzM9iG7ycGL0/Hrc2c8irXz8nz3
-	 gIfjhcDDP3eOBYoTuN1x2NZC2v/7bKiN0r2D6A0K+MhZ8rYwvzJ4ge+5i+dpmTtkr735D
-	 gmiS9q2y0IIBiWMr8/ymoZ941pgXN846Q9utDp6+HDnPz3/UosfF9UdQi34b+RFCE5+cA
-	 FIfMRBWFTJJ32aNhzsp+419O1bQjCFNiXvxDHAmuXHQWtK3e7YU9j1mgvho/rt+5OrG6M
-	 G2wO8epX0lckXFKvYQxreoghKL0TEMPEpgIUYB0OETun7/GIvH+XINx1FW/r8+FKohg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258934;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kMkkLi/jVHrtTw5cmGARtAJtOds4vIyD/XY2GkrYQpU=;
+	b=GaEA1Kb5REsibchCVAuzCF9QQ3FUtGrx9l8eUYPRYUXfh1YIsaXOHWKlXqHJTduA1OVH
+	 svBrHvfrou1QVwZhzctYtwPztBoZ32Ys6XtGPH8jSzAaAEjnY1WwiVYPFrWMzIGvfpPit
+	 QI+AtYhbjDJK/bNXEZP6Wb3r0VjkUdMTD8nhlm25Wzj7fRwGwxNJ7Vca+9egfliN54p4e
+	 nZqUKUNq3sCzwER/4ghQSDQcPFfUV2DPFcKHlvwsMYlbvAtRxndbixmc9ppaUKK2BBvvT
+	 /oFDHxRP2KDodQ6CsUR51O3gps6CaXJGxVivkNlWfZreJAvuzDF25ZMNvfNBEFOlgIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZctO9qj+;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E301B606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E301B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C306606A68B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C306606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5adf7eacdso3684441c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:48:51 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796258931; x=1796863731;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZctO9qj+
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso2940882a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:48:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796258934; x=1796863734; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=acsD355jsPdh8TdTQBNiKgt8e1YQHwJi6awBi0snayU=;
-        b=zOyZFLHf9+kkdlmwXTe+1O8GUBsv7k1MTpqbhTARhEM2M/Xqqt+skYDblK6rQQNBg0
-         TRfyX4DL48idgDkTQ5Y4EGKd9yLs0z2iYrpsFhZ9MXKUF9gaYDyanubQqIiIJhXgR2Pa
-         D7AGJyue4px5p0uOrjZGED1DXV6lJhu5oTg1rHyd5K7TJyYWjZqfCCVElfMriIZ5NS33
-         CHPmzOfzpn+vuR2eSw9SCyTch45ezJrCU45jm6IJx6VMGFhRjciMMx9S43JFv6hd+G12
-         QodhnU2+WGiQEIEUnJNiTFg/M0AN5qwYBMNf5O/G8OdNKnZfQWOqkoCrLGQlkZ3gXTc5
-         se/g==
-X-Forwarded-Encrypted: i=1; AL+hErE8QdG9Vla8H6xF1fX29LOUFEygnjI13/a9fn9BDegkCif8jfvXfJsks291tBJEiVcMSpfD+iB+CAMinSo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4qNNdcXct0FA3JTysx8zsfKY3z+lGvAtvsZPMXFgA9sGlc1z3
-	6ADvFV89t8XRNxAUSuUUDDzwa3rxcBHinGfVbMlMFK1+82d1eL5ob/he
-X-Gm-Gg: AZFdTZd6d08mhwd4PU2QwRdS7as7ioBW82GG6cEUhbG+nv/ijFORnlxZonoK0zOgyAS
-	quijZO94Abt8x2aC+8v1wTQ1GeB9PGg0/ormJe1U0npfS5cRWS3bSUsYQH9OtVlOrK1FcVmNPk5
-	cCdIMp0f6aNYCfmNgw2dwk8Y44quIM+nw0o3iM0CPJ2JBHM+X++b+tQcQjFC0wukTGZr9Q2eIo6
-	PreL5c0AzWsHmHPLIchfzAdCsoIdbWWe/zqf5MDyHGqij4jv5J2ll3wbtMKxcxZLFezVJPd5NtL
-	oPeWfqIYZb9rhFwpkzm9L3bfTySoEthyxDVAAMTzyJHqbk+y8nA8KRbs/XqCE25X7SFJuSU6JIJ
-	HiTWsxu+8isCHePPOzo2XlOiZDtE7vAyn+qfOuw64cydmvFN/27wHGgC/IIgGAJjKWTcEndxImW
-	RCTEGZJ7Reoz4n6T1NdKESl4Aabo63K1LH8KBVOeXbLvMBSOulkXtjhwGHi+CGgdO6D4nZu1DXI
-	2bx13MIPzW0OSBo1DjRm/1hDLfEdg80kC3+LvvNRejIMfIsgozRwsVqXyYDkluPBvSySYlL2Txc
-	TMqRgPhUTKJUO36Tc4MLQceIM9e9bICrqbe1vv1nRAlP9NZ+D5w=
-X-Received: by 2002:a05:7022:b051:20b0:1b4:e533:ff50 with SMTP id a92af1059eb24-1b556912ca9mr45889424c88.40.1796258930682;
-        Wed, 02 Dec 2026 16:48:50 -0800 (PST)
-Received: from 1.0.0.127.in-addr.arpa ([2602:feda:f390:d9f:513b:a385:56d0:4afb])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm95288870c88.1.2026.12.02.16.48.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:48:50 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To:
- Greg KH <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>
-Cc: Oliver Neukum <oneukum@suse.com>, oliver@neukum.org,
- Hans de Goede <hansg@kernel.org>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/3] usb: core: Close anchor capture-to-increment race in
- URB giveback
-Date: Thu, 03 Dec 2026 08:48:47 +0800
-Message-ID: <179625892787.5518.125698105951512215@kylinos.cn>
-In-Reply-To: <179625891568.5518.7782041808979544421@kylinos.cn>
-References: <179625891568.5518.7782041808979544421@kylinos.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        bh=kMkkLi/jVHrtTw5cmGARtAJtOds4vIyD/XY2GkrYQpU=;
+        b=ZctO9qj+34pVHoDXMUV60TJ6hkHgldx6HZ3gdyQNPN+qAZWOwRLeEFVFvR65dFu7fa
+         ON636qn9IupKcjHmc/yyzCtHnTykcKJsq9ZvmaVh9LLKKLvWEfsbDtZ3xVd3hdqdCfdn
+         oK886CWkeUEnnKiJwEyqbaDWHxFYJiCHZVKZL3fzaM+LLGG50aPhW6T3qsDpjz3qPBvN
+         vW7TY9fGyAEqcws47nncRv4QLYIBqWMMeZr90BXc8QDWv+7Xt9yRjGzoZJN2ycll6eEg
+         T4GhL/ewOX/C8QGAQgxXbc1PwPMEOWjFx4FZ6dZQ7zLGwAheqleGACsC111BbNGbCIS0
+         r38A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796258934; x=1796863734;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kMkkLi/jVHrtTw5cmGARtAJtOds4vIyD/XY2GkrYQpU=;
+        b=XSudTCW4+vXAATzXhTQUsy41oXYd84rFrVVVrEWodP3kZOV00VDY+RiHOxS83kN+gS
+         HEU5rG4Qwpm0ub3zMHj1jEduuQu8Ar4Z6uBRQIzXXztcaaOebU6ux5seyVwr1ItSKRe1
+         tQEHP4FDlGC/m/v412m4lB0FDtH07d6H98Dc9wt+bevBt1B01MfsA9L9ReyP6m7O/iLQ
+         dt7wTP6XGoimyEG/IDELy6naXmkH4kDzxn2XBVNm4pvnNjMMuua+K9Vf+bCGWBMwKqKu
+         8GzR6WuatTuB0+zce4FOAeOb/94Lf4AhIJiOuvbPlRpasp7zyFqfImqjR6F/07u7aiAI
+         R+jA==
+X-Forwarded-Encrypted: i=1; AL+hErE1qGNB2J2LuIEp5D5X4+DpczP2GEMJTALYsfcqWKL4lI3JWQe6dBWZPtUqTrPg6i3xvdERBIi+a1FwIBU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bprJjyqR5NzkC9SMam9W+Yn+Gzj1SyyS/bd4n/OdjysD10RQO
+	vONi6TGCdkc64qesM482ikIrzUXIREVj/p7IiZJ/nQYbGpiru61NANBH
+X-Gm-Gg: AZFdTZeRCkPtHpHwZ2KTXLkuQXnrelGFylMW97F8VfnJWXD7QXnFu3bLmiVoWpvd9pq
+	xHxNUtmxImHep4fn2QYM0Y4jQJadm3met1jhNlo/j3w6wgWMV1FQnljIv2qRXPNMpXwmq3BQ/Yx
+	E0G6DLasMlrOkcVyGiDmdP22XC/ehaojYcvKjVpHSoJEwWN8efyGUhPQ3PbCx0wi5rOQUyuz5Ag
+	kW0m2J8UgHo5KiJB5Bs0Ufw+hY0dhd7aN+xYqNNHPSZG5eb6CqeM2uTDncpgi7GPTVtidZlPWK8
+	GX41kyx32145A2El9KIJdmIb+UwyeqEA5Pd4lfrLFjncPp003roa/bdQqFXBBBPpxgjeF4/tLXN
+	vOHWLP+3uEW7VKXARZdx0FOzUl406Z1jGhrJ3+2yRG2QwncOfR2354n+/sDAiJz09eEDfxXF8/v
+	bRyA3HSaGy/j83V7cQYB6hh6q4B4tXsizEq5SK8gM2zvN31x0ULdYooE5pytFIBbh5xVQeY3YFX
+	l/MeJai1p+9biWljQzlWEqwsXRwvqhs3v77NtblM2DwX/KDdUwHx1ByeDjJLAmj50gx/wSFk53V
+	qCZOaqkxPhaZiyj6PHbyQWeU6+v9uG1hCLmWvezpxXXegTuFvOV3fLrfnMRVdo4+XITlcxdhDyZ
+	m
+X-Received: by 2002:a17:90b:4cd0:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3b41c925a85mr43768792a91.24.1796258933559;
+        Wed, 02 Dec 2026 16:48:53 -0800 (PST)
+Received: from [172.19.1.48] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784e6d1sm1482778a91.5.2026.12.02.16.48.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 16:48:53 -0800 (PST)
+Message-ID: <ac11805c-241a-4740-abcd-86423573e518@gmail.com>
+Date: Thu, 3 Dec 2026 08:48:48 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,111 +93,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C driver
+ support
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>
+References: <20261130032346.1720769-1-zychennvt@gmail.com>
+ <20261130032346.1720769-3-zychennvt@gmail.com>
+ <axAxYeQGI5HEZ-yi@zenone.zhora.eu>
+Content-Language: en-US
+From: zychen <zychennvt@gmail.com>
+In-Reply-To: <axAxYeQGI5HEZ-yi@zenone.zhora.eu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-__usb_hcd_giveback_urb() reads urb->anchor at entry but only calls
-usb_anchor_suspend_wakeups() after DMA unmapping and usbmon hooks.
-If another thread unanchors the URB during that window, the anchor
-can become empty with suspend_wakeups =3D=3D 0, allowing a waiter to
-return and free the anchor before the giveback increments
-suspend_wakeups and later calls usb_anchor_resume_wakeups().
 
-Add usb_unanchor_urb_and_suspend_wakeups() to re-check urb->anchor,
-increment suspend_wakeups, and unanchor the URB under a single
-anchor->lock critical section. If a concurrent unanchor won the race,
-return NULL so the giveback does not touch the anchor.
 
-Fixes: 6ec4147e7bdb ("usb-anchor: Delay usb_wait_anchor_empty_timeout wake up=
- till completion is done")
-Cc: stable@vger.kernel.org
-Cc: Alan Stern <stern@rowland.harvard.edu>
-Cc: Oliver Neukum <oliver@neukum.org>
-Cc: Hans de Goede <hansg@kernel.org>
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
----
- drivers/usb/core/hcd.c |  5 ++---
- drivers/usb/core/urb.c | 25 +++++++++++++++++++++++++
- drivers/usb/core/usb.h |  1 +
- 3 files changed, 28 insertions(+), 3 deletions(-)
+Andi Shyti 於 2026/12/2 下午 11:09 寫道:
+> Hi Zi-Yu,
+> 
+> ...
+> 
+>> +	if (!device_property_read_u32(dev, "clock-frequency", &val)) {
+>> +		if (val != 0 && val <= MEGA)
+>> +			busfreq = val;
+>> +	}
+>> +	/* Calculate divider based on the current peripheral clock rate */
+>> +	clkdiv = DIV_ROUND_CLOSEST(clk_get_rate(i2c->clk), busfreq * 4) - 1;
+> 
+> I would use DIV_ROUND_UP() here: rounding the divisor to the
+> nearest integer can make SCL exceed the requested bus frequency.
+> 
+> Andi
+> 
+Agreed. DIV_ROUND_UP() is more appropriate here.
 
-diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
-index 8e8a5f59b319..0d7ee6b625bc 100644
---- a/drivers/usb/core/hcd.c
-+++ b/drivers/usb/core/hcd.c
-@@ -1630,7 +1630,7 @@ int usb_hcd_unlink_urb (struct urb *urb, int status)
- static void __usb_hcd_giveback_urb(struct urb *urb)
- {
- 	struct usb_hcd *hcd =3D bus_to_hcd(urb->dev->bus);
--	struct usb_anchor *anchor =3D urb->anchor;
-+	struct usb_anchor *anchor;
- 	int status =3D urb->unlinked;
-=20
- 	urb->hcpriv =3D NULL;
-@@ -1641,8 +1641,7 @@ static void __usb_hcd_giveback_urb(struct urb *urb)
-=20
- 	unmap_urb_for_dma(hcd, urb);
- 	usbmon_urb_complete(&hcd->self, urb, status);
--	usb_anchor_suspend_wakeups(anchor);
--	usb_unanchor_urb(urb);
-+	anchor =3D usb_unanchor_urb_and_suspend_wakeups(urb);
- 	if (likely(status =3D=3D 0))
- 		usb_led_activity(USB_LED_EVENT_HOST);
-=20
-diff --git a/drivers/usb/core/urb.c b/drivers/usb/core/urb.c
-index 5ecde5dc613e..d1d7ed6e9950 100644
---- a/drivers/usb/core/urb.c
-+++ b/drivers/usb/core/urb.c
-@@ -15,6 +15,8 @@
- #include <linux/usb/hcd.h>
- #include <linux/scatterlist.h>
-=20
-+#include "usb.h"
-+
- #define to_urb(d) container_of(d, struct urb, kref)
-=20
-=20
-@@ -197,6 +199,29 @@ void usb_unanchor_urb(struct urb *urb)
- }
- EXPORT_SYMBOL_GPL(usb_unanchor_urb);
-=20
-+/*
-+ * Atomically unanchor @urb and increment anchor->suspend_wakeups.
-+ * Returns the anchor to pass to usb_anchor_resume_wakeups(), or NULL
-+ * if @urb was already unanchored concurrently.
-+ */
-+struct usb_anchor *usb_unanchor_urb_and_suspend_wakeups(struct urb *urb)
-+{
-+	struct usb_anchor *anchor;
-+
-+	anchor =3D urb->anchor;
-+	if (!anchor)
-+		return NULL;
-+
-+	guard(spinlock_irqsave)(&anchor->lock);
-+	if (likely(anchor =3D=3D urb->anchor)) {
-+		atomic_inc(&anchor->suspend_wakeups);
-+		__usb_unanchor_urb(urb, anchor);
-+		return anchor;
-+	}
-+
-+	return NULL;
-+}
-+
- /*-------------------------------------------------------------------*/
-=20
- static const int pipetypes[4] =3D {
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index a9b37aeb515b..362bfda497cc 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -20,6 +20,7 @@ extern int usb_create_ep_devs(struct device *parent,
- 				struct usb_host_endpoint *endpoint,
- 				struct usb_device *udev);
- extern void usb_remove_ep_devs(struct usb_host_endpoint *endpoint);
-+extern struct usb_anchor *usb_unanchor_urb_and_suspend_wakeups(struct urb *u=
-rb);
-=20
- extern void usb_enable_endpoint(struct usb_device *dev,
- 		struct usb_host_endpoint *ep, bool reset_toggle);
---=20
-2.32.0
+Thanks,
+Zi-Yu
+
+>> +	if (clkdiv < 0 || clkdiv > 0x3ff)
+>> +		return dev_err_probe(dev, -EINVAL, "invalid clkdiv value: %d\n",
+>> +				     clkdiv);
 
