@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316863;
-	b=niSQ09vgVwguDuu9SQ+5EgAUC2w8UhZPgOjIG/6qoBKrEjpV2b0lNMa6sC2Z9RnelsCS
-	 ak7k3bOd8G5PJ+nQn15Tsjrrkugkfw1Aimu41W3yV+DwAgP1a1PAIJ2ga+ugPMU/ve0+w
-	 fPDobWHoLoZ+xvn69HuVZ+m04E5QbQPs4zj27b0Kvrybbg6d/TX3QoCH7bZ6yDy/7/DGp
-	 ZgO4/DZExZjhVk0jtCeBOQS+RlGfr3J8bfKWDl7U9hoWBXPmfRJW4IKP8ceArxlPL8OHb
-	 UvVGydmMuGFMKWAbcD9X9K7rYx1jrbzSqWUxKHMXodEHem1yixVvUg2e59/KIfm2Zag==
+	t=1796316924;
+	b=TH3fLejChFGZQ4vweeM1LuADYAEGE7nIAYDnxEw5KnhCkMPEQaMK42dzKeIoWrFrk2G4
+	 ywEn3YC0Kr7R6GLisielZ82R7a1AkcKGSL+N7EUmpGlp3C0XcOy3D7gofGe1IdM5ijH0u
+	 E/pS6W5/qgYSqjaHHwWjl8gYb7jnDUUwxDqlISQxOBlnX9UqeRJbQNUEuW+oMYl9OPqsc
+	 Pj/YgHtAZqzI3/FQ+RRCT74Di5jtZx9VksPNJGUE+M3h/N/Xi8mmuMniRpQ//163dqm2W
+	 xBVlpZAm1KQ26sb9Bl2A3IRanzCZQFthLuybdropqf6dWOm2Yy3KBVA8pWdJP/JM5uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316863;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IL+PK59EVJmycy8Cny0/2i0+1myLqhT9vJ3O/cgQIuY=;
-	b=vzepQyPIZJB6TWsSq0WfUgcGgW9sjn08T4vf2ZrWUir+XzgCBznyYL767H210usp2L0p
-	 snFjpUoEVHuTZArd+WoYXJl6fLxB6C7uoMuZAEdVvvYUtd0Yfkb+TyRoxlRSmEKj6INnn
-	 lGPvC3NYpXxSj8S7FEDLdhmaznpxoHj02QGqhgybSXIQVporMTaZ/QGnEx9RQ+poMN+p5
-	 SuJiUYXL6uTBr4SSzSFEd/NqHOPzAqAVRudqEgQiaFAg4N4nJSl+K452y64xSdoj7t0xi
-	 KesNhLxLxoSKa9KfjeZeUnCC+9DwHFSYVVSEmWivRUOEDd8wHDq18LU0Ul1sGbuROEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316924;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3lOsIL7u5+LF49x63+CWTp9UakBoN+Mr+rj61Pcb51k=;
+	b=vaWwcHzH29yn4PUXytmcJxZq5PHotEwYuNAq55tGrysE472CnRZc0IwfyfRpZcLcCCr8
+	 3rsDd9Z7uswUWKZFLyUiN2HPTa1A8qZCvgT4T3ywfQd2o0uKL/1EaBdFbHZ1gdGl+/B5n
+	 +iaSBJlibVmUCZ8CjQm+rLfmE30wJmfxtZll24qxjz8QAsdIdWEDCm8UHFYO2hWwEowaU
+	 rg7hVI8WMLtviwgTvm5EbKy48r2xHkgSDH15nSz2CPG64G8zho1njZgr686/GXblDR8Aw
+	 WmoYLfu2e+nzMoQ8sAyr2S7/xG6prz9AZuV39Vq3tqCspBHLY4yRo4I1hkfDNzEOOyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unwy909B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hEPlsYMb;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZWjbbfSR;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B109606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4549A606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4549A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unwy909B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B891F00899
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:54:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316862;
-	bh=IL+PK59EVJmycy8Cny0/2i0+1myLqhT9vJ3O/cgQIuY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Unwy909B/iDAKTYLxTY+13QBis+LOIFZtpDW1SsXQImS6TLjljKHZfGTACW97MoM/
-	 JCHPyUb4CSM/1RvwK/6OENnoRmQ+sLOqfKO08TGU6NeNIVrka8UhZMwXt34Hs0TyMS
-	 nASDnAQCNnedPJWWb4TE9V09/qXFuziLLwv7cZNSA5JVl+vTzMW8EdQM8QkN5PjFf9
-	 0Mz+F8BO/tjaSEKPpOXcu6b0gxBRcaB8jQxndM/r6+TV6NnHNgBjLFCROYEU5O2mlx
-	 WQ5z6AgL5XbLv+YFih1SIZ7WfFYh2tZ/3CBR12WyGFSNyOOw0+69m+/vhQag2Ite2u
-	 UO7kZA594OaeA==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c50e26763a4so13650366b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:54:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGX4FU8f1Qf6hn1r4drn571QOlKgrPEPAcnnCVRgaqa/a6CGK1qv0018dnQa/NHVwx5wkh8N/sKo3RnoKc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UllaPQ6AuLwxA2HKwK+waySBwgROwTZmJSFqGmr+xAUEX0Ox5
-	yK2cu4IRS2KOKu8o5EOOXFkvB1CVsQCh1B+TIpS8bFgjfzdYAtgqztgasIIB/mYSUwhcVvXo1hf
-	TWDnTW1uMhnTegidBfApI83FRMmUM6CQxJ6e58UUgkA==
-X-Received: by 2002:a17:907:e11a:b0:c3f:98d4:dfe2 with SMTP id
- a640c23a62f3a-c513aac21bemr2348559766b.18.1796316861496; Thu, 03 Dec 2026
- 08:54:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hEPlsYMb;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZWjbbfSR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316921;
+	bh=sQlCYb935UZeY8kpATJMK7XNj+0pomSstHCza6AcYQw=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=hEPlsYMborROAry1XNVzPJEcbkwzmjPlD0yMch8eUx0k4vMSIU1pOmH+CsdR+YgbK
+	 NBiuhYdErJmXk8Ep6co+FiLbgDPxw0ftb1P9P9V6eT8dGMsy9LDeJe3CfalnKrlPFL
+	 U4xsTLw/TDmCwjgllPoosmbLXmrb40ZCPic3Jha8ssxD/RmHzhlCFC+mmlEMfWK2oJ
+	 AXUKtzNMP/flyybobSyM42eaVxhsOuFvPUu830btg9qpSD4dDrWWKWEXt/jl4px2Rb
+	 WJ7EZuVHSAz4Yf0xdBhslhQWqkFznpvO+izOVgWG8cUJI3sQpleQITt4kSEf7tHVca
+	 oDocgJXsvCKAQ==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id sg6d3C27R+C3BgzVGSiVcw
+  for <linux-kernel@vger.kernel.org>;
+  Thu, 03 Dec 2026 16:55:21 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316921; bh=sQlCYb935UZeY8kpATJMK7XNj+0pomSstHCza6AcYQw=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=ZWjbbfSRuKCcEAV5FZyH2+tsO6Ev1enC95hCIqFQ1ZHlXoEQ2Fk+4+mEW8k+tFCsj
+	 YiSMR7rsJipgtLPcmxLZDGeF2atS9z4IwwfJ/si493hwmnYiSWwsWYJ4KROQ0AQUhO
+	 ViRmq0YpH/JNR0fZ6keSUtOtN9OTYQJrnhYl83adNmMU5HbtvpAMC7WvHzL1QgGwp/
+	 tfxkiuUPvobDykOtrzKOt/9B6/OJKvOsrDL75LCvj904jGZKbl7EWxWZ6PVpcHaqNF
+	 7s62sP0UaasctP2Z0PpnArL58G+IyNh66fz0TND9Ry0e2FhHM05X9pJFrjw1kiWK0R
+	 lfLcf+EPMXEBw==
+X-Session-ID: o7B8QjtNRtqzdptBZ6aztg
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IZK/KoMlFqJZ+HmwKoEd+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id o7B8QjtNRtqzdptBZ6aztg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:55:21 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Tom Zanussi <zanussi@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing: scope named triggers to a trace instance
+Date: Fri,  4 Dec 2026 01:55:20 +0900
+Message-ID: <179620737571.2194197.4278377734144085291@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,94 +89,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
- <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
- <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
- <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
- <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
- <CACePvbUcTFT0t7nTQ=-RzRQe63Ro9o=qPFwxh=RorDjBaaKRJw@mail.gmail.com> <CAO9r8zMAhHU5YH71y6iEo6NoZtGMc3B8sJ02ou+xug8OMM=m-g@mail.gmail.com>
-In-Reply-To: <CAO9r8zMAhHU5YH71y6iEo6NoZtGMc3B8sJ02ou+xug8OMM=m-g@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Thu, 3 Dec 2026 08:54:10 -0800
-X-Gmail-Original-Message-ID: <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
-X-Gm-Features: Aa3M54oHIvTBl2dF4uVTfV-SMuuolSwWxmVMCJXZy_GDdb-jqCIRiTTA8FygYzQ
-Message-ID: <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 8:23=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrote=
-:
->
-> On Wed, Dec 2, 2026 at 5:51=E2=80=AFPM Chris Li <chrisl@kernel.org> wrote=
-:
-> >
-> > On Wed, Dec 2, 2026 at 5:12=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> w=
-rote:
-> > >
-> > > On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org> =
-wrote:
-> > > I think we still need to go through the swapcache to synchronize
-> > > incoming page faults on the writeback page, otherwise we could end up
-> > > with 2 copies of the page, right?
-> >
-> > The incoming page fault is still using the current swap cache part. So
-> > two page faults are fine there.  The write back is using a different
-> > folio not insert into the swap cache.  However the folio being written
-> > back is not visible to the process so that is fine. The page fault
-> > data will load from the zswap entry into the swap cache.
->
-> What happens if they race?
->
-> - Zswap starts writeback, allocates a folio *not* in the swap cache
-> and swaps in into it. Assuming writeback won't delete the entry from
-> the xarray or free it as it does today.
-Ack.
+Named histogram triggers are tracked on a single global list, so two trace
+instances can attach to the same named trigger data. Removing the owner
+instance then frees trace event state that the other instance still
+references.
 
-> - A page fault happens on the same page, now the page fault allocates
-> a new folio in the swap cache, and decompresses the compressed page
-> again into it.
-Ack.
+Include the trace array in named-trigger lookup and pause operations so
+sharing remains local to one instance.
 
->
-> Now we have two copies of the page in memory at the same time.
+Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-Ack.
+The reproducer creates two trace instances, installs histograms with the
+same name in both, removes the instance that owns the shared histogram,
+and then removes the alias instance. Access to tracefs requires root in
+the initial namespace.
 
-> Userspace mappings point at one and zswap writeback is swapping out
-> another. You can't have two folios pointing at the same swap slot, at
+The decoded trace is:
 
-The folio being written back can be considered a bounce buffer
-belonging to the block device side, it has nothing to do with the
-upper part of swap, PTE etc.
+  BUG: KASAN: slab-use-after-free in remove_hist_vars
+  Read of size 8
+  remove_hist_vars (kernel/trace/trace_events_hist.c:1110)
+  event_hist_trigger_free (kernel/trace/trace_events_hist.c:6398)
+  event_hist_trigger_named_free (kernel/trace/trace_events_hist.c:6430)
+  clear_event_triggers (kernel/trace/trace_events_trigger.c:649)
+  event_trace_del_tracer (kernel/trace/trace_events.c:4844)
+  __remove_instance (kernel/trace/trace.c:8930)
 
-> least not without a lot of special casing, or having the writeback
-> folio just written out directly to the swapfile without getting the
-> slot first. The data can also get out of sync if the mapped folio is
-> written to before the writeback folio is written out.
+The patch was tested on v7.4-rc5, rebased onto tracing commit
+175e5f3eddc6 ("tracing: Use test_bit() in event_enable_count_probe()"),
+and built there.
 
-That is the one byte refcount in the zswap entry we are discussing in
-the other email. We can use some exploration to see exactly how bad
-the change is; now, with LLMs doing most of the heavy lifting of
-validation.
+ kernel/trace/trace.h                |  4 +++-
+ kernel/trace/trace_events_hist.c    | 11 ++++++-----
+ kernel/trace/trace_events_trigger.c |  9 ++++++---
+ 3 files changed, 15 insertions(+), 9 deletions(-)
 
-> Overall, I think it opens a large can of worms if we do not go through
-> the swap cache. A lot of things can break.
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index ff08474d6e79..67e904b8bc03 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1935,6 +1935,7 @@ struct event_trigger_data {
+ 	struct event_filter __rcu	*filter;
+ 	char				*filter_str;
+ 	void				*private_data;
++	struct trace_array		*tr;
+ 	bool				paused;
+ 	bool				paused_tmp;
+ 	struct list_head		list;
+@@ -1986,7 +1987,8 @@ extern void update_cond_flag(struct trace_event_file *file);
+ extern int set_trigger_filter(char *filter_str,
+ 			      struct event_trigger_data *trigger_data,
+ 			      struct trace_event_file *file);
+-extern struct event_trigger_data *find_named_trigger(const char *name);
++struct event_trigger_data *find_named_trigger(const char *name,
++					      struct trace_array *tr);
+ extern bool is_named_trigger(struct event_trigger_data *test);
+ extern int save_named_trigger(const char *name,
+ 			      struct event_trigger_data *data);
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..eb01f85c0653 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6558,7 +6558,7 @@ static bool existing_hist_update_only(char *glob,
+ 		goto out;
+ 
+ 	if (hist_data->attrs->name) {
+-		named_data = find_named_trigger(hist_data->attrs->name);
++		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
+ 		if (named_data) {
+ 			if (!hist_trigger_match(data, named_data, named_data,
+ 						true))
+@@ -6617,7 +6617,7 @@ static int hist_register_trigger(char *glob,
+ 	int ret = 0;
+ 
+ 	if (hist_data->attrs->name) {
+-		named_data = find_named_trigger(hist_data->attrs->name);
++		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
+ 		if (named_data) {
+ 			if (!hist_trigger_match(data, named_data, named_data,
+ 						true)) {
+@@ -6727,7 +6727,7 @@ static bool have_hist_trigger_match(struct event_trigger_data *data,
+ 	lockdep_assert_held(&event_mutex);
+ 
+ 	if (hist_data->attrs->name)
+-		named_data = find_named_trigger(hist_data->attrs->name);
++		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
+ 
+ 	list_for_each_entry(test, &file->triggers, list) {
+ 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+@@ -6750,7 +6750,7 @@ static bool hist_trigger_check_refs(struct event_trigger_data *data,
+ 	lockdep_assert_held(&event_mutex);
+ 
+ 	if (hist_data->attrs->name)
+-		named_data = find_named_trigger(hist_data->attrs->name);
++		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
+ 
+ 	list_for_each_entry(test, &file->triggers, list) {
+ 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+@@ -6787,7 +6787,7 @@ static void hist_unregister_trigger(char *glob,
+ 	lockdep_assert_held(&event_mutex);
+ 
+ 	if (hist_data->attrs->name)
+-		named_data = find_named_trigger(hist_data->attrs->name);
++		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
+ 
+ 	list_for_each_entry(iter, &file->triggers, list) {
+ 		if (iter->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+@@ -6944,6 +6944,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
+ 		ret = -ENOMEM;
+ 		goto out_free;
+ 	}
++	trigger_data->tr = file->tr;
+ 
+ 	ret = event_trigger_set_filter(cmd_ops, file, filter, trigger_data);
+ 	if (ret < 0)
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index a2487ad7fef8..895a82dacb1b 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -1261,6 +1261,7 @@ static LIST_HEAD(named_triggers);
+ /**
+  * find_named_trigger - Find the common named trigger associated with @name
+  * @name: The name of the set of named triggers to find the common data for
++ * @tr: The trace array containing the named trigger
+  *
+  * Named triggers are sets of triggers that share a common set of
+  * trigger data.  The first named trigger registered with a given name
+@@ -1272,7 +1273,8 @@ static LIST_HEAD(named_triggers);
+  * Return: the common trigger data for the given named trigger on
+  * success, NULL otherwise.
+  */
+-struct event_trigger_data *find_named_trigger(const char *name)
++struct event_trigger_data *find_named_trigger(const char *name,
++					      struct trace_array *tr)
+ {
+ 	struct event_trigger_data *data;
+ 
+@@ -1282,7 +1284,7 @@ struct event_trigger_data *find_named_trigger(const char *name)
+ 	list_for_each_entry(data, &named_triggers, named_list) {
+ 		if (data->named_data)
+ 			continue;
+-		if (strcmp(data->name, name) == 0)
++		if (data->tr == tr && strcmp(data->name, name) == 0)
+ 			return data;
+ 	}
+ 
+@@ -1342,7 +1344,8 @@ static void __pause_named_trigger(struct event_trigger_data *data, bool pause)
+ 	struct event_trigger_data *test;
+ 
+ 	list_for_each_entry(test, &named_triggers, named_list) {
+-		if (strcmp(test->name, data->name) == 0) {
++		if (test->tr == data->tr &&
++		    strcmp(test->name, data->name) == 0) {
+ 			if (pause) {
+ 				test->paused_tmp = test->paused;
+ 				test->paused = true;
+-- 
+2.43.0
 
-Think about writing the compressed data to drive case. It is the same
-set of complexity you need to deal with any way.
-
-Chris
