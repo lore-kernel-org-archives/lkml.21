@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796301647;
-	b=tOVMmdyH6I9Qt/LZQtudvb4En2+XD00rTcIUczHWO76lk5eBQeWVOvG8TnhZPO8/6jMc
-	 Dwus9m6lia3vg1kj6MZeheoIj2ITXLUnE0Uf6ADu0kGQsCSuJ9XTsl+JtQlZfDjB2H8g3
-	 xNSFIM2zRJtlepL1iqbJWq1YlHjEIUIv0hvaVHrR+1Wbj4CtGPcsNU6IQHo83AAfLubJW
-	 oM2mUihCw3i61dUvyhc6xp36YXk2HKx1PA/PKRSyWW/E1CDtzgkaPdGtkEa/Rk6KgQt3W
-	 ngndRB47RMPqbQp3bD1inigamVo3pkgS4w+KX6blDycoy9S0EabVl2plyJgghzk+iDg==
+	b=kh1CBmeF0L4+EjeVlmtbCsgD03oNZSOsBmaneBGOLeQZ3/9ur4GiiutRksJpC3rXp/h2
+	 cFyp6baSPY1BL+Z45uMY1atnD21edWkQgdn6MK08IiHIwDGV/OygTZaZ1CrT27DB1AZq/
+	 ZyGYMBWwxBxLBxaQj7G6JR0dBRj03mkD8RKE0QMrLzf6VkWQ0CB5o7MxzmD6LQnoFHvyG
+	 mpHKZH2orkmlUZRSuKrqAPHlgTT+NyDPA4xhpMh2Ghu3nWqZdt6OJ8qHudtPOnkueJFoV
+	 9nlNoXdQ1YPPQUkey6sFti+i9AkIXCS6N+Lhu2cjJnFOAjCwGzFt0dfQa/qZGvTkNeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796301647;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MO8oF04rnJ2MRr70H8BCp8mqVaQTGAurzgebiYAN/3M=;
-	b=nNLQ8D/oP4UtkEpbk9nvfLe76hS7Q8RRPj+SPm6PxR4bmXMdE+gsGhb/FB+sL/sjh6K6
-	 +GamCvvcrwhu1y7hCiXpvKwa7fcyF0Mp6Bw3Tty8SLmNgspGGB6kEPDIqQg67co5cupKl
-	 sy0WyCxORBeCzDTqQHChC7ci7w7u5ZWzG/FPG2vpj1C6ngHivA3CPL8v9iBpIbnN+lsLE
-	 vraQhLjsZTX0Ty/imi5lGIuTg4OoYzneGbjIdr4yhSvUWKWiWqJjRbBy0G2K248BCKWRA
-	 xwxLpJhaFTMfWIiys9eBntY81zlzjujNN6Ut2mO0JTI5gKir75ROXamyEUJDLUXGdZQ==
+	bh=XjFgG3lbh7OzlqW43L2fLFoo7yKhZBAEjfmaCB6Wzes=;
+	b=3wPLSGogGu9hViF7Cq3A1EnImFC5t99BZOsg4vepdMlc1rgWSr31apKbflcVdji9KYYb
+	 7nmG5Tmx1b6QWWU3Biwy2ES9t9+trKd22mP1jpKXF2rMBa0bV/l+5eW0L44b2S9jjGFTg
+	 5jzcXmzLCi8saMaSbiqbpe49lD333nkLhVwYkPNgRUEZtNbvmv0ipT4WTyuJCNK4dHZCY
+	 KM2irDeWJVr+aLVfCG56LMQkiMbOHn1VEGU/RaNSxcHKFjyC+WTLsymU5Qctzr1Dl0WbI
+	 rNfA3qXNqv2z5Y6lHxI4UfxE/wFvBLMOPuel4w2sqB8Nq5NzjU2QZodl9Bt6/C2a/EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cc+rE+Ug;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DN1ta5ko;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EB9606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EB9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CE606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650CE606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cc+rE+Ug
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DN1ta5ko
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796301641; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=MO8oF04rnJ2MRr70H8BCp8mqVaQTGAurzgebiYAN/3M=;
-	b=cc+rE+UgT3YiXfTDfC6ypvZmddaJqj8lob7oqpdSGJ7WGfDY4VKTtT4kne/r8kjl6TKMmaHk6+CTC87+vmBOOMCR/kWgNmcZvb2DI7aA440c3rejYMAE9uLBi2WVxLkFvSzB1Ndo0SW/2rEfWcB2Uh3PcIlrEITTh+h3TH97TFc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEFrCH_1796301640;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEFrCH_1796301640 cluster:ay36)
+	t=1796301640; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=XjFgG3lbh7OzlqW43L2fLFoo7yKhZBAEjfmaCB6Wzes=;
+	b=DN1ta5koBqYAsM32aWF2VvGltf1wBpOmSUssvvf4UGoglNgmLPPaNN5BQ0UQfsgZLwdldHQ3NTAsz6RPD8nhffBiu4+nkEPlws82jxcjtCEmy+5QqlpKQ4Giezf7VqStJLU8e0jAh6InRVNW/Q8Xfo4/rfv9IdyHnRWfPJqE/SM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEFrBr_1796301639;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEFrBr_1796301639 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 20:40:40 +0800
+          Thu, 03 Dec 2026 20:40:39 +0800
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Heming Zhao <heming.zhao@suse.com>,
@@ -51,12 +51,10 @@ Cc: Mark Fasheh <mark@fasheh.com>,
 	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH v16 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
-Date: Thu,  3 Dec 2026 20:40:28 +0800
-Message-Id: <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
+Subject: [PATCH v16 00/10] migrate ocfs2 DIO from buffer_head to iomap
+Date: Thu,  3 Dec 2026 20:40:27 +0800
+Message-Id: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
-References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,158 +66,241 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Heming Zhao <heming.zhao@suse.com>
+This patch set migrates ocfs2 Direct I/O (DIO) from the legacy buffer_head
+path to iomap, so ocfs2 stops being a user of __blockdev_direct_IO() and
+LEGACY_DIRECT_IO can be dropped.
 
-As part of migrating OCFS2 DIO read/write code paths towards the modern
-and performant iomap framework, here introduces ocfs2_map_blocks() to
-replace the legacy, high-overhead buffer_head based block mapping
-routines.
+Reads are served by ocfs2_iomap_begin() over ocfs2_map_blocks().  Writes
+get a mapping of as many clusters as one struct iomap can describe,
+allocate their whole contiguous range with a single ocfs2_add_inode_data()
+call, and convert the unwritten extents at completion.  The kiocb is the
+identity of the I/O across ->iomap_begin() and ->end_io(), so the unwritten
+records and the append-DIO orphan entry belong to a specific write instead
+of to a buffer_head.
 
-In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
-mapping flags with the iomap API requirements.
+It is based on commit 799dd9365531 (next-20261202).
 
-Subsequent iomap integration patches will build on this core block mapping
-routine. The implementation draws inspiration from ext4_map_blocks().
+v16 changelog:
 
-Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
----
- fs/ocfs2/aops.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
- fs/ocfs2/aops.h  |  2 ++
- fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
- 3 files changed, 96 insertions(+), 1 deletion(-)
+Rebased onto next-20261202.  Fixes from review of v15:
 
-diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index 4acdbb70882cd..64fcf6eb3d89b 100644
---- a/fs/ocfs2/aops.c
-+++ b/fs/ocfs2/aops.c
-@@ -126,6 +126,76 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
- 	return ret;
- }
- 
-+/* ocfs2 never allocates in this function */
-+int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-+		    int flags)
-+{
-+	int err = 0;
-+	unsigned int ext_flags;
-+	u64 max_blocks = map->len;
-+	u64 p_blkno, count, past_eof;
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	int create = flags & OCFS2_GET_BLOCKS_CREATE;
-+
-+	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
-+		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
-+		     inode, inode->i_ino);
-+
-+	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
-+					  &ext_flags);
-+	if (err) {
-+		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
-+		     "block: %llu\n", inode, map->lblk);
-+		goto bail;
-+	}
-+
-+	if (max_blocks < count)
-+		count = max_blocks;
-+
-+	map->pblk = p_blkno;
-+	map->len = count;
-+
-+	/*
-+	 * If we see this on a sparse file system, then a truncate has
-+	 * raced us and removed the cluster. We treat this as a hole
-+	 * and skip setting the iomap flags. The caller will set
-+	 * iomap->type to IOMAP_HOLE.
-+	 */
-+	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
-+		goto bail;
-+
-+	if (p_blkno) {
-+		if (ext_flags & OCFS2_EXT_UNWRITTEN)
-+			map->flags |= OCFS2_MAP_UNWRITTEN;
-+		else
-+			map->flags |= OCFS2_MAP_MAPPED;
-+	}
-+
-+	if (!ocfs2_sparse_alloc(osb)) {
-+		if (map->pblk == 0) {
-+			err = -EIO;
-+			mlog(ML_ERROR,
-+			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
-+			     (unsigned long long)map->lblk,
-+			     (unsigned long long)map->pblk,
-+			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
-+			mlog(ML_ERROR, "Size %llu, clusters %u\n",
-+			     (unsigned long long)i_size_read(inode),
-+			     OCFS2_I(inode)->ip_clusters);
-+			dump_stack();
-+			goto bail;
-+		}
-+	}
-+
-+	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
-+
-+	if (create && (map->lblk >= past_eof))
-+		map->flags |= OCFS2_MAP_NEW;
-+
-+bail:
-+	return err;
-+}
-+
- int ocfs2_get_block(struct inode *inode, sector_t iblock,
- 		    struct buffer_head *bh_result, int create)
- {
-diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
-index 114efc9111e43..8dd6edd7c1a13 100644
---- a/fs/ocfs2/aops.h
-+++ b/fs/ocfs2/aops.h
-@@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
- 
- int ocfs2_get_block(struct inode *inode, sector_t iblock,
- 		    struct buffer_head *bh_result, int create);
-+int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-+		    int flags);
- /* all ocfs2_dio_end_io()'s fault */
- #define ocfs2_iocb_is_rw_locked(iocb) \
- 	test_bit(0, (unsigned long *)&iocb->private)
-diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
-index 8bee145e48887..0c2674615c3d6 100644
---- a/fs/ocfs2/ocfs2.h
-+++ b/fs/ocfs2/ocfs2.h
-@@ -515,7 +515,30 @@ struct ocfs2_super
- 	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
- };
- 
--#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
-+/*
-+ * Logical to physical block mapping, used by ocfs2_map_blocks()
-+ *
-+ * This structure is used to pass requests into ocfs2_map_blocks()
-+ * as well as to store the information returned by ocfs2_map_blocks().
-+ * It takes less room on the stack than a struct buffer_head.
-+ */
-+#define OCFS2_MAP_NEW			BIT(BH_New)
-+#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
-+#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
-+#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
-+				 OCFS2_MAP_UNWRITTEN)
-+
-+struct ocfs2_map_block {
-+	u64 pblk; /* physical block# */
-+	u64 lblk; /* logical block# */
-+	u64 len;  /* number of block */
-+	unsigned int flags;
-+};
-+
-+/* Flags used by ocfs2_map_blocks() */
-+#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
-+
-+#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
- 
- /* Useful typedef for passing around journal access functions */
- typedef int (*ocfs2_journal_access_func)(handle_t *handle,
+patch 2/10: ocfs2_dio_end_io_r_pr() no longer logs read errors.  A
+misaligned O_DIRECT read buffer returns -EINVAL, which was logged as an
+error on every QEMU alignment probe (cache.direct=on).  Read errors are
+returned to userspace, not logged, as ext4 and xfs do.  (Nico Schmidt)
+
+patch 6/10: when ocfs2_dio_add_unwritten() fails after the head/tail folios
+have been prepared, commit those folios before they are unlocked.
+ocfs2_map_folio_blocks() maps their buffers to the unwritten extent and
+leaves them !uptodate, and a read treats an unwritten extent as a hole only
+through ocfs2_get_block(); the already-mapped buffers bypass it, so
+block_read_full_folio() would fetch the uninitialized disk blocks through
+them.  Committing the zeroed content makes the buffers uptodate, so a later
+read sees zeroes instead of stale disk data.
+
+patch 7/10: ocfs2_dio_clear_orphan_locked() always drops the orphan
+ownership marker.  The redundant error-path WRITE_ONCE and early return
+are removed, the ret check is nested in the OCFS2_DIO_ORPHANED_FL block
+(the only place ret is set), and the comment is corrected to match.
+(Heming Zhao)
+
+patch 1/10, 3/10 - 5/10, 8/10 - 10/10: no functional change.  The v15 fixes
+are retained: the fsync transaction on CoW, i_blocks/touched_end on the
+write error path, the suballocator dealloc ordering, the sparse-file orphan
+test, the async orphan-pid ownership, the sub-page head probe and
+post-upgrade re-evaluation, the folio writeback pairing, and the EOF-gap
+wait.
+
+The overall design is as in v15:
+
+patch 6/10 reworks the write context, the folio preparation and the
+unwritten extent tracking for multi-cluster mappings.  Unwritten extents
+become a range with an owner instead of one entry per cluster carrying a
+physical address; the physical cluster is looked up at conversion time
+with ocfs2_get_clusters_uncached().  The buffer_head path is ported onto
+this and still maps one cluster per call, so behaviour is unchanged.
+
+patch 7/10 switches the write path to iomap.
+ocfs2_dio_wr_map_blocks() replaces ocfs2_dio_wr_get_block() and hands out
+a mapping of as many clusters as one struct iomap can describe, up to
+16MB, stopped at the first cluster of a different kind.  Completion
+converts the recorded ranges and updates i_size.  The orphan add and
+remove and the EOF gap zeroing move to ocfs2_file_write_iter(), where
+inode_lock() serializes the writers and IOMAP_DIO_FORCE_WAIT makes an
+extending write complete before the function returns.  The kiocb passed in
+iomap_iter.private is the identity of the I/O, so the unwritten records
+belong to a specific write.  ocfs2 no longer needs LEGACY_DIRECT_IO.
+
+The mapping waits for unwritten records belonging to another dio before it
+takes the re-write fast path, and the unwritten check distinguishes its own
+records from a foreign one.  Those two arrive together: a completion that
+fails part way has already converted clusters and dropped the locks but
+still owns the records and is about to write the zeroed head/tail buffers
+over them, so the fast path must not hand them out first.
+
+Every path that falls back to generic_perform_write() upgrades the rw lock
+to EX, including the -ENOTBLK / zero-length bounce inside the direct
+branch.  Under coherency=buffered a PR lock lets another node write the
+same range directly while this node does a read-modify-write in the page
+cache.  The upgrade releases PR and takes EX as two requests, because a
+single upgrade can deadlock in the cluster lock manager when two nodes
+upgrade at once; the inode is re-prepared after the drop.
+
+patch 8/10 keeps sub-page O_DIRECT overwrites of already-written blocks
+direct.  v12.1 demoted every non-page-aligned write when
+i_blocksize(inode) < PAGE_SIZE, which on 16K and 64K page kernels is every
+ocfs2 volume, so all sub-page overwrites took an exclusive rw lock and
+failed IOCB_NOWAIT.  Probe the partial blocks at both ends with a
+no-create lookup and demote only for a hole, an unwritten extent, or an
+extending write.  The probe runs after generic_write_checks() has resolved
+O_APPEND and clamped the length and ocfs2_prepare_inode_for_write() has
+refreshed the inode.
+
+patch 9/10 writes the zeroed head/tail buffers out at mapping time.  They
+can be wholly beyond i_size until completion, and
+__block_write_full_folio() clears their dirty bit without submitting them,
+so the zeroes never reach the disk and the converted cluster exposes stale
+blocks.  Submit every buffer first and wait in a second pass, so a cluster
+spanning many folios does not cost one round trip per folio.
+
+patch 10/10 makes buffered writes wait for in-flight direct writes before
+deferring zeroing and unwritten conversion to them.  A dio that fails or
+ends short leaves the cluster unwritten while the buffered data sits in a
+dirty folio, and it reads back as zeroes once that folio is evicted.
+
+Known limitations left open deliberately:
+
+ - ocfs2_page_mkwrite() still defers zeroing and unwritten conversion to an
+   in-flight dio without waiting for it.  A plain wait cannot be added
+   there: it holds the inode cluster lock and ip_alloc_sem that
+   ocfs2_dio_end_io_write() needs to convert, so waiting would deadlock
+   against any in-flight dio's completion, and it holds no i_rwsem, so the
+   unwritten set can grow while waiting.  It is also reachable through
+   get_user_pages() from bio_iov_iter_get_pages() when a direct read's
+   destination buffer is an mmap of the same file.
+ - a failed extending dio still leaves its orphan entry
+   (OCFS2_DIO_ORPHANED_FL) and the clusters it allocated beyond i_size for
+   recovery.  The in-memory ownership marker is given up, so the next
+   extending write recovers the entry through ocfs2_add_inode_to_orphan(),
+   which truncates to i_size.  An unlink before that still strands the
+   inode, since ocfs2_delete_inode() refuses to wipe an inode with the flag
+   set, until an unclean recovery.
+ - a direct write into a large hole on fragmented free space still allocates
+   a per-cluster descriptor array for the whole requested span before
+   trimming it to a single extent, and re-scans the remaining clusters on
+   each shortened mapping (up to 16MB, 4096 clusters with 4K clusters).
+   This is a performance limitation, not a correctness one; see the TODO in
+   ocfs2_alloc_write_ctxt().
+
+--------------
+# test report
+
+Single node, o2cb cluster stack, on next-20261202.
+
+## ocfs2 testsuite
+
+single_run-WIP.sh -d /dev/vdb (40G), mkfs -b 4k -C 16k -N 4
+--fs-features=usrquota,grpquota.
+
+79 PASSED, 3 FAILED, total runtime 5952 seconds.  Two failures are
+buildkernel data=writeback and data=ordered, both failing in 0-1 seconds
+on a missing buildkernel log file, unrelated to the filesystem, as in the
+pre-series baseline.  The third, xattr_test, fails identically on the base
+kernel with this series removed (flistxattr ERANGE in the -b 512 -C 4096
+case), so it is not introduced by this series.
+
+## xfstests
+
+./check -E ocfs2.exclude <90 generic DIO tests>
+mkfs -b 4k -C 16k -N 4 --fs-features=usrquota,grpquota
+
+52 pass, 10 fail, 28 not run, about 3720 seconds.  Per-test verdicts
+identical to the pre-conversion baseline.  Failures: generic/091
+generic/094 generic/219 generic/263 generic/326 generic/328 generic/521
+generic/587 generic/617 generic/733 - all pre-existing.
+
+Also run on a 1M cluster volume, so clustersize > PAGE_SIZE and the
+head/tail folio paths actually execute: sub-cluster O_DIRECT zeroing reads
+back from disk correctly, and four concurrent O_DIRECT writers over a
+shared region complete without corruption.  A sub-page test on a 1K block
+volume confirms written-block sub-page O_DIRECT overwrites stay direct and
+a demoted IOCB_NOWAIT write returns -EAGAIN without touching mtime.
+
+No WARNING, BUG or hung task in any run.  One lockdep report is seen during
+generic/113, a mmap_lock -> ocfs2 inode cluster lock chain via
+ocfs2_mmap_prepare()/ocfs2_fiemap(); it does not fail the test and is in
+code this series does not change.
+
+Nico Schmidt also ran v14 on a two-node dm-multipath iSCSI SAN (mixed old
+and new DIO kernels): single-node fio/qemu-io O_DIRECT, two-node concurrent
+writes with crc32c cross-verification, and a SysRq-b crash/recovery test
+all passed with no data errors.
+
+-------------
+patchset history
+
+v1 patch set:
+https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
+v2 patch set:
+https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
+v3 patch set:
+https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
+v4 patch set:
+https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
+v5 patch set:
+https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
+v6 patch set:
+https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
+v7 patch set:
+https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
+v8 patch set:
+https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
+v9 patch set:
+https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
+v10 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
+v11 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
+v12 patch set:
+https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
+v12.1 patch set:
+https://lore.kernel.org/ocfs2-devel/20261127033313.9169-1-heming.zhao@suse.com/
+v13 patch set:
+https://lore.kernel.org/ocfs2-devel/20261130100203.383093-1-joseph.qi@linux.alibaba.com/
+v14 patch set:
+https://lore.kernel.org/ocfs2-devel/20261201100724.2909559-1-joseph.qi@linux.alibaba.com/
+v15 patch set:
+https://lore.kernel.org/ocfs2-devel/20261202143507.1754776-1-joseph.qi@linux.alibaba.com/
+
+Heming Zhao (7):
+  ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
+  ocfs2: switch DIO read path from buffer_head to iomap
+  ocfs2: add ocfs2_get_clusters_uncached()
+  ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
+  ocfs2: record the fsync transaction when CoW makes clusters writable
+  ocfs2: rework the direct write context for multi-cluster mappings
+  ocfs2: switch dio write path from buffer_head to iomap
+
+Joseph Qi (3):
+  ocfs2: keep sub-page overwrites of written blocks on direct I/O
+  ocfs2: write the dio zeroed head/tail buffers out before completion
+  ocfs2: make buffered writes wait for in-flight direct writes
+
+ fs/ocfs2/Kconfig        |    2 +-
+ fs/ocfs2/aops.c         | 2344 ++++++++++++++++++++++++++++++++-------
+ fs/ocfs2/aops.h         |   45 +-
+ fs/ocfs2/extent_map.c   |   34 +-
+ fs/ocfs2/extent_map.h   |    3 +
+ fs/ocfs2/file.c         |  389 ++++++-
+ fs/ocfs2/inode.h        |    8 +
+ fs/ocfs2/mmap.c         |    3 +-
+ fs/ocfs2/ocfs2.h        |   25 +-
+ fs/ocfs2/refcounttree.c |    1 +
+ fs/ocfs2/suballoc.c     |   50 +-
+ fs/ocfs2/suballoc.h     |    5 +
+ fs/ocfs2/super.c        |    3 +
+ 13 files changed, 2449 insertions(+), 463 deletions(-)
+
 -- 
 2.39.3
 
