@@ -1,113 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.66
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796297554;
-	b=FJbQqf7Yxnn7oPdJmKhubhWeoXBOW2gCtRmsppVYJy13kTp7mdhUghxNbIY0umAClTVL
-	 a6FOvWktE4O8rPyvB8HLgFqagpyTl2D8zaHctH0tJ2QrWZnAwXCTPnMvsxgOKknJUE4ZL
-	 KbHfHxI7Kfr2HgKs81MB2Zl1bEgSFEjf5DCAftc3Dy7fFajpnyyHBpWMk2d+U0eUT8qsi
-	 60pKRq9r8S8VuC3ui5Ro7aigeyf/2pdftzXusSwS8+6ZkW4N/xcHREFfg4ue2Gbn/bGdI
-	 PtE5Kl4cmyn08wbVy9gR0Kt5urYVzcYgaZEFSWSBAtAskVQBkp8s3H+1MD2aZZ/icMA==
+	t=1796297655;
+	b=5AXUGBx76XcyGPzthPDksyQn90qiV3kIePiJzOM4VZVuBhVEHZt1hAV+xQ8yd7XqiRDM
+	 j1+MuKn7J8PWcwgu4Xs0yeZec+1IutjaXhlIJI/0Z5eUDsikEPSJeMEr5AnTH+Upop+pL
+	 A+UFoaRmf/wxQrV0yMFLwaVeJ2EC79LSSQOQuypjzq7ozYUt/BTCVuhYujd456yVYmBwC
+	 UcaV1BvquI+ZxHn1t1ybBmvUfP2rUZ8uRl1RvDwMNBvS7ZPuW+o6mccajzW4k5Fk6ZO+x
+	 FCFfrjTrOj96Fxo4OekanWPBv614W597XaRq7ODEcE5cxFeXcFTU8ZUcVz4OYWZnOSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297554;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297655;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Fn0MxtUkrP78BGjsRvrORM/5qKcHjoQt4s8RCTWu6OA=;
-	b=L76oYd4aHu78wH6vsDPS7nDu2wpVQBxhADeyDMovsZhKycP+xP8mNmfQT7BgEJJjbmiK
-	 lezx4SSEdVJtqei01NMXn6M6+WPC8hvTBctJkS3off8qXMUFhrp4o+5VEjTVIt5sCjZt/
-	 kf+gIRwYSrlQdtk/6CIM4COrWBX5QJBHY62we+mJUBbBfFDUvtD+GSJ+JZJZMaz4k9M+c
-	 IT6fFofJ3Ps1TATw1gKDzYMN71cIE6ODtBVlAHqUppbEOnk12ypgQOzIHC2/ukub5UIm4
-	 Rp1Tj1jq/X4gG9Hhmduh9yUVEaKMAzxi1HhkbF6UanvhUCKob+M7aHUqxG9ZmRaNMnA==
+	bh=ooCWuDLHsyfU1LTEjnejd24/jCfKg/wUKltGEV5vzM8=;
+	b=bAy02Bnz+PPfMrMm8bkb3Kg/OEy/xBF2JcoFPeeIm6RqOCZxgmHQOuIxjwXWaOJN4BKA
+	 7+bthnx+/2hrz8ZeLHfX33f5TIBQc9pILT44oa88ugFxYWnwSjxYoYJiUTE0pJNVCe3Dj
+	 6w76MzYBsXhD0fW3io8bWGrWMULzSDwb1kcg0DdodRYDlq5FYwfVV+7BGl0R033M0SrWy
+	 bl1z6pvzNRcpYDUQ1Hfn3MDWY8tpPklHDhp+rwX+/7k4aPubtmOgjEpUVhwdTAzE80tG9
+	 08RCJ8q5frYa6CT/lOfoElaurLWoAMtPGIu2m7syWKGYOZBJAFn/cj+Z6GdRDlCDGlA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fvzqfYbf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.14
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011014.outbound.protection.outlook.com [52.101.52.14])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VsBI3dwL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.66
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012066.outbound.protection.outlook.com [52.101.43.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0204606A322;
-	Thu,  3 Dec 2026 11:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0204606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 249F9606A32C;
+	Thu,  3 Dec 2026 11:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 249F9606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fvzqfYbf
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VsBI3dwL
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cMcRHRbT91jl30EUW5uhHyuCe9phy3dpHCumlRN8vDu++75UZNogZHIFdRSTmg3u9ZIeIE+1i3splsiSCJ1QVAnO/PNhuoQjNAmTF5/pnRMJy2JmjtjY3RnVXt7GYMXpu2mbfmxnIdj5/OuQFsvMdX4wYUCA0bSkDYcyjL4BbFmiRWzDjdh2Srp8JIr2VfTmzDCpdic8pGUyKHFnV17sTmKqGZE8IhBKe6UgOsjuhu95jMIIaeP5ORQ9uB3HT8hzOT6vU6IegJsoQQ6rl1laRavKNsiYO7W6rOUlxns75eG9wzio4mux4fcIm+mjFuXqVgEcYSgHAttMRW1Vopv47A==
+ b=KUAFW1b+MDOc3PigP2lVnpkxnllcvrsP9GZN80zJDfe/63PdYacy6itlW3YewS2TI9NUh/IU3gqhbtwxIZHRKQ0Z8cLpe9zQP9X+NDPvcQVplqhxCE1VW4Hw9tOzM4jAl6xiW0Rz9WCO2Bri+pxRaMTv68Y4SYAaDqxMXAqw50PmImUBOPnjgzPuScISXGvlYn9w+FxGK8V5lMFimzZxDNmrpXjFiVs1gfhnZ9ObkEHjAhxNnIlMhtMF+crcCU+ZHlTSLkCStM4VcNKzeZewBCFEv/zMRzx0BXp4yjyrzXVp8WV1XLRbtnHChc66cmAKcy1rbWkxTSWjuinNzydvEA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Fn0MxtUkrP78BGjsRvrORM/5qKcHjoQt4s8RCTWu6OA=;
- b=sSfiPS/54idUZQD94IvPZPX9hcOwjhlMdVVNO7WrQEVJsnncgWRq27Ma/lwIzAqypIoVfa399k5eLSOmmPeV3udW7cLPjbbo6EfeNHhAU5JDMllhqjfVGluUXQ9y7B3ezP0nT9z8QxWgWp6+kVFTBGOtZpxciJk5Ioa8hWuzV+PPMHQ4DIFS6Hpdnx1eKliXZE6Z9/AZdheI0bIexjlzbI3wFo8kFWjiRNS01x1YzBN1Nbm66qgNy+pPZUTHJnNopcGrPRJ5UkhgxDmLdaCaUFkG1yIMu8w/zHCUxcBWQGRa6JQP1S4swNg+tcKsj0Tz6y4Q10bCcOXNZjiMrMFjFA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ bh=ooCWuDLHsyfU1LTEjnejd24/jCfKg/wUKltGEV5vzM8=;
+ b=JvgFRMcUSWbqSdEUiHfoposNPH+O5qVD7vCzqPzBqRZPGVPP6sOFaIBBYAj5/hes5HuUmw/KODlEzm/kiBsFBGTzzcdNWAbJuC1P8MWP3Tw1z5uZwwyPzeUB0n1aqZC7TkDvvsjU8E8h8Yjowff1OGhcIUr2Xtz6YwbDn6V3/VQ3jHnUVirVAk3bentH4tA5MJoMb/9/2ipOzw49U3PO1559KsC2MOsO9oHkC8eGLJKMUq+zIVPQnESte/z4DTw/fZulifIzhTT/JpGWpGn5GoLTKVBm+HBff4kFEf/GtNib7oHSDShVdteQnEaz8MJQAMCojdnke2KrZqbg0dl2gg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Fn0MxtUkrP78BGjsRvrORM/5qKcHjoQt4s8RCTWu6OA=;
- b=fvzqfYbfA+FfCh8pCtcNyyMO6hTPxouzoY6hDyt2VY1TUeLqin1c4IV6KqVA/tav4Z27RoGSJraYItCRrA3sgj+3vHBup8pFb5NlVugW5o0x1kJT/j7CJJNnxR1fE1iziXqa2fe69BdGiceObV1rBz0DPz1u0OsU5FxlDzGQS4o=
-Received: from PH8P221CA0057.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:349::12)
- by CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9) with
+ bh=ooCWuDLHsyfU1LTEjnejd24/jCfKg/wUKltGEV5vzM8=;
+ b=VsBI3dwLzuIUvtAltuyRu1YDEViECoacWp3I+ozODkR7GOxpcecBMWZQiIxBwsvQF3mnY8KZhQLfI2NW7VYuF3kdubeeeDXFdIIGv14zNEUlaWkK4FU3RGa1TK0HJNF1QhNYorYO5rfB/HyOxo6TLYSmRVB00tVADRbXFRlIt48=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by PH7PR12MB8054.namprd12.prod.outlook.com (2603:10b6:510:27f::15) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 11:32:29 +0000
-Received: from CY7PEPF000000E9.namprd04.prod.outlook.com
- (2603:10b6:510:349:cafe::7b) by PH8P221CA0057.outlook.office365.com
- (2603:10b6:510:349::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 11:32:29 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000E9.mail.protection.outlook.com (10.167.247.165) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 11:32:29 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 05:32:25 -0600
-Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 05:32:24 -0600
-From: Pankaj Gupta <pankaj.gupta@amd.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<linux-doc@vger.kernel.org>
-CC: Arnd Bergmann <arnd@arndb.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>, "Tom
- Lendacky" <thomas.lendacky@amd.com>, Ard Biesheuvel <ardb@kernel.org>, "Kiryl
- Shutsemau" <kas@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	<linux-kernel@vger.kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	<linux-mm@kvack.org>, <linux-efi@vger.kernel.org>,
-	<Pankaj.gupta.linux@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>, Pankaj Gupta
-	<pankaj.gupta@amd.com>, <stable@vger.kernel.org>
-Subject: [PATCH v2] x86/unaccepted_memory: Do not accept ranges that are no longer E820 RAM
-Date: Thu, 3 Dec 2026 05:32:24 -0600
-Message-ID: <20261203113224.250498-1-pankaj.gupta@amd.com>
-X-Mailer: git-send-email 2.34.1
+ 2026 11:34:09 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 11:34:09 +0000
+Message-ID: <17f00eb3-8345-41e7-8d6c-68d7c7c63026@amd.com>
+Date: Thu, 3 Dec 2026 17:02:53 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, vkoul@kernel.org
+Cc: broonie@kernel.org, yung-chuan.liao@linux.intel.com,
+ Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
+ Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Richard.Gong@amd.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201082651.3700713-1-Vijendar.Mukunda@amd.com>
+ <89ff4a51-4346-4013-b645-4bcc8643509c@linux.dev>
+ <d6cff6e3-d8d4-4612-a08e-365bc36ce3aa@amd.com>
+ <89d18c0d-b19b-435c-aebd-e11c2793cb24@linux.dev>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <89d18c0d-b19b-435c-aebd-e11c2793cb24@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0177.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1af::10) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,160 +102,285 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000E9:EE_|CH3PR12MB9730:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4b355829-ad20-4e5a-60f5-08df51311cfb
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|PH7PR12MB8054:EE_
+X-MS-Office365-Filtering-Correlation-Id: bc1e8787-fc53-446b-ba66-08df51315878
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|7416014|376014|1800799024|23010399003|36860700016|11063799006|261009223027099003|18002099003|13003099007|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003;
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|4143699003|5023799004|6133799003|18002099003|22082099003|10067099003|260925021311599003|260925021911599003|56012099006|260925022911599003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|261026140227099003|261026121527099003|261009221227099003|261022105027099003|261009223027099003|261028144727099003;
 X-Microsoft-Antispam-Message-Info:
-	TG5YFcz32O6BZpyldNOhokNTt5/KBGjyUhjnz8edK+vGnd3LKQRDhlwXtdnhyzlfGmaX9zHK7oziaH3DGXjCWQBEewAA4MUTWqJxFTJmFA6uz9PuZgyEUehibtYnbCIthiVVJlCL/ToG9PTrN9wn0KQSyLoxoH1FaNDX1tPhoFNsyRFEVGR9YIwptGdi3XnbWK5H+kOz75mBmEKwPEb0OLq1xX4GCDKwBVBz/t6afJOC9b1XNDOchG7BX3yLl9wgpjD6Ymq6fC5B3jMRB443Tyjw2BV1bME6TY0leLg+GVEChrwOoFSPuST+o5jt/5Dmq/kAvu2hpvSCw9IQcH7wKjPSZHJXJSZPvmTwxnGfeWpyV/niYGkA4tFqcwgWJsVthm1art26ZCqUE52m2W+KAodnBKY6artVM7zxk6iOKiuP0jlbenyYlv9BDpr4I/PyQgNAORNEiqGFdccWci99ByCrMeJ6f5g6tbXstQ0rrCaa154DHJBB+1pYaux5IUTCamERywgNXpxJDvfp5sVRbUJjYZrOU7PPgB1ThD2d2HJHMqff9jhApK4ZPq7XqZjjPb2dq8B2wDmLIgzACtBPJeAZOU3LhPAkm7346LCjxDmZa/4UqK0hm6IT+ZfYU044UigFiGgVhZYQX6x6dKmdtQieam2YrbxiryuMuzMl4Pw=
+	aPAqREOg0cMWNRLl6gku5E5gjPuoFgDzQRFa/hjN3DQXgMcl9R+HNCvKQEK7OGjPxMsEXKp1gaSlD9mz6uA5YFgTJhz3Vhhi4JimQKOWPCrKROfXxGglJixO3/OH/Bo9MDvKRGNr81REKOjOwIx1aaPCj0yaPjiBXTKXUSbJqgQLEyTX4XgM5UhFdBNt1w6/obLV78u7tKzXkDC5piI+GSH6OrrlgS/mcwx9NB+ePjMXW5T4akWIPSPkgque+rmSmtZAvLnl6rc0+Qgmpn8rXZdMrmPZ/AIN4bA6eY0LYoalnsPMd9ZnadMPxY3UDZOqA8bTSjH3gC/4leLrGLsmzcZd9tgUtJkrktrHvQPt5eiNWe+J1DTs54G8dpz/QrqTy+RuCx8xmjSqBpTo4kxW8eHNgMffOjnxozRtX8L+tN9YHY1rXKaUmfKETFzA+3WwlcFawN+UFZaALgIDlfMGTdASKiSm1wX/goQ3WvWgufvT+LOS7yn8mwkE6s+6CCG6um9De9KlmWVbWGoWbDdJTAyCqknmbYd+IOG6kNr+Qbwz5+Oqp+sN/x6ELVn/8DIl3R0bw2kDCSK4y/nFEInHciewoYp76yqOYKbvYFDIeNc=
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(376014)(1800799024)(23010399003)(36860700016)(11063799006)(261009223027099003)(18002099003)(13003099007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(4143699003)(5023799004)(6133799003)(18002099003)(22082099003)(10067099003)(260925021311599003)(260925021911599003)(56012099006)(260925022911599003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261026121527099003)(261009221227099003)(261022105027099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	40bxj1VQ9qu+1UmMXadiv3Q02bmubgH7mduDC4lkf39mDWFqMoEr9HY6miKEpmG7hvlSo6o0olRw0Jd9NWaVFiZrJZVL+Pc5hdBOXqTIq13WZrhh5k1f/lk3qTfn4GTAgRi/vz6m+nmuE0OeVG7lAkrmwiZZLf5+/tQjPzJ2IwYUhQm28Y9NSQ8MryrSXQZG8+8GdttpTV04FZ8rvgLxKXq7LDLjLi+6Bq75Su8GFG2s2oDPLPeSkI5HTfKMCGvanQN9jPEc7iEI/2dKNgAw3Zo8d2ag5JgYaKUnNNCLaAP9Q8Ev0WYKehx3wgVFqbrO5AcFkD/MuRkpFzYwvlRMOiyCBrHNYf5qUCHDGUSvVQ8Nk+MhO865UPytrz33R8SvB0Dr3H3eWK/4cOR3ofsH4VVHxYYgJrjSsyt7nwxJSoE2Veag9ceP7JH/yXKCMFk2
+	=?utf-8?B?SEIvRGZmZlhpeThDaEZxVUVQbXdrUFhyQmhNbzliWlNoa01tRnZIWkxoRVoy?=
+ =?utf-8?B?T0FaMUI4dWlhd1RGMzBHL29ydWwrUTNUUlFjRW1kVDkrNUJHclN2OVc2cVht?=
+ =?utf-8?B?bTVvUlBGeURNdEl6LzdaSEtnakVrazRkd2w1QVV2MkxMVnhEUER1NmFzSFJy?=
+ =?utf-8?B?RnREclNvMFp4dE9IS3ZmdVpmbFNOb2JJRisrTmNiYzlwV3Y3R0dvZmxzdXdP?=
+ =?utf-8?B?ZG5qUkZTQjJrU0duUjJ4VFArZUtzOStGejlZU29USzBqMlVrUS9wV0xGblJJ?=
+ =?utf-8?B?UVdFV0dwMm1meC9xaThrMkZwVW1yUm1yTitTZFQvYzRUZy8wYmJUcFN1ODh4?=
+ =?utf-8?B?ZUlLNll4RDRWazNWOXltK3NYaWdsdS9QdURFT0lZbzdpc2I5UEhLT2ppZlJU?=
+ =?utf-8?B?c1VYSkhJc2t0dC9SRnZDejlGdWs1cVd0VndVaXRDZEZDMXBiNVM0SUhZNTVN?=
+ =?utf-8?B?N2EvZEE5N3Z4Umlld0xHdzlOQXFUeGNCUitnOU1hbjlDZ3U0Njg5dnMrcGtV?=
+ =?utf-8?B?ZDZhSkRGSFBHWm5HV0dNL2kyUW1FRlB4eUxJT0ZyL0dUdHhyeFF5L0lOaGRZ?=
+ =?utf-8?B?Wm5hQXJyVTJ6MGxhcHBSYm9hankzdnpUcUQyWGVKSHRKVC9DR2xCR2U2N3dp?=
+ =?utf-8?B?WTFSS1ovb0FFWDFBalk0cERYMTVTaWg3aGNtdUU5V0Zwd24wRjluNm8vQnpM?=
+ =?utf-8?B?ckY1WDJ6SnlmZ01DVXc1UlBKL3BTRzQ4UDQvOUhNRWsycGlscXRSMlp6Y0dB?=
+ =?utf-8?B?MnBnYXc5WjYzOXRYZU42L1VPZ1F1aDRjVXVXaktlR2x2UDN1UjZkS09ZNUda?=
+ =?utf-8?B?MWo4MS9PdXFld1YwMlppczBPWDBIbFY0c1NLbGd3UFE2T1g2S3BlOTc5WUJK?=
+ =?utf-8?B?WGJmdWwxN0crOUhLcVpqUmxUZkFWVFZvVEluN1FXRUt3QVFwajgvY2lJT1Iv?=
+ =?utf-8?B?TkhCYjc5YURXN1RIUjZhMCtEVFA2ZTJVNzl2MzM0d1dUV1R3MXBoME1pL09x?=
+ =?utf-8?B?akJSaXJhL3hHVVhmTjVTbFVPblIxMGxVTmkxRUl3ajZjWjN3QjJ3alQvbURu?=
+ =?utf-8?B?eTFSUGxXOWoxQTRobm1VRUg5Qkt5NjRZaFpVSEh4N2xxQ1Z4aU5Ya0VSeGdu?=
+ =?utf-8?B?bTBMSFVnNmZzaW5wV1lVOU1ZNDBWV0Q1V29odkg5bFdVaWI0ZUxoblFiejdl?=
+ =?utf-8?B?dzRzZDIzdFVoQmx5UUhwMm94MTVBZDREU2xkdFNrNVdxMWp0Z1l5VTBLM2I3?=
+ =?utf-8?B?OHNtQ25uNFVlaGpWYXY3RHUyZmEvVTQxWmdpMWlHbzFFeC85RVRramc3S0JC?=
+ =?utf-8?B?aUFiSmlrcWRzekZ4N0N2YXVST3N5UFpybE5KbHl2Z3FMUzJtdmxDVGlSK0Js?=
+ =?utf-8?B?Mmd1WFM1TVlSc0loeTQzMWI4T3ZjdGIvZDRaUWl4VHdCZDdMR0Rob3JybnlL?=
+ =?utf-8?B?SGd0ZG0wQ1EzYmpUTzRIY25xV3puWFpkRWdQeUVyMER3MFoyc0RyUzJiN0s2?=
+ =?utf-8?B?eEtPY3EweVJtTjRWWjdZQWVyWlhPbjI5R0JzRmNmYkhxUkd6bkY0a00wT1BD?=
+ =?utf-8?B?K1ZCekpMVGF3N0F6OElpSnQ5K3ExNmhtcTRrbzlVOG5CRkFPNmNtWUtwZGZi?=
+ =?utf-8?B?QXpZRStXWmZyMzhJOU1FTzMybzNGT2cvUzZnTWFiSDhwdXJSaC9qRXhsdzBT?=
+ =?utf-8?B?VWU0YVcyaER2MGdDcStjM3FHUXhvWlFMZkhDTGR3M0RyWWNFK2dzUUJldWcz?=
+ =?utf-8?B?dnhteC9TbzdDT0d1YjFjc1RBa0pMakoyU1haK0RiU2VHTmRoRXpRNWhneHZy?=
+ =?utf-8?B?TEVnc2YvdWtBV1creE5WMmZ3MnpxemY3eWJpU3I0SWtsMkhlOVVPbjdCODFs?=
+ =?utf-8?B?N3ZNdGFhWkhtakowM0V5aDdBdTFCRUN6bWRiRXJYcTU5b2FHK2J1NjAvei9P?=
+ =?utf-8?B?cWFBQ2V0UGYzN3hUMkZINUtNdTVTaWl2cm1UaFRnRTJySlBZcWZsYUZXWlBO?=
+ =?utf-8?B?MFBYVmo0MWF4RVdBSmpkdnplYUZXZ2E4bklUYndBMFhhdS9oVmROemJkalB4?=
+ =?utf-8?B?b2NaODNqN3VZNXM2Qnp2ZlVtQkViK1RXR1l6VHB5WGlZRzlVMTdsMXoycERq?=
+ =?utf-8?B?bXp1U1ZvMXpBb0wwZUxDaDEvVW9oUGhSSzlyektPTTBZb21JZG45eWtmS0ty?=
+ =?utf-8?B?ajR5aFJmY1JUNkZ0SnUzTXBUS2E1UkJ0bDJtbnp6aGVtVmJ6RWc2L21wekpj?=
+ =?utf-8?B?UEgwOXFyb1F2bVBxWjZsZW0wSU1CbVJwVThhZ2gvZzllQVg3TVAxSUF0WGtm?=
+ =?utf-8?B?Y1lveWNTSlZ2aDg1YTZ6cXUweE9EWG9SNDhGam51WWFuRTNmcVdNZz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:32:29.0741
+X-MS-Exchange-CrossTenant-Network-Message-Id: bc1e8787-fc53-446b-ba66-08df51315878
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:34:09.3214
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4b355829-ad20-4e5a-60f5-08df51311cfb
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000E9.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9730
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zFqvPFcJpRGfq1sYhIZSny2JlgFuhL1TRJLoIQ+DAx/R0Qlq0XU51lwKUCrEnugmz6cg/ZCK3bT8tFWUTbS5XA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8054
 
-The EFI stub builds the unaccepted memory bitmap before the kernel parses
-its command line.  Option memmap=<size>$<addr> removes RAM from the E820 map
-while its bits are still set in the bitmap.
 
-The removed range, such as a memmap=...$... hole, is then still treated as
-unaccepted RAM and accept_memory() tries to accept it.  The hole is not
-mapped, so on SEV-SNP the PVALIDATE faults and the guest crashes early in
-the boot:
 
-  BUG: unable to handle page fault for address: ffff8a14bfe00000
-  RIP: 0010:pvalidate_pages+0xc0/0x250
-   set_pages_state+0x41a/0x440
-   snp_accept_memory+0x3e/0x50
-   accept_memory+0x186/0x260
-   __free_pages_core+0xd2/0x240
-   memblock_free_pages+0x1b/0x30
-   memblock_free_all+0x275/0x2d0
-
-This was seen with memmap=2M$0x1ffe00000, a 2 MiB hole in RAM, on a 19 GiB
-SNP guest with lazy acceptance.
-
-Accept only whole pages of E820 RAM, and clear the bitmap bits only for the
-units in which memory was accepted.
-
-Fixes: 2053bc57f367 ("efi: Add unaccepted memory support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
----
-v1 -> v2:
-- Clear the bitmap bits only for the accepted memory
-- Round E820 RAM range to page boundaries
-
-v1: https://lore.kernel.org/all/20261102113127.161823-1-pankaj.gupta@amd.com/
-
- arch/x86/include/asm/unaccepted_memory.h | 44 +++++++++++++++++++++++-
- drivers/firmware/efi/unaccepted_memory.c |  4 +--
- 2 files changed, 45 insertions(+), 3 deletions(-)
-
-diff --git a/arch/x86/include/asm/unaccepted_memory.h b/arch/x86/include/asm/unaccepted_memory.h
-index f5937e9866ac..9e27a9953dd8 100644
---- a/arch/x86/include/asm/unaccepted_memory.h
-+++ b/arch/x86/include/asm/unaccepted_memory.h
-@@ -2,10 +2,11 @@
- #define _ASM_X86_UNACCEPTED_MEMORY_H
- 
- #include <linux/efi.h>
-+#include <asm/e820/api.h>
- #include <asm/tdx.h>
- #include <asm/sev.h>
- 
--static inline void arch_accept_memory(phys_addr_t start, phys_addr_t end)
-+static inline void __arch_accept_memory(phys_addr_t start, phys_addr_t end)
- {
- 	/* Platform-specific memory-acceptance call goes here */
- 	if (cpu_feature_enabled(X86_FEATURE_TDX_GUEST)) {
-@@ -18,6 +19,47 @@ static inline void arch_accept_memory(phys_addr_t start, phys_addr_t end)
- 	}
- }
- 
-+static inline bool e820_ram_pages(struct e820_entry *entry, phys_addr_t start,
-+				  phys_addr_t end, phys_addr_t *s, phys_addr_t *e)
-+{
-+	if (entry->type != E820_TYPE_RAM)
-+		return false;
-+
-+	*s = PAGE_ALIGN(max_t(phys_addr_t, start, entry->addr));
-+	*e = PAGE_ALIGN_DOWN(min_t(phys_addr_t, end, entry->addr + entry->size));
-+	return *s < *e;
-+}
-+
-+static inline void arch_accept_memory(phys_addr_t start, phys_addr_t end)
-+{
-+	phys_addr_t s, e;
-+	u32 i;
-+
-+	for (i = 0; i < e820_table->nr_entries; i++) {
-+		if (e820_ram_pages(&e820_table->entries[i], start, end, &s, &e))
-+			__arch_accept_memory(s, e);
-+	}
-+}
-+
-+static inline void arch_clear_accepted(unsigned long *bitmap, phys_addr_t base,
-+				       unsigned long unit_size,
-+				       phys_addr_t start, phys_addr_t end)
-+{
-+	phys_addr_t s, e;
-+	u32 i;
-+
-+	for (i = 0; i < e820_table->nr_entries; i++) {
-+		unsigned long first, last;
-+
-+		if (!e820_ram_pages(&e820_table->entries[i], start, end, &s, &e))
-+			continue;
-+
-+		first = (s - base) / unit_size;
-+		last = DIV_ROUND_UP(e - base, unit_size);
-+		bitmap_clear(bitmap, first, last - first);
-+	}
-+}
-+
- static inline struct efi_unaccepted_memory *efi_get_unaccepted_table(void)
- {
- 	if (efi.unaccepted == EFI_INVALID_TABLE_ADDR)
-diff --git a/drivers/firmware/efi/unaccepted_memory.c b/drivers/firmware/efi/unaccepted_memory.c
-index 4a8ec8d6a571..b8a0c0d1d289 100644
---- a/drivers/firmware/efi/unaccepted_memory.c
-+++ b/drivers/firmware/efi/unaccepted_memory.c
-@@ -130,7 +130,6 @@ void accept_memory(phys_addr_t start, unsigned long size)
- 	for_each_set_bitrange_from(range_start, range_end, unaccepted->bitmap,
- 				   range.end) {
- 		unsigned long phys_start, phys_end;
--		unsigned long len = range_end - range_start;
- 
- 		phys_start = range_start * unit_size + unaccepted->phys_base;
- 		phys_end = range_end * unit_size + unaccepted->phys_base;
-@@ -150,7 +149,8 @@ void accept_memory(phys_addr_t start, unsigned long size)
- 		arch_accept_memory(phys_start, phys_end);
- 
- 		spin_lock(&unaccepted_memory_lock);
--		bitmap_clear(unaccepted->bitmap, range_start, len);
-+		arch_clear_accepted(unaccepted->bitmap, unaccepted->phys_base,
-+				    unit_size, phys_start, phys_end);
- 	}
- 
- 	list_del(&range.list);
--- 
-2.34.1
+On 12/2/26 20:58, Pierre-Louis Bossart wrote:
+>
+>
+> On 12/2/26 7:43 AM, Mukunda,Vijendar wrote:
+>>
+>>
+>> On 12/1/26 22:44, Pierre-Louis Bossart wrote:
+>>>
+>>>
+>>> On 12/1/26 9:26 AM, Vijendar Mukunda wrote:
+>>>> sdw_handle_slave_alerts() calls pm_runtime_get_sync(&slave->dev) 
+>>>> which,
+>>>> when slave->dev is not in RPM_ACTIVE, calls rpm_resume() on the slave.
+>>>> rpm_resume() propagates synchronously up the parent chain: 
+>>>> slave->dev ->
+>>>> bus->dev -> manager->dev. If manager->dev is in RPM_SUSPENDING at that
+>>>> point, rpm_resume() blocks on dev->power.wait_queue waiting for the
+>>>> suspend to complete.
+>>>>
+>>>> This creates a deadlock: the manager's runtime_suspend callback is 
+>>>> blocked
+>>>> in cancel_work_sync() waiting for the alert work to finish, while 
+>>>> the alert
+>>>> work is blocked in pm_runtime_get_sync() waiting for the manager's
+>>>> runtime_suspend to complete.
+>>>
+>>> Can I ask why the manager doesn't disable the interrupts before 
+>>> initiating a runtime pm_suspend and presumably stopping the clock?
+>>>
+>>> It's a known design feature btw with the clock stop, once you start 
+>>> the transition you want to go all the way. If there is indeed a jack 
+>>> or something, the device can keep the data line high to resume.
+>>>
+>>> I am not sure if there's any merit is requesting a resume that could 
+>>> be done with the regular wake from clock stop?
+>>
+>> The fix in bus.c is generic and applies to all SoundWire managers.
+>> Even when a manager disables interrupts early in its suspend sequence,
+>> there is still a timing window where:
+>>
+>> 1. The slave asserts ALERT; the IRQ fires and the alert work is queued.
+>> 2. The manager transitions to RPM_SUSPENDING and runtime_suspend calls
+>>     cancel_work_sync() to drain the work.
+>> 3. The in-flight alert work reaches pm_runtime_get_sync(&slave->dev),
+>>     which propagates rpm_resume() up to the manager — blocking on
+>>     dev->power.wait_queue because the manager is in RPM_SUSPENDING.
+>>
+>> cancel_work_sync() and pm_runtime_get_sync() deadlock on each other.
+>> In theory this can occur on any SoundWire manager that calls
+>> cancel_work_sync() inside runtime_suspend.
+>>
+>> As per our understanding, the fix returns early from
+>> sdw_handle_slave_alerts() in that window to break the deadlock and
+>> calls pm_request_resume() so the alert is re-serviced after the
+>> manager reaches RPM_ACTIVE.
+>>
+>> This was originally identified during the AMD SoundWire driver series
+>> review and the bus.c fix was proposed as the resolution:
+>>
+>> https://sashiko.dev/#/ 
+>> message/9466c3c5-50f7-4566-9ff4-3d7d8aa4491f%40amd.com
+>>
+>> The issue has not been observed in practice on AMD platforms.
+>> Intel's cdns_update_slave_status_work() follows the same pattern,
+>> so the exposure is not AMD-specific.
+>>
+>> @Vinod, @Pierre-Louis: given that this has not been observed in
+>> practice and the clock-stop wake mechanism handles most scenarios,
+>> would you prefer to keep this fix or revert to the original
+>> pm_runtime_get_sync() path?  We are happy to defer to your guidance.
+>
+> my understanding is:
+> - if the manager is already suspended, then the interrupt handling was 
+> disabled a long time ago.
+> - if the manager resumes, there's no deadlock.
+>
+> So it'd really only be in the case of the manager starting to suspend 
+> with a peripheral already suspended but able to generate interrupts.
+> Those interrupts would most likely be related to jack insert/removal 
+> or a catastrophic issue like reporting an amplifier catching on fire...
+>
+> I believe the solution suggested would cover this corner case, but 
+> it'd need to be documented as a paranoia check based on code analysis, 
+> with an additional dev_warn() or dev_err().
+>
+>>> we've gone back and forth on the use of pm_runtime_resume_and_get(), 
+>>> it was great until we reverted most of my changes.
+>>>
+>>> see e9537962519e ("soundwire: bus: Fix unbalanced pm_runtime_put() 
+>>> causing usage count underflow")
+>>
+>> Acknowledged.  The revert `e9537962519e` notes that the previous
+>> use of pm_runtime_resume_and_get() caused a usage count underflow
+>> because pm_runtime_put() was called unconditionally even when
+>> pm_runtime_resume_and_get() returned -EACCES (which does not
+>> increment the counter).
+>>
+>> The current implementation addresses this explicitly: have_pm_ref is
+>> set to true only when pm_runtime_resume_and_get() returns >= 0, and
+>> pm_runtime_put_autosuspend() at io_err: is guarded by have_pm_ref.
+>> The put is never called on an error path where no reference was
+>> taken.  This is precisely the conditional-put pattern that the
+>> revert commit described as the requirement for safe use of
+>> pm_runtime_resume_and_get().
+>
+> ok, I must admit I didn't trace all the branches, if you've looked 
+> into this I'll give you the benefit of doubt.
+>
+>>>> Fixes: aa79293517b3 ("soundwire: bus: fix io error when processing 
+>>>> alert event")
+>>>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>>>> ---
+>>>>   drivers/soundwire/bus.c | 60 
+>>>> +++++++++++++++++++++++++++++++++++++----
+>>>>   1 file changed, 55 insertions(+), 5 deletions(-)
+>>>>
+>>>> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+>>>> index 15c66effbf4f..5dc3598eb85f 100644
+>>>> --- a/drivers/soundwire/bus.c
+>>>> +++ b/drivers/soundwire/bus.c
+>>>> @@ -1667,15 +1667,60 @@ static int sdw_handle_slave_alerts(struct 
+>>>> sdw_slave *slave)
+>>>>       u8 buf, buf2[2];
+>>>>       bool parity_check;
+>>>>       bool parity_quirk;
+>>>> +    bool have_pm_ref = false;
+>>>> +    bool have_mgr_ref = false;
+>>>> +    struct device *mgr_dev = slave->bus->dev->parent;
+>>>>         sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
+>>>>   -    ret = pm_runtime_get_sync(&slave->dev);
+>>>> +    ret = pm_runtime_get_if_active(mgr_dev);
+>>>> +    if (ret == 0) {
+>>>> +        /*
+>>>> +         * Manager is not RPM_ACTIVE (RPM_SUSPENDED, 
+>>>> RPM_SUSPENDING, or
+>>>> +         * RPM_RESUMING). Return early to avoid I/O on potentially
+>>>> +         * inaccessible hardware and to prevent a deadlock: if the 
+>>>> manager
+>>>> +         * is in RPM_SUSPENDING, its runtime_suspend callback may 
+>>>> be blocked
+>>>> +         * in cancel_work_sync() waiting for this work, while this 
+>>>> work
+>>>> +         * would block in pm_runtime_resume_and_get() waiting for the
+>>>> +         * manager to complete its suspend.
+>
+> I would reword this paragraph to say that the suggested fix only 
+> improved functionality for the RPM_SUSPENDING case, and is harmless in 
+> all other cases.
+>
+>>>> +         * Request an async resume so the deferred alert is re- 
+>>>> serviced:
+>>>> +         * - RPM_SUSPENDING: pm_request_resume() sets 
+>>>> deferred_resume so
+>>>> +         *   the manager resumes immediately after its suspend 
+>>>> completes;
+>>>> +         *   on resume the peripheral re-asserts the alert via the 
+>>>> first
+>>>> +         *   PING frame and the interrupt fires again.
+>>>> +         * - RPM_RESUMING: pm_request_resume() is a no-op (device 
+>>>> already
+>>>> +         *   resuming); after the manager reaches RPM_ACTIVE, the 
+>>>> peripheral
+>>>> +         *   re-asserts the alert via the first PING frame.
+>>>> +         * - RPM_SUSPENDED: pm_request_resume() triggers an async 
+>>>> resume;
+>>>> +         *   after resume the peripheral re-asserts via PING.
+>>>> +         *
+>>>> +         * When the SoundWire link fully powers off (e.g. D3 or 
+>>>> equivalent),
+>>>> +         * the peripheral loses power and its alert state does not 
+>>>> survive;
+>>>
+>>> that statement isn't quite right, in theory for runtime_pm you *do* 
+>>> want the ability to exit from clock stop. It's only in the system 
+>>> suspend that it's ok to lose an alert and request the peripheral 
+>>> state when the user restarts the device.
+>>
+>> Agreed, the comment is imprecise.  For runtime PM the peripheral
+>> retains its state via the clock-stop wake mechanism and the alert is
+>> re-asserted after the manager resumes; pm_request_resume() is
+>> therefore actively useful, not merely harmless.  Losing alert state
+>> without recovery is acceptable only in system suspend (S3/S4) where
+>> the peripheral may be fully powered off.  We will update the comment
+>> to make this distinction explicit.
+>>>
+>>>> +         * pm_request_resume() is unnecessary but harmless.
+>>>> +         */
+>>>> +        pm_request_resume(mgr_dev);
+>>>
+>>> what happens if you don't do this? My take is that the clock stop 
+>>> wake will be used.
+>>>
+>> For wake-capable CLK_STOP_MODE peripherals, agreed — the wake
+>> mechanism triggers a resume and the alert is re-serviced.
+>>
+>> The gap is non-wake-capable CLK_STOP_MODE peripherals.  Without
+>> pm_request_resume(), the manager completes its suspend, the clock
+>> stops, and nothing triggers a resume — the manager stays in
+>> RPM_SUSPENDED and the alert goes unserviced indefinitely.
+>> pm_request_resume() sets deferred_resume=true so the manager
+>> resumes immediately after runtime_suspend returns, restarts the
+>> clock, and the peripheral re-asserts the alert in the first PING.
+>
+> I am not sure we need to care about those 'non-wake-capable 
+> CLK_STOP_MODE peripherals' since they would not work reliably anyway 
+> for regular pm_runtime. Adding support for this narrow window where 
+> this race condition happens doesn't fundamentally make those devices 
+> work well..
+>
+>> For POWER_OFF_MODE and CLK_STOP_BUS_RESET the bus reset on resume
+>> clears the peripheral's SCP state, so the alert is lost regardless;
+>> pm_request_resume() is harmless but not needed in that path.
+>
+> agreed.
+All comments will be addressed in v2.
 
