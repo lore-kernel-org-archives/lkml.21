@@ -1,71 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328376;
-	b=FvcXmy91VoBUCVvhaXJjDIJ9hPo5+rqrh6gd97ZFcDuIJP2sUwnVTBiVU38Ld6/daqRO
-	 S9sf6P8Ar/qIygvbxjnMZVjBre+9SvebqrVDWCIdhXHpEPTpvDoTuimY+ykvpvy17/h5F
-	 51wurtI49a/L2LmIsH1znJWSiM+wIPhmcDwj0n+xJe1prhq5oO8HXNiaIgzn+Rmkpxdq3
-	 wqB1BBaFG6fTuumFX6fBRPrmZTi5uAAbLzcHPewrDinQjwrzVHYqx7Rj84znTXT7Qi+1j
-	 a6FpvRxUCiptxz9zzgw+Rojl6ZuiSphlo0bFPrQAQFCg+tc4ioPV8wNVxe4QykwBMnw==
+	t=1796328374;
+	b=sAkfsqsFlTU5KI1aSSpuZFpWBRl/z4bqMbW/yi3bQOKcQ0Ak9REfX4MpFA+sYejwi+J+
+	 CkzyDY7nBL78SyS1JqfPaNJM5oU+JCUhK2XwzbGuO7eMQ+0X/jjyM3CHY+muPthhnAe+m
+	 EIZ6Zlx6YVLOQwUFBIIB5zFUiMYM9dMWJxQ+ZWWvBcHoDI+W69ad6NcLR9g+OaLnCx1p+
+	 hoWdqXMkSL06G4BrFkFKzn/8VlBSebqHw2Nf82en20kxJGKV1plE33zYY0kSO5Ax+60uo
+	 nPMpeug3Lx30j5HfmcVbJSQxRbnQ6hYJXwzWG697EOSYa7OwhSQ3hIY2TW0DV4YX/AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328376;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o41IN9Y6zdhttc+fTrbGT4YcQ43Wg8swWPrBB1nz1Kw=;
-	b=p1yppS3za4WzPe1nffwbxQIWac9n5m7jov+K2r6jahmH3v7Jalpm6TKfW97ZASM8c9Ih
-	 fnrU3kAZZamQxrT+xYGd9K+aUL99Gtty7ZjIp9KaDqOizQRBhTshqeEOBzudvEClGxIhn
-	 K9BCR16tk2vqkLSY7PGfh01MmHpZSCZBFe/BTgKLdlgefidlK0UMBP2mRfeqMCDKsoVGM
-	 DFDHF6j5nAx+CLl9IIlm8/l2s0UpiLOxUERF7MiCz/Jfh9lCzT/6mDveIvVEv1F5QAH+W
-	 KvqYHGcpmkqLXRkuuvh/38wRBd1KAYqYK6zq3Gp0mJN2G4ezIv3QxmXE2ZSN1QK4L8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328374;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2xNTl2b9LPo0/V0Nk+UcUCrznrNVTHImWmignsBLtW0=;
+	b=g+Fu8JBwcOT5H01K6TmzqKK+Y1Frva5rvUTpuoWHL+MQ1J+MVv1E9V/nXicvOdgXG2jG
+	 lkewXHZqELrgIBKUR3ndOx5Pg8St9qhe8BO5OmH1cf7hgcUAk36bSwmYgEiOA1GO/J8kb
+	 SrmBTYwsRJL5/zRqtoWV3gXPr3ugtfNBlVFWkH8N+KUEFCWncAEkjxogtCAJQv5CjJcMr
+	 veWxfSCpP/lZNuTCT1Q0Gt6UrBIoQQYcNB7vgworE1g+0MEEUAo9BZV5UlUgmQZoGzdfp
+	 6tB/vizNAOwBs748CdPsfbAgLPwnHg6rDTvCOGORZqb5cQp1NysuW+G5UQPrZUHuLOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K80tklK/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J1LqvpR1;
+	arc=none smtp.remote-ip=95.215.58.113
+Received: from mta1.migadu.com (out-113.mta1.migadu.com [95.215.58.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06B8606A33E;
-	Thu,  3 Dec 2026 20:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69025606A334
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69025606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K80tklK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8051F0092B;
-	Thu,  3 Dec 2026 20:06:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328376;
-	bh=o41IN9Y6zdhttc+fTrbGT4YcQ43Wg8swWPrBB1nz1Kw=;
-	h=From:To:Cc:Subject:Date;
-	b=K80tklK/ZSkflW5LtJM/TP4ibQ0vkdP9AsVRTyVhnyPxu6QdnZLMxVupHQvXWKqad
-	 UMZhGosAhxQLexkSDq19CrnjGiVfIzG6Js9ULN7/qhOT0lMrVa1Q9i1ZYyR3muY/7G
-	 38SiUnKe4/uxPUifyLY/ivKYfnxEYi+H1hhW3HwaZVd7uTuwyZV7+SXkgegEA3iAP8
-	 TgK2s7q9OdOP9FaxW+GsxZ6ffM2Yqe1+0hNzXA7x7nhXR85fXW3VtMbjjsUKLPdKn3
-	 ctlRwnT6P2Q680yLVSosIjLAxOJl8U4ocZC1uck7NrIQi2z+wsFjzvCndBBJK0UsUI
-	 tpdRo6Prn0+3g==
-From: Chris Mason <mason@kernel.org>
-To: brauner@kernel.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: akpm@linux-foundation.org,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	kees@kernel.org,
-	tj@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	yonghong.song@linux.dev,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev,
-	mason@kernel.org
-Subject: [PATCH 0/3] fork, exit: fix BPF use-after-frees on task pointers
-Date: Thu,  3 Dec 2026 15:06:09 -0500
-Message-ID: <20261203200612.26376-1-mason@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J1LqvpR1
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=2xNTl2b9LPo0/V0Nk+UcUCrznrNVTHImWmignsBLtW0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796328371; v=1; x=1796933171;
+ b=J1LqvpR1hJTGS3f+H1ixzSaKN2wXkZ+2Q84lsZOPE+lYSO8OSHxuvGDwhR4p2ny29O/uUT32
+ P8Sp9ycgNh20vVSZfcuV32uVz0opUUbgkkIUTWJALkwChomTK+u7+hs4VWkBPRj1kRzH7FdPpkT
+ T5qyghmYvgHppyHPTkp8Sw9g=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 87bfbff25ff99e2c;
+	Thu, 03 Dec 2026 20:06:11 +0000
+X-Mizu-Trace-ID: 87bfbff25ff99e2c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 03 Dec 2026 21:06:10 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Mehmet Fide <mehmet.fide@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
+CC: Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-wireless@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mehmet.fide@screeningeagle.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v17_2/3=5D_wifi=3A_rt?=
+ =?US-ASCII?Q?w88=3A_support_channel_switch_in_AP_mode?=
+In-Reply-To: <20261203184700.3636262-3-mehmet.fide@gmail.com>
+References: <20261203184700.3636262-1-mehmet.fide@gmail.com> <20261203184700.3636262-3-mehmet.fide@gmail.com>
+Message-ID: <07D60311-5CE4-44D8-B666-84F247A91547@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,33 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone,
+On December 3, 2026 7:46:59 PM GMT+01:00, Mehmet Fide
+<mehmet.fide@gmail.com> wrote:
+>From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+>
+>The driver does not set WIPHY_FLAG_HAS_CHANNEL_SWITCH, so hostapd's
+>CHAN_SWITCH is refused and an rtw88 AP can only change its channel by
+>restarting.
+>
+>The firmware repeats the beacon of the first reserved page, so the
+>driver has to step the countdown. Set the flag, and when
+>BSS_CHANGED_BEACON brings a beacon with CSA, start a delayed work that
+>advances the count with ieee80211_beacon_update_cntdwn() and downloads
+>the page once per beacon interval. It calls ieee80211_csa_finish() one
+>interval after the count of 1 was downloaded, and repeats a failed
+>download with the same count. IBSS uses the same page and work.
+>
+>The countdown stops when the AP stops, the interface is removed,
+>beaconing is disabled, on WoWLAN suspend and in rtw_core_stop(). It
+>starts again when beaconing is enabled and when a hardware restart
+>replays the beacon. The CSA state and work are under the driver mutex,
+>and only the stop paths clear csa.vif.
+>
+>During a countdown the page beacon is fetched with
+>ieee80211_beacon_get_template(), which leaves the count alone, so any
+>other download carries the current count. The TIM update, the PG backup
+>and the download on association are left to the next step. An AP that
+>stops with a station interface left downloads the page once more.
+>Scans are refused, as they would take the AP off its channel.
+>
+>A channel change outside a scan and outside an off-channel period,
+>while an AP is up or a station is associated, runs the calibration that
+>start_ap and the association run. This also covers a count of 0 or 1,
+>which mac80211 finalizes without a countdown, and a station that
+>follows the switch of its AP. On the RTL8822C the calibration includes
+>the GAPK and the DPK, which take about 0.2 s over PCIe and up to 1.7 s
+>over USB. mac80211 replaces the beacon only after the channel change,
+>so until then the firmware repeats the beacon with the count of 1 on
+>the new channel. A switch is refused while a second interface is up:
+>that interface keeps the shared channel, and mac80211 would stop the AP
+>at the end of the countdown.
+>
+>Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+>---
+>
 
-These are AI generated fixes for a few ways that BPF programs can follow
-task_struct pointers into freed memory.
+Same nit as for patch 1.
 
-Patch 1 fixes the parent pointers of new tasks and idle tasks, patch 2
-fixes the parent and leader pointers of released tasks, and patch 3 stops
-the BPF thread iterator from starting at a released task.
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 
-Patch 2 makes a released thread hold a reference on its group leader,
-which I don't love.  If there are better ideas, I'm happy to get
-the bots cranking on them.
-
-Chris Mason (3):
-  fork: make the creator the parent of an unlinked task
-  exit: don't leave stale parent and leader pointers
-  bpf: Don't start a thread walk at a released task
-
- kernel/bpf/task_iter.c |  3 +++
- kernel/exit.c          | 22 +++++++++++++++++++++-
- kernel/fork.c          | 40 ++++++++++++++++++++++++++--------------
- 3 files changed, 50 insertions(+), 15 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.55.0
-
+Best regards,
+Luka Gejak
