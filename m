@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311447;
-	b=O1XePpsCayAMulnR/atfVIIMeOk9lqHRFxHb1ZgLO7Xqqp9ODRsIgHn8M3u+fECBDx/w
-	 VygpgD+l/SCmUsmXvePRRPUqu+i4ytSQSpnUOWaqJKevlNyLYScp8j0O01I+B+FTGUq6Y
-	 66lZbml04/R4XXmclxWSmFjxez5gSCzGjZoSXNYRsMLTIOH4rejjR+8IE57oQQ65hD2Xg
-	 gPA9q39HTC+I4PKpqHSEJlysFEhcQsThYZRy5o0cCJGEu8N+qiNbK6G2scsOxqhbRsAPZ
-	 Jstk+NPqUVI+Y12n4zVAi1E5G0gfNV5IIOhUqWOhfHGF73/ToiEXcf9roUfoJHoAVww==
+	t=1796311484;
+	b=xPq1LygQfLvAGenN82JsOZg5EMyx4VIUf/Ugctblj2Tc9BL7fJfTF3JMnGbWBvwYy6wC
+	 mPYB15xfg8TGtFBAsi5qBlTPwZCtJ7JR00Fi1EgJb0TDNpDIfMMVtOcrXct/zdV+boL+s
+	 YkxydMIg8NO5HlyTgC5r0jgXqyvUHZ8mK/UDZJD1IaGhzyU5Kd0flbIf2v/iCtVi+eYYT
+	 /WRN++n6nB6bcC+qP8XHFeKrC3Whr5eqRXPGPusGRf1KCKc8NHvKaNW9RrQmOke87w1gL
+	 QHUp80QbsPSWVQ8vFn3/YfK6kVrQkoHlAPEA+LMuNYV4OYCBM7tDS8eQjsMdS6/uBgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311447;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E+ZJzBiVBA7tEtEVR43MyWvKpVP6R0pP2uCjgyFmjFc=;
-	b=naGcVNki3m8TCwHcuBzp9Hce+D05eRECEdVrVJGnyDZprs6V4IoW1cfRUVVUfJ5MyoZK
-	 cv9I6bAObQQn1UTP0cy7jkjGy1nK6c/j3Bm9aUhu+78VWAhkfVKMCa/vRjQrSuF7OF35M
-	 RpcRSMvUoPgvO9SuN7VCev5cpwu/aqdIsvTcmFVmrZh7ZCNRVkkRN1EyR0srKFf+pw1EO
-	 zScPPO0dW+EcWvw1Ne5SWyw7SrzF8AYhEH0eP2X3vnThqyShRDCEZUJSAxHxDTdqe1OJf
-	 TcKEqZVgWE4T/VSBC0INxQouj2lgghmT+mTfpXu1ZvM1/OSDArXRcNEZoBnQBj+8GEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311484;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=LTiyctMyL/jSpm7kflSwmmanm4lEoIMjHdAe+As0v0c=;
+	b=fT24IX9tH4WOAZqWaktgbJkoKHLWYk74Dk00LAsjW39orp8dU9KnQUEnUIsJEigUhNgf
+	 m0hVjfy1F3brDhWMws3Op8Hy+TX9nu6ikbnYCFBAt7mQoASeIWl71iubpJMNnElmsXZMv
+	 XHj9i2ytbiN4lf9xl50xNBg3f55MfBV6ACfSj+VnwosmYak4pKSl+OPQi1Tvc8yMNQtuD
+	 jjbrJnshfnyQDyBDI5SvnhXly3LBrPk37Mq3GBQnbw4QAfg+hqbPvRhGOA6T4iwqKpLMR
+	 jI03AXGChbTbrmBios1KNfHWc4f75kCmaiZk22kZe1yIAu6qcC/vxOTy5Wzv5CZhggg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt7+P4T8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A1E606A322;
-	Thu,  3 Dec 2026 15:24:07 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qcKdLdca;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C606606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C606606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt7+P4T8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3C121F00896;
-	Thu,  3 Dec 2026 15:24:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311447;
-	bh=E+ZJzBiVBA7tEtEVR43MyWvKpVP6R0pP2uCjgyFmjFc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qt7+P4T89GYh/8ibFJRfuWueu8DZgLvyXzu9qItcFqEB4OcE0Dbw5WgmyUN33SkyP
-	 V9Unl71N9N60PCZY0Ub8LDsNVrisohSUVDcF2LghYxQHE2XmfbJ/+vWbC2mysQ/fg0
-	 mzZ/km8wcLQcEH7Dr+6pDsroIPuwtlqqwDz8yGa/MSQSupjFA+O5p5vPh0SDD6ygDV
-	 9ihCGnUr5JFr4ZfFpX+F55v77ZEhpklSourLuq/BOBz95IpDBKVmjDMh9v3XEIGSb8
-	 zcE3GS6ibWaexUpF+q3bewdn+0DwWLlyVENmvuxajASfvGlfRSG8dnBhCaOW8IJnQt
-	 sBy3QLM80xIGA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Tom Zanussi <tom.zanussi@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 2/2] tracing/synthetic: Bound dynamic string copy to reserved length
-Date: Thu,  3 Dec 2026 15:23:40 +0000
-Message-ID: <20261203152350.3832267-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <20261203152350.3832267-1-lee@kernel.org>
-References: <20261203152350.3832267-1-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qcKdLdca
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B337714BF
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:24:40 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 53F6A3F7D8
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:24:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796311483; bh=ur9ztxi0AbPBSclMo8AQUXiym4ObBrmPZRB9aSZStbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=qcKdLdca+rwn5tBmb0MUGdKMoE3pHi+JSYF6W1mZT5bFcKlkjD5wugjJZ/nCpW9ej
+	 RojrmHY6BBGeZX6UCH6602jl15ggv5ofscgSuFLIlqViYgg6JwPy65k1FjjczEN1cU
+	 91TXdZ1IxsW/rhknyHi2S9QgVdXwDtnUOTezYFI8=
+Date: Thu, 3 Dec 2026 15:24:38 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Karunika Choo <karunika.choo@arm.com>
+Cc: dri-devel@lists.freedesktop.org, nd@arm.com,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/9] drm/panthor: Add initial Mali v15 support
+Message-ID: <axGJtkVXnUJ8MXhp@e142607>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,239 +60,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124161952.1053586-1-karunika.choo@arm.com>
 
-trace_event_raw_event_synth() and perf_event_raw_event_synth() measure
-each dynamic string via get_field_size(), reserve a buffer entry of
-that size, and then call write_synth_entry() -> trace_string() to copy
-the strings into the entry.  Likewise, synth_event_trace() and
-synth_event_trace_array() measure dynamic string lengths before
-reserving the entry and calling trace_string().
+On Tue, Nov 24, 2026 at 04:19:38PM +0000, Karunika Choo wrote:
+> This series extracts the initial hardware support from the previously
+> posted Mali v15 virtualization series. The remaining virtualization
+> support will follow separately.
+> 
+> v5:
+> - Collect R-bs from Boris.
+> - Removed unused DT properties.
+> - Link to v4: https://lore.kernel.org/all/20261119154604.2519184-1-karunika.choo@arm.com/
 
-Because trace_string() calls fetch_store_strlen() a second time and
-writes the new length into data->as_dynamic.len before invoking
-fetch_store_string(), a source string that grows concurrently between
-the reservation and copy passes (for example, when another CPU updates
-a shared histogram element string buffer) causes fetch_store_string()
-to copy past the end of the reserved ring buffer or perf buffer entry.
+Pushed to drm-misc-next.
 
-Record each dynamic string's reserved length (measured once with
-fetch_store_strlen() and capped at MAX_STRING_SIZE) in a per-field
-array during the sizing pass, and pass that reserved length into
-trace_string() so fetch_store_string() never writes beyond the space
-reserved for the field.
+Best regards,
+Liviu
 
-Fixes: bd82631d7ccd ("tracing: Add support for dynamic strings to synthetic events")
-Closes: https://sashiko.dev/#/bug/linux-99ac32b2-e9bc-4529-bfdc-62d0b5345672
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
 
-v1 => v2:
- - Pass dyn_lens[i] directly to trace_string() at all three call sites
-   instead of using the ternary operator (if (!max_len) is already
-   inside the if (is_dynamic) branch in trace_string(), so static
-   strings never inspect max_len)
+> v4:
+> - Collect R-bs from Liviu and Boris
+> - Squashed 64-bit GPU_ID decoding [PATCH v3 05/10] into v15 enablement
+>   [PATCH v3 09/10].
+> - Defined devfreq_disabled flag panthor_soc_data to disable devfreq
+>   if it is set.
+> - Link to v3: https://lore.kernel.org/all/20261118175332.519657-1-karunika.choo@arm.com/
+> v3:
+> - Split out the initial Mali v15 support into a standalone series,
+>   leaving virtualization and arbitration support for a follow-up.
+> - Rebased on drm-misc-next (fb191ef626555)
+> - Drop the $nodename constraint from the AM GPU binding.
+> - Require the arm,zena-css-mali integration compatible followed by
+>   the arm,mali-gen5-am fallback.
+> - Update the binding example to use the new compatible, three-cell
+>   interrupt specifiers, and a single GPU clock.
+> - Omit drm-maxfreq-panthor from fdinfo when the maximum frequency
+>   is unknown, as on AM systems without an OPP table.
+> - Fix the missing blank line after declarations in GPU_ID decoding.
+> - Link to v2: https://lore.kernel.org/all/20261110153907.3241978-1-karunika.choo@arm.com/
+> 
+> Kind regards,
+> Karunika
+> 
+> Karunika Choo (9):
+>   drm/panthor: Ignore -EOPNOTSUPP for shader-present nvmem lookup
+>   drm/panthor: Rename neural accelerator feature macro to NX
+>   drm/panthor: Move register access helpers out of panthor_device.h
+>   drm/panthor: Parse and store GPU_ID fields
+>   drm/panthor: Move register base offsets to the HW description
+>   drm/panthor: Derive MMU AS register addresses from base and stride
+>   drm/panthor: Skip devfreq when explicitly disabled
+>   dt-bindings: gpu: mali-gen5-am: Add Mali 5th-Gen AM schema
+>   drm/panthor: Add Mali v15 hardware support
+> 
+>  .../bindings/gpu/arm,mali-gen5-am.yaml        |  63 ++++++
+>  MAINTAINERS                                   |   1 +
+>  drivers/gpu/drm/panthor/panthor_devfreq.c     |   9 +-
+>  drivers/gpu/drm/panthor/panthor_device.h      | 105 +++------
+>  drivers/gpu/drm/panthor/panthor_device_io.h   |  84 ++++++++
+>  drivers/gpu/drm/panthor/panthor_drv.c         |  14 +-
+>  drivers/gpu/drm/panthor/panthor_fw.c          |   7 +-
+>  drivers/gpu/drm/panthor/panthor_fw_regs.h     |   2 -
+>  drivers/gpu/drm/panthor/panthor_gpu.c         |   9 +-
+>  .../drm/panthor/panthor_gpu_discover_regs.h   |  42 ++++
+>  drivers/gpu/drm/panthor/panthor_gpu_regs.h    |   4 +-
+>  drivers/gpu/drm/panthor/panthor_heap.c        |   3 +-
+>  drivers/gpu/drm/panthor/panthor_hw.c          | 202 ++++++++++++++++--
+>  drivers/gpu/drm/panthor/panthor_hw.h          |  61 +++++-
+>  drivers/gpu/drm/panthor/panthor_mmu.c         |  47 ++--
+>  drivers/gpu/drm/panthor/panthor_mmu_regs.h    |  23 +-
+>  drivers/gpu/drm/panthor/panthor_pwr.c         |   2 +-
+>  drivers/gpu/drm/panthor/panthor_pwr_regs.h    |   2 -
+>  include/uapi/drm/panthor_drm.h                |  23 +-
+>  19 files changed, 554 insertions(+), 149 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+>  create mode 100644 drivers/gpu/drm/panthor/panthor_device_io.h
+>  create mode 100644 drivers/gpu/drm/panthor/panthor_gpu_discover_regs.h
+> 
+> --
+> 2.43.0
+> 
 
- kernel/trace/trace_events_synth.c | 54 +++++++++++++++++++++----------
- 1 file changed, 37 insertions(+), 17 deletions(-)
-
-diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
-index 8492a5f285c4..0283cace6752 100644
---- a/kernel/trace/trace_events_synth.c
-+++ b/kernel/trace/trace_events_synth.c
-@@ -426,11 +426,22 @@ static struct trace_event_functions synth_event_funcs = {
- 	.trace		= print_synth_event
- };
- 
-+static unsigned int synth_str_len(const char *str_val)
-+{
-+	int len = fetch_store_strlen((unsigned long)str_val);
-+
-+	if (len <= 0)
-+		return 0;
-+
-+	return min_t(unsigned int, len, MAX_STRING_SIZE);
-+}
-+
- static unsigned int trace_string(struct synth_trace_event *entry,
- 				 struct synth_event *event,
- 				 char *str_val,
- 				 bool is_dynamic,
- 				 unsigned int data_size,
-+				 u16 max_len,
- 				 unsigned int *n_u64)
- {
- 	unsigned int len = 0;
-@@ -442,14 +453,13 @@ static unsigned int trace_string(struct synth_trace_event *entry,
- 
- 		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
- 
--		ret = fetch_store_strlen((unsigned long)str_val);
--		if (ret <= 0) {
-+		if (!max_len) {
- 			data->as_dynamic.len = 0;
- 			(*n_u64)++;
- 			return 0;
- 		}
- 
--		data->as_dynamic.len = ret;
-+		data->as_dynamic.len = max_len;
- 
- 		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
- 		if (ret > 0)
-@@ -512,7 +522,8 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
- 
- static __always_inline int get_field_size(struct synth_event *event,
- 					  u64 *var_ref_vals,
--					  unsigned int *var_ref_idx)
-+					  unsigned int *var_ref_idx,
-+					  u16 *dyn_lens)
- {
- 	int fields_size;
- 
-@@ -532,9 +543,8 @@ static __always_inline int get_field_size(struct synth_event *event,
- 			len = *((unsigned long *)str_val) + 1;
- 			len *= sizeof(unsigned long);
- 		} else {
--			len = fetch_store_strlen((unsigned long)str_val);
--			if (len <= 0)
--				continue;
-+			len = synth_str_len(str_val);
-+			dyn_lens[field_pos] = len;
- 		}
- 
- 		fields_size += len;
-@@ -545,7 +555,8 @@ static __always_inline int get_field_size(struct synth_event *event,
- static __always_inline void write_synth_entry(struct synth_event *event,
- 					      struct synth_trace_event *entry,
- 					      u64 *var_ref_vals,
--					      unsigned int *var_ref_idx)
-+					      unsigned int *var_ref_idx,
-+					      const u16 *dyn_lens)
- {
- 	int data_size = 0;
- 	int i, n_u64;
-@@ -559,7 +570,7 @@ static __always_inline void write_synth_entry(struct synth_event *event,
- 
- 			len = trace_string(entry, event, str_val,
- 					   event->fields[i]->is_dynamic,
--					   data_size, &n_u64);
-+					   data_size, dyn_lens[i], &n_u64);
- 			data_size += len; /* only dynamic string increments */
- 		} else if (event->fields[i]->is_stack) {
- 			long *stack = (long *)(long)var_ref_vals[val_idx];
-@@ -600,6 +611,7 @@ static void trace_event_raw_event_synth(void *__data,
- 	struct trace_event_file *trace_file = __data;
- 	struct synth_trace_event *entry;
- 	struct trace_event_buffer fbuffer;
-+	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
- 	struct trace_buffer *buffer;
- 	struct synth_event *event;
- 	int fields_size;
-@@ -609,7 +621,7 @@ static void trace_event_raw_event_synth(void *__data,
- 	if (trace_trigger_soft_disabled(trace_file))
- 		return;
- 
--	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
-+	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
- 
- 	/*
- 	 * Avoid ring buffer recursion detection, as this event
-@@ -623,7 +635,7 @@ static void trace_event_raw_event_synth(void *__data,
- 	if (!entry)
- 		return;
- 
--	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
-+	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
- 
- 	trace_event_buffer_commit(&fbuffer);
- }
-@@ -635,6 +647,7 @@ static void perf_event_raw_event_synth(void *__data,
- {
- 	struct trace_event_call *call = __data;
- 	struct synth_trace_event *entry;
-+	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
- 	struct hlist_head *perf_head;
- 	struct synth_event *event;
- 	struct pt_regs *regs;
-@@ -649,7 +662,7 @@ static void perf_event_raw_event_synth(void *__data,
- 	if (!perf_head || hlist_empty(perf_head))
- 		return;
- 
--	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
-+	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
- 
- 	size = ALIGN(sizeof(*entry) + fields_size, 8);
- 
-@@ -658,7 +671,7 @@ static void perf_event_raw_event_synth(void *__data,
- 	if (unlikely(!entry))
- 		return;
- 
--	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
-+	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
- 
- 	perf_fetch_caller_regs(regs);
- 
-@@ -1834,6 +1847,7 @@ __synth_event_trace_end(struct synth_event_trace_state *trace_state)
- int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
- {
- 	unsigned int i, n_u64, len, data_size = 0;
-+	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
- 	struct synth_event_trace_state state;
- 	va_list args;
- 	int ret;
-@@ -1855,7 +1869,9 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
- 			    state.event->fields[i]->is_dynamic) {
- 				char *str_val = (char *)(long)val;
- 
--				data_size += strlen(str_val) + 1;
-+				len = synth_str_len(str_val);
-+				dyn_lens[i] = len;
-+				data_size += len;
- 			}
- 		}
- 
-@@ -1884,7 +1900,7 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
- 
- 			len = trace_string(state.entry, state.event, str_val,
- 					   state.event->fields[i]->is_dynamic,
--					   data_size, &n_u64);
-+					   data_size, dyn_lens[i], &n_u64);
- 			data_size += len; /* only dynamic string increments */
- 		} else {
- 			struct synth_field *field = state.event->fields[i];
-@@ -1939,6 +1955,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
- 			    unsigned int n_vals)
- {
- 	unsigned int i, n_u64, field_pos, len, data_size = 0;
-+	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
- 	struct synth_event_trace_state state;
- 	char *str_val;
- 	int ret;
-@@ -1952,9 +1969,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
- 
- 	if (state.event->n_dynamic_fields) {
- 		for (i = 0; i < state.event->n_dynamic_fields; i++) {
-+			if (!state.event->dynamic_fields[i]->is_string)
-+				continue;
- 			field_pos = state.event->dynamic_fields[i]->field_pos;
- 			str_val = (char *)(long)vals[field_pos];
--			len = strlen(str_val) + 1;
-+			len = synth_str_len(str_val);
-+			dyn_lens[field_pos] = len;
- 			data_size += len;
- 		}
- 	}
-@@ -1976,7 +1996,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
- 
- 			len = trace_string(state.entry, state.event, str_val,
- 					   state.event->fields[i]->is_dynamic,
--					   data_size, &n_u64);
-+					   data_size, dyn_lens[i], &n_u64);
- 			data_size += len; /* only dynamic string increments */
- 		} else {
- 			struct synth_field *field = state.event->fields[i];
 -- 
-2.56.1.911.g883d8bcb20-goog
-
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
