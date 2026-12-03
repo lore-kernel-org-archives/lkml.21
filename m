@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307876;
-	b=ItFORRum/cGPBFhzS0kku9SFFLhSOHu8K6dQTegxXmK7lu58n5m8XNOCsDziPxI3ABs5
-	 Mdcu4xKIrNftF89ZR/VA88rsM52lvbeDcwNpQYbcrTDo+iWStHW4UADRSLN2uc3N8WXkH
-	 sYt/TXE7+TkMKl1BnSjqQtKreC2GTBl8FyGAb9jWiQW0VUEl7U427xf5Gh7eckKvn1AFB
-	 CU0TD4yA7ZNNBEUQWAmmszfG+nII+tSCUa+D5TbPGMuI9bAkYTbVfA4G0R6M1iS1SSEI1
-	 N8XXYLGlOkV05cA3XYy28WfYLby1QaQk1KBTsnvoIO9rYS01XHDbCVRLabSSjPCIkhw==
+	t=1796307891;
+	b=jAuiB2tuX2YudwYc4AFQfApA484+SJWRRzy08qyZpIc1j+iOU8lDm+cNjMth95XZ2cbk
+	 kcVzKVa11u3sEVuYTTEh7Y6OgJTC6bs43fRv12753DRb8ef8bwAktK01Cqaq5G16+pLjI
+	 8S3IF+P1svl51JIsdHhhzmKsP9iZJcprwtvhHiTYvxH1QafFseTTZmL6LrrlrZ58nzlI9
+	 4b4yn0MWsNgxMwRURzHyIFORHRYmGBos0ayPf3buimhV095hla+FFJELLIKrvvt+LA/0/
+	 HSuO9yZf+W8wz3fqUCqEq/He0qg3a/5gfBB6WqpFEYJBzAfL2QFGOqX8L6pjf81/Aaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307876;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6H9hrlwVywM//0V2N35MjatHdx1lnMH5INeX77lNMto=;
-	b=CBcPidAEunIlaklCgldSibYZepDhkR55t39MLHkTG3J477PKU4uRjENbBH6hBjOTUO27
-	 jMw8V3HR9a8+yRwpuAC8GTTNyXKrpanAEvL0OV0+BFFC+U2FSBN82iYydyEGTrShUIYs2
-	 82m3QQU/Be/rzvJ6acEYxkKWYCTkmkhbxSo/3qA6P/keO19eS9Sr53GJx10C2u4inJ87i
-	 aJlQfffcUenJcGf/tEt4SwmOF4aLxZ51nzHaN0/zNRwHZqWOpe6EhS6yWcMKrFIe0lIV+
-	 7Yh7woOt5Ticig6JAvVlQTtZThw2jWWRGkLebulFybnP670VoSykE+byvBlvpB1Q8kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307891;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=iSRWeBMLVpUNgYNvoDrMt9m3LD++dW0hKnZu3hasNx0=;
+	b=ylQe/w+VB1qIWO6yeDwP632NKkrt05YoebhmeF7rtX+T84fjo1jYu8brrwYs8hdbLeG5
+	 aV5auzX8a4Efa3O3jjvrbIRpP41BqazJPGI6FKuvwqdbCtlJDaIEGyhdzqwWsIPtau+fS
+	 KO4Ir5iAP5Vtycxa0Z81ay1MVNeSmwTpHN/UYfTzpQpJyNgE1Sw+6oRhSaVZ9NEN7+HPz
+	 KDLH5jT7IPDfSvNEYzEEsyHsAMhZgkbrMovhTKKtRKBUfFh3m/lhOB/d92g67J1zkPK08
+	 yNa9BXrGEGdtP+g972fYurjQ6oC5WM/8fZE9O1C9ZN/PX+dvw+wYwsehCv6ovqfjH6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBFO7ree;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhkBynlx;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF01606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB59C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB59C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBFO7ree
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A0F1F0089C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:24:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307876;
-	bh=6H9hrlwVywM//0V2N35MjatHdx1lnMH5INeX77lNMto=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kBFO7reei6X79bVCAktu3Fv/2k9bOMHTnlcs7zSd0FE1whnMrJyoXV3D7vfMSa4qw
-	 8dmfnWBFGhr8fLOJnFnvIcDfTbG70sx4AUPxl3nIRbb4GgcjAfKqVdKeuLVQTNGXKS
-	 178RvbTnDe8Mh93QKISBVNSeKHwAFgTxwbR63E4aHVWK2JRHrt7pAMKTG5OvbZ2FpA
-	 vMz2D4DIbWffS99kZ9eZ0F3LcHoZiARZNCmHCEo0vGsIyyIN6WP5y70mGtS+rmxKi+
-	 h8Ikz0cdLeKzA9WxTJvkZT9JctGMF13Xbr1oDhqoW7o7qgfkAhUzffC52pWhTHJhmU
-	 7SwG9FZsAiYvQ==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c378567fefso707282e87.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:24:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEiepLH4yNsHXyK3ROLVJbVN6nOIfXx1bmym9RfOUivSlkTKZsd2pMl8oZaHtWay9KsgkXKHIGyVFBVTuw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zEc7bb/P8BsESuk9zZ63HXemFIa/jJI0sMaCHuUjCn2pDA+7f
-	NTxwu0UnzhGyHRQArJXVymdFwNYFbJ6QyeCHy/2RbfsiJKxvZCKdg9sOWMaYDber6mKQ+ZSZnSH
-	fu+mPF1cfG/5PdPchkLe6gdoJQDmqbso=
-X-Received: by 2002:a05:6512:b9a:b0:5c1:acda:6dc3 with SMTP id
- 2adb3069b0e04-5c1bc6f6c92mr13283941e87.3.1796307874805; Thu, 03 Dec 2026
- 06:24:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhkBynlx
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2464554f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:24:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307889; x=1796912689; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iSRWeBMLVpUNgYNvoDrMt9m3LD++dW0hKnZu3hasNx0=;
+        b=IhkBynlxd9l+tad4hHZIQwWpSr3Z+L8/a9mBaAUwVyjRGFR+gSkfdVcBeXHlgzC1ua
+         wXVaaSSABO2clqhQO0AqHlC2KYpl+jkna4dY7alNTeW3cZ4q8c1dec14HTXcFbk74sex
+         M3OKXRrBFbE+2ImS6JNOI5GhpiyuuRc7jTtvdR+ApwTPimkGq/X7gjbaookFjaTGucUp
+         OFJis1BFauCE9AhdlnZ1Dw6MqId4+cDl8cMwYEjzQhU8KmPnrxpbU8t/bygWwJUJAyPo
+         rUQZc4kAj2CUh64zJ5l3//DCS8vpNkk/Kzfh6QV64qwrgFeQHY7FaILaNAt4HepK2RvI
+         2/9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307889; x=1796912689;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iSRWeBMLVpUNgYNvoDrMt9m3LD++dW0hKnZu3hasNx0=;
+        b=VtDSkkk9LjE0QzYdLcK2ebQyS++9icdpC0WjgxcUS/D5JkWH06x7kjIJmn+ZU7PFlH
+         9Z62MzQInNpsse5gKQgVeY1wO3WPSfqriFS4fVSKv3mdP1PUquf7Oq7K4Z/IPiFjoupc
+         g6RTy8oNPsZgb8RBox1mtxcha7oGSWGYRNcikf1xZIAWQElsEnQKPvz4AN84FYZyxNgV
+         0EPsgZK+Jmg8Z9x0fsRvp/Vf0PL5GutCN+qHnJB5pqfkcaplnVfXETFtzCr5DpnNBuZ6
+         El4zS+3XOcYZr9EHbG4X6aa7oP5XnQ84wzgiHnHOpzVX8Cd78P58FpldFTVwtn7S8yJ8
+         1AZQ==
+X-Gm-Message-State: APuU4Z+LQKDVEiuFX6m+4DQmpeNvrbd6EeRJBUEOBk/+++MFKurSsAgs
+	RQ7nKahbMTdV5WSo0tYTqDlrvbuZCrFccen6gNDTvLCqEI9nyRRxRDn+k3iScoPr
+X-Gm-Gg: AZFdTZcYtpes5+qThDjTjfkP4v1qD9qUGWQlxJyWtEmX2aorb8tiZyrCWzLBU18Gbx7
+	dWutrqRJD/RCKULGUNvyGhu8n6gB6Unwi2bhU+SIFnfxs7cmtteeO197/GYZrc5dTcwbLhiAlsD
+	Q1FKitn5BZyrCbg0QPpK0VAhUJ5TLZX2FW5yP3iasutw9IxSudoG1myaPdgby25cxzgf3P5w1nm
+	ej8hoYDVATy7ZZo8VJssJjtmMxJPRwxfyhmtkYM43PuRluO2Olrdj1S9WLfnbHso2HCUwEqHOQs
+	k7tl7SdI2ZEQ5kw5RDV3RhhA3aHPXyxCIkgFg7G4uPLTwcJL/sa4EnGoPTB0/20tTqBXQx8U+53
+	QXAiQ0U5jnsQteqPt/uwGUpHEnxzrXZ91SALNiKcPfc4FieonpXymYOWO/fxJtfNDBx0rd68fD7
+	fLylVo15SsTlMOeQAy05gHat4umbs5kvrXux1TORkZgI4F/3Wt3q/pNPraLmmWiOpENwSS8POQi
+	ffpIvzi80b9Du65c6QjUEnnmp6Qe/Mb45+tg8McEeZbq5ZJobKi0Q18sNMm6Mfnjbmo9V3VWrUP
+	4yRlqfcraxjRWVpdt26W3ThD9n0HB3uPI7hLpg==
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr855087885e9.31.1796307889204;
+        Thu, 03 Dec 2026 06:24:49 -0800 (PST)
+Received: from astra.termidesk.ru ([38.74.72.197])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm82302335e9.8.2026.12.03.06.24.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:24:48 -0800 (PST)
+From: Timofei Novikov <tictacnumt@gmail.com>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] udf: Fix endless loop in udf_readdir() on iterator error
+Date: Thu,  3 Dec 2026 17:22:01 +0300
+Message-ID: <20261203142201.321453-1-tictacnumt@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,48 +92,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com> <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
-In-Reply-To: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 15:24:22 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
-X-Gm-Features: Aa3M54rZjjqLuZ0UTNyRFKWePQK3shnRdEM4Ex_bkGF34FncIjKUWXsMmBAIPRw
-Message-ID: <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
-Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net, 
-	edumazet@google.com, pabeni@redhat.com, linux@armlinux.org.uk, 
-	luizluca@gmail.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com, 
-	kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com, 
-	contact@c127.dev, o.rempel@pengutronix.de
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Mieczyslaw,
+udf_fiiter_advance() advances iter.pos to the next entry before loading
+it. If loading or verification then fails, udf_readdir() returns the
+error but leaves ctx->pos at the last successfully processed entry,
+because the post-loop position update only runs when ret == 0.
 
-On Thu, Dec 3, 2026 at 3:09=E2=80=AFAM Mieczyslaw Nalewaj <namiltd@yahoo.co=
-m> wrote:
+This would be harmless if the error reached userspace, but getdents64()
+treats an already produced partial result as success: when
+buf.prev_reclen is non-zero, it overwrites the error with the number of
+bytes copied and stores ctx->pos as the next f_pos. Userspace therefore
+calls getdents64() again from the same position, reads the same entries,
+and hits the same error forever.
 
-> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
-> rtl8365mb driver. The chip belongs to a new "family D" that differs from
-> the existing family C in its VLAN and L2 table layouts, speed/RGMII
-> configuration, SerDes (SDS13) and untagged PCP handling.
+Update ctx->pos on error as well, but only if iteration has already
+reached emit_pos. During a rescan after lseek or a directory change, an
+error before the requested position must not move f_pos backwards.
 
-Notice you now hit the netdev max patch series length of 15 patches,
-the series began with 8.
+Fixes: 7cd7a36ab44d ("udf: Convert udf_readdir() to new directory iteration")
+Signed-off-by: Timofei Novikov <tictacnumt@gmail.com>
+---
+ fs/udf/dir.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The AI reviews have this effect. Also on me.
+diff --git a/fs/udf/dir.c b/fs/udf/dir.c
+index 425e3c162935..2cbdc0f03953 100644
+--- a/fs/udf/dir.c
++++ b/fs/udf/dir.c
+@@ -115,7 +115,7 @@ static int udf_readdir(struct file *file, struct dir_context *ctx)
+ 			goto out_iter;
+ 	}
+ 
+-	if (!ret) {
++	if (!ret || iter.pos >= emit_pos) {
+ 		ctx->pos = (iter.pos >> 2) + 1;
+ 		pos_valid = true;
+ 	}
+-- 
+2.43.0
 
-I don't know what can be done about it, maybe (sub)maintainers
-can start merging patches from the front of the series when
-they look correct, but they have many problems with the
-AI patch flow in general now (also me, since I'm also a maintainer.)
-
-Has it been discussed to make DSA it's own tree (like Wireless)
-so Jakub don't have to take in everything? Or is that a bad idea?
-Or nobody wants the job?
-
-Yours,
-Linus Walleij
