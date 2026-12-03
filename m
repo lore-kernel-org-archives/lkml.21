@@ -1,92 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274135;
-	b=y8wl6N9/vodZR5IKZ1VGzNd2Hp5OrNqc5lWebKmGT35jRd6YEqPCx3/a+puJInuZ8lmE
-	 PrRvEZGX/yd9ri3YBz53sgRZ3xkJtMoqNqWWqpPQ4A52SsF/r5EOtzIKU83uBfrdSK4v8
-	 G8bVdOOpti2/EprxQ4R2RUG9hPPdh+fX/VpCwfwEA2bf/qutHBmaHI+stfcjCw1Auo1at
-	 nqIuQzHLXG0tDiQeRb+Lo31v0+wGyzW57dDRJA/UOpoKJdzs1qschHLxidJjuNj7TLwcA
-	 UFvNQyD85HyMJwSFvlHVDFUTVHhbmbkPSsFsmG6ynjgw+azf11j8uNGy536mts4m8Sg==
+	t=1796274156;
+	b=fY2j/QPJFslQy62nm8+N5/xzfSE4J1oFHH/IloK0zM5WEMBXaihUhAGG1PFB5g4/b3+4
+	 gL1BKhOFOD1A7OO3+KSvOBr+2CmeYO8XC7Y9FNABTMyL2tg6Z++naa0jQ4CKiFTsZjzUl
+	 RJn8/C12WWzmBnrkOqpVRv9cJIotZ5fQcTIao9JVThvk6VDYES7ymfZOV5ZVKwKhrYn7u
+	 hpTnCy6yeHGQ0xOJRKhn03m9GGhP1OqurJiN8N4SvFTWOYRX1y1piooXjBMcnTXYTw9j8
+	 A2E0GHCjxLZciL+Lz46A0uo9qkP+xOUJwEgP6YjjIAbSt+9vyHXbfAFWK/w806EgGbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
-	b=H5CS9WDjFZxpA4bSeuF8CTVdT3ebucHmTYGlcc31sacpKFNSBd0ZSGWs+7SQbgCxtthw
-	 V7Ki33fFW2rPQ7hMdPU28Bjci0nA4QVcNZeAbnsH7iIdgw6e83npHMuOj3WQ6ivgpwAk/
-	 xKj9mgF/+kTcom0vnL/uddWZUJ5W1QJaDlpixTD7fzkB8CEcEbay/orfNA25h/BZVNgmX
-	 /Cb8G1s1IjiKQjwgF0Trt8O1YNf9yO1VQeEz2YrZ04pXq2/a+YCTB+M+eTaxCwdQgHEUt
-	 eyCkPvvu6cyXZRSxHMZM1BNfclaSNT9psBs/u4ncypNNw0o/UuY1DiJEjybgrkzWWxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274156;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=0GX2Ks9iNHxhMFY/ff51qo5Yoqvxj9/GfOOK9tze5WU=;
+	b=g5AQzefKjK5J2jnU+AYQ1akasNA70/iqWqM9CbyOgX3orXON+AskWoDw4RxOAlswb5zb
+	 KuG1njDOUV4Yf/LPKhivBJrco4fbMkgDshtumIt8FPLXe1Z+OkvJJunUfVI6uriN+S2ue
+	 lAZs4cC2uJtwCkFfQRcOwLcjnnmEIt7wUViLFkcikJx1RQEaKmHRJPxViVHQMJe4MK6KB
+	 pYTxv/Item2x3aaPip8S/GladZYJ5zInkN8Cj5Z8MxfLI2XGDnNLyuhqSOlwBNvt3KzAD
+	 x0EXJg57dVlxXnZ+sH6SbbuXSq5hLltk6HpZHIZhUqoU1Oo+B+bv1fPEQ4BZxf2c2jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Au5qJlJv;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=I9vV7Lta;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B3D606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B3D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D29606A322;
+	Thu,  3 Dec 2026 05:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D29606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Au5qJlJv
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so3660330a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:02:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796274134; x=1796878934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
-        b=Au5qJlJv34L9d3axA43lFmTlMxXu7c+4pRqG1aO5Njtm3w4llL5KzFS56r/g9bm7Gs
-         TuCSXxZHeP/8UGUKMpf05bBohLvMPadSn+z7KFRS1rJwROQyCfFD0at32qSzngFdoiFe
-         Wd65POs/VSf6gn7+07JhUmcosThphGQWfjshMZc5/vB1/9tLU4Ota6CX5xWFCLhYwXjC
-         D/1AOfV9sR3+Bmwl+sDMKQHaup89w7i3gGJsf98Z7LUKiCqMrVjvOxkWyyGsD9G5A57V
-         YCl6kMxxSEyL+4yNdX8QjaN588NCdEJ7al/uL31Rns9c86JiNOvlOLstR0tEqqY6qME4
-         Xb5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796274134; x=1796878934;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
-        b=SsCCsfny8mDJSWNie3d6cJ8xqAeRKvQ0Bflv4W+KPYnu2kg4b7Mf6C/kv/w3Gjsb/D
-         TUUJhLw+2ykGZPvEJdcn4nPoDSVvVYwESGCse5a1pdDaKla1u8l9FncUbpVMQzNh6exT
-         avl6lGmHF7uqa/UH2HDSIzptqoUSUXH6FcP3Oi9xj7wOrNN9klMOkrAOAoEgnYsU0qpm
-         7seKKnf6dy5oOPypePZ5RnPjJjDp1VWEPcOd6OxB3Gox7L6OiJbt/lpXLhSrajWs/Wbe
-         u9IGUFvGcRjzEiwNTwbbYvGtFFXu2VrrXwOt9vTj/DdRm1T2HUtls2o006Bh7R13n4Xb
-         lQnQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2DyTegq8GPAgqwQpTDNqwBQ9moosLplStjhIbXyphV5nbPdK183ArR/+4Ggwt34XLgnKO0brn7WLVCpY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hBBTQeeA1b5T4uU4pk1nm2jMvT7snAmtZVrNiO/RE7STDcGjp
-	Nq9/CsT3GzyvfII12IIrBPozctjBiyJ03P+M0TFO3cFBhrcQJ7U1M5dJ
-X-Gm-Gg: AZFdTZeYPvkpyCBu3ncrbdH3Oz+jV1itn6WDGPcixntRUB30GDJEWeiYhwDnN6SV+Sa
-	USSwxBJCWukjMgRn1jUQMa3yd8+p0riu3xmrU2fRRpQBmhb2CksanRtF+9WlBtwOvODKMHFpRgA
-	JIFBxDjVBRutHyeIxT5OwPSMIbdJoLduYbnUW181YnfM0xhYl4ACpCTouUAQTu4Cwm+0SRjct/y
-	8lV5lZ8YKnZPXBiA3YWfwxLtxmQBBf/ZajpVaMaMFqnCvq9QSxZjGbYd6bnia/E6IFY4mzgcj1G
-	gDwd+ovkt9DtIPnTE57V0XpeZjQMQJpPJA3NZVHqRrfkzb86dc5D++7L03d65OEjhMhtJOHiILX
-	KLZr/tjexBKKzPowxfVu9E+nIcOtcHo5x84yjIOTkg17n+SsX4zNsUCBMnldh1ATr0jRn65CHzw
-	xLbFQetSnE/iXnb8bqHiq/flDFVR0WbRUhl2OBeEsMnPoTavWifzMjZ2+cPuNDaP91GrIfhByeP
-	yru+PVnu9x/GXuqfztkHbMj94FDaD0PhM3N+K9N2is39LSd/YbEwn/QlOjD7pev4x/VOpjJfZLB
-	srH3EKtKc9/FvGcDRgnSXEfe4NK9qMPtNx5VLVD5uGVLnk8zcRnsxUKk5JSqrGnbXhHSWg==
-X-Received: by 2002:a17:90b:1646:b0:3b5:35eb:5ea2 with SMTP id 98e67ed59e1d1-3b535eb6010mr20105754a91.0.1796274134373;
-        Wed, 02 Dec 2026 21:02:14 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78561fesm2356200a91.8.2026.12.02.21.02.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:02:13 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ipmi: ssif_bmc: keep received bytes inside the part buffer
-Date: Thu,  3 Dec 2026 13:01:34 +0800
-Message-ID: <20261203050134.3568574-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=I9vV7Lta
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=0GX2Ks9iNHxhMFY/ff51qo5Yoqvxj9/GfOOK9tze5WU=; b=I9vV7L
+	ta419xF//Stw5UT8webamZnnp5eTjIY2j/qmUS8kG5Nf7wgs6RjgTesTr3o6xDBSjOYkPU/jV6cx1
+	WQ+ofBG8Xzq4fb6IeU6MZuyKKFFxOJzPli5dBtaotezQJ+A6qMCARn7q93tmDov0csHVfihx/YYN9
+	ZhbM0JmmTE30N0ckqlqqeC9srL4dX2HXKKkYq9pJukIAW/OxDJk9PXKjlchOb/c+8XzXoelqt1W3V
+	aKCqs/PunmQ5UYxjRKF94ji6QiNpNfxXBXfm/R5qCc5GFD2Hg/PzjDRy0BbSmV/AQ5KJyQfu2Ablo
+	dpgETd5Ou4L8f7358/j0iuCf32yA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYywU-00000001zIP-0IIf;
+	Thu, 03 Dec 2026 05:01:14 +0000
+Message-ID: <b5ed3337040777b96f5e218368445e685909001d.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 01/54] riscv: do not use P4D entries for the
+ linear mapping
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 00:01:13 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-1-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-1-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,94 +113,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The handle_write_received() stores every byte after the length byte
-into part_buf.payload[] for as long as msg_idx is at most
-MAX_TRANSACTION (36). msg_idx is 1 on the length byte, so up to 35
-bytes go into the 32-byte payload: the 33rd lands in the pec field,
-the 34th in part_buf.index itself, and the next one at payload[index],
-where index is now the value the SMBus master just sent. A master that
-writes a few bytes more than the protocol allows can therefore place a
-byte up to 255 bytes past the payload, in the response and request
-buffers that follow part_buf in struct ssif_bmc_ctx.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> The linear map uses P4D sized leaves with Sv57 since commit
+> 3335068f8721
+> ("riscv: Use PUD/P4D/PGD pages for the linear mapping"), but riscv
+> has no
+> p4d_leaf() and the generic stub returns false.
+>=20
+> As a result, kernel page table walks treat P4D leaves as tables and
+> wrongly
+> descend to lower levels. This affects the split in set_memory_*(),
+> kernel_page_present(), ptdump and the hibernation page table copy.
+>=20
+> Stop creating P4D leaves rather than teaching every walker about
+> them, as
+> commit 629db01c64ff ("riscv: Don't use PGD entries for the linear
+> mapping")
+> did for PGD leaves.
+>=20
+> Fixes: 3335068f8721 ("riscv: Use PUD/P4D/PGD pages for the linear
+> mapping")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-A valid 32-byte part with a PEC relies on the same layout: the PEC is
-stored in payload[32], which is the pec field, and
-validate_request_part() reads it back from there.
+Acked-by: Rik van Riel <riel@surriel.com>
 
-Give the PEC its own slot in payload[]. Stop storing once the buffer
-is full but keep counting, so a part longer than its length byte still
-fails validation. Reject a length larger than
-MAX_PAYLOAD_PER_TRANSACTION before the payload is used, since the
-count alone no longer catches it.
-
-Fixes: dd2bc5cc9e25 ("ipmi: ssif_bmc: Add SSIF BMC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-Notes (not for the changelog):
-
-- Testing: KUnit on UML with KASAN (CONFIG_SSIF_IPMI_BMC_KUNIT_TEST),
-  with three new cases that are kept out of this patch and are
-  available to the maintainers on request:
-  - a 32-byte part followed by four more bytes: before, the bytes after
-    part_buf change and part_buf.index ends at 49; after, unchanged;
-  - a length byte of 34 followed by 34 bytes: before, rejected only
-    because the index had been overwritten; with the storage change
-    alone it is accepted and copied out of a 33-byte buffer; with the
-    length check, rejected;
-  - a full 32-byte part with a valid PEC: accepted before and after.
-  The nine existing cases pass. KASAN reports nothing before or after,
-  since every write stays inside struct ssif_bmc_ctx.
-  Built for ARM (aspeed_g5_defconfig plus SSIF_IPMI_BMC) with W=1, no
-  new warnings. Not run on hardware.
-- Tool use: found, and this change and its test drafted, with the help
-  of an AI coding assistant (Claude).
-
- drivers/char/ipmi/ssif_bmc.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/char/ipmi/ssif_bmc.c b/drivers/char/ipmi/ssif_bmc.c
-index 545c9cb78..b21a09b5e 100644
---- a/drivers/char/ipmi/ssif_bmc.c
-+++ b/drivers/char/ipmi/ssif_bmc.c
-@@ -53,7 +53,8 @@ struct ssif_part_buffer {
- 	u8 address;
- 	u8 smbus_cmd;
- 	u8 length;
--	u8 payload[MAX_PAYLOAD_PER_TRANSACTION];
-+	/* room for the PEC byte that follows a full part */
-+	u8 payload[MAX_PAYLOAD_PER_TRANSACTION + 1];
- 	u8 pec;
- 	u8 index;
- };
-@@ -500,7 +501,12 @@ static void handle_write_received(struct ssif_bmc_ctx *ssif_bmc, u8 *val)
- 		ssif_bmc->part_buf.length = *val;
- 		ssif_bmc->part_buf.index = 0;
- 	} else {
--		ssif_bmc->part_buf.payload[ssif_bmc->part_buf.index++] = *val;
-+		struct ssif_part_buffer *part = &ssif_bmc->part_buf;
-+
-+		/* Keep counting past the buffer so validation sees the length mismatch. */
-+		if (part->index < sizeof(part->payload))
-+			part->payload[part->index] = *val;
-+		part->index++;
- 	}
- 
- 	ssif_bmc->msg_idx++;
-@@ -513,6 +519,11 @@ static bool validate_request_part(struct ssif_bmc_ctx *ssif_bmc)
- 	u8 cpec;
- 	u8 addr;
- 
-+	if (part->length > MAX_PAYLOAD_PER_TRANSACTION) {
-+		ret = false;
-+		goto exit;
-+	}
-+
- 	if (part->index == part->length) {
- 		/* PEC is not included */
- 		ssif_bmc->pec_support = false;
--- 
-2.53.0
-
+--=20
+All Rights Reversed.
