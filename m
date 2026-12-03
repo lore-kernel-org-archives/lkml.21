@@ -1,43 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276993;
-	b=tHi5rbxVtkjV1jT4sq8E3ZWOyEaLUacQQEfYA/1/nWhswEisXIDM+yAMX1zOuWosH/Rf
-	 cdSu9xRFI1tDqH+7ILpxf7BSWma24SWjBTiHnqwwVnY4qTkBLAEqEm7fCqQLQLmdicLyC
-	 BbPbTMx6iYIBndXl8edAoKHrKwwe4u/8O2haIopI0l+il5K3oU0Mwl7c49EJ6q8qQLhbO
-	 IQux/p7rFkKYI9xS4R58lAUGpDvQIC7uoexhSTzPKnXmFl2MjmZaG9/BebwKRnb4HVHzc
-	 rtap6sV2Us3RP4F4wiAlzwb/NxgIITNJMi0POnrMfGaYEmAT0eSugKrmpyNeqY6vF5w==
+	t=1796277036;
+	b=sTNDltJrIKUUK+doP0CbM829heHFAIFAR+cRPUfTHU76dCf+KtvT9qn+ajaCHbonNESA
+	 rDlGZcm5qenfhGkeRYfDIHpQhxiE1JWlXpEewKSJuMbatw0RIBvigyPstamyOmttwMNr6
+	 hx19Wug4vZcakkSSWNfJp35rimh6yQ15OpPCnwHl5wsSXfrqdXOkL+DwWN5b2xdAR5DKW
+	 QMtHcp1jFgMbx6zicK0AkQfckMzLOykghf5s52Ow9oef1YrforsYxQma8zFjboIlRrOqO
+	 IY+sAYSH6YiGuj6ewy0JhxeUWw95G9olZ+GWFbL+yv1PvY5jESxcHdM7sbEQqKCk7Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276993;
-	h=Received:From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=2QyVOONVdFm6hJUucAIFhcQkce6+7k1fR11ZmzNZkOY=;
-	b=0pgB0EfCDRoI70PqRIENAh0OlIhcnMQUa55IdMp/RFFyJfLuFCucF0myenYUVepnUBgp
-	 pPN91jDjvJj8OVZdrl1xSZz+NoOf/vdFFzr9S+QlGfWYd/+dzEcCyRyPAI/u5Yue1J6bA
-	 jHOsn+U4pyPQsKNOr9wuJsdruOIuNVaMzAPcD5dVwAHeFyRbk8lPNfjvnPEmXBqeTntnk
-	 JHFQeTkgyTtjOm4GBL5SBm6QfGCZzaayU2hF56+XZ4qkSOJRjZjNaH/l0EPxuZ7mpeN/N
-	 IBVtUAdfkORbZAI+RgRSYuykdgXrsRDKFhvD822HSJN6BhfjefI1dA/GFKr15xNOuyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277036;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZwyYcX34c3k44AykDFKlemUiiGH/fP5P6dPnfP0Xk2I=;
+	b=PQqHOpMYeWxcXgqrlZyNNPbYLQynooewK4lRlu2Yk64RxCbiyg4AWdqhahXRCDXfwh6n
+	 a7BiM4AWbeEy+8G8HQmhs1wsIJ602YN2WWcRCiCbNKD6OBdvlXhv67QXI61d3R6mpE24e
+	 LsPeYvHs85V2yLtGAk4B2W6mNkG5TsQXIwqBfqqJ88zvdblFFJVz2Urc75k1USAswdVc3
+	 UZGWkQQiHp2T0IvLboZZNS8Sx1RiYsSGOf9XNZJZ1Pt9NAeeHyKq/wetlLGM+WtqcCi+E
+	 zeFzRYDt1du4TNbvJoS8voXEVBjhJV0eopc71cyPlBpW0QqjxXOVW0wUnnShKCYlYmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UnpdjMwp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FF9606A322;
-	Thu,  3 Dec 2026 05:49:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E9B1F00893;
-	Thu,  3 Dec 2026 05:49:52 +0000 (UTC)
-From: Leon Romanovsky <leonro@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-doc@vger.kernel.org, 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E14606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:50:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UnpdjMwp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87701F00893;
+	Thu,  3 Dec 2026 05:50:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796277035;
+	bh=ZwyYcX34c3k44AykDFKlemUiiGH/fP5P6dPnfP0Xk2I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UnpdjMwpB5F3Xz9rZ3RHsSrF0rNCDXz3zmUy7Kk4OSgf/HW+SwtWaIGWqBn5STATd
+	 8Zkex1xDNFfAwWYxdd0H7Rt6UOH4lbO2Vld0EQFzHXtCU8x3ggWqTazSbzBWGxMjX5
+	 4xNCZ1Kc9J+TUwPXJy8redncjVukXDsGg1w3usZ0=
+Date: Wed, 2 Dec 2026 21:50:35 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Dmitry Osipenko
+ <dmitry.osipenko@collabora.com>, Max Filippov <jcmvbkbc@gmail.com>, Chris
+ Zankel <chris@zankel.net>, Andrew Davis <afd@ti.com>, Oleg Nesterov
+ <oleg@redhat.com>, Petr Mladek <pmladek@suse.com>,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
-References: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
-Subject: Re: [PATCH rdma-next v2 0/5] RDMA: Document maintainer workflow
- and bug-fix policies
-Message-Id: <179627698889.830111.17392928277201789567.b4-ty@b4>
-Date: Thu, 03 Dec 2026 07:49:48 +0200
+Subject: Re: [PATCH 1/2] reboot: fix platform sys_off handler reuse with
+ NULL cb_data
+Message-Id: <20261202215035.d1fd85e7da5b4f9071e84dcb@linux-foundation.org>
+In-Reply-To: <20261126214754.3630965-2-bradley.morgan@linux.dev>
+References: <20261126214754.3630965-1-bradley.morgan@linux.dev>
+	<20261126214754.3630965-2-bradley.morgan@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,37 +60,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
 
+On Thu, 26 Nov 2026 21:47:53 +0000 Bradley Morgan <bradley.morgan@linux.dev> wrote:
 
-On Tue, 01 Dec 2026 20:36:55 +0200, Leon Romanovsky wrote:
-> RDMA contributors need a single reference for the branch workflow and
-> subsystem policies on stable fixes and software RDMA devices.
+> In alloc_sys_off_handler(), the check for whether the static
+> platform_sys_off_handler is already in use checks handler->cb_data,
+> which is a weird assumption since cb_data is optional and callers can
+> just pass NULL. If a caller registers at SYS_OFF_PRIO_PLATFORM with
+> NULL cb_data, a second SYS_OFF_PRIO_PLATFORM registration gets the same
+> struct back, overwrites its fields, and links the same notifier_block
+> into another chain while it is still on the first one. For example, on
+> xtensa ISS platform_setup() registers iss_restart and iss_power_off
+> this way, so restarting calls iss_power_off() instead and splices the
+> two lists together if any lower priority poweroff handler is around.
 > 
-> Add a maintainer profile describing the development branches, stable
-> fix requirements, and SIW and RXE reporting policy. Document the -rc4
-> cutoff for current-release fixes and require Fixes tags on every bug fix.
-> Require full kernel panic output in commit messages that claim a panic.
+> To fix this, resolve the mode and list first, keep one static handler
+> per mode in platform_sys_off_handlers[], and check handler->list instead
+> of handler->cb_data so a NULL cb_data cannot slip past -EBUSY.
 > 
-> [...]
+> ...
+>
+> --- a/kernel/reboot.c
+> +++ b/kernel/reboot.c
+> @@ -394,7 +396,9 @@ static struct sys_off_handler *alloc_sys_off_handler(int priority)
+>  
+>  static void free_sys_off_handler(struct sys_off_handler *handler)
+>  {
+> -	if (handler == &platform_sys_off_handler)
+> +	if (handler >= platform_sys_off_handlers &&
+> +	    handler < platform_sys_off_handlers +
+> +		      ARRAY_SIZE(platform_sys_off_handlers))
 
-Applied, thanks!
+But `handler' can be allocated with kzalloc_obj(), so comparing that
+pointer with the statically allocated array members isn't meaningful?
 
-[1/5] RDMA: Add a maintainer profile and document branch workflow
-      https://git.kernel.org/rdma/rdma/c/f05ad59fd619cb
-[2/5] RDMA: Document requirements for stable fixes
-      https://git.kernel.org/rdma/rdma/c/0a46d7bd7f980b
-[3/5] RDMA: Document SIW and RXE reporting policy
-      https://git.kernel.org/rdma/rdma/c/d82e859e03efb3
-[4/5] RDMA: Document release-cycle rules for bug fixes
-      https://git.kernel.org/rdma/rdma/c/3f4b1b6b441b5c
-[5/5] RDMA: Require full panic output in bug-fix commit messages
-      https://git.kernel.org/rdma/rdma/c/17afb11d810525
-
-Best regards,
--- 
-Leon Romanovsky <leonro@nvidia.com>
 
