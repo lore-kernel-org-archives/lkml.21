@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333307;
-	b=iKfYHpXD4UJ0/CthdZPZxnIoFlaDN6It4CVNoVNvt1urrl5gUHTpmXY4k6BTIpfYpJP2
-	 mjZpNV5cQ+CTpwByHG3J6iS2oeCuXwrsN4Img4zDYEj8o17fhduhIAkaYUHMWqQYbAtSS
-	 8NJDT7vLXYibnweA44PiiqOdrkQhf0ncWrTbHSoTc3GA2fMvb6mwcktE+Ou6ZhtQ4GpQG
-	 UOyxIvnT8GWlQIZwC28T5xDQAB0bT8KSC6bpYb8s59x9yH0GFr8P5T0mmxdUaseh+I+hO
-	 sd/OfMH0c4/tS3WM4kYtUotbZVJ0jEja3ZfeXZ2LQrzkay42wmlN2ekWUgFm6InKybA==
+	t=1796333455;
+	b=3HvknS8dVJR3VCfFusVXHz+5PM9MmJ5mB9gZWzjj8xAU3+bCnN/9Xlutrgd0iQj0DwC7
+	 smFdTsCq1q8RO4QeHoeM09ndFK9Hc4Be1vfEVi6AB5QDwAsSJOcvfrNv2rZKPBfzrEqrV
+	 xorJhylR20pmC/EMPPyLnA2vQMyImc3YOW5tT4rDGkNYFPgC43EaaQl7+xovf7k9TSyoa
+	 /4bI3NFU8DB7mGuAVvy4sCZM5jzZPEIprGN95rtQlyqvSXGosABQNdIIaZ3qTvNKi99p8
+	 aMs1I221ifZLv87Hk0v+BOX2SC5yO2VKDARC9hWKkXVkmPy8TqJGFeSaviIKU3FI0+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333307;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xNtczpWUUSYK275Ll83ZjdSHvrGk9ujkoVxX7Cx/qFc=;
-	b=XO0wVmjqglqTfIWhKKk1Dpangoa+SEc2M8cOCNaotGyQPjf9pFpyZUEoUKtnX32TtKfz
-	 l4AOUO/NbelAoqzKTeoc3ke1zXOIgT0gzd+davrpYfrKAbCqRCU6nG0yGHyl2OuBYN9ZH
-	 0xVpIMhqwiK3ORQT9y4pGgTeKUYQQF0NIx3aJf0Pejcnn11C2cnZtNYEgv0hAxJRvaI0J
-	 wrPAx7LX/t1rvzibnxwTTwvPyZ9wigbkfi6k0jJyDo7T/GkCWqVkjfez/jzIBGEfsMrRi
-	 lS35MYS6d0/3sVxs7i+cBrcFucendxth5JXfAZ9dxwDzaGDAkgmcRpCv53lbuv+DFGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333455;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5sQW6obhfgtY4kbB1J6QclTk4vzFY57QjCNee8qM4w0=;
+	b=zxnWqAOiDovaicQYjgkFmUa+Uy0Dm2/Hbi8GQ1c19bTej6qpRmVI0WuonG0++dzZSAGg
+	 FDNhJBAU6hUOBWJ8bncYu5IWHUcn9jDA1e8UiCLYpWfPneM2DJcNat8yO6AY1dSSgJkk1
+	 TSfTedjpYCOESvEBEerttDx53zJWz8ZgaqxhONoBhojBmDQcnk/roktarhQPGcJm/SEt9
+	 mc3UAAC/LAA41928P5PrNl3rymeSv5pYY+uNNuRckIlMcqOn8YF7koCrRzG7TCHzqaK7U
+	 vB4F08jzCWtvBF3Eu+P/KxOH2VMOc0N3ZSgnfQ6EW4Xgi3SJce8EFg69V3xRaixmQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="kZ4GeAJ/";
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=eUa5+Qdc;
+	arc=none smtp.remote-ip=212.27.42.2
+Received: from smtp2-g21.free.fr (smtp2-g21.free.fr [212.27.42.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DE0606A32C;
-	Thu,  3 Dec 2026 21:28:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5DE0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E418A606A322;
+	Thu,  3 Dec 2026 21:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E418A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZ4GeAJ/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796333307; x=1827869307;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=xNtczpWUUSYK275Ll83ZjdSHvrGk9ujkoVxX7Cx/qFc=;
-  b=kZ4GeAJ//Ds4Qlc9us/UFReLXY6D6aj55kjtSU4bGuNaZ0x3aMIil4Kp
-   os2NF1WLDNml5jEa5nORCe8NXD8ztQeaXeUmNvk0nn0rDOG6CR9FLjD0L
-   3exP4IVxANFsyztSPjbuHd9HyysESfCDcDeK14quUpG8OBOoNGwm1DCFM
-   b5Xu1cK/2ULaZAFfkgjV1Sel577Jr+CWtSk/oK5yalA7XvL8TY+J9L2bS
-   fYuZGu23n2lTToBEikWuWHy0nbTqFF0pyo6kadVKXJxAfWRzC1i/J84Gm
-   57xBF6xgmXftjj5MZ2t1PyCh/CX4CaY11SgiYh7rkVnHgzw/yp1/5nO8v
-   w==;
-X-CSE-ConnectionGUID: 0zud8SiLTXyduv4cQFQUMQ==
-X-CSE-MsgGUID: VKBmtcxsT2CDjbykTPG1uA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5225257"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5225257"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:28:26 -0800
-X-CSE-ConnectionGUID: lJc6FF3BSGKFEgFT3J/ddQ==
-X-CSE-MsgGUID: 5SF+fpiyTSOEVEFI6J/1Bg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14119864"
-Received: from skuppusw-desk2.jf.intel.com ([10.165.154.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:28:27 -0800
-From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1] platform/x86: ISST: Add Coral Rapids to support list
-Date: Thu,  3 Dec 2026 13:28:23 -0800
-Message-ID: <20261203212823.1038385-1-sathyanarayanan.kuppuswamy@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=eUa5+Qdc
+Received: from [IPV6:2a01:e0a:1165:2d50::debd:3887] (unknown [IPv6:2a01:e0a:1165:2d50::debd:3887])
+	(Authenticated sender: jau@free.fr)
+	by smtp2-g21.free.fr (Postfix) with ESMTPSA id DF1E32003C3;
+	Thu,  3 Dec 2026 22:30:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796333447;
+	bh=mMrk4KALMWsUaCUSD1AoppavnurCIzwM7FUXCbVPYqg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=eUa5+QdcfXwRJ1FM+0ZWma5htVPjohTxAy4e/GLmQUXN3fq7W0l6ytS9GdjvoYHr1
+	 +ziwlCSG9hFkjUO+zsmiLfYgW3ZfquRqjylW+6Ms+q/+m4Y8dg3n2iqM+3sJaSv+Pn
+	 7HunyutzSWayKJ5nF+oFCevMAwdMFifhiK164fgbCJ9/a0JDHwpIIoT5JE0RTN+Nsp
+	 s3fBXRBb37yjnRWPUO1FGkeiBvA1V3gdrgwnoV2cHfZbV8XPt5Ls2AbfkSE9mldljP
+	 OvKoJzeR9TosWko6f2y/c3BlGwel6zQm9pHElQdAGQhPqg/ujjkyIEbXAYeGh2StzC
+	 5ohI8V0A/7zdg==
+Message-ID: <934d637b-419e-446c-b576-74d35b217d0d@free.fr>
+Date: Thu, 3 Dec 2026 22:30:42 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,34 +58,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: st-delta: fix decoder use-after-free on release
+To: Sicong Huang <congei42@163.com>, linux-media@vger.kernel.org
+Cc: hugues.fruchet@foss.st.com, mchehab@kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261028074439.2515928-1-congei42@163.com>
+Content-Language: en-US
+From: =?UTF-8?B?SsOpcsO0bWUgQVVEVQ==?= <jau@free.fr>
+In-Reply-To: <20261028074439.2515928-1-congei42@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Add Coral Rapids (INTEL_CORALRAPIDS_X) to isst_cpu_ids[] to support
-Intel Speed Select Technology (SST) in virtual machines.
+Hello,
 
-On bare metal, a CPU model entry is not needed for Coral Rapids. The SST
-common driver already loads on it through the family 19 server check in
-isst_features_allowed(). That check is skipped when running as a guest,
-so an explicit CPU model entry is required to enable SST in a VM.
+Le 28/10/2026 à 08:44, Sicong Huang a écrit :
+> Fixes: f386509e4959 ("[media] st-delta: STiH4xx multi-format video decoder v4l2 driver")
+>
+> Signed-off-by: Sicong Huang <congei42@163.com>
+> ---
+>   drivers/media/platform/st/sti/delta/delta-v4l2.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
 
-Reviewed-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
----
- drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
- 1 file changed, 1 insertion(+)
+Reviewed-by: Jerome Audu <jau@free.fr>
 
-diff --git a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
-index 4c04f0bc9b47..2c128a17f882 100644
---- a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
-+++ b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
-@@ -836,6 +836,7 @@ static const struct x86_cpu_id isst_cpu_ids[] = {
- 	X86_MATCH_VFM(INTEL_ICELAKE_D,		0),
- 	X86_MATCH_VFM(INTEL_ICELAKE_X,		0),
- 	X86_MATCH_VFM(INTEL_DIAMONDRAPIDS_X,	SST_HPM_SUPPORTED),
-+	X86_MATCH_VFM(INTEL_CORALRAPIDS_X,	SST_HPM_SUPPORTED),
- 	X86_MATCH_VFM(INTEL_SAPPHIRERAPIDS_X,	0),
- 	X86_MATCH_VFM(INTEL_SKYLAKE_X,		SST_MBOX_SUPPORTED),
- 	{}
--- 
-2.43.0
+Jérôme.
 
