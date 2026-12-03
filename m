@@ -1,94 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796260738;
-	b=IZk3oEzk5duynDq5kaUOHc+IlV71j1TLS+VSynIdIg6zCDA2gyk//XtMwVsw52W9Wrqm
-	 slhTWjErsUQQsTWGRHW8u1dDbPPh7LCIsViB3FqJd1mSpAR8KNEerDLJ2tgOnysHkxDPp
-	 YRDMnnFIivW0iKy30ST+i/tTAYmb8yyloC2x+Pdv/XxStmW5TcK4Xa50kz006VR37aTMs
-	 /OKbQfe8yv80xrBTAIVUU+RZdPGc9u20kY5NabnNBGVsChH3j5ZwNRE8UaN978a2JkLH+
-	 qlp//gl6FhDESSLYeQEr1Q+rNDXsY+hqP2pD4uYfhY5OH+lli5xc2fcMyEn6ivuHSrg==
+	t=1796260779;
+	b=vBlDAtX84ZMFXwlK/4iiPay3bowBxQY+DGQZ1zPm5m+JQk+lhubqNkYLpRJvudix1lBj
+	 0fRXA00QucI4F0frxmtX0FKR4yB96xuh3jfUY+Gidrk4tdQrQUtUJQSGD+uadgOEDb1C1
+	 sm8TFTBaKxy4lZ0uiamlF0msD7CD28KUYqFPoQc2acQhUGtbm7T1+DxPa3nXwAzaCubEL
+	 GiswvnJJ0EOEWBuvFVeoWVghrOrBAEN3tqxfm02wWYkro2Weccq7vT+7FCVWvwAoPzmDx
+	 bbO1/3juix/fV5rLPUjGiF1TXDIXCjiwbZ/sa/MKa3wNehv9HNx1xElrRZZyfBwgtnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796260779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
-	b=Ko9Ke8Amfn70ERk5f7rPYocCfi7N0E9GGUw49gXLRm3pgu/2WphfCurmW+WWzPj/8KRQ
-	 M8FJgPOkpyKbKTntJwDtSOqI/u8RW6vqj8vG6u5yK9sGjQUfRQZ16CJVG2QD6WIuEYiK3
-	 31FWg8PiaSN7/mTkibQxHOK+ABjfYZcEu7SWmKnfarvQQtl9sLP8rY31uQJht0slboNrl
-	 xGHIkTDnr7nSIBB/NVjiycIZ9EWHzdDTF04PTFFVS7fJlaBp+mnxEjWbG0MSCeBfjaayq
-	 0CXCFtt4Xx2VcUie1QTtWP8Sfhwd43J6FgIpCyOnAtjSbBR1aEGnD8VKp+BlsbOrDlQ==
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=1GRJk6i3V66s6Gbd8IiDbO1FlXSGtzPdTmTqbd+/3lE=;
+	b=4BsVx6vGwAbba/H9EcVs2V2xJUOyga8urKqNX7Oh+UWf5/r123kxoqz0i5v0RT0w/dZe
+	 vs74ZY0r7nRx4xoH52a5LpOS5LA6ADBN4n4WFKzgynISX39QXbXsq+8s4yDzdlS6YCmi6
+	 UvWZNlg//sUBLdKQOv20o5wD4+IJTcyGQbOM4zDa9YdUFCpzqDtpl4jvMBOy3Lkf/LKnD
+	 vmfMUs72EM6xyYJ4eks/Uq9JyDrnqe3RAZOzLtzVzccUpVsFoIDe0ur89gYgjRJhejK1d
+	 FUv4A3inaUA2OFhi6htlZ+4hlc1et62Q+qzZltwEOAADDg99S+be1DhRfeiRL+aUHqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovIF99ma;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QxOgrZg9;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F86606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F86606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA0B606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA0B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovIF99ma
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38699cf08dfso19237214eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:18:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QxOgrZg9
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f06ff94acfso68187815ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796260737; x=1796865537; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796260778; x=1796865578; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
-        b=ovIF99ma249joM4qq4ujCp/tMmEQI7KTNsBcRsAueEtzvWQSqOjHqBxysFOPpByD/9
-         1QPRj13svgVUfxHIxlP8+rh+5IxGFf/iA5YhKPhdfDk0C+a6eTLLI9p+PgLlK9MmAHY5
-         p79UY2b9NMV3Ab6QvnRzAormgapubhY7nADUUmUAB8tjHFEwKU87XeZb8/1kh590Wqhl
-         5AYeKnmfc75iGUdFoi8QBaqkKztpsYEVJmpFAP3xnj36DgLuvrZn3gUem/ygsIxz/hik
-         WKLsCWxqpKRLiJqk7U+ilN0HCa63Kh2laCIyX5QwOjpre1uZIwdlzsld6cMOa2Gy4fCS
-         7CZQ==
+        bh=1GRJk6i3V66s6Gbd8IiDbO1FlXSGtzPdTmTqbd+/3lE=;
+        b=QxOgrZg9wYayWQnBXzxwwIPqdo1y3fu4edUzkXjNML9nVJbGIv6SZLCR1Wz9prp1bN
+         DSe13fETC3Lf6O09h7DIX+v4zb4Pp6ryd5wBRU8upkhQ/zYl23p8fDC3EVRATImzP1qq
+         z/t+9oM8Chducbt+KAVf+8lA/ur1EoAAIt0yjF5Hr6kxDpJ6wXEXrPjNEVaJaVAgPmyY
+         V0/9weQicCbVbNlPGzmrOqBEk8QTurUBiQ1g2XzP+mWJ8Sdy5rfxSUYLkJc7Al9wiBmA
+         eId8mK28pdpiAgHpXm/mj3KQRJGowYoHFn6V3TJvx2XOi+bYrU7HF1UrGms6CzcD4uu6
+         GoRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796260737; x=1796865537;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796260778; x=1796865578;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
-        b=yIM5p9GmBqEF01RYBkalzoUO+OnPVctuyOdNxTisgCIvs08B6u+hRZdqBkog+esNKj
-         gGULHtmR1+2jG4BnsaSXGGhVIqstv0Y0TxK6bJ16pkPZoF05j6lX1xnr1Hy6CEuN0Y0f
-         71J7ztDa3XvOMSLb9p94/YfBadmtFGqW82Nmk5TohLCd9i8YuO/PtS+9dJHavFMUb2cx
-         o+SLVBz6ap8VXqsjsylVbZf0jHo+4q91x5SWeUjG9lMB6c8Rxd/QXwBppivRqj8Jju1D
-         9UOW6HQZEQoPuHNLQsERA5e33Haimrt+/GQaJ3+eG006JFjzOLGhFDMpHWOvjVVC7zL1
-         b2lA==
-X-Forwarded-Encrypted: i=1; AL+hErGO4PmEHvsWiaGmQweRDEAE34CqTjnkOtM+FJyKMBPdxdFc49no3VWKVPTaSli8CFZJbgQGuyDRJzF3ynU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Zc5uI9He67wguGXBl/8ZPQVy7hSX0ufSzu5rKisL51E6UYCgE
-	UPp4C3FRPawE1lagHB2fGYFB9uOE2+I1rtYyTpVy2fJIiLV6BK37ld5A
-X-Gm-Gg: AZFdTZe199eWl/2Je5aeNZzF5rKaOdvmj470d+/58xNsxCLIVzLsjaLScBTxtus62zu
-	L4hGOdfEBKeogLgaziPp9Iccn0DtjtO0fQoo9+u1RB9fCXSbZgKNCzXTAScVark489sXKnYsu/m
-	wnkaTi2q6r+umEv1u9/jQUVLVrvvOvt5Y4GXPYZM1Ue5Wo+eFgfaBFQB5Ya3PoUJHTYdBqoaymL
-	HAELVjxAxTkrjYVCA0vIb5y9O1fbvQmLZtG6zbhkGSnDeDrDXHi1+5e1tjin5BgLhAf1W+vD2KS
-	pEVc9tz+LKVDSj+YzKGrjenE8TrhMPH+Mqfo+EF2NC6l1e2++THVsrR6J1tZBu2l/YNxceUI8cQ
-	QJvckTBLBTE5/0lxPz8xzsTwthF4/vq10GGEnaYK1UMweOshoWl3Fu+GHZWlX25F7Qde1LKyGy3
-	iWjCD+ZBvXM0Td8leT5NfZxUIt7YPTZ60/eH9Kqvss2l9RkyT0rQ9Hm8Ro3iKygifqNTr8NtAr5
-	I8dac1Xlaey6n01In7++cLX6o4qaMFxaH8JfMIrOZOjz13Q8DaeWq3Wzry2LDaW7KIapYRREmFy
-	+BJRUcxQxdjgajKIglvx79WTqS8Yk7R4L3+P/MQ=
-X-Received: by 2002:a05:7300:d509:b0:385:ac93:91f4 with SMTP id 5a478bee46e88-385ac939fc3mr53264158eec.26.1796260736676;
-        Wed, 02 Dec 2026 17:18:56 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm128967690eec.6.2026.12.02.17.18.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 17:18:55 -0800 (PST)
-Date: Thu, 3 Dec 2026 10:18:53 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com,
-	ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com,
-	syzbot@syzkaller.appspotmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH] ntfs: map a read past the end of the runlist as a hole
-Message-ID: <axDDfVgUEmSoO1Te@hyunchul-PC02>
-References: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
+        bh=1GRJk6i3V66s6Gbd8IiDbO1FlXSGtzPdTmTqbd+/3lE=;
+        b=hLZMZ3fnDbdZN92tUdePyPnpqhZrdFf+yLZXR1SHC8h85V6X3KymIwk4uU00eiZ3bT
+         9WjhYYoUTX/8MhhG9mlVw/g9nA1uWZ/OuWMl5h3s9jenb9Ypn4IEDyJKVyA0fulV603E
+         ahbd+RU7NZAJjz6BRciH3nkpMo4zYzjefxLqU61OHDZqq1Zck4lQzvATvAVMTn4/+WLf
+         wwveXbf9uo9NcHPfnHr3YNsLkJ51YBz0TbJHBK7YJh/5mdy0wEi7hT1bODF/+HRBH1J6
+         Om+PPBvWpBLUhC+Dlm5qCO0i8WWoKX9P23or6moS3mEDuS0rZ/wWI9iAMWplAab5ZsOs
+         P8OQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4K/Lzjb5nnThMmgrWDlqdNa4Jqd1X7dAd+eExEt0FnI+GaDriv80TnUrVw3nEs0gIiizyJsrBR6coMOM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Z0f+PbVspKg56LcYxxBLjE2b0rJQZ3TfroMT5ZZkzabTxVZH8
+	nNKLCqnLp89ftlpmAtqjUQ9dp/Cn61HCRG5+g5nhCSzaB4PcsxIgr6UH
+X-Gm-Gg: AZFdTZcC4uru1FbPxoSjHYE73CX6eNY7lJCDDI0JI96CgOOn9WDSB8BhOL85UQK3jGb
+	jDv8Jvb6l3BKMn//BuUSPUriL/0GhAtLRP1CyIa2Lg4L5qwQKmrtw+d6uzxnfM/K9qTyf+BrGLD
+	GLS5qDEf+PIH4WDr0RLtl/Th3n5m5/gRtsZMVp4wZbJDzjZjbFSyeTC5kDixkqq0E/EexsRs0uM
+	C7+swSFKm+Yc4TxmVXiF5EXAgiHHURz7yqnxRC3Q1bSVCt7kjLioDWMDylbTiqy8lHbIvcw2Sz3
+	T6UF+Tp7aUs8ifSabsLHD4H+9NaZXow8X73uCB4tLt50XbJibjrOBzMGne3RKgahyiWsrJS6IWU
+	BFXQLvne6VcAJx39qHDWTENTsseAdV0etq7uHHTZAhOdrxW1hao9I/OXNtJxu2YbHvbUQ0ZDlsT
+	vN8SqpmSumgnn/F/B+A42m+sLmXkRdXUtSVHRQSWB8AaJf9ae2KgawMpFkWM2zMYvTwHB6jb2xG
+	Q1QgiDC8LCvpennLqmHtfMjUv11myIASknanuok3seFeXm3qTmyvYHbMWCSfmeGKXxfWiVE6mwo
+	XQsFzQTNYw5zaNKlzctcQlWCMiDIt+NolnWrifxaaIUb4XY2QCq6MKdERJnz/HVmKjIhxI6dbxO
+	TZYEXlO64/8XcQB38hfLWB9iz17cXCMUOnA==
+X-Received: by 2002:a17:90b:2651:b0:3b5:b5f3:5305 with SMTP id 98e67ed59e1d1-3b5b5f35611mr2593183a91.16.1796260778186;
+        Wed, 02 Dec 2026 17:19:38 -0800 (PST)
+Received: from localhost ([153.61.198.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784eab9sm1612144a91.7.2026.12.02.17.19.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 17:19:37 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 01:19:37 +0000
+Message-Id: <DNAPAX5LYJWA.5SAT1FYRW4NI@gmail.com>
+Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
+ Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou"
+ <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>,
+ <benbwgardon@gmail.com>, <bpf@vger.kernel.org>, <linux-mm@kvack.org>,
+ <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Michal Hocko"
+ <mhocko@suse.com>, "Christian Brauner" <brauner@kernel.org>
+Subject: Re: [PATCH bpf-next v4 12/17] mm, bpf: introduce
+ bpf_oom_proactive_kill() for proactive OOM prevention
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Ben Gardon" <bgardon@google.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Johannes Weiner"
+ <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>, "Roman Gushchin" <roman.gushchin@linux.dev>,
+ "Tejun Heo" <tj@kernel.org>
+In-Reply-To: <20261202210415.517651-13-bgardon@google.com>
+References: <20261202210415.517651-1-bgardon@google.com> <20261202210415.517651-13-bgardon@google.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,44 +116,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
 
-On Wed, Dec 02, 2026 at 03:24:45PM +0800, Zhan Xusheng wrote:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> 
-> ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
-> holding the offset.  At or past the allocated size,
-> ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
-> so the rest of the run comes out negative and is returned as the length
-> of the mapping:
-> 
->   WARNING: fs/iomap/iter.c:39 at iomap_iter
->    iomap_readahead
->    ntfs_readahead
->    read_pages
->    page_cache_ra_unbounded
->    do_page_cache_ra
->    page_cache_ra_order
->    filemap_fault
-> 
-> Readahead gets there when the file shrinks after the readahead window
-> was sized from i_size.  "ntfs: trim the sizes after a short write"
-> makes that easy to hit: a write that runs out of space is rolled back
-> to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
-> 
-> Map the range past the end of the runlist as a hole.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Tested-by: syzbot@syzkaller.appspotmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+On Wed, Dec 02, 2026 at 01:04 PM Ben Gardon <bgardon@google.com> wrote:
+> It cannot directly terminate a specific task chosen by a proactive
+> userspace/BPF policy.
 
-Looks good to me.
+It can with patches 2-4:
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
--- 
-Thanks,
-Hyunchul
+  proactive prog            bpf_oom_ops handler
+  store pid in a map
+  bpf_out_of_memory(memcg)
+                            oc->bpf_declared is set
+                            bpf_task_from_pid(pid)
+                            bpf_oom_kill_process(oc, task, msg)
+                            return 1
+Drop this patch ?
