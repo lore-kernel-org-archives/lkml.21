@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276101;
-	b=C/1uMT8GqhtSDJruJfmZKOIDTGK+RBIg6GYjznRn5K+R4KzSWUzytydPzYTEey0Wz41E
-	 iTCQNRiwCTo7wskEH10ss6BvvqJ8wvnTbB8m+xd0bgPzmBAEL4WF82VdS3d8013ToBUwV
-	 wnLBBB5VEGRy4DDEPJtZAPb8dQ2CCbxms58Zf5RD2bW1VEpehCttPoilyCtd+PSWrorMk
-	 geInOWN/mHB/iao7lDl6jRyFkjFgZDUwnvNL2taeq43JamTAfhYBWv9X4PA40/dhK/1lL
-	 DzNQNJ62ABzYGG73PJ+TW9A2aZ0VkVA/d4m8poMFFJzKZDLiePuKVzBLBtyh+K9c/gQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276101;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=442M2KN0ggukULeQ1HQAdOL9UwE02NyL9RpvHYqxt24=;
-	b=G29un1qJx58PjMKU784PkqciVLJe9Uznly2etS/JGNQbrkX2j9z/bAwtoFMeynpLOTUG
-	 /ZJvITAijT5W2PBXCzUCIQATaJNpoE9hRT/jrHQDBRvawm5qzVepxvp75pjdSXVOz/+dW
-	 oPe5OTsADqQXOluNEAFSjQ/s/534lBGdiQ3YLpC7Ea52CO5u9Pp8i4GF3R70khxQ2KqI2
-	 KLTGMCvENgWQlot9+N749kB79v/c2j6ASjdTANcAGdprOCnM3c50NV5CuoPu117kYwjNv
-	 aIRXjD5puKZ8zB2eI3xKU/X7CAVM+ANIx99yFyL3GuqjXeFHPO1ryYQ/w/xdVFhXFfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zh49qM+3;
-	arc=none smtp.remote-ip=74.125.229.131
-Received: from mail-dl2-f3.google.com (mail-dl2-f3.google.com [74.125.229.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796276103;
+	b=CPcwYIZpK6lknAPMKNCPREeNA0ngX1/WQPTdIwXQxXX+T1KMJyCrfwdpBynoVmqukdIn
+	 crxZYm+ApKrT8WQMWu2dNFo6S41J4wfEL2k+0YhCfOOALERW/d4xQg1LCy2bdgbOw6u1K
+	 JIpnjFt7+emnacVpkzd4v/aHvYCEHa3GnNnsL1L2gloqYV1p1Zs0vKnEcYNl4H4xDJWlz
+	 sOrB/7SYaY7+4YRgCe8HwumNMkAsC8PTjCZu/fumSraS6lQhH8gbua5d0M9ic/CefR9M2
+	 pzYhL7lsFJl1+dTPp382Gx4ttPMDop4tmaI9CqC1hodutZu7AX8g8ClRaQtmVBUJhsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276103;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	b=YjgYq5z0U84pVPrZDylSyt+iPgfG1HmlSKTwoSy9zgPvMK0SW5Tl9lnxN+5S0tF4hHYG
+	 PqwSPp3FHh5Q6u1IjuXlLCqkHl/hagafSoGxlUmCd7o7RCwUjWK79f/tTMbYz8xglZGc8
+	 HoSBWf3DWWjokhQEJfb0G9VE1vBWgJzPcMdhHtM2uMRXkoJt0sGaff+gcL9tSB0PX0PJO
+	 N8cAya2H4/5HQgMOT2TmAA83WT+jCBECCgoOkawn0BdovwlxHauR2DG9rg49UN3LZUKhB
+	 yJ2c9D4Pw3Mx+ipODUBRJJ7xR3OzjjQiCHtkCWFut6YiuTaetgEZfOCSNyRgLFrhmUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJlqyJ7+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E392E606A688;
+	Thu,  3 Dec 2026 05:35:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJlqyJ7+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796276102;
+	b=KyWePGXS+6sYOtuhpEkWbNjjZRFECAC1ys/GVye+PEYVkA16S/iKQ6mEBCoPlcm1yvB/
+	 Tp0OLwVynhcfMZoOT0mVtty3bWobkr3D1v5si8jTzIid8fWOQZlFDUy3P1JvyrP/yH+9j
+	 sSozNYMrWWNsyay/VxgZbw6rR9UqqbWf0a+sCrzuelnNABDav4ivQMg3Ye73Fiq+xjes2
+	 dtkSZZkvK7ISftw13sMP3WSzsfLUlM77VO+1VYpp6PY73cSPgSmS1UZXWQ2SbVS1nzGlx
+	 iE407jB6o9EomGB7xQ+4u9Da8SHHf4QR5WaV/YwPQCmRkF567kw5JGKsdKHVSG1JZsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796276102;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	b=PmirouzODEyle04u/6mhybJIEqqIX3A/kkGpsilWBcdYl8zQ9GWwsdYDtehkU/uRHlHC
+	 EyMbBFJV9zZ3n5LEptPjhKEBv6sdcqDogEuyd9v6IqSPe0tjZlxYZsxZ68/tAeiSZkZDq
+	 XBjzIBXKzC6bSx1xNDWSBPBxflqPRJNIni/6poSI9VpEBMTnBE3Jze72k+/8u+ZG4SRst
+	 uQE8kQnNA23bTMxOyl+lgEnhcAktmSd5MauCz4VVz48fzgHAar3qA1l2/Dw4EE35/v2iy
+	 rJIwmvpgi27mr7IEQ9JcOqvhUMrbHpHrqd/DtjwA34O1iRHTK2RexAI+5ljb3sbxBog==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E7C606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:35:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E7C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zh49qM+3
-Received: by mail-dl2-f3.google.com with SMTP id a92af1059eb24-1521c45a248so10575122c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:35:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796276100; x=1796880900; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=442M2KN0ggukULeQ1HQAdOL9UwE02NyL9RpvHYqxt24=;
-        b=Zh49qM+3QX0uRR+eRVot5SikeWmH8NgExKPbQTOO0noA5QnW68COCQR1QLStZBP9QP
-         0TJiUnbbXWxFG4/nNLJuw85xvEXeWT4i6oY1qs92pHNGlueO7tG4oyJMNwicShj7MvIN
-         ZraUEg3r9yLmGp29rv5FACO4ox0IJSxe84ITJfvgw5cdAFT4X1eNWkfZNIkZ1KRiqY2m
-         /+YDSHUkXk2bbLCYxjcGumEbqGPWHKwd8QIx+4NumOoL/DEKNjq5+RNz3Pl04VOHiq0t
-         bxSqDz+qPmdZE9Lks/a3OTi2NASC9LvMVox/x2ktTOgOO9+VSGqceCr84xYle81pw4/y
-         bI6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796276100; x=1796880900;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=442M2KN0ggukULeQ1HQAdOL9UwE02NyL9RpvHYqxt24=;
-        b=RQvry9BFb69X1yNfV6fdwhI3aCHmNjfYf3RDGXAceX3oGtXiYhUWKRwETwABBAhcHW
-         om0XIEoMhIf99y0/UwTlHg+NMSgEf75jNAZzdnxfUHOxYAIhFD5AnG6RLAAzgg9guq0n
-         PEBNDCbgF+2QGkoel/yepa5hzEjfXppTB2+pesO6j4cVSTjnj4HgU2tyiabNkvj7hU2T
-         PnfJmqyk1ze8f5xxPq9IhFTVr0AuDFRjK8Wi8OZfxDYrag2z5KnqdmPFTSKYN3sX8jtT
-         HUXkeTZLZg/4aKzk+zCPc09KYR8r+n1z00Ds6boHF4OZ9+2AxfhPunxRwnoeSdBbORWf
-         YN3g==
-X-Forwarded-Encrypted: i=1; AL+hErGXY4nz9oD6ve7VniU4qy5sc5qlZXEZ7iD2fnyO31P39ShHajnQa3uItIKn+T4vZHEIbjO1klS87+s02Wc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+I+150byGKQ2MAX3789woZXO/G50d3eY2sWfRcZa8/S4Ixpcmk
-	5dn4psI8m4fzTUzKajZ+xPhEgHgdzoHH1wPTEacQMAP5rRxmPjrmyfDZ3MdGi3ZhvFnWyg==
-X-Gm-Gg: AZFdTZf0toe+zr0SmtokdAvCk0TW1nVEwOoSSE2ehdLZ/swjGpSc8b4472jeB9BwI4v
-	MyMFPNV9BaDOFoCDLRTYe7/oCf5IPTgxSFrIRPPsn4IMe0u2ntUqR0RIq5KvuqXIeLvYLupwMPV
-	8sxqyBP3tkYvnQodfkA1Sv+ZMiADFfnr2TGF15BqMiR4LVNficzVDy1Ki1ZOP9rOhAJExtWhPnd
-	9rIpTLgkANdAa/vIK7FKVGkxaAawlHt+UgmxVYEInF59fw3IQCH7YUUt0yuXZdx9uVZciwIwRId
-	H0JxUl7jZFaihApCFaDm2JoR+K4jUxxvXoKwK/jyXVNqAIQUE2wzlBqcQoHRwuMa9s5gZgvSQG/
-	iO/USsvDfdVAd9Lee7gf4DIDnotT1bJ6o9ZZzVvLj8Vp7g9MFjLVuI6CQnWR3ldkbXAHH9O3SS0
-	Pl9XM1QQs9qq3e3EEI9wl7zus2fpnpIcQ3t93b42XvvUg0GSrtWP5yRwjJfF6dIgp6za+Zd+vxu
-	wJbFSdvPTxbuiFgay6fWTuQcZExnGqIlk08FvwibaTMrqDp8YQEiMysmToLpmFOH1YYB2FLQKOA
-	qS0g8ktb83AvykFmFzYVpCIBVOyyq+IGe4YXXOqh2i5HFwtwWGl1qG9Lzhf2tq9IZwp2V/iuA0v
-	EymRsgw0=
-X-Received: by 2002:a05:7023:e5c:10b0:1b5:d170:5d37 with SMTP id a92af1059eb24-1b5d170c02amr73546c88.14.1796276100011;
-        Wed, 02 Dec 2026 21:35:00 -0800 (PST)
-Received: from zihui.lxd ([137.132.218.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm122877169c88.5.2026.12.02.21.34.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:34:59 -0800 (PST)
-From: Zihui Guo <youzih27@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] KVM: nVMX: Check the event injected into the HLT state on nested VM-Enter
-Date: Thu,  3 Dec 2026 05:34:48 +0000
-Message-ID: <20261203053449.25917-4-youzih27@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203053449.25917-1-youzih27@gmail.com>
-References: <20261203053449.25917-1-youzih27@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6B5451F00899;
+	Thu,  3 Dec 2026 05:35:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796276102;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jJlqyJ7+Cnmd/YQX5/PLBW8EPJxuTRQNxQdDWkwpLX39F5iMhvXhpDv5qSRufpAB/
+	 rL16K4AVomWsh3XZBUQI2tl4Nszy3QvOBfTh0NcOx4cBC/BqIBdRVLJsHfbRr2HMED
+	 miibsB2RJBT63GIxbnvOuHveR5N7cLyGsCxkjotxfCSnvhleuJLVEmLFJV9Y92TuSS
+	 +h1esxfSeBCUB9TqL4pc/hSEJ8TVN80k0UPaI9Jdo3+T9mhx11OO8JGON9a6Si0Rz3
+	 dxKxfcf1A5D1lrK1psctgWBaqIrzX+6uBoRCgjtdbuJTw6Pc9jc2mqBbt5mJE5Cqdv
+	 jhoTI3qeGYwyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EC66E4F7FF;
+	Thu,  3 Dec 2026 05:35:00 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 05:35:00 +0000
+Subject: [PATCH v2 2/4] media: verisilicon: Don't use a reference smaller
+ than the CAPTURE format
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,64 +83,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-hantro-dec-size-check-v2-2-94b63c6251a4@gmail.com>
+References: <20261203-hantro-dec-size-check-v2-0-94b63c6251a4@gmail.com>
+In-Reply-To: <20261203-hantro-dec-size-check-v2-0-94b63c6251a4@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796276100; l=1164;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=p2N58lvm8YBSZKuoMO9/MnUsD+atc6ZQGsFyYv2JSIg=;
+ b=KHixW1VvonOd0dQPeRuR8Fqut4tlsti/mcCn2R3cpf0CtFA5HcCuhN38xuFrpmrxj7AIHmSyz
+ cZM1sg5zXnfCQ+d+eZNg5CB4fnuJAUPB1UNCuTjzttVSt8x78z3ROux
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-SDM Vol. 3C 29.3.1.5 allows only these injected events when the
-activity state is HLT: an external interrupt, an NMI, a #DB or #MC
-hardware exception, and the pending MTF VM exit (other event, vector
-0). KVM does not check this, and as with the SS.DPL check the hardware
-never sees vmcs12's activity state, so L1 can inject, for example, a #GP
-into an L2 that is in the HLT state and get a successful VM-Enter.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Add the check.
+hantro_get_ref() returns a CAPTURE buffer by timestamp without checking
+its size. A buffer decoded before the CAPTURE format grew, or one whose
+job was refused for being too small, is then read as a reference at the
+new size, past its end.
 
-Fixes: 6dfacadd5858 ("KVM: nVMX: Add support for activity state HLT")
-Signed-off-by: Zihui Guo <youzih27@gmail.com>
+Treat such a buffer as a missing reference: the callers then use the
+current picture.
+
+Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution while streaming")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- arch/x86/kvm/vmx/nested.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ drivers/media/platform/verisilicon/hantro_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 82618f74d4ad..2712648915a9 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -3281,6 +3281,24 @@ static int nested_vmx_check_vmcs_link_ptr(struct kvm_vcpu *vcpu,
- /*
-  * Checks related to Guest Non-register State
-  */
-+/* Events that may be injected in the HLT state (SDM 29.3.1.5). */
-+static bool nested_hlt_event_allowed(u32 intr_info)
-+{
-+	u8 vector = intr_info & INTR_INFO_VECTOR_MASK;
-+
-+	switch (intr_info & INTR_INFO_INTR_TYPE_MASK) {
-+	case INTR_TYPE_EXT_INTR:
-+	case INTR_TYPE_NMI_INTR:
-+		return true;
-+	case INTR_TYPE_HARD_EXCEPTION:
-+		return vector == DB_VECTOR || vector == MC_VECTOR;
-+	case INTR_TYPE_OTHER_EVENT:
-+		return vector == 0;
-+	default:
-+		return false;
-+	}
-+}
-+
- static int nested_check_guest_non_reg_state(struct vmcs12 *vmcs12)
- {
- 	if (CC(vmcs12->guest_activity_state != GUEST_ACTIVITY_ACTIVE &&
-@@ -3292,6 +3310,11 @@ static int nested_check_guest_non_reg_state(struct vmcs12 *vmcs12)
- 	       VMX_AR_DPL(vmcs12->guest_ss_ar_bytes) != 0))
- 		return -EINVAL;
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 6e2a90dfc639..573818ecc9d8 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -66,7 +66,7 @@ dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
+ 	struct vb2_buffer *buf;
  
-+	if (CC(vmcs12->guest_activity_state == GUEST_ACTIVITY_HLT &&
-+	       (vmcs12->vm_entry_intr_info_field & INTR_INFO_VALID_MASK) &&
-+	       !nested_hlt_event_allowed(vmcs12->vm_entry_intr_info_field)))
-+		return -EINVAL;
-+
- 	return 0;
+ 	buf = vb2_find_buffer(q, ts);
+-	if (!buf)
++	if (!buf || !hantro_dec_buf_fits(ctx, buf))
+ 		return 0;
+ 	return hantro_get_dec_buf_addr(ctx, buf);
  }
- 
+
 -- 
-2.43.0
+2.55.0
+
 
