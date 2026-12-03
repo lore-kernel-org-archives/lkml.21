@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262775;
-	b=1BxL4LjVDE5Fqe7X0y6naDBbUTG43j988S6nU8SIEcLd5wKSmZNHjapCvJfo9+dSD9x9
-	 gnhGYr7EIQ9xTwXk8pTiuii0toZUuxpo1iqb0X9w19d/P59QUyoSnETeAoxAMLBYY2329
-	 OeqhmZG+8X1Dqh6QK55PP1aNSkC2GwyrQaNGAD3Jquge9f/kFoXb/FkKksvGf2qrRuqVt
-	 GYJcaOVrbvY2tSM5Pde/qBB2nV20ywEREADi6PSzvLoqgiiZUTyMPu4+lCG9Wc7fCyo1j
-	 ejHrlBx3G7ENc+YEzA0dD/NWpYoklfifvl5UBzD8aNBDl/Tn/Qnq9W/Am48Gc6prDlg==
+	t=1796262794;
+	b=CDOReTEFo2+oYl58Y2fc1cZxfFBNLQuZWfqQiWX0csoJW9afv/HOOMghfdhE3TIxnSV9
+	 PXS7FB9FlqtHgRtRUNkwz/rg0MfISYTqwJbjEIRRZ2/7yCzViweWXnRlzM37tLoxNu1D+
+	 Z1BHg/QQTEwQPDVmqjrDlQUjigSrB551nUZ2sBm2yzLH7vNDptrjf8czmAe+177+RxcC5
+	 WQTCxVFvGfTmzHhzPqqZFYnFkeaxMea9N8HRx0YEq93cwrmu4R3xW280ecPp2Ou/suhbK
+	 Diccdod4a8Y4Ajn3YkjejjCjVhWtGUPkNGnlUXhuIy83fZouqHIPjPvitSSPR9yxs8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262775;
-	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 X-HE-Tag:X-HE-Meta;
-	bh=uxSgsP5EcCK7unH0pbh3R9V8cyQdWGFQj2jAMhxvsE0=;
-	b=XAWh++1liSepjFEaOXjjQ8U951ylrRmPra44zDVvHLEvWiHPCidPRqEYtrSMibLeTlB8
-	 lxqtX9GoIAooDD9ACp/BZ5NT/1XXcsD9W2yFcIC5IsYMb5CDoKiXYZlw/7YvZRz4CYl8c
-	 Ifd2sXoDfufFW1RQLKqFeFaxWcvnf5064d6ceWb0DOourbKYC/Yv9ZcQCdxgctYUxDgNw
-	 uGEeu2Kju9XBP1ozsShdqs0fiAVahdBSNwEQAuHNtJdMmABB0uEU0ncYu+g5WPuG8Eec9
-	 8wpKEbyZyGpZ5EUjXOrWs98/3ygKCjXpXYMFz0338+pF2TouE1lg0AhICNdFDGGQbMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=ehiKQn+utCGTEKpxPzC+XPn7N2leZQtpBXztSzNs5l4=;
+	b=dY+EsHuKK/pAaikVpCa0A9NrV6IJ0Ox03KH/XBigbTPIRcoPRqtOn3jLQN40GnIAsCI1
+	 zYvE7Wu4y/mfPAtdPSi/7/yQ5mk3Ekkday1ohYJ1HBS8DBzEA+FI48MqRVBaR2KDBSnXg
+	 avmKbhdPx8iv4v0ZPQMRbY4TtM+Y7180AZ6AUP+8iUI8BoLrz+zT9YvIbv21pMmFGk58Z
+	 pmM7nIVayL7dCuX8I7K/6RyZnuWQYmG8HzZOD2jpc1XynhAqjofAvC7mU6e+CeYHLzGIw
+	 YA4a5D20oay2xJDV0I1hD7rSL692k1kSYp1SsElAX/1pKQLVK9+qPqlqHDE6TDwoxrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=perches.com;
-	spf=pass smtp.mailfrom=perches.com;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmlQY4aE;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EA3606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4EA3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=perches.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=perches.com
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1A1E9A80D7;
-	Thu,  3 Dec 2026 01:52:48 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: joe@perches.com) by omf16.hostedemail.com (Postfix) with ESMTPA id 2EDB62000E;
-	Thu,  3 Dec 2026 01:52:46 +0000 (UTC)
-Message-ID: <f287d3c36f2c31a34e226d54618f5372c8487afa.camel@perches.com>
-Subject: Re: [PATCH 02/10] checkpatch: cache SPDX license checks and gate on
- SPDX_LICENSE_TAG
-From: Joe Perches <joe@perches.com>
-To: Bart Van Assche <bvanassche@acm.org>, Andy Whitcroft <apw@canonical.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
-Date: Wed, 02 Dec 2026 17:52:45 -0800
-In-Reply-To: <ee6d6089a67e532ff262e858a6ca507dbdbc1a24.1796165270.git.bvanassche@acm.org>
-References: <cover.1796165270.git.bvanassche@acm.org>
-	 <ee6d6089a67e532ff262e858a6ca507dbdbc1a24.1796165270.git.bvanassche@acm.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EA9606A681
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EA9606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmlQY4aE
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04e3bf46dso103325275ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:53:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796262793; x=1796867593; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ehiKQn+utCGTEKpxPzC+XPn7N2leZQtpBXztSzNs5l4=;
+        b=vmlQY4aEREssYHDiWwOsJrlMzEC2YJKZ0uGKLBTvRQwpso0FSSDLbw1wj2K3lN5YM9
+         UIUyK+PvuC3wvBfhO7NC8VoB33XtVqHwcW79+hlEK9zI/Uowws68sC+RduQLxebj6g9J
+         zJ+GiGJ97Laa5b/H5B5llVczdfueXiPf0qXFCc9bQmHEkmUsyMo5ZSvwQmh9Z49j2j0v
+         iDycVhEdbHNZ9lJ+27h38bDmmR+GN4pnc9/fcDlPPOqthGhbxaY49/PDNJDPG+ou7+Bg
+         Wpv3/3Pkyl8Un8IQtBjpaTpmRqxrJLPBSsUUtCR7H5RY+PI5q43tky6DNTXXQQ+Bn8kR
+         bLiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796262793; x=1796867593;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ehiKQn+utCGTEKpxPzC+XPn7N2leZQtpBXztSzNs5l4=;
+        b=SwKzwOLO/uW+BMg9osP18zwxRxU2+HgHZjWtmO5mUPVWW+Igf4KqowjKW6Pcm8SMre
+         w6ZC7ab2+XPSTij8gnJS8CFMbPsvr9iHU0cCNXOGAAbaG+Ak4B6omuTUQDEFUBwKW7Rn
+         xHIDtdhxT4jqInAbF8vetxnM3Sx0e7cZUhJZpE/Cq1jVtRsq0H7+KDqMDsY7cmjMMZlg
+         LRUto7p7Zjy55+bX3JjBXj3JFZs2PRzAQZc5uglr56knkmZWaSsxtGKW51ZXwerQbYxn
+         9aOUNov4Fbn2qxSSKzaGyqEiYaFlyL980l5NcPUhXP50HJATuWEhp/OZr93H6c32pu6r
+         KZhg==
+X-Forwarded-Encrypted: i=1; AL+hErFwvywuhes8NhNMOOl5SS3C3+61ULzBYB8VmFVwpFgaHvl733k7JKicdatVQmYzLZrrBMoZCiJCQLVfEqY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qWQXmdEdkFmnjRMr9kUzsBoGxElJ53KEPHX4a75xAVTvF80WM
+	f1t/UF9Obg/QMi4kXaAR99BlcGusDP8ui1nUaZD7Y37oNj9nNZRArsEa
+X-Gm-Gg: AZFdTZfiDtp9beeVMO8+M4DHdhLoQGgLgrRzx1IU0l+R2rpABV6Nruc70dvIUJkKmEL
+	02j31HiYHZgOH9s0FVUQqxn+VLEoFThNpujH2H2g6PFxcwnyS+Rl8mi4fUV0aeGz5mVz2uu5CA1
+	TXhgcc+glM6qHVGz/cythookqei/bCpu79LIW/VZLE+ilfvM/Ty6MgWL/jXlgsNSBbLLlHO3w/Q
+	CJrGOtLrDmgN8fr5ukeVcYp6AgCI30/wtUMCE6ass/h/Gh/1TkD6om51Z/gHhstsaJXOiRUkpH/
+	dLuE5Tdwj7G+eoGKf6wnw1TGBt9xl20TyP8L2XXrP71BSVT8+jF7gB8+wXlQ6QBc57mVgVYyNSS
+	P3tRK89Pn4y0sd9Qnz/oULDZjD55SPWUBoBO8Hbn36OnA4HSvtP0Zwd/u/f8F0mQ4ztuhzKRosY
+	O527pEA80jqGZpz7mVsXkm355VTmNOzE98UyVY9aNXLZSTcYisYe1HW2SxXq/LYTvAQX1AUHYlc
+	OILVX4J5cTpBSYKqxm5SNvxR6MFjmySCwgIYxBpwPy4R4R75aCpACY2grJsW8jZ6bKjFUuoH37R
+	bIXT/MA6lQodlAJyZyPM3k8eBRxwbndMYq4XNj8wUjqrlMTTP7rTeKwBPkDWY2p5L1Q4UPn8ogh
+	ZEp6we41hgC6U3z3vHTxOcX0NDoPKT0DZlA==
+X-Received: by 2002:a17:90b:5348:b0:3b3:b453:2453 with SMTP id 98e67ed59e1d1-3b41c94ce8dmr46952360a91.37.1796262792785;
+        Wed, 02 Dec 2026 17:53:12 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b82e624sm29617817a91.4.2026.12.02.17.53.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 17:53:12 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 01:53:11 +0000
+Message-Id: <DNAQ0MPM7SRU.V7FHAKJTZJT0@gmail.com>
+Cc: <bpf@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <x86@kernel.org>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Quentin
+ Monnet" <qmo@kernel.org>, "Alan Maguire" <almagui@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 15/31] bpf: Add get_func_arg[_cnt] support
+ for kprobe multi functions
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Jiri Olsa" <jolsa@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>
+In-Reply-To: <20261202123035.10335-16-jolsa@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org> <20261202123035.10335-16-jolsa@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,80 +105,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Stat-Signature: zepj9c484chpsmbmzeg57eo8n1rn7mss
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: 2EDB62000E
-X-Session-Marker: 6A6F6540706572636865732E636F6D
-X-Session-ID: U2FsdGVkX1/u/5ariCNN2mys9Z3dRGg3Q9GOti3thp4=
-X-HE-Tag: 1796262766-510782
-X-HE-Meta: U2FsdGVkX18E/e/5dIr1dcTkBKN/OP/UQJLXvMtpvT9UdGatRRxcBRIT0MZBPJiCyoxhHUKcNXiyHwQsbn1CsscbgH+JDbXp0xGptdoQpr+V5L0boH9JcMzSDTUOctVbBM/iQQv7jkrfZdyc9ugsPgUKSftfqFf54ACtWWtsInW1OCJHlWV1qfpqnfR45xn8JPyzQqfgjxJs9X2BydcFLVckJw/wa1EKJ+B4Rw/sylC2sUfasrVEQjYPz9361g7au5nzbdg6AfLVwcSciO7TECphqjhy2Sl8o3nq1lXCgTCO+LjPS79mD3VFtEa2XJBo++hmd7MzRetwizgNVqEkMxCpRcy8zRst
 
-On Tue, 2026-12-01 at 14:53 -0800, Bart Van Assche wrote:
-> Memoize is_SPDX_License_valid() results in %spdx_license_cache keyed by
+On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
+> +	cnt = kprobe_multi_entry_args_cnt(run_ctx);
+> +	if (cnt < 0)
+> +		return cnt;
+> +	if (n >= cnt)
+> +		return -EINVAL;
+> +	*value = ftrace_regs_get_argument(run_ctx->fregs, n);
 
-memoize is a word?  Maybe cache or remember.
+cnt is the number of args, but n selects a register.
+They differ when a struct takes two registers. sockptr_t has 16 bytes:
 
+  sk_setsockopt(sk,  level, optname, sockptr_t optval, optlen)
+                rdi  rsi    rdx      rcx:r8            r9
 
-> license string, and gate the call site in process() on
-> show_type("SPDX_LICENSE_TAG").
->=20
-> Avoid launching a new Python interpreter for scripts/spdxcheck.py (~140 m=
-s
-> per call) when checking repeated license expressions across multiple file=
-s
-> or when SPDX_LICENSE_TAG warnings are ignored.
->=20
-> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-> ---
->  scripts/checkpatch.pl | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
->=20
-> diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-> index 543fd002ee29..3602e79fc091 100755
-> --- a/scripts/checkpatch.pl
-> +++ b/scripts/checkpatch.p;
-> @@ -1323,15 +1323,19 @@ sub is_maintained_obsolete {
->  	return $maintained_status{$filename} =3D~ /obsolete/i;
->  }
-> =20
-> +my %spdx_license_cache =3D ();
-> +
->  sub is_SPDX_License_valid {
->  	my ($license) =3D @_;
-> =20
->  	return 1 if (!$tree || which("python3") eq "" || !(-x "$root/scripts/sp=
-dxcheck.py") || !(-e "$gitroot"));
-> =20
-> -	my $root_path =3D abs_path($root);
-> -	my $status =3D `cd "$root_path"; echo "$license" | scripts/spdxcheck.py=
- -`;
-> -	return 0 if ($status ne "");
-> -	return 1;
-> +	if (!exists($spdx_license_cache{$license})) {
-> +		my $root_path =3D abs_path($root);
-> +		my $status =3D `cd "$root_path"; echo "$license" | scripts/spdxcheck.p=
-y -`;
-> +		$spdx_license_cache{$license} =3D ($status ne "") ? 0 : 1;
-> +	}
-> +	return $spdx_license_cache{$license};
->  }
+  n  fentry       entry, this patch  inlined, patch 16
+  -  -----------  -----------------  -----------------
+  3  optval, rcx  optval, rcx        -EOPNOTSUPP
+  4  optval, r8   optval, r8         optlen
+  5  optlen       -EINVAL            -EINVAL
 
-This bit is useful
+optlen can't be read at the entry.
+The same prog gets a different arg for n == 4 at an inlined instance.
+Should n mean the same as in fentry?
 
-> =20
->  my $camelcase_seeded =3D 0;
-> @@ -3996,7 +4000,8 @@ sub process {
->  					     "Missing or malformed SPDX-License-Identifier tag in line $che=
-cklicenseline\n" . $herecurr);
->  				} elsif ($rawline =3D~ /(SPDX-License-Identifier: .*)/) {
->  					my $spdx_license =3D $1;
-> -					if (!is_SPDX_License_valid($spdx_license)) {
-> +					if (show_type("SPDX_LICENSE_TAG") &&
-
-I'd rather not add a bunch of show_type calls to tests
-
-> +					    !is_SPDX_License_valid($spdx_license)) {
->  						WARN("SPDX_LICENSE_TAG",
->  						     "'$spdx_license' is not supported in LICENSES/...\n" . $herec=
-urr);
->  					}
