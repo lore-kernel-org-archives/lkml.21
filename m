@@ -1,55 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274545;
-	b=EkbrBtCR4IJsjBHg9SEHi7/ZDCAEDG70UeiVUM2NAssEOU4tm9NCWdp/nB+PK0GpKy3A
-	 BTFyQwZLU+R1UZvL2huTUd7rLSIeyJWnfPMFoO/9sW4icajk8d2mqDXWS+SEU+QkWSMvM
-	 mVsuLpi5Ud0OlOrreJsDpeBH6BGk07gJbNoh6sOK35c317WrKbvBRHkTmKNu+aTqzJpoj
-	 RLaPdy1+r90kRybnrMcyJrNXhlYDHyX1v49RnOIQimVYyMd2m+dkIaHGwBPSDFtGP3Lfu
-	 U/IZ+6IXvJYTJbSggImB5VDCeTwpk28x7uWEXejVkmY9V/Bu8Mu4q5Guud8aqdMmXhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274545;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=3IgyC3cRWqHoVSzQf7KkyqnQNPTBy4aioQKudvMHvE4=;
-	b=A+10vKCpUQyWGCsHP7UQgRIO5OBFHuZLAgAdo9W/0tLhi5gwoIoaADugLaFiLFijKZbS
-	 O/IfCfPj9dZUm6aGHyGMLCNnAPIAXUSiuU+ysJ1/PdVc7s8T1OWwnCdq4YtmoY/NDns4R
-	 owBx0qdHAl6f84WGl8w4WpBxpmZ9NB2BrUupz2DIu6EyrE8mhJPyBe1UdRCdFG3ZKnjY1
-	 SPmAG3GLPQcF8VgqD3LCjFeHblM1YlAqh3KDqyhjJ9t8aRN/fH+wrjhfdyguaHwzleIeQ
-	 eAKvmnQbtx6AyDXktP2ldBGiaBZurIRcBTVZN9lFQG10Wg3YSW5g8/HmMmS+vDkPDAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63613606A32C;
-	Thu,  3 Dec 2026 05:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63613606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8BxLNJo+RBrS0olAA--.38922S3;
-	Thu, 03 Dec 2026 13:08:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx3c5k+RBrKvc4AA--.46405S2;
-	Thu, 03 Dec 2026 13:08:53 +0800 (CST)
-Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected failures
- on unsupported hardware
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261116035907.4215-1-yangtiezhu@loongson.cn>
- <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
- <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
-Date: Thu, 3 Dec 2026 13:08:52 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796274557;
+	b=V2mIiIjEDgXjNF06daUtZ0CUKzbz2pHyV/2jxzfdELoFFVUDvgNd8bd2PnAtS8kz3zmy
+	 fb5P7qxpL6DbytuZoYBXWrdIESqwEtxqk1AaPY4M76OqpGXhjiixKykXykO4SmbiYLNLs
+	 xRz7AhRI/aECqyLB4XBRUYumxnry/EywH0zPR/0gtfgs1mA92eYKrWoSNCnF59SSH863L
+	 0a7hvle5yCGWrPuE2WVLRlAaBMg7gctlfy+bjG7y5SRTDSwDtwB2SyIChftGXzl0vrhmr
+	 Jh+kj9kV16ErWNsHRDkSPqFbJEq/rdRdvM8HAce7lmCidfxWwkSrO6ntVrHgo/n/PLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274557;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kLa3GK6ueNAISkfOvOWb9nt7wSEhmlcG7+NmETMaJew=;
+	b=Napxa6SzWs+fIqSplnkKKxw93NVfXbOhoyqSoxXyAfRkOo0BWW9rbz29am6I6OXu0wvD
+	 ZQJmNev49rifqdwZmjp6bSNGRViQZsxSai5AVvvewqgajAsr9s4TuARoGUeqdfs2tS/vE
+	 1zv+3ZWv2BuaUuU5+10kFVvH1rxlzRHjQ6s9m9rZuqgNWKXy6776aDrEz5/VZdWLdgAo2
+	 C2tF7rlLIeJ3FSUEFpBVSOxavfy+O/hcrU1Xnbb9I1v+9m+iWAEK08aspoVC/PTRqtNma
+	 ulfRBPm4foVbqGnR+dNqwuOCLWk+n5N3LFX4hY/s4Tl5UH60rWbqgXoh4MA00dGo6Yg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=b7Y9bfGa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.41
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010041.outbound.protection.outlook.com [52.101.46.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1008606A32C;
+	Thu,  3 Dec 2026 05:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1008606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=b7Y9bfGa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bvjJt8jEeCwWK+LYG2Gw8lD3wFoHGmdHxkkMsQ9/vj3XntKclO6aRWczu2HQK0BCD3iOS3off5EJTNUpDIrzCeVq+gpN6d31gRovU5C+CW43uZHnUpVkw92GlXqxAW/0WnU1M1LD+ZfIwEA1M0Tx461sbPWNEVngfN8VdM2cBRe7+lWTDi57yWRpa8xtMdaeNQQQurSd4kyPjHP01V4ZFAPtz/ySJ5kBOL6SC14yVKzTpTrAcZ4eKV8EKT9eQZ/GOxxoC/WtzzJ0jVP6NJS97fVIpOWT6/2skUuhW3JHF12LZj9fnP28X5oeRx2XUOSFZDdOqxYg3JjTaQPdQV6/Vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kLa3GK6ueNAISkfOvOWb9nt7wSEhmlcG7+NmETMaJew=;
+ b=Syc606GT7VdmDTEe822BEFUOSkWA1uQ8lEeXqXjZAY4Nm3skVBiTYVZn8Ibb85+F+4KgIc95kQj/rE0XGz0ZKp82DXNB4w5yGZ34boi5/bhcOX8CFe8JjjhPPcMWVqdrJFHcHoGUGL9wEanJ1JNaS11j3btK7ZAHgYKaMyuIO+04LjWNQQlumoYJ6dKCaK3vnEL3w+5Xrqne+p8gyH3SYMjBGROvt/Bbfhn8DyB5MAc/cv9JZZEML6NduczxRMG1VFojuwSJaGiYBcEt7M8dAdgbwWdLjaVBITawcs/SoKtwx0SklnkEESE/7Y9i2+qqpn30/hfM7odLX0XOy+jzyw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kLa3GK6ueNAISkfOvOWb9nt7wSEhmlcG7+NmETMaJew=;
+ b=b7Y9bfGa62C1bdbHgaZr6RXtszOpPNmg8szyhPu9x13tn6YhZoUP6hbq22rR4P8Q2MlsJ4sZtaCIJFTEznp9RLdie+WXOPoHDvPwXHZPoZCd5v53bMuRY+Bluk1pNV0wuxKAFvAASd/dAB9oJxCl9Lqm/t9D7DvNy2uaYcLJ8bMHpaAiKzuSm31D9GHoZQAjUopi564/SkasD607yJEeUal2YcFHSszJGzo+jWNVcTvcvOrxzqIcF9nnpSGuz/n0zNKjqYtD8yZ5Rigma2i368/yJESutB8Q52srNE1vD2u3juxVbc4Zk1PYhWxC59oNmPnFWv4xAajHo/rO+b5xHA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SJ0PR03MB6964.namprd03.prod.outlook.com (2603:10b6:a03:432::18)
+ by IA3PR03MB7620.namprd03.prod.outlook.com (2603:10b6:208:50d::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 05:09:13 +0000
+Received: from SJ0PR03MB6964.namprd03.prod.outlook.com
+ ([fe80::b965:bfa8:58fb:e775]) by SJ0PR03MB6964.namprd03.prod.outlook.com
+ ([fe80::b965:bfa8:58fb:e775%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 05:09:12 +0000
+From: muhammad.nazim.amirul.nazle.asmade@altera.com
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dinh Nguyen <dinguyen@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: Add Agilex5 TSN GMAC support
+Date: Wed,  2 Dec 2026 21:08:58 -0800
+Message-ID: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
+X-Mailer: git-send-email 2.43.7
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BY5PR16CA0002.namprd16.prod.outlook.com
+ (2603:10b6:a03:1a0::20) To SJ0PR03MB6964.namprd03.prod.outlook.com
+ (2603:10b6:a03:432::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,92 +109,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJAx3c5k+RBrKvc4AA--.46405S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxZrWDZw45WF4rWrWxtFyfKrX_yoW5WFy8pw
-	4Fka9rCr47tr1rArZrJw18WFW0q39YgrWfZa18Kay5CFy5Z34UCr1jgF17Ja4DKrs7Z3yI
-	gryfKanF93W3XwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1c
-	AE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8Zw
-	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
-	67AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
-	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7_Ma
-	UUUUU
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB6964:EE_|IA3PR03MB7620:EE_
+X-MS-Office365-Filtering-Correlation-Id: d4c3e175-c49b-4294-7dd2-08df50fb91d0
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|55112099003|56012099006|261022105027099003|11063799006|10067099003|261022113327099003|261026140227099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	jZJkhmhAZuDf9z/5I792vRwHbyYfA3MiiVSEZU0KKQqUGJ46z6Fovvd0SKd2rbxVvWHBw9CGXAa7q/t891TUd87uf9AKKNqE3aHAW3+j1rEEpxtHTLiXSSLRhIhdlMCwXlLLM7wT+emWmkZrIGcoHyESw+GJ6PpdwdRdcTQNnUIauS668/jJJWbwUAeQM/GYdv0Egyd737i//wxW6N72rExATvMWF0FQHdtlx+Np6yWEZ1OKj0WJwfT4k1uNu1CI5EglkKawFow5VimJMv1yFd/+p4QjEmLYbogu+3Cwuw0KDFsdX7q80Hb43zopUVJBTgd3ozYIZVj9shY5nD5RqGAU3osb1URKnYkaL4xlwl94OuHp0P33rHfrK9kWgqY8Qk3+po/ezcas6TnOjqLKVopfNvGiS5dPfk2UO0rAXaDvKGcURRLKcEx/Zz0oiGrhAm/0OJCsxZfnMwxbos5GakqPf2PIOEXQBxjsFex3VQO+sAp+135tJfK+o0A3kDZHbhwAZNwcFAOxrXxT5NRLyN12gRHoZ2NEI2mUmTw3JNwF22h4GKPnNe7MRBEUb6+YmdavWYzL3WwIgSH+DfTDhocJe8q8DOBmpeUp7f2zwALtf9pMg9QkFKlkVC4mmXo0
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB6964.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(55112099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261022113327099003)(261026140227099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qAhFRhq/A6scneSbyWnqOAbAbxU1mi/JMqw1MLEhmPIuE/xpK4/3QaWALt5+?=
+ =?us-ascii?Q?8ZNQpqfb+bjN3pcWAAMBf+cHkMM44muJODxliZpPPlgnsX03/QKZDZ3LIKHr?=
+ =?us-ascii?Q?JNRg6+eTECUDYLbJ70KyIsy6qmWoVHKqAHSKOJjpZk47usqIa3QRFcQgFyDT?=
+ =?us-ascii?Q?1eLl2EnOTTJ/b5K7nCgRD6DQ3S9O2omZwl+yVg3qdPWfmw9a8nXgER6YSfoJ?=
+ =?us-ascii?Q?ABz3ORW0ZLJDe112jIyObbjGohn7V/ZrahFpoBbDkgbYs/0Uj2fcQoYAy/kA?=
+ =?us-ascii?Q?lnojbYY5h3fHceTsYw6Guin9DzWiemTwhoPhikM2r47859JinJtT2jN+iVNK?=
+ =?us-ascii?Q?0jtdR4tABCHuC8HcA2Y06Mf/aAMzG5Veucdd6Fi+gurE0v8Fz7hdY4ygT7bB?=
+ =?us-ascii?Q?pd5lzrqar/C+GzSpiN8Zz3/Q8Ovkzl0kHaqucPpz0m3Ng4P11CQ8Oo2Wtyz7?=
+ =?us-ascii?Q?cE2WM5f0JuNBT+K5UC5AFx5fGpDKRVvWDZ6mN6fqUvIVjNl+xFsgHAV1/CCR?=
+ =?us-ascii?Q?cOTzzg8iDyoIDoYH9Ccb0Vq/8mwXjmiBYSNEaRLsnfBJBOEgEY3nHDycxKME?=
+ =?us-ascii?Q?cJpuEmTp0A1/1tIB30LNq5P1+PLRXHIuyiWmjK4C9qR8yYl/Y3lpTIpbz+6p?=
+ =?us-ascii?Q?0FwIQtz/hQ7af2AsQGuMruOIkeuilw5B8yF8snj6CghehcjVlhh7Fmz7tX7g?=
+ =?us-ascii?Q?uAvRy0GdL+ILssmeCUfYenpBefqdTLbG0l5O9iLDJnpGHtPCfL27vx48FKSP?=
+ =?us-ascii?Q?0PxIl9LtzFcRkv58v0GxKC1bBBeAGg8tqR6XI3oVWkre3odrtGSPnRCemSZ5?=
+ =?us-ascii?Q?yDB1zNk2ix7NBd22fEyVxv4Tj4xKsPT46kFuvMekFdic5imfUVx9tWtg0dnt?=
+ =?us-ascii?Q?7jZRmOwPBYaW8FafhBFBp62qaiu99XDxznJm3ebdZ9DlcUU/Y4Yd4Acaap9Q?=
+ =?us-ascii?Q?XCmrT3S5CfsjLhtVQZxV2TgNTdX58Eg7Lpg4Xojwl/DYdUO6NdtgMiH/MC8p?=
+ =?us-ascii?Q?oomEp83CzJ+R672x3y7pH9iYv9AoCdjDvVeQL2gZsBAUZBL/X//oNKyOKYK9?=
+ =?us-ascii?Q?f5pzKl/cUYi81DjL3XhgVmNb5euf/J5eOivq/iZqu2Uo91HiCVjTdePrU6Hs?=
+ =?us-ascii?Q?3JxBh1Mi7Jv6paBbF0jdAbBX3WOc+GwDuo5v5HvFpB9DNikOvWzDieMCENi9?=
+ =?us-ascii?Q?nfOBgpit+LMk4HAc8wWsNcHnPT+agbeT4/J2k6u/sNhmuduo8nI/YCfkVshz?=
+ =?us-ascii?Q?Yc2zNyZZZMbmD3+eOQZzhtJUTaSsC45GmDqUAmxVQvhaNqxh+45qj/zcM2GZ?=
+ =?us-ascii?Q?4kqdt/LZg5rrexULVhX7gWreKN3NpikgryIFgXmsUSnt8ctjhsAXzfOElliC?=
+ =?us-ascii?Q?YEJcJzCHuLTLBIcQ5sclWUllxrI5o6+aqUiwkvf3N7h+V4YXUJce5ZHmxKNW?=
+ =?us-ascii?Q?2U7gnrvV38j0qFXCxgs3ZkLzWvEfRUSPqK3sfja8ncU9B5QqhMhQD41KVILX?=
+ =?us-ascii?Q?ZGZARbVoBK87Yxy3pCXYRxwPPT4hD3/a39TBSKm4XCu1ZSnMDtvmijAadsZy?=
+ =?us-ascii?Q?l3vRwvHDyt1ecTK8Rt2VNAsjmQLVlHviVmMzc848O9k3FcFt0gJ1ytRjj2UC?=
+ =?us-ascii?Q?RX/lin2YkhvCO26j07I8/mZSJJzeeF/i5Nf9Cc4iTRGWZTYA9xcE989sHqEl?=
+ =?us-ascii?Q?yyGfBIjjYyQt3DlizF4GCfUp9cB39mkFh0d+d+/pI2qY3jYLQ0pgTbR1XybY?=
+ =?us-ascii?Q?in1t/5kabCXcEpgv/D/pWKDaWvNRTgIUiueyD56n43lKrZDGJDwsnZvwlt1W?=
+X-MS-Exchange-AntiSpam-MessageData-1: SrPxmtq9p7Ra1w==
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4c3e175-c49b-4294-7dd2-08df50fb91d0
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB6964.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:09:12.6944
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1c5P94/igy7LHpc5AvCBvKZuDhobd12gXV8Nl/OqVIrLJ5c4Q3naLMW+41RmX5gr8t1mDJ/PTGpNCZa2aWUhk6Hq7OSIjiLZWosUm6bacfTxuyIClyVArIQJmD4XAEgmkW5aY4dILIfDNVqPkH/yyg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR03MB7620
 
-On 12/3/26 12:00 PM, Alexei Starovoitov wrote:
-> On Mon, Nov 30, 2026 at 05:29 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
->> On 11/16/26 11:59 AM, Tiezhu Yang wrote:
->>> v3:
->>>     - Introduce SKIP_TESTS() as a generic utility to avoid fragile
->>>       hardcoded string arrays in test runners.
-> 
-> Every runner still has to call it. The series changes one runner.
-> More than 20 objects with an arena map go through test_loader.
-> verifier_arena, verifier_ldsx, verifier_zext, compute_live_registers
-> and stream fail the same way on 3A5000:
-> 
->    run_subtest()
->      bpf_object__load()              creates all maps of the object
->        arena_map_alloc()
->          bpf_jit_supports_arena()    false without SCQ, -EOPNOTSUPP
-> 
-> I'm not going to accept any selftest tweaks because loongarch
-> doesn't support some feature.
+From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-Understood, thanks for the clear explanation. I will drop the
-SKIP_TESTS() and arena skipping patches (patches 1 and 2).
+This series adds support for the gmac1 TSN port on the Intel SoCFPGA
+Agilex5 SoCDK TSN Config2 board.
 
-CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not always set on arm,
-loongarch, m68k and riscv:
+The TSN port (gmac1) connects to its PHY through a GMII-to-RGMII converter
+implemented as FPGA soft IP. The converter presents GMII to the MAC and
+adds both RGMII TX/RX delays, so the MAC interface selector must be set to
+GMII and "rgmii-id" is the only valid RGMII phy-mode for this port.
 
-$ grep "select HAVE_EFFICIENT_UNALIGNED_ACCESS" arch/*/Kconfig
-arch/arc/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/arm64/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/arm/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if (CPU_V6 || 
-CPU_V6K || CPU_V7) && MMU
-arch/loongarch/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if 
-!ARCH_STRICT_ALIGN
-arch/m68k/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if 
-!CPU_HAS_NO_UNALIGNED
-arch/powerpc/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/riscv/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/s390/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/x86/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+Patch 1 documents the altr,socfpga-stmmac-agilex5-tsn compatible. Patch 2
+adds dedicated match .data ops for the required interface setup.
 
-$ grep -B 4 "select HAVE_EFFICIENT_UNALIGNED_ACCESS" arch/riscv/Kconfig
-config RISCV_EFFICIENT_UNALIGNED_ACCESS
-	bool "Assume the system supports fast unaligned memory accesses"
-	depends on NONPORTABLE
-	select DCACHE_WORD_ACCESS if MMU
-	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+The board-level binding and DTS patches will be sent separately to the
+SoCFPGA tree.
 
-What about the following three patches that fix verifier alignment
-rejections when CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not set:
+v3:
+  - Patch 2: address the netdev AI review forwarded by Jakub Kicinski [1].
+    Only apply the converter setup for RGMII phy-modes, use
+    has_internal_tx_delay/has_internal_rx_delay so that RGMII modes
+    other than "rgmii-id" are rejected at probe time, and rename
+    socfpga_get_plat_phymode() to socfpga_get_mac_interface().
+  - Patch 1: add Reviewed-by from Rob Herring.
+  - Rebase on current net-next.
 
-selftests/bpf: Fix unaligned access failure in fexit_bpf2bpf
-https://lore.kernel.org/bpf/20261116035907.4215-4-yangtiezhu@loongson.cn/
+v2: https://lore.kernel.org/all/20261104040320.18077-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
+  - Extend the interrupt/interrupt-names/dma-coherent allOf conditional in
+    the net binding to match altr,socfpga-stmmac-agilex5-tsn, per Jakub
+    Kicinski / the netdev review bot [2].
 
-selftests/bpf: Allow unaligned access in jit_insns/tail_call
-https://lore.kernel.org/bpf/20261116035907.4215-5-yangtiezhu@loongson.cn/
+These two patches were previously posted as patches 3 and 4 of the
+"Add Agilex5 SoCDK TSN Config2 board support" series (up to v6), then
+reposted as a standalone net-next series per Jakub Kicinski's request.
+History from the board series:
 
-selftests/bpf: Allow unaligned access in callx_rodata_misaligned_read
-https://lore.kernel.org/bpf/20261123045008.23691-3-yangtiezhu@loongson.cn/
+v6:
+  - Put altr,socfpga-stmmac-agilex5-tsn in the same compatible enum as
+    altr,socfpga-stmmac-agilex5 in the net binding, per Krzysztof Kozlowski.
 
-Would you be open to taking these three patches as a separate series?
-If yes, I will send v4 for them; if not, I will drop them too.
+v5:
+  - Replace of_device_is_compatible() probe check with dedicated
+    socfpga_agilex5_tsn_gmac_ops via match .data, per Krzysztof Kozlowski
+    and Dinh Nguyen.
+  - Drop altr,socfpga-stmmac-agilex5 fallback from the TSN compatible list
+    and rewrite the net binding commit message to explain the hardware
+    difference, per Krzysztof Kozlowski.
 
-Thanks,
-Tiezhu
+v4:
+  - Add Reviewed-by from Andrew Lunn on the driver patch.
+
+v2 (board series):
+  - Replace mac-mode DT property with compatible string-based detection per
+    Andrew Lunn's feedback.
+  - Use phy-mode = "rgmii-id" to correctly reflect MAC-side delay handling.
+  - Rename compatible string to altr,socfpga-stmmac-agilex5-tsn for
+    consistency with existing altr,socfpga-stmmac-* compatibles.
+  - Add DT binding documentation for new net compatible string (new patch).
+
+[1] https://lore.kernel.org/all/20261110200844.2190972-1-kuba@kernel.org/
+[2] https://lore.kernel.org/all/20260928184340.51da489c@kernel.org/
+
+Nazim Amirul (2):
+  dt-bindings: net: altr,socfpga-stmmac: Add
+    altr,socfpga-stmmac-agilex5-tsn compatible
+  net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA
+    converter
+
+ .../bindings/net/altr,socfpga-stmmac.yaml     |  9 +++-
+ .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 49 ++++++++++++++-----
+ 2 files changed, 45 insertions(+), 13 deletions(-)
+
+-- 
+2.43.7
 
