@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272400;
-	b=mprKbQXaOkR0soXDgvpkRDb7B+x3ae4GZZnSR3u/tSYtsc1wpBWlp2tVkuQ1HxaGJ1Uf
-	 A2G08EriAgzqjtWtG5QKMGnxvJB65Oe5KiNDlnJ8zeWZkEhST58vnqBTYZYzSnjWGQDKw
-	 sfb0sTOUHir+F5/fPh//sQZ69z/niHDaJRPKo7hBzuGWWGDW+ivQq+4pAKZWvbVYvmz3C
-	 7WHL+gYRfRXrXNRoU+L6N50rA2p1KQro1WKX/hTozq3LDkqIuJHNY2ZqkGRYN8IydQ9tG
-	 Tm+fi4JqajLxYlSLqsO5dknM8yKzAVFfiEpnqWHI2zeBFrUs2a6d7GawHqBgn5ktTRQ==
+	t=1796272402;
+	b=dXsXU27tFpVVH4xYk2mVoalPOSaqsd4nkHaIcY9CVeD8jf0UYJxqSM7mniJ9uBMG7Xr9
+	 3M8Ez/hX0paAtaIMGxpH/RGb0S9npn5AmxkePPkxQBfPFpuRVsOTRwsoMfjYVTXNEKb3M
+	 4bV5qBGA0Q3JSWAXOWwg04u4roKUjZqE7f5LQUalUuA/uD12kubjCaku3IwITUrrZSt1i
+	 XLiapv2BVdi+lN7bbZJbtx8OUd6lFQiGjc4pOG6combZdMpqOzp0x8QuEEMWS7IdtGCdj
+	 ukq8TJNoIEXY8Ub84+1IthR/3i2Hoc+rJ9gOqCKaYIOqlIistPEJJkqP9zR7651q+ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272402;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=M6Hu/1+zPcherXpXwJkaz57zBBqHwewclWd1fLlSCK0=;
-	b=qWIEpxn9rp/dhULFZNXQ9Lse2koJlbMw1Ew3VeIkiPyt1Sfc/E3iPWkRWmSKzXKlDuLB
-	 Evvl7joPK2bscWH1PR7ZXfn1nBAoqWYOfsOjYkVmUmpsUusD8mA1SeilHpbDBsFqjSFzD
-	 FemA1BExGw2QHZ9qSF1AsS42FDTWSUxxAjsJVItyZ6C0YK3eom/qVGRaaL3s1KDLQvB9g
-	 Rp5pCy8zYq85QHsl8Z6k9MIb+P1PFdi8Qs9kfu6fwNVVhnB6AyMjXmHUsbrOLkAe5a1XK
-	 /1AFwTJIaD0bJ7ruzu3KT/td3svB3czhenn/BbXqiZNkOPGCAKBig3001Q7mzWBkrEA==
+	bh=XQaCV1LaZM+Xlf1tfHvRrfZu/RvIOKnwxwOhVgG89Is=;
+	b=gepO6AXLKXm2q76RFX73101zPL5D9qHQPgxtSRTD6QAts2Cl8/B5uOi6NsdDeuCX+wTO
+	 WVX9zFW2kYYY+CEOi4VJHXEreKtsnUcriyhz2fst/s/r0Rd1IWm2IImGo2t8aDq+oqQyJ
+	 wC5nkK3ZYL4y3XSBbhkrp3MHBAwzMcYw5BnmNO2cpJHaEBennlhRQ/pwDk97VYgPuioLp
+	 nGGF6UYN0+iwKwgmF7x+A+AGgygKV80d0Kr5QXnbriMU38pOrECWpdlzJ8g5u02z9UQOJ
+	 vXG5TOu+P7Wz7awqRIQw0dzOZeD45IMrZDzzCU+a9dppWq64SrCW8QdSk6OVU4RU8JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eK7PGfuy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUbfXT16;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FF2606A697;
-	Thu,  3 Dec 2026 04:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA84606A6B2;
+	Thu,  3 Dec 2026 04:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eK7PGfuy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 329B81F000C1;
-	Thu,  3 Dec 2026 04:33:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUbfXT16
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EE81F00924;
+	Thu,  3 Dec 2026 04:33:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272400;
-	bh=M6Hu/1+zPcherXpXwJkaz57zBBqHwewclWd1fLlSCK0=;
+	s=k20260515; t=1796272402;
+	bh=XQaCV1LaZM+Xlf1tfHvRrfZu/RvIOKnwxwOhVgG89Is=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eK7PGfuy7OlSbGjz9pCMLARljgTIhHJ6RySR77KXo6W/J1P0Axz+8hSgENhfqzyvi
-	 PbLLdcemh4GBtRedWX8ocyhsc86mH3+MOU+pULFyaz7qjqjLLzq0YS4+VfGJpiVJDS
-	 s3VBAIkkmlF+Bd6GxYVXJZ8lLgQ+Txu5T4JhIO1kQm1LS3BBktILsZMOgsX88C6GDF
-	 sfUnPkzmxdy4rjvnC+yR0+9RSwS14dCFIcsi1dYQHlr5bb3v/g0xvJPjxJ6BuuZlie
-	 eHKIpVxdsW9Hby/xYtyY29xf+6xR1+hXsllKpT8MvQsxXOgj5fsI4IQ+Ebe7QFmH4z
-	 HcHyGvwkAl/CA==
-Subject: Re: [PATCH net-next v6 05/12] amt: forward multicast data over IPv6
+	b=KUbfXT16zjHQNBgGJJ5qPFwpEpvwMLRxwctSPerexHPYVF++Xec+/U9KycGUDpzFo
+	 VxVrcqMhj1KjX/ovlZTczIDITQl7SwzNL4QGN+Ph3f1SlxJR7r/KHino0qwLbn47xk
+	 pSzr+d8LBf2rIYlPqeQA1adKZqLim1i209dfUcu2xedJiWn3LBC3naAmJjKgBzbsw+
+	 BLFbB4UWWLcxovtl8P/m/2cga/gvXKiQXU0NtXJn5UrerFaZ/Zo3iJAeuLTk/W8KE9
+	 HPO6xFDKtaX0Kz1+IzFvgfVZ9fPyErcL1Xj/6wM9umiPdjVAXsrmLEll5RFTN2VzeO
+	 TvZ0+KJcxh5Ig==
+Subject: Re: [PATCH net-next v6 08/12] amt: receive the AMT gateway control
+ plane over IPv6
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -48,11 +49,11 @@ Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com
-Date: Thu, 03 Dec 2026 04:33:18 +0000
-Message-ID: <179627239875.3146.7780779712413401386@kernel.org>
-In-Reply-To: <20261202043200.286260-6-omar@blockcast.net>
-References: <20261202043200.286260-6-omar@blockcast.net>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 04:33:21 +0000
+Message-ID: <179627240157.3146.10044161677966001613@kernel.org>
+In-Reply-To: <20261202043200.286260-9-omar@blockcast.net>
+References: <20261202043200.286260-9-omar@blockcast.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,172 +66,78 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] On an IPv6 outer transport, amt_send_multicast_data()
-  (drivers/net/amt.c) silently drops an IPv4 multicast payload that…
-- [Low] Drops on the new IPv6 outer data path record no drop reason, so
-  the kfree_skb tracepoint and drop monitors (dropwatch, perf…
+- [Low] This patch changes the transmit path in a way the commit message
+  never mentions.
 
 --
 
-amt: forward multicast data over IPv6
+amt: receive the AMT gateway control plane over IPv6
 
-This commit makes amt_send_multicast_data() send the relay's copies
-through amt_udp_xmit() over the outer family. Over IPv6, a payload
-above the tunnel MTU is dropped rather than fragmented. After walking
-every tunnel, amt_dev_xmit() sends one Packet Too Big for SSM groups.
+This patch lets amt_rcv() and amt_advertisement_handler() handle the
+replies a gateway gets over an IPv6 outer transport. The learned
+remote_ipv6 is now published under a new seqlock, and a relay drops
+packets whose IPv6 source is one of the host's own addresses. The UDP
+zero-checksum policy for an IPv6 gateway is also adjusted.
 
 > diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index 1f4914a635f48..1780d3dca1014 100644
+> index 40481b0f9d5ef..c2126c7ba625a 100644
 > --- a/drivers/net/amt.c
 > +++ b/drivers/net/amt.c
-
-[ ... ]
-
-> @@ -1354,26 +1382,55 @@ static bool amt_send_membership_update(struct amt_dev *amt,
->  	return false;
->  }
->  
-> +/* Send the relay's copy to one gateway. Over IPv6 a payload that does not
-> + * fit the tunnel MTU is dropped and *@ptb lowered to that MTU, for
-> + * amt_dev_xmit() to send one Packet Too Big after walking every tunnel.
-> + */
->  static void amt_send_multicast_data(struct amt_dev *amt,
->  				    const struct sk_buff *oskb,
->  				    struct amt_tunnel_list *tunnel,
-> -				    bool v6)
-> +				    bool v6, u32 *ptb)
+> @@ -767,6 +767,10 @@ static struct dst_entry *amt_route6(struct amt_dev *amt, struct sock *sk,
 >  {
-
-[ ... ]
-
-> +	if (amt_v6(amt)) {
-> +		u32 tmtu;
+>  	struct flowi6 fl6;
+>
+> +	/* A gateway that just forgot its relay publishes ::. */
+> +	if (ipv6_addr_any(daddr))
+> +		return ERR_PTR(-EINVAL);
 > +
-> +		dst = amt_route6(amt, sk, &amt->local_ipv6, &tunnel->addr.ip6,
-> +				 amt->relay_port, tunnel->source_port);
-> +		if (IS_ERR(dst)) {
-> +			netdev_dbg(amt->dev, "no route to %pI6c\n",
-> +				   &tunnel->addr.ip6);
-> +			DEV_STATS_INC(amt->dev, tx_dropped);
-> +			return;
-> +		}
-> +
-> +		tmtu = amt_tmtu(dst);
-> +		if (amt_tmtu_exceeded(oskb, tmtu)) {
-> +			dst_release(dst);
-> +			/* A Packet Too Big below IPV6_MIN_MTU is ignored. */
-> +			if (tmtu >= IPV6_MIN_MTU && (!*ptb || tmtu < *ptb))
-> +				*ptb = tmtu;
-> +			DEV_STATS_INC(amt->dev, tx_dropped);
-> +			return;
-> +		}
-> +	}
-
-[Severity: Medium]
-On an IPv6 outer transport, what happens here to an IPv4 inner payload
-(v6 == false) that exceeds tmtu? It is dropped and only tx_dropped is
-incremented. *ptb may be updated, but amt_dev_xmit() only uses it for
-IPv6 SSM groups:
-
-    if (ptb && v6 && amt_group6_is_ssm(&group.ip6))
-        icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, ptb);
-
-The IPv4 source therefore gets no signal at all.
-
-The commit message justifies this with:
-
-    An IPv4 payload is dropped without an ICMP error, as icmp_send() does
-    not answer multicast, and is not fragmented first (s5.3.3.6.2.1), as
-    the IPv4 tunnel does not either.
-
-Is the comparison with the IPv4 tunnel accurate? The IPv4 outer path in
-amt_udp_xmit() sends with df = 0 and has no tunnel MTU check:
-
-    udp_tunnel_xmit_skb(rt, sk, skb, fl4.saddr, fl4.daddr, AMT_TOS,
-                        ip4_dst_hoplimit(&rt->dst), 0, sport, dport,
-                        false, false, 0);
-
-ip_fragment() fragments an oversized packet at the outer layer, and the
-packet is still delivered.
-
-An IPv4 payload sized between the tunnel MTU and the device MTU then
-reaches a gateway through an IPv4 relay, but is silently lost through an
-IPv6 relay.
-
-For example, take a 1500 byte stream device, where the device MTU is
-1440 at the end of the series, and a 1480 byte path MTU toward a
-gateway. tmtu is then 1430, so IPv4 payloads of 1431 to 1440 bytes are
-dropped for that gateway.
-
-amt_v6() is still false at this commit. This becomes reachable with
-"amt: add netlink attributes for an IPv6 outer transport", and this code
-is unchanged at the end of the series.
-
-s5.3.3.6.2.1 asks for the inner IPv4 payload to be fragmented before
-encapsulation. Should the IPv6 transport do that for IPv4 inner packets,
-since outer fragmentation is not available there?
-
-[ ... ]
-
-> @@ -1407,17 +1454,12 @@ static void amt_send_multicast_data(struct amt_dev *amt,
->  		skb_set_inner_protocol(skb, htons(ETH_P_IP));
->  	else
->  		skb_set_inner_protocol(skb, htons(ETH_P_IPV6));
-> -	udp_tunnel_xmit_skb(rt, sk, skb,
-> -			    fl4.saddr,
-> -			    fl4.daddr,
-> -			    AMT_TOS,
-> -			    ip4_dst_hoplimit(&rt->dst),
-> -			    0,
-> -			    amt->relay_port,
-> -			    tunnel->source_port,
-> -			    false,
-> -			    false,
-> -			    0);
-> +	err = amt_udp_xmit(amt, sk, skb, &tunnel->addr, amt->relay_port,
-> +			   tunnel->source_port, 0, dst);
-> +	if (err) {
-> +		DEV_STATS_INC(amt->dev, tx_dropped);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
-> +	}
->  }
 
 [Severity: Low]
-The commit message says "one with no route is freed with
-SKB_DROP_REASON_IP_OUTNOROUTES". Does that hold on the IPv6 path?
+This isn't a bug, but should the commit message mention this transmit
+side change?
 
-When amt_v6() is true, the amt_route6() failure and the
-amt_tmtu_exceeded() drop both return before skb_copy_expand(). No skb
-is freed with a reason in either case.
+amt_route6() is shared by every IPv6 sender: amt_send_ctrl_v6(),
+amt_udp_xmit() and amt_send_multicast_data(). With this check, each of
+them now gets -EINVAL instead of a route lookup when the destination
+is ::. amt_send_ctrl_v6() also counts it in tx_errors:
 
-amt_udp_xmit() also never returns an error over IPv6 when it is given a
-dst. This kfree_skb_reason() can therefore only be reached when the
-IPv4 route lookup fails.
+	dst = amt_route6(amt, sk, saddr, daddr, sport, dport);
+	if (IS_ERR(dst)) {
+		DEV_STATS_INC(amt->dev, tx_errors);
+		err = PTR_ERR(dst);
 
-amt_dev_xmit() then frees the original skb with dev_kfree_skb(), which
-is consume_skb():
+The check follows from this patch's own amt_clear_remote(), which writes
+in6addr_any into remote_ipv6. amt_send_request_v6() and
+amt_send_membership_update() then read that value back through
+amt_get_remote_ipv6().
 
-    dev_kfree_skb(skb);
-    return NETDEV_TX_OK;
+The commit message describes the other hunks in detail, and the subject
+says the patch is about receiving. It never says that sends to :: are
+now refused or that they show up in tx_errors.
 
-So even when every tunnel copy was dropped, the packet is traced as
-consumed. Users of the kfree_skb tracepoint, such as dropwatch or perf
-skb:kfree_skb, would not see these drops. That includes the MTU drops
-that the commit message says a forged Packet Too Big can cause.
+Could this be described in the commit message? Alternatively, it could
+go into the earlier "amt: send the AMT gateway control plane over IPv6"
+patch, which added the IPv6 senders.
 
-Could these IPv6 drops record a drop reason? For example,
-SKB_DROP_REASON_PKT_TOO_BIG would fit the tunnel MTU case.
+>  	memset(&fl6, 0, sizeof(fl6));
+>  	fl6.flowi6_oif		= amt->stream_dev->ifindex;
+>  	fl6.flowi6_proto	= IPPROTO_UDP;
+
+[ ... ]
+
+> +static void amt_clear_remote(struct amt_dev *amt)
+> +{
+> +	WRITE_ONCE(amt->remote_ip, 0);
+> +	amt_set_remote_ipv6(amt, &in6addr_any);
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202043200.286260-1-omar%40blockcast.net
