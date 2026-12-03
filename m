@@ -1,58 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314353;
-	b=COQ2UI6aU4sIySSq66cg0g2s9EooRw4ikOkF5wjT3R0YsEEiq2ISiCyETR721OB5pPhS
-	 SHgnjGQMZ1g0gN3eeMTeDYX9e4ygVDLS43rt69Pf9bgyCJPwK6N5/TAa2k8aOZQ8ACId4
-	 5CQ6gfCo8tW7EdWUwU5pExxYC7feqXYVOSdyB/M5edo8qNffe+CAgABTzUG4cOTyCyWoI
-	 UXwyaLUO1dAzN30fzUxdqCqYZKiG6X6+IYibxTipf4uXIHTP9EKq6Xy++4HTk85YG8DZr
-	 LU3Of6W/lmJpMG1ntbf/X32RoyRo7CQJYv26dBu2KWOgY/1WUBGuBF0GyIbngZsl+Fg==
+	t=1796314403;
+	b=VE7JHUO0ChtGATfWR9jhWUxYtv7dY0a4ALYicCmolZYvmyK49IaLlr0ktF2alA88SaTJ
+	 T20NCl0R8UMZdsFJRQPbT4/zScPV9AOdsreCZvZO7D2+rb/Tw1h5iVrvZnalQ9vWBDzAB
+	 m4B+q56t2+ULeHfgqDtuK0xiU9TaeU+AB5G5OxDNemfWBj4wEIJbL+mxp44JEaiu19tLA
+	 7E8rMCndnPQ5aKjaGAzjf8ZRtIpI9nnmFjutPmgOl+HyA3HtimxQBAcoHqn6g/Lqc3Bf6
+	 B2Bak5CfAnrDuKM+3haPGbXEbJs3ba0buAEssUKBJy++gskdfPj6dLD0CkUywKb2HFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314353;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
-	b=OPMwS4DvKdLZNUWsBpr8pSRYYIerYZCLMiMDcYwagNZ2ntBS8CfY6oVES13x97bH2Xta
-	 GnzqHPQ9Wk6jXSZpbHhhO0dKmhUNOk1UKgHdolDk8l4VImFiyf0d2s+69JETBJTWu3uD2
-	 LGhgOt6iyoJtObAklMTALApFd2OMZb7BH3TqCc3ESNCPenHDw9GcJlersOXTnsQGTJnOi
-	 G0RpmsEAHOZgbDK8Y/ujdUTTgU87WKescYmbE7v2r1TjDJIHnE4NlQg63diTkD78zpafS
-	 cgu1IyvhGMJmkjRFoCmnH53B7kB1dsNhGL8/Y3K/qd4j/f8737+5rdWo2QyQAPcn6bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314403;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=O/upBeWGwyQ2x7dkhhem6QRG5veB4Apn8hwUopAwSEk=;
+	b=BOWpLwj6Us6gtAsXImakuluMG4sv5ELTRfZ58zOBqM4vbZTtoGkkCWWenNmSnpb+/fVg
+	 2GlKiXuB3mbk+EF4dMXHgzCXyenyer9Xi31ejy9qbVZmr+I1zKnCjUJN+4vbAis7w+mzZ
+	 MPVwrNudDoNIGvq8P+N4mAHDxsAOA+zSIES58PUXMNvU6axWird9ixaJSAVpycXAcsW1h
+	 BO2gV8Lx4wej/YHAaPoxjFAx5pjLjc2S1nOCFJTq5bjxQlmyKO9S0+Vex1ejF1tV+hDqZ
+	 d1pL5bdLaaB3mj/KdDDwWxfc3V3SMErVCFZoacVAM+jSiqKMiz70BqHDUfn1S8VVNpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McWvXmEd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D7A606A332;
-	Thu,  3 Dec 2026 16:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78630606A32D;
+	Thu,  3 Dec 2026 16:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33FE51F00893;
-	Thu,  3 Dec 2026 16:12:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McWvXmEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53FF1F00893;
+	Thu,  3 Dec 2026 16:13:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314353;
-	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=QByEqE01mHr/H/dXN3so95rXcujybvyjmhUGaFUzP/+2ARm3iCUoB6I2q3kPQ/5OF
-	 hYWNHqPr4hKeGm3QjjmP6aYEy/qtQnA94ayvUEDsf6g1wK/wnI9faY28G8qnIKotxv
-	 iV2x9nA3/rrtrnwCQEDnI/Sr0YKTkp30b+qisGnoHKeEwBl9fal7JC1T+5Lte3DN9C
-	 XFvyf95LZinUfbnX1t+8MQreWn2DMBOUQbSPhcwWP6SLRPkTAiMnY+rzvyeJXTWDWC
-	 3cUSW01aLFq1m002elTLzneSC2+zRMNPSEY5b01n+1BiAbLyI3fnrjG/Qhjea2ukz4
-	 Mab2Ubt8v0gQg==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
-References: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
-Subject: Re: [PATCH v2 0/4] ASoC: tlv320aic32x4: Complete analog routing,
- Mixer Amp bypass, and volume controls
-Message-Id: <179630647840.72655.11596947811019619998.b4-ty@b4>
-Date: Thu, 03 Dec 2026 14:01:18 +0000
+	s=k20260515; t=1796314403;
+	bh=O/upBeWGwyQ2x7dkhhem6QRG5veB4Apn8hwUopAwSEk=;
+	h=From:To:Cc:Subject:Date;
+	b=McWvXmEdzkkFeQ0f2NEQIpJgs6gf8O67n6cm7WLZr1y3gvr+47STH2nCpiDT2cztX
+	 sQ4ogXyfSBGS2/d9WHe4zqm+e40rYQkXky/nhMxUiUbJFkPaFvZ0Y2J/8PCU5JAHMh
+	 WLIKJzt+UFrqaOKU2oXlOg+fuMqvbioO9Dgk7s6qHK2BrZFVjDjIckhsYWdAJU1+MU
+	 Dm4FkpVO0vUlG+G3SDTkJl6OApYNxMqnJlBx8ygCS7gxue9kwYa4kAyHo+guku+wPA
+	 86lmQ6vxe0nSwJqgYFkdEQ3lBorQ5pSFckAjGQrRNldqt6kqeLe1T4ZxEk72MyTmKG
+	 9v4qMCTgOKC9A==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Andrew F. Davis" <afd@ti.com>,
+	"Mark A. Greer" <mgreer@animalcreek.com>,
+	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Anish Kumar <yesanishhere@gmail.com>,
+	Anton Vorontsov <cbou@mail.ru>,
+	Arun R Murthy <arun.murthy@stericsson.com>,
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Grazvydas Ignotas <notasas@gmail.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ian Molton <spyro@f2s.com>,
+	Johan Palsson <johan.palsson@stericsson.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Karl Komierowski <karl.komierowski@stericsson.com>,
+	Ladislav Michl <ladis@linux-mips.org>,
+	Lars-Peter Clausen <lars@metafoo.de>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Rhyland Klein <rklein@nvidia.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Xu Rao <raoxu@uniontech.com>
+Subject: [PATCH 00/10] power: supply: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 16:12:21 +0000
+Message-ID: <20261203161316.319090-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,62 +81,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2029; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EnO3D+6IaXAuuzknzOT9e5OfbfjHGmO78S6UYSnqljw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFp7y9+PORo1GHykPpyvceUd+/eV6wVMmvypx06ajET
- JPsSbMFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReb8YGf7scGLi+787aXf2
- n7etTB0h0ULrnCMr/3v0MLAzT/4cvpuR4aPkt/0Wxy8/0l3nUbr/i8W+KYcLFvBURlxIl57a89v
- JhQcA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 19:10:34 +0100, Gianfranco Mariotti wrote:
-> ASoC: tlv320aic32x4: Complete analog routing, Mixer Amp bypass, and volume controls
-> 
-> The TLV320AIC32x4 driver currently exposes only a subset of the codec's
-> analog input/output routing switches and omits support for its Left and
-> Right Mixer Amplifiers (MAL/MAR) and analog bypass volume attenuators.
-> 
-> This series completes the analog DAPM topology and mixer controls per
-> the TI TLV320AIC3204/3254 (SLAA557 / SLAA408) and TLV320AIC3206/3256
-> (SLAA463 / SLAU306) Application Reference Guides:
-> 
-> [...]
+These issues were reported by Sashiko.
 
-Applied to
+Cc: "Andrew F. Davis" <afd@ti.com>
+Cc: "Mark A. Greer" <mgreer@animalcreek.com>
+Cc: "Pali Rohár" <pali@kernel.org>
+Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Anish Kumar <yesanishhere@gmail.com>
+Cc: Anton Vorontsov <cbou@mail.ru>
+Cc: Arun R Murthy <arun.murthy@stericsson.com>
+Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Cc: Grazvydas Ignotas <notasas@gmail.com>
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Ian Molton <spyro@f2s.com>
+Cc: Johan Palsson <johan.palsson@stericsson.com>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: Karl Komierowski <karl.komierowski@stericsson.com>
+Cc: Ladislav Michl <ladis@linux-mips.org>
+Cc: Lars-Peter Clausen <lars@metafoo.de>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Rhyland Klein <rklein@nvidia.com>
+Cc: Sebastian Reichel <sre@kernel.org>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Xu Rao <raoxu@uniontech.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Lee Jones (10):
+  power: supply: bq27xxx: Check for short i2c_transfer() in
+    bq27xxx_battery_i2c_read()
+  power: supply: generic-adc-battery: Initialise bat_work before
+    registering supply
+  power: supply: bq24190: Manage teardown order with devm to prevent UAF
+  power: supply: gpio-charger: Avoid printing uninitialised chargetype
+  power: supply: ab8500_btemp: Remove unused global device list
+  power: supply: core: Pack supplied_from densely and bound writes
+  power: supply: core: Reject empty ocv-capacity-table properties
+  power: supply: cpcap-battery: Release battery info in
+    cpcap_battery_update_battery_data()
+  power: supply: qcom_battmgr: Hold battmgr->lock in
+    qcom_battmgr_enable_worker()
+  power: supply: sbs-battery: Always cancel delayed work on suspend
 
-Thanks!
+ drivers/power/supply/ab8500_btemp.c        |   6 -
+ drivers/power/supply/bq24190_charger.c     | 122 +++++++++++----------
+ drivers/power/supply/bq27xxx_battery_i2c.c |   2 +
+ drivers/power/supply/cpcap-battery.c       |   2 +
+ drivers/power/supply/generic-adc-battery.c |  40 +++++--
+ drivers/power/supply/gpio-charger.c        |   2 +-
+ drivers/power/supply/power_supply_core.c   |  29 +++--
+ drivers/power/supply/qcom_battmgr.c        |   8 +-
+ drivers/power/supply/sbs-battery.c         |   3 +-
+ 9 files changed, 124 insertions(+), 90 deletions(-)
 
-[1/4] ASoC: tlv320aic32x4: Add missing DAC and driver output mixer routes
-      https://git.kernel.org/broonie/sound/c/6e32ddd4201f
-[2/4] ASoC: tlv320aic32x4: Add Left and Right Mixer Amplifier DAPM support
-      https://git.kernel.org/broonie/sound/c/8422bf6cbaa0
-[3/4] ASoC: tlv320aic32x4: Add IN1 and Mixer Amp analog bypass volume controls
-      https://git.kernel.org/broonie/sound/c/b04cbc99c7cd
-[4/4] ASoC: tlv320aic32x4: Add CM2_L and CM2_R negative MicPGA input routing
-      https://git.kernel.org/broonie/sound/c/a355ef72a14f
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+-- 
+2.56.1.911.g883d8bcb20-goog
 
