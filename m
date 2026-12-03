@@ -1,83 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297978;
-	b=jmaEB2EIsrstx8BsUSgIm2OFkWhC1HoOw4ZGtOXA2cgs2nq6kMoKM6IjOi5kLiKKAluR
-	 t+0Gh+MxpGL4OQEFvN5pddYDHiLWIiS5MwbuEre/vcekRdu6ZDUbKO0Z6SOTu0U6ZFBX5
-	 3pGBelmm/Hzs4uJyo+C4/DiOZaYtrQAUBt0hSu6mSBH/9P+WrQa5PBgrf7/1yRXn4GIDy
-	 gHLRrnoe/4Ml44SMqPT0lLpCvuIFiYZkE4/miLcmY7QDzGlmJ48RTTtlUwLFJoO7DkahN
-	 41e0W8hpIF2iHdzpzcIm3QqPZQvaZ+PzFqVUX2w35cyrn3hM6EOtAQzWO45Ie3+tAiQ==
+	t=1796297973;
+	b=Ivvu0/vrPLMQYMdzy7D6ODx6F4F+bZegeARXeQgC38C4Lc6HbU167lxQgW00ddOZSI02
+	 EU+ExS9Ya53/babiPBWHZV3TaPrsDJJ9GAlvMZOvvi0niwQEhH1A3KphyBy6bYbyh7nik
+	 0iUohGwtnytsA1I0/+kkr4Z4NR6C4dUBT6iKGqNn0BLRerSGXBP7Z9YDQBQBF0EhGbDwu
+	 J9Vf7jTGvYuUcQBnmH+1P8saXswDJTsPbnNMsd4rqMbOwgkgMyUvXqDWVS+0g0zvAJQ/h
+	 Xche8yjkhG0M+rPPiyijMyoAzzP1+mjqp9YZM3Ih0EU6I0KsY2OMyTI3sN52Q9uOv4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297978;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=Tmb2Bvwmum4uruhT8hXVBg69EH/0+1XqZK/+agJF4Tc=;
-	b=fHbaiTSQqGj58+RwzXaveW03R7e/UaxIK9YID6hLuDFVH5LxeKRoZMP7/jFydjsyckRI
-	 vGbgxHkkLzkVoboAu8H46jixjaTDrkGgq5OUsfHm/P5JxXJbM7RuqFQqwp6Od7TLbYpvR
-	 pgGCeMwcBFRcSmi/e/4ffkrUzW+ELUyOf87nXPBX+eClsM9WV0ejPdvcT5zFwfOgjHkgd
-	 zyx38hZOB0kCDE3Yp4XCVdKr+OfDqqKrKPRfY8iKYySu47gAoCDbIUdAIyZGE8KZr7HLc
-	 3eADEXX0gHM4l6VN85vigJOAf4NO/L1Ll4qbvBMdjOiCd9VYQV0bOu2RcObgWjgx3gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297973;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
+	b=O+rJpetYzwAPdnJAOcNsGso0EPJ6hYEohYVIgdGZpwKjnaqbrFwjaBwOYDXi8YfF3Cxn
+	 3JyZTa9WPIPRDGZXb7fkEu2Sp+7CNcsT30QjibRXZf9C0ykHDyM4W/DEZvD8gfkK2DYUI
+	 7myMZ7E/M5VAbLblPLrejo47rCD9owuZ27A9GIdAM6JE48jDiWA9QklP2bNd28Zn7CRCi
+	 YRbim157TvOJtGLIMasMY+z38cEuBl8Z1k+mJNcjOgbq4h3WTWVggOPSF9aKNC+b479D4
+	 8qoGlxKHIxMIMXAcZ+kf0VtUGxz42uy0PCZGhmlK8MaczkW1Rm3dQjDOtViu3l0oSsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="D8taJFe/";
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8107606A68F;
-	Thu,  3 Dec 2026 11:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8107606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39CF606A333;
+	Thu,  3 Dec 2026 11:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=D8taJFe/
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jgCMq23v7zMlmg;
-	Thu, 03 Dec 2026 12:39:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796297975;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Tmb2Bvwmum4uruhT8hXVBg69EH/0+1XqZK/+agJF4Tc=;
-	b=D8taJFe/7FSnQ5+rwVjeSrierfjBfTepZF8iF6gflySZAx90DpRc25DVVpLuqlqxIFMz/G
-	itLVlfpcc3uaJlwWxjueGcz+4kEAQ6Qb1KHCh9o9je5SlXgxkDtrjyl5Wv8is+aSa11Zsw
-	AnY1zO6IrUigAzy8DMJvJnAP351h1cTvQL9Fgtae9cqMKR5g9trE70mBS5Oy2Rg0heU8w0
-	gSuaBOKiAxNq94VQauzTGAOMm/fY5qFrh4hnUCv9Wku9KvB5O2irMjxKMOwZ5mSFSpjGKw
-	I9jukF8zcvrf+arzbPHtpgTxepgUECtHRypN1nf5roQRRaqwZSXHpa9yMhHr4w==
-From: Oancea Catalin <john3@mailbox.org>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: [PATCH v4 4/4] perf/x86/intel: Handle overflows of counters stopped by a throttle
-Date: Thu,  3 Dec 2026 13:39:22 +0200
-Message-ID: <20261203113922.77972-5-john3@mailbox.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203113922.77972-1-john3@mailbox.org>
-References: <20261203113922.77972-1-john3@mailbox.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751031F00898;
+	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796297973;
+	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=H+aZlFIgFbGuk6DYREm9rH8YJRWxT6KvDnyTdj0Bu/TABAfvTO2H4Hl0MgA6D7FG8
+	 uU3PedyHkM0OWN1aWh7ThhknYefyO+lb0BX8TQudmT+pr6smXWZstfpIPprLu7/06t
+	 DNhPwQfSPzAg2sUCC51dWBYkRH1MVWQ/dqqWV3JIr20C36P+7ekBVZCkW7c6KZdi9C
+	 ZBaYl+ey9tWvEzRl6UuCdjTcFnAmdI5IC7yhzarGcCd59RJLeMEg4IPlSoa5Ub7pq3
+	 jbSoNSGAwlG6Ys1iAuK7xPUbJeQGYO65li2u0jCrvdWHQimz1JVDfqROdKoaASAMxH
+	 h+OZrUL8uR6ZA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:30 +0100
+Subject: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
+ migratable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,101 +53,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: qhy1tmzoatwz9qbprr5sxcwpjadx8pb4
-X-MBO-RS-ID: bfc43b3570ce6e9ce7f
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4096; i=david@kernel.org;
+ h=from:subject:message-id; bh=5YsqrIJExRkIYUACTunrH/pCGkN9bLOfPb6x2tkfXEg=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q25U8vTuXwOJj++5Gq0IPe+hdZPrvnuN7+aqaUe
+ atCx/JvRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABNpv83wP+SvzUZh3famCVkW
+ qdrmO6N+r39ynuXWNccTCa9iElz3nWP4pxul+VtyIfeJBGMWlTlVD8ND+fae1yh6xeSTLSF2seU
+ bCwA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-handle_pmi_common() tests cpuc->active_mask while it walks the status
-bits. When perf_event_overflow() throttles a group, in the loop or in
-the PEBS drain before it, the other events of the group are stopped
-and the loop skips them, also when they have overflowed in the same
-PMI.
+hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
+hugetlb_migratable for a new folio once they installed the PTE.
 
-The status bit of such a counter is acked, but its period is not set
-up again, and the counter is restarted as it is when the group is
-unthrottled. The event then delivers no samples until it is scheduled
-in again. Two identical events in one group, on a Core i7-14700T:
+If they back out after adding the new folio to the page cache, for
+example because the PTE changed or is no longer empty, the folio will
+stay in the page cache without the migratable flag set.
 
-  $ perf record -c 20000 -e '{cpu_core/cycles/u,cpu_core/cycles/u}' \
-        -- taskset -c 4 ./spin
+Later faults will find it as an existing folio and never reset the flag.
+Such a folio can never be isolated for migration, which breaks memory
+offlining, alloc_contig_range(), longterm pinning and memory failure
+handling.
 
-  cpu_core/cycles/u  389471 samples
-  cpu_core/cycles/u  333850 samples
+Worse, if the folio is not longterm pinnable, because it resides in
+ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
+forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
+be fixed independently.
 
-Take a copy of active_mask on entry, before the PEBS drain, and walk
-the counters which were active then, as in the AMD and the generic
-handler.
+Let's fix it by setting hugetlb folios migratable whenever (1) a new
+anon folio gets mapped; or (2) a new folio was added to the page cache,
+like hugetlbfs_fallocate() already does.
 
-With the change both events deliver 317204 samples.
+This has low urgency.
 
-An AI coding assistant (Claude Code) was used in the analysis and in
-writing the patch.
-
-Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-Signed-off-by: Oancea Catalin <john3@mailbox.org>
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Cc: stable@vger.kernel.org # needs adjustments for <= 7.1
+Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+Cc: stable@vger.kernel.org
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-./spin is a loop in user space. Debug prints in the handler (not part
-of this patch) show what happens to a skipped counter without the
-change: it is started again without a reload at every unthrottle and
-only gets a new period when the event is scheduled in again, up to 0.9
-seconds later.
+ mm/hugetlb.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-The PEBS case: group of cycles (period 20000) and a PEBS instructions
-event which interrupts for every record. The PEBS drain throttles the
-group and the cycles event's pending overflow is skipped. It delivered
-11370 to 22454 samples per second without the change and 25449 to
-26074 with it, which is what its counter says.
-
-On the Fixes: tag: the skip needs the group stop which 9734e25fbf5a
-added. The sample numbers were not better before it, though. On its
-parent the sibling delivers about 2000 samples per second in the same
-test, as far as I can read because a throttled sibling was only
-unthrottled when it was scheduled in.
-
-On stable: 7.2 and later take the series as it is. In 6.18.y the first
-hunk of this patch has a different context line. I ran the series with
-that one change on 6.18.66 on the same machine (same tests, same
-result) and will send the backport once this is in mainline.
-
- arch/x86/events/intel/core.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 88a60d3e4eeb..ea109b262a21 100644
---- a/arch/x86/events/intel/core.c
-+++ b/arch/x86/events/intel/core.c
-@@ -3821,11 +3821,20 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index f64c3293fd109..662cb87fe740a 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5972,12 +5972,11 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
  {
- 	struct perf_sample_data data;
- 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
-+	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
- 	int bit;
- 	int handled = 0;
+ 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
+ 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
+-	bool new_folio, new_anon_folio = false;
++	bool folio_locked = true, new_anon_folio = false;
+ 	struct vm_area_struct *vma = vmf->vma;
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	struct hstate *h = hstate_vma(vma);
+ 	vm_fault_t ret = VM_FAULT_SIGBUS;
+-	bool folio_locked = true;
+ 	struct folio *folio;
+ 	pte_t new_pte;
  
- 	inc_perf_irq_stat();
+@@ -5997,7 +5996,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 	 * Use page lock to guard against racing truncation
+ 	 * before we get page_table_lock.
+ 	 */
+-	new_folio = false;
+ 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
+ 	if (IS_ERR(folio)) {
+ 		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
+@@ -6067,7 +6065,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 		}
+ 		folio_zero_user(folio, vmf->real_address);
+ 		__folio_mark_uptodate(folio);
+-		new_folio = true;
  
-+	/*
-+	 * perf_event_overflow() can throttle and thereby stop the whole group,
-+	 * from the PEBS drain as well as from the loop below. Remember which
-+	 * counters are active now, so that a pending overflow of a sibling
-+	 * stopped that way is still handled.
-+	 */
-+	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
-+
+ 		if (pagecache_folio) {
+ 			int err = hugetlb_add_to_page_cache(folio, mapping,
+@@ -6088,6 +6085,7 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 				goto out;
+ 			}
+ 			filemap_invalidate_unlock_shared(mapping);
++			folio_set_hugetlb_migratable(folio);
+ 		} else {
+ 			new_anon_folio = true;
+ 			folio_lock(folio);
+@@ -6170,11 +6168,10 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 	}
+ 
  	/*
- 	 * Ignore a range of extra bits in status that do not indicate
- 	 * overflow by themselves.
-@@ -3936,7 +3945,7 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
+-	 * Only set hugetlb_migratable in newly allocated pages.  Existing pages
+-	 * found in the pagecache may not have hugetlb_migratable if they have
+-	 * been isolated for migration.
++	 * We must set hugetlb folios migratable whenever (1) a new anon folio
++	 * gets mapped; or (2) a new folio was added to the pagecache.
+ 	 */
+-	if (new_folio)
++	if (new_anon_folio)
+ 		folio_set_hugetlb_migratable(folio);
  
- 		handled++;
+ 	if (folio_locked)
+@@ -6668,6 +6665,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 		if (ret)
+ 			goto out_release_nounlock;
+ 		folio_in_pagecache = true;
++		folio_set_hugetlb_migratable(folio);
+ 	}
  
--		if (!test_bit(bit, cpuc->active_mask))
-+		if (!test_bit(bit, active))
- 			continue;
- 		/* Event may have already been cleared: */
- 		if (!event)
+ 	ptl = huge_pte_lock(h, dst_mm, dst_pte);
+@@ -6716,7 +6714,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 	/* No need to invalidate - it was non-present before */
+ 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
+ 
+-	if (!is_continue)
++	if (!folio_in_pagecache)
+ 		folio_set_hugetlb_migratable(folio);
+ 	if (vm_shared || is_continue)
+ 		folio_unlock(folio);
+
 -- 
 2.56.1
 
