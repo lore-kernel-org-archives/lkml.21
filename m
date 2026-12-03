@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279296;
-	b=Wavzb3IKkdMeyVk8I0qPkkWcUNb6yz4l4LetdGowUkRCoU6iphsuZzX4auk4H9c6NgSW
-	 64D28dIvnJG9itCJoDmZEqQeuxqXWSUHD3lahkpZuHc7P6aqpX9otVdr8fjOfkp04HUXU
-	 gBznapC0xgtUwrthGhHICYWgrpvoGyFf0vGh+pJ1yXJ74zmKIXd0zEBiY0lft4gaFTfI4
-	 6h44nBWVa7nODYdmVDPXBFe2ClerGuJInZbxPL7PX+WVv4DnZ2DYgy9w1Q7i0gHrZ2fKK
-	 IArLPKrrJ9UkTI9FRyPPYxg+IeHxeDFhYOAzHnM4FiB6qQ5Uqt6agzHr3E/AZazkDPA==
+	t=1796279392;
+	b=u/QJx/2/L2jQm35SxSSR8ZrMjOWRzj0ClYWNH77vh0bX7/odRvDuIxK/DdOk/iiLYTGI
+	 JqM5b6v/WZKV8LbiJuKPDbq4h6C9+9m+KCYcjxeujtokVph081GQVNmj97+uk0IlrHLKd
+	 Hj8RBtNssAAi4WNM5r1Ypityoh0WOzVgam0kczC1/ii3Z8i3LE52jCzlUm1bUW9I4i+mC
+	 226nSYeNA7nIqVFBcGRSmRkxzCUY8LxQ7HBy4rNfLt4H8UgPLs5C+a0RE5sVn9qfVhUDf
+	 2xkYxRUPDtM2KN9yq2rUrUjdkCKQ025tJZqQ4etdKaASmS4FdGaKEqm9glQtUMx/qOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tC/7O47YNnrsyM7mBr8cBgr7x/NXaweyaoatJcpe8KE=;
-	b=5Ot9iDH7ba/bepB4qznPV1FKy68sBW6J53cYxKX6B1rK0l7mUILtT9SV5GEyvr/XvAtx
-	 Fq6sRexejP8RQc3xcKO1lon13vLTwRyGmP+CiTsMeMvvn26oH5exm3lFGDsIPDR+NcxjM
-	 X7uk1l8WHBp9c7X5JC34ry76I0SYXwSIbTMYbmYnuMfYFTYujQUqdwhW81QjO7HHxy/eS
-	 R2oFOLqgtH41pfsbuvhbaKCkY7vzoQSGj6/WTP6f60c8BirAcTM4Rs+kkSuPjDfVzYbFC
-	 A4OOocj+CHhNbS0/AoWFFd7tsZWuNodMapa/XgwHMLeXdE4wKvGRnA4l+GFkzqaDWnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279392;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tjrtLV41OvAWP4ovG//rlgmAKkHswDYFXA93luwTKFM=;
+	b=FukxmhBXXsnfnpyudOPP16bQb2mdoDLFyjeqXVVZ6YzJzeg+rpRU5fPmE94EPSaDZBPi
+	 Fv1HJhOAQTrg5OQAx9cDRfabO/4856QNKbdutSbhj4T+cit9iy5iixRF5uVhMtoQa/a3u
+	 ee0UQ3aEYdLBy281FgkGqerixQvJhBQN9Zdw+PyE7Heec0PBNZywKDgWli/nWrqYDWBCm
+	 VVI+swdLjoejvIqLy/XZ0mFxK09ypm/Y84aGSv9xweqmaaUq1kpsCOq116h4WV0/tDZIM
+	 JsCtz7rG9y4ImNNKHKSWlYhRD0vQZnciXYgHVzmMcbwg2lEAEw4sc/JXwYkJFHzNchQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="r4LC/tQL";
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP3bgAEl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B4CF606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B4CF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC933606A322;
+	Thu,  3 Dec 2026 06:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4LC/tQL
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b5a6f2f27fso5430950b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:28:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796279295; x=1796884095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tC/7O47YNnrsyM7mBr8cBgr7x/NXaweyaoatJcpe8KE=;
-        b=r4LC/tQLvtO9/P6hGmUaFypsVhryk294eOVShP3GtSH1xU3vCCckdGRlvup30RUWHl
-         A5loqpHHsG8KFpT5VtDZCLd7Me/ju0CKXImhnUTomYJONhwKMYRh/nHSeKdItK3Ru5GI
-         nDIBZr1TeCbEiJix7G6jfsO8x+HC5T5OKMRpnVf2zdEqIfhyaOJUOo5xN4Iqg8tDAbp4
-         XGANY8u5vfll4+Phj8HFd8ZqUzJk1u1QuGYzfXlEbVmK6+n0dm7kbyCXK9ZopUfBPStE
-         YUiT2kTy509ok/lvk4RiyBggN5UIn6h7P28v9d0rfLlqCHDHG4aKsQ0pL88EP19LKl8r
-         GqZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796279295; x=1796884095;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tC/7O47YNnrsyM7mBr8cBgr7x/NXaweyaoatJcpe8KE=;
-        b=eNMsVNS+jT5wLMS2mETQdOevLM7xVMs2YZB0sKuMOVFQM8SWw6bkD1Y53BNabTd/Ca
-         fPqRanGRoxctyxYcHqUUuF9Qxceah0BFyVDphAr5y2SwdwDM5NQGOVmtez8gUkJhIPWm
-         8nxmtBNH48W87w/kIa9al/c9BnEmASMiFXM7tGxHUY/kVPlYlDTVvwWqxg6bHHI+3VfZ
-         IYGP9GAZ5NGIVnQ4JEGUdL9N6/xxvd+ZvW7+v8okcEts66LVKlgqllhYKW/gXo1Vi3LO
-         3JyKUBkcjf2HL//F6rH1296fsLkw5ZO6k0kCvr4U/hAySfpQzkWzQrSEhWGHDcdT0kG/
-         pHow==
-X-Forwarded-Encrypted: i=1; AL+hErHriy4QM1o+3GJFgKoyE7NWbb2kWz+rnM60B6Tf34Y3N4+IePZjewih/d0YmXKQ7mfW6fdMckgU0bbx6nE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+11PykjTZXO8peuYjp+PZKhHzKVm1fL2+LcJiuF3S3QjWjkTRG
-	LU2bNtCE/eZ3X/5xof7j/AIQYwTeh8BGg+/uERP4oAqNjwmKxqVpb/Q=
-X-Gm-Gg: AZFdTZfiaiijz23tUOKe2W5m/v41iq7n1JEZOztd+x7Lqfy11xzwXQ4NiQEajzlce+X
-	8QAAoRNdM7OGrQTGmJ5vR6YMFXCuawI0/f9HmYgbG1s/Rd9P4olByVEXk3cu6ybS9SGSGMhgKgJ
-	AtYVD3vKNPEnqDzmM3GewUK77+8NCR/3sm7RMn5v1+ECI4kzEa8TxLyhQ5YzluoBUu8dYykjqFi
-	bQwOEguGyhezpHtWZIKq2+RgqNDa4IBpCx5ZWLRK2+atgfAvEV8QsFI/oum9ZxZsuUuxvS0xzip
-	XwCii83cbPSlvlX+CLfAloMAg7dxOqz3hDoqTHnlgyq2k1Qd1Aov/XDdBAm7D3UiWL6nYBE6YZ1
-	GqmoNnvoSCHba4tM079j01gRdasdM100VtqV1jCyu1SYtgXnlzqWZ1gDqPW2FTkdSsCtMX5kbwM
-	JWhLIVbE0dZL1LzlMIo9IAnEpoD2e6fbjm2Hvpat+yJnOmilNJHOkzsrb3cA4EFpuaXlJiwvTTf
-	pjp8Pxr2lL7Huyk5HwHu5hzym+xPp/eflLgpj+7eU365zU+OvMClnXoZ08YYJzbdLId6jJFhjHM
-	H3laPZ3jIj9F/lLDKW4jfCaIEvBVbTI3WRkkAKxvuQPb1wRsu7vBdhW/zQva+2e8z2hE
-X-Received: by 2002:a05:6372:a708:b0:400:9acd:e3eb with SMTP id adf61e73a8af0-4014d45ee7emr37329152637.37.1796279295160;
-        Wed, 02 Dec 2026 22:28:15 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfe9bb9sm22311636a12.12.2026.12.02.22.28.12
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 22:28:14 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Orson Zhai <orsonzhai@gmail.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: sprd: Fix channel unregistration on remove
-Date: Thu,  3 Dec 2026 14:28:09 +0800
-Message-ID: <20261203032058.081e844d03ce.sprd-dma@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP3bgAEl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C514B1F000C1;
+	Thu,  3 Dec 2026 06:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796279392;
+	bh=tjrtLV41OvAWP4ovG//rlgmAKkHswDYFXA93luwTKFM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OP3bgAElTCC1wmMPC9ZlbO45zWj7lsXji1VL3drEcj/zPpagFFZgoWLxja4+KWeMH
+	 FQV2UOtYOW7CiktHpFl5QtesVKPpuLzSHLq3bHIujhfNyvaBi3vPQz3+HDSCepjoGh
+	 orulLLfBF1URWzJbHQBTuRqX2Cg87xomIdzO4XwfrailhRv3zwuv0Dsh16ICWCQYny
+	 YMutqUU+pa2HvkkvZtcKPTUBXmUsoXJqbBBfqn5MF+uGnpXUGoXFC8MiMmf49gAVxq
+	 ewkvS+D9wZpM4gfYuO1kUvMCtrd8n6OCc80xOUEj5M9hQfyp3wldeL6gZxx7nV6XVP
+	 7+1bgnxl0GFNw==
+Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
+ broadcast mode"
+From: netdev-bot+sashiko@kernel.org
+To: hangbin.liu@linux.dev
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
+ jiangjiehua1@huawei.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Thu, 03 Dec 2026 06:29:51 +0000
+Message-ID: <179627939130.3146.1019948269668529702@kernel.org>
+In-Reply-To: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,63 +65,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-sprd_dma_remove() deletes every channel from sdev->dma_dev.channels
-before calling dma_async_device_unregister(). The latter walks that
-same list to unregister the channel devices, so it finds none. The
-dma<N>chan<M> devices remain registered and their chan_dev->chan
-pointers are not cleared.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Devres then frees sdev, which embeds each dma_chan. Reading the
-remaining channel devices' sysfs attributes can dereference freed
-memory. The channel devices and their per-CPU counters also leak.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Keep the channels on the list and only kill their tasklets in remove.
-The interrupt has already been freed, so it cannot schedule more
-tasklets. dma_async_device_unregister() can then clear chan_dev->chan
-and unregister the channel devices before sdev is freed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 9b3b8171f7f4 ("dmaengine: sprd: Add Spreadtrum DMA driver")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260727210723.200551F000E9@smtp.kernel.org/
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Based on dmaengine next as merged in next-20261201.
-Compile-tested on next-20261104: arm64, GCC 14.2.0, W=1,
-CONFIG_SPRD_DMA=y and CONFIG_COMPILE_TEST=y.
-Baseline and patched objects built without warnings.
-The code changes are the same as in that build.
-No hardware or runtime test was performed.
+- [Medium] Looking only at this commit: after the revert,
+  bond_set_slave_arr() publishes bond->usable_slaves for…
+- [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
 
- drivers/dma/sprd-dma.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+--
 
-diff --git a/drivers/dma/sprd-dma.c b/drivers/dma/sprd-dma.c
-index 60b3067a009945953b9f971fed34a3e2e628c250..9e485ef0b998ced3a80429ac33100b546423bd1d 100644
---- a/drivers/dma/sprd-dma.c
-+++ b/drivers/dma/sprd-dma.c
-@@ -1222,7 +1222,7 @@ err_register:
- static void sprd_dma_remove(struct platform_device *pdev)
- {
- 	struct sprd_dma_dev *sdev = platform_get_drvdata(pdev);
--	struct sprd_dma_chn *c, *cn;
-+	struct sprd_dma_chn *c;
- 
- 	pm_runtime_get_sync(&pdev->dev);
- 
-@@ -1230,11 +1230,8 @@ static void sprd_dma_remove(struct platform_device *pdev)
- 	if (sdev->irq > 0)
- 		devm_free_irq(&pdev->dev, sdev->irq, sdev);
- 
--	list_for_each_entry_safe(c, cn, &sdev->dma_dev.channels,
--				 vc.chan.device_node) {
--		list_del(&c->vc.chan.device_node);
-+	list_for_each_entry(c, &sdev->dma_dev.channels, vc.chan.device_node)
- 		tasklet_kill(&c->vc.task);
--	}
- 
- 	of_dma_controller_free(pdev->dev.of_node);
- 	dma_async_device_unregister(&sdev->dma_dev);
+Revert "bonding: do not set usable_slaves for broadcast mode"
 
-base-commit: 2e02fb103be058cf8b2fb24112a74a2715e090f0
+This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
+bond->usable_slaves in broadcast mode again. The goal is to let
+bond_miimon_inspect() skip updelay when no slaves are usable. The
+commit message says the follow-up patch, "bonding: update slave array
+on link change for broadcast mode", handles the stale array side.
+
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c75548fa..d6675e87d06b6 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
+>  {
+>  	struct bond_up_slave *usable, *all;
+>  
+> -	all = rtnl_dereference(bond->all_slaves);
+> -	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> -	kfree_rcu(all, rcu);
+> -
+> -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> -		kfree_rcu(usable_slaves, rcu);
+> -		return;
+> -	}
+> -
+>  	usable = rtnl_dereference(bond->usable_slaves);
+>  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
+
+[Severity: Low]
+The changelog identifies the reverted commit and carries Cc: stable,
+but there is no Fixes: trailer. This revert fixes a regression that
+45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
+bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
+no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
+pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
+broadcast mode")?
+
+This matters for more than tidiness. Stable backport tooling uses
+Fixes: to decide which trees need a patch. Patch 2/3 in this series
+carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
+for broadcast mode") and depends on this revert.
+
+Suppose only the follow-up is picked for a tree that already has
+45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
+still there, so usable_slaves stays NULL. The new rebuild calls would
+then not change the ignore_updelay decision at all.
+
+Could the Fixes: tag be added in the next revision?
+
+[Severity: Medium]
+On its own, can this commit leave a stale usable_slaves array in
+broadcast mode?
+
+At this point in the series, broadcast mode rebuilds the array only in
+bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
+rebuilds it for BOND_MODE_XOR:
+
+bond_miimon_link_change() {
+    ...
+	case BOND_MODE_XOR:
+		bond_update_slave_arr(bond, NULL);
+		break;
+    ...
+}
+
+bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
+only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
+
+With miimon and updelay set, bond_enslave() puts a slave that already
+has carrier into BOND_LINK_BACK:
+
+	if (bond->params.updelay) {
+		bond_set_slave_link_state(new_slave,
+					  BOND_LINK_BACK,
+		...
+
+That means the array published at enslave time has count == 0.
+bond_miimon_inspect() then sees this on every later pass:
+
+	if (usable_slaves && usable_slaves->count == 0)
+		ignore_updelay = true;
+
+Wouldn't updelay be ignored permanently here? That is the behaviour
+45fc134bcfad fixed.
+
+It can also go the other way. An array built while slaves were up stays
+non-empty after every link drops. Wouldn't the first slave to recover
+still wait out the full updelay, which is the symptom this revert is
+meant to fix?
+
+The next patch, "bonding: update slave array on link change for
+broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
+to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
+bond_slave_netdev_event() and bond_open().
+
+Both patches carry Cc: stable, but the dependency is only stated in
+prose. Could the revert be squashed into the follow-up, or could the
+follow-up be referenced explicitly for stable? Either way, a bisect or
+a backport of only this commit would not land on the broken
+intermediate state.
+
+>  	kfree_rcu(usable, rcu);
+> +
+> +	all = rtnl_dereference(bond->all_slaves);
+> +	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> +	kfree_rcu(all, rcu);
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bond_broadcast_updelay-v2-0-969e1844f2c4%40kylinos.cn
