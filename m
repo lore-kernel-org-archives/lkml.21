@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302871;
-	b=Pl00cqDBO7ZyZCs8uwNPLzeh4CX1cJr5nY1YRbP7Xdz0ONejOkF8FfrnfjpxSO/d0v4c
-	 T2vO3GeAd97v7YS6YtROUc3k1q05bvYIl1fYUKFqgnqPwhVt3PttVjCUOWoZhWK51m1mK
-	 /P6bl9r+LOrWR4uYkP4OMTozVfHhzj+mcCi7jkDVVk/OJqqaKQk6prtmX+bjHQOSqgye6
-	 Tn4UqLhLXd02PbrEMMo4MXURqk0PjHkuE+U5/rGFRtf1uLy6rOf68cgRLWtTY/4emKh7l
-	 QQv7RZSORZ1uf85ZXPDEgoKPsvfUnZhb5dhywM7VwWpGgH5D0Xf/FQB0XSf3+COu06g==
+	t=1796302870;
+	b=4f7gVri1yog90CxMsIYR1AgQYTCw7cNxyR0M23uueuzLxUfrVr4NDs6NIQEYj6V2ked3
+	 YOfyK92qOAqYVvFUOaX++ei+KbtUc5jglXTxKMb+ISVZOfuZcEugntSVv7uq3wOMQEWYh
+	 XG12jjWJhKiYfv+xx/7+5pXmjikldhh1LNA1l0Xqwx4sHPUzVkKFSvrXYWekbvTSZiXp+
+	 cfNbG2cXQ2vS4K8zUZTbIY+qUUINJv8gGzWNmq+E2KLrPscZQmu5t+Iv24BiAd0xiUW81
+	 t9pSh15CSzD0pW4L4dqiu7MjgRgHuo7jAD2OscsG4WbSnq2y/bhalLEB/xzGnr9yhxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302871;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=E9Js93Qc5K2EGefpcFi0EgKMg8A2ZMYsR4YaNnejUwo=;
-	b=OXWtih+vKiyCkCi86ZB6p73NAu3LZUYAhO1oiq5SQGU0NVyYhrnat5PliHCz20Z06QGX
-	 nh28ZG4/EVSEw2SrmO6dpyQBAthaxh0KhBi6dJIXxsQWNCU0oUsHWyGZK5EuhgSIkQHjp
-	 L7hsezfzNEHXwubj/NZKGsJuCatuVGZkMujOhBg6DJicHQN1Oc+0lEMMuCz7AtfCcvnG8
-	 FUTAYEZAyXKDVTwDF8+Me64USa87uu+m1RCRMi4S+iwZJBCn/d8zmDGPix3XXW5AT4k7B
-	 dCyoxqYDTJbAuL9ZX0yTh/58ZJXOpQfOzMEw6AaZuYFzwatKaTUc7K2A/AHhK+pxjFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0CRlp6060r8uLpDGcAooRDL2rO0rVu0AEHmubuHkYqg=;
+	b=qRmkec4WmNfcdANZOYgYzDOlqn6rG87QceZvVsWmrWqKWEUQXN5PCjsxq/cJrqtEFJ98
+	 J41YhFPLLpwRJmefOX9GdR5ZTeap8YTbutkTug//SuQlEPeU+vCpAHNEo9JduaZhTcUbX
+	 AO6mNgejP4hW6QxFBJTanPfTA4QYiTibclBUI0U7tZ/JmX1y7urfpCqSNw4tpitlHxb+C
+	 WCLLmeOvKkYp1d/ZnY11njiGSScfUTudIL3SYyV6GrXREWbaZ/8brdf0z9n7txC9XvBCS
+	 uqfh7iXPA7gReU8jFG9uKoYEN/gnVDa0Ojqcw9ILUeFUG80Jp5qOnpi5TQBUCCEZ/5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=S24dm2rl;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fNrP2/Z7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890F7606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A90B606A32C;
 	Thu,  3 Dec 2026 13:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890F7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=S24dm2rl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=E9Js93Qc5K2EGefpcFi0EgKMg8A2ZMYsR4YaNnejUwo=; b=S24dm2rlkhEoGkBq+1FyP4kF4A
-	XIIyykcvO/BCWYEyitmjwoIediRtVe0N3JK4gq45k4/kjj9euYQIqDgDktVThjVYJWAucfg/xKZQ/
-	MsCmZ9fgfEWCjM+TiGcPDAsHBf8yF/3OEGJfb95/6R/m2wUxS3nx78wWGDpUy2bI/VHbxX7soX31S
-	EOI7lO/ZCzhqvaKFMz9e47dG92qIDkF6+jTt6Gy/aS5WabtfHOHX+HhUX8fg73Y4LZrJBc46XAtCj
-	uGcAV9f+7dZzKiG7cI2ydxVtbTjOD/52nvlAP8r384U6H0xBx/xrfRNBY038f1W503ySIuV62heJs
-	NWwNt4cg==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:51180 helo=and-HP-Z4..)
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xZ6Qp-0000000BNgk-10vU;
-	Thu, 03 Dec 2026 14:01:02 +0100
-From: Andrej Picej <andrej.picej@norik.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	Teresa Remmet <t.remmet@phytec.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNrP2/Z7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEEC1F000C1;
+	Thu,  3 Dec 2026 13:01:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796302870;
+	bh=0CRlp6060r8uLpDGcAooRDL2rO0rVu0AEHmubuHkYqg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fNrP2/Z7Nq7E+xpn2r2jTdZ6RtB7uzRrTKbsknOXsh/5SNYjcjUd1uR7O5M+DSPQ6
+	 ioH0DH0ePDdIcoH3Oxrm/EPtQaNdxvvSxJ2uvvzzJk+P/kIhzreGHOWzVXadk79A+q
+	 JV/Ckyx1DWe+KiNoRF0rr9tzTcdeiT3adkZ2M7cz/Zebr6iBsUJEHg8uAz+Nw3fUCz
+	 58hG71yMuo04GknXr5xleAJnZqkSk0JIg/PFjkB7W/LWrxy53S5acwalW6d/N3wAor
+	 EOlyzuknD5T4F4AT/f/mENA+PFM425HA0MG/dZUZczIg7oC2mQkDONzTADF/J0fzEH
+	 5ZnkFK8U0Hilw==
+Date: Thu, 3 Dec 2026 14:01:06 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Feng Tang <feng.tang@linux.alibaba.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-Date: Thu,  3 Dec 2026 14:00:49 +0100
-Message-Id: <20261203130049.2041041-1-andrej.picej@norik.com>
-X-Mailer: git-send-email 2.34.1
+	Anju Zheng <zaj01616726@alibaba-inc.com>
+Subject: Re: [PATCH RFC] PCI: Add warning about possible danger for
+ pcie_bus_perf mode
+Message-ID: <axFoEuXBJjulDLya@ryzen>
+References: <20261125155829.77269-1-feng.tang@linux.alibaba.com>
+ <awfwUC5vomjlih2U@ryzen>
+ <aw7W3MxJ1UKdSI6v@U-2FWC9VHC-2323.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,41 +60,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw7W3MxJ1UKdSI6v@U-2FWC9VHC-2323.local>
 
-Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
-suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
-mmc_sdio_suspend() warns and the card stops responding (-110).
+On Tue, Dec 01, 2026 at 10:17:00PM +0800, Feng Tang wrote:
+> On Thu, Nov 26, 2026 at 09:39:44AM +0100, Niklas Cassel wrote:
+> > On Wed, Nov 25, 2026 at 11:58:29PM +0800, Feng Tang wrote:
+> > > During stability test, there was a bug that running 'mount' on a type
+> > > of commercial NVME disk failed on an arm64 server and raised PCIe RAS
+> > > error and panic the kernel later, when using "pci=pcie_bus_perf" kernel
+> > > cmdline parameter.
+> > > 
+> > > The NVME device has MPS(Max Payload Size) capability of 256 bytes while
+> > > its corresponding root port is capable of 512 bytes. When enabling
+> > > PCIE_BUS_PERFORMANCE mode, its MPS and MRRS(Max Read Request Size) are
+> > > both set to 256, while the root port's are both set to 512. But the
+> > > NVME device doesn't comply with PCIe spec (v6.3), Section 7.5.3.4:
+> > 
+> > I assume that you are using pcie_bus_perf rather than the default strategy,
+> > because with the default strategy never raises the Root Port above what
+> > firmware programmed, which may be only 128 bytes.
+> > 
+> > pcie_bus_perf gives a Root Port its own maximum MPS without looking at
+> > the devices below it, and relies on MRRS to keep Completions within the
+> > endpoint's MPS, so a device that ignores its MRRS gets Completions
+> > larger than its MPS.
+> > 
+> > My series [1] avoids this without pcie_bus_perf: with the default strategy,
+> > it sets each Root Port hierarchy to the largest MPS that all of its devices
+> > support, i.e. 256 bytes for both your Root Port and the NVMe. Since a
+> > Function must not generate TLPs larger than its own Max_Payload_Size, the
+> > Root Port then returns Completions of at most 256 bytes, even for the
+> > 512-byte reads your NVMe issues. The NVMe also gets the same 256-byte
+> > payloads as with pcie_bus_perf, so nothing is lost by dropping it: the Root
+> > Port's 512 bytes don't help a link whose only device supports 256.
+> > 
+> > Would you be able to test the series on that server, without
+> > pci=pcie_bus_perf?
+> > 
+> > [1] https://lore.kernel.org/linux-pci/20261020122854.1500883-5-cassel@kernel.org/
+> 
+> Hi Niklas,
+> 
+> I tested your series with this NVMe device, it worked fine without
+> 'pci=pcie_bus_perf', and also triggered the "Malformed TLP" error
+> with the parameter, same as the mainline kernel. 
 
-Add keep-power-in-suspend to usdhc1.
+Thank you for testing!
 
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
----
- arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts | 1 +
- 1 file changed, 1 insertion(+)
+I assume that you mean that it triggered the error even with my series,
+if you supplied 'pci=pcie_bus_perf' ?
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-index 6043e7d16306..e3e99485fae3 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-@@ -304,6 +304,7 @@ &usdhc1 {
- 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
- 	assigned-clock-rates = <200000000>;
- 	bus-width = <4>;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	non-removable;
- 	no-1-8-v;
--- 
-2.34.1
+That is expected, since my series only changes the default strategy for
+MPS and MRRS configuration.
 
+So your quirk should be accepted regardless, since it can be backported
+and is needed when using strategies other than the default.
+
+
+Kind regards,
+Niklas
