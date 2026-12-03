@@ -1,49 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306172;
-	b=lH1j3i3khxq5rV48yRYCwBdkkXqVJpAyBHmqE0ciV81+ArFFG70nb8I4C6Nk9KyIhQiJ
-	 DY86J5AHS9unt9A4ZUduf1nSY2dv2qfRANAZSi7pwcmcIcrmtseSAV2aDoJb3Ik0iq6Cy
-	 EG5RHJX1EdTXPInLsdcMKP50uBEuHUL8dPalME2U27iUg6fTqhPGxv0iOGGaGfMRCxhbH
-	 AY9xslQqbumPXoLMzVnbT/D3+chO/tcEbg6cH//LXtX9tGHcugcntM8JRRTFLkWlhb//R
-	 NdIfM22deoBbVDtyqUPDxQegNDkjw2HoVLKgtF/4OF8PD6DmU3N8WxRxkiY4UN/FkXw==
+	t=1796306188;
+	b=EMsir5HcXUzuYYaqnLPGgdNr3odj1fLO9JUuwq3k/+7AyQUBZDpktNtGPKkh8539Yx0J
+	 5/UUqogcvvrvvxV52eErmXkMo1EJd3FWNMHvR0s4RM4c7D6k9QSECGA0At9zcs6CbabbW
+	 pPkL1UzGE1H0VSUfx0+nPrBpcsyO5wEZhzGE4dPY3UYf2wP6F+o0XT+vWfXyKdWCbX8mP
+	 i7aws0pceRcadQLXhD2iYa0/72+ylfVpvuTxYGPJYuxFP12gE4dzNd9tK5LsGAKBDv7ce
+	 Knj8pUAQbZu3Zhqaug/BkqYpydOlMdDfvF8NSchfI5nqAx34k/n+l8hUrONw5Q1FN6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306172;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Ch9btgGR+zqxLCbMl5L4LoVgSWxBmuAnLEaxG1JCgbQ=;
-	b=fGRkCZvPD6CIRspyaJ5+GQZiEh3/YI7D9fcuRKubvraOsAVBpeQ/sS9bXMk92lM5N5hG
-	 4FEpMxxlUmbTlPc0OAa4pQRdn/Rk/kvGVBM3O/Wy0z6CvZ8J8J4D6YI0Th0MfuzHjxWxa
-	 cEfaAzx/4dnmBtZIk8s2jyMCUszfaW+uRn6r/U+KKaeFkWMbY3aCGMj2jTSNUHXTDOlwB
-	 z/9E8NCqmsb7k62Pkf1M6/hU47qnNNwhJTHH/2U7UdxK+vSgLSMQjObBIafZKOmYxAYFQ
-	 2aoePv0pcYnHPC0WNhgsvxJOYHauF6UHt6vWjPFsqvfMiEoNWDlJbYcgk2riXbKrzYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wY+cVPhkd+8ku1/q5wSOwLSdgTc9jxisiih1/dyJ50U=;
+	b=4HEOcyuiAcHMpBVsQiYh0F9DI0mzwoXX+C97E9GO3NI/IR78Ja7TLrsqEMTmPX01JLX7
+	 yx0RwvjPIJXJRzU0XTM8MiCnVTeV4J3MqBdvTU5fO9tpEiQXi47G2mSGkyHpDLVMocrdW
+	 0lElfLKRCHnjEptpkRLfsU4yTPw67+Tq8H8VdEQvnqXa+DeZtPVNyoEnm34OQPWjbV/hk
+	 4hdDtCo+75Xmpqbg5i71WJFuVm596iORLA32BWlnpayPIeNM5mxVCVrk7ZHwNfX2TG/4o
+	 ooHclxXtENxiAR8AakfGoY2sbi7jXwAnmYj54SMhmcE4GllzwzXYAbxSKN9IGDfhqtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3292606A33B;
-	Thu,  3 Dec 2026 13:56:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3292606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fyleBXPC;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08969606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08969606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A70D41477;
-	Thu,  3 Dec 2026 05:56:07 -0800 (PST)
-Received: from [10.164.19.62] (unknown [10.164.19.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8086A3F7D8;
-	Thu,  3 Dec 2026 05:55:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796306170; bh=ZR1u/Hwqo13TRHCguYl7U0WO7eWBgUEKIc8+lTsfyl4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=uDfjz5+ODkO5acKnpXujwQlizR2EBDz0qdND36w3PXIf7vpbhlJ+kWZS9MJ6mSWMr
-	 RLjR8U1hnHHJmHwFJMnKlg7EpGENifVcn9ppiijm9HUIPbnEe+3/tqxP1RefwzYCad
-	 3MPNhG4RqBai3GFK0/9u6mon5ABNmV7WrY1pqia0=
-Message-ID: <cf57ebc4-25f8-4532-9b2b-853630c289e6@arm.com>
-Date: Thu, 3 Dec 2026 19:25:47 +0530
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fyleBXPC
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce104b9bc90so1496662a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:56:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796306187; x=1796910987; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wY+cVPhkd+8ku1/q5wSOwLSdgTc9jxisiih1/dyJ50U=;
+        b=fyleBXPC1CZyjt/+ynL5Bu1sWjD9YXuAo0EDYQgmCYqT6rFWRWu3iKR5SVV2JXQpNU
+         xa4fulQLxsZ87neFdY/tEO+lMT8eNE0P/jks9C21h84cKGG+ejBYjz2CpOS8Y1x9y7hL
+         hSTSPHqGbl9zPBas3wcoxLfh8MWXWcMYIqoMGzayKx4fi1ikqcTP/CQlcqiyU9kj1aEO
+         CJyjdvEn5wQIoLy7hEQY9SwvsgaCQJLuZU3nbhoXnnlKRfRlSEsL1b6iW3hpmZ+ES6E9
+         CVmOB4v3HZowte/0XxGr3liC/xZB1yQUb31AxMGjTTiA0MOdZVawAwMZ3jUCgJmxwJlG
+         tDCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796306187; x=1796910987;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=wY+cVPhkd+8ku1/q5wSOwLSdgTc9jxisiih1/dyJ50U=;
+        b=HFw0a8X/Yf7Bxo5mnTAJV5P2rST1RwyoCxZXKyWB1hpr2qxNg/bIybV4Bh/Z6kTjis
+         43lRaRE+AKpLi6XWFbKfhPiG2I8kuNwGT3736DQWqf1QWHFagU/kReKYZn7WvxabInq4
+         KZl3f8KeBki0koMqqU2lYtdTcNv64PlIsTbkB84FkDlofSUok6OTjJO0ZZOm2jBSAiSY
+         Px+U7/9/t+dCxrhF3w6YBHGVOdC/mqBTWcWZ4XULteayc1CEieQV8TM/q9AmRM3XjAYq
+         gWe2k0Msv3wg0lcrQ2AOv7bFA+DB3m2fGq70Q8JMkVkprqzg/otCfb+HBqk4lqm9g9lA
+         yWLA==
+X-Forwarded-Encrypted: i=1; AL+hErGP4SUU6k6/YWxLZLu+MHMpMVLhLCSMhxcpHHtczcGj06LT0qHxKTzo8+n9xDHniM/KCWxq32prObrVXPk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oYgaYfq3SmdH46loC1fpPHqK/pGo8S9VGO7W5YGcDqXUypMNf
+	W616x3QYwBbvis6QxJbXZ+DTHri0ZqCZqzOuMvvlbRIGRhtTkKIbQZIa/BmEW8m0EXg=
+X-Gm-Gg: AZFdTZfxevdWVGjs8nQ+Pa90igWbTMIzpklgA4Pz+hNSmsVunrXFyOEvyLZwzUi8Y6I
+	WJUWXX0fVPMLny7ll+K2oKWIgEcJrWAH4cwZ5i+TtcM4ec6WW1CqCoARhPe5dKPP/FfFIW1PcjY
+	Ru0jpNkhwNlLPUk5wl0w+dDKTrGBsAiGiakDjWoS7tB901x3B0PRhE4WY1/N8YDJfQtvwGoR7rm
+	yurmYnuhoIoE0GFhVQTbUbpHvMv+9ECeWvXrsvd7dYsIER6jVi66G3tmTIs79IcNekeDwED6Zal
+	LXwhhPnz8hyXyQJVrxl5NBHE5jYdCsSt5n1CExwUIjQH/xhAl9v8Z3cekakIfmpXr7byclSYF08
+	Wp6ytGnRjzt2cVTyGuvFNDC1jLsWCqDWgdZLejBQCo9si5xHKLNdwgbBiQ0CNSvmxUFqVkFFDjv
+	tZLp7AW8tX8M/GDAEYuco4fl1f4v2SR4+lZhd6/KrbQbP8OEFCqhng/MH7r+PodB713yjD7Iq82
+	HCD4lincL1ysybKi3AAK8gjeh1B0yZpx4W6tH1XEcg21HAtJkFN3FdOoE25u0USkIuvpF95exmI
+	daxAtLc+gjCWqM5jeVY+kE46G2rTUtBxS/3hovULBoOBsV/KjTC+Wf+IUDLW7eS/yXCO
+X-Received: by 2002:a05:6a21:328b:b0:40d:5157:feda with SMTP id adf61e73a8af0-40d515808e1mr19546426637.3.1796306187148;
+        Thu, 03 Dec 2026 05:56:27 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm23807023b3a.32.2026.12.03.05.56.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 05:56:26 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	dennis@kernel.org,
+	tj@kernel.org,
+	cl@gentwo.org,
+	oleg@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bjorn@kernel.org,
+	pulehui@huawei.com,
+	puranjay@kernel.org,
+	broonie@kernel.org,
+	cuiyunhui@bytedance.com,
+	dave@stgolabs.net,
+	david.laight.linux@gmail.com,
+	jszhang@kernel.org,
+	tglx@kernel.org,
+	conor.dooley@microchip.com,
+	thuth@redhat.com,
+	ajones@ventanamicro.com,
+	ben.dooks@codethink.co.uk,
+	rkrcmar@ventanamicro.com,
+	samuel.holland@sifive.com,
+	zong.li@sifive.com,
+	debug@rivosinc.com,
+	seanwascoding@gmail.com,
+	andybnac@gmail.com,
+	menglong8.dong@gmail.com,
+	cyrilbur@tenstorrent.com,
+	wangruikang@iscas.ac.cn,
+	atishp@rivosinc.com,
+	apatel@ventanamicro.com,
+	arnd@arndb.de,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	qingfang.deng@siflower.com.cn,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH v11 04/10] riscv: implement preemptible this_cpu read and write operations
+Date: Thu,  3 Dec 2026 21:53:22 +0800
+Message-Id: <20261203135328.32990-5-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,108 +149,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Apply the recoverable per-CPU address handling to read and write
+operations so they can remain preemptible across CPU migration.
+This avoids the preemption or interrupt masking required by the
+generic fallbacks.
 
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ arch/riscv/include/asm/percpu.h | 66 +++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
-> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
-> the rest of the range. Consequently, the exit of the task can be delayed
-> for a while for a large range.
-> 
-> Let's fix it by checking for a fatal signal before each PMD, simply
-> breaking out of the loop. User space will never see the return value,
-> so no need to return -EINTR.
-> 
-> This has low urgency, as it only delays the exit of the task. No need to
-> CC stable.
-> 
-> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-
-
->  mm/khugepaged.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index 091e4136ba037..0495fb1a9e31c 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-> @@ -4,6 +4,7 @@
->  #include <linux/mm.h>
->  #include <linux/sched.h>
->  #include <linux/sched/mm.h>
-> +#include <linux/sched/signal.h>
->  #include <linux/mmu_notifier.h>
->  #include <linux/rmap.h>
->  #include <linux/swap.h>
-> @@ -3372,6 +3373,9 @@ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
->  	for (addr = hstart; addr < hend; addr += HPAGE_PMD_SIZE) {
->  		enum scan_result result = SCAN_FAIL;
->  
-> +		if (fatal_signal_pending(current))
-> +			break;
-> +
->  		if (mmap_unlocked) {
->  			cond_resched();
->  			mmap_read_lock(mm);
-> 
-
+diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+index a5ceedc934b54..cd88618889494 100644
+--- a/arch/riscv/include/asm/percpu.h
++++ b/arch/riscv/include/asm/percpu.h
+@@ -176,7 +176,73 @@ __percpu_##name##_amo_case_##sz(void __percpu *pcp, unsigned long val)	\
+ 	(TYPEOF_UNQUAL(*__pcp_ptr))op(__pcp_ptr, ##args);		\
+ })
+ 
++#define PERCPU_RW_OPS(load, store, sz)					\
++static __always_inline unsigned long					\
++__percpu_read_##sz(const void __percpu *pcp)				\
++{									\
++	__PCPU_OP_CONTEXT();						\
++	unsigned long val;						\
++									\
++	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
++		load " %[val], 0(%[addr])\n"				\
++		__PCPU_GPRS_END("%[gprs]")				\
++		: [gprs] "=m" (__ti->pcpu_gprs),			\
++		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
++		  [val] "=&r" (val)					\
++		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
++		  [pcp] "r" (pcp)					\
++		: "memory");						\
++									\
++	return (u##sz)val;						\
++}									\
++									\
++static __always_inline void __percpu_write_##sz(void __percpu *pcp,	\
++				       unsigned long val)		\
++{									\
++	__PCPU_OP_CONTEXT();						\
++									\
++	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
++		store " %[val], 0(%[addr])\n"				\
++		__PCPU_GPRS_END("%[gprs]")				\
++		: [gprs] "=m" (__ti->pcpu_gprs),			\
++		  [off] "=&r" (__off), [addr] "=&r" (__addr)		\
++		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
++		  [pcp] "r" (pcp), [val] "r" ((u##sz)val)		\
++		: "memory");						\
++}
++
++PERCPU_RW_OPS("lbu", "sb", 8)
++PERCPU_RW_OPS("lhu", "sh", 16)
++
++#ifdef CONFIG_64BIT
++PERCPU_RW_OPS("lwu", "sw", 32)
++PERCPU_RW_OPS("ld", "sd", 64)
++#else
++PERCPU_RW_OPS("lw", "sw", 32)
++#endif
++
++#define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
++#define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
++#define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
++
++#ifdef CONFIG_64BIT
++#define this_cpu_read_8(pcp)	_pcp_wrap_return(__percpu_read_64, pcp)
++#endif
++
++#define this_cpu_write_1(pcp, val)					\
++	_pcp_wrap(__percpu_write_8, pcp, (unsigned long)(val))
++#define this_cpu_write_2(pcp, val)					\
++	_pcp_wrap(__percpu_write_16, pcp, (unsigned long)(val))
++#define this_cpu_write_4(pcp, val)					\
++	_pcp_wrap(__percpu_write_32, pcp, (unsigned long)(val))
++
++#ifdef CONFIG_64BIT
++#define this_cpu_write_8(pcp, val)					\
++	_pcp_wrap(__percpu_write_64, pcp, (unsigned long)(val))
++#endif
++
+ #undef __PERCPU_AMO
++#undef PERCPU_RW_OPS
+ #undef __PERCPU_AMO_OP_CASE
+ #undef __PCPU_AMO_OPTION
+ #undef __PCPU_AMO_OPTION_END
