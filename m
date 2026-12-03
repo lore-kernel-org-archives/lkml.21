@@ -1,48 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302846;
-	b=1GTTFY/X2Ue9Fg0DWd3NoXrTJTTjDjRdj1vaoMiHHHzoDJBrXx8/y+4y0FLbBCpwUIlx
-	 dUYlOEqCBTAANmWkFUmnNME2D3U6L38dtbLhTjjtQg1Hkv0dQ/qCMi8CzffAxr6iHIJk6
-	 QWGmQ70rjLK5dXA9dqDmx75K8kH8GnVd1d1J9hFLmKDPoDOJZ6AMtPJiuzBPQee5uvB05
-	 lolJP6a4a0XO9J0bKR+X6V+uqO1jEMYaXEsePsiLC/iry3vwwSZh93mwtCw1dbfrg0qoX
-	 R8BQQzkIT8mLUCnbucydcTwmr40bu20SlZlDMEnPuExDLAwZJLL2H7qxFUretAp4WdQ==
+	t=1796302871;
+	b=Pl00cqDBO7ZyZCs8uwNPLzeh4CX1cJr5nY1YRbP7Xdz0ONejOkF8FfrnfjpxSO/d0v4c
+	 T2vO3GeAd97v7YS6YtROUc3k1q05bvYIl1fYUKFqgnqPwhVt3PttVjCUOWoZhWK51m1mK
+	 /P6bl9r+LOrWR4uYkP4OMTozVfHhzj+mcCi7jkDVVk/OJqqaKQk6prtmX+bjHQOSqgye6
+	 Tn4UqLhLXd02PbrEMMo4MXURqk0PjHkuE+U5/rGFRtf1uLy6rOf68cgRLWtTY/4emKh7l
+	 QQv7RZSORZ1uf85ZXPDEgoKPsvfUnZhb5dhywM7VwWpGgH5D0Xf/FQB0XSf3+COu06g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302846;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=S7qJH1JhKaNolYS2nx5fJQPCHh6pF5oeZbeK17JaXzI=;
-	b=UGvXYCZkiYPfRvzgGhmKuNoeH+68qGeJP/1MG1+2TlPR/3Y1indisg5WtRNBHOAsj/HG
-	 eJNFWlKHrU9bK76sk0i+Q/WPZPG1pcx4NOVIURDCD190Nhxk2MxoLs8/A3Kf7t4cDRe1K
-	 RPT1xdL84vl3Q2EIKE6MpEX6iNrmBvj0i+qFFbrSqIx9dUaceSuFZHRrJ5pioxkDt4Qp0
-	 3RxM7MzD2FpN5ceKK2U4hzP3KImEGSCghm38+ZQSlVVy8WKtDEWrWNY/4B1BP9WBeKisf
-	 xMIBA1ljGU9PsIZNt3AIq/FNfxy31fcvnXD+EZLhfDbRduFTr/CnUDG+W3xi+CFVZ7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302871;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=E9Js93Qc5K2EGefpcFi0EgKMg8A2ZMYsR4YaNnejUwo=;
+	b=OXWtih+vKiyCkCi86ZB6p73NAu3LZUYAhO1oiq5SQGU0NVyYhrnat5PliHCz20Z06QGX
+	 nh28ZG4/EVSEw2SrmO6dpyQBAthaxh0KhBi6dJIXxsQWNCU0oUsHWyGZK5EuhgSIkQHjp
+	 L7hsezfzNEHXwubj/NZKGsJuCatuVGZkMujOhBg6DJicHQN1Oc+0lEMMuCz7AtfCcvnG8
+	 FUTAYEZAyXKDVTwDF8+Me64USa87uu+m1RCRMi4S+iwZJBCn/d8zmDGPix3XXW5AT4k7B
+	 dCyoxqYDTJbAuL9ZX0yTh/58ZJXOpQfOzMEw6AaZuYFzwatKaTUc7K2A/AHhK+pxjFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDzyzqdB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=norik.com;
+	spf=pass smtp.mailfrom=norik.com;
+	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=S24dm2rl;
+	arc=none smtp.remote-ip=46.19.12.180
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4A4606A33C;
-	Thu,  3 Dec 2026 13:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890F7606A32F;
+	Thu,  3 Dec 2026 13:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890F7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDzyzqdB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EF51F00898;
-	Thu,  3 Dec 2026 13:00:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796302845;
-	bh=S7qJH1JhKaNolYS2nx5fJQPCHh6pF5oeZbeK17JaXzI=;
-	h=From:Date:Subject:To:Cc;
-	b=fDzyzqdBIGtrIyJ2pT/Dv4o6f3Q0qoOZJ842wdIOR/3Qk9F7CEGSJVcYfZYwvkwal
-	 Ub9RGHhoYIsU9rtHpVdneKQByvNq9RBRtzuBiVu8KFD80upPUflUWZOR18nzvBbEEO
-	 dPS4CBArfCiuzxgsEM/tEK8Tsh6E31bc73em7a5HEsAiv5JqCUVZLOizma5mQysqyf
-	 FomLDiW0R5m0syuXOEsYr8H54BBQ8y3oxZULHRCp2itabCArhlhMEGilqdiCI36XoT
-	 7Fq+QaWJ4eC8D8AePmCOfd5tAww1BRPfVe/Mdi3khYWOe1TbtFBuLSeIhiEyUtJtrH
-	 0nEK885qX/gWw==
-From: Yixun Lan <dlan@kernel.org>
-Date: Thu, 03 Dec 2026 13:00:37 +0000
-Subject: [PATCH v6] riscv: dts: spacemit: k3: Add UFS support
+	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=S24dm2rl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=E9Js93Qc5K2EGefpcFi0EgKMg8A2ZMYsR4YaNnejUwo=; b=S24dm2rlkhEoGkBq+1FyP4kF4A
+	XIIyykcvO/BCWYEyitmjwoIediRtVe0N3JK4gq45k4/kjj9euYQIqDgDktVThjVYJWAucfg/xKZQ/
+	MsCmZ9fgfEWCjM+TiGcPDAsHBf8yF/3OEGJfb95/6R/m2wUxS3nx78wWGDpUy2bI/VHbxX7soX31S
+	EOI7lO/ZCzhqvaKFMz9e47dG92qIDkF6+jTt6Gy/aS5WabtfHOHX+HhUX8fg73Y4LZrJBc46XAtCj
+	uGcAV9f+7dZzKiG7cI2ydxVtbTjOD/52nvlAP8r384U6H0xBx/xrfRNBY038f1W503ySIuV62heJs
+	NWwNt4cg==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:51180 helo=and-HP-Z4..)
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xZ6Qp-0000000BNgk-10vU;
+	Thu, 03 Dec 2026 14:01:02 +0100
+From: Andrej Picej <andrej.picej@norik.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Teresa Remmet <t.remmet@phytec.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Andrej Picej <andrej.picej@norik.com>
+Subject: [PATCH] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
+Date: Thu,  3 Dec 2026 14:00:49 +0100
+Message-Id: <20261203130049.2041041-1-andrej.picej@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,127 +81,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5EQBBA0atIrVXSuocwV5FZNFUoEiZdTCTi7
- tNYvsX/BygHYYV3ckDgn6gsc0SRJtAOfu4ZhaLBGltk1jg0JU4Ot07REyGtihVnOZkX2cp5iN0
- 3cCf7/aw/j3VrRm7XawTn+QcEVltodQAAAA==
-X-Change-ID: 20261203-08-k3-ufs-add-dts-9e15d04d293a
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Sandie Cao <sandie.cao@deepcomputing.io>, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2910; i=dlan@kernel.org;
- h=from:subject:message-id; bh=zeEyRcMmRPCFNq66eFS1VSLYmAKciv3y4sEhjDyNTUw=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrEWf2v9lnr2hJLJXVimn+UQcXtxSF3v/yNsIFI
- yvjBYhufPyJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxFn9hsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+0cXA/9F2OxVykwKpYcEF+gIeUzHzQEqb/g6F9Q0szhEDKe9EppCYMH7D2wF
- tt4PqpS1eA5LlRWYuhfbbF+MP0Ciq5UO5k+G5o2eQgLThiDz2BWOamOgFeOx9mHfZalZdW3t38C
- mtju5XSMn7IX5qPwXP73xjWgqO1OmGnJvrhzPMDjyIDmBZqCPE8n7OTnd+b+xMqZanLZJ9xWleO
- 6z3zZX/MB7SWPRCtKnNC9t4TD17GnCMH6j2SKOMIsoeSs2ydGLIvlA+QoND1/HrH2w1V/i/pktj
- nSxzs2ccOEvIVUSIu7ADwrqMc+YLVP7nlnCWFntFbxZA8GZAlGi8kM9meaisw5XyfIXOscInCPi
- S8edVw0EElN9VGUxVsk43BqIrCneoD55Z0ESeJmcUjSBAo1gA367SnkQSnKH1VMgH0Y+rvlRo3K
- GiuJu/oM7FQoWy+zzJDm2KofglZMhdAcgzhVyy1BpwX4LTQ1B0dLs8A22FZnQAixZ6k4HUVXra4
- ChpiuyuyuyeUxSPf8aE6qLujTRk0ade/6kvVxueGCi6veY5rxFZAm43XX6FVRzgDlJC1PEJA4X8
- vy4e9lRAF9p3peOeLBDjNcYxlMnBrYCqhL4JamxYeXP/m0bJPOdOkr1JX/Tuaq/FwGOhg0Uqy+q
- d6g8uoBXGeqsJwhVr8LHKG0sDofnHo=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-Add UFS Host Controller support for SpacemiT K3 SoC, and enable
-it both on Pico-ITX and CoM260-IFX boards.
+Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
+suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
+mmc_sdio_suspend() warns and the card stops responding (-110).
 
-Signed-off-by: Yixun Lan <dlan@kernel.org>
+Add keep-power-in-suspend to usdhc1.
+
+Signed-off-by: Andrej Picej <andrej.picej@norik.com>
 ---
-Just send out the dts part of UFS driver, it would be easy for people
-to pick and test. I've only enabled for Pico-ITX and Com260 board,
-leave other boards for the owner to test and report back.
+ arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
-This patch depend on UFS driver [1] which still pending for merge.
-
-Link: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org [1]
----
-Changes in v6:
-- rename clock to 'ref_clk'
-- Link to v5: https://lore.kernel.org/all/20260916-08-k3-ufs-support-v5-3-1f5d71f1027d@kernel.org/
----
- arch/riscv/boot/dts/spacemit/k3-com260.dtsi  |  4 ++++
- arch/riscv/boot/dts/spacemit/k3-pico-itx.dts |  4 ++++
- arch/riscv/boot/dts/spacemit/k3.dtsi         | 22 ++++++++++++++++++++++
- 3 files changed, 30 insertions(+)
-
-diff --git a/arch/riscv/boot/dts/spacemit/k3-com260.dtsi b/arch/riscv/boot/dts/spacemit/k3-com260.dtsi
-index 598a53461afc..10fdad55c9a7 100644
---- a/arch/riscv/boot/dts/spacemit/k3-com260.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-com260.dtsi
-@@ -257,3 +257,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_0_cfg>;
- 	status = "okay";
- };
-+
-+&ufshc {
-+	status = "okay";
-+};
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-index a74e76ee75e4..a79c61b88093 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-+++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-@@ -321,6 +321,10 @@ &uart0 {
- 	status = "okay";
- };
- 
-+&ufshc {
-+	status = "okay";
-+};
-+
- &usb2_host {
- 	#address-cells = <1>;
- 	#size-cells = <0>;
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8c..a2c1cf69eeee 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -570,6 +570,28 @@ usb2_phy: phy@c0a20000 {
- 			status = "disabled";
- 		};
- 
-+		ufshc: ufshc@c0e00000 {
-+			compatible = "spacemit,k3-ufshc";
-+			reg = <0x0 0xc0e00000 0x0 0x40000>;
-+			clocks = <&syscon_apmu CLK_APMU_UFS_ACLK>,
-+				 <&syscon_apmu CLK_APMU_UFS_REFCLK>;
-+			clock-names = "axi", "ref_clk";
-+			resets = <&syscon_apmu RESET_APMU_UFS_ACLK>;
-+			interrupts = <135 IRQ_TYPE_LEVEL_HIGH>;
-+			lanes-per-direction = <2>;
-+			operating-points-v2 = <&ufs_opp_table>;
-+			status = "disabled";
-+
-+			ufs_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-1 {
-+					opp-hz = /bits/ 64 <491520000>,
-+						 /bits/ 64 <19200000>;
-+				};
-+			};
-+		};
-+
- 		eth0: ethernet@cac80000 {
- 			compatible = "spacemit,k3-dwmac", "snps,dwmac-5.40a";
- 			reg = <0x0 0xcac80000 0x0 0x2000>;
-
----
-base-commit: 0bb077931e079d8061e33df94909fd5dd5967ad6
-change-id: 20261203-08-k3-ufs-add-dts-9e15d04d293a
-
-Best regards,
---  
-Yixun Lan <dlan@kernel.org>
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+index 6043e7d16306..e3e99485fae3 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
++++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+@@ -304,6 +304,7 @@ &usdhc1 {
+ 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
+ 	assigned-clock-rates = <200000000>;
+ 	bus-width = <4>;
++	keep-power-in-suspend;
+ 	mmc-pwrseq = <&usdhc1_pwrseq>;
+ 	non-removable;
+ 	no-1-8-v;
+-- 
+2.34.1
 
