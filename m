@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315712;
-	b=DwaJdw7gUmqxwCW3EEBVD41gvEg+8y3DBp9ImZ9YeRUmM7IBTmAA90hDrgdjkw6ARkec
-	 avP8knT0odjYgEB1vTLfjHMCRZysLn0EedfjsS/bCm9nHL9FRXTG+rsbGRMIHNNk+cu63
-	 fdFzwrKAgL9UKjM+dkw9ujsl1ZlVbIMXrOJr3PgktDLKmWzGqjwnY5flW5w0ahaUWDduK
-	 qUuHkBnUKe/N3RCpC6sty+33lNeo5GhU0D2cIcSY9Jjqx6LoscztWTC4wYDb/a0gXKms3
-	 Ltv8EXz5+qBDA9GxZS68Qi4Z5vUDqd1BvJxjzkw6rX6YmnIGz8ByPOnDbtkbr/NEKhw==
+	t=1796315720;
+	b=ncImRHrdEEkQkj834N9PjwhZF3sXH9WaUAqsyqSHTq9DoFVpFD50cWBb0wjIOihecJVe
+	 oYSWTJ1jWeSPt2i4Pwauu5/8BK3I45+I414pPxA8bVuq3WD7yQIPvnnAKd64noJZjVfSX
+	 U33QwYldKyzMIBbVx56DJv8Dgq67WwbcHbVeX95+/ApMuHm02QBWW6V8sa+Ilv/9FTgAv
+	 jMid3qDoHGli8GSGDzlkolSD3wpJSY6iyng1Hi6jNP+e2h1MxWt/cgyLGI65qIHLB0uD9
+	 JMYr2ldX2JcbBa1Qa2ssWZW9DD9fgWQ9cvGnYm2eUyZuFfYaRhZt43kiszWoT3vlQ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315712;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=EdW3nRzMBj495pypdd+UtQxB9gfc0dat0oaBdr7VZBY=;
-	b=K13ceVJXxEqzHSn32ie8hu+CfH2U4hMowwVa1T3qX9BVZgrqM3+10RjGwBzRhpy6y4YP
-	 GerIvlsh4MljEhIDpoRPtXbVvL4P3WmqKOSgOqlBXMNtGBg3Pvxad59J/PTmBLHWHNvJG
-	 b1VBNW1/f8JvSaUCiqv+XxWl7ieKkVnvALDU3rZnW1A656WREQt6kDIKXvLI9zH1AMM10
-	 90dDbll/nEfvW1DzQtgqe7j9J3PWN7Tlc5LAGQXsao3dDbYIEmzu56y6pVyaP5TqwEJJ6
-	 ySuIwiw3Zr5wWk43ff3Kd+qwa+PpGg9DwYFHNLCb8oTPvu3r/9wK5/B2/nKFzM+J9bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315720;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=;
+	b=EzYUVXOoAdH9N0PlQdjfEQ9TPSTZKWGSCGtFfEES2RnfXV/vqzpePjnF+y6P9FtEHToC
+	 r8it6YPD/Jnyp/H1q7C3TuhnA0BPpotjMXTIGFNQpTxoNFRB0WHl8/1+WpxrbIa4dxKRV
+	 7s2pm0Dx8/rDa+ozFyC42PzhuAy48ws2LHoqSQpXscBa7JOu+f8LW0eXRQPYRbf0qoqSh
+	 eaXnEiQbEYRkBiWZh3PFuTtezE1bpAjVyj/TIGJ3MwcTlG4tHmXz0ibhDDDg0+eCkCwRs
+	 QKYazs88hb5aJUEY0iAaMDUls9miuHMY/MC7FrSAXpWkSvPDSiQGPi8+GFUnBrtRtWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KN1Ge6es;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F234606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F234606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2779606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2779606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KN1Ge6es
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso5136196c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:35:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315712; x=1796920512; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EdW3nRzMBj495pypdd+UtQxB9gfc0dat0oaBdr7VZBY=;
-        b=KN1Ge6es2c3h4aQRdaRomxcgLyE4NAXRqdJ3+OZ3BdktJgZ7R6a2fUvutwTxFFza54
-         HoHTje+EU9f0wkaZ7b4UrsFu3trVoUHubI5rf8BGm5YwdQ1NZh2QtNLzHscmslUFeWTy
-         jjfS4MtcHFhS5DjYar0Xfg3YJcVgN7zKR69ykf1E1EtnT/flC0lkakEnJmTcHWQCY/wz
-         ueM1cIfS4idKFXkowcMLjeeEDLkbX8x9KMrwvB/hZ6Jbop5J+Y9y8N0Jfo2VUcKAGghZ
-         ntEXKXjVBgTaemd5ViarSF/X6D5A3JkcpMaAd4J8m+7e3q7AukL5FCZOXloQZ6yKEHL7
-         3v7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315712; x=1796920512;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EdW3nRzMBj495pypdd+UtQxB9gfc0dat0oaBdr7VZBY=;
-        b=XhDFg2G97sqgxDkWx8l1IydiiPwGKVlNSOnQivPuABnHyA6D9EmZscjd6a5MOfUAjh
-         8lOI4tGUzcmPlYzOCS7ehkbcQ4mBH0dwxvBSecDr+V5hO+mK86splLNRMEPH0JhCsYV4
-         OYt6jPIbwzJ4eQTOGvgMCKoORFubu4cYR0AuvBz1Ypl46NeVsXRWvAHx4osPC94pld8n
-         TcQxh/XV1nK9RNOWO6okubRQdAo7IbQUjwqNvstbCCDuwD3ezqINTIKZteb1YQ62cC6Y
-         dcS3kiBjPJlw2NVrQfX+h7vSsMFnTn0uoPMocXcjNwC8X+vS6dhyRxDu9lu8GsclvZe6
-         LE3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFfn1lEVzYXPI0Qzz1GlshtxcJ7WjFu5CsBLH1bZiJAiKQmHqCPjjh8jBljUy5LLBF5DoqGo8d+7VqK/7o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KOiYPlHjJe+jWLvxqGVSyzaQXc+qFN2+V0TI6Dhlde8z1I1hI
-	TEEPnCN/OU0dpIeDAvDR9R30QwV4y9I5acjLq1VtmtyOqdVawsV50mGvErdRYA==
-X-Gm-Gg: AZFdTZc3f5WJXwR0BDJCTlTVVMpUWchNd0MfgIA5QPzBLPDrIDtSVEtIB141i77YTV8
-	jgg977qhwUi3Oe/jZJlcH5mAl182t2x25ZuZMRUHbJ92+Jkw5b/pKb/68JWPBA3dKjeIxEAfpjs
-	bEcycfJgFSutYND/X4ofoW4CmQFOfw/txKkLXcsETVl6QZ5d5vAxhdnv0UBMjscdd4CgFWR3Dri
-	SBIw/7DyjXR9VchaLqp1J09dw/u7cTqnQ2jLTW/q/JBfQ46HovdQinf00XHZxvL3xvszA0R+5IG
-	FPenwCe4+uUm2bxWCRmoAMlHS19OzcsxXr8PgnjQY4JndSVzYj6ZHoqrE9dgi2+bQ70NHR7mo8e
-	VvU5ihr3CiEVtj+w7ePRASZs2FV1zDNOGUG1Kxy3G7fbox/SD8oIn3D9fn7mhx9aUwUWIgpQNM4
-	QJTn5//aDjhh2TjCIUIOoqm5CFg+8soo9PDA+9glkGESVpQEYnzVWZXU0rY5NfeAitXLJ50wMVK
-	klqfAym3dOeuJehE1yNAueWI3HClu1RkZ+53hXZ/dPhY9d3/aAdahZwVe9JLW25hmwbHO2yivwq
-	dzPRKYSzcsdMow26
-X-Received: by 2002:a05:7022:3f01:b0:160:90a3:ca8c with SMTP id a92af1059eb24-1b55689f73amr49738080c88.7.1796315711417;
-        Thu, 03 Dec 2026 08:35:11 -0800 (PST)
-Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b59d8c0cafsm49706915c88.7.2026.12.03.08.35.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:35:10 -0800 (PST)
-Date: Thu, 03 Dec 2026 08:35:10 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [BUG] ext4: ext4_htree_fill_tree() reads '..' outside the dx root
- block when '.' has a bad rec_len
-In-Reply-To: <179485814813.2717208.11773019866458970526@gmail.com>
-References: <179485814813.2717208.11773019866458970526@gmail.com>
-Message-ID: <179607220160.564813.1157455530957726584@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9m3-0018Mp-Ub; Thu, 03 Dec 2026 17:35:11 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:From:Subject:MIME-Version:Date:Message-ID;
+	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=; b=FX4apOo1duIbWeXtuUTtOaWANI
+	9jhCHL1GVQP6SQUCYPX7E6TLGl5C7cW4kl68iCia//htfTx+tJs1FyA0IWHqLBuKDNEuF+rmu5eBR
+	wOEiHxZ5kvOIymfq4g5TG1rrxQetT90a42+uwu/NxYec14HCon88ckEWP/Br00NPE9pVePRmD82CA
+	NpkBa2O4yR//W9e2LFqv5jXgKFm/kOGxQ4/d08ZOLdX555RUaPO9RX0NeJ9PIBeza3yY/wIuCY5/s
+	3MDF2XLnvxeE+f67BZshU5J2iMj4wHVkgKf2ky1ZCWjXwaiBCQBGUHz99x19zD2AKKUCajiVcv0xP
+	GZTazLyA==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9ls-00023k-QW; Thu, 03 Dec 2026 17:35:00 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZ9lg-000rQi-W8;
+	Thu, 03 Dec 2026 17:34:49 +0100
+Message-ID: <01aa6029-f304-48c7-b4d0-03a33a1e8ea7@rbox.co>
+Date: Thu, 3 Dec 2026 17:34:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,12 +66,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
+ vsock_for_each_connected_socket()
+From: Michal Luczaj <mhal@rbox.co>
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
+ <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
+ <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Ted, Andreas,
+On 11/30/26 18:14, Michal Luczaj wrote:
+> ...
+> I'm happy to post a patch, just making sure I haven't missed some good
+> reason why not to.
+Here it is. Stamped "RFC" so it won't clash with your in-flight series:
+https://lore.kernel.org/netdev/20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co/
 
-Gentle ping on this report. ext4_htree_fill_tree() is unchanged in v7.4-rc5, so the read outside the dx root
-block is still there. I am happy to test a fix or to send
-more details if that helps.
-
-Thanks,
-Kyuwon
