@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316039;
-	b=MpQTel/q6HZ9jLo7k8SqCLSxaikKfeE9QEpxX0rkXFnWgTG40MTOOvYp39T4grbQlchy
-	 +ocOBQiqUXCpUuY2iLYxuHrsxdwxj1vhoeVHrp6IqKzX49pGxHCSOyME9hH4zzz4cQJLl
-	 buVQT3L6O1Exd7akyB8DUcnkKIMOopvgav30g50yud+2fmJRaL6vtyLfyv/LiJK2x3fxV
-	 qBF7Lzsux8YTPucWUD/OFdBVRGJCCu3cRZX7FSyAo66X9UoQtPRgOy2o+symsFaOM0pt9
-	 NY6m/K2mxVZcrE17zTk0HM+GxuuspQC+KuQEqGyM78eixQh2xBBBA+WLB41GLTZKFXw==
+	t=1796316044;
+	b=OUp7gzpH73/Zifze37HW28vq+bAajXjPexnW+u+KlhqetNd7U4yoEzoe43Mc8kpb3/tN
+	 t3TsWKXSdiIfpM/pgfiMfbnk/QrOeM2yX989wl2uWSXmCAKlSTppVfOLQozrouCg/U6Md
+	 u/Vr3p8oEqPGNI+5B7Umat1Yqj5Rb6X+rVVvdV+q1RGDDmnPectCUunj4yv7sxd7O4o8v
+	 wixd1sjlCgJOlqFgmujQY/E8JTg15WiCfOM9Td8DchgNy4BtOs8rwmsCCS2qwOvd4zVSF
+	 RdRT6HLeyprPfMwdGwYHBDIKr5BgMOch3djCo6L9P8UIrcV25w5VfTroQJnKu0RR03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=s0KxolOL1x+4orDJkLc2YVOdMTF5IcW0pOky6giTkiQ=;
-	b=BnY4clKCfqlCdUnOpIXugsOVfPDK+K1Z8lXxYAXG4cpBLg8hepyQSp6TgyamRPPrSK9H
-	 kpU7++49ZKxCGIKbZsoRBeHAEN9gevN1Pv9y+UINBXrnFHlJqQ1Vqdr0cgFqHFs+CeKhC
-	 LTpXVfj9RiF79gyJKmkCiYSGq6SviHMVoi9dVGZyyEY0Yemn1cdlxWvIFs9gUeNU3hpUj
-	 1ry2zECHDSp9miZJ2SIm1Sn+oAjxiS5BZHU4bs7WGC9WIeaMFZAgtijuDos9XHVuG1ftD
-	 99L96sT3qENOypokAm11OZA0jrpRkMyCC1wSpChIoYvC2Q7k6jGLK3xipAMudwIjJnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316044;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=oWrPnRRLvhJCS9rph2zFiKa1U2EBOzSzBn6MwQHBtQU=;
+	b=Qz3ZTn8QQaWTh9Tr2Lvvir6d7Xr950hQou811tMirUA+83Q4HyIEvqG2zDhc6tZffH3+
+	 VQ5jwCg/nFjXRSsLA4cc5hrFZ77WNqBPYqYRJBc98eCAKy7cvPi8tHNHXtFUwih/5c80O
+	 tAqV+6ucCPil88Uz3zFcgGW9awqGUR81DUZKgvjAXNKNWXCIn6XVCh1QgkFdagXfmGc83
+	 ha53Cs6YjUBbufHTXVqC5YtlX0H2CyshxFEV6cyZSAr3RKxx19gemWQS29+aBFKdTh2IH
+	 oDeERtp7AgO/FW4Yq8UD4VoNf1frJC/Gazv8Bn8UhnuFAkYzwYJw7AKrFpcfklHBHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODdns4N5;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZV+QxeO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34D8606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C34D8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD297606A322;
+	Thu,  3 Dec 2026 16:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODdns4N5
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f052ae3c86so502125ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:40:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796316038; x=1796920838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s0KxolOL1x+4orDJkLc2YVOdMTF5IcW0pOky6giTkiQ=;
-        b=ODdns4N5MdgqltAskElDK1zNue3ErzyFs0K6Xf5bpMC61Yj1g4quaT7aNhvR+H3FSR
-         57PfU9PHJ2g9hJ193IKwaFC0B1XAHEFatjAtoCPEfisjBsOATGvOHXXyojOZMHhgWqCD
-         2LzuvaUoDJN8ycKiMqlQ6X+lTPRnFZ0uSKoAMAvRgNne5juvt5Slh3IiiSR+ORGB8vJP
-         VkwMgrk+G4E1w9m2R8X5/vdWdTmR5vMiOJNT+OE+A9Rifl1tn7shdmHOyk6bS39CuIZd
-         cj9CSH5+mqvYMG4eeRguw2h5CUATTBuaz94pov4RqwvWH0cFyVnaPXS07LRMG48xpGcH
-         v94g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316038; x=1796920838;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s0KxolOL1x+4orDJkLc2YVOdMTF5IcW0pOky6giTkiQ=;
-        b=zvIRqmbqnxQUlGc+sZaAFVWBRyWQg/Eo1QsXicNCeHzNhSR1dHzrmgYuy5XV+QDnVZ
-         kXKX7Y/BpvT/qh8TURp+Hx/XkDE4orlSNAsrXjgbjeQ9dB8FeK0MaAZePG40XmD1FY9y
-         tUFw5LsXy6CKttx+0igSQQrSjdLSC9Ns/5wXSlrMFMs3ga5r6VCmbmhYCDcHlbHQ3Nzd
-         N5UCFjQuP4q2wR5WBCIV8KRCmFNEG6gmzLq1eomcsfA9yeciIbPtUpHPPN7SF2I506si
-         0dntylS90ZaWUD+V3kHl/W6KqzWScQxION5QqP1GjT+A7UW+OmYNRJaXKHjFQ0zDe+fJ
-         ILew==
-X-Forwarded-Encrypted: i=1; AL+hErFomgFC0zyZ8lqTW7+K2UIEsQpldHIPJyH+fGMTiioAl3dT+uRXZAt8FVHgCjYjLceggXT27M3rvbOq0JE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Q4iBhAtj0g679C1mkDerpZhqn54q0CpuqQKJi+1IlgdC6XUU1
-	NM22RWUc8GPXSYPcC7wlRx7C43J/MraivK15HPvnnSVumhc05JwaT+bH
-X-Gm-Gg: AZFdTZdkyI2LSieugFnEY0To34MtRv/FsJbrqVnJSCeprp1ICjtNYcBY86I/NUnMQ7r
-	FP7dkRIOH4slr5fPi4b9aQporca1DgSMNVnb77zWPlezSVOqlNjMdZABrdq7zX8uIRhWX7ylOVI
-	iCpgGbywwYD1M0QrAvf68QzoouuzupS7eA0Fp/FToOhK8kFh4ADgg4bHvpm46gOQetr49KAkG+6
-	25mUyDZi50ILcB/yyCbs+Ag3zxtZRCDZiCoIHwXohUgF6Ly5pth8vQC5QGrNgo1mV6Vgm4gi7m7
-	TQohxCHXaQXdi4ijPrV0zLoQJfGidS2TYerjqs7HEMV/ya1NxHSF9CUEH4F49gKWqQ5xyOgEJCW
-	fAbYoWxV2eqcNcBEMWev67e7lsc8+b8ly0mVGxShjGOTVz0F8dFixY4C2Ntqh4FI9rfMdOF8BMg
-	Kwucav/HyrYw+1s36LDysLSmv1ZuCMoBHh6LzQGv/nG8NvyJ2BqdRYrEx3rjmkjW89abUTXuIfM
-	29USfNC/CYHPnogi/pQ0SCMN/KaTL3H1Jt+fZ8pIF95vd+8bxt1iW4TpTiSq3223zA9R3wD34PW
-	KtexjXRnCQKhSqwuQ9LPvb+arAbXyMcpWPhLnCknRpIHrzYLhXU=
-X-Received: by 2002:a17:902:d507:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f1a82eeafamr14229175ad.8.1796316037840;
-        Thu, 03 Dec 2026 08:40:37 -0800 (PST)
-Received: from G7XWH7K1F3 ([139.177.225.224])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f191464sm229475305ad.1.2026.12.03.08.40.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 08:40:37 -0800 (PST)
-From: Zhao Li <enderaoelyther@gmail.com>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Brian Norris <briannorris@chromium.org>,
-	Jeff Chen <chunfan.chen@gmail.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] wifi: mwifiex: validate event lengths before copying bodies
-Date: Fri,  4 Dec 2026 00:40:14 +0800
-Message-ID: <20261203164014.62652-1-enderaoelyther@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203031152.46546-1-pengpeng@iscas.ac.cn>
-References: <20260731141600.2-mwifiex-v4-pengpeng@iscas.ac.cn> <20261121142254.99326-1-enderaoelyther@gmail.com> <20261203031152.46546-1-pengpeng@iscas.ac.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZV+QxeO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024D91F000C1;
+	Thu,  3 Dec 2026 16:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796316044;
+	bh=oWrPnRRLvhJCS9rph2zFiKa1U2EBOzSzBn6MwQHBtQU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iZV+QxeOhtJ4ITP18G3tbL1Pawp7bnUBTmbkPvZgeXLoQSBkap6Yt6pSsI8ijYrJ/
+	 stRLXvH/S3sYWp0bSxUBpVWNJzABEanOJrkObsEyRnk9UJVRL8xKWuOkMm/iQYEsQn
+	 c8uX8QYeeg5I8x2Zj2zKjEpEFU30EuoXQCwjqJa0RCOwRYf6A+dV2nmGekmSAb+oQZ
+	 Z5atnTTVGlJBo2EJaa2HNtvg2rBdZbEl1mtkwWT527XalvhzYaJD0pRs4cmOe3VcXa
+	 i03viEKr7N6MbR57f7c9o//Xr8JvJ/bXC5XFAHwlguVLxiu1ceXe6lH809aloS/4DA
+	 33L/LsXEX/K0g==
+Message-ID: <6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org>
+Subject: Re: [PATCH net v6 0/2] net/rds: fix the probe cm_id lock ordering
+From: Allison Henderson <achender@kernel.org>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 09:40:43 -0700
+In-Reply-To: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
+References: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,25 +60,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Pengpeng,
+On Wed, 2026-12-02 at 10:40 +0800, Aibing Chen wrote:
+> syzbot reported a circular locking dependency between rds_trans_sem and
+> rdma_cm's handler_mutex:
+>=20
+>   CPU0 (passive connection)          CPU1 (bind)
+>   ----                               ----
+>   mutex_lock(&handler_mutex)         down_read(&rds_trans_sem)
+>   rds_ib_cm_handle_connect()         rds_ib_laddr_check()
+>     rds_conn_create()                  rdma_destroy_id()
+>       rds_trans_get_preferred()          mutex_lock(&handler_mutex)
+>         down_read(&rds_trans_sem)
+>=20
+> Patch 1 fixes the cycle the way the review asked for: take the module
+> reference for the candidate transport under rds_trans_sem, drop the
+> semaphore, and only then call ->laddr_check().
+>=20
+> Running that on a two-node rxe setup showed one more problem on the same
+> path, which patch 2 fixes: when ->laddr_check() runs from the passive
+> connection path, cma_ib_req_handler() already holds the listener's
+> handler_mutex, and rds_ib_laddr_check() creates and destroys a probe
+> cm_id whose rdma_destroy_id() takes the handler mutex of the probe id.
+> Both are instances of the same lock class, so lockdep reports a
+> recursive locking dependency.  Destroy the probe id from rds_wq, where
+> neither lock is held.
 
-On Thu, Dec 03, 2026 at 03:11:52AM +0000, Pengpeng Hou wrote:
-> Separate RXBA_SYNC fixes for mwifiex and nxpwifi make sense to me.
-> Both mwifiex event handlers pass event_body with a length derived from
-> event_skb, so changing the SDIO copy alone won't fix that mismatch.
->
-> I won't resend v4 or duplicate your parser fixes. A transport-side v5
-> would still need to preserve large events parsed from the skb and handle
-> a rejected PCIe event without losing its receive buffer.
+Hi Aibing,
 
-Sounds good, thanks for confirming.
+Thanks for the follow up and the rxe testing.  The sashiko findings on
+both patches are valid, but I think we're getting closer, and I think your
+testing points at a simpler fix.  Both reports come from the same call of
+__rds_conn_create() calling rds_trans_get_preferred() from inside an
+rdma_cm handler.  But all we really need it for here is deciding whether
+faddr is local.  So I think if we just hoist that logic out of
+rds_trans_get_preferred() and make a helper that checks directly instead
+of asking the transports, then both reports go away.  Something like:
 
-I will prepare and send the standalone EVENT_RXBA_SYNC parser fixes for
-mwifiex and nxpwifi separately so they can go in independently of your
-transport validation work. Feel free to Cc me when you post v5 for the
-SDIO clamping and PCIe receive buffer handling.
+#include  <net/route.h>=20
 
-Thanks,
-Zhao
+...
+
+static bool rds_conn_addr_is_local(struct net *net,
+                                   const struct in6_addr *addr, int dev_if)
+{
+        bool ret =3D false;
+
+        if (ipv6_addr_v4mapped(addr)) {
+                if (*(u8 *)&addr->s6_addr32[3] =3D=3D IN_LOOPBACKNET)
+                        return true;
+                return inet_addr_type(net, addr->s6_addr32[3]) =3D=3D RTN_L=
+OCAL;
+        }
+
+        if (ipv6_addr_loopback(addr))
+                return true;
+
+#if IS_ENABLED(CONFIG_IPV6)
+        if (ipv6_mod_enabled()) {
+                struct net_device *dev =3D NULL;
+
+                rcu_read_lock();
+                if (dev_if)
+                        dev =3D dev_get_by_index_rcu(net, dev_if);
+                if (!dev_if || dev)
+                        ret =3D ipv6_chk_addr(net, addr, dev, 0);
+                rcu_read_unlock();
+        }
+#endif
+        return ret;
+}=20
+
+and then in __rds_conn_create():
+
+-       loop_trans =3D rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+-       if (loop_trans) {
+-               rds_trans_put(loop_trans);
++       if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+                conn->c_loopback =3D 1;
+
+
+That should get us the same check rds_tcp_laddr_check() does, but without
+taking rds_trans_sem under handler_mutex.  So if we do this, we would only
+need this one patch in place of the other two.  Please re-run your rxe
+setup with lockdep, ideally with active and passive connections, plus a
+bind() to an address that isn't on an RDMA device.
+
+Also cc'ing stable is fine since this is pretty small, but we should leave
+a note for stable maintainers below the --- that stable trees where IPv6 ca=
+n
+still be a module would need "depends on IPV6 || !IPV6" on  CONFIG_RDS sinc=
+e
+this fix uses ipv6_chk_addr().
+
+Thanks again for working on this!
+Allison
+
+pw-bot: cr
+
+
+>=20
+> Evidence, both nodes on a PROVE_LOCKING kernel, rxe0 on each node, an RDS
+> connection established and then a bind() to an address that is not on an
+> RDMA device (which is what reaches rds_ib_laddr_check_cm()):
+>=20
+>   mainline:  WARNING: possible circular locking dependency detected
+>              rds_trans_sem --> &id_priv->handler_mutex
+>                            --> &id_priv->handler_mutex/1
+>              ... rdma_destroy_id <- rds_ib_laddr_check
+>                  <- rds_trans_get_preferred <- rds_bind
+>                  and down_read(rds_trans_sem) <- rds_trans_get_preferred
+>                  <- __rds_conn_create
+>=20
+>   this series: no lockdep report at all in the same run.
+>=20
+> I could not run syzbot's reproducer; the setup above is a hand-made
+> equivalent.  No runtime testing on real RDMA hardware was done, so the
+> patches are compile tested (W=3D1) and tested on rxe only.
+>=20
+> v6:
+> - add patch 2: the ordering fix alone still leaves the probe cm_id
+>   destroy nested under the CM handler's mutex, which lockdep reports as
+>   recursive locking once the semaphore cycle is gone.
+> - patch 2 fails the address check with -ENOMEM above the bound instead
+>   of returning -EAGAIN, so rds_trans_get_preferred() cannot fall back to
+>   another transport.
+>=20
+> v5:
+> - implement the ordering fix in rds_trans_get_preferred() as requested
+>   in the review (dropping the net/rds/ib.c workqueue, the global cap and
+>   the rds_wq flush of v4) and describe the report as a lock class
+>   conflict rather than a deadlock.
+>=20
+> v4 and earlier:
+> - deferred rdma_destroy_id() to a workqueue and bounded the backlog.
+>=20
+> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2b=
+c.camel@kernel.org/
+> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+>=20
+> Aibing Chen (2):
+>   net/rds: drop rds_trans_sem around laddr_check()
+>   net/rds: defer the probe cm_id destroy to rds_wq
+>=20
+>  net/rds/ib.c        | 50 +++++++++++++++++++++++++++++++++++++++++++++++=
+--
+>  net/rds/transport.c | 24 +++++++++++++++-------
+>  2 files changed, 67 insertions(+), 7 deletions(-)
+>=20
+
