@@ -1,133 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796282321;
-	b=PBVDVKy3YURejAveCzr7M/7e1WxO96newSNvzx+po8u3cJOFr+WxBzlzggw5P0PYa4Vt
-	 iPMdQLxS7m3IaCYm5J24Zum3Z4z6my5A/ZVGIXfmO6aYSV3a2iVWGfwHUVp0wgbtApMfN
-	 2JOuzSFDtLUxKSZ35ZIek/ZUt7XFc6YoGGzw4bU23R0XRIJs3/aQpmSYrRDhDZOU0QVkc
-	 /D43I+wGdjF7HfZjqH8EL3UuN+VszwXweb/V8hfqkxqOreAOd9CXlIaiN6DjfMM7ylo8G
-	 /5ut29UzNx+fONDL/j5R1TlR12rzguzeAV4C0P1011IBYdNltx0/+E3xzaGXSo54mSA==
+	t=1796282389;
+	b=mwwglXLTBp1aXtWzbANv5nWmQoqohWLJVwkKwKZxKEO86x7r9SKEBPyYEkDYrJxFgjSy
+	 YTcgo1WMXj6rXADlxoFaaMd5mFK7ervzulCiMpDBcY4dF2Fc5FTYYylKtbW5YvdYWNy4z
+	 fMyo9gFRZyNZdg8HAsUBGnr3CDNBIdA6XL/9iU3TdfT0XjnyGZvqOmUfFocyJIKEllzfG
+	 MZu2kmSzA9l5xZEuUZVRNsNA6Hdt9terYjGygkwua43kSCXJDWhRXCGT9h4oz73oNaf6r
+	 3wNKvAB1h7aQPLb9wnmlTJpkgesJxy+10027gBG9N2fhQTG5h4KssT8EiRilu3XCEFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282321;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=XDrjbDm5sr3BPoQVUes54jVre4c4QClOFEFrWd/y0sY=;
-	b=MHn2EuSY9pZGUWEHuOj/6MISsFWUk+inF/Lmthdw7ruqM81i8h55h3vV6FyVRiyxvH5A
-	 yF8kXJK3UGs0iuRkPNw9XFv7mCEatAFFNwDIsgrAah3okgS9Mvo0cNeTNX+qNsdZqgmuq
-	 7RncFCPAmj1ASn48g/A7utPSCwSTKuLVptsIO6AH8btzktmjAqjGguUSlD6TbRcB46zmB
-	 7OOU8sFP2QXc5cP+ixrvQVonN4f/BpOq1IwLNPXgkxfibjfWEAeOjxTuOxyG13qniMJvs
-	 UnNKw2Hd3OAvG2V2E6BTGUK1U1IBo58ZkWdRm/A4xwwZrMCcspGtVC5IBm2ojZEt/Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282389;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q51VPEUALXDZowhLY/206w6mfhcyM8AcSpFJjcOYMd8=;
+	b=PmBAe/HkiM6YlOnNM+PhvJdm4Sq3HRxnOZXOc8AX2xJde0inx43nZukT5dyPO4UVVgcs
+	 5CxK4rRKtj6qt8HSJAjPQ2xwWPNk+hpbnoRuKHDcJoXbNPL/UAe0D1W0iSvqzBgbKse8H
+	 HF3weCZHPoG9FmGLKIOPSbqzz2HAtlvZtD5hJvVVtYMdZOaqPmDf/x1UgGDaMRdFXrOU1
+	 +h4Gm9xFfhpKXM80/nCskJwGSK2VP8fwVpfSj0MNGQlfu7xZNs0EZyOcfdx6iOoY4OCcN
+	 riXrxkpHnX7n4ACwevogUvUdjb7E++4P4SGlu+G+ZJ/3nHAa9sx6TtRSEZ/IujHHu6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ffCysXlv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmZhUNfn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6BC606A322;
-	Thu,  3 Dec 2026 07:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6BC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD24606A322;
+	Thu,  3 Dec 2026 07:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ffCysXlv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796282320; x=1827818320;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=XDrjbDm5sr3BPoQVUes54jVre4c4QClOFEFrWd/y0sY=;
-  b=ffCysXlvrayyh7eZGL9hqfuLjiMyneV2Y46HbqRBNq1hiN4eLUEYA8OI
-   y8kP0FRG4Qgq0n/IE5e4f7XtnND7mEfNoRQaEVOzS9bdyhLJoTG0TrRvX
-   B1bZPtys7Jd0s8HnbrWN85i5H4rtnCto/RlQeZy/kEDsIPlkM4bknhzef
-   lUs9IzQ1quGJek6eVKw98DAlFlA0XSpItQaJFC5tgN+4ifegWyI1x63OP
-   8s3uScxV0WLKxI90Gp4pW9W8tMbz+xO61dLCJookgormx8oZ0IT9MPqdD
-   V7TXjeYn8waeVhtsG/6mnZ3B6x7Jnt8FQZdbGOBy3OL9820EBWG8qb3U2
-   Q==;
-X-CSE-ConnectionGUID: eBEa6LAhTGGWIUmCty690A==
-X-CSE-MsgGUID: uxPfv1f0QCyk+AllGD3JNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5137109"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5137109"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:18:39 -0800
-X-CSE-ConnectionGUID: Xtb6fqagTY+1Grw9r4rDaA==
-X-CSE-MsgGUID: MaIRLs6oT1KJ7ghJH5LrZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14133238"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:18:36 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 23:18:33 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 23:18:33 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.15) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 23:18:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SB9WRnL6EtWbHVmkLQRD4cHEVnClACf2kNyQjIB1aBQjzflJpkFhsr8hiqO05XufBABIgR54R93xUMZK5jCumYcN2n5RXu5Pz1wTslekPIfMsXlAM8dJVom/I9R3Te7d6LNEqbLj1WPq4Aq/x0M8H2vD1Ju5KUI3bswvdNsmPG0z7Lrb/609hlTqp6ERbpyuFc2DPJBj5Pj4560U1WJjE9ojNL6o6bMfKrYfnO0BIWsesMCkjuHNnYQTA3fxrGVAsXAnZkbNLgDNUGNp6KKOTEfOX8LyJZ5MQHozFoxbVQXUxKWJMxTSwI/byQn+Nwz+NoSwUxKA2HZIaeM5MY5D5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XDrjbDm5sr3BPoQVUes54jVre4c4QClOFEFrWd/y0sY=;
- b=dWvAD62EhxlJi8l5dHZbm3BDMHKQC6JUckKa4ey7qgvr4PkqOIm0KlscO6AJQsZGSist+GpqzDrN5LxJPlNYAgWAMmksYegLwDCOATXlpwKj/h1R5+w9knj8hKQX2tCNDRcvTpFBkO9GgXlkhydO2ep9ylXsWLO1+fGVY+m6ytl5Ozm3zDYiwv7kB1Vt5B3NOIxFDTFWtanzOmzLQWpBUOuuq1DsPqI7Zr6qrENEJbXGCg3lqALUhc+MJ7hlBRgYHHu0HOZydFrgdN2TfX+bskBiNSIcxhyo9SmvNzW4Cv1OYq0odi4jfZS5mkj2YjFPUxWabCQvLaIo9GzGykwcpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by PH7PR11MB5958.namprd11.prod.outlook.com (2603:10b6:510:1e1::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 07:18:25 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 07:18:25 +0000
-Message-ID: <57ab3186-9886-485d-b742-b459f64d26d8@intel.com>
-Date: Thu, 3 Dec 2026 09:18:20 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mmc: sdhci-msm: Disable clocks when runtime resume
- fails
-To: Suyuan Wang <shyckless@gmail.com>, <ulfh@kernel.org>
-CC: <konrad.dybcio@oss.qualcomm.com>, <linux-arm-msm@vger.kernel.org>,
-	<linux-mmc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261127163447.238-1-shyckless@gmail.com>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <20261127163447.238-1-shyckless@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DU2PR04CA0043.eurprd04.prod.outlook.com
- (2603:10a6:10:234::18) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmZhUNfn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796282389;
+	b=F7HHPzuld5KgJ5GtaCrvnXlovNElrUBsBft008yTUta/21Bmt6PUd2qyIbIgPXdJAHZz
+	 znKoV+b2KLO2SmDDNpHGA8QVnCwErH1mna/rg968demuYzMzHZNVs5s4bv5r91fQfzNO2
+	 jJgfufRVrn+4cwm4c1sdSZBMzvORB9PVxPl6/+p90eUKXd0i6kzvzc7Zb+T0nexcpJtvr
+	 jmiS0pb+dcOt6w+5PlZzA8u/UuEy1lnLO9lXh8OB3ixwhjcyTHisTv/4ZIvCFuSJ1jMPL
+	 +mgSGPEJJ/lAosyDWLLRoAVkxKevAzz9PnTqtb27fMSOtjpunlM/dn4RRUR3GD3KI+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796282389;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q51VPEUALXDZowhLY/206w6mfhcyM8AcSpFJjcOYMd8=;
+	b=yTQoCdtiwU705wCLjHlJ4PBDSUafe/wwh7+WEOpGt0SwiX52xkkslAooX5AamB0RLCBU
+	 Vq7lXbw/bjGYhqD9kARUsL6V3X75fcacxE/GxDid3HcRn5DcPheCkGhhkoEiLvHLEZIej
+	 i7ApF1WaSeheV+sgc0dZL1kQULOiISg12t9lI9KS9vtcVIrEGheJtzgTiL/Nexy8QXhA4
+	 ZNWiS9XK847NxE45/wLOs30V2YRRLJJ9PEOOzpM4i5H0Gpcd5tCMUG0gablPzgwN0/RPO
+	 /YQ96p0x+UjdriBvr5aAuG4Yxf3n7Q2MuvRyQmT4NkOjRM+ilyOHjltPQoMJZAGJcqg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A3631F00896;
+	Thu,  3 Dec 2026 07:19:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796282389;
+	bh=Q51VPEUALXDZowhLY/206w6mfhcyM8AcSpFJjcOYMd8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WmZhUNfnTzW0yY2mpyMt75+z5pYKrc/VExxT9y2R8jU1xgr4jFfHQEsnCpB9HFTWN
+	 b2kx0ZjmOVQ7knbTWZfChMgpyerTOS+Vy6YIVWN27TkeN1to13aP0chnEwpLfrx4jQ
+	 KfltrPvVtLe/luDMnbK7Q/opIlpZ+97YObl9+k2AIxMkfGGf+4HZYFywEbYztA2UGP
+	 4/14hD4/q+IXpJI0nIkSrkcD//JhRtVvIWbmYXdbWt4he1ymjpKk4Oqxg4QOe7f4y4
+	 JPBhoUXOMp9DL9i3m8CTog9imCkAtB0zSMa6aK3V2q41C2ivpUUFP12/gKzAMpBrEo
+	 6tcHGjNpmiN3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 069FE4F835;
+	Thu,  3 Dec 2026 07:19:48 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Thu, 03 Dec 2026 08:19:42 +0100
+Subject: [PATCH v2] ceph: only check the caps of a clean file early after
+ its last close
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,147 +83,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|PH7PR11MB5958:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ac5f1e3-1735-4bbd-2830-08df510d9ec2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|5023799004|22082099003|18002099003|261009223027099003|10067099003|56012099006|261102123227099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: Rtb9p+X4ix9p3t7gNU42naEHqnHbQ/nYK+DXkTK8us0nMFVUMdh4pBvLfNTTsydNjNwEiwdE6jDY4cGxNig40KPmoKYxkVlTPuDxJ1mOLgXfTBPc7t7KIMYxDe9L2CjSvocCaq/oPquGehmEIbBvAAbFgf1lRrs321+v7w73ozCHeBxTn4nEcu1LnRbXHHysnofPLIyJdK/93K/sY9uN9iwo3POt8gnsUuiR2EMOlHJXQAp7evfQZaUAJS3M8aYBre3AfWDHcQaaiIWHvXsir0K6B4gMyI6f7bTqUWNyAXs8Gf21G9cJ1jFg27mpF0H/bA3T1GnSY3QubC+wqNvFg3v3DdOiSkBcq29ltggbPxCUEKHDNnq/vNUhSuijX+k9LDp/pByEvYOxdqo6zZA/U63VShExoqSsMLHHQr+okXQ1l79/WG/IQYHPxj4ekeTfwQ6C5r3QHxhTGVrPF2e0IqVMe+rW0tcojvzXZSuJvX3X2BC1iVTnDa+415hy6BLaQGIlvvntvSsMzFLNOIiujWlvpjyr4Neo4BVuKS1G0vdaqeBtN3tLQJF+8gycyQ9kdls+GclyZsINW//7yc9+jOo6R2xhdGbcACVZsIiGq1mAoHSSvhE8cOULZMzvIKPJ
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(5023799004)(22082099003)(18002099003)(261009223027099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RDYxWlU2TDJac3pmZ0grL2puWXkwZU5kaHFadHNVTjVoYklIa3hDSmlEeUpz?=
- =?utf-8?B?aiszRVgwd09GbEpUaHg2dDN4cjRJYmpHZkdsNWN0MUM3em9FYlJuTEE3TzZM?=
- =?utf-8?B?bnp4T0lKdzNhL0VKWDRqWjZ5QWpUcDBmVHRFOXBhbmlDSGNrWDFkUzRqakNt?=
- =?utf-8?B?eXJ6NU1vMEl0WWtOVVFxQ3Fqdk42NnVTZGMzMTZPQVBkQ2ZNS1JCRDkwRUZz?=
- =?utf-8?B?U2dKTkxJOWNZbmJTd0VxRzdta1JQRHNKeUZEcHlWNExVcklDdGM0YjNWdmdm?=
- =?utf-8?B?MXM3OE5xWW5yOElTRlZWNzhrQ0krZ3ZxYlBaY3FpcW5ZN1djQStvd3pyZk52?=
- =?utf-8?B?UU05TDhKdWFSczlxakdNaVFwcVdLUjBMYkU0ZklIMm4vSmdZbWdGQ2dwU2s5?=
- =?utf-8?B?U1hzZXI0SlYydW85NW9JK2Q0T24rVytDRGF3ZnpaUGduOFBDK1FzOXFoeG5L?=
- =?utf-8?B?QkN3SXNqNFJEQmhBVG4zMEZRd1BGS3dDTnFwcnA1WHVUYk51Um5sUWpNbDAv?=
- =?utf-8?B?RU1qTjAzeXU1UmsrZ0JyenRqSlFJUDJabXRBNkxobEJlQUQ5Z2xpQjFMQytx?=
- =?utf-8?B?NW5nNHdHSkx6SEFRbnprZ1dWQkt5UFZMcDFNR2JxdVkzbzZocFZod2d0bHlx?=
- =?utf-8?B?ZFo5Yk5MQlVRSWJLRE1hUkEyNmNJdURBd2RoU29FWHRycnBtSzFXb1p0d1NL?=
- =?utf-8?B?UU1xOGdIbmVCbkkrV2UvVXpTdTROcDVHTTF2bmQzUnFxZ0xncFJCNEc5QWlv?=
- =?utf-8?B?R0k5N2RPcVhRcmFSM0kxMHYzUDY4c2FqRHNWamFCNUkya2llN3JHSUYxeGt4?=
- =?utf-8?B?MWdva3JYNmZQV1ZkSlMydVNOcGdYUXh6Z2NxWXdCbkw2VCtaUnZPanRVeXQ2?=
- =?utf-8?B?Zm1GcWRoSXNWL2ZCK0c0ZGpmaW1YaEJZeXFqa0toKzQ3c1Fxajh0dkxhVkR6?=
- =?utf-8?B?bG45Yjg5WHdqandZM3hVMm0rMWM0SDl4SWVJMnFJdmVKR203ZHdMWm5nMzgv?=
- =?utf-8?B?S09GZU9Tck5vUWEvdmJjcXdHc0t0bFR6NVN5azZvM0hKaFpsZTllUjQyQitT?=
- =?utf-8?B?NzRBbTZDT1owVjNIRTlWZVptNEQwUEEwell4dENRaHMxVitTSDV0bHNtZ013?=
- =?utf-8?B?K0FuU1FnSUJNVlU4Nnd5akRpYk9zdFkzbDhZbW42RHNmd0dudUcyLzJxOFFF?=
- =?utf-8?B?MW5RU3VuRXowc0VQdnBmanNOS0xDaG53bzVzYmFGNjJRR0FxZCtRWFZhTlFL?=
- =?utf-8?B?NDBoVU1VYjc4MEpvRXFDUk1rMXRLN044Nkg0RVJ5S2RLSDE5ZzNDanJ3TFI2?=
- =?utf-8?B?SVhBZ3h4L0ZOdzJ1a3dISWEwMlZHUkVKUCtVemJBamJJM1NzQVFIZXdUbisy?=
- =?utf-8?B?dzZXbGFiaUwvYmtFaEczdWs1ZUYweXFwYmRtQTFiTHFsd3FmRHVQVzdiaXQx?=
- =?utf-8?B?TUZWMTZ6L3F6cENzdW92ODN3SHRHc2xzR0FFVUpOM1NlZHcxM1c2TXcya3NI?=
- =?utf-8?B?K051MUpnQ1hrLzYreW1kM1RGeU5QTFVnazJYL3prYlcrdVJPaDdHK3ExSzhm?=
- =?utf-8?B?dklvR1dvajNLSzM2UEtxZyt6TVFhaStrQnZBYmNBVy9jWHA0dmMvMXpzMnFl?=
- =?utf-8?B?MnA1ZmUvdU5EQVdSZEVqM01QemFZbE10U0laM1Q4K3Q1akdJRm9LMXRxdDVu?=
- =?utf-8?B?ZzJMVWFscFRtb3k4QUs1ZnFGU1A0am9TeDZrQXlQNTRScmFYTDk5aE44YS9q?=
- =?utf-8?B?UzdtbEJxdE15R2RXM0drU1l1d1JLck9kcGxreHBtWXJjTWRjTitBODNvdnhS?=
- =?utf-8?B?b2RHenlDWnVSWXpqbkdiL0hvK1NSNkY0ZFJDdHBzMGMvNnZRRUFYUm5VT1Bp?=
- =?utf-8?B?bkhxdVF1TDk4Qy9JRUlHdExpVHhHVHRUdnJIOHV4MlgzdG5IZlNvRlJJWWVl?=
- =?utf-8?B?a0FNZVU0UWxMVnB3Y2hUR3pkZmJ3MERZOEh2S1k5R29VZC82dDdkcU8rNk5T?=
- =?utf-8?B?bFhnRGFZSFNPOEx0M284NUFaRFh0QmFYL2VEWGtldUNvaGdKNG96dHpheURD?=
- =?utf-8?B?YnpKbGZJa2FEOXNvM3IrSXRPdTJuazgwQzdOUzY4b0w2SXVFMUxCUkszWXJn?=
- =?utf-8?B?aEkvY0kzZEVwQWxVWm4vVnNtUEJwbVV6enE5c3EvRGtrc0JXTzhONHAzVlk0?=
- =?utf-8?B?cWVkYlg3OEo4cnp4ZDg5TjFwWG41YzVoM0xkdkY2ZGZlV2t6cmdoeGdObTZQ?=
- =?utf-8?B?ZUpBVW4yMUthVlVqb0pXdUlyNlVtYmdkblNnNzU4MjBrb2NhZTRsR0V3LzVC?=
- =?utf-8?B?UzFDMEREbWhiWU1vZkJHNUxxV3J1S3lPVVE1VVFuTlpkRFVPMjBNL3A5NEFp?=
- =?utf-8?Q?vXcgD9uPrZ69fAwg=3D?=
-X-Exchange-RoutingPolicyChecked: ARO+HN5jelNCfb05c097Y1U1oCpD/4wukCrUPCXa5dbppt3OvRo20RO65sVW0MHs8utbhbWgx54MxMg3Oj2QpVkKm7jzJhR/cPg0gTYzqZPSQ/+65luVUUaeLmDnJgMNk1zUVW8XKPlI9V2+sGa95kO4QuBXRYzKs1mfXENAZrU+y5QJ4M0rHXGAp2ryIUlxpo7AyAzY0NzkOteTqODXgNO73hlnm9Pbq+Qm3I1d8vNhHoo4lBaIL0XJW9jzxeALJs2tLcviyv/wN3YKZJMW9ndZENoReTFlRKefvCIBKC3AzP6vE1rMun6DeQId5itq2s/tU0h4d5OIdpRiAPo55g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ac5f1e3-1735-4bbd-2830-08df510d9ec2
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:18:25.3571
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DJ1K6i0qFxkKbulvHdlq5+699cEgoMwHyPAzjxhwCzzjPrCjOSmOXJxZF4FO3w1jApYjAWrCA7I377tSNyDNoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB5958
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-ceph-cap-idle-release-clean-only-v2-1-19cb641fb484@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOQQ6CMBBFr2K6dkynECSuvIdhMS2D1NSWtEgkh
+ Ltb4ACuJu/n579ZROJoOYnbaRGRJ5ts8BnU+SRMT/7JYNvMQklVoUQJhoceDA05dwyRHVNiMPl
+ 4CN7NUEgirEkiFSTyzBC5s99d8WgOTh/9YjNuu1ujt2kMcd5/mHDrHTol8b9uQkDoSq2rmq5l2
+ eq7cXMKFxPeolnX9QfC+Avu4gAAAA==
+X-Change-ID: 20261010-ceph-cap-idle-release-clean-only-30aa18a01a3a
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796282384; l=5280;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=IlrE7bmQHMWVm8srvly1hUvRTRc1FnhkRjVk6nPzdB8=;
+ b=x5xEg6HCRoTW+t6PXnloiME7cvuMejhdTElJ7hnN2/Ulu5SomPzzN60AwWPABTkatvvHaqNoS
+ 9QLsn1WX57cAdJXUbKDekjT9sfA03HBgyB/TeolTiMVIN6M96p7hqzJ
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-On 27/11/2026 18:34, Suyuan Wang wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> sdhci_msm_runtime_resume() enables the bulk clocks first. If restoring
-> the SDR DLL config or resuming the ICE fails after the clocks have been
-> enabled, the callback returns the error without undoing the clock
-> enable. On the ICE error path the OPP performance vote also stays in
-> place.
-> 
-> The PM core then keeps the device in the suspended state, so
-> sdhci_msm_runtime_suspend() does not run and nothing drops the vote or
-> disables the clocks.
-> 
-> On both error paths, disable the clocks first and only then drop the
-> performance vote with dev_pm_opp_set_opp(dev, NULL), so the clocks are
-> never left running after the vote is gone. On the DLL error path the
-> vote has not been taken again yet; the OPP core returns early in that
-> case, so dropping it there is harmless.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: 21f1e2d457ce ("mmc: sdhci-msm: Re-initialize DLL if MCLK is gated dynamically")
-> Fixes: c93767cf64eb ("mmc: sdhci-msm: add Inline Crypto Engine support")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+Commit 2377544a8ffe ("ceph: check the caps of a closed file after
+caps_wanted_delay_min") queues every regular file that still holds
+exclusive or write caps for a cap check caps_wanted_delay_min after its
+last close.
 
-> ---
-> Compile tested on arm64 (W=1, sparse). I don't have the hardware.
-> 
-> sdhci_msm_runtime_suspend() also drops the vote before disabling the
-> clocks. I left it alone to keep this fix small, and can send a separate
-> patch for it if you want.
-> 
-> Changes in v2:
-> - Disable the clocks before dropping the OPP vote, and drop it with
->   dev_pm_opp_set_opp(dev, NULL). dev_pm_opp_set_rate(dev, 0) does not
->   touch the clock, and calling it first left the clock running without
->   the vote (Konrad)
-> - Link to v1: https://lore.kernel.org/r/20261124-sdhci-msm-v1-1-75c70ed6569f@gmail.com
-> ---
->  drivers/mmc/host/sdhci-msm.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-> index 32b1bcba4..967843a30 100644
-> --- a/drivers/mmc/host/sdhci-msm.c
-> +++ b/drivers/mmc/host/sdhci-msm.c
-> @@ -2978,20 +2978,27 @@ static int sdhci_msm_runtime_resume(struct device *dev)
->  	if (msm_host->restore_dll_config && msm_host->clk_rate) {
->  		ret = sdhci_msm_restore_sdr_dll_config(host);
->  		if (ret)
-> -			return ret;
-> +			goto err_disable_clks;
->  	}
->  
->  	dev_pm_opp_set_rate(dev, msm_host->clk_rate);
->  
->  	ret = sdhci_msm_ice_resume(msm_host);
->  	if (ret)
-> -		return ret;
-> +		goto err_disable_clks;
->  
->  	spin_lock_irqsave(&host->lock, flags);
->  	host->runtime_suspended = false;
->  	spin_unlock_irqrestore(&host->lock, flags);
->  
->  	return ret;
-> +
-> +err_disable_clks:
-> +	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
-> +				   msm_host->bulk_clks);
-> +	/* Only drop the performance vote once the clocks are off. */
-> +	dev_pm_opp_set_opp(dev, NULL);
-> +	return ret;
->  }
->  
->  static int sdhci_msm_restore(struct device *dev)
+Leave out a file whose dirty data is not yet written back when that
+check comes due.  Its caps get checked anyway when its writeback
+completes (ceph_put_wrbuffer_cap_refs()), which flushes and gives them
+back in one message, 30-35s after the write with the default
+dirty_expire_centisecs.  An earlier check has to flush them first, a
+second cap message and a second inode update in the MDS journal for
+every such file.
+
+That extra cost hits any workload that writes files and closes them
+soon after.  Measured with mdtest on bare metal: 1 MDS, 2 BlueStore OSDs
+on NVMe, 4 kernel mounts, 16 processes.  "small files" creates files in
+one shared directory and writes 3901 bytes to each, "empty files"
+creates empty files, a directory per process.  Medians of 2 runs.  Caps
+messages are the ones the MDS handles, journal events the ones it logs,
+both per file:
+
+  +-------------+-----------------+--------+-------+
+  | workload    |                 | before | after |
+  +-------------+-----------------+--------+-------+
+  | small files | kops/s          |   6.64 |  7.87 |
+  |             | caps msgs/file  |   1.98 |  1.09 |
+  |             | journal ev/file |   2.98 |  2.09 |
+  | empty files | kops/s          |  10.15 | 10.31 |
+  |             | caps msgs/file  |   1.00 |  0.99 |
+  |             | journal ev/file |   1.99 |  1.98 |
+  +-------------+-----------------+--------+-------+
+
+The early check made writing small files 13% slower (from 7.66 kops/s);
+with this it is back to where it was.  Empty files still give their
+caps back early.
+
+Checking such files after a fixed delay instead does not help.  With
+10s or 20s writing small files is as slow as before (6.65, 6.66), with
+30s it is half way (7.36), and from 40s on it is the same as with this
+change (7.81, 7.88): by then writeback has given the caps back.
+
+Still queue such a file at its last close, and skip it only when the
+check comes due.  Its writeback may complete before
+caps_wanted_delay_min is up, e.g. with an fsync() or sync() around the
+close.  The check at writeback completion then still finds the caps
+wanted and leaves them to caps_wanted_delay_max: left out at close, the
+file would give them back about 65s after the close instead of 5-10s.
+
+Fixes: 2377544a8ffe ("ceph: check the caps of a closed file after caps_wanted_delay_min")
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+A follow-up to "ceph: check the caps of a closed file after
+caps_wanted_delay_min", which is already in the testing branch: v1
+also checks the caps of files with dirty data early, which costs the
+MDS a second cap message and journal event per file and made writing
+many small files 13% slower in mdtest.  This brings it back, see the
+numbers in the commit message.
+
+Alex pointed out in his review of v1 that a MAP_SHARED store on a
+client holding Fw but neither Fb nor Fc (the file in MIX) dirties the
+whole folio, so its writeback can overwrite a write another client has
+completed.  That happens without this patch as well, and is left for a
+separate discussion.
+
+Link to v1 of that patch: https://patch.msgid.link/20261008-ceph-cap-idle-release-v1-1-86e7a8bf36d0@clyso.com
+---
+Changes in v2:
+- Queue a file with dirty data at its last close again, and skip it in
+  check_delayed_caps_list() only if it is still under writeback by
+  then.  v1 left it out at close, so when its writeback completed
+  within caps_wanted_delay_min of the close (e.g. fsync() or sync()
+  around the close), the check at writeback completion still found the
+  caps wanted, and they were given back only after
+  caps_wanted_delay_max: about 65s instead of 5-10s (Alex Markuze).
+- Link to v1: https://patch.msgid.link/20261201-ceph-cap-idle-release-clean-only-v1-1-f4bb68a744db@clyso.com
+---
+ fs/ceph/caps.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index cc8748f7e0bd..9ea880f20559 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -5047,6 +5047,22 @@ static unsigned long check_delayed_caps_list(struct ceph_mds_client *mdsc,
+ 			break;
+ 		list_del_init(&ci->i_cap_delay_list);
+ 
++		/*
++		 * A closed file with dirty data not yet written back gets its
++		 * caps checked when the writeback completes
++		 * (ceph_put_wrbuffer_cap_refs()), and that check flushes and
++		 * gives them back in one message.  Checking them now could
++		 * only flush the dirty caps, not give back BUFFER while it is
++		 * in use: a second cap message and a second inode update in
++		 * the MDS journal.
++		 */
++		if (list == &mdsc->cap_idle_delay_list &&
++		    READ_ONCE(ci->i_wrbuffer_ref)) {
++			doutc(cl, "skip %p %llx.%llx with dirty data\n",
++			      &ci->netfs.inode, ceph_vinop(&ci->netfs.inode));
++			continue;
++		}
++
+ 		inode = igrab(&ci->netfs.inode);
+ 		if (inode) {
+ 			/*
+
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261010-ceph-cap-idle-release-clean-only-30aa18a01a3a
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
