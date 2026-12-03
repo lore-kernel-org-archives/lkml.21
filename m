@@ -1,85 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275650;
-	b=L70Cx3F6UyEi5D6/8fjcDu1bVOIl8YaFyl3LUh8SwxEAvUl+fFc4ArGp78+4/jQc0Pr/
-	 Iq8gFbiKSo9tlgRKy08vDxuQ0tH7OqmtL0ELqBNbYZ4IBaF7XUThHtdSe0T50KEdrQxxA
-	 ltC2DKAj1ivJuEnTCOwrAzOp9SoPFH8CodIMDsvmZfeTCVWhDzyizjl4Tc7Cmt4Ekp448
-	 r5OKnPGeM04oZ89tB2SGFmRSK7LaNSrhy9kE2no0I/X38kxmkQUoOSHbhRHYF1RmePAzx
-	 77bl3kUTbyYKoVkcmZ6Ma0/WGiK3sBw8JWHw9CbkpdTgfddHpW18OeYhg1RWNmSNuHQ==
+	t=1796275691;
+	b=PfS3b1OSAvaEeWGWubNm4+jUItrXw1jHIpB46IewgLPwO7YlhFv6lvi6BQIiQhIfEYuv
+	 WtHALoX0vZtxgDkmSBjj7kU6kEE/UmoV2IWWFMom32Q+ak5tcT/BRSR58+1q+f37P1DRM
+	 8SsXuBBe/1FXj2TU3YKxBa0KEtR2wqoi1A72d22FvuueYABAEN1hXvWGS6inlPSMLqdC8
+	 I6pOq02TctTu0eSOWuBcTn/zER52HQ9BnfIkwaxRDBcabnqIGQxKnxzN5tcQhktfQ79NR
+	 Gfj+zIDEhmyONauk/LuyAawnyoNnwJ3GRq5yrHIZps5KaVQsyVkfgGj3dSlzFt4F8QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275650;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=3oAE/g5lTSCNAO/STdfn2kdRtUI6uMRb7d/xOZwFAq4=;
-	b=VQGbYHlUcm4HxygsoujfmVxkzM4iw3vyWwRw32rsOkKr/XgvkMe0VHzsrUTXLlejJIJp
-	 p5EJQ1QFhP/xC3twa2SPpzq7hPx/yrBj4Lt0tSpck1k3ydwMwTJYrK3u+ScxEPG1ho+HX
-	 gYHic1KivLHvJ14553vQL2x68/Hwona4WOYvmavat0t3Fg4daEWbHAwVWDwwJwMPMfUAn
-	 8llZJYP7HoyjJrmQ/euqKTzGtl7YYWhYbofVu+cSP/y7Lz5MwaCUqD9i7ScDG5ybxuHwi
-	 2fvsOzGuTv4ipnPLv+KDk4vrWFuw64qB0gAVtUqhqrPBF5qKfimKjayoWhW6kxIUzLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275691;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/AIB7CK1gPVpllWiyxeCnnZAOxbGKHQWX+nQtB+TTzk=;
+	b=kJ+xl+SNMDlMdAzBkOoWWIlM9ASXRShCIt+4hh91zwj/3OYcrw5/qyA58kcEUq6idXjI
+	 vusjjYih1QKyW5mtj9nWzHAVT5KBnN+wc2nU+HCryCNXWy67jMTBbJgxDsd98SiELuz+d
+	 gIVne2V5qjcDfFBiaHi+GyriG7wflfn8HLdBGizusxbkhrXMGjEKUelnRy1FtzGkvZkfG
+	 3pMffQsaTtCuJeai+r8TzV/tB0WqaEhuE8qaF9/YyO3mdSsPwHbJH2IfMtjqocY10jKul
+	 k12WmdRtfafmepe5tXHudfeKalEnzC2CXZ8rnBdCsKmGFLFyij4MRDbLJp8Fh+IeLCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=bPi3RfbV;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=G3x8EnIW;
+	arc=none smtp.remote-ip=162.62.57.252
+Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21492606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21492606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E99F606A322;
+	Thu,  3 Dec 2026 05:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E99F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=bPi3RfbV
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94959217274so1376111285a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:27:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796275648; x=1796880448; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3oAE/g5lTSCNAO/STdfn2kdRtUI6uMRb7d/xOZwFAq4=;
-        b=bPi3RfbVxrqnHibnypnaf8dQJp5gXzpKE3C/aJPzdCR3D29SppRNuPqWC2vf7y5mwF
-         zAYfDok07os8Zn+f+EWX81EFHMz+5zUwTAV6BVvBqP3QLSa3GZ9C/rY0lFtQdos5x3nH
-         yja+VVO3KVr0J7+DuGhXGyFMdy6ohToUS200yRAY2rZEPa+j8L9sneBn8Qe6GzI899tZ
-         7uKLXXUtJbbXRgWJESPcOHnD8thNDHwvPtUMRcZ0Hd+Jgm6XOvXNgEyH5NiP3v+6RkS0
-         HISPo/cQQtvglXF9o3OvMtQqW4mmYOAxIF9pCF3JyOYGiKNCjmgvh/njIueIP7ChTdxS
-         C7VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796275648; x=1796880448;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3oAE/g5lTSCNAO/STdfn2kdRtUI6uMRb7d/xOZwFAq4=;
-        b=hSGKYKHECJWiEueThLzeh3J84sYzGIYKBVPkbNlH4tucqf/B6d1PErnmb0ZdJH1tJ0
-         jwCal/bL+T6d3GwJAk/VWBlYYlRrtlBY3baz7xxMFJiFri1kI3b2OCfU9XIuCdhuc2h5
-         Ra3g3NVg7cgbsUg5PTjsbzL5DlcbiqykegPHzaonGUEdEmkvTaWLAwh5MIhvfP/+AiNM
-         uedK97VnyZiyobf9V00po8ES1MRLZ9Ja78gSYxHh2ohCij0EGlJ4OJ8IoOI5XjRG/eWW
-         165I+mI2yFagco74r0dwLPkcFX+ueJECDxNDij79hO+PqL61fR/SpMXyw9s0Ew0h+9ia
-         tvbw==
-X-Forwarded-Encrypted: i=1; AL+hErHgrkaQp6IL1x5YP9LYLLcPuxZMn4MMWNc04Lmf6vRv0lcND6wACNXWNHUmuwB06RxtqEtmkIAJWqfKpoQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BKqXob7Tch+bnbOD5DShoGYk49RGUqAdlcirbrCNwyFy0pXDu
-	FZIsskgJ3xtdZ5bzwhbJuQlaaFuv3o1FJrIuShE/d1ZzKE/6e6Fr77FlXNWHB4lfu9E=
-X-Gm-Gg: AZFdTZfc9FaXYJ+psuHaWU5HGqKYi2Z0iJaqLdT7Hzu3+WZE5yato26usLq2kgT23df
-	bC0FjHrlNYuV+xOoh8PrZMPkU7I905a1Occd6IkDqjMV7jsmFL9ArJigRY11UYJF0c5dh8zYHZ5
-	kjCQSkSiwPorb0UMzB0kRoZ/ExMwfE8yUyZYEYbuXbnujHrk6HERwupTUdbGkQY7EpZld5ct4rz
-	Pb8cOq9WEslruH3ZvuWfY1nv6XNrNER8WwP87uUoSjncMtQj7VKI1A9OOyRH9t3gh2TCrl7K3a4
-	BBUga3Ce6ogvONQRuv90K6aZ6RplUvT8xXVXSXue9Myb/ziaD6uiXnBUuokfBkNPzUPjGaSwUHj
-	l3/t7VH5bfpIzrKH6eLccc8BNbVktz+Ww53n9KWRlyszRDumA3bvqsk2GZ3B+HkNAa/Rg4jHCHG
-	z/zbCHP677tPnE8I265Okv1UBga6xa4OXvC+8zwczd54Loz5ubyjZckqaOqvYbgbuz9qmkBbiN+
-	nFm+AEfVioA/1QBE43yYl41K6Ye0p6+kasI2qn+hIjwlif0F307u5+QtVHNqwTVEE2DTEIQdziL
-	QB/ZQPbtKZ3J08zRqXJ4mdgp5vqyA/xlg/rGX/evqcr8YuifwXyS0hB1QKd0VAJwwSKM9BFF2ma
-	KJf7AP+I=
-X-Received: by 2002:a05:620a:6494:b0:93e:bdeb:f067 with SMTP id af79cd13be357-949ba9fdbb5mr7335469785a.48.1796275647941;
-        Wed, 02 Dec 2026 21:27:27 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2250746485a.31.2026.12.02.21.27.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:27:27 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=G3x8EnIW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796275684; bh=/AIB7CK1gPVpllWiyxeCnnZAOxbGKHQWX+nQtB+TTzk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G3x8EnIW3JH7svLSKitqjAYTdxdHG8AWcBmMPwJHgz+aUJmmpbhrfON4dp2saAFqH
+	 ww3vEMTvRsPz/GMl0vmR+hJTUjzdnE4eg07WuOCGQVMHVBHWvKcvv63tGhElfuk6B8
+	 RbwLIm3LFLERAHASEBgNk5xWxEF+fha9jRiWQH0o=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 702172B2; Thu, 03 Dec 2026 13:28:02 +0800
+X-QQ-mid: xmsmtpt1796275682tydjs9udf
+Message-ID: <tencent_471395EE17D2572C67F2E24DD6B81F620408@qq.com>
+X-QQ-XMAILINFO: OeJ9zRfntlNPqW2J0dkPizIQkmhr7IV1jN1AuwkmP/p/QtTmsPE88bgZTPgz4I
+	 OrRYy1leYfbFHymD+p834pIB8mTxkKGD0JY9EruDST9ScWYsuAOiWgvV1O7vCihnNYeniqSKOLIa
+	 QUoZ6plAQWYV/IRCXt1ouAPfbOBGg72Oqd4KymgNhWHa5/HFGL5hIyg612XExsux3+d2ZJXAyGHO
+	 vxM4KauZp/U9oYT4rJappn7gdoe5/lLe2kEhjytCa02NkL2gOVCRtUxWpx+pa5W7sPMAbEk+3wv4
+	 uMcmQFr4bWxIIP53DrnGAARjBemA25YCWCPacs47q/anUgaJiWuuSJTwXd8xf00ead83wgCSHsSG
+	 8JnyBp7Hks8Ml9ZZhsEZbWe5aXLgqXZMJiD4sHmbpiWQ3bxCIqMqwOjxuFQhv+v7H1byUeaaC7vm
+	 DDdwPkEIANobxHfjuDwV8Fm4UceB1Jby8lzixm3KhkrsWfrRFwc0HV3d85aGzu2PxF5sIZVK82q1
+	 uUH0BUQ0nqzkHgmUn8f731J82k7ZoBfxyJwR6eGa+XvbLk5Zihg7so3/AjEDzwF4B/MLi+AdoQIB
+	 GYKpbqAy6y1GXgQQANxNU2f94rjhldOy0msdjqEtBztfP6fteXp8i4vaImRpelUPpANg8LbntEbB
+	 Q9U9+V5Z2mGGn9wO+/kWMkWEkFHuEoA20P/l4F4W4/3WrH43TTpOvASbNEbXZP8eSoDvS62IE0Um
+	 Y0+Q6BxFl2RJafxjcQznh2JOovOqb5qeDu6mWj8WeYX5kJ/6yVFSL7PG5kouJbV1p5+B6MrBCUiP
+	 E5lXHOx/diAOr5ox/qYwiiu7/STMeEm29+HWqRJqzH1cOJdIh6Wy54B/Xmf0oRLTYn8az/IZ8MIl
+	 T4YFR5AkgxlrLOrHS5rK1kp56B6y69UoKShMd+LqfqhIuHNc32lBG/ng62Zh2Jut17EZTq3K2FfG
+	 hc8KMdMIigck2mo3IsvK/NGLxU0RsOvnv7ch0inyDw++MuJ57+ylRhH3Xro8X6+W1X5PPWRE+g8N
+	 cHVkZ2uxuyDK5XcAalZ8KJKL0sjzKGcUMBDbVJ+w==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Shuai Liu <847807867@qq.com>
+To: poilandgginchi@gmail.com,
+	aliceryhl@google.com,
+	gregkh@linuxfoundation.org
+Cc: arve@android.com,
+	tkjos@android.com,
+	brauner@kernel.org,
+	cmllamas@google.com,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] rust_binder: unregister shrinker if binderfs initialization fails
+Date: Thu,  3 Dec 2026 13:28:02 +0800
+X-OQ-MSGID: <20261203134000.847807867.review-binder-v4@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203032206.1039135-1-poilandgginchi@gmail.com>
+References: <20261203032206.1039135-1-poilandgginchi@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,123 +85,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 29/32] mm/ksm: use a migration counter to detect KSM
- folio migration
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
-Date: Thu, 03 Dec 2026 00:27:25 -0500
-Message-Id: <179627564549.2841792.13187972375134523049.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-29 11:07 +0100, David Hildenbrand (Arm) wrote:
-> ksm_get_folio() holds no reference on the folio referenced by
-> stable_node->kpfn. If the folio at stable_node->kpfn is no longer our KSM
-> folio, it was either freed or migrated. When freed, we can drop the
-> stable node; when migrated, we have to look again for the migrated
-> folio.
-> 
-> However, a second migration might have migrated the KSM folio back to
-> the very same page in the meantime: stable_node->kpfn would be
-> effectively unchanged and the KSM folio is still alive.
-> 
-> Consequently, we might remove the stable node of a KSM folio that is
-> still mapped, resulting in a use-after-free of the stable node, for
-> example, in rmap_walk_ksm().
-> 
-> Let's fix it by storing a migration counter in the upper bits of
-> stable_node->kpfn, incremented on each migration of the KSM folio. The
-> existing check whether the value changed will then also detect a KSM
-> folio that migrated back, and a freed KSM folio will still be detected
-> as such.
-> 
-> As a pfn never needs more than 64 - PAGE_SHIFT bits, convert
-> stable_node->kpfn to a u64, and use the remaining PAGE_SHIFT bits (at
-> least 12) for the counter. A wrap-around would require 4096 migrations
-> of the KSM folio while ksmd is between two reads in ksm_get_folio():
-> not relevant in practice, because even two migrations back and forth
-> would be hard to hit.
-> 
-> This change doesn't grow the size of a stable node on 64-bit, which is
-> what we care about. We don't care about 32-bit and likely we should make
-> KSM 64-bit-only soon.
-> 
-> Note that on 32-bit, the pfn will always reside in the lower 32 bits,
-> and every update changes the upper 32 bits, which hold the counter. So
-> even if we read a value torn by a concurrent update (2x32-bit accesses),
-> the pfn will be valid, and due to the existing barriers, the value
-> cannot look unchanged after a migration.
-> 
-> Rename stable_node->kpfn to stable_node->kpfn_seq to catch all users,
-> and add helpers to access the pfn.
-> 
-> This has low urgency, as it should be extremely hard to hit in practice.
-> As this was not reproducible and wasn't reported so far, and the change
-> is not trivial to backport, let's not CC stable.
-> 
-> Fixes: c8d6553b9580 ("ksm: make KSM page migration possible")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi Poil,
 
-Did finally reproduce the UAF.  It was very convoluted and required
-root to get there.
+Reviewed-by: Shuai Liu <847807867@qq.com>
 
-I don't love the new counter but i don't have a better suggestion so
-bleugh.
+I reviewed the patch and verified it:
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+- Applied cleanly on top of master (d06ce6f1eb5ee).
+- Build-tested with CONFIG_RUST=y and CONFIG_ANDROID_BINDER_IPC_RUST=y
+  (clang 18, rustc 1.100); the Rust Binder object compiles cleanly.
+- Boot-tested in QEMU: the Rust kernel KUnit suites pass and
+  rust_binderfs mounts with the expected devices (binder, hwbinder,
+  vndbinder, binder-control, features) and unmounts cleanly, no
+  warnings in the boot log.
+- The unregister() ordering is correct: shrinker_free() before
+  list_lru_destroy(). mm/shrinker.c confirms shrinker_free() waits
+  for in-flight callbacks via wait_for_completion() and never touches
+  the caller-owned list_lru, so destroying the list_lru afterwards is
+  safe and no double-destroy can happen (list_lru_destroy() is
+  idempotent anyway).
 
--- 
-~Gregory
+One side note: the pre-existing Error::from_errno(ret) with ret == 0
+in the shrinker_alloc() failure path of Shrinker::register() is
+already addressed by Adhyansh Verma's pending patch "rust_binder:
+return ENOMEM on shrinker allocation failure", so nothing to do here.
+
+Thanks,
+Shuai Liu
 
