@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313438;
-	b=eqMSLTN+R+3zl7BWvsYQTy/Kn/z6Aa2xD27LXWEd1+WuCUIGIwcx4ovyoVON2oZM6E+f
-	 LS6sgVkWsdXLvlHnN26gGCB5J35m33nqISv46sz711h4widQInE5DXBEMcSqU33yH2AYx
-	 Q73IbaLOvcsS0oEo2D/16799J1UzK0+Lsu8I+DNoDkohDmU0C+WUQvmepP4wdfYwaD8qY
-	 De+kvybvsz4nCm4/2UQ7tBuze7FZ+DQt8PjDk4sk7yfPyUe9nSlGL0/fAc91aUdoCVVVp
-	 81SvrpBBkg9B9K3WiSAwyALo6qAbM+hZtgy5F6/bW8a3xQOu6pBnNp9cq7kX/n5SQVw==
+	t=1796313446;
+	b=Kgyx4MoCRb/rKDMUJAiGbymN7JwechdFK5XllPpQjCS8P50F6pGC1GJx3S+6SkMbO1cn
+	 u8u/avKHZ1HWynHhV/YPeezsQ4yxSENWIMnJjVouLf/clcgfnm4vFhCSahwyXaZ+geSSE
+	 5okBCVzRviuKu554yyOGgGgDcHDwN9v68aZgOImtFTqs8aG74ZgRYHK7S2REr/9zUDBc7
+	 kPob7Kw0m0HSUaTp0oLxLMA1emSW8T+OSnx3kTRJbrfwqjLmSzdifEiiO7sZDr5irMGt7
+	 Sn7OGsUXpsZaDdm2LHWKOQusm0xGCzGOhOQnYRh0lfcR7DXd25GJBI7iEphh/N9jGIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313438;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RHDH7RpgugrMX2SoMeiSbILAu7oLWhBHO20Z0xVukLQ=;
-	b=uceg1I1RFSU06JZyoWhCgmddwpajGpel7gm6GTYC8BCPPFWMRnLfp/Tm5jZQ0AQMyAhh
-	 R/4jt/KLAU9lpHB8B0tmajlT+hPLCkI+f6Y7whTz7j1EZon8XKfuD9XnsMLAi9lPFyge4
-	 CZX/3+uJ6huCBCwa/A7hxiLNxsAetDjI6V2C+beq2DxM0sM7vCNIBEg1t8nkv5EkEU0MQ
-	 OZhpBIbzbHmvhB/q1wDhUf9XEsAnz17AGEOAPYnZnjUTzN6gIADQuinrlroThJmqCT4EW
-	 +G500OnuQHa359XpOLb4Cz8L/yy6dh3TE5M1Np5XhO4ES89L7DPnqSm7Hxk3VsbdQ0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313446;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=K6A1AUnJNMa4usILQzvvROJ8a3LHFA3QTsXpc2tdQtM=;
+	b=0W0K5WF2sCt+yhfwaie31aMVozLv6yc4J0+3HGBAJku/IzGRTCelAY4HlSFwJYiAyFtJ
+	 64U8l2c0AtQ3+uuQ89L7ohOJgQ8McDC//hD6JUEKAJGiWXeJqmX64BXgWcND3czg8T6/M
+	 xVyaqVDrhdrHkHyRCtiwIZzqpb9ym/BAkC1ypWf3ku9UK77ag69JTcoSMseqvWQd9+ktO
+	 sZLB90Dyg1vybvAK4/Um8SHFhZgM+dGfLrbawDruk1/ePuWFBm0/41PRYAV2tAc1ifODG
+	 eBkTYUM+7/FNPFamIf7wmpVU0gS3frNW2Z/8Ziq0hrfJ7meJewt+jXpSi0d7VN+7h5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQcKDnuq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxtgNarQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3176B606A322;
-	Thu,  3 Dec 2026 15:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044A4606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQcKDnuq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FFF1F000C1;
-	Thu,  3 Dec 2026 15:57:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxtgNarQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2011F000C1
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313437;
-	bh=RHDH7RpgugrMX2SoMeiSbILAu7oLWhBHO20Z0xVukLQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XQcKDnuqTGuNZJqRkgYXZ+F81M7jOgHEGer69YziSN+ghy6vcH4xWag+amVpI4Ruv
-	 QY8eY70J4t3mPWaQeRdtjrVsctlTt2zsjtybakvoWjM+EWkHgoivPqrGg6uv0assSV
-	 96IKVStoltswpdpPQnq33iUsGpDD3LItujSJ7dojG0ufKEV5efHkDOtm3B6D1QNE6I
-	 4z+Hp993o0T7SvIquczOypBIvUg1TsrQNVtcDpzpU2yGs5h7axMpG/gB/Q1ixera9Z
-	 AFg2TNDFztm5OD0XbxAjciVewtpiSCZxJrPVp5x2VlTUnQHCmwpdV8SMXvNVmihQBD
-	 Xop3PJoJsbZOQ==
-Message-ID: <sashiko-outbox-248162@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 10/39] sched/deadline: Rebuild the root domains'
- accounting from the task list
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ddec085e0ec25b6837ef177f0de1532e017d7d89.1796296313.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <ddec085e0ec25b6837ef177f0de1532e017d7d89.1796296313.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:57:17 +0000
+	s=k20260515; t=1796313445;
+	bh=K6A1AUnJNMa4usILQzvvROJ8a3LHFA3QTsXpc2tdQtM=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=jxtgNarQHwj5LEi5HLCYVOm+mrkjPVG2Y1e2YwJrsUc9ZOYkzvFJuY3Sh8jnFYrBZ
+	 cqOB0vOutCNiesuD+DfNO4YpRMIDi4MS06fb2vei8XlTwqiQmXV0Mm9B/OwrcoBZlR
+	 nb44TaHEdhauP4g48BMv6p0SpU2ye3ScTqH7pnL4MPYUFVhMvZTt5xUS/U8Cby6kyH
+	 taXGmW/Ms3LOlUeAcVegE/JspEe4XbLftQIM1TF/Rzw7+IQpWk2IzBbrD2wM471zXZ
+	 qfExtkY83KG8Wc08uMZncxwiFx2RPo0g8+ja8dp56RtsEphofMU7txnoa8j223WLpQ
+	 pRyIIOwCpevYw==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3adef977ad9so108456921fa.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:57:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFK7OjlIEyTmdwGAGMomMNQKkr4ZDdcE1jpOq/WxnG8yfYvTZtt3dOEJ6wUBSZb+qGdyz+LxRqyatcXiEY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z851xOH4tu7egjdkFCYFcClrsbfqHVOpb3fMANhxPDO5yiRlQ+8
+	khraR+HCMfWg7z+l0KZzFUf9cMqP1yQpdU9GC/yhYRTvY7QP+3MRjiaB8jZChsOsJ2UM8ztugDJ
+	WoPeglbo7FBvsTVhZLJQnBqaMcvRZyhU=
+X-Received: by 2002:a05:651c:2127:b0:3ae:5909:3c47 with SMTP id
+ 38308e7fff4ca-3ae7fa64618mr132693321fa.27.1796313444043; Thu, 03 Dec 2026
+ 07:57:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,195 +58,157 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261115171150.64431-1-olivier@mgcrea.io> <20261115171150.64431-3-olivier@mgcrea.io>
+In-Reply-To: <20261115171150.64431-3-olivier@mgcrea.io>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 00:57:10 +0900
+X-Gmail-Original-Message-ID: <CAGb2v66t9kHLNdp4PkOrtVWr0qWF_PU_5TPUL7+06MhRRjun-A@mail.gmail.com>
+X-Gm-Features: Aa3M54o6xqoxNZcESPjHHtp2pIl9Beb12A-pnoLar3WT11VpAK0FN2cQUUCcxW4
+Message-ID: <CAGb2v66t9kHLNdp4PkOrtVWr0qWF_PU_5TPUL7+06MhRRjun-A@mail.gmail.com>
+Subject: Re: [PATCH v2 2/7] mfd: axp20x: Add support for the AXP2101
+To: Olivier Louvignes <olivier@mgcrea.io>
+Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] sched/deadline: O(all threads) walk under tasklist_lock in
-  dl_rebuild_rd_accounting()
-- [Low] sched/deadline: dead src_cs_head, stale cpuset_locked name,
-  leftover externs
-- [Low] sched: stale cpuset_locked name and lock comments in
-  __sched_setscheduler()
-- [Low] sched/deadline: data race on p->dl.dl_bw in
-  dl_add_task_root_domain()
---
+On Mon, Nov 16, 2026 at 2:12=E2=80=AFAM Olivier Louvignes <olivier@mgcrea.i=
+o> wrote:
+>
+> The AXP2101 is an X-Powers PMIC with five DC-DC converters, several
+> LDOs, a charger and a fuel gauge, used on the HiBy R1 among others. Add
+> it to the axp20x core with its register map and interrupts, and cells
+> for the regulators, the USB power supply and the battery charger. It
+> powers off through bit 0 of COMM_CFG (0x10), not AXP20X_OFF_CTRL.
+>
+> There is no datasheet behind this: the register map comes from the
 
-commit c4ca672f54bfcb613c3239a48123aa44bc43b690
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+So I actually found datasheets: https://github.com/eggfly/AXP2101
 
-sched/deadline: Rebuild the root domains' accounting from the task list
+And there are two variants, a linear charge and a SW charge. So
+first you need to say which variant you are targeting. From a high
+level it seems the major difference is whether one of the DCDC buck
+converters is used for the charger or not.
 
-This commit replaces the cpuset-based walk in dl_rebuild_rd_accounting()
-with a tasklist walk gated by a global count of bandwidth-holding
-deadline tasks (dl_nr_bw_tasks), and adds dl_accounting_mutex to
-serialize admissions against rebuilds when CONFIG_CPUSETS is disabled.
+This is also seen on the AXP717. However we didn't really model it yet.
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 4159abfbbbb53..7628cf77bdfd2 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
+> GPL-2.0 AXP2101 driver of the hiby-custom-kernel project
+> (github.com/Jepl4r/hiby-custom-kernel), an open replacement for HiBy's
+> closed module, and was checked against the chip's state on a running R1.
+>
+> Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+> ---
+>  drivers/mfd/axp20x-i2c.c   |   2 +
+>  drivers/mfd/axp20x.c       | 107 +++++++++++++++++++++++++++++++++-
+>  include/linux/mfd/axp20x.h | 114 +++++++++++++++++++++++++++++++++++++
+>  3 files changed, 221 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/mfd/axp20x-i2c.c b/drivers/mfd/axp20x-i2c.c
+> index 5c93136f977e..c1f7bb8e3a14 100644
+> --- a/drivers/mfd/axp20x-i2c.c
+> +++ b/drivers/mfd/axp20x-i2c.c
+> @@ -69,6 +69,7 @@ static const struct of_device_id axp20x_i2c_of_match[] =
+=3D {
+>         { .compatible =3D "x-powers,axp717", .data =3D (void *)AXP717_ID =
+},
+>         { .compatible =3D "x-powers,axp803", .data =3D (void *)AXP803_ID =
+},
+>         { .compatible =3D "x-powers,axp806", .data =3D (void *)AXP806_ID =
+},
+> +       { .compatible =3D "x-powers,axp2101", .data =3D (void *)AXP2101_I=
+D },
+>         { .compatible =3D "x-powers,axp15060", .data =3D (void *)AXP15060=
+_ID },
+>         { },
+>  };
+> @@ -86,6 +87,7 @@ static const struct i2c_device_id axp20x_i2c_id[] =3D {
+>         { "axp717" },
+>         { "axp803" },
+>         { "axp806" },
+> +       { "axp2101" },
+>         { "axp15060" },
+>         { }
+>  };
+> diff --git a/drivers/mfd/axp20x.c b/drivers/mfd/axp20x.c
+> index 4d770e718716..2d2c5ded02c3 100644
+> --- a/drivers/mfd/axp20x.c
+> +++ b/drivers/mfd/axp20x.c
+> @@ -48,6 +48,7 @@ static const char * const axp20x_model_names[] =3D {
+>         [AXP806_ID] =3D "AXP806",
+>         [AXP809_ID] =3D "AXP809",
+>         [AXP813_ID] =3D "AXP813",
+> +       [AXP2101_ID] =3D "AXP2101",
+>         [AXP15060_ID] =3D "AXP15060",
+>  };
+>
+> @@ -218,6 +219,34 @@ static const struct regmap_access_table axp313a_vola=
+tile_table =3D {
+>         .n_yes_ranges =3D ARRAY_SIZE(axp313a_volatile_ranges),
+>  };
+>
+> +static const struct regmap_range axp2101_writeable_ranges[] =3D {
+> +       regmap_reg_range(AXP2101_COMM_CFG, AXP2101_LOW_BATT_WARN),
+> +       regmap_reg_range(AXP2101_PWROFF_EN, AXP2101_FAST_PWRON_CTRL),
+> +       regmap_reg_range(AXP2101_ADC_CH_EN, AXP2101_ADC_CH_EN),
+> +       regmap_reg_range(AXP2101_IRQ0_EN, AXP2101_IRQ2_STATE),
 
-[ ... ]
+There are holes in this range.
 
-> @@ -3181,9 +3119,7 @@ static void clear_attach_data(struct llist_head *he=
-ad, bool cancel)
->  	llist_for_each_entry_safe(cs, next, lnode, attach_node) {
->  		init_llist_node(&cs->attach_node);
->  		if (cs->nr_migrate_dl_tasks) {
-> -			if (!cancel)
-> -				atomic_add(cs->nr_migrate_dl_tasks, &cs->nr_deadline_tasks);
-> -			else if (cs->dl_bw_cpu >=3D 0) /* && cancel */
-> +			if (cancel && cs->dl_bw_cpu >=3D 0)
->  				dl_bw_free(cs->dl_bw_cpu, cs->sum_migrate_dl_bw);
->  			cs->nr_migrate_dl_tasks =3D 0;
->  			cs->sum_migrate_dl_bw =3D 0;
-> @@ -3272,7 +3208,6 @@ static int cpuset_can_attach(struct cgroup_taskset =
-*tset)
->  			 * contribute to sum_migrate_dl_bw.
->  			 */
->  			cs->nr_migrate_dl_tasks++;
-> -			oldcs->nr_migrate_dl_tasks--;
->  			if (dl_task_needs_bw_move(task, cs->effective_cpus))
->  				cs->sum_migrate_dl_bw +=3D task->dl.dl_bw;
->  		}
+> +       regmap_reg_range(AXP2101_TS_PIN_CFG, AXP2101_BTN_CHG_CFG),
+> +       regmap_reg_range(AXP2101_DCDC_OUTPUT_CONTROL, AXP2101_DLDO2_CONTR=
+OL),
 
-[Severity: Low]
-Can src_cs_head be removed now that nr_deadline_tasks and
-oldcs->nr_migrate_dl_tasks-- are gone?  cpuset_can_attach_check() still
-adds oldcs to src_cs_head, and clear_attach_data() only unlinks it
-without reading or updating any source-cpuset state.
+And this one. Please split them.
 
-Separately, dl_add_task_root_domain(), dl_clear_root_domain(), and
-dl_clear_root_domains() in include/linux/sched/deadline.h no longer have
-callers outside kernel/sched/deadline.c and can be made static.
-
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 7d1e305049c25..889a70314918c 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-
-[ ... ]
-
-> @@ -3712,7 +3728,13 @@ void dl_add_task_root_domain(struct task_struct *p)
->  	struct cpumask *msk;
-> =20
->  	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
-> -	if (!dl_task(p) || dl_entity_is_special(&p->dl)) {
-> +	/*
-> +	 * Count nothing for a special entity, or for a task with no
-> +	 * bandwidth. The walk of the task list also finds exited tasks. An
-> +	 * exited task whose bandwidth went with its parameters has a dl_bw
-> +	 * of 0.
-> +	 */
-> +	if (!dl_task(p) || dl_entity_is_special(&p->dl) || !p->dl.dl_bw) {
->  		raw_spin_unlock_irqrestore(&p->pi_lock, rf.flags);
->  		return;
->  	}
-
-[Severity: Low]
-Can the unmarked reads of p->dl.flags and p->dl.dl_bw here race with
-__dl_clear_params()?
-
-CPU0                              CPU1
-__schedule()                      dl_rebuild_rd_accounting()
-  dequeue_task_dl()                 dl_add_task_root_domain(p)
-    dequeue_dl_entity()               raw_spin_lock_irqsave(&p->pi_lock)
-      task_non_contending()
-        dl_task_release_bw()
-        dl_release_params()
-          __dl_clear_params()
-            dl_se->flags =3D 0;         if (... || dl_entity_is_special(&p-=
->dl)
-            dl_se->dl_bw =3D 0;             || !p->dl.dl_bw)  <-- data race
-
-When a dying deadline task past its 0-lag time runs task_non_contending(),
-__dl_clear_params() writes dl_se->flags and 64-bit dl_se->dl_bw under
-only rq->__lock after dl_task_release_bw() has dropped dl_departed_lock.
-Meanwhile dl_add_task_root_domain() holds only p->pi_lock, so KCSAN can
-flag a data race and 32-bit architectures can observe torn 64-bit reads.
-
-Later patches in this series (commit "sched/deadline: Record the root
-domain holding a task's bandwidth" and commit "sched/deadline: Leave a
-dying task out of a rebuild of the accounting") prevent bandwidth
-corruption here, though the unmarked accesses remain.
-
-Using READ_ONCE()/WRITE_ONCE() on dl_bw and flags, or moving the
-!p->dl.dl_bw check under dl_departed_lock, would avoid the race.
-
-[ ... ]
-
-> +void dl_rebuild_rd_accounting(void)
-> +{
-> +	struct task_struct *g, *p;
+> +       regmap_reg_range(AXP2101_GAUGE_CFG, AXP2101_GAUGE_CFG),
+> +};
 > +
-> +	lockdep_assert_cpus_held();
-> +	lockdep_assert_held(&sched_domains_mutex);
-> +	lockdep_assert_cpuset_lock_held();
-> +	lockdep_assert_dl_accounting_held();
-> +
-> +	dl_clear_root_domains();
-> +
-> +	/*
-> +	 * Without a task that holds a bandwidth, there is nothing to count.
-> +	 * The walk would still visit every thread of the system. A CPU
-> +	 * that goes offline or comes back runs a rebuild, so a suspend and
-> +	 * a resume run one for each CPU. A task gets a bandwidth under the
-> +	 * locks this rebuild holds, so the count cannot leave 0 meanwhile.
-> +	 */
-> +	if (!atomic_read(&dl_nr_bw_tasks))
-> +		return;
-> +
-> +	read_lock(&tasklist_lock);
-> +	for_each_process_thread(g, p) {
-> +		/*
-> +		 * Test the class without the task's locks, and take them only
-> +		 * for a deadline task. A task enters the class under the locks
-> +		 * this rebuild holds, or by a boost. A boost brings no
-> +		 * bandwidth of its own to count.
-> +		 */
-> +		if (dl_task(p))
-> +			dl_add_task_root_domain(p);
-> +	}
-> +	read_unlock(&tasklist_lock);
-> +}
+> +static const struct regmap_range axp2101_volatile_ranges[] =3D {
+> +       regmap_reg_range(AXP2101_PMU_STATUS_1, AXP2101_PMU_STATUS_2),
+> +       regmap_reg_range(AXP2101_PWRON_STATUS, AXP2101_PWROFF_STATUS),
+> +       regmap_reg_range(AXP2101_BATT_V_H, AXP2101_DIE_TEMP_L),
+> +       regmap_reg_range(AXP2101_IRQ0_STATE, AXP2101_IRQ2_STATE),
+> +       regmap_reg_range(AXP2101_BATT_PERCENT_DATA, AXP2101_TTF_L),
 
-[Severity: Medium]
-Does holding read_lock(&tasklist_lock) across for_each_process_thread()
-here introduce a latency and lock-contention regression when a deadline
-task is active?
+Missing AXP2101_COMM_CFG, AXP2101_GAUGE_RESET, AXP2101_WDT_CTRL, and
+AXP2101_SLEEP_WAKEUP.
 
-With CONFIG_CPUSETS, rebuilds previously skipped cpusets with no deadline
-tasks and never took tasklist_lock.  Now, as long as even one task holds
-deadline bandwidth (including a departed task waiting on its 0-lag
-timer), every CPU hotplug or suspend/resume rebuild walks every thread in
-the system with read_lock(&tasklist_lock) held.
+[...]
 
-On non-PREEMPT_RT kernels that disables preemption for milliseconds (0.7
-to 1.2 ms per rebuild on 10,000 threads) and stalls
-write_lock_irq(&tasklist_lock) callers such as copy_process() and exit
-paths, multiplied across every CPU on suspend and resume.
+> @@ -1325,6 +1422,12 @@ int axp20x_match_device(struct axp20x_dev *axp20x)
+>                 axp20x->regmap_cfg =3D &axp717_regmap_config;
+>                 axp20x->regmap_irq_chip =3D &axp717_regmap_irq_chip;
+>                 break;
+> +       case AXP2101_ID:
+> +               axp20x->nr_cells =3D ARRAY_SIZE(axp2101_cells);
+> +               axp20x->cells =3D axp2101_cells;
+> +               axp20x->regmap_cfg =3D &axp2101_regmap_config;
+> +               axp20x->regmap_irq_chip =3D &axp2101_regmap_irq_chip;
+> +               break;
 
-Tracking bandwidth-holding sched_dl_entity objects on a dedicated list
-updated in __setparam_dl() and __dl_clear_params() would keep rebuilds
-O(deadline tasks) without taking tasklist_lock.
+Please stick with one ordering for all the objects you add.
 
-> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-> index 595bdb9bd04f3..145940d0ce4de 100644
-> --- a/kernel/sched/syscalls.c
-> +++ b/kernel/sched/syscalls.c
-> @@ -568,6 +568,7 @@ int __sched_setscheduler(struct task_struct *p,
->  	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
->  		cpuset_locked =3D true;
->  		cpuset_lock();
-> +		dl_accounting_lock();
->  	}
+Either it's between AXP8xx and AXP15060, or just before AXP717.
+Pick one. If there's a reason to have different orders for different
+types of objects, explain it in the commit message.
 
-[Severity: Low]
-This isn't a bug, but cpuset_locked now tracks dl_accounting_lock() as
-well (and only dl_accounting_mutex without CONFIG_CPUSETS).  Renaming it
-to dl_accounting_locked and updating the cpuset_mutex-only comments in
-__sched_setscheduler() would keep the locking documentation accurate.
+>         case AXP803_ID:
+>                 axp20x->nr_cells =3D ARRAY_SIZE(axp803_cells);
+>                 axp20x->cells =3D axp803_cells;
+> diff --git a/include/linux/mfd/axp20x.h b/include/linux/mfd/axp20x.h
+> index b352661d99a1..21db12a4156d 100644
+> --- a/include/linux/mfd/axp20x.h
+> +++ b/include/linux/mfd/axp20x.h
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D10
+[...]
+
+> +#define AXP2101_DCDC_MODE_CTRL         0x87
+
+> +#define AXP2101_TTE_H                  0xa6
+> +#define AXP2101_TTF_L                  0xa9
+
+Datasheet does not have these registers.
+
+
+ChenYu
