@@ -1,104 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796330561;
-	b=ViUx/MKfRKg22r1u0NbQjcXKviQwr1/H3tHEIvdzACwLnHehXY/+CeW1J9JUUnHEaWVI
-	 K/nNe1WYBm4BwfvD0yKH3m+APmFR6SMPoECeqQarnD/fx6GaAcpeo09RmSTXuPK0VJhHb
-	 c/UPAfzRlWcaOj9UejGTuQf74j7EZNdyEeH3IKkKaRELDwkkNa+xuJ9WZF/6eJNxyspDV
-	 sIYnGWsMryQYVd3C01Oy8Q+fWfB/VTsh6rRfn3oXGb5yjsBgru9wXrIPYm/wvlcOt79+M
-	 VZ3ctAxCk7opZFbBF86S0wut6WLekU0gXf+dxuWRa/PSVz81COYiFMGYzsu0g3o6qCA==
+	t=1796330598;
+	b=bc1sRvMLNy6vtCMw4rbAKxRYOrxrxrjp3mb5ABnVyLdrCeqcpoSFMn6k1s2F1TWhXmg+
+	 DlaYz9V1SVTWu57xHhTiW+j/w8sOLUw6kAF0Pr0vaPeN8c5SYXWjaeknLhwvJXTj5hTNc
+	 NXL0zb+49V9NhRHuiw1Ra99qjFhPieVghAZaI4M68hmv1228tHBsrN6eHS3UN/C4Bt69a
+	 HANoSr/ujEtvAd9Zw3/qbnkWAOcfb57s2NOvxzLWdmoctd67YMW8EShyhChQDv8y4yTks
+	 SAnxPvBzIMf5qCgEiKYo3aho29cxkPddkt7vMLFx/7BwEAw26kvF4RaJSUfcJBVAgwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796330598;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4zGJAGOLR0EBRp/iPw3zUeOLFLQ23r8bOrSQ8jbKsis=;
-	b=g4pjDYoktWVbZ32uJEFnV+tYd7FhdKB8EK/ekjUyAvogFIVHdm9d5vD9MuXh9hI4/DID
-	 sobAAXgvc805pdyHugiJD0ySOf9+BUDMVVBWVgXO3F3fYb0oGnnxb33yHCRB/ERwQElul
-	 cOuUzsH6CI9bnEjzgoOb2bK/czkiXGlyr440x6zXafFqVE7CckIGokcCDd7ZmkaV73nHk
-	 Wxi+u1s+EEYTzGYjrFRQerjv5w2dLwodbAFX5PZt8WQQAuHc3U6niz2T+Lk98Il5cFENi
-	 Y67I+zc+kB1t4gwBMKTUJjfrBKbhfqT+s7zFqnR0yA66h3sTu29U8ebyLp1Gyf7FwjA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=y1hrgPCCjpS26tvosP5sOVrjFo6Vg2BVZPm1gUNckp4=;
+	b=VZ5M4MVrRJgN976E2jD6WEOXFRN5hMduoRjJU09CuIOCZ8xiuC/fIIXTeOR2O0HO7y0o
+	 tFE1u4JYEguhnyUNlCMWyW44EjWQbvFl8tgLnHxTB3C2nfZHPs8BTGClRo9C4LZ8mRyMK
+	 /KjiDC5jQb5kMrCP+LEq36BQedP5xkMreZWHCW9SSAIwg9T4ZrtbnNgKILBXT0VoAwWTR
+	 7aaBPf5zy4ChKgUUCE543Mb9rwnJICpXsWEazCN/Iy8K1x6i/iZMQyAmmsntzq/3P91ad
+	 Wqd4abakdJnVAPpRjUuxkUpBdRTAkGLOzPxcy+2K0fOUJtrh7Z4aYeDA+xos4Im8W7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rhf3YF8L;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZMy0zytT;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9036606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9036606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A100606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A100606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rhf3YF8L
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02ee04378so2926865ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:42:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZMy0zytT
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso1573735e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:43:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796330560; x=1796935360; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4zGJAGOLR0EBRp/iPw3zUeOLFLQ23r8bOrSQ8jbKsis=;
-        b=Rhf3YF8Lkg1FB41F4O5xn4nnI98BmrLfNwK6+YhzIP5e3kbl0YwYWB2OxXV8cS96/t
-         t7Sf/FlEZEgB3AuA4JYpWFEac66Zvy3stkvyouGDYib3q7yMgcyF1KDYtnGgwkHQN1Qm
-         sGpYFYlSE+leqWn0fOlaa6pFwAaC4xj9ICh6XRpy7no97qe6FoJf2G20hUK7DTBoi3Jh
-         vrdCak2T3c/Sz1eyjoYMpsUt/TeXwNFAmYUw5bJ2Xm/IWWvoj/etMZzqoVtHOTvE834a
-         KMUFutH3WvuzCCQJmV09TxPgX3Vd570i49jc6wYDEVO1wJvGcecvCBtBbSEygEK14uX8
-         eC9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796330560; x=1796935360;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796330597; x=1796935397; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4zGJAGOLR0EBRp/iPw3zUeOLFLQ23r8bOrSQ8jbKsis=;
-        b=tYxeedlbzU2K7q+tjSocNPaFWh552Y6a3ODpehJcWvmgVQ+qHFnoum/l/YFCzY42pv
-         sknlSstrNhXA548DJcJoeOiyL2mXJpQlw3xHMSvEYwDQuw4vOOD3lv6OOF8ZEVso2cwu
-         Jh2Z52KeyVtb7yuycqzL2CK7pkR5KRrGOOHXSIFcxYJ4JwrQoJ49NN+A1R2zly+fcFtm
-         NKQD3B8g3p7EzYXQSAmEi4DdrEvKe4RHmI/CQvuzV8/yyG/+5zNmX2UoHUKFBUmh6NJI
-         2MIuma6iVwhNg44OphQSYPikv7u5o0qF3Wwds9AFhbWF5PFskX0xTGm+Caluy/7zcqEF
-         5ZHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGO4Ugl00m+//FptD1VAmQuBKUbqphrAq+b+TdBAWq+RR3edOqPA8wWhkE35phQ+SUhwf97FPmfliVKcjA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9r1fHePADs/0jNSN/fJvgfc4cgwvKiSzV/eDzQvzO+WOCl28y4
-	50VkkY3bbaKds03KPDVUAJW2MMdspyB7B9ycq6LaeAFh2PAqwMBmOA1VuCINACLm
-X-Gm-Gg: AZFdTZe1OTPjiYoJMtJ5tbn0NtiHm8DkjyfrorvK1PNJm/C5UtH0IeuGs/o3T+/ZMEA
-	MoFzcNFmXSdm0FQwuJrH65i3J39w3MkgWMB4nrlBeVfj12n9yeKldDguTQeWzJFLqllXVRuWWv5
-	O6SpAgnleWcGRF+4N+rGvK2gNGVppwOGmjDH4FenbTFq4K0347Yv1pvI/ovf6CF8RKhuFCj0tuG
-	DAXGAHBfC+G2INJKR6tLZqHgfd252zMzVG6hB046MUXeXllcfoUtEwE1wywP4bIWSAwNfL/ZFHU
-	8BUrMEs7s/931CgsLwlo5RgDPCYoryhX4xFjrl6ylitb1p0e0QUquZoRKQwf81Jl0Kfq482riCf
-	pCxeCtnMPb6KovMbLZCd1m35TfScydXPKX5zDa76W906u+lVX/aNgKI88WyysC/5dS5gk51AXE2
-	8X89f23F8s4IN0fjv3dhAZUoO1b0OZllb/X1JBITqtAGkF+UdQ21iS2eNRaY5NsR4Vdz/Kz4zjf
-	sQB3ff4ysqMLSiCL5qntPEGrxcFfVZc4FWW9weVyymUg7nDwXwc55umWdaXco+3alR8DfOVjiPn
-	alMstVAseCrhIBQqW5b1+Opnjg==
-X-Received: by 2002:a17:903:19cb:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f03f1cf44emr500404205ad.14.1796330559906;
-        Thu, 03 Dec 2026 12:42:39 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79422f6sm269265ad.53.2026.12.03.12.42.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 12:42:39 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 4 Dec 2026 05:44:32 +0900
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 02/14] cxl/port: Add dynamic capacity options to
- endpoint decoder mode
-Message-ID: <axHUsOUuIjPpFTrL@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-3-anisa.su@samsung.com>
- <20261117022228.43725ce7@jic23-hlaptop>
+        bh=y1hrgPCCjpS26tvosP5sOVrjFo6Vg2BVZPm1gUNckp4=;
+        b=ZMy0zytTEDghWzOdwlUwWqb30kA71Vguazr1mhoHzUs0p7kxYF3/9iqklIZfwmwwkG
+         +qKgWf/pwBAI+e8YlPhhgwXgjrqnTA2rt24Mn5YO0S4+bDVc0B48UtXy1NeytWaGUx7U
+         GTySnByVaN5HX+Ugl0wCmetLyqXg0xCoNMdDLoW7MIvoUYpLEslgSjS5FNa1G5DMuqw+
+         AOFnqDpXCLJjEVru8Y8y76eKFfcnFkV2LG+KNDdRBHioXB1LiMitJ5gu8NspmLrpXCvf
+         QPJLcKsh8M2sSNDNG6qLwWgldCCNOPoE1lWtvcY/QxIKbQ3cY9oYB3jHIQO30IYAmJ0X
+         5KaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796330597; x=1796935397;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y1hrgPCCjpS26tvosP5sOVrjFo6Vg2BVZPm1gUNckp4=;
+        b=pyeM2WMO7Sw8duQm1tHPyuD8nwCXClokrlnDlkTcco6gRqr0/tMBgP1zwB4v+16xa9
+         wUq4AdcYtfyPu5cabr+BYZiAOcpgN2GMRioLZZba5kFYeNCa6BhBGRtyri6J21n0J6Cu
+         iWssbRz4jwA5k9bEqkLKY6LZIjPkyunbPGn4k5TLc4m30xdg3Ascf52B8gb3IKDyJE97
+         gHBqWMsmsvs/ECNfIVArS58DyHi2mLm7KEOAl3iF5MYCMoWkhAtuw7VAb4YmeOD5WRcQ
+         Nl3uBpecj7oVUkJpY8OXtn2xD+7Xe5p9WJNwIyaNvUAhMntybYmsV6MnkkYBh0GlyJ/A
+         urfA==
+X-Forwarded-Encrypted: i=1; AL+hErGg8yZ2rjsVJWRgcCBOZIODz2Jfzow58UTq3N6DRardCLL3g4YqjD0smbclctB67BxFaWh9L8WLh1cjxoY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JAplDkuatxXxVWj9AWnDsvXsikEyjkhVqPeAMekmaCyncdqwK
+	7JKN3yntrrxaGZdiD+XsE0Nza32yr4y8RC+WTB4JPvcMjt+Z+dZpIWTIBBopXyEzfiU9tmWbkxY
+	FnsVz3g0PV2ze
+X-Gm-Gg: AZFdTZcH8EJ7ReNg/RIX+OMygqOjWtvNYRhUpmrqbDcg1VSCUjMG98zBWMJ30RAt+AX
+	RxZum/N/K/Yf6hKrSrbw4rzxgsE/I2Z068lrgaJMZSHe/8MUiwXnyquRdvOuJNHajC4bLm/KGDS
+	tKW109eb47OH0LRsA8Ce8SBfwXe4c7VMd9veXHO9aQcPeDtdpTggS7Y/FVG2Pj5+lFdDSvByzjE
+	y7DwID3wgZvZoNY+q6Tr+WL2jfru1eZnTNmr7OgFqlwaYqqeAbtKHoQNtVF/Wz66fXIet0p+wku
+	aB804LXN9y+hMa/0jk/Hrp5oa4hzlwJ6rQorS+LBn1NkEMVge1/uYIaDz/yrdf5N7SfNf92nB0w
+	jxlO/kbXWeu+qC/CFy6UGvsXXhkDC3mGDJVOjwgd4/JP2TKMVPR+mkO+vm8ApuJ9emoxtq3MnW6
+	3MP1sbiQKg/od+8JVfAmSc9H+MgWnkOnosulUChySRGUjyHlX5qkbL9aqEpw0tXmffohnhw96Wq
+	8tluYAFMV+qZX9ActyStREfG0jjL2+QKnWkWVtdLJWbApujKxq1VHhrjnQ3JysrpusEP6Is0X/i
+	E9IWOZHZlRr+wPxVnEtC
+X-Received: by 2002:a05:600c:8719:b0:4bb:e402:33ae with SMTP id 5b1f17b1804b1-4bbe40234eamr55215695e9.16.1796330596720;
+        Thu, 03 Dec 2026 12:43:16 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa33sm315465ad.13.2026.12.03.12.43.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 12:43:15 -0800 (PST)
+Message-ID: <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
+Date: Fri, 4 Dec 2026 07:13:08 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,157 +93,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261117022228.43725ce7@jic23-hlaptop>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+To: Pedro Falcato <pfalcato@suse.de>, Brahmajit Das <listout@listout.xyz>
+Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, clm@fb.com,
+ mason@kernel.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com,
+ peterx@redhat.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>,
+ syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
+References: <20261202041853.4184717-1-listout@listout.xyz>
+ <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 17, 2026 at 02:22:28AM +0000, Jonathan Cameron wrote:
-> On Thu,  5 Nov 2026 08:02:26 +0900
-> Anisa Su <anisa.su887@gmail.com> wrote:
-> 
-> > Endpoints can now carry a dynamic ram partition following the
-> > persistent memory partition. A DC partition is further described by
-> > two properties reported in its CDAT DSMAS entry: shareable and
-> > read-only.
-> > 
-> > Expand the decoder mode to accept 'dynamic_ram', 'dynamic_ram_shared',
-> Time to argue about bikeshed colors.
-> 
-> So we want the subtle distinction between shared and shareable?
-> Shared implies it is happening, shareable that it might.
-> 
-> I don't really care either way.
-> 
-Went with shareable for v2.
 
-> > 'dynamic_ram_ro' and 'dynamic_ram_shared_ro'. cxl_dpa_set_part()
-> > selects the first dynamic ram partition whose properties match exactly.
-> > 
-> > DCD may be disabled during validation after the DC partition(s) were
-> > added to the DPA layout, so a decoder may only be assigned to a DC
-> > partition while DCD is enabled for its memdev. Add a helper,
-> > cxled_dcd_enabled(), to check cxl_dcd_supported().
-> > 
-> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> > Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> > Tested-by: Junhee Park <jh9934.park@samsung.com>
-> > Tested-by: Heesoo Kim <habil.kim@samsung.com>
-> > ---
-> >  Documentation/ABI/testing/sysfs-bus-cxl | 25 +++++++----
-> >  drivers/cxl/core/core.h                 | 23 ++++++++++-
-> >  drivers/cxl/core/hdm.c                  | 21 ++++++++--
-> >  drivers/cxl/core/port.c                 | 55 ++++++++++++++++++++++---
-> >  4 files changed, 105 insertions(+), 19 deletions(-)
-> > 
-> > diff --git a/Documentation/ABI/testing/sysfs-bus-cxl b/Documentation/ABI/testing/sysfs-bus-cxl
-> > index 7352dbd70bc7..bcbc44fea6db 100644
-> > --- a/Documentation/ABI/testing/sysfs-bus-cxl
-> > +++ b/Documentation/ABI/testing/sysfs-bus-cxl
-> > @@ -339,22 +339,29 @@ Description:
-> >  
-> >  
-> >  What:		/sys/bus/cxl/devices/decoderX.Y/mode
-> > -Date:		May, 2022
-> > -KernelVersion:	v6.0
-> > +Date:		May, 2022, November, 2026
-> > +KernelVersion:	v6.0, v7.5 (dynamic_ram)
-> >  Contact:	linux-cxl@vger.kernel.org
-> >  Description:
-> >  		(RW) When a CXL decoder is of devtype "cxl_decoder_endpoint" it
-> >  		translates from a host physical address range, to a device
-> >  		local address range. Device-local address ranges are further
-> > -		split into a 'ram' (volatile memory) range and 'pmem'
-> > -		(persistent memory) range. The 'mode' attribute emits one of
-> > -		'ram', 'pmem', or 'none'. The 'none' indicates the decoder is
-> > -		not actively decoding, or no DPA allocation policy has been
-> > -		set.
-> > +		split into a 'ram' (volatile memory) range, 'pmem' (persistent
-> > +		memory) range, and dynamic capacity ranges. The 'mode'
-> > +		attribute emits one of 'ram', 'pmem', 'none', or a dynamic
-> > +		capacity selector: 'dynamic_ram', 'dynamic_ram_shared',
-> > +		'dynamic_ram_ro' or 'dynamic_ram_shared_ro', composed from the
-> > +		shareable and read-only properties of the partition the decoder
-> > +		points at. The 'none' indicates the decoder is not actively
-> > +		decoding, or no DPA allocation policy has been set.
-> >  
-> >  		'mode' can be written, when the decoder is in the 'disabled'
-> > -		state, with either 'ram' or 'pmem' to set the boundaries for the
-> > -		next allocation.
-> > +		state, with 'ram', 'pmem', or one of the dynamic capacity
-> > +		selectors to set the boundaries for the next allocation. A
-> > +		selector picks the first dynamic capacity partition whose
-> > +		shareable and read-only properties match it exactly, and is
-> > +		accepted only while the driver has dynamic capacity enabled
-> > +		for the device.
-> >  
-> >  
-> >  What:		/sys/bus/cxl/devices/decoderX.Y/dpa_resource
-> > diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
-> > index 8a81be004d00..24fbb5718abc 100644
-> > --- a/drivers/cxl/core/core.h
-> > +++ b/drivers/cxl/core/core.h
-> > @@ -6,6 +6,7 @@
-> >  
-> >  #include <cxl/mailbox.h>
-> >  #include <linux/rwsem.h>
-> > +#include <cxlmem.h>
-> >  
-> >  extern const struct device_type cxl_nvdimm_bridge_type;
-> >  extern const struct device_type cxl_nvdimm_type;
-> > @@ -18,6 +19,25 @@ enum cxl_detach_mode {
-> >  	DETACH_INVALIDATE,
-> >  };
-> >  
-> > +static inline struct cxl_memdev_state *
-> > +cxled_to_mds(struct cxl_endpoint_decoder *cxled)
-> > +{
-> > +	struct cxl_memdev *cxlmd = cxled_to_memdev(cxled);
-> > +
-> > +	return to_cxl_memdev_state(cxlmd->cxlds);
-> > +}
-> > +
-> > +/* Type-2 devices have no memdev state; nothing else leaves @cxlds NULL here */
-> 
-> Seems like an odd comment given cxlds isn't visibly used in here.
-> Perhaps needs to refer to it via a specific path?
-> 
-Oops, meant to say mds is NULL for Type-2. Reworded to:
-"Type-2 devices have no memdev state, so @mds is NULL for them".
 
-> > +static inline bool cxled_dcd_enabled(struct cxl_endpoint_decoder *cxled)
-> > +{
-> > +	struct cxl_memdev_state *mds = cxled_to_mds(cxled);
-> > +
-> > +	return mds && cxl_dcd_supported(mds);
-> > +}
+在 2026/12/3 23:58, Pedro Falcato 写道:
+[...]
+>> When the read completes, the folio is re-dirtied without notifying the
+>> fs:
+>>
+>>    bio_release_pages()
+>>      folio_mark_dirty()
+>>        btrfs_data_dirty_folio()
+>>          filemap_dirty_folio()
 > 
+> FWIW, this sounds like a variant of
+> https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
+> (which I will respin soon)
+
+One assumption doesn't meet the current code.
+
+ >  - ->dirty_folio() relies on buffers/IFS/etc being attached to the
+ >   folios. It _cannot_ attach them itself, as dirty_folio() cannot
+ >   block.
+
+Iomap is already attaching it:
+
+iomap_dirty_folio()
+   ifs_alloc(inode, folio, 0);
+     gfp = GFP_NOFS | __GFP_NOFAIL;
+     ifs = kzalloc_flex(..., gfp);
+
+Either it's already a bug, or we won't hit such folio without private 
+for the non-sleeping routes.
+
 > 
-> > diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
-> > index f3705ea44db7..9b71b58d4e36 100644
-> > --- a/drivers/cxl/core/port.c
-> > +++ b/drivers/cxl/core/port.c
-> > @@ -203,6 +203,40 @@ static ssize_t target_list_show(struct device *dev,
-> >  }
-> >  static DEVICE_ATTR_RO(target_list);
-> >  
-> > +/* Dynamic capacity selectors: the flags name one kind of DC partition */
-> > +static const struct {
-> > +	const char *name;
-> > +	bool shareable;
-> > +	bool read_only;
-> > +} cxl_dc_modes[] = {
-> > +	{ "dynamic_ram",		false,	false },
-> > +	{ "dynamic_ram_shared",		true,	false },
+>>
+>> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+>> touch any btrfs state, and the next writeback calls folio_invalidate()
+>> on a folio without private, triggering the above ASSERT() in the
 > 
-> This rather highlights the disconnect in naming. 
-> 
-Yep, renamed all to shareable
+> ? why is writeback calling folio_invalidate()?
+
+If a folio is beyond EOF, we have no need to write it, thus can go 
+invalidating it directly.
+
+Or is there any better solution from the perspective of MM?
 
 Thanks,
-Anisa
-> > +	{ "dynamic_ram_ro",		false,	true },
-> > +	{ "dynamic_ram_shared_ro",	true,	true },
-> > +};
-> > +
+Qu
+
 > 
+>> bs < folio size case.  If the folio straddles EOF,
+>> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
+>> instead.
+>>
+>> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
+>> if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
 > 
+> NAK to this approach. I need to think about folio_invalidate() and its
+> interaction with GUP a little harder.
+> 
+
