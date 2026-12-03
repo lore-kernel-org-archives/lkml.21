@@ -1,68 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311227;
-	b=oxl87cVVqjKqySi6dUsx0YqgnyEFFD5Fh18lfoDxW6Q/h/hwTP1QX51rcccSMLF0l4kP
-	 SQlVthSWwHRIW3wTQfc7WNWAvEViA8wZKSfsOPPW0Yl2w36El7D492RzxCe0d3vflr2zF
-	 NOzsydU2hJhu49JfFtcCV1mPqPvfa2vqt1eXRyIA+k18BD6hvpj1IJkPqE02+Ll+hJ30M
-	 fG7tFydK05oK+MzakbuF6B6dCRVM1dUnljLERNt8eLnNf6iVBTOw621GjBpx7FPRRauVC
-	 XQ5bkaHuazkDIy/LSklflkoEei672s9BZhrOWlS0kXBGiikEfV3BM3yIqR5lYy97+oA==
+	t=1796311232;
+	b=DEeGA99eV9QHtFGXYZXn+xZrfPf1BS8rElRa1Bb2RkSU2JLOa2bOK0PdmUf4+6euCo3P
+	 v7mAXzMkldLn56+Ec999TQxC5ImOXO/UcTanO2b3oWzfptO+a2namEl/8DubMjO/DIhRy
+	 f2AVhp7+38yUHEYRiODu0MT6hWlJHQDvQsmu3TgAcY11psUCqDfcWEPqTBrTR8IxTCPUF
+	 Lw+HBSEWVyUP+RWs8PbTNQ0V+SM+I8EZySurFfetb0T0INXYCR6Qe/VkiJs5Ol48BUsjW
+	 ewQdPG0L9fzXG1NtYSrfLDjG07pvi8Cofn94QuajB88FcASuck59Upv4xghYrmJmPkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311227;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=joH71LgDcO0pPgowI4BTLFsVIVE2Xhb+x4+bqTUFXJI=;
-	b=1zs9ZsyOu2e6j8Mn3/fy3g4nj0GSkQmY+oeEYibXCkphZZzLMvvkAqacf8k0+uJSWFjV
-	 b6gYx603uoHIhZ0r6ptaGQCeH1DR5gffKkLy0mV3c3w/hRoudlfd9NHrJWgYUO09Mn04A
-	 QP2Soe1v6GazjnrUaG0c40cVXCSZBJs98khq62SKV9rTUqd7kEsjFnnlqHczaDym6fpP9
-	 8xOvM+wGoSSDX7Jpiwem0hU8hGRYzK8YR2lGVXaPpGYAKA1kVnPr9CInNmAHCzVii0QrD
-	 xjuasv0IG2nxAQoCiLcsIh53GDjkb4V9CRYFODBKPf80V2TOQ8QVG7DNh0Ow+fyx6xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311232;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=d3XglX6Odzlt7dLX9HfMRh4gJ6vwIIahuSswrjRf4L8=;
+	b=l3XfE87BNEhiEVBDRgGxuj8lHQlpX7Tfo/BiHf97iDlwgofZ+x1YhvvrtGF3YO1VT0Al
+	 fQlIUD3jC8okGfYJDVslXHFLcMFbpie0/RzcmKEsWIYWAiMqdagEZiBxrqmqU73zrRvQo
+	 0gFb/gcFtpipT+XX0tCiSWm0VT8Y6cG0aROJHm/bxEqOuHMX8VSFjpApv39FXA75pgDGq
+	 ieOaAt7ipdER/cWOjCjvt6wbPF6/JzbG/5D/ITkMohv2WqLX7bmKkYFTLb4wj4gy2KIQJ
+	 QbnSVCXwOSMgevHq3j+z46EF0fnFK0qlICBuo2eeyCSD86VfFNk3HseRVNfJkme9UDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=tv3LipAW;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=of9T7iHE;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=XmW4CSmC;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB89606A322;
-	Thu,  3 Dec 2026 15:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB89606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1597606A690;
+	Thu,  3 Dec 2026 15:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1597606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=tv3LipAW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=joH71LgDcO0pPgowI4BTLFsVIVE2Xhb+x4+bqTUFXJI=; b=tv3LipAWSev0881v21IbgUplG4
-	i5QhS5cl24TZnWuAkir8H7jf/UfRHM2ibQLMzOgWQTA4AY7xd406ZOlfjT5/0VeCdf3llt5IxJPrq
-	NyEeYOdVp5Ca7847fw61tEXggyWzVVXPgZR8MkfdrkvcCY0xD94DjMEC3hurN1lfILv19gNOOFx3m
-	D7VC1oH/xsxlAfk1nG7HT0Eiu113H8yYrXsh5KAMXkh9B99qZq/dUucREk/HtTSAmrwktntXDSZWq
-	mrYJFXc1xfv9gbQrEv5ov3cSrNCOdHlfHlg82zv+rJupLuWEEUiAXd6DFRu7lHH6jJq48gJTSBgj5
-	06al2Szw==;
-Received: from [54.239.6.185] (helo=u09cd745991455d.ant.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8bf-00000006yiy-4BGM;
-	Thu, 03 Dec 2026 15:20:24 +0000
-Message-ID: <e63ba19b03e90323daeac45fcfec23460e11261b.camel@infradead.org>
-Subject: Re: [PATCH v2] KVM: x86/xen: defer timer event delivery on
- PREEMPT_RT
-From: David Woodhouse <dwmw2@infradead.org>
-To: Sean Christopherson <seanjc@google.com>, Yang Luohan
- <ylh440104@gmail.com>
-Cc: kvm@vger.kernel.org, Paul Durrant <paul@xen.org>, Paolo Bonzini
-	 <pbonzini@redhat.com>, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 15:20:23 +0000
-In-Reply-To: <axGHMlz7L4FQ_pi9@seanjc-mac.roam.internal>
-References: <179628948570.2061.8987479680072097733@gmail.com>
-	 <179629562424.2309.16534864585011503528@gmail.com>
-	 <axGHMlz7L4FQ_pi9@seanjc-mac.roam.internal>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-tKAJ2NORd3QGNMrrAFhU"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=of9T7iHE;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=XmW4CSmC
+Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
+	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Etp8l1469576;
+	Thu, 3 Dec 2026 10:20:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=d3XglX6Odzlt7dLX9HfMRh4gJ6vwIIahuSswrjRf4L8=; b=of9T7iH
+	EC9Ov0L0U+zmDF9sOhZO12UupYdkOIq1SiH8apc9FYQfcqIaa6tCSU0GIkANzDjc
+	E9NBxyxm8GIRFgbK+vKq88FonYH0sxA7BT9nQZbaZBgCZw4GxHyz8npcbSImQJ9U
+	48FhIaYvD9qDGov5DxZGJeljv38udWLHud4ZiO14a9nXV4hbymVeGwinQb/xuC8y
+	lWHN6zGs157bBG61gXiBozKvLJD7JStDoA9BynXUUx3Vsi426SqlBBIxHbtmQYhx
+	fZABt8c7/2aBPEJf88iSKXTcv2EluUWj4RFB3TURHcUrmmKOAuR/B8nuxfYjciPm
+	tCHn+5DJgo6Z9dw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=d3Xgl
+	X6Odzlt7dLX9HfMRh4gJ6vwIIahuSswrjRf4L8=; b=XmW4CSmC97+bex8aIAH48
+	h902v5k9Q/vV+TTzVS5jf5k5f8QZUJzEaqcRyrEn1Ffk0+g9PgakKRJ4J1t3psSr
+	weg0iskitfTHIWFZe7CqjiBcHKtd1W8nsSAsc7cLb/mnHX88k60tk4ZCoLMT89G7
+	uDZL7J9i9lgerXTO7qMjTQFZXs62lvzFp18WrBQ5uY6bhzrgshjjzBNIZbl/wXgZ
+	v6EzDbKrh5m361fTjIYbjSNx59H5Q1YLx312UM1tfX3O0hzgTD8LdqTAVkpbArx8
+	CmirEa9Yu4WlsH8F36NOjxmi9MsDsGbr/T4WTQrJ0CgvGmoFv8UWONwM1QOTub+e
+	g==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4j9ypxwcwm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:20:17 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKFQU057976
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 10:20:15 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 10:20:15 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 10:20:15 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Thu, 3 Dec 2026 10:20:15 -0500
+Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOo030373;
+	Thu, 3 Dec 2026 10:20:09 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Date: Thu, 3 Dec 2026 16:19:45 +0100
+Subject: [PATCH 05/18] iio: adc: ad4170-4: Fix out-of-bounds accesses to
+ pins_fn[]
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,185 +98,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+        =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
+        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=2318;
+ i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
+ bh=GqFGGSMfQ/JaOpxprowjMlOFyRgnUSyJrnoxvL1khfg=;
+ b=eu9XY1K7fZb1TXkATOtMDyNblY+PgMWapgF9eFvJv+pBwOKrcgEaWY+J7JJZgDrwcpKb4Gpm7
+ zz61NMJwDMZBJjTYpaAAk77Pf2BOAYroj7sdUrSFLhpLZGNVTtL0wnX
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-ORIG-GUID: XhdaK36YGojy6A5yFrKLzmJBVYonRPue
+X-Authority-Analysis: v=2.4 cv=ZfKIpcVA c=1 sm=1 tr=0 ts=6b1188b1 cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
+ a=auozIQLoYD_4V1nUBccA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfXyFxNeEYJ5rwN
+ 7p4u1RH+YUsR2vv6l2IxuA0cx8WONsAmmKYe3uY1EQU5YtwKgd7mL6k/0M/NVPy07MiDrT14DD3
+ t8oeKwQuP1c1O3m2VJBIws1xehhUE5HaZzZhOr2+GVX913vskGkk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX91HNiX6uk1wi
+ fFZ7R19RlHE24yZrQYEUuljgXBuChlPaWR62w1qKpNXEbIY/UZ0E3iiLYTdgUHZmeRJQVoDlKli
+ s10xaB8Ew0Yjoc01E5MDFwnZpM4wQAjODtBki8RLu7k8b6FH/PAKVdLoqu1vaVO3kCIw5DtnLXp
+ Dpv3RtL2srHwujuDq8P21FZfuFvJwUuB1KJItytxOIvDlRqi9KwRWF6GsvSEdwXZOJKfb1KNNQv
+ j/iSkeax4Ev9fvhxH1AnvQjal/eni7kW9NX4g3baQgvUTwwrqU+bYMdnpBjslJcS/nKMBRlBQuT
+ 78nYqGbfrsgwxBD9bkqLSsjaYmDfjv3qTTZh+WV0xh4KXfrelvAFwknITGPbMy6FpiDO2E0oE34
+ SyNpTrGbKF+qgN8xkoyT15plo2tgVZPpqP1aXe3iSacN96lOakLZblmD5kIRRne3O8VefeBkoFN
+ WsYLU0nJbTFlC25xGIA==
+X-Proofpoint-GUID: XhdaK36YGojy6A5yFrKLzmJBVYonRPue
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 spamscore=0 malwarescore=0 impostorscore=0
+ clxscore=1015 adultscore=0 phishscore=0 priorityscore=1501 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030061
 
+pins_fn[] has one entry per analog input pin, but it is indexed with
+unchecked devicetree values. Special inputs such as AVSS and REFOUT are
+encoded as 17 to 29, so the VBIAS tests in ad4170_get_ain_voltage_uv()
+and ad4170_parse_external_sensor() read past the end of the array
+whenever a channel uses one.
 
---=-tKAJ2NORd3QGNMrrAFhU
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Bound the two VBIAS tests and reject out-of-range adi,vbias-pins.
 
-On Thu, 2026-12-03 at 07:13 -0800, Sean Christopherson wrote:
-> On Thu, Dec 03, 2026, Yang Luohan wrote:
-> > xen_timer_callback() runs from an hrtimer, so it executes with interrup=
-ts
-> > disabled. It calls kvm_xen_set_evtchn_fast(), which acquires gpc->lock =
-with
-> > read_lock_irqsave(). On PREEMPT_RT rwlock_t is a sleeping lock, and tak=
-ing
-> > it in that context reports:
-> >=20
-> > =C2=A0 BUG: sleeping function called from invalid context at
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kernel/locking/spinlock_rt.c:248
-> > =C2=A0 in_atomic(): 1, irqs_disabled(): 1
-> > =C2=A0 kvm_xen_set_evtchn_fast
-> > =C2=A0 xen_timer_callback
-> >=20
-> > The callback already handles -EWOULDBLOCK by recording the pending time=
-r
-> > and raising KVM_REQ_UNBLOCK, and the delivery is then completed from
-> > vCPU context by kvm_xen_inject_timer_irqs(). On PREEMPT_RT, skip the
-> > fast path and let that deferred path run instead of taking a sleeping
-> > lock from hardirq context.
-> >=20
-> > Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer deliver=
-y")
-> > Signed-off-by: Yang Luohan <ylh440104@gmail.com>
-> > ---
-> > =C2=A0arch/x86/kvm/xen.c | 6 +++++-
-> > =C2=A01 file changed, 5 insertions(+), 1 deletion(-)
-> >=20
-> > diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-> > index 6aa00f7..5440b96 100644
-> > --- a/arch/x86/kvm/xen.c
-> > +++ b/arch/x86/kvm/xen.c
-> > @@ -136,7 +136,11 @@ static enum hrtimer_restart xen_timer_callback(str=
-uct hrtimer *timer)
-> > =C2=A0	e.port =3D vcpu->arch.xen.timer_virq;
-> > =C2=A0	e.priority =3D KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL;
-> > =C2=A0
-> > -	rc =3D kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
-> > +	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())
-> > +		rc =3D -EWOULDBLOCK;
-> > +	else
-> > +		rc =3D kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
-> > +
->=20
-> This is a long-known issue, and is being addressed by switching away from=
- rwlocks
-> entirely.
->=20
-> Thanks!
->=20
-> https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
+Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+---
+ drivers/iio/adc/ad4170-4.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-We said you'd pick up patches 1-9 of that series as-is, and I'd keep on
-with refining the nested stuff in the latter half of the series later,
-yes?
+diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+index a04ab03f3938..9bad480e69d7 100644
+--- a/drivers/iio/adc/ad4170-4.c
++++ b/drivers/iio/adc/ad4170-4.c
+@@ -984,7 +984,8 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
+ 	 * So, we do AVDD - AVSS to compute the DC voltage generated by the bias
+ 	 * voltage generator.
+ 	 */
+-	if (st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
++	if (ain_n < AD4170_NUM_ANALOG_PINS &&
++	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
+ 		int v_diff = st->vrefs_uv[AD4170_AVDD_SUP] - st->vrefs_uv[AD4170_AVSS_SUP];
+ 		*ain_voltage = v_diff / 2;
+ 		return 0;
+@@ -2144,7 +2145,8 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
+ 	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
+ 
+ 	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
+-		if (st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
++		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
++		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
+ 			reg_val = BIT(chan->channel2);
+ 			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
+ 			if (ret)
+@@ -2568,8 +2570,14 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+ 			return dev_err_probe(dev, ret,
+ 					     "Failed to read vbias pins\n");
+ 
+-		for (i = 0; i < num_vbias_pins; i++)
++		for (i = 0; i < num_vbias_pins; i++) {
++			if (vbias_pins[i] >= AD4170_NUM_ANALOG_PINS)
++				return dev_err_probe(dev, -EINVAL,
++						     "Invalid vbias pin %u\n",
++						     vbias_pins[i]);
++
+ 			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
++		}
+ 	}
+ 
+ 	ret = ad4170_parse_channels(indio_dev);
 
---=-tKAJ2NORd3QGNMrrAFhU
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+-- 
+2.43.0
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-Dh75FCUBn2jxXhn6RqL8DzgAAAAAAAA=
-
-
---=-tKAJ2NORd3QGNMrrAFhU--
