@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291949;
-	b=EUCOV8xXcJiFXX8llhfRLPP/Gv7rXLMnwDVDw76kETrcj5XC/Cy692mL78m4gzU7176M
-	 LGyTrVVTLWDNEbXxyuEa6aWIrw+eXIPCr+xNJLw+ygbckUo8BGwnXZ3SeYfYbR/cZHouA
-	 AiSjl0SZZLl7geMwRPLj9rREpJanmhOmcOS+UNW1jfmkZokE0ajvZff2Wv/y+vJ+Tt1Yz
-	 IIIV+3MmAmxgy9J352v0kz+/reqR4DmjJrEMkn5a4UMFlZMdAQLEiE9x0D04PpaXauTeH
-	 FpkwQAmWu6bYvtIwZS5yLrlLGK1Fxta3/CPbORaGBdxGbdv4HCd+f0XXsJXn5dxKYEg==
+	t=1796292055;
+	b=O0nciM6QDyb9gjczXYzXeBuIwYDIbH8mNxpV93BBKmZTyhAyNQQ0hhMLd+Bl8FFdm9bI
+	 KRvqYMpdlLnazVTG7nhms3IPaJrY4EHAhT/KoE2e+iNhlcXVeMV2TyItuZHvOyMJYbV7b
+	 Ug0kO1FOuwHt1XXXMj77Z/mS1BvZ1pxlXblwy3fqEbBBaPCVttDc+pA+JqmrroxWs3LlS
+	 UCDmPmTRI8iB3XRV1fRDXsI0CEoK6Q1874uQFcYobNYGVdGvjROlH5dgi1557BpV0P1up
+	 txK/SP+7PRtUZUBC7/bF+ImyQEsx/y4XRBPak+b3Xgs3qAui9KXkCYdp4sdaMYXbJJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291949;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IOZ4nER8EXZvkZqlDXoUcu6LkyuO8FQOlG1XUUdmGFw=;
-	b=YifsoRurJrpm9osQ3pe3GznP/1J3JHyuXE2nB8dGe6JZLB/7h1ytioQP1jGl7vyhNFs+
-	 LOpHavc4jAEr8piZ6Geg7sOwhZ7TdbQpU4IqFgcjKYrwTGiBBQYZHsTHhDWKD20QBHKtd
-	 2Qbkett6DPgaaWYejj/QaDBx66rsGkfLVyz8UqbDBthxV+Ld5HEBh2LHJCtWEgGy/K67x
-	 osu99/YnZn7pXrdehHjKpo2wux0UzqsorVKkkgpu+RcjYX2owJPf/R+aJw3nL/sdgVfXl
-	 yXJM4qxj0IdTIt1+/Hc/q++7rxJTYX+xMJ0KHKXlJ6qNIbpgirR0ddkiSuYJ/PMLGiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292055;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=CQuygVLSsgiFwOF/LWi+X5d4uku9jhtDWm1G/b7OnPY=;
+	b=CLBr5fUP/+CEmf5dPB2Bz/WW997/06MH3YItfqkAfSiZeXnk/oaOOW0KqyN13yWLh9hG
+	 Ykhz+t5xGFoOQuxLYe+PXYG3tRggok054XyXXP2bsFX+/Jt6S8XrVR+S6Q5vgcOC+FQsn
+	 E0hzbqf8MbrWKy3hODzCnl+cTK6j7+e274hXi6WAIW4KVQE3CwfihtDhIUt/6GxQZsu1v
+	 ti27yaxugaVG+8BxleEfXUhdb5OyAyGtq6jIBDpmajyQ8kgeNQMjFiXyol/q320wyzJnB
+	 cia+6LOV0/qAiSmBDzF+pmGX6bAwnp+e6lmV+OTsVGQoOyhms4bMDbxtCNZNUApoMug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8CKmZq7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NET5A78A;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83812606A322;
-	Thu,  3 Dec 2026 09:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F86606A322;
+	Thu,  3 Dec 2026 10:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F86606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8CKmZq7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01C851F000C1;
-	Thu,  3 Dec 2026 09:59:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291949;
-	bh=IOZ4nER8EXZvkZqlDXoUcu6LkyuO8FQOlG1XUUdmGFw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q8CKmZq7WlDOcMstXCxuHnA8ntbvPPR/YRRPYGBFVlD34EhORjVr67ISNM3l/JXkq
-	 986s//u2LP2ke8u8BsTvlxM146+sew989tGZ9o505UepXdeQkQWbpSOcc5YDVMprrx
-	 UEdafTNx1vWVkS7woVQ4KPKMu1rnv8fcBRdwCd2uvuLojYUL1jI543wUWKShJ6pFeu
-	 6LxmbgHj7sDtDgJzquBaiRNo28QC3hSLDOm1iavlFzBzgr9p2G1VhkmABKhMJRDFaC
-	 paPSHqEwhdFGR+KFtQAullkgMSsXNeVDj+J3VoHcHpSSWFbF4DdBdwyxkliiOf6m9q
-	 lw87cQBMfIwHQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: [PATCH 2/2] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-Date: Thu,  3 Dec 2026 18:59:05 +0900
-Message-ID:  <179629194562.2709886.5573348043761281153.stgit@mhiramat.c.googlers.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To:  <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
-References:  <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
-User-Agent: StGit/0.19
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NET5A78A
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 59137C2AC55;
+	Thu,  3 Dec 2026 10:01:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CFA6E604ED;
+	Thu,  3 Dec 2026 10:00:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7276C11EA1F5F;
+	Thu, 03 Dec 2026 11:00:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796292051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=CQuygVLSsgiFwOF/LWi+X5d4uku9jhtDWm1G/b7OnPY=;
+	b=NET5A78AxEg5qH0N6f9Rwp+1aS7xdbrnPVCOIlcsGT77vtKbj25Y08nnvIwi5DzxqO1eYO
+	nQq6XquobGYR4Yi6f88cQMkRkbasbeBFON5M34Hyx4Tav6d8h79W+iVlbjnMmPhy7lEfZw
+	x1vmIIdQYDWs+Y9oE6C2RoKQ3hanlB8bO5yHTBCtMnocZbmuspummzyOdxnILKFQ6GUI1q
+	wO+la0y5fSZzkgomO9zWGHbELcJT00XoE8IyVAbGCLzU7+/FgxbAmBD0Vv+SRLuJQLf7qY
+	DrC9vv1ZS1Gv+odiYqyvIVwM1cgesRKCxRGNSuKlztME0ZpxjJBoywLLeIuNJw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: richard@nod.at,  vigneshr@ti.com,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH] mtd: mtdpart: fix overflow check for partition offset
+ and size
+In-Reply-To: <20261203080547.15619-1-fangxy@xiaopeng.com> (Fang Xieyan's
+	message of "Thu, 3 Dec 2026 16:05:47 +0800")
+References: <20261203080547.15619-1-fangxy@xiaopeng.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 11:00:43 +0100
+Message-ID: <87se0ek7jo.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,77 +72,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Hi,
 
-install_breakpoint() only inserts a breakpoint via set_swbp() after
-prepare_uprobe() populates uprobe->arch and sets UPROBE_COPY_INSN in
-uprobe->flags.
+On 03/12/2026 at 16:05:47 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
 
-If prepare_uprobe() fails (for example in copy_insn() or
-arch_uprobe_analyze_insn()) or was never called (for example when no
-matching VMA was present at registration time), UPROBE_COPY_INSN stays
-unset and uprobe->arch.insn remains zero-initialized or unvalidated.
-During uprobe_register() error cleanup or unregistration,
-register_for_each_vma() still calls remove_breakpoint() for any mm with
-MMF_HAS_UPROBES set (such as when other uprobes are active in the same
-process).
+> allocate_partition() checks whether a partition extends beyond its
+> parent by adding the partition offset and size.  Both values are u64,
+> so the addition can overflow and wrap to a value smaller than the
+> parent size.
 
-Because remove_breakpoint() calls set_orig_insn() without checking
-UPROBE_COPY_INSN, if a third-party software breakpoint (such as GDB) is
-present in an anonymous COW page at that address, verify_opcode() allows
-the write and overwrites the process text with zeroes from
-uprobe->arch.insn (and decrements ref_ctr if configured).
+The day you see an 8 Zetta bytes flash, you're gonna have many more
+issues than this one.
 
-Check UPROBE_COPY_INSN in remove_breakpoint() and return 0 early if it
-is not set. Pair the check with smp_rmb() so stores to uprobe->arch from
-prepare_uprobe() are visible before set_orig_insn() reads them.
+MTD maintainers, shall we take this kind of over denfensive fix? The
+diff is minimal, so I'm not bothered by the change besides the fact that
+I don't think it is in any way useful.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-fd7eba34-a37f-4278-b0b4-f3d7e399dfbe
-Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- kernel/events/uprobes.c |   18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index e850865045b2..7f0515c9dc32 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -1130,7 +1130,10 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
- 	if (ret)
- 		goto out;
- 
--	/* Pairs with the smp_rmb() in prepare_uprobe() and handle_swbp() */
-+	/*
-+	 * Pairs with the smp_rmb() in prepare_uprobe(), remove_breakpoint(),
-+	 * and handle_swbp().
-+	 */
- 	smp_wmb();
- 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
- 
-@@ -1194,6 +1197,19 @@ static int remove_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
- {
- 	struct mm_struct *mm = vma->vm_mm;
- 
-+	/* No breakpoint was ever installed if prepare_uprobe() never succeeded */
-+	if (!test_bit(UPROBE_COPY_INSN, &uprobe->flags))
-+		return 0;
-+
-+	/*
-+	 * Pairs with the smp_wmb() in prepare_uprobe().
-+	 *
-+	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
-+	 * we must also see the stores to &uprobe->arch before
-+	 * set_orig_insn() reads them.
-+	 */
-+	smp_rmb();
-+
- 	mm_flags_set(MMF_RECALC_UPROBES, mm);
- 	return set_orig_insn(&uprobe->arch, vma, vaddr);
- }
-
+Thanks,
+Miqu=C3=A8l
