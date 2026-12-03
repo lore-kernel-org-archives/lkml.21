@@ -1,91 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329825;
-	b=2hNNxRabFH4M9xW/yNxLatPrfog6tFxwX4kkXjNy7hSQI4lvNzHbnCdUeYjPJWJEXV6o
-	 yQA2Ih4Hl1uYGMs3BmHycgvynCqlhyyqhCrpcTphkM79bCaFGH8z1ey2Mkgh6RQqpsiM/
-	 LwS4k4NNTsgbp95nwcUh1oVw5dzMjKDS0lwVuOIHnS8AW+ahpNGNzsA6Im3OpmTo9tvat
-	 0+NQrCSulagUMGubqqIXbf2BaeWDPGJk+4Z52aJoBULv4oVfA/4cDQp4LULrzwOOlJEyC
-	 8OZUg6FPNZCyWDTkh9axBHzJ23QkRH29Yz19fbl0o9hAdZw87prFD9jHUt07ZwwS+Xg==
+	t=1796329880;
+	b=sfkiRAOAwnA7TgNwx9tX+xsFTdB2iRee8LZ5SUmp2djH8DlmbWcQHapa2z6RRl7b2A5x
+	 Hlfix6wW13W1NkxMOMUkLxlwpgk5MfePxuZGGTjhMbKUUDiG9zelyDg72lEog1u5tZI56
+	 g4Ct9e2zTPc7fgRdbiLBXcXxTCLzReLUPB8Sty5npOoCQSCOP2ROd0oUMb/82vppNz1Ob
+	 K/bRvMm9AiJAb0tV1HgMe1GKtOi6IovxQKAKJmKTYEwy0Qe3An2qP2wgMQcRpeNAt2Ai0
+	 YC/540NmVgCpg+b9sfGv3Ig1iwr9vPGDIrlXqRhDKl5rngmaRkDBjNjiDZvc9m3Mz2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329825;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xqTB0M/G39OIdAfBLl7b1zGbzZJVZvIkAGk1iuObxPw=;
-	b=AFh2aa/FO26gLCIKXyUwpfNRZDJPPjl9DUI+Um7P2tTnX3+s0KPqNbk5pqBLZruglNYU
-	 2JvY9WDZVg39XJu+fqonNOi1gicU9b7XnarzGvMmR5lktRw7ONkC3Lp2V6KqVPXjHO3ah
-	 PizMk8uCmRjChKn6JS4AELwk+49PHmBYf6tvWd0XOLMetk7RtgMVmkZ8cB2JKMD0YXpFf
-	 wH/lNSHv5gjpun+t+xEl/vsmshnVwrimH0GXwU7cPBPWlL5ObmUNWlaGbIaA6EGv8AZdu
-	 UIqc0jqmA18zS3b+epT2LvsGYcKmGCEPyHbqZDjPVtooUqQsWLBhWguUW81+zqK8Jqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329880;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EGuw7EYxtoS94oEdwh10c86cVrkWRLHlpK4V3ulo2Fs=;
+	b=iE2GW9XzBqdTEdk3YAnISVWgozmw3vQRQp6Wb9dMGUder0aw/e0YebZec2rpg4zIkoJx
+	 wlCvhlsOPZO4p4BKX/Emz8o9ivn2XcVTg1WEestF9JjDeBsdLl2SlV0JWZuZoFKqi5MZv
+	 jMVr7977R2Vhf5LMvAHFuav1C7e6t5rhGs47SBdNWqAx7Ao5yreK51n2aPuITVdVJUKeB
+	 34w5eKro7uGL/hTNmclF0KLOya/VGUWJYQj7mat8YdfdeDqLEEgSNszDRQizlCUzjWl2T
+	 edNzzDHec2KbLgP77wgTBe9H6jrWMDz87QfSsFpRx/L5sOY/AscXtYIU3HGvPXLpQnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b="VDlRo/2u";
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmshtGRK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF5C606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF5C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D289606A32D;
+	Thu,  3 Dec 2026 20:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=VDlRo/2u
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51d158acc6so56925866b.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:30:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796329823; x=1796934623; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xqTB0M/G39OIdAfBLl7b1zGbzZJVZvIkAGk1iuObxPw=;
-        b=VDlRo/2urFv9dWPpfs6+yX5U1Q9fUB8n3w36dxrDGqv91cUnx7I2TP29mhUHBy1uxV
-         1XiUL8ZiODnsAe2TLGP10DiPf7SrALQmWs/paFASk5Q6GTxO6XhQiLZ/7vwXPbQl37/F
-         bJCi0l83ATNHOIi9UnHmMVFr37VbQxh/rgdZw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796329823; x=1796934623;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xqTB0M/G39OIdAfBLl7b1zGbzZJVZvIkAGk1iuObxPw=;
-        b=tGy/m8Ri9wDYmlFiSHNGsWQ0MHZIttsESu2YgXFdsW/gdGh2y1HTDQvEfy3eIeLr8A
-         9E+GueZHPzIasM7MIFnZVHIm2L3jrjV8BJlqrITVX1Qu9wkX7p6GY+rNc7BGmzbaomQC
-         8s40oh82jeeAtKX78S4PFsCS4Po1/utvwEBM8kqvegSfV+ScB7Rp+U4V4/raz6fm6XHf
-         2idM2FhF2sFOquoGrw/b1jYeQ4EDjLK5QP+Wp2DYNi7ae6cYoxmiX/MScvvs3iYXL6Zb
-         mU3hlnHzpyRkDA1dfX0hDBVYux6Al3cLfLjrVSqaepbsbg2E1U/F6vPUIbD1XTJWckzd
-         eI5Q==
-X-Forwarded-Encrypted: i=1; AL+hErExvzvqkWqyIVzSy7yOyKZpNiiX8EcyPZ6bUJac52w7mGXblejcvdeYsQk4F8zf4UIdHPS2e1qo1Mo1QA0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89Lar/Ig8NMAg/t5D6SdIqjcQ6DG19VXVv2scqY1U8ClqlaK8r
-	mSoYzdT9Lf7WZCrdLoRRT1QP9lY/imjTdH2jrxboObFWtKzY/p045FHl82T+QbspeAz8SI6Rhwm
-	2/fV4TYo=
-X-Gm-Gg: AZFdTZca41o6TM+mwuMMMQLIU2RnVTJ+Lv62JZPLcCcyYs1mxuQJ/zCjwKKYivHlEan
-	Pn2yjnnEnm4OShY4IrVkNZsFjFi/S0VFLIZMA3zHQhrjxvKSkfYAmtoZhoeCnQNIUEAfqBNQl23
-	whkT31GvKM4bBFfHGS7Hsy7yKkm/fyFXhv8Hh4JewekPFdqseeSGSWOEzXQ35jnNjFVM7OXIO4a
-	dVXQ0rJ2LwirQfxMAOdFI4ZuH3mBQivMx5+MLaYibu0kIBBnEhN9cyiQT5gAa2AeevfrADKzmzH
-	+KJA5ApA9RvBPPh5fyYxn5YR+BMtStk/hmg1meHOHx55wYJic0E5grdIPxp/jO18zunrcABAG4Q
-	+0rk22x8nSOnPboE+AA8jEhKbA4rt+lOmEE06WPDdCQrVLCggLX8HW5UZb4pDVx15hE0XirgNP8
-	TyJVIdrGC7W10wR3OapEkQZnpgy7TCLI/cLzMNbElwYK7IstTIF6irLECRxSEf1z97NaxYltrkd
-	2q0MZOkBKjaHJ/VNxJSnClkEqr8Wi0bciubl24KtZc8N7LEAq19k3VHFgdcnzCawXO8gJEtS0YL
-	ywoDuAcFXHBWdrLkeEcKKyKrbf0xoB99B5+Hs/JXT+V9BNHaWG8XAK9MuDq0VHnp2uA1IbKXSVe
-	1Fg==
-X-Received: by 2002:a17:907:a892:b0:c51:5589:355f with SMTP id a640c23a62f3a-c515589b2e2mr3839419766b.5.1796329822894;
-        Thu, 03 Dec 2026 12:30:22 -0800 (PST)
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com. [209.85.218.48])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380acfsm21579466b.27.2026.12.03.12.30.22
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 12:30:22 -0800 (PST)
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51d158acc6so56922566b.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:30:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFwd6/jj43NmB4TYqbYfDF+EKWTnB3GmCsG1uUdMUkd/gdv6ZduSSmBb+yutMEfm1RoW0OgR6w38Tvktks=@vger.kernel.org
-X-Received: by 2002:a17:907:3ea7:b0:c52:4e14:8b56 with SMTP id
- a640c23a62f3a-c524e148cdemr246181666b.36.1796329822086; Thu, 03 Dec 2026
- 12:30:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmshtGRK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C9A1F000C2;
+	Thu,  3 Dec 2026 20:31:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796329880;
+	bh=EGuw7EYxtoS94oEdwh10c86cVrkWRLHlpK4V3ulo2Fs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SmshtGRKT4zqZQGVnYNCyb5XkOm9m3WbjV26Lj1NlD+1XjTm1rEyQRLvEwwPOpkbY
+	 fJH9o2ecIEyRVjK4I57/6x/PWM2/WAoe5QYWlVrzZ98nHiBuUU3+v1vVpE7WF9C0vQ
+	 2bqO7iZY3TXPaxICjyiXXAKwKufWvCLnVWTKL/TLIUzmpcZMaQpshC5vK+4g7NSAQi
+	 XkFFXg+XCyuYVvV5otWdJNPydgp5n3EbaNPb77DO47FkTxTOI0vS99YnuJUvxbfm9i
+	 3KqaJbjbbNDko13QtxRGkUfvVTnpbnVFwY/7eFzTDKN2rZXOy0NocoK3V4PJZdDSs7
+	 StaQJ4PRJ4j9w==
+Subject: Re: [PATCH net v10 5/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+From: netdev-bot+sashiko@kernel.org
+To: iav@iav.lv
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
+ lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
+ niklas.soderlund@ragnatech.se, paul@pbarker.dev,
+ florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
+ shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 20:31:18 +0000
+Message-ID: <179632987837.3146.12860767392112121060@kernel.org>
+In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,39 +69,267 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203192223.1259240-1-mic@digikod.net>
-In-Reply-To: <20261203192223.1259240-1-mic@digikod.net>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Thu, 3 Dec 2026 12:30:05 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
-X-Gm-Features: Aa3M54rLUJqBCMvgt4eUypQ2VyQQkqnG8LIm5SzeVSrOUmWWxfuqO62H4K7oxso
-Message-ID: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
-Subject: Re: [GIT PULL] Landlock fixes for v7.4-rc6
-To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
-Cc: Christian Brauner <brauner@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, 3 Dec 2026 at 11:22, Micka=C3=ABl Sala=C3=BCn <mic@digikod.net> wro=
-te:
->
-> Please pull these changes for v7.4-rc6 .
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-No.
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-I'm not taking some random new core signal flag like this for some
-random security module. That's against the whole point of having a
-security layer.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-What makes landlock so special here, and why would it need special
-flags in the signal structure?
+- [Medium] For MAC-managed PHYs, link interrupts now go unacknowledged
+  from the prepare callback onwards, and the new noirq callback re-…
+- [Medium] mdio_bus_phy_suspend_noirq() calls enable_irq() only when
+  irqd_is_wakeup_armed() is true.
+- [Low] Several comments no longer match the code.
+- [Low] phy_interrupt() now reads phydev->mac_managed_pm in its postponed
+  branch without phydev->lock.
 
-And I see another pointless "Link:" that points to the same
-information that is in the commit message, but none of the discussion
-that resulted in reviews etc. This is garbage, and I need explanations
-for why some security module is so special that it wants to modify the
-signal flags.
+--
 
-               Linus
+net: phy: postpone PHY interrupts during sleep with MAC-managed PM
+
+For PHYs with MAC-managed PM, this patch starts postponing PHY interrupts
+in a new prepare callback and replays them in a new complete callback.
+This keeps the PHY driver's handler off an MDIO bus that the MAC has
+powered down. It also adds noirq suspend/resume callbacks that re-enable,
+for the noirq phase, a wake-armed line that a postponed interrupt
+disabled, and it stops postponed interrupts on MAC-managed PHYs from
+reporting a wakeup.
+
+> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+> index 6dce49f01d2ba..4a33100fa809b 100644
+> --- a/drivers/net/phy/phy.c
+> +++ b/drivers/net/phy/phy.c
+> @@ -1419,7 +1419,10 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+>  	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
+>  		struct net_device *netdev = phydev->attached_dev;
+>  
+> -		if (netdev) {
+> +		/* With MAC-managed PM, a postponed interrupt cannot tell
+> +		 * Wake-on-LAN from a link change the MAC causes.
+> +		 */
+> +		if (netdev && !phydev->mac_managed_pm) {
+
+[Severity: Low]
+The threaded handler reads phydev->mac_managed_pm here without
+phydev->lock. mac_managed_pm is an unsigned :1 bitfield. It shares a word
+with suspended, wol_enabled, link, autoneg and autoneg_complete.
+
+Between prepare and complete, the MAC's suspend and resume callbacks run
+phy_suspend(), phy_resume() and the state machine. Those do
+read-modify-write stores to the same word.
+
+Could KCSAN report a data race on this load?
+
+The result is still correct, because mac_managed_pm does not change after
+attach. Still, this patch's own phy.h comment keeps the irq_* flags out of
+bitfields for this reason:
+
+	/* Not bitfields: a bitfield store rewrites the whole word and can undo
+	 * a concurrent store to another of its bits
+	 */
+
+[ ... ]
+
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 16b398794486f..2f413147c3112 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+
+[ ... ]
+
+> @@ -446,8 +475,48 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+>  	return 0;
+>  }
+>  
+> -static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
+> -			 mdio_bus_phy_resume);
+> +static __maybe_unused int mdio_bus_phy_suspend_noirq(struct device *dev)
+> +{
+> +	struct phy_device *phydev = to_phy_device(dev);
+> +	struct irq_data *d;
+> +
+> +	mutex_lock(&phydev->irq_pm_lock);
+> +	/* We enable the line a postponed interrupt disabled if the irq core
+> +	 * armed it for wakeup, so that it wakes the system.
+> +	 */
+> +	if (phydev->irq_rerun) {
+> +		d = irq_get_irq_data(phydev->irq_rerun_line);
+> +		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
+
+[Severity: Medium]
+Can this condition ever be true when phydev->irq is a nested-threaded
+child, such as regmap-irq, an I2C/SPI GPIO expander or a switch irqchip?
+
+suspend_device_irqs() skips those descriptors, and suspend_device_irq() is
+the only place that sets IRQD_WAKEUP_ARMED:
+
+kernel/irq/pm.c:suspend_device_irqs() {
+    ...
+	for_each_irq_desc(irq, desc) {
+		bool sync;
+
+		if (irq_settings_is_nested_thread(desc))
+			continue;
+    ...
+}
+
+phylib does expect PHYs on nested-threaded lines. See the comment in
+mdio_bus_phy_resume_irq():
+
+		/* A nested threaded line has no thread; we run the handler */
+
+Take a MAC-managed PHY on such a line with an interrupt between prepare
+and the noirq phase. It reaches phy_interrupt(), reports no wakeup
+because of the new mac_managed_pm check, and calls disable_irq_nosync().
+The check above then always fails, so the child stays disabled for the
+whole sleep.
+
+Some parent chips mask a disabled child in hardware. regmap_irq_disable()
+does this: it sets the bit in mask_buf, and regmap_irq_sync_unlock()
+writes it out. Does the parent line then ever fire for the PHY, or does
+the system sleep through Wake-on-LAN?
+
+That is the case these noirq callbacks were added to handle. Before this
+patch, MAC-managed PHYs were never postponed, so this path is new for
+them.
+
+I haven't found such a board in tree. Chips that disable lazily would
+still let the parent wake the system.
+
+> +			enable_irq(phydev->irq_rerun_line);
+> +			phydev->irq_wake_enabled = true;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can this enable_irq() abort every suspend with Wake-on-LAN on a
+level-triggered line? This happens when the PHY driver does not mask its
+link interrupt in its suspend callback.
+
+>From mdio_bus_phy_prepare() onwards, phy_interrupt() no longer reads or
+acknowledges a link interrupt on a MAC-managed PHY. It disables the line
+while the line is still asserted.
+
+This code then enables the still-asserted line while IRQD_WAKEUP_ARMED is
+set. The flow handler goes through
+irq_pm_handle_wakeup()->pm_system_irq_wakeup(), and the suspend aborts.
+
+The commit message makes PHY drivers responsible for this:
+
+    its driver has to restrict the
+    interrupt to Wake-on-LAN in its suspend callback, as rtl8211f_suspend()
+    does
+
+Existing drivers do not seem to have been checked against that.
+
+For example, bcm_phy_set_wol() arms phydev->irq with enable_irq_wake(),
+and BCM54210E sets PHY_ALWAYS_CALL_SUSPEND. With WoL enabled,
+bcm54xx_suspend() returns before it touches the link interrupts:
+
+drivers/net/phy/broadcom.c:bcm54xx_suspend() {
+    ...
+	/* Acknowledge any Wake-on-LAN interrupt prior to suspend */
+	ret = bcm_phy_read_exp(phydev, BCM54XX_WOL_INT_STATUS);
+	if (ret < 0)
+		return ret;
+
+	if (phydev->wol_enabled)
+		return bcm54xx_set_wakeup_irq(phydev, true);
+    ...
+}
+
+The link, speed and duplex interrupts set up by bcm_phy_config_intr()
+stay enabled, and phy_stop() doesn't disable them either.
+
+stmmac sets wol_phy_speed_ctrl, so phylink_suspend() renegotiates the
+link after phylink_stop():
+
+	if (phylink_phy_pm_speed_ctrl(pl))
+		phylink_speed_down(pl, false);
+
+so every suspend would go like this:
+
+phylink_suspend()->phylink_speed_down()
+  link interrupt -> phy_interrupt() with irq_suspended set
+    no status read, no wakeup reported, disable_irq_nosync()
+suspend_device_irqs()
+  sets IRQD_WAKEUP_ARMED, leaves the line disabled
+mdio_bus_phy_suspend_noirq()
+  enable_irq() on the still-asserted level line
+    irq_pm_handle_wakeup()->pm_system_irq_wakeup()
+
+Some boards don't do the speed-down, such as GENET, bcmasp or bcmsysport
+with a BCM54xx PHY. On those, any link change between prepare and
+suspend_device_irqs() would now abort that suspend attempt. Before this
+patch the handler acknowledged it.
+
+I couldn't confirm that a board with the stmmac and BCM54210E
+combination exists in tree. Before this patch, the link-up interrupt
+after renegotiation could probably already arrive after the line was
+armed and wake the system. The immediate abort through this noirq
+re-enable looks new.
+
+The commit message says "no MAC driver needs a change". Should it also
+list the existing PHY drivers that do need a change, or should this
+series update them?
+
+[ ... ]
+
+> diff --git a/include/linux/phy.h b/include/linux/phy.h
+> index 23d88cfa858be..2dba4f2bbc935 100644
+> --- a/include/linux/phy.h
+> +++ b/include/linux/phy.h
+
+[ ... ]
+
+> @@ -677,9 +682,9 @@ struct phy_oatc14_sqi_capability {
+>   * @max_n_ports: Max number of ports this PHY can expose
+>   * @lock:  Mutex for serialization access to PHY
+>   * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
+> - *               of the interrupt where they test and clear @irq_rerun;
+> - *               protects @irq_requested; taken before @lock;
+> - *               phy_interrupt() never takes it
+> + *               of the interrupt where they test and clear @irq_rerun and
+> + *               @irq_wake_enabled; protects @irq_requested; taken before
+> + *               @lock; phy_interrupt() never takes it
+
+[Severity: Low]
+This isn't a bug, but a few comments no longer match the code.
+
+"Held by the PM callbacks" is not true for the new
+mdio_bus_phy_prepare() and mdio_bus_phy_complete(). They write
+irq_suspended and set, test and clear irq_prepared without irq_pm_lock.
+
+Nothing documents what protects irq_prepared. In practice the PM core
+serialises prepare and complete.
+
+The comments above mdio_bus_phy_suspend_irq() and in phy_interrupt()
+still say:
+
+/* Wakeup interrupts may occur during the system sleep transition when
+ * the PHY is inaccessible. Set flag to postpone handling until the PHY
+ * has resumed. Wait for concurrent interrupt handler to complete.
+ */
+
+and
+
+	/* Wakeup interrupts may occur during a system sleep transition.
+	 * Postpone handling until the PHY has resumed.
+	 */
+
+For MAC-managed PHYs, postponing now starts in prepare and ends in
+complete, and phylib never resumes the PHY.
+
+Could these comments be updated to match the new @irq_suspended
+kernel-doc ("with MAC-managed PM until the complete callback")?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17%40iav.lv
