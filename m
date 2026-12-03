@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325182;
-	b=QUMyBbQFYYbse1NRNnEdZLbLBweRth7rpBx8n8KGcNzGlWUuQJKbAfI8erjyXElRJWbK
-	 6YZu4ISxuMbe7GcBcSeSx9U3HRnDhvfv8shvLAnuHYMRxYv60cTknQpbeeDFDVYHeRx0T
-	 U9xbaAmq7qJDeCbRNZomehYH7GmNn6wgV0whB6LZl/qv0X6NX0fIEyl3M+YFZpCvMULl5
-	 +jx/oPQESM73nTK035ER9oA5H/4EQxqO24ro6RdlGDwxdBHA9SskkKuSQgI81xLF7jc2F
-	 VLqF06GHQuPgiLJjrTmJWldtg8KAa1HK1OQZHnAVXjYqZYXeD9w1HSL9o49sCuPDDeA==
+	t=1796325193;
+	b=RWXMoDD5IlCn950GJIP7T7/1J9Ho/OWyG6YnNcHmGqV/JWNI6YbsyXl3UtgATYVRFR9i
+	 sKrXd8UrpRT7FGM1CsQ1lax1avxkXRf5iCj9lEHFqPjQihWrpQ44nBwMnGbJHHhTD9OLv
+	 eFe8p/ccWAZetiFTC5cdJolTXfQLdqe/fPTVxAMTMdyfPzb2eqSbbstUwPkOBtX90giH6
+	 XQL38+J5Lw34PG+RmOvvSKjQM56/Hh+p3gFd1n3ALwFgJAcl+YGLWrf9nJVcJzIov7N+o
+	 jR3N9//ETjv+3hPCM1Jd7mdvuJntFQlW/ZKzvbGPN/mb56bS7Ijzsfo9la1HQ58yZyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325182;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
-	b=PS8H3ob3U0axBrPO09ylukuSuVemtJSMIAA+QwK4yE4FY3r2d6AlaMp2Rs+fpbD4OC3s
-	 fBg9qmvC96SYUHfMU4Hged7+QzdVg33fLLIDHxA5a4hFbSybsNEYea2WffaAY1CCwcAfq
-	 zTRQc2LnJhg4pYHuaiE4fbggr6xd2ZYmBrkN2IEDSuFVNnDJZUnWsYBPHNwCjiAST4n+q
-	 5J4TILgx3XxqJRHQPnjIuoQcT0mSzpzNjySc3GeZfa74u0Erzj+p9NsGUxYWIrCCzumTa
-	 KnO4OXn61FroL2dK6vB6LYIeF22uhg8X9rzF2aJZxe+4ofi4zxRdzYGvpmufit8+bpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325193;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=42wTZ5fraF+lQQJX0i1wVd2x0DneMBQXw8tnuSci45I=;
+	b=QoSfY5LEW8xGakGXrg3HBCP68R+VaUt6FY0tY3/PWUp+oWYAhCpRWiaM+CNHBL4BFIxE
+	 iAX+K6UCFxlZ2ACARKzAc//3c18O3WKwYgjE13i3pPQMZSd1sKvnNOKLde7X0wrXfhaZY
+	 ETgbq1Pf7zcHIUFAolhjrO1tVw5nYxwyuIdUl0sM1bojfNOy7t+S4moJssQ5/0HV6MDjG
+	 AGNk/hVNXFo8cnl7z5zOzZVBUhdnDfVRRSWcB3ZAE3lHxJ4bWnIQZ7bQwdSGssTJJlAfT
+	 S/tM7oYExdRELlhDleGljYdw340S9vfS7eRdukILf/bOHPNFCwtUaLuAVUeUfe8u2YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XD85l2+I;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dmarc=pass header.from=nura.eco;
+	spf=pass smtp.mailfrom=nura.eco;
+	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us;
+	arc=none smtp.remote-ip=95.215.58.85
+Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FD360A2604
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FD360A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C518C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C518C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XD85l2+I
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-84c4dce8182so270379a34.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:13:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796325181; x=1796929981; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
-        b=XD85l2+IuevETWJaBS/cQ912KhT2GjDyWehMb0nglPH49FC2Y0DXMwaKtmLLanqP/c
-         qp/A/7BJyIlUTwCiPrVEP1+nw3QUgezvchbaGK5tIjlUrVmQunS/oEQVC1zaGs4DVips
-         T1nBZtZv6kGHWEeofbC1Q2mPZca8Y1jmN/r33HtIgiy/n9+qMI1EZx64gVO8vMdpnhUs
-         Iy57JQP7ErrzH4cXy/FVCmLIu58UMV2lFp+WHpKZdSZqOX9zo8q0TZZSXAzq2kGZ+ovf
-         4XvgRUssIJSAnSrEcHLr0xC4z1xCf87jdQqxxGa/5noP6NfDJz5saLI5K5/C1mPQNG2r
-         QMXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796325181; x=1796929981;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
-        b=V1kEco0+oB1rQWf6HInhnRC5aiaHj52qjbKRpC27VXRw9sE8mJwXUmJAcJC9H1fooM
-         c/xe+3pRnGETKVkcmk9Wrq/SDEQT+EF8wu7j+a0mtSzT3phGoCriGX5B5e5+yyI4HJgT
-         dtV3a7/+nAJwMmszmgPduMRHPQ99E07nJw/NK6WldmCsF5VaITfSoJAZwj5ajLI717EN
-         xzREWSzPtTzBU9Qlgr0x4XdMxpwkJmkJjpIebUf8eXJjNgqoBofaQYo8Ah6pgtluxoNG
-         p4t+fWAtRtk65oayJ+mdXkmfOQ8nthZfXsn/w+p//t7UYSaDvrUE4aApQNK4jSCPgDo8
-         jIHg==
-X-Forwarded-Encrypted: i=1; AL+hErFEy2NMrONPgHaTwp+0jram9fYRdK9TjEIH6w/gezAnIfyJr/rFPBFuF5DuPUR3/7PmV+Rl9j0v3t1Woak=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZLT2VJE49SdIAGBjd9hkiEdKdB56A7kTWWyrgrdtEPAjqMGxh
-	sEl+wRTKJiDGNO5argqaTwaZpevmahU5j7Gqqjen/5yKUVRdM5EWDSp0CektwDFm6G/SFW//Dxa
-	ZC9WZ6gtpRifPhuJmBxmomV6IFw==
-X-Received: from ilbdx21-n2.prod.google.com ([2002:a05:6e02:4215:20b0:53a:fdcd:cad6])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:250c:b0:6cd:3fdc:5ff9 with SMTP id 006d021491bc7-71b395c5a83mr31735502eaf.74.1796325181179;
- Thu, 03 Dec 2026 11:13:01 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:13:00 +0000
-In-Reply-To: <aw9wtWT-fnfK8UDP@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/u95vgmYtqJAsWw49KWpMYHFY0dRLZ8JoyvtZjA3zIE=;
+ c=simple/simple; d=nura.eco;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796325191; v=1; x=1796929991;
+ b=l8yfO9usXgwkeUIyYt0/TkgvPAVzwSAAErwCp5Fg2cT+zu9wvzNNQwuxUq0frlKob5SIWept
+ fj45ZWZhXc3yS9w7kQQJ3GCnaJxog9fUdv7i5d78GyjwigfsZZ8yIt/dxrPDWIFoq3OzaDrvBv+
+ VvAkluo7YGqEpFAyAq2uUv8TrR7igsppV8WQIguOeP9dmtcjILQIbxNtt1mho61iibPXh+wIUHV
+ wd3WtpEdhDLsFfJwD75mNIvjGXEkAOyXjR3lyxYe/oq6t8Xf4bUlLo2B7G35dQKDTCpkj/S5Xiz
+ sskG4UG1Mn60HIjwUnvrlESdoA/DQx2UMjqGKAgDQnV7w==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9e1f8da651f0c695;
+	Thu, 03 Dec 2026 19:13:10 +0000
+X-Mizu-Trace-ID: 9e1f8da651f0c695
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <63257343-2b13-4c16-8dbb-eb9850ada94f@nura.eco>
+Date: Thu, 3 Dec 2026 12:13:07 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,40 +59,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-16-coltonlewis@google.com> <aw9wtWT-fnfK8UDP@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203191300.2262975-1-coltonlewis@google.com>
-Subject: Re: [PATCH v10 15/33] KVM: arm64: Construct mdcr_el2 in a local
- variable in kvm_arm_setup_mdcr_el2()
-From: Colton Lewis <coltonlewis@google.com>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
+To: Lee Jones <lee@kernel.org>, sajattack@postmarketos.org
+Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Nikita Travkin <nikitos.tr@gmail.com>,
+ Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Nikita Travkin <nikita@trvn.ru>,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
+ ~postmarketos/upstreaming@lists.sr.ht
+References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
+ <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+ <179622740097.84330.8400831410006108725@kernel.org>
+Content-Language: en-US
+From: Paul Sajna <sajattack@nura.eco>
+In-Reply-To: <179622740097.84330.8400831410006108725@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Oliver Upton <oupton@kernel.org> writes:
+On 12/2/26 9:50 AM, Lee Jones wrote:
 
-> On Thu, Nov 19, 2026 at 06:51:57PM +0000, Colton Lewis wrote:
->> Construct the new MDCR_EL2 value in a local variable before writing it
->> once to vcpu->arch.mdcr_el2. This avoids exposing intermediate states in
->> vcpu->arch.mdcr_el2 to interrupt or NMI handlers that may inspect it,
->> and simplifies upcoming Partitioned PMU modifications to MDCR_EL2.
+> I very much dislike abstraction for the sake of it.
 >
-> Is this actually necessary? The number of PMCs is fixed for the lifetime
-> of the VM.
+> Just use regmap_update_bits() directly from the call-site.
 
-It's not necessary. Sashiko suggested it initially but it's not needed
-since patch 16 changed to local_daif_save() anyway.
+Sure, can do. An earlier rev of this that wasn't submitted was slightly more complex than the single call.
+Now that I've reduced it I can eliminate it entirely if you prefer.
+
+-- 
+Hal: They're going for the kernel!
+Margo: Colonel Who?
+
