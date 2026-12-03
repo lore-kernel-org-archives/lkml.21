@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314617;
-	b=Ahf1NspiNdQZ3wgwdTQuQ7H4fc4bd1BMaMGhwJ6bogRVfzMFq76CtRYlF+m5IRVd0dBn
-	 cMAB+S5KPWxBvPRPH7WeGnkVYYLGw7i4s5FVqrUdY7ArZJNN7DfoMzAzxYHupYNczjRTw
-	 WMmeivBx862h4C4C+z7jRBSMcORa6Q8buw6LOofZLtm7OG8o2j+k7DfNFpDWLvYJcw7Iv
-	 kFQ/RP8q3waY+YOdLGr4LJyHcL483PKoMIclzCt5d6Suz0aQ23P0snqzjWL3dAQo8K+M8
-	 mDxTVnmZF1GzlRCfVNn5QWK/sBCBW4zcWDh/PTFaU3tLx0hPKrGE08hffwzUxy0HYZQ==
+	t=1796314712;
+	b=C8Yn8VRaUiWfX2TzS/zJz0cOKS06b49XgP3JnS20e7BlGzUctYuFj9gz6QbDMhgB6FUt
+	 L8JeQ4Aq6Mqwz8KDTp74D4MMG18jft1AvTd/b6CqO8W0HRWnSZ97dcX/Nn24Y4imJEIjJ
+	 8zAkd4evDfFUjOol+pMMth+64aMup8ZouDHXZ/39kAIfqkJL/hY/2Bu0ke+ZHZo/CXNk8
+	 tqcYHWuVckYAyUd4E5z4Ynxd/vnesfUBhhmp3wS7eAk7jWNQkBo+yan95yQYON7vJ4R6s
+	 7Q/Jf5nwg5vBMG9ki9s/lvUpP9aP2tOuzNBHenGT+WH5y8ttcFv00CRaaIovmhjVsqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314712;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=8kRs3vOBww7LlV+r4DMamu/hsAohFm/EAmEgWaQSQkM=;
-	b=rWo+ZobMtnxDaiShHLkkoqpfNZeC4m+0TEz0kEOt0S9+TDuaQfFhdB+Cg2kswMte+ZPo
-	 BohC+/o3+qwV4l36zU3aEXtrneXbkUet5gLKFxkidPRUGru7Rb4N/O2x6TpMXRUqLyJYx
-	 DE/LpB79Q//PWCKkwG5ph+srfkC5kSyXobbkugYq4JLvIOYw3tukdCGU+NAFNwFsz3DG0
-	 sn6lQUpJ5LDHdbWO4laxntQ1pbqDqgFuEbgs+yZo2LIAcEaSe6tGBjPRYCkoUQ1THD9dU
-	 Aq13ulzcxIECvtVybpd20DIjBAHvYJPW6pZSSflhrvyU+13bdzWEtwb9D3eO8xbpsow==
+	bh=Y5cD5c49JXNOdmQrZWL83i/yofHGunHHqZ8uR0jd4mw=;
+	b=4cRU0oSdQup6ivNptPr74xZTh8vop3AymBWv09lKOwJRzVoD9Su/1WXRESv3XvI7eQXJ
+	 /xtywrfGHF+8/PAOCfnNJHH2/tT1wplusU8E+AXqshj94eBMixsnvvGrPv4gNk5msdzej
+	 wZBethiz+17lMxO9RItRsDHSHTacEg9IoASiMGOVrrpab1RlrCBWmceSqFN1UF/UfOHFx
+	 nytrepVPU4MI/9GtoefWa6/rvnSKkdZs3GdA6sSH0GvXhD7oVd/riY8OuD5QZ5I2IUty8
+	 xfYgdXsQD8LE9Vhhr3S/ZC5Bu67/C39X4PGlVSs/g/jU+arFanTV/nbdbpCUydX2nfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nN3Kd2ma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faPMnIPJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C46606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDF9606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nN3Kd2ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52AF61F00930
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:16:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faPMnIPJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59A1B1F00926
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314617;
-	bh=8kRs3vOBww7LlV+r4DMamu/hsAohFm/EAmEgWaQSQkM=;
+	s=k20260515; t=1796314712;
+	bh=Y5cD5c49JXNOdmQrZWL83i/yofHGunHHqZ8uR0jd4mw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nN3Kd2maxVBRqAhEcik1IvFmmkRbYVPyMojg7XA0wBCBycaxwFmiflKmZvD7GMKnD
-	 E+tlPLgkUARbU72yNuIZNfvUmwWxaCIKVXbw6qSiyeW/tLk9KoURR4pkgWLDe8puBK
-	 OgpYs9hJSOAB19NUzjCqftPIc6MSzA7tz43JFn+6zrKZXafP9PTqYdx/6/EipZVSkj
-	 UChXNKLD+rGRMhjt978XnxIgBIIBNwBT/4VhIjCoxj8kJrQ62eut3X01fn9gK4lIQZ
-	 aB3UL62aLLDMZt4x1UJISVCHHobAkb9wK2MrF2tHg0T+vyTFieeLvXTnTz0aoblHVG
-	 HEI8NujYctVJA==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c521de65d01so5554266b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:16:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/7+WsjfdVqdvFgdgskYi3FJBmr9cqGLxAZy4QDOx1V9FFRBFwvNUT8rgFLtg8MMyrysq50H0dk1T9KMg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Wde4y40xO0iyfopNedgaKVaZnFdLWIuH8pbzSYxV5qsE+fX03
-	PpF+xiwms9ITb/YqEnp+7Ud2ww+a/KQq1StyUzxL4pJQnWdk0waNJcGjuuADkDhgOuXEO2KTUy5
-	uOy9OmA+gScjes1AtnvgwIV1s5Y8Nr8w=
-X-Received: by 2002:a17:907:2d13:b0:c50:ca93:19a0 with SMTP id
- a640c23a62f3a-c513aab9bcemr3720607766b.40.1796314616097; Thu, 03 Dec 2026
- 08:16:56 -0800 (PST)
+	b=faPMnIPJ8LhQaQeFyJgCwcFq+Z4PyFV3w1r1PNoFK2vEG5xLs5MU6AMDviXtUageA
+	 L8Wpi6cQ2A9RHDCj18nUVOcKz3cEfRPZ6WqmIOyDGAbdlySaxztpKrDyM/XodXAjsb
+	 L1FVppi79uY8pJkJKSNBsBtkbIsc62hD2zR2Tg5XjB/bKr7yqKzUf83/Q2M8bnKY87
+	 gi6dgcxVU5C3bLOytkbwhVlpQO/vF3Ck6lS1JECr3NAp/XL09/eLSwLjFbF9Cn6TW3
+	 ZLoXPcaWaqzbvxbJzPoLhnpH/rOsV4H8rbHlfqQryWtbeTqFRyymz1bkUvnpg1zxd0
+	 uCYdvvHIfO6EA==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c51a14bd405so3106966b.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:18:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGC7y36cs2bfdyIIuNa3nsE0FqGF3cE11P93a9OqGvAlMnnHA1FSOjWigfeBF7VQFDtaCDhHFHmhXpupQQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Loaa4YPR2RVNP/Unc6IhPGsqwZw/VBypcIiJc1z119m0DA43P
+	4cRzzdPUYo5SQQiXNobld/OY5dizV5LOigTYPIfvOkLGyEnbmeN4JtKY1ESKfJYL1gq+FrBBv3e
+	w2/WGYYaB/+p+uk6ce5yCVYHXaTgfl6w=
+X-Received: by 2002:a17:907:c07:b0:c50:c04d:cbb3 with SMTP id
+ a640c23a62f3a-c516adc890cmr3023850466b.0.1796314710933; Thu, 03 Dec 2026
+ 08:18:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,56 +59,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
- <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
- <aw_SotsMY3wHiNcQ@google.com> <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
- <axDcRh5HUDWJQXfe@google.com> <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
- <axDhwDyXvP7jRmoP@google.com> <axDknU_Jp0asc1nS@google.com>
- <18eda4bfd6c242a5.3137322e32332e3235332e313736.202733.0000sendgmr@google.com> <axD1mD2liCtT5rfN@google.com>
-In-Reply-To: <axD1mD2liCtT5rfN@google.com>
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
+ <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com>
+ <CAKEwX=PPfqKKDFUPSoxEqnbjywCJzXdNzUS8HcC7PgYVsHtM7g@mail.gmail.com>
+ <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com>
+ <CAEmasaV911ikTVF2Tx1y8Rkd1Ewk5v9o4gri5mB+dpJgahy6gg@mail.gmail.com>
+ <CAO9r8zNNUN7tCbD41i6pbuLG2zirD899Fyw8oFAdCWR4kb2JXQ@mail.gmail.com> <CAEmasaU5CaUS3KqrFoEekrk7EHch03HUXFp4UW5mmHVLTW1kxw@mail.gmail.com>
+In-Reply-To: <CAEmasaU5CaUS3KqrFoEekrk7EHch03HUXFp4UW5mmHVLTW1kxw@mail.gmail.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 08:16:44 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com>
-X-Gm-Features: Aa3M54rZ3RYyPDguKZjyoziKykOXOSuZ5P5yoAySiSvTDNCWWQ4J5X44cp5KzXs
-Message-ID: <CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com>
-Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Chris Wiseman <chriswiseman@google.com>, Barry Song <baohua@kernel.org>, 
-	Nanzhe Zhao <nzzhao@126.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Minchan Kim <minchan@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
+Date: Thu, 3 Dec 2026 08:18:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOjJK7+bLOSddtaTLSzd4-SKUrmu4SG-gLuuZFZwcR+9A@mail.gmail.com>
+X-Gm-Features: Aa3M54oqML4gjHWL3RY51Kq4cYAZ7GCM3-7aJveiSdd_E4wtOymp4Z3PWNBVW2Q
+Message-ID: <CAO9r8zOjJK7+bLOSddtaTLSzd4-SKUrmu4SG-gLuuZFZwcR+9A@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Alexandre Ghiti <alexghiti@meta.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-> > 3. The 10-second timer doesn't know about memory pressure, whereas the
-> > shrinker ran when reclaim wanted pages.  Not a blocker, just the first
-> > thing I'd watch if the Pixel numbers don't come back down.
+> > > > > > > >
+> > > > > > > > I wonder if both problems can be tackled at once if we handle this
+> > > > > > > > within the swap cache, and if the implementation would be simpler.
+> > > > > > >
+> > > > > > > Porting this solution to vswap kind of gives you the generic solution
+> > > > > > > that you're interested in.
+> > > > > > >
+> > > > > > > In vswap world, we add a per-swap-cluster array for the backend. So
+> > > > > > > instead of moving the shadow to the zswap tree during writeback, we
+> > > > > > > will move the shadow to that array instead (and everything else in
+> > > > > > > this patch series stay the same). That is plenty generic - it will
+> > > > > > > work for all form of backend transfer mechanisms that rely on swap
+> > > > > > > cache as the synchronization point.
+> > > > > > >
+> > > > > > > (I'm not sure if we'll have enough tags in 32 bit systems though -
+> > > > > > > might have to add a type field for that setup).
+> > > > > > >
+> > > > > > > So basically, this is another reason that you kind of need vswap for
+> > > > > > > efficient and sound backend transfer :)
+> > > > > >
+> > > > > > I agree that vswap provides a better place for this, but I honestly
+> > > > > > don't like shoving the shadow into the zswap entry in the meantime.
+> > > > > > Would this be cleaner / more generic if it's done within the
+> > > > > > swapcache? We can always move it to vswap later as needed.
+> > > > >
+> > > > > What do you mean by "within the swap cache"? The swap table slot that
+> > > > > used to hold the shadow now carries the swap cache folio, so we can't
+> > > > > really store it there. I guess we can tinker with the folio's fields?
+> > > > > Not sure if that's cleaner though...
+> > > >
+> > > > Hmm yeah.. I honestly wonder if we should table this (patch 3
+> > > > specifically) until vswap lands. More motivation for landing vswap :P
+> > > >
+> > >
+> > > Yes the virtual_table of vswap would be "prettier" (even though my llm
+> > > and I did not find an easy way to use it during writeback @Nhat).
+> > >
+> > > But as Nhat said (and unless someone has a better idea), this is the
+> > > only thing that would change with vswap, so it won't make it easier to
+> > > review.
+> > >
+> > > In addition, this fix then becomes totally un-backportable to stable
+> > > releases (this bug has been present since 5.9).
+> >
+> > I am not sure if this is stable-worthy to be honest. It's a
+> > performance thing and it has been a while, so I don't think that's an
+> > issue. Perhaps it doesn't look much better on top of vswap, but I
+> > think maintaining the shadow when moving a page between swap backends
+> > at least fits better there conceptually.
 >
-> So that 10 seconds cooldown is there because those slot-free calls don't
-> come alone, usually.  It's more likely to be a burst of slot-free's and
-> 10 seconds wait kind of tries to space them (burst and compaction) out.
+> Ok, I still need to go through Chris's answers, but the plan so far is
+> to send patch 1 (I'll try to teach swapcache about writeback as you
+> mentioned earlier)
 
-10 seconds could be too long or too short, and it can hit another
-slot-free burst. What if we kick the deferred work by a smaller amount
-every time instead of a fixed "10 seconds after first slot-free"?
-Basically, if (let's say) 1 second passes with no slot freeing, then
-the async compaction runs and checks the threshold?
+Not sure if that would be strictly better, it was just an idea, and
+the hope was mainly to get rid of patch 3 -- which I now realize is
+unrelated.
 
-Also, does compact_threshold belong in zsmalloc not zram, so that it
-can also be used for zswap? I also wonder if the proactive compaction
-zram interface should be deprecated in favor of just tuning the
-threshold to have a single mechanism for zsmalloc compaction.
+> on its own and rebase patches 2 and 3 on top of
+> vswap for later.
 
-> > Andrew, please drop mm-zsmalloc-remove-shrinker.patch from mm-new for
-> > now.  Once we have the Pixel 6 numbers, we can send a 2-patch series
-> > with Sergey's patch first and the shrinker removal second so git bisect
-> > doesn't hit a regressing commit.  Sergey, happy to carry your patch or
-> > rebase mine on top of yours, whichever you prefer.
->
-> I think your patch will go in as is, no need to rebase, the remaining
-> work will stack on top of it.  I guess we want shrinker replacement,
-> just need to figure out what do we replace it with.
-
-Might be better to put it at the end so that there's no intermittent
-regressions. Not a big deal tho.
+Thank you, and sorry if my response was disappointing.
