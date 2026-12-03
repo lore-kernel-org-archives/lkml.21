@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315922;
-	b=vR2sexR+5gk/WlUThWqfFTdxhtXIZg+1tbmx5lRU7203FJgwJs60rTVLxXbufcFass7D
-	 6H6AsGRvJNEasLGcj0MPYjOhekqyNyK8ahDhG9kqPa7EAw5g55qnpwDL63YM1iMvrR2WV
-	 mc4QUl73G2Jezr5Z3iKxp28kI1EU/I2d8MnOoc2u3IskrKk6sBS21+Pky30WKQ6Byhi8/
-	 s0ajsUxFmxN1Prq+WyYSDHZCTBw8fNnKXXoQVR4QsfkHWDOxAd9N4POKZaJONWUVB/9s4
-	 P11rT2OdRTyl25/lP6tjE4lJG0gUrD1UWQAL2DFM+GWNYNpfxC9cNN3osqeJX/+3oFA==
+	t=1796315939;
+	b=yo/QX2s35o3lgC7fDXtuyEfEz8njzULTL5lshBNVvyJzPEs+SarIpCL1f+mfQoO/N61X
+	 W728Vxzu8rYZQGnXnWJM7S6/wTOrCLq0X0aYgcKTR1TQNIBtcYGGXbiwiwTfbQF15DwO1
+	 Tvy527G8mdzjOK7f/cyeVV/P0y2mfs8qMoCzjOX+qeOyyEIMDkDZqssA2IhY60ihRXXKp
+	 /jyTiFy4oHmMk3zoOSIf2ewK50Qi6a+Ee0zQ6FQqF+vdFGssJYMbp/BEylqcx7KdNQuOS
+	 Of3X+alAtl2Ou/djI4R7EgxRe15NCHywmPBoVomO54BCtDueqoaPp1n5401cuAiM7og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315922;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=Z+icxkq3k+x/TQQ4RscSKW0gqaz+iQJjBjOE0b5UlrU=;
-	b=m5vw+PPURGWHuutnjcg813F+HivQFK76NRp4H153do2bf4wvpWJ+9xFQ3ozyJiMsXN4H
-	 hhaDTZEli41o8T+9317fL4L8KMnFeutFGSeASX/pfAhD4T9LFsioesyLMJZ5R2hPgP6HC
-	 MV3zefBNY+d5kuAzLUHP0QpT+SmpqoVLRlYrnlbD7oI9EIQyvV1YFzW4UPxVFISm3vGt6
-	 rBmFVVjepzxvctLqdCMgn9qViusyxLkNedz7/nm5v+URGrIgPhA4Xbgp14tCoZ+8JKS3L
-	 ojbkuW/p26W9QdtDtK3ryQVhYVq+7SUXKuzyNq329sSdom806TpG+qPSAZPt0M1BImw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315939;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=arPHUrS/dP4Z7g1Pylv8fKq7c4RTsgRv8tgLBDT9aA0=;
+	b=tlt46Ah1EhFZ/lMlixfbfyAmmq2Vel5rbh87Z2wU8pqHe4n9a/e/j+u4GQdofTOaKDWS
+	 tgMTdJ3V3vJNOvYeJoNNUoj2wnvx1yhhu1y2hn3RQZ+xW78fnWq4ElSbmVAW1EWew+OFG
+	 qiiI5dFYVKVFm7MAnEIDeSa7w/Ll8n+3SctxdxJ09LWXXj6DQSJekHhhJEMdNU+I2W1lN
+	 S06lnoR3my3nEeEA9EAGdv4+NffdxYtn+Ng2a9oMEQtjVKrj9OpyW5z5ruZOS9s7sDpVR
+	 gIuOflQAOVb0Iw0V/xGw0F0BpW0g5fVtZx3l9uGpAcI6/XQqmOsBVEj0Kwug1uAu8OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b8JUxWgX;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=XUuacdo8;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=GnWI6NKe;
+	arc=none smtp.remote-ip=125.209.209.46
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFB6606A322;
-	Thu,  3 Dec 2026 16:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCFB6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E4C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E4C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b8JUxWgX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796315922; x=1827851922;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Z+icxkq3k+x/TQQ4RscSKW0gqaz+iQJjBjOE0b5UlrU=;
-  b=b8JUxWgXevLpPmOzaIYHOFkg+le7Ao+tpYTo0AjY8yJWNQFZKw0upPTL
-   PPgh1gnkNIlIrxu6K057dvrx2NsfiOfDo7vgsnkr6naa2BlFBbiphU+Mw
-   L8sGO5giabST+Hp41PcVtSJCFsjvSC32U5a03ri5kdu4Uljl40IOB5LMR
-   dKiSeGpzqLIVX4mePTSUAwykHL71cIwo62O0tLkDaeQKO1k6/HaROjo0m
-   /KsFSeRA4bfki+xrGX2KNxDjhhUY6PLAwHzlDoRVv9hEZia9oOGZfFkci
-   pBNoWPcMBx0TlZ7cbGorAPgegnbiGZRJkC3eWvJRM5ta0qHkIxTLoCP5G
-   Q==;
-X-CSE-ConnectionGUID: 6KGeKYDdQ3+axtLyjYoDNg==
-X-CSE-MsgGUID: F7WTALT6QxSbWzmoblOc3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5199301"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5199301"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:37:40 -0800
-X-CSE-ConnectionGUID: QHInxb8UTkyS/5QXR2eMSQ==
-X-CSE-MsgGUID: ymk5Ra6DQtmcaSJHVqE7Vw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13926009"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:37:37 -0800
-Date: Thu, 3 Dec 2026 18:37:34 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v2 06/11] iio: adc: ad7793: use
- spi_get_device_match_data()
-Message-ID: <axGazhTj9v0QZTgo@ashevche-desk.local>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
- <20261202-iio-adi-legacy-platdata-v2-6-0fd64abe73f4@analog.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=XUuacdo8;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=GnWI6NKe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796315936;
+	bh=dyocWP3c0f1rzbbP81R2RTniQUKrq00L2AgEQKTIuI4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=XUuacdo87GMM6s6y/MWw9E6DW4S3T748M/1PTFLQrGE/IKav6A/hWpX/BwxwZvDee
+	 8bjWs6qt2Y/aNjCpkvAxuJlFBb1zfgK87hlS+zY+bMePWYlCyHKergVFnzS2fyTM5k
+	 GzHJKK5EGRIw4xW8ax6lfAXtvPLPINUKzfqWkWAX3Q+beSq1kCwFsOW8pb0pJxwMc5
+	 N1YDO5+l2N4ydHvCjRASfB1kUBM99VM4ydP4SAhrEZQaG2xQO8PBWJBIVvxGrY4bUz
+	 SRPXQ5762UoJi2RvRyN3Hi5SGkVN5r37DJ3miryLuC7QjkY8HP2mpjWqotuDme1LsX
+	 xhIL5UmNg0ALQ==
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id ivVQ0A-6S8yroaw-ny0QwA
+  for <linux-kernel@vger.kernel.org>;
+  Thu, 03 Dec 2026 16:38:56 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796315936; bh=dyocWP3c0f1rzbbP81R2RTniQUKrq00L2AgEQKTIuI4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=GnWI6NKeBIX7aXhgLIwbm7B4N0Rojcr722J/uc1dHIt+4EEFqMksmh8P/vFdm+C9Z
+	 +GNZt3H9XBbbXvw49hdriNcBBPhCJdfrERnKIxCLuStJaMJicCER8gFx+KdqZKRk/6
+	 pAKzUlVoPPUAZfhqUS+dj51kpl6g3ViOHNpk8uUq/7srIWr30ph8RS0KedV0YDY88m
+	 FukxZAYnqZF++e2ISl+5Hoy3gNondpdxiVkm6Y5dE76/QpFZ9b67aZpAbiOoIgz6Kj
+	 xVVQCHEf1WzHiLtstAcwqg0s2/Ey1LW12/cUbUSWo2so5ZYQRTTIPgy1QhvTSasDiv
+	 m1y8+R3w7HVqQ==
+X-Session-ID: 3ek41XvaShKJe8cQ3u7adg
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: Iqb/KoMlFqJZ+HmrKqEq+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id 3ek41XvaShKJe8cQ3u7adg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:38:56 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Daeho Jeong <daehojeong@google.com>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] f2fs: migrate all curseg types when reserving device alias
+Date: Fri,  4 Dec 2026 01:38:56 +0900
+Message-ID: <179621419306.2665116.9781888624264863839@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,42 +87,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-6-0fd64abe73f4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 02, 2026 at 05:05:38PM +0000, Nuno Sá wrote:
-> The chip info is looked up by indexing the chip info table with the
-> driver data of the matched SPI device id, assuming spi_get_device_id()
-> always finds a match. That is not guaranteed, e.g. when the device is
-> bound through driver_override.
-> 
-> Store the part name in struct ad7793_chip_info, point the SPI device id
-> table entries to the chip info and get it with
-> spi_get_device_match_data(). This also prepares for the upcoming
-> firmware support, as the same chip info can then be provided by an OF
-> match table.
+The device-alias reserve ioctl moves persistent current segments out of
+the target range before reserving it, but leaves the in-memory ATGC
+current segment in place. A subsequent ATGC allocation can then consume a
+block that the ioctl has marked reserved and corrupt the SIT accounting.
 
-...
+Iterate through every current segment type, as free_segment_range() does,
+so no active allocation cursor remains in the reserved range.
 
-> -	st->chip_info =
-> -		&ad7793_chip_info_tbl[spi_get_device_id(spi)->driver_data];
-> +	st->chip_info = spi_get_device_match_data(spi);
-> +	if (!st->chip_info)
-> +		return -ENODEV;
+Fixes: eae3faf210bd ("f2fs: support dynamic reserve/release for device aliasing")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
--ENODATA
+The reproducer mounts a two-device F2FS filesystem, places the ATGC
+current segment on the secondary device, reserves that device as an alias,
+and triggers another ATGC allocation. The mount and device-management
+ioctls require root in the initial namespace.
 
-...
+The decoded trace is:
 
-With the above being addressed,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+  WARNING: fs/f2fs/segment.c:2669 at update_sit_entry
+  update_sit_entry (fs/f2fs/segment.c:2669)
+  f2fs_reserve_device_alias (fs/f2fs/segment.c:2759)
+  f2fs_ioc_reserve_dev_alias (fs/f2fs/file.c:3861)
 
--- 
-With Best Regards,
-Andy Shevchenko
+With this patch, the reproducer completes without the warning on
+fe6ff8d5d675. The patch also builds on the current F2FS tree at
+b61a029304bb.
 
+ fs/f2fs/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index c80dbbe76f8f..ebfe010fec43 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -4111,7 +4111,7 @@ static int f2fs_ioc_reserve_dev_alias(struct file *filp)
+ 	f2fs_reset_gc_victim_resource(sbi, start, end);
+ 
+ 	/* Move out cursegs from the target range */
+-	for (type = CURSEG_HOT_DATA; type < NR_CURSEG_PERSIST_TYPE; type++) {
++	for (type = CURSEG_HOT_DATA; type < NR_CURSEG_TYPE; type++) {
+ 		err = f2fs_allocate_segment_for_resize(sbi, type, start, end);
+ 		if (err)
+ 			goto out_gc_unlock;
