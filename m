@@ -1,93 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258717;
-	b=J5Vhd0J1WHNW03l02P7uX0czZ77L5TCOwFC2vOU5dEE2diy/cEzZA7bA8BfWs1VZvcET
-	 9tdbR1jX6j7s1cR8dNL9XnFffoGq7phsopXhcnPeL/UCrzcdXFLq/jPoFBfzk8bfcdGF7
-	 5UcnEl6dAuZjlp/EvpZFO5tmMknH2lBWnpzc/ArqPz6ZDrkKas/K85r5k2yTr4TDyeGe8
-	 dQHPZQvzbemFjEjmxsaHwVfzWfzzbQc/ryIPwszTV2VjRoPNtzZs9umK/tBmOQREGtbK3
-	 ez4Bmox6GO3QqWKikANkDSWf55YkywYTbXqUS+hmfZ3xMOQlr1+b45LzicmRf/Bj79Q==
+	t=1796258843;
+	b=m+zjlekpZ6WVNAM2vFA34xXfWmfhALLCKq3MtLpQ98Oi+Ypfob+Sh4GPSP9qwEIXiZKG
+	 oX6mnfV+Lr8K/knnwGi40Cui1XuxE29e+vEGbwMSPsRwjr8xVQvS1RE6XyWdakevr040d
+	 aL9dCiM6eFCxWMp+52vAie4V2p9vW0uSlCKAa9FYnpgy8GhQjLmyQxGoBzUv9LOmosP+p
+	 MKzK18jdpBSpQoibTrzOKH95sesnToG/5KgYTRbxuVPskl4pEQXdrZOQDt1rYRHZ+jeLG
+	 0dIBdcpEcRfTx7YVqKLAvps9707vZnVWWf1V0M7kTC1K6W57ysGj8rcGHXXFzGKmrIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258717;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
-	b=nG8sfGxzoQoq96HatFmgr7WlDsxLLl7+SxZNjtArtQmRnQQg3YXjQ+e02Jww4nZlXGef
-	 TjAKWW9q0n8s8qYzEltCc0t+obkjoemcAMQg5xxbeA4nFcWjANIOm+xdAr/WyAr98ipvc
-	 afYPsguwoZZ38bqsicANVNt6IIwqqawH/WZimq7e5tYXh2E6IM/10SfnznVJQLiNmCF3z
-	 gZldUDIHs6X6PJQZuS1al/VIl1Nkl4zDtpzu3zgV08U7x3DQd5MYYXfQYlLpXj2NyLLgZ
-	 vAnBWZ99seqcJGBVs54n5k1lf3C6trJdIHSj4eg/0maBJGopicIJkLeJ+i2D2PMOh0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258843;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4sWMilaRiPVM2vHzqJ0tdqJqBzMWLt0eR4qZsA5ZVN4=;
+	b=GencQI1p22NaV+AAx9AbI9Vn/NPNLc93/AohlV3wKMoD/AaJ8Tb6jQCzwCB5ZYjK9P1n
+	 75mlUvTB6jGxblBme/zYlZc0t7bNBjpBxXX6CPdjk3S7K7UiAKbFnT4bFIZdnPr8e1q0K
+	 XZeN0aarcesbRLoqBww8q7hv3UcD0yMG9NJAWSA63iWD4m43zic3/xwjlpl+2dFpD1D05
+	 pZ/eJ0AQ6y+AAF9/VQdKFFXlpXxvzW1ZnYCHgYfLsqIx6yNtiHueODzAVNFkg2NJtqV3v
+	 //JrHgk5xgSViUuvSCf/2XInHN4WV+VJsv+1HgoRIxtTMmQFN71WZgWz/I7KarSaKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmMj073;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9868D606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9868D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1F42f7k;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0431606A322;
+	Thu,  3 Dec 2026 00:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0431606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmMj073
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-15ea896ddc8so22236726c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:45:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796258716; x=1796863516; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
-        b=HLmMj073BjKJS7oiweXH95r6nmX9G3SA9Bwxbmz9E4aVPn8GG6F6Mim8z574FJjdbo
-         LKyzWohu4NGgz+z5dsRSjZxfFWVHmLWw//wPo6s/g+7yoQ2MA49qFfBHeuH4kspHdxzo
-         BUC4fMsfFYkcAoqBUy3HqrD3uj7HQolANDQRYNQ0u0qeoSATSXJSuY1p+9qClqjqu+ES
-         U0rykqf12d36GkmrJ9nSI0MovMKAJNr844YPPf7bCLbRS+gcvqMTE3ZYeisPj+dAVFxt
-         1fdF6WGKyfs4PAXdeueVjFcYyQadbH3YBIYvw7QZ1FE2B0kAdDK4qUIj0vhxkcA5wxuN
-         xcZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796258716; x=1796863516;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
-        b=sEk+bZWHMDD/HMlsIw77CW4BOgREAJM0u8kOWcclDJZyqIVb+lzbJEAtDN6j0B13U5
-         TVHaXQb4jpIwODkB2lkhB5tXbh0+ErNsn5UZ6WVbQZXjsS3PVuZ1O9EXcwBYjAyYnaei
-         84CMC/WgKUOKPYgcGuzFYVSeQWebibKkeLcLNo7JO7OwZpux0TGiutOUvYAmSIZyDpop
-         KAKVX1+/vitMDesrDjG3EOBXYq/8oH5t/dq3xjZ8KUE1C13EiQiOr5Y1CbjwY8tapsFh
-         m2JoVlHFKjJ584wgR7he0vhtqDxXu/5FRYHNk0wGqGmpWOfrv3YoyXkh+JvdeeNxcKPK
-         t4pg==
-X-Gm-Message-State: APuU4Z96pZLxFrOkjyEt5RiPHcEsfhm0JG+t8fGzexYp+lDV/pEyMO2P
-	r6HGvcyuifuUCeh1EaZMcRVF2Y9QmG3plkBcCbVw6CgGIS4mPJrXVQmm0aQfxg==
-X-Gm-Gg: AZFdTZdHk+E6zkXuXumSmT4Z88dLIE/8ZAvAsyNy0An5ae4neyR6xToLGxS1w8ZnDsz
-	9yt1gdC8OBjKYiQncF1/Nt+gNJWe5/M57RPKimAkb8tdjbVy6d4Bg4SInlnXvOM+FkW4R0xQ8Zt
-	DnToNVUDl4RXc6bcr6xoQFnnzjvsrXZKwyt9PK4QabkOF1+7P3+YVRBGwTTXnfkO01RVKNv4vQQ
-	nh3bBJ4ageCe5o1Bo63ifvrooJnkF8/UH4Aw+4jiNenlch8l+8ydNGIDRz3ZU6zsEbYTgdlPT61
-	UHZzktqxREJFSKySLRFh+bNIbV4GNY/Ppq+s5GQBGC9MuqtNN9S0xIw4EHHs/S9QYJRV4zkZXJc
-	JMyCDWYkMiIAStyYSaBmXBuzrCe6k2dhvpQqYfZGE0gUkT+qd3Zjfx1C66mAiHnyBGuSM/NfgdQ
-	AdOZFYayXlPIyczWfDaliDXpMTMbr9e8w9BN+EenFKCZt+jDRabePtW47syUVQ/+VBIEH9EBQYU
-	LhOQN4yAHq9jLy1L0uTw+Awj+PP6NLDrWQgxiU0sqbthc09x35cXC9HJFTXJYU9txlfrihfzO+l
-	Huzga1wRQhF3jRZ7sVy3YJy7Ie2NXVLSlgZyWQBVFauyIJakg6GSJVBeblLIMQxqVyQbtCDn5i7
-	9wodYeVED+FNH947Dut4bP7+7NDOK/FrXYlvtgHIVPjQKWW31bLRV1WMZMB1ymLm2CzW5T8qGzF
-	svksCUJl5LyfRHVaDUa7fdn7M=
-X-Received: by 2002:a05:7022:5f18:b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1b55687ea53mr34533602c88.10.1796258715635;
-        Wed, 02 Dec 2026 16:45:15 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm110860772eec.20.2026.12.02.16.45.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:45:15 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	egc112@msn.com,
-	Rosen Penev <rosenp@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] nvmem: brcm_nvram: don't cut NVRAM data shorter than its header length
-Date: Wed,  2 Dec 2026 16:45:13 -0800
-Message-ID: <20261203004513.109717-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1F42f7k
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0CAE0152B;
+	Wed,  2 Dec 2026 16:47:18 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 33AF13F86F;
+	Wed,  2 Dec 2026 16:47:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796258840; bh=HCWz3OKpmbr82bgDWiy/vSOg5VYNOfcwx7B4THtzIS0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=Q1F42f7ksFsNksY+sRfh4h7JsLHoGSuvYovc2uKmvgiI4KZXa2eGmLsjNG20B4iPW
+	 aBIJNhfa9uFN0yp5x+LitQ27nr/j9B+1nZLxGxKkyoL56jperFT6rVIlnTaOYastwU
+	 1o4g8Yg9O19VTcPebb8mkGTsFanMyB1m5dFl4DEs=
+Date: Thu, 3 Dec 2026 01:47:01 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland
+ <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org,
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH RESEND v3 1/3] pinctrl: sunxi: dt: number the IRQ banks
+ from the first one that has IRQs
+Message-ID: <20261203014701.2ce9663f@ryzen.lan>
+In-Reply-To: <20261124215048.42074-2-pmazzini@gmail.com>
+References: <20261124215048.42074-1-pmazzini@gmail.com>
+	<20261124215048.42074-2-pmazzini@gmail.com>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,63 +67,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-brcm_nvram_copy_data() sizes the data by stripping trailing bytes that
-equal the last byte of the region. NVRAM content itself ends with NUL
-bytes, so when the region is padded with 0x00 instead of erased 0xff,
-the loop also strips the end of the content. Since
-commit a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
-the header length is checked against that size, and such NVRAM is now
-rejected. On an ASUS RT-N16, whose CFE pads NVRAM with zeros:
+On Tue, 24 Nov 2026 21:50:46 +0000
+Pablo Mazzini <pmazzini@gmail.com> wrote:
 
-  brcm_nvram 1dff8000.nvram: NVRAM length (2600) exceeds data size (2596)
+Hi Pablo,
 
-Extend the data to the length in the header when that fits in the
-mapped region. The buffer still covers every byte the parser reads,
-so the out-of-bounds protection is kept.
+thanks for respinning this series!
 
-Fixes: a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- v3: add Cc: stable@vger.kernel.org
- v2: remove Assisted-By tag
- drivers/nvmem/brcm_nvram.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> prepare_function_table() numbers the IRQ banks from PA, even when PA
+> has none.
 
-diff --git a/drivers/nvmem/brcm_nvram.c b/drivers/nvmem/brcm_nvram.c
-index 1935fe64e7ae..e0ed18890f83 100644
---- a/drivers/nvmem/brcm_nvram.c
-+++ b/drivers/nvmem/brcm_nvram.c
-@@ -66,8 +66,10 @@ static int brcm_nvram_read(void *context, unsigned int offset, void *val,
- 
- static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device *pdev)
- {
-+	struct brcm_nvram_header header;
- 	struct resource *res;
- 	void __iomem *base;
-+	size_t len;
- 
- 	base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
- 	if (IS_ERR(base))
-@@ -89,6 +91,16 @@ static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * NVRAM content ends with NUL bytes, so when the padding is 0x00 (as
-+	 * written by CFE) the loop above also strips the end of the content.
-+	 * Don't cut the data shorter than the length in its header.
-+	 */
-+	memcpy_fromio(&header, base, sizeof(header));
-+	len = le32_to_cpu(header.len);
-+	if (len > priv->data_len && len <= priv->nvmem_size)
-+		priv->data_len = len;
-+
- 	priv->data = devm_kzalloc(priv->dev, priv->data_len, GFP_KERNEL);
- 	if (!priv->data)
- 		return -ENOMEM;
--- 
-2.56.1
+Well, it actually number the IRQ banks starting with 1, because the
+initialisation is wrong. This is a bug in the DT code, just in favour
+of the A523. Because the A523 is actually some oddball: it doesn't
+implement PortA, but has IRQ registers for that (at 0x200). All other
+SoCs so far had a "dense" IRQ register implementation, where only
+implemented banks with IRQ functionality had IRQ registers, right next
+to each other. H3 for instance has IRQs on PortA and PortG, so at 0x200
+there are the IRQ registers for PortA, and at 0x220 the ones for PortG.
+The static pin description explicitly states the IRQ banks in the large
+array, but the DT based code uses the irq_bank_map[] to map between IRQ
+bank and GPIO bank.
+
+> The static drivers number only the banks that have IRQs, and
+> use irq_bank_map when the IRQ registers do not start at bank 0.
+> 
+> Do the same here, and give the A523 and A733, whose IRQ registers
+> start at PB, the map they need.
+
+And that's not fully true: The A523 IRQ registers start at PortA in the
+MMIO frame, which violates the "dense IRQ registers" rule of the
+previous SoC.
+And the A733 is a SUNXI_PINCTRL_NCAT3_REG_LAYOUT SoC, which addresses
+the IRQ registers very differently (as part of the GPIO bank
+registers), so it doesn't need the map to find the right IRQ index.
+
+But the A733 also skips PortA, and as it turns out, the irq_bank_map[]
+can cater for those special cases, so it becomes more of a quirk vehicle
+now.
+
+That's why I think the commit message needs to address those special
+cases, because it's somewhat convoluted, though using the map is a
+clever solution for the problem.
+
+> Apply the map to the A733 register
+> layout too, which so far ignored it. This also fixes PK on both, which
+> was numbered 10 and written past the end of irq_array.
+> 
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 2 +-
+>  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 5 ++++-
+>  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 8 +++-----
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+>  4 files changed, 12 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> index 001bd42afa3e..f71a229926f5 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> @@ -17,7 +17,7 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+>  
+
+Please add a comment here, stating that the A523 doesn't implement
+PortA, but has IRQ registers for that port. So we need the map to cater
+for that special case.
+
+> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+>  
+>  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index ca82f08a3a65..3ebe926a1bc6 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -21,8 +21,11 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+>  
+
+Here we don't have PortA as well, but want to only list interrupts in
+the DT which really exist. So irq_bank_map[] maps from the IRQs in the
+DT to the GPIO banks. Please state that in a comment:
+
+/* Maps from the interrupts in the DT to the GPIO banks. */
+
+> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+> +
+>  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+> -	.irq_banks = 10,
+> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
+> +	.irq_bank_map = a733_irq_bank_map,
+>  	.irq_read_needs_mux = true,
+>  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+>  };
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> index 8bcd566593ae..1577897a0299 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> @@ -209,7 +209,7 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  	 * The extra functions will be filled in later.
+>  	 */
+>  	irq_bank = 0;
+> -	last_bank = 0;
+> +	last_bank = -1;
+
+In my experiments it just worked to initialise both irq_bank and
+last_bank to -1, which fixes the bug I mentioned above.
+Then we don't need the changes in the rest of this function, below.
+Can you confirm that?
+
+>  	for (i = 0; i < npins; i++) {
+>  		struct sunxi_desc_pin *pin = &pins[i];
+>  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+> @@ -222,16 +222,14 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  		func[1].muxval = 1;
+>  
+>  		if (irq_mux) {
+> -			if (bank > last_bank)
+> +			if (last_bank >= 0 && bank > last_bank)
+>  				irq_bank++;
+>  			func[lastfunc].muxval = irq_mux;
+>  			func[lastfunc].irqbank = irq_bank;
+>  			func[lastfunc].irqnum = pin->pin.number % PINS_PER_BANK;
+>  			func[lastfunc].name = "irq";
+> -		}
+> -
+> -		if (bank > last_bank)
+>  			last_bank = bank;
+> +		}
+>  
+>  		pin->functions = func;
+>  
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..09ebf67767c0 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
+>  
+>  static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
+>  {
+> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
+> +
+>  	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
+> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+
+Yes, this change here allows both the A523 and A733 to work around the
+IRQ register oddity on both SoCs.
+
+Cheers,
+Andre
+
+>  		       A733_IRQ_REGS_OFFSET;
+>  
+> -	return IRQ_REGS_OFFSET +
+> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
+> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+>  }
+>  
+>  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
 
