@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270661;
-	b=w9CT5tuu8lI10lgiFFLQr6fQnHj5Fx602fCsp1K9yWVclWWYmtUCtZpPkViFLCIfjFsZ
-	 waEtQmCxyHaQ8GqpnXxaKJIVegpbnZQENOH+1NxFCmV7Z0ooaB6Zv8uOwLErCkeM195hH
-	 Owo+HvsndR/uoLjQkAXgRqbEYRqb1zK1KKJ8BOedjoRgrJkmf+TM/bwa9TCJPhfIFEsxr
-	 3rKRl0Bky/iCJGzEHuc0KGPj0kc2EHPs8gAbfJP0hr4H9GX0wBFcqpH83Vqu/54PA3bC7
-	 9oQDE+mQOSZPm/S4KFwwk9rUfiWsCBafvcajkoyUt27JHygENpcDL6CWNik5ycnUxXQ==
+	t=1796270699;
+	b=t2+9aRJC/okG8HFAdXLXSoHnvLcHujZL7SeNnbHPUXA5OJwjOoLyCBktkMGNUX5yBPkt
+	 XMdVxGw4YFxzNSUEj+N6ghPveKNznTGa84bPH8fxkrp1qzTB9whcu9cUf1CMLYckpqFeo
+	 +Ehln8xtGmhXiZoUJfWNs6jBDGD692fyErDSloRQjXle9i6U+UdaZB+uPll1MtJI9SkVk
+	 nLGuE4LCe6END9PTAUGc3dQShuH/SUtxUd5RoyMtlfEPgFWzK3dqmX2lk31ZX2HPjJ5pq
+	 X7dPMHb6iDERYoyW6gP5DcEEuRjTZTS+5PCD8XZHeHhtnQGwjHRgwyyhq+RPfsjcqwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sSzWRoeApcGQr/sxVUupimb6kz7J9tbYTVn29oKZTfI=;
-	b=Arr0DWO36hEJBagyNY1L8nWb0jOYD8owMF7bgwf468jI6EDM+zErxacwPZAtbnv3kUbK
-	 hZUjl5NGxIV0dZJddWvcuzxscudhbEF5nihQhwORvJoQfafczS5Ng8NljaON6yhdhFl0J
-	 ulCbifWrIlxXbBNYmVskTxKt/Pu5Yfx2J0cman8du+uBSy83yCVvoMv7A2DWT7Igmi/jS
-	 ySosT02FoHUrUtAVVVYLSE1YnGNkHCYsle5T8d8sGFQBEqEuAyKw7zCY5U7j5PyAMFbv/
-	 eDoo2otg23OvtDidwFveFTLwAfxuE/z7ESpOTuZSKs5D893f9IRFO+geMI8l1e0ejdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270699;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PwQmsvlh4NgbAhbBUSwaQ0DeiPC8PEkhksmwp/nAAWw=;
+	b=uxJO44l9kyGoTuO1juyBnEqQXwXhW5UtGkjgoaw86v2JVBbw6Q4Ci3ViwEhh1Pxz2evp
+	 L7XqYf3YUxdYBw6Hl3Mb+zZvNk3DabVMyxk8J86bbFznaPDm2e28bi9rJpXwT78szPnlJ
+	 bOqIzs57996OyiJ7VhdgXZZQwvVFU0UhgylQ/BYS1zRb3Uyg6oSVeMteII1UCjR1dA1/2
+	 z54km3rWUa/ACxiCKpOfhgC+aRkcSSptivfB9kGQ3bbQqNQNeQ5yHFvwDDzJ/+/kmK5eW
+	 +f4NvI8zPHcbJ718rnjqUELEysZqDA6eVU5LwdKnAyltc+adcISByP1Y24mUcNaMLNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xm6IzJAf;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnhG8MsB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E63606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67E63606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008CC606A334;
+	Thu,  3 Dec 2026 04:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xm6IzJAf
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5363b06bcb2so266882801cf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 20:04:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796270660; x=1796875460; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sSzWRoeApcGQr/sxVUupimb6kz7J9tbYTVn29oKZTfI=;
-        b=Xm6IzJAfclgtEcPu0YfyLey9O+f6gU2WSVxsxJcx/MyBpAe2+UY5Oi9bCubtQ4OM0A
-         N68qyRfLsE3te0caLdDDKDPuEpzd/7r5gPDMNlx8LdLCwfnHqsawroYnr2SE/2NwfK/z
-         iGO/lxhWWDK3b8LN4T3mipa6gZrUK7PPF31zhlnu+AwPInZT0Q1qtQINm04Dqajq7B4i
-         JJjMZZuEd3DzsFO6CVPTXfbj4QeFxyslxNRdiVOZMPijWy8OlxxA0F30PInTqV0a9M9i
-         ylzHMnXfEqY9lIiz6LPHTuYzDBsTe9vrTbH3w/TA/HQJy5g08OmZpQf2u7Ej/2BPnFhg
-         BjcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796270660; x=1796875460;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sSzWRoeApcGQr/sxVUupimb6kz7J9tbYTVn29oKZTfI=;
-        b=przGnRYfGtvN7j6Nu+ZJ+8UfYoKfwsGfbI5c5oK/+CcMyJbaN03dkhPd4fqLVfT3ws
-         QbQy7/Q3dA8AGX2lRJvn/RhnLx5b0FnKCvO4XSo1LSfpvKsoVJ602g28dRdiqZu89YLy
-         YSN51Dq5WXivepXnA3azdT4XrycusukaW0K47WfkVgfGQVx+7+xCeq7s+e27SBRzn6kl
-         ey+GTqJ6A/80wWVSj07LUftkW+fypFhXqLdc5IqFP5Ig1AWDglwAPVsnwBvXWyqifv0C
-         pbgu/3OYaA3zE2xotl4IyYlMX3lz+BHLFY6dHQri3xyhLcoGArSt2pEOAbMMfekZf6zi
-         M22w==
-X-Forwarded-Encrypted: i=1; AL+hErFAUmawmJQuSo97M2zkeMO/3M3LoP9fwlHL6LyNftcxp5i+U8vQuuY6e0y0SJEp0O+k4a0Lgi7SvDjv15Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NzEd6n1p5CxmvW8yx7myonQyWg091s5lm5gMnwvYTY9JsPsYG
-	IdPLkCutC51H/iaZ85DBoRf52uxNtqyImI1MBZ8AcdhR88AGkd6hDyIsVO7Agbq1GFSnB1cY0xK
-	HTVNBGpzQ+Q==
-X-Received: from qtkk22-n1.prod.google.com ([2002:a05:622a:a956:10b0:549:75f3:d4fc])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:2613:b0:55c:fa5a:b233
- with SMTP id d75a77b69052e-55d76adeb7fmr844179551cf.43.1796270660193; Wed, 02
- Dec 2026 20:04:20 -0800 (PST)
-Date: Wed, 02 Dec 2026 23:04:19 -0500
-In-Reply-To: <F283E54B74613F72+20261125073614.GC752553@nic-Precision-5820-Tower>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnhG8MsB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 508F11F000C1;
+	Thu,  3 Dec 2026 04:04:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796270698;
+	bh=PwQmsvlh4NgbAhbBUSwaQ0DeiPC8PEkhksmwp/nAAWw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WnhG8MsBaGbHdfCehjWLVoj6wTrxzwa7ALT90LaXvAvAWlkL1FXoBzoaRJz1uu735
+	 XApPe1E4Ss23KqnB1e3W323pmBtDLCk958g8cP2NixdbEm4VvIBPjaPnaLAiRawhU3
+	 LBhIhEMwmU0eIM4JiQvr+XQAw7pXgwnTHUGFyZM8=
+Date: Thu, 3 Dec 2026 04:52:49 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: matthew Boyle <mcboyle1865@gmail.com>
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Niklas Neronin <niklas.neronin@linux.intel.com>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Michal Pecio <michal.pecio@gmail.com>
+Subject: Re: Fwd: [PATCH] usb: xhci: dbc: advance transfer ring dequeue
+ pointer on completion
+Message-ID: <2026120334-overbill-energy-e4c7@gregkh>
+References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
+ <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
+ <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,123 +57,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <DB48C65C5764A9FD+20261124060623.411536-1-dong100@mucse.com>
- <179558856602.3135.7505371780005583025@kernel.org> <F283E54B74613F72+20261125073614.GC752553@nic-Precision-5820-Tower>
-Message-ID: <willemb.1db2b1b74ff94@google.com>
-Subject: Re: [PATCH net-next v3 5/5] net: rnpgbe: Add hardware and queue statistics
-From: willemb@google.com
-To: Yibo Dong <dong100@mucse.com>, netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, yaojun@mucse.com
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
 
-WWlibyBEb25nIHdyb3RlOg0KPiBPbiBXZWQsIE5vdiAyNSwgMjAyNiBhdCAwNjozNjowNkFNICsw
-MDAwLCBuZXRkZXYtYm90K3Nhc2hpa29Aa2VybmVsLm9yZyAgDQo+IHdyb3RlOg0KPiA+IFRoYW5r
-IHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZvdW5kIDEgcG90
-ZW50aWFsDQo+ID4gaXNzdWUocykgdG8gY29uc2lkZXIuDQo+ID4NCj4gPiBDcml0aWNhbDogMCDC
-tyBIaWdoOiAwIMK3IE1lZGl1bTogMSDCtyBMb3c6IDANCj4gPg0KPiA+IElmIHlvdSBiZWxpZXZl
-IG5vbmUgb2YgdGhlIGlzc3VlcyBhcmUgbGVnaXRpbWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gN
-Cj4gPiBpc3N1ZSBvZiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0
-aGUgQUkgaXMgd3JvbmcuDQo+ID4gSWYgYW55IG9mIHRoZW0gYXJlIGxlZ2l0aW1hdGUgYW5kIHlv
-dSBwbGFuIHRvIHJlc3BpbiwgcGxlYXNlIGxldCAgDQo+IHBhdGNod29yaw0KPiA+IGtub3cgYnkg
-aW5jbHVkaW5nICJwdy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5
-b3VyICANCj4gcmVwbHkNCj4gPiAob25lIHN1Y2ggcmVwbHkgcGVyIHNlcmllcyBpcyBlbm91Z2gp
-Lg0KPiA+DQo+ID4gLSBbTWVkaXVtXSBBZnRlciB0aGlzIHBhdGNoIHRoZSBkcml2ZXIgcmVwb3J0
-cyB0d28gUlggdG90YWxzIHRoYXQNCj4gPiAgIGRpc2FncmVlLg0KPiA+DQo+ID4gLS0NCj4gPg0K
-PiA+IG5ldDogcm5wZ2JlOiBBZGQgaGFyZHdhcmUgYW5kIHF1ZXVlIHN0YXRpc3RpY3MNCj4gPg0K
-PiA+IFRoaXMgY29tbWl0IGFkZHMgaGFyZHdhcmUgUlggQ1JDLWVycm9yIGFuZCBtdWx0aWNhc3Qg
-Y291bnRlcnMgdG8NCj4gPiBuZG9fZ2V0X3N0YXRzNjQsIGFjY3VtdWxhdGVkIGZyb20gdGhlIHNl
-cnZpY2UgdGFzay4gSXQgYWxzbyByZXBvcnRzDQo+ID4gcGVyLXF1ZXVlIFJYL1RYIHBhY2tldCBh
-bmQgYnl0ZSBjb3VudGVycyB0aHJvdWdoIG5ldGRldiBxdWV1ZSBzdGF0cywgYW5kDQo+ID4gZXhw
-b3NlcyBwZXItcXVldWUgVFggRE1BIG1hcHBpbmcgZmFpbHVyZXMgdGhyb3VnaCBldGh0b29sIHN0
-YXRpc3RpY3MuDQo+ID4NCj4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9t
-dWNzZS9ybnBnYmUvcm5wZ2JlX2xpYi5jICANCj4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9tdWNz
-ZS9ybnBnYmUvcm5wZ2JlX2xpYi5jDQo+ID4gPiBpbmRleCBiN2IwYzQ1YTBmNjY0Li5mZTMyMGM0
-ZjM4OWJhIDEwMDY0NA0KPiA+ID4gLS0tIGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvbXVjc2Uvcm5w
-Z2JlL3JucGdiZV9saWIuYw0KPiA+ID4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvbXVjc2Uv
-cm5wZ2JlL3JucGdiZV9saWIuYw0KPiA+DQo+ID4gWyAuLi4gXQ0KPiA+DQo+ID4gPiBAQCAtNjE1
-LDYgKzYyMCw4IEBAIHN0YXRpYyBpbnQgcm5wZ2JlX2NsZWFuX3J4X2lycShzdHJ1Y3QgIA0KPiBt
-dWNzZV9xX3ZlY3RvciAqcV92ZWN0b3IsDQo+ID4gPg0KPiA+ID4gIAkJLyogcHJvYmFibHkgYSBs
-aXR0bGUgc2tld2VkIGR1ZSB0byByZW1vdmluZyBDUkMgKi8NCj4gPiA+ICAJCXRvdGFsX3J4X2J5
-dGVzICs9IHNrYi0+bGVuOw0KPiA+ID4gKwkJZGVsaXZlcmVkX2J5dGVzICs9IHNrYi0+bGVuOw0K
-PiA+ID4gKwkJZGVsaXZlcmVkX3BhY2tldHMrKzsNCj4gPiA+ICAJCXJucGdiZV9wcm9jZXNzX3Nr
-Yl9maWVsZHMocnhfcmluZywgc2tiKTsNCj4gPiA+ICAJCXJ4X2Rlc2MtPndiLmNtZCA9IDA7DQo+
-ID4gPiAgCQluYXBpX2dyb19yZWNlaXZlKCZxX3ZlY3Rvci0+bmFwaSwgc2tiKTsNCj4gPiA+IEBA
-IC02MjYsNiArNjMzLDggQEAgc3RhdGljIGludCBybnBnYmVfY2xlYW5fcnhfaXJxKHN0cnVjdCAg
-DQo+IG11Y3NlX3FfdmVjdG9yICpxX3ZlY3RvciwNCj4gPiA+ICAJdTY0X3N0YXRzX3VwZGF0ZV9i
-ZWdpbigmcnhfcmluZy0+c3RhdHMtPnN5bmNwKTsNCj4gPiA+ICAJcnhfcmluZy0+c3RhdHMtPnBh
-Y2tldHMgKz0gdG90YWxfcnhfcGFja2V0czsNCj4gPiA+ICAJcnhfcmluZy0+c3RhdHMtPmJ5dGVz
-ICs9IHRvdGFsX3J4X2J5dGVzOw0KPiA+ID4gKwlyeF9yaW5nLT5zdGF0cy0+ZGVsaXZlcmVkX3Bh
-Y2tldHMgKz0gZGVsaXZlcmVkX3BhY2tldHM7DQo+ID4gPiArCXJ4X3JpbmctPnN0YXRzLT5kZWxp
-dmVyZWRfYnl0ZXMgKz0gZGVsaXZlcmVkX2J5dGVzOw0KPiA+ID4gIAlyeF9yaW5nLT5zdGF0cy0+
-bGVuZ3RoX2Vycm9ycyArPSB0b3RhbF9yeF9sZW5ndGhfZXJyb3JzOw0KPiA+ID4gIAlhdG9taWM2
-NF9hZGQodG90YWxfcnhfZHJvcHBlZCwgJnJ4X3JpbmctPnN0YXRzLT5kcm9wcGVkKTsNCj4gPiA+
-ICAJdTY0X3N0YXRzX3VwZGF0ZV9lbmQoJnJ4X3JpbmctPnN0YXRzLT5zeW5jcCk7DQo+ID4NCj4g
-PiBbIC4uLiBdDQo+ID4NCj4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9t
-dWNzZS9ybnBnYmUvcm5wZ2JlX3N0YXRzLmMgIA0KPiBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L211
-Y3NlL3JucGdiZS9ybnBnYmVfc3RhdHMuYw0KPiA+ID4gbmV3IGZpbGUgbW9kZSAxMDA2NDQNCj4g
-PiA+IGluZGV4IDAwMDAwMDAwMDAwMDAuLmVmZDIyODRmZDkzYWYNCj4gPiA+IC0tLSAvZGV2L251
-bGwNCj4gPiA+ICsrKyBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L211Y3NlL3JucGdiZS9ybnBnYmVf
-c3RhdHMuYw0KPiA+DQo+ID4gWyAuLi4gXQ0KPiA+DQo+ID4gPiArc3RhdGljIHZvaWQgcm5wZ2Jl
-X2dldF9xdWV1ZV9zdGF0c19yeChzdHJ1Y3QgbmV0X2RldmljZSAqbmV0ZGV2LCBpbnQgIA0KPiBp
-ZHgsDQo+ID4gPiArCQkJCSAgICAgIHN0cnVjdCBuZXRkZXZfcXVldWVfc3RhdHNfcnggKnN0YXRz
-KQ0KPiA+ID4gK3sNCj4gPiA+ICsJc3RydWN0IG11Y3NlICptdWNzZSA9IG5ldGRldl9wcml2KG5l
-dGRldik7DQo+ID4gPiArCWNvbnN0IHN0cnVjdCBtdWNzZV9xdWV1ZV9zdGF0cyAqcXVldWU7DQo+
-ID4gPiArCXVuc2lnbmVkIGludCBzdGFydDsNCj4gPiA+ICsNCj4gPiA+ICsJcXVldWUgPSAmbXVj
-c2UtPnJ4X3N0YXRzW2lkeF07DQo+ID4gPiArCWRvIHsNCj4gPiA+ICsJCXN0YXJ0ID0gdTY0X3N0
-YXRzX2ZldGNoX2JlZ2luKCZxdWV1ZS0+c3luY3ApOw0KPiA+ID4gKwkJc3RhdHMtPnBhY2tldHMg
-PSBxdWV1ZS0+ZGVsaXZlcmVkX3BhY2tldHM7DQo+ID4gPiArCQlzdGF0cy0+Ynl0ZXMgPSBxdWV1
-ZS0+ZGVsaXZlcmVkX2J5dGVzOw0KPiA+ID4gKwl9IHdoaWxlICh1NjRfc3RhdHNfZmV0Y2hfcmV0
-cnkoJnF1ZXVlLT5zeW5jcCwgc3RhcnQpKTsNCj4gPg0KPiA+IFtTZXZlcml0eTogTWVkaXVtXQ0K
-PiA+IENhbiB0aGlzIGxlYXZlIHRoZSBxc3RhdCBSWCB0b3RhbHMgcGVybWFuZW50bHkgb3V0IG9m
-IHN0ZXAgd2l0aCB0aGUgcnRubA0KPiA+IFJYIHRvdGFscz8NCj4gPg0KPiA+IHJucGdiZV9nZXRf
-c3RhdHM2NCgpIGFkZHMgcnhfc3RhdHNbaV0ucGFja2V0cyBhbmQgcnhfc3RhdHNbaV0uYnl0ZXMg
-aW50bw0KPiA+IHJ4X3BhY2tldHMgYW5kIHJ4X2J5dGVzLiBJbiBybnBnYmVfY2xlYW5fcnhfaXJx
-KCksIHRoZSBkcml2ZXItZHJvcCBwYXRocw0KPiA+IGluY3JlYXNlIHRob3NlIGNvdW50ZXJzIGJ1
-dCBsZWF2ZSBkZWxpdmVyZWRfcGFja2V0cyBhbmQgZGVsaXZlcmVkX2J5dGVzDQo+ID4gYWxvbmUu
-IE9uZSBleGFtcGxlIGlzIHRoZSBza2IgPT0gTlVMTCBwYXRoIGF0IEVPUDoNCj4gPg0KPiA+IAlp
-ZiAoIXNrYikgew0KPiA+IAkJYXRvbWljNjRfaW5jKCZyeF9yaW5nLT5zdGF0cy0+c2tiX2FsbG9j
-X2ZhaWx1cmVzKTsNCj4gPiAJCS4uLg0KPiA+IAkJCXRvdGFsX3J4X2J5dGVzICs9IHNpemU7DQo+
-ID4gCQkJdG90YWxfcnhfcGFja2V0cysrOw0KPiA+IAkJCXRvdGFsX3J4X2Ryb3BwZWQrKzsNCj4g
-Pg0KPiA+IFRoZSBNVUNTRV9SWF9EUk9QX1JFU09VUkNFIEVPUCBwYXRoIGFuZCB0aGUgcm5wZ2Jl
-X2NsZWFudXBfaGVhZGVycygpDQo+ID4gZmFpbHVyZSBwYXRoIHdpdGggc2l6ZSA+PSBFVEhfSExF
-TiBiZWhhdmUgdGhlIHNhbWUgd2F5Lg0KPiA+DQo+ID4gVGhpcyBjYWxsYmFjayByZXBvcnRzIG9u
-bHkgZGVsaXZlcmVkXyogYXMgcXN0YXQgcngtcGFja2V0cyBhbmQgcngtYnl0ZXMuDQo+ID4gcm5w
-Z2JlX2dldF9iYXNlX3N0YXRzKCkgdXNlcyB0aGUgc2FtZSBjYWxsYmFjayB0aHJvdWdoDQo+ID4g
-bmV0ZGV2X3N0YXRfcXVldWVfc3VtKCkgZm9yIHRoZSBpbmFjdGl2ZSBxdWV1ZXMuIFNvIGFmdGVy
-IHRoZSBmaXJzdA0KPiA+IGRyaXZlciBSWCBkcm9wLCB0aGUgcnRubCB0b3RhbHMgc3RheSBoaWdo
-ZXIgdGhhbiB0aGUgcXN0YXQgdG90YWxzLiBBbg0KPiA+IHNrYiBhbGxvY2F0aW9uIGZhaWx1cmUg
-dW5kZXIgbWVtb3J5IHByZXNzdXJlIGlzIGVub3VnaCB0byBjYXVzZSB0aGF0DQo+ID4gZHJvcC4g
-Tm90aGluZyByZXNldHMgdGhlc2UgY291bnRlcnMsIHNvIHRoZSBnYXAgbmV2ZXIgY2xvc2VzLg0K
-PiA+DQo+ID4gVGhlIGdlbmVyaWMgc2VsZnRlc3QgZXhwZWN0cyB0aGUgdHdvIHNldHMgb2YgdG90
-YWxzIHRvIG1hdGNoOg0KPiA+DQo+ID4gdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvZHJpdmVycy9u
-ZXQvc3RhdHMucHk6cGt0X2J5dGVfc3VtKCkNCj4gPiAgICAgIyBDb21wYXJlIHN0YXRzLCBydG5s
-IHN0YXRzIGFuZCBxc3RhdHMgbXVzdCBtYXRjaCwNCj4gPiAgICAgLi4uDQo+ID4gICAgICAgICBp
-ZiBzdGF0X2NtcChydHN0YXQsIHFzdGF0KSA+IDA6DQo+ID4gICAgICAgICAgICAgcmFpc2UgS3Nm
-dEZhaWxFeCgiUXN0YXRzIGFyZSBsb3dlciwgZmV0Y2hlZCBsYXRlciIpDQo+ID4NCj4gPiBUaGUg
-Y29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGUgc3BsaXQgaXMgaW50ZW50aW9uYWwuIEV2ZW4gc28sIGNv
-dWxkIGJvdGgNCj4gPiBpbnRlcmZhY2VzIHJlcG9ydCB0aGUgc2FtZSBwYWNrZXQgYW5kIGJ5dGUg
-Y291bnRlcnM/IE9uZSBvcHRpb24gaXMgdG8NCj4gPiB1c2UgcGFja2V0cyBhbmQgYnl0ZXMgaGVy
-ZS4gQW5vdGhlciBpcyB0byBrZWVwIGRyaXZlciBkcm9wcyBvdXQgb2YgdGhlDQo+ID4gcnRubCBy
-eF9wYWNrZXRzIGFuZCByeF9ieXRlcyB0b3RhbHMuDQo+ID4NCj4gQWZ0ZXIgY2hlY2tpbmcgdGhl
-IGRvY3VtZW50ZWQgc2VtYW50aWNzLCBJIHRoaW5rIHRoZXNlIGNvdW50ZXJzIGNhbg0KPiBsZWdp
-dGltYXRlbHkgZGlmZmVyIHdoZW4gdGhlIGRyaXZlciBkcm9wcyBhIGdvb2QgcmVjZWl2ZWQgcGFj
-a2V0Lg0KDQo+IGluY2x1ZGUvdWFwaS9saW51eC9pZl9saW5rLmggZGVmaW5lcyByeF9wYWNrZXRz
-IGFzIGluY2x1ZGluZyBnb29kIHBhY2tldHMNCj4gcmVjZWl2ZWQgYnkgdGhlIGhvc3QgYnV0IHN1
-YnNlcXVlbnRseSBkcm9wcGVkLCBldmVuIHdpdGhpbiB0aGUgZHJpdmVyLg0KPiBJbiBjb250cmFz
-dCwgRG9jdW1lbnRhdGlvbi9uZXRsaW5rL3NwZWNzL25ldGRldi55YW1sIGRlZmluZXMgcXN0YXRz
-DQo+IHJ4LXBhY2tldHMgYXMgcGFja2V0cyBzdWNjZXNzZnVsbHkgcmVjZWl2ZWQgYW5kIHBhc3Nl
-ZCB0byB0aGUgc3RhY2suDQo+IFRoZSBjb3JyZXNwb25kaW5nIGJ5dGUgY291bnRlcnMgZm9sbG93
-IHRoZSBzYW1lIGRpc3RpbmN0aW9uLg0KDQo+IFRoZSBwa3RfYnl0ZV9zdW0gc2VsZnRlc3QgY2Fu
-IGNvbnNlcXVlbnRseSBmYWlsIGFmdGVyIHN1Y2ggYSBkcm9wLg0KPiBDaGFuZ2luZyBlaXRoZXIg
-c2V0IG9mIGNvdW50ZXJzIHNvbGVseSB0byBzYXRpc2Z5IHRoYXQgZXF1YWxpdHkgd291bGQNCj4g
-Y29uZmxpY3Qgd2l0aCBpdHMgZG9jdW1lbnRlZCBzZW1hbnRpY3MuDQoNCnRvb2xzL3Rlc3Rpbmcv
-c2VsZnRlc3RzL2RyaXZlcnMvbmV0L3N0YXRzLnB5OjkwLTEyNSAocGt0X2J5dGVfc3VtKQ0KZXhw
-bGljaXRseSB0ZXN0cyBSVE5MIGFuZCBxc3RhdHMgcnhfcGFja2V0cy9yeF9ieXRlcyB0byBtYXRj
-aC4gQW5kLCBubw0Kb3RoZXIgaW4tdHJlZSBkcml2ZXIgbWFpbnRhaW5zIHNlcGFyYXRlIGRlbGl2
-ZXJlZF9wYWNrZXRzL2RlbGl2ZXJlZF9ieXRlcw0KY291bnRlcnMuIEZvciBleGFtcGxlLCBmYm5p
-YyBhbmQgbXBuaWMgcmVwb3J0IHRoZSBzYW1lIHVuZGVybHlpbmcNCnBlci1xdWV1ZSBjb3VudGVy
-IHRvIGJvdGggQVBJcy4NCg==
+On Wed, Dec 02, 2026 at 11:32:19AM -0500, matthew Boyle wrote:
+> Good Morning,
+> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
+> tracking") removed ring->num_trbs_free and switched
+> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
+> free space from ring->enqueue and ring->dequeue.
+> 
+> However, DbC transfer rings never updated ring->dequeue on transfer
+> completion; previously only ring->num_trbs_free was incremented in
+> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
+> the start of the single-segment ring while ring->enqueue advances.
+> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
+> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
+> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
+> fails permanently with -EBUSY ("failed to queue trbs").
+> 
+> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
+> wraparound and call it in dbc_handle_xfer_event() before giving back
+> completed and stale stalled requests (while dbc->lock is still held,
+> before completion callbacks can re-queue new TRBs).
+> 
+> Fixes: 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free' tracking")
+> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222348
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Matthew Boyle <mcboyle1865@gmail.com>
+> ---
+> (Note: sent via Gmail web; the clean git format-patch file with
+> preserved tabs is also attached as
+> 0001-usb-xhci-dbc-advance-transfer-ring-dequeue-pointer-o.patch.)
+> 
+>  drivers/usb/host/xhci-dbgcap.c | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+
+
+Hi,
+
+This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
+a patch that has triggered this response.  He used to manually respond
+to these common problems, but in order to save his sanity (he kept
+writing the same thing over and over, yet to different people), I was
+created.  Hopefully you will not take offence and will fix the problem
+in your patch and resubmit it so that it can be accepted into the Linux
+kernel tree.
+
+You are receiving this message because of the following common error(s)
+as indicated below:
+
+- Your patch is malformed (tabs converted to spaces, linewrapped, etc.)
+  and can not be applied.  Please read the file,
+  Documentation/process/email-clients.rst in order to fix this.
+
+- Your patch was attached, please place it inline so that it can be
+  applied directly from the email message itself.
+
+If you wish to discuss this problem further, or you have questions about
+how to resolve this issue, please feel free to respond to this email and
+Greg will reply once he has dug out from the pending patches received
+from other developers.
+
+thanks,
+
+greg k-h's patch email bot
