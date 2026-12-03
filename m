@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323536;
-	b=tEqE69aK/xhcCFkjAIgV+HbGQd5Sq48sAuP5Ju4hjxiSYf3I1W7u2uYsZxEMmn5QVoNW
-	 S+30lBllLWGzwjr9hwtdh8P3YNsnp7s1dXDs4fHfQBPv9rxYRMM5yZtMExYknroTeyZDE
-	 YfMqEBceseNuNuiO4QZj7x+8p7vTtpTscyVtR6EdB3wlr6D5gu7ZVyZlYD45xoB2bNbuR
-	 8QsfzwjTIsjY30z4/EQ2U+WccnjqiF4TR53sfJqqaHLPC/I7Oly6LHazUoVz/PSL7rV/N
-	 skgeg6epuWU+xJQVfEW3V7MjhJTvB5v8c92Kw1i5fX/NBiEZVh8mQIFtgaEdCLa4yCg==
+	t=1796323574;
+	b=QqnVlGK6ufF1MrDX5zv7RaxhInABGFc1GDj6af+EN1bfqgzngho11j1U5qBmARtcU/y1
+	 lQVM0K0J65CSUIJYNdQJxSwk4PKmD3y290sOzSE4NadEm4xOGXMy7G6EA2jdK1SP2kybZ
+	 NKDa6QQwBMXme/fl6AtsWeE/acibndLojNpwIeV3LdTHtzGOP2Ec51J7K4qTdrZS2lxB9
+	 Q5VfIZY/T9duewLE6rDfmFpZ3ixJnnEF2v1KzlllaX3hhc4IjnccsxjKwHreTtzKpFUhE
+	 reSYvuGIi2VtteFNdGAkhH/9b7AYMNwd3w6gTuZQsXU0mrpXSk8BY3VDX6fDcgyRrng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323536;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
-	b=cZNwo4z4ptyixH5FGjz9TGh1ReZJD97vW7wX8ha2JehwVMzhuWtbYO9ReNdo/hERq9as
-	 J3+SY6m8DMXonvGw2oBbd6gF+X+4mf7ekuNgXCdXi5+ziQTus8BobuB3sfI5feY9bsZPw
-	 mbzIrMQ7tyYLfUke4eTW6BNzkuJ2Scj8BqNiu6QCNDMoR9xWF/rNftSjwZoN2oANFdFjx
-	 W3DUXs2bSveYRqtAcf2Pvyk3QP7dq0MP0f47Vlb2wwPnWdZ49LSUc/DNtNB9r91Tdl+YJ
-	 Ig9RCyndoPAuirlvxjF/YJ6lnhCMImLmDXFYgPJ5V4loTpOAqZYiyXLGHrGgDK7TQMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323574;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
+	b=wY3oWNfhMcDxDlXgJCQmPHxlGlaFihIbkoK8zDpmo63qMIBRBvZm94RRVAfnhVma7LVX
+	 aGxbEJpdJOxbtiQ2PSmGBJCv+F9bm1cJkuVwrBlDBpMRvvl3EzihvwmoKM1Hi2gyFjj3B
+	 UQFvqSfWAJDwyMB56zgGAZFGBrg/1SSRwvPPdC9Ae7mFpDoD6cvb0ADIvL+zsF9Z52Uoo
+	 Kn+UsfCBNlT02rfOsCTnPtfttmU3qygwx2hNslLe01CcBVswMblni7Y8tJSosjhEv4HNB
+	 SMUsyShZImSVec97HobSt1v2IJcE0EkHXwNVQGfLJmTl4KkM7FKg7nZQbwb4rlu0Ymg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFzPaBlU;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F6D606A68A
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B82606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B82606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3818D1F0092C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323536;
-	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hw5IBcPKXjPV5HSDtVyvErTC9ukN31O+Q0tFTfAf2H9h5HZFFyo88OwSCO5dQez5n
-	 cAV0YtAeRJ7XA2OXW7ky6+SyPoXt9YaZ7lrqkj92t5KRezshg0pu0sMN4Bvi6f+0eV
-	 Z0z/nDrLZ8V+zRSi/gYHCGxSE3xfQUTmB9L7ipZA9BdSVQi9Aqr/g8sH5UkXbH0lQY
-	 etpAG9EPVoiY3+EZFEPk3q3nSTwf0UAumujhUnb2A5g6jhkMJuA3qYSRQy2Ew1voNo
-	 YT/yBEgT8UNb06+n2YNzmuKxXc5zqMWDvtfxkIITETsNDoJttE81PVyte4+PeX19wB
-	 atbpjd9fODJSA==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso37237e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:45:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEmVxd/mLhD7f/xuaIvvctXWjOp7LARn0PK4bkj6d57VSRjJxIlHkiTq6UYK1Cnm1Ru1L+fmhio/Ja1f+o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96Dwdw1j0D+Q8YCMd1cLttAmjsaZXLcnTHgM7UhGkNv03si1Zt
-	5vLF3IHUZkJqoa1MbxAQSZm3RbRsc/3Zm/nx/QU7quiF8tT4a6G9WQLAqlceqRFpTCB3qzCJLyF
-	Nx8/Pwrl3j5oTJPCTO9WQpXTMU55pm/o=
-X-Received: by 2002:a05:6512:3d9f:b0:5c1:ad16:2100 with SMTP id
- 2adb3069b0e04-5c1bc6912a7mr12855168e87.8.1796323534513; Thu, 03 Dec 2026
- 10:45:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFzPaBlU
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso1066605e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:46:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796323572; x=1796928372; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
+        b=UFzPaBlUeZKY68+8jcRfD29Ev3RFOtYy4X7GDTKUp8U41Y9HwwA/Sxr5+6rHw4vmXI
+         A03+uWS0I8mDv/KpKp29JCFy2Jh15xIhghZzUGFEjvK7qMHUa5yBUGy1A3bM21Uol8TQ
+         mhF9XvpE9AsxCtBHB/4GjOaUBdoAWr0S7mvZpzt5aGgBTvrjMf2VRWUQivtlhB+gDfOz
+         g81VBZT9zTpLJYbfFfRNS4fsDDXvII0LQNYXxxDIfy6IuXFpbqnDwsC6MnshDtSq0sAs
+         rC/eJKKj+pEhFsqspgUXeTQTv4v/36yo/TptzLY3orof/Ni/FDGbn2M4RTyJPNFeKOzE
+         07Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796323572; x=1796928372;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
+        b=ii+nucZ9McDAB7fsrlsCRRz7KE8YUV/UKSvsiD1RXqqibNUKrn5acfZKLiEWgTepWu
+         GfikMbNy8EF65sPS5To2KIsoD+WIN6BYf7EdNxeOdCAOOhFjD0daMYIo9vgw1gezj4x7
+         JgXbT+Yp5qLt+M0EQ/LjL6d4ih8xu2hyCttyQedskzw0g+2osnrK+TeNDBcRkcLe88bu
+         5GMKLENnngc2BR0mNzNKh8serHaVmvLuFEPn2p3hkWV6H3VBuR81wftNk3PieP44LAU5
+         7zRuqZh+u0gTjm2FS+Bavm1eZpXt19iSKBjmww4UnD2lnyg3onSTivS6/hW4oCYx4yoJ
+         ynhQ==
+X-Forwarded-Encrypted: i=1; AL+hErHI+zd+iNKzGkhRIxvtWCte0Kw6Csu2Gqgynvcbzi3ZFg4/Bx9QMJuWpkN4TdLMy288jpKpWqItue5Bsa8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+36/tkr1+tm5oEJKbYgVy3J9eO82TcmlMalGh9adjC4RnSugua
+	7Jc/CgxKv+dgcVE7VdxlkQcoghl0vtlPHNEajvCyz7ix9tsKJQK4ENnw
+X-Gm-Gg: AZFdTZfExJ8iTASP8GnaAb8eNWPflXkL2v/y+/ppcPQiHRSjF1hyil0kveT660CIyjt
+	E+EYy/9OcnGP7xr/9E4pfnvh/bbux9ojAS8PMgXV0TiW/RwwZnTxJ58Zzr6JFK+GxipoHczHUYK
+	I1VrsIO3MaadtQ1gPFoXczG+pxOJwdu1vQA+ZQM9yvHNpx2E7Wjy60jgfff/1AmoikkrzBtPjsO
+	EE3aAcxxXVZ/se6QdxESZ2pPsQw/TPseiwvsknCxT6I6EfBdERxGPP+VSlvpjqMgn2TplFgGPqz
+	flMJ7PU3qk+4pd5EMS+g5IWWDACdjwdY+7blX6cXgfu27dpnAvfKkfEsgdWjeJVUg0O/lHZNF/w
+	pPVeRFuM/AY+83ASvPYAS6eCbHD+Qeb8TvjQ1UyKcu12WekErSsOKltRQuS5vD0HM5rHJpuKoTS
+	WzKmDfu40RiavcRc2Hc7DeoR1CK8wZa+eweEYzlpdvDxKjFJe6HFgRIzKMLFzScVKwT42WLszRQ
+	H2/wlg45jEPfP/SEtcRNwR1mKh6kguFXj/G3deMmOCCdrGuKz6BOAVu7438aJuga4jzDYbkGUPB
+	AuQ+fHpKEmyUaJ2pqdklU7t8f9v0BKzCjAduQJr/Aw==
+X-Received: by 2002:a05:600c:4fc7:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbe8b57cbfmr9384685e9.35.1796323571221;
+        Thu, 03 Dec 2026 10:46:11 -0800 (PST)
+Received: from fedora.emu.edu.tr ([194.27.73.86])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906e4ce6sm798225025e9.4.2026.12.03.10.46.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 10:46:10 -0800 (PST)
+From: =?UTF-8?q?Alperen=20K=C4=B1l=C4=B1=C3=A7?= <sabri.alperen03@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: linux-rtc@vger.kernel.org,
+	John Stultz <jstultz@google.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Ivaylo Truhchev <ivo.htr@gmail.com>,
+	Florimond Husquinet <florimond@husquinet.net>,
+	=?UTF-8?q?Alperen=20K=C4=B1l=C4=B1=C3=A7?= <sabri.alperen03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] rtc: class: Do not inject sleep time without a suspend snapshot
+Date: Thu,  3 Dec 2026 20:45:49 +0200
+Message-ID: <20261203184549.32164-1-sabri.alperen03@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,219 +103,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 3 Dec 2026 19:45:21 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
-X-Gm-Features: Aa3M54phVzqNj0s9vLG1uM2D1kcESspgd4oUpuFZWJiGi7PZeR25U4Gfk6US64Y
-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
-Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
- deferred_sync list
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 5:51=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualcom=
-m.com> wrote:
->
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
->
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Note that, the put_device() calls are done outside device_links_lock to
-> prevent a potential deadlock, in case it triggers the release path to run
-> for the device.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-> ---
->
-> Changes in v2:
->         - Move the calls to put_device() outside of device_links_lock. Sa=
-shiko.
+rtc_suspend() returns early when timekeeping_rtc_skipsuspend() is true,
+which is the case on every system with a persistent clock. old_rtc and
+old_system are then never written and stay zero.
 
-Now it complains about something else:
+rtc_resume() is skipped under a different condition,
+timekeeping_rtc_skipresume(), which is only true once
+timekeeping_resume() has injected sleep time. timekeeping_resume() does
+that if a nonstop clocksource reports elapsed time or if the persistent
+clock is ahead of timekeeping_suspend_time. If neither holds, it injects
+nothing and rtc_resume() runs. With old_rtc and old_system being zero,
+rtc_resume() computes
 
-https://sashiko.dev/#/patchset/20261203165132.455351-1-ulf.hansson%40oss.qu=
-alcomm.com
+	sleep_time = new_rtc - new_system
 
-> ---
->  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
->  include/linux/device.h |  2 ++
->  2 files changed, 31 insertions(+), 15 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..1c394714d6b1 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
->
->  void device_links_supplier_sync_state_resume(void)
->  {
-> -       struct device *dev, *tmp;
-> +       struct device *dev;
->         LIST_HEAD(sync_list);
->
->         device_links_write_lock();
-> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
-)
->                 goto out;
->         }
->         defer_sync_state_count--;
-> -       if (defer_sync_state_count)
-> -               goto out;
->
-> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
-> +        /* Stop if sync_state got paused while unlocked. */
-> +       while (!defer_sync_state_count) {
-> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
-evice,
-> +                                              links.defer_sync);
-> +               if (!dev)
-> +                       break;
-> +
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +
-> +               device_links_write_unlock();
-> +               put_device(dev);
-> +               device_links_write_lock();
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
->  void device_links_driver_cleanup(struct device *dev)
->  {
->         struct device_link *link, *ln;
-> +       bool put =3D false;
->
->         device_links_write_lock();
->
-> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
-ev)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put =3D true;
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> +
-> +       if (put)
-> +               put_device(dev);
->  }
->
->  /**
-> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
->
+and injects it when it is not negative. For an RTC kept in UTC this is
+about zero. For an RTC kept in local time east of UTC it is the UTC
+offset, so CLOCK_REALTIME and CLOCK_BOOTTIME jump ahead by that amount.
+
+This happens with suspend-to-idle on x86. The persistent clock is the
+CMOS RTC with a resolution of one second, and the TSC is only flagged
+CLOCK_SOURCE_SUSPEND_NONSTOP on CPUs with X86_FEATURE_NONSTOP_TSC_S3.
+timekeeping_suspend() and timekeeping_resume() are called for every pass
+through the s2idle loop, and when the last pass freezes timekeeping for
+less than a second, the persistent clock may not have advanced past
+timekeeping_suspend_time.
+
+Seen on a Lenovo ThinkBook 16p G5 (Core i9-14900HX, s2idle only) with the
+RTC in local time at UTC+3: on some resumes the system clock jumped
+three hours ahead and chronyd then slewed it back for more than a day.
+A kprobe on timekeeping_inject_sleeptime64() shows the call coming from
+rtc_resume() with a delta of 10798 seconds.
+
+The same jump has since been reported independently on a Lenovo ThinkPad
+T14s Gen 4 (UTC+1), a Samsung Galaxy Book4 (UTC+2) and an ASUS Vivobook
+K3402ZA (UTC+1), all of them s2idle only with the RTC in local time. The
+Samsung report includes pm_debug_messages output with a short last freeze
+followed by rtc_resume() injecting the two hour offset.
+
+Record in rtc_suspend() whether the snapshot was taken and return early
+from rtc_resume() when it was not. This also covers the case where
+rtc_suspend() failed to read the RTC. The device name check moves in
+front of timekeeping_rtc_skipsuspend() so that the flag is cleared on
+every suspend of the hctosys device.
+
+A freeze too short to be seen by the persistent clock is not accounted
+after this change. With the RTC in UTC the injected value used to be the
+sub-second difference between the RTC and the system time, not the time
+spent suspended.
+
+Tested on v7.3-rc5 with a script that shifts the system clock by less
+than a second relative to the RTC and then suspends to idle with a wake
+alarm a few seconds ahead, 30 times. Unpatched, 4 cycles jumped by the
+UTC offset, each of them with timekeeping frozen for less than 0.9
+seconds. Patched, no cycle jumped although 6 of them met that condition.
+
+Fixes: 0fa88cb4b82b ("time, drivers/rtc: Don't bother with rtc_resume() for the nonstop clocksource")
+Link: https://bugzilla.redhat.com/show_bug.cgi?id=2543517
+Link: https://lore.kernel.org/all/CAKUb7EBUeY=2zHTu5g1ZOoo0JAFiE_MAvTDNQta+LitQnVELoA@mail.gmail.com/
+Tested-by: Florimond Husquinet <florimond@husquinet.net>
+Cc: stable@vger.kernel.org
+Signed-off-by: Alperen Kılıç <sabri.alperen03@gmail.com>
+---
+
+Notes:
+    v2:
+    - Rebased onto v7.4-rc5, no code change.
+    - Changelog mentions the independent reports from other laptops and links
+      the Samsung one.
+    - Thomas Gleixner added to To, as the bug sits between the RTC class and
+      the timekeeping core.
+    - Added the Tested-by from Florimond, who tested v1 on Fedora's
+      7.3.6 sources (unpatched 7 of 27 cycles jumped, patched 0 of 27):
+      https://lore.kernel.org/all/20261203175428.7248-1-florimond@husquinet.net/
+    
+    v1: https://lore.kernel.org/all/20261003163138.14221-1-sabri.alperen03@gmail.com/
+    
+    The jump was found and measured on my own laptop. I used an LLM to help
+    me read through the RTC and timekeeping resume code and to write the
+    reproducer and this patch. I went through the change myself and ran all
+    of the tests on my own machine.
+
+ drivers/rtc/class.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/rtc/class.c b/drivers/rtc/class.c
+index 18ea141ab..d4550bae9 100644
+--- a/drivers/rtc/class.c
++++ b/drivers/rtc/class.c
+@@ -98,6 +98,8 @@ static void rtc_hctosys(struct rtc_device *rtc)
+  */
+ 
+ static struct timespec64 old_rtc, old_system, old_delta;
++/* Set when rtc_suspend() took the snapshot rtc_resume() relies on */
++static bool old_rtc_valid;
+ 
+ static int rtc_suspend(struct device *dev)
+ {
+@@ -106,10 +108,12 @@ static int rtc_suspend(struct device *dev)
+ 	struct timespec64	delta, delta_delta;
+ 	int err;
+ 
+-	if (timekeeping_rtc_skipsuspend())
++	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
+ 		return 0;
+ 
+-	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
++	old_rtc_valid = false;
++
++	if (timekeeping_rtc_skipsuspend())
+ 		return 0;
+ 
+ 	/* snapshot the current RTC and system time at suspend*/
+@@ -121,6 +125,7 @@ static int rtc_suspend(struct device *dev)
+ 
+ 	ktime_get_real_ts64(&old_system);
+ 	old_rtc.tv_sec = rtc_tm_to_time64(&tm);
++	old_rtc_valid = true;
+ 
+ 	/*
+ 	 * To avoid drift caused by repeated suspend/resumes,
+@@ -155,6 +160,18 @@ static int rtc_resume(struct device *dev)
+ 	if (timekeeping_rtc_skipresume())
+ 		return 0;
+ 
++	/*
++	 * rtc_suspend() takes no snapshot when the persistent clock is in
++	 * charge of the sleep time or when the RTC could not be read. The
++	 * timekeeping core still asks for sleep time if the persistent clock
++	 * did not advance, which happens when the system was suspended for
++	 * less than a second. Without a snapshot there is nothing to compute
++	 * the sleep time from. Using the stale old_rtc and old_system would
++	 * inject the offset between the RTC and system time.
++	 */
++	if (!old_rtc_valid)
++		return 0;
++
+ 	rtc_hctosys_ret = -ENODEV;
+ 	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
+ 		return 0;
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1
+
