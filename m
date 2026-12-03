@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269741;
-	b=wE6gldUZjDTI4MfMjvaYQlkQEfPlUZG8yxrzRVt9KTbt/2/UpmdAtj5qXr4ZPbd9X9Wy
-	 2y95c8ql42q60WHn3dAXmpRMlGjCviTHL5F+NDX6Qc7gYNlfLsV1qmnLaliHQZpQM6joB
-	 tPVQjeDyR/rpRdz/2S+SjZvn5aU310ZQL3JFRU+jcTYl42avnHd96s4ntuHAFd0Gg/jSx
-	 XEzZ+bOl1VHwq3HIDycIX9qeIYNtFnrB9M92dIf78tnz3pFHadZGsPEO9Vedzv5XOif8H
-	 vbIa7dosoJOUZ/rRwd9NaofJG7mGWaKKxOMMXXIfzriUaIvXJ1qY9af1wlpi1eTocRg==
+	t=1796269736;
+	b=U7VrWw7FuXjQswZBdCzWPZyEUnyuninkORRHiTmSNKwdfh23Jwu+1THFwAmGuBT5tEe1
+	 Slm0dLlsj8g9kR+DHqxZ4dGaEZf+NxPqpKGUImoUK5QcJgw3zASy0yAmrZEcKKQ0EJCHy
+	 zK9/BNhtpHFywOObUXgiVzszQEMoyz4qLZxUO9RsXwS1yiDYAB2W1ewlVGaQtSQW9IoSS
+	 Rwz78iNhXyUoeFRmOne6VW7WlBuFUO3rcDpY55Sx6NL6l321qocv3gsOO9/rjvyWPjX0G
+	 VyXzIjnQDRklWGUOaUZ3Hh+iIBj/yIA/wpPn5MsPL/7pPfT43xfu8marKkyewKJpJaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269736;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=X3xb0MbbBy4R/LrpGtKkdhz0/GL8aFcZ0ed/2gsPCNQ=;
-	b=pDMZFv2jgI6fqI6xwbH/xQfxlkwO/mnaUzafJfd/kJq2HWZKWEJ7L+GLzj2HzmMxQdef
-	 9u1zDmb9lcu+20/F/780MK27yLXIRrQtXZJy+Rjy+gmt9O14Nsb/hoGW96srtRYkvMq8e
-	 t5wfk51Wo8s3zLOZz4wU1hODEnrhF1ZNrQ9wrHmeOwwv9u5wo9IXKFz3muskkXK8bM6h8
-	 jJuKIyJlnVR0PKDdo8DPbMmPS9es8JyBqxEBuImHJkd6EggAYgVGl56tJbScz2s1yoARI
-	 d3lOVgGiUeLA3tYLQP7+O0A4QXHm51eMBx0FVv5K3L9ow6xmPicoZen4AvDaMI1vcjA==
+	bh=uByUhk1o75ozDONRn/RMCfjCAFCrleNlMMSsjxYPVDE=;
+	b=lzN1ZCjU6+PIqdQJikbtJ1F7bP9z4M0IwiHY+f8i0xqgM+FkNMCpaY1WXuQoP82NCtkS
+	 v3RrGgtYy+Fsg9jDENiUQyLd5Hz7JS8Emvkki0irPN7xNd9c3TX94NZVXF62UgPzHI+yK
+	 KU0M1p0n5NiNzw6xvZmjO1xwF9MUyey7Ygm/CVMWRc/7EWgWpKj5P6Rromfum/nfe6yWD
+	 Gb01wHsmnpyq4hValiwXG0G8Z7LggK7j18l3f3l05iFkEpKfEEJ5W2Dg7iy97fz+aeB5c
+	 /p0f5PXSVk7oKKBIma6ZeEyZpgumjtnV8/TwM5kjBcbkTC5UChwoe7AzwYLSAkwuazQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpmDSHph;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l57Ao1Y2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349F7606A6A3;
-	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A566606A33A;
+	Thu,  3 Dec 2026 03:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpmDSHph
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6761F0089B;
-	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l57Ao1Y2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E521F0089F;
+	Thu,  3 Dec 2026 03:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269740;
-	bh=X3xb0MbbBy4R/LrpGtKkdhz0/GL8aFcZ0ed/2gsPCNQ=;
+	s=k20260515; t=1796269736;
+	bh=uByUhk1o75ozDONRn/RMCfjCAFCrleNlMMSsjxYPVDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QpmDSHphHDX0xz724icVFGTnUQbsfN9MflRAiXgMqS+IEddASzkJuc0fViCCU/7Su
-	 np1efSEPqjTQRL2t1uQQAiOclFHd1lvXCJJqJ0NSE3342MKb2UC/KXgQfjtKqFVsmZ
-	 fotBEpRZ+/WWDDvqGyWkJtUSGyfRp/j4mQts+vONbdWurylESKycSIyjCW5RtmB7uS
-	 IGTZJrnTP72hAfg54pvN1Npnz6KEzjrstGElWh2Vm9SeTXAk6S3YvtUC6j9vZL90rS
-	 QA3VyTc3ByW7U5LGFq2mbZfcut1d0VSuXRUgqEO1uDK9RlA0ghgzKrpS6VPpFhDNdr
-	 Qfl1LrdZm4tDw==
+	b=l57Ao1Y2/QPyJqZq0FxCaRmj9kPYNuLi53KdWWio9Npa6OidZz7TUlGDT8exw8Udh
+	 hFCSZ7i0KJ2j9WmKhUne6XLcjHe6v7MtzRXvxeoWyuu084LoZYEPzqs89w/kyKhqEI
+	 GvPy1X6EK1L4H6d0hpfk6N/45X/bUuRxJWdi6Wul7kapoCe1lvr6ehgHwA0nkfp45+
+	 33jAm7Ek/Ssf+DRcdcH+8P4VreucIZECTTx0Y1qmiI9TlIsNmLChUpe8jhywXlAlvB
+	 9lLbdCLaNO6vVuPEjk4GhCYIPHRfV2HaXJvQF2Zk+SlXxDqR3hjGTTCGngUgGrwwT4
+	 5P07W4ycgUGxw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2] soc: qcom: socinfo: Add missing PMIC identifiers
-Date: Wed,  2 Dec 2026 21:48:29 -0600
-Message-ID: <179626972599.564856.13829169362871063496.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: defconfig: enable the SerDes PHY for Qualcomm SA8255p
+Date: Wed,  2 Dec 2026 21:48:24 -0600
+Message-ID: <179626972562.564856.8704452389499895368.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261110-topic-socinfo_pmics-v2-1-14811aa728c2@oss.qualcomm.com>
-References: <20261110-topic-socinfo_pmics-v2-1-14811aa728c2@oss.qualcomm.com>
+In-Reply-To: <20261120-qcom-scmi-sgmii-phy-defconfig-v2-1-01d7865193e1@oss.qualcomm.com>
+References: <20261120-qcom-scmi-sgmii-phy-defconfig-v2-1-01d7865193e1@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,15 +70,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 10 Nov 2026 08:58:17 +0100, Konrad Dybcio wrote:
-> Many indices within pmic_models[] were skipped. Fill out the ones I was
-> able to confirm and leave comments for values which to the best of my
-> knowledge are reserved.
+On Fri, 20 Nov 2026 13:55:02 +0100, Bartosz Golaszewski wrote:
+> Enable the SGMII/SerDes PHY driver for Qualcomm SA8255p which is the
+> firmware-managed variant of the Qualcomm Lemans (SA8775p) platform. This
+> module is required for ethernet to work on the lemans-sa8255p-ride board.
 
 Applied, thanks!
 
-[1/1] soc: qcom: socinfo: Add missing PMIC identifiers
-      commit: 8ce5e26d7cd1690ee81b0e9143816b6c56f4382f
+[1/1] arm64: defconfig: enable the SerDes PHY for Qualcomm SA8255p
+      commit: 6707e1989cbe7ae324f5f6f5863b70013b55ee16
 
 Best regards,
 -- 
