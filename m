@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290297;
-	b=jOPZqrKF15q/oBO242gO++mvP7G3JTOxDGdact3OfYq3JtSZVwlno9hhNM5KU8u1fQlL
-	 k8wZX7w/S2EXpu6gD9CE424Rj25WRfUGaabErbNJ+yDGqVZDlSh0ey8iqM059i3uSn0ia
-	 4CJSflloCf2eYK6Y0R0vQXEmmZxOjwZmEAs3P518bQpewuQi4SYG4s+vzvUGng0jtBhKV
-	 LZshYFXG9i1tRVIF0ZswjAs0IpFz7grhKBZNRVU/pkPmEcxMzuON1N5f7KSjP2puvgxz3
-	 WCIGUJghc8bbyTsq6kdM37lYBHPwXSpgJBu3BSrzC8SahDDuf/AothnD3ptMfymt+iw==
+	t=1796290298;
+	b=H4ZvThMVlucX5RpdNjybxpbdgYsYsCBekrnR6Ly7BuRjvQW29Lmnq8wmYevWR8kgpe5A
+	 KjobfMEswSojSvr5VIwcC4fxOt3t3CK2NQyHc3vytvcwW/QOhLs6hniTfNfsexoEuZysU
+	 G92EAOktkss/qltncvSzyQLbUApnZZzNk1c90g1ekWbnAJGWF+gc1XqXc7xib5TMB2J/T
+	 X8XpsTboVI9aS3+AaFc01JkvnX6GpZ1uPhoS+/cdtuAuStBRPB6uJhPlkX2n25gdjVaat
+	 BgptSUIGug5s5TRFmFmXaQiYjLKpxO18eNLnSMuS5wUqaqRNraf690GD2wkkTcckzrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290297;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=QvNjxNSGJW86t12B1vBF2kfzVwruLnbkO6fgYNIDWjE=;
-	b=4fyyJg+yRfI0jS30ydfFa3auFb2jDd0tchIk7WeDIigaN+FjN7P2ISmIyao2KbYcNItW
-	 q+vvj5uobOx4WhdwaJHokampV4uLynUoyS9+rdOLh1iUlcAC7QjeQhXaKxK/9nYLJssBr
-	 x+VxOxn/e65fSYxtJ2q2j3UGtZUb6drv29kQ0untsuCoKnOj5MaqDBaahGGbOAJG/FnJo
-	 zCoMF53vsVW5Nua1fOKvPHVvdGPsTwj6dH0m3KuQvy8stOSsswgJhXtiT7fppsdtBNPMM
-	 5r4H/oh2J1BkkzMRYYuW2OIjuON2KS/Z0vQ7e49cGMwduLbNPtqKuhmv9TloaP+hlxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
+	b=lbC10+451eI2Ysc1DhSPg3y7ASc0ytjN2qidfyeXoh4yZBs8dtIafWK+pSD6BA/O9IUG
+	 84uRr5K5e6M1vfm2tYYOV8DHjzQfIxkOhQ+S/N70Fr6ZGbyQLnMt7BYI1/Pzewl1XACFw
+	 SQibKIXRSufXfQSrh+H6ne7/9ZyKXZpCV4gphg/MXZukiZPVqJUquv1D6P6xGx91QfyB6
+	 Kn5m7rJ+GcUUW9bJ2ljFfbFwT6v6er5TqvYGFHJKQ79aK0u3nDrp0jRRT4bWiVyhEFYoX
+	 it266EAzKHelnz7zURZyQ88mzUBBJsm+HKBlHBE8wxulFfoHK2Siwo/JAzvJotE2kxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXv6tNmG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hOmLyGGY;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1325606A332;
-	Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43D5606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B43D5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXv6tNmG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DF511F00893;
-	Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290297;
-	bh=QvNjxNSGJW86t12B1vBF2kfzVwruLnbkO6fgYNIDWjE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=EXv6tNmGTMvz0oDP5BCCpukKIoYy6V7JtJdih0+7tk2S3oF+7m1EqeYQfkM78Ayin
-	 djg7xK5OR0JhX/T/cIX9D+ZG0XbTNWYHNXLwJB+SeMKDyHtrw4bS8taqcP037u0mx4
-	 ewm3S2pxOp9NexNmoEsdY24Eq0mfd+Amh9Vm29ZIosEiNt75ebWF9l7ynH2Xlm/2vo
-	 NY2qNeq7KYVn2ptORkiqgC2o5qG8qhTf8mjWfP9OGTcQKxPFrJORtS0ulO2rHBtb2A
-	 VTmqLc3iOSxoxWqCa1caZTE4lCqpPZRHdErJH3TqAttwusCO9qoPD34Y0ZTcT0w/dZ
-	 L5dGh9cxLwfvA==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id A5BC235707F3;
-	Thu, 03 Dec 2026 09:31:34 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Li-hao Kuo <lhjeff911@gmail.com>, Felix Gu <ustc.gu@gmail.com>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261115-sunplus-sp7021-v1-1-43d06657fc90@gmail.com>
-References: <20261115-sunplus-sp7021-v1-1-43d06657fc90@gmail.com>
-Subject: Re: [PATCH] spi: sunplus-sp7021: Fix target transfer completion
-Message-Id: <179476784157.140154.3571111832866971139.b4-ty@b4>
-Date: Sun, 15 Nov 2026 18:37:21 +0000
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hOmLyGGY
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so13385165e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:31:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796290296; x=1796895096; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
+        b=hOmLyGGYPvss/4yLprVUoDOokJaxeOjqW9UQKL6TCnP2ZpBypqPOjuaC7XMwB0lOHF
+         P7gQzq9bue+bpzQcXnAOWCV2dRdkBg8A2gp1C1Se88G6InfmYH7mM2xOfkZ0HlJK11eG
+         KCKlSfMpl/KlbcqkoZ2NuRFTBRhUXlj+swKWzTU7Cmg/4x3/jj51yIh35GnDPoD29G+p
+         jYiNfqlKKYoZEPUir4maluRswCdvrMD5Q0amqQTftCAS3/o52XOk0hqKUV7z5bmrFjfT
+         Z+kSQv7UEZ4vnpGy1cek5u5/2FFFkONr32vwSLFCWErnu88pMXpwv865W79hDqTSAVdv
+         SigQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796290296; x=1796895096;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
+        b=07D81HVOsRG3OxxE4mD7ut+3UvAHOCjwxHFfUTle8TcyMPaKG54w0fHz/wY7y9unL4
+         f/QTj5XqLmK0z+2i18y2ObWyJ8vt182FqaImh5sLSNjEkFFHj3k53kxmSq4odwROXF8P
+         +ZaRbY2aj5APO7kZmiIR0pqBlt3usVPxRP+Y5SAL82T509mR5/K82TNw8rhyKdJ4mFE6
+         Yu0AEb6cG4FSY//3w2PdaELzBP9J9swUs5yjyhJQqeTNBUQfKGezXR8OF8lUkOi0qtiF
+         8XUPj46+yvQ0D0/fxHqA1n6uAPbzmlDkbPy+uwnuivbIl9N2ydXWGsnru+XmlEQ9WoHO
+         nOCQ==
+X-Forwarded-Encrypted: i=1; AL+hErGy/shSMAYlJ95dfVoRFZzsy9ECC1jxbsFgR/Kt1FFh2XRdI7T0UF8joTRNdWH31366hvtBrj/rtRDTTQg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iDg7/okzA56+VPOzwQmjsmb22fwwokM8pehW9nCojwUsremgG
+	YTxDE93kI1J3foFqOGDstzUOQP19u+VVuPR969z4h1/nOGkGwxr96JtOyf4yHeQLwP8=
+X-Gm-Gg: AZFdTZczAS6eo1teYR/Wu4LPKCbGOI9WG13td2aLp97bri7SbX7kCSJ4M8zngz9X37k
+	CCxQVaWxOQ3PS5ZZS1Cew/AZt52U1YICtujn/aWTfndzWRrF7CwLlogfMb5BT5zGrVB5Uy7Hw2z
+	u7lbeGoZv1h4mqdc/efVs5ihoKyak4A2eivD/zzCuKf9wHi53vf1YNuV0y99W4duGQdJVmyODIz
+	YWoLvoEWf2Gl4MnnHr8Le0/Xfw6d/1spU51YQX36it3og6wz008r0B0bdzs5Wi2iuyrdQNIoWqE
+	c5ew/H2YBuEhDB75cJJMlzQppkuMZcE4slTJV8nPcCdIuqBZzLLTSMhx4hQgbyiwbH8r7UkmoIA
+	p5vYir0SmhXWM+7O3oVMywUMRK/aspzL9r5v0VjWuPDNuvqFleUOtIxthG3sJZoORgO0cVdnlbn
+	zdNvy6zqJMrR+Jf0QNkGuCP8iuGlNkUsqH05m1nLGlYLqU8IqNRVQpk+0hVkJjWdwZngFiMlHN0
+	sNztBxW/U4/Mu/wDfR4LE89UJivTY1o1cI/rbNOEHJTm2JNztVHet1IQdXVZEtUifKRNqXUzDtv
+	d/f8VchKmxVCJqtwSbeLUbA7Yjb2S85Qmg6VUO9ZJSDwvSFIxqkppPEdlcoci2ph7FWVl4eT0X9
+	F5WRx
+X-Received: by 2002:a7b:cb42:0:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbe2ec4eddmr11645135e9.2.1796290296127;
+        Thu, 03 Dec 2026 01:31:36 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe007079fsm63500015e9.15.2026.12.03.01.31.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:31:35 -0800 (PST)
+Message-ID: <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
+Date: Thu, 3 Dec 2026 10:31:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,46 +93,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1112; i=broonie@kernel.org;
- h=from:subject:message-id; bh=o8Q5Yrjf7Yrygj0AFAn/fTHkbE0StqONipoD969oEcU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFzb7JBwc7M98KecWZHXKZPT2bV2qjRsaxx6w16+WOu
- 2nFdgp1lLIwiHExyIopssRlcb+sL3m9hu/gwjaYOaxMIEMYuDgFYCJbpjP8z+7nWT0v9m9X0+NZ
- Nmb3mDJyff585r82vVDylefHN1PZ7Bj+6cRaFJ60M1LconC+e1KA/0Olj1zaX5l9lps3exadKLj
- BDgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH ipsec v3 1/2] xfrm: advance the route generation when
+ policies are removed
+To: Ralf Lici <ralf@mandelbit.com>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1796200887.git.ralf@mandelbit.com>
+ <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, 15 Nov 2026 01:11:19 +0800, Felix Gu wrote:
-> spi: sunplus-sp7021: Fix target transfer completion
+Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Only xfrm_policy_insert and
+xfrm_set_default advance the IPv4 and IPv6
+> route generations. Deleting, flushing or expiring a policy does not, so
+> a route that a socket cached while an allow policy without templates
+> matched its flow keeps validating after that policy is removed, and the
+> socket keeps sending in plaintext although a policy requiring IPsec now
+> matches. xfrm_policy_insert also advances the generation before
+> unlinking the policy that the new one replaces, which can still be
+> matched until then, since the new policy can be linked behind it.
+> 
+> Advance the generation once a policy is unlinked by a delete, once after
+> all policies are unlinked by a flush, and after the replaced policy is
+> unlinked by an insert. xfrm_policy_delete also runs from the policy
+> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> run once for each expiring policy, so leave it to a work item, which
+> coalesces the expiries into one walk in process context. The IPv4 bump
+> is a plain atomic_inc, so order the unlink before it. Socket policies
+> only apply to their own socket and are left out.
+> 
+> Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 
-Applied to
+[snip]
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+> @@ -2365,6 +2387,16 @@ int xfrm_policy_delete(struct xfrm_policy *pol, int dir)
+>  
+>  	spin_lock_bh(&net->xfrm.xfrm_policy_lock);
+>  	pol = __xfrm_policy_unlink(pol, dir);
+> +	/* The policy timer calls this in softirq context, so leave the IPv6
+> +	 * FIB walk to process context, once for all the policies that expire
+> +	 * together. Socket policies only apply to their own socket.
+> +	 */
+> +	if (pol && dir < XFRM_POLICY_MAX) {
+> +		if (pol->family == AF_INET)
+> +			xfrm_policy_bump_rt_genid(net, AF_INET);
+> +		else
+> +			schedule_work(&net->xfrm.policy_genid_ipv6_work);
+> +	}
+With this, an IPv6 socket can still send in plaintext after the policy is
+removed, until the work runs. This also applies to a hard XFRM_MSG_POLEXPIRE,
+which goes through xfrm_policy_delete() too. The window is probably short, and
+the selftest tolerates it, but given the nature of the bug, I think the commit
+log should mention it.
 
-Thanks!
-
-[1/1] spi: sunplus-sp7021: Fix target transfer completion
-      https://git.kernel.org/broonie/spi/c/650fa66466aa
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Regards,
+Nicolas
