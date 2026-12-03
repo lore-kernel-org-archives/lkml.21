@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258708;
-	b=1DmT3vkcyRxHi9YhqxSVO8wiVwjbvEv+KwAxINhMgH2tw7FPPfZ0n3EwrgmIsKHgvIRB
-	 J4AAQwMl+a3T9havZd75IB7Oql9DcuP+vc/cCHbbHB2npeGIg33PXmXf74PgPpBaqhGAq
-	 /tlJXQyrem8F6jQnE/Xum/IIwcLSxTn0n0QKkN2xv1XDCzC8nGm8I8X8Mxb+HP1UKUq12
-	 4zY3u5cVPChE3PtHrAEaidCXrTeP8I60Qi9uMrk0uh/Q55VX2Ce7ziEdQpr4ToSz3Ro2m
-	 6/qv3AkU6UkysxXyc4VUuxjCeP/oNxRFX5U0ihKMSDllBUxA6qsUjMUHppx3J4BTaMw==
+	t=1796258717;
+	b=J5Vhd0J1WHNW03l02P7uX0czZ77L5TCOwFC2vOU5dEE2diy/cEzZA7bA8BfWs1VZvcET
+	 9tdbR1jX6j7s1cR8dNL9XnFffoGq7phsopXhcnPeL/UCrzcdXFLq/jPoFBfzk8bfcdGF7
+	 5UcnEl6dAuZjlp/EvpZFO5tmMknH2lBWnpzc/ArqPz6ZDrkKas/K85r5k2yTr4TDyeGe8
+	 dQHPZQvzbemFjEjmxsaHwVfzWfzzbQc/ryIPwszTV2VjRoPNtzZs9umK/tBmOQREGtbK3
+	 ez4Bmox6GO3QqWKikANkDSWf55YkywYTbXqUS+hmfZ3xMOQlr1+b45LzicmRf/Bj79Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258708;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wferl6CNEKmXc0uG5RV3fnWLOyvnkXAw1oKO2w8j5CE=;
-	b=u3zmg5OeInOMdyNgo/HPE+UVnNSvoj9l+yNI0UIbdPu/w4vJ9zuM1a10TIRadKUoU3R/
-	 ePqwBVilhGhZGVeLGLkpnkQ/bPSmeuavdeXDFpbK0OZ0c1crRUG5LWVTh3ZjNbnEZMvKA
-	 eHg3ZUg7R7z9mMOOnpJ/o8q2aHDLHGnbfO97wUI/IFg5Jc0CCD81jh9Xrxzn+FLfLpD+Q
-	 hETR7sygF3scYGKKk1/yY1IcL8ctIYwO9OLYedD3t3Xq8xkr2k8Ydg0xmRBrxchdt5BcD
-	 LODgVqxcvqMLDiSWwOVsNQvhui7k97zJeq5K+Eh0C3ReXH/qWHBQoNuSVh7G4AIWx+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258717;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
+	b=nG8sfGxzoQoq96HatFmgr7WlDsxLLl7+SxZNjtArtQmRnQQg3YXjQ+e02Jww4nZlXGef
+	 TjAKWW9q0n8s8qYzEltCc0t+obkjoemcAMQg5xxbeA4nFcWjANIOm+xdAr/WyAr98ipvc
+	 afYPsguwoZZ38bqsicANVNt6IIwqqawH/WZimq7e5tYXh2E6IM/10SfnznVJQLiNmCF3z
+	 gZldUDIHs6X6PJQZuS1al/VIl1Nkl4zDtpzu3zgV08U7x3DQd5MYYXfQYlLpXj2NyLLgZ
+	 vAnBWZ99seqcJGBVs54n5k1lf3C6trJdIHSj4eg/0maBJGopicIJkLeJ+i2D2PMOh0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg3Wf2P3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmMj073;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E64606A333;
-	Thu,  3 Dec 2026 00:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9868D606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9868D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg3Wf2P3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF4C1F000C1;
-	Thu,  3 Dec 2026 00:45:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258708;
-	bh=Wferl6CNEKmXc0uG5RV3fnWLOyvnkXAw1oKO2w8j5CE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Hg3Wf2P32ZpBf9V1+PM30oLc0o8nDWlTkSDRBTPFQzVS/OT1cJiyh8UJy0OugjskK
-	 PNbi3pbJdA34IypllLXPiW1m4RIN2+ZVxnX8kof1ab2WTKt79NlZyEZbf8XssSEQVf
-	 UKSb+oz0iClrfro7t0JCZvasE28CuMNnNfKvhJ/JUh3kmonMbJDyLDb+HiTJv+nu2o
-	 Di7radT2yZM9oaU30/645eNUrnsuHIqXUU8PjsmGjAxSxCX3ACvKO7FttSFou8AkWp
-	 aY2OsOdhtfdlmhQm5L60vgcYvWzwzqefAbAiUyTM4oYIFYRkYIP+aAqcFvaelRbD+d
-	 Ed/jWhFLpO/6w==
-Date: Wed, 2 Dec 2026 18:45:05 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	Ziqi Chen <ziqi.chen@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/3] scsi: ufs: ufs-qcom: Add specified gear support
- for multi gear scaling
-Message-ID: <axC7fPvJZcFSXmg-@zenbook>
-References: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com>
- <20261202-b4-ufs-qcom-multi-gear-scaling-v2-1-e2fe4cbce19d@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmMj073
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-15ea896ddc8so22236726c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:45:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796258716; x=1796863516; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
+        b=HLmMj073BjKJS7oiweXH95r6nmX9G3SA9Bwxbmz9E4aVPn8GG6F6Mim8z574FJjdbo
+         LKyzWohu4NGgz+z5dsRSjZxfFWVHmLWw//wPo6s/g+7yoQ2MA49qFfBHeuH4kspHdxzo
+         BUC4fMsfFYkcAoqBUy3HqrD3uj7HQolANDQRYNQ0u0qeoSATSXJSuY1p+9qClqjqu+ES
+         U0rykqf12d36GkmrJ9nSI0MovMKAJNr844YPPf7bCLbRS+gcvqMTE3ZYeisPj+dAVFxt
+         1fdF6WGKyfs4PAXdeueVjFcYyQadbH3YBIYvw7QZ1FE2B0kAdDK4qUIj0vhxkcA5wxuN
+         xcZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796258716; x=1796863516;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
+        b=sEk+bZWHMDD/HMlsIw77CW4BOgREAJM0u8kOWcclDJZyqIVb+lzbJEAtDN6j0B13U5
+         TVHaXQb4jpIwODkB2lkhB5tXbh0+ErNsn5UZ6WVbQZXjsS3PVuZ1O9EXcwBYjAyYnaei
+         84CMC/WgKUOKPYgcGuzFYVSeQWebibKkeLcLNo7JO7OwZpux0TGiutOUvYAmSIZyDpop
+         KAKVX1+/vitMDesrDjG3EOBXYq/8oH5t/dq3xjZ8KUE1C13EiQiOr5Y1CbjwY8tapsFh
+         m2JoVlHFKjJ584wgR7he0vhtqDxXu/5FRYHNk0wGqGmpWOfrv3YoyXkh+JvdeeNxcKPK
+         t4pg==
+X-Gm-Message-State: APuU4Z96pZLxFrOkjyEt5RiPHcEsfhm0JG+t8fGzexYp+lDV/pEyMO2P
+	r6HGvcyuifuUCeh1EaZMcRVF2Y9QmG3plkBcCbVw6CgGIS4mPJrXVQmm0aQfxg==
+X-Gm-Gg: AZFdTZdHk+E6zkXuXumSmT4Z88dLIE/8ZAvAsyNy0An5ae4neyR6xToLGxS1w8ZnDsz
+	9yt1gdC8OBjKYiQncF1/Nt+gNJWe5/M57RPKimAkb8tdjbVy6d4Bg4SInlnXvOM+FkW4R0xQ8Zt
+	DnToNVUDl4RXc6bcr6xoQFnnzjvsrXZKwyt9PK4QabkOF1+7P3+YVRBGwTTXnfkO01RVKNv4vQQ
+	nh3bBJ4ageCe5o1Bo63ifvrooJnkF8/UH4Aw+4jiNenlch8l+8ydNGIDRz3ZU6zsEbYTgdlPT61
+	UHZzktqxREJFSKySLRFh+bNIbV4GNY/Ppq+s5GQBGC9MuqtNN9S0xIw4EHHs/S9QYJRV4zkZXJc
+	JMyCDWYkMiIAStyYSaBmXBuzrCe6k2dhvpQqYfZGE0gUkT+qd3Zjfx1C66mAiHnyBGuSM/NfgdQ
+	AdOZFYayXlPIyczWfDaliDXpMTMbr9e8w9BN+EenFKCZt+jDRabePtW47syUVQ/+VBIEH9EBQYU
+	LhOQN4yAHq9jLy1L0uTw+Awj+PP6NLDrWQgxiU0sqbthc09x35cXC9HJFTXJYU9txlfrihfzO+l
+	Huzga1wRQhF3jRZ7sVy3YJy7Ie2NXVLSlgZyWQBVFauyIJakg6GSJVBeblLIMQxqVyQbtCDn5i7
+	9wodYeVED+FNH947Dut4bP7+7NDOK/FrXYlvtgHIVPjQKWW31bLRV1WMZMB1ymLm2CzW5T8qGzF
+	svksCUJl5LyfRHVaDUa7fdn7M=
+X-Received: by 2002:a05:7022:5f18:b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1b55687ea53mr34533602c88.10.1796258715635;
+        Wed, 02 Dec 2026 16:45:15 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm110860772eec.20.2026.12.02.16.45.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 16:45:15 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	egc112@msn.com,
+	Rosen Penev <rosenp@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] nvmem: brcm_nvram: don't cut NVRAM data shorter than its header length
+Date: Wed,  2 Dec 2026 16:45:13 -0800
+Message-ID: <20261203004513.109717-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,79 +97,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-1-e2fe4cbce19d@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 01:44:58PM +0530, Giri Prasad Goriparthi wrote:
-> The UFS clock frequency and gear speed do not necessarily have a strict
-> one-to-one correspondence on all platforms. Introduce a device tree
-> based configuration interface that allows specifying the HS gear
-> speed for each supported operating frequency via the "opp-level"
-> property in the OPP table. When this property is not configured, the
-> driver falls back to the default frequency-to-gear mapping table.
-> 
-> Signed-off-by: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+brcm_nvram_copy_data() sizes the data by stripping trailing bytes that
+equal the last byte of the region. NVRAM content itself ends with NUL
+bytes, so when the region is padded with 0x00 instead of erased 0xff,
+the loop also strips the end of the content. Since
+commit a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
+the header length is checked against that size, and such NVRAM is now
+rejected. On an ASUS RT-N16, whose CFE pads NVRAM with zeros:
 
-s-o-b chain doesn't match authorship.
+  brcm_nvram 1dff8000.nvram: NVRAM length (2600) exceeds data size (2596)
 
-Regards,
-Bjorn
+Extend the data to the length in the header when that fits in the
+mapped region. The buffer still covers every byte the parser reads,
+so the out-of-bounds protection is kept.
 
-> Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
-> Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-> ---
->  drivers/ufs/host/ufs-qcom.c | 24 ++++++++++++++++++++++--
->  1 file changed, 22 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c2..cc6380ebb145 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -2506,7 +2506,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
->  	bool found = false;
->  
->  	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
-> -	if (IS_ERR(opp)) {
-> +	if (IS_ERR_OR_NULL(opp)) {
->  		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq);
->  		return 0;
->  	}
-> @@ -2535,12 +2535,32 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
->  
->  static u32 ufs_qcom_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
->  {
-> -	u32 gear = UFS_HS_DONT_CHANGE;
->  	unsigned long unipro_freq;
-> +	struct dev_pm_opp *opp;
-> +	u32 gear = UFS_HS_DONT_CHANGE;
->  
->  	if (!hba->use_pm_opp)
->  		return gear;
->  
-> +	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
-> +	if (IS_ERR_OR_NULL(opp)) {
-> +		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq);
-> +		return gear;
-> +	}
-> +
-> +	/* Get HS gear speed from 'opp-level' */
-> +	gear = dev_pm_opp_get_level(opp);
-> +	dev_pm_opp_put(opp);
-> +
-> +	/*
-> +	 * If opp-level is not configured in DT or the specified gear exceeds
-> +	 * the max supported gear, fall back to the frequency-to-gear table.
-> +	 */
-> +	if (gear != OPP_LEVEL_UNSET && gear <= hba->max_pwr_info.info.gear_rx)
-> +		return gear;
-> +
-> +	gear = UFS_HS_DONT_CHANGE;
-> +
->  	unipro_freq = ufs_qcom_opp_freq_to_clk_freq(hba, freq, "core_clk_unipro");
->  	switch (unipro_freq) {
->  	case 403000000:
-> 
-> -- 
-> 2.43.0
-> 
+Fixes: a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ v3: add Cc: stable@vger.kernel.org
+ v2: remove Assisted-By tag
+ drivers/nvmem/brcm_nvram.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/nvmem/brcm_nvram.c b/drivers/nvmem/brcm_nvram.c
+index 1935fe64e7ae..e0ed18890f83 100644
+--- a/drivers/nvmem/brcm_nvram.c
++++ b/drivers/nvmem/brcm_nvram.c
+@@ -66,8 +66,10 @@ static int brcm_nvram_read(void *context, unsigned int offset, void *val,
+ 
+ static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device *pdev)
+ {
++	struct brcm_nvram_header header;
+ 	struct resource *res;
+ 	void __iomem *base;
++	size_t len;
+ 
+ 	base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 	if (IS_ERR(base))
+@@ -89,6 +91,16 @@ static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * NVRAM content ends with NUL bytes, so when the padding is 0x00 (as
++	 * written by CFE) the loop above also strips the end of the content.
++	 * Don't cut the data shorter than the length in its header.
++	 */
++	memcpy_fromio(&header, base, sizeof(header));
++	len = le32_to_cpu(header.len);
++	if (len > priv->data_len && len <= priv->nvmem_size)
++		priv->data_len = len;
++
+ 	priv->data = devm_kzalloc(priv->dev, priv->data_len, GFP_KERNEL);
+ 	if (!priv->data)
+ 		return -ENOMEM;
+-- 
+2.56.1
+
