@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386777;
-	b=R7tDloNUVChtkAOm8W7481XjpPaoWTkN6PAXnhU97Vx6uYD183fQQNzgkObeCKbmfPtW
-	 CK1Onm8ThKhpQLS2pn/RQOHhDUXipBPOtRrOWvgTikLe39C8IGBRVnD1HDVOsVixFe2cA
-	 dv6VeZ7V0uTWJ5vdzzhaIw7y63VUeX0AZIpqhAbXRbSZu7cQmloNUc+w5Y/5cC66DcOrG
-	 Yk2CZesQGPafFsb/XXBSZvvV4uEomvQlvbx4+VoZI1jU0SsZ63W7mgp+pVwainGNGismk
-	 zRrMQeYA78ttlI9zwxazNiWS1c9HWmoaedVG+zHiVO/RqVjY/YnCnqWA1rZlObh6oJQ==
+	t=1796386830;
+	b=yetWzJ2oVgx8681y3bq2zK5J5pvpcEw67CRUOSUFlWOJyQMlSBMaklR4dpFA3gAMXe7E
+	 FY80pow/Ix6XmsY3eOxqbTr2Lb//5QNInUVT0sigFkxkK53vWRJJAz1jiFVsXEMvRPA75
+	 LvZ5hwnBEiKfcP5REJivn1XdGtUVoSKQqcU78nqpp9KD3pK9Fr9T303+j9Zoe5purc1Ei
+	 Z4aYQnBQOzedOUhDDbAedARENIaX8zz+9PuqucO6VOv0izQK6XtMjCXqOqDUVj5uCJL/Y
+	 MY6gjwlhOYybxFmYipxoNwWn3tp0bXAd21qhyIOCC9V+vXk+1f2+Mjt5So1ou+TYThg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386777;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ND9Jv1IhAoCBs/hP+2DLSosJeDqzNZgJdC2A9UNDHT0=;
-	b=reV68YMzrONmFdp2E8xsNpod8UEV4pDXrwsQPJlo3n+C92pR+/T/4mQmfjhGOlCXopze
-	 ucrDISF4eYWfkteEs9u+fK9u8Uc16VLB06TjwMx7RXEHw3VWXPFOalqi9F5LGlwGpmoTr
-	 jftkrkooI/ZtpLykddvVZvO8MqHcRPZVPp1dPm6Z4+4mDlCyYihtu3ES0H9i5OeHRcnMn
-	 bdp61qjh3PEF/sNKIVZA7c7B+Ml6uOpMVBjuEIxEmg/s3+QZi35xU3Ir8VWEdZzATQJm1
-	 bfo51lCCpIX1szi8r0XtDLMrxf1NVGYN056SZcoFpfgG96fuhc3yiiZrnW2sUgn67ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386830;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=;
+	b=Hm/PPfvwC4VD61tv06yZJNDEU179FsKQ0EV4vCs4mQLY7uhwrQ1kFMalQL0FfVPx8/Ml
+	 wIFdkUIeiPFV5CCY2PQEGdNQoF2g483ltXqAxbs+7A2gKeAO1LAKjFjLLZowRCIxv4zBN
+	 8beQIrXp9LkPSuWfsREX/HvxH7tsI7Jdt6rGiEtMigYib0rjGkuqs4Lp2vH7u9Vmc/T/k
+	 LLXwgLj3DyuDEVTgyhfa2WovSv7rEs6PHDAn09p/AsvtsQ++5SJQx70FOMTLWMsSkuYfR
+	 GWoxGLhkrBpB7SnwkVe6sV391xfV8gmdS5aTkS9mIN+1BujOcRtF6UWlmJoxnQsHaog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AZHyIt90;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GSgEoSrq;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESbj7kV6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8412F606A32F;
-	Fri,  4 Dec 2026 12:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8412F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC2E606A322;
+	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AZHyIt90;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GSgEoSrq
-Date: Fri, 4 Dec 2026 13:19:31 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796386773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ND9Jv1IhAoCBs/hP+2DLSosJeDqzNZgJdC2A9UNDHT0=;
-	b=AZHyIt90xOViCQQ3K89yu4cum096SYEWgmbJrHHPnOkXAhz13s0alEihfR92l5IeT9x8UV
-	1DHsI2R2kZZh05MZTdb2a2Zg3SKhgIJNrwAXXwuOVB0K3JXsfBfBZlqcopPJ7EdIM3awss
-	1isaYuaBGCkqVcNB4V2MVTJNV6YrtBD3ribCpwDjDn5zcCriOwDlLvVa3PoV4eAmu5bmWI
-	3xHsbxOjJt8QRUBBBIgJGNbCkDI1IqIQG/T9biIHtxHPRrxzRBkf1c1xquyNt7ftnq6AXT
-	+ip/Vebba81/0yhxREJAcSVCwAU/6rWLgwOf74IrOPvnsqYpWwl2rbg7VeAbhA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796386773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ND9Jv1IhAoCBs/hP+2DLSosJeDqzNZgJdC2A9UNDHT0=;
-	b=GSgEoSrqGVtfYf/2e19j7YXMloObKrNLA4TnJgh3nLvTmq5C/DNjVAbzBeM51aazjb5aGw
-	xrBffiht4weZ23CQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: luca abeni <luca.abeni@santannapisa.it>
-Cc: Yuri Andriaccio <yurand2000@gmail.com>, Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>, Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>
-Subject: Re: [RFC PATCH v7 06/29] sched/rt: Disable RT_GROUP_SCHED
-Message-ID: <20261204121931.USF6yN22@linutronix.de>
-References: <20261109163616.195264-1-yurand2000@gmail.com>
- <20261109163616.195264-7-yurand2000@gmail.com>
- <20261204102641.fTr_vKKg@linutronix.de>
- <20261204124609.1c423198@linux.fritz.box>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESbj7kV6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76191F000CE;
+	Fri,  4 Dec 2026 12:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386829;
+	bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ESbj7kV675TxKduaazMubeEhx1DhIDgoXfXMDDS1+oXJndHV4uE038n4aH04Zhs5C
+	 ifDhq4nqbxjKjZjo9E/RJuBREQ/IBVa95AaEIukcOGE9+ju1cYk7bZr53rNMjSpQSE
+	 B4FK2OKvwU1tqvAN9OGXu3HPDKccqNTkCveh/oP5DSQvFxHCHmcq2kLtzJNhUVja/e
+	 BDLl2b4lPMBmm1oP1nm1F0vgE0JnnxkmRahM9WEJCzwfU6BC8bAeZdRPf/7Xab5fCI
+	 a7HGX3olI8tr7+qB3442/qXnusXwGh+wY9hroTDX11Y2/huN8ELQpqKFIzbhTwTTrW
+	 S0y9q2Z1iSjpg==
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Anton Vorontsov <avorontsov@ru.mvista.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Boris Brezillon <bbrezillon@kernel.org>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Chris Boot <bootc@bootc.net>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Dhruva Gole <d-gole@ti.com>, Felix Gu <ustc.gu@gmail.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Foon Tan <lftan@altera.com>, Frieder Schrempf <frieder.schrempf@kontron.de>, 
+ Gabor Juhos <juhosg@openwrt.org>, 
+ Giulio Benetti <giulio.benetti@benettiengineering.com>, 
+ Graham Moore <grmoore@opensource.altera.com>, 
+ Grant Likely <grant.likely@secretlab.ca>, Han Xu <han.xu@nxp.com>, 
+ imx@lists.linux.dev, Jayshri Pawar <jpawar@cadence.com>, 
+ Jisheng Zhang <jszhang@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Johannes Thumshirn <jth@kernel.org>, Konrad Kociolek <konrad@cadence.com>, 
+ Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-rpi-kernel@lists.infradead.org, linux-spi@vger.kernel.org, 
+ Murugan R <vadivel.muruganx.ramuthevar@intel.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, Parshuram Thombare <pthombar@cadence.com>, 
+ Pratyush Yadav <p.yadav@ti.com>, Ray Jui <rjui@broadcom.com>, 
+ Scott Branden <sbranden@broadcom.com>, Suresh Gupta <suresh.gupta@nxp.com>, 
+ Tomoya MORINAGA <tomoya.rohm@gmail.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Witold Sadowski <wsadowski@marvell.com>, 
+ Yogesh Gaur <yogeshnarayan.gaur@nxp.com>
+In-Reply-To: <20261127153158.2969573-1-lee@kernel.org>
+References: <20261127153158.2969573-1-lee@kernel.org>
+Subject: Re: [PATCH v2 00/10] spi: Fix DMA, bounds, clock, and chip-select
+ bugs
+Message-Id: <179632041483.72655.9340505845712827654.b4-ty@b4>
+Date: Thu, 03 Dec 2026 17:53:34 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,65 +85,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204124609.1c423198@linux.fritz.box>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-On 2026-12-04 12:46:09 [+0100], luca abeni wrote:
-> Hi,
+On Fri, 27 Nov 2026 15:31:03 +0000, Lee Jones wrote:
+> spi: Fix DMA, bounds, clock, and chip-select bugs
 > 
-> On Fri, 4 Dec 2026 11:26:41 +0100
-> Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> These issues were reported by Sashiko.
 > 
-> > On 2026-11-09 17:35:52 [+0100], Yuri Andriaccio wrote:
-> > > Disable the old RT_GROUP_SCHED scheduler. Note that this does not
-> > > completely remove all the RT_GROUP_SCHED functionality, just
-> > > unhooks it and removes most of the relevant functions. Some of the
-> > > RT_GROUP_SCHED functions are kept because they will be adapted for
-> > > the HCBS scheduling.  
-> > 
-> > What is not obvious to me, will RT_GROUP_SCHED remain after this
-> > series?
+> This v2 series addresses Theo Lebrun's review feedback on
+> cadence-quadspi (patch 06) and rebases onto spi/for-next.
 > 
-> We started working on this patchset after looking at
-> Documentation/scheduler/sched-rt-group.rst, which mentions deadline
-> scheduling of the real-time control groups (this is what we originally
-> tried to do). So, the plan was to change the RT_GROUP_SCHED
-> implementation, but not the config option, and to stay with a
-> compatible interface.
-> 
-> Later, we were suggested to go v2-only (if I understand well), so the
-> original plan changed but we stayed with the RT_GROUP_SCHED config
-> option. If this approach is wrong, we'll change it.
+> [...]
 
-The old is broken in my opinion. I tried to get rid of it because people
-trying to use it were always complaining it is not working right. It is
-v1 only, too.
-We don't do cgroup-v1 these days and PREEMPT_RT support lacks some of
-v1 as far as I recall. The general advice is to do v2 and don't care
-about v1 since it is legacy anyway.
+Applied to
 
-In 
-   https://lore.kernel.org/all/20261123-sched_dl-v4-0-d523e4d960d3@linutronix.de/
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-I tried to rip it out but then I got yelled at and now I try to mark it
-BROKEN so it can be removed later.
-If this HCBS is a new thing, it might get its own name and there is no
-need to put it in RT_GROUP_SCHED clothes. After a few patches later (in
-this series) a few of those sysfs files were removed. So the interface
-is not the same or missing something.
-I can't tell if an application/ setup using RT_GROUP_SCHED can
-seamlessly switch to this HCBS replacement or not.
+Thanks!
 
-Therefore, if HSBC is just fixing RT_GROUP_SCHED and replacing it piece
-by piece maybe name it as such.
+[01/10] spi: fsl-cpm: Map the zero page's address, not its struct page
+        https://git.kernel.org/broonie/spi/c/52a59f65a90e
+[02/10] spi: bcm2835: Store native chip-select GPIO descriptor per device
+        https://git.kernel.org/broonie/spi/c/f3ca646dc670
+[03/10] spi: ch341: Limit transfers to the hardware packet size
+        https://git.kernel.org/broonie/spi/c/8bde9cf59840
+[04/10] spi: sprd-adi: Do not copy uninitialised data to rx_buf on read failure
+        https://git.kernel.org/broonie/spi/c/f2302b1e9112
+[05/10] spi: topcliff-pch: Advance tx_buf between DMA chunks
+        https://git.kernel.org/broonie/spi/c/0accb66ebf97
+[06/10] spi: cadence-quadspi: Validate num-cs against CQSPI_MAX_CHIPSELECT
+        https://git.kernel.org/broonie/spi/c/c72b22856d2a
+[07/10] spi: cadence-xspi: Zero the tail word in m_iowriteq()
+        https://git.kernel.org/broonie/spi/c/706029b34742
+[08/10] spi: fsl-qspi: Propagate clock errors from fsl_qspi_select_mem()
+        https://git.kernel.org/broonie/spi/c/9d00ac50ec8c
+[09/10] spi: cadence-xspi: Advance tx pointer between Marvell b0 chunks
+        https://git.kernel.org/broonie/spi/c/59c0deee0a5c
+[10/10] spi: cadence-xspi: Skip tail read for qword-aligned Marvell b0 receives
+        https://git.kernel.org/broonie/spi/c/a43aa75bda32
 
-Also as part of my series (referenced above) I was going to move the
-global DL config out of /proc and so uncouple it from RT throttling what
-it once was (which is now limited to RT-GROUPs).
-But if you have some global knobs that you would like to have I would
-suggest to have it sysfs and part of stable ABI and identified as such.
-So that it is more or less obvious that it is a new thing maybe with
-new/ different global switches if any at all.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Sebastian
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
