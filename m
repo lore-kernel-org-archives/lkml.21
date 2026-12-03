@@ -1,84 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296799;
-	b=5H/1D34eHhabTSuZD2J74vJrvWHJ+2BoE+M6Kvz9lr10hRD2LL41zBeC1eFqy6C3q6wi
-	 PGwbnSGh36Y3HUdIqzbEgNBo0b8NhXJdxIjfyKW9HJYa0FCUFZWBh1BmpNoUVCqcCYcqw
-	 EZQqgZMESzgr+dQ95vywNsmSq2iWt9RRJsUTzSJtdXueRhwkmwGscWXHX8wnmI7MDYuzz
-	 WrTZoP13jrV7t1V+jfLVxYc07/czWPsz8tO8c4fqvxYtHu6Ke+nIEydZVHk9gIQywi08U
-	 zWJQs57+1eMjZUQqpTP7RcoNFdIzPXcvLo/+o3ViD5QDCCUiv8tkJX4ZGQFGyh7m8XA==
+	t=1796296949;
+	b=T1xurfnS/bbVUL6UC6juOlaQ3lssmaejoRwSBSWfu+7yRqjo5YzZm1tJ7h0VffqXvetV
+	 mQyChYjmY//+RTSA4ix+7vgniVsBl/gNqtkJ1HfibbGp1H5EtQluPx4ElFGih3X5GTXW0
+	 AdFOy98df5ou17d3oWCt37QpR6j5sSWYAlzAf1u4ABRvVI2p7pqiuOBL8wZNlm1LftbqX
+	 GXRSlaCAUjOqhjktP0lOF/NArNikFfsEtcdYJ01BukrmXFmgpToxsl9j3EC5Sp+YEHHrV
+	 2ddn518klw4jwC6lYT+Gb6l6o3d9Wp92LnwW8tpALF4PJBZ4BQaA+j0ydzmOJmRH5Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296799;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=nCq6HCEaOmwacUpKQzAVNmGJH/V0oTLZXvt0XRNIfqU=;
-	b=MDo0NMVKUjPof31ztYUmPkncaiQBMgpFSjtk1NlvSwB02Nl0vbyahRTm7P7wdftcxzyD
-	 YT5HD5lPfnGJCGUOWJ6OJuizKOcTIDatdZjA8uLF+I9wKo+/wY0RE/JQ3aGgkBtXbIdzy
-	 2lYbZ3ALmLPGM/AFPhiHBSXed5r/CypocyGZwBWSHvjcV8HNZbNWOfF4Xy8bsKp8ZgKBw
-	 KIx7j5YKF5Lv7EhW7NugqNFpFq7jmlML4SQ5BJEf2PgDprfZrQy9m+2SGRYLKeemZyfRY
-	 EpF3QRcMN8R2IU+/Zbqqrz9PR+efYhq11fG+07eZezTULG87hEn7kF+VbwwpwJ/iQaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296949;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=WZqvaoQ8RmgTGDGMN53OxKBt8GJZhs0bRpoBH8YXaJA=;
+	b=JPNTRhicWWSCdnOwfIWKVhDrMmncQzVAsb1anvW4f+LPFkO0ZLDmO4by2yvCrBJ48l/G
+	 a69j3OveVc7EBvLcXQdahdfPBcAGoDsvsX4LilXmGl6zBOq4jy3vW1vAamyFTVTf+6bbJ
+	 RUBoy39473mLf08Qgyw7sdpa9gTyrWLKWKsfrhC0EPdYVVC+WLZgASpgqM+TMrHUVob2U
+	 V4i5c8JBxkZ+WLYCJfGwZFz0pW1Px6wbxm2j8wzZupEFIZzQqXz/5WJEsR74W5WsD/gO+
+	 lPlz/ZPf/di7awGxTbkG9R3lq36T7fwcu12f07j3Ds59Qm1Y5jcDYZMFvBa3qeH6Yvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="g0Ok9lY/";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfjOMEU+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC4A606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:19:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC4A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF9B606A322;
+	Thu,  3 Dec 2026 11:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g0Ok9lY/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796296796;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nCq6HCEaOmwacUpKQzAVNmGJH/V0oTLZXvt0XRNIfqU=;
-	b=g0Ok9lY/dH/bO6jwSvKGJi+/zQazGUQcWIFhFuWx6PY81nxHFrPjme1ubiKOSkKoepwHCX
-	Qw6hZ0F7WpyzwO6nTMxjGRfW5xJPV1AFx2rZ0PgnHM5sGPARkQMx2baOVsQmvzrkzLdwA5
-	0EmQ5KKtXDMH4+hT4t9OHHab9I3TbSc=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-668-oLg0G41xOYOx45l4NBed3w-1; Thu,
- 3 Dec 2026 11:19:53 +0000
-X-MC-Unique: oLg0G41xOYOx45l4NBed3w-1
-X-Mimecast-MFC-AGG-ID: oLg0G41xOYOx45l4NBed3w_1796296791
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DF7AF19055CB;
-	Thu,  3 Dec 2026 11:19:50 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 06BEC1809B45;
-	Thu,  3 Dec 2026 11:19:46 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Thu,  3 Dec 2026 12:19:50 +0100 (CET)
-Date: Thu, 3 Dec 2026 12:19:45 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH 1/2] uprobes: Add missing read memory barrier in
- prepare_uprobe()
-Message-ID: <axFQUZnsv6VDEjBJ@redhat.com>
-References: <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
- <179629193610.2709886.11297976479121076597.stgit@mhiramat.c.googlers.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfjOMEU+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABE21F000C1;
+	Thu,  3 Dec 2026 11:22:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296949;
+	bh=WZqvaoQ8RmgTGDGMN53OxKBt8GJZhs0bRpoBH8YXaJA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=mfjOMEU+NwlG9jVajHRfCf6Xf2PxpQcDsFAYlPWyxEB0bWgzkGYAh5uNBtEtPgagd
+	 +bGsTOq/lj5+aJSsl/CYh01lBDXp92AS6yiJQQnQroQAAMmJ1Z4OlZ8077ceIG9SLI
+	 03p/S6P91tZYIqaPvoUMbJP/V8DiZ3uSw2MaEU/WrhuN9NhWiafb1CMhPGeGKMZuYQ
+	 2ZDufpEeu40njykyUZSDA750JBxbK4ldLGcYURgKqtE3hG+eOK0tkVG4O7lCXwBzgq
+	 X14Mlgy3OHUboSWLqz3iLhNphYAap9T88FAL6J6HQatXH5ajtWKFocxMSYS6kCJ9IX
+	 yZOUO1sNDbXdw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Jelly Jia <Jelly.Jia@cixtech.com>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
+ sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ joakim.zhang@cixtech.com, radu@rendec.net
+Subject: Re: [PATCH v5 2/6] irqchip: Add the Sky1 AUDSS auxiliary interrupt
+ controller
+In-Reply-To: <87h5guoey9.ffs@fw13>
+References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
+ <20261120053529.371923-3-Jelly.Jia@cixtech.com> <87ecc0q2im.ffs@fw13>
+ <axAQ8Yw7TW0U7p9r@ubuntu> <87h5guoey9.ffs@fw13>
+Date: Thu, 03 Dec 2026 12:22:25 +0100
+Message-ID: <87bj72obgu.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,47 +65,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179629193610.2709886.11297976479121076597.stgit@mhiramat.c.googlers.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain
 
-On 12/03, Masami Hiramatsu (Google) wrote:
+On Thu, Dec 03 2026 at 11:07, Thomas Gleixner wrote:
+> On Wed, Dec 02 2026 at 20:37, Jelly Jia wrote:
+>>>> +static int sky1_audss_irq_request_resources(struct irq_data *d)
+>>>> +{
+>>>> +	return try_module_get(THIS_MODULE) ? 0 : -ENODEV;
+>>>> +}
+>>>> +
+>>>> +static void sky1_audss_irq_release_resources(struct irq_data *d)
+>>>> +{
+>>>> +	module_put(THIS_MODULE);
+>>>> +}
+>>>
+>>> What's the point of this exercise?
+>>
+>> These callbacks pin the IRQ driver module while a child IRQ is
+>> requested, preventing the provider from being unloaded while a DMA
+>> consumer still owns an IRQ. Runtime PM references do not pin the module.
+>> This follows the same pattern as irq-pruss-intc.c.
 >
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -1101,8 +1101,17 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
->  {
->  	int ret = 0;
->  
-> -	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
-> +	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags)) {
-> +		/*
-> +		 * Pairs with the smp_wmb() below.
-> +		 *
-> +		 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
-> +		 * we must also see the stores to &uprobe->arch performed by
-> +		 * prepare_uprobe().
-> +		 */
-> +		smp_rmb();
->  		return ret;
-> +	}
->  
->  	/* TODO: move this into _register, until then we abuse this sem. */
->  	down_write(&uprobe->consumer_rwsem);
-> @@ -1121,7 +1130,8 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
->  	if (ret)
->  		goto out;
->  
-> -	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
-> +	/* Pairs with the smp_rmb() in prepare_uprobe() and handle_swbp() */
-> +	smp_wmb();
->  	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
+> Ok. I wonder if this should be made generic as that's a general life
+> time problem for all modular interrupt chip drivers. Let me think about
+> it.
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+It's worse. module_get() on interrupt request is not sufficient because
+there still might be an interrupt mapped, even if not requested.
 
-But I guess we could use test_bit_acquire(UPROBE_COPY_INSN) and
-smp_mb__before_atomic() before set_bit(UPROBE_COPY_INSN) ?
+But that's not a driver level problem. This needs to be addressed in the
+generic infrastructure.
 
-Oleg.
+Thanks,
+
+        tglx
+
+   
+
+
+
+
+
+
 
