@@ -1,47 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282177;
-	b=WBIG6S30qQiLFTw//gr/beo+Nj52dyHCMds0ocpxTHKpIJaMhPnQv/3bhPvFpg/4UmUc
-	 PD8ExL6yvKPaMhbiChkNfhiCz96t7pL6cJ2vWN6xIfxkl63BgNusMy5K/C+g8P73A0KmX
-	 KXuSDDUAdv6fsStN6m+Y0id4hASninha+pmi9CgclpUib2+cgGgAf7n7MhLyceTWa8ZQB
-	 0Gv/1lz3x81eSON1B98HKMhn5aZWffSXjXJzRaSL1dcWeSvR6RNhXTK9ZmtAF2E2MaY2C
-	 LQvPkg1Qx+x4NXz6DRjpbnswowK+cKm3jQtRkY0DMJKig7CdiBMfpU5feLkcNy5ae0g==
+	t=1796282231;
+	b=gaa2xM8h9WwKl1lGLIC9UfsfoSxGAmFi+eFo43Op3Y1UTHozWnqWIlN12QjikpdminGM
+	 WikkE79HmGyaIdV9NnkAglXS0lpZF+R+4M3JbV5vAGXuM5Mwvc3m170cVuic+i4awejkg
+	 ndLnl+1eZFaEENIaij6FatpU7B8z2W8K6ixTJD8wxF+79EwbbfcGvTTZgLP0PwdNp9Gc9
+	 t+G0oY5qQXSJlsWXOzi2xAsEFNQg/OFeGhKtPWyduOisOEpWMdtcp/di6IlONaWUkyYn7
+	 ltwhn3lnK+AT/F8ffyEfqIIXnHS1Sy48C5lU2fmzYsWEI4syaKbbgKqDGOsgf5+lVyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282177;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=FU3ZyNaa/gYblHKHpB887r581w1jVK3BaVGrYxypGSc=;
-	b=jk+j+hMNsESUvwOv2RScQc1uw3+Hkms9IPfpFjkAfkIU/h92hzpXX61504yby5J83vI9
-	 dWpBnphrq7+gmZV2sgPk9mm0vbX6VuS1n0+/ZXUx9vgzBxNeRLnevqh2BJS/Xeo2BM/rm
-	 FuPIaxvf4kEpv1GVRYoZivxOdDko++3DSNNcGsmBa66dFxU/Yjt5xDcStyNw0fpkg7D5I
-	 mVLOVU05+WAhJUHEOA40Tri81/n4jWK9kA8XCHKqAcz/udfGG1M/8FNEmOE9pSQcnzzJM
-	 eiq4K74tSK/XILFU0pM50ojTjVeqKQJEid+leesCp5r0inXuTxLamxgPLWi66XMU14g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282231;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=NM2Zryh3PALD/66GQHF43I1usHOynftsFqdUhkYO82E=;
+	b=zk8QNkZ7lfHam3tCFnAPHFPZJHkSidqUA/DlJyoQurlniYvkOfC9L+Bp/KsxtXrIftWj
+	 dhrMOqpV63JBOM1zNaLuNaTrEfS1VFjh6+Z2A+MmLKt8l200lgCeHhA1r4tuaohDT0y+D
+	 QHZwRgNiLry3dSAgL3sMgZs67ap5ojSXk0MNasfWw2B2K8PCrDVPR/SV22PGldic1bB5c
+	 L4KZ5nPpNRrPGi1ftyRgps8nl1zCp/IVNnEhRlK3FOEzW5zvA+vZ13/ZUsFC+AIgcIwEu
+	 jpmnq1/85v5Tzo7KcENt3nrAK8W1BnvN/aOksG4D3PvX50w4RJVL8yfhdq6Gjjqidvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=GVOu0UmW;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE3C606A322;
-	Thu,  3 Dec 2026 07:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE3C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jg5WW3z5gz1c0jH;
-	Thu,  3 Dec 2026 15:15:51 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.252])
-	by mail.maildlp.com (Postfix) with ESMTP id 9E1C04057A;
-	Thu,  3 Dec 2026 15:16:10 +0800 (CST)
-Received: from [10.67.111.192] (unknown [10.67.111.192])
-	by APP3 (Coremail) with UTF8SMTPA id _Ch0CgAXGfw5FxFrCUGtGg--.38285S2;
-	Thu, 03 Dec 2026 15:16:10 +0800 (CST)
-Message-ID: <fb6bb430-d180-483e-903f-c17b6c943f4c@huaweicloud.com>
-Date: Thu, 3 Dec 2026 15:16:09 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCEC606A333;
+	Thu,  3 Dec 2026 07:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BCEC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=GVOu0UmW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=NM2Zryh3PALD/66GQHF43I1usHOynftsFqdUhkYO82E=; b=GVOu0U
+	mWEtoDa2EE/GrrXHcHss3MavqtoN8MZC8O7xQWRDLwANl6cfC+X5m+mZmOOHWKCi5HL5dBAATMtnv
+	fGz064MOM8BxhNpaiYBNd8ReuhUb/AOekWK287dGgjicVrgfXxDRBQYhHT22PnEV23ln9lfpO7/fy
+	9ARETujFd93/MSaQzWXEVOVJCsOD13pISCOCdXtHlwnZVPXTDbr+WzFfC5njHqxts/u0E1j+POiTr
+	qWHgUkUQcGa7IvVdekjfH4E5cZ1MSeitGgqqCnMhW4jUttkg+PX33w9sX6ceIuhx3OLm0FksXKK4g
+	pmgv78R9q1+pPEIKg4J9i8FUDE/g==;
+Received: from sslproxy03.your-server.de ([88.198.220.132])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xZ140-000MaB-0Q;
+	Thu, 03 Dec 2026 08:17:08 +0100
+Received: from [192.168.0.32] (helo=mail.your-server.de)
+	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xZ13z-0004Mn-2U;
+	Thu, 03 Dec 2026 08:17:07 +0100
+Date: Thu, 03 Dec 2026 08:17:07 +0100
+Message-ID: <20261203081707.Horde.kpomd6gVJ8wKf4Kicv7dsLk@mail.your-server.de>
+From: martin@rfdeck.de
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>, Ahmet Zeren <niko3x@proton.me>,
+ linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
+ and NO_ACK of injected frames
+References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
+ <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
+ <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
+ <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
+ <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
+ <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
+ <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
+ <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
+ <20261202200421.Horde.qgST9rORkW577-FQM0YuRZU@mail.your-server.de>
+ <20261202212750.Horde.Y9AXbHEnXePXJuB4_DIASOE@mail.your-server.de>
+ <52345f86b4e14594af9ff37d11c748da@realtek.com>
+In-Reply-To: <52345f86b4e14594af9ff37d11c748da@realtek.com>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,54 +87,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/3] bpf: Move bpf_arch_text_invalidate() out of
- pack_mutex
-Content-Language: en-US
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>
-References: <cover.1796223449.git.xukuohai@huawei.com>
- <8eca5da12269d64986653a069f02f07fc15720eb.1796223449.git.xukuohai@huawei.com>
- <DNAS9J70GX93.1CVY6I5L2V9I2@gmail.com>
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-In-Reply-To: <DNAS9J70GX93.1CVY6I5L2V9I2@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_Ch0CgAXGfw5FxFrCUGtGg--.38285S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7kC6x804xWl14x267AKxVW8JVW5JwAF
-	c2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII
-	0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xv
-	wVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7
-	xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY
-	04v7MxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v26r1q6r43MxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
-	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
-	sGvfC2KfnxnUUI43ZEXa7IU1zuWJUUUUU==
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
+Content-Disposition: inline
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28199/Wed Dec  2 07:27:10 2026)
 
-On 12/3/2026 11:38 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 07:13 AM Xu Kuohai <xukuohai@huaweicloud.com> wrote:
->>   	if (WARN_ONCE(!pack, "bpf_prog_pack bug\n"))
->>   		goto out;
->> +	mutex_unlock(&pack_mutex);
-> 
->> +	mutex_lock(&pack_mutex);
-> 
-> can we invalidate before the first mutex_lock() ?
-> Then a free takes pack_mutex once.
-> Puranjay posted the same fix in that form, but it slipped through the cracks :(
-> https://lore.kernel.org/bpf/20261103142856.463063-3-puranjay@kernel.org/
+Ping-Ke Shih <pkshih@realtek.com> wrote:
+> Will it be similar to no chanctx case of rtw89 commit below?
+> e07c9af7bbc8 ("wifi: rtw89: restore channel when leaving idle on  
+> non-chanctx devices")
 
-Yes, that's much cleaner. I will pick up Puranjay's patch in v2.
+Yes, it is the same problem, and the same fix works for rtw88. After
+the second drv_start, the first drv_config has a mask of 0xffffff9d:
+IDLE (0x100) and MONITOR (0x08) are set, CHANNEL (0x40) is not. With
+the rtw89 check added to rtw_ops_config() (stock mac80211, Ubuntu
+7.0.0-43):
+
+	if (changed & IEEE80211_CONF_CHANGE_IDLE &&
+	    changed & IEEE80211_CONF_CHANGE_MONITOR &&
+	    !(hw->conf.flags & IEEE80211_CONF_IDLE) &&
+	    hw->conf.flags & IEEE80211_CONF_MONITOR)
+		changed |= IEEE80211_CONF_CHANGE_CHANNEL;
+
+the second setup on the same frequency works on both adapters:
+- The RTL8814AU receives about 1160 beacons in 30 s, the same as on
+   the first setup (0 without the change).
+- Both the RTL8814AU and the RTL8812AU inject 50 of 50 frames again.
+- The RFE pinmux and REG_CCK_CHECK values match the first setup.
+
+It also covers the other ways to set up the interface a second time:
+- deleting and re-adding the monitor interface;
+- down/up without changing the interface type;
+- restarting Kismet, which re-creates its monitor interface.
+
+Luka's mac80211 change (CHANGE_CHANNEL at the end of the
+emulate_chanctx block in ieee80211_hw_conf_init()) fixes it too, with
+stock rtw88. I will send those results in the report thread.
+
+So there are three working options: rtw_set_channel() in
+rtw_ops_start(), the rtw89-style check in rtw_ops_config(), or the
+mac80211 change. Which one would you prefer? If it is one of the rtw88
+ones, I can send a proper patch.
+
+Martin
 
