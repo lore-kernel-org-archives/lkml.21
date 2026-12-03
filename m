@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321441;
-	b=gLZCghuFh503fdmqwctH4kHoFyWOc3fbL4h1Avar/lpRz1RfJO0xPZkm5bi4SDcd3aAG
-	 TYtKQDPpi3tfBE+d5Nt0twusyeIoEgE340Ca8H0XAty4Tm3E3ENlvsKgdq29zQoQOiLju
-	 52FpuF9OTF4IWgyyHEO+k3V3LtAWEGOGcTT8SBEXqHwVMOhd0nV4zZVlQez1/GWq3zDgr
-	 Kc12trP1OMItSrulU3k0GgZ6ML3SfabV3J4vgOGe+4ZRNoH1xofOzZ5iMbhDP0qQIOVpI
-	 RB5j55yR4dExrOL3UlqECimsuqxGQBABd+1oDabAsxRxfOuUTE6dhOBkBcAqxO6Knhg==
+	t=1796321503;
+	b=J6jtVfzGJoc84N/G8CM7wkttaDcloUPr9LC+AtMLusPuApkr4SR49WH2Onbjr3W95H4t
+	 EuzHNFXU41bHKMzMaxFcchOi4nPNOFN7EADpjhmuDk6ph3e+8vzVZmVUlt8KKdpfxuYJP
+	 LGiaDkNyFWFpuMu7kZEhYNo7moQ+7m0/5a16o4EWwfv6T0r2LoLB0iR+qmZsx0nlHJKAM
+	 zGTg3MiIxvCgwlPGwkhjZvykY85MIfE7GbNibr0oLovVLiKmiaRY72W/+90qXeHAmLZ0I
+	 CaCx3+qlQ+5D+SxF3oRG6vYjaSuHI26S5efOWYRmLCKmabKk2yd0MEYXLU9Yb4CBuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321503;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qpDUTaaQKDzgM7/DjtF9xv7ZB5jwQ6/rr+/NXaITkoI=;
-	b=Wqe13JrnCg67Yap0f/HpflITBIYhbBvwnSVB0PdLrk+GWT9bZkctVwx8PR9oYpnIY5eW
-	 HGwrsQX85HBiBAzDgk5iUkqZ2+IAcSarCMx4/F+h6WAtlsE/AF1+pBuPrj+n2FRJlEnEL
-	 a0dxcT2Xeg2YnynOfve8YYaqvm+qGK/IgST9RfyCUxpU3yE2tgNUoDf6At10vUY/i8SzX
-	 4QNZSjzwkKWto9vWOncr7Y536fLZhmJszNJP8ocWhxXpedPjghBKE+eUh53khwmBioKWB
-	 bkgpC5s243sj9CyHjROyekfLaiOv43vPZVqkGqD38yUMfgDf8d0gLSR9Jiq8gp2FUlg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=D6HX7hcBzGg8lNT92wfwkQoPti1WWhPyjlWz81oIyt8=;
+	b=eTXwCaIVdSszTg2BwQgZsA/IZ3w/Xp0zf123ThiLzW54bIV0RwnT7kicKh+bDOzVU0ey
+	 +nfPW7U0fmbdJIR7GajghOwhfm2/+imO2m/EuJShGTPpCFsTrMB5QS41eQfLsZqwBe1+f
+	 nOqCXGWn4GC/ah46eRqm0ONIZg9K2GHPsQA4Jp28ATBiZH36qz0I07xcs+Gnkljb24CcI
+	 hciy3qno8Cx03xnybpL5fN8pphL+SpPpgxvCj3YPvCb4PFV541rQL17/OQVETtEQIscFs
+	 s7da6z0LHeaWnPK3bN8ob+IO2UURA8R74sed15eD6CVMaQK2GBf/1VDVfm75002jZyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BF8kHO+6;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dZEAhwLX;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE31606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE31606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8870606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8870606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BF8kHO+6
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so68931c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:10:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dZEAhwLX
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so292645e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:11:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321441; x=1796926241; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qpDUTaaQKDzgM7/DjtF9xv7ZB5jwQ6/rr+/NXaITkoI=;
-        b=BF8kHO+6s18RAzilUMVMMNwb+ChJSE1lP3strcU81fwqUIr88DQzDKc5Y5aos7PLBM
-         MR5eKvFZ6SXZg/Mp9rWUS7nG79wnwH9bvu2xkR5mNiwThRRW2eFxmW2/RyDB0z53tqrN
-         oHSpcbqAdOQpA9fs1v8bzsHUseZYMsXQlltdXiFnjK5ZAB8xTyLwr9aPUnNBgoBNCx2S
-         SnBCF3ZVfLOlFUCGjc8nSDFGDmYBVXZ06qFiVfVwWVvyRzLJ+eIVaIL9mVlOVaEwc5n7
-         qFRU3Hh+m3Arx0jttDy6cuVwAqvsI6NpX1OXuZ39OnoOI35FU9BqOcpy9rJ70PvYUCbk
-         TtfA==
+        d=suse.com; s=google; t=1796321501; x=1796926301; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D6HX7hcBzGg8lNT92wfwkQoPti1WWhPyjlWz81oIyt8=;
+        b=dZEAhwLXC4/mxd7enDe0/whddX0Jm65e2Ajfo4d77ARF4k3zG1uls92vP5XdMudFC5
+         Iq2zaZwbLXrggYG1yfF14hD/rTBfG3aMu0wS7VodCgownCS65sKSrbk9zDSwAqA4lagL
+         quGm7FXs1Li4EWSvcktP1XuTj5jmZxNqcpiq1zT/0jntAtAOSx2BhgsTEusZpxcRlMFn
+         9b1HvH5uY+xvfQdslFi4MoxG+umb974FYFV6i9R7VsLCvqFFswjoEqscSne0vydrM+o0
+         Fft3peKKj/G8w7aOQFxfTqz+8QkGtYd8hm3Vu0pAZQDYC8ZSZcGMrF9Co/T7EKBSCzoI
+         ptSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321441; x=1796926241;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qpDUTaaQKDzgM7/DjtF9xv7ZB5jwQ6/rr+/NXaITkoI=;
-        b=Re9PLga05PnhspFKCJsEkY+7GCXDJRQymeSsDO5wjJFw2qkjj3Hp+ZWb+fHOLI+t4S
-         7SNAwhvbFrEvn8KddxXtGMzFR+i2RPqRFh+dWbxnKLcswvdYz3GV8C7OExsViSIESjhU
-         v0L0b/bKcn2jBZFemqRCwMwxKgH+P0j+ZChB0ETNIUCGZvjtDRcVp45ZSd/wQUcSO3Ce
-         6qCnO0pf8jel6d5XcfQG8eXVWQ0PeIHsJ4+BTHMXy4mythbX5LodUKnJzW54oeWx7+YQ
-         Dj5odgVKAaHdmSiR73IhdUStq8oCM+vkNZuTtth6KXH3JoXKT99Ow+SyQF4n/g8KptGf
-         JQpg==
-X-Forwarded-Encrypted: i=1; AL+hErEgj14u8pZg1FlgBOgtB3SCXKdd4DVMpEqzCs7cEJtX5hO8gyhAH/DD4SsiMpLz5Z7vEfzmef3XPIecx5k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sp5sAXrlChKp3p+W7ZL0ZA06MImKXLUvY6flZtXn/BK73Omy9
-	6SXZRRsDfuBqA1efr+vn6yS0Ohsq1BFD0KUUGslMURCl8jVu/kvRsOUct0DNkw==
-X-Gm-Gg: AZFdTZci47t10c9QzMIpEYnJcyoCeS6V/2ef1nIlK0RUVdKOBd09KdUdtqVTQixU+5E
-	Z9sK5GDofeErp3G1MuBj99e7SHTzSeU/aLaLENIM9vBtXkfMqwl0jApO2TvLn77CIRxaj4/AOm6
-	f8/VlrD6pVpab6ZOGA/RN0abJaboEyqtIQDlOT/WkxfYqu475ftmfXO1m84pMMCIhsKybXoPAZu
-	Rm9SFcuXXk5HkbcVHW8GP2ZDOKEqOo6sQuMz8eza2sFAZYekwO1izz59e1LnbXNIPU9faafK94e
-	AdFd0zqe22RTWwUzRhLza2pfQec7koIQryTlY8EIQbLKpmZLVjJ78LGL/yKvHXSesj0zQz5Ny2C
-	NQIHlVrm709JIcWEE/L9G+bgfsabrgE0L90ACsuCcK/xA38ZrDIHs/A0Me8FDT6b2jsd9zYcL37
-	/v96nCQmxsheoILzKh17gfY1Ys4rAC5S/Yhbmk1EGHT1nz3u1Qd82tSP3D/0Ryyr4BwYkVWK9HT
-	b8jV5boHxhrGSkH87mf7N93cqb+aeN/CTVqqpEs0kuAysoXIf9jlJ8jPe1PzwDkZ21m4E8QoZFJ
-	fHE+Ult/8Nhj2uIOv9fr3aIVBvku9C74VmEO56Zup0Xpbk+nLM8S
-X-Received: by 2002:a05:7022:b181:20b0:1b5:d170:5cb7 with SMTP id a92af1059eb24-1b5d1707ae8mr1554746c88.12.1796321440413;
-        Thu, 03 Dec 2026 10:10:40 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm163419708c88.14.2026.12.03.10.10.37
+        d=1e100.net; s=20260707; t=1796321501; x=1796926301;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D6HX7hcBzGg8lNT92wfwkQoPti1WWhPyjlWz81oIyt8=;
+        b=CvgOOM9aNDcwiFcxoJyU3H8UAZV7/2yRchDCOQifqlhXekZg7iC1Jtbkb7A22FNLO1
+         Vo+Uk1XkBmgC0CB7r2rLgfpeVIJ7Sf3sSDeVIgbV6lUwMM/v2+Jb3c5uUywUak6LvzOy
+         wP5+ENciJJjUeF0gOrDUDXg2Uc3pwZZNScT5LC6UZVbjId4NWwu2cr1mfL2ksWwt3mB6
+         P3gMokusI6ftb/n33KOq3Na2a8PNRwOACCL2LAlCt8N5Ehxpuh4A4qkCrZq2ivYFIGSx
+         mhuxJlG+eejIxYIWM/uheHgTNWyT+nL+68iFXRLZZGvX9BQUgYfN42QaPkoZp5zHs8VN
+         H2Qg==
+X-Forwarded-Encrypted: i=1; AL+hErH3EKqLqJpxcPgyRl8z+NpghQw+fgoHLMD6UhbMVlF54gvX+fw6iwZpJ8vQGxggOLvSj/6gALtDystoOic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WQ3sqwk8PGH63WkkxLQZCgzvjL27v2Vw/eRxf+8UJWujNvrI8
+	e4UQUOkfTJ+AOabcNQyd93HsqOLXbffN+fzUr9BleKEBLRI4jSgfylD7glZlL4aC7NA=
+X-Gm-Gg: AZFdTZduktpYp7+cCGSCEp4nJLIfi+4hI2ZPTt1fOVI9X5pxo1m7njZka902hi3E+5x
+	iYYc8VCzrKuzqgwqDbVfVFsRJXX5TdeljxnLyLX7hxPpG58DEVNtBOFvFTzNDhF4J7Ol+fzCfJt
+	iK22KqQmQa35HzBBTUxOGLx/BS6SKzgNhFM3nnDNzrbj+aFoAnk2a0ZqVO0p+3KlbNs0H2ixKy4
+	r4+87DoDcmNbORyR3G0c+CuFc6V4pi4m7PhSAXBylxYQrjk1wc8WATebbhYjEQQU70O7RNgGqDi
+	dhYAUEexUo3+6X+W7Ntaw7rNOE+DARw0vVfCAEkz0YLRcQWr7cMBRhxH1L+60FngVI6dcsRu/Ri
+	dIltcXZLAnaYTXechV+oKSdkdo4gM7smSRv4dYpFz62kasG9nekXGCwhl6UNWicP5KQUd53AwFU
+	Jp2Mtvw8LWLIk1JQQKgjwZi8hlBqRG5Xfu/vG93ggPZWzh0AUBgxpBPwz2A05dqcHQJ2mKZhB+B
+	wyrBSjpQSZXyrt9ZeUrEI66QqxqocpahgWSVzkQl5Zeo4NKYhhVlvVEmDzL1M1mSzuSLnTd1UAH
+	WAd+DIp4k4AF6jatQhc/3CLrynYPpT1qCaiFS3Wgrw==
+X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr864714485e9.34.1796321501058;
+        Thu, 03 Dec 2026 10:11:41 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba3d3679bsm319539855e9.2.2026.12.03.10.11.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:10:40 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: broonie@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH 0/3] ALSA: hda: Separate codec read status from response
-Date: Thu,  3 Dec 2026 18:10:12 +0000
-Message-ID: <20261203181012.5208-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87zeumtgjw.wl-tiwai@suse.de>
-References: <87zeumtgjw.wl-tiwai@suse.de>
+        Thu, 03 Dec 2026 10:11:40 -0800 (PST)
+Date: Thu, 3 Dec 2026 19:11:39 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from
+ the oom killer
+Message-ID: <axGw2wieU-VXyFdF@tiehlicka>
+References: <20261202095450.296675-10-mhocko@kernel.org>
+ <20261202212147.379270-1-mhocko@kernel.org>
+ <axE2JCDKYtHkXh0r@gremlin>
+ <d67a9553-e1db-47db-b6d2-203617c988cb@paulmck-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,16 +105,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d67a9553-e1db-47db-b6d2-203617c988cb@paulmck-laptop>
 
-Hi Takashi,
+On Thu 03-12-26 09:39:53, Paul E. McKenney wrote:
+[...]
+> > And this is a super sensitive point - will this always result in forward
+> > progress? Could it be significantly delayed?
+> 
+> Normal grace period latencies tend to be in the tens or hundreds of
+> milliseconds.  And RCU CPU stall warnings happen when a given grace period
+> extends for more than 21 *seconds*, so long RCU grace periods can happen.
+> On the other hand, grace periods this long are (and should be) treated
+> as bugs.
 
-Thanks for the feedback.
+Yes, I guess it is expected that this can take a long time. And this
+particular patch adds it to two places: 
+	- exit_mmap for an oom_victim
+	- oom_reaper
 
-Would it be okay if I combine all three patches into a single patch so that the API change and all affected 
-caller updates are included together, ensuring that the commit builds independently?
+The former is dying and if that takes longer while it is guaranteed to
+release its own memory from page tables which are freed through RCU then
+this is good. We do not even need a guarantee of a fwd progress here.
 
-Please let me know if you have any concerns with this approach.
+The latter is more sensitive as it needs the guarantee of fwd progress. 
+Although it doesn't hold any locks explicitly it ensures that the
+currently selected oom victims will be torn down - either through them
+exiting or remotely through the reaper. In either case they are declared
+MMF_OOM_SKIP in the end.
+If that takes longer then still not anything really earth shattering as
+long as this cannot block for unbound amount of time.
 
-Thanks,
-Sreeraj
+> > Are there any lock dependencies that could be problematic?
+> 
+> Given that you are asking this, I am assuming that if this rcu_barrier()
+> gets stuck, reclaim also gets stuck.
+> 
+> You are not allowed to acquire sleeplocks in RCU callback functions,
+> and you are not allowed to hold spinlocks across an rcu_barrier(), so
+> at a high level, no.
+
+Thanks for the confirmation. That was my understanding.
+
+> One theoretical problem would be if RCU allocated
+> memory while doing a grace period, and the call to rcu_barrier() blocked
+> the grace period that its callback functions were in turn waiting on.
+> And there might be something like this that could happen when a CPU
+> was coming online for the very first time, especially if that CPU was
+> a rcu_nocbs CPU, which needs kthreads to be created.
+> 
+> No locks involved, but self-deadlock nevertheless.
+
+Could you clarify a bit please? So this would be possible only during
+early boot while hitting OOM because RCU internals would be blocked on
+the memory allocation which cannot be resolved?
+
+> So maybe make that rcu_barrier() execute asynchronously?
+
+Well the thing is that we need to use it to order MMF_OOM_SKIP setting
+in the oom_reaper case.
+
+> And/or do a
+> synchronize_rcu_expedited(), also asynchronously?
+
+As this is mostly a best effort to ensure a lot of memory is not sitting
+to be freed in rcu callbacks then I would much rather just drop the
+rcu_barrier from oom_reap_task.
+
+-- 
+Michal Hocko
+SUSE Labs
