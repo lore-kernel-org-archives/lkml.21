@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267530;
-	b=ZOb2oGulbYjigMpc4+hvRcz275jVJzg+Ah3S9in1mTpdSxahf2Tcd9CEPD+k8P5VfVIS
-	 FNZNZ2rz5W8lUJoASr8V9VQVfnUMExXJ7eaNjLO0JfJCk6C6oG1TbKPYw3KbUHnDT2hEn
-	 9RyLvv8M3ItA3oeiQJej12tMeFkhQNBuTyTWxbiQ0Khjl3Pj3Joz5mzoiVQIDaSyL4iJS
-	 Lla/pNtJBPnDHb6Dj5dzcwXpzlxGnHxxKqhXi0tItHsE98QTBMaaRZEoEvCWuAT3aZ+6K
-	 nIkmS/3Lfm54AGMH95WNoNaO0eb4h4coURxtmq6l+j5xelCwSZ9M2FWHf9XYb0vfX+g==
+	t=1796267616;
+	b=NauUtSC6n3DcLmxibXJWWRBv1tP4Ym0HQ9l1imJ+60F6wB0fTTRAnWAkQZ+xMu4+Bvwo
+	 85Q9FBafw10ajSGBbci4PLkddV2BLBNwKkBwZVLNnceWrGFBopBaDu68PvTqVmaTcIvGx
+	 mRHlzEfsA4+7qCtjx9IlJXwG0As0AlRPAZmUJSlnOkOPJ1HR3E7NVeviWDZngtL9i9lMB
+	 mhbM7w5MiLTX3za2zEblQw7aHBRmdm2rSFd/XJ4QBuXZjqw3ab4vanN271F7dUFOQFYDJ
+	 1jcOlyVcQk5yOJAshoE6VaOz7HOfyFrIY6Dll7UzDQJpgEKNktySfXD79xls1GbQ6Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267530;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267616;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=6wsosxs1CdNI2oBtrhcFYy3fXNiK5+4G1OdBu8L5hZo=;
-	b=CHOKxpIzaMgBfOGGXbRvhauJ7xrRMsfduhYHhG4zzZpduwpWBR0rWdPnKKGUomNrQzyw
-	 WYHqGRqqGnOm5uIZS1hprOyFSgN+0aL0ZqLNHynVqoTfIDHZaSyhHBSgOHYTU/TYegVII
-	 NLY4Dqb0GvQc6uWrOW8E0Bu4RXa+AMkxxax3WixjRczEacbHRGyfFJ1kF1p836foGIJKA
-	 NTXjbsCoQZEEocKPxRcDNHckACWiLqR3bi5W9rdCjnq7foquUnIYOJVrxJucAtXjn0lSo
-	 DVh5zqAPG9dg9FMy1TjonZYbBW/Hd0Ar/GwTBN3eYmh5kR+iHQewOcsbPBYYFAxeuQQ==
+	 X-CM-SenderInfo;
+	bh=/kOiJyRtNn1XPJClebh+G2r+9TH4YPkWADLKkx9nI9I=;
+	b=2vfu52RTqej3zRpDnUshnQerrXPYgKzVht5Z8fIBRco23+s6TlktjjPrvGIvLX4b69A9
+	 erbjnoJ7T4ugXgkbEerhs0eLWPvXTgnU1Lsr+YI4itdJ3OnzqlwgVLHyz//ndtftAT7nr
+	 SC615IzLtNuB6824vOiQOzxGN1tbqiQBBrKCJ7X0NDI0vQ8R6rh9r19bWy1niSRgp95hH
+	 sMJqJ/ckJ++nS3QYKXVU3MZse6hThDFCnx1S3owVKFfxMME7gK6ks2X0Oii5AE5tDuZ5y
+	 wwu8yoRB9nD0tJ2wU7PbDAbBvtwZ6DA7hNrYMTMAazuyGQxvAnzJ0rFHFZ5DvsZSL1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="AYRZH/la";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D74B606A322;
-	Thu,  3 Dec 2026 03:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D74B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAAXIpP63RBrTFFFAg--.1498S2;
-	Thu, 03 Dec 2026 11:11:54 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Zhao Li <enderaoelyther@gmail.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Brian Norris <briannorris@chromium.org>,
-	Jeff Chen <chunfan.chen@gmail.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] wifi: mwifiex: validate event lengths before copying bodies
-Date: Thu,  3 Dec 2026 11:11:52 +0800
-Message-ID: <20261203031152.46546-1-pengpeng@iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4743606A322;
+	Thu,  3 Dec 2026 03:13:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4743606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AYRZH/la
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=/kOiJyRtNn1XPJClebh+G2r+9TH4YPkWADLKkx9nI9I=;
+	b=AYRZH/la/ZTaZ+axXulbeTfuGZxqLkGpfILL5+U9fZWPdB7mewus88smvSyFrP
+	HH8s9e6cWrdo+mF5LUZV9ndbfNg4fgAgg7GFY0AzLSO9QQVLxkdZLLxqnxHn3K98
+	YAU7HF+G9qhqcc7InFFmb2ax+7XiS2vjaqPFdD/8KJgVg=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3Pyg93hBr6VXpLg--.15174S2;
+	Thu, 03 Dec 2026 11:13:02 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	b-liu@ti.com,
+	linux-usb@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	s.nawrocki@samsung.com,
+	kishon@kernel.org,
+	balbi@ti.com,
+	tony@atomide.com
+Subject: Re: [PATCH v2 3/3] usb: musb: omap2430: report system-resume PHY setup failures
+Date: Thu,  3 Dec 2026 11:12:59 +0800
+Message-ID: <20261203031259.47106-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261121142254.99326-1-enderaoelyther@gmail.com>
-References: <20260731141600.2-mwifiex-v4-pengpeng@iscas.ac.cn> <20261121142254.99326-1-enderaoelyther@gmail.com>
+In-Reply-To: <2026112013-rubbing-busily-8bfc@gregkh>
+References: <20260922004414.4192-1-hppiscas@163.com> <20260922004414.4192-4-hppiscas@163.com> <2026112013-rubbing-busily-8bfc@gregkh>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -62,32 +71,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAAXIpP63RBrTFFFAg--.1498S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYQ7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
-	80aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
-	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
-	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
-	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
-	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUouWlDUUUU
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
+X-CM-TRANSID:_____wD3Pyg93hBr6VXpLg--.15174S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUnhL0UUUUU
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R6lbmsQ3j44mgAA3B
 
-Hi Zhao,
+Hi Greg,
 
-Separate RXBA_SYNC fixes for mwifiex and nxpwifi make sense to me.
-Both mwifiex event handlers pass event_body with a length derived from
-event_skb, so changing the SDIO copy alone won't fix that mismatch.
+> Why is this comment needed?
 
-I won't resend v4 or duplicate your parser fixes. A transport-side v5
-would still need to preserve large events parsed from the skb and handle
-a rejected PCIe event without losing its receive buffer.
+The comment isn't needed. It was meant to explain why the flag is
+cleared even when powering the PHY on fails: runtime resume skips PHY
+setup while phy_suspended is set. That belongs in the commit message,
+not in a comment restating the assignment. I'd drop the comment and
+keep the flag update on both paths.
 
 Thanks,
 Pengpeng
