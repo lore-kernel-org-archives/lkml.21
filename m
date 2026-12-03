@@ -1,76 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284936;
-	b=t1api2KlXzxWQnTn6N84VjiLpmlP8dvIWDLyS2xKrekfnXHxxM6xFiY1rl9tVE/gdARc
-	 ahnv1ACVhpRRS5XjX98VApMyCmyTjRYxeeT/RU3cQD8gtJqxaIEH5RJagyUhkBNG/9le4
-	 2mdqIARfvHtMBzAJd9XPsobCEHA7V6DfMdZ0bsJifp+v8dhyQ/IAFmxmeMcCGG+1o+J5f
-	 ojpQz/+bjLnI9tD1L/VusreHdx+2WJDP+UO1lZTWqU+ty9SoizTA1ONxtArwxjCq6TIT1
-	 o1IPSdyeNeNYQo2PUS6dNOzOGnbAYtRJebboYt14nWP6WYpViA8WhBAq5kUcr3e7fsg==
+	t=1796284939;
+	b=FOmINJXa0/eYGK2Qlg8jcqyL6hn7Ju+Gbtlz6jvzCvFmWklWb//dxdhMEl8HabqbfO+e
+	 jMjvLdDN/vxLBmO3hmW+Ul+SJ6Ku7CUk03mFX37MxsgLttYnNkUTaj+54CGVIWkIFP/Jc
+	 FOSuMltt1qzM2xaMVq/cYQJq5vrot6NljfQDJsN0X8FUekghV5CsJGWSr6QcznadRdU5B
+	 i/O/cqAwwIiciFhOZScVRohYGc8hngWmFaeOkftJn5saJs2E2FpD7ZqEOIVAs+87cXOCE
+	 Gl1uQQfFvmrAW63TUflW8dHW6l4Ru7vfqMeTzLYPu+fNIYuYTTtjmvow6g2RSwY9AmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284936;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 In-Reply-To:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=eTnDYz3HRQUO3nO+R6CzjR8FXanuWIMW8QerA56/Q+c=;
-	b=mDWyu0IcvBe45QoYMpw9lkQCGM1twcWsF5BNP/RCnQKIhU/VQUMSj9+9DqB8FKGBhLIR
-	 bl0Zk17t1HInMEN6YAC+gRHPxu2pvaG5/Z4OPersEJMNgRqsUDisaFgWi7Af+Q9s2lJIY
-	 r+X3+9I6pbpjBUExMdqooYiJMJGz42weekGTO/cYnLfSbVDxmJ+sZJhPUHQ5KIuixDOLf
-	 qGCuCm49IxO8gTpS8aOmdHmrEiGYCzmlM/AjLafsOV1wuv47VzjZZguLCLjnlDd2JD3Pd
-	 1d39VOkYJphHrma4j2tsAPa2DDUF+E0IUwkK9gWU/tIe8IBElQhPA9L72d9mg72vVOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284939;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XE7VUiNtj+yxGcbG50jgGa51nxyb/xz9q9oHnt2vWhE=;
+	b=GUAjmmZ9SdmPdJisy6Hf6SjKCyWRDUsdYjmqpjKKPHAVApdD9noaZ5ZaMjFG9N/5k3Br
+	 8GQt5DXkEGELEKueOljGcgim70r6vFF7FX3021x43T6lL7fT0F4pvAAX5LDpnRBaqCjQT
+	 2j1dBWQpf9FLW0iHdO3EV0TydXxot5nqIL4iZXXhhpb5r1U3IGgKvr1r2zQVWbtLqLzNp
+	 dRztpTeN+Z0woliTXIjLddSE7rtpnGfJet37VX9a2jHhsmPHQMD0Roy6aKXLEcgTMudW/
+	 sI/xP0mYCiKTNxqZyjzgc5yvJ13djtutf2eUfeYkDQcTjC2Im0t2QEAzDwvFYhIsDdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=QwHMybtJ;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC83606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC83606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=QwHMybtJ
-Received: from epcas2p2.samsung.com (unknown [182.195.41.54])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261203080212epoutp04a036f4eb658a89bffddcea52a495b408~tr6D6ygnz2052720527epoutp04E
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:02:12 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261203080212epoutp04a036f4eb658a89bffddcea52a495b408~tr6D6ygnz2052720527epoutp04E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796284932;
-	bh=eTnDYz3HRQUO3nO+R6CzjR8FXanuWIMW8QerA56/Q+c=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=QwHMybtJlOAgWykAfeI20KjA+KFGccGA2KbPKDpYuR/hKyW7hmTb8Mfu1gRZrS0RP
-	 tPTB9uZK+F/djawcxGOUUcVC+nJxre47bRZv8wTgw8AP8vIfusrJIkFjwWo1BaQipd
-	 1lVaBfy/kLPPeG32zaNka4L1FPMALSjdCufpbNTE=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261203080212epcas2p354784b9bcb0aff92fe08f673fea61e03~tr6DrGEBH1324613246epcas2p3T;
-	Thu,  3 Dec 2026 08:02:12 +0000 (GMT)
-Received: from epcas2p2.samsung.com (unknown [182.195.38.202]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jg6Xz4y8wz2SSKX; Thu,  3 Dec
-	2026 08:02:11 +0000 (GMT)
-Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
-	epcas2p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203080211epcas2p2734a6de26bc5422bc21cdc33fadd543d~tr6C4afh_2802228022epcas2p28;
-	Thu,  3 Dec 2026 08:02:11 +0000 (GMT)
-Received: from ubuntu (unknown [12.81.221.204]) by epsmtip2.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261203080211epsmtip2bfbd79c609f2a67fc5562c282076d008~tr6C1oRxu0264802648epsmtip29;
-	Thu,  3 Dec 2026 08:02:11 +0000 (GMT)
-Date: Thu, 3 Dec 2026 16:57:27 +0900
-From: Daehwan Jung <dh10.jung@samsung.com>
-To: Keisuke Tsukuda <tkdkei@outlook.jp>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"selvarasu.g@samsung.com" <selvarasu.g@samsung.com>, Avichal Rakesh
-	<arakesh@google.com>, "jchowdhary@google.com" <jchowdhary@google.com>
-Subject: Re: [PATCH] usb: gadget: uvc: reserve frame interval headroom for
- the zero length backlog
-Message-ID: <axEg56f0ivgfHsxY@ubuntu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC72606A33C;
+	Thu,  3 Dec 2026 08:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC72606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jg6Xg3Hrnz1yRt;
+	Thu,  3 Dec 2026 16:01:55 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 209A44056B;
+	Thu,  3 Dec 2026 16:02:13 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAXTu0DIhFrefERGw--.46215S3;
+	Thu, 03 Dec 2026 16:02:12 +0800 (CST)
+Message-ID: <a9181b5d-dcab-4bc1-a1f1-f1cd9d7146fa@huaweicloud.com>
+Date: Thu, 3 Dec 2026 16:02:10 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,77 +51,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261203004939.88424-1-tkdkei@outlook.jp>
-X-CMS-MailID: 20261203080211epcas2p2734a6de26bc5422bc21cdc33fadd543d
-X-Msg-Generator: CA
-Content-Type: multipart/mixed;
-	boundary="----WD35WCKqSkBc_8lC0VaEyObkd.9EPfsJTyOO9xd1SPdQXBpX=_6fa7e_"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-cpgsPolicy: CPGSC10-234,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261203005022epcas2p1ce02d3232937fbb074963814f6c0dbc8
-References: <20261012034018.3193146-1-dh10.jung@samsung.com>
-	<CGME20261203005022epcas2p1ce02d3232937fbb074963814f6c0dbc8@epcas2p1.samsung.com>
-	<20261203004939.88424-1-tkdkei@outlook.jp>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 10/13] ext4: add tracepoints for extent split and
+ convert
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-10-4106968e4d15@linux.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <20261127-ext4-endio-zero-bug-v2-10-4106968e4d15@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:gCh0CgAXTu0DIhFrefERGw--.46215S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxAr4kJr48AFyDAw13Xr4xZwb_yoWrWr43pw
+	4qkrnakr13KwnFgayxArsrZr1akas7CrWxWry3K345tay2grn3KFy8K3WFyFyrKFW8Xa45
+	ZF40y345C3ZrWFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-------WD35WCKqSkBc_8lC0VaEyObkd.9EPfsJTyOO9xd1SPdQXBpX=_6fa7e_
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-
-On Thu, Dec 03, 2026 at 12:50:16AM +0000, Keisuke Tsukuda wrote:
-> On Mon, Oct 12, 2026, Daehwan Jung wrote:
-> > The frame period is therefore reqs_per_frame plus that backlog, always
-> > longer than the frame interval the host asked for.
+On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+> Add some useful tracepoint to track how the extent split, conversion and
+> zeroout fallback behave. Also add a tracepoint to track conlicts in extent
+> status cache.
 > 
-> I tested this on a Tinker Board 3N (RK3568/DWC3) at SuperSpeed, using
-> usb-testing 9357829ac604 and a Mac host. The gadget offered 160x120
-> YUYV at 60 fps (166666 x 100 ns), with bInterval 1, wMaxPacketSize
-> 1024 and bMaxBurst 2. I used the same test-pattern source with and
-> without the patch.
+> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> ---
+>  fs/ext4/extents.c           |  29 +++++++
+>  fs/ext4/extents_status.c    |   2 +
+>  include/trace/events/ext4.h | 189 ++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 220 insertions(+)
 > 
-> I queued four buffers before STREAMON and requeued each after DQBUF.
-> The host received 60.6 fps without the patch and 80.0 fps with it.
-> The five-second gadget traces contained no zero-length requests, and
-> the gadget completed 303 versus 400 frames.
-> Between completed frames, there were 132 versus 100 payload requests.
-> Those counts are slightly below the 134 versus 101 budgeted by
-> reqs_per_frame because the driver emits 8-byte headers for this test
-> source where the sizing calculation allows for 12.
-> 
-> I then allocated two buffers but kept only one queued, putting it back
-> after DQBUF.
-> The trace showed 33 empty request completions between successive
-> completed frames. The host rate went from 48.5 to 60.2 fps with the
-> patch.
-> 
-> This test source fills buffers as soon as they are returned; a camera
-> that captures at a fixed rate might behave differently. The patch
-> still reduces the requests per frame from 132 to 100 when no empty
-> requests are queued. The four-buffer stream ran at 80 fps with a
-> selected 60 fps interval. Is that expected? Should userspace pace the
-> frames?
+> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> index b816e9edb041..0f5d9f3c42a9 100644
+> --- a/fs/ext4/extents.c
+> +++ b/fs/ext4/extents.c
+> @@ -3390,6 +3390,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  			pblk = ext4_ext_pblock(ex);
+>  			err = ext4_issue_zeroout(handle, inode, lblk, pblk,
+>  						 len);
+> +			trace_ext4_extent_zeroout(inode, ee_block, ee_len,
+> +						  ext4_ext_pblock(ex),
+> +						  is_unwrit, lblk, pblk, len,
+> +						  err);
+>  			if (err)
+>  				/* ZEROOUT failed, just return original error */
+>  				return err;
+> @@ -3402,6 +3406,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  			pblk = ext4_ext_pblock(ex) + (map_end - ee_block);
+>  			err = ext4_issue_zeroout(handle, inode, lblk, pblk,
+>  						 len);
+> +			trace_ext4_extent_zeroout(inode, ee_block, ee_len,
+> +						  ext4_ext_pblock(ex),
+> +						  is_unwrit, lblk, pblk, len,
+> +						  err);
+>  			if (err)
+>  				/* ZEROOUT failed, just return original error */
+>  				return err;
+> @@ -3421,6 +3429,9 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  		len = map->m_len;
+>  		pblk = ext4_ext_pblock(ex) + (map->m_lblk - ee_block);
+>  		err = ext4_issue_zeroout(handle, inode, lblk, pblk, len);
+> +		trace_ext4_extent_zeroout(inode, ee_block, ee_len,
+> +					  ext4_ext_pblock(ex), is_unwrit,
+> +					  lblk, pblk, len, err);
+>  		if (err)
+>  			/* ZEROOUT failed, just return original error */
+>  			return err;
+> @@ -3519,6 +3530,9 @@ static struct ext4_ext_path *ext4_split_extent(handle_t *handle,
+>  			goto try_zeroout;
+>  	}
+>  
+> +	trace_ext4_extent_split(inode, map, ee_block, ee_len, flags,
+> +				unwritten);
+> +
+>  	goto success;
+>  
+>  try_zeroout:
+> @@ -3882,6 +3896,9 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
+>  	struct ext4_extent *ex;
+>  	struct ext4_extent converted_ex;
+>  	unsigned int ee_len;
+> +	ext4_lblk_t old_ee_block;
+> +	unsigned int old_ee_len;
+> +	bool old_unwrit;
+>  	int split_flag = 0, depth, err = 0;
+>  	bool did_zeroout = false;
+>  
+> @@ -3897,6 +3914,9 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
+>  	ee_block = le32_to_cpu(ex->ee_block);
+>  	ee_len = ext4_ext_get_actual_len(ex);
+>  
+> +	trace_ext4_split_convert_enter(inode, map, ee_block, ee_len, flags,
+> +				       ext4_ext_is_unwritten(ex));
+> +
+>  	/* No split needed */
+>  	if (ee_block == map->m_lblk && ee_len == map->m_len)
+>  		goto convert;
+> @@ -3933,6 +3953,10 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
+>  		if (err)
+>  			goto err;
+>  
+> +		old_ee_block = le32_to_cpu(ex->ee_block);
+> +		old_ee_len = ext4_ext_get_actual_len(ex);
+> +		old_unwrit = ext4_ext_is_unwritten(ex);
+> +
+>  		if (flags & EXT4_GET_BLOCKS_CONVERT)
+>  			ext4_ext_mark_initialized(ex);
+>  		else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN)
+> @@ -3952,6 +3976,11 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
+>  		if (err)
+>  			goto err;
+>  		ex = &converted_ex;
+> +
+> +		trace_ext4_extent_convert(inode, map, old_ee_block, old_ee_len,
+> +				old_unwrit, le32_to_cpu(ex->ee_block),
+> +				ext4_ext_get_actual_len(ex),
+> +				ext4_ext_is_unwritten(ex), flags);
 
-Hi Keisuke,
+This looks a bit odd here. You defined three temporary variables, but
+old_ee_block and old_ee_len are actually the same as the values obtained
+from the latest ex. I guess you probably wanted to print the extent
+information before the conversion and the extent information after the
+conversion and merge (if it happens), right?
 
-Thanks a lot for testing this.
-
-No, 80 fps is not expected, and userspace should not have to pace the
-frames. The patch takes the headroom from every frame interval, even
-when no zero length request is queued. So when userspace keeps enough
-buffers queued, it breaks the pacing added by commit 48dbe731171e and
-the gadget sends frames faster than the interval the host selected.
-
-Your one-buffer test shows the same 33 zero length requests I measured.
-They only appear when no buffer is queued as the previous frame
-completes. As Avi pointed out, that is a buffer depth problem in
-DeviceAsWebcam, not in the gadget driver.
-
-Best Regards,
-Daehwan Jung
-
-------WD35WCKqSkBc_8lC0VaEyObkd.9EPfsJTyOO9xd1SPdQXBpX=_6fa7e_
-Content-Type: text/plain; charset="utf-8"
+Thanks,
+Yi.
 
 
-------WD35WCKqSkBc_8lC0VaEyObkd.9EPfsJTyOO9xd1SPdQXBpX=_6fa7e_--
+
