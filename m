@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325193;
-	b=RWXMoDD5IlCn950GJIP7T7/1J9Ho/OWyG6YnNcHmGqV/JWNI6YbsyXl3UtgATYVRFR9i
-	 sKrXd8UrpRT7FGM1CsQ1lax1avxkXRf5iCj9lEHFqPjQihWrpQ44nBwMnGbJHHhTD9OLv
-	 eFe8p/ccWAZetiFTC5cdJolTXfQLdqe/fPTVxAMTMdyfPzb2eqSbbstUwPkOBtX90giH6
-	 XQL38+J5Lw34PG+RmOvvSKjQM56/Hh+p3gFd1n3ALwFgJAcl+YGLWrf9nJVcJzIov7N+o
-	 jR3N9//ETjv+3hPCM1Jd7mdvuJntFQlW/ZKzvbGPN/mb56bS7Ijzsfo9la1HQ58yZyg==
+	t=1796325233;
+	b=u/slySYh6bzB59TW3HslHlFbdiDSPgUw/ALVnYBJUx0dWHKj6IEpZ+fMHq6917BDnvvI
+	 49l5mkqvAstpAqbqyUyMKban7NlQ7T+8Y5SvzbKemZzh0WtdEnmpA5/7Ia0tYZ/LtHCYx
+	 gxJ7ttZseKzp9378WW/rZibTq+DuGBnV1xA/eJ7B637NXz84vZsIxoJHDvmxRHwKWWno6
+	 1jSYIE7SAJPCNg7v/Io2HvendmTA1t+HC4Ydvq5ayUNaH70W+nh+6JkCbBe8Yy1+lWozO
+	 LKTK1kGQhU5m055/MRlxQcb2CDVZyhVtAsrOkxyVTOuRXMh+4Hc3AvQf4TG2skhYbqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325193;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=42wTZ5fraF+lQQJX0i1wVd2x0DneMBQXw8tnuSci45I=;
-	b=QoSfY5LEW8xGakGXrg3HBCP68R+VaUt6FY0tY3/PWUp+oWYAhCpRWiaM+CNHBL4BFIxE
-	 iAX+K6UCFxlZ2ACARKzAc//3c18O3WKwYgjE13i3pPQMZSd1sKvnNOKLde7X0wrXfhaZY
-	 ETgbq1Pf7zcHIUFAolhjrO1tVw5nYxwyuIdUl0sM1bojfNOy7t+S4moJssQ5/0HV6MDjG
-	 AGNk/hVNXFo8cnl7z5zOzZVBUhdnDfVRRSWcB3ZAE3lHxJ4bWnIQZ7bQwdSGssTJJlAfT
-	 S/tM7oYExdRELlhDleGljYdw340S9vfS7eRdukILf/bOHPNFCwtUaLuAVUeUfe8u2YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325233;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WR1t4eL05q962/rhFStENF3s/M3WxV15iXVOK4NpylQ=;
+	b=AQGaAY72YUWu++oFIl9l90MBsN42YHPUUS2Bi51ijiIe8kbtUQdXWAr6l0+WwzGCRqZT
+	 Oipbf1uX/LQl3Qos2FHRlJUo/HDDlw9EU3pjq0pNB5+1D5pLE3yS+E7oZ6LxticapoLdI
+	 oY4lPmDDi3ScaxjWbC57+7/r4Pw1pATyJ1YBrssjullkAoQm5DX92ADXGj6Wjt/Z5SiJp
+	 4X25jTijMa+6rSkenplEit8FdfoegtzPqEFIgM+h3E0vAy/hbnvK8jXTDtFNH0YnoNEwo
+	 MbhOdxtwz20DSsoRcFSWBCiOwVlWJNmoZQmbgfQMaO+TbBFSSjRRvdrcM10a1/v5YNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nura.eco;
-	spf=pass smtp.mailfrom=nura.eco;
-	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us;
-	arc=none smtp.remote-ip=95.215.58.85
-Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wbikk6mP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C518C606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C518C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5286C606A322;
+	Thu,  3 Dec 2026 19:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/u95vgmYtqJAsWw49KWpMYHFY0dRLZ8JoyvtZjA3zIE=;
- c=simple/simple; d=nura.eco;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796325191; v=1; x=1796929991;
- b=l8yfO9usXgwkeUIyYt0/TkgvPAVzwSAAErwCp5Fg2cT+zu9wvzNNQwuxUq0frlKob5SIWept
- fj45ZWZhXc3yS9w7kQQJ3GCnaJxog9fUdv7i5d78GyjwigfsZZ8yIt/dxrPDWIFoq3OzaDrvBv+
- VvAkluo7YGqEpFAyAq2uUv8TrR7igsppV8WQIguOeP9dmtcjILQIbxNtt1mho61iibPXh+wIUHV
- wd3WtpEdhDLsFfJwD75mNIvjGXEkAOyXjR3lyxYe/oq6t8Xf4bUlLo2B7G35dQKDTCpkj/S5Xiz
- sskG4UG1Mn60HIjwUnvrlESdoA/DQx2UMjqGKAgDQnV7w==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e1f8da651f0c695;
-	Thu, 03 Dec 2026 19:13:10 +0000
-X-Mizu-Trace-ID: 9e1f8da651f0c695
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <63257343-2b13-4c16-8dbb-eb9850ada94f@nura.eco>
-Date: Thu, 3 Dec 2026 12:13:07 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wbikk6mP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72BF1F000C2;
+	Thu,  3 Dec 2026 19:13:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325233;
+	bh=WR1t4eL05q962/rhFStENF3s/M3WxV15iXVOK4NpylQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Wbikk6mP1cZrTOIIPAaE9oPIbRFbMmw1Ik6m22AQqpYV/yADqueoCnQKts8I54YyO
+	 uqO5sC05kDdqidnfIlDGsXjxTZhTCCBSP19yZm6g+TcjBlDgcx2p66BgIk/7st4Fpz
+	 NAm39MzorkrbHFWkjNw3q93yZF7DzOlqjLFFtd17gCJ6uY6OMICdiHK4KRoP+fXhq3
+	 r3XuQjffZOKTLlVrk6DojtkUCXAC9dyjY0VsV02RxTuLwZacDufaassNoCeprVA+B9
+	 ND181AUMMsu56YaUkDtRbCG/tzgcUVbvFqxyD2umcWwddlIW3B4ijztG/aNPM8aC2t
+	 UzvIWK5tWRaig==
+Date: Thu, 03 Dec 2026 09:13:52 -1000
+Message-ID: <760de4526e0b26bde176bf952ed3360c@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] kernfs: don't take a failed id allocation for a wrap
+In-Reply-To: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
+References: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,36 +57,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
-To: Lee Jones <lee@kernel.org>, sajattack@postmarketos.org
-Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Nikita Travkin <nikitos.tr@gmail.com>,
- Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Nikita Travkin <nikita@trvn.ru>,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
- ~postmarketos/upstreaming@lists.sr.ht
-References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
- <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
- <179622740097.84330.8400831410006108725@kernel.org>
-Content-Language: en-US
-From: Paul Sajna <sajattack@nura.eco>
-In-Reply-To: <179622740097.84330.8400831410006108725@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 9:50 AM, Lee Jones wrote:
-
-> I very much dislike abstraction for the sake of it.
+On Wed, Dec 02, 2026 at 02:40:46PM -0500, Josef Bacik wrote:
+> After one failed id allocation every new node of that kernfs root gets an
+> inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
+> getdents() fail on it with EOVERFLOW until the root goes away.
 >
-> Just use regmap_update_bits() directly from the call-site.
+> __kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
+> last_id_lowbits even when it is an errno. The next id is below that
+> value, so id_highbits is incremented as if the low bits had wrapped.
+>
+> Reproduced with failslab on radix_tree_node while making cgroups, the
+> inode number of the first cgroup made after the ENOMEM:
+>
+>     before: 0x1000002c0
+>     after:  0x2c0
+>
+> Getting the last id once more is a wrap as well, and the stored errno
+> covered for that after an ENOSPC.
+>
+> Fix by only recording ids that were allocated, and by counting an id
+> equal to the last one as a wrap.
+>
+> Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-Sure, can do. An earlier rev of this that wasn't submitted was slightly more complex than the single call.
-Now that I've reduced it I can eliminate it entirely if you prefer.
+Acked-by: Tejun Heo <tj@kernel.org>
 
--- 
-Hal: They're going for the kernel!
-Margo: Colonel Who?
+Thanks.
 
+--
+tejun
