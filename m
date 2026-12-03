@@ -1,81 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310972;
-	b=4DHTyOsDI8+L0QopY5sLvEA/LiDkdfHj1/0aQXsd0zCe6lyBi/kBFV+/0yc4CEDig70e
-	 XWkvbm7WUCQB7kX76WCCc9uT//JABFIPeyBeRgoh6Ic0656mjenA//jB9y1iKJgWFnCtO
-	 odTq3Nb65LvHQrFCWsN0IWPblh7s47Njhbu7tNP08qQtp4YqkckqPCNSM6i8XFZHHqBAc
-	 1YueUPCxfJaIA8PTIvSKRNOJEO4Es8cwhvrB3H7Sc3pey/qmL8mrvuvi8Scve6gCc1JHu
-	 yhAObIrvfnwzPYnYWaNFB7b8HaVEieKI19p4rA/COkoQHn1R/ojLA0HvYpfnmF0x6sQ==
+	t=1796310977;
+	b=1riC/d+pUwW9svIoLwIaCdVFvWnBnIfB+ZtZDNnOwUhXaUBlEi9YxpweRhDTKJoqbDW/
+	 9Cj6Pa1QYBg3+Yh2dZanEoMTEhtoIB5pWXhuD+kR565wSKuTFJKC2aU5cdFMNmaFcEoLq
+	 HmU1J7WlGQZeIoyQ24A1tgmy10t69x2OrRoVXoCV6eVcPF46/6D0tiGf+D3EaiZYvXevl
+	 wa9dlHj2qDyxd4kVo8zaQzGZmE7hFWQENAUCgfU6v9DC3n2ORk/GLnoAefrykX+QeM20J
+	 mji1pK5BlkoYZolGCS7gGsQ6vWq9PZR1Jhazn4GwNrCFTt3HXgQw0jLJeNTswN5CULg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310972;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=JJl65KXW8sqOchP2+iX/IRbWpc9NZK6yhAZpyxAU+DM=;
-	b=IIsv+ZZhZIVXoDxN1PXObdQnpQ7llosi59g6E0vEW7Pu1CzX/hiaDcGtIGSJQw7DQSAV
-	 HpB3pgtH28Jrv4a1PL3tVrsog6xjLT1TY42PQgefZ0OKEv88VJ1J+2F6g991ePcHw88BU
-	 JibIVZr2KG/NTyAn26tAHPfIBrtPtiOxl5EvY/XaSCqg00KItozzDOLFKGErdwYSGRXog
-	 OhU+7D97RjLNWUl2QGf+6CksHPLOZQ+OwuG7F4ig2wy1qHkhDKW2saVV9SHE0m1cy4RHJ
-	 0iM2s8rPpgub/0L2IiZPevdkkZsRWTAOT/dqKfasXZEtgrj2tzs1/C6XYuCkF4QA3vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310977;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
+	b=vyQ4g/EWea5Tvg8cQB1Bx2ULRtkE4w+0poPM47aUq0JZSwb8GrrKqZfFyj3YOSfn2jAp
+	 12teY2n3xeywOmxmuUO3haNcR6ThH6SiaM4It09AbNFjj3xp1xJxjUOAUfvTDVyICR6Ix
+	 KP9K2DJpET5MEnaOIpOVV0USC9ol0cqk+G7Vu/iRXFYGkrMqJKMC4vyqcjgNtMdKQ0LEN
+	 WSUxI9Hl2waBDpKe1NFDZpkkAOejWvLiUlrh1XpEH+R0m/VdONoDWZD4MI05zhkJiSIop
+	 BFMytG8jxEJRT5SZ2m0bWHeoX/s9phL7bngO2RedsnYEbeECbgrnTsncB06ezU555ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UF2rjsNg;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F14606A680
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F14606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1D8606A322;
+	Thu,  3 Dec 2026 15:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UF2rjsNg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796310972; x=1827846972;
-  h=date:from:to:cc:subject:message-id;
-  bh=JJl65KXW8sqOchP2+iX/IRbWpc9NZK6yhAZpyxAU+DM=;
-  b=UF2rjsNgf9ijFt8S4iGqZT1xfZ3alb2C77azqcGlUYH3IuRnNS3xkv8b
-   SSylgPaP61X1ahrGODckrpOaev5z277vb0pwB6wGZHH7jMlIN2BkkIXzc
-   uJ1VjrhN66AXeXT6LCFo12/B6tk0nb80E0mFMrWq5lAXBZHAIM3bu85dJ
-   M8yUttEqjV2UoTV90e+nEIMQvPERwGdv1JZsVQ1lTNrZy3Gtxwa4Cb0/z
-   iRnWIzv8FMnh5MNOHqdddqgfj+Q9KZjSNP2UPkL2DwXFSDTdfD29hCakl
-   Z3lHrsmRikr3V07L6VlO+jZL3mlXjaYOzkN727h52iw0scDsrPbA5hkXl
-   w==;
-X-CSE-ConnectionGUID: 0oU2+eOMQ8OksErJwhlfKw==
-X-CSE-MsgGUID: pRTw2LooRn6bPXJ18mGVoA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5291571"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5291571"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:16:11 -0800
-X-CSE-ConnectionGUID: s+jFLXLpQmSnHX/3ozjCoA==
-X-CSE-MsgGUID: zHjmM+TzQlOBun1HHIsXPQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13668734"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 03 Dec 2026 07:16:08 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ8XW-000000003ne-0vzy;
-	Thu, 03 Dec 2026 15:16:06 +0000
-Date: Thu, 03 Dec 2026 16:15:41 +0100
-From: kernel test robot <lkp@intel.com>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Memory Management List <linux-mm@kvack.org>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Nathan Chancellor <nathan@kernel.org>
-Subject: WARNING: modpost: vmlinux: section mismatch in reference:
- show_flags+0x18c (section: .text.unlikely) -> initcall_level_names (section:
- .init.data)
-Message-ID: <20261203161257.Vzx7Ez60-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926A11F0092B;
+	Thu,  3 Dec 2026 15:16:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310977;
+	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
+	h=Date:From:To:Cc:Subject;
+	b=nq41KXYdPwx0BZNHLfKHwr5AJSOsZ4JNdR0L3j7oZ/QxbgxH81fDPqwYTrtNHUqL0
+	 /E3jos7a0e3q1y7mj5M58pi1T3uCzTmoJ6b52FloGUNIubisYvwjuhZw8NXp0gqzNE
+	 PfbxgMDcymWRQmXxDTXgBTjRL7f0KBLA+VbfpmTz4MfCXM4iDCt5ywTj3Si5FFqlV2
+	 yqCE3ik8+OVN9yEeuf+7tbadnmtQHhn/OGUujrTY2nG54mqeL6zZe2iC7EMeXefIYb
+	 C0yJFfey4BC10SuxpzKMDSz7WyNNqY44RLtIMSJEjQ8t2HWS70J5PUmv69jRze9kn7
+	 rv5sAjolgMWCA==
+Date: Thu, 3 Dec 2026 15:16:11 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Wireless <linux-wireless@vger.kernel.org>
+Cc: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
+	Stefan Metzmacher <metze@samba.org>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Xin Long <lucien.xin@gmail.com>
+Subject: linux-next: manual merge of the wireless-next tree with the net-next
+ tree
+Message-ID: <axGHu9L_tsFlccrN@sirena.org.uk>
+Mail-Followup-To: Johannes Berg <johannes@sipsolutions.net>,
+	Wireless <linux-wireless@vger.kernel.org>,
+	David Miller <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
+	Stefan Metzmacher <metze@samba.org>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Xin Long <lucien.xin@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,33 +77,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fzentgiNIFL2Lfse"
+Content-Disposition: inline
 
-Hi Arnd,
 
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+--fzentgiNIFL2Lfse
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 94bfc7f3b0c7c33331ba4ff6cc64ff309dfcbce8 err.h: use __always_inline on all error pointer helpers
-date:   6 months ago
-config: xtensa-randconfig-r2307-20261202 (https://download.01.org/0day-ci/archive/20261203/20261203161257.Vzx7Ez60-lkp@intel.com/config)
-compiler: xtensa-linux-gcc (GCC) 14.4.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203161257.Vzx7Ez60-lkp@intel.com/reproduce)
+Hi all,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 94bfc7f3b0c7 ("err.h: use __always_inline on all error pointer helpers")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203161257.Vzx7Ez60-lkp@intel.com/
+Today's linux-next merge of the wireless-next tree got a conflict in:
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+  MAINTAINERS
 
-WARNING: modpost: vmlinux: section mismatch in reference: strcpy.isra.0+0x14 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
->> WARNING: modpost: vmlinux: section mismatch in reference: show_flags+0x18c (section: .text.unlikely) -> initcall_level_names (section: .init.data)
->> WARNING: modpost: vmlinux: section mismatch in reference: show_flags+0x190 (section: .text.unlikely) -> set_reset_devices (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __trace_event_discard_commit+0x43c (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+between commits:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+  53f14d30a2a34 ("net: build socket infrastructure for QUIC protocol")
+  b4cf4c9e892e7 ("quic: provide quic.h header files for kernel and userspac=
+e")
+
+=66rom the net-next tree and commit:
+
+  fd20bb0a2e3e3 ("wifi: qtnfmac: remove the driver")
+
+=66rom the wireless-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 43d22994e803b,4d56a30eb0e7f..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -23398,22 -23345,6 +23399,15 @@@ S:	Supporte
+  W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/wcn36xx.ht=
+ml
+  F:	drivers/net/wireless/ath/wcn36xx/
+ =20
+- QUANTENNA QTNFMAC WIRELESS DRIVER
+- M:	Igor Mitsyanko <imitsyanko@quantenna.com>
+- R:	Sergey Matyukevich <geomatsi@gmail.com>
+- L:	linux-wireless@vger.kernel.org
+- S:	Maintained
+- F:	drivers/net/wireless/quantenna/
+-=20
+ +QUIC PROTOCOL
+ +M:	Xin Long <lucien.xin@gmail.com>
+ +L:	quic@lists.linux.dev
+ +S:	Maintained
+ +W:	https://github.com/lxin/quic
+ +F:	include/linux/quic.h
+ +F:	include/uapi/linux/quic.h
+ +F:	net/quic/
+ +
+  RADEON and AMDGPU DRM DRIVERS
+  M:	Alex Deucher <alexander.deucher@amd.com>
+  M:	Christian K=F6nig <christian.koenig@amd.com>
+
+--fzentgiNIFL2Lfse
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRh7sACgkQJNaLcl1U
+h9Aj9wf+KruLiv6AMmRZba6gE+mcA7WKHb7QsKcBV7pgo679zXW6IW6sQLeGsiQd
+G5kOSHjlXt7LOxQ4zYerhPEBvQ1WMSe89j5MsUQVf8JZVBSq5w+B7GODrN5xKCf7
+GROb1kftnJA7e4yanShoKqBYIZyVpUFAw6MG1mYDwZNtAX50sKmWsTsGMVj7GBsD
+7RlnXdO+Pzkf+Dmlqg+Ie2qC2N1+XleAFLowDzp2kKOLTCy3UiOcD5d9ECYWqZ41
+7cl+FPnKTRmWPckbbrhPCwS/iUHFw1/Ro5a8DNyV7uYcdrbLvjvz4NT6DFcB1gaA
+sfKxeqyOG9sKog2TOn0fKcH4kGo1zg==
+=9amg
+-----END PGP SIGNATURE-----
+
+--fzentgiNIFL2Lfse--
