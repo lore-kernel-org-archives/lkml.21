@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269739;
-	b=sRdLjsYOw0mlO8fTMU9jFGF8xbWtIBkSb7C0UTrBYrP+FbEZg5KYSC5eIORk9gYGcVZf
-	 dl5x1tGpNVDYCPt70IPMavb8TDgrV67fy/LvYFbl1IuKQP+u7SZXXl1epY6S3JX+uGhRy
-	 uZLBEyqf6RZ+9gSDnVrUhVfOBKwWbniWJ6LJ7syOj5/UvctQ8xSp48++DEh/BR6fPxkxD
-	 lFY/C2tgLKzFgDdxcaXwx/rsxJ7Xxia5yqzQGiJm9UzWadzYL2+kEooM+oaZVO63EGFe2
-	 isHtZYdi4IxzhSbNm0QYaV+joc0/ECuKy0Xkg7RL8c/CXWDuTJ0C4CwbS0eZ65p/GOA==
+	t=1796269741;
+	b=wE6gldUZjDTI4MfMjvaYQlkQEfPlUZG8yxrzRVt9KTbt/2/UpmdAtj5qXr4ZPbd9X9Wy
+	 2y95c8ql42q60WHn3dAXmpRMlGjCviTHL5F+NDX6Qc7gYNlfLsV1qmnLaliHQZpQM6joB
+	 tPVQjeDyR/rpRdz/2S+SjZvn5aU310ZQL3JFRU+jcTYl42avnHd96s4ntuHAFd0Gg/jSx
+	 XEzZ+bOl1VHwq3HIDycIX9qeIYNtFnrB9M92dIf78tnz3pFHadZGsPEO9Vedzv5XOif8H
+	 vbIa7dosoJOUZ/rRwd9NaofJG7mGWaKKxOMMXXIfzriUaIvXJ1qY9af1wlpi1eTocRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
-	b=JMAtB29Z69XKemQ5kdT57gSHPSLCR39XRK9v+XIIsTDeMGN0cvNNnDKAcZMN36+707QT
-	 KP3COUwG2jL69PE2UT7mdaqNHf48WPC/vANgoh1c4yIxwiz1wwBTRwa0qfxpVN2/Ko4ot
-	 O9rEH8rL99Bi2DbpNPLX2bf9RzfxLuTyeeCHUwlj3By9lACnY4HL9wjWdnEcUEeSPnEtV
-	 UYkeypANUQdI64FQuJncxg7nweYzIW88GTeMTKVJhSqT+YA3A49dGPz0dKUMoRpd42KGk
-	 Y/FuAB14ChqK5o3SxKZ9OzRNFVO/zt/v+cbKO23K4oW4D0d5zUOLJGFLqejxjYV+R7A==
+	bh=X3xb0MbbBy4R/LrpGtKkdhz0/GL8aFcZ0ed/2gsPCNQ=;
+	b=pDMZFv2jgI6fqI6xwbH/xQfxlkwO/mnaUzafJfd/kJq2HWZKWEJ7L+GLzj2HzmMxQdef
+	 9u1zDmb9lcu+20/F/780MK27yLXIRrQtXZJy+Rjy+gmt9O14Nsb/hoGW96srtRYkvMq8e
+	 t5wfk51Wo8s3zLOZz4wU1hODEnrhF1ZNrQ9wrHmeOwwv9u5wo9IXKFz3muskkXK8bM6h8
+	 jJuKIyJlnVR0PKDdo8DPbMmPS9es8JyBqxEBuImHJkd6EggAYgVGl56tJbScz2s1yoARI
+	 d3lOVgGiUeLA3tYLQP7+O0A4QXHm51eMBx0FVv5K3L9ow6xmPicoZen4AvDaMI1vcjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpmDSHph;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6C2606A332;
-	Thu,  3 Dec 2026 03:48:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349F7606A6A3;
+	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6A21F0089B;
-	Thu,  3 Dec 2026 03:48:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpmDSHph
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6761F0089B;
+	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269739;
-	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
+	s=k20260515; t=1796269740;
+	bh=X3xb0MbbBy4R/LrpGtKkdhz0/GL8aFcZ0ed/2gsPCNQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RR6SFTzskfuKRCtlL8Ma3jvznOMqGOE86CRWq+sAhCj1GuyM/mpqAnRbFsHhzb9CE
-	 3b7SOwhSuO2LuW72uPSiBhwTeCmJSTnX66bRIAC8yiA4W6BhEhKn8CdxSc/405Gx6k
-	 GFEDnWFUsXDAduCRizBMXg5X3/3mU/5l9U14VSTLCPhvJzvgqy3exe3uAU6rx5SdhM
-	 pyufijWZlrFaQBoT6fpoSG/JdINEyuYseq1xXaSAbJMw28Tk21WMLUL70CUlEdfKxR
-	 fJ0//UegkGoXdFP54+1ZthVKlIP8wth6ZWotWbxUv9lxUHWZ7Z6rf8URArchA9PaHZ
-	 A+r0yU8usZbQw==
+	b=QpmDSHphHDX0xz724icVFGTnUQbsfN9MflRAiXgMqS+IEddASzkJuc0fViCCU/7Su
+	 np1efSEPqjTQRL2t1uQQAiOclFHd1lvXCJJqJ0NSE3342MKb2UC/KXgQfjtKqFVsmZ
+	 fotBEpRZ+/WWDDvqGyWkJtUSGyfRp/j4mQts+vONbdWurylESKycSIyjCW5RtmB7uS
+	 IGTZJrnTP72hAfg54pvN1Npnz6KEzjrstGElWh2Vm9SeTXAk6S3YvtUC6j9vZL90rS
+	 QA3VyTc3ByW7U5LGFq2mbZfcut1d0VSuXRUgqEO1uDK9RlA0ghgzKrpS6VPpFhDNdr
+	 Qfl1LrdZm4tDw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
+To: Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kernel test robot <lkp@intel.com>
-Subject: Re: [PATCH] ARM: dts: qcom: kuno: Add unit address to memory node
-Date: Wed,  2 Dec 2026 21:48:27 -0600
-Message-ID: <179626972586.564856.10523106150154420547.b4-ty@b4>
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2] soc: qcom: socinfo: Add missing PMIC identifiers
+Date: Wed,  2 Dec 2026 21:48:29 -0600
+Message-ID: <179626972599.564856.13829169362871063496.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
-References: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
+In-Reply-To: <20261110-topic-socinfo_pmics-v2-1-14811aa728c2@oss.qualcomm.com>
+References: <20261110-topic-socinfo_pmics-v2-1-14811aa728c2@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,22 +65,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 21:45:49 +0530, Hardeep Sharma wrote:
-> The /memory node has no unit address. The dtschema root node schema
-> does not allow a bare "memory" node, and dtc warns about the missing
-> unit name with W=1:
-> 
->   qcom-kuno.dtsi:89.9-93.4: Warning (unit_address_vs_reg): /memory:
->     node has a reg or ranges property, but no unit name
->   qcom-kuno-idp.dtb: / (qcom,kuno-idp): False schema does not allow
->     {'device_type': ['memory'], 'reg': [[0, 0]]}
-> 
-> [...]
+On Tue, 10 Nov 2026 08:58:17 +0100, Konrad Dybcio wrote:
+> Many indices within pmic_models[] were skipped. Fill out the ones I was
+> able to confirm and leave comments for values which to the best of my
+> knowledge are reserved.
 
 Applied, thanks!
 
-[1/1] ARM: dts: qcom: kuno: Add unit address to memory node
-      commit: e610bb097b5d84dd4e988da2495753bfc67a77a7
+[1/1] soc: qcom: socinfo: Add missing PMIC identifiers
+      commit: 8ce5e26d7cd1690ee81b0e9143816b6c56f4382f
 
 Best regards,
 -- 
