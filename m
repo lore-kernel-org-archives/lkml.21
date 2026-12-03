@@ -1,76 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318914;
-	b=DDELU6xXT9Vsd4fApm+fIER1S7bUnp5dC0moFxNwUbuIzfb+5Wi0hDOPOWcsSzO/808w
-	 ksuJcenidls/zi5LPD3uhb6LQjt6f+pWPTDGKT+PDPqMTbt5dOI2Pudbpn+0Fn9Dszk7t
-	 /iz8Lh2a/WPcozsb8qYoW21mVXC4HBFDDsvH9nqrKeg1Cuc4CxN2vyyiHI+/wpLEwTefJ
-	 NsQp/zeX3UViHnfaaSrl4dLeimXEDjmwH62Y5EBsvCYV5961XyQ+cQvfrM2Afx7Vu5rIq
-	 QBxHRq+Dg4sWndyJW1tqM+Pf4J+u1V1tgxgu73S3fc3Iib6tY40Mqpx8+o6pJGS0sOQ==
+	t=1796318968;
+	b=S9vMsP6H3qjq1LAE4f/XpiywAqNjIwpVgo3RgFsLPqS7mHhBgQaLugLWFhHH8C+F/f3V
+	 hCr95jIPkiDUq+ypQRa31uM0WzNXk52eB/9SrMHxMfjmg8PQOPxSouHHOTKI8EbWnw2JO
+	 w7dBOzyvlrIdqO7qnO2us62BGIG5OpxrB7yZloZ8WujVQi4T0IyT7Ww/mx3pj6XRy45W9
+	 M7haeYPyX3mZ8M7RQwFnjZeR/hn2keWpiaMg4EQEYgf5aPRVEU+rur0OkIK4eoghBAPA1
+	 Iw8wHgyqFSgld1zIpyEtaPTksHNrofJkL/f+JceBmW5C7Q8Y03ZH8lQf39BpWTg+MlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318914;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YT9KCcAAtzS2RCWjTXbz9k//YKav85BeXdw/ErREWhw=;
-	b=Fv23R0dbrBdbGVX09LriCceN4N52arKIZGv8PDr365Rfrg8MBxckQjqPaxbXBbflSnAt
-	 vzerz0eyZ2HnUoVOoOb4WG7mdfRUgfjfikx6B0itKwUqbThOC2mK2g+YizSQQEaLMfpQm
-	 CUN0P3Zs0tyOjJliSc9mq/nWQxIYyGBgjUKcnQ3Ib9wdrtQcunCDvq7ABq/VkkxpGLTyz
-	 ew9YIaqKLRY7yxThyWnt47mnK9VEMt872G+QKpbtIOxuze2WbsQhtWRtEhULsRAZBDtGY
-	 1MQsVY7d+ROvDoEDIy0ZtLe3vd7h7PE304WQdAi5ZwD2b2YKBpa/wZiaWuiLMxGQCkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318968;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=;
+	b=OS/xeCDABzSRy7PkdL4nSv4Py/yJL5LLaBCZZpFgT5ELEzysBSb93gZLh/v4JlfaCFmU
+	 hmY2aSjovPQjNa7dBDD3N/mgbytoPMsL8AbAU2SKQJk8644pew8kk5FNlJA/G+xNKqz6h
+	 Cs+N/5N4ulHMxJG6XMNoivRirjnvV/PHfCBCoZPFvTx23nFgWNlxOw49SV442lyfxYw9E
+	 1+YziTbH2BdHEC5ifMFNPyzOfW0Oy7MQUfVoiTTl1mCNAMRwUmM8DZTpVRGrVtxQwFCij
+	 vhbE5FXI4VAl5QOq0SanUTv1mLwi20SJbhh4m9OWulLf7r3hgTFpi6aFvyMMaq8fxtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JvdoDvdq;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="d1La/KmL";
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0245E606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0245E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC94606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:29:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC94606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JvdoDvdq
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cde02b50dd6so894191a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:28:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318913; x=1796923713; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YT9KCcAAtzS2RCWjTXbz9k//YKav85BeXdw/ErREWhw=;
-        b=JvdoDvdqFgeMxZAoTQKmWwwnCKCaKaGDfrgOOCU1iOaHifQjt9HB/xMjXXrnw1yRQt
-         P6aQR4dWJ/8ACrgSljLJNJPVVcLuAyWg8whqLhwE5HA+PYJ4ZxY04VkhJBxowwTwOld9
-         ZjlvP3alhcnA94JJLM/vCn4k1rLRc720PlmFtMy1S2eJCF94I0gPfNjRXT6LChIFrnD3
-         ky0UFcknMIExnrjykHAB1q25Q6pWLNrjNej1K6sFUPNCoPcG00KfLxqhhdlPWVAZKc9U
-         R/S6BtU0z0ldndk6Jiz9N/ELbPl4Ff/gq51sfa/19neOaAltqmd7dOZM8bTQ4gYN7pTf
-         qVCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318913; x=1796923713;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YT9KCcAAtzS2RCWjTXbz9k//YKav85BeXdw/ErREWhw=;
-        b=edIgYpHKqzA9ESivVfkeTr6FcotfPbT2orpt4Lma+oaYwIPsxTu19RYBrJQYidlj9i
-         tpnwfAbq+Enon3N2FgBv9+s+CKKrvXAwLBfvHVOzf9MXBpmGKxmIzPon03rgJRVgH2Ki
-         j4cbcCYX+pc6S6z7nb9gsakamwtgXw93O3/FRPzbrKa4BEmHVSpCdw+V+chXsH9GGBmh
-         nhJBpSXA5p+jhEP0Tr2y7aO8eDOq/bFlz+LGxw+LndaS81vtXPfWa9bOS3uyHrKf5ao4
-         sqXgzgeF7ycyuwlL59qDYl9JWgGXIHaQqwpKZ9cDo7EEYctEL/vZDRIyN2ZX0UAzGdSI
-         +3uQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzrVqaEIL361oZKUnKV+SZThHBQ9W1YH5xUO9dbDFnYFqNEv35d172SqznWB0hThokxB+o1ZiDpeRcG3A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++lfzSgYG5KMrFI6Kra8GxrJDitj38sq1h4uCFouWgKnLMcO7r
-	x1CUpJGe/Jd+4IoLiIQ1HUiXV2iSfCopPbUV6bZheuuNNtD+MD+rhsSVdUv3lxvWjqSbsbPuFCJ
-	Q56+IPQ==
-X-Received: from ploq7.prod.google.com ([2002:a17:903:1aa7:b0:2ee:11d:7853])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e891:b0:2f1:8fcd:80e5
- with SMTP id d9443c01a7336-2f19717fcfbmr22998765ad.27.1796318912947; Thu, 03
- Dec 2026 09:28:32 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:28:32 -0800
-In-Reply-To: <CAO9r8zMTVS+8SroFTemKR4V35zCE6HumtyBdpk_E5WDdHDKKfw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=d1La/KmL
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B838F7A012E
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:29:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 12:29:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796318965;
+	 x=1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=
+	VGc4+yN2Zw3FquNyAFHfqeBBEiZ6fE6m1G1FUTSp91XuYRUEp89nLzmpcZDMfOVs
+	8eUdMiBYJqDGpHPN/509cDfTQOgkMpKM8wQh3QtrI0kkOV7vJ29b1x/D+gFU5gzy
+	A2liSINmSHNw/Hz5MtkWrbe1kU/l1QSQL+0sgRHNrGUc07ff49YLqEQCT3S3Z+Qa
+	oROZK4eqy8pn3VxOifmfUlfB2HIA4uiX0hpXcW0cK/VT0GNc0+p3dGPZfOq5Wb77
+	hWKsFwxC9A/vGb6Z9GTxeIpk6B+0Lc13GO4Of59Cb7+RSj/AH5/BF13vlpoQNdQi
+	q3wrfWP+IzXhTnaZ/TK4xQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796318965; x=
+	1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=d
+	1La/KmLhxNgAux8Myo7X1SQXRjPcgLPVHkx7XMnH9BXwLX7EYwTrNi/RuvVTO13r
+	az9qNG1MFmOPJSDU8qIWZQJ7wStU9/iFzBiRSLblEetzq2Mb56S/71td3J5fKZdq
+	oMi0rqRRRgDTLWdXk03ymSrnH0G5KYq/eExuOs3IgEYL3JzIwGX7Ozk8p9iAGP7Z
+	mM42PL7BVqPiM73NbHg1ATfc2DM9xL4J95pctiQr+UKFmpxwVLAukD9K4fYMcZzf
+	ohXwTil9h65ZWgLq7+9eun4/GVm8rYfrjYkYxV0mGvqmk6Ss8ZvgqEUrGzE67Cod
+	EEtSlILF6BzJ0EsISE+3w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796318965; d=fastmail.com;
+	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:AFwX1dWWoKifZuDmPLg90aIoZDsouO8UjxKXtY4YzRTCLTJ
+	9+Lfh0UvsA3/RXP/y7lxzKU5wOc07mjhW/FEguoKxe4cSJrZPY/UAQiI9b3ZaPyC
+	mBCZM7c56efcn4A7+DJ6Kw+Xb9PwawErFhrzIC6fL5JQSNuFhjn7xJnc+vAwHTwm
+	AKsmZOGitAbysG9FyBRng9B+P8B889oFUKjU2NXl74NZRmpCiX8VNVz67+Jq7nX7
+	QRVxOS13xHBh8wztIiEdXz02p4zAj5khcf9QC2P3CmNpeq2yoyaASC9KIOnbw+6q
+	kBXsasGqLHHFz+T0VDkaOkmu9H2EtdrFKwmkjPg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:mzpoZGq48JXPGLRAf3VOSrAVUzD2wUDR0Y2CVFHMbtQ=:NvTTgRN9B8L4rlfq1gXId0LrHyodd22ItBjpKQo6uT0=;
+X-ME-Sender: <xms:9KYRazUGnibz-xUWqxYgFe3rHdHIzF_seC2qlM8jGHF5ZEmbRlSpwA>
+    <xme:9KYRax_BImxiOwX43Wo3_9zqyDE4FrwAE9Teo0hfl8PLmYDDx-AqnGBWZILL2b0p7
+    JjSSbD_J75N96QPKBlJ188HD-QK3eceQV0qTS2IvcZytb-P3jzFHHrD>
+X-ME-Received: <xmr:9KYRa7o10qv3B8PA4YtiqQ39yTwBFVsLB0ct1cL0iENmpii-VDt08F1y1nlaLnkyz7OZoZtrS-Re4By8Wy0>
+X-ME-Proxy-Cause: dmFkZTFkPidiWVZSrLZFycZG9fF5FypzypnlGjHveUc5AX+9219wASrFOa+JouFp/17R9+
+    Ft5/ZGWUEwbUuz0B0W1Vgp2kn7YINlsV9bvjyAZUuN70VBCQUpZfrziftKd7HKBLkgks8/
+    B1Zr9G1y3Jk141BZg+GsWiUedXmkq1aGR8/mFeJeKwRstJXAqxlXnR3BOdp2bdSKLfLupz
+    nuL8eC8Vp67e9PRdoQt/GOjy5XM3CG5YV69H23CalUXc2mSBWPz50ZoUvFPxwpM9JSKCW9
+    2s23Fs44JYt+l2oP4SCy9YLK5W9kc/+giAYXgtydc+IVDGVzkH4tPj70pVv2TxuUFN5PhR
+    bSR7Jf2X8I3SHmH204B4ebHT9ESVHe2o4DWzLWNFP4gU6o05yKpiOAmIBvxT0xdGy8lSfi
+    0S5CdzvhICFb40Oyav4sWFf1fFPqjRb6piyflJwwExn0yyT9OKzITObw6hu2DxBiTr4oJF
+    h33qOaxaQnmtsqmWuAiXXkSg3uB+HI0m8kwAzTyqHUhIsBya8unnqfRIlYhLBVMZ5TKcUm
+    Qv7Mt9W16cGr0vxU7BEu84D2Zyt4gYF7N4KAqDDBp32p6+T4UwBQ3dvIjJa3mZDz5CPyXz
+    a1lOMxFwtn1ISQNifewK4oy1A6TwNXVNKD7R49NvYeP+CbELyPWQd8aWxOZw
+X-ME-Proxy: <xmx:9KYRa8Kbqz2feUDN6DNYcHed9QzL38SxrRJ2fSDaxbnxByL0EBycnw>
+    <xmx:9KYRa2Oow9t4TUowXtCewci5EACO4c51H5vLHzmNIqWo3-nPSvs6jA>
+    <xmx:9KYRaxrwhX7SdlvUgSMM2TnrM7FThbOynY2Q_KWtfV0Fsnp01ch0SQ>
+    <xmx:9KYRaxJ6pJKLVQsxilDkyfL6wg6Qv-CKMMzPElrel80d49nW4jolaQ>
+    <xmx:9aYRa3_t3M9Nip3hiKbwuiKVMDQhABuNFxeJXAY1q34EeMbu41-peei1>
+Feedback-ID: i80b64ba7:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 12:29:24 -0500 (EST)
+Date: Thu, 3 Dec 2026 09:29:23 -0800
+From: Juanlu Herrero <juanlu@fastmail.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, iommu@lists.linux.dev
+Subject: Re: [PATCH 0/3] dma-debug: skip irrelevant buckets for partial syncs
+Message-ID: <axGmK54eeH7A436k@devvm8761.dkl0.facebook.com>
+References: <CGME20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f@eucas1p1.samsung.com>
+ <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
+ <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,98 +129,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261117210934.7765-1-seanjc@google.com> <20261117210934.7765-5-seanjc@google.com>
- <CAO9r8zMTVS+8SroFTemKR4V35zCE6HumtyBdpk_E5WDdHDKKfw@mail.gmail.com>
-Message-ID: <axGmwGmzPFutbKHD@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v2 4/5] KVM: x86: Consolidate nVMX vs. nSVM logic for
- loading CR3 on nested xfer
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Stefan Teodorescu <fane@google.com>, Sashiko Bot <sashiko-bot@kernel.org>, 
-	syzbot@syzkaller.appspotmail.com, Chris Mason <mason@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
 
-On Wed, Nov 25, 2026, Yosry Ahmed wrote:
-> On Tue, Nov 17, 2026 at 1:09=E2=80=AFPM Sean Christopherson <seanjc@googl=
-e.com> wrote:
-> > -/*
-> > - * Load guest's/host's cr3 on nested vmentry or vmexit. @nested_npt is=
- true
-> > - * if we are emulating VM-Entry into a guest with NPT enabled.
-> > - */
-> >  static int nested_svm_load_cr3(struct kvm_vcpu *vcpu, unsigned long cr=
-3,
-> >                                bool nested_npt, bool reload_pdptrs)
-> >  {
-> > -       if (reload_pdptrs && is_pae_paging(vcpu)) {
-> > -               if (nested_npt)
-> > -                       kvm_register_mark_for_reload(vcpu, VCPU_REG_PDP=
-TR);
-> > -               else if (CC(!load_pdptrs(vcpu, cr3)))
-> > -                       return -EINVAL;
-> > -       }
-> > +       if (reload_pdptrs && is_pae_paging(vcpu) && nested_npt)
->=20
-> Check nested_npt first like kvm_nested_load_cr3()?
-
-Hmm, sure.  I wanted to keep the ordering of this code, but that's more tha=
-n a
-little extreme in terms of not introducing unrelated changed.
-
-> > +               kvm_register_mark_for_reload(vcpu, VCPU_REG_PDPTR);
+On Thu, Dec 03, 2026 at 01:17:34PM +0100, Marek Szyprowski wrote:
+> On 10.11.2026 22:36, Juanlu Herrero wrote:
+> > Make the ZCRX area size configurable, skip DMA debug buckets that cannot
+> > contain a partial sync, and add KUnit coverage for bucket bounds.
 > >
-> > -       vcpu->arch.cr3 =3D cr3;
-> > -       kvm_register_mark_dirty(vcpu, VCPU_REG_CR3);
-> > -
-> > -       /* Re-initialize the MMU, e.g. to pick up CR4 MMU role changes.=
- */
-> > -       kvm_init_mmu(vcpu);
-> > -
-> > -       if (!nested_npt)
-> > -               kvm_mmu_new_pgd(vcpu, cr3);
-> > -
-> > -       return 0;
-> > +       return kvm_nested_load_cr3(vcpu, cr3, nested_npt, reload_pdptrs=
-);
->=20
-> We dropped CC() here. Do we also want KVM_BUG_ON(!reload_pdptrs) here?
+> > Earlier Fastio ZCRX registration means with DMA debug enabled:
+> >
+> >   driver   pages    before     after      time saved
+> >   mlx5      65536   4.720 s    0.942 s     3.778 s
+> >   bnxt_en  131072  10.658 s    0.556 s    10.102 s
+> >
+> > These runs used an earlier patch revision and workload. Later
+> > SG-controlled CX7 runs showed no overall registration gain.
+> >
+> > Validation: KUnit with KASAN/lockdep, W=1 build and checkpatch passed.
+> >
+> > Codex assisted with implementation, review and validation.
+> >
+> > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+> 
+> 
+> It took me a while to understand this optimization and indeed it looks
+> correct. I would like to take the whole patchset to dma-mapping-for-next.
+> Any objections about taking also the first patch via my tree?
+> 
+> Best regards
+> -- 
+> Marek Szyprowski, PhD
+> Samsung R&D Institute Poland
+> 
 
-No, the KVM_BUG_ON() in the VMX code is there specifically to guard setting=
- the
-failure code to ENTRY_FAIL_PDPTE.  To keep the CC(), I'll squash this (plus
-an include of trace.h in regs.c).
+No objections from my side, but I can also re-send the dma-debug changes
+separate from the zcrx selftest changes to make life easier. Jakub and
+Paolo what do you prefer?
 
-diff --git arch/x86/kvm/regs.c arch/x86/kvm/regs.c
-index cd4ddda44c40..5d298793b7ca 100644
---- arch/x86/kvm/regs.c
-+++ arch/x86/kvm/regs.c
-@@ -209,7 +209,7 @@ int kvm_nested_load_cr3(struct kvm_vcpu *vcpu, unsigned=
- long cr3,
-         * or are read from memory on-demand (NPT), i.e. aren't loaded here=
-.
-         */
-        if (reload_pdptrs && !nested_tdp && is_pae_paging(vcpu) &&
--           !load_pdptrs(vcpu, cr3))
-+           KVM_NESTED_VMENTER_CONSISTENCY_CHECK(!load_pdptrs(vcpu, cr3)))
-                return -EINVAL;
-
-        vcpu->arch.cr3 =3D cr3;
-diff --git arch/x86/kvm/vmx/nested.c arch/x86/kvm/vmx/nested.c
-index 589bd8db30c4..95cfef17010f 100644
---- arch/x86/kvm/vmx/nested.c
-+++ arch/x86/kvm/vmx/nested.c
-@@ -1224,7 +1224,7 @@ static int nested_vmx_load_cr3(struct kvm_vcpu *vcpu,=
- unsigned long cr3,
-                               bool nested_ept, bool reload_pdptrs,
-                               enum vm_entry_failure_code *entry_failure_co=
-de)
- {
--       if (CC(kvm_nested_load_cr3(vcpu, cr3, nested_ept, reload_pdptrs))) =
-{
-+       if (kvm_nested_load_cr3(vcpu, cr3, nested_ept, reload_pdptrs)) {
-                KVM_BUG_ON(!reload_pdptrs, vcpu->kvm);
-                *entry_failure_code =3D ENTRY_FAIL_PDPTE;
-                return -EINVAL;
+-- 
+Juanlu Herrero
