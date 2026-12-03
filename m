@@ -1,123 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294808;
-	b=yC97R0NT87r9vuZBDHOnlcwHjyxDERH8bKCBhJ+7JVsjZXjfU7/hygpPaBMHF9JFJ2HU
-	 ydfwCtQnYBnRsHP+ApUz4i4/MzaYVJNHLZEVkHBvCbmil6bAmxNIyHLNoC8p0PffflAMi
-	 lVkx5vlqVIzgHn5AhieldE4ALsQyzGdQO/YTigeI0HT0Lu4Y1P9W58o8K80SaQ8xYZgRi
-	 9LWYHsf1yMQbTYb+RuxEytRNa30p/z/TSsdePMLHlXXzJFJKqWQIZz5uBI+YixXbY9ouy
-	 gWZBTf7prZrv/PB5eSEQn5ckOVgCqkNjPz7PSCPkaH/tZ9kuEkHyF8sBW8K122J54bw==
+	t=1796294831;
+	b=s+qMvHWkfLz49x3Hoc2iK3il7Dh900sgnwHXFZwGAXwewlEJM0uBgVWthwkvQLhFuafY
+	 ahquKi6+vV+XZwTD+YgmjQNklzs+O4lGNAFoV2wzPZtQPVsHwfMnABGxggLyyKvfOZ4h8
+	 P14GASzGBbCrsA73ptuSKpD6SjtEwacg1iw2tdRJctga9WsJeTrMgarosB1Ye7whnWB8q
+	 I46ouvJW8Uhz4FW13n004O8aexDIm5gOuJmg7suy07Bp7Q8/8kixD7RAlQZODuqQqxq7a
+	 Bn7h836jWfBES5XuUicURilwapsWdnhCoBku2Zbi+WEgO7OPAvfh8Gv5zvdAwcZHajw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294808;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=MKQXG00pAfnGGo22edRvsm+/SdlSp4mjnmE79sKjRqTyzxbm/68/V95W0SHB/n+HILdf
-	 pL7Ytj79BreswRYyCzxWrRKuzecJINkrEEsIsl3ZKaQXcOUDNzRRZfC23nRgIvqj9JEzq
-	 24Dk85Oqdk3T7HfKw4OuyNpY8Z9DuRAmtfx9vdwmkgKwPHaiiG67rOn7loKyFd/wTPKAK
-	 rK/2pEW2u46Ks2M8W6vMQx//fHkyi+JwoYhKwhsAJQVNYAKdRpxhsRjeu+0gk0REzSHdw
-	 xifbvyH+DRA/l+XJF9j6zoaIn39vqADko3eYYFpe3/FCaZHHu19VechqSXp/GXkXlGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294831;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
+	 From:To:X-Mailer:References:In-Reply-To;
+	bh=+nqqu8B3pixAB03kb75aCudayfl3akSdiz9sc5gBGuw=;
+	b=Hy480t+FAAhGk216Z+qLB3IffIemXgAT+Hl1TCHx0B2R0YPv8fiajgLGyIAh0+qk50Cf
+	 laBtx3HKDWjiMazS3nw73ZYluS4r7K3APkxm+dX/rIXZns/K0qpj9AOwZ/JB33Dl/njek
+	 An74Qf8FrWHDI4/KhNsCr6aSqWM8MniowAiW/aSiCBNomp1114W2dZhiP87iIudf381ok
+	 HwRV+Yi9xVzmK7jxfNwenGTIoIn6PpLvyRJfTIOd0SwUH7+Ra3WVQqQ8BDC/1jOlR9zYJ
+	 hFuXetjnBrDruD8asVFCAxtRVeUJcFl2aL7D0Y1snYCwGtKzpYQEttx0nnbYToMIBAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yyfTM0TU;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C9F606A322;
-	Thu,  3 Dec 2026 10:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C9F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11836606A322;
+	Thu,  3 Dec 2026 10:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11836606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id ABED51A190A;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
-	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
-	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
-	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
-	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
-	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
-  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
- <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
-  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
- <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
- <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
- <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
- <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
-  linux-hardening@vger.kernel.org,  Arseniy Krasnov
- <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
-  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
- <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
-  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
-  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
-  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
-  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
- <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
-  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
- <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
- <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
-  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
- <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
- <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
- <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
- <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
-  linux-mediatek@lists.infradead.org,  Matthias Brugger
- <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
-  linux-rockchip@lists.infradead.org,  Yifeng Zhao
- <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
-  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
-  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
-  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
-  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
-  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
-  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
- <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
-  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
- <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
- <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
- Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
- <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
- <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
-  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
- <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
-	<87v75tc7i5.fsf@bootlin.com>
-	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 11:46:07 +0100
-Message-ID: <878q26k5g0.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yyfTM0TU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796294830; x=1827830830;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   subject:cc:from:to:references:in-reply-to;
+  bh=XIlBOaZCe+W5w0pFfAmCAPYz7lcyuYK5PiuNVH0I/XU=;
+  b=yyfTM0TUjlpfby+dhvZSNyF5nzRINx27SHoqSR0bab6D7NDGQbyv3OeX
+   0fQ3ZaAh4U6ndlYujfy4CPV1/zb0RvZRsTjyB2eiVLBNAsva9mvrJ5Zok
+   37a+/ebLvyi/H+ZfIeZjKaE+PcNgPh8EZqdpNFy/CB1px+j1NpvprSb7Q
+   21zFW4V3mwvcwP75f/UYEXf82cgbTBmdrp7IS5usDkkAafA9b8W1AcBgG
+   CFyp3+k6jWOF5J5ySB/0ic8CuBkHjHCys3Vrlt0CdEU+h42q2SzxkT9EC
+   VKrv/v2Xn+3A2QLFwm3I6/E7PAv5gbpoEiG/gAyS5mauLCGz2J+i6B4Xv
+   Q==;
+X-CSE-ConnectionGUID: 7n9TEpZZQ5S0gr0JYP/m5Q==
+X-CSE-MsgGUID: THL3bBNmSSqVi8uzt98giQ==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="78293472"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 03 Dec 2026 03:47:10 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Thu, 3 Dec 2026 03:47:09 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 03:47:09 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,63 +71,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 3 Dec 2026 11:47:07 +0100
+Message-ID: <DNB1DFQSQS54.1RP7Q0NT4TAGI@microchip.com>
+Subject: Re: [PATCH 3/4] mfd: ocelot: Add support for the LAN9645x switch
+ family
+CC: Colin Foster <colin.foster@in-advantage.com>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: aerc 0.21.0
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-3-567d811fe1de@microchip.com> <20261202132826.GB43081@kernel.org>
+In-Reply-To: <20261202132826.GB43081@kernel.org>
 
-Hi,
+On Wed Dec 2, 2026 at 2:28 PM CET, Lee Jones wrote:
 
->> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
->> orderging? I don't know, I haven't looked in depth at all the
->> patches. But the current approach is clearly not acceptable.
+[...]
+
+>> +static const struct mfd_cell lan9645x_devs[] =3D {
+>> +	{
+>> +		.name =3D "lan9645x-pinctrl",
+>> +		.of_compatible =3D "microchip,lan96455f-pinctrl",
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_pinctrl_resources),
+>> +		.resources =3D lan9645x_pinctrl_resources,
+>> +	}, {
+>> +		.name =3D "lan9645x-miim0",
+>> +		.of_compatible =3D "microchip,lan966x-miim",
+>> +		.of_reg =3D LAN9645X_MIIM0_RES_START,
+>> +		.use_of_reg =3D true,
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_miim0_resources),
+>> +		.resources =3D lan9645x_miim0_resources,
+>> +	}, {
+>> +		.name =3D "lan9645x-miim1",
+>> +		.of_compatible =3D "microchip,lan966x-miim",
+>> +		.of_reg =3D LAN9645X_MIIM1_RES_START,
+>> +		.use_of_reg =3D true,
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_miim1_resources),
+>> +		.resources =3D lan9645x_miim1_resources,
+>> +	}, {
+>> +		.name =3D "lan9645x-switch",
+>> +		.of_compatible =3D "microchip,lan96455s-switch",
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_switch_resources),
+>> +		.resources =3D lan9645x_switch_resources,
+>> +	},
+>> +};
 >
-> The issue is what the MTD reference owns. The change in [1] defers MTD
-> core cleanup until the last reference is dropped. In raw NAND, though,
-> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> keep the driver's allocation containing that chip alive. Reordering
-> devres cleanup can't protect a close that happens after detach.
+> MFD_CELL_*
+
+Will do.
+
+[...]
+
+>> +struct ocelot_regmap_access {
+>> +	const char *name;
+>> +	const struct regmap_access_table *rd_table;
+>> +	const struct regmap_access_table *wr_table;
+>> +};
+>> +
+>> +static const struct ocelot_regmap_access lan9645x_regmap_access[] =3D {
+>> +	{
+>> +		.name =3D "gcb",
+>> +		.rd_table =3D &lan9645x_gcb_rd_table,
+>> +		.wr_table =3D &lan9645x_gcb_wr_table,
+>> +	}, {
+>> +		.name =3D "chip_top",
+>> +		.rd_table =3D &lan9645x_chip_top_table,
+>> +		.wr_table =3D &lan9645x_chip_top_table,
+>> +	},
+>> +};
+>> +
+>>  struct ocelot_cells {
+>>  	const struct mfd_cell *cells;
+>>  	unsigned int num_cells;
+>> +	const struct ocelot_regmap_access *access;
 >
-> One way to keep the fix in the core would be to give consumers an MTD
-> object whose storage is separate from the chip. At unregister, the core
-> could disconnect that object from the driver and drain operations that
-> already have access to it, much like NVMEM does for provider operations
-> [2]. The driver could then free its private state. Reads and writes on
-> the old file would return -ENODEV, and close would drop the reference
-> without calling the driver. The main change for raw NAND is that it
-> could no longer recover the chip from the consumer's mtd_info by
-> assuming one is embedded in the other.
-
-We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-transition could be rather smooth. But storing the framework device in
-the driver data is very common practice, so there must be another way to
-handle the problem.
-
-> The other way to free the chip at removal is to keep the current layout
-> and have every consumer drop its MTD pointer at unregister.
-
-There is already an mtd_unregister* call, so that would be pretty self
-contained.
-
-> That could
-> work for mtdchar, but it would also have to cover in-kernel consumers
-> such as UBI. Fixing the close path alone wouldn't be enough.
+> I'm more than a little perturbed by all of these ocelot structs of
+> structs, etc.  Surely there's a better way to represent than this?
 >
-> A shared allocation helper or a per-provider reference, as proposed for
-> SPI NOR [3], would keep the allocation until the last put. That's not a
-> permanent leak, but an idle file could still pin driver-private memory
-> indefinitely.
+> What about instead of indexing into an array of 'struct ocelot_cells'
+> wrapper structs and string-matching resource names against a separate
+> 'struct ocelot_regmap_access' array, we can select the 'mfd_cell' array
+> directly with a switch() on an integer provided via .data in
+> ocelot_core_init().
 
-What's the problem? Isn't that normal behavior? If there is an user,
-there is an user. I don't get why that's a problem.
+Agreed. With the changes to patch 1 the cells are selected with a
+switch() on the chip passed through .data, and struct ocelot_cells is
+gone. This patch only adds the LAN9645x case.
 
-> Waiting for the last put during removal would instead let
-> the same file block removal indefinitely.
 >
-> Would it make sense to pursue the core-owned MTD object, so an open
-> file can survive removal without keeping any driver-private memory
-> alive?
+> However, the bigger issue: why is the MFD core driver creating 27
+> device-specific regmaps (and encoding child-specific register access
+> restriction tables like 'FEAT_DISABLE' and 'CUPHY_LED_CFG') on behalf of
+> its children in the first place?  In MFD, resources that are not shared
+> between multiple children should be initialised by the child drivers
+> that actually use them.
 
-You can try, but I will definitely discard v1's idea.
+The access tables were only there to keep the switch driver away from
+the registers of the other children. v2 drops them together with
+struct ocelot_regmap_access, and the switch driver only accesses the
+registers it uses.
 
-Thanks,
-Miqu=C3=A8l
+The LAN9645x children follow the pattern established for the VSC7512.
+The child drivers were written for memory mapped targets, with register
+offsets relative to the target. The child drivers cannot create a regmap
+on the SPI bus themselves, so the core creates one regmap per resource.
+
+mdio-mscc-miim, pinctrl-ocelot and pinctrl-microchip-sgpio get theirs
+with ocelot_regmap_from_resource(), which takes the resource of the
+child by index and returns the regmap the parent created for it. The
+LAN9645x support reuses mdio-mscc-miim and pinctrl-ocelot. The LAN9645x
+switch driver gets its regmaps from the parent by name, same as felix does
+for the VSC7512 switch.
+
+[...]
+
