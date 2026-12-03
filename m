@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325435;
-	b=pZu1aPCSp9BH+YfyXzrqTWBPDREP/kd30tORFU9c2Nl/3E/Kar0CraLTClozG44NYyB6
-	 uBtlSKiUbrjtBDnxhcG04QUdNtERWTGomm1n4/89M10hfIRf3JcdIlivlzXJ9i4VJPTga
-	 bu2UT+B4ELDY2YMaLf07nh2jXpEV0egCkSK6zFsOP7CjCRqizJgulDmp81aJWe/ep2ki+
-	 JN0RMC/+THubBl+ir8kSjRs82pNLdE8Sh9wxBr/DHzojpa8XsHs3sD+kMajteXPd4bj1J
-	 DCDzlHvVvHHwFrZ520YBchNPeppp1jLJpSQlJ7X4ujTy6wDbEc1e+q42DIZIOgQefqw==
+	t=1796325433;
+	b=sSZwpxZCUhmKroruF02qaNLBVZYjBuq6keuZ6gND0zN34BDeh5ku7AnskVLM3OorqiUO
+	 pEZCdYomtbsnua8gN8l+ogv3MbjAIW1F0qfyyKZ7HOPkX3Pp41RC41Ra/nUgdOPUaR3GE
+	 9WSNIDjLlNCfuTX5iWz4rmuE7u869+sPS4x1YnAqEisBPg5SxAzSUn5IzANvkS0q9oByt
+	 SGCiWSO7SU5hQ8FNXVbWwE18RNsGNCth6WQowKRl2wbeNGwwJMamQUYGrwVFzqB2Fw0Qi
+	 PfZhVushpWmAEAnOJky3bpBbkyvTAT1wvwQ0qIBzDKMcSk9PlL1qmKSVYTDQC39SGig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325433;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Lomg7NKmvKMaKTNuhaQmiL+xxhD6kqSwiGMcDjVy/rc=;
-	b=XX0L/YwoupEIf/dxM6Dca7Eqho1wJLkcF3k19fs33OJsGcedTMLbdnVrXPVX3HqN1C+a
-	 OehZMhK4dFkUOa6Qx84iRrjzOrvaLdzPKNPXV2sjGBLSVOG2AVDlRctHzFtGNnIuWNZnA
-	 1j8L8xV/rttQ5OVmKa/jgQh/c6Tb9toc1EhZriyez8dFPcLjXKfFURV8eZfw74OXTozb9
-	 GB1ZvKUmd5TIH7cf/ogsHyW+3EIF5vGiLHNL0S0yAiyZyyUu1u+1PMNTnGHkvb6amiH2E
-	 X9swMNHdnzQhvFfq5FdjbRB+dmu8TdMq65S/kfO9VTDrfbeFoTU4UeMf3WGaIRj8v/w==
+	bh=cdFbYnHDliSNOoAFxsXNh4ECSXul+judjab17U7zyPg=;
+	b=zs4EnXGEpzGJXpegl7IbVdJ+esC0+99rU1cBcWfHpFMBLIEZfp9E4j17/gvE/R4qGuEI
+	 KeJjKDUznn/ME/DNNwyMrjkAXwuVzu67Pd9vkQNYJTu6ZbhRAITEz2QG/8VZqUt2rGvXC
+	 Od0tRaR9i14lSZH5RH8Wt7MQwkPL6es+uwoddGSkqmJrAgBPZEmBwVDc8rSyXtzO3m/JG
+	 7ukd7RoLnBi+7mbWykiFgiXX/+gU8n62F4A28hNQItwkVwnQh5bjH2iS2AnvctnC9VC2R
+	 u0iqMzp30nShJDMGNwfuKMX00vhEv7S83f5pqYZDFCmEMAE6nPG3dLNR0iD8n1VnW/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlTt8BcG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vup5U3r8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D81606A6A9;
-	Thu,  3 Dec 2026 19:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AA6606A322;
+	Thu,  3 Dec 2026 19:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlTt8BcG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB011F000C2;
-	Thu,  3 Dec 2026 19:17:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vup5U3r8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE781F000C2;
+	Thu,  3 Dec 2026 19:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325435;
-	bh=Lomg7NKmvKMaKTNuhaQmiL+xxhD6kqSwiGMcDjVy/rc=;
+	s=k20260515; t=1796325432;
+	bh=cdFbYnHDliSNOoAFxsXNh4ECSXul+judjab17U7zyPg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZlTt8BcGImslmFyy6ZRztyH+5cBBLOX7rTOb/Zct1jJmvlYbAYSVK0zD2x7MV/apd
-	 XaA2X06zVGVI7cqao95qQM1wTskf51dNHMbYYlhxPpJHKcmt7xLIZrdEblgdagwJkG
-	 vHaPgYXJia2ebiJ3LI0Orb1gWu4LmKSYRtFpFc1zpt+rnKSKFFb99btX1Xttby1KUt
-	 hq3owqax8K08U7C2Hn0mZajP19GnSO0u/+JLck7xd005zJj2fx3UFrRE+fprU9WFem
-	 JxExdtkoPZfWDX4sxInU+qKiKgryi/0zfdaftsVT0/B826kC7UR4Krt46hZq4zeYhn
-	 9a/OrEEil5htQ==
+	b=Vup5U3r8fSBSJXeIDD+O67bIQKwkTMtG3boBTD9hEMPEc+h3GxZ/LaXnKiPtXzO6D
+	 Q/Y7dAJSsmOt9lG2vzRwpaUhrR/4BoBS4t0GO0uwQHjOKQoVvrIPkczq6biHIS2mVq
+	 fnvJh2vkji1RtwdXB4UiD9acWknMvsT6zN691CwEdQZZkCZYsMNDYbf9j4V2/7h/Tp
+	 sQ3b7N7r0TZB/x2/5wO8ML+kJw/J95jzAyq+MdcUQ7OeF6BhVmrsX9/YcA8eMy8Ww/
+	 FSlA9aCay4Ozbvw2dGhU9tTLaXCqNOew0qSXs7u75XuNIas+atX5iS/HiPaa3vv7ae
+	 5TNGvq82Q8D2A==
 Subject:
- Re: [PATCH net v7 4/4] bnxt_en: refuse to open a device with stopped DMA
+ Re: [PATCH net v7 1/4] bnxt_en: return the RING_FREE status to callers
 From: netdev-bot+sashiko@kernel.org
 To: joe@dama.to
 Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
  prashant@broadcom.com, selvin.xavier@broadcom.com,
  kalesh-anakkur.purayil@broadcom.com, edumazet@google.com, horms@kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 19:17:14 +0000
-Message-ID: <179632543413.3146.13728964654428418135@kernel.org>
-In-Reply-To: <20261202185628.847699-5-joe@dama.to>
-References: <20261202185628.847699-5-joe@dama.to>
-X-sashiko-severity: High
+Date: Thu, 03 Dec 2026 19:17:11 +0000
+Message-ID: <179632543122.3146.2991834310660738786@kernel.org>
+In-Reply-To: <20261202185628.847699-2-joe@dama.to>
+References: <20261202185628.847699-2-joe@dama.to>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,205 +67,131 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] The commit message says that from hwrm_ring_free_send_msg() and
+  the TX/RX/AGG ring-free helpers…
 
-- [High] bnxt_stop_dma() (bnxt.c:7845) returns without clearing Bus
-  Master Enable and without setting BNXT_STATE_DMA_STOPPED whenever…
-- [Medium] This series makes 'rebind the driver' the only recovery after
-  bnxt_stop_dma() has run.
-- [Medium] bnxt_en: pci_set_master() called when BNXT_STATE_DMA_STOPPED
-  is set
+Pre-existing issues:
+- [Low] bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
+  bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id (and for RX also…
 
 --
 
-bnxt_en: refuse to open a device with stopped DMA
+bnxt_en: return the RING_FREE status to callers
 
-This commit adds BNXT_STATE_DMA_STOPPED, sets it in bnxt_stop_dma(), and
-refuses to open the device while the bit is set. It also adds the bit to
-BNXT_NO_FW_ACCESS(), so most HWRM commands fail right away after DMA has
-been stopped. Rebinding the driver is the only way to recover.
+This commit changes hwrm_ring_free_send_msg() to return the errno from
+hwrm_req_init() or hwrm_req_send() instead of always returning -EIO. It
+also makes bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
+bnxt_hwrm_rx_agg_ring_free() return that value. No caller acts on it yet.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index c1c58f5c930a0..1f40914610bb8 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -7848,9 +7848,20 @@ static void bnxt_stop_dma(struct bnxt *bp)
->  
->  	netdev_err(bp->dev,
->  		   "Disabling DMA before releasing ring memory, the driver must be rebound to recover\n");
-> +	set_bit(BNXT_STATE_DMA_STOPPED, &bp->state);
->  	pci_clear_master(bp->pdev);
->  }
+> Return the errno instead. -EBUSY means the request was sent but no
+> response arrived: the wait timed out or was abandoned.
 
-[Severity: Medium]
-bnxt_stop_dma() clears bus mastering so the device cannot DMA into the
-ring and RX buffer memory that __bnxt_close_nic() frees next. The new
-bit is supposed to keep it that way until the driver is rebound.
-bnxt_resume(), bnxt_fw_reset_task() and bnxt_io_slot_reset() still call
-pci_set_master() without looking at BNXT_STATE_DMA_STOPPED.
+[Severity: Low]
+Is this always true? __hwrm_send() starts with rc set to -EBUSY. It
+returns that value from the BNXT_NO_FW_ACCESS() early exit, before
+anything is written to BAR0:
 
-The notes defer those callers to net-next. However, with
-BNXT_STATE_DMA_STOPPED in BNXT_NO_FW_ACCESS(), these paths now turn bus
-mastering back on and then fail part way through. The device is left
-enabled as a bus master with nobody driving it.
+drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
+    ...
+	int rc = -EBUSY;
+    ...
+	if (BNXT_NO_FW_ACCESS(bp) &&
+	    (req_type != HWRM_FUNC_RESET && req_type != HWRM_VER_GET)) {
+		...
+		goto exit;
+	}
+    ...
+}
 
-Suspend looks like the easiest way to get there. bnxt_suspend() calls
-bnxt_close(), which returns 0 even when bnxt_shutdown_nic() hits the
-HWRM_RING_FREE timeout and calls bnxt_stop_dma(). On resume:
+hwrm_ring_free_send_msg() runs its own BNXT_NO_FW_ACCESS() check first.
+The two checks are not atomic, though. BNXT_STATE_FW_FATAL_COND could be
+set, or pci_channel_offline() could become true, between them. In that
+case the helper returns -EBUSY for a RING_FREE that was never sent.
 
-bnxt_resume()
-  pci_set_master(bp->pdev)
-  bnxt_hwrm_ver_get()
-  bnxt_hwrm_func_reset()
-  bnxt_hwrm_func_qcaps()     <- -EBUSY from BNXT_NO_FW_ACCESS()
-  goto resume_exit           <- bus mastering left on
+The opposite case also exists. After the doorbell has been rung, a device
+that is no longer enabled makes __hwrm_send() return -ENODEV, not -EBUSY:
 
-The firmware ring state may survive suspend (s2idle, or D3hot without a
-soft reset). In that case, can the device write into the freed buffers
-between pci_set_master() and HWRM_FUNC_RESET? That includes the VF
-bnxt_hwrm_poll() retry loop. If HWRM_VER_GET or HWRM_FUNC_RESET fails
-on an unresponsive firmware, that window never closes.
-
-bnxt_fw_reset_task() is similar: BNXT_FW_RESET_STATE_ENABLE_DEV calls
-pci_set_master(), then bnxt_open() refuses with -ENODEV. In
-bnxt_io_slot_reset(), pci_set_master() runs and bnxt_io_resume() then
-fails in bnxt_hwrm_func_qcaps().
-
-Could these paths check BNXT_STATE_DMA_STOPPED before pci_set_master()
-and bail out? Or could they clear bus mastering again on their error
-exits? This patch is what makes them fail with bus mastering on, so it
-seems worth handling here rather than in net-next.
-
-[Severity: High]
-
-bnxt_stop_dma() returns early before it reaches this point:
-
-	/* A firmware reset resets the device, and the fatal error path
-	 * already disables it.
-	 */
-	if (test_bit(BNXT_STATE_IN_FW_RESET, &bp->state) ||
-	    test_bit(BNXT_STATE_FW_FATAL_COND, &bp->state))
-		return;
-
-When IN_FW_RESET is set, neither pci_clear_master() nor the new set_bit()
-runs. Is a reset guaranteed to happen before the device can reach the
-freed ring memory?
-
-One path where it doesn't seem to: bnxt_fw_reset() with active VFs sets
-IN_FW_RESET and moves to BNXT_FW_RESET_STATE_POLL_VF, and the device
-stays open. If the user then closes the device:
-
-bnxt_close()
-  bnxt_close_nic()
-    set_bit(BNXT_STATE_ABORT_ERR, &bp->state);
-    __bnxt_close_nic()
-      HWRM_RING_FREE gets no answer (-EBUSY)
-      bnxt_stop_dma()   <- returns early, bus mastering stays on
-      bnxt_free_mem()
-
-Then the POLL_VF case in bnxt_fw_reset_task() does:
-
-		netdev_lock(bp->dev);
-		if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
-			netdev_unlock(bp->dev);
-			goto fw_reset_abort;
-		}
-
-bnxt_fw_reset_abort() clears IN_FW_RESET and closes the device. It never
-issues a reset or calls pci_disable_device(). The VF timeout branch in
-POLL_VF also clears IN_FW_RESET without a reset.
-
-Wouldn't the firmware then still own rings that point at freed memory,
-with bus mastering on? BNXT_STATE_DMA_STOPPED would also never get set,
-so the new open-time check would not fire.
-
-The normal non-fatal reset path seems to have a smaller window too.
-bnxt_fw_reset_close() frees ring memory before bus mastering is cleared:
-
-	__bnxt_close_nic(bp, true, false);
-	bnxt_vf_reps_free(bp);
-	bnxt_clear_int_mode(bp);
-	bnxt_hwrm_func_drv_unrgtr(bp);
-	if (pci_is_enabled(bp->pdev))
-		pci_disable_device(bp->pdev);
-
-bnxt_hwrm_func_drv_unrgtr() can wait for a full HWRM timeout if the
-firmware does not respond. Later, a failed bnxt_reset_all() only logs
-"Unable to reset FW rc=%d". BNXT_FW_RESET_STATE_ENABLE_DEV then calls
-pci_set_master() anyway.
-
-Could the IN_FW_RESET skip depend on a reset or pci_disable_device()
-actually happening? Alternatively, could bus mastering be cleared on
-these paths as well?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> index 41d05efd6307a..50c024dd3c6c4 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> @@ -2474,9 +2474,11 @@ struct bnxt {
-
-[ ... ]
-
-> +#define BNXT_STATE_DMA_STOPPED		16
->  
->  #define BNXT_NO_FW_ACCESS(bp)					\
->  	(test_bit(BNXT_STATE_FW_FATAL_COND, &(bp)->state) ||	\
-> +	 test_bit(BNXT_STATE_DMA_STOPPED, &(bp)->state) ||	\
->  	 pci_channel_offline((bp)->pdev))
-
-[Severity: Medium]
-
-Rebinding is now the only recovery. What clears the firmware's ring
-state before bus mastering is turned back on at the next probe?
-
-With DMA_STOPPED in BNXT_NO_FW_ACCESS(), bnxt_remove_one() now skips its
-bnxt_hwrm_func_drv_unrgtr() call right away. The return value is ignored
-and no FLR follows. bnxt_shutdown() handles the same failure with an FLR:
-
-	if (bnxt_hwrm_func_drv_unrgtr(bp)) {
-		pcie_flr(pdev);
-		goto shutdown_exit;
+	writel(1, bp->bar0 + doorbell_offset);
+    ...
+	if (!pci_is_enabled(bp->pdev)) {
+		rc = -ENODEV;
+		goto exit;
 	}
 
-On rebind, the order is:
+The kernel-doc for hwrm_req_send() also gives EBUSY a wider meaning:
 
-bnxt_init_one()
-  bnxt_init_board()
-    pci_set_master(pdev);
-  ...
-  bnxt_fw_init_one_p1()
-    bnxt_hwrm_ver_get()
-    (on failure: msleep(100), bnxt_try_recover_fw(), ver_get again)
-    bnxt_hwrm_func_reset()
+ *	EBUSY: The firmware is in a fatal state or the request timed out
 
-bnxt_hwrm_ring_free() says:
+Neither case seems to cause a functional problem in the series. A
+RING_FREE that was never sent leaves the ring owned by firmware, so later
+treating -EBUSY as stuck is still correct. -ENODEV only happens after
+pci_disable_device() has already cleared bus mastering.
 
-	/* -EBUSY means the firmware never answered, so it may still own
-	 * the ring.
-	 */
+Could the commit message be reworded so it matches what -EBUSY can
+actually mean here?
 
-Between pci_set_master() and HWRM_FUNC_RESET, could DMA engines that
-still hold the previous binding's rings read descriptors from, or write
-packets, completions or stats into, memory the previous instance freed?
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 85ce4b2e297ec..c3777e85a6d98 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -7674,55 +7674,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
 
-bnxt_kdump_reset() already clears bus mastering and runs pcie_flr()
-before probe to clear pending DMA from a previous instance, but only in
-the kdump case.
+[ ... ]
 
-Would either of these close the window: a pcie_flr() in bnxt_remove_one()
-when BNXT_STATE_DMA_STOPPED is set, or a reset before pci_set_master()
-at probe?
+> -static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+> -				   struct bnxt_tx_ring_info *txr,
+> -				   bool close_path)
+> +static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+> +				  struct bnxt_tx_ring_info *txr,
+> +				  bool close_path)
+>  {
+>  	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
+>  	u32 cmpl_ring_id;
+> +	int rc;
+>  
+>  	if (ring->fw_ring_id == INVALID_HW_RING_ID)
+> -		return;
+> +		return 0;
+>  
+>  	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
+>  		       INVALID_HW_RING_ID;
+> -	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+> -				cmpl_ring_id);
+> +	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+> +				     cmpl_ring_id);
+>  	ring->fw_ring_id = INVALID_HW_RING_ID;
+> +	return rc;
+>  }
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the ring ID is cleared
+here even when hwrm_ring_free_send_msg() fails. The same happens in
+bnxt_hwrm_rx_ring_free() and bnxt_hwrm_rx_agg_ring_free(). Those two also
+clear bp->grp_info[grp_idx].rx_fw_ring_id and agg_fw_ring_id. Does this
+drop the driver's only handle to a ring the firmware may still own?
+
+After an unanswered (-EBUSY) RING_FREE, the main risk is DMA into memory
+that has already been freed. Later patches in the series seem to cover
+that:
+
+  "bnxt_en: stop DMA before releasing rings the firmware did not free"
+  makes __bnxt_close_nic() call bnxt_stop_dma() before bnxt_free_skbs()
+  and bnxt_free_mem().
+
+  "bnxt_en: refuse to open a device with stopped DMA" then requires the
+  driver to be rebound.
+
+That leaves a RING_FREE the firmware rejects, for example with -EAGAIN.
+It is not counted as stuck, and the ring ID is still thrown away. Is it
+known whether firmware can keep a rejected ring DMA-active?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202185628.847699-1-joe%40dama.to
