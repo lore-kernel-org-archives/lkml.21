@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272534;
-	b=f5FaX07O1gxugyoAELuG4/8KGEOz86WdPiVpz7C40G09857q7fpmK2qHECmizBnzN0IZ
-	 mKXhg+iWJA3VJiZUYCaE4BoO4+uGivV4XKvZ5/dZsE1lAzG89XNVDAFlQ/zkE7jl5RbdV
-	 965t9w3O3QoWTpMCs76rcpYmvchXjtR6Q54VO7s+Iq/mfnoL+Pq2CAAC/FkM8Bk0Ahv5S
-	 fmEF68mQ1JEZ8TRA4QFUTsUpX/UKcLPN53FVXFtAuGVhCiwFgVCP29mcVYmKv4PJ0RBSj
-	 ET/+TdcJgRX/0z/WjsZILw5+cKdWK4/eMHJZ7PxpWxrZr7QLlu9D09eIyvscRjccTJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272534;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tRgs5HsJ/d7Un6arFQQPbXp3KfG4C6Rk6Mmxv1QFBcg=;
-	b=dw9B6cyNEjfPr+kiiGu2QoqmzV3YOno8ht9o4/FD3zue4fTwHOWSySG+DykpTKXvDBlv
-	 QXvc9q7PePZj7LFYnxwbIp8c+3MHbKhY6S8xRow9M7Y4AyhNT9T20h4Y3Fu4eHw0OZkQ2
-	 3ZSWExRY7gevWz9xQX0WVPY9mDMr2cKLeY5RLFWdhJJaCrVUAEMIa57L3JyBikwKzmgZa
-	 xhA6ZjgJKhQxIAhbsIiUVfw/7cQq33GU6xVDLUJu8lYHBnwE6wvZwIVYCLImLyuBg/0yB
-	 PnCNFLnkYy3Gjx2cEv0+S81WWNRrRNmAy6KligbWHjvXOCohXocmIssyFQYK65WqmPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Gl4suUhQ;
-	arc=none smtp.remote-ip=162.62.58.216
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796272540;
+	b=lbCtcLIebsEDJ5g88BKTUB6p5NW8arpFk/r2sJ2Ct4Pt45GOIzM7MT4SIEuBhMmCCzTT
+	 V1toH3DihL1a5Fs42uEbmKVGO5orWMYXUe+M2yqBdIWrkp3k/0KgOCwHB9vybpTakrlgd
+	 kcTyP/5OwQhQoCs9p9yt3eiaIxoHs4OX73/Ms22vZzxmFxCRLJ0UjRFFDJpf/AsJsV1ju
+	 3C2oORCj2vA8O7r+qmXbud903qhsSRidfi8e3unUetXW05WLochGbJVqx+6HSvP1EaM6+
+	 8FV8uDc6y3z55HibOkIKBgNIdUguDJBDwG/zWBOfp+N18Cvhne4lfVtzRCVvbBE5xJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272540;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=bl1bAi3iad7wPXqyOs3lpbaWhTUhT/zBo4bXre1uspk=;
+	b=KBOiAVa09PYhZOOSf49rYoXsVvqmAIUpaD5kDzphZmOm/Q/f/oQxVxTxttCmzdcULT05
+	 JoyM0hIEKminff9pH01ZPdn55KlGmG02/J5VUt3MNG4WvYTdIiUy2OoybqEUhUl3Sb6p1
+	 gDlG9bEelTKaxcfzrVokwGXI4Kk+dj/lnO+iFDC+k8mfPgjiTkwy6PjmOpu7d196Rugj3
+	 Szq9howgTqpEdj9sVEK1wJfGXvLkswYSoOA4pqu2l1EwdjnGpvrhk0QI8mBMss4dotWmV
+	 b/tmxlvhNi3RJ4/rUlZGcDLe7ZUaCrz61wQSInVN3XEXzyJyhpzyXe6ncWz1JMHPO+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TCIa/He9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACB7606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACB7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58742606A322;
+	Thu,  3 Dec 2026 04:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Gl4suUhQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796272528; bh=tRgs5HsJ/d7Un6arFQQPbXp3KfG4C6Rk6Mmxv1QFBcg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gl4suUhQtPJtXuvVipE1qP3oaXHHgiaOzmMo1j98i0D7jnCwaV1TzLTx5cCe70ebD
-	 AiOM1vXH8ud5yvMv0Oett+XCM9Bu+7cwWKMrBwt7Hnc/4T7bReTupt/UMif8S+GLtN
-	 q2xxDWkRBuPFw25r613DOlwUeRcC8mfAhVVyEzqE=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 8DA3B8D8; Thu, 03 Dec 2026 12:35:26 +0800
-X-QQ-mid: xmsmtpt1796272526tj0f2yda5
-Message-ID: <tencent_B79ADDB1A5FD58D6E4639B9A7185C4EE2609@qq.com>
-X-QQ-XMAILINFO: NxF5De9alh3HU8uQt57ONrwMi1Lc4xwVbsHEnHfgY3OYf8dJbkVRSMDhSsZeil
-	 YcBkeJ/tvl5rz7RbIU9TlfLT3wglKBzgZTnB1VQhrciWxRg4du25bl+Mrl6pWU7z77+6Y7bXwePE
-	 J5zzkApGPws1lQKZwdL00GAaIe/DswPzmJgGYuRW9y7Rfn59ALnsQnjpO6QWbd4vGjfKMi9SJCF3
-	 rV94oqnlxH/tDytgyX5WpbZIJJMEg4WgHYin4WBQaZuTacV0XVsiry8AR0Hx53nPkbI3KAC1/nYX
-	 tlpyGfnZQE6kxdwd4RZjGKXo0OgHSVQZarkcyH5AbEUf47Pk9KdGXA1X0fm4XMabpY0Zi1s8yjGT
-	 7jtLQ7d+OhSfVV8ouIORx/Iq18hFVsWjOPN+F8uiYf40lvAshbfICWM7DAhu5jUUyenN7K72foVt
-	 IGiTqCQEtG6H1w70pVhfMlI2Po0/zOZlwvnFyF1kVMTx1Bl1knk5gjYLjTqAq5pmL+WIxLSRfy44
-	 ssOL5lRSqi2eN0MC7s6jgltPSKltRuhy/574kCA6AnQDC2/k9YLMl2476kfPvgBZVn7d87MaNc6H
-	 i1Rn24By5vOkRZOo5/6pMF2io0Hb0X2s1/vv0N/80vRHmkRK+P0L6V+Tt1FHgRBP3qgjW3JNr6CX
-	 k2GTF37qjTYsRaxf351ZHWP4eJnEgGfy0e0ceKTYfXOd2eUgdD78qBM5f5TAH/V8tJb0kQf/rjr+
-	 l5pWBYKqjMlagTLT9tfZsfII9n61Y+YGflXgVeXMnZ0tX5Am6uRNv3+ZBKKGtNlMjEVP7a4yQc0W
-	 v3ePi0hjMaNE+ZxhvwqwRV4vvRXp2Z/YH7+ugn+chEdxOzrVpXXHhm/0oJHwZmIFu5dFY+3MIo3O
-	 H/u6lrn8qU8MXT3P12E2M7XFgxf9kas+lMrOU/uXgXbm3Piq6Il3Bh9bJXVvvHw/AV9z9fVo2UjZ
-	 Wh3t5+SX4JhGGq4Je9opcWc97FLcU4MDAmqVi4+Yvt9uVSxJdh8+msFvGDhE3tECVHzPHSZ3KTjE
-	 N5vnqlqyp1/sh8FkOzkCnGispz4wAsZUNtoO/guT5S6VqMH/vQcPvQeezlMlemCPTGAGl6b64UnC
-	 lsUh9+RpAlLlQSu+0=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Shuai Liu <847807867@qq.com>
-To: shaggy@kernel.org
-Cc: jfs-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	syzbot+a2748ba908c108e7e525@syzkaller.appspotmail.com,
-	yogeshgaur.83@gmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH] jfs: fix out-of-bounds write in jfs_readdir() with multibyte names
-Date: Thu,  3 Dec 2026 12:35:25 +0800
-X-OQ-MSGID: <20261203043525.231440-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6ac3be67.34119e79.2f92f3.0035.GAE@google.com>
-References: <6ac3be67.34119e79.2f92f3.0035.GAE@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCIa/He9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796272540;
+	b=dSC30N8TDW+Lv2toVVtp6VQJW1TDRd6SMVoOGaCcWBWbpcwWHNzU+nbNM4s0Zk/5AlGi
+	 n1ljh6ILQgWtoqD05xZZtxF4ijrrF954FqsffgmlE6BqWQq7YnyR9CSCJIZCjqOOJviDS
+	 Prno6QgZ9RYu20u+odYd8SyiW9TSzMdzB9bp4+ebY1xqlUMtFzw96RBEdSBpHWJQ+1bPF
+	 dDqhfuE378Fwax4v6gvA7wq2yoVnEUJE78jF+mqUaKEiBMoH/x2v9RQAL2bgHlX7tMdCx
+	 npAOnBJdZ63UkUxCnwulXH8qzpMTuCaB2YZf1uNwoTMD4S7r3iA5dUL3RmlgCklMh6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796272540;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bl1bAi3iad7wPXqyOs3lpbaWhTUhT/zBo4bXre1uspk=;
+	b=eS6dDoEOpycAAU9/x8i9xVpec+1pZxvjIu/4gX6KwD/2gEqeVWUIQGfF1CqydQ3ZnA5y
+	 oHIfg/96MOjBDiJin6md0ndJpUhprjSYruj83YpfQ7fq5B1Z1oagsdISWIiVmRhFrl78g
+	 N4vkVGwLKTtnao15ow3V+RJ/7Ro1rGIQNXZY3vX70xBrTxI8mQXfOJHMuggGxH4VmIySM
+	 5fsdVVjpIPDKqN+8vb9++JeSIo2OEZbbyFvEQ8SLeYZyKPGExLF7+fu2FyhnpMW4bapqn
+	 DQIJv1XeJetEeHbDBu1n6Zn9JeRboPtFkZNGcePTNHm8RdWjOclov6KP1gFDxI+DtNA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 459281F008A0;
+	Thu,  3 Dec 2026 04:35:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796272539;
+	bh=bl1bAi3iad7wPXqyOs3lpbaWhTUhT/zBo4bXre1uspk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=TCIa/He9cVT+jNGzLDEeanPjAs90dzMfIGZBTp5tubfJYgbHYAHWFlyXLpBTFOzWe
+	 /vvEV3Tv853xH42U05i49RF5ufMt5LpR45B5Znk2MwFjm4CZELXvLpNf/jU5IJzKlj
+	 DAeKUv0aTadxYIwz/nZVbIFpM90vu4NUqcxOTs5S4iYjfSYLL4Egj4RhmylgDxP1F9
+	 5fGhkLsb2PjiBylY7L7zAiPgJbUAWCIHZbQ3qRacaiI5Oi1nj9CkNfFP1VVXZSjJM2
+	 YiVMwmku+t4mfEdzFypykx+TH/JD71OKI+Uuw77FTcjRgwLpKSjDl7nRGL+kqGtSju
+	 ZP/z07q9KtfyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 99CB14F7C5;
+	Thu,  3 Dec 2026 04:35:38 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Subject: [PATCH v2 0/3] i2c: add Ambarella IDC master for CV75
+Date: Thu, 03 Dec 2026 12:35:14 +0800
+Message-Id: <20261203-cv75-i2c-v2-0-8ed4bb03c85d@ambarella.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,77 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAILxEGsC/0XMyw6CMBCF4Vchs7amM0BRV76HYVHKIJNwMa1pN
+ KTvbsWFy//k5NsgsBcOcCk28BwlyLrkoEMBbrTLnZX0uYE0GUSqlItNrYScstiRK/uK68FAvj8
+ 8D/LaqVube5TwXP17lyN+1x9CGv9IRKVVQ2dszGDwVJqrnTvreZrs0a0ztCmlDzqaNJOkAAAA
+X-Change-ID: 20261124-cv75-i2c-a1b2c3d4e5f6
+To: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, 
+ Long Zhao <longzhao@ambarella.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796272537; l=1644;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=yF93q91Mip3c2gxz/jCDoaXiK4fYTf/8nnlrMbGnSBM=;
+ b=XTS9AF2WH32+rcJsCG5LkeGPGPjFoJkYcl2D0xrFAIPpcr/rcRKg1/XRckHkJilu09tPojAkZ
+ 6ZNWTT/IWt6CeB/uhIPekZTOu2vi2sPDGa/AMQf18lL1M/EbJPgaLnm
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
 
-jfs_readdir() converts each on-disk UTF-16 name into a struct jfs_dirent
-in a PAGE_SIZE buffer and only fills the next entry when it believes it
-fits:
+Add the Ambarella I2C master binding and driver used on the CV75.
+The driver supports standard, fast and fast-plus modes, 7-bit and
+10-bit addressing, and repeated start.
 
-	if (((long) jfs_dirent + d->namlen + 1) >
-	    ((long)dirent_buf + PAGE_SIZE)) {
+Please take this series through the I2C tree. The CV75 SoC and DT
+are already in linux-next; this series is the I2C binding and
+driver only.
 
-The check undercounts twice.  The name is written at jfs_dirent->name,
-past the 14-byte header, not at jfs_dirent.  And d->namlen counts UTF-16
-units, while jfs_strfromUCS_le() lets codepage->uni2char() emit up to
-NLS_MAX_CHARSET_SIZE bytes per unit; with iocharset=utf8 a non-ASCII
-unit takes two or three bytes.  An entry that passes the check can thus
-be written past the end of the buffer, which KASAN reports as a
-slab-out-of-bounds write in utf32_to_utf8():
+Tested on the CV75 EVK via the local cv75-mix branch with
+CONFIG_I2C_AMBARELLA=y: controllers probe and bus transfers work.
 
-  BUG: KASAN: slab-out-of-bounds in utf32_to_utf8+0x24d/0x3d0 fs/nls/nls_base.c:111
-  Write of size 1 at addr ffff888039ad7000 by task syz-executor304/5946
-   utf32_to_utf8+0x24d/0x3d0 fs/nls/nls_base.c:111
-   uni2char+0x35/0xa0 fs/nls/nls_utf8.c:21
-   jfs_strfromUCS_le+0xd2/0x3d0 fs/jfs/jfs_unicode.c:31
-   jfs_readdir+0x16fd/0x33f0 fs/jfs/jfs_dtree.c:2984
-  The buggy address is located 0 bytes to the right of
-   allocated 4096-byte region
+Changes in v2:
+- binding: drop ambarella,cv75-rct.h from the example and use
+  clocks = <&rct 3>. (Krzysztof)
+- binding: list clocks before interrupts in properties, required,
+  and the example. (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261201-cv75-i2c-v1-0-729176f61836@ambarella.com
 
-Check against the worst case instead: the name starts at
-jfs_dirent->name and each unit can take NLS_MAX_CHARSET_SIZE bytes.
-The largest entry is 255 * NLS_MAX_CHARSET_SIZE +
-sizeof(struct jfs_dirent) bytes, so an empty buffer always takes at
-least one entry and readdir keeps making progress.
+To: Andi Shyti <andi.shyti@kernel.org>
+To: linux-i2c@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>
+Cc: linux-kernel@vger.kernel.org
 
-Two fixes for this bug were posted
-(https://lore.kernel.org/all/20261006072656.11800-1-kartikey406@gmail.com/
-and
-https://lore.kernel.org/all/20261006124112.1703-1-yogeshgaur.83@gmail.com/)
-but received no maintainer response in over two months and the bug is
-still reproducing.  The buffer-fit check follows Yogesh's patch, which
-anchors the bound at jfs_dirent->name.
-
-Verified with the syzbot C reproducer under QEMU with KASAN: the
-unpatched kernel reports slab-out-of-bounds in utf32_to_utf8 via
-jfs_readdir(), the patched kernel runs the same reproducer cleanly
-(two runs, no KASAN/Oops/WARNING).
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: syzbot+a2748ba908c108e7e525@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a2748ba908c108e7e525
-Suggested-by: Yogesh Gaur <yogeshgaur.83@gmail.com>
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
 ---
- fs/jfs/jfs_dtree.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Long Zhao (3):
+      dt-bindings: i2c: add Ambarella IDC controller
+      i2c: ambarella: add IDC master for CV75
+      MAINTAINERS: add Ambarella I2C controller
 
-diff --git a/fs/jfs/jfs_dtree.c b/fs/jfs/jfs_dtree.c
-index 8ce6e4458cc25..7de2faf33ff99 100644
---- a/fs/jfs/jfs_dtree.c
-+++ b/fs/jfs/jfs_dtree.c
-@@ -2910,9 +2910,9 @@ int jfs_readdir(struct file *file, struct dir_context *ctx)
- 
- 			d = (struct ldtentry *) & p->slot[stbl[i]];
- 
--			if (((long) jfs_dirent + d->namlen + 1) >
--			    ((long)dirent_buf + PAGE_SIZE)) {
--				/* DBCS codepages could overrun dirent_buf */
-+			if ((long)jfs_dirent->name +
-+			    d->namlen * NLS_MAX_CHARSET_SIZE + 1 >
-+			    (long)dirent_buf + PAGE_SIZE) {
- 				index = i;
- 				overflow = 1;
- 				break;
--- 
-2.43.0
+ .../bindings/i2c/ambarella,cv75-i2c.yaml           |  62 +++
+ MAINTAINERS                                        |   7 +
+ drivers/i2c/busses/Kconfig                         |  11 +
+ drivers/i2c/busses/Makefile                        |   1 +
+ drivers/i2c/busses/i2c-ambarella.c                 | 469 +++++++++++++++++++++
+ 5 files changed, 550 insertions(+)
+---
+base-commit: 34cf6dafc47441dfb6b356a095b89c3585a93714
+change-id: 20261124-cv75-i2c-a1b2c3d4e5f6
+
+Best regards,
+--  
+Long Zhao <longzhao@ambarella.com>
+
 
