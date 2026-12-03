@@ -1,97 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320362;
-	b=dUyorTAnl3hneOsO7BzTZzxw9R4ISB+e4z4LsyXU3a6+ctkqCgP4GD/3Ogg8uYDRHQRD
-	 CFaIUDbrdpKTUbX0X0C81id1dNq41vcX6b9LbjoCf1lEZ1j6fmo/FcPpmuZHEbon2YO+K
-	 zm05L99gXp+gUGSsVAqJhCMpXkYemShSmkQmCfcvxxCZFUfgrfo4cIeW0W+jhADhMqeGs
-	 0H1n+5iEbSUCv1r6JdtBiS8sGiVGMdBVrEuYBDAc9SkonA3CtkUQyY8LpaiB959PmMQe2
-	 mrR5uXFfuUSlxDoEiuEpLpXP/2pIbG8ZMmrA7kQEA/OkQjr8GOoiQHau5hilwzhhsrQ==
+	t=1796320405;
+	b=tal92qrXxmgyVX8ymOpZRFzPQrj9JY+QxZwBGzfc7beANS8EdWX6Qa4mt//avoheVDE0
+	 sojzW6HvUlMyVHDzWvzmfOy25xPSIkLdp7v6GShorCKbbNeSsor2Zf9LUnn6NRUtndHGj
+	 HGnF7K1h2RatcUvYPnpGZj/q2/Crxoc1NHdr2RIujapqihBSwqT7WQQW6RvD6Ey2Fvx8w
+	 phcalbVk5siPD5NcxeR3+FyEjhGUIU9GVvRt95JP3RnsvbIXw8c7cTR+6HG8TAbSFCSQu
+	 Ey7EAb68QKtpTtna+2h2QR305d0zzIi7C7J6ww92ssjEOy5UQ5bw9DcKIgnHcWT8VzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-	b=akc1mQnfYGfKw+miKCkxPS8bthyonFnsh9xP1fmpBkO1DRRL7KGWwWqeq9ti2D4JSjXD
-	 0OAOkj2WM6oCU5TriPMJy+bjGZdSFl3tP04YBAQ8ACvMvFAjjVBLa3SlyQAowjzqm8Mbn
-	 jHIsVS4auEjqB3PQ2ssGtLUSkCqUCZIs55NS1M7j5uqWr7GRtlDpo+GJTuebPjQSNZa1O
-	 GLE01iYWEV+ftv7hiscyIIed+6v2bv4/NLXmhRwLedI8Xu5LvDPfhc6l5HJCmTYMpSbnW
-	 BXN2SGaHPoNFO8tbD/4qTNXolZwRWIC+GKPN9Oy9jktfO3Wv2P2PF026w5NCEe45dXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320405;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d6IqKym1Ik/5pz/PcZkotcf/Gf5NT8I/j0rRCtCVRSM=;
+	b=A6RvXLjPhZnSP7RCB9vf5jOWGb5qD0Mkzxm1IPVmh0/b9LUTnhdpnY2uBbeF/ZYoAbEj
+	 2xh2iW44SXcM7vcfNrBmlIMZ7tuLIrH5MhBz2aIYMuvtL0uOJjX9Jjj4uWCksI5Faz+/c
+	 Rzq3Ja1NiSasarkmlv040DSB+VeSgLxZNc9Ry87MxatFEa3JKqem3BfH/NaOq9kZtTipK
+	 RdFF9vUTn01k3tzYNT5Ygv0IiWq1HIWTBYNWm258UZYej+99BDJaBZXdK+u8+OpXFtJUs
+	 ZyTLXwSOD8PdevGBeEmeO/iSw6ZB2pOkXcenqL06k0K+QF4p3UwgAd1mywjwGwmmQJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3UEfH9J;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp7xoX8r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB08D606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB08D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E052606A32C;
+	Thu,  3 Dec 2026 17:53:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3UEfH9J
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso858580a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:52:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796320361; x=1796925161; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-        b=j3UEfH9JIf0r8OW7XsNYPt7GYcXKZMefuWxUXYt9qwkssooX5ZiGPIzYrCt1jQNAln
-         ufjTHr4dYICeiqDH9MW8ynzUr4Cd5Egh2h0xOGMrXsl0BWTrCQZcJ/r36XYdXG1F+3EV
-         y4FymPxpabE4ohzgAj+S7vGUrZKmfCRB6MN5EeFAr2MJAhklAFZpHkBbJOMs2cPiPptH
-         ps8Hex44Brdg9nSzNWCcxX9aBi7Lh2ZvlsEbD0laRD1hxVJEp8qgjutwdZY8Qr2vuQaS
-         tKtlEM+gzXtvlEkmSxpTq7+NuTPrqbPIDIHcVPto+w78BGDpp5AwhLjbyiNRhvyim/Vm
-         9C4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320361; x=1796925161;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-        b=qjKA9e40DAmacNZxFuqcGd5Kd1EdM+3Qc/PJjTdz5qMPXmy8Ce1VzvPp9urgyrsWKH
-         51n+ZhmF544V9GsgtvAge93QazTUm/EHebjFD/yk9Ph3/J2zysgyQtKtIzydfo69UqsU
-         dfG1izIxqXS80O//V0NvjuIPKo9hrpy8f+eZ70mxXNvJ4y8NtxL4ew1bcqV8vrRowpYW
-         Xq/SbsNPr0JuJgeavejhHbYR09jSx72DQdQoVxSj3bI0POgFjXHzCkcXPwehch1dU8nU
-         MDX0LxTUZUB3o28fDFArMbiaMJSrOKvfEm0LJBvUNsmumKVL6Iyv7UVGybAFMw/TuAOi
-         fozw==
-X-Forwarded-Encrypted: i=1; AL+hErEgFmOBzbxehhfaIk9YaINba8GcH9xGCfsJhhxYapuEmyUZHoExExDJNiaRNGs3I8hQG1fQezKwW9XFWvs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jOf3zFMNnjFmJcQ1jOLARn4NzedjsXqUuhrMRtp3RdIQ/oNc9
-	6rY9uMvtCHNF/grDoxUQHJQIMysCxUOCOEGWdju9NuIGUY+tgnWHedEH
-X-Gm-Gg: AZFdTZcpZlz+kmdA73e/BS5kZObYHR9UdhmrES4PhkidoWy5D9YPcrRrW5OB9fpdM/6
-	IfdGB0Inh9hvEguk/QVrOUiw0H0nwTdX/Z6nv8FsKtDPMs5zSBwWUNGltL0FWbOWMW+N/OT917J
-	GpM2C5I6HM+wRMXSUP/Lh++k195shrflZFm62x25GFPJwg0rzIKWU1fGx6fK1GvcbSLtpyFpqHv
-	/tv00qmnqTxFS3FLQFvOYQM8doXER9g6XWn3GBpZW0ULr9dYg1XgI5AQ8+lHFA/LCYxE7jmw7ZU
-	ag675bTZ7mT9qvnFG2C+G3xL979fHWYYdZfXGA3obOX53DBOaWKdq/QZo3O+zknUagd0+zLflNm
-	Z6Ki3cYj5CoIhqvqghJALVVsjnKfCVvbvC1uZIhWLHRnCLOA8E1bwV/0pEX3v63jJCjNPFg1WJQ
-	lEkOY7OpQGZDmhPqUHyPBG7Bn+ST+NKm1ZToTQ2l2i6YUuUmyH0QVsxfg0Y3+mrJjzM/P0ju9lQ
-	Un6n8skBDL24tpKlHUb/mxFZ3IM5fAldx++wcnJuSNVHEH1GDPtIpzvTw3EW36/YU1DO3UKZNkO
-	hb3YiGkVP8Qn8URXudS2iPt2UvDe8T48NiXN6UxBSMlIHI1GVg==
-X-Received: by 2002:a17:90b:4c86:b0:3b0:9bfa:72ac with SMTP id 98e67ed59e1d1-3b5cb6a5761mr1749552a91.21.1796320360784;
-        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
-Received: from localhost.localdomain ([115.73.20.187])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm5597590a91.3.2026.12.03.09.52.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
-To: afd@ti.com
-Cc: nm@ti.com,
-	ssantosh@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: ti: wkup_m3_ipc: Use the device's own state in remove()
-Date: Fri,  4 Dec 2026 00:52:32 +0700
-Message-Id: <20261203175232.57338-1-nhat.tranminhk2@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
-References: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp7xoX8r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5F01F00893;
+	Thu,  3 Dec 2026 17:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796320405;
+	bh=d6IqKym1Ik/5pz/PcZkotcf/Gf5NT8I/j0rRCtCVRSM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Lp7xoX8rLZeYvTXOAeFQByNfh5FEXC325stGxHw+0WFRAgN725/P96HX076I63+C6
+	 Ly524YCBRjgUt6ho99WQzwNEq2w/hG5U474N7PwcJjPfCIzFBm8YcZEe86ii1cRdm+
+	 GJAuh0Clo5omfVIurXlcBukuRXrWaIMo156lRXcva78bvq+yUH1o5VjG6kFbUZ1Ta8
+	 Dal4HUyp1ah+CmeyWhgGHUQIScafkuqJBQcJ3qr1eotZ7C2x3XG1MGvl83lZnNQTGN
+	 th9Kl/yfOPByIpkn18q1QTlDbNOMtTD/WWVMCrlIVKcrI34xo9Sa6YIx4H+Zx8Q/w6
+	 bTDO+ZhmJTZeg==
+From: Sasha Levin <sashal@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Ajay KV <ajay.k.v@intel.com>,
+	Kiran K <kiran.k@intel.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-bluetooth@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
+Date: Thu,  3 Dec 2026 12:53:22 -0500
+Message-ID: <20261203175322.4123696-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
+References: <20261203105952.3324247-1-sashal@kernel.org> <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,58 +68,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-Dear Andrew,
+On Thu, Dec 03, 2026 at 11:16:40AM -0500, Luiz Augusto von Dentz wrote:
+>Can you give some more context so I can try enabling it in our CI to
+>avoid committing new code with this problem. (No need to respin just
+>want a lead to enable this sort of errors in our CI).
 
-> Good find, but this fix is incomplete. You'll end up with the same NULL
-> dereference in `wkup_m3_ipc_resume()` should we go into suspend before
-> firmware is loaded, same for debugfs access before firmware.
+It just needs clang 23 or newer. CONFIG_WARN_CONTEXT_ANALYSIS depends on
+that and defaults to y, and drivers/bluetooth and net/bluetooth already
+have CONTEXT_ANALYSIS := y in their Makefiles. They're warnings unless
+CONFIG_WERROR is set.
 
-Thanks, you're right. I tested it on v1 and resume crashes too when
-the firmware is missing.
-
-> The core issue is that `m3_ipc_state` being set is used both to signal
-> the core is available, and access the device structure in functions that
-> can't get it through other means. It would be betterto split these two
-> which also solves the issue here.
-
-I sent v2 with this approach:
-https://lore.kernel.org/r/20261203174139.55646-1-nhat.tranminhk2@gmail.com
-
-I changed a few small things from your diff:
-
->>  struct wkup_m3_ipc *wkup_m3_ipc_get(void)
->>  {
->> -       if (m3_ipc_state)
->> +       if (m3_ipc_state->available)
->>                 get_device(m3_ipc_state->dev);
-
-m3_ipc_state can still be NULL here, e.g. if pm33xx probes before
-wkup_m3_ipc. So I kept the NULL check:
-
-	if (m3_ipc_state && m3_ipc_state->available)
-
->>  void wkup_m3_ipc_put(struct wkup_m3_ipc *m3_ipc)
->>  {
->> -       if (m3_ipc_state)
->> +       if (m3_ipc_state->available)
->>                 put_device(m3_ipc_state->dev);
->>  }
-
-I left put() as it was. It should drop the reference even if the M3 is
-no longer available. Also m3_ipc_state is NULL again after remove(), so
-this would crash if pm33xx is removed after wkup_m3_ipc.
-
->> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
->>         if (ret)
->>                 dev_err(dev, "rproc_boot failed\n");
->>         else
->> -               m3_ipc_state = m3_ipc;
->> +               m3_ipc_state->available = true;
-
-The thread starts before probe sets m3_ipc_state, so I used
-m3_ipc->available here instead.
-
-Best Regards,
-Nhat Tran
+--
+Thanks,
+Sasha
