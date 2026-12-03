@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289514;
-	b=T9KkdIugu1FtlV9IuAj3om6OFyrd2yK9Ib3wZJyw3YqLEOb1mznxBzaR9560YMp7ztek
-	 kq17Ii0AkiZC32i7O+KcZ0xy3kjzSH7C/vW8GHkJVp0WJAYVUAwQvMY2y81fWQ+0rshho
-	 sufbGrB3H+kY5m9gWEq1NID86aVfPAdHC3Tc/zfsLFzvTzUFA5FUk87pSRa8GAomwpVEb
-	 KDZLGLhiC1+9yVgfXlrdg7clLXpgbu0KZMnoubnMUVBAGhvESonVkId4ouGuNim1HErOz
-	 MJhv9lLSCfDKvT1WGZNs/53CPIM7YL7FNnvskScfwqZvAEQgn4+B6Dj6UEBTM7Iy6IA==
+	t=1796289536;
+	b=hH/g8CPSQgcnv2HDdWaDpuYhQ04s4xiZLWqYHO4o/lub4LaDen/1cIpaFYG5UoIV36nQ
+	 l4N0AvZL5ydqSvv6PBTi7U1zf22gUJGsSLfsGqy/Y+Fei4sYLEUiLDSXmngzhinoAPV+p
+	 2/D5ou/FmTYaeqfzK7nP8MFPY98XHnAclYkclw3A9f7Lbz6xgjYytOyJwqNgW60ECC4PK
+	 LyXCpVfXt4oEh9aNtynm6V6sjs2g+0cjOT6s1ABe8SyIUZwMttrbig3HKjfz5gai0ZntN
+	 Uhk4SER7wffmrpJLaSNEhsaLVCN5mFEDAApg3+ckqg2gYgC+xygmTGlleraER7EPskQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289514;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JcAEgrctc+6o0Oc9oXeKCpr8KuVSLWSODnfqYqPWfcA=;
-	b=k29xq/NDDtl8i1a6Gjg5dBBAF4UczbUZF4dwyL+cH+sUWUiCo9d+To7yw5sIMYuC7Xr+
-	 tt7BAhPMwUUkMbMlqrL72LTaTgTttPfR9jT2KRC1NLt3/VfrwsK2NgBQjxV0yMYBEt0T0
-	 aOGvHiZFRy7QbxCQ//B2Jkzlj+CkreutbTmPX4GlrxvDNC1+zcaaPhbL7gmnbz2xE8Htx
-	 ASZQwUnYFnKABaBHilsrOgP9DPr5J6NolSXzVH9kR98RFYHL4C2fl8zMqGMoGNJudd28F
-	 FNi0mHNsLQJ9pwe/NgxVyidr8clJPUj+zrpWAv8WcKHqa/PvDwwFWvbKD51I5RHickA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289536;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=JL2FsMXMwB+l4zy9ic92Mh5pD7D/ARkcfYqfm7XEDhY=;
+	b=T2VdxmC1usyRE05YxqwvoXlsH5KjcCfopNNNRbDU79BRK6AYqidVzlOk/K7m6/f8A5y9
+	 QBMqXyDWacGOA0jSvkep2/J1D8iNGRzLxe3+Rjm/ROLBwbZDWuPkPUqTfk8k9jEgEehrh
+	 YoaAF66oobMwarK6qv0Snt5y1bFL97wokxMev8Ve6SU9SLrej/xWwAQBGmn3BoVjeyzGi
+	 vlK5icTagOdUte5URmJbCtjJ6WM8rv+cg997vsgjqDkJ0zAyLCoWnkuNX8Rl8yVfdbW+u
+	 Y0g6oir+N9mGWShPaQ2a27UmnNzdp0ViGyGyDESJDpbtMh3G5TzH6948WWvn4hYhAhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3sA4JqD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HuhEtGjr;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF20606A688;
-	Thu,  3 Dec 2026 09:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73958606A68B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73958606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3sA4JqD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB16C1F00893;
-	Thu,  3 Dec 2026 09:18:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289514;
-	bh=JcAEgrctc+6o0Oc9oXeKCpr8KuVSLWSODnfqYqPWfcA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V3sA4JqD3JgHr+60aBy2sP8xCNQRDdbnh+QCGfKRp7UsRVow9vmK9z7tcRGlL/YrC
-	 Qa+/qpcK0EL+rlOhMlnxoSMRO5zYkAKJzsmtblunUwuIyPs4sF11cjEfl9IRvXlUbp
-	 zzAZGUrRpoYma7md/M/Zl+ukXRqg5EuKLbwfALpSVTSKYmJ7ZcGdg3qH0lUJBDAvWy
-	 A9od3W7PEZZUaHfI1QjI/qvKZej3sstPBL81/bdtfFVv6nqWuzC/C3gIdGw7dzPd33
-	 2WSNodctbzJdeNnIldTgUd2WH0F9mY+ecV5Ek0Ctcw8yOrVrmGfpJ85KTOMcWTz2cq
-	 mRpWYVHI3Jf8A==
-Message-ID: <a1556826-ec7c-49a2-9ab0-5268f7db64f1@kernel.org>
-Date: Thu, 3 Dec 2026 09:18:29 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HuhEtGjr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796289536; x=1827825536;
+  h=date:from:to:cc:subject:message-id;
+  bh=JL2FsMXMwB+l4zy9ic92Mh5pD7D/ARkcfYqfm7XEDhY=;
+  b=HuhEtGjrseebmDA3481y4FZcl6AXz6TNdyHHEe/XB/WN0EWmO2HdLF4y
+   sk04qn+rXKD/RS4mgRCtFqznyC9PmddLdKNrXQLh/9FEk/gEGGRwJwDTu
+   GnjzDVgDEmYfXK9cKkUXPzcfZA2cw4XEVHCV4p63pVuYijGbztYhPw1xA
+   ZeOeUd13PTM+TYqSn8nEWcS7uZJ2nY0el2NMpg41YvyA6jo9rE2w/zzrK
+   USUAkQGbky1z1iHh9aS83PmFZEAGp/MK9LBJjbiwlGMKiT7R4F28Xo8/0
+   NNO4teHAhv+7yIZCdAwIAotLVRyhgR6yO4/E4Yu1Nm0gfJ8UtM7zeYtrq
+   g==;
+X-CSE-ConnectionGUID: rKmhuJBaQuOxshzWiAHuyA==
+X-CSE-MsgGUID: 93G3/r0PRxOyiBAkMKq7Tg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5251186"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5251186"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:18:55 -0800
+X-CSE-ConnectionGUID: lY1017avQf23ARrO/pwfmg==
+X-CSE-MsgGUID: lxAB5iB6RtqpmzTGQmBiQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14082629"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 03 Dec 2026 01:18:53 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ2xn-000000003eM-0TEe;
+	Thu, 03 Dec 2026 09:18:51 +0000
+Date: Thu, 03 Dec 2026 10:18:06 +0100
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>
+Subject: drivers/dma/bestcomm/bestcomm.c:31:9: sparse: sparse:
+ Initializer entry defined twice
+Message-ID: <20261203101404.t3TCDPyS-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,233 +80,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] media: qcom: iris: Fix IRQ disable depth imbalance
- on watchdog interrupt
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Hungyu Lin <dennylin0707@gmail.com>,
- Stefan Schmidt <stefan.schmidt@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Wangao Wang <wangao.wang@oss.qualcomm.com>
-References: <20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com>
- <ebcOf5Ck0Pen7BPro_uyjade7_7kgaOrUQ7aK1KItkLFfBo0VYnNk2s8vyUkUC6lQrhrAZZPs4mkcFrzZeSwiQ==@protonmail.internalid>
- <20261203-fix-disable-irq-safely-v4-2-2774a9e036b2@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261203-fix-disable-irq-safely-v4-2-2774a9e036b2@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 03/12/2026 06:59, Vishnu Reddy wrote:
-> Currently, the hard IRQ handler disables the IRQ for every interrupt
-> to keep the level triggered IRQ from firing again until the threaded
-> handler clears its source. The threaded handler then re-enables it for
-> non-watchdog interrupts. Instead of doing this manually, IRQF_ONESHOT
-> can be used, which keeps the IRQ masked until the threaded handler
-> completes.
-> 
-> If power-off runs after the hard handler disables the IRQ but before
-> the threaded handler updates core->intr_status, and the stale status
-> indicates a non-watchdog interrupt, power-off disables the IRQ again.
-> The watchdog handler does not re-enable the IRQ, so the two disables
-> are not balanced by the single enable in power-on.
-> 
-> Request the IRQ with IRQF_ONESHOT and remove the hard IRQ handler.
-> The watchdog interrupt stays asserted until the VPU is reset, so mask
-> it in the wrapper interrupt mask register when it fires to prevent
-> repeated triggering. The next power-on unmasks it again when it
-> initializes the interrupts. Power-off disables the IRQ once and
-> power-on enables it once.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 57946765c242005bdb16d17944c27662c8c5b013 dmaengine: bestcomm: Enable compile testing
+date:   8 weeks ago
+config: powerpc64-randconfig-r2300-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203101404.t3TCDPyS-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 15.3.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203101404.t3TCDPyS-lkp@intel.com/reproduce)
 
-Great.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 57946765c242 ("dmaengine: bestcomm: Enable compile testing")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203101404.t3TCDPyS-lkp@intel.com/
 
-> Fixes: bb8a95aa038e ("media: iris: implement power management")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+sparse warnings: (new ones prefixed by >>)
+   drivers/dma/bestcomm/bestcomm.c:94:30: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got struct bcom_bd *bd @@
+   drivers/dma/bestcomm/bestcomm.c:94:30: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:94:30: sparse:     got struct bcom_bd *bd
+   drivers/dma/bestcomm/bestcomm.c:185:19: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *[assigned] var @@
+   drivers/dma/bestcomm/bestcomm.c:185:19: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:185:19: sparse:     got unsigned int [usertype] *[assigned] var
+   drivers/dma/bestcomm/bestcomm.c:186:19: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *[assigned] inc @@
+   drivers/dma/bestcomm/bestcomm.c:186:19: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:186:19: sparse:     got unsigned int [usertype] *[assigned] inc
+   drivers/dma/bestcomm/bestcomm.c:192:21: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] *[assigned] desc @@
+   drivers/dma/bestcomm/bestcomm.c:192:21: sparse:     expected void volatile [noderef] __iomem *d
+   drivers/dma/bestcomm/bestcomm.c:192:21: sparse:     got unsigned int [usertype] *[assigned] desc
+   drivers/dma/bestcomm/bestcomm.c:193:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] * @@
+   drivers/dma/bestcomm/bestcomm.c:193:25: sparse:     expected void volatile [noderef] __iomem *d
+   drivers/dma/bestcomm/bestcomm.c:193:25: sparse:     got unsigned int [usertype] *
+   drivers/dma/bestcomm/bestcomm.c:194:21: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] *[assigned] inc @@
+   drivers/dma/bestcomm/bestcomm.c:194:21: sparse:     expected void volatile [noderef] __iomem *d
+   drivers/dma/bestcomm/bestcomm.c:194:21: sparse:     got unsigned int [usertype] *[assigned] inc
+   drivers/dma/bestcomm/bestcomm.c:301:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got struct bcom_tdt *tdt @@
+   drivers/dma/bestcomm/bestcomm.c:301:27: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:301:27: sparse:     got struct bcom_tdt *tdt
+   drivers/dma/bestcomm/bestcomm.c:302:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *ctx @@
+   drivers/dma/bestcomm/bestcomm.c:302:27: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:302:27: sparse:     got unsigned int [usertype] *ctx
+   drivers/dma/bestcomm/bestcomm.c:303:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *var @@
+   drivers/dma/bestcomm/bestcomm.c:303:27: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:303:27: sparse:     got unsigned int [usertype] *var
+   drivers/dma/bestcomm/bestcomm.c:304:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *a @@     got unsigned int [usertype] *fdt @@
+   drivers/dma/bestcomm/bestcomm.c:304:27: sparse:     expected void volatile [noderef] __iomem *a
+   drivers/dma/bestcomm/bestcomm.c:304:27: sparse:     got unsigned int [usertype] *fdt
+   drivers/dma/bestcomm/bestcomm.c:307:35: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *d @@     got unsigned int [usertype] * @@
+   drivers/dma/bestcomm/bestcomm.c:307:35: sparse:     expected void volatile [noderef] __iomem *d
+   drivers/dma/bestcomm/bestcomm.c:307:35: sparse:     got unsigned int [usertype] *
+>> drivers/dma/bestcomm/bestcomm.c:31:9: sparse: sparse: Initializer entry defined twice
+   drivers/dma/bestcomm/bestcomm.c:32:9: sparse:   also defined here
+   drivers/dma/bestcomm/bestcomm.c:456:9: sparse: sparse: Initializer entry defined twice
+   drivers/dma/bestcomm/bestcomm.c:457:9: sparse:   also defined here
 
-With the amount of change since the RB was given, I don't think this 
-patch can continue to carry it. A significant change to code should also 
-come with an honest appraisal of whether RB should be carried and "doing 
-the right thing" if not.
+vim +31 drivers/dma/bestcomm/bestcomm.c
 
-I think this patch now requires a re-up for RB and TB since it has 
-experienced non-trivial churn.
+2f9ea1bde0d12d8 arch/powerpc/sysdev/bestcomm/bestcomm.c Sylvain Munaut   2007-09-16  27  
+66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  28  /* MPC5200 device tree match tables */
+57c0342239b028d drivers/dma/bestcomm/bestcomm.c         Fabian Frederick 2015-03-16  29  static const struct of_device_id mpc52xx_sram_ids[] = {
+66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  30  	{ .compatible = "fsl,mpc5200-sram", },
+66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24 @31  	{ .compatible = "mpc5200-sram", },
+66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  32  	{}
+66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  33  };
+66ffbe490b61568 arch/powerpc/sysdev/bestcomm/bestcomm.c Grant Likely     2008-01-24  34  
+2f9ea1bde0d12d8 arch/powerpc/sysdev/bestcomm/bestcomm.c Sylvain Munaut   2007-09-16  35  
 
-> Tested-by: Wangao Wang <wangao.wang@oss.qualcomm.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+:::::: The code at line 31 was first introduced by commit
+:::::: 66ffbe490b6156898364b3f20a571a78f8d77bc8 [POWERPC] mpc5200: normalize compatible property bindings
 
-That said, I think this patch is correct now.
+:::::: TO: Grant Likely <grant.likely@secretlab.ca>
+:::::: CC: Grant Likely <grant.likely@secretlab.ca>
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-
->   drivers/media/platform/qcom/iris/iris_hfi_common.c | 12 ++----------
->   drivers/media/platform/qcom/iris/iris_hfi_common.h |  1 -
->   drivers/media/platform/qcom/iris/iris_probe.c      |  5 +++--
->   drivers/media/platform/qcom/iris/iris_vpu_common.c | 13 +++++++++++--
->   drivers/media/platform/qcom/iris/iris_vpu_common.h |  1 +
->   5 files changed, 17 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-> index dad906d03fdc..ed8d6e0368b4 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-> @@ -90,13 +90,6 @@ int iris_hfi_core_init(struct iris_core *core)
->   	return hfi_ops->sys_interframe_powercollapse(core);
->   }
-> 
-> -irqreturn_t iris_hfi_isr(int irq, void *data)
-> -{
-> -	disable_irq_nosync(irq);
-> -
-> -	return IRQ_WAKE_THREAD;
-> -}
-> -
->   irqreturn_t iris_hfi_isr_handler(int irq, void *data)
->   {
->   	struct iris_core *core = data;
-> @@ -107,14 +100,13 @@ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
->   	mutex_lock(&core->lock);
->   	pm_runtime_mark_last_busy(core->dev);
->   	iris_vpu_clear_interrupt(core);
-> +	if (iris_vpu_watchdog(core, core->intr_status))
-> +		iris_vpu_mask_watchdog_interrupt(core);
->   	mutex_unlock(&core->lock);
-> 
->   	if (core->hfi_sys_ops)
->   		core->hfi_sys_ops->sys_hfi_response_handler(core);
-> 
-> -	if (!iris_vpu_watchdog(core, core->intr_status))
-> -		enable_irq(irq);
-> -
->   	return IRQ_HANDLED;
->   }
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.h b/drivers/media/platform/qcom/iris/iris_hfi_common.h
-> index 16099f9a25b6..366c9b81675c 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.h
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.h
-> @@ -157,7 +157,6 @@ int iris_hfi_core_init(struct iris_core *core);
->   int iris_hfi_pm_suspend(struct iris_core *core);
->   int iris_hfi_pm_resume(struct iris_core *core);
-> 
-> -irqreturn_t iris_hfi_isr(int irq, void *data);
->   irqreturn_t iris_hfi_isr_handler(int irq, void *data);
-> 
->   #endif
-> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-> index 343e44c6b9c4..cecd2282e29c 100644
-> --- a/drivers/media/platform/qcom/iris/iris_probe.c
-> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
-> @@ -311,9 +311,10 @@ static int iris_probe(struct platform_device *pdev)
->   	if (IS_ERR(core->ubwc_cfg))
->   		return PTR_ERR(core->ubwc_cfg);
-> 
-> -	ret = devm_request_threaded_irq(core->dev, core->irq, iris_hfi_isr,
-> +	ret = devm_request_threaded_irq(core->dev, core->irq, NULL,
->   					iris_hfi_isr_handler,
-> -					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
-> +					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN |
-> +					IRQF_ONESHOT,
->   					"iris", core);
->   	if (ret)
->   		return ret;
-> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.c b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> index 1e183fc4e58c..a1bab1fb236a 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> @@ -135,6 +135,16 @@ int iris_vpu_watchdog(struct iris_core *core, u32 intr_status)
->   	return 0;
->   }
-> 
-> +void iris_vpu_mask_watchdog_interrupt(struct iris_core *core)
-> +{
-> +	u32 wd_intr_mask = core->iris_platform_data->wd_intr_mask;
-> +	u32 mask_val;
-> +
-> +	mask_val = readl(core->reg_base + WRAPPER_INTR_MASK);
-> +	mask_val |= wd_intr_mask;
-> +	writel(mask_val, core->reg_base + WRAPPER_INTR_MASK);
-> +}
-> +
->   int iris_vpu_prepare_pc(struct iris_core *core)
->   {
->   	u32 wfi_status, idle_status, pc_ready;
-> @@ -239,8 +249,7 @@ void iris_vpu_power_off(struct iris_core *core)
->   	core->iris_platform_data->vpu_ops->power_off_controller(core);
->   	iris_unset_icc_bw(core);
-> 
-> -	if (!iris_vpu_watchdog(core, core->intr_status))
-> -		disable_irq_nosync(core->irq);
-> +	disable_irq_nosync(core->irq);
->   }
-> 
->   int iris_vpu_power_on_controller(struct iris_core *core)
-> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.h b/drivers/media/platform/qcom/iris/iris_vpu_common.h
-> index a62b6184bde7..7ab77c786e35 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vpu_common.h
-> +++ b/drivers/media/platform/qcom/iris/iris_vpu_common.h
-> @@ -32,6 +32,7 @@ int iris_vpu_boot_firmware(struct iris_core *core);
->   void iris_vpu_raise_interrupt(struct iris_core *core);
->   void iris_vpu_clear_interrupt(struct iris_core *core);
->   int iris_vpu_watchdog(struct iris_core *core, u32 intr_status);
-> +void iris_vpu_mask_watchdog_interrupt(struct iris_core *core);
->   int iris_vpu_prepare_pc(struct iris_core *core);
->   int iris_vpu_power_on_controller(struct iris_core *core);
->   int iris_vpu_power_on_hw(struct iris_core *core);
-> 
-> --
-> 2.34.1
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
