@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796304284;
-	b=1AJXCDsdtDebJXaC28yJP0RAhhBYzjoFRs7E1VH1u6HFnK6Wek9+tTYT6f9aLIT81euu
-	 eUuCEtmhjWel+ENTeFDq37Y8ZMjc+16b0jb2MDIEI6TY0rar6Gx8lN4Pbmy7Hxq3mUIEp
-	 xTIPCnIvXUe4hRca1kHYLyKQL5HnJiU1X5nHHJKzb7FUA3YV70kN8gb935IUKncJXzFol
-	 LjLreKTi+9EqiL/fnX18xGXTiEfrLJ86b7d0+1/aW4+G44xpNkuwtHiWSPYnxuodSckWu
-	 cWyha+J7AfLounKTTWjB/em7F73cwMg6j0Y0sHlN3J7MEvYMb6zmz/2QtqJJ1bVgM/Q==
+	b=DyQ7sxW1nppGNFpqiFI85hVfCyx5vrm17QIWS2VtKt+HkEAoH2XJM3+iOucdnLtmzad2
+	 PqqXg10cYMQpGikZjc/6nF9yUdeI5eNXYo5UdOsr4pbOnJB0o7Yc02UcbdS/IrHeYCM94
+	 GUfDcT7inoRmdU5by9cS780ujB4jIv9Yvzs7MBWTYy2FH3szdDJO+cNoiADh/HE+rBbdc
+	 11lTttGFliF+ZtdDoT2Q7sYMZznKSZ4w4LJTHxFZ4FDMnzISxDTJeNIafYHqri1m4WvHk
+	 VRBntk3xsiHAxWtRfqKC1UIYSy/GsMwIySbysy6D63EgEZJlaK/LU4JCKmWDd1rOKmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796304284;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	b=VIimiCZrQrmnRU5hQ+tqlLkja2/iWuEwWh0h/XYXUz+P+QkZqEAsNoaOFGJECb4EVkbR
-	 xqAsfvXgoKey2izS8SeWvUFsekLQ/cNevrj+1ijwRHKk/bkBIQ0xeM+QsEWCFxKjiMfHP
-	 nws/fAHdYyYYPXEENtJXyHx/4oVryVmp44RnqVaEmibtnwhDlXPe7CAnPghJXPcG+OEXs
-	 GN5pJXDCkSr5yjb7ArHhaeaCF6vOAM400MfgENywWLZYEvtxs8Pa3OO6YcoJk1P5eg8ac
-	 hPhYPsk0mDPV7LjqjGqlNOXV5sXk6bhIlTe13otnEPScGBPjRKyZW9c5nsFsB10+qvQ==
+	bh=yg19wJ/+fnxJuLYGoL5ZNep/DaqQjgcbu9MtuyY5VZM=;
+	b=TXdwjWSsjONNukTa48Am7MVaGarsNizrIONeCc2ByHIgXnW3Qxir8FQBm9taeiDS3I3p
+	 vxyFjb9KUC+VrYjZhXDCNvKzbxgdC6xHI5kndd+sIP3bhvN2BHhflT+ilMDMHDWTNrF01
+	 eatadTSVTUDT9KdpDUU7fU9rUe0yYWtU1k5J8wC5VTmFhvKvG8msWCzu/oG332gVG5Idi
+	 Kb52LyvXHTgGyF9G0R7L7csZFQFrSLnnp3ZzrI5ZJg1G7iIRjsNshz/DdlnRc2vllnWEe
+	 l8pOxkvD1xmb0+IJxTIw9z5a4K/roSjyOlea08LX1LXjgRyzx/h9Lb7I0SF7rpIwvfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9c0A0Qb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTPLyrIr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC9D606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34C7606A332;
 	Thu,  3 Dec 2026 13:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9c0A0Qb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTPLyrIr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796304284;
-	b=10IKMfdAto4AriIT/B9wjxpBWsfqfQevAU5avhdj9HyPcCwuXMAO/JEaBWiE9f8j7HeW
-	 FVO+7V6TkY6UiDSzkgNNxmKFL9l6tt1gLEjOEY7LLZlyIwP8H96AbvBlMTXOCwsekHrhS
-	 rgwEL5dQtvuurnVSI+fZqW0YXspMawKlC0BNcRB41gGtXqFgwQbqoLogPX0hghDj0Wy/r
-	 cz/xKnjW9ExoCgpgTxmr/xqgXzAaPz1Mq7V6YAdMICFuKQGji+czFWX1tJNPhsgoj0059
-	 BLF4P95rywtnW3/7OLx7XVl5Vpv3B5XHKj18ftdvU4RTl+W2nAOkvLWa/4mkYdkt1bg==
+	b=Jw1PlmGoRS5iHviOEgiDVy9TUyv8z1BvGuEiEMKoUGZxj79HTSZd/HwcQyMRR1erANH5
+	 s/9JYaSTlcDt07JHSF9i/BP8Pfebagb7kDzMgy0g5H7cSxoprg1b4qfTwaLSVxdK1en4e
+	 F4ZskPoarWzrqDnIvGRD48Dygs5zneumghaCi6TtWa0nN/II7KCrsUIiqRFqsSj5jW68A
+	 12ijqVHnIYDDfKJd2Rqw6/oa2kudY/ZDoz92trsxq1foQi8YtVTsceNsuGVC8zfvey4YN
+	 /S9q5re/CQo3BtEJZ0jygabAzf3icoY71azJ8qMwuWh/AjYRNH0M4bj+IRr7IijIyNg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796304284;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	b=R6o0wf00J86MZINZNOasd5/GQUI+/vIu9vjNazvCKZJIV+4QXID7TNgZezasqYN4Nltu
-	 b9fkWaj8L5ZhljZjQ8aEKUIGOOoI6uv5VnfyrPdNuE5VhPLVDwPN5sOk9iHVhEnxf52AB
-	 f8/RvlMWW7rl0QFxvpEFyXf9NxBiIsvE0icQrrLJoeT98tkhhbBI9w1yu0H0e3TCc+PWL
-	 /hJemTouM4TlReZXiK49AJMjIQIw10PTWf4XwEgD6xXLPOuHuaZXJu0j1PxlXb5kdefjS
-	 TdlQxR5bvwhbjfIcTpqvY4qM/ErOum9/TONW9nf2wNGyQ9WXbJt9/6r+FnawFy406hg==
+	bh=yg19wJ/+fnxJuLYGoL5ZNep/DaqQjgcbu9MtuyY5VZM=;
+	b=ubjarBiSdOGNplX/1KfaNqKCH02kKgYGyAI1F9Y95YjUHG6vIGEXMAEQV6AmnqLVhEjQ
+	 ZOi4KEQyYQ50ZeTgOzRusVU+RAMzeSkjNNyjPIEzCzXwoynscM8ZguoqtrtyfD4xdTmW3
+	 xPvvOYy2o5B403sxmxrzUE0Kr0NwQ9SV1JwscoZPmGqP4H8agArH6Nb29IpH6I2G/Z1GK
+	 3vpUFAdZ/YqR2qk2gwaCpJIjS4pyKJAL0tx3ptGa3jpBcOQ6rcTNCG7shdlShMAlqz5oX
+	 4b1Z5jf6opVgfJX+WqAhGB09eUfSAQgAH3m/99CuHI4BoMbm8HDw4czwfOYX0+hE8DQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E77641F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id BCB1B1F000C1;
 	Thu,  3 Dec 2026 13:24:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796304284;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
+	bh=yg19wJ/+fnxJuLYGoL5ZNep/DaqQjgcbu9MtuyY5VZM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C9c0A0QbTKyYXAYs8lNHb7zEJC0cDuxRo9XbGeB/VHm0qzUKhVd1T0/9htS+MYBJN
-	 I6b8fox8qgKjQDWZ6/z+C5Z+K7N8AO5IbwoNhDZBeTD7rZu8DXdYWRy2Nh4KnIDgN7
-	 G0i4xxOiLvu/mZodC58aLadSoimhCPgiiFMpojxZ+zdDRQcjyV9u7uRTGj2plTwcRK
-	 tRxOZKR3X0s7J4s4kg5IQI/Q7x4Jz+7iZWmDwgST4XPqeL9QBNnF9CTZw5xWe6N+s4
-	 jdmjQK6dlymhY7+o3kxBEirdYiD3MxnqpfMgY0yJPE/KZmQClJ4xL8K8ZxBPDJbAFM
-	 yz9UoJ1YvErPA==
+	b=HTPLyrIrr1uqIxygZ8svimUL76gks2Z6gAE6cLhZyEK6Q3rX9sU/4LDwClmhhgzCs
+	 WJ42/wBTbJhdTGKaeSgWVSjh/dyqXpGNYa6uVSdrEgrOKvVquKp4yTEV8WhcW5d8Eu
+	 s5z1k5gWIfsncmD9Hq4wP4hmz4mj1RwHzfygMQ6O2gJcMpC3aqnmKaqgvy1vQ24sHl
+	 w+tbTQ3g4aqh6J5jQdNS0k0HuIM0Wu/wrIecPWm9pfubGKezNvbUaUtQCwKYufK4gX
+	 fdY4xAj8vsdKGLnTf30bhqEx67tleKCVlIyPcxSVdIZBtugWHtpdTWnAIly2Absw0G
+	 l0yz9mHgVOS9A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F5D44F9B3;
+	by lkml.kernel.org (Postfix) with ESMTP id 45C3D4F9AF;
 	Thu,  3 Dec 2026 13:24:43 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 03 Dec 2026 14:24:23 +0100
-Subject: [PATCH v2 4/4] libceph: advertise SERVER_REEF
+Date: Thu, 03 Dec 2026 14:24:22 +0100
+Subject: [PATCH v2 3/4] libceph: decode and apply pg_upmap_primary mappings
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-libceph-upmap-primary-v2-4-8a15d2fc7318@clyso.com>
+Message-Id: <20261203-b4-libceph-upmap-primary-v2-3-8a15d2fc7318@clyso.com>
 References: <20261203-b4-libceph-upmap-primary-v2-0-8a15d2fc7318@clyso.com>
 In-Reply-To: <20261203-b4-libceph-upmap-primary-v2-0-8a15d2fc7318@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -91,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796304272; l=3156;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796304272; l=6876;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=UlSPXT5LKbM68fvpA3AoOqo5WRMIpeEmI8oGxpSoJEs=;
- b=QRxhidisFZN2OIul05VC+w+5K869KhvjUMdHJPCvgI2LIzADW7W4YyHuV4QVF/wnSXH1nlr3O
- Gs2a1BD+bwFC+hLHwQs4LUO4H7KJfoqJLy7A8carPeP6z/Aq+VXQF44
+ bh=CRio/b2XJ7Ni/kIafWnDgZeYfJKweKdadCqbGFvilqQ=;
+ b=VQn26stD6YmK2IcXfdGdAAVg1leblLXNlufD5z5iKPYSlzdIZcF+oCwyB04gI1AdhUk+paT72
+ pi7q/xjy0etDOiV0heWyYI22HVUP/n5jN3+V/qdDsL3JUXZoOQmpYyZ
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -106,68 +106,222 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-Once the OSDMap holds a pg_upmap_primary entry, the monitors require
-the SERVER_REEF feature from every client, and "ceph osd
-set-require-min-compat-client reef", which pg-upmap-primary needs
-first, is refused while clients without it are connected.  So a
-cluster with kernel clients cannot use the read balancer, and a kernel
-client cannot connect to a cluster that already uses it.
+Since reef, the mgr read balancer and "ceph osd pg-upmap-primary" can
+choose the primary of a PG explicitly.  The mapping is kept in the
+OSDMap as pg_upmap_primaries (client data v10 of a full map) and as
+new_pg_upmap_primary/old_pg_upmap_primary (client data v9 of an
+incremental), and the OSDs apply it after pg_upmap and pg_upmap_items:
+if the chosen OSD is in the raw set and not marked out, it is swapped
+into the first position.
 
-SERVER_REEF reuses bit 31, whose first incarnation MON_SINGLE_PAXOS is
-retired.  Towards clients it only selects the OSDMap encodings that
-carry pg_upmap_primary, which libceph decodes now, so advertise it.
+libceph stops decoding after pg_upmap_items, so for every such PG it
+computes a different primary than the OSDs do.  Decode the mapping,
+skipping the crush_version, removed/purged snaps and last up/in change
+fields in front of it, apply it in apply_upmap() the same way
+OSDMap::_apply_upmap() does, and list it in the osdmap debugfs file.
 
-Tested on a 3-OSD tentacle cluster with the read balancer
-(osdmaptool --read) applied to its pools.  Without this series the
-monitors drop the session ("missing required protocol features",
-0x80000000), so neither a CephFS mount nor an rbd map succeeds.  With
-it, both work; after the full map at mount time and after a burst of
-22 incrementals the kernel's pg_upmap_primary list matches the
-cluster's, all reads and writes of a PG go to the chosen primary, and
-no OSD logs a misdirected op.
-
-krbd fio on a 128-PG pool whose primaries were split 40/48/40, and
-43/43/42 after the read balancer added 5 entries (O_DIRECT, 30 s,
-median of 3 runs, MiB/s with p99 latency):
-
-  +-----------------------------+------------------+------------------+
-  |                             | primary reads    | read balancer    |
-  +-----------------------------+------------------+------------------+
-  | 4M seq read, 4 x qd16       | 4713 (163 ms)    | 4995 (128 ms)    |
-  | 4K random read, 4 x qd32    |  586 (1.93 ms)   |  594 (1.73 ms)   |
-  +-----------------------------+------------------+------------------+
-
-4K random writes do not change beyond the run-to-run spread.  The gain
-follows how uneven the primaries were: the busiest OSD went from 37.5%
-to 33.6% of the primaries here.
+The monitors and OSDs send these encodings only to clients that have
+the SERVER_REEF feature, which the next patch advertises.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- include/linux/ceph/ceph_features.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ include/linux/ceph/osdmap.h |  4 ++
+ net/ceph/debugfs.c          |  7 ++++
+ net/ceph/osdmap.c           | 99 ++++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 109 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
-index 1e4dce93a8a1..9202749a820d 100644
---- a/include/linux/ceph/ceph_features.h
-+++ b/include/linux/ceph/ceph_features.h
-@@ -118,7 +118,8 @@ DEFINE_CEPH_FEATURE_RETIRED(28, 1, OSD_HBMSGS, HAMMER, JEWEL)
- DEFINE_CEPH_FEATURE(28, 2, SERVER_MIMIC)
- DEFINE_CEPH_FEATURE(29, 1, MDSENC)
- DEFINE_CEPH_FEATURE(30, 1, OSDHASHPSPOOL)
--DEFINE_CEPH_FEATURE(31, 1, MON_SINGLE_PAXOS)  // deprecate me
-+DEFINE_CEPH_FEATURE_RETIRED(31, 1, MON_SINGLE_PAXOS, NAUTILUS, PACIFIC)
-+DEFINE_CEPH_FEATURE(31, 3, SERVER_REEF)
- DEFINE_CEPH_FEATURE_RETIRED(32, 1, OSD_SNAPMAPPER, JEWEL, LUMINOUS)
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index 5553019c3f07..0b36658cba56 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -164,6 +164,9 @@ struct ceph_pg_mapping {
+ 			int len;
+ 			int from_to[][2];
+ 		} pg_upmap_items;
++		struct {
++			int osd;
++		} pg_upmap_primary;
+ 	};
+ };
  
- DEFINE_CEPH_FEATURE_RETIRED(33, 1, MON_SCRUB, JEWEL, LUMINOUS)
-@@ -210,6 +211,7 @@ DEFINE_CEPH_FEATURE_DEPRECATED(63, 1, RESERVED_BROKEN, LUMINOUS) // client-facin
- 	 CEPH_FEATURE_CRUSH_TUNABLES2 |		\
- 	 CEPH_FEATURE_REPLY_CREATE_INODE |	\
- 	 CEPH_FEATURE_SERVER_MIMIC |		\
-+	 CEPH_FEATURE_SERVER_REEF |		\
- 	 CEPH_FEATURE_MDSENC |			\
- 	 CEPH_FEATURE_OSDHASHPSPOOL |		\
- 	 CEPH_FEATURE_OSD_CACHEPOOL |		\
+@@ -185,6 +188,7 @@ struct ceph_osdmap {
+ 	/* remap (post-CRUSH, pre-up) */
+ 	struct rb_root pg_upmap;	/* PG := raw set */
+ 	struct rb_root pg_upmap_items;	/* from -> to within raw set */
++	struct rb_root pg_upmap_primaries;	/* new primary within raw set */
+ 
+ 	u32 *osd_primary_affinity;
+ 
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index 79c9714cfda9..4039f8a5d001 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -139,6 +139,13 @@ static int osdmap_show(struct seq_file *s, void *p)
+ 				   pg->pg_upmap_items.from_to[i][1]);
+ 		seq_printf(s, "]\n");
+ 	}
++	for (n = rb_first(&map->pg_upmap_primaries); n; n = rb_next(n)) {
++		struct ceph_pg_mapping *pg =
++			rb_entry(n, struct ceph_pg_mapping, node);
++
++		seq_printf(s, "pg_upmap_primary %llu.%x %d\n", pg->pgid.pool,
++			   pg->pgid.seed, pg->pg_upmap_primary.osd);
++	}
+ 
+ out_unlock:
+ 	up_read(&osdc->lock);
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index a946724d4ef7..aedb8b15c972 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -1152,6 +1152,7 @@ struct ceph_osdmap *ceph_osdmap_alloc(void)
+ 	map->primary_temp = RB_ROOT;
+ 	map->pg_upmap = RB_ROOT;
+ 	map->pg_upmap_items = RB_ROOT;
++	map->pg_upmap_primaries = RB_ROOT;
+ 
+ 	init_workspace_manager(&map->crush_wsm);
+ 
+@@ -1194,6 +1195,13 @@ void ceph_osdmap_destroy(struct ceph_osdmap *map)
+ 		rb_erase(&pg->node, &map->pg_upmap_items);
+ 		kfree(pg);
+ 	}
++	while (!RB_EMPTY_ROOT(&map->pg_upmap_primaries)) {
++		struct ceph_pg_mapping *pg =
++			rb_entry(rb_first(&map->pg_upmap_primaries),
++				 struct ceph_pg_mapping, node);
++		rb_erase(&pg->node, &map->pg_upmap_primaries);
++		kfree(pg);
++	}
+ 	while (!RB_EMPTY_ROOT(&map->pg_pools)) {
+ 		struct ceph_pg_pool_info *pi =
+ 			rb_entry(rb_first(&map->pg_pools),
+@@ -1678,6 +1686,44 @@ static int decode_old_pg_upmap_items(void **p, void *end,
+ 	return decode_pg_mapping(p, end, &map->pg_upmap_items, NULL, true);
+ }
+ 
++static struct ceph_pg_mapping *__decode_pg_upmap_primary(void **p, void *end,
++							 bool incremental)
++{
++	struct ceph_pg_mapping *pg;
++	u32 osd;
++
++	ceph_decode_32_safe(p, end, osd, e_inval);
++	pg = alloc_pg_mapping(0);
++	if (!pg)
++		return ERR_PTR(-ENOMEM);
++
++	pg->pg_upmap_primary.osd = osd;
++	return pg;
++
++e_inval:
++	return ERR_PTR(-EINVAL);
++}
++
++static int decode_pg_upmap_primaries(void **p, void *end,
++				     struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries,
++				 __decode_pg_upmap_primary, false);
++}
++
++static int decode_new_pg_upmap_primaries(void **p, void *end,
++					 struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries,
++				 __decode_pg_upmap_primary, true);
++}
++
++static int decode_old_pg_upmap_primaries(void **p, void *end,
++					 struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries, NULL, true);
++}
++
+ /*
+  * decode a full map.
+  */
+@@ -1812,6 +1858,23 @@ static int osdmap_decode(void **p, void *end, bool msgr2,
+ 		WARN_ON(!RB_EMPTY_ROOT(&map->pg_upmap_items));
+ 	}
+ 
++	if (struct_v >= 10) {
++		/* crush_version */
++		ceph_decode_skip_32(p, end, e_inval);
++		/* new_removed_snaps, new_purged_snaps */
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		/* last_up_change, last_in_change */
++		ceph_decode_skip_n(p, end, 2 * sizeof(struct ceph_timespec),
++				   e_inval);
++
++		err = decode_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++	} else {
++		WARN_ON(!RB_EMPTY_ROOT(&map->pg_upmap_primaries));
++	}
++
+ 	/* ignore the rest */
+ 	*p = end;
+ 
+@@ -2127,6 +2190,23 @@ struct ceph_osdmap *osdmap_apply_incremental(void **p, void *end, bool msgr2,
+ 			goto bad;
+ 	}
+ 
++	if (struct_v >= 9) {
++		/* new_removed_snaps, new_purged_snaps */
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		/* new_last_up_change, new_last_in_change */
++		ceph_decode_skip_n(p, end, 2 * sizeof(struct ceph_timespec),
++				   e_inval);
++
++		err = decode_new_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++
++		err = decode_old_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++	}
++
+ 	/* ignore the rest */
+ 	*p = end;
+ 
+@@ -2631,7 +2711,7 @@ static void pg_to_raw_osds(struct ceph_osdmap *osdmap,
+ 	remove_nonexistent_osds(osdmap, pi, raw);
+ }
+ 
+-/* apply pg_upmap[_items] mappings */
++/* apply pg_upmap[_items] and pg_upmap_primary mappings */
+ static void apply_upmap(struct ceph_osdmap *osdmap,
+ 			const struct ceph_pg *pgid,
+ 			struct ceph_osds *raw)
+@@ -2690,6 +2770,23 @@ static void apply_upmap(struct ceph_osdmap *osdmap,
+ 				raw->osds[pos] = to;
+ 		}
+ 	}
++
++	pg = lookup_pg_mapping(&osdmap->pg_upmap_primaries, pgid);
++	if (pg) {
++		int osd = pg->pg_upmap_primary.osd;
++
++		/* ignore mapping if new primary is invalid or marked out */
++		if (osd != CRUSH_ITEM_NONE && osd >= 0 &&
++		    osd < osdmap->max_osd && osdmap->osd_weight[osd] != 0) {
++			for (i = 1; i < raw->size; i++) {
++				if (raw->osds[i] == osd) {
++					raw->osds[i] = raw->osds[0];
++					raw->osds[0] = osd;
++					break;
++				}
++			}
++		}
++	}
+ }
+ 
+ /*
 
 -- 
 2.53.0
