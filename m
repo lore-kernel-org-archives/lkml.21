@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301542;
-	b=mMrQ/v28+jQurnH+tsH+TCiIkHOBZWPStymRv2mvNJdrRFtwKW6oYKHaBAqUX3YuHG+A
-	 cHNTQW1EYZuwy2U+EgFuGEo8XWJzm/MxaddDmjzlTagokwNVbyWnTLnt9voMnLOd352F0
-	 60Ea4afZ7AR9PHV0PkEu1y15rLoXrAHET8S36tIto25L9VrNyxlm3zYRECBQ7nAL61LzQ
-	 kPCOrYyr7uOlu4BUhrtUJqW+Om5f1VDVM8b5pv9N1qRDXT4FtOaTOL5Bq7s21RDPVl7m3
-	 Az43WvqoqVCY3Ah5HL7wEVHbZclcoYaJ3HYn3q/DcHJTTO1h9xfqj4SSRTSsnTKVfjQ==
+	t=1796301647;
+	b=tOVMmdyH6I9Qt/LZQtudvb4En2+XD00rTcIUczHWO76lk5eBQeWVOvG8TnhZPO8/6jMc
+	 Dwus9m6lia3vg1kj6MZeheoIj2ITXLUnE0Uf6ADu0kGQsCSuJ9XTsl+JtQlZfDjB2H8g3
+	 xNSFIM2zRJtlepL1iqbJWq1YlHjEIUIv0hvaVHrR+1Wbj4CtGPcsNU6IQHo83AAfLubJW
+	 oM2mUihCw3i61dUvyhc6xp36YXk2HKx1PA/PKRSyWW/E1CDtzgkaPdGtkEa/Rk6KgQt3W
+	 ngndRB47RMPqbQp3bD1inigamVo3pkgS4w+KX6blDycoy9S0EabVl2plyJgghzk+iDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301542;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fDxBz/5enP1IYxcTmSGaDq5DAcrHP+LoNvZMIBDW+QY=;
-	b=obCI7+WvM8r+zwSEpUICM9yYt13uF5oE3tt3+ycQ/LGWlf4YpCs92/Zpipat8giBk2Vz
-	 00Jo/jwwexBAqDrUOEevNQ2QsVBNhnNhlVXPYg5HL77+k1TjN3kqp3W8EU+7L7jwoA4HM
-	 MLMgF4L9Mjn5w3ILSlx+LXJmZTXUebCbPovoa1OMV+AbqP9PWtPJKZEu6bl2U6gxR7o+c
-	 fGPigjZFlj+RlHLmnotXTGRNvuaa/oWEnX3y7ySydNzked19AEpwk7kloUuX5i7yz4B6A
-	 jmoHIpZB5iPULqS+4Jvl+LG2CAF9uwAz2KPO4hceuMeXkptc3s0RomWYDlMOy8axVDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301647;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MO8oF04rnJ2MRr70H8BCp8mqVaQTGAurzgebiYAN/3M=;
+	b=nNLQ8D/oP4UtkEpbk9nvfLe76hS7Q8RRPj+SPm6PxR4bmXMdE+gsGhb/FB+sL/sjh6K6
+	 +GamCvvcrwhu1y7hCiXpvKwa7fcyF0Mp6Bw3Tty8SLmNgspGGB6kEPDIqQg67co5cupKl
+	 sy0WyCxORBeCzDTqQHChC7ci7w7u5ZWzG/FPG2vpj1C6ngHivA3CPL8v9iBpIbnN+lsLE
+	 vraQhLjsZTX0Ty/imi5lGIuTg4OoYzneGbjIdr4yhSvUWKWiWqJjRbBy0G2K248BCKWRA
+	 xwxLpJhaFTMfWIiys9eBntY81zlzjujNN6Ut2mO0JTI5gKir75ROXamyEUJDLUXGdZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksJn0dPf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cc+rE+Ug;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA85606A6A8;
-	Thu,  3 Dec 2026 12:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EB9606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EB9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksJn0dPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952B11F000C1;
-	Thu,  3 Dec 2026 12:39:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301542;
-	bh=fDxBz/5enP1IYxcTmSGaDq5DAcrHP+LoNvZMIBDW+QY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ksJn0dPfsDk93VOGix9zYpAXeUFov+3ex82P0C76B33dSH9I0M+YNVR3080eDtkeK
-	 hyBN1ZAU3TsmAneBw6piLOg7Xhg6nrXLiSGu6QBO4olJdmgLeSgowm5MQAKSwcrC+q
-	 bENQ2/Mx18AUSzQPPyqsNGrxdn0oXVMDr+o5qZDhtbPjv3D2AfPcgfYOhLxNcwH+pO
-	 1vGeMatNOuyN9N8uQAkyU683IyiqljCiyWEfccSuEZ3qyJJDE4UMAQi5wiT0O2Oj45
-	 umenLGxmRZvnFgPRYQG4weFhid0MOd9Bs133A+nX6B7YArGjdQncEzOOj/gJg3Q/vA
-	 ew2ixO7AYb1oA==
-Subject: Re: [PATCH net-next v8 3/5] ip6_gre: classify the inner packet once
- on transmit
-From: netdev-bot+sashiko@kernel.org
-To: littlesmilingcloud@gmail.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
- willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
- mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
- shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 12:39:01 +0000
-Message-ID: <179630154116.3146.4207161011188835860@kernel.org>
-In-Reply-To: <20261202123613.1708463-4-littlesmilingcloud@gmail.com>
-References: <20261202123613.1708463-4-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cc+rE+Ug
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796301641; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=MO8oF04rnJ2MRr70H8BCp8mqVaQTGAurzgebiYAN/3M=;
+	b=cc+rE+UgT3YiXfTDfC6ypvZmddaJqj8lob7oqpdSGJ7WGfDY4VKTtT4kne/r8kjl6TKMmaHk6+CTC87+vmBOOMCR/kWgNmcZvb2DI7aA440c3rejYMAE9uLBi2WVxLkFvSzB1Ndo0SW/2rEfWcB2Uh3PcIlrEITTh+h3TH97TFc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEFrCH_1796301640;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEFrCH_1796301640 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 20:40:40 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	hch@lst.de
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: [PATCH v16 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
+Date: Thu,  3 Dec 2026 20:40:28 +0800
+Message-Id: <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
+In-Reply-To: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
+References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,126 +66,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Heming Zhao <heming.zhao@suse.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+As part of migrating OCFS2 DIO read/write code paths towards the modern
+and performant iomap framework, here introduces ocfs2_map_blocks() to
+replace the legacy, high-overhead buffer_head based block mapping
+routines.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
+mapping flags with the iomap API requirements.
 
-- [Medium] In this commit, ip6erspan_tunnel_xmit() (net/ipv6/ip6_gre.c)
-  passes the classified payload_protocol only to ip6_tnl_xmit() (line…
+Subsequent iomap integration patches will build on this core block mapping
+routine. The implementation draws inspiration from ext4_map_blocks().
 
---
+Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+---
+ fs/ocfs2/aops.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
+ fs/ocfs2/aops.h  |  2 ++
+ fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
+ 3 files changed, 96 insertions(+), 1 deletion(-)
 
-ip6_gre: classify the inner packet once on transmit
-
-This commit adds ip6gre_xmit_classify(). It works out the inner protocol
-once, on entry to ip6gre_tunnel_xmit() and ip6erspan_tunnel_xmit(). On
-Ethernet devices it looks through VLAN tags and pulls the inner IP header.
-The result is passed down to ip6_tnl_xmit() as a new payload_protocol
-argument. That replaces the skb_protocol(skb, true) calls, which parsed the
-frame again after the GRE and ERSPAN headers were pushed.
-
-Closes: https://syzkaller.appspot.com/bug?extid=6023ea32e206eef7920a
-
-> diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-> index 51f4311bebfa4..c413e47c6ceb0 100644
-> --- a/net/ipv6/ip6_gre.c
-> +++ b/net/ipv6/ip6_gre.c
-
-[ ... ]
-
-> @@ -950,7 +1005,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  	__u32 mtu;
->  	int nhoff;
->  
-> -	if (!pskb_inet_may_pull(skb))
-> +	if (ip6gre_xmit_classify(skb, dev, &payload_protocol))
->  		goto tx_err;
->  
->  	if (!ip6_tnl_xmit_ctl(t, &t->parms.laddr, &t->parms.raddr))
-
-[ ... ]
-
-> @@ -1073,7 +1128,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  			 htonl(atomic_fetch_inc(&t->o_seqno)));
->  
->  	err = ip6_tnl_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
-> -			   NEXTHDR_GRE);
-> +			   NEXTHDR_GRE, payload_protocol);
->  	if (err != 0) {
->  		/* XXX: send ICMP error even if DF is not set. */
->  		if (err == -EMSGSIZE) {
-
-[Severity: Medium]
-payload_protocol is passed to ip6_tnl_xmit() here. Does the rest of
-ip6erspan_tunnel_xmit() still go by skb->protocol? In this commit the
-truncate checks, the native mode dispatch and the choice of ICMP family
-are unchanged:
-
-net/ipv6/ip6_gre.c:ip6erspan_tunnel_xmit() {
-    ...
-	nhoff = skb_network_offset(skb);
-	if (skb->protocol == htons(ETH_P_IP) &&
-	    (ntohs(ip_hdr(skb)->tot_len) > skb->len - nhoff))
-		truncate = true;
-
-	if (skb->protocol == htons(ETH_P_IPV6)) {
-    ...
-	} else {
-		switch (skb->protocol) {
-		case htons(ETH_P_IP):
-    ...
-		if (err == -EMSGSIZE) {
-			if (skb->protocol == htons(ETH_P_IP))
-				icmp_ndo_send(skb, ICMP_DEST_UNREACH,
-					      ICMP_FRAG_NEEDED, htonl(mtu));
-			else
-				icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
-    ...
-}
-
-ip6_tnl_xmit() now takes payload_protocol as an argument, but its MTU
-floor still checks skb->protocol:
-
-net/ipv6/ip6_tunnel.c:ip6_tnl_xmit() {
-    ...
-	mtu = max(mtu, skb->protocol == htons(ETH_P_IPV6) ?
-		       IPV6_MIN_MTU : IPV4_MIN_MTU);
-    ...
-}
-
-Take a VLAN-tagged IPv4 or IPv6 frame on a native ip6erspan device.
-ip6gre_xmit_classify() sets payload_protocol to ETH_P_IP or ETH_P_IPV6, so
-the hop limit is inherited from the inner header.
-
-The switch on skb->protocol still takes the default branch, though. That
-skips prepare_ip6gre_xmit_ipv4() and prepare_ip6gre_xmit_ipv6(), so the
-traffic class, flow label and encap_limit do not come from the inner
-header. The truncate bit is not set from the inner length either.
-
-On -EMSGSIZE, a tagged IPv4 frame would be passed to icmpv6_ndo_send()
-with an IPv4 header at the network header. icmp6_send() bounds-checks that
-read, so the result is a bogus PKT_TOOBIG, not memory corruption.
-
-These sites behaved the same way before this patch. Even so, the
-behaviour doesn't seem to match the new comment above
-ip6gre_xmit_classify():
-
-  Nothing below parses the frame again: the answer is passed down, also to
-  ip6_tnl_xmit().
-
-The next patch in the series, "ip6_gre: go by the inner protocol behind
-VLAN tags in ip6erspan", appears to switch all four sites to
-payload_protocol and to send icmpv6_ndo_send() only for ETH_P_IPV6. Could
-that change be folded into this one? If not, could the comment and the
-commit message be adjusted so this commit is accurate on its own?
-
+diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+index 4acdbb70882cd..64fcf6eb3d89b 100644
+--- a/fs/ocfs2/aops.c
++++ b/fs/ocfs2/aops.c
+@@ -126,6 +126,76 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
+ 	return ret;
+ }
+ 
++/* ocfs2 never allocates in this function */
++int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
++		    int flags)
++{
++	int err = 0;
++	unsigned int ext_flags;
++	u64 max_blocks = map->len;
++	u64 p_blkno, count, past_eof;
++	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
++	int create = flags & OCFS2_GET_BLOCKS_CREATE;
++
++	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
++		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
++		     inode, inode->i_ino);
++
++	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
++					  &ext_flags);
++	if (err) {
++		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
++		     "block: %llu\n", inode, map->lblk);
++		goto bail;
++	}
++
++	if (max_blocks < count)
++		count = max_blocks;
++
++	map->pblk = p_blkno;
++	map->len = count;
++
++	/*
++	 * If we see this on a sparse file system, then a truncate has
++	 * raced us and removed the cluster. We treat this as a hole
++	 * and skip setting the iomap flags. The caller will set
++	 * iomap->type to IOMAP_HOLE.
++	 */
++	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
++		goto bail;
++
++	if (p_blkno) {
++		if (ext_flags & OCFS2_EXT_UNWRITTEN)
++			map->flags |= OCFS2_MAP_UNWRITTEN;
++		else
++			map->flags |= OCFS2_MAP_MAPPED;
++	}
++
++	if (!ocfs2_sparse_alloc(osb)) {
++		if (map->pblk == 0) {
++			err = -EIO;
++			mlog(ML_ERROR,
++			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
++			     (unsigned long long)map->lblk,
++			     (unsigned long long)map->pblk,
++			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
++			mlog(ML_ERROR, "Size %llu, clusters %u\n",
++			     (unsigned long long)i_size_read(inode),
++			     OCFS2_I(inode)->ip_clusters);
++			dump_stack();
++			goto bail;
++		}
++	}
++
++	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
++
++	if (create && (map->lblk >= past_eof))
++		map->flags |= OCFS2_MAP_NEW;
++
++bail:
++	return err;
++}
++
+ int ocfs2_get_block(struct inode *inode, sector_t iblock,
+ 		    struct buffer_head *bh_result, int create)
+ {
+diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
+index 114efc9111e43..8dd6edd7c1a13 100644
+--- a/fs/ocfs2/aops.h
++++ b/fs/ocfs2/aops.h
+@@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
+ 
+ int ocfs2_get_block(struct inode *inode, sector_t iblock,
+ 		    struct buffer_head *bh_result, int create);
++int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
++		    int flags);
+ /* all ocfs2_dio_end_io()'s fault */
+ #define ocfs2_iocb_is_rw_locked(iocb) \
+ 	test_bit(0, (unsigned long *)&iocb->private)
+diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
+index 8bee145e48887..0c2674615c3d6 100644
+--- a/fs/ocfs2/ocfs2.h
++++ b/fs/ocfs2/ocfs2.h
+@@ -515,7 +515,30 @@ struct ocfs2_super
+ 	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
+ };
+ 
+-#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
++/*
++ * Logical to physical block mapping, used by ocfs2_map_blocks()
++ *
++ * This structure is used to pass requests into ocfs2_map_blocks()
++ * as well as to store the information returned by ocfs2_map_blocks().
++ * It takes less room on the stack than a struct buffer_head.
++ */
++#define OCFS2_MAP_NEW			BIT(BH_New)
++#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
++#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
++#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
++				 OCFS2_MAP_UNWRITTEN)
++
++struct ocfs2_map_block {
++	u64 pblk; /* physical block# */
++	u64 lblk; /* logical block# */
++	u64 len;  /* number of block */
++	unsigned int flags;
++};
++
++/* Flags used by ocfs2_map_blocks() */
++#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
++
++#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
+ 
+ /* Useful typedef for passing around journal access functions */
+ typedef int (*ocfs2_journal_access_func)(handle_t *handle,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202123613.1708463-1-littlesmilingcloud%40gmail.com
+2.39.3
+
