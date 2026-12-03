@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296454;
-	b=vjEC8VzZ7prgW+TJXwd7hSbatmK4EuHeEAFmdQuf51loS+HDz+WUfekRoiW+pUdQS3k9
-	 h7lEnfHTJf8Smh8uVk+huz+VOhalVc5Zds8CyP8xtA24/xtQO+tMfAOJ3FIks3tqG2Pqz
-	 wKAKn61LZ7yzPUGcDIejIN4XLllTXKpux/mSQklLoRT5tdbyJzt0zuo8idXfERDj6yLZw
-	 VvcfglrDmEtbMVbKUiBlnrOe2+pmSQDiUdJvliihT7vMXjY2e9h/9pUojMNaIh3/Bx04e
-	 01JbV2vzU6KRG3vfyYeVdVfgysGf5QWLoeG3YITYD/traNqmxeixxOU6hdQg30SuOmA==
+	t=1796296455;
+	b=JRkUwbt+HdGZJZp5njrQpumD+0qxKE0tS9LZdAZrmgeqFSb/OmSyVQdTja+1CRh3rI37
+	 B0ihRYT5sITPecdMGzYuDAkfqxvxVdS5wqZ92cfGRUW94haGtRuNDkZwMxW4kYJPkF/+L
+	 yNC3AEuwVLi8MDcmuH9ut8BURuS+SPa5R8vCXQhiSaCYSRwFPC0W0zbg5PZqFSUrpq4hT
+	 2aQUip3GTFqJCACvHxeVt7My2rnm0+8fAI4DJaOpdl2yg8GN15hPSThBUTNskSpS26Gs+
+	 ddzAc26zK+Vb5aoBwjS/j20/SfIwPN+Ar7RABfQWFvZx/WORUDx1HEvWuXBbeMXzfmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296454;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=g259e2OOWWTVSO9UcMbRiwWLodQCeF9dAwkLGHwlvnY=;
-	b=PjDESuPuHgMN1Ek5MyTpQMLUxVPE4kcqOg0lbt6tHEF7qvFoXVcBz2bs96WlyJz+cKIf
-	 7FPWFuTz7bye1r5OVnLV3zYvjh80CfwoO5+WI7IEwfdyeu3RYqOQGgNV29mdz/M+w07iI
-	 md3++11dIKpZoC8BE2K4Gknt1clhtuWB5BydBOWU9g2nyIV79k/a7DrDjPE4RVO/PITqI
-	 LKVuAGoEjqAI94nsfAJ3awXZvUcg7jMKMKRZSuJKPPq5MPTa2u6FO/+ip6Cpg8G5DIqWQ
-	 oNRGZFnAJpMkM+4yc5GUw7Hl/k8Ns95tDx9wBmj1h3LpG9bItiUxGAdw+NeAWbjX9vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296455;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xN7yZweE0e1oA/EKYOBMF+EkxoFYJWMXLAw3Vuf9NYE=;
+	b=HOKowXXaVDaKmTG6PeaxqlGfyraNTMYJ/XhY1qahFvJ64Ab4bOmCKn4gPMelW+mmFbSg
+	 fAFiCXAHEQPRsnuAUsRJmCACqDta+wd9qdtNtPb0bd4Uvn1SgF964lbRn33PwR+mziYra
+	 uhq/P0ppCKCdgUcJ+CSbg2Co/lwKsH8Ke2bmfWgL48pk52TjBEHPXBjghEqLXUYQ53WK4
+	 tZkOw5SGu+WXHgXFKp+LSMC6Qs5OzX3n7cQicag4gm8ZePU7mVgAZR7EyaMiw7clKi+wT
+	 lwxgVjmSARFuePguDA/Ddym7sgDAL9//bbd17AM33EDDcY8rsTX+3s+hLTos14PgsEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k15WsbzE;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkmQ3lcE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1943C606A330;
-	Thu,  3 Dec 2026 11:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1943C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F981606A334;
+	Thu,  3 Dec 2026 11:14:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k15WsbzE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796296455; x=1827832455;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=g259e2OOWWTVSO9UcMbRiwWLodQCeF9dAwkLGHwlvnY=;
-  b=k15WsbzEQFh8MgowY5wuevZknnuxR+z55EfQHTrbnv2cw7qPB197cF0I
-   PV8H2JwGDwDU58mdLW3cmITM+KpAtoH9a7soBAedKTIgKkumm5g1WIPqz
-   4rBLcqV6VDgBwMemi/9GIBxIsO/Eg+cuCfjrg4veWYe9uN7ZVviRBAMt+
-   cCclMXwmYALhPSdSg/BSa/VHsQXBJUSjaEhtsdP7G7Xl5os+92bhPCfjT
-   i22p4IZp3zEMmdhh0QAZqhg3E4F/XsX/3Z+HjXZLgn2jBS3HmVnf+vMYY
-   E8P/xUjQzS/2hu2x+VmLPEy11CHItO/fLDq/rwvJWBBw+4vT0D1rgu5GB
-   w==;
-X-CSE-ConnectionGUID: Z4kZdFBDSnmDUkdmKMJfmg==
-X-CSE-MsgGUID: jplvz4oiS3i8bMlmwQsMRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5269405"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5269405"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:14:14 -0800
-X-CSE-ConnectionGUID: siovGIBlTJm5O0a0bEgQtQ==
-X-CSE-MsgGUID: 1ZNMUgDuTsag7wIaI7HIEA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14025217"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:14:10 -0800
-Date: Thu, 3 Dec 2026 13:14:08 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>
-Cc: Rodolfo Giometti <giometti@enneenne.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>, Thomas Gleixner <tglx@kernel.org>,
-	david.zage@intel.com, weifeng.voon@intel.com,
-	hong.aun.looi@intel.com, christopher.s.hall@intel.com,
-	khai.wen.tan@intel.com, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 0/4] pps: add Intel Timed I/O PPS input support
-Message-ID: <axFPAHmejQCRPzcu@ashevche-desk.local>
-References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkmQ3lcE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CAF41F00896;
+	Thu,  3 Dec 2026 11:14:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296455;
+	bh=xN7yZweE0e1oA/EKYOBMF+EkxoFYJWMXLAw3Vuf9NYE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AkmQ3lcEh8pxQJxT/+V7U2QWQDeTIfelkIk3wyDl3mByZYmt1XMHbbGwcgcLIQY9Y
+	 7/fvxawHyBaYc+513xBbOtRk+CCGEjifBLCPf/gsrDQr6QKvXsrn9y2ocxeg3r9sou
+	 kxOfr6IMoKF3YLFEDs4Gv3Vg9M5TnykAKasEXk8iFL7G8lMXtq9pKK9vLZWinMiPm/
+	 /n9kzS5mlrlwGD91oWFrWliv9I+eI57RfhZhAFxiu0U8CrOGk+3+eYXZ5FS6dl6VOy
+	 7FNYihzTv6u5bpJ53paS62nlH1psbxMy/g1wNtPjmZkUZaGsk5sEVKeAgwz0UTPoB+
+	 bvR6lEwKm/c1w==
+Date: Thu, 3 Dec 2026 12:14:11 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Benjamin Robin <benjamin.robin@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Yuti Amonkar <yamonkar@cadence.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Nishanth Menon <nm@ti.com>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>, Andrew Davis <afd@ti.com>, 
+	Vinod Koul <vkoul@kernel.org>, Chintan Vankar <c-vankar@ti.com>, 
+	Abhash Kumar Jha <a-kumar2@ti.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>, 
+	Swapnil Jakhade <sjakhade@cadence.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: Re: [PATCH 3/4] dt-bindings: phy: cadence-torrent: add phy-mode
+ constants
+Message-ID: <20261203-chirpy-amigurumi-anteater-c5fc45@quoll>
+References: <20261120-phy-cadence-torrent-ng-v1-0-da2db7125cd7@bootlin.com>
+ <20261120-phy-cadence-torrent-ng-v1-3-da2db7125cd7@bootlin.com>
+ <20261121-wine-nautilus-of-courage-94af4f@quoll>
+ <8vihTUc0Sjqm4gFwtZkB5w@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,56 +76,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <8vihTUc0Sjqm4gFwtZkB5w@bootlin.com>
 
-On Thu, Dec 03, 2026 at 01:21:54AM +0800, KhaiWenTan wrote:
-> Intel Timed I/O (TIO) pins can either generate output edges at a
-> programmed time or capture input edges, both timestamped in the ART
-> clock domain. The existing pps_gen_tio driver supports generation only.
-> This series adds capture support as a PPS client, so an external PPS
-> signal on a TIO pin can be used as a regular /dev/ppsN source.
+On Tue, Nov 24, 2026 at 05:41:19PM +0100, Benjamin Robin wrote:
+> > > 
+> > > These constants are used by the new Cadence Torrent PHY driver and
+> > > are referenced by the `cdns,phy-mode` property of the Cadence Torrent
+> > > PHY binding to select the PHY mode.
+> > 
+> > That's obvious, explain why you are duplicating phy type instead.
 > 
-> Patches 1-2 prepare the existing generator code:
+> You are right, the commit message needs improvement.
 > 
->  - Patch 1 serializes the PPS generator sysfs callbacks with source
->    removal using the existing info lock, rejects opens and reports a
->    hangup after removal, and cleans up when cdev_device_add() fails.
-> 
->  - Patch 2 moves hrtimer_cancel() in pps_gen_tio out of the spinlocked
->    section, since the timer callback takes the same lock, and serializes
->    enable, disable and removal with a mutex.
-> 
-> Patch 3 moves ACPI enumeration and register ownership into a new shared
-> pps_tio platform driver. It creates "generator" and "client" auxiliary
-> devices, and pps_gen_tio becomes an auxiliary driver. The platform driver
-> name and the generator's user-visible behavior are unchanged. A new
-> driver_manages_enabled flag in struct pps_gen_source_info lets the
-> driver own the enabled state so the generator core cannot overwrite an
-> asynchronous missed-pulse failure.
-> 
-> Patch 4 adds the pps_tio_client driver. It registers a PPS source per
-> TIO device, polls the latched timestamp and event counter, converts the
-> ART timestamp to system time with get_device_system_crosststamp() and
-> reports the edge as a PPS assert or clear event. Capture is disabled by
-> default and is controlled per device through two new sysfs attributes,
-> capture_enable and capture_edge, documented in
-> Documentation/ABI/testing/sysfs-platform-intel-tio and in
-> Documentation/driver-api/pps.rst.
-> 
-> Generation and capture are mutually exclusive on a pin. Enabling one
-> while the other is active fails with -EBUSY. The hardware retains only
-> the most recent captured edge, so edges arriving between polls are lost;
-> the driver warns when the event counter shows this has happened.
+> Any guidance on how you would like these options represented in the
+> binding would be much appreciated as I am not entirely sure about the
+> best approach myself.
 
-We need some synchronisation between teems internally, please hold on on
-this series.
+This looks like duplicating phy-tpe. It is does not, needs reasoning why
+it does not. If it does, it needs to stop duplicating or explain why
+upstream would like to have this duplication.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+Krzysztof
 
