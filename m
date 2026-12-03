@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317759;
-	b=twuS9iP8NZ16WYyzY54B6Oixh6yEFsi2id4x7w9CmTk8H1pIwgIc79nL4RQvGCRuS9vR
-	 yR7xDyrn0AahC0qkvHtz2XtJA0DChhhhBhxaTwArczgEMM/8Ji4VbDKh2hyDHbBn7R0DJ
-	 pMjLKx/edi5lGAnMkqz6k4VktGqWWjYZg1j/+z6vF2gBDsUPdOWNpvvkxxLd7UZaJmfH2
-	 2QZqSOT98qB99ngwzsHz/v/P1D7HMN0ybQFHAR0wZ2J6JV2SXEkOEEjsMGJDc2F3I1tZx
-	 YVLlFnz9ZKQUGQMSryzdcd4wo4sesHvzfunqOOdorCsf5x0NutAKaEH/KrcusI4gTlg==
+	t=1796317768;
+	b=IzR3nogCG/Ugll4I8kVKuvFcUnrpIr7lPuDqx6YyGpuBdV506YQqR45jdfXITFbbbotT
+	 mXUrXhJJzmuB+TpBye6aIdTVCuer2BTPmORleJ9jiFp/C4YkLBas6Spz4J9Kthgf7cqC5
+	 RceFaaOxuu88gfeQjqHiSO8E3lmmWxdv8JfDO5GMTQzXUALVh3AHp6EAabx8U0/UJh7yQ
+	 NVwwzA/5ZnWVqksoOSBI8Mv3vpogEthc44+R4HbUXXZlDf7Z9DMGI1aUUip0kUwtFubH1
+	 WFG6WVpxTTjIokqFZkWUSfGSGai5izORey+HQclIzkFixK+9P5KP0HZQtaauIqdhfHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=r/CrjAX7jo4nBteWWCeCR5qyZsiH0sWdNxT7DDXR5jg=;
-	b=IHYxDBFAhl+KoFoMuvr8MRy8rNXu8ARfBqe/DukTrrcnKhahdNd38eiTUbv9q/2EjNkA
-	 Seq0XH6ycCO1jwlMpw6mqKVQoVM7R7w2KLIBmsES89uS9j9dZV2I6ENDOiV8U/iNh8vje
-	 X//WV9PJ/pyPAQqAAQVMMzzKGMIQ1/jyD2k+eGfJzqA464J7ESAY5xbDAjAypCFAJGXyV
-	 K94v/Gh2h3ERdmoVNKe7flfe9YuCd3fKL1K/MkPgtEwLgi+C/Ib22oJvuWGHBgsZFC3gU
-	 jT7gsrGMly+yEyPmlbYhXP1KpPb/HfG4S6SlFuuBDywhanbj4CRNfuboiwTrYZ96nLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317768;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=WDnWkM3466AsCMXcPkciRo7DmfHFjaUAm5EQa0Tg2K0=;
+	b=5krQfo3aKY7GhpDOH2Nx06jhXYbvdl6r/21PGedvRGhiQTTm5pFF9IeEEh8LOKvDXqZg
+	 5iurR7cn9E4P+YmjU1Ryl8vtslnpIgJh/TKwx5tPxhObD9SaEi1DZ0UWrwGfdZkKbKfIC
+	 fwl/UyN5uyIPlM/QoCRM2c3OH0HeoMwkkLLJQspR4UCT0995gGIred8X4SdTAb4S0lrP7
+	 ilAOjgCF67x+04ljlX/KqE7roIC8azlxyTRHgwYIOXVYAFGStRs9mW/RkCzs3ETipsrJL
+	 Zf2dgsv+Nt+Y4zrtj/3TEK3mgAq7SJt8kqCFQ1nzKUvy2kURfQoq5VHJBvdjHWurvQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wo/r6MDw";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4MtY85R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043A5606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 043A5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1163606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wo/r6MDw
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5cd9b3131so261596c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:09:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796317758; x=1796922558; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r/CrjAX7jo4nBteWWCeCR5qyZsiH0sWdNxT7DDXR5jg=;
-        b=Wo/r6MDwLfpKvDrVthUzQGYKKGz/ylar/Mhnu8xxd0qapEcphmwjzNEbuFgxKo1zIu
-         7uPKLTIr3S7Ew0qKPh6YJREeH0cDa2xNsj+amv5hpaf8/VYyd3M5idsSMbTnRfgWokFc
-         CNfXbhnCXWfAMih+I0JhcPCJlLF9QqCAMCGpvXgslulN/4KmFYOPq3MxGRBgq0lFFA0/
-         VvcyyZw1jZN5KkNrN6rRlXcg0d0c+9yDTs2d1GgL/aBI6FW4GCXBpZ+yTrsl9WuMGjYN
-         Z5EW5qBm4ViERAz8n+Ec42TWI9O5dVBy+U+xToyVK8QPwcvVQsw84/HAXw8u+f/2NW/k
-         H/lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317758; x=1796922558;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r/CrjAX7jo4nBteWWCeCR5qyZsiH0sWdNxT7DDXR5jg=;
-        b=k7SU0EQXRXZK2zQu5WKFe9U/KWGLanCcdR/iNv3hgHXb6TcU3O/Vhs0lamqUXpNDrJ
-         iBhXPO9JwVMp8xUP6MFzSIPkBQmYYX1NN4fo2wXpevVRvDgaMkmGgpUg8LWr1OaQlPGn
-         jUz+izlueRqbK0luquQ9zZgD+pMPNDOJsQ+QTy5dIFKdpfEgA3IRBKIF5/NlZ7kD70ZW
-         MF0ocxj/R9etSuu1BO8e8uJE0/LgErV3bkoPPBk4STzt50uMp1Vb9F6H+eqHdmGjAHkC
-         8oe150yfRJwmNooQY4BJb237VgytG/Si0QA4kKPJGY+ZK0oAPv4RPxVsucNeNn6JvIjI
-         sAVA==
-X-Forwarded-Encrypted: i=1; AL+hErG3j3kLmWkrVPa6L1xw7l2g4Drz+puGXv+5/4Wxag1EHwofNAhR+uTXMfuQm1+VhLHS+u/SSCBWp6J4mcI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aFp0Eaez2aCELgZf+2sKiUETvyIJGIIDrSji7YktvjsFfLOoz
-	nDRznlrfXmDF5ZgpJTTs6Rp10IhT3a+GQ/hArJh6wqSwBNQhujOIy125bH50uQ==
-X-Gm-Gg: AZFdTZc4JiHkS37o1FMIeQa35Z3ErtE0/Ds2J4f2ZAGj577+tj/QF0QDEtPvCYgJ6xM
-	29/sVFcC/BzYdExndaumg7Rbnfth8LJnkDC9nrc7E2OzcIPlDoN/TCjOjn6p/rcNt3oq3zMy8Lc
-	lwvD2VtmHUd9l+v6upLvjfI3os/nfpQ0RKuv+7sj/3Fkz5+SA0EyCbd7zn4ARnzquw5Oh+6K4RX
-	YnB59oEsT0wvu/NQz6Gb/bkOdvhvuvPWPVJiy9XGIg+GkkBXiB6JXs9A+swxjr7cECjd1unxFXw
-	Jc2otp3iK1ggwatX3djJO+InttvIHtCsANa9aagW1xAo+QuEPxxPwBoatug6kXpr3fvpaKt/7hc
-	mLovDmSPeUsqz9X/K52QCJAsqgWJExC9/E/+Hm4atKROUw6RVABZ9FQFBuj6efe+cJPoMJlHSMA
-	ngf2Sk/xwX+wWGahE9NJ3dpLMIVIEH1LkaM/PxzEvJxTuu1T8Otw7Z5w1pgSIuHQwgRJ4cy43WX
-	HjgN6FjFZ0SAkWJTyKoUQd+r2tCp/w8XWJeskPNNVsqPsyMMYvKIxsFpVQIzd8EcjlKr4pAXJh8
-	LkLFrN38T/DYOVFwMXEdKB4Yx4TyqjtcbSmj2uCfT6rFhBqICNCc
-X-Received: by 2002:a05:7022:b1da:20b0:1b5:c305:2f72 with SMTP id a92af1059eb24-1b5ceba2877mr2158834c88.0.1796317757886;
-        Thu, 03 Dec 2026 09:09:17 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm123486453c88.6.2026.12.03.09.09.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:09:17 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.de,
-	lgirdwood@gmail.com,
-	broonie@kernel.org
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH 3/3] ASoC: codecs: hdac_hdmi: Update codec read API callers
-Date: Thu,  3 Dec 2026 17:05:02 +0000
-Message-ID: <20261203170741.3873-4-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203170741.3873-1-sreekuttan2156239@gmail.com>
-References: <20261203170741.3873-1-sreekuttan2156239@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4MtY85R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C26D1F00896
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:09:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796317768;
+	bh=WDnWkM3466AsCMXcPkciRo7DmfHFjaUAm5EQa0Tg2K0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=O4MtY85Raa8zlpko4H8hX+EvImMrJaxteJkVsI2vf05O+l+VoLAVyARqDUytjUWT0
+	 5Twk1wVx6I5eUnysIeb5cIrkxn31EN0DjqLetD+S40HnQPCvEI5Jcp7El2f6Anykki
+	 iAw/xcppLlfWc6lljfSpJ+J9Fi3zbwVfqHpEtJu7PLz6eh5Km2YvuuxiDmRZAhaQCN
+	 wexJz3uiD1G8NpH0tRGtMejQ8JCS1jH2g+hd3gY0PRpEOcrUf+sBEtX5Nfo1S0H005
+	 KtvOcaAZ8BOPwou2ICWjvgaQk73xUatSVtQpCyQR8UYshaA6c3keMx3+9l/2ZHUHBU
+	 3SY19M4aY1Daw==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3683264fcso2352633e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:09:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFa5WOd6yVF53G2clvCPztwKZJjfzxaAs7odWyXNDqWr6IEusci/07OWBV88wVU3Nof8xJAkjidMp1ph78=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Mp3+IZXabaTxxAwgTzbZNzwcsnMp2uTLYi982QZyckauOMSgk
+	xvSZEldFwwuWFdV40wdbQds0SaZ63rzGcDdJ+bkUWJf+79vY5ltSTn3fb67SXCR2gEdp7XWOyHC
+	kz3yVQfQp/pg2PSGble7OyCDmjSw31Sg=
+X-Received: by 2002:a05:6512:1592:b0:5c3:77f4:12b4 with SMTP id
+ 2adb3069b0e04-5c377f41422mr834998e87.36.1796317767047; Thu, 03 Dec 2026
+ 09:09:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,185 +59,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
+In-Reply-To: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 18:09:13 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j7mb6dGFumY9PLC8sda-7E1gSfg-=ruwQavPMX=cLHHw@mail.gmail.com>
+X-Gm-Features: Aa3M54rMgbwi0nJXxMpQZMS9HP6shGvCb4ApNRWnWhedjALQ3Ey2FcnHq6iLt1s
+Message-ID: <CAJZ5v0j7mb6dGFumY9PLC8sda-7E1gSfg-=ruwQavPMX=cLHHw@mail.gmail.com>
+Subject: Re: [PATCH] cpuidle: teo: Keep the tick when intercepts predict a
+ short idle period
+To: Navon John Lukose <navonjohnlukose@gmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Christian Loehle <christian.loehle@arm.com>, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: multipart/mixed; boundary="00000000000068ba800661bdd22b"
 
-Update callers of snd_hdac_codec_read() in hdac_hdmi.c to use
-the new status and output parameter interface.
+--00000000000068ba800661bdd22b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Check the return status before using codec responses and handle
-command failures appropriately in port selection, power
-management and vendor-specific verb operations.
+On Wed, Dec 2, 2026 at 9:25=E2=80=AFAM Navon John Lukose
+<navonjohnlukose@gmail.com> wrote:
+>
+> When the intercepts metrics make teo_select() pick a state shallower
+> than the sleep length allows, the idle duration is expected to be below
+> the target residency of the deeper state that was rejected. Whether or
+> not to stop the tick is still decided from the sleep length though, so
+> if the expected wakeup does not come, the CPU stays in the shallow state
+> with the tick stopped until the next timer. Before commit 21d28cd2fa5f
+> ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront") the
+> middle of the selected state's bin was used as the expected idle
+> duration in that case, which kept the tick for shallow states.
+>
+> Cap duration_ns at the target residency of the shallowest state
+> rejected because of intercepts before using it for the tick decision.
+>
+> On an Arrow Lake-H laptop (HZ=3D1000, intel_idle _CST states C1/C2/C3
+> with target residencies of 1/381/3144 us), idle with the display off,
+> psys power drops from 2.23 W to 1.16 W and package C10 residency rises
+> from 38% to 57%. Over five loads waking a task every 1.5-3 ms, psys
+> drops by 0.86 W on average, and for cross-CPU pipe wakeups every
+> 1.5-2 ms the p90 wakeup latency rises by 15-19 us.
+>
+> Fixes: 21d28cd2fa5f ("cpuidle: teo: Do not call tick_nohz_get_sleep_lengt=
+h() upfront")
+> Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
+> ---
+> Measured with teo.c built as a module on 7.3, stock and patched, in 8
+> interleaved 100 s idle rounds and 6 interleaved rounds of each periodic
+> load. menu gets 1.25 W and 67% PC10 at idle on the same machine.
+>
+> C1 residencies longer than one tick go from 522-1398 to 1-4 per minute.
+> C2 can still be entered with the tick stopped, because C3's target
+> residency is above one tick and the pre-6.6 code stopped the tick there
+> as well. That is where the remaining PC10 gap to menu comes from (PC6
+> 16% vs 2%).
+>
+>  drivers/cpuidle/governors/teo.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/drivers/cpuidle/governors/teo.c b/drivers/cpuidle/governors/=
+teo.c
+> index 735894a1a7f..b8b8b58468c 100644
+> --- a/drivers/cpuidle/governors/teo.c
+> +++ b/drivers/cpuidle/governors/teo.c
+> @@ -319,6 +319,7 @@ static int teo_select(struct cpuidle_driver *drv, str=
+uct cpuidle_device *dev,
+>         int intercept_max_idx =3D -1;
+>         int constraint_idx =3D 0;
+>         int idx0 =3D 0, idx =3D -1;
+> +       s64 intercept_ns =3D KTIME_MAX;
 
-This ensures that codec read errors are handled separately
-from response values.
+You only need this to decide whether or not to stop the tick, right?
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
- sound/soc/codecs/hdac_hdmi.c | 72 +++++++++++++++++++++++-------------
- 1 file changed, 47 insertions(+), 25 deletions(-)
+>         s64 duration_ns;
+>         int i;
+>
+> @@ -419,6 +420,8 @@ static int teo_select(struct cpuidle_driver *drv, str=
+uct cpuidle_device *dev,
+>                         if (dev->states_usage[i].disable)
+>                                 continue;
+>
+> +                       /* State idx is rejected, so expect a shorter idl=
+e duration. */
+> +                       intercept_ns =3D drv->states[idx].target_residenc=
+y_ns;
+>                         idx =3D i;
+>                         if (2 * intercept_sum > idx_intercept_sum &&
+>                             i <=3D intercept_max_idx)
+> @@ -500,6 +503,15 @@ static int teo_select(struct cpuidle_driver *drv, st=
+ruct cpuidle_device *dev,
+>                 return idx;
+>         }
+>
+> +       /*
+> +        * If the candidate state has been selected because of intercepts=
+, the
+> +        * idle duration is expected to be below the target residency of =
+the
+> +        * shallowest state rejected for this reason, so use that value i=
+nstead
+> +        * of the sleep length when deciding whether or not to stop the t=
+ick.
+> +        */
+> +       if (duration_ns > intercept_ns)
+> +               duration_ns =3D intercept_ns;
 
-diff --git a/sound/soc/codecs/hdac_hdmi.c b/sound/soc/codecs/hdac_hdmi.c
-index f7922ffaad97..8dad9f1644f8 100644
---- a/sound/soc/codecs/hdac_hdmi.c
-+++ b/sound/soc/codecs/hdac_hdmi.c
-@@ -241,8 +241,15 @@ static int hdac_hdmi_get_port_len(struct hdac_device *hdev, hda_nid_t nid)
- static int hdac_hdmi_port_select_get(struct hdac_device *hdev,
- 					struct hdac_hdmi_port *port)
- {
--	return snd_hdac_codec_read(hdev, port->pin->nid,
--				0, AC_VERB_GET_DEVICE_SEL, 0);
-+	unsigned int res;
-+	int err;
-+
-+	err = snd_hdac_codec_read(hdev, port->pin->nid,
-+				0, AC_VERB_GET_DEVICE_SEL, 0, &res);
-+	if (err < 0)
-+		return err;
-+
-+	return res;
- }
- 
- /*
-@@ -253,6 +260,7 @@ static int hdac_hdmi_port_select_set(struct hdac_device *hdev,
- 					struct hdac_hdmi_port *port)
- {
- 	int num_ports;
-+	int selected;
- 
- 	if (!port->pin->mst_capable)
- 		return 0;
-@@ -271,7 +279,11 @@ static int hdac_hdmi_port_select_set(struct hdac_device *hdev,
- 	snd_hdac_codec_write(hdev, port->pin->nid, 0,
- 			AC_VERB_SET_DEVICE_SEL, port->id);
- 
--	if (port->id != hdac_hdmi_port_select_get(hdev, port))
-+	selected = hdac_hdmi_port_select_get(hdev, port);
-+	if (selected < 0)
-+		return selected;
-+
-+	if (port->id != selected)
- 		return -EIO;
- 
- 	dev_dbg(&hdev->dev, "Selected the port=%d\n", port->id);
-@@ -740,15 +752,18 @@ static struct hdac_hdmi_pcm *hdac_hdmi_get_pcm(struct hdac_device *hdev,
- static void hdac_hdmi_set_power_state(struct hdac_device *hdev,
- 			     hda_nid_t nid, unsigned int pwr_state)
- {
--	int count;
--	unsigned int state;
-+	int count, err;
-+	unsigned int state, res;
- 
- 	if (snd_hdac_get_wcaps(hdev, nid) & AC_WCAP_POWER) {
- 		if (!snd_hdac_check_power_state(hdev, nid, pwr_state)) {
- 			for (count = 0; count < 10; count++) {
--				snd_hdac_codec_read(hdev, nid, 0,
-+				err = snd_hdac_codec_read(hdev, nid, 0,
- 						AC_VERB_SET_POWER_STATE,
--						pwr_state);
-+						pwr_state, &res);
-+				if (err < 0)
-+					break;
-+
- 				state = snd_hdac_sync_power_state(hdev,
- 						nid, pwr_state);
- 				if (!(state & AC_PWRST_ERROR))
-@@ -1401,38 +1416,40 @@ static int hdac_hdmi_add_pin(struct hdac_device *hdev, hda_nid_t nid)
- 
- static void hdac_hdmi_skl_enable_all_pins(struct hdac_device *hdev)
- {
--	unsigned int vendor_param;
-+	unsigned int vendor_param, res;
- 	struct hdac_hdmi_priv *hdmi = hdev_to_hdmi_priv(hdev);
- 	unsigned int vendor_nid = hdmi->drv_data->vendor_nid;
-+	int err;
- 
--	vendor_param = snd_hdac_codec_read(hdev, vendor_nid, 0,
--				INTEL_GET_VENDOR_VERB, 0);
--	if (vendor_param == -1 || vendor_param & INTEL_EN_ALL_PIN_CVTS)
-+	err = snd_hdac_codec_read(hdev, vendor_nid, 0,
-+			INTEL_GET_VENDOR_VERB, 0, &vendor_param);
-+	if (err < 0 || (vendor_param & INTEL_EN_ALL_PIN_CVTS))
- 		return;
- 
- 	vendor_param |= INTEL_EN_ALL_PIN_CVTS;
--	vendor_param = snd_hdac_codec_read(hdev, vendor_nid, 0,
--				INTEL_SET_VENDOR_VERB, vendor_param);
--	if (vendor_param == -1)
-+	err = snd_hdac_codec_read(hdev, vendor_nid, 0,
-+			INTEL_SET_VENDOR_VERB, vendor_param, &res);
-+	if (err < 0)
- 		return;
- }
- 
- static void hdac_hdmi_skl_enable_dp12(struct hdac_device *hdev)
- {
--	unsigned int vendor_param;
-+	unsigned int vendor_param, res;
- 	struct hdac_hdmi_priv *hdmi = hdev_to_hdmi_priv(hdev);
- 	unsigned int vendor_nid = hdmi->drv_data->vendor_nid;
-+	int err;
- 
--	vendor_param = snd_hdac_codec_read(hdev, vendor_nid, 0,
--				INTEL_GET_VENDOR_VERB, 0);
--	if (vendor_param == -1 || vendor_param & INTEL_EN_DP12)
-+	err = snd_hdac_codec_read(hdev, vendor_nid, 0,
-+				INTEL_GET_VENDOR_VERB, 0, &vendor_param);
-+	if (err < 0 || (vendor_param & INTEL_EN_DP12))
- 		return;
- 
- 	/* enable DP1.2 mode */
- 	vendor_param |= INTEL_EN_DP12;
--	vendor_param = snd_hdac_codec_read(hdev, vendor_nid, 0,
--				INTEL_SET_VENDOR_VERB, vendor_param);
--	if (vendor_param == -1)
-+	err = snd_hdac_codec_read(hdev, vendor_nid, 0,
-+			INTEL_SET_VENDOR_VERB, vendor_param, &res);
-+	if (err < 0)
- 		return;
- 
- }
-@@ -1942,6 +1959,8 @@ static int hdac_hdmi_runtime_suspend(struct device *dev)
- 	struct hdac_device *hdev = dev_to_hdac_dev(dev);
- 	struct hdac_bus *bus = hdev->bus;
- 	struct hdac_ext_link *hlink;
-+	int ret;
-+	unsigned int res;
- 
- 	dev_dbg(dev, "Enter: %s\n", __func__);
- 
-@@ -1956,8 +1975,10 @@ static int hdac_hdmi_runtime_suspend(struct device *dev)
- 	 * is received. So setting power state is ensured without using loop
- 	 * to read the state.
- 	 */
--	snd_hdac_codec_read(hdev, hdev->afg, 0,	AC_VERB_SET_POWER_STATE,
--							AC_PWRST_D3);
-+	ret = snd_hdac_codec_read(hdev, hdev->afg, 0, AC_VERB_SET_POWER_STATE,
-+							AC_PWRST_D3, &res);
-+	if (ret < 0)
-+		return ret;
- 
- 	hlink = snd_hdac_ext_bus_get_hlink_by_name(bus, dev_name(dev));
- 	if (!hlink) {
-@@ -1978,6 +1999,7 @@ static int hdac_hdmi_runtime_resume(struct device *dev)
- 	struct hdac_device *hdev = dev_to_hdac_dev(dev);
- 	struct hdac_bus *bus = hdev->bus;
- 	struct hdac_ext_link *hlink;
-+	unsigned int res;
- 
- 	dev_dbg(dev, "Enter: %s\n", __func__);
- 
-@@ -2000,8 +2022,8 @@ static int hdac_hdmi_runtime_resume(struct device *dev)
- 	hdac_hdmi_skl_enable_dp12(hdev);
- 
- 	/* Power up afg */
--	snd_hdac_codec_read(hdev, hdev->afg, 0,	AC_VERB_SET_POWER_STATE,
--							AC_PWRST_D0);
-+	snd_hdac_codec_read(hdev, hdev->afg, 0, AC_VERB_SET_POWER_STATE,
-+						AC_PWRST_D0, &res);
- 
- 	return 0;
- }
--- 
-2.55.0
+And this is too early AFAICS.
 
+First off, if idx is 0, the tick will not stop anyway.
+
+> +
+>         if (!idx)
+>                 goto out_tick;
+>
+
+Then there is this code
+
+if (drv->states[idx].target_residency_ns > duration_ns)
+        idx =3D teo_find_shallower_state(drv, dev, idx, duration_ns);
+
+which compares the target residency of state idx with duration_ns and
+the former cannot be greater than intercept_ns.  It can only be
+greater than duration_ns if duration_ns is less than intercept_ns,
+which is not the case in which duration_ns becomes intercept_ns.
+
+The next conditional doesn't even look at duration_ns (even though it
+may update it), so the first one for which intercept_ns is relevant is
+the one right after the "end" label and that one compares duration_ns
+with TICK_NSEC.
+
+This means that the attached patch should work for you if I'm not mistaken.
+
+Can you please check it?
+
+--00000000000068ba800661bdd22b
+Content-Type: text/x-patch; charset="US-ASCII"; name="cpuidle-teo-intercept.patch"
+Content-Disposition: attachment; filename="cpuidle-teo-intercept.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mx7t6wy10>
+X-Attachment-Id: f_mx7t6wy10
+
+LS0tCiBkcml2ZXJzL2NwdWlkbGUvZ292ZXJub3JzL3Rlby5jIHwgICAyMiArKysrKysrKysrKysr
+KysrKy0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMTcgaW5zZXJ0aW9ucygrKSwgNSBkZWxldGlvbnMo
+LSkKCi0tLSBhL2RyaXZlcnMvY3B1aWRsZS9nb3Zlcm5vcnMvdGVvLmMKKysrIGIvZHJpdmVycy9j
+cHVpZGxlL2dvdmVybm9ycy90ZW8uYwpAQCAtMzA5LDYgKzMwOSw3IEBAIHN0YXRpYyBpbnQgdGVv
+X3NlbGVjdChzdHJ1Y3QgY3B1aWRsZV9kcmkKIAkJICAgICAgYm9vbCAqc3RvcF90aWNrKQogewog
+CXN0cnVjdCB0ZW9fY3B1ICpjcHVfZGF0YSA9IHRoaXNfY3B1X3B0cigmdGVvX2NwdXMpOworCWJv
+b2wgdGlja19pbnRlcmNlcHRfdW5saWtlbHkgPSB0cnVlOwogCXM2NCBsYXRlbmN5X3JlcSA9IGRl
+di0+bGF0ZW5jeV9yZXE7CiAJa3RpbWVfdCBkZWx0YV90aWNrID0gVElDS19OU0VDIC8gMjsKIAl1
+bnNpZ25lZCBpbnQgaWR4X2ludGVyY2VwdF9zdW0gPSAwOwpAQCAtNDE5LDYgKzQyMCwxNCBAQCBz
+dGF0aWMgaW50IHRlb19zZWxlY3Qoc3RydWN0IGNwdWlkbGVfZHJpCiAJCQlpZiAoZGV2LT5zdGF0
+ZXNfdXNhZ2VbaV0uZGlzYWJsZSkKIAkJCQljb250aW51ZTsKIAorCQkJLyoKKwkJCSAqIEFuIGlu
+dGVyY2VwdCBiZWxvdyB0aGUgdGFyZ2V0IHJlc2lkZW5jeSBvZiBzdGF0ZSBpZHgKKwkJCSAqIGlz
+IGxpa2VseSwgc28gaWYgaXQgaXMgZ29pbmcgdG8gaW50ZXJmZXJlIHdpdGggdGhlCisJCQkgKiB0
+aWNrLCBzdG9wcGluZyB0aGUgdGljayBzaG91bGQgYmUgYXZvaWRlZC4KKwkJCSAqLworCQkJaWYg
+KGRydi0+c3RhdGVzW2lkeF0udGFyZ2V0X3Jlc2lkZW5jeV9ucyA8IFRJQ0tfTlNFQykKKwkJCQl0
+aWNrX2ludGVyY2VwdF91bmxpa2VseSA9IGZhbHNlOworCiAJCQlpZHggPSBpOwogCQkJaWYgKDIg
+KiBpbnRlcmNlcHRfc3VtID4gaWR4X2ludGVyY2VwdF9zdW0gJiYKIAkJCSAgICBpIDw9IGludGVy
+Y2VwdF9tYXhfaWR4KQpAQCAtNTIwLDEzICs1MjksMTYgQEAgc3RhdGljIGludCB0ZW9fc2VsZWN0
+KHN0cnVjdCBjcHVpZGxlX2RyaQogCQlkdXJhdGlvbl9ucyA9IFRJQ0tfTlNFQyAvIDI7CiAKIGVu
+ZDoKKwlpZiAodGlja19ub2h6X3RpY2tfc3RvcHBlZCgpKQorCQlyZXR1cm4gaWR4OworCiAJLyoK
+LQkgKiBBbGxvdyB0aGUgdGljayB0byBiZSBzdG9wcGVkIHVubGVzcyB0aGUgc2VsZWN0ZWQgc3Rh
+dGUgaXMgYSBwb2xsaW5nCi0JICogb25lIG9yIHRoZSBleHBlY3RlZCBpZGxlIGR1cmF0aW9uIGlz
+IHNob3J0ZXIgdGhhbiB0aGUgdGljayBwZXJpb2QKLQkgKiBsZW5ndGguCisJICogQWxsb3cgdGhl
+IHRpY2sgdG8gYmUgc3RvcHBlZCBpZiB0aGUgc2VsZWN0ZWQgc3RhdGUgaXMgbm90IGEgcG9sbGlu
+ZworCSAqIG9uZSwgdGhlIGV4cGVjdGVkIGlkbGUgZHVyYXRpb24gaXMgYXQgbGVhc3QgZXF1YWwg
+dG8gdGhlIHRpY2sgcGVyaW9kCisJICogbGVuZ3RoLCBhbmQgbm8gaW50ZXJjZXB0cyBiZWxvdyB0
+aGUgdGljayBwZXJpb2QgbGVuZ3RoIGFyZSBleHBlY3RlZC4KIAkgKi8KLQlpZiAoKCEoZHJ2LT5z
+dGF0ZXNbaWR4XS5mbGFncyAmIENQVUlETEVfRkxBR19QT0xMSU5HKSAmJgotCSAgICBkdXJhdGlv
+bl9ucyA+PSBUSUNLX05TRUMpIHx8IHRpY2tfbm9oel90aWNrX3N0b3BwZWQoKSkKKwlpZiAoIShk
+cnYtPnN0YXRlc1tpZHhdLmZsYWdzICYgQ1BVSURMRV9GTEFHX1BPTExJTkcpICYmCisJICAgIGR1
+cmF0aW9uX25zID49IFRJQ0tfTlNFQyAmJiB0aWNrX2ludGVyY2VwdF91bmxpa2VseSkKIAkJcmV0
+dXJuIGlkeDsKIAogCS8qCg==
+--00000000000068ba800661bdd22b--
