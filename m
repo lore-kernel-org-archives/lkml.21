@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287617;
-	b=HGhJa7s4jK0z+HnE8GZLCMhCjO1C7/4iPWMQMY/UHp7mI7JkF6vGM9Qw9Bl5WYww3oIv
-	 vvMTce3Thkt6eqkeuvIIeaz7i0FuOmcSfWy1ZQjtUIDMS/RVxy4jpp/30ZuDheDrc2Zgh
-	 CVMPbUsPUWLGXA6FHHgocTlwNDmUt5IfcF4Xj0tx16Zdi2VtKlyt3cAEKsuTfmRuGu8uh
-	 Dfm/MZXlXYn23MOcO3rZNh9jaMnxz25s5QTn14AsWLxtPUNfnQbVksKVY1sjNsp9qh0o+
-	 jIukmBIgooNuF28+FAWctI5H0DnXsMDJ2Xir7PLsQxkhHQodN1ibqRDMdCg7JjTg3jA==
+	t=1796287625;
+	b=MJSgXTD0Lggq+eE/coCVQpcrwTLRcRIA1Nqn9OdV+bHZ/F2iVveJyjNpU8GboCJ7CRRZ
+	 u2on3BEB0jyOqJSyBhhyFVypqCOoza8MNnZLMU7R6LGKXNoR24uPvceD4dKsstaboQC0Z
+	 feID5tuqjVuw2F6qR/uXbCuLTD+R4sx9HQiUNGbCQ3g5jijwMAgc0ioZjTVtV408qd5XP
+	 LBTSU48AYIgl4OMOcvwYBwWQF7JTFgD2Xfdpsu3qH8vfuTQzjeXLPGqiegUzM7RNgZ/eq
+	 cRU+k45Bjv8TCuRFZJHtqWDjf9PszIqT9vYBU+3Otoriw9Hg6zaLQzQPu/IPYXmmqgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287617;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Cu+1AXG2RPdL0XAq+3Qm4f3CFMfOnfLBxBfaJpFZo8o=;
-	b=rc5YzekYZKdrPIZuQR2cRaWrHeux1TS73htr/zEMaKoWuqdbMExBndQQLz287ToVKhZs
-	 6a8/HY7TRHnTGSU5NhdKiK2lN37LkoKDoMs9Sa+LBy5h62IKww/FCN6bf/xWRAz+HLn6x
-	 bSmlcS1p9OgXt2+boeUofdd7BKwZWbVM3zjpejGXUk2JUEtUuL/sxbvI/K+DCxytqxVUu
-	 y+sYVwf1T1zZCX1cVNfeX9/vC/+CzH185mNmGo+TVaqzosxPr+hXl1nOpeyksrUGWN6/e
-	 jVvPHGOXhvYpKCR3a9Aa2HLy0opMcgI0v/Zor/dmOWJueICo18QbODpufvmYFCAaOaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287625;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=5OUJQkjw0Z6rO0LLQno6GDCYdIzu/6c3zr36U2t9VVE=;
+	b=132PHr69YVbtq6i7NssLSL9SUngdP+iSKK5AVTxBU4Q9HQlO/wx4vVMEdpUwVJwKfaT3
+	 Yqc8TUVGmWsne97yeqMSbxR4STyzVuWUSND7fe7je8lp6ec9y+8SaaLLliHHk3wpo3CCo
+	 CKfugYIpoIzEmePM+cj4p8tcC0Jq1LCZswbfmn0OSTy1IE6UdpnsW7ysurs1XS551Faf3
+	 Mi8GE1nzx3ePRYoEN9fJM+/1mrZ7ocTphdW357ZHMAEIa3h2Cqc9Fle7h/PIntPkNoyw6
+	 j8XgseGQ+LtkzrJ1eJcqEfMOA8iADqrdGPU6wgCxzg2NBexMIYT0H2Ulih3OP6nAODQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MEeC5U8Y;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b="P+2xz/ig";
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D16606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D16606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491BA606A32C;
+	Thu,  3 Dec 2026 08:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491BA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MEeC5U8Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796287617; x=1827823617;
-  h=date:from:to:cc:subject:message-id;
-  bh=Cu+1AXG2RPdL0XAq+3Qm4f3CFMfOnfLBxBfaJpFZo8o=;
-  b=MEeC5U8Y0bDi+Jq9eWXAs2h5qF+23OeEuLopcSTOpGcpVCAIxiTi6yHb
-   MuULkWbOtwyW8FZjeYT+UEQUbGTJc8PAdEST7tIaEkzfcwOZ8D5LVJSqe
-   AulU7tdrfhFURRRECFwaqN93qA3xif2eboA02+Dmt7+cwWV2FLdMrTVIu
-   aSWmpsChCfVM68MvbO2WTVp+iy0DHO5PsWGK6k8HzXW50Ps0MTndsvyMD
-   AU5sHlu0ORstD6bX9STjNqRFuRL2myc0v5RAoh1MsfhI2Oh4Hb2ELjnf1
-   u4ERsEnppIS/9f20ih0V/6+wAMFFp/db1jqAwGQR9ShDlbjt5x+ULj4Kk
-   Q==;
-X-CSE-ConnectionGUID: 8HIgy0K1SJKaylA76MsWOg==
-X-CSE-MsgGUID: Q8p4hG1cTCCh0OQ4uSGyQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5234337"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5234337"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:46:55 -0800
-X-CSE-ConnectionGUID: zXPeXIMjQ1u2e5+Uk6IsOA==
-X-CSE-MsgGUID: iIAW8GnWTJGP3kLHM4aOzQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13685638"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 03 Dec 2026 00:46:54 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ2So-000000003da-1FlU;
-	Thu, 03 Dec 2026 08:46:50 +0000
-Date: Thu, 03 Dec 2026 09:46:08 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jiri Kosina <jikos@kernel.org>,
- Mark Pearson <mpearson-lenovo@squebb.ca>
-Subject: drivers/hid/hid-lenovo-go.c:295:18: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203094116.08YPBFog-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=P+2xz/ig
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References;
+	bh=5OUJQkjw0Z6rO0LLQno6GDCYdIzu/6c3zr36U2t9VVE=; b=P+2xz/ig/z1qnRw75ScOMiVw9s
+	qNucmkovsu3uW504HL5i4h9mIXAT2CKx4cDpxGgx22H0P8zzxLgQTBayiPPoT0lJnNJ0ZG4mi0ZwG
+	y56VBwFy563ca2UfbeG16KXNOZQcTe/8lqvr3UEdCeaeYG+hhF0y/TRzk2VmZUY7FTwNUENjxU7Il
+	xxo0+maLQYqVE0W8kea4h1ZoWhEA49nkhv6fKJ8h9CZJYPkDdhpjLJkHf15TR/22BCM/c/iFTQNct
+	yh715s8uJpssAwCqKPg5rG6Jh7y09+j6xKUU2aPhzh9vFdvlcXnL0GXNM0oUbj0Ib63Wu4kRecenW
+	fcVpwTXA==;
+Received: from sslproxy06.your-server.de ([78.46.172.3])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xZ2Sz-000Bp1-2x;
+	Thu, 03 Dec 2026 09:47:01 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xZ2Sz-000KnP-1b;
+	Thu, 03 Dec 2026 09:47:01 +0100
+From: Martin <martin@rfdeck.de>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	Martin <martin@rfdeck.de>
+Subject: [PATCH rtw-next v2] wifi: rtw88: restore channel when leaving idle in monitor mode
+Date: Thu,  3 Dec 2026 09:46:44 +0100
+Message-ID: <20261203084644.39269-1-martin@rfdeck.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,72 +75,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28200/Thu Dec  3 07:26:44 2026)
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: d69ccfcbc9551988190895bc125a8bf709aa5931 HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver
-date:   9 months ago
-config: parisc-randconfig-r2301-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203094116.08YPBFog-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 13.5.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203094116.08YPBFog-lkp@intel.com/reproduce)
+After a monitor interface is set up a second time on the same channel
+(down, monitor, up, same frequency), the chip no longer works on that
+channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
+the RTL8812AU does not transmit. Setting up the interface on a
+different channel works.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203094116.08YPBFog-lkp@intel.com/
+Tested with RTL8814AU and RTL8812AU (USB).
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/hid/hid-lenovo-go.c:295:18: sparse: sparse: Initializer entry defined twice
-   drivers/hid/hid-lenovo-go.c:295:18: sparse:   also defined here
+Closes: https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de/
+Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Martin <martin@rfdeck.de>
+---
+v2:
+- Shorten the commit message and name the tested adapters (Ping-Ke)
+- Drop the code comment (Ping-Ke)
 
-vim +295 drivers/hid/hid-lenovo-go.c
+v1: https://lore.kernel.org/linux-wireless/20261203080413.37311-1-martin@rfdeck.de/
 
-   280	
-   281	static int mcu_property_out(struct hid_device *hdev, u8 id, u8 command,
-   282				    u8 index, enum dev_type device, u8 *data, size_t len)
-   283	{
-   284		unsigned char *dmabuf __free(kfree) = NULL;
-   285		u8 header[] = { GO_OUTPUT_REPORT_ID, id, command, index, device };
-   286		size_t header_size = ARRAY_SIZE(header);
-   287		int timeout = 50;
-   288		int ret;
-   289	
-   290		if (header_size + len > GO_PACKET_SIZE)
-   291			return -EINVAL;
-   292	
-   293		guard(mutex)(&drvdata.cfg_mutex);
-   294		/* We can't use a devm_alloc reusable buffer without side effects during suspend */
- > 295		dmabuf = kzalloc(GO_PACKET_SIZE, GFP_KERNEL);
-   296		if (!dmabuf)
-   297			return -ENOMEM;
-   298	
-   299		memcpy(dmabuf, header, header_size);
-   300		memcpy(dmabuf + header_size, data, len);
-   301	
-   302		dev_dbg(&hdev->dev, "Send data as raw output report: [%*ph]\n",
-   303			GO_PACKET_SIZE, dmabuf);
-   304	
-   305		ret = hid_hw_output_report(hdev, dmabuf, GO_PACKET_SIZE);
-   306		if (ret < 0)
-   307			return ret;
-   308	
-   309		ret = ret == GO_PACKET_SIZE ? 0 : -EINVAL;
-   310		if (ret)
-   311			return ret;
-   312	
-   313		ret = wait_for_completion_interruptible_timeout(&drvdata.send_cmd_complete,
-   314								msecs_to_jiffies(timeout));
-   315	
-   316		if (ret == 0) /* timeout occurred */
-   317			ret = -EBUSY;
-   318	
-   319		reinit_completion(&drvdata.send_cmd_complete);
-   320		return 0;
-   321	}
-   322	
+Same check as in rtw89 commit e07c9af7bbc8 ("wifi: rtw89: restore
+channel when leaving idle on non-chanctx devices").
 
+AI tool use (Documentation/process/generated-content.rst): the
+analysis, the patch and the changelog were written with help from
+Claude Code, from the register dumps and mac80211 traces of my tests
+and the discussion on the list. I reviewed and tested the change.
+
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index b14d7fffb98..0e4970d6595 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -86,6 +86,12 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+ 
+ 	rtw_leave_lps_deep(rtwdev);
+ 
++	if (changed & IEEE80211_CONF_CHANGE_IDLE &&
++	    changed & IEEE80211_CONF_CHANGE_MONITOR &&
++	    !(hw->conf.flags & IEEE80211_CONF_IDLE) &&
++	    hw->conf.flags & IEEE80211_CONF_MONITOR)
++		changed |= IEEE80211_CONF_CHANGE_CHANNEL;
++
+ 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+ 	    !(hw->conf.flags & IEEE80211_CONF_IDLE)) {
+ 		ret = rtw_leave_ips(rtwdev);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
