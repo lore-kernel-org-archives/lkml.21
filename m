@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325777;
-	b=MNohS6vRsB83smpllypD6Q5KVh5+wi1jMc4Tswnvmr4w681nKSdVe+G09rRIMDRFOMk8
-	 LaagTEbxwSZIFvhcQ9VOBMnCeVTvd0lXltYHaU0xcIPzyKDfjZJ+5qcCI46Zc7BPekRZs
-	 8h/kdwSab8L2D8Gy9mP9RaLUJcK4CxG1Yf6LybVL0ccWvKN3Gfu0IaDXYC2PRQdfomQd0
-	 j0TpGSjTwLJ1xQv9srTSQhBJrQL6gB1nFPoEz2/XYwgtGgRM6WdaBL8gVsZiILb1EyT0r
-	 172bh2QG7ayFUIolIeDEypXdv5mcXFAkhkwZpfcxiARkoq8yZECqhBbXlZOOnYXRq1w==
+	t=1796325781;
+	b=GvNuNVWOM5Vnybm9T3JD9Wlu+ven+wyGD6m1ysRZFPegq8bcV6P5hIMVNOPu+IoKQhur
+	 DKGdZeqRGa9yeAEl5OOtD4z2bSN7brNK1QU75RQgtW4MQ54n8/6LOZYpr6/PMkbtC+4U/
+	 80fOKX58Dm/0zR0uRTGwitICz0LfA7sT1obpYM/0lA7POuvyZSWehiPvZHKhAwjUF0esL
+	 PKeZdfDCujrVq4EqyYdMKbYhwBe09UxTXjQGrbC4K6tOfSA2ldZVyCVIJ7CWrp77UMTZW
+	 EqvXksmqlr5jfuCU/5b8+IsfrNxM6c2a9CB77IU/+qUL9XBrFbJRGaiCKMajpeIUzSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325777;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=;
-	b=I03f/NY6/RsHOno4a8WWBjbsyH1OhrxVWXx6LIe6CNtot2shrW0ovVYesZ2HMBhWyGQ2
-	 mXWY0CPWD+0JI6fd1T0g3fqssMudpeWZIGRFfpfI6feiL3lYiHg4raG68HxOSfJbWGPKH
-	 5NBvDkTQzFWMm7VlnOwlwCOdOVQhr/cbK/JxMhh/KuCF4mWYRfKCKU7Oe7CuofJr6Fxqu
-	 mNCWDVTgKDZhJ9KjlyjaFCOLucoFV9GNn/J+iGAxsTLiJGqT83KmIqCU/f2AO5rLbWZu2
-	 cApepO+gbw3y0B1D69Pt9//jNcmGtIuVutuEvB9jeCARcUiFVPKhWT+sDTbqrKGMkag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325781;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NdsUguSOoMv0mqUBtJcn23t6OwloRU/oHnuHIRPDjZA=;
+	b=YLrnUqAyzOa3DzmXeimmwmzDK4Oh8zLd3IgeYAyPEtUcJbwg8alhoCC7p8U3yeqeJ3Lv
+	 5Q4JkQlgT3a2eEvTT7oJ/oSCzvaddgCEzQ/W5QSw/gr8OZC9XYtfaOD3BZIjSc9Y7uK40
+	 YceCEW9yBbpoDE8rOKWMmoYrNZwckSRVUzLwCJlHmk+pEe6kIImOZRy22qRrRLHZhMTjL
+	 nHU7hNuUA3iuxfr96RXjWEBWGWliUPw6ed/sIE+qvwM8e/5Cp8jPlAckGjXNa3bqOSHQC
+	 numnU5Ytwuw/3hOogV9s7x8LLLtQpzlMd6meO88uUf6yMt7OWM4d7Mi2/gbniMnIbNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWufvk9O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBAE606A697;
-	Thu,  3 Dec 2026 19:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BBAE606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8CA606A335;
+	Thu,  3 Dec 2026 19:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=MZRCUi
-	dfowAEwmYu7Y3pbfDLTS3oWxbQzthVcgIOrMra2IyRFlXjYgczzebWwt4ipyqY7fZzOo7Dipg+3NK
-	5rtnO7JjA/dA5oh/x/DjhuNqWA7dnlCcOerXp5xGV78tS6qe2S1azdEycyHw4rLuFo8jdAzMlnfKY
-	U9PWgj1vm+FV1aePXE9iBrfKHWghG08tmaXcgwbSynfagic9G3XkYglSRRgDPfUbNtx5xvj8n3BSy
-	bJ+l55rK+pcYm3nLpE9+z+LvmMogCaVgMs6Aigw2+k46MfY/ToP/d94mDZ+TfvnCB05blP60BK7Qk
-	o/6yWjz85jAXsW4V+C4pe/dfpQVA==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZCNO-00000002Ii3-0YJ0;
-	Thu, 03 Dec 2026 19:21:54 +0000
-Message-ID: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags
- from internal state
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 14:21:53 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWufvk9O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBD71F00933;
+	Thu,  3 Dec 2026 19:23:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325780;
+	bh=NdsUguSOoMv0mqUBtJcn23t6OwloRU/oHnuHIRPDjZA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nWufvk9OTZCd0k8CzLoa+e+TtXfZ27XdmxyK4wy6JrDW52eUJ2v53m0K1iFJ7vnXp
+	 2XxbiULfEwXT9mLIOzjMP8JF+LJoVEad6PL2uMFIJ7JldHW8m4FzsgYlr7jEdscD2a
+	 Xv1Y4B+paEl3Vt+v52gghCCMgaDAJV2BenyeOUKRrEjwr+5Y/bvNJInAMjkNbNVb88
+	 3AvHbwmAbC9hOD8t3TWv5NtuAIjO8/ukyzqU/ClH6SwHXRjMUVSQC/m/ZV1GKl7OQX
+	 DFDlLo5YnJmQVGwhR/QQbfY/d3eO2E6GgWnHLgTeGMh0ozTo8vtQ+XM06UivDmYeOQ
+	 rBiMEuGcVURFQ==
+Date: Thu, 3 Dec 2026 11:22:59 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Melo <arnaldo.melo@gmail.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Athira Rajeev <atrajeev@linux.ibm.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+Message-ID: <axHBkx-zqTG3Vccu@google.com>
+References: <20261125192312.34134-1-acme@kernel.org>
+ <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
+ <awxey0an0NZxalnu@phoenix2>
+ <awyyY4BlXb8lOrWX@google.com>
+ <E26EB089-ECC5-404F-99C7-47A6A60A781C@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,37 +69,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <E26EB089-ECC5-404F-99C7-47A6A60A781C@gmail.com>
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> struct cpa_data has a mixture of flags stored in the flags field and
-> in
-> several bitfields, such as .force_split and .force_flush_all.
->=20
-> The use of plain flags and bitfields for caller-requested behaviour
-> and
-> internal state management is inconsistent: .force_split is a caller
-> request, while the other bitfields are managed internally by CPA
-> functions.
->=20
-> The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
-> a TLB
-> flush is required, while the other flags express the desired
-> behaviour.
->=20
-> Keep caller requests in cpa_data.flags and move internal bookkeeping
-> to
-> cpa_data.state. Replace the bitfields with CPA_ flags.
->=20
-They could probably be a smaller data type and get
-packed into the same unsigned long, but for cpa_data
-it really doesn't matter, so ...
+On Sun, Nov 29, 2026 at 09:45:00PM -0300, Arnaldo Melo wrote:
+> On November 29, 2026 8:16:51 PM GMT-03:00, Namhyung Kim <namhyung@kernel.org> wrote:
+> >Arnaldo, how do you want to process the series?  I'm not sure if they
+> >are independent or not.
+> 
+> The two series are independent, but I think we should merge the tested one first, this series that Athira tested and provided his tested-by tag.
+> 
+> I hope the other one gets tested next, but IIRC there's some Sashiko comments I need to address that I'm waiting a while to respond to.
+> 
+> I have one more than depends on this coverage infrastructure that I'll submit after this one is merged.
 
-> No functional change intended.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->=20
-Reviewed-by: Rik van Riel <riel@surriel.com>
+I've applied the series except the patch 2 and 8 to perf-tools-next.
+I'll check if the other series still applies cleanly.
 
+Thanks,
+Namhyung
 
---=20
-All Rights Reversed.
