@@ -1,49 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317980;
-	b=N4NUGJQlOHQbvsEijazolN9SVwdf1qofMwOQn6wlHlObxB/a5jSWsHwFEmBuqK5CI5/C
-	 xSPtKoBtEKT1RnB/opmYs10ENHIN+4Me7B+Nee7CKrcTJAQfiHQtqjNh/gxhpJWBvJY//
-	 520B3wHRfUrObUFDEDOKZV0MBpoKbg7blRQLY1EKy7VuGkui6WgWpqEwjS3LwfGQ4Sygs
-	 HzKXV6l2mhkBhBCbG1C2DJf3nsyRlwqZ0S8fGijC9oeKkVo7407tgegVJcf4fFhrOrvjW
-	 1570gDr0EWkaknVDMkIBxaL+wuC2Y0PNd48wpf+rJkkdKY8at+PCf72BmSg8Xwl56Fg==
+	t=1796318002;
+	b=5OKiYCwprsRUVSDQ2uz/+xnokbs/I9rxtpbkL8CRktBaAH6GSdcp0siVul5EBpavmGlU
+	 XJvUt2tlkC5PACJnqAuPt+uP2vKwRNi1hUTYq3egW0qJ3JGimstSJv+s+n862cOzJe00y
+	 8Hk5UVvdOLXsaYFC7/w1j/SCril1gHVSFNI00wJhLp0LI4UCHemw0+bYZg2+130D8y23A
+	 H2KpW9VErs7uuM9QusyIc8YeWamqPccg6wefqusur4dpPtQ+gV9vDZCKosYB/mm6Q85u/
+	 tz4LHe15RS0WmkBJgwY8GUHDv8ZCkqUtu/BHF8itNgdQoXIVv7YgB7qQFOqzH1kzsng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317980;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ANJvJeI54P6eayp9zekFHTYektDMiGDX1SdeqQys+lw=;
-	b=F3JG1X1jiB1F0qnVJlxSWnyqKH1VqFI0ZoHRJZitKvHqEO6eSuDPKhzvdaaTVABjYBay
-	 VbU6b+TbE2cTm8eMKkPQl2eW9D3NUy+dliNGgfW6L+hx4JpqSg7wS4dih5Xa1SUFCTfxC
-	 rO3ucZW6Yu3wkEXuVEAxdSc4rDSEGGzz3/gdJJ4C6Nt6s8lU8g2Wd+tOiOt6WTieP99HC
-	 ZeGMrEvJ25DUGD34W3UzbWsfItU7YRkW15RCIsiIPJNeCT/0D8pnrd4Fo6AsZThaSS/w7
-	 ycd2z7lYVx8auqQBpe3KmuLVPq/n+3Gd/p6KtT5W6JGu8PnOnzhlz9n0/JgocqvW8Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318002;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8E+JHuGYAu4pJYUuY1EuXJFtviAA/93NE9EW4M5zY9M=;
+	b=Mx0ZRijolP6aIvdGglE9vuUOn1pLnh9Wp/qP4t5HvlwpaCRrcOPK5I8xmAsB9X3m/BmP
+	 SoM8PLG8qZv3EDGV1ElFbtk2s+meOC7Ij1J3GlU/XKLUtip9mxD4Ca9UvKNbzAHda+C0V
+	 vWdKsXzpb/E3Jnpn5xfxBeTjdEu0NdBiRcm5EHpnyQdQsDgY96LnNHY9HIG8s2hau6Q7z
+	 ysLlMw34Cl4OlPEBiV6VBJY0Ub0NEdLirZ5FXP/DlenZMwJw7+QkH30+tZWKkSwX5aps6
+	 /oZb6vt/QGpfT8JnIBKXe1+abUT/nD8FDPT0AT2UNCN5U5uqPAJ9KUJYCfBUqrcMFQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rfpvHe63;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EE1B606A322;
-	Thu,  3 Dec 2026 17:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE1B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcuoQQxd;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194C5606A322;
+	Thu,  3 Dec 2026 17:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 194C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rfpvHe63
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E9B981477;
-	Thu,  3 Dec 2026 09:12:55 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 45ABA3F7D8;
-	Thu,  3 Dec 2026 09:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796317978; bh=RkjaO2UTWu1YNSH1IsgbiDwLZ336lidtNRHyhsahsFQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rfpvHe63PDVpWykRVly0F5EUQAvnv9GtHWMWMLOcolcT16naEmjgO8XapG8n7F/oj
-	 jaG1xCjH7P/6rcd+fZhRspfFSNjQ9qS4IHpRHwZSiD7vqehgJYqnd0TfcWvkroN1d6
-	 1OyyuTVmpnSl/PIkYvWu2TK6YT4Ce+JcoCv03sdo=
-Message-ID: <d6e12a58-ddc4-40db-9037-6993bec6bd5a@arm.com>
-Date: Thu, 3 Dec 2026 17:12:50 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcuoQQxd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796318002; x=1827854002;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8E+JHuGYAu4pJYUuY1EuXJFtviAA/93NE9EW4M5zY9M=;
+  b=YcuoQQxdycOCUs2CBmOh8859NB2HTW/N8gyscSRHrcLKRmD8LOJI3lie
+   3f4Oo9BdMbFE2fn3zzFU0lXPyi1v3jrf2XjnvHtr82pckNgs5vkoWfSwz
+   UqT3cGK6viqVzmG36yyWsVCAUlnCjEgBUFXfnhrYSVtqj7RvNQ7t1Gv8k
+   /qmSs2C6gFq64fGv6Z1rYFYQT4VojTZFoj1NUwVV4X4ZocgdnqYTr+t4Y
+   Aog2C4e//SPqVMhltKfxxU8XTCEuCEmoHRX/sve+QubC0G4Un2z0Nv2OP
+   BcvhqCgcyAwcXHQSY63pk0fyEzLGJUzgRMB+d9ThTemesu/IGf+T4NFBE
+   Q==;
+X-CSE-ConnectionGUID: sM8iK2/SSr2LraSQv2+GsQ==
+X-CSE-MsgGUID: Zlym40UHSsWpJKAuoK3Cww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5174340"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5174340"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:13:22 -0800
+X-CSE-ConnectionGUID: rg1OgqicQAOQ2A99T72cLw==
+X-CSE-MsgGUID: I7Db99gdSK6l4Lm4BR3Ypg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14363985"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:13:18 -0800
+Date: Thu, 3 Dec 2026 19:13:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
+ fractional part
+Message-ID: <axGjK6SiqLf3lzKd@ashevche-desk.local>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,62 +91,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom,coresight-tpdm: Allow
- arm,primecell-periphid
-Content-Language: en-GB
-To: Joonhoe Kim <26rote@gmail.com>, mike.leach@arm.com,
- james.clark@linaro.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- leo.yan@arm.com, jinlong.mao@oss.qualcomm.com, tao.zhang@oss.qualcomm.com,
- jie.gan@oss.qualcomm.com, jingyi.wang@oss.qualcomm.com, abelvesa@kernel.org,
- linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261203145953.1889-1-26rote@gmail.com>
- <20261203145953.1889-2-26rote@gmail.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261203145953.1889-2-26rote@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Rob, Krzystoff
-
-On 03/12/2026 14:59, Joonhoe Kim wrote:
-> On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-> CoreSight ID registers of the Kaanapali DCC TPDM hangs the bus. The AMBA
-> bus reads them to match a driver unless arm,primecell-periphid gives
-> the ID.
+On Thu, Dec 03, 2026 at 04:19:47PM +0100, Janani Sunil wrote:
+> ad4170_fill_sps_tbl() computes the fractional part of each sample rate
+> with mult_frac(), which works in the type of its first argument. The
+> remainder times MICRO overflows unsigned int for remainders above 4294,
+> so the fractional part reported for FILTER_FS 65532 at the 16 MHz main
+> clock is 7.001085 instead of 7.629860. A slower main clock makes more
+> entries overflow.
 > 
-> Allow the property. primecell.yaml is not referenced because this
-> binding also covers qcom,coresight-static-tpdm, which is not an AMBA
-> device; primecell.yaml still sets the property type for AMBA nodes.
-> 
-> Signed-off-by: Joonhoe Kim <26rote@gmail.com>
-> ---
->   .../devicetree/bindings/arm/qcom,coresight-tpdm.yaml          | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml
-> index c7301f1b28c13..7eb49815c26c6 100644
-> --- a/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml
-> +++ b/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml
-> @@ -83,6 +83,10 @@ properties:
->       description:
->         Description of a coresight device.
->   
-> +  arm,primecell-periphid:
-> +    description:
-> +      Fixed peripheral ID, for a TPDM whose ID registers cannot be read.
-> +
+> Compute the fractional part with 64-bit arithmetic.
 
-Do we need such DT bindings changes ? This is indeed a documented 
-property for AMBA (arm,primecell) and is used by the AMBA bus driver
-alone. What is the recommendation ?
+...
 
-Suzuki
+>  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
+>  				   &tmp1);
+> -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+> +		tmp1 = div_u64((u64)tmp1 * MICRO,
+> +			       32 * ad4170_sinc3_filt_fs_tbl[i]);
 
->     clocks:
->       maxItems: 1
->   
+A single line is okay in this case.
+
+		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+
+...
+
+>  	for (i = 0; i < ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl); i++) {
+>  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc5_filt_fs_tbl[i],
+>  				   &tmp1);
+> -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc5_filt_fs_tbl[i]);
+> +		tmp1 = div_u64((u64)tmp1 * MICRO,
+> +			       32 * ad4170_sinc5_filt_fs_tbl[i]);
+
+Ditto.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
