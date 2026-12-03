@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298139;
-	b=A04ZKH0GN50glwZoODn2NrQMUBQTofkk9JWnuubFXZs55E7/32cROjLxebinZTVLnDJb
-	 ma2LiVxsqsy/49G1IBed4HsIQoYKGSNX47MsqUxervr/Xjad6tuyankdBpHf4c+MjxoYo
-	 cGiev+f0vg0S/6Don/haKWfNSZuVnBKyFQm9+cAKwSHsgu/av8OL7JvyLMZMfANqjFugR
-	 NsD/lcdjpjTAbjMvL38yAVk6cBM30BrgHYnLREyxoCxujWGQ/jLfFUWIz4cOawrAFAxAk
-	 OvRn8if693EA4TdjHFOoDxM0giXm2CL/TWw37zG7rxrS3XYDOgtgQXfFopTtWV4lPdQ==
+	t=1796298158;
+	b=MQfhkF4yrAVC1fU/7kpuXmcUDLb7w9LSUbpYeUlisnQhRO2kyua7xU3KXum2G5+Zinb8
+	 1I36pnJv/emtorS/8JCtW0AmxRiKlpvriujSzvOrFa0hz6/ofFRJP8dmRBFxOIOJD9RZv
+	 d7R6RwcLwR3wbnN7bru4et50bTHCbwRA8Iee/g3JtVxQWoOBaSV+fu7kpbNrV1EmKoRrj
+	 paMSY5dETyQbmA6Hew5QMNCdWL4fr8WcXfYYHGFn5+NaoTCATqpWwsQAodQgz+VT2LE1B
+	 FJiU9OLC/V3YTJzWSA5jE4bzkxyvY3pRYbKedEblU80mv4nxMIbgroeYh7XwM9HP6vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298139;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kKSk+K1lZ8BA/NuP5ptOPoUUpV4fKGxCjJgOl6oCmGI=;
-	b=Nu3J+Yl6PYoHgExyy9hyG0x6AQD/tvxqhmIn3DQZWkWiSKrApgjRyK9hBla2NYYMs2+2
-	 oLjuCfX2hMsPTTyD+pR/QF34W34bnwGPAovcejV4jkpEMXYOisBegLK9YEgIxzg7b1XM+
-	 7bEEaFhyL8VMmPMXtZxKCaOrbeA+amW+IHvKe9AC7bqCyXYkhuY6lNc43IG5omBfpt9Dv
-	 QcXZwetuKckBFrncH4Qzj0dgqB6avgp2LOHwuTXTvyVZQAYw5xtM8o5V3q50q9oBaLp/B
-	 stKkC2AUxnYXTloOKrVyLn73AeVre0ibLLmMW92qWXnAI1waWaXVO4TYHwLK09+K0gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298158;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=7Nlhy6n5/uizHHuxXJbecCTtU+S3JaiZALRv/nXuvio=;
+	b=ohqq31f4pbEWrIAKhTybkuFoJfPIy3haMSon6goyuz5BVoeUlAgxgQ15BFpQWE34JUMz
+	 VjVewGGE5AIOEVRj8RAaCytUM+6LoZAXwehQDEPjM6My8rgcqvfVd0HtcfqRKLUMMfxue
+	 26YllMLcxACKHYuPYCxqGJs1MobyLl36k36ptUzwhwWU/VsAcaghubNLHPJnmJKRHsv/Y
+	 ndxrKpPk2KgsQ6Al9TyIY62WQRZFcvPvnjCg4K5yw1R8bou7SmLkXe7RYtpqFHmvpih+G
+	 7xsi/7lsQFlw7d/FQh1FDyJgLV5Bfo89S3gVFVv2VFib+/phTmSWjCENfi0tBUnNwqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkWFkTyv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=N10gM9st;
+	arc=none smtp.remote-ip=91.218.175.181
+Received: from mta0.migadu.com (out-181.mta0.migadu.com [91.218.175.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40F8606A322;
-	Thu,  3 Dec 2026 11:42:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E2B606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E2B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkWFkTyv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0DC91F000C1;
-	Thu,  3 Dec 2026 11:42:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298139;
-	bh=kKSk+K1lZ8BA/NuP5ptOPoUUpV4fKGxCjJgOl6oCmGI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=XkWFkTyveVp44ll3p7MzpXo4XTCnLbb/JMFf4qHa1eVdCmGzwQWDc0MyeHQADI3av
-	 AjCHsWkf2z1kc1Rxbyf1eic1hH6j1+ENWH/jXMPY9S3CHLrALSD5+eciOokiwMb4NK
-	 K6EKd7rHjSQN63XrcmaZzSPR4ZO7tONSY3mHXttlxl3UtX3cAXQRhTd4Gucx6Eq5G/
-	 QDCcsNkO/fmwIlxT9FHGV7PGq5P4ZVN03oFhtOzhQd1+tfmCx/8RRU3fBs3jTW6LEm
-	 GziC/MiQwXl1ogzVOsoy8fSPeZ5pmemd0cSgWBis0zDQimhBhsk7zfCIRG0jQTWzD2
-	 Yfm4GfVtwauqw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:41 +0100
-Subject: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
- range on 32-bit
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=N10gM9st
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PNbhIvR2jIfaGK/vCN7RANQFYR19u1ctbeQMoXu+kTg=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796298155; v=1; x=1796902955;
+ b=N10gM9stD5flBC5qel1wMH3kKiy/Vb1vIrsm1qERz6vKh8z8gC4RklbPYjPXQOP8Enj0PMFq
+ G76KNCJRB8GaXNWjxeRT5iLU6IUC5eNttu+XzOODspaXMTInC2/4D6nVuRNf5eRgT7OzdHUFX86
+ 58YPWeR5/cACmCSwHMPgMfCqdBX5wf9NkxRbAEhg5mcaX90fHUx1/nZLQR0WnA6wiQ86Ib5AjM0
+ G3T9Kag5/QajTi+Zr/79tHQT6J6YV3SdkaodRjAy6EvhqDvEBRv1KYSS3YhKTVPf46DmSEf6L5r
+ MnwaDOAZPG6ZNIVpSDAFxSNbRRGknUZkq+wJKhN53OOGw==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b8f4b5007671a7f2;
+	Thu, 03 Dec 2026 11:42:35 +0000
+X-Mizu-Trace-ID: b8f4b5007671a7f2
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 19:42:28 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 25/25] docs/zh_TW: process: sync
+ submitting-patches.rst with the English original
+Message-ID: <axFVpB8DjHO-ppyD@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-26-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,110 +69,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1967; i=david@kernel.org;
- h=from:subject:message-id; bh=IP1T7MjtGphxN7M3XfrLxhf+XjSNGN8FrA+qYH1SHIw=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q/fuHrm+d04CjD4vXh0o8Z3KsO567LmRFo/YlpW
- 0VDgsirjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACby6h0jw5qlNzoXL1ZbGdCk
- +bttq+zMCcuCOSamvpb7YFHa+efjtGpGhhMTjrl8kaz6FHDGJMDnq3TAX/Eo/alLGl7waVqHKkU
- sYAUA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-26-chenyou910331@gmail.com>
 
-When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
-vma_offset_end() to translate the end of the range in the file to an
-address in the VMA, limited to the end of the VMA.
+On Mon, Nov 23, 2026 at 07:02:16PM +0800, Chen-Yu Yeh wrote:
+> The translation is marked "update to commit 48c3876a6a6f ("docs:
+> submitting-patches: Clarify that "reviewer" is a person")", but several
+> parts of it still follow text that the English original changed well
+> before that commit.  Compare it again against the current English text
+> and bring it in line:
+> 
+> - add the "Closes:" tag paragraphs and drop the old sentence that used
+>   "Link:" for bug reports; say that "Reported-by:" should be followed by
+>   "Closes:", or by "Link:" for a partial fix
+> - copy the list(s) as well as the maintainers, pass patch paths to
+>   get_maintainer.pl, send to linux-kernel@vger.kernel.org by default
+>   rather than "pick at least one list", and note that very few patches
+>   go through Linus directly
+> - add the paragraphs on CC-ing earlier commenters on new versions and
+>   on email-clients.rst, and wait "a few weeks (typically 2-3)" instead
+>   of "about a week"
+> - use "a known identity" instead of "your real name" for sign-offs
+> - turn the Developer's Certificate of Origin and the Reviewer's
+>   statement of oversight into literal blocks instead of subsections,
+>   following commit 83f71fbc66fb ("docs: submitting-patches: Fix section
+>   structure around DCO"); keep the English text verbatim and give the
+>   Chinese translation as a separate, reference-only literal block
+> - use "they" for the signer, following commit fdd100ee60a0 ("docs:
+>   process: use gender-neutral pronouns")
+> - restore the ``subsystem``, ``summary phrase``, ``patch series``,
+>   ``patch changelogs`` and ``from`` literals and the English Subject:
+>   example, and say that version tags "might" be included rather than
+>   "must"
+> - add the diffstat "-p 1 -w 70" condition, the base tree reasons
+>   (number of maintainer trees, the T: entry, CI) and the paragraph on
+>   using an official base commit
+> - turn the "Fixes:" note back into a plain paragraph, keep the checker
+>   level list attached to its paragraph as in the original, and fix the
+>   "In-Reply_To" typo
+> 
+> Also fix mistranslations: "Quantify" was rendered as "quality" and
+> "heuristics" as "exploratory work"; "Co-developed-by:" had the order of
+> the "Signed-off-by:" reversed; a single change to many files was
+> described as one change split into many patches.  Replace mainland terms
+> in the file (設備→裝置, 源碼→原始程式碼, 當前→目前, 客戶端→用戶端,
+> 交互式→互動式, 教程→教學, 後綴→字尾, 重定向→重新導向, 哈希→雜湊值, ...)
+> and use 修補程式 for "patch" in new and rewritten text.
+> 
+> update to commit fdd100ee60a0 ("docs: process: use gender-neutral
+> pronouns")
+> 
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+> ---
+>  .../zh_TW/process/submitting-patches.rst      | 346 +++++++++++-------
+>  1 file changed, 212 insertions(+), 134 deletions(-)
+> 
+> diff --git a/Documentation/translations/zh_TW/process/submitting-patches.rst b/Documentation/translations/zh_TW/process/submitting-patches.rst
+> index 514903daae25..8f53324cc562 100644
+> --- a/Documentation/translations/zh_TW/process/submitting-patches.rst
+> +++ b/Documentation/translations/zh_TW/process/submitting-patches.rst
+> @@ -16,7 +16,7 @@
+>  本文件以較為簡潔的行文給出了大量建議。關於核心開發流程如何進行的詳細資訊，
+>  參見： Documentation/translations/zh_TW/process/development-process.rst 。
+>  Documentation/translations/zh_TW/process/submit-checklist.rst 給出了一系列
+> -提交補丁之前要檢查的事項。設備樹相關的補丁，請參閱
+> +提交補丁之前要檢查的事項。裝置樹相關的補丁，請參閱
+>  Documentation/devicetree/bindings/submitting-patches.rst 。
+>  
+>  本文件假設您正在使用 ``git`` 準備你的補丁。如果您不熟悉 ``git`` ，最好學習
+> @@ -25,26 +25,26 @@ Documentation/devicetree/bindings/submitting-patches.rst 。
+>  部分子系統和維護人員的樹有一些關於其工作流程和要求的額外資訊，請參閱
+>  Documentation/process/maintainer-handbooks.rst 。
 
-However, the end of the range can lie far beyond the end of the VMA, and
-on 32-bit, calculating the address can overflow before we limit it.
+Ah, you update "maintainer-handbooks.rst" in the subsequent 13-patch
+series. So I can update here later.
 
-Consequently, we might unmap only part of the VMA, or nothing at all. For
-example, when punching a hole covering the first 4.5 GiB of a file that
-is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
-hugetlb_unmap_file_folio() later unmaps the page cache folios, but
-anonymous folios in private mappings, and for example poison markers,
-stay in the hole.
+[...]
 
-Let's fix it by checking whether the range ends beyond the VMA before
-calculating the address, which also simplifies the code.
+> -Reported-by: 給那些發現錯誤並報告錯誤的人致謝，它希望激勵他們在將來再次幫助
+> -我們。注意，Reported-by標籤是僅有的三個可以在未經被指名者明確許可的情況下
+> -使用的標籤之一（詳見下面的“標記他人需要許可”）。此標籤是為Bug設計的；請不要
+> -將其用於感謝功能請求。
+> +Reported-by 標籤給那些發現錯誤並報告錯誤的人致謝，並希望激勵他們在將來再次
+> +幫助我們。此標籤是為錯誤設計的；請不要將其用於感謝功能請求。除非該報告無法在
+> +網上查閱，否則此標籤後面應接著一個指向該報告的 Closes: 標籤。如果修補程式只
+> +修復了所報告問題的一部分，可以用 Link: 標籤取代 Closes:。注意，Reported-by
+> +標籤是僅有的三個可以在未經被指名者明確許可的情況下使用的標籤之一（詳見下面的
+> +「標記他人需要許可」）。
 
-This has low urgency, as it requires 32-bit and punching a hole that
-extends 4 GiB or more past the start of a mapping. No need to CC stable.
+The original one here is rendered as a clickable link, while there
+don't.
 
-Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- fs/hugetlbfs/inode.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+This issue also appears in the other "Suggested-by" section of this
+article.
 
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 81c5a3efdc4dc..9b2c61339f830 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -363,15 +363,12 @@ static unsigned long vma_offset_start(struct vm_area_struct *vma, pgoff_t start)
- 
- static unsigned long vma_offset_end(struct vm_area_struct *vma, pgoff_t end)
- {
--	unsigned long t_end;
-+	const pgoff_t nr_pages = end - vma->vm_pgoff;
- 
--	if (!end)
-+	if (!end || nr_pages >= vma_pages(vma))
- 		return vma->vm_end;
- 
--	t_end = ((end - vma->vm_pgoff) << PAGE_SHIFT) + vma->vm_start;
--	if (t_end > vma->vm_end)
--		t_end = vma->vm_end;
--	return t_end;
-+	return vma->vm_start + (nr_pages << PAGE_SHIFT);
- }
- 
- /*
+>  Tested-by: 標籤表示補丁已由指定的人（在某些環境中）成功測試。這個標籤通知
+>  維護人員已經執行了一些測試，為將來的補丁提供了一種定位測試人員的方法，並彰
+>  顯測試人員的功勞。
+>  
+> -Reviewed-by：根據審閱者的監督聲明，表明該補丁已被審閱並被認為是可接受的：
+> +而 Reviewed-by: 則表示，根據 Reviewer's Statement，該修補程式已被審閱並被
+> +認為是可接受的::
+>  
+> +	Reviewer's statement of oversight
+>  
 
--- 
-2.56.1
+OK, this series ends. Overall, I am very satisfied with the quality of
+the writing, although there are a few areas where I left some notes that
+it could be improved, or I'm nitpicking.
 
+Anyway, although we always strive for perfection, I don't think these
+issues will prevent this series from reaching 7.4-final.
+
+Chen-Yu, do you have time this week to resolve these minor issues?
+Since the merge window is approaching, I can also resolve these issues
+and of course note my last-minute changes in the changelog to take the
+blame.
+
+Thanks.
