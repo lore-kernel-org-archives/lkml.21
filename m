@@ -1,51 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305347;
-	b=4xxK5eO61t5wVyEuxSV97SpM9ciDNPDMCq/u0mBYlPTpCIAPkPIhlOSIygjS+GRBK4vY
-	 Iisp8B9WIs4Uelac8bpEicIpF5lJLcb+0K+QbBCHMxVmEGUKvcwcuXaXdEIXEaGRIeDFH
-	 9y+BwPMPZttFofHdwQ5OTPR3UvlusmFFITau0o0C2WxaHAL014L/Wjxh1C/ImBCwZT7xH
-	 RHyWeGY61DIPlWCVOQw1ZnwC/wtDyT+3rYoun892vQ4dOmWAb7YLfUhjEVbNzdH52gE9A
-	 JiMwKu/AgQUAp1SajjKIIxBXsgUZGLcc7tf6wr17NiNBDuqQPZcfLw4+iAtimslkmlg==
+	t=1796305353;
+	b=GEuPcjmEFV2togWPwmbbSEtpeGnJCYbs2EYBKNB9nVHipbxpHKzGLBxRfZ8zKowJEvJZ
+	 JqpNWGmDcxO4LMKSZwPEkCyM7x6S7y2mVcMmaLvXsBLh/JGwgB3JP0tjFlM3ZJ3BTMvXp
+	 0gFmzPgEMyzcLAE4q6wMK34l254rPLbELYQLsHuaLuuD4RLoH8H+ftagdNsNO+5W8wEbO
+	 1J63zcNZMIwhwj51hldUoKwoOVgFQcELRWC4+2oLjb63rR6jxvaKEC6kqgzNX3S2I4p5D
+	 go29SLk8QwL9sc2EQYs1mtT8ZY47xEfDjNlpoF/AM6nXssKoiI2xJFN6OsUAJO5EFLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305347;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=77ZES5Qx/5OoMmfAYtvsZyHGAh0UWzpm60CWytVe+jo=;
-	b=QS9yxIy/nEV2scl5bhtYAj3GuvcXvYYoO+6NEOimFHo8HDoeseWuCHnjk/pw9ugHVe7i
-	 jwdpYOJyfDcMvCaQYi/kRp0a800S7hMn9+heEb+72irxecBBSN11WsnHP6xWCREDoPa2x
-	 nckNg9++7Bg6gvFWG6c4yOD0vdUL6hnmF11m08WYXZhvVvexldVEMZBnEqog3LHIjTpVr
-	 VdBsaf3OEnPY6UmqDqcPdCUowG3v2oUcop9iwgB0z/Jkwc4CDdX4UktevULgKjBvjL/y9
-	 0t0umlkNGin7meE0q8Dogr/eNDQaFF1MWSMqaS2YP0T4ZijWAxKUlmJO5D21NiKn1HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305353;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=Pm9BMt8IKPQ7U2Xbh6WNxfeAOfmdLucXIMa+Gdyqqfc=;
+	b=iFpJ7LtOLL4WjSmV7PIiaTa7Tpv4vI3cNCGz0jWkpu1TutucX8rwYa4T6/95gi2sgyW0
+	 GjEzwn+0iIaaW0UuxF8p61YBXRLxxbioj3E3Po6nJhyCahMGlaicTh8wy8y56V58wqBdb
+	 u+l9Cd2hvhCmvZ37GbbOIHWIGunlrq44Jc2+U9OpzizQZlGZCIossCeISDFW+KKF+j3xA
+	 SMyiALdXssj6w/b1lnxK0oaJMlR5n+FCpCdS/TMu3NvhPnW7zJvBoTZb4FSysuR6zUYM3
+	 /W32waX+dqJ6n7Llxv49f91nMAvKjruOxYndt0P6KsVfEcBqhV9wOvky+qUjolpVXFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaVpe2xT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97AC2606A686;
-	Thu,  3 Dec 2026 13:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97AC2606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmVDXGTe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8351E606A33F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaVpe2xT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 46C7D1596;
-	Thu,  3 Dec 2026 05:42:23 -0800 (PST)
-Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A20933F7D8;
-	Thu,  3 Dec 2026 05:42:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305346; bh=2fuN+Jgqa7kZay+LTOjc+334ZslG0mf+0TpWw7C1/vY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=UaVpe2xTR/W+LNtw/DCSFrX6D4CxYB6VjQoZWnOQQ1lmR7MJALR9pUHt2o3PiRcPe
-	 mj7C5EvmqXw+pKeCaTa0azOJ6Y/vOQR5X3cPdmzDLHS1btGHa/lAH+t5IypffGwIVK
-	 KwfmRVT/RDE47C2tdkr92uK3mesGkQdGgWbkxLv8=
-From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:23 +0000
-Subject: [PATCH v8 18/22] ACPI: APEI: GHES: move CXL CPER helpers
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmVDXGTe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD441F00896;
+	Thu,  3 Dec 2026 13:42:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305353;
+	bh=Pm9BMt8IKPQ7U2Xbh6WNxfeAOfmdLucXIMa+Gdyqqfc=;
+	h=From:Subject:Date:To:Cc;
+	b=nmVDXGTeAaoPrICqWotv2xDamKIeMoeUThXVUEEnTP36dadQtdCPOMxatr/bNQVcj
+	 u6N0greJVL2XJujSS9+XEcfbd3f99GWgn8PQJPs1vWpSKB0NWMmg348V6qX9qRnE55
+	 n8eIkYP4pdVp37ajy31Y5pii28E2c98IJaxoMl9uC3t5oNzRFGkQH4VNSYiAYs/S7V
+	 0ucVFzWm0Vg9SVO6fV7T7BL4TWXYz7WrJf2TzIAq8aDwRCPWSIQSLkOCBKMya67yGq
+	 7y+pMJpU98Iw15HtbmPjmpiGD3kgLdM3zlf4DFsv1cYOZS9IdahhO/RCplCenoYb5d
+	 k7dhbtbo1uzRg==
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Subject: [PATCH v2 0/3] kmem_buckets entry point rework
+Date: Thu, 03 Dec 2026 14:42:17 +0100
+Message-Id: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,425 +55,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-18-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
- Hanjun Guo <guohanjun@huawei.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
- Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
- Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
- Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
- Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
- acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
- linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
- rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
- Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
- maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=11785;
- i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=2fuN+Jgqa7kZay+LTOjc+334ZslG0mf+0TpWw7C1/vY=;
- b=LDx8rX3kGP58VfuMbD7MRxNxdqf+P3kMcvLbaTGAAEMFlBdZPKBwSnMY80wdcNzRFoqRdNB/f
- DozQyyzCCd7A4dC7LqjskMTzcib5UBDVbFWMywYbJR1KiGun7R+T5yN
-X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
- pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
+X-B4-Tracking: v=1; b=H4sIALlxEWsC/22NQQ6CMBBFr0K6dgxTtIgr72FYtDhCBVszRZSQ3
+ l1Aly5f8v97kwjEloI4JpNgGmyw3s0gN4moGu1qAnuZWchUKkRU0N511/kKyPU8AtPLcws6RSU
+ LlIU6GDFfH0xX+1615/LL4WluVPWLa1k0NvSex7U74LL7JeTuf2JASCHLDaoMtcrN/tQSO+q2n
+ mtRxhg/k9Ed+8sAAAA=
+X-Change-ID: 20261116-kmalloc-entry-rework-a0162912968b
+To: Harry Yoo <harry@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>, Kees Cook <kees@kernel.org>, 
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+X-Mailer: b4 0.16.0
 
-Move the CXL CPER handling paths out of ghes.c and into ghes_cper.c so the
-helpers can be reused. Update the public prototypes so GHES continues to
-call the relocated implementation.
+When pondering the boot-time slab hardening features patchset [1] it
+occured to me that the kmem_buckets handling could be redone in a way
+that there are no kmem_buckets pointers in kmalloc_node() and two more
+functions, and we can drop some of the tedious parameter declaring and
+passing macros (except those for randomizing tokens).
 
-Preserve the existing CXL record validation, FIFO handling, and locking
-unchanged.
+So instead add own entry points for kmem_buckets enabled allocations.
 
-Reviewed-by: Jonathan Cameron <jic23@kernel.org>
-Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+The first patch is a preparatory cleanup. In v1 it also attempted to
+make the new entry points cheaper (in terms of binary size) by making a
+bet that one extra call in the allocation fastpath is better than many
+functions inlining the same code.
+
+Since it was however visible as 10% slowdown in the proposed slab kunit
+benchmark [2], in v2 the new intermediate function is also inlined. It
+still removes some duplicated code) and we pay the binary size of the
+new entry points (about 1k each). In the last patch we however save
+passing an unnecessary bucket parameter in all the kmalloc_node()
+callers.
+
+With v2, the benchmark [2] shows no difference in performance.
+
+If this is accepted, [1] should be rebased on it as it makes the
+slab_buckets boot-time handling really straightforward. In fact
+CONFIG_SLAB_BUCKETS could be repurposed to only control the default
+behavior, while the code is always compiled in.
+
+[1] https://lore.kernel.org/all/cover.1794506262.git.chris@chrisdown.name/
+[2] https://lore.kernel.org/all/20261129212551.1812084-3-rientjes@google.com/
+
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
- drivers/acpi/apei/ghes.c      | 152 -----------------------------------------
- drivers/acpi/apei/ghes_cper.c | 155 ++++++++++++++++++++++++++++++++++++++++++
- include/acpi/ghes_cper.h      |  11 +++
- 3 files changed, 166 insertions(+), 152 deletions(-)
+Changes in v2:
+- Make sure token parameter is passed to the new entry points (Harry).
+- Inline ___do_kmalloc_node() as explained above.
+- Link to v1: https://patch.msgid.link/20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 2369bfcbfe88..7b460d6fa0d2 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -401,158 +401,6 @@ static void ghes_handle_aer(struct acpi_hest_generic_data *gdata)
- #endif
- }
- 
--/* Room for 8 entries */
--#define CXL_CPER_PROT_ERR_FIFO_DEPTH 8
--static DEFINE_KFIFO(cxl_cper_prot_err_fifo, struct cxl_cper_prot_err_work_data,
--		    CXL_CPER_PROT_ERR_FIFO_DEPTH);
--
--/* Synchronize schedule_work() with cxl_cper_prot_err_work changes */
--static DEFINE_RAW_SPINLOCK(cxl_cper_prot_err_work_lock);
--struct work_struct *cxl_cper_prot_err_work;
--
--void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
--			    int severity, u32 len)
--{
--#ifdef CONFIG_ACPI_APEI_PCIEAER
--	struct cxl_cper_prot_err_work_data wd;
--
--	if (cxl_cper_sec_prot_err_valid(prot_err, len))
--		return;
--
--	guard(raw_spinlock_irqsave)(&cxl_cper_prot_err_work_lock);
--
--	if (!cxl_cper_prot_err_work)
--		return;
--
--	if (cxl_cper_setup_prot_err_work_data(&wd, prot_err, severity))
--		return;
--
--	if (!kfifo_put(&cxl_cper_prot_err_fifo, wd)) {
--		pr_err_ratelimited("CXL CPER kfifo overflow\n");
--		return;
--	}
--
--	schedule_work(cxl_cper_prot_err_work);
--#endif
--}
--EXPORT_SYMBOL_FOR_MODULES(cxl_cper_post_prot_err, "acpi_extlog");
--
--void cxl_cper_register_prot_err_work(struct work_struct *work)
--{
--	guard(raw_spinlock_irqsave)(&cxl_cper_prot_err_work_lock);
--
--	if (WARN_ONCE(cxl_cper_prot_err_work,
--		      "CPER-CXL kfifo consumer already registered\n"))
--		return;
--	cxl_cper_prot_err_work = work;
--}
--EXPORT_SYMBOL_FOR_MODULES(cxl_cper_register_prot_err_work, "cxl_core");
--
--void cxl_cper_unregister_prot_err_work(void)
--{
--	struct work_struct *old;
--
--	scoped_guard(raw_spinlock_irqsave, &cxl_cper_prot_err_work_lock) {
--		WARN_ONCE(!cxl_cper_prot_err_work,
--			  "CPER-CXL kfifo consumer not registered on unregister\n");
--		old = cxl_cper_prot_err_work;
--		cxl_cper_prot_err_work = NULL;
--	}
--
--	if (old)
--		cancel_work_sync(old);
--
--	/* Discard stale entries so they are not replayed on next module load */
--	kfifo_reset(&cxl_cper_prot_err_fifo);
--}
--EXPORT_SYMBOL_FOR_MODULES(cxl_cper_unregister_prot_err_work, "cxl_core");
--
--int cxl_cper_prot_err_kfifo_get(struct cxl_cper_prot_err_work_data *wd)
--{
--	return kfifo_get(&cxl_cper_prot_err_fifo, wd);
--}
--EXPORT_SYMBOL_FOR_MODULES(cxl_cper_prot_err_kfifo_get, "cxl_core");
--
--/* Room for 8 entries for each of the 4 event log queues */
--#define CXL_CPER_FIFO_DEPTH 32
--DEFINE_KFIFO(cxl_cper_fifo, struct cxl_cper_work_data, CXL_CPER_FIFO_DEPTH);
--
--/* Synchronize schedule_work() with cxl_cper_work changes */
--static DEFINE_RAW_SPINLOCK(cxl_cper_work_lock);
--struct work_struct *cxl_cper_work;
--
--static void cxl_cper_post_event(enum cxl_event_type event_type,
--				struct cxl_cper_event_rec *rec, u32 len)
--{
--	struct cxl_cper_work_data wd;
--
--	if (len < sizeof(*rec)) {
--		pr_err(FW_WARN "CXL CPER section too small (%u)\n", len);
--		return;
--	}
--
--	if (rec->hdr.length <= sizeof(rec->hdr) ||
--	    rec->hdr.length > sizeof(*rec)) {
--		pr_err(FW_WARN "CXL CPER Invalid section length (%u)\n",
--		       rec->hdr.length);
--		return;
--	}
--
--	if (!(rec->hdr.validation_bits & CPER_CXL_COMP_EVENT_LOG_VALID)) {
--		pr_err(FW_WARN "CXL CPER invalid event\n");
--		return;
--	}
--
--	guard(raw_spinlock_irqsave)(&cxl_cper_work_lock);
--
--	if (!cxl_cper_work)
--		return;
--
--	wd.event_type = event_type;
--	memcpy(&wd.rec, rec, sizeof(wd.rec));
--
--	if (!kfifo_put(&cxl_cper_fifo, wd)) {
--		pr_err_ratelimited("CXL CPER kfifo overflow\n");
--		return;
--	}
--
--	schedule_work(cxl_cper_work);
--}
--
--int cxl_cper_register_work(struct work_struct *work)
--{
--	guard(raw_spinlock_irqsave)(&cxl_cper_work_lock);
--	if (WARN_ONCE(cxl_cper_work,
--		      "CXL CPER kfifo consumer already registered\n"))
--		return -EINVAL;
--
--	cxl_cper_work = work;
--	return 0;
--}
--EXPORT_SYMBOL_NS_GPL(cxl_cper_register_work, "CXL");
--
--void cxl_cper_unregister_work(struct work_struct *work)
--{
--	scoped_guard(raw_spinlock_irqsave, &cxl_cper_work_lock) {
--		if (WARN_ONCE(cxl_cper_work != work,
--			      "CXL CPER kfifo consumer mismatch on unregister\n"))
--			return;
--		cxl_cper_work = NULL;
--	}
--
--	cancel_work_sync(work);
--
--	/* Discard stale entries so they are not replayed on next module load */
--	kfifo_reset(&cxl_cper_fifo);
--}
--EXPORT_SYMBOL_NS_GPL(cxl_cper_unregister_work, "CXL");
--
--int cxl_cper_kfifo_get(struct cxl_cper_work_data *wd)
--{
--	return kfifo_get(&cxl_cper_fifo, wd);
--}
--EXPORT_SYMBOL_NS_GPL(cxl_cper_kfifo_get, "CXL");
--
- static void ghes_log_hwerr(int sev, guid_t *sec_type)
- {
- 	if (sev != GHES_SEV_RECOVERABLE)
-diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
-index 20826d9fb13e..2037046d9be8 100644
---- a/drivers/acpi/apei/ghes_cper.c
-+++ b/drivers/acpi/apei/ghes_cper.c
-@@ -12,9 +12,12 @@
-  *   Author: Huang Ying <ying.huang@intel.com>
-  */
- 
-+#include <linux/aer.h>
-+#include <linux/cleanup.h>
- #include <linux/err.h>
- #include <linux/genalloc.h>
- #include <linux/io.h>
-+#include <linux/kfifo.h>
- #include <linux/kernel.h>
- #include <linux/math64.h>
- #include <linux/mm.h>
-@@ -350,6 +353,158 @@ void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
- 	schedule_work(&entry->work);
- }
- 
-+/* Room for 8 entries */
-+#define CXL_CPER_PROT_ERR_FIFO_DEPTH 8
-+static DEFINE_KFIFO(cxl_cper_prot_err_fifo, struct cxl_cper_prot_err_work_data,
-+		    CXL_CPER_PROT_ERR_FIFO_DEPTH);
-+
-+/* Synchronize schedule_work() with cxl_cper_prot_err_work changes */
-+static DEFINE_RAW_SPINLOCK(cxl_cper_prot_err_work_lock);
-+struct work_struct *cxl_cper_prot_err_work;
-+
-+void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
-+			    int severity, u32 len)
-+{
-+#ifdef CONFIG_ACPI_APEI_PCIEAER
-+	struct cxl_cper_prot_err_work_data wd;
-+
-+	if (cxl_cper_sec_prot_err_valid(prot_err, len))
-+		return;
-+
-+	guard(raw_spinlock_irqsave)(&cxl_cper_prot_err_work_lock);
-+
-+	if (!cxl_cper_prot_err_work)
-+		return;
-+
-+	if (cxl_cper_setup_prot_err_work_data(&wd, prot_err, severity))
-+		return;
-+
-+	if (!kfifo_put(&cxl_cper_prot_err_fifo, wd)) {
-+		pr_err_ratelimited("CXL CPER kfifo overflow\n");
-+		return;
-+	}
-+
-+	schedule_work(cxl_cper_prot_err_work);
-+#endif
-+}
-+EXPORT_SYMBOL_FOR_MODULES(cxl_cper_post_prot_err, "acpi_extlog");
-+
-+void cxl_cper_register_prot_err_work(struct work_struct *work)
-+{
-+	guard(raw_spinlock_irqsave)(&cxl_cper_prot_err_work_lock);
-+
-+	if (WARN_ONCE(cxl_cper_prot_err_work,
-+		      "CPER-CXL kfifo consumer already registered\n"))
-+		return;
-+	cxl_cper_prot_err_work = work;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(cxl_cper_register_prot_err_work, "cxl_core");
-+
-+void cxl_cper_unregister_prot_err_work(void)
-+{
-+	struct work_struct *old;
-+
-+	scoped_guard(raw_spinlock_irqsave, &cxl_cper_prot_err_work_lock) {
-+		WARN_ONCE(!cxl_cper_prot_err_work,
-+			  "CPER-CXL kfifo consumer not registered on unregister\n");
-+		old = cxl_cper_prot_err_work;
-+		cxl_cper_prot_err_work = NULL;
-+	}
-+
-+	if (old)
-+		cancel_work_sync(old);
-+
-+	/* Discard stale entries so they are not replayed on next module load */
-+	kfifo_reset(&cxl_cper_prot_err_fifo);
-+}
-+EXPORT_SYMBOL_FOR_MODULES(cxl_cper_unregister_prot_err_work, "cxl_core");
-+
-+int cxl_cper_prot_err_kfifo_get(struct cxl_cper_prot_err_work_data *wd)
-+{
-+	return kfifo_get(&cxl_cper_prot_err_fifo, wd);
-+}
-+EXPORT_SYMBOL_FOR_MODULES(cxl_cper_prot_err_kfifo_get, "cxl_core");
-+
-+/* Room for 8 entries for each of the 4 event log queues */
-+#define CXL_CPER_FIFO_DEPTH 32
-+DEFINE_KFIFO(cxl_cper_fifo, struct cxl_cper_work_data, CXL_CPER_FIFO_DEPTH);
-+
-+/* Synchronize schedule_work() with cxl_cper_work changes */
-+static DEFINE_RAW_SPINLOCK(cxl_cper_work_lock);
-+struct work_struct *cxl_cper_work;
-+
-+void cxl_cper_post_event(enum cxl_event_type event_type,
-+			 struct cxl_cper_event_rec *rec, u32 len)
-+{
-+	struct cxl_cper_work_data wd;
-+
-+	if (len < sizeof(*rec)) {
-+		pr_err(FW_WARN "CXL CPER section too small (%u)\n", len);
-+		return;
-+	}
-+
-+	if (rec->hdr.length <= sizeof(rec->hdr) ||
-+	    rec->hdr.length > sizeof(*rec)) {
-+		pr_err(FW_WARN "CXL CPER Invalid section length (%u)\n",
-+		       rec->hdr.length);
-+		return;
-+	}
-+
-+	if (!(rec->hdr.validation_bits & CPER_CXL_COMP_EVENT_LOG_VALID)) {
-+		pr_err(FW_WARN "CXL CPER invalid event\n");
-+		return;
-+	}
-+
-+	guard(raw_spinlock_irqsave)(&cxl_cper_work_lock);
-+
-+	if (!cxl_cper_work)
-+		return;
-+
-+	wd.event_type = event_type;
-+	memcpy(&wd.rec, rec, sizeof(wd.rec));
-+
-+	if (!kfifo_put(&cxl_cper_fifo, wd)) {
-+		pr_err_ratelimited("CXL CPER kfifo overflow\n");
-+		return;
-+	}
-+
-+	schedule_work(cxl_cper_work);
-+}
-+
-+int cxl_cper_register_work(struct work_struct *work)
-+{
-+	guard(raw_spinlock_irqsave)(&cxl_cper_work_lock);
-+	if (WARN_ONCE(cxl_cper_work,
-+		      "CXL CPER kfifo consumer already registered\n"))
-+		return -EINVAL;
-+
-+	cxl_cper_work = work;
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(cxl_cper_register_work, "CXL");
-+
-+void cxl_cper_unregister_work(struct work_struct *work)
-+{
-+	scoped_guard(raw_spinlock_irqsave, &cxl_cper_work_lock) {
-+		if (WARN_ONCE(cxl_cper_work != work,
-+			      "CXL CPER kfifo consumer mismatch on unregister\n"))
-+			return;
-+		cxl_cper_work = NULL;
-+	}
-+
-+	cancel_work_sync(work);
-+
-+	/* Discard stale entries so they are not replayed on next module load */
-+	kfifo_reset(&cxl_cper_fifo);
-+}
-+EXPORT_SYMBOL_NS_GPL(cxl_cper_unregister_work, "CXL");
-+
-+int cxl_cper_kfifo_get(struct cxl_cper_work_data *wd)
-+{
-+	return kfifo_get(&cxl_cper_fifo, wd);
-+}
-+EXPORT_SYMBOL_NS_GPL(cxl_cper_kfifo_get, "CXL");
-+
- /*
-  * GHES error status reporting throttle, to report more kinds of
-  * errors, instead of just most frequently occurred errors.
-diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
-index 38f8e0782b9e..5821eca46d63 100644
---- a/include/acpi/ghes_cper.h
-+++ b/include/acpi/ghes_cper.h
-@@ -20,6 +20,7 @@
- 
- #include <acpi/ghes.h>
- #include <asm/fixmap.h>
-+#include <cxl/event.h>
- 
- #define GHES_PFX	"GHES: "
- 
-@@ -106,5 +107,15 @@ void ghes_estatus_cache_add(struct acpi_hest_generic *generic,
- 			    struct acpi_hest_generic_status *estatus);
- void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
- 				   int sev);
-+void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
-+			    int severity, u32 len);
-+void cxl_cper_register_prot_err_work(struct work_struct *work);
-+void cxl_cper_unregister_prot_err_work(void);
-+int cxl_cper_prot_err_kfifo_get(struct cxl_cper_prot_err_work_data *wd);
-+void cxl_cper_post_event(enum cxl_event_type event_type,
-+			 struct cxl_cper_event_rec *rec, u32 len);
-+int cxl_cper_register_work(struct work_struct *work);
-+void cxl_cper_unregister_work(struct work_struct *work);
-+int cxl_cper_kfifo_get(struct cxl_cper_work_data *wd);
- 
- #endif /* ACPI_APEI_GHES_CPER_H */
+---
+Vlastimil Babka (SUSE) (3):
+      mm/slab: add ___do_kmalloc_node() to deduplicate code
+      mm/slab: add own entry points for kmem_buckets_alloc() family
+      mm/slab: drop BUCKET_PARAMS and KMALLOC_PARAMS macros
 
--- 
-2.43.0
+ include/linux/slab.h |  64 ++++++++++------------
+ mm/slub.c            | 149 +++++++++++++++++++++++++++++++++++----------------
+ 2 files changed, 133 insertions(+), 80 deletions(-)
+---
+base-commit: bc8dbe6c5b86e3e6331f589166afb7d310b604d2
+change-id: 20261116-kmalloc-entry-rework-a0162912968b
 
