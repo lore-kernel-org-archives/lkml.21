@@ -1,71 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269759;
-	b=ouAXBZJNyEhcXTaPFlzzk9qTH/G4a7k7LxGIRLzvPS4Ogg+K5yR+noddbORpEQLBdkDa
-	 CCp9R0P38GaJXdpn8BSLUnWdOqMOUarITu2M6e9OkU9kPfExXIzL/ov/RAkVZ6rcp1uOr
-	 Kn832HOANVRMxt3Ap2nCOk67HVByFrgYBWRntc1Z1OjEmOHSv9h8gTX6ybGrIgG0/Tksv
-	 KSqP2gW/c6NAbul+GqM+qJf3XIc8ukIz8APY9/xsmHTv/AEkwMeMXFfiI4hYpZ/BKBmUj
-	 WmaPZwv7O2nMIxXNSG73LrqX96hKEYJEkNY6xrY6gYetmBvCcNb/a7eiS+zbSlF7qog==
+	t=1796269756;
+	b=YPdS9PdSE0FmvFhXkjU24vd7RfHRJtdq38VhKx4kWBRe27LUtkozViySGzZc2SLU2mtn
+	 F9wxfdTIqLj855yNDsRUJtpyfdoACygyjeIBE4KFAwuEYX5nkDlolI6kH1OvtDL8PMug2
+	 awprtdmAyp1NK0aRIXuBXTg2pTbict1AUfXdck1S2c0cjZWnoW+Tew91FGsKRVlZKbyfK
+	 p/oZ97Wfx7AXapEmq/Jjn+ePYJ54OMC2+hDoEbs7pi21KcwdmTt1HlfkfE0Lo/H64P8Ar
+	 B54bISgpGcf3G7vi5R3iLA5jD1g16nzUZAH+MMqn79cIe4MJllOgD3a2BpyNgmvsdsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269756;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ON7Aw0JT1XaOu54+iCXXwNjAt8aa4OxwTZcWWGZ0ZaA=;
-	b=K8pSsbDCsWLQI4/i+u5EYfWPtv5uYUFCy6/LTioopo1I6kfgTCvf3q08OCuvCVVffvn1
-	 JtNbaJoDDDVvh5PbK3ofwli5nnVrWjKBdlLoy6ytX5yDXJ4ALK4rKOuya2aMvhocn/0lG
-	 A1jk+uCJlCudoQycD9jNedjWeytgqq/625zAuTPLlGx+JxTvZKxbrG46Omlf2ee9zmfKa
-	 gnnfrDVDRtBr1fxTZAR3Qx1R86Wr0vbUgMcp6GP1ET1OCSTMH4PBao0MvygCtPRYIs//j
-	 3dfKjCeZuvElMv5OEYygGjFnszkz+oPr+intkVb7a0jO3ihZIF2LdxSqKzQmHSR7n2w==
+	bh=Sh/UBJG3Y3ZemfvCQBzZrMbbDl0yLsBAStTTmevW+y4=;
+	b=I0MIaUe66B8Usvk3VYqdhhS8er7MprPgRVTgacpJ274hpVOU2GEWvKUgp1syNik8iHPp
+	 yVLrwLTGKh5rkG/km+rgK0iMguYOx28bgJIyYLH5PayCH2dYbvW1tIReQ1Rc5AZYui8e0
+	 mVlIajKhNJQ8pljNE8Zr8r5fXGRAVo9Fp2cOKKZeOzbjZ6BCwZukma+P3zfoLyE5nPBry
+	 pZ3/+eIxCS1o8nBpZLEFb/gjalqyeKW2ZgDy3bEILFpOtnEn+6RySsKgH2Xk15MASpBvr
+	 UOYNPaBDU2c1pfFqlBq6j2LcJLTxCzBgiWxz2c0fNaaB4NZe2K0z3F87k7uhHbxSQgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPLMFCIf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQe74rl1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769D9606A687;
-	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C3E606A68F;
+	Thu,  3 Dec 2026 03:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPLMFCIf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EF31F00919;
-	Thu,  3 Dec 2026 03:49:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQe74rl1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E5EE1F0089B;
+	Thu,  3 Dec 2026 03:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269759;
-	bh=ON7Aw0JT1XaOu54+iCXXwNjAt8aa4OxwTZcWWGZ0ZaA=;
+	s=k20260515; t=1796269756;
+	bh=Sh/UBJG3Y3ZemfvCQBzZrMbbDl0yLsBAStTTmevW+y4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DPLMFCIfe0RsOreSBKuNVscavw1bym5rX0wcE1x640ziwWcFrmHDVQYMhhL267iae
-	 8bVvJYqDwLwE0Kxygm8jYoQfZ+ITwFeJi+tfxqSrAnVuqUYKWtdMCAwxjv176PaKYy
-	 ZBuLYa0bFvaYnZjiWC854dXMOdfsJAFhvAoAUEaikTbM71VXFjevTiOzpSTxeGH1lf
-	 EWC9VwUElZySpXevtqMUh5/s9MgKJhnV0tubdejtb2dyLXUx6Z3fRAtCAvHNPaXmOY
-	 056DFJlTy5K9NxxPw3+z30oqE4ttx0MJJOKuYcmVqx1uPXlGAKOUg4Lok3X5x8yroI
-	 qO2ubtlu1XUtw==
+	b=TQe74rl1MBJJN7dRBEUQyVtUMpuXUAMXFV58szvfKdpmyc31mD7wCzAX61pdBD2sy
+	 XfqofcfiRK1TA9wC+UyLIoPCZB0x9YH4ZA3cqChAqqZ2YqYZzZLlo95HADh7/FLyCm
+	 otK26sYql5KVE3cxsdm9JPj5vvFT8ggNYZP/OgmMMq5HSTjrIoisF+L69nMVa1eyvK
+	 5fIuzdV2wWBiDERTvuHVlnRrO60ovYCO5A2kOEYwS06gmqrnPrJqkRg2q7WVMDVPxz
+	 58/ZCt3SCl6GKPD5MPYtCZoXjodbxwW3/N9UFAQXgExtROj5wdEltEOwxYAnCl35y8
+	 LkET7zBgfOyYQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	Xueyao An <xueyao.an@oss.qualcomm.com>,
-	Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
-	Monish Chunara <quic_mchunara@quicinc.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Cc: Komal Bajaj <komal.bajaj@oss.qualcomm.com>,
-	Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Kumar Patro <bibek.patro@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] arm64: dts: qcom: Mark RPM message RAM as no-memory-wc
-Date: Wed,  2 Dec 2026 21:48:46 -0600
-Message-ID: <179626972553.564856.12483502755112208181.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/2] clk: qcom: Add the Molokai GPU clock controller
+Date: Wed,  2 Dec 2026 21:48:44 -0600
+Message-ID: <179626972560.564856.6518879301036766698.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-rpm-memory-non-wc-v2-0-3e868b4bfa48@oss.qualcomm.com>
-References: <20261123-rpm-memory-non-wc-v2-0-3e868b4bfa48@oss.qualcomm.com>
+In-Reply-To: <20261120-molokai-gpucc-v2-0-e84a0869693f@yahoo.com>
+References: <20261120-molokai-gpucc-v2-0-e84a0869693f@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,26 +77,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 11:48:55 +0530, Vishnu Santhosh wrote:
-> The RPM message RAM is shared with other subsystems, and parts of it
-> are not accessible to the APSS. On SoCs where it is described with the
-> "mmio-sram" compatible, the SRAM driver maps it as write-combined
-> (Normal Non-cacheable) memory. This allows speculative reads into the
-> protected parts, which results in XPU violations when Linux runs at
-> EL2 (KVM with VHE), where there is no stage-2 translation. When Linux
-> runs at EL1 under Gunyah, Gunyah maps the region as Device memory at
-> stage-2, and the stricter stage-2 memory type hides the issue.
+On Fri, 20 Nov 2026 21:22:31 +0530, Venkat Yadlapati wrote:
+> The graphics clock controller of the Qualcomm Molokai (SM8845) SoC is the
+> Kaanapali one, except for the PLL0 CONFIG_CTL_HI value and three branch
+> clocks that sit one register further. This documents a compatible for it
+> and handles it in the Kaanapali driver.
+> 
+> The SoC devicetree that uses it is sent separately in "Add support for
+> the Qualcomm Molokai (SM8845) and the Motorola Signature".
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: shikra: Mark RPM message RAM as no-memory-wc
-      commit: cfd161cc44d24591c96d4c81933c9fa81dbc32fe
-[2/3] arm64: dts: qcom: agatti: Mark RPM message RAM as no-memory-wc
-      commit: 9c3a8192cfc74fe4e7534501364ed9f3d68adc59
-[3/3] arm64: dts: qcom: sm6375: Mark RPM message RAM as no-memory-wc
-      commit: 9fbbc736d3e9c7bcb930b0b0546c7af367f11fe3
+[1/2] dt-bindings: clock: qcom: sm8450-gpucc: Add Molokai GPU clock controller
+      commit: c02aa8190961412c36e79be68a3f19f65d398210
+[2/2] clk: qcom: gpucc-kaanapali: Add support for Molokai
+      commit: ea3583e498d8b8a5dd46344e7134e6df6dac9828
 
 Best regards,
 -- 
