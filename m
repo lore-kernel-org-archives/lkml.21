@@ -1,85 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322986;
-	b=ZMblrAIyqZVzMJzKvHB7rNHkeDan3DktI2HjXc3DwAo4k/n5uHXqVisxbL2gMvFpHhiK
-	 x82CP0/sm9/ejrfysmRFQIwE0gfwBo/sDSfoDYDV9kaQgsQ4u/TPKW8Jc/GJxGWQSU5VB
-	 YFKRdXyjFT+6HkZbteinY/4mPL0Rratr1+PLjOeSuxisRLYX2F5fQqcYvHDXOjHIkzLtI
-	 S3T8CtvaTwz6MMzvz57i+AwEJ3gDuyN2SpbBLPcmP1ISQEQasknE80jJHwr+Ar6dChMBT
-	 UomxH12aCvtwNAB/X3D6Jq/qjfA71xEslxDZL9/IfjRrGnbkA2qRvZ5WvIilUfFd3EA==
+	t=1796323015;
+	b=ieTHXKwes2qgM5OfCC9leZQo1I5SA5a1H/sdiaTqSo5GcJ+fG6SZi3wSgHRY9SMxdkc3
+	 X57ZNEel/Tf4+JuHwbhLCgd7gaWR+Xy6MPxStP/pQGxdHTc5vNqQA7hMWOgJmXTc5v3r2
+	 HmSAA1SiY/5/YkvxuOolpnFnxCaCZEm9o9qa4gncdU055RPIDXDz5jjXHw3v/Oig0uWnv
+	 Yap5DqDc2zONbvJy4UU90181oZzSyjoE+terEpWcEq2Vwo9+lZv7ItJWTE4uSUQO2mUY5
+	 /g1cDlejVUtr2ue5z/lCiRyCMfTWRBDbxuBcs1pa3EM9d6cDELt/pI4Yljlk7D4rktg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=cfjAx3Twi/0tjDBAnQRpEOj1UpoJetk8TOdDfxHTHf0=;
-	b=nPLs9t9jUxYQnibNHQ8v8Ouk+G0pSYT5oUe/YBN+ClyZOF8EM8Rdo56A1+xbSn9ze3L1
-	 eUMuI4hEnIq8WEc7gEttdW4iQ7nlavkKUPs0c04jMK8S9kab/7y4H9cfVy1oFi5XAdnFO
-	 ui35hnpPWzxUytmZI8GyTv8HauvmQVRhbWrdtdh26cjZaxSvqhUbJhO3L5XAOK66Ujgvp
-	 1ooTXELZ6GqOpuN7lGmjaYfmQu3m07NlfLnd/rdSpEqmxOBhtoAg4A6Ux2UHHemOJ4sl0
-	 EG252q+AGE0WtSCXegCisar7aOdz6k3itWWSLVhppiM5U1wPy4NakXFJFW+sVIBTi/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323015;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=PKpu/15W1mW5KHTT8617woUoEsX1A8RsQLw5vf2hsN8=;
+	b=Ei6nRLsOdii9P9Pp0o/HxhZsrSehbvViPBTU48kw4dwVkbK9rl7Muk6Z+i7YeNfZnjeN
+	 aj1TNWVOYYbv1KnwtEj5Brle+PDx5TxqbewNQb7qgXGqz+4vt755sGeHh1ev+0hP00zdG
+	 NMLuKxqC3ele5J9kepTCXoagRys22N+JVppqOuC/K5ejE0tz56FVdwmT+9jgQDbCjVh+G
+	 zcmYgMc696TJ5ft20/DHzIYdsQPeDJhMTDMFQCD4rg0x9mH0/h+YQLEi5btcC6dbQt2Bg
+	 xvIX0UtQ7J+XFuK/56RlSUhM6S+e7YWN6nGrZOj1e9okBnjtbsMaL3IsB9Z5N1rqYfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jcQNfE+8;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yt53E0Fs;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A981606A334
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A981606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7858A606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7858A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jcQNfE+8
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-49d05d51553so525015e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:36:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yt53E0Fs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796322984; x=1796927784; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cfjAx3Twi/0tjDBAnQRpEOj1UpoJetk8TOdDfxHTHf0=;
-        b=jcQNfE+85E98fSq8cER6Oh7Z7T1wJa6wqxQ5XeXVsjgpNc12GANW7Mb6pktnUpdIcc
-         ohsKrwO5wLUy4+3993jr+p/Qq6pe+8/Ghmukhpm9/TNOZ9gvvAcwr0uI7utyX65Jfwuj
-         J73KOjnCplgJ165Gq3QXCY2QxTNy5m+/foJL77aGykPhk9vELJ8vureo/B929NdH1Cfb
-         5Bzhuw7AIaeJgBfdZlD81LbfI2IKe2Qo6vBsk6JUsq/nHtMADw6IewuptJ+Ixlr5z2Jv
-         UpMUlDp/0/KSJtGde9Pvs7Ng0vEGDa3QC0kiSm8CfMonwSg8FdJ452ZlZueYiufNbRYG
-         BM4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322984; x=1796927784;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cfjAx3Twi/0tjDBAnQRpEOj1UpoJetk8TOdDfxHTHf0=;
-        b=q+ZoWvt1A5eXBUo8wLR9WrrlWTZs3sEH0hRbBeNXoX+geFyemMShFWUCPfai96RTID
-         J7fEoytcPWI26IKAohLiFM7KkM5HSNgmElyjJobzW4vBRQJA3jZeMCxOtOG2DyzaSbxz
-         HOvNa1/e+4Zaqj1+iLnr/ElfFPLLjTXKFSjr/5FY3csBXDJ/xPSnXoxEh1R4ykt0vXaX
-         k8Bu8otnwpe5/1KzL+6QpuHKrLv3MW7d3JEf2zEz0/jqh6hb7zNX09EqYG/3a1EMMJJa
-         KB83QmnJ8CjtykDxdJI0q03fPn9BKLeQ3twxacHZaIhEm50f9SRq9rFYBvMvXwryzZMi
-         dyyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHFSFNjTVe4UA6XzJDwY7cc0phFZJqitKAq0eNGeZZPJ/z9KG2LOim762sG7AztEMFRq7er/CZtj4Ua0h8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Tj/TTvmGBK0mlKb44UBSeJpum3wHwwByYpF6a5Etq6WlovqLC
-	93sH6I82enzTc8d5JGU/1TGkdEz3poduRgIPxbNfe8P6u+kVSzZUOrKgVeZw33vL23E=
-X-Gm-Gg: AZFdTZcGu3pbYqzIDru7T3zH3tS28705eKDh0Tuhf0/+am6U/deT8cuuktTOxJ/02G5
-	hXDBgUkL67dh3fouGzHztIT2RMMJOIKbQgCtgLHZofbkeQN8CnkXs9VMy7yT/Xbgb4NktEJAl+x
-	ZvSe78VO4jLErLD1M1ZVeAy4LeGJH+tq8hc9ifZbIgD/5a99u095cHfUoOK8btZSrTB9o8GDZbv
-	snrql6jh5ReJzOJaRW+eIWg9naJRVm9hM8io/QgOl8Fvvc62H7FnDAMnuk8eo8CFFRUE0LjhEgk
-	Cbgc2FGOYgKKiNKizOVU29PLRNXpk+bBf5R4yzIjY3UOiOYM0jplbV5ZQ/EHtqctAiFPfC/RCMj
-	WTqM9kRyL+SMLUs2XHScLngQHqwtRGOd2e1MntJ5yLK/5C6R1sO49FjVqE4JYxMEIr6bCalfBO7
-	Ipr70LzrqCiVTypF4hZ34znG140Rsm4UNoEyhU+PMaJyPS+7EeYrza32s8cVrYCoBCOw2EIhsUo
-	tlqRJsiYKm27N/yBQBk04St5NpOui4Pv81/ja6vbvPLtCqR+D+PZWmH30KjPr5oj6DekrSMuISz
-	HX0b8RBThhSJg8TnVB/3Isav6xbAZVw05FZRXqpbMrIDbd0L
-X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr951648215e9.24.1796322984547;
-        Thu, 03 Dec 2026 10:36:24 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm104178245e9.14.2026.12.03.10.36.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:36:24 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796323015; x=1827859015;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=PKpu/15W1mW5KHTT8617woUoEsX1A8RsQLw5vf2hsN8=;
+  b=Yt53E0FsWTYrBM+IXqejxGVeZzoAWC6qxS95EVxBIN9tSdBKPZ/ZwPUx
+   AZKrqNdoSoDm9FeAMhgTeXm5/PsGMM5S0NzZAWBgkhLFsUzIAHFY9QPZz
+   fCWkrvuUx8Zf0CFhbaEmuEaAMVgfbCJSuLm3bzqSKmhA2edEZunGd35Xb
+   aB7dtIhasWJhIiHt72iHgsnQ1SjzUM8sKzxRyfOBQh+BmK3Fa29G1c8HR
+   hPr8lHyvJEmgii3xUxiX/iPvBNfd6dsW8JZhkmJdzH1h8l5wKD8/mKm+K
+   aaJVIZgPWvFNGpd8ei3yUl63lD+de3FMR/hTGUlDAX7GIlpIExw13wJrL
+   w==;
+X-CSE-ConnectionGUID: 0s5lAXepSASI+/FOwqVv9A==
+X-CSE-MsgGUID: qyc/IxG/TYS2XguvH5dL3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5214940"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5214940"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:36:54 -0800
+X-CSE-ConnectionGUID: z5RDHmaqQq6GbVvBDuRexw==
+X-CSE-MsgGUID: U3NtC08jS42cfR7zzVGmyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15641597"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 03 Dec 2026 10:36:51 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZBfl-00000001iQ5-0q5A;
+	Thu, 03 Dec 2026 18:36:49 +0000
+Date: Fri, 04 Dec 2026 02:36:15 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ivan Lipski <ivan.lipski@amd.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alex Deucher <alexander.deucher@amd.com>, Jerry Zuo <jerry.zuo@amd.com>,
+ Roman Li <roman.li@amd.com>
+Subject: 
+ =?us-ascii?Q?drivers/gpu/drm/amd/amdgpu/../display/amdgpu=5Fdm/tests/amdg?=
+ =?us-ascii?Q?pu=5Fdm=5Ffreesync=5Ftest.c:826:1:?= warning: the frame size
+ of 1288 bytes is larger than 1280 bytes
+Message-ID: <20261204022808.dUPje71f-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,72 +84,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 1/4] dt-bindings: toshiba: introduce
- toshiba,tc9564-clock.yaml
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Alex Elder <elder@riscstar.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, sboyd@kernel.org, 
- bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
- krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de, 
- andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
- arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com, 
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
- fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, 
- marex@nabladev.com, changhuang.liang@starfivetech.com, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <2bb88b93-c4a7-40d4-8ea8-6b15b3875033@riscstar.com>
-References: <20261201160810.2422466-1-elder@riscstar.com>
- <20261201160810.2422466-2-elder@riscstar.com>
- <179630594987.3767986.13646328260055227206.b4-review@b4>
- <9f9281b0-c3a0-4496-8a0c-2f2ab433e736@riscstar.com>
- <179631451873.3767986.6611381674974548207.b4-reply@b4>
- <2bb88b93-c4a7-40d4-8ea8-6b15b3875033@riscstar.com>
-Date: Thu, 03 Dec 2026 19:36:22 +0100
-Message-Id: <179632298296.3916230.15362587284010091131.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1156; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=ylRiWRrgmj4b2QWk89c6aA2Kae0kOy706/nZWeIAyuk=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC25abJa1wPqCnfukIB9ObW7svLPILWrvn6+S2d09m7
- S01/6rxs6OUhUGMi0FWTJGlhrta/J2k1pdZ03Vuw8xhZQIZwsDFKQATCZnEyLBQZM5G6ykOr7sa
- LzAuYvhlxSUztUa43Vij9kD/U+HESYEM/x1qpgeVnvn53d7pb9bksqBFbOIGv/4vOvJY6R1rGcv
- 5LEYA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=us-ascii
 
-On 2026-12-03 10:29 -0600, Alex Elder wrote:
-> On 12/3/26 10:15 AM, Jerome Brunet wrote:
-> >> In response to patch 3 in that series, you asked:
-> >>
-> >>     Could you explain why clock PCIe and I2C that where critical
-> >>     in the previous version have been left out ? they are not critical
-> >>     anymore ?
-> > That question was about clocks. I honestly have no idea what a critical
-> > reset might be. I can only tell that providing an ID just to error out
-> > on it is odd.
-> > 
-> >> I explained (as I did above) that I omitted unused clocks, but agreed
-> >> to add these back again based on your comment.
-> >>
-> > The ID I commented on above is not a clock
-> 
-> OK.  So certainly on the resets, I will simply not
-> define the PCIE and I2C reset IDs, which means they
-> cannot ever get asserted.
-> 
-> On the clocks, I think I'd like to omit their definition
-> as well, rather than mark them CLK_IS_CRITICAL.  But
-> you suggested indicating they were critical might be
-> better.
-> 
-> Either way is fine with me, but omitting them ends up
-> being simpler.  Which do you prefer?
-> 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 123e9515f7e05c694d8abc6f786aecd457aab2f3 drm/amd/display: Send HDMI VRR metadata in VTEM info packet slot
+date:   8 weeks ago
+config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261204/20261204022808.dUPje71f-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204022808.dUPje71f-lkp@intel.com/reproduce)
 
-Declare them critical
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 123e9515f7e0 ("drm/amd/display: Send HDMI VRR metadata in VTEM info packet slot")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204022808.dUPje71f-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c: In function 'dm_test_handle_vrr_transition_round_trip':
+>> drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c:826:1: warning: the frame size of 1288 bytes is larger than 1280 bytes [-Wframe-larger-than=]
+     826 | }
+         | ^
+
+
+vim +826 drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
+
+7f50f13108a4de6 Alex Hung 2026-07-29  783  
+7f50f13108a4de6 Alex Hung 2026-07-29  784  /**
+7f50f13108a4de6 Alex Hung 2026-07-29  785   * dm_test_handle_vrr_transition_round_trip - Test VRR on and off transitions
+7f50f13108a4de6 Alex Hung 2026-07-29  786   * @test: The KUnit test context
+7f50f13108a4de6 Alex Hung 2026-07-29  787   */
+7f50f13108a4de6 Alex Hung 2026-07-29  788  static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
+7f50f13108a4de6 Alex Hung 2026-07-29  789  {
+7f50f13108a4de6 Alex Hung 2026-07-29  790  	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
+7f50f13108a4de6 Alex Hung 2026-07-29  791  	struct dc_link *link = dm_kunit_alloc_link(test);
+7f50f13108a4de6 Alex Hung 2026-07-29  792  	struct dc_stream_state *stream = dm_kunit_alloc_stream(test, link);
+7f50f13108a4de6 Alex Hung 2026-07-29  793  	struct drm_vblank_crtc *vblank;
+7f50f13108a4de6 Alex Hung 2026-07-29  794  	struct amdgpu_crtc *acrtc;
+7f50f13108a4de6 Alex Hung 2026-07-29  795  	struct dm_crtc_state old_state = { 0 };
+7f50f13108a4de6 Alex Hung 2026-07-29  796  	struct dm_crtc_state new_state = { 0 };
+7f50f13108a4de6 Alex Hung 2026-07-29  797  
+7f50f13108a4de6 Alex Hung 2026-07-29  798  	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
+7f50f13108a4de6 Alex Hung 2026-07-29  799  	acrtc = kunit_kzalloc(test, sizeof(*acrtc), GFP_KERNEL);
+7f50f13108a4de6 Alex Hung 2026-07-29  800  	KUNIT_ASSERT_NOT_NULL(test, acrtc);
+7f50f13108a4de6 Alex Hung 2026-07-29  801  	acrtc->base.dev = &adev->ddev;
+20f1647b4c3af9a Alex Hung 2026-09-10  802  	acrtc->base.funcs = &dm_test_freesync_crtc_funcs;
+20f1647b4c3af9a Alex Hung 2026-09-10  803  	INIT_LIST_HEAD(&acrtc->base.head);
+20f1647b4c3af9a Alex Hung 2026-09-10  804  	list_add_tail(&acrtc->base.head, &adev->ddev.mode_config.crtc_list);
+20f1647b4c3af9a Alex Hung 2026-09-10  805  	KUNIT_ASSERT_EQ(test,
+20f1647b4c3af9a Alex Hung 2026-09-10  806  			kunit_add_action_or_reset(test, dm_test_freesync_crtc_cleanup, acrtc), 0);
+7f50f13108a4de6 Alex Hung 2026-07-29  807  	acrtc->otg_inst = -1;
+7f50f13108a4de6 Alex Hung 2026-07-29  808  	vblank = drm_crtc_vblank_crtc(&acrtc->base);
+7f50f13108a4de6 Alex Hung 2026-07-29  809  	adev->ddev.vblank[0].enabled = true;
+7f50f13108a4de6 Alex Hung 2026-07-29  810  	adev->dm.adev = adev;
+7f50f13108a4de6 Alex Hung 2026-07-29  811  	adev->dm.dc = kunit_kzalloc(test, sizeof(*adev->dm.dc), GFP_KERNEL);
+7f50f13108a4de6 Alex Hung 2026-07-29  812  	KUNIT_ASSERT_NOT_NULL(test, adev->dm.dc);
+7f50f13108a4de6 Alex Hung 2026-07-29  813  	mutex_init(&adev->dm.dc_lock);
+7f50f13108a4de6 Alex Hung 2026-07-29  814  
+7f50f13108a4de6 Alex Hung 2026-07-29  815  	old_state.base.crtc = &acrtc->base;
+7f50f13108a4de6 Alex Hung 2026-07-29  816  	old_state.stream = stream;
+7f50f13108a4de6 Alex Hung 2026-07-29  817  	new_state.base.crtc = &acrtc->base;
+7f50f13108a4de6 Alex Hung 2026-07-29  818  	new_state.stream = stream;
+7f50f13108a4de6 Alex Hung 2026-07-29  819  	new_state.freesync_config.state = VRR_STATE_ACTIVE_VARIABLE;
+7f50f13108a4de6 Alex Hung 2026-07-29  820  
+7f50f13108a4de6 Alex Hung 2026-07-29  821  	amdgpu_dm_handle_vrr_transition(&adev->dm, &old_state, &new_state);
+7f50f13108a4de6 Alex Hung 2026-07-29  822  	KUNIT_EXPECT_EQ(test, atomic_read(&vblank->refcount), 1);
+7f50f13108a4de6 Alex Hung 2026-07-29  823  
+7f50f13108a4de6 Alex Hung 2026-07-29  824  	amdgpu_dm_handle_vrr_transition(&adev->dm, &new_state, &old_state);
+7f50f13108a4de6 Alex Hung 2026-07-29  825  	KUNIT_EXPECT_EQ(test, atomic_read(&vblank->refcount), 0);
+7f50f13108a4de6 Alex Hung 2026-07-29 @826  }
+7f50f13108a4de6 Alex Hung 2026-07-29  827  
+
+:::::: The code at line 826 was first introduced by commit
+:::::: 7f50f13108a4de6ea69b6b45910ca9e5d455865b drm/amd/display: test VRR transitions
+
+:::::: TO: Alex Hung <alex.hung@amd.com>
+:::::: CC: Alex Deucher <alexander.deucher@amd.com>
 
 -- 
-Jerome
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
