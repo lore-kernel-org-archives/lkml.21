@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288253;
-	b=xWmyS3/99wQjAOjV/lYb3/mxY39kWlkpTg33nO1f5hLai9vuNg07MFTfKgqUhgZogY14
-	 QyCtUF1a6/LfiQ9cSykkKIhm6uSVrVHzuOGIFb0zArIKGOtWqIRXqScjJN6pvEvS88y1N
-	 +vmyFQmj7IqBaczF+qETDSqujOPtl4s72p2cmJfbYAWW1eJu1IpCqXKY2hfBSwxhreSmy
-	 oEqbWVidK36k0yYxo2W67axJAhOY2JhQWEdu8hB/N8eYKjCXvegPUELOPVhsraPJB2xtC
-	 pIdHObjCBQnpNOmU35jAv6vkEBkznNWDL5V6m4RYgaiXQL5hKAKUpyL9rVHzUQ009wg==
+	t=1796288257;
+	b=PYXGK5sn2fPtMuWOG2kEoXunoeKz2/1/2sFMprByrZhv6Ltv2d+MqEIxIuSxiF5lIRfN
+	 tHWg3If3GYIqLAAYQ8cEjuVSR5aIBB1RppWjmUvvG39GLH+8mEb449uqFCkb3zSmuDTFH
+	 uakGFh5zdmY++yz+6mPjraovsV1fbL7H34mxh2P1IgyUO2yMnX5Nqa4KtAix8EXl/36ta
+	 J2B7SOLnenGPoU77aMPSdTlzFipcowK4DB0WiQTCtf248AtQU4P58GZyWxi4Kbndr1m6d
+	 X5okTYuEJHRCIimYQrL6B+aNZCIu5zAVL0MRxx0e3EsJc0hiQt1mtNycUKPcAzJaVWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288257;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=xuNJsq5UPIo4aR7kj2wEeowtVZrsa/1ClftfhiyX+9s=;
-	b=Owu99J60f5JfINjBOc5LDUJQsyxX/BNh2/P1Jv3I2Rf1J9W9rqiQKxyLQM5h58onnh1k
-	 aIlcv1koBR14D70eBh2sXAKSfBFyszXCh4A06VCeeZ/2LuaYgVeN9uTQxVvnfPqdPP1Vm
-	 fvX/AwQjdoDanMvWEXoY8yOwEW9VunE64zMFBJg1npWNWNuMQ6hxo8DIy/f7qn2iutItU
-	 aRcAMhyTiBXkVFyJyk3NPqZjilOs6VuCeVIzBqyezKltjc9HtSou1v5dG+9Q85SXXKkMQ
-	 GB/CiktWXaJx8/Hq9VwdbBvv3qjKadInOmAs7Kc/QZL0zg9WklK/Ut3cFXohMEemFkw==
+	bh=lnRqIKb2cGJ1EhqZhlQ9BRUbQAILy75HXibtEMKKbJM=;
+	b=zH91TXNEsC1gppnwObzaGbJtJqES8F9utB2l4AnGncOJRYj3PFMHWo6f5ZHUestN7rqc
+	 kVv/ttMj7Wbom5atqNuFrBlVSG7nsMPBMkRDShM2PER3bZqMlRonT3jUNkdinCP58mPvb
+	 oRYMwJ0mEwRBFR/IxsbsDiUSalwRpSTxVBoY7/HkoEnWGYKi3YEOD7RekyXDl9AK533VJ
+	 NYwkgb1//0J/VbpLhohGEf/M/UVLcQsIqTfVFsOPsUkWtmjsPlHp1xJrmCs+/KfTWfVzo
+	 d5y+brNEYTuCSNtQ+maSvshwfIrsXkQFVrN10YUnngaYEx4+TjWyztRt3bbq399SUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQVp4Gwd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGEuQB+O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9361606A32D;
-	Thu,  3 Dec 2026 08:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81350606A32C;
+	Thu,  3 Dec 2026 08:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQVp4Gwd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B8DB1F000C1;
-	Thu,  3 Dec 2026 08:57:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGEuQB+O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDD7C1F0092C;
+	Thu,  3 Dec 2026 08:57:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288253;
-	bh=xuNJsq5UPIo4aR7kj2wEeowtVZrsa/1ClftfhiyX+9s=;
+	s=k20260515; t=1796288257;
+	bh=lnRqIKb2cGJ1EhqZhlQ9BRUbQAILy75HXibtEMKKbJM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bQVp4GwdH0ySdxOHCzFM9PZBMP5uT6Gwm2e1cNI7WtzZ9AXcvId5zlWmwQmQxOcpO
-	 kMQCSAh2vcZ+k0psd1kqCEr0PxUaSTiAqItbQ0t1fLhEOH/0bprHqHKncyvANDUuyL
-	 JWw6xmrKhThuMDlQeHpyRMhmo4ZPJSIbVU0o5lgnWN/gTXgCQtG0OYgD/kaR8gQMlB
-	 pQX33QLl1f0G9xmHWO0jlwJceGN6yLlQ8MFc01RZtgks9i8F6wIV2MAQM4+HzTSMbX
-	 mv8mQtipGg48R4ealaMvNpvoM6fVqVVokDnAer0OlyFnMx+7N1Cof7GZpUdT1xY73K
-	 LVoQAdfljF5jg==
-Subject:
- Re: [PATCH net-next v18 4/6] dt-bindings: net: dsa: add Motorcomm YT9224
+	b=eGEuQB+OLUAS8AKJwzhCQuDIi3hzohGBZV3jWl5WZrRQDlAOSm/g1O72sQ5Bulpd/
+	 /ZdGhS3EoG1K4SJsua73tjrQWxevoGUgAWRhY7p4WNVp4enhP6yNZ2zN2N/7PgTC5d
+	 DjU97IVFtsZ1MASzSP8xxoMEnvQzTuVvxHLJI/xeWUco2slasuqlijZsGQwpIQX+Il
+	 9sfa+K7/VE+Nmeco/0GgdSou8u7wnVogMej4RQDljaY+JSo6LOydBMYwPNlkhnVoaL
+	 x9m/UwFoR+vaqfEX9eEGxqQu67thG/Um9AiurA6lRBLETiYjVXc5tyFkMJNPEqm98e
+	 e0lG8kaszh5VQ==
+Subject: Re: [PATCH net-next v18 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,11 +51,11 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com
-Date: Thu, 03 Dec 2026 08:57:32 +0000
-Message-ID: <179628825219.3146.277687759104219817@kernel.org>
-In-Reply-To: <20261202084022.3716891-5-kyle.switch@motor-comm.com>
-References: <20261202084022.3716891-5-kyle.switch@motor-comm.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 08:57:35 +0000
+Message-ID: <179628825554.3146.4460534130612468127@kernel.org>
+In-Reply-To: <20261202084022.3716891-7-kyle.switch@motor-comm.com>
+References: <20261202084022.3716891-7-kyle.switch@motor-comm.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,123 +68,362 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 2 · Low: 5
 
-- [Low] The commit message's reasons for creating a separate
-  motorcomm,yt9224.yaml do not hold up, and the new file is a near-copy…
-- [Low] The new motorcomm,yt9224.yaml drops the `reset-gpios` property
-  that its source binding motorcomm,yt921x.yaml defines (`reset-gpios:…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The YT922x internal MDIO bus is never unregistered, so its
+  callbacks keep using freed driver memory.
+- [Medium] yt922x_port_down() may switch off the integrated PHY on every
+  link-down, with nothing to switch it back on.
+- [Medium] In forced (out-of-band) mode on YT922x SerDes ports, the
+  resolved speed and duplex are never given to the PCS/SerDes.
+- [Low] The commit message understates the shared-code change in
+  yt921x_chip_detect().
+- [Low] yt922x_dsa_phylink_get_caps() sets MAC_2500FD on the internal PHY
+  ports (info->internal_mask = GENMASK(7,4), ports 4-7), with the…
+- [Low] The YT922x "common extended" register space cannot be reached
+  through the new helpers.
+- [Low] The YT922X_PORT_FORCE_OP write can be skipped on the second and
+  later link events.
+- [Low] yt922x_pcs_config() changes the SerDes line rate without any
+  reset or power cycle.
 
 --
 
-dt-bindings: net: dsa: add Motorcomm YT9224
+net: dsa: motorcomm: Add support for Motorcomm YT922x
 
-This commit adds a standalone device tree binding, motorcomm,yt9224.yaml,
-for the Motorcomm YT9224 switch. The chip has internal PHYs on ports 4-7
-and SerDes on ports 0 and 8. The commit also adds the new file to the
-existing YT921x MAINTAINERS entry.
+This adds YT9224 support to the existing yt921x DSA driver. It adds a
+minimal set of dsa_switch_ops, a phylink_mac_ops set and a new PCS driver
+in pcs-922x.c. It also adds extended register MDIO helpers and an early
+return for YT9224 in yt921x_chip_detect().
 
-> The YT9224 port layout differs from the YT921x family described by
-> motorcomm,yt921x.yaml (internal PHYs on ports 0-7, SerDes on 8-9), so
-> give it its own binding instead of extending the existing one. This
-> also avoids the dt_binding_check failure caused by yt921x.yaml
-> declaring compatible as a const for motorcomm,yt9215.
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+> index 197dadb1046a4..2a684beac408e 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
+
+[ ... ]
+
+> @@ -2279,6 +2290,14 @@ static int yt921x_chip_detect(struct yt921x_priv *priv)
+>  		return -ENODEV;
+>  	}
+>  
+> +	if (!yt921x_needs_extmode_check(major)) {
+> +		dev_info(dev,
+> +			 "Motorcomm %s ethernet switch, chipid: 0x%x\n",
+> +			 info->name, chipid);
+> +		priv->info = info;
+> +		return 0;
+> +	}
+> +
 
 [Severity: Low]
-Is this the right reason for a separate schema?
+The commit message says:
 
-Neither schema describes a port layout. Both only reference
-dsa.yaml#/$defs/ethernet-ports. Neither has patternProperties or reg limits
-on the ethernet-port nodes.
+    - Add an early return for YT9224 in yt921x_chip_detect(), skipping
+      the CHIP_MODE, EXTMODE.
 
-motorcomm,yt921x.yaml already covers family members with quite different
-port maps under one compatible. YT9213NB has PHYs on ports 1/3 and a GMAC
-only on port 9. YT9218N has PHYs on ports 0-7 and no GMAC.
+Does that cover everything this skips? The early return also skips the
+YT921X_SYS_CLK read, so priv->cycle_ns stays 0 on YT9224. Right now the
+only user is yt921x_chip_setup_tc(), and the YT922x path doesn't call it:
 
-The driver also picks the port layout at runtime by chip ID, through the
-yt921x_info table in drivers/net/dsa/motorcomm/chip.c, rather than from DT:
+    op_ns = 8 * priv->cycle_ns;
 
-	"YT9224", YT9224_MAJOR, 0, 0,
-		GENMASK(7, 4),
-		0,
-		BIT(8) | BIT(0),
+The early return also drops the per-variant match for major 0x9004. The
+first table entry with that major is accepted, and the mode/extmode values
+(0, 0) in the YT9224 entry are never compared.
 
-On the dt_binding_check point, a new compatible is normally added by
-changing this line in motorcomm,yt921x.yaml into an enum:
+Suppose another chip reports major 0x9004, for example a YT9228 if it
+shares that major. Would it be logged as "YT9224" and run with
+internal_mask GENMASK(7, 4) and serdes_mask BIT(8) | BIT(0)?
 
-    const: motorcomm,yt9215
+Could the commit message describe this, or should detection keep some
+kind of variant check?
 
-Apart from that, the new file matches motorcomm,yt921x.yaml:
+>  	res = yt921x_reg_read(priv, YT921X_CHIP_MODE, &mode);
+>  	if (res)
+>  		return res;
+> @@ -2699,6 +2718,480 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+>  	.setup			= yt921x_dsa_setup,
+>  };
+>  
+> +static int yt922x_port_down(struct yt921x_priv *priv, int port)
+> +{
+> +	u32 mask;
+> +	int res;
+> +
+> +	/* mac force down */
+> +	mask = YT922X_PORT_LINK | YT922X_PORT_RX_MAC_EN |
+> +	YT922X_PORT_TX_MAC_EN | YT922X_PORT_LINK_AN;
+> +	res = yt921x_reg_clear_bits(priv, YT922X_PORTn_CTRL(port), mask);
+> +	if (res)
+> +		return res;
+> +	/* Need force op to make soft configuration effective */
+> +	mask = YT922X_PORT_FORCE_OP;
+> +	res = yt921x_reg_set_bits(priv, YT922X_PORTn_CTRL(port), mask);
 
-  - the same reg enum
-  - the same mdio and mdio-external nodes and descriptions
-  - the same allOf reference
-  - unevaluatedProperties: false
-  - the same example layout
+[Severity: Low]
+Does this FORCE_OP write still reach the hardware after the first link
+event? yt921x_reg_set_bits() goes through yt921x_reg_update_bits(), which
+skips the write if the value doesn't change:
 
-The only differences are the compatible, the description text and the
-missing reset-gpios.
+	u = v;
+	u &= ~mask;
+	u |= val;
+	if (u == v)
+		return 0;
 
-Could motorcomm,yt9224 be added to motorcomm,yt921x.yaml instead? If not,
-could the commit message explain what the existing binding can't describe?
+The config write just before this doesn't include FORCE_OP in its mask.
+So once the bit is 1 it stays 1, and the later FORCE_OP writes in
+yt922x_port_down() and yt922x_port_up() do nothing.
 
-> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+That is harmless if FORCE_OP is a level-sensitive "use software config"
+select. If it is a commit trigger that needs a new write, would speed,
+duplex and pause changes and the forced link-down stop taking effect from
+the second link event on?
+
+> +	if (res)
+> +		return res;
+> +
+> +	/* disable en_phy */
+> +	res = yt921x_reg_clear_bits(priv, YT922X_EN_PHY_VALUE, BIT(port));
+> +	if (res)
+> +		return res;
+> +	res = yt921x_reg_set_bits(priv, YT922X_EN_PHY_OVERWRITE, BIT(port));
+
+[Severity: Medium]
+Can the internal PHY still see a link partner after this runs? Every
+mac_link_down forces en_phy off for the port, with the override set.
+
+The only code that turns en_phy back on is yt922x_port_up(), called from
+mac_link_up. phylink only calls mac_link_up once the PHY or PCS has
+already reported link. Nothing in .setup, .port_setup, mac_config or
+pcs_enable restores it.
+
+If en_phy gates the integrated PHYs on ports 4-7 (power, isolate or
+reset), would a cable unplug or "ip link set dev lanX down" keep the port
+down for good, since mac_link_up can never run to turn it back on?
+
+Clearing the MAC TX/RX enables and forcing LINK=0 already quiesces the
+MAC on link-down. Is the en_phy override needed here?
+
+> +	if (res)
+> +		return res;
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +	/*
+> +	 * Self-negotiation: the LINK/AN bits in ctrl are set based to inband.
+> +	 * Forced mode: set LINK, keep the AN bit at 0 and clear it via the mask
+> +	 */
+> +	if (pp->serdes && pp->inband)
+> +		ctrl |= (YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN);
+> +	else
+> +		ctrl |= YT922X_PORT_LINK;
+> +
+> +	res = yt921x_reg_update_bits(priv, YT922X_PORTn_CTRL(port), mask, ctrl);
+
+[Severity: Medium]
+In forced (out-of-band) mode on the SerDes ports, where do the resolved
+speed and duplex get written to the SerDes/PCS? A few things look
+missing:
+
+- yt922x_port_up() only writes YT922X_PORTn_CTRL.
+- yt922x_phylink_pcs_ops has no .pcs_link_up.
+- yt922x_pcs_config() only toggles BMCR_ANENABLE and never sets any
+  speed bits.
+
+The YT921x path for the same family programs the SerDes side separately
+in yt921x_port_up():
+
+	if (pp->serdes) {
+		mask = YT921X_SERDES_SPEED_M;
+		ctrl = YT921X_SERDES_SPEED(ps);
+		mask |= YT921X_SERDES_DUPLEX_FULL;
+		...
+
+yt922x_dsa_phylink_get_caps() advertises 10 through 10000 on the SerDes
+ports with SGMII and USXGMII, so phylink can resolve rates below the
+lane's native rate. Examples are SGMII with an out-of-band PHY at 10/100,
+or a USXGMII fixed-link at 1G/2.5G/5G.
+
+In those cases, could the SerDes stay at its default rate, so the link
+reports up but no traffic gets through?
+
+> +	if (res)
+> +		return res;
+
+[ ... ]
+
+> +	if (info->internal_mask & BIT(port)) {
+> +		/* port 4 to port 7, internal utp */
+> +		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
+> +			  config->supported_interfaces);
+> +		config->mac_capabilities |= MAC_2500FD;
+> +	}
+
+[Severity: Low]
+Is MAC_2500FD right for the internal PHY ports? The internal_mask comment
+in chip.h says "Ports with integral GbE PHYs". The YT9224 binding text
+also describes ports 4-7 as internal GbE PHYs.
+
+Either this capability or those descriptions look wrong for YT9224.
+
+[ ... ]
+
+> +static int yt922x_dsa_setup(struct dsa_switch *ds)
+> +{
+> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
+> +	struct device *dev = yt921x_priv_to_device(priv);
+> +	struct device_node *np = dev->of_node;
+> +	struct device_node *child;
+> +	int res;
+> +
+> +	mutex_lock(&priv->reg_lock);
+> +	res = yt921x_chip_reset(priv);
+> +	mutex_unlock(&priv->reg_lock);
+> +	if (res)
+> +		return res;
+> +
+> +	/* Register the internal mdio bus. */
+> +	child = of_get_child_by_name(np, "mdio");
+> +	if (child) {
+> +		res = yt921x_mbus_int_init(priv, child);
+> +		of_node_put(child);
+> +		if (res)
+> +			return res;
+> +	}
+> +
+> +	mutex_lock(&priv->reg_lock);
+> +	res = yt922x_chip_setup(priv);
+> +	mutex_unlock(&priv->reg_lock);
+> +	if (res)
+> +		return res;
+> +
+> +	/* switch sds pcs setup */
+> +	yt922x_pcs_setup(ds);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct dsa_switch_ops yt922x_dsa_switch_ops = {
+> +	/* port */
+> +	.get_tag_protocol = yt922x_dsa_get_tag_protocol,
+> +	.phylink_get_caps = yt922x_dsa_phylink_get_caps,
+> +	.port_setup  = yt922x_dsa_port_setup,
+> +	/* chip */
+> +	.setup   = yt922x_dsa_setup,
+> +};
+
+[Severity: High]
+What unregisters the internal MDIO bus that yt922x_dsa_setup() registers?
+yt921x_mbus_int_init() uses the non-devm of_mdiobus_register() and saves
+priv in mbus->priv.
+
+yt922x_dsa_switch_ops has no .teardown, so yt921x_mbus_int_cleanup() is
+never called. The YT921x path does this in yt921x_dsa_teardown():
+
+	if (priv->mbus_int)
+		yt921x_mbus_int_cleanup(priv);
+
+On unbind or rmmod, yt921x_mdio_remove() calls dsa_unregister_switch()
+and then devres frees priv. The mii_bus and its PHY devices stay
+registered with mbus->priv pointing at freed memory. After rmmod,
+mbus->read and mbus->write also point into unloaded module text.
+
+A later MDIO access, for example mdio_bus_phy_suspend() during system
+suspend, would then run:
+
+yt921x_mbus_int_read()
+    priv->series->max_ports
+    mutex_lock(&priv->reg_lock)
+
+on the freed priv. Is this a use-after-free?
+
+The bus also leaks if yt922x_chip_setup() fails after the bus is
+registered, because dsa_switch_setup() doesn't call ops->teardown when
+ops->setup fails:
+
+	err = ds->ops->setup(ds);
+	if (err < 0)
+		goto unregister_notifier;
+
+It also leaks on a later failure in dsa_tree_setup().
+
+After that, would a rebind fail? of_mdiobus_register() would be called
+again with the same bus id, dev_name(dev), while the old bus still
+exists.
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motorcomm/pcs-922x.c
 > new file mode 100644
-> index 0000000000000..01b61b47d3726
+> index 0000000000000..11ef08b7f923d
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
-> @@ -0,0 +1,142 @@
+> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: motorcomm,yt9224
-> +
-> +  reg:
-> +    enum: [0x0, 0x1d]
-> +
-> +  mdio:
-
-[ ... ]
-
-> +allOf:
-> +  - $ref: dsa.yaml#/$defs/ethernet-ports
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +    #include <dt-bindings/leds/common.h>
+> +	switch (reg_type) {
+> +	case YT922X_PHY_REG_TYPE_COMMON_EXT:
+> +		return YT922X_COMMON_EXT_PHYADDR;
 
 [Severity: Low]
-Was reset-gpios meant to be dropped from this schema?
+Can the common extended space be reached at this address?
+YT922X_COMMON_EXT_PHYADDR is 9, which equals YT922X_PORT_NUM. Both new
+helpers in mdio_bus.c reject it:
 
-motorcomm,yt921x.yaml, which this file is based on, defines:
+yt921x_intif_ext_write() / yt921x_intif_ext_read()
+	if (port >= priv->series->max_ports)
+		return -ENODEV;
 
-  reset-gpios:
-    maxItems: 1
+No caller passes YT922X_PHY_REG_TYPE_COMMON_EXT today. yt922x_pcs_config()
+uses SDS_COMMON_EXT, which maps to the port number. So nothing fails now,
+but the first user of the common space would always get -ENODEV.
 
-Its example also uses:
+Should the bound check accept address 9, or should the COMMON_EXT case
+be dropped until something needs it?
 
-    reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
+> +	default:
+> +		return port;
+> +	}
+> +}
 
-This schema has no reset-gpios, and dsa.yaml#/$defs/ethernet-ports doesn't
-add it either. With unevaluatedProperties: false, a board that wires the
-YT9224 reset pin to a SoC GPIO can't describe it without failing
-dt_binding_check and dtbs_check.
+[ ... ]
 
-The example still includes dt-bindings/gpio/gpio.h and
-dt-bindings/leds/common.h, but it doesn't use any GPIO or LED macro.
-This suggests reset-gpios was removed by accident.
+> +	res = yt921x_intif_ext_read(priv, addr, YT922X_PORT_SDSn, &data);
+> +	if (res)
+> +		goto err;
+> +	data &= ~YT922X_SERDES_MODE_M;
+> +	data |= ctrl;
+> +	res = yt921x_intif_ext_write(priv, addr, YT922X_PORT_SDSn, data);
+> +	if (res)
+> +		goto err;
 
-If the YT9224 has no reset input, could the commit message say so and the
-unused includes be removed? Otherwise, should reset-gpios be restored?
+[Severity: Low]
+Does the SerDes need a reset or power cycle after the mode changes here?
+This write can move the lane between 1.25 Gbaud (SGMII, 1000BASE-X,
+100BASE-X), 3.125 Gbaud (2500BASE-X) and 10.3125 Gbaud (USXGMII). There
+is no BMCR_RESET, no BMCR_PDOWN toggle and no lane reset.
+
+yt922x_phylink_mac_select_pcs() returns the same &priv->ports[port].pcs
+for every SerDes interface. phylink_major_config() only calls pcs_disable
+and pcs_enable when the PCS pointer changes.
+
+So when the interface changes on a running port, for example an SFP
+module swap or a PHY that changes its host interface with speed, could
+the PLL/CDR stay set for the old rate until the port is cycled?
 
 [ ... ]
 
