@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268067;
-	b=5l+gziY0zti++fFSbmEt8anZn3LZhBFGJTvIRCMf3SGjnfIYjz36CkK+m5Qy0QYclwYt
-	 W5tdw1QuF0Xfe+4XaWcDmFR9dCVD9k36HWvQdA41uFSuaul5fA24KE8bPqzQ54vD/jUvs
-	 tq+p3abYIsKDwgD0NZm6EgNXGgYsqEbOeFdWvtpE4FVpQfUJoPgX045YHILjZwK2Ss0YZ
-	 /T6jZAkNq+NEFqlDeYdQcZgG1Bm1cQWdcHSxP6GxdAxoC9wgNwz2YJAfSERtEx1pwMeAl
-	 g9gKGNFp2Ow2eldo1voxEUs+gVLAUPiUwVHdGGNHqdSXXxHbz0KcnknH26nLTY4jIYA==
+	t=1796268123;
+	b=a9kaQqu9X4hrniFwV96C7eB2R5EO7zmUDwAed8Vf2HryHnatbu0RFkfVxeDb3rIwnb1/
+	 haI6fmfAB6Mx8nxnLcq8fvODZl+C4V+x48x9Cjw9Kr44E6DCaUO5rhgOOuVD7CdJNSDy3
+	 auokPHLkMexhaQQ1rzHAgV6f1ShOsKKQ8I3/ocXGsujOcgZ90ZWweDY1ff353gXkSP69K
+	 XcCTQBFCEF0HNOFU+Jus98Sv9aXzJ5Pwn//7C6jygwDcaEBSdjjBW+Jak2lz2XpP5cL/a
+	 C+H9OQEsB/voNrC6NIsvrrEiBsI10SNJTSopWOeJ+RLqOEZKVBhX/j2tZ5/4O1eycjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268123;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=+uO7oRrAEyu4ZgGAyKsAQboCNNnjvmprTUxrUrLP/as=;
-	b=O1plWJRf+YGv7LstWAkMIwIvfkz40cMj7ZAFUYygz5DM9BOwqXn3B/0m0fYq9sKLQVI6
-	 u/TM6jhlf7GFcidE2AQCV/fiW1LtPYwDiIEiE2s28o+iXd2pBK/3VgDUg+gBBCX1tJo+X
-	 JcCX9ZVVzs8F0zPM0wg3GZb/LE/+HkIckU9JnkIz/AqKpDNKH02ifnCONxvW5s/WNSZ1n
-	 j3DsonCCDecRwQMbsBJWTcVnh0gBhbyZ/EttDsvQ//FnkwQT6yiqithAMIM4PPGMqmIia
-	 6vSgTI9Og0tWASzp+npMW5hZ17wudEC6yklB5WiDuxWzkxg9MXhg7DOVVSMEB9AwIAQ==
+	bh=UThau5ootp0knS17WBDcqC2BZVvwSJVFtxz8A8AsdgQ=;
+	b=tHLT7owbQ6VE5xng3TqFbpIfud9W7NVWfcGAqbGgn1S1q6pO26eZv6QBaaSq05xASqjO
+	 4bwb7LCkCQ3J29YREJR9mJ0XvDvIEK0lktBvA074hq4AX7I9k3ygY6mAey3St8gHTwTfG
+	 BJcIFS9/xXjp68hR/ZTYkIsQtJKqND7dL51VuOQzDo3juvIe4JR7kuQJl3pyEbc4bsdSI
+	 txa5Z6JxOGPCksfpPGOxCWfFpWm+Qc4DnDFA/97avJkoAyRVu3Au6EfCZiY1mRJw/i+yP
+	 kO+EtLpEtCCD+yRaFjsCi6ppiO3DWNVXDa3sqoILzar+rDMmFnF95mh0xPLa7qBri8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,26 +26,27 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B1A606A68C;
-	Thu,  3 Dec 2026 03:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B1A606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9526606A322;
+	Thu,  3 Dec 2026 03:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9526606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAAnMZIe4BBrk25FAg--.51589S2;
-	Thu, 03 Dec 2026 11:21:02 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowAAn+ppY4BBrPHFFAg--.29932S2;
+	Thu, 03 Dec 2026 11:22:00 +0800 (CST)
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org,
+To: Tommaso Merciai <tomm.merciai@gmail.com>,
+	Martin Hecht <mhecht73@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ACPI: PRMT: validate module handler bounds
-Date: Thu,  3 Dec 2026 11:21:00 +0800
-Message-ID: <20261203032100.51783-1-pengpeng@iscas.ac.cn>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Subject: Re: [PATCH] media: i2c: alvium: propagate write handshake timeouts
+Date: Thu,  3 Dec 2026 11:21:58 +0800
+Message-ID: <20261203032158.52278-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAJZ5v0jnmFWnZ-j2M2gnP0vTj_zH=4o0wA-e=WTOEXhy92mPJw@mail.gmail.com>
-References: <20260706094504.82920-1-pengpeng@iscas.ac.cn> <CAJZ5v0jnmFWnZ-j2M2gnP0vTj_zH=4o0wA-e=WTOEXhy92mPJw@mail.gmail.com>
+In-Reply-To: <20260623060942.30029-1-pengpeng@iscas.ac.cn>
+References: <20260623060942.30029-1-pengpeng@iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -57,38 +58,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAAnMZIe4BBrk25FAg--.51589S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7XryDCFyDWFWDAryxArW3GFg_yoWxZFb_W3
-	yvyFs7Gw18AFs3Ar1fKrsIvFWIgw4fW34kW395Xr17twn8trWvywnxKF1akF1xtFWayFn3
-	Krn8ZF13urySgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbx8FF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2IYs7xG
-	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
-	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v2
-	6r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
-	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI
-	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267
-	AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
-	6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU2Q6
-	JUUUUU=
+X-CM-TRANSID:rQCowAAn+ppY4BBrPHFFAg--.29932S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
+	zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr
+	1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
+	sGvfC2KfnxnUUI43ZEXa7VUjTKZJUUUUU==
 X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Rafael,
+Hi,
 
-I agree that checking only for a short record is insufficient.
-acpi_parse_prmt() allocates storage from handler_info_count, while
-the first input handler is located by handler_info_offset. Those
-are separate descriptions of the input; a large module length alone
-doesn't establish that the offset and all the handlers are valid.
-
-I'd validate the offset and count against the enclosing module and
-table before entering the handler loop, including the zero-handler
-case. I'd distinguish invalid additional handlers from trailing bytes
-allowed by a newer record revision rather than require an exact size
-without a specification basis.
+This submission was based on the write-handshake polling path, not on
+a timeout observed on an Alvium camera. I have no camera model or
+before/after measurement to report. Returning the polling error would
+change the result of the write, so I'll leave this patch on hold
+without a hardware result.
 
 Thanks,
 Pengpeng
