@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298158;
-	b=MQfhkF4yrAVC1fU/7kpuXmcUDLb7w9LSUbpYeUlisnQhRO2kyua7xU3KXum2G5+Zinb8
-	 1I36pnJv/emtorS/8JCtW0AmxRiKlpvriujSzvOrFa0hz6/ofFRJP8dmRBFxOIOJD9RZv
-	 d7R6RwcLwR3wbnN7bru4et50bTHCbwRA8Iee/g3JtVxQWoOBaSV+fu7kpbNrV1EmKoRrj
-	 paMSY5dETyQbmA6Hew5QMNCdWL4fr8WcXfYYHGFn5+NaoTCATqpWwsQAodQgz+VT2LE1B
-	 FJiU9OLC/V3YTJzWSA5jE4bzkxyvY3pRYbKedEblU80mv4nxMIbgroeYh7XwM9HP6vA==
+	t=1796298155;
+	b=rM/nzqR/76hqc6oOdxYKla7A1Qj6Op7q/YYGjkuaFpEhMUt6njjUtfOmj04U5oV4//KI
+	 S0HEB3oH2naQK0E4bQ7S4TGZL3JildWAh5u4PrQ5XtK0TjQ/cv1KZLpyLsNPWhSDgo1cN
+	 0PWuFWnomDN5BnTlYx2cON4Lyfd9dbvZxzQRruoJlsEl1n2hAM5O10PAjSnN2W+3YvSRv
+	 ovlR/1vmIvdWZozUd/uUMnkZdsYdDl8sbNEVehzSqMO7uJqkkPYMojVNkH8B9/riAlY9g
+	 Jzc3g3b/UBx+v9BG+UoqXRgoJnoppXSP+DU7/8pIvhxMbuxhSJsM2tMZwHfhJVwqQDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298158;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7Nlhy6n5/uizHHuxXJbecCTtU+S3JaiZALRv/nXuvio=;
-	b=ohqq31f4pbEWrIAKhTybkuFoJfPIy3haMSon6goyuz5BVoeUlAgxgQ15BFpQWE34JUMz
-	 VjVewGGE5AIOEVRj8RAaCytUM+6LoZAXwehQDEPjM6My8rgcqvfVd0HtcfqRKLUMMfxue
-	 26YllMLcxACKHYuPYCxqGJs1MobyLl36k36ptUzwhwWU/VsAcaghubNLHPJnmJKRHsv/Y
-	 ndxrKpPk2KgsQ6Al9TyIY62WQRZFcvPvnjCg4K5yw1R8bou7SmLkXe7RYtpqFHmvpih+G
-	 7xsi/7lsQFlw7d/FQh1FDyJgLV5Bfo89S3gVFVv2VFib+/phTmSWjCENfi0tBUnNwqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298155;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vHwjfvsYxO6LrG+p1d+nc0iDGYiqFBQEcu685eufZ4E=;
+	b=FBt3c6ekEIc72ZidmrG9NbeLspuBLSn91nzUcI00CZ1aukpj0znDd7E51CW/mjjPO5Xh
+	 xy3UO3Ynui9ZlYyk6HWV67eHwmmAoNcQlYNWWzyABqvfkJ69q8wi38BH+PEKOL//gRV93
+	 zMZ6WSF76gsM+vrEEwya0QKYfqZwV42rB9ATfz8Icm0dD+VZjOqs5HjK5t/XkE6RmuoMH
+	 09bsc/LS/V85Q3bA+GVQ8uArrj/Su8T6N1y44QIs1sjNAtPO5vnm8veFDSAkAl0KEtGfx
+	 KntFzlDB1WxMz45JrO4N5x5C54U5VF4rVQHBpuJD8omV1lYSDUdubT7vZLJ8v77MiEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=N10gM9st;
-	arc=none smtp.remote-ip=91.218.175.181
-Received: from mta0.migadu.com (out-181.mta0.migadu.com [91.218.175.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBPsd+Vv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E2B606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E2B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEEA606A322;
+	Thu,  3 Dec 2026 11:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=N10gM9st
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PNbhIvR2jIfaGK/vCN7RANQFYR19u1ctbeQMoXu+kTg=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796298155; v=1; x=1796902955;
- b=N10gM9stD5flBC5qel1wMH3kKiy/Vb1vIrsm1qERz6vKh8z8gC4RklbPYjPXQOP8Enj0PMFq
- G76KNCJRB8GaXNWjxeRT5iLU6IUC5eNttu+XzOODspaXMTInC2/4D6nVuRNf5eRgT7OzdHUFX86
- 58YPWeR5/cACmCSwHMPgMfCqdBX5wf9NkxRbAEhg5mcaX90fHUx1/nZLQR0WnA6wiQ86Ib5AjM0
- G3T9Kag5/QajTi+Zr/79tHQT6J6YV3SdkaodRjAy6EvhqDvEBRv1KYSS3YhKTVPf46DmSEf6L5r
- MnwaDOAZPG6ZNIVpSDAFxSNbRRGknUZkq+wJKhN53OOGw==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b8f4b5007671a7f2;
-	Thu, 03 Dec 2026 11:42:35 +0000
-X-Mizu-Trace-ID: b8f4b5007671a7f2
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 19:42:28 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 25/25] docs/zh_TW: process: sync
- submitting-patches.rst with the English original
-Message-ID: <axFVpB8DjHO-ppyD@wyuan.org>
-References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-26-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBPsd+Vv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE6E1F00896;
+	Thu,  3 Dec 2026 11:42:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298154;
+	bh=vHwjfvsYxO6LrG+p1d+nc0iDGYiqFBQEcu685eufZ4E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=TBPsd+Vva24jZg31rMcos/gjAFidNbQy4hgfAbzqG1Is4j9N7FBw17bC8rtgmyL/G
+	 Jm5EXumU8w6ZJBK1ankA3Nx/vkpbFxBF3zClvBjgIn2IUqkRFSi6Qz8BSiNtsst63n
+	 +MkWKz5V0NeJFORKAuBTZrzkCGvWR33RzCcljSLAhaUr1VpO5eLf6acRQlTe4VOfLT
+	 955iy7g8qK+Me1DPOsMpm0ZLT0xuKe6WEmTZdIi/BfhmmxTvYsJL4HCfs2p72SnUpb
+	 iVb8ZxJv4sXsx3KR4sqSZpdjobikI16jDwVhqFEl/Ai2769GTywR5BOSg2u4aAsu2+
+	 c6TK3ph8rozOw==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:42 +0100
+Subject: [PATCH v2 19/35] hugetlbfs: recheck the vma range after the lock
+ wait
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,123 +53,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-26-chenyou910331@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-19-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3507; i=david@kernel.org;
+ h=from:subject:message-id; bh=fsby/Jlwf4Bn8yO3DsIbp7+ZSMAF0X2gp8pZgwcjTEY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6plYz9osC35mPHrfINufzpzaVeq0CQlKztuntuNO
+ ZGcnakdpSwMYhwMsmKKLEHB9w1evlxXW+3Gxwwzh5UJZAgDF6cATERwCcMvZhahM3VNV71FDyh+
+ 93qXIqS1csnLE9L7ROV5JkZ+YK7bwMhw6tPifeG2fqUi7xe5vfDbwzgl7Lv37AdBe/LN4ye12rs
+ zAQA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On Mon, Nov 23, 2026 at 07:02:16PM +0800, Chen-Yu Yeh wrote:
-> The translation is marked "update to commit 48c3876a6a6f ("docs:
-> submitting-patches: Clarify that "reviewer" is a person")", but several
-> parts of it still follow text that the English original changed well
-> before that commit.  Compare it again against the current English text
-> and bring it in line:
-> 
-> - add the "Closes:" tag paragraphs and drop the old sentence that used
->   "Link:" for bug reports; say that "Reported-by:" should be followed by
->   "Closes:", or by "Link:" for a partial fix
-> - copy the list(s) as well as the maintainers, pass patch paths to
->   get_maintainer.pl, send to linux-kernel@vger.kernel.org by default
->   rather than "pick at least one list", and note that very few patches
->   go through Linus directly
-> - add the paragraphs on CC-ing earlier commenters on new versions and
->   on email-clients.rst, and wait "a few weeks (typically 2-3)" instead
->   of "about a week"
-> - use "a known identity" instead of "your real name" for sign-offs
-> - turn the Developer's Certificate of Origin and the Reviewer's
->   statement of oversight into literal blocks instead of subsections,
->   following commit 83f71fbc66fb ("docs: submitting-patches: Fix section
->   structure around DCO"); keep the English text verbatim and give the
->   Chinese translation as a separate, reference-only literal block
-> - use "they" for the signer, following commit fdd100ee60a0 ("docs:
->   process: use gender-neutral pronouns")
-> - restore the ``subsystem``, ``summary phrase``, ``patch series``,
->   ``patch changelogs`` and ``from`` literals and the English Subject:
->   example, and say that version tags "might" be included rather than
->   "must"
-> - add the diffstat "-p 1 -w 70" condition, the base tree reasons
->   (number of maintainer trees, the T: entry, CI) and the paragraph on
->   using an official base commit
-> - turn the "Fixes:" note back into a plain paragraph, keep the checker
->   level list attached to its paragraph as in the original, and fix the
->   "In-Reply_To" typo
-> 
-> Also fix mistranslations: "Quantify" was rendered as "quality" and
-> "heuristics" as "exploratory work"; "Co-developed-by:" had the order of
-> the "Signed-off-by:" reversed; a single change to many files was
-> described as one change split into many patches.  Replace mainland terms
-> in the file (設備→裝置, 源碼→原始程式碼, 當前→目前, 客戶端→用戶端,
-> 交互式→互動式, 教程→教學, 後綴→字尾, 重定向→重新導向, 哈希→雜湊值, ...)
-> and use 修補程式 for "patch" in new and rewritten text.
-> 
-> update to commit fdd100ee60a0 ("docs: process: use gender-neutral
-> pronouns")
-> 
-> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
-> ---
->  .../zh_TW/process/submitting-patches.rst      | 346 +++++++++++-------
->  1 file changed, 212 insertions(+), 134 deletions(-)
-> 
-> diff --git a/Documentation/translations/zh_TW/process/submitting-patches.rst b/Documentation/translations/zh_TW/process/submitting-patches.rst
-> index 514903daae25..8f53324cc562 100644
-> --- a/Documentation/translations/zh_TW/process/submitting-patches.rst
-> +++ b/Documentation/translations/zh_TW/process/submitting-patches.rst
-> @@ -16,7 +16,7 @@
->  本文件以較為簡潔的行文給出了大量建議。關於核心開發流程如何進行的詳細資訊，
->  參見： Documentation/translations/zh_TW/process/development-process.rst 。
->  Documentation/translations/zh_TW/process/submit-checklist.rst 給出了一系列
-> -提交補丁之前要檢查的事項。設備樹相關的補丁，請參閱
-> +提交補丁之前要檢查的事項。裝置樹相關的補丁，請參閱
->  Documentation/devicetree/bindings/submitting-patches.rst 。
->  
->  本文件假設您正在使用 ``git`` 準備你的補丁。如果您不熟悉 ``git`` ，最好學習
-> @@ -25,26 +25,26 @@ Documentation/devicetree/bindings/submitting-patches.rst 。
->  部分子系統和維護人員的樹有一些關於其工作流程和要求的額外資訊，請參閱
->  Documentation/process/maintainer-handbooks.rst 。
+From: Chris Mason <mason@kernel.org>
 
-Ah, you update "maintainer-handbooks.rst" in the subsequent 13-patch
-series. So I can update here later.
+A hole punch or a truncation of a hugetlb file that races with a split
+of a shared vma can lead to a use-after-free read of a page table, and
+to an MMU notifier range with end <= start, which trips a WARN_ON_ONCE()
+in KVM.
 
-[...]
+hugetlb_unmap_file_folio() computes the address of the folio in a vma
+and walks the page tables to unmap the folio. As free_pgtables() unlinks
+a vma from the rmap tree before it frees its page tables, i_mmap_rwsem
+does not protect page tables outside of the vma, so walking them can
+result in a use-after-free read.
 
-> -Reported-by: 給那些發現錯誤並報告錯誤的人致謝，它希望激勵他們在將來再次幫助
-> -我們。注意，Reported-by標籤是僅有的三個可以在未經被指名者明確許可的情況下
-> -使用的標籤之一（詳見下面的“標記他人需要許可”）。此標籤是為Bug設計的；請不要
-> -將其用於感謝功能請求。
-> +Reported-by 標籤給那些發現錯誤並報告錯誤的人致謝，並希望激勵他們在將來再次
-> +幫助我們。此標籤是為錯誤設計的；請不要將其用於感謝功能請求。除非該報告無法在
-> +網上查閱，否則此標籤後面應接著一個指向該報告的 Closes: 標籤。如果修補程式只
-> +修復了所報告問題的一部分，可以用 Link: 標籤取代 Closes:。注意，Reported-by
-> +標籤是僅有的三個可以在未經被指名者明確許可的情況下使用的標籤之一（詳見下面的
-> +「標記他人需要許可」）。
+The rmap tree walk guarantees that a found vma spans our folio. However,
+when we have to fall back to locking the vma lock first and drop the
+i_mmap_rwsem, we don't check whether that is still the case after we
+acquired the vma lock and the i_mmap_rwsem. The following is then
+possible:
 
-The original one here is rendered as a clickable link, while there
-don't.
+    hugetlb_unmap_file_folio()          __split_vma(), new_below == 0
+    ==========================          =============================
+    hugetlb_vma_trylock_write() fails
+    i_mmap_unlock_write()
+    down_write(&vma_lock->rw_sema)
+                                        vma_prepare()
+                                          i_mmap_lock_write()
+                                        vma->vm_end = addr
+                                        vma_complete()
+                                          i_mmap_unlock_write()
+    i_mmap_lock_write()
+    vma_lock->vma is not NULL
+    vma_offset_start() >= vma->vm_end
+    vma_offset_end() == vma->vm_end
+    hugetlb_vma_maps_pfn(vma, v_start)
+    unmap_hugepage_range(vma, v_start, v_end)
 
-This issue also appears in the other "Suggested-by" section of this
-article.
+Similarly, a split with new_below == 1, where the vma keeps the upper
+part and vm_start and vm_pgoff move up, or shrinking the vma with
+mremap() can leave the vma not covering our folio.
 
->  Tested-by: 標籤表示補丁已由指定的人（在某些環境中）成功測試。這個標籤通知
->  維護人員已經執行了一些測試，為將來的補丁提供了一種定位測試人員的方法，並彰
->  顯測試人員的功勞。
->  
-> -Reviewed-by：根據審閱者的監督聲明，表明該補丁已被審閱並被認為是可接受的：
-> +而 Reviewed-by: 則表示，根據 Reviewer's Statement，該修補程式已被審閱並被
-> +認為是可接受的::
->  
-> +	Reviewer's statement of oversight
->  
+Let's fix it by checking whether the possibly split vma still spans our
+folio. Add a VM_WARN_ON_ONCE() to highlight the problem that was
+previously missed.
 
-OK, this series ends. Overall, I am very satisfied with the quality of
-the writing, although there are a few areas where I left some notes that
-it could be improved, or I'm nitpicking.
+This has medium urgency, as this is triggerable by unprivileged users.
 
-Anyway, although we always strive for perfection, I don't think these
-issues will prevent this series from reaching 7.4-final.
+Fixes: 40549ba8f8e0 ("hugetlb: use new vma_lock for pmd sharing synchronization")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust comment and description ]
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ fs/hugetlbfs/inode.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Chen-Yu, do you have time this week to resolve these minor issues?
-Since the merge window is approaching, I can also resolve these issues
-and of course note my last-minute changes in the changelog to take the
-blame.
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 9b2c61339f830..db2af960ee7dc 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -439,10 +439,11 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		i_mmap_lock_write(mapping);
+ 
+ 		vma = vma_lock->vma;
+-		if (!vma) {
++		if (!vma || vma_start_pgoff(vma) >= end || vma_end_pgoff(vma) <= start) {
+ 			/*
+-			 * If lock is no longer attached to vma, then just
+-			 * unlock, drop our reference and retry looking for
++			 * If the lock is no longer attached to this vma, or if
++			 * the vma changed and no longer covers the folio, then
++			 * just unlock, drop our reference and retry looking for
+ 			 * other vmas.
+ 			 */
+ 			up_write(&vma_lock->rw_sema);
+@@ -456,6 +457,7 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		 */
+ 		v_start = vma_offset_start(vma, start);
+ 		v_end = vma_offset_end(vma, end);
++		VM_WARN_ON_ONCE(v_start >= v_end);
+ 		if (hugetlb_vma_maps_pfn(vma, v_start, pfn))
+ 			unmap_hugepage_range(vma, v_start, v_end, NULL,
+ 					     ZAP_FLAG_DROP_MARKER);
 
-Thanks.
+-- 
+2.56.1
+
