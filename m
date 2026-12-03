@@ -1,85 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262061;
-	b=jnM+i7F+lBi7JSG2thEV9QJL6kGEv1kwZ2c/aRx/fOODIHrsGsg5zrgs1SwhL6Kcb7Lf
-	 H1MaNoNTjBZg9AW7ovRthzQZ20arbInz24zX4hl9B79cipG0EqDIRzyfe5VNG4CosY2pv
-	 yti0nSGV52iwELzx1nyL/onb8IF/2YJG2f9WugB3Fg6vV8JRDQbzBgXvmvDeMU7shntXU
-	 BLIAMzHUF1sn5uSEEW4A/xDeQQI8bTb6ulwQ1MxauV4PWvf2wobEVTdIUExsKYcGbC0DW
-	 ISCYym1NrJNlkpHdCfwDKiyqMv8YlnU4hWQOAOxEorS61idAyDi3eOQUoYF3Au2mJgQ==
+	t=1796262089;
+	b=nQLCoF6oMDefV6OnX9HRMXnmKiKlXAU6HSbt5pfVSW/n9uZkn7DomIWHUcV/Lb3EV1jQ
+	 tm7fwQaPRKehevtIX71a98sRmH7VuudCpvJ+/X5OC33upTFxye+2LFR31zfzO0si2mbXm
+	 TSMmdAfwT2bdcKmm6LC4SDz/CX2ULBq5ER6h4KDX2lGC4xA7jD9K6ibYvGC9jhDQq6uuG
+	 XPDfxFwOCkVs51Pfhl8lrswF5Lcn04CFrf+9HzdOi6KG8U62kz+bj4UzyFQiezpEB2b26
+	 Q1l9wKwqCu6od7N4sh3PzycWEqtF9U+DKsTdn64bbFmBqCVlxVhUn0rCIEuoMgBgu/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
-	b=UmL617+GNEni5mhQSY/d2haykWw0mJAHfQeRNmj0lJIuTaGPv5j31yfa0FLIf91iQfkW
-	 4HaIIZiC5/txvYxdhicihhXSsHvehUBIECMHl+P+rP8LNeUJNO8PAAFpObEvAMFq40wH3
-	 IDxj8nbRrCVvG00Y3vcfoNIl6F7oBtsXYme+qHfnAKfPKKs9dH51LCF3O29d+6FwvuY+Y
-	 DLFyG76TFrvYmTkx/t7xGMA3ghF9kccLVTU+GIHoa6Vz3FnyZWwkCnhvRMhYTbNxr7ZNb
-	 NZWOZ//amMsyfm8qQvTj/sxwF3zuwH4NtJCx9kXK9vSM73KhlIFZGPmLOP/trEIN0hg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V0tHf3zico7xpQ0mLfy2n8l2oSYK1SjDXNwDjEz8O6E=;
+	b=1IKLBGgcJpqq62ejtEvQYeNwyaMgLswykVmmjEG1OpWt+HqSAmS6BetTIqyL+4/uu/g9
+	 20ulZ3Ux4iiM6gBi+JoTeDRgtDulZCy2BtYcu23dDvVn4ynqNE0mX0OWapbrjCFNfzsAR
+	 4klpMhZAD9PM1CPQFonIjXJeZ8r+iTQvTyRso0IfG7co8Zr9hzPdugMtWIZeMAAbQYtXB
+	 r0NPtIfKkDa30nIk6RFf2p6FndxM8s60iV35PnYRcMIqY5x63LlOj3JZQV9VPsFBWTExa
+	 nywPo7ycRlau7RdVPrq9RQYxdU9n48/hjH1BPz7kO3PO4AMpIccgyCurqEP/3OXgqpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMuBgIqO;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5921606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5921606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F36606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F36606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so5012552a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:41:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMuBgIqO
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso5495704b3a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:41:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796262060; x=1796866860; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
-        b=nifqs2QLEQ2MS6ESehbTcCpWWa3VQ2bzCQ9K+YvCvwVJWTpDAskcpJUdrCXkh1hUk8
-         29EHsVmYGz4fty+MJU3Ml99Kkfsl4h8Wy+C8TTRAPY1zBF9ldi/u6ZWwyD46Dj3VftGf
-         1PvODOzENZemsOSox61ldhKkEnv0LrJTI4LFFVo0xPPechMN2VeGIh3tLhJzrcNUsnwx
-         uuoNhgVyq3IZp77TqTyW0zZNSdDGT+RO9wzjb0ssUO0lDLLOZ+3FUqSBh3S1+jXG+ddr
-         gZLLsR+fV0URKxqvcuYb+DBT4tvcWMAoRNsgE56O+13S9Dgf4atC17pM6Owu5zQy+c/u
-         EgNw==
+        d=gmail.com; s=20260707; t=1796262089; x=1796866889; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V0tHf3zico7xpQ0mLfy2n8l2oSYK1SjDXNwDjEz8O6E=;
+        b=ZMuBgIqOKE07SUJWDRN/nsyQ6LV1Tf3dh6Yz1+IrhHfeVvMXr7OkWGg5NZjqwPNOcl
+         WiVHdSnyHXs1cbwY6cfo+0WRpX/1Q/53GZAgnipE4leXaAzlc2eA6ENbc4nuEmHzaZYM
+         tO0mshSSDNJdklQaU/3qR8S8BTjN+Shjiarr1F+3vHSDjn3IqAx7YZKfi8ETyU5FVbYz
+         vN/XJ0iAvhKMWQgTyGu2KAzes2FO/BfZiLUEL4mczfjLLbnh/ygFwjggTZnSTdMpC1Z7
+         s4I0R0uD1F11kj1ygMM3+1Mli3pBXWRrT3s8BCaV5PuFp0QFn6NEGwHFzi+F3rmp80kv
+         gXEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796262060; x=1796866860;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
-        b=UuO/mk8bRmG1MQKnWKPYt83Pod+r7oJLwT7vKYg0MAh2zB+QDpf8NfdXLYiG220A4Z
-         RtRYJtgyAvdQr7S3mmCkB3uQITLhb8gMW0sg7WiCVqPrO5PS4oVplSL2Aq4/8NhQbs42
-         EZSD3X6j9ioCnuVc8zEX8JXIv7hRVMHodARmmr4A9xMZmHsug9FBzhv2qJMqRo94sorf
-         KnOgI+rTO0v1p37Vf3p+W5Q1PB+F5jYsH8VyjSu7kYdlzTugJkHZsNiw8r9oDx9EL6pO
-         ORouC7ulYtYPeU0130OAK7A0vUrrbSQB+ciiFJV66t9tsTm27X5hjzvIpX1MoBJhmkxD
-         H8Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFQ2R52SkP28iw7H0hm8WzbceSUTQtrrLcWL/Y86gJmGFuLP77vnvj3ZPndUYAlAlt3ueiqlnAPhi+zO70=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KkgD1ePlN1hxj68TzGHkwggh5hiIPh+BhERFyqIvTUWJoYJJW
-	EjKGZuXQFYO03slDVPx0IiZPFJz4jgnmfrflvceeBDIv5h1ak8FLkcrv
-X-Gm-Gg: AZFdTZdMT+alsSeZmnXbKfWgbMZwHGLdt6yMcYJFZu1+uK6m1X4eQptlS2uY4NhMrRZ
-	MqnBJMjPGQjUMVWgv+e2Pg3PEfaC9WtSZBfFLT37a0WY0qRonJMKr+Tl+iQTIi/WJPZB95FqcB6
-	Q4fK+6QsadSlqZqgfYquFya+h0NysFK7W9mNOYkoPqU4bSajzdAiJClqtqmUQnWbkx96HMPck4s
-	nZNm5D9vkeuTQ9gzcJKowMAC7QArfIza4U5QKKiZVXqMSiBUUdLobyLRWAuVyJAKqXIlaS3QwxW
-	LeUf78/l1ihn+webuxWJd9C573PdSOCR+7edEsCpft2VAZsnAZ1hZcynCho600mZtgcOhDkHxvT
-	d0DTq/PE+URjE2E4UEQ7pfaq7QIEwA1gljEuX3LU/dr3br84LJJwysfX1Mhoh7R1tiUHV6aBIEc
-	bz7SDD6cTjOkh07lIEA0V7QnE84Px8QIB1my9Dw73XQAyJPE7NPau6aDkAUu3h0t2oJ6eN1GmIj
-	r+gFt8eyJ1jX4vXSrCVOA4DslDPEdDZ+TkAGBTs9ZVGd3zUjSXQCBTjubuFskf5PegWDWQNImll
-	Qx8FzKZQ3Xt0S70PSD9RYaCY5T299JoDzyObWJFsCuIJtf55UtCUp5/TCDMjmRbzh4JI4SlPyL8
-	Iaiills+AIInIlA54En8B7mN82+1nmynfWMB/P5luCgShU7nJgBQK9WE=
-X-Received: by 2002:a17:90b:3f0e:b0:3ab:1481:69e5 with SMTP id 98e67ed59e1d1-3b41c8ffb06mr44436895a91.11.1796262059785;
-        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm1613981a91.5.2026.12.02.17.40.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796262089; x=1796866889;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V0tHf3zico7xpQ0mLfy2n8l2oSYK1SjDXNwDjEz8O6E=;
+        b=ncbZ70ivFjSd9Rvpss9GnRitcyZBrU0lvzEF0PUjwmcoIiCLC5fvU5K22Ug1x3I7mX
+         2i9OJEQHUHVK6q5C4kwBbRM0hfOoeH7jvt0Fa92j50yqi4uPoENufrtHdVcsHy4rJ9mw
+         mMwXMk5HBqE8orTd3N4rfQE8zvVhcXTxYnZVy+TIByDKth243Y3RYS2skXO0vT/hxqAW
+         84IpQ7599sQe3CVbqpKAkMps+gSIAuWV+a06bfzZk18IGW1m/q5yMg/hlw0J+EkoCy+0
+         1vHdWabkqo+ph5gEfG7tcbJJOjaZ+P+2iiKeHctSu/YIJorEQuy/KYjHkQlx9Ro8HxWK
+         tX3w==
+X-Forwarded-Encrypted: i=1; AL+hErFPQD2b1FTn3CFB/0WqUXn5JXfqcWTT3BJtZjJjG5uFPtl88Ebonyry0wE3xem+oPE6BZdc+H6ESS/7CWk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ajl0yBnoxzg9FLv9Pki2vUmaHatfMvg872R10Z/SQBfNYh+Rg
+	2ECatzDiAhb9/uDFmTcheXTmlBoeb2SzZlA2mZAjcpj7pHFl7vxZee9H
+X-Gm-Gg: AZFdTZcz9QOl3kXaXED2ibWJN+TFqVMOenpenbmCYQ9vZ40fOiQrZwCUlbV2GTE6VYB
+	MfbXL4c1UA1+IfJiinVwYDhiFwpLXZHzWHKFm1hlvjPuGSog3zsAtHy/+DYgL/UZsu5F+qixlnT
+	A9BshFI1daU9Bsa44sjnDrjvddYtSc439zemJdtp6VLPVX4Rt9ceGkaw9XFYLEORFIlQs8q5ptC
+	vSb5GJ8wA/fO/3mr6Mf1/llCBCg9uz9bTIJNkxhcUvmTUdmuq04I9i1q7izWBGF6tN3lzc+hyTq
+	eFakq8N7CjRH0yDuHUkCV3PDCSwz7aXRcmQE5N7l79kLOsXJ0E9YWBc0xvEXDTPGzh7gdu5bEHa
+	XTHeJQAKKp+W2/2c9bSZTH64psIjBzdkZP91SkJAaiqNBUwivm5Sd98SK9AlbSTIivflvDw5hLd
+	zLGbSrbhX4pnoHACCE1A5tcX9w57ArtJPMeWEF2OPv6PeK46GEzz0hjaurd/I8T3+LqRdWpBtbE
+	NDstfSBEypdxzf145wxz9+dhZq/vY/NPBr+HCDnAWvGcnAsHf5z+4Y0Uzh+7bUOkxxi9edoko+X
+	48D3ETcrXZFPSxnUPRnXBexKjYz9ZFru2UnIRKfERl43XBCPPR6PkyB8xE0e0DNj4rpeUfhbTty
+	0xd1DtSKdOpXX69I=
+X-Received: by 2002:a05:6a00:c346:20b0:8dc:aeb3:6802 with SMTP id d2e1a72fcca58-8dcaeb36965mr532067b3a.3.1796262088492;
+        Wed, 02 Dec 2026 17:41:28 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm22963089b3a.17.2026.12.02.17.41.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 17:41:28 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>
+Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] mtd: spi-nor: sfdp: check the length of the Sector Map Parameter Table
+Date: Thu,  3 Dec 2026 09:40:46 +0800
+Message-ID: <20261203014046.3154332-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,97 +101,83 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 01:40:58 +0000
-Message-Id: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Cc: "Alexei Starovoitov" <ast@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
- <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
- <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
- <john.fastabend@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
- <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
- <mark.rutland@arm.com>, "Alexander Shishkin"
- <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
- "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
- <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
- <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
- <20261202153739.57959-2-leon.hwang@linux.dev>
-In-Reply-To: <20261202153739.57959-2-leon.hwang@linux.dev>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
-> BPF_LINK_CREATE returns -EINVAL for several perf event attach failures.
-> It also returns -EEXIST when the perf event already has a program or
-> when the same program is attached to the trace event through another
-> perf event.
->
-> Pass the link log through the perf event attach path so callers can
-> tell which check failed. Keep PERF_EVENT_IOC_SET_BPF on the same path
-> without a log. Provide a bpf_log() stub for builds without
-> CONFIG_BPF_SYSCALL.
->
-> Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
-> ---
->  include/linux/bpf_verifier.h |  7 ++++
->  include/linux/trace_events.h |  9 ++--
->  kernel/bpf/syscall.c         | 20 +++++----
->  kernel/events/core.c         | 79 ++++++++++++++++++++++++------------
->  kernel/trace/bpf_trace.c     | 15 +++++--
->  5 files changed, 91 insertions(+), 39 deletions(-)
->
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> index 50b3f8ab9720..a27f66a25618 100644
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
-> @@ -1607,8 +1607,15 @@ __printf(2, 0) void bpf_verifier_vlog(struct bpf_v=
-erifier_log *log,
->  				      const char *fmt, va_list args);
->  __printf(2, 3) void bpf_verifier_log_write(struct bpf_verifier_env *env,
->  					   const char *fmt, ...);
-> +#ifdef CONFIG_BPF_SYSCALL
->  __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
->  			    const char *fmt, ...);
-> +#else
-> +static inline __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
-> +					  const char *fmt, ...)
-> +{
-> +}
-> +#endif
->  int bpf_vlog_init(struct bpf_verifier_log *log, u32 log_level,
->  		  char __user *log_buf, u32 log_size);
->  void bpf_vlog_reset(struct bpf_verifier_log *log, u64 new_pos);
-> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-> index dff8a209875c..0fe900813581 100644
-> --- a/include/linux/trace_events.h
-> +++ b/include/linux/trace_events.h
-> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *=
-file)
->  #ifdef CONFIG_BPF_EVENTS
->  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
->  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, voi=
-d *ctx);
-> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
- *prog, u64 bpf_cookie);
-> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
- *prog, u64 bpf_cookie,
-> +			       struct bpf_verifier_log *log);
+The spi_nor_parse_smpt() sizes its buffer from the table length the
+flash reports in the SFDP parameter header, and
+spi_nor_get_map_in_use() then walks the table with indices that come
+from the table itself. Two of those reads are not bounded by the length.
 
-This is not landable.
-Don't you remember how netdev folks objected to such thing?
-Same story here.
+A configuration detection command descriptor is two DWORDs, the
+command and its address. If the last DWORD of the table is a command
+descriptor, the address is read from one DWORD past the end of the
+buffer.
 
-pw-bot: cr
+The matching configuration map is returned without checking that the
+region DWORDs following its header are inside the table. The
+spi_nor_init_non_uniform_erase_map() then reads SMPT_MAP_REGION_COUNT()
+of them, up to 256 DWORDs after the header, and builds the erase map
+from whatever it finds there.
+
+Reject a table that is too short for what it describes. The other
+optional table parsers already check their length. The table is
+optional, so this isn't fatal. The spi_nor_parse_sfdp() warns and
+carries on.
+
+Fixes: b038e8e3be72 ("mtd: spi-nor: parse SFDP Sector Map Parameter Table")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+---
+Notes (not for the changelog):
+
+- Testing: I have no flash with a Sector Map table (the part on my
+  board, an mx66l1g45g, has none), so this is not runtime tested on
+  hardware. spi_nor_get_map_in_use() was extracted unmodified, before
+  and after this change, into a userspace harness built with
+  AddressSanitizer, followed by the reads that
+  spi_nor_init_non_uniform_erase_map() makes:
+  - a table whose last DWORD is a command descriptor, and a map whose
+    region count runs past the end: heap-buffer-overflow (READ of size
+    4) before, -EINVAL after;
+  - three well-formed tables (a detection command and two maps,
+    selecting the first or the second map, and a map that exactly
+    fills the table): the same map and region values before and after.
+  Built for ARM (aspeed_g5_defconfig) with W=1, no warnings.
+- Tool use: found, and this change and its test drafted, with the help
+  of an AI coding assistant (Claude).
+
+ drivers/mtd/spi-nor/sfdp.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
+index a9668c83ac5e..5c3774ffad69 100644
+--- a/drivers/mtd/spi-nor/sfdp.c
++++ b/drivers/mtd/spi-nor/sfdp.c
+@@ -774,6 +774,12 @@ static const u32 *spi_nor_get_map_in_use(struct spi_nor *nor, const u32 *smpt,
+ 		if (smpt[i] & SMPT_DESC_TYPE_MAP)
+ 			break;
+ 
++		/* A command descriptor is two DWORDs. */
++		if (i + 1 >= smpt_len) {
++			ret = ERR_PTR(-EINVAL);
++			goto out;
++		}
++
+ 		read_data_mask = SMPT_CMD_READ_DATA(smpt[i]);
+ 		nor->addr_nbytes = spi_nor_smpt_addr_nbytes(nor, smpt[i]);
+ 		nor->read_dummy = spi_nor_smpt_read_dummy(nor, smpt[i]);
+@@ -805,7 +811,9 @@ static const u32 *spi_nor_get_map_in_use(struct spi_nor *nor, const u32 *smpt,
+ 	ret = ERR_PTR(-EINVAL);
+ 	while (i < smpt_len) {
+ 		if (SMPT_MAP_ID(smpt[i]) == map_id) {
+-			ret = smpt + i;
++			/* The map header is followed by one DWORD per region. */
++			if (i + SMPT_MAP_REGION_COUNT(smpt[i]) < smpt_len)
++				ret = smpt + i;
+ 			break;
+ 		}
+ 
+-- 
+2.53.0
+
