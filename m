@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306864;
-	b=GQg06MzBJj6pIwVansefRmx1JUlF+LZONuQz0erE7Qxnp8WM93vN9nk52C48zxv8JzX8
-	 ErNiWeYRdqBEPVU/0m8APMqyqTotm6YXh1YrZ61rMaiJrJ8GFmsR5GhzifGfRG7n3K8HJ
-	 +exLLJmDf/A/bsOUnDT57L2sy8rrsyC2u99xfuAxubWWhGtarVE/xfxI4EKKBCT0BGYkn
-	 IaB42UdlAjYbG6dsQhjpI+KvtC5As/s/AaAdodLTApYAUUVe9mSodcEn+Bi/0TN+N17p2
-	 hhAIFgC17IuWJ+W+SWNpWbjbA0TOsjSInpuHchg4cE5Zj9VeNxbMnpPVwUQsPoBsx4w==
+	t=1796306866;
+	b=b2LQfM3xstZzKHck5O2pAdruCPF1orYyvQNosj9PWUeS7opau80nO4+ueeV1fBLs9tUX
+	 iVqCjDeqaPzLFPyjO+mmN7+qZslhcpgMlJbH2iVQqKet/IJl5zwqkjjuN6iqOvK4ugYJI
+	 wD9LwGInfEam8BytWNoKeI5HoeNRSEe5sFVyp4O5K1AznC94cCSCz4d9if15kO7ntXZal
+	 x8Wb1RhU+uW/4K9B2kFHW1NcWw9eEDSQ89pwh2EaYcsupQg9vSFDKBHok13BeGQC4Olg5
+	 mPn51f/NvEcqifB1W1PvUUYuVODty0ec9Dntwn0JSiNrH9S8YXmSyUUqQztAhtWQ8WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306864;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bTiHNM5leW8s9TvfngmbMET42B9ExsFKVDeU2TB0iXI=;
-	b=wTbxxI+Zy2I7dz0ngVARzwvu1dJrFjOUVEdfq4gKmSzjwP/qovK8sy5ET+ArDrF9o7R7
-	 6d4QrBYstS4nIkOYEeFviE7zQITappk5F0v/nTiInMIxqy2DRi2YinSpsDYkrre5HuBHw
-	 Vm6NYnYSao14NFxWBRo0LYAsthMBVSpuelYyzQZ4VYFd9eHkLPeyqZCVSRc1Pb2mAQSwL
-	 MNSuj179+na8OaIAqUKGxPbgp5AKrpjag0/G6o4hV9Y42mM7n/kWuylZtubjcAaH7P15L
-	 2DicDGbZpSl8zxhFlpr4Aq+ulftUCxsKrue6Ha9lf8tJOOM1biUJ2yCcVAAUilheaSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306866;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=;
+	b=n1aTn/qSwjM8VkkwQumHIZGK5nyta4EyR1gWdNtMA1AMamHq+VCgYO9FZiyF2MKhM+XE
+	 3+RAMYBOQZfilLPSROcdyzWdwvvZjgDCCuTbZ6LPhO+NRdvx+CFl+OdeLHvQdk6gFcTA9
+	 5fByvuNZ06yC6RDG1rqvSj6a8Cym5FMTZz52qd4r7p+0xCSDDFmsUGzuzUVdMcK67ltWz
+	 XiKR6EdKOoxzpkuCpfehbMQVNzgsIiiM1Hl3jbGElLFgPNFsqM2iLcz6dr5jdeRS4tzw7
+	 lAaw0yYf6JyaP6SOFfS6zGIa3LZS7vr0P7L1L+Jc39chr1fTShik3Yd+WDGW1f505EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aCdZG3/p";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="QYy/0wGL";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TvuvRNI2;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B37D606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCCA606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:07:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCCA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCdZG3/p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF6B1F00896;
-	Thu,  3 Dec 2026 14:07:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306864;
-	bh=bTiHNM5leW8s9TvfngmbMET42B9ExsFKVDeU2TB0iXI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aCdZG3/pRr+6vedJr3UUykbt3wa+3Ha+F/+GLVhnpet709XrOSr6QjDJXciRvsC6c
-	 8lUtj2dUygvqFzu8IFfbdSTx2fTcQY5UCvIhkPclLKjwi2lUvcTQ8bCHp4oRzZjnKz
-	 5Nqg9XEC8+c9Xv0jTS0hMpGrZM66YPiagz6FWH3UpVojNxQcQ4ZlLttB2YPa7x5p/T
-	 /2PJTJcmitd4gmkQ9VayKlz3JaggmAvLsrz7x3T7RTmbED9GjMdkNgaxpXNvsjnFBN
-	 vLFBbBvMYwBCNmioWWcU1o+Sfx7F9vtok39OPhvZ55ULyPe8TNw8XDJQosCKtui96k
-	 eWkHSQrCVYmIw==
-From: Maxime Ripard <mripard@kernel.org>
-Date: Thu, 03 Dec 2026 15:07:23 +0100
-Subject: [PATCH v13 5/9] drm/amd/display: Take over the current stream and
- dc_state
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QYy/0wGL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TvuvRNI2
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DmAp33646754
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 14:07:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=; b=QYy/0wGLhDBfVmQQ
+	7KuMWVTv4PvVFBH6RW4SdTT9vcQQq7t/359ev5dHVq0AvX4Q6A6/7leLjwaC8b2P
+	REaRoXvZh6hKw+qH4XwvwNOYivBHIxkab3nAnHJN2cikpq+W54vGYSWVO3lteK1b
+	wiT4fZX1SSnO3v5tXAZqckFVPZHfwpbVR8ospupvHXgFrvbYcRSeHFA4Qu8yyaf3
+	8GnsbFEae39D0aac6liLreatteXwCFiRQ9Y2uPjH5cD7BBuWPmhWTH4Zyvl1/fTW
+	wFnLqetuTsyvwxcNEAZtC/oPXF3/dKcSmjeKd5uOEH6niHULGPIVxIuCB7/hn3Vj
+	9dy9Zg==
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb7xq0fwa-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:07:44 +0000 (GMT)
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5437a1d6688so1821888b6e.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:07:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796306864; x=1796911664; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=;
+        b=TvuvRNI2vW0LdikhZnn/rXxfQ8v3sTGvuiVWK4PV39oJb54i6HnqhgMf/mN7gOwYVE
+         yQ7cGmL34z5iDWYddTROP2qdOesv2tAbFlNuIL1o9QQp3p1DNSXo13rHPa94wfiawWT3
+         ZJDqnXobs24+8jCy8/+uZi0vkPlEn13mqrg8Z/3l/dxffYhgm35LOnMc98Pm/7rO1N6G
+         u2aB8lsjiRi/W/+xqiadDFgLa0011pv12Bhpz6AkbdV67Ux7UZwik7XEY0ME96FWoVE8
+         +nkfud0zQnBcidLdQLmAcNbZnb4Cc6bQxo5Bg2BPE905WaFqYVJz23UPi4GPGTELOEDy
+         ziQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796306864; x=1796911664;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=;
+        b=JODkz4NZnMobH4EM34/KtbAcPVN//cHTjsREmUtRuvq5gvpzx9E9znKlKWgN+2l69N
+         zxTuhpzrQYGAGNAKqymUhImJiB5dO9kMzf3fsAuaq4z6QS3bNuBBibxEnF5LVDxSThJG
+         W/8Zo4vcDGrwFlNGht2ra0vHPO45SL8/q1KCeHa7MTpiTVzRk0ANqDWetdD3d9OOQP3T
+         MlUqxH0b0I8SIroJmM8vg/+D08wPSDgGkJ0JiVVn//vikf38ruvNSw5RpgPQQCf+AQne
+         ny2Q087rObY0Whr8Y4PJw0qFnFQkXtaBxfS/+mZyRw+J0PjgsEEeaiJ1aXcsPRFgnTmh
+         Ciqg==
+X-Forwarded-Encrypted: i=1; AL+hErEdrbPH0+W54ssMxQCmPSwSinMCgtsuKw6SDThbUH8xpyYP6YqXLbThq+0F4FWKkOB7dFsZuZH4tDWc9ZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VclaGhxLsTB9jZIONgPiu0tWxe2ThSwwWeBTVvbgAknsT8vxQ
+	ATTJF2rnIw4m9ippftsWUgV38Kz7TsJ9OSWZqe7cwG5Gr1PXfm/miFQIBMklZyzMZUZh//YIvz0
+	HzUOBkyDBWy5M8F4A1wPPP6Adb0BzkWPcz085VQWnBP/6A6QOVIQG+TulFxFi/5odGPg=
+X-Gm-Gg: AZFdTZeG1wSrPkIxuB+U7kmsX2/Y68Vq6FRwbAaELB3wJ9jT+jJ1F8LsrLZycqr8So5
+	yHHASjhO+OZ/PTjswT13lCtstnBaMFIVs96kiCollUEZZQ8g2Pqv+Y5IAvkMOauqURuKVF4b4fy
+	2DZS54fBJriTTnIoALRTIzuRaDPO0TSmiBfC/5e16ghbtBZwJxwKIKLO1VjdUNbt8o03rMADwJ/
+	WI70LqKfaCC90487gXbVlpiWj7LLTDxSvbFfLcu0okp8bPyYTLYMwhJ34mjfz54i2IFNuTeSLPB
+	P1WNPTcVn0BPHDsTNnmUe5TkEUbNZFMQYfRlSv1YCQRh3Zey2nMXhEZdbDTDu/ByyrsjNoAm+2G
+	C61ULQWxlb+IlfVW/WUYrH08zzO0G06M6cpiBa/OTpvxgixajMLLLi5nlVP4TD03KBNXIBA==
+X-Received: by 2002:a05:6808:124a:b0:574:6f37:6720 with SMTP id 5614622812f47-57f0d13ea57mr2257626b6e.2.1796306863902;
+        Thu, 03 Dec 2026 06:07:43 -0800 (PST)
+X-Received: by 2002:a05:6808:124a:b0:574:6f37:6720 with SMTP id 5614622812f47-57f0d13ea57mr2257560b6e.2.1796306863395;
+        Thu, 03 Dec 2026 06:07:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0776edsm10994312e87.73.2026.12.03.06.07.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 06:07:42 -0800 (PST)
+Message-ID: <a126e3f7-c9b6-4162-818b-57d065cf18c5@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 15:07:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,144 +115,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-drm-reset-state-flag-v13-5-b09f19f64e64@kernel.org>
-References: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
-In-Reply-To: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Jocelyn Falempe <jfalempe@redhat.com>, 
- =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
- =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
- Victoria Brekenfeld <victoria@system76.com>, 
- Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- amd-gfx@lists.freedesktop.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4875; i=mripard@kernel.org;
- h=from:subject:message-id; bh=jbeJTM+fmSo0QIFaCb8HKAixfrvcORMJ3Pn+gYCQUAY=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmC5bMjBdUsWefuv7FJ9X+WVKnHfuf9kxXOKvY61x/ef
- 1SG23F6x1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZjIr9WMDUeWOH94VvLtalLZ
- yXk+RS+FElmWPNHdJKqleuOlBveU3BVz9TvqF3Q0eq17ntOyKfiZLWPD6g9SMscdEv5zWH2+eY1
- jU0uz7axwUfG45jfMP6wK06XK9J99c9+ovvHnl616jhdErioBAA==
-X-Developer-Key: i=mripard@kernel.org; a=openpgp;
- fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 03/11] arm64: dts: qcom: ipq5210: Introduce RDP504 NAND
+ variant DT file
+To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112-08-dts-v9-0-c34de4f78fbb@oss.qualcomm.com>
+ <20261112-08-dts-v9-3-c34de4f78fbb@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112-08-dts-v9-3-c34de4f78fbb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfX1vYe02ZJzRrg
+ CJrWw6bcrDdss8Zg65PSjYnuZlWt1dn+aDmeMCqfpsnaafKCMRf7Y/Rx9Z9SCRuDE6r2m371QNh
+ lMOKWdMi2SSlMkmHFnGsNai0njm+wwI=
+X-Proofpoint-ORIG-GUID: cPA2ru-uBPY2xP_9in8UdmgvPOUEOmv1
+X-Proofpoint-GUID: cPA2ru-uBPY2xP_9in8UdmgvPOUEOmv1
+X-Authority-Analysis: v=2.4 cv=cMh1IVeN c=1 sm=1 tr=0 ts=6b1177b0 cx=c_pps
+ a=WJcna6AvsNCxL/DJwPP1KA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=W3Df5E5sNX8DKAjKbO4A:9 a=QEXdDO2ut3YA:10
+ a=_Y9Zt4tPzoBS9L09Snn2:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfXxefty/Q4ZnEN
+ CBshIt+H2bl0f3VhvU/5kD/UqrbXZI98SZP1Rx6ObcNOYO+dq2SISR+imjWnEfdsgdS6msGSYp3
+ id6Bcsyi6OUcixN7TdhZ+RCUCNNLD456jnvyHLjZWROloDtn2J00e2FYaalJEMo1QzevUbiuYj/
+ J6Mp6GvudsJNN8eel/T8kgV/fNgeQVrjuw0G9hRrIO1ZJgLXfJ+2zQPg1QmBvWB443SnPQQvEEx
+ 8QHReZDEUXjnEz6oeDahx0fy9kp+uLMK7zOLcRMypkLXp0BSsw6k1ZjpPFRK3dDlWjwEiMXTsvB
+ jx+w4Qi7gRcMpzqysv21dCCtEErkIVt8nvibUe7gAylte0KI25MxkbrToCJhlRyOa26ad3zb2cq
+ TTGTkibV60JcjwbHUu+R7PnPVIMCBiubYWodS7g3ZjErEOO+bCS79tOOdpwpRtbpfm6ebbEVzrQ
+ YFFx3A+cOOGSi6pH3/w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-03_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030056
 
-drm_atomic_commit_fill_with_defaults() builds its commits out of
-states created through atomic_create_state() instead of duplicating
-the current state. A created state comes with no stream nor dc_state,
-while a duplicated state carries the ones in use, with their
-reference.
+On 11/12/26 5:36 AM, Varadarajan Narayanan wrote:
+> Add a DT file for the RDP504 NAND variant and include it in the Makefile.
+> Enable QPIC NAND for the variant, and enable quad mode for it.
+> 
+> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+> ---
 
-The update passes of amdgpu_dm_atomic_check() release the stream and
-dc_state in use and clear the pointer of the new state, on top of the
-reference the current state drops when it gets destroyed. Those
-releases are only balanced if the new state brought a reference of
-its own, so a commit that disables or reconfigures a live CRTC or
-plane through a created state over-releases and frees the stream
-early, leading to a use-after-free when the current state gets
-destroyed. The paths that keep a CRTC or a plane enabled without a
-modeset also work on the stream and dc_state through the new state,
-and hit BUG_ON(dm_new_crtc_state->stream == NULL) since it never had
-one.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Take the stream and dc_state of the current state over, with a
-reference, at the beginning of amdgpu_dm_atomic_check(), like a
-duplicated state would have carried them. This has to happen before
-the update passes clear the stream of the new states: past that
-point, a state whose stream was cleared can't be told apart from a
-created one.
-
-Signed-off-by: Maxime Ripard <mripard@kernel.org>
----
-
-To: Harry Wentland <harry.wentland@amd.com>
-To: Leo Li <sunpeng.li@amd.com>
-To: Rodrigo Siqueira <siqueira@igalia.com>
-To: Alex Deucher <alexander.deucher@amd.com>
-To: Christian König <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 50 +++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 019022fba6f1..91d0ce7830f0 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -6279,10 +6279,60 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct drm_device *dev,
- 	struct drm_dp_mst_topology_state *mst_state;
- 	struct dsc_mst_fairness_vars vars[MAX_PIPES] = {0};
- 
- 	trace_amdgpu_dm_atomic_check_begin(state);
- 
-+	/*
-+	 * A CRTC or a plane that stays enabled keeps its stream and
-+	 * dc_state: a duplicated state carries them over, with their
-+	 * reference, but a state created through atomic_create_state()
-+	 * comes with neither. Take them over from the current state,
-+	 * with a reference, like a duplicated state would.
-+	 *
-+	 * The reference is needed when the update passes below
-+	 * reconfigure the CRTC or plane: they release the stream and
-+	 * dc_state in use and clear the pointer of the new state then,
-+	 * on top of the reference the current state drops when it gets
-+	 * destroyed, so that release is only balanced if the new state
-+	 * brought a reference of its own. The pointer is needed when
-+	 * they don't: the paths that keep a CRTC or a plane enabled
-+	 * without a modeset work on the stream and dc_state through
-+	 * the new state.
-+	 *
-+	 * A stream or a dc_state in the current state means the CRTC
-+	 * or the plane is enabled, since they are cleared when it gets
-+	 * disabled, so the conditions below already single out the
-+	 * live objects. They deliberately don't check whether this
-+	 * commit keeps them enabled on top of that: the update passes
-+	 * release the stream and dc_state of the CRTC or plane being
-+	 * disabled too, so their new state has to bring the reference
-+	 * just the same.
-+	 *
-+	 * This has to run before the update passes below clear the
-+	 * stream of the new states: past that point, a state whose
-+	 * stream was cleared can't be told apart from a created one.
-+	 */
-+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
-+		dm_old_crtc_state = to_dm_crtc_state(old_crtc_state);
-+		dm_new_crtc_state = to_dm_crtc_state(new_crtc_state);
-+
-+		if (!dm_new_crtc_state->stream && dm_old_crtc_state->stream) {
-+			dm_new_crtc_state->stream = dm_old_crtc_state->stream;
-+			dc_stream_retain(dm_new_crtc_state->stream);
-+		}
-+	}
-+
-+	for_each_oldnew_plane_in_state(state, plane, old_plane_state, new_plane_state, i) {
-+		struct dm_plane_state *dm_old_plane_state = to_dm_plane_state(old_plane_state);
-+		struct dm_plane_state *dm_new_plane_state = to_dm_plane_state(new_plane_state);
-+
-+		if (!dm_new_plane_state->dc_state && dm_old_plane_state->dc_state) {
-+			dm_new_plane_state->dc_state = dm_old_plane_state->dc_state;
-+			dc_plane_state_retain(dm_new_plane_state->dc_state);
-+		}
-+	}
-+
- 	ret = drm_atomic_helper_check_modeset(dev, state);
- 	if (ret) {
- 		drm_dbg_atomic(dev, "drm_atomic_helper_check_modeset() failed: %pe\n", ERR_PTR(ret));
- 		goto fail;
- 	}
-
--- 
-2.56.1
-
+Konrad
