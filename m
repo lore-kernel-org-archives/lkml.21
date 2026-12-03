@@ -1,72 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332856;
-	b=CmtHWcodhy916T7lfH1jcaaWmrKX5kE7Tl4XucMc9y2/QTX1jSKVBBJSsKBhNjli4E4S
-	 EIao+F3VwUBGJItTn0smr3IcGq4qz+VZAcGhBHtGBBlFXSrH/BEuRCvrhwQqRNj2OiK6m
-	 TTBAvHEPFkNJCMueHt4cayqYwzWWQGT9evn1WhtmzXdioFIJqo4FpFzdXh8bubs1NCQbT
-	 kldsNJ5YFTKv37CSIxz8i2MtQZagTqBBJQWQqWuHT5PUr4hUde2Stv/9UXyI7OI/1XenB
-	 gAsWqsqZ8s4kI4hTAn8kA5KmPnJx5E4ei4cv6TE1JxnpeF9u9LczUT7BrjdF0b8FohA==
+	t=1796332857;
+	b=pApkA6SKKvxrn8w6YaxTODXZW5p1XK33V0LQwDF/EpHt2KTBr3vy8qUJTQDh1Jng5tKF
+	 zZp1hbzynMT265pnvBZooumY2NUk0eXc7YB5k3CoK+y6oSaIjrw8jgrIB1UvTJIcGTj2q
+	 9TF0r782FceankxGw8f0VfJWedpOQQDSjRICh2C/dHdJne7qOZOYfiOY/h224OkrTXc8w
+	 kEJzHxjnbGLMahE55XgE6CMnP00633PC+ZBi/iWd7o/QOwEPtf2zZg5vibVOG0/IDv6Y0
+	 93sho2pkWo88K/9AXiELGP3fFKU1L6DSeE27gItrqBDNHfB6c32VZ7K0S8qtmaeaUUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=62wA3w/yhb4gSCU5v7A3ATJTUPe6RNoOmUvQpZ1hbI4=;
-	b=XoFIjss0tBYWO/5dcv2xJgi0TWJR8+c8iavrbJriK+mOiIj4pn0B3epKW+7N/NXj4D5w
-	 JP9XYugC7DXBgwnzOzRQKG+FphwCUfRLUkqJPWi8uf21p0v4ugSqBH92rd4wt9cMQffHb
-	 LX42EzrlX5yivATKoL38LbaBlBmX5YbnYGs+UM4g/Ya2a1XoUbvroumVFXGWoq/DMmo8V
-	 V/X5STxj7WWNuzb8duuRA+3BKJB0uPm2WB5ucUR0869a7ad08lRE0bNFc8FQGzlUXQlR0
-	 edbjKwtYW+mMhdlUaaRJseCVmpYlll6qHbipU8WdX5/gHCv+aabdsgBSkxM0H+h9hHg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=98cFHDttXySM8av0xO4vY7TTIU+ZXN9GGMOoDmrffLU=;
+	b=5moMi4Sp89VFU+TRT3cb3OzcVwnbB+cMat5iAWFvd7NSkqxDHcI3SaKABoD4Nq1bCSgY
+	 jmUkg/HmoMO4d4lOOOezbZXmcFh6BaOent9dZ/Q223c/CxtrZOjz7kxl1D0k+bzmDcegN
+	 JTUdPJMnC76vVkaWPABLE3QJX+eDaAkBiS1Icol8aGYGKrXNaGtBkQ9uaePF6GPI/3maq
+	 wrMhvr/+ei9lgiMxmLHLdszDAPrtvYZ9MUrys9TgDykbq5xAapi1ypdMemkdXAjMFDIOu
+	 mI5wgwGvC2L9D53rTw5qVgRK3aX7N7MlMEhGbYCseF27zr6cJbo1iRR2oGKSVXcIeRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EJCpRxAe;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbQtnC1c;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2F7606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2F7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD20A606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD20A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EJCpRxAe
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a065e2933fso300573b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbQtnC1c
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92123971d1bso2725956d6.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332855; x=1796937655; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=62wA3w/yhb4gSCU5v7A3ATJTUPe6RNoOmUvQpZ1hbI4=;
-        b=EJCpRxAefcw5J/SLhuthErJ1xEyhQBr1rnuou4LhUcCNrZvtbUOZ83V8lVg9xomR63
-         H6tJuvGyr/vn/JW1at6mHsiCTOHmlz2TlhFfsiPyMeqtnM77X8l8Qac/Z5DXf5zeVioL
-         G+qX34Lkm7axP8WvZwKiyWn4r2mJK1KxFIksCbntjmegMwSSoBgRX1L/dMMbTyjZ7Lqa
-         zZ6e4xiYlOLyUB54rijS8/yZEKuy5tYMgV9asJ9h5aeCZ+xXpVh4B4MgSrwJH3sdAEJj
-         LxAg2Jpuu/7F8Lg0JqLVSdXNH8xEvavM3RW84QQt5TqCDMObkdG/lMlslJCPuqrApvz0
-         4vCg==
+        d=gmail.com; s=20260707; t=1796332856; x=1796937656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=98cFHDttXySM8av0xO4vY7TTIU+ZXN9GGMOoDmrffLU=;
+        b=BbQtnC1cZhX1hI/kWkwpzJTnMOuxls8nX6zf08N9+WDSpcesohA9uWqySVA1hgDYxF
+         jETzQCth+yG1Ew+sRFcdtjll9UyjrQfNVDITbwtp+8W40q2DkZcNjwESrjqc5ZlqEqbX
+         Qap5psRRHwqGDCzmM0gDHJiTbuxAe+mMpZtFrM3QI7sZaVw1yYMFTQ7HLpndLsP7SU1j
+         H52NmUYk1R/LFOTezww1PcCGeoBoGJeOtWhUWgytCyEtn38pzlXfqshpBPdgwFJjnHLr
+         Mtjr1yjbF4ODrcaZs3FZMT5NjJp/bRCa+8QUyFLRCb4Yw41akvqL4M6ijNXnl6Hbtc7A
+         fNLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332855; x=1796937655;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=62wA3w/yhb4gSCU5v7A3ATJTUPe6RNoOmUvQpZ1hbI4=;
-        b=BkWNhWDXCtBoJpEq++X/uqNKrN/BVc/mD3t4MW1u01a0+b24KnnkL9sGl2fHDGNT/f
-         Myv6b/oTH0vMtWKfmjcmWYqZv3giGqGm5tVPWpMAEemYrfMuSYNf+gDkkhdBJ+Taf9z1
-         k0tqaq2T8unkJJQJnI5MO5QFyuXBHLQkhnhhbe5J4jZ5dE6ObotANzq0yOHU0MFxwGPn
-         ozYiG1tJz2AgekyQ1CXR0bWIRNUDuoNbO1Yvl7eWU2HFP+L8uNctQrrPSyYvlGsOl1lO
-         AWlcXjZAiKy8BaeahBShO8CrcaOBW3Ngoq9krB279AHzGW/awr7G7DuVZ/mwqDjht7z7
-         QhdA==
-X-Forwarded-Encrypted: i=1; AL+hErHBriKCEKRNalHeO4vQqeCYsVQCnBC7Ilkobk3j3tq7ZIseLqLjSMjQG8eO+knTGxSv7wMILP2SWzW78ho=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Lyr+CpSkCWO/mhEYfz4+Me1uuvzASv1zlcQWPI/au0wutFjHw
-	AR3hbTWPhPeDUMVbc9gveOXZScS79FbmKr+kpzHP9DGtnWkZtugacDNlPGt5/j9m0RB63wOseeT
-	QfxCL+Y2OMvsoBmo85kjYxg==
-X-Received: from pfme2.prod.google.com ([2002:aa7:98c2:0:b0:8b5:d577:733d])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:9511:b0:89f:e64f:c34a with SMTP id d2e1a72fcca58-8de2e3dc0bemr114016b3a.46.1796332855035;
- Thu, 03 Dec 2026 13:20:55 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:20:49 +0000
+        d=1e100.net; s=20260707; t=1796332856; x=1796937656;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=98cFHDttXySM8av0xO4vY7TTIU+ZXN9GGMOoDmrffLU=;
+        b=be+rDVLMQLMsh9hGq2bL7g/HE/44Ts0qDZJJldjPEHaf1b0rEW+j0Ym5Cuvah4Qos4
+         u2Cfc15FPNASxIl55/9UousRfixYX6F+IF4DUBGYP5sd9nKrCY5C2DiJyz/OMdWsBXJy
+         Uio5KQcbmuVuliL3GHmFBxt3xnatYe5sasGyAwvR+vmPdKX2JOCKViVbVhBvkLni6DBn
+         79Sp+yWiQ2eyh18sPC5t7xbseIeCG5P4lQeLEjA142J83juHrkiO0zN2rmj+lcZtN0bv
+         f0MQU6vTczFNRfiqzIahohpaCJp0hxSxLkpRzXGQ9ufkwqo/1PD8N5IBkaTjwiet6xpt
+         4HYQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3joLiIOo4/apooP2Ei3SfaHzOlhcp8E2ZNoT/FDTGTFgKPM7nE/rxKqWu/vCwKYJoJV06uGqCEWs2I1c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+B4UqS0Se+12hguBeGaUfv6IXr08hG/e15ZWe1zUmQtIJfMJ+P
+	Huc4/gppPVKiyRlvfDKsBZSE8v3HsWV7jPpXw5Lpd8tPf+twM60jzQQM
+X-Gm-Gg: AZFdTZfPe26ofp7KuTWed5dW8dGADr6GivZulQv5fe8zr0CFgXL8X6hpqs6MVhY6gJV
+	/h5VWQ6NnYJRqEOwW6yngL0MSKycf8pm3uFS88kjrdUqb6bdWsRNVJKXSci05z1Ga/QeZj2Kv1U
+	iLaESyuj1qZfIVcthgUd0nGwPi0qv1rug17+kuhL7RGeU7qKVeBwTIUHO7OF9qjarMxoIJJI1Kc
+	x4AfTxiQztXsrqgr5CBa3wDw2SBjCfjFMoVfNYS5H+ilmFo2uIPe85m6T8JbmHSWA1yFo2C/oI/
+	eX+KHDE5bRjawbNZBmsfAao3tbgodGspH3lSx3dnEFP/EsKL37kVMrE57C8reSnFD9s7oj6a5Zf
+	bpI7W6CLJ89pyXRufS+V+b8O+F2frMq7n+cfU8PwrSZIDcBCtIojd2iUG1VL+6s7z74ntgKEWWM
+	coj8aWRhQ9Ig/i8rkK2iBwYUDHv0j9bF1KbC4wXSIGxyyiswefPtaj7ktmNzVJ8tPOHzrKznxau
+	sdhzd/ia/BnaZ6Z27W1rczXrXO0bLerc20oJyNjPPt51I1OzC87Ed+jqX7A7S/1O506WAMuv91P
+	tmXVpWphTSvs/E/MPTwhrXbUTMakzaDNxLcwNpW6BvVH05XnYIXIvb99EknFEW49Smp//TVjdiX
+	LKG3yVTgRn6uYYwYv9Y/NwRK2GkpQyTRPWX1hAM2tlHtGe24V3G0lQSk=
+X-Received: by 2002:a05:6214:f05:b0:921:b8cb:b6b with SMTP id 6a1803df08f44-921b8cb0cf7mr228965306d6.51.1796332855756;
+        Thu, 03 Dec 2026 13:20:55 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05628bfsm4542286d6.13.2026.12.03.13.20.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 13:20:55 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] fs/ntfs3: keep the current mount options on remount
+Date: Thu,  3 Dec 2026 13:20:49 -0800
+Message-Id: <20261203212049.31360-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,71 +97,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203212054.2957430-1-jthoughton@google.com>
-Subject: [PATCH v2 0/4] KVM: Don't let dirty ring resets pass dirty_index
-From: James Houghton <jthoughton@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Fix a userspace-triggerable WARN in kvm_dirty_ring_push() reported by
-syzbot[1], and tidy up the memory ordering and annotations around the
-dirty ring indices while in the area.
+ntfs_init_fs_context() fills every new context with the default
+options, and ntfs_fs_reconfigure() installs them as they are.  So a
+remount that does not repeat uid=, gid=, umask= and the other options
+resets them, and files that the masks protected become readable by
+everyone:
 
-Patch 1 is the fix. The dirty ring is mapped writable into userspace, so
-userspace can set KVM_DIRTY_GFN_F_RESET on entries that KVM never pushed.
-KVM_RESET_DIRTY_RINGS then advances reset_index past dirty_index, the u32
-math in kvm_dirty_ring_used() underflows, and the next push hits
-WARN_ON_ONCE(kvm_dirty_ring_full(ring)). Stop resetting entries once
-reset_index catches up to dirty_index, and bump dirty_index before
-publishing the DIRTY flag, so that a VMM that reaps the ring while the
-vCPU is running never has a legitimately harvested entry skipped.
+  # mount -t ntfs3 -o umask=077 /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,relatime,uid=0,gid=0,dmask=0077,fmask=0077,iocharset=utf8,prealloc,ads
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,noatime,uid=0,gid=0,iocharset=utf8,prealloc,ads
 
-Patch 2 converts the DIRTY side of the flags handshake with userspace to
-smp_store_release(), to match the acquire/release semantics already used
-for the RESET side. No functional change intended.
+With an iocharset other than the default, the same remount fails with
+EINVAL.  mount(8) hides both when it is given the mount point only,
+because it then passes the current options again.  The emergency
+remount (sysrq u) passes no options: it resets them as well, and with
+such an iocharset it triggers the "forced remount of a ntfs3 fs
+returned -22" warning in reconfigure_super().
 
-Patch 3 is optional. It marks the remaining concurrent accesses to the
-ring indices: WRITE_ONCE() for reset_index, which the vCPU reads with
-READ_ONCE(), and READ_ONCE() for the reads of the other task's index in
-the kvm_dirty_ring_push and kvm_dirty_ring_reset tracepoints. I'm not
-aware of any KCSAN reports or miscompiles, so this mostly documents the
-concurrency and ensures the compiler can't tear or refetch the accesses.
-Feel free to drop it if that is appropriate.
+For a remount, start from the options in use.  The iocharset cannot be
+changed by a remount, so take over its name in ntfs_fs_reconfigure()
+when the remount does not give one.
 
-Patch 4 adds a regression test for patch 1 to dirty_log_test. It fails
-without patch 1 (KVM resets two entries it never pushed), and passes with
-the series applied, including with a minimally sized ring so that the
-vCPU repeatedly exits with KVM_EXIT_DIRTY_RING_FULL while the ring is
-being reaped.
+Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+Tested in QEMU (KASAN, lockdep) with mount(2), mount(8) from util-linux 2.38.1, fspick()/fsconfig() and sysrq u, and with 900 remounts during path lookups. Options without a "no" form (discard, nocase, ...) now stay set over a remount.
+Found and written with the help of an AI coding assistant.
 
-v2:
- - Rebase onto v7.4-rc5.
- - Selftest: clear the bogus RESET flags after verifying that KVM doesn't
-   reset them, so that they can't race with KVM pushing to the entries
-   while the ring is being reaped[2].
+ fs/ntfs3/super.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-v1: https://lore.kernel.org/kvm/20261117212913.3634487-1-jthoughton@google.com
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 29aabdc8a801..2203703ebf1c 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -483,6 +483,11 @@ static int ntfs_fs_reconfigure(struct fs_context *fc)
+ 		return -EINVAL;
+ 	}
+ 
++	if (!new_opts->nls_name && sbi->options->nls_name) {
++		new_opts->nls_name = kstrdup(sbi->options->nls_name, GFP_KERNEL);
++		if (!new_opts->nls_name)
++			return -ENOMEM;
++	}
+ 	new_opts->nls = ntfs_load_nls(new_opts->nls_name);
+ 	if (IS_ERR(new_opts->nls)) {
+ 		new_opts->nls = NULL;
+@@ -1957,8 +1962,14 @@ static int ntfs_init_fs_context(struct fs_context *fc)
+ 	fc->sb_flags |= SB_POSIXACL;
+ #endif
+ 
+-	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
++		rcu_read_lock();
++		*opts = *READ_ONCE(ntfs_sb(fc->root->d_sb)->options);
++		rcu_read_unlock();
++		opts->nls_name = NULL;
++		opts->nls = NULL;
+ 		goto ok;
++	}
+ 
+ 	sbi = kzalloc_obj(struct ntfs_sb_info, GFP_NOFS);
+ 	if (!sbi)
 
-[1] https://lore.kernel.org/kvm/6afbad4d.f3cfa7c9.844a4.0002.GAE@google.com
-[2] https://lore.kernel.org/kvm/sashiko-outbox-219706@kernel.org
-
-James Houghton (4):
-  KVM: Don't reset dirty ring entries that KVM hasn't pushed
-  KVM: Use smp_store_release() to mark dirty ring entries as dirtied
-  KVM: Annotate concurrent accesses to dirty ring indices
-  KVM: selftests: Verify KVM doesn't reset unused dirty ring entries
-
- include/trace/events/kvm.h                   |  4 ++--
- tools/testing/selftests/kvm/dirty_log_test.c | 25 ++++++++++++++++++++
- virt/kvm/dirty_ring.c                        | 23 +++++++++++++-----
- 3 files changed, 44 insertions(+), 8 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.39.3 (Apple Git-146)
 
