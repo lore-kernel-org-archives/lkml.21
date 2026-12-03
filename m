@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298747;
-	b=HJf0wu4j661ugaeIBYwZHBL5jU3hzipc31qTPlKqBykPpxgP9FqoWTNj2cjpYhYZMbgd
-	 MV+d2x1Na/C1wP3p/j8AZ35USeHeqreB2GwPuCgDEZ9P3/n2cA7EThqmvsOMAhjfZnLY1
-	 Cc5Du23WHinldFj2saNsgepYEznqNIijXfgwN7HNndoKCykGJDb3fkVYJ0EZyHDVTECv7
-	 c45R9sv0et9cTx5Sko2RZVadpW5qw/ZUQX5DLoYp3ZWZEkVAJq9cqosG4AxCJOJMe6yak
-	 i1OtKInD166QDbTAIGsmraQu1RL5t1HqqR7DGTGtIL92koIO68w9LlNYEFezeH4+7cg==
+	t=1796298753;
+	b=US5F6HSNQXVlM+Cj1Gqha+jl2ZcDjVPLfeDTdgSeNErodtuZEwGOMzSAFjWiMNd35loI
+	 dLVxYVRAKpZbBd3rCFgokszmTTt/isRLGh3c05D2fznubhQPzwN821acJqFbqJMk+G5gu
+	 Kpat/xoMDiNSR1fLf4dw31CH2PaGGFXchHq8VOtBvUuPL1ZGRuZj/unl/TFYMUKj1CJ3j
+	 kxm7nANNXzokmvV6t6rn0szj1FpkT/SdY3/fOM2XLBds0SX4dGx4cwGB8ke/JeMbcodYL
+	 6huAhuwKqmRPtrE3QpcpquBlOmPgAFETbEpgop4e/FhQv1mpO6ioybtTcbugyPVRJmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298747;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eyKnrh0kyPzh09md+KD27/2C2it6a4e7hct4PSKbStM=;
-	b=oMIV6ZvnOx9PkOy6SH/zogY6x5+POu6jB8HeQliAkZjYFiYBIHkrXZUFSL3ytdD1yYqd
-	 OLNVHTOsgErtgI2pKET0BAtWXv/3r3nMpHa6J0J0fzZMq28JeEFwylRjP/f04kKOMhhRe
-	 W4NdowVahMJq4xZQTfQBEF5qV50nkNOK+YLtgCC5Mt0yGQ4/CteboE9iPj72vfvZCRtpm
-	 5JGFBF55X05FCOzr6kytuM+WKACrFBQ4bhgbajBA9QOU4v0PAZYmkWq0swtHyyHgLPpxu
-	 PTU6cVyi2fFo72A3jvFDfZDHQ4uT3Rxv52gGf4bsfMf7XB+2MIzqwO/hJ8p/C0GMqfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298753;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=MFN2SCsumErwF3AXi09GsNszvCHDbEmlLQ1dbEy6Png=;
+	b=MAcFjJ/qgc4aZvofOnAwum3PyW1jF9Zy/yNRlNbMxNlO5jGOSnHlTJgEyrJBUNujnAL9
+	 ++GiD/J+JBbgwXqJ1CVyvyu6aMxG4eQvT+WlAtSUXXewPuR8l6C+YmvtPNi+Hf9+L83S5
+	 rUjTVpacTqONhq60VqMhlAtwLKiimVfzhRd42sk8wZ8HvCeSPo7xBENbpGOrSzeeSsUsc
+	 1xMPQR/JjqHEYolmQk3Bu6NtKl86Y7h/df0eBkHbP9TGNYwUwXU0pfbASDCmF/i+jXJgk
+	 4XFLIYIFCj3oZd+SP9xwMGpRmw0onGWgc2ReTPU8bbhJP+yy3Yt7L3P6siIIIn1ytCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ug1tr58E;
-	arc=none smtp.remote-ip=95.215.58.124
-Received: from mta1.migadu.com (out-124.mta1.migadu.com [95.215.58.124])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DNUPAzzV;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2BD606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2BD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE8F606A322;
+	Thu,  3 Dec 2026 11:52:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE8F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ug1tr58E
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DVszrLujsKWbX3LWrEisICdCCSGc9CgmggSpUdos1m4=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796298745; v=1; x=1796903545;
- b=Ug1tr58ExGm8RfLogVgkf2yYqmKWlstVuJ2oE3pVHnna/Z6y2EPkVzjQO5lNr3tH3yQHTmwX
- x/PaOt29WB1j5aNWcMVHTvGjRp9W7poHET7S0nhP1POsGRYPnUjUmEq0v9f+yutr+0ATjaXQ6QY
- JVit9jFca7/xJai5oeChW060MV7QtlA9kpRLfcKziLZhEHHhYBVu2+8tmLaG+lWX0GY/ANS8fE7
- i/2ZXKz1nozd89Q1yCydfcGlKiVt0L/6oXDMIR5FoOW/oGgu+vDQBje9z3U6i0doLFwIz5qJ6cw
- GJOGotlZ/lTgMenlLhXib2aG3vdL3/SESpmzI+6qR6BXA==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 91443306d5cf5787;
-	Thu, 03 Dec 2026 11:52:25 +0000
-X-Mizu-Trace-ID: 91443306d5cf5787
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 19:52:20 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
- documents
-Message-ID: <axFX9FWlnpyuoXUd@wyuan.org>
-References: <20261123110637.172045-1-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DNUPAzzV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796298753; x=1827834753;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=MFN2SCsumErwF3AXi09GsNszvCHDbEmlLQ1dbEy6Png=;
+  b=DNUPAzzV9rFZqsaOhDiKkjk2RoRBZNWrqgtUPylLFyGJsUsWQfgzOjUQ
+   vxTlB1XjIilp0xNgzB2/VXaglGoDDtC3ac/V1YmZAaWBzxtjhpn58VXOj
+   FKQHLCzeABuvGBm3EgNwyVENdLaK15a2eJ3yatswCt7wzlJkkFvJKlJHt
+   lj9rjUMHL1WfvG7RTcACsvIxAlDMSMhBnnVM4JH7sdUfP2sKBkITZGh/W
+   Mt/sNqzwcmvamhym/br6Bnh02ueuJPCG+oeE//Q7N3EnjmEvMzlk5ywKQ
+   i3CJDSq49zRKM90hqqZfqcaP8Yp4LVuHBvjQLEE5n5MeEaS8j/m2rtkG6
+   A==;
+X-CSE-ConnectionGUID: dvDYizixSeOtXAz78gnWwg==
+X-CSE-MsgGUID: p0PI2mOdT3aBA9agLEId6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5261264"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5261264"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:52:32 -0800
+X-CSE-ConnectionGUID: pa4+eqEgTteaXstmHibjqA==
+X-CSE-MsgGUID: 1pI0s5woTmSle4bR5G6p5A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="15544428"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:52:29 -0800
+Date: Thu, 3 Dec 2026 13:52:27 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] iio: proximity: Add ST STHS34PF80 driver
+Message-ID: <axFX-zLWEgHF5EdS@ashevche-desk.local>
+References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,64 +85,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261123110637.172045-1-chenyou910331@gmail.com>
+In-Reply-To: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Nov 23, 2026 at 07:06:23PM +0800, Chen-Yu Yeh wrote:
-> I previously promised Jon that if no contributors stepped forward
-> within two months, the maintainers would have to produce some results
-> ourselves.
+On Thu, Dec 03, 2026 at 09:50:53AM +0900, Donggeun Yoo wrote:
+> This series adds support for the STMicroelectronics STHS34PF80, an
+> infrared sensor for presence and motion detection.
 > 
-> This series adds zh_TW translations for 13 process/ documents that had
-> no Traditional Chinese version, and moves each one from the TODOList
-> into the toctree of process/index.rst.
+> Patch 1 adds the devicetree binding.
+> Patch 2 adds the IIO driver, which exposes the ambient temperature and
+> the object temperature over I2C.
 > 
-> It is independent of the "resync translations with the English
-> originals" series sent alongside it, and applies on its own.
+> Presence and motion detection, the interrupt, buffered capture and SPI
+> are not supported yet.
 > 
-> Terminology follows the decisions in that series; whole-file
-> terminology unification and the glossary.rst update will follow
-> separately.
-> 
-> The series is based on the docs-next branch of
-> https://github.com/kernel-zh/linux-zh_TW.
-> 
-> Changes in v2:
->  - Drop the seven labels that nothing refers to (Dongliang)
->  - handling-regressions.rst: display the zh_TW path in the :ref:s that
->    point at zh_TW labels, so the text matches where the link goes
->    (Weijie)
->  - maintainer-handbooks.rst: link to the zh_TW development-process.rst
->    instead of the English one
->  - Collect Weijie's Reviewed-by on 01, 03, 04 and 13
-> 
-> v1: https://lore.kernel.org/all/20261106113545.708896-1-chenyou910331@gmail.com/
-> 
-> Chen-Yu Yeh (13):
->   docs/zh_TW: process: add researcher-guidelines.rst translation
->   docs/zh_TW: process: add cve.rst translation
->   docs/zh_TW: process: add applying-patches.rst translation
->   docs/zh_TW: process: add maintainer-pgp-guide.rst translation
->   docs/zh_TW: process: add changes.rst translation
->   docs/zh_TW: process: add handling-regressions.rst translation
->   docs/zh_TW: process: add deprecated.rst translation
->   docs/zh_TW: process: add kernel-docs.rst translation
->   docs/zh_TW: process: add maintainer-handbooks.rst translation
->   docs/zh_TW: process: add contribution-maturity-model.rst translation
->   docs/zh_TW: process: add conclave.rst translation
->   docs/zh_TW: process: add threat-model.rst translation
->   docs/zh_TW: process: add maintainers.rst translation
+> Tested on a Radxa ROCK 5B+.
 
-To avoid excessive noise, I just leave my Review-by for the whole
-series here,
+Why a brand new driver?
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
+-- 
+With Best Regards,
+Andy Shevchenko
 
-And a few comments (nitpicks) later in each patch.
 
-By the way, I'm planning to combine this series with the previous one
-[*] for Jon to bring into 7.4-final, so I will also manually add my
-trailer.
-
-Thanks.
-
-[*] https://lore.kernel.org/all/20261123110637.172045-1-chenyou910331@gmail.com/
