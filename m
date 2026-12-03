@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294033;
-	b=Ot1LI2YTks2EcEJQBf3Ke1D/8nPWD0fMM7Bng84cSC1pNUz29UjkI/2YZJdjAID6Xz8A
-	 5CrRWw6HZRBYFURJ1jqKKrsQkVLpWDuRMEko5rNmcRSJ7gRLMXPPl35ZL/0Zxg+hPRx+S
-	 ajSOCVOxnM0VIlzzvYlPv3BGhe3QxcG6gSeE3I1GT1h4kdtSk7aLudn0GowScjPS3E8Wc
-	 7Da1rSMLUEEaZP02UW3YuiPnC5C/IAFmidlDZ4wPGTXKcLD+fqr5x7xJAG9dja4W5mOl/
-	 Z7CkAAxos+ApsnKkmVJl3J/RskGlzPOqBauOwkCvps3JczVBmQUn62+STK3OEU7PWWw==
+	t=1796294034;
+	b=wwZDusNqN7vnAhzL+6X1MFNXQAF7t5VzUnEmZK5RNEMPSgzs2DZ8ZexuWVVFWJu0OtD/
+	 DxGj3Q2OL9O6wjV5idi8tq+JH72VieUpoHtErIGCNNiE5V8ZVisZgklHlp/iEPA4DP2iI
+	 dVguRer/HVVqKOe64FvN2kEIlHApnxuFDrTvkXxrvLrz7Wdj2jy4BzoYVWIHbtKS2OJjC
+	 Hxfj1X+IS4KZqCU+25fnu7FxW0+9lH3KgotmglJlXSOo5hxDVC22T+1GurQJVfkhH+0KC
+	 B9rJqGkhPv+p40yzeNGgiGl6SqXbfrbX5qRWrNmtPu4Qb+z5Y1kQilLlVGkk5lFhuSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294034;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ike7r5BNIz7xqYW9tnmGUPwdr0jJDUhQgkva/eFr2Ak=;
-	b=stquPzMUMeIUSUkX9iBmtzfemyCS929z5nQ4jDAp64Aj/FXuQUEFlDbN0bPwDDeOv7l9
-	 Zs4SnY/UEhMp5rUmdUhf1m+yNnbo6g34dwvu6AMjc7HJGCQdvoSCEUeLeRKeQpwe0wSwL
-	 wYx/1MKCJjRO22u2DhMEyS8Kfh59669m4/NHbQ3pLvZ0jyrkIz36y8XVv7JF+YKtof9zU
-	 2/aQwmtTPXQqHoHcc4DlWZ1r8JjrleNUqsMgrEsGW2/UPn7Cexx4sJKjVik01OwdRKC5J
-	 nuPB/IKnyqPIy7w1fIx2Vvi5ZG78fbRqV30/Vl9Wt0M7CJFkvwjUrSDcPATmzMVa8Ag==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=dAA1qGr9bWurruTWhfyoXd33kx/cO2aFrd9uxY+r6B0=;
+	b=JfLIWu5Ylyq97GE6iWBEl9k0vACNNHT8fVDMF+3cd5M/0V49q9amfAbr6RK+Z3af8c5l
+	 zZ02paT9cQuPawi6m4dgbbxRcCiswRFE0P7ZE6QLsyVqdIAahEQiAkuZs25xr0bZdZZk2
+	 +AaEqfd8Xsa5ul/aMrvMn/IEgaDZPidSxCX1jq8fxlDRmKhKMzVBoiF3Uh8NF6JnIZkx/
+	 uYpCQRHaXdwwaft8kyFRsW6HR+oHPpyKZu/MIAFuGru+wogrOEyUXTvkgYYE1w9LRBc/o
+	 56hmHR61OVzJiJOr8wG6yk5ewUqpSXRYJB4Cf4fJPZInnQQXxw32Cy0XSGOptTiL1Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ricnLE9j;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XaCuQGsp;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C218606A322;
-	Thu,  3 Dec 2026 10:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C218606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E7D606A33A;
+	Thu,  3 Dec 2026 10:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E7D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ricnLE9j
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374TPV2738638;
-	Thu, 3 Dec 2026 10:33:51 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XaCuQGsp
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374g0J2872425;
+	Thu, 3 Dec 2026 10:33:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=ike7r5BNIz7xqYW9t
-	nmGUPwdr0jJDUhQgkva/eFr2Ak=; b=ricnLE9jRmwxmAr+MR8tCTNicnVdSBtpv
-	oJsIean33bG7LIxIkGoc388hw5hGOXUEZrVu7q5GRAUoehSj1Y5zqnONiw7dSmyK
-	czSYhpui6baJPjSdiVkPWzFyc0mXNvq0xOHoH7VXXVuFiYZIjlMRIfDkTL+fFpAe
-	ODjAwl2z1oAa2LUtbZJI0+XFuhNeE3Usukc3oPynhrxGaCb/yXmeJDGIxpBggsLW
-	eud1al3z/Pf+gJHig1hrhp5QOkwoeuAliFjBo8VeMAqacZKdb+gPfpKf+MW/Lx70
-	+HjCRraJ2um8FYLoyaBHihnm4YjtvQyASgjb5P9n36O7QcEPz67jg==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp66e7n-1
+	:mime-version:references:subject:to; s=pp1; bh=dAA1qGr9bWurruTWh
+	fyoXd33kx/cO2aFrd9uxY+r6B0=; b=XaCuQGsprVxOhKWJJIK1YdV54nizs1Byg
+	nRY2ef2qQoqjQHrj1gaLi3JA7x7Cxza9fQVllI4i4xstxysfiSx1sK3E3zT25uxA
+	camTkn5X6b363XqW26TTs5wUoD1f6IdeCmJtlf8oLyT/EGFVR/9wLFU1VgPvZtx3
+	z1P55RPWecj4x7rA4fk1/nFqAfMfpkXIXxnAm7NpDlyaPQhfNXUOOfKRCNhFhBKn
+	Pnehy+p1ssVIa+QIbOdLMt6MXYYusffVu7ehusUWMFLCTbTUhbCIni8YGphesM/i
+	thRRmOuCBFR3QkOfr8exKpe+zacrBtq6gxmImiowVfokiTA3xG5qA==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf46g1b-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:33:50 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJKik289311;
-	Thu, 3 Dec 2026 10:33:50 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1gc08-1
+	Thu, 03 Dec 2026 10:33:51 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJIG71469317;
+	Thu, 3 Dec 2026 10:33:51 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv7fh4-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
 	Thu, 03 Dec 2026 10:33:50 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXkbc41681348
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXlwT50397672
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 10:33:46 GMT
+	Thu, 3 Dec 2026 10:33:47 GMT
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6B1D82004B;
+	by IMSVA (Postfix) with ESMTP id F34882004D;
 	Thu,  3 Dec 2026 10:33:46 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 41EE82004F;
+	by IMSVA (Postfix) with ESMTP id D513C2005A;
 	Thu,  3 Dec 2026 10:33:46 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
@@ -80,9 +80,9 @@ To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Mike Rapoport <rppt@kernel.org>,
         Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH 01/17] s390/boot: Initialize asce_limit for init_mm properly
-Date: Thu,  3 Dec 2026 11:33:29 +0100
-Message-ID: <20261203103345.1206548-2-hca@linux.ibm.com>
+Subject: [PATCH 05/17] s390/mm: Show write-combining attribute in page table dump
+Date: Thu,  3 Dec 2026 11:33:33 +0100
+Message-ID: <20261203103345.1206548-6-hca@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203103345.1206548-1-hca@linux.ibm.com>
 References: <20261203103345.1206548-1-hca@linux.ibm.com>
@@ -97,64 +97,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: jVqPtqPGav--QoZu8XKOU_bUsBUU6aWT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX6vyU/BPzcUZj
- z5m7QfZ1yXodAG0Mgm3P9VRWoCX5FKixrYal+im3JbEYFz/M9jDTduQOLHR4JuqzzrteddOwg+h
- cgyMp9Rol/9YsYEGhmIJT//I57xHzGo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX5x4KGBAXdnTH
- uyf6L07RQWKQ82TECRjz6EVH0xGp0HKFuTCbFOK0q1P1hvpWjuRSq1Iqg+JXs6XfBoqU81nCe2T
- kK5lTeA1sqP82ih24DE+xBjlZJl/BMd7QwwJl2fC91obbJ6euD0ckZZVQMxTLVAedr88tK6xI2Z
- XR4+2dKvGzdZg9SSHChW52+6KobGMjWZgry14ZYUx9h79nwBhLRJkMI4bW4WQAAR5E8MM1rgKEO
- Wc0bur9irChhEu82PUzb/qM5PpuNjn+fuxRdH1SFQNcui0PHFNezxeT25t/gzjxVTNkgobw+vC5
- J89YwVO0TXHQ94KcF5UcYqqgB08Ej6GGNm8nittZeGiKX31USN7707iowLg7kLaRyA13f1Qnptg
- gm+ODHxiwnnhO2QcXd7ihSATbQXO+TOzbSJFkZuPBAh8ONLGtpzjE9J45t58aw0Rp6F4Gilni3u
- pTMXOFnOqMTf5lkRmDw==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11458f cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX88dyb60UYD6P
+ 4wjL3He5VQvbBktMnmNI5KN3jB//V1Fa+dyFHjygzUMu+KxOZEXUZSCN+zfANz7kjGHWN8CrZDg
+ MxDEoUZaG95aex+mVOfXjRm31B+AAYA=
+X-Proofpoint-ORIG-GUID: YZAEpTfGn7lRSd-i-3SBO5ZEXj4B1p0x
+X-Proofpoint-GUID: YZAEpTfGn7lRSd-i-3SBO5ZEXj4B1p0x
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b11458f cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=U_SMJKujlClj_6FCki8A:9
-X-Proofpoint-ORIG-GUID: jVqPtqPGav--QoZu8XKOU_bUsBUU6aWT
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=_UQm_b-UhG1tG7iwE9cA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX69tGPxJUocbm
+ YnQmj/rH9jb5NIVDp3EPFJda6ULRzh9QwsYjTM1jCTsTXtHPygu6GU5FuYL3s9khMqwvyxnyKc+
+ 5uXSjZwy0E5scYvdHiqTqzLIUk3MHOlpE+hlwtwlbPAr5IkN27xiy+HkB50YywViidYtOwrgl9h
+ hQ473rL/X/HvQ+/ubD4IwX04QmvN4eq5fKJPbpLUnVl1oo5OMYOmG+yRfbbd1khfj8YxrcrlFDV
+ 3Nwxu3vm7pmCLezBYeK3idIGBRdZ6VPMCnyCj9xy+A/0wL0ajRcwy1Bm8U2e/LGIgr0qfiVkETg
+ VRHBoiWK+ZPz9KG5R5ngAwzXXx0XkSt5vBHn2IvvyoekXjm6ZhKKRpfEfkdUYh0X9OxI2pKfQnP
+ t6s5AU4igm0Dwl5Ksbn4qPJ7Xe/Qx+Xahf6p8yFcANPYVn6etVUEFpC2HmnlTCJ89z72dtGTLYv
+ JOCGZiiPZL4kjYzN/dQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030040
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030040
 
-asce_limit of init_mm is always zero instead of reflecting the
-address space size.
+Print "WC" for mappings with the MIO write-back bit set, so they are no
+longer merged with otherwise identical non-WC mappings.
 
-The mm_pxd_folded() helpers used in pxd_free() require a proper
-asce_limit to work correctly. With asce_limit of init_mm being
-zero the pxd_free() functions never free page tables, since
-mm_pxd_folded(&init_mm) evaluates to true.
-
-As of now there are only a few corner cases where this matters,
-e.g. during concurrent vmalloc allocation races or KASAN shadow
-unmapping, leading to memory leaks.
-
-Fix this and initialize asce_limit of init_mm.
-
-Fixes: 2416cefc504b ("s390/mm: add mm_pxd_folded() checks to pxd_free()")
+Tested-by: Niklas Schnelle <schnelle@linux.ibm.com>
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/s390/boot/vmem.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/s390/mm/dump_pagetables.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/arch/s390/boot/vmem.c b/arch/s390/boot/vmem.c
-index ff6d58a476ba..3111a96e68e9 100644
---- a/arch/s390/boot/vmem.c
-+++ b/arch/s390/boot/vmem.c
-@@ -554,5 +554,6 @@ void setup_vmem(unsigned long kernel_start, unsigned long kernel_end, unsigned l
- 	local_ctl_load(13, &get_lowcore()->kernel_asce);
+diff --git a/arch/s390/mm/dump_pagetables.c b/arch/s390/mm/dump_pagetables.c
+index 7533dc22e0e9..21eb1243c9d2 100644
+--- a/arch/s390/mm/dump_pagetables.c
++++ b/arch/s390/mm/dump_pagetables.c
+@@ -31,7 +31,7 @@ struct pg_state {
+ 	struct ptdump_state ptdump;
+ 	struct seq_file *seq;
+ 	int level;
+-	unsigned int current_prot;
++	unsigned long current_prot;
+ 	bool check_wx;
+ 	unsigned long wx_pages;
+ 	unsigned long start_address;
+@@ -54,7 +54,7 @@ struct pg_state {
+ 		seq_puts(__m, fmt);		\
+ })
  
- 	init_mm.context.asce = get_lowcore()->kernel_asce.val;
-+	init_mm.context.asce_limit = asce_limit;
- 	init_mm.pgd = init_mm_pgd;
+-static void print_prot(struct seq_file *m, unsigned int pr, int level)
++static void print_prot(struct seq_file *m, unsigned long pr, int level)
+ {
+ 	static const char * const level_name[] =
+ 		{ "ASCE", "PGD", "PUD", "PMD", "PTE" };
+@@ -65,7 +65,10 @@ static void print_prot(struct seq_file *m, unsigned int pr, int level)
+ 		return;
+ 	}
+ 	pt_dump_seq_puts(m, (pr & _PAGE_PROTECT) ? "RO " : "RW ");
+-	pt_dump_seq_puts(m, (pr & _PAGE_NOEXEC) ? "NX\n" : "X\n");
++	pt_dump_seq_puts(m, (pr & _PAGE_NOEXEC) ? "NX" : "X");
++	if (pr & mio_wb_bit_mask)
++		pt_dump_seq_puts(m, " WC");
++	pt_dump_seq_puts(m, "\n");
  }
+ 
+ static void note_prot_wx(struct pg_state *st, unsigned long addr)
+@@ -92,7 +95,7 @@ static void note_prot_wx(struct pg_state *st, unsigned long addr)
+ 	st->wx_pages += (addr - st->start_address) / PAGE_SIZE;
+ }
+ 
+-static void note_page_update_state(struct pg_state *st, unsigned long addr, unsigned int prot, int level)
++static void note_page_update_state(struct pg_state *st, unsigned long addr, unsigned long prot, int level)
+ {
+ 	struct seq_file *m = st->seq;
+ 
+@@ -114,11 +117,11 @@ static void note_page(struct ptdump_state *pt_st, unsigned long addr, int level,
+ 	unsigned long delta;
+ 	struct pg_state *st;
+ 	struct seq_file *m;
+-	unsigned int prot;
++	unsigned long prot;
+ 
+ 	st = container_of(pt_st, struct pg_state, ptdump);
+ 	m = st->seq;
+-	prot = val & (_PAGE_PROTECT | _PAGE_NOEXEC);
++	prot = val & (_PAGE_PROTECT | _PAGE_NOEXEC | mio_wb_bit_mask);
+ 	if (level == 4 && (val & _PAGE_INVALID))
+ 		prot = _PAGE_INVALID;
+ 	/* For pmd_none() & friends val gets passed as zero. */
 -- 
 2.53.0
 
