@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325254;
-	b=0UOy5X/UKEOSw+g3VBa98h9aXnhbASVwhjIF0WLZEx3a5eEsQuUmbM1M30mJoidLXIsh
-	 WNTitaJ4Gi7KpOBbgHwZ6uVe27tlmoIav+kbDoE2W0pTg2qPwmCqUS4JHuOr9bhcb+a5+
-	 Oh3o3MG4HPSwGfYzYrgEdcmVxf620J4EZza4I3t6rVg7QN8ojvcth4ZKGP7OQh2wp4GyB
-	 1R6+rPYBxsV8lQi9wPvSRtncBw9Kg4WoADedmTPXstw/tFbQidc/FHp6nK7GDFM0pwAGd
-	 /diy15uH+wDF3R1M1Mdd6nbwmktvU2gd0gkuVj6lPWB8nbluQjm7byHDRlDxS3RvHMQ==
+	t=1796325279;
+	b=XihMgL4D3Il0wwdG1UlIziRStCgQfV1bjxyg4utuZs6GnJ0/rgLX23WOAQ9bpEN+I2Kx
+	 rIg2NJezlfN0HyKQHsHVv6PsJvzIFkY7o8HlsCZfnVwHCjsG7GafZy/63NfJcObQp15T4
+	 G7/JQqt5uqFti3xbS3AI8a2RUXknV5v/t2MNDH5FBp2CgHoqdKTnlP5Gf5SvnkVIuOjHh
+	 /PGXImf3TW6GJWNA5tnjaQLnwvGpBGjHgswzYevMuwG8hcVyYIauPu9P7QGZzOQG5K8ym
+	 7OPsfXnly8YFYMds0Suc9miBfZn9wC9JF+EPBOkUTtsXLSmTX6blj4zE7cGgad6PPQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325254;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325279;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
-	b=OudbKsRNpZDP5eWvYiE8Qq91AnKdCfS/z49uDl8K6yFt8EM0L5Yzmg7jGWMQKdnqLc7F
-	 r9HMR7dkXBHj3mKceHONeVlr2SZsG3gcJgajmeTyEIeMW2tE3+IH4NG4vhfpdJJ9dmxLQ
-	 y33Ywf5rn/2xhHgQycA+Vq+AA8kcvPRmwsgzaMPTv1rPUURiHbDAebNHfyqdTrDLV4koI
-	 ok4dFI6xcDZ8YozuOOEcy+InJRcJ23USS4WNHcH7woj3pxxb3kO13qtXmrTprBJDCQThU
-	 3qSNUDcabA82L4Tm6o2ljERS49wvlSD7WxLMMYSjPZ8Xf5FRmD2H8K59Eh0YPpwWxwQ==
+	bh=Lnd7QN9Zj3RDSO6mbT+egxzU8QOdkAeG65Ic2mFO40Q=;
+	b=A9IOo5LxWPEXD5NGUhwCOIMU4EaQwaNBF7web8doIzSRObZQIKN50iFJu/kc77fgWONU
+	 S2u2WQiEjchXiWNdSLab1gWG3MBVXdRgbQvWuAwtXBvCoE6kZnAOP8wMgkGfgPxKAxAZa
+	 QOQYO4DpYA8myJ9w4tgVfjJcDYdcQI/JoQz3j0MDwqNlbyulUWsteVQSdPegoai8zXjtZ
+	 UaR2Vmg9yUCCClT42v/EWpD8WRRsrDcFAJ59nuiv0ABQwNMuFT6qGJ4NY8I1oLx1LwNBU
+	 ctOPn5YNXoVzDHcQaMTNI0wGYJDU7V/tnE0AhZv2KYh51XGdawLUNo+W2wTaQTlGDrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=nura.eco;
+	spf=pass smtp.mailfrom=nura.eco;
+	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=2ttw2bYk;
+	arc=none smtp.remote-ip=95.215.58.106
+Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0BF606A32D;
-	Thu,  3 Dec 2026 19:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D3A606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D3A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1901F000C2;
-	Thu,  3 Dec 2026 19:14:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325254;
-	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mMFQyhvJrD1rqUiNPYOr5o6pcozHjgl216hHWsdCWVrYdD0+y7LXc9WiHbbah1Tm3
-	 ieSKPhx4dGCHHZLS0unWxpTGK8NmrTnTKIN/gOKx/7z1XELXmXZCJ2R1GpJ+0R+gU7
-	 qyIhIg8IV0gEjQhC1dzWyLk3cq3YXyoBR86R3C0s7SF98AQiOILWaYkZfBF5DHo9jb
-	 oVvkDVWslkjape9rO6ybDgvb7HYyPIcPFuJPLi0NaO+MqI9I1MZ+RXLVHvP45zAjdc
-	 aV2oM3uc12ClQoDLR0jzesdRYGmw7UcYNpScnc3U443Tp/xMhrXWu5y5Q5tACL9y0D
-	 SjPU9VYt3FJoA==
-Message-ID: <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
-Date: Thu, 3 Dec 2026 20:14:07 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=2ttw2bYk
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Tzj2xtrnv28lfalKR5Hx4OCow1sObGbZO4/IXDJxyic=;
+ c=simple/simple; d=nura.eco;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796325277; v=1; x=1796930077;
+ b=2ttw2bYkiXoab2+Geuv9CZ/GVfdMRQODasrr5mtQpQqLqBT5WZ4RzCU7al7wvOrJWfW7OhVa
+ T9tFOZPAFju5ZMilJJy9uqBZbUjrPUstAQhCp8yeMPGI5wBVeFIZHxdTG0XY4+Wn5/jItAaInhS
+ 4SdgYiJ/IYkuZD/pMvx8hVirMMdFKMCvNLSdo7+RAG4uT+lkkzM821EBbLs3Wr08a2bu7BePjYF
+ dzA8ljzkuF1EkavgMWlD07lh8ZQlGTBvg7ZvwI2w1wENzMpixFLVShXG5uACx857I6aa+CWS7Qu
+ Gz8HI0Fasbmhhv8YPx4iDTQ3PzcWkWlkWM4WEHhBssskA==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 94b73e415c8ae733;
+	Thu, 03 Dec 2026 19:14:36 +0000
+X-Mizu-Trace-ID: 94b73e415c8ae733
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5be5999b-5410-4713-a16e-d507a43d0297@nura.eco>
+Date: Thu, 3 Dec 2026 12:14:33 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,111 +61,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-To: Vladimir Oltean <vladimir.oltean@nxp.com>,
- Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>,
- Camelia Alexandra Groza <camelia.groza@nxp.com>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- lkml <linux-kernel@vger.kernel.org>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
+To: Lee Jones <lee@kernel.org>, sajattack@postmarketos.org
+Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Nikita Travkin <nikitos.tr@gmail.com>,
+ Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Nikita Travkin <nikita@trvn.ru>,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
+ ~postmarketos/upstreaming@lists.sr.ht
+References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
+ <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+ <179622740097.84330.8400831410006108725@kernel.org>
+Content-Language: en-US
+From: Paul Sajna <sajattack@nura.eco>
+In-Reply-To: <179622740097.84330.8400831410006108725@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
+On 12/2/26 9:50 AM, Lee Jones wrote:
+> Why is this being written unconditionally when 'chip->enabled' is false?
+> Since aw2013_probe() just reset the chip and leaves it disabled, won't
+> the first aw2013_chip_enable() call (for instance when a default trigger
+> activates during devm_led_classdev_register_ext()) reset the chip again
+> and overwrite this register via aw2013_chip_init() anyway?
 
-Le 03/12/2026 à 18:01, Vladimir Oltean a écrit :
-> Hi Anthony,
-> 
-> On Thu, Dec 03, 2026 at 06:41:07PM +0200, Madalin Bucur wrote:
->>> -----Original Message-----
->>> From: Anthony Pighin <anthony.pighin@nokia.com>
->> <snip>
->>> Subject: [PATCH] soc: fsl: qbman: flush the private memory before enabling
->>> QMan and BMan
->>>
->>> QMan and BMan do not snoop the CPU caches when accessing their private
->>> memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
->>> describes
->>> these as non-coherent regions owned by QMan and BMan, and says that
->>> BMan
->>> starts writing its free list as soon as FBPR_AR[SIZE] is set.
->>>
->>> On arm64 the driver never cleans the FBPR area from the CPU caches, so
->>> stale dirty lines remain there. A line written back after BMan has
->>> stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
->>> zero-address buffers and loses the link to the next one, truncating the
->>> pool. A frame received into such a buffer crashes the DPAA Ethernet
->>> driver (x4 is phys_to_virt(0)):
->>>
->>>    Unable to handle kernel paging request at virtual address ffff4bcd800000f8
->>>    Internal error: Oops: 96000005 [#1] PREEMPT SMP
->>>    pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
->>>    lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
->>>    x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
->>>    Call trace:
->>>     rx_default_dqrr+0x30c/0x530 [fsl_dpa]
->>>     __poll_portal_fast+0x190/0x1b0
->>>     qman_p_poll_dqrr+0x1c/0x30
->>>     dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
->>>    PHYS_OFFSET: 0xffffb43280000000
->>>
->>> Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
->>> setup")
->>> started zeroing FQD and PFDR through a cacheable mapping and flushed it
->>> because QMan's accesses are non-coherent, but only on PPC. On arm64,
->>> memunmap() leaves the dirty lines in place, so QMan is also exposed.
->>>
->>> This was reproduced on an LS1043A by dirtying a line over a record that
->>> BMan had just written, letting it be written back and acquiring the
->>> buffers again. Groups of eight zero-address buffers came back and the
->>> pool chain was cut short.
->>>
->>> Clean and invalidate the private memory to the point of coherency before
->>> handing it to QMan or BMan, on arm64 as well as PPC.
->>>
->>> Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
->>> ARM")
->>> Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
->>> setup")
-
-
->>> +/*
->>> + * QMan and BMan access their private memory without snooping the CPU
->>> + * caches, so no line of it may be held in a cache once the hardware is
->>> + * given the region.
->>> + */
->>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
->>> +{
->>> +#if defined(CONFIG_PPC)
->>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
->>> +#elif defined(CONFIG_ARM64)
->>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
-> 
-> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
-> is what we need, not necessarily invalidate (there are no subsequent reads).
-> 
-> Note that we already have this distinction in the existing dpaa_flush()
-> and dpaa_invalidate() macros. These are only implemented for PPC, however.
-> I am not requesting you to reuse these macros on arm64, because that
-> would create a larger change than the minimal fix for the issue.
-> But once cache maintenance operations are also implemented on arm64,
-> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
-> dpaa_invalidate(). And while on PPC they map to the same primitives
-> (hence the latter being mapped to the former), on arm64 they don't.
-
-On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range() 
-instead ?
-
-Christophe
+I'll put the if-statement back in the next rev, and make sure all is good. Thanks.
+-- 
+Hal: They're going for the kernel!
+Margo: Colonel Who?
 
