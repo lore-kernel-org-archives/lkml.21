@@ -1,115 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339848;
-	b=4JgwWG0Mxa9EjTLCoFN8GWbl+iSEz7lDhsguEg/Ka+6C3cpMkG7kw9FJfRRR4i6Io/mF
-	 utz9G+KxJBd11fhPUDrm7RUJuMB3TWZpNONcYuA8B939XciIwMI52snJagePwNPDkWrsf
-	 NhEfytRj49bh1eA0qWXClSjvylFVWrTbdbGIORTh+NgOVBsgJgUMI2ZIJymoqrkCfuigJ
-	 zvkyAgE/nKiTRHm9/HK9siimBAaqqiex1mp3IeC3KtqlqyTpg4SXhuA+MqWErGL7uZRRx
-	 Cd/+irIoc9Q9laMsUgQPwVL3ruVZqKC4iEvQrC8PCLeRQ5kTJjaU1icud1SopyetpDA==
+	t=1796339894;
+	b=c2J/a0BNkFT229br0jDoBNYjmmoWLbCW+WT8GDPqdC28+Mv95PWE1EhLuFNMrBSXEvcb
+	 cgDBQw/uTMlsPqJgGJguZO8+P743sdRsZDybSPNH6iWLrn3MKxHYMB7qd6NfUzXUJpEid
+	 1nzzp0QFfvAlaE8d/kR/JvESXi5FN+wlOClTfTIWnpv9N7MQs2bsXNvr4b+ODa5X9kjtl
+	 k6vC+tHTlm+SbqIlT9xaw+cgMwGES5QoTjSapPT6YGGLX8Nq86OJX7oXa7kWs0NeF6ARs
+	 UOxNkUUYS8FvQVC2/oh8eDpRiuzDkg/JlhF2faQeAqDl2rTqYDldj6ldT4SHm5sgnUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339848;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NVrrWDXjuVmtSKs2Uy/3447ISGTe+jNwYV5/PIddAoY=;
-	b=T5A2qOI07Mws7+j9bUzdN93+FlCymYlv2a+CjHDq56JaHQtyuqG3SnZZkyyMq8xqAJ2w
-	 6YWVkFNRndo3xftwjzduBmoHtv3tsrQ7OGxZvQ+OFrt/sxpkJHzhE82YWRQO3wAX3+lbv
-	 37AKY1VlxN4rfHKT7DjZsVes8MypK1GsU+E6FUTuCrSKDY0S3/dPj0/lTwjLE1tXoKdbM
-	 AIazUo2Viyh35L5EW/MKHCvJhkDHIrmP8wiWbLv8rVEez0FKPggNzO1yJfKmGq27u6P+o
-	 dyfLNDrj+lgTo/OeFDLUmGTRK1Z7CCPklZ/YAkjVXSgdjWIrd17gyCZmoEBr64Au1AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339894;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y4OC6cYDLYgxcMUEoG4b+8CkrnkWDk54pL6IXgxlYfw=;
+	b=qaUG9XCy9AB3qxRAoYJypIaOuVI1dwksI6b+SlUTixANJzdcsLwT1yLM5Hxqx3126wCC
+	 OhKMRbYkJj8mpvumGVYuFzvb5fPTFvWR5VUXXRTTWWsdDGw1yPOq+YQ7tKqvjRWTOW46N
+	 i9LTXyV2bwUFq7+1gDHXT98t0de0TGbug+6evkre/WEVwjqenYnQAnglM6Afm8OMLQ1hq
+	 FBzBaXunm2kSbIy3UQT4kqtj0sDX4rJ8r5to5XB6+nY3I6sqJ+WqeS6KHyFQ19XLvCIel
+	 WDR4I6bABxj3oycxcVurrUkWMA6at6gH69wLq6ZSvVZNeZjcB8VBtm8PxVUkclwtoUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bsbernd.com;
-	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=VyVqaUhl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zjlhXWlT;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JFBgzpFo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P0knb27z;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C25A606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:17:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C25A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9A6606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=VyVqaUhl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zjlhXWlT
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 52049EC017A
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:17:26 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 18:17:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796339846;
-	 x=1796426246; bh=NVrrWDXjuVmtSKs2Uy/3447ISGTe+jNwYV5/PIddAoY=; b=
-	VyVqaUhllSzkMHBsH0GfewzUrp0beL2PHtqN3PY3xUwp70CKQ+WO2Th0Ja/dUbRa
-	TEwHqDdTmjKJHZm8e6R61Mq/lFdxaOW40XP3xH0KV8xXASCFxhCnx7epT0HhnyzE
-	El+s9qUnRp5Ibrg+OSo61Q4CLNYfhY8pFu9rCouWTgJ/CXBaRiMKisac6ydqDnBV
-	1m0zAWHanHPj6eRyqQB3RTaqWZgqS64VlP1oo/AtMm4kAOSwqgx3GPHPDSO4Hgjl
-	ar1gN7k9ufeLItqAJdTiVzPCHXmvSYGx44dYPH4Lmmjl+VlWs92Fi2k8/fpw/qiv
-	JdhP3p4ZOiSnFq9yefQyPg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796339846; x=
-	1796426246; bh=NVrrWDXjuVmtSKs2Uy/3447ISGTe+jNwYV5/PIddAoY=; b=z
-	jlhXWlTCVbB+bSHU2Izm3j7KGrxXBt6N53oQydr/ub1q8l01SD3sMPLATKmYCKWB
-	rlZi6p/xTKWGiNm8LgBcVk18dk81ZhvuBv0KLT3jzE1IH59k05YrnOkgx4FG/Szq
-	ahDjBZzK5CCzXZAxrNNlpr97N8RjyADwkxnrcb+2JGtF/7mH7KoPqGXuK79axrLB
-	clgcGLArOZk+tBoXaucw99udAokGPzg7NdTAFoiZD2Rk/czAj9KiqY3ZdGTDg6sm
-	26ozQfmlI0yTHzEPE5allXQTpBbTzgdyDV6DvzQGbIfSLRBH4325sLtEBK+FMI2m
-	tSJ8LFL2ajkaiE113EYZQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796339846; d=bsbernd.com;
-	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:jg0/FjR8X5Z5r7n3aCDw9bex7oU6oTQgouMo2kUdfCW+WA2
-	9QyBzYObrqEjxUjC2aebtTIdytXpJGbcl8/1FwdYQdDVzPJFjUnQRTBJo5kR2n9L
-	HZX6AqlKgIHkYVuKrsmsJ2wAaVUDmP7j3Ifo59GjFua99+IWmOGzZrbLlyuezGQr
-	xiPUysMfTiUqzFWddZhNpKEGXqgn62ZWZg67UBIH6D1/g+PhbG/SkENZCAHtQDG8
-	Uvsvwsee1MhtbylH4iY/UtEyxPxyMaBr5HG3wmoBTMEU66u+g5K/UD9nRpKL5Brp
-	Q1Bf7oNL8ok2MaJo/jeGijN2auHWmoFmJTxbmSA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:a88VT1IRBPBXUCCO5IcsivNOHg73VqEqA56bZjYODv0=:2CRdvojrZEu6H0HqBeiB3gVN6vDEYD8MaCv1hv0IMrs=;
-X-ME-Sender: <xms:hfgRay1sBkRFwze8KH_yrA-JMH1l00BLoYWFECGnD4M7tBBSul8p_g>
-    <xme:hfgRaw7omTgZVXZBr3IkiULAIOjYzXyj6ty_UCvCV72Z3L8k4kslR0am6z3wtNkPc
-    C_vNhpwxJPU2BYisGBr46n5vg7x_Ey2jGwOE39Ql1OaCHNlaYfV>
-X-ME-Received: <xmr:hfgRa2SbPTkP11GCAfvyBWiRWm9sxTXrtE9_daNrdBXSQkyNFsz8dTxZKj8e0IbHU0RJeIlPnZVndznODrRM9iO82Jz4re8b7IPx-kd-sUIZEwCp_g>
-X-ME-Proxy-Cause: dmFkZTFx8hC/Ox7U9wA7dy7EZy6v/A+UaoAj2znHnSLCFL0e685COnAi0HejFsogkCzPr+
-    o+8LtrjJWuFPxI0qp9eAcNZ6UNC8menMJM0cdgiNuGOV9SZHgD7TtDAtegEN8w7W4E9qpl
-    7Jgy7tjTtZ0Pjt9p+0Rxh2pIwx+fGEhn73wvj+z9udSpTav4gNqy21SMHj1Y/bVZtFT6xB
-    8ko6SW0MQAAkfctS+3W1DIHu9nzjbl1MIjxm2D41bivCNJPsqrdlYuZM+R4DPNKyGLTV6b
-    Dsx3HUrdRj0ZgOJnCZdLTQmHRQSTh9aMT4Spv5TSYrb27hK3gxPneqQRgraWVyz3dNWqbS
-    xvispCZ4gwGz8UMCPqDOAZWX3/JBsctG5Rs0n/7r3nUlemsJHZR+2OAOk0GR2fotJukkW5
-    nEAZbniSTicGs1h6ItruxWx0OToggpnHM58b2A9t4Tvocv5OAvh0Le3XSfY43p7Fp3JU1Y
-    B47Fr3B4myJqzLGkm+x8vva4bCNdCE9PAvfuDZDaK2Qvkz2esLouNt1TO88F77Tf6M3ezg
-    GSgN3iZH03yoXRsD1vjqSwMHEs83j1iBI4cqn55wp6FoTtJ4aFie/bqGRfux3E7u3yL2S2
-    NfkZsIXNPUByNNXEZTM0xulzelKoTYg9EQaMDxFAJ40VvClQTJo0IJEV1Rfg
-X-ME-Proxy: <xmx:hfgRa9U-teOOeDOcuuTrW1HPtJj3np3SnxpFfNP3lwieglsXnjvf8g>
-    <xmx:hvgRazG1hbO89c1I7j5n7ndv-ywiC3ot_84tIO9eHwNThPjlEoNmCw>
-    <xmx:hvgRa4f94kKz71EA9985JBMwn0Ya9PcY46N2HFbRcPDoOi8xzcDlqQ>
-    <xmx:hvgRa0pKev5Rjm7Alq1z15Ssgt7QUEXrxG3BkyTKVsojN4FAraRVsw>
-    <xmx:hvgRa13WAHPn1NTY5GMIhBv03f0ejycUJdYek9yXZ6-991ElfsFHVD4G>
-Feedback-ID: i5c2e48a5:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 18:17:24 -0500 (EST)
-Message-ID: <f878a08e-6ea9-45a5-b4aa-618a754268f1@bsbernd.com>
-Date: Fri, 4 Dec 2026 00:17:23 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JFBgzpFo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P0knb27z
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6Fpu1828276
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 23:18:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Y4OC6cYDLYgxcMUEoG4b+8CkrnkWDk54pL6IXgxlYfw=; b=JFBgzpFoARUc5vgL
+	rFOSaDTEoEXp0Ns4Mi90cCtBRTGc8/5WJAbBiT58NQ4vdqMTEwSFx+mQo0M8uuhq
+	V355zDXQm8MX4Obhy5fCjzSlJdHy35kAqar5O0q8DSCsrpyX/aDF7F2oN5S1tuw9
+	54K+ucyeyMKnpOo2Mp+f7xbT/wo7GgTp9HIqX77l9vC+pLDktqB6oY1u84Imjwzd
+	m5/5tdTbSrr0P2nd5l+tW356breDoKv7GsSwroRCd40mlln5c28KQKfj/x3KtE5d
+	VBrx6JUrBIRQs1uT59Bq9lsrVkJ2B9+zPutXSNOX3OlBfdsdPTCwNOL28/XpLacx
+	mR+kjQ==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg1y8kpd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:18:12 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3875074b532so29149eec.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:18:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796339892; x=1796944692; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y4OC6cYDLYgxcMUEoG4b+8CkrnkWDk54pL6IXgxlYfw=;
+        b=P0knb27zoqtK6SkZNY6MnCjpYE8HSizqg6/UYZWMMrz6YodLYWHT/sNAc7w9UMwQy/
+         IaM4lPbmZQ6/ro93GAXP6tTj155h4kdoE4FZ7KEtTvoY7wFxjJdutoS+41v/UzJn388o
+         0vXqXNcWjmA2s+00r2lXyfvzac5sPCGg5pS+C41Y42iry55KPfDMIfk+z2mwcnQ2rqre
+         BjMQvgGP/Zgk3MF5YAnEUwLcXccDK0ylWFtXW0yx2h/DMG65IfJwJySeXXu0ctlXsfUx
+         F0XKsjkqG1nm+CA9uKu4fXeS8jG/5xaC01FxZREpJ4O7uSKmqTE0sim7+XdY1HKW4x2H
+         M5Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796339892; x=1796944692;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y4OC6cYDLYgxcMUEoG4b+8CkrnkWDk54pL6IXgxlYfw=;
+        b=jfTNd2zId39jF//n4M7luaioqkn/TGjeVPn0qHux8VSUehi0DO3yN0cxZRbeWJiDFW
+         7NFC5zOGpw/zmrYqwgmpIhysLCekou8OdnAYxtHzYdi1O61Rzpe9uxc9NPO5XyGzD4jK
+         PBtcADHDUDgvoPmHAg/SQJKec/H6yegTEwW2qIi054sG49u+y5A1UHBRnMx8+q5Rd8TA
+         /NfyzZ0nGgBlsWOVukJgry6Ks7xW7gCfspfcTb4/C3Ygp4J7qGSsP5hxK3DGB9JZrfMo
+         j/Oe3LPmIHSEOdAeJLPPDI5dW1+03BljK5iYM5R+OUWhd8dLpc5ibdS1tX7+rFtMCMSX
+         3LbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEanRpXzIMSt8bpeMtGRCdtincU6Tn+GPTa9d6lJACvbA15wp9pY/oeS++rP0kNL71U1Q31T6Bn1gL387E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Z8uc7HXxs6Q00IbPr/wk0VgN1kYABAVUvZ4s+y5N09ittAelk
+	9mdjqbMrym5suMORUYzEla3SjW1GSCQFM9fzzNyLjiCrUhfkskVq8vwdhqFWMEVIl1uIFhiXgK6
+	iJlkrMVMk5DkhRI8T4D8v6rAKXfHf9dWRkBWit/txdAIiMr3+qNvetbCdyG+TmiOK0vLZTLzFJ+
+	M=
+X-Gm-Gg: AZFdTZd1Jyirez8WsnIjWjOw7nzWrIn0Urw5t9RbxG7nenA5ONqaJuRPPcNWZGnqPy7
+	wG6OddQlVQSJ1aRY1PRLMilPjJZ9ynPjeG0xZkalNZvdpKPGAWbEm7hXYTQE+Iia8CKMoe7tY4Z
+	FswusYSwjgNdbziMyeml8oCqD7E4Nz0RViZ3mArivoc+nSDnPAjKUEL9q1gCG1qDUNj3PDQeAM7
+	/c5+J87QL5TnXVZffUYyCW92aCftHSA3X+eVOvKB2hGEwR2Q6U/LWffbuXub00N8NvxsUpw0r19
+	2YezUcnIPtimJjs2wShGr5Ty2JnvNF6Chwfq3+eZ7zn+twiDMW/SsBGulAf/X+O4ISqCKo6fqfc
+	BpAgmDPJ+XkoZYFwI6TXdx3B6PKebo6k1yxh2sQ471qXKJOcePP1g5+b+mWmu/HSWfGeviaBs5K
+	L4s2Wcq/kveGVdIuX85hLHVOAkD4ArR1TJFw==
+X-Received: by 2002:a05:693c:80c2:b0:384:cea9:a109 with SMTP id 5a478bee46e88-38751e5b7c4mr464934eec.0.1796339891839;
+        Thu, 03 Dec 2026 15:18:11 -0800 (PST)
+X-Received: by 2002:a05:693c:80c2:b0:384:cea9:a109 with SMTP id 5a478bee46e88-38751e5b7c4mr464891eec.0.1796339891053;
+        Thu, 03 Dec 2026 15:18:11 -0800 (PST)
+Received: from [10.110.118.8] (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm1178759eec.18.2026.12.03.15.18.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 15:18:10 -0800 (PST)
+Message-ID: <af3ec137-b153-4e98-8099-1fe1b953779b@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 15:18:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,281 +118,239 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] fuse: io-uring: end the request of a pending send on
- abort
-To: joberdorf@ddn.com, Joanne Koong <joannelkoong@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Pavel Begunkov <asml.silence@gmail.com>,
- Luis Henriques <luis@igalia.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, Bernd Schubert <bschubert@ddn.com>,
- fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-From: Bernd Schubert <bernd@bsbernd.com>
-Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v11 1/5] media: v4l2-core: add new control type
+ V4L2_CTRL_TYPE_S8
+To: Hans Verkuil <hverkuil+cisco@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, kernel test robot <lkp@intel.com>
+References: <20261120-enc_roi_enable-v11-0-c00b95ea1b81@oss.qualcomm.com>
+ <20261120-enc_roi_enable-v11-1-c00b95ea1b81@oss.qualcomm.com>
+ <f5095b89-b5cb-41d9-87d5-3102dd1d270b@kernel.org>
+Content-Language: en-US
+From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+In-Reply-To: <f5095b89-b5cb-41d9-87d5-3102dd1d270b@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5MiBTYWx0ZWRfX/eYoslfj6j46
+ r4YHX8MAEh0lbia+SoFWA825+70TqiXVyIMLCpA6w+3x0S7vi4p0gQECZe5sw8oWi5tFnt7KEKM
+ Q1VPPLLg2F7OnYlSRHwON9PLEg4BNaQ7JF5XoJcFcHmztXzKhy+Ut0DJ+UXvmUeKLqOlmv6yJ5B
+ XFKtJZaVUkiPNbnlGGKV3xOnFDU6lmoVo7Bva7uwDGexhUG01HTA44kTDm1xmJI8Sf87yUB7dZ9
+ 4k8iEWsFB63RVIEB9veSOdYKl0zVQliH8ogheDaSAwpQ3yvS/thYdVNKm9ieq6f5ibMljyPBK97
+ zUsx4u/m2S8X1LAzi1z9A15Y+fPKCyOI3UHxLx2AgvBuGVUaRX4N9KxK/W540gS1+80mZ5VXCvQ
+ Sfh3Q3biLPexKiODMmBan76+y35mF74LUsZGG1BpCMFJRbYB5PgdOb372oC8MyDcrgIrS2nrnJ0
+ DVIt0jdOp/KAjHfh9RQ==
+X-Authority-Analysis: v=2.4 cv=Aql7T+9P c=1 sm=1 tr=0 ts=6b11f8b4 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bwrcSM_aVqJE378hdqEA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: 53SkxXbrPO5K4UZfooLc3G6ORfMeH6BK
+X-Proofpoint-GUID: 53SkxXbrPO5K4UZfooLc3G6ORfMeH6BK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5MiBTYWx0ZWRfX46nCz/9Mv7kS
+ yNNNFpwym56dUqz9dqv1TyQXBY5Fs7D7LltiTvt9C9T55Bfwl/8B3t5VilFhtTbavr2taMKgwFh
+ L9fw8vbBAhD76kX0oL2ZzlTHa29yFwY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 bulkscore=0 priorityscore=1501
+ suspectscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612010000
+ definitions=main-2612030092
 
-Hi Justin,
 
-I will review before Monday. Please note that my DDN mail address still
-works, but likely not for long anymore.
+On 12/3/2026 1:36 AM, Hans Verkuil wrote:
+> On 21/11/2026 00:45, Deepa Guthyappa Madivalara wrote:
+>> Introduce V4L2_CTRL_TYPE_S8 (enum value 0x0103) as a new
+>> control type for signed 8-bit values. Add necessary support in
+>> v4l2_ext_control, v4l2_ctrl_ptr and handling in v4l2-ctrls-core,
+>> v4l2-ctrls-api.
+>>
+>> Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+>> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+> This patch is fine, but you need to add another patch adding a test S8 array control
+> to the vivid driver, just as was done for TYPE_U8. This ensures that we can do
+> regression tests for controls of this type using vivid.
+>
+> Regards,
+>
+> 	Hans
 
+Sure, added in V12.
 
-Thanks,
-Bend
-
-On 12/1/26 17:12, Justin Oberdorf via B4 Relay wrote:
-> From: Justin Oberdorf <joberdorf@ddn.com>
-> 
-> When a request is queued through io-uring and a ring entry is available,
-> fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
-> request to the entry and dispatches the send as task work in the server's
-> task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
-> task work runs, the entry sits on ent_w_req_queue and the request is on no
-> list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
-> into fpq->processing only by fuse_uring_send()).
-> 
-> A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
-> debugger. That is exactly the server the request timeout is there for, and
-> fuse_uring_request_expired() does see the entry (ent_list_request_expired()
-> on ent_w_req_queue) and aborts the connection. But the abort ends nothing
-> for it: fuse_uring_abort_end_requests() ends only fuse_req_queue and
-> fuse_uring_teardown_entries() handles only ent_in_userspace and
-> ent_avail_queue. The caller stays in request_wait_answer() until the server
-> is continued or killed, and fuse_uring_async_stop_queues() logs
-> " ent-req-queue ... state=3" every 50 ms meanwhile. An idle server has
-> every entry available, so this is the common shape of a frozen server, and
-> the request timeout is ineffective for it. With FUSE_HAS_SYNCFS the caller
-> is sync(2): one stopped server pins every host-wide sync in D state. The
-> classic /dev/fuse transport leaves such a request on fiq->pending, which
-> the abort ends.
-> 
-> Reproducer, with libfuse 3.18's example/passthrough_ll (its io-uring
-> queues run in the multi-threaded loop) and the timeout from the sysctl, so
-> no server option is involved:
-> 
->   echo 10 > /proc/sys/fs/fuse/default_request_timeout
->   passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
->   cat /mnt/x/file          # the ring serves
->   kill -STOP $!
->   stat /mnt/x/file         # from another shell
-> 
-> v7.4-rc5: the stat hangs; from 5 s after the abort the kernel logs
-> " ent-req-queue ring=... state=3" every 50 ms; kill -CONT (or -KILL)
-> frees it - 45 s later in the run traced here. ftrace of that run:
-> fuse_uring_queue_fuse_req from stat on CPU 5, fuse_chan_abort from the
-> timeout work 15 s later, and the queue-5 thread's
-> fuse_uring_send_in_task only after SIGCONT. With this patch the stat
-> returns ECONNABORTED 15 s after it was issued (the timeout plus one check
-> period), the server still stopped. Our own server, which negotiates the
-> timeout at INIT, showed the same with sync(2) as the caller.
-> 
-> Fix it in two halves that hand the entry over under the queue lock:
-> 
->  - Entries dispatched to task work get a state of their own,
->    FRRS_FUSE_REQ_PENDING_SEND, set under the queue lock by the two
->    dispatching paths. The synchronous send in
->    fuse_uring_get_next_fuse_req() keeps FRRS_FUSE_REQ: it copies at once in
->    the server's own syscall.
-> 
->  - fuse_uring_abort_end_requests() detaches and ends the requests of every
->    FRRS_FUSE_REQ_PENDING_SEND entry (fuse_dev_end_requests(), as for
->    fuse_req_queue). The entries stay for their task work.
-> 
->  - fuse_uring_send_in_task() takes the queue lock first: on a live queue it
->    claims the entry (state FRRS_FUSE_REQ) and proceeds as before; on a
->    stopped queue, or on cancel, it releases the entry the way the cancel
->    branch did, ending the request only if the abort has not.
-> 
-> ent_list_request_expired() tolerates an entry whose request the abort took
-> (a concurrent fusectl abort can race the timeout check there).
-> 
-> The entry's cmd still completes only when its task work runs, so
-> fuse_uring_wait_stopped_queues() keeps its semantics: killing the stopped
-> server is what releases the ring, as before.
-> 
-> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
-> ---
-> Single patch; the description is in the commit message.
-> ---
->  fs/fuse/dev_uring.c   | 89 ++++++++++++++++++++++++++++++++++++++++++---------
->  fs/fuse/dev_uring_i.h |  6 ++++
->  2 files changed, 80 insertions(+), 15 deletions(-)
-> 
-> diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-> index 460776cd69cd..874ea0c2a561 100644
-> --- a/fs/fuse/dev_uring.c
-> +++ b/fs/fuse/dev_uring.c
-> @@ -194,6 +194,40 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
->  	fuse_dev_end_requests(&req_list);
->  }
->  
-> +/*
-> + * End the requests of entries whose send is still pending as task work in
-> + * the server's task (fuse_uring_dispatch_ent). That task work does not run
-> + * while the server is stopped (SIGSTOP, a frozen cgroup) - exactly the case
-> + * the request timeout aborts the connection for - and nothing else would end
-> + * these requests: they are on no list, only reachable through their entry.
-> + * The entries stay for their task work, which finds the queue stopped and
-> + * releases them (fuse_uring_send_in_task).
-> + */
-> +static void fuse_uring_abort_end_pending_send_requests(struct fuse_ring_queue *queue)
-> +{
-> +	struct fuse_ring_ent *ent;
-> +	struct fuse_req *req;
-> +	LIST_HEAD(req_list);
-> +
-> +	spin_lock(&queue->lock);
-> +	list_for_each_entry(ent, &queue->ent_w_req_queue, list) {
-> +		if (ent->state != FRRS_FUSE_REQ_PENDING_SEND)
-> +			continue;
-> +
-> +		req = ent->fuse_req;
-> +		if (WARN_ON_ONCE(!req))
-> +			continue;
-> +
-> +		ent->fuse_req = NULL;
-> +		/* detached since fuse_uring_add_req_to_ring_ent() */
-> +		list_add_tail(&req->list, &req_list);
-> +	}
-> +	spin_unlock(&queue->lock);
-> +
-> +	/* must not hold queue lock to avoid order issues with fi->lock */
-> +	fuse_dev_end_requests(&req_list);
-> +}
-> +
->  void fuse_uring_abort_end_requests(struct fuse_ring *ring)
->  {
->  	int qid;
-> @@ -213,6 +247,7 @@ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
->  		spin_unlock(&fch->bg_lock);
->  		spin_unlock(&queue->lock);
->  		fuse_uring_abort_end_queue_requests(queue);
-> +		fuse_uring_abort_end_pending_send_requests(queue);
->  	}
->  }
->  
-> @@ -225,7 +260,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
->  	if (!ent)
->  		return false;
->  
-> +	/* NULL once an abort ended the request of a pending send */
->  	req = ent->fuse_req;
-> +	if (!req)
-> +		return false;
->  
->  	return time_is_before_jiffies(req->create_time +
->  				      fch->timeout.req_timeout);
-> @@ -1745,9 +1783,19 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
->  	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
->  	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
->  	struct fuse_ring_queue *queue = ent->queue;
-> +	struct fuse_req *req;
->  	int err;
->  
-> -	if (!tw.cancel) {
-> +	spin_lock(&queue->lock);
-> +	WARN_ON_ONCE(ent->state != FRRS_FUSE_REQ_PENDING_SEND);
-> +	if (!tw.cancel && !queue->stopped) {
-> +		/*
-> +		 * Claim the entry: from here on an abort leaves it and its
-> +		 * request to this path (fuse_uring_abort_end_pending_send_requests).
-> +		 */
-> +		ent->state = FRRS_FUSE_REQ;
-> +		spin_unlock(&queue->lock);
-> +
->  		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
->  		if (err) {
->  			if (!fuse_uring_get_next_fuse_req(ent, queue,
-> @@ -1756,21 +1804,28 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
->  			err = 0;
->  		}
->  		fuse_uring_send(ent, cmd, err, issue_flags);
-> -	} else {
-> -		err = -ECANCELED;
-> -
-> -		spin_lock(&queue->lock);
-> -		list_del_init(&ent->list);
-> -		fuse_uring_recycle_buffer(ent);
-> -		spin_unlock(&queue->lock);
-> -
-> -		io_uring_cmd_done(cmd, err, issue_flags);
-> -
-> -		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
-> -		kfree(ent);
-> -		if (atomic_dec_and_test(&queue->ring->queue_refs))
-> -			wake_up_all(&queue->ring->stop_waitq);
-> +		return;
->  	}
-> +
-> +	/*
-> +	 * The task is dying (cancel) or the connection got aborted before the
-> +	 * send ran: release the entry. The abort may have ended the request
-> +	 * already (fuse_req is NULL then); end it here otherwise.
-> +	 */
-> +	err = tw.cancel ? -ECANCELED : -ENOTCONN;
-> +	req = ent->fuse_req;
-> +	list_del_init(&ent->list);
-> +	fuse_uring_recycle_buffer(ent);
-> +	spin_unlock(&queue->lock);
-> +
-> +	io_uring_cmd_done(cmd, err, issue_flags);
-> +
-> +	if (req)
-> +		fuse_uring_req_end(ent, req, tw.cancel ? err : -ECONNABORTED,
-> +				   issue_flags);
-> +	kfree(ent);
-> +	if (atomic_dec_and_test(&queue->ring->queue_refs))
-> +		wake_up_all(&queue->ring->stop_waitq);
->  }
->  
->  static struct fuse_ring_queue *fuse_uring_task_to_queue(struct fuse_ring *ring)
-> @@ -1831,6 +1886,8 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
->  	}
->  
->  	fuse_uring_add_req_to_ring_ent(ent, req);
-> +	/* sent by the server's task work; an abort before that ends the req */
-> +	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
->  	spin_unlock(&queue->lock);
->  	fuse_uring_dispatch_ent(ent);
->  	return;
-> @@ -1882,6 +1939,8 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
->  				       list);
->  	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
->  		fuse_uring_add_req_to_ring_ent(ent, req);
-> +		/* sent by the server's task work; an abort before that ends the req */
-> +		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
->  		spin_unlock(&queue->lock);
->  		fuse_uring_dispatch_ent(ent);
->  	} else {
-> diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-> index 263d0f8b9714..95c182d5087b 100644
-> --- a/fs/fuse/dev_uring_i.h
-> +++ b/fs/fuse/dev_uring_i.h
-> @@ -28,6 +28,12 @@ enum fuse_ring_req_state {
->  	/* The ring entry got assigned a fuse req */
->  	FRRS_FUSE_REQ,
->  
-> +	/*
-> +	 * The ring entry got assigned a fuse req and the send is pending as
-> +	 * task work in the server's task (fuse_uring_dispatch_ent)
-> +	 */
-> +	FRRS_FUSE_REQ_PENDING_SEND,
-> +
->  	/* The ring entry is in or on the way to user space */
->  	FRRS_USERSPACE,
->  
-> 
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
-> 
-> Best regards,
-> --  
-> Justin Oberdorf <joberdorf@ddn.com>
-> 
-> 
-
+>> ---
+>>   .../userspace-api/media/v4l/videodev2.h.rst.exceptions   |  1 +
+>>   .../userspace-api/media/v4l/vidioc-g-ext-ctrls.rst       |  4 ++++
+>>   .../userspace-api/media/v4l/vidioc-queryctrl.rst         |  6 ++++++
+>>   drivers/media/v4l2-core/v4l2-ctrls-api.c                 |  1 +
+>>   drivers/media/v4l2-core/v4l2-ctrls-core.c                | 16 ++++++++++++++++
+>>   include/media/v4l2-ctrls.h                               |  2 ++
+>>   include/uapi/linux/videodev2.h                           |  2 ++
+>>   7 files changed, 32 insertions(+)
+>>
+>> diff --git a/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions b/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
+>> index 6182b4e2d2ee002c0d3562e1cc3bc2fd9c4286d6..b036ed3ec2f0744175cad1cbc4e73fe828e0c955 100644
+>> --- a/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
+>> +++ b/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
+>> @@ -141,6 +141,7 @@ replace symbol V4L2_CTRL_TYPE_STRING :c:type:`V4L.v4l2_ctrl_type`
+>>   replace symbol V4L2_CTRL_TYPE_U16 :c:type:`V4L.v4l2_ctrl_type`
+>>   replace symbol V4L2_CTRL_TYPE_U32 :c:type:`V4L.v4l2_ctrl_type`
+>>   replace symbol V4L2_CTRL_TYPE_U8 :c:type:`V4L.v4l2_ctrl_type`
+>> +replace symbol V4L2_CTRL_TYPE_S8 :c:type:`V4L.v4l2_ctrl_type`
+>>   replace symbol V4L2_CTRL_TYPE_MPEG2_SEQUENCE :c:type:`V4L.v4l2_ctrl_type`
+>>   replace symbol V4L2_CTRL_TYPE_MPEG2_PICTURE :c:type:`V4L.v4l2_ctrl_type`
+>>   replace symbol V4L2_CTRL_TYPE_MPEG2_QUANTISATION :c:type:`V4L.v4l2_ctrl_type`
+>> diff --git a/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst b/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
+>> index d78328152b7552f8f0d30a9e2f7c104bfd4b70d3..fe5f8992389c32d8f35f432229ef2f734002644e 100644
+>> --- a/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
+>> +++ b/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
+>> @@ -188,6 +188,10 @@ still cause this situation.
+>>         - ``p_u32``
+>>         - A pointer to a matrix control of unsigned 32-bit values. Valid if
+>>   	this control is of type ``V4L2_CTRL_TYPE_U32``.
+>> +    * - __s8 *
+>> +      - ``p_s8``
+>> +      - A pointer to a matrix control of signed 8-bit values. Valid if
+>> +	this control is of type ``V4L2_CTRL_TYPE_S8``.
+>>       * - __s32 *
+>>         - ``p_s32``
+>>         - A pointer to a matrix control of signed 32-bit values. Valid if
+>> diff --git a/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst b/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
+>> index 82c8b52e771ce9301491b3f752e501a8fe7e2434..57e1652ae72e0324742142446acf32a16b94941c 100644
+>> --- a/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
+>> +++ b/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
+>> @@ -425,6 +425,12 @@ See also the examples in :ref:`control`.
+>>         - any
+>>         - An unsigned 32-bit valued control ranging from minimum to maximum
+>>   	inclusive. The step value indicates the increment between values.
+>> +    * - ``V4L2_CTRL_TYPE_S8``
+>> +      - any
+>> +      - any
+>> +      - any
+>> +      - A signed 8-bit valued control ranging from minimum to maximum
+>> +	inclusive. The step value indicates the increment between values.
+>>       * - ``V4L2_CTRL_TYPE_MPEG2_QUANTISATION``
+>>         - n/a
+>>         - n/a
+>> diff --git a/drivers/media/v4l2-core/v4l2-ctrls-api.c b/drivers/media/v4l2-core/v4l2-ctrls-api.c
+>> index 93d8d4012d0f4fef004e417d0aee2ae44b1b30bd..7d41cfd7378baaa929d4da0266c45f731bb54285 100644
+>> --- a/drivers/media/v4l2-core/v4l2-ctrls-api.c
+>> +++ b/drivers/media/v4l2-core/v4l2-ctrls-api.c
+>> @@ -980,6 +980,7 @@ int __v4l2_ctrl_modify_range(struct v4l2_ctrl *ctrl,
+>>   	case V4L2_CTRL_TYPE_U8:
+>>   	case V4L2_CTRL_TYPE_U16:
+>>   	case V4L2_CTRL_TYPE_U32:
+>> +	case V4L2_CTRL_TYPE_S8:
+>>   		if (ctrl->is_array)
+>>   			return -EINVAL;
+>>   		ret = check_range(ctrl->type, min, max, step, def);
+>> diff --git a/drivers/media/v4l2-core/v4l2-ctrls-core.c b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+>> index 6e751a043a210618fd7829df16e99e535e9f45cc..a34eb2a21abafe7b0f1e9509939edb9fbedf8030 100644
+>> --- a/drivers/media/v4l2-core/v4l2-ctrls-core.c
+>> +++ b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+>> @@ -297,6 +297,9 @@ static void __v4l2_ctrl_type_op_init(const struct v4l2_ctrl *ctrl, u32 from_idx,
+>>   			memset(ptr.p_u32 + from_idx, 0, elems * sizeof(u32));
+>>   		}
+>>   		break;
+>> +	case V4L2_CTRL_TYPE_S8:
+>> +		memset(ptr.p_s8 + from_idx, (u8)value, elems);
+>> +		break;
+>>   	default:
+>>   		for (i = from_idx; i < tot_elems; i++) {
+>>   			switch (which) {
+>> @@ -377,6 +380,9 @@ void v4l2_ctrl_type_op_log(const struct v4l2_ctrl *ctrl)
+>>   	case V4L2_CTRL_TYPE_U32:
+>>   		pr_cont("%u", (unsigned)*ptr.p_u32);
+>>   		break;
+>> +	case V4L2_CTRL_TYPE_S8:
+>> +		pr_cont("%d", *ptr.p_s8);
+>> +		break;
+>>   	case V4L2_CTRL_TYPE_AREA:
+>>   		pr_cont("%ux%u", ptr.p_area->width, ptr.p_area->height);
+>>   		break;
+>> @@ -1474,6 +1480,8 @@ static int std_validate_elem(const struct v4l2_ctrl *ctrl, u32 idx,
+>>   		return ROUND_TO_RANGE(ptr.p_u16[idx], u16, ctrl);
+>>   	case V4L2_CTRL_TYPE_U32:
+>>   		return ROUND_TO_RANGE(ptr.p_u32[idx], u32, ctrl);
+>> +	case V4L2_CTRL_TYPE_S8:
+>> +		return ROUND_TO_RANGE(ptr.p_s8[idx], u8, ctrl);
+>>   
+>>   	case V4L2_CTRL_TYPE_BOOLEAN:
+>>   		ptr.p_s32[idx] = !!ptr.p_s32[idx];
+>> @@ -1533,6 +1541,10 @@ int v4l2_ctrl_type_op_validate(const struct v4l2_ctrl *ctrl,
+>>   		if (ctrl->maximum == 0xffffffff && ctrl->minimum == 0 && ctrl->step == 1)
+>>   			return 0;
+>>   		break;
+>> +	case V4L2_CTRL_TYPE_S8:
+>> +		if (ctrl->maximum == S8_MAX && ctrl->minimum == S8_MIN && ctrl->step == 1)
+>> +			return 0;
+>> +		break;
+>>   
+>>   	case V4L2_CTRL_TYPE_BUTTON:
+>>   	case V4L2_CTRL_TYPE_CTRL_CLASS:
+>> @@ -1764,6 +1776,7 @@ int check_range(enum v4l2_ctrl_type type,
+>>   	case V4L2_CTRL_TYPE_U32:
+>>   	case V4L2_CTRL_TYPE_INTEGER:
+>>   	case V4L2_CTRL_TYPE_INTEGER64:
+>> +	case V4L2_CTRL_TYPE_S8:
+>>   		if (step == 0 || min > max || def < min || def > max)
+>>   			return -ERANGE;
+>>   		return 0;
+>> @@ -2069,6 +2082,9 @@ static struct v4l2_ctrl *v4l2_ctrl_new(struct v4l2_ctrl_handler *hdl,
+>>   	case V4L2_CTRL_TYPE_U32:
+>>   		elem_size = sizeof(u32);
+>>   		break;
+>> +	case V4L2_CTRL_TYPE_S8:
+>> +		elem_size = sizeof(s8);
+>> +		break;
+>>   	case V4L2_CTRL_TYPE_MPEG2_SEQUENCE:
+>>   		elem_size = sizeof(struct v4l2_ctrl_mpeg2_sequence);
+>>   		break;
+>> diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
+>> index cec9217d97ac698cd447574f5d079dd913a9ef6f..cbda866197d894657b571ee5d57b4956818b7ee0 100644
+>> --- a/include/media/v4l2-ctrls.h
+>> +++ b/include/media/v4l2-ctrls.h
+>> @@ -30,6 +30,7 @@ struct video_device;
+>>    * @p_s32:			Pointer to a 32-bit signed value.
+>>    * @p_s64:			Pointer to a 64-bit signed value.
+>>    * @p_u8:			Pointer to a 8-bit unsigned value.
+>> + * @p_s8:			Pointer to a 8-bit signed value.
+>>    * @p_u16:			Pointer to a 16-bit unsigned value.
+>>    * @p_u32:			Pointer to a 32-bit unsigned value.
+>>    * @p_char:			Pointer to a string.
+>> @@ -61,6 +62,7 @@ struct video_device;
+>>    * @p_const:			Pointer to a constant compound value.
+>>    */
+>>   union v4l2_ctrl_ptr {
+>> +	s8 *p_s8;
+>>   	s32 *p_s32;
+>>   	s64 *p_s64;
+>>   	u8 *p_u8;
+>> diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
+>> index 5373dba640fae3d19247ab1c74ba336e05dc0fe0..ac588d0093df9cc35c11d0b9d41d052d5e800925 100644
+>> --- a/include/uapi/linux/videodev2.h
+>> +++ b/include/uapi/linux/videodev2.h
+>> @@ -1884,6 +1884,7 @@ struct v4l2_ext_control {
+>>   		__s64 value64;
+>>   		char __user *string;
+>>   		__u8 __user *p_u8;
+>> +		__s8 __user *p_s8;
+>>   		__u16 __user *p_u16;
+>>   		__u32 __user *p_u32;
+>>   		__s32 __user *p_s32;
+>> @@ -1961,6 +1962,7 @@ enum v4l2_ctrl_type {
+>>   	V4L2_CTRL_TYPE_U8	     = 0x0100,
+>>   	V4L2_CTRL_TYPE_U16	     = 0x0101,
+>>   	V4L2_CTRL_TYPE_U32	     = 0x0102,
+>> +	V4L2_CTRL_TYPE_S8	     = 0x0103,
+>>   	V4L2_CTRL_TYPE_AREA          = 0x0106,
+>>   	V4L2_CTRL_TYPE_RECT	     = 0x0107,
+>>   
+>>
