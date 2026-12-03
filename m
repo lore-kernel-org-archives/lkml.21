@@ -1,72 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336103;
-	b=rNhi59MIANEWHqdn1rHbq4keevpDyHJoasGXLp64foaDEVhQW3ly5hAfraCCl+htEUm3
-	 +3ouVjz9fjGDaTOsVZVwwgyc4iKxcT6bEcKvde1ctrT0SDqj8ihXQ9RV9H34WYB+tIgf1
-	 vTN7VL/oj910Dv/W7MNz1gH0jhh//r76GgnweBKPwQmZh4pWyKhmDDdSw1EOHkX6MaOVA
-	 1JKrezLRnAzYOGTgc46EVVbKM2Dbr2mXtPK8+RTVEPvLyJg5BuQ2qnmcOb41n0ZqWQBZu
-	 FTdVtYlVRIIhtSH54Q1fbkWpvPM/7dXQYXeHVpM+QsNHf6UlMewwzEwAx38eoMZfmGA==
+	t=1796336099;
+	b=inEEW1Cl9wlf2Z6rhL6WqtHP1u2N56mUBBwua1cyqhC9VvyXzLZtjevilijN9RBZ92w4
+	 AO0WfRRh5uDwjy8sfEOB9BxhjscfOS8cEZwGwFjcdAkBuhycSSSxRtjzW0LUO5oEG4fHh
+	 uZexDULCFr50ogl9sQ321CpiVIT2H084HOSxRC+z23d+tPEQro1476jiWzwXvZDmaic3b
+	 +LW09nIOSp+26SgQQgFA6aUjZqxz1K95aaV2Axgvr3wZROxj88QzI8LCcrOy1H4afEGGa
+	 56JYCxc6jtKV/SZ+prFav2Y/FG9R6BsKZuor7zZdWMES76hZFC3ui1l4gwDSmst7rEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=KK8bGuZlVUjrTdnM0LaR9YKqgkqqCPxiX+z3HPfsoA4=;
-	b=kMd0GViEe/UoR4j2Z1OXazcivSw0LgnQI+ova5zVDiZ7yderbEXvu51mi6O5Q6yU8a2T
-	 OLIUi9nxGhrp/O7/ebeeBsxy5QvY9xhgMFIVn4wCI0bQxV44KPlFzXlOn6s27av6UIW3C
-	 LsNEc/HfE8ZgGnrnPji8iSIzlOctnDKqaD3TMdwxxRZ0w284ygam9bODHH+//rQ1H81f0
-	 MaNZHsXd3av6kfcAsVUS/bWanI3/4oZCyY7ws6FZOjsnd6qZHA8i59SbdRLEXFTCHENUo
-	 1SQNKObfdMvbdRCNYHQxZkupRlb3iLHTGlP3aHrmX+lX6ZV8ODxyTdAjWjFBL+F4O+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336099;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=89GmLsOZUoFMtp3xBAUAi52Hl28RXXe4jD7MILzpHLE=;
+	b=DbnJwyMqwFb8NVxkpuVEj21FOQxouEzzB8K9tFeVw1zTTTe+TC3NVscuCpeQRH1xLjln
+	 mbQZW7gKmydFDSz0kn6vwf7d0u4psQiPrsOdUruzzmjZVApGa9AdF6VrxFxruxxPuqX/c
+	 kJL5pb7v0E0D4PBrNjlexcfONuL0RqKDJ4s1jfYaOUnZ/R2ctAVG8RG36KhotcXeqdo75
+	 wlJSDFfppNnttbC00tKjrNrLyZPL8lPYbr2si2deySwUpEYTimfhw82Ule4VR07jcLmug
+	 ebzjYKTgWFb9cw7LMKZpEd0mEV+gzXnQYD0w+Ou2TYlYARd0tNDyEsUv9/rfMe6xUQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U0JmeyuN;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=mMHJ+Rew;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCB5606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:15:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCB5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23953606A322;
+	Thu,  3 Dec 2026 22:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23953606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U0JmeyuN
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5fad69bso413179c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:15:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=mMHJ+Rew
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796336102; x=1796940902; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KK8bGuZlVUjrTdnM0LaR9YKqgkqqCPxiX+z3HPfsoA4=;
-        b=U0JmeyuN22fozTkmChZyOVtISPPdLo+BSdiOScTX96Vx0JnjSlRA6ZfzklU9rqgPGz
-         SP83iGU6O15T/gDYOilvluXfiNEdO+QlL+fXPmM3n0JbeQ9FdmazzY8nbO7+gFJhcgp4
-         R7pzQcukfJb0OyMh42qF2AKUV5IWuMFkGW8AA45+ZQINSPbLdEGy3wb9ucSLElEMK/5y
-         BAJMl++xKGMVPXKmRC6DBoAwYLxK/iWn+zWQMMjB/4nu8nrpIKIbHTZ6ygTd9nU40jJG
-         5E/W4KtzHr5SY+fObh8WTMDI1cLWB0bv3CaUk+W1zTz9ZwftOECni1ZrcjgwzU7Ne2OW
-         Z9vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796336102; x=1796940902;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KK8bGuZlVUjrTdnM0LaR9YKqgkqqCPxiX+z3HPfsoA4=;
-        b=lJ5KFgNUlRfpLaER6uDSEmAak29y/KvHo8zhBAiryDd4f2ic+D2cfh5eQNTqA4VYP4
-         0xLrWOAYBppgomRywrrY4HplTPxB3AftgID00V/KsisnvhZcao7X6mnJ3DvosQ0zeryy
-         9nYav0V36B+Xm44M/6Jxr9HfYOpL8Sy1LYqWeQbofMG6rHt7ehehN3AyyVUmYc/QY1ti
-         yhw2kFd8FhMmBgofXZCBmO98CnH6JxlrWSF8m49/023WDuGLT+MNA2qpkbyYrQhiD2Hn
-         ONpUZYaulXklXERFygxzXYq/t7yAI2A79orELdwShmpWD4Gx7QkBWi+zn8seGY3le08i
-         ZZRw==
-X-Forwarded-Encrypted: i=1; AL+hErFbQhpEmJTfR+gUY5VkwpscIsfeZyg+0fBdd/aYX+puLxA+fVXbqwBVFoHPpqc4YooGWevUV432Q44lvyY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/n8ozXcV5pCUsh/6IUAtFMGbNwW9X1RgiVxAC1wDsZH0YG7IWk
-	7gytpdj8oHOvEdSj1dTrSHkdLuEixXUmYxOW8XzVih/0N8LCLcbH50f2VIYsryQkmwzT1yc0n3a
-	d6dhf8umIsg==
-X-Received: from dly1-n2.prod.google.com ([2002:a05:701b:2041:20b0:1b5:717d:2654])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9d9:10b0:1b5:5fe5:78d1
- with SMTP id a92af1059eb24-1b5d70c58dbmr216267c88.11.1796336101369; Thu, 03
- Dec 2026 14:15:01 -0800 (PST)
-Date: Thu,  3 Dec 2026 14:14:59 -0800
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796336099; x=1827872099;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=89GmLsOZUoFMtp3xBAUAi52Hl28RXXe4jD7MILzpHLE=;
+  b=mMHJ+RewWok0RYFRuexlOTjPuNqp6bqN/rYVt+Vw2uF7SKaCefD1wVog
+   6VsP9fysISS5+S6jStLejLzkeGX+CzIKfCpP00HrOkTcgtg0Hb/6CuyWR
+   qO5DuT4kC2PoxnaceZDGrfnrnX1kU4/RU75nN6V6K869lPowxtgxHoQE4
+   y1DKcGr1z99eXFRQaLjIhldWFK0pbuCwcjdL25RCGRnZTE1mSWzJCSvFv
+   OHC/ADkfL3Q6lN8BJOCo62c3qpqyEuz59w9zvHPowQBjFMq0dW15MKRT6
+   GRcwpWuaoDHW/6/Ale5QG5nXiSKJZWuvKnZ/6N66Zyua69Roc/nGYbUt7
+   w==;
+X-CSE-ConnectionGUID: iEvmfNeuTMG1ku6mpj73JQ==
+X-CSE-MsgGUID: vAM5D1NbRpSM3N9pFjBaLQ==
+X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
+   d="scan'208";a="35587831"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:14:49 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:23782]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.218:2525] with esmtp (Farcaster)
+ id e693c0af-c157-40c8-9f17-f04f26abbf7d; Thu, 3 Dec 2026 22:14:48 +0000 (UTC)
+X-Farcaster-Flow-ID: e693c0af-c157-40c8-9f17-f04f26abbf7d
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 22:14:48 +0000
+Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 22:14:45 +0000
+From: Ahmed Abdelraoof <araoof@amazon.de>
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+CC: Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
+ Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Anselm Busse
+	<abusse@amazon.com>, Ahmed Abdelraoof <araoof@amazon.com>
+Subject: [PATCH 4/4] sched/core: Support L2 cache isolation
+Date: Thu, 3 Dec 2026 22:13:07 +0000
+Message-ID: <20261203221307.86078-5-araoof@amazon.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203221307.86078-1-araoof@amazon.de>
+References: <20261203221307.86078-1-araoof@amazon.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,244 +89,152 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203221459.1567050-1-irogers@google.com>
-Subject: [PATCH] perf build: Fix bpf-gcc skeleton codegen and CO-RE relocations
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: Suchit Karunakaran <suchitkarunakaran@gmail.com>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-When building perf with CC=gcc and bpf-gcc installed, commit
-63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
-selects bpf-gcc -O2 by default for tools/perf BPF skeletons. Several
-BPF skeletons compile with bpf-gcc -O2 yet fail at runtime during
-libbpf relocation or kernel BPF verification:
+From: Anselm Busse <abusse@amazon.com>
 
-1. -fivopts strength-reduces bounded array loops over BPF map values
-   (such as bperf_cgroup.bpf.c) into PTR_TO_MAP_VALUE != PTR_TO_MAP_VALUE
-   end-pointer comparisons. In kernel/bpf/verifier.c, is_branch_taken()
-   returns unknown for non-packet pointer comparisons, causing the
-   verifier to explore one iteration past the map value end and reject
-   the program with -EACCES. Pass -fno-ivopts so bpf-gcc preserves
-   scalar loop induction variables.
+Core scheduling only isolates SMT siblings from each other. Cores that
+share an L2 cache can observe each other through it much as SMT siblings
+can through the core, so on processors that pair cores around a shared
+L2 core scheduling leaves that path open.
 
-2. -fipa-sra and -fpartial-inlining outline cold tails of static BPF
-   functions into .isra/.part subprogram clones (such as
-   task_traced.part.0 in augmented_raw_syscalls.bpf.c and do_exit.part.0
-   in syscall_summary.bpf.c) without .BTF.ext func_info entries, causing
-   libbpf call relocation to fail with -ENOENT. Pass -fno-ipa-sra and
-   -fno-partial-inlining.
+Add a kernel command-line parameter "sched_core_unit=X", where X can be
+"smt" (the default) to keep the SMT siblings as the isolation unit, or
+"cluster" to use the CPUs of a cluster as reported by
+topology_cluster_cpumask(). On x86 a cluster is the set of CPUs that
+share an L2 cache. All CPUs of a unit share one rq lock, so a wider
+unit trades some lock contention for the isolation.
 
-3. -ftree-loop-im and -fmove-loop-invariants treat CO-RE LDIMM64
-   relocation builtins as pure loop-invariant constants and hoist them
-   out of bpf_core_field_exists() conditional blocks into enclosing loop
-   preheaders (such as cgrp_old->ancestor_ids in bperf_cgroup.bpf.c).
-   When the guarded field is absent on the running kernel, libbpf
-   poisons the hoisted LDIMM64 with call 195896080 on an unconditionally
-   reachable path. Pass -fno-tree-loop-im and -fno-move-loop-invariants.
+If "cluster" is selected but no cluster spans more than one CPU, warn
+that no clusters were reported and core scheduling is unavailable.
 
-4. In sample_filter.bpf.c, accessing members inside the anonymous inner
-   structs of union perf_sample_weight and union perf_mem_data_src
-   through preserve_access_index kctx->data causes bpf-gcc to emit CO-RE
-   relocations rooted at anonymous struct types, which libbpf rejects
-   with -EINVAL. Read the named union words (.full and .val) into local
-   union variables before extracting the subfields.
-
-5. In lock_contention.bpf.c, collect_zone_lock() and collect_lock_syms()
-   use C offsetof() on preserve_access_index structs (pglist_data, zone,
-   rq___new, and rq___old), which bpf-gcc evaluates to compile-time
-   offsets without emitting CO-RE field offset relocations (computing
-   offset 0 for struct rq___new.__lock). Use the 1-argument
-   bpf_core_field_offset(ptr->field) and bpf_core_field_exists(ptr->field)
-   forms via typed NULL pointers so bpf-gcc emits BTF CO-RE relocations.
-
-6. -fif-conversion, -fif-conversion2, -fssa-phiopt, -fschedule-insns,
-   and -fschedule-insns2 convert pointer NULL checks into branchless
-   (-ptr | ptr) >> 63 pointer ALU (rejected with "pointer |= pointer
-   prohibited") or schedule non-trapping pointer offsets (such as
-   rq + lock_off in collect_lock_syms) ahead of their NULL or bounds
-   checks (rejected with "pointer arithmetic on ptr_or_null_
-   prohibited"). Disable those passes for bpf-gcc builds.
-
-Fixes: 63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
-Signed-off-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Anselm Busse <abusse@amazon.com>
+Co-developed-by: Ahmed Abdelraoof <araoof@amazon.com>
+Signed-off-by: Ahmed Abdelraoof <araoof@amazon.com>
 ---
- tools/perf/bpf_skel.mak                       | 19 ++++++-
- .../perf/util/bpf_skel/lock_contention.bpf.c  | 15 ++++--
- tools/perf/util/bpf_skel/sample_filter.bpf.c  | 52 ++++++++++++-------
- 3 files changed, 61 insertions(+), 25 deletions(-)
+ .../admin-guide/kernel-parameters.txt         | 12 +++++
+ kernel/sched/core.c                           | 44 +++++++++++++++++++
+ kernel/sched/sched.h                          | 18 ++++++++
+ 3 files changed, 74 insertions(+)
 
-diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
-index 7b7edf506509..400e84c4fd34 100644
---- a/tools/perf/bpf_skel.mak
-+++ b/tools/perf/bpf_skel.mak
-@@ -32,7 +32,24 @@ ifeq ($(CONFIG_PERF_BPF_SKEL_BPF_GCC),y)
-   QUIET_BPF_CC = $(QUIET_BPF_GCC)
-   IS_LITTLE_ENDIAN := $(shell $(CC) -dM -E - </dev/null | \
- 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
--  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident -DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
-+  # Disable GCC passes that emit BPF code rejected by libbpf or the verifier:
-+  # - -fno-ivopts: keep scalar loop counters instead of PTR_TO_MAP_VALUE
-+  #   pointer-equality latches that is_branch_taken() cannot bound.
-+  # - -fno-ipa-sra -fno-partial-inlining: avoid .isra/.part subprogram clones
-+  #   that omit .BTF.ext func_info records.
-+  # - -fno-tree-loop-im -fno-move-loop-invariants: keep CO-RE relocations
-+  #   inside bpf_core_field_exists() guards instead of hoisting them into loop
-+  #   preheaders where libbpf poisons missing-field relocations.
-+  # - -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt
-+  #   -fno-schedule-insns -fno-schedule-insns2: prevent converting pointer
-+  #   NULL checks into branchless (-ptr | ptr) >> 63 pointer ALU or hoisting
-+  #   pointer arithmetic above NULL / bounds checks.
-+  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident \
-+		-fno-ivopts -fno-ipa-sra -fno-partial-inlining \
-+		-fno-tree-loop-im -fno-move-loop-invariants \
-+		-fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt \
-+		-fno-schedule-insns -fno-schedule-insns2 \
-+		-DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
- 		-D__TARGET_ARCH_$(SRCARCH) $(if $(IS_LITTLE_ENDIAN),-mlittle-endian,-mbig-endian)
-   BPF_SYS_INCLUDES = $(call get_sys_includes,$(CC),)
- else
-diff --git a/tools/perf/util/bpf_skel/lock_contention.bpf.c b/tools/perf/util/bpf_skel/lock_contention.bpf.c
-index 0d9c6f55050e..d4c4ddf0f979 100644
---- a/tools/perf/util/bpf_skel/lock_contention.bpf.c
-+++ b/tools/perf/util/bpf_skel/lock_contention.bpf.c
-@@ -925,12 +925,14 @@ struct rq___new {
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 176648941aec..faaeb4812b60 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -6801,6 +6801,18 @@ Kernel parameters
+ 			cost of significant additional memory use for tables.
  
- static void collect_zone_lock(void)
- {
-+	struct pglist_data *pgd_null = NULL;
-+	struct zone *zone_null = NULL;
- 	__u64 nr_zones, zone_off;
- 	__u64 lock_addr, lock_off;
- 	__u32 lock_flag = LOCK_CLASS_ZONE_LOCK;
  
--	zone_off = offsetof(struct pglist_data, node_zones);
--	lock_off = offsetof(struct zone, lock);
-+	zone_off = bpf_core_field_offset(pgd_null->node_zones);
-+	lock_off = bpf_core_field_offset(zone_null->lock);
- 
- 	if (contig_page_data_addr) {
- 		struct pglist_data *contig_page_data;
-@@ -979,19 +981,22 @@ static void collect_zone_lock(void)
- SEC("raw_tp/bpf_test_finish")
- int BPF_PROG(collect_lock_syms)
- {
-+	struct rq___new *rq_new = NULL;
-+	struct rq___old *rq_old = NULL;
- 	__u64 lock_addr, lock_off;
- 	__u32 lock_flag;
- 
--	if (bpf_core_field_exists(struct rq___new, __lock))
--		lock_off = offsetof(struct rq___new, __lock);
-+	if (bpf_core_field_exists(rq_new->__lock))
-+		lock_off = bpf_core_field_offset(rq_new->__lock);
- 	else
--		lock_off = offsetof(struct rq___old, lock);
-+		lock_off = bpf_core_field_offset(rq_old->lock);
- 
- 	for (int i = 0; i < MAX_CPUS; i++) {
- 		struct rq *rq = bpf_per_cpu_ptr(&runqueues, i);
- 
- 		if (rq == NULL)
- 			break;
-+		barrier_var(rq);
- 
- 		lock_addr = (__u64)(void *)rq + lock_off;
- 		lock_flag = LOCK_CLASS_RQLOCK;
-diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-index e5666d4c1722..9ddac8e5cd78 100644
---- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
-+++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-@@ -124,14 +124,19 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
- 		return kctx->data->period;
- 	case PBF_TERM_TRANSACTION:
- 		return kctx->data->txn;
--	case PBF_TERM_WEIGHT_STRUCT:
-+	case PBF_TERM_WEIGHT_STRUCT: {
-+		union perf_sample_weight weight = {
-+			.full = kctx->data->weight.full,
-+		};
++	sched_core_unit=
++			[KNL,EARLY] Select the CPUs that core scheduling treats
++			as one isolation unit, i.e. that never run tasks with
++			different core scheduling cookies at the same time.
++			Format: { smt | cluster }
++			smt     - SMT siblings (default).
++			cluster - CPUs in the same cluster, as reported by the
++				  CPU topology (on x86, the CPUs that share an L2
++				  cache); for processors that pair cores around a
++				  shared L2 without SMT.
++			See Documentation/admin-guide/hw-vuln/core-scheduling.rst.
 +
- 		if (entry->part == 1)
--			return kctx->data->weight.var1_dw;
-+			return weight.var1_dw;
- 		if (entry->part == 2)
--			return kctx->data->weight.var2_w;
-+			return weight.var2_w;
- 		if (entry->part == 3)
--			return kctx->data->weight.var3_w;
--		/* fall through */
-+			return weight.var3_w;
-+		return weight.full;
-+	}
- 	case PBF_TERM_WEIGHT:
- 		return kctx->data->weight.full;
- 	case PBF_TERM_PHYS_ADDR:
-@@ -142,35 +147,44 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
- 		return kctx->data->code_page_size;
- 	case PBF_TERM_DATA_PAGE_SIZE:
- 		return kctx->data->data_page_size;
--	case PBF_TERM_DATA_SRC:
-+	case PBF_TERM_DATA_SRC: {
-+		union perf_mem_data_src src = {
-+			.val = kctx->data->data_src.val,
-+		};
+ 	sched_proxy_exec= [KNL]
+ 			Enables or disables "proxy execution" style
+ 			solution to mutex-based priority inversion.
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index c69f40e7b93a..6640ea861818 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -429,6 +429,50 @@ static DEFINE_MUTEX(sched_core_mutex);
+ static atomic_t sched_core_count;
+ static struct cpumask sched_core_mask;
+ 
++enum sched_core_unit_type sched_core_unit __ro_after_init = SCHED_CORE_UNIT_SMT;
 +
- 		if (entry->part == 1)
--			return kctx->data->data_src.mem_op;
-+			return src.mem_op;
- 		if (entry->part == 2)
--			return kctx->data->data_src.mem_lvl_num;
-+			return src.mem_lvl_num;
- 		if (entry->part == 3) {
--			__u32 snoop = kctx->data->data_src.mem_snoop;
--			__u32 snoopx = kctx->data->data_src.mem_snoopx;
-+			__u32 snoop = src.mem_snoop;
-+			__u32 snoopx = src.mem_snoopx;
- 
- 			return (snoopx << 5) | snoop;
- 		}
- 		if (entry->part == 4)
--			return kctx->data->data_src.mem_remote;
-+			return src.mem_remote;
- 		if (entry->part == 5)
--			return kctx->data->data_src.mem_lock;
-+			return src.mem_lock;
- 		if (entry->part == 6)
--			return kctx->data->data_src.mem_dtlb;
-+			return src.mem_dtlb;
- 		if (entry->part == 7)
--			return kctx->data->data_src.mem_blk;
-+			return src.mem_blk;
- 		if (entry->part == 8) {
-+			union perf_mem_data_src___new src_new = {
-+				.val = src.val,
-+			};
-+#ifdef __clang__
- 			union perf_mem_data_src___new *data = (void *)&kctx->data->data_src;
- 
--			if (__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
--				return data->mem_hops;
--
--			return 0;
-+			if (!__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
-+				return 0;
-+#endif
-+			return src_new.mem_hops;
- 		}
- 		/* return the whole word */
--		return kctx->data->data_src.val;
-+		return src.val;
++static int __init sched_core_unit_setup(char *str)
++{
++	/* A bare "sched_core_unit" with no value arrives here as NULL. */
++	if (!str)
++		return 0;
++
++	if (!strcmp(str, "smt")) {
++		sched_core_unit = SCHED_CORE_UNIT_SMT;
++	} else if (!strcmp(str, "cluster")) {
++		sched_core_unit = SCHED_CORE_UNIT_CLUSTER;
++	} else {
++		pr_warn("sched_core_unit=%s unrecognised, using smt\n", str);
++		return 0;
 +	}
- 	case PBF_TERM_UID:
- 		return bpf_get_current_uid_gid() & 0xFFFFFFFF;
- 	case PBF_TERM_GID:
++
++	pr_info("core scheduling isolation unit: %s\n", str);
++	return 0;
++}
++
++/*
++ * Parsed from start_kernel(), so the value is stable well before the first
++ * sched_core_cpu_starting() elects any rq->core leader.
++ */
++early_param("sched_core_unit", sched_core_unit_setup);
++
++static int __init sched_core_unit_check(void)
++{
++	int cpu;
++
++	if (sched_core_unit != SCHED_CORE_UNIT_CLUSTER)
++		return 0;
++
++	for_each_online_cpu(cpu) {
++		if (cpumask_weight(sched_core_isolation_mask(cpu)) > 1)
++			return 0;
++	}
++
++	pr_warn("sched_core: cluster unit spans a single CPU everywhere; no clusters reported, core scheduling unavailable\n");
++	return 0;
++}
++late_initcall(sched_core_unit_check);
++
+ /*
+  * The rq locks of a unit share one lockdep class, and a subclass per CPU
+  * would overflow MAX_LOCKDEP_SUBCLASSES on units wider than eight CPUs. So
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 97126c1dcb09..bc7030b4ff75 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1588,13 +1588,31 @@ cfs_prio_less(const struct task_struct *a, const struct task_struct *b, bool fi)
+ 
+ extern void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi);
+ 
++/*
++ * Which topology level core scheduling treats as its isolation unit.
++ */
++enum sched_core_unit_type {
++	SCHED_CORE_UNIT_SMT,
++	SCHED_CORE_UNIT_CLUSTER,
++};
++
++extern enum sched_core_unit_type sched_core_unit;
++
+ /*
+  * The core scheduling isolation unit: the set of CPUs that share one runqueue
+  * lock and that are constrained to run tasks carrying a single cookie at any
+  * instant.
++ *
++ * On x86 topology_cluster_cpumask() is cpu_l2c_shared_mask(), which is built
++ * from the CPUID leaf 4 L2 descriptor whenever there is more than one core per
++ * package, independently of CONFIG_SCHED_CLUSTER. So the cluster unit does not
++ * require a cluster sched domain to exist.
+  */
+ static inline const struct cpumask *sched_core_isolation_mask(int cpu)
+ {
++	if (sched_core_unit == SCHED_CORE_UNIT_CLUSTER)
++		return topology_cluster_cpumask(cpu);
++
+ 	return cpu_smt_mask(cpu);
+ }
+ 
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.47.3
 
