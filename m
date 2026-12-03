@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258359;
-	b=lZluImir2mU+g9vHAyMTW43tg4hFlG1Z8KXxq32pNWlq9y2p2nOojpwTABINEmhRhwdc
-	 4lHj2G/LAhUYU5OLNmFCT4h/Gmd+QqGTfDupM9Mr9WkdZumHW5eoxlIeD7pU6PrkCxDCw
-	 10JS1qQ1A3/QJ/BmMHUwQ02CnAEOuOxdCSIFnMDaXEv4OC4XURIhOfb4/qwpDRjTAy9a7
-	 X750E8GoVAFhyh8/obU8cDJzX4SIIf8vhp0jNGQ7uc4QHr8ydt3nsGxT4MfhDshUd6DQc
-	 98lkORNxiz+YZ5OeMV7DCOy7ZVUVdhMzFzLQIvobmjy5/A3YzIffv5cYwrqk1FLY7Zw==
+	t=1796258356;
+	b=XG/g0dNdJ9LuHlsn5B7Pjoc03TP7SM2N08e+lY3F1r7z0EiDm+8FOlCbakE+rxFq56kR
+	 QhqCPInrJnxWl1m41OzXfMZI/hdLe8bxIT8VJg3m4v7V7El3PqVLGezg/GMWfD9Tjg7E2
+	 gjOESulnXjrd/QZqa2UjS2FHozGgDboK0b9l3AnRiuWrQtMc7oHxUZdxh5ua1JCYtQ38R
+	 VpLlgDRAq5c62aP+a+K5DoN2lKGnPYOzRSGlhav/Y6EreWgbfROYmg5QDI6Ka2T4MlEmK
+	 3rzqCpZTeCrAYNx0axHmas99ZbV9CNGoH4Gnhjyj0NktUeYnCuY4mAWz0CUm0kLB6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258356;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1OkezFb+Oy5mfI5OKRLbuG27l2XpWDZHTp5YNzl2Lkg=;
-	b=0UE/AUDnCnyTkWBbW96cxZpihrLmve04ZdWRP6Oe2t/lQvoTsTG/sZoq8yWn84rM4PtC
-	 YVdzNGTNOKHABZ5nMJkX8S+GneBRAaTDqkTdTEIMnCHm60vw/iHDfl82jIzS5iTQTP7OR
-	 N0Qf0j7dt3ttFbQYV4O4T9Ga6TJxBOGuWNOPMb8pVseRPQJTDTB+KMlKLP7L/0GY3+3KY
-	 AJoe+8fnNElXX+N5FniW3KZl1Clx+qBiFrctGU6ymZpQSsIlDvNl+wJwIBrhoQtY5GVdI
-	 my4BNuP72MTtgu1ScTwSuO8Ftj0TLb0iq/aObZSeyZiXS2JbIhJAU7YEb6DDe1nPdiw==
+	bh=rVl2eFBBKXlG+biAvCupjReIu/+CSXI3wQJPb2gMmtc=;
+	b=WjQYANN/AyitchHum3TfnckGV9gT0kBOaTiyTo1JAb4DcmuYCsEXWTm9nh5nGiqBFeuF
+	 IzgdPC7JVUlBUqj0flIkfqZu7Ba6PWFaRvXl8Kza7c22CGmy9iS1SxrgjrvyGPQW8F2KM
+	 Up3qofp46U/DkopshUMUiB8LdAMHyjcfTROX2QPmtQq1xSVqQNvj6WYax8JKtuAhX3I16
+	 l5EH0U4g6ZlYG3HByiYNZ/GSNKOYmbDeL1z0HORmMXEozI2HWBokPaS3qHsjgzdH5I185
+	 EHDyRbeI4yqXbAqsIChGlI+4JEKmuZgHWja7D8X3pC1sbW9x241tstPMbxSLWKoqeMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDnzxEGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xep24EKp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0A3606A689;
-	Thu,  3 Dec 2026 00:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D449606A335;
+	Thu,  3 Dec 2026 00:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDnzxEGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC091F00937;
-	Thu,  3 Dec 2026 00:39:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xep24EKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6BD1F0089B;
+	Thu,  3 Dec 2026 00:39:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258358;
-	bh=1OkezFb+Oy5mfI5OKRLbuG27l2XpWDZHTp5YNzl2Lkg=;
+	s=k20260515; t=1796258355;
+	bh=rVl2eFBBKXlG+biAvCupjReIu/+CSXI3wQJPb2gMmtc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nDnzxEGEhXajcObesG1N5WEijqNdkvErSY3EfRm6n1MJXII5Cqbj5pgrUTRxg9ohL
-	 zIz1rgFgpYanyj73q51J5lqmdatsvny0BbFi/WsPrgFW/tD17DxgiBwXYfQVCnEJBv
-	 e6wkooDHVoE0Y1/L6XC0v8jgdTMMVCVUAKudCjI/kwudnyEwn7rvGw0eN2JZF7LSD6
-	 FlGxqroelc2wtdPE1WkkrPBROhtRviyUaHecnkRlfNtW92frDjPdbC1uLc26x7aK66
-	 E49H32uHaUEugIWRXT3jUm2qiq4s2yYEWMX5lvjFQeXPhB+2UeKKB/neTZIrXEwjLC
-	 diJBytmqJIsmw==
-Subject: Re: [PATCH net-next v17 13/13] dpll: sit9531x: model the inter-PLL
- sync line as a pair of pins
+	b=Xep24EKpxkCcKPLP6gfZ7UP0PuNzX8paR5d0FUO0TF14tYuY8T+BkrIjqWA18/b6D
+	 PCVPk9NsLUeaxtXMN99N5tqdlaN5pGRRxficjY/sywNCut5PY8QKs/C3IxScDnoevS
+	 n4Bed4N5wOUp0HkO2ILlA7P5GJTcUFHV3rvauExiQP0GET8ISPqY1tNqvfNhXlX1UQ
+	 miNmhG6A0QnGTeYfAr0RszmXsx7T+02hxWVNc0M+W1weeWeMQ44/b5CXR38IGc1v1t
+	 dV59wm7OQIpbrIFdc7jWqmMOGrca/kyznitgyUTnGEKE8F+sZVacBe21/4UYO3LPlp
+	 +pqXx6NA8cjgg==
+Subject: Re: [PATCH net-next v17 12/13] dpll: sit9531x: add support to get
+ phase offset on the connected input
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -50,11 +50,11 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 00:39:17 +0000
-Message-ID: <179625835746.3146.1059556252919082882@kernel.org>
-In-Reply-To: <20261201235202.97645-14-arouhi@sitime.com>
-References: <20261201235202.97645-14-arouhi@sitime.com>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 00:39:14 +0000
+Message-ID: <179625835436.3146.622350637250967370@kernel.org>
+In-Reply-To: <20261201235202.97645-13-arouhi@sitime.com>
+References: <20261201235202.97645-13-arouhi@sitime.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,467 +67,160 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 6 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] sit9531x_resume() assumes the part lost power and reloaded its
-  profile, and drops pending hardware sequences without checking.
-- [Medium] sit9531x_retime_kept() documents three outcomes: 1 if the
-  registers hold the pending request, 0 if they do not, and <0 if a read…
-- [Medium] The kernel-doc in core.h defines @intsync_stale as
-  '@intsync_src must be read back before use'.
-- [Medium] sit9531x_intsync_src_detect() skips any EXT page where even
-  one INTSYNC register holds a value other than en_val or dis_val: `if…
-- [Medium] sit9531x_intsync_enable() writes en_val whole to the eight
-  EXT-page registers (core.c:3068).
-- [Medium] dpll: sit9531x: premature pin notification on read failure in
-  sit9531x_resume()
-- [Low] This patch is titled and mostly about INTSYNC, but it also
-  reworks sit9531x_resume() in ways that have nothing to do with INTSYNC.
+- [Low] The kernel-doc for struct sit9531x_chan in
+  drivers/dpll/sit9531x/core.h has the two saved debug-tap fields…
+- [Low] The commit message says the probe failure path "now runs the same
+  retries as removal", but only the DPLL-registration failure path…
 
 --
 
-dpll: sit9531x: model the inter-PLL sync line as a pair of pins
+dpll: sit9531x: add support to get phase offset on the connected input
 
-This patch models the SiT9531x internal inter-PLL sync line (INTSYNC) as
-a source pin on every DPLL plus a destination input pin. Connecting the
-source pin writes an enable pattern to the PLL's EXT page and then sets a
-global enable. The patch also extends resume to re-read the INTSYNC owner
-and output delays, notify pins that changed, and drop pending writes to
-registers a reloaded profile sets.
+This commit adds phase_offset_get to the sit9531x input pin ops. The
+phase difference is read from the on-chip TDC through the PLL page debug
+window, and the debug tap selection is saved and restored around each
+sample. Tap restores that fail are retried by the poll, on removal and on
+the probe failure path, which now shares sit9531x_dev_pending_retry() with
+removal.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 1f4ed3365ffe1..9761f11a3ec30 100644
+> index 96d317c9bf370..1f4ed3365ffe1 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
 
 [ ... ]
 
-> @@ -2760,6 +2779,596 @@ static int sit9531x_clear_notifications(struct sit9531x_dev *sitdev,
-
-[ ... ]
-
-> +/*
-> + * The bytes Intsync_enable_disable.py writes, each register whole, to the EXT
-> + * page of the PLL that drives the line: en_val to drive it, dis_val to stop.
-> + */
-> +struct sit9531x_intsync_reg {
-> +	u8 offset;
-> +	u8 en_val;
-> +	u8 dis_val;
-> +};
+> @@ -3990,6 +4172,61 @@ static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)
+>  			 (sitdev->flush_armed & BIT(i)) ? "parked" : "armed");
+>  	}
+>  	mutex_unlock(&sitdev->multiop_lock);
 > +
-> +static const struct sit9531x_intsync_reg intsync_config[] = {
-> +	{ 0x2D, 0x02, 0x00 },
-> +	{ 0x50, 0x08, 0x00 },
-> +	{ 0x51, 0x04, 0x00 },
-> +	{ 0x54, 0x02, 0x00 },
-> +	{ 0x55, 0x28, 0x20 },
-> +	{ 0x5C, 0x0F, 0x00 },
-> +	{ 0x5D, 0xFF, 0x00 },
-> +	{ 0x6C, 0xDD, 0x00 },
-> +};
-
-[Severity: Medium]
-Can the connect and disconnect sequences overwrite profile settings held in
-these EXT page registers?
-
-sit9531x_intsync_enable() writes each en_val as a whole byte.
-__sit9531x_intsync_disable() is used for a disconnect and also for the
-enable rollback, and it writes each dis_val as a whole byte:
-
-    rc = sit9531x_write_u8(sitdev,
-                   SIT9531X_REG(ext_page, intsync_config[i].offset),
-                   intsync_config[i].dis_val);
-
-Neither path reads or saves the bytes that were there before, and neither
-does a read-modify-write.
-
-Register 0x55 has bit 5 set in both 0x28 and 0x20. That suggests it also
-holds fields unrelated to INTSYNC.
-
-sit9531x_intsync_src_detect() treats a page with other values as not a
-source, so a connect is allowed on it. One connect/disconnect cycle, or one
-failed connect that rolls back, replaces the profile's values with the
-dis_val image. The next scan then reports the page as an ordinary disabled
-page.
-
-Would it be safer to save the original bytes before the enable and restore
-them on disconnect, or to change only the INTSYNC bits?
-
+> +	sit9531x_tap_pending_retry(sitdev);
+> +}
 > +
-> +/*
-> + * Find the PLL whose EXT page holds the INTSYNC enable pattern, whole or in
-> + * part. Caller must hold sitdev->multiop_lock.
-> + */
-> +int sit9531x_intsync_src_detect(struct sit9531x_dev *sitdev)
+> +static int sit9531x_dev_start(struct sit9531x_dev *sitdev)
 > +{
-
-[ ... ]
-
-> +		n_en = 0;
-> +		n_dis = 0;
-> +		for (i = 0; i < ARRAY_SIZE(intsync_config); i++) {
-> +			u16 reg;
-> +			u8 val;
+> +	struct sit9531x_dpll *sitdpll;
+> +	int rc;
 > +
-> +			reg = SIT9531X_REG(ext_page, intsync_config[i].offset);
-> +
-> +			rc = sit9531x_read_u8(sitdev, reg, &val);
-> +			if (rc)
-> +				break;
-> +			if (val == intsync_config[i].en_val)
-> +				n_en++;
-> +			else if (val == intsync_config[i].dis_val)
-> +				n_dis++;
-> +		}
-> +
-> +		ret = sit9531x_intsync_debug_lock(sitdev, pll);
-> +		if (!rc)
-> +			rc = ret;
-> +		if (rc)
-> +			return rc;
-> +
-> +		/*
-> +		 * A page with the disable pattern or with other values is not a
-> +		 * source.
-> +		 */
-> +		if (!n_en || n_en + n_dis != ARRAY_SIZE(intsync_config))
-> +			continue;
-> +		n_pages++;
-
-[Severity: Medium]
-What happens to a page that holds most of the enable pattern but has one
-register with some other value?
-
-That page is skipped here. It never counts toward n_pages, partial or src,
-so it sets neither intsync_partial nor intsync_conflict.
-
-The driver's own failed sequences can leave a page like that:
-
-- sit9531x_intsync_enable() writes the en_val bytes in order and stops at
-  the first failure. The remaining registers keep their profile values,
-  which need not equal dis_val.
-- If the restore=false rollback in __sit9531x_intsync_disable() also fails
-  partway, the page holds a mix of enable, disable and original values.
-
-While the driver stays bound, the rollback_failed/owner_kept result records
-the PLL as a partial source. After a rebind, the fresh scan from
-sit9531x_dev_state_fetch() skips the page. A CONNECTED request on another
-PLL then passes every check in
-sit9531x_dpll_intsync_src_state_on_dpll_set().
-
-sit9531x_intsync_enable() then sets the global enable over the
-half-configured page. Its own comment says this may drive the line from
-that page:
-
-    The enable comes last: set over a page holding part of the pattern,
-    it may drive the line from that page.
-
-Could a page that holds some enable bytes, but matches neither pattern,
-still be recorded as a partial source?
-
-[ ... ]
-
-> @@ -4891,6 +5521,41 @@ static const struct of_device_id sit9531x_of_match[] = {
->  };
->  MODULE_DEVICE_TABLE(of, sit9531x_of_match);
->  
-> +/*
-> + * Compare the delay bytes of an output with its pending re-time, decoded as the
-> + * delay setter does: 1 if they hold the request, 0 if not or if the request has
-> + * no encoding for the divider, <0 if a read failed. Caller must hold
-> + * sitdev->multiop_lock.
-> + */
-> +static int sit9531x_retime_kept(struct sit9531x_dev *sitdev, u8 out_idx)
-> +{
-
-[ ... ]
-
-> +	rc = sit9531x_get_fvco(sitdev, out->pll_idx, &fvco);
-> +	if (!rc)
-> +		rc = sit9531x_output_divo_read(sitdev, out_idx, &divo);
-> +	if (rc)
-> +		return rc == -ENODATA ? 0 : rc;
-
-[ ... ]
-
-> +	rc = sit9531x_output_phase_bytes_read(sitdev, out_idx, bytes);
+> +	rc = sit9531x_dev_state_fetch(sitdev);
 > +	if (rc)
 > +		return rc;
 
-[ ... ]
-
-> @@ -4924,6 +5592,81 @@ static int sit9531x_resume(struct device *dev)
->  	mutex_lock(&sitdev->multiop_lock);
->  	/* One re-select for a source lost and restored between samples */
->  	sit9531x_reselect_arm(sitdev);
-> +	/*
-> +	 * Drop and report the pending writes to registers a reloaded profile
-> +	 * sets. Keep a delay re-time whose bytes still hold the request, and
-> +	 * the undo of a state the driver set: loops or a debug key left open,
-> +	 * debug taps left selected, a table write-back under forced holdover.
-> +	 */
-> +	for (i = 0; i < SIT9531X_NUM_PLLS; i++) {
-
-[Severity: Medium]
-Does sending the notification here, right after a failed read, lose the
-retry that ntf_pending would otherwise give?
-
-In the resume loop, two failures lead straight to this call:
-
-- If sit9531x_output_phase_read() fails, out->phase_stale is set and
-  the output is added to outs_unread.
-- If sit9531x_intsync_readback() fails, intsync_stale is set and
-  src_moved becomes true.
-
-sit9531x_drive_pins_ntf() sets out[].ntf_pending or
-intsync_ntf_pending only when dpll_pin_change_ntf() itself returns an
-error.
-
-For an output pin, dpll_pin_change_ntf() calls
-sit9531x_dpll_output_pin_phase_adjust_get(). If the bus is still
-failing, that getter returns -ENODATA. The core then omits the phase
-adjust attribute and the notification succeeds. ntf_pending is never
-set, so sit9531x_dpll_output_ntf_pending() never retries the readback.
-User space gets no update with the real delay once the bus recovers.
-
-For the source pin, sit9531x_dpll_intsync_src_state_on_dpll_get()
-ignores the result of sit9531x_intsync_refresh() and always returns 0.
-The notification cannot fail, so the pending flag is never set. That
-gives three bad outcomes:
-
-- If the refresh keeps failing, the message carries the pre-suspend
-  owner.
-- If the refresh fails for one DPLL in dpll_msg_add_pin_dplls() and
-  succeeds for a later one, a single message can report different
-  owners on different DPLLs.
-- If the refresh succeeds inside the notification and sees an owner
-  change, it sets intsync_ntf_pending, and the poll sends the same
-  notification a second time.
-
-Would it be better to leave a pin whose readback failed out of the
-resume notification, and set its ntf_pending or intsync_ntf_pending
-instead? The poll would then notify once the stale record has actually
-been read back.
-
 [Severity: Low]
-This isn't a bug, but could this resume rework go in its own patch?
+The commit message says:
 
-The subject and most of the commit are about INTSYNC. This part adds the
-following to sit9531x_resume():
+    a restore that fails is retried by the poll, at removal and on the
+    probe failure path, which now runs the same retries as removal.
 
-- a per-PLL loop that drops table_pending, ho_release_pending,
-  retime_pending (through the new sit9531x_retime_kept()), flush_pending
-  and flush_arm_pending
-- drops of flush_ctrl_pending, bank_pending and ref[].off_pending
-- a re-read of every output's phase delay
-- the outs_was/outs_now/outs_unread/outs_moved bookkeeping that notifies
-  output pins through sit9531x_drive_pins_ntf()
+Does that hold when sit9531x_dev_state_fetch() fails? This early return
+skips sit9531x_dev_pending_retry(). Only the err_unregister path below
+calls it.
 
-The patch also rewrites the W1C comment in sit9531x_dev_periodic_work().
+The state fetch can leave a PLL debug key unlocked through this call
+chain:
 
-None of this is related to INTSYNC, and it changes resume behaviour on
-parts that never use the sync line. The commit message covers all of it in
-one clause:
+sit9531x_dev_start()
+  sit9531x_dev_state_fetch()
+    sit9531x_chan_state_fetch()
+      sit9531x_chan_lock_fetch()
+        sit9531x_chan_routed_ref_read()
 
-  "Resume reads the line owner and output delays again, notifies pins whose
-  mute, delay or source changed, drops a pending write to registers a
-  reloaded configuration sets, ..."
+If the relock write in sit9531x_chan_routed_ref_read() still fails after
+SIT9531X_CLOSE_TRIES attempts, it sets key_pending and returns the error:
 
-> +		struct sit9531x_chan *chan = &sitdev->chan[i];
-> +		bool retime = false, flush, arm;
-> +		u8 j, ho;
+relock:
+	lock_rc = sit9531x_write_pll_close(sitdev, pll_idx,
+					   SIT9531X_PLL_REG_DEBUG,
+					   SIT9531X_PLL_DEBUG_LOCK);
+	sitdev->chan[pll_idx].key_pending = !!lock_rc;
 
-[ ... ]
+	return rc ? rc : lock_rc;
 
-> +		for (j = 0; j < sitdev->info->num_outputs; j++) {
-> +			if (!sitdev->out[j].retime_pending ||
-> +			    sitdev->out[j].pll_idx != i)
-> +				continue;
-> +			if (sit9531x_retime_kept(sitdev, j)) {
-> +				kept |= BIT(i);
-> +				continue;
-> +			}
-> +			sitdev->out[j].retime_pending = false;
-> +			retime = true;
-> +		}
+That error ends the probe. sit9531x_devm_dpll_init() then jumps to
+err_destroy_worker, and that path has no retry of its own:
 
-[Severity: Medium]
-Is a negative return from sit9531x_retime_kept() meant to take the kept
-branch here?
+	rc = sit9531x_dev_start(sitdev);
+	if (rc) {
+		rc = dev_err_probe(sitdev->dev, rc, "Failed to start device\n");
+		goto err_destroy_worker;
+	}
 
-The helper's comment says it returns "<0 if a read failed". It passes on
-the I2C error from sit9531x_get_fvco(), sit9531x_output_divo_read() or
-sit9531x_output_phase_bytes_read(). This caller tests the result as a
-boolean.
+So neither sit9531x_tap_pending_retry() nor sit9531x_debug_back_retry()
+runs. The debug key is left unlocked on the part, and the "PLL%c left with
+its debug taps moved or window open" warning is never printed.
 
-On a read failure, retime_pending stays set and BIT(i) is added to kept.
-kept then blocks the drops of chan->flush_pending and flush_arm_pending
-below, and of the global flush_ctrl_pending:
+The tap restore part of the claim looks fine, because tap_pending can only
+be set after registration. Should this path also call
+sit9531x_dev_pending_retry(), or sit9531x_tap_pending_retry() at least?
+Alternatively, could the commit message be narrowed to the registration
+failure path?
 
-    if (sitdev->flush_ctrl_pending && !kept) {
-
-The poll then replays the pre-suspend re-time.
-sit9531x_phase_flush_undo_retry() then writes the saved flush_ctrl byte and
-flush-arm bits over a configuration the part may have reloaded.
-
-Every other failed read in resume logs a warning; this one does not.
-
-> +		/*
-> +		 * A re-time left pending ends in a flush, which first restores
-> +		 * the trigger select and the flush enable: keep them pending.
-> +		 */
-> +		flush = !(kept & BIT(i)) && chan->flush_pending;
-> +		arm = !(kept & BIT(i)) && (sitdev->flush_arm_pending & BIT(i));
-
-[ ... ]
-
-> +	if (sitdev->flush_ctrl_pending && !kept) {
-> +		dev_warn(sitdev->dev,
-> +			 "flush trigger source select pending before suspend, dropped\n");
-> +		sitdev->flush_ctrl_pending = false;
-> +	}
-> +	if (sitdev->bank_pending) {
-> +		dev_warn(sitdev->dev,
-> +			 "output divider bank update pending before suspend, dropped\n");
-> +		sitdev->bank_pending = false;
-> +	}
-> +	for (i = 0; i < sitdev->info->num_inputs; i++) {
-> +		if (!sitdev->ref[i].off_pending)
-> +			continue;
-> +		dev_warn(sitdev->dev,
-> +			 "input %u: receiver gate-off pending before suspend, dropped\n",
-> +			 i);
-> +		sitdev->ref[i].off_pending = false;
-> +	}
-
-[Severity: Medium]
-Are these drops safe when the part keeps its power over suspend?
-
-sit9531x_suspend() only disables the IRQ and cancels the poll. It touches
-neither the supplies nor the reset line. In s2idle, or on boards whose
-rails stay up in S3, the profile is usually not reloaded, and nothing here
-checks whether it was.
-
-In that case, three pending sequences are lost:
-
-1. A bank update that failed before suspend. With loops_open still set,
-   sit9531x_prg_retry() takes this path:
-
-       if (!sitdev->bank_pending)
-           return sit9531x_prg_relock_retry(sitdev);
-
-   PRG_CMD is then written without the bank copy, so the divider values
-   the driver wrote are never applied.
-
-2. A receiver gate-off that failed in sit9531x_input_disable(). The
-   receiver stays powered, ref->enabled is already false, and the retry is
-   gone.
-
-3. The output realignment after a divider change. Once flush_pending and
-   flush_arm_pending are cleared, the outputs stay unaligned.
-
-The re-time path checks the registers through sit9531x_retime_kept(). The
-bank, gate-off and flush records get no such check.
-
-The INTSYNC record has the opposite problem. sit9531x_intsync_readback()
-keeps a recorded partial INTSYNC source when the scan finds none:
-
-    if (partial && !sitdev->intsync_foreign &&
-        (sitdev->intsync_src < 0 ||
-         (sitdev->intsync_src == src && !sitdev->intsync_partial))) {
-
-After a real reload that record is stale. Until the user disconnects that
-source pin, it keeps refusing connects on other PLLs and keeps reporting
-the destination pin DISCONNECTED on that PLL.
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index 3fe65e2d5aecc..096749b39f1e1 100644
-> --- a/drivers/dpll/sit9531x/dpll.c
-> +++ b/drivers/dpll/sit9531x/dpll.c
-
-[ ... ]
-
-> @@ -677,6 +707,366 @@ static const struct dpll_pin_ops sit9531x_dpll_input_pin_norate_manual_ops = {
-
-[ ... ]
-
-> +/* Caller must hold sitdev->multiop_lock. */
-> +static bool
-> +sit9531x_dpll_intsync_src_connected(const struct sit9531x_dev *sitdev,
-> +				    const struct sit9531x_dpll *sitdpll)
-> +{
-> +	return sitdev->intsync_src == sitdpll->id && !sitdev->intsync_partial;
-> +}
-
-[ ... ]
-
-> +static int
-> +sit9531x_dpll_intsync_src_state_on_dpll_get(const struct dpll_pin *pin,
-> +					    void *pin_priv,
-> +					    const struct dpll_device *dpll,
-> +					    void *dpll_priv,
-> +					    enum dpll_pin_state *state,
-> +					    struct netlink_ext_ack *extack)
-> +{
-> +	struct sit9531x_dpll *sitdpll = dpll_priv;
-> +	struct sit9531x_dev *sitdev = sitdpll->dev;
 > +
 > +	mutex_lock(&sitdev->multiop_lock);
-> +	sit9531x_intsync_refresh(sitdev);
-> +	if (sit9531x_dpll_intsync_src_connected(sitdev, sitdpll))
-> +		*state = DPLL_PIN_STATE_CONNECTED;
-> +	else
-> +		*state = DPLL_PIN_STATE_DISCONNECTED;
+> +	sit9531x_eeprom_state_report(sitdev);
+> +	sit9531x_pll_states_report(sitdev);
 > +	mutex_unlock(&sitdev->multiop_lock);
+
+[ ... ]
+
+> +err_unregister:
+> +	list_for_each_entry_continue_reverse(sitdpll, &sitdev->dplls, list)
+> +		sit9531x_dpll_unregister(sitdpll);
 > +
-> +	return 0;
+> +	sit9531x_dev_pending_retry(sitdev);
+> +
+> +	return rc;
 > +}
 
-[Severity: Medium]
-What should this getter report when sit9531x_intsync_refresh() fails and
-the record stays stale?
+[ ... ]
 
-The kernel-doc in core.h says:
+> diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h
+> index 562c63ee117d3..933789c1aa1c5 100644
+> --- a/drivers/dpll/sit9531x/core.h
+> +++ b/drivers/dpll/sit9531x/core.h
+> @@ -206,6 +206,9 @@ struct sit9531x_out {
+>   *   stays in forced holdover
+>   * @table_back: table reported and to be rewritten while @table_pending
+>   * @key_pending: debug key of the PLL page not locked again
+> + * @tap_pending: debug taps not restored after a phase-offset read
+> + * @tap_write_code: tap selection to restore while @tap_pending
+> + * @tap_read_code: readback selection to restore while @tap_pending
 
-    * @intsync_stale: @intsync_src must be read back before use
+[Severity: Low]
+This isn't a bug, but are these two descriptions swapped?
 
-sit9531x_intsync_driven() follows that rule:
+The comment this patch adds in regs.h says "Dig_Sys_ReadCode selects the
+tap, Dig_Sys_WriteCode its modifiers".
 
-    if (sitdev->intsync_src >= 0 && !sitdev->intsync_partial &&
-        !sitdev->intsync_stale)
-        return true;
+The code agrees with regs.h. sit9531x_phase_offset_read() selects the TDC
+tap by writing to SIT9531X_PLL_REG_DBG_READ_CODE. In
+SIT9531X_PLL_REG_DBG_WRITE_CODE it only sets the low-frequency clock
+modifier bit:
 
-This getter drops the refresh error. sit9531x_dpll_intsync_src_connected()
-then answers from intsync_src and intsync_partial without checking
-intsync_stale. The same applies to these readers:
+	rc = sit9531x_write_pll_u8(sitdev, pll_idx,
+				   SIT9531X_PLL_REG_DBG_READ_CODE,
+				   SIT9531X_DBG_READ_CODE_TDC);
 
-- sit9531x_dpll_intsync_dst_state_on_dpll_get()
-- sit9531x_dpll_intsync_dst_operstate_on_dpll_get()
-- sit9531x_intsync_owner()
-- sit9531x_dpll_pin_snapshot()
+sit9531x_tap_restore() then writes tap_read_code back to READ_CODE and
+tap_write_code back to WRITE_CODE:
 
-The record can stay stale after a failed readback in sit9531x_resume()
-(intsync_stale = rc != 0), or after a set request that left it stale. While
-I2C keeps failing, user space would see the source pin CONNECTED and the
-destination pin DISCONNECTED on the recorded PLL. The destination pins
-would also report NO_SIGNAL, because sit9531x_intsync_driven() refuses the
-same record.
+	rc = sit9531x_write_pll_close(sitdev, pll_idx,
+				      SIT9531X_PLL_REG_DBG_READ_CODE,
+				      chan->tap_read_code);
 
-The setter fails with an extack message when the refresh fails. Should the
-getters handle a failed refresh the same way as the setter or as
-sit9531x_intsync_driven()?
+So tap_read_code holds the tap selection and tap_write_code holds the
+modifiers.
+
+>   * @prio_srcs: cached priority table, a source code per slot
+>   * @prio_last: first slot of each source plus one, 0 if absent
+>   * @prio_mask: bit per canonical source in the priority table read back
 
 [ ... ]
 
