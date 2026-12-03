@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276624;
-	b=2y1TxDl/45tArwRZDfgqOQy0O6cZx1735MdxE0iq0CgwQnba2WxvW/PjOPMvboAN6uZb
-	 fcR44NwuvdkttM3Fx1zYm2HhU+C0R3cgI/1JJweS25S3nw0jt3IxcCApaQtXLwX92PuB5
-	 qyKxjrqVaaq+x3Dvk0nmRbFb6T6gY2NMfUFGHOAXk55hoTQoTLO7Vg7fuVpAiYNY36a76
-	 0McGc3uyff09YyRdCrImCgKeJPq4cu9feyqXJLGgKs4kSp1Wz+3Q1iPUvMYoZQmbNnvX+
-	 bd4urIszWujZYfhjX2hsb/glOimEd19+qChdOb2DrEl4ctAAjYFbhQfATyG7asAvrWg==
+	t=1796276636;
+	b=aW6Ym1vmNVPDWKcTvcwYexJe1tuIEo/2bpHMj2kayWrIrT91fT7C/lN22JJqE1B+UYZh
+	 yJsY75orH1jhuK0dHC9/Aph/TBDyrtSqfQwzO8IC0nXwoNtAhWd0T3PRXF0GNbyd7eA+x
+	 GxX92yeLdu7PMhAzLhyVmKCGBXjtr984QEJp3IpVrHrkI6kHGoIiqTXgbZ3aI34I65wr+
+	 REsioOXZhJrj6VBFCdwhOZXN/IAwhvioduI/fnNrBpnULblh4uFegX06wyW0tqCw2mJnH
+	 qqmOwcAz06egYncb/qdAqu+/ITtlIch6LMI4Qu3t+y25ITt5nXAMeyaF4zRPFKL4R7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276624;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=moOMO7pYl9pJaPuR6pKLk8Xarp9K8ltDVm/aQCkv1I8=;
-	b=XFl3GkFoxc1UX7ls1D10RXx+BM17KOMDhGt107rpe3JiHsODJSMPcFWB6RO62R89uj3f
-	 orb1iZFH1cBH261un4wRJ16cIy4mIxwbCAI/PteqljOp+7rMHJIyIDLFxatHHso3EmECU
-	 8u53ces5DHcoS6+TX6Ph0SFlq7DYSJWiz2fimkMA6jMxH2JNMlm1DnGP2CWFvwEZ3DdNe
-	 PMSp3b3GGK6CbsK/q7sbwuM2y0HW3BukqpNLy3poDX3WkXtvSUd/t5V6pmxuSU3s7NpeB
-	 UhccqBaCY4y51yTN6hCBVlEAUDcGen72LLUcHYSit2MZi9CsHbnzpNa0k38fxRDUQGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276636;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=RiyNd5v8CWNGCAeEAJxzustS4gJQbNVMMBN7QHVZfro=;
+	b=5jfufIaGWO4Ca3KjA517J6sIa9ayV12Laiti2Cthqv9+ruVCER5UQIlLYO0oC2wkQF/s
+	 eY7XIXSF8s/h/myJaA6Twc1Z0P1GnmA1ln1QEWygDMvCj3Yy+FyjS+7ckg5IPh0Zme679
+	 KrlY929Yvxr3APHbpHq98hEPKfbT5YZ0JPsJBO6XQji8u5wVh3ln2vQ3m5eI8JpsVJo1U
+	 bwDOuj/s90PvET3LT/zMyRGhAic2rdO+AenatpBmvXGCSHG/o0SBzta0o4KFoxZDdlmlG
+	 Apg2jeqIjf+ZWCWMtU37NZUadk9BmGzk6nR9a+pQEbi5Mt2rYsoKcPXDSJ4Uwh9D1Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UiUD9zoq;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C7E606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C7E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=KP4K7fy3;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65953606A322;
+	Thu,  3 Dec 2026 05:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65953606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UiUD9zoq
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796276620; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=moOMO7pYl9pJaPuR6pKLk8Xarp9K8ltDVm/aQCkv1I8=;
-	b=UiUD9zoqHBB3DMsstLhONyZEYE8WbClactNWBlirSgD6rGR3AI4g5sQdvQmo/Cebo5Y/L96HxvGu09eLxKOWuPDmmAn5fVGn04kcHfBvmchHa+LFUUHD6tCCbp0SP3ISGfX0c8eC1qZNCLIPDLF/3aXEc0i9BWfkHlZ9mXEqbv4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGD47gm_1796276619;
-Received: from 30.221.129.217(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGD47gm_1796276619 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 13:43:39 +0800
-Message-ID: <b6b98ae9-ba00-4d25-8164-11e46ba1a2d3@linux.alibaba.com>
-Date: Thu, 3 Dec 2026 13:43:38 +0800
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=KP4K7fy3
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.17])
+	by linux.microsoft.com (Postfix) with ESMTPSA id A9E7320B7166;
+	Wed,  2 Dec 2026 21:43:50 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A9E7320B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796276634;
+	bh=RiyNd5v8CWNGCAeEAJxzustS4gJQbNVMMBN7QHVZfro=;
+	h=From:To:Cc:Subject:Date:From;
+	b=KP4K7fy3WXJAVQjjYR8EVyPJmzJFiZTRZhRiRVgD5I+21FPcAb/YNeWHU3W9fFmx9
+	 RJYohuP2uHnCBziCsIdjCVelEeBWHGydnAhAVSZHl6/MYaIu2+rjs8ZUP7tXrsD1Hz
+	 Vl1NH8HmhJcxFe6gp7HXclqiyk4xoelXhpjMNaxI=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	corbet@lwn.net
+Cc: hargar@linux.microsoft.com,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	namjain@linux.microsoft.com,
+	mhklinux@outlook.com,
+	muislam@microsoft.com,
+	ssengar@linux.microsoft.com,
+	anbelski@linux.microsoft.com,
+	linux-hyperv@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] mshv_vtl: Add a per-CPU transition statistics ioctl
+Date: Thu,  3 Dec 2026 05:43:02 +0000
+Message-ID: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,250 +70,326 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v15 07/10] ocfs2: switch dio write path from
- buffer_head to iomap
-To: sashiko-reviews@lists.linux.dev, Heming Zhao <heming.zhao@suse.com>,
- Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com>
- <20261202143507.1754776-8-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-246055@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-246055@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The VTL driver does not expose per-CPU transition counts or timing.
+This information is important to track number of VTL transitions based
+on the use-case, debug issues where a VP gets stuck in VTL2 etc.
+Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
+information periodically or on error handling paths. Report entry and
+return counts, the latest timestamps, and total and maximum interval
+durations. Include the last observed state so userspace
+can calculate the age of an unfinished interval. These are elapsed times,
+not exclusive CPU execution times.
 
+Use ioctl number 0x46 to avoid numbers already used by out-of-tree
+OpenHCL ioctls.
 
-On 12/2/26 11:09 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] ocfs2: stranded OCFS2_DIO_ORPHANED_FL on failed or short
->   extending direct writes
-> - [Medium] ocfs2: w_desc kvcalloc churn and O(N^2) scans in
->   ocfs2_dio_wr_map_blocks()
-> --
-> 
-> commit 842dc9fe75b01af0050260d527cbd4edb7427f5b
-> Author: Heming Zhao <heming.zhao@suse.com>
-> 
-> ocfs2: switch dio write path from buffer_head to iomap
-> 
-> This commit converts the ocfs2 direct I/O write path from the legacy
-> buffer_head API to iomap, introducing multi-cluster block mapping in
-> ocfs2_dio_wr_map_blocks() and moving orphan management into
-> ocfs2_file_write_iter() and ocfs2_dio_end_io().
-> 
->> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
->> index 4b76be5909689..8d903c55749a9 100644
->> --- a/fs/ocfs2/aops.c
->> +++ b/fs/ocfs2/aops.c
-> 
-> [ ... ]
-> 
->> @@ -2755,6 +2797,548 @@ static int ocfs2_write_end(const struct kiocb *iocb,
-> 
-> [ ... ]
-> 
->> +/*
->> + * The most a single mapping handed out for a direct write spans.
->> + * It bounds the memory of the write context, one descriptor per
->> + * cluster.
->> + */
->> +#define OCFS2_DIO_MAX_MAP_BYTES	(16U << 20)
->> +/* A mapping always leaves room for at least one whole cluster. */
->> +static_assert(OCFS2_DIO_MAX_MAP_BYTES > OCFS2_MAX_CLUSTERSIZE);
-> 
-> [ ... ]
-> 
->> +static int ocfs2_dio_wr_map_blocks(struct inode *inode,
->> +				   struct ocfs2_map_block *map,
->> +				   unsigned int flags, void *owner)
->> +{
-> 
-> [ ... ]
-> 
->> +	/*
->> +	 * Only take what is of the same kind as what is at the start:
->> +	 * all of it is a hole, or all of it is unwritten, or all of
->> +	 * it is written, in one extent.
->> +	 */
->> +	probe = *map;
->> +	probe.flags = 0;
->> +	ret = ocfs2_map_blocks(inode, &probe, 0);
->> +	if (ret) {
->> +		mlog_errno(ret);
->> +		goto unlock;
->> +	}
->> +	map->len = min_t(u64, map->len, probe.len);
->> +	len = map->len << blkbits;
->> +
->> +	/*
->> +	 * Note, Zeroing the gap between i_size and the write is done
->> +	 * once per dio by ocfs2_dio_zero_eof() before the io is issued.
->> +	 */
->> +
->> +	/*
->> +	 * Remember what this attempt covers: if it fails after it has
->> +	 * zeroed the head/tail folios, the folios have to be cleaned up
->> +	 * behind the locks, see out below.  touched_end stays at pos when
->> +	 * nothing was zeroed, and is 0 when the write context was never
->> +	 * reached.
->> +	 */
->> +	ret = ocfs2_write_begin_nolock(inode->i_mapping, pos, len,
->> +				       OCFS2_WRITE_DIRECT, NULL,
->> +				       (void **)&wc, di_bh, NULL, owner,
->> +				       &touched_end);
->> +	if (ret) {
->> +		if (ret != -ENOSPC && ret != -EDQUOT)
->> +			mlog_errno(ret);
->> +		goto unlock;
->> +	}
->> +
->> +	/*
->> +	 * The write context says how many of the clusters are really there.
->> +	 * It is within what we asked for, what is mapped is up to the end of
->> +	 * the last of them.
->> +	 */
->> +	desc = &wc->w_desc[0];
-> 
-> [Severity: Medium]
-> Does passing up to OCFS2_DIO_MAX_MAP_BYTES (16MB) to
-> ocfs2_write_begin_nolock() cause vmalloc churn on wc->w_desc and quadratic
-> descriptor scans when allocating into a hole on fragmented free space?
-> 
-> With 4KB clusters, a 16MB span has w_clen = 4096, so
-> ocfs2_alloc_write_ctxt() allocates a 96KB w_desc array via kvcalloc()
-> (falling back to vmalloc) while holding ocfs2_inode_lock() and
-> ip_alloc_sem, even though ocfs2_dio_wr_map_blocks() already clamped
-> map->len to a single uniform extent via ocfs2_map_blocks() and only reads
-> wc->w_desc[0].  When filling a 16MB hole where ocfs2_dio_alloc_clusters()
-> only obtains 1 contiguous cluster per call, iomap_iter() advances by 1
-> cluster and calls ocfs2_dio_wr_map_blocks() again for the remaining hole,
-> repeating the kvcalloc() and re-scanning all remaining clusters in
-> ocfs2_populate_write_desc() and ocfs2_dio_trim_write_ctxt() up to 4,096
-> times for a single 16MB write.
-> 
+While at it, remove the unused num_vtl0_transitions counter.
+Add documentation in a generic VTL interface file. Documentation for
+existing ioctls is outside the scope of this patch.
 
-A performance issue in case a fragmented 16MB, not a correctness bug.
-I'd rather leave it un-resolved in this series.
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+---
+ Documentation/virt/hyperv/index.rst    |  1 +
+ Documentation/virt/hyperv/mshv-vtl.rst | 98 ++++++++++++++++++++++++++
+ drivers/hv/mshv_vtl_main.c             | 72 ++++++++++++++++++-
+ include/uapi/linux/mshv.h              | 35 +++++++++
+ 4 files changed, 204 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
 
-> [ ... ]
-> 
->> +void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end)
->> +{
->> +	struct ocfs2_inode_info *oi = OCFS2_I(inode);
->> +	struct buffer_head *di_bh = NULL;
->> +
->> +	if (READ_ONCE(oi->ip_dio_orphan_pid) != task_pid_nr(current))
->> +		return;
->> +
->> +	/*
->> +	 * @end is 0 when this write added no orphan entry; leave any entry a
->> +	 * previous write of this task left for the recovery.
->> +	 */
->> +	if (!end)
->> +		return;
->> +
->> +	if (ocfs2_inode_lock(inode, &di_bh, 1) < 0) {
->> +		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
->> +		return;
->> +	}
->> +
->> +	/*
->> +	 * Reaching @end means i_size covers every cluster this write
->> +	 * allocated, so the entry can go.  Otherwise keep it for the truncate
->> +	 * recovery in ocfs2_add_inode_to_orphan() and give up ownership so a
->> +	 * later write by this task cannot remove it without truncating.  A
->> +	 * physical cluster count cannot show this on a sparse file, so only
->> +	 * i_size reaching @end is trusted.
->> +	 */
->> +	if (i_size_read(inode) >= end)
->> +		ocfs2_dio_clear_orphan_locked(inode, di_bh);
->> +	else
->> +		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
->> +
->> +	ocfs2_inode_unlock(inode, 1);
->> +	brelse(di_bh);
->> +}
-> 
-> [ ... ]
-> 
->> @@ -3304,10 +3635,156 @@ int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
-> 
-> [ ... ]
-> 
->> +static int ocfs2_dio_end_io(struct kiocb *iocb, ssize_t size,
->> +			int error, unsigned int flags, int level)
->> +{
-> 
-> [ ... ]
-> 
->> +	if (error) {
->> +		/*
->> +		 * Do not convert on error: dio->size still counts bios that
->> +		 * failed, and a short write may leave the cluster tail
->> +		 * unzeroed, so converting would expose stale disk blocks.
->> +		 * Leave the extents unwritten (reads return zeroes) and the
->> +		 * orphan entry for recovery, drop the zeroed folios, and
->> +		 * report the error, as ext4 and xfs do.  Give up orphan
->> +		 * ownership only if this write owns it: an async completion
->> +		 * runs in a worker and must not clobber the pid of a
->> +		 * concurrent extending write that added the entry.
->> +		 */
->> +		if (READ_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid) ==
->> +		    task_pid_nr(current))
->> +			WRITE_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid, 0);
->> +		ocfs2_dio_cleanup_pages(inode, &unwritten, false);
->> +		ocfs2_free_unwritten_list(inode, &unwritten);
->> +		ocfs2_rw_unlock(inode, level);
->> +		return error;
->> +	}
-> 
-> [Severity: High]
-> Does leaving OCFS2_DIO_ORPHANED_FL and the dio orphan entry on disk when an
-> extending direct write fails or completes a short buffered fallback prevent
-> the inode from being deleted if it is later unlinked?
-> 
-> When a cluster-extending direct write adds the inode to the orphan dir in
-> ocfs2_file_write_iter() and then fails (for example, an extending write at
-> EOF with an unmapped user buffer that hits -EFAULT in
-> bio_iov_iter_get_pages(), or an -ENOSPC in ocfs2_dio_wr_map_blocks()) or
-> bounces on -ENOTBLK to a short buffered write where i_size_read(inode) <
-> dio_end, both ocfs2_dio_end_io() and ocfs2_dio_clear_orphan() clear
-> ip_dio_orphan_pid and leave OCFS2_DIO_ORPHANED_FL set on disk:
-> 
-> fs/ocfs2/inode.c:ocfs2_delete_inode() {
->     ...
-> 	/* Skip inode deletion and wait for dio orphan entry recovered
-> 	 * first */
-> 	if (unlikely(di->i_flags & cpu_to_le32(OCFS2_DIO_ORPHANED_FL))) {
-> 		ocfs2_cleanup_delete_inode(inode, 0);
-> 		goto bail_unlock_inode;
-> 	}
->     ...
-> }
-> 
-> If the file is subsequently unlinked without another extending direct write
-> occurring first, ocfs2_delete_inode() refuses to wipe the inode while
-> periodic background orphan scans (ORPHAN_NO_NEED_TRUNCATE) skip dio-
-> entries, leaking the unlinked inode, its allocated clusters and its orphan
-> entries on disk for the lifetime of the mount.  In addition, if the write
-> failed before allocating new clusters or did a short buffered fallback on a
-> file with fallocate(FALLOC_FL_KEEP_SIZE) extents past EOF, leaving
-> OCFS2_DIO_ORPHANED_FL set causes the next extending direct write to
-> truncate those preallocated extents in ocfs2_add_inode_to_orphan().  Also,
-> if __iomap_dio_rw() returns -ENOTBLK and ocfs2_dio_upgrade_rw_lock() fails,
-> rw_level becomes -1 before jumping to out:, skipping
-> ocfs2_dio_clear_orphan() and leaving ip_dio_orphan_pid set to current->pid.
-> 
-
-This is a pre-existing one, and I'd rather leave it un-resolved in this series.
-
-Thanks,
-Joseph
+diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
+index c84c40fd61c91..9fcff8c0f7db8 100644
+--- a/Documentation/virt/hyperv/index.rst
++++ b/Documentation/virt/hyperv/index.rst
+@@ -13,3 +13,4 @@ Hyper-V Enlightenments
+    vpci
+    hibernation
+    coco
++   mshv-vtl
+diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
+new file mode 100644
+index 0000000000000..c8038dbdf3ff5
+--- /dev/null
++++ b/Documentation/virt/hyperv/mshv-vtl.rst
+@@ -0,0 +1,98 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++MSHV VTL userspace interface
++============================
++
++The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
++and run a lower VTL.
++
++The ioctls described below operate on a VTL file descriptor returned
++by ``MSHV_CREATE_VTL``.
++
++MSHV_GET_VTL_STATS
++------------------
++
++Return a snapshot of transition counts and timing for one Linux CPU.
++
++Set the ``cpu`` field in ``struct mshv_vtl_stats`` before calling the
++ioctl. All other fields are output. Possible CPUs are accepted even when
++offline. Statistics are shared across VTL file descriptors and accumulate
++for the lifetime of the loaded driver.
++
++.. kernel-doc:: include/uapi/linux/mshv.h
++   :identifiers: mshv_vtl_stats
++
++Accounting
++~~~~~~~~~~
++
++Each lower-VTL switch attempt increments ``entry_count``. Its return to
++VTL2 increments ``exit_count``. Every switch in an in-kernel re-entry loop
++is counted separately. Work or cancellation before a switch does not
++add a transition.
++
++All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
++
++* Lower-VTL intervals run from an entry attempt to its return.
++* VTL2 intervals run from a return to the next entry attempt.
++* Totals and maxima include completed intervals only.
++* The initial VTL2 interval before the first entry is not measured.
++
++The statistics work without tracing. They measure elapsed time,
++including switch overhead and descheduling, not exclusive CPU
++execution time. Only switches made through this driver's x86-64 Hyper-V
++return path are measured. Intervals are not split by target VTL.
++
++There is no reset, histogram, or transition-history buffer. Accounting
++adds two clock reads and short per-CPU critical sections to each switch.
++
++Current interval
++~~~~~~~~~~~~~~~~
++
++The ``state`` field reports the last observed software state:
++
++* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
++* VTL2: Use ``snapshot_ns - last_exit_ns``.
++* LOWER_VTL: Use ``snapshot_ns - last_entry_ns``.
++
++Counts, durations, and transition timestamps are zero before the first
++switch. The state does not prove that the CPU is currently executing in
++that VTL. An offline CPU retains its last recorded statistics.
++
++Errors
++~~~~~~
++
++* ``EINVAL``: The CPU number is outside the possible CPU set.
++* ``EAGAIN``: The statistics are busy. Retry later.
++* ``EFAULT``: The userspace buffer could not be accessed.
++
++Reading another CPU's statistics does not send an IPI to that CPU.
++The per-CPU lock is never held across lower-VTL execution.
++
++Example
++~~~~~~~
++
++Using an existing VTL file descriptor::
++
++    struct mshv_vtl_stats stats = { .cpu = 0 };
++
++    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
++        perror("MSHV_GET_VTL_STATS"); /* Retry later on EAGAIN. */
++        return -1;
++    }
++
++    printf("cpu=%u state=%u\n"
++           "entry_count=%llu exit_count=%llu\n"
++           "last_entry_ns=%llu last_exit_ns=%llu\n"
++           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
++           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
++           "snapshot_ns=%llu\n",
++           stats.cpu, stats.state,
++           (unsigned long long)stats.entry_count,
++           (unsigned long long)stats.exit_count,
++           (unsigned long long)stats.last_entry_ns,
++           (unsigned long long)stats.last_exit_ns,
++           (unsigned long long)stats.lower_vtl_total_ns,
++           (unsigned long long)stats.lower_vtl_max_ns,
++           (unsigned long long)stats.vtl2_total_ns,
++           (unsigned long long)stats.vtl2_max_ns,
++           (unsigned long long)stats.snapshot_ns);
+diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+index 8e374c02128f3..042b73f63c019 100644
+--- a/drivers/hv/mshv_vtl_main.c
++++ b/drivers/hv/mshv_vtl_main.c
+@@ -19,6 +19,8 @@
+ #include <linux/poll.h>
+ #include <linux/rcupdate.h>
+ #include <linux/file.h>
++#include <linux/spinlock.h>
++#include <linux/timekeeping.h>
+ #include <linux/vmalloc.h>
+ #include <asm/debugreg.h>
+ #include <asm/mshyperv.h>
+@@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
+ static union hv_register_vsm_capabilities mshv_vsm_capabilities;
+ 
+ static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
+-static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
++
++struct mshv_vtl_cpu_stats {
++	raw_spinlock_t lock;
++	struct mshv_vtl_stats stats;
++};
++
++static DEFINE_PER_CPU(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
++	.lock = __RAW_SPIN_LOCK_UNLOCKED(mshv_vtl_cpu_stats.lock),
++};
++
+ static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
+ 
+ static const union hv_input_vtl input_vtl_zero;
+@@ -649,6 +660,36 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
+ 	return 1;
+ }
+ 
++static void mshv_vtl_record_transition(bool entering)
++{
++	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
++	struct mshv_vtl_stats *stats = &cpu_stats->stats;
++	u64 now, elapsed;
++
++	raw_spin_lock(&cpu_stats->lock);
++	now = ktime_get_ns();
++
++	if (entering) {
++		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
++			elapsed = now - stats->last_exit_ns;
++			stats->vtl2_total_ns += elapsed;
++			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
++		}
++		stats->entry_count++;
++		stats->last_entry_ns = now;
++		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
++	} else {
++		elapsed = now - stats->last_entry_ns;
++		stats->lower_vtl_total_ns += elapsed;
++		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
++		stats->exit_count++;
++		stats->last_exit_ns = now;
++		stats->state = MSHV_VTL_STATS_STATE_VTL2;
++	}
++
++	raw_spin_unlock(&cpu_stats->lock);
++}
++
+ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+ {
+ 	struct hv_vp_assist_page *hvp;
+@@ -672,7 +713,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+ 		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
+ 	}
+ 
++	mshv_vtl_record_transition(true);
+ 	mshv_vtl_return_call(vtl0);
++	mshv_vtl_record_transition(false);
+ }
+ 
+ static bool mshv_vtl_process_intercept(void)
+@@ -725,7 +768,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+ 		local_irq_restore(irq_flags);
+ 
+ 		hvp = hv_vp_assist_page[smp_processor_id()];
+-		this_cpu_inc(num_vtl0_transitions);
+ 		switch (hvp->vtl_entry_reason) {
+ 		case MSHV_ENTRY_REASON_INTERRUPT:
+ 			if (!mshv_vsm_capabilities.intercept_page_available &&
+@@ -807,6 +849,29 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
+ 	return ret;
+ }
+ 
++static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
++{
++	struct mshv_vtl_cpu_stats *cpu_stats;
++	struct mshv_vtl_stats stats;
++	unsigned long flags;
++	u32 cpu;
++
++	if (get_user(cpu, &user_stats->cpu))
++		return -EFAULT;
++	if (cpu >= nr_cpu_ids || !cpu_possible(cpu))
++		return -EINVAL;
++
++	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
++	if (!raw_spin_trylock_irqsave(&cpu_stats->lock, flags))
++		return -EAGAIN;
++	stats = cpu_stats->stats;
++	stats.cpu = cpu;
++	stats.snapshot_ns = ktime_get_ns();
++	raw_spin_unlock_irqrestore(&cpu_stats->lock, flags);
++
++	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
++}
++
+ static long
+ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+ {
+@@ -826,6 +891,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+ 	case MSHV_RETURN_TO_LOWER_VTL:
+ 		ret = mshv_vtl_ioctl_return_to_lower_vtl();
+ 		break;
++	case MSHV_GET_VTL_STATS:
++		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
++		break;
+ 	case MSHV_ADD_VTL0_MEMORY:
+ 		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
+ 		break;
+diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
+index 32ff92b6342b2..cdb38773802fe 100644
+--- a/include/uapi/linux/mshv.h
++++ b/include/uapi/linux/mshv.h
+@@ -365,6 +365,40 @@ struct mshv_vtl_set_poll_file {
+ 	__u32 fd;
+ };
+ 
++#define MSHV_VTL_STATS_STATE_UNKNOWN	0
++#define MSHV_VTL_STATS_STATE_VTL2		1
++#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
++
++/**
++ * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
++ * @cpu: Input Linux CPU number; all other fields are output.
++ * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
++ * @entry_count: Number of lower-VTL switch attempts.
++ * @exit_count: Number of switch calls that returned to VTL2.
++ * @last_entry_ns: CLOCK_MONOTONIC timestamp of the last entry attempt.
++ * @last_exit_ns: CLOCK_MONOTONIC timestamp of the last return.
++ * @lower_vtl_total_ns: Total duration of completed entry-to-return intervals.
++ * @lower_vtl_max_ns: Maximum duration of a completed entry-to-return interval.
++ * @vtl2_total_ns: Total duration of completed return-to-next-entry intervals.
++ * @vtl2_max_ns: Maximum duration of a completed return-to-next-entry interval.
++ * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
++ *
++ * Durations are elapsed nanoseconds, not exclusive CPU execution time.
++ */
++struct mshv_vtl_stats {
++	__u32 cpu;
++	__u32 state;
++	__u64 entry_count;
++	__u64 exit_count;
++	__u64 last_entry_ns;
++	__u64 last_exit_ns;
++	__u64 lower_vtl_total_ns;
++	__u64 lower_vtl_max_ns;
++	__u64 vtl2_total_ns;
++	__u64 vtl2_max_ns;
++	__u64 snapshot_ns;
++};
++
+ struct mshv_vtl_hvcall_setup {
+ 	__u64 bitmap_array_size; /* stores number of bytes */
+ 	__u64 allow_bitmap_ptr;
+@@ -392,6 +426,7 @@ struct mshv_sint_mask {
+ #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
+ #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
+ #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
++#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
+ #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
+ #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
+ 
+-- 
+2.43.0
 
