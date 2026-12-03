@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289871;
-	b=uFjvqgHSaJ20zuGQAXDzCLgdbbG4V/CexxCdHqCQOUXIEewp+75MpT13wdCRrOQrrle4
-	 ABY7Bl03DACjsrMtVKuY193k285X5bxaZKAmIIf7XAsQezsUt+vxfmutBIUgkq4bseTWG
-	 07bAJvvivMJCqmC/hPfsq3xKk9CQuJ2qkpqbcLNYtug0LaLRJGjdUwopO2AqJNcGHaWAK
-	 IF0NAafuYRyIdoT+aFZnONRRRruePB8iXGHgD8DcdTsJM1H9zWi5YomaDqC7tXVpfIRYi
-	 TXbUrepM6yAJbS+KEITgtg2b//JSV9T5dYAzRE2Yg96ka4maaOQytH6QbJ5qdDFxg2w==
+	t=1796289879;
+	b=lAJF+nlHYvOqKCGeDE/sQPniOpyPUa0wD20dSbpHAciSt/yD73XUMHc1fY6oJRC8owtq
+	 xbJpVp18vzeasK8FvSUE9XPdvsL32hA8M1oLOo/Je2SXQ+ua2EFljgJF4pYpA1I+Fc+7C
+	 TP8t9JgaruWovwHqY2Mj/uyMnUP2z401t1abqTupz0OzbhP44hUuT7pKpLHJ+pDutf1jh
+	 6tfI61O+r0NBhkC76pyN7qZctVMQaWgBBlkkCexkkRkXPEKjFOeV59S3he4E9rnUH8WWW
+	 rIqdstPhLyvjW95u14mCi0X3+ByYRiXqujo3XkjWFTk/emjh2U3Lgcv0fpEzI0PVfsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289871;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KFWjxDQvLyGcYgiE5mQdQgKWG3HqTZy8mO/CbAnZQfc=;
-	b=aOMy4b7XwkrH4cuvGajaTQlmFyPcIjLlIawLGqwCUB5zuhbkr/IHBDeHV2oq6tllE8xI
-	 ILcKb/BCX0Emfap/1sdbt8PijYgWyytHeMSPZyYYL7q4Vj29JHz8e0mozED+nCafS6bEc
-	 ZkvHH/M5aHCjyq1Tt54xdXJfXkbAahgjvch6/GWE+k4medFkl78+qCuhi3iGPcU9VDMF3
-	 IVMoF22HtlTKxZUExJkY642eMgQNvhbIJe1oCTfnxuijrTV3haZU6n0/vH1eN+BA7uQh9
-	 oH0z/4xm/WbYD1Vbj0pnAU0Mo5Lel+oqWOYgMKHrpAq4d2ueewtIEVFqZDGc6Nzog+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=D6WxORlu+CGIdOB2+C2VL4q9pSXBkmiLLiC/rnM+rvM=;
+	b=uXgSYv/IrUVSHGSsFemtff5F5KuxE9hzXvrRmKkD+tb+7JcWfWUhQEkLKVjfcTiAWIpA
+	 ui1jfHZrsW9jTAXt6MeGPRBZE3ibQ9WVScQKg5qLhxg5woqONpXqMIxASRpjh5oN0Z4IN
+	 6eSl5Z9GNcO/y5ljr1sZBqRPLL8y9sVdR7249aKq2YkoP0tAFqRcTkClEWcpDM4du+JeA
+	 AfNEAgC1jHp1ONuEiFbo3iyosei5lvDJ2KF0D8RDKq2kVQmWU5+xuVUKSxqjSHL6BzRCI
+	 eFmgsAn+o4jeIt53VJ6DI5Fes1NUNMC7A5NlObd5l4cWmm7Ea3lir2W1PhkNg4MzXHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60622606A32F;
-	Thu,  3 Dec 2026 09:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60622606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dGkSorXP;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F53B606A334
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:24:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F53B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D77B1516;
-	Thu,  3 Dec 2026 01:24:27 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 910AD3F7D8;
-	Thu,  3 Dec 2026 01:24:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796289870; bh=Rc/FwDt4eRZx+5f4aR/vcMVgyfDlmaJ5X7bvd1juEvc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=lK46zahogXSxXKWMBXLmg1QYjA1A3/3kBaP+LzzyfoLZHr+S2KrStG0F7Zc1gZU6h
-	 CYXcxsDWknRnaSvi04JSlKYkFbe51V8QtaDWDw/Iy39WHZaxDpzCzyrjI96ArymcMg
-	 Idgx1Woy98ppjUa8DDqqwHA65PISk+VB3pGxyhWo=
-Message-ID: <89d7e4e1-cf29-456a-af25-c78484bb15e4@arm.com>
-Date: Thu, 3 Dec 2026 09:24:20 +0000
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dGkSorXP
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c50e26763a4so1455631266b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:24:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796289876; x=1796894676; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D6WxORlu+CGIdOB2+C2VL4q9pSXBkmiLLiC/rnM+rvM=;
+        b=dGkSorXPDNHzitzd/39xHg2Uhdi21nd4HfPPlFXDk/I4ZyNk6G1z73rugK+WUjQt3D
+         ikRc5WzCRoeYfHrYYvmtD0uUh9Mo7kE7WxbowvLWbudeyXS8ivl3yFmAQAaxBDhmvmLt
+         XUQk/hxAH2r93o1uQ81FZAkwwX77xxLQ6ilOkyxzNylWWD+CGZygmqarSbvuv5+g5PL1
+         I9lvZ3tPyLSwKr9rdkPgVBMGte9sdRKu/6YAMvPivjm/9FaSl4/Nd7RMdGEGPKl/JP3D
+         VJXc+PwgpunEjhxG8mM7PPYuKx/6zMAoRJHYD3cIPDDc4gSPHEGlPKd6n72Tsq2xRXIM
+         FtKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289876; x=1796894676;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D6WxORlu+CGIdOB2+C2VL4q9pSXBkmiLLiC/rnM+rvM=;
+        b=mjejaCnfXilcwzHZILUKJa4c7wNAHteZPeWrlZfsRhdFCEbg1eT9IFUrcs65rFaPpi
+         MsLYG2qCNTYmI2/V2BKYzs7TOWTOxV+YxSKOZ1q8jv/2DruVit/LRDveauSGarMfdoTd
+         oM4D3RMKsjrccjIx5ItDK5HdmvoznluqErdFp4vCrrAOry3abgNZ36tMbK7VXqeDXNpQ
+         56OOtGaqjOg6pUv67qNuFaLchQwzGt2+RIehsPuBCYNcpYS3JG5qVchDLuUMCglOdrbU
+         /gGzjXSXS7RmjcOzW9/RmCaMNdwDk+dfBdT5BJJCMt/gFwBNGqvOIllCCClIye6oWgGZ
+         4fGQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoPnu/RjkI1/Nq9WwSjGwNnOakK1Y5zUp6+cEUeQFmIE3UjvC5u9GoAr0QXNn1454HIY2BCvjztx9QwHg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Yn4onXkUm+ZN10IoC7sJ36J+Gts7Dv3BCJrBn94z9pH31XdCb
+	qelx1wCa4DF43v3euqWyAGy5GWF3Yd/vN9NQGbcPLIxh7dHPdsKcGssxPGAj++1QlHw=
+X-Gm-Gg: AZFdTZdsq+I0Pzl+TJZSCuuuwHCAAkmFi53y+TS7j6pqCV3F4a6k132VP6ptBzkhv3E
+	1UavX8C/UDYOS9lC4DZFKvSwc0Dajf0aY3zgywGsMW05UPK6OgeVBXnzBB/hlheIm8iSxIbPNqI
+	9yryViI05DBiPGqy1NnVxwQy55Qqn9fXONf+si7suGSoW7PNkZ1rtH7WoPMDod5arO7QPaj7+W1
+	z/B+Fn3gwg3BPBTd7iMNmG7nJhXQZE5JMxH0yub8G03ZA/jxPqxcWarFOjrufVqSOrLjxkQvT72
+	r6BjFAAc0A34SOdN4NNFJvRYN9bq7Wvv3d3rDNU9MyF/Mr8x8NE2jXfyLgrGuc1fsOPYgAUy0Cb
+	WgmBgZoYeVEgj6RlT865lOVbu8qGN5FhFZYeqLLeLsh+IMVyxBwRVcZbA2Cbw+yfeKnW+5Qld5A
+	SJ2Wuutq1Ts/fN4SnR4SYkmdz8wiQ80bgl1sMz0oYZZV/9ky5Lr3xmcsy4SiLxXkF06FiqXlH6v
+	UDuaf8AttwfRB3arqhnuScBc6aw1VCXN6nluM6bn+IHWExYMqS+M+APkoAaSriOYTaxKT1IBVkk
+	CL5ahsucQfiyVz5iB7VvepR/5svGmFpnrdETT2ExQWSc9HL9
+X-Received: by 2002:a17:907:d8f:b0:c52:4f3a:bb15 with SMTP id a640c23a62f3a-c524f3abf8emr60257366b.19.1796289876676;
+        Thu, 03 Dec 2026 01:24:36 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5248eebe17sm53033666b.74.2026.12.03.01.24.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:24:36 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Jiebing Chen <jiebing.chen@amlogic.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+Subject: Re: [PATCH v9 0/2] Add Amlogic S4 audio clock controller support.
+Message-Id: <179628987325.3767986.4052177753363299532.b4-ty@b4>
+Date: Thu, 03 Dec 2026 10:24:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,69 +108,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=303; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=AKNfx16hXc5eXnomkHvLi7OtoqRNCeu7/aeXLmGLoLQ=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCpsGZVaqTLnDvffFgvT2ralUhB8PCu0+vOZnE3t/WO
+ S3/j9H9jlIWBjEuBlkxRZYa7mrxd5JaX2ZN17kNM4eVCWQIAxenAEwk243hf4lHdfFdU38Nk9yn
+ 1zoKNws93sIhWKpucyo0Ja34X0WNNCPD5t9/T3AZfHzClbf1nrAZ97kDV3yqxYyvL9F3exAlXXG
+ SHQA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 02/12/2026 04:45, Kohei Enju wrote:
-> On 11/30 14:25, Steven Price wrote:
->> This series adds the memory management plumbing for CCA, building on the
->> basic RMM support [1]. Thanks to everyone who reviewed and tested the
->> earlier versions.
->>
->> The patches introduce internal Realm VM state, prepare Realm stage-2
->> setup and teardown, and provide RTT mapping and invalidation helpers.
->> Realm memslots are restricted to the lower half of the IPA space because
->> the protected and shared halves alias each other. The final patch
->> connects the helpers to KVM's stage-2 MMU operations.
->>
->> This is the memory management portion of the larger Realm host series.
->> Realm descriptor creation, REC entry and exit, activation, and the new
->> uAPI follow in the integration stack. This series alone does not enable
->> Realm creation.
->>
->> The integration branch [2] includes Realm creation, REC entry and exit,
->> and the remaining host support on top of this series. The MM branch [3]
->> contains just this series.
-> 
-> Hi Steve,
-> 
-> I've tested the v5 integration branch on our real hardware, and I
-> haven't seen any issues so far.
-> 
-> For the series:
-> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+Applied to clk/linux.git (clk-amlogic), thanks!
 
-Thanks!
+[1/2] clk: meson: axg_audio: add S4 support
+      https://git.kernel.org/clk/linux/c/3b9e50f9b381
+[2/2] dt-bindings: clock: meson: Add audio power domain for S4 soc
+      https://git.kernel.org/clk/linux/c/1012408f2833
 
-> I'd also like to review the series if time permits, but unfortunately
-> I've only had enough bandwidth for testing so far :D
-
-No worries - having someone test this on real hardware is very valuable.
-
-Thanks,
-Steve
+Best regards,
+--
+Jerome
 
