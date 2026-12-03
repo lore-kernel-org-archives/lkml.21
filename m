@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796289314;
-	b=fdJ69gdFN/EykXGGzlgBhy8pQNqCtjvDWxpTHhQ2Hd8RUX/j/wgOYbaBr8PRqTQ/ORYy
-	 bAwRDTit3fIB/iOjiq45EaWgYtaWoz7GCglG8294JQ1cmAQCI654Gd9t6wvN4R2R1Ry0Y
-	 1NvePZYJbTZm2gh4RzMC6YdLqpNNhH/t8kmYukr4r8oG0dSMEt6XcLha4yUxOhIZLbHsX
-	 ctbJ3K2jVOl0EUCAUr7M3w5egrACxBa8qUs4lJDm7gA2MG0q3t++DcK3SxMVYFCC0IqmJ
-	 zbSa1tP0SWahyMFxtc3Pai9fCyERhygl2xAbp6bj2g/H6D4AtJD7UJJdVtXIB4S9aHw==
+	b=qDzD1FlghcF88sE6fYvkA9gFPtLhC5WTRpR+QsiynId2H23X0qJJYv31nPmoKXfgsTTb
+	 PBSyInbBTWsu4e1sebmGUGuMf3ZY1Bo/cyXRteiclLoHcJtxhJzRT24F6cLCExIjcDrVh
+	 C8lIKX0rWrfRTWp/IWQ7cuDBkb9C5z3PYfcVKR+l5Pyjl8YP+WUMBOn77frkiA0BUa551
+	 YJCRK37Cl2UNd7hdVblmmZjsjSdFFrbrLhy0crUBNCNmPLq9fl95lR2bXC1NNC4bhWHdF
+	 yR3IV0aOCzRubowjb0P81bBBrPbZ5GSWNA0IpM7zKN4l4Br/HlmWDHeEKClQK8x382Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796289314;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
@@ -14,85 +14,85 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=IUWLCHBJ1gfLyywc8ErYH3PgHIJL78i4PQXb33ynV/s=;
-	b=3NRBiQY0UmlodmFrax1pUQf8Z+OfUogGBNgle+PH7+W8e/fthvJfgPev/HfLBHBFAbq9
-	 kEQ5N8DAWXi/w+BAt9A1xkoA70fo8n10zJ5spDg10t9iZ57uEGE/AEA96ZFLA6VxOqSrV
-	 5sTB3KAXML+UfBEY99f5/neHUlVdDjH+8VdMSrb+3OwvuPrnftM2he2fUx8AvkZbfXGzH
-	 S+CQPoNCqnJ5pDLm4KKhrn/UjeoodyTEluD0oR1KZCPpsh64TrZYJyhq+kukPgkf2Wqts
-	 5rkMxr15Zx/O1gkQ+g6eTLtuDoPWeBJT621mVyZYQcl6CzTTY3BllcU47b4v91rbVDw==
+	bh=cCjgwuwJzYoXRKl4nv6RmRbrHVCfuOUQLVmFFJKnHMs=;
+	b=AhBI0v+70eHKvKIureVqnqEzTLCdg6mfnn8qDgwXnb+yeAdwP5R0vF2/LL5Jp1K08fId
+	 biWmzJyIGLlD/e9wiW9zcsXjfvghnOXeDcy/1XVFKB6wRXF1ilwSHdodw25HAPo/lDcGP
+	 SSnnhbxLTj5SS/w4ABi3Gyt7QWYTPSZ8lOuQe0I5kw0t/H3uF5Cynsd7QrtzSeKY+yj/Z
+	 F67mCw2rIuWD3RwQNvbaKLh0masYyPpBNdjw7o5UDWgmA/8Ax2XZHIIQ8+6PZ9akaayWs
+	 N8NpH+hXWjpwRullIQR3aWs3nPhcjFGG80cJrdc6xt+oaXNo2VDRlB7CSNqfoGg7EAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cRBaOyAP;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XDOmXJB9;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C526260A6F69
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C526260A6F69
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB82A606A687
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB82A606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cRBaOyAP
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso8564077a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XDOmXJB9
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so6088804a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:13 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289310; x=1796894110;
+        d=1e100.net; s=20260707; t=1796289313; x=1796894113;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IUWLCHBJ1gfLyywc8ErYH3PgHIJL78i4PQXb33ynV/s=;
-        b=FXKS/TmgSN9EMEH0y4L+jHGfkr8nWh+tWTV9+WywxMk+y6UQZq034Foweg8nCQreIT
-         sVzR17bqiQqjc++PfkGzdwZvXVvr8CDc9hi82XZm3WmBjfTiMkxAPX3w+H/syex/lgJp
-         hlK04TH85VuChpQwcEGU6dArciWDSqP71VYA1Vv/5+UvLlftLzg9IV5i+Kwd33MS5G6E
-         RH90PVLN2/5zmxED65g/OUQHhPEjusLKQF4d6J5/K0VfTwNR7vY/+QXXlHna8iWLddUk
-         A9mlOwnyq+kY1XA8SGA+j8jAc6aOV8US2NwzNTALEZM64Q/9psO/1uaBeZBqLu8YVPA4
-         HGLg==
-X-Forwarded-Encrypted: i=1; AL+hErFDDd876JX7Jm/kUAQUtak1r2VDeH9YiEIP2gFN00vH0m1yMrBJ4rKS1Ey4M9HPZzcg24PnVabOVyEw/FI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96ZzDUkvWIvBmk3L3Kq9S3bwdClXSGXPSHzZcpl/SbIc47XFrJ
-	VdIjV+vtoEixYfpC3Y3TS/YUw/hzLwYVkFjVitlG6poSbgEElXqi3tcSmXZPCezi/ji7EglzEOW
-	5tynzZA85Sly/Q7lN+BvlNJKxbksPbRYFiW2ahnLu31LTS/jV5aavzQsLeiVNxYJV9AncpECgd0
-	qpPOhHCljalDYaa675VEaM1cj1SjkQ6kmz20fD0Rn6kxWTjc2JrFvA7hus/nzF+oNy6D5SMu+19
-	1XfnkaU6MWm+pbUzMvbspukhg==
-X-Gm-Gg: AZFdTZf24L8n2M8NWvLHrEGfFV+g5aKlKfm8UlDu4zU4kK7i94BI5dnCaHnK6KwNqkp
-	no4Ns7m0wB1jcfUbwIrWEucpcjGOtiRCD6kEPJFuAueHpOP6pCAnIJQ/SusRFDOj9577TOfnjoL
-	bw138Mn/Tbkm9CMm2tKJyUpMifXu5iqRbu85+6d8g3OUI5F96VdadWY4ojGlZbK7mqQAzq0f4dl
-	HAMyw0vZBZKhMw3yYbJMhM/Wf3lQbj4xLmt8FIm42NHVHDHsHc9VX5/LjhJw4hLue6Rmqq2aNlF
-	cNC8f+yipnTLMz4rsmBpTOES23bhhB6TF6HRat3SGyuNwpEu4dnA2Wp02aNGgaA8MfkRCPQGBnD
-	CtE2TcbhNkDKmU5A5lxiZ44UcATdklHO+Fy+Q37DPQlhDFzIEIdGGda8l1Pi3NJCYRAq2lJHWKY
-	QD3X7X6yui3wCRtFiXYD9jRd6jxygQT7J1Jfvu9/JGtA==
-X-Received: by 2002:a17:90b:5109:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b41c95ce8amr44575697a91.57.1796289310001;
-        Thu, 03 Dec 2026 01:15:10 -0800 (PST)
+        bh=cCjgwuwJzYoXRKl4nv6RmRbrHVCfuOUQLVmFFJKnHMs=;
+        b=qGUikQ0g+m5D/THwBlunL5w94hQo2Yx86lio/MbJcRuQYe+XmuU/OJr6bd35XiXU/z
+         sUapHmx6yrCJC+cheVafzyi3tdcU0PFn/0okRPI2+xTvc5RdRFwiyV1e43hemR9MiPGE
+         lAZsiwUWAe2UtZa2G3UegbxpyRGpDNGj2MAe/6MerzHa4exm6zabHmSOXQWhpWASg9Sa
+         Tj3dbziEbs4uRTqt9VNH63/Yv1CMhuTSKLIKrJ6lK/LPj+5c+FJdVhlaUXE5yJdltRWC
+         rUEdXaq9YSVYJ4ElKWVTZ6864eh41z1c6p4Xezxu5EWJTRDnK+KR3zSFbrtAnxO3dz8k
+         IVXw==
+X-Forwarded-Encrypted: i=1; AL+hErEb2r6yWQO62PeK3hRgovGpZUYI+ejrEdBN5+rfEKySzhdy1lRrqSBgUiVvVhyzjzMGAZSOLbbHFzDy1Y8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ey0PVOsUJNspH+doXaHVOqnh43nJA+F8J4VWz6r37ed3lRW0w
+	bqj1oIZZBCEuZfjpEf/p1m0smZ5JExhtDolP2NAHBk901cXcqL9ogGheIpdOPUNaawPmyRTLh+q
+	yRCqOYfP9qz9FrCRNgkoy1FrT8psWZdl1r8yJmNl0xEzALXQFlzyVYgaPEb6tES526gBMZAGHmb
+	MlrshEDFnSJr6ZsTbdnRApny84U4LJaFe5x5pVG9MFNUY62Yo7dVdq5rqR5KpG8VblfypCKe6IA
+	xpM+CWGD1jiQOkoiFeoeuVlJA==
+X-Gm-Gg: AZFdTZcqARqSjuXQ57hYfZu9bdJmRZqGYxeJXTv//WfuxH9Y3yoU6uku0KNrd3ya/Am
+	YKHX3AdNHLP6DfvEsX/ZXVc8nysKg6Sz/uVPX/sMdM6Azmugn1KpyTBTbMvnX3sp68wZKZP6pX7
+	SDrkiefVFUXNWmnEmZnVFtW2gyigg5byHQX/b7NCrALOggX7N7IuE4VrSQxAu7ENzL9cjecDTE2
+	96gp9hAfebA1uE4Szgv/oINV317vmeKI0su2fqmrKqxnss5YZNU2btfnxzF7qfoxP9e9Q+IpS9m
+	7Qm8fkRFAQcKlhLjyi6hW21dbMkUUivnDzSiOVbnvTwPVwrRXvH7O5w0O00vyr8m9Fl41FjQGLf
+	rJyxWCIsKzwGUadtT2gGij8o35nASsJylVpGZMJ8VEGKCECC3zH5NXM8eCQocBOzccrLb+q6VEm
+	QXa3cFqVijkxLjPKElRwwwE4FzGlEAajLy8gIUTtxLAA==
+X-Received: by 2002:a17:90b:35c3:b0:3b0:9782:8721 with SMTP id 98e67ed59e1d1-3b41c946374mr40004639a91.36.1796289312647;
+        Thu, 03 Dec 2026 01:15:12 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7853d63sm1483992a91.7.2026.12.03.01.15.09
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c72f63dcsm1511018a91.0.2026.12.03.01.15.12
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:15:09 -0800 (PST)
+        Thu, 03 Dec 2026 01:15:12 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55db3f05536so154888611cf.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:09 -0800 (PST)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2bde4c78so202243701cf.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796289309; x=1796894109; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796289311; x=1796894111; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IUWLCHBJ1gfLyywc8ErYH3PgHIJL78i4PQXb33ynV/s=;
-        b=cRBaOyAPd1SQW23/Bgxve9W8iqGjdn6cffGMUFsdf+qlenmA0+LWpO9voMxZvX0vN3
-         9n77/3JptLCxL3n0RYfnG4heAYtzTVmyGwvh3VOkTCDwyHKSRVK1RgasfCLEOAaKSOTE
-         rMJt565/pZ/Y5XGRODiptk8gKgrT71vdG5wZA=
-X-Forwarded-Encrypted: i=1; AL+hErHrzVUXojntSZ84wWmHTVpLBUU6U5gPeIl+WbSk+skgXNCXdeTAwMSuxnOTX2sQZj0BSJMvVRCVkeW2U30=@vger.kernel.org
-X-Received: by 2002:a05:622a:4d93:b0:55d:2e93:ffad with SMTP id d75a77b69052e-55d76ac5898mr830632441cf.37.1796289308807;
-        Thu, 03 Dec 2026 01:15:08 -0800 (PST)
-X-Received: by 2002:a05:622a:4d93:b0:55d:2e93:ffad with SMTP id d75a77b69052e-55d76ac5898mr830632221cf.37.1796289308397;
-        Thu, 03 Dec 2026 01:15:08 -0800 (PST)
+        bh=cCjgwuwJzYoXRKl4nv6RmRbrHVCfuOUQLVmFFJKnHMs=;
+        b=XDOmXJB9YihYUmOnHw+hS0K5mEITXsSKh+B6cGbgwQUPmPscFawcrAAauEbVNKQTgz
+         yY5ytzdDkUb8m+mooWwnTr0a8ORiVCnvDgnZb41ymL7xSSSZR6ULLwMF71VNpbSwAzHE
+         y+IhSN/3iDYKc7QsdOFUH7ELDu/Yxs+WFoCvI=
+X-Forwarded-Encrypted: i=1; AL+hErGtxXTENCPvqFSAxcMhpFMF6SXqfKLD9OydC8j15kvsuCExPS7tMArmJym9DjL+mUY9UZh/dA6i5jXJook=@vger.kernel.org
+X-Received: by 2002:a05:622a:2283:b0:535:1b18:202 with SMTP id d75a77b69052e-55d769ea03cmr797075991cf.16.1796289311082;
+        Thu, 03 Dec 2026 01:15:11 -0800 (PST)
+X-Received: by 2002:a05:622a:2283:b0:535:1b18:202 with SMTP id d75a77b69052e-55d769ea03cmr797075371cf.16.1796289310557;
+        Thu, 03 Dec 2026 01:15:10 -0800 (PST)
 Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d784517casm356148441cf.3.2026.12.03.01.15.06
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d784517casm356148441cf.3.2026.12.03.01.15.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:15:07 -0800 (PST)
+        Thu, 03 Dec 2026 01:15:09 -0800 (PST)
 From: Arend van Spriel <arend.vanspriel@broadcom.com>
 To: Ragul Balaji <ragulbaby@gmail.com>
 Cc: linux-wireless@vger.kernel.org,
@@ -102,12 +102,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Ho Jie Feng <hjf3108@gmail.com>,
 	brcm80211-dev-list.pdl@broadcom.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v2 08/11] wifi: brcmsmac: move the RTS rate selection to rate.c
-Date: Thu,  3 Dec 2026 10:14:43 +0100
-Message-ID: <20261203091446.3360602-9-arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless-next v2 09/11] wifi: brcm80211: move the rate helpers of brcmsmac to brcmutil
+Date: Thu,  3 Dec 2026 10:14:44 +0100
+Message-ID: <20261203091446.3360602-10-arend.vanspriel@broadcom.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261127061147.506129-9-ragulbaby@gmail.com>
-References: <20261127061147.506129-9-ragulbaby@gmail.com>
+In-Reply-To: <20261127061147.506129-10-ragulbaby@gmail.com>
+References: <20261127061147.506129-10-ragulbaby@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,21 +120,50 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, 27 Nov 2026 14:11:38 +0800, Ragul Balaji <ragulbaby@gmail.com> wrote:
-> Move the RTS and CTS ratespec selection of
-> brcms_c_rspec_to_rts_rspec() to rate.c as brcmu_rspec_to_rts_rspec(),
+On Fri, 27 Nov 2026 14:11:39 +0800, Ragul Balaji <ragulbaby@gmail.com> wrote:
+> Move rate.c to brcmutil in preparation for the new driver.
+>
+> PHYTYPE_IS() depends on the PHY configuration of brcmsmac, so
+> brcmu_rateset_default() compares the PHY types directly, which is the
+> same for the N and LCN PHYs that brcmsmac attaches. brcmu_ofdm_rates
+> is only used in rate.c and becomes static.
 >
 > Signed-off-by: Ragul Balaji <ragulbaby@gmail.com>
 > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 > ---
->  .../broadcom/brcm80211/brcmsmac/main.c        | 62 +++----------------
->  .../broadcom/brcm80211/brcmsmac/rate.c        | 49 +++++++++++++++
->  .../broadcom/brcm80211/brcmsmac/rate.h        | 10 +++
->  3 files changed, 68 insertions(+), 53 deletions(-)
+>  .../broadcom/brcm80211/brcmsmac/Makefile      |   1 -
+>  .../broadcom/brcm80211/brcmsmac/ampdu.c       |   2 +-
+>  .../broadcom/brcm80211/brcmsmac/main.c        |   2 +-
+>  .../broadcom/brcm80211/brcmsmac/pub.h         |  25 +--
+>  .../broadcom/brcm80211/brcmsmac/stf.c         |   2 +-
+>  .../broadcom/brcm80211/brcmutil/Makefile      |   2 +-
+>  .../brcm80211/{brcmsmac => brcmutil}/rate.c   | 142 +++++++++++-------
+>  .../{brcmsmac/rate.h => include/brcmu_rate.h} |  38 +++--
+>  8 files changed, 118 insertions(+), 96 deletions(-)
+>  rename drivers/net/wireless/broadcom/brcm80211/{brcmsmac => brcmutil}/rate.c (85%)
+>  rename drivers/net/wireless/broadcom/brcm80211/{brcmsmac/rate.h => include/brcmu_rate.h} (89%)
 
-The commit message ends with a comma and appears incomplete. Please finish
-the sentence and mention that BRCMS_PHY_11N_CAP() becomes an explicit
-PHY_TYPE_N/LCN/SSN test and that brcmu_frametype() moves to the header.
+Besides the move this patch converts CEIL() to DIV_ROUND_UP(), changes
+several conditions, makes symbols static and adds exports. Please do the
+conversions in brcmsmac before the move so the move is easier to review,
+or at least list all of them in the commit message.
+
+The shared header also retains names such as struct brcms_c_rateset,
+struct brcms_mcs_info and BRCMS_* rate macros. Please complete the
+brcms-to-brcmu naming conversion for the shared API.
+
+[...]
+
+> @@ -7,4 +7,4 @@
+>  ccflags-y := -I $(src)/../include
+>  
+>  obj-$(CONFIG_BRCMUTIL)	+= brcmutil.o
+> -brcmutil-objs	= utils.o d11.o
+> +brcmutil-objs	= utils.o d11.o rate.o
+
+brcmfmac also selects BRCMUTIL, so brcmfmac-only configurations now carry
+rate.o and, after patch 10, band.o without using them. Please make these
+objects conditional on a driver that needs the shared helpers.
 
 Regards,
 Arend
