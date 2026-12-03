@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332712;
-	b=MZoVlqW0XUqxbnGp5l+YoFU00StMYEMlwh9gK/UvYnx6shwwIdu3NP6FplEWNUUy2u8b
-	 trrAvR8oH8v34zzYw2lmxOcvUG9QtwRPzH4ySTEx0xzW08aZhva2kZdvy7HyyceUyMnb9
-	 jEAlmV2S8r0oqw97pFfybHhHJnw2MFruJYJ90QQyZZ6y5Rf+6xxx3cBWdn+Tmkljrov5G
-	 rr4bC1TV71qYy0/UZu5L7ATtT5RNUvGypvPxeCY0s2qYddEICLgxddf3PQl3CTeyvUoZq
-	 1CNy5XrFFzN38enBTwYcetZjtnJTnfe+zwejLpVMXv2SyVv8ovSDgFjZqIjOXZmdihg==
+	t=1796332856;
+	b=CmtHWcodhy916T7lfH1jcaaWmrKX5kE7Tl4XucMc9y2/QTX1jSKVBBJSsKBhNjli4E4S
+	 EIao+F3VwUBGJItTn0smr3IcGq4qz+VZAcGhBHtGBBlFXSrH/BEuRCvrhwQqRNj2OiK6m
+	 TTBAvHEPFkNJCMueHt4cayqYwzWWQGT9evn1WhtmzXdioFIJqo4FpFzdXh8bubs1NCQbT
+	 kldsNJ5YFTKv37CSIxz8i2MtQZagTqBBJQWQqWuHT5PUr4hUde2Stv/9UXyI7OI/1XenB
+	 gAsWqsqZ8s4kI4hTAn8kA5KmPnJx5E4ei4cv6TE1JxnpeF9u9LczUT7BrjdF0b8FohA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332712;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
-	b=y6FsPxZFDjG0LSRdU5gIrIiNriBlbpy/31eBRB135Y47vigCmz12d1ilIfnG3bAqezdz
-	 Xt4AQKWj+rbPoRWkebamnvDwmoDI2OMr1cLuu1bTZ30FyO5+sFk4tfOWgvzIRxHPtxtjn
-	 WnhdWX1Ji8H0YY2DSastYMwumZifSkxvgeIjSR6hcDnJRO1xds0HdCXWLTg07Rg75IkID
-	 zUG136gXkg4tmu7Zw1RFT5rlaBUXEe0WfxhxUTBcOYFkW+hs7psPLqQiQgV43aKD7ARge
-	 ZLWuncT2mL2WLmLGH9uuuTWuuvZGBZio3/4pub3lfNfy97n9yueeCq9LIiFU5dmPoLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=62wA3w/yhb4gSCU5v7A3ATJTUPe6RNoOmUvQpZ1hbI4=;
+	b=XoFIjss0tBYWO/5dcv2xJgi0TWJR8+c8iavrbJriK+mOiIj4pn0B3epKW+7N/NXj4D5w
+	 JP9XYugC7DXBgwnzOzRQKG+FphwCUfRLUkqJPWi8uf21p0v4ugSqBH92rd4wt9cMQffHb
+	 LX42EzrlX5yivATKoL38LbaBlBmX5YbnYGs+UM4g/Ya2a1XoUbvroumVFXGWoq/DMmo8V
+	 V/X5STxj7WWNuzb8duuRA+3BKJB0uPm2WB5ucUR0869a7ad08lRE0bNFc8FQGzlUXQlR0
+	 edbjKwtYW+mMhdlUaaRJseCVmpYlll6qHbipU8WdX5/gHCv+aabdsgBSkxM0H+h9hHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EJCpRxAe;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B950B606A322;
-	Thu,  3 Dec 2026 21:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2F7606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2F7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A8A1F000C2;
-	Thu,  3 Dec 2026 21:18:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796332712;
-	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n+qqpCYL/o5dRG3yc7/3rvKKEP26tD4Rgt6Pg7nuUGdyIh7ysXSSpKvvYS+Tt64p9
-	 xRC7tKYbf2/dC2avWkAImR258LK+FQQ6O7IMksNQEminlNFjLtgdh3gRsA+Mtbp3u7
-	 AZp5Wdy5Q3xjTd89zcy2o/1iM1TF59p2lG8XIU5FZZnJguoli9felyRrN5h83svAeX
-	 DXU5Kj4zt0PHyv8Kozwi+1SCc32Gq9ImSFAPDFwfRqVgv+GSnexxIWeAdhr7lGSDz9
-	 0Of0/xav/njntO0Vjoyf3Y5Wzx+F9YtN4NYUCmJ2REsRoSsj6ZavYyCPNwS+EXZcnR
-	 H3W80O0INQWQg==
-From: Sven Peter <sven@kernel.org>
-To: Neal Gompa <neal@gompa.dev>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mark Kettenis <kettenis@openbsd.org>,
-	Joshua Peisach <jpeisach@ubuntu.com>,
-	Michael Reeves <michael.reeves077@gmail.com>,
-	Janne Grunau <j@jannau.net>
-Cc: Sven Peter <sven@kernel.org>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yureka Lilian <yureka@cyberchaos.dev>,
-	Alyssa Milburn <amilburn@zall.org>
-Subject: Re: [PATCH v2 0/7] Apple M3, M3 Pro/Max/Ultra PCIe device trees
-Date: Thu,  3 Dec 2026 22:18:16 +0100
-Message-ID: <179633266302.37676.15809465977473533459.b4-ty@b4>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
-References: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EJCpRxAe
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a065e2933fso300573b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796332855; x=1796937655; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=62wA3w/yhb4gSCU5v7A3ATJTUPe6RNoOmUvQpZ1hbI4=;
+        b=EJCpRxAefcw5J/SLhuthErJ1xEyhQBr1rnuou4LhUcCNrZvtbUOZ83V8lVg9xomR63
+         H6tJuvGyr/vn/JW1at6mHsiCTOHmlz2TlhFfsiPyMeqtnM77X8l8Qac/Z5DXf5zeVioL
+         G+qX34Lkm7axP8WvZwKiyWn4r2mJK1KxFIksCbntjmegMwSSoBgRX1L/dMMbTyjZ7Lqa
+         zZ6e4xiYlOLyUB54rijS8/yZEKuy5tYMgV9asJ9h5aeCZ+xXpVh4B4MgSrwJH3sdAEJj
+         LxAg2Jpuu/7F8Lg0JqLVSdXNH8xEvavM3RW84QQt5TqCDMObkdG/lMlslJCPuqrApvz0
+         4vCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796332855; x=1796937655;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=62wA3w/yhb4gSCU5v7A3ATJTUPe6RNoOmUvQpZ1hbI4=;
+        b=BkWNhWDXCtBoJpEq++X/uqNKrN/BVc/mD3t4MW1u01a0+b24KnnkL9sGl2fHDGNT/f
+         Myv6b/oTH0vMtWKfmjcmWYqZv3giGqGm5tVPWpMAEemYrfMuSYNf+gDkkhdBJ+Taf9z1
+         k0tqaq2T8unkJJQJnI5MO5QFyuXBHLQkhnhhbe5J4jZ5dE6ObotANzq0yOHU0MFxwGPn
+         ozYiG1tJz2AgekyQ1CXR0bWIRNUDuoNbO1Yvl7eWU2HFP+L8uNctQrrPSyYvlGsOl1lO
+         AWlcXjZAiKy8BaeahBShO8CrcaOBW3Ngoq9krB279AHzGW/awr7G7DuVZ/mwqDjht7z7
+         QhdA==
+X-Forwarded-Encrypted: i=1; AL+hErHBriKCEKRNalHeO4vQqeCYsVQCnBC7Ilkobk3j3tq7ZIseLqLjSMjQG8eO+knTGxSv7wMILP2SWzW78ho=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Lyr+CpSkCWO/mhEYfz4+Me1uuvzASv1zlcQWPI/au0wutFjHw
+	AR3hbTWPhPeDUMVbc9gveOXZScS79FbmKr+kpzHP9DGtnWkZtugacDNlPGt5/j9m0RB63wOseeT
+	QfxCL+Y2OMvsoBmo85kjYxg==
+X-Received: from pfme2.prod.google.com ([2002:aa7:98c2:0:b0:8b5:d577:733d])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:9511:b0:89f:e64f:c34a with SMTP id d2e1a72fcca58-8de2e3dc0bemr114016b3a.46.1796332855035;
+ Thu, 03 Dec 2026 13:20:55 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:20:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,43 +75,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203212054.2957430-1-jthoughton@google.com>
+Subject: [PATCH v2 0/4] KVM: Don't let dirty ring resets pass dirty_index
+From: James Houghton <jthoughton@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 08 Nov 2026 15:22:34 +0100, Janne Grunau wrote:
-> Hej,
-> 
-> this series contains the device tree changes for PCIe support on all
-> M3, M3 Pro, M3 Max and M3 Ultra devices.
-> The PCIe controller on these SoCs is compatible to the M2 Pro/Max one.
-> So add the new per SoC compatibles to the dt-bindings and add PCIe
-> device nodes for all M3, M3 Pro, M3 Max and M3 Ultra devices.
-> The series contains a fix for the M3 (t8122) power-state devices tree
-> nodes. A power-state required for the PCIe controller and the NVMe was
-> not correctly represented. MacOS keeps this power-state always on and so
-> does the device tree for M2 Pro/Max. Do the same on M3.
-> 
-> [...]
+Fix a userspace-triggerable WARN in kvm_dirty_ring_push() reported by
+syzbot[1], and tidy up the memory ordering and annotations around the
+dirty ring indices while in the area.
 
-Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks!
+Patch 1 is the fix. The dirty ring is mapped writable into userspace, so
+userspace can set KVM_DIRTY_GFN_F_RESET on entries that KVM never pushed.
+KVM_RESET_DIRTY_RINGS then advances reset_index past dirty_index, the u32
+math in kvm_dirty_ring_used() underflows, and the next push hits
+WARN_ON_ONCE(kvm_dirty_ring_full(ring)). Stop resetting entries once
+reset_index catches up to dirty_index, and bump dirty_index before
+publishing the DIRTY flag, so that a VMM that reaps the ring while the
+vCPU is running never has a legitimately harvested entry skipped.
 
-[1/7] arm64: dts: apple: t8122: Keep ps_apcie_phy_sw always-on
-      https://github.com/AsahiLinux/linux/commit/5cb176a19ebd
-[2/7] dt-bindings: PCI: apple,pcie: Add M3 generation compatibles
-      https://github.com/AsahiLinux/linux/commit/00fdfef7c08b
-[3/7] arm64: dts: apple: t6030: Add PCIe nodes
-      https://github.com/AsahiLinux/linux/commit/f21e184f6800
-[4/7] arm64: dts: apple: t6031: Add PCIe nodes
-      https://github.com/AsahiLinux/linux/commit/e7853274b254
-[5/7] arm64: dts: apple: t8122: Add PCIe device nodes
-      https://github.com/AsahiLinux/linux/commit/0d2fbb192c9c
-[6/7] arm64: dts: apple: t603x-j514-j516: Add PCIe device nodes
-      https://github.com/AsahiLinux/linux/commit/b6435b30e43a
-[7/7] arm64: dts: apple: t6032-j575d: Add PCIe device nodes
-      https://github.com/AsahiLinux/linux/commit/d86d0dd52a9d
+Patch 2 converts the DIRTY side of the flags handshake with userspace to
+smp_store_release(), to match the acquire/release semantics already used
+for the RESET side. No functional change intended.
 
-Best regards,
+Patch 3 is optional. It marks the remaining concurrent accesses to the
+ring indices: WRITE_ONCE() for reset_index, which the vCPU reads with
+READ_ONCE(), and READ_ONCE() for the reads of the other task's index in
+the kvm_dirty_ring_push and kvm_dirty_ring_reset tracepoints. I'm not
+aware of any KCSAN reports or miscompiles, so this mostly documents the
+concurrency and ensures the compiler can't tear or refetch the accesses.
+Feel free to drop it if that is appropriate.
+
+Patch 4 adds a regression test for patch 1 to dirty_log_test. It fails
+without patch 1 (KVM resets two entries it never pushed), and passes with
+the series applied, including with a minimally sized ring so that the
+vCPU repeatedly exits with KVM_EXIT_DIRTY_RING_FULL while the ring is
+being reaped.
+
+v2:
+ - Rebase onto v7.4-rc5.
+ - Selftest: clear the bogus RESET flags after verifying that KVM doesn't
+   reset them, so that they can't race with KVM pushing to the entries
+   while the ring is being reaped[2].
+
+v1: https://lore.kernel.org/kvm/20261117212913.3634487-1-jthoughton@google.com
+
+[1] https://lore.kernel.org/kvm/6afbad4d.f3cfa7c9.844a4.0002.GAE@google.com
+[2] https://lore.kernel.org/kvm/sashiko-outbox-219706@kernel.org
+
+James Houghton (4):
+  KVM: Don't reset dirty ring entries that KVM hasn't pushed
+  KVM: Use smp_store_release() to mark dirty ring entries as dirtied
+  KVM: Annotate concurrent accesses to dirty ring indices
+  KVM: selftests: Verify KVM doesn't reset unused dirty ring entries
+
+ include/trace/events/kvm.h                   |  4 ++--
+ tools/testing/selftests/kvm/dirty_log_test.c | 25 ++++++++++++++++++++
+ virt/kvm/dirty_ring.c                        | 23 +++++++++++++-----
+ 3 files changed, 44 insertions(+), 8 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Sven Peter <sven@kernel.org>
+2.56.1.915.g69d5ec7298-goog
 
