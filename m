@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293531;
-	b=GlY34FAkacgsf3hdK/Jrk5TCQU1uZqY908TRm7BN9UE3vJRNkwifTaBOtdV9yPle/UH+
-	 oUrDCk2IhfYD8UdfPDQ0F4eS2MQ1gO36CGwgj72dVSdzO5uQgUk34sPYY6MO3yvSBMb2U
-	 KOkxrD6i5haO7ppZBwPFrqArPWPkccsY34MrVygtURUNSDlyyT/W+s4od1YcZhXZMx7Au
-	 1XyXXzsDY7BAcQ+0vZH7AwaiEBI64oBvGe8YI9b4hCM2JSsbibIz4NlbUVq5DDOvU6MAu
-	 mp60FzzCjjtlmv7tKhUBTtjCLPhS9TtJOus84gJhof+93QBmNLELUbUu71Ox3ouR+2A==
+	t=1796293562;
+	b=4DCV+KRvs8yzDZcgEn5f1BeG9hKODO4hoB2ybSwpm668G5v4IhRzgE3Hp1UDN6KpFc52
+	 5BfyIVzEwIQkUY/cfmnR+nrpHVcL9xOY3Olvnt0zbgX37gkpiLuHv1UERatBAmd7QNzgK
+	 KTuLVE2UR63RAh5n14tn9l1lVIY+wRyDSC7LpFG5h+kzy+C6S+IMMUzVicLm+9K0xI+ih
+	 Q6koFbfATIhlaWpyHgGcFhyki2S68tINzHu7rJ1vGqSu5ori27ztJZbnGcmHIOl4xHaGD
+	 ys5FAhB4vTWJIo2EWZaQL/MpmXaWklftds6B2r14YHU2NIMSqVT5q4a0TxgU/Vn8KAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Jxnu/0JQQ5KFVNEga1f8CmP/78itcNvO1Ps/MzeJ8FY=;
-	b=aW+8cKvfXWEcSJWtxq9a8jghgRBAZB68qreTuvxK38ZIXe31YqfQol/ubakjlCIq61KN
-	 8woyiIDCqR32dOAC6tVKAyjtzG9fM0H2j10s9PTHDNDrAfSDiBua4+0UkkAVlaPl0vLUm
-	 7eCwYm8vQHJJ+Xa6Drtf8GhSiOxsLG7xnSSe71oJ5jO8vLN59gjGmj5nsRFCQveOQJ5HB
-	 S2jfU+6MkUvM0fKlmwDCyohunRz/J7hYD8zm/QigqQqr7ZGMrkoAMON0r5s+Xz37w7ufE
-	 3BZ5mRDB+B5KOvaZfpbRspvlmTn7NydQ7bsfGexmMDdhzfQYhv5Nc00FLl/B8quxmcA==
+	bh=6J0SjAErLNlpqc35ipC9n6hhYVBpuygEHSX7KVdn0bc=;
+	b=eSUQ8QkHQy2rf+tLApdHyGPVSo5TLe1ybC0fVqUFJE5V9sIy5EnHjVuO9OHqmI8XSBG9
+	 aiZYabNn00U1BEnNGNLti4SZwVv9nALQEyxHnihyNVuNARVPQznrti5lvqeZutsxP3Kkh
+	 IuZsYNigfFx0xt8CiitgSHw1qAF6muLSE7iKkKI+ZrK3HMl8GCF0gClYVLeyTpoBHKdhg
+	 xVn5A5v6FhWFFvASEPUASXrNAxuCh/xh2pz6yECZp0sQFfRLfO1chsDVpdwBbJ03nGu8y
+	 qPqv7GAqXdOLizZ+0lVGbP68SsRHR35nczGICuJ1mKBnh9t8KkENPz3xIbYfx7iWlcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZmJT16d;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZ0qJPAH;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83820606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83820606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8A9606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:26:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8A9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZmJT16d
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so11687777f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:25:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZ0qJPAH
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso391621f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:26:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293530; x=1796898330; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796293560; x=1796898360; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Jxnu/0JQQ5KFVNEga1f8CmP/78itcNvO1Ps/MzeJ8FY=;
-        b=AZmJT16d6rZ9dmR/vMvQUusqouxRnkfJOjcGQOADNMe6g0i8Ysgu6pbRtVp0rWJvwC
-         un4W0M3l4GyqaciJnmAdNE86lTK10KsfN23qQHrvpeVDvC/3DBhFibhvuLH7fLdixXXc
-         hYQJNMsldF+KPaaduBqEv/wK/vJm+++px3OLksHp4ugrFo9+MtEMHb0IWtwt+xX6ueWf
-         Rm1WapWlzXcrFkRxYEspdjmmyWBGzO5ldy/7T+P7pU8+UiRVoQMAN1m+ndzpOsRrFEI6
-         anVN/0atKb2S433plaqcmFHPy487u36TXv4L1MjqnWztoo79Yjg6jCw8X0EXO5aH+o9Q
-         M61g==
+        bh=6J0SjAErLNlpqc35ipC9n6hhYVBpuygEHSX7KVdn0bc=;
+        b=vZ0qJPAHFPu4FNPUBpPQ3rhT1bKRjrbpyJQL7zv6bcNYdDEX4h5QZanl6dpG2kKNs8
+         62SHe+5NyKnQJ0ui3cMqC/AMqJP3hu4KcAGiw2TsbwPSmgqyXhdofs8LduP/MBqK1xUX
+         BdOPGvfM/vRBEpRDLDzCa8wjr0CNfhVfslJDedBDI6Rar1DiHJcU8LFGysKy7IkICqL0
+         r394+rMSEbJ9Mi331dY2aaqSR6WUcupnFmG4wyWKjwKT8f6PbsC73wpjG72pVLdjA2Zz
+         IR1FfU8PXRz8pBcVD3q6pUnVoSRVhpJ9jF1yIKOEXfUa+4zc4yxOpoLEVDLqLTDGZeqt
+         BSSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293530; x=1796898330;
+        d=1e100.net; s=20260707; t=1796293560; x=1796898360;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jxnu/0JQQ5KFVNEga1f8CmP/78itcNvO1Ps/MzeJ8FY=;
-        b=XKb3yiKLzrilVioPAks5uGubKZ2Ogq1sdCeYyyRLP5UozMSCYVajZta2F5nQhTHerb
-         d4MWJ+YfmK6k1Id4MvXZV3zsukiu2SO8Ou32Rj0WoflJ2iGvPwc3Q9RNXQdT7LA+1Poi
-         HPebk4k7LYQtI8lPc6UWWb0MNJhhPTV10FlQDOWWhV+FVpFCaxEGVXyC3mk029iz/LtZ
-         KeQkn7dY8q1PfkZ/vciadDanhqUCxlcpFjCnv7/DDlyGRGlsO+ybwlp+5AOSIMLeQFl/
-         Yzb3d2YZsmfOD4UQVlwL50xtNQx3vKZTSZco8AMhijurS9AtM52P33dp9Dy4aF3kv/Iv
-         A5LA==
-X-Forwarded-Encrypted: i=1; AL+hErH+OshMZC0YyInxAWyFgXoSdcz4vX5z8mbeea6hF8J+fBmRvRUd+MOpBpBDQVLMs/t/aiycvl4Bc7bICK4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89hnxQ2ysmsx9En2uONnNnVDlzhzbH0hUu2is0aBJ1r+j0Bap4
-	m7aPBZh7AuIR38C/AWCH02XQjIoc6weSpbhc/1slyghw5G9GhrxTPVT7QnCgEcegfgI=
-X-Gm-Gg: AZFdTZcwElZSGKn3l4mXiFdoGlUSVWvy8BQzjzUwn4oEY5H1vSEjyFNVMsm1GqCI9Wt
-	SJr9iQ7XGtV04vuEbI0Ma77OeNk4tsKZeCZ8F9PKKPkKi7kWC3L7mw7Ccp2UZcSjLWcsFWmd/XA
-	qKpdNS0dy/CaEhkprENXX0Lpn8yrdUN2oGi3LIdCLCOPR5uBHjcsK+nJRbntpdInTYIODwKAusQ
-	AxnFz5dLQOX4xmqt21Ha5fBFrLzUZKrUt8LQP9yKs15EzEEF/CS7RJt3aqUNc8rBpiPbsZpzOuY
-	B03CUkMqiOLIImSpBzXBM1pTcwiHbylU3nmyl/u8pdQLFiaOxESoQucOCGLY0WyHmhpl9gIBlqp
-	W81MtgSpoHwUm8Cxqn0cobEO1Znw98wJkLEEY8QvXdMg4X1cL7psEgjVCLIyKlvcpKPZIoTZh91
-	J9sUpD4e+J1RSHGMwiNlcL7NFh4y2kJxu/QYQboEcgCdnlNIurySnU+lKQHN5OTQ4PcTOHaor5z
-	kyBUH3SaSTac1pMN1k4lel2qs7KMdZSoL58fk0CdnM8mAJ+y8uxxCymdwulhJFQRTkPBSs4rYRC
-	f9gh5mzn338uzREUSbQETUDMYxyuR2HuLOIZaemSPUqNPX4ozUmClK967UiNCCdh2YVPyy+Ok3f
-	AhtczfctS
-X-Received: by 2002:a5d:64c8:0:b0:4a6:c5f4:cdf7 with SMTP id ffacd0b85a97d-4abaa976b7fmr77658734f8f.5.1796293529739;
-        Thu, 03 Dec 2026 02:25:29 -0800 (PST)
+        bh=6J0SjAErLNlpqc35ipC9n6hhYVBpuygEHSX7KVdn0bc=;
+        b=Y7PWdfrOUvy9KmooxbGQCjl3OvjSEdH8tc852aB9A4HIFFjldJc4s6tL0MtlCEgZc0
+         E8exNO1htnvkOUQLBdoaolIxWP3d9SSNq7IR6u1AM9+xu3xkGDDJyh85hNCO+3kAmxC/
+         DJyYApzOEFLzyPek53UCIzfPi568JBjCdRXOf7Kr0+Xz/SD55e1H3sUsjr77KQJ91Ael
+         5kwAYokxaBPNttqlwYr6E3eauIC8LyibnR78SPl5v3CGme/fn5HEIDHACqZvcg+pFKAP
+         HLBrKwm3V8GCeSkrfbD34M/bZzjlmn5m+fhTz1jqSBC2hVCRz/z97+y2xQ1uVKdEHpaO
+         pBtA==
+X-Forwarded-Encrypted: i=1; AL+hErGus1TlluuqXGw0PUNY+41JSzvYY7C5xHa16TfSOfUo8nz15LC+E22uo8Qhe7IcPhaUeQPM3SCFF6ShtIw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8J55M12JxpXvcatZQVfQNh3s862V/2dsI9sRbEBYXVg1dMBOE0
+	mxcJ856IU3WgI+u5RgLx624EEYWGHmmLuhxFZ0p8xjL+tWbkKG24hVWMiky2ycvQ4Bg=
+X-Gm-Gg: AZFdTZdcVov1yvfETF5+HJYvtSfze4a2f8RjUjNGG5QNZdUGncFb6dqh58S29IJBpyY
+	lVgabxawJJrmvvuChmAt9gZvqw5RHrKMJIsu97tsb2BpSvLmxoRn6+PeXrr82Ff/fvSgOpg3dAH
+	WjFKjfGPCNksQ22mz/bRxLn5H4gmID/CHaRx65Dz+7cyftF5SOt0NuYucD7JQggO/3JW+O5SzIn
+	DpR2RXvISP2cg5Zov6ZO3PhFhmahdB6tMtdBfIjlbCLMLTLY3gQ7nOLYFVznsEzvGp47JtcPALG
+	Exjp0OgfHbM664lOhK7j6SeYscBgInWHgyc5nDSqzl68sGoGbpJXEz31SfWActy4foCBW+mzbAS
+	ZGqu+wx3tGkhDMhvBz8kajMPFUjamqKJTbO3b1ImY7Hilb/YSxHoyGFsJLSGV4fPCCwg/P5PZ7Y
+	trNeIae7GxWPTc+fZ6vjvOpfFCpFd7MKJqaqlenAb/MfvrQIZT6039wp2NmU57yH6WC+PJ4nr3a
+	gxoOMQfxYzBIDQWRwlfS8ZdE5wbsWKRqGsOzPP890psQvmF5ufeVgZSkywHbV1QCURGHGzU0/0Z
+	JBMCO77eIOqjB3WSfrBzOjutD+iM+yE9BH2LbaJt5OY59MGjY9gt6g7u/Tuea7ElfD7nG7zZxrj
+	7L8xougc=
+X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr790935275e9.27.1796293560089;
+        Thu, 03 Dec 2026 02:26:00 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm83812432f8f.3.2026.12.03.02.25.28
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm641111735e9.4.2026.12.03.02.25.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:25:29 -0800 (PST)
-Message-ID: <530c271c-1854-42b2-8149-751a885a73b9@linaro.org>
-Date: Thu, 3 Dec 2026 11:25:27 +0100
+        Thu, 03 Dec 2026 02:25:59 -0800 (PST)
+Message-ID: <326ae872-ca1f-4f81-82a9-2a6a8e09b282@linaro.org>
+Date: Thu, 3 Dec 2026 11:25:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,8 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v9 04/13] drm/panel: panel-lg-lh400wv3: Convert to use
- MIPI DBI bus
+Subject: Re: [PATCH v9 02/13] drm/panel: panel-hitachi-tx10d07vm0baa: Convert
+ to use MIPI DBI bus
 To: Svyatoslav Ryhel <clamor95@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
@@ -111,7 +111,7 @@ To: Svyatoslav Ryhel <clamor95@gmail.com>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-5-clamor95@gmail.com>
+ <20261130114155.72920-3-clamor95@gmail.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -138,7 +138,7 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261130114155.72920-5-clamor95@gmail.com>
+In-Reply-To: <20261130114155.72920-3-clamor95@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
@@ -148,13 +148,13 @@ On 11/30/26 12:41, Svyatoslav Ryhel wrote:
 > 
 > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 > ---
->   drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 34 ++++++++++-------------
->   1 file changed, 15 insertions(+), 19 deletions(-)
+>   .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 32 ++++++++-----------
+>   1 file changed, 14 insertions(+), 18 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-> index 557bcb6f2ca70..6fe9654a7c3e8 100644
-> --- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-> +++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
+> diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> index 83c2af1be9755..8c17132728807 100644
+> --- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> +++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
 > @@ -6,16 +6,14 @@
 >   #include <linux/gpio/consumer.h>
 >   #include <linux/media-bus-format.h>
@@ -174,16 +174,16 @@ On 11/30/26 12:41, Svyatoslav Ryhel wrote:
 >   #include <drm/drm_panel.h>
 >   #include <drm/drm_probe_helper.h>
 >   
-> @@ -25,7 +23,7 @@ static const struct regulator_bulk_data lg_lh400wv3_supplies[] = {
+> @@ -25,7 +23,7 @@ static const struct regulator_bulk_data hitachi_tx10d07vm0baa_supplies[] = {
 >   
->   struct lg_lh400wv3 {
+>   struct hitachi_tx10d07vm0baa {
 >   	struct drm_panel panel;
 > -	struct mipi_dbi *dbi;
 > +	struct mipi_dbi_device *dbidev;
 >   
 >   	struct regulator_bulk_data *supplies;
 >   	struct gpio_desc *reset_gpio;
-> @@ -40,9 +38,10 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
+> @@ -40,9 +38,10 @@ static inline struct hitachi_tx10d07vm0baa *to_hitachi_tx10d07vm0baa(struct drm_
 >   ({ \
 >   	const u8 d[] = { seq }; \
 >   	struct drm_panel *panel = &(priv)->panel; \
@@ -195,7 +195,7 @@ On 11/30/26 12:41, Svyatoslav Ryhel wrote:
 >   	if (ret) \
 >   		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
 >   	ret; \
-> @@ -54,10 +53,6 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+> @@ -54,10 +53,6 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
 >   	struct device *dev = panel->dev;
 >   	int ret;
 >   
@@ -205,38 +205,29 @@ On 11/30/26 12:41, Svyatoslav Ryhel wrote:
 > -
 >   	gpiod_set_value_cansleep(priv->reset_gpio, 1);
 >   
->   	ret = regulator_bulk_enable(ARRAY_SIZE(lg_lh400wv3_supplies), priv->supplies);
-> @@ -73,7 +68,7 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+>   	ret = regulator_bulk_enable(ARRAY_SIZE(hitachi_tx10d07vm0baa_supplies), priv->supplies);
+> @@ -73,7 +68,7 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
 >   	usleep_range(10000, 11000);
 >   
 >   	return 0;
 > -};
 > +}
 >   
->   static int lg_lh400wv3_enable(struct drm_panel *panel)
+>   static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
 >   {
-> @@ -129,7 +124,7 @@ static int lg_lh400wv3_disable(struct drm_panel *panel)
->   	usleep_range(10000, 11000);
->   
->   	return 0;
-> -};
-> +}
->   
->   static int lg_lh400wv3_unprepare(struct drm_panel *panel)
->   {
-> @@ -182,9 +177,9 @@ static const struct drm_panel_funcs lg_lh400wv3_panel_funcs = {
->   	.get_modes = lg_lh400wv3_get_modes,
+> @@ -243,9 +238,9 @@ static const struct drm_panel_funcs hitachi_tx10d07vm0baa_panel_funcs = {
+>   	.get_modes = hitachi_tx10d07vm0baa_get_modes,
 >   };
 >   
-> -static int lg_lh400wv3_probe(struct platform_device *pdev)
-> +static int lg_lh400wv3_probe(struct mipi_dbi_device *dbidev)
+> -static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
+> +static int hitachi_tx10d07vm0baa_probe(struct mipi_dbi_device *dbidev)
 >   {
 > -	struct device *dev = &pdev->dev;
 > +	struct device *dev = &dbidev->dev;
->   	struct lg_lh400wv3 *priv;
+>   	struct hitachi_tx10d07vm0baa *priv;
 >   	int ret;
 >   
-> @@ -203,6 +198,9 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
+> @@ -264,6 +259,9 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
 >   		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
 >   				     "Failed to get reset gpio\n");
 >   
@@ -246,7 +237,7 @@ On 11/30/26 12:41, Svyatoslav Ryhel wrote:
 >   	ret = drm_panel_of_backlight(&priv->panel);
 >   	if (ret)
 >   		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-> @@ -211,9 +209,7 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
+> @@ -272,9 +270,7 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
 >   	if (ret)
 >   		return dev_err_probe(dev, ret, "Failed to add panel\n");
 >   
@@ -256,24 +247,24 @@ On 11/30/26 12:41, Svyatoslav Ryhel wrote:
 > +	return devm_mipi_dbi_attach(dev, dbidev);
 >   }
 >   
->   static const struct of_device_id lg_lh400wv3_of_match[] = {
-> @@ -222,14 +218,14 @@ static const struct of_device_id lg_lh400wv3_of_match[] = {
+>   static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
+> @@ -283,14 +279,14 @@ static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
 >   };
->   MODULE_DEVICE_TABLE(of, lg_lh400wv3_of_match);
+>   MODULE_DEVICE_TABLE(of, hitachi_tx10d07vm0baa_of_match);
 >   
-> -static struct platform_driver lg_lh400wv3_driver = {
-> +static struct mipi_dbi_driver lg_lh400wv3_driver = {
+> -static struct platform_driver hitachi_tx10d07vm0baa_driver = {
+> +static struct mipi_dbi_driver hitachi_tx10d07vm0baa_driver = {
 >   	.driver = {
->   		.name = "panel-lg-lh400wv3",
->   		.of_match_table = lg_lh400wv3_of_match,
+>   		.name = "panel-hitachi-tx10d07vm0baa",
+>   		.of_match_table = hitachi_tx10d07vm0baa_of_match,
 >   	},
->   	.probe = lg_lh400wv3_probe,
+>   	.probe = hitachi_tx10d07vm0baa_probe,
 >   };
-> -module_platform_driver(lg_lh400wv3_driver);
-> +module_mipi_dbi_driver(lg_lh400wv3_driver);
+> -module_platform_driver(hitachi_tx10d07vm0baa_driver);
+> +module_mipi_dbi_driver(hitachi_tx10d07vm0baa_driver);
 >   
 >   MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
->   MODULE_DESCRIPTION("LG LH400WV3-SD04 MIPI DBI Type B panel driver");
+>   MODULE_DESCRIPTION("HITACHI TX10D07VM0BAA MIPI DBI Type B panel driver");
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
