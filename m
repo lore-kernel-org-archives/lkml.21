@@ -1,86 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285081;
-	b=wEPDMKpScdGQb85btq0zJzoVUi66bNeezIq8B5KaSpZnyB+7JVkc62geh+7W6q06Kgzm
-	 yEZ6iuxIctgMfhcHh55RxErmkyWvyxgkIVZkfxcMd+CG+rz5FvhIawjAhURldASKzobO9
-	 tIfC1N2518w9fQf08s1f0BEKAW22WwSMwT+rJnkt8QrPFuxZbXCRFItaCQX8I01fWPijo
-	 rBJEQxwPSKNp1xXYuDIl4Mqffgengbh5unLzZ58xGyiGcs7c/2cwSKtwdObdEIoFBQ+2p
-	 8Oxl7Burvl755HQsEKiVIF5ZQt4FBitnvgxlwO9lMaSIsJo40LMz0Hf7/Hhpp9D/LXQ==
+	t=1796285094;
+	b=P4pF3VnFReb6vQQf9l68DYAKF5WymxVYWxEqstgW8oD1I602iXW7DJzJgq2c23SwjJD7
+	 nGBUfzX8kO8b3+OeKM5EyC0P9h1kldlYMhBVogycNwr2dqMiE8JlCilHZI46N0WspiwE4
+	 dYibK37EYWoM/mjcyxzq3KEql3QWOBejEguXLDfnyL96X7ciMVoM3HDLch3y5Q8lxTSfP
+	 fHdzxbarPGJKAhCb8UIGMxWeWJMLwHd6QtYMWArBszPiAfvnjXfx7dUIKKxSNzYJVcGLH
+	 3OLXFpxAZxBEey0vewP1U7nAX9x7IK0uEXopYpK2tJMGq9ZtN7bebzkmU10aJwkXM5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285081;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P+JCvLy9e6yxJybOhLZUvbeFbAq9uGgsY+DaEqghqKU=;
-	b=ZbPjssyzokx8T4VhD5l4OP0LO/pB1OC401XGHMaDYF9IF9QoXqzv1ifFS7ymrPL2CUws
-	 OikImm3hvF0mRf8DIav9kh3DSyH0JMs4ct2PGy+xmjvavYLxCRUkIEw0dzzUMl2+c862H
-	 hzsjNPPLbH7Yhg95wRwkwKA5H1/8Q0ckwTq7JVfPoDQ7WYvA2u/RVH5I7l9F5sRScJIHc
-	 xkVFHtfNLrB0nIxMrlbFfdhHIu0+H5qgxa0A8bcIN8iVuai0yi+sm5cPLF+3nn9n0LnAj
-	 6nzXvsjNPTRdvO2WX2qAqS5t3ukd9rQ10vjwROR7PT4sN83toQeLzc7CtWQuwVHJJbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285094;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=NBzEx98HX1kUp1rYFj7WO2g2/vwZv3TLdrFE04Fm5jI=;
+	b=k5NfkOJ5ch10Eay6jMdYMnyfZ1TYXgUl3M+ofBk9OamrockjV3EPsmc9PI6BRycDLcFq
+	 VkdX9juVMhi8viuCbtVJP84WiFRtQND/dcYTELAY+YvTSCj29XDFb3OhKx95TnACTs3vi
+	 6L0mVQHZGOfnqVoQ6HtFT07Ga9LwKzb3MDx87eqG1CPqOO+tlS1UQG4AfNCD32hHjcw2p
+	 6z/thU5kMF0oi/+aLaUt4ScdD3rs0CViO/A/OoG/OiO3lwdJWsAtz4UUnzSEcLqKh+N28
+	 7UrDFA6nPCvR2VsKl32MAMbhDVyI0T372e43GiGj/2YUt9IRs56mTMsc2PH6t1J33WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DBi9L6/D";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B6D606A33D;
-	Thu,  3 Dec 2026 08:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B6D606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 26b6a398eef011f19a56ed5b684f684d-20261203
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO
-	GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1ad8e2e5-5aba-4658-bbb3-1249b0e79b33,IP:10,
-	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-15
-X-CID-INFO: VERSION:1.3.19,REQID:1ad8e2e5-5aba-4658-bbb3-1249b0e79b33,IP:10,UR
-	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-15
-X-CID-META: VersionHash:7db8b62,CLOUDID:83efd9ccf20a13d4f1f82ab814be62d8,BulkI
-	D:261203160426YMNTB9QA,BulkQuantity:0,SF:10|38|66|78|102|127|136|153|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil,RT:nil,Bulk:
-	nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,B
-	RE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 26b6a398eef011f19a56ed5b684f684d-20261203
-X-User: sunshaojie@kylinos.cn
-Received: from sunshaojie-pc [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <sunshaojie@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 382948186; Thu, 03 Dec 2026 16:04:23 +0800
-From: Shaojie Sun <sunshaojie@kylinos.cn>
-To: Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shaojie Sun <sunshaojie@kylinos.cn>
-Subject: [PATCH] docs: sched_ext: Document the isolcpus= domain isolation restriction
-Date: Thu,  3 Dec 2026 16:03:37 +0800
-Message-ID: <20261203080337.732449-1-sunshaojie@kylinos.cn>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CC8606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CC8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBi9L6/D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796285094; x=1827821094;
+  h=date:from:to:cc:subject:message-id;
+  bh=NBzEx98HX1kUp1rYFj7WO2g2/vwZv3TLdrFE04Fm5jI=;
+  b=DBi9L6/DTX62wCiHb1Y8cRidJPwvgD+jZSN80JY7zjyO2Woz8MaaVWTA
+   8R/TnGdYwQLMzvX8VZw7JbDwdlexZ1wwqDwgA0NvVKe5Cudt851mDkgCi
+   eCMajZIcGaoDSHKLeYiinZW4CfF/LbRpO24R1vtwr5Zs1i8vZ7AmC1+9R
+   to1g2/AlUKoMt2t1tqztCp/GPY3QgnxDvTbYAOMyV5ii1Kh80Hg80x3t2
+   bWhBlL1tc/Fe170Rey9Gg+t4qNCv/DFgJ5gDPYxTdfLeFZTx1Eb58QzEJ
+   0kyAuSpwXwDP49XlJyuRUDfOYx+KssQMPpN/Fkr9tQCDiMRL9HrNgGjPY
+   g==;
+X-CSE-ConnectionGUID: RVM+WbX7SN61fiU/JsWthA==
+X-CSE-MsgGUID: tsXaRl1HQjq5XtoD1BxCrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5120917"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5120917"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:04:54 -0800
+X-CSE-ConnectionGUID: B9KY449NT26l1u7Sll78PQ==
+X-CSE-MsgGUID: ZzANWcEjQ0mSLJBbLd53sQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14307744"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 00:04:52 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ1o9-000000003d2-3czk;
+	Thu, 03 Dec 2026 08:04:49 +0000
+Date: Thu, 03 Dec 2026 09:04:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: Marco Elver <elver@google.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Peter Zijlstra <peterz@infradead.org>
+Subject: lib/test_context-analysis.c:470:17: sparse: sparse:
+ Initializer entry defined twice
+Message-ID: <20261203085455.zwCr6oYf-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,80 +80,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-sched_ext refuses to load when the machine was booted with isolcpus= using
-the domain flag, which is the default when no flag is given. This has been
-the behavior since commit 9f391f94a173 ("sched_ext: Disallow loading BPF
-scheduler if isolcpus= domain isolation is in effect"), but none of the
-documentation mentions it -- neither the sched_ext overview nor the CPU
-isolation guide where isolcpus= is described. Attaching a BPF scheduler on
-such a machine only fails with -EINVAL from the bpf link creation and a
-single line in dmesg, so users have to reconstruct the reason from the
-housekeeping, cpuset and sched_ext sources.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: d3febf16dee28a74b01ba43195ee4965edb6208f locking/local_lock: Support Clang's context analysis
+date:   11 months ago
+config: x86_64-randconfig-r2306-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203085455.zwCr6oYf-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203085455.zwCr6oYf-lkp@intel.com/reproduce)
 
-isolcpus= domain isolation only removes CPUs from the sched domains
-without restricting affinity masks, which a BPF scheduler cannot honor.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: d3febf16dee2 ("locking/local_lock: Support Clang's context analysis")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203085455.zwCr6oYf-lkp@intel.com/
 
-Document the restriction and the supported alternative -- cpuset isolated
-partitions -- in the sched_ext overview, and cross-reference it from the
-scheduler domain isolation section of the CPU isolation guide, which is
-where users configuring isolcpus= land.
+sparse warnings: (new ones prefixed by >>)
+   lib/test_context-analysis.c:148:1: sparse: sparse: undefined identifier '__cond_acquire'
+   lib/test_context-analysis.c:83:1: sparse: sparse: context imbalance in 'test_raw_spinlock_trylock' - wrong count at exit
+   lib/test_context-analysis.c:83:1: sparse: sparse: context imbalance in 'test_raw_spinlock_guard' - wrong count at exit
+   lib/test_context-analysis.c:90:20: sparse: sparse: context imbalance in 'test_raw_spinlock_trylock_extra' - wrong count at exit
+   lib/test_context-analysis.c:107:1: sparse: sparse: context imbalance in 'test_spinlock_trylock' - wrong count at exit
+   lib/test_context-analysis.c:107:1: sparse: sparse: context imbalance in 'test_spinlock_guard' - wrong count at exit
+   lib/test_context-analysis.c:114:20: sparse: sparse: context imbalance in 'test_spinlock_trylock_extra' - wrong count at exit
+   lib/test_context-analysis.c:131:1: sparse: sparse: context imbalance in 'test_write_lock_guard' - wrong count at exit
+   lib/test_context-analysis.c:148:1: sparse: sparse: context imbalance in 'test_read_lock_guard' - wrong count at exit
+   lib/test_context-analysis.c:191:9: sparse: sparse: context imbalance in 'test_mutex_trylock' - wrong count at exit
+   lib/test_context-analysis.c:203:20: sparse: sparse: context imbalance in 'test_mutex_guard' - wrong count at exit
+   lib/test_context-analysis.c:209:20: sparse: sparse: context imbalance in 'test_mutex_cond_guard' - wrong count at exit
+   lib/test_context-analysis.c: note: in included file:
+   include/linux/seqlock.h:1255:28: sparse: sparse: context imbalance in 'test_seqlock_scoped' - unexpected unlock
+   lib/test_context-analysis.c:315:20: sparse: sparse: context imbalance in 'test_rwsem_guard' - wrong count at exit
+   lib/test_context-analysis.c:321:20: sparse: sparse: context imbalance in 'test_rwsem_cond_guard' - wrong count at exit
+   lib/test_context-analysis.c: note: in included file:
+   include/linux/rcupdate.h:908:9: sparse: sparse: context imbalance in 'test_rcu_guard' - unexpected unlock
+   lib/test_context-analysis.c:457:20: sparse: sparse: context imbalance in 'test_srcu_guard' - wrong count at exit
+>> lib/test_context-analysis.c:470:17: sparse: sparse: Initializer entry defined twice
+   lib/test_context-analysis.c:470:17: sparse:   also defined here
+   lib/test_context-analysis.c:500:20: sparse: sparse: context imbalance in 'test_local_lock_guard' - wrong count at exit
+   lib/test_context-analysis.c:514:17: sparse: sparse: Initializer entry defined twice
+   lib/test_context-analysis.c:514:17: sparse:   also defined here
+   lib/test_context-analysis.c:530:17: sparse: sparse: context imbalance in 'test_local_trylock' - unexpected unlock
 
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
----
- Documentation/admin-guide/cpu-isolation.rst |  6 ++++++
- Documentation/scheduler/sched-ext.rst       | 19 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+vim +470 lib/test_context-analysis.c
 
-diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/admin-guide/cpu-isolation.rst
-index 8c65d03fd28c..f18360f6f014 100644
---- a/Documentation/admin-guide/cpu-isolation.rst
-+++ b/Documentation/admin-guide/cpu-isolation.rst
-@@ -116,6 +116,12 @@ Interfaces
-   less flexible alternative that doesn't allow for runtime
-   reconfiguration.
- 
-+Note that boot-time domain isolation is not compatible with sched_ext: the
-+BPF scheduler load fails with -EINVAL because the isolation is applied to
-+the sched domains only, leaving the affected tasks with their full CPU
-+affinity mask. Use cpuset isolated partitions if a sched_ext scheduler has
-+to be loaded. See Documentation/scheduler/sched-ext.rst.
-+
- IRQs isolation
- --------------
- 
-diff --git a/Documentation/scheduler/sched-ext.rst b/Documentation/scheduler/sched-ext.rst
-index 0e97fd019994..6814574efa90 100644
---- a/Documentation/scheduler/sched-ext.rst
-+++ b/Documentation/scheduler/sched-ext.rst
-@@ -60,6 +60,25 @@ by sched_ext, while tasks with ``SCHED_NORMAL``, ``SCHED_BATCH`` and
- ``SCHED_IDLE`` policies are scheduled by the fair-class scheduler which has
- higher sched_class precedence than ``SCHED_EXT``.
- 
-+Boot-time CPU isolation using ``isolcpus=`` with the ``domain`` flag, which
-+is the default when no flag is given, is not supported: loading a BPF
-+scheduler fails with ``-EINVAL``:
-+
-+.. code-block:: none
-+
-+    sched_ext: Not compatible with "isolcpus=" domain isolation
-+
-+``isolcpus=`` domain isolation removes the isolated CPUs from the top-level
-+sched domains without restricting the affected tasks' CPU affinity masks.
-+As sched_ext honors task affinity and nothing else constrains where those
-+tasks may be placed, it cannot keep them on the isolated CPUs and would
-+silently break the isolation, so the kernel refuses to load instead.
-+
-+Use cpuset isolated partitions (``cpuset.cpus.partition``) instead; they are
-+reflected in each member task's CPU affinity mask and thus enforced by
-+sched_ext. Boot-time domain isolation is reported in
-+``/sys/devices/system/cpu/isolated``.
-+
- Terminating the sched_ext scheduler program, triggering `SysRq-S`, or
- detection of any internal error including stalled runnable tasks aborts the
- BPF scheduler and reverts all tasks back to the fair-class scheduler.
+   468	
+   469	static DEFINE_PER_CPU(struct test_local_lock_data, test_local_lock_data) = {
+ > 470		.lock = INIT_LOCAL_LOCK(lock),
+   471	};
+   472	
+
 -- 
-2.50.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
