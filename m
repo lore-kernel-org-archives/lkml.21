@@ -1,105 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796266183;
-	b=G5oDuHDKR6gcJUjmnX0wuUDSvQChD98gABuCOHv8vbjd0X308R7/DoA3dEH5yOu+mcWk
-	 6siEGaj4u9BYF4c9gUAtFdpU7gUgd6vw3SoskopLQpeQqpR2wfM0vJbRz99Zzw/pt+eJ8
-	 Iu+ashW1VdQkZt7vSzfOd4OFNpwvxZwAbPd3hHW3gNF2XVySsDiFcvssb9VMH0u3gMFNB
-	 upxcGrXuDlZd2d/qBpnyZGn1ZTQVtE30H8/RRPuNgglhPIVp93VCJciGDos/KUCXXe4VQ
-	 va1o+8Qh3/nfuFj+PALEB1giA1JcqSMLCJqknOxzRA4PJEHTyuDNcka+PNlTqwQEvUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266183;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HTKcXA7/k/es3RW9Uy/xuf22xDM13T9gbn4fVcqyEJI=;
-	b=j93+HQLaWF+3BEM9sezgYHAxz417reN5wgKIgQvJBenum4ep8eF5W87YbGVn74TAfDVp
-	 SmbFMIg/KV6Lt0bSQAxq2BYM3yCR7+xrjMgxYNWxWCM5xuks4aWRBDkptOV0uzerPjdTu
-	 tmd281ihgxcJYcuHwNMCLTtneHKZjKyx2SDbu7omarbZJaT+8K9hotiPrnVBURbj7M3vo
-	 HBz3BD74iod5fLs/p5olsha9V2HLfPExnta8m1o6C9gtJsYodBeFaXCJMFwjaoUpkGWd+
-	 dCptVmjGGqrfxiYShpycdcYJLERIotXhs5pz2vnxHjYBwG23sFusPeP7RN3Pw1/ZeMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TorOLj6T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.44
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012044.outbound.protection.outlook.com [52.101.66.44])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796266329;
+	b=eJ17/3Sq73QlNU+/hLhEoEnx1k0XO/vnecHBIAFWqkPahSxjwFrk1dig196mNAy2R2MQ
+	 9o/wnmTBt8MxPbvuFUylpfamLt+HW3zdGPBCrupR/KvLyBjwbhlElm5BNEcZwdtSkUsV2
+	 Ot9HkbOzBEShmo0j5No9J4E0qm8vrES5zKf39847sMIxKLlv54HflMU+mKc6pH2XXFHD4
+	 oU46jl77II6dxtfKtHn+oTMtY+3+ruz0L7tauFieq0amAhpRMUYSkUanw9M6sGY081X02
+	 THD/AKInoXZu85ppuiCuisc+zrp8VaKFBgq7CW1SrgOj5d0+CXChY5u6+vfns3eZ3ew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266329;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lwcufA1qus2hTBlT/yHgL9MHN/+Pkf//w0AlW+M7/b8=;
+	b=k6LEfD/KnVymFeJt+/lC9nEZ96AInA9b5944ad3xEa7qXrJXnnhrEDfPs0yDDUke6VsB
+	 RHN6hng2LhcdROstXurh8ji7cNQu58l8IpUMfHIjkYMOt/OBwyEF7npjAK44mJ1lYqof4
+	 M1VLjl9xBiXgfJmYuZ0V/1uqy6AjLDFVhOeN7gQfPW3XcXBOmnnJBcq+a44IkH+6bm3jw
+	 974OHseYp1jqVl1Ioq9qElwd5OHTnwnj7a1KtsANVbeQnsgG4OfWZQX2o7IFvT8bWDaDV
+	 Oknqm8UY3Yh6/nnF9o5Qb84m9dtaNjxmJw2OCS+icF6b+5wfYA5nF1TaPL3R7Yc2yUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DpyZnFlP;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA847606A322;
-	Thu,  3 Dec 2026 02:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA847606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6393606A32C;
+	Thu,  3 Dec 2026 02:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6393606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TorOLj6T
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=q2IGaK3nLscotrZ8CKIyyhgXvG89S+FU6DF7OpcDUtWtbKvzqkCw5cH0+0vrpa/ALGC/7CFI/OQPQUWlJGEcpthcKP9Ru/UyAC924f21MJGmwccSCKBgKGdoDiy3tCEGPEeFDlkCP4JeJO6SGKM71WRbVck6/1yGMhButPCeuoTy1YdvOm8GYNDOWXbokv8GI6SQjtsSYwZW+UIAZZV3sjPFHECjg/rpJKp/kpBWQoZFbxX6NYX2/R6ccnKh/mS0JRIaitT47IbSQ8TE3SBe3sREjKIdHfSCKeGudg5tIEWbxEO1RF5ZiWOrTQ5hISsoO8Aw4vlVGG6DriO+J4qqMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HTKcXA7/k/es3RW9Uy/xuf22xDM13T9gbn4fVcqyEJI=;
- b=vt6VKViXaVNRJZOfvzUjC6+kUXS74BVzJjM5WA6k1Ca5/8m23ceEtHEZzycC1lqxeLRJLgy0A4yi+ahcqEJn3lZU9Omd4V1S750PH1K2Ea25tyztrsuiYjWZGJWZhMfuhvVkFxhRJqGSsLGv7pC4pZZpLM1ynXbnhKXNDu7gTWrgZhqtsuHhdQGSqE71QO9Tps49tooCLHkBakrrKF7dBxGNPQvwrM3FwSk/C2KyqhBfERpLL1AGqTVoegqMIa2INLvN6Ft/wFw5gJIps5L/Qu3b+wwead7IPYH0fj9mQdZkwRq1t6gsxjHIUZUh3Qpk+pfn+3/VIJSS/dEchauqgA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HTKcXA7/k/es3RW9Uy/xuf22xDM13T9gbn4fVcqyEJI=;
- b=TorOLj6TydCnykOZPZImta4P+CrLhkQ6ZTIONzvhDQpRGM+k8HAbgxYJzIz00Vo+Y0/VxFujttjQOVRpSao8f9HPKXExBZLIydhmYKyyY/8y97DCWgJf4aJ+1xtzGXnBTxD2WeqHk1a8+ig1e7eY5IcB8KLtqC0x1Nd6q+2RyTDBlShQ6WMFel+ie35YLvM7fD/ajU8oc13hwyxm/pUMB5kra4EShhroqjf/F57EGOSa8v+xMgVrb4bHKHxoJU7wTyVPKU0JlxCetXfnK5vKzoZCpzOM/RvC6jlC8iDFvmg70FJ+3LzLvXQB3ucgbXXYYen1KgycQ39WJXTDZV8GJw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI1PR04MB10074.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
- 2026 02:49:38 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 02:49:38 +0000
-Date: Wed, 2 Dec 2026 20:49:27 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 08/28] dmaengine: bcm2835: move CB info generation
- into separate function
-Message-ID: <axDYtytzsV4Yu2vq@SMW015318>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-9-andrea.porta@suse.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-9-andrea.porta@suse.com>
-X-ClientProxiedBy: CPBP307CA0004.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DpyZnFlP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796266329; x=1827802329;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=lwcufA1qus2hTBlT/yHgL9MHN/+Pkf//w0AlW+M7/b8=;
+  b=DpyZnFlPzz3nEnL4ISfeJLD35WYufDHlruRIZSsQxmQBlvezDqx8Bsum
+   E9vTuHAYKGjkWuHGLpcwE/oOjYc8xhTbsgwqKjvaIJla6OJOxxRYjaQCy
+   NMSj7xG9rzc2DXHVbu+g3siSBOvs3Xlj4S+oYoCorR3Acn3UMjhG13duT
+   ncrBOaPYzyS7h0tyD2nBAPCp0D9zuChRRorpgUAxhQey/FNZeg/V0HIeA
+   vBfmmOOImRDycXR/5q63GQinTLAMiRs70DLJMONdbYCLQYtwImCX1f5N7
+   /I2WuRzF4ftxOT9kVqdLA5B+fBoAHhGglrRTu/Q6XuRlb2NX1tluKAvDz
+   g==;
+X-CSE-ConnectionGUID: kU3W8I+ZQM21kf40pGG9FA==
+X-CSE-MsgGUID: DBL1OBVaR7e1bnKPPBct3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5207122"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5207122"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:52:08 -0800
+X-CSE-ConnectionGUID: q42+ofbCRvO82Ol32axWrQ==
+X-CSE-MsgGUID: 9y59+s5bTjarb113nKUg6w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="14002442"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 02 Dec 2026 18:52:05 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYwvS-00000001gll-0X6I;
+	Thu, 03 Dec 2026 02:52:02 +0000
+Date: Thu, 3 Dec 2026 10:51:45 +0800
+From: kernel test robot <lkp@intel.com>
+To: han.junyang@zte.com.cn, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+	horms@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, han.junyang@zte.com.cn, ran.ming@zte.com.cn,
+	han.chengfei@zte.com.cn, zhang.yanze@zte.com.cn
+Subject: Re: [PATCH net-next v7 1/2] dinghai: add MSI-X interrupt pools
+Message-ID: <20261203104704.ZrYQAe8h-lkp@intel.com>
+References: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,195 +85,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB10074:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 69c86260-5ad0-4002-8e2c-ec9b3635ea8b
-request-id: a8ee5a97-e9da-4dce-64fe-08df50e81278
-X-MS-Office365-Filtering-Correlation-Id: a8ee5a97-e9da-4dce-64fe-08df50e81278
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|10067099003|56012099006|261028144727099003|261026130827099003|261022115727099003|261026135527099003|261022105027099003|261026121527099003|261026140227099003|261021130227099003|261021133027099003|261021123027099003|261021121427099003|261021135927099003|261022075727099003|261102123227099003|261022113327099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	JCDNJLG32drgx37QXeqMQksTs4NjmO0Ml6CA8qo1Wo6ozBWUr9ZXbVgt5rQMZgNSP53r2k/jQUslxMrelqD4nAwaMyc7+Uv6hT0NbLJBQy1T57AT9FxhkjzBsO7wn+ZHYsRaafApqIl7gBfE3zmir1pYdFORt1rPbvnqG5FMFfaOS90yB6eIRTDYX0+GIjTFlZMb9WhtOORlgfN1vO2Gg7+gqGNNa7fSoEIOuJOlHZ9fMcYnEDGpIKxinmZM6mNjv0G7ZyMQUJx7COxOItPNrIn6RXzg9xKpnJK8P9BUe2rqPIIe9J7VZ+4lcyUS5OiG1zdzhCK/JWMKda8y8LQ08RiEDGXla4P167+ygsX/6DuYNJJ4tku74hd76728WIxO1fFKl7E00WHZbztUCgfS58L/icdW1OUd37oc6ruSvhsGv7mw3hjDQuCF/gyH5+qhfAydWaiu2KRIuZihnxIlFPDQW1EjRH4Nm5xVR4ewo7jcR8YBZavhAWbxGl0JIfEsRiSzjlE4Xn7berZ0wJpHj0yBKz07AGq5qa7Ghysz/Rh3T2SUum2phHr+ppDxId3uUGhtOiUEh69+bILCRAqMINvU3lES02eNvlsN06YuZvhS/hf/jnBaPbXMTZkdwifPCdn2cFClyZyMdjWIAm7a1EXSN4Cyvy7DIaXSwfxcal0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026130827099003)(261022115727099003)(261026135527099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021130227099003)(261021133027099003)(261021123027099003)(261021121427099003)(261021135927099003)(261022075727099003)(261102123227099003)(261022113327099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rRx6tYFxthu88NOZ62/gOGanLy3NuI55slmKlcu39/oTEyDrQnNpvf3ydrOv?=
- =?us-ascii?Q?UHuMNniGHp/uz8BkBBdBSGJL/kTah5NkNNuFCAvQNRytv6DoJd4QcjAkpuqv?=
- =?us-ascii?Q?TKpiKRXD4Nia6q+5W6mQLqT3YUWjvikqXIAZ12zMdk+4TfHyA4XiQ33yOAMX?=
- =?us-ascii?Q?GQ7waWFRqISw43E9ACFgiuNZjI8pFZh+BTSZDobpFTuw/x+jQ2fTewiI9DA6?=
- =?us-ascii?Q?4xd+0bE8UIwYrd4sIQK0BYrLAonU3ZgQGmA41ggi6pvMd+KGVpOJXsJAgkTO?=
- =?us-ascii?Q?h9CR0qooW/x/PG+0UEj0YmYy2XP1ntomFp0oCMy4Ram04Cqe10XYuFIaZbsi?=
- =?us-ascii?Q?rMZojY7Co2NhO0GnUHorR2en3CLbbfbsXsBB4in2yUv4HJotW9hFePUp8wmO?=
- =?us-ascii?Q?AMNksZh4aspfstXe8IPvoh757MH/Ch6Yr+1bwI4QioeRXLnXtY7wTyVGeGsx?=
- =?us-ascii?Q?kz63/kzNRtCTZS+jFzxnoUhS9QOoyxAceZYl8ini8VIhuaUfXNKlI4ZNXXqG?=
- =?us-ascii?Q?Dmya8sg7XiUD/3E/NWdj9vmFhJQA9qaNGb/Ea0hjj8EeC4rPfxmQvCqPpYNY?=
- =?us-ascii?Q?Oz/DtnrAJLzu+sQq8Nq7eAEOFPvBG4k/zQjhbnbQDaTGqu+zy35DUm142HoN?=
- =?us-ascii?Q?+eO3SD59J2FfXXL+WXGO5QAqgoDQfc9blhU1nM5RtlHZTO3DGd7kh9H42w7N?=
- =?us-ascii?Q?2QB4bO5ZZfGekb4l9+S1qSRjAvnpjt7dos9jz3IC9L5IX9o4qqDOiKNinNPE?=
- =?us-ascii?Q?rfF5S9izKYccOPShvtIRc7kbjVEbxufOajP/6W81t/if2JAA+XLAvyX32QSc?=
- =?us-ascii?Q?rut1b8LYIwjaAAqj2roCIyvHfwUDnJ6Vaml26OfTVB0FDVAcbd3QD5uy292B?=
- =?us-ascii?Q?GTJVKflnjUdwzcF9riouVJLxWsfRm+U4DDmpNIxB/qW9mJy8N/A3JzRe6IQB?=
- =?us-ascii?Q?W7aR2PQyPRZjPEXwkJgRW+RstfWPvZBpuiNB18AMAPQ6aviaRhRUsz5SwtJ3?=
- =?us-ascii?Q?SQEnJAFDSPOybeZ7Bn70R+05JH3Ao+d8K9scvo/Sb/C8mWQUCqNzp+KsZiz2?=
- =?us-ascii?Q?p9k85yeoU3HfCIgAwy+W2mQYDjNan++8lI0Gh3u7MqS3f59IvF+0t0+YciBD?=
- =?us-ascii?Q?x5tdO4mWIFZuo9utrGUWXFrjPhs4glWtc2Ex75Vys4CvgCL+VJPtjIU551HR?=
- =?us-ascii?Q?CU+SrGr3DVBvvIbabkyBvYRh/tewP24zoDQjNxka0r0iw6R/NTY53A6cULQb?=
- =?us-ascii?Q?d/eqNW5LRgq5xRixa9AAXi9by3uPF6qZPhWSnqLgfiFFparoam+TeRaiW3E6?=
- =?us-ascii?Q?0qUS/Erorjw9d4+DhHb1xpj4NPpDSI24QKkJ25Kt8i4nVgUGSLTzf2TD6Me/?=
- =?us-ascii?Q?FKY8gIBfzIvKsxWg3XUrkXkQfSuMnrFa0139hpH5IZyGjeqskvYCELwub/gN?=
- =?us-ascii?Q?KofO+zABDbR3JB2BYPmIqk5QNGIhUxFi39YcdiFUiHc1LEtTkJ+1pwpC1cNv?=
- =?us-ascii?Q?bqM58YfNL2nduCF9ybtOSx0s3ePnYg823vBlqziXfGaAWHsute8DmJcoprQ5?=
- =?us-ascii?Q?B4vSUObV//N2PRUF+IL4lYN5fqr8Sjvsz8Bn48oeksxRMPNs5JwJltyB1FaS?=
- =?us-ascii?Q?vrfdrnXV4uEJArF6zHEYQ9N8WcKX3QbuKUHxCJAn9RPZDshdhzEDLhfTLnVQ?=
- =?us-ascii?Q?aLElIEnQmZXcQP5mm2fvb6Lqi6aGuk57LKq0Slfu857REu8oQWaJDqRlGKSX?=
- =?us-ascii?Q?YRUkxYwQkvY7MsyWpmjqR8OwvbLxgr9gZc7Uxq0k/PcNGDy72dSb?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a8ee5a97-e9da-4dce-64fe-08df50e81278
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:49:38.4650
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZT1IKdsr0BoetwwZ6WUVhwo2Z76MuQMgvimy6QI1P+3+zYai84n7AC92sRls/z41ZWGoCOYag+aAxTdAcbaqlzm3YExfDiAhEGf7iXJvfLeq7L4BuY/mxh4AE8TMt5qu
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB10074
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
 
-On Fri, Nov 27, 2026 at 01:21:58PM +0100, Andrea della Porta wrote:
-> Actually the generation of the Control Block info follows some simple
-> rules. So handle this with a separate function to avoid open coding
-> for every DMA operation. Another advantage is that we can easier
-> introduce other platforms with different info bits.
->
-> Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> ---
+Hi,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+kernel test robot noticed the following build warnings:
 
->  drivers/dma/bcm2835-dma.c | 53 +++++++++++++++++++++++----------------
->  1 file changed, 31 insertions(+), 22 deletions(-)
->
-> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> index d2e000e94347..eb306397b0fa 100644
-> --- a/drivers/dma/bcm2835-dma.c
-> +++ b/drivers/dma/bcm2835-dma.c
-> @@ -228,6 +228,33 @@ static inline struct bcm2835_desc *to_bcm2835_dma_desc(
->  	return container_of(t, struct bcm2835_desc, vd.tx);
->  }
->
-> +static u32 bcm2835_dma_prepare_cb_info(struct bcm2835_chan *c,
-> +				       enum dma_transfer_direction direction,
-> +				       bool zero_page)
-> +{
-> +	u32 result = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		     WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> +
-> +	if (direction == DMA_MEM_TO_MEM)
-> +		return result | BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
-> +
-> +	/* Setup DREQ channel */
-> +	if (c->dreq != 0)
-> +		result |= BCM2835_DMA_PER_MAP(c->dreq);
-> +
-> +	if (direction == DMA_DEV_TO_MEM) {
-> +		result |= BCM2835_DMA_S_DREQ | BCM2835_DMA_D_INC;
-> +	} else {
-> +		result |= BCM2835_DMA_D_DREQ | BCM2835_DMA_S_INC;
-> +
-> +		/* non-lite channels can write zeroes w/o accessing memory */
-> +		if (zero_page && !c->is_lite_channel)
-> +			result |= BCM2835_DMA_S_IGNORE;
-> +	}
-> +
-> +	return result;
-> +}
-> +
->  static void bcm2835_dma_free_cb_chain(struct bcm2835_desc *desc)
->  {
->  	size_t i;
-> @@ -631,9 +658,7 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
->  {
->  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
->  	struct bcm2835_desc *d;
-> -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> -		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> +	u32 info = bcm2835_dma_prepare_cb_info(c, DMA_MEM_TO_MEM, false);
->  	u32 extra = BCM2835_DMA_INT_EN;
->  	size_t max_len = bcm2835_dma_max_frame_length(c);
->  	size_t frames;
-> @@ -664,8 +689,7 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
->  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
->  	struct bcm2835_desc *d;
->  	dma_addr_t src = 0, dst = 0;
-> -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> -		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> +	u32 info = bcm2835_dma_prepare_cb_info(c, direction, false);
->  	u32 extra = BCM2835_DMA_INT_EN;
->  	size_t frames;
->
-> @@ -675,19 +699,14 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
->  		return NULL;
->  	}
->
-> -	if (c->dreq != 0)
-> -		info |= BCM2835_DMA_PER_MAP(c->dreq);
-> -
->  	if (direction == DMA_DEV_TO_MEM) {
->  		if (c->cfg.src_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
->  			return NULL;
->  		src = c->cfg.src_addr;
-> -		info |= BCM2835_DMA_S_DREQ | BCM2835_DMA_D_INC;
->  	} else {
->  		if (c->cfg.dst_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
->  			return NULL;
->  		dst = c->cfg.dst_addr;
-> -		info |= BCM2835_DMA_D_DREQ | BCM2835_DMA_S_INC;
->  	}
->
->  	/* count frames in sg list */
-> @@ -717,8 +736,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
->  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
->  	struct bcm2835_desc *d;
->  	dma_addr_t src, dst;
-> -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> -		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> +	u32 info = bcm2835_dma_prepare_cb_info(c, direction,
-> +					       buf_addr == od->zero_page);
->  	u32 extra = 0;
->  	size_t max_len = bcm2835_dma_max_frame_length(c);
->  	size_t frames;
-> @@ -749,26 +768,16 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
->  			      "%s: buffer_length (%zd) is not a multiple of period_len (%zd)\n",
->  			      __func__, buf_len, period_len);
->
-> -	/* Setup DREQ channel */
-> -	if (c->dreq != 0)
-> -		info |= BCM2835_DMA_PER_MAP(c->dreq);
-> -
->  	if (direction == DMA_DEV_TO_MEM) {
->  		if (c->cfg.src_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
->  			return NULL;
->  		src = c->cfg.src_addr;
->  		dst = buf_addr;
-> -		info |= BCM2835_DMA_S_DREQ | BCM2835_DMA_D_INC;
->  	} else {
->  		if (c->cfg.dst_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
->  			return NULL;
->  		dst = c->cfg.dst_addr;
->  		src = buf_addr;
-> -		info |= BCM2835_DMA_D_DREQ | BCM2835_DMA_S_INC;
-> -
-> -		/* non-lite channels can write zeroes w/o accessing memory */
-> -		if (buf_addr == od->zero_page && !c->is_lite_channel)
-> -			info |= BCM2835_DMA_S_IGNORE;
->  	}
->
->  	/* calculate number of frames */
-> --
-> 2.51.0
->
+[auto build test WARNING on net-next/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/han-junyang-zte-com-cn/dinghai-add-MSI-X-interrupt-pools/20261202-232629
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261202232629423IClgIi_V1HMg3FsUgAUla%40zte.com.cn
+patch subject: [PATCH net-next v7 1/2] dinghai: add MSI-X interrupt pools
+config: um-allyesconfig (https://download.01.org/0day-ci/archive/20261203/20261203104704.ZrYQAe8h-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203104704.ZrYQAe8h-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203104704.ZrYQAe8h-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_async_channels':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:507:24: error: 'ZXDH_VF_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
+     507 |                 return ZXDH_VF_ASYNC_CHANNELS_NUM;
+         |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:507:24: note: each undeclared identifier is reported only once for each function it appears in
+   drivers/net/ethernet/zte/dinghai/en_pf.c:509:16: error: 'ZXDH_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
+     509 |         return ZXDH_ASYNC_CHANNELS_NUM;
+         |                ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_pools_init':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:514:58: error: 'struct zxdh_core_dev' has no member named 'irq_table'
+     514 |         struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
+         |                                                          ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:517:16: error: implicit declaration of function 'zxdh_irq_pool_alloc'; did you mean 'dma_pool_alloc'? [-Wimplicit-function-declaration]
+     517 |         pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
+         |                ^~~~~~~~~~~~~~~~~~~
+         |                dma_pool_alloc
+   drivers/net/ethernet/zte/dinghai/en_pf.c:517:14: error: assignment to 'struct zxdh_irq_pool *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     517 |         pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
+         |              ^
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_pools_destroy':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:531:17: error: implicit declaration of function 'zxdh_irq_pool_free' [-Wimplicit-function-declaration]
+     531 |                 zxdh_irq_pool_free(pf_irq_table->async_pool);
+         |                 ^~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: At top level:
+   drivers/net/ethernet/zte/dinghai/en_pf.c:534:5: warning: no previous prototype for 'zxdh_pf_irq_table_init' [-Wmissing-prototypes]
+     534 | int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
+         |     ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_table_init':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:536:49: error: 'struct zxdh_core_dev' has no member named 'irq_table'
+     536 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
+         |                                                 ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:544:14: error: invalid use of undefined type 'struct zxdh_irq_table'
+     544 |         table->priv = priv;
+         |              ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:547:29: error: 'ZXDH_VF_VQS_CHANNELS_NUM' undeclared (first use in this function)
+     547 |                 total_vec = ZXDH_VF_VQS_CHANNELS_NUM +
+         |                             ^~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:548:29: error: 'ZXDH_VF_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
+     548 |                             ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
+         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:548:58: error: 'ZXDH_RDMA_CHANNELS_NUM' undeclared (first use in this function)
+     548 |                             ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
+         |                                                          ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:550:29: error: 'ZXDH_VQS_CHANNELS_NUM' undeclared (first use in this function)
+     550 |                 total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
+         |                             ^~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:550:53: error: 'ZXDH_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
+     550 |                 total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
+         |                                                     ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: At top level:
+   drivers/net/ethernet/zte/dinghai/en_pf.c:572:6: warning: no previous prototype for 'zxdh_pf_irq_table_destroy' [-Wmissing-prototypes]
+     572 | void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_table_destroy':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:574:49: error: 'struct zxdh_core_dev' has no member named 'irq_table'
+     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
+         |                                                 ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:576:18: error: invalid use of undefined type 'struct zxdh_irq_table'
+     576 |         if (table->priv)
+         |                  ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:577:48: error: invalid use of undefined type 'struct zxdh_irq_table'
+     577 |                 zxdh_pf_irq_pools_destroy(table->priv);
+         |                                                ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:578:21: error: invalid use of undefined type 'struct zxdh_irq_table'
+     578 |         kvfree(table->priv);
+         |                     ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:579:14: error: invalid use of undefined type 'struct zxdh_irq_table'
+     579 |         table->priv = NULL;
+         |              ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: At top level:
+   drivers/net/ethernet/zte/dinghai/en_pf.c:584:18: warning: no previous prototype for 'zxdh_pf_async_irq_request' [-Wmissing-prototypes]
+     584 | struct zxdh_irq *zxdh_pf_async_irq_request(struct zxdh_core_dev *zxdh_dev)
+         |                  ^~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_async_irq_request':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:586:58: error: 'struct zxdh_core_dev' has no member named 'irq_table'
+     586 |         struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
+         |                                                          ^~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:588:16: error: implicit declaration of function 'zxdh_get_irq_of_pool' [-Wimplicit-function-declaration]
+     588 |         return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
+         |                ^~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c:588:16: error: returning 'int' from a function with return type 'struct zxdh_irq *' makes pointer from integer without a cast [-Wint-conversion]
+     588 |         return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
+         |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_probe':
+   drivers/net/ethernet/zte/dinghai/en_pf.c:645:15: error: implicit declaration of function 'zxdh_pf_eq_table_init'; did you mean 'zxdh_pf_irq_table_init'? [-Wimplicit-function-declaration]
+     645 |         ret = zxdh_pf_eq_table_init(zxdh_dev);
+         |               ^~~~~~~~~~~~~~~~~~~~~
+         |               zxdh_pf_irq_table_init
+   drivers/net/ethernet/zte/dinghai/en_pf.c:656:9: error: implicit declaration of function 'zxdh_pf_eq_table_destroy'; did you mean 'zxdh_pf_irq_table_destroy'? [-Wimplicit-function-declaration]
+     656 |         zxdh_pf_eq_table_destroy(zxdh_dev);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~
+         |         zxdh_pf_irq_table_destroy
+   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_async_channels':
+>> drivers/net/ethernet/zte/dinghai/en_pf.c:510:1: warning: control reaches end of non-void function [-Wreturn-type]
+     510 | }
+         | ^
+
+
+vim +510 drivers/net/ethernet/zte/dinghai/en_pf.c
+
+   503	
+   504	static int zxdh_pf_async_channels(struct zxdh_core_dev *zxdh_dev)
+   505	{
+   506		if (zxdh_pf_is_vf(zxdh_dev))
+   507			return ZXDH_VF_ASYNC_CHANNELS_NUM;
+   508	
+   509		return ZXDH_ASYNC_CHANNELS_NUM;
+ > 510	}
+   511	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
