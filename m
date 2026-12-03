@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.186.146
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263907;
-	b=YVpM2neaa9S0Nrx244aeRGiy6XCtPCjF/xOfiounKPEJ8mlICL+Wb2/tKUNUqial4ptZ
-	 zlV6nlKHv1PCBBg+f97mPjAKtIZWWcJxLwzP61YPvNr+gtm6n1lGd7dTDdLAuSZWeFdXy
-	 tMC/Vg9C6obkP2Um20PF68kFYdBC69W61THZeFHMZsstvqvU76YbCSD23L2Y61zYD13f5
-	 k2+MugK/6YBAzE5tECmDOnMQNNvvuPX0VGcqg+2YspoOs0I20higl8XSgQbygUiHu8Ed9
-	 Gdra7AqARLv095eupP4aBmJ3HVe4kl2uR4858VtZ0EVsNkrodsnVZ+sSXFhrXXP6ukQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263907;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=BETJmiIRxWLcYPPvMCwx44q7oGU969/HFjJ/uW6m9Qw=;
-	b=qOwcaSJpdbaRQnWUmyZ+qMMBNaO2mB8+KAC+AxaQpqDuJDQ8uYMm1okylf4SuVjyU2ho
-	 55OLPaW7D5CvBnJoWJf7gwQ4zraAVssCIryCY8K6/O8ONr32w9PcEn8/S3vyrGPMaLPWY
-	 GbvXiJhHTasKi6StudFR/DGni7rzizZRp0/dgpxB95BU6iZ6EogZEjMswJLOnE5knqxCU
-	 hjzrkJCMKSIsgnmy4v7JA2EITe3e3wn7gOMwLJf1Vi7K4BuePdUyB2MUi0HAV6hbGWitE
-	 BZ0YmlrViE6Pfl1vmb18FUar3cpsCq/Tt7vzRdbLHeJhtWXsP5RNHCPapoE5BKjROvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=JOmorgfg;
-	arc=none smtp.remote-ip=66.163.186.146
-Received: from sonic302-20.consmr.mail.ne1.yahoo.com (sonic302-20.consmr.mail.ne1.yahoo.com [66.163.186.146])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796263926;
+	b=vHXwlxQsiaZl/i2zQnOm5agYk3WwVDndrzfG2kyC9X+qahBslne3/YxVdQZ0Awtxbbcy
+	 QVGVbMuSwI+XsAG7LasK0kYzYV57upYVR+OWzVsVGZvgVqXEgfpOaydByQaaF9nRkolFR
+	 ub1Zux5/kahRGPSHteBeVKeMdbh8r0GY1ful7EW2lnOUJN51ZaJsvC9a1upwGHoQFb0BY
+	 Pney01EyjpYswt4KJhs86lOLtOgnnd1vS/iTwRZDd6cBe1gupmvk2cWN6MvWpnZ9KXTPq
+	 ifBd5Yqep01TxHLLZH0r1K891D8HKd4L+9c6SQPPBCiXj1f9O7yTv4yz0uCvVMaTfaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
+	b=zXq+Diu2r4vEOZnlnLS33Plh+2jWfcIzbtH5sS8eBpb6ZF45xQ//DdQ/jwt1JmPLa2Zp
+	 sJYbh8vJnjOHrQ1JF9NkUz2kG7Dyy4hWapE0S/Ut5mOhP/Y64OHrC8AJbeTDxkk9w7aQE
+	 ZoBBRHMmcVcMBA67QshKmR16b2wIjuIk2ljs+iRan9KHvs3LvWhc5Kb9dxr+G3WOv1dAe
+	 VT1ItlceV5xsUwiYbPVyNZB3zAAk1k8mMILFoHG4zoaEuhXTQowH/aND6LnzNyYh7r9rd
+	 goFAhkEG/snk5ediCogb43nCbRgK5T9C3uvEy98zIQjrTYeB8DvK3TiUMaXeSKftSfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iydnPxRk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
+Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F812606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F812606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C4D606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:12:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C4D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=JOmorgfg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796263905; bh=BETJmiIRxWLcYPPvMCwx44q7oGU969/HFjJ/uW6m9Qw=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=JOmorgfgJHYgoDi10SsJUDrWFnYjTyCJ4vlxFY74BTN1Qhnn+JoHITxSAWE/EBFeHN/o2v0JlMbg1Eyg7LOu6sHSAch9HeZUySaC78WquYnK7G3ews2m8jwYK3jumaPsMPAUF5KhvqKZJom5ocRqWGBZn6r6D1X8D2Uw+KZwo47JGsqkBMdUbfStLSLoGWNeDyc9cQG6fukBfJ8d9YzYLQ1SLB6PauXJO0WSW0HssNsu0kPUx/btV8ou2pcR3GjiGMjwcy8m/zOpgrAvGhp36DkcAfRN9yc2014R2YfgEr79O8bMm2Itqe8h62HHBaGVB8EUT3rjT9JNuQEntDF4uQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796263905; bh=5XpuW6OOSmWen0Lf4AkSE9Cy1GSvzJgF3EM6jduzPu5=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=KRHcVF2UniN29v8EaaYGvYveOK4pCnWd8fR2bjgnziVuUZzrTjIAQ76iErJ6wHEaDixo1JdSYQ+gtYcLP8aq3B1fdVYLtKJjHIqNjvdIuiAqHkFz/6vUVHLzEnuZElwEC86uLImX6kDDouv7o4mxoyRRlSJsSBexvcIejdB5ee2onw3cbdvQl8K5LF+FAs44ReFltsHBJCuPA7+DCUCpD1dI2bbHOVf9jMZeKWoG9PKR+2e+4nSvCfLLqtO/ERj5IrP6TNUuSRE566qkw/sX4FphU4K5T+iQmpwSI5eeYvZ7XiunA1hFEqXb2eFFfeLpg6JvxgD4T86YK68jnRkexw==
-X-YMail-OSG: dpXIPkUVM1l_Tcb7FMmKqhktC_rPNQZ1Js4oWn6Gq7DAi8GRGwDdW6Vtrfow4Fk
- NGMqSlk1TkLHApEQBk5EKftN4bw7UCxX1G9Hal_t37T3HcMSQBe50_PNVPkgV4GrHEYJk8SnP4vZ
- IFIx7SzSjT0GYMx.q2tkHvAbLoy9.RIflbPbQYic39J007FObY0RgOW4jc_ZxClRh40uMvVDRCIp
- DwkuIrPBGJf1b2SdGdZ3i34C0jmuNW9eDZXtJw0a5T01s_AB38QWNFfG.jSPUQaUn8q8GqtxHUOr
- gPWljp5t55Ko6cx8Z3_hxT.LHNMNFSI8Hkuby8MI_0ZOeHQuW9XIScOCy5uHfENfOw8tM7xdZbOD
- pHb2p6QGftzUE_nP1NeMu9qyhPjPposvs_Oh4gKtrRt080xpDhenFx0VHsuqiQr5K32P2l2kB7Qz
- u.3H.4jdO_4U1jf4jvkYIlj2iXnmdpccILYQ.v6QtKYeOjwIgSVFC_wc8KlzTQJycIDBD6aoa7mu
- eeHppusrGDqPEtcr1rQCCf9TMH8f.YvFH3TvFqsR3bceKr9oz2rsUq1q7IwBzfvHkDRC1ISmmw3n
- EpjEugSffe2S9BYhJt7tEwSmVuYPlHbznGEeNyYndesuKxDjE7FtvvwfCw5I1.oipHb3BCjWfYon
- rQiff6sfNNTGfJFbf14sq.n3aVjBNiu85ofWAzE_111BJflnUzVsZJ6ODGvkHZd68br8nOkyKRcW
- gxNOEJJWbEyTx4.HCbs4HKNi0BzElCs2cEH2y_Yp0u2qel.n.Pimhot5SyHymQg.Cl4M9cUTYXuD
- 6_ZzIdOqPTAgbM.sf4.SHdbA4uX3tbMe6hV1b3bO0M2myvlEXKVoMjsQSgp0YaDPERLvsdrTw45i
- A6SMC_cLIVQEz9NmHukgiTNug5UK1jIFG4Lw9.Z5Qkzc7lGARHsQE9prrSRflTOJnxFO_oY.GR5n
- nU5iDApMbMeWNgYYm5flEAsiXf1JO.jfCFq6iFyPC0hsoiAF1oPNh8H0EvU61E80vDnL1NHw.3HV
- jGH0vbGUCuaaZqx6.yIKQK5MToB50VJNztvVfG28J1yl1yyP2L9PipJPyAhySfX0BSPQWQq4XhcN
- 1_uHNJaM15j22Bq6BFEMqxcqXpGMTViWQxTcazIrQjXs2YyYFasU4xBXGH7f6TTqAJIv0eQRfBmy
- lqFNkCNpfrl_xsuxrNCOoL5DPWjhdFxYax.sRTuvc21GPMN4LrChGvmIqMsEcSpubmyoBp1YCVlc
- SiQm_Bt0YwR6kL0RE8I5X9pCbspew_XFf2egfeskWfMuoix2NdWGgL0eDlJBx3kHCdwtUPObz35I
- GoUxcKZCnX7WLrpg7vWMnf.CwTH4vyEfrjhNyaDrkgOvoAFZUYWSg1WYKMiFyo8AK.QlJ_yHyLaW
- lVYK9qTwrrBFHIm609M32cI2S2bRZ5rRslD8zyD3zD._zJVMXqQgaCv74Qzpy2DIN._0NVNxxOUa
- mYCQ4GUy8okHK3nc9LguhgYxjAINp0Hkst_6ZU4v.hgwdTiVDmdJowBTR_9LZKX5p.ZT74TJuI.1
- kJaZrXoB1twgfjvyOFJ8T4Dx9EJ2kqDkyGCvE1CirmhhhqIhe6t.217yKzYPrlJKlSRxffqC3JNf
- zQtLKEkc5i4gp9P0OfaGy7gK7wfEtpg1BIEhxPHFasbNvToCvsDRZnUJFo0o6ZAGCQ2LxERDuGYX
- Pe.pLAbJM2wCZ1738kOOADliRMxj3sOTctMCxgiAlu1_OluQnLtNt5ZD3LgSMMSErng3Sf8oVH0L
- KnGxwv7vJTwIRHYn447Iq50jWYZVW_sLyQG_4dW.jLfqVL3UBMpCOeQ0aIEfBLEhPHR24e3OEm0a
- P4b5CCcEGJ1KbaW_TSgPOi0RYEX7bk_gr6TwzfctLM.MSeZ0OiNZfFyjHXscY4L4yyqBucvYlJA8
- 4g.NvoYeaodP5CqJr6RPZOlxepReaGN51G74yY_lsXh47yIqRJpB9PllV3GuBzHnIsZRUxE6nP39
- s.Ro0tk_HpYLhArver9icviQs3c3iuPaCC_KSmqBjVrab7emAquZtdeLzw8QyOqvMirRV9zYG6qg
- bka_4DHfm6p97J5RdLhx6pn2e3AK_q8Ygts.JiQGRWPsPTtjICFvrFvZ9Z2h0fVNovwQIwe12Y4g
- LcMd2hIfoHDx.p7D2Mu7NC3sgo5NcUO_5pleuABcwGQAz_4fqdlm9GG_IFy.MA02xjgBY9AlOzNA
- VmtFuLUinZopIjB_iBPawl.xCtc7Z0iqCeFlr0_wnAknBGF5HbqtR7HLJVZWE9F6ubr3odLWicHe
- .iRD1GtPSRf_bYI6N9jUfvQRxosO.YOiNbYI8vNmP
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 442efc90-cb88-4550-8fb9-35c5d2a2aa8b
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic302.consmr.mail.ne1.yahoo.com with HTTP; Thu, 3 Dec 2026 02:11:45 +0000
-Received: by hermes--production-ir2-7c4859dc89-cgshs (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID e1e8690fa08bb975a793d5631df8af9d;
-          Thu, 03 Dec 2026 02:11:40 +0000 (UTC)
-Message-ID: <0f304b1e-6ca4-4f7d-83fd-5f0c0d581914@yahoo.com>
-Date: Thu, 3 Dec 2026 03:11:37 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iydnPxRk
+Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-99071945aa7so7179072241.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:12:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796263925; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IL8srxMmYDjHKoZVbrSG3ze2PmpvwYNC6vI6bP96eYsB9Mh2hhvpAHoI4Ak6oWjUSg
+         gyeoC9n4UYdrubz7+BxfMB4kkyIUj3wATpSNRqPJCo6M1rlw2pBrLmoRAJMT9iAsnGue
+         +eP0PWc1R1hkPpOCc+YdXUS2DJZCb987P40nRAnJ+CpbUGeZF+W9sqaG6Ltxskj7AGDs
+         SUFs6OPqRhzVdQws0F67nxjGuFD1MgYcbx+a63uw3/OGAHEq42lN3XNkn5xqgrjBYIS+
+         2TWfOuThP7C6Tz3koHozUdj6YJXW/aO8KIVueqwWaNX2JO73BaHeSRqANUzSHkDsOdo6
+         U0jQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
+        fh=S9iuZ72VCjsfUxllnzoiSF/0XjnVzlS5vT8InJ3fAFM=;
+        b=N/Yl9JmOh1VnsaIBXEcPc0IIA3dvcAt3vbwk9Ob5Uom2zLKFgOQyGI9h4u4q+atli3
+         +mNbRUnlSZ244V3u6HW+mPgmDQCYNZ4fPzAXtWui7rKBZfw7sEiOWDPVN/Q7MIEJoj3g
+         lGpAB57IFPLfvXXfnWSgxPKMFfyvfjiLyi33FGftFnUKrVq6xbedeVuwDyMdhXcGU3jN
+         3Dd4KbCzmyY+9VcRa1GUJux1TAPiFi5oOWvg63vXJMMRVC2TqHFAb8mZCJ+t3TueBp8s
+         ZtXqdwyrTR9Jo9Vh8V7r4V6N1BhdeHAE1cvoyVLRAJV+mJi2hz90bkuQWeqPnndUK+kd
+         tgZw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796263925; x=1796868725; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
+        b=iydnPxRk5P69yiA2DzWjVQUm3m7rvM3tgU/kNft5eQT9VZL12BrDpqryxJPwB5gewf
+         NdL2I9wNO5bD3a+9pwfyINoBuDtuSMkI5Va0S7ro1OTC6d4IAcB3o81dLSs1NbEn5utL
+         E/hfNFzFMlaM8XIc2kTVfgkryerpGTX/v/VaYIFUwSpAe++cVTpwpVtFCXEFZv3wMPuP
+         26KkOdUmlYTBBC6q3ml9+ZhV7C2mE/6N776BY31IhchsWNGvpPcoOfA2pIb2wtpSdmwf
+         h/rTVP0/gCM+QWtLw6nS7Iivr6vndrZ05SH6CV3p/WMTj0qE4svAv4D36Y2zjxK+I1rO
+         BAIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796263925; x=1796868725;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
+        b=HQ3Y4UPh/rp6V2S5EtnhVgeWw7JMPy/x06BSLBDtvvt4FxdID4fAU+7dU/nsEMhJ8j
+         GFqMPKMdmTq/cehq1FbMfD2mRe2e4p7IMxcZhQHsmyNncGiP4/835wLhjCrMjTi8v9HQ
+         MjwKWjAfHXAxeSMUVDjUCFUGb9PQwz3da0IrifEdjcrUtDTkPrvOXCiirHKVriBvO0PP
+         0uD1xiZOeBSTxtQMOTDbKlJB6dC8ttPDY6oStpY4IrZ0hMv4jR0whDV8Z+Ijl79IVGBU
+         je5eNNuUsKYZrh5uytof6mfX0N/hxhT1n+FaV9Y4kLOdiqoSBYZGkOvMGtXl8pAWfQRL
+         FlWA==
+X-Forwarded-Encrypted: i=1; AL+hErHhNJXrA9Ig+r38DfICz++5MNYSr8BxjH8hsaETfsEOh4KiBNMTR9iuwduAMFK3veZXKgjAxn4Av2sLRU0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9FF4trcqkQh44cPAoyuCSRR+4/X4KcEPvW1+y/KjV4R0w22H50
+	VqhLXkwrx13JTg0zPZMeX2UadL5eM/C0jSKUGLwn8fGkfrUZEqlvTKMMdoggY9OPwx/ykI6Guas
+	HV+bUYcil9FLzrWz0K2Ywk3H0htlA5ikfOWN2TKx7
+X-Gm-Gg: AZFdTZf90T0QRlDs0mZv6OXZW2QfrLk2tcR4W2SdSoqyujOjxWQshAkF/YmEOqqJKL6
+	Q3uBFc/ChtpSJoEHcwLY5EvLOmwM0Ypv8ZKcGieBaK9SDdQp23lkvZbfmK61PXLkzcB66r3pl4N
+	J/WkzPqKezxJ4o9XGFSQ5bYneFwoqlBeCt0hGKzG4MazjtkAbmFnsmoGWn24v/dL+sz6kmCOj/t
+	m05yXSX1YwSL5Av4QCwnCVUZ6tekwVZ5aQxfo/8FjN+RTPv0TCGXlVNczEmrvYhzDbrwakYhLdH
+	Ye3+SX2+Tt4AVLSCLVGjiU7XxgMrzX9a3CC676KN9IXANZjTpv/64lO1i5JCuKr/5xltWNXQ+72
+	7vMjZH5grA8Xpb8je+7mofr0xEx1qQBZ9ZGON
+X-Received: by 2002:a05:6102:41a9:b0:7c7:f976:ea9c with SMTP id
+ ada2fe7eead31-7d7393aff31mr28747642137.13.1796263924369; Wed, 02 Dec 2026
+ 18:12:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,271 +104,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v19 08/15] net: dsa: realtek: rtl8365mb: refactor
- PVID handling
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
-Content-Language: pl
-In-Reply-To: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+References: <20261125041900.3243569-1-dylanbhatch@google.com>
+ <20261126142919.GG49833@noisy.programming.kicks-ass.net> <20261126144151.GC83911@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261126144151.GC83911@noisy.programming.kicks-ass.net>
+From: Dylan Hatch <dylanbhatch@google.com>
+Date: Wed, 2 Dec 2026 18:11:52 -0800
+X-Gm-Features: Aa3M54o4VWLhAUqB2r7dQyT4ic8E9vwJD8ntdgB0B0Q-CGr8DOn4JLy12ZwIiH8
+Message-ID: <CADBMgpzT3M-i3Gw0HW+qCvGLMJ7x58KMfVegnj7sGhOohR9YDA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] sched, livepatch: Fix transition stall for
+ CPU-bound tasks
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Shuah Khan <shuah@kernel.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, live-patching@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The PVID helpers (rtl8365mb_vlan_port_get_pvid(),
-rtl8365mb_vlan_pvid_port_set() and rtl8365mb_vlan_pvid_port_clear())
-work on a VLAN MC table index, which only family C has. Family D stores
-a raw VID in a per-port register, so it needs its own implementation, and
-also needs its PVID registers cleared at setup.
+Hi Peter,
 
-Move the helpers behind struct rtl8365mb_family_info, as already done
-for the VLAN 4k accessors: the existing code becomes the family C
-implementation (rtl8365mb_c_vlan_port_get_pvid() and the like), and
-the three functions above only call it through the vlan_port_get_pvid,
-vlan_pvid_port_set and vlan_pvid_port_clear pointers in the family
-info. Also add a vlan_port_reset_pvid hook, implemented as a no-op on
-family C (rtl8365mb_c_vlan_port_reset_pvid()) so existing setup
-behavior is preserved. The callers are not changed. The following patch
-adds the family D implementation without any is_d() check in the shared
-code.
+On Thu, Nov 26, 2026 at 6:41=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+>
+> On Thu, Nov 26, 2026 at 03:29:19PM +0100, Peter Zijlstra wrote:
+> > On Wed, Nov 25, 2026 at 04:18:58AM +0000, Dylan Hatch wrote:
+> > > Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
+> > > live-patching") moved klp_sched_try_switch() from _cond_resched() int=
+o
+> > > __schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABL=
+E.
+> > > This causes livepatch transitions to stall when CPU-bound kthreads,
+> > > PF_USER_WORKER threads (such as vhost-<pid>), or user tasks in long
+> > > kernel loops spin with cond_resched():
+> > >
+> > > 1. Even when __schedule() is entered via preemption or an unfreezable
+> > >    sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
+> > >    sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
+> > >    TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
+> > > 2. A sole runnable task spinning in the kernel never gets
+> > >    TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
+> > >    wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
+> > >    TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
+> > >    without TIF_NEED_RESCHED, so the resulting reschedule IPI returns =
+to
+> > >    kernel mode without entering __schedule().
+> > >
+> > > Patch 1 fixes both issues by dropping the TASK_FREEZABLE check from
+> > > klp_sched_try_switch() (relying on stack_trace_save_tsk_reliable() in
+> > > klp_check_stack()) and kicking still-running unmigrated tasks via
+> > > resched_cpu() in klp_send_signals() (as well as waking interruptibly
+> > > sleeping PF_USER_WORKER tasks).
+> >
+> > So I didn't get a reply on my v1 comment, and I still have the same
+> > quesiton; how isn't any of this a problem for the freezer?
 
-No functional change.
+Sorry about that, I was too hasty in preparing v2 and missed your comment.
 
-The family C functions are not static because they are referenced from
-the family C info in rtl8365mb_main.c.
+> >
+> > The intent was to make sure that a patch problem is a freezer problem
+> > and we fix both together.
+> >
+> > Both cases above would also delay freezing, no?
+> >
+> > It seems I have overlooked try_to_freezer() /
+> > kthread_freezable_should_stop(). Those should also do the patching
+> > thing. And then its a matter of adding either of those to whatever loop=
+s
+> > you think are lacking.
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
----
- drivers/net/dsa/realtek/rtl8365mb.h      |   8 ++
- drivers/net/dsa/realtek/rtl8365mb_main.c |   4 +
- drivers/net/dsa/realtek/rtl8365mb_vlan.c | 101 +++++++++++++++++++++--
- drivers/net/dsa/realtek/rtl8365mb_vlan.h |   6 ++
- 4 files changed, 111 insertions(+), 8 deletions(-)
+I think the freezer and livepatch needs/behavior don't align in a
+couple of ways:
 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index be0f49e..c59e657 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -9,6 +9,8 @@ enum rtl8365mb_family {
- 	RTL8365MB_FAMILY_D,
- };
- 
-+struct dsa_switch;
-+struct netlink_ext_ack;
- struct rtl8365mb_jam_tbl_entry;
- struct rtl8365mb_vlan4k;
- 
-@@ -23,6 +25,12 @@ struct rtl8365mb_family_info {
- 			    struct rtl8365mb_vlan4k *vlan4k);
- 	int (*vlan_4k_write)(struct realtek_priv *priv,
- 			     const struct rtl8365mb_vlan4k *vlan4k);
-+	int (*vlan_port_get_pvid)(struct realtek_priv *priv, int port,
-+				  u16 *pvid);
-+	int (*vlan_port_reset_pvid)(struct realtek_priv *priv, int port);
-+	int (*vlan_pvid_port_set)(struct dsa_switch *ds, int port, u16 vid,
-+				  struct netlink_ext_ack *extack);
-+	int (*vlan_pvid_port_clear)(struct dsa_switch *ds, int port, u16 vid);
- };
- 
- const struct rtl8365mb_family_info *
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index d1f1b4a..0aa4d96 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -765,6 +765,10 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
- 	.vlan_4k_read = rtl8365mb_c_vlan_4k_read,
- 	.vlan_4k_write = rtl8365mb_c_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_c_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_c_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_c_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_c_vlan_pvid_port_clear,
- };
- 
- /**
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-index ca2815b..1463d5f 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-@@ -864,7 +864,7 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
- }
- 
- /*
-- * rtl8365mb_vlan_port_get_pvid - Retrieve the port PVID
-+ * rtl8365mb_c_vlan_port_get_pvid - Retrieve the port PVID (family C)
-  * @priv: realtek switch private structure
-  * @port: port index
-  * @pvid: pointer to store the retrieved VLAN ID
-@@ -874,7 +874,8 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
-  * Context: Can sleep. Takes and releases &priv->map_lock.
-  * Return: 0 on success or a negative error code on failure.
-  */
--int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
-+int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
-+				   u16 *pvid)
- {
- 	struct rtl8365mb_vlanmc vlanmc;
- 	u8 vlanmc_idx;
-@@ -888,6 +889,43 @@ int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
- 	return 0;
- }
- 
-+/*
-+ * rtl8365mb_c_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
-+ * (family C)
-+ * @priv: realtek_priv pointer
-+ * @port: the port number
-+ *
-+ * Family C is left as it was before family D support: its PVID registers are
-+ * not touched at setup, to preserve existing driver behavior.
-+ *
-+ * Return: 0.
-+ */
-+int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
-+{
-+	return 0;
-+}
-+
-+/*
-+ * rtl8365mb_vlan_port_get_pvid() - Retrieve the port PVID
-+ * @priv: realtek switch private structure
-+ * @port: port index
-+ * @pvid: pointer to store the retrieved VLAN ID
-+ *
-+ * Returns the port PVID if defined or 0 if not, as implemented by the chip
-+ * family.
-+ *
-+ * Context: Can sleep. Takes and releases &priv->map_lock.
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
-+{
-+	const struct rtl8365mb_family_info *fi;
-+
-+	fi = rtl8365mb_get_family_info(priv);
-+
-+	return fi->vlan_port_get_pvid(priv, port, pvid);
-+}
-+
- /*
-  * rtl8365mb_vlan_port_get_framefilter() - Get the ingress frame filtering mode
-  * for a port
-@@ -950,8 +988,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
- }
- 
- /*
-- * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID and associated
-- * VLANMC entry
-+ * rtl8365mb_c_vlan_pvid_port_set() - Configure a port's PVID and associated
-+ * VLANMC entry (family C)
-  * @ds: dsa switch instance
-  * @port: port index
-  * @vid: target VID
-@@ -965,8 +1003,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
-  * Takes and releases &priv->map_lock.
-  * Return: 0 on success, or a negative error code on failure.
-  */
--int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
--				 struct netlink_ext_ack *extack)
-+int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				   struct netlink_ext_ack *extack)
- {
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	struct realtek_priv *priv = ds->priv;
-@@ -1058,7 +1096,32 @@ undo_vlan_mc_port_set:
- }
- 
- /*
-- * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID
-+ * @ds: dsa switch instance
-+ * @port: port index
-+ * @vid: target VID
-+ * @extack: netlink extended ACK for error reporting
-+ *
-+ * Configures the PVID as implemented by the chip family.
-+ *
-+ * Context: Can sleep. Must be called with &priv->vlan_lock held.
-+ * Takes and releases &priv->map_lock.
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				 struct netlink_ext_ack *extack)
-+{
-+	const struct rtl8365mb_family_info *fi;
-+	struct realtek_priv *priv = ds->priv;
-+
-+	fi = rtl8365mb_get_family_info(priv);
-+
-+	return fi->vlan_pvid_port_set(ds, port, vid, extack);
-+}
-+
-+/*
-+ * rtl8365mb_c_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * (family C)
-  * @ds: dsa switch instance
-  * @port: port index
-  * @vid:  VLAN VID for PVID
-@@ -1070,7 +1133,7 @@ undo_vlan_mc_port_set:
-  * Takes and releases &priv->map_lock.
-  * Return: 0 on success, or a negative error code on failure.
-  */
--int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
-+int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
- {
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	struct realtek_priv *priv = ds->priv;
-@@ -1143,3 +1206,25 @@ undo_set_framefilter:
- 
- 	return ret;
- }
-+
-+/*
-+ * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * @ds: dsa switch instance
-+ * @port: port index
-+ * @vid:  VLAN VID for PVID
-+ *
-+ * Removes the PVID as implemented by the chip family.
-+ *
-+ * Context: Can sleep. Must be called with &priv->vlan_lock held.
-+ * Takes and releases &priv->map_lock.
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
-+{
-+	const struct rtl8365mb_family_info *fi;
-+	struct realtek_priv *priv = ds->priv;
-+
-+	fi = rtl8365mb_get_family_info(priv);
-+
-+	return fi->vlan_pvid_port_clear(ds, port, vid);
-+}
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-index 625d4c1..62ee59c 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-@@ -28,6 +28,12 @@ int rtl8365mb_d_vlan_4k_read(struct realtek_priv *priv, u16 vid,
- 			     struct rtl8365mb_vlan4k *vlan4k);
- int rtl8365mb_d_vlan_4k_write(struct realtek_priv *priv,
- 			      const struct rtl8365mb_vlan4k *vlan4k);
-+int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
-+				   u16 *pvid);
-+int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
-+int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				   struct netlink_ext_ack *extack);
-+int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
- 
- int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port,
- 				 u16 *pvid);
---
-2.53.0
+ - PF_NOFREEZE kthreads are skipped by the freezer, but still must be
+livepatched. With your suggested freezer-based patch, the selftest in
+patch 2 still fails.
 
+ - A kthread holding a lock cannot be frozen (can't call
+try_to_freeze()), but it can still be livepatched. Since the livepatch
+consistency model enforces only that the patched functions aren't
+being executed, this seems like an unnecessary restriction.
+
+>
+> Perhaps something like so?
+
+I think this patch is useful as a complement to the existing patch 1.
+Since it switches freezable kthreads without an IRQ pt_regs frame, it
+may aleviate the unwind issue on non-ORC arches. Would it make sense
+to incorporate this (in addition to the klp_send_signals() logic) in a
+v3?
+
+>
+> ---
+> diff --git a/include/linux/freezer.h b/include/linux/freezer.h
+> index 0a8c6c4d1a82..479e35b4f2cf 100644
+> --- a/include/linux/freezer.h
+> +++ b/include/linux/freezer.h
+> @@ -9,6 +9,7 @@
+>  #include <linux/wait.h>
+>  #include <linux/atomic.h>
+>  #include <linux/jump_label.h>
+> +#include <linux/livepatch_sched.h>
+>
+>  #ifdef CONFIG_FREEZER
+>  DECLARE_STATIC_KEY_FALSE(freezer_active);
+> @@ -56,6 +57,7 @@ extern void thaw_process(struct task_struct *p);
+>  static inline bool try_to_freeze(void)
+>  {
+>         might_sleep();
+> +       klp_try_to_freeze();
+>         if (likely(!freezing(current)))
+>                 return false;
+>         if (!(current->flags & PF_NOFREEZE))
+> @@ -87,7 +89,11 @@ static inline void thaw_processes(void) {}
+>  static inline void thaw_kernel_threads(void) {}
+>  static inline void thaw_process(struct task_struct *p) {}
+>
+> -static inline bool try_to_freeze(void) { return false; }
+> +static inline bool try_to_freeze(void)
+> +{
+> +       klp_try_to_freeze();
+> +       return false;
+> +}
+>
+>  static inline void set_freezable(void) {}
+>
+> diff --git a/include/linux/livepatch_sched.h b/include/linux/livepatch_sc=
+hed.h
+> index 065c185f2763..8b9acffa3b64 100644
+> --- a/include/linux/livepatch_sched.h
+> +++ b/include/linux/livepatch_sched.h
+> @@ -18,8 +18,18 @@ static __always_inline void klp_sched_try_switch(struc=
+t task_struct *curr)
+>                 __klp_sched_try_switch();
+>  }
+>
+> +static __always_inline void klp_try_to_freeze(void)
+> +{
+> +       if (static_branch_unlikely(&klp_sched_try_switch_key) &&
+> +           !(current->flags & PF_NOFREEZE)) {
+> +               guard(preempt)();
+> +               __klp_sched_try_switch();
+> +       }
+> +}
+> +
+>  #else /* !CONFIG_LIVEPATCH */
+>  static inline void klp_sched_try_switch(struct task_struct *curr) {}
+> +static inline void klp_try_to_freeze(void) {}
+>  #endif /* CONFIG_LIVEPATCH */
+>
+>  #endif /* _LINUX_LIVEPATCH_SCHED_H_ */
+> diff --git a/kernel/kthread.c b/kernel/kthread.c
+> index fdb8fb07f40b..87a13421da7a 100644
+> --- a/kernel/kthread.c
+> +++ b/kernel/kthread.c
+> @@ -198,6 +198,8 @@ bool kthread_freezable_should_stop(bool *was_frozen)
+>
+>         might_sleep();
+>
+> +       klp_try_to_freeze();
+> +
+>         if (unlikely(freezing(current)))
+>                 frozen =3D __refrigerator(true);
+>
+
+Thanks,
+Dylan
