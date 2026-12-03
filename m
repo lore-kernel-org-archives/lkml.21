@@ -1,196 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796274681;
-	b=ehnU6Awqj30HVzsLb1ypsYtcKPOgqCNqwbu2m9mLq3RNg9M3tHnWr1Rr97RBZer7/e6E
-	 NZTaA47L25+qzGfoYnf99FcWc2GW8yIX7z932LUcERrZ8KAxL1GgUPK/a6rwYwi53GktM
-	 DHEdsqyN1qdP6TIoskeRwD7YQkjsjVv+DVNfncCUQOu2Vq0fSxhOY1r5it8GOk7ikjBd2
-	 6f/WPijJy02sZjejktufE50gPJpNOiSMbu3dNZOEGeeCCrEHovxyarABzxkZ+M5RwK4e/
-	 tsyGi3iePowiDMbd0e2YyS3NZxRh5/CcNDpgthMg1TB5ucTLXhC/OOJkwByQIHcaPxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274681;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
-	bh=By/Vf88leZacw7vqf+bTVpw439TqDc+CQ5RFMAcMriE=;
-	b=Em1u9dstjE/AywMcjU5cUCBUV4ZBWvK4PYD45dZB+VcYdoUeAisYvbWHF4A34lRV1BKI
-	 8681173mXsrIJ/yMnLsffYxvYxaPc4Ad+tOJ/MhrZvdP78Tn+WXEMWYzyzi4IK6ZDcu55
-	 FFNYxUoGzS9bGNvLUe3TlV2DNT6IuABU66FI1GIRXMedeHzh2Q6vStK7eFbr8+sKieYNy
-	 a6Ooc1aignb80c0V5f+wd5Q8FFOhRxbF6gelHjAJv7f6eb9G1RcfjalFLOw4bSVUOA4RP
-	 J0k0zWUIHCz3nuhDpgWS4UrBnSVtNh7vBLKawgrod4l4MaymbuZOE52Md5/azOLDhHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qTAVGmrt;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=dLPjIq+k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796274937;
+	b=i34DV24Kw7orG3kT85X26Bwr0SgJt2vSO1pzp4W9k942/Xq/Q98HzIdzaqqJEn5WQtuX
+	 atdoQoYdZU5WkL8Yd+0JxDzzRi2p09KUtBV6W8yoF2uYryEExueewOnIhXt63mcVQR+sP
+	 AbAawUOnxJOWmk97O18iv3hyLGQPrljoYVnW7H+5JPbTul0A3anK1JXHZH5/4v4HfWq+r
+	 fR4Bz09VQcHUONiQz1GgP5yKWejsIvxnYJXhQOdp2MVj7tyRto61oKyhHExbtrXAe2jzP
+	 cxw7CHyAOXnYlrECWPqWamDbtIAAVhz5q8lprMNJa97dZYDiK5F9RwDGF+MOxusKZVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274937;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=z59wezozM2UT7/nwNIFCsGfBJ3gHV5GLWM3CKeVySv8=;
+	b=gYycsbaJ6ki3VaQdQnx4hRTAW9GJq9wmbfxQc297pzMdIwWURUapE9S6o3GGiWsJ2IGQ
+	 rT02w324JPQPEUP/0ymdAARxlibLxQHICNVl6q94byX8gv6uCj6/D72A5LNtGGtJXw/NF
+	 5zfoyF1vuLda1zm8FoTpfVEcbhCqp+/WU/okZnCxe6q+C1LjCOEpyl7y2vcbpzANbIZ6M
+	 OLqv5MEeKCn4hGfdPv1R546PGzFAmQe0o11c5715Bmy6jE/GdoNHowkw3ah28ZEZtqKc5
+	 vrZFsHO9OSYqy/N/zvBtQcfAfH1My0msDi4JRHU4FTFU0Cp7kFsDkPomh7MASfSuTKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ogB35Im0;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB51606A322;
-	Thu,  3 Dec 2026 05:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EB51606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93B9606A32C;
+	Thu,  3 Dec 2026 05:15:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93B9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qTAVGmrt;
-	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=dLPjIq+k
-X-UUID: f31d0e4aeed711f1b9cf3d4034dccee2-20261203
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=By/Vf88leZacw7vqf+bTVpw439TqDc+CQ5RFMAcMriE=;
-	b=qTAVGmrt77eH2PIO8B8WD7oGYGPGAd7D4csj4o54e40b3jA1pnOrCcOZzfA7BUgMcboT3Ls2NdNLnod+Pq7J9lnp+MuCS0Re+1DlTHk+gNm+vjVbP9/j5JssxCGOnM/YJO0d6YJzL5iZ07dXhbVikUj30xgv8HvjG4IL/2p0O8M=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:0cd5a378-8893-4e87-9614-88e7127951ca,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:4971ad76-1c6e-404f-bf00-77e7a2548c60,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:
-	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
-	C:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f31d0e4aeed711f1b9cf3d4034dccee2-20261203
-Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1056250480; Thu, 03 Dec 2026 13:11:08 +0800
-Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
- MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 13:11:07 +0800
-Received: from SI4PR04CU001.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Thu, 3 Dec 2026 13:11:07 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Co4llREL5pP0fBt5EDzazx96zv90hjmcj7nG8nVmfC+7RWlXAlNezbP9wtvFWEXka+Js3I+4vXockwHVVxb1aigmS3K54ZfV2Q2on1dcN3GQhcT8cIP2ODdshBDcGbEt2Pfkp92gtnoHyC8tAVW7hPKBTXyJt3LoMGri4PSYQDMUK9T7FevNNhrFL1YWzrBHtPqPih97DugFzky86q3jOAEChtTOmZBDfjV1M090mGE6Y+thZCQpSM0ZTWl/wH4g4GgHwCUW5o1AO914/TxuuE2VrQkvnpqM1gx6wvdvxy1NCEJZjtYz5TkjvQ7igsh5MSCRsnFCcI1I4Fz3CXTeBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=By/Vf88leZacw7vqf+bTVpw439TqDc+CQ5RFMAcMriE=;
- b=rCxwuyZ9VvsL3vZwvP+9dEDBfsVE5q8rTmOvmHQe+d+TzvSSzU3md2jeRym4QEjoWF8Wz/wAxFtSeoPHTQQcN39WuIBWfUm0rZU9z1sPhGdWK65X+IH30ehM6VkBogxzkwxaIpdXoa41E+itq0PEAibG2Jhii1OJaz592JzvSL4iRuIfD7pJ1oDX5SN3FgIdiy3opYcJQjjemtWJF+M4nzJ8FHtw39YEsztgl0tJhE0wokT5chBgx2+fmZImXuUyVKXW6MOjs60grvE/ex+Uj3M1cx45JxSoj4OmaPvSckGTPCLCq4WdMCT85+p7g360O0TUlFDlu+z/fgLgbOiApg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=By/Vf88leZacw7vqf+bTVpw439TqDc+CQ5RFMAcMriE=;
- b=dLPjIq+kGI8F4hw1x/bSCbCgTUHgshELnwz0WMjBBOVdqSgnSRwMqpAZG++gAjDNS5ToTZHaQagmLwjAzY3WtAEVMwQMBLiPN3PGG9ByYiFwkpVRdPtx/deAivEPVvODkj1deBSrj7eUnNre3WFYYYNf9QSM9oau5TKEx4F6Vfk=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by PS1PPF62EEA9B1D.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
- 2026 05:10:58 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 05:10:57 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
-CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
-	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
-	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
-Subject: Re: [PATCH v2 33/46] drm/mediatek: Add support for Display Controller
- exDMA component
-Thread-Topic: [PATCH v2 33/46] drm/mediatek: Add support for Display
- Controller exDMA component
-Thread-Index: AQHdE4Zu6ojm/oFMIEiUcIhC1bleKrdLok0A
-Date: Thu, 3 Dec 2026 05:10:57 +0000
-Message-ID: <673a4635b8b7d541e85db60512deb3702ff6ecf2.camel@mediatek.com>
-References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
-	 <20260714114414.184512-34-angelogioacchino.delregno@collabora.com>
-In-Reply-To: <20260714114414.184512-34-angelogioacchino.delregno@collabora.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|PS1PPF62EEA9B1D:EE_
-x-ms-publictraffictype: Email
-client-request-id: 3b408789-e768-4f26-830b-d667f392b556
-request-id: 2ab913e6-2919-475e-75bc-08df50fbd0a2
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|42112799006|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003;
-x-microsoft-antispam-message-info: oQl9Yk+U3VNelNBQj35pqOSqT5YBkdjENZN0C0V77huiMrK+rKVr399OVQ50/29uXZxOL/e+7y6RJMMfPBg1cqqLJ0mDyZGDsoYzcEYecBHdl7HEVJo/xTH2a05PX4yqugEqcKxMEh5PPdXHYSsHStYB4deh/8PKfwPkaVv+63b6eg/es2ochZGS73+TPxF4Kq0E5Mecghxhs+JfDkJv4/0rxaSFid6OzrKQ9jtQOkleOFQeMQkLpL6VvTx+WRCGvjmDTpZRelOb2JKLPg22TVp37FQDQvQIyFrDnUtVUTPbI7QSFQgkCmSUyR/aQeq+qLdN823mCHiwv/2COie5FO5ZIc9ILV537ztCDgjvNfKRXbD0qxPWbohQ1buYiAXVOrYdnsBshzuImFs8bORe4NT1UWAHfmtdSHDmtavi2PL3QcJIhov1FDfOy2GxhET7aV1U4tm8/cwbdt0+xsOENAjNWzqRu4EiQUv5ec0jSeVX9oYWJ811KySB71gUXo7b3Q4isxNYOKI0KGYEQ3HrU8IogtfXYUi7hmhTNZNgg9GuhwhZzIyA36wfk+KNoaCfQA7n/703yX7bZhHhS1sMev9Cx2yxVLPMNcaLkvZayPkHao4+Bil0oKd8J/hv6nWJUTvjEQF5VxUh9+1PzAxRD2ZXuuOg4xPhPsZER2YTOXg=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(42112799006)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UUFMbXFRSDVKcnZNbkZNRmZFM1htTHhhekxvZDRkZG5tUm1WL0tpYlFmZEsz?=
- =?utf-8?B?cW5hNjQrM0tIajc4c2pRUDE1V0l3cU5uc2MwQ3JtVDFrVFppeExxQ1NJamtr?=
- =?utf-8?B?bUlvWjhkanQ3STNPNVBMM3ZKRzlzTUxQQWcya1Y0WllQS3JpK0JHUFNaeGR5?=
- =?utf-8?B?a0tBVDA5ZVNwOGVDeFdOUnJsOEh5bmJDMXB0VHJIQSt0aVh2bXR6MXpJVnJU?=
- =?utf-8?B?Ylo4bTRzUThRdkREb1l4THpXZWROQXlJT3R6QlEvS0EzYjNZRzVDbWJMOFBj?=
- =?utf-8?B?eWpDUnJVeEVoZHZBckJyc0RBbjljOWVRbW12ZXdxSUIrR1RIbWtQRTRYdmVk?=
- =?utf-8?B?QlpYdlhUMFYyMWg1Q2RoWmp4RlBFbzMrbkVyT1dUdEtrSVdIVG5sUGtKeHZn?=
- =?utf-8?B?NXhyRG1zUkh2enRlWU5aQjIvR2o1UWRTNHpiTlJ6dE9wUGtMUGdBbkJsR0Zo?=
- =?utf-8?B?S215RG1aR3dUdUJsckVSaGswRVpOVVBCdVlQV29Ga0VnZjdRSlltRGpmUXB0?=
- =?utf-8?B?T0xrbDFkU3JjM2JhYTIyY2EwQXJtOUR0NVVtc0tIUXEvaFpLOTNPQWpTdXRZ?=
- =?utf-8?B?SDJlRXJMTHVsVWNuWEhsSEJ4RFZsdEhpNDlRcEdPbUhFK3UxUmlkZDlHbDMr?=
- =?utf-8?B?UmYxakZ5UHJrZlV3dFRXdGdFRmNaM2tWSFlXUWxVSm1uS0lDZE9mYVZwYXJ2?=
- =?utf-8?B?RkNPL2tUZE1hKytIblpVSFdWNWRuQ2F3WUsvU0pSZ1Q2M0pQV1J3NU9ZNXNS?=
- =?utf-8?B?cGNPeUR4STRZMmdsT25xcVU1NzNNZDJjTWYveVJ2K0pKUU5QR0poWmIrbTdW?=
- =?utf-8?B?V1ZWNGlHWlBpdFNLVFBpRVFuOWxUWXVqcHp3MHR0U1NPUnBTRm1hQ2tyd1VC?=
- =?utf-8?B?RHB1elR2SEE0NEtMQUlmczVrOHU3cjVtQi9ZejJiMFYxT0F6Wmg4R3lNcG92?=
- =?utf-8?B?TWQya3dUMkJsam5ZZW53N1dQYWtGd2puSEZ3TXMyQmFraUFaWUMwejZlQ3RF?=
- =?utf-8?B?V1hIT2ZEbFlKZHdiUmRHUnNVa295SzZNVG1KZCtiNGlTemJsR0F3MlFvWnBG?=
- =?utf-8?B?K3BYVHpLWDZaVmpONk1IbUJLemhNbjFkRVFYdzlvNmpleUFaZDNZQW13K3N4?=
- =?utf-8?B?MTBYUSthU0hMV3pHdHFnZWtkRlNnZnhDUWE0UWpoeTg4L3R3WGVCK3pyU2ox?=
- =?utf-8?B?bS83Qkt0RVFHNzNRYys3RkVZS0ZwMDE3Wi9RYTR4NHMxY3dScXN6T0hEemNi?=
- =?utf-8?B?aGhFczY0UEh5VlExTThMZmJHZ2ZwZkd2bnZVbUExOUZlZDkzaFpTK3JyVnQz?=
- =?utf-8?B?QWZKYk9qNWhkMHNWYmY2S3pqMGxPb2w4L2k1NWcxMlRQZ3IwSkpEMmp5YzZr?=
- =?utf-8?B?dTRUVkhNVmFtaXJIcWZpTXBxWTdkQW5GNktja3p3VngyZTF6a2hsaTFHdmJj?=
- =?utf-8?B?UzROTWpjL0ZNSUtuMG1VVWw1bEt2ZlkxLzZBbFdkdzU4VGUxRnY3bzVTd0M0?=
- =?utf-8?B?RHlsS2dVTUxDR1o5YTZqVU5Ualc1UHhTOTk0OVhoVXJPWlV1WENyQ1kyZVBV?=
- =?utf-8?B?V1lxcXNpOHovbnNIK0hBNHduZ3NHa1JWYlhFbUhKY1lMQkFNOVk0UnJaUFFO?=
- =?utf-8?B?di8veXpGd2NJQ0F1ZmVxUVp6Tk0zeTd2RVpMWSt2TmFzaEt3ak55Q0VwWFM5?=
- =?utf-8?B?L1NGZ01TM1Jud0ZvVy8yWWxCb2Zic1JyeXphemxCVXRDa3UwRWtYckZaSTQr?=
- =?utf-8?B?cGRSQUFhU2pqVm5qK09EMjhmQVUyY0p5YmptY0ZWNEQyM3FWUWVVQjJZa1BN?=
- =?utf-8?B?Q2Vka1FydGptL3d6SjhTcTJNTFNOSnhwQlVCTWlLckdwdVRqdzhQaDR6bFJK?=
- =?utf-8?B?S2RYMjlabE1RR3MyMk04RWsrTHZ4NkJOajU3dlEyWjNPNEJPYUFYanFhZm9a?=
- =?utf-8?B?NEd2eENkMlhIMFJvSDA1MlhBVkluZGYzM043Zm8yenZxN2s5bk5XTzBza1Nw?=
- =?utf-8?B?MmNrZ1plRkFCZ3pzRWZ5WEtwZzRmY2NTSlR3YlZHN0R1dFA0ZW81dTVPZ3dp?=
- =?utf-8?B?OEIrU0JMdjcwQlZmelp5QlJSa0pNV1NEQ3N5dEI1MVRzVlRQTlR1bVZEMSsz?=
- =?utf-8?B?bzZUdEdUU1NWbEhabnBGT0gydmZzMnFNUVBNWXJVNlEwZUhndWd2K0c1LzV6?=
- =?utf-8?B?Qmc0ZTdOUE5RUUE5L3UwRFZsUUdWbmVJWWVacUNnaDlZeW5SM1JNZWZpc3VT?=
- =?utf-8?B?QnFhVlgwRGgvOWlxUUFnM24vVmFsKzJWYTdGSGZTMHFjektWNHVMT0lFUXZB?=
- =?utf-8?B?OWQwQU12UkJHSUlSc0pHK2tmSkc2ejJjMGZsOVpBNGh3SW1WU0xvQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <B0B7FF990C9BA8438EE5ED889F4E7485@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ogB35Im0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=z5
+	9wezozM2UT7/nwNIFCsGfBJ3gHV5GLWM3CKeVySv8=; b=ogB35Im0xNGxwJ00BA
+	Jgs5Hz+rKo6QGFW7B5MFp5SNlGnMRdXoN68kve+wnzagwsrcbh3wyntEweQXBwjB
+	lIYjiS8WhZZuxYRIzxpPsBufVsD8axHCrIfNUIMBdSrz303XD4bkDdWBpZbem7SH
+	+2Lr10ShWgPhPaAMm3iz+Am5w=
+Received: from ubuntu (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3X82i+hBrhcoZMA--.19307S2;
+	Thu, 03 Dec 2026 13:14:29 +0800 (CST)
+From: Can Qi <qican5708@163.com>
+To: anup@brainfault.org
+Cc: atish.patra@linux.dev,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Can Qi <qican5708@163.com>
+Subject: [PATCH v5] KVM: riscv: Allow rescheduling during G-stage unmap and teardown
+Date: Thu,  3 Dec 2026 13:14:06 +0800
+Message-ID: <20261203051406.245031-1-qican5708@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAAhSdy1mzSu+zY5ZgQTCopUbFcuXhdZuMqVd1Ao7UkW_Xsv7MA@mail.gmail.com>
+References: <CAAhSdy1mzSu+zY5ZgQTCopUbFcuXhdZuMqVd1Ao7UkW_Xsv7MA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -200,61 +70,389 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: C2Is0QSUq0vtc3/Q1PMXXfWNeLtiyV3sQw3flPTtF4Efr2tSQrY/BCXFnwIZ4EikTuxrZYuV7ggzUoWwc82ggXI42t15GbCok75zDinYgwTsit343+NACiFBB/SBZeq/zbQfJvzaVL1bdeTQJXj1Y/I+8wquzb2D+PYxDO9IEdw5hygm9Tb8bFBujaUly4BI3QoO/zgOonC6R+A9OH0WpWwTLtMuk/k9hCdNrbphzXoALS50kM6brIG32k/TR7SfUzcZGPXo3x1F7oFCaVnr/sRhWcRS8Gavg7FNtmBHslWZ3SdI74xO80s60lgyMqF3J+CLQ6trU7w19vOyRtOcgw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ab913e6-2919-475e-75bc-08df50fbd0a2
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 05:10:57.7159
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6hQxB4CDmpvADyr5FxZeyqNOrSDAUiajSBxRcQPOTdzzg467vDqP3R1LCjQ259wh0OtORKziU88PN9ZPLtxFeg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PS1PPF62EEA9B1D
-X-MTK: N
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X82i+hBrhcoZMA--.19307S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3Cr18JF4kKw1DJF1fWry3urg_yoW8GryUZo
+	W0qr4ruF409340kryjyw1xKFyjqayvkrZrWr15XFZIgFy2q34UZrWUK398Ga47Wr1j9Fyf
+	ZFWfXrW7JF18G3Z3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRIdgAUUUUU
+X-CM-SenderInfo: ptlft0avxqmqqrwthudrp/xtbCzRfKiGsQ+reeXgAA3u
 
-T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
-ZWdubyB3cm90ZToNCj4gQWRkIHN1cHBvcnQgZm9yIHRoZSBEaXNwbGF5IE92ZXJsYXkgZXh0ZW5k
-ZWQgRE1BIGVuZ2luZSAoZXhETUEpIGFzDQo+IGZvdW5kIGluIHRoZSBNZWRpYVRlayBLb21wYW5p
-byBVbHRyYSBNVDgxOTYsIEdlbmlvIFBybyA1MTAwIE1UODg5NCwNCj4gRGltZW5zaXR5IDk0MDAg
-TVQ2OTkxIGFuZCBvdGhlcnMuDQo+IA0KPiBUaGlzIGlzIGEgRE1BIGVuZ2luZSBhbmQgaXRzIHB1
-cnBvc2UgaXMgdG8gY29uZmlndXJlIHRoZSBEaXNwbGF5DQo+IENvbnRyb2xsZXIgdG8gcmVhZCBk
-YXRhIGZyb20gRFJBTSBhbmQgYWxzbyBpbmNsdWRlcyBjb2xvciB0cmFuc2Zlcg0KPiBmdW5jdGlv
-bnMgdG8gcHJvY2VzcyBwaXhlbHMgaW50byBhIGNvbnNpc3RlbnQgY29sb3IgZG9tYWluLg0KPiAN
-Cj4gU2lnbmVkLW9mZi1ieTogQW5nZWxvR2lvYWNjaGlubyBEZWwgUmVnbm8gPGFuZ2Vsb2dpb2Fj
-Y2hpbm8uZGVscmVnbm9AY29sbGFib3JhLmNvbT4NCj4gLS0tDQoNCltzbmlwXQ0KDQo+ICANCj4g
-K3N0YXRpYyBjb25zdCBzdHJ1Y3QgbXRrX2RkcF9jb21wX2Z1bmNzIGRkcF9leGRtYSA9IHsNCj4g
-KwkuY2xrX2VuYWJsZSA9IG10a19leGRtYV9jbGtfZW5hYmxlLA0KPiArCS5jbGtfZGlzYWJsZSA9
-IG10a19leGRtYV9jbGtfZGlzYWJsZSwNCj4gKwkuY29uZmlnID0gbXRrX2V4ZG1hX2NvbmZpZywN
-Cj4gKwkuc3RhcnQgPSBtdGtfZXhkbWFfc3RhcnQsDQo+ICsJLnN0b3AgPSBtdGtfZXhkbWFfc3Rv
-cCwNCj4gKwkubGF5ZXJfY29uZmlnID0gbXRrX2V4ZG1hX2xheWVyX2NvbmZpZywNCj4gKwkubGF5
-ZXJfbnIgPSBtdGtfZXhkbWFfbGF5ZXJfbnIsDQoNCkluIG10a19jcnRjX2luaXRfY29tcF9wbGFu
-ZXMoKSwgdGhlIGNvbXBvbmVudCB3aGljaCBsYXllcl9uciA+IDAgd291bGQgZ2V0IGl0cyBibGVu
-ZCBtb2RlLA0KYnV0IGV4RE1BIGRvZXMgbm90IHN1cHBvcnQgZ2V0X2JsZW5kX21vZGVzLg0KU28g
-Zml4IHRoaXMuDQoNCj4gKwkuZ2V0X2Zvcm1hdHMgPSBtdGtfZXhkbWFfZ2V0X2Zvcm1hdHMsDQo+
-ICsJLmdldF9udW1fZm9ybWF0cyA9IG10a19leGRtYV9nZXRfbnVtX2Zvcm1hdHMsDQo+ICt9Ow0K
-PiArDQoNCltzbmlwXQ0KDQo+ICsNCj4gK3N0YXRpYyBpbnQgbXRrX2Rpc3BfZXhkbWFfcHJvYmUo
-c3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4gK3sNCj4gKwlzdHJ1Y3QgZGV2aWNlICpk
-ZXYgPSAmcGRldi0+ZGV2Ow0KPiArCXN0cnVjdCBtdGtfZGlzcF9leGRtYSAqcHJpdjsNCj4gKwlp
-bnQgcmV0ID0gMDsNCj4gKw0KPiArCXByaXYgPSBkZXZtX2t6YWxsb2MoZGV2LCBzaXplb2YoKnBy
-aXYpLCBHRlBfS0VSTkVMKTsNCj4gKwlpZiAoIXByaXYpDQo+ICsJCXJldHVybiAtRU5PTUVNOw0K
-PiArDQo+ICsJcHJpdi0+cmVncyA9IGRldm1fcGxhdGZvcm1faW9yZW1hcF9yZXNvdXJjZShwZGV2
-LCAwKTsNCj4gKwlpZiAoSVNfRVJSKHByaXYtPnJlZ3MpKQ0KPiArCQlyZXR1cm4gZGV2X2Vycl9w
-cm9iZShkZXYsIFBUUl9FUlIocHJpdi0+cmVncyksICJDYW5ub3QgZ2V0IHJlZyByZXNvdXJjZVxu
-Iik7DQo+ICsNCj4gKwlwcml2LT5jbGsgPSBkZXZtX2Nsa19nZXQoZGV2LCBOVUxMKTsNCj4gKwlp
-ZiAoSVNfRVJSKHByaXYtPmNsaykpDQo+ICsJCXJldHVybiBkZXZfZXJyX3Byb2JlKGRldiwgUFRS
-X0VSUihwcml2LT5jbGspLCAiQ2Fubm90IGdldCBjbG9ja3NcbiIpOw0KPiArDQo+ICsjaWYgSVNf
-UkVBQ0hBQkxFKENPTkZJR19NVEtfQ01EUSkNCj4gKwlyZXQgPSBjbWRxX2Rldl9nZXRfY2xpZW50
-X3JlZyhkZXYsICZwcml2LT5jbWRxX3JlZywgMCk7DQoNClRoZXJlIGlzIG5vIG1lZGlhdGVrLGdj
-ZS1jbGllbnQtcmVnIGluIGRldmljZSBub2RlLA0KYnV0IG10a19kZHBfd3JpdGUoKSB3b3VsZCBj
-YWxsIGNtZHFfcGt0X3dyaXRlKCkgd2hpY2ggbmVlZCBzdWJzeXMgaWQuDQpTbyBub3cganVzdCB1
-c2UgQ1BVIHRvIHdyaXRlIHJlZ2lzdGVyLg0KWW91IG1heSBuZWVkIGFkZCBtZWRpYXRlayxnY2Ut
-Y2xpZW50LXJlZyBpbiBkZXZpY2Ugbm9kZSwNCm9yIG1vZGlmeSBtdGtfZGRwX3dyaXRlKCkgdG8g
-Y2FsbCBjbWRxX3BrdF93cml0ZV9wYSgpLg0KDQpSZWdhcmRzLA0KQ0sNCg0KPiArCWlmIChyZXQp
-DQo+ICsJCWRldl9kYmcoZGV2LCAiTm8gbWVkaWF0ZWssZ2NlLWNsaWVudC1yZWdcbiIpOw0KPiAr
-I2VuZGlmDQo+ICsJcGxhdGZvcm1fc2V0X2RydmRhdGEocGRldiwgcHJpdik7DQo+ICsNCj4gKwly
-ZXQgPSBkZXZtX3BtX3J1bnRpbWVfZW5hYmxlKGRldik7DQo+ICsJaWYgKHJldCkNCj4gKwkJcmV0
-dXJuIHJldDsNCj4gKw0KPiArCXJldCA9IGNvbXBvbmVudF9hZGQoZGV2LCAmbXRrX2Rpc3BfZXhk
-bWFfY29tcG9uZW50X29wcyk7DQo+ICsJaWYgKHJldCkNCj4gKwkJcmV0dXJuIGRldl9lcnJfcHJv
-YmUoZGV2LCByZXQsICJGYWlsZWQgdG8gYWRkIGNvbXBvbmVudFxuIik7DQo+ICsNCj4gKwlyZXR1
-cm4gMDsNCj4gK30NCj4gKw0KDQo=
+Removing a populated memslot or destroying a VM can walk a large
+G-stage range while holding mmu_lock. Limit the time spent holding the
+lock continuously and let other tasks run while tearing down a VM.
+
+Process sleepable memslot and MMU notifier unmaps in PMD-sized chunks.
+Advance past holes and fully covered block mappings, even when they
+extend past a chunk. Finish any pending remote TLB invalidations before
+yielding the lock, and read the current root under the lock before
+walking the next chunk. Flush the remaining batch before returning.
+
+Detach the root and request the full VM TLB flush under mmu_lock
+before starting teardown. The VM is being rolled back during setup,
+its owner mm is exiting, or the last KVM reference has been dropped.
+No vCPU can still run with the detached root in these cases.
+
+Recursively clear the old tree outside mmu_lock and check for
+rescheduling as page tables are removed. Keep RCU-delayed freeing for
+the root and its descendants so lockless aging walkers can finish.
+
+Earlier revisions were co-developed with Quan Zhou. Codex assisted
+with implementation and QEMU validation. Sashiko identified the
+redundant final range flush during review.
+
+Link: https://lore.kernel.org/r/20251113052452.975081-4-rananta@google.com
+---
+
+Changes in v5
+
+- Rebase on the RISC-V KVM queue at ffdc855900a8.
+- Keep the existing G-stage initializer and lockless aging path.
+- Use an outer PMD-sized walk for memslot and notifier unmaps. Batch
+  invalidations until a possible lock drop or the end of the walk.
+- Detach the G-stage root before the recursive VM teardown and allow
+  rescheduling while reclaiming the old page tables.
+
+Testing
+
+- Built RV64 Image and RV32 KVM objects.
+- On QEMU 10.0.0 TCG with two CPUs, guest_print_test,
+  memslot_modification_stress_test, dirty_log_test, pre_fault_memory_test
+  and mmu_stress_test -c 2 -m 2 -s 1 passed on the base and with the patch.
+- Trace confirmed that both memslot and notifier unmaps issued pending
+  invalidations before dropping mmu_lock. In seven contended 1 GiB
+  memslot removals per kernel, median wakeup latency fell from
+  18.55 ms to 52 us with removal time around 20 ms on both kernels.
+- Abrupt VMM exit with 16 GiB of dense 4 KiB G-stage mappings over
+  repeated 1 GiB backing reduced the longest uninterrupted interval
+  within the recursive walk from 132.86-134.05 ms to 1.06-1.09 ms in
+  two paired TCG runs. Each run reclaimed 8210 descendant tables and
+  one PGD.
+- In 16 runs racing owner mm exit against close of the final VM fd,
+  both teardown entries ran and only one walked and reclaimed the tree.
+  Two 128 MiB exit tests also passed with lockdep enabled.
+
+v4: https://lore.kernel.org/r/20261130102644.928941-1-qican5708@163.com
+
+ arch/riscv/include/asm/kvm_gstage.h |   6 +-
+ arch/riscv/kvm/gstage.c             |  77 ++++++++++----------
+ arch/riscv/kvm/mmu.c                | 106 +++++++++++++++++-----------
+ 3 files changed, 106 insertions(+), 83 deletions(-)
+
+diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm/kvm_gstage.h
+index bff1c3812..9913f6c5f 100644
+--- a/arch/riscv/include/asm/kvm_gstage.h
++++ b/arch/riscv/include/asm/kvm_gstage.h
+@@ -80,10 +80,10 @@ enum kvm_riscv_gstage_op {
+ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op);
+ 
+-bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+-				  gpa_t start, gpa_t size, bool may_block);
++s64 kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
++				 gpa_t addr, gpa_t end, gpa_t chunk_end, bool *flush);
+ 
+-bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
++void kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
+ 
+ bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, gpa_t end);
+ bool kvm_riscv_gstage_age_range(struct kvm_gstage *gstage, gpa_t start,
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 241f4c19c..7c3d4bc86 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -396,8 +396,9 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
+ 	return need_flush;
+ }
+ 
+-bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+-			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op)
++static bool gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
++			  pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op,
++			  bool resched)
+ {
+ 	int i, ret;
+ 	pte_t pte, *next_ptep;
+@@ -425,10 +426,12 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 		if (op == GSTAGE_OP_CLEAR)
+ 			set_pte(ptep, __pte(0));
+ 		for (i = 0; i < PTRS_PER_PTE; i++)
+-			flush |= kvm_riscv_gstage_op_pte(gstage, addr + i * next_page_size,
+-							 &next_ptep[i], next_ptep_level, op);
++			flush |= gstage_op_pte(gstage, addr + i * next_page_size,
++					       &next_ptep[i], next_ptep_level, op, resched);
+ 		if (op == GSTAGE_OP_CLEAR)
+ 			gstage_free_page_table(next_ptep);
++		if (resched)
++			cond_resched();
+ 	} else {
+ 		if (op == GSTAGE_OP_CLEAR) {
+ 			set_pte(ptep, __pte(0));
+@@ -445,68 +448,68 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 	return flush;
+ }
+ 
+-bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+-				  gpa_t start, gpa_t size, bool may_block)
++bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
++			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op)
++{
++	return gstage_op_pte(gstage, addr, ptep, ptep_level, op, false);
++}
++
++/*
++ * Walk one chunk of the range ending at @end and report the next GPA.
++ * A hole or a fully covered block mapping can extend past @chunk_end.
++ * The caller must flush any cleared mappings before releasing its lock.
++ */
++s64 kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
++				 gpa_t addr, gpa_t end, gpa_t chunk_end, bool *flush)
+ {
+ 	int ret;
+ 	pte_t *ptep;
+ 	u32 ptep_level;
+ 	bool found_leaf;
+ 	unsigned long page_size;
+-	gpa_t addr = start, end = start + size;
+-	bool flush = false;
+ 
+-	while (addr < end) {
++	while (addr < chunk_end) {
+ 		found_leaf = kvm_riscv_gstage_get_leaf(gstage, addr, &ptep, &ptep_level);
+ 		ret = gstage_level_to_page_size(gstage, ptep_level, &page_size);
+ 		if (ret)
+-			break;
++			return ret;
+ 
+-		if (!found_leaf) {
+-			addr = ALIGN(addr + 1, page_size);
+-		} else {
+-			if (!(addr & (page_size - 1)) && ((end - addr) >= page_size))
+-				flush |= kvm_riscv_gstage_op_pte(gstage, addr, ptep,
++		if (found_leaf) {
++			if (IS_ALIGNED(addr, page_size) && end - addr >= page_size)
++				*flush |= kvm_riscv_gstage_op_pte(gstage, addr, ptep,
+ 								 ptep_level, GSTAGE_OP_CLEAR);
+-			else {
++			else
+ 				WARN_ONCE(1, "Skip unmap range addr: %#llx, end: %#llx, page_size: %#lx\n",
+ 						addr, end, page_size);
+-			}
+-
+-			addr += page_size;
+ 		}
+ 
+-		/*
+-		 * If the range is too large, release the kvm->mmu_lock
+-		 * to prevent starvation and lockup detector warnings.
+-		 */
+-		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
+-			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
++		addr = ALIGN(addr + 1, page_size);
+ 	}
+ 
+-	return flush;
++	return min(addr, end);
+ }
+ 
+ /*
+- * Clear every G-stage mapping and free all page tables below the PGD.
+- * kvm_riscv_gstage_unmap_range() only clears leaf PTEs and leaves the
+- * page tables in place, so it cannot be used to tear down a G-stage.
++ * Clear the mappings and reclaim the page tables below a detached PGD.
++ * The caller must exclude hardware walkers and release mmu_lock first.
+  */
+-bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
++void kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
+ {
+ 	u32 level = gstage->pgd_levels - 1;
+ 	pte_t *pgd = (pte_t *)gstage->pgd;
+ 	unsigned long i, page_size;
+-	bool flush = false;
+ 
+-	if (gstage_level_to_page_size(gstage, level, &page_size))
+-		return false;
++	might_sleep();
+ 
+-	for (i = 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)
+-		flush |= kvm_riscv_gstage_op_pte(gstage, i * page_size, &pgd[i],
+-						 level, GSTAGE_OP_CLEAR);
++	if (gstage_level_to_page_size(gstage, level, &page_size))
++		return;
+ 
+-	return flush;
++	for (i = 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++) {
++		gstage_op_pte(gstage, i * page_size, &pgd[i], level,
++			      GSTAGE_OP_CLEAR, true);
++		if (IS_ALIGNED(i + 1, PTRS_PER_PTE))
++			cond_resched();
++	}
+ }
+ 
+ bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, gpa_t end)
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index e92d564f9..29f5de42f 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -85,20 +85,56 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 	return ret;
+ }
+ 
+-void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
++/*
++ * Process one PMD-sized span at a time, so base-page mappings cannot
++ * hold mmu_lock for an entire large memslot when rescheduling is needed.
++ * Keep one batch of invalidations for as long as the write lock is held.
++ */
++static void mmu_unmap_range(struct kvm *kvm, gpa_t addr, gpa_t end, bool may_block)
+ {
+-	struct kvm_gstage gstage;
+-	bool flush;
++	gfn_t batch_start = addr >> PAGE_SHIFT;
++	bool flush = false;
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	lockdep_assert_held_write(&kvm->mmu_lock);
+ 
+-	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+-	write_unlock(&kvm->mmu_lock);
++	while (addr < end) {
++		gpa_t chunk_end = may_block ? min(end, ALIGN(addr + 1, PMD_SIZE)) : end;
++		struct kvm_gstage gstage;
++		gfn_t next_gfn;
++		s64 next;
++
++		/* Teardown can detach the root while the lock is dropped. */
++		kvm_riscv_gstage_init(&gstage, kvm);
++		if (!gstage.pgd)
++			break;
++
++		next = kvm_riscv_gstage_unmap_range(&gstage, addr, end, chunk_end, &flush);
++		if (WARN_ON_ONCE(next < 0))
++			break;
++
++		addr = next;
++		if (!may_block || addr == end ||
++		    !(need_resched() || rwlock_needbreak(&kvm->mmu_lock)))
++			continue;
++
++		/* A concurrent invalidator must not miss PTEs we have cleared. */
++		next_gfn = addr >> PAGE_SHIFT;
++		if (flush)
++			kvm_flush_remote_tlbs_range(kvm, batch_start, next_gfn - batch_start);
++		flush = false;
++		batch_start = next_gfn;
++		cond_resched_rwlock_write(&kvm->mmu_lock);
++	}
+ 
+ 	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
++		kvm_flush_remote_tlbs_range(kvm, batch_start, (end >> PAGE_SHIFT) - batch_start);
++}
++
++void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
++{
++	write_lock(&kvm->mmu_lock);
++	mmu_unmap_range(kvm, gpa, gpa + size, false);
++	write_unlock(&kvm->mmu_lock);
+ }
+ 
+ static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
+@@ -203,18 +239,11 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
+ 				   struct kvm_memory_slot *slot)
+ {
+ 	gpa_t gpa = slot->base_gfn << PAGE_SHIFT;
+-	phys_addr_t size = slot->npages << PAGE_SHIFT;
+-	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	gpa_t end = (slot->base_gfn + slot->npages) << PAGE_SHIFT;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++	mmu_unmap_range(kvm, gpa, end, true);
+ 	write_unlock(&kvm->mmu_lock);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
+ }
+ 
+ static void mmu_split_memory_region(struct kvm *kvm, int slot)
+@@ -331,21 +360,8 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ 
+ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+-	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	if (!kvm->arch.pgd)
+-		return false;
+-
+-	lockdep_assert_held_write(&kvm->mmu_lock);
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
+-					     (range->end - range->start) << PAGE_SHIFT,
+-					     range->may_block);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, range->start,
+-					    range->end - range->start);
++	mmu_unmap_range(kvm, range->start << PAGE_SHIFT, range->end << PAGE_SHIFT,
++			range->may_block);
+ 	return false;
+ }
+ 
+@@ -830,31 +846,35 @@ static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
+ 	__free_pages(page, order);
+ }
+ 
++/*
++ * This runs on VM creation rollback, after the last KVM reference is
++ * dropped, or on teardown of the owner mm. No vCPU can still run with
++ * the old G-stage root.
++ */
+ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+ {
+ 	struct kvm_gstage gstage;
+-	void *pgd = NULL;
+-	bool flush = false;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	if (kvm->arch.pgd) {
+-		kvm_riscv_gstage_init(&gstage, kvm);
+-		flush = kvm_riscv_gstage_unmap_all(&gstage);
+-		pgd = READ_ONCE(kvm->arch.pgd);
++	kvm_riscv_gstage_init(&gstage, kvm);
++	if (gstage.pgd) {
+ 		/*
+ 		 * Keep pgd_levels unchanged for lockless walkers that already
+ 		 * observed the old root.
+ 		 */
+ 		WRITE_ONCE(kvm->arch.pgd, NULL);
+ 		kvm->arch.pgd_phys = 0;
++
++		/* Flush before another invalidator can observe the detached root. */
++		kvm_flush_remote_tlbs(kvm);
+ 	}
+ 	write_unlock(&kvm->mmu_lock);
+ 
+-	if (flush)
+-		kvm_flush_remote_tlbs(kvm);
++	if (!gstage.pgd)
++		return;
+ 
+-	if (pgd)
+-		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
++	kvm_riscv_gstage_unmap_all(&gstage);
++	call_rcu(&virt_to_page(gstage.pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
+ }
+ 
+ void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
+
+base-commit: ffdc855900a894034a63a46d699e0326dea3c991
+-- 
+2.56.1
+
