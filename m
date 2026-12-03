@@ -1,61 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295596;
-	b=LV7Pc0QPVTa2z5FoR5WWT32Yfudos5DuuuX7RltZRbNDUOj2dkFMFmbI1G7TGQ7IqiFE
-	 Zn41Zp4YnOD4XK9v9+kaf6J04ZTJINat/Ept5xIqjGeoJ6NCBRALIAjB0oUzT6UcXWeJi
-	 1ElekORpxK1BMwHOdHrrYtcMKn+mzzjcoWWH3EnQhZ7zx16uP/bXMYZYB5C+1bdu1RSK5
-	 IjofxWeJnuE+LjEYbZJPtE+SDyY7dsp9ztecpHv6LY83qmSjhkzzb55uPmUueYnr8dRZg
-	 wM7mxNAaBTj1fEqnL4dB0UI3zC5tIQOemiJEmY4J4Ok59TQjcCF7q58H/+Xnq5LcM7Q==
+	t=1796295606;
+	b=DL4zHcDcx7IbGknVk2ArCgHQHbFZ5+kOt6kr3fqqYWHcVa/Su5LxxF7vkpXghTP/wP7p
+	 +GGSW4EzmHepax/FYf/dhVGzjitQ8xesH87snsHLqiwgkVlskJCHICc9HIS2yXSRSLz0B
+	 AfEBdTImYhcZfSJ8AwiD54V9t6+yrGKrslS7TYxnCw1ZL2bGoXWEF0qqUlvBHm+XpXKKA
+	 NLGL9VVWx+GEGBQg+xidew7z7ixKmW63P+Cb9reBcp85Z0244VusyX2Z+NG4EC8SqwlmH
+	 pXkPsHlADJrc8zonyl9gcbklmp5p0vP0v5K9IbUDjPHd2u2RXc8ZtLu1a3yo5VYB8Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295596;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
-	b=glL1VUP0mP0VG2B8/8bzNDFdi3K9GGdX3JQt6c9uXxJ/MGhePGgzZGdfsdMXWdVWN75J
-	 QYaqdUaBL3OEL6igc0I9hehGaZ+o9jWRdCO1YaUwbgaT0B9SE5hsRTiG5KuGEh3sQ7/yN
-	 BicVnsLsctMbDkGB7ouC57mbG2gXYjxBUcxO3sf3IAYMK8nt/XekBsF3M3+nMl6ozrA3y
-	 0mnNn2FDsu8CnWxyRe/xHzDhlHAgaOO56jSFHFAXj3SDy/wFVKCy4mGmaldVBxGa2KcmJ
-	 VkvKHU6U7GFc1mYlk4sNe+J6H8QJYfw8WTSlmOwOKImfbIW8WnqyaqG8pHoBCHXjiWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=CqXX0j8k8I0OCqyr2d5PMFNOxGcSVHcqbF42RLIjszw=;
+	b=GVWZ3ptrShe1+oiY14gYIgpdxN5eKTFioFSd+eb6slylaIJNT5ZHr72k/4YRICmhZ3mJ
+	 T7YFEF/rSB17c/AHlqvctEQNNbYbI3OsBjFQSrtPLmMFBd0fPVDZ/6S+TZ0uaXMqwBfrL
+	 R8aRZsakd4yAdaYQXHFe8zL6NSssDTHNP/ulT7O1qkhNwc09h1AjdzZVP4KkU3Kj2JWr0
+	 gftNpKZZc6iFIXcP2ao9QKQ3A6xe+SWKKnSY1o2zwn4ZjF5tcE2b+u4+rO9JW817ry9Od
+	 PGPgSZY10efhONe4cXXsuYKgpOEOYkTs4oycVVSPYbLfB1cYHa1T7E7KvM/xs4nCOkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewDWePpj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00154606A322;
-	Thu,  3 Dec 2026 10:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A370D606A32F;
+	Thu,  3 Dec 2026 11:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA621F000C1;
-	Thu,  3 Dec 2026 10:59:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewDWePpj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB761F000C1;
+	Thu,  3 Dec 2026 11:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295595;
-	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
-	h=From:To:Cc:Subject:Date;
-	b=OCZuRtuT6pc+KvRImbOEyBXzExkWfytZEqbilrb3YEwuz1o+4rsjnb9baeVjReCHl
-	 XlWi7PnkhVt2XuXOgugDfVDQlzZ+6zSNcHwT9/p7gIJmakWFzMBozieA4QQCL+IOPL
-	 c2MSo0PCzpVpO9c6ebBAV3AsjUme+JiVwYAb8F2jRYh17SLJ8CIEM7xO9qRwn5cGBv
-	 kHF+0xeB/VjF0CcicpdEUoML06ngH1Y4LUmZYlYCDawm2XLfhxthljX26PLrpVqTNn
-	 AEeyhquYsuxt+AKuIoSHa4kTPLGpwJCe4s/aNPLqYWY7sb72IKgdo/fXUiCBtadHSO
-	 LKibyUMJ96eRw==
-From: Sasha Levin <sashal@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>
-Cc: Ajay KV <ajay.k.v@intel.com>,
-	Kiran K <kiran.k@intel.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-bluetooth@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
-Date: Thu,  3 Dec 2026 05:59:52 -0500
-Message-ID: <20261203105952.3324247-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796295606;
+	bh=CqXX0j8k8I0OCqyr2d5PMFNOxGcSVHcqbF42RLIjszw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ewDWePpjrqV6kwDMBduXHjsQJgg6+9VMQ3WB+ndhj6Gnumb9BKSj4UcrFCAgeWZa2
+	 8NjM2RLq0+lOcrvZ6T8ri/Mw/dlFYW+AiNZ47dtokm3YKAYB6Q5alQEJtQb5KSx8c1
+	 MDepCEX01epgmDcR5U0Gi0MYnLXf95Ti8sCdn09gJ1nyOMa1SFJbqgGgxBg0VXIS9e
+	 r/zCOAWXseI/a0vyP4FAUiB9NtWWuN/z2AzXPdiZVkQjeLrrd0jiUD6+RrBlaWXcZN
+	 826Q/JpGhtYqC86kg1crHHWAZttjy51F9bRO+Vf9xHk3Vy9Vyx0tUxf0/3FnRYptTU
+	 aNoA4IOW7853Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7179D3808236;
+	Thu,  3 Dec 2026 11:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,186 +54,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: atl1c: cancel the common_task work in
+ atl1c_remove()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179629560499.2531119.11523213602234918701.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 11:00:04 +0000
+References: <20261125113141.99792-1-federico@rimpianto.com>
+In-Reply-To: <20261125113141.99792-1-federico@rimpianto.com>
+To: Federico Musto <federico@rimpianto.com>
+Cc: chris.snook@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-With clang 23 and CONFIG_WARN_CONTEXT_ANALYSIS, which drivers/bluetooth
-is opted into, btintel_pcie_yoyo_send_hcmds() triggers two warnings, and
-with CONFIG_WERROR the build fails:
+Hello:
 
-  btintel_pcie.c:981:2: error: mutex 'data->hdev->req_lock' is not
-    held on every path through here [-Werror,-Wthread-safety-analysis]
-  btintel_pcie.c:1049:3: error: releasing mutex 'data->hdev->req_lock'
-    that was not held [-Werror,-Wthread-safety-analysis]
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-The function takes hdev->req_lock only when its caller does not hold it,
-and releases it at the end under the same condition. The analysis cannot
-match a conditional lock with a later conditional unlock in the same
-function.
+On Wed, 25 Nov 2026 12:31:41 +0100 you wrote:
+> atl1c_remove() frees everything the common_task work item needs - the
+> register window, the netdev and with it the adapter - without ever
+> cancelling the work.  A link-change interrupt can queue it right up
+> until unregister_netdev() runs atl1c_close(), and even the
+> cancel_work_sync() there is not the last word: it runs before
+> atl1c_down() frees the IRQ, so an interrupt in between queues the work
+> again.  Nothing then prevents the queued work from running after
+> iounmap() and free_netdev(): atl1c_common_task() dereferences the freed
+> netdev and reaches the unmapped register window through the link
+> handler and atl1c_irq_enable().
+> 
+> [...]
 
-Move the part that runs under req_lock into
-btintel_pcie_yoyo_send_hcmds_locked(). Callers that hold the lock go
-straight to it, and the path that takes the lock releases it
-unconditionally. No functional change.
+Here is the summary with links:
+  - [net] net: atl1c: cancel the common_task work in atl1c_remove()
+    https://git.kernel.org/netdev/net-next/c/3b4d7f44a61b
 
-Fixes: 738af1958d2e ("Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Based on bluetooth-next (738af1958d2e).
-
-The two mac_access_lock errors of the same kind, in
-btintel_pcie_apply_yoyo_config_sets(), are still there after this
-patch. Rosen Penev's patch fixes those:
-
-  https://lore.kernel.org/all/20261126000439.318058-1-rosenp@gmail.com/
-
-It needs "git am -3" on today's bluetooth-next, and can go in before or
-after this one. With both applied drivers/bluetooth builds on x86_64
-allmodconfig with clang 23.1.6.
-
- drivers/bluetooth/btintel_pcie.c | 111 +++++++++++++++++--------------
- 1 file changed, 60 insertions(+), 51 deletions(-)
-
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index ab24c3c75f1b0..a5bef0b24773f 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -923,65 +923,20 @@ static void btintel_pcie_release_mac_access(struct btintel_pcie_data *data)
- 	}
- }
- 
--/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
--static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
--					 enum btintel_pcie_dbg_timepoint tp,
--					 bool req_locked)
-+/* Send the HCI commands configured for @tp. The caller holds hdev->req_lock. */
-+static void btintel_pcie_yoyo_send_hcmds_locked(struct btintel_pcie_data *data,
-+						enum btintel_pcie_dbg_timepoint tp)
- {
- 	struct btintel_pcie_yoyo_hcmd *hcmd;
--	struct hci_dev *hdev;
- 	struct sk_buff *skb;
- 	u8 plen;
- 	u16 opcode;
- 
--	if (!data)
--		return;
--
--	hdev = data->hdev;
--	if (!hdev)
--		return;
--
--	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
--	 * the order setup established. Suspend and resume do not hold it, so
--	 * take it only when the timepoint has commands to send.
--	 */
--	if (!req_locked) {
--		bool found = false;
--
--		mutex_lock(&data->yoyo.lock);
--		if (data->yoyo.enabled) {
--			list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
--				if (hcmd->time_point == tp) {
--					found = true;
--					break;
--				}
--			}
--		}
--		mutex_unlock(&data->yoyo.lock);
--
--		if (!found)
--			return;
--
--		hci_req_sync_lock(hdev);
--
--		/* A closed device rejects the commands and a user channel
--		 * consumes their completion, so __hci_cmd_sync() would only
--		 * fail or time out into a controller reset.
--		 */
--		if (!test_bit(HCI_UP, &hdev->flags) ||
--		    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
--			bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
--				   tp);
--			hci_req_sync_unlock(hdev);
--			return;
--		}
--	}
--
- 	/* Held across __hci_cmd_sync() so cleanup cannot free entries in use */
- 	mutex_lock(&data->yoyo.lock);
- 	if (!data->yoyo.enabled) {
- 		mutex_unlock(&data->yoyo.lock);
--		goto unlock;
-+		return;
- 	}
- 
- 	list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-@@ -1044,9 +999,63 @@ static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
- 	}
- 
- 	mutex_unlock(&data->yoyo.lock);
--unlock:
--	if (!req_locked)
-+}
-+
-+/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
-+static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
-+					 enum btintel_pcie_dbg_timepoint tp,
-+					 bool req_locked)
-+{
-+	struct btintel_pcie_yoyo_hcmd *hcmd;
-+	struct hci_dev *hdev;
-+	bool found = false;
-+
-+	if (!data)
-+		return;
-+
-+	hdev = data->hdev;
-+	if (!hdev)
-+		return;
-+
-+	if (req_locked) {
-+		btintel_pcie_yoyo_send_hcmds_locked(data, tp);
-+		return;
-+	}
-+
-+	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
-+	 * the order setup established. Suspend and resume do not hold it, so
-+	 * take it only when the timepoint has commands to send.
-+	 */
-+	mutex_lock(&data->yoyo.lock);
-+	if (data->yoyo.enabled) {
-+		list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-+			if (hcmd->time_point == tp) {
-+				found = true;
-+				break;
-+			}
-+		}
-+	}
-+	mutex_unlock(&data->yoyo.lock);
-+
-+	if (!found)
-+		return;
-+
-+	hci_req_sync_lock(hdev);
-+
-+	/* A closed device rejects the commands and a user channel
-+	 * consumes their completion, so __hci_cmd_sync() would only
-+	 * fail or time out into a controller reset.
-+	 */
-+	if (!test_bit(HCI_UP, &hdev->flags) ||
-+	    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
-+		bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
-+			   tp);
- 		hci_req_sync_unlock(hdev);
-+		return;
-+	}
-+
-+	btintel_pcie_yoyo_send_hcmds_locked(data, tp);
-+	hci_req_sync_unlock(hdev);
- }
- 
- static void
-
-base-commit: 738af1958d2e7205008ca818352199ae8e454509
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
