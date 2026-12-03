@@ -1,112 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299512;
-	b=40depdGh23SZb4u7d8bMMq7jm9eOZ+cobwIk4BrSAy0y0roPDGZw/LjQO1aeM54Qj5ok
-	 Ky2JU8ZOU3svbjQQjQAyHh1055uzzcCzyICc7v0k7ZnGtVMNN/HG6HA+Chts15m9a8TRj
-	 EzN9YgW7/1mWr57PkLdJsXrfRGvE1eo7GCAUr1iI2B+Cm5dZNwavh/sYFah9yOghoeEFT
-	 IsKIasujO9tfSiEFD/RkV76q0Od1VUeUmgNupf4SbwA2MBaj2da1RUMYAl5n4pIoSfeEH
-	 NyZKH3cpW2n+Cqmp1q0RdUoLSskHhjxeI5QJLKcnqMKBasaJ2Tu7tkF62hZMOIgc3kg==
+	t=1796299519;
+	b=rXZowDCYzaMqKDT1N7Fa7aAUSeIzB5sfP3cRbHPZMkWlsUYV6Iy+323UgVyWQJibNIwy
+	 gCNFiiPTpVOyppU2sxlLcERGGm4xpNlirQWUKg3903VfERlR3t9mAlu+DCHohfaDqilzL
+	 H0nAlYiICv8+MQSjYoJqcsWg1jOTxUVdzvPaSvHq+rZ14ioTbe5ufMt8sDApRj3s7QEMq
+	 zQBSK1PFa+HZxfb+hj8j6mKsdOstsfzQiTXI8qwpKbn5KQQzhaxI2Az0dXv4i/nIfuipR
+	 fbC2pqpPULqMuvmRa3QEiK8G1LASRreImL6UJGMnobhdD0Dmhf9TWGy3SMyBfImTgug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299512;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=0VbhtGqLV1mOA/4OQR5DUwV+yaS/xz0g3TLOZt7UHq0=;
-	b=H3VCyNBj0B0JugnUkbevCk4uoOwTzIWbvUh2RX9NPrK+gVtWRLD94InsiYJX6CboGSVb
-	 u1utbdnEGiLE5aeVUYms+wAoJ3N5+z0vR30AX18iX9iOzW1TzRwtVG3fbskfeukqJEvcD
-	 RmrXaf7MPI3QfjmZg1KB2xMmfz8BR24BIi668riAjBh/n2apccb/O4E84xQHQNqyfcMqT
-	 ixyYwSTXyKJWZ5VGyG1ECc+Q8YDpBqhFO/eMv5U9CiH0gK21uv+Valzm5P6/Kpi9iAUtX
-	 dn4xK8rhk11t0YXRLwBScMxUN0BzcSaaur6YBInIskARN3zbXnAbTi3O7/QO3mtqJLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299519;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NTseC+PQXpszWsZzvhSW+umAj61nbGLc1vElADcT+k0=;
+	b=KSbkA4PeMVmfYKAmWHrP5RcnDlD2BEGpwa/QMSxl62LPWnKv+WJezJoBVwvtGmyOdfev
+	 RpSFSVV5dsOM2KhDCEyxyI9BHLFkOqvcqmbT+qa+a8iKrbnxXNdGrlXMQ5vyQ2vifYkSA
+	 Iosadn2/esbKWBwav5PrnUbSC/jyBjqP3qJ+h6/YG4fMgWErzGYKp9TtbHHffb9KQBrAx
+	 KXSQkCpkEHtqxb+WEFKuL3NkdKpppyFSqnduuuiC6VevVGllgeFUuib2PRM7sa/Jlts8Y
+	 zZgtRai5dT+KNd9ljljZpaKUMAE8OAfxL7GZo54Fa06XAVsCDAaLdhxFO1/JX3Hecqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNWF9CGU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SNFkVELO;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E001606BE85;
-	Thu,  3 Dec 2026 12:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38B2606BCF6;
+	Thu,  3 Dec 2026 12:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B38B2606BCF6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNWF9CGU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6621F00893;
-	Thu,  3 Dec 2026 12:05:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299512;
-	bh=0VbhtGqLV1mOA/4OQR5DUwV+yaS/xz0g3TLOZt7UHq0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hNWF9CGUAsrUkdQllcS8mtyW5y7cQAoSGPSzAXGBJyJJAqwFNeFFXrgmd7OaU96I/
-	 yv6B8bwn8PCgEfNxEJv8HxTO9lHntA2jkGpG+n07OXvvu/+42W8b9zL25bNu+mdGmV
-	 6/eOiKwmrRI3iCOK493A8FqwQA4hIMt0auFHy/WGh/Z5V2A6M6NBOoY8bvL787XvIF
-	 KkfqGLVDa+JSJpBJfRtDrFStJojRWxFOW+1jprlQ58vnOLfTs2GKEsszJBEiHKasxm
-	 w+aywd5DTu9aIvM65EGhCGOpMOmDyBx6VgDZuxuqEEKz7mWsgedSF2KmdiLYwkLFnh
-	 0HLPRxXuCXMUw==
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>
-Cc: linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 23/33] driver core: Accept device trust policy on the kernel command line
-Date: Thu,  3 Dec 2026 14:03:45 +0200
-Message-ID: <20261203-device-trust-core-v5-23-485cc6eddd46@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SNFkVELO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796299516;
+	bh=qZ3kZVE4xDTiIxW4eCow61uvoclXEMhhjXCKnpoM1j0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=SNFkVELOumAOqDbVzNkGSr493cyUQygxgAbZfEX+LC3J9BgInJ0Rtcb+nosqmvZmG
+	 bI48YiCTI2NIt4Rc7VyqEeaAmKl/5byUtuSh/WEFXRbP0wO9Xebmo/2AdDG87o0uw0
+	 JI724OXl0N6PdeTocx2q3zdtv/+gIf798KYBfvqNcixqxN8BEyY/4DmH2kZSv/iuM+
+	 AobjBqyeQYH8ywfebwuHYgn5CNnfrxkge9ZfUp8W0kSdHHgkstZyt9SYOgJcNLUixR
+	 BiK9tQZPNKOSvjHkegBoi6uZ+4fVonrpmybv9YIC5LcA933SvISD/ztlyOLHcwL17u
+	 BuJ9Fjrwhyl8w==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DDB0217E05F2;
+	Thu, 03 Dec 2026 13:05:15 +0100 (CET)
+Date: Thu, 3 Dec 2026 13:05:02 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Xianzhong Li <xianzhong.li@nxp.com>
+Cc: Tvrtko Ursulin <tursulin@ursulin.net>, Steven Price
+ <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel
+ <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
+ Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
+ <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Message-ID: <20261203130502.3956873e@fedora1.home>
+In-Reply-To: <PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	<20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+	<287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+	<20261203103833.0f99048a@fedora1.home>
+	<20261203111718.76144d52@fedora1.home>
+	<PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,261 +87,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Leon Romanovsky <leonro@nvidia.com>
+On Thu, 3 Dec 2026 10:38:54 +0000
+Xianzhong Li <xianzhong.li@nxp.com> wrote:
 
-Blocking devices until initrd attestation also blocks the hardware needed
-to reach the initrd and perform that attestation. A global policy alone
-cannot allow those dependencies while keeping other devices blocked.
+> Hi Boris,
+> 
+> I finished patch v4 patch verification with glmark2 on NXP i.MX952(GPU: Mali-G310-V2@1GHz, CPU: 4xA55@1.7GHz),
+> There is 7.33% improvement with patch v4, a little better than patch v1 and v2, see per-scene improvement as below
+> 
+> TOTAL: [1591,1596,1593.50] -> [1708,1712,1710.25], +7.33%
+> [build] use-vbo=false: [1512,1544,1528.00] -> [1497,1523,1510.00], -1.18%
+> [build] use-vbo=true: [2797,2818,2807.50] -> [2877,2945,2909.25], +3.62%
+> [texture] nearest: [2813,2835,2824.00] -> [2907,2966,2941.75], +4.17%
+> [texture] linear: [2794,2798,2796.00] -> [2905,2972,2947.00], +5.40%
+> [texture] mipmap: [2848,2860,2854.00] -> [2931,3032,2977.50], +4.33%
+> [shading] gouraud: [2131,2138,2134.50] -> [2416,2431,2423.00], +13.52%
+> [shading] blinn-phong-inf: [1939,1941,1940.00] -> [2209,2211,2210.00], +13.92%
+> [shading] phong: [1497,1502,1499.50] -> [1671,1676,1674.00], +11.64%
+> [shading] cel: [1355,1358,1356.50] -> [1496,1501,1499.50], +10.54%
+> [bump] high-poly: [873,874,873.50] -> [936,938,937.25], +7.30%
+> [bump] normals: [2914,2950,2932.00] -> [3021,3084,3057.25], +4.27%
+> [bump] height: [2773,2843,2808.00] -> [2880,2906,2893.25], +3.04%
+> [effect2d] 3x3: [1115,1116,1115.50] -> [1214,1220,1217.75], +9.17%
+> [effect2d] 5x5: [418,419,418.50] -> [433,434,433.75], +3.64%
+> [pulsar]: [2392,2425,2408.50] -> [2507,2540,2521.00], +4.67%
+> [desktop] blur: [326,326,326.00] -> [423,425,424.00], +30.06%
+> [desktop] shadow: [1067,1073,1070.00] -> [1189,1219,1203.00], +12.43%
+> [buffer] map (non-interleave): [204,208,206.00] -> [205,207,206.00], +0.00%
+> [buffer] subdata (non-interleave): [202,206,204.00] -> [207,208,207.25], +1.59%
+> [buffer] map (interleave): [324,330,327.00] -> [321,323,322.50], -1.38%
+> [ideas]: [577,580,578.50] -> [559,563,560.75], -3.07%
+> [jellyfish]: [760,760,760.00] -> [800,807,804.50], +5.86%
+> [terrain]: [56,57,56.50] -> [58,61,60.25], +6.64%
+> [shadow]: [1169,1175,1172.00] -> [1387,1395,1391.75], +18.75%
+> [refract]: [163,163,163.00] -> [174,177,176.00], +7.98%
+> [conditionals] 0/0: [2678,2702,2690.00] -> [2788,2863,2829.75], +5.20%
+> [conditionals] 5/0: [1934,1934,1934.00] -> [2194,2201,2197.25], +13.61%
+> [conditionals] 0/5: [2679,2705,2692.00] -> [2799,2842,2819.75], +4.75%
+> [function] low: [2384,2387,2385.50] -> [2565,2596,2578.75], +8.10%
+> [function] medium: [1501,1502,1501.50] -> [1669,1677,1674.25], +11.51%
+> [loop] fragment-loop=false: [2351,2355,2353.00] -> [2558,2573,2565.75], +9.04%
+> [loop] fragment-uniform=false: [2354,2359,2356.50] -> [2553,2576,2562.00], +8.72%
+> [loop] fragment-uniform=true: [1562,1562,1562.00] -> [1746,1752,1749.50], +12.00%
+> 
 
-Allow boot policy exceptions for specific bus devices before probing,
-including devices discovered later. Keep unmatched devices blocked unless
-the administrator explicitly chooses another default. This makes the
-exceptions usable with built-in drivers and avoids depending on userspace
-winning a race against early probing.
-
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- Documentation/ABI/testing/sysfs-devices-trust   |   2 +
- Documentation/admin-guide/kernel-parameters.txt |  14 ++-
- drivers/base/base.h                             |   8 ++
- drivers/base/trust.c                            | 116 +++++++++++++++++++++++-
- include/linux/device/trust.h                    |   1 +
- 5 files changed, 134 insertions(+), 7 deletions(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-devices-trust b/Documentation/ABI/testing/sysfs-devices-trust
-index 54feb26ce135..e8629760a1c8 100644
---- a/Documentation/ABI/testing/sysfs-devices-trust
-+++ b/Documentation/ABI/testing/sysfs-devices-trust
-@@ -15,6 +15,8 @@ Description:
- 		value may be selected by the bus before the device is
- 		registered; otherwise it is "bus". The policy is resolved
- 		to an active trust level before the device is probed.
-+		A matching device_trust= kernel command-line entry overrides
-+		the initial requested policy before registration.
- 
- 		Changes through this attribute require an explicit device
- 		trust boot option. Any such option selects an implicit
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 919000af842a..466665fc1262 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1262,9 +1262,19 @@ Kernel parameters
- 	device_trust	[KNL]
- 			Enable device trust with blocked as the implicit default.
- 
-+	device_trust=	[KNL]
-+			Set initial device trust policy before probing, including
-+			for devices added after boot.
-+			Format: <bus>:<device>=<policy>[,...]
-+			Names match exactly as in /sys/bus/<bus>/devices/<device>.
-+			Policies are bus, blocked, adversarial, and
-+			unrestricted.
-+			Entries override bus policy and device_trust.default.
-+			See Documentation/driver-api/driver-model/device-trust.rst.
-+
- 	device_trust.default=
--			[KNL] Set initial trust policy for all devices, including
--			hotplugged devices.
-+			[KNL] Set initial trust policy for devices without a
-+			matching device_trust= entry, including hotplugged devices.
- 			Format: { bus | blocked | adversarial | unrestricted }
- 			No trust options selects legacy unrestricted mode, preserving
- 			bus policy and existing authorization. Otherwise blocked is the
-diff --git a/drivers/base/base.h b/drivers/base/base.h
-index e51637ed3719..761d52f4c9ca 100644
---- a/drivers/base/base.h
-+++ b/drivers/base/base.h
-@@ -197,6 +197,14 @@ int device_private_init(struct device *dev);
- 
- extern const struct attribute_group device_trust_attr_group;
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+int device_trust_parse_cmdline(const char *options, const struct device *dev,
-+			       enum device_trust_policy *policy);
-+void device_trust_apply_boot_policy(struct device *dev,
-+				    enum device_trust_policy policy,
-+				    const char *options);
-+#endif
-+
- /* Unrestricted-only manual attachment uses the caller's subsystem serialization. */
- void device_trust_init_state(struct device *dev);
- int device_trust_prepare_unrestricted(struct device *dev,
-diff --git a/drivers/base/trust.c b/drivers/base/trust.c
-index 684a6a7c1d8b..103b8d00eb84 100644
---- a/drivers/base/trust.c
-+++ b/drivers/base/trust.c
-@@ -1,11 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
- 
-+#include <linux/ctype.h>
- #include <linux/device.h>
- #include <linux/errno.h>
- #include <linux/export.h>
- #include <linux/init.h>
- #include <linux/string.h>
- #include <linux/sysfs.h>
-+#include <kunit/visibility.h>
- 
- #include "base.h"
- 
-@@ -13,6 +15,17 @@ static enum device_trust_policy device_trust_default_policy __ro_after_init =
- 	DEVICE_TRUST_POLICY_UNRESTRICTED;
- static bool device_trust_configured __ro_after_init;
- 
-+/**
-+ * device_trust_enabled - Test whether boot options enabled device trust
-+ *
-+ * Return: True if any device trust option was supplied at boot.
-+ */
-+bool device_trust_enabled(void)
-+{
-+	return device_trust_configured;
-+}
-+EXPORT_SYMBOL_GPL(device_trust_enabled);
-+
- static void __init device_trust_configure(void)
- {
- 	if (device_trust_configured)
-@@ -284,6 +297,88 @@ static struct attribute *device_trust_attrs[] = {
- const struct attribute_group device_trust_attr_group = {
- 	.attrs = device_trust_attrs,
- };
-+
-+static const char *device_trust_cmdline __ro_after_init;
-+
-+static int device_trust_parse_policy(const char *options, const char *target_bus,
-+				     const char *target_name,
-+				     enum device_trust_policy *policy)
-+{
-+	enum device_trust_policy selected = DEVICE_TRUST_POLICY_BUS;
-+	const char *entry = options;
-+	bool matched = false;
-+
-+	if (!*entry)
-+		return -EINVAL;
-+
-+	for (;;) {
-+		const char *end = entry + strcspn(entry, ",");
-+		const char *bus_end, *name, *level, *p;
-+		unsigned int i;
-+
-+		bus_end = memchr(entry, ':', end - entry);
-+		if (!bus_end || bus_end == entry ||
-+		    memchr(entry, '=', bus_end - entry))
-+			return -EINVAL;
-+		name = bus_end + 1;
-+		level = memchr(name, '=', end - name);
-+		if (!level || level == name || level + 1 == end)
-+			return -EINVAL;
-+
-+		for (p = entry; p < end; p++)
-+			if (isspace(*p) || iscntrl(*p) || *p == '"')
-+				return -EINVAL;
-+
-+		for (i = 0; i < ARRAY_SIZE(device_trust_policy_names); i++)
-+			if (strlen(device_trust_policy_names[i]) == end - level - 1 &&
-+			    !strncmp(level + 1, device_trust_policy_names[i],
-+				     end - level - 1))
-+				break;
-+		if (i == ARRAY_SIZE(device_trust_policy_names))
-+			return -EINVAL;
-+
-+		if (target_bus && target_name &&
-+		    strlen(target_bus) == bus_end - entry &&
-+		    !strncmp(target_bus, entry, bus_end - entry) &&
-+		    strlen(target_name) == level - name &&
-+		    !strncmp(target_name, name, level - name)) {
-+			selected = i;
-+			matched = true;
-+		}
-+
-+		if (!*end)
-+			break;
-+		entry = end + 1;
-+	}
-+
-+	if (matched && policy)
-+		*policy = selected;
-+	return matched;
-+}
-+
-+VISIBLE_IF_KUNIT int device_trust_parse_cmdline(const char *options,
-+						const struct device *dev,
-+						enum device_trust_policy *policy)
-+{
-+	return device_trust_parse_policy(options, dev && dev->bus ? dev->bus->name : NULL,
-+					 dev ? dev_name(dev) : NULL, policy);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(device_trust_parse_cmdline);
-+
-+static int __init device_trust_setup(char *str)
-+{
-+	device_trust_configure();
-+	if (device_trust_parse_cmdline(str, NULL, NULL) < 0) {
-+		pr_warn("device_trust: ignoring invalid policy list '%s'\n", str);
-+		return 1;
-+	}
-+
-+	/* The command-line buffer survives init. */
-+	device_trust_cmdline = str;
-+	return 1;
-+}
-+__setup("device_trust=", device_trust_setup);
-+
- static int __init device_trust_default_setup(char *str)
- {
- 	int policy = match_string(device_trust_policy_names,
-@@ -300,17 +395,28 @@ static int __init device_trust_default_setup(char *str)
- }
- __setup("device_trust.default=", device_trust_default_setup);
- 
-+VISIBLE_IF_KUNIT void device_trust_apply_boot_policy(struct device *dev,
-+						   enum device_trust_policy policy,
-+						   const char *options)
-+{
-+	if (policy != DEVICE_TRUST_POLICY_BUS)
-+		dev->trust_policy = policy;
-+	if (options)
-+		device_trust_parse_cmdline(options, dev, &dev->trust_policy);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(device_trust_apply_boot_policy);
-+
- /**
-- * device_trust_init - Apply global boot policy before registration
-- * @dev: unregistered device with its initial policy set
-+ * device_trust_init - Apply boot policy before registration or bus policy use
-+ * @dev: unregistered device with its bus, name, and initial policy set
-  */
- void device_trust_init(struct device *dev)
- {
- 	if (dev->trust_committed_level != DEVICE_TRUST_BLOCKED)
- 		return;
- 
--	if (device_trust_configured &&
--	    device_trust_default_policy != DEVICE_TRUST_POLICY_BUS)
--		dev->trust_policy = device_trust_default_policy;
-+	if (device_trust_configured)
-+		device_trust_apply_boot_policy(dev, device_trust_default_policy,
-+					       device_trust_cmdline);
- }
- EXPORT_SYMBOL_GPL(device_trust_init);
-diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
-index 6ce0fcd00caf..f39523df03ae 100644
---- a/include/linux/device/trust.h
-+++ b/include/linux/device/trust.h
-@@ -40,6 +40,7 @@ enum device_trust_policy {
- 	DEVICE_TRUST_POLICY_UNRESTRICTED,
- };
- 
-+bool device_trust_enabled(void);
- void device_trust_init(struct device *dev);
- int device_trust_prepare(struct device *dev, const struct device_driver *drv);
- void device_trust_clear(struct device *dev);
-
--- 
-2.56.1
-
+After a few more runs on my side, I can say that scenes with relatively
+high scores are just too erratic to be a useful comparison point
+(significant diffs between runs on the same setup). The most
+interesting ones are probably the ones with lower FPS (terrain, refract,
+...), and on some of those, I can definitely see an improvement
+(terrain, for instance, seems to get a 40+% boost on my rk3588 setup).
+I've also run gfxbench(gl_manhattan), and got a reproducible 6-ish %
+improvement there. So yeah, I confirm the container unwrapping is
+helping some GL workloads, and for those which are not helped, I
+couldn't spot a diff above the usual noise we see between runs.
