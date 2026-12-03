@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263705;
-	b=Zy2PJExBnaqsBu6lyKWFHoOCTVUtn7WoviLlyXbT5uJn3sBBhwcH+3bCd3l0UxjqXVGu
-	 aYwTnwYa4cRnX2KwqR3Q/WqBp/ySmj/LxylTTIad2F2LLHVpdGs0nJceq4FhoPpKbD0Qh
-	 WeRoD49/pQeUemf8rmLKOU8r+2D8BwV1VnT2MVMFZxs6aHWLyRgJHLuID4lPNoayiOtsY
-	 FyguSlDVodeYtSqLkWkECjSEGrHy2PE/OIadOuGsEGrH6d8njqxHWVQInwwNRxtz5oPR3
-	 RDUjF4KsV+TkIh06nI8vM2CFzratAs0MWW1rrDrlTkMWDvRe/KkrixNOVYk+rZCHBQQ==
+	t=1796263707;
+	b=Sk+k4uUnDWQoJXvFap0T8tORXlb2ep/1YimZeCobSfRwyqmLKP6wJHpyrTuxpYAitVFj
+	 T8/N8i1/dkKMzRlzKez4iMUELjdMsFO8fgd55ddtsjX7vrBwQKM/qxYsdsDfQbSCVZyPH
+	 G97aDUI25xwBd5GIz70WiRxpRX96h6pfR63iFABkRA6Mu8rkxM9IJAKvzgH7hPW4RqGPf
+	 0jRzNa0dMo9MnW51IstuZRR8jfSSxW1xnKDAX3MoOOaI8lzHKdbkBBm6IX63NNPXKGXWu
+	 Hb/E418pav2qME+vXrqJineGMjBxxgLi26BJ481Yzbz/MMn1VZfm+GvxHYlBVpHFolw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263705;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=XHft0DRtlvjWQ+7KcSM0X7sl5byO9zOG1gizlv6bTEc=;
-	b=q3YLfFr6E1fP4DVyUnYThrEqyMhJmIE20uNfwkqgH12LPFz0iJVtdy/7//vxWXR2IktY
-	 1T3Nc+AKTVll6psNj0/kxfYMl9YwfYc9msHwCl0t6D6r9ESPRQxvGrtdC3oxqwdvk2Muw
-	 7uav5EnJiZ+Cy1tcj6eQrTgcgYNxtGCGzdsdKxPGnPoXcGWMB2V5Z170V6JRjIE9HM47M
-	 /y/ffzKKiSzTE45ogj/hTY3t+Vwq33C0BzdUl8SYgbhvv+3B1lugFvZfJ4KIhR8gZjrth
-	 KHpDQFPjw+mnJo1KZ79hmvLJrooIDjv0Dp27/Kgvpb3wwKIEymM99t/SN773MdUer9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263707;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	b=qbOQvRLJFEvgQTUal1dWqK/WeUIw8TRFod0Lsfsmu3BlFW6j6RlY7GtDyfW2hMZvURRs
+	 94OMf+HGS34mAzT9rlaokfW/VB1IWFJq1SI2RMiOPkKC6rUDS4rttGMV9VPLCuFPZeNu5
+	 nTBtNQ0wk8/mAGD3aa/SU4KluLjKx6fWRuVnm7YO8vaQxSlMWkFZ0KTiMaPpD86T0a3Jr
+	 /uNx12Wr/kL18ZuZuOGcnuuOZUSv8IhRfoR8EreWsdqFLrdzkABJSFu5UlCo4/HKoSp1k
+	 Y2gGlHwjS6mtsWKVvpCCSgiwAwrlOKwseI901ESeqe4GARGEsn3nWhztwl3KV/zz1vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=MyTvAfjS;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6CB606A32F;
-	Thu,  3 Dec 2026 02:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A6CB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F03A606A32D;
+	Thu,  3 Dec 2026 02:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F03A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=MyTvAfjS
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B3273De81530963, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1796263624;
-	bh=XHft0DRtlvjWQ+7KcSM0X7sl5byO9zOG1gizlv6bTEc=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=MyTvAfjS+fn96D0aRC1f0x4+9GXjuX27kDaUvtvcyFGdf+nrZLuHLE+zC/pZDhRtZ
-	 pgODlzxDX4QgLX9dOmHdI8uVgxPirRHLs4Qv06FYZzV8n5ZDNH9PEXbPtiMi+oBdji
-	 LEFpNxcmWJFBcmEfEuqLvzzmxbi63jxvc55IzWhkH72aRSKB5xb0Zw6oxnCtrc3M4x
-	 iZurfbS5UsmAZNAv6oW3FTgGe0XBmHEME4ffpYeXM0XkBmqfU6PpuQx6hcCNADtQFN
-	 5cKgqy/qdHCmnkRG+f0xcLozhBq0stAo1M5DPxt0QNKqRt/xzIukesjq3ZhQ/NyoAv
-	 79kfH6oLdUJrw==
-Received: from RS-EX-MBS4.realsil.com.cn ([172.29.17.104])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B3273De81530963
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 10:07:04 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS4.realsil.com.cn (172.29.17.104) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 10:07:03 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Thu,
- 3 Dec 2026 10:07:03 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: "hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
-	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>, "kuba@kernel.org"
-	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de"
-	<nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
-	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
-	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: RE: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Thread-Topic: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Thread-Index: AQHdgXihFBjiA5JQPEmfm0L2ky3ffLdJNdiAgAFZ3RA=
-Date: Thu, 3 Dec 2026 02:07:03 +0000
-Message-ID: <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
- <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
-In-Reply-To: <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796263700; bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jKdNF+wxmsrUF/9CSA3hB61WO2/4dgO3seEAgdN1KeyYnZiHn4XU1wFQ0Z0USu8ZJ
+	 h9QN+zuhDI7VrC2jtpyIJu48/eUCyBQUM06MW0whOFTTEFpVhlO5AASbsFYt7BW/1o
+	 PflzwaDY0iYrr1A6gHF8cXN3mkQyown4DDfUhOYI=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-XMAILINFO: Mu+Hfrw4jSMCskG3LciT+tEvOqKSFt3hMD/53FsOydrYS1mobHmaQB82SedfTZ
+	 xeDI65aODkvZcRHa/enT1Zhin2gSuH5h+7siTsIUyS5NdINkp9XaaBpYkXbNjIxxiFmJ5MPPrHJqI
+	 RE6OhkeedvDH5lMIr/0ZG9ojCm/IksqKshZYtjFmuN/E1j6BhAbeM+SdBn7ATWdBr7DG/MskaFQLA
+	 THOBeAuVu59JFpH/V4hrI41E3SybTL2iG8SD3VSodmRTE7XJCiyirrg6V3rwWs++TFFQhTMm8vcOM
+	 gkEm3Ir2P11M8xN1I+SegM8Swa2EKbFuKysv6MnSSi7a1kmCLP7+PJKobiWZ0zjqGjES6QWIOZ1LF
+	 nS1NldTi4Tq1QtDkjZYNrelIQgFz9cC8VZ6fMsgdRL9mhx8xxy0K+V8tyfuNPBWhmc/QW29/778Z/
+	 dlUYHQDyM0EHmQS6Em7rIO6/qFjv7xatwgTD+hMX/JDxa2UgQR9i20mncJhQ19Ghn9CENsOpZbgVs
+	 lnmuGqPcRYnItxCK6fya+/LameZv6gQ36qdyZkjUabUxb/nHRuGpmhvIW0zYjyPR/WM1MgDJQNB5v
+	 5XcKtEC5s7zmPFhDFqLAWhzcoPtRVqjBdcf1kB7mKMoXRtrd5B6kXPUAY8iofju5pOK/3E+/Qa2wF
+	 DtKEFJuVLp9lZe9OPcg1ky29hGrhUu+/rGjPfCOoSa5SYoWIQpLd+KqUeLNWLDAmDPE0QU/xpPFZ6
+	 cGcITghJWbREesctz+81hMBSjZEBfh+YJtLFoSEh0ypC0JLHIF7IRyXHiyPmX9idKuZILzy2KxtjW
+	 weZXKDZrPABLwWwYsxD3IBcTbJzPjM45Tbje60Eshzy21J5CtvdB/Dylp8J9yRmEosBnVVZfHMdBT
+	 OSTeElpRcAENTVOoqnexQoAFOud54zPcO4er1ytqyhrmGyETj1Mfp5rLpBcJ/68nG9N3+Bf8o8O23
+	 /hjJCZWu/1gSBalbtNPkzt0igWrl/p/TBGU/tDHlUgSbKuePvCgbbDODgDNdunSDF0nIsG7HyGrO2
+	 p7fUluWsUGlMXeGk1ixYuR+oxzXQAokcCfY5EnudJ4wydzXEVd9NQyzF7pFL2nxo8c+fER3mQJlPG
+	 Eyo=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?Um9iIEhlcnJpbmc=?=" <robh@kernel.org>, "=?utf-8?B?TGludXMgV2FsbGVpag==?=" <linusw@kernel.org>
+Cc: "=?utf-8?B?U3RlcGhlbiBCb3lk?=" <sboyd@kernel.org>, "=?utf-8?B?QnJpYW4gTWFzbmV5?=" <bmasney+clk@redhat.com>, "=?utf-8?B?SmVyb21lIEJydW5ldA==?=" <jbrunet+clk@baylibre.com>, "=?utf-8?B?S3J6eXN6dG9mIEtvemxvd3NraQ==?=" <krzk+dt@kernel.org>, "=?utf-8?B?Q29ub3IgRG9vbGV5?=" <conor+dt@kernel.org>, "=?utf-8?B?SGVpa28gU3R1ZWJuZXI=?=" <heiko@sntech.de>, "=?utf-8?B?UGhpbGlwcCBaYWJlbA==?=" <p.zabel@pengutronix.de>, "=?utf-8?B?RWxhaW5lIFpoYW5n?=" <zhangqing@rock-chips.com>, "=?utf-8?B?TGVlIEpvbmVz?=" <lee@kernel.org>, "=?utf-8?B?QmFydG9zeiBHb2xhc3pld3NraQ==?=" <brgl@kernel.org>, "=?utf-8?B?UmljaGFyZCBDb2NocmFu?=" <richardcochran@gmail.com>, "=?utf-8?B?VWxmIEhhbnNzb24=?=" <ulfh@kernel.org>, "=?utf-8?B?QW5kaSBTaHl0aQ==?=" <andi.shyti@kernel.org>, 
+	"=?utf-8?B?R3JlZyBLcm9haC1IYXJ0bWFu?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>, "=?utf-8?B?SmlzaGVuZyBaaGFuZw==?=" <jszhang@kernel.org>, "=?utf-8?B?QW5kcmV3IEx1bm4=?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?RGF2aWQgUy4gTWlsbGVy?=" <davem@davemloft.net>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?RGF2aWQgV3U=?=" <david.wu@rock-chips.com>, "=?utf-8?B?UmFmYWVsIEouIFd5c29ja2k=?=" <rafael@kernel.org>, "=?utf-8?B?RGFuaWVsIExlemNhbm8=?=" <daniel.lezcano@kernel.org>, "=?utf-8?B?WmhhbmcgUnVp?=" <rui.zhang@intel.com>, "=?utf-8?B?THVrYXN6IEx1YmE=?=" <lukasz.luba@arm.com>, 
+	"=?utf-8?B?TWF4aW1lIENoZXZhbGxpZXI=?=" <maxime.chevallier@bootlin.com>, "=?utf-8?B?TWF4aW1lIENvcXVlbGlu?=" <mcoquelin.stm32@gmail.com>, "=?utf-8?B?QWxleGFuZHJlIFRvcmd1ZQ==?=" <alexandre.torgue@foss.st.com>, "=?utf-8?B?Vmlub2QgS291bA==?=" <vkoul@kernel.org>, "=?utf-8?B?TmVpbCBBcm1zdHJvbmc=?=" <neil.armstrong@linaro.org>, "=?utf-8?B?TWFuaXZhbm5hbiBTYWRoYXNpdmFt?=" <mani@kernel.org>, "=?utf-8?B?VGhpbmggTmd1eWVu?=" <Thinh.Nguyen@synopsys.com>, "=?utf-8?B?SmFlaG9vbiBDaHVuZw==?=" <jh80.chung@samsung.com>, "=?utf-8?B?U2hhd24gTGlu?=" <shawn.lin@rock-chips.com>, "=?utf-8?B?bGludXgtY2xr?=" <linux-clk@vger.kernel.org>, "=?utf-8?B?ZGV2aWNldHJlZQ==?=" <devicetree@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bWZk?=" <mfd@lists.linux.dev>, "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?bGludXgtcG0=?=" <linux-pm@vger.kernel.org>, "=?utf-8?B?bGludXgtaTJj?=" <linux-i2c@vger.kernel.org>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgtbW1j?=" <linux-mmc@vger.kernel.org>, "=?utf-8?B?bGludXgtc3RtMzI=?=" <linux-stm32@st-md-mailman.stormreply.com>, "=?utf-8?B?bGludXgtcGh5?=" <linux-phy@lists.infradead.org>, "=?utf-8?B?bGludXgtdXNi?=" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,30 +71,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 3 Dec 2026 10:08:16 +0800
+X-Priority: 3
+Message-ID: <tencent_CFD1DAAFB52980E65FA63981748425801305@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	<20261202164130.GA3326332-robh@kernel.org>
+In-Reply-To: <20261202164130.GA3326332-robh@kernel.org>
+X-QQ-mid: xmsezb41-0t1796263696tlqvvevjc
 
->
->On Tue, Dec 01, 2026 at 05:44:52PM +0800, javen wrote:
->> From: Javen Xu <javen_xu@realsil.com.cn>
->>
->> rtl_fw_write_firmware() accesses PHY registers directly, bypassing
->> phylib. Hold MDIO bus lock meanwhile, so other phylib users cannot
->> interleave their accesses with the firmware sequence.
->
->More signs you really do need to clean up this mess and use phylink/phylib
->correctly.
->
->Why is the MAC driver downloading firmware into the PHY? The PHY driver
->should do this. All the locking issues then go away.
->
+SGksCgo+IE9uwqBUaHUswqBPY3TCoDIyLMKgMjAyNsKgYXTCoDEyOjExOjA1QU3CoCswODAw
+LMKgQ3VuaGFvwqBMdcKgdmlhwqBCNMKgUmVsYXnCoHdyb3RlOgo+ID7CoEZyb206wqBDdW5o
+YW/CoEx1wqA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gPsKgCj4gPsKgU3VwcG9ydMKgUkszNTcy
+wqBwaW5tdXgswqBiaWFzLMKgZHJpdmUtc3RyZW5ndGgswqBhbmTCoFNjaG1pdHTCoGNvbnRy
+b2xzLgo+ID7CoEVuYWJsZcKgaW5wdXTCoGJ1ZmZlcnPCoGR1cmluZ8KgbXV4wqBjaGFuZ2Vz
+wqBmb3LCoHRoZcKgUkdNSUnCoHJlY2VpdmXCoGNsb2Nrcy4KPiA+wqAKPiA+wqBTaWduZWQt
+b2ZmLWJ5OsKgQ3VuaGFvwqBMdcKgPDE1Nzk1Njc1NDBAcXEuY29tPgo+ID7CoC0tLQo+ID7C
+oMKgZHJpdmVycy9waW5jdHJsL3BpbmN0cmwtcm9ja2NoaXAuY8KgfMKgMjMwwqArKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKystCj4gPsKgwqBkcml2ZXJzL3BpbmN0cmwv
+cGluY3RybC1yb2NrY2hpcC5owqB8wqDCoMKgMcKgKwo+ID7CoMKgMsKgZmlsZXPCoGNoYW5n
+ZWQswqAyMzDCoGluc2VydGlvbnMoKykswqAxwqBkZWxldGlvbigtKQo+IAo+IAo+ID7CoEBA
+wqAtNDI5Niw2wqArNDUwMyw3wqBAQMKgc3RhdGljwqBjb25zdMKgc3RydWN0wqBwaW5jb25m
+X29wc8Kgcm9ja2NoaXBfcGluY29uZl9vcHPCoD3CoHsKPiA+wqDCoAo+ID7CoMKgc3RhdGlj
+wqBjb25zdMKgc3RydWN0wqBvZl9kZXZpY2VfaWTCoHJvY2tjaGlwX2JhbmtfbWF0Y2hbXcKg
+PcKgewo+ID7CoMKgIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAsZ3Bpby1iYW5rIsKg
+fSwKPiA+wqArIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAscmszNTcyLWdwaW8tYmFu
+ayLCoH0sCj4KPiBUaGlzIG5vdyB3YXJucyBhcyB1bmRvY3VtZW50ZWQgaW4gbGludXgtbmV4
+dCBiZWNhdXNlIHRoZSBHUElPIGJpbmRpbmcKPiBjaGFuZ2UgaGFzIG5vdCBiZWVuIHBpY2tl
+ZCB1cC4KClNvcnJ5IGFib3V0IHRoYXQuIEknbGwgcmVzZW5kIHRoZSBSSzM1NzIgR1BJTyBi
+aW5kaW5nIHBhdGNoIHJpZ2h0IGF3YXkuCgpCZXN0IHJlZ2FyZHMsCkN1bmhhbyBMdQo=
 
-I agree. But most of Realtek nics are single chip, mac and phy are highly i=
-ntegrated. Some of the chips share the same PHY ID, but they have different=
- mac version which should be applied different firmware. In this case, I th=
-ink firmware here can not be moved into PHY driver for the bad design.
-Just as we discusses in r8169 phylink patch.
-Link: https://lore.kernel.org/netdev/7473edee9a67407c81b357492e9452c3@reals=
-il.com.cn/
-
-Thanks,
-Javen
