@@ -1,85 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355408;
-	b=Ecgyiwxtewr5V9i/sSBgP7QKMxfgpM0QR2wWmymBu8mUqe2Ub8Ta6O18LEYaH3kuETjJ
-	 t92MDZ69CtoAZHTiDdlGMZlEwFNhQepbfYDm3mSgBhUZ/p0PKpLdc0dxY6GVvZscbORyV
-	 //InZjmtXNNfJt2eNgHzRsW9sjrU0ryF+JvhrgIq26P9MSngK8/6N1IJjH05Wy7kjuvOR
-	 DV3KDZkcNSagd4o11rCQQSto5uQVRO03gWtrqPQ9HU49daAhlgq4VVtAcQIXi6MI/g8bg
-	 NaOFC8yAaOV+GZvUPOkZjFp/7/DEG2TdboQOIDvjZSkmwLMCGIG34R+W4aAiMomBxlw==
+	t=1796355407;
+	b=LbgtTAnZqjG1rE8q76xVzaJeu4wTfitEh0VJ1f0ei/acGGIbzd9r/su937rswRHZa22g
+	 pp1mjzhec77lk1qxtwf8AFeBb3G14BRVDFODnVB3OfzhnSJV4uVIdUSGMpgkaxzUB2eHE
+	 F1xm0eSQg7yiT47c8vW0Zn4aK6DeoKDMia34L2N6WFV8cMq2nB2ikL/rqixe9cYpZKp8M
+	 nBSyct/ZM8nbu8PlVx0YixxKWhoaEuNGzrvYbDnvVFQTuOPXsssoJW9Orvv/H6xrwBvMU
+	 7V54kEIfVWkmQp8NrtVrnlHbZcv0JI9hlAsplVo4vwxUFOYHjLPwZ5VDjAPdJ1rzLAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
-	b=oeq4QETlZ6qShRHWD3AvoQysEFmgpnZakGWwqQpdtiOoIl9wSOzmQjMuWAVCjXVOiJE0
-	 yO5YxaV3P4rxPuZyMEkMSYyGapoX32RRJqR623VyYQohvHj/fQ/etZkUhs64cwnHbIVej
-	 sBBItIVERTGtBhPEoPAjw7EV09gUpr4qmsjy5MU1u9NvTnf2zq9ASYTHQ2ertysLhSDzN
-	 PgfDDv5sHGZqP9OFyfGHiYXVcWlh/XBsp/d04D1vE2E6MwvEDqrk2c3b8tf39/KXEDssN
-	 Ubpl/EgIXb9dYLWNMxezaJxNILun1zixfKDviu9tLS60Z24sx7ml8oHRljrhntGpG+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355407;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
+	b=4JjzFvviXU9TcCC2p9rmkf85GcP5WycIzhlDfyVNo1HGhms9ce+PWvJxDKJZ2po7npj8
+	 vkH0qAobYLidGwaaJMvYcysWeRD4ljUJPFTl4onmMAfKNJ3CVgCbZSd4ByHPFVD7g6OsF
+	 HvkLhEEZ6BZJ5KFpefCugB+K9c2nWAYwd1kzrHLxXCaGLXET7STCAslI11+K/vY5IVtpc
+	 cLDJ/7uZD2h91VmaNH2aPiz/Eyly5AlwrewiY1B/E0NdSafen9FvdgU61o6ZsuRDsD3uV
+	 R0Zvw2sDinnOAaGK0K5q2ijtJwF7KKoEIuWfIeQEwNjO0SHwVJBLmXgY90hsZQWUcQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=m13MSw3u;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33D2606A682
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33D2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D888E606A33F;
+	Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=m13MSw3u
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-949657a20d7so37108085a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:36:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796355407; x=1796960207; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
-        b=m13MSw3uXDlyZRuJYpmDlap8AOOzu1SvH7kSFsUzdFg/klrgA9abskZp1+P4nDPZUk
-         OVYTx7xr++NKc+j9xWuR/iKkTLdKEPtmSuHEpU97+eEXr/68GaUjh9f9oIaJYGwtV8Kg
-         2xDpCTlrsdwmPHO3Hcphy8ZG6UN3Fy49TaH98NIRGEqHTSH1TCxQX7ydBJdEfwyP7W0I
-         3rXPP38/bQaxOJ2YMNjhu9fOibT8BPbcKpBHQV2WO0ZcpPSQWzsvhUwDCzOvmPxcI2lq
-         4WSo3MS7lX21q4seS/u+ZHRr+hoqoOnlnNwYMFYJahx88Utj26QHez+2fVfNR51KnyZv
-         W3Jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796355407; x=1796960207;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
-        b=LavF/a6Vq2npfq6zwCeA1+LMzP7j0M0nfb/8U8/r3npJgGJEUusTTBioTbzFNXez/h
-         sUS3yoz7sI80fCE4CVE6nrgdfY2qNXNEpA8FhbkYK1SvvtaCoCScIwVPVOZpbCbzW2AZ
-         BPfnlpycYD+qDoxBdeQmF3hc+giI2+1sI88KnUTQHA1WHqiMBGikncFidfQ8S3+t0eQD
-         06NLPLhQ2Di0WARdj8fk0gw+MB81k43sTo5/YEOfZt3cxh2nytnuueiVEBkvPiTgOSKK
-         r+bt5wKVzzPJ0L9eDfhoRLELHqlTS8Ue6O8/GmxCFJcBGDPqCcKjmlovsF+n50nrHWSO
-         O+cQ==
-X-Forwarded-Encrypted: i=1; AL+hErEeOQsDzXkl+MaNm8cZQLvO/RN81RnaFgBLHReWLYBl7zWw55OnEymEu8DDHPlJ8HjE8CxjTCXVep51DqM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qroOuTcI6ONLnP2M/20pWO2nzq3RXqDNm6iM9wpKLF5cqDeuK
-	ZTZpGHt3DSQNyQN/8we88cSfKQ7eH30MiaXOD5+zN9vPcjttc1ixK74oQAa6mBuoOtM=
-X-Gm-Gg: AZFdTZcfkcBEKjf4akcF7SKYqnmD5YvIP6uZfE+FC59b84jHOHgLUQfQ4D1SRQ6ajIP
-	iBnfGxMP5DFDjYojWgQ6VEV7E+hN5hVARPtPm6leQJSlZCJ9IeI4uOcInuE1qvXf98rSRF2wlbH
-	QVSkDRaHlbOP/SJYbba5bnlte0sijuxsfuTK8iJ9B1Bid1T9GVKOyswPhHgny98QlBGwimy3Dx1
-	pQMbmtTmmfD16XdkztDMYJCzG67U6+JjneYExCQWZ76/5uKFUbCMzSGmzisf5knaxFZE8Y3B12x
-	9l97u8zKBpt1TfJamHQtCPqc1/uXE9EqOJJVefr7Ztgpq/0/iJbjbja2usY5VpRSS/VbrCSemMH
-	9onirSbgz20YpAhfb/1L4YtUalrz2zJZsst/xTrdtsC1LIgiSe8Zr0d1nc4ZxPtbAdgnZ1SpH5+
-	hjQ8tODUPKuXmm9IoGT0E9RF483MwIiq7a1VH/DuHML7b15cuKaWaMaic4ECDHqmCcDhNClGMCS
-	GI1WSVuFlZGyt3dXB/8lRQpxmXCNF6PD1AS3kplHxsidqoPsfBurDuMe8ZOML/ec9NrbcfS9Ue8
-	28hziSAQJSjkPpzCfyQEJDFmsmCTPhT1ZahGGNBPr4jusaS3fwllQ+Rmrz8Q71GlubXnWPlHrPH
-	/otMzgvE=
-X-Received: by 2002:a05:620a:4889:b0:93c:a191:88fe with SMTP id af79cd13be357-94a82690380mr117680885a.8.1796355406678;
-        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f5166c5sm131422285a.37.2026.12.03.19.36.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00933;
+	Fri,  4 Dec 2026 03:36:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796355407;
+	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kXfCnOVkgVnzUXHB3APz7zPMlhIaepUpglUB3Shsm+CGCl5vPeUs6jiF+WBsEtitQ
+	 zt7/Nm8eCj5sHjumx2x5rd820Vy0lzCRJhiUHq4TipzIiCMfVNE32LtQFNrhCXhpcr
+	 Q8qp0bhc6uPJHwZkEKJJiWzWQAWv75F3SfRCOiRo=
+Date: Thu, 3 Dec 2026 22:41:05 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Kyle Tso <kyletso@google.com>
+Cc: badhri@google.com, heikki.krogerus@linux.intel.com,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1] usb: typec: tcpm: Fix out-of-bounds read of the pds
+ and pd_list arrays
+Message-ID: <2026120344-remission-sixth-d367@gregkh>
+References: <20261013081549.2375441-1-kyletso@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,112 +55,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size
- bounds
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <aw9f3BAkEtF3-4TF@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-12-ynorov@nvidia.com>
- <179606877701.412063.14508847057119050581.b4-reply@b4>
- <aw9f3BAkEtF3-4TF@yury>
-Date: Thu, 03 Dec 2026 22:36:45 -0500
-Message-Id: <179635540504.2841792.2005044088717378533.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261013081549.2375441-1-kyletso@google.com>
 
-On 2026-12-01 19:01 -0500, Yury Norov wrote:
-> > This breaks cpuset.mems :
-> > 
-> > 2 node host - {0,1}
-> > 
-> > echo 0-3:1/4 > cpuset.mems 
-> > before: succeeds - result: {0}
-> > now: ERANGE
+On Tue, Oct 13, 2026 at 08:15:49AM +0000, Kyle Tso wrote:
+> select_usb_power_delivery_show() iterates through port->pds (via the
+> pd_get() callback) and tcpm_find_pd_data() iterates through
+> port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
+> allocates only port->pd_count entries for each array, and
+> tcpm_port_register_pd() fills all of them. Without a NULL terminator,
+> both loops read and dereference one entry past the end:
 > 
-> Here user explicitly refers non-existing nodes 2 and 3. So, as for the
-> patch #3, it's unclear, do we erroneously accept the invalid input? 
->
-
-You assume they're non-existing.  They're not presently hotplugged.
-
-cpuset.mems can contain valid but empty nodes, and this is allowed.
-
-> Any example with explicit boundaries is vulnerable. The above 0-3:1/4
-> would work fine for 2-node machine with MAX_NUMNODES == 1024. But if I
-> will recompile my kernel with MAX_NUMNODES == 2, it will return ERANGE.
-> It already happens on master, and nobody complains. 
+>   Unable to handle kernel paging request at virtual address
+>   adacafaea9a8ac1a
+>   Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
+>   pc : select_usb_power_delivery_show+0xa4/0x110
+>   lr : select_usb_power_delivery_show+0x90/0x110
+>   Call trace:
+>    select_usb_power_delivery_show+0xa4/0x110
+>    dev_attr_show+0x38/0x74
+>    sysfs_kf_seq_show+0xb4/0x130
+>    kernfs_seq_show+0x44/0x54
+>    seq_read_iter+0x158/0x4ec
+>    kernfs_fop_read_iter+0x68/0x1bc
+>    vfs_read+0x230/0x2c0
+>    ksys_read+0x78/0xe8
+>    __arm64_sys_read+0x1c/0x2c
+>    invoke_syscall+0x58/0x118
+>    el0_svc_common+0xb4/0xf4
+>    do_el0_svc+0x24/0x80
+>    el0_svc+0x2c/0x90
+>    el0t_64_sync_handler+0x68/0xb4
+>    el0t_64_sync+0x1a4/0x1a8
 > 
-> > echo 0-1:1/_ > cpuset.mems
-> > before: succeeds - result: {0}
-> > now: {0,1}
+> Allocate one extra, zeroed entry for both arrays so that they are
+> always NULL-terminated.
 > 
-> Did you mean 0-1:1/N? 
+> Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
+> Cc: stable@kernel.org
+> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
+> Signed-off-by: Kyle Tso <kyletso@google.com>
+> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> ---
+>  drivers/usb/typec/tcpm/tcpm.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
 > 
-> I'm one of those who invented that N notation, and I'm pretty
-> confident that "2 nodes and 0-1:1/N" simply means all node".
->
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index d721baef5210..8f4e10ec6d66 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -8376,14 +8376,21 @@ static int tcpm_fw_get_caps(struct tcpm_port *port, struct fwnode_handle *fwnode
+>  		}
+>  	}
+>  
+> -	port->pds = devm_kcalloc(port->dev, port->pd_count, sizeof(struct usb_power_delivery *),
+> +	/*
+> +	 * Allocate one extra entry for each array to keep them NULL-terminated.
+> +	 * select_usb_power_delivery_show() iterates through port->pds (via the
+> +	 * pd_get callback) until it finds a NULL entry. Similarly,
+> +	 * tcpm_find_pd_data() iterates through port->pd_list until it finds a
+> +	 * NULL entry.
+> +	 */
+> +	port->pds = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct usb_power_delivery *),
+>  				 GFP_KERNEL);
+>  	if (!port->pds) {
+>  		ret = -ENOMEM;
+>  		goto put_capabilities;
+>  	}
+>  
+> -	port->pd_list = devm_kcalloc(port->dev, port->pd_count, sizeof(struct pd_data *),
+> +	port->pd_list = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct pd_data *),
+>  				     GFP_KERNEL);
+>  	if (!port->pd_list) {
+>  		ret = -ENOMEM;
+> -- 
+> 2.56.0.385.gd3acb90ef8-goog
+> 
 
-Before the patch, cpuset.mems parsed range endpoints against
-MAX_NUMNODES, then checked which nodes the pattern actually selected.
+Does not apply to my usb-testing branch, can you rebase and resend and
+keep the reviewed-by lines?
 
-After the patch, it rejects anything in [nr_node_ids, MAX_NUMNODES)
-before applying the pattern.
+thanks,
 
-For example MAX_NUMNODES=1024 and nr_node_ids=2, 0-3:1/4 used to succeed
-and selected only {0}.  Now it fails with ERANGE because the endpoint on
-the range is 3.
-
-Maybe we want that, maybe we don't.  We should be open about the change.
-
-Another scan, this can also affect the tmpfs mpol= mount option.
-
-At the very least, please note this in the changelog and make it
-obvious. I will likely test this all a bit further.
-
-> I asked AI to find an example of using N in the group part of nodelist
-> description, and it found nothing deployed. I asked to check all distros
-> and major apps that would immediately observe this switch to runtime
-> nr_node_ids, and it found nothing again.
->
-
-"clanker says this breaks nothing in distro code" is not good evidence
-because we don't know else is using these interfaces.
-
-It's good data, but not itself an argument to go forcefully changing the
-ABI without discussion.
-
-I'm otherwise ok with the overall direction of this, I just don't want
-to overlook these rough edges.
-
--- 
-~Gregory
-
+greg k-h
