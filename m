@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308601;
-	b=FfIvxdaeshXGrmP/2PJG8o7OSO1wMtu7X9IezgXAm534jYG9mdAmDCMT9r9XRp19yWgb
-	 GmIzb7Jt9Mzm/srY4CFQuHXlJcSHow9nE1YM5crvbsbiBJ9hraYW26JriUuScCncjtXLJ
-	 Wa2+zHWe4Lh1GSE0iIEgvBM2bBQUp31cAm2sV7WIuk3f3gQt7DaKCjVYEX3C7ajh4rFpo
-	 Darftq6lT3WnvoNs7kjTG9cYWNkEQQiAVmYp81O9sjK3exXS8OUTd0dwkkdG/py70x7hP
-	 r0M1rh9GXeqN68Jfu1FHlzgXAP2tqVDiFdieM3MFMnS24+jWOnB7REfQN885D1PAJLg==
+	t=1796308646;
+	b=k1b9ur7DFp+/1nxrRBM7qCo97YTT9lvjM87jDbfx3XXidmJMTNQlZxZ+CwbF3GEvrj3n
+	 msvol2rFmdoOB3shx95txlDz9xTugSXOMtfmRAoULTdDWzxGNgzEQ3123ByfTQhlAruA1
+	 iHd3/KrpS5pQGLdSKhDMNxgeqSXCw2j3MFG0n1YNhJ/Fh+4mQqirW1PKqYOYWOfbACqcA
+	 87E8B50+U99pQFZqkC0lAyJggSU8KOwAc8/5JzgJvZvCHF39zM9RY12m+3GShdI8/GCia
+	 qCShpxo4LsXGxrYaWfLIUVjJ2/YmSuTtl64Q7uGDckPHG+9SFCRTXaW7Ccz7oFz8aiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308601;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vJtalYx/87Oa0qQZNELkHC3nBwoMgBXobuHC+gnsp58=;
-	b=MumQfrxKrHSZCp8VFCWI8/ryYNyqw4MrZXz/f6OPdwzL0QHA9yjeAB7pIR6WheIq5Brq
-	 ECJpS9FsP7NqDB649V8GBYTB3Fej4W3qS44g20udA93fJPnedbBPmvbhSLG0B01JOWbh/
-	 9Kra/Je3u5qxBESMT9KkojeJUvF7C5cdZ7S3hdpHaRp2TcI6UcxwxacYaChtN6XCQi3+A
-	 5uSYB/ueZlkLBWiU78aAkxJgMw3SJ5cq5Thkjf8MWZdLS1l9IY0+2I7GCCsTO/EiqyjyF
-	 +pmU138nSIt448vaeLtKQbo0qYvfjJWCY3wku0L/Br1NxU0l7LkMS0WlsEujDT3Qjog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308646;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=p7hBBogKRFxMmx5xF4XfoDy5oFqXjcW36ulfeXH7o7I=;
+	b=GIrNKXYc59W4lPypFaRx6IaO+qgZb/tm4GIGY+cTljQtYO9q3JsDFg3UqjcKVAKOHmsL
+	 cvhIkUtbhi8HEHKiVKJnnre7I6F101KJdEiZOAyRudeT6gdankAmQnof8aqQpr063+h7P
+	 rUFBpjmhy6ryA07TpWpyt7IahIsfY0K0Gd3oKHseD8M5eB6c954moGlgVySEATNy+nBhd
+	 8d5n644/rBo/XceCAnmhfk6lz0XyBatNV6Ta5X3zaruknxF39E2UFV59fgmaRcBlhMOPu
+	 MUV27cPVqHnv/0r5Sem2kldCj9QnnqsJJw01MUpHCcUB0295E6+UVHvorqtRX8d6+hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qz1b84Rp;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE941606A322;
-	Thu,  3 Dec 2026 14:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE941606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jgHHg3jNbz1c1TL;
-	Thu,  3 Dec 2026 22:36:15 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 2A17C4056B;
-	Thu,  3 Dec 2026 22:36:35 +0800 (CST)
-Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCX0O9xfhFrfBc2Gw--.61960S3;
-	Thu, 03 Dec 2026 22:36:35 +0800 (CST)
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-To: bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-Subject: [PATCH bpf-next v2 1/2] bpf: Invalidate freed prog pack memory without holding pack_mutex
-Date: Thu,  3 Dec 2026 14:09:21 +0000
-Message-ID: <0158db8e272216a3a65a7562bc73114d0ee806ca.1796304466.git.xukuohai@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796304466.git.xukuohai@huawei.com>
-References: <cover.1796304466.git.xukuohai@huawei.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D82606A33B;
+	Thu,  3 Dec 2026 14:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D82606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qz1b84Rp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796308642;
+	bh=CFzdHNdGEhk+7l04sTtj7tbhH/wyAl4Mfijm0tFgGLQ=;
+	h=From:Subject:Date:To:Cc:From;
+	b=qz1b84RppvEYKeI7cx8pt4DZDlCEiFS2TfTGsF7Tvf1n7V6jfDf/CwWg232tB1Xbe
+	 yyRAfg5egvIMWRYxEABSxz5D7/z+y7BjnlwasmVg7AkMVZRsXkEhWx7RCbPtU4hxVG
+	 HVBGt/c5ZXxHwCnRQjli7wIpD0KJJu/1jpYhz7cuhh0444eU9dH/fYxNO99bPiaEr9
+	 cPiIE2yZyH/ducmoJN7libQmx1dO/AU1GOH5lSKXDk9MC3OXE2rWYavhZamlY/zWoR
+	 vQpDUg+9YUnHAbMmt/af7rUkQ34FcgUHqg9+6yQWVEUpKdAe3jT0AiMmntNXkcHx09
+	 1i/wgFeve7BHw==
+Received: from johnny.home (unknown [100.64.1.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aferraris)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9862B17E0657;
+	Thu, 03 Dec 2026 15:37:21 +0100 (CET)
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Subject: [PATCH 0/2] pmdomain: mediatek: Add support for MT8196 Ethernet
+ domains
+Date: Thu, 03 Dec 2026 15:37:10 +0100
+Message-Id: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,115 +64,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgCX0O9xfhFrfBc2Gw--.61960S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxAF17AF1xtrWDCry7Jr13Arb_yoW5Cr15pF
-	yDK3Wjk3yUZFnxZrs8G3yI9ry8Jws7W347G3y7GF18uwn8ZrZ2g34I9a9IqryYkryfu3W5
-	Zr1FgFnI9ayDXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPYb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
-	A2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx
-	0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWU
-	JVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
-	WUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
-	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
-	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
-	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jnpnQU
-	UUUU=
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrB1IUhT1KuIiJtN2CvkhiVIQ7
+ 25sl9/ivQMyJaYMU3NAop0zB18h2wbMW/sXIdtqUEL1UokHujLIsUdPBaOzwWn2qI0Vg9WrIdl
+ BLWOiJ39/13n5O2/rh0y5V3CeFy81IyN3AAAA
+X-Change-ID: 20261203-mt8196-net-pmdomain-acd08dabce15
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, kernel@collabora.com, 
+ Arnaud Ferraris <arnaud.ferraris@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=725;
+ i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
+ bh=CFzdHNdGEhk+7l04sTtj7tbhH/wyAl4Mfijm0tFgGLQ=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEX6g6pcPd2aGaQjqMkdeaXPHePmm2hqa/LlyI
+ porl1+a2FWJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxF+oAAKCRDT67WWa7mR
+ luanEAC5UnsVjutT3sHQkZhE3D0nMUX7YMZeivcZoZmaWtG8gnKGJ3zLNu5m7Pt1E9qft8Opx4n
+ caQZcuVu5c/CkcsvdvEXM/nwnx9Zlu1yGZzjWIh2KtUW2CKziJjMOma/jxofVz8g9LQDrYDpHGG
+ Vb5refLhykEGgmSs7TQAlpB6jqaNkseGgN49zIMRutrArgM7nutJJ5L5L4N8a7MteH6TwzDCzDz
+ DkIFGW8+x+tDxTPCVvN3Wz+/XEHBBFB3t6ZYSffhBIqOpnYulFRmoc46UaLuPwYPeG8eRTn7LqW
+ jsJR7kphYo81NsUy1dZGbpH2nDsxBqRevlyMs1CTVxnK+IZo9+2uJj9Eyqxl5cCqlArcHh52CtU
+ 9+mlnIqZnA1xyDdTGdBVJW/i+WAGuuG5Mkij1YYbvC+ZX+uDydca2cyv/eBXEujZ7HyL9goCl9A
+ B3ZHtYe0v/rFH+hd2YeqU5pdD77odWBc/sojbde/HOAR3RAvaYy5yV1yx60JPsNKJmakNfBquzf
+ jRrgzrkuwE1aZpVZxqNCaz7SUQCQ7/hkXqh5ebCfCwHv1nrDc+Gfrd6OHfcujsWxOQgTmsZCphf
+ QtmL4vR4UaseGL9AJWw3JeI3U7KWiCp0wufmoXa/VS/77Zfoh1DtkOmesqwgQkQrmSQPyNyfrZy
+ o9plNTouUgssyvA==
+X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
+ fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 
-From: Puranjay Mohan <puranjay@kernel.org>
+Add support for the Ethernet-related power domains of the MT8196 SoC.
+Those control the Ethernet MAC and both HSGMII PHY IPs.
 
-bpf_prog_pack_free() calls bpf_arch_text_invalidate() with pack_mutex
-held. On arm64 it interrupts all other CPUs and waits for them:
-
-  bpf_prog_free_deferred
-    bpf_prog_free_images
-      bpf_jit_free
-        bpf_jit_binary_pack_free
-          bpf_prog_pack_free
-            bpf_arch_text_invalidate
-              aarch64_insn_set
-                __text_poke
-                  flush_icache_range
-                    kick_all_cpus_sync
-
-When many progs are freed at once, every prog load waits in
-bpf_prog_pack_alloc() for all of these broadcasts. On arm64 hosts with
-many CPUs this showed up as hung task reports with sk_attach_filter()
-blocked on pack_mutex for minutes.
-
-pack_mutex protects pack_list, the bitmaps and arch_flush_needed, not
-the text. Until bitmap_clear(), the bits of the range are set, so it
-cannot be allocated again and the pack cannot be freed. Invalidate it
-before taking pack_mutex. A ptr that is in no pack, which only a caller
-bug can pass, is now written to before the lookup warns about it.
-
-Tested in arm64 KVM guests with 16 and 64 cpus on a 72 cpu host. cpus/2
-processes attach a cBPF filter to 256 sockets and close them in a loop
-for 20 sec. One more process attaches a filter every msec. Median of 5
-runs.
-
-Sockets attached and closed in 20 sec, in millions (higher is better):
-
-             before  after
-  16 cpus      1.22   3.79
-  64 cpus      0.42   3.38
-
-setsockopt(SO_ATTACH_FILTER) of the process that attaches every msec,
-in msec (lower is better):
-
-                16 cpus          64 cpus
-             before  after    before  after
-  avg          1.32   0.27      7.21   0.56
-  p99          5.39   5.52      79.7   9.89
-  max           447    159      1598    253
-
-Fixes: 1dad391daef1 ("bpf, arm64: use bpf_prog_pack for memory management")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
-Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
+Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
 ---
- kernel/bpf/core.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Arnaud Ferraris (2):
+      dt-bindings: power: Add IDs for MediaTek MT8196 Ethernet domains
+      pmdomain: mediatek: Add support for MT8196 Ethernet domains
 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 8230dcdf14f4..4c908133011d 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -1354,12 +1354,16 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 	unsigned int nbits;
- 	unsigned long pos;
- 
--	mutex_lock(&pack_mutex);
- 	if (size > BPF_PROG_PACK_SIZE) {
- 		bpf_jit_free_exec(ptr);
--		goto out;
-+		return;
- 	}
- 
-+	/* The caller owns the chunks until bitmap_clear() */
-+	WARN_ONCE(bpf_arch_text_invalidate(ptr, size),
-+		  "bpf_prog_pack bug: missing bpf_arch_text_invalidate?\n");
-+
-+	mutex_lock(&pack_mutex);
- 	list_for_each_entry(tmp, &pack_list, list) {
- 		if (ptr >= tmp->ptr && (tmp->ptr + BPF_PROG_PACK_SIZE) > ptr) {
- 			pack = tmp;
-@@ -1373,9 +1377,6 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 	nbits = BPF_PROG_SIZE_TO_NBITS(size);
- 	pos = ((unsigned long)ptr - (unsigned long)pack->ptr) >> BPF_PROG_CHUNK_SHIFT;
- 
--	WARN_ONCE(bpf_arch_text_invalidate(ptr, size),
--		  "bpf_prog_pack bug: missing bpf_arch_text_invalidate?\n");
--
- 	bitmap_clear(pack->bitmap, pos, nbits);
- 
- 	if (static_branch_unlikely(&bpf_pred_flush_enabled))
--- 
-2.47.3
+ drivers/pmdomain/mediatek/mt8196-pm-domains.h     | 58 +++++++++++++++++++++++
+ include/dt-bindings/power/mediatek,mt8196-power.h |  3 ++
+ 2 files changed, 61 insertions(+)
+---
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+change-id: 20261203-mt8196-net-pmdomain-acd08dabce15
+
+Best regards,
+--  
+Arnaud Ferraris <arnaud.ferraris@collabora.com>
 
