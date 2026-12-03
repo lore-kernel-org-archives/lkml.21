@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327935;
-	b=eHHO07/N0Cdy6BZ4A+3a+YrSPPT8rgUzo/baEfZ9SUiOE+l2b7HNVy/39FF97vSAq5LB
-	 fy5pm2G1v4UN8imG6yq9Kywyo+PO+T9HohjPk3zwzT8m5Q6DE6jJKpAD1DXGDo08YARr3
-	 GRKE6VJcK//eoIBmhoWoxvptJDQQma1hsqU9Ddf+BK3J7+PI/cvlwt2z0I41FTiYb07Mx
-	 jQze6FGMXB2ZMxI4mui8In2liroN2gY0oy7HoT2d11p4pDd4o8x+nGgzeKEQYg1GJA4qJ
-	 XUL4f+4R/CGA5MxluCLowdZYBAvi/pAaTK8qYjfCuD3DAYJd5NL57M9RDrxzTHVBTDw==
+	t=1796327992;
+	b=mSUJ64x07RCxAiKEHC5SzYKwbWfm+I5AjiXalQUYNpiP8WSMF3vT9xI7yOxLXry8aG2E
+	 aFk9XkrGNTXU2HYTOpHdPmgDgp4uyFpN/TrNpfv5nSZ5M0rbdH9siveJgggFdL6zRF92/
+	 i39MhjiLdVccfJhlS0MiuuU85yZZEXfzIymo46WhTVtwG5nruP/X6M1LQcxYZGcs8N6Y5
+	 5w1nej3AYCaIrsYXzQC3/9fSzRGwnMsK39770/+8BJ+PgNveLz3oLOu1eySIbiYYGNZqk
+	 0g353fVUBubgrL54+2pzacBfLIiZCPZqNpW3Awn25FiiJ6RQ47wJZXc9oeP9NuVMINA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gnmwHE2ZWBwIb85EQs0PZU5YJw4CgGJMIxN6hRbWkqk=;
-	b=KAaqqcozn5jSN5guJLK8cxNbk8kEXh2c3YaGHWT1KWSW4GEtbmPJjQHqBNQCnkcamBCK
-	 M06bf8mY7gM3FDhIyA7AAt7nMAC0+S05FpAzEajmRaVZ3OQZsX/MjOXiK2Ok31ZoLoMIR
-	 iQ5ysOomJ6g3RwIRgVFfwGFH2Y4hm2pFW5u6Ql6LdlGFtC0YdhnEpRfHKtFqRtFCKAP89
-	 tWHsc+wBLKsji/8shY8a1RbO7pyOg1Q/FEfZB+HQPwSviYFCT+KkV3VxDE0SqJlVQtZ8J
-	 Bf4NGhsK81NatQ1ejCyYGLm9lHtH6+eaAdEnCg6UyokfwhQqUBFyPLnpPC6605BQzlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327992;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0sIceae9xwdx4wrlOf4xaV+WbXFjgXiNkfmgluFeEp8=;
+	b=Ky4zWYWfuKBOdvGH5SsMHA+H4BQ9yWWJZNfXKFsaUDWP+xnPouLMaFzhkZB5vHbFl4YX
+	 beszdgFHVM50Jl8r7/xtmKjidzXHAjlhCv51iR+2VbFJwkgDeU75txQPJW+fAKTFgaU/w
+	 eoHHd88jclM5h0TbLCkJpnz1FkhH169TrsCN7VpqNSUdBnQirvY1N+qL5iTllEU/dKr4w
+	 Oawl0b1Qz+vEZEEO9nKGyZyYYL9afbTujjeKRoiUeR8GFStKS/vq1ot6WLzOyQtaygPn2
+	 Iq0mw2Rbr7xdDELmEFmRFrkKEuRojuCHl8LR/1G16/soSM26z8rMTJbi4w8M9fMieyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XoGthnHJ;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9XZbmKF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335D1606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 335D1606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E387606A336
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XoGthnHJ
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b59dfe466bso289246c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:58:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796327934; x=1796932734; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gnmwHE2ZWBwIb85EQs0PZU5YJw4CgGJMIxN6hRbWkqk=;
-        b=XoGthnHJ2T3pThZuqR5EUpxKPXKDLVQ3+voWZF51JdC8xFJWUMzfR+61t3L+ETu+M4
-         ek9QZJToRH1ZYYiQ6S7hmS8LYT94Ja561w+qjbt6mvEvCwCNfWLuCNzIPMw/hySfs/hf
-         FShvgb69J0OtB/fzPwqUxyOw57wFv7TKycv1iNeQShI/N/lxtRuauejoRo2izfyb0W0X
-         9bxHUTdpBw2eCNSdWFd0R6bQgcVDh5hcFN8QlqUPzvBsS47QLHECb9M7Bfymiey0zXD7
-         FPPu3EJJUK+ptEwJ2HfgjstLfGMYv93gjxwJE0YZoqP8YVRiAt+sJ5poLDGNJRD9IxQt
-         I93w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796327934; x=1796932734;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gnmwHE2ZWBwIb85EQs0PZU5YJw4CgGJMIxN6hRbWkqk=;
-        b=21wyXYM+TKmKu2Y+/dk+mrbryeg8+hBrMnYIw8HRIfjaxY2T2vYq/5b3aDM6iOUECQ
-         irMK5O7KElHBTHFrvdO226jBJaDJV5Yn8Su1lmlqpZ0wkV04fAVGnGb9gKFxH75LzEU/
-         iY0yjeWW02uNBXSEWrb1wCq7OPK2lgOROc/sOrf7ZW9E+MPkbUFA6+N83DHvSlW6dueu
-         fN54R8VTELYX5aZxHxWq+xqyAkK3Kc4mLofRZFPaySBiqi8mtM+YG7upAg/dK6WC+/5X
-         kj2rF9aOOMm3cz8zJaNPWj9i0IIaG4etyPqe8cH0COTAdC8aIh/LQWfpv0lyae6eb3M9
-         Wp5A==
-X-Forwarded-Encrypted: i=1; AL+hErE6dsbtRTjgIcSLDQE64xl4GLEajwmyXxiiKuSw/yxW0Qxe9JVVvvJYfqpIDyhcXcAiqG2qh+hKfKrQMvk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zDUO0RkReKz5chJnomyHCvqVFVa4Dzm2EzRUKNqxGWm8s5ULD
-	dwq5Tp8N3e5E37EH6ATabxJXPVFEi1a5oQBv1h0WjtNvZI88xGuCsZrv
-X-Gm-Gg: AZFdTZdXA/14s4yU/oFKrH7iINjE4TEMpao+UZ05v3qk+e8U87OvkmugsEI4wHZMoKO
-	svBcI4SMLdJF2qbAyZ7v7ErDYR652idl9k305a/V/wYXf8M+TkJcOY/zYQM8a7b5NG9ZSYJez50
-	0MjY74IesN8btdh12IY4wXRpaVf3m+0WgqPNwj+etdbDkUhMD8mooYAsIb2bABndnioorWH+yyZ
-	qFTDwprYkjcu9uj4xyU1WL4TWCFf8nB4u49TeHMBNtuERCQ8Y+fZ3PT9Ch0kPp0pQr8shNxiwem
-	uSDUFBWVk7f6bqcAv23/JmJoMqtwY2toOz0v1rUG5aRWU9m+Mf8q916XnfUUz4rdAEiRDXeh0w7
-	eayLtwtjoZZyCo9Agbuqmf0pKtjSMcVAZ7wjhxTOkrPC24n6Xo9rmnUxPQp8Kpe25gdAuQZpOin
-	A1s64iqugzfkExQFMiTMR3+sdhM6v8UdsXTYBTVyC31pZAoFTP5UNxxUvYwKhRrjL4TPXmE3AKs
-	Ft5X6i22P3udK7fxPpvzuBFR3C4Y8G1SqBUvMpN3klJat0U+SbcY1vC76k8KrLQPgaf0WFAXdn0
-	bCSc8CN9SQ1aWWz+ERQs9eaXsYhoBTWAdDo6+sjBxPP57MFswDJxHbp2FANHYAuZxw==
-X-Received: by 2002:a05:701b:2815:b0:1b5:22d1:1eb5 with SMTP id a92af1059eb24-1b55693615emr44330967c88.37.1796327934157;
-        Thu, 03 Dec 2026 11:58:54 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm327613c88.9.2026.12.03.11.58.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:58:53 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Waiman Long <longman@redhat.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] selftests/cgroup: Test partition switches after a sibling releases CPUs
-Date: Thu,  3 Dec 2026 19:58:43 +0000
-Message-ID: <20261203195843.187930-3-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203195843.187930-1-hang.zhengyang1010@gmail.com>
-References: <20261203195843.187930-1-hang.zhengyang1010@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9XZbmKF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6ED31F00A02
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:59:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796327991;
+	bh=0sIceae9xwdx4wrlOf4xaV+WbXFjgXiNkfmgluFeEp8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=L9XZbmKFEPNN6i1+dEpT2rSffIfIln526IH4QuJmdktm9qH3kXcwYtbfkS6OPbxbp
+	 qMtbfXsMdwYkOzsiP/3ZXO37WSYgB1ffNy4z5OFAryMytOPpLSA17sX5P59hLpEA7j
+	 S/3TpANl4V5GxgyhLeclKjuYoMyKyimVJZ/tj/sC2WeZ58b5kWJgWxyI2zilEyc/MY
+	 oJlMba3kr/LcpCCCTBvlKwDgooLFdNuEuPC4jWc3e23fQiMJLFe6UddaTEpz7Mo1BH
+	 ytSniHZfwhPc8hNlBaxmMEab15KZJxVvqsrGPVbYNUg4FHog8XHzO3DKlySjJpXppH
+	 nHPDnzCAjajWg==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5127c7abd5so43056466b.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:59:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGQepLPnH3cidYhTbNVpFT6slYQ7q2rQZFdX7mAOhzXNQb/pnva34CdvAZtcDb0J9R/HnCd3Tpk+Xj9TBA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ma2ogiTO9zZwU2EyrWvcsHVapLmR6HPWzdTStRlaEUODUHzkH
+	u9OZJgat4d7ms909K7wa0LkEUnEdk8VMtFZjtAyxf4n2GEgCNxKfoa4qJOaG4fQCWEy6x3rABkB
+	pcBCBu/MFVXRgACAe+/2VfOHN3w7SGH1vbmQQF1t4Cg==
+X-Received: by 2002:a17:906:c114:b0:c52:490d:70e0 with SMTP id
+ a640c23a62f3a-c52490d75a2mr266525066b.37.1796327990808; Thu, 03 Dec 2026
+ 11:59:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,53 +59,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+ <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
+ <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
+ <CAEmasaXiZ3-0d82pWfwxuVJGURdGB0o+FO0KDGfk0er2Zr3X5Q@mail.gmail.com>
+ <CAO9r8zPkSR4jtC6g9e=SavuFSB==T8Ft2zxF+7xEs55jU==pAg@mail.gmail.com>
+ <CACePvbUJ6Dz44TOy3PR8drF4=5hYL_mQ+3jjPR=--CZO_ZVhyQ@mail.gmail.com> <CAO9r8zO4TgsuJZw65PWTTAz2PvRwiJ_0YGFO6Z-dgGK3_Lct8A@mail.gmail.com>
+In-Reply-To: <CAO9r8zO4TgsuJZw65PWTTAz2PvRwiJ_0YGFO6Z-dgGK3_Lct8A@mail.gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Thu, 3 Dec 2026 11:59:37 -0800
+X-Gmail-Original-Message-ID: <CACePvbXWTsz_Hscu_BHnf_y2wFykG1RAdsw-HpP+QP8kq7fwGg@mail.gmail.com>
+X-Gm-Features: Aa3M54pqPNAtjLOgGP-i6jpF6BGaHLacx56uTHYH1rmn0PqXejwdsXsvscLVzJ4
+Message-ID: <CACePvbXWTsz_Hscu_BHnf_y2wFykG1RAdsw-HpP+QP8kq7fwGg@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add two cases each to TEST_MATRIX and REMOTE_TEST_MATRIX. A sibling
-releases its exclusive CPUs 3-4, then a partition with cpuset.cpus 2-5
-is switched from root to isolated or back. It should take CPUs 3-4 from
-its parent, which leaves CPU 1 to the member cpusets next to it.
+On Thu, Dec 3, 2026 at 9:01=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrote=
+:
+> > Previously, I suggested reducing the zswap entry size -8 by indexing
+> > the pool handle or something similar. The idea is being pursued by
+> > someone else but the review got stalled. So if you want to save space
+> > there are other low-hanging fruit opportunities.
+>
+> That was not stalled, it is already merged :)
 
-Without the previous patch, the parent keeps CPUs 3-4 and the new cases
-fail.
+Oh, wow. That is great news. I somehow got the WRONG impression that
+it was given up.
 
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
----
- tools/testing/selftests/cgroup/test_cpuset_prs.sh | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/tools/testing/selftests/cgroup/test_cpuset_prs.sh b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-index 1397ec428c46..fb3d1440d1e8 100755
---- a/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-+++ b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-@@ -440,6 +440,11 @@ TEST_MATRIX=(
- 	" CX2-3:P1    .     .     C3  T:O2=0:O3=0:X  .     .      X3   0 XA1:|XB1:3 A1:P-1"
- 	" CX2-3:P1   X3     .     C3  T:O2=0:O3=0:X  .     .      X3   0 XA1:|XA2:|XB1:3 A1:P-1"
- 
-+	# Switching a partition between root and isolated after a sibling
-+	# released its exclusive CPUs takes those CPUs from the parent.
-+	" C1-4:X3-4   .     .   C2-5:P1    X      .      .      P2   0 A1:1|B1:2-5 B1:P2 2-5"
-+	" C1-4:X3-4   .     .   C2-5:P2    X      .      .      P1   0 A1:1|B1:2-5 B1:P1 ."
-+
- 	# A child cannot recover until its exclusive CPUs are available again.
- 	" CX1-4:P1 CX3-4:P1 .     .     X1-2     .      .      .     0 A1:1-2|A2:1-2|XA2: A1:P1|A2:P-1"
- 	" CX1-4:P1 CX3-4:P1 .     .  X1-2:X1-4   .      .      .     0 A1:1-2|A2:3-4|XA2:3-4 A1:P1|A2:P1"
-@@ -712,6 +717,15 @@ REMOTE_TEST_MATRIX=(
- 	"  CX2-3:T  .   C2-3:X2:P1  .       .       .  \
- 	      .      .     X2-3    .       .       .     p1:1,4-7|c11:2-3 \
- 							 p1:P0|c11:P1"
-+	# Switching a remote partition between root and isolated after a
-+	# sibling released its exclusive CPUs takes those CPUs from the top
-+	# cpuset.
-+	"  CX1-5     .    X3-4   C2-5:P1   .       .  \
-+	      .      .     X       P2      .       .     p1:1|c11:1|c12:2-5 \
-+							 p1:P0|c11:P0|c12:P2 2-5"
-+	"  CX1-5     .    X3-4   C2-5:P2   .       .  \
-+	      .      .     X       P1      .       .     p1:1|c11:1|c12:2-5 \
-+							 p1:P0|c11:P0|c12:P1 ."
- )
- 
- #
--- 
-2.53.0
-
+Chris
