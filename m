@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316495;
-	b=jeht6idnQJ5GxIcY5ns+v2baXV9wK+FTpU0tESWmzwXGMD/mymsm3rM63z+Ulo4ITDpx
-	 pBkkY+WL91xzdQa3pLMLhNwkMG1hwAED9Ys6MpES4LQDZXpM5MU+Cs5T0H2D0Y5gyOOXa
-	 LMM4eKpplvFsQ/EQhqADTAcMWqkg1rfS4UWWFnEcCKRfq53VRy6NXnZS+nviMePviP43O
-	 AFgn2Cajo8HeSI/lFpM44bPV/EVQbFQp0235EuXPXWoNMN5Hy0lrxK/lXCnrW6j85qvxA
-	 T0rjuJ/dwZcc2QEix4fZy/QuVtALl+bX7xD9Z0oT4gFx/QbWM6egjrkjz0G6Tk2Nz7A==
+	t=1796316534;
+	b=F8hLHHZCvfiEXr37PHLxuH9EalUg3kHamBDBptNOa4am9rnFFgqQCmerjaP/DJvWWq2x
+	 5oMSuh1ReSVi0QJnarND3LZ2c8jf7ulKr3bP/ROQqKL9ZA5iiuAiIxDPzfAptkUvsSBHr
+	 Y0GYGbkJaqPPTRCG/Gj1BUUAE/qa1tyFCEz8B5Y1B9pAXMulKjADBriiEPRSIfNQBWJ9x
+	 SlzxiPYY4h+S0wynfeZkzIHkJcURWrSR+PoCaH3aVreoeOe+7np0x9sOSLu+/9l5uZK/F
+	 rVPJ4e0M08c/oYqKUxLOK7mLbFsOYLSscKQTOa5K5oRbzrDBdEEWzchZ3J2EuU0IpSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316495;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uHztDwTKkk2Rg50Y62LP5mDcDZs9ryuKMSEFhXfOv5A=;
-	b=xTeD9imY2BSwDvYgtnVnYkHRTSWH0gCA+7L56WuBiGBG8LvK2KaRPb3Fg51Y0EaXSIJL
-	 pQKL1jfYEsY5ZiWx0fN9WmMNrJolp9Wu8F0hsV/T9X4cMbscloC1HR8tmiVPYSudoQaei
-	 aJ8xrfWoeLp/KXZVlKIZYU16clm73JOLVVBm19A9IcnvZ/Pq/DBSJVt93WDBDYf4Z3Z1B
-	 WHr0U656OHDaoCROZo7o4V7GfPRBnop8LlMSkWISJa/vOil41OQVbRgceZECvHD68oAua
-	 +gjELa6wR+epO5CVYdzlrpeTdRtpZBwWS+W/MePrAnfk1b3iOAubqCXwrOP8suDeSGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eaKJMW5czrtyNk+Y7DwUtKuLLjNKrhHtxlBQSUouk8I=;
+	b=2GwCyoz5uQ0K6Bzz4/i8ZnzHCAxtJEeXVWBg5QVqU57eEFIljmoGEViMbG4pVkPNqohL
+	 DuyaYTTJ9xRAchWqva1Zf9+TDv8j6BO80QL9tsx0lxw14WPAvqz+AvBlCSXhrZIdaXcTP
+	 +ZWL5GAZzhygxmNVxWrYe33ihuF9fb7uPcf3k4kgmqkJX2pGhrZjmQvSHXySwinvWgzV3
+	 jQrp/YyZYJ/GlOGekIjcnaF5cqmHHnJ/ie35TtGiCcgFsd7z99TIGPaD2TnU6ITvLMCmU
+	 VPs/WqoCME9Ad7+aQ/H2ZHK3y9mtYsU4v1ullWvBjNoQ4oNI4kTIHVfli3y5dLuDdDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=izgU5gTI;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pjFkPWO6;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZrfmO0A;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6DB606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6DB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37960606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37960606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=izgU5gTI;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pjFkPWO6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316493;
-	bh=qRT1PpDABia1IOu8nNRcxD8wAsvfqeIT7q12qVslSCQ=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=izgU5gTIu9AbODH4xnfRqxEkvorP/g7rYd2kdZEysuwGZUbeS2KJeU/2hvNOcUXNN
-	 eaXrHNPCPFqZQhxVboK5RJ9vH1UYfsWP2AEEEu1Zn5Uuf+jJ3NWOIt1w7U1x8SdD+B
-	 jQM7HptCgGl4thfqbjz+x2cyJRaczZ5XE1+N+AT+2GxaXB6822aLWNpDGwJrfyh+Ml
-	 9g+ud6JTgdsxKBlDSpNQAhkboAbmIQJSywze97s0vTF/yWSGnsNU+QcaDurjGHRdVx
-	 RxKFXY7Me1E7uXoIFtmDeZzruzyAfYJU0wNea4yFiKILzhK4ASDcuKiji9SvQ/6b38
-	 Kxvswsja8pEOA==
-Received: from kr1-hmac-real-6 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 6iTaf1v1R4KuQwyRsq+zWA
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:48:13 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316493; bh=qRT1PpDABia1IOu8nNRcxD8wAsvfqeIT7q12qVslSCQ=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=pjFkPWO69F2BgOtKPYueJAzYq/ALyu3leGISyHc/SW9+Z8AlKAZShhaPikppSZB1u
-	 haembLONQRG18xV/HPSZ9pAqVANOHLjHVGvEth75Sy5UeBNZLIOA/iKSXKdHu7G7Rk
-	 VSmp1cOdiLLww9Eg1V45fKzJw/zuwDO6O9jAdaa+BP/Uv4VCLcssLB/uG9tod/4R4i
-	 eNBtvrgDBJcz4rY0fynWLKBA0zcTfXIDXP8zL7LqKaY3L69J0hph+8pkOyW+UhnMl3
-	 sunHNnZYAGB6II20/uePGXQTxa13JznS6Q4vPKu9gP8o8I1Adi2zrART0m+YJSHBI4
-	 UF/jCPZ1xwQvQ==
-X-Session-ID: Je-p5vpcTTe1J5acgFNE8A
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IZY/KoMlFqJZ+HmZaxgd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id Je-p5vpcTTe1J5acgFNE8A
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:48:12 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Song Liu <song@kernel.org>
-Cc: Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: validate v1 dev_number while loading superblock
-Date: Fri,  4 Dec 2026 01:48:12 +0900
-Message-ID: <179621082761.2397410.3913367575512805215@skku.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZrfmO0A
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e09aa5264so39462f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:48:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796316533; x=1796921333; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eaKJMW5czrtyNk+Y7DwUtKuLLjNKrhHtxlBQSUouk8I=;
+        b=AZrfmO0AfE57LKkIYbsbI+QJjUX/TAzSQHNtVnu33w9DHqFK04sEashTBZH5U4APUx
+         Nc9jvBwhsk0fc3+GDBbmlDAlVIK8tEK7h5NVvZXn6ZQY/Z/5VVg6x9TIKgEbd3WPyPgN
+         1yMaHs3rFX+h2FAp9+uODOjAXD/rCuGK0wpXR3SXJrIJbu7gifuXLJnkxf9fiLDp5aPE
+         l7lU+uUy9VJsH5m8jpkB2q6Ad1cJb53O2Zt8/PDSNSFIS0lKPsUACDoQDkjxohO3srFb
+         3UhsCAFOATRQoo7QiXChkDggyFdSh3k0GwzZRJeYRaRCBAuOzbH3EDgA+C22GrvmWO3r
+         YNMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316533; x=1796921333;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eaKJMW5czrtyNk+Y7DwUtKuLLjNKrhHtxlBQSUouk8I=;
+        b=A0UH/fDaHVCxiTadeNqrm75+w5WXf2kR1xwbWslzUy6vPBhmMe4HY80m/caLvY4pK/
+         lqVw8B3qdgKIiQXKoxrSaZLaxWGKgO776Cjectw512O/ZEi+Hx7OQIv4q3Phe7OeHNTj
+         nGsYtkWzZEoofyRUnlZnFdwowbDe8vs8Bku0l8E3X5mMhgT5yO9PSnKH+BnNJ/CscLhh
+         Datv+HsyKQIeQrIWUfqtKCIOg/NkCNNzUwjzvr8XakXUheAz9Oa+8zYvhT/UjI5x3BqG
+         gZVD+Ewnbmh/zSDFGHuiHbaj1E/EpF34cFLj5lfGZ+Hpra90RqE/vdAUMdZfF4A0nNV6
+         mnyw==
+X-Forwarded-Encrypted: i=1; AL+hErG5vBc2KST75NUoQgMB1cJkJse6H3N0Z4aNjYLOuKw2fgZMs7482IRCqs28bkP/h6xqYb3FbgSzcNbMG08=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UDXSpRWg/qP0lRKTplE5NSRp+/iF+QpGYNge8Y5i141V7SYXp
+	yur20EBwex6uS28CQVTvenYypzY6Z2lqNs8FpoipsxO1pkAhtrrDftiXvLaTplRtGsY=
+X-Gm-Gg: AZFdTZciISEWMmWb7/0XaiOtHMIEXy0LHt7QKR5Tvf7LGcKzPwvSeonunr9nwKQLrnt
+	Q6a5OQR1DTV5WpaueduLPGnBdIxeF0QjbFuy38i6f5uMGp1Yy0b2rIeGp3zT4NTjLRGq/ngnHPI
+	nRQm0qvTuNK6SIk+/3cHExCTjhYDO3By6+h+DLd5wW4+6DOqGwTFaTSw7t3cJGd7Oz/zZtZ8WOb
+	1Y5r90LaAzgoNNuMWjNZoM8euSNW7RYnXa4w4IUYTZeFbRYzh8gLFwyjDP4U3CzNnVakGMZi8KN
+	VHHaOnQc2491d72CBoRHSLwGGBKIZToXFzOVWRVhR/p7vsV0QPlli1fFU2NpUOwZbUkqN8c3W4U
+	f+tY9dz45EiRnNbxqTXF0krqL2yTdSU+K5sy+vXgDaYRcnsKxkqdT0dhPeMrokMGTv72sDGF0Y4
+	SV0E0kmGmoHmXIaWP+q4t4hTUdvDfAOtS5ksRy4YrzYElONIMqsL5X2GRKjmzW3IwbirSElHRzf
+	hzQlxV4feRlHQwpMjpXWfTip0uOd1D1Ete9tCf6GDxIg63ZUfvYYkw3XDpNRpqLsOdTxurF7ize
+	AHXiZTX9QPkH5ee/ZXjLdX5C+M+cUvPf4kYNd2TL
+X-Received: by 2002:a05:6000:41d3:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4abaa97737emr84186516f8f.4.1796316532677;
+        Thu, 03 Dec 2026 08:48:52 -0800 (PST)
+Received: from [192.168.0.167] ([109.76.79.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm192315f8f.22.2026.12.03.08.48.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 08:48:52 -0800 (PST)
+Message-ID: <cb5bd749-ddef-4939-ba72-99fb2d438223@linaro.org>
+Date: Thu, 3 Dec 2026 16:48:51 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,59 +90,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/2] dt-bindings: media: qcom,glymur-camss: Use linear
+ CSI ports
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Suresh Vankadara <svankada@qti.qualcomm.com>,
+ Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261203-glymur_camss-v5-0-960a6030ca6b@oss.qualcomm.com>
+ <20261203-glymur_camss-v5-1-960a6030ca6b@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-glymur_camss-v5-1-960a6030ca6b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-super_1_load() copies dev_number to rdev->desc_nr without checking it
-against the dev_roles array described by max_dev. Assembly normally catches
-this later in super_1_validate(), but an array configured through sysfs can
-reach super_1_sync() without that validation and index past dev_roles.
-
-Normalize an invalid descriptor number when the superblock is loaded. The
-normal rdev binding path will then assign a valid free descriptor number.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-A crafted v1 component advertises dev_number 65536 with a much smaller
-max_dev. Creating an array through the md sysfs interface binds that
-component without calling super_1_validate(). Updating its state then
-calls super_1_sync(), which writes through dev_roles[rdev->desc_nr].
-Loop-device and md sysfs setup require root in the initial namespace.
-
-The decoded trace is:
-
-  BUG: KASAN: slab-out-of-bounds in super_1_sync
-  Write of size 2
-  super_1_sync (drivers/md/md.c:2353)
-  md_update_sb (drivers/md/md.c:2522 drivers/md/md.c:2764
-                drivers/md/md.c:2940)
-  state_store (kernel/power/main.c:1052)
-  rdev_attr_store (drivers/md/md.c:3782)
-  kernfs_fop_write_iter (fs/kernfs/file.c:345)
-
-The reproducer was tested on v7.4-rc5. The patch was also rebased onto
-md commit c526b7cd32f7.
-
- drivers/md/md.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..172bc75fbff7 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -1903,6 +1903,9 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
- 		return -EINVAL;
- 
- 	rdev->desc_nr = le32_to_cpu(sb->dev_number);
-+	if (rdev->desc_nr < 0 ||
-+	    rdev->desc_nr >= le32_to_cpu(sb->max_dev))
-+		rdev->desc_nr = -1;
- 
- 	if (!rdev->bb_page) {
- 		rdev->bb_page = alloc_page(GFP_KERNEL);
--- 
-2.43.0
-
+On 03/12/2026 16:21, Nihal Kumar Gupta wrote:
+> Glymur has three CSI2 PHY connections: CSIPHY0, CSIPHY1 and CSIPHY4.
+> The binding documented CSIPHY4 as port@3 because the initial driver data
+> reused the X1E80100 CSIPHY table, where entry 3 maps to hardware PHY id 4.
+> 
+> Fix the current v7.4-rc ABI to use linear graph ports 0-2 by replacing
+> port@3 with port@2 for the third CSI2 PHY connection. The matching
+> Glymur driver data maps port@2 to hardware PHY id 4.
+> 
+> Fixes: 1e0c8f82d710 ("dt-bindings: media: qcom,glymur-camss: Add Glymur CAMSS")
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+> ---
+>   Documentation/devicetree/bindings/media/qcom,glymur-camss.yaml | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/qcom,glymur-camss.yaml b/Documentation/devicetree/bindings/media/qcom,glymur-camss.yaml
+> index a0b77edc212319fad69113f3d55ca24f184d4b23..18a38fc4f9025f6b927780f55ed4fab194091c02 100644
+> --- a/Documentation/devicetree/bindings/media/qcom,glymur-camss.yaml
+> +++ b/Documentation/devicetree/bindings/media/qcom,glymur-camss.yaml
+> @@ -109,7 +109,7 @@ properties:
+>         CSI input ports.
+>   
+>       patternProperties:
+> -      "^port@[0-3]$":
+> +      "^port@[0-2]$":
+>           $ref: /schemas/graph.yaml#/$defs/port-base
+>           unevaluatedProperties: false
+>   
+> @@ -288,8 +288,8 @@ examples:
+>                       };
+>                   };
+>   
+> -                port@3 {
+> -                    reg = <3>;
+> +                port@2 {
+> +                    reg = <2>;
+>                       camss_csiphy4_ep: endpoint {
+>                           data-lanes = <1 2 3 4>;
+>                           remote-endpoint = <&csiphy4_out>;
+> 
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
