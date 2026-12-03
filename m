@@ -1,49 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305353;
-	b=GEuPcjmEFV2togWPwmbbSEtpeGnJCYbs2EYBKNB9nVHipbxpHKzGLBxRfZ8zKowJEvJZ
-	 JqpNWGmDcxO4LMKSZwPEkCyM7x6S7y2mVcMmaLvXsBLh/JGwgB3JP0tjFlM3ZJ3BTMvXp
-	 0gFmzPgEMyzcLAE4q6wMK34l254rPLbELYQLsHuaLuuD4RLoH8H+ftagdNsNO+5W8wEbO
-	 1J63zcNZMIwhwj51hldUoKwoOVgFQcELRWC4+2oLjb63rR6jxvaKEC6kqgzNX3S2I4p5D
-	 go29SLk8QwL9sc2EQYs1mtT8ZY47xEfDjNlpoF/AM6nXssKoiI2xJFN6OsUAJO5EFLg==
+	t=1796305354;
+	b=oZRRlZzw7K+b0vTofWs1xfKtWSP7/fhKiXpDlX/f1si1E9ne/8lThcTjDEVgtt9tND2V
+	 5PFIkpMxwbwv1vFiL65nKHTwexziWDiQGmZ+Hb0WlYvOR8KzPvw33wl+y2MApdnbzeI7A
+	 OLM5wMHANO6ruMD838k7Nws1WCMMJ0guz4yx4fYsGPudEehVRoLJLZ7Sai90JABhdrK2x
+	 kWSZ0WY9/riddZjzYhHYuTyuQhl2UW1Gb+WPQHiCRGDzkmM+DMuQw3kLYJrib//ko2kS1
+	 dVMzCAlH8Sl6UtY29T1oT566/N3YAIGNPsE3ivPtbF+OW5VcTsY+AH8MkEkTWiuYUaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305353;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=Pm9BMt8IKPQ7U2Xbh6WNxfeAOfmdLucXIMa+Gdyqqfc=;
-	b=iFpJ7LtOLL4WjSmV7PIiaTa7Tpv4vI3cNCGz0jWkpu1TutucX8rwYa4T6/95gi2sgyW0
-	 GjEzwn+0iIaaW0UuxF8p61YBXRLxxbioj3E3Po6nJhyCahMGlaicTh8wy8y56V58wqBdb
-	 u+l9Cd2hvhCmvZ37GbbOIHWIGunlrq44Jc2+U9OpzizQZlGZCIossCeISDFW+KKF+j3xA
-	 SMyiALdXssj6w/b1lnxK0oaJMlR5n+FCpCdS/TMu3NvhPnW7zJvBoTZb4FSysuR6zUYM3
-	 /W32waX+dqJ6n7Llxv49f91nMAvKjruOxYndt0P6KsVfEcBqhV9wOvky+qUjolpVXFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305354;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=A3LGGJRRBgM3/v1iqLYgpzIWUvQJmw3YAA2IuLNJmQ4=;
+	b=3kjshG3bf4Xu+hoYDV+pcAxd0p0Pjyk+acxgLwCQR+Yank4Jkpc0CeN8P51TAccifx/W
+	 nWhM4NBjj7TKtW7fLzvXNe+V5CcEoBzHzAFFTT3aQYEDJbEQFwA2hC0lM0eaCjcouatdl
+	 JrRDJiLmZnZhdxQHmIgkzP9f1j9uBfJ1GjxZGqDhb9B7bxQ3W98yHlRm/cyhGL1x3/Tvw
+	 Uijo/3P7HvYi56O89nFY3hPH4dxGJ1dqELsskhhNThzG6il/9WvYX0gH5aM6a0k6SOwdX
+	 cCeqSClmvuGzevSE1yGlgRiQECfdgAoxrJx4gdO8Po1mhBdgfM394KsSRr/HQMFHXMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmVDXGTe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8351E606A33F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:42:33 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AwVieBW/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 703A0606A337;
+	Thu,  3 Dec 2026 13:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703A0606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmVDXGTe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD441F00896;
-	Thu,  3 Dec 2026 13:42:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305353;
-	bh=Pm9BMt8IKPQ7U2Xbh6WNxfeAOfmdLucXIMa+Gdyqqfc=;
-	h=From:Subject:Date:To:Cc;
-	b=nmVDXGTeAaoPrICqWotv2xDamKIeMoeUThXVUEEnTP36dadQtdCPOMxatr/bNQVcj
-	 u6N0greJVL2XJujSS9+XEcfbd3f99GWgn8PQJPs1vWpSKB0NWMmg348V6qX9qRnE55
-	 n8eIkYP4pdVp37ajy31Y5pii28E2c98IJaxoMl9uC3t5oNzRFGkQH4VNSYiAYs/S7V
-	 0ucVFzWm0Vg9SVO6fV7T7BL4TWXYz7WrJf2TzIAq8aDwRCPWSIQSLkOCBKMya67yGq
-	 7y+pMJpU98Iw15HtbmPjmpiGD3kgLdM3zlf4DFsv1cYOZS9IdahhO/RCplCenoYb5d
-	 k7dhbtbo1uzRg==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH v2 0/3] kmem_buckets entry point rework
-Date: Thu, 03 Dec 2026 14:42:17 +0100
-Message-Id: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AwVieBW/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3339B169E;
+	Thu,  3 Dec 2026 05:42:30 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 74B283F7D8;
+	Thu,  3 Dec 2026 05:42:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305353; bh=k5b7xBfxIE5R85KEnc+bbbM0ive8ZVW6Rfnpy2dPthg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=AwVieBW/2xZ4Ddg3zn4BF+q2cCnZBzPVsQS9jKzAM/8NOLhwxggn9DSCBbgH1lOGx
+	 nSkaqr8ClYpOjQDB3HqjXC+e8vCuvUUvecGNpaw+RpZojJ7jXB1OPJpf9JpHytJWOy
+	 FMNHJ7jGTOCfVZLBeBKLHiVTIfu+eZWYFldT28Kg=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Date: Thu, 03 Dec 2026 13:40:24 +0000
+Subject: [PATCH v8 19/22] ACPI: APEI: introduce GHES CPER helper
+ configuration
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,66 +58,153 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALlxEWsC/22NQQ6CMBBFr0K6dgxTtIgr72FYtDhCBVszRZSQ3
- l1Aly5f8v97kwjEloI4JpNgGmyw3s0gN4moGu1qAnuZWchUKkRU0N511/kKyPU8AtPLcws6RSU
- LlIU6GDFfH0xX+1615/LL4WluVPWLa1k0NvSex7U74LL7JeTuf2JASCHLDaoMtcrN/tQSO+q2n
- mtRxhg/k9Ed+8sAAAA=
-X-Change-ID: 20261116-kmalloc-entry-rework-a0162912968b
-To: Harry Yoo <harry@kernel.org>
-Cc: Chris Down <chris@chrisdown.name>, Kees Cook <kees@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-X-Mailer: b4 0.16.0
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4027;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=k5b7xBfxIE5R85KEnc+bbbM0ive8ZVW6Rfnpy2dPthg=;
+ b=Ylu/CSSsW5XoXBP89sXf72Gm6B8tm7qKr69fbG+71Aykab0wzfFsk5JsSLTgBQC94FmmTn1zc
+ b6hL36ayrWzB2qmMP6vpg1e9/Igrup8L6W0L3hPn3twmZR3CA3vEmRE
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-When pondering the boot-time slab hardening features patchset [1] it
-occured to me that the kmem_buckets handling could be redone in a way
-that there are no kmem_buckets pointers in kmalloc_node() and two more
-functions, and we can drop some of the tedious parameter declaring and
-passing macros (except those for randomizing tokens).
+Add a dedicated GHES_CPER_HELPERS Kconfig entry and route ghes_cper.o
+through it. Select the helper configuration from ACPI_APEI_GHES and update
+the public declarations to follow the new symbol.
 
-So instead add own entry points for kmem_buckets enabled allocations.
+This prepares the helper implementation to be selected by firmware-first
+providers that do not build the ACPI GHES driver.
 
-The first patch is a preparatory cleanup. In v1 it also attempted to
-make the new entry points cheaper (in terms of binary size) by making a
-bet that one extra call in the allocation fastpath is better than many
-functions inlining the same code.
-
-Since it was however visible as 10% slowdown in the proposed slab kunit
-benchmark [2], in v2 the new intermediate function is also inlined. It
-still removes some duplicated code) and we pay the binary size of the
-new entry points (about 1k each). In the last patch we however save
-passing an unnecessary bucket parameter in all the kmalloc_node()
-callers.
-
-With v2, the benchmark [2] shows no difference in performance.
-
-If this is accepted, [1] should be rebased on it as it makes the
-slab_buckets boot-time handling really straightforward. In fact
-CONFIG_SLAB_BUCKETS could be repurposed to only control the default
-behavior, while the code is always compiled in.
-
-[1] https://lore.kernel.org/all/cover.1794506262.git.chris@chrisdown.name/
-[2] https://lore.kernel.org/all/20261129212551.1812084-3-rientjes@google.com/
-
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
-Changes in v2:
-- Make sure token parameter is passed to the new entry points (Harry).
-- Inline ___do_kmalloc_node() as explained above.
-- Link to v1: https://patch.msgid.link/20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org
+ drivers/Makefile           |  1 +
+ drivers/acpi/Kconfig       |  4 ++++
+ drivers/acpi/apei/Kconfig  |  1 +
+ drivers/acpi/apei/Makefile |  2 +-
+ include/acpi/ghes.h        | 10 ++++++----
+ include/cxl/event.h        |  2 +-
+ 6 files changed, 14 insertions(+), 6 deletions(-)
 
----
-Vlastimil Babka (SUSE) (3):
-      mm/slab: add ___do_kmalloc_node() to deduplicate code
-      mm/slab: add own entry points for kmem_buckets_alloc() family
-      mm/slab: drop BUCKET_PARAMS and KMALLOC_PARAMS macros
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 0841ea851847..27a664cb45ea 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -31,6 +31,7 @@ obj-y				+= idle/
+ obj-y				+= char/ipmi/
+ 
+ obj-$(CONFIG_ACPI)		+= acpi/
++obj-$(CONFIG_GHES_CPER_HELPERS)	+= acpi/apei/ghes_cper.o
+ 
+ # PnP must come after ACPI since it will eventually need to check if acpi
+ # was used and do nothing if so
+diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
+index fa3eb52b22cd..3cec674cf788 100644
+--- a/drivers/acpi/Kconfig
++++ b/drivers/acpi/Kconfig
+@@ -6,6 +6,10 @@
+ config ARCH_SUPPORTS_ACPI
+ 	bool
+ 
++config GHES_CPER_HELPERS
++	bool
++	select UEFI_CPER
++
+ menuconfig ACPI
+ 	bool "ACPI (Advanced Configuration and Power Interface) Support"
+ 	depends on ARCH_SUPPORTS_ACPI
+diff --git a/drivers/acpi/apei/Kconfig b/drivers/acpi/apei/Kconfig
+index 428458c623f0..ddb62638eb02 100644
+--- a/drivers/acpi/apei/Kconfig
++++ b/drivers/acpi/apei/Kconfig
+@@ -21,6 +21,7 @@ config ACPI_APEI_GHES
+ 	bool "APEI Generic Hardware Error Source"
+ 	depends on ACPI_APEI
+ 	select ACPI_HED
++	select GHES_CPER_HELPERS
+ 	select IRQ_WORK
+ 	select GENERIC_ALLOCATOR
+ 	select ARM_SDE_INTERFACE if ARM64
+diff --git a/drivers/acpi/apei/Makefile b/drivers/acpi/apei/Makefile
+index f57f3b009d8e..66588d6be56f 100644
+--- a/drivers/acpi/apei/Makefile
++++ b/drivers/acpi/apei/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_ACPI_APEI)		+= apei.o
+-obj-$(CONFIG_ACPI_APEI_GHES)	+= ghes.o ghes_cper.o
++obj-$(CONFIG_ACPI_APEI_GHES)	+= ghes.o
+ # clang versions prior to 18 may blow out the stack with KASAN
+ ifeq ($(CONFIG_COMPILE_TEST)_$(CONFIG_CC_IS_CLANG)_$(call clang-min-version, 180000),y_y_)
+ KASAN_SANITIZE_ghes.o := n
+diff --git a/include/acpi/ghes.h b/include/acpi/ghes.h
+index 56274dbe3bff..9b28a417d94d 100644
+--- a/include/acpi/ghes.h
++++ b/include/acpi/ghes.h
+@@ -85,18 +85,20 @@ int devm_ghes_register_vendor_record_notifier(struct device *dev,
+ 
+ struct list_head *ghes_get_devices(void);
+ 
+-void ghes_estatus_pool_region_free(unsigned long addr, u32 size);
+-
+ struct cxl_cper_sec_prot_err;
+ void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
+ 			    int severity, u32 len);
+ #else
+ static inline struct list_head *ghes_get_devices(void) { return NULL; }
+-
+-static inline void ghes_estatus_pool_region_free(unsigned long addr, u32 size) { return; }
+ #endif
+ 
++#ifdef CONFIG_GHES_CPER_HELPERS
+ int ghes_estatus_pool_init(unsigned int num_ghes);
++void ghes_estatus_pool_region_free(unsigned long addr, u32 size);
++#else
++static inline int ghes_estatus_pool_init(unsigned int num_ghes) { return -ENODEV; }
++static inline void ghes_estatus_pool_region_free(unsigned long addr, u32 size) { }
++#endif
+ 
+ static inline int acpi_hest_get_version(struct acpi_hest_generic_data *gdata)
+ {
+diff --git a/include/cxl/event.h b/include/cxl/event.h
+index a9f5c2381cc9..91fb76d052b5 100644
+--- a/include/cxl/event.h
++++ b/include/cxl/event.h
+@@ -285,7 +285,7 @@ struct cxl_cper_prot_err_work_data {
+ 	int severity;
+ };
+ 
+-#ifdef CONFIG_ACPI_APEI_GHES
++#ifdef CONFIG_GHES_CPER_HELPERS
+ int cxl_cper_register_work(struct work_struct *work);
+ void cxl_cper_unregister_work(struct work_struct *work);
+ int cxl_cper_kfifo_get(struct cxl_cper_work_data *wd);
 
- include/linux/slab.h |  64 ++++++++++------------
- mm/slub.c            | 149 +++++++++++++++++++++++++++++++++++----------------
- 2 files changed, 133 insertions(+), 80 deletions(-)
----
-base-commit: bc8dbe6c5b86e3e6331f589166afb7d310b604d2
-change-id: 20261116-kmalloc-entry-rework-a0162912968b
+-- 
+2.43.0
 
