@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321226;
-	b=bY4MlWvpjq5g0lmzdBr2DyolZj+LMX0DO2bSa5GjdCimi6RR85cnRVlvOr4D01d6Tdvi
-	 Vvc5g/CNGqM/8qjHlcVfCR5PEdvx3qcP7ysExIC4VVLTKR2wDk3eyftNkRQYwxbtkBPIX
-	 eYnoSYOJdZlgbEcIAXTjIxCLciiF+hVNOVhKEFB6Anw8FrgYy+76DBcTFJo5NNE6uqx5X
-	 DbeCPQBy+gHlTtQ+HxTisR04vHHHLasHC4VdzhSZyYaR7No1nxN+wYEV5Cyn9npMNFcx2
-	 5poFwQQ8ehBSFNYeKLoD2ykfONJKAA130AN6tnEgAaq5wz06rU7zij6nq3CkZOhJrfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321226;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4iEdJi+ShPVbN4H4Hx3b/Y7SEda0eF31Y6awWUgv0AU=;
-	b=CT9Hi06Wf2FyEHUlDBRwZ1G/BY8LsikU/I8rotaSkFj7iFhrit+85cNa2zE8NMCDQPRb
-	 5q4OjOtlihboCjxkOERBd5fryXMjyFFz9DceeijEXl5SIawTQBTzyCQvFo3N7hfKMiZAY
-	 L5L8dk+m3d6JR6CDZ+RhxVpItntyMsa8UewaaEVu43frcG4TVcxvyTnQAfUsXLPwD+LQh
-	 y5/G45kNREq/qHZJKhyef8Th9p3lNr3i+c0L2xV5VOjQO7Idih+CydFHOJLt6o/6nxXc7
-	 FCrSD81hcbFCTb0eJ0RVdU6bqp8ZGP6Uq4Vn+vNcayKfojgltpyGkORPbNqtHjRlR8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSlfuSMZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796321239;
+	b=QhqBA1aG4L3T9iG9s64fggWHKeGpq3ktgeEsXNweeArJ8o/0GrAOp9/lhOsPqvYdiOjx
+	 FAgs1Ba5ZFSV8wZxYeNq4cu8CPMZIGnbRQ/RsU/mbKtdtkuyurP+2fxnagx7L2IsBjpnl
+	 fKhaozFCTgI76bro8JPsU2a+m9YwMNBsTVP9FihbhlLFWGraxstrCcZA3iqwzglx+veIm
+	 NDU6qBkzdB5nqVhiOVctiNj89RLDhjfoM9YZ34/N3o/RovJZYo0aStocXLcV23dpxuZdr
+	 Z0nUoZOI70frGahV3qw3+RG4SGyodjxpga+Q1oQRgAm6UME9UVU9bHQCUFpkfyjfR8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321239;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
+	 X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=Fkk4/kq+/4cVPBpGUr1xAGacHTQWA+utvc5482NkPUU=;
+	b=rGLW1lkInzKjK5kGYQrFd1IBB8i3J6oFKZC/3FQRnkwqvTSxMgkNkPIxXn6kMKPdi8cG
+	 wpXZ8CcLfMuNEjfrzzGxfaKbJRXEjbBmh/bcc1qgq7x05BX6ZjjxsJsfWSk3/+6bpkRQy
+	 qGFcAWLfM4IozkfahqRFAEd11M1UswsmQsivTDXZ1JC7p3NYf1GSStB0pwGftgspIJrI8
+	 sQCh8qqx7ObwaCyVp4sIgr1oectDmTGVU9F/o4N1wChface/3s+VgHh1He2lf05bySqRL
+	 /W7kHKuJkLoQYR8duLZ69svrMnKOqNokhoQTX5gCXDvbAedy0JRuPJ1tPxImq7T0ZBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ziyao.cc;
+	spf=pass smtp.mailfrom=ziyao.cc;
+	dkim=pass header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=Jd9zs002;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF99606A32C;
-	Thu,  3 Dec 2026 18:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D537606A322;
+	Thu,  3 Dec 2026 18:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D537606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ziyao.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziyao.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSlfuSMZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C5111F00893;
-	Thu,  3 Dec 2026 18:07:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321225;
-	bh=4iEdJi+ShPVbN4H4Hx3b/Y7SEda0eF31Y6awWUgv0AU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RSlfuSMZMehAU6uT9BkETGmx0QW6+ad/dllZdxCY589u6yK0y7YPNrYrvAcTOfhs4
-	 pCLsBu1BfXWdM4Whq7rQYp9PaOOvS3pv0CrSzRbDWNTVFXbQckR2v7k5JDwZ0egjOc
-	 Qzx8xgUppBNKqj4NKAn3HZAze90PbScPX2N+TdVdHcnm/W+9CkH7lYDMqvp3gtLxuF
-	 TcUeZ+Gzq9p2m96i/gK8XBlsJI2PbbNl0icO3OFM7S5wL3xayivMiB9Sq/7lyKY78S
-	 Gymn2Yn2KB0fGZ4Zy8xwNK3C7wdkFLlRag1t2sekS45pVR5MIvP8zkFHTwgxvjHMWn
-	 80vJBKwb6GtHQ==
-Message-ID: <sashiko-outbox-248338@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 38/39] selftests/sched: Test PI against hotplug and
- rebuilds in deadline_bw_test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ceab3fa46a86f65e713bb4f465dfd302910f82ab.1796296314.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <ceab3fa46a86f65e713bb4f465dfd302910f82ab.1796296314.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:07:05 +0000
+	dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=Jd9zs002
+ARC-Seal: i=1; a=rsa-sha256; t=1796321217; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=HtTwkm2VshOhkchPkdAfvqr1+cgehzY4nHpWhfyV4uJxQhB9vnAvSaxnICvbLl79pssKM4KvoIyEG+XgS/riF0GI1rusqJx7rCJzC56M7l0nMV0IV1i67TpYfquhLvVEnyWM5Tq7D7X77CxFnh/X21iXHlRFG1BnB1jrG7CdfjA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796321217; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Fkk4/kq+/4cVPBpGUr1xAGacHTQWA+utvc5482NkPUU=; 
+	b=Ag2nvOpprlIqW5q4Ii9x9bV3pD0G1/IaROg1koT8xtv1BBhsbBUf3pyQTaxULLW40yeFrLIRERYBIRT2bxtso53mzC853fSUEOUUdbNsAiyFKppd68bpkAYB1QOhfMdvEdAKMICkx1FIGTL934tBjbZ9suTzEF/kOnd5WltmAVM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=ziyao.cc;
+	spf=pass  smtp.mailfrom=me@ziyao.cc;
+	dmarc=pass header.from=<me@ziyao.cc>
+DKIM-Signature: a=rsa-sha256; b=Jd9zs002xgfpJwEf5jumlbl74tVl6jb3zLlHunNTRQGqKQYP68RTgvFjGdSAnqN2794KevUHCrzqbfdkOsNAykuj98C/O94xRoB2VNG/01aY1kFw3xaSfei3X7CaPrxP9qqFmOx2oNaci2d7it6V8s7j6EB2AofiRqeZrRd2T8U=; c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1; bh=Fkk4/kq+/4cVPBpGUr1xAGacHTQWA+utvc5482NkPUU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796321214275302.97167418094966;
+	Thu, 3 Dec 2026 10:06:54 -0800 (PST)
+Date: Thu, 3 Dec 2026 18:06:44 +0000
+From: Yao Zi <me@ziyao.cc>
+To: Icenowy Zheng <uwu@icenowy.me>, Rob Herring <robh@kernel.org>,
+	Jerome Brunet <jbrunet@baylibre.com>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney	 <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski	 <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen Wang	 <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, sophgo@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+Message-ID: <axGvtPcYNBXVHOtK@pie>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+ <179579169278.2788166.8963233310700352675.b4-review@b4>
+ <20261202145034.GA768275-robh@kernel.org>
+ <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,225 +78,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.294.99
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] selftests/sched: untracked continue in
-  pi_deboost_during_rebuild() loop
-- [Low] selftests/sched: race_w() publishes rs->w_tid before
-  set_deadline()
-- [Low] selftests/sched: unbounded dmax can pass 0-lag time in
-  deadline_bw_test
-- [Low] selftests/sched: pi_deboost_during_rebuild() fails instead of
-  skipping
-- [Low] selftests/sched: dmax calibrated before deadline tasks in
-  deadline_bw_test
-- [Low] selftests/sched: missing w_done check in
-  pi_deboost_during_rebuild()
-- [Low] selftests/sched: heavy sched/debug polling in
-  pi_deboost_during_rebuild()
---
+On Thu, Dec 03, 2026 at 12:29:33AM +0800, Icenowy Zheng wrote:
+> 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
+> > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > > flash for its own image and EFI variables. Both sit behind clock gates
+> > > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
+> > > > 
+> > > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > > and keep them enabled.
+> > > > 
+> > > > qcom, the only current user of protected-clocks, does not register such
+> > > > clocks at all. That would break the I2C controllers Linux uses, as the
+> > > > DesignWare driver needs the clock rate, so here they stay registered and
+> > > > are only kept on. I'm not sure this fits the intended use; suggestions
+> > > > welcome.
+> > > > 
+> > > > Tested on Milk-V Pioneer.
+> > > > 
+> > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > > ---
+> > > > Changes in v2:
+> > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > > >   (Krzysztof)
+> > > 
+> > > Hey Krzysztof,
+> > > 
+> > > Using protected-clocks in the way proposed in this series would give it a different
+> > > behavior/meaning compared to what introduced it in Qcom:
+> > > 
+> > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
+> > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
+> > >   reference won’t turn off the hardware gate.
+> > > 
+> > > Having different meaning for the same property is not ideal, is it ?
+> > > Eventually that might be something we could fold into the framework, but that can only
+> > > happen if the meaning is consistent.
+> 
+> Well in fact the purpose isn't the same on QCOM and SG2042 here:
+> 
+> - On Qualcomm platforms, all resources specified as "protected" in DT is
+> really protected by the TEE. If Linux even dare to touch these resources,
+> the TEE will consider this as tamper of TEE security and hang the system,
+> so these resources should never be touched by Linux.
+> - On SG2042, there's no security enforcement on these resources, and Linux
+> has the permission to access them. However this will render some part of
+> the EFI runtime service unavailable, so for the sake of EFI runtime service
+> availability these resources need to be kept on by Linux.
+> 
+> These two behaviors are not possible to be unified, although the latter
+> isn't restricted to SG2042 and is common on EFI-booted embedded systems.
+> 
+> Maybe a new name (instead of protected-*) could be chosen for the latter
+> behavior. Considering it would behaves like the `assigned-clock*` family
+> when in the clock framework, maybe something like `assigned-clock-on = <0>
+> /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+> */;` ?
 
-commit 422a087312079e778dce123e41c2cb32e6f07e4b
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+If we are introducing a property to protect clocks used by firmware,
+it should probably protect all its states from changing, e.g., rate.
 
-selftests/sched: Test PI against hotplug and rebuilds in deadline_bw_test
+The firmware might expect a specific rate for the clock, and if its rate
+is changed by requests to sibling clocks sharing the same parent, the
+firmware wouldn't be able to restore the expected state without racing
+with the kernel.
 
-This commit adds two priority-inheritance test cases to deadline_bw_test:
-pi_departed_offline_boost and pi_deboost_during_rebuild.
+assigned-clock-rates/parents aren't a solution here, since they're only
+initial settings and not exclusive.
 
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index 58ec444cf1bbf..90f2f19bfb72b 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> Thanks,
+> Icenowy
 
-[ ... ]
+[...]
 
-> @@ -12504,6 +12663,322 @@ static int affinity_vs_setattr(void)
+-- 
+Thanks,
+Yao Zi
 
-[ ... ]
-
-> +static void *race_w(void *arg)
-> +{
-> +	int i =3D 0;
-> +
-> +	rs->w_tid =3D gettid_();
-> +	if (set_deadline(0, RACE_W_RUNTIME, RACE_W_PERIOD)) {
-> +		set_flag(&rs->w_err, -1);
-> +		return arg;
-> +	}
-
-[Severity: Low]
-Can publishing rs->w_tid before set_deadline() race with the parent's
-startup check in pi_deboost_during_rebuild()?
-
-parent                              W (race_w)
-                                    rs->w_tid =3D gettid_()
-wait_for(..., rs->w_tid && ...)
-  sees rs->w_tid !=3D 0, w_err =3D=3D 0
-                                    set_deadline(...) fails
-                                      set_flag(&rs->w_err, -1)
-                                      return arg
-sleep_ns(100ms)
-base =3D total_bw_of(...) - bw_w  <-- W was never admitted
-
-Because rs->w_tid is visible before set_deadline() finishes, the parent can
-pass its startup wait with rs->w_err =3D=3D 0, compute a corrupted base, and
-fail later in round 1 instead of catching the startup failure.  Even when
-set_deadline() succeeds, a delay past the 100ms sleep leaves base off by
--bw_w.  Moving rs->w_tid =3D gettid_() after the set_deadline() check closes
-both races.
-
-[ ... ]
-
-> +		if (enter(cg, getpid()) || pthread_mutexattr_init(&a) ||
-> +		    pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT) ||
-> +		    pthread_mutex_init(&race_m, &a) || pthread_mutex_lock(&race_m) ||
-> +		    pthread_create(&w, NULL, race_w, NULL)) {
-> +			set_flag(&rs->w_err, -1);
-> +			_exit(1);
-> +		}
-
-[Severity: Low]
-Should missing PTHREAD_PRIO_INHERIT support skip the test instead of
-failing it?
-
-Other PI cases in deadline_bw_test.c (such as pi_init() callers and
-shm_lock_init()) return KSFT_SKIP when PI mutex setup fails, whereas here
-rs->w_err =3D -1 jumps to out: with ret left at KSFT_FAIL.  Distinguishing
-PI mutex initialization failure from other setup errors would keep this
-case consistent with kselftest policy on kernels without CONFIG_FUTEX_PI
-or C libraries without PI mutex support.
-
-[ ... ]
-
-> +	/* The longest of 8 writes to Q sets the range of the timeouts. */
-> +	for (i =3D 0; i < 8; i++) {
-> +		uint64_t t =3D now_ns();
-> +
-> +		if (toggle_q(&q_root)) {
-> +			ksft_print_msg("Q cannot change between root and member\n");
-> +			ret =3D KSFT_SKIP;
-> +			goto out;
-> +		}
-> +		d =3D now_ns() - t;
-> +		if (d > dmax)
-> +			dmax =3D d;
-> +	}
-
-[Severity: Low]
-Does calibrating dmax before starting race_t(cg_r) miss the 1000-thread
-tasklist walk?
-
-When no SCHED_DEADLINE task exists yet, dl_nr_bw_tasks is 0 and
-dl_rebuild_rd_accounting() returns early before walking
-for_each_process_thread().  During the actual rounds, W and T are deadline
-tasks, so the walk runs at the end of partition_sched_domains_locked() and
-can fall past the 1.2 * dmax lead window, reducing race coverage.  Running
-the 8 calibration writes after race_t(cg_r) starts W would measure the full
-rebuild duration.
-
-[ ... ]
-
-> +		if (wait_for_step(100, 100 * NSEC_PER_USEC, proc_state_of(rs->t_tid) =
-=3D=3D 'S'))
-> +			continue;
-
-[Severity: Medium]
-Can this continue allow pi_deboost_during_rebuild() to report KSFT_PASS
-after executing zero rounds?
-
-If runtime overhead exceeds the 2ms margin left after spin_ns(), T gets
-throttled in state 'R' for ~180ms, exceeding the 100ms wait on every
-iteration until the 25-second loop ends and unconditionally sets
-ret =3D KSFT_PASS.  Tracking completed rounds and failing or skipping when
-none complete would prevent a silent pass.
-
-Also, jumping to continue skips set_other(rs->t_tid), so T stays in
-SCHED_DEADLINE with identical parameters and the next round's
-set_deadline() hits the no-op path in __sched_setscheduler() instead of
-starting a fresh period.
-
-> +		/* Leave W 20ms to block, then time out within the write. */
-> +		lead =3D (int64_t)((double)rand() / RAND_MAX * 1.2 * dmax);
-> +		abs =3D realtime_ns() + 20 * NSEC_PER_MSEC + dmax;
-> +		rs->w_abs =3D abs;
-> +		set_flag(&rs->w_go, i);
-> +		if (wait_for_step(100, 100 * NSEC_PER_USEC, rs->w_blocked =3D=3D i) ||
-> +		    wait_for_step(100, 100 * NSEC_PER_USEC, proc_state_of(rs->w_tid) =
-=3D=3D 'S')) {
-> +			ksft_print_msg("round %d: W did not block\n", i);
-> +			goto out;
-> +		}
-> +		if (set_other(rs->t_tid)) {
-> +			ksft_print_msg("round %d: T cannot leave SCHED_DEADLINE\n", i);
-> +			goto out;
-> +		}
-> +		if (prio_of(rs->t_tid) !=3D DL_TASK_PRIO) {
-> +			ksft_print_msg("round %d: W does not boost T\n", i);
-> +			goto out;
-> +		}
-
-[Severity: Low]
-Can an early timeout of W trigger a spurious "W does not boost T" failure?
-
-parent                              W (race_w)
-abs =3D realtime_ns() + 20ms + dmax
-set_flag(&rs->w_go, i)
-                                    rs->w_blocked =3D i
-                                    pthread_mutex_timedlock(&race_m, &ts)
-(delayed > 20ms + dmax)               times out, deboosts T
-                                    set_flag(&rs->w_done, i)
-                                    wait_change(&rs->w_go, i)  (state 'S')
-proc_state_of(rs->w_tid) =3D=3D 'S'
-set_other(rs->t_tid)
-prio_of(rs->t_tid) !=3D DL_TASK_PRIO  <-- spurious KSFT_FAIL
-
-Because wait_change() also sleeps in state 'S', the parent cannot tell
-whether W is still blocked on race_m or has already timed out and
-deboosted T.  Checking rs->w_done =3D=3D i before treating the prio check a=
-s a
-kernel PI failure would distinguish an early timeout from a boost bug.
-
-[ ... ]
-
-> +		tb =3D total_bw_of(cpu[0]);
-> +		if (tb !=3D base + bw_w + bw_t) {
-> +			ksft_print_msg("round %d: total_bw of R %lld, %lld expected%s\n",
-> +				       i, tb, base + bw_w + bw_t,
-> +				       tb =3D=3D base + bw_w ? ": T is missing" : "");
-
-[Severity: Low]
-Can an uncapped dmax push this total_bw_of(cpu[0]) read past T's 0-lag
-time and cause a false failure?
-
-T's 0-lag time is at most ~162ms after it sleeps, while when lead is near
-0, toggle_q() finishes roughly 20ms + 2 * dmax after T slept.  On slower,
-virtualized, or debug kernels where dmax is ~70ms or more (or a single
-rebuild stalls), T's inactive timer can legitimately release bw_t before
-this read runs.  Bounding dmax or checking elapsed time since T slept, as
-pi_departed_offline_boost() does, would avoid false KSFT_FAIL results.
-
-[ ... ]
-
-> +		/* Past the 0-lag time of T: R counts W only. */
-> +		if (wait_for_step(1000, 5 * NSEC_PER_MSEC, total_bw_of(cpu[0]) =3D=3D =
-base + bw_w)) {
-
-[Severity: Low]
-Will polling total_bw_of(cpu[0]) every 5ms scale poorly on large SMP
-systems?
-
-Partition R is placed on top_cpu(4) and top_cpu(3), so each call to
-total_bw_of(cpu[0]) streams /sys/kernel/debug/sched/debug across nearly
-every online CPU, and print_rq() walks all threads (including the 1000
-filler threads) under rcu_read_lock() for each CPU printed.  Polling every
-5ms across T's ~100-130ms 0-lag wait cuts into round throughput and makes
-the earlier total_bw_of(cpu[0]) read more likely to overrun the 0-lag
-window; placing R on low-numbered CPUs or sleeping toward the 0-lag time
-before polling would reduce that overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D38
+Meow-mrrp-mrow, I'm a cat.
