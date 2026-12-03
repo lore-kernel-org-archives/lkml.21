@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291736;
-	b=1clyXIHdVjkqTXlHjEBfMToAO69nZPrCAsirK4W4fvEQfwr1Gx0fc0f3rzwqv5soIBAx
-	 2yKNEyV/I+NqbkaiZGWiPuA79XGNYRhMpOD3UYNlhX5Cp7gpLauY81L6MpI4/4qWPL0qF
-	 5SJ9XpBg3rueIH/l+bLEEJFxYrQvCdDLroUr6IQfvLKs+WY4+8LzGqCliZadYU2H+tUpk
-	 S7Pt/YjCoD7HotzKr85sAYs3RiqNoe98I0XGUq3FG2NU6GhkvFMCvQXeMufkjs/iHhG99
-	 x1mHby1C1V/90iCflpzXYAVGW28bRMwA4myPKaAUNKeQS8IYp0VUzueAitZPx74jaxg==
+	t=1796291753;
+	b=jWOU43cgLHNDlGry90IGtTP7fxwfMMJ0h0Y2VaD1wYRE1AJdkbnv4gQzb4YkjCUWTSoM
+	 lqe1Zlro0HnlGDAQHwQO9B1rcLRw9jmCJFzr5+X/YOlCAs3wxV/Q/5WomlcH1r6qWV79y
+	 yk9MT/GFCsmgTUuW/HWgbCrjKCeVt+NC2vf9TeEp1AsUX96qbEDd6UGyjxKVim0LI+iHJ
+	 x8JnkiL4e+fbo/cKVUt6I6+gKy9hnumhutOYRD4dbbIe5ebmeb/1aZmE2Bubi2usQ/5za
+	 j3Y65RJJOwfW/tm314gL3riGD6oe9rDBXhwQmjhHtzuFxoC+DTsAtIR8PbXPN7nlhsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291736;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+2OS/zmq/phT08xeIno6p+ydcbdlph6hTREhq6U3+XU=;
-	b=X91HhgYPxnyERlOsWhAD1b3xf40J/1DdhseYC0RKcemzdJah1escnPRBppUK8S6SeD3c
-	 VOGsrVJEcNTAYp7Z+AdBazyeBfqPFV0X1gvRbL/zH2thf3Pzs0oyeeT6ypBkCEEmO/3Mj
-	 LAmu5sILmaDPafKnPcyDNCIAJDOoxGaMxAMSzBtHYudPgBslgmoLwr564jewKjPlGTxId
-	 sKSctYkLbLmjneANKiQJ3iO2K0OhLGSVFJ6DF/5csNHDLArC8XLJ7ArpOZmLy+g7p8mQf
-	 mojbpv3qJDvtSQHVjg7XCuzitqFrymaMHU+4LZnjaH4CJG3JaOwJ4PMkuW2o89f+q1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291753;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7S7tjXZPSP7NRlGak6elqregkz8cr1qJkoi4/Ls5pJo=;
+	b=rfiz0LDiYDUWCZwhaeWOtGy2JR7ADSKP/bmwFJBHtfr1GdXSSEOtq2zh2ubBJnElGMyx
+	 1Ngi/157bvS7BCoDLt5Gt1jSOww40ifdyVK8IwIPioiVEu8LZjjQJlBG8Abw2Kx8j8N4Q
+	 gWtxWKbnMisP12VTfChZvU27FyR95+eVWY5T1sq8rIJoAGgsCD1tDTdaKWTynr5IfW348
+	 jAgMXfSKMkviDUdhhE+ly6Y9qgnPaf8n+e4M9Wiu+1GuQtJxUhFGNkakIQd23nGzdKq5g
+	 FCLwfPehQIXWX04xLOFMedQglcO4kMKvKlFvd8kwCRliQEtOLl/riq1BJrrO0xPCdWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZXOAtJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ouHog2lb;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FB0606A322;
-	Thu,  3 Dec 2026 09:55:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F4E606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:55:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F4E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZXOAtJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D111F000C1;
-	Thu,  3 Dec 2026 09:55:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291736;
-	bh=+2OS/zmq/phT08xeIno6p+ydcbdlph6hTREhq6U3+XU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TPZXOAtJoS5m2RXZ8CcgKaeUXexTibYqqmOxIa/IN9BaI13jvbmxy7ge5kKftQ3lz
-	 OgLnK3qKrVdSkt/68OA+gFx2XX6mAUQ1y8QzuJ1vqvSgaxVy0umGQf1q/h1F+7CJAN
-	 Bs1nq40UV/asE9qDsaDW/lOFdVD3jy9/SWlZ3JYHj6gmze876i0WyoYci3mhZuQ3C2
-	 1CHKn1MUhthz2hC2ImX+hSt3WkILX5RKGrnTao7fiAk4iuclagr7zay8sPK2Q36lCa
-	 BGvrTqyyR0wRuOK7r2KopZFJW+t9csSvRsW2Y4iAUwWc7HjFl6BZtLg5XtJEfESS2E
-	 d9eFdfK0HtIXw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZ3XJ-0000000511E-3Wm2;
-	Thu, 03 Dec 2026 10:55:33 +0100
-Date: Thu, 3 Dec 2026 10:55:33 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of
- class and bus_type name
-Message-ID: <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
-References: <20261130225340.96859-1-irogers@google.com>
- <20261130225340.96859-2-irogers@google.com>
- <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
- <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ouHog2lb
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2227580f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:55:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796291751; x=1796896551; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7S7tjXZPSP7NRlGak6elqregkz8cr1qJkoi4/Ls5pJo=;
+        b=ouHog2lbXJYRXIcUv2prirNWkJMLYN7T/Ydb67cq/6YQndAr1pQMZ0zCrwC9zZm1x+
+         YW7w6t6TikOvkkUtR8SSVVLvK35tadKSVnx5ck6p+EKRFcto25Q70YmYcIOW/xaQpcI0
+         hLHI+pcObpn+U9IsCZSp8NoG6k+wLvWIw+0UhRcRfKOs6rujb4uH8CHWGGgMBO4P/b93
+         x1hzc0K5ZAm7CJlH8VtQTK9FOeN/LPBz2jez7FUt2vvRpQ4xjajg171SlH1QO0dPpe/S
+         5F0pD+raa1frlTT28qQXseSZ7yc+zmlW+4Ief8gPTGmhKE6+fnSoqS9M4DwWuvouR3PB
+         5HOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291751; x=1796896551;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7S7tjXZPSP7NRlGak6elqregkz8cr1qJkoi4/Ls5pJo=;
+        b=XQ5kUjyvq9MXYXusa+yffJz5m8oM7HCR1EtUIi1K0F149i2aZ/qI7Mn9vzCe8OQV/n
+         PJM3ShjaarihraxUW1Fc/yJXHZP/USqBp/z8tHYcRxFxuGEhWu9olvDhcR2fRTbl+3Re
+         JitDyf7F/eIwzWUL/XuhIL3h7w/ilEOKMKaNPCIz9iCNA2Rqgj7sC99ccOsOybMPQ7SM
+         x3Kqf13LT+7YjRLYAfs7XSLolLUvzKEj4H5sCXWGdQyaGS/PmY38MM5eRpfVgMohzcCa
+         lXkS4S0SQAJSVc0cobxJ/dYTaWC+Id4skzrkG8fhxdkCJvcMtaoxlG2mTQcT5DgJAMvm
+         y4uw==
+X-Forwarded-Encrypted: i=1; AL+hErFScjCstsBdNtqTFSHORUTfQn5wWGXe9Yin9/IZ8W3SVuo464U6moLdm5LaDjI25mgM1bMkHgZN2Febbik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LmubOK/WiW/rhmwql79YJrPpQt7fW9asHdHk0YPuNsr7poeuD
+	LP35ooYBs4i2bhzKg/I+0rXmw+w4/J4fdacx64D/FnfRpJENq874BIDXI2RosGcyGJ0=
+X-Gm-Gg: AZFdTZfm0MIeyb1DWv15yO8ku9ZPv2lVFMIxzRBYGQqCJUP2j2/UbLPhrVmEGY+AB78
+	XUSaxfsfMK69qQ6Ps75U81t9Rmzmxj7hjqr6IaFB7uEJXfltpYAaoHY4ynKALVEoxHF7ujLA6Lo
+	NAqShkabZRVlO0RhZTRMFkiE8MwBUKoxuPtZg4Bo6/XFyTW92Qx0d8RmtLi7S4gQF5WAxGOWlPi
+	VyypRxsHl2tNfAynX/XP51gnCuPk46jWKyz4i+K2zEGB8ae/aCYEDZhY0hU4t2h0fC3bKxGR6pK
+	wN64kMbZEgSxY+TG62pR84If7JQScpB8yzrE9Myxm1+SOOquQCsB/y9hG7TH20Iv8P5AHBiRXbR
+	/VcOaZM67IsUTD/WMJIctr31u/R9M9C6ydXDhsiOVvOTGAbo7oPOBy02O1Td8ZBjCDpUQ80Er+W
+	fbNM6OEXNm6kCRWpX9ozv29BDMQ0k47S93Uxd4kSUG5Wvk8k/CX13OwqpA7BQZUPEn1LXN4S1f0
+	lmnWwSva4CDNys/Rh70SYWu1XvQnJFz+x/H4wic1tBo3kqlRiA7L+5+TElQPxJu254OzF7pP59u
+	xIfFgaS6ZPOdutxMbcLxfheTUwJjt0H/DzKNpPE=
+X-Received: by 2002:a05:6000:220a:b0:4a2:edb3:5d45 with SMTP id ffacd0b85a97d-4abb4b84c8amr81099475f8f.41.1796291750816;
+        Thu, 03 Dec 2026 01:55:50 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm84856908f8f.58.2026.12.03.01.55.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:55:50 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:55:46 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axE8PdRhtkdYjn4B@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261202201130.GA1083313@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,73 +108,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
+In-Reply-To: <20261202201130.GA1083313@nvidia.com>
 
-On Tue, Dec 01, 2026 at 08:36:26AM -0800, Ian Rogers wrote:
-> On Tue, Dec 1, 2026 at 12:26 AM Johan Hovold <johan@kernel.org> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
-> > > class_register() and bus_register() pass .name to kobject_set_name() to
-> > > register the subsystem kset in sysfs, which fails with -ENOMEM if .name
-> > > is NULL.
-> > >
-> > > Annotate .name on struct class and struct bus_type with __must_init so
-> > > missing names are caught at compile time.
-> >
-> > I don't see the point in doing this as any superficial testing
-> > (i.e. registering the bus or class) will catch this.
+Wed, Dec 02, 2026 at 09:11:30PM +0100, jgg@nvidia.com wrote:
+>On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
+>
+>> +records:
+>> +  # Fills ctlv-attestation's device-info.
+>> +  device-info:
+>
+>I feel like this should have some more syntax around it, this is not
+>introducing a new record, but it is hooking an extension point set
+>somewhere else. Without knowing about that there is no way to
+>understand what is happening just from this text.
+>
+>Maybe it should be in an 'extensions' section for more clarity?
+>
+>I'm also wondering about the symbol namespaces, how does that work?
+>
+>Like this is in the tdx yaml, so how does it know to look in the
+>attestation yaml for this? Are the names system wide global or just
+>global to all inheriting yamls?
+>
+>It seems like this could be regreful down the road, maybe names should
+>be fully qualified for extensions:
+>
+>extensions:
+>   attestation.device-info:
+>        mrconfigid: binary(48)
+>
+>?
 
-> You are right. The hope is to push a run time problem into a compile
-> time failure. If we have good run time test coverage a compile time
-> attribute won't catch anything new.
-> 
-> For context, I gave this presentation at LPC:
-> https://lpc.events/event/20/contributions/2392/
-> And the series adding the attribute is here, with the first user being
-> kobject::release:
-> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
-
-Thanks for the pointers.
-
-> The patches here come from a desire to try to capture this __must_init
-> behavior as much as possible. kobject::release showed issues with
-> users not initializing kobjects properly, these changes did not. I
-> think there are 3 things I can do:
-> 
-> 1) try to adopt __must_init widely based on inspecting runtime code to
-> try to make runtime problems compile time ones (the approach here),
-> 2) adopt __must_init only when bugs were encountered and __must_init
-> would have prevented them,
-> 3) just avoiding __must_init altogether.
-> 
-> For (2) it is also evidence that we can add runtime checks. For (3)
-> the feedback from people like Kees and Greg was that the attributes
-> were useful and we should add them.
-
-I can see it being useful for fields like .release and other callbacks
-not used during registration/probe, but for the first two patches here
-it really only helps a developer with recent clang before the very first
-test run (e.g. in the theoretical case that they forget to name their
-new bus or class).
-
-So maybe start with a variant of 1 by adding it to structs where there
-is a potential benefit?
-
-> I feel this change doesn't introduce much noise. There are advantages
-> in terms of documentation and for new users, so overall, I prefer the
-> change (and approach 1 in general).
-
-It does add some newlines and clutter to the declarations, but I guess
-that's not too much of an issue.
-
-> Do you feel the change is excessively noisy and creates churn, so you
-> don't want to see it land or are you just kind of meh on the
-> __must_init attribute idea?
-
-No, I'm fine with this. It was just seeing this applied to two instances
-where the benefit is essentially zero that threw me off.
-
-Johan
+Yeah, I was thinking about marking the "extension" somehow as well. I
+just didn't find any need other than making it obvious to the reader,
+which may be enough reason at the end :)
+Will think about that.
