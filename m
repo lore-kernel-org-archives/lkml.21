@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277522;
-	b=xGzzZEQZyEXRoliAYlUlxFvycVYgzN+PKasCjHI+y6AH+7E7O8WB7LbKxRXSOqKkQK56
-	 kPKzi5uMMzoDpT7yBuPGZMfJiiz3YGXEwo1Lz9iD3HzEFAEF3Y40Tbyt5TZhNrG2qJXKx
-	 X4ZuaQrWS9emAvKWMd152hV8Tnd7XtK81a7rf2F3S8+ikYPHEeuA7kOzVFkxns3alNkN/
-	 cJnTU+WTlgI1PrvptJq0218XxNWK51efi3HXBS6Rtfw8rtYKdu5PIJkffr2qip3S8h7bF
-	 uZKtMKGhA1ybRJqKCDo4NgeIt+AHNGcOM1+9nNgoCN/YauxpLvx0CKPC4Mn/xLLnFpA==
+	t=1796277569;
+	b=YUmcXkIN45fo+Ffff821ev00hOhvwC1Dmqha6dWTnQ/m9YvVVqALBnFjaBIoybcFDu1G
+	 OCbg6Au74AcLknw1FJ1ka3xf0BbwdzoqnLKxeCm+2AzINEGdajaXukiii/u3AknWxxQQv
+	 SqJPxqwBML1xXgHijigo6TAbLCNoG9qnq4KHF3F7C706ljkooVtMkQu7UXt9/mOwKrikz
+	 TNbRO2Iwe8Oo+5U3oMGtt4qNO02zxxLfgpTuBdBKug71nsehp+NeQU1EUktzKNlvyQ5dJ
+	 2ziMMr1vBbw0SlMZyrqns1zCu64FXe/6J+ootc/RYbTypUr93lcLc+wwqZ+qrFRvmbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
-	b=HkWbENm0ZXGE6N/+/mOEB1lB8LEnxKA5PyQ66KjNYr33QUQ1c/gWDajcoD7KqvTLlylP
-	 GbrRttuKt8h1bfP010ihmXwq1X4cnESmTR2ICAGqMOQCIO36GnKUV7IPLZ+7cItMMTZI9
-	 P4J83aI3eMTODECIeJxtsu1kIFvisbI/Nlv0xA93jYh4dOUSxY3cnA5pYQKpTXNjZVjWO
-	 WCycsviBY8hJOeEcb4SNZX/qhMkf1Vgzpq+lwYU5dtgYAxgone3Tg/0HhGmAXobYL68I0
-	 kkVAY49Glom3AsbNa9iV9J2jcJw/HsIMvwy69aKXJmCNAUr2Uqlv41BG+P5ehrDP6tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277569;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=QjV3+woRejZ1Ue3nlmWtTaHcjULPFPcJJfpajt/ELDDI8CeM2yZwUxgkyRkb2IQFsYPB
+	 zAgQt+TAg0iSGED6+xmW7IZG+S2YIVJ7otOwNCc7ybvHZ3pqWL1Wvv+Yb4ztg1L1lKGSe
+	 F1+cJvXhBv/FgZ9QDYHe/63eFWQvL4La+DwGCUgcsztwE+/++Hdm+duFta8pPZmhVTRNo
+	 ZPGtptqjv94N8CFbeShpBKnBF5OsQlyuMh2ZJ8rgIp05dORLegBYHn/bSEq1qBStu/nIO
+	 9jiAh92FWCPcPRHEckBjou4+/xUFShWvMwL1YRhcmFsdsmkFc2hLZp8y7l8/4iB97DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQGR0CWF;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6XUPRFj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D666606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D666606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC1F606A322;
+	Thu,  3 Dec 2026 05:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQGR0CWF
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so12841328f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:58:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796277520; x=1796882320; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
-        b=wQGR0CWFLoGx2Eh9civWqKAGakyssQu5IU9wHAq4aHx8anOVVg9eyQ4w1iYuXOrdDo
-         agdnUokn0rrPZ3a6lM5aFpHmaLKuIw+fV1WQAh/CUo0rygq6OzDCbnMZzoAgcCVN1Sad
-         S1SExBr/GfoIq/X/V4Hb49Fg8fAZzYY1jvLEIhcSkQH103mQNhM0k06WHAuk1UuuM742
-         XMAjiC88uK9fLq2qBciTXXFS32oeFVy5KhLCogP8CvGVAqcI2pz5khL+Lo4G7rL5/Gvt
-         NUnM5S89y1VJet6V4pQHIeggFvojaQI/BCOPRlFMNktugyzJkSxpaLuFCmkm/4yAKnpv
-         tA9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796277520; x=1796882320;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
-        b=j8d0drhY5VQEsJyXXbnnAzMJQUOGofTRMyuXmOcvlRaW1DTdM7+g9ZJjYl890L/8JU
-         I/OARDuwSZF1ZWAQ3Su42NEyBHPN5TTcngr5+lmCWbmhr2/lWsb/6hkmW0CfkDMLLoAD
-         RmMBPAJufl/9owGLGC9SNNYnWzdGTZNcne2vFjRVkD/6kpmItdrWElXAxcJEPApnrdwx
-         vOgVxzZxNKSfy6KTP2P+/nDBjlOKXg4D5QztuG2GuNWru8+aV6OGWYlpqqhYpK5F6hvY
-         pogLlyCXsN9gyrg3N6Ll+V1IiQaaf4Nk+2oxpLZQDsbQ77tMFggMM6a9WffM/cWWLY63
-         TTlw==
-X-Forwarded-Encrypted: i=1; AL+hErHVtpKFhFNPph7pxpCaWNSVCIMAEm4NwzSpFVP0JLqifB8q6G3+FVyTLwUPU2l/px5iO6pgBJs2qWzYDd4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vemttBEr1Ot0BBsNZJFp24OyKOzrWgJZ/mojyYB5uBmF9aJln
-	0Gapzj3YmIFgogb/rBIYouyS+GYtSKFI0WK2cLPzsmXMrRpXPIh9tK3VupUn9P4qiTUJIrfF
-X-Gm-Gg: AZFdTZduqqp7/V0aBdcOeeN4X2Uaj2yv/mk6me/t0UvmL6o78x25q2yvSBl9sbX3BR9
-	TjituXL4SKot9WMBEIt5jqYLR5snSfDp2gerYgaMPWA3m8P/Yjl3ZUZVFkog0ujS/5y1Rh/APix
-	Xn7kGZGCmEBXCUXRpryM8oFZGvO3QFT9UvBTT7T7VSPl/GU8CDaap91cUgMFtvD9u3PVa4yMoia
-	Td0beQN4v88c0zSUTO5lZtSLBmRaXV/z5Gr+MPgF7QYvvaPoQ9SDJSUyEFDT4StCeWTjrhiyXop
-	K8a16idm0DF+Rn01Wz/sIpM84JeNy/0pxhj/nKdag23OZ9WtplqLaoJVR0ThUzCM3xj3xJoNJZ5
-	ATCNJ6dyP83sTS79sLxhOwV0OkZqS/cJCHz5oR6qH4lmL24xihP+je5O8keiEKrag0JvFf91gY5
-	ZwwGSTt3E7er8j3XHKkCKnWt5YWL4NoFMMIKKZ+ggtTNTalax5ZQHyDbd29U7GHzkBe43M5tX2s
-	ZWOX6aulRcq3Qgw6WbjKK/oN/BCXoXyZQzrbipZfy4D8Pav0FYKns+rIaI5DsIa9MegabdrN7FU
-	++8t82aBTqyrnT9s5/OOEiy6wnb/bWSXWaMYROvtBTTV3fBTD1KWwmR39hynd/KmHQg0yJq43/+
-	Ex1iOTfC2JVK5XubJxA6AMSml+YiQM17pbP7FXQiQamZkq+1RGmqjfxhpt5DA6jIHtJMXuJ4Ywo
-	ShPu/UBT1Jg2k=
-X-Received: by 2002:a05:600c:3ba9:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bb8881c741mr991255855e9.6.1796277519845;
-        Wed, 02 Dec 2026 21:58:39 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm93908661f8f.14.2026.12.02.21.58.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:58:38 -0800 (PST)
-Date: Thu, 3 Dec 2026 08:58:34 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Liam Georgiou <epikman20@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: atomisp: Removed unused custom V4L2 control IDs
-Message-ID: <axEFCv7zDCBF4csG@stanley.mountain>
-References: <20261202220848.76736-1-epikman20@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6XUPRFj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD691F000C1;
+	Thu,  3 Dec 2026 05:59:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796277568;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=U6XUPRFjFS7z1mb+z0e6elOzboCgE6AmwG3XnJPpm/SbFrS4Fa+voQDqoekYiPce1
+	 0EzbFjYjIXF5FHDWYa3mK1yzqQWnErNMJTKjcSMo0vXR6P0Y6iKo0xBSiL61IKDy+M
+	 smHLywNeel9Uuf6q2lpdIbWs3ZNTgeDmi2XByj7b57QEMUcx8ZPoPWtbQn+tOiBgKh
+	 dGvLUStKID8iPLRGX9odjFzCMhO1swufMJO7C9xrqfjCtDCKzka/ZyR9r4Gud7VM7R
+	 AJjxkfwAnDvX3HQ9okPfeQM5c1YN5P03kbjREtDGEdHTF5rnUv2TwqtBX3WAYmty4H
+	 bMg2Ky9+baPTw==
+From: netdev-bot+sinfo@kernel.org
+To: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Alexandra Winter <wintera@linux.ibm.com>,
+ Dust Li <dust.li@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "D. Wythe" <alibuda@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+ linux-rdma@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
+ Hidayath Khan <hidayath@linux.ibm.com>, Julian Ruess <julianr@linux.ibm.com>,
+ linux-s390@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
+ linux-kernel@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
+ netdev@vger.kernel.org, Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net v4] dibs: loopback: reset the client id when the owner
+ unregisters a DMB
+Date: Thu, 03 Dec 2026 05:59:26 +0000
+Message-ID: <179627756675.3305.9685694831542580311@kernel.org>
+In-Reply-To: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
+References: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,47 +71,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202220848.76736-1-epikman20@gmail.com>
 
-On Wed, Dec 02, 2026 at 05:08:48PM -0500, Liam Georgiou wrote:
-> Removed IDs:
-> 
->   V4L2_CID_ENABLE_VFPP
->   V4L2_CID_ATOMISP_CONTINUOUS_MODE
->   V4L2_CID_START_ZSL_CAPTURE
->   V4L2_CID_EXPOSURE_ZONE_NUM
->   V4L2_CID_ATOMISP_SELECT_ISP_VERSION
-> 
-> This works towards the "Remove/disable custom v412-ctrls" TODO Items
-> "
-> * Remove/disable custom v4l2-ctrls
-> "
-> 
-> Nothing was using the IDs so I removed them.
-> So they are currently missing
-> if it is perferred I can come back and re-add
-> them and just comment them out.
+Hi!
 
-This kind of meta commentary should normaly go below the --- cut off
-line so it's not included in the permanent git log.  However, no
-would ever want you to comment them out.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-> 
-> Signed-off-by: Liam Georgiou <epikman20@gmail.com>
-> 
-> Date:      Wed Dec 2 16:47:12 2026 -0500
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Why is this here?
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-> ---
-  ^^^
-This is the cut off line, I was talking about.
-
-Wait for 24 hours before resending any patch.
-https://staticthinking.wordpress.com/2022/07/27/how-to-send-a-v2-patch/
-
-regards,
-dan carpenter
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
