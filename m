@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335032;
-	b=ERgSMAHV0kCe2ei6mGQ4KUWu1qEyBFYk17Ts23UjwCD9gSLISDxneVoWLuc43Oo4CiT+
-	 o/+xMNzhqYYTRwXipIj789PvU6ncdQPZgRPSjUZdk4AS4x4zjM2wMUaB/foHjmlc7neFu
-	 5+D0RGuOPJmyox41z+mkVgia5+vPRsUquzg5biSnxlBHwDRvaznzHVKZpGNDsTAleD05J
-	 eiIULb9cqG3z/pKjE0RNFkJmlPdoaCuTCJ+Hv6TwZIpQLICdIrP78lvRerIyjy9hOlkgP
-	 ZNQjCm/P6CS2yGRvuqMntrXY5m9sDlkUVgKzbwsc+aPtPa26+Z8zPIO4+CF6Mr4xdWg==
+	t=1796335133;
+	b=vbXPqXcJvawJsI5sI4mWASlAtmyA+kBJ0Ho56HXbP+Tyl2y8sOGpYnB7xUrTRd5i2u5j
+	 4+ss/5XmzxQDu/49YMYm6ou9vbIQMLiG8CFnwpO4cLf1VWscDjL2+sYtHtBkgwOx76RHq
+	 EPxMY/2vaM5nOtEkmDWnV3G9NbUw+h5AF36AOiRenfeVI1O2qbN9KpVKgjvM/RES3bB+X
+	 yHfaW7x9m1GtLYgtp0MLe+dLdpYmiDF0HuiXqSI3liOfomM5+KmQdeilZ0Jepyxg8i9IJ
+	 qv79KEsFmaMmA/uv8x/UOl2wTllvTaVg6Nz7dZt7QET+r4umOXZCo9SjKeQBWm2DapQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335032;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1jzUkuRQDw1GnKQoS1FuEsJ7HQGau8Gg2R/AFTVLDdE=;
-	b=QyjSQ+EvH8zaLOuggNZPHNrFyL+Z2+xmKijG4LZOXU1Ng2Bgd4x8QDKguaM8TOqE2cmb
-	 fVzgm6xo2J29c/mdtaxu69Nzqoj/uGSHbUFWcd5cRlNPbEmTJOE9kNJfuHYNNZ54WiagE
-	 tyRjMNoEt5EsEmdbnPLYInRZF2FYRxDIsKi036FA3Q5j1BiybIWuRH7cueOnzykBSHcom
-	 oBl/PqEhtXWZNzVlI1PSd4bheDoJ5hW/iemp9kjYE22oJW8wMVQUJZYnw/PR/HivbEnoy
-	 7Rp2EF7I7lP7VaoifOqOOqRhGOQv4LkgMyTshH4yx+adO5kvDfQhFbYMkhetoCouRNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335133;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9fI5SW3MpGKZmlPwIDJMHq/UW0u/AYqOdmlBCEPsFm8=;
+	b=Sd1RsxufuBW8WbUIVCqAc3Sm2OK9mjKYfa4N6crs3pCvL1gGs9Sqp/YBzCIIGnhayXCH
+	 yHs6bHV0RFaHJ84+bGAQKdBGnu59C+7mizr3X+hSmGo/+phLLQ3WERwKzY3ZloOSoCBhS
+	 90QrpHkQ/kPWwoxHlid8LT4z+U3JgD9t8sBT7VATEh1K3Vc7BajQPHuA4DOaDS1w/K7FZ
+	 MCbcXBnsrQj5L4oXovw5NtP39L97ZL4gZCZt1ImxS3D48evS0S8KutfuDtvePTyjkgRpS
+	 ojrdE+rbY0Ga5l4/VqIe9rHcqXWdGcIp16ry9+PuNTaMHlqFKOQAxhWBWMyLs9XRwRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rog9pxYk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1xS2jHH;
+	arc=none smtp.remote-ip=209.85.160.46
+Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73462606A322;
-	Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B4A606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B4A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rog9pxYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308EE1F000C2;
-	Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335032;
-	bh=1jzUkuRQDw1GnKQoS1FuEsJ7HQGau8Gg2R/AFTVLDdE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rog9pxYk6I9OFrw6sBWTwsgTg7DCXwnecYIl+ZPoh5TLLShkEgkXbYqtXVbB/1c/P
-	 no02pQQlX7ZsMh8mNtUOByUo2lWtqB2yFxHKhiwNiASVuLFxDaze40dgJyviVtP5Nh
-	 EDBk2rCRx9ei50LViq0gk5r+8+FRBTUkL9EwNQSrVBWs7NbQPuf6UyWgKAJZx4DUlh
-	 bMAqYfDbxujSOxFJglgnkugMJoC5gdQbi3kRJ3/CmnCn1m5XTuSQsLeo9Q0a8ixA/c
-	 eGsLbcmS0OocuW9h21nhxiwsbFKHeBcR97g6wHtgDQAQPuu7FrVnZUnzVEcOiMLppC
-	 D/tnLTAQF+pHQ==
-Date: Thu, 3 Dec 2026 13:57:11 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v13 4/5] dt-bindings: riscv: Add binding for CBQRI
- controllers
-Message-ID: <axHlt7EcM_zhpetY@thelio>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
- <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
- <sashiko-outbox-247533@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1xS2jHH
+Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-48ed0b68895so207272fac.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:58:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796335132; x=1796939932; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9fI5SW3MpGKZmlPwIDJMHq/UW0u/AYqOdmlBCEPsFm8=;
+        b=H1xS2jHHH4NaB4Y7UKlRnoRczvOvhFukFj/CgymL8coKofahAOe3IHLohXVJUQ/3Pt
+         I4WMwLLtIh/+EEvjc/jUuu5vgRNXYBvCGvNx6Pygx7v+e4r3eL3x+9liErEgnXuvplXk
+         nVmNtncpW+sVfiWOF0XpygRkpgvTIdOH0HoM8yRh2k+6Yy2QlaCuTbxt14yHZQGyOACQ
+         CAWzuDO1ADZJThiNH/gwgbZCZn7+Z0cBBhZ8yzhkO4oebSq1MMHKjcSr47vBJrd0dc4W
+         iRl3NBZWUhUlnTqe/Gbh/Q7lKcxcOJQhbMC8hoA6pGhvnWQm0lkg9bOrkQexTcP0jqRW
+         ueNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796335132; x=1796939932;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9fI5SW3MpGKZmlPwIDJMHq/UW0u/AYqOdmlBCEPsFm8=;
+        b=XcUy18yK+R3RKsWftH8lX3DbaFVtfb8LlZOykT4yAOqze+7NF+wXCGngbZ/ct2gaRR
+         E06ubK+pIzoKYJY+O6oDprWvIum3JS2dJG2wkZm4DA4hQI2vMdTT7pqTb328JaaLTesO
+         /s4FRl+G0ImUK3fGy/HoI8kHkS0XMJT6G3X5meWGRdO3cXdVeyoYrn3FaK1+3an+yuyM
+         uxSXedULw9G9KMU2kQ7FNN87RjXu9+kDOHSciO/h8CVDrgggW2tpMh4uKy7olcmP1CbJ
+         +YDwlmer0KP27a1DsOyr3ARW0TzKfpUvEaqygKz4CVz0ybppwl+bl/x4oETVC/lVkrxj
+         0J5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHd7eef+3l0gTiv0V3jgiHWlNZ6lfxJVn+iCX2hgM9K+ztL1p6DKd+475FPvOQu6nqjgztouWF6quS+K+0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xZ3q6OJxQzQs57gAYUWRH0LBSfROxHuQ/OksUT295xPLJVuJk
+	dwkh6ErvZBF5+ohKloUhqNTS7xqR0bxcGaCStCqobyYL+IkqPHmzkhbmZfXbIA==
+X-Gm-Gg: AZFdTZdcW9MHOrp9akNyh+Cs3kqJjMZIHp53jFj1pQUh81JE0ofOVyIZRbHOhF3XjU6
+	Qxi5CFhJyVsSlEDToFGQh6GbCEkQ9784CWjWLEtKRo1iWiuVko8L7aY6052SxR3HGFM8DtMfODG
+	68I0swjvMStgHLpBYFg0tRNOonbefDkTR3btOZXK3j6lp8czLHEcVqk5XYjWCmGiqHPS3TFebqR
+	V6mzSs8NJJtEUUYc8vZ6rCG344OVWQyTjc9Nspx81qnXVMdRAOAWgg8ii1vohhv2eVRfZs0kW67
+	cXiVXFA6rqfpzmNTsU3FGDGlzSRG9uKLP+YIq77W7xcImjZJ24LdaCjJuOVoXqsBqPcCewZguqW
+	wDiDq/EperDMzMG2tTdFr/Xg5TBH90H4i4KZedKdPdb4IN6Ws1imDWB3IlKY8sYeRe644JOLKea
+	hXu2ovS9JIO9/Yl9IvN4KGLrcWTvq7KoLbojWCoFp5z2RbKGAGzFRHMv+qe7hoqY5rCSr6eGxhe
+	1SJj+GTuJPuox2mVQAjdI32P3jjSEGuwxODKzBgo2QNO3F3gfKCSwlRcdEVL1XGU3lMiW6Ki0mt
+	T6QCGHdfQGrOTIgJCrGa16WOlmCDfnHJEI91siIwdRBUNEPVjVAUDHFpZUPHxTglOlw1eRVDZCh
+	Z5WHLqqCJB67IlOBPJX6i0Z0lJmT1egzzdfBbQ2M5uoAyjlKig4NazkVhSmFNpW+XRm4=
+X-Received: by 2002:a05:6820:571a:20b0:716:caab:5347 with SMTP id 006d021491bc7-71b395cf748mr27692874eaf.75.1796335132451;
+        Thu, 03 Dec 2026 13:58:52 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef137524sm928541eaf.11.2026.12.03.13.58.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 13:58:51 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>
+Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
+	v9fs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] 9p/trans_virtio: reset device before deleting virtqueue on probe failure
+Date: Thu,  3 Dec 2026 21:56:18 +0000
+Message-ID: <20261203215847.2322040-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,110 +99,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-247533@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 10:14:27AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Low] dt-bindings: riscv: redundant word binding in commit subject
-> - [Low] dt-bindings: riscv: unrelated l2-cache node in binding examples
-> - [Low] dt-bindings: riscv: riscv,cbqri omits else disallowing
->   riscv,cbqri-cache
-> --
-> 
-> commit 63d52e4c1ccf2d770236b537053128d71ffee89a
-> Author: Drew Fustini <fustini@kernel.org>
-> 
-> dt-bindings: riscv: Add binding for CBQRI controllers
-> 
-> This commit adds the Device Tree binding schema for RISC-V CBQRI
-> capacity and bandwidth controllers and registers it in MAINTAINERS.
-> 
-> > dt-bindings: riscv: Add binding for CBQRI controllers
-> 
-> [Severity: Low]
-> The dt-bindings: prefix already states that this patch adds a binding,
-> so Documentation/devicetree/bindings/submitting-patches.rst recommends
-> avoiding the redundant word "binding" in the subject (for example,
-> "dt-bindings: riscv: Add CBQRI controllers").
+When p9_virtio_probe() fails after finding the virtqueue, it deletes the
+queue without resetting the device, and the virtio core does not reset it
+after a failed probe either. On virtio-pci modern the queue then stays
+enabled, so every later probe of the device fails in setup_vq() with
+-ENOENT and the share can no longer be mounted. Reset the device before
+deleting the virtqueue, as p9_virtio_remove() does.
 
-It already had DT maintainer Rb but Rob raises good points about the
-schema so I will change the subject for v14.
+Fixes: 97ee9b025740 ("net/9p: Use the tag name in the config space for identifying mount point")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped me write and run this reproduction test.
 
-> > diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-> > new file mode 100644
-> > index 0000000000000..160b0bc797b18
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-> 
-> [ ... ]
-> 
-> > +  riscv,cbqri-cache:
-> > +    $ref: /schemas/types.yaml#/definitions/phandle
-> > +    description:
-> > +      Phandle to the cache node whose capacity this controller allocates.
-> > +      Applies to capacity controllers that back a CPU cache. The cache level
-> > +      and the harts sharing it are taken from that node's cache topology.
-> > +
-> > +required:
-> > +  - compatible
-> > +  - reg
-> > +
-> > +allOf:
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          contains:
-> > +            const: riscv,cbqri-capacity-controller
-> > +    then:
-> > +      required:
-> > +        - riscv,cbqri-rcid
-> > +        - riscv,cbqri-cache
-> 
-> [Severity: Low]
-> Should this allOf conditional include an else branch that sets
-> riscv,cbqri-cache to false?
-> 
-> Because riscv,cbqri-cache is declared at the top level and only applies
-> to capacity controllers, a bandwidth-controller node carrying it would
-> pass dtbs_check once a vendor compatible replaces the not: {}
-> placeholder.
+Tested on 9p-next 45cf2b26cf26 in a QEMU/KVM guest with virtio-9p-pci.
+A test-only module parameter made p9_virtio_probe() fail once, at the
+tag allocation or at the vc_wq allocation, and the device was then
+bound again through sysfs. Without this patch every bind failed and
+the share could not be mounted (3 of 3 runs for each failure point):
 
-The bandwidth branch of the compatible is "not: {}" for now, so no
-bandwidth controller node can validate at all with this current binding.
-Anyways, Rob has raised concern that means some of this will change
-anyways.
+  9pnet_virtio virtio0: probe with driver 9pnet_virtio failed with error -2
+  mount: mounting host0 on /mnt failed: No such file or directory
 
-> > +examples:
-> > +  - |
-> > +    l2_cache: l2-cache {
-> > +        compatible = "cache";
-> > +        cache-level = <2>;
-> > +        cache-unified;
-> > +        cache-size = <0xc00000>;
-> > +        cache-sets = <8192>;
-> > +        cache-block-size = <64>;
-> > +    };
-> > +
-> > +    qos-controller@a21a00c0 {
-> > +        compatible = "tenstorrent,ascalon-shared-cache-controller",
-> > +                     "riscv,cbqri-capacity-controller";
-> > +        reg = <0xa21a00c0 0xf40>;
-> > +        riscv,cbqri-rcid = <16>;
-> > +        riscv,cbqri-cache = <&l2_cache>;
-> > +    };
-> 
-> [Severity: Low]
-> Should the l2-cache node be dropped from the example?
-> 
-> Per Documentation/devicetree/bindings/writing-schema.rst, binding
-> examples should not include unrelated nodes referenced only by phandles,
-> as phandles in examples do not need to be resolvable.
+With this patch the first bind succeeded each time and the share
+mounted.
 
-I don't think this really was an issue and it already had a Rb. But
-Rob's feedback means the example will change anyways.
+ net/9p/trans_virtio.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks,
-Drew
+diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
+index 9fa63e3ebf67..a75ea075f781 100644
+--- a/net/9p/trans_virtio.c
++++ b/net/9p/trans_virtio.c
+@@ -677,6 +677,7 @@ static int p9_virtio_probe(struct virtio_device *vdev)
+ out_free_tag:
+ 	kfree(tag);
+ out_free_vq:
++	virtio_reset_device(vdev);
+ 	vdev->config->del_vqs(vdev);
+ out_free_chan:
+ 	kfree(chan);
+
+base-commit: 45cf2b26cf260ce66b89c390245579527ae60782
+-- 
+2.56.1
+
