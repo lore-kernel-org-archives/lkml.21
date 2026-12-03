@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324432;
-	b=lfomp0QIKH099K/ej7gZconi4gUdD9cO8S44QK/0TLdp+TeCifLAG3szYiGUnhpixBgJ
-	 L3wQpBZjq4CrM+s2oIiDJjFpjQrwMNnIujXhRHfFNsWSQfJKM2snrdRioTa9ekJ6FbYkp
-	 YH2KceY1RHelNEY0oMmw6UfYfiBIherIy82kj0+zBWWT/h5HjTyQlQVOnv09j2L+NsCjS
-	 +v/rtaAyKGkDZBnf0SOvh15rJj218qFQjCmtpxFgBhS1FKpghnCNmMKzCVlWAe3WVq4PB
-	 4BbOznfUt6BiIpR7JipGJbkWD+mZndQ1ozuCvEe1//RQrHZ2x7xyts7YvnrrWhR7hfw==
+	t=1796324433;
+	b=I58mYq4K3CVxgd3fvoTFdbo7WQea4mjVVPfYnBXRgWz54sTMhefdlVRz7Ql+UaPYRULI
+	 FsP2Unk9O17dWfLroDdCzcF94MvM1GkqsZDyOd6JgyDA5k1CHLMBT7ex/NLCwn5tBHG+I
+	 UVFjTA7CyPEZBilpn2VOwiB4+lLfJWbbPTHboctfIqEdlwKHar2mn0XaJL5yJa9i+2jtI
+	 mFmYimobV6XKgW4+cahC4ia/CTfcrlgSf8LC5Jgm2VFbxBx4I+vAxrLJwd88vT+NpoB4H
+	 ImWADFOKijcwdPUXRE5JjaqgdSiNqkjms1dIF2uBLyiD8o3v+bgMZLcKgSjjCRjtrxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324433;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=EsqX3ojNLUqqW7CDzrxD7WNizfjFCPeJ0pt4uvSRgz0=;
-	b=2iCDrvCk138Y0fY5vDKMbGnYJClDKeDn1KLKa9IDy+nn+mp5kJX5ttC42NWKSJqEktmF
-	 8tyrgaZsiii3dyZlAhlDijuPSIGV2jYQpneyDkajieo3LN4x5EIRiy4vATwTfyiPXJmmj
-	 +Y9B0rZPtAxJb/JdQpoG2hmGCFhyqwj5CJVcan+NVwQWFixwvxa4yYKPuTvVLIdyygjqd
-	 RKffNh63CBF6+dXeZlX1Ge0fSw+KNo3VJI1gF82aH/Oxg5ECUsTGC9kaMYdgjqkg/1nXK
-	 TVZGxUVHBXasq53m811A0nlXCSgH+Kgkp9fuGt0KVl286BhQE+biaHcOerwjOHbJmZw==
+	bh=qeoH7FNDk8qlmZN+fcdlMtpcwqB335DyFR6EfJaJXkA=;
+	b=3TiatDoZd2b1v6Mju+7cxFirtvVbOX6H81qTL2Xb5Zfj2g4aYpK97ESik7rICsTbh+oQ
+	 dMbg3oDysmvyAgPe9wBnhQuL2gMLZor4Z4qnBSmAowL/JHJVJe4twvzGy3qYZQGk4ef44
+	 KL/Slyv3LOww5alg+g5OHAz5TTA6gvktsMP9dGEsSBKXRxUCWvw2Gp3D09l36sVMQy+3Z
+	 ic9a++A0KW/WQ0eWXzVsvonYonTXMmP3/83yhAxcCdFgtdro96lIX2mopa65R5dzsKl2G
+	 OQttVTdqRxOxZELGDP5hTEGTR1IrOTJZR7gNNoSj+2ftfri/ffxFVhFDQGCOfhP52IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WPIymcP2;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epq3fJhq;
 	arc=none smtp.remote-ip=209.85.128.69
 Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E706160A5BC8
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E706160A5BC8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A755E606A696
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A755E606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WPIymcP2
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb66fc3aa6so842945e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epq3fJhq
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso515435e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324430; x=1796929230; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796324431; x=1796929231; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EsqX3ojNLUqqW7CDzrxD7WNizfjFCPeJ0pt4uvSRgz0=;
-        b=WPIymcP20UIWjpy410J7+twI7imaKGutCfsovrKGXpKlQVn1CfcIGBaL6JVtg7qoSd
-         1mUIUFnTw6u0J5l+3c4vWG3T50dyj5vKBOCWpm5QnXlQHmxLEGOOWqnrI40icVhcRIbq
-         Dln5DELYdCom4NutaWPdSUnl6TtPjD5mBQR0HVHTAmmPy/IzH5rXgf0GrgLkWSXxPcDn
-         P0vGI9DknsOr8M3z25yl187tER6ZmWIsR8Y2IoH4Z5ALrZaOr7oc4pNT3ibPLEOHfkAS
-         mBqSmO54BK4p7Nw2ZS1R94iJ5j3fbdV2JmYHRXLuQm4+leDY3q4UdznTgWPUPFv1aBmb
-         OhYA==
+        bh=qeoH7FNDk8qlmZN+fcdlMtpcwqB335DyFR6EfJaJXkA=;
+        b=epq3fJhqvW/zIbVnY/G7G8v0diiYEVgh0KsP2YRvCeRCFvldRfZ8Y4MrXy53vzwEB3
+         nV/Fjo7rd679aZ+VgXgJi9yJLZxeN19q3UaFmAGYQZab2Wk+AeHAfPCIjmicHJZ0LhEQ
+         Hi1Y8gKsVDrkInlweqeyD+ypYyB3IvR2sIN1zJENaNmC7CeBeV59D7NKKD08gcsjcK8T
+         niH70ph/PG21kefWdWIaf/1UE7megR6kW2The/9wCeAuM8Xn4Z14Z+PDkPPvbixD61Xf
+         RobkwsUrqoEAurGOkAG/91w0BYr1VT65LvbToJfYPZw4tOT5a7vTgtBL9kb+TUZEfNbS
+         PeFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324430; x=1796929230;
+        d=1e100.net; s=20260707; t=1796324431; x=1796929231;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EsqX3ojNLUqqW7CDzrxD7WNizfjFCPeJ0pt4uvSRgz0=;
-        b=0wtcXCw5UIszSQMnrUkbKAEXkPhPhSV+iVEsXp+GnamWyfgQtuOLd/6kV2IK3uWvgT
-         DXYsol8H6/h0umsxPOKv53dZKMPzD8WaCdLitQD6YV3XZBWTTncsWmGduBZNXDUu7rxd
-         jFhwfzZzOW9LiNGi/5vcBIqoz9JH1iP+yKFzi8Gxbpn3FwXfasM1mcCMRQgYbvKn/w1Y
-         3njOUKCxbdwcDy30Rcf4Eoc26M+Et9QgaeTCmpDgJvodZ6edHmGrr3PybmiigXCiQbuE
-         gpDyadnZG595L1LjzoOSkn24aH+b+W9suL1YHcYOkM+DzAG8yX5DBpfuSLRswJUTHSQg
-         UWuw==
-X-Forwarded-Encrypted: i=1; AL+hErFHWNZ+cXBIKF7eGcVFzU5K/GTSrepOQC8kAUBBOJ7g+Z2JlpDtncQGEZOrSaZITzE0g8bDoB+b9XTIFAE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZYcryCPVs5x3pzx0sy9kUP2fJADeW9MBSEbUL9P/OhVs7dvZc
-	T2o6kngSVLZWo3IPPN27jE7U6mplfLIyaNaxf3lFoscq6W/i6DDI/ZPGTFLEFtL9u/PUnUdUBSc
-	1sQ3pWv2q4489iqcdUnbLLg==
-X-Received: from wmbb13.prod.google.com ([2002:a05:600c:588d:b0:4bb:e308:d8de])
+        bh=qeoH7FNDk8qlmZN+fcdlMtpcwqB335DyFR6EfJaJXkA=;
+        b=d2J+Ubx66ap9RtRlnMiloRGm7H+nS/mJC9N/OuOJfN4ueR1XII4cwBxX98muclfvZT
+         ieWLxM0Ub0y+EcPOs9PkBQDrJ89MTz6OgAlPcEe3hZwYmXzb/vfh1Jsmbqnr/jorMocc
+         2tgqj7JQKO5UENmH0WH4INWlXf/rVEnfFWVWHFGyUcoMat8fUCijNzwL1fR3XCLY3oyp
+         Uj8VcOk6YedI42gOuMIkmxv1sjjo10Zs1AylC3m8uoF0txszC2k21LEKpIC+6kCns6+r
+         WaIu7CVQ4XPMbSXvBFS7+gOEKGPy5xvHhF25LTk35/i/bdYV7lmqOAfwugukfP6BYszi
+         GU4w==
+X-Forwarded-Encrypted: i=1; AL+hErGeYMZvZg9SdgvYViyVslzoaxUS1eqszlKfokHxjyH7ZQXY9OZiZjhquvuIpnraQ3vfZvKfzZoU4EdCPCU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MaWL8oB9o/DYj7F07T9lxKYuPqQi/W9F6+XpJvygA7WIJ57W6
+	wnZa1u9NVfjC4Mt4FDyyyxr9CKM14vZGW/b/8njlZNBDMor1lvcOveXb2eWFULCwjm/XE/hstXY
+	7tWHO0u5j2JVdQjsOcYvyjQ==
+X-Received: from wmbd24.prod.google.com ([2002:a05:600c:58d8:b0:4bb:73d5:ab38])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:6749:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bb8881c3b3mr803334995e9.11.1796324429878;
- Thu, 03 Dec 2026 11:00:29 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:00:02 +0000
+ 2002:a05:600c:a11:b0:4bb:69f2:87f7 with SMTP id 5b1f17b1804b1-4bb88812c92mr916483365e9.18.1796324431045;
+ Thu, 03 Dec 2026 11:00:31 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:00:03 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-15-vdonnefort@google.com>
-Subject: [PATCH v10 14/19] tracing/remotes: Add dump_on_panic tracefs file
+Message-ID: <20261203190007.2431041-16-vdonnefort@google.com>
+Subject: [PATCH v10 15/19] tracing/remotes: selftests: Add a test for the
+ dump_on_panic tracefs file
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -90,349 +91,103 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When enabled, dump_on_panic will dump the content of the trace remote
-buffer if the system panics.
+Exercise the newly introduced dump_on_panic tracefs file that turns on
+or off the trace remote buffer dump on system panic.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/trace/trace_remote.c | 228 ++++++++++++++++++++++++++++++------
- 1 file changed, 190 insertions(+), 38 deletions(-)
+ .../remotes/00hypervisor/dump_on_panic.tc     | 11 ++++
+ .../ftrace/test.d/remotes/dump_on_panic.tc    | 50 +++++++++++++++++++
+ .../selftests/ftrace/test.d/remotes/functions |  1 +
+ 3 files changed, 62 insertions(+)
+ create mode 100644 tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
 
-diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-index c9d2e8731fdc..a317a417207d 100644
---- a/kernel/trace/trace_remote.c
-+++ b/kernel/trace/trace_remote.c
-@@ -7,6 +7,8 @@
- #include <linux/kstrtox.h>
- #include <linux/lockdep.h>
- #include <linux/mutex.h>
-+#include <linux/nmi.h>
-+#include <linux/panic_notifier.h>
- #include <linux/tracefs.h>
- #include <linux/trace_remote.h>
- #include <linux/trace_seq.h>
-@@ -22,6 +24,7 @@ enum tri_type {
- 	TRI_CONSUMING,
- 	TRI_NONCONSUMING,
- 	TRI_DMESG,
-+	TRI_PANIC,
- };
- 
- struct trace_remote_iterator {
-@@ -59,6 +62,9 @@ struct trace_remote {
- 	unsigned int			poll_cnt;
- 	unsigned int			poll_ms;
- 	bool				tracing_on;
-+	bool				panic_on;
-+	struct notifier_block		panic_notifier;
-+	struct trace_remote_iterator	*panic_iter;
- 	struct delayed_work		poll_work;
- };
- 
-@@ -71,10 +77,15 @@ static bool trace_remote_loaded(struct trace_remote *remote)
- 	return !!READ_ONCE(remote->trace_buffer);
- }
- 
-+static void trace_remote_unload(struct trace_remote *remote);
-+static int trace_remote_panic_load(struct trace_remote *remote);
-+static void trace_remote_panic_unload(struct trace_remote *remote);
+diff --git a/tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc b/tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc
+new file mode 100644
+index 000000000000..1b6bf21c5d9c
+--- /dev/null
++++ b/tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc
+@@ -0,0 +1,11 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# description: Test hypervisor trace dump_on_panic
++# requires: remotes/hypervisor/write_event remotes/hypervisor/dump_on_panic
 +
- static int trace_remote_load(struct trace_remote *remote)
- {
- 	struct ring_buffer_remote *rb_remote = &remote->rb_remote;
- 	struct trace_buffer_desc *desc;
-+	int ret = 0;
- 
- 	lockdep_assert_held(&remote->lock);
- 
-@@ -89,15 +100,28 @@ static int trace_remote_load(struct trace_remote *remote)
- 	rb_remote->swap_reader_page = remote->cbs->swap_reader_page;
- 	rb_remote->priv = remote->priv;
- 	rb_remote->reset = remote->cbs->reset;
-+	remote->trace_buffer_desc = desc;
- 	WRITE_ONCE(remote->trace_buffer, ring_buffer_alloc_remote(rb_remote));
- 	if (!remote->trace_buffer) {
- 		remote->cbs->unload_trace_buffer(desc, remote->priv);
- 		return -ENOMEM;
- 	}
- 
--	remote->trace_buffer_desc = desc;
-+	if (remote->panic_on) {
-+		ret = trace_remote_panic_load(remote);
-+		if (ret)
-+			trace_remote_unload(remote);
-+	}
- 
--	return 0;
-+	return ret;
++SOURCE_REMOTE_TEST=1
++. $TEST_DIR/remotes/dump_on_panic.tc
++
++set -e
++setup_remote "hypervisor"
++test_dump_on_panic
+diff --git a/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
+new file mode 100644
+index 000000000000..ff5ca29fb1b5
+--- /dev/null
++++ b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
+@@ -0,0 +1,50 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# description: Test trace remote dump_on_panic
++# requires: remotes/test remotes/test/dump_on_panic
++
++. $TEST_DIR/remotes/functions
++
++test_dump_on_panic()
++{
++    #
++    # Toggle when the buffer is loaded
++    #
++    assert_loaded
++    echo 1 > dump_on_panic
++    echo 0 > dump_on_panic
++
++    #
++    # Toggle when the buffer is unloaded
++    #
++    echo 0 > tracing_on
++    assert_unloaded
++    echo 1 > dump_on_panic
++    echo 0 > dump_on_panic
++
++    #
++    # Load and unload buffer while dump_on_panic is enabled
++    #
++    echo 0 > tracing_on
++    assert_unloaded
++
++    echo 1 > dump_on_panic
++    echo 1 > tracing_on
++    echo 0 > tracing_on
++
++    [ -z "$TRIGGER_PANIC" ] && return
++
++    echo 1 > tracing_on
++
++    for i in $(seq 1 32); do
++        echo $i > write_event
++    done
++
++    echo c > /proc/sysrq-trigger
 +}
 +
-+static void trace_remote_unload(struct trace_remote *remote)
-+{
-+	trace_remote_panic_unload(remote);
-+	ring_buffer_free(remote->trace_buffer);
-+	WRITE_ONCE(remote->trace_buffer, NULL);
-+	remote->cbs->unload_trace_buffer(remote->trace_buffer_desc, remote->priv);
- }
- 
- static void trace_remote_try_unload(struct trace_remote *remote)
-@@ -115,9 +139,7 @@ static void trace_remote_try_unload(struct trace_remote *remote)
- 	if (!ring_buffer_empty(remote->trace_buffer))
- 		return;
- 
--	ring_buffer_free(remote->trace_buffer);
--	WRITE_ONCE(remote->trace_buffer, NULL);
--	remote->cbs->unload_trace_buffer(remote->trace_buffer_desc, remote->priv);
-+	trace_remote_unload(remote);
- }
- 
- static int trace_remote_enable_tracing(struct trace_remote *remote)
-@@ -440,12 +462,20 @@ static struct trace_remote_iterator
- 
- 	lockdep_assert_held(&remote->lock);
- 
--	if (type == TRI_NONCONSUMING && !trace_remote_loaded(remote))
--		return NULL;
--
--	ret = trace_remote_get(remote, cpu);
--	if (ret)
--		return ERR_PTR(ret);
-+	switch (type) {
-+	case TRI_NONCONSUMING:
-+		if (!trace_remote_loaded(remote))
-+			return NULL;
-+		fallthrough;
-+	case TRI_CONSUMING:
-+	case TRI_DMESG:
-+		ret = trace_remote_get(remote, cpu);
-+		if (ret)
-+			return ERR_PTR(ret);
-+		break;
-+	case TRI_PANIC:
-+		break;
-+	}
- 
- 	if (!trace_remote_has_cpu(remote, cpu)) {
- 		ret = -ENODEV;
-@@ -453,40 +483,46 @@ static struct trace_remote_iterator
- 	}
- 
- 	iter = kzalloc_obj(*iter);
--	if (iter) {
--		iter->remote = remote;
--		iter->cpu = cpu;
--		iter->type = type;
--		trace_seq_init(&iter->seq);
-+	if (!iter) {
-+		ret = -ENOMEM;
-+		goto err;
-+	}
- 
--		switch (type) {
--		case TRI_DMESG:
--			/* only one dmesg iter allowed */
--			if (WARN_ON_ONCE(remote->dmesg)) {
--				ret = -EBUSY;
--				break;
--			}
--			smp_store_release(&remote->dmesg, iter);
--			fallthrough;
--		case TRI_CONSUMING:
--			trace_remote_inc_poll(remote);
--			break;
--		case TRI_NONCONSUMING:
--			ret = __alloc_ring_buffer_iter(iter, cpu);
--			break;
-+	iter->remote = remote;
-+	iter->cpu = cpu;
-+	iter->type = type;
-+	trace_seq_init(&iter->seq);
-+
-+	switch (type) {
-+	case TRI_DMESG:
-+		/* only one dmesg iter allowed */
-+		if (WARN_ON_ONCE(remote->dmesg)) {
-+			ret = -EBUSY;
-+			goto err;
- 		}
--
-+		smp_store_release(&remote->dmesg, iter);
-+		fallthrough;
-+	case TRI_CONSUMING:
-+		trace_remote_inc_poll(remote);
-+		break;
-+	case TRI_PANIC:
-+	case TRI_NONCONSUMING:
-+		ret = __alloc_ring_buffer_iter(iter, cpu);
- 		if (ret)
- 			goto err;
--
--		return iter;
-+		break;
- 	}
--	ret = -ENOMEM;
-+
-+	return iter;
- 
- err:
- 	kfree(iter);
--	trace_remote_put(remote);
--
-+	switch (type) {
-+	case TRI_PANIC:
-+		break;
-+	default:
-+		trace_remote_put(remote);
-+	}
- 	return ERR_PTR(ret);
- }
- 
-@@ -509,14 +545,18 @@ static void trace_remote_iter_free(struct trace_remote_iterator *iter)
- 		fallthrough;
- 	case TRI_CONSUMING:
- 		trace_remote_dec_poll(remote);
-+		trace_remote_put(remote);
- 		break;
- 	case TRI_NONCONSUMING:
-+		__free_ring_buffer_iter(iter, iter->cpu);
-+		trace_remote_put(remote);
-+		break;
-+	case TRI_PANIC:
- 		__free_ring_buffer_iter(iter, iter->cpu);
- 		break;
- 	}
- 
- 	kfree(iter);
--	trace_remote_put(remote);
- }
- 
- static bool trace_remote_iter_is_consuming(struct trace_remote_iterator *iter)
-@@ -990,6 +1030,113 @@ static int dmesg_show(struct seq_file *s, void *unused)
- }
- DEFINE_TRACE_REMOTE_ATTRIBUTE(dmesg);
- 
-+static int trace_remote_panic_handler(struct notifier_block *self, unsigned long ev, void *v)
-+{
-+	struct trace_remote *remote = container_of(self, struct trace_remote, panic_notifier);
-+	struct trace_remote_iterator *iter = smp_load_acquire(&remote->panic_iter);
-+	int cpu;
-+
-+	if (!iter) {
-+		pr_warn("Unexpected error: no panic iterator for the trace remote\n");
-+		return NOTIFY_DONE;
-+	}
-+
-+	for_each_possible_cpu(cpu)
-+		ring_buffer_iter_reset(iter->rb_iters[cpu]);
-+
-+	while (trace_remote_iter_read_event(iter)) {
-+		trace_seq_init(&iter->seq);
-+
-+		trace_remote_iter_print_event(iter);
-+		trace_seq_putc(&iter->seq, 0);
-+		pr_emerg("%s", seq_buf_str(&iter->seq.seq));
-+
-+		trace_remote_iter_move(iter);
-+		touch_nmi_watchdog();
-+	}
-+
-+	return NOTIFY_DONE;
-+}
-+
-+static int trace_remote_panic_load(struct trace_remote *remote)
-+{
-+	struct notifier_block *notifier = &remote->panic_notifier;
-+	struct trace_remote_iterator *iter;
-+
-+	lockdep_assert_held(&remote->lock);
-+
-+	if (remote->panic_iter)
-+		return 0;
-+
-+	iter = trace_remote_iter(remote, RING_BUFFER_ALL_CPUS, TRI_PANIC);
-+	if (IS_ERR(iter))
-+		return PTR_ERR(iter);
-+
-+	smp_store_release(&remote->panic_iter, iter);
-+
-+	notifier->notifier_call = trace_remote_panic_handler;
-+	notifier->priority = INT_MAX - 1;
-+	atomic_notifier_chain_register(&panic_notifier_list, notifier);
-+
-+	return 0;
-+}
-+
-+static void trace_remote_panic_unload(struct trace_remote *remote)
-+{
-+	struct trace_remote_iterator *iter = remote->panic_iter;
-+
-+	lockdep_assert_held(&remote->lock);
-+
-+	if (!iter)
-+		return;
-+
-+	atomic_notifier_chain_unregister(&panic_notifier_list, &remote->panic_notifier);
-+	smp_store_release(&remote->panic_iter, NULL);
-+	trace_remote_iter_free(iter);
-+}
-+
-+static ssize_t dump_on_panic_write(struct file *filp, const char __user *ubuf,
-+				   size_t cnt, loff_t *ppos)
-+{
-+	struct seq_file *seq = filp->private_data;
-+	struct trace_remote *remote = seq->private;
-+	bool enable;
-+	int ret;
-+
-+	ret = kstrtobool_from_user(ubuf, cnt, &enable);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&remote->lock);
-+
-+	if (enable == remote->panic_on)
-+		return cnt;
-+
-+	if (trace_remote_loaded(remote)) {
-+		if (enable) {
-+			ret = trace_remote_panic_load(remote);
-+			if (ret)
-+				return ret;
-+		} else {
-+			trace_remote_panic_unload(remote);
-+		}
-+	}
-+
-+	WRITE_ONCE(remote->panic_on, enable);
-+
-+	return cnt;
-+}
-+
-+static int dump_on_panic_show(struct seq_file *s, void *unused)
-+{
-+	struct trace_remote *remote = s->private;
-+
-+	seq_printf(s, "%d\n", READ_ONCE(remote->panic_on));
-+
-+	return 0;
-+}
-+DEFINE_TRACE_REMOTE_ATTRIBUTE(dump_on_panic);
-+
- static int trace_remote_init_tracefs(const char *name, struct trace_remote *remote)
- {
- 	struct dentry *remote_d, *percpu_d, *d;
-@@ -1017,6 +1164,11 @@ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remo
- 	if (!d)
- 		goto err;
- 
-+	d = trace_create_file("dump_on_panic", TRACEFS_MODE_WRITE, remote_d, remote,
-+			      &dump_on_panic_fops);
-+	if (!d)
-+		goto err;
-+
- 	d = trace_create_file("buffer_size_kb", TRACEFS_MODE_WRITE, remote_d, remote,
- 			      &buffer_size_kb_fops);
- 	if (!d)
++if [ -z "$SOURCE_REMOTE_TEST" ]; then
++    set -e
++    setup_remote_test
++    test_dump_on_panic
++fi
+diff --git a/tools/testing/selftests/ftrace/test.d/remotes/functions b/tools/testing/selftests/ftrace/test.d/remotes/functions
+index c368dea2ac4e..f0225af23714 100644
+--- a/tools/testing/selftests/ftrace/test.d/remotes/functions
++++ b/tools/testing/selftests/ftrace/test.d/remotes/functions
+@@ -9,6 +9,7 @@ setup_remote()
+ 	cd remotes/$name/
+ 	echo 0 > tracing_on
+ 	[ -f dmesg ] && echo 0 > dmesg
++	[ -f dump_on_panic ] && echo 0 > dump_on_panic
+ 	clear_trace
+ 	echo 7 > buffer_size_kb
+ 	echo 0 > events/enable
 -- 
 2.56.1.915.g69d5ec7298-goog
 
