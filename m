@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309442;
-	b=rfpmVC/Il6fqyjP8um/nUbYJ4rMlyzA20A1guxlfk/XEeM41AJACNhzSlZcfJonuxK4j
-	 aEKjKd6HUDUMOsAU13u0AmkAGOI4JOGNxRuEVO0/Sgzdgf7OYLmCdSKYkv5qgQSF1ASR4
-	 EKrieYw6oOS7U/19daOEyab4JylcEV44Ap7Lt8rSYynyKUfbmi2fRMO4e6hgo5wDlmvKI
-	 DI9ntSQmEjG/eKquZoH0n7Vl647gik4W3WFXtRDKvGIQymXmccuNOUqLF7jII/53vJdHM
-	 YWZHkA2GlWc/yRM488IF5o3a8BAoj0YJ15Xx+dps7iYVpRZIU2LKSllPngdwXdY5nLA==
+	t=1796309444;
+	b=HiiNdtaGYUrI1eDAmmLTCGxbbnSBc04fVZAnRntz7h9vLheTPv4H8j1Rf0fRIMrH3pUR
+	 E9D8WCRRLM4pZ93mk6JPkqnnCzA6/gD3NceOfP/qmBSRDm8unekKzyNldWyqIJuzhFinh
+	 cwiqzDSLv1CnYh5Nhr3MoeI0qdyPbPBidFpkiBfb2Nps2cJQKH5ReOZhTfow5W4195vs8
+	 mQos+T4LKvEvwZpzfGPNpwzeyVWEqhNWRDamdDOtCCalcosYlgGuJAmfjcC2Yn4fGUfoh
+	 t2ph4KiUS9ghLdK4vQbwzLUrN/YRJeuzCz33tclx7MA/ltH+nFYqMBwH2xYz/PwQMMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309442;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Ly0Qlc63v7mSXi+WMYTO+61MZTQBtUvHf0FzuonrFCs=;
-	b=T24WUQ5CMuEWzFW4vVa59buM3GnXjlzcBt2bP7Xf7/T+nmKbU6qJuufnczm5csSEDbuG
-	 wcKmCG+0WntdcEckc7KinS5oVbLzAXJKhWJ5A96jfu3lQ1ZwI8szAwetJsLMih5ri2MeI
-	 key6XsQLQOqtF2j6gGigZf3ABus/KB38gsGWLWE+9XFT9KGMSiss2GRW+zFvJfmSNhA9p
-	 hkgcTcepnK1CftLcMZMxH0dQJRGzDFik/m1PggWqRRjHSDH5JFM9LdiUGMOUSphkZR0Q0
-	 LcvbKT8KKSKElq9sz/7b2mf1kZpHFKxQJvMOAQ8cnOWdBmDBM2ABsjK6rI21MtccIOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309444;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=RiyymjYqRMyQN794kj1rKf1R1agUda38v7hQDgzANLo=;
+	b=yTHt2Je78IndDJO+T3sUqjbu/OrI8Z5ugfKyw6n3QRyqLYshHQW7358D9YanYU+1+w7/
+	 9cIwNHaGVsBSI5iPktGa5+ps2sudnqPwTcyPi9PrfJ4FdjKObeFFcfiI4mVoJkyCfjdNq
+	 OPevK3WMynbzRiEBrLaca2zEiArx6TrWpyK6x2Q/elc3P6rKq8a0ZyEWv3bO9FXV1KRdX
+	 g6aUKIJFJN9LS8L2nemAY1ABp7UCwg2J/hY+0Xwoanqs7O4vE1Pu402G92iHu33+IKilf
+	 c5cIYW5ZIbZBaXJb2DQhDY9sDQOoFqvcchmnJ5BQtadapZ3Y/2FufG3Xg+sib9baycA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vTOx+8R1;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7F09606A322;
-	Thu,  3 Dec 2026 14:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F09606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DDlTUoJE;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A397606A336;
+	Thu,  3 Dec 2026 14:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A397606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vTOx+8R1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=Ly0Qlc63v7mSXi+WMYTO+
-	61MZTQBtUvHf0FzuonrFCs=; b=vTOx+8R1Yw623xV1gCX+/XhTG6nyOLlfKOkK9
-	XUH+mzjmvSH8lynYIG/2EmFVlU2a5Xgt+Er7Cxed3nbzQ+T5TwG/82c5HJoVCRpN
-	O3S5eKRjNeMqS3mraTI9mvMhoDHpIaauKiD8H47rXSIsIB9FjPhNfGnxDF8kJFhg
-	ZjlIkE=
-Received: from [127.0.1.1] (unknown [114.214.181.162])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3Wh+ugRFrfo4jAQ--.696S2;
-	Thu, 03 Dec 2026 22:50:22 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Cc: linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] remoteproc: qcom_q6v5_pas: Release DTB firmware after loading it
-Date: Thu, 03 Dec 2026 22:50:22 +0800
-Message-ID: <179630942234.3310566.12465022023187939621@mail.ustc.edu.cn>
-In-Reply-To: <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
-References: <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DDlTUoJE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796309441;
+	bh=o+HCUnwr/dohI92461154ju85yzue5j2VoHg2iXuftI=;
+	h=From:Subject:Date:To:Cc:From;
+	b=DDlTUoJEh3tPlBfqusSn/GWS/qTVXJP0gJJkLMMW2OJcfVFJV1SSQ04d/n19o8xFP
+	 ya8eV5gEALXPKJbSATZSfXtUmiIBKNINk3meTZoMQKvJKdX/ZOzqWV4fUxCiHIv1pu
+	 GHtpvgNXdjpBPB/XBpMswWIP29MLiJCWbgxBoAE3lAPhf5Iv1dNs8IoPdtKX4RsA9y
+	 3BRNu3XHUtnlCJ2c6PzS6Ux1y7P+PqrR0ZxP5VO2zKPn4FaN8iWYjr2hVKilILSSul
+	 zeEsOLGCziOPymhhha2cmy469513LXNH5BOJyJqGLrua71w+uG834bLYb3LPROYei6
+	 Oa7IRK1+Admzw==
+Received: from johnny.home (unknown [100.64.1.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aferraris)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C856917E0883;
+	Thu, 03 Dec 2026 15:50:40 +0100 (CET)
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Subject: [PATCH 0/2] clk: mediatek: mt8196: Add clocks needed for Ethernet
+Date: Thu, 03 Dec 2026 15:49:57 +0100
+Message-Id: <20261203-mt8196-net-clocks-v1-0-c23567b55dff@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,37 +63,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgD3Wh+ugRFrfo4jAQ--.696S2
-X-Coremail-Antispam: 1UD129KBjvdXoWruFWkGFW8Xw4UuFWDKryDZFb_yoWxuFbEvr
-	W7CrZ7u3WFq39Fqa47Jry2ga97WFZ8Zw47t3yFvw4ayry5Xan3ur1kCFWrX3s3GrWUArn8
-	uFnIqrWUCrnIkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUb28YjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k2
-	0xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
-	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jYbyZUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAXsv
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrmnClEgcrkJYSC1agYFMR2NCu
+ LujLt/i/x1MoopBW+wQ5aWma8hwZQF8v4SboF6zgSpqHFU1LunsfINBEvK88mTo5TTywDV5Ysj
+ dFmXU9+/Z9X/bc3gIp+8IjuMDy1lg23UAAAA=
+X-Change-ID: 20261203-mt8196-net-clocks-9e5fcbc3292c
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Richard Cochran <richardcochran@gmail.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
+ kernel@collabora.com, Arnaud Ferraris <arnaud.ferraris@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=770;
+ i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
+ bh=o+HCUnwr/dohI92461154ju85yzue5j2VoHg2iXuftI=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEYHAm5NxFG/VrCd1sFsTn2Ym2uqCA87y3R5zT
+ oA8DnPFIQKJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxGBwAAKCRDT67WWa7mR
+ lt82D/9YURxcm5RDqhkuccHwFAQk+vJeRUnrrCoY/VyCbcXEZnKmfuhkJWxhnCUwYH4pGYwrXv1
+ AcWH2JpJL4UKUq79vJZT0Ct/vdziTrh3PjGWqNNTiEwiA67n9GNw8dYezvh7pRJVkKLN/Yeqc9C
+ BwubwHqacxKU03uCDf6zGyTlZpW/xKVsY26m3YXgoZN9M3e77xdW+lAmrzApi56rou0qz5yolIu
+ bjIcom/6QkQsww0B8AtvPr9UCUEITh3MIAHrLAaZh/K2TuNDg9IT87NInPe3nx02FwbyR+EKq0+
+ /wqyhIsGeHf6iAqHezEFAmhIV45zEej8N+iNYUtUBZmL7CZovsitvMD2lscn0WyMfci6OFS/VYX
+ A5pOhHgPKbalTe51QRF24zDQ4/aW5eXmb0aTSSqSP+2womUsW7irZN4/wakzjH0oHkdrqPnUsdH
+ jIlK1kcVLe+sdKTsBjKmmKYsbk8hBRFpN81qEfPKnL8Drjj7hx4l7MyvppY854ZHjmazAS5GUdL
+ 6BHELPbeV3S6NXPql2bI/knuRDDE8N21gt6vY/4tMDZU10TZYJ0vV0mCUAwtvcKMYysnJVtEm0l
+ YD+gczF3tpaOBIaQe7ctEQ+GSISQ+hZsXsaQL+XdwoQQwpevYN55CzTEf8jqaRLD8qMZVYZlw2g
+ fLysGguGSwhLkAQ==
+X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
+ fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 
-Hi Gopikrishna,
-We sent the same change on 2026-10-27 as "remoteproc: qcom_q6v5_pas:
-release DTB firmware"
-(<20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>).
-Our version releases through a local variable and drops the
-pas->dtb_firmware member, so the pointer cannot be used after the image is
-in the carveout; yours keeps the member and sets it to NULL. Behaviour on
-this path is the same.
+Add support for the Ethernet-related clocks of the MT8196 SoC, used by
+the Ethernet MAC as well as both HSGMII PHYs.
 
-I would prefer to keep the earlier one, since it removes the member rather
-than leaving a NULL-valued one behind. If you think your form should win,
-please say so and I will withdraw ours.
-Regards, Qianhui
+Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
 ---
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+Arnaud Ferraris (2):
+      dt-bindings: clock: Add IDs for MediaTek MT8196 Ethernet clocks
+      clk: mediatek: mt8196: Add clocks needed for Ethernet
+
+ drivers/clk/mediatek/clk-mt8196-topckgen.c        | 102 ++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt8196-vlpckgen.c        |   2 +
+ include/dt-bindings/clock/mediatek,mt8196-clock.h |  14 +++
+ 3 files changed, 118 insertions(+)
+---
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+change-id: 20261203-mt8196-net-clocks-9e5fcbc3292c
+
+Best regards,
+--  
+Arnaud Ferraris <arnaud.ferraris@collabora.com>
 
