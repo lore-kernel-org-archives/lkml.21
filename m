@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287236;
-	b=Bf4Kv0e6cLMNHgPkpKf4QOuJG26AJlqsklc+z8AqO+sYkx/TtZ6oEMJV28wFCpEpCU4I
-	 hG32wGOyEAS8y9hpCSGqdpqVelHCNcP5pROGO4LHI9BBANc2yqXhToGnXtJ8+GcJN0ckN
-	 9pM1NVJbU5tbe1Tfp3RSB2BSPDwRw1Lh3juNzBgbt6m6HHQn9dObTHhtN5v5q+Ughdx8C
-	 7IEFzTfZoZctMGoCz3+K3ceRivfmSQC1QER/8CipmFmJpRQd76RF9+qCRu2kDddSMFBf8
-	 dKy+qeaiAUfr59OS4GY+3vVS4nv0A6mJBAtWCV1lJ+4rABzJepxReckcfLjmUGdOpew==
+	t=1796287307;
+	b=i0DA+34BrQwXPhL/Io9MwYpu4oX2+qhMkeubHWQxmW7R6+e3tGZrxDtmzLdjRTs+yL+g
+	 Z1L2Kptc2BowE+fQDmOqAgI1CdkDTzbFJWC29s5P3VbUpUCVvTHBK6j9G7y2C8xcNJOd2
+	 RKPzRkcH0qFGtOMHqBDlq9MFiU1Yu9r7OwJxez9SR+oVTC5pwQ8FCZ0dZzF21iTB/ObTf
+	 0jSQNx4xyobI6TVIXesgqPogHR46WySn2g9yQN4NGgtEgw5t9c39ID9+1KU5fH/o9YPbI
+	 SUr+PZrFdgnRnPsEBMHAHuDdxCaCWJ+NsGoX0zzByMQfQ4IVRy5Qk4SIpMYfBpxpptQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287236;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
-	b=hmLxHz9U9pHQo+kocQF6LLb6OxThEwl4bDsob8Yq3p+B67Cvib6JnhjoC/hQMqW+aXzm
-	 WFIbM8FWfJBHlYJGwghRRNaQSvE8AdfB7ePF6BHB3P0MF7XkfyLUmwqPY7cPMyaLvmLq0
-	 B9vE6SLUxKc3frIhHzXw4KgdIUx/nJxflNJ1EnsM+o1r4okUwFA38QqrUysGZYWXXBOSl
-	 WC2o3Xf5bXmnwrNJ9jpPtQQ1SrSOlr5D/mbZdUMi0o+I8CpcJKFh9OfZHZZkNAq1be1AK
-	 A44JBlXzXSSDqcmZfUQIKnwvxyqcd2bAFX0oQWel+qkW23xGv30YnbXzCu/uZbSY7Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287307;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=r6JcWldk62+fZNnxgQ9oruWdIUi6zOl/rNQvcRKjO9g=;
+	b=BF1DaJsdYhVmERt3/SmhqniWWJBUoTVjTNCwYpqni1xbT8CeXPdK52pIkmRP971g5eiA
+	 y9Yc79rkGJgwBXoDNFamn6j3JghGTtQriXSnjeKxyTix9xMFFdyYQG/lw/cFEGRwHH0P5
+	 PxvoWfgEITAFkw3k589Oz9wK1Vi1fbRcCrXqqBTWMiAjL+h3HPmLKF/xOFj8zVr0nPeQB
+	 Yyef0hhlwuMlZ+OkQUVt1JHmPAHoNAhslhbxMoXjd5rjgxIPKxA9IdaxnqkNnoaCKpcwQ
+	 aeEVIcqGeWlX1JiyEWnDsOLzDRILVQqRp59+qR650YwIol6Fw/4ikEZ+SbJ89/RcFqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WRiBJuz/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DA2606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F011606A322;
+	Thu,  3 Dec 2026 08:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D71BF1F00899
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:40:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRiBJuz/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E361F000C1;
+	Thu,  3 Dec 2026 08:41:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287235;
-	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TnpKvYcfvgbyHiFHkXpJZOQjyogoR5bSU8dKp00TXRc+ng5av7h+niOuJUOEtdTH2
-	 1aaeobnnJI+x2bt5jxmvS2inrXgrOSTRsHoRc2IypHzjVM/LZCuq2Tph4zjoOW5IrK
-	 El3UHjJcbOe2EsqywzmVhME3pYzhibAQUbHgBztT3mjbJ2eDaLUTkbYeLwkoIa53qR
-	 etfDdt9O1C3rXaFLVod/YT38RV2XXyHjWJDJvKGH6p2L6kwWKI+o4r+yKDOojy/5vc
-	 3uytJuN37jj5vVBNeLTyfWT5X3moBJxaxf2fhwpXpr/tGr9WbPKaJiJXVDH5OO0XSL
-	 iGTSwCpCArFWA==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so11486907e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:40:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEw3vHD9YyGF1ImI3NcY4xinmX6hLpnuX2ZziX6GrXfKdh3y5o391SNV0rc/FnmV1Pq+azCDF9W3tnF6j8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+45fDp+2j2b/avne9jgFXJnLk5JcPvd9Pzzuc9pItKwvs6KMO0
-	w87n8AlTgrweDhVFRFlBfxCCGWQ/duB48D12Iqt/j8x+abyPiMyLdYG3gNaM8WAPZnHRoYzqbCP
-	MX6Wm9fUKk1QZujQWH8qvBiWpckLR51s=
-X-Received: by 2002:a05:6512:2342:b0:5bf:f39f:cfc1 with SMTP id
- 2adb3069b0e04-5c1bc800ad8mr12623670e87.31.1796287234698; Thu, 03 Dec 2026
- 00:40:34 -0800 (PST)
+	s=k20260515; t=1796287307;
+	bh=r6JcWldk62+fZNnxgQ9oruWdIUi6zOl/rNQvcRKjO9g=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WRiBJuz//ct/mFJAWIHIrd0QJR0cvrCta2dcMZk9PlS/7GebI7donfUHkO+eoZZv9
+	 NdFoXaOPI2/gb+EfNqGWJRYsZ7VtCSftR53QU7xkDSr5noE68SFbRCiCjaL5Oew/P1
+	 cDwbaBpaZjkbpNFdvo2eQyOiem/rFqwS2weE3xEHuVkfKkGqCQq38GVweOQOAoJUfl
+	 OfwSg2Iu1AXrYu4DmK/NhW3fdXkQMPDa2kTNBotGOIwImI0Uyfk0ypOQHuCsgs/0Dm
+	 bYQ5MkRzrLnpizHg4C+0fpXqR+DAVhPbvJngQBDBKkoTbwJuu2gI43YxEp/ZS3arox
+	 ftCs3viXdo1CA==
+From: Mattijs Korpershoek <mkorpershoek@kernel.org>
+To: Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
+ kernel@pengutronix.de, festevam@gmail.com, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, jun.li@nxp.com
+Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
+ flattened model
+In-Reply-To: <wsvzr6sl6xg3j7oqn24ohjoi2shftat3lxc4nl5j4gazax2ham@oz5c3jjyboxf>
+References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
+ <20260427082728.3641872-2-xu.yang_2@nxp.com>
+ <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
+ <wsvzr6sl6xg3j7oqn24ohjoi2shftat3lxc4nl5j4gazax2ham@oz5c3jjyboxf>
+Date: Thu, 03 Dec 2026 09:41:44 +0100
+Message-ID: <xhkdba4mm4uyf.fsf@mkorpers-koolstof.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,60 +64,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
-In-Reply-To: <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:40:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
-X-Gm-Features: Aa3M54oZcU-EeQaD9e3crPc0rtw6mY_vxxPM0jQ2BifFhC4MKmhDlv6AnBqJUZE
-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 5/7] net: dsa: qca8k: select the four-byte
- format before port activation
-To: filipp.dunsky@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
-	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-Hi Fil,
+On Thu, Dec 03, 2026 at 10:01, Xu Yang <xu.yang_2@oss.nxp.com> wrote:
 
-On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
-<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
-
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
+> Hi Mattijs,
 >
-> Select the requested format from the CPU ports before DSA chooses its
-> tagger. Stop packet actors and verify the switch header state before
-> opening user ports. Use MDIO for management and preserve both conduit
-> MTUs.
+> On Wed, Dec 02, 2026 at 01:09:11PM +0100, Mattijs Korpershoek wrote:
+>> Hi Xu,
+>> 
+>> Thank you for the patch.
+>> 
+>> On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
+>> 
+>> > Switch to use flattened model for all USB controllers. To enable USB
+>> > controllers with restricted DMA access range to work correctly, add a
+>> > simple-bus to constrain the DMA address.
+>> >
+>> > Note:
+>> >   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
+>> >   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
+>> >   enabled; otherwise, the new DTB will not be compatible with older one.
+>> >   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
+>> >   i.MX Soc")
+>> >
+>> > Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+>> 
+>> I've tested this on linux-next (next-20261130).
+>> I've applied patch 1/6 and 2/6.
+>> 
+>> On my toradex Verdin iMX8M Plus
+>> (freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
+>> 
+>> [root@localhost ~]# uname -a
+>> Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
+>> 
+>> [root@localhost ~]# lsusb
+>> Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+>> Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
+>> Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+>> Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
+>> 
+>> We can see that the new flatten driver is used:
+>> [root@localhost ~]# lsmod   | grep dwc3
+>> dwc3_imx               20480  1
+>> dwc3                  221184  1 dwc3_imx
+>> udc_core               90112  1 dwc3
+>> 
+>> So:
+>> Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
 >
-> On teardown, retire flowtable lookups before changing the format.
-> Restore and verify the two-byte baseline before releasing the format
-> hold. The initial supported topology is the CS7542 dual-conduit QCA8337
-> arrangement; unsupported topologies remain rejected.
+> Thank you for the testing. Due to the compatibility issue, we give up on
+> merging this patchset at the end.
+
+Oh, I see, thank you for letting me know.
+
 >
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-
-Over 1000 lines of code added to the QCA driver?
-
-Just to handle daisy-chaining this with another tagger, or something?
-
-The idea with the taggers are to work independently of one another,
-not to incur enormous patches to handle this or that special case, they
-should be re-usable independently of how they are chained together
-so this patch is just one big warning sign that something is off with this
-patch series.
-
-Yours,
-Linus Walleij
+> Thanks,
+> Xu Yang
