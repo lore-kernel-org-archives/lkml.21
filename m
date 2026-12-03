@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293057;
-	b=uL2hSZdSGgVuugEkHxsJU4AvPinDmW65z87FIPlS6awhSN00i/Bl6p/n1ZnMN71SAEe4
-	 zl7HcZGZ1RniFcpiO75vgJrxQbSKRIi7eQDk551vTXjoGZmAlTYvBVYUMgdiT5sw9cvWb
-	 7A1ng0PEfky2X01E8CXIBfrsLYSuTtwAtKOx6dNLfBZF5OXoXi5866pbWV7yIgNTRQJrD
-	 MY6n5mO8+g+YvoWW+kFjcNpPUk6OkQ4Og0+7VMQsm7dJvvZvUeDHyfWjBSRwms53dnMFn
-	 jZztIjm/g6wFX3VEeMEuHP7MEi3qcSvWRmjfZqm+BOMuqHdv80RB/eJiGpd4zbWKypQ==
+	t=1796293111;
+	b=4vEuiyrhbzvQN1JPJ1l4Of4ygfs+yUGEaBm7bbWjRe3cfrWie3L5+g60lL9ae4ggQA0E
+	 SwXyQNXNJEwpg/grLUV7DIfCEuiwLdHNqTN+Vz2gcoeTmW+3Q58R6Ek/OiDadppmoO65e
+	 fErGsBd6IwRdF9ykyfl+UFADJo17oOawAHvLgliba1NAw0U3MA/PlqmJY5n83ChW+r4wL
+	 smPxSNlbSHGHMKK9V4HmyPVG04tgmW88MXWZFprr6aNvFk2fUDwaU9LXt4bPuMGPHQE1v
+	 K0GkJo/Y74OUWjlpXZvYChzO9QWhPGN0x75mX+kdwt7McIeew38vKxUIQMJ30s1PLTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293057;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Yx4YayY/jqj8OxVbohzA51uqlXlR9FrSFLXZBo5iauA=;
-	b=vgZZIBQg831zEJBJfGfELOL9Pdw3xXrjUgrONAtIqilwU5c8qiUvQf4kMV3er2lLK1H6
-	 d84oh67qHFXHybMK4bkAMePsb4UnjeFNhGQk8h/5FEw+AjHYOqL80hgPJUdPVWKLtqljt
-	 mWDXQthutap+p6CnUDDeumCbiUvKI8nwnARZ5z+AZq3sOz3OtZJt+ACkrk4OGLQcguC3J
-	 uYxVuLLOqJ2kDcs26TjjL+yHE9ZKgrYqSh6CZMUbWL5NdjiA4z0uu4/O5d2ArqIhLH8R/
-	 T59ZCGmjsX5rKxsEKanpms/qTH94rVg+6fLA9zuJ83c0mBfLJHQ6/5btb3Usr//5jYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293111;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=YemrX5QAsLSMu2/3Kn4rkbFaRP1DMgwlbCEHn/FtxIo=;
+	b=nJfe0LRNg7J3zM5+msDXLljM57Aa3g99bsg96QkFAM98R6soAIm8zNaa9TB8N6k+LDk1
+	 6o8H853/ijo5Uxy1AiFmV+WmJyVJx4zIxYKe4BFiAfOPhtywp7KawTwO/LI8zubc6O9yG
+	 TljUU3i5Z4wLlNAuHscjkyS8hCdxYTmgWh9hVRyqRWItIzDxD9CG/TOWBozU0P5uy2XCY
+	 +xzPS5rHfRPvaI5j2sv1qIdlHlndCbXkB1IqjZTtOBsxcdHMCx4eehMsnKkmikAwJjQhg
+	 z9OMaGv6m6QkXDNoyevKz6D/fF+I66aCcXOaX2+5hBxGM2dFjFKeljqsLE1PpBms5VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlozK7CN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cQUDqC9i;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170CA606A322;
-	Thu,  3 Dec 2026 10:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5721F606A32C;
+	Thu,  3 Dec 2026 10:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5721F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlozK7CN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBECF1F00893;
-	Thu,  3 Dec 2026 10:17:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796293056;
-	bh=Yx4YayY/jqj8OxVbohzA51uqlXlR9FrSFLXZBo5iauA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MlozK7CNRHB+mLy+pXyxVMgz0FdGnSCi9vnWDffKkx6MNXRGEU3N/C4eZFwcOQ46M
-	 edmWisAT1nNckek19xm/J8SFZWPqF2QSq0iS2BQL+byEBpUbw77AufmODFqcWOPmUk
-	 BJOhsaObwN1B9F9iPAGXAT25AP46SkGpdJAdr3XGFaGGKk+7a6wlcRkQrFZhd6jCca
-	 pYVp2ekcrPt+5fSbh6Xh9z2kkfNHub0Ict+ItYmmkDDXK7IewoUHi1KysHmWshpxf+
-	 LrbmWNjmRy8ja6p0GNot22wVxIY/8QFaP3bbzNBOFLUToMNhIVV32EiEv//RzvdJo1
-	 Z2Tko/43dVCRg==
-Message-ID: <40c474ed-1b2e-41d8-9729-657414e523a8@kernel.org>
-Date: Thu, 3 Dec 2026 11:17:31 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cQUDqC9i
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jg9Z41hRbz5xFC;
+	Thu, 03 Dec 2026 11:18:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796293100;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YemrX5QAsLSMu2/3Kn4rkbFaRP1DMgwlbCEHn/FtxIo=;
+	b=cQUDqC9i78w4538NJwIqgqKCt8piKTqqLqNbitZUWV80UF/D+Fy/HVDX4TNKWcHkM04/84
+	iIkTCmxqtabVw9Fth7v9uqFvPUnOSQOau/R9CRAJgNhT+UHC9cxYhM2xftrNPah3XmZCN2
+	V6bNqb5vNl1Fz303QFnwCDb8fAYf/HfA38S2d5+OXRAIJGee7ftDZF62l3y3X2LXdohzD+
+	w80+8Nr18fIamqaMh7BCpgZiEWGZ6ZxeAmOSF3YjCgULe4u2qc7mN0F6QcoQRNKtfOcm8F
+	Jo7YWMG7cWbg8PxledaFnmzGxGzCrbpW0jvGRyq1RwgvWh1ZJzpqAOt1jF7K2A==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: nicolas.dichtel@6wind.com
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec v3 1/2] xfrm: advance the route generation when policies are removed
+Date: Thu,  3 Dec 2026 11:18:16 +0100
+Message-ID: <20261203101817.198835-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
+References: <cover.1796200887.git.ralf@mandelbit.com> <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com> <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,79 +85,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] memory: jz4780-nemc: publish drvdata before creating
- children
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: Paul Cercueil <paul@crapouillou.net>, linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20260616005713.10474-1-pengpeng@iscas.ac.cn>
- <fca00776-1a15-42ab-9c0d-dab0911788ef@kernel.org>
- <20261203035213.66415-1-pengpeng@iscas.ac.cn>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261203035213.66415-1-pengpeng@iscas.ac.cn>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jg9Z41hRbz5xFC
 
-On 03/12/2026 04:52, Pengpeng Hou wrote:
-> Hi Krzysztof,
-> 
-> You're right that I combined two different changes. The children are
-> created individually with of_platform_device_create(); that doesn't
-> set OF_POPULATED_BUS on the parent. My of_platform_depopulate() call
-> isn't the inverse of that registration.
-> 
-> The drvdata ordering is separate: a child can probe during device
-> registration, before the parent reaches platform_set_drvdata(). My
-> evidence for that ordering is source inspection, not a failing board
-> test. I'll drop the teardown change rather than claim it fixes removal.
-> 
+On Thu, 03 Dec 2026 10:31:34 +0100, Nicolas Dichtel <nicolas.dichtel@6wind.com> wrote:
+> Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Only xfrm_policy_insert and
+> xfrm_set_default advance the IPv4 and IPv6
+> > route generations. Deleting, flushing or expiring a policy does not, so
+> > a route that a socket cached while an allow policy without templates
+> > matched its flow keeps validating after that policy is removed, and the
+> > socket keeps sending in plaintext although a policy requiring IPsec now
+> > matches. xfrm_policy_insert also advances the generation before
+> > unlinking the policy that the new one replaces, which can still be
+> > matched until then, since the new policy can be linked behind it.
+> > 
+> > Advance the generation once a policy is unlinked by a delete, once after
+> > all policies are unlinked by a flush, and after the replaced policy is
+> > unlinked by an insert. xfrm_policy_delete also runs from the policy
+> > timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> > run once for each expiring policy, so leave it to a work item, which
+> > coalesces the expiries into one walk in process context. The IPv4 bump
+> > is a plain atomic_inc, so order the unlink before it. Socket policies
+> > only apply to their own socket and are left out.
+> > 
+> > Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> > Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+>
+> [snip]
+>
+> > @@ -2365,6 +2387,16 @@ int xfrm_policy_delete(struct xfrm_policy *pol, int dir)
+> >  
+> >  	spin_lock_bh(&net->xfrm.xfrm_policy_lock);
+> >  	pol = __xfrm_policy_unlink(pol, dir);
+> > +	/* The policy timer calls this in softirq context, so leave the IPv6
+> > +	 * FIB walk to process context, once for all the policies that expire
+> > +	 * together. Socket policies only apply to their own socket.
+> > +	 */
+> > +	if (pol && dir < XFRM_POLICY_MAX) {
+> > +		if (pol->family == AF_INET)
+> > +			xfrm_policy_bump_rt_genid(net, AF_INET);
+> > +		else
+> > +			schedule_work(&net->xfrm.policy_genid_ipv6_work);
+> > +	}
+> With this, an IPv6 socket can still send in plaintext after the policy is
+> removed, until the work runs. This also applies to a hard XFRM_MSG_POLEXPIRE,
+> which goes through xfrm_policy_delete() too. The window is probably short, and
+> the selftest tolerates it, but given the nature of the bug, I think the commit
+> log should mention it.
+>
 
-What are you referring to? Half year old email without any context?
+Right, I'll mention it in v4, together with the hard XFRM_MSG_POLEXPIRE
+case. Thanks for the review!
 
-Best regards,
-Krzysztof
+-- 
+Ralf Lici
+Mandelbit Srl
