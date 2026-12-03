@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289314;
-	b=qDzD1FlghcF88sE6fYvkA9gFPtLhC5WTRpR+QsiynId2H23X0qJJYv31nPmoKXfgsTTb
-	 PBSyInbBTWsu4e1sebmGUGuMf3ZY1Bo/cyXRteiclLoHcJtxhJzRT24F6cLCExIjcDrVh
-	 C8lIKX0rWrfRTWp/IWQ7cuDBkb9C5z3PYfcVKR+l5Pyjl8YP+WUMBOn77frkiA0BUa551
-	 YJCRK37Cl2UNd7hdVblmmZjsjSdFFrbrLhy0crUBNCNmPLq9fl95lR2bXC1NNC4bhWHdF
-	 yR3IV0aOCzRubowjb0P81bBBrPbZ5GSWNA0IpM7zKN4l4Br/HlmWDHeEKClQK8x382Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289314;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=cCjgwuwJzYoXRKl4nv6RmRbrHVCfuOUQLVmFFJKnHMs=;
-	b=AhBI0v+70eHKvKIureVqnqEzTLCdg6mfnn8qDgwXnb+yeAdwP5R0vF2/LL5Jp1K08fId
-	 biWmzJyIGLlD/e9wiW9zcsXjfvghnOXeDcy/1XVFKB6wRXF1ilwSHdodw25HAPo/lDcGP
-	 SSnnhbxLTj5SS/w4ABi3Gyt7QWYTPSZ8lOuQe0I5kw0t/H3uF5Cynsd7QrtzSeKY+yj/Z
-	 F67mCw2rIuWD3RwQNvbaKLh0masYyPpBNdjw7o5UDWgmA/8Ax2XZHIIQ8+6PZ9akaayWs
-	 N8NpH+hXWjpwRullIQR3aWs3nPhcjFGG80cJrdc6xt+oaXNo2VDRlB7CSNqfoGg7EAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XDOmXJB9;
-	arc=none smtp.remote-ip=209.85.215.227
-Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796289306;
+	b=fykXD9OKPQbu3przjdHL72vw/Gm9WcoxdUsrXuF28E9t04m9safGn+ghhA75aCPUYl2u
+	 omr5mcLZf933lkabCzKVq/ZSKbaAA9g8ROSFa3Ec3yXY4wF26lvF7JFB2ZoeA/Ks4LFbt
+	 Zpg4gYczjBHYmnpRXpFZM4AdHf4HpcHp7OlYxD79HcRI0GCv0t6C7s3m9t3j1+lk24bU1
+	 oJQlwxp3l4w35GGUvotJiYwxA5/EQCp51CmIL0RxmgPf0Pou7hSjuxws0gUEi8MDo7OpX
+	 qsp26OWfMeFi0aVFk9otrgat2ot1DcZt4ac+s1KZHFlyovvioY6XdDqAbd42WLBBvzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289306;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0WvBVLPIRQ2FBrz2ViKQ7fTVHsz+EAx29jVgUcDHar0=;
+	b=cW9NFK4d5okKHV6KPIWdSh4FovjkZajne6XQc5SHjNhnhMTeeO12AYdP9TkjNlNp8xSv
+	 x8INwd4+NV6eaG9JDV+9rMAH85lQuAP0bY6s0Es9WICo+sZeFaLdkMqzSxAyWJumkdDBH
+	 5cwAQdOUQyq3zJ/5PddqwKGdypCvuYPowmlJET8+/Y7wll4QB0RG+6hnOfgEDzOMLhpmB
+	 bz6sXVhxOmDlhLnHo5ZEoii6Fo3ZXDSpno97VLHmejAe9W6nuCxog0j1SAM2fRW+XBB+g
+	 NkMvY58J/2TbEhxyfJCcQ87XkYITU2BmQf7tYtdpJDgv7Ap+kSIpoOU4VWkHXcDq8jw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6Yt86me;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11C160A2628;
+	Thu,  3 Dec 2026 09:15:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6Yt86me
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796289306;
+	b=Y3gQ/hrxwpq37QL9JNCbcRXSdyUUN33Yp4hg0nvnEMnrOUVuSuKWQCcznV0bXIYXXgTD
+	 gb/g7P99GsSP7oJOe8qJWqbPre9+x/AXeZOBUp3y7UYzTDylt+Wcb75TZxSmn5Mdt3o7H
+	 vqIy9OwZP2ABsA09ZU6IRjblMEiH3d8xBXGuo2qXWlcnMkJu8a/myPEcJcA4A2BK+Gk3O
+	 WcgQmV+82o4HYruY/sZ9ndiyAW8DU4nVrB8P0dA4FthIRU3zuiTl8iCkp+jYJI+gbfmaL
+	 nNl4cxUoqvEZ2Ger3TM2LDky/6O+ObOqqyq2JxiBOF4BiY1ZhVpCZfUHeWT/sDwdHOw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796289306;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0WvBVLPIRQ2FBrz2ViKQ7fTVHsz+EAx29jVgUcDHar0=;
+	b=u07Yb6KwloZJY4l8M+kZDz6lSrusRqx4CCwh9MPLrGzfP4GVY0Q9EKpE5rAWRPMGK3zH
+	 myASif6nm/f9xL2HH4TVDEWWhAxa6vGA4a1PtddYc3TM6VXpXr3ER6z+wC6EJhWWH7YUS
+	 uC1/ufS1u3awjozEMj06HTBvEKWH8j9+A4JL7gjzAhkmV5OEivpVsJ9k18Y3nm8aZNu2V
+	 vr5pJ5CeIV0doS8bDGjoltA8MbuxBsg/pGW0chmdEuv7YpbsF1d/HgKUWcrDN3kams/kT
+	 YuNJUxfg97Iz2+Qy4FJTJMrrhtOpR/eciz0E4z5a2tWLVKBaHyexq6JB/N10yozendg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB82A606A687
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:15:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB82A606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XDOmXJB9
-Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so6088804a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:13 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289313; x=1796894113;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cCjgwuwJzYoXRKl4nv6RmRbrHVCfuOUQLVmFFJKnHMs=;
-        b=qGUikQ0g+m5D/THwBlunL5w94hQo2Yx86lio/MbJcRuQYe+XmuU/OJr6bd35XiXU/z
-         sUapHmx6yrCJC+cheVafzyi3tdcU0PFn/0okRPI2+xTvc5RdRFwiyV1e43hemR9MiPGE
-         lAZsiwUWAe2UtZa2G3UegbxpyRGpDNGj2MAe/6MerzHa4exm6zabHmSOXQWhpWASg9Sa
-         Tj3dbziEbs4uRTqt9VNH63/Yv1CMhuTSKLIKrJ6lK/LPj+5c+FJdVhlaUXE5yJdltRWC
-         rUEdXaq9YSVYJ4ElKWVTZ6864eh41z1c6p4Xezxu5EWJTRDnK+KR3zSFbrtAnxO3dz8k
-         IVXw==
-X-Forwarded-Encrypted: i=1; AL+hErEb2r6yWQO62PeK3hRgovGpZUYI+ejrEdBN5+rfEKySzhdy1lRrqSBgUiVvVhyzjzMGAZSOLbbHFzDy1Y8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ey0PVOsUJNspH+doXaHVOqnh43nJA+F8J4VWz6r37ed3lRW0w
-	bqj1oIZZBCEuZfjpEf/p1m0smZ5JExhtDolP2NAHBk901cXcqL9ogGheIpdOPUNaawPmyRTLh+q
-	yRCqOYfP9qz9FrCRNgkoy1FrT8psWZdl1r8yJmNl0xEzALXQFlzyVYgaPEb6tES526gBMZAGHmb
-	MlrshEDFnSJr6ZsTbdnRApny84U4LJaFe5x5pVG9MFNUY62Yo7dVdq5rqR5KpG8VblfypCKe6IA
-	xpM+CWGD1jiQOkoiFeoeuVlJA==
-X-Gm-Gg: AZFdTZcqARqSjuXQ57hYfZu9bdJmRZqGYxeJXTv//WfuxH9Y3yoU6uku0KNrd3ya/Am
-	YKHX3AdNHLP6DfvEsX/ZXVc8nysKg6Sz/uVPX/sMdM6Azmugn1KpyTBTbMvnX3sp68wZKZP6pX7
-	SDrkiefVFUXNWmnEmZnVFtW2gyigg5byHQX/b7NCrALOggX7N7IuE4VrSQxAu7ENzL9cjecDTE2
-	96gp9hAfebA1uE4Szgv/oINV317vmeKI0su2fqmrKqxnss5YZNU2btfnxzF7qfoxP9e9Q+IpS9m
-	7Qm8fkRFAQcKlhLjyi6hW21dbMkUUivnDzSiOVbnvTwPVwrRXvH7O5w0O00vyr8m9Fl41FjQGLf
-	rJyxWCIsKzwGUadtT2gGij8o35nASsJylVpGZMJ8VEGKCECC3zH5NXM8eCQocBOzccrLb+q6VEm
-	QXa3cFqVijkxLjPKElRwwwE4FzGlEAajLy8gIUTtxLAA==
-X-Received: by 2002:a17:90b:35c3:b0:3b0:9782:8721 with SMTP id 98e67ed59e1d1-3b41c946374mr40004639a91.36.1796289312647;
-        Thu, 03 Dec 2026 01:15:12 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c72f63dcsm1511018a91.0.2026.12.03.01.15.12
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:15:12 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2bde4c78so202243701cf.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796289311; x=1796894111; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cCjgwuwJzYoXRKl4nv6RmRbrHVCfuOUQLVmFFJKnHMs=;
-        b=XDOmXJB9YihYUmOnHw+hS0K5mEITXsSKh+B6cGbgwQUPmPscFawcrAAauEbVNKQTgz
-         yY5ytzdDkUb8m+mooWwnTr0a8ORiVCnvDgnZb41ymL7xSSSZR6ULLwMF71VNpbSwAzHE
-         y+IhSN/3iDYKc7QsdOFUH7ELDu/Yxs+WFoCvI=
-X-Forwarded-Encrypted: i=1; AL+hErGtxXTENCPvqFSAxcMhpFMF6SXqfKLD9OydC8j15kvsuCExPS7tMArmJym9DjL+mUY9UZh/dA6i5jXJook=@vger.kernel.org
-X-Received: by 2002:a05:622a:2283:b0:535:1b18:202 with SMTP id d75a77b69052e-55d769ea03cmr797075991cf.16.1796289311082;
-        Thu, 03 Dec 2026 01:15:11 -0800 (PST)
-X-Received: by 2002:a05:622a:2283:b0:535:1b18:202 with SMTP id d75a77b69052e-55d769ea03cmr797075371cf.16.1796289310557;
-        Thu, 03 Dec 2026 01:15:10 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d784517casm356148441cf.3.2026.12.03.01.15.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:15:09 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Ragul Balaji <ragulbaby@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	brcm80211@lists.linux.dev,
-	Ho Jie Feng <hjf3108@gmail.com>,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v2 09/11] wifi: brcm80211: move the rate helpers of brcmsmac to brcmutil
-Date: Thu,  3 Dec 2026 10:14:44 +0100
-Message-ID: <20261203091446.3360602-10-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261127061147.506129-10-ragulbaby@gmail.com>
-References: <20261127061147.506129-10-ragulbaby@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4CC4B1F00925;
+	Thu,  3 Dec 2026 09:15:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796289306;
+	bh=0WvBVLPIRQ2FBrz2ViKQ7fTVHsz+EAx29jVgUcDHar0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=g6Yt86mezFD81xuuO+O1d9Xc8n5FluE1tlBSu7atmTnlZSq4Yf/rvSuMnjBWbp21j
+	 7K91PB8k7djPnEbzZTQez7IRwgd8NTEtK9MG87VRYjxMSd1E6Kwo0SjC3oZ0QqT2DQ
+	 zT/bMGzVBCvMOZmhWPsXWATY/MJ0J8UxZlcfwDrhRU1GDLTfg9PIRDI9sZ7sN88xAP
+	 p8tLpLeSld9Y67Nr5HOUzxESsDmcF1JFvYk/bYKiA/W9s/5DRxHC6zJW1+3pewcjmL
+	 kgrCGxvCil5ziQNKaKOgtIsLooc1JkHqLJBq4KOpNpgv4qnX13uEpDoKPXN4TaZfGO
+	 ZDOAmQ99xkznQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 567E14F8BF;
+	Thu,  3 Dec 2026 09:15:04 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Thu, 03 Dec 2026 04:15:08 -0500
+Subject: [PATCH net v3 6/7] net/smc: update the urgent state under the
+ socket spinlock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,53 +83,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-b4-disp-ba1ad55e-v3-6-6834ff90c5d0@proton.me>
+References: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
+In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
+To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, 
+ Sidraya Jayagond <sidraya@linux.ibm.com>, 
+ "D. Wythe" <alibuda@linux.alibaba.com>, 
+ Willem de Bruijn <willemb@google.com>, Dust Li <dust.li@linux.alibaba.com>
+Cc: Wen Gu <guwen@linux.alibaba.com>, 
+ Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
+ Tony Lu <tonylu@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, 
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+ Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
+ Wenjia Zhang <wenjia@linux.ibm.com>, linux-kernel@vger.kernel.org, 
+ Stefan Raspl <raspl@linux.ibm.com>, netdev@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=5607;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=Fy0dIhaL7VK7j7kQ/CsLxmjr79frEYSGUfZNpefcGG4=;
+ b=li5iM2qvihywQVjsKScBkdDITZGf8R7DXGEgknUvFjiW26iy7UDQUhOP0dPaUxLsZVVevM9i9
+ xRGpYmBJAu1BGywFrf3MO+7rYKwlV35O2mAbySTL2EvmYZQgcbb3tqq
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026 14:11:39 +0800, Ragul Balaji <ragulbaby@gmail.com> wrote:
-> Move rate.c to brcmutil in preparation for the new driver.
->
-> PHYTYPE_IS() depends on the PHY configuration of brcmsmac, so
-> brcmu_rateset_default() compares the PHY types directly, which is the
-> same for the N and LCN PHYs that brcmsmac attaches. brcmu_ofdm_rates
-> is only used in rate.c and becomes static.
->
-> Signed-off-by: Ragul Balaji <ragulbaby@gmail.com>
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> ---
->  .../broadcom/brcm80211/brcmsmac/Makefile      |   1 -
->  .../broadcom/brcm80211/brcmsmac/ampdu.c       |   2 +-
->  .../broadcom/brcm80211/brcmsmac/main.c        |   2 +-
->  .../broadcom/brcm80211/brcmsmac/pub.h         |  25 +--
->  .../broadcom/brcm80211/brcmsmac/stf.c         |   2 +-
->  .../broadcom/brcm80211/brcmutil/Makefile      |   2 +-
->  .../brcm80211/{brcmsmac => brcmutil}/rate.c   | 142 +++++++++++-------
->  .../{brcmsmac/rate.h => include/brcmu_rate.h} |  38 +++--
->  8 files changed, 118 insertions(+), 96 deletions(-)
->  rename drivers/net/wireless/broadcom/brcm80211/{brcmsmac => brcmutil}/rate.c (85%)
->  rename drivers/net/wireless/broadcom/brcm80211/{brcmsmac/rate.h => include/brcmu_rate.h} (89%)
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Besides the move this patch converts CEIL() to DIV_ROUND_UP(), changes
-several conditions, makes symbols static and adds exports. Please do the
-conversions in brcmsmac before the move so the move is easier to review,
-or at least list all of them in the commit message.
+smc_cdc_msg_recv_action() sets a new urgent mark, byte and state under
+the socket spinlock, even while a reader owns the socket, and the
+reader tests and changes urg_state under the socket lock only. In
+smc_rx_recv_urg() a second urgent byte that arrives after the state was
+set to SMC_URG_READ is returned in place of the first, and the next
+recv(MSG_OOB) returns it again. In smc_rx_update_consumer() a mark set
+after the test is overwritten with SMC_URG_READ: its byte is neither
+returned nor skipped, and the sender, which waits for its urgent data
+to be consumed, stalls.
 
-The shared header also retains names such as struct brcms_c_rateset,
-struct brcms_mcs_info and BRCMS_* rate macros. Please complete the
-brcms-to-brcmu naming conversion for the shared API.
+Take the socket spinlock around both test-and-set sequences.
+smc_rx_update_consumer() takes it only after a test without the lock
+finds a mark or a pending skip, so a read with no urgent data is
+unchanged. The lines of smc_rx_recv_urg() after its SMC_URG_VALID block
+could only be reached through this race; drop them.
 
-[...]
+Fixes: de8474eb9d50 ("net/smc: urgent data support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-215220@kernel.org/
+Cc: stable@vger.kernel.org
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+ net/smc/smc_rx.c | 102 +++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 62 insertions(+), 40 deletions(-)
 
-> @@ -7,4 +7,4 @@
->  ccflags-y := -I $(src)/../include
->  
->  obj-$(CONFIG_BRCMUTIL)	+= brcmutil.o
-> -brcmutil-objs	= utils.o d11.o
-> +brcmutil-objs	= utils.o d11.o rate.o
+diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+index 564b976426ca..2680b91e882b 100644
+--- a/net/smc/smc_rx.c
++++ b/net/smc/smc_rx.c
+@@ -67,26 +67,38 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
+ 
+ 	smc_curs_add(conn->rmb_desc->len, &cons, len);
+ 
+-	/* did we process urgent data? */
++	/* did we process urgent data? smc_cdc_msg_recv_action() sets a new
++	 * mark under the socket spinlock, even while we own the socket:
++	 * test again under it. A mark set after the first test is left to
++	 * the next call, like one set after the unlock.
++	 */
+ 	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
+-		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+-				      &conn->urg_curs);
+-		if (sock_flag(sk, SOCK_URGINLINE)) {
+-			if (diff == 0) {
+-				force = true;
+-				rc = 1;
+-				conn->urg_state = SMC_URG_READ;
++		local_bh_disable();
++		bh_lock_sock(sk);
++		if (conn->urg_state == SMC_URG_VALID ||
++		    conn->urg_rx_skip_pend) {
++			diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
++					      &conn->urg_curs);
++			if (sock_flag(sk, SOCK_URGINLINE)) {
++				if (diff == 0) {
++					force = true;
++					rc = 1;
++					conn->urg_state = SMC_URG_READ;
++				}
++			} else {
++				if (diff == 1) {
++					/* skip urgent byte */
++					force = true;
++					smc_curs_add(conn->rmb_desc->len,
++						     &cons, 1);
++					conn->urg_rx_skip_pend = false;
++				} else if (diff < -1)
++					/* we read past urgent byte */
++					conn->urg_state = SMC_URG_READ;
+ 			}
+-		} else {
+-			if (diff == 1) {
+-				/* skip urgent byte */
+-				force = true;
+-				smc_curs_add(conn->rmb_desc->len, &cons, 1);
+-				conn->urg_rx_skip_pend = false;
+-			} else if (diff < -1)
+-				/* we read past urgent byte */
+-				conn->urg_state = SMC_URG_READ;
+ 		}
++		bh_unlock_sock(sk);
++		local_bh_enable();
+ 	}
+ 
+ 	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
+@@ -314,42 +326,52 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
+ 	struct smc_connection *conn = &smc->conn;
+ 	union smc_host_cursor cons;
+ 	struct sock *sk = &smc->sk;
++	bool valid;
++	char byte;
+ 	int rc = 0;
+ 
+-	if (sock_flag(sk, SOCK_URGINLINE) ||
+-	    !(conn->urg_state == SMC_URG_VALID) ||
+-	    conn->urg_state == SMC_URG_READ)
++	if (sock_flag(sk, SOCK_URGINLINE))
+ 		return -EINVAL;
+ 
+-	SMC_STAT_INC(smc, urg_data_cnt);
+-	if (conn->urg_state == SMC_URG_VALID) {
+-		if (!(flags & MSG_PEEK))
+-			smc->conn.urg_state = SMC_URG_READ;
+-		msg->msg_flags |= MSG_OOB;
++	/* smc_cdc_msg_recv_action() sets a new mark and byte under the
++	 * socket spinlock, even while we own the socket: take the byte
++	 * together with the state it belongs to.
++	 */
++	local_bh_disable();
++	bh_lock_sock(sk);
++	valid = conn->urg_state == SMC_URG_VALID;
++	if (valid) {
++		byte = conn->urg_rx_byte;
+ 		if (len > 0) {
+-			if (!(flags & MSG_TRUNC))
+-				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
+-			len = 1;
+ 			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+ 			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+ 					   &conn->urg_curs) > 1)
+ 				conn->urg_rx_skip_pend = true;
+-			/* Urgent Byte was already accounted for, but trigger
+-			 * skipping the urgent byte in non-inline case
+-			 */
+-			if (!(flags & MSG_PEEK))
+-				smc_rx_update_consumer(smc, cons, 0);
+-		} else {
+-			msg->msg_flags |= MSG_TRUNC;
+ 		}
+-
+-		return rc ? -EFAULT : len;
++		if (!(flags & MSG_PEEK))
++			conn->urg_state = SMC_URG_READ;
+ 	}
++	bh_unlock_sock(sk);
++	local_bh_enable();
++	if (!valid)
++		return -EINVAL;
+ 
+-	if (sk->sk_state == SMC_CLOSED || sk->sk_shutdown & RCV_SHUTDOWN)
+-		return 0;
++	SMC_STAT_INC(smc, urg_data_cnt);
++	msg->msg_flags |= MSG_OOB;
++	if (len > 0) {
++		if (!(flags & MSG_TRUNC))
++			rc = memcpy_to_msg(msg, &byte, 1);
++		len = 1;
++		/* Urgent Byte was already accounted for, but trigger
++		 * skipping the urgent byte in non-inline case
++		 */
++		if (!(flags & MSG_PEEK))
++			smc_rx_update_consumer(smc, cons, 0);
++	} else {
++		msg->msg_flags |= MSG_TRUNC;
++	}
+ 
+-	return -EAGAIN;
++	return rc ? -EFAULT : len;
+ }
+ 
+ static bool smc_rx_recvmsg_data_available(struct smc_sock *smc, size_t peeked)
 
-brcmfmac also selects BRCMUTIL, so brcmfmac-only configurations now carry
-rate.o and, after patch 10, band.o without using them. Please make these
-objects conditional on a driver that needs the shared helpers.
+-- 
+2.56.1
 
-Regards,
-Arend
+
