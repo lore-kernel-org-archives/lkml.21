@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292993;
-	b=J3A1Lybl+wzHKba9UFfVCXmMpb51+hF/tHI+Fi3m6pZTi0ypA4WMmfD7Yb04PfaodLGo
-	 eqJ6tv983rNhtefi2XMCi3WrfDOc6nDDK2ERqrZ4G3lX/5JfNhUDRS9hvXHgMCrUMnQT9
-	 dxwr+c8yW326K/f3/15zZpwZ8Bab2a4f2g5QoMk4hgkkPXwetCPnB6mXSNzAs89nTnVxO
-	 H31+9Z2vTpZA7W3e/sAkPprCl8ca7yph2Xs/Hj+IRPlJF7eh2bC6IV+zl0L4ZjPkk19mH
-	 8H2EOUzH70c7V/wKrtMVMQlkg4FzU4AuVCKHDLAMUkvVsrCLdl3bUbpVbXaBMg6m0Ng==
+	t=1796293011;
+	b=dyz8LrBpICX4GNHeeaSXQQXfJrckB6yv9gHIKHFKRU84sMY1QxzMjxqQ4MSg6pkSXqXC
+	 3azCG9F5CjnTQNnNaNOOluUOoSXKq4bI9kSnlPNwEeFcoAxcOSETO1pKkckc7z7h67GYH
+	 D7nLLBIgA7ac0hHo0mXP3WG6pPEME9FEjitZ9JmRss8jiBiqeQkB/33SW6EJsTgex3DBl
+	 yQJRBEdKBe3+JsCMIdTTit14v/HdF+uRNemNUunxTOepzpTNrco9C5vdNLYyvLis7vbCP
+	 egjVuw+0FlenolQvgA07468qzuWngftVcpr7UaBsNwYQZzY9lmO0V8+HYwdjNO1KeSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292993;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=/lU2WRUG1Ir4yC1QthQxOmqN7luOm/XLdgr+RDDEVuU=;
-	b=2ytU0a59K2zEsZ6nrgqB2f8U2NUXQtuo30qURGeZzveB05qpoXyNHvRy5ipMR08abtgJ
-	 LSwfz3C7k0/O6XgFU+pLI+0uIolGvGbDsf0O2BGCln0ncW15MJDv1e4HmEzYRzww2WRJm
-	 S7I8WQuRmLy5Zt6XwAFGs9prgD+0z18a0AfNtsPO0e9hCH23VhqoXPZtwy7MZMC8Z3E+G
-	 rFporAYI+Ik7Kma+tYg1jraPy43S5vliwCWGPxJ5HpZM+kfsROGymqPJmYhcHvd4H5Q6P
-	 vqrgRXzmvP4yPymLTMICgH+wIqFf8zh67dgtkvOUmbzbNE7Lb0N5Y42NO8CGQ6OK4Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=8HlKEd8UezWrLzc2Sk73uiuOIPvLocHOQarr9+PQKeg=;
+	b=EpZCMn3pS+BtntDbDyYDDC24iF4CW0dWEKo1p8xVen52uCzdbM5nQAUpS7FJM3s3eyZK
+	 lCc6KXcyjvnjI3oDBES9nPkvO6h+DTDjqbFBqoRgTU6Q696mWfhc6zLXERLkd14fndGEB
+	 6gOzSaUqQws9KlTPZholgzn+JXuuQ7TT3JrEqyBsXEkaoGHSRYR3GD+eozKizGER0HZ8Q
+	 +Ydu4AQ/RlZ4wkxokLoeaIE4AxW8V9dejB4HsluPWBWYoeQ3GZGBWxIdepbsO/f//Tn9u
+	 kWsM4bEWK+zMYY1m724Zbq3wKyX6N+11QsPJI7aG1wqVIky850A4izNGregInVNObwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FZAHUxed;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kdznI+mZ;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 919AB606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 919AB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B236B606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B236B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FZAHUxed
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796292991;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/lU2WRUG1Ir4yC1QthQxOmqN7luOm/XLdgr+RDDEVuU=;
-	b=FZAHUxedGjSCW3WVS941xLUB0Xzre3TLr7PkF1FnzhfuWEi0+NnaFvBctTN6TdpFd4i0Sg
-	iBSSEtKezOVkNqHUWqwzbvE97AvnfvpLQALCRp9FK7biNvSEvTsOvHD2+o7NMdmKv0FpGg
-	TUcUa24Ib9oCcCkr8J7pQhFUAsQqTbU=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-477-rh3TCp0kN_eRqom8OTeyhg-1; Thu,
- 3 Dec 2026 10:16:25 +0000
-X-MC-Unique: rh3TCp0kN_eRqom8OTeyhg-1
-X-Mimecast-MFC-AGG-ID: rh3TCp0kN_eRqom8OTeyhg_1796292984
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A38BE1877EF3;
-	Thu,  3 Dec 2026 10:16:23 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B209830000E8;
-	Thu,  3 Dec 2026 10:16:21 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Thu,  3 Dec 2026 11:16:23 +0100 (CET)
-Date: Thu, 3 Dec 2026 11:16:20 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrea Calabrese <andrea.calabrese@amarulasolutions.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] signal: simplify next_signal()
-Message-ID: <axFBdDMEHDH06SEB@redhat.com>
-References: <20261201203145.299191-1-bradley.morgan@linux.dev>
- <aw_npjc1o6_J7-Kd@redhat.com>
- <89A26693-0D11-47A3-8F52-371A25E47F36@linux.dev>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kdznI+mZ
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c1479a959aso11423542e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:16:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796293009; x=1796897809; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8HlKEd8UezWrLzc2Sk73uiuOIPvLocHOQarr9+PQKeg=;
+        b=kdznI+mZQgUUsHMykx43ioJjMZQl3a8gBv930WyLX3EGO7GWP04Iwa/WUKRbbg1Rfy
+         0eZTj5SrXnmq8BPC0Xz4uYxyLTLskzA8EpEhytIsvS0xNg5845qmRC7NKq6GQ3WCZKGz
+         4jHC1TuXqFn3WeF6UI8u2Fjr9eAXS6lpWXPnibJ18RjSvqeAEvTdUG7rQ4rWl+EXdR6o
+         eIae1mC6x1jpA7ZaB+HvV2GGTOCq2+aN8HitaVqFKrCvtpffZJHj1C9LbYyHNUiYuCMo
+         +QQmzSQmGRQIEWR3Ed8K0r7apapzLiPZMC1KXmYRAO0jczZDb6adn8CpCk2UIwDi7RUL
+         J88Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293009; x=1796897809;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8HlKEd8UezWrLzc2Sk73uiuOIPvLocHOQarr9+PQKeg=;
+        b=nFfEyXy0tlzqa01PenhenjVbr8VL0ClMmyUPZdmyp3/pElzyAN8/I58hTFRkZbwSfh
+         wj3ksOWGn/y1w9c0Bm4+vdKGkd4Vilst6X70Qu3LrwG8KGtj7bWXoQzx4HTue2/hC7a7
+         708foEBHjiXJKQkCCt7J9b4g7gobXCLm20j+qkQTwqotDgPlOPlJ2VwTudXWMAe0PczH
+         jP+vbXO/MVFOiSqjVXSZ60saDFiGeDzf0qrAuFxMrrY0aVraePYxlFRbEgrLKz2N/4jG
+         sLEtcZWqmgiK21zAj4xtKweL95ZVLS8GUCnM3gjQb/U/LUsp5TN92tCwd61VMTTI3r50
+         N0TA==
+X-Forwarded-Encrypted: i=1; AL+hErEGx+0ojqtTu3luObphFEyc9tiKAC6jLHFqrOSpP5gQGgCNAEHHjvyqtLk2g1y90L9CV/fuYFnDjmm3Ybw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+n0/sSlWHiY8veDcLjxfblWQTsBUmwyt+l74X1e8bcGHuQpFoY
+	wEwxh6XpkGOL8+hj965ftw5EUTty0ZcgLu5+Pba0lQj8gWXOYwsMuEtKdLsjvIO894k=
+X-Gm-Gg: AZFdTZfQZKkCyA+/iu5VKKLzzgZyaT5pZvBQugo0d/XMVaV0NFizlJ1QNpKp/tTyoZ+
+	LUz/479+b1H+873uyuNEt9cfE6hNJm/JTi9PaBzMXBrILXgFUfkYyrSxzHk7wtTi0Wu2GhvRsz4
+	qTsRpYDFl4dXqawfEcc5bQtNQn3qptLjyTmmara2cN2ElzTE6ND8YRnGZPK4yLr2lDSSsqX0Pyw
+	RhbM1IZYTr6DI9oi9XlBoWv3Yd9ozxkJfmiYakVdgcPirZXwKsYp064GtDPoaRPgCmuinVimJfk
+	Nw1cwrPzo1k+KMkp33gfmvzQnwBGm79PyNmVe8EbZm1OT/aLL/4iMbDqWldb7N++MQZ3Jga5btU
+	m8ihjHjUIe9BbFHclKy0ZnPgknsVLEifX6TcuHx1FBXE04yaliYuBEz0yQibqul6vOGeAFjeL6t
+	DM6iAfSXaaBH3teZiMlXmXNE8tq3u9uFGRVH60sFKkhAqwgbtWR24N+5PFFvb+zR220LcUE6Fck
+	dXne6nKHr2gTQa8Cd7jMhP9MwH9m5LK7vR3D9KMvt/kYFNvCHMNNuLWD6Xx5JVX/W/o19ZNv9nZ
+	lQLt1bnyf4cmhz09f94uhk6m6k400UiX0BX6+8530CzPgEl+dmi519n6XBOg
+X-Received: by 2002:a05:6512:401b:b0:5c3:384d:e2c4 with SMTP id 2adb3069b0e04-5c3384de3cfmr7489346e87.61.1796293008530;
+        Thu, 03 Dec 2026 02:16:48 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0176fcsm10252573e87.34.2026.12.03.02.16.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:16:48 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:16:43 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <axE8zBsGqfXQjBtA@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <179573913907.519186.16798649738277789303.b4-review@b4>
+ <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+ <20261130203738.GC114472@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,20 +112,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <89A26693-0D11-47A3-8F52-371A25E47F36@linux.dev>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+In-Reply-To: <20261130203738.GC114472@nvidia.com>
 
-On 12/02, Bradley Morgan wrote:
+Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
+>On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
 >
-> On 2 December 2026 09:40:54 GMT, Oleg Nesterov <oleg@redhat.com> wrote:
-> >
-> >But let me ask... Since you simplify this function anyway, perhaps
-> >__ffs(x) make more sense than ffz(~x) ?
+>> After IMA is work will be posted, I'll look at finding the instance
+>> through the class device instead, so there is one ID and no limit on the
+>> endpoints of a parent.
 >
->
-> could this be follow up? Or do you want a V2 with this.
+>Yeah that makes more sense and more broadly we should have some string
+>based way to identify the ROT for IMA to use, somehow. I don't know
+>what that will look like but it can come in a later series.
 
-Up to you, I won't insist.
+For IMA, I have following identification in mind for now:
 
-Oleg.
+kernel parameter:
 
+  ima_attestation=<family>:<mr-name>
+  ima_attestation=<bus>/<dev>:<mr-name>
+
+The device is named either by a family of its chain, or by the bus
+and name of its parent device; the "/" tells the two apart. Exactly one
+device has to match.
+
+<mr-name> is what follows the last ":". It is either the name mr-get
+lists for the MR, or the alias "ima_default", which stands for the
+MR the provider marks as the one for IMA. The MR has to be
+extendable.
+
+Examples for a TDX guest, whose MRs are mrtd and rtmr0 to rtmr3:
+
+  ima_attestation=ctlv-attestation-tdx:rtmr2
+  ima_attestation=ctlv-attestation-tdx:ima_default
+  ima_attestation=misc/tdx_guest:rtmr2
+
+A device whose parent is a PCI function, and any attestation device
+on a machine that has only one:
+
+  ima_attestation=pci/0000:00:01.0:rtmr2
+  ima_attestation=ctlv-attestation:ima_default
+
+MR names are unique on a device, contain no ":", and do not depend
+on the order in which a provider lists its MRs, so rtmr2 is RTMR2 on
+every TDX guest.
