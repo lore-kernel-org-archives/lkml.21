@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796277494;
-	b=Ri2hwcyUyZFlxjJrxWyWGvLiThxoIGqwn8o7woZ0j7Zc3ijxGO0UvNEzma7FtDPIUrYi
-	 j4eG2eCSq5p/BnsRAKLGsZzNrVK4NiUfXfSesyqhQG7p3RgcIMokRdWXWrGxDTwTql4ME
-	 PjvL5sW9RBlfDpBideUtEo+7UoMKCCyTN7eqU0gVUUdaxeYWa2fHajjBapIBmZw4Nsjd+
-	 PPstSqG5YXogHJsmCPZjFtLkwBmmmSoG+3G/kN99ApvmNVa1PaeBzdVUl7v0D5vzFYqH0
-	 v8Gxm4yID/5fjCEAgI2pmKYlm22/6BGF5EvPva459UB4BtSEN2G8byREDg1xksAHAtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277494;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796277522;
+	b=xGzzZEQZyEXRoliAYlUlxFvycVYgzN+PKasCjHI+y6AH+7E7O8WB7LbKxRXSOqKkQK56
+	 kPKzi5uMMzoDpT7yBuPGZMfJiiz3YGXEwo1Lz9iD3HzEFAEF3Y40Tbyt5TZhNrG2qJXKx
+	 X4ZuaQrWS9emAvKWMd152hV8Tnd7XtK81a7rf2F3S8+ikYPHEeuA7kOzVFkxns3alNkN/
+	 cJnTU+WTlgI1PrvptJq0218XxNWK51efi3HXBS6Rtfw8rtYKdu5PIJkffr2qip3S8h7bF
+	 uZKtMKGhA1ybRJqKCDo4NgeIt+AHNGcOM1+9nNgoCN/YauxpLvx0CKPC4Mn/xLLnFpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
-	b=oNDFk09xX6ffdzyyKfK9poHuIstZJ0iF51m7mA1KsPtq8h97Ptllwt9HFbMElMQj9T7d
-	 FLg7+bS4MEV4KUO69lptFO6QB4adKkaeiYdteC+7kZ+HPBA5Rd819XSiPdVvU7T39iNef
-	 rWK4TaB8FLjw3UKrlsIjlbTfI6rCNCJ8MhLyecjgKOmbY4qMuftEVMrHH3YVXXx2AmDSw
-	 mqwQeXcy5aHmv5BHg8nlwZKNIq5plQVcbnQfKpTamyJ2QULLG8KFb8NNAQsDULgGBnvOG
-	 9oMJyqkotpaOioVkm7nn9wVncSqpBv7fp8Yyy25WHcLR0T+fdj0bWBiYET1BeABmngA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=WmDmeBTZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
+	b=HkWbENm0ZXGE6N/+/mOEB1lB8LEnxKA5PyQ66KjNYr33QUQ1c/gWDajcoD7KqvTLlylP
+	 GbrRttuKt8h1bfP010ihmXwq1X4cnESmTR2ICAGqMOQCIO36GnKUV7IPLZ+7cItMMTZI9
+	 P4J83aI3eMTODECIeJxtsu1kIFvisbI/Nlv0xA93jYh4dOUSxY3cnA5pYQKpTXNjZVjWO
+	 WCycsviBY8hJOeEcb4SNZX/qhMkf1Vgzpq+lwYU5dtgYAxgone3Tg/0HhGmAXobYL68I0
+	 kkVAY49Glom3AsbNa9iV9J2jcJw/HsIMvwy69aKXJmCNAUr2Uqlv41BG+P5ehrDP6tA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQGR0CWF;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E6D606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E6D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D666606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D666606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=WmDmeBTZ
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so144709805e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:58:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796277492; cv=none;
-        d=google.com; s=arc-20260327;
-        b=a2LqhHY94MQQtUq/TryfRjvvOG8RcVeyL4Uod4a+MeO5z8nOND/O7aaKq0H/uPVXzr
-         xWfLCDKjzGPh/R/ohH4zb5nG7fyexFcXzDG9+Lg+9vOGjA7FKC7doCSz7s5D6dq0xKa3
-         LHYV1O3fOarmPSaJNYnCU9eTmuhwEwgAH/WJRSR9yXaz4WaLABUe3K5/WkmmJO9n0/e1
-         mcpFsqdEG+XW2ovoyLO3iJ6K/FbKeasJMCUXp7Z5/TixsuLKVlbXshCxyffzs5IAjc1l
-         aqHvYrWWjrzQra5Jfwr04Bctq1RFZJj/dEaBaEg5nmLqGsq7+9QXqBFitEnvgKsTgJxt
-         +G6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
-        fh=7M03RayBp7YQqrluWFTgvHF+ck8nY8UjyVRVCbtr5hM=;
-        b=SXfS8xbWK6DpYduuxW94Xs+js6vK8ySzyT1E3OcF5hHVc8VP0Mkq3qsR27NfSmLtDB
-         sKAk2+fDaPNRe60lURBnM3bHKZDUMU0J3UqP9x+ZMUyM8o/FBdnBZSHaZ0vQ2YUYk0kf
-         R4E/JYQUu1TDiB1TV8stPdajsJf1e47ivexS8zReWRuK9EhRWIIawehcqe9J6G6ytrtc
-         CTtA80QfE7vzPN33n7yVvU5kXYKlS9K1mhijZssvOltFmA2Dx0Xi3W+gAAPxCqgHnzHU
-         c/w9TrUuJKCmu89Tt0zS3FoSnZCPqrskcSjXOo0ixEWiyCh5IKpvJPoGwO36O9WqnLQq
-         nxrg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQGR0CWF
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so12841328f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:58:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796277492; x=1796882292; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796277520; x=1796882320; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
-        b=WmDmeBTZmfJq2PY6GYjiNGY/MTPcJcBzq8K9cTMMG50ksvJpSfVQvNBknVd1HOi6FY
-         q4eELblYfQNx//zBDvHJv0gpswkhXLjS91yaJ9E6TYSzTpBPYqSLCe3pDk7M8/cozSjA
-         ciGTRu0q8rk11D7S0TbOlhCKcyVwy8enEJcoMd0lQmQP7WIep9JTTq1qhyfRxWDWkn+X
-         Opb4S1W5+3dcnsFhMX0gHN+TPDv3HHEQei76vmnbpQW4YOuJfx4tPRkhLDnPn9SHCgLp
-         0d1EaZb/XoEBJgjySkendghnFCPzCiVmHxMPF8Dz3w2ny9FQIooJxiHRxPfl1lFRcPbq
-         ndgA==
+        bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
+        b=wQGR0CWFLoGx2Eh9civWqKAGakyssQu5IU9wHAq4aHx8anOVVg9eyQ4w1iYuXOrdDo
+         agdnUokn0rrPZ3a6lM5aFpHmaLKuIw+fV1WQAh/CUo0rygq6OzDCbnMZzoAgcCVN1Sad
+         S1SExBr/GfoIq/X/V4Hb49Fg8fAZzYY1jvLEIhcSkQH103mQNhM0k06WHAuk1UuuM742
+         XMAjiC88uK9fLq2qBciTXXFS32oeFVy5KhLCogP8CvGVAqcI2pz5khL+Lo4G7rL5/Gvt
+         NUnM5S89y1VJet6V4pQHIeggFvojaQI/BCOPRlFMNktugyzJkSxpaLuFCmkm/4yAKnpv
+         tA9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796277492; x=1796882292;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796277520; x=1796882320;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
-        b=eC4erBuioKdAvSVnCoyXoVxl+qw+8dDQNfbGarOgX7i9EzUUhhmf1sDSV4zaHcMwDV
-         mnDORyJT+/hxNpBWypvIHR4K4jmy4yPmbnRYiKI2AgDa8t2NEMtjW0k5mjzwwusikvo9
-         f/hDUZRU2AJj8frrPs5ffopoAy28gM40jKUQe2AsesBfmK6CA9cWbIWwj/noJvlldEzG
-         G7fskVJaGBJDaKfoR5g6BkN6ScglvbJR80Jv7YmyoH3d3qJzHfumfaBceM8kasF7L+4O
-         Zvq3sUZRyN0fJVgjUSfNCaCyUeJMp+7SiuFVqy0cVnCo4qgonfrnOMzY52ksTzPESewL
-         yhhg==
-X-Forwarded-Encrypted: i=1; AL+hErHi1IQolSxbfrppK+TiYRL0TMDJSaVKX9FJ7nFURRynkc8lyDXbq1aShUpqiHV3NdB29J66RdG75e/s/Yk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DH3U7cN/8Bwxd6XvZB5N9pp6zrjN/ZGEHLod1lEgnDkploi2V
-	Pfaq/klmtYz3B4UUyXzz0+yWLzazYi9jOIDtKRXvlHOmgkSWVrzWv/jMkryZv41RoQBYUPYsq3B
-	EzE2t1yMyVz0nsrqsLk/nx9AESIlHfFpgHsL41y5j6g==
-X-Gm-Gg: AZFdTZffc9cVQy1AVPoR3lSmxmzrTvlF2Tmv0J9qonc45vu0lXp6cqsyhjdrZPddXVD
-	DdPbMiQkjTdT2WvXIOG2sr5CCHYtBFc8NAohKT502y/UkkxNAgzfSfaGiGsXs8k4FwTcyhKmijF
-	Hniqaum0FAcc3ruZe1CEYr0YnK7X002hcC6GF310BrnbXOw8J4CES+66yUd+dnIpcr8kApSh43/
-	lYo7m1Y1aCl8eaPsh0HHewXPZ4SYWCiPLbCaJFjOLXBIccg1BYOimzmVFJ7Hh3r9ZFN5oRnCVsD
-	7ncxU2MG0nGYUIud5N8Vyl+H93K+clA0LrnyKpBk7k15wUDiG8/AJ8yUWPGZT+r0VxYQ1KISiJf
-	rticT9AAHu1TvRQ8aoAJ3uqx03vqtoRf+849MRk644c4YNX5ffoIz/zROXLxCjQAzFBNL3PNk2q
-	wBL3jhgVQ5XlFHcjpxnap8bA2+1XeJEOnuFNluhpAAlq5cFvz3xZfqafs=
-X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id
- 5b1f17b1804b1-4bb887e265fmr794460805e9.3.1796277492076; Wed, 02 Dec 2026
- 21:58:12 -0800 (PST)
+        bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
+        b=j8d0drhY5VQEsJyXXbnnAzMJQUOGofTRMyuXmOcvlRaW1DTdM7+g9ZJjYl890L/8JU
+         I/OARDuwSZF1ZWAQ3Su42NEyBHPN5TTcngr5+lmCWbmhr2/lWsb/6hkmW0CfkDMLLoAD
+         RmMBPAJufl/9owGLGC9SNNYnWzdGTZNcne2vFjRVkD/6kpmItdrWElXAxcJEPApnrdwx
+         vOgVxzZxNKSfy6KTP2P+/nDBjlOKXg4D5QztuG2GuNWru8+aV6OGWYlpqqhYpK5F6hvY
+         pogLlyCXsN9gyrg3N6Ll+V1IiQaaf4Nk+2oxpLZQDsbQ77tMFggMM6a9WffM/cWWLY63
+         TTlw==
+X-Forwarded-Encrypted: i=1; AL+hErHVtpKFhFNPph7pxpCaWNSVCIMAEm4NwzSpFVP0JLqifB8q6G3+FVyTLwUPU2l/px5iO6pgBJs2qWzYDd4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vemttBEr1Ot0BBsNZJFp24OyKOzrWgJZ/mojyYB5uBmF9aJln
+	0Gapzj3YmIFgogb/rBIYouyS+GYtSKFI0WK2cLPzsmXMrRpXPIh9tK3VupUn9P4qiTUJIrfF
+X-Gm-Gg: AZFdTZduqqp7/V0aBdcOeeN4X2Uaj2yv/mk6me/t0UvmL6o78x25q2yvSBl9sbX3BR9
+	TjituXL4SKot9WMBEIt5jqYLR5snSfDp2gerYgaMPWA3m8P/Yjl3ZUZVFkog0ujS/5y1Rh/APix
+	Xn7kGZGCmEBXCUXRpryM8oFZGvO3QFT9UvBTT7T7VSPl/GU8CDaap91cUgMFtvD9u3PVa4yMoia
+	Td0beQN4v88c0zSUTO5lZtSLBmRaXV/z5Gr+MPgF7QYvvaPoQ9SDJSUyEFDT4StCeWTjrhiyXop
+	K8a16idm0DF+Rn01Wz/sIpM84JeNy/0pxhj/nKdag23OZ9WtplqLaoJVR0ThUzCM3xj3xJoNJZ5
+	ATCNJ6dyP83sTS79sLxhOwV0OkZqS/cJCHz5oR6qH4lmL24xihP+je5O8keiEKrag0JvFf91gY5
+	ZwwGSTt3E7er8j3XHKkCKnWt5YWL4NoFMMIKKZ+ggtTNTalax5ZQHyDbd29U7GHzkBe43M5tX2s
+	ZWOX6aulRcq3Qgw6WbjKK/oN/BCXoXyZQzrbipZfy4D8Pav0FYKns+rIaI5DsIa9MegabdrN7FU
+	++8t82aBTqyrnT9s5/OOEiy6wnb/bWSXWaMYROvtBTTV3fBTD1KWwmR39hynd/KmHQg0yJq43/+
+	Ex1iOTfC2JVK5XubJxA6AMSml+YiQM17pbP7FXQiQamZkq+1RGmqjfxhpt5DA6jIHtJMXuJ4Ywo
+	ShPu/UBT1Jg2k=
+X-Received: by 2002:a05:600c:3ba9:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bb8881c741mr991255855e9.6.1796277519845;
+        Wed, 02 Dec 2026 21:58:39 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm93908661f8f.14.2026.12.02.21.58.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 21:58:38 -0800 (PST)
+Date: Thu, 3 Dec 2026 08:58:34 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Liam Georgiou <epikman20@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: atomisp: Removed unused custom V4L2 control IDs
+Message-ID: <axEFCv7zDCBF4csG@stanley.mountain>
+References: <20261202220848.76736-1-epikman20@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,60 +101,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202114905.1357-2-zhangzhanpeng.jasper@bytedance.com>
-In-Reply-To: <20261202114905.1357-2-zhangzhanpeng.jasper@bytedance.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Thu, 3 Dec 2026 11:28:00 +0530
-X-Gm-Features: Aa3M54pJRqWJrjVTbxoCeczmFxPYPZcKiXYnWTJOG45xCGpZmtpcWZ0EfNcg2O8
-Message-ID: <CAAhSdy3TNzj83ENiMFzx59yvrucXQE4uAAc=QKbMbLq0DxeDQQ@mail.gmail.com>
-Subject: Re: [PATCH] irqchip/riscv-imsic: Fix vector lifetime during IRQ migration
-To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202220848.76736-1-epikman20@gmail.com>
 
-On Wed, Dec 2, 2026 at 5:19=E2=80=AFPM Zhanpeng Zhang
-<zhangzhanpeng.jasper@bytedance.com> wrote:
->
-> When fio runs in a guest with oversubscribed vCPUs and a VFIO
-> passthrough device, the host can panic on a NULL pointer dereference in
-> irq_can_move_in_process_context() due to a race between IRQ-domain
-> teardown and IMSIC vector move completion.
->
-> Teardown can free the IRQ descriptor and release the destination vector
-> while the old CPU still has a move to complete. The old CPU can then
-> look up an IRQ number with no descriptor or forward a pending MSI to a
-> vector that another IRQ has already taken over.
->
-> Save the temporary MSI ID when setting affinity so move completion can
-> use it without looking up irq_data. During teardown, validate and
-> cancel the move under the old CPU's lock. Clear the retiring vectors'
-> enable and pending bits before returning their IDs to the matrix.
-> Clear the temporary pending bit if no other IRQ or move uses that ID.
->
-> Wait for the online vector owners before returning from the IRQ-domain
-> free callback. This also lets any chained handler that has read the old
-> IRQ number finish dispatching it before the IRQ core can reuse the
-> number. Offline CPUs finish cleanup when they come online.
->
-> During CPU offlining, complete the move on the outgoing CPU before
-> clearing the reverse link so pending MSIs can reach the active vector.
+On Wed, Dec 02, 2026 at 05:08:48PM -0500, Liam Georgiou wrote:
+> Removed IDs:
+> 
+>   V4L2_CID_ENABLE_VFPP
+>   V4L2_CID_ATOMISP_CONTINUOUS_MODE
+>   V4L2_CID_START_ZSL_CAPTURE
+>   V4L2_CID_EXPOSURE_ZONE_NUM
+>   V4L2_CID_ATOMISP_SELECT_ISP_VERSION
+> 
+> This works towards the "Remove/disable custom v412-ctrls" TODO Items
+> "
+> * Remove/disable custom v4l2-ctrls
+> "
+> 
+> Nothing was using the IDs so I removed them.
+> So they are currently missing
+> if it is perferred I can come back and re-add
+> them and just comment them out.
 
-Clearly based on the above commit description, multiple changes
-are being done in a single patch without clear explanation about
-exactly why each change is required.
+This kind of meta commentary should normaly go below the --- cut off
+line so it's not included in the permanent git log.  However, no
+would ever want you to comment them out.
 
-The commit description also does not explain the failure scenario
-in detail.
+> 
+> Signed-off-by: Liam Georgiou <epikman20@gmail.com>
+> 
+> Date:      Wed Dec 2 16:47:12 2026 -0500
 
-Break down this patch into small incremental patches without
-breaking git bisectability where commit description of each
-patch clearly explaining why the is change required. The
-cover-letter should clearly explain the failure scenario that
-you are trying to address.
+Why is this here?
 
-Regards,
-Anup
+> ---
+  ^^^
+This is the cut off line, I was talking about.
+
+Wait for 24 hours before resending any patch.
+https://staticthinking.wordpress.com/2022/07/27/how-to-send-a-v2-patch/
+
+regards,
+dan carpenter
+
