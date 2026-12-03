@@ -1,122 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310592;
-	b=uN7Ph94nERLCZeI97oU+V1J27woyd5e7QAGM3omK/tO0I8jPp74RxGSH+PQqV8SCN+p4
-	 R5zQXL7h1JOby+hmV09bK218TE8iZPqGkW7r6TGADL7L9nhQq4ZD7zsnWCV2Vc9C34az2
-	 wk6YJk9NhhUso1f3yMZaooFkS7fULHamrpVhs4gs+vtdORuO8tzCvAO87IdFK0w3v/kXn
-	 oSFyrdrCEc0eIShmOukTV8sfnV5AXeSSQOnw1XQ281hH4DkYoghY8UkkOHdE902TADr5A
-	 r5Be37k9bq8p6gYv/pReQKu4/P7yuCuptVoHj55mj3J87xwVhr3nsjmNPPSnPD1Xulw==
+	t=1796310599;
+	b=uSImZ+B+lJX+TzBshWZQOkQFCVmtzxsENL3JcQ1wS7ORmtI+jBgrJVsZ0lNNcFX1OYiM
+	 X7o4/LcmGDxtx+IZTFTtT2e5EMxJa5a98nLbABV+BdCIaZMbsNelYRlVaU+3InTMJUZJa
+	 mXC1AdLVt5UY2gJhsfYuVcd7RsjhL8oNzEQo5PUbKsJJws5VkOg1RuVAY+A1caO78nliN
+	 R2qHZRsGEakgmQDdXUDgKeTK6onAvXPvjvgwUJLHok33jgitpx7LtI3/9Uv1p6TCQy1Jd
+	 UPZ/WdwtrWOxSMqc1PVcuidZ+nCPyVeMakeaNa9REZ5GN0LkwhRVFFizhBhCyB0oBYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310592;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=GGElu0ZV2aeV6LusmJeiAwQuybskI4Yn3iFeIemuobU=;
-	b=YoeTo3vzQq5OxOekMK+CCIcYXebyBZ+0rWoAZw9b27q4gxpu1oo6g7QfsqOuzSrK/Hjt
-	 7V6YCY/Abk9FXV/4FRlT+DMLU89vslfgCNuiuoQq2cE8S5fnC1zpqFgFDBRSSIxs58lxY
-	 qSA85Ci/YzgV65jVp+Fw9og0qRoJFq44wdw6rIpm5CvNy0oXIu/Rnaj4lwCpE0V9fyns4
-	 KSBo7WTqZO0pOv8wfj3rTo5OCIboQ3zbeKfNIF6ewteTXwixueHbVISteGQNnYAQs5gPw
-	 AtoedBILZfAH3WI7G3O0ERKck8KE3H8gIMirB4AFdTtRFT91cMYKBEw9Fsl4hVYoq5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310599;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=BiENCRvHotn8esE0MrhEhFHg0QiaRxwhYcGQ3ewbQqY=;
+	b=oNyhJNwDu82GNDKByf8bCH66yZgMPstCt9dLOl/YvowbkvHNSeMLlzEXhvFAXyxOymV4
+	 hQlIygq7T5bBzN5r2qi8r5CAt5seSJd2NvxaIPEicnBvMeNtVCd6weiRi8mn6Jll45V/m
+	 1i2sMnfLmGKbq7fB8Yd3xkyjmAUpREJIbamWB/VFTWw8KepcffTPnoeptnpzybmNNjQoG
+	 1YKPTiaz6A4896Lfbz52ZL6jkDF3PZVWejpIEtaEwX3Izk8fYdqcIXTWwk9HEeix70G+7
+	 SmjzQNVrb2H20BSeWYNfS3u29pohdSftrJUHBszyOpnklt4v+DLb2Ucy/olUxP4pNuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pCmvQS2j;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aPWdAcue;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GFV1JZjh;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F8D606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79F8D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A230606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:09:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A230606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pCmvQS2j;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aPWdAcue
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Eu0Tx981617
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 15:09:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=GGElu0ZV2aeV6LusmJeiAwQu
-	ybskI4Yn3iFeIemuobU=; b=pCmvQS2jONpY78geQ+/5dOXa6FBqqMmaitKMm4Bd
-	LeO285aqVp6tW1PZvdL/2zB37TvMR/NOjSrWr4nNBW8kcYWQCNNrKFv9qxxzwGLM
-	KfGjmS+OzKrwavCVsnzv9WYpy/xUENFXby8sOwBvwqKcvCbzkHhW+S3c8xFwWP5i
-	77qIW6haocSP0RXBG3u2L8xr9YhZ7iaKLJTAcFoQMNqOIctC0EwzQCyAusZKRPhP
-	jwc5Ugpksy7yVBckSpsfjVO+mb5CLldWLSqXdwMumYX3NIIQXZ92tmrdMkfqNXJp
-	BLkYjQKEqq4+/8WtoSO6Y+mUXlJw4lbDIVy+SGmtHIp4mA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb2sqj9rc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:09:51 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38531c1a566so17619816eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:09:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796310591; x=1796915391; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GGElu0ZV2aeV6LusmJeiAwQuybskI4Yn3iFeIemuobU=;
-        b=aPWdAcueL6p6VRUzpwjxK0PgK3hz0JsSeqnpmasm3qHIIjGw3ztjq/H7YcOK1ilnWa
-         VwGyGvU0686Op2Prdo0p3DnrnvxgtZtkmPb2t5F6Fd5234CmLXcRtgqwRJWKC6j5Ed5B
-         2eOC5CNgmorkVRziuuT3V4BWa1NPS1NCTFll7jsCcN3zyg9185V3mRnz0nBuwdJ2TlXL
-         FgDxyzv4j/B63f8o2mE5yF+nPP/EUTchOqGAbLM+HiWLrlPY3pZKTYIt1Qv4rCTu21VT
-         HlsyG8+iJn3WlM+LuuG7aPvAUyjg/J4Tc595NTnaxkKWg8cyoIqMttKpL7vKqxDDJ/e9
-         2k7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310591; x=1796915391;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GGElu0ZV2aeV6LusmJeiAwQuybskI4Yn3iFeIemuobU=;
-        b=PG/BzJKus1247/w/jFSk2/YsKvSObE67OrG7kztixwRtBp/EGDMznfhmBGerC+yNuy
-         s9k9BS3e6KKMXf/DP7816FS+NQSEuaFydOlKT4C9/HLqiEIoxth+z0GFuPpDmT4+Fp66
-         5V/71tzPtdj0Ch48gPaAU1MmXtFIffdjYvPiUBpSZSTMzj5ZdspyPNXpZdMX+0e9LGRx
-         7lsC21uusAH2Eal9/dXLTA0CLuGyNMtIkU69IbNWSrrWxdENfi446kWUUTmgtVE0Eh/q
-         rRhjqSLzPcr6XfrwPdlImajEqKWDKElkiWecjdAYu4UU25srqV5VkAcL67uI9MU4xfr2
-         2ZBA==
-X-Forwarded-Encrypted: i=1; AL+hErGGN+8Ae7oQzaXVXkVUAS31GM2sICB6teiIiUJGT6CgY+Ib5eONHpqwB3hfIhCMl+SMZvIlux/nbDZxkwU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9eUmnDC4tyUTo6zVod6JSXMQzlig644AZng/siurQF3AxSJlau
-	JeyGBYwV39TQDdZd9ERLN4M9TqYIxe4h/Ax16wWSPI5OJXBeOvatYuiypWSwWhDdcrEFmG445ww
-	qHPAiH7MytkJkBYSAgo371lfjlPRfQSRwsYBzoD66zobSQqQAV6exnq0YY88B7wj/62wqNYeEn8
-	RiB3y8
-X-Gm-Gg: AZFdTZf4Bm1RyOYKA/TySJC/0KacsWTIj7FRNeIqdPC5+gSX54u09vMiFrUWveHulDs
-	1aHIz4+/hoNVYV0Kc5VIDisvFvjZW6ANF6pFDjoRoMfXNXgBysoCZUDW+URpaGy4hxKBmEyOwVF
-	o06JzAQqisxSgC8XJKKhbh4fcJbotfbj6NTyEj3V51xSoJAS2xTQcUsRXLX/GOTmYLAR7v5Q9l0
-	0fhaEcIAZ6HILISyAtdIPxkUTkt+Q6aXO7Mb2f5dRTarWMvsFsVzdZ5qWWiZkuWiupNNz9Tff0V
-	3UiBaGPuaK+gvlJJDXMfG+028G3Z2tVumo4mUnGq2WvQbw7uj6vslTa4p6Na22WJIN6HStCnoKc
-	RqbAYZ3MOZf1JeAJLFzQSPqtXEI1GsOwWtVCugv7Xuhoyzj+eN9lPYYhf7TCVIgD5Y3ySUKno2M
-	I6TgbyFcZVf6ksVw==
-X-Received: by 2002:a05:693c:42c5:b0:386:bc42:b5bd with SMTP id 5a478bee46e88-386bc42b660mr30984779eec.25.1796310590887;
-        Thu, 03 Dec 2026 07:09:50 -0800 (PST)
-X-Received: by 2002:a05:693c:42c5:b0:386:bc42:b5bd with SMTP id 5a478bee46e88-386bc42b660mr30984766eec.25.1796310590387;
-        Thu, 03 Dec 2026 07:09:50 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3874af8e2b5sm2808618eec.7.2026.12.03.07.09.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:09:50 -0800 (PST)
-Date: Thu, 3 Dec 2026 23:09:42 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI
- engines
-Message-ID: <axGGNnLGwPEIruEy@QCOM-aGQu4IUr3Y>
-References: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
- <axDifvgQfaRaZ2Qk@zenbook>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GFV1JZjh
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id DCCCA1A18DE;
+	Thu,  3 Dec 2026 15:09:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A8AB7604ED;
+	Thu,  3 Dec 2026 15:09:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 756D311EA1868;
+	Thu, 03 Dec 2026 16:09:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796310591; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=BiENCRvHotn8esE0MrhEhFHg0QiaRxwhYcGQ3ewbQqY=;
+	b=GFV1JZjhIFNemZNshTPocox4HwO3szepH8jfP3Mi+baggsmIBcridkn7878qwITH2W2VoV
+	airrQOfzcAqobUHByjL/SXrB0WcZAo3z6XNxTnWj62YZojhTqNsIbzJo7wx5qoiwZdSb4Q
+	kFZyjPxjyJiDnuLu97bWmrTrDpfF8LOqLLOfLrpZfQb9x1igbNH1sPQHuSBmuZvF4Uj52i
+	DDDhmegn32K6rp9H5YEJEiVdandxn3W0kp+UT9Ce9/AH7K7mdUvSiuxu8kPitESrHRrMi7
+	XXiTqoTSolCf775R02fYQqMRV9EbELJgl0fJW/nrWJ5cZp5hHX1Ex09cuBSYmA==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: [PATCH v6 0/5] irqchip: add EyeQ5 PCIe MSI controller
+Date: Thu, 03 Dec 2026 16:09:44 +0100
+Message-Id: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,61 +62,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axDifvgQfaRaZ2Qk@zenbook>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MCBTYWx0ZWRfX8vZH/BUWQIkP
- 7cIcJ97Krohef0qyaBG6lbOwRCZrN4Gr45m5H/KwMV3jehDB29kaBx1jJFxuCKQYJMVD9582Igf
- ki3jH13oAzwzlQpEPK6ocvCL62R7iQOfA7zyR+abSsvnzkvOElia+MsYIPe54trRtJneq+4H4QM
- jviLVC7s+RX+eDoXJTYd+GJeqgPSjhT+aMq1VHfLM9zauAmyFktx5rczvpw8tPBDemDWu7nc0al
- W4qYP0fDJDfeW3950W+NoqxErho8fMTyvUzR470K+pWpug2Sy/1iKFvUyzQ6z0lE4mm3g/4VHjb
- Ev/AnOdh9u2F2oFWYoTRoPaPqsfxZeDJiEkt+XsmfDryLGXsu/MbdttYMAni7RTrT5SkQzbyBHZ
- Fsq1ABYGr7tyQELaVabxzw2DEpCyyeaoUDv9qMUBW7VN1LCsCLXJ1RPBYuoOCGoCnu0iFquOzE7
- tJjUbHiGBe2YXFUvb4g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MCBTYWx0ZWRfXw4ErvktSEaE5
- pgZD1SIyYoHJykpjUS5LwpluhdLp/p4pDMA5FnDl7ZB5p4quQI+HNHQgvSdeYr2X0ej5ahvlRkQ
- OGkj4Qob5hJ1e6g/xyHu4zt1QYu0wLI=
-X-Proofpoint-GUID: K7Yd3apOw4c_hV7TdWRU5VmQlF47h2Th
-X-Authority-Analysis: v=2.4 cv=B4IsQ+tM c=1 sm=1 tr=0 ts=6b11863f cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=8tT0v00q7022L14De_MA:9 a=CjuIK1q_8ugA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: K7Yd3apOw4c_hV7TdWRU5VmQlF47h2Th
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030060
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NzU7EIBQF4FeZsBYD98ItuvI9jDH81cE4RUttn
+ Ez67sK4EFOXJznfORdW4pxiYfeHC5vjmkrKUw10c2D+aKeXyFOomYEAkgIMj+f4oZ9PJXFD1sq
+ g7wQZxWr/fY5j+rpuPT795PLpXqNf2kBrHFNZ8ny+nq2y9f7bXSUX3CtSg4bRaT0+uJyXtzTd+
+ nxibXmFX1txb6FaZS0GJGEEqb3F3qreYrVgiMYBwQc0e6s6K6m3qtkoAdEJqZzYW91Z0L3V1Q6
+ AinyQYkD6a7dt+wYjtMWepgEAAA==
+X-Change-ID: 20261028-eyeq5_msi-86aa1d590684
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Dec 02, 2026 at 09:31:57PM -0600, Bjorn Andersson wrote:
-> On Wed, Nov 18, 2026 at 12:24:07PM +0100, Shawn Guo wrote:
-> [..]
-> > @@ -1229,6 +1241,10 @@ spi17: spi@88c000 {
-> >  				reg = <0x0 0x0088c000 0x0 0x4000>;
-> >  				interrupts = <GIC_SPI 585 IRQ_TYPE_LEVEL_HIGH>;
-> >  
-> > +				dmas = <&gpi_dma2 0 3 QCOM_GPI_SPI>,
-> > +				       <&gpi_dma2 1 3 QCOM_GPI_SPI>;
-> > +				dma-names = "tx", "rx";
-> 
-> arch/arm64/boot/dts/qcom/nord-ride-embedded.dtb: geniqup@8c0000 (qcom,geni-se-qup): serial@88c000: Unevaluated properties are not allowed ('dma-names', 'dmas' were unexpected)
+Hello,
 
-Hi Bjorn,
+This series adds support for the MSI controller present in the
+Mobileye EyeQ5 PCIe ports.
 
-I just reproduced the problem by applying the patch to your branch
-arm64-for-7.5. I think we are running into an interesting problem
-with the patch applying, due to that the patch was generated against
-a different base.
+Although the driver uses the standard MSI library, the EyeQ5 hardware
+has several specific features. First, each PCIe port has its own MSI
+controller, which snoops the MSI write TLPs that the port receives. A
+port supports a maximum of 4 MSI vectors, and the memory-region
+property gives the base address of the doorbell window. In addition,
+the GCSR mode selects the role: in root complex mode the driver
+registers a PCI MSI parent, while in endpoint mode it registers a
+platform MSI parent. The last specific point is that the driver uses
+the snooper domain as a chained controller on one GIC interrupt.
 
-As you can see, the diff above adds dmas/dma-names for node spi@88c000.
-But if you look at the tree where you applied the patch, the hunk gets
-applied to serial@88c000. I think this happens because the patch has
-hunks whose context lines are identical for two sibling nodes.
+The series adds the binding document, the irqchip driver, the EyeQ5
+DTS changes, and the MAINTAINERS entry. In particular, the DTS changes
+add the two MSI controllers to the EyeQ5 SoC.
 
-I will rebase it on arm64-for-7.5 and resend.
+I tested the series on two EyeQ5 SoCs that have a PCIe link. One SoC
+acted as the host and the other SoC acted as the endpoint. The
+pci_endpoint_test kselftest passed the MSI-X and DOORBELL_TEST cases.
+The MSI test uses one vector because the controller does not support
+standard Multi-MSI. An additional test made sure that each MSI-X vector
+uses its target CPU (using affinity).
 
-Shawn
+This sixth series addresses the ACK/disable_irq() race reported by Thomas
+Gleixner. The MSI is now acknowledged from the irq_chip callback under
+desc->lock instead of clearing GCSR_IRQSTATUS in the chained handler, so a
+concurrent disable_irq() can no longer clear a status bit that must stay
+latched. A dedicated race test reproduces the loss on v5 and passes with
+this change.
+
+Grégory
+
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+Changes in v6:
+- irqchip: address the ACK path review from Thomas Gleixner:
+  - acknowledge from the irq_chip callback under desc->lock instead of
+    write-one-to-clearing GCSR_IRQSTATUS in the chained handler, so a
+    concurrent disable_irq() cannot clear a status bit that must stay
+    latched;
+  - skip the acknowledge while the vector is disabled so the hardware
+    retriggers it on unmask;
+  - drop the bulk acknowledge and only mask and acknowledge unmapped
+    vectors under the controller lock;
+  - cache GCSR_IRQMASK and dispatch from a lockless READ_ONCE() snapshot;
+  - move the per-iteration declarations into the loop scope.
+- irqchip: delegate the acknowledge to the parent irq_data with
+  MSI_CHIP_FLAG_SET_ACK, so the callback gets the right chip_data/hwirq.
+- The issue was reproduced with a dedicated MSI race test on EyeQ5
+  hardware, and the same test passes with this revision.
+- Link to v5: https://patch.msgid.link/20261125-eyeq5_msi-v5-0-72346cd10736@bootlin.com
+
+Changes in v5:
+- irqchip: fix the MSI loss. Mask the vector on disable_irq() with
+  IRQ_DISABLE_UNLAZY so the MSI stays pending in GCSR_IRQSTATUS until
+  enable_irq(). (sashiko)
+- irqchip: filter GCSR_IRQSTATUS with GCSR_IRQMASK in eyeq_msi_isr()
+  so a masked vector is not dispatched when a sibling fires. (sashiko)
+- irqchip: clear GCSR_IRQSTATUS on vector alloc and free, so a reused
+  vector does not deliver a stale MSI to its new owner.
+- irqchip: program the hardware before creating the IRQ domain, so no
+  vector can be allocated before the hardware is ready.
+- irqchip: bound the ISR loop, so a device that keeps setting a vector
+  cannot hang a CPU.
+- Link to v4: https://patch.msgid.link/20261116-eyeq5_msi-v4-0-2e1233b014b0@bootlin.com
+
+Changes in v4:
+- irqchip: use a plain raw_spinlock() in the mask/unmask callbacks, which
+  run with interrupts disabled.
+- irqchip: use guard_chained_irq() to balance the chained handler on every
+  return path.
+- irqchip: simplify the domain alloc/free callbacks now that nr_irqs is
+  always 1.
+- irqchip: reformat the MSI flag macros and use a distinct "EYEQ-P-" prefix
+  for the platform MSI parent.
+- MIPS: move the EYEQ5_MSI selection into a separate MIPS patch, out of the
+  irqchip driver patch.
+- Link to v3: https://patch.msgid.link/20261104-eyeq5_msi-v3-0-2866f732cd38@bootlin.com
+
+Changes in v3:
+- Address review comments from sashiko.
+- dt-bindings: drop the interrupt-controller, #interrupt-cells and label
+  properties.
+- irqchip: use handle_edge_irq() with an ack callback instead of
+  handle_simple_irq(), so a vector is masked while disabled and a second
+  MSI is not lost while the first is in progress. For this one, I ran
+  some tests to confirm that the issue was real (it was) and that the fix
+  resolves it.
+- irqchip: convert to a platform driver because the node is no longer an
+  interrupt controller and is no longer probed by of_irq_init().
+- irqchip: stop parsing the label property and use the node full name in
+  the boot message.
+- MIPS: dts: update the MSI nodes according to the binding changes.
+- Link to v2: https://patch.msgid.link/20261102-eyeq5_msi-v2-0-4aa3d3608064@bootlin.com
+
+Changes in v2:
+- Address review comments from Krzysztof Kozlowski, Thomas Gleixner and
+  sashiko.
+- dt-bindings: drop the num-vectors property (all ports have four
+  vectors) and simplify the example.
+- irqchip: use the fixed four-vector count, add lockdep assertions, and
+  dispatch through generic_handle_demux_domain_irq() with a redirect-based
+  irq_set_affinity() callback.
+- irqchip: drop MSI_FLAG_MULTI_PCI_MSI (standard Multi-MSI cannot work
+  with the address-based vector decoding) and MSI_FLAG_NO_AFFINITY; add
+  MSI_FLAG_PCI_MSI_MASK_PARENT.
+- irqchip: keep vectors masked during allocation, mask all vectors and
+  clear pending status before installing the chained handler, and reject
+  of_irq_get() returning 0.
+- MIPS: dts: drop the num-vectors property from both MSI nodes.
+- Reformat the driver for the 100-column limit.
+- Link to v1: https://patch.msgid.link/20261028-eyeq5_msi-v1-0-c464752fb55f@bootlin.com
+
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+To: Benoît Monin <benoit.monin@bootlin.com>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Théo Lebrun <theo.lebrun@bootlin.com>
+To: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: linux-mips@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Gregory CLEMENT (5):
+      dt-bindings: interrupt-controller: add Mobileye EyeQ5 PCIe MSI controller
+      irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver
+      MIPS: eyeq: select the EyeQ5 MSI controller
+      MIPS: dts: eyeq5: add MSI controllers
+      MAINTAINERS: add EyeQ5 MSI controller entry
+
+ .../interrupt-controller/mobileye,eyeq5-msi.yaml   |  76 ++++
+ MAINTAINERS                                        |   2 +
+ arch/mips/Kconfig                                  |   1 +
+ arch/mips/boot/dts/mobileye/eyeq5.dtsi             |  22 +
+ drivers/irqchip/Kconfig                            |   5 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-eyeq5-msi.c                    | 465 +++++++++++++++++++++
+ 7 files changed, 572 insertions(+)
+---
+base-commit: 08b814ca0a6945b8effc1a0d64999d562f24c923
+change-id: 20261028-eyeq5_msi-86aa1d590684
+
+Best regards,
+--  
+Grégory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
