@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301657;
-	b=s3xhn8+O+R+VBw/Pt2MRTps5QfuK48paBWMVC9RVAyNMUtsK+N2jzsSTqG4Rj1XmVXFD
-	 mBE7jNfMa26P4v/7D41GkFncLCbMi3ONKeu74TzR1phfT2JjsumfvMPBF4Ug21pp1+oRJ
-	 xOMIGfDufh0ukioQLr8VtYu3HNhaAJqTbVmHAdfmI6+MN6aqCOBmu1UAKkYG3gLzgqi4d
-	 eKXbzu/nNAdxMgbr+bU3Wa/5q5dafwqR77y1k8zdtriK6ILDED2DzYrAjRdy/MVMsSJ6c
-	 G8KZhOdygzqIOW92CdF61apwHI8Gqd1lIKzoID5TlCpVLV6PzgjcBGXudNSv9F6sQGA==
+	t=1796301647;
+	b=XuLi1qBjv+IM35L1S+/0GNKXyQQSCxU3NHwCr0vgblXuVV7lbd6c9kePUAjF6xPnD1w1
+	 ZCFz153hj49Nm85DvlSmh8syvMipJgNi13Mf/IsBRihfF8Ml+5EkKNSogdmsxzzU9Tun2
+	 9AakGjJjlooT/HVwU67Pr1DI9qQwRb2BpbXh8tOs/Ksj+sjQHtWbRQYzxhvparmHkkbSq
+	 sGUZD0e05Q1VbtlffVC0kaV+Lre0bQpP5xK1grhomS3L0Aa73aaD6LWIj6IHJiOvObkDC
+	 eLXq47c+mkbn1vxI8iY31mVnO7vvAt+mfUZi+ZgJTu/miPD9sgY3/d6PUzEaV7qrnYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301647;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7wFzZZcWU712a0jyvTpPeLtxS5wPOeFTrYeoMlWjsIU=;
-	b=gDfgEs1DK5zUBkhKszk9xron+rfiRLGC1BHu0VR6M4qv6IwbioSzQZfhcGCYOwdPXqE+
-	 CWKVXPr3urx+eUf3TmLsM1btYGyLfLm2LlLyRnXGTAt9iW1lJ39ACbjzuLRd2aVkO09c3
-	 ztV8uX+F7WRS+A7VeQcGQ87MzQmiqRq7da36LcMk5cwq6qr/8TmigofnbRgU4qaFVsyWH
-	 I8o/Zybi2Lo8POaL57eGpX6kYA0lLAbRh+4mEY/1IrUvWuYNEzC/9TccOIibwfA0VN4Ev
-	 D61A5Em0VNvjwXZ4ihpd2WsBJ1x20TdcVlhDRAC01mIY3cMTrwBfOFM5Ov+KxhK76rw==
+	bh=OXbCj711bVnZJVkElPfNvGIzPEYoeFwFfXCws0ale7o=;
+	b=l6AcOHCftuz4wmYuYtpjQHcjUDAPV9HH//T2rm4cx18oSxs74hEm5J4ruUopuPHqJffw
+	 fWbJ8PfXEeGz1nJnXZcjq4zEkXOtrh4B2YasXA5WKObaczWNSIV/FbjfZNENOxj8Jt4rS
+	 4gGLyFzHkSbtLGg9aOJumLVvyc2QKt+GJzpYwK/4Ted1XT85tw0DMMzzQbQuU6t88JQJJ
+	 V7jbP1Ybc0zrgc/qdikBKLf++W5U1akBo0WF3L8YZyGUUspaLShul1VMkUIVIkoEyrRh0
+	 Mz/vpwIARmJuw5vqCBD6i5CG4m+K2VyB70KT+1P3vuRIeJt+Q1rJK2I1cWHGjmhxZNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ao1OvQmk;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rYDadMz0;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B7B60A2620
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B7B60A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49662606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49662606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ao1OvQmk
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rYDadMz0
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796301649; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=7wFzZZcWU712a0jyvTpPeLtxS5wPOeFTrYeoMlWjsIU=;
-	b=Ao1OvQmk25WJRPt9//PHOtPMlcXewGtKiVImuP3QhTRv9fLuuvI4skHnNHUcAVOvfuBBE7V+oQK7VW01FcERDKHOAGK0M6mEnKwbpnggEdFROx7Sz9wVKLK3XNF6cssSYcvc39Wx/F1KgBk/evwDCll3eTXCLYY+jFcKBCaBHcE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEIJLy_1796301647;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEIJLy_1796301647 cluster:ay36)
+	t=1796301642; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=OXbCj711bVnZJVkElPfNvGIzPEYoeFwFfXCws0ale7o=;
+	b=rYDadMz0gdjnQ4xrc9O3zEEATPqsuW+8fX1nqOzvrKzqvXIHGPrFTSK9G/KXn874JgyWilWi0pV+MAf50RZDCqhy+CgNymjcYYrOOt4Sekl14q11FqF3MvZ86n3wJ1JXzk5QYrQSLkCmFJujJGD8LV3rvNDLyRjAjGVaHOqfxrw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEIJJM_1796301641;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEIJJM_1796301641 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 20:40:47 +0800
+          Thu, 03 Dec 2026 20:40:41 +0800
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Heming Zhao <heming.zhao@suse.com>,
@@ -51,9 +51,9 @@ Cc: Mark Fasheh <mark@fasheh.com>,
 	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH v16 09/10] ocfs2: write the dio zeroed head/tail buffers out before completion
-Date: Thu,  3 Dec 2026 20:40:36 +0800
-Message-Id: <20261203124037.4112319-10-joseph.qi@linux.alibaba.com>
+Subject: [PATCH v16 02/10] ocfs2: switch DIO read path from buffer_head to iomap
+Date: Thu,  3 Dec 2026 20:40:29 +0800
+Message-Id: <20261203124037.4112319-3-joseph.qi@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
 References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
@@ -68,183 +68,331 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Preparing a direct write of a new or unwritten cluster zeroes the head and
-tail folios outside the user range and leaves them dirty in the page cache,
-outside the range iomap invalidates.  They can be wholly beyond i_size
-until ocfs2_dio_end_io_write() updates it at completion.
+From: Heming Zhao <heming.zhao@suse.com>
 
-Writeback will not submit such buffers.  ocfs2_writepages() uses
-mpage_writepages(), which for a folio at or past i_size falls through to
-block_write_full_folio(), and __block_write_full_folio() does:
+Migrates the DIO read path from the legacy buffer_head infrastructure
+to the modern and more efficient iomap framework.
 
-	if (block > last_block) {
-		clear_buffer_dirty(bh);
-		set_buffer_uptodate(bh);
-	}
+Under the current code, ocfs2 holds a cluster lock during DIO via
+ocfs2_iocb_set_rw_locked(), and releases the cluster lock in
+ocfs2_dio_end_io() via ocfs2_iocb_clear_rw_locked(). The lock level is
+stashed in iocb->private.
 
-So if writeback runs before the conversion, the zeroes are discarded
-without ever reaching the disk, the folio is left clean, and the cluster
-exposes stale blocks once ocfs2_dio_end_io_write() marks it written.  A
-short write leaves the zeroed tail folios of the unconverted trailing
-clusters dirty in the same way.
+However, iomap DIO owns that field (it stores a bio there for polled I/O
+and unconditionally clears it before calling ->end_io). Any side-channel
+state packed into iocb->private is corrupted, which trips the end_io
+lock-state check.
 
-ocfs2_dio_cleanup_pages(..., true) cannot fix this: it only runs when the
-conversion fails, and even then the buffers may already have been cleaned
-or the folio reclaimed, so ocfs2_write_range_buffers() finds nothing to
-write.  The zeroes have to reach the disk while the clusters are still
-ours and the folios are still locked.
+Instead, encode the unlock level by passing distinct iomap_dio_ops methods
+e.g.: ocfs2_iomap_dio_ops_r_pr ocfs2_iomap_dio_ops_w_pr for PRMODE or
+ocfs2_iomap_dio_ops_w_ex for EXMODE. Also note that the ops_w_{pr|ex} are
+defined in a later patch.
 
-Write them in ocfs2_write_end_nolock() for a direct write, right after
-block_commit_write() has marked them dirty.  Submit every buffer first and
-wait in a second pass, so a cluster spanning hundreds of folios does not
-cost one round trip per folio.  submit_bh()/wait_on_buffer() bypass the
-i_size check, which is the point.
+Additionally, the *_iter() functions use the split __iomap_dio_rw() +
+iomap_dio_complete() API so they can determine unambiguously, from the
+return value, whether the completion handler already dropped the lock
+(real I/O, sync or -EIOCBQUEUED) or whether the caller must drop it
+(no I/O issued, or buffered fallback).
 
-The folio lock keeps the buffers alive and excludes any other io on them,
-so no extra buffer reference is taken and a write error seen in the wait
-pass can only come from the submit pass.  ip_alloc_sem, the inode cluster
-lock and an open journal handle are held; the data io needs no journal
-progress, so there is no cycle with a commit that is blocked on our handle
-and waiting for the folio lock.  IOMAP_NOWAIT never reaches here,
-ocfs2_dio_wr_map_blocks() returns -EAGAIN before the allocation path.
+The new function ocfs2_iomap_begin() performs a similar role to
+ocfs2_get_block(). While ocfs2_get_block() retrieves only one block per
+call, ocfs2_iomap_begin() can handle multiple blocks at once.
 
-This makes the zeroing io synchronous in the mapping path instead of
-deferring it to background writeback.  That io was always required; iomap
-issues its own block-size padding the same way through iomap_dio_zero().
-
+Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 ---
- fs/ocfs2/aops.c | 110 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
+ fs/ocfs2/Kconfig |   1 +
+ fs/ocfs2/aops.c  | 104 +++++++++++++++++++++++++++++++++++++++++++++--
+ fs/ocfs2/aops.h  |   5 +++
+ fs/ocfs2/file.c  |  67 ++++++++++++++++++++++++++----
+ 4 files changed, 165 insertions(+), 12 deletions(-)
 
+diff --git a/fs/ocfs2/Kconfig b/fs/ocfs2/Kconfig
+index 2514d36cbe015..bf1678a5eb01e 100644
+--- a/fs/ocfs2/Kconfig
++++ b/fs/ocfs2/Kconfig
+@@ -7,6 +7,7 @@ config OCFS2_FS
+ 	select CRC32
+ 	select QUOTA
+ 	select QUOTA_TREE
++	select FS_IOMAP
+ 	select FS_POSIX_ACL
+ 	select LEGACY_DIRECT_IO
+ 	help
 diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index 11089717b74d7..e5f1cd0203320 100644
+index 64fcf6eb3d89b..0a7e47a970eb5 100644
 --- a/fs/ocfs2/aops.c
 +++ b/fs/ocfs2/aops.c
-@@ -2668,6 +2668,103 @@ static void ocfs2_write_end_inline(struct inode *inode, loff_t pos,
- 	     le16_to_cpu(di->i_dyn_features));
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <linux/fs.h>
++#include <linux/iomap.h>
+ #include <linux/slab.h>
+ #include <linux/highmem.h>
+ #include <linux/pagemap.h>
+@@ -126,6 +127,19 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
+ 	return ret;
  }
  
-+/*
-+ * The head/tail folios a direct write zeroed are outside the range iomap
-+ * invalidates, and they can be wholly beyond i_size until ->end_io() updates
-+ * it.  Writeback will not submit such buffers: __block_write_full_folio()
-+ * clears their dirty bit without writing them, so the zeroes would never
-+ * reach the disk and the cluster would expose stale blocks once
-+ * ocfs2_dio_end_io_write() converts it.  Flushing at completion is too late,
-+ * by then the buffers may already have been cleaned or the folio reclaimed.
-+ * Write them here, while the folios are locked and the clusters are ours.
-+ *
-+ * The folio lock keeps the buffers alive and excludes any other io on them,
-+ * so no extra buffer reference is needed and a write error seen in the second
-+ * pass can only come from the first.
-+ */
-+static int ocfs2_dio_write_zero_folios(struct ocfs2_write_ctxt *wc)
++static int ocfs2_lock_map_blocks(struct inode *inode,
++				 struct ocfs2_map_block *map, int flags)
 +{
-+	int i, ret = 0;
++	int ret = 0;
++	struct ocfs2_inode_info *oi = OCFS2_I(inode);
 +
-+	/* Submit them all before waiting, a cluster can span many folios. */
-+	for (i = 0; i < wc->w_num_folios; i++) {
-+		struct folio *folio = wc->w_folios[i];
-+		struct buffer_head *bh, *head;
-+
-+		if (!folio)
-+			continue;
-+		head = folio_buffers(folio);
-+		if (!head)
-+			continue;
-+
-+		/*
-+		 * Tag the folio for writeback before submitting its buffers,
-+		 * as __block_write_full_folio() does.  clear_dirty_for_io()
-+		 * drops PG_dirty and write-protects any mmap so a concurrent
-+		 * write re-dirties it; start_writeback() then clears the
-+		 * PAGECACHE_TAG_DIRTY that block_commit_write() left and sets
-+		 * PAGECACHE_TAG_WRITEBACK.  Without the pairing the dirty tag
-+		 * survives, so a RWF_NOWAIT direct read keeps seeing the folio
-+		 * as needing writeback and writeback never clears it.  Wait out
-+		 * any earlier writeback first: start_writeback() BUGs on a
-+		 * folio already under writeback.
-+		 */
-+		folio_wait_writeback(folio);
-+		folio_clear_dirty_for_io(folio);
-+		folio_start_writeback(folio);
-+
-+		bh = head;
-+		do {
-+			lock_buffer(bh);
-+			/*
-+			 * Clear a stale error bit from an earlier writeback; no
-+			 * write of this operation has completed yet, so only the
-+			 * wait pass below may latch an error into ret.
-+			 */
-+			clear_buffer_write_io_error(bh);
-+			if (!buffer_dirty(bh)) {
-+				unlock_buffer(bh);
-+				goto next;
-+			}
-+			if (!buffer_mapped(bh) || !buffer_uptodate(bh) ||
-+			    buffer_delay(bh) || buffer_unwritten(bh)) {
-+				unlock_buffer(bh);
-+				if (!ret)
-+					ret = -EIO;
-+				goto next;
-+			}
-+			clear_buffer_dirty(bh);
-+			bh_submit(bh, REQ_OP_WRITE | REQ_SYNC, bh_end_write);
-+next:
-+			bh = bh->b_this_page;
-+		} while (bh != head);
-+	}
-+
-+	for (i = 0; i < wc->w_num_folios; i++) {
-+		struct folio *folio = wc->w_folios[i];
-+		struct buffer_head *bh, *head;
-+
-+		if (!folio)
-+			continue;
-+		head = folio_buffers(folio);
-+		if (!head)
-+			continue;
-+
-+		bh = head;
-+		do {
-+			wait_on_buffer(bh);
-+			if (buffer_write_io_error(bh) && !ret)
-+				ret = -EIO;
-+			bh = bh->b_this_page;
-+		} while (bh != head);
-+
-+		/* Every buffer is on disk; end the writeback started above. */
-+		folio_end_writeback(folio);
-+	}
++	down_read(&oi->ip_alloc_sem);
++	ret = ocfs2_map_blocks(inode, map, flags);
++	up_read(&oi->ip_alloc_sem);
 +
 +	return ret;
 +}
 +
- int ocfs2_write_end_nolock(struct address_space *mapping, loff_t pos,
- 		unsigned len, unsigned copied, void *fsdata)
- {
-@@ -2756,6 +2853,19 @@ int ocfs2_write_end_nolock(struct address_space *mapping, loff_t pos,
+ /* ocfs2 never allocates in this function */
+ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+ 		    int flags)
+@@ -171,8 +185,11 @@ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+ 			map->flags |= OCFS2_MAP_MAPPED;
+ 	}
+ 
++	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
++
+ 	if (!ocfs2_sparse_alloc(osb)) {
+-		if (map->pblk == 0) {
++		/* detected a hole (unallocated extent) in a file */
++		if (map->pblk == 0 && map->lblk < past_eof) {
+ 			err = -EIO;
+ 			mlog(ML_ERROR,
+ 			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
+@@ -187,8 +204,6 @@ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
  		}
  	}
  
-+	if (wc->w_type == OCFS2_WRITE_DIRECT) {
-+		ret = ocfs2_dio_write_zero_folios(wc);
-+		if (ret) {
-+			copied = ret;
-+			/*
-+			 * On failure out_write_size still runs: the allocation
-+			 * is committed below regardless, so refresh i_blocks and
-+			 * record the fsync transaction; a first-mapping failure
-+			 * has no end_io to do it later.
-+			 */
-+		}
+-	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
+-
+ 	if (create && (map->lblk >= past_eof))
+ 		map->flags |= OCFS2_MAP_NEW;
+ 
+@@ -2532,6 +2547,89 @@ static ssize_t ocfs2_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+ 				    ocfs2_dio_end_io, 0);
+ }
+ 
++static int ocfs2_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
++		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
++{
++	int ret;
++	struct ocfs2_map_block map;
++	u8 blkbits = inode->i_blkbits;
++	u64 max_lblk = (inode->i_sb->s_maxbytes - 1) >> blkbits;
++
++	if ((offset >> blkbits) > max_lblk)
++		return -EINVAL;
++
++	/*
++	 * Calculate the first and last logical blocks respectively.
++	 */
++	map.lblk = offset >> blkbits;
++	map.len = min_t(loff_t, (offset + length - 1) >> blkbits,
++			max_lblk) - map.lblk + 1;
++	map.flags = 0;
++
++	if (flags & IOMAP_WRITE) {
++		return -EOPNOTSUPP;
 +	}
 +
- out_write_size:
- 	/* Direct io do not update i_size here. */
- 	if (wc->w_type != OCFS2_WRITE_DIRECT) {
++	ret = ocfs2_lock_map_blocks(inode, &map, 0);
++	if (ret < 0)
++		return ret;
++
++	iomap->bdev = inode->i_sb->s_bdev;
++	iomap->offset = (u64)map.lblk << blkbits;
++	iomap->length = (u64)map.len << blkbits;
++
++	if (map.pblk == 0) {
++		iomap->type = IOMAP_HOLE;
++		iomap->addr = IOMAP_NULL_ADDR;
++	} else {
++		if (map.flags & OCFS2_MAP_UNWRITTEN) {
++			iomap->type = IOMAP_UNWRITTEN;
++		} else if (map.flags & OCFS2_MAP_MAPPED) {
++			iomap->type = IOMAP_MAPPED;
++		} else {
++			WARN_ON_ONCE(1);
++			return -EIO;
++		}
++		iomap->addr = (sector_t)map.pblk << blkbits;
++	}
++
++	if (map.flags & OCFS2_MAP_NEW)
++		iomap->flags |= IOMAP_F_NEW;
++
++	return 0;
++}
++
++int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
++			    struct iomap *srcmap)
++{
++	int ret;
++
++	if (iomap->length) {
++		ret = iomap_iter_continue(iter, iomap, srcmap, 0);
++		if (ret <= 0)
++			return ret;
++	}
++
++	ret = ocfs2_iomap_begin(iter->inode, iter->pos, iter->len, iter->flags,
++				iomap, srcmap);
++	return ret < 0 ? ret : 1;
++}
++
++static int ocfs2_dio_end_io_r_pr(struct kiocb *iocb, ssize_t size,
++				int error, unsigned int flags)
++{
++	struct inode *inode = file_inode(iocb->ki_filp);
++
++	/* Read errors go to userspace, not the log, as in ext4 and xfs. */
++	ocfs2_rw_unlock(inode, 0);
++
++	return error;
++}
++
++const struct iomap_dio_ops ocfs2_iomap_dio_ops_r_pr = {
++	.end_io = ocfs2_dio_end_io_r_pr,
++};
++
+ const struct address_space_operations ocfs2_aops = {
+ 	.dirty_folio		= block_dirty_folio,
+ 	.read_folio		= ocfs2_read_folio,
+diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
+index 8dd6edd7c1a13..72de1e764a578 100644
+--- a/fs/ocfs2/aops.h
++++ b/fs/ocfs2/aops.h
+@@ -7,6 +7,11 @@
+ #define OCFS2_AOPS_H
+ 
+ #include <linux/fs.h>
++#include <linux/iomap.h>
++
++extern const struct iomap_dio_ops ocfs2_iomap_dio_ops_r_pr;
++int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
++			    struct iomap *srcmap);
+ 
+ int ocfs2_map_folio_blocks(struct folio *folio, u64 *p_blkno,
+ 			  struct inode *inode, unsigned int from,
+diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+index 8307c4bdc1a9f..fae6fec122f7b 100644
+--- a/fs/ocfs2/file.c
++++ b/fs/ocfs2/file.c
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/capability.h>
+ #include <linux/fs.h>
++#include <linux/iomap.h>
+ #include <linux/types.h>
+ #include <linux/slab.h>
+ #include <linux/highmem.h>
+@@ -2399,6 +2400,26 @@ static int ocfs2_prepare_inode_for_write(struct file *file,
+ 	return ret;
+ }
+ 
++static bool ocfs2_should_use_dio(struct kiocb *iocb, struct iov_iter *iter,
++				struct inode *inode)
++{
++	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
++
++	/*
++	 * Fallback to buffered I/O if we see an inode without
++	 * extents.
++	 */
++	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)
++		return false;
++
++	/* Fallback to buffered I/O if we do not support append dio. */
++	if (iocb->ki_pos + iter->count > i_size_read(inode) &&
++	    !ocfs2_supports_append_dio(osb))
++		return false;
++
++	return true;
++}
++
+ static ssize_t ocfs2_file_write_iter(struct kiocb *iocb,
+ 				    struct iov_iter *from)
+ {
+@@ -2588,7 +2609,8 @@ static ssize_t ocfs2_file_read_iter(struct kiocb *iocb,
+ 	if (!direct_io && nowait)
+ 		return -EOPNOTSUPP;
+ 
+-	ocfs2_iocb_init_rw_locked(iocb);
++	if (!iov_iter_count(to))
++		return 0; /* skip atime */
+ 
+ 	/*
+ 	 * buffered reads protect themselves in ->read_folio().  O_DIRECT reads
+@@ -2606,8 +2628,6 @@ static ssize_t ocfs2_file_read_iter(struct kiocb *iocb,
+ 			goto bail;
+ 		}
+ 		rw_level = 0;
+-		/* communicate with ocfs2_dio_end_io */
+-		ocfs2_iocb_set_rw_locked(iocb, rw_level);
+ 	}
+ 
+ 	/*
+@@ -2628,17 +2648,46 @@ static ssize_t ocfs2_file_read_iter(struct kiocb *iocb,
+ 	}
+ 	ocfs2_inode_unlock(inode, lock_level);
+ 
+-	ret = generic_file_read_iter(iocb, to);
++	if (direct_io && ocfs2_should_use_dio(iocb, to, inode)) {
++		/*
++		 * Use the split iomap DIO API so we can tell who owns the
++		 * rw_lock on return; reads always hold it at PR level, dropped
++		 * by ocfs2_iomap_dio_ops_r_pr(). Call it directly rather than
++		 * through generic_file_read_iter(): iomap advances iocb->ki_pos
++		 * itself, so the generic helper would advance ki_pos twice.
++		 */
++		struct iomap_dio *dio;
++
++		dio = __iomap_dio_rw(iocb, to, ocfs2_iomap_next,
++				&ocfs2_iomap_dio_ops_r_pr, 0, NULL, 0);
++		if (dio == NULL) {
++			/* No I/O issued; rw_lock still held. */
++			ret = 0;
++		} else if (IS_ERR(dio)) {
++			ret = PTR_ERR(dio);
++			if (ret == -EIOCBQUEUED)
++				rw_level = -1;
++		} else {
++			ret = iomap_dio_complete(dio);
++			rw_level = -1;
++		}
++		/*
++		 * iomap does not update atime, and calling __iomap_dio_rw()
++		 * directly bypasses generic_file_read_iter(), which would have
++		 * done it for DIO.  Use the struct file: the kiocb may already
++		 * be freed after an async submission (-EIOCBQUEUED).
++		 */
++		file_accessed(filp);
++		/* never fall back to buffered read */
++	} else {
++		iocb->ki_flags &= ~IOCB_DIRECT;
++		ret = generic_file_read_iter(iocb, to);
++	}
+ 	trace_generic_file_read_iter_ret(ret);
+ 
+ 	/* buffered aio wouldn't have proper lock coverage today */
+ 	BUG_ON(ret == -EIOCBQUEUED && !direct_io);
+ 
+-	/* see ocfs2_file_write_iter */
+-	if (ret == -EIOCBQUEUED || !ocfs2_iocb_is_rw_locked(iocb)) {
+-		rw_level = -1;
+-	}
+-
+ bail:
+ 	if (rw_level != -1)
+ 		ocfs2_rw_unlock(inode, rw_level);
 -- 
 2.39.3
 
