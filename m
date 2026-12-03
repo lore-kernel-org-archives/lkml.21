@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336674;
-	b=PomApuKdjCbSLoE7uhLaTzOnjxl3xy6kI2WBN1ul/Geiz4nyS22/IcmfO62S7kI8Ojn0
-	 bNlbqUOwGHEa3Luywl3R+Z5anx9RGzkHmy4h+L3E4GQXUeYQPvK4SGRZpZWXY63I1vqOG
-	 qhDQfqQ0Y46lO9jcGsA685b7bkrXq6TE4Zd1n2VunCmWnibvzY65+pXZz2epOlOo+tCiO
-	 IVMN/+J3myZDPCTA8xPlMPfJQCensp4hpFW3oDvWE4Mv9JFkka1h8nr27Bh+rsDaIwlyi
-	 G95VCTYgPk8vr3EPP4qwM9i+OAah0MtwtQYhkrKgwfwHnp2HANmonOGg+JlusHhpPyw==
+	t=1796336675;
+	b=Hk6dDKWKM0ZjTOhQRVOXkOEt/FalFwzMb4oIU5G6Wi/HqJhbBNk17WB12w64f9nzNlYz
+	 yHVlx139+r0YWprgqmLAlAGnA/47g0BZo7hss7zYXDN6TRza01nDsO4eN5AhwDcmR+5Uy
+	 VYbHTuMNH9QKjGz57nC6ty05O3JjSQZdKRj3nBCvjepeAyI3VhO4bxyyx5XlNuBJgZ7K3
+	 EQh5fF4m36pe3BZ7wYz2KKOQLGWniUMHqFsDFUS1TGjtAfkJfTAUTyZ1IXqWhBJyZvTTr
+	 xRguo8MoIimHpdWbNU6sNznZH5kEzOsGzUA7E5IWHvW/46UikqXkBObC7dcy4pk0VUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336675;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=npl74xBPtx5ohxFEtQTkL6PF3kVsjh1t4jK5CtASByk=;
-	b=JT86icDm4mX/U9qJBd22Tu1JA2MxuW8HQXqPp1Voz1GVQD/HE0/VhehAiRgB256CsVvc
-	 0iI8pt0XVquXKK+H0AevqORgGrJSCNAStw96X79/+2bVy+Io/JwF17Rfb9b0aeEqty3Iv
-	 uTZ08WoOtmuSZo4Vdfpn9f60y/5NXHxhqu9BQlNG/Rcx+k1Jq2rJN3VmTJt++XeCnaeQe
-	 gmt3HPEqN4/pcwsUCI3bb/oItk+Afba4xWz91upswAPwngUYBot5t0UFfBGxn18st8XO5
-	 dpLI8G0JIOszg3Jb+NKSEu+8c8Bhr7+qftSXmfS5f6YVqCfXV7lyT/ADg11htyuMqJg==
+	bh=YJYRh+RFCXoGK/KZR/KlqKWXlHAYdxGX4+HN4H4kVNY=;
+	b=oZzi8FOm24p2rSoZxhsAZqjWyvwvJvlPI/Jo0R0ISW7/7O/GCzEzCNUKZAycbtfZJmFo
+	 8s1A9U2pWc3xDlO1GObkSc/zHKm1SwHewEpq8xDGB+Wyur76xk10lKwFK/tcRGfm9qwNs
+	 /EWsucNZOwsHZ1kR9dJw1Vi8Adyj+Ucjhs2wOYR9gVjbab6/R2vPOf+N29dZHKX5g9kMr
+	 GxIaMzg7Btr0CzUq8/YOzvTiZOWZ0JciV0rLJsaAYaOva4pZYemYCiZKzY+eqVWSnXjIN
+	 A3kvogx+MVJFldj7JY96bLwR0EnbMj03LKBCDcMbXvVayfhQptqVkw+X7qjzDhcEb4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoIIemoV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9CYWS50;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AAE606A322;
-	Thu,  3 Dec 2026 22:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84723606A33C;
+	Thu,  3 Dec 2026 22:24:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoIIemoV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370131F000C2;
-	Thu,  3 Dec 2026 22:24:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9CYWS50
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418B21F0092B;
+	Thu,  3 Dec 2026 22:24:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336674;
-	bh=npl74xBPtx5ohxFEtQTkL6PF3kVsjh1t4jK5CtASByk=;
+	s=k20260515; t=1796336675;
+	bh=YJYRh+RFCXoGK/KZR/KlqKWXlHAYdxGX4+HN4H4kVNY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CoIIemoVF8UZJlWUgX+9Tl2RC6PHz9KvAfZZ16Iq8SW/kN7A/qDHcyMetZ1wGtCPL
-	 lw4QSLUDbzUuVtWlAn8LCDlJiSLDN+WYIsLKhNhgT9AvEJAac/s9IZn4Pk1hMi4zg7
-	 0gB8saNikjssMbvVonuQIELxay5SByLc+IvnaoJsT2TkTd123t38nIuzaqFPdPTOfI
-	 vVQqfkevUvE2VuZY1Klzy1Nrki2ONAj3k9mi/94KZdBZ619QUROn5YdRMSj01yYltx
-	 oac2g9OmwRXSZXBYFvugU0q+5uiomW35kik8Ej4wLiWTK407crim/fSX9ZJblIjiS+
-	 GXYD5JQTMs2Pg==
+	b=W9CYWS50yIA8TE6SwNcRuLlPncL52BURYfvuDOqQEaGZ0qtoDu9zaumPHwebqScml
+	 8VkkPMF/MnJtxIRY6BO0iK7cYlTMbUnTbEzYZmQkFEsyRmNB5Ctb0/yuH3AUDQDliU
+	 NXuCzd190vbA1UTNVMxWeBTpU1ZGakbfZ0FyLy538qSE3fZNJ7OUcr3tp5eCnuYjYs
+	 ZCViG6pwDtQ+FjH8lLxPJbNxH4aOef/9efqpO8ehA0n5p8e/6bncfFuc85wSGZQck8
+	 MCeq5P7S3kQbxyaGWEFiyiXyu0rermVGIYYqWxl6C5iCc4qLYRsItAQ5T8h6cpa+NL
+	 PM94JHPe9PE0Q==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konrad.dybcio@oss.qualcomm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v2 0/7] arm64: qcom: enable WCD9378 headset and DisplayPort audio on Glymur boards
-Date: Thu,  3 Dec 2026 16:24:29 -0600
-Message-ID: <179633666758.709212.1879412349721988470.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: qcom: msm8916: Add mdp0-mem interconnect to mdss_mdp
+Date: Thu,  3 Dec 2026 16:24:30 -0600
+Message-ID: <179633666754.709212.4451234231315578019.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261128235912.978710-1-vlwwwwww@gmail.com>
+References: <20261128235912.978710-1-vlwwwwww@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,33 +70,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 27 Nov 2026 15:55:13 +0000, Srinivas Kandagatla wrote:
-> Wire up the WCD9378 (Tambora) SDCA headset codec and the DisplayPort
-> audio DAI links on three Glymur boards: the reference CRD, the
-> Lenovo ThinkPad T14s Gen 7 (Mahua) and the ASUS Zenbook A16.
+On Sun, 29 Nov 2026 02:59:12 +0300, Vladimir Bely wrote:
+> MSM8916 already defines the bimc/snoc interconnect providers and the
+> qnoc-msm8916 driver is enabled by default on arm64, but the mdss_mdp node
+> is missing the mdp0-mem interconnect path.
 > 
-> On all three boards swr2 is the SDCA primary and swr1 is a DATA-only
-> multi-master dependent (lanes 2/3); playback and capture run through
-> the LPASS RX/TX macros.  The WCD9378 SoundWire port-shaping arrays
-> live on the SoC swr2 node in glymur.dtsi since every Glymur-based
-> laptop uses the same codec wiring.
+> Without it, mdp5 logs "No interconnect support may cause display
+> underflows!" on boot and does not vote for memory bus bandwidth, leading
+> to display interface underruns (MDP5_IRQ_INTF1_UNDER_RUN), vblank
+> timeouts, and subsequent IOMMU context faults under memory/I/O load.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/7] arm64: dts: qcom: glymur: add LPASS macros and RX/TX SoundWire
-      commit: 3625c55003e924a4899cb8038a3be00e52008afb
-[2/7] arm64: dts: qcom: glymur-crd: enable WCD9378 headset codec
-      commit: a22a0b50b191648cc24d63706d480d2121da4af9
-[3/7] arm64: dts: qcom: mahua-t14s: enable WCD9378 headset codec
-      commit: 066500bcc1f9d3e68896841d396fc10d8952add0
-[4/7] arm64: dts: qcom: glymur-crd: add DisplayPort audio DAI links
-      commit: b30a5d44fec3989ed55b53dc863444fb3b0a444a
-[5/7] arm64: dts: qcom: glymur-asus-zenbook-a16: enable WCD9378 headset codec
-      commit: 53f4e92d1cd9553dda82cfa7a07760cb055ebc18
-[6/7] arm64: dts: qcom: glymur-asus-zenbook-a16: add DisplayPort audio DAI links
-      commit: a8e134dfba89f48d7db7716093e4373ec460ba4d
+[1/1] arm64: dts: qcom: msm8916: Add mdp0-mem interconnect to mdss_mdp
+      commit: 4b8b733f3b2d999cd5f90d817c11f33725796a8a
 
 Best regards,
 -- 
