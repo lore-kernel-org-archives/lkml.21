@@ -1,72 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270968;
-	b=QwSImEgiGWArethBNlcGkyvTZfxZlVAnFyAKqUftcR/jcDqmdWqSdDVs28bMlF3NdaSg
-	 XG0nltkTexCiHeogKvARsURgRmuXPNnUE3GEys0gGUJAsBkehynBQfD7tjiO4RkS2JkbP
-	 kAXN9n7mymXW6eUcVbWuHtpedw3zFap4yqn//IeWJ3pJrO3lCi0SSpTWcxE9AKiYwlox+
-	 uA7RARFlSSZpewULTzZ0HuR094qzIgfN3lFnY0fRVCIZZOrZ+BAtAwXEVyEqxQ44hBVx5
-	 CmggMSU8ybSawPXnlFItu0OKZWW4Nxi3ePy0nuqhGxDpbzdlf5G8zeFVCS61KcWfwpg==
+	t=1796271016;
+	b=dXIFZZiCDUY2H0vyjYnIqAspGXti/kKBpw/G7+bkWWAlXzjPDLYpADbAmCp/ejKae/A6
+	 LMdhL15kr3rGDDmRsmx0Ti7mMUuXPsgsFBJDv6yAroQYrWlavVtw1jKflH4+mfgqNQJhX
+	 kGQIpT3Ud0n2hXobiQwWKXCaJ/GNT6mEYT1ZREcPlwkdTAjrnIoxUlb27Es4/pMwyFc/P
+	 lLk0zTdp51ng/h6+9FfjOV6wA48CeLLQQSamtZqfnkfgYEUt+3KQ91kLsMoimZmgZMNLe
+	 Rpqbtwt2H1PnOxdQgHC7d01vsIjA8AdGITvGpXJHUVdEdIFPi8xeUF6OUnmEM4WIq6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270968;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type;
-	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
-	b=wqYneePvgxTsDE4Z1D9PX59N84zhs+HB9KSXuGpuPsoB7v8HU/212NSgEybnol/e2AEe
-	 vmPhx+9k2geY28gAPTJStVaGBl625nE12kCXcxsksjGH6PBO5Qg2OyKSTs9SGHyr2Nb7T
-	 UWZj3iDD+tYJFqoIF33xYcXvHveUYz1Ze36k6U+Kb4dDGaVg0UC2gP5sxj1w6YjRrrAvq
-	 gaV3MZBjWfiMnNWaz0GESv9phWoMI7lt2X07KhHGGRXLcncGadhgSuW4T0tqUarxbSISE
-	 LJgUK1AoDd8y2gMygF4lZNsptynIb1x7GU25Sgw3JdMCV6VTmzmaMspjM8KBdS7fODQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796271016;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=N/Ab6fYM9GVnwUO4EwolY//HSWmJHfpZroDxZe4TP9k=;
+	b=2YtJHFuILAefZsrB3i00kvCZjK9pMc4HUeUm4kvDh+STgcl1lHSiFfMzung3VPsoElez
+	 93jIW+PKoPjL7uhx/p4sK//mMQJCHJBd8Nd0uqMYxbs7XHJPRGtN+u4mDAYOn8KCvHQUu
+	 vMlLQkl2TVW4OF8LzBHlsCQZa5g2EVfNuu4a+KsZIv133MnKiDASgH2yNxew6hyGUOE+E
+	 5XKxnXIzMUd78/OAi0UalEaymfbcfaJT9XHxb7LoqvHiTSb1Sgr+IJc5keXckVmC5OBrW
+	 wiYx6c8eKKxCQ2m92AGblb4aPNVRGWddsYdGCnEzUpHswJrhBF3xSDnQXLrWaxNa0sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cLL6GfpC;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=idkmanager.com;
+	spf=pass smtp.mailfrom=idkmanager.com;
+	arc=none smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C88C606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C88C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cLL6GfpC
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796270963; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
-	b=cLL6GfpCBnUa6yO98lJnbfcF/TpYcGZDzBZQQdqcShtO4JihHvPBFBSRbywFWN6Bnd5P33m1c5Apx+9gwa9czbnoHxfpPs2VPUVImHHmfc56PzZVa2LIqLZe5gEujB1Nuiyj6cG57WjnMWmW7dHxF6Ni3P51+6TTTW5bSYf7GOA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGCph30_1796270960;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGCph30_1796270960 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 12:09:21 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
- <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
- Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
- Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
- Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
- <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
- <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
- <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
- <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
- while the node has room
-In-Reply-To: <20261202150538.294531-6-joshua.hahnjy@gmail.com> (Joshua Hahn's
-	message of "Wed, 2 Dec 2026 07:28:52 -0800")
-References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
-	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
-	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
-	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
-	<87fqwgzau0.fsf@DESKTOP-5N7EMDA>
-	<20261202150538.294531-6-joshua.hahnjy@gmail.com>
-Date: Thu, 03 Dec 2026 12:09:20 +0800
-Message-ID: <871p7zxaxb.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1403606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1403606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=idkmanager.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=idkmanager.com
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2dc1ac787so4433948137.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 20:10:15 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796271014; x=1796875814;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N/Ab6fYM9GVnwUO4EwolY//HSWmJHfpZroDxZe4TP9k=;
+        b=bRKeL0S11ZuffG3HiuO5IP30oH88wugZ9uIfFlJ7+dM9NgFdR02RfcMJ9mlsUIyF0N
+         58yIVjZWCJdSev56fmydJ8qDRfZazo9vzGMTgJfjXasJqUOcqP2oduXvaDvAaoRI0hkE
+         fr1zYqwCXgwl3lq6IMthFR8PAfY/jnZctJrumRAmrDWfpxkRg29TY8pjksWg+Sdoo/O9
+         O7rKwkaysO0YJ7kZxDYX48w8vBiwLs6jwRC4USvzo5ac0UpAJOWja9cJDjwasHYt+zlR
+         GYkX74bd6z/AYdjr7ux24hIIsxpKaoU0wwVuCle3QMTv+CGNsghrzx59dTEqiplULT+N
+         eghg==
+X-Forwarded-Encrypted: i=1; AL+hErETX4DVc64FBswH7Mz0BEmF6FZSawX61tGNijB8bskmTDz5exBlmoDaZTei5weP+4uymp/GCoo05iWZ+Wo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lPGkAgPFvbFrJOidfeB+vyz+TdvhJ2bM+2iy+CZRSdjgyik57
+	BIgND2HaqazMo8+h5LgQc753rCiEbuGnIP6tV1MfV8Ewbb1Pp3VxmcinlD7IX8hTX0I=
+X-Gm-Gg: AZFdTZf0ASinUzHFza2hULF0mB5/weTRQxObBV7FhNREV/LQkQ5ChfVl5lLDAhuW5zC
+	eNf2NGUrtaKCAXIQqfhO718a3lnDeMgQY05oMNao33m7dp29/ipFjgpbmLCpz+AtDiyMhGRl7l7
+	sUYicOn53BDG1YmnaiaH0usgbWT9r1DREgyQXlioZuJNuQQ3aQjFUFgkBlL/0W4srSaj3VDBMFS
+	JANV+B5LzHACQKk1DiNPrEqD02JGTOY79mz1rUqTknMVFGALCOttSlA+VOLvztgb6zAv+Yv4rTI
+	rWnmOWDrfoc9C3Ng1VtlgryjO/wz9nO2VC4pk1D45eLffZVRxBmcLkpwwKJHHVXdVPRBSHDLtFp
+	eGQGEVkkOtK4DtEk4tnIdyEOFQ1omP84x5AcI0SeaBVY9w1Gm3iar4v1AdFkp6M1s2gXWIQE3J6
+	L6zt5fOaF/m7/tqQEbGDGyJ9XAvP3vCUCpYqpzFhf3VD7R3QpAN9EWlp41fx7VKiTrNv10PqoG/
+	GMfFuaGjDdpkAcJgadPyGG73Wd6Gmx/bteomfIpQ65Vlq7bFLXDdoFOSXpDzUZ6XJyQJQLN85G5
+	WOVEyLmhn+0HAJ10jzJ2D9eSe+JFTV8KsGbxyPiSTiuNq+NDwDZTLgLR3QF10+Tp5Ln+ffc0rja
+	ItV/NoQru
+X-Received: by 2002:a05:6102:441a:b0:7a7:366c:92b1 with SMTP id ada2fe7eead31-7d73945feb7mr26883455137.23.1796271014584;
+        Wed, 02 Dec 2026 20:10:14 -0800 (PST)
+Received: from [190.160.10.70] (ip-59-153-47-212.alfanet.net.ec. [59.153.47.212])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6df8a28dsm43174280241.4.2026.12.02.20.10.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 20:10:14 -0800 (PST)
+From: Ing. Alfonso Kuen Arroyo <gerencia@idkmanager.com>
+To: Kenta Akagi <k@mgml.me>
+Cc: Maurizio Lombardi <mlombard@arkamax.eu>, hch@lst.de, sagi@grimberg.me,
+ kch@nvidia.com, linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] nvmet-tcp: report a bounded MDTS instead of "no limit"
+Date: Wed, 02 Dec 2026 23:10:12 -0500
+Message-ID: <179627101247.23804.6932840446662716960@idkmanager.com>
+In-Reply-To: <8d84fe3f-1853-4ff3-99d7-72575f11672d@mgml.me>
+References: DLJ4T2GRQSA7.1NN9YA9M8XUDK@arkamax.eu,
+ 178982875024.43804.2680537645505838340@idkmanager.com
+ <8d84fe3f-1853-4ff3-99d7-72575f11672d@mgml.me>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,97 +87,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+On Wed, Dec 02, 2026, Kenta Akagi wrote:
+> Would this be a helpful way forward? I'd be glad to coordinate with
+> your plans.
 
-> On Wed, Dec 02, 2026 at 10:16:07AM +0800, Huang, Ying wrote:
->> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
->> 
->> > On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
->> >> Hi, Joshua,
->> >> 
->> >> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
->> >> 
->> >> > When a memcg hits a memory limit, reclaim demotes folios from toptier
->> >> > nodes and only swaps out the ones it fails to demote. Demoted folios
->> >> > stay charged, so it does not bring the memcg closer to the limit.
->> >> > It still counts towards reclaim progress though:
->> >> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
->> >> >   pages are not swapped out.
->> >> > - try_charge_memcg(): Demoted pages count towards progress, so retries
->> >> >   are not used up.
->> >> >
->> >> > When toptier nodes have room, this is the undercommit case that commit
->> >> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
->> >> > describes at the end. A memcg at its limit keeps demoting its own memory
->> >> > to the lower tier with no bound, as long as demotion target nodes have
->> >> > capacity to take the demotions. This leads to memcg-limit bound
->> >> > workloads on otherwise empty machines to run mostly out of the lower
->> >> > tier. If NUMA balancing tiering mode is on, the demotions constantly
->> >> > churn against promotion that then brings those pages back to DRAM.
->> >> >
->> >> > This has been observed in Meta production workloads, where we see
->> >> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
->> >> > continuously being hammered while DRAM still has 60% of its memory free.
->> >> >
->> >> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
->> >> > node that pgdat_free_space_enough() considers to have enough room, as
->> >> > long as memcg can swap. This is the same check that promotion makes
->> >> > to determine when the toptier is full.
->> >
->> > [... snip ...]
->> >
->> >> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
->> >> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
->> >> > +	    pgdat_free_space_enough(pgdat))
->> >
->> > Hi Ying, I hope you have been doing well, thanks a lot for taking a
->> > look at the patch!
->> >
->> >> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
->> >> to use a watermark that is closer to it?
->> >
->> > Yeah, that's a good point. Thinking about it again, I guess space_enough
->> > is only the ratelimiting threshold, so it wouldn't make much heuristic
->> > sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
->> > this check here will be in agreement with kswapd.
->> 
->> I'm not sure whether it's good to use pgdat_balanced() directly.  Could
->> we use a simplified version with just some extra free space to deal with
->> stats drift?
->
-> I think you could have an iterator that just checks the usage against
-> the promo watermark, maybe like:
->
-> for (zone) {
-> 	if (!managed_zone(zone))
-> 		continue;
-> 	if (zone_watemark_ok(zone, 0, promo_wmark_pages(zone),
-> 	                     ZONE_MOVABLE, 0))
-> 		return true;
-> }
->
-> As for if we need the extra free space I'm not really sure. It would be
-> there to prevent an accidental demotion skip, but given that the drift
-> can be at most 125 pages per cpu, I'm not sure if it's big enough to
-> cause too much concern? Also I think this would push the error in the
-> other direction where we demote when we have enough room.
->
-> I don't feel particularly strongly about this, just wanted to think out
-> loud. FWIW I think migrate_balanced_pgdat() does something similar.
-> If you think this will be a concern, I'd be happy to just change that
-> watermark check above to promo + step.
+Hi Akagi,
 
-[snip]
+Thanks for picking this up, and for the report from a recent-kernel
+target.
 
-IIUC, if memory usage < DRAM size, we want reclaiming; if memory usage >
-DRAM + CXL size, we want demotion to create DRAM -> CXL -> swap memory
-hotness tiers.  And we demote in between as well.
+Yes, please go ahead. MDTS=10 is the more coherent choice: it advertises
+exactly what nvmet_tcp_map_data() already guarantees since commit
+4a3f00262a04, so the 2 MiB gap Maurizio pointed out (advertised but not
+enforced) goes away without waiting for a core check.
 
-If so, I think it's better to use WMARK_PROMO + drift margin, to avoid
-missing the second situation.
+I picked 8 to match nvmet-rdma, and because on kernels predating that
+bound a 32 MiB command reached sgl_alloc() as an order-6 allocation.
+A 4 MiB command needs 1024 scatterlist entries, 32 KiB, an order-3
+allocation, within PAGE_ALLOC_COSTLY_ORDER, so I don't expect that
+failure mode to come back with 10.
 
----
-Best Regards,
-Huang, Ying
+Please consider my v3 superseded by your series. Sagi's Reviewed-by was
+given for the value 8, so it shouldn't be carried over. I'm happy to
+review it and to test it on a lab target with Proxmox VE initiators, and
+the offer to send the core MDTS enforcement as a follow-up still stands
+if that helps.
+
+Thanks,
+Alfonso
