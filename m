@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.32
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302468;
-	b=D5YR21YLUz60rizbkfsGWqmcvmQDxRtG4r67RiGM0Y+XZZge1RS6+cda+raoLOJ1dHuN
-	 tgJQsCNioDKZTERKNi2BEWRmxQsQjFJj5Xmt+QNWqDLi/exnrdzdZ10SA7fbPSzvPuayw
-	 VLbj7rezhBvaFistwX8i73ZqEzjmEtLWpxeTQ40AukimhA11FJWWYtI7ZHGMRLHKLDNWD
-	 q0ow1cy5r8WVXx/pbPq2lnzMf7ecURQcZw9nARjpah7px4S33uB+BN6kL1K3teV1EzDPh
-	 3J6airUlz4OMtFYAZ3nqTJjYmSqgkWHovAHX3AOwlRvfP08WZzNETASfUJ+Wv6dgQwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302468;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x0LD2vqqQeewdq4u2/0qne/utZ1vKFFAZW0OSo6Bl2A=;
-	b=AYsUDtrid3zI27ilGle3W9i8mdzENdaMzSoobE1EL+ZiQ8otzieH+L3XTPrgKij/JBgp
-	 WVaYVnTXrSjV/Le/T4csLUsc9NBXM/b5VfUww9WeH0uItDuKzYYi0rMPMK3OY+Aq7437/
-	 pk2c1+OvXFJxin4nX2M1qrgOcHhw1E9yYmwi41QAKD7PPrnJW6sxewj+ZpgTn/iM9YHbA
-	 bVbH0Y8001NN51bO5klo8lmjsyKbLEVVf+vseZjC36Y4eUFZYmYtn2VthhUkPi1Z3mDL9
-	 3S/gf9Iny3vF+Eb+rU+zwxQi9qTYboQ4ChmZCIHIoVodZdg9bu2o2pOaR5tL/lfnw3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uVRkE6UX;
-	arc=none smtp.remote-ip=91.218.175.32
-Received: from mta0.migadu.com (out-32.mta0.migadu.com [91.218.175.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796302476;
+	b=4KjekNwsWC4bsQLycil0sU3gukj5rW7YtqIiC+1mNfUm0yDUmVZ9JI6V8lGG28O3s3XK
+	 ofT+1eD8GgfBEu9X6k11txXk5jOcriMtnj91KxdrBNNY2FYb9GMBiwNAImG/zxwlC5mNt
+	 F7q+pe35e130kHg90Xk7f98U5ZXm+DvEVN9+6BBFDhAtcYC6MfIQrB8LKGD0saS2ZA3xd
+	 2kGbns7aphIY6XCgLgrgVAQtNIuNozbLgyjL8UYR1YKpVGc+UL+rxLvH3tc0Sm9YrJXVl
+	 pb9WTX6KLbciBLYL0FyztBIeUwlQ2Z7Dy/jGg/WHiiM0dcLE8m4x97Kt3qKYSRGqBPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gm1y3HjSbfjetP2qj6SkQ/PvAerOiP935sq/jHQIUpg=;
+	b=4btmkJkq5zEJFJVGG/xTYELMN89gLp03C0CkX0lFw8MGzIZyUSLzSZ66ErMXx+vvomuq
+	 N6l4mH9cIXnNYb0JegOYX99iW4wrBpy6R8M3omRDfNPhFj6DjYIkEhIa/3R9ZWCCR7UBE
+	 nFJ9AjQ509We41NKTFFrpqvovqKLqA9ew0BqTI6VVuFQGBNWpzKnhNO9BZDWGG7bDuOrJ
+	 OtMqtW6ziQX8gr4OkSW72W15fCDVpHQKUKo0S6ofOOhdVawnGat59VRITZvCiTNnPbB7W
+	 EzaKBMeQlMzY/n7eD8jWQErpr3jVDIQ9A5dekkqw948y8W582wUxv3+XlkPF91HkYFA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=meNDBECb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FC0606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4FC0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCD0606A337
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FCD0606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uVRkE6UX
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0V7R9DyQdd6z8/Kbxt74NcUBdaZt+KBWbuIz0Yzd71Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796302464; v=1; x=1796907264;
- b=uVRkE6UXiAtlvSSgp9ETNL6vEYBdmIHtqiTaADFUxi2F7KCC0SKSsoyZCFmY/xs2RMhM0Q5Y
- 5JXYZnM+nfxkxYELhoDl+aVp2jN4Uqi/N6dhpeq70PUE9zOyL2ZyT1SqGlcLX6t61UOPlIRYXKq
- gmn0W4p2QqDGCGTB31DSQr/s=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e93b3e21806c017c;
-	Thu, 03 Dec 2026 12:54:24 +0000
-X-Mizu-Trace-ID: e93b3e21806c017c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d762fc19-1aad-4100-894a-bd7b42c49109@linux.dev>
-Date: Thu, 3 Dec 2026 20:54:14 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=meNDBECb
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so21942805a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:54:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796302475; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XG4MDd1TqZJ3Y2aSVpPrDBcTsIi3jKLm66sDGJnxCS8TEt83LYza35Rn090AKBJzEA
+         tQDHCYaYf+ZoIgBhfFI6KnnH9F1v8/R7c2ENejYQbEat+H6tBZx4MacOAdspSbmvETsW
+         UwcrsZNPPLupve3fwd6LVhalg1a9yZxSqIvdgJ4/Y9MMT7snh6Mf/DBooXOKGicmotah
+         n1Eld18RWYRzOvL8D7F3aprPEXCPjlgb3zmKp5s1SqWt/8B+Eod/qbUmviY8FiBmkJPp
+         YKaxIsQmoNQuDXosabO8ny84Lam6cN4GeCWiE3v2ENNZPfg3dOnaULNfMKOzYrq1av+G
+         bSXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=gm1y3HjSbfjetP2qj6SkQ/PvAerOiP935sq/jHQIUpg=;
+        fh=pbAjkKBOvsj0YFHi1njh0Tc2BGVITNE79L0xAwHsWo4=;
+        b=b9DIGj6VKgBHj4LDN64TcY/x4bERDEtP3fTXCMT7hFkTuB2QBs5VIGOq6GGGxRDxgm
+         lRS2R6DOgegGkWO+sd2BNNjmr0pN8b1zotD0uS0vSwiK5mtvRfIpnc8LZOzDNg0PQ/Mn
+         SQX2pA1HsBfu5kZqJNWp53cuLoOGjLSC3erAv8FR3x28AlP+IBwsfBcieL24TV/XRyM2
+         xbzODMDOBLjtKJ1Loaieoq11UE1DaG3Q7wD5x9VY6SGd7MxdE3RWb9fqeM9NYVUhnhDk
+         IgswbNparKZN9L/vbgjQ4fnQgKyMy1xZXz1xKKhY+n8LIlr3ydMF3ueaU+Efi0vA4iAt
+         x2bw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796302475; x=1796907275; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gm1y3HjSbfjetP2qj6SkQ/PvAerOiP935sq/jHQIUpg=;
+        b=meNDBECbGDbaUQbI4e5ytFkM83Zi4ogIgX2MtmVG7Lua1zLyYbsXYhq/JlvIX3Gjc+
+         mYivqsd4+d3mItEKXoNzNLFYwqmerx98FS/id6sErEe2yCLr4QBvGDBbv+exDxWNGBdX
+         TZhG6msCoK3ljW/hsvkrsiKkAWcnWZ594Okl84mVvUHjXtI7ydY/5jkwGaEoAC9BsWoP
+         U0nO8oDjoHtpsDhIUAhRPIWtPNmeRtoyZVi8tBVgSt08DtsWDxGCQ+y06X8lHNhshV10
+         YWl0Bn/sfXcVEl9kDU9pYSXABbpB83IjpzLeXMrUNy/N/Yqk4YlQ7hY8IjBuuniqy+K7
+         6KfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796302475; x=1796907275;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gm1y3HjSbfjetP2qj6SkQ/PvAerOiP935sq/jHQIUpg=;
+        b=hzMLfzFa7AAFKz9EGAAxy8PWEM0M7r9+Dm4FJkyqrZmSoY/Qgw6VyIkh0wAYHbi6Y5
+         sP6cXWr3jo2BE9Vev1birPi6CLVbZXKx4Yp0wVhXfvt2zRm3WQbOMyLUzPUhPA4ZsExp
+         nmwLu3QhxvkVvL9cxMDoH6RR2XSJt9QCRCBWTugdklnWJBP8ohe3dVPuu9DdRCdCQmp6
+         1O/cZiTTYIvtL9SxfScQlYueg9G9l6s8lZfaS3Ir2owPj2lT6NsqsTskT7gDhibu90sP
+         7lmwDpzTUaAx04OX6EN8HLlsYijtQdPMN+yh7aZMhroI5ZfamCiDQu8oeIb0gZ4AyAGc
+         OAWw==
+X-Forwarded-Encrypted: i=1; AL+hErFCodGw9VUPOJBXNEwX3cyuuIETwExTuU/JADUclfGIsHQ4uJ73cdADK4Ms1VzAWxm952KTxfaMA+13ets=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9H7sy//7iLAoyBV38KnoK5DvbzzlGTNQRrgZi1MuLXm2JYJFt0
+	SJVs1XAyGcJA70sXUhXtDhtQeHRbHvGseyp2jhAhlLhfLYBAVEDONjpHMoUqyq/d46/4j9AAcAl
+	TArozlkQkirhT2eju4wPM9+gg5iycXA==
+X-Gm-Gg: AZFdTZfhUD9GyahorjavJTeedCenQ2+YVl6Pr2vExcR0LyuTmCmHJhdkaTJLJkVv4aW
+	3VOE+jN7WkpKQjlwCH8wPxsMfO59l6k5dssR7H8hYrSeDDrU+5SHILz5qcxc7Iw4cRgPN1zl2Qn
+	flEt8N5OlFzEauNZtxf+FapbEwq9tSzoRRxKp4T89PtBFJDSI61Exxbso7iQZSArfdMeaNtcYuD
+	d1a2WOfn9E8ovLcALa+IpgoJBHkYL6l+NCuR79xN68ufn08OWDxUtIyNU9Pwhhe/IjJBg3YU964
+	dRqvvMFjlyrKWRCPauUrvGLeoIVST4+6qaLySOOyjRx6JDp9KkPnJrJUo8tHDJGq86LYxqgOnjc
+	ViINMmStZ3F+nRLl1rVyQetPrscz+72mnujZQiK2zFMUwba/oYznuQu6vC39A184CvOLOH/TYn1
+	XyFArnu9yKn7e4ICNOLFCEQ8Y5Hd6DqYgnjYwuE+Ie3/f5FnSfwBVbNTXGX8cNQ32mAw==
+X-Received: by 2002:a05:6402:c513:20b0:6bc:9242:fa87 with SMTP id
+ 4fb4d7f45d1cf-6bc92430017mr1068031a12.16.1796302474650; Thu, 03 Dec 2026
+ 04:54:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,82 +104,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] cgroup/cpuset: Skip v2 sibling checks with an empty
- exclusive CPU mask
-To: Chuyi Zhou <zhouchuyi@bytedance.com>, longman@redhat.com, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com
-Cc: linux-kernel@vger.kernel.org
-References: <cover.1796202058.git.zhouchuyi@bytedance.com>
- <fc2977a8dab92954e1663a161ba6110178f50726.1796202058.git.zhouchuyi@bytedance.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <fc2977a8dab92954e1663a161ba6110178f50726.1796202058.git.zhouchuyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261130072837.4191677-1-diangangli@gmail.com>
+In-Reply-To: <20261130072837.4191677-1-diangangli@gmail.com>
+From: Anuj gupta <anuj1072538@gmail.com>
+Date: Thu, 3 Dec 2026 18:23:56 +0530
+X-Gm-Features: Aa3M54pEv6XcoEOoU2GbTp6XxjQuPyB5F9M-RiwlpiGex_QTlN8XCnJa5y4-iTc
+Message-ID: <CACzX3AtgUP4AyvPSjMcyJzAQ5k2C7YCVMM2OXVicR2DK9==KGA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] io_uring/dma-buf: release the I/O context before the
+ target file
+To: Diangang Li <diangangli@gmail.com>
+Cc: axboe@kernel.dk, asml.silence@gmail.com, io-uring@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Diangang Li <lidiangang@bytedance.com>
+Content-Type: text/plain; charset="UTF-8"
 
-
-
-On 12/2/2026 6:44 PM, Chuyi Zhou wrote:
-> validate_change() skips the sibling walk on v2 only for members whose
-> exclusive CPU mask stays empty. It still scans siblings when a partition
-> root has no explicit exclusive CPUs or when a cpuset clears its mask.
-> 
-> An empty exclusive CPU mask can neither intersect a sibling's exclusive
-> CPUs nor contain a sibling's nonempty allowed CPU mask. Only the top
-> cpuset is memory-exclusive on v2, and it has no siblings.
-> 
-> Skip the walk whenever the trial exclusive CPU mask is empty. For a
-> partition root, compute_trialcs_excpus() still accounts for CPUs held
-> by siblings when computing the effective exclusive mask.
-> 
-> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-> Link: https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
-> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
-> ---
->   kernel/cgroup/cpuset.c | 8 +++-----
->   1 file changed, 3 insertions(+), 5 deletions(-)
-> 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index fb6359d72b68..d2337f817568 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -805,14 +805,11 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
->   	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
->   		goto out;
->   
-> -	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
-> -
->   	/*
-> -	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
-> +	 * On v2 an empty exclusive CPU mask cannot conflict with
->   	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
->   	 */
-> -	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
-> -	    cpumask_empty(trial->exclusive_cpus))
-> +	if (cpuset_v2() && cpumask_empty(trial->exclusive_cpus))
->   		goto valid;
->   
->   	/*
-> @@ -820,6 +817,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
->   	 * overlap. exclusive_cpus cannot overlap with each other if set.
->   	 */
->   	ret = -EINVAL;
-> +	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
->   	cpuset_for_each_child(c, css, par) {
->   		if (c == cur)
->   			continue;
-
-Hi Chuyi,
-
-Thank you for patches.
-
-I don't think this should be a separate patch. I know Tejun has
-already accepted patch 4 of your previous series, but if he can
-update or drop it, a cleaner way would be to do patch 2 of this
-series first, and then filter out the cpumask_empty(trial->exclusive_cpus)
-case on top of it. That would make the changes easier to follow.
-
--- 
-Best regards
-Ridong
-
+Reviewed-by: Anuj Gupta <anuj20.g@samsung.com>
