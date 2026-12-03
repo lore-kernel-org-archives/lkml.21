@@ -1,111 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306839;
-	b=LcljlScTr6CKzqhg2m/TTOPo9bSwywhvmqG61uvCtb7IhI9lRUdzrJPbQf8LygNiLAWK
-	 h7PjaTtRI63aRytWuIr+qmMdkLAnuIK/DFid3upuUj7gNa8PuazICrlV/SqLMb0TfQ15w
-	 rHueYE5DhdWXFh9iQajjVeNUFENVW7ySQK5zA/I2C7hKW1unVtScqLpYcuw0FFb/p3Pf5
-	 VVuit5uuWsaAITY0688TjroiotbodUpyZLjVlIdZkDJs9fTvzChDFLrW3fTi+GhJipxit
-	 qK7N5yKkmWpMqiENFgPepJr7ThUCxlr/snHQmOQVVef/btcZ3bfje/duGIeotztQq3Q==
+	t=1796306848;
+	b=YIUBkX3/7rAOLMU3bIGW9XbPHSGMa1ChjJfMJb90Cmda+BXE7Gt3dX9ZBxhtev9HCLzj
+	 qdDWMTvWw5RkvZAsfydPyrpz/gp/kYf8lKgx795tJA4ehWA4radxB0iulpxUlkvsWeZmS
+	 13HQLAAcXb/V8FrfYclegCADPdFNdon39Y0uWbKCKZ6Iaf2hvVOBongqmoJrhSHuIl9ud
+	 IMdpa/LPzDziSsIXWAiFJnpzZv8Cr44S+O80NVRlsxJN5FdHdt53mij9WUPXG1ZBsmXf3
+	 /Hry2BLsBVVFOX08Z1QWxfPqewaE9P2FV8G86by8pbLLqLbB1PR6Ve2Pv31aQBPY+cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306839;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/7X/wXh8F46DT/Crwj6GiaGEKf2rEMIwwQfpSr1wPiI=;
-	b=HWJHk0u491XKT1YH2sTqpufnpIbKPuVOFDsvX2uh6oeEZgAFYj9ClbgMSq+yk9a24LJY
-	 v8zpDLRFg1VzcOqeDiMFuDUyOOHATQOWX5q+x3nKrKnl+zaEF5BXF/HN6XNA1u1zYMqNL
-	 jMWe9xoP7b0nVHJcsLfzlC7KP8D4n64uaGzzxVyfudTRgGCv93UoFVA1UXFX6kfYFJVqa
-	 2El9VDscpQJVI6ozaJy5vyOgsXX4xhGqhzwRxU90tiErN42aMIoHYxuGJpYAh26MTUvSd
-	 4YFgbXvHf8RUJMVIs6YW9HKQiKgdfV6Il+z4t8gV35BJHzXKqJi0mBWAZew0ADP0S3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306848;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=z/VdosWtBkQxZwPZHGdFavBHAJ4AK0Za7l3WrrQBCRw=;
+	b=0/kF9N1HBxRulwNgOP3d0pvuhyTaOVQ9BVFUXT/ldxfjEZ2NG6+9Pp4CWY3hmTgjLIXU
+	 ZhpgrS3zCCITYhjeGLvOHxxe75npBLwaQbhwAcMEtmbG+C2UZ4BPBonZf4k6eyrqIhdHY
+	 1/QhZ/TFZx3Nx9xH6ouduloJMFoOh3j6g/iwEYioE4OT5evEpu6qJ2fOysUcy1k7GiLLo
+	 aumWXmlMZM783FcDsYbZv+9uw6KV7XomeuaRgbqV3kr1kknyhb8gGpu93Ajc+PGHZUe/I
+	 qfoHBYXh6KpQ7L42JzfDHEhHo5iKeLfXmoeyoNUx3a1amWHG054Oj4MsDLS+Iwv1Exw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DBtdqZok;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="gDjqL/SI";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kor/Rrd2";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B83606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B83606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6315606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:07:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DBtdqZok;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gDjqL/SI
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Dn0CS3803237
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 14:07:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/7X/wXh8F46DT/Crwj6GiaGEKf2rEMIwwQfpSr1wPiI=; b=DBtdqZokyVpIE4WQ
-	cl7AEZJz+xzchu4UELk+xozUrN/tAIsTXHvIxt0kqc8mtowNZ+YRN5jStzHpCYrD
-	6G8u2r2y283SQ2kVvn6uwFui0Aj7tupk3kd+ZEbi6vdcI9K9q8LGVZGXfKsz1moX
-	OmnVH570ocy7uY/DnAjjpniouB8/46dOejpJWBHxjMYYs4rgK3ARBShHNll3ocQj
-	v1KNSKjKWmtlT4PU6KzkiMx/bU4grUEKUxhx134zWvg0Vs4CaA9yv+BJ9fFQ4D18
-	87SxTHHwSXncbZF3OqcZzcBHjbRCvpHDOyYGct/CU17pT0zDiFOhe1yW4M2Chvo4
-	U3AMSg==
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb1y7a7qy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:07:17 +0000 (GMT)
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5727556319eso1360248b6e.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:07:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796306837; x=1796911637; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/7X/wXh8F46DT/Crwj6GiaGEKf2rEMIwwQfpSr1wPiI=;
-        b=gDjqL/SIAUxvv+gUAslajx56W0UooVf52kaTuyab5qoCnaI6XaNtBW2XqpxwTqKGJT
-         8Tld2FchupC/tXpifWp9AZ/VhGTb6+bfmFX1rbyTOyvJNxgZXBYTWUy/fkjoEVIAvfZS
-         dXDvY1hfqILkLvx4piBF455KnphYGpJ3I5d5Zj7eEci6Wvi/CJyi6rWirfHzjNRfLLeC
-         z17CPb5WfwUXDD03QgKKZ099EPjc7snbu4ZJM6hIeSkt5FfkzfSsg7edKL8G9C6B3fcs
-         NF7UgdJnt5t8fYjNn6SVBKTJld2V4gncNo+mpNgPN2p8579mts8b7iruRIe9xNvfbr+N
-         o3Nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306837; x=1796911637;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/7X/wXh8F46DT/Crwj6GiaGEKf2rEMIwwQfpSr1wPiI=;
-        b=n0kDHonBbOYPbamDHXixfUEmNw8BPygd5lhUwhZ2tvR6tFZDqnOTpk3wjFVgxnHiw5
-         l3kSBeUJLavfemYv0IqFf6nY7kXab+xlLWsR6AmejJ5fTOtLpxb/bWYmBmHWiTDZwlfp
-         idN31gVyWj4HGOAZTt2/ebZ/j+RbNigWx7gbDOJ2QNn2M0G6+IQgQbhZyllUIV5FBYXG
-         2ipnz01L4DXkprAYYDm2wzpgdcj+n2qGqUTwoyX4i3JuuUVGPoY459o8lXJqJPYnsCVL
-         MEPL034z4PUzOfqQtRz2Qq4kGtH9XZ7FAP2kgipH1zyBoDMYe3qc+SIbbKf7NURlk/US
-         nXwg==
-X-Forwarded-Encrypted: i=1; AL+hErEGCmjZ6869YYrySpvDYRusgUsSGxMNiDSIeCHbqMii22HPbhj0UKJ6t6zTIPjYx35qppXi+HGAO06/PlM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9m+ObqccIopFbpi/CQZLLr1CdMmZj47bQw8QOGPZjO2MxCRloJ
-	7APkvYOI4v9CAw3OEqJ8jdTOIIDTAgLht6uMOrcu2oIy5J+pvlNgk4bx7lIFw2NTYDB925EGCIG
-	O7wYRddhas0mkuy9fikogqZpqkQquXhZTnBO8BgoaLkTNnSV87qgh8lwbE0JhHtFkNPc=
-X-Gm-Gg: AZFdTZffXixyzhN8bew/Mim1RKixTXPbCfWcRhMF/sM9SdRVS6t0Tu9PQvfgfRcManW
-	CJ9uzE7YkLGGBJhSoGp1ZkvRS0iglo8+t13Pr/h0cg3PlF5jcp1GFMsACtoDznXFc3QwM841s33
-	ciwmYa0bodJtwolH/hrZ/KElft938I4GsUmvIhjCrzHJLlw4Klm57MStPfm8NTigVHFMU52j2R8
-	V4ymbw9YmtU7s+t7zqtwgQouV39II59DynzhLf4pS6n1bdN2FaT+zA6GkXJNTEgZbfEaGmBDNdW
-	BvUR5MQIgw3bl0z5fo6MtEQEsfiuVbLpz2CfRVdFSn0VsbUzg7ZMEztWCauHW9RO2FdVAUTW4sd
-	lfSL7TUd+8pAqqhLNUe/Ymmy68HDH9cEKLZTexsnF0t0C+7JnlZzpcNMYjkqqQFrCL8AFwg==
-X-Received: by 2002:a05:6808:1490:b0:4b5:7880:14ef with SMTP id 5614622812f47-57f0d56bbb3mr2404614b6e.6.1796306836589;
-        Thu, 03 Dec 2026 06:07:16 -0800 (PST)
-X-Received: by 2002:a05:6808:1490:b0:4b5:7880:14ef with SMTP id 5614622812f47-57f0d56bbb3mr2404548b6e.6.1796306836166;
-        Thu, 03 Dec 2026 06:07:16 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0419c2sm10336509e87.52.2026.12.03.06.07.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 06:07:15 -0800 (PST)
-Message-ID: <c0ef2af8-26de-4c0d-b550-82ae306a34f4@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 15:07:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kor/Rrd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F741F000C1;
+	Thu,  3 Dec 2026 14:07:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306848;
+	bh=z/VdosWtBkQxZwPZHGdFavBHAJ4AK0Za7l3WrrQBCRw=;
+	h=From:Subject:Date:To:Cc;
+	b=kor/Rrd2p4OPV1giI6ggFCHRo3m1ndnZYWSaDnShxA4Z6sp3PSj9+l1GYtmMCe1s+
+	 xNVge95YUdv2CwFO+zaYNeE//E8YLSrOC8jM7X76KU8zaG6BidHAYAHhUFiF4R+u1t
+	 lMweT7bdvLNFwDnLEf+IJaNDc4SxjWMyc2DvSqiZioTNWTMmNWyprhihmdCz6OwL16
+	 5LBQ9Yt8UBRBKE2D3aXBNEiLzQViAkCNp34NjYkKRQF89l7oQduBl0ZpBFUJ5m1JC/
+	 yfxtWPCsGi+j66PaVlgTzCI9dIQJR0YL+CxoxIyjla7WFSbE3afNb+f56MCYXXWQ2F
+	 OBtQPiOxc/ovA==
+From: Maxime Ripard <mripard@kernel.org>
+Subject: [PATCH v13 0/9] drm: Add DRM_MODE_ATOMIC_RESET flag
+Date: Thu, 03 Dec 2026 15:07:18 +0100
+Message-Id: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,103 +53,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/11] arm64: dts: qcom: ipq5210: Introduce RDP504
- common DT file
-To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261112-08-dts-v9-0-c34de4f78fbb@oss.qualcomm.com>
- <20261112-08-dts-v9-2-c34de4f78fbb@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261112-08-dts-v9-2-c34de4f78fbb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfXxIODV6R+Dus9
- jgeggWWYDMKYBSZGxPXuQ4S7IZJPwKqn10zUAg7VT2W0hKPwvucLmvN2MUwmvJ6z4rr+TN5T5Df
- pTOY1fg74a3rWsD8jRZrxrUhwodPpTscRBMan+7aYcsScrUuANGsPyuNwBQiDSYhBCb5FsLAf2E
- H6AmylZotAaYZcxKEDLw+QMTV0MipbSGPepvYoqXPIqsMlekJFn8619vzq09YDlHKpMMDxtO+6z
- MIxj83hOan20N22e1K4wPQZil4/utf4eFqnp6l8x9nzyl+SfqZErSh+geY176NsAIpl8RgCZ/xf
- YzKxYfunnFZo2vC1sarFSmfNIJsuk9CzC1Y3B90EH2wPtrPrKoAHdPJf54z0D+3fpmzTQa5Yrtn
- iR53rT5nNycFUtUaKSovEhQSRK8PeT5OuqTHXuA4+6GLawIcZ5ePdfbZt5NUDNtC69xxDS/a5U+
- cRvyeZpP52igbJJfHXA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfXxv8PzEy6UOmP
- VqRNBdB+wEJOxd8SSSnUMTvBnsbrwVrKDzr0mFk+e1nWPWTY9TR5uE4Yoeh4GGIgj2Vu9N0hNi5
- e7c+i+3Au2d/l2zAPY6BgOC3P3iSsBo=
-X-Proofpoint-ORIG-GUID: zipOG0iodoEfRnrxIdMqj_ashZ-tLFMt
-X-Proofpoint-GUID: zipOG0iodoEfRnrxIdMqj_ashZ-tLFMt
-X-Authority-Analysis: v=2.4 cv=a+elZkSF c=1 sm=1 tr=0 ts=6b117795 cx=c_pps
- a=AKZTfHrQPB8q3CcvmcIuDA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=UmvFHw9nYtAFbSz4J1QA:9 a=QEXdDO2ut3YA:10
- a=pF_qn-MSjDawc0seGVz6:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 suspectscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030056
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XTTW4bMQwF4KsMtDYLUr8zXvUeRRbSiHKExnYrT
+ YwEge9eKAHqKQShWy0+kQ+PH6JyyVzFcfoQhW+55utFHCdSh0msz/5yYshRHCchUVp0OEMsZyh
+ ceYO6+Y0hvfgTyBRkMI4oLU4cJvGrcMpvn+6Pp8MknnPdruX985sbtdf/gDcChFW5uC6z0bOJ3
+ 39yufDLt2s5iSbe5EOZSQ4UCQi82JVJKXKxV9RDWYazKEBY0BiHSc3O607RO4VGigYE4yOhVQ4
+ Tmk4xfxVCsgPFAEL0UUarg11U6BS7U+QoFwsISdloNQbHznaK2ykKB4oDBM3GsGfPdladMj8Uw
+ tFGc8sFU0Rtg0OTOmXZKTSaZWm5xIAsrZLaY6cQ7plRMIStd5y8J45obN8Yor0zWopaf5Wbg0o
+ ucFKyd+TOkaO1qDVYy2hVdJpcWv9x7l+nVvj3a655+7o3EXxlWK/nc96OU2PPua5w4bcN2m9AB
+ NKJp/v9D7w8JBb+AwAA
+X-Change-ID: 20260708-drm-reset-state-flag-2fb2b5711f97
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>
+Cc: Daniel Stone <daniels@collabora.com>, 
+ Harry Wentland <harry.wentland@amd.com>, 
+ Jocelyn Falempe <jfalempe@redhat.com>, 
+ =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
+ =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
+ Victoria Brekenfeld <victoria@system76.com>, 
+ Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
+ Daniel Stone <daniel@fooishbar.org>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ amd-gfx@lists.freedesktop.org, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, freedreno@lists.freedesktop.org, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7099; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=nDgAWbI83s2ag07+NgSGwDZxUCRSM0uxeq0/uau7rwc=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmC5TNlby7u/bQ0QNzkxbyoKRsSGyf1bqt+9nWj0zHn7
+ awKnk7RHVNZGIQ5GWTFFFmeyISdXt6+uMrBfuUPmDmsTCBDGLg4BWAiyWsZ69Myn92s5rqnLBi3
+ qcxDJ9dcxOzC4aObb2mcN0z3C85LMlupWf506YwdL/IduQtK/8tpMNan/BSUmaK6ddm6WUJdrfF
+ LUzxWlvKv8Tuo8jBFOfpfVmBuQei0jtrgwjK39hV55Rlv8wA=
+X-Developer-Key: i=mripard@kernel.org; a=openpgp;
+ fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 
-On 11/12/26 5:36 AM, Varadarajan Narayanan wrote:
-> RDP504 has USB, PCIe and SPI NAND devices populated. EMMC and NAND
-> share the GPIOs. The board has to be reworked to change from EMMC
-> to NAND variant. Rename ipq5210-rdp504.dts as ipq5210-rdp504-common.dtsi
-> and include it in variant specific DTS file.
-> 
-> Describe the fixed USB regulators, PCIe reset GPIOs, QPIC SPI NAND flash
-> and required pinctrl states. Enable QPIC BAM, USB and PCIe for the board.
-> 
-> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-> ---
->  .../arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi | 225 +++++++++++++++++++++
->  arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts        |  79 +-------
->  2 files changed, 227 insertions(+), 77 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi b/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi
-> new file mode 100644
-> index 000000000000..6fb8666ffbfd
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi
-> @@ -0,0 +1,225 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include "ipq5210.dtsi"
-> +
-> +/ {
-> +	aliases {
-> +		serial0 = &uart1;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path = "serial0";
-> +	};
-> +
-> +	vreg_misc_3p3: regulator-usb-3p3 {
+Hi,
 
-Please order the nodes by their node name
+Userspace currently has no atomic way to bring a display pipeline back
+to a pristine state. A compositor that wants to start from a known
+baseline must explicitly set every property on every KMS object to its
+default value, which requires tracking which properties exist and what
+their defaults are. This is fragile and must be updated every time a
+new property is added to the kernel.
 
-> +		compatible = "regulator-fixed";
-> +		regulator-min-microvolt = <3300000>;
-> +		regulator-max-microvolt = <3300000>;
-> +		regulator-boot-on;
-> +		regulator-always-on;
-> +		regulator-name = "usb_hs_vdda_3p3";
+This series introduces a new DRM_MODE_ATOMIC_RESET flag for the
+atomic ioctl. When set, the kernel fills the commit with default
+states for all KMS objects before applying the properties supplied in
+the request. Properties not explicitly included remain at their
+defaults. This allows userspace to describe the desired end state
+declaratively, without caring about the current state or the full set
+of properties.
 
-And let's match the property order of glymur-crd.dtsi
+A driver-specific property is added to vkms planes for testing.
+Standard properties are impractical for this: compositors like Mutter
+enumerate all known properties, making it hard to isolate the reset
+behavior in a test.
 
-Konrad
+Mutter has a working implementation using the new flag, with a
+vkms-based test exercising the reset behavior:
+https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5309
+
+And we have IGT tests as well:
+https://lore.kernel.org/r/20261112162147.766264-1-mripard@kernel.org/
+
+Let me know what you think,
+Maxime
+
+Signed-off-by: Maxime Ripard <mripard@kernel.org>
+---
+Changes in v13:
+- Return EACCES when accessing a resource we don't have a lease for,
+  instead of ENOENT
+- Use a scoped mutex for drm_lease_revoked()
+- Link to v12: https://lore.kernel.org/r/20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org
+
+Changes in v12:
+- Re-add drm_lease flag to differentiate an empty from a revoked lease
+- Link to v11: https://lore.kernel.org/r/20261116-drm-reset-state-flag-v11-0-378b3f7bef32@kernel.org
+
+Changes in v11:
+- Reorder object state allocations to be more robust against lease revocation
+- Bring back lease revocation check
+- Link to v10: https://lore.kernel.org/r/20261112-drm-reset-state-flag-v10-0-cefaa1ed056d@kernel.org
+
+Changes in v10:
+- Stop trying to make partial lease work, they aren't meant to exist, so
+  we can simply error out when they happen
+- More tests for zpos and color management
+- Fix DPU1 issues reported by sashiko
+- Link to v9: https://lore.kernel.org/r/20261110-drm-reset-state-flag-v9-0-ddb0e26324a0@kernel.org
+
+Changes in v9:
+- Add a flag to know if leases have been revoked or are empty
+- Handle the situation where a leased plane or connector being reset
+  would disable an unleased CRTC
+- Add more kunit tests to cover the new issues reported by sashiko
+- Fix reset-related bugs in amdgpu, vc4 and msm DPU
+- Add a vc4 kunit test for its reset related bug
+- Link to v8: https://lore.kernel.org/r/20261106-drm-reset-state-flag-v8-0-50fd046b705f@kernel.org
+
+Changes in v8:
+- Fix more leases issues
+- Drop applied patches
+- Link to v7: https://lore.kernel.org/r/20261030-drm-reset-state-flag-v7-0-4e55eaeae683@kernel.org
+
+Changes in v7:
+- Fix a whole bunch of sashiko issues to deal with color_mgmt_changed,
+  leases, partially leased devices (like a plane leased but it's crtc
+  isn't) and the interaction with PAGE_FLIP_EVENT better
+- Fix crtc create_state implementation for ssd130x
+- Actually make it possible for a compositor to recreate the same whole
+  state without passing ALLOW_MODESET
+- Fix EDEADLK bugs with kunit tests
+- Don't report DRM_CAP_ATOMIC_RESET on !atomic drivers
+- Fix error handling in vkms for the new property
+- Add more kunit tests for the new corner cases
+- Link to v6: https://lore.kernel.org/r/20261022-drm-reset-state-flag-v6-0-f36d640b7e76@kernel.org
+
+Changes in v6:
+- If using a lease, only considered the leased objects
+- Fix amdgpu plane atomic_create_state implementation
+- Link to v5: https://lore.kernel.org/r/20261016-drm-reset-state-flag-v5-0-dad2d64b693b@kernel.org
+
+Changes in v5:
+- Fix bisection issue
+- Improve the documentation
+- Fix connector hotplugging issue
+- Added kunit tests for drm_atomic_commit_fill_with_defaults()
+- Link to v4: https://lore.kernel.org/r/20260918-drm-reset-state-flag-v4-0-5ad106370f05@kernel.org
+
+Changes in v4:
+- Improve the drm_atomic_get_private_obj_state and
+  drm_atomic_get_connector_state array reallocations
+- Return void on functions to insert an object state into a commit when
+  it cannot fail
+- Rename drm_atomic_can_create_state() into
+  drm_atomic_implements_create_state()
+- Move capability check from drm_atomic_commit_fill_with_defaults to its
+  caller 
+- Added IGT test
+- Link to v3: https://lore.kernel.org/r/20260908-drm-reset-state-flag-v3-0-905570f387a4@kernel.org
+
+Changes in v3:
+- Rebased on top of the latest atomic_create_state series
+- Sebastian Wick created and tested this work with mutter and vkms
+- Fix colorop locking
+- Link to v2: https://lore.kernel.org/r/20260812-drm-reset-state-flag-v2-0-e96ce13317dd@kernel.org
+
+Changes in v2:
+- Fix bisection
+- Add capability to let userspace know if it can reset the state
+- Link to v1: https://lore.kernel.org/r/20260708-drm-reset-state-flag-v1-0-c37dc985485d@kernel.org
+
+---
+Maxime Ripard (8):
+      drm/lease: Add a helper to tell whether a lease was revoked
+      drm/atomic: Add drm_atomic_implements_create_state() helper
+      drm/atomic: Allow filling a commit with pristine object states
+      drm/tests: atomic: Add tests for drm_atomic_commit_fill_with_defaults()
+      drm/amd/display: Take over the current stream and dc_state
+      drm/vc4: Carry the HVS channel over to created CRTC states
+      drm/msm/dpu1: Carry the mixers over to created CRTC states
+      drm/vkms: Add driver-specific plane property for testing
+
+Sebastian Wick (1):
+      drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
+
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  50 +++
+ drivers/gpu/drm/drm_atomic.c                      | 373 +++++++++++++++++++
+ drivers/gpu/drm/drm_atomic_uapi.c                 |  44 ++-
+ drivers/gpu/drm/drm_ioctl.c                       |   5 +
+ drivers/gpu/drm/drm_lease.c                       |  29 ++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c          |  23 ++
+ drivers/gpu/drm/tests/drm_atomic_test.c           | 435 +++++++++++++++++++++-
+ drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c    | 105 ++++++
+ drivers/gpu/drm/vc4/vc4_kms.c                     |  16 +-
+ drivers/gpu/drm/vkms/vkms_drv.h                   |   3 +
+ drivers/gpu/drm/vkms/vkms_plane.c                 |  63 +++-
+ include/drm/drm_atomic.h                          |   4 +
+ include/drm/drm_auth.h                            |  11 +
+ include/drm/drm_lease.h                           |   2 +
+ include/uapi/drm/drm.h                            |  10 +
+ include/uapi/drm/drm_mode.h                       |  22 +-
+ 16 files changed, 1185 insertions(+), 10 deletions(-)
+---
+base-commit: 1beb2c8b02e989c172f00d24993adb8ce3248eaf
+change-id: 20260708-drm-reset-state-flag-2fb2b5711f97
+
+Best regards,
+-- 
+Maxime Ripard <mripard@kernel.org>
+
