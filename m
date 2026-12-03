@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270783;
-	b=KuEJKUOM5L3ibQomOpSabLPCf7EO7miRS3HpD0lyLCVh4wIz2pRdNuVn6fVkjijP2qfo
-	 H89XjW8SiJIg2X7vFd9HhGpsKWomNiak444p5DMqOXD6XrJB8a8iACPMr8JryPQlWCWSL
-	 HE9mBj9KM/d+jRPdkKXpWZ1ZbOswad776xOUJySQdhtcBZPV/dwpoOL7kU+nxXIbpMbQS
-	 Dr+SIOZpAnM38iKIYX+T+KDDOWQF6L/VXaNTSZI8+EZXoeEYxHLdnsuluDl303TD3GWTb
-	 mv2OF7chGGJ8GVTtLnCPRLc3zSCIcv2lJTEuyqNlt4ys5qtJCLLJSikYreCXnvRQuSA==
+	t=1796270784;
+	b=0/3sYyCHw6cX6AkAcfI8dXRIpMG/LzR6hybsnyYi2x9B1ceoxCDP0o9+FoMlJn9oAaho
+	 R6qUSqzQ1gTo18yBHRgQq+DY6KcM4DnpVtwQ4ZXRRe9rwGMZqxu5h3aPSFzsdT1VB1mE+
+	 mjo4q5aypMDoQKMBwdd1gzW6DoP+GWtnX8yUMXml3RWJbmzlHtMAixO5zpmECbrMNw6GI
+	 pnwuKRPv5jDxCi4z+vCuZDHOH2SuZ2yzeRgnLJJxzEkUGKrF3NUE1InfVDtDF61rAD+uu
+	 4avQ/GiAdqV4vPfb1bHA7GR5XcH20UC2vwK7oi+P5AiekSH7yuHoOhkbOkb0dDGIqvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270784;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=9C860GkpgHQWELZZmRkrEOy2yHYCtCc9w6nF9IozUFw=;
-	b=HdBGEOAAV4JLW+Z70YtEakXBLvbptBTwhRiu+wQ5+9/A1v2uZv+kWDVsHrLqiz1mQjN5
-	 rIoxOH5bD0lwOvyEAHDBpRZKJJjOG5ZRtm/4oGFSWmZ8WvKLHrC7m+i4ONafWYYCDa0pT
-	 3Cx79E6ypfGjDXfK56mQP2y827H3nf95HiOP2ipkqbpGEbWbT0zBl90wU+OevSGfKsRwY
-	 +5eni7av81YtlZsRQju7BP7yYKvU57Abd22vGEQLcj+CU1qgNlfR9i9Vm2xDhtq1UGNGz
-	 0wz7EUgKLOzNGYQNKOeY2Bx57+sFvLd1zK7OHFSVNM9WJJ34AsMKcGWCZYp1cYmpRuQ==
+	bh=Gbozs7LENXdyagxa71JulpyN50XR+e7yeMjMbb8SNjc=;
+	b=JUZh9bJOgn13K2A1lufZtf+HCSXd2KX7F+gIhpVRd+f7g6BH5mLpMzZ4dPu7sSdmLexF
+	 toSD01vNKgL3Q3EIk1SrtkFGY2tA6jb9X9dpW/xOQk7YlkGkiH8vdHNQNyEL8f6S0b19G
+	 aIvcGCLC5/o1yyK48Eyw1Q15Z9IPARzOZpH3AN5TQG7glms1ZGmP0wRhsWaGDQ7YTDaV6
+	 vTldzKycviQQB+gN3YYgglZUD06tdMnaJCa8h3kJUnOsjsK3JuOiMceS4KyiVOnwwXHLy
+	 9m1BPzoRSaYCRZLDxcS1I0t3QAr7fZOcCTlp1VZaDOQ3Tmv1exIHPiSu1YpzSehw1Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="JcOGgv/r";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dDKabQXy;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4C8606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4C8606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B84F5606A699
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B84F5606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JcOGgv/r
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dDKabQXy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9C
-	860GkpgHQWELZZmRkrEOy2yHYCtCc9w6nF9IozUFw=; b=JcOGgv/rSIOYTnSI59
-	x+KnriCXJGiBuLLRN42WpZWFRNkEenNAvG51DN8xgt3ChyvUVFuQj133ef9tmbE5
-	eB5uHTPZm18EONXsik9nQUsPTAhL9SWY2oRUfxGc2d0Tg0hMDSb5f8YyKFFF9PZT
-	2rvUHN6dOojgvJPa4DyLUNq70=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gb
+	ozs7LENXdyagxa71JulpyN50XR+e7yeMjMbb8SNjc=; b=dDKabQXy2oyROk6o0N
+	T+SOdzFTTmqA6AhvGdx4CHQK8/ip6nDJaBp08rdlb0wcrWNd3y1qD8zV3bC+zCcW
+	XKMeaeFUL56gRLE4zz71Yx9rV0pY4iWWKWsUrh7mKAtuNpHPKePW+LQSVvcjdbxC
+	Or7wM8dLp4QIBrJ99Imspuwxc=
 Received: from liubaolin-ROG-Strix-G713PV-G713PV (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgC3F7Cp6hBr4BFFJg--.15232S3;
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgC3F7Cp6hBr4BFFJg--.15232S4;
 	Thu, 03 Dec 2026 12:06:04 +0800 (CST)
 From: Baolin Liu <liubaolin12138@163.com>
 To: linkinjeon@kernel.org,
@@ -49,9 +49,9 @@ To: linkinjeon@kernel.org,
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 01/13] ntfs: limit writeback allocation to the dirty range
-Date: Thu,  3 Dec 2026 12:03:40 +0800
-Message-ID: <20261203040352.1161120-2-liubaolin12138@163.com>
+Subject: [PATCH v1 02/13] ntfs: read compression units without the block device page cache
+Date: Thu,  3 Dec 2026 12:03:41 +0800
+Message-ID: <20261203040352.1161120-3-liubaolin12138@163.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203040352.1161120-1-liubaolin12138@163.com>
 References: <20261203040352.1161120-1-liubaolin12138@163.com>
@@ -65,66 +65,104 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgC3F7Cp6hBr4BFFJg--.15232S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFW3ZF17Xw1UXrW8XF4xJFb_yoW8tryfpr
-	Z2kF98Ga1rJF13Wws2g345XFy093Z5tr1UJr4UX3yavwn0vr1Ikas5K3WF9FWFyF93AryU
-	XrW8u3yxWr9xZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j718kUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QzEj2sQ6qxAagAA35
+X-CM-TRANSID:QCgvCgC3F7Cp6hBr4BFFJg--.15232S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrWUJryfKw1fKF47ZF45GFg_yoW5CrW8pF
+	ZIka4rtws3Ja12gwsFyF4DZryfG34rJa1UG343JF9293Z0yw1Ikr95KF9Y9ry8Gr97X3yv
+	y3yUG34UurZxZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jy-e5UUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Q3Ej2sQ6q1AmQAA3K
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-A buffered write into a hole reserves space before copying user data.
-If the copy faults partway through, writeback can allocate the clean
-remainder of the reservation because it maps up to allocated_size.
-After fsync and cache eviction, reads can expose old disk contents
-instead of zeros. A pwritev with an inaccessible second buffer
-reproduces this with order-0 folios.
+Native compression writes use BIOs, but reads use the block device page
+cache. After clusters are freed and reused, cached device pages can
+still contain old data. A file-cache miss can then return stale contents,
+as reproduced by rewriting compressed files and reusing their clusters
+on an order-0 kernel.
 
-Limit writeback mappings to the dirty range supplied by iomap. Zero
-unwritten edges of newly allocated clusters for writeback as for direct
-writes and page_mkwrite, and keep reservation accounting independent
-of that zeroing.
+Read compression units with ntfs_bdev_read(), bypassing the device page
+cache. Read contiguous clusters within a unit together and use a NOFS
+scope while holding the runlist and compression-buffer locks.
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/iomap.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/ntfs/compress.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..8970cadcd31e 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -620,7 +620,8 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+index 82c7c7d29073..8a60f5e13202 100644
+--- a/fs/ntfs/compress.c
++++ b/fs/ntfs/compress.c
+@@ -19,6 +19,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/vmalloc.h>
+ #include <linux/slab.h>
++#include <linux/sched/mm.h>
  
- 	if (balloc == true) {
- 		if (flags & IOMAP_DIRECT ||
--		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
-+		    ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_MKWRITE |
-+				       NTFS_IOMAP_FLAGS_WRITEBACK)) {
- 			loff_t end = offset + length;
+ #include "attrib.h"
+ #include "ntfs_codec.h"
+@@ -495,13 +496,13 @@ int ntfs_read_compressed_block(struct folio *folio)
+ 	 * guarantees of start_vcn and end_vcn, no need to round up here.
+ 	 */
+ 	unsigned int nr_pages = ntfs_cluster_to_pidx(vol, end_vcn - start_vcn);
+-	unsigned int xpage, max_page, cur_page, cur_ofs, i, page_ofs, page_index;
++	unsigned int xpage, max_page, cur_page, cur_ofs, i;
+ 	unsigned int cb_clusters, cb_max_ofs;
+ 	int cb_max_page, err = 0;
+ 	struct page **pages;
+ 	int *completed_pages;
+ 	unsigned char xpage_done = 0;
+-	struct page *lpage;
++	unsigned int nofs_flags;
  
- 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
-@@ -636,7 +637,8 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 							  (start_lcn + lcn_count - 1) <<
- 							  vol->cluster_size_bits,
- 							  vol->cluster_size);
--		} else {
-+		}
-+		if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK) {
- 			if (lcn_count > ni->i_dealloc_clusters)
- 				ni->i_dealloc_clusters = 0;
- 			else
-@@ -804,8 +806,8 @@ static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
- 		int error;
+ 	ntfs_debug("Entering, page->index = 0x%lx, cb_size = 0x%x, nr_pages = %i.",
+ 			index, cb_size, nr_pages);
+@@ -597,9 +598,10 @@ do_next_cb:
+ 	cb_end = cb + cb_size;
  
--		error = __ntfs_write_iomap_begin(wpc->inode, offset,
--				NTFS_I(wpc->inode)->allocated_size - offset,
-+		/* A short write may leave clean delalloc blocks after this range. */
-+		error = __ntfs_write_iomap_begin(wpc->inode, offset, len,
- 				IOMAP_WRITE, &wpc->iomap,
- 				NTFS_IOMAP_FLAGS_WRITEBACK);
- 		if (error)
+ 	rl = NULL;
+-	for (vcn = start_vcn, start_vcn += cb_clusters; vcn < start_vcn;
+-			vcn++) {
++	for (vcn = start_vcn, start_vcn += cb_clusters; vcn < start_vcn;) {
+ 		bool is_retry = false;
++		s64 clusters;
++		size_t bytes;
+ 
+ 		if (!rl) {
+ lock_retry_remap:
+@@ -639,22 +641,20 @@ lock_retry_remap:
+ 			goto map_rl_err;
+ 		}
+ 
+-		page_ofs = ntfs_cluster_to_poff(vol, lcn);
+-		page_index = ntfs_cluster_to_pidx(vol, lcn);
+-
+-		lpage = read_mapping_page(sb->s_bdev->bd_mapping,
+-					  page_index, NULL);
+-		if (IS_ERR(lpage)) {
+-			err = PTR_ERR(lpage);
++		clusters = min(rl->length - (vcn - rl->vcn), start_vcn - vcn);
++		bytes = ntfs_cluster_to_bytes(vol, clusters);
++		/* Compression writes use BIOs and do not update the bdev cache. */
++		nofs_flags = memalloc_nofs_save();
++		err = ntfs_bdev_read(sb->s_bdev, cb_pos,
++				     ntfs_cluster_to_bytes(vol, lcn),
++				     bytes);
++		memalloc_nofs_restore(nofs_flags);
++		if (err) {
+ 			mutex_unlock(&ntfs_cb_lock);
+ 			goto read_err;
+ 		}
+-
+-		lock_page(lpage);
+-		memcpy_from_page(cb_pos, lpage, page_ofs, vol->cluster_size);
+-		unlock_page(lpage);
+-		put_page(lpage);
+-		cb_pos += vol->cluster_size;
++		cb_pos += bytes;
++		vcn += clusters;
+ 	}
+ 
+ 	/* Release the lock if we took it. */
 
