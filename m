@@ -1,45 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314346;
-	b=FN/jSycIdGjVaRTyOpwbq+JPiUTkLmehUg0Wkq7PTdlJiyYDTVgj7wtQXh3xyWmukAob
-	 4NPondsIKm9MmhJ+lyHrtB9EcGKJK1EsOUIqmQaovkI/KjZeEdz9xz85Op3a29pRfPRba
-	 vh4BbrayPObSepgFHm61U048u+ykW1sQ4UNF5SjtaFrOXf6v2lbAbgaTginHoLQUoBHzg
-	 08KHFpfGelpeFXPHasGJqDuc6Vn+3r9E5Q4ULGMOimfEoiARGF67H0B0NTNExDUQjyI3h
-	 iAM0cbMGOKEYAB1jkdEeuc2c1Q2WlAvvGpwgaZBeGASzRJ6T5u/Ah9g9oxe0gLDpKMg==
+	t=1796314353;
+	b=COQ2UI6aU4sIySSq66cg0g2s9EooRw4ikOkF5wjT3R0YsEEiq2ISiCyETR721OB5pPhS
+	 SHgnjGQMZ1g0gN3eeMTeDYX9e4ygVDLS43rt69Pf9bgyCJPwK6N5/TAa2k8aOZQ8ACId4
+	 5CQ6gfCo8tW7EdWUwU5pExxYC7feqXYVOSdyB/M5edo8qNffe+CAgABTzUG4cOTyCyWoI
+	 UXwyaLUO1dAzN30fzUxdqCqYZKiG6X6+IYibxTipf4uXIHTP9EKq6Xy++4HTk85YG8DZr
+	 LU3Of6W/lmJpMG1ntbf/X32RoyRo7CQJYv26dBu2KWOgY/1WUBGuBF0GyIbngZsl+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314346;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
-	b=LGgoSYRwDBVBLJg5ORnLtwNj/mxJVnybOzsX5SuU75oWyu070dBUuTpIxy+rL5bJXu3L
-	 TfdRWqc2jhMeUs94lmqbsUlAih9UVqszjchUsweUyz7ApTuaFbF3yqw/G4Fz/Zwx+cbVy
-	 UP9wlNZVtTlLzIw9Yos3vNQCNqW0XuzxtJRggpI+4Gx86EjyYwdXTWCdUE3haKEuNySN2
-	 LtRYsu2xFQvxCwgq70OR+TCAY5JNCeL+is4tryJzhS9eFBJJ0v+D95MuYEuCChrSqocbD
-	 sT5coDK42CLPbaF2CQK5ppNlrCAIt82Sm78e0nCrxNRouwIdm9uCtaYHKNWM9nT2Nyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314353;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
+	b=OPMwS4DvKdLZNUWsBpr8pSRYYIerYZCLMiMDcYwagNZ2ntBS8CfY6oVES13x97bH2Xta
+	 GnzqHPQ9Wk6jXSZpbHhhO0dKmhUNOk1UKgHdolDk8l4VImFiyf0d2s+69JETBJTWu3uD2
+	 LGhgOt6iyoJtObAklMTALApFd2OMZb7BH3TqCc3ESNCPenHDw9GcJlersOXTnsQGTJnOi
+	 G0RpmsEAHOZgbDK8Y/ujdUTTgU87WKescYmbE7v2r1TjDJIHnE4NlQg63diTkD78zpafS
+	 cgu1IyvhGMJmkjRFoCmnH53B7kB1dsNhGL8/Y3K/qd4j/f8737+5rdWo2QyQAPcn6bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435E7606A322;
-	Thu,  3 Dec 2026 16:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D7A606A332;
+	Thu,  3 Dec 2026 16:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BC91F000C1;
-	Thu,  3 Dec 2026 16:12:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33FE51F00893;
+	Thu,  3 Dec 2026 16:12:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314345;
-	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=NRal+juJ82ux4s3f3Njad4ZeaLbYDqbLWIv+x9JOy31h4sAoU7KMRUg5Od8Db7sKm
-	 LHPcEJ7s9byr90FRuIbsot33oyURGK1bLGcH5fTyBBS/OgyqFM64AXBm38LrYLqYK6
-	 PTDjH5SNecma19E7a97HAZiv+wlFuJDZy7AAa0d7NKgRwCVJYVQxzLTJ53HyZzTibk
-	 U3wn0l2gAPrttvNPtn6MK0KmkY4P/+91Xtc2D3x5Nb0GnX36C0QOmXm6238pDQ4aUP
-	 RcN97AVEITIf5s4gWFq/hZe6fAgnvw021fMoN5und44nS4CteDL/tr5QQ8L1+iu1ol
-	 z7d47Av5IIskQ==
+	s=k20260515; t=1796314353;
+	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=QByEqE01mHr/H/dXN3so95rXcujybvyjmhUGaFUzP/+2ARm3iCUoB6I2q3kPQ/5OF
+	 hYWNHqPr4hKeGm3QjjmP6aYEy/qtQnA94ayvUEDsf6g1wK/wnI9faY28G8qnIKotxv
+	 iV2x9nA3/rrtrnwCQEDnI/Sr0YKTkp30b+qisGnoHKeEwBl9fal7JC1T+5Lte3DN9C
+	 XFvyf95LZinUfbnX1t+8MQreWn2DMBOUQbSPhcwWP6SLRPkTAiMnY+rzvyeJXTWDWC
+	 3cUSW01aLFq1m002elTLzneSC2+zRMNPSEY5b01n+1BiAbLyI3fnrjG/Qhjea2ukz4
+	 Mab2Ubt8v0gQg==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
+References: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
+Subject: Re: [PATCH v2 0/4] ASoC: tlv320aic32x4: Complete analog routing,
+ Mixer Amp bypass, and volume controls
+Message-Id: <179630647840.72655.11596947811019619998.b4-ty@b4>
+Date: Thu, 03 Dec 2026 14:01:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,112 +61,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 17:12:17 +0100
-Message-Id: <DNB8AEF8FZAL.2BM2TS3G55AMO@kernel.org>
-Subject: Re: [PATCH v6 5/7] rust: clk: add devres-managed clks
-Cc: "Jerome Brunet" <jbrunet@baylibre.com>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- "Viresh Kumar" <viresh.kumar@linaro.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Drew
- Fustini" <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
- <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-riscv@lists.infradead.org>, <linux-pwm@vger.kernel.org>,
- <linux-clk@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Boris
- Brezillon" <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
- <20261013-clk-type-state-v6-5-a5e9977b3509@collabora.com>
- <DMYELN5M09W3.1SYPKW7DZ70E1@garyguo.net>
- <189F36A9-D1C1-478A-A195-F94D037E4376@collabora.com>
- <179580269373.2809466.3866997464599192193.b4-reply@b4>
- <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
-In-Reply-To: <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2029; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EnO3D+6IaXAuuzknzOT9e5OfbfjHGmO78S6UYSnqljw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFp7y9+PORo1GHykPpyvceUd+/eV6wVMmvypx06ajET
+ JPsSbMFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReb8YGf7scGLi+787aXf2
+ n7etTB0h0ULrnCMr/3v0MLAzT/4cvpuR4aPkt/0Wxy8/0l3nUbr/i8W+KYcLFvBURlxIl57a89v
+ JhQcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri Nov 27, 2026 at 8:04 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 6:04 PM GMT, Jerome Brunet wrote:
->> On 2026-11-18 11:47 -0300, Daniel Almeida wrote:
->>>=20
->>>=20
->>> > On 18 Nov 2026, at 11:24, Gary Guo <gary@garyguo.net> wrote:
->>> >=20
->>> > On Tue Oct 13, 2026 at 6:07 PM BST, Daniel Almeida wrote:
->>> >> Many drivers only need a clock running for as long as the device is
->>> >> bound and never touch it afterwards. In C, devm_clk_get_enabled() an=
-d
->>> >> devm_clk_get_optional_enabled() cover this case.
->>> >>=20
->>> >> Add devm_enable(), devm_enable_optional() and
->>> >> devm_enable_optional_with_rate(), which wrap the C helpers. They ret=
-urn
->>> >> no handle, so the driver keeps nothing in its data and cannot change=
- the
->>> >> state of the clock. The clock is disabled, unprepared and put when t=
-he
->>> >> device is unbound.
->>> >>=20
->>> >> This mirrors regulator::devm_enable() and devm_enable_optional().
->>> >>=20
->>> >> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
->>> >> Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
->>> >=20
->>> > Given all the device resource lifetime changes, do we still need this=
- now, or
->>> > would putting a guard in driver private data to be dropped automatica=
-lly upon
->>> > unbind be sufficient?
->>>=20
->>> I think we should still provide this. Many drivers only care that the c=
-lock be
->>> enabled at a given rate, and do not care about the handle. I think this=
- has
->>> little to do with C or Rust and should be supported in Rust too.
->>>=20
->>> =E2=80=94 Daniel
->>
->> Gary, is this OK with you ? if it is, I can take as it is.
->
-> It's a bit against the trend that we're doing elsewhere where things that=
- are
-> managed APIs are changed to become guards that gets embedded in drivers (=
-so the
-> lifetime relationship is tracked by the type system). That said, clk/regu=
-lators
-> usually don't interact with other device resources, so probably keeping d=
-evm is
-> fine, so not a blocking concern from me.
->
-> That said, I'd like to hear Danilo's thought on this one.
+On Thu, 26 Nov 2026 19:10:34 +0100, Gianfranco Mariotti wrote:
+> ASoC: tlv320aic32x4: Complete analog routing, Mixer Amp bypass, and volume controls
+> 
+> The TLV320AIC32x4 driver currently exposes only a subset of the codec's
+> analog input/output routing switches and omits support for its Left and
+> Right Mixer Amplifiers (MAL/MAR) and analog bypass volume attenuators.
+> 
+> This series completes the analog DAPM topology and mixer controls per
+> the TI TLV320AIC3204/3254 (SLAA557 / SLAA408) and TLV320AIC3206/3256
+> (SLAA463 / SLAU306) Application Reference Guides:
+> 
+> [...]
 
-For clk and regulators specifically it is not a huge concern for me to have
-devm_* helpers, but in general I don't want to add more of them.
+Applied to
 
-I'd rather want to get rid of devres in Rust, as it can lead to subtle orde=
-ring
-issues with the lifetime design we have for device resources.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-So, if we don't think they add a lot of benefit, let's just avoid them so w=
-e
-don't give people ideas. :)
+Thanks!
 
-Independent from that, both the clk and regulator APIs should be constraine=
-d by
-the lifetime of their corresponding Device<Bound> they are associated with.
+[1/4] ASoC: tlv320aic32x4: Add missing DAC and driver output mixer routes
+      https://git.kernel.org/broonie/sound/c/6e32ddd4201f
+[2/4] ASoC: tlv320aic32x4: Add Left and Right Mixer Amplifier DAPM support
+      https://git.kernel.org/broonie/sound/c/8422bf6cbaa0
+[3/4] ASoC: tlv320aic32x4: Add IN1 and Mixer Amp analog bypass volume controls
+      https://git.kernel.org/broonie/sound/c/b04cbc99c7cd
+[4/4] ASoC: tlv320aic32x4: Add CM2_L and CM2_R negative MicPGA input routing
+      https://git.kernel.org/broonie/sound/c/a355ef72a14f
 
-I'm fine if this is done as a follow up though.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
 Thanks,
-Danilo
+Mark
+
