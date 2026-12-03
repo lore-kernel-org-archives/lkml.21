@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325433;
-	b=0azU3x1tyKs104vxrihvsZa/BZlhrTga+awzngyg5zcs+zSoGPsSZrohPwZ8M6DdrHGL
-	 nlaVJtPg+6aityffIaUJGjxGpqlP4awc9SII76KHKOqeityeujCnLOIOWODq9w7xP3ZEX
-	 76r7ZO44fClOxIKxVtJVSTZ95hPNbuBN/4/QkT29bMfL56+aj7ZgO8/BVyqELhYSNi+2T
-	 fCp9qhgrGmFCOC0yXWf8+Di/glhVUyLOJYvOPjS9sEaqsmkuV36pDP7ety44bXKH5tTPj
-	 bJzwpCoGCmWXPDlEklGh5Qea3XFDaaAw5WDL59pgIB4e1TSZzMY/Xac1ADM0F798uDg==
+	t=1796325461;
+	b=z4nh7g0qvJiaMBfx8nU60MfVbid/Cd+2tkZ1+D7WePeErNBF60AE/5cI6FuIfigFOcxX
+	 AU8kApWd17ruc5vVixtyu4FmOnigoZM6EpkgFesBrsDs93QMmlfwr53KPrWJualjYBTJ7
+	 bkWGpW9XEspuPMRnteFNEz97U5UhpKUYU7fEfnZysw7qWF3+fMzOMuhrvYJPorcnCRwZ6
+	 74BJvukJ8hC5A8U094EEKjt6c8S0oGMW8vsDt4wSy9bEqxJpOh0pC2Gm895XPGebccQpE
+	 fvfTfkfB47xRYSoq8izRjane8EmFgCCMkJnc1f3J0rcBjIaywI4T6LsoLswgToxjgzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tcd3NS26dYZl7MTwBl875bSQP0w47RiHtQHRzXXRHeE=;
-	b=m/7ud/qNaGiAVQ03aVes5K1tMpam5HyzLQwnseAq8fqoah6GuXmPNjyLevoGGyvNLXVM
-	 6Gmx7zv97HCFIkdfHD/QNYkoBavrYF1edk1Jqb0C0TapVLjb1ROU2UuETyCC32Igez8ux
-	 9s/SnLE4sqhtC3aUW8WvjC5zIWFyMnxwpqbnL7Ya3iTpxbO1dNyngiQtkuzGy3rNjTEyt
-	 PLa5BDIaDVHqfzbeY/pSMyge3CpuYZJYMBF51X+b/LIHOv2R5B7z3o1AU0zA9OpyFZWDM
-	 5hJELQ1l13nDWw1XQi0wZzEjP068kfG2A30IrbsCITQ71LzGN/qkTokpjqjOA0+0jTg==
+	bh=0wcbovyh+DvTjUpW+pC8xJJ8LOqLQeMj16viTgifkGM=;
+	b=cAu/R9pWKkrsGETNQ6mWoJn6aeYTliYIwDoNwYNy/SSHYF0gstClcWlDOy7xoHoWVsyg
+	 L8jF/LxrH20vBZy5plF4cPnaKcAXENqG0trYkqZdsVrjIWDY2IpE03zJNiAQ0RClCpIDj
+	 pzTv24qPQdRM8SjCITjw1+sUYUX34XDHrJgTEdXoRIyAfUIoSCuFWdn4KK33wcL0NuF9+
+	 ZqMi+hJnh4kjjCcliEY9BCm8uuqqXGD2AaFxBURWWU3cWU7DaYnTFKwL/XmOspYEsrDYj
+	 XJmQWGsH/spimhfB/Ken5x7hGUdTFTwMKoFg0P9ONTiIGDA5BG7YVLuOs7ZsU4gYaxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epAkMHi9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzU+G1Ai;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F883606A333;
-	Thu,  3 Dec 2026 19:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F86606A333;
+	Thu,  3 Dec 2026 19:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epAkMHi9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C221F000CE;
-	Thu,  3 Dec 2026 19:17:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzU+G1Ai
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5AD1F000CE;
+	Thu,  3 Dec 2026 19:17:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325433;
-	bh=tcd3NS26dYZl7MTwBl875bSQP0w47RiHtQHRzXXRHeE=;
+	s=k20260515; t=1796325460;
+	bh=0wcbovyh+DvTjUpW+pC8xJJ8LOqLQeMj16viTgifkGM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=epAkMHi9gE7rt9n+wlxumjMpCHbkZTquUx80uAv85zi7Yqi5LxTXZbw2Y9u0CEiZo
-	 0kSSo35uY58ByjSM+w5xfs1+xV2MmXVR1EaLetyZ1sloSmqgB5TNpVnAwzb+0rsYAM
-	 l/2v/4Qwjf21THSybP4AvNPzpQqL3hGogkDC3BoTPzbINja9HsI0k99xoEQz/qlvuO
-	 qSgTu5TahZZbO5/l3Qk3xXzU3UgaAIvURqYKwCp8kEaGomrf0Yt9N8TvSCngVvE8Mp
-	 IWKbF13GbJIIl1LiSoYWRhWNu0kXGbJ4e+6xAMleYfh8R6NZOqVjr7C/TLC97H+1yg
-	 Dz2GQl3gcO4hw==
-From: Oliver Upton <oupton@kernel.org>
-To: Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mark Brown <broonie@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Ben Horgan <ben.horgan@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Sebastian Ott <sebott@redhat.com>
-Subject: Re: [PATCH v10 0/3] KVM: selftests: arm64: Improve diagnostics from set_id_regs
-Date: Thu,  3 Dec 2026 11:17:08 -0800
-Message-ID: <179632542464.3552036.15136577810911581258.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261105-kvm-arm64-set-id-regs-aarch64-v10-0-d5a6aba69d19@kernel.org>
-References: <20261105-kvm-arm64-set-id-regs-aarch64-v10-0-d5a6aba69d19@kernel.org>
+	b=OzU+G1AiZ7gps7T6eJhaoF8+/c16l3fp3zvNr5hUq3C513pD3WQy1f+EhwCMMQTCE
+	 8SDuU9sE2WQSGvVIZ9HTu5g+2OuaZnWk8JMmvDOZNpoJppGKSl8/iZCxKlI1wokEsr
+	 iqbh9TgxfqKfWWm+koshgEvmt6UcAYMOvW5FaCYLQqkXeKo99NjjuMxSQSp8KzgNOa
+	 SjBhdmbqljH9jkt63oC0jbppNarHmc305xSjUbth/OjyaOWGqEX80k4usjA1r5prjD
+	 Bv8elSGRrtPvZn5VNQp4W89wS+bFlc92PA2WRqZfgRFNZsUgeNq1dMYyPUs1R+SxVf
+	 rnOAmfHGFUWZA==
+From: Sasha Levin <sashal@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Pauli Virtanen <pav@iki.fi>,
+	linux-bluetooth@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
+Date: Thu,  3 Dec 2026 14:17:38 -0500
+Message-ID: <20261203191738.638924-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CABBYNZ+LeyRQSiVR4EbLvqtMbH6OMPp-ZCaMPY5w8ygWP0gFtg@mail.gmail.com>
+References: <20261203105952.3324247-1-sashal@kernel.org> <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com> <20261203175322.4123696-1-sashal@kernel.org> <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com> <acb768544cbba05a6e97134d3b70756e1a7f1719.camel@iki.fi> <CABBYNZ+LeyRQSiVR4EbLvqtMbH6OMPp-ZCaMPY5w8ygWP0gFtg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,29 +61,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-On Thu, 05 Nov 2026 11:47:18 +0000, Mark Brown wrote:
-> While debugging issues related to aarch64 only systems I ran into
-> speedbumps due to the lack of detail in the results reported when the
-> guest register read and reset value preservation tests were run, they
-> generated an immediately fatal assert without indicating which register
-> was being tested. Update these tests to non-fatally report a standard
-> kselftest result per register, making it much easier to see what the
-> problem being reported is.
-> 
-> [...]
+On Thu, Dec 03, 2026 at 01:55:12PM -0500, Luiz Augusto von Dentz wrote:
+>On Thu, Dec 3, 2026 at 1:52 PM Pauli Virtanen <pav@iki.fi> wrote:
+>> There is LLVM build test (CheckKernelLLVM) with context analysis +
+>> Werror enabled in the bluez CI.
+>
+>Is that using clang 23? Or do we need to update the container to use
+>that version?
 
-Applied to next, thanks!
-
-[1/3] KVM: selftests: arm64: Report set_id_reg reads of test registers as tests
-      https://git.kernel.org/kvmarm/kvmarm/c/dce6b987cd12
-[2/3] KVM: selftests: arm64: Report register reset tests individually
-      https://git.kernel.org/kvmarm/kvmarm/c/3ce2c97cae1d
-[3/3] KVM: selftests: arm64: Make set_id_regs bitfield validity checks non-fatal
-      https://git.kernel.org/kvmarm/kvmarm/c/62927ea99e33
+It needs clang 23. With an older clang CONFIG_WARN_CONTEXT_ANALYSIS
+just gets turned off, so the test passes without checking anything.
 
 --
-Best,
-Oliver
+Thanks,
+Sasha
