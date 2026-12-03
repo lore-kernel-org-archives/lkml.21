@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317176;
-	b=a67KBwaXk/LeHrzv6iDa6SegOAnYeWuid/GgvT7JJSdz+X0nvndIbXgi6ugzXMqgM6n1
-	 kOH5KoT8JTZJCCFHuVctkR5pebc5XTtX/a7Z2MMIDH397OaLwC/qbdljyus3WXFI8GAQz
-	 srkw3KKTxzbbYasTklfVPOFgMs/OQqmPXgcQ64aO2fQW+ETomL0XIWj/XKsKXjoMmVLF4
-	 cP5w002mZ64Cuz70JPehFar8LNurl4qTQb3bGPDU4eR16FUP2Hir3b7n5TAnrRLPhI8AL
-	 qgitFZ5BDJEgBST6GD8iWpwpsbwyUwvGp3ZyTWZakSc+E9oQOce+QVZvfHcskHcG4fQ==
+	t=1796317214;
+	b=C4mgcqVSUQb8MlOVNKfVOxX41udgpg4HhMAce5IIZVWh+ZUI3rNJM5qbG7iCz5IDGZmP
+	 hqOHCkoM0w+4flcmU7mqbpy/CUiTkB/j6gceAt1H9hZwdim0vnTN+cp1Tqa3h+1AawcJW
+	 4DU4WdSYp7DYEA/gVSm5V94cm7pXv+g8RDkBV+nP1JyrZbw8ElR0Sd+ocCkpDc6tzNqMl
+	 AIZoUBxgsZcpPNkMXC0Zjwny353LybaYR0SRut6Ab3CBs/LirrY1YhqD2CIjBhuTCwOCN
+	 LpOw5I03zeyI9nPIp2SY2ML33yNI3aibMaOKa7BdUnVCth++SRPfv5rzNWRYZCpvRDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
-	b=G+WqmLMYmrhpokHUh4ZJDPeiThfuYF+YVMaWgV1oZb87uAoC6479fJn4pz6RPv5Z5Rsr
-	 ZJzbLF79i4b4T592isa7UMb+jOX4zgxlofN9MA89zurII9QwiP9hf4PV7NLgwaFBejfLJ
-	 u/RwuoUeKK0/ekZY71EitlEMfKC0PH7w+ER2jPpXkGGXFfYXl25p1nueOd9Z9kdATorm8
-	 TRadUni/shybncc91DbaFy/TK7P3jlk2ZwGfSZab/pCoRF2ue1FHVo0qo65cN8sGvgFNg
-	 MLnovxsJC3frSEM0xkvvebsB0QExV0Zzk3n/vYc/YBhQ/Tmb2wvKCY/j9jZAWpdGVFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317214;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qcaCo6hdDC++tSavh7DnXkHXCfld0KMuPssZwuCbmxc=;
+	b=pLWlKBL9mngeECf8OaKAa/AxWAeQf9cQjH4FN0INfqhCBGiSPDSZ1pkSjtcxwIKPB+1O
+	 FktSMfWitmVna/xLCkZJKJ7UtYdY/dXPpf4Ti8wtOBfrPNFli8X0oZm/q/uswuGC61Qrl
+	 /bEAPxkk/+5FUVR+7hk9VcjPak938Yq2FvY7G3MUahDhD5XK3cjzY0h/t0tDTbWpMZOuC
+	 DrzkuzhtIq3ARQ5FI90kGE8N9ycLNlKe+w4ckJl2E+HMD0IlJuCxd1eEEw0/FI6ZmfqLO
+	 Vp8bLN/Y5wOEeh5Jk3P7Sa5GPh8zrbmJ6d1rsj06hdCXSNo3FFBWZ51wtbzeiFv9ztg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J08fJ5rX;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGBst4c7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F89606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F89606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75CF606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J08fJ5rX
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b597143a81so5172323c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:59:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796317175; x=1796921975; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
-        b=J08fJ5rXnC/qL9XWHc01g5OtGG1D3jKpl+yJMGmCeQSTtmMFtD54jzPSiljJsVfYsd
-         Nw+JrTrXBpr+EWfMeyros3cwnBIHpD7NFNn7FucBlUhOSr64PXqwxN8TSQW4JrtHdZ6T
-         +9xmEwLzHqhTtXtEcagun3Oz/zf+ZD6bX1vK6JAKEhjk32GWQzIxa1URIhmpOT4Pil/p
-         8RnOS3vPgkmLuDrLeybbOzuVpWQrh/Le7ulQc510SnOkJEriQvUM2W2fgtdEGaEdrs/x
-         5V/4sOSu2UbPg+N0dhPsWK5TSmRaC5Fh070TnUg9GWuORtbhGNp1X+S5iFG7UjqvUdLW
-         iZkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317175; x=1796921975;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
-        b=wuL8AWi3GmVmzQKEAEKKwAJaZzYPxOnTp2lOOmTibXQBO/n9iv43hFcqoBMmFIDL2H
-         XOFP8kIAjI2QrcBSUyW/J2Bansu+nIddttAuewh8vS6QmxvmT3Un+KnFdqJ+cR/p4q2m
-         378hKy2VYFWmov4gR5uczKWa8GyyVIVIlatYApXqqSn6GNZA9Gk+frf1OuQeyEEc+VZu
-         ud4wH5es5Fdy2sSJiZWteMST1QGrnzU4NkM78vz/UDKgWXL/NqpkbE9kEG2Kv4ByGow/
-         bbt0MHQDZlLJrBQoHYa0oaWqw9vDWsfEJsGNCUrYlUWN8E93JiDzTlLeUr36XrF5LMDz
-         uxZA==
-X-Forwarded-Encrypted: i=1; AL+hErEXBqdD1LYHSI/z6fZ4PrX9Dj1lB8NAOFmF45WLJFjdhzwEidicbEZbc6t1NdfmO8JRGedLvHx7S1i2xT4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BG1eXJ/HDIdZrHl3UDwBoaa1s/00bzER8apk8g6tneV7c0uGv
-	vXXYDWfCqmpqiwNu3A38heI0RLGGRenfm/Ih8ybv6Q3ui4J1CqROYWqZHlvwWq0SO9Uu9ftCKS2
-	H/rOpYh+X/w==
-X-Received: from dlbrc1-n1.prod.google.com ([2002:a05:7022:ea81:10b0:1b2:649c:7a14])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b155:20b0:1b5:d170:5f01
- with SMTP id a92af1059eb24-1b5d17087a5mr1432547c88.35.1796317174780; Thu, 03
- Dec 2026 08:59:34 -0800 (PST)
-Date: Thu,  3 Dec 2026 08:59:30 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGBst4c7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE061F00925
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:00:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796317214;
+	bh=qcaCo6hdDC++tSavh7DnXkHXCfld0KMuPssZwuCbmxc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cGBst4c72xnDh+pA4I4038Iqe2GPzv2G3IMuGUD4i2j5X5xgfmJvT+VJXVjko6pOA
+	 nEcQ3Sgy8MQgcSD/1P3W5fiwUpeD6KntmGezJQqgqSIrnkXSt0Fw7YltMmaxB7oYAI
+	 Cus8MfrGt6MB6P8WLmrHZcQT+SHPAs+LaIDwSI+BLuPK1Teo1F5DeRAF0mGyzRWQnX
+	 6xV3MbmTP+bmzolv5H9jKLrW90e4NQHNZNFPWliIukHRminfhIqtuf6TzpTFJIvBW2
+	 0PoI4CxI0tOkj2smGu6mbiOBO6GN1JHV2vhnqaXr/oITLXCouV7UJfTHJ+Pg9+lGoH
+	 To9FdRx0OOxLA==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51c294cef6so8863866b.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:00:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEy2wWuEJgHZAwqKoJAwvnqPSDRE9nhT5vgUWAclEx85b22EmN/a9qRSzao9dMOmNmvvUgCraOLuKdINWg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85OykFs+O45eE3wpc7idHtgy16zdhLZQ7HEOsZgoKhRoTfsuqY
+	NsJFj9C8K7Fiu2Z9LL/wtTEGt8jXEzL4va3/quAADqwZtuPfd5Z7GlW4MEMl0bwCXnbefjegenx
+	1uOG1NIGpCpb2jy4x89eB99Oh5wvgVt4=
+X-Received: by 2002:a17:906:694f:b0:c50:ff1c:22be with SMTP id
+ a640c23a62f3a-c513aace676mr2717568666b.16.1796317213395; Thu, 03 Dec 2026
+ 09:00:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,97 +58,109 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203165930.404266-1-irogers@google.com>
-Subject: [PATCH net v2] tipc: validate peer address attributes in tipc_nl_peer_rm()
-From: Ian Rogers <irogers@google.com>
-To: Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	tipc-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+MIME-Version: 1.0
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+ <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
+ <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
+ <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
+ <CACePvbUcTFT0t7nTQ=-RzRQe63Ro9o=qPFwxh=RorDjBaaKRJw@mail.gmail.com>
+ <CAO9r8zMAhHU5YH71y6iEo6NoZtGMc3B8sJ02ou+xug8OMM=m-g@mail.gmail.com> <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
+In-Reply-To: <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 3 Dec 2026 09:00:01 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zN=zqhBRZc3rTDKWqOcS202Wd=twUxrDW-mzAwk2rbXwA@mail.gmail.com>
+X-Gm-Features: Aa3M54q_SLO9PnUFj0HZNSIeU0yqwsA4E1cDsqc8F6_e5Hh8WvLvN5iRkqdOOgk
+Message-ID: <CAO9r8zN=zqhBRZc3rTDKWqOcS202Wd=twUxrDW-mzAwk2rbXwA@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Chris Li <chrisl@kernel.org>
+Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tipc_nl_peer_rm() documents TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID as
-mutually exclusive ways to identify the peer to remove, but checks them
-in two independent if-blocks with no fallback. If a TIPC_NL_PEER_REMOVE
-netlink request contains an empty nested TIPC_NLA_NET attribute (or only
-unrelated TIPC_NLA_NET_* attributes), 'addr' stays uninitialized on the
-stack and is passed to in_own_node() and tipc_node_find(). If both
-attributes are present, TIPC_NLA_NET_NODEID silently overwrites the
-address parsed from TIPC_NLA_NET_ADDR.
+On Thu, Dec 3, 2026 at 8:54=E2=80=AFAM Chris Li <chrisl@kernel.org> wrote:
+>
+> On Thu, Dec 3, 2026 at 8:23=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+> >
+> > On Wed, Dec 2, 2026 at 5:51=E2=80=AFPM Chris Li <chrisl@kernel.org> wro=
+te:
+> > >
+> > > On Wed, Dec 2, 2026 at 5:12=E2=80=AFPM Yosry Ahmed <yosry@kernel.org>=
+ wrote:
+> > > >
+> > > > On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org=
+> wrote:
+> > > > I think we still need to go through the swapcache to synchronize
+> > > > incoming page faults on the writeback page, otherwise we could end =
+up
+> > > > with 2 copies of the page, right?
+> > >
+> > > The incoming page fault is still using the current swap cache part. S=
+o
+> > > two page faults are fine there.  The write back is using a different
+> > > folio not insert into the swap cache.  However the folio being writte=
+n
+> > > back is not visible to the process so that is fine. The page fault
+> > > data will load from the zswap entry into the swap cache.
+> >
+> > What happens if they race?
+> >
+> > - Zswap starts writeback, allocates a folio *not* in the swap cache
+> > and swaps in into it. Assuming writeback won't delete the entry from
+> > the xarray or free it as it does today.
+> Ack.
+>
+> > - A page fault happens on the same page, now the page fault allocates
+> > a new folio in the swap cache, and decompresses the compressed page
+> > again into it.
+> Ack.
+>
+> >
+> > Now we have two copies of the page in memory at the same time.
+>
+> Ack.
+>
+> > Userspace mappings point at one and zswap writeback is swapping out
+> > another. You can't have two folios pointing at the same swap slot, at
+>
+> The folio being written back can be considered a bounce buffer
+> belonging to the block device side, it has nothing to do with the
+> upper part of swap, PTE etc.
+>
+> > least not without a lot of special casing, or having the writeback
+> > folio just written out directly to the swapfile without getting the
+> > slot first. The data can also get out of sync if the mapped folio is
+> > written to before the writeback folio is written out.
+>
+> That is the one byte refcount in the zswap entry we are discussing in
+> the other email. We can use some exploration to see exactly how bad
+> the change is; now, with LLMs doing most of the heavy lifting of
+> validation.
 
-Return -EINVAL when both attributes are supplied or when neither is
-present.
+I don't see how the refcount can help with having out of sync copies
+of the folio in memory. Also, I don't think the complexity is
+warranted here to be honest.
 
-Found with Clang's -Wconditional-uninitialized on an x86_64 allyesconfig
-build; Gemini helped review the code path, draft the patch and commit
-message, and write the QEMU netlink test script. Without this patch on
-an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection),
-sending a TIPCv2 generic netlink TIPC_NL_PEER_REMOVE message with an
-empty nested TIPC_NLA_NET, with only TIPC_NLA_NET_ID, or with both
-TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID all fell through to
-tipc_node_find() and returned -ENXIO instead of -EINVAL.
+> > Overall, I think it opens a large can of worms if we do not go through
+> > the swap cache. A lot of things can break.
+>
+> Think about writing the compressed data to drive case. It is the same
+> set of complexity you need to deal with any way.
 
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all three malformed
-requests (plus zero TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID without
-TIPC_NLA_NET_NODEID_W1) return -EINVAL, unknown valid addresses/node IDs
-return -ENXIO, and live peer discovery plus offline peer removal
-('tipc peer remove address 1.1.2') over a veth pair between two network
-namespaces succeeds with no KCSAN or lockdep reports. No TIPC selftest
-exists under tools/testing/selftests/net/.
-
-Fixes: 43fcd906d9c1 ("tipc: support 128bit node identity for peer removing")
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-
-Notes:
-    v2:
-      - Reproduced the unpatched behavior and runtime-tested the fix in QEMU
-        over TIPCv2 generic netlink and live veth/netns peer removal
-        (Paolo Abeni).
-      - Carried Reviewed-by from Tung Nguyen (code unchanged from v1).
-    
-    v1: https://lore.kernel.org/r/20261119170556.1518068-1-irogers@google.com
-
- net/tipc/node.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/net/tipc/node.c b/net/tipc/node.c
-index 53b0993c2c23..d19ed94b8f41 100644
---- a/net/tipc/node.c
-+++ b/net/tipc/node.c
-@@ -2277,18 +2277,21 @@ int tipc_nl_peer_rm(struct sk_buff *skb, struct genl_info *info)
- 	/* attrs[TIPC_NLA_NET_NODEID] and attrs[TIPC_NLA_NET_ADDR] are
- 	 * mutually exclusive cases
- 	 */
-+	if (attrs[TIPC_NLA_NET_ADDR] && attrs[TIPC_NLA_NET_NODEID])
-+		return -EINVAL;
-+
- 	if (attrs[TIPC_NLA_NET_ADDR]) {
- 		addr = nla_get_u32(attrs[TIPC_NLA_NET_ADDR]);
- 		if (!addr)
- 			return -EINVAL;
--	}
--
--	if (attrs[TIPC_NLA_NET_NODEID]) {
-+	} else if (attrs[TIPC_NLA_NET_NODEID]) {
- 		if (!attrs[TIPC_NLA_NET_NODEID_W1])
- 			return -EINVAL;
- 		*w0 = nla_get_u64(attrs[TIPC_NLA_NET_NODEID]);
- 		*w1 = nla_get_u64(attrs[TIPC_NLA_NET_NODEID_W1]);
- 		addr = hash128to32(node_id);
-+	} else {
-+		return -EINVAL;
- 	}
- 
- 	if (in_own_node(net, addr))
--- 
-2.56.1.911.g883d8bcb20-goog
-
+Writing compressed data is a different use case that may warrant
+additional complexity. But I do imagine that if we do so, we still
+won't have multiple competing writes to the same swap slots. We'd
+probably carve out an area on disk to write compressed memory, or
+multiplex them onto swap slots? Not sure, I didn't think it through.
