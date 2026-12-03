@@ -1,58 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289569;
-	b=V7VtLmGIY1JIY8F2TEIOJCWZyOC5jznouroNBcOpwZyfvexRty6gtbF1ER5cQyhragI4
-	 eCyfzQ7sF4ldEqihdlb+P9vaWkc45ad5ytxRCXG//4MZy+tTsQYzm6jsULTNK2wu3NE6p
-	 KKZp+8IAw327abS5nGM9eSe5Adu8qDLcH+4c2XtpTEJRn7cHlbEdX1+X+KWLjL8CtbhZ2
-	 6lBL2tFictif3u642pJOyBbxibMKPDmN/h+GIZCVEtMIGhEYnldk58G+SfQqY5AKZ0VXj
-	 LV2QJnM9DHoPUW3f5FpXa2mdN5b3IBxNtY9Bf0TXyLxejUdVO9wnEH09ThxI35geAhQ==
+	t=1796289628;
+	b=BtCT0uT80Q7QfW+FgNFaZQlzBBC0wO3QcjR9/yEuNOPNUbquQTbgVt37VOwnKmrd/CBk
+	 N5eLpcuqciBEkBVDAzS0K6DHmfZtoFvqOqp8hulOZwM268vmKwIzrW3k4NUkXlHqkv2jD
+	 S5A+DUKz2ObuFJme54018nroi8/hgKAUtbvNizwZrJPC5HgmjHVQKpXTQIKoTVYWVK5S+
+	 Qjmb9dciek/idWWZx14grSvB+oKQW7ocUY6PguD0Os6T3tsgDA75KuUFJaVV7rKSI1XnY
+	 ViO6Y9mhJYXnEaScvrXzLGq2BMKyqXjIYXAhGEMZe1A8LdL7qAtNoCB2DXe88eGyJqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289569;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oC6zlLZ4dH7eaQ9z1t/DRh6bUjzs7LqwqxzzMdLpmvw=;
-	b=G50NdiHQfm6XrkQZm2pDoHv7plA21Hdk1X/bR6/Yu2j5Cc50iABC0yxXcmfzroXhk0Da
-	 Yu/Vj2jr/zKGY1LWt6XPbwVSsYrLXl4F21Hx3Np5w5ssyLqpDB0+H8WyQ1hjKXtL6LIeL
-	 Tl/bitUJBoIZsOGJY1puslJ+KG7xYGOfQJAmUT2bNa3JprfGR2KE67a86AyUIKoPH4Pbo
-	 wCmfEVaLs0ivq/iQrhKRs/D6XVIjLyjc7E6p58VQuauNukiDbqtXTIrB9karMOYRyP51s
-	 elJ+rVRVZFSE7DeMj0nFKp6jhG70jEUeLkQihLn4qgLAmgo1VXBJcZmYoIy8cASthCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289628;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=fzkYQX+7S9MnlmvHlXooh1sXXSi23cTGboQ5f+r93pI=;
+	b=BDgVY/T46mAxfqJlW2EZE2VTP8pGKO/FaTVqGqcilal1MJtb4kYzLVPh4iK94LRnaipN
+	 Q1PVFlMR/uf6Th2sQonOpHWss9k/C/fQiMvCoWB/dZh8LXPzRvsACtyGg9IMBaik6p/Kd
+	 2s16rhagGZtZBrlmtJvH90+CPWLyPLfjSNAexgvzcoviOWexlNUlOlPLmIzR+nooKI2r0
+	 YITcgfluJpa4OQV6AdnJ/n/ZhyNpmQ845VNio18Tsd727HQo6P3+XPkOGTx2nbvj2pU78
+	 u5W4yPgqJkCO2DUYfJAC8TDXFJr/XYXzwO01Kf9uW5ha5DhHoqNNfqvnXjs2y5j3Tog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GTODtos5;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=EUKIA4b5;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5878606A688;
-	Thu,  3 Dec 2026 09:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5878606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D8E606A690
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D8E606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GTODtos5
-Received: from ideasonboard.com (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3EF7782A;
-	Thu,  3 Dec 2026 10:16:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796289406;
-	bh=yymc/ttLBGNyoKB+HWailB9vluQA6WykzS27rDdeP0g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=GTODtos5ngJZNFgauEqpT03YkVGZLhTsJX5jJMzM9fwF+7d1aFXq7HAEnJSywgtZg
-	 PJ7I4Nfdhq4n/aEoXUbDyKj7EStjtNbmTvn6OtkvLbUEtIw7vYggRwifDL/td2uNb/
-	 YG5D+xBpLZx34uDRDU0uBX78v06SueC99mpNTzwE=
-Date: Thu, 3 Dec 2026 10:19:22 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: renesas: rzv2h-ivc: stop interrupt before
- disabling clocks on suspend
-Message-ID: <axEyoRy2-xx3BmwU@zed>
-References: <20261203085319.2392838-1-shunsheng1218@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=EUKIA4b5
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jg8H65Ky9z4yjjK;
+	Thu, 03 Dec 2026 17:20:18 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796289618;
+	bh=fwb4YMASGoSuEZdRNPSzwY+CV/FSfcTcx8txF5J+vP4=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=EUKIA4b5x4EJ1OQsMYXoekRJBJi04eZa9I4PuHQTvi6RF3TxmrGwlCv76kTqjc40l
+	 BNFebt0rUCO1mO004e+Ejdco+YbBBjZM6ZHU55dpluH1AccWp/8ZnNPKXwPv++pYfs
+	 1JmzciZFFpWxyR54HIvtmaCr4YG6YVhS7bLR6E4R1iQX7tdA8j3RTUC3ghu5evZl3C
+	 nTvBjQzAQ4RQGXhqTQpLuJQFmqIqB/RGG2JcR4Wu/9kWssiFsOLON9ak73qh82KkdR
+	 evAstfL6vY/592KxuNGrRmoN4kRi9xwLzxXAaXnHoXwHwu9UKo7A/D0Y1wTDqyGB01
+	 cJwswHqUgyyYQ==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6B39K7MS018842;
+	Thu, 3 Dec 2026 17:20:07 +0800 (+08)
+	(envelope-from hu.shengming@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 3 Dec 2026 17:20:09 +0800 (CST)
+X-Zmail-TransId: 2afa6b113449d60-07aa7
+X-Mailer: Zmail v1.0
+Message-ID: <20261203172009974SZYL_qqDfq0vzeDR-Wz7g@zte.com.cn>
+In-Reply-To: <avWqRtXhDwSDqlgs@xhacker>
+References: 20261112110525378dgDlKhA-G74_y3b6ZeZkz@zte.com.cn,avWqRtXhDwSDqlgs@xhacker
+Date: Thu, 3 Dec 2026 17:20:09 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,68 +72,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203085319.2392838-1-shunsheng1218@gmail.com>
+Mime-Version: 1.0
+From: <hu.shengming@zte.com.cn>
+To: <jszhang@kernel.org>, <yang.yicong@picoheart.com>
+Cc: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>,
+        <alex@ghiti.fr>, <akpm@linux-foundation.org>,
+        <baolin.wang@linux.alibaba.com>, <wangruikang@iscas.ac.cn>,
+        <linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        <zhang.run@zte.com.cn>, <luo.haiyang@zte.com.cn>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gcmlzY3Y6IG1tOiBMaW1pdCBwZXItcGFnZSBUTEIgZmx1c2hlcyBmb3IgbGFyZ2UgUFRFIGJhdGNoZXM=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6B39K7MS018842
+X-TLS: YES
+X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 03 Dec 2026 17:20:18 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B113452.000/4jg8H65Ky9z4yjjK
 
-On Thu, Dec 03, 2026 at 04:53:19PM +0800, Yaohan Li wrote:
-> rzv2h_ivc_runtime_resume() enables the clocks, deasserts resets, unmasks
-> RZV2H_IVC_REG_FM_INT_EN, and finally requests ivc->irqnum.
->
-> rzv2h_ivc_runtime_suspend() tears these down in the wrong order: it
-> asserts resets and disables all three clocks while RZV2H_IVC_REG_FM_INT_EN
-> is still enabled and before calling free_irq().  If an interrupt arrives
+> On Thu, Nov 12, 2026 at 11:05:25AM +0800, hu.shengming@zte.com.cn wrote:
+> > From: Shengming Hu <hu.shengming@zte.com.cn>
+> > 
+> > On systems without Svvptc, update_mmu_cache_range() performs one local
+> > TLB invalidation per PTE. With 4 KiB pages, installing a PTE-mapped
+> > 1 MiB anonymous folio requires 256 SFENCE.VMA instructions, or 256
+> > SINVAL.VMA instructions bracketed by SFENCE.W.INVAL and
+> > SFENCE.INVAL.IR.
+> > 
+> > Apply the existing local TLB range-flush policy to PTE batch updates.
+> > When nr exceeds tlb_flush_all_threshold, use local_flush_tlb_all_asid()
+> > to replace per-page invalidations with a single ASID-wide SFENCE.VMA.
+> > This orders the PTE writes before subsequent implicit page-table
+> > accesses and invalidates translations for the entire batch. As with
+> > range flushes, this may also evict unrelated translations for the same
+> > ASID.
+> > 
+> > Benchmark results from will-it-scale's page_fault1_processes under
+> > QEMU 9.1.93 (qemu-9.2.0-0.3.rc3.fc40), with svvptc=false and
+> > CONFIG_TRANSPARENT_HUGEPAGE=y (higher is better):> 
 
-How can an interrupt arrive ater the reset signal has been asserted ?
+> Can you test on real hw rather than on qemu to get the performance numbers?
 
-> or is still running during that window, rzv2h_ivc_isr() can call
-> rzv2h_ivc_transfer_buffer() and write MMIO registers while the block is
-> held in reset with its clocks gated.
->
-> Mask RZV2H_IVC_REG_FM_INT_EN and free ivc->irqnum before asserting resets
-> and disabling the clocks, matching the resume path in reverse.
->
-> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-> ---
-> Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on media-committers fixes
-> and next.  Scoped strictly to the rzv2h_ivc_runtime_suspend() teardown
-> order; active-remove / V4L2 lifetime is left untouched.
->
-> I don't have physical Renesas RZ/V2H hardware, so I tested this in QEMU
-> (x86_64, KASAN + PROVE_LOCKING) with the in-tree rzv2h-ivc.ko bound to a
-> platform device backed by reserved MMIO, three CCF clk_hw clocks, and a
-> virtual IRQ across 5 runtime suspend/resume and system force-suspend/resume
-> cycles (unmodified driver disables all three clocks while FM_INT_EN is still
-> set and ivc->irqnum is still bound; patched clears FM_INT_EN and frees the
-> IRQ first with 0 KASAN or lockdep warnings).  Also build-tested on x86_64
-> and arm64 with W=1 (0 warnings).
->
-> AI assistance: Claude and Gemini helped check the runtime PM ordering, write
-> the QEMU test module, and draft the changelog.  I reviewed the driver code,
-> test logs, and final patch myself.
->
->  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-> index e2a14ebeb1141..937891e45e38b 100644
-> --- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-> +++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-> @@ -164,9 +164,10 @@ static int rzv2h_ivc_runtime_suspend(struct device *dev)
->  {
->  	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
->
-> +	rzv2h_ivc_write(ivc, RZV2H_IVC_REG_FM_INT_EN, 0x0);
-> +	free_irq(ivc->irqnum, dev);
->  	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
->  	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
-> -	free_irq(ivc->irqnum, dev);
->
->  	return 0;
->  }
-> --
-> 2.34.1
->
+> > 
+> > Folio size      Before       After     Change
+> > =============================================
+> > 4 KiB           116537      113503      -2.6%
+> > 512 KiB        1431962     1977519     +38.1%
+> > 1 MiB          1528457     2208209     +44.5%> 
+
+> Since one page is the most case, if we really regressed about 2.6%, then I
+> think we need to evaluate whether the gain deserves the pay.
+
+Thanks both for your feedback, and sorry for the late response.
+
+I tested this patch on an 8-core RISC-V machine.
+Unfortunately, the results on real hardware are not as
+promising as those on QEMU.   :(
+
+The 4 KiB page case shows only a 0.x% performance
+regression, while the improvements for larger folios
+(512 KiB and 1 MiB) are also marginal, at only 0.x%.
+
+Given that 4 KiB pages are by far the most common case,
+this optimization does not seem to provide significant
+benefits on real hardware.
+
+--
+With Best Regards,
+Shengming
