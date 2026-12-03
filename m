@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332858;
-	b=gHpadEKrJPrrC9dRXUnvG3Lh0vhmQBrLnJ/cDsmSZDsRKCbmbyIwbqRpuDJHjjM+LB03
-	 lva67LPkIb0I+DfUCygJ8sioJeor/fl8VrQ45UAXtWACPuO/b/19HGMNkDqEloWts635Q
-	 fHDI5/9wbys1CsBdT/gjKvlmW5DA2wvpdC1OM/d2aVSVKyayw3vw5PS4PkEw1w3moCzLA
-	 go1H3X5QfJ7uWrV1wbgiby3trjE/14fnHi8fihfw3qL//j3WWfOJTXCXhJzP97XqrLZZF
-	 g3x6oxCdcWtMFYMgRmEMLJvjwdgRGGO4THJSFldhM5bfeLF8dT6Ecn8Ic85rsj03UFA==
+	t=1796332876;
+	b=I5Kb3UoCeRknI2SA+X5MIf839bTAeWv7ztvqgIE9KsPnDhkE6CruHRFlLRCMtvPQnvUW
+	 HjQTQ1tX7upw3eEBOkbprszhR6in6B8IXhSxinDIhmXYdOfPb61Up/AD1nVo4OakyhLxr
+	 M+bMa+60infjtsbK0NG/bIqVJzeCA3x3xNCHTbPYBZw/3Pc/CLoUMR4RvGj58sT5FcV6I
+	 EZfp9116isAYayaLeWq8I0ebFg43kSz3UfiU8rgQrPLHz/8U3fJ+EkPnVkqry2nvRO1fs
+	 ffGvJq1ruFd6gk2urRZX/4bZfcHoQf2pQ2egBEJm4g7UZ3OdElwguWHbssRMlX4vWeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332876;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=1rtgGzXYDF/47LCLx5jSRTolgCwiHbclI3kEMiVcNI0=;
-	b=WPuOQ+NV1+5z4MieSj5x+S+QGYrTBbZGTnpsj3wSbDSn9NoRxjuzKtLw6dOHOBtgprLO
-	 J9JbHImLv+yt0YVpq1tWfpMK6pLi3lbH9HPmqRemxmyb2KVOua5v4LCA7L2B1HBhp+dh+
-	 15ghr5jGMUtntwijLdgeWg0h9Nq2xygrBN9Jlte8pHIWW158eHGx7P/mnVRgXzoNnSyXK
-	 eIlD9V4ClqI89ivfRD481N9BLvMbu7h7w6zHQSz3e+jDU7/3XB9wGsd5TmRLFAZubK1lT
-	 +TeP6PWjgOgeJjeUrfrXandF03RpvZs4SJtvzgJQMAIa1lI2BdlIgMVNW+TKiCqgJNA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9gEyQdjoSf19ZJ5vj+IlvShQlFLTduCyKriuGl5E0EM=;
+	b=FGDHMoIbwyZscqlqZPu5XYH/Zz17pk/wK/LjoRmvbXMqJm/fAoCHBXfTVWspOsFzYQjc
+	 5nprBxjisNrOm71yLDr0ohi3WU7ibY2ov0A6kAr7yP+bppNmLeduFLpyqokcc6o7hpcZX
+	 yCywxAKZhEfQXkKFP93KnQcX1Tf9QNjmmHxPDr9rENjgBWCQZU8+0QCwjY0aB10hctOJJ
+	 5aE2RFF0KxpaUieUe1rscppxuDLPfTpirsGQepkXMJS+97w483mHw8ayf3ssFhhgjDc2F
+	 0HfXrckUorFqf6kXu/OtmXtXrgt1QSiNNFm2VR1JjqhguLPbzg42jgAm9utbd2QQVqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epdrA0kW;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2e7DZKs;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972A9606A690
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972A9606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C154A606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C154A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epdrA0kW
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f040c6e0ceso2598645ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2e7DZKs
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso337641f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:21:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332857; x=1796937657; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1rtgGzXYDF/47LCLx5jSRTolgCwiHbclI3kEMiVcNI0=;
-        b=epdrA0kWGQP2j/80+zVzmTTl3pjQoFqQgIawyDe7zYzDpBMq8nfBw136tGVYN7H8ur
-         hE5bbUwhD5OcxuHT30aCp2/5usuA1KEbrxiJOTr10itNqauLNyzwOsEcgNxGn0XkunVF
-         64wSkPx2+ptSNilTkBqSpjRSjLJKNQn7Yl2agDQVbYOgFlCr/cjgMFgYD46epM8/3zOy
-         GjBcKWLy2/QJrz4/4PpBDKCQphd3jE/l+vqIZ7xEgcZb2zyYRL/Bc6NAiqM5ARpzxD5p
-         ZkhIw04/FuoZtgDCzbKOZxRRgdupBsLwYM03alLVLccyNXEmu1YGfgXCHt/mfWS9ug1T
-         fGEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332857; x=1796937657;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796332874; x=1796937674; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1rtgGzXYDF/47LCLx5jSRTolgCwiHbclI3kEMiVcNI0=;
-        b=0V25uaEIsIa3LAxqM+JFL9VBchSsrj6IgCypiDkL2I9v4Fh3j/tAOnN/2oaxtpy/0l
-         9IdKH3ESXUztuWskzHeUkhsjfPtJbp/+wFL0DYHM3bWNTE/dPyi65ssG7eRAQ6TOUwPm
-         Unlx5newGdMRvRo1eq/x/0ClEHkj7zNU8DnGioMJ56cQXLJ3op5vVTCDTc8yr+/RACwt
-         tmRroXsAF/t7cV9RoGVrvXL0rLJjpvZm1ELRB/ssEGllZ4BEqwg9rlWjY+jbDNgAoh/A
-         5PEo+1BxxVPo+8C9qR28iTdAO+i7w0GpsBRZxLhnRr/XfPetQ/nB9pIwAd/ArrU0qMsU
-         StVA==
-X-Forwarded-Encrypted: i=1; AL+hErHw43o2M/jyFOpnc8QxoDjXrhbfO2258PHZRqK91S3bHlMgE6rz1TNN1KwDXyufc6ip9712tMlnqTrwcN8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SCJyAbYCwExWXAc3VbcCWsl8mFSnRmYScoTWZ402Fxw7u+i4a
-	lW1zth68s248ZoniZE0T+MUACR13mJuZkM8n90bN55ytDyzsU/aKwLlbjstEXLoraqV5ITEcLql
-	TWBO7fh5w6sTx/9AKpDmUuw==
-X-Received: from pllj14.prod.google.com ([2002:a17:902:758e:b0:2f1:456d:641d])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:ec87:b0:2ef:da34:7575 with SMTP id d9443c01a7336-2f0f4d08cd5mr290685305ad.69.1796332856645;
- Thu, 03 Dec 2026 13:20:56 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:20:51 +0000
-In-Reply-To: <20261203212054.2957430-1-jthoughton@google.com>
+        bh=9gEyQdjoSf19ZJ5vj+IlvShQlFLTduCyKriuGl5E0EM=;
+        b=L2e7DZKs95mEAvSqixjIaT+LhzjTRZpGXkg54FyuqJsf4BP/7CYDfeBXIMhBw4Up7w
+         bCD7mtj2ZFCAVjEXauzJonnbDdpbu/55IFmk10RPa/jjCIVCEu6tS0hG2jP6Bg4npgSv
+         pltE5q3htpJ4qtn0zCB0l6M1+SZelxT1Uk3WjfgTOD3OYK8KCtFX3pVMGga2/50GBZwX
+         75h9iRsw4zStg5jkr5slxeKu1zR6N4HachMIi3ESq3gKeTT/UuMtugX44HQpu7Mwz20/
+         SS6+YGL02NhqkqbsjqCXeEr+pXcdrvY+hVuNGi+eqgxjFWEN/853G/3CvlBZwcFi5bXF
+         vNyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796332874; x=1796937674;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9gEyQdjoSf19ZJ5vj+IlvShQlFLTduCyKriuGl5E0EM=;
+        b=xcTBDtsQpqw6bodYix7tTdW/5TonoqW48jUuJLlEpm/bdxDXVE+Qh0s4EEtGr3Yiu3
+         jpII+fag2XdpR98cIQLA5Z+Z1qkwjTKHHRLRMdMEuRF/E4OqW07AJWmCWi3jv6N1TJT3
+         HBI+3/iu1XuQuOcRjfTIVDRLP6lKPYuuzGdQRAmD3zXSomywoPoXZNJoCArAnlDn5aIp
+         Mp3WyHe9scfM70Qq3QzB/m+OPudfbbR13I8G3blI/ChaOXeb1E6Vk9d3f2rsZcO07TUe
+         BXKK991hpfmQIsvTZg7oCoMoXpgcJ895cbYJAJuzxa7190PAnP4Y6BDPdLP8hFEbmfni
+         xVog==
+X-Forwarded-Encrypted: i=1; AL+hErGYUn8E9WXJi0j+omOZvaAlAWqhAPnnQ6PoK3QNkbjljz21sgxH7GWm4Al/cofs+LxFOXqYo1TPw5qydgY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Qo/MHNt08FBkPH+cHHKRKO4Hny3d+uVkWCKeTI6vzbiAz5GhR
+	4e1OgK7B7YzUj/bxYjPOOn6xralktT+5JwE3dPyX0gJA0H3WQeYBnOEZ
+X-Gm-Gg: AZFdTZdRAxfy4Jc2+VTPoVdxI88i0u36L8nj82upXSKQtS51+Rw3Sd1YmYKoktRuFzv
+	nLlt/kYz+PoPWFCwdyRLe4g5IfDFvQ1CHn7YFFgTEos0BEz1ysSCzYEQeX91NsRvhNAcW1+Er4j
+	CPNtnlZqSpcslUkN/YjW+RmnTbIJUBg7/foBwelKTxn6cQCgRfGE28sgI9ntYm17QIL3q5dL8Jx
+	U/TDePQ/FQ787wRo+muV69GIDQEZoFLnMYJmZ1FT7UpJWehSoFx0jafe6SDr0b9Nk9Ercr4zXoi
+	2UMSFmjeXqd2G253ugP82dhg4IQt2ujqYFVDLH/dgVvTqsNlUMdNEp0WXMQ1+nJPJZTB7aOCqnb
+	6Y76GPVRo0UfKj7N7nFIDOLNNpok360yA3wcmrk3gZkT3P/B0fCF+pjU3KUwXPc+Kz/c61KVZ9f
+	a25norxJaR+D24q+PLnua33u/o5mjsCV+vIDzaWzbX4FKLeHj97Nyq7tmz8Jfyurzk+R0Xqv2Lf
+	6tlNUW1llSdorD14JrxE0BDu3WW2mvnnU57Pwdy94k/LnC0ols+2q2SgwelutuHBcJ7+iWGDOlQ
+	8yYkl5vlnqCBFIL2F2sv9XFYgp3WgRQgMG5wGllI6N9cqa9Ff/onPQ==
+X-Received: by 2002:a05:6000:18ad:b0:4cd:2310:d329 with SMTP id ffacd0b85a97d-4d1e909a56dmr216814f8f.11.1796332874078;
+        Thu, 03 Dec 2026 13:21:14 -0800 (PST)
+Received: from center.. ([131.189.143.225])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm1365029f8f.43.2026.12.03.13.21.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 13:21:13 -0800 (PST)
+From: Orgad Shaneh <orgads@gmail.com>
+To: tsbogend@alpha.franken.de
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND] MIPS: OCTEON: use the free memory below the kernel
+Date: Thu,  3 Dec 2026 21:21:12 +0000
+Message-ID: <20261203212112.42623-1-orgads@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261126085913.814434-1-orgads@gmail.com>
+References: <20261126085913.814434-1-orgads@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,65 +96,18 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203212054.2957430-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203212054.2957430-3-jthoughton@google.com>
-Subject: [PATCH v2 2/4] KVM: Use smp_store_release() to mark dirty ring
- entries as dirtied
-From: James Houghton <jthoughton@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Publish dirty ring entries to userspace with smp_store_release() in
-kvm_dirty_gfn_set_dirtied(), instead of an smp_wmb() in
-kvm_dirty_ring_push() followed by a plain store in the helper.
+Please do not apply this patch. sashiko's review found two cases it
+breaks, which I did not test:
 
-Setting the DIRTY flag is the first half of a handshake with userspace:
-userspace load-acquires the DIRTY flag, harvests the entry, and
-store-releases the RESET flag, which KVM then load-acquires in
-kvm_dirty_gfn_harvested(). Commit 8929bc965964 ("KVM: Use acquire/release
-semantics when accessing dirty ring GFN state") converted KVM's side of
-the RESET flag to acquire/release, but left the DIRTY side split between
-a barrier in the caller and a plain store in the helper. As a result, the
-helper doesn't convey that its store must be ordered, and the store isn't
-marked even though userspace can access the flags concurrently.
+- After kexec, the old kernel frees all bootmem above 1MB, so the new
+  kernel would claim the blocks that hold the boot descriptor and the
+  FDT.
+- With CONFIG_RELOCATABLE the relocated image is not reserved in
+  bootmem, so the claim below _text can land inside it.
 
-Now that kvm_dirty_ring_reset() relies on this handshake to observe an
-up-to-date dirty_index, make the ordering explicit and self-contained in
-the helper, so that all three flag accessors use matching acquire/release
-semantics.
+Consider it withdrawn. I will send a v2 if I get to cover both.
 
-No functional change intended.
-
-Signed-off-by: James Houghton <jthoughton@google.com>
----
- virt/kvm/dirty_ring.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
-index 8fab75dace76..d0693ef6e479 100644
---- a/virt/kvm/dirty_ring.c
-+++ b/virt/kvm/dirty_ring.c
-@@ -95,7 +95,7 @@ static inline void kvm_dirty_gfn_set_invalid(struct kvm_dirty_gfn *gfn)
- 
- static inline void kvm_dirty_gfn_set_dirtied(struct kvm_dirty_gfn *gfn)
- {
--	gfn->flags = KVM_DIRTY_GFN_F_DIRTY;
-+	smp_store_release(&gfn->flags, KVM_DIRTY_GFN_F_DIRTY);
- }
- 
- static inline bool kvm_dirty_gfn_harvested(struct kvm_dirty_gfn *gfn)
-@@ -245,7 +245,6 @@ void kvm_dirty_ring_push(struct kvm_vcpu *vcpu, u32 slot, u64 offset)
- 	 * the entry to userspace.
- 	 */
- 	WRITE_ONCE(ring->dirty_index, ring->dirty_index + 1);
--	smp_wmb();
- 	kvm_dirty_gfn_set_dirtied(entry);
- 	trace_kvm_dirty_ring_push(ring, slot, offset);
- 
--- 
-2.56.1.915.g69d5ec7298-goog
-
+Orgad
