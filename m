@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796330550;
-	b=OB+7WNCYSFLyRfkdlrsQb9AzsRYNTQnCIZpWGIJcU/p/fGCg6gYB9jgZPUMbWPBi4N78
-	 2km7RikdBBdJmqD2xODc76fDVjQOuEIV6ykzo6+iRqCFehpM6yV7E42TaCqeBjAH0ILOm
-	 TsfVII++nEEujz+Xj3j6yavuzIQiY+e4KJu1UtFXnMOKcwrwjycGIzZqfHdi9JoBfkHzl
-	 SJGcNVFpwhSIv2dJzHKeXY2C34xS7jNRWQ6UE7vMDCcVQz7sBgVllNkkgOCg1YvYfBF9W
-	 IlqC6cN5R+TP4GBH8QHyqVZRhIe8snJyBctVJ73hzFqtWlVgpkW2AnwhJ6kQIS3EB/w==
+	t=1796330561;
+	b=ViUx/MKfRKg22r1u0NbQjcXKviQwr1/H3tHEIvdzACwLnHehXY/+CeW1J9JUUnHEaWVI
+	 K/nNe1WYBm4BwfvD0yKH3m+APmFR6SMPoECeqQarnD/fx6GaAcpeo09RmSTXuPK0VJhHb
+	 c/UPAfzRlWcaOj9UejGTuQf74j7EZNdyEeH3IKkKaRELDwkkNa+xuJ9WZF/6eJNxyspDV
+	 sIYnGWsMryQYVd3C01Oy8Q+fWfB/VTsh6rRfn3oXGb5yjsBgru9wXrIPYm/wvlcOt79+M
+	 VZ3ctAxCk7opZFbBF86S0wut6WLekU0gXf+dxuWRa/PSVz81COYiFMGYzsu0g3o6qCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330550;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nW+oPv79LyuSUNsVUpGa9A9XEmaa4m+b47jHT1EKBmI=;
-	b=ewXLEKmZ4KW8SjwKDmzINiqTVlCCe4NGD6Q5p940fa/Yf9DCQCe3wpGkFXWBYOWNPjNF
-	 4jbFGsVJjMgpaLdj2nySWQ49nXVCOljVMCA8rjtBMKSENi2uEaqNX3srRQMNak79R9wE2
-	 Q9EaCzSEamhxug2Y06O5KO2/fhoFaYwgt0vtwSUOdiWBnPLvXKB4NSQCFnH0i3fQEcKtU
-	 E01YfTtA6RfaRhQ58GEU753YhlaWcbcEocWu3cKmLvOxZ21ldAo9UiRZLWHByZuarrzD4
-	 Hy5sl1BYqRoBYVg0/qQAtzAOGB5G42lpwif2YyISU92cmgSRWYAY/6G/OSJf56dP6ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796330561;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4zGJAGOLR0EBRp/iPw3zUeOLFLQ23r8bOrSQ8jbKsis=;
+	b=g4pjDYoktWVbZ32uJEFnV+tYd7FhdKB8EK/ekjUyAvogFIVHdm9d5vD9MuXh9hI4/DID
+	 sobAAXgvc805pdyHugiJD0ySOf9+BUDMVVBWVgXO3F3fYb0oGnnxb33yHCRB/ERwQElul
+	 cOuUzsH6CI9bnEjzgoOb2bK/czkiXGlyr440x6zXafFqVE7CckIGokcCDd7ZmkaV73nHk
+	 Wxi+u1s+EEYTzGYjrFRQerjv5w2dLwodbAFX5PZt8WQQAuHc3U6niz2T+Lk98Il5cFENi
+	 Y67I+zc+kB1t4gwBMKTUJjfrBKbhfqT+s7zFqnR0yA66h3sTu29U8ebyLp1Gyf7FwjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2vGT5G4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rhf3YF8L;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246C7606A338;
-	Thu,  3 Dec 2026 20:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9036606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9036606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2vGT5G4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1631F00935;
-	Thu,  3 Dec 2026 20:42:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796330549;
-	bh=nW+oPv79LyuSUNsVUpGa9A9XEmaa4m+b47jHT1EKBmI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F2vGT5G42YM9GkD+0XAqYCrGriJLlAWq3GTF5Q16zMwT8pEEGMwGv1zMPNTYm5XKv
-	 Rx1tRnvHB7dWFdZzsftJ/VJqVdPz6HnU1cy9nOxsSbYpD4+XNdXWP2JnAcUnSiGiH8
-	 JhFKz1f8ZZAGiWuvCWZ3sbMyFdVE3dA+YWegMOWd/TSess0EKe2y7RKDtq7bXGQMCl
-	 wlgsN7bqn4xKAVcrkfJ20IUfJKO5HTnSxiJvqfr8AAWhWT/tDQk6Pf1/Rcg3SAS+s5
-	 lFv+befY3acj9IygMOFHDua8AKbomw5u2UHvNQZC/xX4n6WcUSMXUmybLRYf0nI9LT
-	 PHboci6d5Z/rA==
-Date: Thu, 3 Dec 2026 12:42:27 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ian Rogers <irogers@google.com>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
-	"Steinar H . Gunderson" <sesse@google.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
- UAPI
-Message-ID: <axHUM7_ucxohw1Q2@google.com>
-References: <20261125005108.1020003-1-irogers@google.com>
- <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com>
- <20261130193846.3582553-1-irogers@google.com>
- <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
- <20261202103327.GG2883950@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rhf3YF8L
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02ee04378so2926865ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:42:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796330560; x=1796935360; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4zGJAGOLR0EBRp/iPw3zUeOLFLQ23r8bOrSQ8jbKsis=;
+        b=Rhf3YF8Lkg1FB41F4O5xn4nnI98BmrLfNwK6+YhzIP5e3kbl0YwYWB2OxXV8cS96/t
+         t7Sf/FlEZEgB3AuA4JYpWFEac66Zvy3stkvyouGDYib3q7yMgcyF1KDYtnGgwkHQN1Qm
+         sGpYFYlSE+leqWn0fOlaa6pFwAaC4xj9ICh6XRpy7no97qe6FoJf2G20hUK7DTBoi3Jh
+         vrdCak2T3c/Sz1eyjoYMpsUt/TeXwNFAmYUw5bJ2Xm/IWWvoj/etMZzqoVtHOTvE834a
+         KMUFutH3WvuzCCQJmV09TxPgX3Vd570i49jc6wYDEVO1wJvGcecvCBtBbSEygEK14uX8
+         eC9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796330560; x=1796935360;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4zGJAGOLR0EBRp/iPw3zUeOLFLQ23r8bOrSQ8jbKsis=;
+        b=tYxeedlbzU2K7q+tjSocNPaFWh552Y6a3ODpehJcWvmgVQ+qHFnoum/l/YFCzY42pv
+         sknlSstrNhXA548DJcJoeOiyL2mXJpQlw3xHMSvEYwDQuw4vOOD3lv6OOF8ZEVso2cwu
+         Jh2Z52KeyVtb7yuycqzL2CK7pkR5KRrGOOHXSIFcxYJ4JwrQoJ49NN+A1R2zly+fcFtm
+         NKQD3B8g3p7EzYXQSAmEi4DdrEvKe4RHmI/CQvuzV8/yyG/+5zNmX2UoHUKFBUmh6NJI
+         2MIuma6iVwhNg44OphQSYPikv7u5o0qF3Wwds9AFhbWF5PFskX0xTGm+Caluy/7zcqEF
+         5ZHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGO4Ugl00m+//FptD1VAmQuBKUbqphrAq+b+TdBAWq+RR3edOqPA8wWhkE35phQ+SUhwf97FPmfliVKcjA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9r1fHePADs/0jNSN/fJvgfc4cgwvKiSzV/eDzQvzO+WOCl28y4
+	50VkkY3bbaKds03KPDVUAJW2MMdspyB7B9ycq6LaeAFh2PAqwMBmOA1VuCINACLm
+X-Gm-Gg: AZFdTZe1OTPjiYoJMtJ5tbn0NtiHm8DkjyfrorvK1PNJm/C5UtH0IeuGs/o3T+/ZMEA
+	MoFzcNFmXSdm0FQwuJrH65i3J39w3MkgWMB4nrlBeVfj12n9yeKldDguTQeWzJFLqllXVRuWWv5
+	O6SpAgnleWcGRF+4N+rGvK2gNGVppwOGmjDH4FenbTFq4K0347Yv1pvI/ovf6CF8RKhuFCj0tuG
+	DAXGAHBfC+G2INJKR6tLZqHgfd252zMzVG6hB046MUXeXllcfoUtEwE1wywP4bIWSAwNfL/ZFHU
+	8BUrMEs7s/931CgsLwlo5RgDPCYoryhX4xFjrl6ylitb1p0e0QUquZoRKQwf81Jl0Kfq482riCf
+	pCxeCtnMPb6KovMbLZCd1m35TfScydXPKX5zDa76W906u+lVX/aNgKI88WyysC/5dS5gk51AXE2
+	8X89f23F8s4IN0fjv3dhAZUoO1b0OZllb/X1JBITqtAGkF+UdQ21iS2eNRaY5NsR4Vdz/Kz4zjf
+	sQB3ff4ysqMLSiCL5qntPEGrxcFfVZc4FWW9weVyymUg7nDwXwc55umWdaXco+3alR8DfOVjiPn
+	alMstVAseCrhIBQqW5b1+Opnjg==
+X-Received: by 2002:a17:903:19cb:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f03f1cf44emr500404205ad.14.1796330559906;
+        Thu, 03 Dec 2026 12:42:39 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79422f6sm269265ad.53.2026.12.03.12.42.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 12:42:39 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Fri, 4 Dec 2026 05:44:32 +0900
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
+	Benjamin Cheatham <benjamin.cheatham@amd.com>,
+	Gregory Price <gourry@gourry.net>,
+	Richard Cheng <icheng@nvidia.com>
+Subject: Re: [PATCH v1 02/14] cxl/port: Add dynamic capacity options to
+ endpoint decoder mode
+Message-ID: <axHUsOUuIjPpFTrL@cxlqual>
+References: <20261104230445.66625-1-anisa.su@samsung.com>
+ <20261104230445.66625-3-anisa.su@samsung.com>
+ <20261117022228.43725ce7@jic23-hlaptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,84 +108,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202103327.GG2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261117022228.43725ce7@jic23-hlaptop>
 
-On Wed, Dec 02, 2026 at 11:33:27AM +0100, Peter Zijlstra wrote:
-> On Tue, Dec 01, 2026 at 09:10:49AM -0800, Ian Rogers wrote:
+On Tue, Nov 17, 2026 at 02:22:28AM +0000, Jonathan Cameron wrote:
+> On Thu,  5 Nov 2026 08:02:26 +0900
+> Anisa Su <anisa.su887@gmail.com> wrote:
 > 
-> > > > Which aspect is the main objection here -- the 8-bit/56-bit packing,
-> > > > the per-sample deduplication in the kernel, or repeating build IDs per
-> > > > sample instead of a sideband mapping?
-> > >
-> > > Like I just replied; I don't see why we need it at all; we already have
-> > > buildid in the mmap sideband data. That is sufficient to reconstruct at
-> > > post processing.
+> > Endpoints can now carry a dynamic ram partition following the
+> > persistent memory partition. A DC partition is further described by
+> > two properties reported in its CDAT DSMAS entry: shareable and
+> > read-only.
 > > 
-> > The point of having build ID + offset in samples is to avoid needing
-> > MMAP2 sideband and /proc synthesis altogether -- with a symbol server /
-> > debuginfod, samples carry everything needed to symbolize without
-> > tracking every process's address space.
-> > 
-> > Relying on MMAP2 sideband only gives new mappings; for system-wide
-> > profiling, perf still has to crawl /proc/<pid>/maps for every existing
-> > task at startup and record every subsequent mmap/fork across the
-> > machine, even for processes that are never sampled. On large
-> > consolidated servers that overhead is substantial:
-> > 
-> > - For infrequent system-wide events (e.g. bus lock), synthesizing and
-> >   recording all system-wide mmaps dwarfs the cost and size of the
-> >   actual samples.
-> > - Even for high-frequency events like cycles, on a large server with
-> >   lots of consolidated work we see over half of perf.data consisting of
-> >   mmap events, and that share keeps growing as more work (including
-> >   guest VMs / containers) is consolidated onto larger machines.
-> > - On a loaded machine, just allocating the procfs inodes to scan
-> >   /proc/<pid>/maps at perf startup can trigger memory reclaim and
-> >   latency spikes -- worst when you are profiling a machine because it
-> >   is already under stress.
-> > 
-> > So build ID + offset samples make sense today for infrequent
-> > system-wide events (like bus lock) and for profiling machines under
-> > stress without an upfront synthesis storm (reusing the kernel's
-> > existing stack_map_get_build_id_offset() helper via defer_callchain).
-> > 
-> > Longer term, for general profiling this also lets us optimize sideband
-> > overhead by running two events -- one with build ID + offset and one
-> > with raw virtual addresses -- starting with build-ID samples while
-> > lazily synthesizing mappings in the background, then switching over to
-> > compact virtual-address samples once mappings are ready.
-> > 
-> > Given those use cases, is your objection specifically to the packed
-> > table encoding in v4 (where a simpler UAPI layout could work), or to
-> > having build-ID + offset samples in perf at all?
+> > Expand the decoder mode to accept 'dynamic_ram', 'dynamic_ram_shared',
+> Time to argue about bikeshed colors.
 > 
-> Bah. So realistically buildid *never* changes vs the frequency of
-> samples. Adding buildid into samples is utterly insane from that
-> perspective.
+> So we want the subtle distinction between shared and shareable?
+> Shared implies it is happening, shareable that it might.
 > 
-> Additionally, the whole buildid thing is an utter shitshow when trying
-> to do it from sample context.
+> I don't really care either way.
 > 
-> So I really don't want buildid from sample context. It doesn't make
-> sense on so many levels.
+Went with shareable for v2.
 
-Right, that's why this patchset tries to do it in the deferred context.
-
-Having build-id in sample may be inefficient, agreed.  But it could open
-new opportunities too.  I'm thinking of paravirt KVM profiling where
-guest samples come with build-ID.  Of course there will be many other
-issues but I think this could help much.
-
+> > 'dynamic_ram_ro' and 'dynamic_ram_shared_ro'. cxl_dpa_set_part()
+> > selects the first dynamic ram partition whose properties match exactly.
+> > 
+> > DCD may be disabled during validation after the DC partition(s) were
+> > added to the DPA layout, so a decoder may only be assigned to a DC
+> > partition while DCD is enabled for its memdev. Add a helper,
+> > cxled_dcd_enabled(), to check cxl_dcd_supported().
+> > 
+> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
+> > Tested-by: Wonjae Lee <wj28.lee@samsung.com>
+> > Tested-by: Junhee Park <jh9934.park@samsung.com>
+> > Tested-by: Heesoo Kim <habil.kim@samsung.com>
+> > ---
+> >  Documentation/ABI/testing/sysfs-bus-cxl | 25 +++++++----
+> >  drivers/cxl/core/core.h                 | 23 ++++++++++-
+> >  drivers/cxl/core/hdm.c                  | 21 ++++++++--
+> >  drivers/cxl/core/port.c                 | 55 ++++++++++++++++++++++---
+> >  4 files changed, 105 insertions(+), 19 deletions(-)
+> > 
+> > diff --git a/Documentation/ABI/testing/sysfs-bus-cxl b/Documentation/ABI/testing/sysfs-bus-cxl
+> > index 7352dbd70bc7..bcbc44fea6db 100644
+> > --- a/Documentation/ABI/testing/sysfs-bus-cxl
+> > +++ b/Documentation/ABI/testing/sysfs-bus-cxl
+> > @@ -339,22 +339,29 @@ Description:
+> >  
+> >  
+> >  What:		/sys/bus/cxl/devices/decoderX.Y/mode
+> > -Date:		May, 2022
+> > -KernelVersion:	v6.0
+> > +Date:		May, 2022, November, 2026
+> > +KernelVersion:	v6.0, v7.5 (dynamic_ram)
+> >  Contact:	linux-cxl@vger.kernel.org
+> >  Description:
+> >  		(RW) When a CXL decoder is of devtype "cxl_decoder_endpoint" it
+> >  		translates from a host physical address range, to a device
+> >  		local address range. Device-local address ranges are further
+> > -		split into a 'ram' (volatile memory) range and 'pmem'
+> > -		(persistent memory) range. The 'mode' attribute emits one of
+> > -		'ram', 'pmem', or 'none'. The 'none' indicates the decoder is
+> > -		not actively decoding, or no DPA allocation policy has been
+> > -		set.
+> > +		split into a 'ram' (volatile memory) range, 'pmem' (persistent
+> > +		memory) range, and dynamic capacity ranges. The 'mode'
+> > +		attribute emits one of 'ram', 'pmem', 'none', or a dynamic
+> > +		capacity selector: 'dynamic_ram', 'dynamic_ram_shared',
+> > +		'dynamic_ram_ro' or 'dynamic_ram_shared_ro', composed from the
+> > +		shareable and read-only properties of the partition the decoder
+> > +		points at. The 'none' indicates the decoder is not actively
+> > +		decoding, or no DPA allocation policy has been set.
+> >  
+> >  		'mode' can be written, when the decoder is in the 'disabled'
+> > -		state, with either 'ram' or 'pmem' to set the boundaries for the
+> > -		next allocation.
+> > +		state, with 'ram', 'pmem', or one of the dynamic capacity
+> > +		selectors to set the boundaries for the next allocation. A
+> > +		selector picks the first dynamic capacity partition whose
+> > +		shareable and read-only properties match it exactly, and is
+> > +		accepted only while the driver has dynamic capacity enabled
+> > +		for the device.
+> >  
+> >  
+> >  What:		/sys/bus/cxl/devices/decoderX.Y/dpa_resource
+> > diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
+> > index 8a81be004d00..24fbb5718abc 100644
+> > --- a/drivers/cxl/core/core.h
+> > +++ b/drivers/cxl/core/core.h
+> > @@ -6,6 +6,7 @@
+> >  
+> >  #include <cxl/mailbox.h>
+> >  #include <linux/rwsem.h>
+> > +#include <cxlmem.h>
+> >  
+> >  extern const struct device_type cxl_nvdimm_bridge_type;
+> >  extern const struct device_type cxl_nvdimm_type;
+> > @@ -18,6 +19,25 @@ enum cxl_detach_mode {
+> >  	DETACH_INVALIDATE,
+> >  };
+> >  
+> > +static inline struct cxl_memdev_state *
+> > +cxled_to_mds(struct cxl_endpoint_decoder *cxled)
+> > +{
+> > +	struct cxl_memdev *cxlmd = cxled_to_memdev(cxled);
+> > +
+> > +	return to_cxl_memdev_state(cxlmd->cxlds);
+> > +}
+> > +
+> > +/* Type-2 devices have no memdev state; nothing else leaves @cxlds NULL here */
 > 
-> I would much rather invest in better means of doing that initial setup.
-> Eg. would it help to have UNMAP events for executable mappings (that
-> contain the buildid of what was)?
+> Seems like an odd comment given cxlds isn't visibly used in here.
+> Perhaps needs to refer to it via a specific path?
+> 
+Oops, meant to say mds is NULL for Type-2. Reworded to:
+"Type-2 devices have no memdev state, so @mds is NULL for them".
 
-I'm not sure..  but it won't be useful for long running processes not
-calling munmap.
+> > +static inline bool cxled_dcd_enabled(struct cxl_endpoint_decoder *cxled)
+> > +{
+> > +	struct cxl_memdev_state *mds = cxled_to_mds(cxled);
+> > +
+> > +	return mds && cxl_dcd_supported(mds);
+> > +}
+> 
+> 
+> > diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+> > index f3705ea44db7..9b71b58d4e36 100644
+> > --- a/drivers/cxl/core/port.c
+> > +++ b/drivers/cxl/core/port.c
+> > @@ -203,6 +203,40 @@ static ssize_t target_list_show(struct device *dev,
+> >  }
+> >  static DEVICE_ATTR_RO(target_list);
+> >  
+> > +/* Dynamic capacity selectors: the flags name one kind of DC partition */
+> > +static const struct {
+> > +	const char *name;
+> > +	bool shareable;
+> > +	bool read_only;
+> > +} cxl_dc_modes[] = {
+> > +	{ "dynamic_ram",		false,	false },
+> > +	{ "dynamic_ram_shared",		true,	false },
+> 
+> This rather highlights the disconnect in naming. 
+> 
+Yep, renamed all to shareable
 
 Thanks,
-Namhyung
-
+Anisa
+> > +	{ "dynamic_ram_ro",		false,	true },
+> > +	{ "dynamic_ram_shared_ro",	true,	true },
+> > +};
+> > +
+> 
+> 
