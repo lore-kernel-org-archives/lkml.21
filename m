@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307478;
-	b=25PZ7HuiY/7KfR4b1MYTTYWbc8KKgFRrz8LGgLXSTI0YvOS4hcBBM0w5ccTwZ0cifar1
-	 AEoyU5csa80F/0TymYn9tY1j7R5pfe+daMZbejJJAM/ZMcG5QJ6Jg1XGS5s19YER+qsW1
-	 IPopWLPUGzFmfBVvvcJhl6ykRaDzOhe4HgTPmMAYiZhtz430LnajpgN+42vqC6QyhfdqI
-	 Sh3YX+CN7QRWPzDuXNPGcWBJ2PB38Eg27qo9E71XcvqohmRo+25a+4PvPpHpljkwU0bwj
-	 8lkeYLaMhY31mGdLsiocQoEykI16+V548pqSQyvch6k+kkR+78NBhzfRCAdpARWk7Eg==
+	t=1796307477;
+	b=PIY123sJTRiKkBItdZ26RguXRH0yyI5J2HfQZ6wTDsqz8Jcgk09IW2mLkgpKT2CSQ0Rw
+	 DHZdxYAXcFuowlZqpT5nxY5hxqqsQiC/C39ooND5XcDt+0ShMqwywhlrJIz+9Bs1E9Xxw
+	 /gxlYZo1NNuKMeYfh2r1DUmqBI9U6oG67HvRop91BxmuhDgEmIydHG0YY3zjlOA7J/lo5
+	 oRhR3gxa1G3Uafup6EDplFYY1yIy6vgm4R9Nf4+soZYl91QdIsUKu2GSdpqIlpPSF3NqF
+	 621V+X7MTmnlAeTwVC9+OuiQhxaBYAUhP81jX0c6/R8v2MrCim8TmQwnjs1NVXfnIjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307477;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=bqA4IC0DWta7kX/uanXBLOGffczH/+faQBPaHKulqDk=;
-	b=jr0h1Ffb38sXgN0CcZhBwuD9GlPLGN3e5uA9vmONx2+JS8QIQlLM9ZU8AANDjg380dN8
-	 aSAtOcwoly78EvFWPKV8G/iwQ9+RXIzDkYw34T7bhkfEY7n5FVr8wBpuWzyfim0fbTMew
-	 qZpeW3ugb9TWAvxh40oTyCR9gREXYJmtxsgfEXKqJN9mbRuZ7H0b/OKpZK2dJOrIxPFZ2
-	 gieM2Ly/r29MJprab1r6MjsT5oET9CSJCXzJ7xQRbIPc0d3viX9Vu1eYnu2kR1pcsvkH0
-	 vq5VAiUpwgyZKIk3LciQynuhR5EAEk38B/B9OKeuI0pwb+I6WuIiCe6BG61JqRaGp9w==
+	bh=nbNijDOkn87aZ7vk0+8b0o8zwwF43/dvcieGQGGJCKU=;
+	b=bc/GhYc0CYgKRq2G2zPGxqbDKp0ZmYAw8scAIfAuxX4dZieXMwlB4NAW+uyhbKw+LG5L
+	 MGagytoEmQSQxfEicLMeAIDwzhcoPYW31miRxdlxYFxF+2xhjzOM+2+ChexiZTySaX1PA
+	 HeYJ3xrMhhoBSiHAKjQ6jgPN69BcUiHUhWz+hxm45O8qEN4uElXXvzzISK8kpNwME9K7L
+	 6d3Z+lSmECIuoy9QA1+j2MyH0cnBM7y7q8pZXVImIoFyjxl1dCDdWwG1c4r+ryDEAPLk3
+	 BklNDlEosrlSOzU8bz4hrifuKVGJP95evW97yOCTIEsbqflOKgUYp/pvrOQMyV0AlpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnGLQvEt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7CU1whf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F96B606A690
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972AE606A338;
+	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnGLQvEt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37B851F008A0;
-	Thu,  3 Dec 2026 14:17:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7CU1whf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CE501F00896;
+	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307478;
-	bh=bqA4IC0DWta7kX/uanXBLOGffczH/+faQBPaHKulqDk=;
+	s=k20260515; t=1796307477;
+	bh=nbNijDOkn87aZ7vk0+8b0o8zwwF43/dvcieGQGGJCKU=;
 	h=Date:From:To:Cc:Subject:References;
-	b=mnGLQvEtuSMOZ+b6VIjPEScGyFXK0BXktGWxZFQe9mXHh95fIu6Xlrmzd4I3Au4zf
-	 ATLk/4otxdYuohj+kKgrss7vVuA+fkjfFCnexh6S5CBNVVQzj8EburyhnvZZWT8dgV
-	 IS+Dl8zS7HDV7tjaQXkNowMfWpmNP/++Y8FzQT8JR6JuxxNquV8ciaynJ5S5c9OCtM
-	 0UIpVn9FZXLY9C38epe2Z6DBRWle4ZYsdh2ITBu5FiFoh1ZcZJW2UTIIZb2OLfRkgS
-	 GipPNCqt6OItF1/BrGZpukRdwJJia/u8YksAPWeTpNJl5LvQgdZ8zwFIuKzNOl7inK
-	 VvgHpTxdgtLqw==
+	b=L7CU1whfNPcFQwqwN2TtQesoYDDboS8qOTgITqHjXCHSduyQv+oj60iIZ00lqc3Ka
+	 PwED/lab3cz+ybY7tntRLvAnch8kllfbJpfxrUa0w8hIq+5fy1zc1Kepkpu0xLY6/m
+	 b/WpCde2aNXcsH06xR8U/pZkusDZk6BMmUdkUnF9yIXRPgys3E4IKkyiFSXkKnN6Jn
+	 wx6Qitn6HobK+Hv5gts7eCxa+FMjjqUfwcqBkd+Fy9kGkkzEjAUZV3sSFSnWTam1yz
+	 PK/CyegrjKRKEi0hFfQdg8KmkXtgchh1h1XRxKAoGi7T6NlS6y4b5Jcquunx7TYYK1
+	 mWM6T1YnZgZEg==
 Received: from rostedt by gandalf with local (Exim 4.100.1)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xZ7dF-0000000C25G-2PEf;
-	Thu, 03 Dec 2026 09:17:57 -0500
-Message-ID: <20261203141757.408541509@kernel.org>
+	id 1xZ7dE-0000000C231-3B5y;
+	Thu, 03 Dec 2026 09:17:56 -0500
+Message-ID: <20261203141756.561700460@kernel.org>
 User-Agent: quilt/0.69
-Date: Thu, 03 Dec 2026 09:17:32 -0500
+Date: Thu, 03 Dec 2026 09:17:28 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mark Rutland <mark.rutland@arm.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
- David Carlier <devnexen@gmail.com>
-Subject: [for-linus][PATCH 7/8] tracing: Fix trace_event_file leak on read-only instances
+ stable@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>,
+ Vincent Donnefort <vdonnefort@google.com>
+Subject: [for-linus][PATCH 3/8] ring-buffer: Use irqsave for the reader lock in
+ ring_buffer_poll_remote
 References: <20261203141725.845506016@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,64 +69,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: David Carlier <devnexen@gmail.com>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-event_create_dir() takes a reference on the trace_event_file that is
-dropped by the release callback of the "enable" eventfs entry. A
-read-only (backup) instance only registers the first
-NR_RO_EVENT_ENTRIES entries, so release_ei() never reaches that
-callback and every trace_event_file of the instance is leaked when it
-is removed.
+Calling rb_wakeups with the reader lock held but interrupts enabled can
+lead to a deadlock: the irq_work might run on the same CPU, but will
+block when acquiring that very same reader spinlock.
 
-Move the release callback to the "format" entry, which all instances
-have.
+First, rb_wakeups does not even need to be called under the reader lock.
+Move the function outside of the reader lock scope.
 
-Cc: stable@vger.kernel.org # 7.1+
-Fixes: 2c79da099aac ("tracing: Make the backup instance non-reusable")
-Link: https://patch.msgid.link/20261201215912.723997-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
+Second, the reader lock must be acquired with IRQs disabled anyway. Use
+the irqsave variant of the spinlock.
+
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261130152335.2304881-2-vdonnefort@google.com
+Fixes: 2e67fabd8b77 ("ring-buffer: Introduce ring-buffer remotes")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260602171146.2238998-1-vdonnefort%40google.com # patch 8
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_events.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/trace/ring_buffer.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 394d7cde1a70..60720d9236a1 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -3276,7 +3276,7 @@ static int event_callback(const char *name, umode_t *mode, void **data,
- 	return 0;
- }
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index 65dddfac5e04..ffc1d0f08f17 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -6929,14 +6929,19 @@ int ring_buffer_poll_remote(struct trace_buffer *buffer, int cpu)
+ 	struct ring_buffer_per_cpu *cpu_buffer;
  
--/* The file is incremented on creation and freeing the enable file decrements it */
-+/* The file is incremented on creation and freeing the format file decrements it */
- static void event_release(const char *name, void *data)
- {
- 	struct trace_event_file *file = data;
-@@ -3298,6 +3298,7 @@ event_create_dir(struct eventfs_inode *parent, struct trace_event_file *file)
- 		{
- 			.name		= "format",
- 			.callback	= event_callback,
-+			.release	= event_release,
- 		},
- #ifdef CONFIG_PERF_EVENTS
- 		{
-@@ -3317,7 +3318,6 @@ event_create_dir(struct eventfs_inode *parent, struct trace_event_file *file)
- 		{
- 			.name		= "enable",
- 			.callback	= event_callback,
--			.release	= event_release,
- 		},
- 		{
- 			.name		= "filter",
-@@ -3380,7 +3380,7 @@ event_create_dir(struct eventfs_inode *parent, struct trace_event_file *file)
+ 	if (cpu != RING_BUFFER_ALL_CPUS) {
++		bool wakeup;
++
+ 		if (!cpumask_test_cpu(cpu, buffer->cpumask))
+ 			return -EINVAL;
  
- 	file->ei = ei;
+ 		cpu_buffer = buffer->buffers[cpu];
  
--	/* Gets decremented on freeing of the "enable" file */
-+	/* Gets decremented on freeing of the "format" file */
- 	event_file_get(file);
+-		guard(raw_spinlock)(&cpu_buffer->reader_lock);
+-		rb_read_remote_meta_page(cpu_buffer);
+-		if (rb_num_of_entries(cpu_buffer))
++		scoped_guard(raw_spinlock_irqsave, &cpu_buffer->reader_lock) {
++			rb_read_remote_meta_page(cpu_buffer);
++			wakeup = rb_num_of_entries(cpu_buffer);
++		}
++
++		if (wakeup)
+ 			rb_wakeups(buffer, cpu_buffer);
  
- 	return 0;
+ 		return 0;
+@@ -6951,7 +6956,7 @@ int ring_buffer_poll_remote(struct trace_buffer *buffer, int cpu)
+ 	for_each_buffer_cpu(buffer, cpu) {
+ 		cpu_buffer = buffer->buffers[cpu];
+ 
+-		guard(raw_spinlock)(&cpu_buffer->reader_lock);
++		guard(raw_spinlock_irqsave)(&cpu_buffer->reader_lock);
+ 		rb_read_remote_meta_page(cpu_buffer);
+ 	}
+ 
 -- 
 2.53.0
