@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341798;
-	b=lLsUbR4Am9jmXUP0lsg1GvGj3P+SdWykf9cvI+wsWgykXd9gxV8HWXElrBBXgrIyQaF4
-	 rmXnWFvlUPoRfCTQv+R7FolobcJ0f2T7s8FubELJaNKYv7JQy691YDWCkgzE0fMwhKqw1
-	 lTIrjEj1oVrp5fHda8yNSTb+eccZGS2AmmfKF9VoirbVqeIzRIk0n8wN8/knOf5fvyeLT
-	 li75p4WaZYpjEotZfCDDdv6yOT2+Q7GhU4+ueOmjfZoUuU0g7pHWSmH6dsiopUnqeVI+K
-	 2nqFD1RkI7ArBwVxaRG4GzrW7naS3QNZ2qsGS5dj3aHWHoQLFEhyEP3ZI93Y3vVMcIg==
+	t=1796341790;
+	b=jGDh6HKtDl3Y0ptfjcZjHUjumag1VYw0XH9bnm/i0A2bI76Rq8yDhvwOhwwFzwv1CQZI
+	 l8Zkuhh6Fcsu6wfz3xHk5JvgBbS3N0/1zjSo4XsK4sm/w25CbDX+w5WpfNUugmABmtxPu
+	 nHpJx25d5s1cObS4rraTf3HiZSyq4SCtSynKvS4YzjtGR2xsQ6hcnrymbe3xZDQ9uofy5
+	 9N/gg3B8uIyFViKlzES8RcnQ9fFoYJlIzKDyBVicpHM2rq6fSkviUjKrZFawsJXltRuCh
+	 AtIEjrUqHShiattg1sXIfaL20FsNsLD/rYQki+Wf+7Zx7d2bdvd0vuPhZ/xPbOIERtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341790;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=VbMwgSeYtYUMWTHzNNSsnWVugYi+ITwYfadXiDUSKs0=;
-	b=lPpvhNpxDUCQILGvxsgxM4iy5uiNAyXmJC+i/m0xOOQfrNmWdxhDt8dfSrepig3pFMBF
-	 9kN2h/Zb8Ms933dsexE0OlVn0e1cTLtERlHFCmCox8vsKF1I8p1za3eZN0HWhYvNO+qOn
-	 wYNY46emQ/d1uS4LtT0jx20uLpjFm0eP/3DaMaCDjCFvlVeBmunuvigVnM0Ugkr3dTWu2
-	 bdTZArSz9qYbVR0/M3/ZLZyD6YVyOvLvba+vJOvOOE3khhzCI9lANFAyArEfSi73NE96Y
-	 zeYdkirQQP2PDjJqmQnQN4pRHcV7JueGO1V4pVV+y60SgtpfZ7iYvleTjSZo6R0kqGg==
+	bh=MIyQhTEz7pWjB3ppdUzKVJD+IJ/oXytHouGmD806Udc=;
+	b=vmM5F2Y+BTjo2t6NsLLupWsXdVYWrMInsryxuyeuFZojFw/0fZT3Im4DSqfI14beeHL6
+	 75L+4aYOL8Eg1DtTGiq0e6BdLQ43iORUuyf5/S2dbfFjrPIyuD8xgq9Dvq+8mif4IQyW3
+	 palLuxxX2EhQ2EqaqGKpv6X9w4mqw4BNN7NYs/Y7LFljQ8MFExIxpQoJhs9FDN36qaZvW
+	 PPrzTSOQUcPQLTIneNFEyTIOB5Dm35YMQ8aw6k+sdzf6jqTQ4MauK9oGy6eGOjHrdgv4P
+	 O2cOCKZbAZfLEWFOZYL1JLnRLoaO83d7o/1DHgxYOX8pFx2Nl6cnrw28yZulGsErN7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Q7z09JyG;
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=sAqP2ryD;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCA2606A32D;
-	Thu,  3 Dec 2026 23:49:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCA2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5042D606A684;
+	Thu,  3 Dec 2026 23:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5042D606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Q7z09JyG
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=sAqP2ryD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796341791; x=1796600991;
-	bh=VbMwgSeYtYUMWTHzNNSsnWVugYi+ITwYfadXiDUSKs0=;
+	s=protonmail3; t=1796341786; x=1796600986;
+	bh=MIyQhTEz7pWjB3ppdUzKVJD+IJ/oXytHouGmD806Udc=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Q7z09JyGZtQXOJuts1D6frWB31obgSQarxv/OiV9CBZ7suGu1lgJXinVv6CoQVFnx
-	 dMt++RRsUF/tIqNLUcPyHudaw/++/RrSGDc0F6+K0YOBfTC8k/dCvu52pSpwAtS3Yu
-	 IiYsymHU6uOGZ5ZdIUby03/cYAzQwUjxhZmKpp2V4AcgZoxHl2I9OvGvf9vG2Fngm7
-	 iNDVLPpJtSYeEEtA7l9zYpSewFmx0BRih9qRF522YqoHxR6uatrGmUeqB2744Ev+yG
-	 8TRfn4DYwnWI7OpIpI2dXHNFcvRQrMF6l8TMD8wKF9M/kS2+PTBK+k2pTXvW84uvYf
-	 DpoLriqnuZ80A==
-X-Pm-Submission-Id: 4jgWZP2yFGz2ScNx
+	b=sAqP2ryD7PuCC0dtY78pPvWTfh50iHwFsX672d/FtmYbAJS7HZ9roVs1RKC4KzPsH
+	 WIfQUWWSFmhgPMQTRDybAoDwWu/ZABkF7aqswCLuZheuBxUv/6hx3zVKm9+HK42nKV
+	 +xMj0+pFQ6io7Qkl3d1HFzoMfGwAqFrtrcjPtXPm8uaSGZ3/5l3zFk43TU1GDYfKYT
+	 Rh+v4bclD9XPQ3coU7HL6sAPggewI8eQkcztb/CrJtXFe/Y6LAMHTeqyK4b3NvRvAU
+	 AyWIQjizonmmzap+R6B13IuSGxTI9HGmrJ29pbBcBmidesKJ6+hHX9oy/Vg/WZVxIi
+	 9vAYWck2tZXLw==
+X-Pm-Submission-Id: 4jgWZG4ntjz2ScNv
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 04 Dec 2026 00:49:20 +0100
-Subject: [PATCH 07/10] KVM: selftests: Add helpers for nested EPT
- shadow-stack and MBEC tests
+Date: Fri, 04 Dec 2026 00:49:15 +0100
+Subject: [PATCH 02/10] KVM: x86/mmu: Move TDP A/D tracking type to SPTE
+ bits 56-57
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-nested-sss-v1-7-57de06f58b2b@reusswig.codes>
+Message-Id: <20261204-nested-sss-v1-2-57de06f58b2b@reusswig.codes>
 References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
 In-Reply-To: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -78,150 +78,82 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Panayotis Katsaloulis <panayotis@panayotis.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4941; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=b4jMVSWLj1lkvjoKp+ybbrJcS4+AViY0HIDpKQi5+BQ=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAPcw8iNvSBr99RtIic8/wH2HH8TGV7srlNV
- vXCunNBgdqJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIADwAKCRBgbnKEZUxr
- gl6yD/4/FaUq/fZ25h3Ekc3s3/M0Dyb+oVE10vSGa0/UkvyL0EMJKMv0XSGkUBjjMTSLqE0ypz0
- 28pu5bQ8L5bwC21IjFpnATMI0RKw8WG0edIR9H7R4nrcb6iLoUOh+YqgOcIKrayTbouumg3cnvr
- rT+N1kBX3JBgYCn0GgbDkIheQjHfjbzgtbvg15XvQEElvotk1SqFjnpyQRzR7gvzmGVVu1fTaey
- q/DePm2EDpOAeHgTQ1a+ARnRvbHHhLTIbTXKl50G+a4HBT6tNdfGY3sda1TtZEDGcZXP5ftjkIr
- 2RCkiPzu7+arVMJG9I6EW2rxprEtM9OYPB0kQtRM+OL8r8siggJSdkoouI98yrs/L8JYPzk1Se1
- 6v8D/3ntjBlyt+A9VbcR4syYojWdsVHI4RD+Xb5Bj90q2aLi+TCK74ikuEmtqT2ZlEmGA6+YtVc
- FiOTpWRGsnyOpeJlfDJ8Mw1Oz4YW59cSVIZK3fl/QHpgf5jYMxXKKEinm4vgSSUIJBAdX67ODxr
- J5sKqfZ/omz8/D2u2ip+zofCcdr8mePOwLqAg6pOHTfhpVc/PBZL5e/D36+2deNkcKWAZ6hGdDl
- qpSJWAwcYfW59LeFkx0FACXKvOPbAEEnNtKrOQ+R7odcg1yct5Po2xE8ifmkg1QyYTtefQc+fPo
- Ne9W/UERdhwliSQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2818; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=qoOzO9O5k6a3wGaa1QXsPHvj0Fp4/7VGzHee/mwS4RI=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAJ3oEbleADW+jlAwpzDegaxlELPgZuAJ0HN
+ ucfTBmhtDSJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIACQAKCRBgbnKEZUxr
+ gvoMD/sEEnHnfxu/b+FgfZ/VbXMlP8rpfleStac1w2GSfi8ajNGykXp8kmiCgx/EXtWCE2Fp9+m
+ l95bpM10o3z5K/2lYY1tLML48anzBzM8UgnmZa6e0tPh3oGzSNKELvmeZdi5N/JqdzMScOlrN6h
+ gtj9lahTnniXkgP/GFPN/M2SEkMPRD/x1N2H3qILTDAyOESjVwUTFnaNRrhy1PBlRknYFZR327U
+ b1ydoKYz2CnSVJpJAVANUdNVGbiykUzn06pQpDYfnZVaXrKnOzUIuAfyb3spMScRYl0k9hDT2Mm
+ p/QxJnUfiqq7uRLI7XyqiRXjhljk+H0Uh5xggv1CqaTG9D2aVhSWOvPl6VxBfcg7BULkUfwr6BG
+ yzIV2ViIJQwmQaayCuOHw7PM+4r5k3fCqRsKZEcejDUuQTlCXbBGmKuxSJg6cqBL6Er+ejDifXL
+ EKV9Oq9Jeq0VNl3JfPb2bTeZ5iflQJESbOPRxoB+KlwJR06mSKazXvVgVpYQIvqpQJHTX4o/dQ0
+ MGr5QveGKX7pyeYN+zTcKkEZTerBn2gXbBx5Hx6nxvP/lIUrmnX+LCIMXzFgh31YWEAvuV9JWbP
+ XQGhtuafQL2IhsIMDiiKsBKtxKqoCZ7nUTyUbLou916ob0zTxdQJhBiyR8dj/H9mr7C1xZj+Olc
+ cJo8V5xgKD0ep7g==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Add __tdp_get_pte() to look up the EPT entry of an L2 GPA, and the VMX
-definitions the following tests use: the CET VMCS fields and VM-entry
-and VM-exit controls, mode-based execute control, the EPT capabilities
-for advanced VM-exit information and supervisor shadow-stack control,
-X86_CR4_CET and the EPT violation exit qualification bits for user
-execute, shadow-stack access and supervisor shadow-stack page.
+Bits 60 and 61 of TDP SPTEs hold the type of A/D tracking.  If bit 7 of
+the EPTP is set, the CPU uses bit 60 of an EPT leaf as the supervisor
+shadow-stack permission (SDM Vol. 3C, 31.3.3.2).  KVM needs to set that
+bit in shadow EPT SPTEs to support supervisor shadow-stack control for
+nested EPT, so it cannot hold software state.
+
+Move the A/D tracking type to bits 56 and 57, which are unused since
+commit be4e45f360a2 ("KVM: x86/mmu: shuffle high bits of SPTEs in
+preparation for MBEC").  The CPU ignores bit 56.  Bit 57 is "verify
+guest paging" only if the guest-paging verification VM-execution
+control is set, which KVM never does; bit 61 was in the same situation
+with the sub-page write permission control.  The existing static
+asserts against the host-writable, MMU-writable and access-tracking
+bits still hold.
+
+No functional change intended.
 
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- tools/testing/selftests/kvm/include/x86/processor.h |  5 +++++
- tools/testing/selftests/kvm/include/x86/vmx.h       | 11 +++++++++++
- tools/testing/selftests/kvm/lib/x86/processor.c     |  9 ++++++---
- 3 files changed, 22 insertions(+), 3 deletions(-)
+ arch/x86/kvm/mmu/spte.h | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/include/x86/processor.h b/tools/testing/selftests/kvm/include/x86/processor.h
-index 3e4351ccb359..79f399a40333 100644
---- a/tools/testing/selftests/kvm/include/x86/processor.h
-+++ b/tools/testing/selftests/kvm/include/x86/processor.h
-@@ -93,6 +93,7 @@ const char *ex_str(int vector);
- #define X86_CR4_SMEP		(1ul << 20)
- #define X86_CR4_SMAP		(1ul << 21)
- #define X86_CR4_PKE		(1ul << 22)
-+#define X86_CR4_CET		(1ul << 23)
- 
- struct xstate_header {
- 	u64				xstate_bv;
-@@ -1641,6 +1642,7 @@ void tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size);
- void tdp_identity_map_default_memslots(struct kvm_vm *vm);
- void tdp_identity_map_1g(struct kvm_vm *vm,  u64 addr, u64 size);
- u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
-+u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level);
+diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
+index e730717824b3..237a0484367a 100644
+--- a/arch/x86/kvm/mmu/spte.h
++++ b/arch/x86/kvm/mmu/spte.h
+@@ -22,16 +22,19 @@
+  * - bits 52, 54: saved X-R bits for access tracking when EPT does not have A/D
+  * - bits 53 (EPT only): host writable
+  * - bits 55 (EPT only): MMU-writable
+- * - bits 56-59: unused
+- * - bits 60-61: type of A/D tracking
++ * - bits 56-57: type of A/D tracking
++ * - bits 58-61: unused; bit 60 is the EPT supervisor shadow-stack page bit
++ *   when EPTP[7] is set, so it must not be used for software state
+  * - bits 62 (EPT only): saved XU bit for disabled AD
+  */
  
  /*
-  * Basic CPU control in CR0
-@@ -1685,8 +1687,11 @@ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
- #define EPT_VIOLATION_PROT_READ		BIT(3)
- #define EPT_VIOLATION_PROT_WRITE	BIT(4)
- #define EPT_VIOLATION_PROT_EXEC		BIT(5)
-+#define EPT_VIOLATION_PROT_USER_EXEC	BIT(6)
- #define EPT_VIOLATION_GVA_IS_VALID	BIT(7)
- #define EPT_VIOLATION_GVA_TRANSLATED	BIT(8)
-+#define EPT_VIOLATION_SHADOW_STACK	BIT(13)
-+#define EPT_VIOLATION_SSS_PAGE		BIT(14)
- 
- bool sys_clocksource_is_based_on_tsc(void);
- 
-diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
-index 8fd97434eee5..3cf3766f335c 100644
---- a/tools/testing/selftests/kvm/include/x86/vmx.h
-+++ b/tools/testing/selftests/kvm/include/x86/vmx.h
-@@ -61,6 +61,7 @@
- #define SECONDARY_EXEC_ENABLE_PML		0x00020000
- #define SECONDARY_EPT_VE			0x00040000
- #define SECONDARY_ENABLE_XSAV_RESTORE		0x00100000
-+#define SECONDARY_EXEC_MODE_BASED_EPT_EXEC	0x00400000
- #define SECONDARY_EXEC_TSC_SCALING		0x02000000
- 
- #define PIN_BASED_EXT_INTR_MASK			0x00000001
-@@ -80,6 +81,7 @@
- #define VM_EXIT_SAVE_IA32_EFER			0x00100000
- #define VM_EXIT_LOAD_IA32_EFER			0x00200000
- #define VM_EXIT_SAVE_VMX_PREEMPTION_TIMER	0x00400000
-+#define VM_EXIT_LOAD_CET_STATE			0x10000000
- 
- #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
- 
-@@ -90,6 +92,7 @@
- #define VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL	0x00002000
- #define VM_ENTRY_LOAD_IA32_PAT			0x00004000
- #define VM_ENTRY_LOAD_IA32_EFER			0x00008000
-+#define VM_ENTRY_LOAD_CET_STATE			0x00100000
- 
- #define VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR	0x000011ff
- 
-@@ -98,6 +101,8 @@
- 
- #define VMX_EPT_VPID_CAP_1G_PAGES		0x00020000
- #define VMX_EPT_VPID_CAP_AD_BITS		0x00200000
-+#define VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO	0x00400000
-+#define VMX_EPT_VPID_CAP_SSS			0x00800000
- 
- #define EXIT_REASON_FAILED_VMENTRY	0x80000000
- 
-@@ -270,6 +275,9 @@ enum vmcs_field {
- 	GUEST_PENDING_DBG_EXCEPTIONS	= 0x00006822,
- 	GUEST_SYSENTER_ESP		= 0x00006824,
- 	GUEST_SYSENTER_EIP		= 0x00006826,
-+	GUEST_S_CET = 0x00006828,
-+	GUEST_SSP = 0x0000682a,
-+	GUEST_INTR_SSP_TABLE = 0x0000682c,
- 	HOST_CR0			= 0x00006c00,
- 	HOST_CR3			= 0x00006c02,
- 	HOST_CR4			= 0x00006c04,
-@@ -282,6 +290,9 @@ enum vmcs_field {
- 	HOST_IA32_SYSENTER_EIP		= 0x00006c12,
- 	HOST_RSP			= 0x00006c14,
- 	HOST_RIP			= 0x00006c16,
-+	HOST_S_CET = 0x00006c18,
-+	HOST_SSP = 0x00006c1a,
-+	HOST_INTR_SSP_TABLE = 0x00006c1c,
- };
- 
- struct vmx_msr_entry {
-diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
-index ee8a1715d844..fdf39dcea3c3 100644
---- a/tools/testing/selftests/kvm/lib/x86/processor.c
-+++ b/tools/testing/selftests/kvm/lib/x86/processor.c
-@@ -389,13 +389,16 @@ static u64 *__vm_get_page_table_entry(struct kvm_vm *vm,
- 	return virt_get_pte(vm, mmu, pte, gva, PG_LEVEL_4K);
- }
- 
--u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
-+u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level)
- {
--	int level = PG_LEVEL_4K;
--
- 	return __vm_get_page_table_entry(vm, &vm->stage2_mmu, l2_gpa, &level);
- }
- 
-+u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
-+{
-+	return __tdp_get_pte(vm, l2_gpa, PG_LEVEL_4K);
-+}
-+
- u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
- {
- 	int level = PG_LEVEL_4K;
+  * TDP SPTES (more specifically, EPT SPTEs) may not have A/D bits, and may also
+  * be restricted to using write-protection (for L2 when CPU dirty logging, i.e.
+- * PML, is enabled).  Use bits 60 and 61 to hold the type of A/D tracking that
+- * is must be employed for a given TDP SPTE.
++ * PML, is enabled).  Use bits 56 and 57 to hold the type of A/D tracking that
++ * is must be employed for a given TDP SPTE.  Bit 57 is "verify guest paging"
++ * only if the guest-paging verification VM-execution control is set, which
++ * KVM never does.
+  *
+  * Note, the "enabled" mask must be '0', as bits 62:52 are _reserved_ for PAE
+  * paging, including NPT PAE.  This scheme works because legacy shadow paging
+@@ -39,7 +42,7 @@
+  * TDP with CPU dirty logging (PML).  If NPT ever gains PML-like support, it
+  * must be restricted to 64-bit KVM.
+  */
+-#define SPTE_TDP_AD_SHIFT		60
++#define SPTE_TDP_AD_SHIFT		56
+ #define SPTE_TDP_AD_MASK		(3ULL << SPTE_TDP_AD_SHIFT)
+ #define SPTE_TDP_AD_ENABLED		(0ULL << SPTE_TDP_AD_SHIFT)
+ #define SPTE_TDP_AD_DISABLED		(1ULL << SPTE_TDP_AD_SHIFT)
 
 -- 
 2.53.0
