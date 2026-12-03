@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310574;
-	b=IWHq32CHSb0DqOgk8ltbiJRXycyF2NP010oJrywz+/bBLGI3FJl+IyC4wT9MU+oyp39Z
-	 ij7vBC9dnY5kSB/7h0ZbzjH+PLUGEPumqYHr5DgiSx1sBoJAZgNBssAybBjelqngXAGwF
-	 MU1dlJC++ZLDTYroSI9TffQIT7XSWhiXOMeQO0rkzXuezQPzGAiujtYi3h02Tm8mDkKi2
-	 swkxiIQe7HPS5rlqjhh2FJuj9B6NG4w9PoeKxnm6gzBr6jCmJWIsp39KCxm3N8qU3x3jA
-	 caQGCDStsdkE0wR14FekMjpBUucMqb/6G1QRWpjukRtU/uMU0cgt0Y5G/Jp11fZ1pKw==
+	t=1796310587;
+	b=SX9RVU/a3S7g+4vEQK/8bLMTBdAeaFi+QPtcVEOKfT3AThS1s0Ro0Ajio25p/+Rv5MK/
+	 DgrtbHvt6hx+LBKowZbMr1Z9X60CoDipvdpZ9Dgidd6r7gEXHCqaq5l7xpSMlXjQOrz3U
+	 ngrIoDumC2Bu/AUNDkaGWfPHugtAn5E8XSxtTFPdZbb3dVeqJxiU8wUJqw7QdFpYEPhoL
+	 KQcEll9V6hJICV0+O87xhZr35RT5bXMRO1U21htnrHjxd8fIcWBOq/dJwrVQtP59GrJ7q
+	 p0N0BZ5+xpf4OBnHl6KLkpCGZbjFcuZ7HOIZ9TY8y5SAJYsSYAmaf7MJrVffHD4V3Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310574;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
-	b=4WlRyljv1wKyqR9IVtOTCN8PIlPHMOfQwjCnxb2NtN5ksfa2tLOoA5oX8vTHGDMwWKIG
-	 rc8FatSnqE7t4oBRZyCkbX0MyQmKNImntqsx40Oi66BMNoCooXfWh1dZOD2rjsKKWRLd6
-	 iXZRTb1iddgyw4BRZ8BFcnoIdtp+Aasxc+FAMea4QijVS+3WsF/cuu0HK/lQEMil5lXBY
-	 nViBjj9D18H90hll4S+78T+rEBEYydmHTziWn8g57WfwyYXF5w+TbVoUFBTRIFhsNEMRf
-	 Z3EGznHczS0aGrek4y+n7GtWz/icYyPQFWzchrMT2XXpUMKrSW45/w40uw6jA5F00gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310587;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=c3iule5eUIeM2HplaCPivi6jlJrA7XsbgpoocETtd+I=;
+	b=lQmNN08ZNjJg0yyb6krmm+mvzZ/OL9pT5YuvaZ7LSDvAD/zWmXPXlE1RHcXIWLUhvgmu
+	 kLDBVYkPabUZhpUA/2dK3Af1kBbFHSb6gHPN2woL6NXRDwlCeimtyXwQ+bt26IQ4F53Zl
+	 WYWjsSs3LW/DzlH+F3LZjwOUqC7o8ppCrQrU7DYZIYw2EaCb24/fImym99Vwg4ZYb/IGS
+	 wLv+0+lGPB9iWk1b07vnFUErJ/LbixgnmDd+wo9buNMai9KQF7T3mxyVjLC2PlnnxFmVC
+	 aKWG8FPdlHmeo6fcAsqyHrn+Cchlou4RMIlOXPdlWmCoAoTk8ddvyZ8629qpLYnNnVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/hqGHNg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74E5606A322;
-	Thu,  3 Dec 2026 15:09:34 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EFwEX3iA;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4156E606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4156E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/hqGHNg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E481F00893;
-	Thu,  3 Dec 2026 15:09:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310574;
-	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A/hqGHNgfAsy+XA+u0DZ7GXCRnkQ1BdWxQO5UEayFhq7RbCarFFNbB3e5h/cmHcx7
-	 uNKnRgSUSz0gyEFxxqNUHeGpm3TRHhzyNp5qluPmiuYRGdeig5ZUQEW28EeBDJLSJK
-	 V9rk8PmAySHmJ9rkNjmFQkcZqP3wYQqB30cK2Rri5vE5KFtEPcvTKGTcFdKmtHgUld
-	 bxGsqKfMqPSIkHej02QWCJpkD0F4FjVFlJW/7lxPG/2jugvRPg5c/tBKG9QOrX2IcT
-	 ruCqE7YWln1pe9PkZvmwcfwaKjzuJHWRHnzrXH/wDCcUAze0FeFglCbATPPblrTppc
-	 Nm5FZkSnAyZvg==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EFwEX3iA
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D2FA3152B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:09:43 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 6A71D3F7D8
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:09:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796310586; bh=b8wuVKcKIT5rVamSqXe/ZlsHZ2HAwFoJPfZxlEqwfsc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=EFwEX3iA7CivSTrgAnU61mVdTVM65ArwtQAYj4er/qn49Ejt7YePAiBeWOU/HhvgF
+	 0/H5RnHcGR4exNN4lGoc/x4tM2mhEA87l0BiZ98n4pMWWBK+kv4YtUSdE1HEn/Q5U4
+	 wwRR+3E7+LJ1s6sAPFQaHMXPky6sa2gIVI/3AFmQ=
 Date: Thu, 3 Dec 2026 15:09:24 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
-	selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
-Message-ID: <axGF4UXgFUXe6YHC@gremlin>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
- <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Luo Liu <Luo.Liu@cixtech.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Russell King <linux@armlinux.org.uk>,
+	dri-devel@lists.freedesktop.org, Ayan Halder <Ayan.Halder@arm.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	Wuyi.Shen@cixtech.com
+Subject: Re: [PATCH v7 1/4] drm/komeda: Use dev_err_probe() when attaching a
+ bridge
+Message-ID: <axGGJKVjGqAxUWL9@e142607>
+References: <20261201092432.387696-1-Luo.Liu@cixtech.com>
+ <20261201092432.387696-2-Luo.Liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,140 +75,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201092432.387696-2-Luo.Liu@cixtech.com>
 
-On Thu, Dec 03, 2026 at 01:33:24PM +0100, David Hildenbrand (Arm) wrote:
-> Uprobe writes breakpoints and updates the reference counters of SDT
-> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
-> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
-> "struct page".
->
-> However, valid_vma() and valid_ref_ctr_vma() never excluded such
-> mappings. For example, cramfs XIP file mappings use either
-> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
-> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
-> enabled before such a mapping appeared fails with -EFAULT as well,
-> leaking the uprobe.
->
-> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
-> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
-> the VMA flags, assuming that a trap instruction in a VMA implies that we
-> installed a breakpoint there. But we never install breakpoints into
-> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
-> trap instruction at the offset of a uprobe, executing it in such a VMA
-> will find the uprobe, and instead of delivering SIGTRAP, we let the task
-> loop on that trap instruction forever.
->
-> Let's fix it by only considering VMAs managed by core mm, using
-> vma_is_mm_managed().
->
-> Move the existing VMA flag checks in valid_vma() into a new helper
-> valid_vma_flags(), and call vma_is_mm_managed() from there.
->
-> Then, check valid_vma() also in find_active_uprobe_rcu(), and
-> valid_vma_flags() in find_active_uprobe_speculative(), essentially
-> reverting 83e3dc9a5d4d.
->
-> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
-> valid_vma_flags() would be wrong as we don't need exec permissions.
->
-> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
-> covers VM_IO mappings as well for anything we would probe. For example,
-> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
->
-> This has low urgency and is likely not stable-worthy.
->
-> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Tue, Dec 01, 2026 at 05:24:29PM +0800, Luo Liu wrote:
+> komeda_attach_bridge() is called from the probe path, through the
+> pipeline setup in komeda_kms_attach(). Report a failure of
+> drm_bridge_attach() with dev_err_probe(), which also keeps
+> -EPROBE_DEFER silent.
+> 
+> Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
 
-Looks sensible, but obviously defer to the uprobe folks, so:
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Best regards,
+Liviu
 
 > ---
->  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
->  1 file changed, 20 insertions(+), 10 deletions(-)
->
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 6015289fd92c6..a6c178f99ea11 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->  	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
->  }
->
-> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
-> +{
-> +	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> +					     VMA_MAYSHARE_BIT);
-> +
-> +	/* We can only write breakpoints to mappings managed by core mm. */
-> +	if (!vma_is_mm_managed(vma))
-> +		return false;
-> +
-> +	if (is_register)
-> +		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> +
-> +	return vma_test(vma, VMA_MAYEXEC_BIT) &&
-> +	       !vma_test_any_mask(vma, forbidden);
-> +}
-> +
->  /*
->   * valid_vma: Verify if the specified vma is an executable vma
->   * Relax restrictions while unregistering: vm_flags might have
-> @@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->   */
->  static bool valid_vma(struct vm_area_struct *vma, bool is_register)
+>  drivers/gpu/drm/arm/display/komeda/komeda_crtc.c | 7 +++----
+>  1 file changed, 3 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+> index 21445385b245..fad278d6ec18 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+> @@ -616,7 +616,6 @@ static int komeda_attach_bridge(struct device *dev,
+>  				struct komeda_pipeline *pipe,
+>  				struct drm_encoder *encoder)
 >  {
-> -	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> -					     VMA_MAYSHARE_BIT);
-> -
-> -	if (is_register)
-> -		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> -
-> -	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
-> -		!vma_test_any_mask(vma, forbidden);
-> +	return vma->vm_file && valid_vma_flags(vma, is_register);
+> -	struct drm_device *drm = encoder->dev;
+>  	struct drm_bridge *bridge;
+>  	int err;
+>  
+> @@ -628,10 +627,10 @@ static int komeda_attach_bridge(struct device *dev,
+>  
+>  	err = drm_bridge_attach(encoder, bridge, NULL, 0);
+>  	if (err)
+> -		drm_err(drm, "bridge_attach() failed for pipe: %s\n",
+> -			of_node_full_name(pipe->of_node));
+> +		return dev_err_probe(dev, err, "bridge_attach() failed for pipe: %s\n",
+> +				     of_node_full_name(pipe->of_node));
+>  
+> -	return err;
+> +	return 0;
 >  }
->
->  static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-> @@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
->
->  	return uprobe->ref_ctr_offset &&
->  		vma->vm_file &&
-> +		vma_is_mm_managed(vma) &&
->  		file_inode(vma->vm_file) == uprobe->inode &&
->  		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
->  		vma->vm_start <= vaddr &&
-> @@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
->  	 * that whatever we speculatively found is correct
->  	 */
->  	vm_file = READ_ONCE(vma->vm_file);
-> -	if (!vm_file)
-> +	if (!vm_file || !valid_vma_flags(vma, false))
->  		return NULL;
->
->  	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> @@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
->  	mmap_read_lock(mm);
->  	vma = vma_lookup(mm, bp_vaddr);
->  	if (vma) {
-> -		if (vma->vm_file) {
-> +		if (valid_vma(vma, false)) {
->  			struct inode *inode = file_inode(vma->vm_file);
->  			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
->
->
-> --
-> 2.56.1
->
+>  
+>  static const struct drm_encoder_funcs komeda_encoder_funcs = {
+> -- 
+> 2.25.1
+> 
 
---
-Cheers, Lorenzo
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
