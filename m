@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288747;
-	b=nSXOInx2PC/4LeldDuj9O9YvkReWMq7dyZO1oKEeKhPl6a4klU2yjc1+fjLjm7Fu47TN
-	 95aSvxMalFsoowYD6VcxV6oySPUguJjXw1ADjcnH9NNS2wNHVjN9aIV+WnmsNq+9/QwK6
-	 837z9Tsw64RxG3/Js1hadks3oJekAE7FnOZdi3eGulpoVUegOhnWpeqxw/kdIfQrJLoeP
-	 /6qY56hT/xIqcBybH399JKuOgv/yw74gQJyDhhXmSVb7aYwhSH9No6K67kNeudGwE9f5C
-	 em4CH0+KE4VEN4LLM7w6/BIxXUL3RnvZVTHzKaSQ83c4GMFsR/vqCgp49S1avBpEPyw==
+	t=1796288795;
+	b=PWSc3uNAdOwMj1dwvWiC8JleQViKLABO9LSVIH8EcveALaMFNJJSqL+DG9cTt1Q7/EmG
+	 Oe93vxw3V1bm9sNPfAuzuOnw5EQscXTkuYJTRHOXHcBzYvqotFIz2209bQYC5I9+fDd/f
+	 6eFcgTL9osGbK66h06138dKyw1SWLuF602AABIr15gi4WEa7OhfVjJX8SLUDJUeyQW6ud
+	 KzsDP6yQVNHRDnABgIkQ8IZMC607V94bjVa2iDpF/sG8bwjQRxzMs1NED38l4LPQEnYMR
+	 t1SCnqhIIj93K6mQBrujmskRC3ItrtAA4bWYsaHEmxs7OtmUSQvIyT8Y1LmcfF+5TPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288747;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=KA/uiNbEsJHU0kcuXUX14znpFkJUTGmx1Cd2SKFG+B8=;
-	b=yYoZLSzO+yJ+HOEiM6l2mJFKWzt8ObpEMd30O/SD25nJ7obIPknXQUt8b0+dasdiof5Z
-	 6KSKENFxatjmROt/4MK18htPed6QDTUFZbY+t8X8+0KCYG0FR6VTuCcgScWpOYCQfBXlk
-	 +aGbh/sPsv/+/jna95XeHOVWLIvwQ49QLPPQHFvTyCt2mVYzfJzStyF98HLL/kZEePvbA
-	 ds/G050K6Yu4V5PH4eptcwNIh126IpL9z0Mbfwshyc70hJ35c7Qz6Yk7DOFzMpZod9w1s
-	 VU0QrTlz9keStZSoTKbAW1UNCGuW4D6ValXWLHdd0NZISNq0f7QetSVvwbRLgTilBtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288795;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=D/FcfoGEwhFqZvDs8yCjH8gLSphF+RkyqwM2boZH3Jc=;
+	b=sE/KfPG6aywWN4ZK+4pr7Z5BImOpH2GB2Cb2BMTAuoViq9PODOus0KzCEZFMzMVWvRAP
+	 Z2Vq558y0j1Higlx97XHtUUAvEXW7RTZLX8yZ+kjAPncD2aYC1JAnVwjPDXWAcBkasAdG
+	 KBRbOnmUhykdrmkadwi/dV5y3FtXeB36X/+GqbO5KiLLvNhIROwHdTBgHuzx8YZaXDBxo
+	 5aziMU0zLnLXeSzXC9uLf6Pdcn1SRIusaRHVf86LpM3l/CkSDLbSgwFD5tMYDuwW2Kxow
+	 6pUFDgBY7vQXV7pXFFintQbQHLugXvV2RRugwqkbwIr5lA3PfMFGUGHsvo/xphQ5jOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KD1loeZ1;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA8C606A32D;
-	Thu,  3 Dec 2026 09:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA8C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Nr0IwmTx;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD59E606A322;
+	Thu,  3 Dec 2026 09:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD59E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KD1loeZ1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 1F6011A1908;
-	Thu,  3 Dec 2026 09:05:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D0063604ED;
-	Thu,  3 Dec 2026 09:05:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6AB1511EA1893;
-	Thu, 03 Dec 2026 10:05:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796288742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=KA/uiNbEsJHU0kcuXUX14znpFkJUTGmx1Cd2SKFG+B8=;
-	b=KD1loeZ1IITpq3pIYG6u7lkq93VjOLNrEWI6yPBu3so13T8lo2rHK+LOEDMsrdncZrXC5H
-	BVQxwNgED82AVjDRaCzTlf56uBwHhLFDLmOBBiN4N/XBBAKbQTBWDky0i5pbRTQsUu/Zq2
-	0K17sgk1bFAKX/w8vPRMYEgzZCMTyeabgXT12YloELGdDexaw1LP3Y5px8ROi5/9mq/cAm
-	mvrK0tpuLyaydtlXo2TjrGK7fGApnsIHA46F194iPxCjtVUffimWJ+BnE7Rm46SgEixdBK
-	RLjCJnqc4dRH6UpxjPwYHyQwMjrNL/YJ3lxCLhgHPziqH1MQa+GLMOwT3QVGeg==
-Message-ID: <1fcee81f-af10-4428-9317-e5585d0fe519@bootlin.com>
-Date: Thu, 3 Dec 2026 10:05:33 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Nr0IwmTx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Nr0IwmTxJLAT/KGR8/udRBbS6JcNnoSMiXdGl5VgoqS/zakxhGxlJtJlXleZFBlhkrvcrzOyTYPCT
+	 rZbNbulTWvS597hpatM5dM5S3Dh37da2CYUvtADCYoerulOeb/yMcDrwjYRlT2nwtyYv0jH5HHQkgq
+	 e41WlHAFQPmXAbLk=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b113116455-3a272;
+	Thu, 03 Dec 2026 17:06:30 +0800 (CST)
+X-RM-TRANSID:2ee46b113116455-3a272
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b11310a2f6-6529a;
+	Thu, 03 Dec 2026 17:06:30 +0800 (CST)
+X-RM-TRANSID:2ee16b11310a2f6-6529a
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: [PATCH v4 0/2] netfilter: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Thu,  3 Dec 2026 17:05:51 +0800
+Message-ID: <20261203090554.158077-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261008054228.752274-1-lvjunyu@cmss.chinamobile.com>
+References: <20261008054228.752274-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,86 +74,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-To: Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Russell King <linux@armlinux.org.uk>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- thomas.petazzoni@bootlin.com, =?UTF-8?Q?Alexis_Lothor=C3=A9?=
- <alexis.lothore@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
- <8447f007330b046b0e074e0a9950b931@tipi-net.de>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <8447f007330b046b0e074e0a9950b931@tipi-net.de>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Nicolai,
+VXLAN and other UDP tunnels can carry locally generated packets whose
+outer UDP header holds a complete checksum in the LCO (Local Checksum
+Offload) state: the skb is CHECKSUM_PARTIAL and non-GSO, but csum_start
+points at the inner transport header rather than at the outer udphdr.
+When NAT rewrites the outer header of such a packet, the incremental
+checksum helpers either update a value the NIC later recomputes from a
+stale seed, or skip the update entirely, so the peer receives packets
+with a bad outer checksum and drops them.
 
-On 12/3/26 08:59, Nicolai Buchwitz wrote:
-> Hi Maxime
-> 
-> On 3.12.2026 08:31, Maxime Chevallier wrote:
-> 
->> [...]
-> 
->> Let's move the threshold setup in the DMA configuration path, making it
->> the only piece of code that touches this register. This is OK, as we
->> just set the thresholds, we don't change the FC status. That's also
->> what's done in other glues.
-> 
-> nit: IMHO other functions still touch this register, maybe reword?
+This series fixes both NAT paths such a VXLAN flow can take:
 
-Sure, I can reword
+Patch 1 fixes the classic conntrack NAT path (__udp_manip_pkt()).
+Patch 2 fixes the flowtable software fastpath, which a flow enters
+once its conntrack entry is offloaded, and which would otherwise keep
+corrupting the outer checksum of every packet after offload even with
+patch 1 applied.
 
-> 
->>
->> The thresholds are now configured unconditionnally, that's also OK as
->> it doesn't affect anything else that TX FC, and only if it's enabled in
->> HW.
-> 
-> unconditionnally -> unconditionally, that -> than
+Testing (netns + veth + vxlan + iptables MASQUERADE --random-fully):
+without the fix, the first TCP connection through the tunnel always
+paid a ~1s SYN retransmit because the SYN-ACK was dropped for a bad
+outer UDP checksum; with this series applied the first SYN succeeds
+and no bad outer checksum is observed.
 
-arg typos, sorry about that.
+---
+Changes in v4:
+- Patch 2 is new: it extends the same LCO fixup to the flowtable
+  fastpath (nf_flow_nat_ip_udp(), nf_flow_nat_ipv6_udp() and
+  nf_flow_nat_port_udp()).
+- Patch 1 is unchanged compared to v3.
 
-> 
->> [...]
-> 
->> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> index 613199da57c1..5a660d22b219 100644
->> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
->>          else if (mode < 128)
->>              v |= EMAC_RX_TH_128;
->>      }
->> +
->> +    v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
->> +    v |= EMAC_RX_FIFO_FLOW_CTL |
-> 
-> This bit is now always set. Is that fine with TX pause off?
+v3: https://lore.kernel.org/netfilter-devel/20261008054228.752274-1-lvjunyu@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netfilter-devel/20260921130312.686493-1-lvjunyu@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netfilter-devel/20260920074543.525572-1-lvjunyu@cmss.chinamobile.com/
 
-yes it's fine, I've tested that. As long as TX_FLOW_CTL_EN is clear
-in TX_FLOW_CTL, we don't emit pause frames so we're all good :)
+lvjunyu (2):
+  netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated
+    packets
+  netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
 
-Maxime
+ net/netfilter/nf_flow_table_core.c | 16 ++++++++++++++
+ net/netfilter/nf_flow_table_ip.c   | 34 ++++++++++++++++++++++++++++++
+ net/netfilter/nf_nat_proto.c       | 30 ++++++++++++++++++++++++++
+ 3 files changed, 80 insertions(+)
 
-> 
->> [...]
-> 
-> Thanks,
-> Nicolai
+-- 
+2.43.0
+
+
 
