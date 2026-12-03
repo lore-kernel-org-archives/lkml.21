@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319993;
-	b=4d2mrOWI0RTsMGhlCeB0bqB1Mp55/UZa4TvvBK8vn+sTgW4h3TAooClXQmeBONbFmAZV
-	 vvBBlqgZ1Y2NCjL/0SLZqUpftJEI55Xf1HkEHPuW9YXSTwQ3UdOzqpsWWGzH2OgCaH5Ir
-	 9D2TOu6gsBNe3Jf9JOJ0uSTTZ6naxhic0bjaRTJb7kgahRk6+nuat+Zj6/ZgFFpfBm8Sh
-	 RMr/cXZ28yCWTWBCAZUtn8aI+wiZf7a7oqCrpq9vurQj69jF0lZaeLUFs2EkSlzXQ/vEO
-	 lsARDu3TLZuMJkuVA+YhFKzDfKfIKOg5IJcE+ZCpOga1NIlzMcqLdLO2DcyqwG5O9rA==
+	t=1796319995;
+	b=ookOSJNoQfVMY+VbGmckG8t9BRODitT+/sjsSwUIeO2V5zKwXmqN+m3AreJ2BbkuR8zg
+	 q1iR2XBfiWjmG+WhaU7KgiwxrMDBqxv3ure6TglR00DI7I91eppBmJTYaQObQ1aCwFQ1M
+	 Oe0Ncp/QHwJK19JN2G/zAlu8wQf6r/LHsjQ5arKgYn5xQT6JDksM9ZtUM8PJrWUQshMT1
+	 YYBmj6wO9IGmgviuJAPZ2GUhhPXHBUKpyGJzuXrv/MwHDEqQfp676Y561nH8EitXEi/UT
+	 QMSW64b4wlePipA9ir44XBatSxOBZySt9HJ8HZ4tWQJFEeiATcFrOc/JeAHviFNF2OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319995;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=aJzVuj4OWBcLtiAc9IqnYIYpG5PWB/qT0Auyb2iKHfw=;
-	b=ySODwcAPcDOzj5zocuSmyDB9uQahcsjbAG5gnhI9T8AnYBzsRg0RlkkDP15F0k9OdKd9
-	 3fhYjVmq5/secam0SlQGIYgoesV17eTcu3MQYm1TM6u83vRAJ+Xgu1SNCKdf4jXVn40xo
-	 Y9a184j4vlRPbDA6GrUqh8pWfdjzFOX501I1Ec1iKBYaDalTJhAgn+HzJ/i+G05JOkrwl
-	 H5Dghohs4ZJYU5OB+pF+t2TTdgqefAMz9eJtUwGfsI6gxfGxJyXqJ7Fs1bOZFwgiu6EJ6
-	 qHz3a7hcyknHu0AnTS//3vscm2AqVuIt6fChtFvHRL4aAh4Xas+kd2hVCjFfu2MN35Q==
+	bh=8I7W01X0AE6ahyx4llSbQHBtu40349GoqZVzAJAEzJw=;
+	b=dtdpOV3sudEuCd00RwcH156PvwwpH6ZD7IMgImEnnfAv+TATvH3B4uP/vscW8XJgstnn
+	 N1npwLE/KrJ/e0d3J6HFDLJ0ZjNGuPN2ZrPLQ/jtl8Pnpjetm4C+g3IEdEZXjhJ/V5TYA
+	 fuN+N4pjytKhv64IjZDRxPgCrWqNw1euw2xKUQub2p5VpKfu1c6R0BSmrw5EVg/efDr6i
+	 3O3KmD2JMyilY5dyLc6JfbnhVKFz/91jxGb+MAXnlR3DwtC/jv2bIvX56Q+gI+wRSgRcO
+	 GuMrmtD//phcz4D/QaPub8E/cSUxEgasRv057YFfH0xJhvY3BQrcsLByuR4O5fKWVkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1VbR0DA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W73tAmOz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7097606A33E;
-	Thu,  3 Dec 2026 17:46:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE75606A32F;
+	Thu,  3 Dec 2026 17:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1VbR0DA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F871F00923;
-	Thu,  3 Dec 2026 17:46:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W73tAmOz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E1D1F00893;
+	Thu,  3 Dec 2026 17:46:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319993;
-	bh=aJzVuj4OWBcLtiAc9IqnYIYpG5PWB/qT0Auyb2iKHfw=;
+	s=k20260515; t=1796319995;
+	bh=8I7W01X0AE6ahyx4llSbQHBtu40349GoqZVzAJAEzJw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=N1VbR0DAC7KEJtmueO4orbpLWloSBzz49PqZiZfsy/tq5OTEeGt4sQ45aL9RX+Rxs
-	 3+4L1qzNAV8y7KU76UOxnfQtetM65SacVzYP6g7DJ3a+t/brgzHrV6fKMewFyJoGMX
-	 6U++urutxUuVzebVCyItuwX+/SlApm3NwgA+rSTouV5fP+YTZwjnGWitI/y1AQgcoT
-	 bL4dOSvjdjIE9p8hXk7EcABc5k0xeS9QcwRcHBQe+htYpbkoUxUYDNL1M+PKwZDFqf
-	 U6pygGFS4AQdhhzFF8n6hfZBpcn2vNhBdUkYVf9bB887I7VBD3tVfpTIRYqoouQNkz
-	 GUd22ZWFgC4zg==
-Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
- hardware timestamp
+	b=W73tAmOzfUfhPewMaDb2fzmCyrRS0DjLiiQrhXbfwZfsGqHxh5CkNHkhsOIHDvGtw
+	 UfCUvxlitBg8P+2jWvF+30MHGV3ZeiJxbfpFCSOtaY14uDoILKdkMVZRb63icUK0Md
+	 Us4BjPsJRoDQmpP2WdSuUmgR7QjCQdlUaBfZdNPb71CrdEOgoTiypbjrGKo5QQLM+r
+	 Goj7zIy07neMIgxthlgWOHZonAxIHzV6FxJzhB71WH7ZWokvBmtL3qZRzWOUsMjeaa
+	 oERMOEneEdT+ndUySYakz6UPCkhCFoijxasZhdBh9jGiuQ2Cz38IJYwTpQJ6vTsZH8
+	 A0kXD3MYaDFEw==
+Subject: Re: [PATCH net-next v13 10/15] net: ethernet: oa_tc6: APIs to
+ customize CONFIG0 settings
 From: netdev-bot+sashiko@kernel.org
 To: Selvamani.Rajagopal@onsemi.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -53,11 +53,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Thu, 03 Dec 2026 17:46:31 +0000
-Message-ID: <179631999173.3146.3476539071105534145@kernel.org>
-In-Reply-To: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
-References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 17:46:33 +0000
+Message-ID: <179631999370.3146.17088902225862685906@kernel.org>
+In-Reply-To: <20261202-s2500-mac-phy-support-v13-10-a2908fad2693@onsemi.com>
+References: <20261202-s2500-mac-phy-support-v13-10-a2908fad2693@onsemi.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -70,302 +70,163 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Nothing times out or reclaims a TX timestamp capture register
-  (TTSCA/B/C), or the skb parked on it, if the MAC-PHY never reports the…
-- [Low] The commit message does not match the code on how short RX frames
-  are counted.
-- [Low] oa_tc6_init() now registers a netdevice notifier for every OA TC6
-  device, including LAN865X and ADIN1140, which never register a PHC and…
-- [Low] If an in-flight frame that already holds a TX timestamp capture
-  register is discarded, oa_tc6_cleanup_ongoing_tx_skb() clears the…
-- [Low] oa_tc6_set_hwtstamp_settings() programs the hardware in three
-  separate writes: STATUS0 (W1C, conditional), then INT_MASK0, then…
-- [Low] The new NETDEV_DOWN notifier adds a writer of
-  netdev->stats.tx_dropped that runs at the same time as the threaded…
+- [Low] oa_tc6_tx_credit_threshold_set()
+  (drivers/net/ethernet/oa_tc6/oa_tc6_main.c) only checks that the…
+- [Low] include/linux/oa_tc6.h adds OA_TC6_CONFIG0_TXCTHRESH_8 (2) and
+  OA_TC6_CONFIG0_TXCTHRESH_16 (3) to the OA_TC6_CONFIG0_* block.
+- [Low] oa_tc6_tx_credit_threshold_set() reads, modifies and writes back
+  CONFIG0 using two separate spi_ctrl_lock critical sections…
 
 --
 
-net: ethernet: oa_tc6: Support for hardware timestamp
+net: ethernet: oa_tc6: APIs to customize CONFIG0 settings
 
-This adds hardware timestamp support to the OPEN Alliance TC6 framework.
-It provides PTP clock registration helpers and exports hwtstamp and
-ethtool helpers for vendor drivers. TX timestamps are tracked through
-three capture registers, RX timestamps are parsed from the 8 bytes the
-MAC-PHY prepends, and a netdevice notifier releases skbs waiting for a
-TX timestamp on interface down.
+This adds oa_tc6_tx_credit_threshold_set(), which lets a vendor driver
+program the TXCTHRESH field of CONFIG0. It also adds the
+OA_TC6_CONFIG_RX_CUT_THROUGH quirk flag. When the flag is set and the
+MAC-PHY reports cut-through capability, oa_tc6_init() sets RXCTE before
+the SYNC bit.
 
 > diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> index 341d13c97f91f..3bb274d0f647d 100644
+> index e9e7b4ad3b2c1..a60bdb857fa4d 100644
 > --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
 > +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
 
 [ ... ]
 
-> @@ -49,6 +62,222 @@ static int oa_tc6_get_parity(u32 p)
-
-[ ... ]
-
-> +/* Pause new timestamp requests while an off request is pending. */
-> +static void oa_tc6_req_tx_hwtstamp(struct oa_tc6 *tc6, struct sk_buff *skb)
+> @@ -1629,6 +1649,39 @@ int oa_tc6_zero_align_receive_frame_enable(struct oa_tc6 *tc6)
+>  }
+>  EXPORT_SYMBOL_GPL(oa_tc6_zero_align_receive_frame_enable);
+>  
+> +/**
+> + * oa_tc6_tx_credit_threshold_set - function to set the minimum number of
+> + * free transmit credits needed before the MAC-PHY asserts the interrupt.
+> + * @tc6: oa_tc6 struct.
+> + * @thresh: transmit credit threshold field value, e.g.
+> + *	OA_TC6_CONFIG0_TXCTHRESH_8.
+> + *
+> + * Calling from probe is recommended to avoid concurrent CONFIG0 updates
+> + * during the read-modify-write operation.
+> + *
+> + * Return: 0 on success, -EINVAL if @thresh does not fit the TXCTHRESH
+> + * field, otherwise a negative error code from the register access.
+> + */
+> +int oa_tc6_tx_credit_threshold_set(struct oa_tc6 *tc6, u8 thresh)
 > +{
-> +	u8 tsc;
+> +	u32 regval;
+> +	int ret;
 > +
-> +	lockdep_assert_held(&tc6->tx_skb_lock);
-> +
-
-[ ... ]
-
-> +	tsc = tc6->ttsc_current_id;
-> +	if ((tc6->ttsc_pending | tc6->ttsc_held) &
-> +	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-> +		tc6->tx_hwtstamp_err++;
-> +		return;
-> +	}
-
-[Severity: Medium]
-What frees a capture register if the MAC-PHY never reports the TTSCAx
-event for it?
-
-Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
-is registered and STATUS0 has the matching bit set. On ifdown,
-oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
-
-	if (hold)
-		tc6->ttsc_held |= tc6->ttsc_pending;
-	tc6->ttsc_pending = 0;
-
-A down/up cycle therefore turns the pending bit into a held bit instead
-of freeing the register. Until then, oa_tc6_queue_tx_tstamp_skb() keeps
-the skb on ttsc_skb_list with no expiry, and the skb keeps its socket's
-wmem charge.
-
-When the register at ttsc_current_id is busy, the check above returns
-without advancing ttsc_current_id. Does one stuck register then make
-every later TX timestamp request fail, even with the other two registers
-free?
-
-TX_OFF also seems affected. oa_tc6_hwtstamp_req_process() only claims a
-TX_OFF request when nothing is pending or held:
-
-		if (tc6->ts_cfg_new.tx_type == HWTSTAMP_TX_ON ||
-		    !(tc6->ttsc_pending | tc6->ttsc_held)) {
-
-With a stuck bit, wouldn't every attempt to turn TX timestamping off get
--ETIMEDOUT from oa_tc6_hwtstamp_post()? FTSE would stay set and the TTSC
-interrupts unmasked until unbind.
-
-One possible trigger in this series: s2500_stop()->s2500_shutdown()
-clears TXEN before NETDEV_DOWN, while a TSC-tagged frame may still be
-buffered in the MAC-PHY. A frame the MAC-PHY drops, for example after
-collisions, could leave its register stuck in the same way.
-
-The commit message and the oa_tc6_hwtstamp_set() kernel-doc mention the
-100 ms -ETIMEDOUT and "may wait for outstanding TX timestamps". They do
-not say TX timestamping can stay unusable in this case. Do these
-registers need a timeout or some other way to be released?
-
-[ ... ]
-
-> +static int oa_tc6_update_ts_in_rx_skb(struct oa_tc6 *tc6)
-> +{
-> +	unsigned int expected_len = ETH_HLEN;
-> +	struct sk_buff *skb = tc6->rx_skb;
-> +	struct oa_tc6_ts_info_rx *ski;
-> +	__be32 ts_val[2];
-> +	u32 ts[2];
-> +
-> +	ski = oa_tc6_tsinfo_rx(skb);
-> +	if (ski->rtsa)
-> +		expected_len += OA_TC6_TSTAMP_SZ;
-> +
-> +	if (skb->len < expected_len) {
-> +		tc6->netdev->stats.rx_length_errors++;
-> +		tc6->netdev->stats.rx_errors++;
+> +	if (thresh > OA_TC6_CONFIG0_TXCTHRESH_16)
 > +		return -EINVAL;
-> +	}
 
 [Severity: Low]
-The commit message says:
+This only checks that thresh fits in the 2-bit field. Should it also be
+checked against the device's transmit credit capacity?
 
-    RX frame shorter than ETH_HLEN (plus 8 bytes when timestamp is
-    present) is dropped now and counted in rx_length_errors and
-    rx_dropped.
+The framework already reads the initial credit count in
+oa_tc6_update_buffer_status_from_register():
 
-The code increments rx_length_errors and rx_errors. The caller,
-oa_tc6_submit_rx_skb(), then calls oa_tc6_free_rx_skb(), which updates
-no counter, so rx_dropped is never incremented. Should the commit
-message say rx_errors instead of rx_dropped?
+	tc6->tx_credits = FIELD_GET(OA_TC6_BUFFER_STATUS_TX_CREDITS_AVAILABLE,
+				    value);
 
-This drop path also applies to every OA TC6 user, not only timestamping
-hardware.
+oa_tc6_macphy_threaded_irq() stops once the cached credits reach zero.
+It then waits for the MAC-PHY interrupt, which TXCTHRESH controls, to
+start again:
 
-[ ... ]
+	while (tc6->int_flag ||
+	       (tc6->waiting_tx_skb && tc6->tx_credits)) {
 
-> @@ -624,6 +860,14 @@ static void oa_tc6_cleanup_ongoing_rx_skb(struct oa_tc6 *tc6)
->  
->  static void oa_tc6_cleanup_ongoing_tx_skb(struct oa_tc6 *tc6)
->  {
-> +	if (tc6->ongoing_tx_skb &&
-> +	    oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc) {
-> +		u8 tsc = oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc;
+Suppose a vendor driver picked a threshold larger than its TX buffer
+depth. Could the interrupt then never fire, so TX stalls on a link with
+no RX traffic?
+
+The only caller in the series is s2500_init(), which passes
+OA_TC6_CONFIG0_TXCTHRESH_8. Nothing suggests the S2500 has fewer than 8
+credits, so this may only matter for future users. Would it be worth
+mentioning this in the kernel-doc?
+
 > +
-> +		spin_lock_bh(&tc6->tx_skb_lock);
-> +		tc6->ttsc_pending &= ~BIT(tsc - OA_TC6_TTSCA_REG_ID);
-> +		spin_unlock_bh(&tc6->tx_skb_lock);
-> +	}
->  	oa_tc6_drop_tx_skb(tc6, tc6->ongoing_tx_skb);
->  	tc6->ongoing_tx_skb = NULL;
->  }
-
-[Severity: Low]
-Should tx_hwtstamp_lost be incremented here as well?
-
-oa_tc6_req_tx_hwtstamp() has already claimed a register for this skb and
-set SKBTX_IN_PROGRESS, but the timestamp is never delivered. struct
-ethtool_ts_stats defines @lost as requests "where the timestamping
-information from the hardware never arrived for submission with the
-skb". oa_tc6_cleanup_tx_tstamp_skbs() does increment tx_hwtstamp_lost
-for each skb it drops.
-
-This path is reached through oa_tc6_free_ongoing_skbs() from the device
-error branch of oa_tc6_try_spi_transfer(), from oa_tc6_disable_traffic()
-and from oa_tc6_exit().
-
-> @@ -649,6 +893,26 @@ static void oa_tc6_free_pending_skbs(struct oa_tc6 *tc6)
-
-[ ... ]
-
-> +static int oa_tc6_netdev_event(struct notifier_block *nb, unsigned long event,
-> +			       void *ptr)
-> +{
-> +	struct oa_tc6 *tc6 = container_of(nb, struct oa_tc6, netdev_nb);
-> +
-> +	if (event == NETDEV_DOWN &&
-> +	    netdev_notifier_info_to_dev(ptr) == tc6->netdev) {
-> +		oa_tc6_cleanup_waiting_tx_skb(tc6);
-
-[Severity: Low]
-Can a tx_dropped update be lost here?
-
-oa_tc6_cleanup_waiting_tx_skb() releases tx_skb_lock before it drops the
-skb:
-
-	spin_lock_bh(&tc6->tx_skb_lock);
-	skb = oa_tc6_detach_waiting_tx_skb(tc6);
-	spin_unlock_bh(&tc6->tx_skb_lock);
-
-	oa_tc6_drop_tx_skb(tc6, skb);
-
-oa_tc6_drop_tx_skb() then does a plain tc6->netdev->stats.tx_dropped++.
-
-The threaded IRQ handler keeps running across ifdown. Its error path,
-oa_tc6_try_spi_transfer()->oa_tc6_free_ongoing_skbs()->
-oa_tc6_cleanup_ongoing_tx_skb(), does the same unlocked increment.
-
-Until now, oa_tc6_cleanup_waiting_tx_skb() was only called from teardown
-paths that are serialized against the IRQ thread.
-
-> +		oa_tc6_cleanup_tx_tstamp_skbs(tc6, true);
-> +	}
-> +
-> +	return NOTIFY_DONE;
->  }
-
-[ ... ]
-
-> @@ -1463,6 +1785,14 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
->  		goto phy_exit;
->  	}
->  
-> +	tc6->netdev_nb.notifier_call = oa_tc6_netdev_event;
-> +	ret = register_netdevice_notifier(&tc6->netdev_nb);
-
-[Severity: Low]
-This notifier is registered for every OA TC6 device, including LAN865X
-and ADIN1140, which never register a PHC.
-
-On NETDEV_DOWN, oa_tc6_netdev_event() frees the queued non-timestamp
-waiting_tx_skb through oa_tc6_drop_tx_skb(), which increments
-tx_dropped. Before this patch the queued frame stayed in waiting_tx_skb
-across ifdown.
-
-The commit message only says:
-
-    A netdevice notifier registered in oa_tc6_init() releases the skbs
-    waiting for a TX timestamp when the interface goes down.
-
-"Drop the queued TX frame on interface down" appears only in the v13
-changelog below the --- line, which does not end up in git.
-
-Could the commit message say that a queued normal frame is dropped on
-ifdown for all OA TC6 devices? Could it also say that each probed device
-registers a global netdevice notifier?
-
-> +	if (ret) {
-> +		dev_err(&tc6->spi->dev,
-> +			"Failed to register netdev notifier: %d\n", ret);
-> +		goto phy_exit;
-> +	}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
-> new file mode 100644
-> index 0000000000000..1806aa81a2852
-> --- /dev/null
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
-
-[ ... ]
-
-> +static int oa_tc6_set_hwtstamp_settings(struct oa_tc6 *tc6,
-> +					const struct hwtstamp_config *ts_cfg)
-> +{
-
-[ ... ]
-
-> +	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
-> +	if (ret) {
-> +		dev_err(&tc6->spi->dev, "failed to write IRQM register\n");
+> +	ret = oa_tc6_read_register(tc6, OA_TC6_REG_CONFIG0, &regval);
+> +	if (ret)
 > +		return ret;
-> +	}
 > +
-> +	ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
-> +	if (ret) {
-> +		dev_err(&tc6->spi->dev, "failed to write CFG0 register\n");
-> +		return ret;
-> +	}
+> +	/* Set Transmit Credit Threshold */
+> +	regval &= ~OA_TC6_CONFIG0_TXCTHRESH_MASK;
+> +	regval |= FIELD_PREP(OA_TC6_CONFIG0_TXCTHRESH_MASK, thresh);
+> +
+> +	return oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, regval);
 
 [Severity: Low]
-If this CONFIG0 write fails, INT_MASK0 has already been changed and is
-not restored, while tc6->ts_cfg keeps the old configuration. Can the
-hardware and the driver then disagree about the timestamping state?
+The read and the write-back each take spi_ctrl_lock on their own, so
+this read-modify-write of CONFIG0 is not atomic.
 
-Take TX_ON to TX_OFF as an example. TTSCAA/B/C are now masked, FTSE
-stays enabled, and ts_cfg.tx_type is still HWTSTAMP_TX_ON.
+oa_tc6_set_hwtstamp_settings() also does a read-modify-write of CONFIG0.
+It runs from the threaded IRQ handler when a SIOCSHWTSTAMP request is
+pending:
 
-oa_tc6_req_tx_hwtstamp() would keep tagging frames with a TSC whose
-captures no longer raise an interrupt. Wouldn't those skbs stay on
-ttsc_skb_list and their registers stay pending?
+	ret = oa_tc6_read_registers(tc6, OA_TC6_REG_CONFIG0, regs,
+				    ARRAY_SIZE(regs));
+	...
+	ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
 
-In the opposite case, TX_OFF to TX_ON with a failed CONFIG0 write, the
-TTSC interrupts are left unmasked while ts_cfg still says off.
+What happens if this exported helper is called while the netdev is
+live? Could the two sequences interleave and lose either the TXCTHRESH
+update or the FTSE/FTSS timestamp bits?
 
-> +	spin_lock_bh(&tc6->tx_skb_lock);
-> +	tc6->ts_cfg = *ts_cfg;
-> +	spin_unlock_bh(&tc6->tx_skb_lock);
+This can't happen in the series today. The only caller, s2500_init(),
+runs from s2500_probe() before register_netdev(), and the kernel-doc
+recommends calling from probe.
+
+That rule is only a recommendation in a public API, though. Would it
+make sense to state it as a requirement, or to serialize CONFIG0
+updates?
+
+> +}
+> +EXPORT_SYMBOL_GPL(oa_tc6_tx_credit_threshold_set);
 
 [ ... ]
+
+> diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
+> index f34ed8218a7c4..35b536741d016 100644
+> --- a/include/linux/oa_tc6.h
+> +++ b/include/linux/oa_tc6.h
+
+[ ... ]
+
+> @@ -30,6 +31,10 @@
+>  #define OA_TC6_REG_CONFIG0			0x0004
+>  #define OA_TC6_CONFIG0_SYNC			BIT(15)
+>  #define OA_TC6_CONFIG0_ZARFE_ENABLE		BIT(12)
+> +#define OA_TC6_CONFIG0_TXCTHRESH_MASK		GENMASK(11, 10)
+> +#define OA_TC6_CONFIG0_TXCTHRESH_8		2	/* 0b10: >=8 credits */
+> +#define OA_TC6_CONFIG0_TXCTHRESH_16		3	/* 0b11: >=16 credits */
+
+[Severity: Low]
+This isn't a bug, but these are unshifted field values. Every other
+OA_TC6_CONFIG0_* macro here is a BIT(n) register mask, and callers OR
+those straight into CONFIG0. For example,
+oa_tc6_zero_align_receive_frame_enable() does:
+
+	regval |= OA_TC6_CONFIG0_ZARFE_ENABLE;
+
+If a vendor driver did the same with OA_TC6_CONFIG0_TXCTHRESH_16, it
+would set CONFIG0[1:0], the block payload size field, instead of
+TXCTHRESH[11:10].
+
+Would a different name, such as OA_TC6_TXCTHRESH_8_CREDITS, or
+pre-shifted values built with FIELD_PREP_CONST() avoid this confusion?
+
+Encodings 0 (one or more credits) and 1 (four or more credits) also
+have no named constants.
+
+> +#define OA_TC6_CONFIG0_RXCTE			BIT(8)
+>  #define OA_TC6_CONFIG0_FTSE_ENABLE		BIT(7)
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-s2500-mac-phy-support-v13-0-a2908fad2693%40onsemi.com
