@@ -1,102 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796295001;
-	b=zZH0Lz0Hx0gBITvrOcY9cdy1btpDAoI+hJ1cRVMAbVO3T3JpVt+kZcU1l3YB/HYgdrET
-	 QfALs/a1WsfFCM/92a1oPqUJqxx4kfUyP7+usA3ZiHTzgMbEzLPgiSSbrI/vdRIZJQNxR
-	 6cGpLSKvUROWVkQ4KK7g++BhdInEzdiC8rhcsWH4b1xPwBJ22IRLXyt+lS261CUE2LOWf
-	 rlYpEXvWxtxnOFOTRPIcUOniVhP7sv0RSJ4OvBlXtEkx+pfdnQ0Z3S8dYT7fb7OJnTMlM
-	 8hkCyXog+gHipQdZ6yOOBalbeCgjOG9+J00Vhe4HKMUPX1whYUE9qdxxlzHNpUtDucA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-	b=1s1mXlkINHunkHtQQW38nYsKhUZy3dn84IFF4X86imnftuwBZFjMFFOfTUlBvSLmuEu/
-	 Vsz72MRJ9eym9uF+HusCdwAPzajqlfZod3JMoZjxuKldKerXEFJ35dqeB0kKPs0tONaAf
-	 3+Nrb49H32Z/5sPsqPKXlISmL806xdSa94AW4D3M6GCOjinjdEUYKAwfgDzRFiBT50shn
-	 QfmO/z0SmkqmgeHirQ8bXKRPtGsK9DgIe3ZqcCXOFEKsuezBt/Zr7JDR8Yt6ygp+Az7l2
-	 9vO8KIdTt7uPSZC5mYXoyhE/6Z716e/NvCXCFI+C6QRwfD05BDysG5yHMcFvLrSUKQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796295022;
+	b=YnsldXu9WVcWGnU/o8ob95lDbXhv18JMpn0vj3tXh9usfpHccb950yddM5lWsoL7mRZ5
+	 VKo3LGzkJE3Sr6rdsWTIQerC3AgHjQBEY+LOxQivDxoXKKmZU34Zc7JrWczvBZl6hapsH
+	 ZGyYVFHYzACB5vYFOrg2q01zHmK9z7Ra3IQ8CsFku3j84fD4M0T9t3VR4uvq8F6/G3DYv
+	 x7WMHCVNNQsUGp5N/DvrNPO5+bq1L817gli7LnpIU7XGqsW8adoYfFb4iQ/Ay5F52eVQ1
+	 j+z5SvwHJtT3876n6rHxl7RKwo0BCcs+TBzl/8EjbYYuVIxhu8kzrblAitn5gf8/b4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295022;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp9ikj7djOihGEk=;
+	b=lBR8RIQqr7VkP1qfQCDejDRhPeZd9YiS8OanB45GN37pt7x0bE25nCrVLCFJTN20ENfA
+	 DAvAZluwpTxuxH9I3DaZzIfCJ49g/PtEiHpUaCJuZL0+wsEeBHzfW5lNFm27863JanVnT
+	 RJUkLaR6L65SelLwjhFbQZ53oW8TzgBJrbOnDCYzOWUn17OaGIVWQE0jn9C2L5AsZ8sKr
+	 eddcI2Y3oVEoj6falKW0Z61AilL7oHamj/uTIA6tQAlw6yn8IltYvSYJ5Y/RRz4duJH5o
+	 qTe7m9Yd8+nEJkTxfXDxVHundYnZEhf9d31lEgIPd5+TYWhEKDQq0CfgX2o+mf4KPNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A80A606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A80A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ADA606A32C;
+	Thu,  3 Dec 2026 10:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2ADA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c34ba1de84so410326e87.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:50:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796294999; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pqW7fyZinxTygXIFdejbY5GwZAPgaBdcKc9JAGUD9KHZcQ3xTTBNqY4yKFxxdBs+6l
-         xrouETf6IK+w2cCWYsXEhr//pY2fGECjZ7KU+upsx4ejEWZpJcD9Jl2P5OjeEtXo5YXm
-         vFiAuCQ469cdkg/tszw0BrmcIaD7Gc/cOiI6gFPYjPphEbW1pR93SdrRvmZjp+qbfeuL
-         QDeUPtzcq4d2M8OgmXnNlxDqkCSXBMNs9efLY8FtCMqVxiFomZbLvox/mbocUgJdL+PJ
-         rm5Cg+bb+G+jOtSDdJwsXkhy0Oaz1jz+J0ievKREsVO3tEufSrSE42eCXPryGSYYCaiu
-         FFDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        fh=8wD+gqRYbNDGuqkeaeV3cXgKBj0k+Ekp4Sd2syOtA8I=;
-        b=QZADSH2P7nt+ubeIqXLqI8FbYzBda9JmAsoi+gUBUOG4wKj4OlSXG/oW77DMmbTWAS
-         6Pr5/dVSlp32OAyTihwHJk6DvVX1NeGCgdqlCOdt8cMAle8A8txKAhoE84hFM4E8u93x
-         S4ChtAgA/avRmV4l+51T+9XRjiakb0LFCUrTfVoaHTWeW20hoVzRhSCvzxeiVnBdK/8m
-         RwK2sDX53MnNIAVBmp6yNDDw6y8wCtvY69/lU37BEuDJyy1nok5pyN+V8vZ/dB6TNmhf
-         K28vp0/d0sE4RuGPugd3QflztX/oOv9MFyE2VMeSwvvih/i1KGZu80anbxu7kMeLDt2i
-         hqhg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294999; x=1796899799; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        b=ND2yDU9JgrAWBDkEy5IXZLSUMILvMn6auvzp5PAXj1wPwZhrq7Q/cLOyXDjg9yQDvd
-         7WvBChHPkc+wNymQbrnHP9Nv/Y2hOBNEtzh1I84GgcXWwBI29Usn9dtFKOetBpdi3djj
-         0IFdWc8DQhju7Q3P+r92E7uPA8C1SHwcdpx+b/LGqla3QnAWBowdMbzERmsvIzcWja+S
-         RZec7XbYA2quAlDGDaubOppqkYcG+YU1+rdtE/opKc3j+XxrfAcIVIRY6yGVJWAWo6KS
-         xHnBGmP3sVpWEmqGlwslskigSRJNNaQxmXHCiwczbYHwqzezdv7CQtxQxBGCItml/8Zs
-         tvnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294999; x=1796899799;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        b=TuoEvXbA04gku9UshO6xmNP6KNhGByLFT8Q2TXF1V2/6NdLRFisGFfH8MhA3sa/qYM
-         85+0xD9ueW638eOSNTvFxfhzJJTK+jRtXiR9FJoNxCGdhJZ3VfpLRpdTN2M7K+4lbuaz
-         H2QfI+87tgBe8yat/4JyICcxq2ni7subY2vdrV+AnogHvyK0OKgwSZxtlo7sIPr1oZ2l
-         89zdW3Dlv2gB7A5z9V/TXUO6AA+b+k/X+uDh7MYOMsc8ucq7Q9c9l6Db5MaKAf5cnxcW
-         0qfL/+xF0SLz6xgglt2BUx4uOB98ilSqXbheDXY59RojnEp6VirqA5ZQAfcfN1pIfS5Q
-         71Og==
-X-Forwarded-Encrypted: i=1; AL+hErH5tCRM7YOS8lwsafg7JvHoLFFvantB3CtAZdrlYaAdhMiy5WUdwbVaxhodisHkLCqLoKTrJ76nZtzulyI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yEzib2JDNLJ0FmW59/Pd5kVIauqFHeh+MC1BH6B/TqTMcaC8+
-	C6oi0w5MNLGjhzc6cGkNCRKQntjAtyQFDOnXTpQQQLkOV7eSlV+TxzZ7W6pxr2Zzse63U6HK83B
-	lIGNN3BvSwN1xrFNWmpU8RLrCY5Dpgjk=
-X-Gm-Gg: AZFdTZfwWzU6YdmGodenjIlsslJDli8ERdphXtk/2JgB8leJ+NO/J/1Ny/lT3X30zff
-	V2ERtEwnCtfyBvNjL2vRqB8fc6jLeoFOXR6sFhTTan8eXd5HjzTCFwtVpbNz7v9Kt3I2sVWQrSn
-	Os6xzGhQG1eDmRSadTFkt/uf2IX0MsFhQ2UM2QlPyAl/mJJ9anMTYwBJSBoh4CN02c8OeRoALUP
-	uuFKgUQSrSGPDBCBcSWMA2iOw+U6eQLSS/aHwCjnnic1vSt7l16SffX3XKEa2++l+jhHvyNi6Vw
-	9RfERQauL5R4HkSUikW0KouJ7Oog/sNNqV9P1s+ngdXYBTGGkQ1/twSYCzKsTShv/5eSNUH9BSn
-	XgmTlTrfG13a6UHc7StmESmG4J7VRr9JQs+wERpvkmceEAKRD/XGjsMFORHoTLQBCgknZuK2ZbA
-	EE46JUzzq8l0QoJxwskT7qJAnEyr77NC6ExOz+p/O3oV9H9a6fc7xYjXBRq8dTBxCQ4R0e+0eKq
-	hs2ZvLZVMz1zocU+vfusWo8NWi+dM+Wl7EhdckgzKAU5N+Tc/kqVowWaLfhb380qI8EBq97
-X-Received: by 2002:a05:6512:608c:b0:5c3:2506:4c1 with SMTP id
- 2adb3069b0e04-5c37b31a6c3mr391925e87.4.1796294999172; Thu, 03 Dec 2026
- 02:49:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYTPe3167680;
+	Thu, 3 Dec 2026 10:49:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp
+	9ikj7djOihGEk=; b=IEQ+GkPmWQjFjEgTpJzfVaa6TCN6D9tDUMJzIGiUni9/cx
+	uwjyPBBW5TDTjJ3ENcQ7bKN679uGkGyd5/6a9JgpoA814tiUtreinJArUa5ZrWTq
+	UdxJDDaCsOPyPjjOtAXzvaoAtxpZlU7FCuRJ7oFb0QNOrWHdjW1bQ1fqKuuD5Ifo
+	AuJTZE8QyY53ULwIjvNIQycpzgQq4nOefwcnOkq4gxNNtq2fql0bnzdZeH5VzUrs
+	QzmHwMcToNU7gliuQ+9vov+sfl93dw59GG6nKbob6vxn/9J3yDGOZBJqaqmAz3zz
+	k91zHEwYLfqkHSQIKrTQNBti7fB8CHkixHD8wqHg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp66fnk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:49:33 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJMTS1784747;
+	Thu, 3 Dec 2026 10:49:32 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0wba-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:49:32 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AnS2f49480068
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 10:49:28 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 758D72004D;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C2D620043;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from osiris (unknown [9.68.31.201])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 10:49:27 +0000 (GMT)
+Date: Thu, 3 Dec 2026 11:49:25 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Borislav Petkov <bp@alien8.de>,
+        Brendan Jackman <brendan.jackman@linux.dev>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        David Hildenbrand <david@kernel.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261203104925.77590A0b-hca@linux.ibm.com>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,53 +114,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
-In-Reply-To: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 11:49:47 +0100
-X-Gm-Features: Aa3M54qnDIKihrkskEsusZ2RfDZ72DBIpBwWyUq8zh-RlELQG6taddMopIpNzM0
-Message-ID: <CANiq72=+Y02RQXgxSSm2T_TqHYdE7r=TWVnhbxQgTY5GLsk73A@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: bindgen: Preserve sched_statistics alignment
-To: peder.bergan@gmail.com
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Carlos Llamas <cmllamas@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	=?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Jules Mercier <jules@les-mercier.fr>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: vt1KbqcP_-wWRcRbmHSaQPwmSCeOhlht
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX10QVg05Jce2n
+ v8Q89xdeslW8LRxw8BcREEijpiL11QbNUq/B9gMOcigVdOSOSCkLmodRuMjS8yvduA3C3TJ3vCw
+ I89tAQhrx17qUHozmyqS/cYepkOm448=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX38rlyWE5i+/d
+ vQuNWgnvAvLFsmMZfvE8MleT3cyVFLC4sQfvK9SVmdJbb9bWXxxVxhEaqvzq78ufPN2FXBsjwKU
+ bFnviAMwZ5c/W18iBn5A8YiQq5xxP0dP2GIjNAXLnYxE3LbmwzG8JsOwXrikHwapBjydZc1GHqA
+ 1pvckxorxLu3RSPqkOKl7E6q2mnqZGukz+yfG/908YV7E5voJmXUz6XsWCNnSB3anmLq4ESaos1
+ rs7HFhEtvPbaSwBLGT4LNhALI+VVxnCGNT4JKZoFfSbDUbHJWgjCjP0WUSqOfjD9qfTwiGDvEmq
+ evqtUD0DSe5eZoiaFwmhhAbX49EHgW9YRa7Pl+9sJPZHpFyiQaIeTeBuyEb6RKQrL9z3jQ3C2Y+
+ 7OEtoijUKV7qw3inCQGQZfPj6yLJfmfvUuGStH1I8ElnRGwm0X84v3MEVFkxDXorAYhU6ARdAxK
+ 9QLGTUvG5BPnq2BmZog==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11493e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=J2XX09t26SrUNmF2IVYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: DjOG5fNf1JHKpWnyPRBCUhqIJ_T83M0P
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030042
 
-On Mon, Nov 23, 2026 at 5:43=E2=80=AFPM Peder Bergan via B4 Relay
-<devnull+peder.bergan.gmail.com@kernel.org> wrote:
->
-> From: Peder Bergan <peder.bergan@gmail.com>
->
-> With CONFIG_SCHEDSTATS disabled, struct sched_statistics is empty but
-> still cache-line aligned. Bindgen omits the alignment of the empty
-> type. Bindgen 0.73.2 also stopped forcing padding before over-aligned
-> fields, so fields following stats can be misplaced in the generated
-> task_struct. On the reported arm64 build, Rust Binder reads the wrong
-> pointer via CurrentTask::mm() and rejects mmap() with -EINVAL.
->
-> Make sched_statistics opaque so bindgen uses the C size and alignment.
-> Rust has no callers that access the fields of this type.
->
-> Reported-by: Jules Mercier <jules@les-mercier.fr>
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1269
-> Link: https://github.com/rust-lang/rust-bindgen/issues/3549
-> Tested-by: Jules Mercier <jules@les-mercier.fr>
-> Cc: stable@vger.kernel.org # 6.12.x
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> inittext section writable").
+> 
+> Remove it.
+> 
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+>  arch/s390/include/asm/set_memory.h | 1 -
+>  1 file changed, 1 deletion(-)
 
-Applied (it has been a couple days in -next) to `rust-fixes` -- thanks ever=
-yone!
+I'd rather keep it, since it would be useful for execmem_force_rw(), which
+is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+set_memory_rwnx().
 
-Cheers,
-Miguel
+set_memory*() calls are quite expensive on s390 (I guess that's true for all
+architectures). Collapsing calls doesn't seem to be the worst idea.
+
+Something like the below maybe?
+
+diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+index b453dd2d6a8e..580d81324e82 100644
+--- a/arch/s390/include/asm/set_memory.h
++++ b/arch/s390/include/asm/set_memory.h
+@@ -23,6 +23,7 @@ enum {
+ int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
+ 
+ #define set_memory_rox set_memory_rox
++#define set_memory_rwnx set_memory_rwnx
+ 
+ /*
+  * Generate two variants of each set_memory() function:
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..0bbdb63a406d 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+ }
+ #endif
+ 
++#ifndef set_memory_rwnx
++/**
++ * set_memory_rwnx - make a kernel mapping writable and non-executable
++ * @addr: page aligned start of the kernel virtual address range
++ * @numpages: number of pages in the range
++ *
++ * The mapping is made non-executable before it is made writable so that it is
++ * never writable and executable at the same time. A failure may leave the range
++ * non-executable but not writable.
++ *
++ * Flushes the TLB for the range.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static inline int set_memory_rwnx(unsigned long addr, int numpages)
++{
++	int ret = set_memory_nx(addr, numpages);
++
++	if (ret)
++		return ret;
++	return set_memory_rw(addr, numpages);
++}
++#endif
++
+ #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+ /**
+  * set_direct_map_invalid_noflush - remove pages from the direct map
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 349cadd87486..16d795097878 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+ {
+ 	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+ 	unsigned long addr = (unsigned long)ptr;
+-	int ret;
+ 
+-	ret = set_memory_nx(addr, nr);
+-	if (ret)
+-		return ret;
+-
+-	return set_memory_rw(addr, nr);
++	return set_memory_rwnx(addr, nr);
+ }
+ 
+ int execmem_restore_rox(void *ptr, size_t size)
