@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298167;
-	b=E5/l5jPaMKvi3e+qHpCKEs1TgPtY8sllppLnjM/70eQG9LAYApXGI6ZY+ppQPGCDiNRP
-	 muSpafyxYlalKj07CqyFfaqWS2jqBg5bfjrpFFEmpCQ/ujhjOv76JBRmzY7yhE+TQGegb
-	 HFwGXyS5+Ov8UYG1MPEhfWdxuGWUsPMnSdoDiXMgXTzyD6k9soL2lS8Locp1qVR3dNufu
-	 3NySQfxdRkz59bLMJ0ROQHlESjseqeKVboFTsMgl9LTffSxCetqQhQxF2uvfA0cCTnE0r
-	 N1tIOQ+xtP2+QR02T7BgtmpGwGMPRpjhFxVHkeXFDTnN3mVnLQOvexFqOcajhAhJVcA==
+	t=1796298169;
+	b=bj809xeUsXAH/LhBjUj0BfCzepzxiPJHWhXkc07ZESRpcGbPJ8vntkWC0SmIu5ZZY4ep
+	 79nNnysdpHnspaSytLS0YGhzzhaD0uaOTQD2gQIQnr9ECTbS26h3FlyHDLQPGDs5IzNZf
+	 eJfPondHB5ILkq/0rt4DA5/x7i5t5FR580mj7b+21ghvnZcByp/3wD8zb6UtOO/62xeNn
+	 9xgpQffcxU0YLYwOYkfRP5XNUMjoFMsv84uMqKgiFW2z7yRMdq4Hc6frNywvgBHiWzkO/
+	 O9NB6NGUbRzq/ddJI2qJJnmNvjKwMC/yUTiNAJmc/wlPQXBz0jHEk7xin4GHumUN0Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298167;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FwvQ0hYQI7Rxb6ETFUeyLCv1fMomZvXoUwIjyC3asIs=;
-	b=WeAi546grrXl1aIPw55OT+x/C+5d13xMdATd6tNbNX6YzdMfP/JY36NDQj1Hh+BFjV+Z
-	 LeHmCYdng2MGQ/mQ4vBQXYdWNr9YWUbYyzI71s6RzPS3YNgkKBO+J8eNKLOZVtnpzZgjY
-	 6lhOgEnpsys0uah7yG6y9YUV5RVV7/mERhFuXdLPD9XN5MlSP3LHNcAFafYCeK/v8S5O7
-	 5HpSDIZ0kNV3zGN2bu/v/vYLDf2kSx5S9elCloG6qYBKZvSsYbCfziigh8gVxRX0Msl1V
-	 ftqSZpXrndABbC2T55/N33Zan3zudPV07algkdkJEpokYiEx4HUI99JIeA5YkylRVfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298169;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=S1WjgDyi48GfByx+3khLaAqVFtChzCMum2jdBZPs+go=;
+	b=EyU3HIubPn1lzAlyWyfFtIBv0S2GwpUkWrDB2Buj9P15k683/1dWpdW9p7w/G+37cHA5
+	 1v2pGAiAEcyxOhkO93BI1jmHrWDufIQT7fdRnf9IzKwbQeKIHgbIGDxMN895NfSLRvFtb
+	 tBggt5nMNTEyjEdg9C8qV80eiiY5PIouw4oDxFgdoLt+9gRJ39UeLr7YwxSoipU4uaExd
+	 Kq3HFTTL74MJ3egElZzOAwQO1/xX17sIlWL9wpQdapP2k9Y0RGrv8St65ndMfh0EjK8lS
+	 3VVFDb8+FqbEEqlji8p/Z3k5w+vDEBctSY6t7E+jxLDbmrU47AF2bv4t1Nu0q73iDIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB6dahaQ;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbvA1kRT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C6E606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C6E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3D3606A335;
+	Thu,  3 Dec 2026 11:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB6dahaQ
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04b676219so77799805ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:42:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796298166; x=1796902966; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FwvQ0hYQI7Rxb6ETFUeyLCv1fMomZvXoUwIjyC3asIs=;
-        b=dB6dahaQbI1AHNZuXnHmKVx/5jhUI6dknqCa5wDHiFWFn9nWXwRHW5fm/TvZZSv2GT
-         2rQUUi/GEyHh8XfDFQQ/TBPpDk/Y72cwYl6NKLsgBAx4rLoab/BOxB7KA2VJ6d/atNkX
-         8hIMfVMu4epFT6XpTJoE2QfmWSkSHwYCBevPqJn7dx5xgHkerszGnZB6bsCqwHtvoWyA
-         M114s3q5W3sWZIE9sdOgApoW5aFc0zNUT3ExxEWNIXPi6P3VeNlbcFwDEI0rKNTyQuiZ
-         iPGVBYlqvzDgBDg2BfdVngw9DaHUC9nJg5jARJAgoPDODYP+rAh0xTQNn9w+ZVO3d/hc
-         R7iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298166; x=1796902966;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FwvQ0hYQI7Rxb6ETFUeyLCv1fMomZvXoUwIjyC3asIs=;
-        b=kd3+KC8tO8zUVrmHZy7v9lkuvyvZVXB0MzYn/xJievWkckVY1qu3uOrh4qWsNRwbn0
-         aoEBvAtKueAGHPYqjtr7uiljik7nf797D5+9RkatHoOm+OspbEWsW1bs0fX300lKOdlW
-         6/GymfLfbExv2+X63XiY1cAM01fAXVcRFhq9Mm4r5IEpRMlekiXsR7TnvPF3UfROcolM
-         rBSq/qg0ISjxyWEl7yGWt1KOEVqLQPcA7IXonNoNCvvRLfSvJZz4ZtDplkYKjaIszFqd
-         ug6blEII1pusAqqUFt28Mg0zYNLr0mhzCn/UnEdWu+4GDvc/4g4/20lIgj4mho3zuqQd
-         sLSQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4ATX2OlUQD9KgX7tt5zg6KQGAmQPEMPqPDMAfSZ7/g74Oywc61VUkGjNMSge7YX6Z4/zohGUj3YZaojk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+w/Q4DlbjlMaEeBWd6cAr5TrOjOfl1nMpNIgLALj+m6u2CV4o/
-	XlcsFWgjyfzvlq9zlOFwtAOU2owzvlucoTrYFeLQ/4bZfxTZMIv3pNAm
-X-Gm-Gg: AZFdTZdeyXynKhGAgQx3xi0/JZ0YbpjoaM4RY0Z/wjwAn/sRzTT4jwdwIzPChkcNtTv
-	rtVqdO/58rlx6iH6U6/MQcD5x1jIKHtW7HYz/Mjxc3MNyEUlSPAeO79gfiSeQddfofQNjVXFhD2
-	BuTXrBGg7LF2XU8RuPK5gr17y7F8GocOhnyyKb7GS2q0zbSyBv8urIQnrnDxKDPpj5W6q+zkF6a
-	3ox6BYPBx8lrRC79uovtvZmwcRT8Fho6oWFoFLY+j+noLcy5I+IKJ8I0TbcOJbLCTVbyPQ6Y6p4
-	a6j4q+vxq0M2e5+4pq3DZ8LovI1liA34+Q5jsFrpv+xmwUG9hBWB9KTfyf3z7rsWMR0AyYJlFFv
-	heTrSPzy4R8CR/W1QmvAr4elGoiAlWjE5AXD/kk5fsV/iRyW8y72SxzCtpcwXxGoXcEwYC/u406
-	RcH71eCSoqQgVdbiXZO7P2oUzJlQNKmmdY0bznjkEmLdeZWzlu6gmUp1PXtjAtf7ITcNXayOy6Q
-	hqZFJDyyIT/ZzHR+ESN5ARuAqKmmpFSYQiwZY9AJLbwYD+9G2keUZK7uozctBSNPWf4vsBpplAu
-	BwW35H/NYc+9Btvc/hsRbYU6FNZUg6CqgHdTEJM=
-X-Received: by 2002:a17:903:b4f:b0:2ef:e680:4a02 with SMTP id d9443c01a7336-2f03f1d188bmr459850505ad.61.1796298166255;
-        Thu, 03 Dec 2026 03:42:46 -0800 (PST)
-Received: from mei_v1_final.eml ([177.2.22.201])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm217854035ad.76.2026.12.03.03.42.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:42:45 -0800 (PST)
-From: Haoran Wang <haoranwangsec@gmail.com>
-To: Alexander Usyskin <alexander.usyskin@intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org
-Subject: [PATCH] mei: bus-fixup: fix data_size in NFC interface version request
-Date: Thu, 03 Dec 2026 19:42:27 +0800
-Message-ID: <179629814789.16896.11637331982626645638@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbvA1kRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F89E1F000C1;
+	Thu,  3 Dec 2026 11:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298169;
+	bh=S1WjgDyi48GfByx+3khLaAqVFtChzCMum2jdBZPs+go=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=NbvA1kRTSksvW3Dp6WPwH0R1yLaXGD0tVLwsqf4swwTYYcEh3KTWhbvoFlEKQR2jv
+	 E+qs2L6UBwob7/ILXaI1ytLv5o+wFjPpeGXXsDHhzcqf6gRZXAyDbpKZE+41WWq0e+
+	 yenUr1f1IwJJCR4RtpctPWAgYBi9byEoY0x0Q3E8pRagAVaU5RQX4pWc1H5ELKIhxR
+	 disKOuvFzYblW/qQng3tlacuN51KBOHsbMA0GyWX0O9L7UetgNGdNiarW6uAkXhOs6
+	 W5PgSP1jWbzjF5WAFyB9XwrFRB4b++0U3Fih0Rk0/nYtw3XAtUncfwVDnmwUen8C/g
+	 eI/5gKQMMn/fA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:43 +0100
+Subject: [PATCH v2 20/35] mm/hugetlb: don't zap non-present entries when
+ unmapping a folio
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,35 +53,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-20-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1920; i=david@kernel.org;
+ h=from:subject:message-id; bh=nMEW2YTap+8rJF7UkUT3IMEXOshLb0uGQpyK3ytQDoM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2qYIg4Itkuy9wvIHzeMaLs+58Ss48F3F2j8FrQ8Y
+ nLyHnNoRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABOZqMjwP+d0Y1mwsVjs4UhR
+ yQhHRbdT8tIrDC+x32h7I9lzw5TvCsP/wnmaU8088yV/fey6rBKUYmQhY5pm36EsWizFczzBlZ0
+ RAA==
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-mei_nfc_if_version() sets .data_size = 1 but sends the command with
-sizeof(cmd), which excludes the flexible array member data[], so the
-firmware is told to consume a payload byte that the kernel never sends.
-IF_VERSION carries no payload, so set data_size to 0 to match the
-actual message length, as the reply side already treats data[] as the
-payload.
+From: Chris Mason <mason@kernel.org>
 
-This was found by static analysis and the trigger is theoretical,
-since the kernel never sends the declared payload byte.
+When the owner of a private hugetlb mapping fails to allocate a folio
+for COW, unmap_ref_private() unmaps the old folio from the forked
+children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
+on their next access.
 
-Fixes: b39910c2e0ac ("mei: bus: simplify how we build nfc bus name")
-Signed-off-by: Haoran Wang <haoranwangsec@gmail.com>
+hugetlb_unmap_range() is supposed to only unmap that folio, but it
+clears non-present page table entries unconditionally.
+
+A child can silently lose its COWed folio while it is getting migrated,
+or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
+getting set. Consequently, it would not SIGBUS on the next access.
+
+Let's fix it by ignoring non-present entries when unmapping a folio. As
+the folio is locked, migration entries of that folio do not apply.
+
+This has low urgency, as it requires a failing COW allocation in the
+owner racing with migration or memory failure in the child. Let's not CC
+stable.
+
+Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust comment and description ]
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- drivers/misc/mei/bus-fixup.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/hugetlb.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/misc/mei/bus-fixup.c b/drivers/misc/mei/bus-fixup.c
-index bea7a47d216e..59daeddeab55 100644
---- a/drivers/misc/mei/bus-fixup.c
-+++ b/drivers/misc/mei/bus-fixup.c
-@@ -371,7 +371,7 @@ static int mei_nfc_if_version(struct mei_cl *cl,
- 	struct mei_device *bus;
- 	struct mei_nfc_cmd cmd = {
- 		.command = MEI_NFC_CMD_MAINTENANCE,
--		.data_size = 1,
-+		.data_size = 0,
- 		.sub_command = MEI_NFC_SUBCMD_IF_VERSION,
- 	};
- 	struct mei_nfc_reply *reply = NULL;
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 72d912f488fdc..1555a326efe4c 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5479,6 +5479,14 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
+ 		 * unmapped and its refcount is dropped, so just clear pte here.
+ 		 */
+ 		if (unlikely(!pte_present(pte))) {
++			/*
++			 * If we have a folio provided, we only care about
++			 * present page table entries (folio is locked).
++			 */
++			if (folio_provided) {
++				spin_unlock(ptl);
++				continue;
++			}
+ 			/*
+ 			 * If the pte was wr-protected by uffd-wp in any of the
+ 			 * swap forms, meanwhile the caller does not want to
+
+-- 
+2.56.1
+
