@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796290599;
-	b=wkk0c4D/VWEY7LEZ2y4o5AMQx8QypgkHL5wQad4B1aX7ouDr2dU8LmssKUcOFnG2+5P7
-	 wvjAAVubcj8Ps7KJqGv4r0nD7gxKlZY+bvV1r+/6H1MbhEcYwaf21YOsvLTjediBgqfj6
-	 +ECiiDb6oIU5GZUrmLnLQ41D1kktiz4ux7o2vMmq5weBaFIid6SXObpDk6ngz+1DG/1k/
-	 d8n4BGgt9OvZTYs65IvQwkBiETL9RS2/K+RGZ0A4rceCkUtQS+WZFfXO1FesMEQV0IbzI
-	 XYCqnKvVaT3zBKb9c3V2PdIugKgS4fspNj2xmfT1B3zYTk1QwnPuDCpySB0ZksfNdfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290599;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/HMWM03HLviqgWtxXd848u0XPRr4QRylqhvIL3tzeAU=;
-	b=ILGA2gpbXdlCXbWtQMOdLN2zYvLPoCelZ0cO9FL55UwIF5zHK8DFmeOZci9JdcMoK9zL
-	 2WYc1KKDLX6BZJrX94SgtONI/wP1iwugD8MF1mPXL4XEHNWMM2ZVtVXGdu7QPbdCKexIm
-	 gG9iLR9DlrIjADRovqXFeOooGVVQbkM80l1uCbS7dzPN/AcNrq+OHFvaHw+0pwp4QytTQ
-	 gozM8bYYEilIen3Ei81mYRK/Tb4l2OAIffRcajpOoU2SkowZ/z/sgYSGZ/lwnrmamIeQ8
-	 LMTGD8COtbrlDOEa8cfdEWDN6J2WyQfBydSscfocrF0mlywYYg5KgyCv7ZFIgswG0EQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fBxQvL7a;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796290596;
+	b=aI2ZAsYNKOViJX56Dd3/1HnQ+7btNw2p18OovDM+wMgroC8NGCBcv6IFFb/tAo67QDhr
+	 BqcaT9eRppInuFYnTis2nVDPwg/P0aGQAFsB+Wnb63X/4lFaVZAagvZiAS2PLxYSOQYMp
+	 qEV9gtBG00mSYleFQCbLIA2rtdxW5cwKCim2m2lNRlUR8ZAmiNIX9Vt/fhEeNYwklCOZu
+	 Fx5v9tIIdV5qyOwCQXhhCANGPM46qtQYWwxqHX4uHKrJEWIPI9ivg2VlsXWzp9Q4glFcC
+	 cWZZ3lLyQWqMrcrOWVhlMcgXUbt8l2Hjo+yQ3H8cG2DRz/jBZwc+us8lc8ucoJvF3jw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290596;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OHuITAZ5hXUc+tfXuc64tJpSxqWn+so86IVIJQ6uJ5U=;
+	b=LTxE8mDARAzbpU49AKleTA5IyodbtC8HvNCMzoQSIbVxQibd/0i98AZdlqbgEPUQMI+/
+	 Dt75PAc4Fw7dY2pEbsMnRefkV4AqKb70lb1fZIlaSEfPyDlIHEip4WItf/8e7LQS5TA8C
+	 7K5G6C5iG96zyF9J2ru1gd8vuoRnAmlCmYwir+N9RfT8TqOgNNXQtRJ0VmgEEKADXhLwk
+	 NEie3zq9VGkaJbqVuC8Y6SWZ/VatK5QccNQpiTewztL6VCxxgrE3I39X0n5VXfdHtyTYC
+	 msUuSgOFrNl/pB0cAWQdv2YjvM0kCIZ1Cd3NWSdaUXosQmCPgTfcX1LIGCbYQaECttw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLsSboLk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDEE606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDEE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1E0606A32F;
+	Thu,  3 Dec 2026 09:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fBxQvL7a
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso4618589c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:36:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796290598; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RLhzGmLliOGW6c1Yi21D5mJWIv+MkbfBigiTNogQNn5RKEUt0bqW7WhiW5GxdyKE0+
-         ZUzws87CqPiRFE/SlUUfuVHgfdJaU6TeALwpxnezocPfdKo2cqetNflk0Zjw2uutSBT3
-         qJJDzzAkMgcJ3EEWxVehqpRGtvXfEjL45/nCeSj2DOoHBJT+gxs0UQRnKzDK2oSRczjE
-         d709BfXe6nzuBtALtK0RmAJLXxUDCz//ktZt5mLCXr0UHWgr73GKgoteM7P8DhMizLez
-         HZYCTXfDXWxsJxCml8XG75JmA1AdHlQpGZ13itpf9QZhFIh2DvAx03dps2HsiZuiighy
-         9etw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/HMWM03HLviqgWtxXd848u0XPRr4QRylqhvIL3tzeAU=;
-        fh=3TWnfukvq2WHhwDxNtmS3KhRzCVJiTWP427IzebJL18=;
-        b=mlaORu2QCDwwfA/HqUffo10QZJkg7nCApAm8XbX3HZ39Wv0b3VDH1Y1E5cFExCSUzz
-         65M94/RSoLuyBdOvltcWesLXt1Ln6ku7WdRdoDCIz5bA5VqYEO9+HF1jYNAk7zUyuE0t
-         vAHQP9WsFjzqshJs7xJknWDVJV4NfjjNDnlcBGBoXoyRq9SvLBeVsQdUCijm+eEjQCd4
-         14NM9XoTHZ7ZGczcSpveOvSUAv+dBqfyIW1399vrjM3jM5NRfllt8P8LbuRV+72hDNcQ
-         oFUUQVMORHXLioQCeBHXWkCLcuWvHIoTsjd/h4+IbfDz9oLrAIkK8eXOd+edKz+5Px5a
-         L1fQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796290598; x=1796895398; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/HMWM03HLviqgWtxXd848u0XPRr4QRylqhvIL3tzeAU=;
-        b=fBxQvL7aZxaDfIv+kJ/BjPC2p6gJReqK+SrFBSrQC+2F0z0P3T+F09mLVuo/VokdMa
-         M/XX1pOT5RUfOMqBmiK+yzU0syKVlxLZoI5L/R+S4UavulQmQuz31Mna6BMAdYwvuM61
-         Oi3cfAQILzVkWBbukyFkyHZgRXW//n4zI938FYorRs0v1dVIvzJpXR/D/R6/n9qYnbmS
-         2I/GzHrjsDs0Tb7VY8DJ/46X+UbHAaHEmKP/Qq73iM9unRCpRJ2FouSuRiNcxa8nyoRu
-         IGXj/r80n6+y87kr32+vT5h8tWbudmX9XpiABX9FqEdgxpXfc8rX0q1i0UC/zBkaziSt
-         bv2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796290598; x=1796895398;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/HMWM03HLviqgWtxXd848u0XPRr4QRylqhvIL3tzeAU=;
-        b=YiNZP1ZT9L6c20JJfjMRHXMDHhurk/UXB51goDxhLn3QxhPJVWAWX7sDIBrXaqyM3H
-         0Awu0F2lvQLH6Q6QcFiPtt1Oi37ADwFBH+c35zo8TfiktCNOlVYcwCzGtx8J2K2PVDZV
-         nsr0e+W/F8CfLQdLMyUGmDKerBd8UC2SIrxikyiPGLj559GOoVru7pONfxBE/F5wVZRy
-         90yyB+7jvU1zZxmJX6R/P8kJRh7SAZpnTLmzgzruYuaIDvPL/EGq7miiTc/Cg0GwcaGX
-         Lpx16IZpCVZW9NMe4aOZX5mROjbjLQhc936534+3Es/6E9RX+fFxYNs5kyDa7rZ3SKZM
-         bdNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZfDNY/9amt/1XCgftF3gQv8XEQNlP8nVKtn0B78VxvLG9sX4IXEgn7Zu8i4kR28Aqyr11cCmOkgjLDmw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//Gxra5UkBqnxuaUqcbpH3D6BeTZowdH7k3wZ9/w1y4jYThe21
-	/8bam5JU5uXtYHeSbN30vcupNGh3kMHCK5vsCSXfXeWvIbIqT0kHqzIEGxiCfLuS0/tbQMLOfii
-	0/b5dquOLZ4Va6ZoJhg/SYmWKtZ53roeBj/zG4nWT
-X-Gm-Gg: AZFdTZdUEriKcw6BpzFxz4S6snZfeiBXD2YvP5rOfseiUrf4/KksqYDgDB69JsWCwd5
-	d0GPuZrwlO4WWv81pE4jxiIgVmCzkfKtNZpQzlW0tMzB4Bf1oPEY85+TBouU5LJtLtEm8zueL9o
-	q90bBuwdJy2GF5KvpYIzBXcbkT/oKoa6IA/XmUwIosS8wktPwMIjOLwPuDJVkGIdSHHSl+dFJWB
-	1qz/0gJdNsTAA90Bp4j68IkiWcmcRr0BLEGV4yD5fvko1x/SR6jzK6B33Ulnmkovn7rt03yVxhz
-	MMnEHZpUm2TQN+i6xXHtpJ5wJCs1QUg+BlJqHGb+bBCyVr0DEFbnw2ePu/UfL42GAI1T9X2Lz4U
-	eWOikbQ5hCmRp0DZuZNPUOUgcQm52/KQnJq+ZmMqgcG2ABejpqpIIWDcHY75Q2aUx1A==
-X-Received: by 2002:a05:7022:7f01:b0:1b5:1a6c:af64 with SMTP id
- a92af1059eb24-1b5568c0fa1mr41351636c88.17.1796290596641; Thu, 03 Dec 2026
- 01:36:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLsSboLk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFA161F00893;
+	Thu,  3 Dec 2026 09:36:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290596;
+	bh=OHuITAZ5hXUc+tfXuc64tJpSxqWn+so86IVIJQ6uJ5U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fLsSboLk6hHOO9V1gn0fQR9B3BZHbaq04eWkJGuQW5MkwK1/yk6wW8OR+kk68Ga6j
+	 gO5QNcZEq10fgWfdwSr/6O4KmpC5ENWFLv4APaJU3bZK+W7172WVX+T24w/FhDi7+d
+	 wldZxPtUJg0XwjAr3cE2/Nn2qvBZvNOKast/qjf0h7IkFMHryyBAJmR5imjL0+Ngnw
+	 6XsyZ5vxn7QVAmumUBSQTzUsfcxyD5lB0YEMbPLm0dI8UxV9u3g1utg5ruBXgXd1hu
+	 dgrND3F/DVlT6cqxPXNPn4rqAI3guvMat/mlExmB0i1LYKeccK2jxkr6yHQExWuiNk
+	 MwqZbvBXf775Q==
+Message-ID: <f5095b89-b5cb-41d9-87d5-3102dd1d270b@kernel.org>
+Date: Thu, 3 Dec 2026 10:36:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,52 +51,208 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125033635.3990-1-evers_chen@163.com>
-In-Reply-To: <20261125033635.3990-1-evers_chen@163.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Thu, 3 Dec 2026 10:36:00 +0100
-X-Gm-Features: Aa3M54qovHatZoQka41gOKKaSUoYDnBbaCphxBe56tkNDAgYxB5ymkHTtGnmy_k
-Message-ID: <CAG_fn=VW8a9dwSp=TS=pZo+4r5OeYGPimrV80V1C0TNF=nOt9g@mail.gmail.com>
-Subject: Re: [PATCH] kcov: Defer PC canonicalization until tracing is enabled
-To: Xionggui Chen <evers_chen@163.com>
-Cc: Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, kasan-dev@googlegroups.com, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 1/5] media: v4l2-core: add new control type
+ V4L2_CTRL_TYPE_S8
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, kernel test robot <lkp@intel.com>
+References: <20261120-enc_roi_enable-v11-0-c00b95ea1b81@oss.qualcomm.com>
+ <20261120-enc_roi_enable-v11-1-c00b95ea1b81@oss.qualcomm.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261120-enc_roi_enable-v11-1-c00b95ea1b81@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 25, 2026 at 4:36=E2=80=AFAM Xionggui Chen <evers_chen@163.com> =
-wrote:
->
-> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
->
-> When CONFIG_KCOV_INSTRUMENT_ALL and CONFIG_RANDOMIZE_BASE are
-> enabled, __sanitizer_cov_trace_pc() may be called during early
-> boot before the kernel's virtual memory mappings are fully
-> initialized.
->
-> Currently, canonicalize_ip() is called before checking whether
-> KCOV tracing is enabled. On RISC-V, canonicalize_ip() calls
-> kaslr_offset(), which accesses kernel mapping information that
-> may not yet be accessible.
->
-> This causes an early boot load access fault even when KCOV
-> tracing is disabled.
->
-> Move canonicalize_ip() after check_kcov_mode() to avoid accessing
-> the KASLR offset when KCOV tracing is disabled.
->
-> The comparison tracing path already performs this check before
-> canonicalizing the instruction pointer.
->
-> The issue was reproduced on RISC-V with Linux 7.4-rc1 using
-> CONFIG_KCOV_INSTRUMENT_ALL=3Dy and CONFIG_RANDOMIZE_BASE=3Dy.
->
-> The fix was verified on QEMU and RISC-V hardware. KCOV PC
-> tracing collected 124 entries, and comparison tracing collected
-> 63 entries on the RISC-V hardware.
->
-> Fixes: ded97d2c2b2c ("kcov: support comparison operands collection")
-> Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
-Reviewed-by: Alexander Potapenko <glider@google.com>
+On 21/11/2026 00:45, Deepa Guthyappa Madivalara wrote:
+> Introduce V4L2_CTRL_TYPE_S8 (enum value 0x0103) as a new
+> control type for signed 8-bit values. Add necessary support in
+> v4l2_ext_control, v4l2_ctrl_ptr and handling in v4l2-ctrls-core,
+> v4l2-ctrls-api.
+> 
+> Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+
+This patch is fine, but you need to add another patch adding a test S8 array control
+to the vivid driver, just as was done for TYPE_U8. This ensures that we can do
+regression tests for controls of this type using vivid.
+
+Regards,
+
+	Hans
+
+> ---
+>  .../userspace-api/media/v4l/videodev2.h.rst.exceptions   |  1 +
+>  .../userspace-api/media/v4l/vidioc-g-ext-ctrls.rst       |  4 ++++
+>  .../userspace-api/media/v4l/vidioc-queryctrl.rst         |  6 ++++++
+>  drivers/media/v4l2-core/v4l2-ctrls-api.c                 |  1 +
+>  drivers/media/v4l2-core/v4l2-ctrls-core.c                | 16 ++++++++++++++++
+>  include/media/v4l2-ctrls.h                               |  2 ++
+>  include/uapi/linux/videodev2.h                           |  2 ++
+>  7 files changed, 32 insertions(+)
+> 
+> diff --git a/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions b/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
+> index 6182b4e2d2ee002c0d3562e1cc3bc2fd9c4286d6..b036ed3ec2f0744175cad1cbc4e73fe828e0c955 100644
+> --- a/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
+> +++ b/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
+> @@ -141,6 +141,7 @@ replace symbol V4L2_CTRL_TYPE_STRING :c:type:`V4L.v4l2_ctrl_type`
+>  replace symbol V4L2_CTRL_TYPE_U16 :c:type:`V4L.v4l2_ctrl_type`
+>  replace symbol V4L2_CTRL_TYPE_U32 :c:type:`V4L.v4l2_ctrl_type`
+>  replace symbol V4L2_CTRL_TYPE_U8 :c:type:`V4L.v4l2_ctrl_type`
+> +replace symbol V4L2_CTRL_TYPE_S8 :c:type:`V4L.v4l2_ctrl_type`
+>  replace symbol V4L2_CTRL_TYPE_MPEG2_SEQUENCE :c:type:`V4L.v4l2_ctrl_type`
+>  replace symbol V4L2_CTRL_TYPE_MPEG2_PICTURE :c:type:`V4L.v4l2_ctrl_type`
+>  replace symbol V4L2_CTRL_TYPE_MPEG2_QUANTISATION :c:type:`V4L.v4l2_ctrl_type`
+> diff --git a/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst b/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
+> index d78328152b7552f8f0d30a9e2f7c104bfd4b70d3..fe5f8992389c32d8f35f432229ef2f734002644e 100644
+> --- a/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
+> +++ b/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
+> @@ -188,6 +188,10 @@ still cause this situation.
+>        - ``p_u32``
+>        - A pointer to a matrix control of unsigned 32-bit values. Valid if
+>  	this control is of type ``V4L2_CTRL_TYPE_U32``.
+> +    * - __s8 *
+> +      - ``p_s8``
+> +      - A pointer to a matrix control of signed 8-bit values. Valid if
+> +	this control is of type ``V4L2_CTRL_TYPE_S8``.
+>      * - __s32 *
+>        - ``p_s32``
+>        - A pointer to a matrix control of signed 32-bit values. Valid if
+> diff --git a/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst b/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
+> index 82c8b52e771ce9301491b3f752e501a8fe7e2434..57e1652ae72e0324742142446acf32a16b94941c 100644
+> --- a/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
+> +++ b/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
+> @@ -425,6 +425,12 @@ See also the examples in :ref:`control`.
+>        - any
+>        - An unsigned 32-bit valued control ranging from minimum to maximum
+>  	inclusive. The step value indicates the increment between values.
+> +    * - ``V4L2_CTRL_TYPE_S8``
+> +      - any
+> +      - any
+> +      - any
+> +      - A signed 8-bit valued control ranging from minimum to maximum
+> +	inclusive. The step value indicates the increment between values.
+>      * - ``V4L2_CTRL_TYPE_MPEG2_QUANTISATION``
+>        - n/a
+>        - n/a
+> diff --git a/drivers/media/v4l2-core/v4l2-ctrls-api.c b/drivers/media/v4l2-core/v4l2-ctrls-api.c
+> index 93d8d4012d0f4fef004e417d0aee2ae44b1b30bd..7d41cfd7378baaa929d4da0266c45f731bb54285 100644
+> --- a/drivers/media/v4l2-core/v4l2-ctrls-api.c
+> +++ b/drivers/media/v4l2-core/v4l2-ctrls-api.c
+> @@ -980,6 +980,7 @@ int __v4l2_ctrl_modify_range(struct v4l2_ctrl *ctrl,
+>  	case V4L2_CTRL_TYPE_U8:
+>  	case V4L2_CTRL_TYPE_U16:
+>  	case V4L2_CTRL_TYPE_U32:
+> +	case V4L2_CTRL_TYPE_S8:
+>  		if (ctrl->is_array)
+>  			return -EINVAL;
+>  		ret = check_range(ctrl->type, min, max, step, def);
+> diff --git a/drivers/media/v4l2-core/v4l2-ctrls-core.c b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+> index 6e751a043a210618fd7829df16e99e535e9f45cc..a34eb2a21abafe7b0f1e9509939edb9fbedf8030 100644
+> --- a/drivers/media/v4l2-core/v4l2-ctrls-core.c
+> +++ b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+> @@ -297,6 +297,9 @@ static void __v4l2_ctrl_type_op_init(const struct v4l2_ctrl *ctrl, u32 from_idx,
+>  			memset(ptr.p_u32 + from_idx, 0, elems * sizeof(u32));
+>  		}
+>  		break;
+> +	case V4L2_CTRL_TYPE_S8:
+> +		memset(ptr.p_s8 + from_idx, (u8)value, elems);
+> +		break;
+>  	default:
+>  		for (i = from_idx; i < tot_elems; i++) {
+>  			switch (which) {
+> @@ -377,6 +380,9 @@ void v4l2_ctrl_type_op_log(const struct v4l2_ctrl *ctrl)
+>  	case V4L2_CTRL_TYPE_U32:
+>  		pr_cont("%u", (unsigned)*ptr.p_u32);
+>  		break;
+> +	case V4L2_CTRL_TYPE_S8:
+> +		pr_cont("%d", *ptr.p_s8);
+> +		break;
+>  	case V4L2_CTRL_TYPE_AREA:
+>  		pr_cont("%ux%u", ptr.p_area->width, ptr.p_area->height);
+>  		break;
+> @@ -1474,6 +1480,8 @@ static int std_validate_elem(const struct v4l2_ctrl *ctrl, u32 idx,
+>  		return ROUND_TO_RANGE(ptr.p_u16[idx], u16, ctrl);
+>  	case V4L2_CTRL_TYPE_U32:
+>  		return ROUND_TO_RANGE(ptr.p_u32[idx], u32, ctrl);
+> +	case V4L2_CTRL_TYPE_S8:
+> +		return ROUND_TO_RANGE(ptr.p_s8[idx], u8, ctrl);
+>  
+>  	case V4L2_CTRL_TYPE_BOOLEAN:
+>  		ptr.p_s32[idx] = !!ptr.p_s32[idx];
+> @@ -1533,6 +1541,10 @@ int v4l2_ctrl_type_op_validate(const struct v4l2_ctrl *ctrl,
+>  		if (ctrl->maximum == 0xffffffff && ctrl->minimum == 0 && ctrl->step == 1)
+>  			return 0;
+>  		break;
+> +	case V4L2_CTRL_TYPE_S8:
+> +		if (ctrl->maximum == S8_MAX && ctrl->minimum == S8_MIN && ctrl->step == 1)
+> +			return 0;
+> +		break;
+>  
+>  	case V4L2_CTRL_TYPE_BUTTON:
+>  	case V4L2_CTRL_TYPE_CTRL_CLASS:
+> @@ -1764,6 +1776,7 @@ int check_range(enum v4l2_ctrl_type type,
+>  	case V4L2_CTRL_TYPE_U32:
+>  	case V4L2_CTRL_TYPE_INTEGER:
+>  	case V4L2_CTRL_TYPE_INTEGER64:
+> +	case V4L2_CTRL_TYPE_S8:
+>  		if (step == 0 || min > max || def < min || def > max)
+>  			return -ERANGE;
+>  		return 0;
+> @@ -2069,6 +2082,9 @@ static struct v4l2_ctrl *v4l2_ctrl_new(struct v4l2_ctrl_handler *hdl,
+>  	case V4L2_CTRL_TYPE_U32:
+>  		elem_size = sizeof(u32);
+>  		break;
+> +	case V4L2_CTRL_TYPE_S8:
+> +		elem_size = sizeof(s8);
+> +		break;
+>  	case V4L2_CTRL_TYPE_MPEG2_SEQUENCE:
+>  		elem_size = sizeof(struct v4l2_ctrl_mpeg2_sequence);
+>  		break;
+> diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
+> index cec9217d97ac698cd447574f5d079dd913a9ef6f..cbda866197d894657b571ee5d57b4956818b7ee0 100644
+> --- a/include/media/v4l2-ctrls.h
+> +++ b/include/media/v4l2-ctrls.h
+> @@ -30,6 +30,7 @@ struct video_device;
+>   * @p_s32:			Pointer to a 32-bit signed value.
+>   * @p_s64:			Pointer to a 64-bit signed value.
+>   * @p_u8:			Pointer to a 8-bit unsigned value.
+> + * @p_s8:			Pointer to a 8-bit signed value.
+>   * @p_u16:			Pointer to a 16-bit unsigned value.
+>   * @p_u32:			Pointer to a 32-bit unsigned value.
+>   * @p_char:			Pointer to a string.
+> @@ -61,6 +62,7 @@ struct video_device;
+>   * @p_const:			Pointer to a constant compound value.
+>   */
+>  union v4l2_ctrl_ptr {
+> +	s8 *p_s8;
+>  	s32 *p_s32;
+>  	s64 *p_s64;
+>  	u8 *p_u8;
+> diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
+> index 5373dba640fae3d19247ab1c74ba336e05dc0fe0..ac588d0093df9cc35c11d0b9d41d052d5e800925 100644
+> --- a/include/uapi/linux/videodev2.h
+> +++ b/include/uapi/linux/videodev2.h
+> @@ -1884,6 +1884,7 @@ struct v4l2_ext_control {
+>  		__s64 value64;
+>  		char __user *string;
+>  		__u8 __user *p_u8;
+> +		__s8 __user *p_s8;
+>  		__u16 __user *p_u16;
+>  		__u32 __user *p_u32;
+>  		__s32 __user *p_s32;
+> @@ -1961,6 +1962,7 @@ enum v4l2_ctrl_type {
+>  	V4L2_CTRL_TYPE_U8	     = 0x0100,
+>  	V4L2_CTRL_TYPE_U16	     = 0x0101,
+>  	V4L2_CTRL_TYPE_U32	     = 0x0102,
+> +	V4L2_CTRL_TYPE_S8	     = 0x0103,
+>  	V4L2_CTRL_TYPE_AREA          = 0x0106,
+>  	V4L2_CTRL_TYPE_RECT	     = 0x0107,
+>  
+> 
+
