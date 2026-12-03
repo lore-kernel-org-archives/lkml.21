@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324434;
-	b=R8sKprSb1pIkEkx3XSu1wFwxDNku/5mwQpgVOqDH1XeDxd7BJnrFZQuj3qneDCOcoNJg
-	 giBNj+RnYhvGsk1DevRBD4uUXNPpQEKq7mHcGzkAiLSDxjth9TvAxA9BxcJuZT+mWWz0i
-	 ViKKmrU3xQAE3tDcU12o/LtKt/VLEoPEY+9HBdL/c5ZNmjPo7PfRH8FRAjF5/WMKYFbQD
-	 ncdKyH6jIRYiZFFiRzxxdsZz4WQzCCygiC67z/vbDBg9AAc0F0X4MxsvDj/U1k2EkTqI8
-	 HQpb7ymcRhKdLxmDA22iHMfgwh0bYR2hpVacCgbaalZnV/U/3bk8qLKfM8pmdc8QEig==
+	t=1796324435;
+	b=lxAja2h5ta3CDncsz1Zn0u8kd4lfcwJj9z/sWngmiLtz1BXFKAgrbNJRNFECQIqihYy/
+	 V9BrPxMmaMGtEtX2Ym4rlDRV/rmmUVnSm3zWw7AXm2ie49TPZb3aQojF8u1ZVks+heHAg
+	 +uZwLXRsCsd42A5YRwo5ZGkZTmDV1q1U0O+0KGsqHa3eqwvZGS9kjKNy3eV502lgRmBbV
+	 KvMcNAfgn3UyS4D1Q8cWhJlrKhj/xBA8IEnUiruljvVPU1H5lrXnGe6AU6wfvaCMnpGbp
+	 fO5N1D/oXgsaq7joZQIMkZSYe9DFojGWIFcmVlEnoq/GhpAtsPUd37iG3ml0et4Cdcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=1DVpIcAxfkpANDpijMu69GpW+YLqrs8GmPc6GGLPJQs=;
-	b=xYLtFI+mVVfXpfWlkc62XcPS2/nST7w+Pl/v5NvPyMuheZoQm7SGzuzfuXUTvHtRf83K
-	 7G7lkimyOg+yL0bVpUQ5d1ET+XpZFLs4FR2PwAe1pyVPumy0fJaELQBJEBDrhJyI/Fd9Y
-	 0clNaSDdPC8snyvcBnKZKWpdVda8NmsEeoFt8vCZAk0qebQ+tKW6H9tqmm0EUm+xSQmYM
-	 PNI7xE0c0xoEqzlUr10tqp0Fp8mp3MWQDxB/WRXzKyuKTGvBHQqf50SbQtz44ObHtpOgH
-	 bJapBk96hWSRBJEMv/AdAZjyG6oprHUQ7qSEsRToUnGzK4bd6ouv5htqpDzc+/qAtMA==
+	bh=BW2HY2wvKkggvyHiWJIS42shvsk3JH1/xmN+7+EXFxs=;
+	b=H1fabWCNA2EVgZoASYSC9KUC5HeiArOhyQ5GeLE14/A3qj4ICk2aaAUDGz0CikItnm0c
+	 mRthyKuqvhm/isBctw16NI+dBRljn1QWsh82Z1339S+1fC28tgRmhiJxsdYeT0JyPjYmM
+	 CHbS0fp549VEPTUveHMrBWlIpRfxA/E3I0Ng4WOLfSqUUpjULotaPJrvI6f4ZQwdCVMJR
+	 kMTBII3/3tTzjznmFWPeQhydWrji29FCmjbYJOSTwVYy10+MsvrTEbk05+IJmnZF79z39
+	 IUH40ahskuSq5nWoVn4OYNQ/igr4kzkIMI/sztYyphd4tGnxrIU2/RgbwmrP58FQ5fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KSijA10s;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oH0aVcUR;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AEE60A5BD7
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AEE60A5BD7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDD560A2636
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CDD560A2636
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KSijA10s
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb8da397aaso1256085e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oH0aVcUR
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb64c99bb8so921265e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324432; x=1796929232; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796324433; x=1796929233; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1DVpIcAxfkpANDpijMu69GpW+YLqrs8GmPc6GGLPJQs=;
-        b=KSijA10sTadDlMHZEYdTuArehu7MxXvwHVNpyMne3+JasE4mDdBDZVr9CnwNcd0iyM
-         8A8seKasOdwRbJbY7Ue0owfOcxVollybLyKiE43SjIe+J7dF9Yn0O2PVCHi1SGKhn/YE
-         JSOt0nNtvY1cfhgE3wPXATfEW43HRxtXZr78D6x5H8QzqTTxSMkCo9lm2uu/5mD62Kqx
-         cNKo8j6U9Y1ZbGAZDnJg/c4v2SqGtPNgAz4wDgwviDKJ9Pd1QrbfNfRxxSUqjTAZ1cfK
-         TMABiWeTk0TMrqICN0B2wgiRLbkMViUFFdMCjade/LcfLuJwm2qBlJmkSwHNBQYSvU1N
-         joaA==
+        bh=BW2HY2wvKkggvyHiWJIS42shvsk3JH1/xmN+7+EXFxs=;
+        b=oH0aVcURqUrMIgir6b6UfKqsFwzDR1c0dQI4e3y9pS1wC3fOFE9ue3K09LMYdCb6Iz
+         6P0j4J2emnvH8Gs+oqj9Keb+AdA4w+PDIYZiOTwil7Ybg+MntBIAZ75NvCxr+M2kOlku
+         2ko0XPhARSMuaOJCthRtRkwvYpZKR5oOpOSpupIDQn5Nr3aD7CjRudlCh0C0hW0NY6u+
+         VRCYwit5DAL33IafmAfmZ+ohms6OqYSpWYZjrcVj66rrvU5aguqw9+bz9eufYCAZpqP4
+         Qs0zqDcGeQ5eTTa8DTDn8Hmgseiphv83EmNJmIAyPkHJHyxs1NTqqB08IveN9HDpAbro
+         8OLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324432; x=1796929232;
+        d=1e100.net; s=20260707; t=1796324433; x=1796929233;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1DVpIcAxfkpANDpijMu69GpW+YLqrs8GmPc6GGLPJQs=;
-        b=0qZMRY0eLuFF/HRwE8Rk3gFR4hX5fH0M5Qufe+b4+wtNacxOIrXMs+aqSnvabO+bz4
-         g7w6srFkdl9BrlkoI5Aj1FzyBuOu093cJbrmHy2V1qHHGpbfvutM4cnJgH2+1NO9kTZo
-         m+fPlBqNU0t7tbSoGyrjOGSLeQ69o39iKy4vD4IDmYyzjX406CiTatOGYqyqPao58ocG
-         Dj1GuAKEjKS0YihI242psFIoOsuHS+dRXV4IAe/qr4F88SlNV8UaNqVcQS1+xIHulqod
-         WGTuMvIQ+fvJ8HF2tnU4SVOW5YUyAhSg0bBk9f/5Sc+O4jj+WtN9gxfT5B+hkolRA6bT
-         6ufA==
-X-Forwarded-Encrypted: i=1; AL+hErEnFX+AKEwcNwQIylMw3qhbHbDim3b5BdrtfNR5r3sTUHWrypCBxVtyA9vWMGvhwPPqbdK/+zjCPY5vV8A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9oaIbM478bLbWaiB+DJkVMg5Cwiiw7AJQwwrKowKRKnK0MZFtD
-	80dzlf3uPL7Am4kvGC4p6za8/pFqEwWtQs5z/s8rTZ9Obl7isJVrAef4FGt2wj+SfEjJUqMJWXz
-	xzZ/aeGCRQjhqlisoX/2Tlg==
-X-Received: from wmg16.prod.google.com ([2002:a05:600c:22d0:b0:4ae:2747:b6c5])
+        bh=BW2HY2wvKkggvyHiWJIS42shvsk3JH1/xmN+7+EXFxs=;
+        b=phycByItm8pZaVNkYv17f3kdpVS78R77HT92oF7IamC/1CdBleDJx8uo0u4yVsU8eI
+         TxR02fkrCAsisHfn9pBcUfuItcKklqBzfhc/i7cIsrdUbyOSmdYPVu+zUm3uHMWOeOZG
+         gMjdRxTtJu4i3v87PlAO+i7s/uFkfpGIuum1+gd/U+j89BhwNr2wAFV71cO/ga4dLnjv
+         /EuQj31bvsEf6QAxJE/xd9J8c+uFKrQPrwMuhLJHPCdTtnM7EcgVkJFOekAZZt8FmwBD
+         bWETnEcgjCVHVgCUU3VcZplkvNlT8tHQCOK1nkh2l3bdiNAQTR0rmP2LksDX0TIrK+Yg
+         1JcA==
+X-Forwarded-Encrypted: i=1; AL+hErHXFlBzAOGIN16H+nhfRU/EyNdX0kj/bS5fWit3qXHmeaTD/VSVBFFfwGXhJQ1yrViYhF7eU21JB3Uhl7o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rRv1tlyYix6YzuisikmiW9CLqOE0azfLXvSjZsNO9Yuzt//YB
+	wJwz7Zl7tA1oHlBFbrjv136kAeqox869OTVxEXoIIDDL+hpDapKUH6KCIn3dIGpxP5QTuNwUO6g
+	FtbdV5v0xRCrI5EeYurIOUQ==
+X-Received: from wmpe33.prod.google.com ([2002:a05:600c:4ba1:b0:4b6:b851:c655])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8b31:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bbe1972225mr54461055e9.6.1796324432081;
- Thu, 03 Dec 2026 11:00:32 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:00:04 +0000
+ 2002:a05:600d:a:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bbaa4fc151mr483968275e9.1.1796324433212;
+ Thu, 03 Dec 2026 11:00:33 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:00:05 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-17-vdonnefort@google.com>
-Subject: [PATCH v10 16/19] tracing/remotes: Add poll_ms tracefs file
+Message-ID: <20261203190007.2431041-18-vdonnefort@google.com>
+Subject: [PATCH v10 17/19] tracing/remotes: Add trace_remote cmdline options
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -90,76 +90,192 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a tracefs file to configure the trace remote polling period. Keep
-the default value to 100ms.
+Following the same format as trace_instance, add a cmdline to configure
+a trace remote on registration:
+
+  trace_remote=<remote>^<opt1>^<opt2>,<evt1>,<evt2>
+
+Enabling events automatically turns on tracing.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/trace/trace_remote.c | 44 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ kernel/trace/trace_remote.c | 145 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
 
 diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-index a317a417207d..7a79e43dcd46 100644
+index 7a79e43dcd46..70415ecf45b7 100644
 --- a/kernel/trace/trace_remote.c
 +++ b/kernel/trace/trace_remote.c
-@@ -1137,6 +1137,46 @@ static int dump_on_panic_show(struct seq_file *s, void *unused)
- }
- DEFINE_TRACE_REMOTE_ATTRIBUTE(dump_on_panic);
+@@ -14,6 +14,8 @@
+ #include <linux/trace_seq.h>
+ #include <linux/types.h>
  
-+static ssize_t poll_ms_write(struct file *filp, const char __user *ubuf, size_t cnt, loff_t *ppos)
++#include <asm/setup.h>
++
+ #include "trace.h"
+ 
+ #define TRACEFS_DIR		"remotes"
+@@ -1177,6 +1179,136 @@ static int poll_ms_show(struct seq_file *s, void *unused)
+ }
+ DEFINE_TRACE_REMOTE_ATTRIBUTE(poll_ms);
+ 
++static char trace_remote_cmdline[COMMAND_LINE_SIZE];
++
++static int __init set_trace_remote_cmdline(char *str)
 +{
-+	struct seq_file *seq = filp->private_data;
-+	struct trace_remote *remote = seq->private;
-+	unsigned int val;
++	trace_append_boot_param(trace_remote_cmdline, str, '\t', COMMAND_LINE_SIZE);
++	return 1;
++}
++__setup("trace_remote=", set_trace_remote_cmdline);
++
++static bool trace_remote_apply_cmdline_opts(struct trace_remote *remote, char *cmdline)
++{
++	bool dmesg_on = false;
++	char *opt;
++
++	while ((opt = strsep(&cmdline, "^"))) {
++		if (!*opt)
++			continue;
++
++		if (!strcmp(opt, "dump_on_panic")) {
++			WRITE_ONCE(remote->panic_on, true);
++		} else if (!strcmp(opt, "dmesg")) {
++			dmesg_on = true;
++		} else if (!strncmp(opt, "buf_size=", 9)) {
++			unsigned long long size;
++			char *end;
++
++			size = memparse(opt + 9, &end);
++			if (!*end && size && size < ULONG_MAX)
++				WRITE_ONCE(remote->trace_buffer_size, size);
++			else
++				pr_warn("Invalid trace remote buffer size '%s'\n", opt);
++		} else if (!strncmp(opt, "poll=", 5)) {
++			unsigned int poll_ms;
++
++			if (!kstrtouint(opt + 5, 10, &poll_ms) && poll_ms)
++				WRITE_ONCE(remote->poll_ms, poll_ms);
++			else
++				pr_warn("Invalid trace remote poll '%s'\n", opt);
++		} else {
++			pr_warn("Unknown trace remote option '%s'\n", opt);
++		}
++	}
++
++	return dmesg_on;
++}
++
++static struct remote_event *
++trace_remote_find_event_by_name(struct trace_remote *remote, const char *name);
++
++static int
++trace_remote_enable_event(struct trace_remote *remote, struct remote_event *evt, bool enable);
++
++static bool trace_remote_apply_cmdline_events(struct trace_remote *remote, char *cmdline)
++{
++	bool tracing_on = false;
++	char *token;
++
++	while ((token = strsep(&cmdline, ","))) {
++		struct remote_event *evt;
++		int ret;
++
++		if (!*token)
++			continue;
++
++		evt = trace_remote_find_event_by_name(remote, token);
++		if (!evt) {
++			pr_warn("trace remote event '%s' not found\n", token);
++			continue;
++		}
++
++		ret = trace_remote_enable_event(remote, evt, true);
++		if (ret)
++			pr_warn("Failed to enable trace remote event '%s' (%d)\n", token, ret);
++		else
++			tracing_on = true;
++	}
++
++	return tracing_on;
++}
++
++static void trace_remote_apply_cmdline(const char *name, struct trace_remote *remote)
++{
++	char *cmdline, *curr, *next;
++	char *events_cmdline = NULL;
++	char *opts_cmdline = NULL;
++	bool tracing_on = false;
++	bool dmesg_on = false;
 +	int ret;
 +
-+	ret = kstrtouint_from_user(ubuf, cnt, 10, &val);
-+	if (ret)
-+		return ret;
++	if (!trace_remote_cmdline[0])
++		return;
 +
-+	if (!val)
-+		return -EINVAL;
++	cmdline = kstrdup(trace_remote_cmdline, GFP_KERNEL);
++	if (!cmdline)
++		return;
 +
 +	guard(mutex)(&remote->lock);
 +
-+	if (val == remote->poll_ms)
-+		return cnt;
++	next = cmdline;
++	while ((curr = strsep(&next, "\t"))) {
++		char *token = strsep(&curr, ",");
++		char *rname = strsep(&token, "^");
 +
-+	if (remote->poll_cnt)
-+		cancel_delayed_work_sync(&remote->poll_work);
++		if (strcmp(rname, name))
++			continue;
 +
-+	WRITE_ONCE(remote->poll_ms, val);
++		opts_cmdline = token;
++		events_cmdline = curr;
 +
-+	if (remote->poll_cnt)
-+		schedule_delayed_work(&remote->poll_work, msecs_to_jiffies(val));
++		if (opts_cmdline)
++			dmesg_on |= trace_remote_apply_cmdline_opts(remote, opts_cmdline);
++		if (events_cmdline)
++			tracing_on |= trace_remote_apply_cmdline_events(remote, events_cmdline);
++	}
 +
-+	return cnt;
++	if (dmesg_on) {
++		ret = trace_remote_enable_dmesg(remote, true);
++		if (ret)
++			pr_warn("Failed to enable trace remote dmesg (%d)\n", ret);
++	}
++
++	if (tracing_on) {
++		ret = trace_remote_enable_tracing(remote);
++		if (ret)
++			pr_warn("Failed to enable trace remote tracing (%d)\n", ret);
++	}
++
++	kfree(cmdline);
 +}
-+
-+static int poll_ms_show(struct seq_file *s, void *unused)
-+{
-+	struct trace_remote *remote = s->private;
-+
-+	seq_printf(s, "%u\n", READ_ONCE(remote->poll_ms));
-+
-+	return 0;
-+}
-+DEFINE_TRACE_REMOTE_ATTRIBUTE(poll_ms);
 +
  static int trace_remote_init_tracefs(const char *name, struct trace_remote *remote)
  {
  	struct dentry *remote_d, *percpu_d, *d;
-@@ -1169,6 +1209,10 @@ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remo
- 	if (!d)
- 		goto err;
+@@ -1353,6 +1485,7 @@ int trace_remote_register(const char *name, struct trace_remote_callbacks *cbs,
+ 	}
  
-+	d = trace_create_file("poll_ms", TRACEFS_MODE_WRITE, remote_d, remote, &poll_ms_fops);
-+	if (!d)
-+		goto err;
+ 	list_add(&remote->node, &trace_remotes);
++	trace_remote_apply_cmdline(name, remote);
+ 	retain_and_null_ptr(remote);
+ 
+ 	return 0;
+@@ -1840,3 +1973,15 @@ static struct remote_event *trace_remote_find_event(struct trace_remote *remote,
+ 	return bsearch((const void *)(unsigned long)id, remote->events, remote->nr_events,
+ 		       sizeof(*remote->events), __cmp_events);
+ }
 +
- 	d = trace_create_file("buffer_size_kb", TRACEFS_MODE_WRITE, remote_d, remote,
- 			      &buffer_size_kb_fops);
- 	if (!d)
++static struct remote_event *
++trace_remote_find_event_by_name(struct trace_remote *remote, const char *name)
++{
++	int i;
++
++	for (i = 0; i < remote->nr_events; i++) {
++		if (!strcmp(remote->events[i].name, name))
++			return &remote->events[i];
++	}
++	return NULL;
++}
 -- 
 2.56.1.915.g69d5ec7298-goog
 
