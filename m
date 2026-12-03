@@ -1,83 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316538;
-	b=wYYekWnxbjsegld+0dzYzCwKTGVbNA31qB27spShSjAajZhZwPoKE8VpVYJrFxMLLzLW
-	 nFY72LYGJAaXcGYAffTTfLRXtFQBm0h/ifKCbhNQMZxF+pEJC7GeoOZWKrUXnpnu6UZGA
-	 2ehR9yxbOEOzGBdxx8mC78h/fec64xODhvVtKk1yjeNCC9zVm1DmUUeqcIIS3JZ8ixr0G
-	 sQVTxkieZ2i3xgON3xgvsXceF+XWgqiXt5Po7PHuXVWlN/MVhvc2HHiaKYiT/7HxrM7qR
-	 j2ek03ervDguTvkZOcq9RL100Nq9UlpF002iR8LTbV62RgZH59iyvbWm79RFzL4igFw==
+	t=1796316569;
+	b=M2n7ev8JVy2RyMylpblrw3tbGedSkeH5s0W1uLJguMLlDW/xixLDgSwdNs3aqXWQwqY+
+	 mLbYdyXqWvBxEw5P4ovS43/rUsQ9LcEiw7afzBVod20qMWd6G2zMYDAj/UT+QgWVmL6Gm
+	 sj5H4HzVpyReWrXlP2vJhWXlqfPQtfaXd5jHGq7aZmjnqXSk8jWKmAk1RllV9C4aiwtrx
+	 nCXVxFvQPSZs+rYIu2O1ySXlcuD6wQc/e5ia8PzUW4ZQYpYF+4w2lbLqeWVLg43oQ0/oc
+	 uLEDzjp83nO2Tq2xRlzxK2IG8jpUs9YpEqyDIDyEwcq9fS3ZXOrLzylSOgHkbOiZRFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316538;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WgUwCP9GYujQVDrlY4UilkO5rgl0q1WN3e2Q19Py4bI=;
-	b=g7qDNgsvvgf2gvjuh/RQGSUQ3A9tPiJzGsrhS+NjLAdPg1lGC1P2dCk+JiuJ3HhFDY7m
-	 P/YU4YUI4hoxIZybplAg34PaqwWdjAcNTdLhhMU7MuJmxrMSyc7cpcbshb7+2l9s2GAuy
-	 AbpFbDIEGGJD649i7715OXNfXXco2lDR/iQex4Jj9gr/zJm6GcpFsFRBHROfFPdefwZl1
-	 ErWwRutPzhzjulKf4dpbJXu+zV/SdWe7LGr+fp/PnWZf6L/U2N7/W+OCYBv+bnsc0LfkY
-	 8c3kyNwUcPgs9CiJRc34mMZ3IJAPftZmLdRSCRwWQQK1c6YrHvaQ/Yb8lm7Pith1RrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316569;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
+	b=eqqX3TsR05gdCANxXtivzJhPL7/ZTpIa03fMLRPFWqiqvNbSt4XSXS5TvRFixHAhuu02
+	 vRhhQbTtdbqMqS65QwX+QzgBHVcU4Se4SjxbOehGN/z/HGHbDCrMm3fL6/wvf+BVokOHV
+	 7lCBrkhPQ5fasYHvDpQGdY2zp7X+wjELNSpwg/0I1ECV7aVkfiIyiHjlOtUTAqNmVO9Vn
+	 sUtZiJo0n+qbhB5mXk2UFAl5e6s0uKRHUlWzUgQrKMQEXeUN7tD94Rqp7PMBSn3NQtLhJ
+	 xjVPCC6vFQ0H+p6GpBmaShTvacpD4tGW/sxj1z76MBZm415ZX/M9AiGxfyAu2BhPf2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=a4wX15UF;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=JJW04djb;
-	arc=none smtp.remote-ip=125.209.209.46
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ILWSQgv9;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB969606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB969606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9BE606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F9BE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=a4wX15UF;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=JJW04djb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316536;
-	bh=yTLzh+gZl4RMucS0Jgp7GBmREMDdUxJGxjO8hMlOYUg=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=a4wX15UFj8xkQw1fufLX9Uz+bmudoRBhn4WlgKbsCowykPeUtosWG4N8wlSgo99O/
-	 MBt9s0nfYSMzySYPqSwZl7XHXGQVvlX9OtEcj9BY139SEP43IxaYIc8YYnAGFnMITp
-	 95YdPwneKTn4n/2GIwG6dGQ2d+NyPREtOLzE5rDKVcs7s40RF5jTPRAbXkys08Uo4z
-	 K/igOWnif6JxhJS+cVnPRRNNQ9+kTyZzwtf4VALEsUXSBjTuqqGETzhLFEF23pRe0r
-	 1u9WbAT17lrGhMqKiERMkZtm2Ki7QAnp+CTcC8X8XUTMupCw+N0NIwwJuQJA0mbKdw
-	 5IT08xd3lDb3w==
-Received: from kr1-hmac-real-7 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id s0nh8EqxR+yqTRicbkcVEA
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:48:56 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316536; bh=yTLzh+gZl4RMucS0Jgp7GBmREMDdUxJGxjO8hMlOYUg=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=JJW04djbob82+elxRhS4fEbdO///gij+XvfYDhy2jtDupmtdNKCqpu2Df9veCoUfH
-	 O3aa/qA2sY0JBYI5v2RUsbPqEw9sf57odtKmmD8h7ix3PGhgIPbdy4qfnwmlALQkfP
-	 V0c5pZdlit3IRMjPSK0ByS60uK8O5B4SYEANerXHYqfrvG0oP/TD7GJOrGRUzhVvKz
-	 zd6CmE7P0xIGeOjzI5vtNpPKOC8SiXEyTItXsNMuOAFwX/NZHAb61gTzqpOzhwh0cH
-	 wCUSWCXw8F/Zz9F9lV+HxhzI4kZGK/glMR20TTFy2uwIMBbs6+oH2bRxKmYMOpvJBK
-	 wth60U09DBSJA==
-X-Session-ID: pXHP0yJlTyCVTB-kk+fNzA
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IZb/KoMlFqJZ+Hm9Kqud+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id pXHP0yJlTyCVTB-kk+fNzA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:48:55 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hfsplus: validate attribute key name length
-Date: Fri,  4 Dec 2026 01:48:55 +0900
-Message-ID: <179619831256.1663618.16544869010167759924@skku.edu>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ILWSQgv9
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c84abcb549so54238f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:49:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796316567; x=1796921367; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
+        b=ILWSQgv9W9At1CfVyB8p4UsiSqCHWbxn77UUYQZttYr6UcggakgsTJQbCVZGVTRLNe
+         Hbum4wJYcSC2WWjy8c8Iv8c0ye2puCNckpxlq4t2lLvX8n6eQ+bSSKr8VV0DIheV7AYm
+         StbfTlgzdS6w3I2PSlNzmEB8c24NZLk3XLpT5AFkdsTL/Dx0PwSUNjvNtpc8UvLGdBSe
+         JJpdg2C2QcfaGW8DWoC4V2GHHp7n3rFlMZhJcah4C+QIPtGEOQBGE2Ir9kV+inAanuXv
+         1HHx/ayAwhRMQn0hPFowutXPVhOlUXw8KKJDQH7DHgUdPk4AtfmGHjcSdsQLiqFR/YLG
+         3WRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316567; x=1796921367;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
+        b=WrxCH8dL9US9Q32LnfqlmdZMsxubQ6FZ25eZcvJMrOrPfv4chvqy/xY2bJiJjV30BN
+         7TKqsVEbxAP4GTaz9tkkXdvhZv37ifd2cPtrYY4ZTnu4qY7h5QGlm8YDSEOsYprJuN3m
+         IHbPd4hNNzVpcnSLHpUbqPmH6pUhvxR8xSFrxrb4ncd62W5GEF1TqJjOxus9dNasSWyH
+         fVrU+3BugClyWRMG0PplfxLhkGwRTSGkop5Cyw3Ukhrtz8iBq1AOFyV3zwEvi4XR2Oiu
+         kttQYU6Y0phuYLyl6DvmQiK9IJzPgrGr2/e0dsTI1llzTVlJlIZWCOluJMRQgVElGu8n
+         /MFA==
+X-Forwarded-Encrypted: i=1; AL+hErH0XBvyhJcGS2lbNJefH51Q6IAURUI+Qv6upSw2bDI4uxNEpFcraUP6f1Rt7OBnAhVg85s1GgBcYnki0CA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RRj5lGzanz8ztJ3eyQ9o/5WLRVYxE1WT4H5TNew6Mia/ePwOw
+	mwte5i3AAE5GHSd+qGcUX9Pw/Wm4fCYRusVF/vvvTBygbRwdeT7yejk0Rjw3DVScR/c=
+X-Gm-Gg: AZFdTZfWo8hhMJn/95LMVuEBRo0ejiKyQpbtCJWOvJlZEVhbPAYr6ct7zZGOvYWYVFH
+	DTuvRkzwXBj5QO7TomloNCqkXV117VM1VXxlvp7S55Zgyt/GdG2SWoqZP4sXssnwMXWLTuucTOM
+	bKlCGelZdy8WH9XrChi7wOhJZYO1j2UXrm4shJwylrg6Co+2aDNlq1tuQYiPy57O7mJ4Ig+Srvq
+	RXOr6z+rdQtOYVIah1zbQFuomDO5X0UWikRRncUCUz72hDX/SPBLIkWGvc0S2dOFG/WZlpKFjAz
+	2AwxeRGLb4x6A4qN9aRAx6yhSfD8mnr2+2q+oSpaBUJDIpajOXxkNXKuSxjUfPKzYilyFghEP6v
+	yzybUish4u3KCe1w1tmJLoQ++NHx/1oueU/6QpHuTmRey5u1hoe8xCaX4K9iBoGCHE9H6tX8j5n
+	Cqg88k4/nWwv1UZpJPN2raKKG+lTuEQGhN5M6ERpvj3XhpbaC2zbf+5G+phBo1mDTFQbDiQ1JWP
+	q8I6Qr1AjW9stugzJfdqkBATGToSLvldkkEKL9BVyPRj660YdF71e2JHMUk9IQOBGnMt433Df1T
+	oa1ovKedmpr2R27MQZmFriVBGOx19YGMWlN5Kckr
+X-Received: by 2002:a5d:5f08:0:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4abf5b0a8fcmr77712220f8f.4.1796316567557;
+        Thu, 03 Dec 2026 08:49:27 -0800 (PST)
+Received: from [192.168.0.167] ([109.76.79.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm152956f8f.53.2026.12.03.08.49.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 08:49:26 -0800 (PST)
+Message-ID: <05a5ab30-ea60-4bcc-a8db-0a2b2b380a96@linaro.org>
+Date: Thu, 3 Dec 2026 16:49:25 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,70 +90,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] media: qcom: camss: Add Glymur-specific resources
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Suresh Vankadara <svankada@qti.qualcomm.com>,
+ Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+ Jesse Casco <jesse.casco@gmail.com>
+References: <20261203-glymur_camss-v5-0-960a6030ca6b@oss.qualcomm.com>
+ <20261203-glymur_camss-v5-2-960a6030ca6b@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-glymur_camss-v5-2-960a6030ca6b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-An attributes B-tree key carries both an outer key length and an embedded
-Unicode string length. hfs_brec_keylen() bounds the former, but
-hfsplus_attr_bin_cmp_key() trusts the latter. A corrupted attributes tree
-can therefore make hfsplus_strcmp() read beyond the key buffer.
-
-Require the embedded name length to fit the format limit and to describe
-the same key size as the outer length before copying the key out of the
-B-tree node.
-
-Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by records in attributes tree")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-The reproducer creates and mounts a crafted HFS+ image, then removes a
-file whose attribute record has an embedded name length larger than its
-key. Mounting the image requires root in the initial namespace.
-
-The decoded trace is:
-
-  BUG: KASAN: slab-out-of-bounds in hfsplus_strcmp (fs/hfsplus/unicode.c:107)
-  Read of size 2 at addr ff11000012fa4a18 by task test/116
-  Call Trace:
-   hfsplus_strcmp (fs/hfsplus/unicode.c:107)
-   hfs_find_rec_by_key (fs/hfsplus/bfind.c:90)
-   __hfsplus_brec_find (fs/hfsplus/bfind.c:129)
-   hfsplus_brec_remove (fs/hfsplus/brec.c:224)
-   __hfsplus_delete_attr (fs/hfsplus/attributes.c:339)
-   hfsplus_delete_all_attrs (fs/hfsplus/attributes.c:444)
-   hfsplus_delete_cat (fs/hfsplus/catalog.c:415)
-   hfsplus_unlink (fs/hfsplus/dir.c:400)
-
-The patch was tested on v7.4-rc5 and rebased onto the HFS tree commit
-a2c27efbbd43 ("hfsplus: fix UAF in hfsplus_cat_write_inode()").
-
- fs/hfsplus/brec.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-index f416e562d439..b75dbadbab9b 100644
---- a/fs/hfsplus/brec.c
-+++ b/fs/hfsplus/brec.c
-@@ -66,6 +66,18 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
- 				retval);
- 			retval = U16_MAX;
- 		}
-+		if (node->tree->cnid == HFSPLUS_ATTR_CNID) {
-+			u16 name_len = hfs_bnode_read_u16(node, recoff +
-+				offsetof(struct hfsplus_attr_key, key_name.length));
-+
-+			if (name_len > HFSPLUS_ATTR_MAX_STRLEN ||
-+			    retval != offsetof(struct hfsplus_attr_key,
-+					       key_name.unicode) +
-+				      name_len * sizeof(hfsplus_unichr)) {
-+				pr_err("invalid attribute name length\n");
-+				return U16_MAX;
-+			}
-+		}
- 	}
- 	return retval;
- }
--- 
-2.43.0
-
+On 03/12/2026 16:21, Nihal Kumar Gupta wrote:
+> Glymur has three CSIPHY instances while X1E80100 has four. Reusing the
+> X1E80100 CSIPHY resources also exposes CSIPHY2, which is not present on
+> Glymur.
+> 
+> Add Glymur-specific CSIPHY resources for the three available PHYs while
+> continuing to reuse the common X1E80100 CAMSS resources.
+> 
+> Fixes: 09d6c30d3fae ("media: qcom: camss: Add Glymur compatible")
+> Tested-by: Jesse Casco <jesse.casco@gmail.com> # Asus Zenbook A16
+> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
