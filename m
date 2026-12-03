@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281654;
-	b=Gb/KTnXN++jrsLEbR9vm0hSf3BmoaT1IPagikACQgKUPklq0j6cPcT+P3ymWW6ZyIW1c
-	 NhOLWBmVTVDJbi4L1GvHog40iRLFXxAW3tYvV49W+GM41rberlhXRWicxfM+R3dnWYzTQ
-	 JG22eHpJlxmTuHz4nIhAC2emjbhbU7kgfiVUwnrYTo8jcQp10E90vR4GmeWbVedMhhZvs
-	 Yopa75KEIi0KYbmtYD65JXeIUhpoXgWGdGEMYIG9XNbFBarh6Hqn/q0XhhIwMmNY67vbL
-	 w7J7lLxIGafoZCse7FFi9SbmsDSthh0Vo3xFkm6cH2bjqvCkbr4Dr9DkwfRrzNFw2Uw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281654;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=J3Mv+QXhOLLylNtFts7KLcPzmUuKCyE80xLYykRjO4o=;
-	b=NX0HVbhYySM3+dBLYlL8WYXUfxVHfx5NIe3N6Qffh9+Mt2DKNDxWpXL/lnZLTBV0yoAd
-	 POWZUQYz9SGxopER9BOwmArHYUqZnW9PPeEdEG0wsrUfhoCHANejVHpcnJb9f2oU2OC6S
-	 7ZAkRNDppquOk4fhTS75fgzbTROlRaCutGJEDBWxx5Az19hxq+DUpjNaGAwIrLce4uE0r
-	 jofSrAfUb3tcZspH6vrbdS+Y+GNQXG5p8LpgtCRLGyGedSZ2nLmvZzHkoOm1yL51gnqLO
-	 9NbxB6kDMAAiG56gWS4HqpX3Coe3xGiPncIoiQEi8wduBedBtrT2AK14iESsztqylnQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="m/aZ6t8N";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796281721;
+	b=qsG4shPkQ08qvR0nbdl4ylN0GU3cPGc27pMImiQlBA3qBilU5e+vxEp9N3r75R/N43o7
+	 PowrOHqRqD7Lb/3RsJ5bmPTDubcbK7vDTrpIRToq+ZL1SDryb5CSo+zLMgc45zUdyh7SR
+	 fb8bPc720EQ8/UDWhSJe1bIvHHqpBcsqs2XIpJ4XV7jAomSqAfENei3uUDa2JBDUbzxjr
+	 QrmkGS9y+3a3WoxxW7TGU1pvE5usUTDIhjg3zt5naK6NyyM0mqx28BCnH5lfYw1rQ8kY/
+	 oH0HIhLBOILe7e4oIza8RBHzcJBGAfLKUYeC72q3Tt+Z2cTgR8UZnk34JUjm9fVwTZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=7hnFQUKuketrGZpjb/vWbgKzuHaZzvR6FqFcEDiGAmI=;
+	b=n9t2yd5xcP3U3hdzpET3tO6AZHxHh/z5XTi2/bpH0UeMn6CkkCxI2EZ9aib98x77z5qG
+	 Y6rPV1HDgWAER1lHNnxS/p1tL8dK2tFW3RWG4de7gPp4GifHnsioPGusPfd36Bai0s/Qp
+	 bwbMHuymPPAkxg4Qc4gghSINyJ+m+odSRvcXqD26kUYog22DIkO+VHO64OkJyfRXe3v4/
+	 fdU2caF9qbRQmi/EO/5alN7+JfC0BAaoUVOmTc371ls6hyE+ATZiyYTeSEEkRBobIiOGm
+	 Kgr7iiPQ7BcSy4WXSnL+h4zG9fmAXS+WhIXvBBmBM9PEAjsFeR4ZtvcBlp/m12QRF9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="DIOUKY/w";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACAF6606A334
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACAF6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2A1606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:08:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2A1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=m/aZ6t8N
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374oWU2699830;
-	Thu, 3 Dec 2026 07:06:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=J3Mv+Q
-	XhOLLylNtFts7KLcPzmUuKCyE80xLYykRjO4o=; b=m/aZ6t8NYN1432E6vxnUlS
-	+OTy27qRPp4IfRBnQJXhx4Mp4rVcAYjcN/RQDg18uU/rLJf1Dy4v57y404OYr63l
-	c/3n84XezyCjnuHZ3WBRJ5LTbH9yDvp7NbDDRn4MgQy9eW5W9HG1XVJPTfqUmmH9
-	SANdiZUeIYhK/jhCZyzG5dM4yQKDXTeqFNe9XmYm2sfcGaEQQaNIYcsAHCCcTQGT
-	OpfaTEl9fSSXoTOywPOH1p8+0D2A7Cl7qSKW8VuhcXjIdFBcxgdTflVzCmv3wSQH
-	ouDlxpnUQE/Q9lvcyh1nRvLmjcbKGLbpJ9bnBY1N8J08dr366crF4xwtD9pKGHxg
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uun8q-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 07:06:53 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36nJ4x1233314;
-	Thu, 3 Dec 2026 07:06:52 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv6rrq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 07:06:52 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B376oKs12321380
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 07:06:51 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E085958064;
-	Thu,  3 Dec 2026 07:06:50 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D9CD058057;
-	Thu,  3 Dec 2026 07:06:44 +0000 (GMT)
-Received: from shivang.upadyay (unknown [9.123.11.24])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 07:06:44 +0000 (GMT)
-Message-ID: <3c3f8c66080fbd98257ecbde0dc9162dbabfd48a.camel@linux.ibm.com>
-Subject: Re: [PATCH v3 00/11] objtool/powerpc: Fix up feature section
- alternatives at build time
-From: Shivang Upadhyay <shivangu@linux.ibm.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        peterz@infradead.org, ardb@kernel.org, will@kernel.org,
-        sv@linux.ibm.com, joe.lawrence@redhat.com, song@kernel.org,
-        mingo@kernel.org, mbenes@suse.cz
-Date: Thu, 03 Dec 2026 12:36:43 +0530
-In-Reply-To: <axCJHIhmBcbdlVFH@jpoimboe>
-References: <20261202074059.899491-1-shivangu@linux.ibm.com>
-	 <axCJHIhmBcbdlVFH@jpoimboe>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=DIOUKY/w
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a1623d0so1824196666b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:08:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796281719; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YYTL3G2I5GzHTM+bv+WSGp/fb+pZjzJ0xs/RFGK80atQNuaFwFNB4atKju96jjtMDP
+         aiitBO+12KQyCUpv5t8BPzFGj8sOXlKx+k6hJBtOFgnygGuHvNWprRZS5l2+Y3U6/Nf5
+         dGpUUHWrHFs8QQNdbynbPAPJJnvYu6MJqnsQXZUHInCgExeJg/6MMvrqBFzsS90UzfIo
+         OBbh+VGZNYbNhiEiGezxOcKy/3k6a42dhhrogWkPLLfGeEwvjPAipUYO8WyuZXwH0GA/
+         OeUj6cK0kFK/1HC07ZPtshrdHvuAylKhxoy8/XT/OpS1ZGWvwjX4uaQC4DyDie7vuOv7
+         eptg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=7hnFQUKuketrGZpjb/vWbgKzuHaZzvR6FqFcEDiGAmI=;
+        fh=PY4aCOZDr23JS1PKwfSDcDyRFaH7FvSFAOecJQKOpfg=;
+        b=GEvqNDULllMhKZHjcO23iHGHDT1SCpOBrFKhFu55tx5nDJlprP/oxMAv6nfl0f4dJ0
+         BvZuNN3LKtZY4M5d0IkbZjHU73dl2SrbPBl+Suxg5NKeg4LsvqT3/hwr6rEm98CzOidl
+         lpASFC4KJTsBxJYcnyeR5eYc1V0CP9ghNnF3I4CuULxnRCpS7rDd6rFNGFetIvFUjlzx
+         /AOcX5y0g8scS7dgNXWHXxqGOU73rT+IwFiveOx4d3cAOcHW9D/gQKPIIn9mrTJvPFGc
+         hMnreeoxf7tRSYTEaCBrS8uizTtFQoI7c/NrFl9J97jd6RBMJPgM3tGZKsENvdH6f9nk
+         BpdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796281719; x=1796886519; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7hnFQUKuketrGZpjb/vWbgKzuHaZzvR6FqFcEDiGAmI=;
+        b=DIOUKY/wPjTpzn27+XZICEiVuAFAbVHrXMGg7dpiLtEr69teljxbFNjDrUOuk2Unnn
+         6V0VYj8IJCGbH1QKsj512yvAf2iqoRG47A6sGwJ/GbNnWhJy1HLnylk3sCM0bBtvgbrg
+         kyIFwLdXO6Gzh8y36OWT7aK5Sh65fEzAnNn1JT/VQR6RM4D5KoDhtHeSYvE7rm5j95Cb
+         QykG43YPW9PwTXaKDJ6hGOWS4eh6K1TVh5MHme4v07ZkRHelpM5eeCHSlvjeGUVZiVuX
+         LmDsJWkvp42yek5v1mwILFDwmyGwr8R8n0lv2qgkluCe96sFn41aNmgT6YgFCgEoPhVq
+         3sNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796281719; x=1796886519;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7hnFQUKuketrGZpjb/vWbgKzuHaZzvR6FqFcEDiGAmI=;
+        b=wt7WTC+rQLJq45CdqxIvhqFmzR7dIyU9KDdAyLmiBfBNaAdjA5+K4xErxTVas18jw1
+         HRg3Wr80CbvNp/rKkz2Jhifw+pAvKTDNRxZXZlf5Y6B80pWuYn91wS3uR4Qa2/65vdut
+         htiEheludRuJhym55LT8aOz9l562xALlataqIcRVsQbCLTKrsr3MM8eOATfUqKt0E2/q
+         0zteFElt75JFV/yC9Jtgqqv8cbs39oQU6QgLt1GDTnp5f6cLdg9j1j1E/BftvBduw2e2
+         Mn/qz94pQYGW7Gnt1CYKvR5a8P8NZLav7I31rf9njpqC77mbS+S2vpJBL0f4L1YZwOlh
+         vWXQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/TWQ/JFZe9M2a7KdXbbL4QmvYUfEvtC1P7lYS8FejZjq02AuHhWLJM9KKeFv/PbO4Nk++38o5dGNvwGk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CpkUhcJCuFXXuMnzSEg2lrHFhrl/QV4hEHrUs0ONSEWjvgkFb
+	rzDWMilsbhDxe8daI74d99aZ5SSYdzkDGycLpT2WidRa0tKwOdLBNTCfCpo9S97NXv/mH+622n3
+	wWZgZujes0kF6lNEmlntF630WqYUgX+F97i1SwQb9uQ==
+X-Gm-Gg: AZFdTZchlLZ21dk25hLoQ767RwZgW46SBy2BBlGzJCdxjUI86Zrb0xEXGG9EdY4pJ1b
+	F0Fop378Miv5IvouDf5q3bJqcW5gVHPe/j0wtPaJaCa+QVtCEEPrd00YVyJlffkF5LKP5G0ncA0
+	3o0DpbbRdM5lcjXdqd3hUnjQtfEcBSdck1sZZsyYjKNttGL7GVVvxQPlrLqY0fguzUSau+N7i9T
+	tBn4Wa0kIGAwNPBslnzm9CDa/hvsURgcADL+YLRbiCMDVkCiOq1mS8fTYmTxiXlW1GtufgkesPh
+	KjNWTQj+6sBUThKLMcGo+yZ4MOOrUFvosUvEUfivgruJmhE2JtGk/fx+Kn6Xu98cWeAYMpmivEJ
+	ZexIIezHxE7bJOeOdqx0FAU9tN+QH0SvK6U1IOT+u+131gvsWbUn7IwmGmA7j6N01kgDwSAIkLj
+	hvHFRofn7qCzzdFLZJb62v/Kj2UjM=
+X-Received: by 2002:a17:906:eec2:b0:c52:655:7102 with SMTP id
+ a640c23a62f3a-c520655732cmr1269921566b.39.1796281719170; Wed, 02 Dec 2026
+ 23:08:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,123 +104,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b11150d cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=Df79qlCRRTV8DTToyTYA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: ctQ9YHl--Xy8M4w5EgntY90n-AKtchUy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX06blfY7glx2g
- 1ZAdHQt/HD2j+kk+tWCvL2sR2k253FFha3FB6hHK1j05CvkRUgjrRwWR0yfIdUBqgkqrLGY4TVC
- yJZ9G47K7b8h8Pqz0qEMUrxKaSPoZ+o=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX03BJfYMOb33z
- G/94JLJeBsmLSnoWC9hyLWmFgW+KJWck0pUKjFrYFosBW2YvpzAazwx25EBTCwO+uszaVu5cMcZ
- xN6u+Jp86sKpsO85ZLykS6gBj9vTFyHLiD3vNikRrwKesj7YXz56Z4FiEynjGaU0oMBCEX7Hiwd
- 9FNRZmXYJNdGIDGUBzMnMSTjmBros7SEh7LtkFPHKINJ8mERTQ0ckhQW6VCLRqdOVkG6H2mR+rC
- MrL31S+lhh5Qn6ifGkkjGKlS37PwKWpBkXnGmuoi/pcb8Fx3JOEO+pC+dPYFB4igXncXJTwv5EY
- x1PjZF5dAvKqWxz9vVlrfK8UdO+FoWF+pHF7LLIMVxPf3iSfzh0ZEQh8HMF41xg9aCUYegV7AWQ
- 0ewyIGlVLC3Z9dokj2EtBZVooh2B+ciEx2q+TL23ixuJKBSENzeYFe4ZyU3EosTRyBcHcD4GtPb
- fsJsF4kWt33aF/h4G6Q==
-X-Proofpoint-ORIG-GUID: LPMGT2knAdEbkJyjrfUQVFrOFPuHf2_S
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030028
+References: <20261201-ceph-cap-idle-release-clean-only-v1-1-f4bb68a744db@clyso.com>
+ <20261202120022.538690-1-amarkuze@redhat.com>
+In-Reply-To: <20261202120022.538690-1-amarkuze@redhat.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Thu, 3 Dec 2026 08:08:28 +0100
+X-Gm-Features: Aa3M54pYmSmdlVxmAZB_W1Wuvwz689wu-BmEGIIbaN4zDGGH5zfVHGu0kn4Uvts
+Message-ID: <CAOJNxRLYtik3sBZNefmvC=s-VScfhDkYcWqTV=6pvmfQvi8-Wg@mail.gmail.com>
+Subject: Re: [PATCH] ceph: only check the caps of a clean file early after its
+ last close
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 2026-12-02 at 13:25 -0800, Josh Poimboeuf wrote:
-> On Wed, Dec 02, 2026 at 01:10:47PM +0530, Shivang Upadhyay wrote:
-> > The replacement code of a powerpc feature section
-> > (BEGIN_FTR_SECTION /
-> > FTR_SECTION_ELSE / ALT_FTR_SECTION_END macros) is emitted into a
-> > __ftr_alt_*
-> > section.=C2=A0 At boot, apply_feature_fixups() copies the replacement
-> > code over it.
-> > Since the copy lands at a different address than the one it was
-> > linked for, the
-> > PC-relative branches in it have to be translated, which is
-> > currently done at
-> > runtime by patch_feature_section().
-> >=20
-> > This has two drawbacks:
-> >=20
-> > =C2=A0- __ftr_alt_* sections are allocatable but not executable, so the
-> > =C2=A0=C2=A0 linker cannot insert branch stubs for them.=C2=A0 They the=
-refore have
-> > to
-> > =C2=A0=C2=A0 be placed close to .text, and every branch in them must re=
-ach
-> > its
-> > =C2=A0=C2=A0 target directly.=C2=A0 This can break the build as the ker=
-nel grows.
->=20
-> Is this a real issue or is it theoretical?
-Hi Josh,
+Hi Alex,
 
-  I haven't hit this myself, but Nick and Sathvika ran into it while
-working on alt features. I believe the failing case was conditional
-branches (bc, R_PPC_REL14), which can only reach =C2=B132KB. On ppc64le the
-sections are aligned to the page size, commonly 64KB, so a branch from
-an alt section can easily end up out of range of its target, specially
-when alt section adds length to top of head section.
+Thanks for the review.
 
->=20
-> > =C2=A0- The branches are translated on every boot, although everything
-> > =C2=A0=C2=A0 needed to do it is known at link time.
->=20
-> x86 also does something similar for its alternatives, I'm not sure
-> that's much of a drawback though.
->=20
-> Presumably objtool-on-vmlinux adds some slowness to the build.
->=20
-Not much, There are not many instructions to patch.
+On Wed, Dec 02, 2026 at 12:00:22PM +0000, Alex Markuze wrote:
+> If data writeback finishes shortly after the last close, the completion
+> check can run while the recently used write caps are still wanted. The
+> new guard has already skipped the idle check. A second client opening
+> before the wanted interval expires can leave the MDS in MIX beyond the
+> time the old idle check would have run.
 
- time ./tools/objtool/objtool --link --alt-fixup ./vmlinux.unstripped=20
+You are right, I could reproduce it on a vstart cluster: write 4 KiB,
+close, then sync() at once.  Without this patch the client gives Fw
+back about 10s after the close, with it only after 65s, when
+caps_wanted_delay_max is up.  A second client opening the file in that
+window makes the MDS revoke them, and the new client has only Frw for
+20-30ms, until the first one has given them up.
 
- real    0m0.901s
- user    0m0.582s
- sys     0m0.309s
+v2 will queue the file at its last close again, dirty or not, and skip
+it in check_delayed_caps_list() only if it is still under writeback by
+then.  A file whose writeback completed in the meantime gets the idle
+check as before (Fw given back 6-10s after the close in the same test),
+and one still under writeback is left to the check at writeback
+completion, which flushes and gives the caps back in one message.  The
+caps messages and journal events per file stay where this version has
+them.
 
-> > This series moves the translation to build time.=C2=A0 After vmlinux is
-> > linked, objtool is run on it with the new --alt-fixup option.=C2=A0 It
-> > parses
-> > the __ftr_fixup, __mmu_ftr_fixup and __fw_ftr_fixup tables, and for
-> > each
-> > PC-relative relocation in the replacement code, asks the arch to
-> > rewrite
-> > the instruction so that it is valid at the place it will be copied
-> > to.
-> > With that, the __ftr_alt_* sections are marked executable and moved
-> > out
-> > of .text into their own output section, so the linker can insert
-> > stubs
-> > where needed.
-> >=20
-> > Objtool does not process modules or the VDSO, so the runtime
-> > translation
-> > is kept for those and only skipped for the core kernel.
->=20
-> So now there are two translation methods of instead of one?
->=20
-> Is there any reason why objtool coudn't be run on linked vDSO and
-> modules as well?
->=20
-It should not be hard to achieve. Currently I could not find any
-example for alt feature implemented for VDSO or modules, to test.
+> In MIX, a non-lazy MAP_SHARED fault can dirty a folio with Fw but without
+> Fb. A third client can then complete a write to a different part of the
+> same folio, and the mapped client's later whole-folio writeback can
+> overwrite that write. This is possible without this patch too; skipping
+> the idle check can extend the window.
 
-~Shivang.
-> > Previously, Nicholas Piggin proposed a build-time solution using a
-> > custom
-> > powerpc tool [1].=C2=A0 The approach here builds on that idea, but uses
-> > objtool's existing ELF parsing and instruction patching
-> > infrastructure
-> > instead of a separate tool.
->=20
-> I notice that last approach was almost 10 years ago, just wondering
-> if
-> this is a real problem that people are hitting.
+Confirmed as well, and on the base too: client B maps the file and
+stores to bytes 0-15, client C does a pwrite() to bytes 2048-2063 and
+fsync(), then B's writeback of the whole folio overwrites C's bytes,
+5 out of 5 runs.  The same test with pwrite() on B instead of the store
+loses nothing.  With v2 the patch no longer extends the window.
+
+I also tried to fix it, two ways:
+
+- Have the mapped client wait for Fb in ceph_page_mkwrite() when it has
+  no lazy I/O, and drop pages it cached without Fc once Fc comes back.
+  That closes the window, but a store through the mapping then blocks
+  for as long as any other client has the file open, even read-only,
+  and two clients storing to a shared mapping of the same file wait for
+  each other until one of them is killed.
+
+- Keep a copy of the folio at ceph_page_mkwrite() and write back only
+  the bytes that differ from it.  That misses a store of a value the
+  stale copy already holds, after another client changed that byte:
+  the other client's byte wins.
+
+Neither is good enough yet.  Since this is not caused by this patch,
+let's discuss and fix it separately.
+
+> The CephFS POSIX documentation describes a cache-coherency limitation
+> when a file is mapped on multiple hosts. Does that limitation also cover
+> this case, with one mapped host and a separate ordinary writer whose
+> completed, disjoint write can later be overwritten?
+
+Not as it is written, I think.  It says the mapping host's cached page
+is not invalidated when another host writes, which reads as "the mapped
+host may see stale data".  Here the stale page is written back, so the
+other client's completed write is lost, and the writer does not need to
+map the file at all.  It has the same cause, but the effect is worse
+than what the text describes.  At the least the documentation should
+say so; I can send a patch for posix.rst if we agree that is the
+behaviour we keep for now.
+
+Thanks,
+Xiubo
+
+On Wed, 2 Dec 2026 at 13:00, Alex Markuze <amarkuze@redhat.com> wrote:
+>
+> Hi Xiubo,
+>
+> If data writeback finishes shortly after the last close, the completion
+> check can run while the recently used write caps are still wanted. The
+> new guard has already skipped the idle check. A second client opening
+> before the wanted interval expires can leave the MDS in MIX beyond the
+> time the old idle check would have run.
+>
+> In MIX, a non-lazy MAP_SHARED fault can dirty a folio with Fw but without
+> Fb. A third client can then complete a write to a different part of the
+> same folio, and the mapped client's later whole-folio writeback can
+> overwrite that write. This is possible without this patch too; skipping
+> the idle check can extend the window.
+>
+> The CephFS POSIX documentation describes a cache-coherency limitation
+> when a file is mapped on multiple hosts. Does that limitation also cover
+> this case, with one mapped host and a separate ordinary writer whose
+> completed, disjoint write can later be overwritten?
+>
+> Thanks,
+> Alex
