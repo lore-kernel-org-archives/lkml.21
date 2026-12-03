@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796324421;
-	b=miwHxd7hwoIldFvMo5b1K+Nu1klNIoDmw+3nhtdyeD9Rnd/izRhRsH7CmL3H/1gCjbUQ
-	 dWFEEXpzgBdMHHgooh7QPazP7Us8/UXb24ylcMgJvoi5DN6TVJiW2FzMxIfyCEbzdJLtG
-	 ilhnQ1jzu0JMY5NtfVzPocjWIs4T6waNfmPAYj5lGoXXZbFdhmrCrazdJCjBHYdCk5+9b
-	 1WBmV2S4oX9Qhxt7gd0WcAgEqUwW/xlYljjkiXNePokK1+FoW3+2XOpjOnsPDX9jRp6RV
-	 BAXXqsAjGv04uMA8RtynjA1J1/HY2jIIglKLiZoQymeRtV2nbMuKz6qZ0hMQdClm1yg==
+	b=yoqDKa/V4OSw4rD9DJdiockb5a0zEM4f37UuynLdCGFB4tw13uU9HRVQH/HR1wvNBAQA
+	 Xkpb58rgbcR6oUVLKzU5q70ubcZn3hX4Qgi7GDrJlzdA0SxnQFK4t5eC25dx0XOZU/+WZ
+	 NXuPr0xuPPbVLbe11wcl8I9QrJsCDg0yEhKJxGna3c3K/eDxnQCAyA60kFMyR1pffn0Oi
+	 L68Zx947ttkQKLARd2nA27fxXlnmkKzh1WRnG5mipVP42mMK0lojeTHuXJiGOalropMRi
+	 F3P7wdhG8iRf5Lz4ALgu/p8m6OHD7w9Pkx0Cy0pwj2qUelCwwufyhM9agLpSG/zpp4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796324421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=5ZyDFT12IQXZV1DO6RYxjj0v6RZU7VEKxQGOSy/g0o4=;
-	b=kHEYJjN2+TG4JjO2nlER7mH9v6iHhQvKLnCzad1o66AFc9tk0e8VlVqkrZwhBLoFyBtU
-	 6Hqlbw+pOlJOQmxBi5LVs8J6+twBzbhibjcBC63wBrR99SYVX/ychX2FhM4TCHVodtCYq
-	 h4Skb2LTLZVvTgIMXvzfziklaZ/Dy3han3Ju0UmZNW/ZuigWjhtzLumGc8SL38RerBs25
-	 +8Y5qalQURwm/y3esNYZSJ8hO3bhMirsnMLkybYRX/tkbACnf20X/Td6Mv7J8kIcNJQ/u
-	 qwKVnpxmVoQKqjGCBlKxxBJBWFyDFp+XcxBeFTFWXkBkQEbGYPb5vOjil0Bz2sz/k/w==
+	bh=+tpf/3MvGLABrkUwnl2y4HTrAUIkV7K2BtEBldLR+fw=;
+	b=nHol8hqKIiNQf0NtCRRT334B5HuUEwGVtJuky8ah6YX6fCREEcGAoI/vk+bgEmEz1zPx
+	 mbcQO2MVingCXcIAjPJ7g+owdXA15ji+0jeynUKo/IRWLlAb8rKnDACURFq5tAYqafmca
+	 AaWEoMjmx6Flcz5rjPH4AX/z9HrKKlErh6PcjfZDPwzEeHDvGxrnnHWe4DFLUJUc2mqcm
+	 v5Tcr8cLvx7kxCom58GCLGCtzS1bGGOSqkuvwVmCzt+vk1e3T17Aqm1SihAh1oCL/3RYs
+	 5AH5hkT/4B1lCa7UXqcgfabmgIA/RnicYvoXqR4/24yKmiw+WQQMQr4UNXny1XkA1SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tmhrg0Vb;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WfKQHMVb;
+	arc=none smtp.remote-ip=209.85.221.71
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D03606A68B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D03606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106EC606A688
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 106EC606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tmhrg0Vb
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso471635e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WfKQHMVb
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-499ca65ae87so64591f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324419; x=1796929219; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796324417; x=1796929217; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5ZyDFT12IQXZV1DO6RYxjj0v6RZU7VEKxQGOSy/g0o4=;
-        b=Tmhrg0Vba2pQhepuOXqcS7wnZDTQBJdSEQxW93Rq/+mqkuBMt1j2Tgxsz9u2Tx4a3J
-         nNHDkipRUYhQvmVwNoiR5ha+KPwz35s434LBccE+v/Rk2eag9Bis0FZZ8S3t6V3NX9t3
-         a5YGs8/gT47aOaDFRYd0duN+rx+DL+V8HfxlFEGdsb44mpX60aAP1t4sOV5nnb2JLjIU
-         vB1/ElbDF916K3c1QvQ3D92z9JXya5oVudJ/psgweOnKbtQbVqW+Cm8I2GRqCF3tp4eQ
-         qsAqexJFYPus9DjbVMrst8b0FL1NaZOGGLYtSJN+GwhfmYc74p6P4edQfFCGWkpMEpln
-         u55A==
+        bh=+tpf/3MvGLABrkUwnl2y4HTrAUIkV7K2BtEBldLR+fw=;
+        b=WfKQHMVb7pnhNeasRsFGANbQxeUhJd+HRZwfof963cQkrTG9hkkWKPt5mm7meyI/2g
+         rlPOO0sydi+zL+nDoBgHcPlQkWAD0MyoDCuG6cBCEPwV4XnBVxAS0NJr0XHPjBeyfuxN
+         zvf88m15wUJGgnRb50DNT0KhfrqlF9FCBmpedkxs9G3N5/MrEUz86axfT0dK/TcnGJRP
+         xIxZBXQ2PDhOE6gWMfkRxxY06WR2zHJxOn7IIehRRrKkHclPzyuKDLL7gSUH9RTs8LnS
+         Y0pL9ydTfB93tmsxeUxMniDyzonvbZ5h4bvbWpPnPLyjl7FnLzNhUA2jyFcHiH2A04mD
+         ThEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324419; x=1796929219;
+        d=1e100.net; s=20260707; t=1796324417; x=1796929217;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5ZyDFT12IQXZV1DO6RYxjj0v6RZU7VEKxQGOSy/g0o4=;
-        b=ft+V09Ftdf7QbEtmdOPe75GXAt2bbu4hc7dMMmk2tXTCIvFb8d5WeEU1MfjPrT+eLI
-         cDMUCWJy7EOmJfbIdM+sV4wztJ2weGeqJuGR15KKxG4dmGhMx8jEhRvnd4UiMjqAaAsG
-         H/4AXh8bis6lh4atrnfWYMSvB0eCkXnsuvVbsh/FMj5vB7dWZRs/ytg3u/2Yx+VRpqdm
-         Aq24gOzjf8V6GqPr5NM9JvBz7gqF+vmGBPqXhBHrvy4U2J5VjVgGBAWD5kq0s3GzcEQL
-         QjwTTTP69lqH/zY/HkK4nbq6XilC/u3lMccGleHWFKjifc0+CrQ0Dg4QxZc6kS5VGB+E
-         MJmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGstuWyHLEuk525xMA+RL96pn6wuOyZM+5zGJS2Ol59OD2Nld6BI92jiMhS3eUYI4rth3BmSySkHr+UQXs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9h3vYQUsDI83ZtOIDUPMhp93rJUq11UsDSItR/MT/K2frWH18j
-	YomBFfnvNsbKleelUQ/MgRz3igoKdYfrHn/vXVWshitGijzA4BuXHj8rUdl1PWdo2LqMvVskk74
-	ZT7UgV3xWZLyhO6moYO01jw==
-X-Received: from wmpo40.prod.google.com ([2002:a05:600c:33a8:b0:4bb:5dac:6e16])
+        bh=+tpf/3MvGLABrkUwnl2y4HTrAUIkV7K2BtEBldLR+fw=;
+        b=v1xEeR4fZ8VEGSf7x3xo76FqzecQjDxFYlLwVND12z4tne57Mug6SiYUxa6OESmh7v
+         Zm+GzKnw/omQup9slMcgtVt8e1k4uF8gbzqPgcAgU5RF5UAbsiyCkwAE+rJuy0nqM/Mc
+         EAshQhIyY/ikzVxQ0dHH3442o2ptuEq7E7vNdZjegE1W8/ayAn4xnNc8wRrYMWRK/npm
+         jrBJXg480C3+hoB/pMTU/rJDLd18Yl64SgDUCY4Re9+EKFefFVDOQq4UcMZobIQ4ma6Y
+         6Y0bz0oZA03e1m4OGHwCnS2xZsIReZSCDDe6FHjPZ2Ym2a+cAviA//ZFa4pZ6uizcmC4
+         cUxw==
+X-Forwarded-Encrypted: i=1; AL+hErFNcDcXgWZUm3BJiD9PqMwry6c/3uvWlafd3vYePfKtr5i5ROjS+KPQQlrXifnlummTF/Ccp2Ze/qW7YN8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8g4u8bxjQEv06Rz+GzMNr4rk2R0i9bc4AhDhm28rsZoRnZi3wg
+	pKYA5blaOZH5r8TCDoAzxxCrBX4XgXgAGNOBaqLCreaH44VdEr9pIZPH7yGPYF0uZpuWWy8WWEG
+	1nPxPl9WlnMX/zwraHzXVvA==
+X-Received: from wrno12.prod.google.com ([2002:adf:eacc:0:b0:4b8:5085:973d])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bbc5073e19mr233607645e9.30.1796324419402;
- Thu, 03 Dec 2026 11:00:19 -0800 (PST)
-Date: Thu,  3 Dec 2026 18:59:52 +0000
+ 2002:a5d:5d12:0:b0:4d0:3569:6982 with SMTP id ffacd0b85a97d-4d035696a16mr5039852f8f.21.1796324417020;
+ Thu, 03 Dec 2026 11:00:17 -0800 (PST)
+Date: Thu,  3 Dec 2026 18:59:50 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-5-vdonnefort@google.com>
-Subject: [PATCH v10 04/19] tracing/remotes: Initialise pos in trace_start()
+Message-ID: <20261203190007.2431041-3-vdonnefort@google.com>
+Subject: [PATCH v10 02/19] tracing/remotes: Release tracefs,eventfs on
+ registration failure
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -90,36 +91,288 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When *pos is 0, trace_start() passes a dummy local variable i to
-trace_next() to fetch the first entry without modifying *pos. In that
-branch, i was left uninitialized.
+In trace_remote_register(), if registration of events or the init
+callback fails, the created tracefs and eventfs directories are leaked.
 
-While i is discarded and causes no functional issues, initialise i and
-keep static analysers happy.
+Release the entire eventfs and tracefs hierarchy on trace_remote
+registration failure.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/trace/trace_remote.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_remote.c | 137 ++++++++++++++++++++++++------------
+ 1 file changed, 93 insertions(+), 44 deletions(-)
 
 diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-index bd1b26cd981a..6e514e78392f 100644
+index e8cbbd01964d..8a1a0c4ea626 100644
 --- a/kernel/trace/trace_remote.c
 +++ b/kernel/trace/trace_remote.c
-@@ -748,12 +748,12 @@ static void *trace_start(struct seq_file *m, loff_t *pos)
+@@ -45,7 +45,8 @@ struct trace_remote {
+ 	struct trace_buffer		*trace_buffer;
+ 	struct trace_buffer_desc	*trace_buffer_desc;
+ 	struct dentry			*dentry;
+-	struct eventfs_inode		*eventfs;
++	struct eventfs_inode		*eventfs_root;
++	struct eventfs_inode		*eventfs_subdir;
+ 	struct remote_event		*events;
+ 	unsigned long			nr_events;
+ 	unsigned long			trace_buffer_size;
+@@ -60,6 +61,7 @@ struct trace_remote {
  
- 	trace_remote_iter_read_start(iter);
+ static DEFINE_MUTEX(trace_remotes_lock);
+ static LIST_HEAD(trace_remotes);
++static struct dentry *trace_remotes_root;
  
-+	i = iter->pos;
- 	if (!*pos) {
- 		iter->pos = -1;
- 		return trace_next(m, NULL, &i);
+ static bool trace_remote_loaded(struct trace_remote *remote)
+ {
+@@ -865,23 +867,21 @@ static const struct file_operations trace_fops = {
+ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remote)
+ {
+ 	struct dentry *remote_d, *percpu_d, *d;
+-	static struct dentry *root;
+-	static DEFINE_MUTEX(lock);
+ 	bool root_inited = false;
+ 	int cpu;
+ 
+-	guard(mutex)(&lock);
++	lockdep_assert_held(&trace_remotes_lock);
+ 
+-	if (!root) {
+-		root = tracefs_create_dir(TRACEFS_DIR, NULL);
+-		if (!root) {
++	if (!trace_remotes_root) {
++		trace_remotes_root = tracefs_create_dir(TRACEFS_DIR, NULL);
++		if (!trace_remotes_root) {
+ 			pr_err("Failed to create tracefs dir "TRACEFS_DIR"\n");
+ 			return -ENOMEM;
+ 		}
+ 		root_inited = true;
  	}
  
--	i = iter->pos;
- 	while (i < *pos) {
- 		iter = trace_next(m, NULL, &i);
- 		if (!iter)
+-	remote_d = tracefs_create_dir(name, root);
++	remote_d = tracefs_create_dir(name, trace_remotes_root);
+ 	if (!remote_d) {
+ 		pr_err("Failed to create tracefs dir "TRACEFS_DIR"%s/\n", name);
+ 		goto err;
+@@ -939,8 +939,8 @@ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remo
+ 
+ err:
+ 	if (root_inited) {
+-		tracefs_remove(root);
+-		root = NULL;
++		tracefs_remove(trace_remotes_root);
++		trace_remotes_root = NULL;
+ 	} else {
+ 		tracefs_remove(remote_d);
+ 	}
+@@ -948,8 +948,26 @@ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remo
+ 	return -ENOMEM;
+ }
+ 
++static void trace_remote_remove_tracefs(struct trace_remote *remote)
++{
++	lockdep_assert_held(&trace_remotes_lock);
++
++	if (!remote->dentry)
++		return;
++
++	tracefs_remove(remote->dentry);
++	remote->dentry = NULL;
++
++	if (!list_empty(&trace_remotes))
++		return;
++
++	tracefs_remove(trace_remotes_root);
++	trace_remotes_root = NULL;
++}
++
+ static int trace_remote_register_events(const char *remote_name, struct trace_remote *remote,
+ 					struct remote_event *events, size_t nr_events);
++static void trace_remote_unregister_events(struct trace_remote *remote);
+ 
+ /**
+  * trace_remote_register() - Register a Tracefs remote
+@@ -972,10 +990,9 @@ static int trace_remote_register_events(const char *remote_name, struct trace_re
+ int trace_remote_register(const char *name, struct trace_remote_callbacks *cbs, void *priv,
+ 			  struct remote_event *events, size_t nr_events)
+ {
+-	struct trace_remote *remote;
++	struct trace_remote *remote __free(kfree) = kzalloc_obj(*remote);
+ 	int ret;
+ 
+-	remote = kzalloc_obj(*remote);
+ 	if (!remote)
+ 		return -ENOMEM;
+ 
+@@ -986,13 +1003,15 @@ int trace_remote_register(const char *name, struct trace_remote_callbacks *cbs,
+ 	mutex_init(&remote->lock);
+ 	init_rwsem(&remote->reader_lock);
+ 
+-	if (trace_remote_init_tracefs(name, remote)) {
+-		kfree(remote);
+-		return -ENOMEM;
+-	}
++	guard(mutex)(&trace_remotes_lock);
++
++	ret = trace_remote_init_tracefs(name, remote);
++	if (ret)
++		return ret;
+ 
+ 	ret = trace_remote_register_events(name, remote, events, nr_events);
+ 	if (ret) {
++		trace_remote_remove_tracefs(remote);
+ 		pr_err("Failed to register events for trace remote '%s' (%d)\n",
+ 		       name, ret);
+ 		return ret;
+@@ -1000,13 +1019,16 @@ int trace_remote_register(const char *name, struct trace_remote_callbacks *cbs,
+ 
+ 	ret = cbs->init ? cbs->init(remote->dentry, priv) : 0;
+ 	if (ret) {
++		trace_remote_unregister_events(remote);
++		trace_remote_remove_tracefs(remote);
+ 		pr_err("Init failed for trace remote '%s' (%d)\n", name, ret);
+-	} else {
+-		guard(mutex)(&trace_remotes_lock);
+-		list_add(&remote->node, &trace_remotes);
++		return ret;
+ 	}
+ 
+-	return ret;
++	list_add(&remote->node, &trace_remotes);
++	retain_and_null_ptr(remote);
++
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(trace_remote_register);
+ 
+@@ -1349,7 +1371,6 @@ static int remote_events_dir_callback(const char *name, umode_t *mode, void **da
+ static int trace_remote_init_eventfs(const char *remote_name, struct trace_remote *remote,
+ 				     struct remote_event *evt)
+ {
+-	struct eventfs_inode *eventfs = remote->eventfs;
+ 	static struct eventfs_entry dir_entries[] = {
+ 		{
+ 			.name		= "enable",
+@@ -1374,35 +1395,37 @@ static int trace_remote_init_eventfs(const char *remote_name, struct trace_remot
+ 			.callback	= remote_event_callback,
+ 		}
+ 	};
+-	bool eventfs_create = false;
++	struct eventfs_inode *eventfs_root, *eventfs_subdir, *e;
+ 
+-	if (!eventfs) {
+-		eventfs = eventfs_create_events_dir("events", remote->dentry, dir_entries,
+-						    ARRAY_SIZE(dir_entries), remote);
+-		if (IS_ERR(eventfs))
+-			return PTR_ERR(eventfs);
++	eventfs_root = remote->eventfs_root;
++	eventfs_subdir = remote->eventfs_subdir;
++	if (!eventfs_root) {
++		eventfs_root = eventfs_create_events_dir("events", remote->dentry, dir_entries,
++							 ARRAY_SIZE(dir_entries), remote);
++		if (IS_ERR_OR_NULL(eventfs_root))
++			return PTR_ERR_OR_ZERO(eventfs_root) ?: -EPERM;
+ 
+ 		/*
+ 		 * Create similar hierarchy as local events even if a single system is supported at
+ 		 * the moment
+ 		 */
+-		eventfs = eventfs_create_dir(remote_name, eventfs, NULL, 0, NULL);
+-		if (IS_ERR(eventfs))
+-			return PTR_ERR(eventfs);
+-
+-		remote->eventfs = eventfs;
+-		eventfs_create = true;
+-	}
+-
+-	eventfs = eventfs_create_dir(evt->name, eventfs, entries, ARRAY_SIZE(entries), evt);
+-	if (IS_ERR(eventfs)) {
+-		if (eventfs_create) {
+-			eventfs_remove_events_dir(remote->eventfs);
+-			remote->eventfs = NULL;
++		eventfs_subdir = eventfs_create_dir(remote_name, eventfs_root, NULL, 0, NULL);
++		if (IS_ERR(eventfs_subdir)) {
++			eventfs_remove_events_dir(eventfs_root);
++			return PTR_ERR(eventfs_subdir);
+ 		}
+-		return PTR_ERR(eventfs);
+ 	}
+ 
++	e = eventfs_create_dir(evt->name, eventfs_subdir, entries, ARRAY_SIZE(entries), evt);
++	if (IS_ERR(e)) {
++		if (!remote->eventfs_root)
++			eventfs_remove_events_dir(eventfs_root);
++		return PTR_ERR(e);
++	}
++
++	remote->eventfs_root = eventfs_root;
++	remote->eventfs_subdir = eventfs_subdir;
++
+ 	return 0;
+ }
+ 
+@@ -1417,11 +1440,11 @@ static int trace_remote_attach_events(struct trace_remote *remote, struct remote
+ 		if (evt->remote)
+ 			return -EEXIST;
+ 
+-		evt->remote = remote;
+-
+ 		/* We need events to be sorted for efficient lookup */
+ 		if (i && evt->id <= events[i - 1].id)
+ 			return -EINVAL;
++
++		evt->remote = remote;
+ 	}
+ 
+ 	remote->events = events;
+@@ -1430,14 +1453,33 @@ static int trace_remote_attach_events(struct trace_remote *remote, struct remote
+ 	return 0;
+ }
+ 
++static void trace_remote_detach_events(struct trace_remote *remote, struct remote_event *events,
++				       size_t nr_events)
++{
++	int i;
++
++	for (i = 0; i < nr_events; i++) {
++		struct remote_event *evt = &events[i];
++
++		if (evt->remote == remote)
++			evt->remote = NULL;
++	}
++
++	remote->events = NULL;
++	remote->nr_events = 0;
++}
++
+ static int trace_remote_register_events(const char *remote_name, struct trace_remote *remote,
+ 					struct remote_event *events, size_t nr_events)
+ {
+ 	int i, ret;
+ 
+ 	ret = trace_remote_attach_events(remote, events, nr_events);
+-	if (ret)
++	if (ret) {
++		/* It is safe to call detach on a half-registered array */
++		trace_remote_detach_events(remote, events, nr_events);
+ 		return ret;
++	}
+ 
+ 	for (i = 0; i < nr_events; i++) {
+ 		struct remote_event *evt = &events[i];
+@@ -1451,6 +1493,13 @@ static int trace_remote_register_events(const char *remote_name, struct trace_re
+ 	return 0;
+ }
+ 
++static void trace_remote_unregister_events(struct trace_remote *remote)
++{
++	trace_remote_detach_events(remote, remote->events, remote->nr_events);
++	if (remote->eventfs_root)
++		eventfs_remove_events_dir(remote->eventfs_root);
++}
++
+ static int __cmp_events(const void *key, const void *data)
+ {
+ 	const struct remote_event *evt = data;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
