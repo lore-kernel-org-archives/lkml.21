@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288618;
-	b=i/5q6xfCwB1umhIVIOnw15ETHaH3qn2AYaxwQQcE+hybERFYs7wGj11wXoaUAyw7bKZs
-	 egzHUh+8xDd/ib0xzCpF4G62IAF3akz4gUYeIhHh2+KNrhvTJHgjJn+PcrCkKD4w+X/X1
-	 Ek7uVFHHaXHYL0+PFGp/aQ4pKgrbV5rXCFVwNSUkBQlWhQ52vq+b+tNCIE0z5iKz2lQUZ
-	 MORDjsbkcLAdc6/b8U6uPdWo6ES6ahvx3ctHywqpKYzqB5d2A8cBk2JzgOJ3c00DstvTz
-	 mjrpv80/UW112mv/+bDP1a9iaCRJklL1wPbRwuYBTucSQYMo8xWeQGn2csoqn7pJGOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ktT5f/hgH0VaW+Zp78Ol9TTy9wm4d7vq2h0nbxUBLqY=;
-	b=km+ornr3Wm6BNw/EnA8WdLtqVjvNHkIbk3e9eGwqz5yxkrxE0q4g9OFCC976wA/1TgCe
-	 ngl8QnsKBAWx1vZ2d8qLbjxiUtIzgcLEpg/a+ZS/P1VBcKCZWLSUjKoJUNW93sTY1tQW/
-	 VCba5NsbUF9pSOhzacRZczJPsErXHVg++wK37CuRVoKx5blqkDe+Cx6mP2LVq4gh0S8fZ
-	 /Zk5OVg3yWrEd3+yyY27GX56HMqlAi+CcU1xOcIiT/xobwPkUimfONSrr8aXja3LlssXn
-	 ImucWUsFWCyIBFu5ggVu7l5vabXmKO++fIpK0Qsd8aSdAQKyQj+00b7vyA6vkdm64Dw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq5SYriX;
-	arc=none smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796288659;
+	b=5apIck2dqXzQpMRqdUrXFJCyLj/NQY6EGQDAdJ/4iyk8sQ03i/lsFpxrly0Q7yeed0Em
+	 8JgvHhtQsx96b68BpxDzXiZ7INlLW5qbwOzH4h0/CmlEK7D/pAPG6uEN8k3uM7d33y93J
+	 AdSqESPDCNO2unM6vEup2wVb17e/SZp7LSza2OMfSOeoC/jd0Xspa0zTxnkE2SR5IASbW
+	 Rm9nt9+SeZpzVjJzluaBTRxwv4gB92CJECwYnKzlEBBqHpmGUVVfRJxZzokGWxT3XjdoR
+	 sPMMfhwqkejdslmxwhfaHyY/TWTV7hIamejFn7dZgK7y2Tx3zBP8rp7JYYiITsW9B+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288659;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ricCKETKZUNrrPSUJrFxpe3233ljk04vSyyoEoAHM70=;
+	b=di5eykAC04bEXKDbxcxtK7pEvN/nnQV/k31TV4QvEbRj1tgXpT+mmNRjt/fW3MTLC+X4
+	 Liq73iOw5ax5OOWG59cquXg2C5YB3ThBQMG0skQGOHZ/cW1N1vXo4hPVoeQIpRSOUTcF1
+	 RJbXcNbdxf+z1b39W3lSjREOOLcOZZJK53JadcTvK+LOAYJeuIRQpO53ACYPVAMd8rh7H
+	 ENxYE7hhcov45Q3U3Tw1h0ABT5jYMSmKgNVB/NFSndRBcVWmwfm5aJRPMiMuEFuHiBKbQ
+	 74ie/TqltdMdXHkWJ/+mQgTVQGF3z4XwAw25soK+c5OnShc3DeqL3tdL9s/+G5Exj9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeBhf5iu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D673606A33B;
+	Thu,  3 Dec 2026 09:04:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeBhf5iu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796288659;
+	b=DmrWjzf/SKwbGf6ZU4vFI+4UM/dTZDr572b2w1VFrAlYWY8KO5myso/iEBsWk8NncicT
+	 LkKuS2o83En/CWR9gkxnzUfjFeJuOAniixp62P/zDEFGpya39mOQ0Y8tedkOtz5fCvwX7
+	 /JFvE+9WotZIjtGa2Q0lLYm7SKlitgoFfs9TTZ2x4hTj7HJxlX5hFAGr8uMgWiZt3HH3+
+	 +F6+MTEvFm463pITnO/a9g6sJhlvsLfyZ3xuvS5f3D0T4MP0cDWY3CAS+zWlgx5rE0YDn
+	 +3Nw5Q66A2OGMGdp7mFuqxpDRiCwbDRYiZtEtEUCXBYMJg6h78GjSyqpKs2JgBZKn1Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796288659;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ricCKETKZUNrrPSUJrFxpe3233ljk04vSyyoEoAHM70=;
+	b=NC0CQfNBOxtcAr9yykBpOkY2J8W6qvLF5Ikf7DvM9YjbT1XwK/i75024OISNN1uwwU78
+	 VMAuHH7VoP613wAeD9KGOjvpLI1UKlK385eD+z+NmWADClhnRoIKzxSphCePKsNzCC4Sk
+	 /tNkaToLg6tRrvwzml4CYs+VHHkcVgsvWMWGFjzAUXBNb+KtuSQWuw46QQkw5A9XFa/wZ
+	 quTOPxKeLWK455y65hr4q9GcImNLLSGo+xoGiX7Sh2r1gmKuwo1ZVr09MK9uXNgeIGdat
+	 pCYpKOz4TcV1CZvZvi7tSDV0OLYUedFDdf6bAF4IoTVSVJTs1tGPTd5exd3m10E3lMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CFA606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23CFA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq5SYriX
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so125954631fa.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:03:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796288616; x=1796893416; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ktT5f/hgH0VaW+Zp78Ol9TTy9wm4d7vq2h0nbxUBLqY=;
-        b=eq5SYriXdIYV72FRF95IWMdTfH5tBStiZIlvJ1omghuEhnuGgXfKPzBmdO4QtLdsFH
-         QWVayqxNkp7s+1BfYxY+YgxpscljX0JEMleu1T21XV32MYWbwHFvS9b+KehkWoOVd2AE
-         VDx90/qQHodSHCCY5VJ5wXQUC+erk+cvlXDRY6d4eOXu06MsCGCCOC+CCSTjClU5A3sJ
-         0ZJ15sOkzoDT/29L0j9NQYnARfYmszPaEts0+6gIw2IvOM4UM5Js9vX3ClCtrDuRV+in
-         yb33pox7ARI3JPDYsf/B+x4B0HB81p7FxIYdpPZk1osp2dQCZ56jMwWcRg4xY+SCUmCW
-         W2mQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796288616; x=1796893416;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ktT5f/hgH0VaW+Zp78Ol9TTy9wm4d7vq2h0nbxUBLqY=;
-        b=XIyRHqAFKTn8B+e9c2fm8AArKS5pzaJ2C8MXxLS/e2J/aS13qO/7wzvNz7co1ZJC36
-         oI2QJlzh5K1XynQN/NgOAth17ldrh2DkHWhKfgk06En1OEJBLpSRnEsGx7ZUt7OjfqXL
-         BY/mrLlzYl9EPfX9/GfpC4B7Mex2PaVqlWMnCtVp+OVlhsHcwooUPP/gXX84+2GgnOZ8
-         U7NiQ8C/NmGIbreLVPKcFY2AJC0GkSkLYGRXzaDU5A6niFMmpjMC9LmZq02skKuAwJC8
-         O52EGMwdS8aFuRaw2ZYGXdjQp3nvF6uYnEpe3nvksJXuH964O3R1GD1zWtxRJVmYVDUO
-         J/ww==
-X-Forwarded-Encrypted: i=1; AL+hErEo2Zm6OsjTWyI/7bjhMkd4nJ3h91+rd3JkYdLrhkLBgI2DxKmXznfUOcTmN9v0cPZJoT7Gm2y4iFxKV/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+jjryeXfwLPD271u9qpCVvj26PF4JnANveOWgSxT8rD7Zw9BCf
-	qAZPdzHUuG85ft54wPEyQuzRlbdadT9u3ol1kSPhYnwf5zPokEMACCoU
-X-Gm-Gg: AZFdTZcEDGSYV2SJyc8oy6iPLLAtc3L/6EeiGdr2nxCCDIcknRRFpaYLZcr0P+7NYLB
-	vcmz16yOtwFmo+1fSRndbZfW2bi7SNQrtIRhESiZwulFjwSuHbMsyOMbYIioiBWkDddemplN4C9
-	rIXzm6uaQg3Bsy5OqfscBQQ7uSU8JU8b0Qf3w//BedDQKZiodHbd9nlshg43+HAoqsRUaHSe+w9
-	ro3tYX6oaSkigKj8/CC2W5+HAt/S42eFGj7ywD/0ShOzyBSeSAlp40gMfNNfjbzber4YFw/v4yB
-	wQg3PymqGOhU9epIzbV5l/35gWCG54MqUZCT1UKKJImx1ombW3FbvbYRgxbOVdfoqoTUqKg7CDp
-	zfNRBwP5TMEopt7ztC8+KZQsAoT4LhTaTjEju77MllIAnR7nUN4F2EpxAuvGwXwn7AWFOJLEiT9
-	/HkTtFeUHbkkgMAJnJf7pNkgJsUt0ODONp3Q4o3ALMrtQthrO5edLJ8MxOm5mG3FIqI0LEUwzb2
-	oRly5JLgGeurbL2ztGkgwAa5YaolKxUO190CHEXCpwcmuG+glwKolFzLQGtKJY+41o1zDqbG/U+
-	74j4bjN+NcM6uDQ/eFPsebiA2yIOvMrVv1s6DIR7SLZ5xEevAuwqkWMN7epk1Iij9sDo/4P1uv3
-	7s/SAZroV
-X-Received: by 2002:a05:651c:c01a:10b0:3af:9c29:9a3c with SMTP id 38308e7fff4ca-3af9c299b57mr58246681fa.22.1796288616008;
-        Thu, 03 Dec 2026 01:03:36 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fdeasm112074101fa.15.2026.12.03.01.03.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:03:35 -0800 (PST)
-Message-ID: <cb43839e-a8ef-469d-803a-921054d49dcf@gmail.com>
-Date: Thu, 3 Dec 2026 11:03:32 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 612841F00896;
+	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288659;
+	bh=ricCKETKZUNrrPSUJrFxpe3233ljk04vSyyoEoAHM70=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NeBhf5iugh+ex9pZamX0YDfBo/Qs1u3GPJuWfUXDVqO5m4zrhgw7zZ0dshayVWM4m
+	 E1/uCi9dvU93t/MWKKOCaaNYvH6pLpwhlFy+pQBWf6BzfCAa2AiP5xm4bzrnlDe10I
+	 IElUj+pq2AtCeUE1IBrlMNESImw50KUmfbDb1XJIV/0JB49HiNlztw+tRcq13GaN3s
+	 kFhiodJFrxwTqNiY1CB+XZu/3Pc3Dq02jjkbxSTVIrnKyZ+dtVHWtbpHDtWhs8xyqZ
+	 E6X62inQjM4RsL/6YyYYWNRkAVWQTf8H/T2IqlXkgFGYWEx6Bm1XW4iF2i2NawQOQ/
+	 hxggknPtSNBeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF2B44F89B;
+	Thu,  3 Dec 2026 09:04:16 +0000 (UTC)
+From: Ivan Pfarher via B4 Relay <devnull+ipfarher.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 10:04:16 +0100
+Subject: [PATCH v2 2/4] ARM: dts: allwinner: orangepi-zero-plus2: Fix USB
+ peripheral mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,81 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-To: Conor Dooley <conor.dooley@microchip.com>
-Cc: Conor Dooley <conor@kernel.org>,
- Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
- <20261202-stingy-hungry-8fe162c0d9d4@spud>
- <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
- <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-2-286df6b782f4@gmail.com>
+References: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+In-Reply-To: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Ivan Pfarher <ipfarher@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=1751;
+ i=ipfarher@gmail.com; s=20261120; h=from:subject:message-id;
+ bh=HS1PLINsjNp6sL9dAd3QAllTVgUUpIMuzkp+M5RZxj8=;
+ b=kajVvhIjP3zUUAs6zwrEatJ6Ft5rEVmRIQ4Deh29ggPzL8zNMMvnrKJZxwhE79hfHenlRQ/UZ
+ ML5V3ozqq3BCM0SeAtsZVhHEhiG0Y5OlouMjOrpaliHPjhWd9hnAQEL
+X-Developer-Key: i=ipfarher@gmail.com; a=ed25519;
+ pk=3DMYyz/xl+KRAx2TNGJpheG+5QUm7lqHhKXFqVu2TmY=
+X-Endpoint-Received: by B4 Relay for ipfarher@gmail.com/20261120 with
+ auth_id=1582
+X-Original-From: Ivan Pfarher <ipfarher@gmail.com>
+Reply-To: ipfarher@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 03/12/2026 10:35, Conor Dooley wrote:
-> On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
->> On 02/12/2026 20:05, Conor Dooley wrote:
->>> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
->>>> From: Matti Vaittinen <mazziesaccount@gmail.com>
->>>>
->>>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
->>>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
->>>> DAC and BD7971x having 10-bit DAC.
->>>
->>>   From the driver there's more differences than this, and that's what
->>> justifies the devices not being comatible with one another.
->>
->> Thanks for the review (once again) Conor!
->>
->> I think the compatibility breaking changes are actually resulting from the
->> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
->> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command was
->> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
->> word we have on BD7971x family, required SPI protocol to be changed.
->> Furthermore, the size of the DAC-word needs any ways to be visible to the
->> users so they can use the full range. Hence, the DAC-word change from 8-bit
->> to 10-bit really broke the compatibility.
->>
->> But yes, from the driver side the changes look following: The SPI command
->> was moved to the first 4 bits of the transfer, DAC word was increased to
->> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
->> now required to be zero.
->>
->> I can mention above to clarify things if you feel it is important, but this
->> really was required (well, DAC word shifting and zeroing the last 2 bits was
->> not) because the DAC size changed. Hence, from hardware description point of
->> view, the DAC change was the big thing.
-> 
-> I believe you that the lack of fallbacks is a requirement, don't worry
-> about that. I think we've crossed wires though - the 8/10-bit thing is
-> already explained and it wasn't that I was looking for a note on. It's
-> the lack of compatibility between all of the new devices that you're
-> adding in this patch I was talking about.
-> I presume the answer is going to be channel count/capability related.
+From: Ivan Pfarher <ipfarher@gmail.com>
 
-Ah, thanks for the explanation! Yes, I got it now. The amount of 
-channels changed similarly for the already supported bd7970[0-3], so I 
-somehow didn't see the need to explain it. I will add this information 
-when re-spinning, will wait a while for the driver-side comments.
+The micro USB port is set to dr_mode = "peripheral" because it cannot
+supply VBUS, but EHCI0/OHCI0, which share USB PHY 0 with the MUSB
+controller, are enabled too. When they register, the USB core asks the
+shared PHY for host mode and phy-sun4i-usb switches PHY 0 to host, so a
+gadget never shows up on the host.
 
-Yours,
-	-- Matti
+This is the same problem as on the H5 version of the board, which is
+the same hardware with a different SoC. The port cannot work as a host
+anyway, so drop EHCI0 and OHCI0.
+
+Not tested on the H3 variant. The same change was tested on the H5
+variant of the board (Linux 6.6.160), where g_cdc then enumerates on
+the PC. Build-tested only against current mainline.
+
+This problem was investigated, and the patch drafted, in an interactive
+session with an AI coding assistant (Claude by Anthropic). The submitter
+reviewed the change and ran the tests described above.
+
+Fixes: 43aad09c7928 ("ARM: dts: orange-pi-zero-plus2: enable USB OTG port")
+Signed-off-by: Ivan Pfarher <ipfarher@gmail.com>
+---
+ arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
+index 852723e94..0ca7d8a9d 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
++++ b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
+@@ -120,10 +120,6 @@
+ 	status = "okay";
+ };
+ 
+-&ehci0 {
+-	status = "okay";
+-};
+-
+ &hdmi {
+ 	status = "okay";
+ };
+@@ -168,10 +164,6 @@
+ 	status = "okay";
+ };
+ 
+-&ohci0 {
+-	status = "okay";
+-};
+-
+ &uart0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&uart0_pa_pins>;
 
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+2.43.0
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+
