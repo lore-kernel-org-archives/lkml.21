@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258843;
-	b=m+zjlekpZ6WVNAM2vFA34xXfWmfhALLCKq3MtLpQ98Oi+Ypfob+Sh4GPSP9qwEIXiZKG
-	 oX6mnfV+Lr8K/knnwGi40Cui1XuxE29e+vEGbwMSPsRwjr8xVQvS1RE6XyWdakevr040d
-	 aL9dCiM6eFCxWMp+52vAie4V2p9vW0uSlCKAa9FYnpgy8GhQjLmyQxGoBzUv9LOmosP+p
-	 MKzK18jdpBSpQoibTrzOKH95sesnToG/5KgYTRbxuVPskl4pEQXdrZOQDt1rYRHZ+jeLG
-	 0dIBdcpEcRfTx7YVqKLAvps9707vZnVWWf1V0M7kTC1K6W57ysGj8rcGHXXFzGKmrIw==
+	t=1796258871;
+	b=IFOKRpMSbb8WjeSp81ZkQbRRs+kE7Lyf9/b8qd342eKcmb2gqGpDubCe71aiQGRbZ9Sw
+	 DM/FDo0+gpDhCEOBopGSvYdBAhYMoabT7mV0lpIWxfQ8envLEOD8x3TU4Bt7A65s9EgYu
+	 1amJ2wHBt0iMnLaddl4nuN3SVu818q4y8P0USksM4MmEPsnhJXEF0dDjhN1OlgZf3+5WJ
+	 MzRzYp2x+IwrRI7zFMc9LGm5qUbcoKDxT9/o179SC+BmWoRWtXqaXqELxicgstyj7Bdq+
+	 3aVDVhfd9zFxO/4G5PBaSrL7sSEzOJldd/nK2klPbnc1PChUbSILseo8z5M3cGNPY5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258843;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4sWMilaRiPVM2vHzqJ0tdqJqBzMWLt0eR4qZsA5ZVN4=;
-	b=GencQI1p22NaV+AAx9AbI9Vn/NPNLc93/AohlV3wKMoD/AaJ8Tb6jQCzwCB5ZYjK9P1n
-	 75mlUvTB6jGxblBme/zYlZc0t7bNBjpBxXX6CPdjk3S7K7UiAKbFnT4bFIZdnPr8e1q0K
-	 XZeN0aarcesbRLoqBww8q7hv3UcD0yMG9NJAWSA63iWD4m43zic3/xwjlpl+2dFpD1D05
-	 pZ/eJ0AQ6y+AAF9/VQdKFFXlpXxvzW1ZnYCHgYfLsqIx6yNtiHueODzAVNFkg2NJtqV3v
-	 //JrHgk5xgSViUuvSCf/2XInHN4WV+VJsv+1HgoRIxtTMmQFN71WZgWz/I7KarSaKtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258871;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9F0Sq1/XYfmu4cC4/+gUMQoDxsR8o/OquWeTwFxeYoE=;
+	b=sOA5+R6U6o+ndmiawfXc9EfNq8Gw09p82UvyROjG/eoq6gvxKtTmGT2HfaLLTdkzVdPF
+	 eIbmGz59wxJzcobU+I93QSAk81TRieuDu/ys13/jELtbmusOE03odoyPstiYT66O1xz+a
+	 n4sR5eOEg1RO6beGdJdJki7NJwLH8WxyxslSVhuCaNZ1ybUxhpTcTjM0BFBiCcPnojzh+
+	 hdNDN6OBceTVQWrxq3aysJYWWFDWrPErXXA3G5RPvLrXyC7HgkfsxWH34ukco9ppS8E5a
+	 Vj62Lj3fEkczlbZlmo5YwDFhXLiLbTxiRFLctyXBBodA5fFbVLeJQFHMlATCZkiJYYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1F42f7k;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0431606A322;
-	Thu,  3 Dec 2026 00:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0431606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmOmd9Ql;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E72606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1F42f7k
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0CAE0152B;
-	Wed,  2 Dec 2026 16:47:18 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 33AF13F86F;
-	Wed,  2 Dec 2026 16:47:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796258840; bh=HCWz3OKpmbr82bgDWiy/vSOg5VYNOfcwx7B4THtzIS0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=Q1F42f7ksFsNksY+sRfh4h7JsLHoGSuvYovc2uKmvgiI4KZXa2eGmLsjNG20B4iPW
-	 aBIJNhfa9uFN0yp5x+LitQ27nr/j9B+1nZLxGxKkyoL56jperFT6rVIlnTaOYastwU
-	 1o4g8Yg9O19VTcPebb8mkGTsFanMyB1m5dFl4DEs=
-Date: Thu, 3 Dec 2026 01:47:01 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland
- <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org,
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH RESEND v3 1/3] pinctrl: sunxi: dt: number the IRQ banks
- from the first one that has IRQs
-Message-ID: <20261203014701.2ce9663f@ryzen.lan>
-In-Reply-To: <20261124215048.42074-2-pmazzini@gmail.com>
-References: <20261124215048.42074-1-pmazzini@gmail.com>
-	<20261124215048.42074-2-pmazzini@gmail.com>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmOmd9Ql
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BFDF1F0089F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:47:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796258871;
+	bh=9F0Sq1/XYfmu4cC4/+gUMQoDxsR8o/OquWeTwFxeYoE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nmOmd9Ql0GhFuakRiwW/A/95Is8RwMUOasRPWtnP/eBmQupUgbcnJn6q6zPPTsK2o
+	 iGJFrPXnSgNCn83e/TwPnXTHM1ZcDwAVHyr+E1Q46U8dvlIykgHZVKRxg0LDQOw2PP
+	 3e2Fjje+57/Jed72IkJF8lg2+8ffhkwng6GvMcRqBAyaE3o2sE0aN24efrPSNs+bWX
+	 MbLu9HoTC7SvdNz5ZB7xGEwFpU6w7AsxMlAcKyJ3GM7NOM63xdSJeGldzSbR4apPLV
+	 C2xs/ymY+y/lJan2eek/oN31OlbGjSHJox7/595KZsVdBGe6STx33Zs4FqjsP9hQig
+	 kePphrzaqPmMA==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2349551366b.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:47:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHdT2RG8vxQpEUOHcj6ZzpnkWzlXR0yWR3Q4Oh6Oy9YSdq3zgs6vjjqBWefVI6uNYAwNQAHfSI9BaPxvWA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9o/bXmPaGUNjq8E0rNpZnvb4bAxYvV5rC42G5pBtqDXJDkNRHx
+	dYqjdTwLUKOAb8RMF8jGGU1VnP/jJ3QMdqzbevf0e5nrLnB0H5RA1GkFJL3VPlrfuBMRICRA8UP
+	7Hsr4S6j/0OUBN2rM+xAQFByyhL31hPoH/JtViowqEQ==
+X-Received: by 2002:a17:907:1b09:b0:c51:e1d8:5748 with SMTP id
+ a640c23a62f3a-c51e1d858b0mr1597251366b.3.1796258869991; Wed, 02 Dec 2026
+ 16:47:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,170 +59,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+ <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+ <awfLp4H_pyefSM5v@fedora> <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
+ <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com> <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
+In-Reply-To: <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Wed, 2 Dec 2026 16:47:37 -0800
+X-Gmail-Original-Message-ID: <CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com>
+X-Gm-Features: Aa3M54rR03bTedOCcLj0Q5FAw2hqERLY3HTuFMwvpGFe_ACXt9_yc1FktOVN76s
+Message-ID: <CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com>
+Subject: Re: Virtual Swap Sync
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, Luka Bai <lukafocus@icloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Barry Song <baohua@kernel.org>, 
+	YoungJun Park <youngjun.park@lge.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
+	Yosry Ahmed <yosry@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 24 Nov 2026 21:50:46 +0000
-Pablo Mazzini <pmazzini@gmail.com> wrote:
+On Sun, Nov 29, 2026 at 2:12=E2=80=AFPM Chris Li <chrisl@kernel.org> wrote:
+>
+> On Sun, Nov 29, 2026 at 9:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wr=
+ote:
+> >
+> > On Fri, Nov 27, 2026 at 1:30=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> w=
+rote:
+> > > Hmm maybe I missed that notifications? Apologies if that's the case -
+> > > I do remember letting you in but I wasn't sure at which time. But you
+> > > were eventually in right? I remember you commenting on some
+> > > overcommiting stuff.
+>
+> He was admitted to the meeting late, and the same thing happened with
+> his rejoining attempt from the waiting room.
+>
+> > TBH It's unfortunate that Baoquan missed about half of the meeting :(
+> > , a lot of shared context was lost there. We can have another sync to
+> > get everyone back on the same page.
+>
+> I took the liberty of sending an invite for this coming Thursday
+> Pacific time. Let's put some discussion there. I would also like to
+> discuss some other swap-related topics there as well. Sorry for the
+> repeated event spam. I will set an end date properly next time.
 
-Hi Pablo,
+First of all, I want to apologize for the spamming created by the
+repeated event invite. Bad idea. Never again.
 
-thanks for respinning this series!
+For tomorrow's discussion agenda:
 
-> prepare_function_table() numbers the IRQ banks from PA, even when PA
-> has none.
+Chris & Kairui: SEE principle:
+1) Simple: Keep things as simple as possible
+2) Enablement: Enable and serve more real-world use cases.
+3) Efficient: If everything else is equal, faster execution and lower
+memory usage are better.
 
-Well, it actually number the IRQ banks starting with 1, because the
-initialisation is wrong. This is a bug in the DT code, just in favour
-of the A523. Because the A523 is actually some oddball: it doesn't
-implement PortA, but has IRQ registers for that (at 0x200). All other
-SoCs so far had a "dense" IRQ register implementation, where only
-implemented banks with IRQ functionality had IRQ registers, right next
-to each other. H3 for instance has IRQs on PortA and PortG, so at 0x200
-there are the IRQ registers for PortA, and at 0x220 the ones for PortG.
-The static pin description explicitly states the IRQ banks in the large
-array, but the DT based code uses the irq_bank_map[] to map between IRQ
-bank and GPIO bank.
+Baoquan: Brief update on XSwap Series
 
-> The static drivers number only the banks that have IRQs, and
-> use irq_bank_map when the IRQ registers do not start at bank 0.
-> 
-> Do the same here, and give the A523 and A733, whose IRQ registers
-> start at PB, the map they need.
+Nhat: VSwap alignment items. (Please fill in the meeting notes, you
+have edit access).
 
-And that's not fully true: The A523 IRQ registers start at PortA in the
-MMIO frame, which violates the "dense IRQ registers" rule of the
-previous SoC.
-And the A733 is a SUNXI_PINCTRL_NCAT3_REG_LAYOUT SoC, which addresses
-the IRQ registers very differently (as part of the GPIO bank
-registers), so it doesn't need the map to find the right IRQ index.
+Other swap related topics are welcome; please let me know.
 
-But the A733 also skips PortA, and as it turns out, the irq_bank_map[]
-can cater for those special cases, so it becomes more of a quirk vehicle
-now.
+If anyone else is interested in joining the Swap Meet meeting, please
+let me know off the list. The invite works best with a Google account,
+as that enables sharing meeting notes.
 
-That's why I think the commit message needs to address those special
-cases, because it's somewhat convoluted, though using the map is a
-clever solution for the problem.
-
-> Apply the map to the A733 register
-> layout too, which so far ignored it. This also fixes PK on both, which
-> was numbered 10 and written past the end of irq_array.
-> 
-> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-> ---
->  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 2 +-
->  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 5 ++++-
->  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 8 +++-----
->  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
->  4 files changed, 12 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> index 001bd42afa3e..f71a229926f5 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> @@ -17,7 +17,7 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
->  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
->  
-
-Please add a comment here, stating that the A523 doesn't implement
-PortA, but has IRQ registers for that port. So we need the map to cater
-for that special case.
-
-> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
->  
->  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
->  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-> index ca82f08a3a65..3ebe926a1bc6 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-> @@ -21,8 +21,11 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
->  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
->  
-
-Here we don't have PortA as well, but want to only list interrupts in
-the DT which really exist. So irq_bank_map[] maps from the IRQs in the
-DT to the GPIO banks. Please state that in a comment:
-
-/* Maps from the interrupts in the DT to the GPIO banks. */
-
-> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-> +
->  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
-> -	.irq_banks = 10,
-> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
-> +	.irq_bank_map = a733_irq_bank_map,
->  	.irq_read_needs_mux = true,
->  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
->  };
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-> index 8bcd566593ae..1577897a0299 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-> @@ -209,7 +209,7 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
->  	 * The extra functions will be filled in later.
->  	 */
->  	irq_bank = 0;
-> -	last_bank = 0;
-> +	last_bank = -1;
-
-In my experiments it just worked to initialise both irq_bank and
-last_bank to -1, which fixes the bug I mentioned above.
-Then we don't need the changes in the rest of this function, below.
-Can you confirm that?
-
->  	for (i = 0; i < npins; i++) {
->  		struct sunxi_desc_pin *pin = &pins[i];
->  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
-> @@ -222,16 +222,14 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
->  		func[1].muxval = 1;
->  
->  		if (irq_mux) {
-> -			if (bank > last_bank)
-> +			if (last_bank >= 0 && bank > last_bank)
->  				irq_bank++;
->  			func[lastfunc].muxval = irq_mux;
->  			func[lastfunc].irqbank = irq_bank;
->  			func[lastfunc].irqnum = pin->pin.number % PINS_PER_BANK;
->  			func[lastfunc].name = "irq";
-> -		}
-> -
-> -		if (bank > last_bank)
->  			last_bank = bank;
-> +		}
->  
->  		pin->functions = func;
->  
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-> index 7c2f29e75519..09ebf67767c0 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
->  
->  static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
->  {
-> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
-> +
->  	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
-> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
-> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
-
-Yes, this change here allows both the A523 and A733 to work around the
-IRQ register oddity on both SoCs.
-
-Cheers,
-Andre
-
->  		       A733_IRQ_REGS_OFFSET;
->  
-> -	return IRQ_REGS_OFFSET +
-> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
-> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
->  }
->  
->  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
-
+Chris
