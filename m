@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316924;
-	b=TH3fLejChFGZQ4vweeM1LuADYAEGE7nIAYDnxEw5KnhCkMPEQaMK42dzKeIoWrFrk2G4
-	 ywEn3YC0Kr7R6GLisielZ82R7a1AkcKGSL+N7EUmpGlp3C0XcOy3D7gofGe1IdM5ijH0u
-	 E/pS6W5/qgYSqjaHHwWjl8gYb7jnDUUwxDqlISQxOBlnX9UqeRJbQNUEuW+oMYl9OPqsc
-	 Pj/YgHtAZqzI3/FQ+RRCT74Di5jtZx9VksPNJGUE+M3h/N/Xi8mmuMniRpQ//163dqm2W
-	 xBVlpZAm1KQ26sb9Bl2A3IRanzCZQFthLuybdropqf6dWOm2Yy3KBVA8pWdJP/JM5uA==
+	t=1796316967;
+	b=CgR71/IQbeaqT5K/YXMxS/YrhdMUZ901tuFFF0roMrsFbqiFCYgFnr4WMomZi5KdKtp0
+	 G8O1UyRalS9ZbLzsHdwClJflMwRJvYXAdALQGFbhiiLWIgSYcjPCaq6uHKp5q5q06/h2B
+	 BgXh6SczyBsUGKiFokjp2sjXz5XBLoUJ0NdwrKMAkPdKFZ+qUg0Mm9vcSkrerkvqjXoRK
+	 I3bQhwWqc+fXGvbNPJ5sLW6qBp8/7QwmH+nZUw5C5dJduCipaxvmH3aYU/8WRzIoT8KR7
+	 0EzxEA54bOkxSbPh38x6IhOteWYHUZX1XtE4BeCIYfC5uRqSR2/LlqOqaFVkxgNFXgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316924;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3lOsIL7u5+LF49x63+CWTp9UakBoN+Mr+rj61Pcb51k=;
-	b=vaWwcHzH29yn4PUXytmcJxZq5PHotEwYuNAq55tGrysE472CnRZc0IwfyfRpZcLcCCr8
-	 3rsDd9Z7uswUWKZFLyUiN2HPTa1A8qZCvgT4T3ywfQd2o0uKL/1EaBdFbHZ1gdGl+/B5n
-	 +iaSBJlibVmUCZ8CjQm+rLfmE30wJmfxtZll24qxjz8QAsdIdWEDCm8UHFYO2hWwEowaU
-	 rg7hVI8WMLtviwgTvm5EbKy48r2xHkgSDH15nSz2CPG64G8zho1njZgr686/GXblDR8Aw
-	 WmoYLfu2e+nzMoQ8sAyr2S7/xG6prz9AZuV39Vq3tqCspBHLY4yRo4I1hkfDNzEOOyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316967;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ANONGIZz34v6i67VdC1JlTahMSsxIuswI+CNYjCG5cQ=;
+	b=B6h6Kn57Deo3z4ti9qeaFenTAhRP7+Ewkninezpx2KwPCiaTb5js1tQHUdUQc36UDprO
+	 El6gh+y/F5aEalKIbjRrNVxjgEO8hmQXZCgk8kZjOGx/3um3w90Z7H8H+Bj8ReXMAW3aP
+	 YhQXv5GZaq6DFBBa1/lYIbOS6qli+4/Azu17uo+KjU6Lf1HMv3Pzf9eHbkSqQwNcUWBFu
+	 TtsXTi4jDKHuwW5SsBdwCFrW/ugVatK91tJpmA5zjdYzM6d70UuiR5f+cC4NCo+DHqs1i
+	 gvuhPmsZGcRI75PABGDXB7pceGUHpH1UOzctFP89DRRQXAKwj9PKI1OpIRtvlIiFijw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hEPlsYMb;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZWjbbfSR;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkDDhQZ2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4549A606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4549A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB029606A32D;
+	Thu,  3 Dec 2026 16:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hEPlsYMb;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZWjbbfSR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316921;
-	bh=sQlCYb935UZeY8kpATJMK7XNj+0pomSstHCza6AcYQw=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=hEPlsYMborROAry1XNVzPJEcbkwzmjPlD0yMch8eUx0k4vMSIU1pOmH+CsdR+YgbK
-	 NBiuhYdErJmXk8Ep6co+FiLbgDPxw0ftb1P9P9V6eT8dGMsy9LDeJe3CfalnKrlPFL
-	 U4xsTLw/TDmCwjgllPoosmbLXmrb40ZCPic3Jha8ssxD/RmHzhlCFC+mmlEMfWK2oJ
-	 AXUKtzNMP/flyybobSyM42eaVxhsOuFvPUu830btg9qpSD4dDrWWKWEXt/jl4px2Rb
-	 WJ7EZuVHSAz4Yf0xdBhslhQWqkFznpvO+izOVgWG8cUJI3sQpleQITt4kSEf7tHVca
-	 oDocgJXsvCKAQ==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id sg6d3C27R+C3BgzVGSiVcw
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:55:21 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316921; bh=sQlCYb935UZeY8kpATJMK7XNj+0pomSstHCza6AcYQw=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=ZWjbbfSRuKCcEAV5FZyH2+tsO6Ev1enC95hCIqFQ1ZHlXoEQ2Fk+4+mEW8k+tFCsj
-	 YiSMR7rsJipgtLPcmxLZDGeF2atS9z4IwwfJ/si493hwmnYiSWwsWYJ4KROQ0AQUhO
-	 ViRmq0YpH/JNR0fZ6keSUtOtN9OTYQJrnhYl83adNmMU5HbtvpAMC7WvHzL1QgGwp/
-	 tfxkiuUPvobDykOtrzKOt/9B6/OJKvOsrDL75LCvj904jGZKbl7EWxWZ6PVpcHaqNF
-	 7s62sP0UaasctP2Z0PpnArL58G+IyNh66fz0TND9Ry0e2FhHM05X9pJFrjw1kiWK0R
-	 lfLcf+EPMXEBw==
-X-Session-ID: o7B8QjtNRtqzdptBZ6aztg
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IZK/KoMlFqJZ+HmwKoEd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id o7B8QjtNRtqzdptBZ6aztg
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:55:21 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] tracing: scope named triggers to a trace instance
-Date: Fri,  4 Dec 2026 01:55:20 +0900
-Message-ID: <179620737571.2194197.4278377734144085291@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkDDhQZ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53F8A1F0089A;
+	Thu,  3 Dec 2026 16:56:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796316966;
+	bh=ANONGIZz34v6i67VdC1JlTahMSsxIuswI+CNYjCG5cQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WkDDhQZ2jZi5zovu6tuWIKw2IPR3LCNoYJrGF8U0bc30o7RRQBjb2OImjtoq8Dvgw
+	 S+6tQG7Nwknn0Dk2bQA1OWvla6orjkxMQgLAsoDK4jPHksBI7lwz/DPijF6TH6hAtg
+	 RoUjvKqmBFJnWo8J1xNPzLNlVYTd6Gq5UgZUfGBSZUkfAkME75kg3r0WCG9FHYkKxg
+	 38/SgUrmHGBUGeeI0gK+6FyI8LYzCSa581r81ZKBQ6nVuFP22W0EIpUs/y0574Ox1A
+	 dzLTiQkzzkAN0C3n54zvIQ1VyW1lbekqThNQn5a/yHnUpNlMnczB/YU0WFme7CZPYW
+	 3NGPcxCfleXxg==
+Date: Thu, 3 Dec 2026 10:56:04 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-clk@vger.kernel.org,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH v6 1/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
+ pin mux
+Message-ID: <179631696413.3478625.16030668256917630224.robh@kernel.org>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+ <20261129-cs7542-syscon-v6-1-553dc4c01460@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,167 +65,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-cs7542-syscon-v6-1-553dc4c01460@gmail.com>
 
-Named histogram triggers are tracked on a single global list, so two trace
-instances can attach to the same named trigger data. Removing the owner
-instance then frees trace event state that the other instance still
-references.
 
-Include the trace array in named-trigger lookup and pause operations so
-sharing remains local to one instance.
+On Sun, 29 Nov 2026 15:00:50 +0300, Fil Dunsky wrote:
+> Describe the GPIO and UART mux functions of the pin controller inside
+> the CS7542 global register block. The parent binding provides the
+> complete example.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/pinctrl/cortina,cs7542-pinctrl.yaml   | 61 ++++++++++++++++++++++
+>  1 file changed, 61 insertions(+)
+> 
 
-Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-The reproducer creates two trace instances, installs histograms with the
-same name in both, removes the instance that owns the shared histogram,
-and then removes the alias instance. Access to tracefs requires root in
-the initial namespace.
-
-The decoded trace is:
-
-  BUG: KASAN: slab-use-after-free in remove_hist_vars
-  Read of size 8
-  remove_hist_vars (kernel/trace/trace_events_hist.c:1110)
-  event_hist_trigger_free (kernel/trace/trace_events_hist.c:6398)
-  event_hist_trigger_named_free (kernel/trace/trace_events_hist.c:6430)
-  clear_event_triggers (kernel/trace/trace_events_trigger.c:649)
-  event_trace_del_tracer (kernel/trace/trace_events.c:4844)
-  __remove_instance (kernel/trace/trace.c:8930)
-
-The patch was tested on v7.4-rc5, rebased onto tracing commit
-175e5f3eddc6 ("tracing: Use test_bit() in event_enable_count_probe()"),
-and built there.
-
- kernel/trace/trace.h                |  4 +++-
- kernel/trace/trace_events_hist.c    | 11 ++++++-----
- kernel/trace/trace_events_trigger.c |  9 ++++++---
- 3 files changed, 15 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index ff08474d6e79..67e904b8bc03 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1935,6 +1935,7 @@ struct event_trigger_data {
- 	struct event_filter __rcu	*filter;
- 	char				*filter_str;
- 	void				*private_data;
-+	struct trace_array		*tr;
- 	bool				paused;
- 	bool				paused_tmp;
- 	struct list_head		list;
-@@ -1986,7 +1987,8 @@ extern void update_cond_flag(struct trace_event_file *file);
- extern int set_trigger_filter(char *filter_str,
- 			      struct event_trigger_data *trigger_data,
- 			      struct trace_event_file *file);
--extern struct event_trigger_data *find_named_trigger(const char *name);
-+struct event_trigger_data *find_named_trigger(const char *name,
-+					      struct trace_array *tr);
- extern bool is_named_trigger(struct event_trigger_data *test);
- extern int save_named_trigger(const char *name,
- 			      struct event_trigger_data *data);
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..eb01f85c0653 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6558,7 +6558,7 @@ static bool existing_hist_update_only(char *glob,
- 		goto out;
- 
- 	if (hist_data->attrs->name) {
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 		if (named_data) {
- 			if (!hist_trigger_match(data, named_data, named_data,
- 						true))
-@@ -6617,7 +6617,7 @@ static int hist_register_trigger(char *glob,
- 	int ret = 0;
- 
- 	if (hist_data->attrs->name) {
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 		if (named_data) {
- 			if (!hist_trigger_match(data, named_data, named_data,
- 						true)) {
-@@ -6727,7 +6727,7 @@ static bool have_hist_trigger_match(struct event_trigger_data *data,
- 	lockdep_assert_held(&event_mutex);
- 
- 	if (hist_data->attrs->name)
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 
- 	list_for_each_entry(test, &file->triggers, list) {
- 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
-@@ -6750,7 +6750,7 @@ static bool hist_trigger_check_refs(struct event_trigger_data *data,
- 	lockdep_assert_held(&event_mutex);
- 
- 	if (hist_data->attrs->name)
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 
- 	list_for_each_entry(test, &file->triggers, list) {
- 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
-@@ -6787,7 +6787,7 @@ static void hist_unregister_trigger(char *glob,
- 	lockdep_assert_held(&event_mutex);
- 
- 	if (hist_data->attrs->name)
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 
- 	list_for_each_entry(iter, &file->triggers, list) {
- 		if (iter->cmd_ops->trigger_type == ETT_EVENT_HIST) {
-@@ -6944,6 +6944,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		ret = -ENOMEM;
- 		goto out_free;
- 	}
-+	trigger_data->tr = file->tr;
- 
- 	ret = event_trigger_set_filter(cmd_ops, file, filter, trigger_data);
- 	if (ret < 0)
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index a2487ad7fef8..895a82dacb1b 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -1261,6 +1261,7 @@ static LIST_HEAD(named_triggers);
- /**
-  * find_named_trigger - Find the common named trigger associated with @name
-  * @name: The name of the set of named triggers to find the common data for
-+ * @tr: The trace array containing the named trigger
-  *
-  * Named triggers are sets of triggers that share a common set of
-  * trigger data.  The first named trigger registered with a given name
-@@ -1272,7 +1273,8 @@ static LIST_HEAD(named_triggers);
-  * Return: the common trigger data for the given named trigger on
-  * success, NULL otherwise.
-  */
--struct event_trigger_data *find_named_trigger(const char *name)
-+struct event_trigger_data *find_named_trigger(const char *name,
-+					      struct trace_array *tr)
- {
- 	struct event_trigger_data *data;
- 
-@@ -1282,7 +1284,7 @@ struct event_trigger_data *find_named_trigger(const char *name)
- 	list_for_each_entry(data, &named_triggers, named_list) {
- 		if (data->named_data)
- 			continue;
--		if (strcmp(data->name, name) == 0)
-+		if (data->tr == tr && strcmp(data->name, name) == 0)
- 			return data;
- 	}
- 
-@@ -1342,7 +1344,8 @@ static void __pause_named_trigger(struct event_trigger_data *data, bool pause)
- 	struct event_trigger_data *test;
- 
- 	list_for_each_entry(test, &named_triggers, named_list) {
--		if (strcmp(test->name, data->name) == 0) {
-+		if (test->tr == data->tr &&
-+		    strcmp(test->name, data->name) == 0) {
- 			if (pause) {
- 				test->paused_tmp = test->paused;
- 				test->paused = true;
--- 
-2.43.0
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
