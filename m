@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796321864;
-	b=q9W5/01bVdL6bHmacvPKfEhkmZPl+3mnYoeOivq6q1/gDjF7cCWV6dbDcXr/20BDmcqg
-	 C0ERHU/rPcw7n7jajk26z6d9jMyMY3wFA5w9RMmTlVE9Dh1QnPH3nLcw9+M+AhP4cTh6P
-	 IcgYBsuAeMq8D7mXV2MtH76Mz/oqKHC22Ey4Gkplk008GiqIdAblsU6EzTMms++d8Wr2x
-	 6DQqCSVX5UsRVltbrK9wV97u/ON7F7r4ev4AmYJ1IPHEgph28HgJIrM855Ggc79umJnR3
-	 kBN5ywfPDsYTG4zHjsUeWIjcHh+PyTKvXJVPUdpdsbz5TDVmx0ndqe6+y43JYs+Z3Tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
-	b=i368mO0LOpeg2ICvcRviGGu/wSWUgByhnh+2fMKkZIbHrzGig3zqjZZPZCKRSuhGsv0O
-	 iFFVznuTK4Y3dYaQ7jibjseI53ERz2fGuXj02AcNHDyzVNq93D8YnbLqoCNmmW5ubT9Ar
-	 dWn6Se6ldoy7xtTxuQiA8UKKAWAaJjFfOIa/Oao9VCBjm7Tt7EL98ooDu+2N1uRnyK2eD
-	 c6u54OTR8AYDh7j59FfHJUJrSgf7Iq30t9eXSU/qdFYkjdEf81s3vlDXdGQI/YvXx3xzi
-	 z9EeDEVBfEqU6ZnbzXQTmyovzmC0Pc+BlrSRzn59XOsNJ6zRKtcL45R3VNIgURjobHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UXQ3v/a6";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866EF606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 866EF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXQ3v/a6
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso25323666b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:17:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796321863; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lraG7icjwCDZ6Qr75c2xD2jhRUzZg1ZwFv8GnEebRcOup9/RNnJ4Cus52rkPSQcYjM
-         MfZykS6JBrbaRO7W3iWUUnKvT4QLj8f/6PUjJcvdiPncRySifW0y7bmJRPaet80wFeFg
-         5qGy/mHLBLmLrwax2CammDfNem3TTxzZr7qpRi2S5lI4p9jTYJcdptMouhv1ndyddlyW
-         eNMnDzWeZLJjedQXYYWabuX0baFXg0VmAfnypCGb+Ly5al/keOPBLcfpbNHQHXYThTeD
-         rnMrJ4bixZeRpoed/xAZgpcNeF6UtJklsuYtU2jPc4K2Yw1oRP1DYVrBjPQgYK8iD9hP
-         32vA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
-        fh=9emsPGnH2zKb0SqjQI1KLLU1sBRaYQMmqt3aTAB73ls=;
-        b=NEEyx9gL2aDgfhhVCk3j5/EL3zGODoi5IeZoDifHupIRcjZwjIHsOk+AsDto/r36fL
-         GT5DJyO/vtm0bay6TELWtetSdxEx80qTtk8b89psTGOo8vbC86WnYWZQX7u/1iDHVFlg
-         U2NgUSV4tJ5BdgmGlRbn0wG7ly3/3YjQ98E/oTQ6DmQAf6Yjy4ReA4EijNTqMv/aIyU4
-         phKNb4vwvU41z915QLjJ31cV7I70rFW78AxImArFLxgQ0hqI2UawrsIufokTYYMUko5K
-         vgvYIPU+xae3XYzwucvyULPGWkEKHfNwcQ2+N4nRGovIG3OhBd2esB2ne2EBBlu6hi7Z
-         JmEw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321863; x=1796926663; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
-        b=UXQ3v/a6Bn576G29w9at+nKQgNa35UoX+opVxfaZSOQxYoV0fcyy3SNl7kCUqe4JG4
-         HIuUZg/G5bf8FlnGaLYuWYHIGT7y+ogljPaLqSgIVej4RepyXZCjUkPQCcDJvmbxxoM6
-         iYNt0kVxmHi9Yb+z5KWrzaUGdwekAf+YrD/D7Q4uVyKBxx3YLlaflJQRXglpk7a5fhAe
-         wDmQa+5LsWrvjzd8GoaQIazvEob47KsVkuB+GGlo0XyhDE0aMajDeJkjZs9LPmK8aDZQ
-         cLxV763uPP5X2p36J8GoYFhA7ellmrQenbZ8A5wtTIQgMXp2rz8Ro9CxrO3uAKmRGNH3
-         lBuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321863; x=1796926663;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
-        b=Rs0LqNgp79DDzfAFpyN5aQINw48kaWBYGBEZRLq25O3Y0sR6fGedDk3WWdj7GO/xUf
-         e6dt5mvfmsjxjQMFAQCp9vULLQIzKi+q7AMplGoDGRyc5yfXRmcleBn/WaFYqAQKdLRj
-         o1Hs3qfWodm8ZICflXyVPHL6EUxZuajSSWuzcg/0ZRWWX7NHz1El9K7gu5c3tubQ26G2
-         yjSql/2TgR9t47Wb6r3cYJbfVC2vPV7ishiz9mrvCXWJNkCczq9M6Ha76U3AVoJUhpR1
-         l6G7wBo7vvGzce+zVmCqKsqA9jGduU8x+2Ukti12TP4zo7S3cTyxO78TnOanMSWClsRp
-         fdAA==
-X-Forwarded-Encrypted: i=1; AL+hErE7LIPQTzXaxoBJwa1ON9agyjjVDAxZl3wKZF8YW1lCHOtfROZp/MyGEl46xetEz3gkgAVuRaPsc64lQ4k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JRHjRR7wl7b0KFtdZGJj0iPKqwuwcsZJuUKRWxzICReMgliki
-	DPihruqFXv3oDCLWXl7LQ9rlQeH2wv3JOaNvir5NFRVj36j3HUD8FjrlKGWGrV7gXF0Onr33/dE
-	5gGEi7zFvbhEWknvgYTXmgHRbPqzAtn4=
-X-Gm-Gg: AZFdTZfcDGRr119sU26uR8haM2Qu4wF0C3W7JRoGrkfFWL/XkZ2w5LTA4O4FO35JPox
-	rHVky8ifGoOabjs8fdH0/CU35c5lJ7aHes8/dLtT5ZWC1wKUQbOBubRI4021IXDNOf41ilwSLSQ
-	jvpP/MImIuJ6tI6Zrqb6lT9v0EzCNbEQ/7hlOuop56gARvLNohMISEZiGyx401gMepws9TvNTNY
-	y7FaIBEzLD9uRK5j4KD9CVjgbvj2xtnuwwm24CbA775gyKyFn0yCVcPTIA/5nsBnKVVZ3dYLmO4
-	LxKlmMDrz/gv6FApQN8Kspbwdv5gbk+CQKf0ysJMt4VYPAUrIhAIYDSJbA7L2lixLyah8NBNh0i
-	sWKr55ToEHuowvFltjTdQnhI2KeMLRV7BcDlcXQ==
-X-Received: by 2002:a17:907:9348:b0:c52:5c23:4840 with SMTP id
- a640c23a62f3a-c525c23487bmr18475666b.49.1796321862483; Thu, 03 Dec 2026
- 10:17:42 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796321900;
+	b=TOGTNAswFnvu0dpJxgF6SUeBqQlQQD/bNMC14uL7M1wYLjPyX+7kBGeLl2xtptaXxBZI
+	 SanOqOtWQ2+pirxMaZMpFH3n/2OT5k2qsUY5Mw/apY7AtLB5QRq/LP71XqmIhnFjTKiBC
+	 G55zOoMv2/sRup0fuptZ3DKROF2/IskOruxfWIYyP80tw3q4hIDQpQjfNFy1mz8p7K3YA
+	 rr49tVLR5E+tM8cUxrxSeds9NC8bHVdiYECcw7Ar9xx5vFE+DX/tlhGJb9WO+ib5JEJi1
+	 8fT4iP6ehNM0gM+xZSWvlQ2V48Jc0otZ139OGo5+ilSg4kIo1y83zTOeNijY2lSRsEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321900;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=9uudObivaJFy7NgQpU+RGG6TpUWfuykVMlBF02uULkY=;
+	b=az6VM9MXafsyy9AcBeAM+ysJRFp0b1Cqznr5RLEbZYwS2O+1eMYto2AI8CkRlzqwW8WB
+	 Ja+TYrz/gWyKJOGtx3jxJr7u4fYgAHxJzJL9bdWGRKJzKW+f/nHboPL3f78vxB/otrwV6
+	 ZQYKPRFCGa6UjW7/b8B33PhQJVcDjMH3FcqD+F6Skgv4FtZRIDdpgqJE2vuFFUKSylA1t
+	 +jH0bqvXZr2B2mK+C1V1tLNtEcTrkhjtq97PgXz/JosTeMWQ+Zwolj2pDSnbNYNFuIFdq
+	 qZQfWt1ZSXT+mWRd3qX8fx7SjYLwr4wLeZFOsFQ9FkYggf6ky2u+oWnVYUhXtmXTi+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F5D7606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:18:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5D7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jgNCb4Q5Pzg1cV;
+	Fri,  4 Dec 2026 02:18:03 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jgNCY07YbzVcB5;
+	Fri,  4 Dec 2026 02:18:01 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 6B0DE3453CEB;
+	Fri,  4 Dec 2026 02:16:33 +0800 (CST)
+Received: from qiuzhiteng-2U-Workstation.hygon.cn (172.25.64.90) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Fri, 4 Dec 2026 02:18:00 +0800
+From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>
+CC: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
+	<joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
+	<gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, Xin Hao
+	<xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, Yuan
+ Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, Jianyong Wu
+	<wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, Yibin Liu
+	<liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Subject: [PATCH v5] mm/migrate: don't batch the TLB flush when there is nothing to batch
+Date: Fri, 4 Dec 2026 02:17:41 +0800
+Message-ID: <20261203181741.2318590-1-qiuzhiteng@hygon.cn>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,281 +65,231 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128095254.358131-1-william@wkennington.com>
-In-Reply-To: <20261128095254.358131-1-william@wkennington.com>
-From: Tomer Maimon <tmaimon77@gmail.com>
-Date: Thu, 3 Dec 2026 20:17:31 +0200
-X-Gm-Features: Aa3M54rLo2BUUgIUcJ9seSnotvrdG6rXyFTxxCyrBiKQGH5S_ctVLu8u3RNe8yQ
-Message-ID: <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
-Subject: Re: [PATCH v3] ARM: npcm: Add CPU hotplug callbacks for kexec support
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
-	Benjamin Fair <benjaminfair@google.com>, openbmc@lists.ozlabs.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-Hi William,
+NUMA balancing migrates one folio at a time, but since commit
+7e12beb8ca2a ("migrate_pages: batch flushing TLB") it still unmaps with
+TTU_BATCH_FLUSH like any other MIGRATE_ASYNC migration.  When the batch
+holds one small folio mapped only once, there is nothing to batch, and
+the batched unmap can leave mm->tlb_flush_batched pending, so the NUMA
+scanner's next change_pte_range() can call flush_tlb_mm() before
+changing the PTE table.  With migrations running concurrently, that
+state keeps being refilled, and on this workload the scanner often
+flushes the whole mm as it walks the PTE tables.
 
-Sorry for the late reply, and thanks for updating the patch.
-What workflow are you looking to enable with kexec on NPCM7xx? It
-would help to understand where a normal reboot isn't sufficient.
-Have you tested repeated CPU1 offline/online cycles and a kexec into a
-second kernel that successfully brings CPU1 online?
+This slows scanning and keeps mm->tlb_flush_pending raised longer.  On
+x86, a migration that unmaps a PROT_NONE PTE while mm->tlb_flush_pending
+is set gets true from pte_accessible() and needs a flush too.  Without
+INVLPGB, the resulting arch_tlbbatch_flush() is a full flush.  The two
+feed each other.  In one run, 33% of the migrations overlapped a scan
+pass, although passes covered only 9% of the time.
 
-Thanks,
+On a two-socket Hygon 7447V (384 logical CPUs, 12 NUMA nodes), both
+kernels used the same v7.4-rc4-based mm-unstable tree and the same two
+Hygon die and LLC topology fixes.  The benchmark combined pointer
+chasing and allocations across 384 threads on a 120 GiB anonymous
+working set backed by 4 KiB pages.  For each seed, both kernels ran
+for 180 seconds with NUMA balancing on and 180 seconds with it off.
 
-Tomer
+             Throughput (million operations/s)       TLB IRQs/migrated page
+             balancing on       balancing off           balancing on
+  seed       base   patched      base   patched          base   patched
+  1013      17.41     27.88     26.85     26.98         207.5      29.8
+  1019      18.46     29.12     26.60     27.08         199.7      26.1
+  1021      25.57     28.33     27.08     26.85         181.0      29.1
 
-On Sat, 28 Nov 2026 at 11:52, William A. Kennington III
-<william@wkennington.com> wrote:
->
-> kexec_load() fails with -EINVAL on NPCM7xx because the platform does not
-> provide the CPU hotplug callbacks that machine_kexec_prepare() requires
-> on SMP systems. Add them.
->
-> The NPCM7xx cannot reset or power down a single core, so hand an offlined
-> core back to the boot ROM instead of leaving it in a WFI loop in kernel
-> text. The dying core switches to a static stack, takes the identity
-> mapping, disables caches and branch prediction, flushes L1, leaves
-> coherency, turns the MMU off and jumps to the reset vector in the ROM.
-> The ROM then parks it as it does after a real reset, overwriting SCRPAD
-> and waiting in WFE for npcm7xx_smp_boot_secondary(). The core can
-> therefore be brought back online, and it no longer executes from RAM that
-> a kexec'd kernel is free to overwrite.
->
-> cpu_kill() waits for the ROM to overwrite the kernel entry point left in
-> SCRPAD before reporting the core dead.
->
-> Map the GCR once in smp_prepare_cpus() since it is now also needed after
-> init.
->
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
-> ---
-> Changes in v3:
-> - Park offlined secondary cores back in the boot ROM reset vector instead of a
->   WFI loop in kernel text so cores can be re-onlined and do not execute from
->   RAM across kexec.
-> - Poll GCR SCRPAD in cpu_kill() until the ROM overwrites the kernel entry
->   point, and map GCR once in smp_prepare_cpus().
-> - Drop Tomer's Reviewed-by due to the implementation rewrite.
-> - Link to v2: https://lore.kernel.org/r/20231102101009.15104-1-william@wkennington.com
->
-> Changes in v2:
-> - Fix NPCM7xx/NPCN8xx typo in the commit message.
->
->  arch/arm/mach-npcm/headsmp.S |  38 ++++++++++++
->  arch/arm/mach-npcm/platsmp.c | 109 ++++++++++++++++++++++++++++-------
->  2 files changed, 127 insertions(+), 20 deletions(-)
->
-> diff --git a/arch/arm/mach-npcm/headsmp.S b/arch/arm/mach-npcm/headsmp.S
-> index 84d2b6daaf0b..1718b70b7e1d 100644
-> --- a/arch/arm/mach-npcm/headsmp.S
-> +++ b/arch/arm/mach-npcm/headsmp.S
-> @@ -5,6 +5,7 @@
->  #include <linux/linkage.h>
->  #include <linux/init.h>
->  #include <asm/assembler.h>
-> +#include <asm/cp15.h>
->
->  .arch armv7-a
->
-> @@ -17,3 +18,40 @@ ENTRY(npcm7xx_secondary_startup)
->
->         b       secondary_startup
->  ENDPROC(npcm7xx_secondary_startup)
-> +
-> +#ifdef CONFIG_HOTPLUG_CPU
-> +/*
-> + * void npcm7xx_cpu_park(unsigned long phys_reset, unsigned long rom_addr)
-> + *
-> + * Exit cache coherency and jump back to the boot ROM reset vector via
-> + * cpu_reset() in the identity mapping.  Must be called after
-> + * setup_mm_for_reboot() with IRQs and FIQs disabled, and must not access
-> + * memory or the stack once SCTLR.C is cleared.
-> + */
-> +ENTRY(npcm7xx_cpu_park)
-> +       mov     r7, r0
-> +       mov     r8, r1
-> +
-> +       mrc     p15, 0, r0, c1, c0, 0
-> +       bic     r0, r0, #(CR_I | CR_Z)
-> +       bic     r0, r0, #(CR_C | CR_A)
-> +       mcr     p15, 0, r0, c1, c0, 0
-> +       isb
-> +
-> +       bl      v7_flush_dcache_louis
-> +
-> +       mrc     p15, 0, r0, c1, c0, 1
-> +       bic     r0, r0, #(1 << 6)               @ clear ACTLR.SMP
-> +       mcr     p15, 0, r0, c1, c0, 1
-> +
-> +       mov     r0, #0
-> +       mcr     p15, 0, r0, c7, c5, 0           @ ICIALLU
-> +       mcr     p15, 0, r0, c7, c5, 6           @ BPIALL
-> +       dsb
-> +       isb
-> +
-> +       mov     r0, r8
-> +       mov     r1, #0
-> +       bx      r7
-> +ENDPROC(npcm7xx_cpu_park)
-> +#endif
-> diff --git a/arch/arm/mach-npcm/platsmp.c b/arch/arm/mach-npcm/platsmp.c
-> index 4c1fc9983746..6055d44075ac 100644
-> --- a/arch/arm/mach-npcm/platsmp.c
-> +++ b/arch/arm/mach-npcm/platsmp.c
-> @@ -7,37 +7,35 @@
->  #include <linux/delay.h>
->  #include <linux/smp.h>
->  #include <linux/io.h>
-> +#include <linux/iopoll.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
->  #include <asm/cacheflush.h>
-> +#include <asm/idmap.h>
-> +#include <asm/irqflags.h>
-> +#include <asm/proc-fns.h>
->  #include <asm/smp.h>
->  #include <asm/smp_plat.h>
->  #include <asm/smp_scu.h>
->
->  #define NPCM7XX_SCRPAD_REG 0x13c
->
-> +/* The boot ROM is mapped at the high vectors and holds the reset vector. */
-> +#define NPCM7XX_ROM_RESET_VECTOR 0xffff0000
-> +
->  extern void npcm7xx_secondary_startup(void);
-> +#ifdef CONFIG_HOTPLUG_CPU
-> +extern void __noreturn npcm7xx_cpu_park(unsigned long phys_reset,
-> +                                       unsigned long rom_addr);
-> +#endif
-> +
-> +static void __iomem *gcr_base;
->
->  static int npcm7xx_smp_boot_secondary(unsigned int cpu,
->                                       struct task_struct *idle)
->  {
-> -       struct device_node *gcr_np;
-> -       void __iomem *gcr_base;
-> -       int ret = 0;
-> -
-> -       gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
-> -       if (!gcr_np) {
-> -               pr_err("no gcr device node\n");
-> -               ret = -ENODEV;
-> -               goto out;
-> -       }
-> -       gcr_base = of_iomap(gcr_np, 0);
-> -       of_node_put(gcr_np);
-> -       if (!gcr_base) {
-> -               pr_err("could not iomap gcr");
-> -               ret = -ENOMEM;
-> -               goto out;
-> -       }
-> +       if (!gcr_base)
-> +               return -ENODEV;
->
->         /* give boot ROM kernel start address. */
->         iowrite32(__pa_symbol(npcm7xx_secondary_startup), gcr_base +
-> @@ -45,13 +43,12 @@ static int npcm7xx_smp_boot_secondary(unsigned int cpu,
->         /* make sure the previous write is seen by all observers. */
->         dsb_sev();
->
-> -       iounmap(gcr_base);
-> -out:
-> -       return ret;
-> +       return 0;
->  }
->
->  static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
->  {
-> +       struct device_node *gcr_np;
->         struct device_node *scu_np;
->         void __iomem *scu_base;
->
-> @@ -70,11 +67,83 @@ static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
->         scu_enable(scu_base);
->
->         iounmap(scu_base);
-> +
-> +       gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
-> +       if (!gcr_np) {
-> +               pr_err("no gcr device node\n");
-> +               return;
-> +       }
-> +       gcr_base = of_iomap(gcr_np, 0);
-> +       of_node_put(gcr_np);
-> +       if (!gcr_base)
-> +               pr_err("could not iomap gcr\n");
-> +}
-> +
-> +#ifdef CONFIG_HOTPLUG_CPU
-> +/*
-> + * The dying CPU moves to this stack before it takes the identity mapping,
-> + * because its vmapped idle stack is not guaranteed to be mapped there. One
-> + * stack is enough: CPU hotplug is serialised and npcm7xx_cpu_kill() waits
-> + * for the CPU to leave the kernel.
-> + */
-> +static u64 npcm7xx_cpu_die_stack[64];
-> +
-> +/*
-> + * The SoC cannot reset or power down a single core, so hand the core back
-> + * to the boot ROM instead. Entered through the reset vector with the MMU
-> + * and caches off, the ROM parks a secondary core the same way it does
-> + * after a real reset: it overwrites SCRPAD and waits in WFE for
-> + * npcm7xx_smp_boot_secondary(). The core no longer executes from RAM.
-> + */
-> +static void __noreturn npcm7xx_cpu_reset(void)
-> +{
-> +       unsigned long phys_reset = virt_to_idmap(cpu_reset);
-> +
-> +       setup_mm_for_reboot();
-> +       npcm7xx_cpu_park(phys_reset, NPCM7XX_ROM_RESET_VECTOR);
-> +}
-> +
-> +static void npcm7xx_cpu_die(unsigned int cpu)
-> +{
-> +       u64 *stack = npcm7xx_cpu_die_stack +
-> +                    ARRAY_SIZE(npcm7xx_cpu_die_stack);
-> +
-> +       local_fiq_disable();
-> +
-> +       asm volatile("mov\tsp, %0\n\t"
-> +                    "mov\tfp, #0\n\t"
-> +                    "bx\t%1"
-> +                    :
-> +                    : "r" (stack), "r" (npcm7xx_cpu_reset)
-> +                    : "memory");
-> +
-> +       unreachable();
-> +}
-> +
-> +static int npcm7xx_cpu_kill(unsigned int cpu)
-> +{
-> +       u32 val;
-> +
-> +       if (!gcr_base)
-> +               return 0;
-> +
-> +       /*
-> +        * The boot ROM overwrites the kernel entry point left in SCRPAD once
-> +        * the core is parked, so wait for that before declaring it dead.
-> +        */
-> +       return !readl_poll_timeout(gcr_base + NPCM7XX_SCRPAD_REG, val,
-> +                                  val != __pa_symbol(npcm7xx_secondary_startup),
-> +                                  100, 100 * USEC_PER_MSEC);
->  }
-> +#endif
->
->  static struct smp_operations npcm7xx_smp_ops __initdata = {
->         .smp_prepare_cpus = npcm7xx_smp_prepare_cpus,
->         .smp_boot_secondary = npcm7xx_smp_boot_secondary,
-> +#ifdef CONFIG_HOTPLUG_CPU
-> +       .cpu_die = npcm7xx_cpu_die,
-> +       .cpu_kill = npcm7xx_cpu_kill,
-> +#endif
->  };
->
->  CPU_METHOD_OF_DECLARE(npcm7xx_smp, "nuvoton,npcm750-smp", &npcm7xx_smp_ops);
+With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
+across the three seeds.  With balancing off, the changes were +0.5%,
++1.8% and -0.8%.  The last two columns divide the system-wide increase
+in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
+in numa_pages_migrated in /proc/vmstat over the same run.
+
+Let migrate_pages_batch() choose the unmap flags for asynchronous
+migration.  If a mapped folio is selected for a batched flush, set
+flush_deferred and keep it set across retry passes.  This lets the tail
+share any flush already queued.  Otherwise, when only one small folio
+remains and folio_maybe_mapped_shared() is false, omit TTU_BATCH_FLUSH
+so try_to_migrate_one() uses ptep_clear_flush().  Large folios keep
+their existing behavior.  For PMD-mapped THPs, set_pmd_migration_entry()
+flushes regardless of TTU_BATCH_FLUSH.
+
+Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
+Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+---
+Changes in v5:
+ - Incorporated Andrew Morton's fix to v4, following David
+   Hildenbrand's review. Pass the current list to folio_migrate_ttu_flags()
+   and explain each batching condition next to its check.
+ - Rebased on mm-unstable e685fdf67323. migrate_pages_batch() now moves
+   source folios from the input list to pending_folios as it allocates
+   destinations. The unmap loop walks new_folios, so check that list
+   when deciding whether the current folio is the last one.
+ - Track flush_deferred throughout the batch, including retry passes.
+   A singular new_folios list says nothing about earlier folios. If a
+   mapped folio was selected for a batched flush, keep batching the
+   tail so it can share any flush the earlier unmap queued. Unmapped
+   folios do not set the flag, so the sole mapped tail of a split THP
+   can still take the direct path.
+ - The batching decision changed since v4, so please review it afresh.
+
+Changes in v4:
+ - Compute the try_to_migrate() flags in migrate_pages_batch() with a
+   helper and pass them to migrate_folio_unmap() instead of a bool, as
+   suggested by David.
+ - Go back to v2's check, limited to small folios, using
+   folio_maybe_mapped_shared() as Zi suggested.  folio_mapcount() would
+   stop being a good hint for large folios once try_to_unmap() batches
+   them better (David).
+ - Shorter comment (Zi).
+
+Changes in v3:
+ - Use folio_mapcount() for the check, as Ying suggested.
+ - Cut the changelog down.
+
+Changes in v2:
+ - Pass the try_to_migrate() flags directly and use single_folio in
+   the VM_WARN_ON_ONCE(), as suggested by Ying.
+ - Rewrote the changelog after looking into why b99a342d4f11 does not
+   avoid the flush here.
+
+v4: https://lore.kernel.org/r/20261112010357.2739389-1-qiuzhiteng@hygon.cn
+v3: https://lore.kernel.org/r/20261109122915.2150586-1-qiuzhiteng@hygon.cn
+v2: https://lore.kernel.org/r/20261107143456.1590658-1-qiuzhiteng@hygon.cn
+v1: https://lore.kernel.org/r/20261106041628.1177963-1-qiuzhiteng@hygon.cn
+
+Earlier measurements on v7.3, on x86 without INVLPGB, used the v4 check:
+
+                                     v7.3          patched
+  throughput loss from balancing     13.0-16.5%    0.5-6.3%
+  TLB interrupts per migrated page   202-210       12.7-13.6
+  average scanner mmu_gather time    ~90 ms        ~6.7 ms
+
+The mmu_gather times were measured in separate instrumented runs.
+
+On mm-new with v4, three balancing on/off pairs gave a 1.9-2.9%
+loss and 13.2-14.6 TLB interrupts per migrated page.
+
+In a KVM guest with 192 vCPUs and a 60 GiB working set, throughput
+with balancing on changed by -6.6%, -0.1% and +5.5% for the same
+three seeds.  The median change was -0.1%.  In the baseline pilot,
+the two runs with balancing on differed by 4.5% of their mean.
+
+Both kernels were also tested with identical instrumentation in an
+8-vCPU, 8 GiB KVM guest with two NUMA nodes.
+
+ - When move_pages() migrated one private 4 KiB page, the baseline
+   deferred the PTE flush.  Later, flush_tlb_batched_pending() flushed
+   the whole mm.  The trace identified the mm but did not record the
+   caller.  The patched kernel used ptep_clear_flush() on that PTE.
+ - After a forced 2 MiB THP split, only the last of 512 sub-folios was
+   still mapped.  The baseline deferred its PTE flush, while the
+   patched kernel flushed it directly.
+ - Both kernels selected TTU_BATCH_FLUSH for all eight privately
+   mapped folios in one batch, including the last folio.
+ - Both kernels selected TTU_BATCH_FLUSH for an intact 2 MiB THP.
+   The PTE-level probe did not fire in this test.
+
+A 60-second CONFIG_DEBUG_VM stress test raced NUMA balancing with
+fork(), MADV_DONTNEED and move_pages().  Its data checks passed on
+both kernels.
+
+In separate two-node guest tests, all six mm migration selftests
+passed on both kernels. All 14 available LTP move_pages and
+migrate_pages test programs also passed on both kernels.
+
+No Fixes: tag, as this is a performance trade-off that has been there
+since v6.3 and nobody has reported it as a regression.  Happy to add
+one if you think it should have one.
+
+ mm/migrate.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 43 insertions(+), 3 deletions(-)
+
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 96b66a272..731d66110 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1229,9 +1229,37 @@ static void migrate_folio_done(struct folio *src,
+ 		folio_put(src);
+ }
+ 
++static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
++					      enum migrate_mode mode,
++					      struct list_head *new_folios,
++					      bool flush_deferred)
++{
++	if (mode != MIGRATE_ASYNC)
++		return 0;
++
++	/* Merge with the flush an earlier folio of this batch queued. */
++	if (flush_deferred)
++		return TTU_BATCH_FLUSH;
++
++	/* A batch with multiple folios can benefit from a batched flush. */
++	if (!list_is_singular(new_folios))
++		return TTU_BATCH_FLUSH;
++
++	/* Keep the existing flush behavior for large folios. */
++	if (folio_test_large(folio))
++		return TTU_BATCH_FLUSH;
++
++	/* A shared mapping can have more than one PTE to flush. */
++	if (folio_maybe_mapped_shared(folio))
++		return TTU_BATCH_FLUSH;
++
++	return 0;
++}
++
+ /* Obtain the lock on page, remove all ptes. */
+ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+-		enum migrate_mode mode, struct list_head *ret)
++		enum migrate_mode mode, enum ttu_flags ttu,
++		struct list_head *ret)
+ {
+ 	int rc = -EAGAIN;
+ 	int old_folio_state = 0;
+@@ -1345,7 +1373,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+ 		/* Establish migration ptes */
+ 		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
+ 			       !folio_test_ksm(src) && !anon_vma, src);
+-		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
++		try_to_migrate(src, ttu);
+ 		old_folio_state |= FOLIO_WAS_MAPPED;
+ 	}
+ 
+@@ -1858,6 +1886,8 @@ static int migrate_pages_batch(struct list_head *from,
+ 	LIST_HEAD(unmap_folios);
+ 	LIST_HEAD(dst_folios);
+ 	bool nosplit = (reason == MR_NUMA_MISPLACED);
++	bool flush_deferred = false;
++	enum ttu_flags ttu;
+ 
+ 	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
+ 			!list_empty(from) && !list_is_singular(from));
+@@ -2020,7 +2050,17 @@ static int migrate_pages_batch(struct list_head *from,
+ 
+ 			cond_resched_tasks_rcu_qs();
+ 
+-			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
++			ttu = folio_migrate_ttu_flags(folio, mode,
++						      &new_folios, flush_deferred);
++			/*
++			 * A folio that looks mapped here may leave a flush
++			 * queued, which the rest of the batch can merge with.
++			 */
++			if (ttu == TTU_BATCH_FLUSH && folio_mapped(folio))
++				flush_deferred = true;
++
++			rc = migrate_folio_unmap(folio, dst, mode, ttu,
++						 ret_folios);
+ 			/*
+ 			 * The rules are:
+ 			 *	0: folio will be put on unmap_folios list,
+
+base-commit: e685fdf67323bade713c5f81015eda5094b3261b
+-- 
+2.51.0
+
+
