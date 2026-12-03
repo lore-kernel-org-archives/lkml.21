@@ -1,53 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270912;
-	b=GmQDTEt758jj5D0FcpJ3Futs//WhWPozPeiuLlbZ214aYfZ15yjjFw1MMFa0dIX0T2q6
-	 RJ7aEEuPHlsFMKxFbptIAlrQ6zd0ze+vuMXB1s0S8QIwB5mvD3hM3CiDqa469lUgYwImF
-	 nuynSjF8ONUU+I4rzqbX51TyRrWjIx3Xs6iztS7oohqliPtI3h66pS/ZuX7+mxW++67St
-	 3R1euy9Xj1uU/yhqjoTcSd2n9MIPnJqFNc78PTQy6lcS8W4wkwOcPWDe2vRlO0QpJH5X1
-	 wTfAcTw3h1RZV9X054UuMSHEyqdL9p4pQARxnZnufKf6kC0hOazAoqgNRLsdanfElSQ==
+	t=1796270968;
+	b=QwSImEgiGWArethBNlcGkyvTZfxZlVAnFyAKqUftcR/jcDqmdWqSdDVs28bMlF3NdaSg
+	 XG0nltkTexCiHeogKvARsURgRmuXPNnUE3GEys0gGUJAsBkehynBQfD7tjiO4RkS2JkbP
+	 kAXN9n7mymXW6eUcVbWuHtpedw3zFap4yqn//IeWJ3pJrO3lCi0SSpTWcxE9AKiYwlox+
+	 uA7RARFlSSZpewULTzZ0HuR094qzIgfN3lFnY0fRVCIZZOrZ+BAtAwXEVyEqxQ44hBVx5
+	 CmggMSU8ybSawPXnlFItu0OKZWW4Nxi3ePy0nuqhGxDpbzdlf5G8zeFVCS61KcWfwpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270912;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N3+7ywSCV7Rc7dylu7aIoNnoZl9Ddl7YMsOL9aQ9h7o=;
-	b=I7Zqt0hzQN2bemyoby0LKbN+PhkWZm9jRqA1/m7yJ7fB3UlcHf4SRWRv+coGPePA81jo
-	 RJ7LamKq+Eg0H4DVLPeW/LnAHKqCDLB3gdrS6Mvb/ebk5K3p3SjJQBk+X9wN/sTAV2oBg
-	 hs2o8JuHROaW7hnYiCIgoZu3hVGbKzDsCvFRpL6d5C3wU8HNXIssSaVuKi/D7HAUVSpHc
-	 5h204xgLdXl2tUWEcmucH+pxQquK9veYvYJ0p0j9VMReH6TMn7AlqnVszXOVhfsTRKJNB
-	 KxXCHI+EvbeYXfTtthrjW74KJCKrAI5Vu4ga6yznp/wpebSJ8E0h7FTjEn12IueU8Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270968;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
+	 MIME-Version:Content-Type;
+	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
+	b=wqYneePvgxTsDE4Z1D9PX59N84zhs+HB9KSXuGpuPsoB7v8HU/212NSgEybnol/e2AEe
+	 vmPhx+9k2geY28gAPTJStVaGBl625nE12kCXcxsksjGH6PBO5Qg2OyKSTs9SGHyr2Nb7T
+	 UWZj3iDD+tYJFqoIF33xYcXvHveUYz1Ze36k6U+Kb4dDGaVg0UC2gP5sxj1w6YjRrrAvq
+	 gaV3MZBjWfiMnNWaz0GESv9phWoMI7lt2X07KhHGGRXLcncGadhgSuW4T0tqUarxbSISE
+	 LJgUK1AoDd8y2gMygF4lZNsptynIb1x7GU25Sgw3JdMCV6VTmzmaMspjM8KBdS7fODQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBTLCALw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cLL6GfpC;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C458606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C88C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:09:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C88C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBTLCALw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57FCC1F00896;
-	Thu,  3 Dec 2026 04:08:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796270912;
-	bh=N3+7ywSCV7Rc7dylu7aIoNnoZl9Ddl7YMsOL9aQ9h7o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VBTLCALwmm2qaa1SJ5bi4ukwwsg8dEP/IrpuuYQzjvWQdJgqhtuaiHpsSPkD+B1Ac
-	 V24pxjRPlKu/ao7LdYlhJ9kFtCCmO+cxFuW4P+RoXK68Aj+FtGCs1iObacgZjIfkNJ
-	 TNuC7bk+nfFp3R8epqHjjhxIrePs0YCze8AYuC9U3/qwcVvdFNBZBzyQC2sSiXCvfg
-	 9uZ8bbDaTpimYhBbxRIUuW7muOTMZAlZ7vKxKAT2MbqqlyAEGiLffNVbTpFQgEsbj6
-	 uESo2sxll6wE/DStGsDR/Qxy/M8/cplwlfSjrz7I6UvepPNZs4N3FZWUs1aIRc5tjq
-	 Fb8nrEJjkgwVg==
-Date: Wed, 2 Dec 2026 20:08:29 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind/orc: Read the CS slot without KASAN
- checking
-Message-ID: <axDrM3QetU-KQrrh@jpoimboe>
-References: <20261203035454.7191-1-zhaogongyi@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cLL6GfpC
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796270963; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
+	b=cLL6GfpCBnUa6yO98lJnbfcF/TpYcGZDzBZQQdqcShtO4JihHvPBFBSRbywFWN6Bnd5P33m1c5Apx+9gwa9czbnoHxfpPs2VPUVImHHmfc56PzZVa2LIqLZe5gEujB1Nuiyj6cG57WjnMWmW7dHxF6Ni3P51+6TTTW5bSYf7GOA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGCph30_1796270960;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGCph30_1796270960 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 12:09:21 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
+ <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
+ Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
+ Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
+ <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
+ <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
+ <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
+ <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
+ while the node has room
+In-Reply-To: <20261202150538.294531-6-joshua.hahnjy@gmail.com> (Joshua Hahn's
+	message of "Wed, 2 Dec 2026 07:28:52 -0800")
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
+	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
+	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
+	<87fqwgzau0.fsf@DESKTOP-5N7EMDA>
+	<20261202150538.294531-6-joshua.hahnjy@gmail.com>
+Date: Thu, 03 Dec 2026 12:09:20 +0800
+Message-ID: <871p7zxaxb.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,37 +76,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203035454.7191-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=ascii
 
-On Thu, Dec 03, 2026 at 11:54:54AM +0800, Zhao Gongyi wrote:
-> The end-of-stack check in unwind_next_frame() calls user_mode(), leaving
-> the recovered CS read instrumented by KASAN. Commit e504e74cc3a2
-> ("x86/unwind/orc: Disable KASAN checking in the ORC unwinder, part 2")
-> converted other recovered register reads to READ_ONCE_NOCHECK(), but
-> left this read unchanged. Best-effort unwinding can visit poisoned slots
-> within a valid stack range.
-> 
-> Reading /proc/<pid>/stack has reported a two-byte stack-out-of-bounds
-> read at this check:
-> 
->   BUG: KASAN: stack-out-of-bounds in user_mode [inline]
->   unwind_next_frame
->   arch_stack_walk
->   stack_trace_save_tsk
->   proc_pid_stack
-> 
-> Read the CS slot with READ_ONCE_NOCHECK() as well. Use the word-sized csx
-> member to satisfy the macro's size requirement, and test its low two bits
-> to preserve the x86-64 user_mode() predicate. The existing stack range
-> checks remain in place.
-> 
-> Fixes: ee9f8fce9964 ("x86/unwind: Add the ORC unwinder")
-> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-> Link: https://syzkaller.appspot.com/bug?extid=d081d4f4ee906c359975
+Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-Acked-by: Josh Poimboeuf <jpoimboe@kernel.org>
+> On Wed, Dec 02, 2026 at 10:16:07AM +0800, Huang, Ying wrote:
+>> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> 
+>> > On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
+>> >> Hi, Joshua,
+>> >> 
+>> >> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> >> 
+>> >> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+>> >> > nodes and only swaps out the ones it fails to demote. Demoted folios
+>> >> > stay charged, so it does not bring the memcg closer to the limit.
+>> >> > It still counts towards reclaim progress though:
+>> >> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
+>> >> >   pages are not swapped out.
+>> >> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+>> >> >   are not used up.
+>> >> >
+>> >> > When toptier nodes have room, this is the undercommit case that commit
+>> >> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+>> >> > describes at the end. A memcg at its limit keeps demoting its own memory
+>> >> > to the lower tier with no bound, as long as demotion target nodes have
+>> >> > capacity to take the demotions. This leads to memcg-limit bound
+>> >> > workloads on otherwise empty machines to run mostly out of the lower
+>> >> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+>> >> > churn against promotion that then brings those pages back to DRAM.
+>> >> >
+>> >> > This has been observed in Meta production workloads, where we see
+>> >> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+>> >> > continuously being hammered while DRAM still has 60% of its memory free.
+>> >> >
+>> >> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+>> >> > node that pgdat_free_space_enough() considers to have enough room, as
+>> >> > long as memcg can swap. This is the same check that promotion makes
+>> >> > to determine when the toptier is full.
+>> >
+>> > [... snip ...]
+>> >
+>> >> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
+>> >> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
+>> >> > +	    pgdat_free_space_enough(pgdat))
+>> >
+>> > Hi Ying, I hope you have been doing well, thanks a lot for taking a
+>> > look at the patch!
+>> >
+>> >> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
+>> >> to use a watermark that is closer to it?
+>> >
+>> > Yeah, that's a good point. Thinking about it again, I guess space_enough
+>> > is only the ratelimiting threshold, so it wouldn't make much heuristic
+>> > sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
+>> > this check here will be in agreement with kswapd.
+>> 
+>> I'm not sure whether it's good to use pgdat_balanced() directly.  Could
+>> we use a simplified version with just some extra free space to deal with
+>> stats drift?
+>
+> I think you could have an iterator that just checks the usage against
+> the promo watermark, maybe like:
+>
+> for (zone) {
+> 	if (!managed_zone(zone))
+> 		continue;
+> 	if (zone_watemark_ok(zone, 0, promo_wmark_pages(zone),
+> 	                     ZONE_MOVABLE, 0))
+> 		return true;
+> }
+>
+> As for if we need the extra free space I'm not really sure. It would be
+> there to prevent an accidental demotion skip, but given that the drift
+> can be at most 125 pages per cpu, I'm not sure if it's big enough to
+> cause too much concern? Also I think this would push the error in the
+> other direction where we demote when we have enough room.
+>
+> I don't feel particularly strongly about this, just wanted to think out
+> loud. FWIW I think migrate_balanced_pgdat() does something similar.
+> If you think this will be a concern, I'd be happy to just change that
+> watermark check above to promo + step.
 
--- 
-Josh
+[snip]
+
+IIUC, if memory usage < DRAM size, we want reclaiming; if memory usage >
+DRAM + CXL size, we want demotion to create DRAM -> CXL -> swap memory
+hotness tiers.  And we demote in between as well.
+
+If so, I think it's better to use WMARK_PROMO + drift margin, to avoid
+missing the second situation.
+
+---
+Best Regards,
+Huang, Ying
