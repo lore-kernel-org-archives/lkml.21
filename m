@@ -1,49 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298388;
-	b=rMcJwlNbkCVXgPOmpdc+Fo6+ST0limucFXWbt+7pEPrZmHbaosQf/VtPxy2roYYTnjiH
-	 DF77Q6uulIxNYdZsL08QEt91zxA6jpk5A6/o1c95uWoyRAP/IpfOD2HWYu9K3RanBcQ5D
-	 wWO+7R4JdC8s5onq9gbFkyUc0XJVEJ8FpalSOsiiHbLybCXfZ1w4fSuJuZl7dNAcSxTpO
-	 Asis8ry2U+BWiSTVc4wa/GsZn6VkVY+jmPmSfcEWOIx75lReZ7r4axrKU57AgRhoUHR/Y
-	 sUsBNPjalUEsCwYpWubcAnNLT2hxhdZ0wASe49hOVTdauO/61C1t/foedoQvTjfXJ3A==
+	t=1796298455;
+	b=YSg4kF2c5hyOU0Xx5pACY+2EiNKLbF67Yw0yYwjdtzoZTNZ3Rr/vecN6vMOZl+u63kQV
+	 NeqNdOgqRu1l7m44LRarw1Prvi8Ze15uW3y/xDqM3UwxylNOXekOTl80SYsD34DhttswE
+	 jVSVUnFC1Gc562ZORKgerOMPHJQYo+ovVgl+ykjABFuRxw+XUj5wSOKJO/nWkixF+cSW+
+	 3d6A+YzzrCvd3N7NIf4wyEwUemSWNUqOeXvSSJCqIvUHi7EEYKgFXSV8IdRmUBZwgDCQo
+	 Paw6HJOchqZpZQP3YQhasc/Etg76y4Phms7lHZk/SAkDSzd69ut0ytD672XQr228acw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298388;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JvOyj2MHTqDti7l6gVN4eKh07e2QgEU9uDOpBSJlR7A=;
-	b=WfsnSD9OfWBes70mb+GaxPZlTx+78SSgLbBG9NX3QcoF2roaL9GgSptp9bxSbHT7MeWc
-	 dZIGbAAvnuMGFwHVH24vbm6lveVLtbsgis0XZ/ej+PGk0oT34r1uMcH/hM+0FGIS0O3Nl
-	 GWXvJWO4oZSA7wAWFKmqL2hwxazRaYV3Wh1AtYtopJAB63j/m4SSRr+vHOdcvxax5VBoO
-	 itRsnOF6g6Jl0qZfJkpIOKJErp5zLaspZK2zZKSXmtRkYDiUiBIOpKKUf8mAwyt3bmRAa
-	 AKRwrUquLzqjtTcSTJK+OSAgmZG3c/IDxvwMAZCb/VxWytu6gsE3JhXlnMdXWyHvz4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=g5QjF0kF00Y0VtakanoG15q0aPwmBLg+tmpx8qrtLik=;
+	b=dxAXbdffqa3gTDblcjIrvCnBiXVjB585lFzw1olWcbuVR2zmyet4xC6lfihkHBogTtwi
+	 pTUhA+WUav4DvsKQTjXDoyzDLareAFi/WZbWbjOiE3rCRE/hbVa40HbtgRpvcdKvLQcMi
+	 Mj13a9Vob+lUTSkE8RHboH8PPb3Fxs4LAir3tFMdDov/9BrNIsoxn7Lqa5ruTnuLugcPW
+	 tCbTwuop6aFgoRyQVbOaWt5t48u95j8/iSbVbccyFV5yCZwjecJTiyZgY+S2cogpCqEDJ
+	 f2wpqKuY9kGGsUvmxHrAjUH/qmpD0nyiQdMQe3twsvLt0C+9/5HtZiqWWmD3NdInRFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I1Ql5g5/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LTcVWv1k;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06A6606A322;
-	Thu,  3 Dec 2026 11:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B3A606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B3A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1Ql5g5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B15B1F00898;
-	Thu,  3 Dec 2026 11:46:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298388;
-	bh=JvOyj2MHTqDti7l6gVN4eKh07e2QgEU9uDOpBSJlR7A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=I1Ql5g5/p+cmNVCmTXn65E4KJU3OPBQmxBJsQB8RydpZzdd5YTvTFhKbPn1kUb+K4
-	 IHFIRgJiF2yKxCXC73okIKG3gtLn/P9hvXGQwklugcq5ly6mcbyoL7tt4JCWuFbpJa
-	 dI2BNMSzJcVl7U6KTml/eAHU/57tawbs6RahLxKpEDHtyr+cwKbXORq+r/zACtRzoY
-	 b30LImNOtvAuQHXoJZ0seW+QMLF9ooyoUlN8jqSKJhgL5x/oJBpeO0kW2EoaiHkDHn
-	 +tXvWNbhdTZxGmIe8KewjqZgywhsnJpPP+knD/w1oUCZ3vUv95NzUpX4Z4o5oKf/2Z
-	 jID2F8zHWrrWg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:58 +0100
-Subject: [PATCH v2 35/35] mm/hugetlb: resolve protnone faults without a
- uffd bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LTcVWv1k
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso3357134f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:47:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796298453; x=1796903253; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g5QjF0kF00Y0VtakanoG15q0aPwmBLg+tmpx8qrtLik=;
+        b=LTcVWv1kBu1G3KUpPWmOWgFsLBPz34kIEy/A+O56twt1rmZynD9J8SNWIc02kx+kze
+         gPf8uJjPmHo4KfGxpRyrndRHLXnXf1KijeIcijZhbK/tweaJj7T5kGAk36dUOfZwuiua
+         CCLef7l2oL9k/bu7IzFK5T74bvA5aH0ahxJLPDJm6hbWwNp0HYqYWeh2HqDmmYUPDPgV
+         lvuD+bXKe1x9yHJELpJJThB6M/aDbB+Nd/cjolRQk+tS8JTPnEBV0s9oPHZNSNNCLvqy
+         huBmAJYnfCvuWRmQbta7M/kGsM2J6SJgUse8tXVbNGff7cRnVGRFJa0Ani0BNffjctDi
+         RDiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796298453; x=1796903253;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g5QjF0kF00Y0VtakanoG15q0aPwmBLg+tmpx8qrtLik=;
+        b=NbgJHeW6UJ+n2mcA20bJGT2fd1BRMtQEkv+U4pfTDdJf1LCV1ueWauYEmu/XZ/U6BR
+         BJybra8NnOvTMtb1o4y/0ilRu303qWUHdxrBBxOv220AVeXJJ9UTgfPpilQ+SZMu0qOB
+         j08+5Czkd7bgDn/bXmCMxigUmj3IlOpmhULUaLBzghI6TAmZTvdWzy7wYT4xdmRmiktf
+         zOurblD/XrXGJE4Cp9Jz4TURJKxsNigx6BYEYAsUZ+R3wGd685Rw1qPRZRSUBCqTPY/E
+         RDFgSGZ8TG1m9ML0NE7eRTiBgLrqRZsNKydrZWPcrAjERLcxjvxho0b4fAr/687XKvrT
+         aQsA==
+X-Forwarded-Encrypted: i=1; AL+hErHSMYgUR+rxYQCqaMjpb40Gw7vFSQ7BxYt4xladSzPOIn8Csij9gs8n1BqflSjNQjd2RTbW/JBT0gtdfi4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qeu2KqbRbcB8ZbIi4EyoROm7GbStul+1i0+NlKhjNytmaOm1U
+	HmXgkXjTYINDVwjw9oBybxUrtTLh1hQnczTxJchELVkaDBagKVMexqK3gKvB+kEHyA==
+X-Gm-Gg: AZFdTZcUkcEiEsrKWaeMmpNsA6V1/x8iJMqChVdwMSl7uRJxcNuC+jyoYwfeMmSwtP1
+	4DeixziR6Vlquq8tO26RhvY5QsDRsNAUwuhn3qCOYFu3LEdEf0/iR1a26KcrXS2IRf13KJstQqa
+	kDu0g+KeO6UqV/elvA4gEW6LYYNd1tj4Wi2KNxFdgGGaRVmQ/88YA5R7KKz0balcfDvZf7C6u7Z
+	d/WVeffOOSPsFsOFZYCmYXgzSJDWYbi4xxdhbSy95DvLehdHOqKKo8GnNtNdoH8TDrlBNLM4Tx8
+	WPnA9K48DXerZAG36H2qeyr9hLW4GUu8Vode0GzueexTaEOzlFZUdz879ChYEBcmvZ4PXOzvqiv
+	8FsdeEuxyExKL5XZhnqs+FC4qSzgO603Uob1wHhhvWDvYm9creG4bXF4qqp8Zza2QhpMKCAYFJ5
+	VCupk58DTGznbCZwJzei+azor1PHOB8+Dge3LJ3pCRIr5nFpl4gMll6kmdyip4EDits1kQl2tUZ
+	+NTVV+x6rEUwf6pKet0h0GCZuqXdOyi86hEHBr7DDMZPeqxPL30pvp1i6oRfVtuKk3CK5+voAc8
+	g9Vo7ghV4LQCpALLroDhSfAk7YFxur6PAQk7ysa4SIVszsSATasRJm6XmJazaNWvucUaF5QyohV
+	0U/wVsppFwvvmMLXtT3Qt
+X-Received: by 2002:a5d:5d08:0:b0:4a6:4f91:284c with SMTP id ffacd0b85a97d-4abb83116bdmr98419775f8f.51.1796298451061;
+        Thu, 03 Dec 2026 03:47:31 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm86818520f8f.20.2026.12.03.03.47.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:47:30 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:47:26 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Fuad Tabba <tabba@google.com>, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 01/20] KVM: arm64: Only allow ptrauth for a pVM on a
+ system with full ptrauth
+Message-ID: <axFWzuGkaLuUajj4@google.com>
+References: <20261125153911.106793-1-fuad.tabba@linux.dev>
+ <20261125153911.106793-2-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,135 +107,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-35-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3028; i=david@kernel.org;
- h=from:subject:message-id; bh=iUvq3CYkkh0DiH4XV9JlLzK+47otuXwhK/RhX/BkQHo=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2pf9rfs5n6g56VfKdIbINqo17JyVkT25z+JWzzer
- 1q9Vkm8o5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgImwvGdkuLlHIGVbj17v79uz
- lxYf4b33pNZQ47+krpHt5t6gYxrn+xgZ5oS8Z/aqaxPTkVfgT8zOfCy0exvbCbmPc3/4Jm5vnVj
- FBwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125153911.106793-2-fuad.tabba@linux.dev>
 
-From: Chris Mason <mason@kernel.org>
+On Wed, Nov 25, 2026 at 03:38:52PM +0000, Fuad Tabba wrote:
+> EL2 allows a protected VM both ptrauth features whatever the system
+> supports. An id_aa64isar1 override can leave a system with generic but
+> not address auth. EL2 then doesn't trap the guest's key accesses, but
+> it doesn't switch the keys either, since the switch is gated on
+> ARM64_HAS_ADDRESS_AUTH. The host can read and write the guest's
+> APGAKey.
+> 
+> Only allow the ptrauth features when the system has full ptrauth, as
+> the host does.
+> 
+> Fixes: b56680de9c648 ("KVM: arm64: Initialize trap register values in hyp in pKVM")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+> ---
+>  arch/arm64/include/asm/kvm_pkvm.h | 11 +++++++----
+>  1 file changed, 7 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_pkvm.h b/arch/arm64/include/asm/kvm_pkvm.h
+> index fd042d2b54624..155ac35069245 100644
+> --- a/arch/arm64/include/asm/kvm_pkvm.h
+> +++ b/arch/arm64/include/asm/kvm_pkvm.h
+> @@ -76,11 +76,14 @@ static inline void kvm_pkvm_vcpu_allowed_features(struct kvm *kvm,
+>  	if (kvm_pkvm_ext_allowed(kvm, KVM_CAP_ARM_PMU_V3))
+>  		set_bit(KVM_ARM_VCPU_PMU_V3, allowed);
+>  
+> -	if (kvm_pkvm_ext_allowed(kvm, KVM_CAP_ARM_PTRAUTH_ADDRESS))
+> -		set_bit(KVM_ARM_VCPU_PTRAUTH_ADDRESS, allowed);
+> +	/* Without address auth, EL2 doesn't switch the guest's keys. */
+> +	if (system_has_full_ptr_auth()) {
+> +		if (kvm_pkvm_ext_allowed(kvm, KVM_CAP_ARM_PTRAUTH_ADDRESS))
+> +			set_bit(KVM_ARM_VCPU_PTRAUTH_ADDRESS, allowed);
+>  
+> -	if (kvm_pkvm_ext_allowed(kvm, KVM_CAP_ARM_PTRAUTH_GENERIC))
+> -		set_bit(KVM_ARM_VCPU_PTRAUTH_GENERIC, allowed);
+> +		if (kvm_pkvm_ext_allowed(kvm, KVM_CAP_ARM_PTRAUTH_GENERIC))
+> +			set_bit(KVM_ARM_VCPU_PTRAUTH_GENERIC, allowed);
+> +	}
+>  
+>  	if (kvm_pkvm_ext_allowed(kvm, KVM_CAP_ARM_SVE))
+>  		set_bit(KVM_ARM_VCPU_SVE, allowed);
+> -- 
+> 2.47.3
+> 
 
-hugetlb_fault() only restores the protection of protnone entries that
-have the uffd bit set, assuming that accessible VMAs cannot have other
-protnone entries. If such an entry existed nevertheless, any access to
-it would result in an endless fault loop.
+If we mandate both GENERIC and ADDRESS on the host, do we need to also update
+vm_has_ptrauth() to
 
-We are not aware of a way to trigger this: paths that drop the uffd bit
-(fork(), mremap(), unregistering) restore the protection, and
-remove_migration_pte() only drops the uffd bit for writable migration
-entries, which cannot be created from protnone entries.
+  system_has_full_ptr_auth() && (kvm_vcpu_has_feature(kvm, KVM_ARM_VCPU_PTRAUTH_ADDRESS) ||
+                                 kvm_vcpu_has_feature(kvm, KVM_ARM_VCPU_PTRAUTH_GENERIC)
 
-Let's be defensive and make any protnone entry in an accessible VMA
-accessible again, unless it is an RWP fault that has to be reported to
-user space, like do_numa_page() does for small folios.
+and pvmid_aa64isar1 to
 
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comments and description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/hugetlb.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 92f27dd6c4604..04de7949a3862 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6383,32 +6383,33 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
- 	}
- 
- 	/*
--	 * Protnone hugetlb PTEs with the uffd bit are used by
--	 * userfaultfd RWP for access tracking. Plain PROT_NONE (without the
--	 * marker) is not an RWP fault and is not expected on hugetlb (no
--	 * NUMA hinting), so let normal hugetlb fault handling proceed.
-+	 * Protnone hugetlb PTEs with the uffd bit are used by userfaultfd RWP
-+	 * for access tracking. Without the bit there is nothing to report, so
-+	 * just make the PTE accessible.
- 	 */
--	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma) &&
--	    huge_pte_uffd(vmf.orig_pte)) {
-+	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma)) {
- 		spinlock_t *ptl;
- 		pte_t pte;
- 
- 		/* Sync: drop hugetlb locks before blocking in handle_userfault() */
--		if (userfaultfd_rwp(vma) && !userfaultfd_rwp_async(vma))
-+		if (huge_pte_uffd(vmf.orig_pte) && userfaultfd_rwp(vma) &&
-+		    !userfaultfd_rwp_async(vma))
- 			return hugetlb_handle_userfault(&vmf, mapping, VM_UFFD_RWP);
- 
- 		ptl = huge_pte_lock(h, mm, vmf.pte);
- 		pte = huge_ptep_get(mm, vmf.address, vmf.pte);
--		/*
--		 * TODO: fix all cases where uffd PTE bits remain in VMAs that
--		 * are no longer registered with uffd.
--		 */
--		if (pte_protnone(pte) && huge_pte_uffd(pte)) {
-+		if (pte_same(pte, vmf.orig_pte)) {
- 			unsigned int shift = huge_page_shift(h);
- 
- 			pte = huge_pte_modify(pte, vma->vm_page_prot);
- 			pte = arch_make_huge_pte(pte, shift, vma->vm_flags);
--			/* huge_pte_modify() preserves _PAGE_UFFD; drop it on resolution */
-+			/*
-+			 * huge_pte_modify() preserves _PAGE_UFFD; drop it on
-+			 * resolution.
-+			 *
-+			 * TODO: fix all cases where uffd PTE bits remain in VMAs
-+			 * that are no longer registered with uffd.
-+			 */
- 			pte = huge_pte_clear_uffd(pte);
- 			pte = pte_mkyoung(pte);
- 			/*
+  MAX_FEAT_FUNC(GPA, IMP, vm_has_ptrauth),
+  MAX_FEAT_FUNC(GPI, IMP, vm_has_ptrauth),
+                                 
 
 -- 
-2.56.1
-
+Vincent
