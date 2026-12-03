@@ -1,78 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796297763;
-	b=oXY6IvoGo/XfykAjR/m/nYN4tTAMtXeWzm2L930UQ0vkzKyTegJD5VWiVCvq4Pem9uGg
-	 AI0SBz4XX/EnOrvFn+gQrXwl3BBO/WitU5mDsRqQHQ3oUZSLtPQp6ECG0Uv4oYa+UdAFD
-	 rGxlVuaQk2r+MUCsv1nFMaYBCG2Maz+YGpSx1i8s6CIs2DQBXTsCYA/caoX+NbpKh3kSO
-	 WG6OP1Kaz0qj3Ug4fLLpWIbHqmggmJxE17S39FYrWGd9hH/nFyk2bAZJ+6FKkHApSMxub
-	 4cYrw1205CDzYI14PS3hUkATXnxA7602vUTbKKq9qpw46SvpY+LYPjk0CtpOh8ZUO4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=jMX43eYAT4a72JgLVf+n5Pz+nuyGFnZmxBgnrKFMx34rQo99ZB32StgTVfEFFzAfvS/S
+	 i4qIgObDWu/CJqWVrK+wHN4v8GnFvts4rA5vvDsBw6LKKeXlTv+DGdaInQ/8l538cVmZN
+	 YwGVcd5Zf7qg5AMRjsz4gbbyJb1XKESxtgxfoDDDacHSJTTAjKUhz6D2oAh6+37KGdzNA
+	 v3Aq0zULWnnVwVKe4dIn66RqYqkQ3mWILUae7+m/SydjTK7BoQgPYsFD5n20UxMNhYlpS
+	 MdbaLXPBuiK3OMcGao/2hnRcuiH+eWI6nyAIP49r7ooy0N92q1b7uuXWpo1byGyvWkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796297763;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=21+dSLnvCkUo5XlheqL8y090aeLe7HsLnUwwn5S15/A=;
-	b=uBr+0mbz2cs+4fZMQqb9KbgfAXK01C9qSYfWafRks39m2Q5afVhqIvG1MRRhirsjDhDK
-	 mN5layVb0fMtZXefb8oNqA6p/zP2CupggMiODGYVBsj2OFsYsoH+4sLMV6cthsFtOw4Fh
-	 OQB3foMmdQWtNBkbPc+ooJ0ypdn48mliJt+EFRsBzReT5+JXiSMxuLz8xD1H52LlONnKv
-	 Zy0kx/zhd/ZBb8Su621wkpm7suZVPrbgtlN2aT9mo4DZ5wZj3QZga+73pdgUI/QOhRnd4
-	 GKO+Z8jAMpN+vpKN0Vke3sHnFpei1rt2PUG2PGVfkzroFR0QFL3B/5FDIjp5/xh/6Iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwuJBuuR;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=AO/alpj4s+6WW7VW0u9K3yztUK/+A/JdXb6ujPCOSjs=;
+	b=m+bahrRtzI0HwCI7+CKldlNK9twd2f9Q9J3PRo/T0XhQ/4EZSVEfC1bL737j8UH7GSFO
+	 GKKUZIGOPsIEBGusG2wc2sZOOlabTaTTBTuiJ0kVjdX5iPzAkaoeHhdX42eV4xdiWJhm/
+	 lwxmBE61sSNzH5lXGuhxJiKjiLRAt/Iz98EpsIHVY2K02OtPqnMEqQ8bG6ZUNCaEZtcG9
+	 p5RcmGe6NYKpt0Y4na6BI8IpBgMvo2hMvzqc9YtqafZwN5pW2tdAKn7DSKaos2+8mE4G9
+	 CfFHugo+rAMySoUACyJaG9W+UHRwcG8n20oojdAVL61O3ll8l00qfS3lfnRgO4LaShw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hGBobKaU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011020.outbound.protection.outlook.com [40.93.194.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A23B606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A23B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E132606A32C;
+	Thu,  3 Dec 2026 11:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E132606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwuJBuuR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796297762; x=1827833762;
-  h=date:from:to:cc:subject:message-id;
-  bh=21+dSLnvCkUo5XlheqL8y090aeLe7HsLnUwwn5S15/A=;
-  b=JwuJBuuRL9Koj/NX7slh/Y8gOFO+xgwJJ5oC+GoEZYH4AOCZHEGIAhOk
-   DFVCELMAOgme7aFmYoFN+R43X+8E4PYEIUHDHqXhGB2tKDY0wJxn/fgn7
-   JKziJklAVo0Wa0Fs3nNG/5eI7QUPaVm5Kc2gDshIU1sBWPYqGnSKRmLYJ
-   JQrz/f8NKuTN2TtZd62Rpnn4vijPoNTWgs9Fg5t+FAJG+YxU/OeHKSLxv
-   vvOPegbNZv89BVxYXjVnAC9S4hvviIGDijysZyK4QiDGcNyKQnznpq+c3
-   Snygr8LCtoxeWNqLctOLvu2AzFOlftSV+ARW1HD4dXA6wcYaaqwvwr9qd
-   g==;
-X-CSE-ConnectionGUID: ShaaMM5+Tm6Y42IbWHsh2g==
-X-CSE-MsgGUID: vpVHIVb5SfS9ppCjpObEMg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5259959"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5259959"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:36:02 -0800
-X-CSE-ConnectionGUID: nklb7Q6IRdq9Alb2koBAMQ==
-X-CSE-MsgGUID: KmE/pH2zTZ6HlRxk633hgw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13774846"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 03 Dec 2026 03:36:00 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ56U-000000003iE-0HtY;
-	Thu, 03 Dec 2026 11:35:58 +0000
-Date: Thu, 03 Dec 2026 12:35:17 +0100
-From: kernel test robot <lkp@intel.com>
-To: GyoungBo Min <mingyoungbo@coasia.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Ravi Patel <ravi.patel@samsung.com>
-Subject: drivers/clk/samsung/clk-artpec9.c:1204:12: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203122821.Tgkm28Pa-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hGBobKaU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NPf2S/kAjJ8HdOUGvdxOmSlAY2CuiulIzcfO1Cg8ZJunUAbR2BhZQuusWqMr48ei99YyA7sV62cwjPnrAIucrumW48LvqYuWxgMSll+wtBnzkt3DZW0LYyqEY95x4u+v3ZvyWiCsLC+Es+1ecvqBcSAaWedmTYn4q+0D5moER3fqUxlMhzUoyi9XBGaPqJzjLoxJNhAP2gbtbwCiSgBTwlOgZuFi0h+J7AaHtbHlIXccVP36NQr6/XQ/+JAPeZHncXRs8cxDC5T5q4pJKe++lm92Na8Y0JvnHQy8M5Cktxj0w58qiFQC+Ffff20OkYiipjBIDkkmmHItrGXOl/dLjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AO/alpj4s+6WW7VW0u9K3yztUK/+A/JdXb6ujPCOSjs=;
+ b=pgR2S0vek+L1sIcZJe3Hxz322GDZefOosS3ow3Np8+qZjd0+ctPm0g9YpJIOQ9KoC+wk0pxJ0xgsWpq8KbzqLkzYGzGrUEPbQRXBZEccpmWl40uP66HBjldBt1Co7ctXrz1NC9b8vUDaholhapXqGUv0yfAA+lAcYOEiABQTelft59jimm5QqcLDxprWIIiVR9O2vdvMVtUDPL75XCE6iSr3CQKwvmr8hRUZ5ULPT9bj3uA1LfEXqNHT/aq7EGM/SayM8IlcuGtyJ9OAYWtHaB+ldoe5FiUnU6497XrTLCPD1wJfHvFFilrZayjpxeBz26IvQ2t9qKfvKeA/9SmpRQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AO/alpj4s+6WW7VW0u9K3yztUK/+A/JdXb6ujPCOSjs=;
+ b=hGBobKaU1gxJrCtCyNhTlrvLht8mRzKYBzZPN/W+HCvOtxZAHMWsBxmThk38AuOSTksXQxPdezloixsW3nJkKft4XJhwHfHuun9mgWDjLka333rWjzHRQpn9W7KFSOq3Utk0RUQ5LOdTQC0rl5A/J2dJi+2bbRVsecRPmr2alG4=
+Received: from PH7P220CA0134.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:327::34)
+ by SJ1PR12MB6363.namprd12.prod.outlook.com (2603:10b6:a03:453::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 11:35:56 +0000
+Received: from CY6PEPF0000004D.namprd03.prod.outlook.com
+ (2603:10b6:510:327:cafe::8f) by PH7P220CA0134.outlook.office365.com
+ (2603:10b6:510:327::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 11:35:55 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ CY6PEPF0000004D.mail.protection.outlook.com (10.167.247.138) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Thu, 3 Dec 2026 11:35:55 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 05:35:53 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 05:35:53 -0600
+Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 05:35:52 -0600
+From: Pankaj Gupta <pankaj.gupta@amd.com>
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<linux-doc@vger.kernel.org>
+CC: Arnd Bergmann <arnd@arndb.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>, "Tom
+ Lendacky" <thomas.lendacky@amd.com>, Ard Biesheuvel <ardb@kernel.org>, "Kiryl
+ Shutsemau" <kas@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	<linux-kernel@vger.kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	<linux-mm@kvack.org>, <linux-efi@vger.kernel.org>,
+	<Pankaj.gupta.linux@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>, Pankaj Gupta
+	<pankaj.gupta@amd.com>
+Subject: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in confidential guests
+Date: Thu, 3 Dec 2026 05:35:47 -0600
+Message-ID: <20261203113547.250526-1-pankaj.gupta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,56 +121,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004D:EE_|SJ1PR12MB6363:EE_
+X-MS-Office365-Filtering-Correlation-Id: 44526bc3-d244-452e-2f63-08df513197e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|3023799007|13003099007|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	EdherbG5z0NTJVVll0CXJGKvvOlSt8AJGAyt+UxoP8T0CjzTMDfVzYqOPJ+SUoVuhIpJ+9uEpVAqDNaptO+TiOtEqulLsHkrA1FiAglgJssnZNUlp+1UwAUcdBCr04ha6To1u/tVOvtpoZVMy8IzsU3GfoMC6WGsznaa2U46vsFOEG3hR6NlJA33o243D2CpCKZ8kK/SSRdEWlFNju+DkEilTWP6UU5Si7eqRr9J71zJHxXnnsq/4zJASSM7n8YBwl0Vpm2UtEHr5zcx7ppGvnxuhzGNZu4NixcGywZOD5VUX6v3rEJw7jdq7RP00JKvnvcif/qxZFAsb0CQSi3pgA40m4E+PTuDly6mydwHSqTcqB1owGJcnzDoWshDwBbVNhV4KtGRVBYZ57LNA4HnVRd6UOHIvEvql1Yhf66+sinsiVGzIiBHH2H0SUBaFMjllg/gwLiUe80ylQFz/xYwPN5YTp/GmSnL++uoWAyHfVuUQHtPsB5xUmTmXrey+kzNJtsaYWIaetRKF4Re9E4OMSPWjpIGDz5iSU9beHQMyqpTNukTHzAe0u0jKnpRJH9HZ3ShBzOm21QSAEcba1oSylEel777muIz5DXAEyobEdblqjlDXiB/xjItOwuynDQadkWVUHyIAC80eo/XW5Qx2w==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(3023799007)(13003099007)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	u4Vi5sAnUeP/CNZ+goHVvnSNTUNs2WRnu+0qJEhwZdogndYcSmODzCp1Z9i6+KGon0R6Yaqu9MvB/XwPby81aVEupaX2o7d4SzKhYQUbIuiwuxHZzyClGStMQKbs50c0aC3J8oHJP5gXyy5BohRv7sycfyt33EceYc2O6CCTDZqTLoU4LTTw01VrP5TSIdkRp1FBlyRtJZmvwj/3sgPV016M6vLh7a4Gd8lHPQ+wYMuKWKSpHTHnVcp9Hg4tw71BalETX8DBFbsCy06WtPQmPRNgXL9Ztyk+kvG7VdNqDKKYnvPP7IGvbF78a2gornvDFICTGRbXhHgTGuuL3CdvnB+U8jSrY83mcdPlNmlE0aW9sKZzLyvG9eXzE7bFKvHAigDYZ4ngiOmuggx7mFHGvBVQoi5iGBcm4bBcY+OFZmU7ee3s7N+latmalaEvFuHO
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:35:55.2610
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 44526bc3-d244-452e-2f63-08df513197e4
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY6PEPF0000004D.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6363
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 85cc5be65b82481d9eb14afb6a6d52d5bde36cb0 clk: samsung: artpec-9: Add initial clock support for ARTPEC-9 SoC
-date:   9 months ago
-config: nios2-randconfig-r2309-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203122821.Tgkm28Pa-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 9.5.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203122821.Tgkm28Pa-lkp@intel.com/reproduce)
+In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
+memory bitmap before the command line is parsed. memmap= and mem= edit
+the E820 table only afterwards, so the two no longer match.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 85cc5be65b82 ("clk: samsung: artpec-9: Add initial clock support for ARTPEC-9 SoC")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203122821.Tgkm28Pa-lkp@intel.com/
+accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
+touch a memmap= hole, which is not mapped, and crashes the guest early
+in boot. TDX accepts by physical address and does not fault.
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/clk/samsung/clk-artpec9.c:1204:12: sparse: sparse: Initializer entry defined twice
-   drivers/clk/samsung/clk-artpec9.c:1207:12: sparse:   also defined here
+Making the bitmap follow these options is not feasible in the current
+design, as a unit cannot be half accepted. So document that these
+options are best effort.
 
-vim +1204 drivers/clk/samsung/clk-artpec9.c
+Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+Suggested-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+---
+    v2: 
+     - Document mem= and memmap= as best effort, as suggested by Ard,
+       instead of describing the unaccepted memory bitmap.
+    v1: https://lore.kernel.org/all/20261125120301.223907-1-pankaj.gupta@amd.com/
 
-  1184	
-  1185	static const struct of_device_id artpec9_cmu_of_match[] = {
-  1186		{
-  1187			.compatible = "axis,artpec9-cmu-cmu",
-  1188			.data = &cmu_cmu_info,
-  1189		}, {
-  1190			.compatible = "axis,artpec9-cmu-bus",
-  1191			.data = &cmu_bus_info,
-  1192		}, {
-  1193			.compatible = "axis,artpec9-cmu-core",
-  1194			.data = &cmu_core_info,
-  1195		}, {
-  1196			.compatible = "axis,artpec9-cmu-cpucl",
-  1197			.data = &cmu_cpucl_info,
-  1198		}, {
-  1199			.compatible = "axis,artpec9-cmu-fsys0",
-  1200			.data = &cmu_fsys0_info,
-  1201		}, {
-  1202			.compatible = "axis,artpec9-cmu-fsys1",
-  1203			.data = &cmu_fsys1_info,
-> 1204		}, {
-  1205			.compatible = "axis,artpec9-cmu-peri",
-  1206			.data = &cmu_peri_info,
-  1207		}, {
-  1208		},
-  1209	};
-  1210	
+ Documentation/admin-guide/kernel-parameters.txt | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index dce9b8f3ae98..9636e662fed1 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3930,6 +3930,10 @@ Kernel parameters
+ 			in above case 3, memory may need be hot added after boot
+ 			if system memory of hypervisor is not sufficient.
+ 
++			This option is best effort and may break the mutual
++			consistency of the various memory descriptions provided
++			by the platform firmware.
++
+ 	mem=nn[KMG]@ss[KMG]
+ 			[ARM,MIPS,EARLY] - override the memory layout
+ 			reported by firmware.
+@@ -3971,6 +3975,10 @@ Kernel parameters
+ 			Example:
+ 				memmap=100M@2G,100M#3G,1G!1024G
+ 
++			This option is best effort and may break the mutual
++			consistency of the various memory descriptions provided
++			by the platform firmware.
++
+ 	memmap=nn[KMG]#ss[KMG]
+ 			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
+ 			Region of memory to be marked is from ss to ss+nn.
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.34.1
+
