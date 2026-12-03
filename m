@@ -1,47 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309501;
-	b=PeAJeXBw+FuqsWac95HAwGbhbow8a5ZRcHwdPhQpTq7fgKEqVWUGGqg0xEzS6Z7RgLAo
-	 Lst7KN2jDcrr+2GbGpdbvxFf2GzsRJRlupGRqum3GsWNIwig/8/uHzSJ1lUEpn7ehZA3m
-	 BkKqNXgKKPAvpuabW6/AI/aSJfMNL8y3Y3D5STOxn4HYYt/lO/5iISNdDSBnZsbDx19r8
-	 zJMcGo9SLTSdcAWnhA0AueNCQcgQn7h7TmEYzvcDppx545macdXG6qWBis+d6BguGVjO6
-	 wVbnVJH+vmAtjRinNyDbMecEbtu2HWfnfWaL/nfyvqV6ATDJJ/lRiIuDYr1w5rFPxBA==
+	t=1796309503;
+	b=fo+rZAsAV9pKVbNkvj1+JvtGP2kGTQozTsICbCiu5MUBQGYva8xQzF1Jrn0wOAXFLmN/
+	 wDO4vYkrJK1+GMbK0wrjcThzDUVA7RBzFS7iRrTzmbCeu3adlfo0v72TzXMF1aEFxwvc3
+	 dO2zBFvB7ix0/73K3KfBxo5LkooYDjurvquMk4kniz4x3v8fp9Q55jr4GXjy0XRnt0NHR
+	 6H0c+ZbThEhT6pdZ+OIag1nsu3Xa0IeZYNnhQFR9OGjHLguFpWr+if1qUir393ZJneMPb
+	 DrdSGQM4uIsdfbl/SrBo4Gl2pwHKYXS/MVkBqlqWDNLL2QTf+TgC2s3Az+qHxT0/D9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309501;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eq8I0UpHtyifPJeCyfC/OTDMeiKSaA5K07bECvJswh4=;
-	b=ATrBlN2Pi7EPKvZqD82RY+X7AlMfM/qWchbWX4LOUt4TIO0sn5WF4ICXVIuQ/0fPMzqp
-	 Wsls/XoiVZuo32t1uHse09JWUtrAJLZoFdY0K+/zF1IhToalGQUN8kCJbR+QCnCZE+WPt
-	 ORRhnKq34ljnjFzJY9HGyR669HaXFPlxRRRri5pX014xfBJevWQXFNDklJXnnbFq5h3AT
-	 qTfFX3u2eSeBurWhv/nPwTssYhxTHDtSXKPBX81CVQc4XqPGsG4LflbMPl1B8TqU3i6Er
-	 olI74HIyDSkyUqcHxq5ZD9gXANecL5viqNJddbFfgOK25XvfDsgEpi3oDb9fjgxw7FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309503;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MBoF1x2moIv38jsT+us5DzJjdYtaVDB9M/IbrAybDgc=;
+	b=bZISra+Kx5w2Rvljrd1L11WvaEQOfiHVKyqIyxYsm0f4uCWLsQXFARaem68NwKgt8DnS
+	 dL4ZfG9NPZ13ZpuU8WLwnOLm5+OdXcCu4JoU2AkupF9ordplWqyWT59XjTqJfOv9mQach
+	 hn6+vMK6wC/BEs4L6dzax4Z5+0i+wM/HlTn75q0F89nJIPXE0QfPi/Dww5S9tBmg2a2Cj
+	 cETEl4GUYVFs6CBTS22qUgmI3zUwJ9LC0amDwnoeN+/SpIn0CnFbA6xm7txOzsRnplRJ7
+	 NkJIehJQmnL4MQGOxMaPmyEZNkYYhLALaDQYrzPKpD9yCpoF8HlhLh8mvLHQftFOuIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZHfxu8B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=f7tcRBI2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QSwgAHVk;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07383606A333;
-	Thu,  3 Dec 2026 14:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C25606A684
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C25606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZHfxu8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32DCA1F00A27;
-	Thu,  3 Dec 2026 14:51:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309500;
-	bh=eq8I0UpHtyifPJeCyfC/OTDMeiKSaA5K07bECvJswh4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FZHfxu8BOiYqYkoI3EEfoKdfZ5RJG80Ddc2/gbF972YG+GjPDcNQnd5Hmlw1P021w
-	 4Ogzoln0S7tiMQJF0hSND3y27fi7mMk9OlYbxTsPC/bhNkeygdHhXdQK4BglbEAFTw
-	 PfojwZieN1jpWENxZtvPPE5Q4QF+1hFs4KeNoMoiMeoqP48Y5rgh+mGkZIju2jH+FO
-	 siuIIGpLx6uTRcYjUl2cZlH4hB/q7hv78M4SgbhojYnur8t2d0tkrP3FWm8Iz2uO5+
-	 UdRrlYC6NC+zoRGevHHoVWWAlWQe3oDXvX7YWQViNMfeQfYo+ZdfJN4N3STlcrVAap
-	 ZfEvJZ0gtnRlA==
-Message-ID: <29c36614-a32a-410f-9b27-774cea90cc3c@kernel.org>
-Date: Thu, 3 Dec 2026 14:51:37 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=f7tcRBI2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QSwgAHVk
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailflow.phl.internal (Postfix) with ESMTP id B14F81380381
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:51:41 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 09:51:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1796309501; x=
+	1796313101; bh=MBoF1x2moIv38jsT+us5DzJjdYtaVDB9M/IbrAybDgc=; b=f
+	7tcRBI2oceKxvk4fKCCUjncVRFnpclmkrvLhrCwpJETfnt1JjA5kBGS92RsPpw8c
+	mTVQYXtxCXXqr3X+qNs4e1oXs3MRiDNAYqMN40/wFj+o8MdzVgpAeTTrqv4vQiB6
+	qOVp6ThckpnJ7hggVezyqTEmSus/lkj22QDTUphAhM8P3GR+YLOWnJfoF2kcbgzV
+	22UFUmWyrAWYDehrOa5b5K6/SMiDemFywGBPqFEP/HIH7NJQswSGCPmbnQGFzxfZ
+	nItq2kJdyVUpQ94wfjC70innEmij+FEwVTuDUiFxy7iwAtq+ywvufb4VCJigCnIm
+	QS+29y3rQSP/IRHGa8ZGg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796309501; x=1796313101; bh=M
+	BoF1x2moIv38jsT+us5DzJjdYtaVDB9M/IbrAybDgc=; b=QSwgAHVknwROUNQQE
+	gmoA4DsBl4dcEv1+m0KAsa+ap1WUHW1QGKrk42NxQJtFu1ZwGPGOKq0js5qHkcQ4
+	fEhCPrbzSUQJhiYRk1JCpEjdx2d5ke8rS3bxvkfM7jqjVAENeNfojs8Epnj0xWyD
+	jSRuHbS+9TD6BG08sVCTXD8qmMPssqXEBb+FGHYd8cwwf6YVtoe6pw5wo1+vPUcX
+	XmS1xuB4bftjzPQvdSlit+DnOxqQmmek2xx1iVLriZjF0aVldviaZzx/OmIt+kWy
+	ZOxkp/RZB3AxuYtZTAV5gN5T6vBFyomyvJ+eICgmVmn9C4CBMtlsHesxt4HeEm+B
+	GGnXg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796309501; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:H12gTjphBKEoDpLLVVMrfCJeq9QQVCFQW43GLIZeeKmc405
+	nm5DPasur6fGmDfwiig6gmSn7VNfE/K+wxUGMpiyynaMRTI9iHsENF4cFDtoOBmo
+	u2CgO8wS87ZqQnnhT4NbL5uIBexx0+HSO3z1F+EIoYuoyGvTx5i5tNmwEeX3JU+f
+	v2e8MTFJg0pmy286FMxRIsent2vJpQQqg0lNx7v0ucnsg+I/w+dTf0JJGHQXg0sG
+	ahmBd/bekdSdY1kJTzGyVjSRd6VI3YYBqrAQ5vIiGqio0kPwmD3LpRT1D0KupcDM
+	tOypppk5iAD11SKj9afNqp3yZJ4iKrOmgNupMzA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:skjYcV0DI9/n5XWXxbAPGnTYKyvth79LpCTN3eIJuPQ=:bLSf1S3ZIXGiWcfcdfFitRqzrXsAUYRKJyqAMuWm/ek=;
+X-ME-Sender: <xms:_YERa_aSZEnj1PX17vav7rVa3bV-bL-W_ZZvAFoQmsdKxGbbCQO9-A>
+    <xme:_YERazneI5sJOQMOnSW8VQ6Dfd632V7nGNUcfOwfGpWQzmhMIh5zy08YuMxHExTf_
+    KfNvUxg6GnO6PEqtb0L2YAA1MlWYlMBxhTypkBiDMHhu1miDi59vexkMA>
+X-ME-Received: <xmr:_YERa1Vc47HPSsQLeJ1yAE5uiw2CWRFFdTW5Bqy_UmmdoWF44JqvIZ8oCcSR-g>
+X-ME-Proxy-Cause: dmFkZTG0BLMsA+YfKssGsgBlN457DuaE8gizTCpsChHYOKRRpv844oC7Iu1Rj4F+APpETl
+    vHhByPYDUevAED5dDCI42D/YxHMxqZWenrKJLFdMYXuKCSAJhFduVRFGAABOHoZZ7g/mU5
+    0EbA9BRYvTipf+o455mM+LI4+G/x3WJfIgtXqn6BbPUljSPkiNiR1NPiZbAux1aPuH3L6P
+    iKxU0MWcwzc7g2lyXs691XlyHQGibaxkNUCC+mi9VuVs5iC/Erbb1rI72Foa5mHvC1fgFH
+    zlM4ZMQzCkujpgah1goOQwkeo+9ncHOv0txiYBaQNmDgNW/r7Fz3KcT6ZWO3Im4d1LphXc
+    9yOiSFnCEutT8WRHhW294l2p+qJG3axC7PA+J9ogg3kjy7l76vRPuycbtkNQt2m/2jnW50
+    646bWe0CCopn890laBS0ySnrxF1uiFMcH2TvnMVeYddGe/SPcvdv+l5smRykFxhtAsIsOC
+    rzWjO06x3H6UnFTw9RUhKPILZT57EAjP9hUBVqy4Eh0Jff+Z9x9jsIO6SevzTWOBwNQEqd
+    z6tp5RIcSHC+tlFdvPNuGbNTGTeEl+PCeE4rj9i4nt1FmHyKRPilhg8ShMLY1+npkaBR0A
+    BBcPh9Ri72vCQwbaWFGd1MQJR0KHVJ4u5xWGA2vq8YsXenof/7hpZeudiDdg
+X-ME-Proxy: <xmx:_YERa1LtPHXfAgAE5WNnWaE54jtGUNbTvJZ6LY1dwGp6D4XDhGDXsw>
+    <xmx:_YERa1tLPG4oFfF8U53gICBrQ6mqbpIi62SwnMeZszZcQ7iz9-TchQ>
+    <xmx:_YERa61XJL7ujtjGIauR22GmAfcQMv0Ared3gioUpSZOWTG5XCVMRw>
+    <xmx:_YERa9NTdrjdj0zNx5KbsiZ1RexNpsTlcwn4WHwCi4PuRyCHnh6iAg>
+    <xmx:_YERa7q0WN_bGFdJyyQ8iyKSZb1U4ZobmvGiyw5fn87QFnTCeAImy-UU>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 09:51:35 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	soc@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Evan Zane <evan.zean@fastmail.com>
+Subject: [RFC PATCH v2 3/4] arm: dts: novatek: Add NT98560, NT98562 and NT98566 SoCs
+Date: Thu,  3 Dec 2026 14:49:50 +0000
+Message-ID: <b5886dd91f26313c3ccddee2769f75e7bd16f45b.1796308246.git.evan.zean@fastmail.com>
+In-Reply-To: <cover.1796308246.git.evan.zean@fastmail.com>
+References: <cover.1796308246.git.evan.zean@fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,185 +134,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/3] nvmem: Add byte-mask support for non-contiguous
- byte selection
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Srinivas Kandagatla <srini@kernel.org>
-Cc: Hongmei Xu <hongmei.xu@oss.qualcomm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
- <7c3d76ef-3f87-478b-889a-cdc6e321d83c@kernel.org>
- <CAFEp6-3oXoGqQi1KxLVz_oByT++JP=JvVSyKGNBfLo+Rw4w2+A@mail.gmail.com>
- <841dec9d-dbfb-410a-86b3-16c4b7c6d295@kernel.org>
- <CAFEp6-1DxudQ6OSDS9QqTeKLMETYabaSWSO+qLrbB6Q17B0Rdw@mail.gmail.com>
-From: Srinivas Kandagatla <srini@kernel.org>
-Content-Language: en-US
-In-Reply-To: <CAFEp6-1DxudQ6OSDS9QqTeKLMETYabaSWSO+qLrbB6Q17B0Rdw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Describe the shared Cortex-A9 CPU, interrupt controller, timers and
+UART0. The NT98560 uses board-specific external DRAM. The NT98562
+integrates 64 MiB of DDR2L. The pin-compatible NT98566 reuses its
+description with 128 MiB of DDR3.
 
+Signed-off-by: Evan Zane <evan.zean@fastmail.com>
+---
+ MAINTAINERS                            |  1 +
+ arch/arm/boot/dts/Makefile             |  1 +
+ arch/arm/boot/dts/novatek/Makefile     |  1 +
+ arch/arm/boot/dts/novatek/nt98560.dtsi |  7 +++
+ arch/arm/boot/dts/novatek/nt98562.dtsi | 12 +++++
+ arch/arm/boot/dts/novatek/nt98566.dtsi | 11 ++++
+ arch/arm/boot/dts/novatek/nt9856x.dtsi | 75 ++++++++++++++++++++++++++
+ 7 files changed, 108 insertions(+)
+ create mode 100644 arch/arm/boot/dts/novatek/Makefile
+ create mode 100644 arch/arm/boot/dts/novatek/nt98560.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98562.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt9856x.dtsi
 
-On 12/3/26 12:27 PM, Loic Poulain wrote:
-> On Thu, Dec 3, 2026 at 12:31 PM Srinivas Kandagatla <srini@kernel.org> wrote:
->>
->>
->>
->> On 12/3/26 11:26 AM, Loic Poulain wrote:
->>> Hi Srini,
->>>
->>> On Wed, Dec 2, 2026 at 5:30 PM Srinivas Kandagatla <srini@kernel.org> wrote:
->>>>
->>>>
->>>>
->>>> On 12/2/26 11:36 AM, Hongmei Xu wrote:
->>>>> Some hardware stores NVMEM cell data in non-contiguous bytes. For
->>>>> example, a MAC address cell may span 7 physical bytes with one byte
->>>>> unused, requiring the driver to skip that byte during readout.
->>>>>
->>>>> The existing 'bits' property can only selects a contiguous range of
->>>>> bits within a cell's declared region. This series adds a 'byte-mask'
->>>>> property to the fixed-cell binding and implements it in the nvmem
->>>>> core, allowing consumers to describe and read cells whose bytes are
->>>>> non-contiguous within the NVMEM device.
->>>>
->>>> This belongs to a custom nvmem layout driver not in the core.
->>>>
->>>> For that reason NAK in the current form.
->>>
->>> I think the commit message makes it sound very specific, but this is
->>> not really a new layout format. The underlying storage is still a
->>> fixed-layout NVMEM region, with no header, format parsing, or
->>
->> Fixed-layout as it suggests is fixed and i dont think we should try to
->> add more post processing to this logic. That way it keeps simple and
->> most common usecase.
->>
-i think there was such (creating generic ones) attempts in the past, but
-Am happy to review once the patches hit the list.
-
---srini
->> --srini
->>> variable-sized records involved. What we have here is simply a cell
->>> value that requires some translation before being exposed to
->>> consumers, similar to the transformations we already support through
->>> offsets, bit offsets, etc. As such, introducing a dedicated layout
->>> driver would effectively reimplement fixed-layout with a
->>> post-processing hook on top, is it really the right abstraction layer
->>> for that?
->>>
->>> The requirement itself also seems fairly generic. Rather than creating
->>> a dedicated layout driver for each such use case, wouldn't it make
->>> more sense to support a generic transformation mechanism, through a
->>> byte map/remap property. Could we reconsider this approach, possibly
->>> with a different implementation shape?
->>>
->>> Alternatively, if NVMEM core is not the right place for this, we could
->>> still keep using fixed-layout and introduce a dedicated cell
->>> compatible (e.g. different from mac-base) handled by the generic
->>> layout code, rather than defining an entirely new layout type.
-> 
-> Ok, in that case, would you be fine with the introduction of a vendor
-> agnostic layout driver such as 'mapped-layout' or 'composite-layout'
-> that would handle such more complexe but generic processing? Or should
-> it be a vendor qcom,composite-layout driver.
-> 
-> Regards,
-> Loic
-> 
->>>
->>> Cheers,
->>> Loic
->>>
->>>>
->>>> --srini
->>>>>
->>>>> An example: assume a MAC address is assembled from efuse registers
->>>>> 0xFFFF4320[31:0] (bytes 0-3), 0xFFFF4324[7:0] (byte 4), and
->>>>> 0xFFFF4324[23:16] (byte 6), with 0xFFFF4324[15:8] unused (byte 5).
->>>>> Map the efuse region as an 8-byte nvmem device and define the cell
->>>>> skipping byte 5:
->>>>>
->>>>>   efuse: efuse@ffff4320 {
->>>>>     compatible = "...";
->>>>>     reg = <0x0 0xffff4320 0x0 0x8>;
->>>>>     #address-cells = <1>;
->>>>>     #size-cells = <1>;
->>>>>
->>>>>     nvmem-layout {
->>>>>       compatible = "fixed-layout";
->>>>>       #address-cells = <1>;
->>>>>       #size-cells = <1>;
->>>>>
->>>>>       mac_addr: mac-addr@0 {
->>>>>         reg = <0x0 0x6>;
->>>>>         byte-mask = <0x5f>;
->>>>>       };
->>>>>     };
->>>>>   };
->>>>>
->>>>>   With byte-mask = 0x5f (0101_1111), bytes 0-4 and 6 are selected
->>>>>   (byte 5 is skipped), forming the 6-byte MAC address output.
->>>>>
->>>>> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->>>>> ---
->>>>> Changes in v4:
->>>>> - Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
->>>>>   MAC address cells using the new byte-mask property
->>>>> - Update cover letter usage example to use nvmem-layout style
->>>>> - Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-split-macaddr-v3-0-c02177658f66@oss.qualcomm.com
->>>>>
->>>>> Changes in v3:
->>>>> - Align cell->raw_len to word_size in byte-mask branch to avoid false
->>>>>   unaligned error log
->>>>> - Remove redundant nvmem_validate_byte_mask() call from
->>>>>   nvmem_add_cells_from_dt(); validation already happens inside
->>>>>   nvmem_cell_info_to_nvmem_cell_entry_nodup()
->>>>> - Fix DT binding commit message: remove misleading "multiple reg
->>>>>   entries" comparison
->>>>> - Update cover letter description for bits property limitation
->>>>> - Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-split-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
->>>>>
->>>>> Changes in v2:
->>>>> - Move nvmem_validate_byte_mask() before the nbits block so byte_mask+nbits
->>>>>    is rejected even when nbits is set (mutual exclusion bypass fix).
->>>>>  - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT path
->>>>>    so the provider callback can adjust cell info before validation.
->>>>>  - Set cell->raw_len = fls(byte_mask) instead of nvmem->size - cell->offset,
->>>>>    limiting the physical read to only the bytes needed; avoids large
->>>>>    allocations and read failures on providers with protected trailing regions
->>>>>    (e.g. sec-qfprom).
->>>>>  - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
->>>>>    word-alignment cannot push the read past the device end.
->>>>>  - Zero-fill output bytes beyond the last selected byte with memset.
->>>>>  - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw_len
->>>>>    since raw_len is now bounded by fls(byte_mask) <= 32.
->>>>> - Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-split-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
->>>>>
->>>>> ---
->>>>> Hongmei Xu (3):
->>>>>       dt-bindings: nvmem: add byte-mask property for non-contiguous byte selection
->>>>>       nvmem: core: add byte-mask support for non-contiguous cell bytes
->>>>>       arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
->>>>>
->>>>>  .../bindings/nvmem/layouts/fixed-cell.yaml         | 21 +++++
->>>>>  .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |  1 +
->>>>>  arch/arm64/boot/dts/qcom/nord.dtsi                 | 22 +++++
->>>>>  drivers/nvmem/core.c                               | 95 ++++++++++++++++++++--
->>>>>  include/linux/nvmem-provider.h                     |  8 ++
->>>>>  5 files changed, 141 insertions(+), 6 deletions(-)
->>>>> ---
->>>>> base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
->>>>> change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
->>>>>
->>>>> Best regards,
->>>>> --
->>>>> Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->>>>>
->>>>
->>>>
->>
-
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 42951d66a72c..5351cdc60447 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3374,6 +3374,7 @@ M:	Evan Zane <evan.zean@fastmail.com>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/arm/novatek.yaml
++F:	arch/arm/boot/dts/novatek/
+ F:	arch/arm/mach-novatek/Kconfig
+ 
+ ARM/NUVOTON MA35 ARCHITECTURE
+diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
+index 28fba538d552..5165111e82f9 100644
+--- a/arch/arm/boot/dts/Makefile
++++ b/arch/arm/boot/dts/Makefile
+@@ -20,6 +20,7 @@ subdir-y += marvell
+ subdir-y += mediatek
+ subdir-y += microchip
+ subdir-y += moxa
++subdir-y += novatek
+ subdir-y += nspire
+ subdir-y += nuvoton
+ subdir-y += nvidia
+diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novatek/Makefile
+new file mode 100644
+index 000000000000..a4e40e534e6a
+--- /dev/null
++++ b/arch/arm/boot/dts/novatek/Makefile
+@@ -0,0 +1 @@
++# SPDX-License-Identifier: GPL-2.0-only
+diff --git a/arch/arm/boot/dts/novatek/nt98560.dtsi b/arch/arm/boot/dts/novatek/nt98560.dtsi
+new file mode 100644
+index 000000000000..ee59c9a964f7
+--- /dev/null
++++ b/arch/arm/boot/dts/novatek/nt98560.dtsi
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++#include "nt9856x.dtsi"
++
++/ {
++	compatible = "novatek,nt98560";
++};
+diff --git a/arch/arm/boot/dts/novatek/nt98562.dtsi b/arch/arm/boot/dts/novatek/nt98562.dtsi
+new file mode 100644
+index 000000000000..7f65ecb975a6
+--- /dev/null
++++ b/arch/arm/boot/dts/novatek/nt98562.dtsi
+@@ -0,0 +1,12 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++#include "nt9856x.dtsi"
++
++/ {
++	compatible = "novatek,nt98562";
++
++	memory@0 {
++		device_type = "memory";
++		reg = <0x0 0x04000000>;
++	};
++};
+diff --git a/arch/arm/boot/dts/novatek/nt98566.dtsi b/arch/arm/boot/dts/novatek/nt98566.dtsi
+new file mode 100644
+index 000000000000..58bafdb37ec0
+--- /dev/null
++++ b/arch/arm/boot/dts/novatek/nt98566.dtsi
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++#include "nt98562.dtsi"
++
++/ {
++	compatible = "novatek,nt98566";
++
++	memory@0 {
++		reg = <0x0 0x08000000>;
++	};
++};
+diff --git a/arch/arm/boot/dts/novatek/nt9856x.dtsi b/arch/arm/boot/dts/novatek/nt9856x.dtsi
+new file mode 100644
+index 000000000000..c2f1876ab595
+--- /dev/null
++++ b/arch/arm/boot/dts/novatek/nt9856x.dtsi
+@@ -0,0 +1,75 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++	interrupt-parent = <&gic>;
++
++	periph_clk: clock-periph {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <120000000>;
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a9";
++			reg = <0>;
++			next-level-cache = <&l2>;
++		};
++	};
++
++	pmu {
++		compatible = "arm,cortex-a9-pmu";
++		interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-affinity = <&cpu0>;
++	};
++
++	soc {
++		compatible = "simple-bus";
++		ranges;
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		uart0: serial@f0290000 {
++			compatible = "ns16550a";
++			reg = <0xf0290000 0x1000>;
++			clock-frequency = <24000000>;
++			interrupts = <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>;
++			reg-io-width = <4>;
++			reg-shift = <2>;
++
++			status = "disabled";
++		};
++
++		timer@ffd00200 {
++			compatible = "arm,cortex-a9-global-timer";
++			reg = <0xffd00200 0x20>;
++			clocks = <&periph_clk>;
++			interrupts = <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_EDGE_RISING)>;
++		};
++
++		gic: interrupt-controller@ffd01000 {
++			compatible = "arm,cortex-a9-gic";
++			reg = <0xffd01000 0x1000>,
++			      <0xffd00100 0x100>;
++			#address-cells = <0>;
++			#interrupt-cells = <3>;
++			interrupt-controller;
++		};
++
++		l2: cache-controller@ffe00000 {
++			compatible = "arm,pl310-cache";
++			reg = <0xffe00000 0x1000>;
++			cache-level = <2>;
++			cache-unified;
++		};
++	};
++};
