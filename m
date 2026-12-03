@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309665;
-	b=AIPcwRHhFoUuibsypuJbGyLwLUo5r/+K/rmuugolDURzonfrZOuEBkRK/ScL0mz+PunY
-	 TlMEif8LkzRmOLsyk0BCqqrBt2TzkjT0siXYN2gADzbWrHYqa5/WIxmJgenPAxF4SE4i7
-	 aH90vWVtV42mRWV6OvD4bD9Td2HPNBxUGmddohGPvEB6ewnldwJWi8JY+OPbAFkErOHWP
-	 OY9Wdo9gmjSBVXyFBfM1YIkqo0gqJqTsqf9MrIF20H6JMoZ9IIKoj0d2kh4mHgZ5clI6e
-	 MMkYOUOsVJaaO2jDrp6SEg0MmpAiqhXOoMTIz+9DazbLtfCGNyYgw5jmlx7EoAm0Uvw==
+	t=1796309670;
+	b=wz3kq6CxHx+HlvC0rE7xq3qcWtPxFOeHt++EpeO2CuTy98mteBqbXjKfO0n7RS3sTPfS
+	 ddYlcVH0wy08sfUMrMqYEsDYxeBrrcPquiPtVC76emkufsSaqEATKqUlh1leg5YztMg4R
+	 1j3PdKBvv8d0N12KdOfPq8G18JQfLiVJdZn8YI5hWRYT1kkMAnW6FpojKk3UFwqL/Nluc
+	 ILgO+Sle3LatqLdzYJm2FQWesscDScmMAtPQHVT9bPW8EkrNndo+PFfr0wjyzoSw8ZMp2
+	 JFuPXLKxKAo+mdNYvnEYOUH4NQ4/bR8Qg/4CwOzfQlopBc1OQq+cLbe9vfN8UOp9Erw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309665;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vr+TtZJgfVmeIhXaLogqILLBoPcEPlzoj9fxq4BzxU8=;
-	b=zsmiEz04OhpCb5rOqkDjMdqpoG0Y8tiE+l4aPznTrjRWqex/ZHonTaX0qfSh7f0xA3n5
-	 Moh3cuzMU2h4UbpzeutFWzzzWWjba8N8anUNZYfc2D/of8UX+QloIP6XLpS4CbBbqoft9
-	 EZ3L9g/fdnoi3ZuMZ/60wEydE2qsQW8BjMWPlfj2a6+wiQrykBVd9Coov8o/SZOqb6qwD
-	 p3j0Iiwt+Wn7Dh3vUQT3g2pW7PGrjPa3MGsssw2XhzLjvDgtR0y0TXetm8eJspxsrqsMJ
-	 XB8ybXuWsoYlmJ55TcG58Cm/5M0XDPPihqw6QwC7PmjfySxitUb52zmrG7Exxg2JIgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309670;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=6RndK8bLOgcI9dmWpX5DEwwYi7n6TLcNhJ/eILkJZfI=;
+	b=Jxr6D4j9Jp8JH0ux7Lno4jifBm9PhQRDc77KKcd+0SZEFO6vRuOHFMaC7ein9cBPYYXL
+	 4VbB35QkF7X7whRBQKZ5vcb2GbSUyMnCxFHvgQM2X4yicXMZJh8Pf0Qe1RFp8bXfWXtEc
+	 QZ6jckR/OKEn3+nysPykg8bW1aLcCqAz9/3SOyqBhGpQ75tg/bFxyykXr1fDGZGsbeCz1
+	 MPqRvBxg7vxtwHXWt3R/diAZw2CCMcznh1TvBTCfNKtckweM5WnaCkRTwETgfd11hQHRS
+	 fEzx2Sg0Oe0McUNM+O84Lo3bJat4f82sjM40SfabHBOxNe9oZ6vl/bATUQ5EgCuBgrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XlE+oefo;
-	arc=none smtp.remote-ip=91.218.175.54
-Received: from mta0.migadu.com (out-54.mta0.migadu.com [91.218.175.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WSG/hQ+C";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74859606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74859606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86D8606A330;
+	Thu,  3 Dec 2026 14:54:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XlE+oefo
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=iwCUXFDxQLBnDBnEd5fjt8hGs5mZYn7dX3009oDR0Xc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309662; v=1; x=1796914462;
- b=XlE+oefo76xGVjyt8GZTxEP3yiXheoP13flppAaQrzvDp7WVDDDj4VAn89bBI6jDHZw4EbDp
- e9D5jiYVJjaPxhzPxW0gaY7vmEzKeAjJjESkLj3ZVldTdPbKz5Wrk6/Ny8FNNAVv4K29yKgwIvg
- CQy6IENCjNo8cxMc+bRnngNc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2d3019dcc0b60f67;
-	Thu, 03 Dec 2026 14:54:22 +0000
-X-Mizu-Trace-ID: 2d3019dcc0b60f67
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:53:47 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH slab/for-next v2 07/14] arm64/mm: specify
- SLAB_MAY_ACCOUNT for pgd_cache
-Message-ID: <axGCYYL4G7x3jnQz@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-7-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSG/hQ+C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CF3F1F008A0;
+	Thu,  3 Dec 2026 14:54:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309670;
+	bh=6RndK8bLOgcI9dmWpX5DEwwYi7n6TLcNhJ/eILkJZfI=;
+	h=Date:From:To:Cc:Subject;
+	b=WSG/hQ+CNV/dEuUDlWQNcYsjgncQER6ULUi1m2BaGsd426uCoXzD1XNrXxk/TbFFq
+	 FjxL64uw3/1V4dyc05Q2+0SsdV0GINCqWpxaHjdNlT/yn7v6Ovzssi3O3/pLL+8Fb2
+	 NS1W0v+YP4/Dj5RDVaNBRkaOIet00sCDSqmtgermHcO2HY/g8p47k6hduIS5pjIAyH
+	 GzR5NmGfkecPZMl11B/UrFUODdL5uaC7PVuFB/uzW6a3GQdDdsrC95/kOcnij4lVE6
+	 qLnGYS2m1HL6tdkBKN2PnkBazZn1RRGoBvMppI9YOYAioFbqjnTaOMuBnh/v2lzCvi
+	 BTFndOI66Fxdw==
+Date: Thu, 3 Dec 2026 14:54:25 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: linux-next: manual merge of the pci tree with the origin tree
+Message-ID: <axGCoVrax66xSl2u@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,33 +62,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qeGAmqu1QKcjpOKE"
+Content-Disposition: inline
+
+
+--qeGAmqu1QKcjpOKE
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-7-7c680f02a734@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 09:37:08PM +0000, Harry Yoo (Meta) wrote:
-> When PGD_SIZE != PAGE_SIZE, user PGDs are allocated from pgd_cache
-> with GFP_PGTABLE_USER, which includes __GFP_ACCOUNT. Specify
-> SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
-> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
-> 
-> Path (e.g. 64K pages): copy_process() -> mm_init() -> pgd_alloc()
->   -> kmem_cache_alloc(pgd_cache, GFP_PGTABLE_USER)
-> 
-> Cc: Catalin Marinas <catalin.marinas@arm.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Mark Rutland <mark.rutland@arm.com>
-> Cc: Anshuman Khandual <anshuman.khandual@arm.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  arch/arm64/mm/pgd.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
+Hi all,
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+Today's linux-next merge of the pci tree got a conflict in:
 
--- 
-Thanks,
-Hao
+  drivers/pci/controller/dwc/pcie-qcom.c
+
+between commit:
+
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
+
+=66rom the origin tree and commit:
+
+  84b8d44c17e81 ("PCI: qcom: Implement shutdown() callback")
+
+=66rom the pci tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc drivers/pci/controller/dwc/pcie-qcom.c
+index efad7c8d15792,5ab76b60cdc6d..0000000000000
+--- a/drivers/pci/controller/dwc/pcie-qcom.c
++++ b/drivers/pci/controller/dwc/pcie-qcom.c
+@@@ -2007,7 -2027,11 +2027,11 @@@ static int qcom_pcie_ecam_host_init(str
+  	struct dw_pcie *pci;
+  	int ret;
+ =20
+ -	pcie =3D devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
+++	pcie =3D devm_kzalloc_obj(dev, *pcie);
++ 	if (!pcie)
++ 		return -ENOMEM;
++=20
+ -	pci =3D devm_kzalloc(dev, sizeof(*pci), GFP_KERNEL);
+ +	pci =3D devm_kzalloc_obj(dev, *pci);
+  	if (!pci)
+  		return -ENOMEM;
+ =20
+
+--qeGAmqu1QKcjpOKE
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRgqAACgkQJNaLcl1U
+h9DhdQf/WQVjrT6EGBqukzGfPVxgLCAnZe6ZOpeojxOz4fmNNVEvzQMZfinBAvFp
+ROQMRCC9EqJi650Kuuu06RqDy4mZ6Anm1YBlShsJ8ouUs12JNHFAN1DtcvU37sBW
+Z+tGQyduiTR19fLGWhiGJlAnle2Uyb/GpSb6d0S1uVAtFBzWazdl22Yfap9S1fDN
+h39aNZdBCnh7NoTkv3bSvRHoYA7G6rFXdo3yU3ASj7kRGUVBRdPr+TRfbzoyaAcv
+H5GMWnLWQzgru1xJ4bcn/JBQRzrbsnuXvPV+hz/74qIQZfExijBHFJWv04FoS86m
+YBv5liCN11f+uSE7KeGpzRX/GGC+xw==
+=3OyS
+-----END PGP SIGNATURE-----
+
+--qeGAmqu1QKcjpOKE--
