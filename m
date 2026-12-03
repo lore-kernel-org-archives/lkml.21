@@ -1,48 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297959;
-	b=H1POeG/DQEMC36P65uFYW4S8tGr5LKHpPBQxBEClL42ZWlBOU8jnTokANfoKRnW68ZxV
-	 F8emazTWEGIDRwJgtwwqIg03FyYbdzxFuDDArgse/vqaHz3J4UJqcQMH5bV9xSFzhntE3
-	 xStdIhZKFGN0jx5OiPR5WiGfYbr6tYtKfCYwIORPhJdDI3Czg7zl08wzS5vZWNXXbBA2r
-	 N3vXIkmzhoTdM7BEkQ4OFjZ5urwJ3Tn/uCJKDPnBwqboa2nrWN/M4kGTls5Jz4c748pBh
-	 6yGHsorBXsKjW4+hQSqJIpOiwtQOJYRJs0XbVCaQqGu4NmTNh0/EwRJ3oUuGilCfG8Q==
+	t=1796297973;
+	b=Oa7857HqsuV+lnYvyGrwIfRV5AQQEjUkBA70alavoEHQ9qKTAPXt4MSjXWyYdqoMXLlX
+	 odg8kT0XAk6IfkZ1rHq/9Pg4ZwIQzhBMljSmRbUompjAzJnGuP0Uaq3vs5XXWUerl15mL
+	 GsdjTyELGyFzP1aove7h34wzQBiy5eggAukVh3jkqZ1PNx6BlIdm+Ehofb0pM0W1M7DMs
+	 kfLeCdrLzjwGjXJDjfIgKa1jXvDpQ1k9rNkphTF/zfrpYFV/NwZl1gflFkt1uOBvY/BJP
+	 YxUf3DA4b5sg+++Ibo/wI+9cUEBjQ5K4bPN2WyKwYTyY0suVowxUYms8uT8LfBDVDJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297959;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zkKfSQtb30Ku/2CQkfALnP9qKzuIObdkjHwip0slT58=;
-	b=vt3frDhezygdd0qytHK/2mj2LL2jqn+SawDuw7gVqdqTaVoCGiMay2X0tv0SlCd1wuMt
-	 bX+DRXo7Zxqv9nzREFf1Oym1Pm8RXKu88WBhbr+LptRuIFi1wHotHgI6l8xVKCq6W4dlq
-	 pIqBNJvw/KruKY2DjHvd9F1VS+/byXkXq9naCpLxoviPdyzBHcICvwgYIsfsn8BFRp2ml
-	 NqLYrTKikG5oopnxrMivqll/QPN6NE/Cqz/9HMaH81mSEGqgTt4SdqO9ltXxrhSeTgI15
-	 h/lOqd7+2C/8FT8HCSOV22wX7w60ru8O2yBDJswLAARO8yDnmsrleYwrX4+EhtRL0/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297973;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=R7DNUVYLCptv52wgM2YL+TWpCRkS1Ri3zg0jqwLOLbE=;
+	b=DP5rkZ7WSSD5OlZipdQDCIXWtoks5gSYGkTz2IWsbzITENSpfpUXkmYqMKY2nkeow9VC
+	 l4Lk1SS7TnHOgdjRCmUsrGJ1LZdCDlOVNnp/94pqugJRWnAKdre8HslL94I1uY+cbH3w8
+	 7G8UxxM2ap7W497kAP0QJqcCWDzaWTjohWLFRgc5/BNtNs+UkAD6JPzDmIEPAK80s1N19
+	 rsiSwaw7YeQ3IuTmYZ97OIdTfLqduFJ5wKUo0Hq8/NBk/iobn8j9Cjg9OD2xLW+0oh6NX
+	 9bGTiciTfwPuPAHtmhiw+fAnzHCwhAJQqt6Kg9FITNwPIB+XLRNS7qV2QUo+C3QCOPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk38fn6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=k5F55xnv;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583C8606A322;
-	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F423606A322;
+	Thu,  3 Dec 2026 11:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F423606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk38fn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6671F00896;
-	Thu,  3 Dec 2026 11:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297959;
-	bh=zkKfSQtb30Ku/2CQkfALnP9qKzuIObdkjHwip0slT58=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Xgk38fn6nInA+amdXEWdKzojtn7nN1U3KF1RhwWtLCYsH6ukPmnM6vI/MFj+uKItE
-	 DHhZXpfZmaOKkF+d834aDzWLF48z8vLheaoWz1ndhuyhW47GcvxEFAA4Ds+mWLNeY3
-	 Tasz2AOu77bCN55D7OP2jQQZRdM+jd2sOOX3B06/8VCIb/sEeQ0gyZUKvn0I+hECUp
-	 wGVqa7CnmT8f3vL2Gcgf83UTTNFnDf66mjPyeGHWNJ9zgjqoXQRs4NAlCqGZvfJzoW
-	 UyTKMI3q4bxXhBHxbw7E49JaaeBJhTr2FMXepe2TwliFTolKuTt7RxWzWwqdpt8JNl
-	 e4dLbnNpTZbWA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:29 +0100
-Subject: [PATCH v2 06/35] mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=k5F55xnv
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jgCMh2y8LzMlcX;
+	Thu, 03 Dec 2026 12:39:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796297968;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R7DNUVYLCptv52wgM2YL+TWpCRkS1Ri3zg0jqwLOLbE=;
+	b=k5F55xnv11pNOAohaeABrgml8Ya6upFpSMyQi6jzMmQPRW9kSM/utL/J2gVug5Y8HyVZhZ
+	KAkXzthZPBnZ8SbQZXcu9oTGFegKJtO+zDArMy5gOqghLKSltZGt6nAYm9C8ygLUXg4qdk
+	OcwpAZXFENbsToRUl8Pq5C+uRCHU/FA9BhZae9fyrKgiHt3SV2WPqL+30zwifMEpJXhatk
+	vkUCTMcJhheyQT+XMMeeqEab0yFt6UqPsTvDe6iaGZUMFzcbkZ6AAkds/u56W+jtvWrU0W
+	fHeRYULiDJNmsuWh0Kz16DtBtsxAymHoej33LMikV8+wOMkFrrDQFAjKHCtz8g==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [PATCH v4 1/4] perf/core: Do not account overflows of a throttled event
+Date: Thu,  3 Dec 2026 13:39:19 +0200
+Message-ID: <20261203113922.77972-2-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203113922.77972-1-john3@mailbox.org>
+References: <20261203113922.77972-1-john3@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,132 +87,307 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3101; i=david@kernel.org;
- h=from:subject:message-id; bh=W+RMXmJ11W15Efa31o5arL5YXUNAOzqAPz2JILD+Dy4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6rSpxSp+nHLMOs8Xn0819H1um3fHmc2tkjWvFB72
- 2n7hGQ6SlkYxDgYZMUUWYKC7xu8fLmuttqNjxlmDisTyBAGLk4BmMifNoafjNOSipj5ZM7NyJja
- LvtLMHn/j+r9+5u2hF+4sfu11v4N7IwMsyxm7T7adklbZe991di2oh2me25qhd42MjPx1rjz56o
- 7OwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 02f2d5beefe0e8db1fd
+X-MBO-RS-META: em399kcrr9ubfhq9fu41jxe4jbeg7qj9
 
-If a COW fault of the owner of a MAP_PRIVATE hugetlb reservation fails to
-allocate a folio, the owner keeps the folio, and unmap_ref_private()
-unmaps it from all other private VMAs that map it.
+A throttled group can stay stopped when the tick should start it
+again. Its events then deliver nothing until the task is scheduled in
+again.
 
-We mark these VMAs with HPAGE_RESV_UNMAPPED, such that future faults in
-them fail instead of looking like the data was lost.
+A throttle marks every event of the group with hw.interrupts ==
+MAX_INTERRUPTS and stops it. The tick unthrottles a group when it
+finds that mark on the group leader. __perf_event_account_interrupt()
+counts the overflow of an event which is already marked like any
+other, and that overwrites the mark.
 
-However, when a process whose VMA has HPAGE_RESV_UNMAPPED set forks,
-hugetlb_dup_vma_private() clears vm_private_data of the child's VMA,
-including HPAGE_RESV_UNMAPPED.
+This happens when a software event throttles the group of a hardware
+leader. perf_event_throttle() marks the leader and then stops it, and
+an NMI of the leader in between accounts one more overflow:
 
-Consequently, faults in the grandchild of the original process can map a
-page cache folio or a new zeroed folio without any signal, silently
-losing the data.
+  software sibling                    hardware leader, NMI
+  perf_event_throttle_group()
+    perf_event_throttle(leader)
+      hw.interrupts = MAX_INTERRUPTS
+                                      perf_event_overflow()
+                                        hw.interrupts++, now 0
+      pmu->stop()
 
-Reproduced by forking a child after writing to a folio in a private
-mapping, exhausting the pool such that the COW fault of the owner fails,
-and letting the child fork a grandchild after freeing up the pool again:
-the child gets SIGBUS when accessing the folio, but the grandchild reads
-zeroes.
+  tick: the leader is not marked, no unthrottle
 
-Let's fix it by keeping HPAGE_RESV_UNMAPPED when clearing the private
-data of the child's VMA.
+A cycles event (kernel only, period 2000) leading a group with a
+sched:sched_stat_runtime tracepoint event (period 1), 5 seconds on a
+pinned task in a KVM guest:
 
-This has low urgency, as it requires a failed COW fault due to an
-exhausted pool, followed by a fork(). No need to CC stable.
+            THROTTLE   UNTHROTTLE   tracepoint samples
+  before         108            7                43139
+  after          508          507               202554
 
-Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+It also happens when an interrupt handler reports the overflow of a
+counter which a throttle has just stopped. The following patches make
+the x86 handlers do that. Take two instructions events in one group on
+an Intel CPU, the leader on fixed counter 0 and the sibling on a
+general purpose counter, which overflow in the same PMI. The sibling
+is handled first and throttles the group. Then the leader's overflow
+is accounted and its mark wraps to 0. Without this change that group
+got 29 THROTTLE records and no UNTHROTTLE record in 4 seconds.
+
+Return early for an event which is already throttled. Return 1, as the
+throttle itself does, so that perf_swevent_overflow() and the other
+callers which stop on that value still do. The sample is delivered as
+before.
+
+An AI coding assistant (Claude Code) was used in the analysis and in
+writing the patch.
+
+Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+Signed-off-by: Oancea Catalin <john3@mailbox.org>
+Cc: stable@vger.kernel.org
 ---
- mm/hugetlb.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Sashiko's review of v3 asked for 1 instead of 0 here, because of the
+loop in perf_swevent_overflow():
+https://lore.kernel.org/all/sashiko-outbox-247257@kernel.org/
+The test below (swloop.c) is for that. It needs root, or
+perf_event_paranoid at 1 or lower. With v3 the tracepoint event
+delivered up to 105 million samples in one loop, with interrupts off
+for up to 3.6 seconds. With 1 the longest run is 399, and 401 without
+the patch (the limit was 400 per tick).
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 68d90c7297921..f64c3293fd109 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1218,7 +1218,7 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- {
- 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
- 	/*
--	 * Clear vm_private_data
-+	 * Clear vm_private_data, except for HPAGE_RESV_UNMAPPED
- 	 * - For shared mappings this is a per-vma semaphore that may be
- 	 *   allocated in a subsequent call to hugetlb_vm_op_open.
- 	 *   Before clearing, make sure pointer is not associated with vma
-@@ -1227,7 +1227,10 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- 	 *   been called to allocate a new structure.
- 	 * - For MAP_PRIVATE mappings, this is the reserve map which does
- 	 *   not apply to children.  Faults generated by the children are
--	 *   not guaranteed to succeed, even if read-only.
-+	 *   not guaranteed to succeed, even if read-only.  But keep
-+	 *   HPAGE_RESV_UNMAPPED: if the reservation owner unmapped folios
-+	 *   from this VMA when its COW fault failed, faults in children must
-+	 *   fail as well.
- 	 */
- 	if (vma->vm_flags & VM_MAYSHARE) {
- 		struct hugetlb_vma_lock *vma_lock = vma->vm_private_data;
-@@ -1235,7 +1238,11 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- 		if (vma_lock && vma_lock->vma != vma)
- 			vma->vm_private_data = NULL;
- 	} else {
-+		const bool unmapped = is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED);
-+
- 		vma->vm_private_data = NULL;
-+		if (unmapped)
-+			set_vma_resv_flags(vma, HPAGE_RESV_UNMAPPED);
- 	}
- }
+The same test gave the table in the changelog; "after" is this patch
+alone. Debug prints (not part of the patch) show the sequence of the
+diagram: in 5 seconds the leader was accounted 105 times while it was
+marked, each time from NMI, inside the perf_event_throttle_group() of
+the tracepoint event and before the leader was stopped. In that run
+the group was running again 104 times without an UNTHROTTLE record.
+
+On a Core i7-14700T the same group gets 150 THROTTLE and 76 UNTHROTTLE
+records in 5 seconds without the series, and 1317 of each with it.
+6.18.66 shows the same, in the guest and on that machine.
+
+The 29 THROTTLE records of the two instructions events are from a test
+kernel with patches 2 to 4 but without this one, on the Core i7-14700T.
+Both events delivered 11928 samples in the 4 seconds, instead of about
+400000.
+
+perf_event_account_interrupt() has other callers (Intel PEBS, AMD IBS,
+powerpc). For an event which is already throttled they now get the
+value they get when it is throttled.
+
+---- swloop.c ----
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * swloop: does a throttle from outside end the overflow loop of a software
+ * event?  (Question raised in review of v3 patch 1/4.)  It counts kernel
+ * cycles, so it needs root or perf_event_paranoid at 1 or lower.  The id of
+ * sched:sched_stat_runtime is in its tracefs "id" file, which root can read.
+ *
+ * One group on the calling task, pinned to one CPU:
+ *   H  cycles, kernel only, sample_period <hperiod>   (leader, hardware, NMI)
+ *   E  tracepoint sched:sched_stat_runtime, sample_period 1
+ * The tracepoint adds the run time in ns to E, so every hit asks
+ * perf_swevent_overflow() for about a million overflows; the loop there ends
+ * when the event is throttled.  If H's NMI throttles the group while that loop
+ * runs, E is marked throttled from outside.
+ *
+ * Output per run: samples of H and E, lost records, throttle records, the
+ * longest row of E samples (lost ones included) between two other records,
+ * and the longest time the task did not get to run in user mode.
+ * A THROTTLE record that follows another one without an UNTHROTTLE record in
+ * between is counted as "repeated_throttle" if H gave at most one sample in
+ * between (the group was throttled twice), and as "ran_without_unthrottle"
+ * if H gave more: H is stopped by a throttle, so the group was restarted
+ * without having been unthrottled.
+ *
+ * usage: swloop <cpu> <seconds> <hperiod> <tracepoint id> [buffer pages, power of 2]
+ */
+#define _GNU_SOURCE
+#include <linux/perf_event.h>
+#include <sys/syscall.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <sched.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
+static uint64_t now_ns(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec * 1000000000ull + ts.tv_nsec;
+}
+
+static int ev_open(struct perf_event_attr *a, int group)
+{
+	return syscall(SYS_perf_event_open, a, 0, -1, group, 0);
+}
+
+int main(int argc, char **argv)
+{
+	struct perf_event_attr h = { 0 }, e = { 0 };
+	struct perf_event_mmap_page *mp;
+	uint64_t idh, ide, nh = 0, ne = 0, lost = 0, thr = 0, unthr = 0;
+	uint64_t run = 0, maxrun = 0, gap, maxgap = 0, t, last, end, big = 0;
+	uint64_t head, tail, mask, hs = 0, repeated = 0, ranwo = 0;
+	int throttled = 0;
+	size_t pages, len;
+	cpu_set_t set;
+	char *data;
+	int fh, fe;
+
+	if (argc < 5) {
+		fprintf(stderr, "usage: swloop <cpu> <seconds> <hperiod> <tracepoint id> [pages]\n");
+		return 2;
+	}
+	pages = argc > 5 ? strtoul(argv[5], NULL, 0) : 8192;
+	CPU_ZERO(&set);
+	CPU_SET(atoi(argv[1]), &set);
+	if (sched_setaffinity(0, sizeof(set), &set)) {
+		perror("sched_setaffinity");
+		return 1;
+	}
+
+	h.size = sizeof(h);
+	h.type = PERF_TYPE_HARDWARE;
+	h.config = PERF_COUNT_HW_CPU_CYCLES;
+	h.sample_period = strtoull(argv[3], NULL, 0);
+	h.sample_type = PERF_SAMPLE_IDENTIFIER;
+	h.exclude_user = 1;
+	h.exclude_hv = 1;
+	h.disabled = 1;
+	fh = ev_open(&h, -1);
+	if (fh < 0) {
+		perror("open H");
+		return 1;
+	}
+
+	e.size = sizeof(e);
+	e.type = PERF_TYPE_TRACEPOINT;
+	e.config = strtoull(argv[4], NULL, 0);
+	e.sample_period = 1;
+	e.sample_type = PERF_SAMPLE_IDENTIFIER;
+	fe = ev_open(&e, fh);
+	if (fe < 0) {
+		perror("open E");
+		return 1;
+	}
+
+	len = (pages + 1) * sysconf(_SC_PAGESIZE);
+	mp = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, fh, 0);
+	if (mp == MAP_FAILED) {
+		perror("mmap");
+		return 1;
+	}
+	data = (char *)mp + sysconf(_SC_PAGESIZE);
+	mask = pages * sysconf(_SC_PAGESIZE) - 1;
+	if (ioctl(fe, PERF_EVENT_IOC_SET_OUTPUT, fh) ||
+	    ioctl(fh, PERF_EVENT_IOC_ID, &idh) || ioctl(fe, PERF_EVENT_IOC_ID, &ide)) {
+		perror("ioctl");
+		return 1;
+	}
+	ioctl(fh, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP);
+
+	last = now_ns();
+	end = last + strtoull(argv[2], NULL, 0) * 1000000000ull;
+	tail = 0;
+	for (;;) {
+		t = now_ns();
+		gap = t - last;
+		last = t;
+		if (gap > maxgap)
+			maxgap = gap;
+		if (gap > 20000000)
+			big++;
+		if (t > end)
+			break;
+
+		head = __atomic_load_n(&mp->data_head, __ATOMIC_ACQUIRE);
+		while (tail < head) {
+			struct perf_event_header hd;
+			uint64_t v[3] = { 0 };
+			size_t i, n;
+
+			for (i = 0; i < sizeof(hd); i++)
+				((char *)&hd)[i] = data[(tail + i) & mask];
+			n = hd.size - sizeof(hd);
+			if (n > sizeof(v))
+				n = sizeof(v);
+			for (i = 0; i < n; i++)
+				((char *)v)[i] = data[(tail + sizeof(hd) + i) & mask];
+			tail += hd.size;
+
+			if (hd.type == PERF_RECORD_SAMPLE && v[0] == ide) {
+				ne++;
+				run++;
+			} else if (hd.type == PERF_RECORD_LOST) {
+				/* only E can fill the buffer; count them with its row */
+				lost += v[1];
+				run += v[1];
+			} else {
+				if (hd.type == PERF_RECORD_SAMPLE && v[0] == idh) {
+					nh++;
+					hs += throttled;
+				} else if (hd.type == PERF_RECORD_THROTTLE) {
+					thr++;
+					if (throttled && hs > 1)
+						ranwo++;
+					else if (throttled)
+						repeated++;
+					throttled = 1;
+					hs = 0;
+				} else if (hd.type == PERF_RECORD_UNTHROTTLE) {
+					unthr++;
+					throttled = 0;
+				}
+				if (run > maxrun)
+					maxrun = run;
+				run = 0;
+			}
+		}
+		if (run > maxrun)
+			maxrun = run;
+		__atomic_store_n(&mp->data_tail, tail, __ATOMIC_RELEASE);
+		last = now_ns();	/* do not count the time spent reading */
+	}
+	ioctl(fh, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
+
+	printf("hperiod=%llu H=%llu E=%llu lost=%llu throttle=%llu unthrottle=%llu longest_E_row=%llu longest_gap_ms=%.1f gaps_over_20ms=%llu repeated_throttle=%llu ran_without_unthrottle=%llu\n",
+	       (unsigned long long)h.sample_period, (unsigned long long)nh,
+	       (unsigned long long)ne, (unsigned long long)lost,
+	       (unsigned long long)thr, (unsigned long long)unthr,
+	       (unsigned long long)maxrun, maxgap / 1e6, (unsigned long long)big,
+	       (unsigned long long)repeated, (unsigned long long)ranwo);
+	return 0;
+}
+---- end of swloop.c ----
+
+ kernel/events/core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919ac78e..4b47883e82af 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -10773,6 +10773,15 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
+ 	int ret = 0;
+ 	u64 seq;
  
-
++	/*
++	 * A throttled event can still report an overflow: from an NMI before
++	 * perf_event_throttle() has stopped it, or one that was pending when
++	 * it was stopped. Do not account it, that would overwrite the mark
++	 * which the tick needs on the group leader to unthrottle the group.
++	 */
++	if (unlikely(hwc->interrupts == MAX_INTERRUPTS))
++		return 1;
++
+ 	seq = __this_cpu_read(perf_throttled_seq);
+ 	if (seq != hwc->interrupts_seq) {
+ 		hwc->interrupts_seq = seq;
 -- 
 2.56.1
 
