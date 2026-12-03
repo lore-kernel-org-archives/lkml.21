@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267703;
-	b=zR/UogAqsqKefMRpntlhXnLLZp2AdOaV8zCKPwpXzrXU+DlYrMW2rPFAFenkaxmeOsRZ
-	 iIFezKGoh/B+bL128CZcQ/ZaN8bcp67NCJChA/g03t9WfunJxcZhJBzTY+CP9ZLUFvfVM
-	 iNn0tjCnID5xy4F/lLIdmYSjVPNlmIto7emwY5T/IZRxYdAfdGzxat110tKZKwP9g7/p8
-	 i0Xf0zWTR6x0qAZgsPNwz7qNwO9q7gcKZjgU5Hinqg/b81maDAWM2A/YriyOi8y5czjRf
-	 7QxrG3UE+MresuYwjdwaGGpMXYAqubnKcksfyQWznK1P2IPXjn5/lMcr0xXyGlb7oOg==
+	t=1796267756;
+	b=cjhaIWxgV600RTL7B0u0sWwKfmYM8zRPxSlv92MB8nQH1Ws1+miWSK+DfzxpLMLzlXnm
+	 oU1vb+C68K/+iIEFM10RA4dWopXlty+7dvF87iX2NcH9cxLnO4OugAzOdf+4ouVmKsVGW
+	 I2ivQR07ZnYjQ10YbQSYyUl6bOZ8zgmoRVEBIk+G3gFwVoJHtBqz/c77uZuiVmfHmEG1s
+	 XdAe2O/+AUe3DViyAKyMNIXMofbu7/EG2jvaq0Jjv/aimF0UhL0tJjvJZuj8X9NdJtv4x
+	 mtzVLa+pY1DmDRx066/RBrAikK2lnyiKJyUQBsAPUpTmxF58GfDsNpv7GUo3YZgVoCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267703;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=/nQWXXk+wjHHxlnVHtb2MEz0qUmRq45jB7dqP6+rpkY=;
-	b=GbMHzlUSM/mEJmUGWb7sBPVOI+nR4bHbdgXpyQC6CJfL3Vbs221GwxlPU23LqmFtFVVH
-	 f2GqVptRK9B748g/oFJ4ub/x34xEr8txu69OH+/+odNSaV4GNAQjcCiqR1bCarfMMd+oV
-	 5dPvZS4WE5zFeUHwhVCKxTSb10w/VQrTRdRUHvRm5JxsLIhLKGxBUwAaTO0QtkH801vI6
-	 b6KaL8csTQqkGubxlVBNFZ/2VFcSNwJW8TDbajqjjvm/PHjMFtrAGSUUYr2jfmQS8YikF
-	 o4mDpRQYhSwKyelv0vQ6GsjmynPV9oWdAsbTbkiq5Hi98wEn/AHV/1wrKPGsq3ZULJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267756;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=f7qowLBKZ/ph1s0nGiDSpFjYySR92VAm8HF0MFWH6cU=;
+	b=pZgXQPQWfQyVaj3sz5fD6/XpxknuKZPC/XndvwDUf717fVIvN9cXg1R2JAu4kklh+7Tx
+	 gvmCcuJtL2tOSM7teMUcrpggPkktR0RGxttCVmzI77DvyDNL8t9ldCkvmKovHrutiGLvq
+	 uayvOdefELKowiD4jfb8zQ3mfe+PvCGfpri7nlxMzk3Q0TJzU2kaHb9RpH9yI6BnmAHbH
+	 QKYSvSmSWRXaJF1GrqjGY5jD59qPF0Cpp36q4brOB0KUmcD2xHXQHtt6Uqij5aNNLFdCn
+	 TTa0/myTRmvILWY8FvQXEnkeWYanr2oLiteDXDPBHMQUnhF82mDdeLPjrzNV9xQFmkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ChWFMtM4;
-	arc=none smtp.remote-ip=95.215.58.226
-Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41341606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:15:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41341606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ChWFMtM4
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CMMY9FVNtW3JeEL1DPoShoMZp4vzhYmU7Uteq0wremk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796267700; v=1; x=1796872500;
- b=ChWFMtM4Y7lUQknobUxtA4m9ftSXFENfaO0MX/wYt0RPSWptyjIGYctkVAznYj7RWpy80+VC
- x5F6CXbSEG9/qKHZnaduTVKh2OuVFYVq/vkwX5URsh5TFFZRqCDszhw4pbvyKvPVuYwsYS9jLOr
- FfoyFe4Ms/iM/7wTp8438bss=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9f9d45ed4135bf45;
-	Thu, 03 Dec 2026 03:14:59 +0000
-X-Mizu-Trace-ID: 9f9d45ed4135bf45
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E69E606A322;
+	Thu,  3 Dec 2026 03:15:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E69E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAC3wJHp3hBrJV1FAg--.1512S2;
+	Thu, 03 Dec 2026 11:15:53 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Anshuman <anshumantewari123@gmail.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	kees@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	petr.pavlu@suse.com
+Subject: Re: [PATCH 01/11] params: bound array element output to the caller's page buffer
+Date: Thu,  3 Dec 2026 11:15:50 +0800
+Message-ID: <20261203031550.49186-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261004104741.51238-1-anshumantewari123@gmail.com>
+References: <20260521133326.2465264-1-kees@kernel.org> <20261004104741.51238-1-anshumantewari123@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,72 +56,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] mm: use softleaf_migration_mkreadable() in
- change_protection()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-Date: Thu, 3 Dec 2026 11:14:41 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Vlastimil Babka <vbabka@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Tal Zussman <tz2294@columbia.edu>
-Content-Transfer-Encoding: 7bit
-Message-Id: <9E9DEA08-88A6-4C5F-AED8-B2DA1F8B6472@linux.dev>
-References: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-To: Chris Down <chris@chrisdown.name>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAC3wJHp3hBrJV1FAg--.1512S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrAF48Gw1DKw1UZr4rKw1ftFb_yoWxArb_Wa
+	yqkF1kJ3y0vFnFvw47ua15t39xCayUZ340k34DtrZxJw1rGa1kWrZ0qrn3CFs7Ga17ZF97
+	KFnrt3WxKr43ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb4AFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_
+	Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr
+	1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v2
+	6r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
+	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI
+	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267
+	AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_
+	Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUjiID7
+	UUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
+Hi Anshuman and Kees,
 
+Yes, the bounded copy in 01/11 can leave part of the last element.
+The intention was to keep writes inside the sysfs page, not to define
+a partial element as a valid representation. Mainline still calls the
+element getter at buffer + off; the truncating copy you're asking
+about is in the proposed series.
 
-> On Dec 2, 2026, at 12:59, Chris Down <chris@chrisdown.name> wrote:
-> 
-> change_protection() downgrades a writable migration entry to a readable
-> one in change_softleaf_pte(), change_non_present_huge_pmd() and
-> hugetlb_change_protection(). Each of them open codes the same choice:
-> the new entry is readable exclusive if the folio is anonymous, since a
-> writable anon migration entry implies AnonExclusive, and plain readable
-> otherwise.
-> 
-> PAGEMAP_SCAN's write-protect path needed the same downgrade, so
-> softleaf_migration_mkreadable() was added to leafops.h for it. Let's use
-> it in change_protection() too. Each site still handles the soft-dirty
-> and uffd bits itself as before. hugetlb_change_protection() only looked
-> up the folio for this choice, so its local goes away.
-> 
-> The other places that choose between readable exclusive and readable
-> migration entries, such as try_to_migrate_one() and
-> __split_huge_pmd_locked(), carry over the exclusive state of the page or
-> of the old entry rather than downgrade a writable one, so they are left
-> alone.
-> 
-> No functional change intended.
-> 
-> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+I'd prefer not to publish a partial element as if it were a complete
+one. Staging each element first lets us check that the separator and
+the whole element fit before changing the output. I'd coordinate that
+choice with Kees's series rather than submit a second version of the
+same bounds fix independently.
 
-Nive cleanup.
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-THanks.
+Thanks,
+Pengpeng
 
