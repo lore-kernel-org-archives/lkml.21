@@ -1,69 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300117;
-	b=2Ya+vYW8Iyu+N3iRonDaiBITFF/8ITEyLFB0A3i9Y+guXuAANzDAlp2/MoowZq/lowJw
-	 nA2xoXyCl/79874SJ6sznvX++9naDDxRmKUxEfdjE9J+ydMyAvD1eKzX38M/QuAAEnRKn
-	 78JtMv9598Vp7lGGH3WE+e2sgB+naNXnl0Ikv7TbvM93GERyoeI9G9tYu6IvpHvpzc7RM
-	 gYvgZI6toe6Sct+GmRZtcIjBK9L2jiKCy54at+KHB6hBASIAUrBxWuQGfEo2sfGNlFHz5
-	 /IkcquiQWvfWG1z5ggll5vQqSf3Bd37i9oFhYf7JjajyLlQ97whLFw8edIeRTm0xMpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300117;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=;
-	b=n7WpKiFaRRzS6oKLBBaksS/fSEy7sYiN9XZ/QVrupQXDGgWc42AU8droewVPEliz+jdo
-	 TifipUIzbBS9GeaPQaYHOW0jlHH+Ar0FS3EP5r/DxxT6seL9qZzMuRqW539726+4DirwB
-	 mWTt9PayOYbSq0d9lCCxLTXI7bg33oGFL424btj9wLIoydqLx44LSbSIK0Hdw8xdalGX3
-	 LqnBLbbFnNUlmWsrA9ri3sh8z4usKoZrDJcl2dI7LtROrad1sSiKJMzuDucpwhHqv1Scd
-	 hIe9DLSRLxd7DkeUfJfWZBa1zyX6yVLUwCt4BZGc9J11uElummkwy7ojSYPIVnSTHXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c1FOLV5f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796300127;
+	b=FS4IXk1tsiDznHVXUX1q+U7KM7P3sDGZvqCSkRBoU6ej0sOry+SKvLAl/gAFKkYZUMnP
+	 n5CobJowst0GZX3JnJ6cbaBsFaYUguqQNRPw56iqmqPLzeq+M5TYRRRXy/fAd/ND0bHqx
+	 dlKHbRmUO7Ptc+ed1HK3gnrgeLjcDMJvqHPIxPub/JSdhhYKGxuIYCy+B4u388wBSJxbu
+	 kVs36k5Kzw4rP7QEa0cnJKQh/KKQq4AKFR06nM3lENtetdpRX7Hm97hliKojk3yRLNzen
+	 51t0aXDNCGa0uTbgELe7hGN8OB6ScBNNrHeXBE15ZeSbrtdhgbgyVFezFZFS2fYgTAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300127;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=czJd/ejXoze1OHeGbbIIHf+5QnnCNB0LhK29H5ZIntU=;
+	b=aOKJmvwrrlfM5sK/NNkJNo32dDt5lXiaT90Rpjb/NE+g1LRTAFJtU8bh5Otrhv4bN+Et
+	 SmYYJO+M+gds71kkX/C8TvrE7wwKYR5N7oKJkfCaNu+BNkwy9gejl1NWLspyFpaQwP0gU
+	 LNQlx5m7s/Ls5s0koCdym0kjMtGhE08TWfQNl6MbYLVSd+VSexWFLk+U7U7gOwtiyoMwL
+	 vjMLSlEm6+RKolYbIE7/vKiDgAgvqC23+uwZkl3xqEO5sCD0ZfGmNU2vj7QLBgzotbXFk
+	 +srP1wbAvfq98AKySgao11IwlZfFvdX8mchkJ/hlwriHyOotT+XkkbwyzCHkYVKDHzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Elw701yi;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F28606A69D;
-	Thu,  3 Dec 2026 12:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F28606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9715B606AC02;
+	Thu,  3 Dec 2026 12:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9715B606AC02
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c1FOLV5f
-ARC-Seal: i=1; a=rsa-sha256; t=1796300100; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=B1666Vm571J1zOuatFtZFMAOUdYyNGkIx9wo46A5TT2KszUOeoyTxfsD9uphoNuQZD8oJg9NyxVRiBlSk3b06VhmmQCOI4qmjX+b220ohO3mncbaELrzEKZEcrIibqkI7QhkzjN6QQ4Xf1HMaB7bAnmAlElDKePXjwPjnT2lDgI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796300100; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=; 
-	b=SP1p6Dl7jdSmoxafnrx9YJWECep9wvtg1ryDj7r83xDC6flxPLhrQUGLqFbYKh8HEadUdwQ1AY4/WY9BBm6BpvDb/oJbDgv7Dk0ElWqgykzu+ypYsrYUYDlhn/xsiKVhcx57l09oWJaAKJ9c5eEWrntJNMH3cCwn5ARgb/yMj6g=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=c1FOLV5fioYZxFqMgEZJ+s2hABhQabO2vYGrGEJlSI8pSUfeXUHwQoMyutYdEmH1CpNX5AFolrxplJ9xZPvAjPcQKxoA9Bk4lrptV1ep9MPj24T1mS70KGGw9kOzZrrxJXEDCYWYYS7zSHPVIU4Trsfu9fpLdmvPSXT676xZsyGvLdXvUW1gC+B2EhV5aLt/kXdnNuVyXAsSe9KkfrTaHOIZ+H4RQir7fyFN/MOW5YRUgGX1WPKX5glyu5xKKOtYgD8DfBbYaKqmIc/ZivLSnfGx/sAL3zHLlLXT94O3B2BIsT3l5mK7MMvC1S+7iS4RFjYHAWuzucbG7xfwkBbWKg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796300097915492.209983859089;
-	Thu, 3 Dec 2026 04:14:57 -0800 (PST)
-Message-ID: <57e94bc61605554f3dafb34bf33b6a6b3d46cca9.camel@rong.moe>
-Subject: Re: [PATCH v5 4/4] platform: lenovo: wmi-fn-keys: ignore all
- Legion keyboard backlight events
-From: Rong Zhang <i@rong.moe>
-To: David Cemin <dcemin@nvidia.com>, hansg@kernel.org, 
-	ilpo.jarvinen@linux.intel.com, W_Armin@gmx.de
-Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com,
- xy-jackie@139.com, 	marco_giunta@outlook.it, ciro.pedrini@gmail.com,
- ldemarchi@nvidia.com, 	platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261203000251.1006053-5-dcemin@nvidia.com>
-References: <20261130043245.758932-1-dcemin@nvidia.com>
-	 <20261203000251.1006053-1-dcemin@nvidia.com>
-	 <20261203000251.1006053-5-dcemin@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:09:52 +0800
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Elw701yi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=czJd/ejXoze1OHeGbbIIHf+5QnnCNB0LhK29H5ZIntU=; b=Elw701yiU2H0SgDtDz/afzW0BL
+	UMoJzT8sQ36b8B5mNyIdhvX9R3EU+7khcsuTmyqyb78RSni9ayZRh5weUv+irHhd6gu9848BLqR4M
+	EWxUjSGr/8kxIqPFSKF8aJOtt1pOiekYHiWlmQqozWFfKF0VeQLMtBg+zb7y2QIP6uQsmoaLWC6qT
+	c4FlelLoZC2mCCkFmU5ErNwcEQcTfMuiKl6qm7dyaLVhdMghlXg+rN4nO4lkyKi1vOMTcYwMGH7rF
+	1VA4Xhqi25TZhdpTWg+9P+GxvQLs1CvDmJbdNNUdgwTkXFbxO7GFKGOhDbuP7rissAsQshefh/grf
+	7FteirtQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ5ic-0000000DFqA-1aHb;
+	Thu, 03 Dec 2026 12:15:22 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 6E768300673; Thu, 03 Dec 2026 13:15:20 +0100 (CET)
+Date: Thu, 3 Dec 2026 13:15:20 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Andi Kleen <ak@linux.intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	Stephane Eranian <eranian@google.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
+ filtered event enabled time
+Message-ID: <20261203121520.GN2883950@noisy.programming.kicks-ass.net>
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
+ <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+ <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
+ <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
+ <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
+ <20261202101737.GF2883950@noisy.programming.kicks-ass.net>
+ <20261202142639.GE83911@noisy.programming.kicks-ass.net>
+ <CAP-5=fXDz_Nrw0FmY+Dt6dnUkCeoZXTQbFL9PrzTJN_woK55VA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,72 +87,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAP-5=fXDz_Nrw0FmY+Dt6dnUkCeoZXTQbFL9PrzTJN_woK55VA@mail.gmail.com>
 
-Hi David,
+On Wed, Dec 02, 2026 at 10:24:26AM -0800, Ian Rogers wrote:
 
-On Wed, 2026-12-02 at 16:02 -0800, David Cemin wrote:
-> The keymap ignores 0x19, 0x1a and 0x21, which the Legion Pro 7 16IAX10H
-> was seen to emit for Fn+Down, Fn+Up and Fn+Space. Marco reports that on
-> the Legion Pro 7 16AFR10H these events do not name a key, they encode
-> the state that was reached: Fn+Up and Fn+Down report the new brightness
-> level (0x18 off, 0x19 low, 0x1a medium, 0x26 high) and Fn+Space reports
-> the new lighting preset (0x20 to 0x25). The three codes ignored today
-> are "low", "medium" and "preset 2", so the other seven still reach
-> userspace as KEY_UNKNOWN.
->=20
-> The keyboard controller handles these keys itself and reports the
-> brightness on its own HID interface, so none of the events carries an
-> action for the OS. Ignore all ten.
->=20
-> I have no Legion to test this on: the codes are taken from the report
-> linked below.
->=20
-> Suggested-by: Marco Giunta <marco_giunta@outlook.it>
-> Link: https://lore.kernel.org/r/BYAPR19MB229323713AAFB68EC5D8443EFC402@BY=
-APR19MB2293.namprd19.prod.outlook.com
-> Signed-off-by: David Cemin <dcemin@nvidia.com>
+> > > - For event_sched_in() / merge_sched_in(), do you prefer keeping
+> > >   event_sched_in() reverting its speculative ACTIVE back to ON (with
+> > >   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
+> > >   see the state transition structured differently?
+> >
+> > I got rid of that speculative 'ON' thing, but I'm not convinced of the
+> > result, see below.
+> 
+> Replacing event_update_userpage()/group_update_userpage() in-place with
+> event_set_inactive()/group_set_inactive() looks much cleaner than the v4
+> detour. A few bugs I spotted in the draft patch above:
+> 
+> 1. In group_sched_in()'s partial_tail loop:
+>    - `if (partial_tail) perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);`
+>      is missing `if (event->state <= PERF_EVENT_STATE_OFF) continue;`,
+>      so it will transition disabled (OFF) siblings in the tail to
+>      INACTIVE.
+>    - For a *pinned* group that fails on a sibling or commit_txn(),
+>      group_error: moves all siblings to PERF_EVENT_STATE_INACTIVE while
+>      merge_sched_in() only sets the leader to ERROR, leaving the
+>      siblings stuck in INACTIVE (so if the leader is later re-enabled on
+>      a filtered CPU or detached, those siblings remain INACTIVE).
+>    - Similarly, if __event_sched_out(group_event, ...) in group_error:
+>      consumes pending_disable and moves the leader to OFF, siblings
+>      already transitioned to INACTIVE earlier in the loop remain stuck
+>      in INACTIVE when merge_sched_in() exits at `state <= OFF`.
+> 
+>    Since merge_sched_in() already calls group_set_inactive(event) for
+>    flexible groups (and sets ERROR for pinned groups), having
+>    event_sched_in() and group_error: simply roll back to ON (no
+>    __event_sched_out() or partial_tail) avoids all three cases and keeps
+>    the single ON -> {ERROR, INACTIVE} transition in merge_sched_in().
 
-Reviewed-by: Rong Zhang <i@rong.moe>
+Yeah, fair enough.
 
-Thanks,
-Rong
+> 2. In __perf_event_enable(), without __perf_effective_state(), enabling
+>    a disabled sibling while its group leader is INACTIVE needs to match
+>    the leader's state:
+> 
+>        if (leader != event && leader->state != PERF_EVENT_STATE_ACTIVE) {
+>            if (leader->state == PERF_EVENT_STATE_INACTIVE)
+>                event_set_inactive(event); /* or set_state + userpage */
+>            return;
+>        }
+> 
+>    Otherwise the newly enabled sibling stays ON and accrues 0 enabled
+>    time while the leader is INACTIVE (until the next rotation, or
+>    indefinitely if counters are held by pinned events).
+> 
+> Happy to fold those into your version and re-test (including hybrid +
+> pinned-blocked/rollback tests) if this direction looks good to you.
 
-> ---
->  drivers/platform/lenovo/wmi-fn-keys.c | 16 +++++++++++++++-
->  1 file changed, 15 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/len=
-ovo/wmi-fn-keys.c
-> index dc5749be7d83..3710b2232fe3 100644
-> --- a/drivers/platform/lenovo/wmi-fn-keys.c
-> +++ b/drivers/platform/lenovo/wmi-fn-keys.c
-> @@ -71,10 +71,24 @@ static const struct key_entry lwmi_fn_keys_keymap[] =
-=3D {
->  =09{ KE_IGNORE,=090x02 | LWMI_FN_KEY },
->  =09/* Esc (handled by the firmware) */
->  =09{ KE_IGNORE,=090x03 | LWMI_FN_KEY },
-> -=09/* Keyboard backlight down, up and effect (handled by the keyboard) *=
-/
-> +=09/*
-> +=09 * Legion keyboard backlight level after Fn+Up/Down, handled by the
-> +=09 * keyboard: 0x18 off, 0x19 low, 0x1a medium, 0x26 high
-> +=09 */
-> +=09{ KE_IGNORE,=090x18 | LWMI_FN_KEY },
->  =09{ KE_IGNORE,=090x19 | LWMI_FN_KEY },
->  =09{ KE_IGNORE,=090x1a | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x26 | LWMI_FN_KEY },
-> +=09/*
-> +=09 * Legion keyboard lighting preset after Fn+Space, handled by the
-> +=09 * keyboard: 0x20 to 0x25 are presets 1 to 6
-> +=09 */
-> +=09{ KE_IGNORE,=090x20 | LWMI_FN_KEY },
->  =09{ KE_IGNORE,=090x21 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x22 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x23 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x24 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x25 | LWMI_FN_KEY },
->  =09/*
->  =09 * Keyboard backlight level after Fn+Space, handled by the firmware:
->  =09 * 0x40 off, 0x41 low, 0x42 high
+Yeah, that seems sensible. Thanks!
