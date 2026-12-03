@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256234;
-	b=q3W/uRcGwmIkW7VqFvY5grZL9KbHY8JW0XN9NlLul5Kxc/CE50p7qjdvqXSpDVHbBxvP
-	 s52EsZntzs0IqSSfbXzgdl54WyqM+IadXkuZkCXi95GvQVHxorZFFFz5jZjwT/0GB/I2i
-	 EVI1sACsWQKelZ0OLyKcKOutlR6LjRjUMairMiFeAgDenzH2WkKUu/vqYuPBsuZ/LnUZn
-	 vqO89NyaQvqcY7zqF0SVojFjILfkg9UV+hPrJjdLH+lkJFYYWKvdj/1mJC2meMSYQ+Sqs
-	 w311fhfsfdu/zmvUQrRLqdegBp3zd5fACPYfRlAeHE00p3DMu+7frLZ0s1NoZTxQZVw==
+	t=1796256237;
+	b=yrDzxuLTDOO24LBPmghQZqRSDzRffL+E1nsWMbL8c2V8i/zc5HWJ8QiHzvetVNZMluvi
+	 e7qf7C3YS3r6tv4sahVmTGa4dBKRLJ8KMXJDxLfTD/cnUBCEbui4zj5BQRr1RyoAT6Hqw
+	 J7RPdLBc5UzWrSGbIAXt9CqnuIWlLy4LeCWoPW/0KKboW2/0IO1JEmQLp7pFzRL2ysZb3
+	 JxVRzyM+BpjXG9e6FXXQVXbV0hCfUHZcUN3y48Hfoa/4Lawq6cBuugnmoalEDSvQGv54U
+	 jPqtAqGKNmmM84E/rPjcg87PO+if4kDThP+WJw4DnrpHwH4ptGmHbkpAmWa85gn6lhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rp0UX41FukwX+dMPNmck/3WjT3n743++MyyV5cQ1xQg=;
-	b=MIr2LKYqmezgLnDttGoA4Wi9hCrKAVgNtZoImtxd5Ar9RnSe92WsLpu46UHFmzdXyfI/
-	 m+NyopyvzQl/LJgQfVs6A7doe/e+85lNJKad1fkhi1+eihb91ErQcFUZfqkbIzU2S2RAR
-	 7jbwg/kLt0NeQsfMfxhTxPiuZpMuP6n31nu3lw7CTS+0XvTRBg/EXs9gijA7VyQrnqcDG
-	 +bxVxPQXSC2p0uS5KP8tfH4ZyxolOae3PTK/e2K6E2agJ+7TQqduqiMBXwsMo5nkxuUm6
-	 BgmmtNEZYgdI368X2oEkYsyHRXoTEjcj1GEjqN8q6VUEdoaEf7TFv9DsGSMxafJHEBQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=i1jPqdV6C1LrSBRqlAwvwHeI5HvBHIAOm6qxplQeDLE=;
+	b=cstlhOlutTF8ieSJV6cGijVIJ3ycyLdBCExKG7WJl9PforH6Kt9L2t1kqzhEF84XlDU9
+	 jWMYnB8TUkuXmMxZ1hEKGmYZIdBoz0FxYdHWSt6MEpUKF4YlSTqXo49ZwQAg6S9jOriYq
+	 uCMnwqVrxnYhowLp/EXBvsJa0GZxfzmhrzhceh8pCCDWDEr7bsfIEzFw9EInPL7hcX06C
+	 RxzOyZL270yrIG/8IpIlNxLlFYxZ04rpBL0+ZRZnWCUPp6yVwm2Hj/MZ2fay/Hqc2DVMA
+	 7FgUkeWjx9eGkl8+I4PfVWnL5zxnbcP1ej/lT5Z1ZCMot1XVnbbjM78kQi/oWhyEp5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kgC+rdXZ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SvTmRnuz;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65303606A69C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:03:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65303606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7645D606A691
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7645D606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kgC+rdXZ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so124675765e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:03:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SvTmRnuz
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48dee593f18so13056979f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:03:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796256230; x=1796861030; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rp0UX41FukwX+dMPNmck/3WjT3n743++MyyV5cQ1xQg=;
-        b=kgC+rdXZtEzl/ILcl+a2H8IFSTttI9YQMouSiZIbsXgApH/0RzoPulOcsqf8EtFICw
-         /z+JrA75FLvHTb4Wg0JjUPpI0idDbKEGkY2xfbAJ2OILxU5BVnxVewdboEKvJWcxCmWQ
-         YNLOFLRKiEWMrf7nZYqJwo+fu+cKlQv8WPkmQElEFvuxOfWH3GEui9xhrMaIM5f3SsRG
-         Ql/9Xrs+jZs6oeCVx4Ii0fmy+CkcUSJSfPgtJJTqPizwlH8lVcmjq/uXfvHgWI6HeoSB
-         a8atmlJuGXG7D1ZM+ylalLAC4mHJFUjuW1x3JLpltxqVHzgoH9uNIaX1SfTq1Lz1RHZC
-         xkng==
+        d=gmail.com; s=20260707; t=1796256226; x=1796861026; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i1jPqdV6C1LrSBRqlAwvwHeI5HvBHIAOm6qxplQeDLE=;
+        b=SvTmRnuzjmlfREIYMHhqn56WGPglfw6rhp1ASFJekn0MIgiIceiaYELRJoV8llpIXX
+         ZfYL9I0Z0MDCzByhirYZg0RNy2VFC2GkRjhS0/L+IN+ASiqjJIseX+AiGDCU7ZbP3vlM
+         6A/XyHs+uhdc0ooBmawCwozk/DMCbwA45coi8Z6yCMFLENapyjyXt7NaFHaXFDghlK44
+         z9OtzCfTV0ogvJdXhkDxZ43xC5ZOSytTKksSFDZKTY/EhZcWVOUrfrzooSNDjHs7KsIq
+         COkphZwlzBW+U3e5PMiG5zJ2ngx2toTKMiPg9HQwRZc2xY+32PEQoKVuwEekIMf+6/re
+         1qEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796256230; x=1796861030;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rp0UX41FukwX+dMPNmck/3WjT3n743++MyyV5cQ1xQg=;
-        b=Lm0fIAAMmFAx57sihn0nWg95kUANCAi1W7pWvfVn9MD0cOIGRT6uCkbuNSSaTdimFY
-         ASASF5T+9qdTi3cWwA+GXnLt9vgP7qpHdMYtGzybhAtzik76g9inYEO9dQl0ok/+M/o7
-         QscPgSuXrLdgiysZawa4FefU/9KA/KRelELoatuDGH+51BT+4AXDGDh851F/r5OucE8E
-         h+uFienmgJltareLpFKc2AKJpIxj6IOhYbM3bBAbI+69JEu6YZAVPczYrE5YnAk85R8Q
-         u3y639bxhjKTGNQAhwdpPwm8n7hMD7iL9tDxeok2nBzxwy+dHv7+b9nt8doq0Srhebsk
-         Vwng==
-X-Forwarded-Encrypted: i=1; AL+hErGsO6Mf2NFSD4o4Zkh5XMu8jKuS/WMvfx31T7uOtMA6UrUz640dhurUoI2IKZ26WDFXC03Q0Zyth9Z8900=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Y3x4VH3RSvQlCI5mhZeJqZTim7N0LHGEYDEwBlW6CX41UDFYk
-	S6IKpVsVIGhfqI/R+KVjD3JpnK7quqxAfgcEKPumy4EUBjVmX1sb46U=
-X-Gm-Gg: AZFdTZcIPbAzQTgG4qI/kQ4U8yE2a727v0n8Ff2m11shmr+wr9CAhzmhHNVxzH/1TEu
-	lIPdVUm+lnejxdlbG0RhWk1KWz3rKV08vo4ZODMr3ISScQBfIu9MAL+wbzDR1Y1STFFc6Z2yqvO
-	pvXJbdVoMWatVXfOrQ9pfyDLeS/rw8E61fYAnV1zJTu52WsIvxT59TwOxfTYJeI2+KMc8ThKI4F
-	s8Wg+el+iOBUvY7yqRxq41Bsq+hNdebw9ULRjTZKkOWP8GVFoIagIo7TIK/QCafJdavOomNWApJ
-	1kwnoovTYfjAKceIEpwQKBtrmFxvVpoyUptVvo+VPSeP25ZXnjwOcWcZhe36kriYRzaJZp+xUhM
-	wBNe3VDf85bCUUgmCLWOVE3Y+TKtaEfOtcYmXUexWvXTor9GzR08cxZquUsfXqPYjMmkeUnI6ko
-	zTnCRkP7JLtuHcykVVbcOPZMBpz1kggrLBXTm0SmR9xkPtzTpYnYFLzfHdVGu+euJXFA4qQS70b
-	nusqGbTFfyDrAAthMb5BWWvA615jf9X9NGyl/xgyj9diK+XqTjwB4915wN/b/JsLRM5ctVSJ1nf
-	GlnlLx4izisXixoGwKtJIRMbxZEdLBuS3d54vjfJcj3VmLeshRaGdcUNf0skvYRfa/1fpARR6+C
-	dC+PWX72v8KB7MFE=
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr839547685e9.14.1796256229789;
-        Wed, 02 Dec 2026 16:03:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796256226; x=1796861026;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i1jPqdV6C1LrSBRqlAwvwHeI5HvBHIAOm6qxplQeDLE=;
+        b=NXPX4VwmCy+nsBzq7OqQPXL/H/ACuyrKIQHsiCXY5OKGBiQgk62yIvxnrqVnAN6p82
+         3liSmehNlv9ZkxSK/IjC39Dc6r1ewPAhjaYo8CBKCfUkic7cmc6wfhPayw3wlaj+oj7u
+         awbAV5JFdPB8k4Cx1uEwy7+a1ExkGBqNkp4dnNx0+pgpbXR94Cy+4TR9saxGwLAQ3Ngd
+         Pxg4WEExyNESScR+dwnvOdGvAg/1hf5jYII6CY07ptYzUoBuJJPRjF3HhuoOf1x5E/4q
+         UxVyuQG2vQOGqICwkGhXeQLJo4qc7eWJyCIirE3tBZuBW2XhNYXD4DpF0ou1HuaQhQTw
+         toXw==
+X-Forwarded-Encrypted: i=1; AL+hErFiMzK3dvlZe3FCmn377j2md5hzJrAxFws7puc1XD6tANRJN+6DdpVuV5EsrNgEMmsRJcRd9Kjaa/tksX4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iyR6vbr8hjB2NyeOfcAVKq7N8r2+wdxeXODJRX87qItscRF80
+	T0UvCuJmpnPfd5BF8hOU+fMljhaMB4XjmZURcHdMXik5fLdLfvN+kCY=
+X-Gm-Gg: AZFdTZcjjX3DvkpZP4lh+Pf4DMtJCkAzKe3nv6U38kpZWnt6A0GCz1/DVaBrMq9+BXz
+	aivlJme9bCISSW+LbTS8uOX/02xJfNkCflqrxUKuqmAIvRZIzfzBGjWhGYI2cVRi3ryLZsgSwAs
+	3NB+GPSy876SVHfnYEW5ujpKe7W20GL6sDqhan452CaPlA2nh27btxuD6SJvEf5I57RJjX6B4k2
+	rupjDTSN0f3KR4PLcdAp1z5KGxLlqXKXs5ycN1k/xmZymZKHrz0+bfB42U8H3+aXLrk4H769BiB
+	lDmJprIObpecWr7Cu7soEEf3BAi74CSvfT61ZTTXZCAcAcRcPJk3NTM1o2JEPCcMVZS7QjrshUX
+	NP8Y76p0j27zC2m9I6hKx+ZuSnScW++01tD+TrxaX09HRpEGH3L3IVvbo0WE8MU4+4UbbiJnT9H
+	QPyoW6+mK9nXqqCVsxTG9SExumnHKVgK2KCwZP+YFGlaW2fzPDn+gdrID53C7f0XzhCHEv7QJnm
+	LdosoHW3os2mmD4AA/IBBZ6qcKzRvumqbsGVrzok0qsS0mbz2bUWbDSbJXMBJAwCFoZR0XfO3jD
+	UuGeb2IWDz8Gnb6rZgbA6Okf+Fe3fo+yQ+DHvUBUIUif5ZRFzdtLL0JJbtR/XtTA4Hf6c9axOW4
+	mTYbyZLwPPte4plA=
+X-Received: by 2002:a05:600c:4e02:b0:4bb:8636:dd7d with SMTP id 5b1f17b1804b1-4bb88817f77mr805425845e9.24.1796256225805;
+        Wed, 02 Dec 2026 16:03:45 -0800 (PST)
 Received: from localhost.localdomain ([193.207.72.118])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0055020sm49508025e9.4.2026.12.02.16.03.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0055020sm49508025e9.4.2026.12.02.16.03.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:03:49 -0800 (PST)
+        Wed, 02 Dec 2026 16:03:45 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -95,12 +94,10 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH 2/2] drm/bridge: dw-hdmi: enable HDMI mode for non-HDMI/DVI downstream connectors
-Date: Thu,  3 Dec 2026 01:03:40 +0100
-Message-Id: <20261203000340.10415-3-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 0/2] drm/bridge: dw-hdmi: use display_info and support non-HDMI downstream connectors
+Date: Thu,  3 Dec 2026 01:03:38 +0100
+Message-Id: <20261203000340.10415-1-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261203000340.10415-1-gianfranco.mariotti94@gmail.com>
-References: <20261203000340.10415-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,85 +109,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When dw-hdmi is chained to an active protocol-converting downstream
-bridge (such as HDMI-to-LVDS or HDMI-to-eDP, e.g. Rockchip RK628 or
-Lontium LT9721), the terminal DRM connector represents the downstream
-panel/interface rather than an HDMI/DVI sink. Its display_info therefore
-never contains an HDMI VSDB, leaving connector->display_info.is_hdmi
-false even though the link between dw-hdmi and the downstream bridge is
-HDMI.
+This short series updates dw-hdmi's HDMI vs. DVI and audio detection to
+use connector->display_info and fixes HDMI output framing when dw-hdmi
+is chained to an active protocol-converting downstream bridge.
 
-HDMI receivers such as Rockchip RK628 require HDMI TMDS framing
-(preambles and guard bands) to lock symbol alignment and color depth,
-and cannot lock to raw DVI mode.
+Patch 1 resolves the FIXME in dw_hdmi_edid_read() by removing the
+deprecated drm_edid_raw() / drm_detect_hdmi_monitor() /
+drm_detect_monitor_audio() calls and latching
+connector->display_info.is_hdmi and connector->display_info.has_audio in
+dw_hdmi_bridge_atomic_enable() under hdmi->mutex. This fixes HDMI and
+audio detection when EDID is read by a downstream display-connector,
+when an EDID override/firmware EDID is active, or when an EDID read
+fails after unplugging an HDMI sink, while preserving the cached flags
+across transient RXSENSE power cycles in dw_hdmi_irq().
 
-Enable HDMI framing when the terminal connector is not an HDMI or DVI
-connector, while keeping rgb_limited_range restricted to HDMI/DVI
-connectors with hdmi->sink_is_hdmi so downstream panel/bridge pipelines
-continue to receive full-range RGB (and HDMI TVs preserve limited-range
-RGB across transient RXSENSE power cycles). External HDMI/DVI connectors
-and passive redrivers in front of them continue to derive HDMI vs. DVI
-mode from connector->display_info.is_hdmi.
+Patch 2 enables HDMI TMDS framing (while keeping RGB full-range) when
+the pipeline terminates in a non-HDMI/DVI connector (e.g. LVDS, eDP, DP,
+or DSI behind a protocol-converting HDMI receiver bridge such as
+Rockchip RK628 or Lontium LT9721), where the terminal connector's
+display_info never carries an HDMI VSDB. Patch 1 stands independently if
+reviewers prefer a more general bridge-level mechanism for Patch 2.
 
-Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
----
- drivers/gpu/drm/bridge/synopsys/dw-hdmi.c | 29 +++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+Gianfranco Mariotti (2):
+  drm/bridge: dw-hdmi: use connector->display_info for HDMI and audio
+    detection
+  drm/bridge: dw-hdmi: enable HDMI mode for non-HDMI/DVI downstream
+    connectors
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-index e24fd67264ce1..dc1fe449d98e8 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-@@ -2251,6 +2251,20 @@ static void hdmi_disable_overflow_interrupts(struct dw_hdmi *hdmi)
- 		    HDMI_IH_MUTE_FC_STAT2);
- }
- 
-+static bool dw_hdmi_connector_is_hdmi_or_dvi(const struct drm_connector *connector)
-+{
-+	switch (connector->connector_type) {
-+	case DRM_MODE_CONNECTOR_HDMIA:
-+	case DRM_MODE_CONNECTOR_HDMIB:
-+	case DRM_MODE_CONNECTOR_DVII:
-+	case DRM_MODE_CONNECTOR_DVID:
-+	case DRM_MODE_CONNECTOR_DVIA:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- static int dw_hdmi_setup(struct dw_hdmi *hdmi,
- 			 const struct drm_connector *connector,
- 			 const struct drm_display_mode *mode)
-@@ -2291,7 +2305,9 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi,
- 	if (hdmi->hdmi_data.enc_out_bus_format == MEDIA_BUS_FMT_FIXED)
- 		hdmi->hdmi_data.enc_out_bus_format = MEDIA_BUS_FMT_RGB888_1X24;
- 
--	hdmi->hdmi_data.rgb_limited_range = hdmi->sink_is_hdmi &&
-+	hdmi->hdmi_data.rgb_limited_range =
-+		dw_hdmi_connector_is_hdmi_or_dvi(connector) &&
-+		hdmi->sink_is_hdmi &&
- 		drm_default_rgb_quant_range(mode) ==
- 		HDMI_QUANTIZATION_RANGE_LIMITED;
- 
-@@ -2998,7 +3014,16 @@ static void dw_hdmi_bridge_atomic_enable(struct drm_bridge *bridge,
- 	mutex_lock(&hdmi->mutex);
- 	hdmi->disabled = false;
- 	hdmi->curr_conn = connector;
--	hdmi->sink_is_hdmi = connector->display_info.is_hdmi;
-+	/*
-+	 * When the pipeline terminates in a non-HDMI/DVI connector (e.g. LVDS,
-+	 * eDP, DisplayPort, or DSI behind a protocol-converting bridge), the
-+	 * terminal connector has no HDMI VSDB in display_info, yet the
-+	 * intermediate link out of dw-hdmi to the downstream bridge is HDMI.
-+	 */
-+	if (dw_hdmi_connector_is_hdmi_or_dvi(connector))
-+		hdmi->sink_is_hdmi = connector->display_info.is_hdmi;
-+	else
-+		hdmi->sink_is_hdmi = true;
- 	hdmi->sink_has_audio = connector->display_info.has_audio;
- 	dw_hdmi_update_power(hdmi);
- 	dw_hdmi_update_phy_mask(hdmi);
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi.c | 45 +++++++++++++++--------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
+
 -- 
 2.25.1
 
