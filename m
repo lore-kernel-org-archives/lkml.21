@@ -1,104 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265968;
-	b=r4p7Jg1VIo9XDAfeJcjeSLeXKMNFo55sI++o7C93NMGtEdwv2k7wAMvTBoWqU0QShfOd
-	 lAyCp+Xk6Aj3AtrnKrmwTsFMI8VRlh9/yGPlThsg2LOZhcrlPMAKbPLPdE9z5MAY0zX7i
-	 PJ31XWlq+ehycOvJ3aXKf4D0OX5jMcAnhn1zYXKtNHDOhIdcwd5uONRlv3QJAxY6cNXFD
-	 xzXOlS26Xa45VWsqHVafCy9doMZkRA6wMV2C8/fgecjhViJSKTuiZMFLCobTMlSQlRau5
-	 ypQUrMiDGNWE+sr/5iuAa/lWkOIYGH3JdXenZoEVXRjw79SQT4yUv4onTCBR0I8F1TA==
+	t=1796266025;
+	b=KShfuO9rSRBVuoSAqWbNgmT4HIAlUpdKNjcOIOP9EjFv0bDXAFRljHqRuInmSAF8d18e
+	 0Qs8KIDlGhpQLO0/W0oAmcyUtZl/I1nUfcJJFUs5Ago7CQFlUlE2Zsk4DofkYn5Nf1JK7
+	 vLvCX3PAfwQEw+aEViqwvdbkFfGyRqYlTETnF8qFxAdZl14ktBVPyO3LtQ85tjVagzw5l
+	 ierqPzQvEc5k1LkrfdB2xfG0Yn8EaZInsbbTQIdegAQMxqvYEQikz7OFegcUY3dU7Vwo3
+	 CrVcQ+4HrQrkyiI+55HiT5rrFiBAb7exSJFTAdJjENyT883elp7ZFPLUnsWIuCaXrcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sO6DCMOkusA1T3Yq3QVmdgLV/W8NitYyGUFvjc5Yh1E=;
-	b=gUlDIlaE4Lb/TxMqdMpu67Ra/ur+IP4PcinhfTvLqmHqMQdjTZSGWg1pZblMW0Tc1QsR
-	 J80HJ+y5Z711YjYn16QZcKa8GMAzH3npuFbargACZE/rHk5pLxYzsVS8p4X3zGLz3JMG/
-	 ONMuRn0SLOCqhhqNdsikX+/lTSdMDrqfPQ57KV/lOfQfX46ROHVTWUff/0tJhlRTrMd4Y
-	 SsdwmwCVTHLBqox5Lpj3byGy9mLB0jy8aArlYcjAnCapApEcr0XuTvcEbu/6Rp8LpQ4FZ
-	 MrUk8eXEF8JhZN4j0q7pb+kXVR7CXqdFl5SECZUfMBitjByf5GLPqr62VAapspaEw6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266025;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=84tszUpafMX63TP89jpgpwTGgpaSFWbx58xxGF/qr7Q=;
+	b=n9H8NnlhAWEvrxGhkKqxZlLbeQO/RQtDj+N+SkYhwocSyUxnuKSxCCrWvcjsfPuAkf6L
+	 AEKj37n5SVA0P8VsYssYUKmaji+ZzVNPlWcsitgPdc4NhAcOzdhkrhj2rdGYHIcmm/EYN
+	 Cbpmko6ivIJGZxUX3cA7Zw7pRLXU0ufVOQIfqycEi2dJJ3zP6DzUTOP2VF//38dWOS00h
+	 5RvH5G0M7Eibmc1xZkxwiOtke+UF87tsY7VBn+mEboFX5OONJTWlmCAV07gz4boiTweDR
+	 GFrrIfm29GJXVqco6pS3p2Uk323ewcjqtnftqHqVuTQp1R/im7jeyEJfiOzBZMhVomQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXyFCEQ3;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZlHSu8f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7AD606A33D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB7AD606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D2B606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXyFCEQ3
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so1813186eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:46:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796265967; x=1796870767; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sO6DCMOkusA1T3Yq3QVmdgLV/W8NitYyGUFvjc5Yh1E=;
-        b=vXyFCEQ3994FAH5hPcToCs0sf7/TRste5vMqnbFMy3MaAkKGE6nnhOeOz5sFxG8dKn
-         4WcsagPbKZZwKNBUuVxeL5vW9ogHyXcpRI56/lpKFDvYHMv5UEjbnDe8r82xSAAaYBRo
-         CBUoygoPZ3i98OGX1r+ljj2No4jfP8YCXj6TVgHC5IKFMQ8g8KcYyf/S/UQkjvPRku7K
-         8/aWIar/RP5wy9PpNt/C/f6LShPeBnc/F5eRScKVtQH/tUUffO3ibwiuG0wbr1uwf7SA
-         3wAinh65B6jyXNxATY5Bd66Y7wqnutpGgYTpNF4kwkGW8p+aTXdLYnb9tE+s0VKtCyow
-         k39Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265967; x=1796870767;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sO6DCMOkusA1T3Yq3QVmdgLV/W8NitYyGUFvjc5Yh1E=;
-        b=oeeh7KJ38aB7GbUZWJPzc0cq28O3ryeg4mUPtvCMCOFZW7EM9SfcN7CS5dvbZhNwSa
-         jtm9YQJKmCO9zep1CH51Q/+UlctXm9EkeUK2cC5s6U0e0PjF19rst5OphXh6N5GUfCxJ
-         oNKd+NFyRl2WeIH3HP+RTaHqRIVtdVRiroSKNRUqRjeEJAj8nJK80JgxeVOK3Fecq4t0
-         e7uR7l7VKiGF0uGu0hJgrC52UscGpG4bK5VkQcH7GZ7Tfz11UA1RxhOnlvB6LAWhlJ2C
-         0HxO4Pc4ESqOiSuUJPI1yxSd8B0LNKdPr8wCmrXkzlNLqSDJ0WO1cLs9til5/ALUbNMd
-         HKYw==
-X-Forwarded-Encrypted: i=1; AL+hErHBRaZylLnhmuLjcHRTgeVUzZUUpKuzui99X6lJbTMSbQewymFW/nbbtBZu2+gScpzNyzL35PerPNbP07Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qu8ldFDQYX/1r12ljvzWhMWEAzN4owCZaZdFNKyLHDp/xZ+tW
-	ntCJxDVUNJd9qLPEL9MnKC4T7kT9C3/cdoId7K3II/rRJGrWauiaxnIx
-X-Gm-Gg: AZFdTZcCAAJnOTYp4/NSbKyqBldABRf9SBry05yjsxJ8402/Xy6uMuf3jjQjxVpjiH5
-	egpArJezTFw1gofQrmZutqMKUUM070GIjESaixXOLmKq4A8Eo6OOjXFKJioV5IsFMG/1UarvLNa
-	VHlIYGB9h+K9QshtWDlzevm/P4uhrX6ZIU52+zpl9TjqsTP87FTKmX0gMFGQUceIqC4Xx4P/7kT
-	V4wsAKmzXymNFAs1uGpewfroLoJ9fUam3NWC5H2S60JnRb7x3+WBJtorZetrhhFHUJj4CdoQBKJ
-	mQBw2ltxuwY5UFIY1U7b2cVNS6yWnsgkClHJwkpMdfSpwTKHj1GJ00JFPpFhquEvf1sYPMdaYVq
-	FtOgeYaQB45Lja6YAtSkgE8PRbsxSoglWSx4tSmFCWILeYNvhoxyTdOWbnBDigSfDKgLtmB29Cb
-	37PBS4gYDXD4DxxdNDHbh5eydUApwR323rlrmxch8VdjWb2WeW1Hzhp5bEQOYwQVM8z6ucrn/ne
-	yQQf20eWkWznoaRkZYz8M154TVz8jBvLBenNA5ttvt17Xk3EL8Dcphy4r1fTezcM3W27Lx7OCr2
-	la+HkGpDhGjelRyU+Ca3MUM8dg4MWCV9PINccZPckJgQVeEgw9FpQSk=
-X-Received: by 2002:a05:7301:4209:b0:369:fc93:eda5 with SMTP id 5a478bee46e88-3857054b988mr44986170eec.39.1796265966831;
-        Wed, 02 Dec 2026 18:46:06 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c090:400::5:6099])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm110161104eec.29.2026.12.02.18.46.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:46:06 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Norman Herms <dockseed@proton.me>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH v4 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-Date: Thu,  3 Dec 2026 02:43:37 +0000
-Message-ID: <20261203024338.13729-4-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203024338.13729-1-pmazzini@gmail.com>
-References: <20261203024338.13729-1-pmazzini@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZlHSu8f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8C41F0089F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:47:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796266024;
+	bh=84tszUpafMX63TP89jpgpwTGgpaSFWbx58xxGF/qr7Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fZlHSu8fZLDWmoPWFbIf7lSXSxyhWbGkgVqOVBPm3+eTiPImxKtI9bBqoh6Ae3beM
+	 9y7dft59Ky14g/Ggjj/z5I+rGQNPBRAS9EQX0qMHBSdjxE/sDd5rsICICWvOpJoHhH
+	 TMBrj1vBFBGRA+vMr+FFKKcid2d6nknxPz6fBCbo2bpj3U1Ljc4mWcIbX4zQK6LxBT
+	 dBqj9w/fXKmnzhX30AawEswt+tjgk3alBegp9qDSW8ok9HqEuLoZJvBIhFeaZoweJi
+	 aj4UaA7x7dh4gEfHvGFSR7vKkbF80TspkdPBl5j670SgnVIIKGXHrqinb7lP7+OqJC
+	 UnmvrHfOIYsCA==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c50933bdf4bso96650766b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:47:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG5PcZsUdJoXWCpjAt5UV5eqLV9gi5KzRv4ZjpKyXmJXPGLoY0Xs1fCQ2lndxG3nmN/azTmH7DoLgM4epw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iVS/CyxCUeMgwN5qugcnTXTroqdar+Rcbbcp7E0fydMVy53hx
+	0P5y0c0PmFQCtoO5niKX5f8XfmFPk08mmm1JSIjvA1TwAgehOkl+KiEdjhtzd7lDgql+v/T4ZQy
+	Mqf2bCykO7DfhZ1XkW4isiFcBRwEDjHE=
+X-Received: by 2002:a17:906:eecd:b0:c42:bc58:f21 with SMTP id
+ a640c23a62f3a-c5248fddd95mr40800666b.15.1796266023320; Wed, 02 Dec 2026
+ 18:47:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,33 +59,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796244426.git.metze@samba.org>
+In-Reply-To: <cover.1796244426.git.metze@samba.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 11:46:50 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+X-Gm-Features: Aa3M54r9wW_JYWejymQoJa1MnR7qnB76RhYep6PIFagTu1MCFIJxiUbgWJyMZLw
+Message-ID: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
+To: Stefan Metzmacher <metze@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
+	Tom Talpey <tom@talpey.com>, linux-cifs@vger.kernel.org, 
+	samba-technical@lists.samba.org, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The binding now lists one interrupt per implemented IRQ bank, and the
-A523 has no PA IRQ bank. Drop its interrupt.
-
-Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
----
- arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-index 85ef492ffeae..fc4d714a96ea 100644
---- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-@@ -129,8 +129,7 @@ gpu: gpu@1800000 {
- 		pio: pinctrl@2000000 {
- 			compatible = "allwinner,sun55i-a523-pinctrl";
- 			reg = <0x2000000 0x800>;
--			interrupts = <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
--				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
--- 
-2.52.1
-
+On Thu, Dec 3, 2026 at 5:49=E2=80=AFAM Stefan Metzmacher <metze@samba.org> =
+wrote:
+>
+> Hi Paulo, hi Namjae, hi Jason, hi Leon,
+>
+>   - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
+>     whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
+>     is running, every listening and connecting iWarp cm_id gets its
+>     port mapped, and a connect asks the remote iwpmd for the mapped
+>     port of the remote listener. For kernel users with a well known
+>     port, like smbdirect with port 5445, that's more harmful than
+>     helpful: if the iwpmd state on both sides doesn't match the actual
+>     listeners, e.g. a listener created before iwpmd was started, the
+>     connection goes to a mapped port nobody listens on, while it works
+>     fine without iwpmd.
+>
+>   - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
+>     on and connect to the requested port 5445.
+>
+> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
+> like to take it through the smb tree with your Ack, if that's fine
+> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
+> v7.0.
+Looks good to me.
+I=E2=80=99ll take this series through the ksmbd tree once they have acked t=
+he
+first patch.
+Thanks!
