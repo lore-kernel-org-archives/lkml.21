@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309996;
-	b=KW84hjBFcCX98BRU6hN8fWsqMlCd+bfUJR9t1LBjU594hhnV+Y7jACiGyM+4SW6VZNK1
-	 9+pY4YLih6izlCKslsJXvkqmFNPUrCZm1Tg5W4b09qhX/EZlg2jTg4788yq4IdXF7kgUQ
-	 74a0oRLwtnDlpV3/+gz3Xl+Xl/Ari1+hv/csr7U3hfGKMCqLvVlixs213cHfZYo3fTV2q
-	 RT3LCApK1UFfjIoxVq67hagFJDQE/A8PjSlwQhU6nfzLSqJucXPJGEOEEW3aF3eCfyxEt
-	 +YvQ6+IfL7E+MT6guMgXaBrx+Pp4nCu6OAsDiM1duzo+t7SD54T9PqgGfA8brbrD3/Q==
+	t=1796309998;
+	b=lpOKJhpdoKfOTJ631woIg0/WnisTm40Yy6FvWvqNoiqra0afrF2SA/cJ9yiKli/R2LAV
+	 HVJ6cONBBU0RiLWJ1esCZzv8eVcNHlbpiiQccqPzqPlaqd5AXzLpB+yMc4jOuzyCjZQAd
+	 IO7uaHwg8QtNh5yPUrvN74cknBdNVfuTmtwTMoF7V4hLiNmIOMiFqV/L0eOdfwI59d2aY
+	 I2a6VMfNJTbs6IuzpGWF2i8rPEZBaL9UjCVMUB/VGIk8/bW9rX1lMUAhDU+4lgYMYbjz1
+	 zW2FYfGkKavtWsNvvZWiLaYd1uRFEvnMtsAqnrqdW+n4yp7xdbt4+s64NGFawHQlGtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309998;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TrOyGhbcQ3OMGwc1/g4qM7CqQGs66WGlvx4kLxNqwH8=;
-	b=VvlL8uhjIQJg+9zzWCq1OHfOZSsF3bQQ1VH5lcBC20SMM1Tc+BVG6NdFqogbB1nrO2GG
-	 YC+BImH86LvGf9Xq1jVnYjvF1Au09QVBS+0MKDkn/NMYaPSdFP51UQk4rENDtD9l6nJ61
-	 TWP8NveI9AcjCrZ4YPD5YgIK2u8C+Twy5gnf66wZKx24OFlniXgfz7PI3qNwhi9VIhd5Y
-	 LQ4bjybE+zat2nzk5aHDx2o1s+wCVYcS/6hjvGrQUEcnf18worSWQ3U/CpU8dxHdWDDlR
-	 dwTsiEfDCKmgVoA/1Nwf5zOVf0lGNV8BdJ2Ip4Pvv0d+SOy+poVf5uHjglSeeIuDZxQ==
+	bh=WTu41W1/NU5CKpcGF/71fvs4MWGCqtuXs1/yTfdEu2o=;
+	b=dnpwoap2Lw7ITRk1Xp6Rs5vjJvQLWqdoRm/e+cVDa9kT7fzovzC5QUGjP6KifDIwWFA0
+	 L1uoFms7f0r3mR2y42oFlm4roFHKdaidn7a9h+BIX4ImJUrTp7RPnMW/HAMUfD6WgtUX8
+	 EfHZ+CC2lVDTQEMVIdFYSZOyue20e96GyaqboFEZQBNIdeEryohLhA7c3WJc84hNlBpeI
+	 zTQReD/XV3RCvG8FT5FV6+40/vGy7jlgp2JMWpeWYYmjmMJeZVCvxgW5HWggpqya2RmtE
+	 iuBrMC6FmPUeHKqFnq5Aqy9kiYIFM3Vn1xK/IOCxh+D2doS9hyez8Wa/5YMREh6LTGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GvW1L5+C;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=g6GximOx;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8AC606EBE6;
-	Thu,  3 Dec 2026 14:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D8AC606EBE6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCADD606A68B;
+	Thu,  3 Dec 2026 14:59:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCADD606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GvW1L5+C
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=g6GximOx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796309995;
-	bh=TrOyGhbcQ3OMGwc1/g4qM7CqQGs66WGlvx4kLxNqwH8=;
+	s=smtpout1; t=1796309997;
+	bh=WTu41W1/NU5CKpcGF/71fvs4MWGCqtuXs1/yTfdEu2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GvW1L5+CZ1ZsOOQkhsAslIl0GRRIGOJ4vclV+zVTfrd7aDyufg9ZEvB50RW/xOqds
-	 cTy47ssj9adQ7/n+Yqq2P1Ih+8P+0W6AiUd+MEfu6Bmd3Zhxusu5ghpgoXZh4ClA3O
-	 pz8ofcDfSZivWsYhNPd05mrs9bvXnrRL5V3EC4YIV5FUsm6Xn5ml882HPF1e7Gz7Q5
-	 yjIYQiluZk+cv7MmW/OO8HGH38SdOYRmCoMhr7eIXDpVUKaxQLjQhzx8LpXFzNX70Z
-	 tP+JUoTNnDrdwdAXI6FQZ6GGxnVzNA2++fThKZzmqxl6awE3xqIkJbyCNAz6EGe15d
-	 oqy4ARV+WdvGw==
+	b=g6GximOxN/bRCT+yCcatTQzaICklzjAyJF9eI2bUNHI71/U3VBtRzEkYaMYA1Zwtr
+	 gc2B/OZxeCb9wVuGaY9IZ0TjIt4o1xLbksL45OQiPlW1zxQATbnqU2q6qT8dAWE+HL
+	 BAKQaMbMRsk2P8CbcYJ7boCImI6bSgC7otHj34IuhnfWyJAl+WtWd9XaptYMhQ8yo1
+	 5pC57OnhS1/BJYL3bV5RDUAZSClFahkxxi2FINyLpXMXX06L1qi/jewWuQaVCMRD4s
+	 iGD3DjNmusauX1vYacz+U7s27U0PD+pwx2/dAKysUqgSNT7IsRbidgtkulGFYY0fIy
+	 5qp07wGtk6QrA==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2605:8d80:7180:6739:ac39:5d4:4093:61c6])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHpx5pQ5zZlH;
-	Thu, 03 Dec 2026 09:59:53 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHpz4MJfzZlJ;
+	Thu, 03 Dec 2026 09:59:55 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -85,9 +85,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v14 30/39] sched/deadline: Check the runtime of a task that comes back runnable
-Date: Thu,  3 Dec 2026 09:58:44 -0500
-Message-ID: <4d4f0e1117d434b648f14009cf5321d90a56ee99.1796296313.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v14 31/39] sched/deadline: Record the start of the period
+Date: Thu,  3 Dec 2026 09:58:45 -0500
+Message-ID: <6b1869882be16d6d09413804a673ebb3d97aaddb.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
@@ -102,59 +102,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-keeps the runtime and the deadline of a task that leaves
-SCHED_DEADLINE. A task that comes back before its deadline goes on with
-them. So leaving the class and coming back gives no new runtime.
+dl_next_period() computes the next period from the deadline:
+deadline - dl_deadline + dl_period. After sched_setattr() changes
+dl_deadline, this subtracts the new dl_deadline from a deadline set
+with the old one. The result is a wrong next period.
 
-But the task can come back with new parameters. If it is asleep, its
-wakeup checks the runtime left against them, with dl_entity_overflow().
-If it is runnable, enqueue_dl_entity() starts a new period only if the
-deadline has passed. The runtime left is not checked.
+The next patch fits the period in progress to new parameters at
+sched_setattr(). To do that, it needs the start of the period. It also
+makes dl_next_period() count from that start.
 
-So a task can come back with a smaller runtime, and still run on the
-old one. Admission control counts only the new one. Juri Lelli found
-this case. On v7.4-rc2, a task of 50ms every 100ms came back through
-SCHED_OTHER with 10ms every 100ms. It ran 39ms of the next 100ms.
+Add the field period_start. Set it wherever a period starts. Clear it
+with the deadline. dl_release_params() keeps the deadline of a
+constrained task: keep period_start there too. Nothing reads it yet:
+no functional change.
 
-Fix this by applying the wakeup rule to a task that enters the class
-runnable, with update_dl_entity(). It starts a new period, or reduces
-the runtime of a constrained task, if the runtime left does not fit the
-new parameters. The task gets no more than a wakeup would give it.
-
-The return_running_new_params case, added to deadline_bw_test later in
-this series, tests this. It fails on v7.4-rc2 and passes with this
-patch. The return_asleep_new_params case tests the wakeup, and passes on
-both.
-
-Fixes: a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/avHvPjz4dL0zNyGb@jlelli-thinkpadt14gen4.remote.csb/
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ include/linux/sched.h   |  1 +
+ kernel/sched/deadline.c | 17 ++++++++++++++---
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 69a9a9e5cc80..32ae977a2821 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -661,6 +661,7 @@ struct sched_dl_entity {
+ 	 */
+ 	s64				runtime;	/* Remaining runtime for this instance	*/
+ 	u64				deadline;	/* Absolute deadline for this instance	*/
++	u64				period_start;	/* Absolute start of this instance	*/
+ 	unsigned int			flags;		/* Specifying the scheduler behaviour	*/
+ 
+ 	/*
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index e71960d70f23..58fc1c6c4117 100644
+index 58fc1c6c4117..820e71ee7fdf 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2894,6 +2894,14 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
-+	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
-+		/*
-+		 * The task enters the class runnable. It may come back before
-+		 * its deadline, with the runtime left from older parameters.
-+		 * Check that runtime against the new parameters, as a wakeup
-+		 * does.
-+		 */
-+		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
- 		   !is_dl_boosted(dl_se) &&
- 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
+@@ -1121,7 +1121,8 @@ static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
+ 					    struct rq *rq)
+ {
+ 	/* for non-boosted task, pi_of(dl_se) == dl_se */
+-	dl_se->deadline = rq_clock(rq) + pi_of(dl_se)->dl_deadline;
++	dl_se->period_start = rq_clock(rq);
++	dl_se->deadline = dl_se->period_start + pi_of(dl_se)->dl_deadline;
+ 	dl_se->runtime = pi_of(dl_se)->dl_runtime;
+ 
+ 	/*
+@@ -1220,6 +1221,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
+ 		WARN_ON_ONCE(!is_dl_boosted(dl_se));
+ 		if (!dl_se->dl_deadline) {
+ 			dl_se->deadline = rq_clock(rq);
++			dl_se->period_start = dl_se->deadline;
+ 			dl_se->runtime = 0;
+ 		}
+ 		if (dl_se->runtime < 0 || dl_se->dl_yielded)
+@@ -1241,7 +1243,8 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
+ 	 */
+ 	if (dl_se->dl_deadline == 0 ||
+ 	    (dl_se->dl_defer_armed && dl_entity_overflow(dl_se, rq_clock(rq)))) {
+-		dl_se->deadline = rq_clock(rq) + deadline;
++		dl_se->period_start = rq_clock(rq);
++		dl_se->deadline = dl_se->period_start + deadline;
+ 		dl_se->runtime = runtime;
+ 	}
+ 
+@@ -1256,6 +1259,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
+ 	 */
+ 	while (dl_se->runtime <= 0) {
+ 		dl_se->deadline += period;
++		dl_se->period_start += period;
+ 		dl_se->runtime += runtime;
+ 	}
+ 
+@@ -2398,6 +2402,7 @@ int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runtime, u64 perio
+ 
+ 	dl_se->runtime = 0;
+ 	dl_se->deadline = 0;
++	dl_se->period_start = 0;
+ 
+ 	dl_se->dl_bw = to_ratio(dl_se->dl_period, dl_se->dl_runtime);
+ 	dl_se->dl_density = to_ratio(dl_se->dl_deadline, dl_se->dl_runtime);
+@@ -4675,6 +4680,7 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 	 */
+ 	if (!p->dl.dl_runtime) {
+ 		p->dl.deadline = 0;
++		p->dl.period_start = 0;
+ 		p->dl.runtime = 0;
+ 	}
+ 
+@@ -5196,6 +5202,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_density		= 0;
+ 
+ 	dl_se->deadline			= 0;
++	dl_se->period_start		= 0;
+ 	dl_se->runtime			= 0;
+ 
+ 	dl_se->dl_throttled		= 0;
+@@ -5224,12 +5231,16 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+  */
+ static void dl_release_params(struct sched_dl_entity *dl_se)
+ {
++	u64 period_start = dl_se->period_start;
+ 	u64 deadline = dl_se->deadline;
+ 	bool constrained = !dl_is_implicit(dl_se);
+ 
+ 	__dl_clear_params(dl_se);
+-	if (constrained)
++	if (constrained) {
++		/* Keep the start of the period with its deadline. */
++		dl_se->period_start = period_start;
+ 		dl_se->deadline = deadline;
++	}
+ }
+ 
+ void init_dl_entity(struct sched_dl_entity *dl_se)
 -- 
 2.47.3
 
