@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305749;
-	b=LN/V2fHZKAKVfhdO4jVnxPexEokA/2Seio3RnS63pqCpeCm0ZQ8oPtSFE+tSi+ou0SDr
-	 lMRAjhRXQ2bolknDbE3r8GbtgBLL8uLMGNiWcJLjk/uxHZD5TG9B+qiqqnmNPnv5lyVWH
-	 lgwQ4zN6FTA+3Co/0kSBBJ/P+4z6WsTH+UiOGyC6ZHIwmnm42EhFvGIvMGoB0Nzpy2Hhq
-	 k9x5orDLjTddtFZNNP2Wgti/LcYUN0s2E2wm3Ds8TFK1eOnfwEY0JbxuCSpJEFx5LC7u+
-	 1YVqq/ehwwjGvsFHRnG+iEYyIiF9u3YqWpcRO3yXw0TX4wY41bM3kXZ+LqKHPv0K4iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305749;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796305763;
+	b=MTKhxUjkZ7Txxh20gxAoxgxYPn6wM/foJBxCRgjQlLpWVcC9EeMnzu93zj1q8T2bimUY
+	 +rdGlOfanqovXMxMHuRWTp3+cDr3NNL/Tuo7zNAeY9m1DxSiPbiOn6BUHLf6yz8e7zjSn
+	 TuvLltVvwCfBv1JfB5Ot90ukdXMmSoAsgI0Q7Jqb8dDXiKek2zJ6/VQdHgU1+Lm46BrG3
+	 An2bZ71DyBcB66JUd2F+dlWR/dQ5spa+UamG03zSLVd5FE0KpJ8RZuhR2W8UswE7Z6YjS
+	 nuRo7AVeUdMygFsb5SP1gYPbm4lfSt5/TMQitKERmOCcBeB6igzckNL96OJN/AqSJ4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-	b=ec7xz7KjriQgUQIWZJXMSjs7P58Lj98OtVazoynPdifaaCXz6eordTYpUnvLDd7jmjeJ
-	 WaJZkEmarvAWwkOnIZAmJMHoP7LpXhma5INNDfrTPCGBo7EQ/ZEEc/miBt/xHX9NJHCZl
-	 0mEUnvzUUTdAQp2LAUR0dHnk4V9ccrZUy4OJjmM5BGbMXPmfRw49BI6ELjFlQ1a2F+lt1
-	 O/WlEQU+X5n8HzO/h8swBfy8PxYtMD6rgqPYNItog6hHKZZTieCLCqzYysN2ls2OK8VDK
-	 cmiQIPPRXu+hhxLgTqPCiBwCBBZMfrddt5j0fA9RyFeeQLnVEyYDMdD2IC0MqOStHbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=wmlLTbruoo/Vx35xZfztaOw/o7bIqcO8IW6BslhSq6U=;
+	b=MDcrT+ulSV0gLBg5vZeXwuH189XqPHtsevS+Ucpxt5J0F5miGMlK/vRY/ViuBg8mRYF5
+	 Z8g/EuV0As4Ri0Uz54HLvRYINWLisa21xHQ03Qu3FFk1WDiWn0yYAFY0GKHCM+iO5HB1O
+	 syrH0q9RB/O4T/IM/mESMLEZkV3vYsyL7FYTyEC8ChJ2mmTfiqTnE+OrEvAIA/CMGAIrK
+	 Zi0B1OlTL0P9As4Kp0/q3RapFCdsxe4MdrW0ubDk1emx9agtgYKJGw7PXsb3O87MhzP3h
+	 433vYIJpjR6z09Hb6G7W1Gmjyfki8R1A188d4RkseQQFvgT7eY7727H7CoHYthwzmSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jm9O9U6V;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXTUboom;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BB8606A687
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BB8606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09695606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09695606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jm9O9U6V
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso6398504f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:49:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXTUboom
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so19466459eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:49:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796305762; cv=none;
+        d=google.com; s=arc-20260327;
+        b=esuNYkneMeNnwu4B01eze9tK4/ChiwDDooqIHQde02F3VHj8vR/D2NKoW0w6jUTs80
+         KoziXEgDu7SBlP8f++2AS9idBNIBWCU8jx/w8fq9Lmn9ZDRJHfQ6gyiXd5n/fSb2AEBU
+         DqREj/OhAOtSbSDgWp2JRcHExFP6WoqG4+1lHWj0ap+TB/bGyyGFBsWs3l5B6GNMPz8i
+         j3orRQYIQiyX7SPPeoiOraUwj9adfBWalmTw9u2Y5DgeQ8UFcV4QUSSmkFXhfLxEtavT
+         c8ozoNDmEpAVbz8UeJKZIv2mwH5aXTjCICzQpBxR7O4c/B3EVewCpR+Oqaocqw5i0DZl
+         z+sg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=wmlLTbruoo/Vx35xZfztaOw/o7bIqcO8IW6BslhSq6U=;
+        fh=kGBvzDNvR2cljoJ5y95v8ep+45Oyxo0NOiCvx5PwLgs=;
+        b=aIV5TI01eT2HWemZBxmeOgjPKsN8gOth5/2T/u174owaz+wa5SZAcGMDVQFaV0Q6Sl
+         Ks32BzvviCGUEYBGIJLQrEtUqdjsPb/tLbbYM5qKzAKo+I201hfKuEZiIcIkm0qUOgkn
+         f7K0nhld9eBhoTtEwQZynUecbiAN85Bh5k9e8znCxNd0MY6Kc7aF4TYvcCEJyA3uCZNG
+         OZYeQnfqiw21nMsQRTEeLtxKgV7sAqAsGFYAoQp2lmxDvOXsi3/yUhD31h+b7/2DqM3t
+         zK31NGP0x/86g4biV/b3Vvy8wDiJMMsyyKMpmCzmfxmDK3zNBMsiNuf6OtrOt9NtyHrD
+         WxZg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305747; x=1796910547; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-        b=jm9O9U6VTatsVAkJiI+WbB70lzPEv6/o6rksbpNnZR4zZpo8Zan1tWiKqjPzDBnUE2
-         FS2oHmKbabcey3mCEUbxYG1CqhJQEJ/BUNc4W0hoyCk/MFaUnBtQprZfw1ul4KO/Esa+
-         BeRVzLkU6Yo85pXtBGDa9arZl028fU/jOnAFtDPcTk20sU8rW+HbWs9OlOhXXrnK0WEf
-         P18Lh38V715BmCSXADNMOPJYMXGbCmmdW4UcOZpQVit0w5gstnSrM93ijm6VKNHXR5Uq
-         +N9etZh0oxo0GvZycdpWOPWih7/GJbj0Fqe9ICBsT3QqBjUC2rkrsGVhnghjeHzpZmAb
-         27tg==
+        d=gmail.com; s=20260707; t=1796305762; x=1796910562; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wmlLTbruoo/Vx35xZfztaOw/o7bIqcO8IW6BslhSq6U=;
+        b=EXTUboomZktu1wLefQH3ppFkQl3ePAfIPg6V4kvngqb5QMJc/KWU8vhQ2u8Cnavcaa
+         OTE5ppP39sShe80GgG9BZFg4ziidLreSQuwiEliZGhY5S9wz8XIcKR/ARWN1JYvyfKNG
+         1gxt627WK5pj9tK1aHCjMdzgUX8Exr5NDO1Wx1dpmDh9MxGlRZN4EUDoB001GdeQnZMY
+         EVzYwUB1RTJi6pkTDdyffqG9QHFIZiqLehj3nNv3IHpiiDCJ9noZer3bDYoeQtVPwvOb
+         HxbBvHqtwVraYxwMihJZiGyT7YB5nk0CU0T2uJ1We2AeGBDQqg/drGb6wXXWcRD3e1+f
+         lA7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305747; x=1796910547;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-        b=mr9P+65rbfo6gGJbKc8F6iBB22jLunQFWPcwZKCR4Nk1j16Ej7+oLmBFTCzDj/+YPi
-         28NQC2yMIIeQqITvvtX7rlfjl0I2YHUBpfHiHl41EhwbPJcNgQ3E7y86Ydp+jkeNxtGG
-         ouNLtQj3/rkgO3cI7Ow4jlPOrJ07Fmwoch1bphNQtDkUPPsdJ8r0t1pPKtveEtv32Nr0
-         ncBNRqLVtKT8bV2W1u95XZ++kV76XhcbCfzZ+d6bDU7FT9cusm5azN8xsd1k9mj7P26U
-         ZixL3oc9gXMJiIWpzkhlZ+RJXpW2a+eZemkZwyJxhyzlx8LPLi6LwKq/tYKi/wCE4kj/
-         dlDw==
-X-Forwarded-Encrypted: i=1; AL+hErHV1Tk88sMWu/GWO8d4Ic/JEJSd081bx/ioQ5EWhKsbsihZZN3aQMb65buLPr9xBJCh2FUrh4KMg7JIRWk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DQ1JuPsxPAv+HS36QinNtch+Gtz+rahLJaDMhKVEwFQPH/HpA
-	Yg5uyf9tPqGwLyaK/DD/UBB2zekdsllDuzZr/jFPUOrnT+O5A/pwtkkq
-X-Gm-Gg: AZFdTZcwMCeF56cdEbDpqeuhAUj8SUZlHYX6f8xNtbb+Ahpgc1gMbUCMtSRChN1CaxK
-	PNZ3KkF7T7chsSkIZF9cdTniEP9vpYp+o+BO1cqJhBb3HgzWzyPV6fMfUNkKvkmzQfQ2PJ7PXTl
-	st/S/vRJihhWu7LqIAxlBvu6VCmPQfJ0DRuPTGXTlSsBonLlcrmZXgc1yEeq9++rXgDgxPTmVxg
-	qwFgyeU1OafQ33LPIXzMijKJHICoUipf9cqD03fMBeSnn5+xamSkUX/7DeRElzp5oy4oaaLiG6T
-	iBc2ReUUWSxe/GU9kgscfGsB0pdJmZ0qHo3/8Wf5eBLkalr+ZRswL4RJ55Mq8Uhz1ajNcC8ua0M
-	8Xa+B8J/jh2hK6VV5lBLMsPFPwoP48Yx0h6xtj7CiT0EkRA1Fcl3GnXXAm1rdhJtUWBAc7S8ARd
-	iVbgIEKLYxZ6Rv2yA+8VsTgTpV+ZTo9OdaF1+TuBgkFdhSyivXmnXyte4NotsU7WvjJlWQsvwXA
-	N1se+sRbcHWK+VmW4/JlEwPQSh/zujcTcCbg77TkPhoruZaL1XkvL+d6DcE0tiVGyqE+gHwJyTg
-	JbCRqceWYdZ//fj+GoVoiGR02ZG7KE05bFUDs0GZZ3zmadBe9raXx7ydYTOQ4AsnrYdVQi8vUJv
-	KiwM+5QeZDmiL4EdnY159Yi/nMafavgzlEwstb2/AMiTCCBig1WEUJc3KXFT64SZKI/KwMh7Qpf
-	R6wCTXba65K+iDOazzf/bNLzdpHhejdFyPIAoVaSoZ05XRu1TsilEfer5Skpk8+QJHKnMT1TZ0W
-	DTiklNcf1OWyyP2RkvN4Z9Rs/DRdkts9Dj1oMfv
-X-Received: by 2002:a05:6000:2406:b0:4af:e519:ccd1 with SMTP id ffacd0b85a97d-4afe519ced4mr82547607f8f.49.1796305746906;
-        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
-Received: from px13.tail3a7e86.ts.net (91-201-160-62.ip4.as24916.net. [91.201.160.62])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm86640669f8f.8.2026.12.03.05.49.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
-From: Lee Mann <leepaulmann@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Shenghao Ding <shenghao-ding@ti.com>,
-	Niranjan H Y <niranjan.hy@ti.com>,
-	Waldemar Hamm <waldemarhamm@gmail.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	regressions@lists.linux.dev,
-	Antoine Monnet <antoine@montane.tech>,
-	Andrey Golovko <andrey.golovko@gmail.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-Date: Thu,  3 Dec 2026 13:48:57 +0000
-Message-ID: <20261203134857.11614-1-leepaulmann@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796305762; x=1796910562;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wmlLTbruoo/Vx35xZfztaOw/o7bIqcO8IW6BslhSq6U=;
+        b=qMrhJ4zJPVSFqu1ApakZEbztiPfCn+4sw9A8m6OCTRLRqaBkYCv8D+neCjr/6UBYVF
+         +HzuGS1kSQUBwWUr0NQ/2OjRpmn/vOpnsv93NCWobR9bygVdpNU9KJwJN0PUkQyVjbkK
+         fjAvJ4epopUt3kNhvECApF9/AqjFiCFb0BxG1pa0hOsaQgP7IRmfD9XEYMg1chHkjAx1
+         VqGt/TVh268ZuJbReibifTvQw1ESx7AztPyNHJpZGDIKPkkzDUiTNxSfahy93LnS2jtL
+         nM8fBbyFcxbRZmbe1D6Wm34r0jdjLvQ6gPd95XcDnHsSgb9Skf1eQtUBJxXHgSGvHho4
+         B48A==
+X-Forwarded-Encrypted: i=1; AL+hErGoO+BqRd9NasNToRRPv3Sy6j5Vh+X877XygB64ZKvSZNZv7UXt/82JVsxpnhPrP1tTOX0/3gByPr3L68c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ukef2TF08G6id3kIhK/AiTP2D7Dq0ApEGQxGZTXzph1A3dltL
+	xLQjqnFZFDF83AMRZO+nlFTaAynZGoqEpm12ErcuvAzh5G6GyWaBmJ9+fq4UPYUEYKfy4DguHwz
+	Yg3lHwDQDxWVFyIdR/X5EduKCQIknbEU70Kf2KXE=
+X-Gm-Gg: AZFdTZcLP9cmHh2qYeBYuMr5N6VMpA+15DLaQgANzCGLuTE6MOARLpH6tQ1wW50LPQX
+	3pWJ697nMxUKkPiMSCr6L794P1A2zuZPfqU7S0kGeceDUPEpIcN0FBfJvChaZ88Q+4eY+NFO3lM
+	U8+NnUb6vtFP3nx8GD3dM9Jcnq3wac/uk8Mpe+YG4PjzBC50nWnjgvhZbS3xX92wm15xvvosgPT
+	mhThV7B+KrBxLqvEDC/TT5rGF2OsqBa8eF5nnggG7ooZzhUTv7CF4BwTw7DjOvJA9EAlwh/jYa/
+	VqQHaLjgjMnlu7S8WXXse3yvJRvP+BG92MjwZC9lLGGWX/u4VSmEEbIQBwT0u3YCEnFLrDQCZSL
+	08XbIzsK+bn7cNdu8ptNrmaL+/TMkXl2oX1Q/rWr3YXDL0m38YWD9Xowk/j1EQY8OL4/MAj+Rb9
+	KMwOVALnR6sBqNHg==
+X-Received: by 2002:a05:7301:240a:b0:386:de41:be4e with SMTP id
+ 5a478bee46e88-386de41bf8fmr23639305eec.27.1796305761941; Thu, 03 Dec 2026
+ 05:49:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,91 +104,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
+ <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
+ <axEJzXaPNmEYtgSG@stanley.mountain> <20261203064437.GA69004@sol> <dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
+In-Reply-To: <dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
+From: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Date: Thu, 3 Dec 2026 15:49:09 +0200
+X-Gm-Features: Aa3M54o4OqgOgeukuVjKz1uw-JVxbKlloQTi1JEQdP-dxa8Ms8tAyI2i2LvbP6Y
+Message-ID: <CACE9dm8jofM_ciQF7hyjkEBh_JECQCGVWMiNhWKGsUphsM73_Q@mail.gmail.com>
+Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
+To: Mimi Zohar <zohar@us.ibm.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
+	Andrew Morton <akpm@linux-foundation.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Nicolai Stange <nicstange@gmail.com>, Karthik Bhargavan <karthik@pereq.eu>, 
+	=?UTF-8?Q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"stable@vger.kernel.org" <stable@vger.kernel.org>, 
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>, 
+	"linux-integrity@vger.kernel.org" <linux-integrity@vger.kernel.org>, Roberto Sassu <roberto.sassu@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
-check") removed the per-amp channel mask from tas_sdw_hw_params(), on
-the basis that the channel is selected by the SDCA init table from
-ACPI DisCo.
+On Thu, 3 Dec 2026 at 14:09, Mimi Zohar <zohar@us.ibm.com> wrote:
+>
+> On Wed, 2026-12-02 at 22:44 -0800, Eric Biggers wrote:
+> > [ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
+> >
+> > On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
+> > > On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
+> > > > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
+> > > >
+> > > > > Pereq is doing formal verification work.  These are some bugs we found.
+> > > > >
+> > > > > * Dereferencing an error pointer on the error path
+> > > > > * Not implementing the RFC correctly
+> > > > > * Allowing garbage bytes after a signature
+> > > > >
+> > > > > Fixing the last two bugs is just about correctness and they don't
+> > > > > actually affect real life.
+> > > > >
+> > > > >  lib/digsig.c | 11 +++++++++++
+> > > >
+> > > > Thanks.
+> > > >
+> > > > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c
+> > > > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
+> > > > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
+> > > > LIBRARY CODE status: Supported
+> > > > hp2:/usr/src/mm>
+> > > >
+> > > > Someone please change this!!
+> > >
+> > > Someone needs to summon Greg.  Say his name three times.  :P
+> > >
+> > > Realistically, it's probably going to fall to Mimi or maybe we could put
+> > > it under crypto?
+> > >
+> > > regards,
+> > > dan carpenter
+> >
+> > lib/crypto/ is for standalone cryptographic algorithm implementations.
+> >
+> > lib/digsig.c is a high-level keyring consumer (using the keyrings
+> > subsystem, which lib/crypto/ has no dependency on) that implements
+> > support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
+> > hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
+> > v1.5 on top of the MPI library.  Only that last part is a cryptographic
+> > algorithm implementation (of an obsolete algorithm, of course).
+> >
+> > I think it should be moved to be alongside its only caller in
+> > security/integrity/ and renamed to digsig_v1.c.  That would make it be
+> > owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
+> > include/linux/digsig.h should be a local header in security/integrity/.
+> > Documentation/security/digsig.rst should just be deleted, I think.
+> >
+> > Mimi, Roberto, Dmitry: does that sound good to you?
+> >
 
-That only holds when the SmartAmp function is parsed. On the ASUS
-ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
-declares the function type without a DisCo constant, so
-sdca_parse_function() fails, sa_func_data stays NULL and the init
-table is never written. Both amps keep ClusterIndex 0x01 from
-tas2783_init_seq and, with the full playback mask, the right speaker
-is silent.
+Hi,
 
-Restore the split for that case only: when sa_func_data is NULL and
-the link has one amp per channel, give each amp a single channel from
-its machine-assigned prefix, as before f42fbd560cd8, and set ch_count
-to match the mask. Links with more amps than channels, such as the
-four-amp tas2783_2_adr boards, keep the full mask: there the split
-pushes amps 3 and 4 past the two-channel payload. Platforms where the
-init table is applied are unchanged.
+Sounds like a good plan to remove it...
 
-Tested on the PX13 on v7.3.7 with the v7.4-rc5 driver plus this patch,
-speaker-test -c2 -t wav: left and right correct.
+- Dmitry
 
-Fixes: f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status check")
-Closes: https://lore.kernel.org/all/20261107212552.10990-1-leepaulmann@gmail.com/
-Link: https://github.com/thesofproject/linux/issues/6037
-Assisted-by: LLM
-Signed-off-by: Lee Mann <leepaulmann@gmail.com>
----
-v2:
- - only split when the link has two amps (Mark: four-amp tas2783_2_adr;
-   Waldemar Hamm's report from a four-amp HP board shows amps 3/4
-   silent with the split and correct stereo with the full mask)
- - set stream_config.ch_count to 1 to match the mask (Mark). On AMD it
-   only sizes the port slot reservation (offsets come from the mask);
-   the generic allocator used by Intel doesn't read it.
-
-Baojun, could you check v2 on your two-amp boards? I expect them to
-log "Found Smart Amp function", in which case nothing changes there.
-
-v1: https://lore.kernel.org/all/?q=s%3A%22restore+the+stereo+split%22
-
-AI note: written with Claude Code; I reviewed, built and tested it.
-
- sound/soc/codecs/tas2783-sdw.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index 3f21700..76280f6 100644
---- a/sound/soc/codecs/tas2783-sdw.c
-+++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -995,6 +995,30 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
- 	snd_sdw_params_to_config(substream, params,
- 				 &stream_config, &port_config);
- 
-+	/*
-+	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
-+	 * init table that selects each amp's channel is never written and both
-+	 * amps keep the ClusterIndex from tas2783_init_seq, so with the full
-+	 * mask from snd_sdw_params_to_config() the pair renders one channel.
-+	 * With one amp per channel, give each amp its own channel, keyed off
-+	 * the machine-assigned prefix (tas2783-1 left, tas2783-2 right).
-+	 * Links with more amps than channels keep the full mask, as do
-+	 * platforms where the init table selects the channel.
-+	 */
-+	if (!tas_dev->sa_func_data &&
-+	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-+	    params_channels(params) == 2 &&
-+	    snd_soc_substream_to_rtd(substream)->dai_link->num_codecs == 2 &&
-+	    component->name_prefix) {
-+		const char *idx_str = strrchr(component->name_prefix, '-');
-+		unsigned long idx;
-+
-+		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx) {
-+			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
-+			stream_config.ch_count = 1;
-+		}
-+	}
-+
- 	/* port 1 for playback */
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 		port_config.num = 1;
--- 
-2.56.1
-
+> > Note: at some point I'd like to fix the kernel's RSA code, in which case
+> > digsig_v1.c would have something better to call than the MPI library.
+> > But security/integrity/ is still the right place for this file.
+> >
+>
+> Thanks, Dan, Eric.
+>
+> Eric, that sounds fine. At some point, the original IMA v1 signature format
+> should be deprecated and removed. It played an important role at the time, but
+> was replaced relatively quickly with sigv2 to support other hash algorithms.
+>
+> Would you be willing to review Dan's fixes?
+>
+> Mimi
