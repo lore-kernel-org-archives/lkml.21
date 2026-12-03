@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267049;
-	b=puZwI1Sj1Gk7EWeRlxFy+Pw+EvyMYOvwJi57VaInfxpvSwcj7yC0W6jYrAiT68gUdCw0
-	 nApiNRFQA2c3rtww1BJ+yDmBuTaGz+zCoQqlbqLcj2XmWe2mCK4vZivTj39CjMudvqqcH
-	 2+ABu0BsJkWaCt3SH2DwhQidMduKFDcN1aNkwsQJBaZ+VKqv4LSixq5Szs6eP4PODqSwg
-	 ZrX+eJfnmJ3snrtMIBFXN3di3+1ZIGvq0G2jZkcCSDrBjeDrigARRnuNs+2bJjXED6q8V
-	 IwBtWf5+YaBSkOHr4DcmuGyZLhjSX02qlEp893eSth34EjsjeSRfoIcCvwf0osaWEZA==
+	t=1796267053;
+	b=cu/W8ujZZPVRrPdkjbinTHDgZaa/cm//15bw9H65qrUzLYJfOzMQpUxgAdqAtuY8jrNZ
+	 ca34lEJDX4irPsTXcl8Ius4zHdWOGE4TXIn7GUKyDQSfJJc666eS1ys8C+LC+FAn6DWxP
+	 ufvZrRKfP6TxvkLv1fPzOtDcz+vBdLAAM5BA3XeJRAqlXDBjw0wiBfbedDm13Ik4TFLPU
+	 GsNNGsEEPRsckwCRVQXoVoZJqIyYO3U+0ZgqbKpUQX1fVoVdNbyv5/7tWjpmn/U9XKuql
+	 covfk4IGVt4d3M1YPB8Weh8VvWDhdb0Ao9lgVc5lFnr9yc4Nyc7WazuJclTG2EDugEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267049;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1x9eb3CJoR45/PlOhbpgRoSXHLqY7Zpu5B8nCdbunCk=;
-	b=H+Sv3n98U3SRPtAQQxJQrjXFCVH4aWYkLOldJXVcpEDzR3bO7Jcqzvvu1E5sjIaBN4a9
-	 2zorghQ8G1CW1Y7ksXMc3tea9tNi59gl6FtEadW9pDly1ji1RUG5t/vMFX5cHTtC+BbIx
-	 pr1gPxTQ5lrc+j3/dj2wxFyj9unWeC33huKYbDO9gyftHb3ztjLQA0Y1mIy8rOz03PcJ9
-	 UTSCuTtObqjhEGK3dQy/vXcyjfZjbVrZoqg0CGxPb9VVDOhF2pLyIpjtkFT5gUfuYZp+k
-	 rpRSTDz2nVTbPs5QiVRFu/+8TtLhCCZLrMGfOo7C8lpw80rt2GMm6wCD7kci8Mmxw2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267053;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XfbIEs6/L+c1NgzUwudamUyTxqMBDTStpvtaU6UBkYI=;
+	b=rIWMk/2p+J+Xs28LD/1z12J6twXQlhEqCug5gcy9r9muaRUMV1xGhdJiQqQd/SvnUe5B
+	 Dqdk4l4ViPI/yeXUWEno+Bo/P6WBNpq5SAhUcDJqTfdlG0x3fBYNqVBIFSQaksx9LzujB
+	 fCE54a811NOPGhm4Zw3jaBwMj9uZqJiIkbMXm6anyvzlYS956yejlUfDZFke2JhSsarsO
+	 fVHQ5RTNFqfY+zZp8FOh3zbPajoJQsMOSQlqMiC2FLYqn1aOt3NHO/r0k5JViqUeF+P6x
+	 eXmjx0Fpaysbk9ZPqlsQYZQlzNxYOYbAR6f9tiX1jBnDpYko4Iku1pDhJQnDMFUTNkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8f5YjXY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yaGh2yTw;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02C606A695;
-	Thu,  3 Dec 2026 03:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2A6606A693
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:04:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2A6606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8f5YjXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9554C1F0092B;
-	Thu,  3 Dec 2026 03:04:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267049;
-	bh=1x9eb3CJoR45/PlOhbpgRoSXHLqY7Zpu5B8nCdbunCk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S8f5YjXY+evEWtQmRDl86gGG4uRUSnsPyNbYI4H/joN3UCsJJlSk/wYvvDLLQhLzO
-	 3y71eGJZwCkaGAlcklvXQrZDBfidtB5GurKAULouUXn2ty69rvIOtfGh2lJBGYKEnC
-	 1A+2/drFlI7xpLE0zTrlpwAE+n+VwvNf9f33wsAk9sQrB94/nf0VIgxlGmTkTwJ0Dv
-	 3pAcZ50uteVMMDYmunCcnrPqi9oBdKgrCj2NaaXgbLOe7J8J5ibRZzJTsDNX8oMkv7
-	 LefcGKpVtPpBFbjMEyjZOFAV68m6XJL/LEHfwmmpdyhfhMvhHyDJhcub43orD9Dr+Z
-	 M3CLe3EdfAS+Q==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Souradeep Chowdhury <quic_schowdhu@quicinc.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yaGh2yTw
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38692f62b22so4474435eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 19:04:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796267052; x=1796871852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XfbIEs6/L+c1NgzUwudamUyTxqMBDTStpvtaU6UBkYI=;
+        b=yaGh2yTwVrnFGB757HSwOQDPqQohazpt0OFT8W+w930lHn1ajDJa7iseg/PLFWS12j
+         q1R3CIVEHplxqzhg9LQDb70dqf12oQ7PHP/3jcQ267fDK1GxaQHaJhtGtr6SnK/+0OUp
+         Y+QM63w472Et2rTlLcEkuknSdhK8Ig7/AK9Rs//oMHvtczwT/LAbT/Wg7Nat5FHs8viP
+         Xg9g68aFIgQARYehdUfbzw1dLJU1DjIOE/oP0IWT15D2NatvLrgdMZ+DiBvEdvbOYo18
+         FVGZsXYn01H35Tknne5Lvjd4r0ewRE91kUr+ZI6fUd2Sqexb2WZUA7YO8fUNpD1q0vUf
+         IHlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796267052; x=1796871852;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XfbIEs6/L+c1NgzUwudamUyTxqMBDTStpvtaU6UBkYI=;
+        b=S+AD/N0T6PvOiiWoJNRfg1o/Tie5oZ+KZfdKcQloAK9vLBQm+lQINpXWiDlFutVAXG
+         v15FNyJCZ+T+G3PNIB7/iRYlZuu20pESOkG6CVNsvSq4Ew4V63HJpjVG4U1cD5IH4QJu
+         XlwIP2PWiGzKIKwn9AcgeRpuHl3DWNtQk2JsDc5SmVkRbW8BWthjPfd0SGLUROG8veaL
+         Mr9PFhtbTgqkeTtpZvcIPwwn0Ys9BGRCadaSZPomQ4jSUflR/w3Yezg23qm+ZHtlYbHK
+         FdNdq7sBm1VbVCko0Jta6aMh2Q/CCjzuZ6T7oWHELLWg7ILJ6ONRFEQQlrUDlJ5LvGyG
+         mkig==
+X-Forwarded-Encrypted: i=1; AL+hErHBkWVEPJRhSDGkWZLM1uzdXCbkaLr1V0m1wTxFwu7fX6EsrKTETaRuSKCtI87QscH/BKP3FO86uo/6vXo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fli2Q3Dt8uOM7wM5j8TxRFr6wlEAf2hcgwiFigwMvJllSm4or
+	HFNdRU9fOSZvbvn6+geItK++tM2P9tikI/c9k+DLgFpx9tY/exHL8DCx
+X-Gm-Gg: AZFdTZc6Ev5i5RtLQwi10sv/nyHnJalCVVzL3tKlWrLtEI5N+Gwm+bUMZj15NZNcfrp
+	qg/mXVrAwOuwIsAq4O3LGLdklEkqwABS1y4rFVuanjwdXN5dR4Rg/A1Wb5bxHdytwomXTwV0aTf
+	n6ja2/KPX1061ieEqWMjv4y3v/jYYsl2NjRMt2r4uASrRsXyJlvdCPOeTsPFpbHEo7r7qLCyXBQ
+	9wwN8HoVtbjciwbJQJeGudrsdi7AqmgB6wZD3gw21pL/rrs+ioiCHWTrOHrTmLFVlmIvYcexlMh
+	W3jYmwoL3t+GGX0GEivDvBB1wqR4Bi3rDB1cLl5N4s1zV8m6bjYZc+Lu4Bf2lbK2GyBub1RV+Id
+	zFS3fb0ZB1XNmtT59ZOKiQTxK5ay3tMWAKiTl/B/J5L3cFHlBcjVtIGvZthnO4TT8CMQY2WQvMu
+	TGMOTcs92OgeqwyxdOX0DTcAmiNAh8Pdq+HKTCHEyw4/yhtDCDk2BoYfIwL1269+Pv0N/IQJxQ9
+	kb+suiARwickMgwDEk7pfsPVO5+CYGV4BM+/2PxW/RUenN0x/l/eh44h7dKmGQixgPve3ENv4RQ
+	17YiTYVnJxlxwTk7Twlt2OXkqxoCS8ciXqzA5yiBh3DurX74SLKIy08=
+X-Received: by 2002:a05:7301:d805:b0:387:4455:b38f with SMTP id 5a478bee46e88-3874455b9b8mr424602eec.32.1796267051577;
+        Wed, 02 Dec 2026 19:04:11 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c090:400::5:6099])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm108654618eec.19.2026.12.02.19.04.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 19:04:11 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/3] arm64: dts: qcom: QCM2290: add the Embedded USB Debugger
-Date: Wed,  2 Dec 2026 21:03:39 -0600
-Message-ID: <179626702999.392760.18161245480404818587.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
-References: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+Date: Thu,  3 Dec 2026 03:03:08 +0000
+Message-ID: <20261203030308.17770-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203024338.13729-2-pmazzini@gmail.com>
+References: <20261203024338.13729-1-pmazzini@gmail.com> <20261203024338.13729-2-pmazzini@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,28 +106,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
+As Sashiko pointed out, this is missing:
 
-On Tue, 24 Nov 2026 18:48:50 +0100, Igor Opaniuk wrote:
-> Describe the Embedded USB Debugger of the QCM2290 and enable it on the
-> Arduino UNO Q.
-> 
-> These are patches 2/5, 4/5 and 5/5 of the v2 EUD series: the binding
-> (the "qcom,qcm2290-eud" compatible and the "qcom,tcsr-reg" property) and
-> the DTS, split from the USB driver patches as Krzysztof asked. The
-> driver change that writes the register named by "qcom,tcsr-reg" is in
-> the series "usb: misc: qcom_eud: add the QCM2290 Embedded USB
-> Debugger", v3 [1].
-> 
-> [...]
+Fixes: f5e2cd34b12f ("pinctrl: sunxi: allow reading mux values from DT")
+Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
 
-Applied, thanks!
-
-[1/3] dt-bindings: soc: qcom: eud: add the QCM2290 EUD
-      commit: b990e0cc9a29dae523d903199ffb09d6bbbde409
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Thanks,
+Pablo
