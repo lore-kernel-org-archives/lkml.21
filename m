@@ -1,57 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308223;
-	b=zbrX8l1XQQZTB/JwecFlHTeI/+H8BNoSeF1DaoRaG75hKjm2jLzSSnCEPK1uCtj438sl
-	 wHKQ0NQKGfpM74Db8qhgRQBTuGBYossud87U0HOIrYacW0f0Q7UgaDYqgbHzvDIX6++3s
-	 LryGHAdWhf4aNrNN9w3/8X9BTo6/PlgaeXg7gE10HkrBkHeBCTAoDnK7ROznB7QtyEKSg
-	 OAzm2WrIUNL2AMNK+ZL/X4aiG4I7jclZd21JoBBP9aCJomZ2MAnO507QDlarewptkvuvt
-	 JgflW/NqJCND6z6oLReOhWMOAKmv6JVXAh5JERn303wDdtBCXTVDHMJtV9z/zI6orXQ==
+	t=1796308243;
+	b=VU81OKjRyEWpwL1hJ4kWpzsOb4YfK01cX1FpZD0oUSD1meI8RdGKtjSOUs9Zd3nbOqNu
+	 q+TcZGaF25ROlQEHQfswxu8EKJwF3qfWq/e0DCWj5NM8LOaM8JrRymSixN6kmE8TLaHUc
+	 1a0Kf5LclOxC3Wffdu4H0zcJC5cNPPjQodSoZM7b9prQ2JmYuaJGvshORPTZakfc4y99n
+	 zqZrXhP+oHxrSanDQcml5WLWlweit2spsBZ6ys3w4PSwDCH+kWf8LaWhamX6YcD6WUyzB
+	 5St9fC59jUzG/qCnB4Actqwj9LZ9OC60IoAsNm7UZfciKk21xKwjVEdUXWVUxjk7itQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308243;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UEiIB/peTTO7/Do4ZWE4RcjxsNZlT/4KtfteB3blR3s=;
-	b=pGVNgIhZxYJbTV58ERENJX4NX2FcKcJJoUExFBoCBP5uZBq+4aqfratKUd8o5319DzW/
-	 YQy7Lms2niTna+0AWjM+3XPLhzWNYFy+t4crm6jvcUjhuPtsxIgtfbxZJFRaXY9BY7Ilw
-	 VLeB6AC+NeSKSohOKdrDc6QkOWcpEpz2bcFE8p34PFYWCxxhD52eqyUUoFmb1mqyuQ2eK
-	 FdbbPLPfv596idVPArQlbMePw6+fJmE4sypwFiDhSWWVrtxZrvwv/PXdbz9gdImWlIU3f
-	 IiXb0BcNIallZ+MPuOcLPPdweFjGfr7V+C3bTIFaYfAqD9t2SvMgxQqKBqcxnAxzmhw==
+	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
+	b=LKjWbA3t3kcjVhB0uMaoPlAceKQfEV2sKQDDKIklcP3w9INEzVEVsyOi9dwm7ybosVwG
+	 6YknPi98i7JrARQbR6Sxb70wpAlesX927H5n5WoiLWaKktTWLenygpIyDPtqsgVL/K1SQ
+	 /igqUWI41h6UV7NDcWg/iHScBJq6AnQFDPMnZUE1KsbHavOI8l6OX/ubDmD9Bnj4IgHFf
+	 ZnSnLphBPc6r7HFudL4mHJ8oo8m2pr1dHqaAoH/9QNpYg0dQ/VT+X/EuXhuNYfbtuiwhQ
+	 jZM5dI9nMcx/VyduKuaZjPWA8NgrB0RNlODl3DKxJOobAcUcyw0QG47gT78aO3z49cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nMneKxS/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 10752606A322;
-	Thu,  3 Dec 2026 14:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F86606A322;
+	Thu,  3 Dec 2026 14:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMneKxS/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 147501F00899;
-	Thu,  3 Dec 2026 14:30:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6621F00893;
+	Thu,  3 Dec 2026 14:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308222;
-	bh=UEiIB/peTTO7/Do4ZWE4RcjxsNZlT/4KtfteB3blR3s=;
+	s=k20260515; t=1796308243;
+	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nMneKxS/NHITT1ZQ444QzXZZbHMrgRNmlwlYjoZlv00T8wLJc0z826HFQ5y68cTXs
-	 t3GNPYZncicgomqiPbGRUuIvma3jx9dBTsDR3PmmePt22JpBFjAsibCwR4RlHUR45l
-	 gdJSbog9dMshwVHA+z2lc4mA9iGSEmBYUV8bVdcM+R9GRDGckChNktooG2LnotEJZ0
-	 VRUC0LefyMG1mSBSXa84T9sWBnpPl/3LIh/w3smKlSMbqwdpr4NWgDXaE0wUXoyNoS
-	 gDx/Hs3KvD2elY4VX9ebeizCLrxDgXFMYvwfwv8d5GtYa/p8275zCd75pjPQjExCd9
-	 LZTgpIMXnw/tA==
-Date: Thu, 3 Dec 2026 15:30:19 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Yadu M G <yadu.mg@oss.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: qcom: Add Seca TLMM
-Message-ID: <4cmn6d5bm7wvt3nbscglhg43rcrxtnruvi5vijr6rgjyxj66we@y3t4y3sau2aa>
-References: <cover.1796221003.git.yadu.mg@oss.qualcomm.com>
- <c4cf2f1fa386fb5ad4d58ecd87882579b336ecff.1796221003.git.yadu.mg@oss.qualcomm.com>
- <179630512823.127483.10079849929146939787.b4-reply@b4>
+	b=NiQrur7ThAApmq+vySzZX3s2Wlc0jaSeT27ToY8sug1nS4bx0ihy9294bkFkEPkgy
+	 CmrqlhFwFmcvBb64eFrUGIXvUCZSnHzytf23FwPUFYDWsoJetzVQBT9r485+hVuKtl
+	 8Saay1kuPhlNfbVag0tgF0q2LigX96NVq5f9HTtenvrGPgkBXb3cwyZ2oH+C25TiYu
+	 JVYdPgBhjKvXY1jqe8BWwdpfFfD2q2oFn0xU/aVAmQZ2lai3qoer4M6j7pHWnL1cze
+	 Cc1EkyZG9nxtPAwma1ACbPeen8crbEiiVEsDJD86EWPpF1t4LxLHkgNMR1wxNxIaSq
+	 aPrepM1P2DhDw==
+Date: Thu, 3 Dec 2026 16:30:28 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <axF9BESVLl_aMnLm@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +85,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179630512823.127483.10079849929146939787.b4-reply@b4>
+In-Reply-To: <20261203104925.77590A0b-hca@linux.ibm.com>
 
-On Thu, Dec 03, 2026 at 02:38:48PM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-02 19:46 +0530, Yadu M G wrote:
-> > Add device tree bindings for TLMM pin controller found in Qualcomm
-> > Seca SoC.
+On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> > inittext section writable").
 > > 
-> > Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> > Remove it.
+> > 
+> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 > > ---
-> >  .../bindings/pinctrl/qcom,seca-tlmm.yaml      | 135 ++++++++++++++++++
-> >  1 file changed, 135 insertions(+)
-> >  create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
-> > 
-> > diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
-> > new file mode 100644
-> > index 000000000000..be683e31332b
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
-> > @@ -0,0 +1,135 @@
-> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/pinctrl/qcom,seca-tlmm.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: Qualcomm Technologies, Inc. Seca TLMM block
-> > +
-> > +maintainers:
-> > +  - Yadu M G <yadu.mg@oss.qualcomm.com>
-> > +
-> > +description:
-> > +  Top Level Mode Multiplexer pin controller in Qualcomm Seca SoC.
-> > +
-> > +allOf:
-> > +  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
-> > +
-> > +properties:
-> > +  compatible:
-> > +    const: qcom,seca-tlmm
+> >  arch/s390/include/asm/set_memory.h | 1 -
+> >  1 file changed, 1 deletion(-)
 > 
-> I am even more confused now... I understood that other teams are working
-> on seca while you are working on secaau, but this above is seca.
->
+> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+> set_memory_rwnx().
+> 
+> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+> architectures). Collapsing calls doesn't seem to be the worst idea.
 
-Hi Krzysztof,
+I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+added on x86 and maybe others as well.
 
-I'm in touch with Yadu, we'll drop the secaau name and switch to using
-'seca' exclusively.
+Since the rework is going to be slow, I can take it from here and post
+a more general patch that updates other architectures too.
+ 
+> Something like the below maybe?
+> 
+> diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+> index b453dd2d6a8e..580d81324e82 100644
+> --- a/arch/s390/include/asm/set_memory.h
+> +++ b/arch/s390/include/asm/set_memory.h
+> @@ -23,6 +23,7 @@ enum {
+>  int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
+>  
+>  #define set_memory_rox set_memory_rox
+> +#define set_memory_rwnx set_memory_rwnx
+>  
+>  /*
+>   * Generate two variants of each set_memory() function:
+> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+> index 27c32fbabfec..0bbdb63a406d 100644
+> --- a/include/linux/set_memory.h
+> +++ b/include/linux/set_memory.h
+> @@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+>  }
+>  #endif
+>  
+> +#ifndef set_memory_rwnx
+> +/**
+> + * set_memory_rwnx - make a kernel mapping writable and non-executable
+> + * @addr: page aligned start of the kernel virtual address range
+> + * @numpages: number of pages in the range
+> + *
+> + * The mapping is made non-executable before it is made writable so that it is
+> + * never writable and executable at the same time. A failure may leave the range
+> + * non-executable but not writable.
 
-Sorry for the noise.
+Heh, it is never writable and executable at the same time indeed, but a
+failure in the middle of set_memory_nx() just leaves the old permissions :/
 
-Thanks,
-Bartosz
+> + *
+> + * Flushes the TLB for the range.
+> + *
+> + * Return: 0 on success, negative error code on failure.
+> + */
+> +static inline int set_memory_rwnx(unsigned long addr, int numpages)
+> +{
+> +	int ret = set_memory_nx(addr, numpages);
+> +
+> +	if (ret)
+> +		return ret;
+> +	return set_memory_rw(addr, numpages);
+> +}
+> +#endif
+> +
+>  #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+>  /**
+>   * set_direct_map_invalid_noflush - remove pages from the direct map
+> diff --git a/mm/execmem.c b/mm/execmem.c
+> index 349cadd87486..16d795097878 100644
+> --- a/mm/execmem.c
+> +++ b/mm/execmem.c
+> @@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+>  {
+>  	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+>  	unsigned long addr = (unsigned long)ptr;
+> -	int ret;
+>  
+> -	ret = set_memory_nx(addr, nr);
+> -	if (ret)
+> -		return ret;
+> -
+> -	return set_memory_rw(addr, nr);
+> +	return set_memory_rwnx(addr, nr);
+
+And this is lovely :)
+
+>  }
+>  
+>  int execmem_restore_rox(void *ptr, size_t size)
+
+-- 
+Sincerely yours,
+Mike.
