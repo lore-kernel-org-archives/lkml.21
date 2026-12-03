@@ -1,62 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285658;
-	b=s0QLVdhzFYE+YysUJ6Gcr11iUJDD5lAn8WCO4fS2YH5xgQEzPtEzbAXws6q8P3rgRCNh
-	 uWmfFrau/zC3Rq5x89k9yIYzkyaqoOFSuS0sXDju9lU4GX6skrWDNaVHt/t5HR01pbysP
-	 7HtTxUKl06chZqojjxFOdGOcuzKmfxQAEnXo8tT6z7MR+UcBwuTOsqJntFWUgve7qPgxK
-	 repQgzWMTFPO3hV3Y1VyIuNjs0nO7XUbCquuxiIxBZ1qWJ3lnEt8QMvYwrxruwMaikihW
-	 RkDyNDEF0pXD15A/kQz+fD92koBlx5DJrZryG6Onl0WNweJDDAZ6r3VTeTokfJocfWw==
+	t=1796285729;
+	b=kCfs3Dh2IYGdI8vjP+BtjSda/5Yl8LTW6KbWQ8aPyNjq+MlOD1jM4GY9JV9jA61QQCSd
+	 8y09wR8c2Hlrvsj+CQyLtkdxKZ/t+ksszbzDQBEwp9ek9RrGjVttiubcfvtelbcLvBrWw
+	 5aLlc/wAmoWHEDDh+TNE7rJR4SlUmI7XO6K5vN1q5Ap1dMBtPk16gvsOHMfWtKC1BHIaI
+	 czt6EiGm8Xuv5HWZhyclD8+G9S1/imlJGe6z9cDHtsgez66Iy4o5gk+lO4A/SjhlMKI66
+	 G6HJzi0z3btl+1y2KO00DDDkRI3hSiVjA6C0FhDOUBNaiiAFwI3JL359s8Rn4+BVFQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285729;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5/Gpmt2cSPgM0lcha6qw7gHyZ+uMWAUaAesgD2i1PaE=;
-	b=p0Zgrev9i2uwUg8qAHphVVbTibP0fxsDliSQQyRsz9D4pFh+JyKBjnP6efPKVME9DB1I
-	 9sFzCjPcwENZpMuHIZWNJ3MK0ZbdazZshgkQiAz1WqIEavn/VE7JVxrhOuinUSmZoTGRS
-	 x0Fm1e0Ib6IdwNRE9MKWSYcHnt71LEQKUbt8D/dxgTsyfkuFgu7C6wkupK7L6IoyVukQq
-	 c++nlXl2YrbzIJJjoTh8e7o8RQBnyB928uYR9lb0w4E7MDNgTv5PPp+Er+xKyXCuNco4w
-	 5nrn61kG3Sg96Ryz6Hb6caJR6gNhdebCo0wqTXoaKkIcK6GHBQI2DE9nhpHcEcrqbcw==
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=7uvrHt2o+UAeE6t71wy29YGdWXR0dfVdY44naa5vjn4=;
+	b=a64aYRTmD95KKT1Cr9zPcKE4haBTyPlPyXPusbHaW93AIij/H78VDLHTFAEvM9NZ+Edu
+	 Vfeu5cp6LWRI+p9bcw696xgY9vllhXwrjArQu28BQEIipF674U1whmiZk03jNFyzFnNzI
+	 8Yp2F67ijRib9kVHJF9OkjwXAS0HmVFTf2I91U3qfUZna1rKW9a7Z7uIXrk80rU1O1FCr
+	 OATR8jcmMYN2wH2h9+eiGKiDegGtI/443tSjSFLSABAUgxTOn/7YD/c5yTxrw0B6mDUn1
+	 ZJcba3WNwN2lrxFw2/KvxSTcHaZpLvI7YRbApt059GfLOxi7XAdJvcmSln+a935mgHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=datenfreihafen.org;
-	spf=pass smtp.mailfrom=datenfreihafen.org;
-	arc=none smtp.remote-ip=78.47.171.185
-Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=QSIAfVX0;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498D606A322;
-	Thu,  3 Dec 2026 08:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4498D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
-Received: from work.datenfreihafen.local (unknown [46.253.254.165])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84299606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84299606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=QSIAfVX0
+Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: stefan@sostec.de)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id 2070FC07F4;
-	Thu,  3 Dec 2026 09:14:15 +0100 (CET)
-From: Stefan Schmidt <stefan@datenfreihafen.org>
-To: alex.aring@gmail.com,
-	miquel.raynal@bootlin.com,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>
-Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH wpan] ieee802154: atusb: complete each transmitted frame only once
-Date: Thu,  3 Dec 2026 09:14:10 +0100
-Message-ID: <179628563627.233542.12025786720116701404.b4-ty@datenfreihafen.org>
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Thu,  3 Dec 2026 09:15:18 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: gregkh@linuxfoundation.org,
+	bigeasy@linutronix.de,
+	nab@linux-iscsi.org
+Cc: Slawomir Stepien <sst@poczta.fm>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] usb: gadget: remove legacy g_target and its f_tcm hooks
+Date: Thu,  3 Dec 2026 09:15:02 +0100
+Message-ID: <20261203081505.1336691-1-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
-References: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,31 +57,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1796285720; bh=7uvrHt2o+UAeE6t71wy29YGdWXR0dfVdY44naa5vjn4=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=QSIAfVX0xrBcDVCg0Hx02u3jcB86IAp7+cMBf5VSfoGfj11/sl9BxC4l7cjVVC+Ij
+	 R+NfhmicPBFr5a4/rvIMg/zTrc9vxyDrB72OGAftbzzqAsblNzzwNO/sNw9g4lblJt
+	 Qt/1/QZwPBJ+B5VjYi6YEP+XWixQMuKnRZ9xb69Y=
 
-Hello Joas Antonio dos Santos.
+This series removes the legacy g_target gadget driver (tcm_usb_gadget)
+and the f_tcm code that existed only to support it, as discussed on v1
+of the f_tcm TPG fixes:
 
-On Tue, 10 Nov 2026 09:03:25 +0000, Joas Antonio dos Santos wrote:
-> atusb_xmit() stores the frame being transmitted in atusb->tx_skb and
-> atusb_tx_done() hands it to ieee802154_xmit_complete() or
-> ieee802154_xmit_error(), both of which free it.  tx_skb is never
-> cleared, and atusb_in_good() calls atusb_tx_done() for every one or two
-> byte bulk-in transfer it receives from the device.
-> 
-> A device that sends a second tx completion report after a transmit
-> therefore makes the driver free the same skb again, and drop
-> phy->ongoing_txs once more.  A report sent before the first transmit
-> calls the completion helpers with a NULL skb, which frees nothing but
-> still drops phy->ongoing_txs.  The stale pointer is also left behind when
-> usb_submit_urb() fails in atusb_xmit() and mac802154 frees the skb.
-> 
-> [...]
+  https://lore.kernel.org/all/2026112324-trailside-hanky-1986@gregkh/
 
-Applied to wpan/wpan.git, thanks!
+g_target is the only user of the dependent-module handling in f_tcm,
+which pins the module with try_module_get()/module_put() while a TPG
+exists, and of the tcm_register_callback/tcm_unregister_callback hooks.
+The same gadget can be built with the configfs TCM function, which has
+been available since v4.5. Patch 1 shows the equivalent configfs setup.
+No defconfig enables CONFIG_USB_GADGET_TARGET.
 
-[1/1] ieee802154: atusb: complete each transmitted frame only once
-      https://git.kernel.org/wpan/wpan/c/bc10f5da3e77
+1. Remove the g_target driver.
+2. Drop the dependent-module support (has_dep, dependent,
+   try_module_get()/module_put()).
+3. Call usbg_attach()/usbg_detach() directly instead of through the
+   callbacks, and remove them from struct f_tcm_opts.
 
-regards,
-Stefan Schmidt
+This applies on top of the f_tcm TPG lifetime fixes (v2), which have not
+been merged yet:
+
+  https://lore.kernel.org/all/20261123142513.204652-1-sst@poczta.fm/
+
+The base-commit and prerequisite-patch-id lines below identify that v2
+series. The two series together apply cleanly to usb-next.
+
+Tested on top of v2 with dummy_hcd, KASAN and lockdep:
+- link the function before the TPG exists;
+- rmdir of an enabled, bound TPG;
+- recreate the TPG and rebind;
+- rmdir of functions/tcm.0 while a TPG exists (-EBUSY).
+No new warnings.
+
+AI assistance: these patches, the changelogs and this cover letter were
+written with Claude (claude-opus-5-5), which also ran the tests above.
+
+Slawomir Stepien (3):
+  usb: gadget: legacy: remove the tcm_usb_gadget (g_target) driver
+  usb: gadget: f_tcm: drop dependent-module support
+  usb: gadget: f_tcm: call attach/detach directly instead of through
+    callbacks
+
+ drivers/usb/gadget/function/f_tcm.c        |  81 +++-------
+ drivers/usb/gadget/function/u_tcm.h        |  20 +--
+ drivers/usb/gadget/legacy/Kconfig          |  12 --
+ drivers/usb/gadget/legacy/Makefile         |   2 -
+ drivers/usb/gadget/legacy/tcm_usb_gadget.c | 173 ---------------------
+ 5 files changed, 22 insertions(+), 266 deletions(-)
+ delete mode 100644 drivers/usb/gadget/legacy/tcm_usb_gadget.c
+
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+prerequisite-patch-id: 19bf9bc67cbbdcbaa7414733bb961f376fe0e847
+prerequisite-patch-id: 7f7d6361238d694c8229831d2e123e38d56c6f29
+prerequisite-patch-id: 607e018c2241a10807fcc29ac4152bce400f2170
+-- 
+2.56.1
+
