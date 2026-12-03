@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303191;
-	b=g2Kj8VYIM+1/98nlV5rl+grZ1BIqV0/9ohzI4qADkO3L2ks9TXR38Ku6NpHMkC9DhuUR
-	 jOHg6O+BlHulTAYZFCOxTEbDAHjPg/9lBt15qDcvUJu0zS364B4EHPaXSJaavoxfREA16
-	 OSdxrU/7T0yXISwPUoYIO5zZMNdGTgYEAbvES180Rxykp+0oJgi917HdVcg4KvRRlgocR
-	 doHvuI/OHbY/WlhGlXIfIDrmpa4Xe6gHcivpwvpvLZyaNECpXstYRqyVib0bDnTF9nOdI
-	 mzcTH7wg8/u32lsrqGKf3LU5f8DmhMZ8bM0jq+DPSSoxY4aO0PEtr4zDO5PB13nugkQ==
+	t=1796303228;
+	b=xWLZqz3YIQnjEKKkcV7BQ9noPUexgTmVT9DwDA9gK3qBDIufgiw0FI0Yhtw9325kK6Y7
+	 171WkXvpHlwbjUbKKTfz5Nbxq7mjTsaZ/bxxerHh4czOO03+O9YmuyK0laKa8gyTwTjHW
+	 icaNYW8CBjgKxFSZNlNnjTf4L9nzttNe9z0CYFLX33Ubz5Bj4wBKC67D6AB+6Fwo6iJKW
+	 dzeI3sOMcxCoTHKnSPnlSvVPBqZXfTiqVacQZK74e4VFxrNmtJf68I8sEhvMA4GToApv/
+	 F/lXVbUr9MP0CFlGvrWqCg/PVeMQ0EmV5CJNf5273ogJRz1C011jrJ53i1zVJV3gvjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jv4iCIweandI1njn3JGI3vasYkgXIWi/dd/j2sc0Ug0=;
-	b=l+kFLbY17Ys4D8o5Avoy1EW30ZRR4mK0bC2OHwIBGYUnoABFoW+JSzr3bU5tWUqU+mSz
-	 ssSV3DveuBH/4ySlut+sLcypJ9pKkqiteuKXaw9DJCb4iTnVmDr7qwhXtCSyRz2jOVbUL
-	 8bnkLHRSgYNXgznfqcbE7MfwCXEBrlKW7hkiaW2iuEhppCUN1ppfmj9Pz5gJENjVyfrKJ
-	 XpPeKOkbuolJu1LeGz7AMmZa11bWTQ5M2Cyi1s6G30InP7PGSCJwXlOgUH1jof9LAcZSB
-	 oh9/VRyg9E6cIC86fZVBNw5t1rc0BBxhAh4ELXog4Zh4oiUDOs+GRnEd3WiaAkRT1Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303228;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PD3mcLVzklJJ23T/IButp5bNIl2U63oWmtcToQENXD0=;
+	b=2a2tNn4NHNaPduC9IMHEAr91vKcijtU7vPIUsBzmlyuzFDXy6wuc/t7zxpnS+tUyZBFf
+	 ZRye6BnH6A5lla5CEF+c7Uhu5AuD1ZTmtOoFdukiFiPa+p24XeJePX1YXkaB/0MaAWDKA
+	 O02Vwu1tt63Cwxfzj8F+l4q4K1iMgZ/hYP9/w8r9swpoBelIUZMRtVqm0ZYGHiRlprk6M
+	 OIl/ZswDzW+xDXURXURxzV7pPYBGzxP1mYoGkF4lyDoFH3YreMxnNp2hTwavZ7fE/NxCb
+	 n6FLqJepOJQO+k1CrK7AjqEuvh+OT+WJO5i9zZkvI2Rhv/1c2pY1Q17CfTkYum60YTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8Qh839F;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="IM/3FWVh";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YEJzkPna;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D10606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:06:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D10606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876FE606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876FE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8Qh839F
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso8679729a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:06:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IM/3FWVh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YEJzkPna
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3BrBXR3390660
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 13:07:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	PD3mcLVzklJJ23T/IButp5bNIl2U63oWmtcToQENXD0=; b=IM/3FWVhVyiSNRlv
+	VfSQGDrlrvtoo3NPDvZI0PwfvQpg1tHnIgd48XpMXRooqxiBhOH8X2PWnMKYGVWm
+	5F/G+qYY2Au3VfLvQ4VPM3kjtMCYLnLAEmyVTWo7C5tsMb4uWT/XPqjMOzIB+blx
+	sTlQW9yI2jARtxx6h/BZt84f4SwXVHjTDkjO8E2ZdBwv4MIWeFUm7Cfa5M+2/+2z
+	xx7VH6nJznUTWmqXw7EakJK7HU2vm/yJPv5u0AASLqB25SB/r0W5eoQURrmDBMRJ
+	767Qj2x5daoecG4YLwrZA6DrsheS8BgZs6Z6XIAuVxN3AM3qwJV/GJxITw1oud6R
+	gRjOyQ==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb7xq08g1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:07:06 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5ecba171914so780408e0c.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:07:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796303190; x=1796907990; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jv4iCIweandI1njn3JGI3vasYkgXIWi/dd/j2sc0Ug0=;
-        b=a8Qh839F1IrgVlkPQuyW7LNfv0SR+qNgD4Ts53tSLD6qG3B7KjIfuSgA5Aa6K1OBOr
-         Bse7TqILCg/GYOqPUcg6O4Kjdk90CruLpJYS5Ow4DIwvPoju9NW8zztCQ0898RNEm0GE
-         OyvGOOw+r46Dwe7RqHvYZ0lYWT6N+XtRkXVbM5UWliINluBPSmf22Hqkh+wJ4Aqb6PgL
-         LPrIOpRMoXRJnfJW+59/GvnYMwneFWuYyi7diHy3XGraXpSDdBKttqoRCTi1VZMBZRb7
-         6s3e1Hn86WWREMrt/khJUJBiiTqfFe86QzYI5A4K68moAi25+Vdo7Q1naaZBtVVhUh1Z
-         ADpQ==
+        d=oss.qualcomm.com; s=google; t=1796303226; x=1796908026; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PD3mcLVzklJJ23T/IButp5bNIl2U63oWmtcToQENXD0=;
+        b=YEJzkPnawCusXlj83XYRCHXJ2drxYKGgH/NjL4IZtW7tTUc73W1Rzk9KcR3zV49NbH
+         vwFN4njY0cMhy1CuuVEkVmL/h/C5oLVOJLio45zZi0YEusF97sgz2dM+Qn+b3pwjlnUq
+         x3TmBruWTlAy4ldeipSsLwvL153HhvJcZ/Z8SS5mY4wd5d5AQsoB+Kld/1Ksp4WjR7ZF
+         yBypKp3w0fmdnjlD9eNDuaDSG3PxMHmmMfMAze4akytujyDwm5F6FmojEjdLfWu21/XX
+         Ht2pLvzZi8c6qjgObQjIlQTgiUz6oaertWrTotBzUry/ypDhddRY/nb95px09p22t+1o
+         E65A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796303190; x=1796907990;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jv4iCIweandI1njn3JGI3vasYkgXIWi/dd/j2sc0Ug0=;
-        b=E2l+MGHM/qs8gHygjeFSvpj8rBJN8UA3uWvWN1YOLU0HuKJ4m5+hb7btNFqrFd4IPm
-         bQFEm945/gRdZZm2N5pNe1PbqPM+JQmCRV/7a5MbmDd0Phb2C4upD/385WObOYE7hCPE
-         4mwWB8y3Qm+ePxU581pa5LjWr+qMUy9iBvxbv05uXpQcljqA1jJ+bE9yViGZdRJCyb/8
-         FYfQAVVGImExFlQorUBtVe3JTjD/brarixX1Q29S1XsndDOMSGaYKN/uC/X3wY8+96bD
-         by/quLOlaG/bXwT+yonB1XVAEv5BmkQgXCXoD29ENNTjlK6QGCXS93Abcg8WdRY2WLGH
-         gJRA==
-X-Forwarded-Encrypted: i=1; AL+hErHwwqNyluCMbQyXo0tRaQtQlhqsn2ZUCOH+9xnMHb2FAyP6pMDMHh98oZVwYHkV0WImlCdy536bf2/lnHA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FJpoCN9pmuGIvxbjmkVjACvK+eCp6PqGmmysokSSQaQS+CM5P
-	6yto64iJYee8PMGgYqmL9i0mSZLarP25pD/Ha0XMTY+mHbOw1UyJ3Qof
-X-Gm-Gg: AZFdTZcK/Ry1GULMvDxM0SZLLHgzXbSsf8ru6lWDv0a4APM0ZY3yC321U/w/sIKYFxC
-	VkMvHTVTxHrhvS9YcaArSNIUUHggKN4LeZ1pMW8F1ieB2MO+7/NrMTraJT+9iaXAFn7HIXEXnGm
-	uY2QaYlUccR2LDYQqyAg/pHqCVI91BvokXnxfuAkDe7x4TCGQ+QSo+IgRGxx4sEWACpUuk2KnWY
-	gtxqESvAMFluk/0O8YIN1NfWPhm6ox83gVseqHMOqi4FPf4Bo/0r+jctihnRm3hmyFGjE691Hlv
-	jiMd7Ewwnh0CIVghkY1HITLY7mgfjKKWoXfDRlRH3vG0NOExTCorv1meNE+LmTrV9a0j6p2unCj
-	9sU5G4WhzLPzlQnfTpDAFtkmxiok7DPJlR6zoiTcZz4WztCNkE5n5TNQk797Za+q+k3V+oqhn9s
-	Ywhz76JGp2k7GbSzrpVh4FUC4UZAV2skDkKkiyXz+tKmC0FVXunbVkafLA+Cd82+XiRnXeS7TWP
-	eguXFJRFqUxJS5S2FkDETtzAFUfaEnkP2dN6Xc2morPw3CSSJ7CdcvhRugDtxOuHqNgy1EzuuwW
-	ML5LJeMr1JxFc63JAreQQtijqA==
-X-Received: by 2002:a17:90b:2f4e:b0:3b5:4ce7:33de with SMTP id 98e67ed59e1d1-3b54ce73715mr19516911a91.64.1796303190356;
-        Thu, 03 Dec 2026 05:06:30 -0800 (PST)
-Received: from localhost.localdomain ([2404:c140:2100:6::1b:9648])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d028a54sm22209945a12.18.2026.12.03.05.06.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 05:06:30 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: tytso@mit.edu,
-	adilger.kernel@dilger.ca
-Cc: jack@suse.cz,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	hughd@google.com,
-	david@fromorbit.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] ext4: punch hole beyond i_size
-Date: Thu,  3 Dec 2026 21:06:08 +0800
-Message-ID: <20261203130608.64892-3-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203130608.64892-1-dingf3ng@gmail.com>
-References: <20261203130608.64892-1-dingf3ng@gmail.com>
+        d=1e100.net; s=20260707; t=1796303226; x=1796908026;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PD3mcLVzklJJ23T/IButp5bNIl2U63oWmtcToQENXD0=;
+        b=DNA7cwR8LgdR0LeB5Wayua0pC0SjIPplLlIA+I2DhjxuZMf3m9An5xVOZ1VC/3oV/3
+         pSyuSCtNEb7dG4cZNIb6G+utce9nTJIQ6Za3LyMJAi6bSUUS8IhqJYPrFFztKiWXghRW
+         ZODmoTdBfYwkBXMZuIIcK1ip9qiTGbEhYBq8K5ffpjambyuRY6suwGZluW7cfTW/jNtS
+         m+RRPfAs2/Wnk+BPkVIhUYiod8p9mSV798rIk/j+BlnXDS5K/Z+5YAoNe5ufRoFvmbyR
+         dMDuZoEUKBpoAiwEdgvpGxkcLxYdwqbl4cSbVIWFGMZiJFcn1sBSwElaZ7OsDuRZdGXg
+         c0pg==
+X-Forwarded-Encrypted: i=1; AL+hErG0MA9l7sAJ4XYQPnmqmlzcBtoEPkIfjz1a3i5SSrZYcbGFIsS2xWD/3yD6fPl4cOJ5bVvtKVPaGKO95VI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oWfQWHjGjNfo6HJTD1uao7HoXhcABaIeJVm7v1Lpqano8QuNI
+	Jd4ds/neUpVEQCG++3TWPNUWZtpuIWhixckHqlGQ6TxEH+wVb/Gvoas2kiaj0WJ6VjGDDq2jYvs
+	GRuHLRUTwkHXQydoYL5wFfSgoQUc6vrr78HH2oRMXNrKitHWRsyX98N2OKXXYdw6YfRY=
+X-Gm-Gg: AZFdTZedszm1scobtwHEFt941aC6QQJwKcCxHTiuipBifYp9doYAEKrou+Bytm4LeUD
+	iSPbWmEBmTE5GETwkJ+W57paSRtAV2ldzOsVfoXQ7VapLwiR5iQHCLwnTGOLFt9JuOojdznkINl
+	3sSU1QzoAvGmR9wr4GIf3AEqNe132oyxbW8stPpEO+4aa1mGuNVFEKGfFpeHvuhqFfm6hHVxj/K
+	7sROQJHvPDEcneBt3KG1oSdDHY5H52qJ0blxekNDc0qVYYhtExfi/zmS0lUfZnVDFbG3bgTS3jE
+	chnvXEYXZQj/wzMFLri9rfN9VSJgMWhDSQ//cxzl+vDydlC4KyWWCzcEE48X6q+W+wl1TNOh/aL
+	vGsrOdVgqF9Tyc3WwJPTkx4BPxz1KiWS87mSecIeH6AR330KAOwJEd2VmbmcJJ8c5wQu+eQ==
+X-Received: by 2002:a05:6122:8f87:b0:5ec:afc2:c0f6 with SMTP id 71dfb90a1353d-5f00f51d511mr1132961e0c.2.1796303225721;
+        Thu, 03 Dec 2026 05:07:05 -0800 (PST)
+X-Received: by 2002:a05:6122:8f87:b0:5ec:afc2:c0f6 with SMTP id 71dfb90a1353d-5f00f51d511mr1132885e0c.2.1796303225172;
+        Thu, 03 Dec 2026 05:07:05 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b003eacsm1435772166b.81.2026.12.03.05.07.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 05:07:04 -0800 (PST)
+Message-ID: <e4466c82-a2eb-41b2-9330-0003a4acc677@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 14:07:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,103 +115,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/3] rtc: Add Qualcomm GIO RTC driver
+To: Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: David Collins <david.collins@oss.qualcomm.com>,
+        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org
+References: <20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com>
+ <20261118-gio-framework-rtc-driver-2026-10-12-v3-3-52d78a8f43ee@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261118-gio-framework-rtc-driver-2026-10-12-v3-3-52d78a8f43ee@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX/ovmKWsGlm0k
+ trM/FIgwaiRpVsb612o6NzdG2NnlFhy4m3Ynz2PTgAnnESrppnZ2UJSVXpo1400zsr9aOm0za8U
+ G4/YHDni7fIPTSkGYl6Ct0NqwAF09sQ=
+X-Proofpoint-ORIG-GUID: cFErbYZZhdU-05a3C5eB7Fkvo0D7_zG5
+X-Proofpoint-GUID: cFErbYZZhdU-05a3C5eB7Fkvo0D7_zG5
+X-Authority-Analysis: v=2.4 cv=cMh1IVeN c=1 sm=1 tr=0 ts=6b11697a cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=t16YV_a8hP9FzNboto8A:9 a=QEXdDO2ut3YA:10
+ a=vmgOmaN-Xu0dpDh8OwbV:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX5LSoCd7ZpEBe
+ ZC+qniwVLPQavOWR8n96DhMyScNSa+1FVJuOOktRNpn2yNB/qkx3CWMYc43Jd/Zt4x2SsJZW3el
+ 6jS7fKGUgYyFTKzshrqxb69EZKomw0ygvNW3SSiK30ZYds02U4R9CEaMC7QI3xwvTkWAJgSTnVt
+ 93VtNRStcl5V/op5IO368sjtEoyR1emFXzSzHJNdipfBE3M+FDGMByyeyDmKXtKnd1Tnu+MvuoM
+ 9tqQLZximQEzNdmQtywRlJh9Oykx/S2cSTtlA/zc7QMmCmjn0jaATfCeyujriOExaw3B78LG4Ss
+ xonkkDsnoZqQIPI4AWwIOBw8rVk4IWRAKb5VCCqJBiCyKhZTbOEvIGTvWAK/wcyHgt90JbWHIY6
+ oamFCAwmtF9kjIJjLML3Q5ZKMj46RNOdlunnAv6/dlgpdloiNtBvwUEy+DY3A6SMdHbnZeOVPc/
+ dD5BG+mANJJXopiPs2w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030052
 
-ext4_punch_hole() returns early when the hole starts at or past i_size,
-and otherwise ends it at the block that holds i_size. Blocks that
-fallocate(FALLOC_FL_KEEP_SIZE) allocated past EOF can therefore never be
-punched out; only a truncate frees them. XFS and tmpfs remove them.
-fallocate(2) says that "within the specified range, partial filesystem
-blocks are zeroed, and whole filesystem blocks are removed
-from the file".
+On 11/19/26 7:55 AM, Fenglin Wu wrote:
+> On the Glymur platform, the GIO (General I/O) interface communicates
+> with the SoCCP battery-management firmware and provides a set of TAD
+> (Time-Alarm-Device) registers for reading and writing RTC time. The
+> platform also includes registers for configuring an alarm timer and
+> initiating device boot-up into different power stages, such as:
+> charging only or fully powered-on system, based on the applied power
+> source (AC/DC). However, repurposing this alarm timer has very limited
+> value for an RTC driver because it does not expose an interrupt when
+> the timer expires.
+> 
+> Add an auxiliary RTC driver that corresponds to the auxiliary device
+> created by the GIO driver, "pmic_gio.rtc", which manages the RTC timer
+> by accessing to the TAD real-time register block through the regmap
+> interface exposed by the GIO device.
+> 
+> Tested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com> # Zenbook A16
+> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+> ---
+>  drivers/rtc/Kconfig               |  11 +++
+>  drivers/rtc/Makefile              |   1 +
+>  drivers/rtc/rtc-qcom-gio.c        | 153 ++++++++++++++++++++++++++++++++++++++
+>  drivers/soc/qcom/pmic_glink_gio.c |  14 ++++
+>  4 files changed, 179 insertions(+)
+> 
+> diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+> index 73ec9230edfd..a298f7ae68f9 100644
+> --- a/drivers/rtc/Kconfig
+> +++ b/drivers/rtc/Kconfig
+> @@ -1863,6 +1863,17 @@ config RTC_DRV_PM8XXX
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called rtc-pm8xxx.
+>  
+> +config RTC_DRV_QCOM_GIO
+> +	tristate "Qualcomm GIO RTC driver"
+> +	depends on QCOM_PMIC_GLINK_GIO
 
-A 4096-byte file with 1 MiB allocated by FALLOC_FL_KEEP_SIZE, then
-PUNCH_HOLE|KEEP_SIZE over [4096, 1M), on v7.4-rc5 (x86_64, QEMU):
+LLM suggests we can depend on QCOM_PMIC_GIO instead, which will allow
+compile-testing with less dependencies
 
-   ext4   st_blocks 2048 -> 2048
-   xfs    st_blocks 2048 -> 8
-   tmpfs  st_blocks 2048 -> 8
 
-Hugh Dickins reported this in 2012 [1]. Allison Henderson's fix removed
-the early return [2], and Lukas Czerner carried it in a later series,
-but it was held back: the LSF 2012 discussion concluded to wait for range
-locks rather than take i_mutex for a punch beyond i_size [3]. Today
-ext4_punch_hole() always runs with the inode lock held.
+> +static int rtc_qcom_gio_probe(struct auxiliary_device *adev,
+> +			      const struct auxiliary_device_id *id)
+> +{
+> +	struct device *dev = &adev->dev;
+> +	struct rtc_qcom_gio *rtc;
+> +	int ret;
+> +
+> +	rtc = devm_kzalloc(dev, sizeof(*rtc), GFP_KERNEL);
+> +	if (!rtc)
+> +		return -ENOMEM;
+> +
+> +	rtc->regmap = dev_get_regmap(dev->parent, NULL);
+> +	if (!rtc->regmap)
+> +		return -ENODEV;
+> +
+> +	dev_set_drvdata(dev, rtc);
+> +
+> +	rtc->rtc = devm_rtc_allocate_device(dev);
+> +	if (IS_ERR(rtc->rtc))
+> +		return PTR_ERR(rtc->rtc);
+> +
+> +	rtc->rtc->ops = &rtc_qcom_gio_ops;
+> +	rtc->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
+> +	rtc->rtc->range_max = RTC_TIMESTAMP_END_2099;
+> +
+> +	ret = devm_rtc_register_device(rtc->rtc);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return 0;
 
-Remove extents up to the end of the range. A hole that reaches i_size
-still covers the whole block that holds i_size, as before, so that block
-is freed rather than zeroed. Zero partial blocks only for a hole that
-starts below i_size, and not past the block that holds i_size, so
-nothing past EOF is written.
+return devm_rtc_....
 
-[1] https://lists.openwall.net/linux-ext4/2012/01/12/3
-[2] https://lists.openwall.net/linux-ext4/2012/01/14/7
-[3] https://lists.openwall.net/linux-ext4/2012/05/16/3
+[...]
 
-Reported-by: Hugh Dickins <hughd@google.com>
-Fixes: 2be4751b21ae ("ext4: fix 2nd xfstests 127 punch hole failure")
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
- fs/ext4/inode.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+> @@ -338,6 +340,18 @@ static void pmic_glink_gio_init_work(struct work_struct *work)
+>  
+>  		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
+>  	}
+> +
+> +	/*
+> +	 * Create GIO consumers after PDR to ensure the transport
+> +	 * is up before consumers use the GIO regmap device.
+> +	 */
+> +	if (!pgio->rtc_aux) {
+> +		pgio->rtc_aux = devm_pmic_gio_add_consumer(pgio->gio, "rtc");
+> +		if (!pgio->rtc_aux) {
+> +			dev_err(pgio->dev, "failed to add RTC consumer\n");
+> +			return;
+> +		}
+> +	}
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 26cf00ff8..f7d0a2e99 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -5356,6 +5356,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	ext4_lblk_t start_lblk, end_lblk;
- 	loff_t max_end = sb->s_maxbytes;
- 	loff_t end = offset + length;
-+	loff_t zero_end;
- 	handle_t *handle;
- 	unsigned int credits;
- 	unsigned int partial_zeroed = 0;
-@@ -5371,19 +5372,22 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
- 		max_end = EXT4_SB(sb)->s_bitmap_maxbytes - sb->s_blocksize;
- 
--	/* No need to punch hole beyond i_size */
--	if (offset >= inode->i_size || offset >= max_end)
-+	if (offset >= max_end)
- 		return 0;
--
- 	/*
--	 * If the hole extends beyond i_size, set the hole to end after
--	 * the block that contains i_size to save pointless tail block zeroing.
-+	 * A hole that reaches i_size covers the rest of the block that holds
-+	 * i_size, so that block is freed rather than zeroed.
- 	 */
- 	if (end >= inode->i_size)
--		end = round_up(inode->i_size, sb->s_blocksize);
-+		end = max_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize));
- 	if (end > max_end)
- 		end = max_end;
- 	length = end - offset;
-+	/*
-+	 * Blocks past i_size (from FALLOC_FL_KEEP_SIZE) are removed too, but
-+	 * nothing after the block that contains i_size needs zeroing.
-+	 */
-+	zero_end = min_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize));
- 
- 	ret = ext4_update_disksize_before_punch(inode, offset, length);
- 	if (ret)
-@@ -5394,9 +5398,12 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	if (ret)
- 		return ret;
- 
--	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
--	if (ret)
--		return ret;
-+	if (offset < inode->i_size) {
-+		ret = ext4_zero_partial_blocks(inode, offset, zero_end - offset,
-+					       &partial_zeroed);
-+		if (ret)
-+			return ret;
-+	}
- 	/*
- 	 * On the iomap path, partial invalidate of a folio without an ifs
- 	 * leaves sub-block dirty bits uncleared.  Drain writeback before
--- 
-2.39.5
+LLM:
 
+There is a teardown race with pmic_glink_gio_remove(): if remove()
+runs right after init_work releases pgio->lock, remove() sets
+pgio->removing = true, transitions GIO to PMIC_GIO_STATE_DOWN, and
+blocks on cancel_work_sync(&pgio->init_work), while init_work
+proceeds to create and probe pmic_gio.rtc during parent removal
+with the transport already down.
+
+Konrad
