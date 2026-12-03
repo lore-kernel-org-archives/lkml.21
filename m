@@ -1,96 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259467;
-	b=03T4OR3ZmX9KQlXb2SHWmTTActq4DBZEOfoNb1tktstiEKHkp+GSojQWv93+tAiB7FdQ
-	 Urjen+npj8gpOBm8HGk3j4y0P4OEIAxI8yX3+A8tJGsF7aVRLhI69fyEoKglbsOLi0xcS
-	 K14iDtE9LXJEZm3WIUyrt53MXXIuF43tcgATNpMtRGaHrY+rbERLwsvPuvAI8WvOV6tod
-	 1XmLE6m/G8wl85zE7JbtUOlEt/93fPMnpYCUeHJJaf+spFtuob/NujC84o+sLGGM7B52R
-	 jyDHPrxtStk7wX7l8E7BlQD43qmca89brl+XrWAcazoRDCAssyQgeNaW64iz618hgMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259467;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0qr3Mo1yJfO99dnvSpyOGPrwt4tLZUvmZU5hF6uBUig=;
-	b=um2hBiEDDfZ7qYawgtopTsIXp3Ri43O4EhkcVv7J3MFaV0sH5AmZIQ5Fqkw5Aoksb11S
-	 F6lullog2AWsnFejQDLbJyMjUtL3Vnd/PvbQlPlJx+ue3tRUFMwjieUwr7Cjw1X7Ou+2Y
-	 KTDWauN6o4kj5lIu9hDWSbVF2yhyiT6inG5aINCelkThF3K8SwJACU+7CSEvlAvnNmuch
-	 vkCoIFDjQVv/k2BKmvIZCmy+uzMjflBhLUXvOmislB1pIY0eRTutvz8oQLDpbrX+hR+dw
-	 bNV8FZCyPGsDS9Ohx+RT/PggVBRl2dvrclnFkFpI43ihq4zu7SYeB41kFa2x2lTK4pQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZle9Qk3;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796259479;
+	b=FAdEUl7/f4PPES7Qfw9tiztSCv9y0zqQZ4Y1xc5yG/niIt37IhftB9pB1RFZiXCVCsjR
+	 MQtU9riMxirje6cvSpomdq4K0WP22kV2pLJO0j0HhGYkuG1zBMyrSADdDdsmH7Jzhj/wp
+	 90JVrS/TIAWxmtRtbRQprItsbOwsh/fFW2ZrAuT484FzI9mWRsyyBQzwkuJcQ7rMysPYW
+	 CfzKxlKd/6KygrrNnv48E363qT4ErVyRlWvtEAjNNJJbcY8Z3aLWb2BfqoYltojz67835
+	 5De04QmhIeI5SqcU+g8TlqvEfM39H/MRogP9ziYCgcNwNqO7/9g8xno5ZpF4AUMkexg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259479;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
+	b=Z+Me1mFjmCDvQYbZbZYK1XNcr7VXqSO0VJ08WfguCRiUIqJTOBFnBc8kkM7lb3I5kglD
+	 PpGeBhRb7C6YKeDMF6XKvZx8A8aMTwpZHOAwQn4xJrtM4UuEiRVkeR5QyL0GGsgqOxjsh
+	 nC0m09j6ZXLiRYEca4WZRWuW7U5BmqkPBoGVegWG/uE8cYhVzrhXocfZCrKHaygj/W7ov
+	 nh7I3ox1QjTH4WY1YXkDUFK4pz5LZqRR3uRcRlyGsCAcMsEAfGUe60RWJyH1VUgwYZ52R
+	 cfJfbT9ClXHhBGUAnrXevKyheGHmlTaomMOUDgHphGdEPAu/pb/i5gv9+GBAh2JenYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo5kYcYk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D52606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D52606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175AC606A322;
+	Thu,  3 Dec 2026 00:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175AC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZle9Qk3
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so2431734a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:57:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo5kYcYk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796259466; x=1796864266; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0qr3Mo1yJfO99dnvSpyOGPrwt4tLZUvmZU5hF6uBUig=;
-        b=bZle9Qk3C5/32WOR2Pfs9G9L40jjAHcg1oPBV56bMe30ZpDlswrmuru+J17zfcjYqw
-         KLtIWs1yNtpy3X7b4h+M3ngsozUU3yCTKgAGcqpX4j2/SBCyvMKqC/YtAnllR7HTPWEV
-         r0gGG/0gvB70Yqy9E/9wM839UeZZrH36kmxJ7oO3o2d2dIJoTMn7Tlz93U34azXOg7Yx
-         ZUE2wEHZppPZ3aRZ+/YshfCnE8A6oUZS+rkBcyEveQZ3ZEJDjJ3E0iuvFSvo/63vPKJ5
-         AAxJn0kmCzkRJUa+t1mXUnd35904wBawEyuTrwwxVvgplq+0CKXKZRagcGp4Ls3qzZLL
-         qj4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796259466; x=1796864266;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0qr3Mo1yJfO99dnvSpyOGPrwt4tLZUvmZU5hF6uBUig=;
-        b=Q2rq4uRKrCEj1aOsipXcDVkdMecgmeOU9c7Qum8/jqM1V/H7PrrBQR43mEmAZEIFK8
-         KPxtg0LUdtgCM6Gg82HIS6xG6DFBSkC6A6dgtKZx+qRa7Dpr1mMOZDiJ2s8OKj05FcJT
-         N0i3tzMkbg/OTX6nMAS0opP6DcaTGZpLiF+Oi07f9glmzL9+kWp9OodNhvo3MWHvtrLP
-         tYMwV84HwDhSs/FmGJvr1doPDl9tMDhLD4xR6SHN84qykfhfeibOBa6k9hPMVQ4zN0O2
-         p5Wp8DfuvNEPKKujGltJ8m2kulvZJW+yMxxjDCuQLMetXRBM5Kxx0r5EH6ulplORJPB3
-         d7MA==
-X-Forwarded-Encrypted: i=1; AL+hErHF8tnvSSQukQEN5S2UE5cwLrBiTWsqEFYuXuolnzseDMGocUQBtm6tejzasLvoCZO7CQ4mboj79qLbNVg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aDguNVzygC/DmyLX2LtzT1zTOknufpXp2IqPdjvan170CB/Wz
-	jrHXHhvNokjWRjazzjyI63Dw5LXejGm0IJovFKy2Im98xT+k32TYTbKe
-X-Gm-Gg: AZFdTZe5jBdJck5xX/QGyK80oafXSWF5GOBDG/hPY7Y4WA0ExqdnIIUe/6MYo2caFtQ
-	+67VfK9p8649pTJ9HqPxtQBATHPX+OlTX9ltpjlWGLSl2ms9gDvLePpCd5mWBTOYxg/kkbZ9AI2
-	1eL/G+TXr01uvzKL2p3w/o9IwMTcNH1JSipAcin5IEwHCuBxSHQbcLOCg1756yswIIK+YxT7NJL
-	dKA015Byb6Bo5Zg2s5XlymQ1fhfVeMgNZBbIV4WSdoBvCQpbwuYWV6CmvRlfVdEcTIwkBbg5mA+
-	T8MdHEO6MJTAXA0sVNOxxaIRcvdP1z0jfHP8mzU7qGzf7HqzyqPAWI1bVvvz+Tddb8AQi6G5Boc
-	M8lgs3Pg2yDQy/kNrjW7SoGSdhoB9c+ErAJVZw/HyWOY18b7MJFXMRLV+vd51T9hxHmSWWDzBpW
-	j3jpRrQfotmJcvEI2HGeVt++8RPbpY+0gJ6nJmxCpTiyoncf3WK1ka4c/sdLb+OJTPC0TY+P6Wq
-	pDF9tER5a8jckMgevPYpaZpxHa46ij4368KL/4YsVw8YhnouZwc0Bw6oJauzKUcS2gOyly7KBwq
-	aPiG7CwQ9jpvJ7sLxjsYtPa4iHiNXCiFdv9MeXXkW4Ym7iQDyHHUR5/ebBEi3kocXDefiQ==
-X-Received: by 2002:a17:90b:5109:b0:3ac:97bc:4c98 with SMTP id 98e67ed59e1d1-3b41c9bc501mr40325554a91.64.1796259465998;
-        Wed, 02 Dec 2026 16:57:45 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78561fesm1556196a91.8.2026.12.02.16.57.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:57:45 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: [PATCH] devres: update node debug info on in-place devm_krealloc()
-Date: Thu,  3 Dec 2026 08:57:04 +0800
-Message-ID: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796259480; x=1827795480;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
+  b=Oo5kYcYkau+50rr3IYMuMIDBAxGKxTdtKBP8R2d8L7XwBi1nDPA5dizn
+   xOhUEijoR/JKc3sdobHQ/dp32XYfdYrOz019zjM0L4h7WQDfiOSvt0vLO
+   6cgHauAmqrdqSXFCMRSPyn5XopQzbYGyga+ghVFruFWRHyXU+MhQgPFqC
+   9UbjgaNNmQqfxeolciGdvmsNn+MwI42zGw4gTsZL0ELtMyQikFwQqqYit
+   KwL8yFlEtwzPJCPZW+sLNya+3lmGSGbElfGkTm/c58c2tfibF9oOxYm2K
+   lbifxH3IEuYVlsaYFfrIend+eCv4CBdmp2N99TZKBwlMPOesq8Wv9YnD4
+   g==;
+X-CSE-ConnectionGUID: HMOo0MrJQj6s8vNUd4OdpA==
+X-CSE-MsgGUID: 16S5ak5QRO29Wy4+cWdFxA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5172547"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5172547"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:57:59 -0800
+X-CSE-ConnectionGUID: DA3pVgj+Rue5uVRAGIemQQ==
+X-CSE-MsgGUID: YRwq8HOATMSRkxONef+NIQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13705320"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:57:59 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 16:57:57 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 16:57:57 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.64) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 16:57:57 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=f04ws0BhwE0n6QGJk/1FaLOUXVMeSttQ94dUxa+bUHjv0FMM4VYDBDzu0sAGgPYFMO6u19Y5OQSOIYdeq16w3QWwcbvyQGQ65u/S+8Gcjl/HqWar9MmgUZKRSGRHM432+jm9dQWFEBd2PcMOcMsyQGIwTCB58euaVv2vptq47jNI2KD+cT/yf7WbBqDEr8AUmvyd3xMD/JwolgoFDTDACaXggy3yBFHiFZGCXg2ZuttJOw9bxt6ek/BrJd52zvm6UN6MJi7FXccX81LlthBinNe2FhSs+Agcjoz5DutCuQ8NQAIVPGrGzdeCIZx88P2eBvNTii+mx9QzvLsXe7SP5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
+ b=kZ88EXS8Qpk9m7Yl3nr9HCkjqT8ZW2iXTM2FA/Wfaaj+94debFcmqeJvwnWE65OS/EpRHG8i+csxke2aYfOxcwKhPTf6CHEkC8qjcocrmidAh9btz/EZn7dkvHyewz2/Gr1szz+t5ECnRQLgyDHm7rpPh+b/KHensW/1FV04XVUn2lDxtV99YGv/IL9rTJwTEf/uTSsTff6/M0bnlM5RMqse2Rw6zFhGbImsAHShX+y8xiAt8UJTLWPP/Iv0bSw6MmZpxbh4Fd0AjRQt3zNuekNx0v8KQHfmy0q01ly3La0lQ+krp7Qp8WnyfSUwdJ41Qn2+dZMCEVRmfEB7O0APVA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by CHBPR11MB796188.namprd11.prod.outlook.com (2603:10b6:610:40e::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 00:57:55 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 00:57:55 +0000
+Date: Wed, 2 Dec 2026 16:57:51 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Muchun Song <songmuchun@bytedance.com>
+CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Andrew Morton <akpm@linux-foundation.org>,
+	Joao Martins <joao.m.martins@oracle.com>, Ritesh Harjani
+	<ritesh.list@gmail.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, "Muchun
+ Song" <muchun.song@linux.dev>, <stable@vger.kernel.org>,
+	<nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] dax/pmem: fix unaligned compound devmap initialization
+Message-ID: <axC-j2KkdoNK_fYj@aschofie-mobl2.lan>
+References: <20261107030126.90894-1-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261107030126.90894-1-songmuchun@bytedance.com>
+X-ClientProxiedBy: SJ0PR03CA0386.namprd03.prod.outlook.com
+ (2603:10b6:a03:3a1::31) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,79 +136,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|CHBPR11MB796188:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4563e8c3-b8db-47f2-6b18-08df50d8773f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261102123227099003|261022105027099003|261021135927099003|261028144727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: inFGCY9zU+JlGXC3aAjaTewjDgWmqLBX8Yk6FBFiaVNlvnwBDA0idYjT2JrUfQfUFqY38KESr2E+KD0O4WW/VrMzHT8y59DzZsODP3gCapaHVir1FDsfhsQRISX75LVNlx9aGbMAq0BvGq/Ngo3YYlEYhxJM/X1Mb9NiMQ2OqwtqoDS10lBiEEh++HKU/N1hj3/m9aUa2SgkR/rF2S+FvF5Zozu3etQMnDvYsR/0HIkNUA7tr4XVSEvfrrxTaJ2tAIcG+QNoxagzAqmhQ5dAitct3IVA7oJmOT3S2HWb/nwe9JknTn0OYKZWOu06jIGInR8GkojkRtnZPAOj2Hj+F8jMWchtPY+VwKZtvIbNuwHHL9rwflexGDyZOM//33lvSBgSIM0eYl0J9S7ekD+LP7CtMFq9WfdGvBfJU8fmHSj0PNO3GK6P8kj0qn47L6Rrg3GXJwE5K0iaf3imq8h6k5nT+iJ7pzztZ4mL/yQPDlJYiuF6zY2LIi2DnUvRc7B7WH0kuSFi3vIOnjoY0U2mRWr/QCK2AxSRuiAETF0cdRO+FgQDhw5eMdRvnKQVAe9isX7LzmYlz3+zPrfdf1fHSsX4NFDbGmGTrmFZJy2nAsPIpfLEaVLZKEkh3+uMklje
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021135927099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KV2l5lrlScw0q7glsF1oijah3vCrR9uuchWFJT7DStCLon0jXP3TfdPuQrUv?=
+ =?us-ascii?Q?bE5yBVDd0W0InUibOkLyRSDwcMCSnv6fPmyEEhF/7X4gln3B3RWJvWV8NL0j?=
+ =?us-ascii?Q?Xck/TQLshgRpnzX187oLusA9LYqDoGZJFsEjGXdhzIPOCyrUhQtG/k7mcFPf?=
+ =?us-ascii?Q?PpFdp1mvMvrA86AClvu/EvujbSgVEpnPdGiOpyY1h2R3cTy5EQisaijo1nDd?=
+ =?us-ascii?Q?L2cgTXdJIxM4vueym+3WTIhhev5eBmid5V6MUaIDvIVXYXc737O92plHjNwb?=
+ =?us-ascii?Q?iScsdzx9qS01XUIWnOBkIOHwdU3jzJrCbCZJIi8mB+DVyYrG/9CVTYbe4CW3?=
+ =?us-ascii?Q?r4Y5/ew5ueGmotjM3JctCxP3jKUt7TzmpAqW1w2C/Bt0nyEpYiM8CRFa0pUz?=
+ =?us-ascii?Q?wpZNUlWAGYCZwAO2pm1nXizItB8J4s6+WZh+rfanbjNjV/AYUuQFxtI7qv8g?=
+ =?us-ascii?Q?X+lhjG/x8N1yk3wNYVBoo28z6Yf2lYDIxazLyQW21Q/IOmk5fBtl9s8E/TiF?=
+ =?us-ascii?Q?UmCXePBkaFb7+gcl3mX91FDAtjzm24cqvZqRIJYG83ZiTeO4jJf07mEiZKX5?=
+ =?us-ascii?Q?IvKp+69n/RNcclw5rw1yanQhoDFngfHjZmU7U0vGdc/Adsl68kUvkCELknfo?=
+ =?us-ascii?Q?yOEj0Ayyp2CxdBAMBh2+QZh05J+rLAmt+rpwIaxvVseHgeIC8e5udJSWIR7Z?=
+ =?us-ascii?Q?VKPTfW1qZQruBXc0yKgQ2fivhst6IaNBAWO4QotIuB94FbsbLgvC3cQlDpXX?=
+ =?us-ascii?Q?ciBe6DHCV1KmLdSL5Jgi/ofQ7zi24xFpoaehJSztadaXIOFoFAh8IyInvVUw?=
+ =?us-ascii?Q?w6Fv1Mr8VX/awAcm8LKtcRvW28dcoUTL2EQ/gWhE39UaRc18d4pklhjjZd1V?=
+ =?us-ascii?Q?tPc6EZE0/NV4z/R+gPGw/xENsx/GcYNCLLjCVuFTpWabLuqd/+OLG21NY4XY?=
+ =?us-ascii?Q?vpfAvCw2waBFyI4klBo5okJX0uktJ5Iwf3VZHOSmp8v0NqR43W7bV6gCfDNs?=
+ =?us-ascii?Q?vCJ8rJtUDtDEvR/WnLu4v4WWBtm/bvm/j4R+6aF/TDNqd4jBppSTxvLjiQV+?=
+ =?us-ascii?Q?FMc3B2rP+5sq8XmEshcLAr5qd/Aj0rdcZ2KxV6hDk6vWaRF0c5vL0on+QOl7?=
+ =?us-ascii?Q?04+bUOoPToDnxotvpprJ5P+gDPPKwYx4gRdyd3LD5rBBNmNv5C+g9QR/XG+p?=
+ =?us-ascii?Q?Dk2JsIrNizSNaqxcXaQU+xeLWMqMpwqxCKJ0YewRSqFbNgI0LZnfpaSHhUwa?=
+ =?us-ascii?Q?DXGh+bnYJSODgqA5KxU1Svhei5VfE4FhWTHSNnPNuoH03Fa01DWzEOgO7IsM?=
+ =?us-ascii?Q?aVOmk6tkJIRTKOVCagdg++lX9bDeie/4ekajxBQ6cxevd4xIMkHhHoLtVXAe?=
+ =?us-ascii?Q?TYfov6TWnlDFJE/1c8fUvtBBAMkPe66HwxRKITHyf/7KkUaGy0KicYTX7BZf?=
+ =?us-ascii?Q?xlY/qqiZNzvqfetFNR0GquafFXW616o91IpnvtA9wG+Tiaq+Uxv08ac1Epvs?=
+ =?us-ascii?Q?ZlD8FCKBKlHSmN31t0XqohOx98E2Okn/GyikVzwJfkb+2rAKekCa1RN5lcaa?=
+ =?us-ascii?Q?gCphtpuTruXpJJ+z5y0uy/1q2iysOaCg0JHgaFPVvHRrOvgjnc253IVw4ky1?=
+ =?us-ascii?Q?kd/X16EphTQ/x4xzcLXh9Qt9Y8p6wk+Lw8z5vZGQkFhfr09JlnDaeGrBxIkL?=
+ =?us-ascii?Q?tO8ZlLJcpM2leX+sfwJPjPhrgIUyE8ZCsghoBRhvCyK4SghgxhMLAWqgFLDn?=
+ =?us-ascii?Q?+QGqK3Kilw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: LDqMcdzAYxaTQDNys3dxkIkT3mze47uwT2FgfAk6ZgIaUXf3yWg1gZqJX9GrjHmfDJVld6kXiHVge359jv+eznJG1ad6RsGebzTeBOJPCDUUgrdaVNxZgIclrrCf4hLkJkWpU2UDoRDEqQ25omM96kKtXHDhc7aMrQ+Iaf1P1s1wtMLql6jAD+V+P06bQp/Y5hTCop6/f8COliygJwtPsZIYkKCom3+ex6DTvkCPLNMZqm6V7Y1AHMJNHvv2VUC5f1V8cuoulwbEWD+9KU++A6SWJvwsfJaMRXvPmVSiDKiqIvbPWooTSYNK5nbWJMzRE1+FpjBqteOzeqqxjYlKRA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4563e8c3-b8db-47f2-6b18-08df50d8773f
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:57:55.5512
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GXS2JDuT4DIn92RgqBuXSRoi52IX4TYpAJHQ9dlGEWWfzO5FXNZl1iWIzl2U00bZzdyDNpSNCrm+w+7WI2NnPi4Uf2XRxOx45E4Gf013QUQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR11MB796188
+X-OriginatorOrg: intel.com
 
-When the new size still fits in the existing allocation,
-devm_krealloc() returns the old pointer without touching the node's
-debug info, so the node keeps the size of the original request.
-devres_log() and the devres_log tracepoint then report a stale size
-for the resource: a buffer grown in place from 1000 to 1500 bytes, or
-shrunk to 600 bytes, is still reported as 1000 bytes.
+On Sat, Nov 07, 2026 at 11:01:26AM +0800, Muchun Song wrote:
+> Static pmem Device DAX namespaces reserve space for namespace metadata
+> before the user-visible data range, and may also include padding needed
+> to satisfy the Device DAX alignment. __dax_pmem_probe() adjusts the
+> dax_region range to start at the data range, but the dev_pagemap range
+> still starts at the beginning of the namespace.
+> 
+> That is not valid for compound devmap mappings whose memmap is stored in
+> system RAM. Compound page initialization requires the start PFN to be
+> naturally aligned to the compound page size, because the head and tail
+> struct pages are initialized according to that geometry. If the pgmap
+> starts before the aligned data range, memmap_init_zone_device() can build
+> compound page metadata from an unaligned PFN.
+> 
+> The resulting struct page layout is inconsistent with the Device DAX
+> mapping. A later mmap fault can then resolve the user-visible PFN through
+> invalid compound page metadata and hit a kernel panic while inserting the
+> DAX folio.
+> 
+> Fix this by rounding the pgmap start up to the Device DAX alignment for
+> non-altmap mappings. This gives compound mappings the required naturally
+> aligned start while retaining full-section vmemmap savings when the
+> original start is already aligned. The altmap path remains unchanged
+> because memmap_init_zone_device() skips the altmap reservation itself.
 
-Commit f813ec9e84b4 ("devres: fix missing node debug info in
-devm_krealloc()") added the debug info for nodes newly allocated by
-devm_krealloc(); do the same on the in-place path, so the recorded
-size always matches the size the caller asked for.
 
-Fixes: f82485722e5d ("devres: provide devm_krealloc()")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-
-Notes (not for the changelog):
-
-- Tool use: the problem was found, and this change and its test
-  drafted, with the help of an AI coding assistant (Claude).
-
-- Reproducer and test (UML, KUnit test written for this purpose and not
-  part of this patch; base commit below):
-    devm_kzalloc(dev, 1000) -> devm_krealloc(1500) in place
-    -> devm_krealloc(600) in place -> devm_krealloc(3000) new node
-  node size read back after each step:
-    without this patch: 1000, 1000, 3000  (test fails)
-    with this patch:    1500,  600, 3000  (test passes)
-  Data in [0, 600) is preserved across the final copy in both cases.
-  W=1 build of drivers/base/devres.o: no new warnings.
-  Not tested on real hardware.
-
-- Locking: the node's debug info is updated without taking
-  dev->devres_lock and without find_dr(), matching how this path
-  already trusts @ptr for the ksize() call above.  If preferred, the
-  update can be done under devres_lock after find_dr(), like the
-  new-node path does.
-
-- Stable: before v7.1 the helper is still called set_node_dbginfo()
-  (renamed by ba424bc2c7bb ("devres: rename and export
-  set_node_dbginfo()")).  On 6.18.66 the change applies cleanly but
-  needs that rename to build; with it, the same KUnit test gives node
-  sizes 1000, 1000, 3000 without the change and 1500, 600, 3000 with
-  it (UML).  Older trees not checked.  Happy to send the backport.
-
- drivers/base/devres.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/base/devres.c b/drivers/base/devres.c
-index 9d9842fc5a19..d1baf7c44435 100644
---- a/drivers/base/devres.c
-+++ b/drivers/base/devres.c
-@@ -1010,10 +1010,14 @@ void *devm_krealloc(struct device *dev, void *ptr, size_t new_size, gfp_t gfp)
- 
- 	/*
- 	 * If new size is smaller or equal to the actual number of bytes
--	 * allocated previously - just return the same pointer.
-+	 * allocated previously - just update the node's debug info and
-+	 * return the same pointer.
- 	 */
--	if (total_new_size <= total_old_size)
-+	if (total_new_size <= total_old_size) {
-+		devres_set_node_dbginfo(&container_of(ptr, struct devres, data)->node,
-+					"devm_krealloc_release", new_size);
- 		return ptr;
-+	}
- 
- 	/*
- 	 * Otherwise: allocate new, larger chunk. We need to allocate before
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
--- 
-2.43.0
+Thanks! Reviewed and applied to libnvdimm-for-next:
+https://git.kernel.org/nvdimm/nvdimm/c/1f7a1d26280b
 
