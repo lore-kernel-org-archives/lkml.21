@@ -1,77 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321191;
-	b=zwZKOhUidO298PtgFMk0OpQIxTI4gEGg3p/TGAEsHcNUWoZB5NB6lds+/rhsCHwBtwFA
-	 bACCg6k/ECOAWuMoSU8rYm+RuLehUkmTU0NZW98qA3fdqsim6Fsa8Gocvd5BTaLiT1Xm0
-	 9NfIjNtMn4wMKnhv7QqjcHCmkRLeLLY1pUZMdY1sYtP/XTz2Km1PtRI3btF1IkbvRdYjp
-	 RtQeiSW2Qimt/s0mMRavAGUuYPeUR6YGQT2BjdaeXffNjBrk9d3efw+rlAW/hbMtgV2WN
-	 Pcbmd9zdlPXE+GGy5mhjyy0ShYSOLaPtHGlT6XNaGHHwXDlqqQSvA/QYXPOFnFvxCeQ==
+	t=1796321192;
+	b=tA3RYabosE8gXbfp/hsufBjFO5OAttaZmRo4VQf1lM4bSSEawi2DBTZQDFElOo6rtaxf
+	 hkV4uzkaXAh8x44CL9z75FGDYEt2v7J8oHNzp4ETgxR4A996ygkTsgyLyk0IK6vXthIiQ
+	 vDDi1vlYYIlHCyj5rTtDv1sVm6yL2gSePP1WO7I539jWsjZ5I8iQW9cBu42t34ef+WKWu
+	 dg4EPuf46GOgts7NR96Sm1OaHWQyqSy041QSVt8FbIAeS5FE1WjOJgM5+oY6tDyk5r3um
+	 tl5oZDviPfyNwK326WENVIPFXosJ0iwQqfD2J/6RoaBuuFkNaaxTrtglbtZ8FBNWWmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321192;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=voR0M+STn30Yo0xF+P2Sag1u4jbBPQ1nh/GCCLXzxyY=;
-	b=X8jiIoXy0FjUFp5D0uevvZDwLm3aUE/9Yqujfox0TVlkIY1DksHB/Z0wNrsMCQwEvAre
-	 KwahPOQCuyItrVaJcYAgE2xJBmdlwDXghCkfTvifMcN8zSNOyfkh/V72m4/nK4P4U9D13
-	 49liORjkXxuSZDIJ/ol1FvuBy8FW4q2YJGsgevhLXZUTAr6CgyBQLii+LIAlOPFCGKy8v
-	 umJpcIdJM0Ja6SlEANC+AOGPEodMXyEBL+tWbfPur/eH2CLgJxeeBxzopQvuC4EK4M+6F
-	 g0u0AbRliiCDFfQG082/Ae+ha8i9wtvi07afvNvFtc3We0EI8GgIE0ZQEH8Z6XTDxpg==
+	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
+	 Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=6ocX5Z0DBUU+p4lkYHJU5YqO5JvCSvzwpnwOvS1aFZw=;
+	b=jS1KatGn0qLund1dVKmFdsGN8FktvHaEuyxPK88iiVE9xuQ8NGcPZuYHkRT44UkN8Fa4
+	 AuKBYOEOC1h3tO+SKOoN1Nj6fD+G0/ZmdITgNlTtl+ckmMbTa64PbVvb/GJipAeuU9HYK
+	 JRcTACsh0bYoXwjogW2u/mcb4QOs4LO+MXAhGRmxHQp8gbvhZwA35HFIiYYy9lkrY7K05
+	 TXvJbThqsNAKOvFMN9ObMM8FG6YMg3HnhD3LGUBcVCwamGbKGWrurFOI4rJYhWotNsWmR
+	 SCcgBZIYPaXwD/XXZWCwZeZeGugENzGa7L5Jq3TbKPqhLMcJ8Zc9tfsHA+biRKd86Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PihUSDR3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XQTKDptI;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Spry1aHQ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yM35bq5q;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FC5606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A65606A32C;
 	Thu,  3 Dec 2026 18:06:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FC5606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A65606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PihUSDR3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XQTKDptI
-Date: Thu, 03 Dec 2026 18:06:27 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Spry1aHQ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yM35bq5q
+Date: Thu, 03 Dec 2026 18:06:28 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796321189;
+	s=2020; t=1796321190;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=voR0M+STn30Yo0xF+P2Sag1u4jbBPQ1nh/GCCLXzxyY=;
-	b=PihUSDR31barVWkayFO9ovw2we5W8Ou/pqJTWk8K8N/aS7MjtWK84I+4fMPvTOJDNooMPA
-	5tbqrbLO6Eu0aPlnDvMMJWlpsJRaGRovKTyZFvG3OkH0nMU91Pb4rWvACcDQLRJ1fCNED3
-	D8IBMzBtM1IvUhwXb6u7Ex45Agw8ZH8RTDKXWsx+4kxGxeq2dv1QYSiQfCROlC5Qyoe671
-	3LRy2RmbojJ84UHfjF000mqVE3H39ghmlOb6mzYJGDhT/MwBiXQ4WAOBLbK+yRtvAkwTZ7
-	YVzSofQ+CW14SwIe2JhqhJ6tqd17bj9uT60thtTE+u6XDG67288VjxJColkQIg==
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=6ocX5Z0DBUU+p4lkYHJU5YqO5JvCSvzwpnwOvS1aFZw=;
+	b=Spry1aHQfHQ/5GAZgvGZ+rFprQDNxSE0MaWdSkM9Vkc+RCHOCpDiBA1IyzG8kEHqoZBJIb
+	9Bs1AmTVcv786sn6HtsD8eg7G++zo4Aa7j9mfHp7WhRFd3HGH62ccMgPBrMG88oJV3sEoW
+	ZkcjlyO2D1dQ1IxYj7lDzdyS3m45PvJX0BSm96e+JwNnu5rXnkAhbeZf/BicBazZeFUuSE
+	k2nDHc6J5+kCgTupZ3rHWxmUUMfcq5i8KX2c9tTu3JySKNrBMpQw+ydyDpYKIDfdzXEH2A
+	pt2LqMThpE9oDgkyiUE+EzkZuFMf717BdmaJhTWCZIyeqCPQJgNeByLwe8heXg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796321189;
+	s=2020e; t=1796321190;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=voR0M+STn30Yo0xF+P2Sag1u4jbBPQ1nh/GCCLXzxyY=;
-	b=XQTKDptIWFlM9C+XL85qCUosAANeqMiXch+ft4N/vt968n4fTm2EGxLPlcWmV9m4/FFLBc
-	jC82VNSR8M7qbrDA==
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=6ocX5Z0DBUU+p4lkYHJU5YqO5JvCSvzwpnwOvS1aFZw=;
+	b=yM35bq5qe/M3R43wEeo7cDyh3u72QZrUxEMPCG2OyD1MBWqREri+5+kzxoEPlebiy7XUrC
+	5IyOmVF3MG/pq5Cg==
 From: "tip-bot2 for Pratik R. Sampat" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: x86/sev] x86/sev: Add guest support for Enhanced SMT Protection
+Subject:
+ [tip: x86/sev] x86/sev: Add Enhanced SMT Protection fields to the VMSA
 Cc: "Pratik R. Sampat" <prsampat@amd.com>,
  "Borislav Petkov (AMD)" <bp@alien8.de>,
  Tom Lendacky <thomas.lendacky@amd.com>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To:
- <4dd1bdbceacf5ebbde07899f8b20e052435ee2eb.1794935627.git.prsampat@amd.com>
-References:
- <4dd1bdbceacf5ebbde07899f8b20e052435ee2eb.1794935627.git.prsampat@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,7 +74,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179632118714.1190409.4660688354656460337.tip-bot2@tip-bot2>
+Message-ID: <179632118876.1190409.5434353420271642332.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -91,100 +84,66 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the x86/sev branch of tip:
 
-Commit-ID:     0d4aa2a4f846391aad4ba8c14f42096a42b41635
-Gitweb:        https://git.kernel.org/tip/0d4aa2a4f846391aad4ba8c14f42096a42b=
-41635
+Commit-ID:     8509996df26124d9c36fad4d1541115c31036876
+Gitweb:        https://git.kernel.org/tip/8509996df26124d9c36fad4d1541115c310=
+36876
 Author:        Pratik R. Sampat <prsampat@amd.com>
-AuthorDate:    Tue, 17 Nov 2026 17:56:59=20
+AuthorDate:    Tue, 17 Nov 2026 17:56:58=20
 Committer:     Borislav Petkov (AMD) <bp@alien8.de>
-CommitterDate: Thu, 03 Dec 2026 09:42:20 -08:00
+CommitterDate: Thu, 03 Dec 2026 09:32:36 -08:00
 
-x86/sev: Add guest support for Enhanced SMT Protection
+x86/sev: Add Enhanced SMT Protection fields to the VMSA
 
-Enhanced SMT Protection requires every VMSA to carry the vCPU's identity and
-the mask of SMT siblings it may co-run with. The guest builds the VMSA itself
-when bringing up an AP, so populate both fields there, before the page is
-turned into a VMSA and while it is still writable.
+Enhanced SMT Protection (ESMTP) adds two VMSA fields that carry an SEV-SNP
+vCPU's co-residency policy. VCPU_ID identifies the vCPU within the guest and
+VCPU_SIBLING_MASK selects which of its peers it may share a physical core
+with. Two ESMTP vCPUs of the same guest are legal siblings when their
+VCPU_SIBLING_MASK values match and their VCPU_IDs agree outside that mask.
 
-  [ bp: Massage, move the threads trusting each-other to a comment in
-    the code. ]
+Add both fields to struct sev_es_save_area so that the guest can
+populate them in the AP VMSAs it builds and the hypervisor can populate
+them in the VMSAs it builds.
+
+Refer to the AMD64 APM Vol 2, section "AMD64 Enhanced SMT Protection".
 
 Signed-off-by: Pratik R. Sampat <prsampat@amd.com>
 Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
 Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
-Link: https://patch.msgid.link/4dd1bdbceacf5ebbde07899f8b20e052435ee2eb.17949=
-35627.git.prsampat@amd.com
+Link: https://lore.kernel.org/r/cover.1794935627.git.prsampat@amd.com
 ---
- arch/x86/boot/compressed/sev.c   |  6 ++++--
- arch/x86/coco/sev/core.c         |  9 +++++++++
- arch/x86/include/asm/msr-index.h |  4 +++-
- 3 files changed, 16 insertions(+), 3 deletions(-)
+ arch/x86/include/asm/svm.h | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/boot/compressed/sev.c b/arch/x86/boot/compressed/sev.c
-index c6512f2..4e0fa5a 100644
---- a/arch/x86/boot/compressed/sev.c
-+++ b/arch/x86/boot/compressed/sev.c
-@@ -188,7 +188,8 @@ bool sev_es_check_ghcb_fault(unsigned long address)
- 				 MSR_AMD64_SNP_RESERVED_BIT13 |		\
- 				 MSR_AMD64_SNP_RESERVED_BIT15 |		\
- 				 MSR_AMD64_SNP_SECURE_AVIC |		\
--				 MSR_AMD64_SNP_RESERVED_BITS19_22 |	\
-+				 MSR_AMD64_SNP_ESMT_PROT |		\
-+				 MSR_AMD64_SNP_RESERVED_BITS20_22 |	\
- 				 MSR_AMD64_SNP_RESERVED_MASK)
-=20
- #ifdef CONFIG_AMD_SECURE_AVIC
-@@ -204,7 +205,8 @@ bool sev_es_check_ghcb_fault(unsigned long address)
-  */
- #define SNP_FEATURES_IMPL	(MSR_AMD64_SNP_DEBUG_SWAP |	\
- 				 MSR_AMD64_SNP_SECURE_TSC |	\
--				 SNP_FEATURE_SECURE_AVIC)
-+				 SNP_FEATURE_SECURE_AVIC |	\
-+				 MSR_AMD64_SNP_ESMT_PROT)
-=20
- u64 snp_get_unsupported_features(u64 status)
- {
-diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
-index eb2e853..9631f83 100644
---- a/arch/x86/coco/sev/core.c
-+++ b/arch/x86/coco/sev/core.c
-@@ -89,6 +89,7 @@ static const char * const sev_status_feat_names[] =3D {
- 	[MSR_AMD64_SNP_VMSA_REG_PROT_BIT]	=3D "VMSARegProt",
- 	[MSR_AMD64_SNP_SMT_PROT_BIT]		=3D "SMTProt",
- 	[MSR_AMD64_SNP_SECURE_AVIC_BIT]		=3D "SecureAVIC",
-+	[MSR_AMD64_SNP_ESMT_PROT_BIT]		=3D "ESMTProt",
- 	[MSR_AMD64_SNP_IBPB_ON_ENTRY_BIT]	=3D "IBPBOnEntry",
- };
-=20
-@@ -849,6 +850,14 @@ static int wakeup_cpu_via_vmgexit(u32 apic_id, unsigned =
-long start_ip, unsigned=20
- 	vmsa->vmpl		=3D snp_vmpl;
- 	vmsa->sev_features	=3D sev_status >> 2;
-=20
-+	if (sev_status & MSR_AMD64_SEV_SNP_ENABLED &&
-+	    (sev_status & MSR_AMD64_SNP_ESMT_PROT)) {
-+		vmsa->vcpu_id =3D apic_id;
+diff --git a/arch/x86/include/asm/svm.h b/arch/x86/include/asm/svm.h
+index 83fd49b..aceb405 100644
+--- a/arch/x86/include/asm/svm.h
++++ b/arch/x86/include/asm/svm.h
+@@ -486,6 +486,11 @@ struct sev_es_save_area {
+ 	u8 fpreg_x87[80];
+ 	u8 fpreg_xmm[256];
+ 	u8 fpreg_ymm[256];
++	u8 reserved_0x670[560];
 +
-+		/* all threads trust each other by default */
-+		vmsa->vcpu_sibling_mask =3D U32_MAX;
-+	}
-+
- 	/* Populate AP's TSC scale/offset to get accurate TSC values. */
- 	if (cc_platform_has(CC_ATTR_GUEST_SNP_SECURE_TSC)) {
- 		vmsa->tsc_scale =3D snp_tsc_scale;
-diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-inde=
-x.h
-index c091482..83517f5 100644
---- a/arch/x86/include/asm/msr-index.h
-+++ b/arch/x86/include/asm/msr-index.h
-@@ -754,7 +754,9 @@
- #define MSR_AMD64_SNP_SMT_PROT		BIT_ULL(MSR_AMD64_SNP_SMT_PROT_BIT)
- #define MSR_AMD64_SNP_SECURE_AVIC_BIT	18
- #define MSR_AMD64_SNP_SECURE_AVIC	BIT_ULL(MSR_AMD64_SNP_SECURE_AVIC_BIT)
--#define MSR_AMD64_SNP_RESERVED_BITS19_22 GENMASK_ULL(22, 19)
-+#define MSR_AMD64_SNP_ESMT_PROT_BIT	19
-+#define MSR_AMD64_SNP_ESMT_PROT	BIT_ULL(MSR_AMD64_SNP_ESMT_PROT_BIT)
-+#define MSR_AMD64_SNP_RESERVED_BITS20_22 GENMASK_ULL(22, 20)
- #define MSR_AMD64_SNP_IBPB_ON_ENTRY_BIT	23
- #define MSR_AMD64_SNP_IBPB_ON_ENTRY	BIT_ULL(MSR_AMD64_SNP_IBPB_ON_ENTRY_BIT)
- #define MSR_AMD64_SNP_RESV_BIT		24
++	/* Enhanced SMT Protection */
++	u32 vcpu_id;
++	u32 vcpu_sibling_mask;
+ } __packed;
+=20
+ struct ghcb_save_area {
+@@ -558,7 +563,7 @@ struct vmcb {
+=20
+ #define EXPECTED_VMCB_SAVE_AREA_SIZE		744
+ #define EXPECTED_GHCB_SAVE_AREA_SIZE		1032
+-#define EXPECTED_SEV_ES_SAVE_AREA_SIZE		1648
++#define EXPECTED_SEV_ES_SAVE_AREA_SIZE		2216
+ #define EXPECTED_VMCB_CONTROL_AREA_SIZE		1024
+ #define EXPECTED_GHCB_SIZE			PAGE_SIZE
+=20
+@@ -593,6 +598,7 @@ static inline void __unused_size_checks(void)
+ 	BUILD_BUG_RESERVED_OFFSET(sev_es_save_area, 0x320);
+ 	BUILD_BUG_RESERVED_OFFSET(sev_es_save_area, 0x380);
+ 	BUILD_BUG_RESERVED_OFFSET(sev_es_save_area, 0x3f0);
++	BUILD_BUG_RESERVED_OFFSET(sev_es_save_area, 0x670);
+=20
+ 	BUILD_BUG_RESERVED_OFFSET(ghcb_save_area, 0x0);
+ 	BUILD_BUG_RESERVED_OFFSET(ghcb_save_area, 0xcc);
