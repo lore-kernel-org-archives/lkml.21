@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796307278;
-	b=jbYjyiy5YGRGEet/MnpfyGzhwBpIq1QNsKlzfhVrgcPrm/VYHmVCTn4uPbeifBALwjBn
-	 uydF4LDeOnCUwm1+0eyX9TELlBcYjySE299cCTasrsAK968/n9dzPCxmi8trlajmAUXbI
-	 lBmMBbokzdtV4GpMnQLfQ2J1392VqfaT3oVoW7dhBpdW4uRm4YD6L/orkC75B/eEOSZnS
-	 00y6IMrlLsqCku/d5icUUm6k84JUwcnHWL4+SjFEYMo1X+iptdW1/Sk6J6vU6SlXxeAlB
-	 uq256gXBuRyOYcCaQqQRC+9Q764vpFPFS6HmOR/0fYyqqtNlexpdZZngPsGcGj3YEPg==
+	t=1796307276;
+	b=ov6DjtBA7FCuf6TO+RSwCVRjB9nHmlbfCEyFVGlXZs+66d+20VDDRuI//FJqMGTX3w4D
+	 NmoJlBeSiYB0FVZoj0Y6oSqmrJtqSpmgOTDIXbmLmh6DRMz+SuAIypvI7HlSSMjsZWCA5
+	 qsBGZzaj8nl2rwzhPusp3MAbQu6IXRB5dsW8aXmayTCx43oAPQAz0ENsC7wzqUN7KkHWm
+	 WK2pdPdFcQrEzKVQWBjpmPy9ghUbcMiktCQRF3Lvf13JNgPvwJz8DhVh/tPAqankeRDJJ
+	 QKaoWFK8evyhAOUfZQ4O3zaiLTcI9/NenI9sp068ADQosI6L0Zl9gszW96faMTmdDPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307276;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
@@ -26,57 +26,56 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=VTTdcuY25eUbYi02Gkppsfw0ND+hPCMKG8DxqLp9gAw=;
-	b=khlQ4jSbEQpbW7Rj9pSdw/FjvXKhY9NHDP4yb3T9sER1DLSTEMC92+doCIBkC6QiDvOY
-	 wPrYhil1dydUyv6exRlcn4Wp2P1kdn2QiB5mj7/Yz4akelZw8M4yn8x3j6+8vZfDI4uQ9
-	 IW6WE/pF9OTFFodNAKFUhRXuU+7zpEjyIL3XSpx5LJjNrC0h/eoiv25Gq3lrewAwZbNz4
-	 1eDoMzPj5A9zfYjGUT+0+awJYeJTQrTxfHnyPFeBHVDLZdlkd8boITvk/ejsjfLAY4b16
-	 oHkx+5SMhySHGBKsAynXrFnqYHGRstAFAzjhLZLGt3ssDtAbvLjEGB3LqQIXL4OTtgA==
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Reason;
+	bh=8aKG6PZVrOeZLJmJ8IN7bFZk+Az6xTg4neTiHqDe4Fs=;
+	b=vg+i7RXqFd9tjUCZ6zlN9h59AvzxTb7xmRWnyljPP+IS792r3ejd6Y/uf9PbNed+Cdhe
+	 fwRga3909zfpiBAQf8uSpSPBbkAsfHxHYq1K6bi92MFHvRTM+mTSCJh35dqNJgCtwGNVD
+	 ff9s2jcbdsIyetFBESZ5seVLmXZXmnhEP87JOldB4lSILWFVhyEpjSRs0/sQb3WmyMNBR
+	 FODlSfvH+QaAfa+mO74bMG9yT6tn9AiAfX1udGEwzEK+rJSUrO2hpY3nlruTdc6K0ijdV
+	 CbINO1zD38HsVJC1oi7BByMvwQ2Rd6uRGI5yeDiDgWhVjRODATbBqJbAd3gYSkRa80Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=opensource.cirrus.com;
 	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=RJpyoF+8;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=SCMYWJLS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=CQFG9UOG;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=KLZFgwle;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
+Received: from mx0b-001ae601.pphosted.com (mx0a-001ae601.pphosted.com [67.231.149.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF1F606A6A9;
-	Thu,  3 Dec 2026 14:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF1F606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1229606A333;
+	Thu,  3 Dec 2026 14:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1229606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=RJpyoF+8;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=SCMYWJLS
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3ClfC33016682;
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=CQFG9UOG;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=KLZFgwle
+Received: from pps.filterd (m0077473.ppops.net [127.0.0.1])
+	by mx0a-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3BrAml3580815;
 	Thu, 3 Dec 2026 08:14:22 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	PODMain02222019; bh=VTTdcuY25eUbYi02Gkppsfw0ND+hPCMKG8DxqLp9gAw=; b=
-	RJpyoF+8sXFH+798aGY/P0XkiXdmISwGa3t9CCXhOXWSg4gvU8TvodMggdrf3gbE
-	QUlyWQagYz9g9ZoawVdqjzgGE088WgbCCTdcAlaHctza6Q8pC019JrETU1LCzw93
-	7AFsfyo4hlstZLUYEIvR1fL5gPR9PSQTUacIhGj7oZKRDxGQhCx3rqfql1W2zTRy
-	X3YsVczkyka05mcSCACMrpF7FyBlKYp0iWWh94RKW46Cgw9ofGGnXiLHA5burXIv
-	DDeKraBSC+z3XmqovcgJtkZ09q7Iyp/CamOsBxK5niVUQe2rwFeuBKpd9NA5LQB2
-	DW/Vn0v+oRIMnmArhoHHqw==
-Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11020118.outbound.protection.outlook.com [52.101.201.118])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81fjrka-1
+	PODMain02222019; bh=8aKG6PZVrOeZLJmJ8IN7bFZk+Az6xTg4neTiHqDe4Fs=; b=
+	CQFG9UOG2hU3zHXBjlym1Hfn03lyOxC8TUj0PMMh1ZA/9PNYcta6jp5vE8IJc1NK
+	oVlEu8qVm8Irmn8nTxC9QiYGSelf1Sjghvx9hNFEdNy9IJia/uCcuc2NHaWo4Yp1
+	ADTDQV3tYM2CN2vRQy+4KXCiO18uQgxXlDXkmhX/qNT3MnaX8NHq28yPUnKLqFKI
+	vRvYgAczXMfd5rpEX9+gHhuUvpr04f2yXk7ou+Hc32hQG+1YdIk2z2ygVrA/JOpH
+	WZjTEJUrSxO0U09ySneZYrl9zre00icSoK/dyAm9u5hja4fq2Izb6h59EQBCB5TB
+	QoErmwCzM39ZY0/hz0cB8w==
+Received: from bl2pr02cu003.outbound.protection.outlook.com (mail-eastusazon11021079.outbound.protection.outlook.com [52.101.52.79])
+	by mx0a-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81vjgst-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Thu, 03 Dec 2026 08:14:21 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cr/5XQcQA3AtNKw4oLW7ZHojkwFOP+xMsV/0UIAYv/yH3gLOKYiGLHQ/GMaWpA5IqSz++HDDjqZzW8eYuIZAPuztEaPQS70dlXsiZ9DOcj7l/Iwb9lB5hEcBYGWmaEm25uL9Fp0JHa3u9FlO3osrJmijEOVmQiXHz8CjGUZfyC/JRwuK8mO6jmjIPCDnnPIHf3bm52fQPjUKh5k1yEhHSrWJJzA/tf593OA/C2UYv9I5czXCP3r3AaNJx7BoEktBhvZCpP9k0DByVj7VBIcpjA7EelFvtbCl2YTDORqkEYvj+zCCYDQpovrgVPAbi5SMTjuMmmW2CGwTJ24VUSRxIg==
+ b=G8mYPX0SmHAd30v1RjK0zzO92eQ5qbaa+94s8Ix/EFFv1n7isHbK3FwnQP9v8lhoW8RYNQ1lPchFPwt/hIl2blacQ1DS5VvuKDUSmzA5j9MwsN1Ji0StiFLls0tfqif0ueflQlShBX7e6ngfUsYXcW7JNfJJdR3FEYLcemF7HlONetHwtbUQR1w74R4elvfKrNCEOEgZAL+UOIGCXHN4a3seY9aWvjjfrN4KfSH3912VIWQEnO1JM9MYaK0oF2bqk0O5FVljh7eHz5m5Ws6u5viB5NcFapx/Y9O5592RqzS45XbZ/lW1H1R/WOFcDc0f40gBNL/RusOgrAouiplnrA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VTTdcuY25eUbYi02Gkppsfw0ND+hPCMKG8DxqLp9gAw=;
- b=vTXBWSCqxRx3wMOwnL+ivVOJo6Rr8A0mRgLKefM2863zNdYOmYrAcaI0TWeNYDWuWpRsUrPqwslxwlAL97jgVYczjyu/w3zt+Qc4Xq9DjXf9+ROA6Xw+zHUKnDPrljsLvNVO0vDrlCsB/xuzyCfIz846veI0rhfDEaXROGBikpEYPWm5TQdHyl8sJyc5Xvk+p40u5CIf4br8QawFWfFfF/qUMZJp/3Zs6cYb7+fsFPBiYEcsLAHrX+ckCw9gPQQPOOf5IkcW852kygfMIrNhyY8ciEIzja3Q3DvXU1oWtgeOJQcwmw9XEowQvP8UjJfRKGj18pP9skho/tJoKTnQ7w==
+ bh=8aKG6PZVrOeZLJmJ8IN7bFZk+Az6xTg4neTiHqDe4Fs=;
+ b=vLpBTNMTrV3hQ60/rw2VLVBMovjtLNAaKxCObqNN1rWrIT4Lii9zydfnhgFevmjfG3j11yuTHNau8x4k2Vj9mf06XuCOJMmwFR5Rs4rMxWLApbj37Lotoft5gcdgZ+5Zu2qBBrfr/Y5GoMZzYJ5rv329jso5GCGxF0tBdwNgexDea+ODRN9hCqeZWjiiucybiU1amg/+npRM2nCIRoCYLnKL5G38nuUKIF0chk3744oumf3cxTmXg463naxC8OHx3+iWpkSXNEDhsputvbsrXUK5IsTmVycf4GPRsWUMdo8VaSqWOTh+wp9xr9D0uGBtJvcKGKBcCOK/viMZzYo1AA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
  is 84.19.233.75) smtp.rcpttodomain=cirrus.com
  smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
@@ -85,18 +84,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VTTdcuY25eUbYi02Gkppsfw0ND+hPCMKG8DxqLp9gAw=;
- b=SCMYWJLSnc8+vx6hbDKHySXL/wJpyAG1Oe+iHLzOk0zg2GBvc4CbEz8Q1zY9GwFKOa2Eze+06tOHF11MuvqXk9KaXAqY3nNFu42TQivKnTakDGfkaW8eZ0dGL4bnKMfa02EdCyyHNYiqQBivbsvBoiPR4v4u4szTU59qV+DKQ6w=
-Received: from SJ0PR03CA0337.namprd03.prod.outlook.com (2603:10b6:a03:39c::12)
- by DS0PR19MB7424.namprd19.prod.outlook.com (2603:10b6:8:142::7) with
+ bh=8aKG6PZVrOeZLJmJ8IN7bFZk+Az6xTg4neTiHqDe4Fs=;
+ b=KLZFgwleDQxHw03J36U5Ilmjc2+pNILfVxStm4EQaK75j6xrX8QVo1JVS6CsbC6DHZRP0sGB+7pPiO8Jad5ZvXCRGUiDfHiIX7bybPje11MSv1v8f6QBHs45HpH+RTXNYdiUFTTudE0fyAk8wZmZ47/McPCLZmG6LNaqLN36jus=
+Received: from BYAPR07CA0054.namprd07.prod.outlook.com (2603:10b6:a03:12b::46)
+ by MW4PR19MB7125.namprd19.prod.outlook.com (2603:10b6:303:223::9) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 14:14:17 +0000
-Received: from SJ1PEPF000037AE.namprd03.prod.outlook.com
- (2603:10b6:a03:39c:cafe::72) by SJ0PR03CA0337.outlook.office365.com
- (2603:10b6:a03:39c::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 14:14:16 +0000
+Received: from MWH0EPF000C6195.namprd02.prod.outlook.com
+ (2603:10b6:a03:12b:cafe::4) by BYAPR07CA0054.outlook.office365.com
+ (2603:10b6:a03:12b::46) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 14:14:16 +0000
+ Dec 2026 14:14:15 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
  IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
  not signed) header.d=none;dmarc=fail action=oreject
@@ -104,24 +103,24 @@ X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
 Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
  opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
 Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- SJ1PEPF000037AE.mail.protection.outlook.com (10.167.244.183) with Microsoft
+ MWH0EPF000C6195.mail.protection.outlook.com (10.167.249.105) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Thu, 3 Dec 2026 14:14:15 +0000
+ via Frontend Transport; Thu, 3 Dec 2026 14:14:14 +0000
 Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 5B6F3406552;
-	Thu,  3 Dec 2026 14:14:13 +0000 (UTC)
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id E4463406545;
+	Thu,  3 Dec 2026 14:14:12 +0000 (UTC)
 Received: from lonswws02.ad.cirrus.com (lonswws02.ad.cirrus.com [198.90.188.42])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 2B4A782026C;
-	Thu,  3 Dec 2026 14:14:13 +0000 (UTC)
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id B4FDF82026C;
+	Thu,  3 Dec 2026 14:14:12 +0000 (UTC)
 From: Stefan Binding <sbinding@opensource.cirrus.com>
 To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
         Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
         patches@opensource.cirrus.com,
         Stefan Binding <sbinding@opensource.cirrus.com>
-Subject: [PATCH v3 4/8] ALSA: hda/cs35l41: Split System Suspend/Resume callbacks
-Date: Thu,  3 Dec 2026 14:13:06 +0000
-Message-ID: <20261203141359.150688-5-sbinding@opensource.cirrus.com>
+Subject: [PATCH v3 2/8] ASoC: cs35l41: Prevent software reset when using SPI
+Date: Thu,  3 Dec 2026 14:13:04 +0000
+Message-ID: <20261203141359.150688-3-sbinding@opensource.cirrus.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203141359.150688-1-sbinding@opensource.cirrus.com>
 References: <20261203141359.150688-1-sbinding@opensource.cirrus.com>
@@ -137,242 +136,156 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AE:EE_|DS0PR19MB7424:EE_
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C6195:EE_|MW4PR19MB7125:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 15c007f7-0364-4154-e9bc-08df5147b685
+X-MS-Office365-Filtering-Correlation-Id: 7c58bf84-ff1c-4137-af50-08df5147b644
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|61400799027|23010399003|11063799006|6133799003|261009223027099003|16102099003|22082099003|18002099003|56012099006|10067099003|261028144727099003|261102130727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003;
+	BCL:0;ARA:13230040|36860700016|376014|61400799027|23010399003|82310400026|16102099003|22082099003|10067099003|56012099006|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261021123027099003|261102130727099003|261102123227099003|261022075727099003|261026140227099003|261009223027099003|11063799006|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	n6uOYeLuxEPx8g7vdpMIGA+NqpBiUBZiHHoCZTDkI1kS4Hpn0mrBxsz4ubwuRUkNGn90BUeRS0n0THNI84D6SdfNySQRoL6q/ItlxwTB2fECr0xhjXjUZg5po+/o8eXc9OaA+6ceZXgisYtHPkVog3clmKF4zH74HkC9eToc1klbpHgvy1nabZiCpnPji47X9gIFoiiN6EHH3A49ZS83Jj74WT2PPlXXRpzTnn2hV/wgaVxtd1NqfZZG2yh/FVdWKMmtSrQk5hcNtYIi40Pjc/2LM8iG/LBujnBPbw3HGhwVjO2C83f1xMMvH68K26aaxwS6470E3TxFlaBbc127B9s2DOr7hUgS2TBbuCuxZlpHzdRhZU5h+ihqo3ulbqv7tYtK/V4F2PTj7XIfRa9Dq+kyjjHm2WwA21/fm9GDaL4xh4T713/0AjqWUEN468UpV4GH+obgsOGUYn7ZOXKE+d/iZ+zBQoh+LATeiSjPJt5YbEls8J98YtuZIPd2iVsKTWjv90c0AumQycPuAv80OIizjjSzRox1CXzfggrQs0Gp1gc1mCsUBcR6E2kTCbiRVY+gYCcLkUoETYky9CB0nrBgfFM3XC0+hPzmNCZZwStJLy/VHbmFAkFqhgI/nV9Eo/M+Xbqv4QHL/YbSKBy+W0fFirDkdgQWw7heSOPq5X0HmyLtfQFno5+au8INK/vKj+wfXNwOBSAMuLUtLH807w==
+	+8vuazxHqafluojrObPhKF615WBEblT6ficv/+hoSHUHWHH93dQaSMJWY3dXah4YfzFAyJ+SEXfHX+r7B2S7AlFxpgsu/IMvfcBMZqw+n0EMo4+swkXZed0vgJCBKVJz/1T5jtDZgjQn/dUPWyiEeSHzVlLfI5Bm5UIrq9DRAg59qIxGr2y5R+FbVYLwwsyaxn2IHK6H4MRRbPp8D61+4Jp4pKErmfgH3Pz60FTJT/i3Y7nIUq4ptIZE3svBu2s9g5cjQwYFbKw9pz6Wd/abgHoIMKpPFcW+VOn6nWemWfxBCPRDHKtxNEcrD4MJ7Stv6cXgjU8LKIxx7mioYVPqt29aJ7YT5XCxK9YulCpHpdlDRwlWBsVZ491LZbJz+k4TGTWBD0QHFSOn7abFojbMeRbsShKOo0xx8HQeCFsW2MuKVYCeY1+nybVNz/cLifNEdmN7ywGoPbhuxgggSgX8YRsiWTsi3tXaKQ65p8+8Kt73ae6eOomec+dGFYKuwcQjf6ZfBD3cHdIFXgNCYlaFRWHO52dvw/zWf1ezXA2p+phaURlz4bv2RGuFvf8F76U83nzoialG+wNqJDwitX28/eNSOeo665J3UT532wUEfl/NEf0gxwOBri+ptGdUwsDFq3bWdaPb4mS8dQ9ximacwA==
 X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(61400799027)(23010399003)(11063799006)(6133799003)(261009223027099003)(16102099003)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261102130727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003);DIR:OUT;SFP:1102;
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(61400799027)(23010399003)(82310400026)(16102099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261021123027099003)(261102130727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261009223027099003)(11063799006)(18002099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	ff+uUUA9ay2GXtOI1WtiWq04sBJdUPNkBxpu69PWv8/+Au1f8YR03D15o3jl6UCMTC1NNVGXRp/rzxI/velM9VM8YXpKqgcH3e3CAjo+koJHx5SsMT+YVWlb7/UNUNRgOfWLERRPrFec+gqDrt6RL/uumLk7Mq+cSsJOvpmp03EjCGhxGdv2gODmasIbUjj1YJTkD7/4tdCqC26S2jpz4maXY9YbZZu3KYPeH14qdzTyzfItplg1vSP1kLPH9vSWk6BC2F8UIRNTpbyOqpJS71IwyImENct/cTsXt5yUSEAOmaTK3++B4loS6AbMwAxc6VHszry0LU3iS2ZWqNN1B7xT8Li+p3obO/PuUfUCfGJ466T5mGLtGlI0vbBxSu4tspautHal7efkXbmP3BVKLSDrLDdK24A2rHDDRFx4y1RO4pPLyU0TX6Vg9lty2JFX
+	E6rtyIbXJcFVgXtYd+7L9epb7guyw5vg++UG4xZ90z3KWU9kQ8IPJja+1RtOl6ksyUZTcbOlIJQF30Gxpqpc/CQKj2gy3TQSh29gFpnte6n0SjsmTXZycIG06u+82EdhwDK8fyYSn+3yFSq2s36dr3XbBtJ41rvN78M/sRKo9OLQ3CX/zbjiJ7dumZHVsCJIk4Ar0AKSCkcYrcKdS+Tiq0cHOpFSgLwhjlsI4KAEtlThWu2xUOxF5B5G6QoKa/C/cj+KKQ5GMnlyXcZS5A7rSM5zxQONKIOy3WpKWKatgYB0Pm28o/nLbEPRPS78zPSlLpUhvWcKJ5kswP6ojTTvtUGiMwGjSfyx181P5PeoeGixjIQ4FzaysYH9smV/VLMvvvdI7HiUZ6/65rG9pi7UBnnHvL8GbW2FEOcntR0R5umi+XoHrRKaE5zP5VGqQ/uN
 X-Exchange-RoutingPolicyChecked:
-	jGP7SKIBVTE4e/u+7ACI9hKkYogiYWAxkv7plbHzvdl4dZU6qujnd3T4QF1jeHFZhDCLm2fKq2pPyb0xCtxIwbRmOtXI2Qjjt5SQiQTjdga1TNKYgP/LFrwkce/j2PSXkcEQj1aAi2pVGsQ/bCGChgX+55H0qv3DsIvI0V3esRbh59wVuPct/W0pMVn+Xx2ewZhRJ0swAAOqh5MAXfcjNf231DSoCAmOJifjNCq7L+Y34bi5hHIKix/LjFvQGZDZw80qexZ9+PFabLApg6WLIfpXJ4M3301Ij+DlaOzJII34nKPzZQ8CdHElniayjfDrwJNzVQRdk7FkDeltOJF/zw==
+	cxv2LG9tiKUKeWze/1koqN9e5wrIotQWwjAL/5KvmkqXMsWNnnPcLktyXswNQcrMNSQ1DWT0hlYAFxfhSKoRrWpZbzQNUYf54F1/xcvsYxD0/shRDmybCHPwVHd0iSbnLRu+109lwWS0RD99i3jkqb1WfKnf0Uy7Pbte0QIs8oq5Y+z50aTq3HqhGUyUKwf5UW57tgsJ+6+/eq6W3IFkiDRY1jIoX75AM0x1EJa/FsYv1kVWLSPBAQ8vTVQB00UaeKexJg5iZkMF3UsWc8SZfL46d1BUioFPwhqbWnt1oS5FmjYgPGpqBDVb64WVRi4k0pc1GMcXvhIxUZj/Ki+tng==
 X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 14:14:15.3214
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 14:14:14.9131
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15c007f7-0364-4154-e9bc-08df5147b685
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c58bf84-ff1c-4137-af50-08df5147b644
 X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-SJ1PEPF000037AE.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-MWH0EPF000C6195.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR19MB7424
-X-Proofpoint-GUID: yalPMJ3HrLkeTDe5lx8yUmFGPGHfIYO1
-X-Proofpoint-ORIG-GUID: yalPMJ3HrLkeTDe5lx8yUmFGPGHfIYO1
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfXy0rA/TCDgb2q
- n5j3j6YBpHhxX5HRuhv0YziR/wxARweRs7d1a2H8GQ7FZdT/4I29EuheYqXbDlQjhHYwFlTQMxo
- MVmBxwBA69nSXJt0HcBVEN8wF/AxUd8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfX/2Iy4O/fUy2H
- irpWDfosXuuEeiDxQSeIdBgtGTw8U/boxegA9ifx7sJzM2O7tqojDFZriIhyZ370YtGyfHaT2hy
- Z7NncQLllk3iHLj4hrIaiKspQinOk0Hj8ZXl+q0fhbVPiMkE5yn3LD7XD7Lg1ob7Z/jkwanS8Dk
- m8TlHkdSvh4yGhExUemyXIrf+YMc00DHMXGqrRL1S+KK3qrakd4ri+iqzbDqCTkeJmQ3o9923CN
- 4duOqq/NxlGYbIga2hyZOLKO1z5SXVKfr33aAYiNwsQeWFABo1fTWQ36HYFgvktrfyJuAcYw2Ug
- R07TjzIY/izttmtqGx/0+09T4nDgC/RKme396dovEvlGGzGMdwCUxgAMFX1WyZT8sH7qPfThGpk
- wfFc39LjHq9pp9gWKPNMwWZxR0rSsf562zOsMfpaFeHSNfMmr2CQdSoYZGgQWqGbfN0SRzEcz6Y
- KeP0qor2aqg42Vz+bEg==
-X-Authority-Analysis: v=2.4 cv=S7xMU4sP c=1 sm=1 tr=0 ts=6b11793d cx=c_pps
- a=daxDSgogzWWW+9bXC0Fifg==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR19MB7125
+X-Proofpoint-GUID: CBNN3UtuqSbek091ybX5HxCK8yl3CPm1
+X-Proofpoint-ORIG-GUID: CBNN3UtuqSbek091ybX5HxCK8yl3CPm1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfX39/+mbmn6Ucg
+ JyOS6AfIMQCEvVZEqmU7p1eHsQcu1zRB53iQzF+55IUm616iT5Tgn9N2P11L5k0TH85WNqHxpML
+ tPHYxJ5WSw28nGl59XydOHqzubpMEBY=
+X-Authority-Analysis: v=2.4 cv=L7+I0OT8 c=1 sm=1 tr=0 ts=6b11793e cx=c_pps
+ a=Lzux+ftsp8NJ2nFuhgYiNA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22 a=w1d2syhTAAAA:8
- a=VihFFcK-PB8VhYcDvmoA:9
+ a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=Dj2-6B8FqX4mGL0U3gbX:22
+ a=VwQbUJbxAAAA:8 a=w1d2syhTAAAA:8 a=VCxekSB35Xx1IrWNsrAA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfX1I4xyBBIxMZM
+ NpTf3o4Wz0LkRSXbr4V7SDG616zHoTiykTcC1e3Cf08J4nPnJZ314stI8Ylg7ukIc77t6NVrXHb
+ kVfBmCUEQw4Z55TPohfpjqlMdk/X/7lprwktKz1yEcRXUo5qcolBjdEznwXHTN3u/qn4oyuNYjo
+ Ps7dGdPKIq+YY9Kwwq4KXuF+G/qWltMYFZqlQQNwsUl/6BYtekaAQkj6ELtY6EN4NzNpFOwsZ7m
+ zWikbtXUjwO70pf82g1Ja0VNWkWaGFAntFe8W1QPVI3P40Xh8aTe1jHLjgOfR42p0aPeCrcx1Jb
+ WwOnhNNrGgORoatnuchpN0t96M2zd4R4bzG6voBN72W93xjNzGGM7drqri6lTbHSGGYQj7qWqa5
+ UPsQEsur+L/WMa1beUrGlf/GM7D86tV3Kyeb2RupW/Fduss9edO0fvOkPvjFATmg4sTYez1tFre
+ thciSzFT18bgvEVMLAQ==
 X-Proofpoint-Spam-Reason: safe
 
-Currently, the CS35L41 driver does most of its system suspend and
-resume functions inside single suspend and resume callbacks.
+If there is any SPI Bus activity during a software reset, even if the
+chip select is not set for that Amp, the amp may not boot.
 
-Ensure IRQs are correctly disabled and enabled at the right times
-during the System Suspend and Resume process, to ensure we don't get
-spurious interrupts which cause issues.
+This affects both CS35L41 ASoC and HDA drivers. For HDA this also
+affects system resume.
 
-Additionally, move the GPIO reset into the .resume_early() callback to
-ensure both amps are reset first, before the .resume() callback is
-called for each amp, in the case where there is a shared reset.
+Whilst the driver needs the amp to be reset when coming out of system
+suspend, the driver will try to toggle the reset GPIO off and on to
+ensure this occurs. If a reset GPIO is not defined for the amplifier,
+the amplifier will not probe - unless the amp is using a shared reset.
+In the case of a shared reset, the GPIO will control resets for both
+amps anyway.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=221161
+Fixes: 9bfbc1af0713 ("ALSA: hda: cs35l41: Add common wait_for_boot api and reset_and_boot api")
 
 Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
 ---
- sound/hda/codecs/side-codecs/cs35l41_hda.c | 101 ++++++++++++++++++---
- 1 file changed, 88 insertions(+), 13 deletions(-)
+ sound/soc/codecs/cs35l41-lib.c | 50 ++++++++++++++++++++++++----------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codecs/side-codecs/cs35l41_hda.c
-index 2e2bf231d3fc..b30f000dab71 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
-@@ -942,18 +942,27 @@ static int cs35l41_system_suspend(struct device *dev)
+diff --git a/sound/soc/codecs/cs35l41-lib.c b/sound/soc/codecs/cs35l41-lib.c
+index 9e6bed22fbdb..e11810795ee8 100644
+--- a/sound/soc/codecs/cs35l41-lib.c
++++ b/sound/soc/codecs/cs35l41-lib.c
+@@ -13,6 +13,7 @@
+ #include <linux/regulator/consumer.h>
+ #include <linux/slab.h>
+ #include <linux/firmware/cirrus/wmfw.h>
++#include <linux/spi/spi.h>
  
- 	dev_dbg(cs35l41->dev, "System Suspend\n");
+ #include <sound/cs35l41.h>
  
--	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH) {
--		dev_err_once(cs35l41->dev, "System Suspend not supported\n");
-+	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
- 		return 0; /* don't block the whole system suspend */
--	}
- 
- 	scoped_guard(mutex, &cs35l41->fw_mutex) {
- 		if (cs35l41->playback_started)
- 			cs35l41_hda_pause_done(dev);
- 	}
- 
-+	/*
-+	 * The interrupt line is normally shared, but after we start suspending
-+	 * we can't check if our device is the source of an interrupt, and can't
-+	 * clear it. Prevent this race by temporarily disabling the parent irq
-+	 * until we reach _noirq.
-+	 */
-+	if (cs35l41->irq)
-+		disable_irq(cs35l41->irq);
-+
- 	ret = pm_runtime_force_suspend(dev);
- 	if (ret) {
-+		if (cs35l41->irq)
-+			enable_irq(cs35l41->irq);
- 		dev_err(dev, "System Suspend Failed, unable to runtime suspend: %d\n", ret);
- 		return ret;
- 	}
-@@ -963,46 +972,110 @@ static int cs35l41_system_suspend(struct device *dev)
- 	if (ret)
- 		dev_err(dev, "System Suspend Failed, not ready for Reset: %d\n", ret);
- 
-+	dev_dbg(cs35l41->dev, "System Suspended\n");
-+
-+	return ret;
-+}
-+
-+static int cs35l41_system_suspend_late(struct device *dev)
-+{
-+	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
-+
-+	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
-+		return 0; /* don't block the whole system suspend */
-+
-+	/*
-+	 * RESET is usually shared by all amps so it must not be asserted until
-+	 * all driver instances have done their suspend() stage.
-+	 */
- 	if (cs35l41->reset_gpio) {
- 		dev_info(cs35l41->dev, "Asserting Reset\n");
- 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 0);
- 		usleep_range(2000, 2100);
- 	}
- 
--	dev_dbg(cs35l41->dev, "System Suspended\n");
--
--	return ret;
-+	return 0;
+@@ -1588,6 +1589,18 @@ int cs35l41_exit_hibernate(struct device *dev, struct regmap *regmap)
  }
+ EXPORT_SYMBOL_GPL(cs35l41_exit_hibernate);
  
--static int cs35l41_system_resume(struct device *dev)
-+static int cs35l41_system_suspend_noirq(struct device *dev)
++static bool cs35l41_is_spi_regmap(struct regmap *regmap)
++{
++	struct device *dev = regmap_get_device(regmap);
++
++	if (!dev) {
++		dev_err(dev, "Failed to get device from regmap\n");
++		return false;
++	}
++
++	return (IS_ENABLED(CONFIG_SPI) && dev->bus == &spi_bus_type);
++}
++
+ int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap)
  {
- 	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
--	int ret;
+ 	ktime_t timeout;
+@@ -1627,27 +1640,36 @@ int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap)
+ {
+ 	int ret;
  
--	dev_dbg(cs35l41->dev, "System Resume\n");
-+	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
-+		return 0; /* don't block the whole system suspend */
-+
-+	/* Handlers are now disabled so the parent IRQ can safely be re-enabled. */
-+	if (cs35l41->irq)
-+		enable_irq(cs35l41->irq);
-+
-+	return 0;
-+}
-+
-+static int cs35l41_system_resume_noirq(struct device *dev)
-+{
-+	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
+-	ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
+-	if (ret) {
+-		dev_warn(dev, "Failed to write software reset: %d\n", ret);
+-
++	if (cs35l41_is_spi_regmap(regmap)) {
+ 		/*
+-		 * If the write failed, it is likely because the chip is still booting after a
+-		 * reset. Wait for boot, then retry the software reset. If the initial write failed
+-		 * for another reason, then either waiting for boot, or the second write will fail,
+-		 * So we can return the error then.
++		 * If there is any SPI Bus activity during a software reset, even if the
++		 * chip select is not set for that Amp, the amp may not boot.
+ 		 */
+-		ret = cs35l41_wait_boot_done(dev, regmap);
+-		if (ret)
+-			return ret;
++		dev_dbg(dev, "Preventing Software Reset on SPI\n");
  
- 	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH) {
- 		dev_err_once(cs35l41->dev, "System Resume not supported\n");
- 		return 0; /* don't block the whole system resume */
- 	}
- 
-+	/*
-+	 * WAKE interrupts unmask if the CS35L41 resets, which can cause
-+	 * spurious interrupts, and the interrupt line is normally shared.
-+	 * We can't check if our device is the source of an interrupt, and can't
-+	 * clear it, until it has fully resumed. Prevent this race by temporarily
-+	 * disabling the parent irq until we complete resume().
-+	 */
-+	if (cs35l41->irq)
-+		disable_irq(cs35l41->irq);
++	} else {
+ 		ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
+ 		if (ret) {
+-			dev_err(dev, "Failed to write software reset on retry: %d\n", ret);
+-			return ret;
++			dev_warn(dev, "Failed to write software reset: %d\n", ret);
 +
-+	return 0;
-+}
++			/*
++			 * If the write failed, it is likely because the chip is still booting after
++			 * a reset. Wait for boot, then retry the software reset. If the initial
++			 * write failed for another reason, then either waiting for boot, or the
++			 * second write will fail, so we can return the error then.
++			 */
++			ret = cs35l41_wait_boot_done(dev, regmap);
++			if (ret)
++				return ret;
 +
-+static int cs35l41_system_resume_early(struct device *dev)
-+{
-+	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
-+
-+	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
-+		return 0; /* don't block the whole system resume */
-+
- 	if (cs35l41->reset_gpio) {
-+		dev_info(cs35l41->dev, "Deasserting Reset\n");
- 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 0);
- 		usleep_range(2000, 2100);
- 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 1);
++			ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
++			if (ret) {
++				dev_err(dev, "Failed to write software reset on retry: %d\n", ret);
++				return ret;
++			}
+ 		}
 +		usleep_range(2000, 2100);
  	}
- 
 -	usleep_range(2000, 2100);
-+	return 0;
-+}
-+
-+static int cs35l41_system_resume(struct device *dev)
-+{
-+	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
-+	int ret;
-+
-+	dev_dbg(cs35l41->dev, "System Resume\n");
-+
-+	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
-+		return 0; /* don't block the whole system resume */
  
- 	regcache_cache_only(cs35l41->regmap, false);
- 
- 	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
--	if (ret)
--		return ret;
- 
- 	regcache_cache_only(cs35l41->regmap, true);
-+	if (ret) {
-+		dev_err(cs35l41->dev, "System Resume Failed: Boot Failed: %d\n", ret);
-+		if (cs35l41->irq)
-+			enable_irq(cs35l41->irq);
-+		return ret;
-+	}
- 
- 	ret = pm_runtime_force_resume(dev);
-+	if (cs35l41->irq)
-+		enable_irq(cs35l41->irq);
- 	if (ret) {
- 		dev_err(dev, "System Resume Failed: Unable to runtime resume: %d\n", ret);
- 		return ret;
-@@ -1015,7 +1088,7 @@ static int cs35l41_system_resume(struct device *dev)
- 		schedule_work(&cs35l41->fw_load_work);
- 	}
- 
--	return ret;
-+	return 0;
+ 	return cs35l41_wait_boot_done(dev, regmap);
  }
- 
- static int cs35l41_runtime_idle(struct device *dev)
-@@ -2083,6 +2156,8 @@ const struct dev_pm_ops cs35l41_hda_pm_ops = {
- 		       cs35l41_runtime_idle)
- 	.prepare = cs35l41_system_suspend_prep,
- 	SYSTEM_SLEEP_PM_OPS(cs35l41_system_suspend, cs35l41_system_resume)
-+	LATE_SYSTEM_SLEEP_PM_OPS(cs35l41_system_suspend_late, cs35l41_system_resume_early)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(cs35l41_system_suspend_noirq, cs35l41_system_resume_noirq)
- };
- EXPORT_SYMBOL_NS_GPL(cs35l41_hda_pm_ops, "SND_HDA_SCODEC_CS35L41");
- 
 -- 
 2.43.0
 
