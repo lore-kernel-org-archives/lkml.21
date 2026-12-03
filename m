@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298746;
-	b=voNw5TOeZiftMEC+8E3jUj5Q4NkQFBiWsw3qBIVYrUhRn2BmiAEk5dHPW066LYaBki5n
-	 mNs/HaFyIbKPd9x7jo1J+iuOEJ/ASnksTJZT0SmwLDJMQbRyuPvXEyqLxoRku5dbipo36
-	 +XZBziq8KwgVgRiUPhCIXJOFiXMrdtp3L8x/bMWhghq265vUWHq4kzvV9we5Q8W2BltrC
-	 jchWEzPLtel/glr88FC4DakrmMUJDAYShOVNqaFdwPIeON+vaSlq2zhQFzUij7GC+3DFN
-	 5GrX8IjEtqerHoiNkhIbokfdldzlIRRFKC1WmYJF0DNdTCRB5e7KAkR2FktHZyb2FAg==
+	t=1796298747;
+	b=HJf0wu4j661ugaeIBYwZHBL5jU3hzipc31qTPlKqBykPpxgP9FqoWTNj2cjpYhYZMbgd
+	 MV+d2x1Na/C1wP3p/j8AZ35USeHeqreB2GwPuCgDEZ9P3/n2cA7EThqmvsOMAhjfZnLY1
+	 Cc5Du23WHinldFj2saNsgepYEznqNIijXfgwN7HNndoKCykGJDb3fkVYJ0EZyHDVTECv7
+	 c45R9sv0et9cTx5Sko2RZVadpW5qw/ZUQX5DLoYp3ZWZEkVAJq9cqosG4AxCJOJMe6yak
+	 i1OtKInD166QDbTAIGsmraQu1RL5t1HqqR7DGTGtIL92koIO68w9LlNYEFezeH4+7cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bf+b4r/xTYPEe8P3HZ4XOtYAF5gDq/K9lMAnQoOiML4=;
-	b=lIcLviafl7teLNLwResSxoZZY77orMlLefFWsh/MCoijtd6prx1rh5b3EO4t7ncuyzQW
-	 hZwl9OuoPZ0BO1mzDhdUS5u+GJHOZ2K6n/WalwVbWUQf9W8iJskFGJY6BzJn2+3p3D1bs
-	 ql7CkHo3oG5uK0E+5sqEb37GQDayIAkeLlSN0DQ1N4mfsui/nj5VF6F5CGEuxNk5dYTds
-	 Wmu7OSGB47gHWQbHMzx4aeGhKTYbmWMvGvW8MigBxF/ft5EL8RFDidN9UytHbcsyBE65k
-	 ZjjdW+NiNZZwJnRq3iVKaPuerzj+ticSRNgMmd9/3M5I0+1d+QD6kHViM3tNlMfC1mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298747;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eyKnrh0kyPzh09md+KD27/2C2it6a4e7hct4PSKbStM=;
+	b=oMIV6ZvnOx9PkOy6SH/zogY6x5+POu6jB8HeQliAkZjYFiYBIHkrXZUFSL3ytdD1yYqd
+	 OLNVHTOsgErtgI2pKET0BAtWXv/3r3nMpHa6J0J0fzZMq28JeEFwylRjP/f04kKOMhhRe
+	 W4NdowVahMJq4xZQTfQBEF5qV50nkNOK+YLtgCC5Mt0yGQ4/CteboE9iPj72vfvZCRtpm
+	 5JGFBF55X05FCOzr6kytuM+WKACrFBQ4bhgbajBA9QOU4v0PAZYmkWq0swtHyyHgLPpxu
+	 PTU6cVyi2fFo72A3jvFDfZDHQ4uT3Rxv52gGf4bsfMf7XB+2MIzqwO/hJ8p/C0GMqfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDZoqYFl;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ug1tr58E;
+	arc=none smtp.remote-ip=95.215.58.124
+Received: from mta1.migadu.com (out-124.mta1.migadu.com [95.215.58.124])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B98606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B98606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2BD606A336
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2BD606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDZoqYFl
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso5835870a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:52:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796298745; x=1796903545; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bf+b4r/xTYPEe8P3HZ4XOtYAF5gDq/K9lMAnQoOiML4=;
-        b=tDZoqYFl9LgKf3ndKsNPLSuIjR+3vZH0I3T9Ud7OFvG3doQh+cazaIC05IYmUbR/Fm
-         YOCh5xA4nq3enDruyWgerpeYM5XiYgNyRQM/E8SnLNdfnPXypxG3UTS4oBUGXMYXjvXM
-         Zz0ZIiSBagVaUq758jUzql3uaEnMqupEXn0EdLkPJFJSmNGeEe6mqhzENGd0pPNwca+x
-         Ec2g/9XI2VEjXlcDoFamFFA6aXP19VSP3oYw3+9GLfNu/3BmKTTvMvGRBNsqVO10U16G
-         jOe0pwlWqpug7v7Okvp7vY7mLgGNitZ6K1yvPvkDgMTMCAb4mQEGarHl7M9qnC7ysbyz
-         mWqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298745; x=1796903545;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bf+b4r/xTYPEe8P3HZ4XOtYAF5gDq/K9lMAnQoOiML4=;
-        b=wTyZQsyzBAKCrf9C3wufIipxvp0eu+q4XpjUnAhN4+v8lod6UUp6DrbVOMHgJ503P4
-         xu+pbK8eXRgVdpoFNmeY2byDx9K0QYtfWuMuJV8sofznL6Q5lDc1nNmL+fVm/lW9hONK
-         Vq/4X/wxI2pQjNmUF0eIeNht2A0dz4VKY3ZygrgRvYfg1Q8mv8Bzc3N2WSMXAuQI0Wbf
-         i9DvAidZvihdsfqxp2cmg2FQnDCN/Fj61X+af1jUKVX3FAati7mQjC+pfw8REIpuZpkb
-         EcBkTlYTRv+9SWSCsYJKYU2yNn5erUz9nKM091iZcPLltJQDQnnWcThdlmUzg4V06ipR
-         jv0w==
-X-Forwarded-Encrypted: i=1; AL+hErFm58zlUe6B7v1ErW+ec/kZq6SD47VlI9xJ62WEGxXGlYzSi+idsc1RyE3vqXJDEqv8DgwaZZXhuOQBzBE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eHD+O9vsfb3oC3sLqeQ+04wafbBtvSTRnq7m6YRmTUZvo/qPs
-	SrAHs0PZSoZTGD6rMeBYzz9Pem3DbOohhcyo8z0KCi1O3qEKd+d+IX/7
-X-Gm-Gg: AZFdTZdlgBEGa3cmLhkPKU8axKNa1fiKuTsHT0JoCQGPYRucb4KuuWwdfr5KXjuIwQJ
-	u0cVbR67AqwbgzbOyelmwI3M2N/vJwZYYqqHwtKDXoRyIQj7qOi68D1MLEAVZrZgzjJ4uBwVmHb
-	/D5REe2+Q2oLJTa8HELJoR8LDFpRZ8QgFbbJCqkFqiHl9J2/84oFhhtLywzJJdTkoML/M4NnCf4
-	YkyobNpCwwbmBpq12ant7P5azBHt+P5MKRJGH1XeRM995TWkqO43epfkDuhZ5mLaST6zK92vRrI
-	Npl1ic3cw/4GCZBgbqrawgf6U3PVXvtj3+2aP2bg3hy6oIHsUlXpZ4P9gdKt6RZNZ1CMF4tDxpg
-	xUNXQC/jdIpkVXL4YsZAQdUPDU6lz7QwUwAh6h1sQ4QNWOKLNPWIzVzwO+5pbJdF6Z9Ey+MMKa2
-	YoVHUDfY862NF/DFs08C37YyxAvjgSXwUPMYVMJDHenv1bgQ5ZWPcT/It0ay86z/I968erBiWgN
-	FReW7muJ5bdKEVFy8Zdz9G41feOnE4x1Pfjkhv1a+5p6bIJxlr/iqwAdiv62cuEW9IiovbPTCBc
-	Authq9j3PSG1TEvKAvrtFyDtd+DTwZRg+nCYEtZhtlGsGok/CcBDXeSQXpT2
-X-Received: by 2002:a17:90b:1e4f:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b535eb5fadmr21322922a91.27.1796298745050;
-        Thu, 03 Dec 2026 03:52:25 -0800 (PST)
-Received: from localhost.localdomain ([64.118.140.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm4026470a91.9.2026.12.03.03.52.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 03:52:24 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: tytso@mit.edu,
-	adilger.kernel@dilger.ca
-Cc: jack@suse.cz,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	hughd@google.com,
-	david@fromorbit.com,
-	linux-ext4@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ug1tr58E
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DVszrLujsKWbX3LWrEisICdCCSGc9CgmggSpUdos1m4=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796298745; v=1; x=1796903545;
+ b=Ug1tr58ExGm8RfLogVgkf2yYqmKWlstVuJ2oE3pVHnna/Z6y2EPkVzjQO5lNr3tH3yQHTmwX
+ x/PaOt29WB1j5aNWcMVHTvGjRp9W7poHET7S0nhP1POsGRYPnUjUmEq0v9f+yutr+0ATjaXQ6QY
+ JVit9jFca7/xJai5oeChW060MV7QtlA9kpRLfcKziLZhEHHhYBVu2+8tmLaG+lWX0GY/ANS8fE7
+ i/2ZXKz1nozd89Q1yCydfcGlKiVt0L/6oXDMIR5FoOW/oGgu+vDQBje9z3U6i0doLFwIz5qJ6cw
+ GJOGotlZ/lTgMenlLhXib2aG3vdL3/SESpmzI+6qR6BXA==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 91443306d5cf5787;
+	Thu, 03 Dec 2026 11:52:25 +0000
+X-Mizu-Trace-ID: 91443306d5cf5787
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 19:52:20 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] ext4: punch hole beyond i_size
-Date: Thu,  3 Dec 2026 19:52:01 +0800
-Message-ID: <20261203115201.48810-3-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203115201.48810-1-dingf3ng@gmail.com>
-References: <20261203115201.48810-1-dingf3ng@gmail.com>
+Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
+ documents
+Message-ID: <axFX9FWlnpyuoXUd@wyuan.org>
+References: <20261123110637.172045-1-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,98 +67,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123110637.172045-1-chenyou910331@gmail.com>
 
-ext4_punch_hole() returns early when the hole starts at or past i_size,
-and otherwise ends it at the block that holds i_size. Blocks that
-fallocate(FALLOC_FL_KEEP_SIZE) allocated past EOF can therefore never be
-punched out; only a truncate frees them. XFS and tmpfs remove them.
-fallocate(2) says that "within the specified range, partial filesystem
-blocks are zeroed, and whole filesystem blocks are removed
-from the file".
+On Mon, Nov 23, 2026 at 07:06:23PM +0800, Chen-Yu Yeh wrote:
+> I previously promised Jon that if no contributors stepped forward
+> within two months, the maintainers would have to produce some results
+> ourselves.
+> 
+> This series adds zh_TW translations for 13 process/ documents that had
+> no Traditional Chinese version, and moves each one from the TODOList
+> into the toctree of process/index.rst.
+> 
+> It is independent of the "resync translations with the English
+> originals" series sent alongside it, and applies on its own.
+> 
+> Terminology follows the decisions in that series; whole-file
+> terminology unification and the glossary.rst update will follow
+> separately.
+> 
+> The series is based on the docs-next branch of
+> https://github.com/kernel-zh/linux-zh_TW.
+> 
+> Changes in v2:
+>  - Drop the seven labels that nothing refers to (Dongliang)
+>  - handling-regressions.rst: display the zh_TW path in the :ref:s that
+>    point at zh_TW labels, so the text matches where the link goes
+>    (Weijie)
+>  - maintainer-handbooks.rst: link to the zh_TW development-process.rst
+>    instead of the English one
+>  - Collect Weijie's Reviewed-by on 01, 03, 04 and 13
+> 
+> v1: https://lore.kernel.org/all/20261106113545.708896-1-chenyou910331@gmail.com/
+> 
+> Chen-Yu Yeh (13):
+>   docs/zh_TW: process: add researcher-guidelines.rst translation
+>   docs/zh_TW: process: add cve.rst translation
+>   docs/zh_TW: process: add applying-patches.rst translation
+>   docs/zh_TW: process: add maintainer-pgp-guide.rst translation
+>   docs/zh_TW: process: add changes.rst translation
+>   docs/zh_TW: process: add handling-regressions.rst translation
+>   docs/zh_TW: process: add deprecated.rst translation
+>   docs/zh_TW: process: add kernel-docs.rst translation
+>   docs/zh_TW: process: add maintainer-handbooks.rst translation
+>   docs/zh_TW: process: add contribution-maturity-model.rst translation
+>   docs/zh_TW: process: add conclave.rst translation
+>   docs/zh_TW: process: add threat-model.rst translation
+>   docs/zh_TW: process: add maintainers.rst translation
 
-A 4096-byte file with 1 MiB allocated by FALLOC_FL_KEEP_SIZE, then
-PUNCH_HOLE|KEEP_SIZE over [4096, 1M), on v7.4-rc5 (x86_64, QEMU):
+To avoid excessive noise, I just leave my Review-by for the whole
+series here,
 
-   ext4   st_blocks 2048 -> 2048
-   xfs    st_blocks 2048 -> 8
-   tmpfs  st_blocks 2048 -> 8
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-Hugh Dickins reported this in 2012 [1]. Allison Henderson's fix removed
-the early return [2], and Lukas Czerner carried it in a later series,
-but it was held back: the LSF 2012 discussion concluded to wait for range
-locks rather than take i_mutex for a punch beyond i_size [3]. Today
-ext4_punch_hole() always runs with the inode lock held.
+And a few comments (nitpicks) later in each patch.
 
-Remove extents up to the end of the range. Zero partial blocks only for
-a hole that starts below i_size, and not past the block that holds
-i_size, so nothing past EOF is written.
+By the way, I'm planning to combine this series with the previous one
+[*] for Jon to bring into 7.4-final, so I will also manually add my
+trailer.
 
-[1] https://lists.openwall.net/linux-ext4/2012/01/12/3
-[2] https://lists.openwall.net/linux-ext4/2012/01/14/7
-[3] https://lists.openwall.net/linux-ext4/2012/05/16/3
+Thanks.
 
-Reported-by: Hugh Dickins <hughd@google.com>
-Fixes: 2be4751b21ae ("ext4: fix 2nd xfstests 127 punch hole failure")
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
- fs/ext4/inode.c | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 26cf00ff8..7f491a723 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -5356,6 +5356,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	ext4_lblk_t start_lblk, end_lblk;
- 	loff_t max_end = sb->s_maxbytes;
- 	loff_t end = offset + length;
-+	loff_t zero_end;
- 	handle_t *handle;
- 	unsigned int credits;
- 	unsigned int partial_zeroed = 0;
-@@ -5371,19 +5372,16 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
- 		max_end = EXT4_SB(sb)->s_bitmap_maxbytes - sb->s_blocksize;
- 
--	/* No need to punch hole beyond i_size */
--	if (offset >= inode->i_size || offset >= max_end)
-+	if (offset >= max_end)
- 		return 0;
--
--	/*
--	 * If the hole extends beyond i_size, set the hole to end after
--	 * the block that contains i_size to save pointless tail block zeroing.
--	 */
--	if (end >= inode->i_size)
--		end = round_up(inode->i_size, sb->s_blocksize);
- 	if (end > max_end)
- 		end = max_end;
- 	length = end - offset;
-+	/*
-+	 * Blocks past i_size (from FALLOC_FL_KEEP_SIZE) are removed too, but
-+	 * nothing after the block that contains i_size needs zeroing.
-+	 */
-+	zero_end = min_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize));
- 
- 	ret = ext4_update_disksize_before_punch(inode, offset, length);
- 	if (ret)
-@@ -5394,9 +5392,12 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	if (ret)
- 		return ret;
- 
--	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
--	if (ret)
--		return ret;
-+	if (offset < inode->i_size) {
-+		ret = ext4_zero_partial_blocks(inode, offset, zero_end - offset,
-+					       &partial_zeroed);
-+		if (ret)
-+			return ret;
-+	}
- 	/*
- 	 * On the iomap path, partial invalidate of a folio without an ifs
- 	 * leaves sub-block dirty bits uncleared.  Drain writeback before
--- 
-2.39.5
-
+[*] https://lore.kernel.org/all/20261123110637.172045-1-chenyou910331@gmail.com/
