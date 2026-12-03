@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264403;
-	b=adxaSzJI2Unpp06IRh6lI6Q8mFlLpbAIC8wFpv6GeGYTusHdkdjxxafVEZJEfFjgNQBt
-	 EAjz+fewI8m2ywIK1TnbvYexw8PQD4TMz2puncbq+oltEKn7zvXfTw1FGlv4U/R5+bNmd
-	 6lKUyixP6kMKfnMliFQOv55hJ8kBVzmoMldZEuyY8Cj3mUv4fkPFsps3d7jE9QQTgyZLS
-	 RnaItIvmuOGkCLjmY2F1Y8BjqMWp1zrRvnWLpRbvjHm7A6bAf+7YUb0iDxrV+zD3mbgls
-	 94x3L+WyQU1rUZrvPzPbaap4rrpi2xQND+sXqIZkVesdA7A3lac3qsSXyKndBxTvWog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264403;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nTSQDaCRc9t97HCMjsKHwpqW1khuTOJ7o6WfK3jh1uw=;
-	b=BTTdqZcf0gaXxrDzInJF/KVdcMfoTfCJzAYdaJUoGH5iFm2TkP0g8miHZvFf85O0itL9
-	 22hHO8S0THBzvpa0nQ2C0CZbgV4fSEJJhICHMEt7SNnidkKzP8Wpd06DMzms+36be+16S
-	 Z29cks4YmcdvvBifHiIBiGHPdVX4ROUqk1aaQEEptnhfSvmeXzYTJgDh9PKTUjySkf6tC
-	 fuqnwz9V/Y3YVj1paUmXjaxRVKb4VJIezHCU3E0bqwGXTMVdZ4246ipuWgQcFhQGxuHPT
-	 VTaL+CjO3M3QpL2tm8svWtwlrOAl6O79lute6D1x9IZF3URQQQwBDGK78sbnrRe1g8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7jtTZlq;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796264399;
+	b=3wBOnXFtSTYXaeT1+ffKasstpoCZF0bJxTIyAf/+Nb9s/SXlyu0zBiuS1FvuhBrDsYkK
+	 B3QugU//pK+N8bQI4ep9QAhi5vSivO81/2nTsjLvEEzio6lu0jAPjcBsauLDHDMqwTUUf
+	 atyQ1L/oUrhTiIqhIqFMZYb1I+YiI/SM/R3qiuBWY8gOsnrBIVKeMp/UtOW/cncw2acw2
+	 B9cbGC3p9lAlXOa85WdXYHSaWDaEjRcDBXRT5jByZFc/Nxo0u29ZHi7z+I2COt1Kz+nym
+	 SdTKbsIECHgYfWwIsxe7VtWnNuaJDS9YLwW3XtKNgBzPsECt1k1Rb6D1TRfx3aWuXsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264399;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lj2+cu8YjyXRAzl/9cxHan7SLFf0Zf4Tt9VRQ1ijL38=;
+	b=4OMgUAxrDE2jDLkjm+EwoRuOa4sziuSsElPxHNblIzHwE2tAJt3/IRkeTZO5+xeEKr0v
+	 tvns/HumqigqHTeKEGpDDml8qYngj0ng3nzf+QDqwf+FgJGHvsxtUeyy/NmWNnN0m4BZe
+	 GVGdNb9gi9ETNYEvqrksGIbzlKj4ihIUmoYYxobyQKwu1uNiDR+qa6b0HPHrMIu5tCm+J
+	 61YCpNvAWJvS8YEsPClengLyRYCpXC41Ig8q1CWMpjuxEkX8asaBLZl/n4uyDTzljDV36
+	 3dT1rZUXVd5KWRRr5HCA22iSZjx5x/QyLDBce/JQxhmIdLJ+wEDX7EtamI+6QKWkeTw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIgfUVNB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826F5606A695;
-	Thu,  3 Dec 2026 02:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB6B606A32D;
+	Thu,  3 Dec 2026 02:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7jtTZlq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855F71F00899;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIgfUVNB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796264399;
+	b=Nh9VMozm+0bsyKCZDxSgbEZ1zEab4S+PArwOtPtGZL3UhWlb8UGpGtp4xefXWbs/DPzs
+	 Kh/xQbMcu4umfBngL2KTK7OAG22yKph1EFTxwSQtnrj0Re8xnFFXFsVV5VvWgkZdSnzII
+	 lu72megtSs7uLCvy0KqkheUyC3krT3xpzvkkzqVOTIL4bOon0/xm0NNA07E+uZVtcjkGZ
+	 R1gAwj08ix/PJO9/ww62XBLvbksWg3hVokDKmQFoVJmRQJQXOcXOav1E8CjVhSRZZ+ip2
+	 0eI9ptjFk8Kx9AAmBZqpwXhPjzDBi/rg+zBjH3cHNcjOocAYBmkanmYSPvjBOLZrwkw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796264399;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lj2+cu8YjyXRAzl/9cxHan7SLFf0Zf4Tt9VRQ1ijL38=;
+	b=wBbTC5D6Mj3sQE8ThN/GhXqqIWkkA0mJQQQzUFZh8MBUOhgcIFCnDswyhD8eXMu+NPVl
+	 687EmSvm3SyNQbNwxF97i+BMmEQBfuNUENVMuq+vqX9xYdKaFz6fAlx5i4ZRMPEdNTJXZ
+	 bFx95c2PeqNXVi41UzkhhEiqgegYR3aoDRF7ed0xcvpEUAM8qAFVQbRW6PYYsOFNs9SCN
+	 Ei9YUpoFUJoxEuNargIXfCNGIJe74KJn0BtgTGL2lFZJFsGWHl+hOOK+IZPPpnssdONf9
+	 6bGHIHTavFeMtzZ+IMg99o2ROtlvCOIxAd+dZxl7L3RE82yUGuvKJelSCPh6GAmn2ng==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6BA501F00896;
 	Thu,  3 Dec 2026 02:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796264403;
-	bh=nTSQDaCRc9t97HCMjsKHwpqW1khuTOJ7o6WfK3jh1uw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L7jtTZlqwP6MmhjgnlEr2It67Z4c4o6gkMnLgxi72PxDQ0+NkLxq/t1/WTMyc79s1
-	 bvaf05GYnnpt0jAcap6MHSzRe+9bLEZhJgyo9OdeNclOYpt4kv+4vpyQqnz+ine4iv
-	 TiuWImMN92zzZHoD5+cMyRIKxoBt1VpuYSYJ78L2HOqaeC2gz9qjWIiP/QU/Lpw0HI
-	 tohnC9mQhhIIC40ZK0Co+pPFAovajPUUlxjxNOmbmJFU7yJdLsx5c9cfxEf15P9tmb
-	 pmTzSY/dyBybKOOnAjLkx73x9O5Pn1UBOjEpxCUBXTkBQHdLyy3Mmdc0y8oFz7Rpfu
-	 oGTsyiuZxa71A==
-From: Yixun Lan <dlan@kernel.org>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Sandie Cao <sandie.cao@deepcomputing.io>
-Cc: Yixun Lan <dlan@kernel.org>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/5] riscv: dts: spacemit: enable WLAN and Bluetooth on DeepComputing FML13V05
-Date: Thu,  3 Dec 2026 02:19:55 +0000
-Message-ID: <179626436077.1505705.7636630993921466447.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261116085725.951253-1-sandie.cao@deepcomputing.io>
-References: <20261116085725.951253-1-sandie.cao@deepcomputing.io>
+	s=k20260515; t=1796264399;
+	bh=lj2+cu8YjyXRAzl/9cxHan7SLFf0Zf4Tt9VRQ1ijL38=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=QIgfUVNBy+9h23jM+cL5SVsN5mUXaFY4S+SaNLpXcE1+YkOpLTUx2dfuE5Uempt06
+	 cw6mTcL1zNCcF62+NWTXLv7Lyoh9cKlqP+tyHVekXBLkGy7jt7GduVYE3SThc2LzU1
+	 6dTzDq7kBooOCvY7wCfixJso8MDeBFyHnbXknFY0HsA554HkB0RCnWREdyKWEFM1KW
+	 y8O3S1z88VOlm6R/7IdQhBgJs4wDU1erV0DAqLPsuNWwyAkumkPikD9Bhb3XMS0TvL
+	 hU/WnRamFllPAiYrtdW8+fXtemh299o458Cl+z18I6AoQobG/sISGvCeRGMnE7mhjO
+	 E6CLMmREAlXMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EBB764F754;
+	Thu,  3 Dec 2026 02:19:57 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
+ lukasz.luba@arm.com
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ bchihi@baylibre.com, nfraprado@collabora.com, linux-pm@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 3/5] thermal/drivers/mediatek/lvts: serialize
+ lvts_set_trips() per ctrl
+Date: Thu, 03 Dec 2026 02:19:59 +0000
+Message-Id: <20261203021956.43607-4-iasnezhkov@gmail.com>
+In-Reply-To: <20261203021956.43607-1-iasnezhkov@gmail.com>
+References: <20261203021956.43607-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,32 +93,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796264396; l=2410;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=UA2uf0fWs08E58FTdOaKbB2OPmO8L5ckiPmUlNVnhTo=;
+ b=6uCA0rL/z8AOMCahPpIRQiuAK6SU5dgT2uNGfzeTKQGU8ROROMdIxyrCyL3TLWBQ28aZZoLR2
+ F22MMrmqVHJCH+UUixaLyfhNXxYBlzOy+MwkiPQ2qsXSmUq0WXCGPMd
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, 16 Nov 2026 16:57:25 +0800, Sandie Cao wrote:
-> This series updates the DeepComputing FML13V05 device tree to describes
-> the console UART as 115200n8, add rfkill nodes for WLAN and Bluetooth,
-> model the 3.3V supply of the WLAN module, and enable PCIe node.
-> 
-> The series is based on next-20261113. The DeepComputing FML13V05
-> device tree depends on [1]. The PCIe driver depends on[2], which
-> in turn depends on [3] and [4]. The PCIe node depends on [5].
-> 
-> [...]
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
+Each struct lvts_ctrl manages up to four sensors, each registered as an
+independent thermal_zone_device with its own tz->lock. Concurrent
+lvts_set_trips() calls for sensors sharing a controller therefore run
+without mutual exclusion while updating lvts_ctrl->{low,high}_thresh,
+performing a read-modify-write on LVTS_MONINT in lvts_update_irq_mask(),
+and writing LVTS_OFFSETL and LVTS_OFFSETH.
 
-[1/5] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add 115200n8 to stdout-path
-      commit 715a21ec2884bb1c832d1bc0c6b7f86e1d70471d
-[2/5] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add rfkill node for WLAN
-      commit 557d6cda1ec5e39c72be24b7dc9828b18e3e1ad2
-[3/5] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add rfkill node for Bluetooth
-      commit 442a9b7b365cf1c1f6384afa917afabc6f8a783e
-[4/5] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add WLAN power regulator
-      commit e2d2c3b689275f270b4e122d9095c057e3573cc5
+Two concurrent callers can lose each other's LVTS_MONINT enable bits or
+leave the programmed threshold registers inconsistent with the stored
+controller thresholds.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
+Add a per-controller spinlock_t to struct lvts_ctrl and serialize
+lvts_set_trips() with guard(spinlock)(&lvts_ctrl->lock).
 
-Best regards,
+Fixes: 2bba1acf7a4c ("thermal/drivers/mediatek/lvts_thermal: Manage threshold between sensors")
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+No code changes since v1.
+Found and drafted with an AI coding assistant.
+
+ drivers/thermal/mediatek/lvts_thermal.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
+index 6d39025..aaadc00 100644
+--- a/drivers/thermal/mediatek/lvts_thermal.c
++++ b/drivers/thermal/mediatek/lvts_thermal.c
+@@ -4,6 +4,7 @@
+  * Author: Balsam CHIHI <bchihi@baylibre.com>
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/delay.h>
+@@ -16,6 +17,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
++#include <linux/spinlock.h>
+ #include <linux/thermal.h>
+ #include <dt-bindings/thermal/mediatek,lvts-thermal.h>
+ 
+@@ -181,6 +183,7 @@ struct lvts_ctrl {
+ 	void __iomem *base;
+ 	int low_thresh;
+ 	int high_thresh;
++	spinlock_t lock; /* protects thresholds and LVTS_MONINT */
+ };
+ 
+ struct lvts_domain {
+@@ -451,6 +454,8 @@ static int lvts_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	u32 raw_high = lvts_temp_to_raw(high, lvts_data);
+ 	bool should_update_thresh;
+ 
++	guard(spinlock)(&lvts_ctrl->lock);
++
+ 	lvts_sensor->low_thresh = low;
+ 	lvts_sensor->high_thresh = high;
+ 
+@@ -987,6 +992,7 @@ static int lvts_ctrl_init(struct device *dev, struct lvts_domain *lvts_td,
+ 
+ 		lvts_ctrl[i].low_thresh = INT_MIN;
+ 		lvts_ctrl[i].high_thresh = INT_MIN;
++		spin_lock_init(&lvts_ctrl[i].lock);
+ 	}
+ 
+ 	/*
 -- 
-Yixun Lan <dlan@kernel.org>
+2.54.0 (Apple Git-157)
+
+
+
