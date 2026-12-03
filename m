@@ -1,111 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305316;
-	b=oGWwbXtdBfa/QMgS5c9AJ1na6+CCBOcbepmZlHSinhpHaaXHxBrj+pSYKsgC9u62LAhn
-	 oHxdmrIcVo+hH4zTrkrh9IGTWSsh28Tu6HbpHy+fl0EuMUiXdm8OoNrGFHTeLy8ur8wyJ
-	 80f7FS5MpTA1LQOTvX9RarVYHD7AEKupM4aka+F7L4560o5kka3IEQjOQPY6+4tTGIInA
-	 UKVRrmNgYgU5Z2PNjww2xHVbSNQB/cvRmGjTgHhLfdjFs0Du/XosnCnHkDtDrcFqeLx04
-	 +mmT5K6A9jBXDM08tZnwi3AKSsgSzuLPNqNVElLGSE8Wku1nramxXJEll8KaqKie0Dw==
+	t=1796305319;
+	b=ThASRvYmmCAAKZXjMk+eshvyx49idh/1W67NMW8uHOvdFm4Tmc9JqqAIGpN27gaNHc1o
+	 HM2KqTQHDwJYDkQsQscFsZmGKarR3JW6pg8LZ+pW6pK6b1mnd8EQ11rKDhbdtpe+gljk2
+	 I/eUB5L9UjdRNNLq3KWNy2e4VQ7eV6MfB0849R92aWVfIfWiEMvP9pm6kMnFPoolfvX+A
+	 iIuTLy1RIgrpJ2pehzcuktB+VWbumR9q5X7Jpz8GcOOULhvpr3SfdX9t8BJ6W47R6i45a
+	 9fn0aiGoi/bOWNHTWH905SOyUjf2vufLMe15+OHk+fIYIm1aHK6EMqGcyKRrOd7ZZsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305316;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XgBhbFtBMSW6VZ2LjlgTAtr01R9CNuPvEXTT0Hp7T2U=;
-	b=wjQ++sXJZ0qtZDM7EoYid2HPOw4ht9NP11vFT59DppJWzcWLx+VKt9JSCu0mTt6bJOLC
-	 N1kNkKEB4hneIBh/sG/1/vTMKrLkVLcJNJXzk/aZlNPyPZSK8z+MLDmdvXHmGmleRy0Fv
-	 Jp4ETjDFDu3Bxm7mDWdw6BZmvi1ThjN6eG2NLzCIWH0ZaUhz0A3Fezp0TauG+QINfqwC+
-	 MIYpStDDRz3Ax3FACZ+CRlSwTOT+FVZrJt7NUo6NudlOgIU7zCDpH0hW+Nren+06FNJ6B
-	 rCVxDuS8eV644CfnVL7080YX2kiZhdsgmCUv9TothL3QVdG6c65JxKXlfIA5mzIQmDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305319;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=R33hBX1KkudQ/Ou/Tld4Arvl9BIN+CDT+AVwsm/rOTo=;
+	b=vgyofcFSOyVbfwiKDXkx9wJNmNk6UCQ/XZFF942vne1VLw0F1mTyZJjD0vf23kzhnzaz
+	 EDBjQJTpKSTkRl/+2lBqQ/0oRf6fYkq5r9dhj5I08L7HFOth+UO42tSxMvM69bG+yslT8
+	 vUysk3e/h7PZmSSg6MYqikcOMft/zKBMSXswTyjM79Dnk7ZC+Yj9jd7tiDOossP9SS2L/
+	 nVr0vGuSaYRfN+iO7FXcyWsRXLFWD3YA8S8SkyQO6f5bL4kGBkhsvR6JFvk359oC/Pu8W
+	 UGyHMp1yVOfo/yyaFn43juYvRqjrQmVuLtJxkgOHqBdAe8CjiBN2zIF2YuS3+kbsZRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W9vXAYJN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QWrRSJVf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1925D606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1925D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dyAHsLX6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DE33606A68A;
+	Thu,  3 Dec 2026 13:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE33606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W9vXAYJN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QWrRSJVf
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DGBf14014725
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 13:41:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	XgBhbFtBMSW6VZ2LjlgTAtr01R9CNuPvEXTT0Hp7T2U=; b=W9vXAYJNEZFobMNT
-	C3n/zM7/1DXHrwie7snhExkULgHLdQY8RWil+a47ffw+/3uEfM8BunWKWrDFIn5k
-	kl9VUw0TZ9CjabPJOLBgt6GfFIxJE8YDLOsPkJtu+fulv9o47UUkkyFfFWuiPE4h
-	tA1Rtlky6EjdAMBfNtyXp8RWsbvqGMmdpnmPuGm/2zrO8WPH9GQkH40DcZVLyiCi
-	EvbErjiU5PV9yItUfidaz3LjOFHK8WjHdjGJgYBZr4jzs2IdAqSkw/G/Vgt0A6Aq
-	Zd+tHKDuIJmTIkS8Di35/kEyIhK2BKHNl6F/5eiNQD7naJYgovIHkX2k0no/rRun
-	P+WMAQ==
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb4c99gnh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:41:55 +0000 (GMT)
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5ecba171914so783291e0c.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:41:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796305314; x=1796910114; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XgBhbFtBMSW6VZ2LjlgTAtr01R9CNuPvEXTT0Hp7T2U=;
-        b=QWrRSJVf9KeWGaRtoZEXlxKZupfu7itdKxgTu0H4lPZJgI9h+0YNIYhEX8Z7P9fkPk
-         ReCllPkMIY/xxw2EcISS2V6G4XIct23SE+OrW7Kc3mmgZ8LfxEUgENv+mOxhJ3dRnwnf
-         i3UX6okXlNDEU0PIvp+VO3NCxgu8RvbkA82LxsEiWBmO6XDBpNFEj0eWo5ZR1MV5gAvA
-         ubLR3k+u8tn+UXkTLKITsRFaq4bQN9FnqTKMyWBYVXNv04NYS3ztzoQ06DWawwNHGkE6
-         oukZoU9kPohQFwAtgsEyc9Lrls/NZ/yWlpxQPlfPCHtt9Y+BkBUe/Wtdwcp7jcxG0XD3
-         mfvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305314; x=1796910114;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XgBhbFtBMSW6VZ2LjlgTAtr01R9CNuPvEXTT0Hp7T2U=;
-        b=k3LcpY7g0WkSd1OjQq20tVVWsDG9F+27KzlGlfPXEnZbcY/akrqoEPqgpB/mH4evqg
-         ZR0hM6CY42X0Kxuc2KpNmPmQVl3w4C4QZWNc5bsHhDnS3Osc3VAeriQNwDZ7y9q3ZD5u
-         7nr44ols9kn6E6AgsMhbLM4NQ1FAk8NVozMMnaARzNnBHniyX2+J1nBnjzdkxd4rTMAL
-         qzqY6K+1AfosaHWQkzk5jnksqJO66mxR6GTw54Cmzta91TYgiAtU3pf3Uob9jzV4dAks
-         rvSi0Raxh2xHC/8eD8jrMJ1nJKNdKXCQ9ZIEGeUZAsKk49Ckz9xJNCJN2eSg1MSSwrNo
-         UtsA==
-X-Forwarded-Encrypted: i=1; AL+hErE9TMURqzXRfMSa6cylva+YCzksKdnkfOvLQs8I+YSDcxT5dU9d/A2xjFrAdDZVoVJhk94lJSk/A9GVJE4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jMoXLYakHGR4FMn2+X57w50GdxXKzAISlb/otkfKP0gXix6F2
-	SqY7b4ARLzdl//bXhNVixZWSVh3W370v34KzKzvmU4wC+ljDcGuyTGOL8uzkehFhGjxH+lj5knj
-	aMoBOncOzKJbeKDe5kD5fRMnotEF+6KokLFCFeqmm1wNl/L5qFt7pra+OSeDKo2iQlb4=
-X-Gm-Gg: AZFdTZefWWjarh33jLZlGgZOzedCP6dGdrT1VsdiNmLCmSEF1UvGaxuH2MfH2thdRzi
-	e6SCON4qZS06BBh7faPP1SHiSPHk0iqPekFkZfY3oea1RRZeTO3dNrHTtJwQWMpzKmb+Vu8wCVX
-	Guu/3xBNkV3w+CHr/KSG2WzLG8b5zdvJN6i2c8QvwvCfawuQeH4ViUl51Qu6+6FMLt9+oWi6PAQ
-	bQPclS1qPH4Jh7Kf9flKlnIniFx9wcr0w5DWEfWHvUpr0h4GH4UwiIWquffGnjcekL5kXP/mjV7
-	NW9lVxDs3wALLe/hHxoSIeejscK8Xd1EsXSlkeRADeROXgWIgMPwKB3x1Y9Inu5jksv/AYdg/b0
-	vC2eaLRZTx0iwb4CvFVxD0SCqKGt/fVQw0VQtOGfyhxtpdXfDcNOFwTLWwUxVwUDki7MgXw==
-X-Received: by 2002:a05:6122:1990:b0:5f0:98f:b8d3 with SMTP id 71dfb90a1353d-5f00f40add9mr1301567e0c.1.1796305314332;
-        Thu, 03 Dec 2026 05:41:54 -0800 (PST)
-X-Received: by 2002:a05:6122:1990:b0:5f0:98f:b8d3 with SMTP id 71dfb90a1353d-5f00f40add9mr1301534e0c.1.1796305313853;
-        Thu, 03 Dec 2026 05:41:53 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae9f705sm1453673366b.42.2026.12.03.05.41.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 05:41:53 -0800 (PST)
-Message-ID: <5188098b-a4e8-4e41-baf6-20d9543cc0e4@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 14:41:50 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dyAHsLX6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0688D169E;
+	Thu,  3 Dec 2026 05:41:56 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4E8C63F7D8;
+	Thu,  3 Dec 2026 05:41:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305318; bh=A7lYQCL/xEfriOP7MfWdpBO5BQU99eFjuyTbKv1YYaI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=dyAHsLX6Hrvd0OVkQiEJ9OSKC45iMr+Y1TcRqBkHCNxs+WU3s+eJ+D/p0BAnGZflv
+	 dSUx7j4OMa4Mxr9FW1is8XKRvX/7c8SqjHdmgOAH8D5YKaTSRq9iZGBAZNJTj5bAA7
+	 E0d9eeNiddyknuqSFx5cnd9zBi+BZkkIi9961L/A=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Date: Thu, 03 Dec 2026 13:40:19 +0000
+Subject: [PATCH v8 14/22] ACPI: APEI: GHES: move CPER read helpers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,62 +55,491 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] remoteproc: qcom: change resource descriptor for
- sdm660 adsp
-To: Nickolay Goppen <setotau@mainlining.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261114-qcom-sdm660-rproc-pmdomain-v1-0-980f956e5154@mainlining.org>
- <20261114-qcom-sdm660-rproc-pmdomain-v1-1-980f956e5154@mainlining.org>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261114-qcom-sdm660-rproc-pmdomain-v1-1-980f956e5154@mainlining.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=HOVWhYtv c=1 sm=1 tr=0 ts=6b1171a3 cx=c_pps
- a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=OuZLqq7tAAAA:8 a=EUspDBNiAAAA:8 a=MnTBj0CqWD5dV9O5OS0A:9 a=QEXdDO2ut3YA:10
- a=tNoRWFLymzeba-QzToBc:22 a=AKGiAy9iJ-JzxKVHQNES:22
-X-Proofpoint-ORIG-GUID: VmrnGnBkWp25RP4OzPhYT81-WFZC1ydj
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NCBTYWx0ZWRfXzAAz2jG3jazx
- aRGjtg5NM4JWK8fCe4YQIWAdvRiGMREG9S7wt4ugg601z/7ctAhIfQvZxRKTwbJKg5xAaXMIw5T
- N3yUYCC4rjwjqySEc1ho8qH120o7hJ40rx1V/VfafY/ijqekFe1VeSJkb6gaIxs+g0mDA0jGEGT
- 44MhN6I/M/GEerPTk9Z7QqL3f0wwGlvLgkZwENjd7Z+cD5VdoLH75XN2kD1G1D2LF5O+MBm2PGL
- Q905GXTgPlBfVzYEGochoCJ9ZIjMX9VgoIziYHQH+z3+t+WCLxcVic9nv+1BgubgYntiCNWCxA3
- tbBwZuN/21cFw31W+h04VR3wqZJ4PBxZQn6x2TZq4PP3JWPjWlg1h6uRunDo7dLmBaMBzXvkDX1
- ERBVHeixISenOjOy+nW+gLRafOT7UFIXnf4t8oTtuf6jKf1Cftl3ju7i6B/mywqS9W1TwcnqbqO
- 1I5zuGRWLAB9cI2WuSg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NCBTYWx0ZWRfXw1Ve2CoQ92+I
- sfthkC02p5PSA011mQAXOjKZ8wPK3xnVJXLk3ubEwsQUQ7z5AKe9CGRohnTM1hmw2ZySwVZyI7Y
- fUCMNiqdROWTBAWbn8iBfr4q4Ypk6l8=
-X-Proofpoint-GUID: VmrnGnBkWp25RP4OzPhYT81-WFZC1ydj
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 clxscore=1015 adultscore=0 bulkscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030054
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-14-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=12260;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=A7lYQCL/xEfriOP7MfWdpBO5BQU99eFjuyTbKv1YYaI=;
+ b=gBi/YsfxKOJ/59cXY/osy1gBV2476rlftG8m154P79mf1qy9UsDCP8o6sYnwqmtNvbl5adY9e
+ sb1FbDuhvS7C+xM96fB3b4Efe0CJCHBx86l4cPpd+VblL+sgNZUc6vz
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-On 11/14/26 8:23 PM, Nickolay Goppen wrote:
-> Generic adsp resource descriptor lacks support fot the cx power domain
-> although it is defined in the sdm630 dtsi, so change it to msm8996's
-> descriptor to add support for cx power domain for sdm660 adsp on the
-> driver side.
-> 
-> Fixes: a0a77028c85ad1f6f36c3ceea21b30dc43721665 ("remoteproc: q6v5_pas: Add sdm660 ADSP PIL compatible")
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
+Relocate the CPER buffer mapping, peek, validation, read, clear, and
+acknowledgment helpers from ghes.c into ghes_cper.c so they can be shared
+with other firmware-first providers. This commit only moves code; behavior
+stays the same.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+---
+ drivers/acpi/apei/Makefile    |   2 +-
+ drivers/acpi/apei/ghes.c      | 180 ------------------------------------
+ drivers/acpi/apei/ghes_cper.c | 210 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 211 insertions(+), 181 deletions(-)
 
-Konrad
+diff --git a/drivers/acpi/apei/Makefile b/drivers/acpi/apei/Makefile
+index 66588d6be56f..f57f3b009d8e 100644
+--- a/drivers/acpi/apei/Makefile
++++ b/drivers/acpi/apei/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_ACPI_APEI)		+= apei.o
+-obj-$(CONFIG_ACPI_APEI_GHES)	+= ghes.o
++obj-$(CONFIG_ACPI_APEI_GHES)	+= ghes.o ghes_cper.o
+ # clang versions prior to 18 may blow out the stack with KASAN
+ ifeq ($(CONFIG_COMPILE_TEST)_$(CONFIG_CC_IS_CLANG)_$(call clang-min-version, 180000),y_y_)
+ KASAN_SANITIZE_ghes.o := n
+diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+index 6726a60f295a..897fb2a9da7f 100644
+--- a/drivers/acpi/apei/ghes.c
++++ b/drivers/acpi/apei/ghes.c
+@@ -119,26 +119,6 @@ static DEFINE_MUTEX(ghes_estatus_pool_lock);
+ static struct ghes_estatus_cache __rcu *ghes_estatus_caches[GHES_ESTATUS_CACHES_SIZE];
+ static atomic_t ghes_estatus_cache_alloced;
+ 
+-static void __iomem *ghes_map(u64 pfn, enum fixed_addresses fixmap_idx)
+-{
+-	phys_addr_t paddr;
+-	pgprot_t prot;
+-
+-	paddr = PFN_PHYS(pfn);
+-	prot = arch_apei_get_mem_attribute(paddr);
+-	__set_fixmap(fixmap_idx, paddr, prot);
+-
+-	return (void __iomem *) __fix_to_virt(fixmap_idx);
+-}
+-
+-static void ghes_unmap(void __iomem *vaddr, enum fixed_addresses fixmap_idx)
+-{
+-	int _idx = virt_to_fix((unsigned long)vaddr);
+-
+-	WARN_ON_ONCE(fixmap_idx != _idx);
+-	clear_fixmap(fixmap_idx);
+-}
+-
+ int ghes_estatus_pool_init(unsigned int num_ghes)
+ {
+ 	unsigned long addr, len;
+@@ -208,21 +188,6 @@ static void unmap_gen_v2(struct ghes *ghes)
+ 	apei_unmap_generic_address(&ghes->generic_v2->read_ack_register);
+ }
+ 
+-static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
+-{
+-	int rc;
+-	u64 val = 0;
+-
+-	rc = apei_read(&val, &gv2->read_ack_register);
+-	if (rc)
+-		return;
+-
+-	val &= gv2->read_ack_preserve;
+-	val |= gv2->read_ack_write;
+-
+-	apei_write(val, &gv2->read_ack_register);
+-}
+-
+ struct ghes *ghes_new(struct acpi_hest_generic *generic)
+ {
+ 	struct ghes *ghes;
+@@ -295,151 +260,6 @@ static inline int ghes_severity(int severity)
+ 	}
+ }
+ 
+-static void ghes_copy_tofrom_phys(void *buffer, u64 paddr, u32 len,
+-				  int from_phys,
+-				  enum fixed_addresses fixmap_idx)
+-{
+-	void __iomem *vaddr;
+-	u64 offset;
+-	u32 trunk;
+-
+-	while (len > 0) {
+-		offset = paddr - (paddr & PAGE_MASK);
+-		vaddr = ghes_map(PHYS_PFN(paddr), fixmap_idx);
+-		trunk = PAGE_SIZE - offset;
+-		trunk = min(trunk, len);
+-		if (from_phys)
+-			memcpy_fromio(buffer, vaddr + offset, trunk);
+-		else
+-			memcpy_toio(vaddr + offset, buffer, trunk);
+-		len -= trunk;
+-		paddr += trunk;
+-		buffer += trunk;
+-		ghes_unmap(vaddr, fixmap_idx);
+-	}
+-}
+-
+-/* Check the top-level record header has an appropriate size. */
+-int __ghes_check_estatus(struct ghes *ghes,
+-			 struct acpi_hest_generic_status *estatus)
+-{
+-	u32 len = cper_estatus_len(estatus);
+-	u32 max_len = min(ghes->generic->error_block_length,
+-			  ghes->estatus_length);
+-
+-	if (len < sizeof(*estatus)) {
+-		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
+-		return -EIO;
+-	}
+-
+-	if (!len || len > max_len) {
+-		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
+-		return -EIO;
+-	}
+-
+-	if (cper_estatus_check_header(estatus)) {
+-		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid CPER header!\n");
+-		return -EIO;
+-	}
+-
+-	return 0;
+-}
+-
+-/* Read the CPER block, returning its address, and header in estatus. */
+-int __ghes_peek_estatus(struct ghes *ghes,
+-			struct acpi_hest_generic_status *estatus,
+-			u64 *buf_paddr, enum fixed_addresses fixmap_idx)
+-{
+-	struct acpi_hest_generic *g = ghes->generic;
+-	int rc;
+-
+-	rc = apei_read(buf_paddr, &g->error_status_address);
+-	if (rc) {
+-		*buf_paddr = 0;
+-		pr_warn_ratelimited(FW_WARN GHES_PFX
+-				    "Failed to read error status block address for hardware error source: %d.\n",
+-				   g->header.source_id);
+-		return -EIO;
+-	}
+-	if (!*buf_paddr)
+-		return -ENOENT;
+-
+-	ghes_copy_tofrom_phys(estatus, *buf_paddr, sizeof(*estatus), 1,
+-			      fixmap_idx);
+-	if (!estatus->block_status) {
+-		*buf_paddr = 0;
+-		return -ENOENT;
+-	}
+-
+-	return 0;
+-}
+-
+-int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
+-			u64 buf_paddr, enum fixed_addresses fixmap_idx,
+-			size_t buf_len)
+-{
+-	u32 len;
+-
+-	ghes_copy_tofrom_phys(estatus, buf_paddr, buf_len, 1, fixmap_idx);
+-
+-	len = cper_estatus_len(estatus);
+-	if (len < sizeof(*estatus)) {
+-		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
+-		return -EIO;
+-	}
+-
+-	if (len > buf_len) {
+-		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
+-		return -EIO;
+-	}
+-
+-	if (cper_estatus_check(estatus)) {
+-		pr_warn_ratelimited(FW_WARN GHES_PFX
+-				    "Failed to read error status block!\n");
+-		return -EIO;
+-	}
+-
+-	return 0;
+-}
+-
+-int ghes_read_estatus(struct ghes *ghes,
+-		      struct acpi_hest_generic_status *estatus,
+-		      u64 *buf_paddr, enum fixed_addresses fixmap_idx)
+-{
+-	int rc;
+-
+-	rc = __ghes_peek_estatus(ghes, estatus, buf_paddr, fixmap_idx);
+-	if (rc)
+-		return rc;
+-
+-	rc = __ghes_check_estatus(ghes, estatus);
+-	if (rc)
+-		return rc;
+-
+-	return __ghes_read_estatus(estatus, *buf_paddr, fixmap_idx,
+-				   cper_estatus_len(estatus));
+-}
+-
+-void ghes_clear_estatus(struct ghes *ghes,
+-			struct acpi_hest_generic_status *estatus,
+-			u64 buf_paddr, enum fixed_addresses fixmap_idx)
+-{
+-	estatus->block_status = 0;
+-
+-	if (!buf_paddr)
+-		return;
+-
+-	ghes_copy_tofrom_phys(estatus, buf_paddr,
+-			      sizeof(estatus->block_status), 0,
+-			      fixmap_idx);
+-
+-	/*
+-	 * GHESv2 type HEST entries introduce support for error acknowledgment,
+-	 * so only acknowledge the error if this support is present.
+-	 */
+-	if (is_hest_type_generic_v2(ghes))
+-		ghes_ack_error(ghes->generic_v2);
+-}
+ 
+ /**
+  * struct ghes_task_work - for synchronous RAS event
+diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
+new file mode 100644
+index 000000000000..0c3f52b2d7f1
+--- /dev/null
++++ b/drivers/acpi/apei/ghes_cper.c
+@@ -0,0 +1,210 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Shared GHES helpers for firmware-first CPER error handling.
++ *
++ * This file holds the GHES helper code that is shared by the in-tree GHES
++ * driver and by other firmware-first error sources that reuse the same CPER
++ * handling flow.
++ *
++ * Derived from the ACPI APEI GHES driver.
++ *
++ * Copyright 2010,2011 Intel Corp.
++ *   Author: Huang Ying <ying.huang@intel.com>
++ */
++
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/mm.h>
++#include <linux/ratelimit.h>
++#include <linux/slab.h>
++
++#include <acpi/apei.h>
++#include <acpi/acpi_io.h>
++#include <acpi/ghes_cper.h>
++
++#include <asm/fixmap.h>
++#include <asm/tlbflush.h>
++
++#include "apei-internal.h"
++
++static void __iomem *ghes_map(u64 pfn, enum fixed_addresses fixmap_idx)
++{
++	phys_addr_t paddr;
++	pgprot_t prot;
++
++	paddr = PFN_PHYS(pfn);
++	prot = arch_apei_get_mem_attribute(paddr);
++	__set_fixmap(fixmap_idx, paddr, prot);
++
++	return (void __iomem *) __fix_to_virt(fixmap_idx);
++}
++
++static void ghes_unmap(void __iomem *vaddr, enum fixed_addresses fixmap_idx)
++{
++	int _idx = virt_to_fix((unsigned long)vaddr);
++
++	WARN_ON_ONCE(fixmap_idx != _idx);
++	clear_fixmap(fixmap_idx);
++}
++
++static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
++{
++	int rc;
++	u64 val = 0;
++
++	rc = apei_read(&val, &gv2->read_ack_register);
++	if (rc)
++		return;
++
++	val &= gv2->read_ack_preserve;
++	val |= gv2->read_ack_write;
++
++	apei_write(val, &gv2->read_ack_register);
++}
++
++static void ghes_copy_tofrom_phys(void *buffer, u64 paddr, u32 len,
++				  int from_phys,
++				  enum fixed_addresses fixmap_idx)
++{
++	void __iomem *vaddr;
++	u64 offset;
++	u32 trunk;
++
++	while (len > 0) {
++		offset = paddr - (paddr & PAGE_MASK);
++		vaddr = ghes_map(PHYS_PFN(paddr), fixmap_idx);
++		trunk = PAGE_SIZE - offset;
++		trunk = min(trunk, len);
++		if (from_phys)
++			memcpy_fromio(buffer, vaddr + offset, trunk);
++		else
++			memcpy_toio(vaddr + offset, buffer, trunk);
++		len -= trunk;
++		paddr += trunk;
++		buffer += trunk;
++		ghes_unmap(vaddr, fixmap_idx);
++	}
++}
++
++/* Check the top-level record header has an appropriate size. */
++int __ghes_check_estatus(struct ghes *ghes,
++			 struct acpi_hest_generic_status *estatus)
++{
++	u32 len = cper_estatus_len(estatus);
++	u32 max_len = min(ghes->generic->error_block_length,
++			  ghes->estatus_length);
++
++	if (len < sizeof(*estatus)) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
++		return -EIO;
++	}
++
++	if (len > max_len) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
++		return -EIO;
++	}
++
++	if (cper_estatus_check_header(estatus)) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid CPER header!\n");
++		return -EIO;
++	}
++
++	return 0;
++}
++
++/* Read the CPER block, returning its address, and header in estatus. */
++int __ghes_peek_estatus(struct ghes *ghes,
++			struct acpi_hest_generic_status *estatus,
++			u64 *buf_paddr, enum fixed_addresses fixmap_idx)
++{
++	struct acpi_hest_generic *g = ghes->generic;
++	int rc;
++
++	rc = apei_read(buf_paddr, &g->error_status_address);
++	if (rc) {
++		*buf_paddr = 0;
++		pr_warn_ratelimited(FW_WARN GHES_PFX
++				    "Failed to read error status block address for hardware error source: %d.\n",
++				    g->header.source_id);
++		return -EIO;
++	}
++	if (!*buf_paddr)
++		return -ENOENT;
++
++	ghes_copy_tofrom_phys(estatus, *buf_paddr, sizeof(*estatus), 1,
++			      fixmap_idx);
++	if (!estatus->block_status) {
++		*buf_paddr = 0;
++		return -ENOENT;
++	}
++
++	return 0;
++}
++
++int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
++			u64 buf_paddr, enum fixed_addresses fixmap_idx,
++			size_t buf_len)
++{
++	u32 len;
++
++	ghes_copy_tofrom_phys(estatus, buf_paddr, buf_len, 1, fixmap_idx);
++
++	len = cper_estatus_len(estatus);
++	if (len < sizeof(*estatus)) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
++		return -EIO;
++	}
++
++	if (len > buf_len) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
++		return -EIO;
++	}
++
++	if (cper_estatus_check(estatus)) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX
++				    "Failed to read error status block!\n");
++		return -EIO;
++	}
++
++	return 0;
++}
++
++int ghes_read_estatus(struct ghes *ghes,
++		      struct acpi_hest_generic_status *estatus,
++		      u64 *buf_paddr, enum fixed_addresses fixmap_idx)
++{
++	int rc;
++
++	rc = __ghes_peek_estatus(ghes, estatus, buf_paddr, fixmap_idx);
++	if (rc)
++		return rc;
++
++	rc = __ghes_check_estatus(ghes, estatus);
++	if (rc)
++		return rc;
++
++	return __ghes_read_estatus(estatus, *buf_paddr, fixmap_idx,
++				   cper_estatus_len(estatus));
++}
++
++void ghes_clear_estatus(struct ghes *ghes,
++			struct acpi_hest_generic_status *estatus,
++			u64 buf_paddr, enum fixed_addresses fixmap_idx)
++{
++	estatus->block_status = 0;
++
++	if (!buf_paddr)
++		return;
++
++	ghes_copy_tofrom_phys(estatus, buf_paddr,
++			      sizeof(estatus->block_status), 0,
++			      fixmap_idx);
++
++	/*
++	 * GHESv2 type HEST entries introduce support for error acknowledgment,
++	 * so only acknowledge the error if this support is present.
++	 */
++	if (is_hest_type_generic_v2(ghes))
++		ghes_ack_error(ghes->generic_v2);
++}
+
+-- 
+2.43.0
+
