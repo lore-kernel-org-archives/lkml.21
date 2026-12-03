@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301130;
-	b=Z8+1ERlh1MhCJ/1Ksf0IXCzZUtlNL231xCzg12PNYADj3kxKf3xvntjgriDgJs7mv5i2
-	 FOxNlMeb5nUSnwRDV798uXEJ9Oz3cdYd15w/JOdJWz9/pkjZQQkAJJnkPHjOMdKSj060V
-	 htxBzdVlLlCL3tyLAGfaYuShtBxfGLJeBdi0RAqgAPeNnDZkVO5XP74n57S+VkW3MZNnI
-	 gcb2UrFyKDz3UpzlHhz1cJF6SRmL5o8AAeXOV3Wqx9ac1bFqbUxDu5daTHfJaMVrneZNr
-	 wOxe05QdYsoyvpb8U3k6Te5obciTy+S2HJV91//61roAiVWALhwc99OfKsx0KaiVErA==
+	t=1796301129;
+	b=tBviOB8o82srFcKw/92zQUvAqSGH1vn55bvVsjL26Mbk3sYE4loq1E62ls8AoIS/8Bvb
+	 E5f2FBCCaG+058MWBaKTHatRZ+joHSRvOTimwILF8raehMWrlHUAebkPH8ruttbHgqqqQ
+	 nnZDEHFcc/R3ZBWCDadbqmUxFFKSUjrVVAPk83mwHlJkOdXtkrSGrSOvBULvIIazW4yS8
+	 NHopaOGFp0edYGKDncQMfuej1DARDt+jEs5Gjsd4BvtNACMEkt9d0D+mh6q0kg4bfzTCu
+	 Iwvbypkp5Dfy0NcF7wtWTGL+3MW+BKD5rsL4387DdO3gka1yV4aT/cU5HNYDIGnC3ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301130;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7LyAzMUYoXsM6aL198pvSxLK5eik/b+NtPei7NEGBZk=;
-	b=xqES0Pil2zS7N2ymryOK0LOyn5cqdh+28zo9X+GKYkrdmZ3YJz0Kcv10vCvQTaITZEGZ
-	 tHx4TYxlCZfNUOUzyRMnOKvYIGKQGv4xDv22DTGNUlV0oFdNo3XrYUOaZpnJ7GWklBQlW
-	 e4QE8j4s7TPKH467zMpeQkVQUqtjy4qu6Bx+aBXk1W8UmDdMbnIWZEaDZquaXzQiqTIwo
-	 MFOnDJ68rg/SeH8mjuC73g84kmtgiLPbYCnsHsQuXnTj76UaaCz8gDaQIXNKuOkv14bwA
-	 TEkRmjnyKJWMGhZBSrdoVL1xyXewy6iY38LSwTzqXLnMH7mCa5suetevc+VOocthuAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301129;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6XhCN1BKBeA3QvzAA31GQ+WMQx0kunnSQfBKNu87he0=;
+	b=fltsanCSf+QPKzWud32Ie9QeVEg3QVaFJgmseDOK3GSuIuxCBHjAN5BAdwGb1LLowyPs
+	 7Rvhva+2zX46VgFj0tyw3ZJPcl2OdBohc70/xeadeyvQMybFiqlansMHeG1ZjCiqnkUzC
+	 E4gi/bZWcENDE0lIcM9HHmAVomKoTqpPkMeQtMjZN3RoheDIdMx2SY7P94lQQpx4EhvtL
+	 90hVddLnlAU//AwDKs35b0vT/wKcEfLAHHUKjA1EnL+AOuWfBWXyjmpRnEBAIbvkPyvdM
+	 OJA97yRZ2YOpHwoKxWWx6djqqv2bdCb/WbcTAJo9l1r27MB7amKf7ywS65CFL+fzquQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="OfFLu5O/";
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATWcu4ET;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF29606A339
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF29606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E18E606A32F;
+	Thu,  3 Dec 2026 12:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E18E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=OfFLu5O/
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f11330e550so37697805ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:32:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATWcu4ET
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796301129; x=1796905929; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7LyAzMUYoXsM6aL198pvSxLK5eik/b+NtPei7NEGBZk=;
-        b=OfFLu5O/0BuZVYK8xJwPFs68GK6SzZmipYFPrxp7UTpiKTg9Eq6E8fpMagQYluenDA
-         Cr/tGt7JCQAUHpWLZ2SaM710UGXfWO46qLJ7uj0YNkr1J1EJgeDdmR0EmWJbfq+7yeuO
-         rZY5Vhwlm2KTakguwyVFoueLvPXmQlgK+PN9slDw7m4WitXaDe/byJ172Y146qtnTR+F
-         E0+yiiCJHs72Wi+A9UiKs8GKbm2mxtHmWTzSqRg/lBTI0yL5xpmGL9vMeos8ZBVtekI7
-         Q2sh0ZiJ/B/rJsYTXkttJVB10NOSec/OHGwgEyCLbMMcZLuP4j9bZJvYPVcNY0c4CmRw
-         KytA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796301129; x=1796905929;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7LyAzMUYoXsM6aL198pvSxLK5eik/b+NtPei7NEGBZk=;
-        b=iey5GNcAB+uBfIhjG5MKxpg/G/9kRK61rEYOM2IGRoancXbHy0nC1kRalV5XpCko10
-         PlKpxFstlBMjsMQJ8s+LoiiSU+pSRTSDgSFLqPf1+NWp5sVpAaprSNu3yo9gtJBhFpVJ
-         1kOcp5e10KwgwxKHNZYBdoE5Gp/qT1TG4vhsiIwdpeXUL9uQTe9qWLlNphKvDNrbeFIT
-         VMDD6oePUEK7fBML0hYNt4o7u0M8Kxcdoju3LfFRW2Cux7cDo7dCC1hTHzzzS/7m3FBa
-         WIVON2/I+zUBCmNyADun8gXsIU1VmFGR+jeCDswAcWyFSNWDN7B0lS0sV5++2Yi0eV2P
-         RIpA==
-X-Forwarded-Encrypted: i=1; AL+hErH6knHCiD7T/ATLpTS+Oq/2wXSyRE0ZRD2OkDd28/54qfYqH7soblIeP2cJVQhkK4XKQORdwXHQixwmnP8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9L12UWIPuepjXwpLF/OLJpSL9TOTQocPtMN6cRT0XEz4Qvj6Xm
-	XebV0cd1dBPqeWwxfhqKyyuxyxbnhmGHrdGUCGHbiAI27YpxMrSFLFTAh/hEgmTefkc=
-X-Gm-Gg: AZFdTZeccG6LFCtgSxUjCzFxXguYTWZRYzo+liBCltvBjrH8jY6xrOo4BoJ52obmDHv
-	LsLWzMcUKgt0G9r5VOHLsNURB2UblqzveQQRL1mVRABuam++OHLRe0s9uu94/A6BXKq+msQsqb1
-	WWxf0WNWxI3j0f3tRnR2BdOUin7qlPiju9XiqiU06YxH2H+ntsjlu71vfxGHpVbEbrjeMntIID+
-	YDZ0P3rFj7Wx20kmXnyHJlOSg2Q7wyFeoWzbRiMJGBNuTNchIgSrcbAQQHPKzABOQTexGsCDe/P
-	a58QNuKC89piqdk365mOV8TUOh/1LOdinHCXHQ9Jd6R1D3eJ4mpCe3vMbCuDO/8R/cjOeWv13Ys
-	PFWSM9hFa3xunH5c+CnOz+IXqAicOpwF0ShCpLyd62Ql8W0aeoErvSzSVxucz8uSZu7EudwRGvD
-	kYp2l0ZlaYKZIF+xv7JwE3yT3528fMrvIpck0/sNEO6hrC5k8hf5FWO3/hYX5vxasL91iT30tVK
-	Pz00AGomcRob5E1Ic/YNbYegZwmijR7P7RoMRZpuLhVWVBsIbZilGIhRLlv3Y/Cxxl/J+PKpTNH
-	yTKLKa1RjL4Z68ef0bIW8WwqkdyyqvSB7OTppCoI4EdqttDHkINS94MXwGT98esOyy8fLefLMmh
-	+Mh1elw==
-X-Received: by 2002:a17:903:3250:b0:2ef:e59b:f562 with SMTP id d9443c01a7336-2f03f203247mr511835465ad.58.1796301128955;
-        Thu, 03 Dec 2026 04:32:08 -0800 (PST)
-Received: from FJ7FR2JRQ3.bytedance.net ([63.216.146.179])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f138ca45a6sm81745605ad.30.2026.12.03.04.32.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 04:32:07 -0800 (PST)
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-To: anup@brainfault.org,
-	tglx@kernel.org
-Cc: radu@rendec.net,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-Subject: [PATCH v2 2/5] irqchip/riscv-imsic: Complete pending vector moves on the outgoing CPU
-Date: Thu,  3 Dec 2026 20:31:44 +0800
-Message-ID: <20261203123147.32183-3-zhangzhanpeng.jasper@bytedance.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
-References: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796301128; x=1827837128;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=6XhCN1BKBeA3QvzAA31GQ+WMQx0kunnSQfBKNu87he0=;
+  b=ATWcu4ETlXSOtkFWXyJy7BQyeh480wEgEC0nYyu+TLv9Q5qrzN3L9F3J
+   k0CWJ7u3N9OsLfyR/svE2wpjhCKmLJddHTm7wTatw5hK4e7nalWmQuFPY
+   uQ8NNWXB9XYEWFkCPPEBK91S4cCabw84uZAS7TaeeZo6mVrOY71xfizW+
+   KRL3FMSPyu9Vz9zhG+vZV+fU4kuR/9NY6tQIlnrdlqxUXsMtGprsi6m5A
+   hEzfPJKVGPzZQE+jQl/GA4g/s3g4Iz99PnJGDP5FcujgOI5XRU0h2wVAQ
+   I2igGRAjKuIfTIepZjID6V2nJnR7Ls+tSFELO27U+4YTc4wNT6657Jc1k
+   g==;
+X-CSE-ConnectionGUID: V790D0u1Q6qAcXn7O4i/UA==
+X-CSE-MsgGUID: gDcEGTBwRDmiDBmWQF+flQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5162204"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5162204"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:32:08 -0800
+X-CSE-ConnectionGUID: meh9aruxR52m2CJXMj0rlA==
+X-CSE-MsgGUID: MK8Y8xbxQmu4VHeCVlKjlQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14308124"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.95]) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:32:07 -0800
+Message-ID: <a9848931-c991-44bf-bcef-a5741c1164d3@linux.intel.com>
+Date: Thu, 3 Dec 2026 14:32:04 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,56 +72,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: xhci: dbc: advance transfer ring dequeue pointer on
+ completion
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: matthew Boyle <mcboyle1865@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Niklas Neronin <niklas.neronin@linux.intel.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
+ <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
+ <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
+ <beafce26-aeb4-4d69-ae9f-74510d603d3e@linux.intel.com>
+ <20261203120504.59ff2fca.michal.pecio@gmail.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261203120504.59ff2fca.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-When a CPU is going offline, forced move completion can return the
-source vector to the matrix before running its pending local sync.
-This clears the vector's IRQ number while leaving its move_next link
-and dirty bit set. The outgoing CPU then runs local sync and can look
-up irq_data for IRQ 0 when checking the temporary MSI target.
+On 12/3/26 13:05, Michal Pecio wrote:
+> On Thu, 3 Dec 2026 12:48:55 +0200, Mathias Nyman wrote:
+>> On 12/2/26 18:32, matthew Boyle wrote:
+>>> Good Morning,
+>>> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
+>>> tracking") removed ring->num_trbs_free and switched
+>>> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
+>>> free space from ring->enqueue and ring->dequeue.
+>>>
+>>> However, DbC transfer rings never updated ring->dequeue on transfer
+>>> completion; previously only ring->num_trbs_free was incremented in
+>>> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
+>>> the start of the single-segment ring while ring->enqueue advances.
+>>> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
+>>> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
+>>> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
+>>> fails permanently with -EBUSY ("failed to queue trbs").
+>>
+>> nice catch, thanks
+>>
+>>>
+>>> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
+>>> wraparound and call it in dbc_handle_xfer_event() before giving back
+>>> completed and stale stalled requests (while dbc->lock is still held,
+>>> before completion callbacks can re-queue new TRBs).
+>>
+>> The transfer event contains the dequeue TRB DMA address, how about setting
+>> the ring->dequeue directly based on it instead.
+>>
+>> Does this work for you:
+>>
+>> diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
+>> index 48ee6a4f9e1c..a9c011194cd8 100644
+>> --- a/drivers/usb/host/xhci-dbgcap.c
+>> +++ b/drivers/usb/host/xhci-dbgcap.c
+>> @@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
+>>    	/* Match the pending request: */
+>>    	list_for_each_entry(r, &dep->list_pending, list_pending) {
+>>    		if (r->trb_dma == event->trans_event.buffer) {
+>> +			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, NULL);
+>>    			req = r;
+>>    			break;
+>>    		}
+> 
+> Not familiar with DBC, but I suspect you actually want:
+> 
+> ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, &ring->deq_seg);
 
-Run local sync on the outgoing CPU if the source still points to the
-same destination. This forwards any pending MSIs and clears the link
-before returning the ID to the matrix. Drop the destination's reverse
-link after releasing the source CPU's lock.
+Yes, that would be more future proof.
 
-Fixes: 51611130d57d ("irqchip/riscv-imsic: Implement irq_force_complete_move() for IMSIC")
-Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
----
- drivers/irqchip/irq-riscv-imsic-state.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+Right now it doesn't matter as dbc uses one segment rings
 
-diff --git a/drivers/irqchip/irq-riscv-imsic-state.c b/drivers/irqchip/irq-riscv-imsic-state.c
-index 453591443..07e703989 100644
---- a/drivers/irqchip/irq-riscv-imsic-state.c
-+++ b/drivers/irqchip/irq-riscv-imsic-state.c
-@@ -377,18 +377,23 @@ void imsic_vector_unmask(struct imsic_vector *vec)
- 
- void imsic_vector_force_move_cleanup(struct imsic_vector *vec)
- {
-+	struct imsic_vector *prev = READ_ONCE(vec->move_prev);
- 	struct imsic_local_priv *lpriv;
--	struct imsic_vector *mvec;
- 	unsigned long flags;
- 
--	lpriv = per_cpu_ptr(imsic->lpriv, vec->cpu);
-+	if (!prev)
-+		return;
-+
-+	/* The caller runs on the old CPU and serializes affinity changes. */
-+	lpriv = this_cpu_ptr(imsic->lpriv);
- 	raw_spin_lock_irqsave(&lpriv->lock, flags);
-+	if (prev->move_next == vec)
-+		__imsic_local_sync(lpriv);
-+	raw_spin_unlock_irqrestore(&lpriv->lock, flags);
- 
--	mvec = READ_ONCE(vec->move_prev);
-+	lpriv = per_cpu_ptr(imsic->lpriv, vec->cpu);
-+	raw_spin_lock_irqsave(&lpriv->lock, flags);
- 	WRITE_ONCE(vec->move_prev, NULL);
--	if (mvec)
--		imsic_vector_free(mvec);
--
- 	raw_spin_unlock_irqrestore(&lpriv->lock, flags);
- }
- 
+Checking return value =! NULL before assigning ring->dequeue would also be good
+
+Thanks
+Mathias
+
