@@ -1,54 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281844;
-	b=HwNcTpxqvM7tVYF5YDWlwYs6c8wpplEaFTDWQISYEfU42qXswvx7L/uG+X870Ga5lJJs
-	 nWLEU+OySrxrHErodO9BGSvN1jt3CvM0gXvPqQWfhWuf1Nkb6FBws4waXt+wSJZMygls/
-	 +qscBxZ57B+AsT/8SNw8Gc6C9wx335xWfn9H5juU/ECrbRhkz2XLMi2ENT5DkhbKw7BJm
-	 1zfGf2M8RtEfk4L8jG4jlgRfp10CZU+HQsglMANkLqPPeBtyDXrDXbkPgnZXZHSz9If2l
-	 T9kXcns/GwzVv6/p4FIIrV/mPKtikLBjMpMavxyrY7TLVid7c2RbITxKFrqE3ZEnHnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281844;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=ibcQ+93JqfpVVVsTEViUtlP9kEL5eYXGWYJX/Gd/4O0=;
-	b=d43DXnDIZ8tE59hLMoPG2qiwIaoqfmcBP5GsWTMevEZS241eP+7SnmmuqpbyP24FqWai
-	 Ti9oGs/hk3cwZTTURJhcjl6MdnXsJChiaW/LLnXUnaJSyfztaRIzkemv9rrnJrvx4ny9i
-	 6SZcuK1KdkmvxUSgbjjXx5zpPnD1E15UepnuAsjLOJSQVXi1cdE62zJ8J57FS+ALZoFar
-	 7FuRkdA2F2dJNKFj1m6OYSwXaZDIGN9VMebbI443Ln8Vzj5fC/lyW/EZtbU13JNL+QAZ7
-	 C3FGcuXxjxgU6LHdQbn9DID8kte48fbjNxrqb12Chdw2CsVLuJcz1ATvJNi2MWZDoIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.133
-Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796281839;
+	b=j/ecwUXFBnO96VpoCvLKeMM366/xuG6VaFZKagsq/ajJ3rMMNxmHIqgSIVorPuCBzKNp
+	 YUmwIhIWpDvOqQNemiKTBd5Dnyb52fHgmkxRTfH6ougDdp6sCm8tW3P3aeBUbrDN6BcyA
+	 83Hh7huV0ZbVWWlOtVgkb24ZkZKwbxDS1FWQTZanivabZjkJnrNkFmrwE4bZ2U/tEDh8w
+	 TBomUJemPS6URzBzbw8FnFopRZnxq8SuNFxHc3xQTeKvTCQkr+GU4J1xcjwtQsIGqIKxL
+	 fNNLLXbyF4A4yPEwr8hZN3lZs4m+S+lC35LerpwjP8oqFslGp1nv0P0WOkApqH+MBzA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281839;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=7cXcZG/VxGn9KrOEVee8O+96PAdirLGqJUmqt+PcgiQ=;
+	b=VzNB7DEl4X31Otq/Mlu0R4IhCGIVjqABp/SM7C3AjF1JboBXUgR86bHTS6zaz3V2oGkz
+	 xdJRqU2KMNPGs/DboDODC1bUGet90Y9WU5fbs1N1Xj+C2+Irq2lAVOrzd/AVUXclmCAkt
+	 +IfxHiyRRvr1WbNFBvAGFnI46TFt415oaIsXqZFKD5Q5bbwzNslSYDDW2G0QMFWGEhxIF
+	 h2FkGLJcC9uxvnZ1y7yj/p2Jb0BEJcI7iyfc5R/I0kECMJuEA1fouhu1t0issL4s6IErf
+	 DBL+B9J96PlOwVS44IogwNrLwzgs3GQLA43RtgUf1oQjZeEn0GtqCrafrGCR5/TiSvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Jq2Y4PNQ;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=P2INOJgj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FB3606A6B1
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FB3606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-86203d56413so2154231a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:10:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281842; x=1796886642;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ibcQ+93JqfpVVVsTEViUtlP9kEL5eYXGWYJX/Gd/4O0=;
-        b=mworBYXZK1cSxKI6zqBZR5MnfYAEfZU6S2klL1xziJ1hbIWV4WfwAJB8XQdZ+X0fFm
-         ZgHFttJ+NE7uX7I+pmdbZP6YqzMqH6uXHlADZ692dzExaeohb5cpMPVU1+Tq6/vCkIsp
-         tHonbxsXPSWpiZC2A0v457Eh//cwxvFGpYlrxdrMd4Zm8JEDfAvabs4P5hJiyK7A5OZd
-         33dzDQljjTFM3oIpmA1p9njJKa6hqAmCzvT+hpRQ7+Ci1jRCkoLRcE7naovY7tWYRFpF
-         aqyTsDI3xcjorcq99VxarSW5F8JuBmDwZcdAA7+HkZdX8vGW7sVWgXAcbxeid5M/j9PS
-         6nOw==
-X-Forwarded-Encrypted: i=1; AL+hErEwvUt5grmdE0WFD7dgnP/bPbVRX0a4iZKThTr20nqRzBW8wbFSNh0FUonrIsKXSWLrGK2HIELpYBDaHtw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83V5EmltnBl0jy2Z7pOISA0VRANxUL11v5n0dD/9pX0vDDnpDO
-	ZCKG1Cyge0Fl4lNgGISFbpPgekBkYEBGGBLrbUsu28wR2EVw2gEJzd+wqBPhmRe9IuuK6d3ZOrj
-	YjC56GUzcGNOScdPVi+gVFD07NNl80kWJQ6OaJrwuK5V4xlSWgCszSF0rGDA=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC27606A697;
+	Thu,  3 Dec 2026 07:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CC27606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Jq2Y4PNQ;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=P2INOJgj
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36jrak639309;
+	Thu, 3 Dec 2026 01:10:33 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=7cXcZG/VxGn9KrOEVee8O+96PAdirLGqJUmqt+Pcg
+	iQ=; b=Jq2Y4PNQ31uLUfJIv/kHN1CATAVf7YjUhjNHAuGOdLCFi3biylZoPn6Ba
+	IkgKZ1aRfDpa8Li906DEBIUg3XTEUcJcY2GvsdV+JzYkhw/x5kUYXpWA8uW37ZHn
+	o/Zenfk+YPM73+0AHPXIHV/SNCcwWAIByqfrV/nW2vGSkcdzDHV/gJyzf5DPEhkI
+	jsUxkP4Yfvccmj3ifzAh1iJkyMFs7Za8+bNcvtrpnmjpnIZ8sY9Y6adxyQtVD4LR
+	4I6sAfBhGBXpnWALSJB77wCEI4TFHUG0+T7/PtnWqgGCNWul/OG2uAEZP4gI+4LM
+	6uc3/YYHtYMQTdMfrBQct6khUPmGg==
+Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010039.outbound.protection.outlook.com [52.101.46.39])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay941a6m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 01:10:33 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=stvzAYIXUtbslpI0xT4P5OtElGoMIl4bYZWSqlv/ohULTHHRPOnnD3E6+1Afx4ZIya7u7Oe76aVhjR3JSfBvdzov913bpUDS19McTWMdGI2H0zK0G7dUulHQwYfBiTkr7M22+hAyFRlY7dGfKOyMsTS+BJ7fih17Bu3ywB8uBeEant8RAjuWpF4a15dz3MSRBX4hB3l3htJk3QgaXXSP1t7+S2+exyy7hrUhwxMYZU3xeK/J9UOMMjm+WG9bM8NpS01qzu5erBqmXaYswDrj+pZUUzf91LiByl0uPk+Na2IrHcyKAmDMgeB+pC1H1PXLLM9wwUuALYkkSMmbRkezYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7cXcZG/VxGn9KrOEVee8O+96PAdirLGqJUmqt+PcgiQ=;
+ b=D/HPFv7KTWw0MPQaGcjFkODl34VzDEhCiJxfsn535rboVFoeB9nWoyuVNytG3TBiIFN3vU239IHJU3q64CiuRQNpNB1HcofZ4QM9+oH9HsGLcjcYvuB6IxZ4/u5HlrME/TEfs9p3g7wl6DsK21PcBQ7q6ad0Law55XTbwbCeKh66UZnAY7Ba2k7pNwu/cJGppmZf8kvJmuzGj+LPvSHoToprUL9N90j+oMfRzUb22ccMOWQkGsvSDCmZbITpQSODaboMr2vv59qLIxsqv18TrOcpG7hlWmNTpX0pW6o3EczxaMIqvHNL2vuaXb43JRjx0ZbiFfz8f7p2bHSoLicOEA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7cXcZG/VxGn9KrOEVee8O+96PAdirLGqJUmqt+PcgiQ=;
+ b=P2INOJgjLY8lmfjS7Hf5TQWygIjA/mX/cQxHZ1qEcS8KWuHI3qxQx+CF6sqgwM19r9XpiiT54mV6n+lOvWDehu1xp9s8VrAwmK7IkyvmqLG687MXiVZ+TO4tq3OQcNEu9u/SLjjcZtNhS1TJe9SarPovOxW7NubJfsOV634mpBw=
+Received: from DS1P221CA0010.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:451::16) by
+ PH7PR10MB6155.namprd10.prod.outlook.com (2603:10b6:510:1f4::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 07:10:30 +0000
+Received: from CY4PEPF000392DC.namprd03.prod.outlook.com
+ (2603:10b6:8:451:cafe::35) by DS1P221CA0010.outlook.office365.com
+ (2603:10b6:8:451::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 07:10:29 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ CY4PEPF000392DC.mail.protection.outlook.com (10.167.247.122) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:10:28 +0000
+Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 01:09:53 -0600
+Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 01:09:53 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE210.ent.ti.com
+ (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Thu, 3 Dec 2026 01:09:53 -0600
+Received: from uda1263461.dhcp.ti.com (uda1263461.dhcp.ti.com [10.24.51.245])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797Wm3069243;
+	Thu, 3 Dec 2026 01:09:51 -0600
+From: Ramesh Ramalingam <r-ramalingam@ti.com>
+To: <johannes@sipsolutions.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+        <conor+dt@kernel.org>, <r-ramalingam@ti.com>
+CC: <linux-wireless@vger.kernel.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: [PATCH v6 15/17] wifi: cc33xx: Add ps.c, ps.h
+Date: Thu, 3 Dec 2026 12:39:04 +0530
+Message-ID: <20261203070906.1294171-16-r-ramalingam@ti.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203070906.1294171-1-r-ramalingam@ti.com>
+References: <20261203070906.1294171-1-r-ramalingam@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,134 +141,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:1611:b0:71b:1c49:5f22 with SMTP id
- 006d021491bc7-71b394ac401mr35270485eaf.42.1796281842652; Wed, 02 Dec 2026
- 23:10:42 -0800 (PST)
-Date: Wed, 02 Dec 2026 23:10:42 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1115f2.8744ccba.1c9cf9.00b9.GAE@google.com>
-Subject: [syzbot] [jffs2?] kernel BUG in jffs2_do_read_inode
-From: syzbot <syzbot+40179a6b1f86287d2848@syzkaller.appspotmail.com>
-To: dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mtd@lists.infradead.org, richard@nod.at, 
-	syzkaller-bugs@googlegroups.com, tglx@linutronix.de
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY4PEPF000392DC:EE_|PH7PR10MB6155:EE_
+X-MS-Office365-Filtering-Correlation-Id: 603fdfe0-5f92-42ab-a5d0-08df510c8290
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|1800799024|36860700016|82310400026|10067099003|261026121527099003|56012099006|261009223027099003|261021121427099003|261102123227099003|261022113327099003|22082099003|18002099003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	k+uxQse/Xyzxnt80cEXnwXmLPcXjpAMF2O9AM8+2egiaqBX70XoeaOsMWsDS+qVQ6v8fIOEWb+QB7aF1A1Yx5WT/o6N9xGuvTgQhwlfbMUEI+MDSbOZ3mfOGK1CvIdw9igWrkJCmMuSmNsT+32iCKiTU8lseLWvrzK07KKjWu55RdyUg3sCNK0GbkjSVfCwQmeBx8BwZ0v21HHcl729ZMzs486AEnAKIxzF0lM/7aJyNfUkC3YZcrsHe9l4EoUv+sbR7cmczBAAtEFMfthsb69BM+l+L+wQ9OrurIF4aP4naHguDMAL3eLluociS5Nhsa5fW2Mf4+CGsHdPrWYjtib4vGKbqhC9PVhrHbkAZKqr45s1z55f93khRlxbR8I69kFPmHwK2JOiS4a7SboFqwJ5xmgRG8YceQL7Qq8d4SGRlH5drMpDCuDJxeyXsuQYdz+1+gU04DAppHHAC7XQ4d0twoL965WHxC+EbcIzHEakw3YK1TJLgmaEhcXpBB4EznCEJt71gigzcXqLYa1BHUrNfvo+H6FnnAkiqpwMvnztWBA4jPQrzX9SHzi9GVkWaNnFLigvjyhRX/EpodiWYBW6cF3OYdj1ryV2jnY2OfLEDKh1aNmFTZPZ4YC8Nts33g8vsxn7f36NrjAcqa0QhLw==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(36860700016)(82310400026)(10067099003)(261026121527099003)(56012099006)(261009223027099003)(261021121427099003)(261102123227099003)(261022113327099003)(22082099003)(18002099003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	geKhI3vP2BKp+dcshcgIbc/ELukPBZGIcuOX7/yAfwJCP5bSb8/G0kiDDHNrXSdEAeYuNJ/xsmripfD/038ZxoeBbnT3pY+oeNVqNrQKApWKP8EWxB7DUEDMcvtmzGSKOYAlj5fmdzVGTxM0/2fS05bHAGkhlOu1vJF/zgEz4mn9e6aHjCroj2+qlFZ7rOTbHnN1wf69iQcRtlbrDRbTD50rlAsmRXMMNxd5caH/YcNjLKoqlegfBocrm55DW3WebZ3aFnVo9GafWuMLrDyNcj+HYQB2m5K9M7C4uXeFDWpC6TK78gvkMk3X7MlNKEjyjpMszECy7tCB1E/kRO8Pbp+hxryuPCMpjzx95dCTptZbalga160muPFxy4Zbl/n2+xo3WYpcmMaCDB5cb+Bh0mq2Oi/pLnTheHupZYyquTuDQFHJ75J7gtt8XSYAtRyB
+X-Exchange-RoutingPolicyChecked:
+	KTlp0YKa1NCqoXKXsXV36PwaHqLMq6rQ182CfqNqctwBu46DyHCft+PN/mMIfOt+S4zKRMfSWDYIO3m8eIiAYawcjLcaQfwYwGl6F7kxok95iPrG0A+25b8rEp6BRO8ojLQ9CSQBvdsGMhq+9iuwMu8dlkIbvr+oNr5gqj2WOJ/xrp4a1JSK66KfK2UedxozJZI+QS8psPMGJHpVRITQwTJ+A1fkc7nLUyCvzvb8LegvzdNMkBAuO2bBQNFpLnC/c+vQgt14/hkaN43GrCzgkcVXxOtQPf5usLHcql30UQqZWesBn8I9hr2L4bmluHz8eDkMc6K8pVDbnQPrl0iEgQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:10:28.0930
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 603fdfe0-5f92-42ab-a5d0-08df510c8290
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY4PEPF000392DC.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB6155
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX3Beo4NdWr7B9
+ PKxctI4ET2sCW32N4VZ+Yhpk198SuXVz7vJJyfjBHJeDwLBDprkSAkZhonF8Whi2Cw/3N/k19la
+ yQRxcuzsB6EIXGf3sSjiVoEnJVnb6xw=
+X-Proofpoint-ORIG-GUID: H9chmja8hnabzuHx0AOEXhfCIPZN8BPl
+X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b1115e9 cx=c_pps
+ a=yHj7y5KTVbbUXXBv8k4PkQ==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
+ a=sozttTNsAAAA:8 a=zr_CMkyb7xnt4o71yr4A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfXwFkcNAQ5F8h/
+ yvPIMPmZGHt4CpBRdK87CKWk5n0GmlMwHbsyHjW7BxZ4OhG41sAOMLQB2yZ/C9PwaRj3I/OkSOn
+ quvnNwifs9o8cbqaDEQQfxa3kPdHPD/9n29p3nwiSCsGt5pSaqn3yolXKBO5ouzCIU2UzztuBYu
+ z6GOh0SxvKdznXWQtOyP7fhIoGoXvjfO8/zTIktSyLxWK5h8UGRsvz9QvOfKcmwye1PkiqKAeFK
+ NVeTWM6GG0DFIRIr6Rery1dSd16eKHayJou/VE511J2nhRMHGxyGt+D15Dxz0ufBLH1uOiDNDIf
+ SXkBEQA6Dvr0zc0LBKwcT8R3su1kVuYfAT4k9nW84F8efJBJR1zZyou2GzUv+xFxRvbVHcfBYN5
+ oiY5OmwvuvjMzmcVpHOLOvoUV/zmMXjeadPFBSKfYfbKPLyuq6biE2QJaZelUlM8qC8/evI+NMe
+ Jg3TW1IBB3hm+02k/rw==
+X-Proofpoint-GUID: H9chmja8hnabzuHx0AOEXhfCIPZN8BPl
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
+ impostorscore=0 adultscore=0 clxscore=1015 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030028
 
-Hello,
+From: Michael Nemanov <michael.nemanov@ti.com>
 
-syzbot found the following issue on:
+80211 power-save modes are handled automatically by HW but
+can be overridden here.
 
-HEAD commit:    693c2e04e3f1 mm: kvmalloc: Bail if called with soft or har..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=114fc5d9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
-dashboard link: https://syzkaller.appspot.com/bug?extid=40179a6b1f86287d2848
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/9fd82cdf9072/disk-693c2e04.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/a5d50f9d7691/vmlinux-693c2e04.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/06d32a5e48b0/bzImage-693c2e04.xz
-
-The issue was bisected by AI to:
-
-commit 67e345d17ff8c2085a54c293001ae548f7be7b21
-Author: David Woodhouse <dwmw2@infradead.org>
-Date:   Sun Feb 27 23:01:36 2005 +0000
-
-    [JFFS2] Prevent ino cache removal for inodes in use
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=04b4d0fa-a2b6-4d59-9054-c08c1045284f
-
-AI-generated root cause summary:
-`jffs2_do_read_inode()` in `fs/jffs2/readinode.c` does not handle
-`INO_STATE_CLEARING` (state 6) in its `switch (f->inocache->state)` statement
-and falls into `default: BUG();` at line 1365. When `iget_failed()` runs on a
-JFFS2 inode (e.g., after a failed `jffs2_iget()` or failed creation in
-`jffs2_create()`/`jffs2_mkdir()`/`jffs2_symlink()`/`jffs2_mknod()`),
-`make_bad_inode()` unhashes the VFS inode before `iput()` invokes
-`jffs2_evict_inode()` -> `jffs2_do_clear_inode()`, bypassing VFS
-`__wait_on_freeing_inode()` serialization. A concurrent
-`jffs2_garbage_collect_pass()` (which also omits `INO_STATE_CLEARING` from its
-`switch (ic->state)` at `fs/jffs2/gc.c:365`) can then call
-`jffs2_gc_fetch_inode()` -> `jffs2_iget()` -> `jffs2_do_read_inode()` while the
-`inocache` is in `INO_STATE_CLEARING`, triggering the `BUG()`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=40179a6b1f86287d2848
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+40179a6b1f86287d2848@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 67e345d17ff8 ("[JFFS2] Prevent ino cache removal for inodes in use")
-
-------------[ cut here ]------------
-kernel BUG at fs/jffs2/readinode.c:1365!
-Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-CPU: 1 UID: 0 PID: 10842 Comm: jffs2_gcd_mtd0 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:jffs2_do_read_inode+0x699/0x6a0 fs/jffs2/readinode.c:1365
-Code: f5 fe e9 ab fe ff ff 89 d9 80 e1 07 80 c1 03 38 c1 0f 8c fd fe ff ff 48 89 df e8 02 83 f5 fe e9 f0 fe ff ff e8 98 78 81 fe 90 <0f> 0b 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0000:ffffc90004b97740 EFLAGS: 00010293
-RAX: ffffffff8346a078 RBX: 1ffff1100582914a RCX: ffff88802fa1be80
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: ffffc90004b97870 R08: ffff88802fa1be80 R09: 0000000000000006
-R10: 0000000000000100 R11: 0000000000000005 R12: 0000000000000006
-R13: 1ffff92000972ef4 R14: dffffc0000000000 R15: ffff88802c148a52
-FS:  0000000000000000(0000) GS:ffff8881247fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b342ccff8 CR3: 0000000072e72000 CR4: 00000000003526f0
-DR0: 0000000000000008 DR1: 0000000000000007 DR2: 0000000000000004
-DR3: 0000000000000008 DR6: 00000000ffff0ff0 DR7: 0000000000000400
-Call Trace:
- <TASK>
- jffs2_iget+0x228/0xcc0 fs/jffs2/fs.c:277
- jffs2_gc_fetch_inode+0xd9/0x340 fs/jffs2/fs.c:673
- jffs2_garbage_collect_pass+0x1a69/0x2170 fs/jffs2/gc.c:454
- jffs2_garbage_collect_thread+0x693/0x720 fs/jffs2/background.c:155
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:jffs2_do_read_inode+0x699/0x6a0 fs/jffs2/readinode.c:1365
-Code: f5 fe e9 ab fe ff ff 89 d9 80 e1 07 80 c1 03 38 c1 0f 8c fd fe ff ff 48 89 df e8 02 83 f5 fe e9 f0 fe ff ff e8 98 78 81 fe 90 <0f> 0b 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0000:ffffc90004b97740 EFLAGS: 00010293
-RAX: ffffffff8346a078 RBX: 1ffff1100582914a RCX: ffff88802fa1be80
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: ffffc90004b97870 R08: ffff88802fa1be80 R09: 0000000000000006
-R10: 0000000000000100 R11: 0000000000000005 R12: 0000000000000006
-R13: 1ffff92000972ef4 R14: dffffc0000000000 R15: ffff88802c148a52
-FS:  0000000000000000(0000) GS:ffff8881247fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000055b7581d3f40 CR3: 0000000035b8c000 CR4: 00000000003526f0
-DR0: 0000000000000008 DR1: 0000000000000007 DR2: 0000000000000004
-DR3: 0000000000000008 DR6: 00000000ffff0ff0 DR7: 0000000000000400
-
-
+Signed-off-by: Michael Nemanov <michael.nemanov@ti.com>
+Signed-off-by: Ramesh Ramalingam <r-ramalingam@ti.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/net/wireless/ti/cc33xx/ps.c | 39 +++++++++++++++++++++++++++++
+ drivers/net/wireless/ti/cc33xx/ps.h | 14 +++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 drivers/net/wireless/ti/cc33xx/ps.c
+ create mode 100644 drivers/net/wireless/ti/cc33xx/ps.h
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/drivers/net/wireless/ti/cc33xx/ps.c b/drivers/net/wireless/ti/cc33xx/ps.c
+new file mode 100644
+index 000000000000..f2ed1678edb9
+--- /dev/null
++++ b/drivers/net/wireless/ti/cc33xx/ps.c
+@@ -0,0 +1,39 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
++ */
++
++#include "ps.h"
++#include "debug.h"
++
++int cc33xx_ps_set_mode(struct cc33xx *cc, struct cc33xx_vif *wlvif,
++		       enum cc33xx_cmd_ps_mode_e mode)
++{
++	int ret;
++	u16 timeout = cc->conf.host_conf.conn.dynamic_ps_timeout;
++
++	switch (mode) {
++	case STATION_AUTO_PS_MODE:
++	case STATION_POWER_SAVE_MODE:
++		ret = cc33xx_cmd_ps_mode(cc, wlvif, mode, timeout);
++		if (ret < 0)
++			return ret;
++
++		set_bit(WLVIF_FLAG_IN_PS, &wlvif->flags);
++		break;
++
++	case STATION_ACTIVE_MODE:
++		ret = cc33xx_cmd_ps_mode(cc, wlvif, mode, 0);
++		if (ret < 0)
++			return ret;
++
++		clear_bit(WLVIF_FLAG_IN_PS, &wlvif->flags);
++		break;
++
++	default:
++		dev_warn(cc->dev, "trying to set ps to unsupported mode %d\n", mode);
++		ret = -EINVAL;
++	}
++
++	return ret;
++}
+diff --git a/drivers/net/wireless/ti/cc33xx/ps.h b/drivers/net/wireless/ti/cc33xx/ps.h
+new file mode 100644
+index 000000000000..155c903fdac3
+--- /dev/null
++++ b/drivers/net/wireless/ti/cc33xx/ps.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
++ */
++
++#ifndef __PS_H__
++#define __PS_H__
++
++#include "acx.h"
++
++int cc33xx_ps_set_mode(struct cc33xx *cc, struct cc33xx_vif *wlvif,
++		       enum cc33xx_cmd_ps_mode_e mode);
++
++#endif /* __PS_H__ */
+-- 
+2.34.1
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
