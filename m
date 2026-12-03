@@ -1,54 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796301448;
-	b=UqvSZJo8pdv6KVxyT9e0nQc9YL6SabLa40zuo8taNyynrQG2gp/NjNh/7sVLt85eNzxk
-	 0sWlJwz95kSTUJlL3YB/+Dtp+obzv+0kUWQSzipcs7ef7eZgSqDA+GmMSIZm22/kw92F7
-	 XzIBZrRBd+r78l09a2z5jk/3M/bkQhXCICXEwTfSBv47Dfsl9GFMP636DXMU5nWg9t22o
-	 ye8gOyO6ivzeeWfZZd5HcKcaMODlYw39YfXAQByME80xlqiy/KNkoujhRqXWMrnEOagQD
-	 Ak0qqsCyFYQNDnvZYKX+Z8ltjO/K6yLMiDPfimijdvER5Q3HAyvQmYE1YCzarDqdjsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301448;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=;
-	b=ve4Rn2/PmEycfmysltPUbZIEh9ukHMLsq7SyaUW76Bam0YWopaQLq7eUHBCs6lcOTdU9
-	 Eba5oS2IKIC2A47YyM3PEdiMYTs966Q+tww+q1aiUaMLZqGjgS8n/7bJFZb+O0ipm3S6T
-	 dp5Dg36Ae7APUXC9R7pogNmop3/ODFcSepRcsntRCF94tNKYs/nTlzj0V2EoXhPARDVk6
-	 G9a+qf8I9OE0m4pRKiwghRm5IYPf+0YtuCkXQcE2VIxhoQjdPD2qJB3KmJUUL+e+gglTD
-	 wtUg77jL1B8vr57jf277/IPqzGMI8hURnm2jSzESW46kgRekTdxHc6evfKib5oGbujQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DymlSez4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796301485;
+	b=3LzDtggEgtQ1nSbcaAXWWLHNlP84YkASRf93yCn7xnql0FHaCABzkorE/38aKGIO6dWy
+	 +tDjX8h6qmwMXwryhKlkuBu9mITXGuaBXdk6zsorQglgVvI9euRCCCti4pEbZSbZ17+ft
+	 gBR8bEg0L2FC4vexHoyYpvQlg4rr3qVFV8Wo1S0S+KuHAv52+BPMLnJGPzP0P/FnjA3nD
+	 FylHNHFqshGtdL/gkZjb/LCvtsuP+WeLEOY8m+Fi9ztu9BUSckYONVyj3Yyw7jpZo+I+g
+	 WluvhEYv9TSp4pz10Jzmv7seHZKJwSRiBGbe3r5z7es9/cO7F2Hm/EwGI4VAyndKouA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301485;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=bi8PkcEXNDWDCqC1+isnt6HHHLapxuFTG8NN5NSv02E=;
+	b=PSw7MWC+rXvLUnQB/ucjbvrheykEOqqbr9ITx+xWvOlFEjXiK3iH68Bm/+kuKw0Gx3/T
+	 KpZqFZdGP1w2U2FEiTptC5N+B13WT4AZ2MxacJYHQ/nYyI9EhJ0ij79Llvt2uxO5aTmZ9
+	 52Qi6rbzKSulcf41ipN15uqOHHuf3x2DmTwBpuDZ0jcB3uaN8jL0H2M5R1jhTqt3vQP1G
+	 GJRE++dzhl0tDp+zX2p3LhLYAbF8DoxpgRHajgqJPtIqu8cjB04zNoDPsW7QyDJxpaXRH
+	 cM2h83FupEzO8oL85Q0BgYIpDOM08HMm6O38Tg8Cw4uWpjwYAtWUM2fSm3oVI6y5TBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CkjV9FLY;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABD2606A322;
-	Thu,  3 Dec 2026 12:37:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DABD2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D88606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D88606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DymlSez4
-ARC-Seal: i=1; a=rsa-sha256; t=1796301420; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=MhtuDyxa/M+LZlKXWjkaeJGjhEVTnn/hv1Ie1bu+4k34yJ8ZTXQQ8oPDNkaOTUrWo7KZ+Bwq7rsIhsJkl/5v98gXvBg/Kio/bj6bzXKVdPwfMmqVV/REiA1aODq/iN/yEvYoHbXpVfMTt+N2mYLRgJ2+//RqsBBuf3UW0xF4JaY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796301420; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=; 
-	b=Ku6+SDj1kRa22ilGmRo0Hz7TqgJV4lz2IRVkYK30chHZDMROE+hOt7BqY4TVd7AlM3273TJfqIJ000pSZVgTB/fgsJa5VGvHVxPni6FAzn1RI326ZC0JO14REMyYwHiL/KA9AmHINx/PKScG2ykewPQHZ3jpUyCospevkXWzfzw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=DymlSez4OrVsYxEfo1Rd9sUw8jS9TdKEi7Sv8lvGDj9MZep336REPWP85olJ2KCrD3xlabzGCbS3Dqgq3HcYgrQyevmPx+vrYv1rf4k/UVS8BNF4M/rwueKzJapip6hRpoTJ8EmgRdpSFjf7JTEe+rGWIIUUD5dV7RIr0eC7n2A=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179630141902414.026398955337072;
-	Thu, 3 Dec 2026 04:36:59 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CkjV9FLY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796301484; x=1827837484;
+  h=date:from:to:cc:subject:message-id;
+  bh=bi8PkcEXNDWDCqC1+isnt6HHHLapxuFTG8NN5NSv02E=;
+  b=CkjV9FLYb0yGtXVH4DseEWR9SYKZyNfpG2NyXZoJi7vUOM7N8SVwqkN9
+   tK7zx71uSF2W6/NY8RTTcnj0kG8SyvxhNzM0w883MwbBsHk5Iml+P07fN
+   sbkVcG9v/bBDfx5lRTRugJXITd/thiLDHjVMsyrxy8c/zhJt6zAOs5Anb
+   RYyOtydRYLWB1FkCxhI+w9YUXh+cSOJDq/Z3/acTcCfSRDW4Z2MHFxaXn
+   dXdZtrbRNcqGq8Ske6RcmOtGVNoPlYk46UK5mjOH22h7RZTPMKStC97Nu
+   yabV40wxIC1qphnQDQcCYQy4CDVLhHOI36A+nNVqGdo041sUt8WAUdYED
+   A==;
+X-CSE-ConnectionGUID: ImSIHUfoQ8OGFX6+NSd2ag==
+X-CSE-MsgGUID: dB80ngJWQDuVQl/CbtsvAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5157893"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5157893"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:38:04 -0800
+X-CSE-ConnectionGUID: j6lz5/2qRXqgHv3EPKkfWg==
+X-CSE-MsgGUID: F54UrCD8QpKzI0Tb7SDvTQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13984491"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa009.fm.intel.com with ESMTP; 03 Dec 2026 04:38:01 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ64V-000000003ja-2xYi;
+	Thu, 03 Dec 2026 12:37:59 +0000
+Date: Thu, 03 Dec 2026 13:37:54 +0100
+From: kernel test robot <lkp@intel.com>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Nam Cao <namcao@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>
+Subject: include/rv/da_monitor.h:343:23: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261203133631.LUD9pt2L-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,79 +80,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 0/3] drm/tyr: use pin-init self-referential support
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <20261130231950.955224-1-dakr@kernel.org>
-Date: Thu, 3 Dec 2026 09:36:41 -0300
-Cc: aliceryhl@google.com,
- airlied@gmail.com,
- simona@ffwll.ch,
- lossin@kernel.org,
- gary@garyguo.net,
- ojeda@kernel.org,
- boqun@kernel.org,
- bjorn3_gh@protonmail.com,
- a.hindborg@kernel.org,
- tmgross@umich.edu,
- tamird@kernel.org,
- acourbot@nvidia.com,
- work@onurozkan.dev,
- dri-devel@lists.freedesktop.org,
- rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <41CFECBF-0115-42BB-9544-887D4263BFC7@collabora.com>
-References: <20261130231950.955224-1-dakr@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
 
-Hi folks,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: b133207deb72609ad4da40c4d50128a5e150677b rv: Add nomiss deadline monitor
+date:   8 months ago
+config: s390-randconfig-r2310-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203133631.LUD9pt2L-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c81a35549c5c976f799dc394e6eaf41da1ff2f64)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203133631.LUD9pt2L-lkp@intel.com/reproduce)
 
-> On 30 Nov 2026, at 20:19, Danilo Krummrich <dakr@kernel.org> wrote:
->=20
-> This series uses pin-init's self-referential support to replace Arcs =
-for
-> resources whose lifetimes are bounded by their owners.
->=20
-> It also cleans up lifetime names and simplifies firmware loading =
-cleanup with
-> ScopeGuard.
->=20
-> Changes in v2:
-> - Use generic names for covariant lifetime parameters and resource =
-names
->  for invariant ones.
-> - Include VmAsData, GpuVmData, the VM operation types and =
-PtUpdateContext
->  in the lifetime cleanup.
-> - Drop the pin-init lint suppression patch and temporarily allow
->  clippy::multiple_bound_locations in Tyr instead.
->=20
-> Danilo Krummrich (3):
->  drm/tyr: clarify resource lifetime names
->  drm/tyr: use pin-init self-referential support
->  drm/tyr: use ScopeGuard for firmware loading cleanup
->=20
-> drivers/gpu/drm/tyr/driver.rs            |  38 +++--
-> drivers/gpu/drm/tyr/fw.rs                | 151 +++++++++----------
-> drivers/gpu/drm/tyr/gem.rs               |  15 +-
-> drivers/gpu/drm/tyr/mmu.rs               |  56 ++++----
-> drivers/gpu/drm/tyr/mmu/address_space.rs |  54 +++----
-> drivers/gpu/drm/tyr/tyr.rs               |   5 +
-> drivers/gpu/drm/tyr/vm.rs                | 175 +++++++++++------------
-> 7 files changed, 247 insertions(+), 247 deletions(-)
->=20
->=20
-> base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
-> --=20
-> 2.56.1
->=20
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: b133207deb72 ("rv: Add nomiss deadline monitor")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203133631.LUD9pt2L-lkp@intel.com/
 
-I am actively trying to rebase our downstream work on this.
+sparse warnings: (new ones prefixed by >>)
+   kernel/trace/rv/monitors/nomiss/nomiss.c: note: in included file (through include/rv/ha_monitor.h):
+>> include/rv/da_monitor.h:343:23: sparse: sparse: Initializer entry defined twice
+   include/rv/da_monitor.h:343:23: sparse:   also defined here
+   kernel/trace/rv/monitors/nomiss/nomiss.c: note: in included file:
+   kernel/trace/rv/monitors/deadline/deadline.h:115:46: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *dst @@     got struct sched_attr [noderef] __user * @@
+   kernel/trace/rv/monitors/deadline/deadline.h:115:46: sparse:     expected void *dst
+   kernel/trace/rv/monitors/deadline/deadline.h:115:46: sparse:     got struct sched_attr [noderef] __user *
+   kernel/trace/rv/monitors/deadline/deadline.h:118:21: sparse: sparse: dereference of noderef expression
+   kernel/trace/rv/monitors/deadline/deadline.h:120:30: sparse: sparse: dereference of noderef expression
 
-Please wait for a tested-by tag, it may or may not reveal something =
-relevant.
+vim +343 include/rv/da_monitor.h
 
-=E2=80=94 Daniel=
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  335  
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  336  /*
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  337   * da_create_empty_storage - pre-allocate an empty storage
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  338   */
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  339  static inline struct da_monitor_storage *da_create_empty_storage(da_id_type id)
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  340  {
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  341  	struct da_monitor_storage *mon_storage;
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  342  
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30 @343  	mon_storage = kmalloc_nolock(sizeof(struct da_monitor_storage),
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  344  				     __GFP_ZERO, NUMA_NO_NODE);
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  345  	if (!mon_storage)
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  346  		return NULL;
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  347  
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  348  	hash_add_rcu(da_monitor_ht, &mon_storage->node, id);
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  349  	mon_storage->id = id;
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  350  	return mon_storage;
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  351  }
+4a24127bd6cbf0 Gabriele Monaco 2026-03-30  352  
+
+:::::: The code at line 343 was first introduced by commit
+:::::: 4a24127bd6cbf03fb17de8b43f2d8db3f55ca333 rv: Add support for per-object monitors in DA/HA
+
+:::::: TO: Gabriele Monaco <gmonaco@redhat.com>
+:::::: CC: Gabriele Monaco <gmonaco@redhat.com>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
