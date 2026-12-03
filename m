@@ -1,106 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.0
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300105;
-	b=3VgZnGae0P5GOiOBih6WnqG1xndK8owMDZI0ncJ22HSRZgiwvcEm+Rb4J+6H8i3QRe6x
-	 IbcJZ8Lges2elX+GzYqS+fzBxD2A3Nci032L5gubqL6TOUiOnQF08kEF/4Z5WbVKztQXH
-	 IlPMdM1ctl2hm332NUuoyi7Uk2iDW8ovpu6sNmjmLjIBB3kKWqhCpz0xfOS1304km/U11
-	 O6xCx649LDeR1vBZJOxW0oD3N+gUE5qCCnxhZqEqSL1gNRK7pvBFcZLWDQaz/bxWiJbLN
-	 NFAL9q0FI1MLPAPpetef6VlSwwP0tecryFqssap9/OPhpWcZDh1MP8AZKLrtRxEpKcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GIeOqNb1dnPWzKbl6qkoDHF/aLIucnglGQVeXbD3xh4=;
-	b=Q+AjgRWwKgAdjJrUDa7Gzlaj7Rl7L4NHGzup8AUZCryI8LYG3aMaCHBWVLizmiR7x1h5
-	 N+lfO6uNt8eejnhdaWpdQ883R3zpk44l+Ab8cqwNzeKJBhMWIMCtm8o8/gGOWIdkbBSO7
-	 JExl72QceYDoCPViBiMErilBNglWQwmLA14RzAZGH2EFpOecPgsM1ZlA9TxAXcgN1S6s4
-	 WhnbRqp12s7UdU9iaN0CXHj0dbzGDI/Gc8NSx6gKMqhW5EqHZvfmEwCSRZzzBe9ePkeei
-	 FYU4nRsAeQh9chBcyg5YIn94qpTdceU4StFodgYqJeI9nnvEKwojGFwUV7SL0xnzXEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0H4a5+J;
-	arc=none smtp.remote-ip=74.125.229.0
-Received: from mail-dy2-f0.google.com (mail-dy2-f0.google.com [74.125.229.0])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796300117;
+	b=2Ya+vYW8Iyu+N3iRonDaiBITFF/8ITEyLFB0A3i9Y+guXuAANzDAlp2/MoowZq/lowJw
+	 nA2xoXyCl/79874SJ6sznvX++9naDDxRmKUxEfdjE9J+ydMyAvD1eKzX38M/QuAAEnRKn
+	 78JtMv9598Vp7lGGH3WE+e2sgB+naNXnl0Ikv7TbvM93GERyoeI9G9tYu6IvpHvpzc7RM
+	 gYvgZI6toe6Sct+GmRZtcIjBK9L2jiKCy54at+KHB6hBASIAUrBxWuQGfEo2sfGNlFHz5
+	 /IkcquiQWvfWG1z5ggll5vQqSf3Bd37i9oFhYf7JjajyLlQ97whLFw8edIeRTm0xMpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300117;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=;
+	b=n7WpKiFaRRzS6oKLBBaksS/fSEy7sYiN9XZ/QVrupQXDGgWc42AU8droewVPEliz+jdo
+	 TifipUIzbBS9GeaPQaYHOW0jlHH+Ar0FS3EP5r/DxxT6seL9qZzMuRqW539726+4DirwB
+	 mWTt9PayOYbSq0d9lCCxLTXI7bg33oGFL424btj9wLIoydqLx44LSbSIK0Hdw8xdalGX3
+	 LqnBLbbFnNUlmWsrA9ri3sh8z4usKoZrDJcl2dI7LtROrad1sSiKJMzuDucpwhHqv1Scd
+	 hIe9DLSRLxd7DkeUfJfWZBa1zyX6yVLUwCt4BZGc9J11uElummkwy7ojSYPIVnSTHXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c1FOLV5f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450BC606A691
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450BC606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F28606A69D;
+	Thu,  3 Dec 2026 12:15:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F28606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0H4a5+J
-Received: by mail-dy2-f0.google.com with SMTP id 5a478bee46e88-3117f9b9e64so1270027eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:14:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300097; x=1796904897; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GIeOqNb1dnPWzKbl6qkoDHF/aLIucnglGQVeXbD3xh4=;
-        b=h0H4a5+JhwLdX06E3ntu6zfRIUROBafxJRss2X7eTBMeOXPiWo9mpQvKWcNhgRinOQ
-         ygb6EfZZxwRLQJAPyigIefGlzFUdsj+r3IrKk03hAz5zNJnaksqF+ORa0srkJ+QJyGNF
-         s73dW+0cEtWEw2akiF76D0cNikvJ2B9v7bwLoH6/95hK5DdzXEAftRWCWbx115LkAm4E
-         ml53Z/gdqizZv1Ss0mzaTPtEkJMXwkJc6XI2ATjy4pzloPx7hEJCTqqKSOpZRPLlmEWb
-         uCyc18Qnggt4Fu+xKBrYr2u+3fL84TZXjnaQUjnreseisdzV9W6FHiS5+x6dCcjpfuSv
-         BEVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300097; x=1796904897;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GIeOqNb1dnPWzKbl6qkoDHF/aLIucnglGQVeXbD3xh4=;
-        b=Ii45bpi0iMDYrebLjPYdAgbFoaHQBNw50ZNy4BV49Zu2zPyhPhEx1JN7Sc9v3Z8uzz
-         kL3ENWivSpr2kh/mO2Yqigyl7hvWyf97POOyozMDDQwU+BwyjANwxzEX0rwUoI3HxDHM
-         4QGXMqCJwW79SItCIurU3QFGK1L0taWA1oFjmkHfQBB/IeeaKl5lO6u1jZEV80xAhDrn
-         DGVgCv3ReuvpCN17sA63xZj4+T8vBcB49KH+OYgqRH5l/lkEKKphh1Ed7G+TJ4tiAMkD
-         K3AiqOfKI55VMfhOOkCOPOCg6UzYVctmj29ylf8dbSqRDHhJHW7SxFcpGUU2ynMZe+ei
-         oghg==
-X-Forwarded-Encrypted: i=1; AL+hErEWCxVhtym8iE0tMxQIts3E0tgfC5/lgueQIlLMBBTmeRPcrd1Rl2J42L5I9qWmKvJmwLSY4Y33WqDhH4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oMsxMdqxjUcZqtymIxk5VFyFYMjGKp13spu39PlR372ug4zM8
-	SGacTa3LQO+K9LIFmbch6oGZULCcUKYBKnFQXQq/YYwp671htPzXlkjg
-X-Gm-Gg: AZFdTZfoop//vNxzQY6kWidabAGz2qTqJYQOWhiqCXUysuKWMGC+JYvoVu2Rg0raa44
-	4UEQoTdz7Zfu/FkSBlr/sfyvDLqRKjeMH0xVlHrm/FgwbhiWe1vCldYVbu9Mx1niIGB8uAcQWg8
-	tSr3g7Dl127tszKAYLd3klGxsDheKbovUNbaAo+bx8HcLoXz6iHsgxvtf9AZ0Zp+PIqU5Sb/A0+
-	0prHSbGwoGjt73GVxsD8zICQyv0Udju8q/LhjznXBEvkk3ASIddgKSQbBk8vyRFs9bp49wJrY6C
-	tCP+Eq5Gi8vxP6SzRCWJbOWSkJPvEvziYZgz7pSH3dALnpKP3gu3Zxt2qg1IujbZ/ZeiaWGjAFy
-	j38uNjeT7RStS6qb7Fy+MgpdKXc2tOPNV6Fi6WJVndzbGl70aPWa5upoHXc0gq1XtytPFzTBOBc
-	G1/qDDs4/9v2k31oFSRFibHKs0xRIaNSHSC4GWUVhjU7isZTV2K3KH6EKcPOv06PsVFYBt0b6uM
-	MZGwvhdJiFq5wTzA8cABMxAfxkaAuIcpbJUV5AJ5t9C4ZwbIOLOIVjcqCIgyJjXPLrjUgNuF5WM
-	x04UBcMty6pTArx1W0DXIaFGMzoJAFGBCZReaD+HZ5e6e5SePA==
-X-Received: by 2002:a05:701a:c972:b0:1b2:6b17:28e6 with SMTP id a92af1059eb24-1b5cec9404dmr1411539c88.9.1796300097249;
-        Thu, 03 Dec 2026 04:14:57 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm101600588c88.12.2026.12.03.04.14.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:14:57 -0800 (PST)
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org,
-	vishnuocv@gmail.com,
-	vsankar@lenovo.com,
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: [PATCH v6 6/6] platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
-Date: Thu,  3 Dec 2026 20:07:04 +0800
-Message-ID: <20261203120704.41431-7-kmatzkaczor244@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c1FOLV5f
+ARC-Seal: i=1; a=rsa-sha256; t=1796300100; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=B1666Vm571J1zOuatFtZFMAOUdYyNGkIx9wo46A5TT2KszUOeoyTxfsD9uphoNuQZD8oJg9NyxVRiBlSk3b06VhmmQCOI4qmjX+b220ohO3mncbaELrzEKZEcrIibqkI7QhkzjN6QQ4Xf1HMaB7bAnmAlElDKePXjwPjnT2lDgI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796300100; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=; 
+	b=SP1p6Dl7jdSmoxafnrx9YJWECep9wvtg1ryDj7r83xDC6flxPLhrQUGLqFbYKh8HEadUdwQ1AY4/WY9BBm6BpvDb/oJbDgv7Dk0ElWqgykzu+ypYsrYUYDlhn/xsiKVhcx57l09oWJaAKJ9c5eEWrntJNMH3cCwn5ARgb/yMj6g=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=c1FOLV5fioYZxFqMgEZJ+s2hABhQabO2vYGrGEJlSI8pSUfeXUHwQoMyutYdEmH1CpNX5AFolrxplJ9xZPvAjPcQKxoA9Bk4lrptV1ep9MPj24T1mS70KGGw9kOzZrrxJXEDCYWYYS7zSHPVIU4Trsfu9fpLdmvPSXT676xZsyGvLdXvUW1gC+B2EhV5aLt/kXdnNuVyXAsSe9KkfrTaHOIZ+H4RQir7fyFN/MOW5YRUgGX1WPKX5glyu5xKKOtYgD8DfBbYaKqmIc/ZivLSnfGx/sAL3zHLlLXT94O3B2BIsT3l5mK7MMvC1S+7iS4RFjYHAWuzucbG7xfwkBbWKg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796300097915492.209983859089;
+	Thu, 3 Dec 2026 04:14:57 -0800 (PST)
+Message-ID: <57e94bc61605554f3dafb34bf33b6a6b3d46cca9.camel@rong.moe>
+Subject: Re: [PATCH v5 4/4] platform: lenovo: wmi-fn-keys: ignore all
+ Legion keyboard backlight events
+From: Rong Zhang <i@rong.moe>
+To: David Cemin <dcemin@nvidia.com>, hansg@kernel.org, 
+	ilpo.jarvinen@linux.intel.com, W_Armin@gmx.de
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com,
+ xy-jackie@139.com, 	marco_giunta@outlook.it, ciro.pedrini@gmail.com,
+ ldemarchi@nvidia.com, 	platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261203000251.1006053-5-dcemin@nvidia.com>
+References: <20261130043245.758932-1-dcemin@nvidia.com>
+	 <20261203000251.1006053-1-dcemin@nvidia.com>
+	 <20261203000251.1006053-5-dcemin@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 20:09:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,146 +73,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.1-4 
+X-ZohoMailClient: External
 
-On ThinkPads that advertise the auto mode in MLCG bit 20, expose EC
-level 3 as a private LED trigger named "tpacpi-kbd-auto".  Select
-LEDS_TRIGGERS so that the trigger is available in stripped-down
-configurations.  If registering the trigger fails, register the
-keyboard backlight LED as before.
+Hi David,
 
-Activating the trigger writes EC level 3 and records it in the cached
-level; whether the LED is hardware-controlled is derived from that
-cached level, so reading brightness returns -ENODATA while the trigger
-is active and the EC is in auto mode.  If the EC is already in auto
-mode when the driver loads, make the trigger the default one, to
-reflect a selection made before the driver was loaded.
+On Wed, 2026-12-02 at 16:02 -0800, David Cemin wrote:
+> The keymap ignores 0x19, 0x1a and 0x21, which the Legion Pro 7 16IAX10H
+> was seen to emit for Fn+Down, Fn+Up and Fn+Space. Marco reports that on
+> the Legion Pro 7 16AFR10H these events do not name a key, they encode
+> the state that was reached: Fn+Up and Fn+Down report the new brightness
+> level (0x18 off, 0x19 low, 0x1a medium, 0x26 high) and Fn+Space reports
+> the new lighting preset (0x20 to 0x25). The three codes ignored today
+> are "low", "medium" and "preset 2", so the other seven still reach
+> userspace as KEY_UNKNOWN.
+>=20
+> The keyboard controller handles these keys itself and reports the
+> brightness on its own HID interface, so none of the events carries an
+> action for the OS. Ignore all ten.
+>=20
+> I have no Legion to test this on: the codes are taken from the report
+> linked below.
+>=20
+> Suggested-by: Marco Giunta <marco_giunta@outlook.it>
+> Link: https://lore.kernel.org/r/BYAPR19MB229323713AAFB68EC5D8443EFC402@BY=
+APR19MB2293.namprd19.prod.outlook.com
+> Signed-off-by: David Cemin <dcemin@nvidia.com>
 
-A sysfs brightness write leaves auto mode through the LED core's own
-trigger removal.  With CONFIG_LEDS_TRIGGERS_HW_CHANGED enabled, the LED
-core also switches between "none" and the trigger in response to
-Fn+Space, or to a procfs write that leaves auto mode.
-
-Deliberately unchanged: max_brightness stays 2.
-
-Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
 Reviewed-by: Rong Zhang <i@rong.moe>
----
- drivers/platform/x86/lenovo/Kconfig         |  1 +
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 60 +++++++++++++++++++++
- 2 files changed, 61 insertions(+)
 
-diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/lenovo/Kconfig
-index 516594993..77d159a3a 100644
---- a/drivers/platform/x86/lenovo/Kconfig
-+++ b/drivers/platform/x86/lenovo/Kconfig
-@@ -83,6 +83,7 @@ config THINKPAD_ACPI
- 	select NVRAM
- 	select NEW_LEDS
- 	select LEDS_CLASS
-+	select LEDS_TRIGGERS
- 	select INPUT_SPARSEKMAP
- 	help
- 	  This is a driver for the IBM and Lenovo ThinkPad laptops. It adds
-diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 8f73f87e9..af53117d5 100644
---- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-+++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -5218,6 +5218,27 @@ static bool kbdlight_is_supported(void)
- 	return status & BIT(9);
- }
- 
-+static struct led_hw_trigger_type kbdlight_auto_trigger_type;
-+
-+static int kbdlight_auto_trigger_activate(struct led_classdev *led_cdev)
-+{
-+	return kbdlight_set_level_and_update(TPACPI_KBD_LIGHT_AUTO_LEVEL);
-+}
-+
-+static bool kbdlight_auto_trigger_hw_offloaded(struct led_classdev *led_cdev)
-+{
-+	guard(mutex)(&kbdlight_mutex);
-+
-+	return kbdlight_brightness == TPACPI_KBD_LIGHT_AUTO_LEVEL;
-+}
-+
-+static struct led_trigger kbdlight_auto_trigger = {
-+	.name		= "tpacpi-kbd-auto",
-+	.trigger_type	= &kbdlight_auto_trigger_type,
-+	.activate	= kbdlight_auto_trigger_activate,
-+	.hw_offloaded	= kbdlight_auto_trigger_hw_offloaded,
-+};
-+
- static int kbdlight_sysfs_set(struct led_classdev *led_cdev,
- 			enum led_brightness brightness)
- {
-@@ -5245,6 +5266,35 @@ static struct tpacpi_led_classdev tpacpi_led_kbdlight = {
- 	}
- };
- 
-+static void __init kbdlight_init_auto_trigger(void)
-+{
-+	struct led_classdev *led_cdev = &tpacpi_led_kbdlight.led_classdev;
-+	int rc;
-+
-+	rc = devm_led_trigger_register(&tpacpi_pdev->dev, &kbdlight_auto_trigger);
-+	if (rc) {
-+		/*
-+		 * Auto-mode trigger unavailable; basic backlight
-+		 * control keeps working.
-+		 */
-+		dev_warn(&tpacpi_pdev->dev, "auto-mode trigger unavailable\n");
-+		return;
-+	}
-+
-+	led_cdev->flags |= LED_TRIG_HW_CHANGED;
-+	led_cdev->trigger_type = &kbdlight_auto_trigger_type;
-+	led_cdev->hw_control_trigger = kbdlight_auto_trigger.name;
-+
-+	/*
-+	 * The EC does not keep the level across boots, but it may already
-+	 * be in auto mode when the driver loads: Fn+Space works at the
-+	 * BIOS or disk-encryption prompt, and while the module is
-+	 * unloaded.  Sync the initial trigger state with the EC then.
-+	 */
-+	if (kbdlight_brightness == TPACPI_KBD_LIGHT_AUTO_LEVEL)
-+		led_cdev->default_trigger = kbdlight_auto_trigger.name;
-+}
-+
- static int __init kbdlight_init(struct ibm_init_struct *iibm)
- {
- 	int rc;
-@@ -5265,6 +5315,9 @@ static int __init kbdlight_init(struct ibm_init_struct *iibm)
- 
- 	tp_features.kbdlight = 1;
- 
-+	if (tp_features.kbdlight_auto)
-+		kbdlight_init_auto_trigger();
-+
- 	rc = led_classdev_register(&tpacpi_pdev->dev,
- 				   &tpacpi_led_kbdlight.led_classdev);
- 	if (rc < 0) {
-@@ -5285,6 +5338,7 @@ static void kbdlight_exit(void)
- static void kbdlight_notify_level(int level)
- {
- 	struct led_classdev *led_cdev = &tpacpi_led_kbdlight.led_classdev;
-+	bool was_auto, is_auto;
- 
- 	lockdep_assert_held(&kbdlight_mutex);
- 
-@@ -5295,6 +5349,12 @@ static void kbdlight_notify_level(int level)
- 	if (level == kbdlight_brightness)
- 		return;
- 
-+	was_auto = kbdlight_brightness == TPACPI_KBD_LIGHT_AUTO_LEVEL;
-+	is_auto = level == TPACPI_KBD_LIGHT_AUTO_LEVEL;
-+
-+	if (is_auto != was_auto && led_cdev->hw_control_trigger)
-+		led_trigger_notify_hw_control_changed(led_cdev, is_auto);
-+
- 	kbdlight_brightness = level;
- 	led_classdev_notify_brightness_hw_changed(led_cdev, kbdlight_level_to_brightness(level));
- }
--- 
-2.56.1
+Thanks,
+Rong
 
+> ---
+>  drivers/platform/lenovo/wmi-fn-keys.c | 16 +++++++++++++++-
+>  1 file changed, 15 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/len=
+ovo/wmi-fn-keys.c
+> index dc5749be7d83..3710b2232fe3 100644
+> --- a/drivers/platform/lenovo/wmi-fn-keys.c
+> +++ b/drivers/platform/lenovo/wmi-fn-keys.c
+> @@ -71,10 +71,24 @@ static const struct key_entry lwmi_fn_keys_keymap[] =
+=3D {
+>  =09{ KE_IGNORE,=090x02 | LWMI_FN_KEY },
+>  =09/* Esc (handled by the firmware) */
+>  =09{ KE_IGNORE,=090x03 | LWMI_FN_KEY },
+> -=09/* Keyboard backlight down, up and effect (handled by the keyboard) *=
+/
+> +=09/*
+> +=09 * Legion keyboard backlight level after Fn+Up/Down, handled by the
+> +=09 * keyboard: 0x18 off, 0x19 low, 0x1a medium, 0x26 high
+> +=09 */
+> +=09{ KE_IGNORE,=090x18 | LWMI_FN_KEY },
+>  =09{ KE_IGNORE,=090x19 | LWMI_FN_KEY },
+>  =09{ KE_IGNORE,=090x1a | LWMI_FN_KEY },
+> +=09{ KE_IGNORE,=090x26 | LWMI_FN_KEY },
+> +=09/*
+> +=09 * Legion keyboard lighting preset after Fn+Space, handled by the
+> +=09 * keyboard: 0x20 to 0x25 are presets 1 to 6
+> +=09 */
+> +=09{ KE_IGNORE,=090x20 | LWMI_FN_KEY },
+>  =09{ KE_IGNORE,=090x21 | LWMI_FN_KEY },
+> +=09{ KE_IGNORE,=090x22 | LWMI_FN_KEY },
+> +=09{ KE_IGNORE,=090x23 | LWMI_FN_KEY },
+> +=09{ KE_IGNORE,=090x24 | LWMI_FN_KEY },
+> +=09{ KE_IGNORE,=090x25 | LWMI_FN_KEY },
+>  =09/*
+>  =09 * Keyboard backlight level after Fn+Space, handled by the firmware:
+>  =09 * 0x40 off, 0x41 low, 0x42 high
