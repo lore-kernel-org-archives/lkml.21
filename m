@@ -1,48 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270005;
-	b=g9zQaToUNpLelBdBMRpcppcxLPTfVJX2BzZ43n1bi3jin1UCbvJT0VtJSZav+jOE0FJd
-	 qmW0uWXqlIKoRLeYsQri+8vRo57v73bqUoJhKL8faaWRlzLMnfhXiPudVJ/7O2JAmRRZ/
-	 652zOMLh/MZ+ns3ZbAbGfvN4cBOg94FybfIouC7HYFL+OIj8HJ/dhn6M6DhQJdffxFNbv
-	 +Gf8SfnP/WzHCE8/CQViMELk4aD8z37KnwIdwAL9F3+iI4eiY7Q7qdDaPqlY58SIUGyoF
-	 oC12tDk79PJ5IK+0wNlVzmZb7RCkykAT4jL/4v9xsUEp7MkoN/I31skW9B0dtqiqw7Q==
+	t=1796270056;
+	b=rG9fe/ii2e7SOxwVFqJLRfE9R6tF3xtyKDpUqy5PLOB7Pc5qKx3EJXv65QOQo6zrz9BJ
+	 tX1/qtcpxsq/fQaGalk7VwQu9giIieFpafhIdvxLiB3+zpFJqMAqxSnClDbImKXAJSSdV
+	 SxSoAowpKFBjr5pV97k1cjMGFZgjFifEpMRonxgFOs3+62e/pN0DC5+ce37xBtDh750rm
+	 DCKA61ONFMgg4XQiISmRyga0GK388+Pgg6pSfMHExB0F2a9t504noZswQOC/NLYgvNpKS
+	 NjtK9RR0nRNVW91lGI6hsX0rM+eo1nK02OJcOp8q/3gicP6frBpmxQJQGQ3G2CAsjng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270005;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=LD3EhKaX6jUxhHPHnZ/7h2TCoSjAfs7irXiWgd8Upio=;
-	b=cHpxJTuT743Q3TmMo2MwobGJrKAZKmJteyfs9DhkawVIRxNHHuwX/Aq3Z5vV1ERwWVVG
-	 bEtS8XDQI3PfY3Y5pqzqoh83TcU3jFLhFbqk4U9QXmtW+PFYjIIUdRhiXI7HZoQTSE7Zv
-	 Iho3Wd18GlzfEYn+55ZGiesbEZRmm1WgPKtbQJl9g42GQDVPpTstlsE4EvKG2Ele/93fk
-	 K8H7TJeU6YFEd1ZT/VzFAVreZIkdEZmBxc44WMxpLsbX+rgOwO880/WYz+3vsgTWIABv/
-	 OS2MLo/BMlMw+QxUdTIPd+Prg1+/PCDn1boUphlecPvHFF89VIfmcaRMY90zJ6MjlYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270056;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=V3QTuK9rr2mbwhpQuNRFZFr7sbRH0SuIzEgoKmcggnc=;
+	b=SxJmSYTPqZ5CymUldckbp/g+AT34nHXO2IthKb3bziZksPUVUC6Pm7qLlwMY4tXFGdCl
+	 FF5gIxcSPggZNK+QMTPh1tW+dDj+PwSV5CH/WG8peylADnwWqAFr62qP4XqPwUKOGtAKr
+	 W7YI+zFKhP8bFSTFQ5SWARiYz1IDLRR8juBp+NpQBXk3Jw4V44ohTQRprIYhz56j5aLxA
+	 6jUeRjumE78heSeqcsu1nvt+NI47+SvI5amgh9Kkd6VG4JV45ilCNpN9qxpbQP8piabtv
+	 IAQMI8ZzU3ZM6LKvAaRxb9d/2xxyqkUNBBRVRHmMdDAjQxKaGh6Cv720m+i1xbVUDmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m59k3F3q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6111606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6111606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowADn9pey5xBrC9RFAg--.15240S2;
-	Thu, 03 Dec 2026 11:53:22 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Lee Jones <lee@kernel.org>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mfd: tps65911-comparator: fix sysfs file creation rollback
-Date: Thu,  3 Dec 2026 11:53:20 +0800
-Message-ID: <20261203035320.66922-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20260701220418.GF2108533@google.com>
-References: <20260615065051.73111-1-pengpeng@iscas.ac.cn> <20260701220418.GF2108533@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A522E606A32C;
+	Thu,  3 Dec 2026 03:54:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m59k3F3q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C4B1F00899;
+	Thu,  3 Dec 2026 03:54:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796270056;
+	bh=V3QTuK9rr2mbwhpQuNRFZFr7sbRH0SuIzEgoKmcggnc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=m59k3F3qfaaY8CE5hNAvK9FNazi8nIHzf3Ixj5W+GuzVqatLIhBPvdrRF1fBWkt5u
+	 VRPif2U1SSjizuGyyQUbE8wDFH09Fst6nBQVR2e1Ese0NGLCy6qr0or+OvGJYuC0U4
+	 NGhmemd2xMV7SMAcrgvRAcv2q2fhYwzVcpq0CtBKB8R2ikSbP0c5sB8JcmiSJdLgP3
+	 FnNOjbrspAxVjvxk35k2lNAvhMZYByY+/8nFTh90YpJcuYwqwMk5T2ojMJ+Blz+kbq
+	 J+bnGQSQFtRuVbe31vyKOxd1P7Z6msjMM2mxB4zopFT79N8ChbJZQK7DsRtY/ZPpUq
+	 5fQJKJ73E14+A==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Luca Weiss <luca.weiss@fairphone.com>,
+	Alexander Koskovich <akoskovich@pm.me>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Subject: Re: [PATCH v8] arm64: dts: qcom: milos: Add Adreno 810 GPU and GMU nodes
+Date: Wed,  2 Dec 2026 21:54:12 -0600
+Message-ID: <179627004851.566700.10631468777190838769.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261001-milos-gpu-dts-v8-1-98b14721b7e4@pm.me>
+References: <20261001-milos-gpu-dts-v8-1-98b14721b7e4@pm.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,35 +67,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowADn9pey5xBrC9RFAg--.15240S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUU5i7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
-	xwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r
-	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij
-	64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr
-	0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI
-	42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7VUjTKZJUUUU
-	U==
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Lee,
 
-No, I didn't copy Jorge Eduardo Candelaria, the original author, on
-that submission. The probe programs the comparator thresholds before
-publishing the two read-only sysfs files. An error publishing a file
-therefore isn't evidence that the comparator itself can't work. Nor
-does the order of those two calls tell us whether both attributes were
-intended to be mandatory.
+On Fri, 02 Oct 2026 01:33:39 +0000, Alexander Koskovich wrote:
+> Add GPU and GMU devicetree nodes for the Adreno 810 GPU found on
+> Qualcomm SM7635 (Milos) based devices.
+> 
+> The qcom,kaanapali-gxclkctl.h header can be reused here because
+> Milos uses the same driver and the GX_CLKCTL_GX_GDSC definition
+> is identical.
+> 
+> [...]
 
-I won't pursue a change that makes probe fail on that assumption.
+Applied, thanks!
 
-Thanks,
-Pengpeng
+[1/1] arm64: dts: qcom: milos: Add Adreno 810 GPU and GMU nodes
+      commit: 3c8aaf4ec2ac1c450e284fa0d8817eba101d146a
 
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
