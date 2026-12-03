@@ -1,105 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292866;
-	b=yuRaqQy6IKu688JsA7Wqa7EAZSKgiuBnA1JItJt2vohuYzvf+4xWH2RsrAV/AmrCPIaA
-	 kwrLeWCUc0MiRl3/5xRbbBuVM3am6/bC2qhKBvV/6v4WQCWjEABtwEYcVWDOiggpidPVg
-	 YFMHEPTWyPuiDP4pHMW0oHtdwZcaZyE56fnVsRty58AttaXZ7HM8J/7qsuZiu4BgY1puG
-	 6Pzu3MVp4KgRuTf4omJ9AAnn1EGF/FUxjUrB56I3CaUtgxYFMG0DF0iz8IL4HZmxU1t5m
-	 RY+tgZ9+UxUEJm7rF2CNjpzqI5lnwkZzIQf6WpsQem/rJ16Wl8Jrlq/lcPnWx2szg0A==
+	t=1796292870;
+	b=fzw+/DY6uaQ77F+qWYDzdBy5TKiesWcH2LQzx3Ez/rcp63N69AEI7SZwux4Rlox9AkSk
+	 FQe/8An7+GYfYNtD9gp9okzVbwCGv86Lkvh+FGikDbNFmdbu5CfivWxaFox0lc8vXjozr
+	 9IzEA9wkXmGA4FlmDt09qM/zcwW3XiAWWvoF5fWrhRXHFDHAcRB/I3os3UyS7v8LPJwsc
+	 qo1TT2haJ8bsm7roF4yKC9ibyGz9WXDZIuyUtbzad7AlYQG8eD1knJGBmWv/8/5M9u1G0
+	 n2+pLVibTMKpFQsbD5tOLr6S+ow5jS6nmklCZq8+kHFJZgsZPiWydDBqbItTXCpyD6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=A7U2Jbji0rlgPA29mGqM7xcw5Bdh4gtNq0aU1GFUumg=;
-	b=hHCwITTgH5ua+VfcCmgtiHDVQPaWJ7/fWvuVJYmyZNzaKSq8RRWVE/xxOBGnx1X1rGD4
-	 wcR7T9nH2RE75JvRNr+PamPRuHZArMs8M2cZaFt3ciKTeT8sVAt1RFIqPR/U+/1ZaqgUW
-	 jaQRGfYbNxvmQBF/OKM/EAZ9+7bTVJVje8mkJVvkLGImqpUSjttI5/nNiskwj0MKbsu8z
-	 KatkYLYawtTuajwrD3bNWDgHo0k7n5UsCRztcthzgK7SaBSbSY8hFX/CKEy8TOAYX6+vu
-	 gOEMWehP3lS5QeHhp/E8VE/qQ4GH7RksYWNu24dkGTa1UQf/RiG6rDNOl93NnMz9cag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292870;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=Pdve7kqK3Zqk9jFOGi1Qoat4FOkLfCpWsZURFRkO1Cc=;
+	b=JzaY7b/FIwvXw4XGxCc7jYaGbdlf7ydRBnpr6JnqbZC7JRSH2fgKKgoB/+sigP7T+YFm
+	 +e+RWC+WOsQ9Da9sWyrsVaFccd+CViUQLoHD5JX0BzGlZo/Wg+AYwFrTj0BzkgA8zW7Ep
+	 34QGFXRUw3avOiQCG+zUxjp9L/Pjkl034u2dRXghVMexrR2931W2Pj6Xb4ex064lDaXYi
+	 FB64NMUoqSg5KQ+TfhO9Emk2tQEQ6f1PbI4le1W1kCI3cAitxOzensSnIl+DLSKDayeON
+	 bLr4cvSu7mveGTVlyXF8XNUnH1Vx2HlufVnwJbgTz6AkNPwyXagONDKsrWErJ7dJl1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Z7m75k1L;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=hMQBKv2M;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=wPOTO6LP;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A878606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A878606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D6A606A681
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:14:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D6A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Z7m75k1L
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38747f42472so447531eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:14:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796292865; x=1796897665; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A7U2Jbji0rlgPA29mGqM7xcw5Bdh4gtNq0aU1GFUumg=;
-        b=Z7m75k1LJPKa5lzYyFjkAXzAwu3zNgLd+fwCDv2RkRyCsHIwDkRypBunfSX+EApFg/
-         x6/UZiFBMajWVyWbOXQBkDVVnIOxFzYgfv82xFQVcfOu8KN0rYDB4dcp8KLELJ8cObD2
-         CrHxzW0iwQz13rYxzSFVFR9RXb68G4bnf55xk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796292865; x=1796897665;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A7U2Jbji0rlgPA29mGqM7xcw5Bdh4gtNq0aU1GFUumg=;
-        b=ZNqWZQBeqIy9Z9bOx8EiTM9pVnYpWN8G5ZcKQrGWlCl+RV4LOPuUL7eQO4dD85s5V2
-         yyYuVFuIhh77h0mTMGTtXksdsyfe/yHK95fRRA3Brvg6u+4pN/bcbrDDkmf1SYL1AmeE
-         AA5j/7JBh8H2FbUKNn5JE+ePS93g17ZVe7cvBr01z3s7CzISaSSQ5TwEQLnxQSmuAASB
-         MFZIJCyWCvbwV5iHpGWAcy8ws/NOiTz96iK/22dEqMN+BxNbLFg/eRkL4TNrtKhbKoML
-         Hr6hxgz4k4qwiof/95CVZA7dxtwT9V/e3yOtOVoGiAGhXRprAUlvRl/+TukOoM/9Z+1K
-         yheg==
-X-Forwarded-Encrypted: i=1; AL+hErEubH1fpgE6J/qSSUmnpxgb/hrexrw6kMC2p51JoauVNVSwQ+WGK3Bi2lFT533RukrteNAsfwkKEzbBKXU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ao3UCKPYj9jx/cA9IuVzulvJts4rAh7vosZs55tJCOPWqi5bX
-	3t77nPwVCGd+3L5tzomHpaDoDVM18YH55UVNauof88AoPVdKkgw/VY6m5Cdv2TlUJA==
-X-Gm-Gg: AZFdTZcm7kDO+w/jxrV54x+ZxKnnafVSLKsjmZ5RnaZ6Gwf8gWGLtrGDnTQ+sQVdZ/E
-	K7kIKHOdOOWX/N/VVdOtJeBy2voosAhe7zBCZbqZP6uwr2zQoVLnG3TN9qAcDR/RDJSTeKW4i80
-	o4vc47e1wrKKubqPRNxRZ1aVbfcXx9ExkagQolE0n6L4qLvrN4ZgfYfz9cNEEB7z0ZcRA2YlX2D
-	yyx77o/Cc5bfCZM69a/nkhYg1QjzUYr8WXB4wcQ+uzWWkzlVbA9ZxouZfq/mpX8rrQ74m7gZU5U
-	MacU732kx7mZcoGvhNL26rmyHb0FJonFsv6SbRob76CplQ3hTaAiI9uudMMs/u3TuAERBLf2ISs
-	DS4883QKsHmZnsnTRROIVodkz42d9q/IHYhHRBhutF5cLaTA+aVwjToa49RzavNQCGwGFRRf64f
-	czi2h9Bh1k0gre6HDxXJMJwJD9I4gv//r/y67dQKf0Dkt0+gQtjLrzUVn2ICxUXi/shE36xiMYo
-	lti7yRY6v7RAJGuK7yDoWxZCbFZCc17MMMUkalVqB0rpnbDO0XBwLBQpmy6eXcnauPCL+Q1Kb43
-	IpyR3r4w3y0tOJrUq7XyZpuCZQEwhmm8wf0jQLd5olV6QZtYXCIIYFdXGOw2+WMAJd/86RQ2pt2
-	u+InPo9r99f3dUnhaEDBklNz5LEH+x2bPkE8dvH0=
-X-Received: by 2002:a05:693c:414d:20b0:386:9f89:aa80 with SMTP id 5a478bee46e88-3869f89aee3mr37800688eec.0.1796292864799;
-        Thu, 03 Dec 2026 02:14:24 -0800 (PST)
-Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm142897056eec.21.2026.12.03.02.14.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:14:24 -0800 (PST)
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>
-Cc: Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Nanzhe Zhao <nzzhao@126.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Chris Wiseman <chriswiseman@google.com>
-Subject: [RFC PATCH 2/4] zsmalloc: introduce lockless zs_class_can_compact()
-Date: Thu,  3 Dec 2026 19:13:35 +0900
-Message-ID: <20261203101411.3609533-3-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261203101411.3609533-1-senozhatsky@chromium.org>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=hMQBKv2M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=wPOTO6LP
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 6FAE31400181
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:14:28 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Thu, 03 Dec 2026 05:14:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1796292868; x=1796379268; bh=Pd
+	ve7kqK3Zqk9jFOGi1Qoat4FOkLfCpWsZURFRkO1Cc=; b=hMQBKv2MBFgpDpuKsN
+	2GCzRbUM8aa4wKSLMKUQfkpSq6xog72QmUtDdDeGyvH/X6VDNjC2O0JKWREfNTyb
+	9MNZiGL71cUuhgUpgFsX1w/s0JITA8mN3DwReg9Gq8yizqMCm5t2Z7zE3I67+lcy
+	+Hn2YKwSoN8AHCo3kJWAt9+XbHigLh7ElhYXrEcFPrXcbyBcV7Sqq0hE/iR+ZQly
+	9mG1hgl7S1porzRWbdRtOuxhRlAW+mbrciU3MxyvkXg+BojTcMRvyN8ndUA4baG+
+	MtFKK92nhno0AiMKHGlajvqABZjdykaLaRSMFDMROlaqykMcQsvahOrPafad5ngN
+	yoVA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796292868; x=1796379268; bh=Pdve7kqK3Zqk9jFOGi1Qoat4FOkL
+	fCpWsZURFRkO1Cc=; b=wPOTO6LPF49MWv2Ac1Bfc13NEZHB/q6MSqsSMk5L1hsI
+	aPhwRlguZ+YyNoRfHI7BdWh3JHR2r+XiZ9pJa84DkwL/HwPf8VrCS0I4Q3N8ZuI1
+	Sb+btrvDKv5kgvDgVFr/NBm7WJ41TMMJ/s/DMP87oaSxcwZKcA9Dws4FxEv4cLP5
+	gEL8MPK8DpknzBBCQ0oN4dhvotdBjc2+6wdTfHdjalu66/OjdfZn0UAq0EZqmds1
+	LmYo7/6DfTHoKBSGZ0xQBD7CPa+6SZO2KjuP0ku5T2wx7LiTuYlBsJKse/s0nwso
+	6uCAJnRT7oj3U9wi7HcbJLZrHCmy/vcXem/UWlAvKA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796292868; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:EIH8ai4M5yKqycfUXRVJR2FZRFnUGWmlXDbeqeOC4PPFZnC
+	ltrUf0GXiNoNf1vyre8CoYPKsNSqdW18CN2Ob2lrWQx7ZSs6KxOaHGpwCcIKJxZw
+	kVL3XMhazB43Y1djzaSCVmjCT5rgFif2FWmnUtZ/W6gfiE9Un+scrCzsoltlEtBb
+	+ejKQhf1qly/vKdyHOXGEK61qPkdjTWOA43vCNFRAo39yTmceyQMd2dv0UYidEyB
+	kEIJC8co0ZGD7VlR8tJJRqtxWMejNTnvleAmaqOM2tFRYLBSGC3v4kMpa7xxJMTg
+	j251RuQ2+HfUovVoZd058iEpDcRcBcfK52481bQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:b9CDHx1X73PHrgfQG+IXgiYlVo8p37D9vLj82s6wkGk=:vFB8E9YoHurhx7vzDAbn1eLflZIKGuDx4XGz8sQZ3LQ=;
+X-ME-Sender: <xms:A0ERa2pFKt3K-b7fnUpW94o-AWnewz1vqNM7vDUl3nBl7wryvs2N2w>
+    <xme:A0ERa10dOExHe1mljlNJXpAEkhVV1Xqz1TpXEv1HrbwLvq0z5QIUNAYE4iXQwp5v1
+    sZtyDYdoaa95ifJ9VfXw07Hz4fHrAHnbZpYZM7KPWK_TTOIxMFIMUAU>
+X-ME-Received: <xmr:A0ERa7r4vHpafxifrSdjroRIgUX1UViheptoJviZ0VXvpGePjOOB3yt_tOBPmfblJYwmykWTLkkjiAk0ytEV9oNQgG29oUiumU4lUg>
+X-ME-Proxy-Cause: dmFkZTEaoX7j+fKRCaYpeYFrgytZHFTR1/SwYWXiK8CrHZfij9oSpjBjZ4o48OEGFZgJ2A
+    GSjoIy8gnWSHl5FTn2LAv6RT6lZRIpx+d3lvP2dZrOAHSLP6PVxOQuFmxpo64ObT2e9xKM
+    e/cfV8JwcL1Ak7KWJEEUY5vsLnuc5u7uge0JELnpU8+D9x9/te8zVyakeM6CrB4XViVx9h
+    YNXEpBzpTSBcipznli/ICgR3eE93zs9lJCODfaBxsiVw9ma2BcPOUPQf3+sLq2yZDIDkVo
+    qIYeoPBh1wQeChDOTSPhPU6jnbaei+hT/tbpjiJ9DNC0+5cCrdXdpFZEbvabTYJEobBdDi
+    p2ddf/37+lwuBT6JJNyIm0fSL3oWm/B1xIDrF4C/RP5S3EaR6BC0ChMcFnc2/nW8PxRvyw
+    LolM3czKcrPXMZ1dxb2T8ibXXM0leNrX4PJOz0Xz7gziYa0V0Qqx18PGfFviC2P4f6Wxcq
+    pCpHYMKrFkIWC/ZdB6ZJmYAa+Qs+kcpZ0whJ4fvmO+KO0y7AxnYxD1g8z+/lD+7ESyFwTn
+    Uwg0UwxL0TxDQxtaqSUr+0elV6577+UNpIP7Jko+mEtjJrBQgbPL+zHbJbOq3WDxYXHqZJ
+    lT7AXoc5qklAiu8rhohRBa2tgYe82r6k1HEGxSkTxG5Y73YUwoQAfIzanOQw
+X-ME-Proxy: <xmx:A0ERa_SGsB1jAp97EOX-QMmz5xr41TuZf9h_erGlBaJsPh9NUjamXQ>
+    <xmx:A0ERa7oVvmq5nGk640te7uvBZTtzPUjK3JkiWpZXhovLkpC4NlnkjQ>
+    <xmx:A0ERa1w89Ps_gzTUpWBPbjmzfcnmOOYW9H0SIYeVTFS3GaQrUauYeA>
+    <xmx:A0ERa2C53hwMCLo4MMiebpDzR8sZgHLnmXWnlKXe3ohISdLsU8RnoQ>
+    <xmx:BEERa8_47W7dbAy6Bls3m3PNyGodU2tW_UYlmXEB5oimrjLwbwpXDnGR>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 05:14:26 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Subject: [PATCH v3 0/5] Fix import of dma-buf buffers as DRM GEM shmem
+ objects
+Date: Thu, 03 Dec 2026 11:14:04 +0100
+Message-Id: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,102 +120,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NvQ6CMBRA4Vdp7sw1bfkRmXwP41DKBWrSQtrSa
+ AjvbmAxTrqe4TsrBPKGAjRsBU/JBDM5aFieMdCjcgOh6aBhILmsBJcV+iVE7LzFgSyG0ZJFY+f
+ JR+owDBHrUheqKFuSdQ4Zg9lTb57H4XbPGIwmxMm/jmESe/3fTgI55lUvSqWJF624PpRzajk5i
+ rDjSX5AIYvfoESOnPP+rC5at3X3BW7b9gbTOBRGIAEAAA==
+X-Change-ID: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, 
+ stable+noautosel@kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3631; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=vFB8E9YoHurhx7vzDAbn1eLflZIKGuDx4XGz8sQZ3LQ=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmxBRwbjg+X659S+FjgGhqp57v732nBb4bKLd2xz+Kdf/
+ 7Zo+VeTjlIWBjEuBlkxRZYk7ZcdDKtrFGNqH4TBzGFlAhnCwMUpABPhj2H4nzRxufH+r50qYnte
+ aBRbVLeVLVOZ0Jf7zvWylcmkBd6N6xj+Z1x4f0NRwFDCmJ03+9+WX0v+NX6aYV4aoqS75ec5t6g
+ 9DAA=
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-__zs_compact() always takes pool->lock for writing and class->lock
-before checking if a class can be compacted, which can be expensive
-and slow if the locks are contended.
+Hej,
 
-Introduce an optimistic lockless fast path and check
-zs_class_can_compact() locklessly at the start of __zs_compact()
-before taking the locks; once locked, the loop checks it again
-with exact counts.
+this series is triggered by the discussion of gem/shmem.rs SGTableMap
+issues in [1] which has an additional issue with imported objects.
+Imported objects are supported since GEM shmem's AllocOps use
+drm_gem_shmem_prime_import_sg_table() as gem_prime_import_sg_table which
+sets the same function pointer field in struct drm_driver.
 
-x86_64 QEMU/KVM (8 vCPUs, LZ4 zram, 64 MiB across 64 size-class
-buckets, medians across interleaved boots):
+The code is broken in two ways. SGTableMap::drop() calls
+__drm_gem_shmem_free_sgt_locked() uncondiftionally which it must not do
+for imported objects as the object does not own `sgt`.
+The second issue is that the imported object is allocated by
+__drm_gem_shmem_create() with sizeof(struct drm_gem_shmem_object) as
+size instead of the size of Rust's Object<T>.
 
-                                            before    after
-  No-op compact (2000 calls)               9.50 us  6.01 us (-36.8%)
-  Partial frag (4/64 buckets, 50 rounds)  11.75 us  8.68 us (-26.1%)
-  Contended compact + 4 I/O threads       10.27 us  6.40 us (-37.7%)
-  Contended concurrent I/O p99             4.57 us  4.40 us  (-3.7%)
+The first issue is fixed in the Asahi downstream driver together with a
+drm_gem_is_imported() wrapper change taken from the Tyr downstream
+driver.
+The second issue is fixed by avoiding to allocate Rust GEM objects
+from C. In addition to size issue v1 addressed Rust gem objects may
+contain fields with non-trivial `Drop` implementations. Those fields
+won't be destroyed in error paths in C code which "destroys" the objects
+with `kfree(obj)`. Solve this by re-implementing
+gem_prime_import_sg_table() in Rust.
+The same issues apply to drm_gem_shmem_dumb_create(). As Asahi and Tyr
+as render only devices do not use the `dumb_create` callback just drop
+it. When a future driver uses the callback drm_gem_shmem_dumb_create()
+needs to be re-implemented in Rust as well.
 
-Suggested-by: Nhat Pham <nphamcs@gmail.com>
-Suggested-by: Chris Wiseman <chriswiseman@google.com>
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+The series is tested in the Asahi downstream driver. As the prime import
+code path is unused in-tree I marked the fixes as not suitable for stable
+backports. The known downstream users of the code are aware of the
+issues and carry fixes downstream. I don't expect new Rust DRM drivers
+to be based on (old) stable trees.
+
+Link: https://lore.kernel.org/rust-for-linux/20261019-rust-shmem-fixes-v1-1-3f7f6de5b5e7@google.com/ [1]
+Signed-off-by: Janne Grunau <j@jannau.net>
 ---
- mm/zsmalloc.c | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+Changes in v3:
+- Bind AllocImpl's Driver to Self
+- Import Alice's Reviewed-by and Deborah's Tested-by:
+- Link to v2: https://lore.kernel.org/r/20261124-rust-drm-gem-shmem-imported-sgt-v2-0-000f7a9ccb8d@jannau.net
 
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index e4a359fcfaa8..6e4caf264330 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -535,18 +535,27 @@ static struct size_class *lookup_size_class(struct zs_pool *pool, size_t size)
- static inline void class_stat_add(struct size_class *class, int type,
- 				  unsigned long cnt)
- {
--	class->stats.objs[type] += cnt;
-+	WRITE_ONCE(class->stats.objs[type], class->stats.objs[type] + cnt);
- }
- 
- static inline void class_stat_sub(struct size_class *class, int type,
- 				  unsigned long cnt)
- {
--	class->stats.objs[type] -= cnt;
-+	WRITE_ONCE(class->stats.objs[type], class->stats.objs[type] - cnt);
- }
- 
- static inline unsigned long class_stat_read(struct size_class *class, int type)
- {
--	return class->stats.objs[type];
-+	return READ_ONCE(class->stats.objs[type]);
-+}
-+
-+static inline bool zs_class_can_compact(struct size_class *class)
-+{
-+	unsigned long obj_allocated = class_stat_read(class, ZS_OBJS_ALLOCATED);
-+	unsigned long obj_used = class_stat_read(class, ZS_OBJS_INUSE);
-+
-+	return obj_allocated > obj_used &&
-+	       obj_allocated - obj_used >= class->objs_per_zspage;
- }
- 
- static void __init zs_stat_init(void)
-@@ -1999,6 +2008,9 @@ static unsigned long zs_can_compact(struct size_class *class)
- 		return 0;
- 
- 	obj_wasted = obj_allocated - obj_used;
-+	if (obj_wasted < class->objs_per_zspage)
-+		return 0;
-+
- 	obj_wasted /= class->objs_per_zspage;
- 
- 	return obj_wasted * class->pages_per_zspage;
-@@ -2011,6 +2023,14 @@ static unsigned long __zs_compact(struct zs_pool *pool,
- 	struct zspage *dst_zspage = NULL;
- 	unsigned long pages_freed = 0;
- 
-+	/*
-+	 * Fast lockless check to avoid taking pool->lock and class->lock
-+	 * for classes that have no compactable pages.  The exact counts
-+	 * are re-checked under locks below.
-+	 */
-+	if (!zs_class_can_compact(class))
-+		return 0;
-+
- 	/*
- 	 * Protect against races between zpage migration and zs_free() /
- 	 * zs_rebind_handle() (only when ZS_OBJ_CLASS_BITS does not apply),
-@@ -2018,7 +2038,7 @@ static unsigned long __zs_compact(struct zs_pool *pool,
- 	 */
- 	write_lock(&pool->lock);
- 	spin_lock(&class->lock);
--	while (zs_can_compact(class)) {
-+	while (zs_class_can_compact(class)) {
- 		int fg;
- 
- 		if (!dst_zspage) {
+Changes in v2:
+- Switch to Rust gem_prime_import_sg_table() implementation
+- Drop unsound drm_gem_shmem_dumb_create() as well
+- Add `#[inline] annotation to BaseObject::is_imported()
+- Drop typoed mail address from To:
+- Added Alice's Reviewed-by tags
+- Link to v1: https://lore.kernel.org/r/20261026-rust-drm-gem-shmem-imported-sgt-v1-0-36f15ace04b1@jannau.net
+
+---
+Janne Grunau (4):
+      rust: drm: gem: shmem: Do not use drm_gem_shmem_dumb_create()
+      drm/gem/shmem: Initialize private objects via drm_gem_shmem_init() too
+      rust: drm: gem: shmem: Implement prime_import_sg_table callback
+      rust: drm: gem: shmem: Do not free SG table of imported objects
+
+Sami Tolvanen (1):
+      rust: drm: gem: add an is_imported() accessor
+
+ drivers/gpu/drm/drm_gem_shmem_helper.c | 34 +++++++-------
+ drivers/gpu/drm/nova/gem.rs            |  4 ++
+ drivers/gpu/drm/tyr/gem.rs             |  4 ++
+ include/drm/drm_gem_shmem_helper.h     |  3 +-
+ rust/helpers/drm.c                     |  6 +++
+ rust/kernel/drm/driver.rs              |  2 +-
+ rust/kernel/drm/gem/mod.rs             | 17 +++++++
+ rust/kernel/drm/gem/shmem.rs           | 81 ++++++++++++++++++++++++++++++++--
+ 8 files changed, 127 insertions(+), 24 deletions(-)
+---
+base-commit: 3497a403264b094ebd61b8b755165d56e7d9dc37
+change-id: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
+
+Best regards,
 -- 
-2.56.1.987.g2ec0ab4260-goog
+Janne Grunau <j@jannau.net>
 
