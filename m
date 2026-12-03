@@ -1,112 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289926;
-	b=k/usVZqAXqNGXPDRAA+vNwiu7shCgP6Zw3flak7QzF1xqqh5P3yG96Ktgs43l3elclW/
-	 XATB+POxbBc/f37ECjXtSL7VaQKlSU0f9x0JGSI2r76Ly0l+ePlJ4QSuoT8NNPVrMg3bP
-	 Vs8d9IpXXuPt8cg6GXxk1MvjAUiRqkid2BIdTiHvRQfCSVYFH9Z7fbG/4OI4Shl0WrOM6
-	 ztcoggUu2nM3mIB8UwnOKQy5FACFEsybr39AzMHUVyuh3wIbikSixaJCQJMmkzAkSumzo
-	 OQvRV8R1qo8FF/7e6O7kHDw3ap1pC6Veq23R82DMfIVDBHyGt8UrlEStkDS/iOgIiXA==
+	t=1796289989;
+	b=rVzWPGZtPSjZFpz5vQEp+PNO8ZEtYlBrrEwkc7DptDg+MrmXu/K+kkwCYRZ/kc+MrS60
+	 pdiK7VYAKtoULKdBblsoPPemETegpZ6/S+LM4EcN1uJB+lxLSDRvOwPf/fFwzjXWT3I0N
+	 oL//HDQWEZdzIHC+G7DavEl7EBP7qOKWQmpECGlnehKffLgnRC5lLCx1c5arEZ8nJGj/F
+	 YwlrhpOAJARNwGkJd7yXJJ/OwYxPNjz4q1iNO19DGwUnDHsNnXGhcAqOlfXv0uPB+JFXb
+	 WXewWgFjezeXWhU4yFf3xv+dhffu7pNz7xI+QY5+yXt2rXkTItZ2E64Tdhyed6uPxmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289926;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=;
-	b=49RDTVYqFbr9hygWNiT9gJr84BIXdDYHRjBPkQpKG23kj7t0nrnIrp6tSrvo+FzzTl8+
-	 AtLnCpcYK1lI17Z4ZXnuealgjfyxnKOZv2EIqFUumaCZ8vYOyQbturrdOE64AhP3QXy9R
-	 zu9Oed2YehTRb7L3ctO427PwBcC8Uua9g3tGdI/WocXe7MD506NBBOv5zkXYS+CDYo147
-	 pZn7KJ00FNTr7cKA8qxFG5XCXR4l410hK17UsXQHORiK4UFT0WXfRp6rUiWfSC0owSeEw
-	 MxvcsQDmRlHFK+c5WvaWuxYypURvDdNZGgrtrEKlwlULTSp7ftsTEkDsyTxiDLtXmHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289989;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2AKXYJXGp1AXD4Z2EdLUzwIJMdTT0vl7yTiwKNrMfZ0=;
+	b=jDeV7NRojh4UwlH/OZXGEK6PtWFQFzSDxYcLAyIPqe0rWT/PwRX61WtwRMSrbj4gUjOR
+	 OQcdYsgelQ6FsBiDN+RQDJdQLEFVgh5p+r2SxEiRGFJ8TmmlwbiygOlaoR1RNaZ3z2SUV
+	 TmE9WFt4jGlOrXj0U1jayqu79phs0Gu/NZMESUOoyImB/uOC6bXBJmYnehgoUqQeIQ3zh
+	 QSoouea9VhiJsJ7sWtQITg1fcysDwwhll1L6aHQAQEaqW14S6iJYfNH8plIL5d63RsskO
+	 q/qTCn08AQSLsD/czJ1TpoEfEGk6ip0gO0Gi0bdXQ6Ulbrj+GFBSIQsMlXWcCis/snA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RMAqTH5A;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EuI1bbg3;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4BF606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4BF606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mnwcH3uN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50000606A68C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50000606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RMAqTH5A;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EuI1bbg3
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36ju6Y2205452
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 09:25:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=; b=RMAqTH5AQRarHRur
-	zINVIMvL4Dlf/TeJ6uKHx8WY3N2J9v/hdCQo86xRSMQbsrs09MKDew6yYBtcSt+W
-	n4+eJI4tgkwrrl+xrAZli+4Funk44h4Rxgw1q0IfXlt7pVcvNsm+Jh7JkMQ+rVR0
-	nLyfj7FQ934Q3AOrotq8DbjvL440ZxGfbIp0SmO9ib13O8DmzCWatVEsUfuinRi7
-	64Q0L24Cjil+dRhT0IyTIR81SoWor/3DizQEKSo6t7IIuw/8x81RnenCzdmX8993
-	qq7i5Wf9d8trBhq1kWG6UsLlnY2iK7faapNxiv6T/x0Lj+mhv5ahyz5rXCuSj1D7
-	lHcXuA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28g8yx0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:25:25 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so7663500a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:25:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796289925; x=1796894725; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=;
-        b=EuI1bbg3uD/AFbFfLg8/oqry4FsfBXxHW14bWNFIno1jXzcMKTdIknNsSBm5UvRm3I
-         bndwATBCg8iasRb9ytjZD7JsXfz/0T5lirSemJ1Ziugw+cs6Ewcn69c2fYcoVaKGyTJf
-         kMHnd9k1DaH95F/5CXkwKE2gzeQiUJBVd9tA2DV00Z6GtJdTqIr/oCXUFlDMVdXRFIzE
-         azz0oMUlTR3vmdAkNtx7rMAGF+hDQuwZrT0TtfjgGN4kap2ofX/vseeRdDX7aPqrymhK
-         61qy5veodl8ibwF37OR3GBq/3C6P1YGE1bwH7MaghVhUAMCvjj6UfsOU5ZmaRVYDM8b2
-         ea1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289925; x=1796894725;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=;
-        b=t8gGDIEeAhgUxNdbqRKGhk/YGZjtDn/51Lk0j9cUyizU0ytAzGnIMz7QQKOjV5zhUR
-         +1wGTI1muNwZsR5spnIgLLLUc7vKwLmHMWjbJ3X4J5QT0I5cVTgmDh6SfAKWJWGT4gNW
-         698WfO1mXo7v3rrftP2FglB1JogpFIwler9NScvFrzXnieKHgnB5xiuijaFJmygXizxf
-         l4YEDnoR2QboZ7bkI9S5yvaMGAZRJXBBvw8Zu6Q+F3k6rKMLvrk/A6m2EctLeLWpUPHr
-         m1M/XOhbpbRCHNtzdeZ9sI6rYorDkzsGK6/FZ7W4J9giLTu7wTmBXoNLaar0W+NRd0pr
-         wUjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEvrNmXmRzxaDXOW1pp017edh4tcsDxZkjzgq5EtD47RHgNoEJzDCPO6OrZbRG0Wmn1tJVjUqcraMoBGvQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tx/98Y2a6Wh2AQNTj2frEKzSCul6Gdxb23pntu1Cl7xIktNBE
-	RhD1u2zRn3dhRzC5x65Zxn80MvSfjyj9X3AcHpIy8E8SfqAW3I5fzvc76fxmtJ4r/N7/1ZmK3hr
-	GGWaovXK1eco+I53DzndzR0VpkC6q6KI/nHKmecC99e4tq4nmemXDtRizT0aVt6tr3SM=
-X-Gm-Gg: AZFdTZffU4KnIXUfUl1TbFTw7uIxJjZ7D8o34PZatnkSNiVBlAcVjmPBvF4pTetPLnf
-	Y6ZZU8NZrX4s7E3g0IwBDS4nZxELzd8xJ7yObYnGxUm5QEME7OWMlyvXxc00KYA7Ek3HKEdzkg/
-	dp4L3Ep3aJm34w1/2UYJshd+vOzrvxbYvOxBtQBsfWiPvghQgEF2Rj7suduJ38CGI2J3ZCWfNTT
-	12XJuzxRLWerFel3t+/Zhs7pc025x9iT8THbn3ttrJl+icleHIT7n72S1aqvizBi88OVPVqdYp4
-	ecKMcZPacf01ffFB0DpDEkHz/QI8EuRma1ng3q4BxBKL6XuiCjdwootTSDb8OXlRpdKuqqXi5zL
-	g/dUFUCxmD+zKNSSZYFlIGXVaFstnRKOT826MM2eNSTQT5eLQoYn9eQe0+f8h81iWl08fvkTO4q
-	s=
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3b41c9758d8mr46360382a91.49.1796289924640;
-        Thu, 03 Dec 2026 01:25:24 -0800 (PST)
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3b41c9758d8mr46360366a91.49.1796289924158;
-        Thu, 03 Dec 2026 01:25:24 -0800 (PST)
-Received: from [10.64.69.173] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78769b4sm3453437a91.10.2026.12.03.01.25.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:25:23 -0800 (PST)
-Message-ID: <89b1c1fb-0d2b-48d8-b6cd-0b736f40829a@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 17:25:15 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mnwcH3uN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A122B1516;
+	Thu,  3 Dec 2026 01:26:25 -0800 (PST)
+Received: from [10.211.55.3] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4BD273F7D8;
+	Thu,  3 Dec 2026 01:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796289988; bh=1RiMRKI1UG8xYNkSfmWS/GoZlD3vVfNd72EaW3NtK8Y=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=mnwcH3uNgRtIqFtg+EcC87Xz2d7x5lfFlPiHoE0bNdIhULVmhcVdISfGtmZ7tzC3a
+	 0ATPHj3AvylWvKeCbMrh4EUvNfLpD493MpM6r94Q74lJQYVvTprhojCef2WHUs8tW8
+	 mgxN1EtFQ/ebdL8nNI/ooQUHHtxFL5A9Oe6ZSJlM=
+Message-ID: <69a5e5d5-359a-48e3-8473-22741f7ec42b@arm.com>
+Date: Thu, 3 Dec 2026 09:26:24 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,112 +53,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/29] drm/msm/dp: Add MST support for MSM chipsets
-To: Joonhoe Kim <26rote@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar
- <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jessica Zhang <jesszhan0024@gmail.com>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261119-msm-dp-mst-v9-0-ca61be4edfc3@oss.qualcomm.com>
- <20261119115405.162-1-26rote@gmail.com>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v4] arm_mpam: resctrl: Use the domain's counter ID
+To: Jinjie Ruan <ruanjinjie@huawei.com>, james.morse@arm.com,
+ reinette.chatre@intel.com, fenghuay@nvidia.com, jic23@kernel.org,
+ will@kernel.org, tan.shaopeng@jp.fujitsu.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261124074552.1701376-1-ruanjinjie@huawei.com>
 Content-Language: en-US
-From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-In-Reply-To: <20261119115405.162-1-26rote@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 5EH7W2BBS3li5EeCrfqjZghwWLaAa2yY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNyBTYWx0ZWRfX3BFe/3hirt3/
- Eoc0D4tyiOs0J3s8IauAJ1uzzrrTU548mM7K31aV/Njj6o3Pt15tjwveXJmGMF/B4TRv1/9oAwz
- 7Ue3tFGmejhavmUKzNeqJ8RKEoCPUjCp90tXCwPdi5rNXOQNZKA6tXs8PzofyxbqjW8Ra+79875
- mqBrnc1IclrZgjFiGPeyNn6FI+M19iZN+GayvHdlktOX37OV44OIIUu7fli8N7P7z16H9+gwQdB
- hgFY0CLza1bQAhEJ/fofoD+wUKP6kLFXP/KvUYmQGaXuZDTI/qchAUS08YqKLalGycsywlPNb1i
- mEF+EZfaX2cnadLLjar5gXwWYE+5g4xwx1WehdqoqibB1qojgFI/kobhZ2CaIj2IoM5hVEBJzvj
- VKJRR3e9TBxL8Tz1UyK7DhtBJRf0ly8H/HUPnWKIMhyH6ISvZ6pwpfs5/DGf/4CzlrgapPHa76D
- 6FaTreEksjJagGaB6Sg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNyBTYWx0ZWRfX38zi/fl4THq7
- LLh3GiKzpGq2y5AKsYxzQF5r1KKTyO0Q1Pe+CIB+2t235HJMz4iq/yuOvGVJLqwNUWoTDYhp3sd
- veVWbY75KvYOkDMgghS/jyKD75fT64g=
-X-Proofpoint-GUID: 5EH7W2BBS3li5EeCrfqjZghwWLaAa2yY
-X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b113585 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=tjF9TaR5AAAA:20 a=9gQGNQpYfaYpqJksAOYA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030037
 
+Hi Jinjie,
 
+On 24/11/2026 07:45, Jinjie Ruan wrote:
+> resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
+> domain ID, a group can have a counter in one domain and none in
+> another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+> are given the counter to use.
+> 
+> The driver ignores that counter and looks the monitor up in
+> mbwu_idx_to_mon[], indexed by CLOSID and RMID.
+> resctrl_arch_config_cntr() fills that array without looking at the
+> domain, so each group has one monitor for the whole resource.
+> Whichever assignment is written last selects the monitor the group
+> reads in every domain.
+> 
+> For example, with the counter ID each group uses for mbm_total_bytes
+> on each domain and "_" for none:
+> 
+>                                 domain 0         domain 1
+>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+> 
+> g1 is assigned the lowest free counter on domain 1, counter 0. That
+> assignment is the last one written for g1, so it selects the monitor
+> g1 reads in every domain. On domain 0, g1 uses counter 1, but reads
+> the monitor of counter 0:
+> 
+>                       counter whose monitor is read on domain 0
+>                       default      g1
+>   expected            0            1
+>   actual              0            0
 
-On 11/19/2026 7:54 PM, Joonhoe Kim wrote:
-> On Thu, 19 Nov 2026, Yongxing Mou wrote:
->> Add support for Multi-stream transport for MSM chipsets that allow
->> a single instance of DP controller to send multiple streams.
-> 
-> Hi Yongxing,
-> 
-> On v7 I reported that s2idle hangs on resume with MST active, and you
-> said I could send the fix. I will not have time to follow it up as a
-> separate patch, so here it is for you to take into the series if it is
-> useful.
-> 
-> The series never calls drm_dp_mst_topology_mgr_suspend() or
-> drm_dp_mst_topology_mgr_resume(). While MST is active the link is kept
-> up after the last stream is disabled, so system suspend powers the
-> controller down with link_ready still set; on resume the first stream
-> enable skips link training, and the payload table write hangs retrying
-> AUX over a link that is down.
-> 
-> The fix suspends the topology manager and takes the link down before the
-> controller is suspended, and on resume initializes the PHY again and
-> resumes the topology manager (turning MST off with a hotplug event if
-> the branch device is gone). The version on top of v7 of this series is
-> here:
-> 
-> https://github.com/joonhoekim/tb323fu-linux/blob/0e73bc96d65386bee31cc003f2e76a2e9623f631/kernel/patches/0202-drm-msm-dp-suspend-and-resume-the-MST-topology-acros.patch
-> 
-> With it, a Lenovo Y700 Gen 5 (TB323FU, Kaanapali) with two displays on
-> an MST hub resumed from s2idle 3 times out of 3. On v9,
-> msm_dp_display_unprepare() should move into the patch's
-> msm_dp_mst_suspend() and run under mst_lock, as
-> msm_dp_mst_stream_post_disable() holds that lock when it calls it. If
-> post_disable starts taking the link down after the last stream
-> (Sashiko's comment on 18/29), only the topology manager suspend/resume
-> part is still needed. Feel free to take it under your own name or keep
-> my authorship.
-> 
-> Thanks,
-> Joonhoe Kim
-Hi Joonhoe,
-
-Thanks a lot for your test and the patch. I can confirm it fixes the 
-s2idle resume hang with MST active, and I will include it in v10. And 
-will keep you as the author with your Signed-off-by.
-
-Compared with v7, which your patch is based on, v10 changes when
-msm_dp_display_unprepare() is called: the post_disable of the last MST
-stream on the topology now calls it, so the link is already down by the
-time the DP device suspends. The suspend path therefore no longer needs
-to call msm_dp_display_unprepare() and only suspends/resumes the
-topology manager, handling the PHY around it.
-
-Once v10 is out, any further comments or testing on your side would be
-very welcome.
+I'd like to assess how serious a problem this is. Have you seen this on real hardware? The only system that I have
+access to with exposed bandwidth counters and multiple domains only has a single counter on each domain and so rather
+than seeing incorrect counts I see a counter being unexpectedly Unassigned.
 
 Thanks,
-Yongxing
+
+BEn
+
+> 
+> That is the default group's monitor.
+> 
+> Translate the counter ID with assigned_counters[], which maps a counter
+> ID to a monitor of the class and is valid in every domain.
+> 
+> mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
+> it, but the read and reset paths no longer consult it, and a future
+> default mbm_assign_mode may use the array, so removing it can be
+> considered separately. Unassigning a counter now resets its monitor,
+> where before the lookup made the reset a no-op; the monitor is reset
+> again when the counter is next assigned.
+> 
+> Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Cc: <stable@vger.kernel.org>
+> ---
+> v4:
+> - Rename: mon_for_cntr() -> mon_idx_from_cntr_id(), and drop the comment. (Ben)
+> - Add is_cntr parameter to make read_mon_cdp_safe() and
+>   reset_mon_cdp_safe() the same pattern. (Ben)
+> - v3: https://lore.kernel.org/all/20261118125417.671859-1-ruanjinjie@huawei.com/
+> v3:
+> - Keep mbwu_idx_to_mon[] and remove the cleanup. (Ben)
+> - Split out as a mpam seperate patch.
+> - Remove unnessary stable version.
+> - v2: https://lore.kernel.org/all/20261113083506.4129060-2-ruanjinjie@huawei.com/
+> ---
+>  drivers/resctrl/mpam_resctrl.c | 49 ++++++++++++++++++++++++++--------
+>  1 file changed, 38 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+> index 8e9d5c68c2c1..a81adb1b1bfc 100644
+> --- a/drivers/resctrl/mpam_resctrl.c
+> +++ b/drivers/resctrl/mpam_resctrl.c
+> @@ -463,6 +463,14 @@ void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
+>  	resctrl_arch_mon_ctx_free_no_wait(evtid, mon_idx);
+>  }
+>  
+> +static int mon_idx_from_cntr_id(struct mpam_resctrl_mon *mon, int cntr_id,
+> +			enum resctrl_conf_type cdp_type)
+> +{
+> +	u32 idx = resctrl_get_config_index(cntr_id, cdp_type);
+> +
+> +	return mon->assigned_counters[idx];
+> +}
+> +
+>  static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>  		      enum mpam_device_features mon_type,
+>  		      int mon_idx,
+> @@ -500,19 +508,25 @@ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_c
+>  }
+>  
+>  static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+> -			     enum mpam_device_features mon_type,
+> +			     enum mpam_device_features mon_type, bool is_cntr,
+>  			     int mon_idx, u32 closid, u32 rmid, u64 *val)
+>  {
+>  	if (cdp_enabled) {
+> +		int code_idx = mon_idx, data_idx = mon_idx;
+>  		u64 code_val = 0, data_val = 0;
+>  		int err;
+>  
+> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+> +		if (is_cntr) {
+> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+> +		}
+> +
+> +		err = __read_mon(mon, mon_comp, mon_type, code_idx,
+>  				 CDP_CODE, closid, rmid, &code_val);
+>  		if (err)
+>  			return err;
+>  
+> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+> +		err = __read_mon(mon, mon_comp, mon_type, data_idx,
+>  				 CDP_DATA, closid, rmid, &data_val);
+>  		if (err)
+>  			return err;
+> @@ -521,6 +535,9 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+>  		return 0;
+>  	}
+>  
+> +	if (is_cntr)
+> +		mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+> +
+>  	return __read_mon(mon, mon_comp, mon_type, mon_idx,
+>  			  CDP_NONE, closid, rmid, val);
+>  }
+> @@ -552,13 +569,13 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+>  
+>  	mon_type = mpam_feat_msmon_csu;
+>  
+> -	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
+> +	return read_mon_cdp_safe(mon, mon_comp, mon_type, false, mon_idx,
+>  				 closid, rmid, val);
+>  }
+>  
+>  /* MBWU counters when in ABMC mode */
+>  int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+> -			   u32 closid, u32 rmid, int mon_idx,
+> +			   u32 closid, u32 rmid, int cntr_id,
+>  			   enum resctrl_event_id eventid, u64 *val)
+>  {
+>  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+> @@ -574,8 +591,8 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>  	mon_comp = l3_dom->mon_comp[eventid];
+>  
+> -	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+> -				 USE_PRE_ALLOCATED, closid, rmid, val);
+> +	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu, true,
+> +				 cntr_id, closid, rmid, val);
+>  }
+>  
+>  static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+> @@ -603,12 +620,22 @@ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon
+>  }
+>  
+>  static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+> -			       int mon_idx, u32 closid, u32 rmid)
+> +			       bool is_cntr, int mon_idx, u32 closid, u32 rmid)
+>  {
+>  	if (cdp_enabled) {
+> -		__reset_mon(mon, mon_comp, mon_idx, CDP_CODE, closid, rmid);
+> -		__reset_mon(mon, mon_comp, mon_idx, CDP_DATA, closid, rmid);
+> +		int code_idx = mon_idx, data_idx = mon_idx;
+> +
+> +		if (is_cntr) {
+> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+> +		}
+> +
+> +		__reset_mon(mon, mon_comp, code_idx, CDP_CODE, closid, rmid);
+> +		__reset_mon(mon, mon_comp, data_idx, CDP_DATA, closid, rmid);
+>  	} else {
+> +		if (is_cntr)
+> +			mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+> +
+>  		__reset_mon(mon, mon_comp, mon_idx, CDP_NONE, closid, rmid);
+>  	}
+>  }
+> @@ -631,7 +658,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>  	mon_comp = l3_dom->mon_comp[eventid];
+>  
+> -	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
+> +	reset_mon_cdp_safe(mon, mon_comp, true, cntr_id, closid, rmid);
+>  }
+>  
+>  /*
+
