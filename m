@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311620;
-	b=2XamFrfWWTsXWFYva8THfZpQ38aMbfR4c/GsqhqGxO8bNKSo8mxaTi3tvO79BuTE72zb
-	 +AoBgNtpXem5x/2CwdZRLvNd1nog9vkIOZrWoX4LYtDgX5ZuMQWU9//riGWpgvwJXV6oa
-	 xgoEHdiaG3Hfm1hGrlSTvd7QRTUhrqULCprrFOOKEobZ1Az6IbAA+ij/s3OcV+N+ptQ1R
-	 EV/JYsHDS9BMFrUZbkESEuAh9T9D9ZsMUABgbjBSEbU9iAO+Z125jYr/PVR+mcnkHmwqR
-	 c/KfBshDpJxycITOrctUJyx/IOhqKzeWBRBI8x/qco3ZDNvfoIvCBcnf4DKxK6RI9hA==
+	t=1796311634;
+	b=tKgaUr+Dw7gD/L1/k/MbLhCA3tte4hx4o8CkXucT3B1cAer3I4W2UFakNXJrBXLm2JnV
+	 pyKCPA0HAUosDNoPTHu/Lfgp+SUErbevlXo/1annoiYvv/I8FQF0bKhrxUvjpsOhHh9Ro
+	 xR1TQ27J39XuTK32bSP1QUXsGMX4y8jGp/l7GYSEsKbMzUkMF8FOC5co0OX4EVTSPmfpY
+	 D+DWakT4x1pBm4mIBjlelAb+4VYaV+zddfI9FYtcXUiccxh4kL8Mw7YICPlkWMsw2yWme
+	 q/BpD/OmNI0MpTJ0nIPJ9mqwg4NGIPEq7/V//DVJ56HypxFmeQFq3ighVeQVYmHti2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311620;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=tccKpn1vi88m6tnkEjHm3jAd7to2q1F+dQd9mMljaI0=;
-	b=P52/fEDFPBBm5gehKu0IyG50u/OcyzWBlYQK6JOP7fpGr1PNQNMhh4wdv+Nov69Z2n3w
-	 wW9QWfAg1RSTkwdwMpNKmZnp3xQrIQIE9Tcb5X7eAa2bX9H7TRGvmmdTMn7J3YCZdV52S
-	 OtxE7fDyo35rlatvbh7Qpb2CgfP2RnUmUIodjyEJrEI0H3EjWtW+d/NHusS895txvdMC1
-	 keAOkcN2lrZYhPQBM+7ha+5NSP2lCCkfuqb7a9xXiaCumP/HhDtawOeT1XDi8StVNqi5m
-	 vftKjEvXMf6kCcJSPAWP8lZedCV6cERYiSv9SScit+OQ8LR9jKTI+c783qNRJnbfr3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311634;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OEdwTUZ8xj/WNlP0/E4coEssuliZxALGAvzbH5Yxw2Y=;
+	b=q/7TBgmyZzpZAeU5PB0h/jiHkel2W9v3FLGA5Ir47rzr2JNZAbCKAURWbhgn2DaACSn9
+	 tED9sg28zKlbxFLDmMvP2r8MB4GIC01GTH45yM5HGuO4TDAZhB+eZTr9ara5xaVOS+Lwl
+	 Mu+Dac5Q1cRtzW2ww4ghUbw5nmxSJ4LSjtUqhwWgpek4/PrldVR7X/nqEo57bzpWRYrCE
+	 yvc9Hw3yE9EdqAAFx8Km2ueuDbACzm7JYMt9obtF2j1Xvd3QXbhjRVy8S1y0SFAALISPu
+	 xbX+/32+KTw5fRLU28y6pLVoyvfnrCvZrdxsoX43qGx6LGsmHjQPb0Bcdx+aObxX2Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=T6P1rtpb;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B2606A32F;
-	Thu,  3 Dec 2026 15:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26B2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PPO7Tr4X;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC32E606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:27:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC32E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=T6P1rtpb
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=tccKpn1vi88m6tnkEjHm3jAd7to2q1F+dQd9mMljaI0=; b=T6P1rtpbvZoOfRdMPV9tfjUF9G
-	6kH9IPqI723pZjpcYGQJ79wGO+m/y1ekj7Kip5jgWOBNo1nrm1dq7pCV9EVJFhGZT48riwBKPer0N
-	xqPAJ2zjGqeIDKBsGEG2795z6gAwDuu0MxdXnqm9Jw2nqh7YL2nsWqj5UnfIrjUe4S4Tq8fbQz/+X
-	/xjvfdRUdRFuAjBsMgkoQNKvMvn6cc5diF4KojJSP2Ya2VgcczQaOiQslYhJpz7qbkuP8kdQuIgiu
-	rjBloMFX+fG0O36IqGs/gBZvinNU1Dwn4gK6+Qvu+wtC0RoFcWka4iApkJG8jo6Z+gSdYrIFYE80O
-	ErnfsUAw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8hv-0000000DQdi-1CrJ;
-	Thu, 03 Dec 2026 15:26:52 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id B132F30045A; Thu, 03 Dec 2026 16:26:49 +0100 (CET)
-Date: Thu, 3 Dec 2026 16:26:49 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>, mehmet.fide@gmail.com,
-	linux-kernel@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	"open list:CPU FREQUENCY SCALING FRAMEWORK" <linux-pm@vger.kernel.org>
-Subject: Re: [PATCH] cpufreq: schedutil: Allow use on UP kernels
-Message-ID: <20261203152649.GE677025@noisy.programming.kicks-ass.net>
-References: <20261129201053.80590-1-christian.loehle@arm.com>
- <80895dfb-a8d0-4ac5-af0d-8641ff8d3a93@oss.qualcomm.com>
- <a34edd1e-d6e2-4f10-85ad-a566c0b21e3d@amd.com>
- <CAKfTPtBE3uiLoAzES4gzZgDJCo=FBZo9redznNhdzJ7M9U7YUQ@mail.gmail.com>
- <CAKfTPtC+QULO3yD3vvzvk57cyD-DVw=A+F3WdUt-FJaFgmrC9Q@mail.gmail.com>
- <ece8c6c4-c718-4d60-a0e1-6d0aaf51844b@amd.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PPO7Tr4X
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 85F0D497;
+	Thu,  3 Dec 2026 07:27:10 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 215A93F7D8;
+	Thu,  3 Dec 2026 07:27:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796311633; bh=tz+U6w7CZZawSiCxLMJsTLFEN+gxBGOn26yN8YlF/Ak=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=PPO7Tr4X+CLECJ73GrCyLZ/A83OzO33SlRiGPXrtkC0Xxwo7Lm/wwHFZDD3g9TrYL
+	 roUtGpxme39igwWwUCYeFEwBfELWeC2oHoM2ms3CHetWikbHufAI2iFRZ6S0BWXWGe
+	 cBm03uVO/Y/j9rSWKczG6y4jPi3SStDwjkM8gx6M=
+Message-ID: <f18b1cb7-1177-4849-8cbe-ee1208b668f5@arm.com>
+Date: Thu, 3 Dec 2026 15:27:07 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,26 +53,230 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ece8c6c4-c718-4d60-a0e1-6d0aaf51844b@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 3/9] drm/panthor: Move register access helpers out of
+ panthor_device.h
+To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
+Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
+ Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-4-karunika.choo@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261124161952.1053586-4-karunika.choo@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 01:38:31PM +0530, K Prateek Nayak wrote:
-> Hello Vincent,
+On 24/11/2026 16:19, Karunika Choo wrote:
+> Move register access helpers out of panthor_device.h to allow reuse by
+> other panthor drivers that will be added to enable v15 support.
 > 
-> On 12/1/2026 1:06 PM, Vincent Guittot wrote:
-> >>> @@ -15073,8 +15082,11 @@ void sched_balance_trigger(struct rq *rq)
-> >>>          * Don't need to rebalance while attached to NULL domain or
-> >>>          * runqueue CPU is not active
-> >>>          */
-> >>> -       if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq))))
-> >>> +       if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq)))) {
-> >>> +               if (rq->has_blocked_load)
-> >>> +                       sched_balance_update_blocked_averages(cpu_of(rq));
-> > 
-> > Why not simply trigger the softirq ? We already have the periodic
-> > update filtering in place
-> 
-> Ack! That should work too. I was overthinking this.
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 
-I'll await v2 of this?
+Reviewed-by: Steven Price <steven.price@arm.com>
+
+> ---
+> v4:
+> - Picked up R-b from Boris
+> v2:
+> - Picked up R-b from Liviu
+> - Fix includes raised by sashiko
+> - Link: https://lore.kernel.org/all/20260922205441.263661F000FF@smtp.kernel.org/
+> v1:
+> - Includes "panthor_device_io.h" directly in "panthor_device.h" instead
+>   of peppering multiple files with the header.
+> 
+>  drivers/gpu/drm/panthor/panthor_device.h    | 73 +-----------------
+>  drivers/gpu/drm/panthor/panthor_device_io.h | 84 +++++++++++++++++++++
+>  2 files changed, 86 insertions(+), 71 deletions(-)
+>  create mode 100644 drivers/gpu/drm/panthor/panthor_device_io.h
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
+> index b55a3f9edd414..4add31b12cfd7 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.h
+> +++ b/drivers/gpu/drm/panthor/panthor_device.h
+> @@ -19,6 +19,8 @@
+>  #include <drm/gpu_scheduler.h>
+>  #include <drm/panthor_drm.h>
+>  
+> +#include "panthor_device_io.h"
+> +
+>  struct panthor_csf;
+>  struct panthor_csf_ctx;
+>  struct panthor_device;
+> @@ -495,77 +497,6 @@ panthor_exception_is_fault(u32 exception_code)
+>  const char *panthor_exception_name(struct panthor_device *ptdev,
+>  				   u32 exception_code);
+>  
+> -static inline void gpu_write(void __iomem *iomem, u32 reg, u32 data)
+> -{
+> -	writel(data, iomem + reg);
+> -}
+> -
+> -static inline u32 gpu_read(void __iomem *iomem, u32 reg)
+> -{
+> -	return readl(iomem + reg);
+> -}
+> -
+> -static inline u32 gpu_read_relaxed(void __iomem *iomem, u32 reg)
+> -{
+> -	return readl_relaxed(iomem + reg);
+> -}
+> -
+> -static inline void gpu_write64(void __iomem *iomem, u32 reg, u64 data)
+> -{
+> -	gpu_write(iomem, reg, lower_32_bits(data));
+> -	gpu_write(iomem, reg + 4, upper_32_bits(data));
+> -}
+> -
+> -static inline u64 gpu_read64(void __iomem *iomem, u32 reg)
+> -{
+> -	return (gpu_read(iomem, reg) | ((u64)gpu_read(iomem, reg + 4) << 32));
+> -}
+> -
+> -static inline u64 gpu_read64_relaxed(void __iomem *iomem, u32 reg)
+> -{
+> -	return (gpu_read_relaxed(iomem, reg) |
+> -		((u64)gpu_read_relaxed(iomem, reg + 4) << 32));
+> -}
+> -
+> -static inline u64 gpu_read64_counter(void __iomem *iomem, u32 reg)
+> -{
+> -	u32 lo, hi1, hi2;
+> -	do {
+> -		hi1 = gpu_read(iomem, reg + 4);
+> -		lo = gpu_read(iomem, reg);
+> -		hi2 = gpu_read(iomem, reg + 4);
+> -	} while (hi1 != hi2);
+> -	return lo | ((u64)hi2 << 32);
+> -}
+> -
+> -#define gpu_read_poll_timeout(iomem, reg, val, cond, delay_us, timeout_us)	\
+> -	read_poll_timeout(gpu_read, val, cond, delay_us, timeout_us, false,	\
+> -			  iomem, reg)
+> -
+> -#define gpu_read_poll_timeout_atomic(iomem, reg, val, cond, delay_us,		\
+> -				     timeout_us)				\
+> -	read_poll_timeout_atomic(gpu_read, val, cond, delay_us, timeout_us,	\
+> -				 false, iomem, reg)
+> -
+> -#define gpu_read64_poll_timeout(iomem, reg, val, cond, delay_us, timeout_us)	\
+> -	read_poll_timeout(gpu_read64, val, cond, delay_us, timeout_us, false,	\
+> -			  iomem, reg)
+> -
+> -#define gpu_read64_poll_timeout_atomic(iomem, reg, val, cond, delay_us,		\
+> -				       timeout_us)				\
+> -	read_poll_timeout_atomic(gpu_read64, val, cond, delay_us, timeout_us,	\
+> -				 false, iomem, reg)
+> -
+> -#define gpu_read_relaxed_poll_timeout_atomic(iomem, reg, val, cond, delay_us,	\
+> -					     timeout_us)			\
+> -	read_poll_timeout_atomic(gpu_read_relaxed, val, cond, delay_us,		\
+> -				 timeout_us, false, iomem, reg)
+> -
+> -#define gpu_read64_relaxed_poll_timeout(iomem, reg, val, cond, delay_us,	\
+> -					timeout_us)				\
+> -	read_poll_timeout(gpu_read64_relaxed, val, cond, delay_us, timeout_us,	\
+> -			  false, iomem, reg)
+> -
+>  #define INT_RAWSTAT 0x0
+>  #define INT_CLEAR   0x4
+>  #define INT_MASK    0x8
+> diff --git a/drivers/gpu/drm/panthor/panthor_device_io.h b/drivers/gpu/drm/panthor/panthor_device_io.h
+> new file mode 100644
+> index 0000000000000..ce417c64abb44
+> --- /dev/null
+> +++ b/drivers/gpu/drm/panthor/panthor_device_io.h
+> @@ -0,0 +1,84 @@
+> +/* SPDX-License-Identifier: GPL-2.0 or MIT */
+> +/* Copyright 2026 ARM Limited. All rights reserved. */
+> +
+> +#ifndef __PANTHOR_DEVICE_IO_H__
+> +#define __PANTHOR_DEVICE_IO_H__
+> +
+> +#include <linux/io.h>
+> +#include <linux/iopoll.h>
+> +#include <linux/wordpart.h>
+> +
+> +static inline void gpu_write(void __iomem *iomem, u32 reg, u32 data)
+> +{
+> +	writel(data, iomem + reg);
+> +}
+> +
+> +static inline u32 gpu_read(void __iomem *iomem, u32 reg)
+> +{
+> +	return readl(iomem + reg);
+> +}
+> +
+> +static inline u32 gpu_read_relaxed(void __iomem *iomem, u32 reg)
+> +{
+> +	return readl_relaxed(iomem + reg);
+> +}
+> +
+> +static inline void gpu_write64(void __iomem *iomem, u32 reg, u64 data)
+> +{
+> +	gpu_write(iomem, reg, lower_32_bits(data));
+> +	gpu_write(iomem, reg + 4, upper_32_bits(data));
+> +}
+> +
+> +static inline u64 gpu_read64(void __iomem *iomem, u32 reg)
+> +{
+> +	return (gpu_read(iomem, reg) | ((u64)gpu_read(iomem, reg + 4) << 32));
+> +}
+> +
+> +static inline u64 gpu_read64_relaxed(void __iomem *iomem, u32 reg)
+> +{
+> +	return (gpu_read_relaxed(iomem, reg) |
+> +		((u64)gpu_read_relaxed(iomem, reg + 4) << 32));
+> +}
+> +
+> +static inline u64 gpu_read64_counter(void __iomem *iomem, u32 reg)
+> +{
+> +	u32 lo, hi1, hi2;
+> +
+> +	do {
+> +		hi1 = gpu_read(iomem, reg + 4);
+> +		lo = gpu_read(iomem, reg);
+> +		hi2 = gpu_read(iomem, reg + 4);
+> +	} while (hi1 != hi2);
+> +	return lo | ((u64)hi2 << 32);
+> +}
+> +
+> +#define gpu_read_poll_timeout(iomem, reg, val, cond, delay_us, timeout_us)	\
+> +	read_poll_timeout(gpu_read, val, cond, delay_us, timeout_us, false,	\
+> +			  iomem, reg)
+> +
+> +#define gpu_read_poll_timeout_atomic(iomem, reg, val, cond, delay_us,		\
+> +				     timeout_us)				\
+> +	read_poll_timeout_atomic(gpu_read, val, cond, delay_us, timeout_us,	\
+> +				 false, iomem, reg)
+> +
+> +#define gpu_read64_poll_timeout(iomem, reg, val, cond, delay_us, timeout_us)	\
+> +	read_poll_timeout(gpu_read64, val, cond, delay_us, timeout_us, false,	\
+> +			  iomem, reg)
+> +
+> +#define gpu_read64_poll_timeout_atomic(iomem, reg, val, cond, delay_us,		\
+> +				       timeout_us)				\
+> +	read_poll_timeout_atomic(gpu_read64, val, cond, delay_us, timeout_us,	\
+> +				 false, iomem, reg)
+> +
+> +#define gpu_read_relaxed_poll_timeout_atomic(iomem, reg, val, cond, delay_us,	\
+> +					     timeout_us)			\
+> +	read_poll_timeout_atomic(gpu_read_relaxed, val, cond, delay_us,		\
+> +				 timeout_us, false, iomem, reg)
+> +
+> +#define gpu_read64_relaxed_poll_timeout(iomem, reg, val, cond, delay_us,	\
+> +					timeout_us)				\
+> +	read_poll_timeout(gpu_read64_relaxed, val, cond, delay_us, timeout_us,	\
+> +			  false, iomem, reg)
+> +
+> +
+> +#endif /* __PANTHOR_DEVICE_IO_H__ */
+
