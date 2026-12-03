@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281794;
-	b=TdB/1/e7+nq7jQb93KFp4bTGWJc+7+7JAR/D6G4J/fcnK9MQnuI9vKkgEMrQ2vwsbRvN
-	 rE1yKEVPWV3nN0bz7Z1CM7nuyImHM0PWSVmRFnW+DVdiTzNFN5L9L1C7knQaenKf8Lzul
-	 +01u9OwfONo4glUykDeN3F2Ysh2mYFjdmNu8U9jNVHQpFXotJ3UkwFypjj2+YHi2f/klp
-	 Wy+gKg8lSSKGyznu4VBPM6Oy96xN3r+KZ7wY6sL+VBTNi/WShogZDJjwtoelyvMmEWwHG
-	 2IuWM59YaXDw924fQbMhqKeIypUQ48rIsJ6pNh+zFIzHtlZzf+b/RAQyiXoNUZrhFcA==
+	t=1796281812;
+	b=JMrSnnNElbn3yJKgEw9Kr+ygY79lmXOGZqW9bidCvMNv78gycnOC6Wib9iGCzjaX8eHi
+	 QOdqeVvwl1NLI1StbI7XdntkgO9wZY2QMcLcX2go93X6Bgj0UegULI3AAn2jGDIYhzb4O
+	 4PRAz6yp9NnAzvGoebQ25O861iLg8C7G8FkSJwvA+DVmJDPkK5hqCe4rEt7j/1aHzi5BC
+	 bZlfvOb0vlVcdNiPQTS9KeaSMddIbTKXz56VfyForvsF7e3umMKkRU2If7uzVP5wCkWKz
+	 6MBe6ym2a1/eQ7FvY0wvPEacXBC+m0b+yB55yKqX3YzU5+krJxjW2Qg7/li5Ys7QjTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281812;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
@@ -26,57 +26,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=iDmQKNsz4/3krc5+fc6+8oanOY7MnL57jM3p1/xmWqI=;
-	b=LVIfckRAZ0pZNMauSTmiW2nmb6hqXqVdWC0pWlkj32MIULfB3utBe7clb8VNwMBhmR4+
-	 WlMbA/j0voFa+LribE+VlOlnArKGaXyztr/g7TW9pKvkwAB9tctwLGtQjnJUeD8UwvjxE
-	 92SmnYdujqrDW4Ece4vKGCZeNFsCZilFktv1nZB+tMZS1RwBYP4S73w/TBAj54JQYfQhz
-	 RVOIrNcKoxOFELwhf8USB+JirlEqWVcs9YHT+vbbJft4UgVuUYwAIvVaecIiXFY4j1xaI
-	 Yr/n0f/xL6uBFg/PONsT0DBokBuEgip8ImP1aIrgbRMOIs65PMDDeS95SDB+NhTyRpA==
+	bh=iENHKFTYkJTycs6ywwIec3frbhR3FVtccxHhX+AB9dA=;
+	b=Ss7KXFa8OUYcTil3KvZBWZr+DYIkhX/J9SlPzFKHtZGSSDIr2h9BUe/aALHjCwK6Z8Az
+	 1UM8KX6ZIn3x3oNRhGpY+Y4L0QzMQgqo5z49B9G4JWuQesnmVcqV71zVAmIQjm051zLcD
+	 BoAmU74+fmulFskkG0Q/NFegXsi71bYjTFaj09lax5+iwTVJGlETVdBahGZFW5Kr6TMZN
+	 eY7FeR+4IWNXdzaFWYzofYuw1ZBTKCUcdwCot2F+PJa11bKOk9hdIdD/iz24zT+9I2JKv
+	 xioYSSLThXaLyGOSb8BbokFlv94odi7GSzAc2tg/X7dDHtihIP636TeZxyNODEPBnPQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=EhWgWU5N;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ZHWzjbBe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=B8XqhQgs;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=sGU4PpaV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F035C606A32C;
-	Thu,  3 Dec 2026 07:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F035C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C1D606A32D;
+	Thu,  3 Dec 2026 07:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C1D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=EhWgWU5N;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ZHWzjbBe
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B36jLZP512233;
-	Thu, 3 Dec 2026 01:09:40 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=B8XqhQgs;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=sGU4PpaV
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kJjJ1413591;
+	Thu, 3 Dec 2026 01:10:04 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=iDmQKNsz4/3krc5+fc6+8oanOY7MnL57jM3p1/xmW
-	qI=; b=EhWgWU5N0CCedvk40jM2798/+yozMZymEaJM2xr6CocFKDb+tfXyBsAmk
-	jDlFDgG+ZbSAbxgcPrK5rHCysyUuCSk38X8mz5dfySPMUCJ5+MwYMWtb2lnAxMR2
-	YRjRrVMOnCadA4IbeD57bl6kZwoWb8ayjUQOsIHcZGZLmDN6AHBK3OfvKZIqtSYB
-	yNH6TDQXrYEKCf3jJ+prN4bk4Jj1D4YpbPBxkqyZpVc5iWAptnKEFNJNkDpQtG9v
-	/c2XiEWHVF0CUQXmr4aLU9CH0/lj4nBQFJEneCIrnjnw1FVI+8SV41GYVMgz5bjB
-	R05sSykrNo9iUkzaC1zkNjW6rTaJg==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011000.outbound.protection.outlook.com [52.101.57.0])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jant74grh-1
+	proofpoint-05-2026; bh=iENHKFTYkJTycs6ywwIec3frbhR3FVtccxHhX+AB9
+	dA=; b=B8XqhQgsICnOGfEGoGmx2G47Yy/rqxTMasbxgCzyXAkzBvilCNm8U/07o
+	4UMos7cV3md1EULzqgCeiHNDa5mU5F0bKdRBBZv0Hb8EpEGue2/9Dz03Wxur6eSF
+	NO1JQS6+LdgrMYoxDsg+HKT5lz4K/2e04UkCqh+NTJ7E5ytZR6vp1luQ445BVjUB
+	BaK36xV5lYFYMP1dEIjc3YbD6zXjlMI+JCN5iWqswbxe4d9TtOiChKt8bakCi8Wv
+	lMLAnydNKIKc4aIiuwjTsuhtEAB106tnXawBqpbQ5ziDb1uXZadB7TFHQecQMvuh
+	GX14nmqTmnZbkx9cAZLGR6QokRfsQ==
+Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010054.outbound.protection.outlook.com [52.101.201.54])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jansy4gu8-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 01:09:40 -0600 (CST)
+	Thu, 03 Dec 2026 01:10:04 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=caJAotBRBN8oY/522RVQ9FWgy2slDrK4DYYjGrbtbI7f/SHdhC8Nih0BHn6EQsCbSymvFx4b+BZDpbgyBsappftBRma+t9L4GmWnaSFY0/fLaTogwue5tH8JV7IfWAuu2LGAA/scbin8nGl+2+B1I/4lj5NSQGeGt5Q4R6gLCg1vJ/drfH9lTm80HBumv/37fSjly6IgUWikZFRZzpxgJtl47Xzvbfo8Kzcl8MC724uMnPHMCcCoGKUkwQLpIc2qkNq1mTKTP4BMkCcbAPr4YGKND41/h4o4eJ7Y0+5CQuhN0h/HVw+04fWM53tFHduz9lbrAGoCLbi6AUW3SiV6NA==
+ b=rNQ7dPH65q1hT40VuVxEwZhuWBInGolNN+eBRlEoLqL3G18HS5s9YS4wtmmM0eCg6VyqAnq6iNDW9bGu2Oz7RV6aJqlUiJNtUQYkhuCw1BxJ7xqKtQ/lLtl5hPzOW0W5GqvhejsT+Tt8boMWvQaJBePNQPlxUHo5mtpgZNYku+InTd70noakdyhg2+Z0mN4KEMZ4bQ1rCyUDDYQTENEKf5WbohaRyF0w2ZGksrBk9+eL2BHUFANZ3wikZjyxy1IDtUf4+wYmlJGwBGB9BKLAEBX/cJTalLSpxZ8kk/c4/h695umymtC1EEvT47Z2kFo+W5iPd0hyywFlQby4pznHlA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iDmQKNsz4/3krc5+fc6+8oanOY7MnL57jM3p1/xmWqI=;
- b=aYrQoiJM1icyIWGCMpu9Lh/l15E4+3N2BXzRrEoL4ihg6JE97ACNbGdsPs2ugFVC73mtnMLJ0pbRExXMDl2nDis19zxpJOyJaLE3Uu5cFrRrejce8hH84Awv/E78MMHAMHX8ilNpCXbwDfFRjZPkNLyPJ91FMZWrsPImObEyiVrJd2ftz4M+X5FdH7Z0AAcHfWiAsV8xeGtJG+RqzY00LRz4LEQxvsz5aTOUuDuOhHkU1DpuYiXr+4bApVJ2A/wod6PYgvFFVJS5UIDu+dhm68S46ZWgKSHRKGQKoBFEnQMEq6Dug4aABToDQa7PWwtB9yuhOO4MxdxCjQJ2m1cqmA==
+ bh=iENHKFTYkJTycs6ywwIec3frbhR3FVtccxHhX+AB9dA=;
+ b=UhVtexZbw8B3KOCdyih2VPDaJ/U9kkfHl1fc8HSEMB3wsBG6qZj+RsA7tw1QyHu+2dirUkT2kddNdVhb3BB2Jg5Jiq6CAt32sUvWarLWqya8cQBsD/Q0+tvUilj2tbJ2WZcg5V9vJ2aPX0p99zd+vHNZhb4pyj8rvhZZIfvoZmWFqr4SYHz+k3VOFyGQKy5Y52MnWuG/MJGXKeAlWQJr7nSchv1bFqAko54nzMAAsIy2ryjR409MQz1AYlsVCwSeuE6xbYiIDbUDhhdinNHA2s7kS9/2LIdiXEdOcEx+mzBNo7Ugiv1U6vv9uBON9kzzPB9haoJ/5E0TC1NwtDAh6A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
@@ -84,18 +84,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iDmQKNsz4/3krc5+fc6+8oanOY7MnL57jM3p1/xmWqI=;
- b=ZHWzjbBeCaljnOP1qC7EHz/DPNDI7QQIiw2g+CftPdWAr1KMLkRSmBPtOvuzci4tHf+9+JD5pO5GcxBFcjGDUT6bVUgmoEROXDtdAGEWFW7MNj6IlGCavxqYKR+SDIQ0lymFgwICmeK39dtCQ2lOMaSwbxCjrB2KJxKE3vgwa/A=
-Received: from CH0P220CA0020.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:ef::33)
- by SN7PR10MB6668.namprd10.prod.outlook.com (2603:10b6:806:29a::6) with
+ bh=iENHKFTYkJTycs6ywwIec3frbhR3FVtccxHhX+AB9dA=;
+ b=sGU4PpaV/6KV9ROAYztRB3ZUYMyPZdXqMRvLZCsE674yJ5BOUtiaU2vLemD4sALIEvCpOqDTv9io9KX5OgJFw0uhbD+xxb1rm8kgHgcvd4bAvuMnKkbW1x7YUNwfH7buD3reKMEADgrlMhz58wvKw7cADqUT5Y8g34KqC2d7PZM=
+Received: from CH5P221CA0022.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1f2::23)
+ by CY5PR10MB6047.namprd10.prod.outlook.com (2603:10b6:930:3c::15) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 07:09:34 +0000
-Received: from CH2PEPF00016D49.namprd02.prod.outlook.com
- (2603:10b6:610:ef:cafe::13) by CH0P220CA0020.outlook.office365.com
- (2603:10b6:610:ef::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.9 via Frontend Transport; Thu, 3
- Dec 2026 07:09:34 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 07:09:59 +0000
+Received: from CH2PEPF00016D4B.namprd02.prod.outlook.com
+ (2603:10b6:610:1f2:cafe::60) by CH5P221CA0022.outlook.office365.com
+ (2603:10b6:610:1f2::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 07:09:59 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -103,32 +103,32 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.23.195 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
 Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- CH2PEPF00016D49.mail.protection.outlook.com (10.167.244.118) with Microsoft
+ CH2PEPF00016D4B.mail.protection.outlook.com (10.167.244.120) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:09:34 +0000
-Received: from DLEE208.ent.ti.com (157.170.170.97) by lewvzet201.ext.ti.com
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:09:58 +0000
+Received: from DLEE213.ent.ti.com (157.170.170.116) by lewvzet201.ext.ti.com
  (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 01:09:31 -0600
-Received: from DLEE200.ent.ti.com (157.170.170.75) by DLEE208.ent.ti.com
- (157.170.170.97) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 01:09:45 -0600
+Received: from DLEE208.ent.ti.com (157.170.170.97) by DLEE213.ent.ti.com
+ (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 01:09:30 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE200.ent.ti.com
- (157.170.170.75) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 01:09:45 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE208.ent.ti.com
+ (157.170.170.97) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 01:09:30 -0600
+ Transport; Thu, 3 Dec 2026 01:09:45 -0600
 Received: from uda1263461.dhcp.ti.com (uda1263461.dhcp.ti.com [10.24.51.245])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797We3069243;
-	Thu, 3 Dec 2026 01:09:28 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797Wj3069243;
+	Thu, 3 Dec 2026 01:09:42 -0600
 From: Ramesh Ramalingam <r-ramalingam@ti.com>
 To: <johannes@sipsolutions.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
         <conor+dt@kernel.org>, <r-ramalingam@ti.com>
 CC: <linux-wireless@vger.kernel.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>
-Subject: [PATCH v6 07/17] wifi: cc33xx: Add event.c, event.h
-Date: Thu, 3 Dec 2026 12:38:56 +0530
-Message-ID: <20261203070906.1294171-8-r-ramalingam@ti.com>
+Subject: [PATCH v6 12/17] wifi: cc33xx: Add init.c, init.h
+Date: Thu, 3 Dec 2026 12:39:01 +0530
+Message-ID: <20261203070906.1294171-13-r-ramalingam@ti.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203070906.1294171-1-r-ramalingam@ti.com>
 References: <20261203070906.1294171-1-r-ramalingam@ti.com>
@@ -145,462 +145,324 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D49:EE_|SN7PR10MB6668:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ebfc679-9356-40d2-950d-08df510c62b8
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4B:EE_|CY5PR10MB6047:EE_
+X-MS-Office365-Filtering-Correlation-Id: dce80b6d-49a8-48b7-d893-08df510c7137
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|23010399003|82310400026|1800799024|261021130227099003|10067099003|56012099006|261022113327099003|261022115727099003|261009223027099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261021133027099003|261026140227099003|261021135927099003|261022105027099003|261022075727099003|261026135527099003|261026130827099003|261026121527099003|22082099003|18002099003|6133799003|13003099007|3023799007;
+	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|261022105027099003|261022075727099003|261022113327099003|261022115727099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261026135527099003|261026121527099003|261026130827099003|261026140227099003|261028144727099003|18002099003|22082099003|6133799003|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	nE+NiE8qdDw7SdNzZECR1DA26EztG8/jc6Xy6AzQeZck4/J5etNYhDqzmtQkhBCjQmm3udyToxeyPOejNwEFbVkoiNziup6P7Ay79jNHdHH1gb3SJ6WqaYdtCtxjPzh8m4ik+INibzDlq/N8GW8uwu5nMWAnLYPDk2GXffuWdHnmYL4W7ziYcQ05Iw1e1Cmtas4yoE/dFFr70sj5jiPb/hyd+cLDmUoel0uhtju0p4ygINuNtuH3qXVpgp+qzaUQS0JjzS3ps8XFRY3VpFRreiE3MOmYamyjZBVrGufk3QwHTsK6TazI0Fj36NQGTXMXJlcVvd8TXiL4HI/agMQTEu+u+KqWUM6lty6FlnSK/7WfNQ2CSjaroCdAXIWm6TB26wWEJZYMIERTZMrimWZYj9cyHe0eGqmsvcpNeKmRncOUFRiPT7e/axph6tk3HZvd9KiyYnHvjmHr6g1/8vrfS2ES/rmDStrOtVFYVMqYj1TEeZJ+e0ybFbiPiCcEQHSZKRCERQxwUFh+K8CfjOv01OsXuGCuor6l8mX9tgYlezhV/tPseE+H84aZGoths1fIEiFgiF4tdpwdPIPQToWKdUMoWUc2hOjz7vvl0uRDVresNPQKmLKTMpKdM8VVy9hx7TxWh/cecCXmPCReZkDMRw==
+	BvvT/dEdXD2fsD5hg/SScapqBK1DDbvTax94ZVm9k9/jtfa0Z8eeridCnwBFpW/H+K1P3Euh9Z6r3ZJYkccNryKqAbH16ut7y1vEZ0CvTFwT54lBBmUTZ6exfO7IpLbIvYoikcdik1p9+cnj/Nl95oGyRi32voywf89AIuC4JGAxI8cmAB1vInYUw/C4OxV5Ek/0BVS7ugx7EQfBWjtri4gDS04TrVk0TWkTC4ZIZ9xr4Pb3wOaVI7boNQRSFX0SYjiUsFITekQRokBRtcSlQQC25XEOSNQaZhNDpEc0qtJzs15X4QIDRa36/4nvK49cU3UU57q9hR4hT7hu9rigbqIQwCi1tuzt8pcY+L8Uxzbq83vAXPvfCD2mCYBxwcqazUjt/TdhAFN/PLrkcIUktKWJFR+TtFQWsmB0NS+kvEkHrEqhSo9MchmprCeUZYvzri59OVd8H3UI/AMb5cfN8oR317mBrC4fpEhlCUluDxMhVVClkGalzUFnFhyuPKo6dJ9ZePH3j7m4BNW9OgNhEMzV/AQcKySPxjTi3kHdHyZEVwe/Q7YT+KhEjG0Zl5ChsgDOBqmRxJW9ktmGqncW6y+UYqmBSkV0QK5PP4Ftd+3BvoZLWfipPDm/GCkvhrLqOcL0uvuOsGjLwywot2uHpg==
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(82310400026)(1800799024)(261021130227099003)(10067099003)(56012099006)(261022113327099003)(261022115727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261021133027099003)(261026140227099003)(261021135927099003)(261022105027099003)(261022075727099003)(261026135527099003)(261026130827099003)(261026121527099003)(22082099003)(18002099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261022113327099003)(261022115727099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026135527099003)(261026121527099003)(261026130827099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	UP5ky01Elih9ehvBtznZfK6PtnjGQqpg304NhMq+QjbSJ0toa1kXmJaOyJShKXDdySybct10oJWUIj3Hz5WaJLx4LSPU7nrFU30rpLULlOTSuln4tYSLN0BMg7qD0rC1YhwHdsBscAb0XOQYa32HqEtrLI1sFkTAvHD4ay86bIQc19WzrRf8hGCt5hdzpozxoPhgadAtdHCgphrEkO7CjBIXz1sX9j8eeobhamSzw/u35sQ12xy+nXe3+aqHZg7hEraW7beC01NlX0kMXfgA5ECLhYwgjP+spwYEF0LVA/2b15tOtZjaAjIV1YoBBKmRp3j/SxYQiLTVvZYmalAOTBpkCs3Y15CLztSVqlh4ERYi4Z03OyjXaNFC/CN7M2uT2mGhLcCw9b8cFPl4Wee8IjAGIhaFr9dmpLlj0AFlkM6cq6t03pB/og7SyeY1NzOs
+	Dj6Z1BCRsqetn6AVd5UyqmvEi1kVlo7KgAkvRHxky9XmoLeRqDaxMTqH7e6puiF4WWP3D90t9t6CYu6UhK73K7eP1dRfgBsndk2wIkwj0atYdMDEgSpg8DVdSJ1wSKBHN0nPFrTsKEDYjy4Gj++WbuhfiPrT0JSnb6PKLIj4XQgxuhuaBk8Aj3F05iXG1ObFpKP03P+Rvz2U6PPqtHNqK2YFVygdO0zbeaK/rIXy/ggbdQoFVHDGoSUBXZyuRblbuJoHoeH3hbAkAwkh+PZUJxIk4zBa1ZmRHGMGBxzYvAc6WzK+z4/bmpoaPNJG6P0zdvTGCTl1Ta7TC3bSs7vZpn3iMv/EsKwfU07vodFa/h9A8SvleP8BmGO9zAvjWH0gLf2BPSRPyCmgLi4rOMFRaR+znf9gkJCQCK/GzyzAQlWO6axnZeKSIM+3noru8zHm
 X-Exchange-RoutingPolicyChecked:
-	S64GjVO0UTDv+8vtiDhA2t4iTI2p7tGS9h+uWKPC7GOfSLGY65JvepFJ1JZJhThaUVBxeWawKKctuhhHBgdHVxSt27VK+TsiYlojPoEEdy3odM9mI+z57GxwCh+RldKqQijcKkffCr4TYO/knI5IypvwGzeQdShbp+o+cNlmVc64C0RDfX6fXJg1BCU4fVdI/E1FU4fH3vgoHDFuPKm648qjL2YRRkMOiJWK6nInbm6I9Gw1+I/0ObvG2WUmva+oGmVoNJ8QmzY/V0XL5VXv45p6qy3Sxp+LFAfmWSiVpsq7MmLPSNezxkVK53HkmLEd1bInqRBqdxcD3aZWaiHBfw==
+	Huz0ywG/C3AgksDf7w33gHCCPPJxhB8pexTALQcHL3FuFmy9tixuJUCXHztRYhP4jTyoR9+RKPel07CoBmcdbaNQagX9oAmeiWps8EgeBspMHOgeDt7WY0z5AASwycFE9YqgMoxL73+wSOpcZg+6skv/GpJYsO50uVyFVEzVUNX7qG5uhal8X/sUALykK0cmL4VlJpXC5q23ZnyMcEsj5S2hM4l5MFk8MpJ+iOVe2H7YdbnSrTXTT/rvO0lTQWqBnx1KvrNu267E3Qrh/etezU3OfADs+qkLCnSF6mT4yqpHxa9S6gVkj+F7rBUyE/SaxjbKTXNWZ3JuLqiRe0XSaQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:09:34.6617
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:09:58.9903
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ebfc679-9356-40d2-950d-08df510c62b8
+X-MS-Exchange-CrossTenant-Network-Message-Id: dce80b6d-49a8-48b7-d893-08df510c7137
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF00016D49.namprd02.prod.outlook.com
+	CH2PEPF00016D4B.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR10MB6668
-X-Proofpoint-GUID: 2wnrkuCNSSLyVN_Ovj70AgHZmLl8z8nq
-X-Authority-Analysis: v=2.4 cv=YJIKWhGx c=1 sm=1 tr=0 ts=6b1115b4 cx=c_pps
- a=3ImmgSqUqdqu0AlmHxYeZg==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR10MB6047
+X-Proofpoint-GUID: F2RLRDU5J-K9A2CnXTBfSOp4X2lM0-TE
+X-Proofpoint-ORIG-GUID: F2RLRDU5J-K9A2CnXTBfSOp4X2lM0-TE
+X-Authority-Analysis: v=2.4 cv=FaqiV5+6 c=1 sm=1 tr=0 ts=6b1115cc cx=c_pps
+ a=LPqnct3xGwQwGN9n+XDEZg==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
  a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=taLDd7a_hP9WKsMzeGRc:22 a=sozttTNsAAAA:8 a=5CZ3VDJD86PAUp9Iq-IA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX+ZVQe3XmtF/a
- S9C6NdPSJmFiwd6YpH6IO1K0fJUQB5lCVo7jDrSgdhAinrEYX7v8YwApiRMpTYJu7cbJ2OwY9Xe
- dCaL0/FyQKdLKIPRk2m+TXxUhYe5Jik=
-X-Proofpoint-ORIG-GUID: 2wnrkuCNSSLyVN_Ovj70AgHZmLl8z8nq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX7i3/5owK2jsS
- SQZH1/LGDRSMku+cq4Bztwt44KCr5oC2oDNTI53dDBqXPeFZMwyXwruO25Gl5eL7SdLzo4la9Wi
- Hn3qno02tBMH9zG5S5b5OwLsTaByuPF+dNWYiWU0/nZpSU2jzfCnVDnKjB9X18XuaQHXsbPxWKV
- I73Hq4tN0BiofnhOQ/ynTV5SKghFmNIhjkoRrLLG7ItuwdCqA3rfibNwRkBaw5SKXJF2EIne4Qx
- hRwdSxGTAPutkMHeekjRqc+3QR0TFlZph8fbwT2Kep4pfCOssScMjr6BNJlK7phM9jXHeHY5TSN
- C8QPVI7p04GY6+zK0W6vwcDlxPqaXdrNRTPncxJOvDuQ7kc91pMfiz7dgj1Bqmun3DfpSZu/UmS
- nWIxdFFMAL+Tb/Zy2Ij2dT/WlNiQDr9EjUJteu6UJSbIWA7oUdbOzMSGz+6+7lLXdWnn/P1APKb
- 5olnCvsIvaru1f+XOhg==
+ a=fPAWb5peG099m5CrUpKH:22 a=sozttTNsAAAA:8 a=pERqkTfqJvC7dXimQQsA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfXwDIlpTVyOmSB
+ ODWYVdMR8Lv8Z09Ind4/Tgy+9bFwZu0DHr6Ti4OxeedY95eb044ak9jJzMX9RrBCjctSvP9hWSU
+ tTw7P0+lJN0AH7t45XjAuhWyl39zALA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX+H1sKHp5nyeA
+ tsC9VOV4e6IenSpr47cyldDbyZJo84Dn0j1I05XG6TV1qXGznTnsYyGRtqAqGRUSxsPzSlVJbha
+ xApQ1uuTiwId893v2CR8xYYxIYIq1XIftTprbm4OiMc5fFzQTQ8Ks81bpbrlNvXJm4ORnFZ5rQh
+ cE/Fb7DatGOD9pHlLf3sRvPPsNfelvHymI5lPG7G66Wlae3OYFmLycPjY5ISc8mNU+UYNkmr/aa
+ de8fAUDQS/BV3bfm8ElIz4Nu5Q3Ppb+PPI35KlTukW+six5C+K4oqVLqhqFSJwyPk63APiQnKFM
+ JweUZcV4vt0+iBMgTqefF9iyWMDxFOY0vSQugxoa4oSztVoiUYfwr/5frB0FkuWWoOKoFSag/vf
+ OxOPU2mY+lSdFjDhRfoYjIDh5nrSwW9QvLc0TaWoaNAIHJXN1wzoHEnPaZnas+zCagM7CajA3aC
+ FBlwfERCviMZkRzJRvA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 bulkscore=0 malwarescore=0 spamscore=0 suspectscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030028
+ lowpriorityscore=0 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
+ impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030028
 
 From: Michael Nemanov <michael.nemanov@ti.com>
 
-Unlike in wlcore, events are queued on linked list
-(cc->event_list) and are handled outside the IRQ
-context. This will be more clear when looking at main.c
+High-level init code for new vifs
 
 Signed-off-by: Michael Nemanov <michael.nemanov@ti.com>
 Signed-off-by: Ramesh Ramalingam <r-ramalingam@ti.com>
 ---
- drivers/net/wireless/ti/cc33xx/event.c | 313 +++++++++++++++++++++++++
- drivers/net/wireless/ti/cc33xx/event.h |  62 +++++
- 2 files changed, 375 insertions(+)
- create mode 100644 drivers/net/wireless/ti/cc33xx/event.c
- create mode 100644 drivers/net/wireless/ti/cc33xx/event.h
+ drivers/net/wireless/ti/cc33xx/init.c | 225 ++++++++++++++++++++++++++
+ drivers/net/wireless/ti/cc33xx/init.h |  15 ++
+ 2 files changed, 240 insertions(+)
+ create mode 100644 drivers/net/wireless/ti/cc33xx/init.c
+ create mode 100644 drivers/net/wireless/ti/cc33xx/init.h
 
-diff --git a/drivers/net/wireless/ti/cc33xx/event.c b/drivers/net/wireless/ti/cc33xx/event.c
+diff --git a/drivers/net/wireless/ti/cc33xx/init.c b/drivers/net/wireless/ti/cc33xx/init.c
 new file mode 100644
-index 000000000000..04653a727a2a
+index 000000000000..b0d3f927ebe8
 --- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/event.c
-@@ -0,0 +1,313 @@
++++ b/drivers/net/wireless/ti/cc33xx/init.c
+@@ -0,0 +1,225 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
 + */
 +
++#include <linux/firmware.h>
 +#include "acx.h"
++#include "cmd.h"
++#include "conf.h"
 +#include "event.h"
-+#include "ps.h"
-+#include "io.h"
-+#include "scan.h"
++#include "tx.h"
++#include "init.h"
 +
-+struct cc33xx_event_mailbox {
-+	__le32 events_vector;
-+
-+	u8 number_of_scan_results;
-+	u8 number_of_sched_scan_results;
-+
-+	__le16 channel_switch_role_id_bitmap;
-+
-+	s8 rssi_snr_trigger_metric[NUM_OF_RSSI_SNR_TRIGGERS];
-+
-+	/* bitmap of removed links */
-+	__le32 hlid_removed_bitmap;
-+
-+	/* rx ba constraint */
-+	__le16 rx_ba_role_id_bitmap; /* 0xfff means any role. */
-+	__le16 rx_ba_allowed_bitmap;
-+
-+	/* bitmap of roc completed (by role id) */
-+	__le16 roc_completed_bitmap;
-+
-+	/* bitmap of stations (by role id) with bss loss */
-+	__le16 bss_loss_bitmap;
-+
-+	/* bitmap of stations (by HLID) which exceeded max tx retries */
-+	__le16 tx_retry_exceeded_bitmap;
-+
-+	/* time sync high msb*/
-+	__le16 time_sync_tsf_high_msb;
-+
-+	/* bitmap of inactive stations (by HLID) */
-+	__le16 inactive_sta_bitmap;
-+
-+	/* time sync high lsb*/
-+	__le16 time_sync_tsf_high_lsb;
-+
-+	/* rx BA win size indicated by RX_BA_WIN_SIZE_CHANGE_EVENT_ID */
-+	u8 rx_ba_role_id;
-+	u8 rx_ba_link_id;
-+	u8 rx_ba_win_size;
-+	u8 padding;
-+
-+	/* smart config */
-+	u8 sc_ssid_len;
-+	u8 sc_pwd_len;
-+	u8 sc_token_len;
-+	u8 padding1;
-+	u8 sc_ssid[32];
-+	u8 sc_pwd[64];
-+	u8 sc_token[32];
-+
-+	/* smart config sync channel */
-+	u8 sc_sync_channel;
-+	u8 sc_sync_band;
-+
-+	/* time sync low msb*/
-+	__le16 time_sync_tsf_low_msb;
-+
-+	/* radar detect */
-+	u8 radar_channel;
-+	u8 radar_type;
-+
-+	/* time sync low lsb*/
-+	__le16 time_sync_tsf_low_lsb;
-+
-+	u8 ble_event[260];
-+
-+} __packed;
-+
-+struct event_node {
-+	struct llist_node node;
-+	struct cc33xx_event_mailbox event_data;
-+};
-+
-+void deffer_event(struct cc33xx *cc,
-+		  const void *event_payload, size_t event_length)
++static int cc33xx_init_phy_vif_config(struct cc33xx *cc,
++				      struct cc33xx_vif *wlvif)
 +{
-+	struct event_node *event_node;
++	int ret;
 +
-+	if (WARN_ON(event_length != sizeof(event_node->event_data)))
-+		return;
++	ret = cc33xx_acx_slot(cc, wlvif, DEFAULT_SLOT_TIME);
++	if (ret < 0)
++		return ret;
 +
-+	event_node = kzalloc_obj(*event_node);
-+	if (WARN_ON(!event_node))
-+		return;
-+
-+	memcpy(&event_node->event_data,
-+	       event_payload, sizeof(event_node->event_data));
-+
-+	llist_add(&event_node->node, &cc->event_list);
-+	queue_work(cc->freezable_wq, &cc->irq_deferred_work);
++	return 0;
 +}
 +
-+static inline struct llist_node *get_event_list(struct cc33xx *cc)
++static int cc33xx_init_sta_beacon_filter(struct cc33xx *cc,
++					 struct cc33xx_vif *wlvif)
 +{
-+	struct llist_node *node;
++	int ret;
 +
-+	node = llist_del_all(&cc->event_list);
-+	if (!node)
-+		return NULL;
++	ret = cc33xx_acx_beacon_filter_table(cc, wlvif);
++	if (ret < 0)
++		return ret;
 +
-+	return llist_reverse_order(node);
++	/* disable beacon filtering until we get the first beacon */
++	ret = cc33xx_acx_beacon_filter_opt(cc, wlvif, false);
++	if (ret < 0)
++		return ret;
++
++	return 0;
 +}
 +
-+void flush_deferred_event_list(struct cc33xx *cc)
++static int cc33xx_ap_init_templates(struct cc33xx *cc,
++				    struct ieee80211_vif *vif)
 +{
-+	struct event_node *event_node, *tmp;
-+	struct llist_node *event_list;
++	struct cc33xx_vif *wlvif = cc33xx_vif_to_data(vif);
++	int ret;
 +
-+	event_list = get_event_list(cc);
-+	llist_for_each_entry_safe(event_node, tmp, event_list, node) {
-+		kfree(event_node);
-+	}
-+}
-+
-+static void cc33xx_event_sched_scan_completed(struct cc33xx *cc)
-+{
-+	wiphy_lock(cc->hw->wiphy);
-+	if (cc->sched_vif) {
-+		ieee80211_sched_scan_stopped(cc->hw);
-+		cc->sched_vif = NULL;
-+	}
-+	wiphy_unlock(cc->hw->wiphy);
-+}
-+
-+static void cc33xx_event_channel_switch(struct cc33xx *cc,
-+					unsigned long roles_bitmap,
-+				 bool success)
-+{
-+	struct cc33xx_vif *wlvif;
-+	struct ieee80211_vif *vif;
-+
-+	wiphy_lock(cc->hw->wiphy);
-+	cc33xx_for_each_wlvif(cc, wlvif) {
-+		if (wlvif->role_id == CC33XX_INVALID_ROLE_ID ||
-+		    !test_bit(wlvif->role_id, &roles_bitmap))
-+			continue;
-+
-+		if (!test_and_clear_bit(WLVIF_FLAG_CS_PROGRESS,
-+					&wlvif->flags))
-+			continue;
-+
-+		vif = cc33xx_wlvif_to_vif(wlvif);
-+
-+		if (wlvif->bss_type == BSS_TYPE_STA_BSS) {
-+			ieee80211_chswitch_done(vif, success, 0);
-+			wiphy_delayed_work_cancel(cc->hw->wiphy,
-+						  &wlvif->channel_switch_work);
-+		} else {
-+			set_bit(WLVIF_FLAG_BEACON_DISABLED, &wlvif->flags);
-+			ieee80211_csa_finish(vif, 0);
-+		}
-+	}
-+	wiphy_unlock(cc->hw->wiphy);
-+}
-+
-+static void cc33xx_disconnect_sta(struct cc33xx *cc, unsigned long sta_bitmap)
-+{
-+	u32 num_packets = cc->conf.host_conf.tx.max_tx_retries;
-+	struct cc33xx_vif *wlvif;
-+	struct ieee80211_vif *vif;
-+	struct ieee80211_sta *sta;
-+	const u8 *addr;
-+	int h;
-+
-+	wiphy_lock(cc->hw->wiphy);
-+	for_each_set_bit(h, &sta_bitmap, CC33XX_MAX_LINKS) {
-+		bool found = false;
-+		/* find the ap vif connected to this sta */
-+		cc33xx_for_each_wlvif_ap(cc, wlvif) {
-+			if (!test_bit(h, wlvif->ap.sta_hlid_map))
-+				continue;
-+			found = true;
-+			break;
-+		}
-+		if (!found)
-+			continue;
-+
-+		vif = cc33xx_wlvif_to_vif(wlvif);
-+		addr = cc->links[h].addr;
-+
-+		rcu_read_lock();
-+		sta = ieee80211_find_sta(vif, addr);
-+		if (sta)
-+			ieee80211_report_low_ack(sta, num_packets);
-+
-+		rcu_read_unlock();
-+	}
-+	wiphy_unlock(cc->hw->wiphy);
-+}
-+
-+static void cc33xx_event_max_tx_failure(struct cc33xx *cc,
-+					unsigned long sta_bitmap)
-+{
-+	cc33xx_disconnect_sta(cc, sta_bitmap);
-+}
-+
-+static void cc33xx_event_roc_complete(struct cc33xx *cc)
-+{
-+	wiphy_lock(cc->hw->wiphy);
-+	if (cc->roc_vif)
-+		ieee80211_ready_on_channel(cc->hw);
-+	wiphy_unlock(cc->hw->wiphy);
-+}
-+
-+static void cc33xx_event_peer_remove_complete(struct cc33xx *cc)
-+{
-+	complete(&cc->peer_remove_complete);
-+}
-+
-+static void cc33xx_event_beacon_loss(struct cc33xx *cc,
-+				     unsigned long roles_bitmap)
-+{
-+	/* We are HW_MONITOR device. On beacon loss - queue
-+	 * connection loss work. Cancel it on REGAINED event.
++	/* when operating as AP we want to receive external beacons for
++	 * configuring ERP protection.
 +	 */
-+	struct cc33xx_vif *wlvif;
-+	struct ieee80211_vif *vif;
-+	int delay = cc->conf.host_conf.conn.synch_fail_thold;
++	ret = cc33xx_acx_beacon_filter_opt(cc, wlvif, false);
++	if (ret < 0)
++		return ret;
 +
-+	delay *= cc->conf.host_conf.conn.bss_lose_timeout;
-+
-+	wiphy_lock(cc->hw->wiphy);
-+	cc33xx_for_each_wlvif_sta(cc, wlvif) {
-+		if (wlvif->role_id == CC33XX_INVALID_ROLE_ID ||
-+		    !test_bit(wlvif->role_id, &roles_bitmap))
-+			continue;
-+
-+		vif = cc33xx_wlvif_to_vif(wlvif);
-+
-+		/* don't attempt roaming in case of p2p */
-+		if (wlvif->p2p) {
-+			ieee80211_connection_loss(vif);
-+			continue;
-+		}
-+
-+		/* if the work is already queued, it should take place.
-+		 * We don't want to delay the connection loss
-+		 * indication any more.
-+		 */
-+		wiphy_delayed_work_queue(cc->hw->wiphy,
-+					 &wlvif->connection_loss_work,
-+					 msecs_to_jiffies(delay));
-+
-+		ieee80211_cqm_beacon_loss_notify(vif, GFP_KERNEL);
-+	}
-+	wiphy_unlock(cc->hw->wiphy);
++	return 0;
 +}
 +
-+/* Caller must not hold cc->mutex lock */
-+void process_deferred_events(struct cc33xx *cc)
++static void cc33xx_set_ba_policies(struct cc33xx_vif *wlvif)
 +{
-+	struct event_node *event_node, *tmp;
-+	struct llist_node *event_list;
-+	u32 vector;
++	/* Reset the BA RX indicators */
++	wlvif->ba_allowed = true;
 +
-+	event_list = get_event_list(cc);
-+
-+	llist_for_each_entry_safe(event_node, tmp, event_list, node) {
-+		struct cc33xx_event_mailbox *event_data;
-+
-+		event_data = &event_node->event_data;
-+
-+		vector = le32_to_cpu(event_node->event_data.events_vector);
-+
-+		if (vector & SCAN_COMPLETE_EVENT_ID)
-+			cc33xx_scan_completed(cc);
-+
-+		if (vector & PERIODIC_SCAN_COMPLETE_EVENT_ID)
-+			cc33xx_event_sched_scan_completed(cc);
-+
-+		if (vector & BSS_LOSS_EVENT_ID) {
-+			u16 bss_loss_bitmap = le16_to_cpu(event_data->bss_loss_bitmap);
-+
-+			cc33xx_event_beacon_loss(cc, bss_loss_bitmap);
-+		}
-+
-+		if (vector & MAX_TX_FAILURE_EVENT_ID) {
-+			u16 tx_retry_exceeded_bitmap =
-+				le16_to_cpu(event_data->tx_retry_exceeded_bitmap);
-+
-+			cc33xx_event_max_tx_failure(cc, tx_retry_exceeded_bitmap);
-+		}
-+
-+		if (vector & PERIODIC_SCAN_REPORT_EVENT_ID)
-+			cc33xx_scan_sched_scan_results(cc);
-+
-+		if (vector & CHANNEL_SWITCH_COMPLETE_EVENT_ID) {
-+			u16 channel_switch_role_id_bitmap =
-+				le16_to_cpu(event_data->channel_switch_role_id_bitmap);
-+
-+			cc33xx_event_channel_switch(cc, channel_switch_role_id_bitmap, true);
-+		}
-+
-+		if (vector & REMAIN_ON_CHANNEL_COMPLETE_EVENT_ID)
-+			cc33xx_event_roc_complete(cc);
-+
-+		if (vector & PEER_REMOVE_COMPLETE_EVENT_ID)
-+			cc33xx_event_peer_remove_complete(cc);
-+
-+		kfree(event_node);
-+	}
++	/* BA is supported in STA/AP modes */
++	wlvif->ba_support = (wlvif->bss_type == BSS_TYPE_AP_BSS ||
++				wlvif->bss_type == BSS_TYPE_STA_BSS);
 +}
-diff --git a/drivers/net/wireless/ti/cc33xx/event.h b/drivers/net/wireless/ti/cc33xx/event.h
++
++/* vif-specific initialization */
++static int cc33xx_init_sta_role(struct cc33xx *cc, struct cc33xx_vif *wlvif)
++{
++	int ret = cc33xx_acx_group_address_tbl(cc, true, NULL, 0);
++
++	if (ret < 0)
++		return ret;
++
++	/* Beacon filtering */
++	ret = cc33xx_init_sta_beacon_filter(cc, wlvif);
++	if (ret < 0)
++		return ret;
++
++	return 0;
++}
++
++/* vif-specific initialization */
++static int cc33xx_init_ap_role(struct cc33xx *cc, struct cc33xx_vif *wlvif)
++{
++	int ret;
++
++	/* initialize Tx power */
++	ret = cc33xx_acx_tx_power(cc, wlvif, wlvif->power_level);
++	if (ret < 0)
++		return ret;
++
++	return 0;
++}
++
++int cc33xx_init_vif_specific(struct cc33xx *cc, struct ieee80211_vif *vif)
++{
++	struct cc33xx_vif *wlvif = cc33xx_vif_to_data(vif);
++	struct conf_tx_settings *tx_settings = &cc->conf.host_conf.tx;
++	struct conf_tx_ac_category *conf_ac = &tx_settings->ac_conf0;
++	bool is_ap = (wlvif->bss_type == BSS_TYPE_AP_BSS);
++	u8 ps_scheme = cc->conf.mac.ps_scheme;
++	int ret, i;
++
++	/* consider all existing roles before configuring psm. */
++
++	if (cc->ap_count == 0 && is_ap) { /* first AP */
++		ret = cc33xx_acx_sleep_auth(cc, CC33XX_PSM_ELP);
++		if (ret < 0)
++			return ret;
++
++		/* unmask ap events */
++		cc->event_mask |= cc->ap_event_mask;
++
++	/* first STA, no APs */
++	} else if (cc->sta_count == 0 && cc->ap_count == 0 && !is_ap) {
++		u8 sta_auth = cc->conf.host_conf.conn.sta_sleep_auth;
++		/* Configure for power according to debugfs */
++		if (sta_auth != CC33XX_PSM_ILLEGAL)
++			ret = cc33xx_acx_sleep_auth(cc, sta_auth);
++		/* Configure for ELP power saving */
++		else
++			ret = cc33xx_acx_sleep_auth(cc, CC33XX_PSM_ELP);
++
++		if (ret < 0)
++			return ret;
++	}
++
++	/* Mode specific init */
++	if (is_ap) {
++		ret = cc33xx_init_ap_role(cc, wlvif);
++		if (ret < 0)
++			return ret;
++	} else {
++		ret = cc33xx_init_sta_role(cc, wlvif);
++		if (ret < 0)
++			return ret;
++	}
++
++	cc33xx_init_phy_vif_config(cc, wlvif);
++
++	/* Default TID/AC configuration */
++	if (WARN_ON(tx_settings->ac_conf_count != tx_settings->tid_conf_count) ||
++	    WARN_ON(tx_settings->ac_conf_count != CONF_TX_MAX_AC_COUNT))
++		return -EINVAL;
++
++	for (i = 0; i < tx_settings->tid_conf_count; i++) {
++		/* If no ps poll is used, send legacy ps scheme in cmd */
++		if (ps_scheme == PS_SCHEME_NOPSPOLL)
++			ps_scheme = PS_SCHEME_LEGACY;
++
++		ret = cc33xx_tx_param_cfg(cc, wlvif, conf_ac->ac,
++					  conf_ac->cw_min, conf_ac->cw_max,
++					  conf_ac->aifsn, conf_ac->tx_op_limit,
++					  false, ps_scheme, conf_ac->is_mu_edca,
++					  conf_ac->mu_edca_aifs,
++					  conf_ac->mu_edca_ecw_min_max,
++					  conf_ac->mu_edca_timer);
++
++		if (ret < 0)
++			return ret;
++
++		conf_ac++;
++	}
++
++	/* Mode specific init - post mem init */
++	if (is_ap)
++		ret = cc33xx_ap_init_templates(cc, vif);
++
++	if (ret < 0)
++		return ret;
++
++	/* Configure BA sessions policies */
++	cc33xx_set_ba_policies(wlvif);
++
++	return 0;
++}
++
++int cc33xx_hw_init(struct cc33xx *cc)
++{
++	int ret;
++
++	cc->last_fw_rls_idx = 0;
++	cc->partial_rx.status = CURR_RX_START;
++
++	ret = cc33xx_acx_init_mem_config(cc);
++
++	return ret;
++}
++
++int cc33xx_download_ini_params_and_wait(struct cc33xx *cc)
++{
++	struct cc33xx_cmd_ini_params_download *cmd __free(kfree) = NULL;
++	size_t command_size = ALIGN((sizeof(*cmd) + sizeof(cc->conf)), 4);
++	int ret;
++
++	cc33xx_debug(cc->dev, DEBUG_ACX,
++		     "Downloading INI configurations to FW, payload Length: %zu\n",
++		     sizeof(cc->conf));
++
++	cmd = kzalloc(command_size, GFP_KERNEL);
++	if (!cmd)
++		return -ENOMEM;
++
++	cc33xx_set_max_buffer_size(cc, INI_MAX_BUFFER_SIZE);
++
++	cmd->length = cpu_to_le32(sizeof(cc->conf));
++
++	/* copy INI file params payload */
++	memcpy((cmd->payload), &cc->conf, sizeof(cc->conf));
++
++	ret = cc33xx_cmd_send(cc, CMD_DOWNLOAD_INI_PARAMS,
++			      cmd, command_size, 0);
++	if (ret < 0) {
++		dev_warn(cc->dev, "download INI params to FW command sending failed: %d\n",
++			 ret);
++	} else {
++		cc33xx_debug(cc->dev, DEBUG_BOOT, "INI Params downloaded successfully\n");
++	}
++
++	cc33xx_set_max_buffer_size(cc, CMD_MAX_BUFFER_SIZE);
++	return ret;
++}
+diff --git a/drivers/net/wireless/ti/cc33xx/init.h b/drivers/net/wireless/ti/cc33xx/init.h
 new file mode 100644
-index 000000000000..21cde2f96be9
+index 000000000000..5f5daebab138
 --- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/event.h
-@@ -0,0 +1,62 @@
++++ b/drivers/net/wireless/ti/cc33xx/init.h
+@@ -0,0 +1,15 @@
 +/* SPDX-License-Identifier: GPL-2.0-only
 + *
 + * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
 + */
 +
-+#ifndef __EVENT_H__
-+#define __EVENT_H__
++#ifndef __INIT_H__
++#define __INIT_H__
 +
-+/* Mbox events
-+ *
-+ * The event mechanism is based on a pair of event buffers (buffers A and
-+ * B) at fixed locations in the target's memory. The host processes one
-+ * buffer while the other buffer continues to collect events. If the host
-+ * is not processing events, an interrupt is issued to signal that a buffer
-+ * is ready. Once the host is done with processing events from one buffer,
-+ * it signals the target (with an ACK interrupt) that the event buffer is
-+ * free.
-+ */
++#include "cc33xx.h"
 +
-+enum {
-+	RSSI_SNR_TRIGGER_0_EVENT_ID              = BIT(0),
-+	RSSI_SNR_TRIGGER_1_EVENT_ID              = BIT(1),
-+	RSSI_SNR_TRIGGER_2_EVENT_ID              = BIT(2),
-+	RSSI_SNR_TRIGGER_3_EVENT_ID              = BIT(3),
-+	RSSI_SNR_TRIGGER_4_EVENT_ID              = BIT(4),
-+	RSSI_SNR_TRIGGER_5_EVENT_ID              = BIT(5),
-+	RSSI_SNR_TRIGGER_6_EVENT_ID              = BIT(6),
-+	RSSI_SNR_TRIGGER_7_EVENT_ID              = BIT(7),
++int cc33xx_hw_init(struct cc33xx *cc);
++int cc33xx_download_ini_params_and_wait(struct cc33xx *cc);
++int cc33xx_init_vif_specific(struct cc33xx *cc, struct ieee80211_vif *vif);
 +
-+	EVENT_MBOX_ALL_EVENT_ID			 = 0x7fffffff,
-+};
-+
-+enum {
-+	SCAN_COMPLETE_EVENT_ID                   = BIT(8),
-+	RADAR_DETECTED_EVENT_ID                  = BIT(9),
-+	CHANNEL_SWITCH_COMPLETE_EVENT_ID         = BIT(10),
-+	BSS_LOSS_EVENT_ID                        = BIT(11),
-+	MAX_TX_FAILURE_EVENT_ID                  = BIT(12),
-+	DUMMY_PACKET_EVENT_ID                    = BIT(13),
-+	INACTIVE_STA_EVENT_ID                    = BIT(14),
-+	PEER_REMOVE_COMPLETE_EVENT_ID            = BIT(15),
-+	PERIODIC_SCAN_COMPLETE_EVENT_ID          = BIT(16),
-+	BA_SESSION_RX_CONSTRAINT_EVENT_ID        = BIT(17),
-+	REMAIN_ON_CHANNEL_COMPLETE_EVENT_ID      = BIT(18),
-+	DFS_CHANNELS_CONFIG_COMPLETE_EVENT       = BIT(19),
-+	PERIODIC_SCAN_REPORT_EVENT_ID            = BIT(20),
-+	RX_BA_WIN_SIZE_CHANGE_EVENT_ID           = BIT(21),
-+	SMART_CONFIG_SYNC_EVENT_ID               = BIT(22),
-+	SMART_CONFIG_DECODE_EVENT_ID             = BIT(23),
-+	TIME_SYNC_EVENT_ID                       = BIT(24),
-+	FW_LOGGER_INDICATION                     = BIT(25),
-+};
-+
-+#define NUM_OF_RSSI_SNR_TRIGGERS 8
-+
-+struct cc33xx;
-+
-+void deffer_event(struct cc33xx *cc, const void *event_payload, size_t event_length);
-+void process_deferred_events(struct cc33xx *cc);
-+void flush_deferred_event_list(struct cc33xx *cc);
-+
-+#endif /* __EVENT_H__ */
++#endif /* __INIT_H__ */
 -- 
 2.34.1
 
