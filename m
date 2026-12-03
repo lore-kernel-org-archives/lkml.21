@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299079;
-	b=nW+YbLnMPdywXMl0VzkWGlqlJvQPGqTyd0gFs8sWsuJlw7gx/OZzwKOktc5BoPoZw3qz
-	 eJdmB8n0R1Z94t84kATy7IXXbIEwcWPDuMhqGaL5T26N7nEqYR7c/5yyne/FjAmtyLfUl
-	 /UJYarioG3vTD8XQGa38jbGVp4BHkAVepUbaPb14bowyn431JGrlPvu04oN9eW12yUliJ
-	 YJmGEsZQwB7dbmy7q6fucyGyrwyhBmWN55ijzRHBRs0OCAte/r/O/Gm7UxN3ff24teaGT
-	 kpWSxUMpmprWrIFrXwH2wwCSK02jTu55sZqLqH9zpmF2aLymx1cZNIYpz94yU/ux5PQ==
+	t=1796299078;
+	b=CCsjcf6ow4JQ7K+XqwDZ9uMiPyvcpPTpOUp1YN0Nn6KdOjuD6Wpqo9ChFM2Nf86Ya0LS
+	 htp8i3zwnruZo3amAImRF7haoZbORjNZSv0uoXPtmNl4hFWCG2ifmzQSyRmwfYwnpZc5j
+	 znwdvpoQks9LLYnq0Ccv7WQwnCkXoHCy8CivQBQDsqDXUNsd9AXwV7yCVTT+OfCO5m7Ww
+	 ndROrwoxNho7a+k4Oyd5wdQE6/osL6tfJZYbOToOOhK8c3s8T/EsUGFwyb+qbJ/e51o3P
+	 8v4f/bkU0n/3lU1yFvCUuW/L04acQmEtwNCxam0WJy24fp5NCTscZIP6690BuktyGtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299079;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1EIg9qEb21xCVGENjyRpk7mrH+0QU3/ZeYvWR8MpBj4=;
-	b=ija9nnxMc+vqP2O/NYM1ot7e2wuuZF26wQCeUfZ//ZwEIrX9l16/Ou1QU3/qgips8Sxb
-	 LVcKEzxDMDvUFS59/hT8xRVNTuTQxKcot/z60nzIDB9fg2J6+yA2mTrQlE0c71xi57odJ
-	 vImutxG0chKaRE8UDhLA2M16mlGcgCsOrREIeVVkrGuge3AzYI2YZd2sbrusMhGoiMv5y
-	 IB5tIUS6bnUStiyHm+WZ9S30lrITJM+8s4Md0AYFCJaXvcwylGWUg6KuK7xeMTc5VsWpR
-	 KJwwhKvI9Zm3gi8rh/2xnenIsiDl6+t9plwz09IjuEnLZIQxo+ZSUS2/CjnUP1KM66Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299078;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
+	b=Ti0COpd9d6v2/uHCFdZ/QTrfM+zvNmGh34HOObWMJeca/fYUDf/rFrapLPw3oLbXZF3N
+	 /yZEMVrr7MgdZ9F5LBjK2sgpZI51ar/6Zmdy2uYRTqqqeqheEdt+SxFAjZAR+/Mvxq944
+	 ToDVAi96LhAwQ8wgv3PYJo+NqF/S4mGxvSa7eJT7BJZJIAH4GxtO8ks+acdELCw79Vneo
+	 Hvs/lmobjuTnkZhv9F5TydCLNoCzcfAWnQt1RqY6fs1stWDGrLsgEOF1IpHUtAtERl8/0
+	 CBOeBcau1bjcIlz9J43OccdhK2i9pjxULOAJJS2hmvTfYXhXZrK4Cs6AkxkJTQfk48A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsAJNB+1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sqM3syOg;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F7E606A680;
-	Thu,  3 Dec 2026 11:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3E6606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A3E6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsAJNB+1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D821F00898;
-	Thu,  3 Dec 2026 11:57:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299079;
-	bh=1EIg9qEb21xCVGENjyRpk7mrH+0QU3/ZeYvWR8MpBj4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dsAJNB+1pocdmBeWx5od6mKmz8q+wZ+zBFmSSItDHWy7rZc7jyrl6RxDBh/BvoY00
-	 JivRRgaNugAHHxoic4CqLwcF6qcyffKKa/ORxIxNmRhJ187HJI3xnQOhPknZyHj4tK
-	 BChwMuASstV3yT9R7kedDzkzX+o6GnzzIBwcIycPtL9Y72PsRCn2qaIblt2CcOiWEd
-	 dzsqoxMrFCe3YAETeTesGI6iM/mD5a2xeK13L1MeGdZdDnRSPwkne3SL97JT/03AS6
-	 1E0uagcTX3jHBXkqBb1v++fe0WAmjYj2K//e0AgFmDldRrJoMAcDP3raaDYQaXVS1d
-	 Q2I/y9XuQ7pbg==
-Message-ID: <68ea31b0-ca4c-4504-8fc7-99261446f7fe@kernel.org>
-Date: Thu, 3 Dec 2026 12:57:47 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sqM3syOg
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so646937a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:57:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796299078; x=1796903878; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
+        b=sqM3syOgyEH4Rp5eBK7POrWQVcwNhLMbJOe0hqqlYd0r/uK8HFiiokLS5D03D+Dart
+         duJRg+IF9JCOiXmGOOY6T7J/364NzkkVMN6UrH0OIYHWxXCz7kaKWlA0sIKQZW6CelS2
+         GHzdB971eZkyNxLl6lgdi9k0AyCJJHtxOsQFQrvsc0yRIRnWcZIAlI0o6WfZSD+25pWr
+         r3fkMFRGpZVfZog8vrZ8QIHfQX+MSpDxVcGYuswpB8aZp9zuM8ypAG6eQNKPoONJUph7
+         kq4swCgWzK3KqT4als+aGYQVeHYJn9MxkRVACDA83rq+lieWB8kORvigzcl+0f5ENF2O
+         6nHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796299078; x=1796903878;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
+        b=OKBEgJu+a+QCrVpj+WpJJl9AlMYWhTYrNfTnfzq9KJ3/IZzRycPHKDF3NCIBmZb1qe
+         y6RklxtxV5A49O6x8wW3EDIwoQvugGU0SjiSObJNs9f8paVD1WStcvCs+89avuCfz8Dn
+         hBIFXp+5pgbuwqsmaPvqkLVCfEB+ns9kV85aCsPJ4Qa/qiW9a+u7PUJbukk1hM7Gl9Zb
+         lKeQ+E4ILV4NwLRM4oh3RlOGKH4AVhM49L3DsdEgezsS/cO8Dq48WskHjDVoyshcjb3w
+         QEs3PXjq5fpN13WsJsGck78oaumDeAclsVjDEY6HgMjY0JcYeptZV4MCCioZNPvdOmBX
+         jeng==
+X-Forwarded-Encrypted: i=1; AL+hErFJQb3PRhGDym+2CdjRHbJ0HFqqq3G4zbw925LNa+mBLLwioTMGSTFDci7owBYD3hI+5aFVe4HHn7+4eOc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CWPnl/8/vn99IiwdkOsEvCaVPDPtxznFXS85957exc52ozNPm
+	JV96kQKlPKERDtmX/zxGbdOUCX8p4GkWsWjjGQvs0PppSGkPDvBgeG2E
+X-Gm-Gg: AZFdTZcITJQiinqdW9KQ52SWyxK+Tc1Aokk7El/2/XdOBPq/+f7UaqnW9LF2tkN8CZ+
+	onyMnCIp84xErWUW6Bz8EBSMKEw/SIe67NX69fCzrw4saRA4s1jK20Picuv5lRe6lEM2GSZYSc7
+	uVs8d3dggxOLTPTaZwfhrdU1nERR6nzN0dM6mMWFenLQbi2O4rHxseeTuzK3+nWBdxNrSKwO/4A
+	2I3B5hnhCt+gFyBuMnpIkJcU7enJLLOxujKUUDXM01rfaVuJDOanwt0hpD1jQUnsZeoyz3cMixe
+	Qx12n90+SK/xwQl24UDnT/wi5AuAckKWpBFyC/Vf4smMRiO6p7RM+i/9+8fuSpfarnqqFSem8K1
+	8OkBLRasBSrAD4v5iyqJpXLTGXoTzkKJde3t4w7vNmZxbxdFxuP1d7YIDeRYF+isULesk9KuiQ8
+	PTEbZKKw5B7ShKUfEBoBMaYYUH318sUW93HGF6SS8Km5KqlAeH9sH56PTlNKDRZNAtPNn3THupy
+	TT4hzrB+djjxJLodqGN2+u9yHdIq8BN7SyewvunEtfbbXR6ZjiO5210TOKIKT28zmPFAtd6tyPP
+	7FxvgkHoN/Fg5ghkW841veQWm+krd5RULtR6Mmzu9EagtB6rVqNK3lS25yPLkyfxh5Xey1QOG2O
+	BzwJmwbIbnnZPzzfsfqPv6p8H
+X-Received: by 2002:a17:90a:da8e:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b5cb75e82bmr1154778a91.35.1796299077711;
+        Thu, 03 Dec 2026 03:57:57 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7c6513sm33668607a91.4.2026.12.03.03.57.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:57:57 -0800 (PST)
+From: Poil Zero <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Yingjie Wang <x-professor@outlook.com>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rnull: reject device size overflow
+Date: Thu,  3 Dec 2026 19:57:42 +0800
+Message-ID: <20261203115742.384873-1-poilandgginchi@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,240 +99,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
- the anon page offset
-To: YinFengwei <fengwei_yin@linux.alibaba.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
- Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
- <axDUQrXHSCHASqta@U-V2QX163P-2032.local>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axDUQrXHSCHASqta@U-V2QX163P-2032.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 03:30, YinFengwei wrote:
-> On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
->> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
->> first PFN of the range in CoW mappings, such that __vm_normal_page() can
->> reliably identify CoW'ed anon folios without arch support for pte_special.
->>
->> However, vm_pgoff is also exposed to user space as the file offset,
->> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
->> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
->> reports PFNs to CAP_SYS_ADMIN.
->>
->> Consequently, such mappings can leak physical addresses to user space. In
->> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
->> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
->> mapping of /sys/fs/selinux/status can leak PFNs that way.
->>
->> We don't want to expose the PFNs of mapped pages to user space.
->>
->> Now that we have the anon page offset per VMA, let's fix it by storing
->> the PFN in there instead. That value is never exported to user space.
->>
->> We already handle the anon page offset properly during VMA splits etc.
->> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
->> which includes any PFNMAP mappings.
->>
->> This has medium urgency. Do not CC stable, as backports would be tricky
->> either way and not worth it.
->>
->> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->>  fs/cramfs/inode.c               |  7 +-----
->>  include/linux/mm.h              | 10 +++++---
->>  mm/memory.c                     | 55 ++++++++++++++++++++---------------------
->>  mm/vma.c                        |  6 ++---
->>  mm/vma.h                        |  3 +--
->>  tools/testing/vma/include/dup.h |  3 ++-
->>  6 files changed, 41 insertions(+), 43 deletions(-)
->>
->> diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
->> index d4cd03f4f60d5..9b05250b2198c 100644
->> --- a/fs/cramfs/inode.c
->> +++ b/fs/cramfs/inode.c
->> @@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct file *file, struct vm_area_struct *vma)
->>  	}
->>  
->>  	if (pages == vma_pages(vma)) {
->> -		/*
->> -		 * The entire vma is mappable. remap_pfn_range() will
->> -		 * make it distinguishable from a non-direct mapping
->> -		 * in /proc/<pid>/maps by substituting the file offset
->> -		 * with the actual physical address.
->> -		 */
->> +		/* The entire vma is mappable. */
->>  		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
->>  				      pages * PAGE_SIZE, vma->vm_page_prot);
->>  	} else {
->> diff --git a/include/linux/mm.h b/include/linux/mm.h
->> index abd427c136409..00abd4d250a99 100644
->> --- a/include/linux/mm.h
->> +++ b/include/linux/mm.h
->> @@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
->>  	 * mapping not embodied in any attribute of the VMA.
->>  	 *
->>  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
->> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
->> +	 * range in the anonymous page offset, which may otherwise cause
->> +	 * spurious merges.
->>  	 */
->>  	if (!vma_flags_is_mm_backed(flags))
->>  		return false;
->> @@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(const struct vm_area_struct *vma)
->>   * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
->>   * page offset within the file.
->>   *
->> - * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
->> - * have their page offset set to the first PFN in the range.
->> + * Edge cases: nommu does not abide by these.
->>   *
->>   * Returns: The page offset of the start of @vma.
->>   */
->> @@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(const struct vm_area_struct *vma)
->>   * This value is used for tracking MAP_PRIVATE file-backed mappings by their
->>   * anonymous page offset.
->>   *
->> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
->> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
->> + * first PFN in the range.
->> + *
->>   * Returns: The anonymous page offset of the start of @vma.
->>   */
->>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
->> diff --git a/mm/memory.c b/mm/memory.c
->> index 90fc7c3951247..82e1ec8e44e74 100644
->> --- a/mm/memory.c
->> +++ b/mm/memory.c
->> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
->>   *
->>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
->>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
->> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
->> - * mapping will always honor the rule
->> + * set, and the anonymous page offset will point to the first PFN mapped: thus
->> + * every special mapping will always honor the rule
->>   *
->> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
->> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
->> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
->>   *
->>   * And for normal mappings this is false.
->>   *
->> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
->>  				if (!pfn_valid(pfn))
->>  					return NULL;
->>  			} else {
->> -				const pgoff_t index = linear_page_index(vma, addr);
->> -
->>  				/* Only CoW'ed anon folios are "normal". */
->> -				if (pfn == index)
->> -					return NULL;
->>  				if (!vma_is_cow_mapping(vma))
->>  					return NULL;
->> +				if (pfn == linear_anon_page_index(vma, addr))
->> +					return NULL;
->>  			}
->>  		}
->>  
->> @@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct mm_struct *mm, pgd_t *pgd,
->>  	return 0;
->>  }
->>  
->> -static int get_remap_pgoff(bool is_cow, unsigned long addr,
->> -		unsigned long end, unsigned long vm_start, unsigned long vm_end,
->> -		unsigned long pfn, pgoff_t *vm_pgoff_p)
->> +static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
->> +		unsigned long vm_start, unsigned long vm_end)
->>  {
->>  	/*
->>  	 * There's a horrible special case to handle copy-on-write
->>  	 * behaviour that some programs depend on. We mark the "original"
->> -	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
->> -	 * See vm_normal_page() for details.
->> +	 * un-COW'ed pages by matching them up with the anonymous page
->> +	 * offset. See vm_normal_page() for details.
->>  	 */
+The configfs size attribute accepts any u64 value in MiB.
+NullBlkDevice::new() converts it to a count of 512-byte sectors with
+capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
+silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
+becomes 2048 sectors. Smaller values can also exceed
+BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
 
-Thanks for the review.
+Reject sizes above BLK_DEV_MAX_SECTORS / SECTORS_PER_MIB in the
+configfs store before updating the saved size. Also use checked_mul()
+and check the resulting sector count in NullBlkDevice::new(),
+returning -EINVAL if either limit is exceeded. Validate capacity before
+allocating the tag set or queue data. This prevents a device from being
+created with a wrapped or clamped capacity.
 
-> I wonder if the comment above shoud be moved just before
-> 	vma_set_anon_pgoff(vma, pfn);
-> in remap_pfn_range_prepare_vma()? As this function doesn't update the
-> anonymous page offset.
+Apply the same overflow and capacity bounds proposed for C null_blk
+in the linked patch by Yingjie Wang.
 
-Ack, I'll move this into the new vma_cow_pfnmap_pfn().
+Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
+Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@outlook.com/
+Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
+---
+Applied with git am --whitespace=error on v7.4-rc5 (fe6ff8d5d675).
+Build-tested drivers/block/rnull/rnull.o on x86_64 with LLVM=1,
+CONFIG_RUST=y and CONFIG_BLK_DEV_RUST_NULL=y. The standalone capacity
+conversion model passes all nine tests, including the block-layer
+limit and u64 overflow boundaries.
 
-Thanks!
+ drivers/block/rnull/configfs.rs |  9 +++++++++
+ drivers/block/rnull/rnull.rs    | 20 +++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs.rs
+index 34ef96fa125f..65bf87f96b1a 100644
+--- a/drivers/block/rnull/configfs.rs
++++ b/drivers/block/rnull/configfs.rs
+@@ -247,6 +247,15 @@ impl configfs::AttributeOperations<3> for DeviceConfig {
+         let text = core::str::from_utf8(page)?.trim();
+         let value = text.parse::<u64>().map_err(|_| EINVAL)?;
+ 
++        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
++        // multiplying by `SECTORS_PER_MIB`. Reject values that would overflow
++        // that conversion, or that exceed the maximum block device capacity,
++        // instead of letting the device be created with a silently truncated
++        // or clamped capacity.
++        if value > super::MAX_CAPACITY_MIB {
++            return Err(EINVAL);
++        }
++
+         guard.capacity_mib = value;
+         Ok(())
+     }
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 13048cea8bb0..6e8b524f7296 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -51,6 +51,15 @@ impl kernel::InPlaceModule for NullBlkModule {
+ 
+ struct NullBlkDevice;
+ 
++/// Number of 512-byte sectors in one MiB.
++const SECTORS_PER_MIB: u64 = 1 << (20 - block::SECTOR_SHIFT);
++
++/// Maximum sector count accepted by the block layer.
++const MAX_SECTORS: u64 = (i64::MAX as u64) >> block::SECTOR_SHIFT;
++
++/// Maximum capacity in MiB that does not exceed `MAX_SECTORS`.
++pub(crate) const MAX_CAPACITY_MIB: u64 = MAX_SECTORS / SECTORS_PER_MIB;
++
+ impl NullBlkDevice {
+     fn new(
+         name: &CStr,
+@@ -59,12 +68,21 @@ impl NullBlkDevice {
+         capacity_mib: u64,
+         irq_mode: IRQMode,
+     ) -> Result<GenDisk<Self>> {
++        // Reject capacities that cannot be represented as a 512-byte sector
++        // count instead of silently truncating the shifted-out bits, and
++        // reject capacities that the block layer would have to clamp to
++        // `BLK_DEV_MAX_SECTORS`.
++        let capacity_sectors = capacity_mib
++            .checked_mul(SECTORS_PER_MIB)
++            .filter(|sectors| *sectors <= MAX_SECTORS)
++            .ok_or(EINVAL)?;
++
+         let tagset = Arc::pin_init(TagSet::new(1, 256, 1), GFP_KERNEL)?;
+ 
+         let queue_data = Box::new(QueueData { irq_mode }, GFP_KERNEL)?;
+ 
+         gen_disk::GenDiskBuilder::new()
+-            .capacity_sectors(capacity_mib << (20 - block::SECTOR_SHIFT))
++            .capacity_sectors(capacity_sectors)
+             .logical_block_size(block_size)?
+             .physical_block_size(block_size)?
+             .rotational(rotational)
 -- 
-Cheers,
-
-David
+2.43.0
