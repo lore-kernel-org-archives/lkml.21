@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287861;
-	b=WAFYHvTJUA7nUWB7F5eAaD8FzbnAt/sHYWdQ8UcP9tpWJ3r4142XFR/hC4DQzFO40kb4
-	 ZwUD0aFJsz9AFS99VBFWfddWBtZ9LLfYqdSjTlPy8B1USBuS8O2XDJihhEKvsK2byz1/k
-	 eTQ1GvUv9VM+iHcQdAJ5OjGbOw/5dpUbdH07f5mSh1FrbUVasyykUfAOAKOOuH6/71x9m
-	 ra92HXAMIcTvF1u/qKeH+rHuFCPubtaa347X1wqARy6LS4+xnfDy1+rOMd3Rfp9TrInMS
-	 GkoE4znZIoYk8oTfmqjDPS2Re2d8pi/N5bw4DMl7hu7FiCB7Eovid74ZTifaJULXUnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287861;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
-	b=1mstrp4LNTOQVOlQ8jeed0P/rxAcidwNTRST6WO4Isu1hArtcw5bxoH30jfMd4zKypDU
-	 adLZnT7bS3QpsL6qbt9U/MV9eNtra1sAgRdEknI/EgAS1e1q1sfnYenIyCll4/ZfZHY92
-	 Iz2XaBadG8K16S7g0tlpK5RzulZngfsXp51xhGiXKALqyY7mxpYI3XASY3uKB4uOrWwFB
-	 SFyH5j8nsTZuuFEEH1u28aLkvviCWYwqLufW5Q77E+EwiqoO0Q25wYFT0WvteoG8be79U
-	 q9EZwTtsa3/auFpCxnRiOlP+RQzyqi0GbJjAl5nDixpcioZnw3lPOrZy7ErurN6dfbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KOCXpO85;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796287876;
+	b=Dm9iXxK/NQ1UaGjdP5lpn7jg7QbDLgskfzuoNx+mq6EUMJZAH5XcaxSjylTynGG+gdLh
+	 p66an/zWVFIzCRYwHoKoQnZl/1eF173AZ9gTlBfxX/liHJxgKFiidnOJML4HBESMKLW5L
+	 CgvVn24KVGOi1nDO3I4y7YHd6ZJQewAVcZwczQojHC4x4iQuSWaDcnckJmmU0sJqG9nRE
+	 xaoZ9Tu4f2tNfwYeNVv7o7Wzez6P0WUYDUSK2JcnLvbF9AJBMl0kKll1gDXVWIyIzDSbE
+	 zHJLoCZDGHU+kHwg7CgZt44KvWZJz6y/vbFRvAccJrwrDQtV0OvY1uvT06rC4poRqBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287876;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dmtn0JChmhYCwx32C+fq2gN2QRGhDlIkQ4YAFOK979M=;
+	b=d7eIjdejMSUFUZNJOaRr5UPCEi7g0dqu7arySnyNMaiPBag3l9hPeVtIUDpgeFkarb7O
+	 YgDKqukjTDespJAUsgfY9iwkDdS0Y/ZQ1RG9Pq8CDlpC+/8LxmGftn0jrcc9+QqWTlnlO
+	 mtskg79svbmsZo8jSPrvwDx8JiciTzYN8j8IVG7PpfAUKdGmHsg8t1rFrQpSdpWnN1ktB
+	 E4fQFa6naDXG2Iw2HjJoGBxl45jWlxyuqN1wSUAv+rZJZOr3BmHOVf/Tw4M47lOdsoIQx
+	 UR3pMgqNnIFqam35CZDOS3apH9i22U1fSdRMbvtau4iE6GI0Wqt88k/pPqrIaZD/UNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=flKcmqXK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.50
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010050.outbound.protection.outlook.com [52.101.201.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7DA606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:51:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7DA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE290606A32C;
+	Thu,  3 Dec 2026 08:51:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE290606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KOCXpO85
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so143437035e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:51:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796287859; x=1796892659; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
-        b=KOCXpO85tH8YpfAFBJG0xaVBbgOdZAG7hyEysCYjS5i0JLxtZmb/SAKGpWS8RDjDmD
-         BO1YfWUfEvy5qxEzcvjvqJHbTnn8GSwYVUicT0+DW/iDEQOWqzk0CtAo5AKQG7gkus+k
-         XEDeZ3YT9P5yILUawMiqfLR3gTGNqZFaqoKp5Ze0Vm+PX96mJQdf37YVlG5QRqIMictw
-         QUaQ1H673elDZHnz7bSjLW5HkvS5KecK98R2uumaNlnv7VV8gBZUnFXybeNDwixMxyQL
-         Z0EuNzTYqBL1nQITEhpMC5PKhwQHZv6c7FoKf5XAPqxujv6sa7Ps+7/9GpQAUg4+doI+
-         eLtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287859; x=1796892659;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
-        b=XDOmjfJRm9q0AgQf9w00bDtQaYr4j3bXriIDt1ttecxzi+xtuyXA+yiBV0Zybkmyi4
-         5g5qu5SLL6iwvurgW0SkBUM0M/zhbzxw9uIMfwmNkeMeBZ6xFprwLrVyv/P6GcJbTgNP
-         sAykG7c1Zh1cQ3zlqJi5t2fwXFjljH3+tvpqebY7FYTujAYcnN6+rafHQFUudb/Le+8d
-         drm/BmU2nJUS+aTdMN/JmAU5Yl2IdptI1+Fm+zoqJbaQeOH7a0c+4NDD9hIapnMO168w
-         bbnPFUiLBP7a6b2ewT/YdDj6QL70kzZ62Tjz8aPpfhqsCF50l192uzhf9qi1ZR0Afq80
-         GlMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEp+0jZJeoOrElE770AxO1P8NHjKNbAXIP9SnNj2iAX/eR72n/yNA34ar3iQtBe/PSnVOhAxQZyKQ2GQcs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/61ld1luI9IBbAutQonREbmeHDCjy/37aI8bZ6IrjZh8TZ1x9S
-	j50Bpwt/8+LdqAXlAMKe26hSCE642GxZwAJhyhhig60tGrVqth/YHxH9BkapdwBeVrU=
-X-Gm-Gg: AZFdTZc7zXyREytEQ1A3rAXZuBZw7Bbx7JK4zjtK8FrrzNDDHxED0cWH9jj7hQOA9Ks
-	kSF1oasGvuGaueCnjFOhdxqkYkh2YeOpo1Ooc42LmWAg+l6LyXD4KuToPgQ+EVMJ7Z/KZNaEjeU
-	wawsSUDkMh1Uv2mPU4RnnQbQRgCjPN0pvTkPFOHdsJ7qcPe6Zt481t/ub9jxUEWjLPdFMaNqGSb
-	6tyenmF0qzySbsQvZYJy34lneFJp+3gJgWtuTTIYH1EaytwSX4mSm9L8f5MPGPA8YzKFY/pw3Xv
-	xO4N0D0z6q6HKZCsX8t0QSutsbdGDTYhuqY64XGGtgd6Rnyw/dG1v9Gy+72lL+BwipzvisCKN0m
-	2ySkhTsVBuFSpjw6249ZiwfQCVRRzH7bVJZLObuU5C2suWZ2do+3tUAmBOtYCYwy62zN1mU3Hxt
-	8YVHWTuMd+LueF30EPFeyDJnfMuut/oUj81paDQiVBEiGi3dQd9WvVw9UxqkoT7UcnPFWZWw+1N
-	EUyFol7wTPlXRiYP9ZtkW0cMiS+lVrQxGxCEqpWMaBCbaPtiqE4WnWqoV1vVRvhU4PLmZPf/ikY
-	AiuHoNoeDtio55pPrr3Qd96UK+Qm1XKF7x/AIl/4b1WzfSHegME/ACXPc4Fs34YVDbkDCL5rWJL
-	h1ZJzMYq65ka+VOuI/D8/EpSxn64INNyipvY=
-X-Received: by 2002:a05:600c:4f4c:b0:4bb:8503:69f4 with SMTP id 5b1f17b1804b1-4bb888097a2mr1014372845e9.5.1796287858654;
-        Thu, 03 Dec 2026 00:50:58 -0800 (PST)
-Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00792dasm58876095e9.5.2026.12.03.00.50.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:50:57 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:50:56 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Suseendran Bhaskaran <suseendranb@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Dan Williams <djbw@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
-	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
-	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
-	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, nvdimm@lists.linux.dev, x86@kernel.org
-Subject: Re: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
- per-region alignment
-Message-ID: <axErzFs_riTWoR9a@monoceros>
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <20261202001946.1226273-7-suseendranb@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=flKcmqXK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b95PX4xBDh4nKEH920I40LHCBJRhPgpgO1FxXcuy35R69mV1CIW7B4T5SXWrSjFgJ4KRubtc1Yp9XnlNrcfc2rLCZztyBGJrYEoJtHrRO3l04sQG35bVjafGyiznQO83TQFKTfwOJUyZWr8b8ckePSqaJuZupgqPjs4OYlSCa3VMMuVAgJaQAauvgSntaftNrCboyRb1i6ITvsnSOZovYFzkCpZ7ZDzRcMOYECOJTHE0eLdDV5CCkt9Qg+x/kEh/siu5BNwvNbITY/dv4aN7H7tusOIM35NB4BvzXAFAe+z0nyLzYqTFVDfE131/eiOKmFl8hT/6MoSFg8ZE+gldIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dmtn0JChmhYCwx32C+fq2gN2QRGhDlIkQ4YAFOK979M=;
+ b=u8AtmRGVcRysRoePV95TcfBOl12cIstFa4Zz288CII4yrreooWZYVjy16k5ZmSX/+ceYmcBYnRbqsCwsz7buiCDlmmJozkFFdU6K4GJMCDbuBG6ZlMALlDnXvq20R2a2UUz4dYSz8bHUx+tM711gPFc7lNT8H7s2pwLc7JO8KxWhpPsj5zF7u91XkoFuYZn5NDAPv/3U26b7/7gIa+IgPAyYzC3MIlUK+RqorWVRPf0q79+mTFeFeOYeAimkUWW+4BSYpLJFCbeLMRaUsTKNlffC20B2GaWxYHoCfBHoPqxGYRBxYNkAVYvP6ALTNmbUnyD+v7DrJfOM3znlYesw8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dmtn0JChmhYCwx32C+fq2gN2QRGhDlIkQ4YAFOK979M=;
+ b=flKcmqXK6d4FdOCMulFZlKokAsZ31+p7WJCiT0ET7vm2DvJLoj2qkY5Fs24NGJkNKN1EIQLqQocjVy0RUg7k0Oq1LobhIhWHB0Yn1JshuiH+QxWbl3EVOlUm2k8GnW/5ehaiela1ROphSB4ERZFfnDOuYkvmw2SJ2vrhFEeKd9iYq5wTqam8tm+pA0UjInzW/CWY64w5oSRH7Kz0qm6Vy74xOYqiUJxO4uiVanOCZqPWqlrs/TkJ1BHQpjMvXche/97nMLDJFfcEZh44vxo8p3VXW96A1kPCJZBIhu4YHZoFur5LYLhBYhJpqA050Ihu64mvsOPGmxwJl0YJfco3jw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
+ by BN8PR03MB4978.namprd03.prod.outlook.com (2603:10b6:408:78::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 08:51:12 +0000
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 08:51:12 +0000
+Message-ID: <ea6798f2-27d2-433e-ac60-da5e11ba5c36@altera.com>
+Date: Thu, 3 Dec 2026 16:51:04 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/3] mmc: sdhci-cadence6: tune SD6HC DDR50/DDR52 read
+ path
+To: Adrian Hunter <adrian.hunter@intel.com>,
+ Tanmay Kathpalia <tanmay.kathpalia@altera.com>, linux-mmc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Ulf Hansson <ulfh@kernel.org>
+References: <20261119-sd_cadence_ddr50_v3-v4-0-95a94a0aaaf3@altera.com>
+ <20261119-sd_cadence_ddr50_v3-v4-3-95a94a0aaaf3@altera.com>
+ <cdf7f33f-9383-47d6-8482-cb415572a889@intel.com>
+Content-Language: en-US
+From: "NG, TZE YEE" <tze.yee.ng@altera.com>
+In-Reply-To: <cdf7f33f-9383-47d6-8482-cb415572a889@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI2PR04CA0016.apcprd04.prod.outlook.com
+ (2603:1096:4:197::7) To SJ0PR03MB5950.namprd03.prod.outlook.com
+ (2603:10b6:a03:2d3::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,123 +104,275 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="h4uphukzctstqz4h"
-Content-Disposition: inline
-In-Reply-To: <20261202001946.1226273-7-suseendranb@google.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|BN8PR03MB4978:EE_
+X-MS-Office365-Filtering-Correlation-Id: 62049ecb-4dae-400f-876c-08df511a954e
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003|261022075727099003|261021123027099003|261009223027099003|55112099003|11063799006|4143699003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	a7vN1XQIlSQ0s61kxSkrj3mBoFcs5eJPDL84eh0y4jix54k+Fua9PqYBu7jB+XJG5hGRMXvfgV1OlUcwAZOHucLe00QEAGgFpk+Wjbn5PhuSHSpXT0R7/CAfmtm/XsI9DxHMgEGDA/TRM5oL+qmAs/AAfXF3rtYHLwbr7+GXy3P07IXi7xafj7Xi5CtFLukfShHjxgXQhZ+w8pFO+KXhLOCkMaEA4fvUS6jsTwZmrBT0xyOZnIo1CZ7CyaUliWVCx4xlIBp4Qsxn1cvtgOxBoYqMxkQMqDXa9S4/3GEZyi55MU+5I1XVHpHToGamO/GiY2UE8Q2k4MTJTQoYSJGVRRhDcE4NYnDcOn1Jo22XsNJS8jIlUkBBZSkPEhLM+TVE4hYV3yX8+KxDDgk+AQle+aF1RqYazfOP6lO6RACrr2jqrefmtqLjY9yccc4/VL1WI+Pfk8J/wdM0DWRLi4Pd1q62w/w9ZL9EOV2RL135QELyQmf2zYwlomr4EmpVIX17pI7TC5SWEi/oGqhyXaPh8zrvSGGK9lnqPnj/yiFTRUhV3R5TLvIsGVRM064W7kMnX6UJGvMgcM2eNiEvkaYNMFL+Y5646e5qOUx1maW7VmjN6pjMXnPAm0cyBA+jb8mhzml+fwwVgrCt8GsKEIDkRNYu+6khVxRXNHrIf4tB8Po=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021123027099003)(261009223027099003)(55112099003)(11063799006)(4143699003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cU9udVdHRTczeGtkc0x1STFML2t1bGRpSG5JZXUzYm5vU0JvMVduTmFENlNv?=
+ =?utf-8?B?YkJhYkFTenZJeXErWmUxdU11TzI0c3U0TTBKWDFmSkFURTVEejBkQXMwR3FH?=
+ =?utf-8?B?a1NpU1BvQlF3V3pQU0R2U2Q5anFxQUI3RVQ0M2JtTmVUeDhTZ3BPM3ZWMS9Z?=
+ =?utf-8?B?K0Q3MGtEQUpxMUhtbEtBTi8yZ0dPM1I0L3RsaGFSTUpLZE9nZFQraVhmV2Fk?=
+ =?utf-8?B?RnpZYWJYNzgxa3o1M3gxRG9SeVZxQVpRZjcvRjViempRZWttYTMrNmVsbnVI?=
+ =?utf-8?B?Mk5rYWdGbHVwZ2RrV1ovUUZ1UXpvZ3NZbHhVdjdQZGMzVUxGbTN1NXA4VVNw?=
+ =?utf-8?B?eFo4NlU5Ty9EaUJVM2ZZaTZudnFFQzFzb3JFZVArOG9LN0p3Umowa0NOOXdk?=
+ =?utf-8?B?YkQza0VlNFpuVk4wVlMwZHlRcFZCVk1UZ2ZhSEtaWENOUVUxQ3plUjBISEhD?=
+ =?utf-8?B?WFpUWlNkVHF3bjJ5YXNrd0JIUFl5Tkx0Q2tpV0VuVVdmb2VuNlZ4bm94dUlK?=
+ =?utf-8?B?SEFnVUlIY3FYREFFR0VsMEcxejlGYituSkdadHVSVEZmd0FudCtwbmxNa3Rr?=
+ =?utf-8?B?c1VjVldxQjdTTDVTbm0vZ2Q0RE5TVVk1eVVDUkNVaklrZkphVHJ2djNSckRH?=
+ =?utf-8?B?Q2JxUm1zQmt4Nm1KWnFSbm5NQXNnTmx0Mm9PSHVCL1BuU3JhRDJCeWVHMHVM?=
+ =?utf-8?B?QmhIVktpOG5xT0dBQkV6M2twV2pzZ0VBMmFCRVcrOXRqUjVxU2FuZE9TcUVQ?=
+ =?utf-8?B?enZRTktFQ1gyS3FMK3ppb2xBWlVwd1FOMHRxZEQxaGpFbUFMN25GVDM3bXli?=
+ =?utf-8?B?NXZxMG0zRlRRdEJmd2VLSmFxMjdhdm8zUlFiR3luMms4dlJoNlo2TzlkSDBE?=
+ =?utf-8?B?SEo0eWYzRHkyMXpESmhTRDExaFBkR1JWb0VRMk52cjRRZllGN3l5M1dDZzZW?=
+ =?utf-8?B?ejFlY2FPS1QvTEpMSGxpVWZQOE9qZUdjS0RZeFFCVU9oOS9hMTJBTDVoVjFI?=
+ =?utf-8?B?WnUxT0JuZUdJcmZzeEM2Q0YrdFBlMTl5Vzd0RGMxSkpRNzNxSkJ5QkpFYmlY?=
+ =?utf-8?B?NmU5T21GMGRVZnZBNndOQ0tKMklVSGFDekxEVEV5OFEzeXJvV2lXYzBobk9n?=
+ =?utf-8?B?aFhLY0FNbGI3QkQ4Vm15QlhRSFdQUDVrV0RKczhudnVZRWdYbUJZU0Q5elRV?=
+ =?utf-8?B?YXFUaWNMczA0ejlHSEJReVJFQnBUMzcxMGcxeXNUM0FDMEYxQVMxWGlQS2x0?=
+ =?utf-8?B?d3FITzlTZFNLa3h3U205ellDVEdPbjU2OG5DR0FRR0ZpcmRCSnZsdUErSDFU?=
+ =?utf-8?B?QnhDNnJQU09DQ3pBQ2pjODUwa3YzRmUzNDJDeDZ5WFlwOG9zU1VPSzUwemlS?=
+ =?utf-8?B?czBueVBaRjdUYWttWVhXMDFrZnYvdnlhRWFhQVM3cU1XTGJUbEtKelk3RW5z?=
+ =?utf-8?B?Q2NiMlJtSjdGVXdBTi83QmNQRUJsVFhNbW9HL2RPRktBY1ROR1RqdThMS0h3?=
+ =?utf-8?B?T2FhaWRMOU1OYmdXL3oxQTcvZ0svSzZUb0J3cFNaOGFXWjBGdHNScytGcFlw?=
+ =?utf-8?B?a2tSZzBXeWRpKzFNYzdvR2xUa0Y1eWUxVCtJQk10RTU1SkR4ZGJuMmpTRGNB?=
+ =?utf-8?B?OG9vN3JYNmIxZTRVeWhDSU1hZVdoMGxHQzllZzg5Wi9hTTl0VWVVRjBqNmVO?=
+ =?utf-8?B?Y1VqUUlHckxYN210MDFEaGN1ZVB4V000dVhHSTViSnIwb0U3N0hPekFvSjFW?=
+ =?utf-8?B?ZUVJMWg3QzJpc3dPY2ltQmVVd1NlNUsxeWZBa1hDalpPWGEwZE1jQ1U5RkpI?=
+ =?utf-8?B?TTBxa1A3b3FQRDk0N2dwVlRqQTNad3NVa1ErditWUVNwamZINFQ1Q1JNKytR?=
+ =?utf-8?B?M2F5WGZTbDhMdjluY3NJc2lmZHNyU09YUHhTNUE2TGRlRUpxNXgwUWpEWUZi?=
+ =?utf-8?B?aC9SRy83WE5HaWFyc3oxUkFsTk5MUnBWVWM3NGNMUU8wRGxWTnNlYWlKUEdq?=
+ =?utf-8?B?T0ZoaVBrSUJxL1E3NzA1SzFsVy9MNk0waVVub2UyaEpTMms5ci80NkNudStP?=
+ =?utf-8?B?d2YrZWMzd2FCMFlSZWh0Y3JURVpIb211c3lEbmIzSXBHY28vWG1Mc0gvdngw?=
+ =?utf-8?B?UWZSbjNlTGJDRjY1N2kzOVUxQ1UzZE1jZzErblFreTF6TmRiSzREdFAzdm1Z?=
+ =?utf-8?B?VE9iTmluTktNTDdXSm1lKy9OSDVSTnd2YUE4WmJkOEtqRlpVQ2E1MjU3b2xm?=
+ =?utf-8?B?NGpwYXR1V1NKU004M1huVitlTS9NbEhsdFR0dGRrSmlFMmpNZXkzU2I5M29Z?=
+ =?utf-8?B?bUFuOUhBYVlHVElQRE9VT1dBalgwam8vUjR0VG9rZVkraU1JaVF4Zz09?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 62049ecb-4dae-400f-876c-08df511a954e
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:51:12.6959
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qaW9vtGO33X4bhYKwYnpzmJ07JHyaGPJuVkUSo/KhYWxj1TXXrUqRt+DZqjLxNupkncSmJ4AgofNEgWzWYPBlQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8PR03MB4978
+
+Hi Adrian,
 
 
---h4uphukzctstqz4h
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
- per-region alignment
-MIME-Version: 1.0
+On 2/12/2026 3:50 pm, Adrian Hunter wrote:
+> On 19/11/2026 11:45, tze.yee.ng@altera.com wrote:
+>> From: Tze Yee Ng <tze.yee.ng@altera.com>
+>>
+>> DDR50 and DDR52 have no CMD19 tuning, so the SD6HC extended-read path
+>> relies on static PHY settings. Two things are needed to make it work.
+>>
+>> First, PHONY_DQS_TIMING (phy_ctrl_reg[9:4]) was left at 0 in every mode.
+>> In extended-read mode the RE# (rebar) pulse is held high for half an
+>> SDCLK period, so its width in clk_phy (sdmclk) cycles is the SDCLK/sdmclk
+>> divider / 2, and the field must hold that width minus 1 (0 otherwise).
+>> Leaving it at 0 in extended-read DDR duplicates one DDR edge and corrupts
+>> reads. Derive the width from the clock divider so it tracks the
+>> integration rather than a hard-coded value: e.g. 1 at divide-by-4,
+>> confirmed on DDR50 hardware where 1 captures both beats and 0 corrupts
+>> reads. The field only takes effect when the fabricated phony DQS is
+>> selected, so the computed value is written in every extended-read mode
+>> and clamped to the 6-bit field. This timing model follows the Cadence
+>> SD6HC PHY documentation.
+>>
+>> Second, the remaining read-path knobs need board/SoC characterisation, so
+>> read them from device tree at PHY probe and apply them in the
+>> extended-read DDR modes (DDR50 and DDR52):
+>>
+>>    - cdns,ddr-read-dqs-delay: read-DQS delay as a count of DLL delay
+>>      elements (each cdns,delay-element-ps wide), written to the 8-bit PHY
+>>      field (0-255);
+>>    - cdns,ddr-no-lpbk-dqs: fall back from the recommended loopback DQS to
+>>      the fabricated phony DQS.
+>>
+>> Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
+> 
+> One cosmetic note below.  Nevertheless:
+> 
+> Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+> 
+>> ---
+>> Changes in v4:
+>> - Merged v3 2/4 (PHONY_DQS_TIMING) and v3 4/4 (read DDR tuning from
+>>    device tree)
+>> - Derive the PHONY_DQS_TIMING rebar pulse width from the
+>>    SDCLK/sdmclk divider (t_sdclk / (2 * t_sdmclk) - 1, clamped to the 6-bit
+>>    field) instead of the hard-coded 2 clk_phy cycles, and apply it in every
+>>    extended-read mode instead of only DDR50/DDR52.
+>> - Dropped the cdns,ddr-phony-dqs-timing override.
+>> - Stored ddr_read_dqs_delay as u8.
+>> - Dropped Adrian's Acked-by from v3 2/4 since the patch was merged and
+>>    substantially reworked
+>>
+>> Changes in v3:
+>> - Read cdns,ddr-read-dqs-delay directly as the delay-element count and
+>>    write it to the 8-bit PHY field; dropped the ps->element conversion
+>>    (divide by cdns,delay-element-ps) and the FIELD_MAX() clamp.
+>>    (Krzysztof Kozlowski)
+>> - Hoisted the repeated DDR-mode test to a local bool. (Adrian Hunter)
+>> - Removed the probe-time dev_warn() that validated the firmware value.
+>>    (Adrian Hunter)
+>> - Unwrapped the of_property_read_u32() call to 100 columns.
+>>    (Adrian Hunter)
+>>
+>> Changes in v2:
+>> - Updated patch title to "mmc: sdhci-cadence6:" since it touches only the
+>>    v6 PHY.
+>> - Renamed the properties to cdns,ddr-*.
+>> - Read cdns,ddr-read-dqs-delay-ps in ps and convert it to delay elements
+>>    (dividing by cdns,delay-element-ps), clamping that quotient to the 8-bit
+>>    PHY field. (Krzysztof Kozlowski)
+>> - Read cdns,ddr-no-lpbk-dqs via of_property_read_bool().
+>>    (Krzysztof Kozlowski)
+>> - Dropped the v1 per-property range checks and redundant FIELD_MAX() write
+>>    masks. (Adrian Hunter)
+>> - Apply the overrides in both DDR50 and DDR52.
+>> ---
+>>   drivers/mmc/host/sdhci-cadence-phy-v6.c | 52 ++++++++++++++++++++++++++++++++-
+>>   1 file changed, 51 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/mmc/host/sdhci-cadence-phy-v6.c b/drivers/mmc/host/sdhci-cadence-phy-v6.c
+>> index 22d56bb46d75..f3a878e86f9b 100644
+>> --- a/drivers/mmc/host/sdhci-cadence-phy-v6.c
+>> +++ b/drivers/mmc/host/sdhci-cadence-phy-v6.c
+>> @@ -126,6 +126,10 @@ struct sdhci_cdns6_phy {
+>>   	/* Active delay element (ps); doubled when one SDMCLK requires > 256 steps */
+>>   	u32 delay_element;
+>>   
+>> +	/* DDR read-path overrides (SoC-specific) */
+>> +	u8 ddr_read_dqs_delay;
+>> +	bool ddr_no_lpbk_dqs;
+>> +
+>>   	/* PHY_DLL_SLAVE_CTRL register fields */
+>>   	u8 cp_read_dqs_cmd_delay;	/* bits [31:24] */
+>>   	u8 cp_clk_wrdqs_delay;		/* bits [23:16] */
+>> @@ -142,6 +146,10 @@ struct sdhci_cdns6_phy {
+>>   	/* PHY_DQS_TIMING register fields */
+>>   	bool cp_use_phony_dqs;		/* bit [20] */
+>>   	bool cp_use_phony_dqs_cmd;	/* bit [19] */
+>> +	bool cp_use_lpbk_dqs;		/* bit [21] */
+>> +
+>> +	/* PHY_CTRL register fields */
+>> +	u8 cp_phony_dqs_timing;		/* bits [9:4] */
+>>   
+>>   	/* HRS07 register - IO delay Information */
+>>   	u8 sdhc_rw_compensate;		/* bits [20:16] */
+>> @@ -505,6 +513,7 @@ static void sdhci_cdns6_phy_calc_dat_in(struct sdhci_cdns6_phy *phy)
+>>   {
+>>   	u32 hcsdclkadj = 0;
+>>   	bool strobe_dat = (phy->mode == MMC_TIMING_MMC_HS400);
+>> +	bool ddr = (phy->mode == MMC_TIMING_UHS_DDR50 || phy->mode == MMC_TIMING_MMC_DDR52);
+>>   
+>>   	if (strobe_dat) {
+>>   		phy->cp_use_phony_dqs = false;
+>> @@ -517,6 +526,33 @@ static void sdhci_cdns6_phy_calc_dat_in(struct sdhci_cdns6_phy *phy)
+>>   	if (phy->mode == MMC_TIMING_MMC_HS200)
+>>   		phy->cp_read_dqs_delay = phy->hs200_tune_val;
+>>   
+>> +	if (ddr && phy->ddr_read_dqs_delay)
+>> +		phy->cp_read_dqs_delay = phy->ddr_read_dqs_delay;
+>> +
+>> +	phy->cp_use_lpbk_dqs = true;
+>> +
+>> +	/*
+>> +	 * In extended-read mode the RE# (rebar) pulse is held high for half an
+>> +	 * SDCLK period, so its width in clk_phy (sdmclk) cycles equals half the
+>> +	 * SDCLK/sdmclk divider. PHONY_DQS_TIMING holds that width minus one.
+>> +	 */
+>> +	if (phy->sdhc_extended_rd_mode) {
+>> +		u32 rebar_cycles = phy->t_sdclk / (2 * phy->t_sdmclk);
+>> +
+>> +		phy->cp_phony_dqs_timing = rebar_cycles ?
+>> +			min_t(u32, rebar_cycles - 1,
+>> +			      FIELD_MAX(SDHCI_CDNS6_PHY_CTRL_PHONY_DQS_TIMING)) : 0;
+>> +	} else {
+>> +		phy->cp_phony_dqs_timing = 0;
+>> +	}
+>> +
+>> +	/*
+>> +	 * Loopback DQS is the recommended read-capture path; allow boards that
+>> +	 * need the fabricated phony DQS instead to opt out in the DDR modes.
+>> +	 */
+>> +	if (ddr && phy->ddr_no_lpbk_dqs)
+>> +		phy->cp_use_lpbk_dqs = false;
+>> +
+>>   	if (strobe_dat) {
+>>   		/* dqs loopback input via IO cell */
+>>   		hcsdclkadj += phy->iocell_input_delay;
+>> @@ -680,10 +716,11 @@ int sdhci_cdns6_phy_init(struct sdhci_cdns_priv *priv)
+>>   	sdhci_cdns6_dll_reset(priv, true);
+>>   
+>>   	reg = sdhci_cdns6_read_phy_reg(priv, SDHCI_CDNS6_PHY_DQS_TIMING_REG);
+>> +	reg &= ~SDHCI_CDNS6_PHY_DQS_TIMING_USE_LPBK_DQS;
+>>   	reg &= ~SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS;
+>>   	reg &= ~SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS_CMD;
+>>   	reg |= SDHCI_CDNS6_PHY_DQS_TIMING_USE_EXT_LPBK_DQS;
+>> -	reg |= SDHCI_CDNS6_PHY_DQS_TIMING_USE_LPBK_DQS;
+>> +	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_DQS_TIMING_USE_LPBK_DQS, phy->cp_use_lpbk_dqs);
+>>   	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS, phy->cp_use_phony_dqs);
+>>   	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS_CMD, phy->cp_use_phony_dqs_cmd);
+>>   	sdhci_cdns6_write_phy_reg(priv, SDHCI_CDNS6_PHY_DQS_TIMING_REG, reg);
+>> @@ -715,6 +752,8 @@ int sdhci_cdns6_phy_init(struct sdhci_cdns_priv *priv)
+>>   
+>>   	reg = sdhci_cdns6_read_phy_reg(priv, SDHCI_CDNS6_PHY_CTRL_REG);
+>>   	reg &= ~SDHCI_CDNS6_PHY_CTRL_PHONY_DQS_TIMING;
+>> +	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_CTRL_PHONY_DQS_TIMING,
+>> +			  phy->cp_phony_dqs_timing);
+> 
+> Unecessary line wrap
+> 
 
-Hello,
+Thanks for the Ack. I will fix it in v5, together with the Patch 1/3 
+comment. I'll carry your Acked-by since both are cosmetic.
 
-On Wed, Dec 02, 2026 at 12:19:41AM +0000, Suseendran Bhaskaran wrote:
-> diff --git a/drivers/dax/Kconfig b/drivers/dax/Kconfig
-> index 602f9a0839a9..834208398f4f 100644
-> --- a/drivers/dax/Kconfig
-> +++ b/drivers/dax/Kconfig
-> @@ -29,7 +29,7 @@ config DEV_DAX_PMEM
-> =20
->  config DEV_DAX_HMEM
->  	tristate "HMEM DAX: direct access to 'specific purpose' memory"
-> -	depends on EFI_SOFT_RESERVE
-> +	depends on EFI_SOFT_RESERVE || EXTMEM
->  	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
->  	default DEV_DAX
->  	depends on CXL_ACPI || !CXL_ACPI
-> diff --git a/drivers/dax/hmem/hmem.c b/drivers/dax/hmem/hmem.c
-> index af21f66bf872..e82ffbadfe20 100644
-> --- a/drivers/dax/hmem/hmem.c
-> +++ b/drivers/dax/hmem/hmem.c
-> @@ -1,7 +1,9 @@
->  // SPDX-License-Identifier: GPL-2.0
->  #include <linux/platform_device.h>
-> +#include <linux/mod_devicetable.h>
+Thanks,
+Tze Yee
 
-Please don't add that header. I work on removing it and
-<linux/platform_device.h> already gives you struct platform_device_id.
+>>   	sdhci_cdns6_write_phy_reg(priv, SDHCI_CDNS6_PHY_CTRL_REG, reg);
+>>   
+>>   	/*
+>> @@ -863,6 +902,7 @@ int sdhci_cdns6_phy_probe(struct platform_device *pdev, struct sdhci_cdns_priv *
+>>   	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+>>   	struct sdhci_cdns6_phy *phy;
+>>   	unsigned long val;
+>> +	u32 read_dqs_delay;
+>>   	int ret;
+>>   
+>>   	phy = devm_kzalloc(dev, sizeof(*phy), GFP_KERNEL);
+>> @@ -901,6 +941,16 @@ int sdhci_cdns6_phy_probe(struct platform_device *pdev, struct sdhci_cdns_priv *
+>>   
+>>   	phy->delay_element_org = phy->delay_element;
+>>   
+>> +	/*
+>> +	 * Optional read-path tuning for the extended-read DDR modes (SD DDR50,
+>> +	 * eMMC DDR52).
+>> +	 */
+>> +	phy->ddr_read_dqs_delay = 0;
+>> +	if (!of_property_read_u32(dev->of_node, "cdns,ddr-read-dqs-delay", &read_dqs_delay))
+>> +		phy->ddr_read_dqs_delay = read_dqs_delay;
+>> +
+>> +	phy->ddr_no_lpbk_dqs = of_property_read_bool(dev->of_node, "cdns,ddr-no-lpbk-dqs");
+>> +
+>>   	priv->phy = phy;
+>>   
+>>   	return 0;
+>>
+> 
 
->  #include <linux/memregion.h>
->  #include <linux/module.h>
-> +#include <linux/string.h>
->  #include <linux/dax.h>
->  #include "../../cxl/cxl.h"
->  #include "../bus.h"
-> @@ -11,24 +13,25 @@ module_param_named(region_idle, region_idle, bool, 06=
-44);
-> =20
->  static int dax_hmem_probe(struct platform_device *pdev)
->  {
-> -	unsigned long flags =3D IORESOURCE_DAX_KMEM;
->  	struct device *dev =3D &pdev->dev;
-> +	struct memregion_info *mri =3D dev->platform_data;
-
-IMHO this should be const, I think that needs another const for
-alloc_dax_region() so that should probably go to a separate patch.
-
-> +	bool is_hmem =3D strcmp(pdev->name, "hmem") =3D=3D 0;
->  	struct dax_region *dax_region;
-> -	struct memregion_info *mri;
->  	struct dev_dax_data data;
-> =20
-> +	if ((!is_hmem && strcmp(pdev->name, "extmem") !=3D 0) || !mri)
-> +		return -EINVAL;
-> +
->  	/*
->  	 * @region_idle =3D=3D true indicates that an administrative agent
->  	 * wants to manipulate the range partitioning before the devices
->  	 * are created, so do not send them to the dax_kmem driver by
->  	 * default.
->  	 */
-> -	if (region_idle)
-> -		flags =3D 0;
-> -
-> -	mri =3D dev->platform_data;
->  	dax_region =3D alloc_dax_region(dev, pdev->id, &mri->range,
-> -				      mri->target_node, PMD_SIZE, flags);
-> +				      mri->target_node, mri->align ?: PMD_SIZE,
-> +				      is_hmem && !region_idle ?
-> +				      IORESOURCE_DAX_KMEM : 0);
->  	if (!dax_region)
->  		return -ENOMEM;
-> =20
-> @@ -42,8 +45,16 @@ static int dax_hmem_probe(struct platform_device *pdev)
->  	return PTR_ERR_OR_ZERO(devm_create_dev_dax(&data));
->  }
-> =20
-> +static const struct platform_device_id dax_hmem_ids[] =3D {
-> +	{ "hmem" },
-> +	{ "extmem" },
-
-Please use named initializers here (i.e. `{ .name =3D "hmem" },`)
-
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(platform, dax_hmem_ids);
-> +
-
-Best regards
-Uwe
-
---h4uphukzctstqz4h
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRLW0ACgkQj4D7WH0S
-/k66MwgAmH9uEwNJU6DB/+qFYCKOXR8/MjdClsWmq2yAkw9xyWML9a+dxyxkyuUu
-32jzceMDw9qOKu7gfosMx/8MyJEjak2Tiqa99G5DllAJwJuRQ/IUkKC4FiGj/doa
-A/fIHcYI26Ycl/1WLYRltbEb70hliibFD/iwaD9DXmsbnO9ZjAC7uQOL2tRR2e0x
-+daX9+740Bq+VRn8ArBo4NfZ8qcClBUO/BqGKRChCD/mchAi9JVEoM+xTkDMpNGJ
-7elxGRtaMi58K3cgQ+PhHMv86p3KNiQrDV0ieTrHE5fYPgRCKJ3R3EYyksgCRgqW
-xg5Yl7jyK3vqj59vqtNg6l6afZCZ1g==
-=ZpX0
------END PGP SIGNATURE-----
-
---h4uphukzctstqz4h--
