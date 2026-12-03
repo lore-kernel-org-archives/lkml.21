@@ -1,68 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289762;
-	b=Iemv7b8VvFY8kpVF5oz9obI9j8DZ8T+6MUWa3b/HWa2+QgHXoq51HXtIKb6dvlfCDeQH
-	 H0ucGgXOZo5hVXW8xNlN8uN9CxhZRDCaHrc9fsPNe7bXlYBH7qxscG2HegeDx7yVz9xKM
-	 ADKhqD8+dIFKXB6NzbeDhWXab71ZCcsfaPcKLfOXn+MHa1FKj6pXvCi9RpQXZyCisHrGs
-	 cJbre/XAh0v0/VLK9yvoO06h6cFcCMj66y+4QimSAQxgIiZ+go9Yf4vkoghFCkPho2W6K
-	 3weNYNk0MCTV2HVvrW1Tr5V0zPNGeUW+R6t440u75yDnwt3U8X5IiUpX90J/3dOZ3Bw==
+	t=1796289774;
+	b=w4VUK4SMGMWHDmScYWwLfOm1GnaJksv5DFfDCXxNGodFBUzDLsS7UyEYU8njwu8Al8TN
+	 I1hmzNf9tHoA1AEAY2BZrqqGRzKzylWrqSm6kIrgCU2a49s8cxg3JDZTiVk3Qf+OKWPuK
+	 FO3kOjqXvDdYvnMEHt/B1+j3t2U7TD61zNsd0WPmzZnECBTb6iXA/kV3pUyUiwsx5IJdw
+	 3OBmCqZS2wN6JNbRm8p1Wpy2KofMdf5bLPeHdR7C8UQ4REalDn9Vtgu/ltxlyJgjli2pk
+	 LUac1SDEdcTONkpH2FW5BJv3Lxr38IzlQjipzXmF4+D52e+bKuutTm22VTN9iuhnrmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289762;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RkCK49s6+i6lAxYKFGpWEvCw38JCjcdXAzstllCn0x4=;
-	b=fiqgeiH/u8olyHVvtn1V03l9vxk18J6IOjjpevP242kOGQPNQnkDM3VSWpVdU3EtRXm+
-	 hdHFEh/teapm7+FA74tw2IdjhYxMD3/UM5R6qrkS4DLJZDyNKRoQlY02axLw5qySSEN+2
-	 YIYipwTH9FtAqvLTsdc9LVZ+v7wpCcfGZC3udWbYJFRJn3noj6ll3pyyuh2S8NVaMf/vU
-	 tgNUQ+AoVv+hJW2XrI4XIlPv7TUKjZtXOlIs4tZg0/E/ydLLrFwPtu6fNidxwZ/MvI00f
-	 elSFnRuOT16/4UxN4jFmix45akfcdOg7xGZqmaCMNnsO1LEZs3s4HngbOb7KMeJRgCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289774;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=IelF2ebxHVeXtaXqoFiEnl/w4ut7f9eAbZCSqTDGWTw=;
+	b=MgF+0PnMwlEfdqmHDevIz5lnMr1HYLizioo7B3xrb8cnhCUDR1eelXCikfXzCmvXiM0w
+	 q7aVa4MZkwSPB5i1BWpBHzo4yHTv+k538h+c1OjOLgCvUbg8gzegTjzI8ijW3IlN8aokA
+	 fEacqG2Gswz7jJ6ObjzUvH2t1frk7iz09bUMijvnsJOS3yZPHoS/9FNnlRkigegNyyZ+x
+	 30n8kKVDXJVgyJPHwzfmKuSoAbZ9EWPY/oWtdwwfh9v8Hs3LFN7xm7EuWX1etiUuNKEfF
+	 QwYG0a8EZcNQjbryYZU7FGeOYn3ZEb4uueUxuCnuIYRsbovsiBn7nCJls2g+XrS0slg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iDd1w8Tt;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M9vj9Dtt;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02D2606A322;
-	Thu,  3 Dec 2026 09:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A02D2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28358606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28358606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iDd1w8Tt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796289762; x=1827825762;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=RkCK49s6+i6lAxYKFGpWEvCw38JCjcdXAzstllCn0x4=;
-  b=iDd1w8Tt/Oq0AfcJRuGRRGHOWaGRCmOcXopsJGvEPeEYxQh5MBhdsVDZ
-   JVnEL4nX0oSoBOgirNWgJ+7n/ThOt1fvDspPTuQXHbLWGecrFaPCU4B6S
-   LeA/gRKj3m892lgCEBGLWLKuyXGfYERpdsOELFDW4a1QEqmI/Qv3q4b0H
-   8OXCItocYVRIE+k8tczSJRoykGxBwmYKFk4GAPoKmac+nlxAoLkiSw4jQ
-   JRkMmhXdsY+XMkQWkDCLSaKVmjEnb71wScKWZOUbA2qVenLd3VdxfFVL1
-   JniWd8btUC7+kVhIg/bR0qV+Cx1ov3ys6+HoHyTZgtPTHHmoAcPFSIqRu
-   w==;
-X-CSE-ConnectionGUID: BnRlHBF2ShujJYDuzm5qZg==
-X-CSE-MsgGUID: 3F7mLcj7QgabQCBxpTB9RA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5178667"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5178667"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:22:29 -0800
-X-CSE-ConnectionGUID: s9nGYkmxRXGyQiJXLdyaEg==
-X-CSE-MsgGUID: q5uNcG8cQIePSpnA8tuxhA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13696461"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:22:25 -0800
-Message-ID: <62a74e24-153b-492d-b3bf-5b5500092085@linux.intel.com>
-Date: Thu, 3 Dec 2026 17:22:22 +0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M9vj9Dtt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796289772;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IelF2ebxHVeXtaXqoFiEnl/w4ut7f9eAbZCSqTDGWTw=;
+	b=M9vj9Dttzbo99HemBE6Tx/inwE1RVW/T5fPjmyOc1hSGQ7vTh3gCLCVimb0nCSqY7YlzKZ
+	YuQ27pEbseuK/k5yoFwqH7bNEGnEziqX+ogV8p93FgVHfjI+iTcehjl3qGD7gbiHCDcekl
+	wkeeZRvW0o15qZi3XSmsAbfv9q58D/I=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-546-0UgyCIFeOkKUnqmXq84H8g-1; Thu,
+ 3 Dec 2026 09:22:30 +0000
+X-MC-Unique: 0UgyCIFeOkKUnqmXq84H8g-1
+X-Mimecast-MFC-AGG-ID: 0UgyCIFeOkKUnqmXq84H8g_1796289749
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E2148195C5AF;
+	Thu,  3 Dec 2026 09:22:28 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D201F195604D;
+	Thu,  3 Dec 2026 09:22:26 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu,  3 Dec 2026 10:22:28 +0100 (CET)
+Date: Thu, 3 Dec 2026 10:22:25 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+d608d486bd3b7062bafc@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] proc: use pid_has_task() in proc_inode_is_dead()
+Message-ID: <axE00Wj_a4LVpH7V@redhat.com>
+References: <20261202175210.4123870-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,88 +81,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] perf/core: Avoid NULL dereference in mux interval
- store
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- Dapeng Mi <dapeng1.mi@intel.com>, Zide Chen <zide.chen@intel.com>,
- Falcon Thomas <thomas.falcon@intel.com>, Xudong Hao <xudong.hao@intel.com>,
- Hanxiang Xu <xuhx@hust.edu.cn>
-References: <20261102005905.2017784-1-dapeng1.mi@linux.intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261102005905.2017784-1-dapeng1.mi@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202175210.4123870-1-zhangjiayi1014@gmail.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hi Peter,
-
-Not sure if you have bandwidth review these 2 small patches? They fix two
-issues on perf_pmu_register()/perf_pmu_free(). Thanks.
-
-
-On 11/2/2026 8:59 AM, Dapeng Mi wrote:
-> perf_pmu_register() currently exposes the PMU device and its attributes
-> before the per-CPU perf_cpu_pmu_context (cpc) has been allocated and
-> initialized. That allows a race where user space writes
-> perf_event_mux_interval_ms before cpc is ready, and
-> perf_event_mux_interval_ms_store() dereferences it unconditionally.
+On 12/02, Jiayi Zhang wrote:
 >
-> Fix this by allocating and initializing the per-CPU PMU context before
-> making the PMU attribute visible, and add a NULL check in
-> perf_event_mux_interval_ms_store() to avoid dereferencing a missing cpc.
->
-> Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
-> Closes: https://lore.kernel.org/all/de936c3.1476b.1a162c34cec.Coremail.xuhx@hust.edu.cn/
-> Fixes: 62b856397927 ("perf: Add sysfs entry to adjust multiplexing interval per PMU")
-> Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-> ---
->  kernel/events/core.c | 15 +++++++++------
->  1 file changed, 9 insertions(+), 6 deletions(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 7cdd02dba4f1..e088c31534bc 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -12831,6 +12831,9 @@ perf_event_mux_interval_ms_store(struct device *dev,
->  	if (timer == pmu->hrtimer_interval_ms)
->  		return count;
+> --- a/fs/proc/base.c
+> +++ b/fs/proc/base.c
+> @@ -2064,7 +2064,7 @@ out:
 >  
-> +	if (!pmu->cpu_pmu_context)
-> +		return -ENODEV;
-> +
->  	mutex_lock(&mux_interval_mutex);
->  	pmu->hrtimer_interval_ms = timer;
->  
-> @@ -13062,12 +13065,6 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
->  	pmu->type = pmu_type.id;
->  	atomic_set(&pmu->exclusive_cnt, 0);
->  
-> -	if (pmu_bus_running && !pmu->dev) {
-> -		int ret = pmu_dev_alloc(pmu);
-> -		if (ret)
-> -			return ret;
-> -	}
-> -
->  	pmu->cpu_pmu_context = alloc_percpu(struct perf_cpu_pmu_context *);
->  	if (!pmu->cpu_pmu_context)
->  		return -ENOMEM;
-> @@ -13086,6 +13083,12 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
->  		__perf_mux_hrtimer_init(cpc, cpu);
->  	}
->  
-> +	if (pmu_bus_running && !pmu->dev) {
-> +		int ret = pmu_dev_alloc(pmu);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	if (!pmu->start_txn) {
->  		if (pmu->pmu_enable) {
->  			/*
+>  static inline bool proc_inode_is_dead(struct inode *inode)
+>  {
+> -	return !proc_pid(inode)->tasks[PIDTYPE_PID].first;
+> +	return !pid_has_task(proc_pid(inode), PIDTYPE_PID);
+>  }
+
+The same change is alredy in Christian' tree, see
+
+[PATCH] proc: use pid_has_task() in proc_inode_is_dead()
+https://lore.kernel.org/all/atObuVZXbl9n-zFq@redhat.com/
+
+Oleg.
+
