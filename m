@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315643;
-	b=2EkX+OGc0cltus4GGWWqY8yVfL8pGw1CTCqpsnAkr3vClpcZnxAGVp6+oZ1xIUodgZBV
-	 FEbhjDu1sMSepg7qLRe/vX1dqm7G7q6ZMtLRUyIsJdR4858t1yIQVJbM2V7RR3yuOdOdo
-	 3g9myLLyEIK7DPycJUA1cufeuUkOU5aKfYiKs7TkzlQqgYTg5eVF+rNikCB36EGftVQkF
-	 NvQyDCmmzypOSICG0eSPdvk/R+Ytnitqx3Ox2A1FKWAinUNBoO4QymnRXbkiQ8r8RdDwO
-	 Zg6RR1nDW1kKkZGKkLmGhuKFDcYhrTDOAC8lk18RHtMamdziaFDYRvOffQ0In/QzQ/w==
+	t=1796315664;
+	b=shOQmfnKVCWpfo3GCOoQ9MHIaszgSbHkzf3FpgU6pMHWkRgoYB4+7L35999tRjnjpi9C
+	 1t5zfZ/D5cEB0e/LqwabQSHAeMoabwZMZ0u4hfevdvX9G0tGbjIMeVuh6o3k3SZqbzk/7
+	 rNPpNwnWGMSCaebmBmJeTwXPY+iBkIcw9z6MrlK+CUHFg12rMiQy6FnqMMjv7vHcNTNud
+	 8/r7/CU9naOR5tcdguxl7gPMVlOiP0/NeLCmHeR4EnNCbnuKX2tCUrqp9KJ72U6HDeRn5
+	 OtMS5KLuyQUlmnvXjNNstr6dcBrw0fyw4l0nTzuANHqlcB4reSsaXb5dxVIOGjIgZlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
-	b=yg4aFnbl8I+19LoIJSWXKlIOeSrxsQpWVq67cMvCeQGG8jRgPJQ+XoIXY5+AY2L82AX9
-	 BbOOS/kbuU4h4seLBURdOV1sVN3YZBPN1lPxQDxztMIKAGyH3F0MdS01VMFkzWWlq6QW7
-	 KzP3bwV5lmkLOryOPt4B9gZSgwsXcGcoFgzSp+qeEX1pWlcw21Z9VI8B4DY76Y7MLn4q8
-	 N0qhO6Js/+uzDGgTUq3C7QLkYZ1JtCALd/bVw/Y1VQnJN0hIeenuQtfb05xFDkaL2wfjF
-	 OC8+o5jFcwzqQCWIpCIBkKltVHdYATVPIfgv2XMbkUs2jeccVzE9JpzthG9hDam9xtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
+	b=J087ydcUW917Wh8Mwf+zibgwx1tyJBks0WcB5zogHy5HazhMkYgm3wWNu3OR9pD8o2GR
+	 wNm5KtMmvLvK3JWpV+8D8/oVsZUR6snJXel7NSQl5DcKcUv6TV69SnsL3zfADT4KUt8np
+	 kNEYQ2ksPI4qNTL6y2TTI0KJdx7TEVkHxD+FTcrUX7EjaqjQkySRTjWoi8o3Nr6PtppDR
+	 f0X/a0BLrri2XU3DE6ke6G99eLESM3eX9GbM9T59yQCus70MJJ3rdgvmtuud5BfpOvbie
+	 yxlTdeOjR8F0DkGc1e6EvEhpL7savV7E1ZquBnxblPHhnGKRd2B45c819YAO13MCszA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY1SzC81;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11438606A322;
-	Thu,  3 Dec 2026 16:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11438606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12643606A339
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12643606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY1SzC81
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b589050416so8188925c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:34:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796315643; x=1827851643;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
-  b=V8Lxugrc3Fy00XEty3Z2wBQ+kh+Boqg62Nf1ssomAsdYlWjY4xhG9i6O
-   D8myASnZlPyTBU4hXSBVkwfAV+cWxMuEnhkP3qNchPJeiPs4e5XYELl3F
-   lbwIO299L2z9D6mPqubLu2GXRTA2OLfby+9cYhLTOAApuV1ugaIiio27T
-   Wcue+HY7NQdoNzo4VC6bVJ6u/zPOtTHqRUOkFRGLmi38DPqTo9vzdy3dV
-   FvkgVbBlULGi15A+6kQXPDdoOusDSbaLn4A+54rT/IWmqu4qmqNUXytg0
-   uVpuQUwn4mVehHzsn/7KWoDNUVoQuH1QDEhgtG2KoWrVHbTx4p5WclLQe
-   g==;
-X-CSE-ConnectionGUID: ll4mL911TP6X7XaOgqSi5w==
-X-CSE-MsgGUID: bdXxMha4TieS6ddgkQKwzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5278311"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5278311"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:34:02 -0800
-X-CSE-ConnectionGUID: mestQWR5TfSaJoq6hhRG4Q==
-X-CSE-MsgGUID: +g/MD6klRuKuoYzgSTPxRQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="15600865"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:33:57 -0800
-Date: Thu, 3 Dec 2026 18:33:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-Message-ID: <axGZ8ql5zlmFyzKO@ashevche-desk.local>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
- <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local>
- <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
- <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
- <axF5yvztR_VnOXmO@ashevche-desk.local>
- <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1796315663; x=1796920463; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
+        b=vY1SzC81tlZ//9jzAYXg6QEUdE8MtOl3o+x6XCUdtl4cBZxd/JDb2NVtAk3e4y3W4z
+         6VOS6Q8BPSULpkT2Vx10LwJttN5PDTGrKTyjitkmRo9RBVKk5ncQh1dBPXZgSVkHfUh5
+         fZ2voDqTYkInMuRE2/v4nOOnbsNqcStCUxT7hF70ZC64KhD6BGKZDsJFdnuwW6POeQ1o
+         NDqWcFcv5Run+2Ryp5RG97ULAWgEWLD+h8swQwkBjsLBNofKxofzKcPytsTaDgHUxl1H
+         nA0cxMfGSfpsJpVj5KvfLGSscXMEkqaNlqiXjKf7PBxb0oQ9s/+kYom0vDOo/FXLnAxF
+         z29g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315663; x=1796920463;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
+        b=LFiBdKjnQYH8YaSeU5tJopfX3nNPC8/ZpYqyak1wWK8mVQT49IAMefk+orDAg6g15m
+         Jbsk6PK8ZWzlQ4NCqpOtS7kkJpvEB6gj0ZEnTH72Z3ONqZ9WVmkY1Fe7Y3nXJFolJa8l
+         zZRNqkGiwKxoObIbp2rnJREt8BATMsY2xwvLihMdRki+we3Sva5ccGIykSWbTbs1EUE5
+         MIYcAt1PLG9Ye2fSEkFL7LT/0Lee3pmCuGeU+ljmgsjemUIb2D6LYk5z/oLkivyUm9G7
+         F3AOTMNyquBs8+4TINPrtZIUt5QTBazvIUsCCbPMCTxmi1YDAn+rMoxk1QNnJaGB1yoQ
+         fdxw==
+X-Forwarded-Encrypted: i=1; AL+hErHclte6opBJ20J8KcFrKRyf8FmwuBhq2rDkbLqwaj2VbkhVmrF02+7R0NMmAtjWwZQalrehLEn5Gnj9hsA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9umewRuc6fw0hFk2m/P1MAwqpREcqSLmpURhrqIAk48rb5aHJI
+	T6x0IZCFJBRu+fXKoSPzdEBcGOrKj+gIlMtAOxQol6SwDapKbi6ve9Bw
+X-Gm-Gg: AZFdTZcA3rVptcpgzNCkeBKyfx9OYEmEYQDrMeEf92WktXvL1Rr7ugSiJYomrs/0prQ
+	YxuQHq6UxWdmOvFOEUyTmpkbkbl/0tOgHdOn4EuKht7qoOxae0xFB8KSt1nDZ8Nin9TZcVcOliK
+	t0nURp/KxXQ+YMiOQMceXPsQHflu7QsuM8GXJejVTBttlTDXp/Mv0Q0Cd4/DW/Ypvh1kN3Ys0ra
+	IYrVkYLorUEKO624qG3FdcqMCy3/5CO8LK5gEEmEvKxT2xg4K6s5QYhNTx8ZbODQRwhgUEhkLcW
+	Bzs4gkS/7fXMIwrRB9arcUgY6u7nRazxH5+MImuNnZ4IS7ixyKxxcoR2QS2aevF/YQgK+MRbtxf
+	wLyStlt6zk1VBugvZ1mT/kL1ycef26eNjJ8y8EJBtBqa8a7S85sS9sXGOglCqARnMx1q8P/KMtY
+	griFVR2vdOsbMIFebPy30YhXpOJm36vkUd3mEwbsoYYfTFP7wk9sBeKdpI57xrX1U1/CxvSjchX
+	NPyFCmC3KXC7jR1uD0lijVW3STIyZaI7ZiJXJpxj8k0DJTlMDv8+aVU2E2zryWFDBuXQS07RI+a
+	g2IvH5w0lAMcdjxW
+X-Received: by 2002:a05:7022:3a8c:b0:1b5:3490:d715 with SMTP id a92af1059eb24-1b55691e0camr42514959c88.34.1796315663131;
+        Thu, 03 Dec 2026 08:34:23 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm95469607c88.11.2026.12.03.08.34.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:34:22 -0800 (PST)
+Date: Thu, 03 Dec 2026 08:34:22 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Rustam Mustafin <rmustafin@cloudlinux.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Christian Hopps <chopps@labn.net>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
+ frame's own socket
+In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+Message-ID: <179607493115.673138.3309220324418518327@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,147 +105,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 03, 2026 at 04:11:25PM +0100, Miguel Ojeda wrote:
-> On Thu, Dec 3, 2026 at 3:16 PM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> >
-> > Please! We really need to clarify more to avoid such time-consuming
-> > discussions.
-> 
-> Sounds good, will do.
-> 
-> > Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
-> > (and even if there are 2+ of those pairs, but yes, order helps to connect).
-> >
-> > Link is broader tag. And when unreferred it's really hard to see. Even in the
-> > above citation the Link is only allowed when the issue is fixed *partially*
-> > which means to me that the commit message should probably mention that
-> > explicitly and use _referred_ Link tag.
-> 
-> Hmm... I am not sure I follow or if we are disagreeing or not here.
-> 
-> If the issue is closed, then one uses Closes. If it is partially
-> closed, then one uses Link. Either way, it follows the Reported-by and
-> thus it is clear it is about the report. It is unrelated to other Link
-> tags used by the commit message (which yes, would ideally be
-> "referred" from the text, and ideally not placed right below that kind
-> of tag).
+On Fri, Nov 27, 2026 at 09:25:50PM +0700, Rustam Mustafin wrote:
+> iptfs_is_too_big() calls xfrm_local_error() when its sk argument is set,
+> but xfrm_local_error() reports to skb->sk and dereferences it.
 
-Yes, that's how it is documented now. But this is exactly the problem
-that if there are 2+ Link tags and they for some reason follow each other.
-Consider this example
+I hit the same oops independently and sent it to Steffen and Herbert
+privately on 2026-11-18, with a patch that checked skb->sk in
+xfrm_local_error() instead. My reproducer, an unowned skb on an IP-TFS
+SA with dont-frag, oopses in xfrm_local_error() on v7.4-rc5 and runs
+clean with this patch, so please take this one rather than mine.
 
-  Reported-by: First Last
-  Link: blablabla
-  Link: foofoofoo
-
-Which one for which? follows doesn't mean immediately follows. I think
-the partial fix has to be a referred Link.
-
-> If it is not obvious why the commit only partially closes it, then
-> sure, one can add a comment in the commit message. I am not
-> disagreeing with that (on in general with adding clarifications where
-> needed).
-
-Again, it's not clear even with a single link. Because in my mind, like
-we just noticed in the discussion, even message-id like Link tag at a
-brief view is odd. I need more energy to understand why that Link tag is
-in the message.
-
-> Similarly, Suggested-by can be followed by a Link (the docs don't say
-> that, but that is my suggestion, so that we can consider those also
-> "referred").
-
-I think it's not required, but if it has some useful information *in addition
-to* the commit message of the patch, the referred Link can be added.
-Consider this example:
-
- message 1:
- (From: First Last) I suggest you to use temporary variable.
-
- patch:
- Use temporary variable for blablabla.
- Suggested-by: First Last
-
-In this case any Link tag is redundant in regard to the Suggested-by as it
-*does not* add anything to the commit message.
-
-> And then there are the msgid ones which are also "referred" since they
-> have a different domain for that purpose.
-
-These are the only Link tags that I consider referred by themselves.
-
-> And then there are other Links, for which, yeah, I agree one should
-> add a reference when useful (though not mandatory today, from my
-> reading of the docs).
-
-Yes, that's what I want to.
-
-> At the end of the day, this is about trying to confer information
-> without repeating ourselves too much...
-> 
-> > No, the point is to have the same (or close enough) idea to be implemented.
-> > If the suggestion was a doctored record, how can we rely on it? It has to
-> > be acknowledged. Or at least it should need an acknowledgement.
-> 
-> I don't follow what you are trying to say. The tag doesn't require
-> permission, and thus nobody should hold you accountable for someone
-> else's mistake.
-> 
-> Nobody "relies" on this tag for anything, or at least I am not
-> understanding what you meant by "rely on it". What do you think people
-> rely on it for?
-
-Imagine if the "suggested" idea was bad at the end, but there were no such
-(confirmed or acknowledged) suggestion, this will affect *my* reputation in
-case somebody put *my* name to that tag. This is an important nuance I think.
-
-> > Yes, if anybody uses *my* name for something, I really wanna check that.
-> > There were several cases when I explicitly mentioned that Suggested-by
-> > with my name was a mistake. And that's why it needs the acknowledgement.
-> >
-> > We need to clarify this in the documentation as well.
-> 
-> That would be a change to the current policy (from my reading of the
-> docs, at least, i.e. not just a clarification), which may be fine (and
-> I understand it can be frustrating if someone makes a mistake with
-> your name), but there is a cost to require permission in all cases
-> too, i.e. it is a balance.
-
-Yes, and currently it assumes that Suggested-by person should confirm
-the suggestion. Currently it works "by trust" which might be abused or
-mistaken. In lieu of the tons of emails nowadays it's really hard to
-follow all of them and filter Suggested-by (yes, there are tools that
-may help with filtering, but still needs an additional work). My point
-is that for the maintainer the unconfirmed Suggested-by should be not
-recognized as a such.
-
-> In any case, when someone adds such a tag, there is a chance to
-> correct the mistake, since one should be Cc'd, plus the maintainer
-> should also check the tags make sense when applying. But mistakes can
-> still happen, of course.
-
-Right.
-
-> Recommending a Link to follow the Suggested-by may reduce the number
-> of mistakes too, which is why I was bringing it up.
-
-I'm not objecting that, but having it just to repeat what's already written in
-the commit message is not valuable in my opinion.
-
-P.S. I'm truly don't know where you get so much time and energy for this
-discussion. Let go with documentation update rather than continue spending
-precious time on this.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
