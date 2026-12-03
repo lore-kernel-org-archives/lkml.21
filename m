@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356175;
-	b=bL6+2vFPxTZieWW93309vsMJlTaSeRap40fzskv6pkaqhWf8T83fd7rIy6B127gH8A4F
-	 +aG8Z0CK/3jRmcfHQTnPL5CTEpPw/rk34VWn/okr/3ZKOmdpBlTbgTVENs6HWvni6817Q
-	 CJfL2Vk6cK1O1Vn2ym7N/vD4caMBHu4vfuJctDkqZJ+fKFil0geUFZJQYPw7HAKvxDRTv
-	 SpcHYGpakB3Sv4A9shGPQytxqyQgS5fcLyEG6Y3ywpO+mEEpivfD1Juy/VjArNRRjZ+6S
-	 I9rarbemd05+8Nv2Hn1rrF032Gzt2BNI3Ttc7ViBdSFlQIXFvjufCr/8ziFmv0WIYew==
+	t=1796356299;
+	b=zVaXbaULwSZ0u/QEV0fmPNgeG+DnYMHTOqTSgnCijf1D1kL1dEC6qnUx3mKJ2zEWaK5m
+	 h3HlN+tvUag+axPDJhza7XyHavdZtHLQt3ztWH3g6fXTvSVN9Ea7/ttD9edLWqF8aVNr9
+	 75NKAMeGhPso1mCy9MBHIJxd+B6O1CCkYtARNQWJR58xtAsccXYxjNwKgxfKuqUlxdqlg
+	 6rS3MSAAv1F12akvZthJSHAYX4V5eaBqjaW41J8m5+dGLXYDbAyuVmWvc88NK1cUMaK45
+	 0UVVv8AttxKF1GAOVgORkoJznPPj9arJmtFvRlB8DDiGoppSSqlSxXp9pHUuNNGU3hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356175;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8NCZMs7HPZi7qlfs1g7MgcCMgaZnqaEC8/hLiJW5XPA=;
-	b=jJK1gw8itwFskLz+7QZRmKMM7xtDVubU+ZPN+RkLl1dH6j4/C34S5qlCApkHyDJxVQa9
-	 XYOOib3TWxrJsy2FPFhUbczEfhf0F+fQmFtXzHN8aI+idKfR+bWUmJI7qzPXu7OHp00tO
-	 1aXH6cMawHEGvxgrLNiWr23hWmM4EQaeLfunKs1YpshNA6E3ltrFDbRraZ5rnyDoDeJTe
-	 d/kM4MHWHZqf3SY3e7JA17mMtd9AjiIpVjprlxnDTTGkUrJ0q3UChf48turu2pekYEgax
-	 OD6leE6NxQI2vHASLO/oDGRSEOvs2tel/E3hsHOMWImdTSQ2jLJpTELzQrIJOUqEJ+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356299;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xBiUiZr9o09Fbh88gWNDuuL8sh3xMc50SYFK0Gd9Pbo=;
+	b=s9oKVaqyzPnP4azXhL34oN6oxcLAMc9/H4oY7QdVBEM74Z0tTulVHNYbLU2mZsZhn9F2
+	 d+rsuKQ6CGJ4HLQBfx/aUywV//h5QBAYHBWEfcG7OmNN5q75jgx0mZEIHcXDweF/XH7GQ
+	 r1EAjgIY8rnah+fKpCYQwSVLdY/NQNXKt6j4+EZsaJRBwzVPKKylVl0wt5mf9rKTyJYlg
+	 bloh4DKWEj/+U4t9n6rFj9y9y8fsP94FcAA2ls3SelxTlr+Tjl/m9mPI4ZNG33o42wkuQ
+	 ieAIsea036LMExFeL0VN5lh9OMPWmfxy4omehCnmqNsAjR3QimPzz2Pnq1lKRbMrk/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AGo85Izu;
-	arc=none smtp.remote-ip=91.218.175.11
-Received: from mta0.migadu.com (out-11.mta0.migadu.com [91.218.175.11])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r+fQLDsd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF89F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF89F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6D8606A330;
+	Fri,  4 Dec 2026 03:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AGo85Izu
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mHfcr9wNe/5CTXQRe9eTQaKthfuxXNiT0PnyDfBd5pQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796356172; v=1; x=1796960972;
- b=AGo85Izu1J0di/7+WY5o5pdoLfuX7TaEnO2PF2Bu1DJilzNVoGlwCAByXPkJByK9eUvYxjtS
- 6gqlk23PAbtJu4Cpg1IEY9K+En+haQrmncq9nPx2LsMfiwUMEdU8T8Qp3gBqrTYU/Qw9erQjf8Y
- 9n4bZE9ldx66B1Myx5lzdeGY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 465c6f0bcd7e2faf;
-	Fri, 04 Dec 2026 03:49:31 +0000
-X-Mizu-Trace-ID: 465c6f0bcd7e2faf
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9049fe51-6da7-4387-98b2-da4d027bc003@linux.dev>
-Date: Fri, 4 Dec 2026 11:49:19 +0800
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r+fQLDsd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DFD21F000CE;
+	Fri,  4 Dec 2026 03:51:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796356299;
+	bh=xBiUiZr9o09Fbh88gWNDuuL8sh3xMc50SYFK0Gd9Pbo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=r+fQLDsdmDN81R0JBiQkKidJaP+lUd/j2u3OZekRMXMjcPihGZ19lVPXq1XRkKt6G
+	 o4V7mNr/+Z9sxedgP3YMoNzSvMOkQJGhI0j8tU2iKWPfJnntMPq61JtuxIjzlvbl9I
+	 vy7zigCUdEE1IXgDFq7e2K5G4brrAjnMcbLBmnGk=
+Date: Thu, 3 Dec 2026 23:16:45 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Mohammad Mosafer <mohsafer@gmail.com>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
+Subject: Re: [PATCH v4] usb: gadget: f_fs: fix use-after-free in ffs_closed()
+ on umount
+Message-ID: <2026120316-slicer-twiddle-2f8c@gregkh>
+References: <sashiko-outbox-225940@kernel.org>
+ <20261120194656.336875-1-mohsafer@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,182 +55,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/12] cpuset: rework local partition logic
-To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>, Kyuwon Cho <kyuwon.cho@skku.edu>,
- Hang Zhengyang <hang.zhengyang1010@gmail.com>
-References: <20261129024431.2485721-1-ridong.chen@linux.dev>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261129024431.2485721-1-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120194656.336875-1-mohsafer@gmail.com>
 
+On Fri, Nov 20, 2026 at 01:46:56PM -0600, Mohammad Mosafer wrote:
+> ffs_free_inst() releases the ffs_dev with ffs_release_dev() and only
+> then re-acquires ffs_dev_lock to free it with _ffs_free_dev().  In
+> between, the dev is still linked on the ffs_devices list while already
+> marked unmounted, so a concurrent mount(2) of functionfs finds it by
+> name in ffs_acquire_dev() and links a fresh ffs_data to the doomed dev
+> (ffs_data->private_data = dev).  _ffs_free_dev() then kfrees the dev,
+> and when that mount is torn down, ffs_closed() dereferences the stale
+> ffs->private_data:
+> 
+>   BUG: KASAN: slab-use-after-free in ffs_data_clear+0x438/0x530
+>   Write of size 1 at addr ffff88810594664a by task repro/116
+>     ffs_data_clear+0x438/0x530
+>     ffs_fs_kill_sb+0x7b/0x510
+>     deactivate_locked_super+0xa9/0x200
+>     cleanup_mnt+0x255/0x380
+>     ... reached via umount(2)
+>   Freed by task 112:
+>     kfree+0x127/0x3b0
+>     ffs_free_inst+0x10c/0x1a0
+>     usb_put_function_instance+0x8a/0xc0
+>     configfs_rmdir+0x773/0x9c0
+>   Allocated by task 113:
+>     ffs_alloc_inst+0x109/0x360
+>     function_make+0x138/0x330
+>     configfs_mkdir+0x48b/0x1090
+> 
+> Hold ffs_dev_lock across the release and the free so that a released
+> dev is never findable, splitting ffs_release_dev() into a lock-assuming
+> _ffs_release_dev() (matching the _ffs_* convention in this file) and
+> enforcing its caller-holds-the-lock contract with lockdep_assert_held().
+> For the same reason, re-read ffs->private_data under ffs_dev_lock in
+> ffs_data_put(): the argument read there was unlocked, so a concurrent
+> ffs_free_inst() could unlink and free the dev while the putter waited
+> on the mutex, and the subsequent ffs_release_dev() would dereference
+> the freed dev.  The now unreached ffs_release_dev() wrapper is dropped;
+> its remaining callers use _ffs_release_dev() with the lock held.
+> 
+> The race was reproduced with a multi-threaded harness racing configfs
+> mkdir/rmdir of the ffs instance against mount/umount of functionfs on
+> a KASAN kernel: the unpatched kernel reports the use-after-free
+> reliably (2/2 runs), the patched kernel survives an extended soak with
+> identical churn (2/2 runs clean).
+> 
+> Reported-by: syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=6227549bd2c8a1ec8ba0
+> Fixes: ecfbd7b9054b ("usb: gadget: f_fs: Fix setting of device and driver data cross-references")
+> Signed-off-by: Mohammad Mosafer <mohsafer@gmail.com>
+> ---
+> 
+> Hi Greg,
+> 
+> Right - the comment duplicated the commit message, so it is gone.  The
+> lock contract is now enforced with lockdep_assert_held(&ffs_lock)
+> instead of the comment; ffs_lock is the mutex behind the
+> ffs_dev_lock()/ffs_dev_unlock() wrappers.
+> 
+> The Fixes tag is corrected in this version: the release-then-free
+> window in ffs_free_inst() and the unlocked ffs->private_data read in
+> ffs_data_put() were introduced by ecfbd7b9054b, not by 5920cda627688c
+> which predates the bug.
+> 
+> Changes in v4:
+> - Fix the Fixes tag: the defective shape (the release-then-free window
+>   in ffs_free_inst() and the unlocked ffs->private_data read in
+>   ffs_data_put()) was introduced by ecfbd7b9054b ("usb: gadget: f_fs:
+>   Fix setting of device and driver data cross-references"), not by
+>   5920cda627688c, which predates the bug (Sashiko review bot).
+> 
+> Link to v3: https://lore.kernel.org/r/20261120192415.335646-1-mohsafer@gmail.com
+> 
+> Changes in v3:
+> - Drop the explanatory comment in ffs_free_inst(); it duplicated the
+>   commit message (Greg KH).
+> - Enforce the caller-holds-the-lock contract of _ffs_release_dev()
+>   with lockdep_assert_held(&ffs_lock) instead of a comment (Greg KH).
+> 
+> Link to v2: https://lore.kernel.org/r/20261006214940.158352-1-mohsafer@gmail.com
+> 
+> Changes in v2:
+> - Re-read ffs->private_data under ffs_dev_lock in ffs_data_put(): the
+>   unlocked argument read raced with a concurrent ffs_free_inst() freeing
+>   the dev while the putter waited on ffs_dev_lock (flagged by the
+>   Sashiko review bot).
+> - Drop the now-unused ffs_release_dev() wrapper.
+> 
+>  drivers/usb/gadget/function/f_fs.c | 19 +++++++++++++-------
+>  1 file changed, 12 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+> index c64a268e98a4..3aab4c28e310 100644
+> --- a/drivers/usb/gadget/function/f_fs.c
+> +++ b/drivers/usb/gadget/function/f_fs.c
+> @@ -288,7 +288,7 @@ static struct ffs_dev *_ffs_find_dev(const char *name);
+>  static struct ffs_dev *_ffs_alloc_dev(void);
+>  static void _ffs_free_dev(struct ffs_dev *dev);
+>  static int ffs_acquire_dev(const char *dev_name, struct ffs_data *ffs_data);
+> -static void ffs_release_dev(struct ffs_dev *ffs_dev);
+> +static void _ffs_release_dev(struct ffs_dev *ffs_dev);
+>  static int ffs_ready(struct ffs_data *ffs);
+>  static void ffs_closed(struct ffs_data *ffs);
+>  static void ffs_reset_work(struct work_struct *work);
+> @@ -2231,7 +2231,14 @@ static void ffs_data_put(struct ffs_data *ffs)
+>  	if (refcount_dec_and_test(&ffs->ref)) {
+>  		pr_info("%s(): freeing\n", __func__);
+>  		ffs_data_clear(ffs);
+> -		ffs_release_dev(ffs->private_data);
+> +		/*
+> +		 * ffs->private_data must be re-read under ffs_dev_lock:
+> +		 * a concurrent ffs_free_inst() may have NULLed it and
+> +		 * freed the dev it pointed to.
+> +		 */
+> +		ffs_dev_lock();
+> +		_ffs_release_dev(ffs->private_data);
+> +		ffs_dev_unlock();
+>  		BUG_ON(waitqueue_active(&ffs->ev.waitq) ||
+>  		       swait_active(&ffs->ep0req_completion.wait) ||
+>  		       waitqueue_active(&ffs->wait));
+> @@ -4147,8 +4154,8 @@ static void ffs_free_inst(struct usb_function_instance *f)
+>  	struct f_fs_opts *opts;
+>  
+>  	opts = to_f_fs_opts(f);
+> -	ffs_release_dev(opts->dev);
+>  	ffs_dev_lock();
+> +	_ffs_release_dev(opts->dev);
+>  	_ffs_free_dev(opts->dev);
+>  	ffs_dev_unlock();
+>  	kfree(opts);
+> @@ -4363,9 +4370,9 @@ static int ffs_acquire_dev(const char *dev_name, struct ffs_data *ffs_data)
+>  	return ret;
+>  }
+>  
+> -static void ffs_release_dev(struct ffs_dev *ffs_dev)
+> +static void _ffs_release_dev(struct ffs_dev *ffs_dev)
+>  {
+> -	ffs_dev_lock();
+> +	lockdep_assert_held(&ffs_lock);
+>  
+>  	if (ffs_dev && ffs_dev->mounted) {
+>  		ffs_dev->mounted = false;
+> @@ -4377,8 +4384,6 @@ static void ffs_release_dev(struct ffs_dev *ffs_dev)
+>  		if (ffs_dev->ffs_release_dev_callback)
+>  			ffs_dev->ffs_release_dev_callback(ffs_dev);
+>  	}
+> -
+> -	ffs_dev_unlock();
+>  }
+>  
+>  static int ffs_ready(struct ffs_data *ffs)
+> -- 
+> 2.34.1
+> 
 
+Isn't this fixed cleaner by:
+	https://lore.kernel.org/r/20261120210616.2293426-1-shuangpeng.kernel@gmail.com
 
-On 11/29/2026 10:44 AM, Ridong Chen wrote:
-> From: Ridong Chen <chenridong@xiaomi.com>
-> 
-> This is v6 of the cpuset local partition rework [1], which I started
-> while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
-> preparatory changes at the start of the series have been posted
-> separately, last as [2], and merged into cgroup. This version is based
-> on cgroup/for-7.5 and only has the part that consolidates the partition
-> state changes into common helpers, the remaining parts will follow.
-> 
-> The partition state of a cpuset is currently changed in many places, and
-> local and remote partitions are handled by different code.
-> update_parent_effective_cpumask() alone handles five partcmd_* commands
-> for local partitions, while the remote partition helpers open code the
-> same updates of partition_root_state, prs_err, effective_xcpus,
-> subpartitions_cpus and isolated_cpus.
-> 
-> The idea is to have one set of common helpers to enable, disable and
-> update a partition. Local and remote partitions only do their own
-> validation and then call these helpers, and all partition related
-> state is set or changed only inside them. After this series:
-> 
->       update_prstate()        update_cpumask()
->       update_cpumasks_hier()  cpuset_hotplug_update_tasks()
->                            |
->            +---------------+---------------+
->            |                               |
->            v                               v
->    +-------------------+         +--------------------+
->    |  local partition  |         |  remote partition  |
->    |                   |         |                    |
->    | validate_local_   |         | remote_partition_  |
->    |     partition()   |         |     enable()       |
->    | local_partition_  |         | remote_cpus_       |
->    |     enable()      |         |     update()       |
->    |     update()      |         |                    |
->    +-------------------+         +--------------------+
->            |                               |
->            +---------------+---------------+
->                            |
->                            v
->    +------------------------------------------------+
->    |  partition_enable()                            |
->    |  partition_disable()                           |
->    |  partition_update()                            |
->    +------------------------------------------------+
->                            |
->                            |  partition state, only changed here
->                            v
->    +------------------------------------------------+
->    |  cpuset:  partition_root_state, prs_err,       |
->    |           remote_partition, effective_xcpus,   |
->    |           exclusive_cpus                       |
->    |  global:  subpartitions_cpus, isolated_cpus    |
->    +------------------------------------------------+
-> 
->    partition_enable()  - make a cpuset a valid partition root, or switch
->                          a valid partition between root and isolated
->    partition_disable() - make a partition a member or invalid, give its
->                          CPUs back to the parent and propagate the change
->    partition_update()  - update the exclusive CPUs of a valid partition
-> 
-> A partition is disabled with partition_disable() directly, for both
-> local and remote partitions, as giving the CPUs back to the parent needs
-> no partition specific handling.
-> 
-> With this, every caller follows the same pattern (validate, then
-> enable/disable/update), and it is much easier to see where and why a
-> partition state changes.
-> 
-> Patches 1-3 introduce the common helpers and patches 4-6 use them for
-> remote partitions. Patches 7-11 add validate_local_partition(),
-> local_partition_enable() and local_partition_update() and convert the
-> local partition paths, including the hotplug path, to them. Patch 12
-> removes update_parent_effective_cpumask() and the partition_cmd enum.
-> 
-> The series is meant to be functionally equivalent, except that the
-> failure reason of an invalid partition is kept more accurately. For
-> example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus and
-> cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS when its
-> parent changes.
-> 
-> The remaining parts of the rework, e.g. validate_remote_partition(),
-> removing the partition field updates left outside the helpers and
-> simplifying update_prstate(), will be posted as a follow-up series.
-> 
-> test_cpuset_prs.sh passes with this series applied, with no boot option,
-> with isolcpus=10-11 and with nohz_full=8-11.
-> 
-> Changes in v6:
->    - Rebase onto cgroup/for-7.5.
->    - Address the review comments from Sashiko and Guopeng.
->    - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
-> 
-> Changes in v5:
->    - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
->      patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
->    - Call partition_disable() directly, instead of local_ and
->      remote_partition_disable().
->    - Add validate_local_partition() in a separate patch.
->    - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
->    - Add __maybe_unused to unused helpers (Guopeng).
->    - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
-> 
-> [1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
-> [2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
-> 
-> Ridong Chen (12):
->    cpuset: introduce partition_enable()
->    cpuset: introduce partition_disable()
->    cpuset: introduce partition_update()
->    cpuset: use partition_enable() for remote partition enablement
->    cpuset: use partition_disable() for remote partition disablement
->    cpuset: use partition_update() for remote partition update
->    cpuset: introduce validate_local_partition()
->    cpuset: introduce local_partition_enable()
->    cpuset: use partition_disable() for local partition disablement
->    cpuset: use partition_disable() to invalidate local partition
->    cpuset: introduce local_partition_update()
->    cpuset: remove update_parent_effective_cpumask
-> 
->   kernel/cgroup/cpuset.c | 849 +++++++++++++++++++----------------------
->   1 file changed, 401 insertions(+), 448 deletions(-)
-> 
-> 
-> base-commit: db5a3d08c70b0c656f5455251fadb9b459e9374c
+If not, please resend and explain why that commit does not fix this
+issue.
 
-Hi Longman,
+thanks,
 
-More and more people are now using AI tools to find and fix issues in
-cpuset partitions, and we have received several partition fixes
-recently, e.g. [1] and [2]. Each of them adds one more special case to
-the existing logic, mainly update_parent_effective_cpumask() and its
-callers, which is already complex and getting harder to maintain.
-
-I'm not against AI-assisted bug finding, it does find real issues.
-But I'd like to move this series forward faster, so that we can stop
-adding cases to the old logic. With the rework, both issues can be
-fixed in an obvious place:
-
-  - [1]: all the local partition paths (enable, cpus update and
-    recovery from invalid) go through validate_local_partition() and
-    validate_partition(), so the fix is just adding a check there that
-    the newly taken active CPUs come from the parent's effective_cpus.
-
-  - [2]: the root <-> isolated switch is done in partition_switch(),
-    and the fix is calling local_partition_update(), or
-    remote_cpus_update() for a remote partition, at its beginning.
-    Those helpers already take the new CPUs from the parent and
-    invalidate the partition on failure.
-
-When you have time, could you help review v6? Your feedback
-would let me iterate on the series faster.
-
-[1] 
-https://lore.kernel.org/cgroups/311db065-5f72-4f8a-9db0-341aea19fa28@linux.dev/T/#t
-[2] 
-https://lore.kernel.org/cgroups/20261203195843.187930-1-hang.zhengyang1010@gmail.com/T/#t
-
--- 
-Best regards
-Ridong
-
+greg k-h
