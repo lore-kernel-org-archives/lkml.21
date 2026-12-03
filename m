@@ -1,124 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308470;
-	b=T1bgvNfCP1LodJ3Uq3Fna5plPWHM8BIf7oUQujuKOxFwhTzTEs6DRDggBcHW50bxuk6l
-	 wrPtguPmdPx31FDM33+ViAPcNl+yRQ5FejgG71JNhoy4dwbJiloM7fuATwldox0Fzovox
-	 nvj3w0LzbqNc5RD+BumdaPtYnAUt9pDMBsI41Eh0Kcxf106HxWDykWHSiYQcP+Zh47Q8t
-	 G+T4+1w3lDGqG7T2ZmfHd6aMysGtQJeDy55AT2oGJEu6T4PYfAqKlQ5SInBqeHcELC4V0
-	 h/jYVeLmBnNgeBJIG+f27TATIKAa1wunZ5xZK8lmq6WDA/A/7luf0zakd7mxlAP+XUQ==
+	t=1796308511;
+	b=D8UV4hXLAL6MHyFQW8XhtoDJpbsUtGCGuxqDhaMJs6/8a+wssGydMd5ynOMO5cNPQQwV
+	 7OiLEy6JJeeplAfZeuGmxJ4hjqWC48hHF6uIwD5XTybhoqQQWWhJeele7+FmEnQSB8jZN
+	 YgiKoIIB398WEarQ2qCRS8Y9s5rzm9hjOoUGrT1pxMy8uvZvqJ9reg5Yfhqo5U3Xs8VDK
+	 hRp02UurR0gQeVV4tJSr6lygJyJ1OG2pe1XeIJYSn9Q8vfr+At63ZFbiYdvFx6ocaHaHp
+	 EJiiuv5cSKT3wXJ0f8ExvrwclsYWICfnvyLe3fu6rXb1Ka3xILjmDuk2gF565u/y7mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308470;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308511;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uepZO9qhq4m7oHBlerZAg+mUA6x2kV7LS68XhZhS2pk=;
-	b=C/F7Sqx97OFAYGwwfJFnX3u5cNia5M1Ld4+8OixGDC/+0I09KJ2q6dRQqWIpLpLzCbl0
-	 whtGBsvXAsDRI0L7IYkqzot6YKWlmjhYxIRBDY1iVbWfObdI8wnzY7QhcTNW4dJUfSyyb
-	 s0RKYxlKEawTn4lAt9nWcL/Y8o2jtX+QmZ2FbLyXZcu6LVB8maiHlacL6suini08YJG9O
-	 LEZqrid7M8LyFQCbfEMLYSX+68ivvxKl7qodfBJiBy1qTPYAassPQc7NX3yie27avfDSv
-	 KMSx2nsDRLSHx+j2zS0JmvLrNQA8C3GCkcPzrwuf9mooE/aO9HePw1Zh/Edn0b+FcnA==
+	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:X-Mailer:X-Mutt-Fcc;
+	bh=qabwG+tNYAmd2oOwf+6iymnOjPUNKMVC0BxakRpxKnY=;
+	b=ZmxoaUHzqnRce2+1ST114yShUDBIyM/z4V9f+xT5BG+OXs11zhoeZbS5iNfUr8Zpnc8l
+	 D+tMRbycPZjF7XD/zWpgOMHmy2SR1QGvagzX/q+WWZvd/vIGs47+ncP/QvSdNZT+KM/Cy
+	 Sc9keuwaFj7pv8Hdc24EFU/zvDapIixiumtbiPMJ797zwRCLAqu1O8n+GLXqgfKIlXJx5
+	 TJPDCYu66QV/9BsMVI23YcXOaNdBq3vif6CGWr8+A6JjP85mGAvVvilwGt4/a9EJJZig5
+	 3MxI5rUDCJ3NYLo28ZxsS7sI0PKwXlKci609cEUwITjMnFxT2DYBixrK6ZkIeiO1QPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jglHm0Ut;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P5xSGOHg;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IhiBXz2M;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FmpyDthj;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A52606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5A52606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305A9606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305A9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jglHm0Ut;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P5xSGOHg
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EYTiW3664102
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 14:34:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=uepZO9qhq4m7oHBlerZAg+mU
-	A6x2kV7LS68XhZhS2pk=; b=jglHm0UtPBr6JP8fAtA3oXKfay9y4aRVq6B3QpdV
-	OeM8cQfSUgr0oinq4eDQkXi6HY7Jrmzc1cfoGRQ3QfAmbZ1i9QlHWjo5ym1lqH/r
-	12pC/Bq/JShw8a+i98fuJMxBv+jYEkZVPRBpcw52r/m0eaMXVsRGPf+Zv4Qvo7px
-	ne6EnnhNp9HiTjxPtCsAR2gYF/5ZtTE9dwmzfPF/rWVLqo/7gVjy+o044OQMxqaf
-	E2eqIo8VgiDbDK13Q6J0kGLMexSsyU5JCMcau1g0BP7rTMyXS/lKn/acb7gTY+k/
-	5dQNc5ulsJz5vPr6l+hR/B3yGVfwrmrny9Wd2dEwTRF9Ag==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3g41xc4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:34:29 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4ed72293aso210566547b3.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:34:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IhiBXz2M;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FmpyDthj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796308510;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=qabwG+tNYAmd2oOwf+6iymnOjPUNKMVC0BxakRpxKnY=;
+	b=IhiBXz2M5F4UJoBwNrfNKXxixvrnXA/XV+4IKLvpbbIuZtDBDe5MnYwKlvc8230jW65xBW
+	GoeKLzqfc+9dvlsbHar70NO/05oxSav9wNcTB867iwqF2R+/Oq4xjctlykD5N4TJ9/FV1v
+	BayqGg3NYcPRtGV0IFtS9TQHo9pn2kk=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-352-1-9I5ljJPoy9ZlcpBo2XYg-1; Thu, 3 Dec 2026 14:35:06 +0000
+X-MC-Unique: 1-9I5ljJPoy9ZlcpBo2XYg-1
+X-Mimecast-MFC-AGG-ID: 1-9I5ljJPoy9ZlcpBo2XYg_1796308504
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4aae099f5baso7337770f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:35:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796308447; x=1796913247; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uepZO9qhq4m7oHBlerZAg+mUA6x2kV7LS68XhZhS2pk=;
-        b=P5xSGOHgYz3asS2BV5puPrVOBT3xaIgzD+85jizJ0gktx5I2kSvkUZ8Zmo6+2JmXcK
-         rHvVpknew35TbPux0aw++DQDVTmAWES07rI/vIsl5ooQHucXN5yRnnPo6rLgQyzbYXMk
-         ZVYIzrAtZc1S4XrQqH4+rL7BEaikqoFa/pzmgN2kRT0lWj11P4AzVtl0P81YVY50HQ9g
-         s4X5uh0SzeVYO1RDXq88tVBQ3/Y/g+gF9XfX365Ryjg8WxahHJXyYqIdG0yL7BoivawR
-         2BwSsFOsTyEH+VgX66E1uaI1gucf3HJfu1oeEHT/Z7+2gvQR/HkWf3YRBOCJqVTq5JCy
-         apLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796308447; x=1796913247;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796308504; x=1796913304; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uepZO9qhq4m7oHBlerZAg+mUA6x2kV7LS68XhZhS2pk=;
-        b=qf1VD8K4PX9HvXmLtT1g1FUApt66las9qcqgSkh8uy3K/yL0x/SN5q2DlbnC+ckIRV
-         rmEoYcUEf2lEvxhXJHbxC6Jei5eeDNRiAwMk/5SpdNw9JmF8tBbwyEKt/jWLy8Khp671
-         aSNbn3erwNqozikb6QOawC/G9hN0oQINuxgetw9kfIa3meGb9G49d+HWZsOPins5bIn8
-         Dx4iOxjxwkaTza+CP5qbzcYdpPqWE/+8LgNXug+HX5sijv4Yme2A4r3e1XLS27TU8BpX
-         hbGVjl8+LhkvvuMo8ANOkvBzAtt9TaQpSb86jdjWTKXAS1IE/UtQE9eUX5UI2KmpIwUW
-         XJQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHqg5y01u0U1fMRXbp8v3qzcS0vwem2do3/CO49lF6zCFfeBbaZTnBNTVv2GTilIfxkD3vv7o7mjPHi60=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/N/lRkDbp6SaUFsRen+GLsdMNlfz5REdI58KiOu1ahrRpx6KuN
-	RXsgZ0L6tdEcr4cnbzdLS6psVFeuZR7d7PkRRGG32SgkPG72JUOznLd5oyumt2Jk5knmsmxFT+z
-	Vw1/BMpsn/FZH21v2bUF/OhKO0+YBrnMoRU8esk3qWdIyE9ZYDzEzEpEXBKhl95DShqE=
-X-Gm-Gg: AZFdTZcYT0fc31XrIynWkLrvkRXoI7Lkv8EwDXpV9JEcjMOT8dux/bek1nUVtFHz+Ih
-	6UJIIvO8Qt+VZsVw0pxP6BojfXMzeHnQLYbTLfo9dfHj3JTQg/avifGOHQt4VuyweAGZeDkDr4x
-	hq15UsToCrRHtIib3PB2pf/sDMyobVoX0Li4VFhQfq8H3GXQcP6/aXA1rnrrNLK4Y82OeiMfUYY
-	GyqltTdQsfMRp+Kp5EWnZd7An98LHGX4NR4e1eBpUBydqMwkS2T3cCKobaIIAmMb7Fko5r+g5or
-	lsNAh7rLFMQpbYUnCACleWuGpjyl141YxDhnTcapmG3Oj+Nr/D7SOrqHCA27KGLWWNf02Qo2Y+v
-	WxncRRwnNGVcG5HEZNHWVkfp8W/tnFYyLa2v5OQsDjmOJyz1E8Ro+nXKcTvJQ7f4=
-X-Received: by 2002:a05:690c:6e0b:b0:8b5:f6bc:d6f8 with SMTP id 00721157ae682-8b5f6bcd7a7mr9626057b3.51.1796308446700;
-        Thu, 03 Dec 2026 06:34:06 -0800 (PST)
-X-Received: by 2002:a05:690c:6e0b:b0:8b5:f6bc:d6f8 with SMTP id 00721157ae682-8b5f6bcd7a7mr9625817b3.51.1796308446057;
-        Thu, 03 Dec 2026 06:34:06 -0800 (PST)
-Received: from oss.qualcomm.com ([86.121.170.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm90101027f8f.39.2026.12.03.06.34.00
+        bh=qabwG+tNYAmd2oOwf+6iymnOjPUNKMVC0BxakRpxKnY=;
+        b=FmpyDthjmUTD9KS25gzS2enF2rQCtJP42OS557Pe3nVFByUr/W46fo11xtUZ9bviD7
+         Dofr5my7b9LWg9uDepdstkOFtjOCShk6gE0Nk50xIGyvP1zHzz/OKJPNoxU8TPCTKdVa
+         1OuAzNxmHi8VjqUfoSq+cSWbx3dB9Qa8W6JAN8NQLIxSfFlENWRaqymAfvHuwKLQquTR
+         rOeppRVRM9L6YHYhrG0QEu3JFoVrUiZoS55QohQhCHETMeEb29Msn/igxFZxPukNV3Cv
+         lOSAddbsbLtAdmKpyBHB+VIOquvZKUkngpjKqIUDOdXryELWJUrEg6rjtZzDwIk4WZqe
+         0jMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796308504; x=1796913304;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qabwG+tNYAmd2oOwf+6iymnOjPUNKMVC0BxakRpxKnY=;
+        b=v5fhqpIE6lrGvypzuJQmiTwhCulGd3gZpu5vVMKNDUQJRwPnQKZqsSIF+UeSJNHQad
+         3HDk2s7KSw0yRkqIgD7p2R/g3iTeM2kMp4PozuwCd8jzHMUDWcTAg9MzUOIFdZmCg4bo
+         CTrBw1/Yse4koMw/asR01LwT6yLKmPSHv8ezBpxEYqtl0BjY2LzicMoQYMuiHn+iltFb
+         1DcrodwslQ6yx4CPJBloDnC+kUE+0sJELc+rK45P2snpGvjddD3rz2uORKGGApWa4qA5
+         LxuKg+MmfIfNseNlOHvcME4l69WNMWH49idr5y+Xw4ukeqbt4VHY9lJ5VOd56YHShvzz
+         J3Bg==
+X-Gm-Message-State: APuU4Z+/DhxKkUPi7Z2pORFJu5ka9MlTKAtb8dzggjCn3YWgpUa/jvzd
+	rVuON2dNpXgsIBgDpvKAuSd/B3qHZZt2GteB9m56rpXf74zjpCnir43UE4I159ExW6QWt4RRewz
+	2uh/K/zNLzgk69ODKhaoZNYwoBd+n+orWY8avjhv0R2JRtOD7ZsAUUT1SEyGpI8bsXJluWHVeSt
+	8BZxFb3ISBOWDxNUnkeZuRRa66a+t7uUzpfn68jhszawQ=
+X-Gm-Gg: AZFdTZdzMg5ngdSkXpYjJLI42qwf6QhxTUuJP5CNnIxjn74y0/IbRhyWe5QpCyLMClm
+	4wi1XTlo9qV14ebk8DJkdm9ZS6D3+i2hC6Z+7ICdynZQq/nvTB1sXyeiwHnmDSjAgcFbWkPBGt3
+	C+UV5ZwlssOQkghxxCQ5Q1skWNfD8bY754/NxCPovepHC5vxK47TL5+tGEkNgfOt2yIp6tQm2Eq
+	ftyYEQ/AGOMG1JLiu24oeT7sdDpyHGEx5dMMBA3/gKlzl8X2imU5qiK8wqoFMW5jOuWwdZtAqPa
+	8OR+s0D0+hJvna510o1RsYVkY83/EoWAsi0veKU77nwRcksKdGtpVxqGXHlRlpuTn1gKFKyGNlt
+	7hNXVrglZzRdODnnfcpm3SQiyzztQ0DCatrWfMApPOA==
+X-Received: by 2002:a05:6000:2c13:b0:4aa:5396:a7ad with SMTP id ffacd0b85a97d-4abb16e2e36mr84753652f8f.31.1796308504081;
+        Thu, 03 Dec 2026 06:35:04 -0800 (PST)
+X-Received: by 2002:a05:6000:2c13:b0:4aa:5396:a7ad with SMTP id ffacd0b85a97d-4abb16e2e36mr84753573f8f.31.1796308503286;
+        Thu, 03 Dec 2026 06:35:03 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm84182284f8f.51.2026.12.03.06.35.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:34:05 -0800 (PST)
-Date: Thu, 3 Dec 2026 16:33:59 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Tyler Baker <tyler.baker@oss.qualcomm.com>
-Subject: Re: [PATCH 6/6] clk: qcom: rpmh: add RPMh clocks for Seca
-Message-ID: <tcdn7twf5oyoq6iee7nlra5caucvs3evdeh6hzsrjnmubb2yr7@e6khc4cq52ol>
-References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
- <20261127-seca-clocks-v1-6-1781298e658b@oss.qualcomm.com>
+        Thu, 03 Dec 2026 06:35:02 -0800 (PST)
+Date: Thu, 3 Dec 2026 09:35:01 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: linux-kernel@vger.kernel.org
+Cc: Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org
+Subject: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
+Message-ID: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,40 +112,216 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-seca-clocks-v1-6-1781298e658b@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=OaENnRTY c=1 sm=1 tr=0 ts=6b117df5 cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=bG8cwxxhOAmPmBb1SQcX1Q==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=8J9WDd655L4JG9hY7V4A:9 a=CjuIK1q_8ugA:10
- a=WgItmB6HBUc_1uVUp3mg:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NyBTYWx0ZWRfX1y2V+rULd8Ip
- 6vxw9vgFA98CT4w5UqY+5UWcL1Wi7Irpgj374oaJH9ZnhjOGtASZca/Kl/iFlrxMiuDCf+Nf7bN
- PMgikeUgnF3XkP+ILdAcFJYqoEspa1e4T4A2gt3/P3H9MWTuVU7P2hDcv4A9kuMiKP6r0Nd4zX9
- bUq0SN0nvXBU+1kP0QqDEPSLnKnJuf1NJrh7oJiyTKXvWIG3T1r7lCZVeTS990PrfldOaUqcYCr
- XXhyTmaJI1t2CNqURTpGFU6Ke5Q5kinqSrXmlWbrn5LlLRPTTtIYcjgbRro2iYHWzJdcA/xc4ur
- fglf/d6IRPIybYmMXwE5tWu7fEdv6pMQwNRVJhyUfVvc2ciXvKuXbSBxnA2i9v5jJH4ErQ2KU3u
- cWwxWKm2OiMbbkPCms2+a+2Gz4+uhUL8PJcY0HlQ68/VmqR1MuoXkcRXEA2e80szU3GdH4eu0e2
- 9cVmgfgKUmefsZ4OrnA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NyBTYWx0ZWRfXzGB8r4Y5QXK3
- EQa51ST9MgosHYTTQklSu/p4MoLrwgdD0wdKtp0bwsZ1kFj5PWen2CfooAofQ8F6uwMxXx/bRDr
- f+9I8tZlG85szKzLVFct0jqzWu0BwQU=
-X-Proofpoint-GUID: KwaO79VTRfRrpZgnG8b2H-rVHLqLmfXn
-X-Proofpoint-ORIG-GUID: KwaO79VTRfRrpZgnG8b2H-rVHLqLmfXn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0
- priorityscore=1501 impostorscore=0 adultscore=0 clxscore=1015 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030057
+X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
+X-Mutt-Fcc: =sent
 
-On 26-11-27 12:41:35, Bartosz Golaszewski wrote:
-> Add the RPMh clocks present on the Qualcomm Seca SoC.
-> 
-> Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Some GPUs provide their option ROM through the ACPI _ROM method.
+According to the spec, _ROM, if present, must supercede the
+PCI ROM BAR, but VFIO currently provides no means to access its
+contents.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Let's report it through a new VFIO_REGION_TYPE_ACPI subtype:
+VFIO_REGION_SUBTYPE_ACPI_ROM.
+
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+
+---
+
+changes from v2:
+	leave ROM BAR alone to avoid a risk of regressions.
+
+ drivers/vfio/pci/vfio_pci_core.c |   1 +
+ drivers/vfio/pci/vfio_pci_priv.h |   9 +++
+ drivers/vfio/pci/vfio_pci_rdwr.c | 115 +++++++++++++++++++++++++++++++
+ include/uapi/linux/vfio.h        |   9 +++
+ 4 files changed, 134 insertions(+)
+
+diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+index fcbb2da860e2a..49ec5a3a29ae5 100644
+--- a/drivers/vfio/pci/vfio_pci_core.c
++++ b/drivers/vfio/pci/vfio_pci_core.c
+@@ -829,6 +829,7 @@ EXPORT_SYMBOL_GPL(vfio_pci_core_close_device);
+ 
+ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev)
+ {
++	vfio_pci_register_acpi_rom(vdev);
+ 	vfio_pci_probe_mmaps(vdev);
+ #if IS_ENABLED(CONFIG_EEH)
+ 	eeh_dev_open(vdev->pdev);
+diff --git a/drivers/vfio/pci/vfio_pci_priv.h b/drivers/vfio/pci/vfio_pci_priv.h
+index 4e7162234a2eb..1af780d7f1f37 100644
+--- a/drivers/vfio/pci/vfio_pci_priv.h
++++ b/drivers/vfio/pci/vfio_pci_priv.h
+@@ -44,6 +44,15 @@ ssize_t vfio_pci_config_rw_single(struct vfio_pci_core_device *vdev,
+ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite);
+ 
++#ifdef CONFIG_ACPI
++void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev);
++#else
++static inline void
++vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
++{
++}
++#endif
++
+ #ifdef CONFIG_VFIO_PCI_VGA
+ ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite);
+diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+index df88480876815..71ddf8f500508 100644
+--- a/drivers/vfio/pci/vfio_pci_rdwr.c
++++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+@@ -10,8 +10,11 @@
+  * Author: Tom Lyon, pugs@cisco.com
+  */
+ 
++#include <linux/acpi.h>
+ #include <linux/fs.h>
+ #include <linux/pci.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
+ #include <linux/uaccess.h>
+ #include <linux/io.h>
+ #include <linux/vfio.h>
+@@ -198,6 +201,118 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ }
+ EXPORT_SYMBOL_GPL(vfio_pci_core_do_io_rw);
+ 
++#ifdef CONFIG_ACPI
++/* Bound the firmware probe and cache to a reasonable option ROM size. */
++#define VFIO_PCI_ACPI_ROM_MAX	SZ_16M
++
++static ssize_t vfio_pci_acpi_rom_rw(struct vfio_pci_core_device *vdev,
++				    char __user *buf, size_t count,
++				    loff_t *ppos, bool iswrite)
++{
++	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
++	struct vfio_pci_region *region = &vdev->region[index - VFIO_PCI_NUM_REGIONS];
++	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
++
++	if (iswrite)
++		return -EINVAL;
++
++	if (!count || pos >= region->size)
++		return 0;
++
++	count = min_t(size_t, count, region->size - pos);
++	count -= copy_to_user(buf, region->data + pos, count);
++	if (!count)
++		return -EFAULT;
++
++	*ppos += count;
++	return count;
++}
++
++static void vfio_pci_acpi_rom_release(struct vfio_pci_core_device *vdev,
++				      struct vfio_pci_region *region)
++{
++	kvfree(region->data);
++}
++
++static const struct vfio_pci_regops vfio_pci_acpi_rom_ops = {
++	.rw = vfio_pci_acpi_rom_rw,
++	.release = vfio_pci_acpi_rom_release,
++};
++
++void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
++{
++	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
++	union acpi_object args[] = {
++		{ .integer = { .type = ACPI_TYPE_INTEGER } },
++		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
++	};
++	struct acpi_object_list params = { ARRAY_SIZE(args), args };
++	size_t size = 0, capacity = 0;
++	void *rom = NULL;
++	acpi_handle method;
++	int ret = -EIO;
++
++	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
++		return;
++
++	/*
++	 * Some firmware requires 4 KiB-aligned requests. Snapshot the image
++	 * at open so reads never invoke AML and the size and contents agree.
++	 */
++	for (;;) {
++		struct acpi_buffer result = { ACPI_ALLOCATE_BUFFER, NULL };
++		union acpi_object *obj;
++		size_t len;
++
++		args[0].integer.value = size;
++		if (ACPI_FAILURE(acpi_evaluate_object_typed(method, NULL, &params,
++							    &result, ACPI_TYPE_BUFFER)))
++			break;
++
++		obj = result.pointer;
++		len = obj->buffer.length;
++		if (len > SZ_4K || len > VFIO_PCI_ACPI_ROM_MAX - size) {
++			ret = -EFBIG;
++			kfree(obj);
++			break;
++		}
++		if (size + len > capacity) {
++			void *new_rom;
++
++			capacity = max_t(size_t, SZ_4K, capacity * 2);
++			new_rom = kvrealloc(rom, capacity, GFP_KERNEL);
++			if (!new_rom) {
++				ret = -ENOMEM;
++				kfree(obj);
++				break;
++			}
++			rom = new_rom;
++		}
++		if (len)
++			memcpy(rom + size, obj->buffer.pointer, len);
++		kfree(obj);
++		size += len;
++
++		if (len < SZ_4K) {
++			if (!size)
++				return;
++
++			ret = vfio_pci_core_register_dev_region(vdev,
++					VFIO_REGION_TYPE_ACPI,
++					VFIO_REGION_SUBTYPE_ACPI_ROM,
++					&vfio_pci_acpi_rom_ops, size,
++					VFIO_REGION_INFO_FLAG_READ, rom);
++			if (!ret)
++				return;
++			break;
++		}
++	}
++
++	pci_dbg(vdev->pdev, "ACPI _ROM region unavailable (%d)\n", ret);
++	kvfree(rom);
++}
++#endif /* CONFIG_ACPI */
++
+ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite)
+ {
+diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
+index e41437fa17ad0..0d77f860020e9 100644
+--- a/include/uapi/linux/vfio.h
++++ b/include/uapi/linux/vfio.h
+@@ -345,6 +345,15 @@ struct vfio_region_info_cap_type {
+ #define VFIO_REGION_TYPE_GFX                    (1)
+ #define VFIO_REGION_TYPE_CCW			(2)
+ #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
++#define VFIO_REGION_TYPE_ACPI			(4)
++
++/* sub-types for VFIO_REGION_TYPE_ACPI */
++/*
++ * The device firmware's ACPI _ROM image, when available. The region size is
++ * the exact image length in bytes. This region supports read() and pread()
++ * only. It is independent of the PCI expansion ROM region.
++ */
++#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
+ 
+ /* sub-types for VFIO_REGION_TYPE_PCI_* */
+ 
+-- 
+MST
