@@ -1,109 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276519;
-	b=fT8FRPf1bJ+gtX2ikcE4eludqWUUJDmeB5/wUfGqlY2IQHt6XP8Kmo7L8vtFEBmcIVxZ
-	 10B3BmlK/TvwGwFyhs9P8I97WXzSUBtzQBycvDujNbqyzJ//GGu5XA//9+asYKXPkWNyl
-	 lDpql3jtqve+62tYcMsH4evuUzEy2iuLxgQe60A4c1Fk99Vd/ltKFtH6MMOM533jaewRn
-	 RLOkuJS0JxyhM63f/tEjKEMEaKEpGGY7PqOjNsDvxUiV0VE9lE0LX3bAAZ0T3KmsZU3Og
-	 W32l3HDKQ1o7qFCRzJ6eUKWrpAauQ/Mi3Sv24/JvrccqU323QxNMGSZ7ryxiMcz5bBQ==
+	t=1796276624;
+	b=2y1TxDl/45tArwRZDfgqOQy0O6cZx1735MdxE0iq0CgwQnba2WxvW/PjOPMvboAN6uZb
+	 fcR44NwuvdkttM3Fx1zYm2HhU+C0R3cgI/1JJweS25S3nw0jt3IxcCApaQtXLwX92PuB5
+	 qyKxjrqVaaq+x3Dvk0nmRbFb6T6gY2NMfUFGHOAXk55hoTQoTLO7Vg7fuVpAiYNY36a76
+	 0McGc3uyff09YyRdCrImCgKeJPq4cu9feyqXJLGgKs4kSp1Wz+3Q1iPUvMYoZQmbNnvX+
+	 bd4urIszWujZYfhjX2hsb/glOimEd19+qChdOb2DrEl4ctAAjYFbhQfATyG7asAvrWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276519;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=;
-	b=I7SavberDgB015UGdthvtwwzV6M7GcEgNDJMSGZ0IBugHdNj1FIRCWp8l1nfUfWPVtyJ
-	 WB/fuIMdYxDlAWZ+rVGlOgJpe9IM+svqZm6f3IKpqIIKBHsPN4HX89UezSFldaLeI6pZs
-	 FZOeIPblXIZnihwMYv1AS6ylHduheDMHr6J897mqJHW6QsAsK2PDJbFXpOzUE4waW7MJF
-	 MHKl2Ho9MzE2YCVyBdFUBrRoGNSXVN8x0jnBmGDNFSIB5LnqWl96miYDjaZOUrW6z1qgi
-	 ui0F62hmIs0e+xq6AZRrNAe9s/OwSp0RnBI6rk3OsIWYXzzNVp+m44rdNrvI73x6mvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276624;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=moOMO7pYl9pJaPuR6pKLk8Xarp9K8ltDVm/aQCkv1I8=;
+	b=XFl3GkFoxc1UX7ls1D10RXx+BM17KOMDhGt107rpe3JiHsODJSMPcFWB6RO62R89uj3f
+	 orb1iZFH1cBH261un4wRJ16cIy4mIxwbCAI/PteqljOp+7rMHJIyIDLFxatHHso3EmECU
+	 8u53ces5DHcoS6+TX6Ph0SFlq7DYSJWiz2fimkMA6jMxH2JNMlm1DnGP2CWFvwEZ3DdNe
+	 PMSp3b3GGK6CbsK/q7sbwuM2y0HW3BukqpNLy3poDX3WkXtvSUd/t5V6pmxuSU3s7NpeB
+	 UhccqBaCY4y51yTN6hCBVlEAUDcGen72LLUcHYSit2MZi9CsHbnzpNa0k38fxRDUQGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=OpHWrpPS;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UiUD9zoq;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B11606A322;
-	Thu,  3 Dec 2026 05:41:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B11606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C7E606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C7E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=OpHWrpPS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=; b=OpHWrp
-	PS0QvBUeiXGwHmXG4CHCvTHO6RZNkqONcD23HHnIvGEKbCMoe3D9kJz0XvFOVPUW6a1Zsf0Ifp3N4
-	EDftJrvFxKCcAEV1Zk2tJWRUOG/5w8GdFhrjdrPTSAgZI2zCKQnJk4V1PxPY3xpknQQ2exsChTyOR
-	mlqO2hMqhxoAmf45Iobqrp2kel96lyjTHdh92IMp8rpE4JeL/S957kEZu5uKvFHPmJPCeD6X2VLQs
-	93z8ooXlMI5W5ZY2Pj+WcmmlnQfZNzR7EE+9QCYCzRKtNHXC4kg3N6X4v31ObwjhpaV8rtLLm1z7M
-	zAxf0Rm8zJlo/xw/tsIc9mUtRoGg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xYzZS-000000022Ld-0rvX;
-	Thu, 03 Dec 2026 05:41:30 +0000
-Message-ID: <90ec67f853ebf4424c9c76b4c05cebec748ad845.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 05/54] s390/boot: treat dashes and underscores
- alike in parameter names
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:41:30 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UiUD9zoq
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796276620; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=moOMO7pYl9pJaPuR6pKLk8Xarp9K8ltDVm/aQCkv1I8=;
+	b=UiUD9zoqHBB3DMsstLhONyZEYE8WbClactNWBlirSgD6rGR3AI4g5sQdvQmo/Cebo5Y/L96HxvGu09eLxKOWuPDmmAn5fVGn04kcHfBvmchHa+LFUUHD6tCCbp0SP3ISGfX0c8eC1qZNCLIPDLF/3aXEc0i9BWfkHlZ9mXEqbv4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGD47gm_1796276619;
+Received: from 30.221.129.217(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGD47gm_1796276619 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 13:43:39 +0800
+Message-ID: <b6b98ae9-ba00-4d25-8164-11e46ba1a2d3@linux.alibaba.com>
+Date: Thu, 3 Dec 2026 13:43:38 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,19 +53,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v15 07/10] ocfs2: switch dio write path from
+ buffer_head to iomap
+To: sashiko-reviews@lists.linux.dev, Heming Zhao <heming.zhao@suse.com>,
+ Christoph Hellwig <hch@lst.de>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com>
+ <20261202143507.1754776-8-joseph.qi@linux.alibaba.com>
+ <sashiko-outbox-246055@kernel.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-246055@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> Dashes and underscores are equivalent in the names of kernel
-> parameters,
-> and the kernel compares the names with parameq(). The decompressor
-> uses
-> strcmp(), so it ignores "relocate-lowcore" or "prot-virt=3D1".
->=20
-> Compare the names like parameq() does.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->=20
-Reviewed-by: Rik van Riel <riel@surriel.com>
 
---=20
-All Rights Reversed.
+
+On 12/2/26 11:09 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] ocfs2: stranded OCFS2_DIO_ORPHANED_FL on failed or short
+>   extending direct writes
+> - [Medium] ocfs2: w_desc kvcalloc churn and O(N^2) scans in
+>   ocfs2_dio_wr_map_blocks()
+> --
+> 
+> commit 842dc9fe75b01af0050260d527cbd4edb7427f5b
+> Author: Heming Zhao <heming.zhao@suse.com>
+> 
+> ocfs2: switch dio write path from buffer_head to iomap
+> 
+> This commit converts the ocfs2 direct I/O write path from the legacy
+> buffer_head API to iomap, introducing multi-cluster block mapping in
+> ocfs2_dio_wr_map_blocks() and moving orphan management into
+> ocfs2_file_write_iter() and ocfs2_dio_end_io().
+> 
+>> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+>> index 4b76be5909689..8d903c55749a9 100644
+>> --- a/fs/ocfs2/aops.c
+>> +++ b/fs/ocfs2/aops.c
+> 
+> [ ... ]
+> 
+>> @@ -2755,6 +2797,548 @@ static int ocfs2_write_end(const struct kiocb *iocb,
+> 
+> [ ... ]
+> 
+>> +/*
+>> + * The most a single mapping handed out for a direct write spans.
+>> + * It bounds the memory of the write context, one descriptor per
+>> + * cluster.
+>> + */
+>> +#define OCFS2_DIO_MAX_MAP_BYTES	(16U << 20)
+>> +/* A mapping always leaves room for at least one whole cluster. */
+>> +static_assert(OCFS2_DIO_MAX_MAP_BYTES > OCFS2_MAX_CLUSTERSIZE);
+> 
+> [ ... ]
+> 
+>> +static int ocfs2_dio_wr_map_blocks(struct inode *inode,
+>> +				   struct ocfs2_map_block *map,
+>> +				   unsigned int flags, void *owner)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	/*
+>> +	 * Only take what is of the same kind as what is at the start:
+>> +	 * all of it is a hole, or all of it is unwritten, or all of
+>> +	 * it is written, in one extent.
+>> +	 */
+>> +	probe = *map;
+>> +	probe.flags = 0;
+>> +	ret = ocfs2_map_blocks(inode, &probe, 0);
+>> +	if (ret) {
+>> +		mlog_errno(ret);
+>> +		goto unlock;
+>> +	}
+>> +	map->len = min_t(u64, map->len, probe.len);
+>> +	len = map->len << blkbits;
+>> +
+>> +	/*
+>> +	 * Note, Zeroing the gap between i_size and the write is done
+>> +	 * once per dio by ocfs2_dio_zero_eof() before the io is issued.
+>> +	 */
+>> +
+>> +	/*
+>> +	 * Remember what this attempt covers: if it fails after it has
+>> +	 * zeroed the head/tail folios, the folios have to be cleaned up
+>> +	 * behind the locks, see out below.  touched_end stays at pos when
+>> +	 * nothing was zeroed, and is 0 when the write context was never
+>> +	 * reached.
+>> +	 */
+>> +	ret = ocfs2_write_begin_nolock(inode->i_mapping, pos, len,
+>> +				       OCFS2_WRITE_DIRECT, NULL,
+>> +				       (void **)&wc, di_bh, NULL, owner,
+>> +				       &touched_end);
+>> +	if (ret) {
+>> +		if (ret != -ENOSPC && ret != -EDQUOT)
+>> +			mlog_errno(ret);
+>> +		goto unlock;
+>> +	}
+>> +
+>> +	/*
+>> +	 * The write context says how many of the clusters are really there.
+>> +	 * It is within what we asked for, what is mapped is up to the end of
+>> +	 * the last of them.
+>> +	 */
+>> +	desc = &wc->w_desc[0];
+> 
+> [Severity: Medium]
+> Does passing up to OCFS2_DIO_MAX_MAP_BYTES (16MB) to
+> ocfs2_write_begin_nolock() cause vmalloc churn on wc->w_desc and quadratic
+> descriptor scans when allocating into a hole on fragmented free space?
+> 
+> With 4KB clusters, a 16MB span has w_clen = 4096, so
+> ocfs2_alloc_write_ctxt() allocates a 96KB w_desc array via kvcalloc()
+> (falling back to vmalloc) while holding ocfs2_inode_lock() and
+> ip_alloc_sem, even though ocfs2_dio_wr_map_blocks() already clamped
+> map->len to a single uniform extent via ocfs2_map_blocks() and only reads
+> wc->w_desc[0].  When filling a 16MB hole where ocfs2_dio_alloc_clusters()
+> only obtains 1 contiguous cluster per call, iomap_iter() advances by 1
+> cluster and calls ocfs2_dio_wr_map_blocks() again for the remaining hole,
+> repeating the kvcalloc() and re-scanning all remaining clusters in
+> ocfs2_populate_write_desc() and ocfs2_dio_trim_write_ctxt() up to 4,096
+> times for a single 16MB write.
+> 
+
+A performance issue in case a fragmented 16MB, not a correctness bug.
+I'd rather leave it un-resolved in this series.
+
+> [ ... ]
+> 
+>> +void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end)
+>> +{
+>> +	struct ocfs2_inode_info *oi = OCFS2_I(inode);
+>> +	struct buffer_head *di_bh = NULL;
+>> +
+>> +	if (READ_ONCE(oi->ip_dio_orphan_pid) != task_pid_nr(current))
+>> +		return;
+>> +
+>> +	/*
+>> +	 * @end is 0 when this write added no orphan entry; leave any entry a
+>> +	 * previous write of this task left for the recovery.
+>> +	 */
+>> +	if (!end)
+>> +		return;
+>> +
+>> +	if (ocfs2_inode_lock(inode, &di_bh, 1) < 0) {
+>> +		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
+>> +		return;
+>> +	}
+>> +
+>> +	/*
+>> +	 * Reaching @end means i_size covers every cluster this write
+>> +	 * allocated, so the entry can go.  Otherwise keep it for the truncate
+>> +	 * recovery in ocfs2_add_inode_to_orphan() and give up ownership so a
+>> +	 * later write by this task cannot remove it without truncating.  A
+>> +	 * physical cluster count cannot show this on a sparse file, so only
+>> +	 * i_size reaching @end is trusted.
+>> +	 */
+>> +	if (i_size_read(inode) >= end)
+>> +		ocfs2_dio_clear_orphan_locked(inode, di_bh);
+>> +	else
+>> +		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
+>> +
+>> +	ocfs2_inode_unlock(inode, 1);
+>> +	brelse(di_bh);
+>> +}
+> 
+> [ ... ]
+> 
+>> @@ -3304,10 +3635,156 @@ int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
+> 
+> [ ... ]
+> 
+>> +static int ocfs2_dio_end_io(struct kiocb *iocb, ssize_t size,
+>> +			int error, unsigned int flags, int level)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	if (error) {
+>> +		/*
+>> +		 * Do not convert on error: dio->size still counts bios that
+>> +		 * failed, and a short write may leave the cluster tail
+>> +		 * unzeroed, so converting would expose stale disk blocks.
+>> +		 * Leave the extents unwritten (reads return zeroes) and the
+>> +		 * orphan entry for recovery, drop the zeroed folios, and
+>> +		 * report the error, as ext4 and xfs do.  Give up orphan
+>> +		 * ownership only if this write owns it: an async completion
+>> +		 * runs in a worker and must not clobber the pid of a
+>> +		 * concurrent extending write that added the entry.
+>> +		 */
+>> +		if (READ_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid) ==
+>> +		    task_pid_nr(current))
+>> +			WRITE_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid, 0);
+>> +		ocfs2_dio_cleanup_pages(inode, &unwritten, false);
+>> +		ocfs2_free_unwritten_list(inode, &unwritten);
+>> +		ocfs2_rw_unlock(inode, level);
+>> +		return error;
+>> +	}
+> 
+> [Severity: High]
+> Does leaving OCFS2_DIO_ORPHANED_FL and the dio orphan entry on disk when an
+> extending direct write fails or completes a short buffered fallback prevent
+> the inode from being deleted if it is later unlinked?
+> 
+> When a cluster-extending direct write adds the inode to the orphan dir in
+> ocfs2_file_write_iter() and then fails (for example, an extending write at
+> EOF with an unmapped user buffer that hits -EFAULT in
+> bio_iov_iter_get_pages(), or an -ENOSPC in ocfs2_dio_wr_map_blocks()) or
+> bounces on -ENOTBLK to a short buffered write where i_size_read(inode) <
+> dio_end, both ocfs2_dio_end_io() and ocfs2_dio_clear_orphan() clear
+> ip_dio_orphan_pid and leave OCFS2_DIO_ORPHANED_FL set on disk:
+> 
+> fs/ocfs2/inode.c:ocfs2_delete_inode() {
+>     ...
+> 	/* Skip inode deletion and wait for dio orphan entry recovered
+> 	 * first */
+> 	if (unlikely(di->i_flags & cpu_to_le32(OCFS2_DIO_ORPHANED_FL))) {
+> 		ocfs2_cleanup_delete_inode(inode, 0);
+> 		goto bail_unlock_inode;
+> 	}
+>     ...
+> }
+> 
+> If the file is subsequently unlinked without another extending direct write
+> occurring first, ocfs2_delete_inode() refuses to wipe the inode while
+> periodic background orphan scans (ORPHAN_NO_NEED_TRUNCATE) skip dio-
+> entries, leaking the unlinked inode, its allocated clusters and its orphan
+> entries on disk for the lifetime of the mount.  In addition, if the write
+> failed before allocating new clusters or did a short buffered fallback on a
+> file with fallocate(FALLOC_FL_KEEP_SIZE) extents past EOF, leaving
+> OCFS2_DIO_ORPHANED_FL set causes the next extending direct write to
+> truncate those preallocated extents in ocfs2_add_inode_to_orphan().  Also,
+> if __iomap_dio_rw() returns -ENOTBLK and ocfs2_dio_upgrade_rw_lock() fails,
+> rw_level becomes -1 before jumping to out:, skipping
+> ocfs2_dio_clear_orphan() and leaving ip_dio_orphan_pid set to current->pid.
+> 
+
+This is a pre-existing one, and I'd rather leave it un-resolved in this series.
+
+Thanks,
+Joseph
+
