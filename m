@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288900;
-	b=RmnpN2CTTT0fVX3/CayHZvuZ1cnzo491QcV5TtBt3yJjtQXmXOMj6dHSTlQcbNgW63Pc
-	 IXBj168Zao5LY4Im8Xh8mpnHL5pcfRG7kYMpyr1n7njEc7K0Bga0LaFbN3IKWFNfyly3f
-	 plqts9/I6YfFwrLYX51aVHsbcugPRjO62Me1uzJWDAlz+2xUs3JnHJwZNLqSw2Wxsp4Wu
-	 qb+COI4pcmLAvd458hxwKrcFzuFCo1aKFYWpzOjU/nDhQIbT3xiZnbShNgXg3r4iTomut
-	 d9tj8DiDztd+YNu6EfzDxkwhxPfWx59PDfCiNsQqPjVfx9Cm3Syyd9qIf8AKFfieM1A==
+	t=1796288978;
+	b=oHZPh0DFuTTXJREXIkZmciumRAOBlYXn1A8fIxrYbBhrjvgZ+zpJmX80WHSUiLXPivH6
+	 RhDX1vPBtpcdWu+AVgPnxYiIgDzHoYkJCIzFOEGnh78AEaVPsos78ynp2VGL/XGYTsvtY
+	 2MzCj9g/BQVNFrrB3/Vc4Qnxpsm3X4L2/Ki4mFTdyaiJUMniRBFR393MPuY8DS1zKuRNs
+	 V/8rxk0UHIbBsvy1uj1xmS5/NhsHQkclYyrgbkFBK2+3vfhiBUES/zw23PCoXVlUOyrRO
+	 5Puhv+Csgo3Mkh9Zv8P0IaBSqTXrJ3Xi5DkYiKlqyYWA0ZHCEDn8C6xYb7rtexkEE+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288900;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=C9nZ+frO3WnGNYg8csgESuqiRYAS7EtFlaafYahIOFc=;
-	b=yK0ogoWrvGkDtGjTXrMkjmCBH6ybhxEZThaxDitGoE/ltTpsWkwRcBX0/0ex2HCeVXwj
-	 XItGIKZutb7tQB5NqYLR1wSNMg/VzQ3yFobajxkW961HZTr9SwcLh7rjbxN8vp2jIqSCV
-	 /iez7ZC6sY5O+q8oqV/gfMqytkSvW8bx1kdU+gGtgUcmDXkxB/jdGwWi3/8bholW5Zi1R
-	 raWFX5JCgogl20woLmw1t7S8dGfVwU3csvd3/BFY2h9Wyi16RWz1m5MYO8YrjMffXqBBP
-	 B7Xv/JGKdGbCY3w1G2OnYeqTUhad3rsM/eRxMu7l2TVzshR5BvO+LGxJlCzqED9tbtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288978;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=VmcSP2CP0Gyw8YOpqG74VnAMcyM5bXTG/WJjyrIh/lQ=;
+	b=LHuZNwzK8UHuIQcKrVDnBlOpLdwJwGhlFavDvzPyskweqHE09RQfIgAHOPVrXgtnlX62
+	 o6umvnazbInlssbjXax/LwWRI5T2BkOez32xrIGwcNB5EbIS8Zr+pAu32MARQemW1DZKc
+	 ss2xEm1Jd63+1O2DDzeJS0QxKAZ47zbBQEwejsLbwJ7ZxgMiWV9gGdRL3/NZRnohgWErf
+	 nHvjzrySxTg13HghKAUI60euH1gZ0Pfg6vU1I7sp6b63Qdmbvai/VEvJR5cAXUxATZ1jl
+	 5BIqrLeNDonK/pUybGBK8fW5/3Whla+/G5KO6lYb4XlBrMtdD4jTUyuawrEdfZIN02Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y0ah8t4s;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=KOo5JNcE;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD81606A322;
-	Thu,  3 Dec 2026 09:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD81606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1D4606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1D4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y0ah8t4s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796288900; x=1827824900;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=C9nZ+frO3WnGNYg8csgESuqiRYAS7EtFlaafYahIOFc=;
-  b=Y0ah8t4svTcvlTdTE8W0EPj22OSCqqqyOGn/Lun0FzGAtVxtbtE7P5n7
-   pNDG5AxQC1sjqlC4XTLhkJNG1+t+cJD2VIybHxBY5Bxq+IB6DHT6/wXGI
-   E5A0trVHdjKPV4Z1tNr7Nmivlyfc3cZ3NM9imPolWddMpkiAN6zYrhVBO
-   Q3wy1LgORnF8wic9kgs5tkBvhMGvmBc5ndz5MFbEDrPnQMbIDDz9z4azF
-   yobabVPT2Tvv5+Hq/1m6wQJbKsXwOK78mRLhAleBRdAhm7qg/UPFWuwc/
-   rjX8Ogs2hTwE3ci5HaocSK3r8A1WRg2lz2UAqyxVV2KTVx2eXT61suRs7
-   g==;
-X-CSE-ConnectionGUID: sCJHG1M1RUKT7K9GPsIuXg==
-X-CSE-MsgGUID: gWc3ElVYQcaj3OEBBGvBuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5236506"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5236506"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:08:19 -0800
-X-CSE-ConnectionGUID: K8+vsKQWSFGwAODCgkw42Q==
-X-CSE-MsgGUID: S+o4tSOOTcGafjf/5rGL4A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13793720"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:08:13 -0800
-Message-ID: <c613bc80-6a25-4237-998c-d6d4aec5e90f@linux.intel.com>
-Date: Thu, 3 Dec 2026 17:08:10 +0800
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=KOo5JNcE
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jg82k55S2zKnCL;
+	Thu, 03 Dec 2026 10:09:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796288974; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VmcSP2CP0Gyw8YOpqG74VnAMcyM5bXTG/WJjyrIh/lQ=;
+	b=KOo5JNcE7dT2SSNHPEnBSNan7hz6o0Ue8yMT4UELjkWMcs0V9bL1rMGKwdz7iBBugJqrmI
+	oRWjGV7dZ7tfvauAHoZ7F/HxX3tvl0qj5cdmH539hd7fWHLK0FyeAhUdJTR0hM2ajQWBNe
+	HTAlSF6QeLkM5Yi+jlmsLWzJ2wtrKUExhSz4sPmD+JZoTt+Xmzbl0pMbub78A9BJdtQrRr
+	npdo/fVCPHv3PaHwbxQuIN1q59lQJlFwfjjSLE7lqHVhiltbYVCLpiKyt9Wx/9Nm+o/HN6
+	D63QLeKAX3Mj+m6U5IwplB9jDcagWpH0hPn/6Jax3vxAzsLV+/g6rGd5mND8sg==
+Message-ID: <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
+Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Gyeyoung Baek <gye976@gmail.com>, Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
+ Heiko Stuebner	 <heiko@sntech.de>, David Airlie <airlied@gmail.com>, Simona
+ Vetter	 <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, Philipp
+ Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Christian
+ =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>
+Date: Thu, 03 Dec 2026 10:09:31 +0100
+In-Reply-To: <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
+References: <20261202100555.3122236-1-gye976@gmail.com>
+	 <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
+	 <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net>
+	 <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,128 +83,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] perf/x86/intel: Handle overflows of counters
- stopped by a throttle
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261203062703.15346-1-john3@mailbox.org>
- <20261203062703.15346-5-john3@mailbox.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261203062703.15346-5-john3@mailbox.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: c44bb118151934b02b0
+X-MBO-RS-META: bde373gwpeoi3mh6bjbyet3cddb8y19d
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
++Cc Christian
 
-Thanks.
+On Thu, 2026-12-03 at 13:12 +0900, Gyeyoung Baek wrote:
+> > > In general, the problem with why a single entity does not work really=
+ is
+> > > that drm_sched_entity_select_rq() has this artificial coupling
+> > > preventing run queue / scheduler changes while there are queued or
+> > > active jobs in the entity. In the ideal world it should work.
+> >=20
+> > Scratch this, I got confused due context switching. One entity shouldn'=
+t
+> > execute in parallel to itself is fundamental.
+>=20
+> Yes. So an entity alone can't run jobs that don't depend on each other
+> concurrently on the cores of hardware like rocket.
+>=20
+> I think drm_sched needs a new queue object, separate from the entity,
+> that orders jobs only by their dependencies:
+>=20
+> - An entity orders its jobs in two ways:
+> =C2=A0 1. the dependency fences of each job
+> =C2=A0 2. the order in which the jobs were queued
+
+I don't think that's a formally correct description. jobs within an
+entity are always ordered as FIFO, hence point 2 from your list.
+
+Dependency fences merely determine which entity is runnable.
+
+>=20
+> - The problem is 2. Because of it, a job waits for the job queued before
+> =C2=A0 it even without a dependency, so rocket had to work around it with=
+ one
+> =C2=A0 entity per core.
+
+Can you elaborate a bit more how your hardware works. So what other
+drivers call their ring, for you consists of multiple cores, and each
+core can process 1 job in parallel?
+
+If my description above is correct, then it would seem that having one
+entity per core is the right thing to do. Or do they then not match the
+user(space) queues?
+
+> - 1 can express 2: if each job depends on the previous one, we get 2.
+> =C2=A0 So an interface that orders jobs by 1 alone is the more general on=
+e.
+>=20
+> I also think drm_sched should provide this, as other multi-core
+> accelerators need the same (e.g. the thames driver). I only did it in
+> rocket to start small.
+>=20
+> Please let me know if I got anything wrong so far. Otherwise I'll send
+> an RFC.
+
+drm_sched is unfortunately not a very stable code base, so if we can
+avoid a big rework completely re-conceptualizing the concept of an
+entity, that would be kind of nice :(
 
 
-On 12/3/2026 2:27 PM, Oancea Catalin wrote:
-> handle_pmi_common() tests cpuc->active_mask while it walks the status
-> bits. When perf_event_overflow() throttles a group, in the loop or in
-> the PEBS drain before it, the other events of the group are stopped
-> and the loop skips them, also when they have overflowed in the same
-> PMI.
->
-> The status bit of such a counter is acked, but its period is not set
-> up again, and the counter is restarted as it is when the group is
-> unthrottled. The event then delivers no samples until it is scheduled
-> in again. Two identical events in one group, on a Core i7-14700T:
->
->   $ perf record -c 20000 -e '{cpu_core/cycles/u,cpu_core/cycles/u}' \
->         -- taskset -c 4 ./spin
->
->   cpu_core/cycles/u  349634 samples
->   cpu_core/cycles/u   60173 samples
->
-> Take a copy of active_mask on entry, before the PEBS drain, and walk
-> the counters which were active then, as in the AMD and the generic
-> handler.
->
-> With the change both events deliver 337035 samples.
->
-> An AI coding assistant (Claude Code) was used in the analysis and in
-> writing the patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org # needs adjustments for <= 7.1
-> ---
-> ./spin is a loop in user space. Debug prints in the handler (not part
-> of this patch) show what happens to a skipped counter without the
-> change: it is started again without a reload at every unthrottle and
-> only gets a new period when the event is scheduled in again, up to 0.9
-> seconds later.
->
-> The PEBS case: group of cycles (period 20000) and a PEBS instructions
-> event which interrupts for every record. The PEBS drain throttles the
-> group and the cycles event's pending overflow is skipped. It delivered
-> 6257 to 13360 samples per second without the change and 25836 to 26002
-> with it, which is what its counter says.
->
-> The second hunk sits right above the drain_pebs call in the loop, which
-> Dapeng's pending "perf/x86/intel: Fix draining of un-overflowed PEBS
-> buffer in PMI handler" changes. I can rebase on whatever goes in first.
->
-> On the Fixes: tag: the skip needs the group stop which 9734e25fbf5a
-> added. The sample numbers were not better before it, though. On its
-> parent the sibling delivers about 2000 samples per second in the same
-> test, as far as I can read because a throttled sibling was only
-> unthrottled when it was scheduled in.
->
-> On stable: 7.2 and later take the series as it is. In 6.18.y the first
-> hunk of this patch has a different context line. I ran the series with
-> that one change on 6.18.66 on the same machine (same tests, same
-> result) and will send the backport once this is in mainline.
->
->  arch/x86/events/intel/core.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-> index 88a60d3e4eeb..ea109b262a21 100644
-> --- a/arch/x86/events/intel/core.c
-> +++ b/arch/x86/events/intel/core.c
-> @@ -3821,11 +3821,20 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
->  {
->  	struct perf_sample_data data;
->  	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
-> +	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
->  	int bit;
->  	int handled = 0;
->  
->  	inc_perf_irq_stat();
->  
-> +	/*
-> +	 * perf_event_overflow() can throttle and thereby stop the whole group,
-> +	 * from the PEBS drain as well as from the loop below. Remember which
-> +	 * counters are active now, so that a pending overflow of a sibling
-> +	 * stopped that way is still handled.
-> +	 */
-> +	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
-> +
->  	/*
->  	 * Ignore a range of extra bits in status that do not indicate
->  	 * overflow by themselves.
-> @@ -3936,7 +3945,7 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
->  
->  		handled++;
->  
-> -		if (!test_bit(bit, cpuc->active_mask))
-> +		if (!test_bit(bit, active))
->  			continue;
->  		/* Event may have already been cleared: */
->  		if (!event)
+Thx
+Philipp
