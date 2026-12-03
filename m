@@ -1,110 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304764;
-	b=Tt+371kiO016R2qA6/nXrQrM3iGz6HX2wLZF1FPfeQS/nsAOOG8oDXpFM8Al3SXXcbvk
-	 n/vz3FfZZwTIzsg7oHVM/XK5/ptj8psm/MhAv5Iue4x7JH7uCUl6Y+MiWlUnwt1RZuX9S
-	 Zxc6QuJcdWdqHNbzIRLjZfBS+AtfW/+WQXn/3YWOYd3fY+ElymcedH5mENxOgiJEzxBOT
-	 VM11/SOpLASxFaC0UrZX9hAZf2ZRZFyZGWkPs5+baMEKs+Hb4ijKByGeKikjyXaaGCNbF
-	 2JXhhqGUPeiYXrhMDpc4gzNcn/HdWwyF9bMdg0drldq5Uw692mNGe3nwXQz/ncSqqTA==
+	t=1796304775;
+	b=Iu5aGkV+BsarQXnDAETEMPH6SYJBtsljSTpDajfrgx3X44bfvTQJu4fj7T9xEcLRYicD
+	 SKZWM7/1UGwmBM82CoLC9E1DwIP1L8jNH/D0rVNZe5pM+2laaL4CmsXG985yEjl46+vbi
+	 3d9bqfG/rwFBB/dGDilmJ4lgzC/BHIX4j5NTRAnmNTYamYqhrAWD61eadPyqGmebfo8ZR
+	 jIvJEnyhAAFO2eJFIQYYExsWeGm7s5fV3c4jX/KJvHprd+dI76R1KYrM+C4OyqrmoTuNk
+	 JRh3Ka65uDqcEMpMEkg7jKf22KqhY1+AsNbGG5unr7DNtnqWvZNY8SQb23FFekIl2Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y0PK4LYRgYdU0iXAdOiB3SlWKlyBdmjxAe4hR9QGyP0=;
-	b=nRpWIqFUTY9XRIuGgMdrsnZFYTvruSeatNHrv8Vva6B8ST92rXYQABg7twGA/fCE7Vac
-	 352SfhjC3VeQyZOwY1znTEDX/vsrj2r0rZIHmOXk+Q4vMwlPGJsExRV+96qzWEeS6ruRW
-	 CPy1ov8esEmSnsm04LRiu9tlOVqoXipMSAZp2IF4TWFzHCIB0ZbFwYwKRR8jWMtLrslOK
-	 UoMALVdTuf6lGMT008rmi49hSmm4xmkEcpPvtmnZAXnrNDy8eRDEH5ODdmL3aOzVeE2z1
-	 1BxNYGn+f/SCyvgUIhMapgzvwUD6AwJlKT/v6CJZOjGqaZXIiPWCsCoA8HvpL8ZTuMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VqexzPnoqulfHq3we72Y0pSPltc4LLxzj2wPCg9HUp0=;
+	b=wVt/6E9JA3TiCC4JrN/c4kZA3Ni+N+TlJhbh+kHzvI0bqa3u4mIMYx83C2tNX7NyyNIg
+	 fNnM+RYQxXvHNRJP6YrikH4LCMv0Btn6ctcVgXrUo7vFDXQfIAXYrCJ964WAhnfF6s5MP
+	 Tm9iD/kalq5y+0EdILRD9DQ2IP9yaNx+xLbDa659e81T+4A8QrqelhWA1Fx9eVOLVoj+L
+	 ox0fKdOCXl1iipMYBvh5Z78obXCzeqVnoRaHoNS7MQT8ioB7Dgw5HNjEEhc/itZiJOE6/
+	 tKXcYiPTJJ3W+ABkYnDDqPO0/gTb282i8NR9qPL422J0ewTXupGG07pw+QwNlFpwmIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lANFKN1a;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bjd+F9bm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913FE606A684
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913FE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5B171606A330;
+	Thu,  3 Dec 2026 13:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lANFKN1a
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso145305965e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:32:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796304762; x=1796909562; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y0PK4LYRgYdU0iXAdOiB3SlWKlyBdmjxAe4hR9QGyP0=;
-        b=lANFKN1ay8v2Vj3Un/L1yeDXbIyc7r4JF+2CcPHxfjLmghdaaCmYMSzeae8vNvBtx+
-         nfgMpra5TTqY8nSWku/vnONSBhA/s/H41UOti/h8qA3eTkSCdWxDWC6WIeU8JSSAavOU
-         jhPvQphBLEFr/Dphijuo3LTMIkJtfPLI/n3z+vhw4mrd/VKP0NNinOob8h4ofZL7TYGb
-         sYDrDbDYrM/dLHsjC0UKcFKF56kcbc7dl7PnkcALN/AmkVOVqrxGolcAZGmZcIwOGSic
-         C1Ki1ytSwxL+UP6aGroZefUiPlRLf28VrHYB57SiBS+yiA0GWK9LWza/kfUW3qIM3Ab6
-         Ar/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796304762; x=1796909562;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y0PK4LYRgYdU0iXAdOiB3SlWKlyBdmjxAe4hR9QGyP0=;
-        b=LQz8EIN9lVpIsYlJvOlynr9NJLHr+KcbGFRSJO0riMIv9wna5NLLamaadBXI46ugDk
-         1dYpGP6uFXvQGCN+fNZW2zJN7GwSEkTirPnxKRniUmPYEEunNBKS9kV/hvePBGfX1+uZ
-         0UuJQhQZktjlP4pg6uCBzJyV7wVEYIgDvbOif5jhY82M4fC2ZOfwU7NsoMndSdC7LMza
-         938iTOUJ2pIL8FSZEBjSA6u0sdCzAeZZsuZ8diEu2A22b2fMeMFuRHAQHozkhxY7YIda
-         iibhAp1xgnzzU8Fk7sL28R2cMhXlsZpDm/YlLhyLJeFNHEy3jXnXpW7hC+AbyLWCNgsU
-         g1UQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYWhkVZ92BhsAh3PoapxHYvodnO2B1fg8pCQjX4bxoj9H9LI6c669ufoG07eWEsFqiyWMJ8iDMej4uHy4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9m6KmXUxMo1616lwldtJ9OJt0MZ5KXfzV2/aeQAH9I8Mvl3vMl
-	3AujlHk8yAauvNyuipHyOoyojM7GKYZJddNK5nFs12I1wH32VKnMRhuu
-X-Gm-Gg: AZFdTZfkJABz/HvecWeFqA27CywrYHry4huhGwcZ6JFqTVBaJiV1kWU8b8Wt8kSx1RR
-	xjW+7775T0oTeEoLkR7JIJETe15ZAT/t01kWvuJfgsvxegL1LWhkVJiSiPVBMniBNraivb6AVXo
-	yEs4BTl1LvLR8LLVV/x4qXN6SI9eJ0LS8s1EKRp9HSEhti7kupEjRDBX3r5gw/2x8MkKQxFOHmI
-	62WvNtqWxStLsirf6Fw9l8BHL1WYcg8ymUSjXprMC2Bea4617sjCdZImxiliYKnmdmwoOjC06w1
-	yzAVFOGVkeJhKcjtmt0OP2gLjO63iu+rUnBh9VLZyfEWFnLGH52c7t4xoo8VbRZjMKPESAOKHqw
-	S67iVKZsthhSfoO1wfW1HiyRv7DnbHxlnjdyTO3kXCS4W8mEB5HoERH7wtpjA7DRHh8lwCuO9nF
-	WZfxRxDZ5nGAyQlJPZs4pD/qMl7kR7XTpEk5tPrtSQdpg0bl5OLkjeu39oM/I0ewMyL1Fv//iwE
-	iYeIba4OunP6LK5QXZiYvTPfBU+zkqCqwj/3o+IwwHlwWMt7kEyuRfxl/Zuny+vhUogrlCMzsl/
-	H6tHNRRPUbAdYTVvfVtGoFVC5opiyoAjt3VO0LMliaMflTI=
-X-Received: by 2002:a05:600c:638f:b0:4bb:d58e:eaa8 with SMTP id 5b1f17b1804b1-4bbd58eefe7mr95404135e9.1.1796304761978;
-        Thu, 03 Dec 2026 05:32:41 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792besm74326105e9.4.2026.12.03.05.32.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:32:41 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v1 bpf-next 3/3] selftests/bpf: Test xattr kfuncs on the new sleepable inode hooks
-Date: Thu,  3 Dec 2026 13:44:07 +0000
-Message-ID: <20261203134411.1092433-4-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
-References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bjd+F9bm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 437911F000C1;
+	Thu,  3 Dec 2026 13:32:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796304775;
+	bh=VqexzPnoqulfHq3we72Y0pSPltc4LLxzj2wPCg9HUp0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Bjd+F9bmN6Xxa4wgyak9jrLEcvgvuebkkOU96weogOmZbeYH5PtC/TCkpfTLHi1hA
+	 QMwQWOzoiZChNcC/rwArIkud4e3gIgUgzgpzYcedtSRRwUGl2ZI6/zT/U3XhfNvY94
+	 SXRhI+Q4A4F1eZEssmyNTAh/S+H89vYtKPOavQVLZhwRSyif4iONN1nuTHUWhPzYJ3
+	 DSM93tq2T36JD8foKPNL+L05+Ih+vNUEYdO9O5Ddvrv1JBYf7hhCMmNBuPtIXvK8ZG
+	 NcTsm/VTxHIC6wF+cB9MMbgm51GXH2alPlfCdiK8XlygvKfL1d9UyUgotedER1W/Px
+	 SMOwy2PTDQQlg==
+Date: Thu, 3 Dec 2026 14:32:51 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Angelo Dureghello <adureghello@baylibre.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
+	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+Subject: Re: [PATCH 2/2] drivers: pwm: add mcf54415 mcPWM support
+Message-ID: <axFJHCoOAZN0EaH0@monoceros>
+References: <20261005-wip-bl-stmark2-pwm-v1-0-168b9dc653f2@baylibre.com>
+ <20261005-wip-bl-stmark2-pwm-v1-2-168b9dc653f2@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,360 +57,791 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="festxwceb6xoebyw"
+Content-Disposition: inline
+In-Reply-To: <20261005-wip-bl-stmark2-pwm-v1-2-168b9dc653f2@baylibre.com>
 
-Add the inode_xattr subtest to fs_kfuncs. Programs on inode_mkdir and
-inode_link read an xattr of the parent directory with the new
-bpf_get_inode_xattr(). Programs on inode_set_acl, inode_remove_acl
-and inode_file_setattr set and remove an xattr of the file. The
-verifier must replace the setters with the _locked variants there,
-otherwise these calls deadlock.
 
-Add to verifier_vfs_accept a program on inode_copy_up which reads an
-xattr, and to verifier_vfs_reject two programs which try to set and
-remove one there.
+--festxwceb6xoebyw
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 2/2] drivers: pwm: add mcf54415 mcPWM support
+MIME-Version: 1.0
 
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
- tools/testing/selftests/bpf/bpf_kfuncs.h      |  11 ++
- .../selftests/bpf/prog_tests/fs_kfuncs.c      | 107 ++++++++++++++++++
- .../selftests/bpf/progs/test_inode_xattr.c    |  89 +++++++++++++++
- .../selftests/bpf/progs/verifier_vfs_accept.c |  13 +++
- .../selftests/bpf/progs/verifier_vfs_reject.c |  22 ++++
- 5 files changed, 242 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_inode_xattr.c
+Hey Angelo,
 
-diff --git a/tools/testing/selftests/bpf/bpf_kfuncs.h b/tools/testing/selftests/bpf/bpf_kfuncs.h
-index 1b408fe9e0fb..71601eafae6f 100644
---- a/tools/testing/selftests/bpf/bpf_kfuncs.h
-+++ b/tools/testing/selftests/bpf/bpf_kfuncs.h
-@@ -91,6 +91,17 @@ extern int bpf_set_dentry_xattr(struct dentry *dentry, const char *name__str,
- 				const struct bpf_dynptr *value_p, int flags) __ksym __weak;
- extern int bpf_remove_dentry_xattr(struct dentry *dentry, const char *name__str) __ksym __weak;
- 
-+/*
-+ * Description
-+ *  Returns xattr of an inode, read through a dentry of the inode
-+ * Returns
-+ *  Length of the xattr value, -ENOENT if the inode has no dentry or
-+ *  another negative error code
-+ */
-+struct inode;
-+extern int bpf_get_inode_xattr(struct inode *inode, const char *name__str,
-+			       struct bpf_dynptr *value_p) __ksym __weak;
-+
- /*
-  * Description
-  *  Attach a xattr to an inode that is being created, from a program on the
-diff --git a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c b/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-index 43a26ec69a8e..ad467c766380 100644
---- a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-+++ b/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-@@ -1,17 +1,25 @@
- // SPDX-License-Identifier: GPL-2.0
- /* Copyright (c) 2023 Meta Platforms, Inc. and affiliates. */
- 
-+#include <endian.h>
- #include <stdlib.h>
-+#include <sys/ioctl.h>
-+#include <sys/stat.h>
- #include <sys/types.h>
- #include <sys/xattr.h>
-+#include <linux/fs.h>
- #include <linux/fsverity.h>
-+#include <linux/posix_acl.h>
-+#include <linux/posix_acl_xattr.h>
- #include <unistd.h>
- #include <test_progs.h>
- #include "test_get_xattr.skel.h"
- #include "test_set_remove_xattr.skel.h"
-+#include "test_inode_xattr.skel.h"
- #include "test_fsverity.skel.h"
- 
- static const char testfile[] = "/tmp/test_progs_fs_kfuncs";
-+static const char testdir[] = "/tmp/test_progs_fs_kfuncs_dir";
- 
- static void test_get_xattr(const char *name, const char *value, bool allow_access)
- {
-@@ -194,6 +202,102 @@ static void test_set_remove_xattr(void)
- 	remove(testfile);
- }
- 
-+static bool has_bar(struct test_inode_xattr *skel, const char *path)
-+{
-+	char value_out[32];
-+
-+	return getxattr(path, skel->rodata->xattr_bar, value_out, sizeof(value_out)) ==
-+	       sizeof(skel->data->value_bar) &&
-+	       !memcmp(value_out, skel->data->value_bar, sizeof(skel->data->value_bar));
-+}
-+
-+static void test_inode_xattr(void)
-+{
-+	/* An ACL with a named user, so that it is not folded into the mode */
-+	const struct {
-+		struct posix_acl_xattr_header header;
-+		struct posix_acl_xattr_entry entries[5];
-+	} acl = {
-+		.header = { htole32(POSIX_ACL_XATTR_VERSION) },
-+		.entries = {
-+			{ htole16(ACL_USER_OBJ), htole16(ACL_READ | ACL_WRITE),
-+			  htole32(ACL_UNDEFINED_ID) },
-+			{ htole16(ACL_USER), htole16(ACL_READ), htole32(1) },
-+			{ htole16(ACL_GROUP_OBJ), htole16(ACL_READ), htole32(ACL_UNDEFINED_ID) },
-+			{ htole16(ACL_MASK), htole16(ACL_READ), htole32(ACL_UNDEFINED_ID) },
-+			{ htole16(ACL_OTHER), htole16(ACL_READ), htole32(ACL_UNDEFINED_ID) },
-+		},
-+	};
-+	char child[64], file[64], link_path[64];
-+	struct test_inode_xattr *skel = NULL;
-+	int fd, flags, err;
-+
-+	snprintf(child, sizeof(child), "%s/child", testdir);
-+	snprintf(file, sizeof(file), "%s/file", testdir);
-+	snprintf(link_path, sizeof(link_path), "%s/link", testdir);
-+
-+	if (!ASSERT_OK(mkdir(testdir, 0755), "mkdir testdir"))
-+		return;
-+	fd = open(file, O_CREAT | O_RDONLY, 0644);
-+	if (!ASSERT_GE(fd, 0, "create_file"))
-+		goto out;
-+
-+	skel = test_inode_xattr__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "test_inode_xattr__open_and_load"))
-+		goto out;
-+
-+	err = setxattr(testdir, skel->rodata->xattr_foo, value_foo, sizeof(value_foo), 0);
-+	if (err && errno == EOPNOTSUPP) {
-+		printf("%s:SKIP:local fs doesn't support xattr (%d)\n"
-+		       "To run this test, make sure /tmp filesystem supports xattr.\n",
-+		       __func__, errno);
-+		test__skip();
-+		goto out;
-+	}
-+	if (!ASSERT_OK(err, "setxattr testdir"))
-+		goto out;
-+
-+	skel->bss->monitored_pid = getpid();
-+	if (!ASSERT_OK(test_inode_xattr__attach(skel), "test_inode_xattr__attach"))
-+		goto out;
-+
-+	/* inode_mkdir and inode_link read the label of the directory */
-+	ASSERT_OK(mkdir(child, 0755), "mkdir child");
-+	ASSERT_EQ(skel->data->mkdir_ret, sizeof(value_foo), "mkdir_ret");
-+	ASSERT_STREQ(skel->bss->mkdir_value, value_foo, "mkdir_value");
-+
-+	ASSERT_OK(link(file, link_path), "link");
-+	ASSERT_EQ(skel->data->link_ret, sizeof(value_foo), "link_ret");
-+	ASSERT_STREQ(skel->bss->link_value, value_foo, "link_value");
-+
-+	/* inode_set_acl, inode_remove_acl and inode_file_setattr change xattrs */
-+	err = setxattr(file, "system.posix_acl_access", &acl, sizeof(acl), 0);
-+	if (ASSERT_OK(err, "set acl")) {
-+		ASSERT_EQ(skel->data->set_acl_ret, 0, "set_acl_ret");
-+		ASSERT_TRUE(has_bar(skel, file), "bar after set acl");
-+
-+		ASSERT_OK(removexattr(file, "system.posix_acl_access"), "remove acl");
-+		ASSERT_EQ(skel->data->remove_acl_ret, 0, "remove_acl_ret");
-+		err = getxattr(file, skel->rodata->xattr_bar, NULL, 0);
-+		ASSERT_TRUE(err == -1 && errno == ENODATA, "bar after remove acl");
-+	}
-+
-+	if (ASSERT_OK(ioctl(fd, FS_IOC_GETFLAGS, &flags), "FS_IOC_GETFLAGS") &&
-+	    ASSERT_OK(ioctl(fd, FS_IOC_SETFLAGS, &flags), "FS_IOC_SETFLAGS")) {
-+		ASSERT_EQ(skel->data->file_setattr_ret, 0, "file_setattr_ret");
-+		ASSERT_TRUE(has_bar(skel, file), "bar after file setattr");
-+	}
-+
-+out:
-+	if (fd >= 0)
-+		close(fd);
-+	test_inode_xattr__destroy(skel);
-+	remove(link_path);
-+	remove(file);
-+	rmdir(child);
-+	rmdir(testdir);
-+}
-+
- #ifndef SHA256_DIGEST_SIZE
- #define SHA256_DIGEST_SIZE      32
- #endif
-@@ -286,6 +390,9 @@ void test_fs_kfuncs(void)
- 	if (test__start_subtest("set_remove_xattr"))
- 		test_set_remove_xattr();
- 
-+	if (test__start_subtest("inode_xattr"))
-+		test_inode_xattr();
-+
- 	if (test__start_subtest("fsverity"))
- 		test_fsverity();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_inode_xattr.c b/tools/testing/selftests/bpf/progs/test_inode_xattr.c
-new file mode 100644
-index 000000000000..f82b9c0ad067
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_inode_xattr.c
-@@ -0,0 +1,89 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "vmlinux.h"
-+#include <errno.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_kfuncs.h"
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+__u32 monitored_pid;
-+
-+const char xattr_foo[] = "security.bpf.foo";
-+const char xattr_bar[] = "security.bpf.bar";
-+char value_bar[] = "world";
-+
-+char mkdir_value[32];
-+char link_value[32];
-+int mkdir_ret = -1;
-+int link_ret = -1;
-+int set_acl_ret = -1;
-+int remove_acl_ret = -1;
-+int file_setattr_ret = -1;
-+
-+static bool monitored(void)
-+{
-+	return bpf_get_current_pid_tgid() >> 32 == monitored_pid;
-+}
-+
-+static int read_dir_foo(struct inode *dir, char *value, __u32 size)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(value, size, 0, &value_ptr);
-+	return bpf_get_inode_xattr(dir, xattr_foo, &value_ptr);
-+}
-+
-+static int set_bar(struct dentry *dentry)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(value_bar, sizeof(value_bar), 0, &value_ptr);
-+	return bpf_set_dentry_xattr(dentry, xattr_bar, &value_ptr, 0);
-+}
-+
-+SEC("lsm.s/inode_mkdir")
-+int BPF_PROG(test_inode_mkdir, struct mnt_idmap *idmap, struct inode *dir,
-+	     struct dentry *dentry, umode_t mode)
-+{
-+	if (monitored())
-+		mkdir_ret = read_dir_foo(dir, mkdir_value, sizeof(mkdir_value));
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_link")
-+int BPF_PROG(test_inode_link, struct mnt_idmap *idmap, struct dentry *old_dentry,
-+	     struct inode *dir, struct dentry *new_dentry)
-+{
-+	if (monitored())
-+		link_ret = read_dir_foo(dir, link_value, sizeof(link_value));
-+	return 0;
-+}
-+
-+/* The verifier calls the _locked setters on these three hooks. */
-+SEC("lsm.s/inode_set_acl")
-+int BPF_PROG(test_inode_set_acl, struct mnt_idmap *idmap, struct dentry *dentry,
-+	     const char *acl_name, struct posix_acl *kacl)
-+{
-+	if (monitored())
-+		set_acl_ret = set_bar(dentry);
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_remove_acl")
-+int BPF_PROG(test_inode_remove_acl, struct mnt_idmap *idmap, struct dentry *dentry,
-+	     const char *acl_name)
-+{
-+	if (monitored())
-+		remove_acl_ret = bpf_remove_dentry_xattr(dentry, xattr_bar);
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_file_setattr")
-+int BPF_PROG(test_inode_file_setattr, struct dentry *dentry, struct file_kattr *fa)
-+{
-+	if (monitored())
-+		file_setattr_ret = set_bar(dentry);
-+	return 0;
-+}
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-index 25f37a3dd7cf..38edcf1b34e8 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-@@ -8,8 +8,10 @@
- 
- #include "bpf_misc.h"
- #include "bpf_experimental.h"
-+#include "bpf_kfuncs.h"
- 
- static char buf[64];
-+static const char xattr_name[] = "security.bpf.foo";
- 
- SEC("lsm.s/file_open")
- __success
-@@ -117,4 +119,15 @@ int BPF_PROG(inode_rename, struct inode *old_dir, struct dentry *old_dentry,
- 	return 0;
- }
- 
-+SEC("lsm.s/inode_copy_up")
-+__success
-+int BPF_PROG(inode_copy_up_get_xattr, struct dentry *src, struct cred **new)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(buf, sizeof(buf), 0, &value_ptr);
-+	bpf_get_dentry_xattr(src, xattr_name, &value_ptr);
-+	return 0;
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-index ed2bd2faebf3..96ad9d895af9 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-@@ -9,8 +9,10 @@
- 
- #include "bpf_misc.h"
- #include "bpf_experimental.h"
-+#include "bpf_kfuncs.h"
- 
- static char buf[PATH_MAX];
-+static const char xattr_name[] = "security.bpf.foo";
- 
- SEC("lsm.s/file_open")
- __failure __msg("invalid mem access 'scalar'")
-@@ -192,4 +194,24 @@ int BPF_PROG(inode_rename, struct inode *old_dir, struct dentry *old_dentry,
- 		return -EACCES;
- 	return 0;
- }
-+
-+SEC("lsm.s/inode_copy_up")
-+__failure __msg("calling kernel function bpf_set_dentry_xattr is not allowed")
-+int BPF_PROG(inode_copy_up_set_xattr, struct dentry *src, struct cred **new)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(buf, 8, 0, &value_ptr);
-+	bpf_set_dentry_xattr(src, xattr_name, &value_ptr, 0);
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_copy_up")
-+__failure __msg("calling kernel function bpf_remove_dentry_xattr is not allowed")
-+int BPF_PROG(inode_copy_up_remove_xattr, struct dentry *src, struct cred **new)
-+{
-+	bpf_remove_dentry_xattr(src, xattr_name);
-+	return 0;
-+}
-+
- char _license[] SEC("license") = "GPL";
--- 
-2.43.0
+On Mon, Oct 05, 2026 at 12:06:24PM +0200, Angelo Dureghello wrote:
+> From: Angelo Dureghello <adureghello@baylibre.com>
+>=20
+> Add initial basic mcf54415 mcPWM (motor control PWM) support, to be
+> used with mcf54415/6/7/8 NXP SoCs.
+>=20
+> Signed-off-by: Angelo Dureghello <adureghello@baylibre.com>
+> ---
+>  drivers/pwm/Kconfig   |  11 +
+>  drivers/pwm/Makefile  |   1 +
+>  drivers/pwm/pwm-mcf.c | 646 ++++++++++++++++++++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 658 insertions(+)
+>=20
+> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> index 729776086879..ddb98bec33d3 100644
+> --- a/drivers/pwm/Kconfig
+> +++ b/drivers/pwm/Kconfig
+> @@ -486,6 +486,17 @@ config PWM_MC33XS2410
+>  	  To compile this driver as a module, choose M here: the module
+>  	  will be called pwm-mc33xs2410.
+> =20
+> +config PWM_MCF
+> +	tristate "NXP ColdFire mcPWM support"
+> +	depends on M5441x || COMPILE_TEST
+> +	select REGMAP_MMIO
+> +	help
+> +	   NXP ColdFire mcPWM (motor control PWM) support. This module is
+> +	   available in the mcf5441x CPU family,
+> +
+> +	   To compile this driver as a module, choose M here: the module
+> +	   will be called pwm-mcf.
+> +
+>  config PWM_MEDIATEK
+>  	tristate "MediaTek PWM support"
+>  	depends on ARCH_MEDIATEK || RALINK || COMPILE_TEST
+> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+> index 5630a521a7cf..471c29e25255 100644
+> --- a/drivers/pwm/Makefile
+> +++ b/drivers/pwm/Makefile
+> @@ -42,6 +42,7 @@ obj-$(CONFIG_PWM_LPSS_PCI)	+=3D pwm-lpss-pci.o
+>  obj-$(CONFIG_PWM_LPSS_PLATFORM)	+=3D pwm-lpss-platform.o
+>  obj-$(CONFIG_PWM_MAX7360)	+=3D pwm-max7360.o
+>  obj-$(CONFIG_PWM_MC33XS2410)	+=3D pwm-mc33xs2410.o
+> +obj-$(CONFIG_PWM_MCF)		+=3D pwm-mcf.o
+>  obj-$(CONFIG_PWM_MEDIATEK)	+=3D pwm-mediatek.o
+>  obj-$(CONFIG_PWM_MESON)		+=3D pwm-meson.o
+>  obj-$(CONFIG_PWM_MICROCHIP_CORE)	+=3D pwm-microchip-core.o
+> diff --git a/drivers/pwm/pwm-mcf.c b/drivers/pwm/pwm-mcf.c
+> new file mode 100644
+> index 000000000000..b1dec215ef64
+> --- /dev/null
+> +++ b/drivers/pwm/pwm-mcf.c
+> @@ -0,0 +1,646 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +// SPDX-FileCopyrightText: 2026 BayLibre, SAS.
+> +/*
+> + * Simple driver for mcPWM (Motor Control Pulse Width Modulation)
+> + * controller, available on ColdFire SoCs mcf54415/6/7/8.
+> + *
+> + * Reference Manual:
+> + * https://www.nxp.com/docs/en/reference-manual/MCF54418RM.pdf
+> + *
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/err.h>
+> +#include <linux/log2.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pwm.h>
+> +#include <linux/regmap.h>
+> +
+> +#define MCF_PWM_SUBMODS			0x04
+> +#define MCF_PWM_SUB_OFFS(n)		((n) * MCFPWM_SUB_SIZE)
+> +
+> +#define MCF_PWM_SM_CNT			0x00
+> +#define MCF_PWM_SM_INIT			0x02
+> +#define MCF_PWM_SM_CR2			0x04
+> +#define MCF_PWM_SM_CR2_IND		BIT(13)
+> +#define MCF_PWM_SM_CR1			0x06
+> +#define MCF_PWM_SM_CR1_FULL		BIT(10)
+> +#define MCF_PWM_SM_CR1_PRSC		GENMASK(6, 4)
+> +#define MCF_PWM_SM_VAL0			0x08
+> +#define MCF_PWM_SM_VAL1			0x0A
+> +#define MCF_PWM_SM_VAL2			0x0C
+> +#define MCF_PWM_SM_VAL3			0x0E
+> +#define MCF_PWM_SM_VAL4			0x10
+> +#define MCF_PWM_SM_VAL5			0x12
+> +#define MCF_PWM_SM_OCR			0x18
+> +#define MCF_PWM_SM_OCR_POL_A		BIT(10)
+> +#define MCF_PWM_SM_OCR_POL_B		BIT(9)
+> +#define MCF_PWM_SM_OCR_POL_X		BIT(8)
+> +#define MCF_PWM_SM_SR			0x1a
+> +#define MCF_PWM_SM_DISMAP		0x22
+> +
+> +#define MCF_PWM_OUTEN			0x140
+> +#define MCF_PWM_OUTEN_PWMA_EN		GENMASK(11, 8)
+> +#define MCF_PWM_MCR			0x148
+> +#define MCF_PWM_MCR_LDOK		GENMASK(3, 0)
+> +#define MCF_PWM_MCR_CLDOK		GENMASK(7, 4)
+> +#define MCF_PWM_MCR_RUN			GENMASK(11, 8)
+> +#define MCF_PWM_FSR			0x14e
+> +
+> +struct pwm_mcf {
+> +	struct regmap *map;
+> +	struct clk *clk;
+> +	unsigned long rate;
+> +	u64 period_ns_min;
+> +	u64 period_ns_max;
+> +};
+> +
+> +struct pwm_mcf_waveform {
+> +	u8 enable;
+> +	u8 prescaler;
+> +	s16 init;
+> +	s16 val0;
+> +	s16 val1;
+> +	s16 val2;
+> +	s16 val3;
+> +	s16 val4;
+> +	s16 val5;
+> +};
+> +
+> +static const struct regmap_config pwm_mcf_regmap_config =3D {
+> +	.reg_bits =3D 16,
+> +	.val_bits =3D 16,
+> +	.reg_stride =3D 2,
+> +	.max_register =3D MCFPWM_SIZE, /* R.M. Table 34-4, PWM Memory Map */
+> +	.val_format_endian =3D REGMAP_ENDIAN_BIG,
+> +	.reg_format_endian =3D REGMAP_ENDIAN_BIG,
+> +};
+> +
+> +static inline struct pwm_mcf *pwm_mcf_from_chip(struct pwm_chip *chip)
+> +{
+> +	return pwmchip_get_drvdata(chip);
+> +}
+> +
+> +static int pwm_mcf_regmap_read(struct regmap *map, int submod,
+> +			       unsigned int reg, unsigned int *val)
+> +{
+> +	/* Avoid any global configuration register overwrite. */
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_read(map, MCF_PWM_SUB_OFFS(submod) + reg, val);
+> +}
+> +
+> +static int pwm_mcf_regmap_write(struct regmap *map, int submod,
+> +				unsigned int reg, unsigned int val)
+> +{
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_write(map, MCF_PWM_SUB_OFFS(submod) + reg, val);
+> +}
+> +
+> +static int pwm_mcf_regmap_set_bits(struct regmap *map, int submod,
+> +				   unsigned int reg, unsigned int bits)
+> +{
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_set_bits(map, MCF_PWM_SUB_OFFS(submod) + reg, bits);
+> +}
+> +
+> +#ifdef DEBUG
+> +static void pwm_mcf_dump_regs(struct pwm_chip *chip, struct pwm_device *=
+pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	unsigned int val, ch;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	dev_dbg(dev, "***** mcPWM register set       *****\n");
+> +	regmap_read(priv->map, MCF_PWM_MCR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_MCR:        %04x *****\n", val);
+> +	regmap_read(priv->map, MCF_PWM_FSR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_FSR:        %04x *****\n", val);
+> +	regmap_read(priv->map, MCF_PWM_OUTEN, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_OUTEN:      %04x *****\n", val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR1, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CR1(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR2, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CR2(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CNT, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CNT(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_SR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_SR(%d):   %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_OCR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_OCR(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_INIT, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_INIT(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL0, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL0(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL1, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL1(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL2, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL2(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL3, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL3(%d): %04x *****\n", ch, val);
+> +}
+> +#endif
+> +
+> +/*
+> + * From R.M. 34.3.21.
+> + * Considering a submodule n, setting the n-th LDOK bit, PWM_SMnCR1[PRSC=
+],
+> + * PWM_SMnINIT, and PWM_SMnVAL are loaded into a set of buffers.
+> + * The pulse width take effect at the next PWM reload if LDMOD is cleare=
+d, or
+> + * immediately if LDMOD is set.
+> + * As per R.M., any LDOK bit must be set only by reading it, checking if=
+ it is
+> + * zero, and then writing a logic one to it.
+> + */
+> +static int pwm_mcf_set_mcr_ldok(struct pwm_chip *chip, struct pwm_device=
+ *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	unsigned int val, bit;
+> +	int ch, ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	bit =3D FIELD_PREP(MCF_PWM_MCR_LDOK, BIT(ch));
+> +	ret =3D regmap_read_poll_timeout(priv->map, MCF_PWM_MCR, val,
+> +				       !(val & bit), 10, 1000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR,
+> +			       FIELD_PREP(MCF_PWM_MCR_LDOK, BIT(ch)));
+> +}
+> +
+> +/*
+> + * Any LDOK PWM_MCF bit can be cleared manually setting respective CLDOK=
+ bit.
+> + */
+> +static int pwm_mcf_clear_mcr_ldok(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int val;
+> +
+> +	val =3D FIELD_PREP(MCF_PWM_MCR_CLDOK, BIT(pwm->hwpwm));
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR, val);
+> +}
+> +
+> +static int pwm_mcf_calc_prescaler(u64 period_ns, unsigned long *rate, u8=
+ *presc)
+> +{
+> +	u64 ticks =3D mul_u64_u32_div(period_ns, *rate, NSEC_PER_SEC);
+> +	u32 pmin =3D max(1U, DIV_ROUND_UP_ULL(ticks, 65535ULL));
+> +	u32 ps =3D roundup_pow_of_two(pmin);
+> +
+> +	*rate /=3D ps;
+> +	/* Register asks a 3 bit bitmask to reach 128 max. */
+> +	*presc =3D ilog2(ps);
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_enable(struct pwm_chip *chip, struct pwm_device *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	unsigned int ch;
+> +	int ret;
+> +
+> +	dev_dbg(pwmchip_parent(chip), "%s() enabling ch %d\n",
+> +		__func__, pwm->hwpwm);
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	/*
+> +	 * RUN specific submodule.
+> +	 * RM 34.5: initialize all registers and set the PWM_MCR[LDOK]
+> +	 * bit before setting the PWM_MCR[RUN] bit. We are here always after
+> +	 * apply, so LDOK bits has been always cleared before.
+> +	 */
+> +	ret =3D pwm_mcf_set_mcr_ldok(chip, pwm);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Remove high impedance now. */
+> +	ret =3D regmap_set_bits(priv->map, MCF_PWM_OUTEN,
+> +			      FIELD_PREP(MCF_PWM_OUTEN_PWMA_EN, BIT(ch)));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR,
+> +			       FIELD_PREP(MCF_PWM_MCR_RUN, BIT(ch)));
+> +}
+> +
+> +static int pwm_mcf_disable(struct pwm_chip *chip, struct pwm_device *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int ch, val, ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	/* STOP specific submodule. */
+> +	ret =3D regmap_clear_bits(priv->map, MCF_PWM_MCR,
+> +				FIELD_PREP(MCF_PWM_MCR_RUN, BIT(ch)));
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Set high impedance. */
+> +	val =3D FIELD_PREP(MCF_PWM_OUTEN_PWMA_EN, BIT(ch));
+> +	ret =3D regmap_clear_bits(priv->map, MCF_PWM_OUTEN, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_round_waveform_tohw(struct pwm_chip *chip,
+> +				       struct pwm_device *pwm,
+> +				       const struct pwm_waveform *wf,
+> +				       void *_wfhw)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	u16 half_period, duty;
+> +	unsigned long rate;
+> +	u64 period_ns;
+> +	u8 prescaler;
+> +	int ret, val;
+> +
+> +	/*
+> +	 * The MCF mcPWM (motor control) module allows to set up and down edges
+> +	 * separately, for each submodule (channel) and for each output line
+> +	 * (A and B). Each channel has his own counter.
+> +	 *
+> +	 * INIT and VAL0 defines the whole counter range (max steps 2^16) for
+> +	 *   both A and B channels,
+> +	 * VAL0 must be the "half" of the counter range,
+> +	 * VAL2/3, often referred in the R.M. as PWM23, are respectively
+> +	 *   turn-on and turn-off edges for channel A,
+> +	 * VAL4/5, often referred in the R.M. as PWM45 are the same for
+> +	 *   channel B and not used/set.
+> +	 *
+> +	 * Timer:      time ->
+> +	 *
+> +	 *  VAL1 0x0100            _/|            /.            /.
+> +	 *    VAL3               _/| |          /  .          /  .
+> +	 *    VAL5             _/| | |        /    .        /    .
+> +	 *  VAL0 0x0000 -----_+- |-|-|------+------.------+------. half range
+> +	 *    VAL4         _/ |  | | |    /        .    /        .    /
+> +	 *    VAL2       _/ | |  | | |  /          .  /          .  /
+> +	 *  INIT 0xff00 / | | |  | | |/            ./            ./
 
+Why does the first raising timer look different to the 2nd and 3rd?
+
+> +	 *              | |________|    .________.    .________,    .__
+> +	 *  A out       ._| .____. |_.__| .____. |_.__| .____. |_.__|
+> +	 *  B out       .___|   |____.____|   |____.____|    |___.____|
+> +	 *
+> +	 * Fron R.M. 34.4.1: center aligning the signals is not restricted
+> +	 * to symmetry around the zero count value, as any other number
+> +	 * also works. However, centering on zero provides the greatest range
+> +	 * in signed mode and simplifies the calculations.
+
+I don't understand that. I also tried with the reference manual, but
+failed. Isn't that hardware just a free-running counter between INIT and
+VAL1 and that for output A asserts the output at VAL2 and deasserts at
+VAL3? With that it would be more natural for the Linux waveform
+representation to use INIT =3D 0. I don't understand VAL0 though, maybe
+the counter reaching that values makes the hardware resample the
+registers? And there is a third output that is controlled by VAL0?
+
+
+> +	 *
+> +	 * Signed values are used to have the prescaler working, using unsigned
+> +	 * values no PWM signal get generated (hw bug ?) ?
+> +	 */
+> +
+> +	period_ns =3D wf->period_length_ns;
+> +
+> +	if (period_ns =3D=3D 0) {
+> +		*wfhw =3D (typeof(*wfhw)){
+> +			.enable =3D 0,
+> +		};
+> +		return 0;
+> +	}
+> +
+> +	/* Check min and max nanoseconds limits now. */
+> +
+> +	if (period_ns < priv->period_ns_min + 1) {
+> +		period_ns =3D priv->period_ns_min + 1;
+
+If period_ns_min cannot get configured, the name is wrong.
+
+> +		return 1;
+
+You still need to setup *wfhw before returning 1.
+
+> +	}
+> +
+> +	if (period_ns > priv->period_ns_max) {
+> +		dev_dbg(dev, "%s() period_ns %llu\n", __func__, period_ns);
+> +		return -EINVAL;
+
+-EINVAL is wrong here. A too big request is supposed to be capped to
+period_ns_max.
+
+> +	}
+> +
+> +	/*
+> +	 * Setting prescaler here, same function returns correct divided rate
+> +	 * to calculate period and duty_cycle counts later on.
+> +	 */
+> +	rate =3D priv->rate;
+> +	ret =3D pwm_mcf_calc_prescaler(period_ns, &rate, &prescaler);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * Minimal resolution in ns would be a number.reminder, so using a
+> +	 * mul_u64_u32_div operation, as period_ns * rate / NSEC_PER_SEC.
+
+I don't understand that comment, even when considering
+s/reminder/remainder/
+
+> +	 */
+> +	val =3D mul_u64_u32_div(period_ns, rate, NSEC_PER_SEC);
+> +	dev_dbg(dev, "%s() period val (count) %u\n", __func__, val);
+> +
+> +	half_period =3D val >> 1;
+> +
+> +	duty =3D mul_u64_u32_div(wf->duty_length_ns, rate, NSEC_PER_SEC);
+> +	dev_dbg(dev, "%s() duty val (count) %u\n", __func__, duty);
+> +
+> +	*wfhw =3D (typeof(*wfhw)){
+> +		.enable =3D 1,
+> +		.prescaler =3D prescaler,
+> +		.init =3D -half_period,
+> +		.val0 =3D 0,
+> +		.val1 =3D half_period - 1,
+> +		.val2 =3D -half_period,
+> +		.val3 =3D -half_period + duty,
+> +	};
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_round_waveform_fromhw(struct pwm_chip *chip,
+> +					 struct pwm_device *pwm,
+> +					 const void *_wfhw,
+> +					 struct pwm_waveform *wf)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	const struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned long rate;
+> +
+> +	if (wfhw->enable) {
+> +		rate =3D priv->rate >> wfhw->prescaler;
+> +
+> +		*wf =3D (typeof(*wf)){
+> +			.period_length_ns =3D
+> +				DIV_ROUND_UP_ULL((u64)(-wfhw->init << 1)
+> +				* NSEC_PER_SEC, rate),
+> +			.duty_length_ns =3D
+> +				DIV_ROUND_UP_ULL((u64)(wfhw->val3 - wfhw->init)
+> +				* NSEC_PER_SEC, rate),
+
+That is only true with val1 =3D -wfhw->init - 1
+
+> +		};
+> +	} else {
+> +		*wf =3D (typeof(*wf)){
+> +			.period_length_ns =3D 0,
+> +			.duty_length_ns =3D 0,
+
+No need to specify .duty_length_ns here.
+
+> +		};
+> +	}
+> +
+> +	dev_dbg(dev, "pwm#%u: INIT: %04x, VAL0: %04x, VAL1: %04x, VAL2: %04x\n",
+> +		pwm->hwpwm, wfhw->init, wfhw->val0, wfhw->val1, wfhw->val2);
+> +	dev_dbg(dev, "VAL3 %04x @%lu -> %lld/%lld [+%lld]\n", wfhw->val3, rate,
+> +		wf->duty_length_ns, wf->period_length_ns, wf->duty_offset_ns);
+
+=46rom the nice ASCII art in pwm_mcf_round_waveform_tohw() returning
+duty_offset_ns =3D 0 always looks wrong.
+
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_read_waveform(struct pwm_chip *chip, struct pwm_devic=
+e *pwm,
+> +				 void *_wfhw)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned int val, ch;
+> +	int ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_read(priv->map, MCF_PWM_MCR, &val);
+> +	if (ret)
+> +		goto read_rw_exit;
+> +
+> +	wfhw->enable =3D FIELD_GET(MCF_PWM_MCR_RUN, val) & BIT(ch);
+> +
+> +	if (wfhw->enable) {
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_INIT, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->init =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL0, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val0 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL1, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val1 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL2, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val2 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL3, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val3 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR1, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->prescaler =3D FIELD_GET(MCF_PWM_SM_CR1_PRSC, val);
+> +	}
+> +
+> +read_rw_exit:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_write_waveform(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm,
+> +				  const void *_wfhw)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	const struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned int ch, val;
+> +	int ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	if (!wfhw->enable) {
+> +		if (pwm->state.enabled)
+> +			pwm_mcf_disable(chip, pwm);
+> +
+> +		return 0;
+> +	}
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Be sure MCF LDOK is cleared before finally load any value. */
+> +	ret =3D pwm_mcf_clear_mcr_ldok(chip, pwm);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_INIT, wfhw->init=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL0, wfhw->val0=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL1, wfhw->val1=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL2, wfhw->val2=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL3, wfhw->val3=
+);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* Force independent mode (using sub-ch A only). */
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR2,
+> +				      MCF_PWM_SM_CR2_IND);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* Set reload fixed at full cycle as more accurate mode. */
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR1,
+> +				      MCF_PWM_SM_CR1_FULL);
+> +	if (ret)
+> +		goto out;
+> +
+> +	val =3D FIELD_PREP(MCF_PWM_SM_CR1_PRSC, wfhw->prescaler);
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR1, val);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D pwm_mcf_enable(chip, pwm);
+> +
+> +#ifdef DEBUG
+> +	pwm_mcf_dump_regs(chip, pwm);
+> +#endif
+> +	return ret;
+> +
+> +out:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_init(struct pwm_chip *chip)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int i, ret;
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * To fast-up operations, calculating here all the values that cannot
+> +	 * change after hw power on.
+> +	 */
+> +	ret =3D clk_rate_exclusive_get(priv->clk);
+> +	if (ret)
+> +		goto exit_init;
+> +
+> +	priv->rate =3D clk_get_rate(priv->clk);
+> +	if (priv->rate =3D=3D 0) {
+> +		ret =3D -EINVAL;
+> +		goto exit_init;
+> +	}
+> +
+> +	/*
+> +	 * Calculating fixed minimum/maximum nanosecs period possible,
+> +	 * considering the possible maximum prescaler value as 7 (fclk/128).
+> +	 */
+> +	priv->period_ns_min =3D div_u64(NSEC_PER_SEC, priv->rate) + 1;
+> +	priv->period_ns_max =3D mul_u64_u32_div(65535ULL, NSEC_PER_SEC,
+> +					      (priv->rate >> 7));
+> +
+> +	dev_dbg(dev, "%s() period limits: min %llu, max %llu\n",
+> +		__func__, priv->period_ns_min, priv->period_ns_max);
+> +
+> +	/*
+> +	 * Set independent mode for all submodules:
+> +	 * default is "complementary", and on apply only PWM "A" is used,
+> +	 * so in complementary mode, for safety reason (motor control with
+> +	 * a wrong complementary drive) the PWM is not started at all on RUN.
+> +	 */
+> +	for (i =3D 0, ret =3D 0; i < MCF_PWM_SUBMODS && ret =3D=3D 0; i++) {
+> +		ret =3D pwm_mcf_regmap_set_bits(priv->map, i, MCF_PWM_SM_CR2,
+> +					      MCF_PWM_SM_CR2_IND);
+> +	}
+> +
+> +exit_init:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct pwm_ops pwm_mcf_ops =3D {
+> +	.sizeof_wfhw =3D sizeof(struct pwm_mcf_waveform),
+> +	.round_waveform_tohw =3D pwm_mcf_round_waveform_tohw,
+> +	.round_waveform_fromhw =3D pwm_mcf_round_waveform_fromhw,
+> +	.read_waveform =3D pwm_mcf_read_waveform,
+> +	.write_waveform =3D pwm_mcf_write_waveform,
+> +};
+> +
+> +static int pwm_mcf_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct pwm_chip *chip;
+> +	struct pwm_mcf *priv;
+> +	void __iomem *regs;
+> +	int ret;
+> +
+> +	chip =3D devm_pwmchip_alloc(dev, MCF_PWM_SUBMODS, sizeof(*priv));
+> +	if (IS_ERR(chip))
+> +		return dev_err_probe(dev, PTR_ERR(chip),
+> +				     "Failed to allocate priv memory.\n");
+> +
+> +	priv =3D pwm_mcf_from_chip(chip);
+> +
+> +	regs =3D devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(regs))
+> +		return dev_err_probe(dev, PTR_ERR(regs),
+> +				     "Failed to get io regs\n");
+> +
+> +	priv->map =3D devm_regmap_init_mmio(dev, regs, &pwm_mcf_regmap_config);
+> +	if (IS_ERR(priv->map))
+> +		return dev_err_probe(dev, PTR_ERR(priv->map),
+> +				     "Failed mmio regmap init\n");
+> +
+> +	priv->clk =3D devm_clk_get(dev, "mcfpwm");
+> +	if (IS_ERR(priv->clk))
+> +		return dev_err_probe(dev, PTR_ERR(priv->clk),
+> +				     "Failed getting clock\n");
+> +
+> +	chip->ops =3D &pwm_mcf_ops;
+> +
+> +	ret =3D pwm_mcf_init(chip);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to initialize PWM\n");
+> +
+> +	ret =3D devm_pwmchip_add(dev, chip);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to register pwmchip\n");
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct platform_device_id pwm_mcf_ids[] =3D {
+> +	{ .name =3D "mcfpwm" },
+> +	{ }
+> +};
+> +
+> +static struct platform_driver pwm_mcf_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "pwm-mcf",
+> +	},
+> +	.probe =3D pwm_mcf_probe,
+> +	.id_table =3D pwm_mcf_ids,
+> +};
+> +module_platform_driver(pwm_mcf_driver);
+> +
+> +MODULE_DESCRIPTION("mcf54415 Motor Control Pulse Width Modulation driver=
+");
+> +MODULE_LICENSE("GPL");
+> +MODULE_AUTHOR("Angelo Dureghello <adureghello@baylibre.com>");
+
+Best regards
+Uwe
+
+--festxwceb6xoebyw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRb3gACgkQj4D7WH0S
+/k768Qf/TtlhLFsb4NshWZsHfT1byRB3wtQdHC34I2KHI2GBNHB6Tb0ZanCTHaVX
++Pk4yncjgIDF8RcgqN3XGER7aWb3dxgEMveJ80bw/RYjeiw60J7Bf+7t5rZo045P
+QzSnBaEEFAWENLIiUM08KlP+IX3tJMLUIr18tiVA5FdvgZHDXVQPVCGKU6i4myTz
+kfzjzP+gYLlnH0tQufC0sFx9Zbr4dB0yKbJl+cnP4CX22A83Iz3Fw4qrAgpwTT2N
+5BRLqjPWt/R/nKtXBiUU3LBAh/jqHl2maYNnK4lCNtBlRU3Gdd/bNWER5JaXqb1a
+PSwPP0CbjZI0fBL0RPe8ua+rQOxt2w==
+=CrAl
+-----END PGP SIGNATURE-----
+
+--festxwceb6xoebyw--
