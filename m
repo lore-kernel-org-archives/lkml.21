@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291200;
-	b=bNu58srqBfFvusozcGsUt7KMOVqkfbG3XZEwCoonK5nzg735V9jMpvWJp3jZo3BlmbWL
-	 zwKypGhFYFxeDESPHuu1ytP1HGcqeF3sTGd0y+EqCOvEHGufTV7KJ1a1+qsf5M+sTlg0V
-	 Aa/qQ3DtkIAiLTdQ2lNF/wzX4Oe++tCuXAAZaosX26zrQh0cYa7b4C2zZKnB/bu9cAqmM
-	 VHa7CuGxA3B1GuJRjodSi9g90FnyH5BC5JxUEY4Mvo4HYCzf9xwSuDmZ7USjPrKW+Jf28
-	 1JYAgbruKifgclwqd23xf1V4Pif4LhN2POHW5D9UOktudzSHylsl0mSHb01gLvxYxYA==
+	t=1796291201;
+	b=NU7rZfQ+5nl/G8fIHxDBmPbNy+WXzEaBr6gVUNapF7//xxC33WnlEPa5bgazbiJ65WcE
+	 +bLcrxGC5Cd2YVhvQZHUS9JAw/o4v3lle70mWw3ZPnVTOHCfjFdzGIL/P1znaYtKXVP3e
+	 BgcxmmA4i1pfEg6gwSc66JcyzmEOxrGZ3p7c8IuUPFAXFqginl1QrrmlzT7ru2hOjUXmL
+	 Wb4kREq4klaa4EEvVX58DhygnM86wgtjk93dD4YfA7cqGXtVWLHGQaxXZuQquzP8lW261
+	 IyKLIH5KAQHHjsnwIO38o2FqXSEDk2+fO9ONiv7r5FD6Fn2OjHqeYJciQDARwQ+3Zng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291201;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=our0FkRC/jaHCQaQjYhE9nxV3TomDlWuSAu+vbX7894=;
-	b=OEBiU1M/9y/l3jwkbz0CpApRAvESsS2SYbGob8fL61XK9jC+w0IMbXHHOJ9vDHcGqFbz
-	 HtJqZNH/my9eSEzho2e49FJEOVyvDmqduq3aRXAddLeCOVed8Ydn7kTcQOERBbNKj/Nfn
-	 DwJnxagkXTtvsltYpkE7gtNRhnzUaVGheQGcFjFtICP5inBxqDhcOcZ6Ugh24NydEFrT4
-	 SsFIKVe9UOiTHlZNkNws1Mf71uD9Nc+5DdEA5nVkm/IFS1AvoqSbs3lUA+tk7j4LtMN+I
-	 q3hsDiV7UHcPFkXhzjsef/sZ7wH1yAja59io5YJ3hxlDyJ/e8rRFz5itvtq0jBM0ogw==
+	bh=wIu5oaCPpgSnkfGoZOVfQ8JxdG6q8hd2U1tpIGca7sQ=;
+	b=2fXJz6jbV8s0JzqNXzKc0JcD3AHhDPr+4izrPiWDsPSyNl2iKkKz3OCMGF1lQpZR8s7+
+	 jYZJn2uMoxnm1BQ+thX9i8WbYNFV9sJyN8sOI552v+8k0AqsWZWXsXZYq5Jo2uBEE1AEQ
+	 mpjSF+44KR8GS4pVi20MOkqanQeiOHRBG0dYTuMWZ04QaS16becBNcZqq5msQCeKuo+QD
+	 vV9RlP1uF0R6BHrE/D72Zhaaypg1gjhHowaqsLIj5c2IMXQzWsK8SxphKs6ueTornId15
+	 kvuBmshobFkF44DCZHQiz8OGhILaZD9Az5WvLPOePCu33g5v1g1dRfNVe5CV1Gpbiwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFeGKiSw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN3W+MbZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B58E606A338;
-	Thu,  3 Dec 2026 09:46:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A36606A68F;
+	Thu,  3 Dec 2026 09:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFeGKiSw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6354C1F00899;
-	Thu,  3 Dec 2026 09:46:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN3W+MbZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649491F0089B;
+	Thu,  3 Dec 2026 09:46:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291199;
-	bh=our0FkRC/jaHCQaQjYhE9nxV3TomDlWuSAu+vbX7894=;
+	s=k20260515; t=1796291201;
+	bh=wIu5oaCPpgSnkfGoZOVfQ8JxdG6q8hd2U1tpIGca7sQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jFeGKiSwwKFW3YooGSl5zHrE0o1ei6WJk5R5gcjaEh1ihmC/oNomhIiRISKTCm+CV
-	 CM3RPMatBKI9gJPkl6BdQ9QMJ94DHCIP9SFVgVwctZ0LW1EQDQfdvV/RqlWe5yGU7Q
-	 Y1Pug4OwUBfHTODxLb851+mV064Zlt4hDciM+bHzO350EjI3A1EnSRDWDH0eWP1eEx
-	 2oXdQs60kDcS0bvnZtfT38znJHCY6H6Eh2+PDdmB4/ZKju9pzVW84pPhygsybDOEZX
-	 nGx/fsJjlgBkBa14yncgbPCkFcZUeliS1Zbl3dlpZm6TjabHchN2pKukGnuc2vxvyj
-	 Pqdw1u6e/vbTg==
-Subject:
- Re: [PATCH net-next v14 3/6] net: wwan: t9xx: Add control DMA interface
+	b=AN3W+MbZXm3DxUasqJj7DwscAajs5u9GSu9R2Rry27xXwOZHG04EG9/xH7NXeL+R6
+	 sLJ3SyGA8+eMCufV0Xi3bXjWx6LWMB0HVK4lFZAZerexKoFFuBf8u2x91brQ1c0wJM
+	 CCZcCXNeAwFFtIJB4kkKrDfghSJIee9Iw64iAm1l+VOqhFXJlTP/sLVRKfmGXVIT8u
+	 Hs567tm4Ve7HDX+J0IMLcc0+06dLx6RJTUQCs2NjB4YWDChsQOl61oK6k7VepzGNwY
+	 aK3GbqKwwjMkzcjB/4vqvD5Vq62RXQulSTxw3GaHe2s7uqJaadAQQLmAKAngd260xP
+	 WiRezW54QA7QQ==
+Subject: Re: [PATCH net-next v14 4/6] net: wwan: t9xx: Add control port
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -53,10 +52,10 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Thu, 03 Dec 2026 09:46:37 +0000
-Message-ID: <179629119791.3146.810711113974734318@kernel.org>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-3-08ebc870ea94@compal.com>
-References: <20261202-t9xx_driver_v1-v14-3-08ebc870ea94@compal.com>
+Date: Thu, 03 Dec 2026 09:46:39 +0000
+Message-ID: <179629119999.3146.8573557356536424800@kernel.org>
+In-Reply-To: <20261202-t9xx_driver_v1-v14-4-08ebc870ea94@compal.com>
+References: <20261202-t9xx_driver_v1-v14-4-08ebc870ea94@compal.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,80 +75,170 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] mtk_cldma_get_rx_curr_addr()
-  (drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c) re-reads the RX cursor…
+- [Low] mtk_port_alloc_and_add() (drivers/net/wwan/t9xx/mtk_port.c)
+  inserts the kzalloc()'ed port into port_mngr->port_tbl[] with…
+- [Low] mtk_port_internal_close() (drivers/net/wwan/t9xx/mtk_port_io.c)
+  clears PORT_S_OPEN with test_and_clear_bit() before…
 
 --
 
-net: wwan: t9xx: Add control DMA interface
+net: wwan: t9xx: Add control port
 
-This commit adds the CLDMA (Cross Layer DMA) driver, which handles the
-control plane's GPD-ring based TX and RX hardware queues. It also adds
-the transaction control layer with its TRB service thread. Probe and
-remove now call new mtk_pci_dev_init()/mtk_pci_dev_exit() hooks, which
-attach the transaction context to the control plane.
+This adds the t9xx port I/O layer and the port manager. Together they
+create and manage the control ports and pass TRBs between the ports and
+CLDMA. The patch also gives struct trb a kref, so the TRB handler holds a
+reference while it dispatches, and it stamps the TX sequence number at
+hardware hand-off.
 
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
+> diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk_port.c
 > new file mode 100644
-> index 0000000000000..72c821c4a3cd6
+> index 0000000000000..95b8ba4993cdc
 > --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
+> +++ b/drivers/net/wwan/t9xx/mtk_port.c
 
 [ ... ]
 
-> +u64 mtk_cldma_get_rx_curr_addr(struct cldma_drv_info *drv_info, u32 qno)
+> +static struct mtk_port *mtk_port_alloc_and_add(struct mtk_port_mngr *port_mngr,
+> +					       const struct mtk_port_cfg *dflt_info)
 > +{
-> +	const struct cldma_hw_regs *hw_regs;
-> +	u32 curr_addr_h, curr_addr_l;
-> +	struct mtk_md_dev *mdev;
-> +	u64 addr_h, addr_l;
-> +	int base;
+> +	struct mtk_port *port;
+> +	int ret;
 > +
-> +	hw_regs = drv_info->hw_regs;
-> +	base = drv_info->base_addr;
-> +	mdev = drv_info->mdev;
+> +	port = kzalloc_obj(*port, GFP_KERNEL);
+> +	if (!port) {
+> +		ret = -ENOMEM;
+> +		goto err_alloc_port;
+> +	}
+> +	memcpy(&port->info, dflt_info, sizeof(*dflt_info));
 > +
-> +	addr_h = base + hw_regs->reg_cldma_so_current_addrh_0 + (u64)qno * ADDR_STRIDE;
-> +	addr_l = base + hw_regs->reg_cldma_so_current_addrl_0 + (u64)qno * ADDR_STRIDE;
-> +	/* the cursor may have moved to a GPD with another high word in between */
-> +	do {
-> +		curr_addr_h = mtk_pci_read32(mdev, addr_h);
-> +		curr_addr_l = mtk_pci_read32(mdev, addr_l);
-> +	} while (mtk_pci_read32(mdev, addr_h) != curr_addr_h);
+> +	ret = mtk_port_tbl_add(port_mngr, port);
+> +	if (ret < 0) {
+> +		dev_err(port_mngr->ctrl_blk->mdev->dev,
+> +			"Failed to add port(%s) to port tbl\n", dflt_info->name);
+> +		goto err_free_port;
+> +	}
+> +
+> +	port->port_mngr = port_mngr;
+> +	ret = mtk_port_get_ops(port->info.type)->init(port);
+> +	if (ret < 0) {
+> +		mtk_port_tbl_del(port_mngr, port);
+> +		goto err_free_port;
+> +	}
 
 [Severity: Low]
-Can this loop run forever? It has no retry bound and no cond_resched().
-Only the values the device returns decide when it ends.
+This isn't a bug, but should the port be fully set up before it goes
+into port_tbl[]?
 
-A dead link does end it, because every read returns 0xFFFFFFFF. A
-device that keeps changing SO_CUR_ADDRH between the two reads would
-keep it going, though. Faulty modem firmware, or a partly failed link
-that returns inconsistent values that are not all-ones, could do that.
+mtk_port_tbl_add() publishes the port with xa_insert() before
+port->port_mngr is set. It also runs before ->init() calls
+mtk_port_struct_init():
 
-The caller runs on the CLDMA workqueue:
+mtk_port_struct_init() {
+	clear_bit(PORT_S_ENABLE, &port->status);
+	kref_init(&port->kref);
+	init_waitqueue_head(&port->trb_wq);
+}
 
-mtk_cldma_rx_done_work()
-  mtk_cldma_check_rx_req()
-    mtk_cldma_get_rx_curr_addr()
+Suppose a lookup such as mtk_port_get_by_name() found the port in this
+window. It would kref_get() a zero refcount, and the port would still
+have a NULL port->port_mngr. On ->init() failure the port is also freed
+with a plain kfree() after xa_erase().
 
-In that case the kworker would spin on MMIO reads with no way out, and
-RX processing for the instance would stop.
+As far as I can tell, this cannot happen in the current series:
 
-The other device-dependent waits in this patch are bounded: the
-WAIT_HWO_ROUND loop in mtk_cldma_check_rx_req(), and read_poll_timeout()
-in mtk_cldma_stop_queue().
+- mtk_port_mngr_init() sets ctrl_blk->port_mngr only after
+  mtk_port_tbl_create() returns.
+- Every reader gets port_mngr either from ctrl_blk->port_mngr or from a
+  port that is already in the table.
+- Every ->init() returns 0, so the kfree() on init failure never runs.
 
-Would it make sense to cap the retries and then return 0? The caller
-would then take its existing -ENXIO path:
+Would it still be clearer to set port->port_mngr and call ->init() before
+mtk_port_tbl_add(), so the ordering no longer depends on those
+conditions?
 
-	curr_addr = mtk_cldma_get_rx_curr_addr(drv_info, rxq->rxqno);
-	if (unlikely(!curr_addr))
-		return -ENXIO;
+[ ... ]
 
-> +	/* no GPD address has an all-ones half, so either one means link loss */
-> +	if (curr_addr_h == LINK_ERROR_VAL || curr_addr_l == LINK_ERROR_VAL)
-> +		return 0;
-> +	return ((u64)curr_addr_h << 32) | curr_addr_l;
+> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
+> new file mode 100644
+> index 0000000000000..392d2ae54ef55
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
+
+[ ... ]
+
+> +static int mtk_port_common_open(struct mtk_port *port)
+> +{
+> +	int ret = 0;
+> +
+> +	if (!test_bit(PORT_S_ENABLE, &port->status))
+> +		return -ENODEV;
+> +
+> +	if (test_and_set_bit(PORT_S_OPEN, &port->status))
+> +		return -EBUSY;
+> +
+> +	clear_bit(PORT_S_FLUSH, &port->status);
+> +
+> +	return ret;
+> +}
+> +
+> +static void mtk_port_common_close(struct mtk_port *port)
+> +{
+> +	set_bit(PORT_S_FLUSH, &port->status);
+> +	wake_up_all(&port->trb_wq);
+> +}
+
+[ ... ]
+
+> +int mtk_port_internal_close(struct mtk_port *port)
+> +{
+> +	int ret = 0;
+> +
+> +	if (!port) {
+> +		ret = -EINVAL;
+> +		goto end;
+> +	}
+> +
+> +	/* Claim the close: a second caller must not drop the reference again. */
+> +	if (!test_and_clear_bit(PORT_S_OPEN, &port->status)) {
+> +		pr_err("Port(%s) has been closed\n", port->info.name);
+> +		ret = -EBADF;
+> +		goto end;
+> +	}
+> +
+> +	mtk_port_common_close(port);
+
+[Severity: Low]
+Could an open run between the clear of PORT_S_OPEN and the set of
+PORT_S_FLUSH here?
+
+If mtk_port_common_open() ran in that window, the order would be:
+
+close: test_and_clear_bit(PORT_S_OPEN)
+open:  test_and_set_bit(PORT_S_OPEN)
+open:  clear_bit(PORT_S_FLUSH)
+close: mtk_port_common_close()->set_bit(PORT_S_FLUSH)
+
+The port would then have both PORT_S_OPEN and PORT_S_FLUSH set.
+mtk_port_status_check() would fail every write with -EBADF until the
+port is closed again.
+
+This doesn't look reachable in the series:
+
+- The internal ports are opened and closed only from
+  mtk_fsm_ctrl_ch_start() and mtk_fsm_ctrl_ch_stop().
+- Both run in the single FSM kthread.
+- mtk_fsm_stop() joins that thread with kthread_stop() before it calls
+  mtk_fsm_ctrl_ch_stop() itself.
+- The WWAN ports added later in the series do the same steps under
+  port->w_priv.w_lock.
+
+The comment above enum mtk_port_status says callers serialise ->enable(),
+->disable() and open of a port. Should it mention close as well, since
+this sequence also depends on that?
+
+> +	mtk_port_put_locked(port);
+> +end:
+> +	return ret;
 > +}
 
 -- 
