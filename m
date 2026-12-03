@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291860;
-	b=Bi9VZViih92UypMtojcEeaG0+Kl5CpVntzcn8HOz9X3hI/7rIgKUvqtEO6TtN+KxCk3s
-	 GAIm8J4b9guXx1OuLyYViec/nZokLw70HHc1sYAUzbAB6yeGNRrD2L5EQ8isiXXEDWyD8
-	 0ZaR3FyRdOwbggwOQeOcW585Xts6dhuwQGvc9Gj7C/FRuMbrjP3Nj0fC4QgoE+o3qSfOg
-	 ACPDPZEDAozMPYzx8P+dh8Had3ER4ChH8OJ4r8uOMi34uhOMp1WqYybRdMZpP6vBkX96l
-	 AxepNjrliZc6x70T+i6ivqjrHj2bJxZ+KnYqYBvEbZNwsOJ5yFpBTYKxVQbLbWVC1vw==
+	t=1796291882;
+	b=I8JegIzptGDzpoc1JXTD+ttTCznxTnIjRMDSNMCEtQV0BiFC9Jm5J0cCCdfZBb3WOean
+	 ofmGdrx3QxeYNz4rEFdvFSJ+SDWH9neZVOPU5QTm354tz96vs6ocoul074fV2+BYxvFoZ
+	 hH8dyoR82n7gQH/3u1mr/116ARTbxTJ+uz98zIqKUSCh7DXetB0usyKVKIbvA7ZT2jths
+	 ag0Tla9Ocb11ueu29tkJ/YfeQ0raHw7pstLT9d+8fWBm8WdWftBuKsqQBg+6Qx5ydZIcD
+	 8TVjxhC9t3oyWyHleQmq4MPKAyZgk+MuOIOoFCrve+j3W+BEhRLa3NBMQ36GNPM5LHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291860;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XE1YC+eY7Jz0jA3eGCk2CpNcrDIfnFDBSTzOisOVH3Q=;
-	b=c6nmDee43Yyt60/UbI/qz3W9ME3jf+GS8k0YZJ0Smzs5ruGlPQY170l6j9PZKU5oOcbT
-	 3WxCMwVSW+4S8pOGGDLLOM/DEPOcMfEq95uDfTKR675QbLs9M/Idb7Dg2O4UcmglI9DiQ
-	 rOthVRMxLWaHLVvmVSMqg6QKEBi++5MzwIFs3xNAcYdf3iWpPrVOx+cmOOQ0YRg2y8If/
-	 qwjg05gukIKgEV7H4XNro0HzSwP9xDPXkBeCm0xvQBj5Vhz4eVrAfJtSY35ieqRRupB+t
-	 mvjdBe+Dv/ZfmpCVu5BBI1Jcw79hjmC/8mTrSxoffFJYOipj7JInrOjxIiS/oeYhgEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291882;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:Cc:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=SbH6CFCXPz2dfBq5VsK6nItdaI4UsgqxcuA4nUSA/eg=;
+	b=eOlmp5YAMEK7R83IWg/9H+HkdMwM0A0i+ZzV3doLA4qqGlQogYHFq4SjdHUWMuCw9aUA
+	 Nv/HBqFTJIdgzaVLtOMhqjRL+6jNOzgiM0AO6CA2CuThuhvfO+1gwSjYj98PuiXokDC35
+	 KWYbie+UTAPgRchyObp6ztlb7mVo31/aGgUc2rsDKeGUi5mtxt1M9c7NPqWXoUIzdaflK
+	 z+F0AsgCfTRE4DIznSrRr6ucJbBG67BoXlYIUjY/K9oBzwbFayObKGuO+fmJd+xjk1DR5
+	 e6O2xkrzNHin9ePwOUsZeGr10KZWQ4HIvUPxSThqwam3Ts5BfnpMWTM4mG2Bl0Qi5+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E77N/lBw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IRjGMd2+;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40546606A32D;
-	Thu,  3 Dec 2026 09:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6385A606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6385A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E77N/lBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FEF71F00898;
-	Thu,  3 Dec 2026 09:57:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291859;
-	bh=XE1YC+eY7Jz0jA3eGCk2CpNcrDIfnFDBSTzOisOVH3Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E77N/lBwURxerTIqZr2XhJgceyDVYTR/i1gyvWFg+m7hnpRO29vjTmjAGK3XvHGV/
-	 r5ZMNcvqy9IaQhnAE5pf87WGZT06L56c5ksfGm5d3tTHxxKC4KnJNJvO5Z2i8mVUAV
-	 8IraEJHlKmN02DDCOvnizC9Kjm+f0VCvHJlmFH2vea+OKQ7VMYFkxO9CMTOKzNLJCp
-	 aemf7ueQSsz0BvpB0YZfankFes/D40bAWXlHe57dAG5kHgD4eU1ZlLw/+ePqO5zs5E
-	 gThL/+9qoc/nMVmR2O1hSCT3EjQHL4Zuror4Ip/fMGmKP42ZD+cD7FMYwW1XvlbQhD
-	 eNfEExEtR8W9g==
-From: Arnd Bergmann <arnd@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	apais@microsoft.com,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	hargar@linux.microsoft.com,
-	Joey Gouly <joey.gouly@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Navneet Singh <navneetsingh@microsoft.com>,
-	Oliver Upton <oupton@kernel.org>,
-	rlmenge@gmail.com,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Sven Schnelle <sven@linux.ibm.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Zhou Wang <wangzhou1@hisilicon.com>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
-Date: Thu,  3 Dec 2026 10:57:03 +0100
-Message-ID: <20261203095703.655796-5-arnd@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203095703.655796-1-arnd@kernel.org>
-References: <20261203095703.655796-1-arnd@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IRjGMd2+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=SbH6CFCXPz2dfBq5VsK6nItdaI4UsgqxcuA4nUSA/eg=;
+	b=IRjGMd2+ScBFFgIT6Mi0zwj0nV5PlmrmATg3h/Vlm/KE7ajQci8f+spJjo+cuj
+	fFPuBgritivV+nvj7Jy8CizoKpPYREic3RQ6QCad+xBbnYQwIpUUTmYFoYkwnjVc
+	ijPGP+dyrMnmqKA9HFZZsB5wJVy+09DkWdtjynERjOjl0=
+Message-ID: <f173132a-d234-4736-8fbd-cff93b4525f0@163.com>
+Date: Thu, 3 Dec 2026 17:56:25 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,93 +51,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] riscv: mm: Disable GCOV instrumentation in
+ set_satp_mode()
+To: "Palmer Dabbelt\"" <palmer@dabbelt.com>, Alexandre Ghiti <alex@ghiti.fr>
+References: <20261119050049.174124-1-evers_chen@163.com>
+ <390148175bd6ad32b78b63ecf0f93b1325bd3f3e.97e6a8d6.b10d.4af0.9cd4.cd65446467db@feishu.cn>
+Content-Language: en-US
+Cc: "Xionggui Chen\"" <chenxionggui@lanxincomputing.com>,
+ Paul Walmsley <pjw@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>,
+ "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Jisheng Zhang
+ <jszhang@kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
+ Vivian Wang <wangruikang@iscas.ac.cn>, Muchun Song <muchun.song@linux.dev>,
+ "Guo Ren (Alibaba DAMO Academy)" <guoren@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.dev>, Nam Cao <namcao@linutronix.de>,
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+ evers_chen@163.com
+From: cxg <evers_chen@163.com>
+In-Reply-To: <390148175bd6ad32b78b63ecf0f93b1325bd3f3e.97e6a8d6.b10d.4af0.9cd4.cd65446467db@feishu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n7TJPBFrVl4+Lw--.10518S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CrWfurW3Kr18Gw45Zw1rCrg_yoW8Zw4xpF
+	W0kan5KayDXrykKFn7CryUWrW7A3Z5Kry3GrWUta4kCw4qkFyfKaya9w1Yva4DZrW8Wa48
+	WayYgry3uFWDAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRiiSkUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC6wpgamsRPMrOywAA3i
 
-From: Arnd Bergmann <arnd@arndb.de>
+Hi,
 
-Add tests for FEAT_LS64_ACCDATA, similar to FEAT_LS64 test added in
-57a96356bb69 ("kselftest/arm64: Add HWCAP test for FEAT_LS64").
+Gentle ping on this patch.
 
-st64bv0 only works on very specific devices and returns a bus error on
-anything else, but an illegal instruction on machines without the feature.
+Any feedback would be appreciated.
 
-Based on an earlier patch by Yicong Yang.
+Thanks,
+Xionggui
 
-Cc: Yicong Yang <yangyicong@hisilicon.com>
-Link: https://lore.kernel.org/all/20241202135504.14252-4-yangyicong@huawei.com/
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
----
- tools/testing/selftests/arm64/abi/hwcap.c | 50 +++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
 
-diff --git a/tools/testing/selftests/arm64/abi/hwcap.c b/tools/testing/selftests/arm64/abi/hwcap.c
-index 19fca95f7c22..4c89a897837d 100644
---- a/tools/testing/selftests/arm64/abi/hwcap.c
-+++ b/tools/testing/selftests/arm64/abi/hwcap.c
-@@ -693,6 +693,48 @@ static void ls64_sigill(void)
- 	/* ST64B x0, [x8] */
- 	asm volatile(".inst 0xf83f9100" : : "r" (xt_1), "r" (xn)
- 		     : "x1", "x2", "x3", "x4", "x5", "x6", "x7");
-+	sigaction(SIGBUS, &old, NULL);
-+}
-+
-+static void ls64_accdata_sigill(void)
-+{
-+	struct sigaction ign, old;
-+	char dst[64] __aligned(64);
-+
-+	/*
-+	 * Like LS64, LS64_ACCDATA requires both the feature to be
-+	 * available in hardware, and the address to be on a device
-+	 * capable of the transaction.
-+	 * In addition, the device driver that has mapped the device
-+	 * must have created a PASID that can be used as ACCDATA.
-+	 *
-+	 * For testing the ABI, check only that st64bv0 on a user
-+	 * address gives the expected SIGBUS error when the instruction
-+	 * is not enabled for this thread. If it was enabled, the
-+	 * error status would be reported in 'st' instead of a signal,
-+	 * but that can only be tested if a PASID is set for this thread.
-+	 */
-+	ign.sa_sigaction = ignore_signal;
-+	ign.sa_flags = SA_SIGINFO | SA_RESTART;
-+	sigemptyset(&ign.sa_mask);
-+	sigaction(SIGBUS, &ign, &old);
-+
-+	register void *xn asm ("x8") = dst;
-+	register u64 xt_1 asm ("x0") = 1;
-+	register u64 xt_2 asm ("x1") = 2;
-+	register u64 xt_3 asm ("x2") = 3;
-+	register u64 xt_4 asm ("x3") = 4;
-+	register u64 xt_5 asm ("x4") = 5;
-+	register u64 xt_6 asm ("x5") = 6;
-+	register u64 xt_7 asm ("x6") = 7;
-+	register u64 xt_8 asm ("x7") = 8;
-+	register u64 st asm ("x9");
-+
-+	/* ST64BV0 x9, x0, [x8] */
-+	asm volatile(".inst 0xf829a100" : "=r" (st) :
-+			"r" (xt_1), "r" (xt_2), "r" (xt_3), "r" (xt_4),
-+			"r" (xt_5), "r" (xt_6), "r" (xt_7), "r" (xt_8),
-+			"r" (xn));
- 
- 	sigaction(SIGBUS, &old, NULL);
- }
-@@ -1300,6 +1342,14 @@ static const struct hwcap_data {
- 		.sigill_fn = ls64_sigill,
- 		.sigill_reliable = true,
- 	},
-+	{
-+		.name = "LS64_ACCDATA",
-+		.at_hwcap = AT_HWCAP3,
-+		.hwcap_bit = HWCAP3_LS64_ACCDATA,
-+		.cpuinfo = "ls64accdata",
-+		.sigill_fn = ls64_accdata_sigill,
-+		.sigill_reliable = true,
-+	},
- };
- 
- typedef void (*sighandler_fn)(int, siginfo_t *, void *);
--- 
-2.53.0
+> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+>
+> When CONFIG_GCOV_PROFILE_ALL is enabled, GCC instruments
+> set_satp_mode() with GCOV counter updates.
+>
+> The function temporarily enables an identity mapping to probe
+> supported SATP modes. GCOV instrumentation may access counters
+> outside this temporary mapping while SATP is enabled, causing
+> a Store/AMO page fault during early boot.
+>
+> On QEMU virt with Linux 7.4.0-rc1, the fault occurs immediately
+> after writing satp. The faulting instruction is an amoadd.d
+> updating a GCOV counter in set_satp_mode().
+>
+> Mark set_satp_mode() with __no_profile to prevent GCOV counter
+> accesses during SATP probing, while preserving GCOV coverage
+> for the other functions in init.c.
+>
+> Without this change, QEMU fails during early boot. With this
+> change, the kernel reaches root filesystem mounting.
+>
+> The fix was also verified on RISC-V hardware with Linux 7.2.0.
+>
+> Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
+> ---
+>  arch/riscv/mm/init.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
+> index 070ee69eabb3..f1c778a82157 100644
+> --- a/arch/riscv/mm/init.c
+> +++ b/arch/riscv/mm/init.c
+> @@ -833,8 +833,11 @@ static bool __init is_vaddr_valid(unsigned long va)
+>   * The maximum SATP mode is limited by both the command line and the 
+> "mmu-type"
+>   * property in the device tree, since some platforms may hang if an 
+> unsupported
+>   * SATP mode is attempted.
+> + *
+> + * GCOV instrumentation must be disabled because the temporary identity
+> + * mapping does not cover GCOV counters while probing SATP modes.
+>   */
+> -static __init void set_satp_mode(uintptr_t dtb_pa)
+> +static __init __no_profile void set_satp_mode(uintptr_t dtb_pa)
+>  {
+>          u64 identity_satp, hw_satp;
+>          uintptr_t set_satp_mode_pmd = ((unsigned long)set_satp_mode) 
+> & PMD_MASK;
+> -- 
+> 2.53.0
 
