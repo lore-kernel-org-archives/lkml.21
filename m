@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334773;
-	b=lHtzsepIEsAmjV1wFShhAUkLPmO7L1XNOQlnC1BfSboTitBm9Myn+58s++KQsys6UcgN
-	 T55DHIewDZvKgkYO7K94d05HohbJ9SSoRwgq8dlasVelWW+68kwpEHnxZTabyAWa5Rdbw
-	 rnLUU1j6BS9rtOrhO0GCGA6IM24NQpSFFiqecVGznm4F3ARlmo2GAoHQZv/AXHxJx5HG3
-	 BLpJcZNiTQhaALyleaaK6nizU7F0UaaGO7dKxsGtezKsGUQThzMniJ2BnNJQTjP3lRLuQ
-	 Mz9ueUR2Uy7jSmj+VjnNsv62Q3dxGr6ZUUEQbN8svsm2e5I9+RSGBJ8IjWlQEzoAerQ==
+	t=1796334768;
+	b=fWreJk1Of6KNVilNRS5ZFLU5AWgqvtVmiwdAqefv0a8IdF2ofDorQ+rcCRtC06Hu8g7C
+	 iB1tn2j8k6pr+ExdPCEm60X3DBSLI7qSU3VhgUA7BTQMb4xZvzC8qEiHHADJKMSAolT3C
+	 9BTMENBO5A7jATLL6xVUSdwaC4PevFa/fe6PMPk06hn4FBOZEqjdN858xfY6hjOc82g4F
+	 xZWbwGrzHu9cX9n/RdT3J0jxTguS6sBugfA5w2O7LE2FqSNDjSyM6lb7eZsIkjq0ZeOmd
+	 WXbClowN0d2oPCzsdDaVvvNzU/ly6xNF3vsd9hLoITUPfQ/mFUVpcOe5OqFf4irGdyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334768;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=c5jJwj+xWR4fw6w+OmT1SShs7m3spiFfShT1umHiGYA=;
-	b=n1asmAjm2q1fIWmghHNl8GawjKPfTj47sOxXuuFTC5V6ZSwSM3mqlPLikSZPxaBV4Il3
-	 K2PtL37BORxFfvmWgI/f5yvN+99iRcchPafXq2Fa6xr1iOC3opB2FiGntxbx7HEVqzbLq
-	 ZZwPic0KCW3McQbfWhbzrlbrcXpmwuaH2D0NR9omP1An9mEwPSXGNI3ZhbCbt4S4s6bwR
-	 5oMetEodoeez1ws9hSEOJhXO3mMY3w0b5HsoXy9I4aZi1X2Zy2MBQjb7x7u8tra6OTX/g
-	 f7nuNHUB6dlryGrJmn3B0XsfZRdElB7WJPbmhOu7mcHij4aft3Rb+5o2sOq88CgYcqA==
+	bh=H5z2lBmhXxuSBMDOBEZXLL9pvXpiapsnMzhXr5rCH/s=;
+	b=e0sgRaLaOMPxi94txjtpTbQtcM57RInvx0un1xCepKGHPBKnGmaC2hrfgVj2JIE/zR1a
+	 AG4Gpsix3ei6lYxgfHUT3+I7HDDn6LPB7ztPzm4jyZqkK8Yca2MpOzUDnZBFg9wsCPpCe
+	 XdyNljm2tnBIpuHLlYcZDmk8dYpB++4MMgWCb23aWrC4IzE2JrUGydRieYTtbs0Wo4nbQ
+	 s6ovnMGbBOT2dSUlKQMd9Rq5RkTXoEda/lPgOTGMliVWhamnYclMORWfqOFvU7683azIe
+	 qn8ut2DdGc4vWSXxI28WkQN3CwmVZY8YbfvS2xAdOXDw8L//rJHm/i6HGjBUFfkwdTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SqkpU3Dp;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N64FnqNV;
 	arc=none smtp.remote-ip=74.125.82.199
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4311C606A6AC
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4311C606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E61606A6A5
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:52:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E61606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SqkpU3Dp
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso86941eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:52:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N64FnqNV
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38751f8cc15so196624eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:52:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796334771; x=1796939571; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796334767; x=1796939567; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=c5jJwj+xWR4fw6w+OmT1SShs7m3spiFfShT1umHiGYA=;
-        b=SqkpU3Dp7+OJ+eKk7edoup7vjTikQvCvfQZ0V100B+ov5oX3lgbknq6ffu9S7kKVuR
-         rJg5byZ3wXwOb9i0jqJObBIP2PfWvjvsWSVvbveiCZCokb/I0Y350AyZFeKBhSjgeNm0
-         zpBwZf3V+ya1/tohEjPgSBxHgYrnlA9lttLUBjlwym0HDVNAXRoGJyWot9TvQrq2wTWM
-         qdIVTp5eh8EJdV2ngrJfSo8qzdZ2H6ihgQ4g+OG+mmCzPuaqYE72K/8CsofCawAd0OCP
-         7Yp8GWy5KTonwuiGcRHzbD/REPLZKC1LqwTyMeJ/iYflg/UnQCrh05Dnllk7WkCRIzYb
-         YMXA==
+        bh=H5z2lBmhXxuSBMDOBEZXLL9pvXpiapsnMzhXr5rCH/s=;
+        b=N64FnqNVefpTIrZWjg0Nu6cvLpp+mcpoCTccQVOwfyuOrZ9qZIjWEac24PQ8+m1MHp
+         S3j6yaaAdOOvZ+W3b6nMtePdr4wHGPQqRjSv/0DaMfgK6oMI52TaPSnGA+a89oANxf35
+         gA3pApiQy2rtry1nBqeKvtol6QHtZ/cjktRun2ZbQeTKhBF1PMxdLRmAAviG+uOZWaYx
+         CoDfLtz1T/j+E24FmBIs46e0EPX2uOC3p8jrQIPZ0cFep/N+8vmhCxfmNixxuVcz6emC
+         2FgxeWVpGNByVEd4EspEg48/q2TNZrEFLCsn/uV4dX7OFNNXzg7hyia9MYfvC/eqJ3x+
+         QTeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334771; x=1796939571;
+        d=1e100.net; s=20260707; t=1796334767; x=1796939567;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c5jJwj+xWR4fw6w+OmT1SShs7m3spiFfShT1umHiGYA=;
-        b=Mn5X/5YXswkqeyybF4o8M7tLK9BsvRrvIrK+WYlvbt13lJb1xPfaVd2tFLq0UftMdT
-         WrYVKajQWgxbzl5kgzdOJe5EaWbJU6nrJ4kF5waggAenxgge5st3qwEfS/Mc9s4e45CY
-         nPlIk8B+XLp2gflT48iFj90U7aL9FcCJiWo/cmCaZwRmQ8i74iSyoftHfak/3uWbVrSF
-         e0Qp3A+Xy6Tb3g+2tOxGBg3os9qejLpURBVK3l8MqDpslcYK9+Ow86G7oMQsz8lbt/8M
-         Z07WB9FhAOzE7Kq/lsmCBl9kEpsnjPO4C6z2LdbVeoFyRpz4CLTNxi5EF9cA5+Q/v3+i
-         i5rg==
-X-Forwarded-Encrypted: i=1; AL+hErFuv7+jawzdLOvky3iGmOGD0ev3Cxxj0tIDCcThHPiuf/xZokmb0ANuwj4xoNOx6Nxy4tCx5lsht/Fj2zo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/u52+nv5zgim9v8m9BvACwQcb84e167w6zWeOnplNtl3Ru5xBn
-	LqmoMfI9KyD1wV8PGb0wwCvjP2Z6UJqLe4KRXYgmHjvn04lT2PFdIDYaDTFBGLIUevM9v9dxg+B
-	gYRpgRCV9MA==
-X-Received: from dylq9.prod.google.com ([2002:a05:7300:5989:b0:387:4468:72c7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:60c6:b0:387:47d9:aa0e
- with SMTP id 5a478bee46e88-387521e2745mr119997eec.31.1796334771034; Thu, 03
- Dec 2026 13:52:51 -0800 (PST)
-Date: Thu,  3 Dec 2026 13:52:19 -0800
+        bh=H5z2lBmhXxuSBMDOBEZXLL9pvXpiapsnMzhXr5rCH/s=;
+        b=CpzBx74tPfWpa1JDWtltJc5ftARpZePgz/h/8512nW7uGGOn5fWfHciy8TzD4C9TCd
+         utqUYtk1i4UDHg7FsBIR/YbLkf5eRmrUUxud4pYaGSix9tzUscKPpR19GCmOJ4Z5Y+Tv
+         b7B4KqbEE4xFRPIE2Zuu0b5UvO97Rei3XzUUQtyWg8AsXfoHWnXt5suUBlbdprT2l9BZ
+         u7MDS1cYr0Wfwikb6Cqwu5guTQF0DVzKEIE71kDFwu6MkJix6WHe4whshInr1G1cJuOq
+         g2h5D0olk63cFJ0h6f/06S8Bbnc2/RF832o4RC8NY5V+V5OtM6QY9IjbiKCTuDF4Hpg8
+         iaOA==
+X-Forwarded-Encrypted: i=1; AL+hErEwOZl2oQ29RUgIOCeB4WmZqN8ySyskxLIo9zl5RYKJMKH09hJO1Dl8laPlP4qjZ+cIjjE8K8L2jvpDxZc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lv/vuN6lB+IEXt4CYflB994zX61c1GJrtE6zikl/rVObyUkDM
+	bGcu3HtuV9lIMdhRWbH2QSti8FLylPxoSAnpg2WZ1EtGndeixuUJIKnBq6gzSrjbx7VQtkeI5jR
+	Tfy1kw0PktQ==
+X-Received: from dybpj8.prod.google.com ([2002:a05:7301:4248:b0:36c:a092:ca28])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6198:b0:386:954f:7c18
+ with SMTP id 5a478bee46e88-387521e5467mr95845eec.31.1796334766650; Thu, 03
+ Dec 2026 13:52:46 -0800 (PST)
+Date: Thu,  3 Dec 2026 13:52:17 -0800
 In-Reply-To: <20261203215222.1392035-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203215222.1392035-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203215222.1392035-11-irogers@google.com>
-Subject: [PATCH v2 10/13] perf bpf-filter: Fix bpf_link leak by using PERF_EVENT_IOC_SET_BPF
+Message-ID: <20261203215222.1392035-9-irogers@google.com>
+Subject: [PATCH v2 08/13] perf stat: Respect the enabled time of exited
+ user_time/system_time events
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -94,113 +95,102 @@ Cc: Athira Rajeev <atrajeev@linux.ibm.com>, TAKANO Mitsuhiro <takano32@gmail.com
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In perf_bpf_filter__prepare(), the unpinned filter path attaches
-skel->progs.perf_sample_filter to each FD(evsel, x, y) using
-bpf_program__attach_perf_event_opts() and ignores the returned
-struct bpf_link *, leaking the allocated struct bpf_link_perf and its
-BPF_PERF_EVENT link fd.
+When a workload has exited and been reaped by wait4, user_time and
+system_time can no longer be read from /proc/<pid>/stat and perf stat
+falls back to using the rusage values from wait4. These are the totals
+for the whole run of the workload and ignore when the event was enabled,
+such as after a delay. For example:
 
-Furthermore, bpf_program__attach_perf_event_opts() is designed for
-callers that transfer ownership of the perf_event fd to the returned
-bpf_link: when bpf_link__destroy() is called, bpf_link_perf_detach()
-unconditionally disables and closes perf_link->perf_event_fd. Because
-evsel->core.fd owns FD(evsel, x, y) and closes them in evlist__close(),
-destroying the returned bpf_link would double-close the perf_event file
-descriptors.
+  $ perf stat -D 500 -e duration_time,user_time,task-clock -- perf test -w noploop
+       524,466,208      duration_time
+     1,004,578,000      user_time
+            522.86 msec task-clock
 
-Fix this by attaching the program directly with
-ioctl(FD(evsel, x, y), PERF_EVENT_IOC_SET_BPF, fd), matching the pinned
-filter path right above it in perf_bpf_filter__prepare(). In the
-kernel, PERF_EVENT_IOC_SET_BPF takes a reference on the BPF program and
-_free_event() -> perf_event_free_bpf_prog() automatically detaches and
-releases it when the perf_event fd is closed. This also avoids enabling
-the event prematurely, allowing pe_opts (.dont_enable = true) and the
-LIBBPF_CURRENT_VERSION_GEQ(1, 7) guard to be dropped.
+Add evsel__tool_pmu_exited_process_time() to compute the time the event
+was enabled for from the process's total time, the start time when it
+was last enabled and the accumulated time, and use it for the rusage
+fallback.
 
-Before (built with EXTRA_CFLAGS="-fsanitize=address"):
-  # perf record -e cycles --filter 'period > 1000' -- true
-  [ perf record: Woken up 1 times to write data ]
-  [ perf record: Captured and wrote 0.024 MB perf.data ]
-
-  =================================================================
-  ==51328==ERROR: LeakSanitizer: detected memory leaks
-
-  Direct leak of 1568 byte(s) in 28 object(s) allocated from:
-      #0 0x7ffbe76ef24f in calloc (/lib64/libasan.so.8+0xef24f)
-      #1 0x625df7 in bpf_program__attach_perf_event_opts (tools/perf/perf+0x625df7)
-      #2 0xbeddc0 in perf_bpf_filter__prepare util/bpf-filter.c:507
-      #3 0x8f3def in evlist__apply_filters util/evlist.c:1421
-      #4 0x44bbcf in record__open tools/perf/builtin-record.c:1469
-      #5 0x453f9e in __cmd_record tools/perf/builtin-record.c:2594
-      #6 0x45dadb in cmd_record tools/perf/builtin-record.c:4427
-      #7 0x5df56b in run_builtin tools/perf/perf.c:383
-      #8 0x5dfa0e in handle_internal_command tools/perf/perf.c:436
-      #9 0x5dfddc in run_argv tools/perf/perf.c:480
-      #10 0x5e0333 in main tools/perf/perf.c:581
-
-  SUMMARY: AddressSanitizer: 1568 byte(s) leaked in 28 allocation(s).
-
-After (built with EXTRA_CFLAGS="-fsanitize=address"):
-  # perf record -e cycles --filter 'period > 1000' -- true
-  [ perf record: Woken up 1 times to write data ]
-  [ perf record: Captured and wrote 0.024 MB perf.data ]
-
-Reported-by: Namhyung Kim <namhyung@kernel.org>
-Closes: https://lore.kernel.org/linux-perf-users/20261020053226.55936-1-namhyung@kernel.org/
-Fixes: 56ec9457a4a2 ("perf bpf filter: Implement event sample filtering")
+Fixes: 0b18bced5444 ("perf tool_pmu: Make tool PMU events respect enable/disable")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/bpf-filter.c | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ tools/perf/builtin-stat.c  |  3 +++
+ tools/perf/util/tool_pmu.c | 24 ++++++++++++++++++++++++
+ tools/perf/util/tool_pmu.h |  2 ++
+ 3 files changed, 29 insertions(+)
 
-diff --git a/tools/perf/util/bpf-filter.c b/tools/perf/util/bpf-filter.c
-index 72e83ac1d6a4..506414e5c407 100644
---- a/tools/perf/util/bpf-filter.c
-+++ b/tools/perf/util/bpf-filter.c
-@@ -40,6 +40,7 @@
-  * The 'dropped' map is to keep how many samples it dropped by the filter and
-  * it will be reported as lost samples.
-  */
-+#include <errno.h>
- #include <stdlib.h>
+diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+index a470e2c0f392..e87954453d70 100644
+--- a/tools/perf/builtin-stat.c
++++ b/tools/perf/builtin-stat.c
+@@ -302,6 +302,9 @@ static int read_single_counter(struct evsel *counter, int cpu_map_idx, int threa
+ 		else
+ 			val = ru_stats.ru_stime_usec_stat.mean;
+ 
++		/* Only count the time the event was enabled, such as after a delay. */
++		val = evsel__tool_pmu_exited_process_time(counter, cpu_map_idx, thread, val);
++
+ 		count->val = val;
+ 		if (old_count) {
+ 			count->run = old_count->run + 1;
+diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
+index a62a7cb390ae..24ff27099d32 100644
+--- a/tools/perf/util/tool_pmu.c
++++ b/tools/perf/util/tool_pmu.c
+@@ -13,9 +13,11 @@
+ #include <api/fs/fs.h>
+ #include <api/io.h>
+ #include <internal/threadmap.h>
++#include <internal/xyarray.h>
+ #include <perf/threadmap.h>
  #include <fcntl.h>
- #include <sys/ioctl.h>
-@@ -423,16 +424,8 @@ int perf_bpf_filter__prepare(struct evsel *evsel, struct target *target)
+ #include <strings.h>
++#include <unistd.h>
+ 
+ #define INVALID_START_TIME ~0ULL
+ 
+@@ -709,6 +711,28 @@ int evsel__tool_pmu_read(struct evsel *evsel, int cpu_map_idx, int thread)
+ 	return 0;
+ }
+ 
++/*
++ * When the process has exited its user or system time can no longer be read
++ * from /proc. Given the process's total time, such as from wait4, compute the
++ * time the event was enabled for.
++ */
++u64 evsel__tool_pmu_exited_process_time(struct evsel *evsel, int cpu_map_idx, int thread,
++					u64 total_ns)
++{
++	u64 ns_per_tick = 1000000000ULL / sysconf(_SC_CLK_TCK);
++	__u64 start_time = *(__u64 *)xyarray__entry(evsel->process_time.start_times,
++						    cpu_map_idx, thread);
++	__u64 accumulated = *(__u64 *)xyarray__entry(evsel->process_time.accumulated_times,
++						     cpu_map_idx, thread);
++	u64 val = accumulated * ns_per_tick;
++
++	if (!evsel->disabled && start_time != INVALID_START_TIME &&
++	    total_ns >= start_time * ns_per_tick)
++		val += total_ns - start_time * ns_per_tick;
++
++	return val;
++}
++
+ struct perf_pmu *tool_pmu__new(void)
  {
- 	int i, x, y, fd, ret;
- 	struct sample_filter_bpf *skel = NULL;
--	struct bpf_program *prog;
--	struct bpf_link *link;
- 	struct perf_bpf_filter_entry *entry;
- 	bool needs_idx_hash = !target__has_cpu(target);
--#if LIBBPF_CURRENT_VERSION_GEQ(1, 7)
--	DECLARE_LIBBPF_OPTS(bpf_perf_event_opts, pe_opts,
--			    .dont_enable = true);
--#else
--	DECLARE_LIBBPF_OPTS(bpf_perf_event_opts, pe_opts);
--#endif
+ 	struct perf_pmu *tool = zalloc(sizeof(struct perf_pmu));
+diff --git a/tools/perf/util/tool_pmu.h b/tools/perf/util/tool_pmu.h
+index f66d24cf3502..137b0a06a852 100644
+--- a/tools/perf/util/tool_pmu.h
++++ b/tools/perf/util/tool_pmu.h
+@@ -61,6 +61,8 @@ int evsel__tool_pmu_enable(struct evsel *evsel);
+ int evsel__tool_pmu_disable_cpu(struct evsel *evsel, int cpu_map_idx);
+ int evsel__tool_pmu_disable(struct evsel *evsel);
+ int evsel__tool_pmu_read(struct evsel *evsel, int cpu_map_idx, int thread);
++u64 evsel__tool_pmu_exited_process_time(struct evsel *evsel, int cpu_map_idx, int thread,
++					u64 total_ns);
  
- 	entry = calloc(MAX_FILTERS, sizeof(*entry));
- 	if (entry == NULL)
-@@ -501,14 +494,13 @@ int perf_bpf_filter__prepare(struct evsel *evsel, struct target *target)
- 		goto err;
- 	}
+ struct perf_pmu *tool_pmu__new(void);
  
--	prog = skel->progs.perf_sample_filter;
-+	fd = bpf_program__fd(skel->progs.perf_sample_filter);
- 	for (x = 0; x < xyarray__max_x(evsel->core.fd); x++) {
- 		for (y = 0; y < xyarray__max_y(evsel->core.fd); y++) {
--			link = bpf_program__attach_perf_event_opts(prog, FD(evsel, x, y),
--								   &pe_opts);
--			if (IS_ERR(link)) {
-+			ret = ioctl(FD(evsel, x, y), PERF_EVENT_IOC_SET_BPF, fd);
-+			if (ret < 0) {
-+				ret = -errno;
- 				pr_err("Failed to attach perf sample-filter program\n");
--				ret = PTR_ERR(link);
- 				goto err;
- 			}
- 		}
 -- 
 2.56.1.915.g69d5ec7298-goog
 
