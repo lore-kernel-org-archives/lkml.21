@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258353;
-	b=N6oc4ZAR0cvX+FESG5HSDffKUrOPiA2Lq+IylzyQBcMIkeYDK9hgiS9AUOYiKJUCXj9v
-	 uB8UKSdJvAq0/uoB6xnu8bxzCl9x/MFpEd4AU3SqvJOV/W0QMCFtzx//upEiYhXzDGPRe
-	 ME4wVO8icjj9PB2fgBDTUJYCIH4Hgl1Xia48UO3oeJ7g8AfVtUwI9xnAutlMW5KdVDg7S
-	 BWW/bswOVvz5VJAxOlvMfQQgRVnuceTRnhQpY59p/f0Jd/U2iZqidLOP9qMgqOyNy05GS
-	 Lzv+9kMvhqd7iIiGtqrZY/Fl93ghUuUwgQBndir2Gk3KJ5jtoMmzv3zFrrK1S3Qi3yA==
+	t=1796258348;
+	b=4gYHeWoVXke/0m0Hp98AuQyBSyeLYpGrx3M2G7KATO5VGPavTavhLxyeF5CEb+PauOXz
+	 TTP0vchfczZ2cJ4VJNhPpXcKfBpS3c0asVxdlo3+BCrv4ErjVWvP6qnGfpiEwHH5OZtMs
+	 0uMYwFvPmWl4VNa/sguB1g5TWKKL/oq6yR+C66QSEtTOEaYWGytyYd28Bviadb5fg5siK
+	 aWVtp3I0b5CDM07AALJ7W313zDG/QDtMm9EqhBz/6NkVih50Prjln6a6vD8w3HKD822zJ
+	 E35QKqiNY7sb7+NtsK9JIUslyCsYcS0NNLHruUXfM5Vqa4mYrM607Y6snnf6Ow9zSnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258348;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Do/SnznItmfmEDLACJoEm9dY4fPmTP+L3LkFqsglhZQ=;
-	b=YCI2wm4RCT/A0cErFY6zGc1PNhRYGPAK/CzWDBs9W6kOGRNe4GZDwQwB/kJpHYEMmkA0
-	 oyn3pjXM+j0NT/gp/FiMqNVYfIWupAWkkUl2EACuX1gN+8F2n4CAz5qiQiKZtorP7qAXv
-	 /rAUpz66eZlxdp5ifJZQ3okj12HOYPEGsNuzZ+T6I0roRsYsVm5GfATPQE1OQlVi40sB2
-	 HU1SdA0G4ew5D8AXSoHVpqJWni2gGHOC6+jP/OL7af/HxPl6B4+6KmKeFjcGD2X0NtyqA
-	 ySSF8zIxsZgn87/qZVUzdXrxKS3H6Hbfp1mdgr0SYgdV0Wl6yLah5l9k8vVHL7I+jqw==
+	bh=GSDy/Vq9s0mMbCckoIKRXGLRq3TL6UF8CiddZjeL15g=;
+	b=ph2oetT9vtjczmAEquQa5BAeBMVxt3N5mvLT6uVaYLmylS5vsSRqerX5wzvZdK6Ntg/J
+	 p+fakdMs6sLcpNov54IiaRR/Xhsv/qCyH7r+fEdpRHzc4UE7DpepyAD0WIlzgoM0gcT8Y
+	 IOjNYCiMM1LLIWE6sEp9yhMrJAQLBjOiQ9KaFqrGbD1qWlRGHnXvYe2DWQ6RdA3k6QwTy
+	 ScDcjNTtOvT++aZxlK0zjoYsas09n+4BJSqBDcLjm19aVgQ84wj1eCaMJZnfBZnb159JP
+	 mzTOJ7799pSWH7YE1Zew2PlqtAgnMPL4axtssruJ4VxjWNX8hP9W39R2vZO3JBMSo/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwluuReI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BObTlasR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C6A606A687;
-	Thu,  3 Dec 2026 00:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0272606A33C;
+	Thu,  3 Dec 2026 00:39:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwluuReI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73EE1F00937;
-	Thu,  3 Dec 2026 00:39:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BObTlasR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCDB1F0089B;
+	Thu,  3 Dec 2026 00:39:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258352;
-	bh=Do/SnznItmfmEDLACJoEm9dY4fPmTP+L3LkFqsglhZQ=;
+	s=k20260515; t=1796258348;
+	bh=GSDy/Vq9s0mMbCckoIKRXGLRq3TL6UF8CiddZjeL15g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cwluuReIvhSR9C5LSCLMzmhSPuxHfNnGgujLRiofqlUuw33y8m5rAUmCp4f+xB66P
-	 fOfjq/eSBDDb3OMv8oEeE/VxPedUr7Tp0MjW6qev9ikqc8mhsAmQH9ZkQ6LheSiZol
-	 WiZibp6tXuwpBOZOJxUfYAHNOhgwDEiaXzsQi4K1sXHG+Rgnyolze7so/LDNRdbIpz
-	 a5iNMwItlBw+puaGNrAd55IBTRtsFAPL92HX5cB4u3QwTPjc2elU0By/RD3b/puR9R
-	 n99k5M2B/9xG0766Hw6G3wzq8FMueW4CY3NhGMmZFgokHYq57mk77Ejli1f/+aEg14
-	 jwhGcYkcY1c7w==
-Subject: Re: [PATCH net-next v17 10/13] dpll: sit9531x: implement output pin
- state on a DPLL
+	b=BObTlasRl4PovlRoVmsZxaTQP+TaP4YMWEp3rsf2n2d9TS0ddSNAN8CplfcTWgcQD
+	 nnV9vVbVu81eRtf5RaHKf0HYWjiSEheKenzv1Vhzh08vOU5I/nMwVqNTHZwebPL7BK
+	 6605O1TK5tgNsqSAsb2JLvv4BDoPuElDxokOVESNnYCpRR6crSTlTyvCEPMmc09AXI
+	 tfLN6ghEiS3a+cNL0Nc8/eL2M/9geLXP6KIAjOTU0XL33OP4oZEZUftfzxxjVwDnsg
+	 04KYLz9+qQZ480gomBT5QrvYs5PbmG4PbnKCtEC143+bZ4eMvIRRkHdMxUsJVf5tPe
+	 evozFBirEZ6dg==
+Subject:
+ Re: [PATCH net-next v17 06/13] dpll: sit9531x: register DPLL devices and pins
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -50,10 +50,10 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 00:39:11 +0000
-Message-ID: <179625835133.3146.1308915527518454647@kernel.org>
-In-Reply-To: <20261201235202.97645-11-arouhi@sitime.com>
-References: <20261201235202.97645-11-arouhi@sitime.com>
+Date: Thu, 03 Dec 2026 00:39:06 +0000
+Message-ID: <179625834679.3146.9981782206942012458@kernel.org>
+In-Reply-To: <20261201235202.97645-7-arouhi@sitime.com>
+References: <20261201235202.97645-7-arouhi@sitime.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,194 +78,309 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The output mute state is decided without looking at which CMOS
-  pads ODRn_MISC0 actually enables.
-- [Medium] sit9531x_resume() keeps or re-takes an output's pre-mute Hi-Z
-  record based on the cached out->enabled (`if (rc || (!enabled &&…
-- [Low] sit9531x_dpll_output_pin_state_on_dpll_set() returns a bare
-  -EINVAL for any state other than CONNECTED or DISCONNECTED, with no…
+- [Medium] The XO pin reports DPLL_PIN_STATE_CONNECTED on every DPLL
+  device at all times.
+- [Medium] sit9531x_irq_thread_fn() acknowledges only the fixed
+  register/bit list in sit9531x_notifs[].
+- [Medium] sit9531x_output_mode_fetch() merges ODRn_MISC0 CMOS_ENP (bit
+  2) and CMOS_ENN (bit 3) into a single out->cmos flag, which loses…
+- [Low] When two bound parts produce the same die-ID clock_id, the part
+  that binds first keeps it.
+- [Low] sit9531x_dev_periodic_work() reads the PLL and input status under
+  multiop_lock and drops the lock.
 
 --
 
-dpll: sit9531x: implement output pin state on a DPLL
+dpll: sit9531x: register DPLL devices and pins
 
-This patch adds state_on_dpll_get/set for sit9531x output pins and starts
-registering output pins. An output is muted by forcing its slot's Hi-Z
-pairs. The configuration's Hi-Z overrides are recorded at probe and put
-back on unmute. The patch also folds the Page 3 debug key open/close into
-common helpers that the poll and removal paths retry.
+This patch registers each SiT9531x PLL as a DPLL device and the XO as a
+pin on each. A kthread worker polls the status registers into a cache, and
+an optional INTRB interrupt schedules an early poll. It also adds sleep PM
+ops that stop and restart polling, and builds the clock_id from the die ID,
+falling back to one from the I2C bus and address.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index bce58b3371130..3316e3761e16d 100644
+> index 6b9f3609f61c5..4ff9e251eb776 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
 
 [ ... ]
 
-> @@ -439,14 +440,16 @@ static int sit9531x_hiz_pair_forced(struct sit9531x_dev *sitdev,
->  static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,
->  				      u8 out_idx, bool *muted, bool *part)
->  {
-> +	const struct sit9531x_out *out = &sitdev->out[out_idx];
->  	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];
->  	bool pad_p, pad_n;
-> +	u8 keep;
->  	int rc;
+> @@ -16,96 +18,1345 @@
 
 [ ... ]
 
-> @@ -457,44 +460,91 @@ static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,
->  	if (rc)
->  		return rc;
->  
-> +	/* A pad the loaded configuration forces is not a part mute */
-> +	keep = out->hiz_mask & ~out->hiz_state;
->  	*muted = pad_p && pad_n;
-> -	*part = pad_p != pad_n;
-> +	*part = pad_p != pad_n &&
-> +		!(keep & BIT(pad_p ? SIT9531X_HIZ_CMOS_P :
-> +				     SIT9531X_HIZ_CMOS_N));
-
-[Severity: Medium]
-Can a CMOS output that uses only one pad be reported CONNECTED while that
-pad is tri-stated?
-
-sit9531x_output_mode_fetch() merges the two pad enables into one bool:
-
-    sitdev->out[out_idx].cmos = !!(val & (SIT9531X_OUT_CMOS_ENP |
-                                          SIT9531X_OUT_CMOS_ENN));
-
-regs.h documents a single-pad CMOS mode ("Either set: single-ended (one
-pad, or both as CMOS)"). Here, muted needs both pads forced. So an output
-with ENP=1 and ENN=0 whose OutP pair is forced (MASK=1, STATE=0) gets
-muted=false.
-
-sit9531x_out_state_fetch() then sees the output as not muted and records
-the OutP MASK bit in hiz_mask as a configuration force. keep then covers
-OutP, so part is false too.
-
-As a result, a CONNECTED request takes the early return in
-sit9531x_dpll_output_pin_state_on_dpll_set():
-
-    if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&
-        sitdev->out[dpin->id].enabled == enable &&
-        !sitdev->out[dpin->id].part_muted) {
-
-A DISCONNECTED->CONNECTED cycle does not help either. On unmute,
-sit9531x_output_hiz_write() writes the recorded force back onto OutP. Is
-there any way to make such an output drive through the DPLL API?
-
-An external tool that tri-states only the used pad can leave the output in
-this state. So can this driver's own mute: if the CMOS_N write fails, the
-undo of CMOS_P also fails ("Hi-Z override left part applied"), and the
-driver is then rebound.
-
-Could ENP and ENN be tracked separately, so that muted is decided from the
-pads that are actually enabled?
-
-sit9531x_output_mode_fetch() and sit9531x_output_forced_hiz() look the same
-at the end of the series, in "dpll: sit9531x: model the inter-PLL sync line
-as a pair of pins".
-
-[ ... ]
-
-> @@ -3771,17 +3991,26 @@ static int sit9531x_resume(struct device *dev)
->  	sit9531x_ref_pll_mask_rebuild(sitdev);
->  	for (i = 0; i < sitdev->info->num_outputs; i++) {
->  		struct sit9531x_out *out = &sitdev->out[i];
-> +		u8 hiz_mask = out->hiz_mask, hiz_state = out->hiz_state;
-> +		bool enabled = out->enabled;
->  		bool routed = out->routed;
->  		u8 pll_idx = out->pll_idx;
->  
->  		rc = sit9531x_out_state_fetch(sitdev, i);
-> -		if (rc)
-> +		/* A muted output keeps the Hi-Z record taken before the mute */
-> +		if (rc || (!enabled && !out->enabled)) {
-> +			out->hiz_mask = hiz_mask;
-> +			out->hiz_state = hiz_state;
-> +		}
-
-[Severity: Medium]
-Should this condition also check out->state_stale? enabled is the value
-cached before suspend, and it can be stale.
-
-sit9531x_output_disable() can write the Hi-Z pairs and then fail the
-readback. In that case it only sets state_stale, and enabled stays true:
-
-    } else {
-        sitdev->out[index].state_stale = true;
-
-The error path's __dpll_pin_change_ntf() can fail as well, or the poll may
-not have refreshed the cache yet. sit9531x_suspend() then cancels the poll
-with kthread_cancel_delayed_work_sync(), so the cache is still stale at
-suspend.
-
-On resume, enabled is the stale true, so this condition is false.
-sit9531x_out_state_fetch() has already cleared hiz_mask and hiz_state. It
-finds the output muted and skips the MASK bit of every pair with STATE
-clear:
-
-    if (state_val & BIT(p[i].bit))
-        out->hiz_state |= BIT(i);
-    else if (muted)
-        continue;
-
-That drops the pre-mute record, including the bit for a pad the
-configuration forced, such as one OutN pad of a two-pad CMOS output. Would
-the next unmute through sit9531x_output_hiz_write() then release and drive
-that pad?
-
-If __dpll_pin_change_ntf() succeeds, the state_on_dpll_get callback
-refreshes the stale state while the message is built. So the window is
-limited to the failed or not yet retried notification path.
-
-The final version of sit9531x_resume() in the series seems to keep this. It
-computes outs_unread from state_stale but still uses
-"!(outs_was & BIT(i)) && !out->enabled" as the restore condition.
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index 25bee483bb5a7..b0403c0bc1320 100644
-> --- a/drivers/dpll/sit9531x/dpll.c
-> +++ b/drivers/dpll/sit9531x/dpll.c
-
-[ ... ]
-
-> @@ -676,8 +679,112 @@ sit9531x_dpll_output_pin_frequency_set(const struct dpll_pin *pin,
-
-[ ... ]
-
-> +static int
-> +sit9531x_dpll_output_pin_state_on_dpll_set(const struct dpll_pin *pin,
-> +					   void *pin_priv,
-> +					   const struct dpll_device *dpll,
-> +					   void *dpll_priv,
-> +					   enum dpll_pin_state state,
-> +					   struct netlink_ext_ack *extack)
+> +/*
+> + * Read whether an output is wired CMOS. Only the Hi-Z pairs for its wiring
+> + * control the pad; the other pairs hold what the profile left. Caller must hold
+> + * sitdev->multiop_lock.
+> + */
+> +static int sit9531x_output_mode_fetch(struct sit9531x_dev *sitdev, u8 out_idx)
 > +{
 
 [ ... ]
 
-> +	/* An output is routed explicitly, not a selection candidate */
-> +	if (!enable && state != DPLL_PIN_STATE_DISCONNECTED)
-> +		return -EINVAL;
+> +	sitdev->out[out_idx].cmos = !!(val & (SIT9531X_OUT_CMOS_ENP |
+> +					      SIT9531X_OUT_CMOS_ENN));
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,
+> +				      u8 out_idx, bool *muted, bool *part)
+> +{
+> +	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];
+> +	bool pad_p, pad_n;
+> +	int rc;
+> +
+> +	sit9531x_output_get_hiz_regs(sitdev->info->clkout_map[out_idx], p);
+> +
+> +	*part = false;
+> +	if (!sitdev->out[out_idx].cmos)
+> +		return sit9531x_hiz_pair_forced(sitdev,
+> +						&p[SIT9531X_HIZ_DIFF], muted);
+> +
+> +	rc = sit9531x_hiz_pair_forced(sitdev, &p[SIT9531X_HIZ_CMOS_P], &pad_p);
+> +	if (!rc)
+> +		rc = sit9531x_hiz_pair_forced(sitdev, &p[SIT9531X_HIZ_CMOS_N],
+> +					      &pad_n);
+> +	if (rc)
+> +		return rc;
+> +
+> +	*muted = pad_p && pad_n;
+> +	*part = pad_p != pad_n;
+
+[Severity: Medium]
+Can this report a single-pad CMOS output as driving when its only live pad
+is tri-stated?
+
+sit9531x_output_mode_fetch() merges CMOS_ENP (bit 2) and CMOS_ENN (bit 3)
+into one out->cmos flag, so the driver loses track of which pad is
+enabled. The regs.h comment says either bit set means single-ended, "one
+pad, or both as CMOS".
+
+Suppose only one CMOS pad is enabled and the loaded profile forces that
+pad to Hi-Z. The unused pad's pair keeps its default (not forced). Then
+muted is false here, and sit9531x_out_state_fetch() records the output as
+driving:
+
+    out->enabled = !muted;
+
+At this commit the value is only cached. Once "dpll: sit9531x: implement
+output pin state on a DPLL" registers output pins, would this output show
+up as CONNECTED to userspace? An unmute would also put the profile's force
+back on the live pad. The output would then keep reporting CONNECTED with
+no signal. The logic is the same at the end of the series.
+
+Should the mute check use only the pairs for the pads that ENP/ENN
+actually enable?
+
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +/* The latches INTRB reports, each with its sticky bits */
+> +static const struct {
+> +	unsigned int reg;
+> +	u8 bits;
+> +} sit9531x_notifs[] = {
+> +	{ SIT9531X_REG_OUTER_LOL_NOTIF, GENMASK(3, 0) },
+> +	{ SIT9531X_REG_HO_FREEZE_NOTIF, GENMASK(7, 6) | GENMASK(3, 0) },
+> +	{ SIT9531X_REG_PLL_INNER_LOL_NOTIF, GENMASK(7, 6) | GENMASK(3, 0) },
+> +	{ SIT9531X_REG_CMON_NOTIF, GENMASK(5, 4) | GENMASK(1, 0) },
+> +	{ SIT9531X_REG_EEPROM_NOTIF, GENMASK(7, 0) },
+> +	{ SIT9531X_REG_EEPROM_BUS_NOTIF, GENMASK(4, 0) },
+> +	{ SIT9531X_CLKMON_P_NOTIF_01, GENMASK(7, 0) },
+> +	{ SIT9531X_CLKMON_P_NOTIF_23, GENMASK(7, 0) },
+> +	{ SIT9531X_CLKMON_N_NOTIF_01, GENMASK(7, 0) },
+> +	{ SIT9531X_CLKMON_N_NOTIF_23, GENMASK(7, 0) },
+> +};
+
+[Severity: Medium]
+What happens if the loaded profile routes a sticky source to INTRB that
+this table does not cover?
+
+The driver never reads or programs the INTRB enable/mask configuration, so
+the profile decides which sources reach INTRB. Some latches would never be
+acknowledged:
+
+  - a NOTIFY register that is missing from this list
+  - bits outside the masks listed here, for example outside GENMASK(3, 0)
+    in OUTER_LOL_NOTIF, or outside GENMASK(5, 4) | GENMASK(1, 0) in
+    CMON_NOTIF
+
+In that case sit9531x_clear_notifications() finds nothing latched. With
+INTRB still asserted, sit9531x_irq_thread_fn() then does:
+
+    if (!latched)
+        return IRQ_NONE;
+
+The handler's own comment says a still-asserted INTRB "would fire again at
+once" after IRQF_ONESHOT unmasks the line. The irq_ack_fails cutoff only
+counts failed I2C reads, not this case.
+
+Could the line then refire continuously, with about ten paged I2C
+transfers per pass, until the spurious-IRQ detector disables it? The list
+is the same at the end of the series, and no later patch programs the
+INTRB masks.
+
+[ ... ]
+
+> +static void sit9531x_dev_periodic_work(struct kthread_work *work)
+> +{
+> +	struct sit9531x_dev *sitdev = container_of(work, struct sit9531x_dev,
+> +						   work.work);
+> +	struct sit9531x_dpll *sitdpll;
+> +	bool latched;
+> +	int rc;
+> +
+> +	/*
+> +	 * Release multiop_lock before the change checks: their notifications
+> +	 * take DPLL-subsystem locks, which nest outside it.
+> +	 */
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	sit9531x_dev_ref_states_update(sitdev);
+> +	sit9531x_dev_chan_states_update(sitdev);
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	list_for_each_entry(sitdpll, &sitdev->dplls, list)
+> +		sit9531x_dpll_changes_check(sitdpll);
+> +
+> +	/*
+> +	 * Clear the W1C notification latches on pages 0 and 6 after acting on
+> +	 * them; while set they keep INTRB asserted.
+> +	 */
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	rc = sit9531x_clear_notifications(sitdev, &latched);
+> +	mutex_unlock(&sitdev->multiop_lock);
 
 [Severity: Low]
-This isn't a functional problem, but could this refusal set an extack
-message? The DPLL netlink policy passes SELECTABLE through to the driver,
-and userspace gets a bare -EINVAL here.
+Can a latch event be acknowledged here before its status has been read?
 
-The INTSYNC source pin callback, added later in the series in "dpll:
-sit9531x: model the inter-PLL sync line as a pair of pins", explains the
-same refusal:
+The sequence in this function is:
 
-    NL_SET_ERR_MSG(extack,
-                   "A PLL drives INTSYNC or not; use connected or disconnected");
+  1. read the status under multiop_lock, then drop the lock
+  2. send the DPLL change notifications, which take dpll_lock and build
+     netlink messages
+  3. write back every latch bit that is set at that moment
 
-The input pins also explain why they refuse CONNECTED ("Device selects its
-reference by priority; use selectable").
+A lock or holdover event that latches between steps 1 and 3 asserts
+INTRB. sit9531x_irq_thread_fn() then either blocks on multiop_lock or runs
+after this clear, so it sees latched == false and returns before queueing
+the early tick:
+
+    if (!latched)
+        return IRQ_NONE;
+
+    kthread_mod_delayed_work(sitdev->kworker, &sitdev->work, 0);
+
+The interrupt counts as unhandled and the early tick never runs. The
+change is then seen up to SIT9531X_STATUS_POLL_MS later, and a transient
+that reverts within that window is never reported. The ordering is the
+same at the end of the series.
+
+Would either of these close the window: clearing the latches before
+reading the state, or requeuing an immediate tick when this clear finds
+bits set?
+
+[ ... ]
+
+> @@ -123,6 +1374,132 @@ static const struct sit9531x_chip_info *sit9531x_match_variant(u8 id)
+
+[ ... ]
+
+> +static int sit9531x_clock_id_take(struct sit9531x_dev *sitdev)
+> +{
+> +	int rc = 0;
+> +
+> +	mutex_lock(&sit9531x_clock_ids_lock);
+> +	if (sit9531x_clock_id_used(sitdev->clock_id)) {
+> +		dev_warn(sitdev->dev,
+> +			 "clock id 0x%016llx is in use by another part, clock id from the I2C bus and address\n",
+> +			 sitdev->clock_id);
+> +		rc = sit9531x_bus_clock_id(sitdev);
+
+[Severity: Low]
+Does this make the clock_id of a given part depend on bind order?
+
+When two parts produce the same die-ID clock_id, the one that binds first
+keeps it. Only the later one moves to the OUI/bus/address id.
+
+Two parts can share an id if the die ID is not unique. They can also share
+one because sit9531x_derive_clock_id() folds nine bytes into 64 bits:
+
+    id ^= (u64)die[0] << 56;
+
+so two different die IDs can fold to the same value.
+
+The clock_id identifies the DPLL devices and pins to userspace through
+netlink. Async or deferred probe, a different module load order, or an
+unbind/rebind can change which part binds first. Could the two ids then
+swap between physical parts across reboots?
+
+The commit message mentions the fallback for a duplicate ID, but not that
+the result depends on order. The code is the same at the end of the
+series.
+
+> +		if (!rc && sit9531x_clock_id_used(sitdev->clock_id))
+> +			rc = dev_err_probe(sitdev->dev, -EBUSY,
+> +					   "clock id 0x%016llx is in use by another part\n",
+> +					   sitdev->clock_id);
+> +	}
+
+[ ... ]
+
+> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
+> new file mode 100644
+> index 0000000000000..e9952e578face
+> --- /dev/null
+> +++ b/drivers/dpll/sit9531x/dpll.c
+
+[ ... ]
+
+> +/* The XO feeds every PLL and is always connected. */
+> +
+> +static int
+> +sit9531x_dpll_xo_pin_state_on_dpll_get(const struct dpll_pin *pin,
+> +				       void *pin_priv,
+> +				       const struct dpll_device *dpll,
+> +				       void *dpll_priv,
+> +				       enum dpll_pin_state *state,
+> +				       struct netlink_ext_ack *extack)
+> +{
+> +	*state = DPLL_PIN_STATE_CONNECTED;
+
+[Severity: Medium]
+Is CONNECTED correct here no matter what the PLL has selected?
+
+The dpll.yaml spec defines the connected state as "pin connected, active
+input of phase locked loop". The XO is a selectable priority-table source:
+sit9531x_hw_src_input() maps SIT9531X_PRIO_SRC_OCXO to the XO pin id.
+sit9531x_chan_state_fetch() already caches the active selection:
+
+    chan->selected_ref =
+        sit9531x_hw_src_input(input_sel & SIT9531X_PRIO_NIBBLE_MASK);
+
+So a PLL locked to IN0 would still report the XO as its active input.
+
+This function is the same at the end of the series. By then, input pins in
+automatic mode report only SELECTABLE or DISCONNECTED. That leaves the XO
+as the only CONNECTED pin on an AUTOMATIC DPLL. It reports CONNECTED even
+though it lacks the CONNECTED_OVERRIDE capability that dpll.rst requires
+for a CONNECTED pin in automatic mode. The later patches also add prio_get
+for the XO.
+
+On a manual-select PLL, both the XO and the selected input would report
+CONNECTED.
+
+Could the XO state be derived from chan->selected_ref instead?
+
+> +	return 0;
+> +}
 
 [ ... ]
 
