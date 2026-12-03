@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332857;
-	b=FoAC9RSyMbhzo3zQnoAMJLO5wH2Z9TMgoxdmizXheNpCgkMQN3CluSR1USzafmFfkZKm
-	 awXE2szcYYmetV4JAiq/mE2CtJ11REfun5IrHcWwMS1jsAkXL65FSOsylmSGIWaZ5jGOu
-	 LGbCeMNSbeSf39c0gfgGSiyIYX0num7D9Dj0zoiBxoV5MEGbI6uJo8gE1cFdckESAQ4Gd
-	 k5/DpKlWu8eDVIzmEAUcQ2YwepiOFvkyQzoubINrr2O69pqLpSjiYNYnEtIgQJpGSwN7D
-	 aV9mqagJndxqPGaj+r4b+H2gt+dQh6g2pAq5+qa0qCSY/C9wAtBNxag7grXtyWNXaug==
+	t=1796332859;
+	b=NnCLTSn3GeCQMcFcAHoF3wxvR7QIbmQS9SP4Vv17d6R5f6dtURBoBb1S32CQJODn2/v1
+	 rBwhdTFYhqWRf/Jg1ZGaxwDlXFTy/MmbOpT8Qz0CY8qhCW6dxfGU5TxVpeDR47o37ah31
+	 OV703WP6Lm82A9iQtdoqp/VuD0Uim/8fdawYE7wQZ9OKTvMvtgki59WYrzR+5ztdSFpdW
+	 qeTTAbi0ePqtDR0vSkemp+8NuuEduspCiDq8sWMwvpOEHc1udFDoU3BkarLT7u3nNzUY0
+	 2dS/2WZlNx3SOjaErtX4uMhki4StUenVszupnwaRR/scFTFd9OlEu8fWwt7uF21923A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332859;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Oj9HltxrC2ykMnsqQC4uIIB6KiJvEakWIM/HKarh42E=;
-	b=R0+ePKQQjb5EtBbS2ycp/G4b0sNYRJcwXRMCMZo68ugUAfds3ckL2PZY3fN3HshoRmmJ
-	 0NTyOas7u9IiuHNFMPlasGd/sl10Y1kxX94x1DMY2e/Jet0YOxNE733bvw+CKOiknyjtA
-	 z1mf6rWmPq/yjvVVKuZcwYDsXcJP6exJ9Kd36HI4wzdxqiIEgT+PhAW+8zaNP3g5UHPwH
-	 +CQsFxheG3y8vNgNTwqtHy6yxFi7u8KDzQwgu8bN2YXYgBTGL9lm03MW73H2r+EKeqyfs
-	 hzIQPE3KE3WGetvTTzjLWtdbMt9DukLAfE0TOPzcGrcmSNoiMC+s7PMNP0U0Le6Ivkg==
+	bh=FzML2cMlCQXm5sm8KnQgZKmr3epM3yhpgAEDXrRynCc=;
+	b=hfe93ETB6edBaYBF//pd98fNpURbcpHgZUOFQi8guzBpmP5weI/E5RzbLu5WMjFHgnVv
+	 ryBoLuHggV68JA6N1Z+MSZmB6NagIMYby7KFrOFX/JID4qMZDWQBZSbnU3/lxHpsu1qll
+	 WCLWegC0tmfz+glDexzzLT+DoVFxjtp3QUzzEKdaHOfKhYQhGu7ioC4n4JHT7EeWMX8AA
+	 2dvBJBBUGDus2OHuXYTFxR2HfoM7MhS48TgbPH51DSLmF21U3pghsdgR9SD/iiXYKXI41
+	 DDWgwt07neyXAr92xeZ3FyjjRErKpnTMBS0f1kUYrfrgooxGOIzxcBIGdgJxX0aQJyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C414xvqG;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G5JVbMRM;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD238606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD238606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5FA606A6AE
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5FA606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C414xvqG
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0717e54b0so2858985ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G5JVbMRM
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso200255a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332856; x=1796937656; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796332858; x=1796937658; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Oj9HltxrC2ykMnsqQC4uIIB6KiJvEakWIM/HKarh42E=;
-        b=C414xvqGpCA4R1B7EYrPex9/P1JGsULRneni4L40J1rI9RHTmG8ey1Ni0KOoobUapx
-         VVKFJq7yBA0xsjvw1fvp1lwfpWVRmJ7REwq7at9KHN/otFcogKlvEf1styJmIkUUTXpn
-         8oQSUatGN2Z5yi6n4Lhnp54JevmxQoF8zjFxbm8m72iQkh/hl21h57k0Tk/V1CQB92Qc
-         E1r3W6WBe6BIDvKHzctcpzXe5LSiY5/GGi9tXnQToCrvXpypdSh03iqRzpmfxnbE8RPg
-         9ifIjGIFLf6l1kMc1jgjuhvqUumqYe/5o3EHvXnuoX4mR5aVUU+fGcOMrAEBkTOPMSzb
-         4IKQ==
+        bh=FzML2cMlCQXm5sm8KnQgZKmr3epM3yhpgAEDXrRynCc=;
+        b=G5JVbMRM0ne1kcFkX2kXEQs15p+2rZPvGjoaroYp0N99KoGvTogZokxz4/Jej7niFX
+         g1Jx8Od3fCmDXAT97duLZBgQV66RAEAZHh3G/Sai/soBg8+1jS21/41xuuZETKw6rOhI
+         xUzDesuOhU3P5OGllEkTM3uny4ByWLUJd5qMiBmu013gyqc1GPdu41WrHmDIxsulipgv
+         O2zER5JQmpZH594s+wPycgvzT6O6J1vxx4MQNO+SsI+TJDiWQT7T8aL3LwUXT0xcezhS
+         qo0XZYD54vW3cir8K5b4tVppMCPW2cXgw25ye04gt3zmQOZNk/kkhsHnLb8MnZp7vGhi
+         XFxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332856; x=1796937656;
+        d=1e100.net; s=20260707; t=1796332858; x=1796937658;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Oj9HltxrC2ykMnsqQC4uIIB6KiJvEakWIM/HKarh42E=;
-        b=gWsKsWGfSt8H3MafmjMdD4C0jcKqSWZSA7osJqX0pQafkQb8ImSG4Z9yLvB6IilYoA
-         tvOOI6xNXTW8aoLJYqbDBY08a8O3mLGKgjDxuFMbDt2O/T7GiWhVDkUKWpduSSOjTjOX
-         qKQjid10a1XbT4UtxbtzVfdzoasx8f4SMp7RLpFunjW0UU162uvlW98eRyRWM4B9yNE6
-         rt/6K1TevK9XCxn9NYKhmRa34+snyfe9zirPbMLSuMak0EBwlD+tD/OqEzwS0zWE6ugD
-         EYBbmSOhI1JB6KKTsCFP1MCPNQVCLodL5VLID+LqSVfRZI81UtX5UGva8i+q9AvOkYZZ
-         ouUg==
-X-Forwarded-Encrypted: i=1; AL+hErFtnuhBm3GBoOpMk0zeD/Tbo8sNyZ37W/PtQqQ14EbJVpHuSWfUbw+jLXy1wpSq3prgqBvSbkyw11xovUU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z90kJ32ByIHPkF1L8Bw+m1t0W+oq3io6KthuJRp8q29F/8F40w0
-	JBJ5aOquIZ4s9+n2XGV4r1/IQI8Q7IqTwCYiGfgIk8ODzDAEnBFtjSNV09f4aOtMuh6XnzqFvbg
-	pMZ+pct51k00QtWSuW3XUDQ==
-X-Received: from ploq12.prod.google.com ([2002:a17:903:1aac:b0:2f1:5369:ae89])
+        bh=FzML2cMlCQXm5sm8KnQgZKmr3epM3yhpgAEDXrRynCc=;
+        b=SLmvxX9cNJqScZEPXsuHEymOzLd1ilrXrzgIYI793ErcApn5Zac4xqq7csr4LB6Zp9
+         13vbcjPTq3xgEKMySqfLsV+gogS/J428atseT5DBnJPHn1LnmhwvuM+zhQmjlMcaVKrm
+         O+m0ITeA+yZqPokVn/tLkH29BSpXQhZGrJt6X7hyAGXdCtHqttb8y/BpZdKpGr/jmVk1
+         Uj/tWt4dfXhax25x77RRJDLi9NvXOEIBRCuFGY4HkX+OIwlVCCAG1UHAiLrEYhzjeU1E
+         e1Yymvy/cEa2RHRsbwQWMjHnfAW0GdYVPV5GNSprp2G0K7BDtDZKvBkuptp0yFA6mbnB
+         VixA==
+X-Forwarded-Encrypted: i=1; AL+hErGnsqTlu2WRXNvncAWsIW94OD1jhTjX6X+MC+4Hn2XX5tEpTJ6wwAlzwqowdUjNmG4f6QKmfSnFJ4CnuwI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PjKGhIlAUHGKHFpOmLLecYHNhA8COt9UuPmWgk1iJ/EVnG5i+
+	7OWzcXoKLAzQr64b4Gh7dzlUEn6sVyU4mcmfSFBNHFvlfLunMP1ueM3eFyjNXZgr0rWtoyrd5E5
+	0QX4rdqqXbSPJPBtuDeNz6A==
+X-Received: from pjbbg10.prod.google.com ([2002:a17:90b:d8a:b0:3b4:33e:4471])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e807:b0:2ef:ee1b:8e52 with SMTP id d9443c01a7336-2f03f1a4a23mr480839545ad.32.1796332855794;
- Thu, 03 Dec 2026 13:20:55 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:20:50 +0000
+ 2002:a17:90b:3e48:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b41c98a343mr39279638a91.22.1796332857619;
+ Thu, 03 Dec 2026 13:20:57 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:20:52 +0000
 In-Reply-To: <20261203212054.2957430-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,92 +81,71 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203212054.2957430-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203212054.2957430-2-jthoughton@google.com>
-Subject: [PATCH v2 1/4] KVM: Don't reset dirty ring entries that KVM hasn't pushed
+Message-ID: <20261203212054.2957430-4-jthoughton@google.com>
+Subject: [PATCH v2 3/4] KVM: Annotate concurrent accesses to dirty ring indices
 From: James Houghton <jthoughton@google.com>
 To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 Cc: Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="UTF-8"
 
-When resetting a vCPU's dirty ring, stop if reset_index has caught up to
-dirty_index instead of relying solely on the RESET flag of the next
-entry. The ring is mapped writable into userspace, so userspace can set
-KVM_DIRTY_GFN_F_RESET on entries that KVM never pushed, in which case
-KVM advances reset_index past dirty_index. The u32 math in
-kvm_dirty_ring_used() then underflows, and the next push hits the
-WARN_ON_ONCE() in kvm_dirty_ring_push():
+A vCPU's dirty ring indices are accessed concurrently by two tasks: the
+vCPU pushes entries and updates dirty_index, while KVM_RESET_DIRTY_RINGS
+updates reset_index, and can run at any time (VMMs commonly reap the ring
+from a separate thread while the vCPU is running).
 
-  WARNING: virt/kvm/dirty_ring.c:225 at kvm_dirty_ring_push+0x2b2/0x5e0
-  Call Trace:
-   make_spte+0x71a/0xc80
-   kvm_tdp_mmu_map+0x140e/0x1f40
-   kvm_tdp_page_fault+0x2f7/0x3a0
-   kvm_mmu_page_fault+0x1f8/0xc00
-   vcpu_run+0x4da1/0x7890
-   kvm_arch_vcpu_ioctl_run+0xe83/0x18b0
-   kvm_vcpu_ioctl+0xa61/0xfd0
+Use WRITE_ONCE() to update reset_index, which the vCPU reads with
+READ_ONCE() in kvm_dirty_ring_used(). KCSAN doesn't assume that a plain
+read-modify-write is atomic, so it can report the increment as a data
+race.
 
-Userspace that scribbles on its own dirty ring gets to keep the pieces,
-but KVM shouldn't WARN, and keeping reset_index from passing dirty_index
-is trivial.
+Use READ_ONCE() to read the other task's index in the kvm_dirty_ring_push
+and kvm_dirty_ring_reset tracepoints, so that the compiler can't tear or
+refetch the loads. The values are only used for tracing, but the
+indices are part of the ring's concurrency design, so mark the reads the
+same way as kvm_dirty_ring_used().
 
-To avoid skipping entries that were legitimately harvested while the
-vCPU is running, bump dirty_index before publishing the DIRTY flag in
-kvm_dirty_ring_push(), and check dirty_index after the load-acquire of
-the RESET flag in kvm_dirty_ring_reset(). If KVM observes the RESET
-flag for an entry, i.e. userspace observed the DIRTY flag, then KVM is
-guaranteed to also observe the updated dirty_index.
-
-Fixes: fb04a1eddb1a ("KVM: X86: Implement ring-based dirty memory tracking")
-Reported-by: syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6afbad4d.f3cfa7c9.844a4.0002.GAE@google.com
-Cc: stable@vger.kernel.org
-Cc: Peter Xu <peterx@redhat.com>
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- virt/kvm/dirty_ring.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ include/trace/events/kvm.h | 4 ++--
+ virt/kvm/dirty_ring.c      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/include/trace/events/kvm.h b/include/trace/events/kvm.h
+index 07013f88e655..477a9d3705ed 100644
+--- a/include/trace/events/kvm.h
++++ b/include/trace/events/kvm.h
+@@ -316,7 +316,7 @@ TRACE_EVENT(kvm_dirty_ring_push,
+ 	TP_fast_assign(
+ 		__entry->index          = ring->index;
+ 		__entry->dirty_index    = ring->dirty_index;
+-		__entry->reset_index    = ring->reset_index;
++		__entry->reset_index    = READ_ONCE(ring->reset_index);
+ 		__entry->slot           = slot;
+ 		__entry->offset         = offset;
+ 	),
+@@ -340,7 +340,7 @@ TRACE_EVENT(kvm_dirty_ring_reset,
+ 
+ 	TP_fast_assign(
+ 		__entry->index          = ring->index;
+-		__entry->dirty_index    = ring->dirty_index;
++		__entry->dirty_index    = READ_ONCE(ring->dirty_index);
+ 		__entry->reset_index    = ring->reset_index;
+ 	),
+ 
 diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
-index 572b854edf74..8fab75dace76 100644
+index d0693ef6e479..cd52f136fdf8 100644
 --- a/virt/kvm/dirty_ring.c
 +++ b/virt/kvm/dirty_ring.c
-@@ -140,6 +140,16 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
- 		if (!kvm_dirty_gfn_harvested(entry))
- 			break;
+@@ -156,7 +156,7 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 		/* Update the flags to reflect that this GFN is reset */
+ 		kvm_dirty_gfn_set_invalid(entry);
  
-+		/*
-+		 * Don't reset entries that KVM hasn't pushed, e.g. if userspace
-+		 * set the RESET flag on an unused entry. Check the number of
-+		 * used entries after checking the flag, so that dirty_index is
-+		 * up-to-date for entries that were harvested (pairs with the
-+		 * ordering in kvm_dirty_ring_push()).
-+		 */
-+		if (!kvm_dirty_ring_used(ring))
-+			break;
-+
- 		next_slot = READ_ONCE(entry->slot);
- 		next_offset = READ_ONCE(entry->offset);
+-		ring->reset_index++;
++		WRITE_ONCE(ring->reset_index, ring->reset_index + 1);
+ 		(*nr_entries_reset)++;
  
-@@ -229,12 +239,14 @@ void kvm_dirty_ring_push(struct kvm_vcpu *vcpu, u32 slot, u64 offset)
- 	entry->slot = slot;
- 	entry->offset = offset;
- 	/*
--	 * Make sure the data is filled in before we publish this to
--	 * the userspace program.  There's no paired kernel-side reader.
-+	 * Bump dirty_index before publishing the entry, so that
-+	 * kvm_dirty_ring_reset() sees the new dirty_index if it sees the entry
-+	 * as harvested, and make sure the data is filled in before publishing
-+	 * the entry to userspace.
- 	 */
-+	WRITE_ONCE(ring->dirty_index, ring->dirty_index + 1);
- 	smp_wmb();
- 	kvm_dirty_gfn_set_dirtied(entry);
--	ring->dirty_index++;
- 	trace_kvm_dirty_ring_push(ring, slot, offset);
- 
- 	if (kvm_dirty_ring_soft_full(ring))
+ 		if (mask) {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
