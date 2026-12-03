@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334754;
-	b=TivjiCfzKwq8+0kb/+V0ocV+1Rcwvx8j8wmsa40zfRtpsUGGxXQm28OFiwYsk+h2/RIb
-	 yWpTF4SN1yWjI3ifiXtPHrxNAAqCzZJBfWgaoXWlCmib+w3mGtBEgFkxVRumAkfwqaKGA
-	 p0Zh7edYr8B0CSc4mU3ro6KAwm7DqYwY9fb55tMaokvp16p7ZmZByJbTUQJ9b1GmFjK5Q
-	 xaia/rpG3ArkkwBviuy4/JV7G+jv/W01Z2XkkUB8h3RyTc47pY6+vtkM7mq4X32pDWLY8
-	 u63fNLBAqYmBdxt+yOEqAFOGyNDaJTbXYb3/5Fk0WqzxjFpptwwPTIbavC5wsUcEw2Q==
+	t=1796334757;
+	b=1geUCcbY5TS517cVauXrv2uq5r5ps0RA07k26oTyf3hoyeaScEG5owBwHhOKKeiKYyb2
+	 TlpisCXpBZr9ia4Ig+w6b8zG8eABktt0d0dF7SdQKMRQnNGTaNOQuutmSAntUFhuGfjfH
+	 18ZaYd7Bkep2I7jYiwcDhFv/SmdtaDvLhwf+Sg8t0BCbMsHvA4zuKsJJ+nq9sVCIw1Jjd
+	 tij9d7ZzSBUeALGxJtdZK6IMK1GgHtEzPNUb8CYbSuOAkwsCTopDx2Ny0g4vgJeTayiPR
+	 wqlW20wfLmWa5ABnftZhnRrgy7zayb/YKEf2Fg29wIz+T888f/8jdQZsGkaXJoSzLTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=PpEfHScA6HL4AjcTvy+NgjWUqmpnuU1rIeMEIjscWyk=;
-	b=Vk3cAey9Imn+lbWdBDKmDYKctBfuF3RGozL5vqpLCG5QkYWE42SlUR176EOsvP1PU63l
-	 DH60RL/HNnWOwLn20f12tFsw5xyyjrAIfUYiOnCXam4bvYZ3UaizJV1bzzlT7teKhSsCo
-	 Jt+UUeYgx3BNPWBgwKXY4ff34m7givQ+xQUOzfVUJDL+dnMvVGZrCHbH6ZEyslILhv6Ne
-	 d/9gVQqWYN9Hhyo5TOaUU44fN2U0OOSqH+WUgv2oAZ2gEkvc2flfFicrYKv9TMx3vkO+j
-	 MDTckmrQSW6482OY886XMWUpNOmMUyxgkjJAF1MScDr6QBhiTj+YI/o4Cfe9zCUdFdQ==
+	bh=vYJVBXvsaS86qlvFO5REfAo52jLXYVpzEv/HmAd2Jns=;
+	b=hfcHUNEF40nkGtEnEzKWieuhfwRrJUrZ+3tFXakqyYs6/G7xKhB/f85+xEV9GcFrtOIZ
+	 TkmaESsh9AwnnRO5h9KBsV7ygxjZKTJZBWyiXSwYsoYhZiLMGL8NMZfT2ku2WzuCXBcA3
+	 VxGu+TuHFc+YOj3trTsFVlZfq8hPILEcliX+8naupcJ99qDgoQobJV6ilIj2NMPvMETyK
+	 8eTtVikqADgMeV9YWAfhCPoZWI9aj5h1ThLTBR/n/shH4HB1Nscgc6Bru0a3rzPLjXTQ5
+	 EJyRxcR6GNQXlRXZs4CsEwoTAGNTBavH43pYtOwvuTQzAdepaDkewcfWetneYHICxpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RPMTkFnb;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BMPEMg2x;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8834C606A690
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8834C606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673A3606A691
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:52:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673A3606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RPMTkFnb
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8520e83f715so408098a34.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:52:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BMPEMg2x
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so455586eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:52:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796334753; x=1796939553; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796334755; x=1796939555; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PpEfHScA6HL4AjcTvy+NgjWUqmpnuU1rIeMEIjscWyk=;
-        b=RPMTkFnbXpSBg7Rx1gy3m5QgC/g+K9Zdk/bKywByCUo1b10BGGUv6tRORK3nSU/riu
-         6VwzJmGqcVM5gDCcpO57XZTFyKxnQ+JSqQRvYXkfAHKjmPgTVVSopfCAG2wn/lgpz/mU
-         tZRm0A6w9x8L5HP7x/qChNZYQua2D856vFqru4O2Q1pm2oeskplg0kMyTVLD3SLwp9w0
-         zxJ+LlCa69+ISlVmsHws+kUVfPRPt+JawCrp+Aspo8ICQFTl7d6sTziqFEpVliETwlue
-         c+2i7+94n/UxSlcVlV5ea4T9MYgrmJRFaizgnE0yErIA+wnKYbSeBbyNlYRmSzm0WSne
-         g/Tg==
+        bh=vYJVBXvsaS86qlvFO5REfAo52jLXYVpzEv/HmAd2Jns=;
+        b=BMPEMg2xjRi3GPa3iWZzFEy8bNhC1BlBrFD3Xk0eCChTB3wEaliKqUothQWmh2w6Dd
+         je+fSlfrZFLhfG/5JD4Bl6BpWrFIb7aDPVengWNQUHthWyh6xrYPIGJWYAwcj9WTy6jZ
+         1o8UGBWshG5RhMoN3MIZ1kDwfD28YQ0tt9x7TGcsjaOX9cwCOvwMV0hpnaak6J/SzOHQ
+         aU+GG7AtmePiszWeBhpmePWhiCXO2A5SCLQoMq2Llh0+d7PWdNrIPm72NZp1lKnPIFa5
+         cId3ebQ+mihJFp3EdkdGFIiSnwwHFGvfzMZcxlfDI9uRAd/sziu3gaHfrGJ8keRHvFvR
+         gkoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334753; x=1796939553;
+        d=1e100.net; s=20260707; t=1796334755; x=1796939555;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PpEfHScA6HL4AjcTvy+NgjWUqmpnuU1rIeMEIjscWyk=;
-        b=17zWNRbiMPi9aR1j5PaO1FgDPv2Av2QWOTggdnGh+7PiOVpYH5yk3cgGQzFeEcjEwy
-         W/hWw+ngnyDmGxfe/epF5BGhMNI2DJZrA/jOQH1sgKuahaL1upE5NAhbrLXDUUls3r7Y
-         AE0g7UPynou3ZSkL306E/7qxEOixjVjR/POXf+PqcF5V60jnK/6QSmHSKcshG0OU9QMZ
-         uIplzwpcKJH6UAtPd2CRXNCbi5Yfa4n9qd2ktEbs7Hnkw3RY1XpIOsI1OE/QwuqM1ERE
-         7ZR90kpKiV6Ahyf8DRHbcPcpY6Jk3JHEfI9/jmbFDsp2BOcwVvZH98tjxP43H5F0NDS1
-         q66A==
-X-Forwarded-Encrypted: i=1; AL+hErFMfDS6jZLsF3TUMfRK80EiF8P+QeupfSDlo6yp/15XKVQ+vON1mA0j2FVYSyVPTWvexvpRpZa9SClaC9Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9v8SR/1ROpGuANuAi5+6XMfeo2qy5T/OnQpjAtq4EydIrCxPpJ
-	yth3GlZM9iZVSEAFFEXLXZaTafdhtFeRU6BsmCF9lF3r2NWGqiMh6VFCgMQZ/FK5lVZaSFi2sfC
-	g0u29pdrJkw==
-X-Received: from oojq5.prod.google.com ([2002:a4a:ec45:0:b0:71b:1b35:a5a8])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:a00a:b0:71a:fa06:4dd7
- with SMTP id 006d021491bc7-71b39448c4emr29937798eaf.28.1796334753234; Thu, 03
- Dec 2026 13:52:33 -0800 (PST)
-Date: Thu,  3 Dec 2026 13:52:11 -0800
+        bh=vYJVBXvsaS86qlvFO5REfAo52jLXYVpzEv/HmAd2Jns=;
+        b=u9/T5aLunSQS47zhzDmwEk+kO1sDCYMKKWcHd58NsTlcNC+8B3ANpRzpTchyyNe4Jz
+         pJGkPPFWK5CoXATCJ0XcbWaGIowA9eWB4KZfBTexMwTynpM1PEEBebXklje9xeuvwkzj
+         RR+97dLmkb5Ywuel9DqkXRDKlOCZfrftGWLUE3vGLQFxvPhgyezvcMyntjA/bml1e+Qd
+         OadJ+O/fBHHZylU3Wp0XP9lAPIB5R/EbmdwjXAIFCP5YYlAk9UcQJQAN5GvncZXghtRO
+         //c0YCC3QjdywglTtLELto9TJjhxfManwU+Ue7AUultMonlSJ9992zMqsastZ0yn9akO
+         bzaw==
+X-Forwarded-Encrypted: i=1; AL+hErHd5T2KySpsks/a/23MpBHi9sYedUI2h+hbFW6+t6gxfV/NyUt5uYmr9DhcHRLk9z9iFkGQt31ZXG+yZxI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8i2W4s6ybznte1tpUzR27UJAiMFTRVKxh+XXieCvdZN2m87ZnI
+	Dfp9tSveQbn0g/2qBu8uD1xv1Wi6en0M+5eEmIebYG02mlyND75P2pBHRUXmndNQrEtV8hNPfA1
+	qRBHYrp4afw==
+X-Received: from dyec15.prod.google.com ([2002:a05:7300:220f:b0:386:e8d2:1d75])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1526:b0:369:1401:c5c2
+ with SMTP id 5a478bee46e88-387521b3135mr95489eec.26.1796334755036; Thu, 03
+ Dec 2026 13:52:35 -0800 (PST)
+Date: Thu,  3 Dec 2026 13:52:12 -0800
 In-Reply-To: <20261203215222.1392035-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203215222.1392035-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203215222.1392035-3-irogers@google.com>
-Subject: [PATCH v2 02/13] perf off-cpu: Fix swapped PID and TID in direct
- off_cpu_dump() samples
+Message-ID: <20261203215222.1392035-4-irogers@google.com>
+Subject: [PATCH v2 03/13] libperf evlist: Recompute CPU map when an evsel goes
+ system wide
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -95,34 +95,50 @@ Cc: Athira Rajeev <atrajeev@linux.ibm.com>, TAKANO Mitsuhiro <takano32@gmail.com
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-__set_offcpu_sample() unpacks the first u64 of an off-cpu raw sample as
-p32[0] = data->pid (process TGID) and p32[1] = data->tid (thread PID),
-matching off_cpu_write() which packs (u64)key.pid << 32 | key.tgid on
-little-endian hosts (and kernel BPF matches host endianness). However,
-off_cpu_dump() packed (u64)key->tgid << 32 | key->pid, swapping PID and
-TID for multi-threaded direct off-cpu samples exceeding the threshold.
-Pack (u64)key->pid << 32 | key->tgid to match off_cpu_write() and
-__set_offcpu_sample().
+perf_evlist__go_system_wide() marks the evsel as system wide and then
+propagates the evlist's maps to it. __perf_evlist__propagate_maps()
+only assigns the PMU CPUs to evsel->cpus if the map is empty, but an
+evsel added after the evlist's maps were created already has the user
+requested CPUs propagated (e.g. the "any CPU" map of -1 in per-thread
+or workload mode). Going system wide then leaves the evsel opened on
+the wrong CPUs.
 
-Fixes: d6948f2af24e ("perf record --off-cpu: Dump off-cpu samples in BPF")
+Drop the existing CPU map before propagating so the evsel is given all
+of its PMU's CPUs, as is expected for a system wide event. Propagate the
+maps of all evsels, rather than just the one going system wide, so that
+evlist->all_cpus is rebuilt. Otherwise the evsel's previous CPUs, such
+as the "any CPU" -1, remain in evlist->all_cpus and may cause per-thread
+rather than per-CPU mmaps to be used.
+
+Fixes: 811082e4b668 ("perf parse-events: Support user CPUs mixed with threads/processes")
+Reviewed-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/bpf_skel/off_cpu.bpf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/lib/perf/evlist.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/util/bpf_skel/off_cpu.bpf.c b/tools/perf/util/bpf_skel/off_cpu.bpf.c
-index 72763bb8d1de..eeb2cb8ac0d8 100644
---- a/tools/perf/util/bpf_skel/off_cpu.bpf.c
-+++ b/tools/perf/util/bpf_skel/off_cpu.bpf.c
-@@ -236,7 +236,7 @@ static int off_cpu_dump(void *ctx, struct offcpu_data *data, struct offcpu_key *
+diff --git a/tools/lib/perf/evlist.c b/tools/lib/perf/evlist.c
+index c1c5b0684eed..c6ce56b46ac1 100644
+--- a/tools/lib/perf/evlist.c
++++ b/tools/lib/perf/evlist.c
+@@ -835,7 +835,15 @@ void perf_evlist__go_system_wide(struct perf_evlist *evlist, struct perf_evsel *
  {
- 	int n = 0, len = 0;
- 
--	data->array[n++] = (u64)key->tgid << 32 | key->pid;
-+	data->array[n++] = (u64)key->pid << 32 | key->tgid;
- 	data->array[n++] = delta;
- 
- 	/* data->array[n] is callchain->nr (updated later) */
+ 	if (!evsel->system_wide) {
+ 		evsel->system_wide = true;
+-		if (evlist->needs_map_propagation)
+-			__perf_evlist__propagate_maps(evlist, evsel);
++		if (evlist->needs_map_propagation) {
++			perf_cpu_map__put(evsel->cpus);
++			evsel->cpus = NULL;
++			/*
++			 * Propagate the maps of all evsels, rather than just
++			 * this one, so that evlist->all_cpus is rebuilt and
++			 * doesn't retain this evsel's previous CPUs.
++			 */
++			perf_evlist__propagate_maps(evlist);
++		}
+ 	}
+ }
 -- 
 2.56.1.915.g69d5ec7298-goog
 
