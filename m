@@ -1,61 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269748;
-	b=UA99edG1YG8KMudsJClCJY+Z/UcYl46k7RekppsqU9s5+3ZgH387CMwt6yTHLK1rTYKp
-	 POr2jT5NUxuPFo0ZGGeNjdCsE50oeUZ4tYdzOcrz/KNUaTjkok5PL+ifaF6Dgwi/0j7B9
-	 4zdojCRnuiP7H8aTFjiXg5d1Vzha+pOvrgdhdwOtHv312RiGk/ILcH0LfSKW6jIPrbTIR
-	 /rb6NkURDZkVGQvQ1ETF/RkNG8moz+jabO8GPwlZh29VLnYTSdNUGvgdRqKqMLw1BP6RL
-	 M5YFnLUQ7e8vd71o26vnDctDb9gLofC6tJwedM3rgH/GjWNIU1hwt2AOsBbT4PeoQaw==
+	t=1796269754;
+	b=Mf1mdoTlsE9uHcYbSoF5oia5SYgYw++vqRxOG/u/cuEZoCbmQouSg84/vqhPgAtZs3nb
+	 tjNucAVMMAQZTiXN1/XGvdCCFlfFcsuKVTQqMrL+hwNeCldjg8PapKll0buEe/BKg2fIr
+	 1rPlWOSiYO4DEaqB4FcX+FDKBTNj2xjFxitfWlsX+uwt3jgWS2YsQgcI6teBJpRv+pkzx
+	 Fha4kDDXynBp5fwdCyXYEOQAhbD7I/ohL1lok0sz++kus86Y1yNfE3xwARMczW0o2OeFS
+	 LDSK6Kvugkb1+IYGwzKkwK0O3KISNvUaCUzSOO+ZwvHujkoKHONZZYV8RGyeK3g+DhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LnHif8dWydwuv2l0wtZDjHiG7LkPKmbLnY4KpBd2CA0=;
-	b=IUQpsZ+heBxOESyh6iyRq02CdP2vufzNWOPkqXpZOc5loOLYjssGKbeinkF3rHq1IFd/
-	 pCm9Qw0Kn4EV4ipMFXT0FYQaFsRAcHeafLVnrR7nLYXommGRYWA/ROKX56UGgQ3YbqA2A
-	 B9Ve1kIkNBWjGn4tSeqCdqfC9M5HyXa5YRlmnrkqI+/5qC902zlOWMVD+TzARLZCn1iPW
-	 IGTgUtHyC9b4u09Yz8tB1+avNQ6INyxSGyVEHa/a11LgPq6vwEALUbi17Gl4nkUElGf2O
-	 CPxCb8UGxbcqJP0cssg31L6rOwpypq/m4d0T7/mmsZQIecOUWfKMHXRJP+HJJlA0cTg==
+	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
+	b=b9vxLGGDxB3qryG71rqaX3vnRyd4l/ZTLZE8EuOMwfjqj/M59Uxnb3cU37G35fBYJBJW
+	 m0Offl4gxv3qnbuss+s5d2749TUzEuzELGwrEEfZwdQ9YH4ztTGE/ADNsNviSgjA9ZKbq
+	 gWEkDdcJgMENUlXr2Md3yZNGYEYKR56132J44qeXvDa+RwOJ/PpAOmIk5hJZvBqJ82+xL
+	 DCPVWNf5+TFlcgpVdU9zrQNIYHOssebTjE3eif+apZqBJSScheBjTvlF+L/BFLcnC1WwV
+	 hNufBGEPzJL/BYzFSDeBroGnCNaVgC4ATdL+pMoesG6/JGKmE7BqpxvIVJ0KyAfn3CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXBYKpk2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3371606A330;
-	Thu,  3 Dec 2026 03:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3D606A6AD;
+	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXBYKpk2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF34F1F00898;
-	Thu,  3 Dec 2026 03:49:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE5E1F00923;
+	Thu,  3 Dec 2026 03:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269748;
-	bh=LnHif8dWydwuv2l0wtZDjHiG7LkPKmbLnY4KpBd2CA0=;
+	s=k20260515; t=1796269754;
+	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UXBYKpk2cUpKFYx5fODnPn9+UL4QVnDR4+QCo7BxGGHilJCqrhYj7+M7st+W1CgI3
-	 UgIOcr6McSEzSuS8FZ1simFeHYutDBNuvPPmc41iN/676jLkuX+i18/mhec3b8ZKIl
-	 +wW0q9eQW/BkpLGsh8krEBi1s5YoWyFaNzSmLJ9UdV4Z2KtL2izS0TDfULIFFF4weJ
-	 X59BxPxTI6Zzu7r2VTf8ndj4EccJ1N44pBbYm1rBg2vlIQIeECYOqCpk5WVTvwDCs2
-	 A7/PtrW9iIgnMxPwE59E6dszvXIriiLrK/Jt2yBu5zURDKxQqiI5MAnFy1MPXsuReL
-	 pkpYEMNQXX8BA==
+	b=Nzlema1Z4CD71u60gVFebopIer3lNL2Mi/QlSBXR42uAtnBsQwaZS+94xE8iZAUVc
+	 AT/enqJkEnQUtL0aTLhnHSN0TagsfJD9mRGVeas18AvMtmuP/n4+aJWG687/1cSFAO
+	 lDLKiKxFkF/hFGCIO3Uj+YPm0JmMOY3Z2EJYW+4ZKI91kkLmaYKnzsEKgLQgUo7kkP
+	 bt07QnCgNxddp4rZpNkiq8WpVAdK70SbTAu/7XcrtEpBZyB4uBzuAuQYVsfdn21n/L
+	 i10n6ZECXuVXMMM4/4f/BwEeFoDce5FSW/RQfthRJDgwgG3glZElQKRL0Dvk6ZWWfK
+	 ZnQMPBltdRQVg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org,
+	Richard Cochran <richardcochran@gmail.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+	Imran Shaik <imran.shaik@oss.qualcomm.com>,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm8650-valve-deckard: add more reboot modes
-Date: Wed,  2 Dec 2026 21:48:37 -0600
-Message-ID: <179626972575.564856.6254414924360613458.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v3 0/2] clk: qcom: Add I2C and TSC clock support for Nord
+Date: Wed,  2 Dec 2026 21:48:42 -0600
+Message-ID: <179626972565.564856.8177977818665721841.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118-topic-sm8650-deckard-reboot-modes-v1-1-a214636f248e@linaro.org>
-References: <20261118-topic-sm8650-deckard-reboot-modes-v1-1-a214636f248e@linaro.org>
+In-Reply-To: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
+References: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,13 +79,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 18 Nov 2026 10:46:05 +0100, Neil Armstrong wrote:
-> Add the supplementary reboot modes supported by the Deckard bootloader.
+On Fri, 20 Nov 2026 16:14:19 +0530, Taniya Das wrote:
+> The Nord SE GCC provides clocks and reset controls for its I2C slave and
+> TSC subsystem. The clock IDs for those resources are not currently
+> exported, preventing device-tree consumers from referencing them.
+> 
+> Add the binding IDs, then describe the I2C slave and TSC clocks, resets,
+> and TSC parent PLL in the Nord SE GCC driver.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8650-valve-deckard: add more reboot modes
-      commit: 5d0e1982faae306ae40a9ddeac8743fbd4cc1c81
+[1/2] dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
+      commit: acd27296c4322a6c8fd5ed60fefbb776d787ef88
+[2/2] clk: qcom: segcc-nord: Add I2C and TSC clock support
+      commit: 2c2061b3ca5e0e9551b40fceb95307e45a256199
 
 Best regards,
 -- 
