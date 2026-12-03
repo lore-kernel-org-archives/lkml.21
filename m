@@ -1,46 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285618;
-	b=b2s5qfOp8gQG03VuadxLthzhCzitDa01u3v2fercRfEk6vR/tJbJaPz4u34ybedV/uot
-	 Z250uN4e4fhtnUhe2X4mXBK+ejoNffZh2MGmuIozQCYhYUTJiBrKAfvjjwhfTwJvM12U3
-	 rxOBHRPp2CoFKlQ4dwwIIey+wJAAK6p2InPyHbeAWNo9+yRSV2CCohmNd6wsFSCyeHUF0
-	 8dyK3t81zG4G5k/dLebwgngpVmftvKUYM8+2ySpChltHoV7r3rQ09DSAWuLmPXyNKRFjd
-	 fiQDewOGGKpHHt51E7Fysl9An0qNdAQoUbephtXQ8LVHtpp0uWmBsqsGjMTM2iivhCQ==
+	t=1796285658;
+	b=s0QLVdhzFYE+YysUJ6Gcr11iUJDD5lAn8WCO4fS2YH5xgQEzPtEzbAXws6q8P3rgRCNh
+	 uWmfFrau/zC3Rq5x89k9yIYzkyaqoOFSuS0sXDju9lU4GX6skrWDNaVHt/t5HR01pbysP
+	 7HtTxUKl06chZqojjxFOdGOcuzKmfxQAEnXo8tT6z7MR+UcBwuTOsqJntFWUgve7qPgxK
+	 repQgzWMTFPO3hV3Y1VyIuNjs0nO7XUbCquuxiIxBZ1qWJ3lnEt8QMvYwrxruwMaikihW
+	 RkDyNDEF0pXD15A/kQz+fD92koBlx5DJrZryG6Onl0WNweJDDAZ6r3VTeTokfJocfWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285618;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=zK4kpufzFq7oMaGYhc79lGF8A5tKJpkdC+6XAHEcT7M=;
-	b=dp5yD5r60XEW0KlCC1KKeCwxMyjND6ih5PRG49jVtNi0+zqfxdh0hT6KjOVLOhqyCdSs
-	 V5lYjRgAnWT1bhAVCfki8Vg2jeLHvNQW9WJNg3yilB4yBaEwUfigsk2AKVxUgKfXpXD4E
-	 mcLFi7OOKTKtHkH4AQqTnkj0gmSkr2NtDxFV0PRSAD/z238zcYjH1AEhRWUJnCD/jMz5a
-	 nSc7zckb5zl0Hn1m2R0PKdvP36x7+/vxJTKxorLFuV1aklhz4TpwK0YaKf83Hc1QOCE3g
-	 FKkCsd4oOSftwzKnaYbE4cxJM5LYjQaVPnhaUncUNZ3Pb2kfbsKoYVGiPNQ/omgCv5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285658;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5/Gpmt2cSPgM0lcha6qw7gHyZ+uMWAUaAesgD2i1PaE=;
+	b=p0Zgrev9i2uwUg8qAHphVVbTibP0fxsDliSQQyRsz9D4pFh+JyKBjnP6efPKVME9DB1I
+	 9sFzCjPcwENZpMuHIZWNJ3MK0ZbdazZshgkQiAz1WqIEavn/VE7JVxrhOuinUSmZoTGRS
+	 x0Fm1e0Ib6IdwNRE9MKWSYcHnt71LEQKUbt8D/dxgTsyfkuFgu7C6wkupK7L6IoyVukQq
+	 c++nlXl2YrbzIJJjoTh8e7o8RQBnyB928uYR9lb0w4E7MDNgTv5PPp+Er+xKyXCuNco4w
+	 5nrn61kG3Sg96Ryz6Hb6caJR6gNhdebCo0wqTXoaKkIcK6GHBQI2DE9nhpHcEcrqbcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=datenfreihafen.org;
+	spf=pass smtp.mailfrom=datenfreihafen.org;
+	arc=none smtp.remote-ip=78.47.171.185
+Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61F7606A322;
-	Thu,  3 Dec 2026 08:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D61F7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id EDEA468BFE; Thu,  3 Dec 2026 09:13:33 +0100 (CET)
-Date: Thu, 3 Dec 2026 09:13:33 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Carlos Maiolino <cem@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	John Garry <john.garry@linux.dev>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: don't reset max_atomic_write on a remount without
- the option
-Message-ID: <20261203081333.GA30040@lst.de>
-References: <20261202210828.24694-1-evanfengff@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498D606A322;
+	Thu,  3 Dec 2026 08:14:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4498D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
+Received: from work.datenfreihafen.local (unknown [46.253.254.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: stefan@sostec.de)
+	by proxima.lasnet.de (Postfix) with ESMTPSA id 2070FC07F4;
+	Thu,  3 Dec 2026 09:14:15 +0100 (CET)
+From: Stefan Schmidt <stefan@datenfreihafen.org>
+To: alex.aring@gmail.com,
+	miquel.raynal@bootlin.com,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>
+Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH wpan] ieee802154: atusb: complete each transmitted frame only once
+Date: Thu,  3 Dec 2026 09:14:10 +0100
+Message-ID: <179628563627.233542.12025786720116701404.b4-ty@datenfreihafen.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
+References: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,25 +66,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202210828.24694-1-evanfengff@gmail.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 01:08:28PM -0800, Yifan Feng wrote:
-> diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
-> index bdab50bce3c9..e158adf61cb6 100644
-> --- a/fs/xfs/xfs_super.c
-> +++ b/fs/xfs/xfs_super.c
-> @@ -2324,6 +2324,10 @@ xfs_init_fs_context(
->  	    xfs_has_small_inums(XFS_M(fc->root->d_sb)))
->  		mp->m_features |= XFS_FEAT_SMALL_INUMS;
->  
-> +	/* A remount without max_atomic_write keeps what is in use. */
-> +	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
-> +		mp->m_awu_max_bytes = XFS_M(fc->root->d_sb)->m_awu_max_bytes;
+Hello Joas Antonio dos Santos.
 
-The change looks good, but should we have a common
-FS_CONTEXT_FOR_RECONFIGURE with the above check to keep all the
-"inherited" options in that for clarity?
+On Tue, 10 Nov 2026 09:03:25 +0000, Joas Antonio dos Santos wrote:
+> atusb_xmit() stores the frame being transmitted in atusb->tx_skb and
+> atusb_tx_done() hands it to ieee802154_xmit_complete() or
+> ieee802154_xmit_error(), both of which free it.  tx_skb is never
+> cleared, and atusb_in_good() calls atusb_tx_done() for every one or two
+> byte bulk-in transfer it receives from the device.
+> 
+> A device that sends a second tx completion report after a transmit
+> therefore makes the driver free the same skb again, and drop
+> phy->ongoing_txs once more.  A report sent before the first transmit
+> calls the completion helpers with a NULL skb, which frees nothing but
+> still drops phy->ongoing_txs.  The stale pointer is also left behind when
+> usb_submit_urb() fails in atusb_xmit() and mac802154 frees the skb.
+> 
+> [...]
 
+Applied to wpan/wpan.git, thanks!
+
+[1/1] ieee802154: atusb: complete each transmitted frame only once
+      https://git.kernel.org/wpan/wpan/c/bc10f5da3e77
+
+regards,
+Stefan Schmidt
