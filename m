@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332859;
-	b=lohZaHweDHdxvRp6YEiZlFyFqjha5AsltdQbA+RnXTWsFedIQbs08hVJ+/iOOW3R8enW
-	 o1x++GNBCXUacNzHQHtW/8oRPselgw1mXVWh4dcfA5k1GjZr6C4ReQGnCE7EMKbEcbnD3
-	 ask6B+hB44vG2xyS3mF8jxm2OUDR1Gg1oUEbQkUikfVRjWN+62+Yuu7t5ZFyZnokSSb1i
-	 0gIz/Z8+p1aFTkRLruOb8mi6aKGtwzf82YqkGJ5rIcTl7cF9+Qe1ZZgOAoAgxxPzPi0Wj
-	 B2aJJ8MZotPo99lN50VzY8JwbwP6Qv9U37Ub23MU1AFPtkXrYHzCbeCfmDWWv5YJiWg==
+	t=1796332858;
+	b=gHpadEKrJPrrC9dRXUnvG3Lh0vhmQBrLnJ/cDsmSZDsRKCbmbyIwbqRpuDJHjjM+LB03
+	 lva67LPkIb0I+DfUCygJ8sioJeor/fl8VrQ45UAXtWACPuO/b/19HGMNkDqEloWts635Q
+	 fHDI5/9wbys1CsBdT/gjKvlmW5DA2wvpdC1OM/d2aVSVKyayw3vw5PS4PkEw1w3moCzLA
+	 go1H3X5QfJ7uWrV1wbgiby3trjE/14fnHi8fihfw3qL//j3WWfOJTXCXhJzP97XqrLZZF
+	 g3x6oxCdcWtMFYMgRmEMLJvjwdgRGGO4THJSFldhM5bfeLF8dT6Ecn8Ic85rsj03UFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=/8aesvc2zH1fz3okZmlVxQiGc34dxKVwQ4V6bRNezVU=;
-	b=ZGV0y5ir17LbQVvMIuonBXj44EzvH20Tg+ocAanegSdZx8Jk17BBNlvYsjGfbTmNWyIg
-	 aj49PAgKcxNBLXPEl9Zn68zpetHBdcoE1YCNBT3BesZMuprHJaW2z9IVcRqduGlwT16yt
-	 +Tc3UWEqen165iZSPLTztuxtcN203W4vJ9+QLeJ4Z8sXGKG57PMnBJjhHZdW+3tS85FKx
-	 8qYzon6zTGBthsiqTtj008uHOH+okcOcbTpa6TRI6tomqtzGxRXQ20Zqys3M+YawN6bex
-	 FnNQJQ78m6lUWYTkM4XSaEzr9mAbkR44sHVoYIid5d/otN47UWpLdAefhFZU2xIkEng==
+	bh=1rtgGzXYDF/47LCLx5jSRTolgCwiHbclI3kEMiVcNI0=;
+	b=WPuOQ+NV1+5z4MieSj5x+S+QGYrTBbZGTnpsj3wSbDSn9NoRxjuzKtLw6dOHOBtgprLO
+	 J9JbHImLv+yt0YVpq1tWfpMK6pLi3lbH9HPmqRemxmyb2KVOua5v4LCA7L2B1HBhp+dh+
+	 15ghr5jGMUtntwijLdgeWg0h9Nq2xygrBN9Jlte8pHIWW158eHGx7P/mnVRgXzoNnSyXK
+	 eIlD9V4ClqI89ivfRD481N9BLvMbu7h7w6zHQSz3e+jDU7/3XB9wGsd5TmRLFAZubK1lT
+	 +TeP6PWjgOgeJjeUrfrXandF03RpvZs4SJtvzgJQMAIa1lI2BdlIgMVNW+TKiCqgJNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bGUpP1ST;
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epdrA0kW;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737FA60A260B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737FA60A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972A9606A690
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972A9606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bGUpP1ST
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-89f84753b43so195952b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epdrA0kW
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f040c6e0ceso2598645ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:20:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332859; x=1796937659; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796332857; x=1796937657; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/8aesvc2zH1fz3okZmlVxQiGc34dxKVwQ4V6bRNezVU=;
-        b=bGUpP1STQE2X1trL5xTLcXgqPmzREWenRYhIO70jcJF+yFvE5CaPUwqMU9vasHiAN/
-         X3B9l3Ob2hJyfm6zuKYVuQg/BbO7D9E3ugJK+kZP9aKR7ci6rxGmkgyLY+ivMsoUdvH8
-         Pie6wK+1FljArBPK93niGXxKFry+AzX6L7FkkdmbGgh15o262O9QEPbdgBbdkotPdrgx
-         ab4pwAU2LL181J5cjPmyHajQNp7UonQL74rJVK6+0wygMlSxpnKBkyY8bWQHG+sGO/Au
-         cl3MprhY9zo6VUZCz25AjAKrBLRYqMhbkIhN4mKL4PprcGzKd20qXHygl0NrSSZ/niKu
-         C/mQ==
+        bh=1rtgGzXYDF/47LCLx5jSRTolgCwiHbclI3kEMiVcNI0=;
+        b=epdrA0kWGQP2j/80+zVzmTTl3pjQoFqQgIawyDe7zYzDpBMq8nfBw136tGVYN7H8ur
+         hE5bbUwhD5OcxuHT30aCp2/5usuA1KEbrxiJOTr10itNqauLNyzwOsEcgNxGn0XkunVF
+         64wSkPx2+ptSNilTkBqSpjRSjLJKNQn7Yl2agDQVbYOgFlCr/cjgMFgYD46epM8/3zOy
+         GjBcKWLy2/QJrz4/4PpBDKCQphd3jE/l+vqIZ7xEgcZb2zyYRL/Bc6NAiqM5ARpzxD5p
+         ZkhIw04/FuoZtgDCzbKOZxRRgdupBsLwYM03alLVLccyNXEmu1YGfgXCHt/mfWS9ug1T
+         fGEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332859; x=1796937659;
+        d=1e100.net; s=20260707; t=1796332857; x=1796937657;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/8aesvc2zH1fz3okZmlVxQiGc34dxKVwQ4V6bRNezVU=;
-        b=WjZ2q3g7gq3gnFPeQMV5F+asJT9SQuqSThJIsWhqhLCp811jQygcwhAiTFf8mo8Aiq
-         ENoTIq5878W8jErxYB3GC0eGECgHzBp92w2WQ8C1Mrh5iJKpfbkijTeNKcLSz5pX34Pz
-         IJfbCODFgzrrLj0N3VhmJv5GhOp9lqw42irggwUlMd0HvF8Sp4W98p09s2o+PPZAoGOT
-         GxrdRYyKn3JB9u5IGMu4AontNAhEIVVZL5ArjtFV97EbCn3mD5mc5iyu+PVz9yU7WMiS
-         VewkO7fT4M+AjHLLc6iOjlEp95c2OJ31iv/aRmnTy9NQCgihGnkewIrJUcZj0IIicdib
-         lvxQ==
-X-Forwarded-Encrypted: i=1; AL+hErFSSlpLWXVQrQQhsrPIf4wh27clJR4/j2Tz6Z/Wz+ir1212iXJlpmWjb+pow3reNi+dQRLXDmDrBT4dC2g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rBdBFBa+A/RPfSEKJ0lp3gHufRwVrJNSIXozscGGPdJSPZ/Yb
-	WoLNxzfMrDcZ9M20UuZwQrIruRRf0naDWoCPC56/ayU1NhNDb+0QZLbj5A4lrtdnhHnMhcEdep4
-	sacP7paFdl6LcBS/OEkt5Ug==
-X-Received: from pgfv23-n2.prod.google.com ([2002:a05:6a02:8757:20b0:cdb:a0a4:6a40])
+        bh=1rtgGzXYDF/47LCLx5jSRTolgCwiHbclI3kEMiVcNI0=;
+        b=0V25uaEIsIa3LAxqM+JFL9VBchSsrj6IgCypiDkL2I9v4Fh3j/tAOnN/2oaxtpy/0l
+         9IdKH3ESXUztuWskzHeUkhsjfPtJbp/+wFL0DYHM3bWNTE/dPyi65ssG7eRAQ6TOUwPm
+         Unlx5newGdMRvRo1eq/x/0ClEHkj7zNU8DnGioMJ56cQXLJ3op5vVTCDTc8yr+/RACwt
+         tmRroXsAF/t7cV9RoGVrvXL0rLJjpvZm1ELRB/ssEGllZ4BEqwg9rlWjY+jbDNgAoh/A
+         5PEo+1BxxVPo+8C9qR28iTdAO+i7w0GpsBRZxLhnRr/XfPetQ/nB9pIwAd/ArrU0qMsU
+         StVA==
+X-Forwarded-Encrypted: i=1; AL+hErHw43o2M/jyFOpnc8QxoDjXrhbfO2258PHZRqK91S3bHlMgE6rz1TNN1KwDXyufc6ip9712tMlnqTrwcN8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SCJyAbYCwExWXAc3VbcCWsl8mFSnRmYScoTWZ402Fxw7u+i4a
+	lW1zth68s248ZoniZE0T+MUACR13mJuZkM8n90bN55ytDyzsU/aKwLlbjstEXLoraqV5ITEcLql
+	TWBO7fh5w6sTx/9AKpDmUuw==
+X-Received: from pllj14.prod.google.com ([2002:a17:902:758e:b0:2f1:456d:641d])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:57ef:b0:3b5:a3:4425 with SMTP id 98e67ed59e1d1-3b500a34698mr27375404a91.42.1796332858499;
- Thu, 03 Dec 2026 13:20:58 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:20:53 +0000
+ 2002:a17:902:ec87:b0:2ef:da34:7575 with SMTP id d9443c01a7336-2f0f4d08cd5mr290685305ad.69.1796332856645;
+ Thu, 03 Dec 2026 13:20:56 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:20:51 +0000
 In-Reply-To: <20261203212054.2957430-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,69 +81,62 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203212054.2957430-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203212054.2957430-5-jthoughton@google.com>
-Subject: [PATCH v2 4/4] KVM: selftests: Verify KVM doesn't reset unused dirty
- ring entries
+Message-ID: <20261203212054.2957430-3-jthoughton@google.com>
+Subject: [PATCH v2 2/4] KVM: Use smp_store_release() to mark dirty ring
+ entries as dirtied
 From: James Houghton <jthoughton@google.com>
 To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 Cc: Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="UTF-8"
 
-Before running the vCPU in the dirty ring test, mark the first two
-(unused) entries of the ring as harvested and verify that
-KVM_RESET_DIRTY_RINGS doesn't reset any entries, i.e. that KVM doesn't
-advance reset_index beyond dirty_index. Clear the flags afterwards, so
-that the bogus RESET flags can't race with KVM pushing to the entries.
+Publish dirty ring entries to userspace with smp_store_release() in
+kvm_dirty_gfn_set_dirtied(), instead of an smp_wmb() in
+kvm_dirty_ring_push() followed by a plain store in the helper.
+
+Setting the DIRTY flag is the first half of a handshake with userspace:
+userspace load-acquires the DIRTY flag, harvests the entry, and
+store-releases the RESET flag, which KVM then load-acquires in
+kvm_dirty_gfn_harvested(). Commit 8929bc965964 ("KVM: Use acquire/release
+semantics when accessing dirty ring GFN state") converted KVM's side of
+the RESET flag to acquire/release, but left the DIRTY side split between
+a barrier in the caller and a plain store in the helper. As a result, the
+helper doesn't convey that its store must be ordered, and the store isn't
+marked even though userspace can access the flags concurrently.
+
+Now that kvm_dirty_ring_reset() relies on this handshake to observe an
+up-to-date dirty_index, make the ordering explicit and self-contained in
+the helper, so that all three flag accessors use matching acquire/release
+semantics.
+
+No functional change intended.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- tools/testing/selftests/kvm/dirty_log_test.c | 25 ++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ virt/kvm/dirty_ring.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/dirty_log_test.c b/tools/testing/selftests/kvm/dirty_log_test.c
-index 8189eaac713c..b03ce06ce100 100644
---- a/tools/testing/selftests/kvm/dirty_log_test.c
-+++ b/tools/testing/selftests/kvm/dirty_log_test.c
-@@ -375,6 +375,28 @@ static void dirty_ring_collect_dirty_pages(struct kvm_vcpu *vcpu, int slot,
- 		    "with collected (%u)", cleared, count);
+diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
+index 8fab75dace76..d0693ef6e479 100644
+--- a/virt/kvm/dirty_ring.c
++++ b/virt/kvm/dirty_ring.c
+@@ -95,7 +95,7 @@ static inline void kvm_dirty_gfn_set_invalid(struct kvm_dirty_gfn *gfn)
+ 
+ static inline void kvm_dirty_gfn_set_dirtied(struct kvm_dirty_gfn *gfn)
+ {
+-	gfn->flags = KVM_DIRTY_GFN_F_DIRTY;
++	smp_store_release(&gfn->flags, KVM_DIRTY_GFN_F_DIRTY);
  }
  
-+static void dirty_ring_reset_unused_entries(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_dirty_gfn *dirty_gfns = vcpu_map_dirty_ring(vcpu);
-+
-+	/*
-+	 * Mark unused entries as harvested, and verify KVM doesn't reset any
-+	 * entries, as KVM hasn't pushed anything to the ring.
-+	 */
-+	dirty_gfn_set_collected(&dirty_gfns[0]);
-+	dirty_gfn_set_collected(&dirty_gfns[1]);
-+
-+	TEST_ASSERT_EQ(kvm_vm_reset_dirty_ring(vcpu->vm), 0);
-+
-+	/*
-+	 * Clear the bogus RESET flags, otherwise a reset that runs while KVM
-+	 * is pushing to the entries could reset them before userspace has
-+	 * collected them.
-+	 */
-+	dirty_gfns[0].flags = 0;
-+	dirty_gfns[1].flags = 0;
-+}
-+
- static void dirty_ring_after_vcpu_run(struct kvm_vcpu *vcpu)
- {
- 	struct kvm_run *run = vcpu->run;
-@@ -687,6 +709,9 @@ static void run_test(enum vm_guest_mode mode, void *arg)
+ static inline bool kvm_dirty_gfn_harvested(struct kvm_dirty_gfn *gfn)
+@@ -245,7 +245,6 @@ void kvm_dirty_ring_push(struct kvm_vcpu *vcpu, u32 slot, u64 offset)
+ 	 * the entry to userspace.
+ 	 */
+ 	WRITE_ONCE(ring->dirty_index, ring->dirty_index + 1);
+-	smp_wmb();
+ 	kvm_dirty_gfn_set_dirtied(entry);
+ 	trace_kvm_dirty_ring_push(ring, slot, offset);
  
- 	TEST_ASSERT_EQ(vcpu_stop, false);
- 
-+	if (host_log_mode == LOG_MODE_DIRTY_RING)
-+		dirty_ring_reset_unused_entries(vcpu);
-+
- 	kvm_pthread_create(&vcpu_thread, NULL, vcpu_worker, vcpu);
- 
- 	for (iteration = 1; iteration <= p->iterations; iteration++) {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
