@@ -1,96 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280693;
-	b=hAHDfHvj33TTtMMaFZSRSLaKQ2B1HQDv3e71oERKE2Do2JYE3AX6tSy9xrHvI3lGz9iy
-	 8nohwdyFhVS1WIsp1w/NjHNGTDTPKhMupia+Pj5ZCPLLxpfzg6L4ZK2H1FQHsFKJ2HgLw
-	 XqTkaVVHNi/uZtmcll1TcuJxEo0qvBXFKUNjIcgdbvwgy3PDDHdamyFYj5l6IenzTReW1
-	 s9HNaxzD6+KJy/DisRHQTVVTAfLs2uAQEsYkQdYpLX2ivq7iJJ4swLhqytLq0JTw+ludF
-	 zghJXQ3LeXAxwSx2t+HNFVK+Q7c51nCDpA6tWszeOQ3Dt+dsdl39Jsh1FGZIY08KnCg==
+	t=1796280747;
+	b=PyQ+gZzeMtY2dd5vPr2or5AfxUt6LdCEa1tdljDTG2mkyhHI/eRy5FC0GeaU6zNjAfmw
+	 +0iHrYEDmL+JczXmlmBoRIlfVRDFvrndIgrWAMuapG26As5ZGdc74X3vWWasWWA/YE/Hp
+	 YffSlMR+Ln0E7UCZk7vXvxXeEAUkM86LRW36MAGD3lxaQ/IvtCjZs9xw6yZFtktHRl4Fi
+	 ci5ZnhySoq9+BNjX0aokKcGbOgz8bpqsVmOu8dSpFc1SGfwhdvrBcZeXRE1wX47x/cwWo
+	 9ktA4YIKKaxuW5A51Ah3n1EelqYQSZ9bkBA7ZQ7xeR+3uBtfeeASdsuuZb0cjiMCS5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JDrwJPL6FjlCyBnUAgQAO9JR4Vrz1VO2f0AFPsjBsuw=;
-	b=QDHeGi3m1s8FVNKFGieiLs62cD5fu4U1J33JjfAPxWf5Cbs9RqEJW3Dv8FI+G2GO8eMf
-	 VJmqyI6SMwK2eji7luRTPJRcbcPU0DKKnRlylYMoioS7RJ4RGlXtdu70INJB1t4JpDCtX
-	 cROARSwaczHxx7BgQFj1Umoh8PXMDGUZmZqAet8gawG+Zm13iU2c4FmDPAXgVXal+Wkt1
-	 8QoWYIyr89hCUfofW8YiKOd4lOG35WkSuH8CMS/jdADtIWV5FSr+iR0kyWEPioLwuV8k1
-	 C9f9lQvBW06CZuEcKK5GTJhRiGnm0ter5I/YpBDnwTA+bLvFGy5ZK47AoERayj9AdhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280747;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=l9W/tuNlkuCaC6d9jOuPTXjBlPIwJnxzjYhyGFeBhG4=;
+	b=TqnfqAGZsX4hd5l/glLJr3cQpyJdC+pizL3J8bEXWxmPV6qSwnNV+/IC64htq/JBjBXy
+	 y/zthjv3KRMyimWs7JermYsNpyoLG8xSTKTMe9wQihu5y2XNBka3VDZVlFCFBmxrwb56w
+	 QwAx1rXSsweZ4j3j8yQHxgJmwnsXKu0yuu6vb9vNOckkK5BRIz3VmdnqUW8uDtMykB65b
+	 0ckUgjAKcY+zW1JUgYJuv+120T16JbcpjH/6nGebBB9x06P8sDaEfv4rM2Sxb4qbfEb4l
+	 tbfKaUoeL+ERrZkKe4wbeM/fnjBxxs9OwagcnKQkjvyLEgtchAKOAUF/HTi+5ai+rnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPGNTVdx;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mail.sustech.edu.cn;
+	spf=pass smtp.mailfrom=mail.sustech.edu.cn;
+	dkim=pass header.d=mail.sustech.edu.cn header.i=@mail.sustech.edu.cn header.a=rsa-sha256 header.s=oemc2211 header.b=ETdhnMb2;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182D2606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 182D2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E225D606A322;
+	Thu,  3 Dec 2026 06:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E225D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sustech.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sustech.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPGNTVdx
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-49412eb1474so9337753f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:51:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280691; x=1796885491; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JDrwJPL6FjlCyBnUAgQAO9JR4Vrz1VO2f0AFPsjBsuw=;
-        b=YPGNTVdxyRvkANqu85VGz8g3AaNSn6qlp6PimdeafW2NruMDhXSPC12J0U+vvG0ege
-         ZcE2OfazzS+arzssBHfE5hKmS5EEJMNKHhHcVfXaP2z8xz07OTzLbkavAb3eV8hd2WTP
-         BtuuKoycjzPM+QdDdhe7oWR2AeDxFSY2e4w0F2x04FKLOkkeJib3jZYYsE+zxqg6QvoL
-         YBJ5Fpcxa+wgBUhi3l0oRBs6OfD0yy2qGTMbUZMB/Wea/qKwMk4QQzKTK3zAOz0scn5C
-         26S5EAHLiGTQvPtWX/uQv6YVJw6on3kuQjKuDKofCMnTMewHQ9GxfS0I0DDnOXVRYLtB
-         8ZSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280691; x=1796885491;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JDrwJPL6FjlCyBnUAgQAO9JR4Vrz1VO2f0AFPsjBsuw=;
-        b=TGEvJJg/3k40yiq+yn3x6QC/okHVYXdt08b2RihtXXuHrWnE4B7oPH5Cr3N53EkPBP
-         y/MyniERmC+AXgHQeXl9ituSVjYxCPf86BwP00DsBMMKmOZw9H4Ot2HLB3nNB3E9OpUH
-         sZMALXe/Yb+/oauHIsWUHdYdJvU8HN2lX3nsvDD30fL33HqUNCBDcYd3MNUV76/hoM+j
-         B0QB8EdPo5POTsiy2PZFEnoVep7OyQixuOcMr4m3skcTrskL+w9Q4JByaFlD+xwZZ9UK
-         iOCgQG7eR3huvvSQr8C0aKyh+77vjwrUu3nPiSKda4wRLZwWX5FQIePTECIto97huFEB
-         oxpw==
-X-Forwarded-Encrypted: i=1; AL+hErG/XQnb8n1HXYRaCSwuUpd9PJCWCiyxlwbFWNWPuB8Irb+x5A84v9UxKbV09ie2bgCHPWceHN5h2KlxeoY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QZg4pt6grn5WL1OLMFpYWIOqTRPeWXg21Gh3cRrcKywa+6chx
-	5KQKXjOrkeUvcupDOEPbYixuqn1LVi3z/CPdk/rkesOKO2YM9CKTmlkn
-X-Gm-Gg: AZFdTZf+JjLW2x20e41tHQftNEKvUAwOqTo+yBjykuatmR3MLAwN+YM/Vt92V3MWNh7
-	a/jUCaS/QOLFsO5mtE3UhEa/LjqCmhcIJ5Jucu/zQTVxlBK9yW56bvnRCmQWX4Zj5cOfWsfIywj
-	4X7ovaYyNWqVWRlCtEvELZXUb/CtpNJCXQnpAgkD9cfj+mUHiEdJHsehKT9wJaZP5e+6bzOjYiL
-	BWLW0aNpNLxKnYT2b+J1ipmTPuQJfWBA+CW/zkIqxFqzbtVJ/HdA49M4q2j9Vut3WH1pg8Bjbf8
-	qNsP1/9MXPM40vZX5j5iFdire4JdFbeQukPCRN8U5GuDaEb/E8SBZRxLNeu6dSwah8czrAlayE3
-	iGG0EB+AF8QUdNOnKPSi+p3W2UQfA86JvNdxevdpah4P4b1gLEg3EA65A+DB29NFBNUWWntHlyw
-	73onKtcKtGabLkPwafR0SJ0MJfmsFvKSu51jfd8WHAemlfZgSArlNwM6F104RF7Xxm36bB6g5gd
-	CxgUbieVo9eNqJ19Tf0QGHkw88elqFRqhUpBe1DkATVzNKY5oNwV25sSdkR0O0RME4pRzA0k18U
-	bEy383G8AjX9DGfTYV0B5LPPJ/3jezI=
-X-Received: by 2002:a05:6000:1848:b0:4c8:802e:4300 with SMTP id ffacd0b85a97d-4c8802e4669mr19530834f8f.33.1796280691271;
-        Wed, 02 Dec 2026 22:51:31 -0800 (PST)
-Received: from thinkpad.lan ([2a06:c701:4778:ae00:1570:7564:8573:37])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm84253590f8f.52.2026.12.02.22.51.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:51:30 -0800 (PST)
-From: Avi Weiss <thnkslprpt@gmail.com>
-To: akpm@linux-foundation.org,
-	pmladek@suse.com,
-	dianders@chromium.org
-Cc: tglx@kernel.org,
-	yaoma@linux.alibaba.com,
-	yaozhenguo1@gmail.com,
-	mrungta@google.com,
-	liusong@linux.alibaba.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] watchdog/softlockup: Fix CPU utilization across counter wraparound
-Date: Thu,  3 Dec 2026 08:51:13 +0200
-Message-ID: <20261203065113.686608-1-thnkslprpt@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sustech.edu.cn header.i=@mail.sustech.edu.cn header.a=rsa-sha256 header.s=oemc2211 header.b=ETdhnMb2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.sustech.edu.cn;
+	s=oemc2211; t=1796280701;
+	bh=l9W/tuNlkuCaC6d9jOuPTXjBlPIwJnxzjYhyGFeBhG4=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=ETdhnMb2Cl0EWsO3Bmle31wHzYovFdIO+caBF+H4aOQoJRao0ETHrlLoEAguFmW2a
+	 KJL9L+hrgFgaDzLNjyTpgakmqykxl2QXivy1kwxBK23z8UykmedaAaVfjH9o2Mn/oO
+	 d0dzR1HoFcQ8FgervSFNYKyFMhlSy/q4ZXW/OXCY=
+X-QQ-mid: zesmtpsz9t1796280694t5675e76b
+X-QQ-Originating-IP: mitQjfyVdRQmAC1BxViOIDJ6IZhOvnEdm3sO2YGZ6Uk=
+Received: from szdytom-matebook.sustech.edu.cn ( [116.7.234.233])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 03 Dec 2026 14:51:31 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 11429177483225884794
+EX-QQ-RecipientCnt: 18
+From: Shi Lecun <shilc2025@mail.sustech.edu.cn>
+To: Christian Brauner <brauner@kernel.org>
+Cc: John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Seth Arnold <seth.arnold@canonical.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Fengwei Zhang <zhangfw@sustech.edu.cn>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: Re: [PATCH v2 2/2] apparmor: mediate file-generated signals
+Date: Thu,  3 Dec 2026 14:51:31 +0800
+Message-ID: <D8CCD5658245D59B+20261203065131.351607-1-shilc2025@mail.sustech.edu.cn>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CA5F08835E9B673D+4c9dbc21026e6b6ad4acb1f90255da95c3bbc0b1.1795434950.git.shilc2025@mail.sustech.edu.cn>
+References: <CA5F08835E9B673D+4c9dbc21026e6b6ad4acb1f90255da95c3bbc0b1.1795434950.git.shilc2025@mail.sustech.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,49 +85,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:mail.sustech.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: N/EN6P+BmEaf/CBMRrjYFfTe0X9Dj6JJ5aS/FQqew57XX+FOixiNFXfB
+	nKc7WLa3gpp0ThUFqn/A5QZ91F1lnTzsgdbK6kSGkTSlIFG5HnR+sj5XLJRs86fGVezUnMp
+	eCnt1UJvoRUP9jTxDXzkYLHk5cp3Td5D2J8y1fGm3IwZhchGfwtbiSKAkfILplh54dig7/L
+	Pri4tp0e2OmsChXF4a2xgvWhQJ2DLreR6byA26CbdO0XCCoIJ7U8RtXKS79uD3j3g0X3bCJ
+	XoE22SNgOA4L3ySgWYGHYubywgGtfxz4/IMGEgDQFXJf2TvLP1hGe7+bdwi8Hu4i/Q2pu8s
+	o6TJG8eFudoJ2DugpfSgpLnwCXry9hkdnU3T15tsAhgz5yBUNpqcOvswGuY4HCGQhzY2jzU
+	68QPRoFERIQXDinRv8iEzr5oayq58CLW3Nn3YJEDuhvF9oIqIpW9oYMmvDfNg90cUT1jitE
+	DQEuU0bl/LArJPSWkXWqz7GwtXnRJ3obK5FGibAeYWBAVA2Q5w7IfS6KknOpPhvfZrcc4et
+	5QxZScQ81+ieCb7wGeu8qUNOy5QS0Wt4PfJdtsw1O2moIQ6taGm+qx6h6Ci9gG4k/LRytNG
+	4cqzOZ6EAnS3QFqCEBp3pIPI5Iv0NGNSZUMmWdZYnN5kMG8A6IjV3FK07uIMt8v9dxYjirB
+	co33UG4pEVBbss/k9sOFVoqJfR1jMxz4I99dGNw84VLdq6IBuGCvpN3R8psDpWNUKtXaX5c
+	VMQGsgq332e8WaOjpOYdGfIMPYf/jzT45T4sAjwwQzF1CI7O3sW6mB3s3NoPXewcU/yX6y4
+	qT9TSUuDwWXa/HaRDTraHmhrAVbzRKdbE99VPB6se2kXgr7OIdPAPn3gRNGZcSHatINKybu
+	9M/9pg9lWuKb0xPXPJoLl64C/cZ/bwxxiMZyIhe8ONUxR2ZU09wzUrVaYW9sdXvyAtCXHMf
+	3wzaObwMJG+WXZisaF7G6nXk76RU1tDk9yItlX6aQGeWLmNCjVuASQL142vCxv0TBJZNwPh
+	mSM7MMLCP2TJPxdD/X4PEIR0BOUl6jgd2dXdC7nA==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-update_cpustat() keeps the low 16 bits of each quantized CPU time
-counter. Subtracting two u16 values promotes them to int, so a counter
-that wraps gives a negative delta.
+Hi Christian,
 
-Store the difference in a u16 to recover the modular delta before
-scaling it. Keep the percentage in an unsigned int until after applying
-the 100% cap.
+0-DAY reported a build failure for patch 2/2 on vfs-7.5.misc. I checked
+the branch and confirmed it lacks 8a1e6dacbe37 ("fcntl: use
+cred_ids_allow_sigio()"), which adds the fown->cred field used by this
+patch. The v2 series was based on vfs-7.5.cred.
 
-Fixes: d7037381d002 ("watchdog/softlockup: Low-overhead detection of interrupt storm")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
----
- kernel/watchdog.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Could you drop 3b7dbbe4a564 from vfs-7.5.misc and queue it on top of
+vfs-7.5.cred, or after that dependency is merged? Patch 1/2 can stay in
+vfs-7.5.misc.
 
-diff --git a/kernel/watchdog.c b/kernel/watchdog.c
-index 64da2e500144..b75564260562 100644
---- a/kernel/watchdog.c
-+++ b/kernel/watchdog.c
-@@ -489,8 +489,8 @@ static u16 get_16bit_precision(u64 data_ns)
- static void update_cpustat(void)
- {
- 	int i;
--	u8 util;
--	u16 old_stat, new_stat;
-+	unsigned int util;
-+	u16 old_stat, new_stat, delta;
- 	struct kernel_cpustat kcpustat;
- 	u64 *cpustat = kcpustat.cpustat;
- 	u8 tail = __this_cpu_read(cpustat_tail);
-@@ -501,7 +501,9 @@ static void update_cpustat(void)
- 	for (i = 0; i < NUM_STATS_PER_GROUP; i++) {
- 		old_stat = __this_cpu_read(cpustat_old[i]);
- 		new_stat = get_16bit_precision(cpustat[tracked_stats[i]]);
--		util = DIV_ROUND_UP(100 * (new_stat - old_stat), sample_period_16);
-+		/* Take the delta modulo 2^16 before scaling it. */
-+		delta = new_stat - old_stat;
-+		util = DIV_ROUND_UP(100U * delta, sample_period_16);
- 		/*
- 		 * Since we use 16-bit precision, the raw data will undergo
- 		 * integer division, which may sometimes result in data loss,
+Build report: https://lore.kernel.org/oe-kbuild-all/20261203053748.d2ZDQyMn-lkp@intel.com/
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.53.0
-
+Thanks,
+Lecun
