@@ -1,112 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274005;
-	b=yPSKK0N4omUBzL0cJ2hbtXGKcGLNBSPVYtKK5cb8sSRKVK0UyAlE70Hv2t772NU+B11C
-	 7LW0C00F9SEjmRfPY+h5+FVU9JzJo9Dsqqe/TDXDP0RcawJw48H5M6v+HJIcLlPAi1wf2
-	 29LzWffLtGtzKnsik7iO9qvBUrktOeZ4Qk/MgceGo24JARmD2bFf8La4+EN45WhCGAAa3
-	 KeOQqN2a34mG7NQHUZ2cCxaPPZTti+1iO0DvcilKTStpuRFLGfJAHpwIighzomZ25CWto
-	 /cHa+qqbTdSeTPSN8JbTGKTrYrSj5Gb5MFBgyvvQabJkxrxuFBu9UxCxMKwGfejLUHQ==
+	t=1796274135;
+	b=y8wl6N9/vodZR5IKZ1VGzNd2Hp5OrNqc5lWebKmGT35jRd6YEqPCx3/a+puJInuZ8lmE
+	 PrRvEZGX/yd9ri3YBz53sgRZ3xkJtMoqNqWWqpPQ4A52SsF/r5EOtzIKU83uBfrdSK4v8
+	 G8bVdOOpti2/EprxQ4R2RUG9hPPdh+fX/VpCwfwEA2bf/qutHBmaHI+stfcjCw1Auo1at
+	 nqIuQzHLXG0tDiQeRb+Lo31v0+wGyzW57dDRJA/UOpoKJdzs1qschHLxidJjuNj7TLwcA
+	 UFvNQyD85HyMJwSFvlHVDFUTVHhbmbkPSsFsmG6ynjgw+azf11j8uNGy536mts4m8Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274005;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=vD8378luLoTjgMm1+AIhrtzv3em1wf6ekjsQzYgCHl0=;
-	b=l6drSnG2ow8LhLvT5sto6XaZ0SoYmgasrwDkF7f142EZslNpmRR6AQvdDDaeoFIPBtIk
-	 jJmMoYieZvvmYv14OF9/2SCf/BunCy1ElzJK0xPxU9LAosCLKQ2frsyjkW48RFAKDuzgQ
-	 TTKuMiDBSRLTEr92BizrPNcVpHsSodv4lbCrPLL6eppuNNyP5MJNu4zOAARmI85ov/fYU
-	 dgXPCgdLxOqiIcXMPpL/DTHT07J62uwYgNQvMZkB1JqNMPj5OcFJCXqaW+hKTyDhbmvrZ
-	 FLBBDxp35F05Ao18C5yyGjV6rtoojQlbVJSWxGb0/+O0FUa4ohqERJn10TKn4CqzMnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
+	b=H5CS9WDjFZxpA4bSeuF8CTVdT3ebucHmTYGlcc31sacpKFNSBd0ZSGWs+7SQbgCxtthw
+	 V7Ki33fFW2rPQ7hMdPU28Bjci0nA4QVcNZeAbnsH7iIdgw6e83npHMuOj3WQ6ivgpwAk/
+	 xKj9mgF/+kTcom0vnL/uddWZUJ5W1QJaDlpixTD7fzkB8CEcEbay/orfNA25h/BZVNgmX
+	 /Cb8G1s1IjiKQjwgF0Trt8O1YNf9yO1VQeEz2YrZ04pXq2/a+YCTB+M+eTaxCwdQgHEUt
+	 eyCkPvvu6cyXZRSxHMZM1BNfclaSNT9psBs/u4ncypNNw0o/UuY1DiJEjybgrkzWWxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kErHzekf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="UFQqhzb/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Au5qJlJv;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20AD606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:00:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F20AD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B3D606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B3D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kErHzekf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UFQqhzb/
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B336IXD2342533
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 05:00:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	vD8378luLoTjgMm1+AIhrtzv3em1wf6ekjsQzYgCHl0=; b=kErHzekfnRYkPElE
-	NM/3IlTR2EwsvV4J7HJG9rTxcL/s2x/2iwhUcdMsO+0HVJf5z7nXj1RCxiL9cZRd
-	fp2rzMBbIy+OIBBDS5Bd2aNe4UQxrZmFwF/DH1WhVF9Lka7vc5fk0v639qMQgIEc
-	u/40qNEPpnBpiyliwQ2E2NppIZ/+a1SAktfDhRmGDVP027oGAqxBWzezHiCfTjrT
-	kvWKBXAdXy9g/HDxCEswhtgaKreqsNIXbh/mDHsWWPzPURuSH7GCnimKlxroc60u
-	UL9M1P8CEPwnYJtp/wvqRKtBfpWZsquxbl7tJALnO/gKuiY8fNumX0UKavGqzQbZ
-	cS7YPw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jak3y3t86-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:00:03 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0f5721453so59657685ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:00:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Au5qJlJv
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so3660330a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796274002; x=1796878802; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vD8378luLoTjgMm1+AIhrtzv3em1wf6ekjsQzYgCHl0=;
-        b=UFQqhzb/EuFg0geVz10zqEExgdsFxCd8rH9PfxDKrBes/akwuE92osOFf6ZOiTN77G
-         dvFuuL+A9MWx47tyMWp5Ts85O9aePld7iCFuYMK96tnDFeNAr+EFPchBZ5tCtCzUEebL
-         1QwZHEX346/5E8eudrF1LN81XYu6eP13o4F/wh5QGkC4//FMAHkW6r/aGFuwqCBT8lgU
-         UQrmP1W7FrDcBz3nSS7h1+pPS6mt5TiKnmYhRgDmq0K4IHplCtxyPaZIE/7n60FRuxCH
-         UeEVs8VT3w0VbJxRPFBvR9f4wpdq1r6hYo5lb2ybOAFHvBoocizG27B+z3WqEU0KnL0/
-         JNqw==
+        d=gmail.com; s=20260707; t=1796274134; x=1796878934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
+        b=Au5qJlJv34L9d3axA43lFmTlMxXu7c+4pRqG1aO5Njtm3w4llL5KzFS56r/g9bm7Gs
+         TuCSXxZHeP/8UGUKMpf05bBohLvMPadSn+z7KFRS1rJwROQyCfFD0at32qSzngFdoiFe
+         Wd65POs/VSf6gn7+07JhUmcosThphGQWfjshMZc5/vB1/9tLU4Ota6CX5xWFCLhYwXjC
+         D/1AOfV9sR3+Bmwl+sDMKQHaup89w7i3gGJsf98Z7LUKiCqMrVjvOxkWyyGsD9G5A57V
+         YCl6kMxxSEyL+4yNdX8QjaN588NCdEJ7al/uL31Rns9c86JiNOvlOLstR0tEqqY6qME4
+         Xb5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796274002; x=1796878802;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796274134; x=1796878934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vD8378luLoTjgMm1+AIhrtzv3em1wf6ekjsQzYgCHl0=;
-        b=XSjcAXWYz/zk4rbn6ig2LcXf2VaE7a9cDDXqDAUJ8JV25+Drc3QI66lh80Jv1ICTfS
-         NFSLX3pKEXVU13bRmlESXZozOB7ju2x90FPnNPwqbnCoTUgr9mpjlTzkMl5lNxjTWrRx
-         b5YDx5jCP2br7tWkgkBhlCfJj0mWK8w3ypszWDQGlKz683cX4vgdeQru+D/kDvK4GRyI
-         uYxAllIW2V2UJDy8MnC35N1CfhwW9JGVJwhtO+fD6Mz1XnHHW7bX3lCooDP48ENvxq08
-         usDfxYcw4gnn/bWEl8ukx6Nd6qgx9DgXflR19ZlWP8XyrZjlAOh/OX1gFFpxLPjlzeW9
-         ExVA==
-X-Forwarded-Encrypted: i=1; AL+hErGIkGS53l44EBNdJUA/QNix8pZt62v0c2EyzJsNreryG6z9f7CnbHDSm3AlN9Pw1r2GcCIwcFTJzymLaKA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+58emKEj6tIRBhEhroe3mMuXWbrzo1CVECi35/MwWuo/eakKEl
-	e805vHsh/Aj5JspB8EZfjnA1Ci2RRUidBDx/ZKsuYShLjucccLQRWXkMDyAQAa7nOyaP3z530P+
-	8PYzZO3XwsF8TI88eO621UMN0smNpbjFvb8EG3DDnPvrz7uQUd+5I5nPrgRR1OlAbYrs=
-X-Gm-Gg: AZFdTZeHfwWsUR5RVxIiSElydTNxmKnpDBvydvSe5JWRupMWdS1FQXMBLIlK5KnSCys
-	Td0EIlGYo/w7PSW3qJpTU2gxKO8gvT7QebdM5/ckMTnwvMmTLwBxyalm+5LedaZb+tpjpe8Qr8R
-	xVoaGW0u77dBFcPhDBZB8nQCiSsfJLHZBYQv5jgG+r/gUpubkBw5jJ1MXbTmEhvwKF4prG3hPqH
-	k4DG7IJciJde6H2v25t7iogb1gcDoIm0LSYbBRN0lv0PV0lO8bQ88JrPpVjYVqXI9nuVfl3oOfK
-	3yzIB0R6+N4AG2ufGRRxGY0jrk1MtTgcFn2EBpxDWSrjUMMMYgFKSKmDquLClY0jnuheYZgw8OK
-	DqxGejnulAbV2ipce5707Dr+pc7lP2TcQE0M6LRRNugm/LwJ63qszJ+zvO7WU0DYN61BnisX0gD
-	6Xfsok
-X-Received: by 2002:a17:902:c942:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f03f1200eamr471324955ad.28.1796274002234;
-        Wed, 02 Dec 2026 21:00:02 -0800 (PST)
-X-Received: by 2002:a17:902:c942:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f03f1200eamr471324755ad.28.1796274001759;
-        Wed, 02 Dec 2026 21:00:01 -0800 (PST)
-Received: from [10.217.216.47] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04a49cfffsm204182295ad.46.2026.12.02.20.59.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 21:00:01 -0800 (PST)
-Message-ID: <25b27896-de15-4214-8be9-d84368cd9991@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 10:29:55 +0530
+        bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
+        b=SsCCsfny8mDJSWNie3d6cJ8xqAeRKvQ0Bflv4W+KPYnu2kg4b7Mf6C/kv/w3Gjsb/D
+         TUUJhLw+2ykGZPvEJdcn4nPoDSVvVYwESGCse5a1pdDaKla1u8l9FncUbpVMQzNh6exT
+         avl6lGmHF7uqa/UH2HDSIzptqoUSUXH6FcP3Oi9xj7wOrNN9klMOkrAOAoEgnYsU0qpm
+         7seKKnf6dy5oOPypePZ5RnPjJjDp1VWEPcOd6OxB3Gox7L6OiJbt/lpXLhSrajWs/Wbe
+         u9IGUFvGcRjzEiwNTwbbYvGtFFXu2VrrXwOt9vTj/DdRm1T2HUtls2o006Bh7R13n4Xb
+         lQnQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2DyTegq8GPAgqwQpTDNqwBQ9moosLplStjhIbXyphV5nbPdK183ArR/+4Ggwt34XLgnKO0brn7WLVCpY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hBBTQeeA1b5T4uU4pk1nm2jMvT7snAmtZVrNiO/RE7STDcGjp
+	Nq9/CsT3GzyvfII12IIrBPozctjBiyJ03P+M0TFO3cFBhrcQJ7U1M5dJ
+X-Gm-Gg: AZFdTZeYPvkpyCBu3ncrbdH3Oz+jV1itn6WDGPcixntRUB30GDJEWeiYhwDnN6SV+Sa
+	USSwxBJCWukjMgRn1jUQMa3yd8+p0riu3xmrU2fRRpQBmhb2CksanRtF+9WlBtwOvODKMHFpRgA
+	JIFBxDjVBRutHyeIxT5OwPSMIbdJoLduYbnUW181YnfM0xhYl4ACpCTouUAQTu4Cwm+0SRjct/y
+	8lV5lZ8YKnZPXBiA3YWfwxLtxmQBBf/ZajpVaMaMFqnCvq9QSxZjGbYd6bnia/E6IFY4mzgcj1G
+	gDwd+ovkt9DtIPnTE57V0XpeZjQMQJpPJA3NZVHqRrfkzb86dc5D++7L03d65OEjhMhtJOHiILX
+	KLZr/tjexBKKzPowxfVu9E+nIcOtcHo5x84yjIOTkg17n+SsX4zNsUCBMnldh1ATr0jRn65CHzw
+	xLbFQetSnE/iXnb8bqHiq/flDFVR0WbRUhl2OBeEsMnPoTavWifzMjZ2+cPuNDaP91GrIfhByeP
+	yru+PVnu9x/GXuqfztkHbMj94FDaD0PhM3N+K9N2is39LSd/YbEwn/QlOjD7pev4x/VOpjJfZLB
+	srH3EKtKc9/FvGcDRgnSXEfe4NK9qMPtNx5VLVD5uGVLnk8zcRnsxUKk5JSqrGnbXhHSWg==
+X-Received: by 2002:a17:90b:1646:b0:3b5:35eb:5ea2 with SMTP id 98e67ed59e1d1-3b535eb6010mr20105754a91.0.1796274134373;
+        Wed, 02 Dec 2026 21:02:14 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78561fesm2356200a91.8.2026.12.02.21.02.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 21:02:13 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Corey Minyard <corey@minyard.net>
+Cc: openipmi-developer@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ipmi: ssif_bmc: keep received bytes inside the part buffer
+Date: Thu,  3 Dec 2026 13:01:34 +0800
+Message-ID: <20261203050134.3568574-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,161 +96,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/13] Add support to control clocks using CESTA Resource
- manager
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Michael Turquette <mturquette@baylibre.com>,
-        Stephen Boyd <sboyd@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>, Lee Jones <lee@kernel.org>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-        Maulik Shah <maulik.shah@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>
-References: <20260420-cesta-sm870-dispcc-v1-0-eb27d845df9c@oss.qualcomm.com>
-Content-Language: en-US
-From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-In-Reply-To: <20260420-cesta-sm870-dispcc-v1-0-eb27d845df9c@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 8zlwin2Gx98bBaVoh-IBxtc_JRa2F3cq
-X-Authority-Analysis: v=2.4 cv=NPdAaE6g c=1 sm=1 tr=0 ts=6b10f753 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=YRf7fWBPp0RL-j9SrxAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxOSBTYWx0ZWRfX5TVo8ZPpVo6/
- 1b/OrTDob0A1/iOTmKy71YseBNQXsLtIFEYHwcTwGF+TFYRLy0oreaSlHkaS+O1TBitKAwD+KNb
- nH6cjRlbHJ3+fzASoXWEm1jfETQ06EPl73KPHP5i3wOut64FVfY0UNvZs1IuRj6mx/s7zNiPPB6
- j//e6ZKavQ8yxGDbHc+GWHLwPZxljqe6G/jPMCbYIRA0keNgleMbnlqsZuh65LpePcmKp+HFgq4
- nREBED4wZHqGTVgTJvsrAhjqMLMIeEGpC20J1ebLg6ouufJ3cRwVbOSlcjx6aAbARRhx9/QNjRv
- /4nkSZGZZKIBkjv1LqAf2GuIJef+vvWQg8t96si2PdqY3rgzepkN0Rwj/J6c1+kZgXraHrXhUtk
- kzy/xhURIAUDRZxOesaIDua1lTNr7GKo7e7jHUCiH5O3QDEkQQnbIYo4jidO/MERAsZgydC+rg6
- QbCu09kY0J6OiXpS3xQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxOSBTYWx0ZWRfX8bLTI1YggAAk
- 8sfn70raVFfx1Qwv7nkRA0H/eUYgMP5ENHC6oPbgvR7iS3Zqfv7y7/JJBkCRmoPDyP4qJt/VS3C
- EC3tJoerg/j7fPGQXQAc95o5iPamlxg=
-X-Proofpoint-GUID: 8zlwin2Gx98bBaVoh-IBxtc_JRa2F3cq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 phishscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030019
 
+The handle_write_received() stores every byte after the length byte
+into part_buf.payload[] for as long as msg_idx is at most
+MAX_TRANSACTION (36). msg_idx is 1 on the length byte, so up to 35
+bytes go into the 32-byte payload: the 33rd lands in the pec field,
+the 34th in part_buf.index itself, and the next one at payload[index],
+where index is now the value the SMBus master just sent. A master that
+writes a few bytes more than the protocol allows can therefore place a
+byte up to 255 bytes past the payload, in the response and request
+buffers that follow part_buf in struct ssif_bmc_ctx.
 
+A valid 32-byte part with a PEC relies on the same layout: the PEC is
+stored in payload[32], which is the pec field, and
+validate_request_part() reads it back from there.
 
-On 4/20/2026 9:58 PM, Jagadeesh Kona wrote:
-> This series adds support for managing SM8750 DISPCC MDP clocks through
-> CESTA (Client-side State Aggregation). CESTA provides resource management
-> (e.g clocks) for local subsystem resources.
-> 
-> Without CESTA, the clock driver directly programs the clock tree (PLLs,
-> RCGs, CBCs). With CESTA, the clock driver instead sends a performance
-> level request to the CESTA Resource Manager (CRM) driver. The CESTA
-> hardware then aggregates requests and scales clocks to the required
-> frequencies.
-> 
-> Without CESTA (direct clock programming)
-> ----------------------------------------
-> 
-> +------------------+
-> |   Clock driver   |
-> +------------------+
->           |
->           |  programs PLLs / RCGs / CBCs directly
->           v
-> +------------------+      +------------------+      +------------------+
-> |       PLLs       | ---> |       RCGs       | ---> |       CBCs       |
-> +------------------+      +------------------+      +------------------+
-> 
-> With CESTA (clock driver invokes CRM API's)
-> ------------------------------------
-> 
-> +------------------+
-> |   Clock driver   |
-> +------------------+
->           |
->           |   sends perf_level request
->           v
-> +------------------+
-> |    CRM driver    |
-> +------------------+
->           |
->           |   sends received request to CESTA HW 
->           |  (CESTA HW programs PLLs / RCGs / CBCs)
->           v
-> +------------------+      +------------------+      +------------------+
-> |       PLLs       | ---> |       RCGs       | ---> |       CBCs       |
-> +------------------+      +------------------+      +------------------+
-> 
-> This series includes:
-> 1) Base support for the CRM drivers
-> 2) Clock drivers support to communicate with CRM and control clocks via
-> CESTA
-> 3) SM8750 DISPCC changes to control the DISPCC MDP clock and display PLL0
-> using CESTA
-> 
-> Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-> ---
-> Jagadeesh Kona (9):
->       dt-bindings: clock: qcom,sm8550-dispcc: Add display CESTA support on SM8750
->       dt-bindings: mfd: syscon: Add qcom,crmc-syscon compatible
->       clk: qcom: common: Add helpers to control clocks using CRM
->       clk: qcom: clk-alpha-pll: Add support for CRM based PLL ops
->       clk: qcom: clk-alpha-pll: Add support to skip PLL configuration
->       clk: qcom: clk-rcg2: Add support for CRM based RCG ops
->       clk: qcom: common: Add support to register and control clocks using CRM
->       clk: qcom: dispcc-sm8750: Add support to control MDP clocks using CESTA
->       arm64: dts: qcom: sm8750: Add disp_crmc node and CRM properties to dispcc
-> 
-> Maulik Shah (4):
->       dt-bindings: soc: Introduce device bindings for CESTA Resource Manager
->       soc: qcom: Introduce CESTA resource manager driver
->       arm64: dts: qcom: sm8750: Add Display CRM device
->       arm64: defconfig: Enable Qualcomm CESTA Resource Manager
-> 
->  .../bindings/clock/qcom,sm8550-dispcc.yaml         |  48 +
->  Documentation/devicetree/bindings/mfd/syscon.yaml  |   2 +
->  .../devicetree/bindings/soc/qcom/qcom,crm.yaml     |  83 ++
->  arch/arm64/boot/dts/qcom/sm8750.dtsi               |  23 +
->  arch/arm64/configs/defconfig                       |   1 +
->  drivers/clk/qcom/clk-alpha-pll.c                   |  15 +-
->  drivers/clk/qcom/clk-alpha-pll.h                   |   3 +
->  drivers/clk/qcom/clk-rcg.h                         |  23 +-
->  drivers/clk/qcom/clk-rcg2.c                        | 242 +++++
->  drivers/clk/qcom/common.c                          |  93 ++
->  drivers/clk/qcom/common.h                          |  57 +-
->  drivers/clk/qcom/dispcc-sm8750.c                   |  89 +-
->  drivers/soc/qcom/Kconfig                           |  10 +
->  drivers/soc/qcom/Makefile                          |   2 +
->  drivers/soc/qcom/crm.c                             | 996 +++++++++++++++++++++
->  drivers/soc/qcom/trace-crm.h                       | 111 +++
->  include/soc/qcom/crm.h                             |  72 ++
->  17 files changed, 1834 insertions(+), 36 deletions(-)
-> ---
-> base-commit: c7275b05bc428c7373d97aa2da02d3a7fa6b9f66
-> change-id: 20260419-cesta-sm870-dispcc-5e4fab72b53e
-> 
-> Best regards,
+Give the PEC its own slot in payload[]. Stop storing once the buffer
+is full but keep counting, so a part longer than its length byte still
+fails validation. Reject a length larger than
+MAX_PAYLOAD_PER_TRANSACTION before the payload is used, since the
+count alone no longer catches it.
 
+Fixes: dd2bc5cc9e25 ("ipmi: ssif_bmc: Add SSIF BMC driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+---
+Notes (not for the changelog):
 
-Thanks Krzysztof, Dmitry and Konrad for your reviews of this series.
+- Testing: KUnit on UML with KASAN (CONFIG_SSIF_IPMI_BMC_KUNIT_TEST),
+  with three new cases that are kept out of this patch and are
+  available to the maintainers on request:
+  - a 32-byte part followed by four more bytes: before, the bytes after
+    part_buf change and part_buf.index ends at 49; after, unchanged;
+  - a length byte of 34 followed by 34 bytes: before, rejected only
+    because the index had been overwritten; with the storage change
+    alone it is accepted and copied out of a 33-byte buffer; with the
+    length check, rejected;
+  - a full 32-byte part with a valid PEC: accepted before and after.
+  The nine existing cases pass. KASAN reports nothing before or after,
+  since every write stays inside struct ssif_bmc_ctx.
+  Built for ARM (aspeed_g5_defconfig plus SSIF_IPMI_BMC) with W=1, no
+  new warnings. Not run on hardware.
+- Tool use: found, and this change and its test drafted, with the help
+  of an AI coding assistant (Claude).
 
-ACK to all the comments. We’ll address them in v2.
+ drivers/char/ipmi/ssif_bmc.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Thanks,
-Jagadeesh 
+diff --git a/drivers/char/ipmi/ssif_bmc.c b/drivers/char/ipmi/ssif_bmc.c
+index 545c9cb78..b21a09b5e 100644
+--- a/drivers/char/ipmi/ssif_bmc.c
++++ b/drivers/char/ipmi/ssif_bmc.c
+@@ -53,7 +53,8 @@ struct ssif_part_buffer {
+ 	u8 address;
+ 	u8 smbus_cmd;
+ 	u8 length;
+-	u8 payload[MAX_PAYLOAD_PER_TRANSACTION];
++	/* room for the PEC byte that follows a full part */
++	u8 payload[MAX_PAYLOAD_PER_TRANSACTION + 1];
+ 	u8 pec;
+ 	u8 index;
+ };
+@@ -500,7 +501,12 @@ static void handle_write_received(struct ssif_bmc_ctx *ssif_bmc, u8 *val)
+ 		ssif_bmc->part_buf.length = *val;
+ 		ssif_bmc->part_buf.index = 0;
+ 	} else {
+-		ssif_bmc->part_buf.payload[ssif_bmc->part_buf.index++] = *val;
++		struct ssif_part_buffer *part = &ssif_bmc->part_buf;
++
++		/* Keep counting past the buffer so validation sees the length mismatch. */
++		if (part->index < sizeof(part->payload))
++			part->payload[part->index] = *val;
++		part->index++;
+ 	}
+ 
+ 	ssif_bmc->msg_idx++;
+@@ -513,6 +519,11 @@ static bool validate_request_part(struct ssif_bmc_ctx *ssif_bmc)
+ 	u8 cpec;
+ 	u8 addr;
+ 
++	if (part->length > MAX_PAYLOAD_PER_TRANSACTION) {
++		ret = false;
++		goto exit;
++	}
++
+ 	if (part->index == part->length) {
+ 		/* PEC is not included */
+ 		ssif_bmc->pec_support = false;
+-- 
+2.53.0
 
