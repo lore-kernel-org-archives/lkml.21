@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796264639;
-	b=pNeznzueu1QAXEVQRrF6/ZF7XkjTGQQa6l9XfLvpy5u5tudfRT/eQMxLIEOGK13hLor5
-	 BxMpe59ibqfk0HL4nLXSbESd5RUeHJh+GUKp6LwBmwghufFx94HvkOPUoha3eANH1Ow8b
-	 QkKPyAE4nDZpb04++aSJGtTBNaRYEmKB8C9ixM4jroUFQkbUExgFJNl3u7cDfVUC2C92V
-	 s++jXEpraRQyl/YZHI2y5CHDRn/21+O5jjXwVJLyKtm+DqtB1Q23shpZXtvCNpfWVEJh/
-	 5uxda1Gzxmy95yGsWSzLSVZyM4I4fGwn4SQIkCyn00cq5lofEKaYyUIoJVrk7oDLXuw==
+	t=1796264646;
+	b=fytth56NLmzoAzIsNbWeB+Aqg1RVFnA2bhNJPVQDjhGk0U/BmORv+Z0XZvrlTVuZ9hct
+	 nYxspXjFeSx/B8BP8zumjHVDVAFgbvApvvKYcclEttV4URzThtFsKaNQzLEzG821lOa2F
+	 rdeBU/jemFsghxmEDXc0GHeqpThHZStesv+y3TzJFhGW2Q5PlMZiH5ZiBcE3w6JSP4LWX
+	 FwE8nKnBStvRyIGEKAGxZyqoU01T53L22+MmXElCu0ni238BCaBogV14rgyWrlGXE20t/
+	 IIrwehuF9KnR013H4Jf+n/tT9cXhb579W+H5nkdhGWLYNmRK4peceVmd3ZqA99k9Saw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264646;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NqVFJk2X709M5HjUifSlcGZhkodBke+nEbPqzUFaIV0=;
-	b=ETPT0wrSrugu2H5JetVxiMatgjs0KuKbwMwKaex18nOCu673QougCw+PG07oL+A9j7O1
-	 fcZVDV3HT99GFjfGRh3As/UoQrEaVVnjvaJWWszEPHCUMB7rrtkSrSLxMzmc/flWiX2uz
-	 T4pzgjQmVgF9d9rzbFXBoJYwRtSnssIedj5l6Un2L4aAXzbL2lTGAoss+Ex7PE8KgDjmd
-	 DTSILrrVi+RtTI++Kj4x0Uvgg+H347kT+zWSCRMLK+Yzj8TEQZCtNhatbZl6lvE4hn3yN
-	 vQ8P6K7u7pNxIASX3w4YN8unxdwkcUVYTuLg25XGesvmiOgvs6vXeBTDPSUG6MVd0CA==
+	bh=Qu2nKTnGvv9p3wRHNg7XTDrH6/kzqiNboBg3aRI6HZU=;
+	b=xaYwpjIDE+G+Q29Z3bfW1nriXx7r2fUOz45txVdJlaIU5e2FXtqB0qRJIAC1Ow11ErQx
+	 xYXCo/QWisIZ+C0NVYCiSFCCurFOguUHjwGP2/wwH7299KskEUW3cO6+jnYuCRtRUDghq
+	 DrxFMk7FJ9mzgLbNLvdxjWDylktmk1J4Gbkf+KC+R+PaE2VBMU4LkpAY1cjtZavihSbQ6
+	 Jo/XItwelqXoHLTaUjllCYLUBMHgbmtMJ9BWNGeJDaHb20xOk6wfEA9FqvGGZ7w/vfbyC
+	 kJkJGBmmEYX6vJ70r7mOXxw1zAH8YNfJlItyNcfdt1GweV3TceMLJBJRvEQuY5AK92w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfjFJ1dd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEppotOw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910F4606A32C;
-	Thu,  3 Dec 2026 02:23:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B31E606A322;
+	Thu,  3 Dec 2026 02:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfjFJ1dd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEppotOw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796264639;
-	b=h4YTU2YUelUI7W+1rO16SacZ2bABq8Xnm8qEqjGup7bOXVA0Zt/H/gU+MIn4iW4WZ89E
-	 k6dzMLuL2ltfdlYNOTt1Ecn52uHTGinsXzSM6isgYkhUqUewN8T13PDSOfr1voeDqWW2H
-	 gSSSH+xy1JPfDif3vbTa6te8fpLsrvuVw2vuKDMQ1vlbfCVqka+YAVH4IK9Ew0A8omxpT
-	 TMfxOnTVInPd3HU6BdeiYDr/SgO1l+882z3SR8SakZVGt0RQvG7+uoIsnz05QtMqW5ojv
-	 6cUSjYM4kvaRwkTAHDsJB97MlbcycfmegkMfsZP6LfEVbZtwKO9LVcjfoHjGTvFxWxA==
+	t=1796264645;
+	b=iiLIQOeiEAvmn6Fnp7gAZpHM/IS6Uy/Qe4uEBQGHV56Hfn/ZaxLlqv7JMpypZTquw4Qf
+	 B8SJrtqlDwu6cyKrj0TekOST499tFcabzNukUzdbbc0UtzKY15i6iFCY5a/SmYjJ0HeDb
+	 kWrVmTH52UeKLL2PtKwo+79vKr12Tlxl0Mt2W3ty9Dp9qpJ6eE4/2x9rQJvqhrK5954XU
+	 KSX6gtxKkek6WIlmpZ2SVReBIF0eOuCQLpRf8ik1F8bvR8pPPji4KoUNmwE4GgmB7FdXB
+	 2jboI7NZxhU54Al1UXUBmp6ubMLZ0IkIny27i2V4U2gqGyCuQUy5YX7U7ZjiVOaWWsQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796264639;
+	c=relaxed/relaxed; t=1796264645;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NqVFJk2X709M5HjUifSlcGZhkodBke+nEbPqzUFaIV0=;
-	b=fNF1JsD9ElC2Dv63Dp37reQYn/vL/TtTT+Wcc7/PgJOyTXiwWWl6+TJUmU09KzlVZLxy
-	 wgAfJDaR+E+6kJg95AIlrRJwPSWwkmhhsmFeVUhEDu88B5vy2sbZvtn8c6WFKZMgpgGFB
-	 hOJ8ohDNx9SnF2jC0Jc2lNcQb9DO2+s3L1PSt5+MWqEdchOLhx4pwhnsylUPgA7LwLHOz
-	 p31AJ+SYgBP8VQBztKOl/V8YnITZ2bQtG+TTDqU+rcaZYPdKP+g6SNqzGuVFY5ZrMEmhQ
-	 zCOdiPZAdpMsRa+DIPZ2dZ9U/ySeMN+ZMSlgpfuwNpH22NccgNM9iNBhy+sd2uXkHhw==
+	bh=Qu2nKTnGvv9p3wRHNg7XTDrH6/kzqiNboBg3aRI6HZU=;
+	b=FJ+lF2dIYRoqzRNGvtuA2SS3mQNg8KBJpUPCsKCeUqXPQs6ukQdrI12bx7O5zRmf6Z6V
+	 NB1LpEiDo8TVijek1jECd1L/cB4ourAOziRKnz5SryS5tU2MwU3BBHD0tIAvaleUdddfE
+	 M7abKCo4dgaTvwFBWWUtiKGcrByoh1FLQIvLlwQDnkJz/WiEPpo+x4tOXmJItXjXvlGD6
+	 hXqSEWZRyUZyYnb9MTaZ5WokBp5H6OX6X0AMtgnYHVP0Fv0AdvM47KJVcxw9V5O9DJ+LO
+	 EELHWQARDUuUa0lBHHAT5vMYfnpUrQEso6NGZ2Wajaqdrqd7oDHWANarXOf0oljQFEg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA18E1F00893;
-	Thu,  3 Dec 2026 02:23:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6247E1F00893;
+	Thu,  3 Dec 2026 02:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796264639;
-	bh=NqVFJk2X709M5HjUifSlcGZhkodBke+nEbPqzUFaIV0=;
+	s=k20260515; t=1796264645;
+	bh=Qu2nKTnGvv9p3wRHNg7XTDrH6/kzqiNboBg3aRI6HZU=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FfjFJ1ddigjT3kuVo2QEKqb7iHg+f/W2lGEqr/wrpd6zV3dbsK2IsHPAFyikxSBI7
-	 JW+2JOq6pT691LAfgbEapkrLTwUuLzXiMdkOtni+qlq0c+Fn4fsKQuALCGz/JnCDQ4
-	 Ih/pFt6ATyNDshdtm5jZCUAZjm1H/0fFfrgjmkkVNT4LzU9KoxzwaybyyaGJx7Ee6S
-	 jxrIJyFZfVHE++tVuB15PfTL8iV9aDVjGkjhX9RoApHh8jeNVJCf1XeK4ArQJ/QJOX
-	 W3YQ2+M2tdSXt24LJGqXKmqkQIa2zXNg4jv8U7wMFuR3p+ttjEv3mKmgqwcWdxmwml
-	 vQqku0aBkSqtQ==
+	b=ZEppotOwviFXxf5pQMUDneupVRv6x1WVSVqaO0Nz04cLH8+r3Sn2w5fTa4Q1o25D/
+	 ysBwewyDumpRGlGt3y+nc6ay11Z1w24WgqtSe5Q2i/hUMZ5qZNOrV4fE9/nvGj6MZL
+	 FlKY+1KLVKcAkf/fEBKalS1Mygptq7Umefzl/HIGm2yYhd5u3VieW0gKMKyA1yDcSW
+	 HUjE8h3nENF8Q5Fq3W30+4YPkfFqkIQeOrZ3EJG6wHHDdOwA/pt+CG8z/c8Zodl4eg
+	 GNU+fe4xbjMMQTTB5GNffM+uC5ZO6dG38H/aMq4lzMEfKTZtNuFWq6uC/itp2ln6X5
+	 M10UTbEF2ohtw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6A3604F728;
-	Thu,  3 Dec 2026 02:23:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E64064F74B;
+	Thu,  3 Dec 2026 02:24:04 +0000 (UTC)
 From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 02 Dec 2026 20:23:59 -0600
-Subject: [PATCH] perf annotate: Return an error for --gtk with
- --show-nr-samples
+Date: Wed, 02 Dec 2026 20:24:05 -0600
+Subject: [PATCH] media: stm32: csi: add missing SBGGR 10/12/14 bit formats
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,26 +83,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-kbug-l1942-v1-1-67b010d660ea@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAL7SEGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKGbnVSarptjaGlipGtmYmyebGySYmlkYaQE1FBQlJqWWQE2LDoWwi8
- uTcpKTS4BmaBUWwsAQCmtaW4AAAA=
-X-Change-ID: 20261202-kbug-l1942-6437c34d9282
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+Message-Id: <20261202-kbug-l1928-v1-1-29f5428e8cd4@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAMTSEGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKGbnVSarptjaGlkoWtgnJhkmmyckmSZaKoE1FBQlJqWWQE2LDoWwi8
+ uTcpKTS4BmaBUWwsA6j92/G4AAAA=
+X-Change-ID: 20261202-kbug-l1928-03ab5c3db9a5
+To: Alain Volmat <alain.volmat@foss.st.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796264638; l=1700;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796264644; l=2710;
  i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=uuDV7+AADJN0fxVvmtZuEJXn72o/GjPXOIOVDTEoA2M=;
- b=pGYgBuc+kh7xLUdszIU9TkVDvE+AzI60gHSTVqnBbAafOm43FH7lMYtHyQM6tCO5zf9KEf4nw
- gy3g5FdJAvXCtHcNg2wLcibxxF6t3APnkhCkKgdppZkS8TVgjARmKCe
+ bh=P1Xo8amyXvmHRiegqmynjOugmLG8g4EBTots5RM/NbQ=;
+ b=hdf8CjyrPlrCAkF8WImDyjAkcSgnbg6B1Vb7SyXaIFfQJYzZ0XOZmXodouwmvQubeRCSvYxIL
+ x0lQ5jOCXzPBBzmAzEa8CHdOSIH5NvsWh1c388ugHViJZcc3NJ87tRq
 X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
  pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
 X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
@@ -114,49 +112,63 @@ Content-Transfer-Encoding: 7bit
 
 From: Weidong Wang <weidongw@illinois.edu>
 
-cmd_annotate() rejects --show-nr-samples in --gtk mode by printing an
-error and returning ret. At that point ret holds the successful result
-of hists__init() and is not updated again, so it is 0 and perf annotate
-exits with status 0 without doing anything.
+The stm32_csi_formats[] table lists SRGGB10_1X10, SRGGB12_1X12 and
+SRGGB14_1X14 twice each, as both the first and the last entry of the
+10, 12 and 14 bit Bayer groups, while the SBGGR variants are absent.
+The 8 bit group correctly starts with SBGGR8_1X8.
 
-Return -EINVAL instead, as the other option checks in the function do,
-so the failure is visible to callers.
+As a result the SBGGR 10, 12 and 14 bit media bus codes are not
+enumerated, and stm32_csi_set_pad_format() replaces them with the
+default format since they are not found in the table, so a sensor
+producing such formats cannot be used with the CSI.
+
+Replace the first SRGGB entry of each group with the SBGGR one.
 
 Found by a static analysis tool.
 
 The fix and this changelog were drafted with AI assistance (Claude Code,
 with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Fixes: 1ac39372e06f ("perf annotate stdio: Support --show-nr-samples option")
+Fixes: dcb0f4c16be5 ("media: stm32: csi: addition of the STM32 CSI driver")
 Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-Tested on x86_64 with perf built with GTK4=1, before and after this
-patch: "perf annotate --gtk --show-nr-samples" prints the error and
-exits with status 0 before, and with status 234 (-EINVAL) after.
-
 Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/platform/st/stm32/stm32-csi.o; no new warnings.
 - checkpatch.pl --strict: no errors or warnings.
 ---
- tools/perf/builtin-annotate.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/platform/st/stm32/stm32-csi.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/builtin-annotate.c b/tools/perf/builtin-annotate.c
-index 65846110c309..f3041479a528 100644
---- a/tools/perf/builtin-annotate.c
-+++ b/tools/perf/builtin-annotate.c
-@@ -839,7 +839,7 @@ int cmd_annotate(int argc, const char **argv)
- #ifdef HAVE_GTK4_SUPPORT
- 	if (symbol_conf.show_nr_samples && annotate.use_gtk) {
- 		pr_err("--show-nr-samples is not available in --gtk mode at this time\n");
--		return ret;
-+		return -EINVAL;
- 	}
- #endif
- 
+diff --git a/drivers/media/platform/st/stm32/stm32-csi.c b/drivers/media/platform/st/stm32/stm32-csi.c
+index e71142634a17..e7e8b9f22a33 100644
+--- a/drivers/media/platform/st/stm32/stm32-csi.c
++++ b/drivers/media/platform/st/stm32/stm32-csi.c
+@@ -228,17 +228,17 @@ static const struct stm32_csi_fmts stm32_csi_formats[] = {
+ 	FMT_MBUS_DT_DTFMT_BPP(SGRBG8_1X8, RAW8, BPP8, 8),
+ 	FMT_MBUS_DT_DTFMT_BPP(SRGGB8_1X8, RAW8, BPP8, 8),
+ 	/* 10 bit */
+-	FMT_MBUS_DT_DTFMT_BPP(SRGGB10_1X10, RAW10, BPP10, 10),
++	FMT_MBUS_DT_DTFMT_BPP(SBGGR10_1X10, RAW10, BPP10, 10),
+ 	FMT_MBUS_DT_DTFMT_BPP(SGBRG10_1X10, RAW10, BPP10, 10),
+ 	FMT_MBUS_DT_DTFMT_BPP(SGRBG10_1X10, RAW10, BPP10, 10),
+ 	FMT_MBUS_DT_DTFMT_BPP(SRGGB10_1X10, RAW10, BPP10, 10),
+ 	/* 12 bit */
+-	FMT_MBUS_DT_DTFMT_BPP(SRGGB12_1X12, RAW12, BPP12, 12),
++	FMT_MBUS_DT_DTFMT_BPP(SBGGR12_1X12, RAW12, BPP12, 12),
+ 	FMT_MBUS_DT_DTFMT_BPP(SGBRG12_1X12, RAW12, BPP12, 12),
+ 	FMT_MBUS_DT_DTFMT_BPP(SGRBG12_1X12, RAW12, BPP12, 12),
+ 	FMT_MBUS_DT_DTFMT_BPP(SRGGB12_1X12, RAW12, BPP12, 12),
+ 	/* 14 bit */
+-	FMT_MBUS_DT_DTFMT_BPP(SRGGB14_1X14, RAW14, BPP14, 14),
++	FMT_MBUS_DT_DTFMT_BPP(SBGGR14_1X14, RAW14, BPP14, 14),
+ 	FMT_MBUS_DT_DTFMT_BPP(SGBRG14_1X14, RAW14, BPP14, 14),
+ 	FMT_MBUS_DT_DTFMT_BPP(SGRBG14_1X14, RAW14, BPP14, 14),
+ 	FMT_MBUS_DT_DTFMT_BPP(SRGGB14_1X14, RAW14, BPP14, 14),
 
 ---
-base-commit: 316fdb2d4ed172316923794f91dc9cd2b44bebfd
-change-id: 20261202-kbug-l1942-6437c34d9282
+base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
+change-id: 20261202-kbug-l1928-03ab5c3db9a5
 
 Best regards,
 --  
