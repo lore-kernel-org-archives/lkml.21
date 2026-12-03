@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281070;
-	b=QgWsbKhQIMm/KVdQUQrGVA9vXS0xZZuitl87oUfuNSLy51na7VbRj/e1F0Rs3+zocT7H
-	 +eOxCvmAHMJCjP0DWPOqFLg35Q4wgt1uCnVE9qhO2LXahudp2oKs0WVWXfeVDRpPyNrbH
-	 aRDu3/6xMwfw/GLMhzerHV3f58Im5v6vcgjQxGSePLGR2ML7zprpH+wgZV6GTCYGfc8MC
-	 RonVqB2jbNzY31BXwZtKkoc60psq94xmokb6+mAK0g5gvxd5YzZ12C/ofiDToPLHHe7Hp
-	 bTF9ceBH/dp0sjoGnQEnE89DPAGL4CiVWv2K0H9Wdo1dKmyFciAHZyEvzDPgsE2Jbdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281070;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-	b=LcfjwVbB0Qa2Lx7T/0H4KRa6EDpNyCHP2PoGZuXTTddufBZSX0Y8LDUZFR3Hr91s6uIU
-	 Le3PvCB8U49QTy0x7n8lMRuSXuXPscYOOfKEne0bGZhfN8AbLGUxFaMDFXKjTIS/1wk/X
-	 fqczB6K5UgUOmJWNmWSx+ymFcS/TTZQAZzVUBEAxEDfEvnMZTJRUr8MVUILFIkfbxhiru
-	 BqHdLADUaKvVYfr2+KoVBNaIgIU2V3pqsmQlbTj9b3auAMSm31j7pxIapiZPRtawU2pK8
-	 sTODmfXGhpCtIieGazMHYTHKqIdsJsDdY+oG/PTc840FOOJQMRM7pTcuOZ2K4NnwzKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C43bykq3;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=JBgzF9XO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796281083;
+	b=aIf37+2qNQmPp2XpVGhC+OaHPXKndNUQ1O+tSi/U+hew912DDTmb/INWx+H/06V960Yt
+	 dqhtW/pld+xD6iUun9uL2SyhlxDebVRyA/+IKYIZ0L0g7uH8xKw7DXY4z8J3/p1BcS/hA
+	 P2aVlEMZ4DnI3dJX2Hv7x5td+hVds8A6+yjkqxG0e59p74jKuRRqL7yQrNlZ4E0Fjh2NG
+	 BTMvsOLinp61O6q8tHIlU4mwEtjT059Tf2m7pIe3icc19z0ATg7lwZFQlua02oDx+f9RR
+	 z9FXBz2Pv1MB8gvgVc9k++3z2MlTI3wjEV3Aj0WmPtaZvPOkcIsBWCGMAWUJpkGp6JA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281083;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
+	b=kdwLHrQ0O+dSYwG8x4NPhKn45AoeoufyqivhXmHplROTJTXXF/fmYSWLtpGgJsBd6x1r
+	 wQroguu6LqmW6OB9nYC/2MnXzj2iVGfzqncgZFcTm3/4SXrTKcUlXZwcxOT2R+YWkRjVL
+	 Xg4kFGVTiEW8rrb0zbe6mpYmgvb6xWKSlGgIWdm84IhNgBGKnesNkh/D/4SHjYVOyR3a2
+	 /73zwdrEbAGAgsa2d8a0iXJYgtr2V9GcfNWc/z9cCvyzQzYWkjxB7jDFZLe01wnNLPUwS
+	 egvinDkQjNHxskycxrkrspIa2i+ho4mOmpD0k58JniPQMyetNP5A7P85dweGqZk+XHw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1626D606A322;
-	Thu,  3 Dec 2026 06:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1626D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C43bykq3;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=JBgzF9XO
-ARC-Seal: i=1; a=rsa-sha256; t=1796281046; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=qfcvn+8T8HxyzgadP3CdtJ7i5URzou6zw6Zc/ZWL1ySulLpXgAcYNc+mEC3k/zVYY8
-    NkdO8Oq766RiZuw3klmU9gEmm3mQqXjYmRAV/Bg372ckuvCG+xYNNDRe7iPg0PXxjQrl
-    n6bYB/R4zXSbyNbeeMSjmpyPK63kPXBnojqPZb/6y6xzmxB5KXyGOlb5+8hX5/oO4TrK
-    vCLugPx0KrA1RNdV77lbZ2hwN3fm0y0GjU9Ota1TZsjjJk357dXCMOb3AKx8FdoCExo2
-    eld/UmH8Oh/jOccTdwMi2/Imwae6Fenfg2JlHOjXfKxDmnHcvqMV72POwkFhYutb/rJ5
-    32Rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=MODRvyl1Em+si8K7ABAFRDEQEhdpKFvzzhkGHRIQfBIhP4/QZwyUbupgll3jXDFkBJ
-    0Yp33xw7cLctmt5bISY8sNwN3pYZOEv19ZsYaK77/2152V7W90dcgn99FzMP4o0FuMzK
-    KrVlYTL2kC6aioW8gVAJ4Il90oda9Rh6PGVcg6kYV2nU7wM/DYMkpXdZpCMrouD7j71Z
-    BR8nGVofvYWnNxjsz67Y7oJOG08joh8EtUvdnCWmZ+TaIw3PPLXnsgrODFrZMpP1woSk
-    W+zHqdl9iOaJNP1X3S9Tsd8psFx1Ab7nOcNwQLw8ZlKryaxC8kyOEo14gCgdY0l/CCpF
-    FR/Q==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=C43bykq3FEdhTsgnTnphU5yI5T95HGhN8UPjwNQaUalRAebide8CGDoKcsCKhIseTr
-    XqBuEEKGAYFrl6oZbX+jrmoIRcJPOwBKM3t9OBokPmXOpH0FdrhS88Q3C1gnyzZDo4GN
-    OMF5o3OEh1L/fKph2FIG+pHRIIM6igYkTGnsZfpboLxq51li2Z8gJawiKokZ3stXZnNE
-    Uf0aY47OA4XzcuKamPhKssiwS36VlsyOPNXLjhWRVyThl2oTdAJJPUikqbp3RtZ9lcx1
-    aJwIIFvKTNcQ2spoYrcxkNn2/lBzxRaKYNfcZfcoZ+g36kvH2v1PQ2Pb+SN1gaJfjeHR
-    F6ag==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=JBgzF9XOXMOjdkXaqBUbBqrMTQjWGgCRDNn4HJKv1GIY+e+kd5hogvX/LztYxaOJFN
-    I2Q5tPYn2sdg3wuLvbAw==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrTj5oLn8iNPJZ4z+Dxgr7D4ObTOAm888gGlw=="
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B36vPg9p
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Thu, 3 Dec 2026 07:57:25 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096D606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6096D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71b16de75bbso8563476eaf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:58:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796281082; x=1796885882;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
+        b=ixIzfG15X+qUV9b1NTI/rTV6QRYVZ6rpOIJnt+fbNVs84OQoN/Nn5ioRBAolvwNDJ9
+         eW8cwpdAuuh8boQPHrydncZHlrlb8SJdvlBR/mjRSz+iTvUR0IQRRSApeIoaAQSuOyW8
+         SO3c6uIIaRI/FDyHs7il2IsPz/gdMofmP3tzQvTLZqZKoc/vX/JeGKxSvfFCXgTufte+
+         Rfh1htJEKCSLSGsHMvch0B0tGDebcR3oq0YWNDUSfeWHcmJP3xaH5IcSWZCAW1Ptu3+0
+         eRUCsotCjgtq16wXK0aWp3SACzTUx+DsQt1U+Zt5CjgPcko0+sESGTdBPNqaeXC7jDBA
+         XMHg==
+X-Forwarded-Encrypted: i=1; AL+hErGhhcF4GUsELdHCGmzJTvn8CV8YSvdeHw0tKsHKKGHm4HNrFktdVpgQNVKTFcU6O5HJNYwyYyNdbb5hYF4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PfaWb6MHX49mkLU4seNOzJg1HCP09v1Ot3SYme/IeUuU71EpW
+	5PhG+yXbv5QEbqROOadAh/QrqApztNWwgGnRFESpQc+n48Zkbw+3KTxmENe26dmx02X63tyriFT
+	wsTETw6PqFMT1WRMJ579MkPV6q6mUOIOCU39bqGrDEOrMmmAQRgoeqyDo6Rs=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,77 +57,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [RFC] pinctrl: ingenic: impossible MACH_* guards can drop OF
- match data
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <20261203040116.70981-1-pengpeng@iscas.ac.cn>
-Date: Thu, 3 Dec 2026 07:56:54 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Linus Walleij <linusw@kernel.org>,
- linux-mips@vger.kernel.org,
- linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Discussions about the Letux Kernel <letux-kernel@openphoenux.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <748476AF-0736-4E73-96AD-577BC8EF17EB@goldelico.com>
-References: <20260625060959.17290-1-pengpeng@iscas.ac.cn>
- <DFFC2DF8-358D-4FA4-BCF1-9AF608940090@goldelico.com>
- <20261203040116.70981-1-pengpeng@iscas.ac.cn>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+MIME-Version: 1.0
+X-Received: by 2002:a05:6820:a781:10b0:71a:e4a8:bebf with SMTP id
+ 006d021491bc7-71b395bb303mr24083937eaf.90.1796281082466; Wed, 02 Dec 2026
+ 22:58:02 -0800 (PST)
+Date: Wed, 02 Dec 2026 22:58:02 -0800
+In-Reply-To: <20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1112fa.8e3793c5.1bab8b.1374.GAE@google.com>
+Subject: [syzbot ci] Re: fs/ntfs3: serialize size changes with mapping->invalidate_lock
+From: syzbot ci <syzbot+ci33500ef5eb641d2c@syzkaller.appspotmail.com>
+To: almaz.alexandrovich@paragon-software.com, devnull@kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	mostafa.amin@windriver.com, ntfs3@lists.linux.dev, stable@vger.kernel.org, 
+	syzbot@syzkaller.appspotmail.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Pengpeng,
+syzbot ci has tested the following series
 
-> Am 03.12.2026 um 05:01 schrieb Pengpeng Hou <pengpeng@iscas.ac.cn>:
->=20
-> Hi Nikolaus,
->=20
-> Comparing the OF match data in pinctrl-ingenic.c with the MACH entries
-> in arch/mips/ingenic/Kconfig, the names I can't find in that Kconfig
-> are JZ4730, JZ4750, JZ4755, JZ4760, JZ4775, X1500, X1600, X2000 and
-> X2100 (all with the MACH_ prefix).
->=20
-> That is a list of missing upstream configuration entries, not a list
-> of unsupported chips. In particular your Letux configuration is a
-> counterexample to calling JZ4730, X1600 or X2000 impossible.
+[v1] fs/ntfs3: serialize size changes with mapping->invalidate_lock
+https://lore.kernel.org/all/20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com
+* [PATCH] fs/ntfs3: serialize size changes with mapping->invalidate_lock
 
-As a distribution kernel it is adding the missing entries to upstream =
-Kconfig.
+and found the following issue:
+WARNING in pagecache_isize_extended
 
-> Removing
-> the guards would also take away the size choice you described. I'm
-> not proposing that change.
+Full report is available here:
+https://ci.syzbot.org/series/c16040ba-3e2a-4031-91a3-340e5cd61789
 
-Yes, not all configs that the driver assumes are selectable in upstream =
-kernels.
+***
 
-Some of the missing configs (x1600, x2000, x2600, jz4730) are (will be) =
-fixed by:
+WARNING in pagecache_isize_extended
 
-=
-https://lore.kernel.org/all/887d9b55de3804fa798781ca03b99402040cf833.camel=
-@crapouillou.net/
-=
-https://lore.kernel.org/all/a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel=
-@crapouillou.net/
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/fe45e83c-56f0-4dc1-8f7a-8ff7cc57d73a/config
+syz repro: https://ci.syzbot.org/findings/ca80e5b5-60f4-449e-97dc-a1df732fb72e/syz_repro
 
-Several entries in pinctrl were added years ago by multiple authors and =
-likely some
-patch to arch/mips/ingenic/Kconfig was forgotten back then.
+ntfs3(loop0): Failed to load $Extend (-22).
+ntfs3(loop0): Failed to initialize $Extend.
+------------[ cut here ]------------
+to > inode->i_size
+WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902, CPU#1: syz.0.17/5880
+Modules linked in:
+CPU: 1 UID: 0 PID: 5880 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902
+Code: 5d 41 5e 41 5f 5d e9 20 77 fe ff e8 cb 15 b3 ff 48 83 c4 18 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 b2 15 b3 ff 90 <0f> 0b 90 e9 64 fc ff ff 44 89 e1 80 e1 07 38 c1 0f 8c ff fb ff ff
+RSP: 0018:ffffc9000375fad0 EFLAGS: 00010293
+RAX: ffffffff82161b7e RBX: 000000000003f000 RCX: ffff8881605e5a00
+RDX: 0000000000000000 RSI: 000000000007e000 RDI: 000000000008fff5
+RBP: dffffc0000000000 R08: ffffc9000375fa67 R09: 1ffff920006ebf4c
+R10: dffffc0000000000 R11: fffff520006ebf4d R12: 000000000000000c
+R13: 000000000007e000 R14: 000000000008fff5 R15: ffff8881b8bab3c0
+FS:  00007fd5818c86c0(0000) GS:ffff8882a77fc000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000001b2de63fff CR3: 000000010d756000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ ntfs_setattr+0x357/0x660 fs/ntfs3/file.c:745
+ notify_change+0xbba/0xea0 fs/attr.c:556
+ do_truncate+0x1c2/0x250 fs/open.c:68
+ vfs_truncate+0x4b7/0x540 fs/open.c:118
+ ksys_truncate+0xf3/0x1c0 fs/open.c:142
+ __do_sys_truncate fs/open.c:154 [inline]
+ __se_sys_truncate fs/open.c:152 [inline]
+ __x64_sys_truncate+0x5b/0x70 fs/open.c:152
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fd5809a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fd5818c8028 EFLAGS: 00000246 ORIG_RAX: 000000000000004c
+RAX: ffffffffffffffda RBX: 00007fd580c35fa0 RCX: 00007fd5809a9b59
+RDX: 0000000000000000 RSI: 000000000008fff5 RDI: 0000200000022400
+RBP: 00007fd580a3a18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fd580c36038 R14: 00007fd580c35fa0 R15: 00007fffd021e188
+ </TASK>
 
-I'd suggest to wait until the new pinctrl series is merged and then you =
-can add
-the missing MACH_ definitions to Kconfig.
 
-As a side-note: I think the entries for=20
+***
 
-.compatible =3D "ingenic,x1000e-pinctrl",
-.compatible =3D "ingenic,x2000e-pinctrl",
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
-could be removed since the "e" suffix denotes a different RAM size but =
-not to add
-different pinmux controller and they share the same chip_info anyways.
-
-BR and thanks,
-Nikolaus=
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
