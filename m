@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275222;
-	b=Bz+sQyBmNoghOkN/ozmLyMP46U512VOicLSLzda8ORtxAZKL8qbe5AAngu4CO0ltpS0z
-	 hloF6HcNo4hcNGig5KHsyeurrVb28f8YeCMkC3kp96vKsm+ItFnPw59YiRU34+x8yavMI
-	 zULfnB3oCNpnoSnP+aI0UbNQhYvtNpyHYnm+zwH19ZLeYGfuHDZLOub/XWg6KjbXf84IU
-	 f46VGeptRoOI/T/CnCO40IUEMGtxoXUUM1sDpH+waDGo0JpN35r5MGzqwRom52+xb48Ws
-	 S3y6muwcDHMGecy3NpHrb9YvH96RryGI0oefwlU1PpxgXL6ZN2vP2KerEgkAY4iiSQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275222;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HSWrMwP7J9DxKYtEhkuA9JC0rB60UToIH0WXVzJOW9Q=;
-	b=Sh9HRITJMVjyg+wr5Ovi48pyf5VZkWrW21DDDhm+8FdcJY2lQvozKW9os4S8aFlj1rVu
-	 /yfpuiQKxz2BrdTl1MG88cDy5LHXvQJ1eeC246SX+Y9LcgKJW9x45x6xTggxCDpfB8Jii
-	 IJ6eTSVbU6mGtnvOjP9/4E5tNi/pLyc7/x6PQbJ4lrUiHZ3i7TOSiP6jSoRB0TkqKLMS8
-	 j0jihgfCLGaHUxyztq3b8iMfcgFfa9O6Y+MV8zTl875zay2jRVxLSUk/j4glBcm1pMt75
-	 z2CwNPb7gNGZx6lctaoUXGDI6R32JmO+7943K4ITbbd5pIbhQeo+Ystk7qaGqjjEJCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CMYt6Gli;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796275345;
+	b=iO75e+EP+ydKvqribHKsmP5pfXnSuQ3t7MpDoU0PJq+Tka73KKaId+FAxxYXLuOITvK0
+	 8Es/Xj6XruLT7uENDTQLu34to3UOuYGp7Bak7xg7ziT878J+O4w4Tc6LGEZcg4hlIVElV
+	 Ggdp+gfr2Q0Mk6tGT+fRRjlbflWYtyP1/3N3SwLkg967slrxVtlX0NsztxDAmoLP5GtK8
+	 tltcBOMehC375Lc4rjahWXkecohuB41bLZHKQacnYOVQUwyDFxITm0TLdiuauuKpcGJlo
+	 37Tvq7nAwr4nTbDMb6IWGfSSS49JcZxRu0/vsnHD4aHmfYFGoSFFiNtUgmhesMD4u4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275345;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
+	b=mlYGrP+FhIgkYpUySSyfltQKRtTq9M8lv9dieo4y9QXBm/sMRKmVeTgszM6mD2DvhOQU
+	 R2QQjtsCZdytWkPqS9s0wBEKeTRunEmRTzvcVxjlEbB0v13OOmkscxjqcbbdxKmd/xcSR
+	 TLKUpfAa1nN+h3w3bwCvayyE9MfF/OvzvVGaUfN18x2GQpZqss3OU/1J9GhgOWOs2JInJ
+	 R4tGWoR8G5w6nfMJCwsrEvU3q1WjC0kNJVnv7cFxOX0BLbI4I7+pyZX0p7UzTWVoRGtFW
+	 IWgyPKlV0dzcGv1nqvq5KYAAMgzr74ovBc1iOEotzpY0bDzjhRkvlZU2L5u5y1y1O2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5882606A322;
+	Thu,  3 Dec 2026 05:22:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796275345;
+	b=J4HrahTlC7bcveQ3N4nzurVWifxbFFOkwd/z79+7xCDb+W3JllBDlXDjvOSqTPW3UQBM
+	 51CaYZpP2bXBUfb0FD2j67zsuQO1wVd0l2HUNpVJC5VLrWrVD6bz4GYjhQFRZrpEHpFpf
+	 y5Cm2kihLyQJEEDGapUoXuSQP+aOQc8iSvvsrogBVFdcWvyvDE5S4PShqs9kFkdExCrMl
+	 T68IQZndZJ5zw7lX7r84w8gAHqEwtGzpcdMDBIINepY8dgUbdwskNe12ROBklZn3HmEJw
+	 lAEDjY1DQoSF/C+JAvex+uc3DzlA1ZRAwGk5ZQh9SK1HhYvqpxH2hLrnadcrLVuC5rQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796275345;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
+	b=L3fZAhMD9kwUoSUi6+TAkpeif0LAa6grbcHnrXI6Q9IkHY7/MMYtLqT+O077wqPi9Agb
+	 +aaNqlkhNE+6z5uEYYZ1M0UHEsxHuFDphLkcDOOmisipGNlMPXpst2cGg2lD+hn9dXY+0
+	 eWHILKuC5f1oz4lzUozkjHyTDUyPftimabiZ6D5Qtq96xsuz9ZDF38au5nW1Iav1cKSSl
+	 Ke3LHPvKnAmhmuwo7sGO0gFoM1uvl0pakzsqSPe065NrRbNR4q5hMUkx35Ccbu951ihDt
+	 3hRkkM1oJpWBKLp4MzzETdlKXDDhy3bwxyrKU/VoqiWCxEBOifJCAmYaUGEZ7Xpe0Yg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241E2606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 241E2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CMYt6Gli
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f052ae3c86so76624215ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:20:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796275221; x=1796880021; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HSWrMwP7J9DxKYtEhkuA9JC0rB60UToIH0WXVzJOW9Q=;
-        b=CMYt6GliUm47go+PD9p0UvuU7o2WVeJqboboNzrK+GRLYopqWPLZeuzpHMW6KpBXmJ
-         v5H4HHrDvRRUdGjkQlFPD+iTKqHplr57xof80abWu4iIGuLNL2eUX2ZWwflA0sbUb3P/
-         VbccBoY4wbW/75PCb5DpRh3g7PIGCQhVviOXslRyVMRNnne/MbEAg5LIuxOMpM7Jd/x5
-         p7aDJdDg+RuBxb//kEdKZNN1DgT128Reuk2l4jUu/yuwGLP1m2f7Rz2n5C1s+gXoc4jt
-         ovZIQ/aU250rTvyoEErjozOS39A+pYHk1YQz9l6gksZkjxjJrL0BnHC+zQFPDqB7LJpa
-         VydA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796275221; x=1796880021;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HSWrMwP7J9DxKYtEhkuA9JC0rB60UToIH0WXVzJOW9Q=;
-        b=OCK/M3nYA/HwxII0oSf3MjZPn00lhHrjZanpQGRspA9tDI6xsg132myrgp2MIx2fc9
-         MGxPUW7bdgQW/o7s6VSBoX3xLF5KsKt1f/9fraHUHGlQ/qRrjYyBVLtiWiTTeJ5smMIn
-         yapgdJ4EyHvjDxDSzYazPUIONMV5a1Nu0ldoe4BwazGx2fgYovkVdFkbBTjqMw4bjZVS
-         gruVBJMpJtXHOP6atlW+HBxjptQ9WYKssHyPLepRWhOZ7P3gED39zVnZKVgOCk+clXcQ
-         IIa2DiHoaRfI4Of3UdQ62V6fLNwR1O8M+yXU89KHWdQ77zNT3JeXLrvjsK+vYcLVDzwz
-         nKrg==
-X-Forwarded-Encrypted: i=1; AL+hErGhwVQFBgSIEi9RAMu43+6grSpCWUpOAVmcODkuGXZgF6QM/8KX6zD59Uem+GWqCtEpUpkW6cpGMxR0koA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8F5LFRLln1ELXh53OGsFzTWpx51v/d5LvJzFVjb/fWkdPbWaxo
-	Iyhxnx1c9FTYnfcPXuc1JbJ2IRLG5DkNpXFBlSJVGo8kl4Jj21dvAaxz
-X-Gm-Gg: AZFdTZf9DX4j/bWgm75Lcf3aEMt1D7PqH+RCjXtSN1njcRuV8Sw6MebOA6aUOZSUR/v
-	WwK8PDg3CTFRnlQ1zPHV7WzAZdkKIk5jJ5xvP13edLN/0EW1BueKn3YvYW3FoKx9ILXEKRTuIOq
-	4uL8XnK9oR+0TL+JyyJJXAlWXFA1SAyz0RJ5liNyrPd7uU8MWnYMqIgjPR0OD9Iimr5IoBHS1vD
-	GcbzIeav2fl9in26LfRkRkn8e1yIyp8YHp2BOgsI3tNJiz/6vfqC4so9yT0wbcfug8l5Pwl6NiI
-	gtQ5LoLoWcjNOGLiaBxo4NWcsKYWdS4/wgNgYJd88AteZaT1ZkshZXzkjUdYRkEelD4Uqj3mEv+
-	K0Q1+G4RlIFofW3nF0fmmsvNkTUcFClF7ld3FZPYdEK6piYxHPIvTOEVdq2DcIROoeqRriLawhr
-	KTIjPDsbWKIlqYUxjhAcghBh99nfcP/XSyfLTgS3QXblNbwtP8uGqqWXGetS40DkziKds8Q1Wbw
-	MFQMCVfeN51y6r7NpTZQfxsVA49s9xK7RtnG6BbsvVSSPvggDQvWZF/hEaWbPHdNtRB9m+y3YOa
-	ntOqh9lYAnaDCjBzHBBvMBeiFO7hzP3FWKvuVgs=
-X-Received: by 2002:a17:903:2f87:b0:2e4:a360:fcc6 with SMTP id d9443c01a7336-2f03f1b6f35mr451485365ad.35.1796275221331;
-        Wed, 02 Dec 2026 21:20:21 -0800 (PST)
-Received: from localhost.localdomain ([64.118.140.61])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee844acsm218268065ad.2.2026.12.02.21.20.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 21:20:20 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Matteo Croce <technoboy85@gmail.com>
-Cc: linux-fsdevel@vger.kernel.org,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Paul Eggert <eggert@cs.ucla.edu>,
-	Jens Axboe <axboe@kernel.dk>,
-	io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 RESEND] fs: shorten I/O that would extend past the maximum file offset
-Date: Thu,  3 Dec 2026 13:20:09 +0800
-Message-ID: <20261203052010.50286-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261121003356.290201-1-technoboy85@gmail.com>
-References: <20261121003356.290201-1-technoboy85@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B88B91F00896;
+	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796275345;
+	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Gf1sWc50fQCa7kwyxMXu9/jnLUkYK5V9fBuntNaUx0U9dEf3EDN5GchYAmQVklSF7
+	 NVJmv08mI5MOAYCJsRjb6gwSGhx4XjzwGnSrdy88IgXB1AGd0YwZKLjMTOgyL9nIb8
+	 QuB5/HXLm/221dan2K//q173uZXP4qD4pktaRfCYDzCILNRnd2tIkfD/KoauhpGP3N
+	 0pk1uzLJYFsO6kzSEuXPcptXfBbXaXI3khY5dLtKSt8j04YgFcfB1lbl6UxZp95fiF
+	 3PArAyzFcbOfarvsBw6NUh+mdyeiH8ZziX5zgBIrBBeP4Y6tBX16XLfP4yz6/c6ap9
+	 NyrMl7koDaHnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1474F4F7EA;
+	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Thu, 03 Dec 2026 13:20:42 +0800
+Subject: [PATCH v2] dt-bindings: serial: snps-dw-apb-uart: Add RK3572
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,36 +82,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-add-board-ok3572-c-serial-v2-1-4e5205e92e43@qq.com>
+X-B4-Tracking: v=1; b=H4sIACn8EGsC/22Nyw6CMBBFf8V07ZiZNiBx5X8YFn0MUh9UWiQaw
+ r9LYevyJPeeM4nE0XMSp90kIo8++dAtIPc7YVvdXRm8W1hIlCVJVKCdAxN0dBDuqjhKsJAV+gG
+ VUdSgIyZViuX/itz4z+q+1Bunt7mxHbIwL1qfhhC/a3ykvNs6KOW/zkiAgAYbVxVaEfO57w82P
+ EU9z/MP6l9w48oAAAA=
+X-Change-ID: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796275341; l=1440;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=qAARlx264eMG+GLqpq+OxuW42qg7i8K1mcTKXIAKYY0=;
+ b=Z1uSgmSAjeq6eMg0OuA747mpZekf/rSY+ARHSUUTaxNVLzgF6gg0n4l6WOdZXes3codTmPNBV
+ hw+LlL7w6nPB6fzJqMUaO+ne2KMvYl7jkyv6LflFKjPYdWd4QpB9wy4
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
-Hi Matteo,
+From: Cunhao Lu <1579567540@qq.com>
 
-I tested v2 RESEND on v7.4-rc5 (fe6ff8d5d), x86_64 under QEMU, on
-tmpfs. It applies with offsets only. The test runs each call on the
-unpatched and the patched kernel; "huge" is a sparse file of size
-LLONG_MAX, "small" is 100 bytes, "mid" is 20 MiB, M is LLONG_MAX:
+Add the RK3572 UART compatible using the Synopsys fallback.
 
-  call                                       rc5        patched
-  pread(huge, 4096, M - 100)                 EINVAL     100
-  read(huge, 4096) at M                      EINVAL     0
-  preadv2(small, 200, M - 50)                EINVAL     0
-  readv(small, 200) at M                     EINVAL     0
-  pwrite(new file, 100, M - 10)              EINVAL     10
-  pwrite(new file, 100, M)                   EINVAL     EINVAL
-  writev(new file, 100) at M                 EINVAL     EINVAL
-  splice(mid -> pipe, 0x7FFFFFFFFF000000,
-         off_in 16 MiB)                      EINVAL     65536
-  sendfile(/dev/null <- huge, 4096, M - 100) EINVAL     100
-  aio IOCB_CMD_PREAD(huge, 4096, M - 100)    EINVAL     100
-  io_uring READ(huge, 4096, M - 100)         EINVAL     100
-  io_uring WRITE(new file, 100, M - 10)      EINVAL     10
-  read(/proc/self/mem, 100) at U64_MAX - 9   EOVERFLOW  EIO
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This is one of the subsystem submissions for RK3572 support.
 
-After the short pwrite the file size is LLONG_MAX. A write that starts
-at LLONG_MAX still fails, and /proc/self/mem now gets EIO from
-mem_rw() instead of EOVERFLOW, both as the commit message describes.
+This patch documents the RK3572 UART compatible. The controller uses
+the existing snps,dw-apb-uart fallback in Devicetree.
+---
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+---
+ Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Tested-by: Ding Feng <dingf3ng@gmail.com>
+diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+index e2ca126d58ba..777abf72bcd0 100644
+--- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
++++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+@@ -79,6 +79,7 @@ properties:
+               - rockchip,rk3528-uart
+               - rockchip,rk3562-uart
+               - rockchip,rk3568-uart
++              - rockchip,rk3572-uart
+               - rockchip,rk3576-uart
+               - rockchip,rk3588-uart
+               - rockchip,rv1103b-uart
 
-Thanks,
-Ding Feng
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
+
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
+
+
