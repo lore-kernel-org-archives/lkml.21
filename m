@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298736;
-	b=Z3Wnr1I4sPU9wDl2X35ekEOQ4v9yWoAMhkHaKWKhBQAmpnCBuT84k/p3/rrmZsE3xUdp
-	 /5V4emitumHHOFO8uHq0NZJuTbyV3BgbKGBmsFKTXfwVvSZYShcgbaIySNGx7e5zyWQkP
-	 li57hJqkmZns0hlvbvTzDBmck4zp5TQ10gDGR78tkioxn/S6G3sAzUPznqnsmvJQusjA+
-	 QHw7bc1mfUdVUDvMBSph82rTadrqPfeyQCZEJkaZka+OE6Fc+AoppI45w3OV9BYersU1V
-	 zDAf3QXzsRilwx8ItRyk8Wz67cJH0hMIrwi6XU6EnD+LLcYWyjKwtyPEfR/jD0pOP1w==
+	t=1796298741;
+	b=J4Oee2TeeerZhcoNfNs5dcB11BBCIx5+BsLA0rofiF1yA3Gie5UOsDSEkuifMaSXhE1A
+	 1FH1IW6nwsxwYKQQrf8DRFLAiGYHMmXe6bhN8003mqwpScjetz4FEQ3Rbdktlx7W12bVs
+	 uzD/fc5Dsxho9Y3iijnnLBbYv3aO7thq52S3fOuXArOWS5/xqrF5Tkqm1ATh5lXdmI7nN
+	 ro/VLq03FIREBPJY/cmMubuNvGGgh8MUvRVm9DP0bw6YWzSLCDo45X6Nss3oYSxwrgSuZ
+	 lGG6jlX6BgcZKBff6BAbV6j7OCd8g1qNkBKHVeIp9db5kE/OtLAqhJfNdbQVJaocMKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i0XSPtTOw51t4BR9XV5Z5GZrL4W9WZHULTVxGWJmIoA=;
-	b=DLH6mvHvqGWOZxepKjynCiA441TWmixJss0v+OoQyvOyu5xnhCrjskZjoHIP+5+kKp0m
-	 wZ2G8cY5kL5EyBCeZ3EXccuV2Moy1w/t6nI9aLgzjrkMQFR6NnbmNrXgH7T2lQ5z4xhXd
-	 fGKoxXo6i/r3Bs+3YSM+iJffBwaAAQrqBBWMJcts4KhuCsTSQFL98o2hlnf4/aUzg7nh5
-	 NGr6kmg8waadrj55ZYYWTqapSooZUfjQ51kw687XzkjZN608M7OQdl1VWDzY0yMU+bhAE
-	 tGph6Z7Tc1ftegnBtzz93v+6Latt9F/XrIDrrk5m3vAWTNLMiThNd8HmTxT8rmethEg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jfBX3rYlZ1IPDXtJ1NB70Zb00ZVrDsV4r12sY6UKNeo=;
+	b=LyRgWcRSqdVr2WBKzSSGNcIBLH/ywDaOALVUSTFRJ840iKYKXcf7sgvGuhOyCL2bQszr
+	 f9TEiKsN6mp7a+Qd/3eXAo8wvRQ46bevzCk1v3NwzDIqtgapUCM3CH96zBysKJJOVmJBx
+	 Izqabs51QTohP5+FNBz849iqtxT2aNvVa7BGypX7VUzLieIEjKHBroprgLmZzYZG5NY1e
+	 rQy0dQbtcvwcqDMXyn2GpbFPLhEBJ3Rqxh+1Az9Dgkt4ZIlWe3R9Pnd0xWdAiec1L4rK7
+	 vlaUMH6jghk5ok6TkSri+RBpYqFNsMXNHyN7JUborRS15Ej2o+tDTZZ4uFFRnfVKnlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=At838JYg;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x43kbllY;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC756606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC756606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69A4606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:52:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E69A4606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=At838JYg
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so9011228a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:52:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x43kbllY
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b439e37813so7831848a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:52:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796298735; x=1796903535; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i0XSPtTOw51t4BR9XV5Z5GZrL4W9WZHULTVxGWJmIoA=;
-        b=At838JYgfP1f8ppzi8B5iW7kkX28o1s5Bu9PBDb3E01wTaZwOOE0bagJBoecf9DljB
-         0njw/jacXSRT3InAmtobCyGrUCN5A3J3mela93AUdxdrG9qAo3vLsIvi+fuDhNqWbAG4
-         RvQY2054gS7UIAggmu3/f1/zvdfVtpC/pzyPQ0YObhbXTqPNUelug32NFedFsSktphsK
-         ny9lIdp0WZBEkJyrzZ0EkIMEQJHfaAsCVIjCJSI7q0/2SMkyHqpSdnTasi/B1QSytZSG
-         LeVXHRzxOuzavZgUCgkIR+EhauE1oPGVyUv8KAPhSFoVPBPcIsaC2mvzF06/POYjpO8+
-         J4dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298735; x=1796903535;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796298740; x=1796903540; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i0XSPtTOw51t4BR9XV5Z5GZrL4W9WZHULTVxGWJmIoA=;
-        b=BPh41I5+b93Ftx0VBJxWZiS0pcGjGlTmBJHn6aNfTFMOv0kLDQFxEd/ZGo35LO+ObI
-         m5NSgAGNiHv7n/32l10jbfGdXJQYH4Jq/CJ8/kzAfzTPh94wxrHfqDLvo7UiNJMC87CK
-         P3DtLeVYks21thE/IHWDjH12lXBlYgv1ISwKcDptBZIJRY33JkX1GYkh+VeMOfnqxw86
-         NzYDyLb8zXmTI/JswvPCfOBoVaRRzIUUB3CjgGwQftUUfPFfUFRFaqNe2K0ElASOFuUX
-         20v0hkLX/KAKhIYhfEXnLehVpnT61hm060a2o8RrMMQ45D3gAjddVrgVDtMWVqijlIrC
-         lUOA==
-X-Forwarded-Encrypted: i=1; AL+hErE/ZOjNS95TlDPnWiY5fC8EEIqiAyy7YIw2ZH+gT67BYN66lDsuifSOn2pR/ix+uBueObG0VidAWm2qIVo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uHk5I1yadmdvr0JtxqXN8VdCnGxAIIcfIH6bncunZb5b4xeRb
-	bXgBvY50aNv30BuF+Kf5/CYCPG7kg/tOuuRBWZRF+bc1tX5gww9ASEJY
-X-Gm-Gg: AZFdTZf15AiTWvaE7pKrLVQLHgj7Vp5v1kOmKfOJxUQByiqZEjGObs2bHjpHwP8/lmx
-	nBn3z4zWWfHjjK5JVPfKV3cr1H/WFxqKzIGECRPijNmiqhqMmGE5aaDTSuMmU95nbkCpK86f3W2
-	7hllzki7TTkWEa7uSMhcEUZ1iJ5RJk7cFBGM6Y5zuCwLUw3aSScvWV2mchmALNVMyi1vjyFAwpD
-	OSb1MI3QEICqcNlLED4NE8W1aVZEXxv3xwLdOkwepQQOjqA0xaf+QxWQXmNzUxAO6ObZ6pJ25b5
-	TFnZs27/T8mpgsAX38K1aDX+Mya44Cd9DURCWfv8ICXR3piVrXPmtH2VXm3pX+yaDsafPkHGL4m
-	BL5TkN64WASXwnA15GjDwPW8IDn78GccRpMF243JzeuHO1zPCjBWlLRIz4A2ll38/cYe9ngKVej
-	K6Ci3Y1vxYyHvYDs5Ru6rVzCQkEdXm+70sIXNCByuAay8lj7ch0YyIEB1aBSOtQFZh3hC0ZUZgD
-	Vwrs71FU67avd3DkmW5J4u9ScY3j5OYHmtFCbjTxVNEJ2KC9T4K5F3hFiTAT09MkK+uFxZ0cHCp
-	H3MywR/6Xo3ZBqgircoIfyF0y792Z9y8Acqf4/P2NWg8Fm0u9qML74lXRaIT
-X-Received: by 2002:a17:90b:4a88:b0:3b5:29e:11ac with SMTP id 98e67ed59e1d1-3b5029e1483mr27613271a91.37.1796298734803;
-        Thu, 03 Dec 2026 03:52:14 -0800 (PST)
+        bh=jfBX3rYlZ1IPDXtJ1NB70Zb00ZVrDsV4r12sY6UKNeo=;
+        b=x43kbllYDea4AAtHykoPX7AyysyCyVwQsmGZXXrNKpKDqRMkFgtAbYoWxu5ESck6ep
+         PYatXoHj3RXsoKoTJkK6MKTXpNy3/8S6i+pE5iydCy7fVDL/ncmxP/XGKaoQ3y7D1coR
+         2zlNj/M+RIkN8hjbcirpC2EHqZtSh45lopfubqt9wDgFgEljkx7tPRJxayqy2uiB+FUm
+         I2q601OGux/mBEOy/NYG/BgW+BzsZtGVckrLinYoNb7JbdunuBE+JxnWrD5fPTYQBKVR
+         8ygIFE7nqqbg8XgzFZgVuwJRkbXwAWNhGJnV3DIso70EIc6KSYPGGkJt3xEMB/gERbUl
+         TbxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796298740; x=1796903540;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jfBX3rYlZ1IPDXtJ1NB70Zb00ZVrDsV4r12sY6UKNeo=;
+        b=joEWPpyyd+WgfXsVXDIr6vvYxr5XiouCpbJ6USuP3JSbahBeApk6FrJCxPhVC88cnF
+         lHdsbPEhI5DOIzh5jfuoW1b7/LBYJOJkbiv72FTb9rRCS5Z5kgWgp+pgzF9yg8imJpy5
+         jlCaadDoW4GaoyI9KN5E/8drMrcSN+oGnsNcKqRtLMYA8AJX08nf13NTFOumgSx40JYW
+         jP1w6i0aq0xAzl2bUNsY0hNfjZQjTO8OUdhKyowpXrjutmrLPcCbZYxuiWMTfRM91+0n
+         IQETzLWkvPOh6wL2ULB6tMO1wgHtSe6V3UDAMQiDZLIJuX3q6h69NH53Rgh9WAUKi6nk
+         CJ6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHB6nUqWYnDTP6mcEFOn+0Sm88zgm4flN4VnyWnxk5DCqyRQNn2Bh5ZBQ6ugWe0xoAdE8/TN0RXeSGyK90=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9Bhref0Vu0WKVH2jSaEfsV+CVoryVlY+tOoyyOP9LXBhyfm28
+	srvgrbDQyxcCycZt6sDjVGwekvTbmN6ad1inbPy+hu6qqPdZnHkUbtVy
+X-Gm-Gg: AZFdTZey5Kq/rkeh7WmbK/ztq9ksmL0cnBT2YSru8NmhSez9/4yFvZiBwlYMkKo7fga
+	7GGqj1aq0BO1iP0tcGnjBuKeG9axtIR26Qj+nuDENwA9+IIchRWL02mUyUhu5K6xHXCIwIxdUJW
+	yK3wg6jGyjBohx+bGonQI8B6/PCqdsQPTbD/gjhX+47jw8vFVo8m/62gkVU3tIdkJwsQRRjuXDQ
+	dA4WXfPS75LMBAZV34U8QZRaF+OQsZeSew7QJssBSPSzqeh0zUeknaZ3NiZ2tdPAMWJUKxUIWEk
+	+d5pUj8GkSiRe438qBqm3f5BOv3W5R+Q+2aQb2LofdjUvR3H8FpKeiaWj5jcnfmmrWazN9lji7v
+	ysaS8z9jAb5PIj5SrKblAPa3/wKk1hmmheh1Z2liyOHhjsENvE9ceHuHj3sjHSwP4vMAJKz9cCc
+	LTmPICA95ec/go8YcPmvd+6AzcTPoZgkgCjeMIWhveEK0m1dbMykLKGMkxvEQP2BHzqzxRpajTt
+	y2JxHTKi7gPUBQ4RmicSPDbnTyATr8bEe5tHWmE9RUuBjyWJMMlNT0gvB78tr01igm1VujAO7oI
+	HEEsm8hobLspHS01Ys4OS1v1F+EBl82piDFuayo=
+X-Received: by 2002:a17:90b:6ce:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b5cf2c0d89mr1191397a91.28.1796298740132;
+        Thu, 03 Dec 2026 03:52:20 -0800 (PST)
 Received: from localhost.localdomain ([64.118.140.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm4026470a91.9.2026.12.03.03.52.09
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm4026470a91.9.2026.12.03.03.52.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 03:52:14 -0800 (PST)
+        Thu, 03 Dec 2026 03:52:19 -0800 (PST)
 From: Ding Feng <dingf3ng@gmail.com>
 To: tytso@mit.edu,
 	adilger.kernel@dilger.ca
@@ -89,10 +90,12 @@ Cc: jack@suse.cz,
 	david@fromorbit.com,
 	linux-ext4@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] ext4: punch hole beyond i_size
-Date: Thu,  3 Dec 2026 19:51:59 +0800
-Message-ID: <20261203115201.48810-1-dingf3ng@gmail.com>
+Subject: [PATCH v2 1/2] ext4: fix the fast commit range of a punched hole
+Date: Thu,  3 Dec 2026 19:52:00 +0800
+Message-ID: <20261203115201.48810-2-dingf3ng@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261203115201.48810-1-dingf3ng@gmail.com>
+References: <20261203115201.48810-1-dingf3ng@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,44 +107,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ext4 cannot punch out blocks that FALLOC_FL_KEEP_SIZE allocated past
-EOF: ext4_punch_hole() returns early for a hole that starts at or past
-i_size, and ends any other hole at the block that holds i_size. Patch 2
-lifts that limit. Patch 1 fixes the range the punch records for fast
-commit, which wraps to 0 once a hole can run to s_maxbytes.
+ext4_fc_track_range() takes an inclusive end block: __track_range()
+records end - start + 1 blocks. ext4_punch_hole() passes end_lblk, the
+first block after the hole, so fast commit tracks one block more than
+the punch removed, and it is called even when the hole covers no whole
+block.
 
-Changes since v1 [1], from the Sashiko review [2]:
+The extra block also wraps the length: with huge_file, s_maxbytes is
+0xffffffff blocks, so a hole from block 0 to s_maxbytes records a
+length of 0, which ext4_fc_snapshot_inode_data() reads as no change to
+the file's blocks. Today the hole stops at the block that holds i_size,
+so only a file that large gets there; the next patch lets the hole run
+to s_maxbytes on any file.
 
-- New patch 1. With v1 on a fast_commit filesystem, punching
-  [0, s_maxbytes) over a 1 MiB file, then fsync and a shutdown, brought
-  the punched data back after replay (st_blocks 2048, the old bytes);
-  with v2 the blocks stay freed. The review suggested moving
-  ext4_fc_track_range() under "if (end_lblk > start_lblk)"; patch 1
-  also moves ext4_fc_track_inode() out of it, so that a hole within one
-  block still queues the inode, as the old call at the end did.
-- Patch 2: zero partial blocks only for a hole that starts below i_size,
-  so a hole that starts in the tail of the EOF block writes nothing.
-- Patch 2: Fixes: 2be4751b21ae, which added the i_size checks, instead
-  of a4bb6b64e39a.
+Track [start_lblk, end_lblk - 1], and only when blocks were removed.
+Keep queueing the inode for every punch, which the call at the end did
+for a hole within one block, by tracking the inode before the removal.
 
-Tested on v7.4-rc5, x86_64 under QEMU, ext4 with 4k blocks:
+Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+---
+ fs/ext4/inode.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- fstests -g punch: 24 run, 27 not run; generic/042 fails with and
-  without the series, nothing else fails.
-- "generic: punch a hole past EOF over preallocated blocks" (v2 sent to
-  fstests) fails without the series and passes with it; it passes on
-  XFS.
-- The fast commit crash check above passes on v7.4-rc5 and with v2.
-
-[1] https://lore.kernel.org/all/20261203091435.73786-1-dingf3ng@gmail.com/
-[2] https://lore.kernel.org/all/sashiko-outbox-247494@kernel.org/
-
-Ding Feng (2):
-  ext4: fix the fast commit range of a punched hole
-  ext4: punch hole beyond i_size
-
- fs/ext4/inode.c | 29 +++++++++++++++--------------
- 1 file changed, 15 insertions(+), 14 deletions(-)
-
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d856..26cf00ff8 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -5426,10 +5426,10 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+ 	start_lblk = EXT4_B_TO_LBLK(inode, offset);
+ 	end_lblk = end >> inode->i_blkbits;
+ 
++	ext4_fc_track_inode(handle, inode);
+ 	if (end_lblk > start_lblk) {
+ 		ext4_lblk_t hole_len = end_lblk - start_lblk;
+ 
+-		ext4_fc_track_inode(handle, inode);
+ 		ext4_check_map_extents_env(inode);
+ 		down_write(&EXT4_I(inode)->i_data_sem);
+ 		ext4_discard_preallocations(inode);
+@@ -5450,8 +5450,8 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+ 		ext4_es_insert_extent(inode, start_lblk, hole_len, ~0,
+ 				      EXTENT_STATUS_HOLE, 0);
+ 		up_write(&EXT4_I(inode)->i_data_sem);
++		ext4_fc_track_range(handle, inode, start_lblk, end_lblk - 1);
+ 	}
+-	ext4_fc_track_range(handle, inode, start_lblk, end_lblk);
+ 
+ 	ret = ext4_mark_inode_dirty(handle, inode);
+ 	if (unlikely(ret))
 -- 
 2.39.5
+
