@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329697;
-	b=mbW5Wpwld1kuF3qtNBjZsVEx9GcEeH6Kq2ugscs3ICQKsWhwDDzDB+YSu2n0yVEkH7lq
-	 zFoTpsmo5tnOtDD6ohlvbr3BdW4Hi8GeCusrtAK0Rqh4i1DSPCJM5qjd/hSZiJSUwvUNp
-	 jWZ/udWGtOkn3xe9LgE/DGyOHHfaCIt+HmGKZxbJEFCUsCmdqNfinrU/ArVGisydplI7F
-	 tHkbL04cKjhA82PU+/3GzJRBEHMTBGzCmVCGRZdRhc8/a4EMA9AWknqIAI6Q4ELzmRQfU
-	 jho3kuuWEQoK+nSYwaWb0FXBKQWwtD1ZsXLwr4tdUoo/VLMoTEThM/O5SBq6fu7n8Hw==
+	t=1796329825;
+	b=2hNNxRabFH4M9xW/yNxLatPrfog6tFxwX4kkXjNy7hSQI4lvNzHbnCdUeYjPJWJEXV6o
+	 yQA2Ih4Hl1uYGMs3BmHycgvynCqlhyyqhCrpcTphkM79bCaFGH8z1ey2Mkgh6RQqpsiM/
+	 LwS4k4NNTsgbp95nwcUh1oVw5dzMjKDS0lwVuOIHnS8AW+ahpNGNzsA6Im3OpmTo9tvat
+	 0+NQrCSulagUMGubqqIXbf2BaeWDPGJk+4Z52aJoBULv4oVfA/4cDQp4LULrzwOOlJEyC
+	 8OZUg6FPNZCyWDTkh9axBHzJ23QkRH29Yz19fbl0o9hAdZw87prFD9jHUt07ZwwS+Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329697;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JcPeSRTdB3S7WaPD4s89+FaZpbt/VIo0vMzyPPJ0QVM=;
-	b=QCzJkZMYopSwVdtKvVYJFMhrbYG0mQuiEDNFOTMCw6PhheBd8/vrha3z9fddZzlcFqCv
-	 nVeVAxF4+8x3b05pY5+k4dOnCZIRYzfGAvQ+UzZnp3O+KDiIXwg9JPPcOTX2XHAtH+IXF
-	 DI4Ti++y8KSHmCdxSvDh4zZ0htq0MpzEEKqXXvu5NXxTaloc804peNJIVFknmRqtiL9OK
-	 v4nIXKxHl5bWeA1NZRQFauADYmfzcvQs1XwwzwPYY6D6x+xjgvE3mg1q1do5t8kIWhH43
-	 7wQiXyUgJdqtY69RUZZ4rR3nsWjzLPuFLDSlVljuRSyDhASmHgLwdFg4RUmFKTD+NUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xqTB0M/G39OIdAfBLl7b1zGbzZJVZvIkAGk1iuObxPw=;
+	b=AFh2aa/FO26gLCIKXyUwpfNRZDJPPjl9DUI+Um7P2tTnX3+s0KPqNbk5pqBLZruglNYU
+	 2JvY9WDZVg39XJu+fqonNOi1gicU9b7XnarzGvMmR5lktRw7ONkC3Lp2V6KqVPXjHO3ah
+	 PizMk8uCmRjChKn6JS4AELwk+49PHmBYf6tvWd0XOLMetk7RtgMVmkZ8cB2JKMD0YXpFf
+	 wH/lNSHv5gjpun+t+xEl/vsmshnVwrimH0GXwU7cPBPWlL5ObmUNWlaGbIaA6EGv8AZdu
+	 UIqc0jqmA18zS3b+epT2LvsGYcKmGCEPyHbqZDjPVtooUqQsWLBhWguUW81+zqK8Jqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knQj3SkU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b="VDlRo/2u";
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9455606A322;
-	Thu,  3 Dec 2026 20:28:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF5C606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF5C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knQj3SkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0581F000C2;
-	Thu,  3 Dec 2026 20:28:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329697;
-	bh=JcPeSRTdB3S7WaPD4s89+FaZpbt/VIo0vMzyPPJ0QVM=;
-	h=From:To:Cc:Subject:Date;
-	b=knQj3SkUcO7+mpx5tlOAi+JbE4N5wz32nPMQhE+7xapT6sQWNStfwA5kYPOXQhfMG
-	 aFWHJp5O+cO9HIILNSGuO/yFjkU4xrlnb0b5MOA0Ee7LK1FQZlYApdijxcxt76FuLz
-	 jKM+Cvis8qQXLysPPsLHWeLLX4CdPLVWaK+qQ+rIzhhN6FIuCCtCsFTA1jO6ew70a+
-	 I9FvnwIuPwXIxztVOdpQvmhlaIRP7lY22G85JgoTtpxxhFEAjmPiFlFsm7i5ENFVD5
-	 NFRhLMEBKoRZ51I2DhRVokC1wS5rdcj7qvoyiMhyk+u0iTxZbryssVp5oK37VFM+W4
-	 zz2tt7Pch4FbA==
-From: Chris Mason <mason@kernel.org>
-To: tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com,
-	sched-ext@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	mason@kernel.org
-Subject: [PATCH sched_ext/for-7.4-fixes] sched_ext: Don't skip NONE tasks in sched_ext_dead()
-Date: Thu,  3 Dec 2026 15:28:15 -0500
-Message-ID: <20261203202815.32456-1-mason@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=VDlRo/2u
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51d158acc6so56925866b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:30:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796329823; x=1796934623; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xqTB0M/G39OIdAfBLl7b1zGbzZJVZvIkAGk1iuObxPw=;
+        b=VDlRo/2urFv9dWPpfs6+yX5U1Q9fUB8n3w36dxrDGqv91cUnx7I2TP29mhUHBy1uxV
+         1XiUL8ZiODnsAe2TLGP10DiPf7SrALQmWs/paFASk5Q6GTxO6XhQiLZ/7vwXPbQl37/F
+         bJCi0l83ATNHOIi9UnHmMVFr37VbQxh/rgdZw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796329823; x=1796934623;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xqTB0M/G39OIdAfBLl7b1zGbzZJVZvIkAGk1iuObxPw=;
+        b=tGy/m8Ri9wDYmlFiSHNGsWQ0MHZIttsESu2YgXFdsW/gdGh2y1HTDQvEfy3eIeLr8A
+         9E+GueZHPzIasM7MIFnZVHIm2L3jrjV8BJlqrITVX1Qu9wkX7p6GY+rNc7BGmzbaomQC
+         8s40oh82jeeAtKX78S4PFsCS4Po1/utvwEBM8kqvegSfV+ScB7Rp+U4V4/raz6fm6XHf
+         2idM2FhF2sFOquoGrw/b1jYeQ4EDjLK5QP+Wp2DYNi7ae6cYoxmiX/MScvvs3iYXL6Zb
+         mU3hlnHzpyRkDA1dfX0hDBVYux6Al3cLfLjrVSqaepbsbg2E1U/F6vPUIbD1XTJWckzd
+         eI5Q==
+X-Forwarded-Encrypted: i=1; AL+hErExvzvqkWqyIVzSy7yOyKZpNiiX8EcyPZ6bUJac52w7mGXblejcvdeYsQk4F8zf4UIdHPS2e1qo1Mo1QA0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z89Lar/Ig8NMAg/t5D6SdIqjcQ6DG19VXVv2scqY1U8ClqlaK8r
+	mSoYzdT9Lf7WZCrdLoRRT1QP9lY/imjTdH2jrxboObFWtKzY/p045FHl82T+QbspeAz8SI6Rhwm
+	2/fV4TYo=
+X-Gm-Gg: AZFdTZca41o6TM+mwuMMMQLIU2RnVTJ+Lv62JZPLcCcyYs1mxuQJ/zCjwKKYivHlEan
+	Pn2yjnnEnm4OShY4IrVkNZsFjFi/S0VFLIZMA3zHQhrjxvKSkfYAmtoZhoeCnQNIUEAfqBNQl23
+	whkT31GvKM4bBFfHGS7Hsy7yKkm/fyFXhv8Hh4JewekPFdqseeSGSWOEzXQ35jnNjFVM7OXIO4a
+	dVXQ0rJ2LwirQfxMAOdFI4ZuH3mBQivMx5+MLaYibu0kIBBnEhN9cyiQT5gAa2AeevfrADKzmzH
+	+KJA5ApA9RvBPPh5fyYxn5YR+BMtStk/hmg1meHOHx55wYJic0E5grdIPxp/jO18zunrcABAG4Q
+	+0rk22x8nSOnPboE+AA8jEhKbA4rt+lOmEE06WPDdCQrVLCggLX8HW5UZb4pDVx15hE0XirgNP8
+	TyJVIdrGC7W10wR3OapEkQZnpgy7TCLI/cLzMNbElwYK7IstTIF6irLECRxSEf1z97NaxYltrkd
+	2q0MZOkBKjaHJ/VNxJSnClkEqr8Wi0bciubl24KtZc8N7LEAq19k3VHFgdcnzCawXO8gJEtS0YL
+	ywoDuAcFXHBWdrLkeEcKKyKrbf0xoB99B5+Hs/JXT+V9BNHaWG8XAK9MuDq0VHnp2uA1IbKXSVe
+	1Fg==
+X-Received: by 2002:a17:907:a892:b0:c51:5589:355f with SMTP id a640c23a62f3a-c515589b2e2mr3839419766b.5.1796329822894;
+        Thu, 03 Dec 2026 12:30:22 -0800 (PST)
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com. [209.85.218.48])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380acfsm21579466b.27.2026.12.03.12.30.22
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 12:30:22 -0800 (PST)
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51d158acc6so56922566b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:30:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFwd6/jj43NmB4TYqbYfDF+EKWTnB3GmCsG1uUdMUkd/gdv6ZduSSmBb+yutMEfm1RoW0OgR6w38Tvktks=@vger.kernel.org
+X-Received: by 2002:a17:907:3ea7:b0:c52:4e14:8b56 with SMTP id
+ a640c23a62f3a-c524e148cdemr246181666b.36.1796329822086; Thu, 03 Dec 2026
+ 12:30:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,93 +95,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203192223.1259240-1-mic@digikod.net>
+In-Reply-To: <20261203192223.1259240-1-mic@digikod.net>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Thu, 3 Dec 2026 12:30:05 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
+X-Gm-Features: Aa3M54rLUJqBCMvgt4eUypQ2VyQQkqnG8LIm5SzeVSrOUmWWxfuqO62H4K7oxso
+Message-ID: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
+Subject: Re: [GIT PULL] Landlock fixes for v7.4-rc6
+To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
+Cc: Christian Brauner <brauner@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-sched_ext_dead() leaves p->scx.sched set if the task was punted by
-scx_fail_parent(), which leads to a use-after-free of the parent sched.
+On Thu, 3 Dec 2026 at 11:22, Micka=C3=ABl Sala=C3=BCn <mic@digikod.net> wro=
+te:
+>
+> Please pull these changes for v7.4-rc6 .
 
-Tasks hold no reference on their sched, so p->scx.sched has to be
-cleared before the sched is freed. sched_ext_dead() doesn't do that
-for a task at SCX_TASK_NONE, and scx_punt_task() leaves a live task at
-NONE with p->scx.sched set:
+No.
 
-    scx_sub_disable(sub)
-      __scx_init_task(parent) fails
-      scx_fail_parent()
-        scx_punt_task(parent, p)      NONE, p->scx.sched = parent
-    sched_ext_dead(p)
-      list_del_init()                 p is off scx_tasks
-      state is NONE                   p->scx.sched stays
-    scx_root_disable(parent)
-      scx_task_iter_next_locked()     doesn't visit p
-    scx_sched_free_rcu_work()
-      kfree(parent)
-    scx_bpf_select_cpu_and(p)         a new root has a sub-sched
-      scx_error(p->scx.sched)
+I'm not taking some random new core signal flag like this for some
+random security module. That's against the whole point of having a
+security layer.
 
-The fix used here is to drop the skip, so that every dead task is taken
-off its sched and marked SCX_TASK_DEAD.
+What makes landlock so special here, and why would it need special
+flags in the signal structure?
 
-Fixes: 337ec00b1d9c ("sched_ext: Implement cgroup sub-sched enabling and disabling")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of v7.4-rc5.
+And I see another pointless "Link:" that points to the same
+information that is in the commit message, but none of the discussion
+that resulted in reviews etc. This is garbage, and I need explanations
+for why some security module is so special that it wants to modify the
+signal flags.
 
-It makes every exiting task take its rq lock in sched_ext_dead(), even
-without a BPF scheduler loaded.  I haven't benchmarked that.
-
- kernel/sched/ext/ext.c | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index efa1d01d03afa..fd3d3d49be145 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -4973,6 +4973,9 @@ static bool task_dead_and_done(struct task_struct *p)
- 
- void sched_ext_dead(struct task_struct *p)
- {
-+	struct rq_flags rf;
-+	struct rq *rq;
-+
- 	/*
- 	 * By the time control reaches here, @p has %TASK_DEAD set, switched out
- 	 * for the last time and then dropped the rq lock - task_dead_and_done()
-@@ -4992,24 +4995,19 @@ void sched_ext_dead(struct task_struct *p)
- 	 * ENABLED transitions can't race us. Disable ops for @p.
- 	 *
- 	 * %SCX_TASK_DEAD synchronizes against cgroup task iteration - see
--	 * scx_task_iter_next_locked(). NONE tasks need no marking: cgroup
--	 * iteration is only used from sub-sched paths, which require root
--	 * enabled. Root enable transitions every live task to at least READY.
-+	 * scx_task_iter_next_locked(). NONE tasks go through this too: the
-+	 * sub-sched paths change the state under @p's rq lock, and
-+	 * scx_punt_task() leaves a live task at NONE with its sched set.
- 	 *
- 	 * %INIT_BEGIN means ops.init_task() is running for @p. Don't call
- 	 * into ops; transition to %DEAD so the post-init recheck unwinds
- 	 * via scx_sub_init_cancel_task().
- 	 */
--	if (scx_get_task_state(p) != SCX_TASK_NONE) {
--		struct rq_flags rf;
--		struct rq *rq;
--
--		rq = task_rq_lock(p, &rf);
--		if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
--			scx_disable_and_exit_task(scx_task_sched(p), p);
--		scx_set_task_state(p, SCX_TASK_DEAD);
--		task_rq_unlock(rq, p, &rf);
--	}
-+	rq = task_rq_lock(p, &rf);
-+	if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
-+		scx_disable_and_exit_task(scx_task_sched(p), p);
-+	scx_set_task_state(p, SCX_TASK_DEAD);
-+	task_rq_unlock(rq, p, &rf);
- }
- 
- static void reweight_task_scx(struct rq *rq, struct task_struct *p,
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.55.0
-
+               Linus
