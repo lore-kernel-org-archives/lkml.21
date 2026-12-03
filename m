@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796286011;
-	b=ZHKFt2mf7bdVgnlKedo3OwswU11X8npkmaZnHn3HNueV4LuhDt2w5MqyIwWVQDEEPjkO
-	 8VsOK2fvpvZ6J/XCi/HFoMlqdd68a0oyPWGf0pZjUk2x/rVEW/oFbK8dSJpjo86rlRZcJ
-	 IkO4y00tnVNrXICZZiEYXIEUUNjAMGwlsdDBW0c5KiwKuhT23h4EXV5aA4dsFra36T6AA
-	 igRD4KYamj8EIGFmFU1QVFVCL98MRkjfXDW6iOXU4E35MBW27DbzCyI/m2EPqI+lSRju5
-	 Ia8IocaD379v7MURFcrv0JIIC5BFVOrMF4n3/6nb2dGi4PppeRVUF8R9l3/4p8CDonQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286011;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
-	b=BLCknIvB7arDbJkbIMKaHdLOzgLt+PQAchSGoSKkTVtVobqgnUeXgogRMZWp3xqf/z0C
-	 sS95tnJNsHNPiuNo44MNGw/nIFLp4y7JOavX7M5whFoGSlSoVV58+yVd3w2ccJptstKC2
-	 G/AUbkPoSdrcFvsLxRE2WmcgVgsSCqxctPaPiUv+DHXrZZoWMNbayjTdfQdMfWipDlOOs
-	 y6fRxBqhFDIsEbmFWE20wr0qAcNoIH/YveD87n7sB3p0ncCQ2sc442XuUsdseWEx16XJi
-	 CdV587KYJrqBF5Y1A/2Kz9VRUWFOhfwQLLutBk/akoa+YY9lzpINdcVQ6fCiWZtM7Pg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Yt/76qlg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796286066;
+	b=yDePojBspfAqipBxHKQ6UEzv9af87lbxdwL5BSuJc9OLIClwjHA2VVTxkLTjChbDPQCo
+	 /CkbheeXj2qdlbw2x/eMZOAF1bYGGucglrV1SLSd4/ZG+SrAZrBXgPmfm5AaNkK5c6LyR
+	 ij8IHNDhIC9vtAuiMDlk9FmWYiqJ9w0FuBYMDqMx9fpkTzEz/c7ct80P8xYFMCl4rFo9w
+	 qA9G3ePrUcNAb+AV7IXi2qiLrbvETXgH5L5XCHQZI3uFyZjPBO1k1WkOLhXA8buSB2zr6
+	 aGeW5ILKLfhXaedSrc2WoN39IYskmAOl0iEs8pbknf1H9oBp8cfk9lGMGSVOSMJkTFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286066;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZMn8HttTjS2h45SgK+0Hht2+1hBa6pwyOTVD/Mn+b6Y=;
+	b=EE29NqCb3tkXmlOzUefAUJxCSyNukovzwHEy4gaom668tEZFjcrgNi375RXPAvRiyyM6
+	 PH413/PoETJvz3F7BH+BOVws/Zn7p/TijWP40EEG1RBn1ej4s/uLVaerA7vnXhEVSbiL+
+	 NBWVQH3I8x0yw1laVCCvtcd0xUa6i2YDHRgnMhqdHYwXxkDDWYf5qQlwE1GoqF3lmzaeB
+	 g1FphNswOaTnMNPihK0wGA5YpdXuIFuFPrLrj0ReDx8F6Vn50Ljsj2dYQ9XWkJjnzxaXX
+	 bXi+2hwuIeXgo5SC+HQA//EeZcVa95ODI5r+m+DSjzsgsnbx6BkKEyCH6WL55RmCK3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmKTnjl3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC525606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:20:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC525606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E420606A322;
+	Thu,  3 Dec 2026 08:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yt/76qlg
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-49412eb1474so9394741f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:20:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796286009; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MUdQBykip10C495+8YKUo6PjpsEQ3FhOJ5RuTosX93bBM7LCurNEqTEz/VlwlpVeEQ
-         YzhvnJ/7eznx1+eAJBVYzaUsby4Z3IUAU/ALUJyaXgovc0mzZlgfl4oqp604JbvyoF9s
-         LG6h0KrRcpbY1S9dkDqd4Fv0F8cIXr9aRgzsXfjXfHLD8QI6yrKbeCZy7sk93v8rYyHE
-         4nK8bnyr3wZcNLcxh6hhugp2riDRNp+Eu+sgehTmwwiZsFXkun/h/b2S6lM+VrRoyP16
-         C58dfI/O6IxFyYS+kTjAPCcPn7UuYw4SJsmpNjxo05QrxxmgfIWsVSzcErPh2sAJ0RSg
-         cuQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
-        fh=ONIC2Eb7p5uvDKNSfpSPsPqdT3x8GmE8HyjPqC2Nbz8=;
-        b=H01AYgEvEp3iTLXuZqKpYAdLN7XYI7vCEeHTds5V7onjRMnKuJmSskIdKNKROkn7jl
-         kV6z+NvFfjUvax+KTDT55OmoF0rppoSNTxpGbuPR1+YiBdwRwDvd4m8MNESLauU1LoRL
-         KuIpv0M8RUy+bHQ17ddpbYjAA9iztKsc84vnfMYPeNjySb4PAInONtKqHM2dTXKSYiDE
-         mZag4dQfYs9hbDBjYDUT9bujo/AEhtyjkXC/2LKj7s47XV7A7Wxgy5wZcdJX58SSLBvw
-         4j7wfSBu1LHLp5rQw+u8q38aEkwyy5lIC0yuv6EZQW7jKnLLHbgCgFiSHF0EHw1jrmEC
-         f2qg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796286009; x=1796890809; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
-        b=Yt/76qlgCri7TzdBOt2IvEGa+zCC/fxiBNJ01WPufBFPIxkjJCLw2nbsKgQOKTkR9w
-         ZYCIQ6+r0+9r1pAmiB5MH6CXmFqL/0SlDFNgbQEJ47ELgbktD2LSFen0VP64hQpZcLNV
-         yxSpB1WOzd+2ISYdNHdiYHFgC8xtHRl9CoCWLYwHFMetLkKs+pIfhyTRuVIEWWjTO0oc
-         H/NOVQSCJms37bIUWoKjY9ZaO84TjxP1WhWOslheXRnAzUZVNe20ZajjAAxOMVg4f7dv
-         S8y+89YE9w/iPOHoiZKvjtbwfJOSBodL+z9pM29YGMpJ30f17pjwJ8gYWD1GZp01nhyo
-         5CeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796286009; x=1796890809;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vlp6p3EFkMYom0+QIPYcM92Sx/ORnQuPBv+sZRTDVls=;
-        b=iUWT1kKIUNgwPK5hywq/ZH1OJqqo140Mx95aaonyGyS73ZjhBew3zdn4Mn2dB9HBEe
-         y/RNCxhqalBMUwqEn8Kq9KLq2rZ54vcUDY2qh5CmapQhxnhhaEBW6XEnA3JEpmp/W4dj
-         xVsM61/fB5yTBk1ppRdBh2iX8VOw5dQUWRvvOlPx4wyuNTwg6ze0V8YAZFGt+5dDZKYP
-         0h4o6PKIDJdHknhhGdTSgy5KuiPgsBjsNYBDegHmosMY7HpI9D0B+5iIBo3ryryyiwBh
-         Gok+ONad93h/O3u4Y/supq2qK4ROQmcPkokc0V5Oawoun+IvQGzup+QZmnFAQ61MbvC+
-         77gg==
-X-Forwarded-Encrypted: i=1; AL+hErHfR/yP5r3Pjo+E6I7RvdSDJIdKi77KpGCN9EB4dtFUwau9gGOYKawU7N5qXG8m5QoovUsX59Jx5SMJ0qY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nAiLS1S8jqu+apRPtyNoq5t2BWPLy/cdMlO6obilfAC7lqKO/
-	KnXk/xav1eWxkVLObmSWPlr+ggUuQBbEZflWQ3j1zBLdaCxkh6g1CaqNwZjv8N2RTmEPgUg9lcl
-	NZXZkKed/wuU2li4EdzaP6wPXP85by5Vt6irJlYLn
-X-Gm-Gg: AZFdTZdIM80pFIJdFou74NjQPQPw2xcWgSZypbZy9G8o5uK/XQsCKMxfX/lEN1YtWjk
-	O3ep9hIo32FtHLwYJ55KRXtACNGEfhInzGRMA3AHd88XruEizjSHI7r0SnVGkJcgQ3simu5NgoB
-	p5as4RDEPyGrIeFrmADVNSySc7lx9i27rqcbZh2lNIzLrX//deCMPYqxgBC8dBlmXYdkPO8or7y
-	cluT7iMWbREaI8RCfmjWfRpA2/TzqaGlMbHDWpWQm+1Ip8CyBAu5cW2l00L2QPRRyapXLsXOmpg
-	JPytWa6dDeAr75U4VSuLZmUBCe5TOB/3auDHkfCONztjDkrzI0FiCw4iuNaGrluPaQQzJC7RhBA
-	jcSpfafql0686YgnQNo5BpUtEiZ8J9fiV9KqEcHDtUtMPRODS0JLerdkhu7C/ItQC8s8P4MU9cp
-	8pI0ILJxHPLezN
-X-Received: by 2002:a05:6000:470c:b0:4a6:ad0e:6cd4 with SMTP id
- ffacd0b85a97d-4abb759dd4dmr79704656f8f.48.1796286008512; Thu, 03 Dec 2026
- 00:20:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmKTnjl3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61D61F000C1;
+	Thu,  3 Dec 2026 08:21:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286065;
+	bh=ZMn8HttTjS2h45SgK+0Hht2+1hBa6pwyOTVD/Mn+b6Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DmKTnjl3aNXwXYvWs6s7sxvig1rNob9XHyq7VVt1WTScKDGLSVQKfrxMwrPu8K8Zs
+	 YxVHr3aR1lkWDXaAQSmfwFgJ0FiBykIb4akUVLoGxQYW5Yat7Wo2+mEbChsldclZHX
+	 izcvvnoZpDKbtS9Jw8nWFz/8xTqZH5oSIDCW2h5X1zo/WinnbsN7BLONR/4S/ji/Oz
+	 zLT27iUw8WUCpfrkGulKOtHDKWg+DJYhKkwmpDrw9FxlnG2BmSnVWdmVhXUQ74XOjz
+	 o3lNzXJZY5xisBAxeKRh4qiXwk2fIrLoH6SsQRpAkMvobySTUQDb8d9VzWoHPjDPVD
+	 hzpqn4b7rtpYg==
+Date: Thu, 3 Dec 2026 08:21:01 +0000
+From: Lee Jones <lee@kernel.org>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Aaron Kling <webgeek1234@gmail.com>
+Subject: Re: [PATCH v2] mfd: max77620: publish module aliases with variant
+ match data
+Message-ID: <20261203082101.GJ98551@kernel.org>
+References: <20261014032139.10971-1-hppiscas@163.com>
+ <179198324452.839288.10919510385745503720@kernel.org>
+ <20261203032653.54714-1-hppiscas@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,38 +59,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203032206.1039135-1-poilandgginchi@gmail.com>
-In-Reply-To: <20261203032206.1039135-1-poilandgginchi@gmail.com>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Thu, 3 Dec 2026 09:19:56 +0100
-X-Gm-Features: Aa3M54r6FfohZ0gZo-1d1eu9YSfZ_6Jg9qYTxCi4dZcIBvU3XUvE8cTsVw_wsmg
-Message-ID: <CAH5fLgjDuAi6-QQ9q9X20oKZdOPr_j71Ncnzpyzmk+dY2jhbxQ@mail.gmail.com>
-Subject: Re: [PATCH v4] rust_binder: unregister shrinker if binderfs
- initialization fails
-To: Poil Zero <poilandgginchi@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Carlos Llamas <cmllamas@google.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203032653.54714-1-hppiscas@163.com>
 
-On Thu, Dec 3, 2026 at 4:23=E2=80=AFAM Poil Zero <poilandgginchi@gmail.com>=
- wrote:
->
-> BinderModule::init() registers the Binder shrinker before initializing
-> binderfs. If init_rust_binderfs() fails, the driver returns an error
-> but leaves the shrinker registered and its list_lru allocated.
->
-> Unregister the shrinker on this error path before destroying its
-> list_lru so that active reclaim callbacks finish before teardown.
-> Return the original binderfs error.
->
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
+On Thu, 03 Dec 2026, Pengpeng Hou wrote:
 
-I think it'd make sense to also update the safety comment on the
-shrinker's new() method to say that the shrinker must not have been
-unregistered. Or just make unregister() unsafe.
+> Hi Lee,
+> 
+> You're right: the array only provided addresses for enum values. It
+> isn't needed to describe the variants. MAX77620 is currently zero,
+> so treating a NULL match-data pointer as an unknown chip would also
+> reject MAX77620 if the IDs were cast directly. For a revision I'd
+> reserve zero for no match after checking users of the enum, and use
+> the same nonzero IDs for the OF and I2C entries.
+> 
+> I'd use .name and .driver_data in the I2C table and capitalize
+> "Publish" in the subject. On the registration point, MFD_MAX77620
+> is tristate, but builtin_i2c_driver() doesn't supply an unregister
+> exit path. Publishing an alias is about loading the driver; it
+> doesn't make removal safe. I wouldn't switch registration macros
+> as part of this change.
 
-Alice
+Can you please quote your replies.  Reading through them without context
+is near impossible.  By all means snip the parts that aren't relevant,
+but please don't snip everything.  Thanks.
+
+-- 
+Lee Jones
