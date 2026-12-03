@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277569;
-	b=YUmcXkIN45fo+Ffff821ev00hOhvwC1Dmqha6dWTnQ/m9YvVVqALBnFjaBIoybcFDu1G
-	 OCbg6Au74AcLknw1FJ1ka3xf0BbwdzoqnLKxeCm+2AzINEGdajaXukiii/u3AknWxxQQv
-	 SqJPxqwBML1xXgHijigo6TAbLCNoG9qnq4KHF3F7C706ljkooVtMkQu7UXt9/mOwKrikz
-	 TNbRO2Iwe8Oo+5U3oMGtt4qNO02zxxLfgpTuBdBKug71nsehp+NeQU1EUktzKNlvyQ5dJ
-	 2ziMMr1vBbw0SlMZyrqns1zCu64FXe/6J+ootc/RYbTypUr93lcLc+wwqZ+qrFRvmbA==
+	t=1796277855;
+	b=fYvfFuYME4xG1+tBkAETeAt0SUEH1XWeI1X0oiIpH1X8UbsCZw0n2ZT3cmBDC7x40sha
+	 m7NkFsCFuG+ooikGBCcFSktehnZq41DHzx7gTWT4N9XxjQrlIIKUpI7FNDoYYmoU/2vG+
+	 u0ombByc+bqvhVg6qrk7FDOhkjuqBsCB0W8w/4z5dx5s8a9y4otDCMHhBHjRaeJ1wWZgP
+	 okVSy0Yi+Ikn403ux6HAo0YdendUyKGEVaYgioKrIcqddPHRqpkL2zsq/lLZs2ATtiJqs
+	 010EdpHnOUf8iZCedWsXo/1lHukzGKO1rXcDHDyGV903xVDRxZ/meEgPI3TBe/RUexA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277569;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=QjV3+woRejZ1Ue3nlmWtTaHcjULPFPcJJfpajt/ELDDI8CeM2yZwUxgkyRkb2IQFsYPB
-	 zAgQt+TAg0iSGED6+xmW7IZG+S2YIVJ7otOwNCc7ybvHZ3pqWL1Wvv+Yb4ztg1L1lKGSe
-	 F1+cJvXhBv/FgZ9QDYHe/63eFWQvL4La+DwGCUgcsztwE+/++Hdm+duFta8pPZmhVTRNo
-	 ZPGtptqjv94N8CFbeShpBKnBF5OsQlyuMh2ZJ8rgIp05dORLegBYHn/bSEq1qBStu/nIO
-	 9jiAh92FWCPcPRHEckBjou4+/xUFShWvMwL1YRhcmFsdsmkFc2hLZp8y7l8/4iB97DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277855;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=wmqcCvLE0ImozxsR5FibttYYj/J62I/57LJsVq2W1kw=;
+	b=LUEFRTY4e7nX4Jy44Hamet+guPXwnAXyrjKkwVGJ7yCLZb8KPPmEfr84DWWaIXXqnbN3
+	 MrAqvxH3MV0cdY29gwG+ahXuwHC2thYBfXwSo3r1m/Hp0YURmnrI5BW0Mlyiv23kav4W4
+	 pNLIyuOlXkmi8Gfj8tQ87NwC359X3jOfd9zbFGlnS2LJF4FvMtBm2rihlwwmuf4Ld+/ao
+	 +26nMwfcgcaIL41w2NuH6lU8bYNerBIvm/zKCW0liC8Z+/q70Dhxl2izbZoT3ieS5cN6g
+	 WVEhch+gW2NAQVTRPY3S8vevG+Xmj50LXQISjB4JXibmmZGzK/tPDFhOmQcO5mJmwMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6XUPRFj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qi18SQhZ;
+	arc=none smtp.remote-ip=95.215.58.117
+Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC1F606A322;
-	Thu,  3 Dec 2026 05:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B469A606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:04:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B469A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6XUPRFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD691F000C1;
-	Thu,  3 Dec 2026 05:59:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796277568;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U6XUPRFjFS7z1mb+z0e6elOzboCgE6AmwG3XnJPpm/SbFrS4Fa+voQDqoekYiPce1
-	 0EzbFjYjIXF5FHDWYa3mK1yzqQWnErNMJTKjcSMo0vXR6P0Y6iKo0xBSiL61IKDy+M
-	 smHLywNeel9Uuf6q2lpdIbWs3ZNTgeDmi2XByj7b57QEMUcx8ZPoPWtbQn+tOiBgKh
-	 dGvLUStKID8iPLRGX9odjFzCMhO1swufMJO7C9xrqfjCtDCKzka/ZyR9r4Gud7VM7R
-	 AJjxkfwAnDvX3HQ9okPfeQM5c1YN5P03kbjREtDGEdHTF5rnUv2TwqtBX3WAYmty4H
-	 bMg2Ky9+baPTw==
-From: netdev-bot+sinfo@kernel.org
-To: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Alexandra Winter <wintera@linux.ibm.com>,
- Dust Li <dust.li@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>,
- "David S. Miller" <davem@davemloft.net>,
- "D. Wythe" <alibuda@linux.alibaba.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Mahanta Jambigi <mjambigi@linux.ibm.com>,
- linux-rdma@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
- Hidayath Khan <hidayath@linux.ibm.com>, Julian Ruess <julianr@linux.ibm.com>,
- linux-s390@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
- netdev@vger.kernel.org, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v4] dibs: loopback: reset the client id when the owner
- unregisters a DMB
-Date: Thu, 03 Dec 2026 05:59:26 +0000
-Message-ID: <179627756675.3305.9685694831542580311@kernel.org>
-In-Reply-To: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
-References: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qi18SQhZ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4yZWwiFx28vCdWLYHyUpbnXNNTFNAaA9uwVbv+Ei4BI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796277852; v=1; x=1796882652;
+ b=Qi18SQhZRds46PFug2wLPxr7GUBST+RJSu5m9T9HFRNc1xpxJaDCbsE3ZTI4uQytFYSmQe4K
+ vHs/3KVKaH83CNf7uZxhXIRtSIK002LPIMAYhduIBq6EV2McRvYV5tFIxG288avCfY+runZHMfW
+ ehfq6coFaxUjSpvHvS5I2OcE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id d3bdb7bbcf5ba506;
+	Thu, 03 Dec 2026 06:04:12 +0000
+X-Mizu-Trace-ID: d3bdb7bbcf5ba506
+X-Migadu-Flow: FLOW_OUT
+From: Hangbin Liu <hangbin.liu@linux.dev>
+Date: Thu, 03 Dec 2026 14:04:04 +0800
+Subject: [PATCH net-next v2] bonding: roll back fail_over_mac if enslave
+ fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,22 +60,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-bond_fail_over_mac-v2-1-6d6c32ca65e6@kylinos.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBREr0L+2hpaVKwr72EIactHvmJr2tpAC
+ HcXcO/yZWbeTBDQEwa4ZBN4TBTI2QXELgPTKXtHRs3CIHJx4lwcmHa2qVtFfe0S+vqlDMNSHkU
+ pSzznGpbh22NLwya9gcXILA4Rql8SPvqBJq7OtdtRiM6P23/i2+LfVeKMM2kUYsFlUfD2+hx7s
+ i7sjYVqnucvUdkqPdEAAAA=
+X-Change-ID: 20261124-bond_fail_over_mac-e7952797e80b
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.16.0
 
-Hi!
+From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+bond_enslave() can change bond->params.fail_over_mac as a side
+effect: when the first slave cannot set its own MAC address and the
+bond is in active-backup mode, fail_over_mac is forced to "active" so
+bonding never writes the slave MAC. If enslave fails later, the
+forced value stays behind, silently changing a user-configured
+option after a failed operation and affecting subsequent failover
+behaviour.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Snapshot fail_over_mac on entry and restore it on the error path.
+Annotate the stores with WRITE_ONCE() for lockless readers.
+Also add the missing WRITE_ONCE() for the existing fail_over_mac
+assignment in bond_enslave.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: 3915c1e8634a ("bonding: Add "follow" option to fail_over_mac")
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+---
+The issue is discovered when I tried to restruct bond_enslave().
+It could be reproduced via
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+bash-5.3# ip link add wg0 type wireguard
+bash-5.3# ip link add bond0 type bond mode active-backup
+bash-5.3# ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
+bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
+                "fail_over_mac": "none",
+bash-5.3# ip link set wg0 master bond0
+Error: Slave does not support XDP.
+bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
+                "fail_over_mac": "active",
+
+After the patch, the fail_over_mac will not be changed by a failed enslave.
+
+bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
+                "fail_over_mac": "none",
+---
+Changes in v2:
+- Annotate the stores with WRITE_ONCE() for lockless readers. (Willem de Bruijn)
+- Link to v1: https://patch.msgid.link/20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn
+---
+ drivers/net/bonding/bond_main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 754048ef4835..a1ee406a7d46 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1894,6 +1894,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ {
+ 	struct bonding *bond = netdev_priv(bond_dev);
+ 	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
++	int orig_fail_over_mac = bond->params.fail_over_mac;
+ 	struct slave *new_slave = NULL, *prev_slave;
+ 	struct sockaddr_storage ss;
+ 	int res = 0, i;
+@@ -2014,7 +2015,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 		if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP &&
+ 		    bond->params.fail_over_mac != BOND_FOM_ACTIVE) {
+ 			if (!bond_has_slaves(bond)) {
+-				bond->params.fail_over_mac = BOND_FOM_ACTIVE;
++				WRITE_ONCE(bond->params.fail_over_mac, BOND_FOM_ACTIVE);
+ 				slave_warn(bond_dev, slave_dev, "Setting fail_over_mac to active for active-backup mode\n");
+ 			} else {
+ 				SLAVE_NL_ERR(bond_dev, slave_dev, extack,
+@@ -2420,6 +2421,8 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	kobject_put(&new_slave->kobj);
+ 
+ err_undo_flags:
++	if (bond->params.fail_over_mac != orig_fail_over_mac)
++		WRITE_ONCE(bond->params.fail_over_mac, orig_fail_over_mac);
+ 	/* Enslave of first slave has failed and we need to fix master's mac */
+ 	if (!bond_has_slaves(bond)) {
+ 		if (ether_addr_equal_64bits(bond_dev->dev_addr,
+
+---
+base-commit: c63b67b946fcd4efb24439f70ee081dfa485dc40
+change-id: 20261124-bond_fail_over_mac-e7952797e80b
+
+Best regards,
+--  
+Hangbin Liu <liuhangbin@kylinos.cn>
+
