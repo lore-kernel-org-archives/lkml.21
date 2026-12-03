@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319995;
-	b=ookOSJNoQfVMY+VbGmckG8t9BRODitT+/sjsSwUIeO2V5zKwXmqN+m3AreJ2BbkuR8zg
-	 q1iR2XBfiWjmG+WhaU7KgiwxrMDBqxv3ure6TglR00DI7I91eppBmJTYaQObQ1aCwFQ1M
-	 Oe0Ncp/QHwJK19JN2G/zAlu8wQf6r/LHsjQ5arKgYn5xQT6JDksM9ZtUM8PJrWUQshMT1
-	 YYBmj6wO9IGmgviuJAPZ2GUhhPXHBUKpyGJzuXrv/MwHDEqQfp676Y561nH8EitXEi/UT
-	 QMSW64b4wlePipA9ir44XBatSxOBZySt9HJ8HZ4tWQJFEeiATcFrOc/JeAHviFNF2OA==
+	t=1796319998;
+	b=odQUo98AgKtNKHfNq2VxsUg8srCiSmDAii4XqqgDp52nhcbAlUuUsmkzBSGY3MTP2KfJ
+	 JQqryp2L4c5v2emFi9HSOysEGhggsdUpnKCgTOMh0qwDY15qIcG8GN0OeTl2fMKes95qn
+	 RQAMewrXxa16atUEfk84QsdgIgIhyE6CgZF1PBufa1jzfmm1cfmvNhM0Xal+07+0ds8kx
+	 DXzZr+XZO438CohRmEd5ZRKUT6ugVV9WnWrax9UC8uRfE93PXrufiJ0sSSAPBd3QeayTH
+	 DiqpQZG+By5O1WqXJt45KkSaZZTvc9GTpGitNpR/7H9wdl/hBjGx0pbrKmzLwxUba+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319998;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8I7W01X0AE6ahyx4llSbQHBtu40349GoqZVzAJAEzJw=;
-	b=dtdpOV3sudEuCd00RwcH156PvwwpH6ZD7IMgImEnnfAv+TATvH3B4uP/vscW8XJgstnn
-	 N1npwLE/KrJ/e0d3J6HFDLJ0ZjNGuPN2ZrPLQ/jtl8Pnpjetm4C+g3IEdEZXjhJ/V5TYA
-	 fuN+N4pjytKhv64IjZDRxPgCrWqNw1euw2xKUQub2p5VpKfu1c6R0BSmrw5EVg/efDr6i
-	 3O3KmD2JMyilY5dyLc6JfbnhVKFz/91jxGb+MAXnlR3DwtC/jv2bIvX56Q+gI+wRSgRcO
-	 GuMrmtD//phcz4D/QaPub8E/cSUxEgasRv057YFfH0xJhvY3BQrcsLByuR4O5fKWVkw==
+	bh=f1SF2yvqRwAdRRkxh2r6Z2FGaS1Fc0AzCSCd+rLMPk4=;
+	b=ikiDaa+RAcRfzl53DtBw6cBIdBjIdVyY4Q5laqt4VkmUink28R1oUunDCtUrT5jQVp7g
+	 pcXXPBRY8XRVlByAzVMZEyKGu0Ii84U23GhEjfE7nWq//9WA+u7ApoyttyMIqS6bRHvLs
+	 y9ivZYAlbuQMf+HS8xBKVp1WPUCtmCHPSqNksu6rcs1LBaQnZdn0PsfvtiE2L6vdLRrJZ
+	 wFP3SkwD7uTQ1mz9vz1C7W8wQ1g6n6Jn1omiggOLrmsZShOmulXMgZmOqmnNcSKoKPvPM
+	 DVvsIRLUNv3YU/pWbWufMK8BCVzkVFy12Wz92JvNxjoqyafNDIGQoq+swZGzR/5esug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W73tAmOz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3ulT2w8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE75606A32F;
-	Thu,  3 Dec 2026 17:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75A7606A683;
+	Thu,  3 Dec 2026 17:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W73tAmOz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E1D1F00893;
-	Thu,  3 Dec 2026 17:46:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3ulT2w8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E04A1F0092A;
+	Thu,  3 Dec 2026 17:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319995;
-	bh=8I7W01X0AE6ahyx4llSbQHBtu40349GoqZVzAJAEzJw=;
+	s=k20260515; t=1796319997;
+	bh=f1SF2yvqRwAdRRkxh2r6Z2FGaS1Fc0AzCSCd+rLMPk4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W73tAmOzfUfhPewMaDb2fzmCyrRS0DjLiiQrhXbfwZfsGqHxh5CkNHkhsOIHDvGtw
-	 UfCUvxlitBg8P+2jWvF+30MHGV3ZeiJxbfpFCSOtaY14uDoILKdkMVZRb63icUK0Md
-	 Us4BjPsJRoDQmpP2WdSuUmgR7QjCQdlUaBfZdNPb71CrdEOgoTiypbjrGKo5QQLM+r
-	 Goj7zIy07neMIgxthlgWOHZonAxIHzV6FxJzhB71WH7ZWokvBmtL3qZRzWOUsMjeaa
-	 oERMOEneEdT+ndUySYakz6UPCkhCFoijxasZhdBh9jGiuQ2Cz38IJYwTpQJ6vTsZH8
-	 A0kXD3MYaDFEw==
-Subject: Re: [PATCH net-next v13 10/15] net: ethernet: oa_tc6: APIs to
- customize CONFIG0 settings
+	b=L3ulT2w8W4IjE8HN07QjOol1wEqJPGTL1qncO1WR0aJ9fcH2GD8P2Ej+JilChxeNM
+	 QgBHtezVCGfmvmIhv9Qs5hLnrgxbF329PScdxdo5aANSPQYzr+wVJYwuFE9qHE4KDv
+	 LgiYiB+CSYZejUpemD+j5idfyaRXsXEiQ4iMGmII6NryNq0AS2n+IzQBpwH9xDfk+I
+	 R3P5MuHOii+7CMPWdp/mFMRFFZ7cata6HbvwoQ84VSwtEOW+3nWkyBBd4ksxsN0KQf
+	 NeHmVgsW0ZE8siZzNc6VHVhzW8icmQu+UI4lqcG2PGLlBqGo+RYArQ4meaxiyGzUdx
+	 c1dEoUFsjt+Qg==
+Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
+ driver support for S2500
 From: netdev-bot+sashiko@kernel.org
 To: Selvamani.Rajagopal@onsemi.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -53,11 +53,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Thu, 03 Dec 2026 17:46:33 +0000
-Message-ID: <179631999370.3146.17088902225862685906@kernel.org>
-In-Reply-To: <20261202-s2500-mac-phy-support-v13-10-a2908fad2693@onsemi.com>
-References: <20261202-s2500-mac-phy-support-v13-10-a2908fad2693@onsemi.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 17:46:35 +0000
+Message-ID: <179631999583.3146.12032673410320909910@kernel.org>
+In-Reply-To: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
+References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -70,163 +70,169 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] oa_tc6_tx_credit_threshold_set()
-  (drivers/net/ethernet/oa_tc6/oa_tc6_main.c) only checks that the…
-- [Low] include/linux/oa_tc6.h adds OA_TC6_CONFIG0_TXCTHRESH_8 (2) and
-  OA_TC6_CONFIG0_TXCTHRESH_16 (3) to the OA_TC6_CONFIG0_* block.
-- [Low] oa_tc6_tx_credit_threshold_set() reads, modifies and writes back
-  CONFIG0 using two separate spi_ctrl_lock critical sections…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] A failed live MAC address change can leave unicast receive
+  permanently broken.
+- [Low] The commit message says `imply NET_SELFTESTS` was added "so that
+  users would be able to disable self-test and still compile".
 
 --
 
-net: ethernet: oa_tc6: APIs to customize CONFIG0 settings
+net: ethernet: onsemi: s2500: Add driver support for S2500
 
-This adds oa_tc6_tx_credit_threshold_set(), which lets a vendor driver
-program the TXCTHRESH field of CONFIG0. It also adds the
-OA_TC6_CONFIG_RX_CUT_THROUGH quirk flag. When the flag is set and the
-MAC-PHY reports cut-through capability, oa_tc6_init() sets RXCTE before
-the SYNC bit.
+This adds a driver for the onsemi S2500 10BASE-T1S MAC-PHY, built on the
+OPEN Alliance TC6 framework. It covers PTP, ethtool statistics and
+register dumps, and unicast and multicast address filtering. It also
+adds self-test support through net_selftest.
 
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> index e9e7b4ad3b2c1..a60bdb857fa4d 100644
-> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> diff --git a/drivers/net/ethernet/onsemi/s2500/Kconfig b/drivers/net/ethernet/onsemi/s2500/Kconfig
+> new file mode 100644
+> index 0000000000000..4bd28dc560e64
+> --- /dev/null
+> +++ b/drivers/net/ethernet/onsemi/s2500/Kconfig
+> @@ -0,0 +1,20 @@
 
 [ ... ]
 
-> @@ -1629,6 +1649,39 @@ int oa_tc6_zero_align_receive_frame_enable(struct oa_tc6 *tc6)
->  }
->  EXPORT_SYMBOL_GPL(oa_tc6_zero_align_receive_frame_enable);
->  
-> +/**
-> + * oa_tc6_tx_credit_threshold_set - function to set the minimum number of
-> + * free transmit credits needed before the MAC-PHY asserts the interrupt.
-> + * @tc6: oa_tc6 struct.
-> + * @thresh: transmit credit threshold field value, e.g.
-> + *	OA_TC6_CONFIG0_TXCTHRESH_8.
-> + *
-> + * Calling from probe is recommended to avoid concurrent CONFIG0 updates
-> + * during the read-modify-write operation.
-> + *
-> + * Return: 0 on success, -EINVAL if @thresh does not fit the TXCTHRESH
-> + * field, otherwise a negative error code from the register access.
-> + */
-> +int oa_tc6_tx_credit_threshold_set(struct oa_tc6 *tc6, u8 thresh)
-> +{
-> +	u32 regval;
-> +	int ret;
-> +
-> +	if (thresh > OA_TC6_CONFIG0_TXCTHRESH_16)
-> +		return -EINVAL;
+> +config S2500_MACPHY
+> +	tristate "S2500 support"
+> +	depends on SPI
+> +	depends on PTP_1588_CLOCK_OPTIONAL
+> +	imply NET_SELFTESTS
 
 [Severity: Low]
-This only checks that thresh fits in the 2-bit field. Should it also be
-checked against the device's transmit credit capacity?
+The commit message says:
 
-The framework already reads the initial credit count in
-oa_tc6_update_buffer_status_from_register():
+  Support self-test. Also Add imply NET_SELFTESTS in Kconfig
+  so that users would be able to disable self-test and still
+  compile.
 
-	tc6->tx_credits = FIELD_GET(OA_TC6_BUFFER_STATUS_TX_CREDITS_AVAILABLE,
-				    value);
+Is that accurate? NET_SELFTESTS in net/Kconfig has no prompt:
 
-oa_tc6_macphy_threaded_irq() stops once the cached credits reach zero.
-It then waits for the MAC-PHY interrupt, which TXCTHRESH controls, to
-start again:
+config NET_SELFTESTS
+	def_tristate PHYLIB
+	depends on PHYLIB && INET
 
-	while (tc6->int_flag ||
-	       (tc6->waiting_tx_skb && tc6->tx_credits)) {
+S2500_MACPHY selects OA_TC6, and OA_TC6 selects PHYLIB, so PHYLIB is
+always at least as high as S2500_MACPHY. For a symbol with no prompt,
+the implied value is combined with the default, and the default is
+already PHYLIB. So this line doesn't change the value of NET_SELFTESTS,
+and users can't turn self-tests off on their own.
 
-Suppose a vendor driver picked a threshold larger than its TX buffer
-depth. Could the interrupt then never fire, so TX stalls on a link with
-no RX traffic?
+Building with NET_SELFTESTS=n (for example with INET=n) works because of
+the stubs in include/net/selftests.h, not because of the imply.
 
-The only caller in the series is s2500_init(), which passes
-OA_TC6_CONFIG0_TXCTHRESH_8. Nothing suggests the S2500 has fewer than 8
-credits, so this may only matter for future users. Would it be worth
-mentioning this in the kernel-doc?
+The guard in s2500_get_sset_count() also looks unnecessary, because the
+stub net_selftest_get_count() already returns 0:
 
+	case ETH_SS_TEST:
+		if (!IS_ENABLED(CONFIG_NET_SELFTESTS))
+			return -EOPNOTSUPP;
+		return net_selftest_get_count();
+
+Could the commit message be updated to say what the imply actually does?
+
+> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_main.c b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
+> new file mode 100644
+> index 0000000000000..88e0aec94bdbe
+> --- /dev/null
+> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
+> @@ -0,0 +1,504 @@
+
+[ ... ]
+
+> +/* Writes MAC address to macphy registers */
+> +static int s2500_write_filter(struct s2500_info *priv, int slot,
+> +			      const u8 *mac)
+> +{
+> +	u8 mms = OA_TC6_MAC_MMS1;
+> +	u32 val;
+> +	int ret;
 > +
-> +	ret = oa_tc6_read_register(tc6, OA_TC6_REG_CONFIG0, &regval);
+> +	ret = oa_tc6_write_register_mms(priv->tc6, mms,
+> +					S2500_REG_MAC_ADDRMASKL(slot),
+> +					0xffffffff);
+> +	if (ret)
+> +		return ret;
+
+[ ... ]
+
+> +	val = S2500_MAC_ADDRFILT_ENABLE | get_unaligned_be16(mac);
+> +
+> +	return oa_tc6_write_register_mms(priv->tc6, mms,
+> +					 S2500_REG_MAC_ADDRFILTH(slot), val);
+> +}
+> +
+> +static int s2500_set_mac_filter(struct net_device *ndev, const u8 *mac)
+> +{
+> +	struct s2500_info *priv = netdev_priv(ndev);
+> +	int ret;
+> +
+> +	/* Disable slot 0 before programming its address. */
+> +	ret = oa_tc6_write_register_mms(priv->tc6, OA_TC6_MAC_MMS1,
+> +					S2500_REG_MAC_ADDRFILTH(0), 0);
 > +	if (ret)
 > +		return ret;
 > +
-> +	/* Set Transmit Credit Threshold */
-> +	regval &= ~OA_TC6_CONFIG0_TXCTHRESH_MASK;
-> +	regval |= FIELD_PREP(OA_TC6_CONFIG0_TXCTHRESH_MASK, thresh);
-> +
-> +	return oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, regval);
-
-[Severity: Low]
-The read and the write-back each take spi_ctrl_lock on their own, so
-this read-modify-write of CONFIG0 is not atomic.
-
-oa_tc6_set_hwtstamp_settings() also does a read-modify-write of CONFIG0.
-It runs from the threaded IRQ handler when a SIOCSHWTSTAMP request is
-pending:
-
-	ret = oa_tc6_read_registers(tc6, OA_TC6_REG_CONFIG0, regs,
-				    ARRAY_SIZE(regs));
-	...
-	ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
-
-What happens if this exported helper is called while the netdev is
-live? Could the two sequences interleave and lose either the TXCTHRESH
-update or the FTSE/FTSS timestamp bits?
-
-This can't happen in the series today. The only caller, s2500_init(),
-runs from s2500_probe() before register_netdev(), and the kernel-doc
-recommends calling from probe.
-
-That rule is only a recommendation in a public API, though. Would it
-make sense to state it as a requirement, or to serialize CONFIG0
-updates?
-
+> +	return s2500_write_filter(priv, 0, mac);
 > +}
-> +EXPORT_SYMBOL_GPL(oa_tc6_tx_credit_threshold_set);
 
 [ ... ]
 
-> diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
-> index f34ed8218a7c4..35b536741d016 100644
-> --- a/include/linux/oa_tc6.h
-> +++ b/include/linux/oa_tc6.h
+> +static int s2500_set_mac_address(struct net_device *ndev, void *p)
+> +{
+> +	struct sockaddr *addr = p;
+> +	int ret;
+> +
+> +	ret = eth_prepare_mac_addr_change(ndev, p);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = s2500_set_mac_filter(ndev, addr->sa_data);
+> +	if (ret)
+> +		return ret;
 
-[ ... ]
+[Severity: Medium]
+What happens to unicast receive if one of the writes in
+s2500_write_filter() fails here?
 
-> @@ -30,6 +31,10 @@
->  #define OA_TC6_REG_CONFIG0			0x0004
->  #define OA_TC6_CONFIG0_SYNC			BIT(15)
->  #define OA_TC6_CONFIG0_ZARFE_ENABLE		BIT(12)
-> +#define OA_TC6_CONFIG0_TXCTHRESH_MASK		GENMASK(11, 10)
-> +#define OA_TC6_CONFIG0_TXCTHRESH_8		2	/* 0b10: >=8 credits */
-> +#define OA_TC6_CONFIG0_TXCTHRESH_16		3	/* 0b11: >=16 credits */
+IFF_LIVE_ADDR_CHANGE is set, so this can run while the interface is up
+with RXEN and ADRF set. s2500_set_mac_filter() first writes
+ADDRFILTH(0) = 0. s2500_write_filter() then makes four separate control
+writes and sets S2500_MAC_ADDRFILT_ENABLE only in the last one.
 
-[Severity: Low]
-This isn't a bug, but these are unshifted field values. Every other
-OA_TC6_CONFIG0_* macro here is a BIT(n) register mask, and callers OR
-those straight into CONFIG0. For example,
-oa_tc6_zero_align_receive_frame_enable() does:
+Any of those writes can fail. Examples are -EPROTO from
+oa_tc6_check_ctrl_write_reply() when the echo does not match, or an SPI
+transfer error.
 
-	regval |= OA_TC6_CONFIG0_ZARFE_ENABLE;
+On that path s2500_set_mac_address() returns the error without
+reprogramming slot 0 with the old ndev->dev_addr. Slot 0 stays disabled
+while ADRF is still set. Wouldn't the MAC-PHY then drop every unicast
+frame for this node, while dev_addr still holds the old address?
 
-If a vendor driver did the same with OA_TC6_CONFIG0_TXCTHRESH_16, it
-would set CONFIG0[1:0], the block payload size field, instead of
-TXCTHRESH[11:10].
+Nothing else seems to reprogram slot 0 afterwards.
+s2500_set_rx_mode() only touches promiscuous mode and multicast slots
+1-3, and s2500_open() does not call s2500_init(). The problem would
+therefore survive a down/up cycle until a later MAC change succeeds or
+the driver is re-probed.
 
-Would a different name, such as OA_TC6_TXCTHRESH_8_CREDITS, or
-pre-shifted values built with FIELD_PREP_CONST() avoid this confusion?
+Would it make sense to write ndev->dev_addr back into slot 0 when this
+fails?
 
-Encodings 0 (one or more credits) and 1 (four or more credits) also
-have no named constants.
-
-> +#define OA_TC6_CONFIG0_RXCTE			BIT(8)
->  #define OA_TC6_CONFIG0_FTSE_ENABLE		BIT(7)
+> +
+> +	eth_commit_mac_addr_change(ndev, p);
+> +	return 0;
+> +}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-s2500-mac-phy-support-v13-0-a2908fad2693%40onsemi.com
