@@ -1,93 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.107
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796336009;
-	b=oWQ2LRxVk2cWk6o9YId2PID6+UDqOddIFDaR7oTJtlA8DAoO+6zUH9SmdFXpqJ+lozOF
-	 covjnmXXmEwf6bLBYlhpngqAYY1/hBLIHY9BADWBHXkcrhxCzPyGsoaysPv4LHt5PQz/x
-	 JAPzZ/t9uqPqA0Wem1f2KYvF9GQiJS2cfBrXu13askSBLRu7AGTqWTkISuyRZ5yiJsx/K
-	 P8xwCHtAX0MEfFE73InEv3sdAxx9EtS9FShdZpupexzjOVWDzGZcO3Vf0/bUfiHHdSoHN
-	 LT1ujQqwot76x5u9SEjuCBD1M1U36JzDRnGs5nI/5Nzd+wYXH3jDSxEEZlKEDwA60eQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336009;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UeMtCPaC3PLZDHiTVClzLoidIqLBYWAEHOIwEe8YrGo=;
-	b=q6BfoXycHgHGHWiKrPU+9LfoyGXKBpuePktz/ZhOHFd78iVwOhlZP3cJdep7zOsBXkYD
-	 x31G5q1V1+0Fw6gCya5p416ClZTRtwFDwwY/yxmAtXmLEpI/ZaasAWxL3g+iFhxDc439p
-	 wa+2jDkcpDqYhyUzHCxZJDzBKXuriErUZnG8m7etrUVWaTVpBT11r4YQ74Mi9jT8lrmSN
-	 OLGML73/DqGG9cEWBS0eaEwQidOzgKBX27rTmuq8K6tneASm0dwXYyauKs6ZchczMTRTD
-	 8U2ud53mYn+VSq9lJzwOSe55GjzM1aR9XpOvkj1CQnfqDWeyUnMHWD/EKFnhZexQYSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=0KxEbTyR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.107
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022107.outbound.protection.outlook.com [52.101.101.107])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796336021;
+	b=D0wtMQjm+2Ol4+CdG9gd/aCA1tgpzEGSRogxyjlV3KIOeRIagU3pxS7NsvCQN2B3ytMQ
+	 kmXVLN+y/+mA3LDv3qzQlkmzlQWEh58gMl7UGH6ORFTchiNRW+qw0JJbJswqgMyjID7FG
+	 or25URHrOUbwXe8Wr65DR92dmAKqIzWu44jcFFLBlBdubyZt/5c57tRcXjwS7mD6WULdp
+	 lO58VBEXANk26DUUWPZdgEo7wmL7T0vszvEs2okKtnJu7EGb9Js3PUAJ/0sGEtUZf8ksZ
+	 29RHWfsCHNJSYq7UZrJ3IfBhJ5HcfomMMCJ1UDvfEkR+5gNtHmTz8MTZJD8OdiJbx7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336021;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=uIJCnwqJ/gEwvY3wGNuPmAcCs++pmRJPNoP8pv37wY0=;
+	b=TS6VJVyz6Zu5TFRHeLTFjg1v4yf7Yez5H+sk1yBuAP5sDrDv3V9NeLimyOasEd9r2U0s
+	 MefofrbLQiCxqIfkUi/GJzpon6vK4AtUlolXNrY3fQrN1kv5JClUb284GFMDa0/D2xYiZ
+	 r3kC4JJIQvNNjUOPQjxOLY5YO2Q1k2xyCI5c5xUwWAsO6jRUuzR5Md0+3vVo7sqtwr0eC
+	 8f76+WXTyWvJWi9OCB4mccoqj1x9ESQpscXje5m1Eq/MG2EBQOkcurrsilxCarDmy7+dt
+	 vjaFb6RecdxYLfz174ySVB72C4IiTJ02Oezt0YywCgbITzDC2Jq1ZEJ5iYoYoMHUaoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=rjUKkQZC;
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0C4606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0C4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6659E606A322;
+	Thu,  3 Dec 2026 22:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6659E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=0KxEbTyR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MZpxh4UmgIMGMwrEaaTqqbR+MbVxfhr1n4l0S2aEnfPxglJrPuDf13hqPoluiTUEexKxi3bCTV0qhVMjQc+HdYSo6zfvnyaOPOK1dmvLZGY2TFJsXyBDxN1SPpt8/V5HSfu0uJVkCNCZSlDv95CbEO5uAphpu58dtW7Ud2WT6/xvKK5lL+636jRETd+qvPoWNijNMq/6NgGQLJPPdutvUtwEegC7mLwMHsBPSagHsw7edp9PIS/fXs9qjo+lr9Zf558xQ+AY8Hqo9Lb6mwT8QiczOrp8Vqww16cUSVOZVLvoejDq80bIXMD3bxN8UxiHneTCYpBSqHrGzfPfI2iFxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UeMtCPaC3PLZDHiTVClzLoidIqLBYWAEHOIwEe8YrGo=;
- b=lnYIxFp5b/70uQTLsbSEgV39AR1WdjvR+E7jNPCDLYt8Yg9gH//Y2pBM11FcoJq7VZQavNjj+cMoNXk9x82MtDw1g4MmEGs1zXUEw/Hgxu9UU9rztg/YoISzJPNo/ffkRdYG5f5nAluoME8szu4q6gwi3IYATtYxN2SHdjOwra/NrCM6127LfTob1s2vLurOODd2b5bwP1PViFmPPXeC0nQD7CJ+BpB89ZFn7SMttds4876XSD0xr0pPGl9jWCrS/mwpKgq3I3MF4WD5awfakDcX2QW1ncfm1/hFtvhuF4kgUtkV0sodKUgztISrpDYeL4USxNWYcQjLgLjNk9iT+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UeMtCPaC3PLZDHiTVClzLoidIqLBYWAEHOIwEe8YrGo=;
- b=0KxEbTyRRga6JEn+fS43qqdwNrXzgvBpsmdljudYDeppEJzR4LfQ0D67MJ4YAK8OZ46uEZBlFm3QgVGOHabzvUDUdSWUvdfFLa1VXLXzV+OA691mJNg7aQYK6IgHuYXjy4YlrpW5VsTGqjMCGBhigau9HuQm3tPt7IRznmT0fhI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LOYP265MB2048.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:110::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 22:13:26 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 22:13:26 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 22:13:25 +0000
-Message-Id: <DNBFYWMB2TCU.2MDDNNP54FYNW@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, <acourbot@nvidia.com>
-Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/2] gpu: nova-core: mm: document fence signalling lock
- dependencies
-From: "Gary Guo" <gary@garyguo.net>
-X-Mailer: aerc 0.22.0
-References: <20261203215019.2870117-1-dakr@kernel.org>
-In-Reply-To: <20261203215019.2870117-1-dakr@kernel.org>
-X-ClientProxiedBy: LO4P265CA0187.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:311::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=rjUKkQZC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796336021; x=1827872021;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=uIJCnwqJ/gEwvY3wGNuPmAcCs++pmRJPNoP8pv37wY0=;
+  b=rjUKkQZCGDrg666qgdNiQ7HWJZ0/cJsuuOomFEe4H3Z7eZmJFklIYmfS
+   a0D1nCIlEe50dUh8aq7j9hP+2WrQ8Mblt0JPvOzo3Fogz3JtlHR9sDhNL
+   y31Tw8+gRmgSp6EdTRU+j67/3AKvXkyX0ui6p1iCK8p8NfZ79822EL9Ig
+   XHhxbPoyGKlE4CAJr8MuUF/qSZ2OMKk4UN1q1shWkkVSCUSIQ4fxlj7jH
+   76Vr4EilhC0I7R3WjmzA3Y7r3/Aa5xNwJXLB5iqVw6Cbh6hZTUysHuee6
+   Ch/K4uiVJwXiGI+4Dc4HiyAMaWFYRCg5Z5s+FFE2luEdmYPeVbUfO4bpj
+   Q==;
+X-CSE-ConnectionGUID: XMEF+HbHQf6IR4uzkSUbyA==
+X-CSE-MsgGUID: i0ynyt+rTZWYcmEoVXF2Fg==
+X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
+   d="scan'208";a="35826080"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:13:39 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:28417]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
+ id 457a9b4a-fe30-4c44-87d5-d252ed84a890; Thu, 3 Dec 2026 22:13:38 +0000 (UTC)
+X-Farcaster-Flow-ID: 457a9b4a-fe30-4c44-87d5-d252ed84a890
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 22:13:38 +0000
+Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 22:13:35 +0000
+From: Ahmed Abdelraoof <araoof@amazon.de>
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+CC: Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
+ Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Anselm Busse
+	<abusse@amazon.com>, Ahmed Abdelraoof <araoof@amazon.com>
+Subject: [PATCH 1/4] sched/core: Decouple the core scheduling unit from cpu_smt_mask
+Date: Thu, 3 Dec 2026 22:13:04 +0000
+Message-ID: <20261203221307.86078-2-araoof@amazon.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203221307.86078-1-araoof@amazon.de>
+References: <20261203221307.86078-1-araoof@amazon.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,81 +90,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOYP265MB2048:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6bfbbee8-75c2-4618-b108-08df518aa70f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|10070799003|366016|376014|1800799024|261022075727099003|261102123227099003|261021123027099003|10067099003|261026121527099003|261021121427099003|261009223027099003|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	Pdy5z/lnzldNy4fC/I0p1qI3bavhY2ZFO24Yxgx0wiK9W5a3oJMdTpqNu6EjQg1JqAzuzuzWv/sMzsltu/0tPEHCdQd810p++/ghQz9WEmRJiotu6IfErEmtLIYalVxiup2L4zhUPl9uVmwvZ7x7u3AwprA9R11PXdDKPomfawt72EaJNHAuZwWtMjeQ3uYH3N3ucuUY76oN3OSqB43wPBWZqsaKSAe9OM+pU1amEeEm7quIO2JE3V5KRcJeSAmwOD2vvz58LvbZa6E/XYwHP1KQEQqgfJFAkpWQH5TAt1enPuPfrL0XpLPhYAYaEmKv8pkR/qxL0tOIb1/16UTCm7cpfTu+kMO2DJ1Geh1zc/u8ndC85z6c4sJ51p0nBFMrFRa2cdPYwNVSN2SC9YrdbeM/VDZb59ZxGkTXHh+OjwxPRFEvkaaqzS0Oad8e8AsnGb/kS+UN8mSWvuhkT9emuvye7n+O+QflgxroOY0et55ys1HGa4db3uMKzsXFq7BvDu53RWR1M4Th8sAM5GMZ3VpvjxbtOuv402ysw3KROTt56hBgojw84lNvtWUMQ0RQ4eQRT/7MgW2r72eHckuJQQRLSvVtc9pHa6p5hPYxqMvcUNu1VIkfv4gUNM8Y87P8
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(261022075727099003)(261102123227099003)(261021123027099003)(10067099003)(261026121527099003)(261021121427099003)(261009223027099003)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Q1o3QU5uZ2Vtakg2dWdtQ2VsWGwyYXNuektINVFKK2thVzNEUk5IYm9kUXJu?=
- =?utf-8?B?ZFJHMzhLdzRXLzQzZHJIZFB2aW9KZnJOdHJJLzlockVrdmJVRFpxWTFDS0ph?=
- =?utf-8?B?SVdpUXM5TUNMSlByeGZVbHMya3ZBb0V6S0xnaHNlYWxSMmw5c2J0NE5PVjhV?=
- =?utf-8?B?SU0rL3hqOTZGTWt4NFNXdWMrUXY1U05TT29CZzF2U2hvZU9lc1BIaXVzYldm?=
- =?utf-8?B?N2NhNHJlMENBb1BuTDNHekRRZ0Fpd0hnTTRMMEFYZk1vb2Uya2NWcEdKOEV3?=
- =?utf-8?B?S1QvSE9wWDdwMDQvNmtpeGllSWFHRkxLR3YrK1dhVFV4aitzV2dZd2hyYmVG?=
- =?utf-8?B?RVV6dWVFcGRvZkdHR1oxeHRqeC9DekNtbTZQOXlTT2ZoZG8vUE9BVjhUdG9y?=
- =?utf-8?B?QUVpdGVtMWJvTERhTElhbzB1SnpRRU94MVVFT3NaUW4wRmpxMGxQd2VvaTZ3?=
- =?utf-8?B?Z204SjFSVzA0emZVUHJQcDh4VFFaUFRZdDUrK2oyb29OZDZoQ3FZT0ZJTURL?=
- =?utf-8?B?ZXl4YW01V1pvOXN1K1RIWENoSVUwblZpem1EN0VZVG9nTE43aVY2Q1UyNG9z?=
- =?utf-8?B?MXY0cXBIQUhHa1RkK3hCK1B4c2s1L2VZS2JkZGJHVU40RmtzZnFVcktUaHNC?=
- =?utf-8?B?Nzh3SGFNdXR2YmZlQVZUbm9UbDliZm9PS001RTZlVWdWZWFCMnBZMGg2cGtO?=
- =?utf-8?B?N3g0ZHlQQTI5QnBKY3NrRUlTYml4emVhWEp0VDhROHl0YVJ5c1V4TVhyRVdT?=
- =?utf-8?B?dVFYRkk0VTU1NTd2TVlleUxxWFFJNzhmWDZvMSt3cEtXWUlXWDkrbUdOZVNz?=
- =?utf-8?B?TWR0Z1YwdzJVS2Z2d09ZWWpFMGVQOHJjUFlGZGpYZ0IvVXBCY0d3V1JHb0t3?=
- =?utf-8?B?U0FRTkp5aGdzMDMyVi9XQWo5ZmZLcDNxclZSMUtFd1hBR3Z3OU1wQ3FnYmJ4?=
- =?utf-8?B?d29vdzNiNHJYN2hiNytyL2NxNVBPRUFRS1RNM29KT0xxRG5YL0dVRFhBM0dT?=
- =?utf-8?B?U3N2NlUzVURjUzJXZVJUSEtkVzNKQXlPT0NtUEZLMEROcVdHS2s5UFdqdmxE?=
- =?utf-8?B?OVVrUGRaaDVTck1vT1doYm05S0Rmc0xUdzVZUW56Qi9WUG1UWG95am5LWlI0?=
- =?utf-8?B?VEJlb3JJNmlRSlZYc3d1U2ZENVJwYkp2OE9UcGFJQWhNV1RHMmtweThSSW9z?=
- =?utf-8?B?QUFVQVIvdVU1elJsNmsxakVmUFhWbjdva3dHUzV2SWs2L3J1azhUNWl0L1pk?=
- =?utf-8?B?OGFiRzVELzNXU3BZMFByQThGbnNYRkxKdFdVUXptZW8rbkZEQlBLamswUFll?=
- =?utf-8?B?MEpacnRFQm9oVnNjRjgyNGxPV3JIbEtnckY0dEMvN1pPOXlpT3NzNFlxN3gz?=
- =?utf-8?B?SXpVUHlJZVBKUlRYQTdKV3BtMUFGc0dYL3VLR0RiNE1MM1pGandPN250aVhW?=
- =?utf-8?B?UnUwSnFnK3RpRFZMUVBWLzBTZ1pPZUhhQ3RSY1QrRC9KNy9maDlEK0Z5a0E2?=
- =?utf-8?B?eHNmUEtHRm5HZlpVUUIyYVFtd3VVdDRjVTBFT3VJRktBNzdTbHAzRzB5ckJ4?=
- =?utf-8?B?eGxoazBKb3BhTVp2SUU1MmkrbERCeHdZSG14VjByQ3FJS3M1eXJNeHovalJY?=
- =?utf-8?B?MWFVT2xTb3prcDlKZk9Wam1GZ0pISGVGQjJOZnZsZFRKRndVQXAvUFd6Y1o3?=
- =?utf-8?B?VThtcTdLWXRRMTJtVjJZUUI3RHFsZm1lNGRUbGpGV0lWN0hjWDNFY0NMY2Jv?=
- =?utf-8?B?YVFUenkzamlKSTFGRkJyL09xQk9qajJydkYvL0s4LzJhaGxPY3E4VHp6MFUr?=
- =?utf-8?B?VnpHOG1scHlUT0lTelhJU0UyN3dmbWN5bjF6bndlNDdUbmIyYnIzSTZSUzFz?=
- =?utf-8?B?dGlwUGRDbFB1SUVKcDBFQXlxcVNiMW1VMkhHZ2NPWkIyTjZ3bHJpNE8wQlJw?=
- =?utf-8?B?WTdicmxhOTVocGhpV3Irc1dtSXV6STlodUxYVEZGbXRQYnpFeVVkU2tQdUQ2?=
- =?utf-8?B?Wm9HRFBITmZRYzVHOUpuK0lmeHBUMzJVcUIzajMrbW8vZitLeEwvTUdvVEV0?=
- =?utf-8?B?VWpONnQwa2NSREdWZ25DOTExQ1dxU0pHT0pSSVhVdS8rR2NJbUU2SkI4Y0Jm?=
- =?utf-8?B?cmF2c1JaWGFLT0F1YkJOSy83bG1iY3RtZ2lsUUdRbmJyZTRXWGFrUzlYV2tQ?=
- =?utf-8?B?U0VyZE9KUXJldUtRSnlkQTNIMFVDWDFPRHFIU2djcFE1VTFEc0h2SEFCVEtY?=
- =?utf-8?B?L2R2bTlkS2k4RkRUbjBiblNHaDRvKzl3aWM5V3VkVDJuTUFnNkY5M1JoZFpk?=
- =?utf-8?B?UkdVdXFxME4rS1FTSGVmVDYvWXQ3REFyQ3dwaGFaMUVmbjI1anRwdz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6bfbbee8-75c2-4618-b108-08df518aa70f
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:13:26.1013
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nTy4luksecIOhb4DKa+omlbYtfGAtEUUypztaPG5sKpFTMFCS/MTjVjgZ2QxgJQjLQjU2mXnrciMjPuESYTb+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOYP265MB2048
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu Dec 3, 2026 at 9:50 PM GMT, Danilo Krummrich wrote:
-> Expand the MM module documentation on locking and DMA fence signalling.
->=20
-> Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-> Link: https://lore.kernel.org/all/DN6H2GAT9F0Y.2ZZRVU8FZCYZB@nvidia.com/
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+From: Anselm Busse <abusse@amazon.com>
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+Core scheduling uses cpu_smt_mask() to identify which CPUs (SMT threads)
+belong to the same core scheduling equivalence group. That said, SMT
+siblings are not the only CPUs that share microarchitectural state.
+Cores behind a shared L2 cache can observe each other through it much
+as SMT siblings can through the core.
 
-> ---
->  drivers/gpu/nova-core/mm.rs     | 25 +++++++++++++++++++++++--
->  drivers/gpu/nova-core/mm/tlb.rs |  8 ++++----
->  2 files changed, 27 insertions(+), 6 deletions(-)
+Add sched_core_isolation_mask() as the single definition of that unit
+and use it for every core scheduling user of cpu_smt_mask(). The helper
+returns cpu_smt_mask() for now, so there is no functional change.
+
+Signed-off-by: Anselm Busse <abusse@amazon.com>
+Co-developed-by: Ahmed Abdelraoof <araoof@amazon.com>
+Signed-off-by: Ahmed Abdelraoof <araoof@amazon.com>
+---
+ kernel/sched/core.c  | 33 ++++++++++++++++++---------------
+ kernel/sched/sched.h | 18 ++++++++++++++----
+ 2 files changed, 32 insertions(+), 19 deletions(-)
+
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ea89471d4743..cdd944bb274d 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -433,11 +433,11 @@ static void sched_core_lock(int cpu, unsigned long *flags)
+ 	__context_unsafe(/* acquires multiple */)
+ 	__acquires(&runqueues.__lock) /* overapproximation */
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
++	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
+ 	int t, i = 0;
+ 
+ 	local_irq_save(*flags);
+-	for_each_cpu(t, smt_mask)
++	for_each_cpu(t, isolation_mask)
+ 		raw_spin_lock_nested(&cpu_rq(t)->__lock, i++);
+ }
+ 
+@@ -445,10 +445,10 @@ static void sched_core_unlock(int cpu, unsigned long *flags)
+ 	__context_unsafe(/* releases multiple */)
+ 	__releases(&runqueues.__lock) /* overapproximation */
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
++	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
+ 	int t;
+ 
+-	for_each_cpu(t, smt_mask)
++	for_each_cpu(t, isolation_mask)
+ 		raw_spin_unlock(&cpu_rq(t)->__lock);
+ 	local_irq_restore(*flags);
+ }
+@@ -465,7 +465,7 @@ static void __sched_core_flip(bool enabled)
+ 	 */
+ 	cpumask_copy(&sched_core_mask, cpu_online_mask);
+ 	for_each_cpu(cpu, &sched_core_mask) {
+-		const struct cpumask *smt_mask = cpu_smt_mask(cpu);
++		const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
+ 
+ 		sched_core_lock(cpu, &flags);
+ 
+@@ -480,14 +480,17 @@ static void __sched_core_flip(bool enabled)
+ 			sched_core_lock(cpu, &flags);
+ 		}
+ 
+-		for_each_cpu(t, smt_mask)
++		for_each_cpu(t, isolation_mask)
+ 			cpu_rq(t)->core_enabled = enabled;
+ 
+ 		cpu_rq(cpu)->core->core_forceidle_start = 0;
+ 
+ 		sched_core_unlock(cpu, &flags);
+ 
+-		cpumask_andnot(&sched_core_mask, &sched_core_mask, smt_mask);
++		/*
++		 * Skip already toggled cores
++		 */
++		cpumask_andnot(&sched_core_mask, &sched_core_mask, isolation_mask);
+ 	}
+ 
+ 	/*
+@@ -6700,7 +6703,7 @@ DEFINE_LOCK_GUARD_1(core_lock, int,
+ 
+ static void sched_core_cpu_starting(unsigned int cpu)
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
++	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
+ 	struct rq *rq = cpu_rq(cpu), *core_rq = NULL;
+ 	int t;
+ 
+@@ -6709,11 +6712,11 @@ static void sched_core_cpu_starting(unsigned int cpu)
+ 	WARN_ON_ONCE(rq->core != rq);
+ 
+ 	/* if we're the first, we'll be our own leader */
+-	if (cpumask_weight(smt_mask) == 1)
++	if (cpumask_weight(isolation_mask) == 1)
+ 		return;
+ 
+ 	/* find the leader */
+-	for_each_cpu(t, smt_mask) {
++	for_each_cpu(t, isolation_mask) {
+ 		if (t == cpu)
+ 			continue;
+ 		rq = cpu_rq(t);
+@@ -6727,7 +6730,7 @@ static void sched_core_cpu_starting(unsigned int cpu)
+ 		return;
+ 
+ 	/* install and validate core_rq */
+-	for_each_cpu(t, smt_mask) {
++	for_each_cpu(t, isolation_mask) {
+ 		rq = cpu_rq(t);
+ 
+ 		if (t == cpu)
+@@ -6739,14 +6742,14 @@ static void sched_core_cpu_starting(unsigned int cpu)
+ 
+ static void sched_core_cpu_deactivate(unsigned int cpu)
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
++	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
+ 	struct rq *rq = cpu_rq(cpu), *core_rq = NULL;
+ 	int t;
+ 
+ 	guard(core_lock)(&cpu);
+ 
+ 	/* if we're the last man standing, nothing to do */
+-	if (cpumask_weight(smt_mask) == 1) {
++	if (cpumask_weight(isolation_mask) == 1) {
+ 		WARN_ON_ONCE(rq->core != rq);
+ 		return;
+ 	}
+@@ -6756,7 +6759,7 @@ static void sched_core_cpu_deactivate(unsigned int cpu)
+ 		return;
+ 
+ 	/* find a new leader */
+-	for_each_cpu(t, smt_mask) {
++	for_each_cpu(t, isolation_mask) {
+ 		if (t == cpu)
+ 			continue;
+ 		core_rq = cpu_rq(t);
+@@ -6789,7 +6792,7 @@ static void sched_core_cpu_deactivate(unsigned int cpu)
+ 	core_rq->core_forceidle_start = 0;
+ 
+ 	/* install new leader */
+-	for_each_cpu(t, smt_mask) {
++	for_each_cpu(t, isolation_mask) {
+ 		rq = cpu_rq(t);
+ 		rq->core = core_rq;
+ 	}
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 32f76551a0c5..948f70af6fa6 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1565,7 +1565,7 @@ static inline raw_spinlock_t *__rq_lockp(struct rq *rq)
+ }
+ 
+ /*
+- * A CPU coming online is set in cpu_smt_mask() before
++ * A CPU coming online is set in sched_core_isolation_mask() before
+  * sched_core_cpu_starting() links its rq->core to the core leader.
+  * Until then it does not share the core-wide lock, so it must not be
+  * touched as part of the core.
+@@ -1576,11 +1576,11 @@ static inline bool sched_core_sibling(struct rq *rq, struct rq *rq_i)
+ }
+ 
+ #define for_each_core_cpu(i, rq) \
+-	for_each_cpu(i, cpu_smt_mask(rq->cpu)) \
++	for_each_cpu(i, sched_core_isolation_mask(rq->cpu)) \
+ 		if (sched_core_sibling(rq, cpu_rq(i)))
+ 
+ #define for_each_core_cpu_wrap(i, rq) \
+-	for_each_cpu_wrap(i, cpu_smt_mask(rq->cpu), rq->cpu) \
++	for_each_cpu_wrap(i, sched_core_isolation_mask(rq->cpu), rq->cpu) \
+ 		if (sched_core_sibling(rq, cpu_rq(i)))
+ 
+ extern bool
+@@ -1588,6 +1588,16 @@ cfs_prio_less(const struct task_struct *a, const struct task_struct *b, bool fi)
+ 
+ extern void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi);
+ 
++/*
++ * The core scheduling isolation unit: the set of CPUs that share one runqueue
++ * lock and that are constrained to run tasks carrying a single cookie at any
++ * instant.
++ */
++static inline const struct cpumask *sched_core_isolation_mask(int cpu)
++{
++	return cpu_smt_mask(cpu);
++}
++
+ /*
+  * Helpers to check if the CPU's core cookie matches with the task's cookie
+  * when core scheduling is enabled.
+@@ -1615,7 +1625,7 @@ static inline bool sched_core_cookie_match(struct rq *rq, struct task_struct *p)
+ 	if (rq->core->core_cookie == p->core_cookie)
+ 		return true;
+ 
+-	for_each_cpu(cpu, cpu_smt_mask(cpu_of(rq))) {
++	for_each_cpu(cpu, sched_core_isolation_mask(cpu_of(rq))) {
+ 		if (!available_idle_cpu(cpu)) {
+ 			idle_core = false;
+ 			break;
+-- 
+2.47.3
 
