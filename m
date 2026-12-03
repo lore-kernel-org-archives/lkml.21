@@ -1,102 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316332;
-	b=fzxTG5vVMs9JHa3YC7lql0yHD6LA2ABQxL5ZE+HkLgel8dFcqyDn6WSw1HDSzdQsQfi2
-	 sXfxeNYIlV7YjWGlTmj3kZKVkmpTFUeRy38xuN1m2zEWc+TEUNtp2sTfxo4o7nccBuely
-	 37FGqkPa/xGzocA5guowUqRMY1gdpwZzjULAa4nD3cmqu4xrkZg+DyozdzsFxiVKKWZnr
-	 qMxDqlWhMBs284i4F4NYWNtPufFia4aamXejvJsrQxHG1OJgKPBZ2ytqxz5X3HqOtrfHs
-	 uoLyyQKlR+IbE+xBvSlh3glb+wBmkaDP5wdtG7Rniz+9wrFHInfe9RkVe28h2HTeKOw==
+	t=1796316367;
+	b=GN6yWFef6Ai+6PBPx/facLgfyPm2rj88gbbMsb+CDQa9ws6U0GaiO1fvvJ0XcwPk8QwI
+	 huNH6t6pUOwOv7iU6Qyjb1mAtVNZIq/lssCfRJOguTmNjQy0fqeZhJc3JPjAUf2sxdvb1
+	 YrFmtEA0ammIO312RU60ADSQe/Z345nvhNi58mQ44R49Kuz9/pljBmkjJekSYzEpj4ACJ
+	 Et+vIy4o8nunyaNJpc91D73SBg4a8LAtanTwAjVjIIjYPmQv7DeqG7WUgaA5g/EDO9BmK
+	 LohuSwLykAzkqDBbtcB7HYXa8kxunCm+jaFh/LYXhoYh1Q1JZQmPDa7CIAmdg8rciig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316332;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tWWCfx3xKV9Pay0pNre6oTEvZl9I54kCBCsTPSebdqE=;
-	b=oH/b3ZgsEzsxIerY8XJCEgXd+DkcMNiHcp9pT9bpC1WZqoXUduzaoAx6aUeC80O/Hnge
-	 TMBkWHgz/AL9tvmQ2jX7omqsHa63F13JQnbzADjqXGj1CfC/TYTa9MlTepve0TZ91853I
-	 yTDiYtiLM/j+IuXZ6siRvX2sHtjpPyRntIPm1ojkXR7625B2ldOTjJMPoacfFvl2lrhb9
-	 vbdKUgs4hPrCC4VEOXPpRILUKYXx9b3Xv0AK0IWWuOZXtsat+I2IeEFCxrQ9FM9WTUn3A
-	 PbRIbVrWUc0DmNRNleO3juJW7ve60so3NPhuUNHO/DveEB7EwklwizEX6/2Fq5mzAQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316367;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PZfCedQcPVNuoRxf3VrTdNTlA03LDBkAU51OzIG9x9g=;
+	b=Jycc2hyIzVIQ6dHBAcDJRTAGbTKg0vVpl7EgxP2yZk5SXt0OCg2VrfRxFE54TaI6gQ2l
+	 0zS3dRNnBemixSMUi4NuVseXBhFguYo4FKTDBiEPfM46Bg2/wMtUxRttSRIxdRd8jY0nJ
+	 eYgdDQHhS2deI5SBz1R12lA73uJ4aYgr5eNoYDuamP1/U7CjKnxHsAJUsfd8sZ/uo9xEC
+	 S3NF5lQ0ct08m0cz+CGLQ9OQF8yg7EBb6sTkvTaPC1u/IXs4estzmAWW4NsxpJ2ReCwW5
+	 XwE7oJVypFLqOUgEtdD5wf7S+2KQwdfhHqxKsh0D6lTKpFOgw0u58tpO+PJ9OxhfFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uV2+cdLz;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=LwCnM8Ov;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="pJ/pm8Qt";
+	arc=none smtp.remote-ip=125.209.209.19
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2785606A33E
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2785606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4461E606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:46:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4461E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uV2+cdLz
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38747f42472so1177839eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:45:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796316331; x=1796921131; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tWWCfx3xKV9Pay0pNre6oTEvZl9I54kCBCsTPSebdqE=;
-        b=uV2+cdLzeooxOk3i/1AdakW1tV/sIk1G65ZU7u9DJXgbTFIjNy0lZhZH68uKLdLHb1
-         SmZuhzzRDQzqPKCev8k2r3G6DbXRK5rP4XjM+01fRMBvej5HkDxZOhjRb3A3OoveNmPm
-         wMGXtGJ84AHh3ZGYsinVZ6vQTBtKkZWyzmHljT7TNjQyPiT02+xcEAXvCupQbf6x/MQ/
-         +9LLreg/2Kayw7BFqggdG6azDZ9vXq6X+isDfRu52wcmQ8ylx8TzrlyJYB/79Qodksyf
-         Y72pGI+vjchxEA9ZD66rflcLrgeveXzjQDFxCENfKinojh/vt6lPpKwBMcdYRccfoh+f
-         myUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316331; x=1796921131;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tWWCfx3xKV9Pay0pNre6oTEvZl9I54kCBCsTPSebdqE=;
-        b=MmupInbEWal1wNVCXlxzqXJPMGwTfQ0yy4QvwuzKoanQwdwYH+DCTWgv7od+m32hfP
-         BK+utaMKfRyovTC6cEpj2hcG+pteQsSCy2YLbhJO0W4RP/2eYniX9ksmxazFaP1nhTmb
-         soM7GCSUgr83C+IvY7exoHv864ojCS/+XLLWiC9poYuKBvjR3IZ75oMbl4dKzGK/86Ji
-         JCdD0IafC17Ss/V1htzRjYvxKMa16uA+xkPKlgKj19wi/P1YU7L6BOX4f0OovNtMEulx
-         5OuCo2QJEkMRc7GtSRcr2b1xSlL6kdjO/JN948T23RYAXJugbVM4jstoC/QEoeYeu6s+
-         pteQ==
-X-Forwarded-Encrypted: i=1; AL+hErE883pc+YwtjD2Q+3WVhqt94mEJb3JMG7/ejSOdKXw/Oqoy8LCQzJ+7LHbOtJJUUU3F8NID4UlTVbJMzD0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87b4SKMnp/1UwY79KK3wxzTzNQmFHV+pLsAmdSNB2BLWDnitGn
-	hAyk7ykArBRFCfTznfsyg+wxzwuq40eLdqbTKnT3rIHtfbaouAo798N6ALTlFmF5gF0=
-X-Gm-Gg: AZFdTZex2UQkXRavZVkHb47VSw3ngdQl8BPJdu8vl6PIUutRGSDSA8jiYoVeEHfU+QQ
-	AJqNBr3WeK9g6S1Dh5nYVQd47QP/nRaO2mDBZg5ozekFz9VJ6tbKFlFd8WJCm6toncjYw3CRcv+
-	DydddUMhzFj3S/4DUNWeKTwfpB7lj6SnT/PLfB+90HCwpqtHhbT5hbk9ZtNBT/Yv/IViRrBZprr
-	sRXKaB8zy3UAtdplodhTsQYPBAp15gQdlHUhQSInOx16w7vnto8ZorP0EoHcYt2FCKG0f2HQBz8
-	IsRvx4wF5cnCgg6BmLPFQMTqzUWhIyVp++4hkk8S5MkW/wRCxj1NKgXcKTpuxfCndNnQXMiaOvu
-	Tk4caFzI2fIZQPRO9dXe7+OyUsPMdP8xR63kk2qlr1V6TuX7+d1JbtUKnQPVxR+y/Ghme6SM3D+
-	tFcpFk+buqrr+SdcfIDphPHcQhUedMNNiUji8KJGK3s6Z6E9Fzdc0sJx0q0kZQQD64U1N5RF9Ql
-	aQRkLn4WvOx5XaWTti50ow9atq/j0I9z895eL8xg8zxbZ9ZN20JAjpz5YzRbPySpWuLErgSDTgP
-	ODWsJ8cTeuWhK/VNzLGTbaqX7FizTJggk1T1bOg+yJLs8vsyCL3kGtDM4NO8Uzr2RVkZxdW8khJ
-	iT+ofI25oez4Vzbo2OtkRRk1EavJAyB4vaWX49d0=
-X-Received: by 2002:a05:693c:42c3:b0:387:492c:9c69 with SMTP id 5a478bee46e88-387492c9f99mr1065166eec.36.1796316330807;
-        Thu, 03 Dec 2026 08:45:30 -0800 (PST)
-Received: from 0.0.4.7.1.0.4.2.ip6.arpa ([2401:7400:c804:b668:b272:9904:c32b:2ee5])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm143482891eec.26.2026.12.03.08.45.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:45:30 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Maxim Levitsky <maximlevitsky@gmail.com>,
-	Alex Dubov <oakad@yahoo.com>,
-	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ho Jie Feng <hjf3108@gmail.com>,
-	stable@vger.kernel.org,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Thomas Fourier <fourier.thomas@gmail.com>,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH v2 2/2] memstick: ms_block: add the missing newline to the parallel switch error
-Date: Fri,  4 Dec 2026 00:42:28 +0800
-Message-ID: <20261203164240.31581-3-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203164240.31581-1-hjf3108@gmail.com>
-References: <20261203164240.31581-1-hjf3108@gmail.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=LwCnM8Ov;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pJ/pm8Qt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316364;
+	bh=PDai9fgI0d4DoAbC4YfCTCiPD4vJZAJjMhT4kMlFTa4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=LwCnM8Ovu6fMdtUdyTbTbR4g68bToCJ7e5h9n2+7Rl9BsyHZke5aXsAzOood3TUsc
+	 ni60Nf83ziaeG1e3xsDQBC3uoTkErXLIrD9/rheqjIzZSeRIgYwwfdtmbMsJ8IpYa8
+	 ElTnOyZ0vp9mOFzhELIygBWLBulD6w17WxAESbFaSC2I7jvtsdebf0uqUzfvbyX0dN
+	 6tYCEcJZdpSb+3QqhKHKbtpdcDYL0QLqUXEbD6sFqEuUt3Eh0FEof9u9yC2fMVjjXJ
+	 OWrnDT/PKEvwhOsoFmYLaO1W6E0Q4PFh5ctSgiDOA2xag/hmJont4RzRYAgS5iHc2n
+	 aF2qwNX5qsHiQ==
+Received: from kr1-hmac-real-5 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id a2S3bmm7QYCRUblVa825VQ
+  for <linux-kernel@vger.kernel.org>;
+  Thu, 03 Dec 2026 16:46:04 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316364; bh=PDai9fgI0d4DoAbC4YfCTCiPD4vJZAJjMhT4kMlFTa4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=pJ/pm8QtADTehQy9J4oOgMY/hkZ9lCOOOwVBmVLLaS0Eg3WMVnNo5xBU03utRy0F9
+	 7UAF7os7/XvRpD4sVmqrSf8hhVxHCmyQpmq6GGxESQF8r6yZ3oqIZuAQZcw1bdOtIE
+	 pVwCcTD6qmWwsQbIqJpQFqu3d3QoXAh3F2ZRsLcM/CkVKmua/oZL+cGgVsBlvI5XqN
+	 8FuqOq9nofqXgyvqYeHr0iyACa39GXxtIXBCiZDx3SG9vIuOLUnc1wOeNpvgd3yE2v
+	 3cl/9Rtev/rwcUAJcl51wij1ylqRP9TzgdJG3FRyubrYUvcNTzCBa8vav6hoVEKEFd
+	 Nf89TTXwhh2Jg==
+X-Session-ID: uoAvzpeNTuepRI4ZA3qA6w
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: Idn/KoMlFqJZ+HmdFovq+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id uoAvzpeNTuepRI4ZA3qA6w
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:46:04 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: David Teigland <teigland@redhat.com>,
+	Steven Whitehouse <swhiteho@redhat.com>,
+	gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] gfs2: validate log descriptor tag counts during replay
+Date: Fri,  4 Dec 2026 01:46:03 +0900
+Message-ID: <179620509057.2012504.1338760759852960966@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,29 +89,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Allow printk to finalize the record immediately instead of waiting
-for the next message with a newline.
+Journal replay trusts ld_data1 as the number of metadata or
+journaled-data tags stored after a log descriptor. A corrupt journal can
+advertise more tags than fit in the descriptor block, making the replay
+scanners read beyond the buffer.
 
-Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Check the format-specific tag capacity and require ld_length to account
+for exactly the descriptor and its payload blocks. Reject malformed
+descriptors before scanning their tags.
+
+Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- drivers/memstick/core/ms_block.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-diff --git a/drivers/memstick/core/ms_block.c b/drivers/memstick/core/ms_block.c
-index d3cae3a40dca2..1ef0811de0d9d 100644
---- a/drivers/memstick/core/ms_block.c
-+++ b/drivers/memstick/core/ms_block.c
-@@ -778,7 +778,7 @@ static int msb_switch_to_parallel(struct msb_data *msb)
+The reproducers mount crafted GFS2 images with a dirty journal whose
+single-block metadata or JDATA descriptor claims 8192 tags. Mounting the
+images and replaying their journals requires root in the initial namespace.
+
+The decoded JDATA trace is:
+
+  BUG: KASAN: use-after-free in databuf_lo_scan_elements (fs/gfs2/lops.c:1019)
+  Workqueue: gfs2_recovery gfs2_recover_func
+  Call Trace:
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   databuf_lo_scan_elements (fs/gfs2/lops.c:1019)
+   gfs2_recover_func.cold (fs/gfs2/lops.h:72 fs/gfs2/recovery.c:241 fs/gfs2/recovery.c:510)
+   process_one_work (kernel/workqueue.c:3497)
+
+The decoded metadata trace is:
+
+  BUG: KASAN: use-after-free in buf_lo_scan_elements (fs/gfs2/lops.c:795)
+  Workqueue: gfs2_recovery gfs2_recover_func
+  Call Trace:
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   buf_lo_scan_elements (fs/gfs2/lops.c:795)
+   gfs2_recover_func.cold (fs/gfs2/lops.h:72 fs/gfs2/recovery.c:241 fs/gfs2/recovery.c:510)
+   process_one_work (kernel/workqueue.c:3497)
+
+The patch was tested on v7.4-rc5 and rebased onto GFS2 commit
+2e177e272b59 ("gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing").
+
+ fs/gfs2/lops.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+index 657edd406dd1..57220afac091 100644
+--- a/fs/gfs2/lops.c
++++ b/fs/gfs2/lops.c
+@@ -792,6 +792,9 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
  
- 	error = msb_run_state_machine(msb, h_msb_parallel_switch);
- 	if (error) {
--		pr_err("Switch to parallel failed");
-+		pr_err("Switch to parallel failed\n");
- 		msb->regs.param.system &= ~MEMSTICK_SYS_PAM;
- 		msb_reset(msb, true);
- 		return -EFAULT;
+ 	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
+ 		return 0;
++	if (blks > buf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+ 
+@@ -1000,6 +1003,7 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 				    __be64 *ptr, int pass)
+ {
+ 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
++	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+ 	unsigned int blks = be32_to_cpu(ld->ld_data1);
+ 	struct buffer_head *bh_log, *bh_ip;
+ 	u64 blkno;
+@@ -1008,6 +1012,9 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 
+ 	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
+ 		return 0;
++	if (blks > databuf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+ 	for (; blks; gfs2_replay_incr_blk(jd, &start), blks--) {
 -- 
-2.56.1
+2.43.0
 
