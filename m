@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277430;
-	b=X1rY4BY9KYp0WpqPwt16Ze1CGQ5GuwgdTMRoRCpOX45jAtqcs/l6cIKkDloJKF+ULW74
-	 hhOZUdGoRCVtviKWEAPXFpKQP6WF447Q+cVV9PLjBqVbAMQIiQwO9g0khTKLvMKwh5Vmb
-	 b8wTSojP9jBvJT5yLVB6qNpoI8KrG4JLiuzQRRdJsSZm08dboWDOAigDeifAkUtWjdHBr
-	 Ze8rQf3RKM+vzCRs31kab8yPts9461/uilCmZutKMu8NbvCfSu730cLO/g92fp7/UkO45
-	 6AeFbcitEe2zpz2KsitwiQ9OdlF9QaJTt7BVBnjt4MPU7q0tkgUoq/hHYBd7GZ3VG3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277430;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g3m2Poem94w3y+OECVAes1FfIiKUZlJaDMwK+cfhWOA=;
-	b=WenJOGjQYaJZcLGtPYrTbrWh2+a9pT+zvIDut22cEITLzy0/tWY0QHYbubbRWOUFm0s0
-	 HJcc3kNdeAWcny2OrDd7nqzJVK45we9ClGFAF1o5DPx953FL3eNFL9n5bglnQMHFLNWMp
-	 5GZX4SYNC+McTpLrXcLL2kChV5wJtiz1fX+6aZgNlJ/SIZRgb9ZNvSkw35Ql47SpAJPgZ
-	 be2kT/e7v3vqg8N8FSzVsXmzm5XgpYpk2hpU6R3P8lnTjiM9hRz1JO215SNXhEECd3bZV
-	 1VJghjrL6LNtA5W7S8/7UNE9j2vc+tgmPOCv8U/boUinMKFu4bUiCyeVpRBljGSy0Vw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bb6ATsFb;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796277494;
+	b=Ri2hwcyUyZFlxjJrxWyWGvLiThxoIGqwn8o7woZ0j7Zc3ijxGO0UvNEzma7FtDPIUrYi
+	 j4eG2eCSq5p/BnsRAKLGsZzNrVK4NiUfXfSesyqhQG7p3RgcIMokRdWXWrGxDTwTql4ME
+	 PjvL5sW9RBlfDpBideUtEo+7UoMKCCyTN7eqU0gVUUdaxeYWa2fHajjBapIBmZw4Nsjd+
+	 PPstSqG5YXogHJsmCPZjFtLkwBmmmSoG+3G/kN99ApvmNVa1PaeBzdVUl7v0D5vzFYqH0
+	 v8Gxm4yID/5fjCEAgI2pmKYlm22/6BGF5EvPva459UB4BtSEN2G8byREDg1xksAHAtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277494;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
+	b=oNDFk09xX6ffdzyyKfK9poHuIstZJ0iF51m7mA1KsPtq8h97Ptllwt9HFbMElMQj9T7d
+	 FLg7+bS4MEV4KUO69lptFO6QB4adKkaeiYdteC+7kZ+HPBA5Rd819XSiPdVvU7T39iNef
+	 rWK4TaB8FLjw3UKrlsIjlbTfI6rCNCJ8MhLyecjgKOmbY4qMuftEVMrHH3YVXXx2AmDSw
+	 mqwQeXcy5aHmv5BHg8nlwZKNIq5plQVcbnQfKpTamyJ2QULLG8KFb8NNAQsDULgGBnvOG
+	 9oMJyqkotpaOioVkm7nn9wVncSqpBv7fp8Yyy25WHcLR0T+fdj0bWBiYET1BeABmngA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=WmDmeBTZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5948F606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5948F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E6D606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E6D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bb6ATsFb
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796277425; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=g3m2Poem94w3y+OECVAes1FfIiKUZlJaDMwK+cfhWOA=;
-	b=bb6ATsFbg7WtUzRPDwF2D9Dbl2KYK3V2TA6ijejL4ddrHwdbbWwV3G+vgpDfsOxKtiVJEDs5vP/aDjfTeIi/d7jgX9jXqZ39En97jU7MRWjcNZsUfalenFd0GVoh5kH+GAIDF1aJKdnDKjM/+HYoDV1aJ1T4uqvgW41NwUz7bJE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R641e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGCzvJu_1796277416;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGCzvJu_1796277416 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 13:57:04 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: andre.przywara@arm.com
-Cc: mark.rutland@arm.com,
-	lpieralisi@kernel.org,
-	sudeep.holla@kernel.org,
-	salman.nabi@arm.com,
-	vvidwans@nvidia.com,
-	nirmoyd@nvidia.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH] firmware: smccc: lfa: Cancel PRIME after a partial failure
-Date: Thu,  3 Dec 2026 13:56:54 +0800
-Message-ID: <20261203055654.2456095-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
-References: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=WmDmeBTZ
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so144709805e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:58:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796277492; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a2LqhHY94MQQtUq/TryfRjvvOG8RcVeyL4Uod4a+MeO5z8nOND/O7aaKq0H/uPVXzr
+         xWfLCDKjzGPh/R/ohH4zb5nG7fyexFcXzDG9+Lg+9vOGjA7FKC7doCSz7s5D6dq0xKa3
+         LHYV1O3fOarmPSaJNYnCU9eTmuhwEwgAH/WJRSR9yXaz4WaLABUe3K5/WkmmJO9n0/e1
+         mcpFsqdEG+XW2ovoyLO3iJ6K/FbKeasJMCUXp7Z5/TixsuLKVlbXshCxyffzs5IAjc1l
+         aqHvYrWWjrzQra5Jfwr04Bctq1RFZJj/dEaBaEg5nmLqGsq7+9QXqBFitEnvgKsTgJxt
+         +G6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
+        fh=7M03RayBp7YQqrluWFTgvHF+ck8nY8UjyVRVCbtr5hM=;
+        b=SXfS8xbWK6DpYduuxW94Xs+js6vK8ySzyT1E3OcF5hHVc8VP0Mkq3qsR27NfSmLtDB
+         sKAk2+fDaPNRe60lURBnM3bHKZDUMU0J3UqP9x+ZMUyM8o/FBdnBZSHaZ0vQ2YUYk0kf
+         R4E/JYQUu1TDiB1TV8stPdajsJf1e47ivexS8zReWRuK9EhRWIIawehcqe9J6G6ytrtc
+         CTtA80QfE7vzPN33n7yVvU5kXYKlS9K1mhijZssvOltFmA2Dx0Xi3W+gAAPxCqgHnzHU
+         c/w9TrUuJKCmu89Tt0zS3FoSnZCPqrskcSjXOo0ixEWiyCh5IKpvJPoGwO36O9WqnLQq
+         nxrg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796277492; x=1796882292; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
+        b=WmDmeBTZmfJq2PY6GYjiNGY/MTPcJcBzq8K9cTMMG50ksvJpSfVQvNBknVd1HOi6FY
+         q4eELblYfQNx//zBDvHJv0gpswkhXLjS91yaJ9E6TYSzTpBPYqSLCe3pDk7M8/cozSjA
+         ciGTRu0q8rk11D7S0TbOlhCKcyVwy8enEJcoMd0lQmQP7WIep9JTTq1qhyfRxWDWkn+X
+         Opb4S1W5+3dcnsFhMX0gHN+TPDv3HHEQei76vmnbpQW4YOuJfx4tPRkhLDnPn9SHCgLp
+         0d1EaZb/XoEBJgjySkendghnFCPzCiVmHxMPF8Dz3w2ny9FQIooJxiHRxPfl1lFRcPbq
+         ndgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796277492; x=1796882292;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pkJiJ7A1L0ln0kwZMbxTIQ7rjaOi9gry0MVHXS8EWf8=;
+        b=eC4erBuioKdAvSVnCoyXoVxl+qw+8dDQNfbGarOgX7i9EzUUhhmf1sDSV4zaHcMwDV
+         mnDORyJT+/hxNpBWypvIHR4K4jmy4yPmbnRYiKI2AgDa8t2NEMtjW0k5mjzwwusikvo9
+         f/hDUZRU2AJj8frrPs5ffopoAy28gM40jKUQe2AsesBfmK6CA9cWbIWwj/noJvlldEzG
+         G7fskVJaGBJDaKfoR5g6BkN6ScglvbJR80Jv7YmyoH3d3qJzHfumfaBceM8kasF7L+4O
+         Zvq3sUZRyN0fJVgjUSfNCaCyUeJMp+7SiuFVqy0cVnCo4qgonfrnOMzY52ksTzPESewL
+         yhhg==
+X-Forwarded-Encrypted: i=1; AL+hErHi1IQolSxbfrppK+TiYRL0TMDJSaVKX9FJ7nFURRynkc8lyDXbq1aShUpqiHV3NdB29J66RdG75e/s/Yk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DH3U7cN/8Bwxd6XvZB5N9pp6zrjN/ZGEHLod1lEgnDkploi2V
+	Pfaq/klmtYz3B4UUyXzz0+yWLzazYi9jOIDtKRXvlHOmgkSWVrzWv/jMkryZv41RoQBYUPYsq3B
+	EzE2t1yMyVz0nsrqsLk/nx9AESIlHfFpgHsL41y5j6g==
+X-Gm-Gg: AZFdTZffc9cVQy1AVPoR3lSmxmzrTvlF2Tmv0J9qonc45vu0lXp6cqsyhjdrZPddXVD
+	DdPbMiQkjTdT2WvXIOG2sr5CCHYtBFc8NAohKT502y/UkkxNAgzfSfaGiGsXs8k4FwTcyhKmijF
+	Hniqaum0FAcc3ruZe1CEYr0YnK7X002hcC6GF310BrnbXOw8J4CES+66yUd+dnIpcr8kApSh43/
+	lYo7m1Y1aCl8eaPsh0HHewXPZ4SYWCiPLbCaJFjOLXBIccg1BYOimzmVFJ7Hh3r9ZFN5oRnCVsD
+	7ncxU2MG0nGYUIud5N8Vyl+H93K+clA0LrnyKpBk7k15wUDiG8/AJ8yUWPGZT+r0VxYQ1KISiJf
+	rticT9AAHu1TvRQ8aoAJ3uqx03vqtoRf+849MRk644c4YNX5ffoIz/zROXLxCjQAzFBNL3PNk2q
+	wBL3jhgVQ5XlFHcjpxnap8bA2+1XeJEOnuFNluhpAAlq5cFvz3xZfqafs=
+X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id
+ 5b1f17b1804b1-4bb887e265fmr794460805e9.3.1796277492076; Wed, 02 Dec 2026
+ 21:58:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,57 +105,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202114905.1357-2-zhangzhanpeng.jasper@bytedance.com>
+In-Reply-To: <20261202114905.1357-2-zhangzhanpeng.jasper@bytedance.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Thu, 3 Dec 2026 11:28:00 +0530
+X-Gm-Features: Aa3M54pJRqWJrjVTbxoCeczmFxPYPZcKiXYnWTJOG45xCGpZmtpcWZ0EfNcg2O8
+Message-ID: <CAAhSdy3TNzj83ENiMFzx59yvrucXQE4uAAc=QKbMbLq0DxeDQQ@mail.gmail.com>
+Subject: Re: [PATCH] irqchip/riscv-imsic: Fix vector lifetime during IRQ migration
+To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Once PRIME has returned CALL_AGAIN, a later firmware error currently
-returns directly and skips the CANCEL used for timeout and interrupt
-failures. This can leave a component primed while another transaction
-starts.
+On Wed, Dec 2, 2026 at 5:19=E2=80=AFPM Zhanpeng Zhang
+<zhangzhanpeng.jasper@bytedance.com> wrote:
+>
+> When fio runs in a guest with oversubscribed vCPUs and a VFIO
+> passthrough device, the host can panic on a NULL pointer dereference in
+> irq_can_move_in_process_context() due to a race between IRQ-domain
+> teardown and IMSIC vector move completion.
+>
+> Teardown can free the IRQ descriptor and release the destination vector
+> while the old CPU still has a move to complete. The old CPU can then
+> look up an IRQ number with no descriptor or forward a pending MSI to a
+> vector that another IRQ has already taken over.
+>
+> Save the temporary MSI ID when setting affinity so move completion can
+> use it without looking up irq_data. During teardown, validate and
+> cancel the move under the old CPU's lock. Clear the retiring vectors'
+> enable and pending bits before returning their IDs to the matrix.
+> Clear the temporary pending bit if no other IRQ or move uses that ID.
+>
+> Wait for the online vector owners before returning from the IRQ-domain
+> free callback. This also lets any chained handler that has read the old
+> IRQ number finish dispatching it before the IRQ core can reuse the
+> number. Offline CPUs finish cleanup when they come online.
+>
+> During CPU offlining, complete the move on the outgoing CPU before
+> clearing the reverse link so pending MSIs can reach the active vector.
 
-Track the firmware-requested continuation and route subsequent errors
-through the existing cancellation path. Preserve immediate first-call
-errors and the existing timeout and interrupt behavior.
+Clearly based on the above commit description, multiple changes
+are being done in a single patch without clear explanation about
+exactly why each change is required.
 
-Qoder, an AI coding assistant, helped analyze the PRIME transaction
-failure path and draft this change and description. The submitter
-reviewed the change and is responsible for final validation.
+The commit description also does not explain the failure scenario
+in detail.
 
-Link: https://lore.kernel.org/all/20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com/
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/firmware/smccc/lfa_fw.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Break down this patch into small incremental patches without
+breaking git bisectability where commit description of each
+patch clearly explaining why the is change required. The
+cover-letter should clearly explain the failure scenario that
+you are trying to address.
 
-diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
-index 0ddfe7b98f5d..d876262b93cb 100644
---- a/drivers/firmware/smccc/lfa_fw.c
-+++ b/drivers/firmware/smccc/lfa_fw.c
-@@ -493,6 +493,7 @@ static int activate_fw_component(struct fw_component *comp)
- static int prime_fw_component(struct fw_component *comp)
- {
- 	ktime_t end = ktime_add_ms(ktime_get(), LFA_PRIME_BUDGET_MS);
-+	bool prime_pending = false;
- 	int ret = 0;
- 
- 	if (comp->may_reset_cpu) {
-@@ -521,12 +522,16 @@ static int prime_fw_component(struct fw_component *comp)
- 			pr_err("LFA_PRIME for component %s failed: %s (%ld)\n",
- 			       kobject_name(&comp->kobj),
- 			       lfa_error_string((s64)regs.a0), regs.a0);
--			return lfa_to_linux_errno((s64)regs.a0);
-+			ret = lfa_to_linux_errno((s64)regs.a0);
-+			if (!prime_pending)
-+				return ret;
-+			break;
- 		}
- 
- 		if (!(regs.a1 & LFA_PRIME_CALL_AGAIN))
- 			return 0;
- 
-+		prime_pending = true;
- 		if (ktime_before(ktime_get(), end)) {
- 			if (msleep_interruptible(LFA_PRIME_DELAY_MS)) {
- 				ret = -EINTR;
--- 
-2.47.3
-
+Regards,
+Anup
