@@ -1,62 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305789;
-	b=HM+FUnmUK8B47Fu7ZXQ1pjUA+9sda/3UGdcBZHr88HpG8TEzegAfND866KFCCpTVdZbA
-	 YVzvlsHqhmAcegQSyHUmCLGWKE7SesYlw1go+ciXB3FnL6NKEEHUG7m7iYfGqgG9tAbxI
-	 C3rX7ZgbI8UWmjUk/2BppcCmZXGj5Fc9GaT6vCPmvDfcI1ssZvcflAwjchwjo0ZCfL4+X
-	 A6xeeUNmjB9WyB+ihtVm1SHrd3BzDoxGt9rOZX08btS5IlBhBg1a/+mgViT3nJPJIKdn3
-	 zQ9IaquuflFccTl+R0GextOzi2l33bGD6aWt6hIm5PHvjqjDPI2aOzfxOHIMmbs6hog==
+	t=1796305813;
+	b=F53R21VG4DYxPnKixNOESUTfvRq5ysEFEaU++t5Sby1A/rQLHRqufj2qrvAozxgoC+Uc
+	 /85rffWVC9l6f2r7km9cPq/1hLRdEpRquv5ESaxEwtpBLcUC+EZGZ6Pbm2hksV9jMILmY
+	 30Efk/iTKLIi41Pjxji5mXiH1OwtGu3IKs4hZnTVorz9c/4FECBDtwLdMkbjz5xT3I+ge
+	 mYHRadUXHEIg6b5uTBLEqdfENCkpgp+zSWozm0bmKqcSqdpEL6YsjSspUqAf5oK5RvOcy
+	 nX0nR1cFlSp3hwhAitVwnQu7XHCBqXldqIfsmsYQrmzqDSuq704F/IzcegO7At2Md1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305789;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MmpUA/7ie1Ti0rW9653F2BmS/BAVtiWczx6VHPJ6qS4=;
-	b=DdqG5enK6YKC7jtYIUYLMIWutwr43W14hb0pGc3sp3lSoZmANvuYNz7dsFYuW9rhqt51
-	 tIQOwA3F+ovR5KsuuzT9IoEEXMsptikEqtoWwLE7rmKDuEBz1L9z0VTV8F57gglDZJlYw
-	 CkPOOVKbEHgzoTDdGW+4oHv9XPqOUIQIzbl9riFtsoydc2QOY6a1Lf+U3U7LqnJOrzdIz
-	 wOpgpbRjuCxCrlU8u8KqA+cEtYHdZoIHuRoKmKOIZBBKO0EsYawH3dME5gm/X2S5YGvCD
-	 6NfQfEA3vGXD3aU1VHibPVeOQj3usCWrVABICgyJRzBsTZw6nSm0RecyHmcsJMjOqcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305813;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DsUXcDsSy3cp1igH3vSD2pL2xcP9J6eLVaM1lQ2nzYk=;
+	b=ONYHDOk2g8UYZ/UD9ohGG2CQqBV6pXowyXE+0uqenixqf94H+ViWGxezFnt9pC5e+2hQ
+	 Gl1vGxyow7eLPgZCLP96VFEfNnv3tNB7XnwfypEqNUfqKChVSQSZOaOsCbpQCzUSLsdut
+	 W7+El9YgJK80u+Z9snlKMkfm/WvqKUZd9i/7/GwLxGO4+QJ7+p7dk39CDxOjVg+ghUxTZ
+	 GDtJyTggTRXs+47/GLVXWUcPH034PLQpXpd9kf6NcaIkKCKjFQGw+TArDY4GuKdCTLIlc
+	 JLF1MvvSGJLBcQNxhljXlwqPVsK2SaVjIyUHmUyM5uIOnac4hVRsexAGv2Ra61RYKRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW19n40n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxnKk5yv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D0A606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452FE606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW19n40n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A955B1F000C1;
-	Thu,  3 Dec 2026 13:49:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxnKk5yv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC59D1F0089B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305788;
-	bh=MmpUA/7ie1Ti0rW9653F2BmS/BAVtiWczx6VHPJ6qS4=;
-	h=From:To:Cc:Subject:Date;
-	b=FW19n40n3PWIGZTOqvjFDcsAINg43SLebeIZFvoKRl96iRGsbzzVJWKsbgSVA3MAP
-	 VsdXqEMxhToXzKihZ/wfSMjqqPKrWAvQ531b6EiHyJ0WzujFAsfNGyVEUhOXPdhnSW
-	 4Fr1NgX382aF4bj0o6xeaViq1Qr5/yRUqSJYVKphellrUcYw/DaF2jp7+qFMaKDfJI
-	 Vix2n4c7g4HdsxeKq0qhK97sSKbj3kXilKfZKt4OXT7IdDePxW0w2gE7XZjwiWHBgm
-	 iiep/gw7GPOvbUwClIwTR0YZOd92BSIiHDvj2YN2slWctQXWSavzb5PPldnCmNqrBr
-	 pEhx14Ss+y2ZA==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kernel-team@meta.com,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	Uladzislau Rezki <urezki@gmail.com>
-Subject: [GIT PULL] slab fixes for 7.4-rc6
-Date: Thu,  3 Dec 2026 13:49:41 +0000
-Message-ID: <20261203134945.222052-1-harry@kernel.org>
-X-Mailer: git-send-email 2.54.0
+	s=k20260515; t=1796305813;
+	bh=DsUXcDsSy3cp1igH3vSD2pL2xcP9J6eLVaM1lQ2nzYk=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=AxnKk5yvb+LXRhtJ61LwVHH2549lVPw69YpRdvP+0N7XsbGluShvQbLIgm9c8hY9o
+	 B22jZ7GNQJMPIwa+jTyxhSMwEgpUp6CkR4loJK7dmqv26TG+zdE4rHwDxCN9/gvMQr
+	 YQrevTa+xOs6sgOHerCjEAe+Fq2RTH7V7wR4h39uVd5e3BJFo7oft+A+KQvfexVGGp
+	 2GPsPqH8CgLXuUynR1fl3wJ6NIL89xlz1wxGouYthmMnSu7TaHKx4OSpv2E3wfu7ro
+	 N2QbvRYL7H/U7c3DwS+pSGduAPohM0IVGGelp4OsqOoaVc5w2cI2cGOhC0ofBdsO0k
+	 r8kH5V214/aOg==
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so114577701fa.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:50:12 -0800 (PST)
+X-Gm-Message-State: APuU4Z/6ea1YRxNc1vvHjKeaqwgL1nh3d30OwP+V2eceTjjlYHR4PxQr
+	/Yzx0J0EnNX4X69c0+1salvTqCriuUSx9uytoBgImKxK4HaeyQhcjIVEAlO4DXUncQBnJCv8tte
+	4jZpZvZQLgfBCnWEYzSxff7oWAYYS3gM=
+X-Received: by 2002:a05:651c:991:b0:3ae:25c8:dc80 with SMTP id
+ 38308e7fff4ca-3ae7f9e0d68mr131543791fa.14.1796305811427; Thu, 03 Dec 2026
+ 05:50:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,48 +58,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796286447.git.lee@kernel.org> <3de6323c3365658d81976170b9ea1460d9033f39.1796286447.git.lee@kernel.org>
+In-Reply-To: <3de6323c3365658d81976170b9ea1460d9033f39.1796286447.git.lee@kernel.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 3 Dec 2026 22:49:59 +0900
+X-Gmail-Original-Message-ID: <CAGb2v66811iCcVvaZHQQohBj7O4djyeZUkwH4DTwYC34GoB0Dw@mail.gmail.com>
+X-Gm-Features: Aa3M54oPOpeb7RtINRoUbH2xoGlDrHJgob7WfEMziYOa02wEpy2VLMiX4c96U1g
+Message-ID: <CAGb2v66811iCcVvaZHQQohBj7O4djyeZUkwH4DTwYC34GoB0Dw@mail.gmail.com>
+Subject: Re: [PATCH 08/10] mailbox: sun6i-msgbox: Synchronise IRQ during
+ channel shutdown
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Samuel Holland <samuel@sholland.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+On Thu, Dec 3, 2026 at 5:28=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> sun6i_msgbox_shutdown() disables the channel receive interrupt and
+> immediately flushes the receive FIFO and returns to mbox_free_channel()
+> without waiting for an already-executing sun6i_msgbox_irq() on another
+> CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
+> the FIFO, and the ISR can invoke mbox_chan_received_data() after the
+> client is torn down.
+>
+> Call synchronize_irq(mbox->irq) after disabling the channel receive
+> interrupt and before flushing the FIFO.
+>
+> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+> Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd=
+2f9
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-please pull the latest slab fixes from:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.4-rc6
-
-Thanks,
-Harry
-
-======================================
-
-- Stable fix for the kvfree_rcu boot parameters rcutree.rcu_min_cached_objs
-  and rcutree.rcu_delay_page_cache_fill_msec being silently ignored since
-  kvfree_rcu() moved from RCU to slab in 6.14. (Zhan Xusheng)
-
-- Stable fix for a possible deadlock in kvfree_rcu() under memory pressure
-  when rcutree.rcu_delay_page_cache_fill_msec is set to 0. The minimum is
-  now 1 ms. (Zhan Xusheng)
-
-----------------------------------------------------------------
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.4-rc6
-
-for you to fetch changes up to 0983f88e2d6d734dc35cd9ba4f4c3b4082555024:
-
-  mm/slab: don't queue the page cache work under krcp->lock (2026-11-23 14:12:59 +0000)
-
-----------------------------------------------------------------
-slab changes for 7.4-rc6
-
-----------------------------------------------------------------
-Zhan Xusheng (2):
-      mm/slab: restore the rcutree. prefix of the kvfree_rcu parameters
-      mm/slab: don't queue the page cache work under krcp->lock
-
- Documentation/admin-guide/kernel-parameters.txt |  2 +-
- mm/slab_common.c                                | 10 +++++++---
- 2 files changed, 8 insertions(+), 4 deletions(-)
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
