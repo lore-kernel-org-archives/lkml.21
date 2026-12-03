@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320510;
-	b=0hQrOWhlcQoR6jWs82K6LgKCtwD7uqtf1uZ8w2wvD4tyIEdWqaHt2NmaL3iMf+wxx0I3
-	 Pur+jTlng3r6FBcyXHkHmiiV2Su9G6K8JMG9o+iOud1BK+YeXwnKYUqtC9o+/ulbu0IGm
-	 89v/myVCJmBylHv9dNp83nKMwwNzBfWeDC4PKQJD151GzoystKUJWbk0787cmbMGnOEU4
-	 U9ManK5mw56rP/ygpiwIwNlOQ9aDuCx2njtgRWNQMqFQ3rP/JRxTs1w29v3E6DC3PtKOm
-	 gxe7IPVTqxD3Vgc84DsNQI4CSftqvBC9OFl5R1oKfqdnP1shNZ0cDWeQjw93lxe9t0g==
+	t=1796320511;
+	b=L/TqSGKTOjmlOKY23IMH87Y2PwtOgqEABb9SrtnjtLT0l1NM8NltIOmZ4WO4J+4pdEce
+	 EV4tnMnwGIXrkbUJ37NNTBmTtS/5qqMdUp+4KUWhDIoniRzzL9ytpv2Gug+2TEPYlpwzz
+	 os+i0oX/zJCABGR4uq1L7wXgI+ZZ/84Zs65nYds7ZMmch2Bz2VibAGp1MMKSk+0g7y92D
+	 QHBnz+SexMeg00HPsMsjjOd/2I6Hg27wizJTpQrStMI3L9Zutqid8RmI4RkcEkCNQaHdk
+	 Sme3N/DJGeeLUqy7akntv7nRy+8XJ6zqEK9uVhfl7esBXbYiloRKSliT/BpVIFGI+vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320511;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=fgr90ZLNekiG8Ck04sSNo/AeU40iBeyYite9rvfOH1s=;
-	b=1yqZqBSWqwa+aDkFvLDxYXnpg2NnYD0xbTc/38A3asBjOtRyfTGNwMPLr317ymz8XfRL
-	 dm0Tn6vk0yEej11loU8si8KL2UFQNzju+VCBPh+ubkjnxuoX8cBnQhDb3qEDT18Ly3YeJ
-	 BwV6F0MjCQs2hkOvwIH0g58l9ASsbNRdfLpT5LIgUelANi9MuDS/P6OhENNTMkmo9/dI5
-	 BdweX5UCGP0SeWIfY2hJc4HumDhkS35rSQrw0kW4uweIA0+MEB6yqw6OeXwKfbFoiWTeG
-	 1ca5UslUDgIXO9A7we2JZSy1JonOgT8U4uEUNuBOLb5pzK/fcMsMtGcltTRNZUw8gDg==
+	bh=CCdx6cBLDM5x8KBcKQhgCqt55YtZnJYnpVY/JmnWHLM=;
+	b=cIbIRvx4pyRrGrKKp6mYzqjTl+5+0tSkNJuHwfH/XGYd3xKfxku/z1fsHI+E1FqqZBD9
+	 4UzRj42WJVl2h8AXBezPDUK7pNO7iEZ0RKg+vcDAbMtUMad3J8FGTAssx1Xe0pzIZUf01
+	 Phj7tXkRHhSybHV6M/mk28Bp6euu2sOcpHsun/bwSFL//mi2/pow//IQ0N1DVaGUgGIJV
+	 48kGaPbrAIQ8yJEXkYlO0dlIwhXA2ceQM/vx52YPvAr+/2zr24S67Fxuhfn6DejRwbZAW
+	 S551TtjMS4aUe9UQCN5brtzrSiBwRTVwL81yHpW2sggTahDuLpdkVR9/LaoleDGhf4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioSSxoXq;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aB4R31z+;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F236606A338
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F236606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C54606A682
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C54606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioSSxoXq
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so78294f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:55:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aB4R31z+
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so155795e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:55:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796320508; x=1796925308; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fgr90ZLNekiG8Ck04sSNo/AeU40iBeyYite9rvfOH1s=;
-        b=ioSSxoXq/WrIwEGcdS2XQnbvO7unmqwsblaB9/K37stN5YsRAiGCCpGHvGTn5r7QeR
-         BdxFACxWAvOnN9w468FXlBTR4Vu9ZyVsl+LIxSDYMml4rA1cXxC5S6mDw9mBxjnQnw7y
-         BkTjrUrUZDr/0t0bwG22udOfaktNKtaa/BRfBMwdEsftZEyYYpcQkG/Ag4qAuX6/1ZjY
-         QSLUV/atyU3g16a1ZakXWQNgOwbS7/OIK6Gvr36JW7jJRc55WKtASXTnyFRwo/kFhpvT
-         4K1SlfRy0dWC5++8gEMrBzlgkcs7bKxv9AiHht8HdaHznOyvYt0vCyN12Ri5ZA/03xG5
-         5t/Q==
+        d=gmail.com; s=20260707; t=1796320509; x=1796925309; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CCdx6cBLDM5x8KBcKQhgCqt55YtZnJYnpVY/JmnWHLM=;
+        b=aB4R31z+LiDOB/KE/d/KW+6l1EcwNXZa3/b+hsTUvgu4VRKiR+nkbgK2Ql+cDbNb0i
+         g0tzLVBgc59N+KY0OWEZ5sHsY5ncCAw0M6PQlHouZ8av8YaZRegLc+7bRg3AIW08id1Y
+         B34bA7Zah7lXG9BkGCHXVVHqtWXbfPat1kHjkZvwmeenfbar92w2JDduM+xtZhLYgzfE
+         3ZmlEn6ASKG1PxUs+vLrG7+5yenpS8RD9dS9pWidIa1HeQylOh4bXjNKNV7jjtN9/bWP
+         F4VrkgXqtBAx1ElwshKWRqoz6raFMuZY/LPBTXBkhn7M8cj2mwwwJ+WZHcU3QfigD6IZ
+         eDTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320508; x=1796925308;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fgr90ZLNekiG8Ck04sSNo/AeU40iBeyYite9rvfOH1s=;
-        b=RCPe/9/3nz/XBPG9OisjnALICraQWp65WrKOEBhDDVqHjBwBrdxVs67J2np0GJ2LKn
-         B3mHeQeXfWNw1jppjeqwudj6WCu3XgtCTF0lZoO6/K93THu6r8OgYjcTcQYBhYR4bHWM
-         hTbAJ/EhT8JiscFLwGEfZhAS2jbxOm8jqYKjNgpBsywf6KXfGbRj9U9LS/0LQRNC1bsI
-         iMBGoaWrB4c9Gac4AuzYw1QWW20ZIlDQNe0iQ3freH1z++vjBVw47fDAvK66ZljMBTDO
-         0MgrJ5fqp8AyLZ294O8a8klWWB3yufM1zRwU3NxQXHaO8g/Kfp7+gqqwG0GdV7BHwdFo
-         OK/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFZzEHKtJ2IAGj8QDHsU2xtV+Si+W/+/fHj60x788ygHLNY+WI1S+95AldOSBwrPt/H2OXM5g7LWorB9Zs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+e73VYwUMYzvqYMSAeK91IckK5pAeYC4VWQtyR0wCgoCJZYvxQ
-	cq+MEFbgSN434IRycSkVX7sYGML5D87ZlNDW+r50Z0rQy9QlrmDbFLIwkcnOR/Es
-X-Gm-Gg: AZFdTZdFIK3b7XUFUYrmWpyv/SU63ttltzA/6VNWpW2FRAA0yfU5mSaL4eYNcKqH1h1
-	fhDiYcoSgn1V6op0h97ORl9UrwlDXg2kyhHijlkJqzrlGlxBK7/ZFzARSNE5nSXjWnUKZfAhdR5
-	2MZHgTvCQIv6qnxG3hswtD8/q2M2qEp2Mn0QhgCcuau67qbnqsDXR5mxYqcZrq8s1ptRIGbhDKx
-	pdkYdNSY9Mg9Qqs11YWnLhXZkOwrHdlycXTyQZZSxf7c0zFpEX6Qk5Gq06SibcANul0HIs/xx4i
-	L7Plt3TaWbPpzcnk8wOxDN7ON78kUrrBf9dwhe58cjwgWIuwQHEesaKGJYRLStokP6NtLHlQKbE
-	Cr5uIsT17XKMjKzOxeI8EePsfl98j+F+DCUEFUbd20Mv1dIskx50PLWN8EzxAsG8OByXDkmIvST
-	+3WwicfZy0aON0fZ6oaGZjS5t1BmldbulC9Jywzwsk5XtcrjMA7Suxl5Rte7NizfIp8eE4O3OlH
-	geeVsGT1wHjfuSUv36wKpWwt8Z33ZYjEQRoheMH43eLBny7Yhxs4ZORxyAznGsOznVJEN+xwiEO
-	1Pt/7inl9btd8TktFOUvfec04hHAgf5xyK/Hr3I8aLXcnaxczdvNXu4atVVwFx904EF/LTjI5tQ
-	Sg+4kB6rWoij0JS7LxBuOPSi5rX2N0I32UpX6GKJ9VwHjCuw5tC6trFVR78XdWwEgm8u7
-X-Received: by 2002:a05:6000:22c5:b0:4cf:cbc0:e957 with SMTP id ffacd0b85a97d-4cfcbc0f068mr5893732f8f.20.1796320508029;
-        Thu, 03 Dec 2026 09:55:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796320509; x=1796925309;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CCdx6cBLDM5x8KBcKQhgCqt55YtZnJYnpVY/JmnWHLM=;
+        b=UygAQheDjiLaEXytMFG1gg6e0BwBplOOVb33ozRw5ibtbJFT7p9GPtztYXHU2mK/Ax
+         s83YXSBx78qnQ7qY9ft9tL53UmuxiHWT3c8HWw5xVZSQhl4jk5CV+PO+1wIBnNdRiLfc
+         s8PucutMu8C3cpDhJTi9vXLruSroD8w9k7xDQRtCcRUco5Zle8F15QVoQE1VEGlUgSQ8
+         QDZF45+M6/TePKlpLaTKrGaY1ITTfr4mzoQBj0Qf9+lOc9K8cMxmQ9SQ3L1HRDanyOCo
+         sRJubUQzrAYgTf1roYh7ElDSOf7EfKXuYLeAMEgXDah0tyF77Dh4sLbNsEy3G7ye1W4/
+         Og4g==
+X-Forwarded-Encrypted: i=1; AL+hErG/rK7Rv0MUPpt0VnrGsbvf0JWk5J5DyJrS0bczNsXfdnVjWoAieWA8MOvczQyVdZFGwZ+71w6PlPfRp5o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ivAMjHK2VqEWPUsNI48YUk2xUNEX+VsukOvstAm1e86RBrcoE
+	W96U2hsV3+JHhBSWlTzMz9TodlWU2hiF2kkRHxhKKJuFcbPPWiCsTmQEvVnrTVRY
+X-Gm-Gg: AZFdTZdpS+ibQx0+1mZvI2PJb7st5XTVG9T3w5suTmTSWTDCL6JkqXLonN1bypoz4gJ
+	hysDOcSvwCgi0cUw06VLmYYVm3ga3lOe7/GddkCluAT7ZaAJKncXEJI24MldCMLkVtzCETRRrZw
+	GrPVqVYlwLWBJC4nV3SjCFcimSHg67gnXIKrA3e/f0MXEiUwjhAuPAr0HkUDBkekIQ7+k3MlHnk
+	hXk/z9o1nh9YP8zPSQMOieGUnetF2rVCglF9s6DzH4tt5ESDGmbFAWAJAydCgLL+f5tqRiVlmHV
+	uPz0AWpEiAbtjgBXaeByWtW/gdlTNjSjbZg6VBO1DTESk+hCrkIhcS7z+kfA9y4uVl0bMjbnlxX
+	p5c8FE5dv/8CVJEzq6um8KIM3I+jKlXJW3P4DFuqgRF6fVSeyqe0v+FJ4iHX1lku1ZBN3xp6Sbo
+	3o4OwQqhJgAumiXFbKjwuUBzC1i1NJ4maY5L27wMnk7RpsztUB+mUyyTnju+zVfoOLTF4eIGj4g
+	pgPgVhP4fbsE+uHu0iHV/0hIqifsEvwlJwpTFe0s2Kldb0uvq0NfzMw4mLQV36ak6EhA5SBa5H1
+	t7KL2u6ljAY4iA/Tk9SHM7iQK0PUhGLWEhHFCsUFv9vJEdL/hzjbQWbpJST4WCN0MqnNohyiyMz
+	zINox+vLoARXePQih+OwSKllUZnfDYmKfNXVTb+X8LvWEqSEMfqpvX1+FJrH2zy7T1DImYw==
+X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr863747935e9.34.1796320509043;
+        Thu, 03 Dec 2026 09:55:09 -0800 (PST)
 Received: from PC-Marco.local ([151.59.145.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm486985f8f.53.2026.12.03.09.55.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm486985f8f.53.2026.12.03.09.55.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:55:07 -0800 (PST)
+        Thu, 03 Dec 2026 09:55:08 -0800 (PST)
 From: Marco Ziliani <rylos78@gmail.com>
-Subject: [PATCH 0/3] media: i2c: ov8865: Fix long frame lengths, VBLANK on
- mode change and gain steps
-Date: Thu, 03 Dec 2026 18:54:58 +0100
-Message-Id: <20261203-ov8865-fixes-v1-0-2bedf7e05579@gmail.com>
+Date: Thu, 03 Dec 2026 18:54:59 +0100
+Subject: [PATCH 1/3] media: i2c: ov8865: Fix the VTS high byte mask
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,72 +95,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWtSbV3iVcRCa8pYIB1EIt5ds
- fxy8p8LGAMhQ51cEPAgpmWOyNIE3NjNAwrqo0FJVWRKarEcVVXkwtOJLKTW1hjn+7IzEJM14Df
- Eoml/824ndNv7Aff9AGxzJcZwAAAA
-X-Change-ID: 20261203-ov8865-fixes-033b44cfd7a4
+Message-Id: <20261203-ov8865-fixes-v1-1-2bedf7e05579@gmail.com>
+References: <20261203-ov8865-fixes-v1-0-2bedf7e05579@gmail.com>
+In-Reply-To: <20261203-ov8865-fixes-v1-0-2bedf7e05579@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Sakari Ailus <sakari.ailus@linux.intel.com>
 Cc: Daniel Scally <dan.scally@ideasonboard.com>, 
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320506; l=2141;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320506; l=2277;
  i=rylos78@gmail.com; s=20261027; h=from:subject:message-id;
- bh=R4JVPaPduah5hlNaciYa4C5sFBI7KgAsCtqaCbP4Nj4=;
- b=xhou+wn3ZhmyCr6xqtjw8xHh9mdJXFvXTLunuWWfxeXLvNJuuma7AJ1EKL1YzKQDsMa1oSLnW
- 9XE0To0flauCl3WjYm7mEaG4O2VoF1n9hySUJCokWq2y9vchGHC9cKr
+ bh=rJOGV2OUNrNIQNWWBjcBZPCgBHsRjSEUOwtB5OMjzSY=;
+ b=oc86Oapze1mpztbRLRAc1S4PMciUI7WSvvfFpZeHCANnIfoVMEVLtcDy+qWUCSSKoLDsf02fW
+ 4IeiA/bybU6CiIuJ6PsU8XIdIpajZj+4ALtnLhGoCGI+Su+eitY7ecW
 X-Developer-Key: i=rylos78@gmail.com; a=ed25519;
  pk=nXCfiK5yExPZCMp+lfKif3gdXkfjkUK2qk7bDW+ixMo=
 
-Three fixes for the ov8865, found on the Microsoft Surface Pro 5 and
-Surface Book 2 (IPU3) and tested on a Surface Pro 7+ (IPU6) as well.
+OV8865_VTS_H() keeps only bits 11:8 of the frame length, while the VBLANK
+control allows frame lengths up to 0xffff lines. Any frame length above
+4095 lines therefore wraps around: the sensor gets a much shorter frame
+than the driver and userspace believe, and an exposure that can be far
+longer than the frame. The frame then stretches to the exposure and the
+image is black, or the frame ends up shorter than the active lines and
+the stream stalls.
 
-Patch 1 fixes the VTS high byte mask, which keeps only bits 11:8 and
-wraps any frame length above 4095 lines. libcamera now sets VBLANK on
-the IPU3 pipeline and its AGC raises the exposure up to the frame
-length, so with libcamera master the rear camera of the Surface Book 2
-goes black, or the stream stalls. It would be good to have this fixed
-before the next libcamera release.
+libcamera now sets VBLANK on the IPU3 pipeline and its AGC raises the
+exposure up to the frame length, so this is hit in practice: on a
+Surface Book 2, with the 800x600 mode, VBLANK 14760 (VTS 15360, 0x3c00)
+reached the sensor as 0x0c00 (3072 lines) with an exposure of 15352
+lines, and the rear camera went black at 3.75 fps. In the 1632x1224
+mode, VBLANK 3769 (VTS 4993) reached it as 897 lines, shorter than the
+1224 active lines, and the stream stalled with CSI-2 errors.
 
-Patch 2 resets VBLANK to the mode default on every active format
-change, so that a frame length left over from the previous mode or user
-doesn't stick.
+The VTS register is 15 bits wide (0x380e bits 6:0 and 0x380f). Keep
+bits 14:8 in the high byte and limit the frame length to 0x7fff.
 
-Patch 3 lowers the analogue gain step from 128 (integer gains only) to
-1, which the sensor resolves to about 1/128 of the current gain.
-
-Tested on a Surface Pro 5 with the media next driver plus this series,
-built for the running kernel, against the unpatched driver, at 800x600:
-
-                       unpatched                patched
-  VBLANK 5400          VTS read 1904, 30.25 fps  VTS 6000, 9.60 fps
-  VBLANK 14760         VTS read 3072, 18.75 fps  VTS 15360, 3.75 fps
-  VBLANK after full -> 800x600
-                       14760 (stale)            40 (mode default)
-  analogue gain step   128                      1
-
-The patches come from the linux-surface tree [1], where irishchug
-(Surface Book 2) and Firas Sharary (Surface Pro 7+) tested them.
-
-I used an AI coding assistant to draft these patches and the changelogs;
-I reviewed them and can answer for them.
-
-[1] https://github.com/linux-surface/kernel/pull/181
-
+Fixes: 9293aafe3745 ("media: i2c: Add vblank control to ov8865")
+Reported-by: irishchug <75328733+irishchug@users.noreply.github.com>
+Closes: https://github.com/linux-surface/kernel/pull/181#issuecomment-7234331346
+Tested-by: irishchug <75328733+irishchug@users.noreply.github.com>
 Signed-off-by: Marco Ziliani <rylos78@gmail.com>
 ---
-Marco Ziliani (3):
-      media: i2c: ov8865: Fix the VTS high byte mask
-      media: i2c: ov8865: Reset VBLANK on mode change
-      media: i2c: ov8865: Allow fine analogue gain steps
+ drivers/media/i2c/ov8865.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- drivers/media/i2c/ov8865.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
----
-base-commit: d7e7bca7169873b46e857c025c10f3336c1258d8
-change-id: 20261203-ov8865-fixes-033b44cfd7a4
+diff --git a/drivers/media/i2c/ov8865.c b/drivers/media/i2c/ov8865.c
+index 5a59cca8e..855da1d04 100644
+--- a/drivers/media/i2c/ov8865.c
++++ b/drivers/media/i2c/ov8865.c
+@@ -180,10 +180,10 @@
+ #define OV8865_HTS_L_REG			0x380d
+ #define OV8865_HTS_L(v)				((v) & GENMASK(7, 0))
+ #define OV8865_VTS_H_REG			0x380e
+-#define OV8865_VTS_H(v)				(((v) & GENMASK(11, 8)) >> 8)
++#define OV8865_VTS_H(v)				(((v) & GENMASK(14, 8)) >> 8)
+ #define OV8865_VTS_L_REG			0x380f
+ #define OV8865_VTS_L(v)				((v) & GENMASK(7, 0))
+-#define OV8865_TIMING_MAX_VTS			0xffff
++#define OV8865_TIMING_MAX_VTS			0x7fff
+ #define OV8865_TIMING_MIN_VTS			0x04
+ #define OV8865_OFFSET_X_H_REG			0x3810
+ #define OV8865_OFFSET_X_H(v)			(((v) & GENMASK(15, 8)) >> 8)
 
-Best regards,
---  
-Marco Ziliani <rylos78@gmail.com>
+-- 
+2.56.1
 
