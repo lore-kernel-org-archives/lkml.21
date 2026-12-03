@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318167;
-	b=XZriMT+TqPkrYPuHeH00zPiIQBtxFnWWuSY+PM4q1p09bJZs7Xa04YESl2fZdjtW03bj
-	 RNhRUBuD/XmK9eFtdwK3z8rJvb821AJOcfaBLB8t/YB6VfBg4mcTqjX5PjhCqh6398ss6
-	 8KhcIzdqti2kPThcCAsG5NxmsCoxGUK3Y10lZGXauODwROrRI+HCbhfzN5yXbdV/4ghiZ
-	 pkj8ccLnz0yKDmFhXenRKb79H4q2I65HSQv2UAGOpZTTVPkbC5hkwf5iYGxakTVp57whz
-	 5KpPTav36xpqLwW/1+cToNyPOXP9ifFeNI2RFE/Pa/8tKqR0TSe2rqOFXRFRFN4auHg==
+	t=1796318193;
+	b=UGC6Ivz1wfWEJkT8/lFRsVWPM6uyrfOb0yTBmGuFMYjNGLSWHUATvdpP9eaeZc9P8t0y
+	 iS88eRCvIdn2G1Hcb5iOJyyvxv8J55nSs//Lpy3yqGmY78jZNUKEkKzRMEBSppUjwDOAp
+	 917OZtvvzGZKAQluNFyzRpg9pQ/j9OgUXPEQcKlP/fleJzSi1rK7qobjjXXC6mpOSWtnU
+	 MrpFXJvv0MtoBbAHKSVEY8cGACUgyqNavcL1qNarquzxQYPUch8HKOh+KO1WnJ1OOPR0z
+	 r1A0rdkLXpQoJLs/o9sfnf7UeKyoWMcRCmsc6f2P/9nu9kp17eMtF+SZZ2inSYZKNqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318167;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Y8huXUC8tfnQpyUnmZNTjrUzgBtPp3DVnaa0E46si9Q=;
-	b=Kg1RPzj66n2fmNhDjY2xodHrK4F2H2x+Ej3Pjk4rIXkDvM+iWCu42L+Oekk0GW5AtI7W
-	 WZvpcDRs0zLL8oLGNuErEGXfMIq+Jd/cl84o8HisPpNf6CXRDWdpvuEea6DoWZodnu4jc
-	 fKjxRMmL566bquFHD+ZwYifvAbO4M7o1/7tQQX2mbUD2v5QZ31Fx5ApGPDag4qwwo5JR/
-	 7e6qh6cKzWVC97TSgdkhRnjC4rYKqjlAvOA0IipLxjw8PDFGScnj+NYj/gHRf1wOEKIsG
-	 aoHFKPj0bA5PM0Pku27p1A4M1GpcIppz0fxq19T8Pl0Xk7Fy5aah+JSR2j7fX/unAUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318193;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=4vQdzmGlgA5hbN5vbGAblfqOXD2NLcajL9R/J4oZpFc=;
+	b=LKnpOaL2VsY4acKJJJHzdCJOFKzsn6ha0yY/ED/e5ndwwCZe50S/PqdClqkOhCXZK6gN
+	 xgNXBt6AseCASj7G7Dc39DFZi7w2n3ADIvn5uuzvCicofB60WdeJfW1qFNgGTpjy7aKAD
+	 jdOmVBmC5e24V1Wv95iDui7M+r9/Tshp7F7Wtlj9PI/BMaDtkJcY6uWLVsnrTpRlNVi9Z
+	 XKCjj2NuptMABWnxLBp5jRpM/HwAldfdQqpBho3wTBvr8EF/ieTG1+6BF84UDrdQ2IMOG
+	 94wGFxdmad6wVs0o3zzkbhHSIqibuoh8WffI0Y1OoPvF1Mby+h8Wdtr19ZGfCI90hKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fK0saJ+3;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XNVHrZi1;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0D5606A322;
-	Thu,  3 Dec 2026 17:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF0D5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FEA606A683
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FEA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fK0saJ+3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XNVHrZi1
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386ad819860so14564260eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:16:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796318167; x=1827854167;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Y8huXUC8tfnQpyUnmZNTjrUzgBtPp3DVnaa0E46si9Q=;
-  b=fK0saJ+3dxUqpX3+DNEn7hdJEWWU9Y5364jWs/FuMz1HCpSai/CsPbIU
-   FcxfN6r4v6uGZ+H+4+C0dviZ4dEM2PakLM8G/Tp1ZHJUySJkWycfZ7f/g
-   4HR4WrxqNrm2POSPZJXH7PAq2ag7Nu2ULSlYqhZlE7MAqNJd9aGjy19Gz
-   0SwF9ok3GAdAonDIf3mA5ikjt8vfYmhzXFQ5BG+fgZuaFr8qOfCysHAFZ
-   R9q+jQI0cf7W8xe95DfmWrbqPQ9OVYlQfjXVaWgqHPZ6d5JqSmAfa1QXa
-   KZhX97yS0YnNqMIDKWgM8I5aSeL6FywSi7CFKWLW6VBsjZ+Lg+1niDxCC
-   Q==;
-X-CSE-ConnectionGUID: vthwvauQQeubHFrsF132+Q==
-X-CSE-MsgGUID: a24/FeX1RH6TwzLXr3YsHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5260124"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5260124"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:16:06 -0800
-X-CSE-ConnectionGUID: paSwsfQBQTeM1BYpqLHyDw==
-X-CSE-MsgGUID: Uh8E2ppMRhyuJHSYgLVAqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15624084"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:16:02 -0800
-Date: Thu, 3 Dec 2026 19:16:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 10/18] iio: adc: ad4170-4: Fix lock order inversion with
- IIO direct mode
-Message-ID: <axGj0I9Gx0kFAwSn@ashevche-desk.local>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-10-18578ab50524@analog.com>
+        d=google.com; s=20260707; t=1796318190; x=1796922990; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4vQdzmGlgA5hbN5vbGAblfqOXD2NLcajL9R/J4oZpFc=;
+        b=XNVHrZi1Uq1Ved8F3p0pPFJ4hiPK0+dc+CmrUMnfDYs4fC8PMb67wlC2lsnkcCmHgZ
+         xsZP5yjVF7O71wjgm8OdDLzCUTGvQNVO2P6BAJWHLcwuVd1GadNelADRMpwaqVkHOVpA
+         iJ2CLKlOVwaD1feAKLCOyFJ8t9fMA8lqLb0gJcEP2SthL/lXhxQ7/el1FofIw5LM6XTS
+         iekMxgKMqgh13Bkicmg3OtQluvBAcUHDzcfEJPsX9YxaGrDjjc88jtEIUGRgAe3bdR9m
+         TUlHEkoYOk8osdoUskwWL1GTqSPBdNZusCSF5grSZ6tNY0f8iak1gSviApDpXTHa10si
+         cbcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318190; x=1796922990;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4vQdzmGlgA5hbN5vbGAblfqOXD2NLcajL9R/J4oZpFc=;
+        b=egHAXocC/I35Kk5k8Juyz0EQ3hAwHTa5qJ7q7SW7in5165hqLCX2u5oMelceJ3BGnT
+         Wc+AJ5/FDSOXhIhDV+jgU4oHLdxgMdwqTF+Qf9tfAq5jZYjPrDR16XLNwlJ5r4W5nfmo
+         3pNSpVnx3It5qhcLgJIpUHko1Y5rL7O9rwSQwK0275HfWNEb8DSxcpNhQvc+Qhvz21L2
+         pGVc1d2YlerrSIJS0x1pCRRI6fZEPt17fg3lXSSY23bZwaFJ6BEvSzGKKu/PRF6oa3xB
+         R1Csx6QJWh49G7pZzORl6pv5cfp6eTWeUhzrJEb+LP6piTCvFkaepc0dlKYro6ZrVHJ7
+         wk5A==
+X-Forwarded-Encrypted: i=1; AL+hErF/Ue3Wpvx+TJrgY+gexLal1j8lz6K6bA4Ph9WlpiinMBHgalVKzu5CzIzgP37JppVEuvEgLVHquRRNToY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZO4iRFkORn1vYsBBVChzCnvQvEJg5/pVk+n8WhEBrxvzFDeYp
+	RABNzc8DMbxHMulBNq179Q1BWnhGOFOhrG8h4XurERjq3oIjiun9yMzBq7W/I1yKHj7Ut5Klauo
+	0bqSXRVOrug==
+X-Received: from dyba22.prod.google.com ([2002:a05:693c:63d6:b0:385:6092:b1e0])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ce11:b0:384:fe97:8ccc
+ with SMTP id 5a478bee46e88-3856fb58443mr47689428eec.29.1796318190213; Thu, 03
+ Dec 2026 09:16:30 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:42 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,74 +75,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-ad419x-release-v1-10-18578ab50524@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171549.438355-1-irogers@google.com>
+Subject: [PATCH 0/5] media: Set missing .owner = THIS_MODULE in V4L2 and D-PHY ops
+From: Ian Rogers <irogers@google.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 03, 2026 at 04:19:50PM +0100, Janani Sunil wrote:
-> ad4170_read_raw() and ad4170_set_filter_type() take st->lock before
-> claiming direct mode, while ad4170_write_raw() and the IIO core claim
-> the mode lock first and then take st->lock. A raw read or filter_type
-> write racing with a sampling_frequency, calibbias or calibscale write
-> can deadlock, each holding one of the two locks.
-> 
-> Claim direct mode before taking st->lock in both functions.
+Five modular media drivers omit .owner = THIS_MODULE in their const
+struct v4l2_file_operations or struct phy_ops definitions, leaving the
+module owner NULL for chrdev_open() or phy_get() reference counting.
 
-...
+Split per driver to simplify review and stable backporting.
 
-> +	scoped_guard(mutex, &st->lock) {
->  		if (val == AD4170_SINC5_AVG || val == AD4170_SINC3)
->  			setup->filter_fs = clamp(setup->filter_fs,
->  						 AD4170_SINC3_MIN_FS,
+Tooling note: Found using Clang's require_explicit_initialization
+attribute; an AI coding assistant helped audit call sites, verify Fixes
+commits, and draft the changelogs. All affected files were build-tested
+as modules (-DMODULE) with LLVM=1.
 
->  
->  		ret = ad4170_write_channel_setup(st, chan->address, false);
-> -		iio_device_release_direct(indio_dev);
+Ian Rogers (5):
+  media: amlogic: c3-isp: Set .owner = THIS_MODULE in
+    v4l2_file_operations
+  media: rockchip: rkcif: Set .owner = THIS_MODULE in
+    v4l2_file_operations
+  media: rkisp1: Set .owner = THIS_MODULE in v4l2_file_operations
+  staging: media: ipu3: Set .owner = THIS_MODULE in v4l2_file_operations
+  media: sunxi: a83t-mipi-csi2: Set .owner = THIS_MODULE in phy_ops
 
-You may return directly from the scoped_guard(). Or rather
+ drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c         | 1 +
+ drivers/media/platform/amlogic/c3/isp/c3-isp-params.c          | 1 +
+ drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c           | 1 +
+ drivers/media/platform/rockchip/rkcif/rkcif-stream.c           | 1 +
+ drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c        | 1 +
+ drivers/media/platform/rockchip/rkisp1/rkisp1-params.c         | 3 ++-
+ drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c          | 3 ++-
+ .../platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c      | 1 +
+ drivers/staging/media/ipu3/ipu3-v4l2.c                         | 1 +
+ 9 files changed, 11 insertions(+), 2 deletions(-)
 
-		if (ret)
-			return ret;
 
->  	}
-> +	iio_device_release_direct(indio_dev);
->  
->  	return ret;
-
-	return 0;
-
-But I haven't looked at the full function to be sure.
-
-...
-
-> -	guard(mutex)(&st->lock);
-> -	switch (info) {
-> -	case IIO_CHAN_INFO_RAW:
-> +	if (info == IIO_CHAN_INFO_RAW) {
->  		if (!iio_device_claim_direct(indio_dev))
->  			return -EBUSY;
->  
-> -		ret = ad4170_read_sample(indio_dev, chan, val);
-> +		scoped_guard(mutex, &st->lock)
-> +			ret = ad4170_read_sample(indio_dev, chan, val);
->  		iio_device_release_direct(indio_dev);
->  		return ret;
-
-Same here.
-
-> +	}
-> +
-> +	guard(mutex)(&st->lock);
-
-+ blank line.
-
-> +	switch (info) {
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1.839.g22a8290db9-goog
 
