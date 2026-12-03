@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277237;
-	b=skAA7vwaX0mFpnn+SheYf39hnxy2ywmbXw9ZVdaKUJypDD0fIP8wLCHg7gisZtSXDVQ0
-	 vVxN6PGmCDC0SFech8b3GsCfub1lin8tF9560vhmdZsPc8GKN4eS8gCwWAnKaxJ6aj0UV
-	 4S6YW7rYYdi20c+VDEjrqlovAJLP5WdMByEDk/+39/3Is13DHyqHkE7wNTsZom+Id6wut
-	 9bb42JX39NjTW4ovMq0AGjDI0s/r+EavCszPKn7OCgFc5AUFcCF84cYsQQHefAWFgXZcD
-	 0uweGD4rvxCdUHCN11BRm1JBal9d74NEbWZn2fAahL/g4eaHsGt4qSw38Ia1R+N39Lg==
+	t=1796277430;
+	b=X1rY4BY9KYp0WpqPwt16Ze1CGQ5GuwgdTMRoRCpOX45jAtqcs/l6cIKkDloJKF+ULW74
+	 hhOZUdGoRCVtviKWEAPXFpKQP6WF447Q+cVV9PLjBqVbAMQIiQwO9g0khTKLvMKwh5Vmb
+	 b8wTSojP9jBvJT5yLVB6qNpoI8KrG4JLiuzQRRdJsSZm08dboWDOAigDeifAkUtWjdHBr
+	 Ze8rQf3RKM+vzCRs31kab8yPts9461/uilCmZutKMu8NbvCfSu730cLO/g92fp7/UkO45
+	 6AeFbcitEe2zpz2KsitwiQ9OdlF9QaJTt7BVBnjt4MPU7q0tkgUoq/hHYBd7GZ3VG3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277237;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
-	 References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277430;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xulsp70KeTIrT8g1ziaNa0IzLaB363+XzKh/EV2/gg8=;
-	b=iBpbNAE4lK4tzQBUea0MaXYnuprH1YfCz92gNkvcjlbrxdDHV5S9eeprAucCjzqUvBES
-	 XHviAMGimHaY7Bugm8867QlbL2ydEyosqsLpMk7MPpkZ4FL8AMBD2Zdfzqf9ZvMu1tFKG
-	 +exrzHXlYkZlKVrRc6CPQn7NzkXnFnDjvjRNSqRl7phdj+tfqH1dgpG1M/TgSgCJ+jxcj
-	 USmlw5mhdLv4SBRrQrGF2epIP/QcunNCXYdyZKV5aB1u2nFcc1fcTQnypZioPx2EWcBID
-	 ODYVgogKAF1w3TcalY2sPG9iZAfOR3MBuddTplJjRMtfM8jj1U8T/Ry6tZ/13vINpQA==
+	bh=g3m2Poem94w3y+OECVAes1FfIiKUZlJaDMwK+cfhWOA=;
+	b=WenJOGjQYaJZcLGtPYrTbrWh2+a9pT+zvIDut22cEITLzy0/tWY0QHYbubbRWOUFm0s0
+	 HJcc3kNdeAWcny2OrDd7nqzJVK45we9ClGFAF1o5DPx953FL3eNFL9n5bglnQMHFLNWMp
+	 5GZX4SYNC+McTpLrXcLL2kChV5wJtiz1fX+6aZgNlJ/SIZRgb9ZNvSkw35Ql47SpAJPgZ
+	 be2kT/e7v3vqg8N8FSzVsXmzm5XgpYpk2hpU6R3P8lnTjiM9hRz1JO215SNXhEECd3bZV
+	 1VJghjrL6LNtA5W7S8/7UNE9j2vc+tgmPOCv8U/boUinMKFu4bUiCyeVpRBljGSy0Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B+P3CVwO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bb6ATsFb;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C878606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5948F606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5948F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B+P3CVwO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B900F1F00893;
-	Thu,  3 Dec 2026 05:53:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796277237;
-	bh=xulsp70KeTIrT8g1ziaNa0IzLaB363+XzKh/EV2/gg8=;
-	h=Date:From:To:Subject:In-Reply-To:References;
-	b=B+P3CVwOZJTnEtiEb1g8nB+M6vb8w/42pAFomUZHVJa+v8uAgsEoBgpTwinbzsQFa
-	 nq7qmUAtU1fVkGWLLj+XQQ19/pb2UBAkJUx3NqcNHz4TR4LSw/zAm8StzzQLzbh7gb
-	 6taUlPBRT7hBHwYc/squ0VZBpugC8ppTZ7uIOXiY=
-Date: Wed, 2 Dec 2026 21:53:56 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Bradley Morgan <bradley.morgan@linux.dev>, "Rafael J . Wysocki"
- <rafael@kernel.org>, Dmitry Osipenko <dmitry.osipenko@collabora.com>, Max
- Filippov <jcmvbkbc@gmail.com>, Chris Zankel <chris@zankel.net>, Andrew
- Davis <afd@ti.com>, Oleg Nesterov <oleg@redhat.com>, Petr Mladek
- <pmladek@suse.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] reboot: fix platform sys_off handler reuse with
- NULL cb_data
-Message-Id: <20261202215356.7c73b7e8983c231771825931@linux-foundation.org>
-In-Reply-To: <20261202215035.d1fd85e7da5b4f9071e84dcb@linux-foundation.org>
-References: <20261126214754.3630965-1-bradley.morgan@linux.dev>
-	<20261126214754.3630965-2-bradley.morgan@linux.dev>
-	<20261202215035.d1fd85e7da5b4f9071e84dcb@linux-foundation.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bb6ATsFb
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796277425; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=g3m2Poem94w3y+OECVAes1FfIiKUZlJaDMwK+cfhWOA=;
+	b=bb6ATsFbg7WtUzRPDwF2D9Dbl2KYK3V2TA6ijejL4ddrHwdbbWwV3G+vgpDfsOxKtiVJEDs5vP/aDjfTeIi/d7jgX9jXqZ39En97jU7MRWjcNZsUfalenFd0GVoh5kH+GAIDF1aJKdnDKjM/+HYoDV1aJ1T4uqvgW41NwUz7bJE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R641e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGCzvJu_1796277416;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGCzvJu_1796277416 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 13:57:04 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: andre.przywara@arm.com
+Cc: mark.rutland@arm.com,
+	lpieralisi@kernel.org,
+	sudeep.holla@kernel.org,
+	salman.nabi@arm.com,
+	vvidwans@nvidia.com,
+	nirmoyd@nvidia.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] firmware: smccc: lfa: Cancel PRIME after a partial failure
+Date: Thu,  3 Dec 2026 13:56:54 +0800
+Message-ID: <20261203055654.2456095-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
+References: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,48 +67,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 21:50:35 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+Once PRIME has returned CALL_AGAIN, a later firmware error currently
+returns directly and skips the CANCEL used for timeout and interrupt
+failures. This can leave a component primed while another transaction
+starts.
 
-> On Thu, 26 Nov 2026 21:47:53 +0000 Bradley Morgan <bradley.morgan@linux.dev> wrote:
-> 
-> > In alloc_sys_off_handler(), the check for whether the static
-> > platform_sys_off_handler is already in use checks handler->cb_data,
-> > which is a weird assumption since cb_data is optional and callers can
-> > just pass NULL. If a caller registers at SYS_OFF_PRIO_PLATFORM with
-> > NULL cb_data, a second SYS_OFF_PRIO_PLATFORM registration gets the same
-> > struct back, overwrites its fields, and links the same notifier_block
-> > into another chain while it is still on the first one. For example, on
-> > xtensa ISS platform_setup() registers iss_restart and iss_power_off
-> > this way, so restarting calls iss_power_off() instead and splices the
-> > two lists together if any lower priority poweroff handler is around.
-> > 
-> > To fix this, resolve the mode and list first, keep one static handler
-> > per mode in platform_sys_off_handlers[], and check handler->list instead
-> > of handler->cb_data so a NULL cb_data cannot slip past -EBUSY.
-> > 
-> > ...
-> >
-> > --- a/kernel/reboot.c
-> > +++ b/kernel/reboot.c
-> > @@ -394,7 +396,9 @@ static struct sys_off_handler *alloc_sys_off_handler(int priority)
-> >  
-> >  static void free_sys_off_handler(struct sys_off_handler *handler)
-> >  {
-> > -	if (handler == &platform_sys_off_handler)
-> > +	if (handler >= platform_sys_off_handlers &&
-> > +	    handler < platform_sys_off_handlers +
-> > +		      ARRAY_SIZE(platform_sys_off_handlers))
-> 
-> But `handler' can be allocated with kzalloc_obj(), so comparing that
-> pointer with the statically allocated array members isn't meaningful?
-> 
+Track the firmware-requested continuation and route subsequent errors
+through the existing cancellation path. Preserve immediate first-call
+errors and the existing timeout and interrupt behavior.
 
-Well.  The comparison is officially undefined in C.  But I can see what
-you're doing there and I'm sure it's OK in kernel ;) But can the
-comparisons easily be avoided?  Or at least commented.
+Qoder, an AI coding assistant, helped analyze the PRIME transaction
+failure path and draft this change and description. The submitter
+reviewed the change and is responsible for final validation.
 
+Link: https://lore.kernel.org/all/20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com/
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/firmware/smccc/lfa_fw.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
+index 0ddfe7b98f5d..d876262b93cb 100644
+--- a/drivers/firmware/smccc/lfa_fw.c
++++ b/drivers/firmware/smccc/lfa_fw.c
+@@ -493,6 +493,7 @@ static int activate_fw_component(struct fw_component *comp)
+ static int prime_fw_component(struct fw_component *comp)
+ {
+ 	ktime_t end = ktime_add_ms(ktime_get(), LFA_PRIME_BUDGET_MS);
++	bool prime_pending = false;
+ 	int ret = 0;
+ 
+ 	if (comp->may_reset_cpu) {
+@@ -521,12 +522,16 @@ static int prime_fw_component(struct fw_component *comp)
+ 			pr_err("LFA_PRIME for component %s failed: %s (%ld)\n",
+ 			       kobject_name(&comp->kobj),
+ 			       lfa_error_string((s64)regs.a0), regs.a0);
+-			return lfa_to_linux_errno((s64)regs.a0);
++			ret = lfa_to_linux_errno((s64)regs.a0);
++			if (!prime_pending)
++				return ret;
++			break;
+ 		}
+ 
+ 		if (!(regs.a1 & LFA_PRIME_CALL_AGAIN))
+ 			return 0;
+ 
++		prime_pending = true;
+ 		if (ktime_before(ktime_get(), end)) {
+ 			if (msleep_interruptible(LFA_PRIME_DELAY_MS)) {
+ 				ret = -EINTR;
+-- 
+2.47.3
 
