@@ -1,85 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316453;
-	b=S5IcIDQcyITG/sIJp5l98WPmw+P8mcQjjsoFMrhRUk9kfls2eKnBjIBBpfHxOz9+FPXh
-	 KgbdMrIyshiq1jC3x/3ocqLzT8S9VcswWNKWYpQ6WdV/xfzWOZH1ntVbHPdcMLdOG8nx9
-	 UGwPmo4QrB45QX1TbD3HLaFJ9FE99d7by4Rx/HtIfwrcc2mxGJidnlAuBjM8f7bcXnECN
-	 RY3GjQGhn1CG/+P7Q3uw24c4nz6qLsWotErKbs8gtUf4nmpTo4j77bMhWC2i/E+kFCeVx
-	 dqJ1DNDyF/U9enap/miZJLTko8yCZ2LrfuO2uaoKbJ4CYl0s4mayYmB1QZ8FC0x4G3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316453;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u16kE+gVD20jMhG76ePxu9pHa2+Z2nXTUkqP0wnA4oA=;
-	b=TtXjqGGf/U4XLLSiR8l7QqsA5T/Qlgmf9K0kvXxYvDloUpYXLicgjBbfQAfdag5sU1zr
-	 Egsy42zjlsX/LH46WR7C2zcVm9JXbmCGKST+s8GajYVYwwMEMkrrtj8IrWZerFbGB2uaK
-	 U8vwLoTVVsp1UbNiA6vdou6nd7VnHNFwJPYR4dEsZ8hnxttPEbTtnMaIE0Moywdh2jkT+
-	 XsJpafwNJTGCeXn4dJxWSzjRmM5Qxy2xWWiUUsb/k+KYGSJMQVZdx4px88Oe3aEVr5Mb+
-	 1FG5i+8JCLHFvy9PkijoN0C94agtPxZ8Wmy2wHYp9W54ZQOcV/eCI/kUGnMbqOBK93w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m;
-	arc=none smtp.remote-ip=125.209.209.22
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796316448;
+	b=jlxfX7cZ3zxBLKJDO12fSBc4nM4KuP8C2CAB7LWDqxuF11G7jRYC/0YJ5Ix5z5XIEZy4
+	 fs7PDY3z69jPBLQXMRO1SRv2d6cGSW+aAY+7mGw0ICwfgvRnI3ubLX+74CrEEPZXpsllF
+	 r7nc9kpdlegpjzu8b8PIlBcPdK6R02uzWYNBv7OfUpIfm7NWQ4xCL9skD2tQIqGmTH+EG
+	 60S5wZqdzJl8nNa5KUHCLsLyAAXkNgqaMn98nfWHdotoRu6apfW/1arJNAXkCA5CNGu0h
+	 pah/e8sfOj4iL8xcBlaEqbSZ2rdGQl6SjQVbjSQ8FumX9jxxW6zVLkn/I0Wh8QJ8ZYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316448;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mZFGJODwt13Kaxo/nSWObq657hDmWxnqau/49CLycLo=;
+	b=UEsvhJY5LzuCcxxSoPmS5yAipl+iK1iI6c46qaoW+NrP6dnjJWse9zLW5jM90cUmrPJS
+	 UbAmCH5Xj2bKs4WBQRsnvsOZmVhCbbDuIoF/hI7dDCoVuufNl7CK+q0fr8zhJQKkGqxw/
+	 mD8mYjn1yxI4haplUidTYSKeo2+HMOZuZHjUjGsnwMnKeJlYxdZYflLgeT+YQuxl0BI8w
+	 4y3bjLcsyxendf4z/vKsBmlShff7BO2eRWPnMlYgWq+XpJSwQY9YBJgDvMPJ3rZ+Q3Jm2
+	 yny0CYwgalZPzo93D5YlRzhskkRKM0JzyZTKe/BkyA15qUCZtAZymeR6xT3YqeVO4KQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pc4kbgWP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.6
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010006.outbound.protection.outlook.com [52.101.61.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B4606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650B4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09962606A322;
+	Thu,  3 Dec 2026 16:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09962606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316450;
-	bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=MUrC838LlIlyAq0vtgE+/QPI78wXfqmb9eniZ+JVapzUggokTNn0FgMxlw7BF46QW
-	 06uSBIl7L9ZVlps01XL01g2uFiAmAvWDlAU6Jg0TqCcXlJpCvdjgb9S7iGlxVqh6EC
-	 MJK3Ibbu5Tc/zD0+fkqTLKuTdlN8tWeDafhuKVJvDQoJLmqaa5EL2a3i4/Ac/H1B09
-	 tXr1vb5WlkyCDWRrY9QQ/3pUjqqSR999YWN4qXR4d8w9JI8+cx9rK46lvNQ2kfeOpz
-	 xA5B0BEXK9VGzmlQZO6zvxkqEAx8HUX/BzAnNvKIxH2VfMd2gs9AxDqOkBidU0thsp
-	 Jg75iwv8yETMg==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id NKuFS7bDQouht+TI3J4tTA
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:47:30 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316450; bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=TQWdCT9m2XFw3i/8Ib9bOWrIcCWMeeReoUgSF5Fv+M526YEVw8hQ4gYLCGBQaecnn
-	 MfmWdXat21biySLrq355amSHCgDVRGrehy6qu9MEoU72W3ZZpaL6pbIYBs0xR2hwFt
-	 v6SyZx4R8GI/StRpg08a82hRq6mdzEdDc3mWRuTi9wODyoSdgIj7s+ykuo0Ob/W6gm
-	 3rM+BLf6IGVTa0M1BWQZE9T7P02yGT0n6mrYGaF/VV/+uw96lG4yzTUFSDzkyk3i1Z
-	 3Ds90EEzSgL6bxcugNbqK3AAH2yGYhLAqO1kGTNy1W0E7RZ8fF/BFesXCQfXahxCft
-	 LMXcKXxFMnUTg==
-X-Session-ID: Fuwzyg7zTdSrNsrv4OjC7Q
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: Iwb/KoMlFqJZ+HmmFxgd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Fuwzyg7zTdSrNsrv4OjC7Q
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:47:30 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Milan Broz <gmazyland@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dm crypt: validate TCW IV size
-Date: Fri,  4 Dec 2026 01:47:29 +0900
-Message-ID: <179614474316.1073624.12868478681785690474@skku.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pc4kbgWP
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wC4FP0pwIH6zeyH5XiZwfapbCJ92Dibc9Rsl2A1O1u64oopNEEmfo+oi9MRGCsOwXARrJXLKl6Hmg47l9Or7RR6GF48FQ5IizaNYxgelZFMSH/X4S5ICMkNO5+sAaJLj15EwWgjVmcsfZh42VIAP/wzxBOLIUNzPLePtDC7CMM+amVz1XwMpuNlwbsfQ3aYl0lhbHqgGdceVIyUXfCj6UdqVIiIFFrqz0IySsWZR4llbcZ8zAapDHIrAJsm3yZaEjA/zIqYVEM2JHH0YJAHGzGT3iIU0A9GtHhLsP1Np0oEmjecV7X/X7zDLz/KBFHI8/5f2ph5xY6HaSqWOWef/dw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mZFGJODwt13Kaxo/nSWObq657hDmWxnqau/49CLycLo=;
+ b=oDXbCkr4/0ndigVGLVVI8DW5U1A70stoNAfzqjBnoZ4it448StVSJJweT4DWmzRuImUnkym1PDTgxfGjpvDEQf71GAW+IZg6flxnE/ikVIRqpq0CCdrgwSP30oye1LK9Sc8ffBD5/sJxDI5kzQNuJq5BuRrV1cFgE+t0WM4uqrt/8OZlXylwA3hrr3zHw6z0y/R52Omn7Y7rZKuFxtDvaVbNMzvUuNc5+GbN+4rzVYj8D5eX+rsnJ9CwMlBDrep+PoUObx/TTB8ynyP9fZmiinQn2WPU+1yDClyCL8XxttfI5ZBZv+42kvLzW/ED5jhcocxA/RNL+FXeUJl/EuFlSw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mZFGJODwt13Kaxo/nSWObq657hDmWxnqau/49CLycLo=;
+ b=pc4kbgWP5udVtFPW3bm0E3bsJFnZRebmvHHx3Q9k+fN75hNWQJmIh++H8u2nDvA9QHpazOjvDD3VE8Qlcg/0kKn+Oc6QU6JqBAS7AwNj9elsetGHJZWvJR7+Sl2rnkA4NUtw0ea8m4mytnG16QQmX2jy8dbQdPx3sbBiTHA04n0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com (2603:10b6:5:39e::8) by
+ PH7PR12MB7795.namprd12.prod.outlook.com (2603:10b6:510:278::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 16:47:19 +0000
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e]) by DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e%7]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 16:47:19 +0000
+Message-ID: <54d90117-eff7-406b-b3f9-edb30414997e@amd.com>
+Date: Thu, 3 Dec 2026 08:47:16 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 3/3] PCI: Extend link-up timeout for AMD Pensando
+ Vulcano upstream port
+To: Lukas Wunner <lukas@wunner.de>, Brett Creeley <brett.creeley@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>,
+ "Nikhil P. Rao" <nikhil.rao@amd.com>
+References: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
+ <20261202-b4-pci-link-up-timeout-v1-3-04fba0824d63@amd.com>
+ <axEqTO8ZA7iiEYky@wunner.de>
+Content-Language: en-US
+From: "Creeley, Brett" <bcreeley@amd.com>
+In-Reply-To: <axEqTO8ZA7iiEYky@wunner.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0209.namprd03.prod.outlook.com
+ (2603:10b6:303:b8::34) To DM4PR12MB5389.namprd12.prod.outlook.com
+ (2603:10b6:5:39e::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,63 +101,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5389:EE_|PH7PR12MB7795:EE_
+X-MS-Office365-Filtering-Correlation-Id: fc5c1147-28e8-4df4-a2fc-08df515d184e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|4143699003|22082099003|18002099003|56012099006|10067099003|11063799006|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021135927099003|261009223027099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	z1X2318GpRp4TXFqEZLI0ubvAMP1XcOrUd9/9xx5axQucUGcAa6eKMHtesqYlD4203D5pLmi/7hpTQZNwGnHAvADIRn/mymdV+IpA3IKBIp0+FznezwY0MYxeAtyZENqumrH5uTreqGemJGal0lc6vYeJo1ltvWSex6MlokPXIRDyRK4+OtTsve9xW1SWoA5rfc5fwLZ66UVTLjhlCXR3Bowlq8MU50SOQiNr7Ew4bNpQmkqLKhGHsyI7zExcf27rnXgTcYLr6RUmRl0S4GJKJA1xshUEjhFzWnZfd0GJv4mFTGWAFa9sqD6yPPX1lgqqwAFpH6Sa+aTda25CA3pqce3ab1WbseaQDw7ONH50xcqxG066TuOwmMPJ9ElQxL/MW5BsAGj8BuYfY8BLFzVte8gFCCKz5AV7IH4IryzlFg4e8ZxDvNiuNh5CJ/zO5d9nZFfPW0wpenUq9fn+eNco06dCdBu4w1O4viAM0ZTsmGIgDbiL4GVaB8Q9fsJQxDEYP2c5qXfoo30XKljNi/u9BWAA9QzEEDN9UO4gsG3lI1SUjg24HyRiAKtur2N58GunEVhhncQS9bhQENnm7B+pFgLznizGtU4164JLGty7UWXIoSllLO/EqEf041F6pIX4A5wjZt990w4LQUZHhkeAMg67jJdwmNnBq0OUN+uPUQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5389.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(11063799006)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021135927099003)(261009223027099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cVFlM1Jlc2J6dy8zR1Avc3B6VENkMmNaRGtwcnFwSys5TDVxK2NndlVlbngx?=
+ =?utf-8?B?Vy9zWjdNMjNERjcxZWRCanVnSitxQm1kWjhBblFGdXdCTnpIbTBtMW8rVm9l?=
+ =?utf-8?B?ZlY3aU9Qb3NzdEgxcUZBQ3BuVkJpK04rM3FnVG1mcDl1V01KMjVva2UzejF1?=
+ =?utf-8?B?Qy82L3d1S05kR2pIcUFMTHk0VGhqeEduV0kvcVd0TGs4ZkhSdFZYczFOMldF?=
+ =?utf-8?B?YnZwdXNtaUsveFg1TGhrbWthOHM5L1R5NitWKzNSVlU2c3FySzhCVnI3Z2RL?=
+ =?utf-8?B?djcyYlUzeG1DRkcrWGpxczdDSVJ0VWhDUGNpbHBOeXN0NE51SktXRkdLa1d4?=
+ =?utf-8?B?L2RlU244YnVYNjBjVzZSaEpXcGhLbTVMVnRqMEp2VURsendSdjh5STN3dm51?=
+ =?utf-8?B?dVJXMnRnajBrLzhSRmthb0o0TmFWbzJoem1BUWo4alRFaTNyZXlGUWxtY2x3?=
+ =?utf-8?B?UmttRXVlZWpOOEZzRnhKMFdXNjlvSSs4M05ZNHNaL3dhaitDZTFiaWphYW9u?=
+ =?utf-8?B?SmJmWFIyU3A1VWRRREJFRWYxcHZHOWNrTmNTZG5ZUUViSG5ZdmFuRFFBYlo3?=
+ =?utf-8?B?cC9HQ24vTEdnQkJlMVhBQ1dlRXJ6NHk0YWhWUVc2SmFWZE5iWENDbnd1YjdB?=
+ =?utf-8?B?cGhyL05JU04rYnFUVGtaWGN2dGhWUGNFUmwwcmRZUkswU0ZWTmV0NVlCa3Zn?=
+ =?utf-8?B?b01yeGZHekM3d2Y2WW1JaC9EUWhnY0p6N3hlWGJxS0RRQjI1ZUhiUkxHZFZu?=
+ =?utf-8?B?WEthSHAvYjlHY3JvM21nK2ZUaEFpRmR3RG1xWUNyVksva01pbkJFQituNitT?=
+ =?utf-8?B?RkpuWXJMcmo3czh1K0lwaWxiV0xacDNYSHloT0pqNXhlUk56TnJTcFBhVHJW?=
+ =?utf-8?B?YmE0cVR2TUw5MjdSNnJKbjdTY1dPNDdJV0RVL3l5N0dmQW5xeDJ2czBIckFT?=
+ =?utf-8?B?YjB1QnlwYXVGWDRVUHp2L1hrd3dnZS93K3N4TFVNWGhDUEpPUE9WOFgrTWF6?=
+ =?utf-8?B?V1VYbDlIK1RPeUgwU1IrYnRzam5wNjlNd2JxS1YyK1k4NzJDVTh1NG9QV294?=
+ =?utf-8?B?cnVieVZtSXJ6dFFwMEd3dktqZ1lWYnhNOEFxSVE2clhHcEhqSTgwQVBwY3ph?=
+ =?utf-8?B?U09zZDAzNVQ1aTRITmpxT0Z1TmhmSjhjZVZsdVgwVnJ3UWVDbEk5NXhKbXpK?=
+ =?utf-8?B?MFQ1bXVxRDY1b2hGL0IrbEtPR2Y1NC9qTXpqK1QvcnR6T0JMdGdCcjFJTVpq?=
+ =?utf-8?B?bS9uc0VXQmxYUFNDd1ZlUXBiK3VZa0FoSG9OZTlWS1EzYmxnMnh0VktJSkxI?=
+ =?utf-8?B?cVhrbHFNK0M2Y3I2NlYrd0I1OG5lZW94blRkTTNNUkxFOXQyTUJRQWFvTG0r?=
+ =?utf-8?B?Z1VESm9QYmVwYVVrdzE3NllYWEVQaDNIa1NyYWJuUDFSanBsanFUTnpKeVMy?=
+ =?utf-8?B?MnA5NGhPVS9sSFFFYmxlczlZakFLUlRkY1JKMmN6Wkp3NVF1SkNhY2gySnQv?=
+ =?utf-8?B?L2liZW81M09LTmM4eEd2MXBtNmtqNEZaLzJ6R1d4SExGQmZwczhTM0t0MVJ2?=
+ =?utf-8?B?U0R1dVdvNW50NzhobDFCV1o1cFVXYjlweko1em1tVE0xM3c2Ri8ySEdrVW9Y?=
+ =?utf-8?B?NmJwVDR3U0RQaDREM2YxOWZ3bTR6SXVXRnI4ZWtNOUdTeTg0RkNUejdCTkxY?=
+ =?utf-8?B?cFdGYi8xZysxOHBHNUZQUktOZmcrTzAvdDJ5djJhS213M1B2YkJOQmNFamhN?=
+ =?utf-8?B?ZzBPTllRYitjWFpFYnRGSWFKaHoxcCtFMG5rUmlpVktvc04rNlRiYWFOZzdx?=
+ =?utf-8?B?Nm5kNTFsWUpqWmR0ejFQWWpHRFp4TzFlbE9QMVRFazY5N0l2UEViT3pqQUFQ?=
+ =?utf-8?B?VmRtbEF4aVFRdW9GZnoxRW1hTCt2RnpGR3VXMU5ZTCt3aFBSNDZtUEpzQ1VI?=
+ =?utf-8?B?Rm4rSWFZUjZRQU96V2xWdHlEY3FKWk8rMVYrcnNlMWx6bUFHTVlkay92TWtK?=
+ =?utf-8?B?VTVlYVI0aGxhbGRHYlFkR0pncWl3aHZmNGZ4c3dWOWFWTVM4REUyT1RVM0la?=
+ =?utf-8?B?Rkp6NGVoOXNNM203TVZsTlRpNWdnUHFrQzJQV0hKRUpNbUM3VWdvajlsRlFU?=
+ =?utf-8?B?TkR5anVJWFA5OFQzbXBlaURTd1lJazI4cFc0bURKR3czWFE1QXVadGZMZWN0?=
+ =?utf-8?B?M0hpMkpubUkwdlVOdFJuVGQxOVBUcDdyYWgwRXJoY3ozZkRTcUd1NU1hUTZq?=
+ =?utf-8?B?RktoQ2RlY3E2djlnUmJIdjBITC9jRmRlOHNRcWlzYUxPQXA1VS9YQm1GVG5H?=
+ =?utf-8?Q?gCj3gdUx60tQ+sfLrI?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc5c1147-28e8-4df4-a2fc-08df515d184e
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5389.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:47:19.4496
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZsRvaUljLnEB+B46R+hArwflANlX+bkN7HEv6rhOySa5SohSTofVgHsrBOh1elitLfJj46wqkF2C7gqRPn+ytA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7795
 
-The TCW IV generator always XORs an eight-byte sector number into the IV.
-It repeats the same eight bytes when the IV is wider than eight bytes, but
-uses cc->iv_size - 8 as the length of that second XOR.
 
-The capi cipher parser can pair TCW with ciphers whose IV size is outside
-the eight- and sixteen-byte sizes used by the legacy TCRYPT format.  A
-wider IV makes the second XOR read beyond the sector variable on the
-stack:
 
-  BUG: KASAN: stack-out-of-bounds in __crypto_xor
-  Read of size 8 by task kworker/u8:0/13
-  Call Trace:
-   __crypto_xor (lib/crypto/utils.c:45)
-   crypt_iv_tcw_gen (drivers/md/dm-crypt.c:698)
-   crypt_convert (drivers/md/dm-crypt.c:1560)
-   kcryptd_crypt_read_convert (drivers/md/dm-crypt.c:2164)
-   process_one_work (kernel/workqueue.c:3497)
+On 12/3/2026 12:37 AM, Lukas Wunner wrote:
+> [Some people who received this message don't often get email from lukas@wunner.de. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+>
+>
+> On Wed, Dec 02, 2026 at 04:43:28PM -0800, Brett Creeley wrote:
+>> +/*
+>> + * The AMD Pensando Vulcano 800 AI NIC's link can stay down for up to ~12
+>> + * seconds after the card's SoC is reset.
+>> + */
+>> +static void pci_fixup_pensando_link_up_timeout(struct pci_dev *pdev)
+>> +{
+>> +     pdev->link_up_timeout = 20000;
+> Why 20 sec if only ~12 are needed?
 
-  The buggy address is at offset 40 in crypt_iv_tcw_gen(), whose frame
-  has one object: [32, 40) 'sector'.
+This was the worst case that we have tested so far. We wanted a buffer 
+in case there are other situations where this is worse, which would 
+require a future fixes patch to increase the delay.
 
-An IV narrower than eight bytes would also make the first XOR overrun the
-IV buffer.  Accept only the two IV sizes supported by TCW.  The issue was
-found by an LLM-guided test generator.
+Thanks,
 
-Fixes: ed04d98169f1 ("dm crypt: add TCW IV mode for old CBC TCRYPT containers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found while testing dm-crypt table combinations from a
-research prototype.  The reproducer creates a TCW target with a capi
-XChaCha20 cipher and issues a read.  With the patch target construction
-rejects the unsupported IV size with -EINVAL before I/O can begin.
-
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN); the
-patch is against the device-mapper for-next tree at 2ee78e96ca18.
-
- drivers/md/dm-crypt.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 010a72020803..853f6e5af7ba 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -615,6 +615,11 @@ static int crypt_iv_tcw_ctr(struct crypt_config *cc, struct dm_target *ti,
- 		ti->error = "Unsupported sector size for TCW";
- 		return -EINVAL;
- 	}
-+	if (cc->iv_size != sizeof(u64) &&
-+	    cc->iv_size != TCW_WHITENING_SIZE) {
-+		ti->error = "Unsupported IV size for TCW";
-+		return -EINVAL;
-+	}
- 
- 	tcw->iv_seed = kzalloc(cc->iv_size, GFP_KERNEL);
- 	tcw->whitening = kzalloc(TCW_WHITENING_SIZE, GFP_KERNEL);
--- 
-2.43.0
+Brett
+>
+> Thanks,
+>
+> Lukas
 
