@@ -1,81 +1,58 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796282799;
+	b=l4VWcHpl+B7kep4mhSMw4nWrbCUpMIpz2tTKmTyOuiDRg8PwbwRJzBImtA+I2bSQdhGq
+	 giIrSxmla0Lo07WDBtaCQdPgXl4BcP2gf0fHxvHxpeyCHiMZRVx7YM9DA3MLPfl87u8Zq
+	 RU23f6dJrcT6iWs48L9bmHR3SzgFT0pWZAfohcV1x+mQ5dcepNx7N5+6zXT9tnksCUtmY
+	 0yPFspruyDsorPfaIt7V0Rz5Fwv2x7+xgKe8OKD5P9Dn0bEKAD38J2L+tG2GT05FFYnZ8
+	 ZP83804XZXt4jEbX3nbRUFqcc/Tf/pHWwCOSzgdv6VShBFt9F+3nX4134/MpU0dMwhg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282799;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=YtpdX64ycwoMhSKNFwoO32a81+/vcW699d67wrJ+Bvc=;
+	b=PWDy96yo2nBhELQW0qPxbyX3TMerwCjbI5psAi/VD/yAfoXDLCqMg1cQ4NTrMun5o9c3
+	 WPC+/OpxodFPusjI6HVgH5rDNH33dbx+n8fHRzM4DaKyXPcTTD0kLf0cClukVVqtpQWtg
+	 f4K0rNa6gAgJWyLBCueaFO93mT2ZfsVzvS5kYtwNhfFCM/GLWtk2QDHWxA05XPsPpTBfO
+	 TDc+3atACpVVWw0mSfxiqd4PgoZ1YhNwRJbIrdjNR5AKS+8+rn+xaznXElurd7F1o9Wyl
+	 rR3zOhWnOcc8ndmhp0zHpB0m+AseYHcKJZsX8e2F5lkpwzderFwd5vSMcW81Fz3Iaxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PgtJpmzP;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62D8606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A62D8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEED606A322;
+	Thu,  3 Dec 2026 07:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEED606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SXUA7Wp4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IeCDZiQz
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kThg607793
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 07:25:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8OtS4mpt2xUUnTQgV1yWNDlAHUGnG4zCvYiA86/8d5s=; b=SXUA7Wp40RCr3yv7
-	wFXjyt/dXfyH83fHbdb9rAZbPOvSaVeEWhKpj8gKwra2c3BOnoWE65khhFEPmY/Q
-	hIwRIzqZG2EENwm9+FITIB0vAXBkm3WDrh5xg99OH4hEky3DIRazMX/ANp+N9tr3
-	KcMWo8s8WGZTW33QqK4/uqZAsQry1LCMxsHqBA8tPBe5+uXe4lmVlR4XhHWw3Bjj
-	Vs9Z6WvBeCP73gsoPrw6gFCmiE5rs3wS4bYbn/CWrzW0Hoj4zocoq6ESkcXPOZf3
-	TEjjReku3/yY8edjubbVHLtP6YJyZwwWti9POiIsBTL6NtYa2JTf18HNXYORO+0E
-	HE1zMA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jayjds7u1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:25:04 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b421417c3cso12266764a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:25:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796282703; x=1796887503; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8OtS4mpt2xUUnTQgV1yWNDlAHUGnG4zCvYiA86/8d5s=;
-        b=IeCDZiQzWEmAmf27XZIm9cALiPByteaI5D3PQga4fB3jyGNH7AaZ6EKF1UGSt4ncOg
-         DRRcL8clUHeDc75qZ9Ha4WeIjOVSBCrF6A4+C1u8aZqv8HpaUnoXSIybh1CO8C+EMaTn
-         FeAtLH0lsLhpp+piyqoPLSz0fVxa3q71PLxCqVRgTeN9FSiC31nkSHxjVmMsGK1fKGCs
-         zd+tGs2Z/VqiO1javrQr1BFBvkI9cKOxHj3OwJBlOQjsZGvc9++j8mRmJQ/ffFPFCvNG
-         dxU1hrxy1HuEPQFvrJWCItf+NvjAe5G4IQcXvRrLm7BrfqLAhKBh5k1Pno4QJCWl+1P5
-         TpDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796282703; x=1796887503;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8OtS4mpt2xUUnTQgV1yWNDlAHUGnG4zCvYiA86/8d5s=;
-        b=1nmEivlJ+nj8g8C9GsjAcqQtt+CzbAa4iGRwjLWRl+jwT7xmRQeQzYQNf+VMBW4h1r
-         i8KYuSh11zH6b8a1V7QnE3sB2UJOu0ogIJFOdQHvGNoM/CZq8of4RV9Uov/LDTfVUbWp
-         GQ56MvZpo4mnJX6zgMFZaq4yZeZ4VpYUwWaTlNQwHxnpfWzBQekC4ToCJjGGT3IyJNls
-         OJZjssozbTseiXBBX1Z5K8DGFvMXIeWkCkUyTrsj8Dz7CISPWP69/on23yZ1JhZ+OUSb
-         Fm01HjhSDVxxC4BYgBHUHd6nnqb81yBW03Webz52z+C2ZT8waBE7gopnUbLL2Psn2AsN
-         1sqA==
-X-Forwarded-Encrypted: i=1; AL+hErHCQk6eo8s3ZQDX8qtQmMA1GVCyJ2PEM+/I77uHniZa0D8/BPdARGPbu52A16frlyWoBEYNrxg8AsakBis=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Xns/xXJulcKrCPMSRSqsSn8nj62zhM1FA7hTcQ0YSjexPk3JM
-	hK3BX/MkkvZlI2jmgyt+EbKf0xbE0v7QxkPlyUN33Lkke8xi/+I/hKYpW3Qa9KDykTH3HWj4jyW
-	a/gr2lYfbKOqLS2twQBavJCKP17a22xAiuVd9WGHqrptCuERpP9Y1Wl3AHkquw3XMnic=
-X-Gm-Gg: AZFdTZcrZ9jqn0GQH/o8JgeM0z7vO+ZB4NJUajl0YN2E+9rtgLbYJS6Fka9+0P0Qa7B
-	vDRBabiq8T+0aUxcvdLKdegXMckfNnpBJemI7UgXDhf8c6ePjlM0Csg/dzeaF83ic3eU8iMOtlN
-	WsCMzMkcJAW2A54QYaPPnRTDF3C1p1MgPY9VLweV1B4ALkknpBmi513qBw1MTiAqkGwUihsWtbP
-	Jm/tmMp1ejBegksfViAGwGAD23Gy0+bFNNIZEv12mI/AqxyO4Hp48/tte1vuk9pNJ+tdbXKt22n
-	X7KHc0pfptFb3KYXbZy5S2Xe7JTWGaizBO64hmb3I5rNEk3WX6/5Gs7LZHF7PNtL29AFq7SM8Ax
-	ygHVM6c8hIgSiDcl5hRS+R7KIzrp2RPsk0BE6c6sLVATPMg6UDtl9VpPTLN7eHkTW4nA4/B77kL
-	IaxYY=
-X-Received: by 2002:a17:90b:3e81:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b41c92a389mr38713801a91.40.1796282703286;
-        Wed, 02 Dec 2026 23:25:03 -0800 (PST)
-X-Received: by 2002:a17:90b:3e81:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b41c92a389mr38713787a91.40.1796282702765;
-        Wed, 02 Dec 2026 23:25:02 -0800 (PST)
-Received: from [10.204.101.118] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm2903758a91.10.2026.12.02.23.24.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 23:25:02 -0800 (PST)
-Message-ID: <3244ebab-fc08-4dff-a3f1-07a8ef21f7f5@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 12:54:58 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PgtJpmzP
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=YtpdX64ycwoMhSKNFwoO32a81+/vcW699d67wrJ+Bvc=;
+	b=PgtJpmzPHwPyzd0txjFOZZUVfiw9rU+K7ztlAYi3KBxmFvvoGWXdFMOpzRVseEuANi8e3L1eu
+	xLlHIB0bCcWKeB0KRtd18yfRv+cThfOy08Z7Mx1bHUNBwSCHg+0TtUpJsCiOQ0tTOcgHM29JkB7
+	I4qlNtxXs7v9MQQx19k80W0=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jg5lC0vy2zmV6c;
+	Thu,  3 Dec 2026 15:25:59 +0800 (CST)
+Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
+	by mail.maildlp.com (Postfix) with ESMTPS id CA7FA40563;
+	Thu,  3 Dec 2026 15:26:27 +0800 (CST)
+Received: from [10.67.121.233] (10.67.121.233) by
+ kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Thu, 3 Dec 2026 15:26:26 +0800
+Message-ID: <2aa791fd-ceaa-4c66-bfe3-8f240b2501df@huawei.com>
+Date: Thu, 3 Dec 2026 15:26:26 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,82 +63,182 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: iris: fix ltr count rc_type validity check in gen2
-To: Wangao Wang <wangao.wang@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261029-gen2_ltr_fix-v1-1-6d5518d59b9c@oss.qualcomm.com>
-Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261029-gen2_ltr_fix-v1-1-6d5518d59b9c@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: PrhYWp73lrWB1EvY4wFcs4LL8ZpzKCHm
-X-Proofpoint-GUID: PrhYWp73lrWB1EvY4wFcs4LL8ZpzKCHm
-X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b111950 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=1iADyuvmqGcoUNTKeQ0A:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfX5UrM8ZsNBeIs
- DpEQ/tHxAJUvM7/3lIW8Y4CY/bW2q0j16wsjJ7eI50qsW/c4/2a8pJh6kFgRe6DKNhkOUp7bUIH
- MVN0UuZwzRcxFWAzWcOPslJ5kTgv+Ss=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfXzGkHq1bU+EPG
- HUQSPuwfOTS7161lCsmCq2oIKcBNyA/O1B6BRD7IbW8CJw88zj5MyUYCUScFxhbNlWQd+C3iyKX
- u3EQQ0QI4MEDMOBg7AFKiyejTXMx5lFUFkZ4O/U4wY1n9N6JkUO1oqG/a+n3jrwJRLRG2kMl7CT
- sL7+e9LYnv/lDyn/6OXDVt2qbgulHpMoDyMX0dWyWrYEMIZml9rDiSPquWVh19lObxIw9Y9Dc8X
- hZWXtB1DylZ4RSJXIJwRCOvmCAJis5vmm1/+13fSqm7wnFJqhWax/nkbRE9TN9CfI8rZUc5OHon
- 1jtmC74ylzZYANUIIzxYko0kjkOTGRSKusjERA/zykqx3aMFKmkkTiOhlReydjG5vCubZhqrQuV
- rErPnC9SRPKjF2Shemz2HFKCoHpWcAnir1n7avJrimHpRByifwNK3EzbspKZWKTpYyw2jF1kqur
- ++MmI2/qI/m6I25RWFg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 bulkscore=0 adultscore=0
- phishscore=0 impostorscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030029
+CC: <shaojijie@huawei.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+	<linux@armlinux.org.uk>, Runyu Xiao <runyu.xiao@seu.edu.cn>, David Yang
+	<mmyangfl@gmail.com>, Herbert Valerio Riedel <hvr@gnu.org>, Danny Kukawka
+	<danny.kukawka@bisect.de>, Mugunthan V N <mugunthanvnm@ti.com>, Sebastian
+ Hesselbarth <sebastian.hesselbarth@gmail.com>, open list
+	<linux-kernel@vger.kernel.org>, Manuel Lauss <manuel.lauss@gmail.com>
+Subject: Re: [PATCH net v5 05/10] net: au1000: serialize TX completion with
+ packet submission
+To: Florian Fainelli <f.fainelli@gmail.com>, <netdev@vger.kernel.org>
+References: <20261202224957.3043478-1-f.fainelli@gmail.com>
+ <20261202224957.3043478-6-f.fainelli@gmail.com>
+From: Jijie Shao <shaojijie@huawei.com>
+In-Reply-To: <20261202224957.3043478-6-f.fainelli@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemo500018.china.huawei.com (7.202.195.199)
 
-On 10/29/2026 8:42 AM, Wangao Wang wrote:
-> The condition was inverted: CBR_VFR, CBR_CFR and RC_OFF are the valid
-> rc_types for LTR, so reject anything that does NOT match these types.
-> 
-> Fixes: 6870381285b8 ("media: qcom: iris: Add Long-Term Reference support for encoder")
-> Signed-off-by: Wangao Wang <wangao.wang@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_ctrls.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
-> index 4f2633bbb49f81f080ffbe91569d38e954ad15a1..2fd5cec16faebeabe69b836679db8cdbf89b4fac 100644
-> --- a/drivers/media/platform/qcom/iris/iris_ctrls.c
-> +++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
-> @@ -1279,9 +1279,9 @@ int iris_set_ltr_count_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_ty
->  	if (!ltr_count)
->  		return -EINVAL;
->  
-> -	if (inst->hfi_rc_type == HFI_RC_CBR_VFR ||
-> -	    inst->hfi_rc_type == HFI_RC_CBR_CFR ||
-> -	    inst->hfi_rc_type == HFI_RC_OFF) {
-> +	if (inst->hfi_rc_type != HFI_RC_CBR_VFR &&
-> +	    inst->hfi_rc_type != HFI_RC_CBR_CFR &&
-> +	    inst->hfi_rc_type != HFI_RC_OFF) {
->  		inst->fw_caps[LTR_COUNT].value = 0;
->  		return -EINVAL;
->  	}
-> 
-> ---
-> base-commit: 6d0933ae9d46674a6ea63a87e9e9ab4e662670c9
-> change-id: 20261029-gen2_ltr_fix-0a9b18cbe94c
-> 
-> Best regards,
 
-Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+on 2026/12/3 6:49, Florian Fainelli wrote:
+> TX completion runs in hard IRQ context while ndo_start_xmit updates the
+> same descriptors and ring state without locking. An interrupt between
+> netif_stop_queue() and setting tx_full can miss the wakeup and leave the
+> queue stopped until the watchdog runs. Use the existing IRQ-safe device
+> lock in both paths to serialize reclamation and queue state changes.
+> Keep the packet copy and padding outside this lock so uncached DMA
+> buffer writes do not extend the IRQ-disabled critical section.
+>
+> When submission reclaims a completed descriptor at tx_head, advance
+> tx_tail and clear TX_T_DONE before dropping the lock so the interrupt
+> handler cannot reclaim it twice. The TX queue lock reserves the idle
+> descriptor while its buffer is filled; completion stops at a descriptor
+> without TX_T_DONE and never accesses its payload. Reacquire the device
+> lock to publish the length, DMA ownership and tx_head together. Consume
+> the copied skb after releasing the lock with dev_consume_skb_any(),
+> which also handles netpoll entry with hardware interrupts disabled.
+>
+> Sashiko AI review identified the IRQ-off copy window; OpenAI Codex
+> assisted the lock-scope change and validation. An extracted-function
+> harness exercised 432 ring, copy, padding, IRQ-state and completion
+> interleavings under ASan/UBSan, plus busy and oversized-packet paths.
+> The baseline failed the unlocked-copy assertion, and omitting the
+> TX_T_DONE clear reproduced double reclamation in the harness.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Reviewed-by: Simon Horman <horms@kernel.org>
+> ---
+>   drivers/net/ethernet/amd/au1000_eth.c | 22 ++++++++++++++++++----
+>   1 file changed, 18 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+> index 1935b1d4b173..60631f0dce18 100644
+> --- a/drivers/net/ethernet/amd/au1000_eth.c
+> +++ b/drivers/net/ethernet/amd/au1000_eth.c
+> @@ -872,7 +872,9 @@ static void au1000_tx_ack(struct net_device *dev)
+>   {
+>   	struct au1000_private *aup = netdev_priv(dev);
+>   	struct tx_dma *ptxd;
+> +	unsigned long flags;
+>   
+> +	spin_lock_irqsave(&aup->lock, flags);
+>   	ptxd = aup->tx_dma_ring[aup->tx_tail];
+>   
+>   	while (ptxd->buff_stat & TX_T_DONE) {
+> @@ -889,6 +891,8 @@ static void au1000_tx_ack(struct net_device *dev)
+>   			netif_wake_queue(dev);
+>   		}
+>   	}
+> +
+> +	spin_unlock_irqrestore(&aup->lock, flags);
+>   }
+>   
+>   /*
+> @@ -972,21 +976,27 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
+>   	u32 buff_stat;
+>   	struct db_dest *pDB;
+>   	int i;
+> +	unsigned long flags;
+>   
+>   	netif_dbg(aup, tx_queued, dev, "tx: aup %x len=%d, data=%p, head %d\n",
+>   				(unsigned)aup, skb->len,
+>   				skb->data, aup->tx_head);
+>   
+> +	spin_lock_irqsave(&aup->lock, flags);
+>   	ptxd = aup->tx_dma_ring[aup->tx_head];
+>   	buff_stat = ptxd->buff_stat;
+>   	if (buff_stat & TX_DMA_ENABLE) {
+>   		/* We've wrapped around and the transmitter is still busy */
+>   		netif_stop_queue(dev);
+>   		aup->tx_full = 1;
+> +		spin_unlock_irqrestore(&aup->lock, flags);
+>   		return NETDEV_TX_BUSY;
+>   	} else if (buff_stat & TX_T_DONE) {
+>   		au1000_update_tx_stats(dev, ptxd->status);
+> +		ptxd->buff_stat = buff_stat & ~TX_T_DONE;
+>   		ptxd->len = 0;
+> +		wmb(); /* drain writebuffer */
+> +		aup->tx_tail = (aup->tx_tail + 1) & (NUM_TX_DMA - 1);
+>   	}
+>   
+>   	if (aup->tx_full) {
+> @@ -995,22 +1005,26 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
+>   	}
+>   
+>   	pDB = aup->tx_db_inuse[aup->tx_head];
+> +	/* The TX queue lock reserves this idle descriptor until submission. */
+> +	spin_unlock_irqrestore(&aup->lock, flags);
+> +
+>   	skb_copy_from_linear_data(skb, (void *)pDB->vaddr, skb->len);
+>   	if (skb->len < ETH_ZLEN) {
+>   		for (i = skb->len; i < ETH_ZLEN; i++)
+>   			((char *)pDB->vaddr)[i] = 0;
+> +	}
+>   
+> -		ptxd->len = ETH_ZLEN;
+> -	} else
+> -		ptxd->len = skb->len;
+> +	spin_lock_irqsave(&aup->lock, flags);
+> +	ptxd->len = max_t(unsigned int, skb->len, ETH_ZLEN);
+>   
+>   	ps->tx_packets++;
+>   	ps->tx_bytes += ptxd->len;
+>   
+>   	ptxd->buff_stat = lower_32_bits(pDB->dma_addr) | TX_DMA_ENABLE;
+>   	wmb(); /* drain writebuffer */
+> -	dev_kfree_skb(skb);
+>   	aup->tx_head = (aup->tx_head + 1) & (NUM_TX_DMA - 1);
+> +	spin_unlock_irqrestore(&aup->lock, flags);
+> +	dev_consume_skb_any(skb);
+>   	return NETDEV_TX_OK;
+>   }
+
+Hi Florian,
+
+The lock is correct for the current code — it closes the missed-wakeup
+window. One structural point, not a blocker.
+
+au1000_tx() is both producer and consumer: the `else if (buff_stat &
+TX_T_DONE)` branch reclaims a descriptor and, with this patch, advances
+tx_tail. au1000_tx_ack() also reclaims from tx_tail. So tx_tail now has
+two writers and both paths RMW the same descriptor fields — that is why
+the lock has to span submission and completion. Before this series
+tx_tail was written only by au1000_tx_ack().
+
+A cleaner split keeps au1000_tx() as pure producer and au1000_tx_ack()
+as the only consumer:
+
+   - tx_head written only by au1000_tx()
+   - tx_tail written only by au1000_tx_ack()
+
+A head descriptor that is not free is either still DMA-owned
+(TX_DMA_ENABLE) or completed but not yet reclaimed (TX_T_DONE); both mean
+"no room", so the inline branch can go away entirely:
+
+	if (buff_stat & (TX_DMA_ENABLE | TX_T_DONE)) {
+		netif_stop_queue(dev);
+		aup->tx_full = 1;
+		return NETDEV_TX_BUSY;
+	}
+
+au1000_tx_ack() already wakes the queue on tx_full, so the reclaimed
+descriptor is what unblocks the producer. This does change wrap-around
+behavior (wait for the completion IRQ instead of reusing an unacked
+descriptor), so it belongs in net-next, not this fixes series.
+
+With single-writer indices the stop/wake side could later use
+netif_txq_maybe_stop()/__netif_txq_completed_wake() instead of the lock.
+
+None of this blocks the series.
+
+Thanks,
+Jijie
+
+
+>   
