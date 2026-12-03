@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325434;
-	b=vEQNrNo0aofbZmlzLWq+ezyAub9GYCGGh2/Fs45V/bhCMjiVWBtgwiJHDv4thne3agP6
-	 FwCjkaOGaDNlnYQt53hJbvCeKpibiiYXJ0CnFcvOpRp0rC9IavrWe579vFXNB4Y55M7KS
-	 p9DpKAzlbuW9leNk1awu8ce8o8Xao357QUzx1O9esQ3FlTROynd+9TLkPdKVVa9kXAEJ5
-	 Yed3j5UIZHsGhQcgVTzilpUmNYXgiVH9W0jIpPlc0B17cfRN/lwCtp82oKvqGkvItIDWc
-	 SnIp8+nfEEXw8qyocTwj6khRe8Gbh1ZUPLqAG2307DbD459rCY37wqFqfk/4am8It2w==
+	t=1796325443;
+	b=oaaQbfeG8/tZBvDZflHoPPmR/d3cEE/IJTZApggefzWyIvu/uxutdwit4JSTu5TcHZrW
+	 jYUmtdFzy2KxqnALuICEM7xNgnVgRyHGjK0sC3SoPMdGxcNlKWxHRRJ1irRPDIUCqXdT1
+	 KFIG3V1H7DX/Ypu4qv4QQCzYWH8MeBY72GAGt5TfaaSjJVRwhC4mWgE69sbOsaZI282mQ
+	 Hrk57ylRHZn7h+7gr6tSbVJVTOLgldiL09/xDC8KgsabFCsmnVfY2Yltsi40kJDNOmPG+
+	 w/Skv6Pb9nIlxTEjOk0LYlwHlat+8zvL88RweNePkTVugGUvqTdqRQvhtPg4456w3ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325434;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ln6BxW9evuO2JMccIo+SnR7Q3E/zAUnr0HPWQlZ2XlQ=;
-	b=iqk+vgC6V7w5VpJy6A5/5DVgJ5KfU6OeTqWpkIWDCGzPcN/cl564FVSpnyC70YJ2qE30
-	 +TRuvH7ziMVvoTF3gdhxkw6d+aVJlRNQGpXTCdmDvtlpz3JVLUF4b3qSkyS0wGmm6Vc+q
-	 chByVY9VIzbQX0f7KNA4KoINxOaOxoW8Q/oeJixFTj/H5eIDYmrA9xtqJqXMxkbDU68nl
-	 DVUtL6TG+bVw7AGr58YBI/Vipnuc7SdTmzvvkfD/1ardOBOkcOzssVyLg7Z9PAdFmoZ0F
-	 5jszBkvs1hcepxphult3yeEpHqvdP++CDhIHyoTelcURSnQL2TIQT5318WQYaOiKf5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325443;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=8JF5+c5/oqYg6pPvufuYihbbXZjh7XQ35v+Fc1oYMfw=;
+	b=2it2+VdatO2vqXb/VhZGDH+v1d6A10ruLmhG0J7dwEpdzwb0WqEoeppxW+Pb99cccHXd
+	 nWaC7DsbIWXUOuZRT/jiwbTw17PE3EoGivIMQ8iSRcjjL7mXXDqe+ygk+vQifRvEIdvXE
+	 rTsFxKDoLsYFuPZ8+Fnoj/So2OaK942GjHou874Wh2BycMjD3cNQ/Mx4XppMKrjwnVVMs
+	 miMZ3Ik31FndvCYyp2yPVq3V3bI8FQH3jgZz3gUaHhMui3rpGjAPqn8c8XPhn5m09OdJf
+	 g52bLI8bwk7m1C8j30+K7G826HlicPOAwScEn9PmdMpGex3f3hJddqCSK8G5zoaMX4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mri19GcP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=WUUITJB+;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D326606A68C;
-	Thu,  3 Dec 2026 19:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B10606A68C;
+	Thu,  3 Dec 2026 19:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B10606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mri19GcP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2559C1F00935;
-	Thu,  3 Dec 2026 19:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325434;
-	bh=Ln6BxW9evuO2JMccIo+SnR7Q3E/zAUnr0HPWQlZ2XlQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mri19GcPru/hQMxTcxS0W3HLu4vqz+syzXfNbLiOnnng6yTVN/MEyZyXcf1t0FBxq
-	 P/RGonkn81mcH/tt/eTiDyWSipu17ujSTDCDaaZMPSfpDVTJkbbM9dpoU3YcP4rcmG
-	 RrfviFzDZLMZtRMtVrHG50jIg+SV/MJbUO3TDrF+YQDR7JH/bAWyQ/8d/m2eyAYK0d
-	 yuGIas1qDTURURrBdYoIYkO7sg8fkD7slM6JWkHVGQjC5cYKcGq1BTNgVz8U/TMu4X
-	 SeXa2sM+NOlMPHZvgjK3ybeLTp6RKGyjqVXYHaOr9GO8fSnwklz317CeRRWBYFNM/J
-	 D761K9QlxvwMQ==
-Subject: Re: [PATCH net v7 3/4] bnxt_en: stop DMA before releasing rings the
- firmware did not free
-From: netdev-bot+sashiko@kernel.org
-To: joe@dama.to
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
- pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- prashant@broadcom.com, selvin.xavier@broadcom.com,
- kalesh-anakkur.purayil@broadcom.com, edumazet@google.com, horms@kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 19:17:12 +0000
-Message-ID: <179632543268.3146.6290940877356562929@kernel.org>
-In-Reply-To: <20261202185628.847699-4-joe@dama.to>
-References: <20261202185628.847699-4-joe@dama.to>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=WUUITJB+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=8JF5+c5/oqYg6pPvufuYihbbXZjh7XQ35v+Fc1oYMfw=; t=1796325442; x=1797189442; 
+	b=WUUITJB+B2iNu+RTCfSZUKEPL3TnewKhJPADMMLPHV0xr3edT1QLg966gXvXZGB6mBYhxlLSUTu
+	0DJAwAVdXdvLMd6GZPAHVLn4+qTMeJ/c0V/uPSV+lN/CrYp16dNwiB/Tr6JLFU2nap8X7i+9IBJjo
+	Kkh29hEwOoAgEjtntTU1w5QZ0TmIt8FGVqu6Oi0tJ+X8XQzrZLR4UTEgVbv5yNdu62wo8wND+BImb
+	MIPpT5a0krvGVD5aBRPl6Fw5kj202NmotNTYtdNyzn1Rh8Een6lXpZtOiS7jniVWOUftJZw3dQ01b
+	ix3sSwLnVYxRCxS9oQRzzYA5kVO0io554Okg==;
+Received: from [49.207.236.52] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xZCIf-0028Iw-Ex;
+	Thu, 03 Dec 2026 14:17:01 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Subject: [PATCH 00/14] treewide, cpu/hotplug: Align state and callback
+ names with their sections
+Date: Fri, 04 Dec 2026 00:46:32 +0530
+Message-Id: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,244 +65,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABHAEWsC/x2MSwqAMAwFryJZG6jFD3gVcdHWqFlYS6MiFO9uK
+ cxmYN5LIBSZBMYqQaSHhU+fpakrcLvxGyEv2UEr3Tdatbjyiy7ce0C5zEXozUGCnbVGFwYLeRs
+ i5bD8TvP3/SFNKuJnAAAA
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Etienne Carriere <etienne.carriere@linaro.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+CPU hotplug state names should identify the section in which their
+callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
+PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
+CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
+thread with interrupts and preemption enabled.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
+Currently, several CPU hotplug state registrations use name suffixes
+that are mismatched from the sections where their callbacks actually
+run. For example, the ZynqMP IPI mailbox driver registers
+CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
+names can be misleading (ex: as viewed from
+/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
+context. Callback function names can be similarly misleading even when
+the registered state-name strings match with their hotplug state and
+section.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This series corrects state-name strings and related callback identifiers
+across the tree to fix mismatched instances.
 
-- [High] bnxt_en: bnxt_stop_dma() leaves DMA enabled on reset and fatal
-  error paths
-- [Medium] In bnxt_hwrm_ring_free()
-  (drivers/net/ethernet/broadcom/bnxt/bnxt.c), a TX, RX or AGG ring is…
-- [Medium] bnxt_en: unbind/rebind and resume re-enable DMA to unreset FW
-  after stop
+No functional change is intended, apart from the renamed strings and
+symbols appearing in sysfs output and instrumentation.
 
---
+Thank you very much!
 
-bnxt_en: stop DMA before releasing rings the firmware did not free
+---
+Srivatsa S. Bhat (Microsoft) (14):
+      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
+      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
+      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
+      cpuidle, cpu/hotplug: Update name & callbacks to match their hotplug states
+      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
+      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
+      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
+      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
+      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
+      optee, cpu/hotplug: Update name to match the CPU hotplug state
+      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
+      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
+      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
 
-This commit makes bnxt_hwrm_ring_free() count the TX, RX and AGG rings
-whose HWRM_RING_FREE got no response (-EBUSY) and return an error in that
-case. The close, half-close and bnxt_init_chip() error paths then call
-bnxt_stop_dma(), which clears bus mastering before the ring memory is
-released.
+ arch/csky/kernel/perf_event.c                | 10 +++++-----
+ arch/riscv/kernel/cpu.c                      |  6 +++---
+ drivers/clocksource/timer-econet-en751221.c  |  6 +++---
+ drivers/clocksource/timer-nxp-pit.c          |  6 +++---
+ drivers/clocksource/timer-nxp-stm.c          |  6 +++---
+ drivers/clocksource/timer-rtl-otto.c         |  2 +-
+ drivers/clocksource/timer-rzn1.c             | 10 +++++-----
+ drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
+ drivers/cpuidle/cpuidle-s390.c               |  4 ++--
+ drivers/firmware/arm_ffa/driver.c            |  2 +-
+ drivers/hwtracing/coresight/coresight-core.c |  6 +++---
+ drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
+ drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
+ drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
+ drivers/powercap/dtpm_cpu.c                  |  6 +++---
+ drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
+ drivers/tee/optee/smc_abi.c                  |  2 +-
+ lib/debugobjects.c                           |  6 +++---
+ 19 files changed, 63 insertions(+), 63 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index c3777e85a6d98..c1c58f5c930a0 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -7775,21 +7775,31 @@ static void bnxt_clear_one_cp_ring(struct bnxt *bp, struct bnxt_cp_ring_info *cp
->  			memset(cpr->cp_desc_ring[i], 0, size);
->  }
->  
-> -static void bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
-> +static int bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
->  {
-> +	int stuck = 0;
->  	u32 type;
->  	int i;
->  
->  	if (!bp->bnapi)
-> -		return;
-> +		return 0;
->  
-> +	/* -EBUSY means the firmware never answered, so it may still own
-> +	 * the ring.
-> +	 */
->  	for (i = 0; i < bp->tx_nr_rings; i++)
-> -		bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i], close_path);
-> +		if (bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i],
-> +					   close_path) == -EBUSY)
-> +			stuck++;
->  
->  	bnxt_cancel_dim(bp);
->  	for (i = 0; i < bp->rx_nr_rings; i++) {
-> -		bnxt_hwrm_rx_ring_free(bp, &bp->rx_ring[i], close_path);
-> -		bnxt_hwrm_rx_agg_ring_free(bp, &bp->rx_ring[i], close_path);
-> +		struct bnxt_rx_ring_info *rxr = &bp->rx_ring[i];
-> +
-> +		if (bnxt_hwrm_rx_ring_free(bp, rxr, close_path) == -EBUSY)
-> +			stuck++;
-> +		if (bnxt_hwrm_rx_agg_ring_free(bp, rxr, close_path) == -EBUSY)
-> +			stuck++;
+Regards,
+Srivatsa
 
-[Severity: High]
-The comment here says a firmware reset resets the device and the fatal
-error path already disables it. Are there cases where neither happens
-after this early return? I can see three.
-
-The first is a non-fatal firmware reset. bnxt_fw_reset_close() only
-calls bnxt_fw_fatal_close() when BNXT_STATE_FW_FATAL_COND is set.
-Otherwise it calls __bnxt_close_nic(bp, true, false) with bus mastering
-still enabled. If a RING_FREE times out there, bnxt_stop_dma() returns
-because BNXT_STATE_IN_FW_RESET is set. bnxt_free_skbs() and
-bnxt_free_mem() then release the rings while the device can still DMA.
-Bus mastering is not cleared until pci_disable_device(), which only
-runs after bnxt_vf_reps_free(), bnxt_clear_int_mode() and a blocking
-bnxt_hwrm_func_drv_unrgtr().
-
-The second is a firmware reset that gets aborted. With active VFs,
-bnxt_fw_reset() sets BNXT_STATE_IN_FW_RESET and moves to
-BNXT_FW_RESET_STATE_POLL_VF while the device is still open. If
-bnxt_close_nic() runs in that window (ndo_stop, or bnxt_reset_task()
-after a TX timeout), it sets BNXT_STATE_ABORT_ERR and calls
-__bnxt_close_nic(). A -EBUSY ring free then skips pci_clear_master().
-bnxt_fw_reset_task() sees BNXT_STATE_ABORT_ERR and gives up without
-calling bnxt_fw_reset_close() or resetting anything.
-
-The same happens when bnxt_init_chip() fails during
-BNXT_FW_RESET_STATE_OPENING. By then the reset task has already called
-pci_set_master() again, and the failure ends in bnxt_fw_reset_abort()
-with bus mastering left on.
-
-The third is BNXT_STATE_FW_FATAL_COND getting set while
-bnxt_hwrm_ring_free() is running, for example from
-bnxt_async_event_process() or bnxt_fw_exception(). __hwrm_send() then
-abandons the in-flight HWRM_RING_FREE with -EBUSY, so this path is
-taken. But __bnxt_close_nic() has already cleared BNXT_STATE_OPEN, and
-it is also clear in bnxt_half_close_nic() and the bnxt_init_chip()
-error path. bnxt_sp_task(), bnxt_force_fw_reset() and bnxt_fw_reset()
-all return early when BNXT_STATE_OPEN is clear. As a result
-bnxt_fw_fatal_close() is never called, and nothing clears bus mastering
-before the ring memory is freed.
-
-I see the cover notes list this early return as out of scope. Still,
-these are the same -EBUSY condition the patch is fixing, and they end
-in the same DMA into freed memory. pci_clear_master() is cheap. When a
-reset does go ahead, the reset task calls pci_set_master() again in
-BNXT_FW_RESET_STATE_ENABLE_DEV.
-
-Would it work to clear bus mastering unconditionally here, and only
-skip the "must be rebound" message when a reset is expected to bring
-the device back? Or is there a reason clearing it in the middle of a
-reset is harmful?
-
-[Severity: Medium]
-The log message tells the administrator to rebind the driver to
-recover, but does the unbind/rebind cycle actually leave the device in
-a safe state?
-
-After bnxt_stop_dma() the firmware has not been reset and may still
-hold the DMA addresses of the stuck TX/RX/AGG rings. On unbind,
-bnxt_remove_one() calls bnxt_hwrm_func_drv_unrgtr(). That call cannot
-complete once bus mastering is off, because the HWRM response is DMA'd
-into host memory. The next patch in the series also makes __hwrm_send()
-refuse it up front through BNXT_NO_FW_ACCESS(). The return value is
-ignored, and bnxt_remove_one() goes on through bnxt_cleanup_pci() to
-bnxt_free_ctx_mem(bp, true). That releases the backing-store context
-memory, which the firmware also still references.
-
-bnxt_shutdown() handles the same failure by falling back to pcie_flr()
-when bnxt_hwrm_func_drv_unrgtr() fails. Nothing on the remove side
-resets the function.
-
-On rebind, bnxt_init_one() -> bnxt_init_board() calls pci_set_master()
-before bnxt_fw_init_one_p1() reaches bnxt_hwrm_func_reset(). During
-bnxt_hwrm_ver_get() and the other early HWRM calls, an unreset function
-therefore has bus mastering back. The ring and backing-store pages it
-was given have been freed and possibly reused by then. Isn't that the
-same IO_PAGE_FAULT or memory corruption this patch is trying to
-prevent, just moved to the recovery step?
-
-bnxt_resume() has a similar shape. It calls pci_set_master() before
-bnxt_hwrm_ver_get() and bnxt_hwrm_func_reset(), and returns with bus
-mastering enabled if either of them fails.
-
-I see the cover notes defer the pci_set_master() callers and the probe
-ordering. But rebinding is the recovery this patch documents. Should
-bnxt_remove_one() at least do a pcie_flr(), as bnxt_shutdown() does,
-when DMA was stopped or the unregister fails? That would quiesce the
-function before its memory is freed and before the next probe turns
-bus mastering back on.
-
-[Severity: Medium]
-What happens when HWRM_RING_FREE is never sent to the firmware at all?
-
-hwrm_ring_free_send_msg() passes through errors that occur before the
-request reaches the firmware:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:hwrm_ring_free_send_msg() {
-    ...
-	rc = hwrm_req_init(bp, req, HWRM_RING_FREE);
-	if (rc)
-		goto exit;
-    ...
-exit:
-	if (rc || error_code) {
-		...
-		if (rc)
-			return rc;
-    ...
-}
-
-__hwrm_req_init() can return -ENOMEM when its DMA pool allocation fails:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_req_init() {
-    ...
-	req_addr = dma_pool_alloc(bp->hwrm_dma_pool, GFP_KERNEL | __GFP_ZERO,
-				  &dma_handle);
-	if (!req_addr)
-		return -ENOMEM;
-    ...
-}
-
-__hwrm_send() can also return -ENOMEM before it writes the request to BAR0
-and rings the doorbell:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
-    ...
-	token = __hwrm_acquire_token(bp, dst);
-	if (!token) {
-		rc = -ENOMEM;
-		goto exit;
-	}
-    ...
-}
-
-In either case the firmware never sees the request, so it definitely still
-owns the ring. Even so, bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free()
-and bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id to
-INVALID_HW_RING_ID without checking rc. The -ENOMEM also fails the
-== -EBUSY check, so stuck is not incremented.
-
-bnxt_hwrm_resource_free() then returns 0 and bnxt_stop_dma() is skipped.
-__bnxt_close_nic(), bnxt_half_close_nic() and the bnxt_init_chip() err_out
-path go on to bnxt_free_skbs() and bnxt_free_mem() with bus mastering
-still enabled.
-
-The cover notes say that counting only -EBUSY was confirmed with Broadcom
-on v6. As I understand it, the reasoning is that any other error means the
-firmware handled the request. Does that reasoning cover these cases, where
-the request was never sent?
-
-These are small GFP_KERNEL allocations, so in practice they would mostly
-fail under OOM or fault injection. Even so, should anything other than a
-firmware-reported error (rc == 0 with a non-zero error_code) be treated as
-the firmware possibly still owning the ring?
-
->  	}
->  
->  	/* The completion rings are about to be freed.  After that the
-
-[ ... ]
-
-> @@ -13584,7 +13618,8 @@ static void __bnxt_close_nic(struct bnxt *bp, bool irq_re_init,
->  	if (BNXT_SUPPORTS_MULTI_RSS_CTX(bp))
->  		bnxt_clear_rss_ctxs(bp);
->  	/* Flush rings and disable interrupts */
-> -	bnxt_shutdown_nic(bp, irq_re_init);
-> +	if (bnxt_shutdown_nic(bp, irq_re_init))
-> +		bnxt_stop_dma(bp);
->  
->  	/* TODO CHIMP_FW: Link/PHY related cleanup if (link_re_init) */
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202185628.847699-1-joe%40dama.to
