@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332589;
-	b=q6mftqEZB53OMrs3/1SZDXPRIF43nauTYgpBiE8NTOCxb/SZSxAxAPaDT+Q5CCPwzZN/
-	 aMY6QYu/4vZ17cXxJH8k9pFvv/6Hai1jmV7t9VMkzu1CTo3oEKxU1kjjM7o8JL4OE8VsK
-	 CEgkc+heGbM2fzf+krEPzpzEbTPuujZi26dXNkH5n/XiIZD5oCE//AArl+XUUbqdIy95B
-	 f62SSJNJeWVxxXSHpBiiJbJKziK3LS01phs92uhOf41OA7SrQOCvRjpSO6L+ohNqpPOkR
-	 yfUE0ysQ0pr4CK/n9i7tLmMr0fDJe5WGZ/eTmT0Hg1HzWt4gRi6Br0aVsz8VvWqcEng==
+	t=1796332698;
+	b=hxy2vvaKUmSYXsywSGOBTRhVkqBL4UnOOdus1TzlLg5LDmb7nJvqELVvc2dpn/74u/wm
+	 QU7uGQ2rVeZ4iSE86TqcQ5KM3XWB5VlSs8t0ebMfsOuE47pSF855NUAKqKXoLM3T2e45f
+	 S8+ZssHmrRtetGfzbHDK0+uJdQRVc+A/h/n6H/QWzrOvtYodOUKZADs1sXVbewsvWlFKR
+	 lUTPUL1HrQoMtsglSnwp+ovjW1KtyG/fEP8gKPfIrYpRCidVir5n4Y75LjC08yQ4jba8X
+	 YGqh7ekIfAyCPOVSkgXxfjz7i2A7lYRrPU+ygs0uR7y8TKQYGYKTfOCPBpmmqMHfVqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332589;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
-	b=Djokl3NbiXTShDmNUb4bsalOmZVws2Mau7oMZHT1Qbzb38MGT4k/jm+5w6YyDiiTyfSG
-	 t9jV9ELeXkKslb0wQEZ/wY8ccMjxRMHAyD2pUhpuVa6BPsn2OQL4HkOs0C+UtUyUCD6GG
-	 wwpqmRCahRtM7jv/codsk6TsDYqK8dwkf36bmle0UwlaqxSmRGonr5dUvVCEyjt/N/hUu
-	 rWwFx4dHiWzMpNhs0lUuZF5YNJ2bWv3qKMjICxyRhygczkk4Fs0iBWC472xhIOw2xzXSJ
-	 mQ20CJ1/mTSuEzlC6n2noCbyFGf/D2gA523rYjTInhXnbcgOjHPzwDle6A2A7RZ3KGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332698;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cjd/yx0L/B8NnWsZM2TC8mIIh7Xq8+z9Y08OsGZboAs=;
+	b=PlKTZ0+nrQGfg/t7tCH0rIpLNaUaBeufvVu2iHeBC1y5Nsx4TeNhUB/cX6P6T4gcegmf
+	 Q7k50FxoslsbVQ/maEuNBASZ04jb3IkTVG/OBKUo35Swfoa/5QhonujlqAWQ9JOddGRAF
+	 wwWdFRzt7sIwp+dgF7uM5d6JismAOTHzdcPrhZMiamKWsJBI+EOsU6CHDxjyOah0+jKG7
+	 pFPpRHMD3QIbDaKdOyGG/nl3VJkA0jE7W1bztVpXCp4vSz0xKBsSp2YbhIav3qf40UoI7
+	 ZKMbPIwuJ2iq1MAK62Dr2TO+iHjX9KXWEnbW9mebbm6BwMOzil1vwiFt4V3D4ytcI9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doffa1V0;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRN+Y+nD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC182606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC182606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B337606A322;
+	Thu,  3 Dec 2026 21:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doffa1V0
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490b7266f7bso33299f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:16:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796332587; x=1796937387; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
-        b=doffa1V0qEhozZky5JJCzplPm5Rqwhh6+p4hxAEmxJoFs7u94iiYN/yxyyq8SdjV1+
-         UgohSVDGoTcdzi0k6okYZmR5T7MnDwiv1cxh2+UZnKrLHboFPtUuPyg+eQmHxOkAJk9T
-         NLMxjXAjp7aq4bRJ0+Yov8zLfx3xK7AsVF4k2PSZ1Vz3CMNzfIdCY0E6TnRlcb1Gdybe
-         lBs2GM44hmFtcJF665cWKuyqFORN1fk8VoZtqVCy7Ho1ANyHoPxzG7q78EpAgY7nEAGx
-         wd5KId+VzXLLZe4RlovXg5jBaZHYy0lxIDsi9w2akvFnhmxZkVULBzTbbvqmzQ6LhFKg
-         uSuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332587; x=1796937387;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
-        b=DFRwR7n9b6lDFicThxomkjEN82/YVHDYZUvNnhLDh5OWqw69Ynej+0K9GOm7ZQAogz
-         PbzTJwVKEgbLFQ8WYyO2cIMed/PzX4vCvTqHYUf2tjUVV5wRIyaGR9yayKv2xxHsxZJ1
-         TTVGhzCwhKmjc3lmeY2/JFrK6Z2VXHEGB3iVJlTkOxhr6FC4y/hB+EDdB0cn3P1G4ayw
-         A1AKCnzG7xoxt370VrK41Mr4EbdlahtmCXDvFm2gUWKUXFfv3kE4h9+g1w1PDuEax1qB
-         V4pmB4/CooEIJIpVX3XPr6mni69fKX0f91FteTbfHnCwRV4CyayleU+OBQnnu7OLNNE7
-         FMeA==
-X-Forwarded-Encrypted: i=1; AL+hErF11fRU479A3aJFtdYiHIzUBWaXLZU+YhkPeAwypWdz00DqcaWtZtPov8RXdWSvmJQy1rATalf54rD50/Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84kJf1FRuTUnEq3PjXEYzeUalTQyZfX28jC/U+2M2o3u5VHhbZ
-	pMUMdTfzImC+LW3T70nnIYjeSmxBfJJS82M3UjwUbcaR9ueehlojgnYU
-X-Gm-Gg: AZFdTZdOg25qwItait2E0vQfRQyrrL2rz8qA+A1bsqY0Osp1fpYCskT8vOfgvVWfuI7
-	Eqh1wC9P9E6u3gfFNNVPTS5fUBYrxGjSIF1g53BjGg3eDgIJCgJPGIcF0ye5yio2fg/JAu41vLk
-	iyfhIu9bfTuoE1+Xsg0YZtbRoAcUHD6V6sAyfyWSFp9D1B+tZMKLA8Xe/zr6zWuNgLOASKwxLgH
-	dqVjQIWiZ5hJ76GpA5a8FdAuTvmy0Rrn5YSjk51e8JwphbB8Rs6SJZqw/atsSJIZupEW7sFM+6Y
-	h20pPUCSwxaxMjUr1p+bdcGSK87l8DgU3I/hjTdKzarXw/6XFECsWg5b/kG9ioVyD2UZoBIFKbK
-	mJg79sjR4vd5xhdnZzJUh7nYioHK/WAAngrVaLPPxgxe1/DapyfymKnQP39VGf458YuZ7PLoDjy
-	boI9IicEKaRFa5ncKq0ILslHopI2julprOaZoaz8NQIP3GxhKukMLMn+OnonY0w0HGNAp1unc9S
-	UCjAE8w/y+kMlPs97VDMMMhZYtgg+BHQj/Ci8XK8Mw5tpujLappvncNhx/Q2lMgDPQk9Sx/drAo
-	P6ZjW/cctt/2Agc/lkVqN0XOeOyX0wlS95hUr1Fa029baGWXiqVXSyI6oCAZGtiFEixMwYL20Q=
-	=
-X-Received: by 2002:a05:6000:460c:b0:48d:f1b3:7e82 with SMTP id ffacd0b85a97d-4d1dcfd4ebcmr306878f8f.0.1796332587004;
-        Thu, 03 Dec 2026 13:16:27 -0800 (PST)
-Received: from Nuel20.localdomain ([105.112.213.213])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm1302412f8f.14.2026.12.03.13.16.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 13:16:26 -0800 (PST)
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-To: linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org
-Cc: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	mchehab@kernel.org,
-	aleksander.lobakin@intel.com,
-	aleksandr.loktionov@intel.com,
-	tudor.ambarus@linaro.org,
-	bvanassche@acm.org,
-	takano32@gmail.com,
-	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing regression
-Date: Thu,  3 Dec 2026 22:16:16 +0100
-Message-ID: <20261203211616.10272-1-emmaonana18@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRN+Y+nD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF96B1F000CE;
+	Thu,  3 Dec 2026 21:18:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796332697;
+	bh=cjd/yx0L/B8NnWsZM2TC8mIIh7Xq8+z9Y08OsGZboAs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WRN+Y+nDaH82GA5JnZ8++1hTE7wjWJtD7nz2zqp15U1HBZVaX6Y33vgPeAcq3warY
+	 ejtBDrF85o4crTSEehsb64MAn10eRRXTu0IJVKquIRjxacsQN7XA2ZNbPgue8ZnNPS
+	 y0Iy96MQ2ciTsmBYz9pWvvK6uVS6iMoSzGg4+Aft3emIXEtzlrestElofb5zviVToc
+	 nSYDrZjAn3WpC/lOPFrGlfCER0d1OVDqB+uDyWC7+c0jWVEEC/wwtEEajCUYdOUYVh
+	 5lKHbwNtsCUIrqADN61NYpQOMyDL+3Bk0z/SbFoxa0rLu1uMAgDg2yVeo4C/3+5QD4
+	 65wqiV2G0p9fQ==
+Date: Thu, 3 Dec 2026 21:18:16 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Bruno Meneguele <bmeneg@redhat.com>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au, davem@davemloft.net,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
+ template type check
+Message-ID: <20261203211816.GA601100@google.com>
+References: <20261203210119.42352-1-bmeneg@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,109 +58,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203210119.42352-1-bmeneg@redhat.com>
 
-kernel-doc reports struct_group_tagged() members as excess because
-the macro transformation rewrites it to an anonymous struct and drops their
-member names.
+On Thu, Dec 03, 2026 at 06:01:19PM -0300, Bruno Meneguele wrote:
+> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
+> crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
+> CRYPTO_ALG_REQ_VIRT flag in both type and mask.
+> 
+> However, the cmac, xcbc and cbcmac templates validate the request with:
+> 
+>   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
+> 
+> which compares the whole flag word, including the previously set
+> CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causing it to
+> return -EINVAL.
+> 
+> The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
+> runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
+> Tegra:
+> 
+>   alg: hash: failed to allocate transform for tegra-se-cmac: -22
+>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+> 
+> With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_REQ_VIRT
+> instead, so requests that need REQ_VIRT set are accepted, and requests that need
+> it clear, are still rejected.
+> 
+> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+> ---
+>  crypto/ccm.c  | 3 ++-
+>  crypto/cmac.c | 3 ++-
+>  crypto/xcbc.c | 3 ++-
+>  3 files changed, 6 insertions(+), 3 deletions(-)
 
-Keep the tag and member name when transforming struct_group_tagged(). The
-nested members are then recorded as names such as fast.order; accept the
-existing unqualified @order documentation tag during validation.
+The "Handle partial blocks in API" design is still a bit perplexing to
+me.  But I *think* a better for this issue would actually be
+crypto_check_attr_type() itself:
 
-Add a regression test based on struct page_pool_params.
+    if (type == CRYPTO_ALG_TYPE_SHASH || type == CRYPTO_ALG_TYPE_SCOMPRESS)
+            type |= CRYPTO_ALG_REQ_VIRT;
 
-Reported-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
----
-v4:
-  - Rebase onto docs-next; drop the Assisted-by tag.
-v3: https://lore.kernel.org/all/20261129114700.12614-1-emmaonana18@gmail.com/
-  - Previous posting.
- tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
- tools/lib/python/kdoc/xforms_lists.py |  2 +-
- tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+That would be consistent with the documentation for
+crypto_check_attr_type()'s type parameter, which says it's the algorithm
+type.  It doesn't say that you can pass other flags too.  It would also
+ensure that other templates like hmac-shash aren't missed.
 
-diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
-index ef5879b05308b..4bc36fba5fa8a 100644
---- a/tools/lib/python/kdoc/kdoc_parser.py
-+++ b/tools/lib/python/kdoc/kdoc_parser.py
-@@ -637,7 +637,9 @@ class KernelDoc:
-                 continue
-             if param_name.startswith("{unnamed_"):
-                 continue
--            if param_name in self.entry.parameterlist:
-+            if param_name in self.entry.parameterlist or \
-+               any(actual.endswith('.' + param_name)
-+                   for actual in self.entry.parameterlist):
-                 continue
- 
-             hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
-diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
-index fa380055191c5..52415ef211538 100644
---- a/tools/lib/python/kdoc/xforms_lists.py
-+++ b/tools/lib/python/kdoc/xforms_lists.py
-@@ -62,7 +62,7 @@ class CTransforms:
-         #
-         (CMatch("struct_group"), r"struct { \2+ };"),
-         (CMatch("struct_group_attr"), r"struct { \3+ };"),
--        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
-+        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
-         (CMatch("__struct_group"), r"struct { \4+ };"),
-         (CMatch("context_lock_struct"), r"struct \1"),
-     ]
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 709455a4b39c7..21462a1c391b6 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -567,6 +567,43 @@ class TestContextLockStruct(GenerateKdocItem):
-         self.assertEqual(entries[0].name, "debugfs_cancellation")
-         self.assertEqual(entries[0].warnings, [])
- 
-+
-+class TestStructGroupTagged(GenerateKdocItem):
-+    def test_nested_struct_group_tagged_members(self):
-+        source = """
-+            /**
-+             * struct page_pool_params - page pool parameters
-+             * @fast: Fast path parameters.
-+             * @order: Order of pages.
-+             * @pool_size: Number of pages.
-+             * @slow: Slow path parameters.
-+             * @netdev: Net device pointer.
-+             * @queue_idx: Queue index.
-+             * @flags: Flags.
-+             */
-+            struct page_pool_params {
-+                struct_group_tagged(page_pool_params_fast, fast,
-+                                    unsigned int order;
-+                                    unsigned int pool_size;
-+                );
-+                struct_group_tagged(page_pool_params_slow, slow,
-+                                    struct net_device *netdev;
-+                                    unsigned int queue_idx;
-+                                    unsigned int flags;
-+                );
-+            };
-+        """
-+
-+        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
-+        patcher = patch('builtins.open', new_callable=mock_open,
-+                        read_data=dedent(source))
-+        with patcher:
-+            _, entries = kernel_doc.parse_kdoc()
-+
-+        self.assertEqual(len(entries), 1)
-+        self.assertEqual(entries[0].warnings, [])
-+
-+
- class TestUnusedWarnings(GenerateKdocItem):
-     """
-     Test that the parser itself only emits warnings of discarded entries.
--- 
-2.43.0
+Of course, if we take a step back, this issue also makes it clear that
+~6 drivers in drivers/crypto/ (the ones that register one of the
+affected algorithms) haven't been tested in the last 18 months.  Such
+untested crypto drivers do not belong in the kernel in the first place.
 
+- Eric
