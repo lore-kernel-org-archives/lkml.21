@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275999;
-	b=dLoiBd91aEU3NhvD3ZZIBefNt7ByKMv3CeeA9NAtvCF1zbhRb2cT68PcAE+oTZMkFdFV
-	 /utotES+234JgraO/u90R9VMDD5A1JUPbVdeyXG9FlQtUZsbNjG0+lsPpYvVtgYq/sntb
-	 kwnrN6ovQW2GcJi+YETZbYGi+heGVekCS92Vj8fTTsLpx1aTBekZpgLSX1XQ2grxmpNB6
-	 xxUxEttcQBxFVe2qPz+fta8IfVVxRjVMCGwpr/k1WqW8EthKZSxQiCkHdltFGY+9m+lVJ
-	 PB+FZdS1Bosq26MoAEy0518hP13z1jjNQOws0cI45wtrfcRKWSHfyUxsdxHRu2k+FcQ==
+	t=1796276003;
+	b=JgWwEt0tJJiajbsvXj6bZ5M9r9IXUyrSaTfAcCZKuVrW4fqwt48qu2urRycwnyL8DMsT
+	 H+MiHs+g/8x2ByK11acto4lP0uc+G3ZgCYlN7POyJTbUDbPSaFrka/1tB7NY23mCktrhI
+	 YsYHcF3gZXoNstH8c7nXY1QytXY2wiVj99p5C+/o29yylr/GvxmPxypcTVGgsxtm7MnSO
+	 ot2yxKzUOyw7vBVvBy2PwOS2tNtGkBEe43GlKCRs3aOt6Y5E2mSJ0EOYniTypunE4tgDC
+	 PuiBwo7GdnB63Q2m5Pv7ZCFXNhqpj1uxdrT4psdVbI4meiRg0Wg9/NUOkTIImjbhyFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276003;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pFcyskzrwzAD2Sn9LqUTCzZ4cDg8afGKLxPky0fxFbM=;
-	b=pSQkKezdkfG/ekm7v3QEieBRZjfNPu1rN6Cwp1zuW/R+VvvpIMiSlnxDrmmo1rBH8Hfs
-	 LCO41n1OwLYCoVjCrDvvz6Bs++/SxvapHyuejdjIsDjz72JXDIpCweiGx2u5JouvKLeNa
-	 9oI5rW5QtTYYzKC49SBnAgP/ZMr9SdSQ3jp9DrwZYpceY/NRRdTJkAQN66b8xfQuvX3o/
-	 sWezMvlmZwWUqkDDwkD96FVp8fJOf/5/0UMO19iSgL31Wzm99Tu1EfG9byVZkU0+YaJ81
-	 To2+RcOBfxCgDanMuOuJq0Y5boIaq/ZwX6EO5MlBEUYMEL1PBh0sWuxtVqPnmSwlyAQ==
+	bh=a7BbT6N9T3Zud+RCGvT+xNQ3fvfaJQd1fCoWAQMgvyk=;
+	b=TLUa0GgGZsSeuNn3B8tdIeiRue7e4gsNrXF0/J/1zh5Q4sUpV8zuJpw7n2zE9KOil2R9
+	 y5UX7H+OIdmLwhw11esTrmybWgquJH0ci99BavEbLkfIrYjvtEyKxKJo4dAqeivmez6zy
+	 ELIBgtAFCVW0CGsO7KifkvuYgLcG2joKvpF4AVsvTpHMd0CvnTEBedrcuvtSLw5GShrV7
+	 LpHn5nUSQsNLonN0gsrHKQJC5uKWYbdBJRqhw6X9rb/EviLZoMvn76LRiNGMBy6ubLJ6w
+	 nddWlwoLB46qcJEhLrATM+PR+kpJxti5OmSjmJL4uM4kwqjQ3LD6Hson/fnQcefRTiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=insCfDZ7;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xd2Q0p+M;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D251606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:33:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D251606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3445606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3445606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=insCfDZ7
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5adf7eacdso4071595c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:33:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xd2Q0p+M
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-377157fde7bso4199682eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:33:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796275998; x=1796880798; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796276002; x=1796880802; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pFcyskzrwzAD2Sn9LqUTCzZ4cDg8afGKLxPky0fxFbM=;
-        b=insCfDZ76POfmb8zETwQxBrkd1nB2tVDy0HQD48bFmOVkRRZ532bcR2wEEohhGc8Aq
-         CND8L1OuKC8WC0YdDaxfXHLwv7QBxadluWhRDXzflHhati3YSRY5tVnQ6DlyXArM6OeF
-         E6WUXoTOLAD7cAkqs5XF99JOUQWvCLzFemzAxuqGn4iNeIb1VTzw1pUa8siYeEklvO00
-         SPNqwAd1MGsgQJynqquqztLu9Fuyk1Gk3cIx08r+ARP62KJLmpsoj39HjeVi573P4xh2
-         fgjOzQSVJYCrqMFwdeByjKVyWiD67HY3BScxamP5TJo7mIbuDSMPL1oQV9k9KCUIMWSX
-         9uPw==
+        bh=a7BbT6N9T3Zud+RCGvT+xNQ3fvfaJQd1fCoWAQMgvyk=;
+        b=Xd2Q0p+MKGvZh2VXP1fvXzoF6tQtObWdN/XYk8/1u9VOdw/GBxOVkPsNWwwOxTTM+D
+         H8ROGQSWYfmZoAlvIj8/Ob8fi/tzY0yfdwJLTRVgzB/MLm+tDRHjFYWmbo94l39QllLH
+         9BDsAYyL0zIE+1VWTPIWrFPenIBJoyFZiGaTETJQ449BSY+sR0lDfoBdmVVlxdEyDI0x
+         BGg31v/nDfMTJJTVeORBIYv/7vyZ8oncmAos94bbJIkT4ahicdVV0SwntZY/l0CfW5kU
+         pJ1bjmhDg8cXCDeKNJkE82CD3wKWAxARQ9cPjA9Iul4k81vwxoWNtp4N/U/CKu+THA3E
+         6Qig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796275998; x=1796880798;
+        d=1e100.net; s=20260707; t=1796276002; x=1796880802;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pFcyskzrwzAD2Sn9LqUTCzZ4cDg8afGKLxPky0fxFbM=;
-        b=CN/BdeWhVHBtKhJKa679Ut8ATOYCcKsN0AO4tJ2HU2UZa7O90fUVcOj/reHdhtbUQE
-         9XbSQncQFRMKoaGX397Rw1HsztPx57SgOLVxwzU5HtrllnjkX+OWBlRtDQD5yiEnPK8y
-         XkwExos1d+r2nztPRltqATuA5QnoTxyI8Jb3BWt/tbAFYEnV/n/i1RCU7FLw/kygCwnH
-         IZdY2avMHPZ/mw2UnFoRh8uu1jjw/i3USULYeOjW0kPcJIgVK5v3d3BbWTbyqbikORD0
-         R2L7jRZxVJ6WIA18Sb5MqM8GvQVTMnPeRwqYlVNzJE6sI7WpX0g/YwTdSRxjUskQtEe6
-         2P+g==
-X-Forwarded-Encrypted: i=1; AL+hErE3iy7n2PaO9sCWhxlH5cEcnpZWznsYqhdaqL1vOQavs1sPauZLMh04hqwiJzcoqu3UJZX9qVFhPYBSNWE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+SZd/ZZLMi6CbmSuSvMxgYicMAZK6BSx6bfZ5O6jpB9ZZfAbTi
-	BsXh6K6R+iotiu5QzXWRf6tDpwHZkhNTzRgQF4o5xOGL3Hu83dZjX3LG
-X-Gm-Gg: AZFdTZdemjqn1CRcyEqY362hsbTowEbqXEhZ8FY3OvkRfpS+CwJRthXm+ZAfk3Thhqw
-	uEzs1mBaTCucyYMFMXPQo6ZDLcYax3dyjNZSW7Owx0Okvjk1dZhErt6MX/t6KLiqJh6Xj/g1Und
-	dxMfhza0Ov0aJZNmwtAf5awLnBuQfuc2xTqz51NKVVzQzUUcdAeE/rVyV03NbxfFuUbF2t6FQYF
-	rPtV9v8VQzqQt6Vdokbfzi33HzwR1sstlt8qqqmif8TBOPGQNhVzIBY+uMh8mPPpw7ZS0pFuyjR
-	zqmAilufqyX+ouCc8PVQPw0eILO558LkW9nTcdNgz+ElAPjOyknsBwSVC+1ve6Zr79K0oEaJa7S
-	BR/X34H8H7LSUy5NnyorGH0WPyCE23Q7HvwhrqackYIv8FkUcZC1AhHt1Hn/ip7hi/JtsGXSj/v
-	GEvSCzl9tOI//d4Vqu9AG3al+QixKd8SxOO915tDHO2qamHvaz9ASOMSojy4Vs+mJv9FHURShdp
-	7eJizdV3iXuoSzB0vBTc091+qw2cJ+4bzZ5tuC1sTvYMauBBNf1aSAJETH99Gv2c+QRfJQOR/nB
-	r5QymM2IPY0gSzeO6dYUU+Z0zqis80Q=
-X-Received: by 2002:a05:7022:ea54:b0:193:9aa3:474c with SMTP id a92af1059eb24-1b56d7cf637mr33588410c88.21.1796275998121;
-        Wed, 02 Dec 2026 21:33:18 -0800 (PST)
-Received: from penguine ([157.15.89.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38747a7067asm572502eec.12.2026.12.02.21.33.15
+        bh=a7BbT6N9T3Zud+RCGvT+xNQ3fvfaJQd1fCoWAQMgvyk=;
+        b=U+CM5nPMalUrM03I8LE2To6A7SXazJcFVAbpjWRjtqMRlZjh1C85VFZPwMPb0D83uf
+         7hxDiilYTO5c7f9z69Uph2b6k5DdCxheHRrf5nq02fl/avlsneQhqVfw/DBvZoyhNU32
+         yYkeyCUBGRVxf7enI4dbG8MujQbm8oOJ1elvhvYOjCeULMilGuF9aQBil/+dyxOpYhQh
+         3oR/5y0vL7jIV1BFByh83gvjOIj16hLcJ5qHJ9riVmtuDzmbxXwc73xYQwfLuCansyxG
+         cm0ZetXlL6pvvcU/GrsxXTqUZxqIjZb7peJ5EfrxvcB8enR6J2jakg9nTHnz/6ZlDq6S
+         qsRw==
+X-Forwarded-Encrypted: i=1; AL+hErHTGXyK44oKNa2jlEhsVBs4bTQW12FzWAvj+wR42b4TBi1k3yOgvhmz53noWLbfbQjy3MCvGUz1KIITZyk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85mcGhxyuaRKa0d81R7k+b0rHFLKBqTxtrsmswWLY91qv27/l8
+	h8dN19svPPUbBtMAYAy0x6EQoZT8Kpf+g1lVhmA5T7gGHuerF/jzfto5
+X-Gm-Gg: AZFdTZe0HbWpmVhDjGZUzb1I9pQNuJuVBppgAEX4twhDhDhgvVkuFU0Xzo0qQSo018i
+	Zf8Z7MrXZnz/Y456Wkho4x7iv2Wu6T/QN/aEw5sa34lHMIuBPuvl9wlktT5GP7EyGlzi8aqEih/
+	h3dXMeYTp0JG2GTEQ6+dbakRP1VP4hBk/LlyaMhxN1rb9n9MsTAO30gY0PKSNojpjCPskdkZcsO
+	5fBZWXO/VPFfdWPX9pCxcuaSRmChUQuvNUK2ibYhdaDQszlMsrb5zV3iAfjgDNyrypFS/y5ZB5X
+	MywvtnsNBEgre7ev5uuMuCv9CDvsJMWGd92TFgcRXgt4XZMud6icomneaZYiSKunl0q/ktYN+Xm
+	BA5fECU4VHhgNqQxDpgOrMxZvrjf9/hgQbj5gM81qOoebFtMUxhqqsfZlq8UTUHlRFdTdCZWuI9
+	jJ2qoqCkdPyOm+W9QlhWlbP4bWH2Sh3ho/hW+VEiPnS9LZ6q1Zua8WIp9KIMsUAR8M1B10X60ee
+	pd8BHLJmeFxNni1T5QMWmPf0jGtFIzqMaCVYVMWNzQY9l3asEB2YRQqjLl6jFByKjPFfRA6VOXu
+	R+qFRJVCAphlKPN+atyglTGywJuZ05TdhKJxsQI92/L723UniaZ5h8TdYmqPgACSIokb/kCMmBx
+	0xnjym8Q=
+X-Received: by 2002:a05:693c:8211:b0:36f:202c:48 with SMTP id 5a478bee46e88-3857045092emr44175118eec.14.1796276001548;
+        Wed, 02 Dec 2026 21:33:21 -0800 (PST)
+Received: from zihui.lxd ([137.132.218.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm137284782eec.26.2026.12.02.21.33.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:33:17 -0800 (PST)
-From: Swapnil Shinde <shindeswapnil028@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Swapnil Shinde <shindeswapnil028@gmail.com>
-Subject: [PATCH bluetooth-next v3] Bluetooth: btusb: Fix RTL8723DE warm reboot
-Date: Thu,  3 Dec 2026 11:03:10 +0530
-Message-ID: <20261203053310.7542-1-shindeswapnil028@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        Wed, 02 Dec 2026 21:33:21 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] riscv: misaligned: Do not decode cm.push as c.fsdsp without Zcd
+Date: Thu,  3 Dec 2026 05:33:17 +0000
+Message-ID: <20261203053317.24927-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,128 +101,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Realtek RTL8723DE combo adapters (0bda:b009 / 10ec:d723), enabling
-USB runtime autosuspend puts the USB Bluetooth interface into L2/D2
-suspend while the PCIe Wi-Fi MAC remains active, wedging the shared
-power rail across a warm reboot when Bluetooth is toggled off mid-session.
-Additionally, btusb_driver omits a .shutdown callback, leaving Realtek
-firmware active across kernel_restart() when Bluetooth remains active.
+The misaligned store emulation decodes the c.fsdsp encoding without
+checking for Zcd. Zcmp and Zcmt reuse that encoding for cm.push,
+cm.pop, cm.popret, cm.popretz, cm.mvsa01, cm.mva01s, cm.jt and
+cm.jalt, and both extensions are incompatible with Zcd. On a hart
+with Zcmp, a cm.push with a misaligned sp traps and is emulated as
+c.fsdsp: eight bytes of a floating-point register are stored instead
+of the register list, sp is not adjusted, and the task continues with
+the wrong stack contents.
 
-Disable USB autosuspend per-device for 0x0bda:0xb009 during probe (and
-re-enable it on disconnect), set HCI_QUIRK_NON_PERSISTENT_SETUP so
-turning Bluetooth off and back on mid-session reloads firmware cleanly,
-and add a .shutdown callback to clear remote wakeup, reset active
-controllers, and stop USB URBs cleanly on reboot.
+Only accept the c.fsdsp encoding when Zcd is present. Otherwise the
+store is not emulated and the task gets SIGBUS, as for any other store
+the emulator does not handle.
 
-Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
+Fixes: 7c586a555a48 ("riscv: add floating point insn support to misaligned access emulation")
+Signed-off-by: Zihui Guo <youzih27@gmail.com>
 ---
-Changes in v3:
-- Shorten commit title to satisfy the 80-character gitlint limit.
+Tested on Spike (rv64imafd_zicsr_zifencei_zicntr_zihpm_zca_zcmp, no C
+or Zcd) with OpenSBI master, and Linux built with RISCV_ISA_C=n and
+RISCV_SBI_FWFT_DELEGATE_MISALIGNED=y, so that misaligned stores are
+emulated by the kernel ("SBI misaligned access exception delegation
+ok"). A user process executes cm.push {ra}, -16 (0xb842) with
+sp = 4 mod 8.
 
-Changes in v2:
-- Use per-device usb_disable_autosuspend() in btusb_probe() paired with
-  usb_enable_autosuspend() in btusb_disconnect() instead of mutating
-  module-global enable_autosuspend.
-- Set HCI_QUIRK_NON_PERSISTENT_SETUP for 0x0bda:0xb009 so firmware is
-  reloaded cleanly across userspace Bluetooth off -> on toggles.
-- Guard hdev->shutdown() with if (!err) after usb_autopm_get_interface()
-  in btusb_shutdown().
-- Confirmed across cold boots, consecutive warm reboots, and runtime
-  radio toggles on RTL8723DE with stock rtw88 (no rtw88 changes needed).
+Before: the store is emulated as c.fsdsp. sp is unchanged, the value of
+f16 is written at sp-8, and the process continues without a signal.
+After: the process gets SIGBUS (BUS_ADRALN).
+With an aligned sp, cm.push behaves correctly on both kernels.
 
-Full dmesg logs and reboot state test matrix:
-https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch
+Not tested on hardware; the test program is available on request.
 
- drivers/bluetooth/btusb_main.c | 44 ++++++++++++++++++++++++++++++++--
- 1 file changed, 42 insertions(+), 2 deletions(-)
+Assisted-by: Claude:claude-opus-5-5
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 7d510c3..6be87d2 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -1018,6 +1018,7 @@ struct btqca_data {
- #define BTUSB_HW_SSR_ACTIVE	17
- #define BTUSB_WAKEUP_BROKEN	18
- #define BTUSB_RESET		19
-+#define BTUSB_NEEDS_SHUTDOWN_RESET	20
- 
- #define BTUSB_PROTO_LEGACY	0x00
- #define BTUSB_PROTO_H4		0x01
-@@ -2157,6 +2158,7 @@ static int btusb_open(struct hci_dev *hdev)
- 	}
- 
- 	data->intf->needs_remote_wakeup = 1;
-+	set_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags);
- 
- 	if (data->proto == BTUSB_PROTO_LEGACY) {
- 		if (test_and_set_bit(BTUSB_INTR_RUNNING, &data->flags))
-@@ -4735,8 +4737,14 @@ static int btusb_probe(struct usb_interface *intf,
- 		hdev->reset = btusb_rtl_reset;
- 		hdev->hw_error = btusb_rtl_hw_error;
- 
--		/* Realtek devices need to set remote wakeup on auto-suspend */
--		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
-+		if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
-+		    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009) {
-+			usb_disable_autosuspend(data->udev);
-+			hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
-+		} else {
-+			/* Realtek devices need to set remote wakeup on auto-suspend */
-+			set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
-+		}
- 		set_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags);
- 	}
- 
-@@ -4879,6 +4887,10 @@ static void btusb_disconnect(struct usb_interface *intf)
- 	if (!data)
- 		return;
- 
-+	if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
-+	    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009)
-+		usb_enable_autosuspend(data->udev);
-+
- 	debugfs_remove(data->force_poll_sync_dentry);
- 	data->force_poll_sync_dentry = NULL;
- 
-@@ -5105,10 +5117,38 @@ static void btusb_coredump(struct device *dev)
- }
- #endif
- 
-+static void btusb_shutdown(struct usb_interface *intf)
-+{
-+	struct btusb_data *data = usb_get_intfdata(intf);
-+	struct hci_dev *hdev;
-+	int err = -1;
-+
-+	if (!data || intf != data->intf)
-+		return;
-+
-+	hdev = data->hdev;
-+	data->intf->needs_remote_wakeup = 0;
-+	data->udev->do_remote_wakeup = 0;
-+
-+	if (test_and_clear_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags) &&
-+	    hdev->shutdown) {
-+		err = usb_autopm_get_interface(data->intf);
-+		if (!err)
-+			hdev->shutdown(hdev);
-+	}
-+
-+	btusb_stop_traffic(data);
-+	usb_kill_anchored_urbs(&data->tx_anchor);
-+
-+	if (!err)
-+		usb_autopm_put_interface(data->intf);
-+}
-+
- static struct usb_driver btusb_driver = {
- 	.name		= "btusb",
- 	.probe		= btusb_probe,
- 	.disconnect	= btusb_disconnect,
-+	.shutdown	= btusb_shutdown,
- 	.suspend	= pm_ptr(btusb_suspend),
- 	.resume		= pm_ptr(btusb_resume),
- 	.id_table	= btusb_table,
+ arch/riscv/kernel/traps_misaligned.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/arch/riscv/kernel/traps_misaligned.c b/arch/riscv/kernel/traps_misaligned.c
+index 6e8ae6c66322..4e5d1d09a71e 100644
+--- a/arch/riscv/kernel/traps_misaligned.c
++++ b/arch/riscv/kernel/traps_misaligned.c
+@@ -387,7 +387,9 @@ static int handle_scalar_misaligned_store(struct pt_regs *regs)
+ 		fp = 1;
+ 		len = 8;
+ 		val.data_u64 = GET_F64_RS2S(insn, regs);
+-	} else if ((insn & INSN_MASK_C_FSDSP) == INSN_MATCH_C_FSDSP) {
++	} else if ((insn & INSN_MASK_C_FSDSP) == INSN_MATCH_C_FSDSP &&
++		   riscv_has_extension_unlikely(RISCV_ISA_EXT_ZCD)) {
++		/* Without Zcd, this encoding is cm.push, cm.jt and the like */
+ 		fp = 1;
+ 		len = 8;
+ 		val.data_u64 = GET_F64_RS2C(insn, regs);
+
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
 -- 
-2.56.0
+2.43.0
 
