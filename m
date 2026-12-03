@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283751;
-	b=vUM0eNnhPMjmCb8Gc9yrr1CnV5fUpQmUIH93P4p0lmgidjvkyyRY6B/PSVpN15xMx5R0
-	 Lv5CrsQOFsygKpNQrBHakhod4r7hRidc7ffztzWaXC3ZKNrTcQNKY+MO2SF3l8GZ1xPtt
-	 /h0jns9PQwPrLxsIrjP9mSGCOGjOQQFZmjzlYywlbmWur5HhZZzFbrQX5olLsaTxTt5I2
-	 +7xV4uJNCSN65xFh3Qll2baC6+CLlVhQwQ0ZVxu0fgJxmOXrh4kLbc4awOuhmXlaIttND
-	 ay4zveChur97EgYmkNMwpMwT4ZP5DOlrIrRJ3CmsCqTyfNk11yuGwOVuEbHz1OhBcBg==
+	t=1796283766;
+	b=AsKRkTOZd2dJLgMS2TGKOPSZx5LiIAQCe5f6pkyneUa/bG7uo4ywU1aOCm1/oVH8ADwV
+	 v+ClfJk59d9q+cMnDQED6g0fBZPyoTaDlYv8cgv6yU9Zj6t56onARmJWpa9klFFAI5WKy
+	 53lo5oKrIRlhpVzAkOe7jJldAKm+ZaV8hXTeh9a1Fh54XzFK/dsecR5QOHqyA/JE6Qfeo
+	 9UiLF6Ce1Qw9IfYE7IYOt5vP0JXYCo8ZfLtkdAHFyl/jabNuMmu7eOZyoOTgJO7zc8yJj
+	 8TBAuuiMsUA5zD+swmQpLTQ4y+lr1Sfrk6GcpmpD3l1BeAjnu1E502QVyBLGqDGUBEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283751;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=FDQmjw3BMUA9h0rw/cn6FxkJPzEq1450aWX//LJxr+4=;
-	b=2X9HHjiwaRjSHhh5cLTG2vEq94ixjwQQ3V65uwU8H6d+9bvCSvvccrBp77wCUtln4F00
-	 YDeP9VAsihl3N/Z8jZ8E2WODmugW9c6RRpvYKiRSKy+F5phS1x9XlvcIf909UP2SL2kFx
-	 WwKfi9x2niGqZk4FjXsrnRKqKcki7Jdo6InMfi9xOCnvewi3Fwfd/34l7duEMMTpht15K
-	 q3x7VyXn/PQEuKjdBf/rRcc1cQZTzYo4V+ebvUmLBq/PbZsWGo665wX4AuBmlG79lo5SL
-	 WEBgpCpP5g2WLI/k49aP2uFAGXB2bNWCrAOJJ46xYv+qfnF0I3DwrKkhjKuMULiXKoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283766;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=waSzN6pU40tXB9FV5nzbHwx8m9J6O2SQ9wSfnjAyD+GXfUrneFzA5V8jJGUN4cI12bOS
+	 Ddoelh3+TV/n4V3RiBYYngImdrRI5pHQm6G6jj6fFomDUplMNrz8jP6M4iarryIQakA6o
+	 bvAxBXcAy29R8BVGOSYZAEoKHaBlQUvz49N4rL3lb5ulFupAaLOuSOYG1McEHBGJyldaK
+	 DOVkKnQpYOMkogwS9NtThMPy6FAdw66lvrgUFlOZQN0FlLSd2B6oiz+QJihGweaTmwT4W
+	 WF+nkTVzrKJwqmpGyEmudZXE/4GQZ/VEn3+R72X13cFE0Inxe/FNFSTaJOCzR/p1OQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DIkIktUD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f+VXVrOZ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DlhkETBt;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=azmhb4Dv;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE7C606A335;
-	Thu,  3 Dec 2026 07:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE7C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.163])
-	by APP-05 (Coremail) with SMTP id zQCowADXbbNWHRFrRV98Ag--.1032S2;
-	Thu, 03 Dec 2026 15:42:16 +0800 (CST)
-Message-ID: <7e1e58b7766d5a260d9be3a2d83321551e359c5b.camel@iscas.ac.cn>
-Subject: Re: [PATCH 3/3] drm/panel: ilitek-ili9881c: Add GPD XD panel
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Romain TISSERAND <romain.tisserand@gmail.com>, Neil Armstrong
-	 <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Pierre-Hugues Husson <phh@phh.me>, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Date: Thu, 03 Dec 2026 15:42:14 +0800
-In-Reply-To: <20261202211233.3024959-4-romain.tisserand@gmail.com>
-References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
-	 <20261202211233.3024959-4-romain.tisserand@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE955606A32D;
+	Thu,  3 Dec 2026 07:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE955606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DIkIktUD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f+VXVrOZ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DlhkETBt;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=azmhb4Dv
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5A06534C58;
+	Thu,  3 Dec 2026 07:42:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796283763; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=DIkIktUD7Fvm2kl0mSLEbv2mSN9IOrHcR/5l/Du007aO1KcZ6imlrdbr/X8iluamCEiyML
+	oLHajC3RgIL8j4pou4c4CqtueVdnkEQI25ratk4/XLlJXGeYqqPCh3ssdU6UKOPsckYHLw
+	mETlX1O8RmnRP2vFyrDQNcoM57nK3jc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796283763;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=f+VXVrOZOBac4pLSqKCsgSIex7dlSf7FA7g9SNsLPxkDfTeUlbwj3cDiocTxyQOVOpO2mm
+	Gf8EPNjhjpHF6YCQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=DlhkETBt;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=azmhb4Dv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796283762; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=DlhkETBtt404cSsk0HFLV2xQrJpq3FiaiBFCNxXCGOeyXAquJpOyOwHgiNn/tZVSx+ZmWQ
+	Bs47ujsmkoJ2NHplCiLHeV14mZb0ZvGpFP2HDTzif/tfi5ABFQJT4MdIS9twOJ8J6IVvO/
+	ZVpcoFS32KdQh2mH7F7NQAzeIbJw/BA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796283762;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=azmhb4DvWuJlw+UCZMoirCQMQlKLwpT3E/INcepccO9CXUw2771bVKM5xKN6tFZDLN8T8C
+	4ta0soBTe/r3PXCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 412B41348F;
+	Thu,  3 Dec 2026 07:42:41 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 1uENBnEdEWtocQAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:42:41 +0000
+Message-ID: <81bc8c2e-8b96-40b3-8439-02100a330243@suse.de>
+Date: Thu, 3 Dec 2026 08:42:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,319 +108,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADXbbNWHRFrRV98Ag--.1032S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3Kw15tw4xCF4UWw4xKr18AFb_yoW8Jr1Uuo
-	WYqF4kAan8WrW0vwn8C34Syrn7CanxCw18Kan8tFWvqas3ua18Wwn3Wr4kJrZFqF93GFWI
-	vF1xA3y5XrWIqrs3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYa7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
-	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
-	1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0
-	I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7
-	MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
-	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
-	67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
-	x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
-	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
-	UI43ZEXa7IU56yI5UUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v17 05/10] blk-mq: use hk cpus only when
+ isolcpus=managed_irq is enabled
+To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
+ aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
+ mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de,
+ gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com,
+ miklos@szeredi.hu
+Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
+ ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org,
+ mingo@redhat.com, peterz@infradead.org, radu@rendec.net,
+ akpm@linux-foundation.org, steve@abita.co, sean@ashe.io, chjohnst@gmail.com,
+ neelx@suse.com, mproche@gmail.com, nick.lange@gmail.com,
+ marco.crivellari@suse.com, rishil1999@outlook.com,
+ linux-doc@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-scsi@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <20261129045436.255364-6-atomlin@atomlin.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261129045436.255364-6-atomlin@atomlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 5A06534C58
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[37];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_CC(0.00)[suse.de,redhat.com,gmail.com,windriver.com,lwn.net,linaro.org,infradead.org,rendec.net,linux-foundation.org,abita.co,ashe.io,suse.com,outlook.com,vger.kernel.org,lists.linux.dev];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	R_RATELIMIT(0.00)[to_ip_from(RLa69n94r1o5e7q6w56nwf4kxm)];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,windriver.com:email,suse.de:dkim,suse.de:email,atomlin.com:email]
+X-Spam-Score: -12.00
 
-=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 22:12 +0100=EF=BC=8CRomain TISSERAND=
-=E5=86=99=E9=81=93=EF=BC=9A
-> Add the 5.0" 720x1280 panel of the GPD XD (RK3288 handheld), an ILI9881C
-> on 4 DSI lanes.
->=20
-> The initialization sequence and the timings are the ones of the stock
-> Android firmware (screen-on-cmds and display-timings in its device tree:
-> 60 MHz, horizontal front porch/sync/back porch 10/13/4, vertical 48/4/8).
-> The final page 0, TE-on, sleep-out and display-on commands of the stock
-> sequence are left out: the driver sends them. Pierre-Hugues Husson first
-> used this sequence in "panel ili9881: Add panel for GPD XD", in the
-> rk3288-2023-09 branch of https://github.com/phhusson/linux
-> (https://github.com/phhusson/linux/commit/c918f1d0fd1f).
->=20
-> The panel does not display correctly in burst mode; it works in
-> non-burst mode with sync pulses, with commands sent in low-power mode.
-> On RK3288, non-burst mode also needs "drm/bridge: dw-mipi-dsi: let the
-> glue compute the hcomponent lbcc" (under review) for a stable picture.
-> The physical size is from the 5.0" 16:9 diagonal.
->=20
-> Co-developed-by: Pierre-Hugues Husson <phh@phh.me>
-> Signed-off-by: Pierre-Hugues Husson <phh@phh.me>
-> Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
+On 11/29/26 5:54 AM, Aaron Tomlin wrote:
+> From: Daniel Wagner <wagi@kernel.org>
+> 
+> Extend the capabilities of the generic CPU to hardware queue (hctx)
+> mapping code, so it maps housekeeping CPUs and isolated CPUs to the
+> hardware queues evenly.
+> 
+> Example mapping result:
+> 
+>      16 online CPUs
+> 
+>      isolcpus=managed_irq,2-3,6-7,12-13
+> 
+>          Queue mapping:
+>                  hctx0: default 0 2
+>                  hctx1: default 1 3
+>                  hctx2: default 4 6
+>                  hctx3: default 5 7
+>                  hctx4: default 8 12
+>                  hctx5: default 9 13
+>                  hctx6: default 10
+>                  hctx7: default 11
+>                  hctx8: default 14
+>                  hctx9: default 15
+> 
+>          IRQ mapping:
+>                  irq 42 affinity 0 effective 0  nvme0q0
+>                  irq 43 affinity 0 effective 0  nvme0q1
+>                  irq 44 affinity 1 effective 1  nvme0q2
+>                  irq 45 affinity 4 effective 4  nvme0q3
+>                  irq 46 affinity 5 effective 5  nvme0q4
+>                  irq 47 affinity 8 effective 8  nvme0q5
+>                  irq 48 affinity 9 effective 9  nvme0q6
+>                  irq 49 affinity 10 effective 10  nvme0q7
+>                  irq 50 affinity 11 effective 11  nvme0q8
+>                  irq 51 affinity 14 effective 14  nvme0q9
+>                  irq 52 affinity 15 effective 15  nvme0q10
+> 
+> In this scenario, the system has 16 online CPUs with 6 isolated cores
+> (2, 3, 6, 7, 12, and 13) and 10 housekeeping cores (0, 1, 4, 5, 8, 9,
+> 10, 11, 14, and 15):
+> 
+>      1.  Queue allocation and ownership
+> 
+>          Rather than allocating 16 hardware queues, the block layer
+>          allocates only 10 hardware contexts (hctx0 to hctx9),
+>          corresponding strictly to the 10 housekeeping CPUs. The 6
+>          isolated CPUs do not own dedicated hardware queues; instead,
+>          they are mapped across the existing active housekeeping queues
+>          (e.g. isolated CPU 2 shares hctx0 with CPU 0). This ensures
+>          tasks running on isolated CPUs can still issue I/O without
+>          restriction.
+> 
+>      2.  Interrupt routing
+> 
+>          All device interrupts, including the NVMe admin queue (irq 42)
+>          and the 10 I/O completion queues (irq 43 to 52), target
+>          housekeeping CPUs exclusively. When a task on isolated CPU 2
+>          issues I/O via hctx0, the resulting completion interrupt (irq
+>          43) fires on housekeeping CPU 0. Consequently, isolated CPUs are
+>          never interrupted by device hardware, guaranteeing zero latency
+>          disturbance for isolated workloads.
+> 
+> A corner case is when the number of online CPUs and present CPUs
+> differ and the driver asks for less queues than online CPUs, e.g.
+> 
+>      8 online CPUs, 16 possible CPUs
+> 
+>      isolcpus=managed_irq,2-3,6-7,12-13
+>      virtio_blk.num_request_queues=2
+> 
+>          Queue mapping:
+>                  hctx0: default 0 1 2 3 4 5 6 7 8 12 13
+>                  hctx1: default 9 10 11 14 15
+> 
+>          IRQ mapping
+>                  irq 27 affinity 0 effective 0 virtio0-config
+>                  irq 28 affinity 0-1,4-5,8 effective 5 virtio0-req.0
+>                  irq 29 affinity 9-11,14-15 effective 0 virtio0-req.1
+> 
+> This corner case demonstrates behaviour when hardware queue counts are
+> constrained (only 2 request queues) on a system with CPU hotplug (8
+> CPUs online out of 16 possible):
+> 
+>      1.  Coarse queue grouping
+> 
+>          Because the driver requests only 2 queues, the 10 possible
+>          housekeeping CPUs are partitioned into two groups: hctx0
+>          receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
+>          and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
+>          offline cores 12-13) are mapped to hctx0 to share submission
+>          capacity without allocating excess queues.
+> 
+>      2.  Isolation and hotplug protection in interrupt affinity
+> 
+>          Although hctx0 serves both housekeeping and isolated CPUs, the
+>          resulting interrupt affinity mask for irq 28 (affinity
+>          0-1,4-5,8) strictly includes only the housekeeping cores,
+>          completely excluding isolated cores 2-3, 6-7, and 12-13.
+>          Furthermore, for hctx1 (irq 29), whose assigned housekeeping
+>          CPUs (9-11, 14-15) are currently offline, the kernel routes the
+>          effective interrupt to an available online housekeeping core
+>          (CPU 0), guaranteeing that interrupts never spill onto isolated
+>          cores under any hotplug state.
+> 
+> Noteworthy is that for the normal/default configuration (without
+> isolcpus=) the mapping will change for systems which have non
+> hyperthreading CPUs. The main assignment loop will completely rely that
+> group_mask_cpus_evenly to do the right thing. The old code would
+> distribute the CPUs linearly over the hardware context:
+> 
+>      queue mapping for /dev/nvme0n1
+>              hctx0: default 0 8
+>              hctx1: default 1 9
+>              hctx2: default 2 10
+>              hctx3: default 3 11
+>              hctx4: default 4 12
+>              hctx5: default 5 13
+>              hctx6: default 6 14
+>              hctx7: default 7 15
+> 
+> The assign each hardware context the map generated by the
+> group_mask_cpus_evenly function:
+> 
+>      queue mapping for /dev/nvme0n1
+>              hctx0: default 0 1
+>              hctx1: default 2 3
+>              hctx2: default 4 5
+>              hctx3: default 6 7
+>              hctx4: default 8 9
+>              hctx5: default 10 11
+>              hctx6: default 12 13
+>              hctx7: default 14 15
+> 
+> In case of hyperthreading CPUs, the resulting map stays the same.
+> 
+> Signed-off-by: Daniel Wagner <wagi@kernel.org>
+> Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
+> Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 > ---
->  drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 216 ++++++++++++++++++
->  1 file changed, 216 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/=
-drm/panel/panel-ilitek-ili9881c.c
-> index acc560dc5ea5..d962df390815 100644
-> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> @@ -2387,6 +2387,195 @@ static const struct ili9881c_instr dt300249_init[=
-] =3D {
->  	ILI9881C_COMMAND_INSTR(0xd3, 0x3f),
->  };
-> =20
-> +static const struct ili9881c_instr gpd_xd_init[] =3D {
-> +	ILI9881C_SWITCH_PAGE_INSTR(3),
-> +	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x02, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x03, 0x53),
-> +	ILI9881C_COMMAND_INSTR(0x04, 0x13),
-> +	ILI9881C_COMMAND_INSTR(0x05, 0x13),
-> +	ILI9881C_COMMAND_INSTR(0x06, 0x06),
-> +	ILI9881C_COMMAND_INSTR(0x07, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x08, 0x04),
-> +	ILI9881C_COMMAND_INSTR(0x09, 0x04),
-> +	ILI9881C_COMMAND_INSTR(0x0a, 0x03),
-> +	ILI9881C_COMMAND_INSTR(0x0b, 0x03),
-> +	ILI9881C_COMMAND_INSTR(0x0c, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x0d, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x0e, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x0f, 0x04),
-> +	ILI9881C_COMMAND_INSTR(0x10, 0x04),
-> +	ILI9881C_COMMAND_INSTR(0x11, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x12, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x13, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x14, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x15, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x16, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x17, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x18, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x19, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x1a, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x1b, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x1c, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x1d, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x1e, 0xc0),
-> +	ILI9881C_COMMAND_INSTR(0x1f, 0x80),
-> +	ILI9881C_COMMAND_INSTR(0x20, 0x04),
-> +	ILI9881C_COMMAND_INSTR(0x21, 0x0b),
-> +	ILI9881C_COMMAND_INSTR(0x22, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x23, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x24, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x25, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x26, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x27, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x28, 0x55),
-> +	ILI9881C_COMMAND_INSTR(0x29, 0x03),
-> +	ILI9881C_COMMAND_INSTR(0x2a, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x2b, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x2c, 0x06),
-> +	ILI9881C_COMMAND_INSTR(0x2d, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x2e, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x2f, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x30, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x32, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x33, 0x30),
-> +	ILI9881C_COMMAND_INSTR(0x34, 0x04),
-> +	ILI9881C_COMMAND_INSTR(0x35, 0x05),
-> +	ILI9881C_COMMAND_INSTR(0x36, 0x05),
-> +	ILI9881C_COMMAND_INSTR(0x37, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x38, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x3a, 0x40),
-> +	ILI9881C_COMMAND_INSTR(0x3b, 0x40),
-> +	ILI9881C_COMMAND_INSTR(0x3c, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x3d, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x3e, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x3f, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x40, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x41, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x42, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x43, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x44, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x50, 0x01),
-> +	ILI9881C_COMMAND_INSTR(0x51, 0x23),
-> +	ILI9881C_COMMAND_INSTR(0x52, 0x45),
-> +	ILI9881C_COMMAND_INSTR(0x53, 0x67),
-> +	ILI9881C_COMMAND_INSTR(0x54, 0x89),
-> +	ILI9881C_COMMAND_INSTR(0x55, 0xab),
-> +	ILI9881C_COMMAND_INSTR(0x56, 0x01),
-> +	ILI9881C_COMMAND_INSTR(0x57, 0x23),
-> +	ILI9881C_COMMAND_INSTR(0x58, 0x45),
-> +	ILI9881C_COMMAND_INSTR(0x59, 0x67),
-> +	ILI9881C_COMMAND_INSTR(0x5a, 0x89),
-> +	ILI9881C_COMMAND_INSTR(0x5b, 0xab),
-> +	ILI9881C_COMMAND_INSTR(0x5c, 0xcd),
-> +	ILI9881C_COMMAND_INSTR(0x5d, 0xef),
-> +	ILI9881C_COMMAND_INSTR(0x5e, 0x01),
-> +	ILI9881C_COMMAND_INSTR(0x5f, 0x14),
-> +	ILI9881C_COMMAND_INSTR(0x60, 0x15),
-> +	ILI9881C_COMMAND_INSTR(0x61, 0x0c),
-> +	ILI9881C_COMMAND_INSTR(0x62, 0x0d),
-> +	ILI9881C_COMMAND_INSTR(0x63, 0x0e),
-> +	ILI9881C_COMMAND_INSTR(0x64, 0x0f),
-> +	ILI9881C_COMMAND_INSTR(0x65, 0x10),
-> +	ILI9881C_COMMAND_INSTR(0x66, 0x11),
-> +	ILI9881C_COMMAND_INSTR(0x67, 0x08),
-> +	ILI9881C_COMMAND_INSTR(0x68, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x69, 0x0a),
-> +	ILI9881C_COMMAND_INSTR(0x6a, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x6b, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x6c, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x6d, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x6e, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x6f, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x70, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x71, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x72, 0x06),
-> +	ILI9881C_COMMAND_INSTR(0x73, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x74, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x75, 0x14),
-> +	ILI9881C_COMMAND_INSTR(0x76, 0x15),
-> +	ILI9881C_COMMAND_INSTR(0x77, 0x11),
-> +	ILI9881C_COMMAND_INSTR(0x78, 0x10),
-> +	ILI9881C_COMMAND_INSTR(0x79, 0x0f),
-> +	ILI9881C_COMMAND_INSTR(0x7a, 0x0e),
-> +	ILI9881C_COMMAND_INSTR(0x7b, 0x0d),
-> +	ILI9881C_COMMAND_INSTR(0x7c, 0x0c),
-> +	ILI9881C_COMMAND_INSTR(0x7d, 0x06),
-> +	ILI9881C_COMMAND_INSTR(0x7e, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x7f, 0x0a),
-> +	ILI9881C_COMMAND_INSTR(0x80, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x81, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x82, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x83, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x84, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x85, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x86, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x87, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x88, 0x08),
-> +	ILI9881C_COMMAND_INSTR(0x89, 0x02),
-> +	ILI9881C_COMMAND_INSTR(0x8a, 0x02),
-> +	ILI9881C_SWITCH_PAGE_INSTR(4),
-> +	ILI9881C_COMMAND_INSTR(0x6c, 0x15),
-> +	ILI9881C_COMMAND_INSTR(0x6e, 0x3b),
-> +	ILI9881C_COMMAND_INSTR(0x6f, 0x53),
-> +	ILI9881C_COMMAND_INSTR(0x3a, 0xa4),
-> +	ILI9881C_COMMAND_INSTR(0x8d, 0x15),
-> +	ILI9881C_COMMAND_INSTR(0x87, 0xba),
-> +	ILI9881C_COMMAND_INSTR(0xb2, 0xd1),
-> +	ILI9881C_COMMAND_INSTR(0x26, 0x76),
-> +	ILI9881C_COMMAND_INSTR(0x88, 0x0b),
-> +	ILI9881C_SWITCH_PAGE_INSTR(1),
-> +	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
-> +	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-> +	ILI9881C_COMMAND_INSTR(0x53, 0x8a),
-> +	ILI9881C_COMMAND_INSTR(0x55, 0x88),
-> +	ILI9881C_COMMAND_INSTR(0x50, 0xa6),
-> +	ILI9881C_COMMAND_INSTR(0x51, 0xa6),
-> +	ILI9881C_COMMAND_INSTR(0x60, 0x14),
-> +	ILI9881C_COMMAND_INSTR(0xa0, 0x08),
-> +	ILI9881C_COMMAND_INSTR(0xa1, 0x27),
-> +	ILI9881C_COMMAND_INSTR(0xa2, 0x36),
-> +	ILI9881C_COMMAND_INSTR(0xa3, 0x15),
-> +	ILI9881C_COMMAND_INSTR(0xa4, 0x17),
-> +	ILI9881C_COMMAND_INSTR(0xa5, 0x2b),
-> +	ILI9881C_COMMAND_INSTR(0xa6, 0x1e),
-> +	ILI9881C_COMMAND_INSTR(0xa7, 0x1f),
-> +	ILI9881C_COMMAND_INSTR(0xa8, 0x96),
-> +	ILI9881C_COMMAND_INSTR(0xa9, 0x1c),
-> +	ILI9881C_COMMAND_INSTR(0xaa, 0x28),
-> +	ILI9881C_COMMAND_INSTR(0xab, 0x7c),
-> +	ILI9881C_COMMAND_INSTR(0xac, 0x1b),
-> +	ILI9881C_COMMAND_INSTR(0xad, 0x1a),
-> +	ILI9881C_COMMAND_INSTR(0xae, 0x4d),
-> +	ILI9881C_COMMAND_INSTR(0xaf, 0x23),
-> +	ILI9881C_COMMAND_INSTR(0xb0, 0x29),
-> +	ILI9881C_COMMAND_INSTR(0xb1, 0x4b),
-> +	ILI9881C_COMMAND_INSTR(0xb2, 0x5a),
-> +	ILI9881C_COMMAND_INSTR(0xb3, 0x2c),
-> +	ILI9881C_COMMAND_INSTR(0xc0, 0x08),
-> +	ILI9881C_COMMAND_INSTR(0xc1, 0x26),
-> +	ILI9881C_COMMAND_INSTR(0xc2, 0x36),
-> +	ILI9881C_COMMAND_INSTR(0xc3, 0x15),
-> +	ILI9881C_COMMAND_INSTR(0xc4, 0x17),
-> +	ILI9881C_COMMAND_INSTR(0xc5, 0x2b),
-> +	ILI9881C_COMMAND_INSTR(0xc6, 0x1f),
-> +	ILI9881C_COMMAND_INSTR(0xc7, 0x1f),
-> +	ILI9881C_COMMAND_INSTR(0xc8, 0x96),
-> +	ILI9881C_COMMAND_INSTR(0xc9, 0x1c),
-> +	ILI9881C_COMMAND_INSTR(0xca, 0x29),
-> +	ILI9881C_COMMAND_INSTR(0xcb, 0x7c),
-> +	ILI9881C_COMMAND_INSTR(0xcc, 0x1a),
-> +	ILI9881C_COMMAND_INSTR(0xcd, 0x19),
-> +	ILI9881C_COMMAND_INSTR(0xce, 0x4d),
-> +	ILI9881C_COMMAND_INSTR(0xcf, 0x22),
-> +	ILI9881C_COMMAND_INSTR(0xd0, 0x29),
-> +	ILI9881C_COMMAND_INSTR(0xd1, 0x4b),
-> +	ILI9881C_COMMAND_INSTR(0xd2, 0x59),
-> +	ILI9881C_COMMAND_INSTR(0xd3, 0x2c),
-> +};
-> +
->  static inline struct ili9881c *panel_to_ili9881c(struct drm_panel *panel=
-)
->  {
->  	return container_of(panel, struct ili9881c, panel);
-> @@ -2699,6 +2888,23 @@ static const struct drm_display_mode dt300249_defa=
-ult_mode =3D {
->  	.height_mm	=3D 121,
->  };
-> =20
-> +static const struct drm_display_mode gpd_xd_default_mode =3D {
-> +	.clock		=3D 60000,
-> +
-> +	.hdisplay	=3D 720,
-> +	.hsync_start	=3D 720 + 10,
-> +	.hsync_end	=3D 720 + 10 + 13,
-> +	.htotal		=3D 720 + 10 + 13 + 4,
+>   block/blk-mq-cpumap.c | 184 +++++++++++++++++++++++++++++++++++++-----
+>   1 file changed, 166 insertions(+), 18 deletions(-)
+> 
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-Comparing to other panels in the same file, this panel seems to have a
-quite small HBP value.
+Cheers,
 
-The ILI9881C datasheet says that Page 1 Reg 27h~28h controls the HBP value,
-the default value is 5 and no panel in this file really sets these values;
-however all these panels are having a HBP value of at least 20.
-
-This seems to be weird, and can be a reason that the panel cannot
-synchronize to DSI signals.
-
-Thanks,
-Icenowy
-
-> +
-> +	.vdisplay	=3D 1280,
-> +	.vsync_start	=3D 1280 + 48,
-> +	.vsync_end	=3D 1280 + 48 + 4,
-> +	.vtotal		=3D 1280 + 48 + 4 + 8,
-> +
-> +	.width_mm	=3D 62,
-> +	.height_mm	=3D 111,
-> +};
-> +
->  static int ili9881c_get_modes(struct drm_panel *panel,
->  			      struct drm_connector *connector)
->  {
-> @@ -2913,11 +3119,21 @@ static const struct ili9881c_desc dt300249_desc =
-=3D {
->  	.lanes =3D 4,
->  };
-> =20
-> +static const struct ili9881c_desc gpd_xd_desc =3D {
-> +	.init =3D gpd_xd_init,
-> +	.init_length =3D ARRAY_SIZE(gpd_xd_init),
-> +	.mode =3D &gpd_xd_default_mode,
-> +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
-> +		      MIPI_DSI_MODE_LPM,
-> +	.lanes =3D 4,
-> +};
-> +
->  static const struct of_device_id ili9881c_of_match[] =3D {
->  	{ .compatible =3D "bananapi,lhr050h41", .data =3D &lhr050h41_desc },
->  	{ .compatible =3D "bestar,bsd1218-a101kl68", .data =3D &bsd1218_a101kl6=
-8_desc },
->  	{ .compatible =3D "dcltek,dt300249", .data =3D &dt300249_desc },
->  	{ .compatible =3D "feixin,k101-im2byl02", .data =3D &k101_im2byl02_desc=
- },
-> +	{ .compatible =3D "gpd,xd-panel", .data =3D &gpd_xd_desc },
->  	{ .compatible =3D "startek,kd050hdfia020", .data =3D &kd050hdfia020_des=
-c },
->  	{ .compatible =3D "tdo,tl050hdv35", .data =3D &tl050hdv35_desc },
->  	{ .compatible =3D "wanchanglong,w552946aaa", .data =3D &w552946aaa_desc=
- },
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
