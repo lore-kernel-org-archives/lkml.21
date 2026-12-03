@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309444;
-	b=HiiNdtaGYUrI1eDAmmLTCGxbbnSBc04fVZAnRntz7h9vLheTPv4H8j1Rf0fRIMrH3pUR
-	 E9D8WCRRLM4pZ93mk6JPkqnnCzA6/gD3NceOfP/qmBSRDm8unekKzyNldWyqIJuzhFinh
-	 cwiqzDSLv1CnYh5Nhr3MoeI0qdyPbPBidFpkiBfb2Nps2cJQKH5ReOZhTfow5W4195vs8
-	 mQos+T4LKvEvwZpzfGPNpwzeyVWEqhNWRDamdDOtCCalcosYlgGuJAmfjcC2Yn4fGUfoh
-	 t2ph4KiUS9ghLdK4vQbwzLUrN/YRJeuzCz33tclx7MA/ltH+nFYqMBwH2xYz/PwQMMw==
+	t=1796309454;
+	b=o+OZIVDagabwYFPQDgZXUBY/42zm6K92uYHwYNB0AWVkVopfOkJswP0rUKwof8Yz9MZA
+	 dPobgyx4mo0kLXgtsxWsXFFdypHvJo5jzKDAoyvCkxFkPeRsL4s6v00mVkCGFt6U17WZN
+	 4KLf37eDVDkNQj/IjVziUK5qmYO9KWZezXUaYQs9drYfkAj9bYy8RicP0OrQuptnReTGh
+	 utb2d8GnA/t/0lzqlEhEZW5E2LsT6dF7UpSvO9+54NuzAVoeP/EQMAHZgriiB3hz7ixQW
+	 IiJ+BejhiZuC7oOT4MINVh0mpgs1aqKpjX21Ku+eHQwzASYoMyeK1jbgnRMCZYgQnSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309444;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RiyymjYqRMyQN794kj1rKf1R1agUda38v7hQDgzANLo=;
-	b=yTHt2Je78IndDJO+T3sUqjbu/OrI8Z5ugfKyw6n3QRyqLYshHQW7358D9YanYU+1+w7/
-	 9cIwNHaGVsBSI5iPktGa5+ps2sudnqPwTcyPi9PrfJ4FdjKObeFFcfiI4mVoJkyCfjdNq
-	 OPevK3WMynbzRiEBrLaca2zEiArx6TrWpyK6x2Q/elc3P6rKq8a0ZyEWv3bO9FXV1KRdX
-	 g6aUKIJFJN9LS8L2nemAY1ABp7UCwg2J/hY+0Xwoanqs7O4vE1Pu402G92iHu33+IKilf
-	 c5cIYW5ZIbZBaXJb2DQhDY9sDQOoFqvcchmnJ5BQtadapZ3Y/2FufG3Xg+sib9baycA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309454;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=FIkq1Bvg9NC3kWtDxY+rVv/7khAqJIcwU4Oszt+nNFw=;
+	b=JoLRCmqBq4Ti7XkObcCv552U2ymzoI/eVoAAXVMtCxEHEfpW10KxxVflE7TOnue1Ql+h
+	 htkKjz0wGVlcUz8+idER4Td5F+P0+0ff81sRku8OOkViAXBhJLsJ/jX/Jxfh177rUAMYS
+	 OJCjubaaZdAT6jTVUuLHi4ca+fctJXpOnlKPMkZVFmNbUmYE8QHVTXkTPcgZI9ws60MAW
+	 vYC4RjOtBhESOIcA7PywZYX+5CYD45wqamgPSzdvbw+L6iBGUzguqNelui7eu4IWMo5FV
+	 DZ4fEoUzhBpZvxCdac6ltbT+PU1ki3T6qkJLQE3hG4HW9HK6tdnA7y6nXpbddBG/HBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DDlTUoJE;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A397606A336;
-	Thu,  3 Dec 2026 14:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A397606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dlWbKvTy;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10845606A33D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10845606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DDlTUoJE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796309441;
-	bh=o+HCUnwr/dohI92461154ju85yzue5j2VoHg2iXuftI=;
-	h=From:Subject:Date:To:Cc:From;
-	b=DDlTUoJEh3tPlBfqusSn/GWS/qTVXJP0gJJkLMMW2OJcfVFJV1SSQ04d/n19o8xFP
-	 ya8eV5gEALXPKJbSATZSfXtUmiIBKNINk3meTZoMQKvJKdX/ZOzqWV4fUxCiHIv1pu
-	 GHtpvgNXdjpBPB/XBpMswWIP29MLiJCWbgxBoAE3lAPhf5Iv1dNs8IoPdtKX4RsA9y
-	 3BRNu3XHUtnlCJ2c6PzS6Ux1y7P+PqrR0ZxP5VO2zKPn4FaN8iWYjr2hVKilILSSul
-	 zeEsOLGCziOPymhhha2cmy469513LXNH5BOJyJqGLrua71w+uG834bLYb3LPROYei6
-	 Oa7IRK1+Admzw==
-Received: from johnny.home (unknown [100.64.1.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: aferraris)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C856917E0883;
-	Thu, 03 Dec 2026 15:50:40 +0100 (CET)
-From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Subject: [PATCH 0/2] clk: mediatek: mt8196: Add clocks needed for Ethernet
-Date: Thu, 03 Dec 2026 15:49:57 +0100
-Message-Id: <20261203-mt8196-net-clocks-v1-0-c23567b55dff@collabora.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dlWbKvTy
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 43BEE497;
+	Thu,  3 Dec 2026 06:50:50 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1AED33F86F;
+	Thu,  3 Dec 2026 06:50:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796309453; bh=HqkJUhn/RV0npPaILKr20onEv8TPKKFCZHM3Qqng5CI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=dlWbKvTykoay5yiP8BYApYHXJyNN/KpafjkecOxJvyOl7spMHGXDfGZnUfAb41zG2
+	 OOkVME1HsSDPeJj48r8y7lkGEb2YQz7KLWV9qjzGrQWQWUObX0F6R5yAdAHBE3/OmI
+	 UjIfNHAbEEwwRGCEYMIrpDFSgbeocuDIVX7gGbS0=
+Message-ID: <b10c195d-5d1f-4e8d-b247-f1b9cf1e95bc@arm.com>
+Date: Thu, 3 Dec 2026 14:50:48 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,60 +53,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/5] drm/panthor: Fix iova_mapped_as_huge_page() for
+ imported BOs
+To: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Liviu Dudau <liviu.dudau@arm.com>,
+ =?UTF-8?Q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>,
+ Akash Goel <akash.goel@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
+ <20260924-panthor-fix-partial-unmap-v2-2-59a68a1f9e14@collabora.com>
+ <043e60c3-bf24-479b-9b87-1a6682a7f576@arm.com>
+ <20261203104640.4db9c2ae@fedora1.home>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261203104640.4db9c2ae@fedora1.home>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrmnClEgcrkJYSC1agYFMR2NCu
- LujLt/i/x1MoopBW+wQ5aWma8hwZQF8v4SboF6zgSpqHFU1LunsfINBEvK88mTo5TTywDV5Ysj
- dFmXU9+/Z9X/bc3gIp+8IjuMDy1lg23UAAAA=
-X-Change-ID: 20261203-mt8196-net-clocks-9e5fcbc3292c
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Richard Cochran <richardcochran@gmail.com>
-Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
- kernel@collabora.com, Arnaud Ferraris <arnaud.ferraris@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=770;
- i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
- bh=o+HCUnwr/dohI92461154ju85yzue5j2VoHg2iXuftI=;
- b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEYHAm5NxFG/VrCd1sFsTn2Ym2uqCA87y3R5zT
- oA8DnPFIQKJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxGBwAAKCRDT67WWa7mR
- lt82D/9YURxcm5RDqhkuccHwFAQk+vJeRUnrrCoY/VyCbcXEZnKmfuhkJWxhnCUwYH4pGYwrXv1
- AcWH2JpJL4UKUq79vJZT0Ct/vdziTrh3PjGWqNNTiEwiA67n9GNw8dYezvh7pRJVkKLN/Yeqc9C
- BwubwHqacxKU03uCDf6zGyTlZpW/xKVsY26m3YXgoZN9M3e77xdW+lAmrzApi56rou0qz5yolIu
- bjIcom/6QkQsww0B8AtvPr9UCUEITh3MIAHrLAaZh/K2TuNDg9IT87NInPe3nx02FwbyR+EKq0+
- /wqyhIsGeHf6iAqHezEFAmhIV45zEej8N+iNYUtUBZmL7CZovsitvMD2lscn0WyMfci6OFS/VYX
- A5pOhHgPKbalTe51QRF24zDQ4/aW5eXmb0aTSSqSP+2womUsW7irZN4/wakzjH0oHkdrqPnUsdH
- jIlK1kcVLe+sdKTsBjKmmKYsbk8hBRFpN81qEfPKnL8Drjj7hx4l7MyvppY854ZHjmazAS5GUdL
- 6BHELPbeV3S6NXPql2bI/knuRDDE8N21gt6vY/4tMDZU10TZYJ0vV0mCUAwtvcKMYysnJVtEm0l
- YD+gczF3tpaOBIaQe7ctEQ+GSISQ+hZsXsaQL+XdwoQQwpevYN55CzTEf8jqaRLD8qMZVYZlw2g
- fLysGguGSwhLkAQ==
-X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
- fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 
-Add support for the Ethernet-related clocks of the MT8196 SoC, used by
-the Ethernet MAC as well as both HSGMII PHYs.
+On 03/12/2026 09:46, Boris Brezillon wrote:
+> On Mon, 5 Oct 2026 11:28:43 +0100
+> Steven Price <steven.price@arm.com> wrote:
+> 
+>> On 24/09/2026 12:04, Boris Brezillon wrote:
+>>> Imported BOs have no backing.pages array allocated, leading to a NULL
+>>> deref when iova_mapped_as_huge_page() gets called on them.
+>>>
+>>> Implement this check through and sgt walk to reach the position of the  
+>> NIT:                           ^^^
+>> s/and/an/
+>>
+>>> sgt targeted by a VA, and check that the DMA address is properly aligned
+>>> and the size remaining in the SG entry is bigger than a huge page.
+>>> This is basically matching the logic in vm_map_pages(), with get_pgsize()
+>>> being replaced by a simpler test, because we don't care about the pgcount
+>>> info.
+>>>
+>>> Reported-by: Akash Goel <akash.goel@arm.com>
+>>> Fixes: 8e7460eac786 ("drm/panthor: Support partial unmaps of huge pages")
+>>> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+>>> Reviewed-by: Akash Goel <akash.goel@arm.com>
+>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>  
+>>
+>> Reviewed-by: Steven Price <stevne.price@arm.com>
+>>
+>> Although there's a minor style issue below if you do respin (see below).
+>>
+>>> ---
+>>>  drivers/gpu/drm/panthor/panthor_mmu.c | 44 ++++++++++++++++++++++++++++-------
+>>>  1 file changed, 36 insertions(+), 8 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
+>>> index b0a7033480e6..6cef954e2cba 100644
+>>> --- a/drivers/gpu/drm/panthor/panthor_mmu.c
+>>> +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
+>>> @@ -2299,7 +2299,6 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+>>>  {
+>>>  	struct panthor_gem_object *bo = to_panthor_bo(mapping->gem.obj);
+>>>  	u64 aligned_va = ALIGN_DOWN(va, SZ_2M);
+>>> -	const struct page *pg;
+>>>  	pgoff_t bo_offset;
+>>>  
+>>>  	/* If the 2M-aligned VA is outside the mapping being tested, we know
+>>> @@ -2309,16 +2308,45 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+>>>  		return false;
+>>>  
+>>>  	bo_offset = aligned_va - mapping->va.addr + mapping->gem.offset;
+>>> -	pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
+>>>  
+>>> -	/* In case of shmem backing, we know we can only have a huge mapping
+>>> -	 * if the bo_offset is 2M aligned, meaning we can skip the folio size
+>>> -	 * check if it's not the case.
+>>> -	 */
+>>> -	if (!IS_ALIGNED(bo_offset, SZ_2M))
+>>> +	if (drm_gem_is_imported(&bo->base)) {
+>>> +		struct sg_table *sgt = bo->dmap.sgt;
+>>> +		struct scatterlist *sgl;
+>>> +		unsigned int count;
+>>> +
+>>> +		/* If this is an imported BO, we have to walk the SGT and
+>>> +		 * check the dma address/size alignment to determine if it's
+>>> +		 * a huge map or not.
+>>> +		 */
+>>> +		for_each_sgtable_dma_sg(sgt, sgl, count) {
+>>> +			size_t len = sg_dma_len(sgl);
+>>> +			dma_addr_t daddr;
+>>> +
+>>> +			if (len <= bo_offset) {
+>>> +				bo_offset -= len;
+>>> +				continue;
+>>> +			}
+>>> +
+>>> +			len -= bo_offset;
+>>> +			daddr = sg_dma_address(sgl) + bo_offset;
+>>> +
+>>> +			return IS_ALIGNED(daddr, SZ_2M) &&
+>>> +			       len >= SZ_2M;
+>>> +		}
+>>> +
+>>>  		return false;
+>>> +	} else {  
+>>
+>> This 'else' branch isn't needed - since the above branch returns early.
+>> Dropping the below back out of the braces would make the diff easier to
+>> read - effectively the drm_gem_is_imported() branch is just added and
+>> the rest of the code is left as is.
+> 
+> I ended up not going for this approach, so the pg variable is scoped to
+> this branch instead of being declared at the top, with the risk of
+> dereferencing it when it's uninitialized in other places. We can always
+> change that in a follow-up patch if you think it's still preferable
+> over the extra indentation level the else branch adds.
 
-Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
----
-Arnaud Ferraris (2):
-      dt-bindings: clock: Add IDs for MediaTek MT8196 Ethernet clocks
-      clk: mediatek: mt8196: Add clocks needed for Ethernet
+No that's fine - it was very much only if you were going to respin anyway.
 
- drivers/clk/mediatek/clk-mt8196-topckgen.c        | 102 ++++++++++++++++++++++
- drivers/clk/mediatek/clk-mt8196-vlpckgen.c        |   2 +
- include/dt-bindings/clock/mediatek,mt8196-clock.h |  14 +++
- 3 files changed, 118 insertions(+)
----
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-change-id: 20261203-mt8196-net-clocks-9e5fcbc3292c
-
-Best regards,
---  
-Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Thanks,
+Steve
 
