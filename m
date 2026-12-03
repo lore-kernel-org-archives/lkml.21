@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290199;
-	b=WjyXlazuMv/Q2mN5boFRU4ZhpcHRyYzUJZX3eUdJ8LdIwxrkjIz7SxFvEhxwSeAvGA+V
-	 86YJ/rhJXQAeoy0GbjN1/ZCbFWSDKVwIOGbKfkoR/N2MqM/NhyH8EX/9mY5mkGMbGsJkn
-	 2vmxp4KkcXbd1frPOXZpZJNKLsaYGW7woI/ZVT7LZL//7bbaoUyPoD1MfDI8UchrYh4zr
-	 YGzh1bUBYboblQc3ifC+0ZbRuuK3mYu4qEMsSAXZ9au8zgRVRb034sgK69jRSVFGt7lBu
-	 gTdhxYJjrn+FriSeYda8RDv05yP3tKqnbWGyyHhBL8ucXdQvvPyP7dF1y8KJWABYV8Q==
+	t=1796290196;
+	b=2mexFAVzG2OhxV308cjT2tl1K4O+1ZhP5I1qFlHEazSbzWI2JCPhUZktY0nl/tlvz4Rb
+	 bWijkz+6MarUMJxYi12Paqbio7LQ/TpNeyInTRFU5A5JGHMSLayvzOSllRpGDNeCdGJTe
+	 4ARrlDvx0zcSt2q8lwi6EST7/5KMI9rJyWSnijTmtYNwj547TL7QHwynKqmW4a/vhl7Z1
+	 BjE66/PsuQ9g5gh8SbfAWMQ9aau8N3+GFzztmZHEsL9uedTrVTgM7h13Sggxd1Nss7jT4
+	 Fl6izREvayTtUK0s1ZmpaS9a4EWk5e2Rpm2rKuyfFY7veIyu5rpXZpftFFLmgDtR8aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290199;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=5lB0ehHvPiL9XGR/VV+dEpQeZYHCnEK1t2UQsJNGWFI=;
-	b=vL4cemfBLPcpYFYvXdPU8WHr5LebGhLLpsfa1a7TXiy6u9ueTEByR8/9LISNtxhFJiLz
-	 oKrZGnAGGddyFhafUDLJsclLfJdybVLxzhK59Ubj4CMNuoCJFSNAE1nTJv5vFrfFZnhUO
-	 dYVhCLk8BNczvx+rBKsJGNQlp2NOaMSAI/vjY9kodCqJIWmwmZYeGQPbfGrlNmMwa2r3E
-	 zC5h2nQBYwu/HyrycBuWDlU+4uNcXJXYRRn4tYQF8GSqQmfjxnvcNUzY8b4YzMJ8Fwh8o
-	 53ortTHnCW+r3A55FZWuD2xK3a3JQK8+5HyHHgcaelA4BrOQx1I1qqFSlXZkMNZYlZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290196;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qBWT99gqXk+f05Wrm7TLThHI1vBXy7WT6+5JZ9dRzRY=;
+	b=RdDHBCcIsBX0WoOVT+DC9BZ0rdcrGV2DdVtqog5WRGdZrS51FiAYy9JvyBpX61anP1sE
+	 c20xaa/zYNVC0CVhMWygsyCnDrAzt87ZrrxQOtSE+LwdRo9VAMNGhNkMx4Ci2r5Iq3Hy4
+	 IRdohA2zZQCt1EywI3X8UDYViJcyXJioFhZ9gI4V9iaRrDPTQ6qZ1Ee8jkcNI180+W47Y
+	 rsKaRo6Sqkzc12aHcvD+RV0fIN8PbFgMdKsBiNiIKxGX2nErZmJoLRGxqBYRedmYHNFry
+	 ZY+7aSV08YX/P24YQf7HVvqi68ADaRwMhUgqlP4SymFdu7wJsuVbz1ZCKBzeOyHtqlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FU4aoBSQ;
-	arc=none smtp.remote-ip=91.218.175.116
-Received: from mta0.migadu.com (out-116.mta0.migadu.com [91.218.175.116])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a3ZfGMlN;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54984606A339
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54984606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA42606A33A;
+	Thu,  3 Dec 2026 09:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA42606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FU4aoBSQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=egEUr+dgksOvvl84+d8BHWssOTiqhSdPFenYiFvo5U0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290196; v=1; x=1796894996;
- b=FU4aoBSQLKl2yXkQM31pzFFGEwFe4ryiwAY6mdcw3tdDt0+zgbBeL322Qbp24q9hpj7As1Tv
- yw+sNqvWYbhs/uLs3HBg58oK0cLVlOH7G4n+Dj+QxRIH/05DCfmACn8KFyFuCJo/2AALZqentzs
- qiKD9tsnc3BnAq/0JJtCuOyM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1580d9ecc6c14f20;
-	Thu, 03 Dec 2026 09:29:56 +0000
-X-Mizu-Trace-ID: 1580d9ecc6c14f20
-X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Thu, 03 Dec 2026 17:29:16 +0800
-Subject: [PATCH v2 4/8] irqchip/imx-intmux: Reject zero channel count
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a3ZfGMlN
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796290189; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=qBWT99gqXk+f05Wrm7TLThHI1vBXy7WT6+5JZ9dRzRY=;
+	b=a3ZfGMlNjt47KMZR3v6d+CiwUYqB6YT469tFbh44AG09WLk1Fa936eXVeVfqUJiJ9Vqx4gbS21XfMXD3gbK03mqhHFFxc1fAJz2p++OvDyF5GxuKsP1oPtbeFUDGIVxkXED+Hdjt73D+317QYNzqxvRHZwIA30ChHkrk8dyqRDc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGDtz99_1796290179;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGDtz99_1796290179 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 17:29:49 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: jassisinghbrar@gmail.com
+Cc: thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] mailbox: tegra-hsp: Reuse doorbell slots after failed startup
+Date: Thu,  3 Dec 2026 17:29:37 +0800
+Message-ID: <20261203092937.3428647-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203083330.3300442-2-jiangtianfeng@linux.alibaba.com>
+References: <20261203083330.3300442-2-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,51 +64,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-imx-intmux-v2-4-a6db1eed3b5f@nxp.com>
-References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
-In-Reply-To: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
- Marc Zyngier <maz@kernel.org>
-Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 
-From: Peng Fan <peng.fan@nxp.com>
+A failed startup leaves the HSP channel and con_priv bound after
+mailbox core clears the client. The next xlate skips that stale slot
+and allocates a new one, so repeated failures can eventually exhaust
+all 32 doorbell channels.
 
-of_irq_count() returns the number of interrupt entries and never a
-negative error. A node without interrupts yields zero, which passes the
-upper-bound check and lets probe succeed without initializing a channel.
-Reject a zero channel count.
+Reuse the existing slot when it has no live client instead of scanning
+for another one. Active clients are still rejected with -EBUSY, and a
+slot released by a failed startup or normal free remains available for
+the next request.
 
-Fixes: 2fbb13961e74 ("irqchip: Add NXP INTMUX interrupt multiplexer support")
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Also restore MBOX_TXDONE_BY_ACK during startup. Generic channel cleanup
+changes ACK to POLL, but doorbell clients expect their original ACK mode
+and do not initialize polling. Reusing a slot without this restoration
+would break subsequent message submission and TX-done handling.
+
+Qoder, an AI coding assistant, helped analyze the failed-startup slot
+lifetime and draft this change and description. The submitter reviewed
+the change and is responsible for final validation.
+
+Fixes: 0fe88461a0ec ("mailbox: Add Tegra HSP driver")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/irqchip/irq-imx-intmux.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/mailbox/tegra-hsp.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/irqchip/irq-imx-intmux.c b/drivers/irqchip/irq-imx-intmux.c
-index 06cf75a93373..8eae3ed121c8 100644
---- a/drivers/irqchip/irq-imx-intmux.c
-+++ b/drivers/irqchip/irq-imx-intmux.c
-@@ -205,9 +205,9 @@ static int imx_intmux_probe(struct platform_device *pdev)
- 	int i, ret;
+diff --git a/drivers/mailbox/tegra-hsp.c b/drivers/mailbox/tegra-hsp.c
+index 7902af16433c..30688761eff5 100644
+--- a/drivers/mailbox/tegra-hsp.c
++++ b/drivers/mailbox/tegra-hsp.c
+@@ -337,6 +337,8 @@ static int tegra_hsp_doorbell_startup(struct mbox_chan *chan)
+ 	if (tegra_is_silicon() && !tegra_hsp_doorbell_can_ring(db))
+ 		return -ENODEV;
  
- 	channum = of_irq_count(np);
--	if (channum > CHAN_MAX_NUM) {
--		dev_err(&pdev->dev, "supports up to %d multiplex channels\n",
--			CHAN_MAX_NUM);
-+	if (!channum || channum > CHAN_MAX_NUM) {
-+		dev_err(&pdev->dev, "invalid number of channels: %d\n",
-+			channum);
- 		return -EINVAL;
++	chan->txdone_method = MBOX_TXDONE_BY_ACK;
++
+ 	spin_lock_irqsave(&hsp->lock, flags);
+ 
+ 	value = tegra_hsp_channel_readl(&ccplex->channel, HSP_DB_ENABLE);
+@@ -609,9 +611,14 @@ static struct mbox_chan *tegra_hsp_db_xlate(struct mbox_controller *mbox,
+ 	spin_lock_irqsave(&hsp->lock, flags);
+ 
+ 	/* A failed startup has no live client and may be retried. */
+-	if (channel->chan && channel->chan->cl) {
+-		spin_unlock_irqrestore(&hsp->lock, flags);
+-		return ERR_PTR(-EBUSY);
++	if (channel->chan) {
++		if (channel->chan->cl) {
++			spin_unlock_irqrestore(&hsp->lock, flags);
++			return ERR_PTR(-EBUSY);
++		}
++
++		chan = channel->chan;
++		goto out;
  	}
  
-
+ 	for (i = 0; i < mbox->num_chans; i++) {
+@@ -625,6 +632,7 @@ static struct mbox_chan *tegra_hsp_db_xlate(struct mbox_controller *mbox,
+ 		chan = NULL;
+ 	}
+ 
++out:
+ 	spin_unlock_irqrestore(&hsp->lock, flags);
+ 
+ 	return chan ?: ERR_PTR(-EBUSY);
 -- 
-2.56.0
+2.47.3
 
