@@ -1,45 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283107;
-	b=XlHMae6ESgQ8EbtcFBykVLiK2QLnSP87/OJJ5knEe8ilAoBGnzJ4uAlNpjU2hW2Yh2Go
-	 5dp1Wzetf1Kb0KAdRSznfZAxwe3uohkwgOf4izOWGL/GMzCJXQDWmHpd+KXaBbTY2pp3P
-	 QfS9OGA9kNCR5api8ONegc8vnN5/To8nDhFQSGPgK2GCULbL6m/qO39lilhZRV1bKG9t0
-	 wS4krLyLHlTbwZ/8xUaxuQ8J8LWvB9FA+0rLWlBk0YcLEkOhC02TTXjHNi2i3UMpVZbUx
-	 5BS+UIkEn3VQLvOomh1b7gU7O3ZD1XSAqdX0AA8zb640Wmjc0cDFoQuOEKUT0GSR+Fg==
+	t=1796283114;
+	b=dDK/P+ZOdqkW5T9fsnw+I8OPvLdagwXM6jhNc+z8K1L9Lm44CbLzp7uqO0h2nS2+Y1oO
+	 Tjiezz2TjkQk6q9Z3wWMwV/LxBiH9RkTNREcQ9rzRmyP3Z60JuNM7VkkrG8XciTX+AHqr
+	 CVldfHc5hrZTzsnIwo59gb5CffKVn5vFj5P63yhdxmFgONLe7zO+6zhLoaskoy8/RMZCL
+	 yblTJi+zpyHn6+VvGyspj3IH0GQCjSA1LgaGDfLP13u9bE8dexcEg0zNLx8ZSXIU0viDS
+	 UEJCbTmQiJYzkfFU4hXUDxhWV21EdsG2buKG9KsKeusukUVLbErgLcBNkTcWPjTEsNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283107;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=k/bQcDjS4e7BJnsdavytp/+aMH6kDSHCSb/D6nrw51U=;
-	b=Yl8yKYDNcf3hgdsCrk7/kl0ObudvfhBF3ASi5+YgxuI+ITw+TDdRnyLoxDwkJOsP9fQU
-	 NZMvpqx2JMEndtRHFrC1WRN9AN3OGtn9ppbYwrMMFgwyZATFbmlrsCHSkhQvZGmzW5HGI
-	 JeSQZdhZ7Ub1aSIG9ri35+WX2QxIrlc3jWzVZDYoEJIKTuSvd5f7CXugQ/uQTWGeJZAjI
-	 GjBXBlMKCxO/FuposCkWgSb8N8adCRdwkmRw8C9u1I0K3HRsTabMcZ2lSKjPQJ9szVGUN
-	 W/4etWekkVc732dHfGsNGeCufGWFV9NaoYonWElBaAu/EyuPNmiLPKkcIa+dXz48XGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283114;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=tEJtP532qeV2mmVCvsYlL2ngdZbPY+OnJxVRdH4++mI=;
+	b=oGPclBQIThcVVXmtpQsbfCyfdsSeqN+E21DBSwhi5ZmKDklBTZBbP3FRdMtz0ZEkwopq
+	 iLjdJYyeJmh6+RHC3lCy6S7tRY7v+02427CCJBtZ/9z75Uqvka8y/0iCvliZ/hFyvCDGH
+	 WIqbuf/8T2syjc+l8hOHifnDS0oyxkU0xB3cbnzAhD0/se5LKKMeM4ylUq0O0QuJVBmN/
+	 /kGquTO/uQB92Z0cQKssxian7ktvYCdwFGAK6EZ5kXIcEmb9ZUbmee5Fq3TbSdlE2JBpL
+	 B13XfQ2C3KN42OdvMDwqkQStTtnhyAjHT6nLrQsUDjxWRQ29+dloVE86YU3YcSo7/Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cl7TSoPZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="o/vbWjTs";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E02606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FCC606A32C;
+	Thu,  3 Dec 2026 07:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FCC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cl7TSoPZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2A41F00896;
-	Thu,  3 Dec 2026 07:31:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796283106;
-	bh=k/bQcDjS4e7BJnsdavytp/+aMH6kDSHCSb/D6nrw51U=;
-	h=From:Date:Subject:References:In-Reply-To:To;
-	b=Cl7TSoPZrqlQjP3PgJFsZWjt9IbnDjQ3V7HkbHUlUhH2RqVklyHwtY7AfO/PA/1ng
-	 BOW0KfPx8fpm+j2e8dOT1wgE+y85QOMEd7LkP66mi3zbt0Y3jYTEOwt0E1Ax3lptP+
-	 y1w29wKVQYqoGQoqbTRFJ3PeRTt85ndVHc5ogoXQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 08:29:55 +0100
-Subject: [PATCH 15/21] lib/zlib: update deflate to zlib 1.2.2 release
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o/vbWjTs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 36E2B4E41858;
+	Thu,  3 Dec 2026 07:31:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EB4F3604ED;
+	Thu,  3 Dec 2026 07:31:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5F19011EA18A0;
+	Thu, 03 Dec 2026 08:31:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796283108; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=tEJtP532qeV2mmVCvsYlL2ngdZbPY+OnJxVRdH4++mI=;
+	b=o/vbWjTs0yzZ8ZNY/APbEp1LRsIMeLPji+V4Tj7F/m3ndsFJEMS0QJOYifjyOBr9FqSBpv
+	No4rCg1xUyIAlLuyRMZE8KMN9OOstQmc5uy6lNWaWo88A2SpYzAShYbNkxzN2AHWyW6M9q
+	M6r6zVNN0uDJ4/HBZ931sEG6y8mFuHBCVPpP7FLiDe7WQ1fih0qYQMvp/e4iRyF0iVSKDR
+	dsOvg4RoO2nlp/5uNloJrGwKNBXQmRxacnhX4y8CRooEWeokk/bKYc0rWnYRx7ras948cV
+	etWLqct+oI4EGXqBtGKkp7Abw8PIjhzMf7ouC5KU9pXKhSY8rNzCScRAbui3Iw==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	thomas.petazzoni@bootlin.com,
+	=?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
+Date: Thu,  3 Dec 2026 08:31:36 +0100
+Message-ID: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,49 +85,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-zlib-sync-v1-15-0d4ec56f1afb@linuxfoundation.org>
-References: <20261203-zlib-sync-v1-0-0d4ec56f1afb@linuxfoundation.org>
-In-Reply-To: <20261203-zlib-sync-v1-0-0d4ec56f1afb@linuxfoundation.org>
-To: linux-kernel@vger.kernel.org, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-X-Mailer: b4 0.17-dev-73bef
-X-Developer-Signature: v=1; a=openpgp-sha256; l=810;
- i=gregkh@linuxfoundation.org; h=from:subject:message-id;
- bh=UJKLZbk7WpFRZ9IEdxii/mnEh2TpTyWkR3MtqAnGYy0=;
- b=owGbwMvMwCRo6H6F97bub03G02pJDNmCUtllkecDN9QFWQZzcLPf+LfL8vGk4t22R8Ujuc+w5
- GfYz9fsiGVhEGRikBVTZPmyjefo/opDil6Gtqdh5rAygQxh4OIUgIlw9TDMd/ZqLv0VfKLf9O+D
- LR9To6UZzC7WMMyv+HzB9KXGyhWXy0O1iqvmqO7bo70PAA==
-X-Developer-Key: i=gregkh@linuxfoundation.org; a=openpgp;
- fpr=F4B60CC5BF78C2214A313DCB3147D40DDB2DFB29
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Sync the kernel deflate code with the zlib 1.2.2 release.
+On dwmac sun8i, the TX pause behaviour is controlled via 2 registers:
 
-There were no changes in the deflate code in the 1.2.2 relevent to the
-kernel, so all that was needed was to update the version number.
+ - TX_FLOW_CTL_EN, to enable/disable TX pause and set a few extra pause
+   params,
 
-The kernel is now in sync with zlib commit 79fbcdc939b5 ("zlib 1.2.2").
+ - EMAC_RX_CTL1, that configures the fifo thresholds to start/stop
+   sending pause frames
 
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+EMAC_RX_CTL1 also configures the DMA engine, to enable/disable it as
+well as start/stop it. There's a chance for a race if we trigger an
+action that starts the DMA engine at the same time as we configure
+pause.
+
+Let's move the threshold setup in the DMA configuration path, making it
+the only piece of code that touches this register. This is OK, as we
+just set the thresholds, we don't change the FC status. That's also
+what's done in other glues.
+
+The thresholds are now configured unconditionnally, that's also OK as
+it doesn't affect anything else that TX FC, and only if it's enabled in
+HW.
+
+This didn't happen before, as we didn't configure the thresholds up
+until:
+
+commit 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
+
+This was reported by Sashiko when submitting the above patch. I've
+tested this on Allwinner H2+, but only to make sure FC still works, I
+haven't tried to reproduce the race.
+
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- include/linux/zlib.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c   | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/include/linux/zlib.h b/include/linux/zlib.h
-index 2dbc3aec1f81..aa566d10364c 100644
---- a/include/linux/zlib.h
-+++ b/include/linux/zlib.h
-@@ -32,7 +32,7 @@
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index 613199da57c1..5a660d22b219 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+ 		else if (mode < 128)
+ 			v |= EMAC_RX_TH_128;
+ 	}
++
++	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
++	v |= EMAC_RX_FIFO_FLOW_CTL |
++	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
++	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
++
+ 	writel(v, ioaddr + EMAC_RX_CTL1);
+ }
  
- #include <linux/zconf.h>
+@@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
+ 		v &= ~EMAC_RX_FLOW_CTL_EN;
+ 	writel(v, ioaddr + EMAC_RX_CTL0);
  
--/* zlib deflate based on ZLIB_VERSION "1.2.1.2" */
-+/* zlib deflate based on ZLIB_VERSION "1.2.2" */
- /* zlib inflate based on ZLIB_VERSION "1.2.3" */
- 
- /*
-
+-	v = readl(ioaddr + EMAC_RX_CTL1);
+-	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+-	       EMAC_RX_FLOW_CTL_TH_DEACT);
+-	if (fc & FLOW_TX)
+-		v |= EMAC_RX_FIFO_FLOW_CTL |
+-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
+-				EMAC_RX_FLOW_CTL_TH_2K) |
+-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
+-				EMAC_RX_FLOW_CTL_TH_4K);
+-	writel(v, ioaddr + EMAC_RX_CTL1);
+-
+ 	v = readl(ioaddr + EMAC_TX_FLOW_CTL);
+ 	v &= ~(EMAC_TX_FLOW_CTL_EN | EMAC_TX_FLOW_CTL_ZQP_FRM_EN |
+ 	       EMAC_TX_FLOW_CTL_PAUSE_TIME);
 -- 
 2.56.1
 
