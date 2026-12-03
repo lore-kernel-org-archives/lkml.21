@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323720;
-	b=gj28h1i7Tb+tqENJDY550y1qjiB/DKhDZwS1inpS8VfMS1dUTuj1IUBoyw0oDxUP3sqk
-	 GdvkxWEztFrk4w4unutmrFEC3Gi/WCVHM0w/JvGBxSloqMLSlGM7G6JbKfo4S1h4T4QUy
-	 wvhmQhx3qL3igJRv9/Eea1lp+TPGnOemTuskCdi0b7b4EUaxwJ9jXpi7UKmZzdIyIvNXh
-	 hKcKNr7DQIqgvk57aOil8mhsz9cDJ8MXdiLcACzuhvE8QTbmUNOwpY/X1oltIu7xSShKu
-	 QyjaoTLzubA+HCqiYVeEr1mtg85lHrgzh4sfhn4vDBfU8nkHYn/h5q1OiV7QX2Xt1+w==
+	t=1796323764;
+	b=5kpytzeADV014A4iG/R/UJKCt2GkVAwo2zlfHwmc1u2bbf0bjk/vRseDvz0T3EdhWqZ0
+	 xFCimtd1k4ZihHbPmjRtWEB3f8PZLFSjMed49gRuqkO549b4tdnCQiqROB8CM0bBXnIgq
+	 mFZ2WYarTiTMrbmJYBDe+BG6c3FQzjrwfyj+brSGxEsgT4MTdFUUWrNNkbwGo7IgVMiHE
+	 +rjAj2sRBSDBUQ7ur1h1o8YDtEZxuzYhrw6PJbhG0Qe6FnziMv5BpOlRXLBeXEmrMO/3B
+	 56e4QzR00FwWgSOOa2fEiwZvTb6vR+IbOX1wHEahlzFySU/liwimyCIgnNo78lVKLqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323720;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
-	b=iBFXkwb0V4MKo4jiN8c1xupBWLxXQh2hCpPglJlvlHkaRoMsRxPtZYOsGDly4b0xAULl
-	 m4s54vv32rwRy0VnB21XWoyL9jlpMNHfN3/iTGWakkrc+5SFNIg3hlqW1k0qX45BEnwHp
-	 GYI20CxOMZlM15pgTaIPGjJEQTl054hmbEo4VJa9gBMQ5GySXv9NH6uiV1RfFkedTDpYo
-	 ViXyvHuZ6Ks/EboEp6OUoIhP6f1hWz+xv56IxoqkfhdvHEMsFHxD5WOa4Q6gVBPX7KGFa
-	 9av+JUaokrQhb/S5ZzvIwznmHoTT4iaQ21iq7xaI8nb0NSEuO3zL6uL4iiNW7Si/WhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
+	b=uHmq16WTgVVJbIaQshuziaf0k+N1/M/xjJwd/ON1MKCMe8xaDiyF1SShA21N14rBbnDJ
+	 KQy2AKJxBZ2iZvkIFrNMFGPGugaGYBMadG7xIKG2Hr2Q0Mt6f2m6ff2eN/Ar+ogLk5Uiz
+	 XjsDkrQIZiGp2rqLAtrL1fXda4/oJPtNWLRvGZ0RxQjqOuyZh7DioJraGwR0xWHFchP37
+	 khPoe6Q4MtkOVD+wgVEVpg1FxisXepB5T2COLNx7jpnDrHDrCOK7fXT1dS0YzKu7vUXfw
+	 TMyF4G9kXsxKFXD8uyUciYEL1yt8YdrT9HvsRNFjL8ZRw9nWFivm3GdBdPtH5OUgu3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="bpz/t6ZU";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93259606A322;
-	Thu,  3 Dec 2026 18:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76F8606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C76F8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2891F00923;
-	Thu,  3 Dec 2026 18:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323720;
-	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
-	h=From:To:Cc:Subject:Date;
-	b=bzJQS2qGKoQkjRS9i87icDq2jHRhtEyYVwrZJQv9EkTen/1viQK0Na0LwOrTsmNs6
-	 XSDWPCYgpshI1y1/FPGNO1bKC+91trxZD4yKlzU9MO4KGEt5op+xSZJeps35LYv10q
-	 Ss36yMVM7u1JjComhR/R1VtHQscJpFlOLQuZdpNpM8+WTHDRkwn7OeS9mMHYQ+kDvA
-	 JTxWmXJdS0qibqJBdDLQNVGb9w9i56vgJIDP4zgDvo7aXdDIk7oTvc4WlU0bTRBZFY
-	 ogJT6U8QXyf4V8gEdJb3hO7/OuQ8DwHj6kH1D8bs8y2Of4u8/zg+0W4RvvsJxWp0A1
-	 FoB2V5tyIM4lg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	Dan Rue <dan.rue@linaro.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kbuild: sort the config fragments in kselftest-merge
-Date: Thu,  3 Dec 2026 13:48:37 -0500
-Message-ID: <20261203184837.390792-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bpz/t6ZU
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4aa5833c263so129469f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:49:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796323762; x=1796928562; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
+        b=bpz/t6ZUOnOlk3ptdO6XPuSWtqjN/XFIY4wswMq3YvVvBPN1yDbxIB3j0IFtNOZic3
+         ChQF6N0tDXHfOs3r4ncU9HD6oYJdjzOOz+nqWvWCYaV7QYxBFy4WnkEsfoYFYbeiNmoY
+         iOxMvG035C/NU4NZUP6pcV/7Q/XblDj9cgKkTmQRUuLDHc5PAp8NNSYo8Gf/VVng4NET
+         CZ513qlt3J9lbI9kBqpMOfxfQOZkToMs48P5zxW1/OAgJ7TFMxXZt6l/6dPBx9T8WjTH
+         vOQn5frJAuM9XSyDQRPrE47rc/ERgh7pI4ftB377vGAcR7c1R5qIztnScfgSn3RvT+Bz
+         aOUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796323762; x=1796928562;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
+        b=r77Gh2t8Tk67hR/ISIL9mt4/1Q2Yydp6Bng8mX1oIPYVl8ZZGYbnHBhOSHLlKkUSi/
+         eQbyL1dmjBcMMdkICizj6QFqil+Wts2wg99QdIjCdB80gVJwsH/ZCBrYpvqm8ZBi10Il
+         9RYiLOlu4aheLmp9j9Wvrc+a54fM2EVfxkyv9nE8hKbo0m2bW5DeYGy1mpJmKDOBT+Ie
+         WkE0lOI+Qh2mmKLnbEQ4bTuEFwScwUCuEHbeY3SML7Vk9X80ZyDrBoXu6rHkjHQtz39f
+         FqF4/DtXht76tCZBEi8qQjfvOiuA5o71ekaWQlOcZwaCDu18V5jdQ7SIYnVlbtJ7dleT
+         btlw==
+X-Forwarded-Encrypted: i=1; AL+hErGvtozx1ERLGJxhSWNWPBqsmYsV9DbMOaX1zywRcyacl13eeJoZgLL/H8nxmladPfF9KbLt1VB/UxIZYmo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8QRuQGTIzuyu0Ys6XCoW7aOf2FbxpLajkj0JS2dFgWl/gDvMy
+	cl8EVbO+TeK9A/+hKd6+FZ+kGFku6oLld1ZIiDI5x85Y8dBC3jHx9s9BsvWHW3UEVC8=
+X-Gm-Gg: AZFdTZeM7GahW7VZgaw0wfPS5sN7VTJ0J+ogH7tcBX5tW2VR0iWOrhQMCxRsJx7AYwe
+	UXCnjKpFGkyMtPZmdLeryrokPWUSpDoYtCRWlPh9j2d2d4PkZ8wJ44irgq+8oZwkbnDWAQralcZ
+	q73PiVOySQAXnXj6BNg20ex24jwDwEHNkZcECLWEbFWUrl0oCCe6cYwcmMkpNnf38RH8nX590fC
+	CTtLTlegXomaPcv4TNhpJtYtTzVEqcuNdbEmR8Felyyyo3ns7GuATOur6GruEz2Mw3olMWRfoxo
+	gaNWjYVrKx87s+s772Kr15dCIbVsembQ7wDKNI+kmgh45+plx3fmlMo0MFR6IkKwihufmFrLgWN
+	3yc6IPySwYmWuB4gT1vnLtvjvPkHiDmU+NEXlnacv8IQaW8dB042eo+VJ9YqHLJip3N8Nsa/iPD
+	FHI+pKOW8VoSgcJQQOL7K/4O5b6dybkXSV0Ez/n8wzN+1awKjb5yJQr+sIv/3hMfNoNXJylFP/W
+	1YrOemuxde4mlT/gyE44q09SAYHIXP8GNFKE8cl8q3CX3npz3xFqsGNI+3HrM5B9LyFY4x5nONU
+	Zy+d8NR6SIV8bwtyUnIQAQpo2DFoC6rLuwl1Y/gvPL98Ppcqk3YZXSTliDbsUsBReXJ798SLqZ3
+	vhG3BSOnh
+X-Received: by 2002:a05:6000:45c7:b0:49d:7da6:7d4a with SMTP id ffacd0b85a97d-4abb3956500mr56552185f8f.34.1796323761998;
+        Thu, 03 Dec 2026 10:49:21 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm800452f8f.56.2026.12.03.10.49.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 10:49:21 -0800 (PST)
+Message-ID: <6ffb6ebb-dd57-4ff1-bb02-f4ac2ea08878@linaro.org>
+Date: Thu, 3 Dec 2026 19:49:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,65 +93,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v6 02/13] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
+ Add #phy-cells
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
+ <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-kselftest-merge passes the selftest config fragments to merge_config.sh
-in the order find(1) returns them, which is the directory order of the
-filesystem. Where two fragments select different members of a choice,
-the result depends on which of them is merged last, so the same tree can
-give different configurations on different machines.
+On 12/2/26 15:25, Krzysztof Kozlowski wrote:
+> On Tue, Dec 01, 2026 at 09:12:50PM +0100, Ronald Claveau wrote:
+>> The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
+>> through registers of the HHI system controller and has no resources of
+>> its own. Instead of describing it as a child node, let the HHI system
+>> controller act as the PHY provider, so that the HDMI TX controller can
+>> reference it with "phys = <&sysctrl>". The PHY itself is instantiated
+>> by the meson-gx-hhi-sysctrl driver as an auxiliary device.
+>>
+>> Add the "#phy-cells" property (const 0) and forbid it for the other
+>> system controller variants. Add it to the example.
+>>
+>> The HDMI TX PHY registers differ between SoC families, so the driver
+>> needs to know which family it is running on. Add SoC-specific
+>> compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
+>> amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+>>
+>> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>> ---
+>>   .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml       | 17 +++++++++++++++++
+>>   1 file changed, 17 insertions(+)
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Two choices are affected today:
+I disagree, this is messed-up, you can have the top HHI exposing the HDMI
+phy and have a subnode for the DSI PHY, and there's a CSI PHY which is also
+present in this pile of registers.
 
- - bpf/config.aarch64 and bpf/config.s390x select HZ_100, while
-   net/packetdrill/config selects HZ_1000;
- - bpf/config, exec/config and ftrace/config select DEBUG_INFO_DWARF4,
-   while vsock/config selects DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
+So either we move to `#phy-cells = <1>` and a single driver can register all the
+PHYs and we also register the DSI phy to the subnode and mark it as deprecated,
+or we add the HDMI phy as subnode like the DSI phy.
 
-KernelCI builds its selftest kernels with this target. Its arm64 builds
-of v7.4-rc5-100-g0810bd27d7bb and v7.4-rc5-103-gd06ce6f1eb5e merged the
-fragments in different orders, and the two configurations differ only in
-the timer frequency: HZ is 100 in the first and 1000 in the second.
+Neil
 
-Sort the list. The Makefile sets LC_COLLATE=C, so the order is the same
-everywhere. The shell glob that find replaced was sorted as well.
-
-Fixes: 6d3db46c8e33 ("kbuild: teach kselftest-merge to find nested config files")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Based on mainline (d06ce6f1eb5e). It also applies to next-20261202.
-
-Tested with arm64 and x86_64 defconfig and LLVM=1. Merging the fragments
-by hand in sorted and in reverse order gives configs that differ in the
-HZ and DWARF choices on arm64, and in the DWARF choice on x86_64. With
-this patch kselftest-merge gives the sorted one, also with
-LC_ALL=en_US.UTF-8 in the environment.
-
-The conflicting fragments are not changed. With the sorted order both
-architectures get HZ_1000 and DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
-
-The two KernelCI builds, with the .config next to each log:
-
-  https://files.kernelci.org/kbuild-gcc-14-arm64-6b1087cd37f1074a9a2871b8/build.log.gz
-  https://files.kernelci.org/kbuild-gcc-14-arm64-6b10cf3037f1074a9a2b95c6/build.log.gz
-
- Makefile | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Makefile b/Makefile
-index 3bd24ea8ff893..2327a97a061c0 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1657,6 +1657,7 @@ PHONY += kselftest-merge
- kselftest-merge:
- 	$(if $(wildcard $(objtree)/.config),, $(error No .config exists, config your kernel first!))
- 	$(Q)find $(srctree)/tools/testing/selftests -name config -o -name config.$(UTS_MACHINE) | \
-+		sort | \
- 		xargs $(srctree)/scripts/kconfig/merge_config.sh -y -m $(objtree)/.config
- 	$(Q)$(MAKE) -f $(srctree)/Makefile olddefconfig
- 
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
--- 
-2.53.0
+> 
+> Best regards,
+> Krzysztof
 
