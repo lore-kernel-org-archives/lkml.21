@@ -1,84 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305692;
-	b=hzTQDqxSXWGeglu7uJ8ThXxeN31hUt2BndM4AFkPIz+4NbLMFiNfzbrZCbg2rE9ZFA0m
-	 9VFWAipkxMIFWymqVA1LBG0jC7YjOciVFN2WQmrjRVThQXrIfGnmr+Eg8iZe4q66gohTU
-	 Y2ki6hviZ41pkMdI+DC+sAI2pvoViIJkI/CDtzluEau128ILMVnLaf8sKlSi4dtgqfto4
-	 BQPI4479DiQhljA7u5k/9DQ1RMKoQNm33JWeB10joRHv4uxYfQBbFLp1M4Mo4oEZdJDE0
-	 /dkvYNQXEoYOLKe0gIResNesHo9rwNCW6kyvtMMel6ECA/TOSVR1CUfgRTZcQMcNSRw==
+	t=1796305715;
+	b=EmqiPlX5VScvdoMJ3KfGMp2VmmKXYJfO9Kwo+3FQEbJr+yoXTwFcqU/feglgu/fVPfNt
+	 4eXSPOkMVLxAqa7ZqZq7bxIWTp5bLlaMmgyApue6ZTbiv3L+lJFIGDdXP3jQPXFVpeXpo
+	 b2b6LLO4eQvnOX3rbbTtUnjrtdTpY1O+zRqc5zVpZ26vOqdMU6xC9A1xyVAnetCh1a+WV
+	 9KhZFJcl54HkbLddz3iZqfI4/swl6gLOlR/pzvuscMhJpiqfSYODuV5R0mBIKXa52F7RS
+	 OJEeKyrfHqoRlv7vTbNzT1hpbtucWd1vOoYjHm4IVQDOjFzhOCUVvi7jrNrTEoKWawg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305692;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=fCn3lFmPiZZCyjBkxtk/g8lpWKk4Sq/2boP/XBSoKKg=;
-	b=Tk64yKxYd/v5jUj9VegXXT/CnMD42/nmnALAEyQmfp7uJJUeFef/DalM5WDoS2QKQ3qi
-	 eULcUVthuWh9OKVBxUDDRxlX0oL/55W7cyNxXLOItKnyqN6+2/6VqKQhEA4/CpPpZRiQM
-	 Cn7lMGGkMnqT0OAqHHHjFurbhcO3cpaRaywokYXz2wugyDvwk0zCcCfhFQcZwEXgqIeKC
-	 BcQegDD4AsE65y1x9pPe9h+a+PVePBHvjMUvWwDIxgtcyRKc3geifAsFCAyxbV/Rs3Fd/
-	 3htPas2siBJZA90gZMPtRvPBrGqJk4xDutUs8o/iTV8sobeCD066umlJcibQi0AmIOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305715;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yk7/As+vNqwBQHx3CEy+RLydaDB+CdoWPjr3A/Vm3DQ=;
+	b=QzVhFOSDTZtX5J7q5smjxPeVcwRDhl2cXyLZKyLy8W+siiF7B3Mg9kzsvjeBvDv1XQrY
+	 eFVoCoonWls5fGqSrevIYpPVHfdvMftdvcyzeqwuFFdJXisHgW1d03s5nFcmcEzsb059+
+	 X8HEAMfkZqVts5cttgYkAS5ikz1BjF8v3gPCTwpfIbs7TR3yxlgq+Ka3Mp5nJvaqmiqUc
+	 2WGoTwQEBZokNzZWD8hCYc6q3LiRxwm3jOdswGZVpot0vBU9LTuxI0lP4v/dfcH/nKWxK
+	 q133yvd0mB7bfiZ9M0PD9L8Z9tSCR4FvmI0mc1pIxjgOr3rQ6kICPy1KC6L/nJEBYOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Kz/piUtQ";
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaSUy6f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA83606A33F;
-	Thu,  3 Dec 2026 13:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA83606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D08606A322;
+	Thu,  3 Dec 2026 13:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kz/piUtQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796305691; x=1827841691;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=fCn3lFmPiZZCyjBkxtk/g8lpWKk4Sq/2boP/XBSoKKg=;
-  b=Kz/piUtQhO4Dhm1+R7HCUyXul47Tjm71lThnVeOzlHVDHE89jaN8PPGP
-   lHTiDmH5AALREkCPA8RYjRAQAUEVjpPUXag2t5mmzAEyIz1Q3UKu4BXo6
-   qJ5429VWZdjX0DXseYjqxIdOr8/+Ov5CnP61Jii8H+TGIfOe6RHVNW9Ms
-   LsYzt6wA+XY1nJ9xKFvcmxSGeXfgyL7v+1PlpiPD5BIU4aY70eHdm1Tiu
-   9NB4JvMch5mMsp2dmCaq7QOTfm4K/zyVCG9SlKl3danVlfDqDA/ibznjj
-   3j08rR1ObwJPxowsW+aiw8QC2ChEw3Nkgjn7N8KHR2Zs1NDqKMcOC7gAT
-   g==;
-X-CSE-ConnectionGUID: U+FoAelGSpCGtZvzcc0jYQ==
-X-CSE-MsgGUID: s1nLmpjLT1mXD4M2l/S9Vw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5238517"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5238517"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:48:10 -0800
-X-CSE-ConnectionGUID: 50jwIn7+SFuS0x+LzUx3gA==
-X-CSE-MsgGUID: 1Cx4/tsyRQef2l+o+fkxPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13746317"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 03 Dec 2026 05:48:07 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ7AJ-00000001hoD-2ivu;
-	Thu, 03 Dec 2026 13:48:03 +0000
-Date: Thu, 3 Dec 2026 21:47:20 +0800
-From: kernel test robot <lkp@intel.com>
-To: Wanquan Zhong <zwq2226404116@163.com>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, chandrashekar.devegowda@intel.com,
-	haijun.liu@mediatek.com, ricardo.martinez@linux.intel.com,
-	loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
-	johannes@sipsolutions.net, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, linux-kernel@vger.kernel.org,
-	zwq2226404116@163.com
-Subject: Re: [PATCH net 1/5] t7xx: validate PIT/BAT ids and restore failed RX
- BAT refill
-Message-ID: <20261203213305.WYnNc84t-lkp@intel.com>
-References: <0cfb6f26ef0a027fbfc9e74fb19e7a4e66a5d21b.1796279181.git.zwq2226404116@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaSUy6f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C62421F00898;
+	Thu,  3 Dec 2026 13:48:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305715;
+	bh=yk7/As+vNqwBQHx3CEy+RLydaDB+CdoWPjr3A/Vm3DQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eEaSUy6fApA7LyyJs6i8C1zXQR5CBxy1yKs9/3FS7e1eVctZGULl1X/soj6j6Hcl2
+	 5mm1L7NQKiorGu1F2FpuHQAXIVZAKtJTttWCwxJ3F1AzHwLo5tlZFHCOiSCD8f+hpj
+	 NYQjueVkDBnAhB3SObaessFPAAH4ovI4omcYyJ5yUYd6CChhBTMOBJd1e6LK7NL6Nd
+	 RvlFMfPvX5u2K5PSgOliqVVZq4B0tCho7HgvVaMyh4Z+6ZIQyqJ2ofA6PpKYnEn5Nd
+	 4iPqs90eLwrUVaEvYEEZyBYhYTAZDrf9V4MPrlEgcPz6mnJbWVQY4TOfdWfjUe645M
+	 /CWI3UvFI8CyA==
+Date: Thu, 3 Dec 2026 14:48:31 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: "pstanner@redhat.com" <pstanner@redhat.com>,
+	Damien Le Moal <dlemoal@kernel.org>, linux-ide@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
+ resume
+Message-ID: <axFzLxiaXfvAMAiK@ryzen>
+References: <022e98e0c153e1e306fd06bf9198c25f32645389.camel@redhat.com>
+ <20261201201504.1308278-1-weidongw@illinois.edu>
+ <axFuVO4jACEk5HT3@ryzen>
+ <axFxCrHJjy2RELqR@ryzen>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,34 +65,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0cfb6f26ef0a027fbfc9e74fb19e7a4e66a5d21b.1796279181.git.zwq2226404116@163.com>
+In-Reply-To: <axFxCrHJjy2RELqR@ryzen>
 
-Hi Wanquan,
+On Thu, Dec 03, 2026 at 02:39:26PM +0100, Niklas Cassel wrote:
+> On Thu, Dec 03, 2026 at 02:27:53PM +0100, Niklas Cassel wrote:
+> > 
+> > But to me it makes sense to make libata consistent, either fully use the
+> > pci_* APIs or fully use the pcim_* APIs.
+> > 
+> > Without looking at the patches, it is hard to know if it is more wise to
+> > convert everything to pci_* or to convert everything to pcim_*.
+> > 
+> > (I assume that there was some weird corner case that caused someone to mix
+> > the APIs in the first place... So personally I would prefer the solution
+> > which untangles this mess with the most logical/beautiful end result.)
+> 
+> Untangling a mix of APIs because of some weird corner case, sounds like a
+> perfect job for an LLM, since they are good at finding the weird corner
+> cases by being able to follow the call chain of all the libata drivers.
 
-kernel test robot noticed the following build warnings:
+See e.g.:
+https://lore.kernel.org/linux-ide/20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae/
 
-[auto build test WARNING on net/main]
+which seemed to look at pata_macio only.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Wanquan-Zhong/t7xx-validate-PIT-BAT-ids-and-restore-failed-RX-BAT-refill/20261203-142631
-base:   net/main
-patch link:    https://lore.kernel.org/r/0cfb6f26ef0a027fbfc9e74fb19e7a4e66a5d21b.1796279181.git.zwq2226404116%40163.com
-patch subject: [PATCH net 1/5] t7xx: validate PIT/BAT ids and restore failed RX BAT refill
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261203/20261203213305.WYnNc84t-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203213305.WYnNc84t-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203213305.WYnNc84t-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/net/wwan/t7xx/t7xx_hif_dpmaif_rx.c:241 function parameter 'allocated_cnt' not described in 't7xx_dpmaif_rx_buf_alloc'
->> Warning: drivers/net/wwan/t7xx/t7xx_hif_dpmaif_rx.c:407 function parameter 'allocated_cnt' not described in 't7xx_dpmaif_rx_frag_alloc'
->> Warning: drivers/net/wwan/t7xx/t7xx_hif_dpmaif_rx.c:241 function parameter 'allocated_cnt' not described in 't7xx_dpmaif_rx_buf_alloc'
->> Warning: drivers/net/wwan/t7xx/t7xx_hif_dpmaif_rx.c:407 function parameter 'allocated_cnt' not described in 't7xx_dpmaif_rx_frag_alloc'
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Kind regards,
+Niklas
