@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296370;
-	b=TzgApfoFoHKvBxe0KYfKyI1X7n2ioEWIvOnOop/zulaWWsToIv54GOqHKbwUgXUCawG6
-	 4xuncO4Tq/Fi0A4JLDD7QRbWarV95OvPpq0TCJ1b52iCNd1Jw7od5ij9Md/LgbRKzI3hA
-	 YkzkDv5sBbBYjZCU5QPHuOns4tFx1nH+JiXgbxMEXa0EOsbdpkNZifO66kneQMFJfN+dL
-	 d52aLClD+nyVUtxw/MbcN8x1FKfJv6qy18aY9Zy+yajXQyfAChAbAHU5mJ7aA8TzofWGH
-	 ozzgNuu2FLfIW4GUtUBmSkb2EaXiI6XhWDZ3aJu3uKiYovAWrQursWUOEMnwCsaWR4g==
+	t=1796296442;
+	b=1J1Vb+1MdgaT1Zj61MdI130RYvxlaI4NaX3YCSEnyg68Q7kVl4kGo5Q0ItyNJQC9ehME
+	 BaDC8HdcXzsjYzRLknU3CPaa7Yh4DjgKZn05XPHbApfH2Snvv4rAmHfDi7X14iztp9jyP
+	 I5aRwbCZBF4g+n+bi4G/4vQ4tAZYctLhn42kikK/9f94Db/mdDd7En327oPmsg7qwsYiW
+	 gtWKGEvUuQb2kuk8kEW1poJ9TA1wOyNkGXrCvPxhEh0VZpNNpxq+JiSscRkMa7YhEBJNB
+	 7MtuObyMGEZqkJ+0uOMb2Lrm0ybevEEIjQ/fKefcihIMdh4K3rVmHyBGx7PXD97+cVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296370;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=lyEx3TLpWYOmNpSppAlzN5BziGk+7lfIVU0w+EFWPjE=;
-	b=eZht9IOi0IJ/BdTxRVug0y6Fwy1P+YPEkMRPr5buz13VMwdh014lK6FD9Jwshe0Rwudj
-	 y4OaH1nOf/OhU1gJyN9n2DndbI/R4TFuyP3VKA/R+a0a9f0igwFPbDme9RF9u4OQ6hGyU
-	 tsLQppUwcIwjLIAxwLxZZC25au4fB922qcHL37x6GXUg3q7WuWnczjjLs13N8QEa0FfLp
-	 GIj5TczUlEyVl5wqt6ftGdK8oMKOuEanx7umH5knom8Xw/Y/DGi/T6XPBBBfgcdyJlT+g
-	 DxYb/WStIM9E76HKGLwNfylodFWqNX1HvkKZ2ZMKIQAy2BrIvfJGzzjJyyhlTH+kcnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296442;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=a3b0BNX0NNImJ/TwbZ/3UqWCmW+4/WfEskb32qrIgK0=;
+	b=P8bMfdC8LRe1hcJ7nSIg367ye4AHBpfCBpCf8pR/H6Ky9eO+dD1zLGzm3jghw3YoN3bf
+	 w8LPMAjbaYKh8T4zhbkK/nicC/9AVl7oWjr9+TuNN5KCtqciCRZRCGbemFck7DQ0W0qsi
+	 AsIwV0nW3/vJNTpktfGnAbgoVNAkGxEzy8crZwS4uxxbr7Q1IqjKHBpX5HpWqvGKudnsE
+	 aPoRvI+dY4ECIQyu1kByud4MuDOx936Q6A33SekbIUcXXySYag3ege/B/TQmavKV4xevD
+	 9geMitSWyinBC3eLR0tmlpqKH+R9zxfVz1VlP+eIePoPeiTh1NCW85Pa1Mnvb7dFLhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=HE7QheJO;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="fFUM/RnD";
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6018D606A32C;
-	Thu,  3 Dec 2026 11:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6018D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC452606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC452606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=HE7QheJO
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=lyEx3TLpWYOmNpSppAlzN5BziGk+7lfIVU0w+EFWPjE=;
-	b=HE7QheJOUfQqFFrqnvYarzOxY7Wy9h/cxpVby7VNUnST1qbESKAPud+7Tdkdl4jmSqaFRQVpL
-	1gBcR6yIGydjAspP4lxcb23hzNMS6yK766Pqh7VXw67CX9NozswoB7tLRhwLC/cAqxiwwOj0fxF
-	3W8dR3hyji6t3ZLmB2g1RHg=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jgBmH5c7MzLlYL;
-	Thu,  3 Dec 2026 19:12:15 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id A2F3940563;
-	Thu,  3 Dec 2026 19:12:44 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 19:12:42 +0800
-Message-ID: <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
-Date: Thu, 3 Dec 2026 19:12:41 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fFUM/RnD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796296442; x=1827832442;
+  h=date:from:to:cc:subject:message-id;
+  bh=a3b0BNX0NNImJ/TwbZ/3UqWCmW+4/WfEskb32qrIgK0=;
+  b=fFUM/RnDstKk9pAMUHZhwHU/vDgDxjz1g+x8K4hrrVyKuYch+Ns0M4tY
+   q8hAQNWzZV0QRuXIgN2TR9h1yW/01pHcXZ9Zih3NfO6OWKz3DLA0Q0yzN
+   q4DfBOx5dCBaT3L7xUbrwmMCeNLRk0w8frEV10uZyHqshlf8iT+qk+P3/
+   GsXDxCNbqiuGrY8ePtcOcOppyTpylZr3RYlywhPjBtVNk8tk5NjEejjom
+   z5J0F+5XW3TpzmBea9A0C7PNwCulL0N6S212tVi5zLkMALVTzQUyKgzfJ
+   49jaujuWwS0JnIrYeh6xFb9MiL36fITnii9FdHFTHz59M9wDxuoFifBI9
+   g==;
+X-CSE-ConnectionGUID: 6jiNPGjVSM+FlNY9H9lGEA==
+X-CSE-MsgGUID: 1ZzHaaqqQfaOG4HG94YyZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5262867"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5262867"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:14:01 -0800
+X-CSE-ConnectionGUID: 4lfLJCKPQieOwq2uIf0dNg==
+X-CSE-MsgGUID: 3fHPS26aSxywMRxrerVeig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13717743"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 03 Dec 2026 03:13:59 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ4lB-000000003hc-2XPy;
+	Thu, 03 Dec 2026 11:13:57 +0000
+Date: Thu, 03 Dec 2026 12:13:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: drivers/power/sequencing/pwrseq-pcie-m2.c:149:9: sparse:
+ sparse: Initializer entry defined twice
+Message-ID: <20261203120400.MUYWGmjV-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,260 +80,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-To: Wandun Chen <chenwandun1@gmail.com>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
-	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@red54.com>,
-	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
-	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
- <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 52e7b5bd62bab3851f25d8b70ad7eae9e94aba60 power: sequencing: Add the Power Sequencing driver for the PCIe M.2 connectors
+date:   10 months ago
+config: sparc-randconfig-r2310-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203120400.MUYWGmjV-lkp@intel.com/config)
+compiler: sparc-linux-gcc (GCC) 16.2.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203120400.MUYWGmjV-lkp@intel.com/reproduce)
 
-Hi Wandun,
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 52e7b5bd62ba ("power: sequencing: Add the Power Sequencing driver for the PCIe M.2 connectors")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203120400.MUYWGmjV-lkp@intel.com/
 
-在 2026/12/3 17:48, Wandun Chen 写道:
-> On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
->> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
->> initrd by hand, and arm64 and RISC-V also build the device tree for the
->> kexec kernel and place it as a segment.  Add helpers for them so that
->> every architecture keeps its own placement policy, which the caller
->> puts into the kexec_buf:
->>
->> - kexec_prepare_elf_core_header() builds the header once per image and
->>   returns the number of memory ranges, which x86 needs to size its
->>   crash hotplug reservation.
->>
->> - kexec_add_elf_core_header() places the prepared header as a segment.
->>   The caller provides the kexec_buf with its placement policy and the
->>   size to reserve: x86 and powerpc put their crash hotplug reservation
->>   there, the other architectures the header size.
->>
->> - kexec_add_initrd() places the initrd from the image.
->>
->> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->>   it and places it.
->>
->> Cc: Andrew Morton <akpm@linux-foundation.org>
->> Cc: Baoquan He <baoquan.he@linux.dev>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Suggested-by: Mike Rapoport <rppt@kernel.org>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
->>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->>  include/linux/kexec.h |  6 +++++
->>  include/linux/of.h    |  4 +++
->>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->>  4 files changed, 105 insertions(+)
->>
->> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
->> index bb4e0d9bfd38..a6f07c33fc40 100644
->> --- a/drivers/of/kexec.c
->> +++ b/drivers/of/kexec.c
->> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->>  
->>  	return fdt;
->>  }
->> +
->> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
->> +		     unsigned long initrd_load_addr, const char *cmdline,
->> +		     void **fdt)
->> +{
->> +	void *new_fdt;
->> +	int ret;
->> +
->> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
->> +					       image->initrd_buf_len,
->> +					       cmdline, 0);
->> +	if (!new_fdt) {
->> +		pr_err("Preparing for new dtb failed\n");
->> +		return -EINVAL;
->> +	}
->> +
->> +	fdt_pack(new_fdt);
->> +
->> +	kbuf->buffer = new_fdt;
->> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
->> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->> +
->> +	ret = kexec_add_buffer(kbuf);
->> +	if (ret) {
->> +		kvfree(new_fdt);
->> +		return ret;
->> +	}
->> +
->> +	*fdt = new_fdt;
->> +
->> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
->> +
->> +	return 0;
->> +}
->> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
->> index bac11e940e74..491046a90ffa 100644
->> --- a/include/linux/kexec.h
->> +++ b/include/linux/kexec.h
->> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
->>  
->>  extern int kexec_add_buffer(struct kexec_buf *kbuf);
->>  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
->> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
->> +#ifdef CONFIG_CRASH_DUMP
->> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
->> +				  unsigned long *nr_ranges);
->> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
->> +#endif
->>  
->>  #ifndef arch_kexec_apply_relocations_add
->>  /*
->> diff --git a/include/linux/of.h b/include/linux/of.h
->> index 44d83133a65a..5934097e7a21 100644
->> --- a/include/linux/of.h
->> +++ b/include/linux/of.h
->> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
->>  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
->>  
->>  struct kimage;
->> +struct kexec_buf;
->>  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->>  				   unsigned long initrd_load_addr,
->>  				   unsigned long initrd_len,
->>  				   const char *cmdline, size_t extra_fdt_size);
->> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
->> +		     unsigned long initrd_load_addr, const char *cmdline,
->> +		     void **fdt);
->>  #else /* CONFIG_OF */
->>  
->>  static inline void of_core_init(void)
->> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
->> index 1f128c6e6fa3..66f389346c2b 100644
->> --- a/kernel/kexec_file.c
->> +++ b/kernel/kexec_file.c
->> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
->>  	image->elf_headers_sz = 0;
->>  }
->>  
->> +#ifdef CONFIG_CRASH_DUMP
->> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
->> +				  unsigned long *nr_ranges)
->> +{
->> +	int ret;
->> +
->> +	/*
->> +	 * The header does not depend on where the segments are placed, so
->> +	 * the loaders' placement retries can reuse the same build.
->> +	 */
->> +	if (image->elf_headers)
->> +		return 0;
-> 
-> The header is now built only at the first attempt and reused afterwards,
-> if new memory is hotplugged after that build, the reused header would miss
-> the newly added memory and the resulting vmcore would not cover it, is that
-> right?
+sparse warnings: (new ones prefixed by >>)
+>> drivers/power/sequencing/pwrseq-pcie-m2.c:149:9: sparse: sparse: Initializer entry defined twice
+   drivers/power/sequencing/pwrseq-pcie-m2.c:153:9: sparse:   also defined here
 
-The header is built once per image when calling kexec_file_load(). The
-arm64/LoongArch retries only try another segment placement,
-they never change the memory map, so rebuilding the header on every
-retry repeats the same work.
+vim +149 drivers/power/sequencing/pwrseq-pcie-m2.c
 
-A hotplug that happens after the image is loaded is a separate path.
-On x86, RISC-V and Powerpc, crash_handle_hotplug_event() will update
-the elfcorehdr in place using crash_prepare_headers() directly, so the
-vmcore still covers the new memory.
+   147	
+   148	static const struct of_device_id pwrseq_pcie_m2_of_match[] = {
+ > 149		{
+   150			.compatible = "pcie-m2-m-connector",
+   151			.data = &pwrseq_pcie_m2_m_of_data,
+   152		},
+   153		{ }
+   154	};
+   155	MODULE_DEVICE_TABLE(of, pwrseq_pcie_m2_of_match);
+   156	
 
-On arm64 and LoongArch that support does not exist yet and the header
-has always been a load-time snapshot; this change does not alter that.
-
-Best regards,
-Jinjie
-
-> 
-> Thanks,
-> Wandun
->> +
->> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
->> +				    &image->elf_headers_sz, nr_ranges);
->> +	if (ret)
->> +		pr_err("Preparing elf core header failed\n");
->> +
->> +	return ret;
->> +}
->> +
->> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
->> +{
->> +	int ret;
->> +
->> +	kbuf->buffer = image->elf_headers;
->> +	kbuf->bufsz = image->elf_headers_sz;
->> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->> +
->> +	ret = kexec_add_buffer(kbuf);
->> +	if (ret)
->> +		return ret;
->> +
->> +	image->elf_load_addr = kbuf->mem;
->> +
->> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
->> +
->> +	return 0;
->> +}
->> +#endif /* CONFIG_CRASH_DUMP */
->> +
->> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
->> +{
->> +	int ret;
->> +
->> +	kbuf->buffer = image->initrd_buf;
->> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
->> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->> +
->> +	ret = kexec_add_buffer(kbuf);
->> +	if (ret)
->> +		return ret;
->> +
->> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
->> +
->> +	return 0;
->> +}
->> +
->>  /*
->>   * Free up memory used by kernel, initrd, and command line. This is temporary
->>   * memory allocation which is not needed any more after these buffers have
->> -- 
->> 2.34.1
->>
-> 
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
