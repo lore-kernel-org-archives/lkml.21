@@ -1,104 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324677;
-	b=3xvZYbwW+zFzmVU+ksqTOneQRypOx3lvB3P3AREK6sCPnR3bAMYNoPSR6Gb7N9I6wIjc
-	 URa+H1FsJ74B81TnE7ZAO9Z8wnfb3GkcxnbNVtivleJOLRT2GWyHUYnxM3cIylWBjeNJC
-	 adeyxtLR+aipx16pP/Vd10qOApkaTLAWFZzYbXwktDJmrgrFiNpa031mkwPRokdxfDFRm
-	 f3vN9UBN2rr9+4nSTVQrodWQ3uFZ43vbqINlrE0jSFMylK2p+cYTTusKCtO/G1KlKb769
-	 apA0k7iOZEMBhmaFZkSs6A5aJb8oOjZz08yOEzh8sl/u61aj74IymQFMdT6UXyzYy2A==
+	t=1796324726;
+	b=D4lnFKZB2FkhGxozY1Ba0JjsfsiDvZdQPieyefbJJthJCP8vmeSDbJxkmbkRKoN14mYB
+	 2UoJYA0ASp4FD9StTD6ZF7RCfLLCZO7TCGJ4xw0131JEIowrIWh1tWDjd1xHeBS4OD5pl
+	 bStzcGj0oX5dQ6ufChQITIZY3/togYgmdNvVNFbJLmCexX9CBSSO7VKb39/O2jQZgyjQk
+	 tTpLp3CHSxmUx7JQlaomc6c6R6BBk/S9U/8nwshqQibqQQ2W9TTx0JVx8VBKTAzYHtcyW
+	 D5ZkHQhkPSQ00mntUeR0SfkHFNgWq6IAAJLTVH7lKYLIG8qV/zMvk+Y6lB/lzUaocKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
-	b=pEBy075xCjZ7BbmbPxhh+URxzwNDJJjFvQvr59BrL9I9Bc01NiXueJFbT4BTyvIjsbrV
-	 oPsTJeDmu/zMbGk6j5nCEW7bGXpEw2CwZG1E6zi8UGgwiUdtTLatXsgXALRfXUAiHwTp2
-	 m7tU+CEW/2/dw1Uj/nrJqE9a+S/fOV7IiuycY8zbCTh+w2yHPCL7acHcHW8WdbooazqkO
-	 aXrIItKpETdHhgwvI0Et79OMmUh8fPAC6X+2/ORKhxc+PBOz9XiNOSQ3xA8ImauNZBq0j
-	 P4u2IMQu3OmqpP2pjbE91Ueyn43DSwpOA93nhaFAEaP/EEN2086lGmgfndLh1iJduyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324726;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XPIbIFPyUimExsTVlChQi0PFyV6e3M1wekwVRM5ngYo=;
+	b=BiXHFViXN9gFlPwbNzeyJAWWXmT8prf/gPLnqadtRa8LqJYJMVQKuY2TUsMk9jKTMg+M
+	 Plmd8N/brAhwKx8NRU8byArBr1IgyUtYSxy8Cry8zQkimjdJkgEByEQVQCOYNj2m3E5gz
+	 dCgL6nQtVe8fpr5unuRSd0JgfVIbWpl2nYCPqlq2+DLdeYFOUv+Y5b0KI50j4A3jlhciJ
+	 XB2SvOUZI9J1Gz1A6jsORuEVWh8XIlLg6hOHWi01tMGwhIW6YahVDKiV0VYX1OBK17r/6
+	 uKDJU81m0tpuNo+zWfkE7Z9ZW4SpfdUeY+KqDvRJSJPJksV7T7ghXyJ82fbOMMUzU0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bPzZAFfw;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3DC606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B3DC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="YA/DIZ0i";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B78E0606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B78E0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bPzZAFfw
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so100581b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:04:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796324676; x=1796929476; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
-        b=bPzZAFfwCpUVvSkt7MclRFibV0lP1JXV+n56nqv8d9I2CvfX/ygtrJvs64nallEnM5
-         DwEuyNSB5sp9gslvQVp43+Zi7byqOZIiUKCT4k0jzbmkA1FeVZyqHf06rbNfCC7KOe4j
-         uXyRd3ObzfD0Lc9x4RuBIABx0GhpHyVu2QDAOi0pIIe34dQ5t7SoUkAcNT4xQNTUzkEB
-         32q3Hxkf1mJMvDmLDxk6N9oO+tFwfrFcIdkYpif/ck6QO5TrRbEY5Ad7GST1B2n4Mug0
-         n7rj6HXJVUnMP7SLdlFhEM4HA+DwLwVYvgC9EHFGcfz1PSRF9ypzTeavq1or1RQdd/9z
-         7CAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324676; x=1796929476;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
-        b=fOkXSnmoBAWCFgcSXEITjxsy2cIVre90/3O6qYSUckABIsq5jpPYFJVfk24vsedax1
-         y1TPdTJKdpA5EdspuoK+WgH6MopeB8We3Hai0UxC/TB7IV1X8kb8r7gzpfRHKvLnXuly
-         kqdxe196TSZuTqQ4S6l+ZtfTBr0Gq7XUqYIuQBc0iZWvpgJAqIYbvsO5tPW6aOIo4YGR
-         9msGbcrcJOyMqhHgUms0NUf0fi53Ew+rINAvbxYt7FG1ecdVhmyMXh7pb2CRWmM5G0jq
-         G2zn7+Sv+hMBZXzeR/WK5kkb8piWRBin/2UsmhhAcuy5axYnHWkFsUR/Kf/yxvdMi6Nm
-         womw==
-X-Forwarded-Encrypted: i=1; AL+hErHbXvUcw9oA0fuN3JRW2FEt/EDSZS5EvVUqGpDaD//NUvsMKStyD4VYPBdl2sXjPJiyN9pUhta2Iv3vPpk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j5lc8DeyErKE7XdvU6G/O+ES8ioGjXhIjuvd7B5i9TaYKqh7j
-	8/LdEAHQ7rJMFzA0aXsCEpbLjNae24huDXOgmKXAV0cttlNkMFmvLeCX
-X-Gm-Gg: AZFdTZfyZqL6Jbca98xbYFnI2KGZMhW/dd+55uoHfPM6SrLzXN0Lg0Z9Ba5oCi1VzkE
-	YYRD1psT8PGKKEffQk/ouGmA4xkcBg0pOBTWvziwYvL9mHr7Zc68Vu0MnQv4CD31x925KOqLxm7
-	F8BsiNzN43Gbh3o5fJHfNeszIudn3zTsxFRnabB9LK+VepOH4LTKlQzlCTskudceNKTzZmLs8X1
-	qh9sWQDaH2v7CXv+49g0FC3DqEEzCgUonUrsF3TEUwc6NkIB1GjFdCYM/pc2LsCEEU6K2Pbr5T4
-	ssj+Pce0l83hqzuf2FmFQVOC3Ix2lFk+uLsAlQguOusDbY8md9uHXjdOE6S0di5+Loj+cJLxAGv
-	s1QZNxfrArdWJQp3ZLKZejH1I4LVXM285YUERtetMF/93rJrc3GD/vsj4PBUueFne0MHwps3D2L
-	dlvYGV+vLNrtV2Af3UULb5p4snb42yex7aOrlDBc185e+qr03fm2Z7YXYPvSeczhT7cwqRD7BHv
-	YOYL1oOeJs/5f6zf9bsOc0QzqTBVb4KiR6yhqoL/WgeWA111DHMc5GtJK+8HuVM7/qt30Nn0nF1
-	/S2MH3T0PSyqCN6acRP3uv9ZLQ==
-X-Received: by 2002:a05:6a00:4fcf:b0:8a0:5d6f:8a5b with SMTP id d2e1a72fcca58-8c87d70b055mr45082483b3a.50.1796324676191;
-        Thu, 03 Dec 2026 11:04:36 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e996csm45923b3a.17.2026.12.03.11.04.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:04:35 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 4 Dec 2026 04:06:27 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 01/14] cxl/core: Return endpoint decoder information
- from region search
-Message-ID: <axG9sxqq19ZvihPw@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-2-anisa.su@samsung.com>
- <awXX5vNLxf2cef24@aschofie-mobl2.lan>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YA/DIZ0i
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EC5991477;
+	Thu,  3 Dec 2026 11:05:20 -0800 (PST)
+Received: from ewhatever.cambridge.arm.com (ewhatever.cambridge.arm.com [10.2.197.99])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D18F33F632;
+	Thu,  3 Dec 2026 11:05:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796324723; bh=8sTTV+sY4idcEJXIHovMSiEYqJNZjdxrgOm918pRgHM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=YA/DIZ0i5vq4ESzOEHhCDlCnsUlI3fUoGVZurplkuEcqzq+43pJ2QgS0XWGZt7jrF
+	 lcIMS3HhpBnVm5C9205cZP5KKnmRfPbz8ZuU6Mg/HZWag+gIldNIqJcYYfOBZnMnBQ
+	 GOKGfgh3E1gLFo5HRWfhtb+DC/k7AIQJ7V/3PGjU=
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	sudeep.holla@arm.com,
+	maz@kernel.org,
+	steven.price@arm.com,
+	aneesh.kumar@kernel.org,
+	gshan@redhat.com,
+	jonathan.cameron@oss.qualcomm.com,
+	kvmarm@lists.linux.dev,
+	oupton@kernel.org,
+	linux-coco@lists.linux.dev,
+	alpergun@google.com,
+	sdonthineni@nvidia.com,
+	lpieralisi@kernel.org,
+	Suzuki K Poulose <suzuki.poulose@arm.com>
+Subject: [PATCH 0/1] firmware: arm_rmm: Delay RMM activation
+Date: Thu,  3 Dec 2026 19:04:59 +0000
+Message-ID: <20261203190500.429721-1-suzuki.poulose@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,31 +72,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awXX5vNLxf2cef24@aschofie-mobl2.lan>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 10:31:02AM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:25AM +0900, Anisa Su wrote:
-> > From: Ira Weiny <iweiny@kernel.org>
-> > 
-> > cxl_dpa_to_region() finds the region from a <DPA, device> tuple.
-> > The search involves finding the device endpoint decoder as well.
-> > 
-> > Dynamic capacity extent processing uses the endpoint decoder HPA
-> > information to calculate the HPA offset.  In addition, well behaved
-> > extents should be contained within an endpoint decoder.
-> > 
-> > Return the endpoint decoder found to be used in subsequent DCD code.
-> > 
-> 
-> "subsequent DCD code" reads like a pointer to later patches. The previous
-> paragraph already names the user, perhaps just -
-> "Return the endpoint decoder so that DC extent processing can use it."
-> 
-> (already tagged)
-> 
-Reworded to your suggestion.
+Right now, we configure and activate the RMM at boot. This is not ideal
+if there are no users for it (e.g, KVM is not enabled in CCA mode with
+kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+hibernation. Delay the RMM activation and leave it to a user (KVM or
+PCI TSM which may use RMM as the TSM for IDE setup) as discussed in
+[0]
 
-Thanks,
-Anisa
+A branch is made available at [0] which show cases how this will be
+consumed by the KVM CCA driver support, based on cca-host-mm/v5 [1]
+
+[0] https://lore.kernel.org/all/atj7A1CV4paW3htS@arm.com
+[1] git@git.gitlab.arm.com:linux-arm/linux-cca.git cca/cca-host/fw_rmm/delayed-activation/integration
+[2] https://lore.kernel.org/all/20261130142534.219108-1-steven.price@arm.com
+
+Suzuki K Poulose (1):
+  firmware: arm_rmm: Delay RMM activation
+
+ drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+ include/linux/arm-rmi-cmds.h   |  1 +
+ 2 files changed, 54 insertions(+), 15 deletions(-)
+
+-- 
+2.43.0
+
