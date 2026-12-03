@@ -1,53 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324624;
-	b=tFUMD5b7BQ2Ium0P6I1Cvo6dymL2hk+dB/qCk2eZbSqvff8TGKKGKWxuIJJa5pGju1ma
-	 JcClcbT5SHgNIEyzPesJrRsuLF9SO2NvAlrYKzvVzpxFwO9Qe8mSNTaDjpgN+X2LWBh7a
-	 O0lDeHUHNpAbCzPLPjwiU5HU76GasxIHXgOKN1YM+qKQOjNXPDSL1eqkuk03Fe7jYA/GB
-	 ScZa8S7lLRpk+IKV0e7qJVOHrsI+e4RULmLRaaLLKN3JXjIuL2sXg/j6oBGMENTux/OSI
-	 I02xQwHM9vsoMNnXv2NFUHvWUmGwQw6pYQqFiW4BJnduwH31AkCG6ndx8nQ/JW+i77g==
+	t=1796324677;
+	b=3xvZYbwW+zFzmVU+ksqTOneQRypOx3lvB3P3AREK6sCPnR3bAMYNoPSR6Gb7N9I6wIjc
+	 URa+H1FsJ74B81TnE7ZAO9Z8wnfb3GkcxnbNVtivleJOLRT2GWyHUYnxM3cIylWBjeNJC
+	 adeyxtLR+aipx16pP/Vd10qOApkaTLAWFZzYbXwktDJmrgrFiNpa031mkwPRokdxfDFRm
+	 f3vN9UBN2rr9+4nSTVQrodWQ3uFZ43vbqINlrE0jSFMylK2p+cYTTusKCtO/G1KlKb769
+	 apA0k7iOZEMBhmaFZkSs6A5aJb8oOjZz08yOEzh8sl/u61aj74IymQFMdT6UXyzYy2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324624;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=onXa7Hju63L6pdFlg3ASIDf2isoBOY+OLI7vExEUyTs=;
-	b=il2OJEBwRvRLpXWKNm/DKiWgaGTYboRWBtWMqBdLggLHlCrnGQddOifxQa9ohjm2VQRT
-	 4idoAiU96n7+FVNnTCCqk0ZFxHTe4qQN+Ob9mefHJLg5X7HVyiN+iJwtoWKFNBb2JK7u3
-	 eZ//tvfhehLypRBd2cRxp8HVSksr5fsAW+/ZDVjYSN7rW9GEXM3VOx3StXwcI9sH01BhT
-	 uzwH9AuX7b0srXncELNr+N+186xyJ9tIiXKQFVAHlRl9ADEPU+bMcHT7BTRcTuDm+GdGE
-	 X15Jmtb7pj/Um8C0cDNS7YaB7+2Mad8kuSO1+vmz6oPWmy8qyxU7dT1oO8QQvmwMyhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324677;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
+	b=pEBy075xCjZ7BbmbPxhh+URxzwNDJJjFvQvr59BrL9I9Bc01NiXueJFbT4BTyvIjsbrV
+	 oPsTJeDmu/zMbGk6j5nCEW7bGXpEw2CwZG1E6zi8UGgwiUdtTLatXsgXALRfXUAiHwTp2
+	 m7tU+CEW/2/dw1Uj/nrJqE9a+S/fOV7IiuycY8zbCTh+w2yHPCL7acHcHW8WdbooazqkO
+	 aXrIItKpETdHhgwvI0Et79OMmUh8fPAC6X+2/ORKhxc+PBOz9XiNOSQ3xA8ImauNZBq0j
+	 P4u2IMQu3OmqpP2pjbE91Ueyn43DSwpOA93nhaFAEaP/EEN2086lGmgfndLh1iJduyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aueUOc7n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bPzZAFfw;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02B9606A322;
-	Thu,  3 Dec 2026 19:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3DC606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B3DC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aueUOc7n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1151B1F000C2;
-	Thu,  3 Dec 2026 19:03:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324623;
-	bh=onXa7Hju63L6pdFlg3ASIDf2isoBOY+OLI7vExEUyTs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aueUOc7nEz1ZCUlaHFsCXI/p8f+a8t7c/ajIwXBrjrxY2BiQWKws2lTKjqBR8Uf16
-	 8baknzeJglP5OBRchJMojHDvcJBFf61ISfnSWR/85Uy5w6M+pTGHlcw0EojPrBlVIb
-	 GuOPKehmZCH/TCe8H6SP3vTeRxVq8PR4JSe65K2GK8LYBjRskLVTjMeERXjG5hocBi
-	 2+MJOaY26jGVJM5nJYZpHXilq2sCjoGf1Pzm4gQOiFg0JHrSB+go7ppQ4kFOlL4v3l
-	 KnzVjkOb1Thhlyi8EdfSCA56nsmMwe6bQP/aK7gzuC6rmdGjlzCGAiwXaRuLOg6D6P
-	 Y9GyAbnyEyOJg==
-Date: Thu, 03 Dec 2026 09:03:42 -1000
-Message-ID: <1347ee3f0a83e14e2ef5db37147e3966@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kernfs: refresh the inode before changing attributes
-In-Reply-To: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
-References: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bPzZAFfw
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so100581b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:04:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796324676; x=1796929476; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
+        b=bPzZAFfwCpUVvSkt7MclRFibV0lP1JXV+n56nqv8d9I2CvfX/ygtrJvs64nallEnM5
+         DwEuyNSB5sp9gslvQVp43+Zi7byqOZIiUKCT4k0jzbmkA1FeVZyqHf06rbNfCC7KOe4j
+         uXyRd3ObzfD0Lc9x4RuBIABx0GhpHyVu2QDAOi0pIIe34dQ5t7SoUkAcNT4xQNTUzkEB
+         32q3Hxkf1mJMvDmLDxk6N9oO+tFwfrFcIdkYpif/ck6QO5TrRbEY5Ad7GST1B2n4Mug0
+         n7rj6HXJVUnMP7SLdlFhEM4HA+DwLwVYvgC9EHFGcfz1PSRF9ypzTeavq1or1RQdd/9z
+         7CAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796324676; x=1796929476;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LmX7n893CHkMr451WipDkPZFa/Or/+SXYL23vfpjvlM=;
+        b=fOkXSnmoBAWCFgcSXEITjxsy2cIVre90/3O6qYSUckABIsq5jpPYFJVfk24vsedax1
+         y1TPdTJKdpA5EdspuoK+WgH6MopeB8We3Hai0UxC/TB7IV1X8kb8r7gzpfRHKvLnXuly
+         kqdxe196TSZuTqQ4S6l+ZtfTBr0Gq7XUqYIuQBc0iZWvpgJAqIYbvsO5tPW6aOIo4YGR
+         9msGbcrcJOyMqhHgUms0NUf0fi53Ew+rINAvbxYt7FG1ecdVhmyMXh7pb2CRWmM5G0jq
+         G2zn7+Sv+hMBZXzeR/WK5kkb8piWRBin/2UsmhhAcuy5axYnHWkFsUR/Kf/yxvdMi6Nm
+         womw==
+X-Forwarded-Encrypted: i=1; AL+hErHbXvUcw9oA0fuN3JRW2FEt/EDSZS5EvVUqGpDaD//NUvsMKStyD4VYPBdl2sXjPJiyN9pUhta2Iv3vPpk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/j5lc8DeyErKE7XdvU6G/O+ES8ioGjXhIjuvd7B5i9TaYKqh7j
+	8/LdEAHQ7rJMFzA0aXsCEpbLjNae24huDXOgmKXAV0cttlNkMFmvLeCX
+X-Gm-Gg: AZFdTZfyZqL6Jbca98xbYFnI2KGZMhW/dd+55uoHfPM6SrLzXN0Lg0Z9Ba5oCi1VzkE
+	YYRD1psT8PGKKEffQk/ouGmA4xkcBg0pOBTWvziwYvL9mHr7Zc68Vu0MnQv4CD31x925KOqLxm7
+	F8BsiNzN43Gbh3o5fJHfNeszIudn3zTsxFRnabB9LK+VepOH4LTKlQzlCTskudceNKTzZmLs8X1
+	qh9sWQDaH2v7CXv+49g0FC3DqEEzCgUonUrsF3TEUwc6NkIB1GjFdCYM/pc2LsCEEU6K2Pbr5T4
+	ssj+Pce0l83hqzuf2FmFQVOC3Ix2lFk+uLsAlQguOusDbY8md9uHXjdOE6S0di5+Loj+cJLxAGv
+	s1QZNxfrArdWJQp3ZLKZejH1I4LVXM285YUERtetMF/93rJrc3GD/vsj4PBUueFne0MHwps3D2L
+	dlvYGV+vLNrtV2Af3UULb5p4snb42yex7aOrlDBc185e+qr03fm2Z7YXYPvSeczhT7cwqRD7BHv
+	YOYL1oOeJs/5f6zf9bsOc0QzqTBVb4KiR6yhqoL/WgeWA111DHMc5GtJK+8HuVM7/qt30Nn0nF1
+	/S2MH3T0PSyqCN6acRP3uv9ZLQ==
+X-Received: by 2002:a05:6a00:4fcf:b0:8a0:5d6f:8a5b with SMTP id d2e1a72fcca58-8c87d70b055mr45082483b3a.50.1796324676191;
+        Thu, 03 Dec 2026 11:04:36 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e996csm45923b3a.17.2026.12.03.11.04.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:04:35 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Fri, 4 Dec 2026 04:06:27 +0900
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
+	Benjamin Cheatham <benjamin.cheatham@amd.com>,
+	Gregory Price <gourry@gourry.net>,
+	Richard Cheng <icheng@nvidia.com>
+Subject: Re: [PATCH v1 01/14] cxl/core: Return endpoint decoder information
+ from region search
+Message-ID: <axG9sxqq19ZvihPw@cxlqual>
+References: <20261104230445.66625-1-anisa.su@samsung.com>
+ <20261104230445.66625-2-anisa.su@samsung.com>
+ <awXX5vNLxf2cef24@aschofie-mobl2.lan>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,39 +109,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <awXX5vNLxf2cef24@aschofie-mobl2.lan>
 
-On Thu, Dec 03, 2026 at 10:51:06AM -0500, Josef Bacik wrote:
-> The owner and mode of a node are kept in the kernfs_node. An inode only
-> has a copy, which ->permission() and ->getattr() bring up to date.
-> kernfs_iop_setattr() does not, so setattr_prepare() can go by old values
-> and, for one, fail a chmod by the owner of the node with EPERM.
->
-> Refresh the inode first. notify_change() has looked at the copy as well
-> by then, so compute the mode for ATTR_KILL_S[UG]ID and check ATTR_TOUCH
-> again.
->
-> Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory support.")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+On Tue, Nov 24, 2026 at 10:31:02AM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:25AM +0900, Anisa Su wrote:
+> > From: Ira Weiny <iweiny@kernel.org>
+> > 
+> > cxl_dpa_to_region() finds the region from a <DPA, device> tuple.
+> > The search involves finding the device endpoint decoder as well.
+> > 
+> > Dynamic capacity extent processing uses the endpoint decoder HPA
+> > information to calculate the HPA offset.  In addition, well behaved
+> > extents should be contained within an endpoint decoder.
+> > 
+> > Return the endpoint decoder found to be used in subsequent DCD code.
+> > 
+> 
+> "subsequent DCD code" reads like a pointer to later patches. The previous
+> paragraph already names the user, perhaps just -
+> "Return the endpoint decoder so that DC extent processing can use it."
+> 
+> (already tagged)
+> 
+Reworded to your suggestion.
 
-Acked-by: Tejun Heo <tj@kernel.org>
-
-> +	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
-> +		iattr->ia_mode = inode->i_mode;
-> +		if (ia_valid & ATTR_KILL_SUID)
-> +			iattr->ia_mode &= ~S_ISUID;
-> +		if (ia_valid & ATTR_KILL_SGID)
-> +			iattr->ia_mode &= ~S_ISGID;
-> +	}
-
-notify_change() also decides whether to set ATTR_MODE from the old i_mode
-and that part isn't redone. If the cached mode has no setuid bit and the
-node has one, a chown leaves the bit in place. The other way around,
-ATTR_MODE stays set and the chown fails with -EPERM for a caller without
-CAP_FOWNER. Both behave the same without the patch, so a follow-up is fine.
-Maybe clear ATTR_MODE here and set it again from the refreshed mode?
-
-Thanks.
-
---
-tejun
+Thanks,
+Anisa
