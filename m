@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341279;
-	b=pMMj0CTOd1FLzQiTwgzoJTeyGHSARqmc2e08NLSSaFil3g+bx5F9uAg8O+ynTajlzgxm
-	 m5ZUUkJDrKxp/3H3suyxG00CysVmELU4QzZQ92BnwM8sQq22mzpifp4JFfXyCWaGS68uF
-	 WiYLeRjeDj7UWEqPSBRzqqMHRhtwBYGBs7yLk1tt9pvBY9f42FYiM7eLItO4V8uMONq+s
-	 UEe2mQjmbu3tQ3mzHIBPEoJFEF9z0XM7Q9n6aZpQXgfWEfcqrWcwg9AjTZ27mukIFfYLT
-	 JaLyFs7eVoA77X1HTvmLezjuMRkjdTrvAVOej9Ww0ZgfM/6qfEcSC2GLGLA8RFK01FA==
+	t=1796341281;
+	b=X1Z4GnszKEu3BmzmcCqUQUnzW/izsshDvSZ3fwpzrAvMTZE+TwnRE5uDtjg2BDEZ1IH9
+	 7RqdZLG2/OXeI/qaNGZ8SiMgNuGD/Rhf5wPebjxkQ7Y6C4Otdd4pnqpRXrYcTWA/MsAs8
+	 5CQDhjol12G+pv706M1rCCDqXVG+UmuhmuTBS7ezx5ux2z/o17b90lKtx9OfpOhFOq0tx
+	 LKLF5Uc2lLhcY38LMTKgOUERH/CDZSY4dQ5MbTXI3AYZwemP9ZzPAe1UYh1wdVvvmSYOr
+	 HnhA0DGmx+K7wO+kW0EWTdxphxshvS11epBW3gIIz2X02WMFnNAp5D0enxLjIgOvyGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341281;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=EWCmt9Uej1pB0cry4mWyON5yFVI0WcndROn9sCU8Qfg=;
-	b=S0kHGJv80HztTQfbe5rAlXHKF5qBd5d47qsXBJ37BVdlb+uSTvmGXt2dmz9NxTsUsdpP
-	 +MO1aJ+mg/IMeG0uqapQhA8PuMItsTJ+tQNrfggnfBac+OjenVkABqXpTG+U9RZV058T/
-	 QYz/RCxM8s/44gKzlx6ZnRSoWwxb+wFuVEXxQEIQZke4hA1E1jHSl0/Ayt7l7F0KvKKI1
-	 JR9oIZYtbH4SC6BSpxDHT5tOL8sndhE8FwbeeoHfoxDaTQrVX4VphWNzt1fQPSUCUDNO1
-	 v7NIxkzsVAmYtZv+Z5R5sVmUSGpI6O+rtJ4tL8HWAfI/Ju3v59Ce32FDAtmKvr2DTuw==
+	bh=rnYmp5x/rTsPcZyu0cOMIWEbuJtgD+ypy0xa5iof2Bw=;
+	b=ikWBVQiW45P2FnY8z4g1ugFvvGYwLDDxPge47aw1zCic+uLm1ooxms6MoPLlRBBmPh/i
+	 oyLnac1NNeA0q73o1RpefaWzI29t3VuozpTrt5oOx7n13+4Ls5wagBle3wuTNN6m+qIzk
+	 fN5xjweLopUOPVmaf4JVQPzTo/xoxUIzZ8frlVPyd7j+yJ6O5D0RJYF6PXooWtBln1jY0
+	 8Qrm7BfrujlDC35W4Pk/PyrD1HQ+o/bfgLiVKXrNoO8r5SwDeoTMhObizDPvInMDKHq29
+	 oy4GOxRhxIqGKffXKk/nOSvcg37l+ejVFFrzr8GSNDNPGDn3CSSnaRWXBD/y1uQAukQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hniGfiFY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoYaYErd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DCE606A33E;
-	Thu,  3 Dec 2026 23:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501C5606A32F;
+	Thu,  3 Dec 2026 23:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hniGfiFY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634B01F000C2;
-	Thu,  3 Dec 2026 23:41:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoYaYErd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9E71F00931;
+	Thu,  3 Dec 2026 23:41:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796341279;
-	bh=EWCmt9Uej1pB0cry4mWyON5yFVI0WcndROn9sCU8Qfg=;
+	s=k20260515; t=1796341281;
+	bh=rnYmp5x/rTsPcZyu0cOMIWEbuJtgD+ypy0xa5iof2Bw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hniGfiFYVTFP+Kblt4xOmqgPJ4m/z3Bl1bpEGYNuMb64oV+Sn329KpXALbB2a6ng6
-	 QK18nt3OkZwx4zVSfkPfN9v2km+FawHrS6E32UScB1PUoEhwuPcuiCX1Xh8xwr4uov
-	 vhA1yZ7OKUaI7Lp+ZZpD7xIrGGbbBMXybY1Lx+XBvwuJiD23v8Asgo4vFTxvBFBc5n
-	 wFr+bCsWFU2rCKL3WgR8NoGcDZsGjGUbO2U8PLI8KlCLc2Rq6sEnVYtkLFvAoLM+D4
-	 nVJ0qq8YWDC0du96L9cRZ65wmFgvbwhV6w4c2bmm6CsOvo1f2bCjbZBR9p/ZJiaHY9
-	 glc90WxYRiqvw==
-Subject: Re: [PATCH net v5 08/10] net: phy: smsc: wait for LAN83C183
- power-down recovery
+	b=UoYaYErd7sY1gOsbspSgWyxgIiG3xzZ7XH/mV8M3Igs6mpOc7veHPIe5PoFdpoTfD
+	 0c0C1Xs37LjsKkoVUaGEcgrtUKkEYji5igkJG116tR2dPpgKpv8t5UEii9rcRO6Wpb
+	 LMaqzr3K+ZakcPzyUUyC/HfP+H+3plI+KHRrRzXMizlQDP4iJXbmgMYmnJEpQfEN/L
+	 cnqACRiw6ew5udNMvLZ4Cf43UZjpvQeCuI/+pomfvV/GcZgyUF8U96xwAh2tijGqE+
+	 zxaS/wSNmnvk894jLDBNdL0bP2yDathO+FGe1+gu4LNA+tQxorDGLmvySheNllyC7e
+	 4zQtG3igj+ATA==
+Subject: Re: [PATCH net v5 09/10] net: au1000: keep the MAC stopped until the
+ PHY link is ready
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Thu, 03 Dec 2026 23:41:17 +0000
-Message-ID: <179634127797.3146.8972284829578542562@kernel.org>
-In-Reply-To: <20261202224957.3043478-9-f.fainelli@gmail.com>
-References: <20261202224957.3043478-9-f.fainelli@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 23:41:19 +0000
+Message-ID: <179634127950.3146.17178958985267882353@kernel.org>
+In-Reply-To: <20261202224957.3043478-10-f.fainelli@gmail.com>
+References: <20261202224957.3043478-10-f.fainelli@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,134 +67,167 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The 500 ms recovery wait exists only in lan83c183_resume() in
-  drivers/net/phy/smsc.c.
-- [Low] The new smsc_phy_driver entry matches phy_id 0x0016f840 with mask
-  0xfffffff0 (LSI/SEEQ OUI 00:a0:7d, model 4).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] au1000_resume() (drivers/net/ethernet/amd/au1000_eth.c) calls
+  phy_init_hw() and phy_resume() on the attached PHY before it checks…
+- [Low] net: au1000: missing discovery and runtime test context in
+  changelog
 
 --
 
-net: phy: smsc: wait for LAN83C183 power-down recovery
+net: au1000: keep the MAC stopped until the PHY link is ready
 
-This patch adds an smsc PHY driver entry for the LAN83C183. Its PHY ID,
-0x0016f840, is shared with the LSI L80227. The new resume callback clears
-BMCR_PDOWN and sleeps 500 ms only when the bit was actually set. This lets
-the MII clocks recover before the Au1000 MAC restarts, and is one half of
-the fix for the MTX-1 reopen hang.
+This patch keeps au1000 MAC RX/TX disabled until phylib reports link up
+and stops the MAC on link-down. au1000_open() now resumes the PHY
+synchronously before MAC initialization. The patch also adds system
+sleep PM ops that manage PHY power from the MAC driver, and marks every
+PHY on the MDIO bus as mac_managed_pm.
 
-Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
-Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
-
-> diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
-> index 48487149c2252..c0713017e54b0 100644
-> --- a/drivers/net/phy/smsc.c
-> +++ b/drivers/net/phy/smsc.c
+> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+> index ec28ed33bf698..5bfafe52020f6 100644
+> --- a/drivers/net/ethernet/amd/au1000_eth.c
+> +++ b/drivers/net/ethernet/amd/au1000_eth.c
 
 [ ... ]
 
-> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
->  }
->  EXPORT_SYMBOL_GPL(smsc_phy_probe);
->  
-> +static int lan83c183_resume(struct phy_device *phydev)
+> +static int au1000_resume(struct device *device)
 > +{
-> +	int ret;
+> +	struct net_device *dev = dev_get_drvdata(device);
+> +	struct au1000_private *aup = netdev_priv(dev);
+> +	unsigned long flags;
+> +	int ret = 0;
 > +
-> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
-> +	if (ret < 0)
-> +		return ret;
+> +	rtnl_lock();
+> +	spin_lock_irqsave(&aup->lock, flags);
+> +	aup->old_link = 0;
+> +	aup->old_speed = 0;
+> +	aup->old_duplex = -1;
+> +	spin_unlock_irqrestore(&aup->lock, flags);
 > +
-> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
-> +	if (ret)
-> +		msleep(500);
+> +	if (dev->phydev) {
+> +		ret = phy_init_hw(dev->phydev);
+> +		if (ret)
+> +			goto err_reset;
+> +		ret = phy_resume(dev->phydev);
+> +		if (ret)
+> +			goto err_reset;
+> +	}
 > +
-> +	return 0;
-> +}
+> +	if (!netif_running(dev)) {
+> +		/* PHY reinitialization may have enabled the MAC for MDIO. */
+> +		au1000_reset_mac(dev);
+> +		netif_device_attach(dev);
+> +		goto out;
+> +	}
 
 [Severity: Low]
-The delay in lan83c183_resume() only runs if the smsc driver is already
-bound when the au1000 MAC attaches the PHY. Does anything in Kconfig make
-sure of that?
+The changelog explains the mechanism in detail, but it still doesn't
+say how these problems were found or which of them were seen on real
+hardware.
 
-MIPS_AU1X00_ENET in drivers/net/ethernet/amd/Kconfig has no reference to
-SMSC_PHY:
+On v4 you replied that the open/close/open hang on MTX-1 was hit
+during hardware testing, and that the other issues were found by code
+inspection. Jakub asked for that to be recorded in the changelog when
+the series was reposted:
 
-config MIPS_AU1X00_ENET
-	tristate "MIPS AU1000 Ethernet support"
-	depends on MIPS_ALCHEMY
-	select PHYLIB
-	select CRC32
+https://lore.kernel.org/r/20261121103844.2c27eba4@kernel.org
 
-The PHY is attached at platform probe time through
-au1000_probe()->au1000_mii_probe()->phy_connect(). If smsc.ko is not loaded
-by then, phy_attach_direct() falls back to genphy without any warning:
+This patch now bundles several separate changes:
 
-drivers/net/phy/phy_device.c:phy_attach_direct() {
-    ...
-	if (!d->driver) {
-		if (phydev->is_c45)
-			d->driver = &genphy_c45_driver.mdiodrv.driver;
-		else
-			d->driver = &genphy_driver.mdiodrv.driver;
-    ...
+  - the link-down MAC stop in au1000_adjust_link()
+  - the phy_init_hw()/phy_resume() ordering before au1000_init() in
+    au1000_open()
+  - the new au1000_suspend()/au1000_resume() PM ops
+  - setting mac_managed_pm on every PHY on the bus for the address 31
+    alias
+  - the failed-resume recovery through au1000_close()
+
+>From your v4 reply, only the reopen hang appears to have been
+reproduced. A reader of the v5 log can't tell that.
+
+Could you add a short paragraph that says which changes fix the
+reproduced MTX-1 reopen hang and which ones come from inspection or
+review? Please also say whether the system sleep paths and the alias
+handling were exercised on MTX-1 at all. That would make it much
+easier to judge the Fixes: tag and the risk of backporting this to
+stable.
+
+[Severity: Medium]
+Does this power up the PHY of a down interface again after every
+system resume?
+
+Here is the sequence. First ifup, then ifdown. au1000_close() calls
+phy_stop(), and phylib suspends the PHY: genphy_suspend() sets
+BMCR_PDOWN and phydev->suspended becomes 1. On system suspend,
+au1000_suspend() takes the non-running branch. phy_suspend() returns
+early there because the PHY is already suspended.
+
+On resume, phy_init_hw() and phy_resume() run before netif_running()
+is checked. On MTX-1 this reaches lan83c183_resume():
+
+drivers/net/phy/smsc.c:lan83c183_resume() {
+	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+	...
+	if (ret)
+		msleep(500);
 }
 
-genphy_resume() returns as soon as BMCR_PDOWN is cleared. Loading smsc.ko
-later does not rebind the PHY, so the reopen hang can still happen. One way
-to hit this is MIPS_AU1X00_ENET=y with SMSC_PHY=m and no initramfs that
-loads smsc.ko first.
+The !netif_running() branch then only resets the MAC and returns. The
+PHY stays powered, autonegotiates and shows link to the partner while
+the host interface is administratively down. phydev->state stays
+PHY_HALTED with suspended cleared until the next ifup/ifdown or system
+suspend. On MTX-1, each down interface also adds 500 ms to system
+resume.
 
-The in-tree defconfigs do not match the setup used for validation:
+Before this patch, phylib's MDIO bus PM handled the PHY.
+mdio_bus_phy_may_suspend() returns !phydev->suspended, which is false
+for a PHY that phy_stop() has already powered down. So
+mdio_bus_phy_resume() took the no_resume path and the close-time
+power-down survived sleep. That looks like the behaviour introduced by
+be9dad1f9f26, the commit this patch names in its Fixes: tag.
 
-- arch/mips/configs/gpr_defconfig sets CONFIG_MIPS_AU1X00_ENET=y and
-  CONFIG_SMSC_PHY=m. I have not checked whether the GPR board uses this
-  PHY.
-- arch/mips/configs/mtx1_defconfig sets CONFIG_SMSC_PHY=m and does not
-  enable MIPS_AU1X00_ENET at all.
+The commit message says:
 
-The commit message does document the CONFIG_SMSC_PHY=y requirement. Could
-the configuration enforce it as well? Possible options:
+    Reinitialize and resume the attached PHY even when the interface is
+    down across sleep, then reset the MAC again to gate the clock enabled
+    by MDIO.
 
-- add "imply SMSC_PHY" to MIPS_AU1X00_ENET
-- add "select SMSC_PHY if MIPS_MTX1" to MIPS_AU1X00_ENET
-- update mtx1_defconfig to build both the MAC and SMSC_PHY in
+It doesn't give a reason. au1000_open() now calls phy_init_hw() and
+phy_resume() itself, so is the resume needed here at all? It also
+seems to conflict with au1000_suspend(), which treats a non-running
+interface as one whose PHY should be suspended.
 
->  static struct phy_driver smsc_phy_driver[] = {
->  {
-> +	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
-> +	.phy_id		= 0x0016f840,
-> +	.phy_id_mask	= 0xfffffff0,
-> +	.name		= "SMSC LAN83C183",
+Could the !netif_running() branch call phy_suspend() after the PHY is
+reinitialized and before au1000_reset_mac()?
 
-[Severity: Low]
-This isn't a bug, but since this ID also matches the LSI L80227, should
-the driver name and the SMSC_PHY help text mention it?
+Two error paths appear to leave a similar gap. In au1000_open(), a
+phy_init_hw() or phy_resume() failure only resets the MAC, even if
+phy_init_hw() has already powered the PHY up:
 
-As written, an L80227 shows up as "SMSC LAN83C183" in phylib attach
-messages and in sysfs.
+err_reset:
+	au1000_reset_mac(dev);
+	free_irq(dev->irq, dev);
+	return retval;
 
-The help text in drivers/net/phy/Kconfig, under the "SMSC PHYs" prompt,
-now reads:
+In au1000_close(), after a failed system resume the state is already
+PHY_HALTED, so phy_stop() is skipped:
 
-	  Currently supports the LAN83C183, LAN83C185, LAN8187 and LAN8700 PHYs
+	if (dev->phydev && dev->phydev->state != PHY_HALTED)
+		phy_stop(dev->phydev);
 
-So nothing tells someone with an L80227 board that SMSC_PHY now binds
-their PHY and adds the 500 ms power-down recovery delay.
-
-> +
-> +	.get_features	= genphy_read_abilities,
-> +	.suspend	= genphy_suspend,
-> +	.resume		= lan83c183_resume,
-> +	.set_loopback	= genphy_loopback,
-> +}, {
-
-[ ... ]
+phy_init_hw() may have reset and powered up the PHY on that failed
+resume path. In both cases nothing puts the PHY back into power-down.
+Should these paths also call phy_suspend()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202224957.3043478-1-f.fainelli%40gmail.com
