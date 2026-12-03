@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327386;
-	b=qMUT5/ownT4YDjjn1qMaozqWDJsphcTvRhqLzSbiYHFQtoHggkKlejmsTUKfGDn+GWyR
-	 9vdZTQoAev/nttWaReS1wxpUCIMjncdW6Y6U9FVfijNLuiwNMA3Qatr8iPVvPTErKPs1n
-	 k2sD1Sm3VX0gbqr2Ba2+6eyFq0Ceefb/D9EzQ8wbAdB+m4vfPAJekMgUrhEIZlGo4pKBW
-	 xWpwctnoKCbbZOrnmPpj3o58wkskJUMeVtihBMW/IBVGe6yj+a0lkiMsDRG35bZFzcPje
-	 B7fFB+ohUrdB5+Y+q6saBtWItPVX5fRDM4oz6FXNy0/3VrvHWCxLXA0QyYkL2+y6fhA==
+	t=1796327424;
+	b=nWbbj6gMLs8Z1CT+gL0Di1mVRZcDjHNsHuuAVpk6UO3EZHavj/RVJ6GdqE7NMKYAP+TL
+	 qKkZb5zqn0G+okkpP0a9J/Z6lXXJkWgJ/akXeAZgzKB9gObZvHTPgs2ddPFyY73K8jCmW
+	 f+M4oQnYLbocS3rekYyE4P15EYPG+FlnACwqirqal5gaA2VA9KbGS+sIdhp16tHmf8Dhk
+	 KbU8IUDStDZaXE++0SMDA1OuiWswTHQJErOcnpwjSNI8QdZrUpcGoRpsDTzKM5zZ484cf
+	 RwSUXSLSXMbi4W+WNlZ5KSaKtKjtNViVTRhzdAmcszAJrszCOCG4ifyBx/aJdxb3Ysw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327386;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ptl7P2Oy/w1LAGMMruTjQQXjL1mLT+HNxd+JzDgOn60=;
-	b=UiycqMfE77Bp75IV/kkxODlNvvxWzOggGae7zRjfwr96Lwbghj3qiohox2TvhnDy0/vg
-	 VXHudaeLpM209R3n0j7X7l4awTAthlDuXAUI77ywA0A7EjS6jvHzlSBppRuejBq1IVJS1
-	 Ow12r5zQ4MbiQmjJAnShCzO7z5/huyk76aCFBDz8vh6/iVnoGky9SQ+uPuJIgSGtHlhCo
-	 QDEDJ1+nYYg6n1om4kqmdiQKmiVieJ/eaqCBV45brDcgH0aa04OKHJUBl0mg+US3LO776
-	 M5VElUGUHBK/6GeUjvj2lFKJFIocltf+vF5jXh363bjRp4mv4JWFgKhynYPk70oegEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327424;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=SOc/V947bqgPfUt+7TNkBZnano1Ny2EIvdcRrWgekSI=;
+	b=0fugPwBeuDmUeuk0JphPAfWfVzp1ja4XEnEKlHcZSHnn4BDzUBwIWBmDw79TXlVNR+sL
+	 6qeYTlSWIAMJZKdi0jDa3qxRDAj1PH61FxO/nFaFJNlCmiTntnYZOP/rj20KJZhHwZi83
+	 ARf5TK/9TsN+LSWQoUP05jlZD7QUJlb3Nomb3dBNe1QDp4QbGVcMblKjo/kOSZHZjRieO
+	 LWBcr7d1MQu63IPh9hE5idBaqLPXhoOJLjTR87yZZPmmWz0IDMJRWOrujEL8umHqlQHzj
+	 W7LweEI8ZFjDJ6z9dnZipRF0WehMjuwnX5JcnRu4Vnz7MLIg8Yla7N+Iy3dvybGev3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=RRjR9LOM;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=S0uQuo2y;
-	arc=none smtp.remote-ip=125.209.209.16
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A2E606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A2E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=RRjR9LOM;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=S0uQuo2y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796327384;
-	bh=bO0iFRmmeRw10V9upypsRVylmqyD2tycTVXSoRHrPLo=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=RRjR9LOMFCN8uA+AEvlSYBo5HXrg/cAx6gHGezJNArLqrF3VKucTt5u9Ykls1Y/oR
-	 +vgUNsZ7v1Q49QDwMZ1PboX1pOw1IThk0SUjxZsZlz8mLAxcsgc2ZAU+0f/86GxZM0
-	 cneGSXN+luC8I7Y2vfAOCVk3+WtxnIIV00GARmzfHBkurTOFyUVXxhe0YizmQokC65
-	 kxbpDgM1goYAaz8c6ZnvZd/8XUeXAmLNv60QDpElfm8nFbRzAjr7zxxZR1mr7wIPok
-	 nGjWLtrsdRBIEZA+lOXjvaaPOlMg3MJN1SbzcstK2YOZvo9UeO0UqDEi7lidmSVpIq
-	 N0cgS9W3vlCrA==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id kpmr4jmBTbGb85n3eJDBww
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 19:49:44 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796327384; bh=bO0iFRmmeRw10V9upypsRVylmqyD2tycTVXSoRHrPLo=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=S0uQuo2yARwQRzblCw288kElDjmIN9WG2DR6WvxvXnc48zO4ErYWh8WBEJvNC8tfh
-	 GVek56dybjBt0/VnfUVlEVDPEwRHFEU0mAn6Ad5cpFLgyamHcUk99Vu+YaPm/cO74u
-	 3SViOQl3vvjXKWPftG7MExWF5OpBhTKmQuIl8akpV7iuCP7e+tvx8jiyMpI7wXwZpF
-	 ISQwOvqOoh84n8VQlY2E30j3Peq56UaQgKQavS8LiGWvs05DOzbAo8KKdAlv61oiwe
-	 IxfLY5AqaLnX0UwpAIs6/tnNxH0vaMiyED9OUeEPDGawmuFtKeGsdxcux/RiTdcMzK
-	 ROlx/Wol6mZ6A==
-X-Session-ID: Hj1MpFkDRm6Oe2WcMFeW-w
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: V9KlKoMlFqJZ+HmqaAvd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id Hj1MpFkDRm6Oe2WcMFeW-w
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 19:49:43 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v2] tracing: compare named histogram expressions recursively
-Date: Fri,  4 Dec 2026 04:49:43 +0900
-Message-ID: <179632407670.3855722.5777623149223641405@skku.edu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A00606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A00606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71aefbef495so129402eaf.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:50:23 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796327423; x=1796932223;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SOc/V947bqgPfUt+7TNkBZnano1Ny2EIvdcRrWgekSI=;
+        b=s7pz90r1LvqrepObg4XF+xCb8HqBFz5t8sshaU6hdQA+7Nt+HTZ6sTFyOCjQg+DGGq
+         NQQsB//Vi4+FaM0wzhuqRF02VJ980pkT/Q6usqQjwC04Z7OswbZV3bTmYNlH6prVnfYT
+         MZ7MbZarCzgevgydq8RzScp78pi2Ra/MTW3d1eassm3jOrGUJGKMkpICWDFVl8H92mJ0
+         Fgbp2gtGhqAJvzFApTVKapDszKz1VsCFtisn2caWfjXFLN55rvLNU95FugxmZ8E9PWIE
+         mofuQlaO+ih2hD7MyCogffWL36svz0mUb1Pkml408eBxfTKKo3zEp/2LL86Y415MB5zH
+         qM3w==
+X-Forwarded-Encrypted: i=1; AL+hErEsIfc75CDdcyI8IGzDZLHBm0dhuJ6aQv75YXJcWmz/LVMpGOaYBtprE+yt68SdDgKib7e5tlyetkLMsi4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xBfv81WCGobdp/YmFuz6ngwIlw7iCWTjSFgvAskfq8BVmmQh+
+	PTpEFdrN6zCPiAO73NMLR9CXvs4tGMh85YnfmxJB0mn37/OkPalwdnYYhxdmO6js5whGWMY85PL
+	YemkNksWWcxEu4aSB1ifzX+PaPZ91AKYAoRN8om0e46q5xzg47R1PDB1DHAw=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,123 +58,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:a781:10b0:703:8835:5fd6 with SMTP id
+ 006d021491bc7-71b391e77d8mr28056498eaf.13.1796327423008; Thu, 03 Dec 2026
+ 11:50:23 -0800 (PST)
+Date: Thu, 03 Dec 2026 11:50:22 -0800
+In-Reply-To: <6a2c4b8f.be3f099c.2836ae.0001.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b11c7fe.af49525d.22c80d.01ba.GAE@google.com>
+Subject: Re: [syzbot] WARNING in update_curr_idle
+From: syzbot <syzbot+e671c2192fed8645642e@syzkaller.appspotmail.com>
+To: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	linux-kernel@vger.kernel.org, mingo@redhat.com, peterz@infradead.org, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Named histogram matching checks only the outer hist_field properties.
-Different expressions with compatible wrapper fields can therefore share
-the first trigger expression tree, which can read beyond records of the
-second event.
+This bug is marked as fixed by commit:
+c095741713d1 sched/fair: Fix newidle vs core-sched
 
-Compare the complete operand trees before sharing named histogram data.
+But I can't find it in the tested trees[1] for more than 90 days.
+Is it a correct commit? Please update it by replying:
 
-Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+#syz fix: exact-commit-title
+
+Until then the bug is still considered open and new crashes with
+the same signature are ignored.
+
+Kernel: Linux
+Dashboard link: https://syzkaller.appspot.com/bug?extid=e671c2192fed8645642e
+
 ---
+[1] I expect the commit to be present in:
 
-Changes in v2:
-- Correct the Fixes trailer to 100719dcef44, which introduced recursive
-  expression operands, as identified by Sashiko.
+1. for-kernelci branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
 
-v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+2. master branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
 
-A reproducer is available on request.
+3. master branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+4. main branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git
 
- kernel/trace/trace_events_hist.c | 65 +++++++++++++++++++++++---------
- 1 file changed, 47 insertions(+), 18 deletions(-)
-
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..63d06f39a5cb 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6474,6 +6474,51 @@ static bool compatible_field(struct ftrace_event_field *field,
- 	return true;
- }
- 
-+static bool compatible_optional_string(const char *str, const char *test_str)
-+{
-+	if (!str || !test_str)
-+		return str == test_str;
-+
-+	return strcmp(str, test_str) == 0;
-+}
-+
-+static bool compatible_hist_field(struct hist_field *field,
-+				  struct hist_field *test_field)
-+{
-+	unsigned int i;
-+
-+	if (field->flags != test_field->flags ||
-+	    field->fn_num != test_field->fn_num ||
-+	    !compatible_field(field->field, test_field->field) ||
-+	    field->offset != test_field->offset ||
-+	    field->size != test_field->size ||
-+	    field->is_signed != test_field->is_signed ||
-+	    field->buckets != test_field->buckets ||
-+	    field->operator != test_field->operator ||
-+	    field->constant != test_field->constant ||
-+	    !compatible_optional_string(field->type, test_field->type) ||
-+	    !compatible_optional_string(field->name, test_field->name) ||
-+	    !compatible_optional_string(field->var.name,
-+					test_field->var.name) ||
-+	    !compatible_optional_string(field->system, test_field->system) ||
-+	    !compatible_optional_string(field->event_name,
-+					test_field->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		if (!field->operands[i] || !test_field->operands[i]) {
-+			if (field->operands[i] != test_field->operands[i])
-+				return false;
-+			continue;
-+		}
-+		if (!compatible_hist_field(field->operands[i],
-+					   test_field->operands[i]))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6481,7 +6526,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
- 
- 	if (named_data && (named_data != data_test) &&
-@@ -6506,23 +6550,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- 	}
- 
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i]))
- 			return false;
- 	}
- 
--- 
-2.43.0
-
+The full list of 11 trees can be found at
+https://syzkaller.appspot.com/upstream/repos
