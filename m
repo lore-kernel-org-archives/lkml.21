@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324812;
-	b=UPph4oTVCDyf/wVJvHrUxItXqy46FmXKKsnd+NcW2IAxT4wnWCL3kN6R081i6SvpoqMy
-	 oWct2Els4rPvctFIPdS0LdRDZdZIbhF0CvU3B/w17RhK0KzdzC9Vvs5qVXTqCa3qpRV40
-	 7+Osut9NlNSlQpB2oYCScKm1Uy9nI8+PeGcUhRkN9NudZoJgTp69XxkhJatKG9RIBFDXu
-	 cNu67qi2FYkaxv9IqbwEKnsWWRAHmdbqcom2Gz4tWBy5mJj6FBt741jRT0nNFhA7kFOIY
-	 JYgJyjKNVWViDRWfPkZfQBMcmdlYg1PtDsu1MYHTxuSsPzSSNBnRPaZH6ydN4V0oTPA==
+	t=1796324935;
+	b=tM3iIHb1id9saGJAibWTsVuOlM5236ErT1+XTiY8d+C8+/j9rBQtBrsjwDe9Hoa0lplx
+	 K1STgZEYCe96nwE4iMqTVZCd24wchDAVBKeaHhbui1mqSOJ1bMaU5bpnlvceuL05wEBeR
+	 KyinTUIAp3C2F6eR/JDYGQixrggYWNYdK8aFdOVnZmgf2mGQiJJ1g/7GZYU0XPjWQzWTA
+	 zOTsiPK8wgaK0T61C4ATw4qKX2QHWsu4axoNxVyDbApAlOjNz828fQCMzx8KINKP+V+wW
+	 1+WONp4RHuQvGe1o9h5ugXg+n54fv9HwotopoRJ0HCPZ/PKjLQkWcuckauUyORjISrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324812;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/o1wHAQ1SZAVcOFdlUQ3RrWyVzYJkMYF6SIWm3tQEaQ=;
-	b=xF/jCP2WwcG6OZHSGYiyFXDW/Tfp48CNhNUn5Q8CdRnwmkWZaEITLoy3Fj9TA8C442Lk
-	 2yYl/OyzngJRkkxF0qMCztp9yIuP+39ggkMQOu/qTuAVhVNeKV5n63IIzpqocbXlygtE7
-	 s8bnhrSRkW4DH3sH61CvcD8yLjllgEfjs9XNFviprpq6bRX3aLDLzKKBr44rq3YQrQGkZ
-	 TcEu5ITA5y+A0/B/RsYZtkgcDYcqzJTlNVlZY8Bb6JzcgzMnA9biRuGrWcXCMKG2PhFMn
-	 W0UfTsKD6B8Umnz3pEZUJj59f/Lf04Xc06AjLPu2FftP+zu38PQ5YaNPYuabfdbqRQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324935;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xR9X3qIiYwZYVgUL5Vkv7wJylzX2QWSwA4+uDRAQ3h8=;
+	b=BWUvWTk/4MHJgita4u0FkLBDj9Q8dhMpb8vb+1l2jViSsXpf49bAnGQzKN32mEniw+rR
+	 fKvewTKFiXVLnt+YP6vL/aG0MIUGP8QfRcWR/xyPazWAYCYdftFxoD7bbtOTWDZcLDJ7p
+	 qzAMzLgkAnF2N00QVj+Vesgenho5J5uSPPZePDB29Rw0x2W8OFYE3LIahb/hvmVdkhZdv
+	 Kyrf0OBNTVqin68FaZ0Zgs2Dgg0jKosVstjHNundhg24WyAD0Hp7SWGRwVfce6XbChn/M
+	 ZrfI+nAbKPN7H5Ghtb6iDYHj7u3CmSF+mjwcuxQRLyJJbJjlr6hDVvgAEScCJuft3Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrmdgCtp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=nura.eco;
+	spf=pass smtp.mailfrom=nura.eco;
+	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=et7ewzYU;
+	arc=none smtp.remote-ip=91.218.175.216
+Received: from mta0.migadu.com (out-216.mta0.migadu.com [91.218.175.216])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9C8606A330;
-	Thu,  3 Dec 2026 19:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5331606A6B1
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5331606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrmdgCtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7E511F000CE;
-	Thu,  3 Dec 2026 19:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324812;
-	bh=/o1wHAQ1SZAVcOFdlUQ3RrWyVzYJkMYF6SIWm3tQEaQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FrmdgCtpQSZi/TNb0GJ9S6pBdr5TsxWiyjMMSVk/j9xp+AyrBQ1IGmQj6TlrYZEts
-	 IjgwuKuOujugqH1BB/mYHZ1OKLOsLx5mb2QTIDHbNDByp/qeNA3fBojsYcKB4XBMk3
-	 Uv/5Ef+46i3POqiEdjN7WHCe9Axu+265vhkmbHGkFK8cXbHh52Ty4YDcVVuYIWG7Jj
-	 mQjAbgPyebV28b7hABAs/J2ciSK1Cwpqnvel4ZHR75kb25F7Qdgu2HiakqDEVorqcW
-	 TrDbgnuGbBU29hjgmwGm0RylVTjrequ5PBfw+AAZSowxgnbXqSo5JhOIZ+WPRtVQo6
-	 GX5r16i3wzH9w==
-Date: Thu, 3 Dec 2026 19:06:50 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Kan Liang <kan.liang@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
-	Jim Mattson <jmattson@google.com>, Zide Chen <zide.chen@intel.com>, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
- lazily on slowpath VM-Exits
-Message-ID: <axG7vJnIkmtUWlDv@google.com>
-References: <20261124002303.1785363-1-yosry@kernel.org>
- <20261124002303.1785363-23-yosry@kernel.org>
- <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
- <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
- <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=et7ewzYU
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Hfj3tcx99gJ/0udvILUCZhx62sSM2d1Ex8KEUs9Ir5w=;
+ c=simple/simple; d=nura.eco;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796324932; v=1; x=1796929732;
+ b=et7ewzYU4nqGwWrR7jaxgh7ptWVR1ji8B8qvHTLqfyBlQlhJKHNVt+HArc7F//3FpkspnLzl
+ ZDsdEctdt7w66FImlZcSVxts+blXEWZng/vao+/Z9UsFlUgfSiJzkF1hm3kVc+1nF4jsRv5EvoJ
+ FiTHTf64brcimgV7vq6Xxd15CAIyMZvPTxGFKFt+ZRitdsW6kxQwft5fBArp0B1b/cAWdLnkpLE
+ 8c1qRuLJnmUKM8ywEJoi5ptnkQfL+SpwPb3hglzsZlKigCGpgRMA6v3L8D1ody8VLBlHnBx78Ea
+ 2/WxGGy9Y569krrO/YPdPD8BCIiXMpLgcyJv/eDqOWHww==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fe75eafff5b9c17a;
+	Thu, 03 Dec 2026 19:08:52 +0000
+X-Mizu-Trace-ID: fe75eafff5b9c17a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <17452920-b9d5-42f2-bf92-6f4c0b9ad147@nura.eco>
+Date: Thu, 3 Dec 2026 12:08:47 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,98 +60,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
+To: Lee Jones <lee@kernel.org>, sajattack@postmarketos.org
+Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Nikita Travkin <nikitos.tr@gmail.com>,
+ Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Nikita Travkin <nikita@trvn.ru>,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
+ ~postmarketos/upstreaming@lists.sr.ht
+References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
+ <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+ <179622740097.84330.8400831410006108725@kernel.org>
+Content-Language: en-US
+From: Paul Sajna <sajattack@nura.eco>
+In-Reply-To: <179622740097.84330.8400831410006108725@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 09:44:21AM +0800, Mi, Dapeng wrote:
-> 
-> On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
-> > On Wed, Dec 2, 2026 at 1:32 AM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
-> >>
-> >> On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
-> >>> Instead of putting the guest's mediated PMU context on every slowpath
-> >>> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
-> >>> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
-> >>> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
-> >>> context loaded while handling slowpath VM-Exits, and put it when the
-> >>> vCPU is put (including when the vCPU task is scheduled out), or when
-> >>> perf reclaims the mediated PMU before accessing it for the host.
-> >>>
-> >>> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
-> >>> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
-> >>> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
-> >>> and Intel Granite Rapids, with a mediated PMU before (eager) and after
-> >>> (lazy) this change, and without a vPMU.  The rows are without perf
-> >>> events (idle), and with perf events in the guest, in the host, or both:
-> >>>
-> >>>                           Turin                   Granite Rapids
-> >>>                  eager     lazy   no vPMU     eager     lazy   no vPMU
-> >>>   CPUID/s:
-> >>>     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
-> >>>     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
-> >>>     host perf   342.1K   352.5K        -     418.4K   411.4K        -
-> >>>     both        339.9K   338.4K        -     403.4K   396.2K        -
-> >>>   TCP_RR/s:
-> >>>     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
-> >>>     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
-> >>>     host perf    39.5K    40.1K        -      11.8K    12.0K        -
-> >>>     both         39.7K    40.0K        -      11.8K    12.0K        -
-> >> The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
-> >> the lazy PMU context switch would contribute more improvement if v6 is
-> >> supported.
-> > Thank you!
-> >
-> >> BTW, is there some performance data for some typical user workloads besides
-> >> these micro benchmarks? Thanks.
-> > Did you have something specific in mind? I used netperf and CPUID
-> > benchmark mostly because I know they generate a lot of VM-Exits, but I
-> > am happy to (try to) run other workloads as well.
-> 
-> We usually run some CPU intensive benchmarks, like Geekbench, or heavier
-> SPEC CPU (which are closer to the real CPU workloads) , to measure the CPU
-> performance. According what I know, most of workloads won't generate so
-> much VM-EXITs as these micro-benchmarks do, so the improvement may not be
-> so significant on real workloads.
+On 12/2/26 9:50 AM, Lee Jones wrote:
 
-I tried running Geekbench and a SPEC CPU subset, they both don't show a
-material difference, which is expected because they are CPU-bound and do
-not generate a lot of (slowpath) VM-Exits. In my runs, the rate of
-slowpath VM-Exits was <1.5K/s/vCPU.
+> Why move regulator_bulk_disable() after aw2013_probe_dt()?  If a default
+> LED trigger activates during devm_led_classdev_register_ext() inside
+> aw2013_probe_dt(), aw2013_chip_enable() will enable the regulators a
+> second time and then disabling them here will leave the regulator
+> enable count out of sync with 'chip->enabled' or cut power to an active
+> LED when the last reference is dropped.
 
-I also ran some DB workloads, which should generate more VM-Exits. In my
-setup (or rather, the LLM's :P), two 16-vCPU VMs use virtio-net and act
-as a server and a client. I ran Postgres pgbench and Redis memtier. The
-slowpath VM-Exit rate was between 3K/s/vCPU and 17K/s/vCPU.
+I needed the regulators to be active during the probe call for the 
+register write to set the max current.
 
-The configurations are as follows:
-- pgbench read-only (-S -c 16 -j 8, scale 10)
-- memtier_benchmark (1:10 SET:GET, --pipeline=1, -t 4 -c 4)
-
-I got the following results (median of 5 x 15s runs, higher is better):
-
-		       Turin                          Granite Rapids
-    	        eager   lazy    diff  no vPMU   eager   lazy    diff   no vPMU
-pgbench -S (TPS):
-  idle          204.5K 213.7K  +4.5%   211.0K   133.8K 152.9K  +14.3%   153.0K
-  guest perf    203.2K 218.1K  +7.3%        -   136.4K 143.2K   +5.0%        -
-  host perf     197.6K 199.9K  +1.1%        -   130.6K 127.6K   -2.4%        -
-  both          195.9K 199.1K  +1.7%        -   126.5K 128.1K   +1.3%        -
-Redis (ops/s):
-  idle          205.1K 213.2K  +4.0%   215.2K   119.0K 161.6K +35.8%*   129.0K
-  guest perf    199.9K 212.0K  +6.0%        -   128.8K 143.5K +11.4%*        -
-  host perf     185.0K 209.3K +13.2%        -   129.6K 127.4K   -1.7%        -
-  both          192.0K 198.9K  +3.6%        -   137.5K 135.8K   -1.2%        -
-
-(* Granite Rapids Redis runs were bimodal between ~120K and ~163K ops/s;
-    mean throughput still improved by +8.6% idle and +8.8% guest perf.)
-
-For these workloads the current eager mediated vPMU switching shows a
-more significant regression, which is almost fully mitigated by dynamic
-switching (as long as host perf is not active).
-
-Of course, the exact benefit depends on the VM configuration (e.g.
-emulated/paravirtualized I/O vs. device passthrough) and exit rate, and
-as you noted, it will grow further with more PMU MSRs in future
-architectures.
