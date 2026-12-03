@@ -1,45 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312004;
-	b=5DMkpkLjzMkJ0g+4KUFbUeziS5zMvTLVtSWsomLiqu/D8EJXqRMlDCY62LE4XUVV3fn9
-	 2xLTFeKGxUTTEGFSlsD/KgiVXFEVRadIlMhFz/BC7ObS1kM5I9x99P0L9XiMZiSiTnC8f
-	 8v10ZCa9v9G6fcUICgdFlZV6XFORgfehYegq8g8vNQBnEhCCm3NZIGEwKHQ+3RFGkRlfE
-	 GWEoD3yUlFpUVVGEeTso70cdi4DiJ3bXQ91ovd5ZsDuHdJj3OzIMeFDQyfszCqKM5zcbz
-	 cp/7rJ1SJ4FE4Dxs3nPgFSI1wMQKvnwQ1mBEzT6++K9XHfzAHbwTJORHB2Y9jk7f7jw==
+	t=1796312063;
+	b=0SA1rINXq/HNVEZrIVvjH8R4CdLRL1OLRAgoOxl/QJXQVjYbw0ZRLr3fEB6Yp5AW+Vlf
+	 N3F9anUz+Dp3oNyxYs8CWrpbZ9P57WXBlVRB0qqR/1Umj3QPpV9T9UJ5gOAKpkYkT867l
+	 dK4Pil/L63eww2Jsx1gWXXGr2Sb0zfP/jwT2IUx9n5cGcZHCaoq9YgVLeZwR21Kyd1fPL
+	 zJqWdTbKXrddOCdAnWGFJUcq/u7MgudsMrKqs2VJ58tL/Y5tDnUrC/Xg6rChfKX33Jy0W
+	 ZFnqYup9PZfZHCixphVIrjfWzX1lcCB/OBGysdeq8wXZhIb8nCTUlSDKiTA3Gs6JYIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312004;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=D6r5YMA2xVYuLqdkmQG0NzPLpSa51k5KoPjWs+QFauI=;
-	b=Cj3MJatJusA58qSujPRFBmqwHgs/G9wKFnwbQuwheLeaOtOPlqWixeEhRj9ic9mYStV3
-	 0wB/iWJs0fSJJkV3cZmB3YcijAEXYdxMEsnzrJG66Q/CowGrS47BnecvL0NCXWnSPX+QY
-	 vpilJWdT7V9dJgcfhT2SfFKXrAYYYF/4tRD52pfptf3mcVfiXxyUT4rzOBpSCQQMAYzY/
-	 agfdaEKGvCKvFBCAaLEp9G/sv/B3JbFXccT+PIWQziyZ+o27yAS5MnsfExp5bl3g1C8I/
-	 x3oHWVD6N4xJmKCvZ98BaeNwXAcqWNs03vsl9ppRkQ+OEHtTtO4FOQwG7OiZ1i+a71g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312063;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=IItL3ojw3mOkM91gSPCUbV426xoBFVlBFiVDiaqxze8=;
+	b=Ol9UqZ/DFxwkKzrP5j68pIc6XVkZx5zGJLRdjwblW7NHP37yjG9sRh5sgLUQ3qlp0hGf
+	 JA+JTeyE5O+9mKoc7VEuvvzewJNljSx/92jZf/cIZ+tL9Ypggu2DGWnnjktAQ4FuIqp2X
+	 Hbu5FXoY45H9ZS9Wodle/v16g4z/dKHC0lkvecf5UPw6bhyBORILeQIBXzIP1evG8hhZ+
+	 Sw6KWeIPNmMhkrNypWOXe4gM4vicHKRI+h+ok4MCWzOefSyRVA/UI+MXvqa2cnpOpntzZ
+	 DvWrrKbpTVS/kNtN86IE+qxMf5Ski2wxJzMHADDEOJEo0+1jbWZsqjWjKZngOGfckww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doh5nHQe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41697606A322;
-	Thu,  3 Dec 2026 15:33:24 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="NQuO/qKg";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 678E5606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678E5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doh5nHQe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A01D1F00896;
-	Thu,  3 Dec 2026 15:33:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312004;
-	bh=D6r5YMA2xVYuLqdkmQG0NzPLpSa51k5KoPjWs+QFauI=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=doh5nHQewMUX9Z9EQNv8xvhtjqaD4y6PfKy+/4reor86yM5lGGI+8RsPv+NGAd/yl
-	 qRW9LphCWn1m6CDwkdA3c6vLxe3Bov7YyJtwjJJCojrL+XKGUcJh3Oi3u1utWpqZGo
-	 0V6KLoTtKapOALxVDOnTWSw9Lkxzw8fbkOpvzTlMPGWuOMEa8Fist74i5Ul/ojdGPw
-	 YKQ21rJHENa5x15M8eo1JRpXxUflv+PqwOyMi8Vlp6epZr25nUjYGEywX9gzrDoudD
-	 GjloTkxRdiuKIcg3qMyXmDo6yHbvbYcsw5o6AdkXSO2N7HdnGZEX6lDZZMSZuuFvYB
-	 o3hUHhxg2l1hg==
-Content-Type: multipart/mixed; boundary="===============7650688439914283987=="
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NQuO/qKg
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DF759497;
+	Thu,  3 Dec 2026 07:34:19 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 56CDE3F7D8;
+	Thu,  3 Dec 2026 07:34:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796312062; bh=2mZzc05jfwxNL1ngynoI0EmCQ4uKXIOB4HTeIohFiSw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NQuO/qKgK6ZWgQeKVn3F/nCimsNMG8I6xlf6z41R7xvZIm/Pb5SsmC40RFxMZDEoS
+	 HLGS4dBMbuFL5LeXqBseMa9FZt1Qz5RFH7PcZ/VACGnfF6aAnjn/IvEYexnnERLtmT
+	 PPMYU1xadk5huiw8wv0g9+rX2wrO6JntS+7vJzw0=
+Message-ID: <9436e317-4d14-47c0-8fee-4f2cb5721090@arm.com>
+Date: Thu, 3 Dec 2026 15:34:16 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,92 +53,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <291a4a9daafdbd56768a4a64fbb633398875bd7c400072b79eb1ac32f0b2c294@mail.kernel.org>
-In-Reply-To: <20261203150338.2625598-4-cui.tao@linux.dev>
-References: <20261203150338.2625598-4-cui.tao@linux.dev>
-Subject: Re: [PATCH v15 3/4] selftests/bpf: add iocost cost model test
-From: bot+bpf-ci@kernel.org
-To: cui.tao@linux.dev,tj@kernel.org,josef@toxicopanda.com,axboe@kernel.dk,ast@kernel.org,alexei.starovoitov@gmail.com
-Cc: cgroups@vger.kernel.org,linux-block@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,andrii@kernel.org,eddyz87@gmail.com,daniel@iogearbox.net,linux-kselftest@vger.kernel.org,cui.tao@linux.dev,cuitao@kylinos.cn,ameryhung@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu,  3 Dec 2026 15:33:21 +0000 (UTC)
-
---===============7650688439914283987==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/9] drm/panthor: Rename neural accelerator feature
+ macro to NX
+To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
+Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
+ Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-3-karunika.choo@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261124161952.1053586-3-karunika.choo@arm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-> selftests/bpf: add iocost cost model test
+On 24/11/2026 16:19, Karunika Choo wrote:
+> Rename GPU_FEATURES_NEURAL_ENGINE to GPU_FEATURES_NX.
+> Update the panthor_hw helper to use the new name.
 
-TL;DR: In iocost_model.c, iocost_test_env() may leave test_progs' cwd
-unreachable after unshare(), if fchdir() runs on success, possibly breaking
-later tests like test_sleepable_tracepoints, which expects getcwd() to start
-with '/'.
+NIT: It would be good to explain why, i.e. that Arm now refers to this
+block as a "Neural Accelerator" (abbreviated to NX) rather than a neural
+engine. So we're updating to match the newer specs.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/iocost_model.c b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
-> new file mode 100644
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 
-[ ... ]
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-> +static bool iocost_test_env(void)
-> +{
-> +	static bool ready;
-> +	struct statfs sf;
-> +	int orig_ns = -1, orig_cwd = -1, supported;
-> +	bool ok = false;
+> ---
+> v4:
+> - Collect R-bs from Liviu and Boris
+> 
+>  drivers/gpu/drm/panthor/panthor_gpu_regs.h | 2 +-
+>  drivers/gpu/drm/panthor/panthor_hw.h       | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_gpu_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+> index 5340966caef37..c7581b6d4c5be 100644
+> --- a/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+> +++ b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+> @@ -67,7 +67,7 @@
+>  
+>  #define GPU_FEATURES					0x60
+>  #define   GPU_FEATURES_RAY_INTERSECTION			BIT(2)
+> -#define   GPU_FEATURES_NEURAL_ENGINE			BIT(4)
+> +#define   GPU_FEATURES_NX				BIT(4)
+>  #define   GPU_FEATURES_RAY_TRAVERSAL			BIT(5)
+>  
+>  #define GPU_TIMESTAMP_OFFSET				0x88
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
+> index eeca936f44bae..f770dc40e6216 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.h
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
+> @@ -64,7 +64,7 @@ static inline bool panthor_hw_has_pwr_ctrl(struct panthor_device *ptdev)
+>  static inline bool panthor_hw_has_neural(struct panthor_device *ptdev)
+>  {
+>  	return (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14 &&
+> -		ptdev->gpu_info.gpu_features & GPU_FEATURES_NEURAL_ENGINE);
+> +		ptdev->gpu_info.gpu_features & GPU_FEATURES_NX);
+>  }
+>  
+>  #endif /* __PANTHOR_HW_H__ */
 
-[ ... ]
-
-> +	if (!ready) {
-> +		orig_cwd = open(".", O_RDONLY | O_DIRECTORY);
-> +		orig_ns = open("/proc/self/ns/mnt", O_RDONLY);
-> +		if (unshare(CLONE_NEWNS) ||
-
-[ ... ]
-
-> +out:
-> +	if (!ok)
-> +		ready = false;
-> +	if (orig_ns >= 0) {
-> +		if (!ok)
-> +			setns(orig_ns, CLONE_NEWNS);
-> +		close(orig_ns);
-> +	}
-> +	if (orig_cwd >= 0)
-> +		fchdir(orig_cwd);
-> +	close(orig_cwd);
-> +	return ok;
-> +}
-
-On the success path the process stays in the new private mount namespace,
-since setns(orig_ns) only runs when !ok.  Yet fchdir(orig_cwd) runs
-unconditionally, pointing the cwd back at the vfsmount of the old
-namespace.
-
-Can this leave the cwd unreachable from the root for the rest of the
-test_progs process?  If the old namespace was created by an earlier
-test's setup_cgroup_environment() and nothing else uses it, it is freed
-and the cwd mount is detached.  Later unshare() calls would not move the
-cwd either, because copy_mnt_ns() only moves a pwd that lies in the
-namespace being copied.
-
-getcwd() would then return "(unreachable)/..." and realpath() on relative
-paths would fail with ENOENT.  For example, in a non-parallel ./test_progs
-run, test_sleepable_tracepoints runs after the iocost tests and its
-sys_exit subtest checks:
-
-    ASSERT_EQ(skel->bss->copied_byte, '/', "copied_byte");
-
-That first byte of the getcwd() buffer would be '(' instead.
-
-Would it work to call fchdir(orig_cwd) only on the !ok path, right after
-setns(orig_ns, CLONE_NEWNS), and to close orig_cwd only when it is >= 0?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47135984243
---===============7650688439914283987==--
