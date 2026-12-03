@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796305191;
-	b=J7gUB5gNlgw4akrjfEwGoEgbnDRB2Ih+40JBGLPffT25ezafA6081ZhNbmakaVT/9Oa0
-	 vWKs86L2+XWgpiHyHNpcLfbvo5CHrSYmsJO2PfU7Vix1Az3zSAgL5buWytLRp//D/yEkF
-	 AFVlimQm8FIbTMt3P/Qv8tv/QgWHttd5l/nhWlIDnnJRUiwlhYTs6Ziu4C7g9rFadETcy
-	 YoK4T3nEcG51cBZLSh3QypXRUbPA5NmPCQ8BWYA/hzpTxZrXFLdFn9SBPmDUBRG4QyJv2
-	 qLwSvBBmo3sSn7YsQ37GEWDRElwagEQpkU4ZUzFRJETq2LuZJ7z+4XWVeZkern+SQew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305191;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vPdKgMiqhyRvnbyyhwdwveaGbMKS0h3hMM20rfNVjfo=;
-	b=5CK59OjFObwWIjlRTZxl6KUALEsOLCEuhh3Qc/T+Mkxf2PT8ygE36kkVpRiqoxE4L5n7
-	 MZ906io3Nu8QxyA6SkYYrLzFjcnbIJkUezIsP4ZUq+V2+qCH78956ZgL//v/o0kmdkz+R
-	 6VDx2mGIH+C0/BG5DNNuxTJvK3LibQ+Imd9eUtb4P00/2GNFp0og7IkFlllAtBK9vgL2S
-	 bpZY6ltxXz2aOED3rgDTGWaLlR7Ou3PHBtvM9Fu3vojyI9CvskcjhzFyDDSJfyAitr4Rb
-	 VUK0BDzYaY7MF506MX1kYxdYuIkzI3gb8Eq0cL4Kc3dOE5zoZs3vehfHlv3C9Q0Jt2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=flCj0HUb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.64
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013064.outbound.protection.outlook.com [52.101.72.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796305198;
+	b=ad/qcCpjY/bb6B3Pc3gWrpeZ1nltgb8DFeEn2Bj7Cl/jjVXay+GTIJpF2cSLuAaT2ccF
+	 6pAarhYctGgBY9xOf9v7AsqkyRp8O8s+bvsGBKXVL/f7lqge+JBED4sj2xEeW6eDGGC98
+	 aqIrmUSK2WwBC1L9RkmpcxuU3jeusuv4vBqJIcHNv0huXn/NwannDNHjpg6p7ZVfpwDGy
+	 aRtzsf4N6wS+7V7o2Tw0sjZ8O3pxB97UjfyI+bjnBIg5+DppAHk3eMyi/40QJIn9VrVtZ
+	 HXHAMhLJB/EcBL77cMqLcwBleVlAe1npPI4sR0vM2EHthQ7kWdIfLTwUjGVOO0cFF5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305198;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=ZiFbSWX+jc1lhtWCmxilMkileHXDKXYp5wmxDnMEgc8=;
+	b=Po6l5QjexuEW6SishR8safHjGO0B+VRv29P5TshYnKYYf+ukIp+vyHavRsU4MvCfwZJj
+	 rMlDeFJiTPKZMQx3h6EbGQESY1RiI/KZ3qPyAVzs61HXR8IBYIJBQDc1Q+1CMYpo9zcdU
+	 RtDjekUCzC2GRE8LclDkWC3rOuUCY36/lAe6HunqbYafI1Nbi5sc2c2d2dNSaVRAbW2xr
+	 yE9rZ7UrUgjSPD3UqFNYZdhmfP0cjHyZf6lIHW9gpC/ynEFp4BEnYhrcT4AE5E9H/mApm
+	 Cg0yxC6JyuK1V6sKCHW+hCLVb4flY/MFjxrSqdAQMHYyTrjb07Ae+19ejQa89SU161Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A93606A334;
-	Thu,  3 Dec 2026 13:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A93606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=flCj0HUb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lNS/ODxeSXhRl486w+3SIW12Z/1Mwv2WoxzFL1UhJSRKhZ/RgwETnyoTiWJwS/mn4gANjdCh4438Yirq2TKiDljhHK5nRzvcSZUNatZYRMRz6S7tKOAiXQomFQdYVDnaIBjwhVJuauos+17gpuyG1ntc4U1pz6afQyD8mNkAXYyJ4rfi0ntFdFOvrwW+CF/R7thUVg5Ca77xqJLWpVKkI/WnnOJ3E7QUrhimuzuOexfeho5772t6TVipbETWR9FEPYj345mZVnxnC76G38+Ge/fEwnaVVHbwX19UkWhUcd7ocesR59SP58cSVOl48+c4T+GleOkrY3gix7ExYw8Bxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vPdKgMiqhyRvnbyyhwdwveaGbMKS0h3hMM20rfNVjfo=;
- b=oTS18NrGXewQFg8uTFR17ykDpzBmLLo5sW+v8ZNescai+bn6the58p6eP61giVaka1Yrnj+1wP96up2XwlcRuFrcMYmHs4ElC4VdYxfz+J5dImpUFFgJHDJ8FpvdJONKpNwt79n7R59aDr193u4PBfpTCJNXd8PYtrRMmjAGR9+xOYmrNXBlC9xmgTYE99l1lyjD8cl2LmG1URGtr6ctPKS0f4GFvxQJpo9KkLSKrK0JWE+qfz969lVjLxGsNyWWwWlRo3UvMDH+NJd9ceTqn0TsB/MDz+oUKqoRA943O7krq6FhEz5ZBIts5X7abzsRzmS72dk46xiSnF5SfH5/sQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=dimonoff.com smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vPdKgMiqhyRvnbyyhwdwveaGbMKS0h3hMM20rfNVjfo=;
- b=flCj0HUbusy86to3NAR3FOQb6BC0cgZm8t1CTmcVT5MXwpKL5E7fIiqbwayNxwi9hD2J4O5ZIJXpn9UmfJ3wVriQiQkRudi8uOHvSz4JQl5aRsrUGCPa61UPA+q4ANs8HDc/ER3r2PhVIbH/H1Zm8b3X1sEAvvxVxMCDAQTyvXM=
-Received: from AS4P190CA0019.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:5d0::18)
- by AS8PR02MB7030.eurprd02.prod.outlook.com (2603:10a6:20b:2e5::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 13:39:45 +0000
-Received: from DB3PEPF0000885F.eurprd02.prod.outlook.com
- (2603:10a6:20b:5d0:cafe::5e) by AS4P190CA0019.outlook.office365.com
- (2603:10a6:20b:5d0::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 13:39:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DB3PEPF0000885F.mail.protection.outlook.com (10.167.242.10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 13:39:45 +0000
-Received: from pc50632-2232.se.axis.com (10.4.0.13) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 14:39:44 +0100
-From: Rickard Andersson <rickard.andersson@axis.com>
-To: <hvilleneuve@dimonoff.com>, <jic23@kernel.org>, <dlechner@baylibre.com>,
-	<nuno.sa@analog.com>, <andy@kernel.org>, <linux-iio@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-CC: <rickard.andersson@axis.com>, <kernel@axis.com>
-Subject: [PATCH 1/3] iio: adc: ti-ads7924: Allow sleepable GPIO for reset
-Date: Thu, 3 Dec 2026 14:39:20 +0100
-Message-ID: <20261203133922.4047959-1-rickard.andersson@axis.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51786606A33B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51786606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8628955a085so14376285a34.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:39:58 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796305197; x=1796909997;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZiFbSWX+jc1lhtWCmxilMkileHXDKXYp5wmxDnMEgc8=;
+        b=ZqDzNIB73Ztp2KuI0vGr8Abs6a7SCgUtbpEDu3xibvXGG0CImv/aH/LQKkocm/fqmq
+         /3xBWp+fpN75ipHDLT8yvvenn2jIiMOmiohJZ2+QhVji1DQe7isMqJwbbhbakd5W3qmb
+         C5pRYZJ89DbgbWSerqloUPjepDPgrRZ90XA8VYkyk0lchqxnHGVMOyGRufjQ6rMxcUHx
+         Tizyj8qi8vVGuuVPwfy+9xPTWDXPI9148BqtvnrhOa2B6+llMcVFND9CCbndmGhUkZNn
+         yc2cq59FVxSq9OTOKfTiO4vIULc8nfMXXqWP/XghW2N5QBJEJFPGXuHPcSFSAV3Pxs2B
+         VeUw==
+X-Forwarded-Encrypted: i=1; AL+hErGDyagOKU7dYHxyyr9A4vh6GyDWXAhn69ex2omv1zA1oQADigGqjYcWGcPcMFdvNob4LD2bGJsPNt6kKBY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eqSEf9B4g+ZUUi/1yUpbkpkSAfkoGy3wdzGQTkfVJKcQWwJxI
+	Bz4/h3EOM+Wwps0idudO0Px1OnP0EW0mbbDSt6mfz/8LM6aIIKsndmK7wHJPXFOxhzbzaSvAyD3
+	AXdDOtjdE/qPqehfWSkL4qP7vOhIvy2OKMokvoFJ8y+5124dKvLFmrtOxodI=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,69 +58,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: se-mail11w.axis.com (10.20.40.11) To se-mail10w.axis.com
- (10.20.40.10)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF0000885F:EE_|AS8PR02MB7030:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7a6c2f4c-5a35-4c30-2c67-08df5142e48a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|10067099003|56012099006|261102123227099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|11063799006|18002099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	kvbef2F7vWshcTnjaka4oax0pgKPCq0U9vfRFZO7nT4/P7wUe0vtJQIyoardrcNYXDuUDxDr2ZBNZ/OfWE/A4uLSGs+nA4VZobORZzKzixUXeJklC5ahMPNCMi03YIw28Uezh6u7thosK1Bx2DAHWGl8uLqz1J9soCI3VZCvX3ydXWDP76LUx0QKewBaaE7QgNst5/EPl1jkmbW/rjXry9rifWIBpJIWo52/3ht/dyqXM34bfghwjs/MGeODT6QsEju0QJIxS8LqS+TVoQmckHgQ3FK3BsuGf5A+zPvkdTCGhUuh99AeJX8O1BCbHCm6YEkasEKzPaOc6l48eA57XyhAPHqVJW9DYr9nG00YGYzDOw0ic1InQz/emSrO+GZ5VzWk1t28qGEagHJuSq39rTLMVLTUTUMM8SikqsHTXFJ4MBQngdU+Ru/0srjcb6rNLnJ5WgO7M6kktAs+AEEL7iaqDgmFbRMd3pjl2ma1sl2bQeICTEJLffrZj/1nQSWFABAdirEcIYOV4LLcQl2IhUC+YaZyILgdO4/ITHOaqJ/OWFzVQyYGReWA2UCXbmECWW7+iHdP5gjo0YAhhaisFKNuIvdo21W+xspMCn6x4Vevh3zom1kdXwApT0QcFpD+yqkeSdsOMF6o7LwOqSjuqJz+Km9AL86MsIBfCYFYnDrTe+NoZ6UPHvd35yeVwYZF+J/idPFxGwshuxak080vBg==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(11063799006)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	cMCycwlpS6jrMdoU3j/eLiMSAJsUS/pzmjccqszeSb/GQzAQ7N1kxzJH+sMMvNlY9pGgePW7lOfVYcVlCnVVdNG5qoRv6v7Dxu5mRR/aOFiw30PQydJ2EylHQMMXYvZK9cbaFbQT0rfJJ2OrKZMtmXSenc1q+bQszkJD186WBkgFSh8zjVb/i6I+Lgy0lenV7XBY089wljgXDiyQWBWr3XHxZaNiusEowULujvyCr08HW/AwUOfI0qV07O0FBRHuJHkCpbZyn93ME1VjUTl7GgSkOUacnvKxcYma48vLdamwslTKzfJc9c+QlxttQAK11FxU2hOP84LQC8wIx9MIMeLqzakALYCbBE++01HBFprj/eLcXApuYKXs7jdgqnXiW/hLEOnQwZkP2bdj/of23O0We7i9P5L2FsxBFccHOK6WwmRVFdtU35ZVYnzeFmK4
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:39:45.3361
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7a6c2f4c-5a35-4c30-2c67-08df5142e48a
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB3PEPF0000885F.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR02MB7030
+X-Received: by 2002:a05:6820:7094:10b0:71a:e389:925d with SMTP id
+ 006d021491bc7-71b3958da9fmr24741329eaf.74.1796305197375; Thu, 03 Dec 2026
+ 05:39:57 -0800 (PST)
+Date: Thu, 03 Dec 2026 05:39:57 -0800
+In-Reply-To: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b11712d.3ba11d86.1c9c77.004c.GAE@google.com>
+Subject: [syzbot ci] Re: ntfs: trim the sizes after a short write
+From: syzbot ci <syzbot+ci21b2d842c5457359@syzkaller.appspotmail.com>
+To: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
+	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Rickard x Andersson <rickard.andersson@axis.com>
+syzbot ci has tested the following series
 
-The reset GPIO may be provided by a controller that can sleep, such
-as an I2C GPIO expander. On some systems this triggers a
-WARN_ON(can_sleep) stacktrace in gpiolib.
+[v12] ntfs: trim the sizes after a short write
+https://lore.kernel.org/all/20261127031053.3695758-1-zhanxusheng1024@gmail.com
+* [PATCH v12] ntfs: trim the sizes after a short write
 
-Use gpiod_set_value_cansleep instead. ads7924_reset is only called
-from probe function, so sleeping is allowed.
+and found the following issue:
+WARNING in iomap_iter
 
-Fixes: 4d82b2f98a25 ("iio: adc: ti-ads7924: add Texas Instruments ADS7924 driver")
-Signed-off-by: Rickard x Andersson <rickard.andersson@axis.com>
+Full report is available here:
+https://ci.syzbot.org/series/e9a896ef-5d0c-4800-ab40-719f4503c10a
+
+***
+
+WARNING in iomap_iter
+
+tree:      torvalds
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+base:      0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/a1ab6509-642b-4ccb-aaa7-76aab177bec7/config
+syz repro: https://ci.syzbot.org/findings/87f90618-fd87-4cea-9211-3e100f96a1bd/syz_repro
+
+------------[ cut here ]------------
+iter->iomap.offset + iter->iomap.length <= iter->pos
+WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.0.20/6344
+WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.0.20/6344
+Modules linked in:
+CPU: 1 UID: 0 PID: 6344 Comm: syz.0.20 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+Code: 0f 0b 90 e9 3b fb ff ff e8 2c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 1e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 10 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 02 2c 4f ff 90 0f 0b 90 e9 fb fc ff ff
+RSP: 0018:ffffc9000380eeb8 EFLAGS: 00010293
+RAX: ffffffff827a33a0 RBX: ffffc9000380efa8 RCX: ffff888171c50000
+RDX: 0000000000000000 RSI: 0000000000150000 RDI: 000000000013e000
+RBP: 000000000013e000 R08: ffff88811d6f788f R09: 1ffff11023adef11
+R10: dffffc0000000000 R11: ffffed1023adef12 R12: 1ffff92000701dfb
+R13: 1ffff92000701df5 R14: ffffc9000380efa0 R15: 0000000000150000
+FS:  00007fd630c3f6c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fbdec814440 CR3: 000000011f964000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+ ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+ read_pages+0x193/0x5a0 mm/readahead.c:174
+ page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+ do_page_cache_ra mm/readahead.c:348 [inline]
+ page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+ do_sync_mmap_readahead+0x74b/0x960 mm/filemap.c:3466
+ filemap_fault+0x73d/0x12c0 mm/filemap.c:3620
+ __do_fault+0x138/0x2a0 mm/memory.c:5693
+ do_cow_fault mm/memory.c:6174 [inline]
+ do_fault mm/memory.c:6280 [inline]
+ do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+ handle_pte_fault mm/memory.c:6697 [inline]
+ __handle_mm_fault mm/memory.c:6849 [inline]
+ handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+ faultin_page mm/gup.c:1140 [inline]
+ __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+ populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+ __mm_populate+0x25f/0x390 mm/gup.c:1981
+ mm_populate include/linux/mm.h:4513 [inline]
+ vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+ ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fd62fda9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fd630c3f028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+RAX: ffffffffffffffda RBX: 00007fd630035fa0 RCX: 00007fd62fda9b59
+RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+RBP: 00007fd62fe3a18b R08: 0000000000000005 R09: 0000000000000000
+R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fd630036038 R14: 00007fd630035fa0 R15: 00007ffd16543888
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
 ---
- drivers/iio/adc/ti-ads7924.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iio/adc/ti-ads7924.c b/drivers/iio/adc/ti-ads7924.c
-index ff30a52d2850..b357f131018c 100644
---- a/drivers/iio/adc/ti-ads7924.c
-+++ b/drivers/iio/adc/ti-ads7924.c
-@@ -323,10 +323,10 @@ static int ads7924_reset(struct iio_dev *indio_dev)
- 	struct ads7924_data *data = iio_priv(indio_dev);
- 
- 	if (data->reset_gpio) {
--		gpiod_set_value(data->reset_gpio, 1); /* Assert. */
-+		gpiod_set_value_cansleep(data->reset_gpio, 1); /* Assert. */
- 		/* Educated guess: assert time not specified in datasheet... */
- 		mdelay(100);
--		gpiod_set_value(data->reset_gpio, 0); /* Deassert. */
-+		gpiod_set_value_cansleep(data->reset_gpio, 0); /* Deassert. */
- 		return 0;
- 	}
- 
--- 
-2.43.0
-
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
