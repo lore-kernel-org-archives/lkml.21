@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286576;
-	b=IM6N50jT8lDJLVDfqhmQaWrQkLFEONuv4DROfuS8A3zMCmmjpclR11P50fC5A+GA1oqw
-	 10kn2vtboSos7rUAfFVXzuUgglv1gBuIsrb3j8sLj0Wrnwij6219TUKOSJtG1Qu7liRzt
-	 VzccJ/KK0OOsPJK5/BRIij2ezaKHw1PD2G70EsnlqPGp+DVlox6uU79uSGmKraG/C+3g5
-	 a7fH7+hZlkisc1UKU7TFCFDhLBeMtr9fdS1LlzR4U+ndpR+hHl9LYrS6v61euMMF4YfiL
-	 p3fHausyrCRalm6PsQgrxTWeyov0tkgPd7HPQU/lk6vRbxHgQOoh01MgnDjls+k9KtQ==
+	t=1796286621;
+	b=ApR1ohHBGeLs/Q7ICXN16lhJ0Ja5git58lfJEHImkRUkJGd50RL0lvXvusDVSkp66i/2
+	 1Oj0BLdX0nD+MogrX4llKu9VibafBiv2XbFLVL4IoRtphm03gszlkitdevtQL6zX3dZ/w
+	 9lZI3PlSO+4A5kbZ2yfWT967v7rbqNOmOzG6K7YjCidDtvWwiOMH5sdIt7SfFGHAviiuU
+	 pjzdHTTbnOTGmlDRJGFoBiB9MJ0O8EZyTrYKoXxBRpAL0xaT8BLpKk4qudjUMvGsfDrL8
+	 XvsMsFnmV4pYD2PoRLjqB53hm7fw4nJs764ia+3OGrpv79MWy5yp0O5x0OvVFGniM9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286576;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=LQCmieAlRot9LmGpeTfd/TIuOgEPDmQ4EZvMbFyOdoQ=;
-	b=LcWXH4o1lNpcOwrrJpnf+OdBa1YLw424B2JLfm23KatFoz3DKGHwPn+tY1qqmIY1/nlb
-	 jUo7/dmvQUx3rmcN/dM8DAYuUW2/AypXPF8TP5zlBbzBd1yHW8pf0LXtmmnFnFIXnhL1s
-	 By63OIHRebP1fMRWlZcggQu0u8JrUKNhxSWTf6g6sljUfUkDqceNHmvn6OiIu9LUX1CdV
-	 uG4Ir+HN/U6GRijajvFfqDn79zsjZ6e0fbe2BvJrDbYhSgos76AHhZG07ECirG2WCAM/1
-	 sxi1pmrHJ6wqNPEcLVZm8ZjhKKAZBMoLxW5h8CNrwxUMqrOtxvwQ53KqAKXz13h7WEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286621;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jyihEOSZLGe5IYe44QVhEolsYLsqFldS7A3eX2FxQEI=;
+	b=KKzmdCmm75/cDqHSs7P6j9BaDM+rgVpt26cdxaWI1az0TrTBfHSdEZBrD03n85WlTdQw
+	 k3sJC0F7qejPofcQa1KvoTZgzqBb4wNBB1efAxyzx/Aa6KMRI5Kpy6BRvQ75XEk32RLiY
+	 OYCuE5QimQVIswnFhKbC7qTp9qcBSMaCkgzZ9dAgJPCblAAP5twCvDJn9gUV+OxBu99t4
+	 PYomxDf3LAVP/GapKJdA3zppU288zmCdz0PajPMG1McEF6tbS+mISwYppkqW3jZ8AcFyC
+	 Z+BiM2/yjofduMkGfRYnd61FKqkHoGrfMB8wN/JLJV5tvFylRdlkMEPL6scnRJhzDDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU5S9fGY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b="mX4ROOi/";
+	arc=none smtp.remote-ip=212.27.42.5
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D2C606A332;
-	Thu,  3 Dec 2026 08:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE128606A32F;
+	Thu,  3 Dec 2026 08:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE128606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU5S9fGY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF851F00896;
-	Thu,  3 Dec 2026 08:29:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286575;
-	bh=LQCmieAlRot9LmGpeTfd/TIuOgEPDmQ4EZvMbFyOdoQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jU5S9fGY1oe3MAIhe5rbbp1VIzZ0r9vI0pNozIXUXBwnMGf12wFOJmkxlRjnnDno6
-	 Bj1BcXvx4HDpkJ3PtrN41ZrCjC0T8BSG10j0uwb9cqc1IaqFM7ylPpLAQFoL7xILfU
-	 wvjvu8UidORJFnJNCcnU+9K0Lf+/ypJ7lsdn6Ra8iPI1QXJN+X1yZSubo62DRG++YE
-	 jmpHp4+M1w4n7KGQYgENugR8kGUZ3ilxABTXwZAG51yVK83ycOHGrbvyupMbDmOksf
-	 TNpH/+EKgIb9+go3XAd4U9ovyrjhtEsVZ+P0ei+dwnBdiowU48lpfQuqpIyHOKzLy9
-	 mxxf+HYmcv/eg==
-From: David Hildenbrand <david@kernel.org>
-To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Elkin Cruz <elkin@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- irogers@google.com
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
-References: <20261202200056.3555477-1-elkin@google.com>
-Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in
- insert_pmd() and insert_pud()
-Message-Id: <179628657181.3584.3078051459903025522.b4-ty@b4>
-Date: Thu, 03 Dec 2026 09:29:31 +0100
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=mX4ROOi/
+Received: from L30177.local (unknown [78.242.1.252])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 8D53F6013A;
+	Thu,  3 Dec 2026 09:29:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796286612;
+	bh=PIJloDIlsFkmlGVGpCOMHr8FE5n/02aqpdz6Oxzr1cs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=mX4ROOi/DCRTRzuZwqipAcjHsbeOhVuHHrB9bIjytCDNYaVxFzRnmsTXbcqiaLDsG
+	 uWwFdB13AhMJ6nORBZ7vGQ15HMe8FTIfB6fuwXvFDD6U6Y6GyypWKseEMtZ888+bLb
+	 lgO5i2r11ncbpfgr4KGdWqDglkHU6O0DcPHvI6LWGNzbiSOxMOHh3ApOuuhL8VebIs
+	 jsT9t4n2zz+whmd7aQg7bqMIEIMv5vwhfrjB0oJgIX9Kz/3P0TOtIyifiPela0ZQQK
+	 F+h3Xzd0StD5eQknqYgolBUaeltgdiLGsPY9/DxDZ+xA+Q8hU6g0oGuV1YwtFKy655
+	 P/QkJzBzy/Zow==
+Date: Thu, 3 Dec 2026 09:29:46 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	imx@lists.linux.dev, Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v8 0/6] lx2160a: change the pad muxes through the RCW
+ override
+Message-ID: <axEoev0-d17JT5VY@L30177.local>
+References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
+ <CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,45 +77,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com>
 
-On Wed, 02 Dec 2026 20:00:56 +0000, Elkin Cruz wrote:
-> insert_pmd() and insert_pud() currently check only that addr lies within
-> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-> mapping fits below vma->vm_end.
-> 
-> All current in-tree callers already validate VMA end alignment/bounds,
-> so no existing user triggers this. Harden both helpers defensively by
-> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
-> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
-> 
-> [...]
+Hi Linus,
 
-Applied, thanks!
+On Thu, Nov 26, 2026 at 01:53:00PM +0100, Linus Walleij wrote:
+> Once the review is complete, can I merge all patches except the DTSI
+> patch through the pin control tree, i.e. does it have the right ACKs?
 
-tree: mm/core.git
-branch: thp-7.5.misc
+1/6 now has Rob's Reviewed-by:
+  https://lore.kernel.org/all/179615294580.2975946.1139966437623174144.robh@kernel.org/
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+so 1/6 to 4/6 have their review tags for the pin control tree, can you
+merge them ?
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+5/6 and 6/6, the DTSI, for Frank.
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[1/1] mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
-      https://git.kernel.org/mm/core/c/814f1a29
-
--- 
-Cheers,
-
-David
-
+Thank you,
+  Vincent
