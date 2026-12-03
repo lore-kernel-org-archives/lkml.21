@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270699;
-	b=t2+9aRJC/okG8HFAdXLXSoHnvLcHujZL7SeNnbHPUXA5OJwjOoLyCBktkMGNUX5yBPkt
-	 XMdVxGw4YFxzNSUEj+N6ghPveKNznTGa84bPH8fxkrp1qzTB9whcu9cUf1CMLYckpqFeo
-	 +Ehln8xtGmhXiZoUJfWNs6jBDGD692fyErDSloRQjXle9i6U+UdaZB+uPll1MtJI9SkVk
-	 nLGuE4LCe6END9PTAUGc3dQShuH/SUtxUd5RoyMtlfEPgFWzK3dqmX2lk31ZX2HPjJ5pq
-	 X7dPMHb6iDERYoyW6gP5DcEEuRjTZTS+5PCD8XZHeHhtnQGwjHRgwyyhq+RPfsjcqwQ==
+	t=1796270737;
+	b=PCvDFGdsI0z0fcxiN9aRbTYLnKaRyZTYNuWhxBF5XkAo0tzaPyiL7qkO9ps1WEUaLjTE
+	 z9LIDJOgq8xN0wGY/gHqtxNweoVMPGbmulWoAtTD504+kaT6L0mnGvB/ryvd4cPG//dFE
+	 QzSV6nBkGyZT0vm402xuO2O0DjP+yvt7vqL4pxQIqVNabYx4Pxhk+npiEsVum6vi/dUdd
+	 33+5lZ1bpQmEtVhzH9t1itt5sZn/Gy2FFdjlfiwCMLJNxqifCt+/05S8WkPpUU0UOQ6Es
+	 oiGYJJsbA2FspAwVOahwEbJWHq77hjYJX1Xo9NexYrN5lwQydrUtSI3jMU+nkO11AVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270699;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PwQmsvlh4NgbAhbBUSwaQ0DeiPC8PEkhksmwp/nAAWw=;
-	b=uxJO44l9kyGoTuO1juyBnEqQXwXhW5UtGkjgoaw86v2JVBbw6Q4Ci3ViwEhh1Pxz2evp
-	 L7XqYf3YUxdYBw6Hl3Mb+zZvNk3DabVMyxk8J86bbFznaPDm2e28bi9rJpXwT78szPnlJ
-	 bOqIzs57996OyiJ7VhdgXZZQwvVFU0UhgylQ/BYS1zRb3Uyg6oSVeMteII1UCjR1dA1/2
-	 z54km3rWUa/ACxiCKpOfhgC+aRkcSSptivfB9kGQ3bbQqNQNeQ5yHFvwDDzJ/+/kmK5eW
-	 +f4NvI8zPHcbJ718rnjqUELEysZqDA6eVU5LwdKnAyltc+adcISByP1Y24mUcNaMLNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270737;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=RES3o0VTwFfopXUEyNsANGvHi/6UoXZAk+0kXPlaoOI=;
+	b=uI+lHig2d+JDvwiHD+Ar/OzPLGoVIo6ISU5GqY5GQF9C07hNR1m8Ymp7TspS+ZZcrPI+
+	 cLQk2XAL3bDorbeWala8RaiA2hT+FY2PaZUZ8fNg2zAyhgJ0EZm8rkw+utBdDCnJFU/mL
+	 8uDRfbrfQXY86Wwki93vs6L7rq98hxma5D43AMdsUc1hWvDpJDGDw77rxRyH0h7rtOWM4
+	 dfjEmnRIfHBqGza5I4PxUaY5VTlSBwclIewEd4t5NzlYfwMxvnLnANiyG3vmudVSpKubO
+	 l9/nd28Q+V9I1DeBdL6jyBL8MDDaao6/A+M8VIAMlMgufHB0cEq2bmlpCknZqfhn39A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnhG8MsB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iIG6aW+I;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008CC606A334;
-	Thu,  3 Dec 2026 04:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB55606A322;
+	Thu,  3 Dec 2026 04:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB55606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnhG8MsB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 508F11F000C1;
-	Thu,  3 Dec 2026 04:04:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796270698;
-	bh=PwQmsvlh4NgbAhbBUSwaQ0DeiPC8PEkhksmwp/nAAWw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WnhG8MsBaGbHdfCehjWLVoj6wTrxzwa7ALT90LaXvAvAWlkL1FXoBzoaRJz1uu735
-	 XApPe1E4Ss23KqnB1e3W323pmBtDLCk958g8cP2NixdbEm4VvIBPjaPnaLAiRawhU3
-	 LBhIhEMwmU0eIM4JiQvr+XQAw7pXgwnTHUGFyZM8=
-Date: Thu, 3 Dec 2026 04:52:49 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: matthew Boyle <mcboyle1865@gmail.com>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Niklas Neronin <niklas.neronin@linux.intel.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Michal Pecio <michal.pecio@gmail.com>
-Subject: Re: Fwd: [PATCH] usb: xhci: dbc: advance transfer ring dequeue
- pointer on completion
-Message-ID: <2026120334-overbill-energy-e4c7@gregkh>
-References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
- <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
- <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iIG6aW+I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=RE
+	S3o0VTwFfopXUEyNsANGvHi/6UoXZAk+0kXPlaoOI=; b=iIG6aW+IKzjHJEm+Wk
+	fmESsKl13E/fFDWbGa/xgVZOi//TCPRfKpeb2mSFzY8LhIFGmJGHHbQu/fpgfufC
+	0UJxfJU7dYO/l+81bSc1FUjL+ImYSjINXpl+Lx5bOCRHQa9Sgrkoy+3sJmdyfpdQ
+	CaykRIi3mgiIeiLrhGARK6ZSY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3P8tx6hBrwlTBMw--.56052S2;
+	Thu, 03 Dec 2026 12:05:06 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	Moritz Fischer <mdf@kernel.org>,
+	Tom Rix <trix@redhat.com>,
+	Alan Tull <atull@opensource.altera.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-fpga@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] fpga: socfpga-a10: Propagate DCLK completion timeouts
+Date: Thu,  3 Dec 2026 12:05:03 +0800
+Message-ID: <20261203040503.72964-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <ap2OljjMRZehVISA@yilunxu-OptiPlex-7050>
+References: <20260906033900.84849-1-hppiscas@163.com> <ap2OljjMRZehVISA@yilunxu-OptiPlex-7050>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,70 +67,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P8tx6hBrwlTBMw--.56052S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUYeOpDUUUU
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hK1fmsQ6nJ2agAA3I
 
-On Wed, Dec 02, 2026 at 11:32:19AM -0500, matthew Boyle wrote:
-> Good Morning,
-> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
-> tracking") removed ring->num_trbs_free and switched
-> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
-> free space from ring->enqueue and ring->dequeue.
-> 
-> However, DbC transfer rings never updated ring->dequeue on transfer
-> completion; previously only ring->num_trbs_free was incremented in
-> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
-> the start of the single-segment ring while ring->enqueue advances.
-> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
-> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
-> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
-> fails permanently with -EBUSY ("failed to queue trbs").
-> 
-> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
-> wraparound and call it in dbc_handle_xfer_event() before giving back
-> completed and stale stalled requests (while dbc->lock is still held,
-> before completion callbacks can re-queue new TRBs).
-> 
-> Fixes: 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free' tracking")
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222348
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matthew Boyle <mcboyle1865@gmail.com>
-> ---
-> (Note: sent via Gmail web; the clean git format-patch file with
-> preserved tabs is also attached as
-> 0001-usb-xhci-dbc-advance-transfer-ring-dequeue-pointer-o.patch.)
-> 
->  drivers/usb/host/xhci-dbgcap.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
+Hi Yilun,
 
+I don't have a runtime failure to report. I was looking at the DCLK
+timeout in isolation and didn't show a case where the final status
+checks report success after programming has actually failed. That
+isn't enough to justify changing this one step. Please drop the patch.
 
-Hi,
+Thanks,
+Pengpeng
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
-
-You are receiving this message because of the following common error(s)
-as indicated below:
-
-- Your patch is malformed (tabs converted to spaces, linewrapped, etc.)
-  and can not be applied.  Please read the file,
-  Documentation/process/email-clients.rst in order to fix this.
-
-- Your patch was attached, please place it inline so that it can be
-  applied directly from the email message itself.
-
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
-
-thanks,
-
-greg k-h's patch email bot
