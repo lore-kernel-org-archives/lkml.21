@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299181;
-	b=pzLZW88rAuPT0PZHC1/sFlDZqSHDTMqg7xBgYM0jQ4xrz0xNqMMVkXHeF53mOWu58URr
-	 4+RdArmnIDayRBM3mFMLTSxPkylCWGd7y1MhT4m33mp4RywL7mekd2QNd3JWwyP+Z20I/
-	 uOubzROUkFScGs4mhlLFNMm3n+ttVh6CsWLE2hH/CcaWk9mx6YoMLkOAdx6pmg7drNK2d
-	 7zA0DEm+6r6oH/MpQ/Lh8CX1FHmS0rWvFX65CbqCjy8haHwfw+jwLfeNdd8hrDeIWolu1
-	 P99A/QpStKf3IfybTy4mEnc4YIN11Kh9piWDEfPj2l5fye8CDcHapmNupjFkp6HW7GQ==
+	t=1796299182;
+	b=HYNh1NYtMTrCORv6+1RseEzs3aq0OhbvchQg3wxqcD93PO6VrHfnKj0rjIi5QYjExfyV
+	 OFArquLM6b65+lxraWSaj5igyBqgrf5BxI8nrf8vDjAxQHHnMbXe5Sff+m8g+KZm4YLx/
+	 IiJv1kDpwCIw8yDDdADSYnR7AGkEavoAe7ucyEH4cHj5vnAsfDo01re9nPDM4l6NcuECt
+	 CAVujyDyLQzI50hNnipTewpoclszQpyEkWpScmQQmcyeNRp3dg0Bbjn1dnRzvH1/2IU5A
+	 qHSbQ33NwYdFpGU5E9OoGKS6EoNo4plpY0w2kAc6RyDwTFtMKJrI2vgfp2R+8y7GmNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299181;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
-	b=z1YFRcGmLkKKdTZrlb1IoB1/vuRlEDQf7O8YkWcOfE6XqhK3D8twebgf8iG9Z1E+h5xa
-	 4/DawDMX2dzLpiYtrcuw4Uv59SRtqbyyBBj7n4rkARYcQo+qfMWjXkUE/hlb1lXHujrSd
-	 +mY8PlnTlp1Qz+AeVkgipgnl5GI4mBQuoByrI+4q/99NDt6IAZZYyeKnrBxrbP5U0O+8j
-	 AuYzD4jma2TmITkF9c7icAUhHmsuQmrI85kBDW5tkNdwDT8Zi9dGTARXbYR3YY31UaKb5
-	 Jrt2S6vuzL9W/yjQjpgjdLNdNWNQ21BNCPkwFq+E69xU9AZoQ2t6O3OGIXS8w3YqIbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299182;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=m92ZRGzyGsw4a0pi/Afv1PxQ0e9BaFUpYjgN4UB2SPA=;
+	b=pQ71IRGXMDbyvWNT8jGhoY40q7xEQrQp6ilNzVk/EC3VEjsw6/SwOUms5PwOK9JxEbfe
+	 nybef+y8yKefBhRyS+2oZPZVa7qtivn7o80ESNWSO6vyJeJNB6ejoljOEZDub1wU2szAj
+	 T6NxcNBmGMPwaI0vJscHEpMrrSYrVYgBD2996A+ABW6mAwgTbXON8Ql+PmlYd/a4FnOUq
+	 1Nlwj3Xqdu4qMhvqsXuZm2+MLht80F08pQQaOQMs8TToTYQll+pwxtu9lEJaTGvGKji+x
+	 QbUgPqqJ+Mo0uox/cHk8Ne94LyVO/FZALA6ISeuS0XA/8PqJKamrOGthhaLcKAf1sFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CE0606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD3F11F008A0
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299180;
-	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PEOJdvhQuudWpuirbkktdKpu/YT7XOKuqCudoM2NJuoz6JaMnZww3WNlMpClClnn7
-	 I9oap5in/zpsXAjeIwipkjds6QGXJRh+2d8XTaXVsoSk6xJSbzLUH0C6HPDkcPpsAi
-	 NHXrWc/XqNRkxarjpDwRM74clEo2PbG28m/h1Lkf51jRjr7xp1n/Q/y1LMZOHu8prm
-	 MlP9AKcpVAGjEznsLPAMGOja3hhRA+IHjMvk2uWz6BfcMnCvm5EC8E+5gMd0gI2h86
-	 VYQfPupFp1TWSmNFIdxnBunRE4f1EiR8CCyf5LWGqQ8XsbakzPVzp7bgjTXcME9JAq
-	 m+5e+fNdBcR2w==
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67921b515a7so14406447d50.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:59:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGkrTdE2lyqIkYdqIa53DGKpW3HgVb1ouone6Bv9CurmF3jE71bnXykWdNXyRHynKZgZoSv6nUxh28Gcwg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pw3bg/cA4u0lT/loSb6R6+OacIe9B9eH4mMz0mUgn/KAE4uBc
-	IUaMwye/TucNW2qN+wo+9hyJzW30WpekVJZC+sTs5+rtBW75llo5/99cryF3rBLPn0A8GNpYCXt
-	FdJZ1FFTLPVsPSPMCDbTtE6qgRkr2+co=
-X-Received: by 2002:a05:690e:169f:b0:67c:1da0:6bd5 with SMTP id
- 956f58d0204a3-67df42bcd33mr22831416d50.13.1796299180119; Thu, 03 Dec 2026
- 03:59:40 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442D8606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442D8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-448d51840c4so8909098fac.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:59:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796299180; x=1796903980;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=m92ZRGzyGsw4a0pi/Afv1PxQ0e9BaFUpYjgN4UB2SPA=;
+        b=eqz+ELwYHezdPt1no23M6tXbT34RLseKJIm5ZvpIS6e29X/LTm7o/nVesRSouewV/S
+         yg+ZWm/5Q/zS9Flpm6xnNQGwQKdqu99T5D147ySEWwmzYvs7JWaMw2zV0Jry7Q5B1rmA
+         QJwlMNFyHFlGrCR91WbAAdbrR6RsqOILGh3pL378Tl0Nuk4x5HLPCU3DmTmelbysibju
+         q8MPPG/0jdUlin/odPpySOkiuquCYjI0uG8h20yWA+qHcuRdodyXbaW98R2dqfMcO2UO
+         GVro45bWzvjIUPTqjViGFA3dId/Ffq7z+y8ZLHaFcAx1hmQUQTRs6ZGs70phnsYTOUzF
+         jzFw==
+X-Forwarded-Encrypted: i=1; AL+hErF0BeKnMH2ptRkCmH4S6pB4uB0tdyzbzWLFFIKtsfLuf0ubWwQ/fZyml/JW3WzLJGvYfxuUeLOMj8Tjzbk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dlUaTOsw9mzecrztAyMHlWgpDfFlnzw5TNBjMrE7DTJs0aoDA
+	Lb34x4w3ZQ+cjJxoZ5+NljxL1LjSBPnYGiKuK/pL1tgh1lrJkTXhHR0tbWJF2sZ36EL3dLsE3Ht
+	lCIndxos4IFRU0rigCpbrfnZha9Id2f8e8D/krBYlrQYCT1kOIDV2O5aY2JU=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,124 +58,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
-In-Reply-To: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 3 Dec 2026 20:59:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
-X-Gm-Features: Aa3M54r0l-Gleds-hhNCBEjsA3S7C7UBwpcZma6bKAy2vG8saOUqhqudX2yCSq8
-Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
-Subject: Re: [PATCH v2] ntfs: zero up to a page that a shared mapping makes writable
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ernest.borowski.git@proton.me, 
-	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
-	stable@vger.kernel.org
+X-Received: by 2002:a05:6820:5709:10b0:71a:f119:9c1c with SMTP id
+ 006d021491bc7-71b3920f378mr26360944eaf.11.1796299180264; Thu, 03 Dec 2026
+ 03:59:40 -0800 (PST)
+Date: Thu, 03 Dec 2026 03:59:40 -0800
+In-Reply-To: <98324f0c-b0de-46e4-9a0f-88cb22766568@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1159ac.8744ccba.1c9cf9.00d1.GAE@google.com>
+Subject: Re: [PATCH RFC] net/sched: taprio: fix RCU stall due to small
+ schedule intervals
+From: syzbot <syzbot+2e90866706ad999df132@syzkaller.appspotmail.com>
+To: krystianmkaniewski@gmail.com
+Cc: krystianmkaniewski@gmail.com, syzbot@kernel.org, syzbot@lists.linux.dev, 
+	syzkaller-upstream-moderation@googlegroups.com, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 9:51=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmail.=
-com> wrote:
->
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
->
-> A page fault that makes a page of a shared mapping writable moves the
-> initialized size to the end of that page.  If the page starts past the
-> initialized size, nothing zeroes the range in between, and the
-> allocated tail of the cluster holding the old initialized size becomes
-> readable with whatever the disk held before.  This needs clusters larger
-> than a page.
->
-> For example, with 64K clusters, write 4K to a new file, map it 4M
-> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-> through the mapping.  After msync() and a remount, [4K, 64K) reads back
-> the old contents of the cluster.
->
-> Zero the gap with ntfs_extend_initialized_size() before the fault takes
-> the invalidate lock, as a write past the initialized size does.  A
-> truncate can shrink the file between the fault and the zeroing, so have
-> ntfs_extend_initialized_size() check the file size under that lock, or
-> the initialized size ends up past the end of the file.
->
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> ---
-> v2: check the file size under the invalidate lock, as a truncate
-> between the fault and the zeroing left the initialized size past the
-> end of the file (Baolin).  The check is in
-> ntfs_extend_initialized_size(), so it also covers
-> ntfs_file_mmap_prepare(), which reads the file size without the lock as
-> well; that path is not tested.
->
-> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@=
-gmail.com/
->
-> Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
-> with a known pattern first.  The example above, bytes of old data in
-> [0, 64K) after remount:
->
->                    ntfs-next  v2
->   4K clusters      0          0
->   64K clusters     61440      0
->
-> With a test-only msleep() before the zeroing, the store at 2M waiting
-> there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
-> both versions.  After remount, v1 leaves "initialized size 2097152,
-> data size 65536" and the inode cannot be read; v2 leaves 65536 for
-> both.
->
-> Shared mappings made writable with mprotect(), the killed and stalled
-> writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
-> the partial O_DIRECT cases give the same results with and without the
-> patch.  No lockdep or KASAN reports.
->
->  fs/ntfs/file.c  | 15 +++++++++++++++
->  fs/ntfs/inode.c |  9 +++++++--
->  2 files changed, 22 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 31ff35176e05..213a867dd2a4 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct =
-vm_fault *vmf)
->         struct inode *inode =3D file_inode(vmf->vma->vm_file);
->         struct address_space *mapping =3D inode->i_mapping;
->         bool stream =3D ntfs_inode_is_named_stream(NTFS_I(inode));
-> +       loff_t pos;
->         int err;
->         vm_fault_t ret;
->
-> @@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct=
- vm_fault *vmf)
->                 file_update_time(vmf->vma->vm_file);
->         }
->
-> +       /*
-> +        * Making the page writable moves the initialized size up to its =
-end.
-> +        * If the page starts past the initialized size, zero what lies b=
-etween
-> +        * first, as a write there would, or the tail of the last initial=
-ized
-> +        * cluster becomes readable with whatever the disk held.
-> +        */
-> +       pos =3D (loff_t)vmf->pgoff << PAGE_SHIFT;
-> +       if (NInoNonResident(NTFS_I(inode)) &&
-> +           pos > NTFS_I(inode)->initialized_size) {
-> +               err =3D ntfs_extend_initialized_size(inode, pos, pos);
-> +               if (err)
-> +                       goto out_error;
-> +       }
-Can this race with an O_DIRECT read? iomap_zero_range() zeroes the gap
-in the page cache. __ntfs_extend_initialized_size() then advances
-initialized_size before those zeroes have been written back. The
-direct read holds i_rwsem shared, and this fault uses invalidate_lock.
-The read can therefore complete its kiocb_write_and_wait() check
-before the gap is dirtied, then see the new initialized_size at iomap
-lookup time. That can map the still unwritten gap as IOMAP_MAPPED and
-return stale disk contents.
+> On 5/22/26 09:30, syzbot wrote:
+>> The taprio qdisc allows configuring schedule intervals that are
+>> physically valid for high-speed links but are far too small for the
+>> software hrtimer subsystem to handle. For example, at 10 Gbps, the
+>> minimum duration for a 60-byte frame is 48 nanoseconds. If a user
+>> configures an interval of 255 nanoseconds, it passes the physical
+>> validation check.
+>> 
+>> However, the execution overhead of the hrtimer interrupt itself is
+>> typically much larger than 255 nanoseconds. When the hrtimer fires,
+>> advance_sched() calculates the next end_time by adding the interval to
+>> the previous end_time. Because this advancement is smaller than the
+>> interrupt overhead, the newly calculated end_time is still in the past.
+>> When advance_sched() returns HRTIMER_RESTART, the hrtimer subsystem sees
+>> the timer is already expired and executes it again immediately. The
+>> timer never catches up to the current time, trapping the CPU in an
+>> infinite hrtimer interrupt loop and causing an RCU stall.
+>> 
+>> Fix this by introducing a two-fold solution. First, in advance_sched(),
+>> introduce a loop to advance the schedule until the calculated end_time
+>> is strictly in the future. This ensures that if the hrtimer fires late,
+>> it will skip over schedule entries that are already in the past instead
+>> of blindly advancing by a single entry. Second, in fill_sched_entry(),
+>> enforce a minimum interval of 1 microsecond (NSEC_PER_USEC) when
+>> software scheduling is used. This prevents users from configuring
+>> schedules that the software cannot physically keep up with, avoiding
+>> excessive CPU time spent in the interrupt handler.
+>> 
+>> Fixes: 5a781ccbd19e ("tc: Add support for configuring the taprio scheduler")
+>> Assisted-by: Gemini:gemini-3.1-pro-preview Gemini:gemini-3-flash-preview syzbot
+>> Reported-by: syzbot+2e90866706ad999df132@syzkaller.appspotmail.com
+>> Closes: https://syzkaller.appspot.com/bug?extid=2e90866706ad999df132
+>> Link: https://syzkaller.appspot.com/ai_job?id=a76df798-c9cc-4943-937d-81102e228a11
+>> To: "David S. Miller" <davem@davemloft.net>
+>> To: "Eric Dumazet" <edumazet@google.com>
+>> To: "Jamal Hadi Salim" <jhs@mojatatu.com>
+>> To: "Jiri Pirko" <jiri@resnulli.us>
+>> To: "Jakub Kicinski" <kuba@kernel.org>
+>> To: <netdev@vger.kernel.org>
+>> To: "Paolo Abeni" <pabeni@redhat.com>
+>> To: "Vinicius Costa Gomes" <vinicius.gomes@intel.com>
+>> Cc: "Simon Horman" <horms@kernel.org>
+>> Cc: <linux-kernel@vger.kernel.org>
+>> 
+>> ---
+>> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+>> index 45245157e..9e298b0cf 100644
+>> --- a/net/sched/sch_taprio.c
+>> +++ b/net/sched/sch_taprio.c
+>> @@ -925,6 +925,7 @@ static enum hrtimer_restart advance_sched(struct hrtimer *timer)
+>>  	struct sched_entry *entry, *next;
+>>  	struct Qdisc *sch = q->root;
+>>  	ktime_t end_time;
+>> +	ktime_t now;
+>>  	int tc;
+>>  
+>>  	spin_lock(&q->current_entry_lock);
+>> @@ -951,36 +952,44 @@ static enum hrtimer_restart advance_sched(struct hrtimer *timer)
+>>  		goto first_run;
+>>  	}
+>>  
+>> -	if (should_restart_cycle(oper, entry)) {
+>> -		next = list_first_entry(&oper->entries, struct sched_entry,
+>> -					list);
+>> -		oper->cycle_end_time = ktime_add_ns(oper->cycle_end_time,
+>> -						    oper->cycle_time);
+>> -	} else {
+>> -		next = list_next_entry(entry, list);
+>> -	}
+>> +	now = taprio_get_time(q);
+>>  
+>> -	end_time = ktime_add_ns(entry->end_time, next->interval);
+>> -	end_time = min_t(ktime_t, end_time, oper->cycle_end_time);
+>> +	do {
+>> +		if (should_restart_cycle(oper, entry)) {
+>> +			next = list_first_entry(&oper->entries,
+>> +						struct sched_entry, list);
+>> +			oper->cycle_end_time = ktime_add_ns(
+>> +				oper->cycle_end_time, oper->cycle_time);
+>> +		} else {
+>> +			next = list_next_entry(entry, list);
+>> +		}
+>>  
+>> -	for (tc = 0; tc < num_tc; tc++) {
+>> -		if (next->gate_duration[tc] == oper->cycle_time)
+>> -			next->gate_close_time[tc] = KTIME_MAX;
+>> -		else
+>> -			next->gate_close_time[tc] = ktime_add_ns(entry->end_time,
+>> -								 next->gate_duration[tc]);
+>> -	}
+>> +		end_time = ktime_add_ns(entry->end_time, next->interval);
+>> +		end_time = min_t(ktime_t, end_time, oper->cycle_end_time);
+>>  
+>> -	if (should_change_schedules(admin, oper, end_time)) {
+>> -		switch_schedules(q, &admin, &oper);
+>> -		/* After changing schedules, the next entry is the first one
+>> -		 * in the new schedule, with a pre-calculated end_time.
+>> -		 */
+>> -		next = list_first_entry(&oper->entries, struct sched_entry, list);
+>> -		end_time = next->end_time;
+>> -	}
+>> +		for (tc = 0; tc < num_tc; tc++) {
+>> +			if (next->gate_duration[tc] == oper->cycle_time)
+>> +				next->gate_close_time[tc] = KTIME_MAX;
+>> +			else
+>> +				next->gate_close_time[tc] =
+>> +					ktime_add_ns(entry->end_time,
+>> +						     next->gate_duration[tc]);
+>> +		}
+>> +
+>> +		if (should_change_schedules(admin, oper, end_time)) {
+>> +			switch_schedules(q, &admin, &oper);
+>> +			/* After changing schedules, the next entry is the first one
+>> +			 * in the new schedule, with a pre-calculated end_time.
+>> +			 */
+>> +			next = list_first_entry(&oper->entries,
+>> +						struct sched_entry, list);
+>> +			end_time = next->end_time;
+>> +		}
+>> +
+>> +		next->end_time = end_time;
+>> +		entry = next;
+>> +	} while (unlikely(ktime_compare(end_time, now) <= 0));
+>>  
+>> -	next->end_time = end_time;
+>>  	taprio_set_budgets(q, oper, next);
+>>  
+>>  first_run:
+>> @@ -1061,6 +1070,13 @@ static int fill_sched_entry(struct taprio_sched *q, struct nlattr **tb,
+>>  		return -EINVAL;
+>>  	}
+>>  
+>> +	/* hrtimers cannot keep up with very small intervals */
+>> +	if (!FULL_OFFLOAD_IS_ENABLED(q->flags) && interval < NSEC_PER_USEC) {
+>> +		NL_SET_ERR_MSG(extack,
+>> +			       "Invalid interval for software schedule entry");
+>> +		return -EINVAL;
+>> +	}
+>> +
+>>  	entry->interval = interval;
+>>  
+>>  	return 0;
+>> 
+>> 
+>> base-commit: 5200f5f493f79f14bbdc349e402a40dfb32f23c8
+> #syz test: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git 7a48731e43e33ee28cb714654e9fb180b19c18ee
 
-And please check Sashiko's review comments:
-https://sashiko.dev/#/patchset/20261201125126.1651071-1-zhanxusheng1024%40g=
-mail.com
-Thanks.
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
+
+>
+> -- 
+> Krystian Kaniewski
+>
+> -- 
+> You received this message because you are subscribed to the Google Groups "syzkaller-upstream-moderation" group.
+> To unsubscribe from this group and stop receiving emails from it, send an email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
+> To view this discussion visit https://groups.google.com/d/msgid/syzkaller-upstream-moderation/98324f0c-b0de-46e4-9a0f-88cb22766568%40gmail.com.
