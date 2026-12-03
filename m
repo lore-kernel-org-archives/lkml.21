@@ -1,84 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335998;
-	b=EBPmj1c9h3zgdExlvf5+Hzr9LFXuQdE9NyVJQnjnGG2yZrY0OmjEoR477pDVVJYm0DnI
-	 0vD074JeiF0inj3MXleB33TGf1iRi4d3iUs139VsRTgZmIr7izQxsu3vRUXLSa7IqlkVW
-	 2JhRhcl2JDLPTPeES4GRisc/gGvJDK4d+5c7wYas3Di9rl3gl7U90osD/BV6VvnMHIeZW
-	 +KwVhFMF1w1acbpZxQEyrFb6ih7vlQrTGSixCf3cKwog3///aMdOyvi7aguO1GujiWVrW
-	 kiSC4dii6aCwJFy6lfQOoGHwdOqNwwrDfA1C4egp/6+Iu0pBbgAGGd5zewEN0wIst4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335998;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=tzwdtV93jwZS463rH/Pp8l/3tCdUeYUR6uKCtL1ipsw=;
-	b=rwDPfCbd4WCT1qVxhc/b0+a6Odneb/19YnwDU/rZcRn2ZGyr1mvxeO0V6C41SE6IuiyJ
-	 cCOjz2I8p3H1jZ1nYMhdDOtxEDAt69Mtqe+ReUWsw0lVGj9MmLXTGazzClFH/5o0+21Fu
-	 YqyRmeFeK7HF6u0ljiEsXKCrpBhLwRIwSfUUXUP/S3aDuTdj4angqCnxbg9iNlstyRTsb
-	 8sFkwvtJr+I62fGMe+geUwIUa+Jy27a86+rpdd24QucgH+G643kT83xr/utHz0TPaWyYm
-	 cQeoDbW5DOmoaZZDnBmhmI8yHc/uxecEzo80gixc/Jdt/MqdWNE6KT9KQANiSrzagAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b="cuI/woNe";
-	arc=none smtp.remote-ip=34.218.115.239
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.140
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796336001;
+	b=t2HEdwWDZ67NBUr0xTQpbxoE/N/oDAO7zOFMcXYSsdPAws2HAboNQb4yjEA2SMIehUAj
+	 zFPF9r91O+8ZP76R3I+ugbxbypD48nj1P3kxB/+7k5/6qIQM36Y+Er0Jl8SzNrfNcPK1e
+	 91Cf6OO3TKFGbPthZTQqmwHhBLElbbhwIWjCT9cAVxoiZj5fkUJ66kyS7VRxYDvajS4kU
+	 aW9lssEck3t/Wv6BcaE46iXKUuZWqyrurUk8UAb9ZaHHvTM5PSHuj3tK6JpZio01vwUCa
+	 6f4azR91X0fjDnEv9Fpesf/MXj8GItccDSk7q4Eu7okjZxCOwXQQtnoFql/nantK6mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336001;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Y6FAO2YqdPEqGrzguxVIs//eif8nRub4gRxjPuylW2c=;
+	b=ON7j6xGmEDaFiuoCMMCb57E4rRJDMFzm+BoFAB72a4WIj7XJXVDDufSfD1SO1y9MAw1S
+	 w0oKUuostT0Pdcy7ynM5SWlGoQ3E86IiBTmzqFP1YE6UCjI37YSA82VhVCzMd17ToDaV6
+	 kGG/oITeiVmmwPH/e85I1AQaPn5UL4giGnebjH+4/mzMnavkDmXdpHAzA5lK+TkOTgfb8
+	 twJiUDOEnvk2ws3qb8gaMFmtJJk+G1nVMCDXOqTcUcM8PXDShvJhuQgnui+1QHoK2rhuV
+	 zspoGDLUYLbbV1FDeYmYavE+HJuHgi2v0seIzAnHcPquSuS4yZbt0FyJlKCblQ/EX+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Mz6F04o9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.140
+Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020140.outbound.protection.outlook.com [52.101.196.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F807606A322;
-	Thu,  3 Dec 2026 22:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F807606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B35606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B35606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=cuI/woNe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1796335998; x=1827871998;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=tzwdtV93jwZS463rH/Pp8l/3tCdUeYUR6uKCtL1ipsw=;
-  b=cuI/woNej1CWxAOywXIrBkXBOdb4lFc5TcMO2i3RcQ3gQrYDMNyD8cQL
-   vShivbPO4vKHfyEp+WJBsx5zafV4tVez4SyPXql7++EvqXoPX26WT11OA
-   5gK/Y5sxBrtsPxlsuj02JT3vyMhEQaNwfevhrQ7SLrswHdEf5CGvvkOAA
-   59v2Jg13f9RvmH/gHkNt6ukZZfQ20BTJF9khG9/3KojA32I72Vhba9LOf
-   nHwYOb3RVo7uthEqhxH6mekOiCAq5FacZCkOralcKBDYgUfBIT+lBKY/b
-   Fg4yVOlxSrpdnQ3py2cgQdKMW+iZee38ndD8yYLGJsiwWqeOHqAU64b0M
-   A==;
-X-CSE-ConnectionGUID: r03qW3t5Q+Knn6PPD1noKQ==
-X-CSE-MsgGUID: 1SS3y3DxRF6BoSNvAkk8VA==
-X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
-   d="scan'208";a="35680336"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:13:15 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:18837]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
- id df297cc0-cf33-496a-b0b2-070ec66cac54; Thu, 3 Dec 2026 22:13:15 +0000 (UTC)
-X-Farcaster-Flow-ID: df297cc0-cf33-496a-b0b2-070ec66cac54
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 22:13:15 +0000
-Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 22:13:12 +0000
-From: Ahmed Abdelraoof <araoof@amazon.de>
-To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
-CC: Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
- Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
- Prateek Nayak" <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ahmed Abdelraoof
-	<araoof@amazon.com>
-Subject: [PATCH 0/4] sched/core: Core scheduling beyond SMT siblings
-Date: Thu, 3 Dec 2026 22:13:03 +0000
-Message-ID: <20261203221307.86078-1-araoof@amazon.de>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Mz6F04o9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cCi+H9lpPviFR+mNtIh+nULOM9td2IiZy7s83UkKVvyWtb3P2s61fzMNXEQs9LgZHeRIyTLIoT2eH3A5uQZcCBlMHmvp13WPwFWH1SnHji1o2DRFWyqStBbkq0w9i9lZVjIz5WrDE44OjsFp2UxR50xR2EExDfoviUBaRodXCYLiG72p+A2GraYnN968hb1Dr83a2XnrQEBtzCVMRNX5F27PHNmX8PPZH6BCGP9+DUWc+YzHYwfxUh7KwtpvnbgiEcmgjDTW/DL+HQPgaOp8WVfT2hY5NRt/e8obnUu3b6wWqv1JaivsBggztINSrqmI2CDLRg4U2OymzkKPKifo0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y6FAO2YqdPEqGrzguxVIs//eif8nRub4gRxjPuylW2c=;
+ b=emZa3GBHygNvDVqNL5xvSA2OEfT/MtS229KECfN1itE4uf8Bu+JiRlA8YFOziCu/4rsNy4GeWp0xp9czkV+yrltrZjIArIY5RCZfvYHaTOh7Ii/syx9IWxkY29VXREjXEfFAQE0myKV+vJKVgxuxc7upQ1cRZo/UzF/OOQzajljoBezSY7TGsbf/wXLoM5spshCPeToOSWWEtcFHbx5FzY4UQH1DS/YF2a3/zkgNr+S2+9gH/e4bpZC9MN+LXlHE7r7vZDxtOK+C0P0PyBbwFBS+b0SsmNlatVAdLAQZfjq4y+aV8nhl2YAFYqG2xCfNn9c7C/mhvhuvkvPYO1+nQQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y6FAO2YqdPEqGrzguxVIs//eif8nRub4gRxjPuylW2c=;
+ b=Mz6F04o9qCXZfPjFMu2XOhnRdyndYt36ucRlyW+RUlsEZUezsEGEqr6SgNKwcGuGFMhr4tyQCiOEt8zpyu/PT6G4rofcH18/eCnx5Z8fyuqG4fB4qJiQcbr3mIxv+WtvpLhTEcqn+qx/3dhbOBncjdJYU2GCGZvV3QjYfMa5Rak=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOYP265MB2048.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:110::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 22:13:18 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 22:13:18 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 22:13:17 +0000
+Message-Id: <DNBFYSV4GLT2.1FCAE4NGEB1UF@garyguo.net>
+Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/2] gpu: nova-core: mm: move TLB register access behind
+ the mutex
+From: "Gary Guo" <gary@garyguo.net>
+To: "Danilo Krummrich" <dakr@kernel.org>, <acourbot@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261203215019.2870117-1-dakr@kernel.org>
+ <20261203215019.2870117-2-dakr@kernel.org>
+In-Reply-To: <20261203215019.2870117-2-dakr@kernel.org>
+X-ClientProxiedBy: LO4P123CA0480.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:1a8::17) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,36 +98,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOYP265MB2048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 85411e88-70cb-4d9b-3bf2-08df518aa239
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|366016|376014|1800799024|261102123227099003|261021123027099003|10067099003|261021121427099003|261009223027099003|56012099006|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	oICVQBqTGA+tDXE73jVTDpWdSQDnT052+CBojqK472pQsE8H5dfmwsrr7XhEJZOP5hbAhAFy9wkeKqNOFZS5pSFjo6uCHjz1Gc0g6MQd0YQf4hX7XaCLdfwjvgL5lIrPTNlXnzaTB26NAwjKlKD9A8kY8JktnZSN/HF0H8nLM0H7DLnB21slkzgboDjzipVZXR5RNH7AQo5k6tt64lKrN+twxU+66ZdlJ6ffYKi6tn7dMLAHmoyZUb4JKTwMIGCWVSIxGe9jdHycgBUmpHC4H/y+4nTlxv6bCADk5kN4HdubBlWJ2ZorcG+1eP1F49/MrKU6OTSMiOzUFlu1b6cpRZrfjE5KARJIgcuOisLaKP9Jlmj1hlENY4mTAJSzhF1SlB/zyAZDeAeenoUPOoVJpM5qNdRMjqCMKZ1VEUZH29n1FfK88nYUpUQsugJUs1T8zkcKsU9OoJ3TuEwMotDvUHyy3QyOfRfq/Hk86EabIq08OnuL8nF7JU7wLAckSCojw7yuA4ZaQtoDgtNXQaaSX+vVhKnQGXV3zihtxdHI1hbvo7vdPLf6sM4Rt3En2Hk3g4hWOSj6QVTQWThMXhLYHE3/1dgvC/08tC+akV3mWl3o36jrYB1IGg1Uxb0jhkDj
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(261102123227099003)(261021123027099003)(10067099003)(261021121427099003)(261009223027099003)(56012099006)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Q1I0aWkxM2JJS1dPTktxR25pRmpBVWNJd3FKVFNyaSttM3FPWnBFVTlvZjc5?=
+ =?utf-8?B?dFl5MjhEdXpkWW9BL0duSUhkVW9GRjA2d0MyeVd2aDFPa0syaEZRTXBCMkN0?=
+ =?utf-8?B?WStkQkJGRFIwNzR4SXA5YUlQUUxBRjBaRjVkUjZjRUR0TFpzbnJ4QVhEODAy?=
+ =?utf-8?B?WEdrVEN3RFlnYSttbEdNTTBlTy91YkU1ZTdZWjBtZFhQTk5wSG9JSGRFWlli?=
+ =?utf-8?B?UUltZ2YwcnhnRWxwSEpiRWRYZ25sOGpCdHYxMzdzK3JpMEhlZVFsakNHbDFt?=
+ =?utf-8?B?OGdhUnRtWmNCOFdiWHZnUkZIRkZ6U1hqdGVlMjNzOFVacHNUcXFjUFdyNm54?=
+ =?utf-8?B?dlpPL1J6K2JQZEJ6TFptcjZKNEw2dlhYeWwvR1IxcGl2WTVKSTN4SnhjK3B1?=
+ =?utf-8?B?OE9HQkc3VDN3Z0J6aW56TEpYbDFiRVVESTgxdWNpZnVvc0dxcVZaREVIbmEz?=
+ =?utf-8?B?VW5BcDN2cm56TFJzZkF4TUtXTE5oSEpBM253cWdJa2lGaFlWcFhhZ0cwTlZS?=
+ =?utf-8?B?U0pBS1R4OGw1TjZtcHhmaE5LQXU5c2xEd0M3UkFJU2JPNzdPUFN1UFJOb29j?=
+ =?utf-8?B?Tzd6MzVzMi9jNUFISGkrQ0hrZlV2QWRRdXNwZjdLVEIxM1IrOFNWVjRlOXFK?=
+ =?utf-8?B?YUhzL2ZTdXRxSjRaMmVtY05sVUNyWjB4dldyUjl5YWhBMXVYWmhsb0NQaFR5?=
+ =?utf-8?B?a0RQQUs0ZC9WYjJDSEVXUlB6QnlSdnhLNUNtUkFtamNmNTRSK21aS1BhbWpn?=
+ =?utf-8?B?QXlyVFhtZXpPYk9uS3ZCeTM0U2lEYll1bEs0b0FoajNudGZWdGZUdzF4bFYw?=
+ =?utf-8?B?dk9rRHFiQlNWVFBpbEVKdzJ2Y3hXeDFTODdoaGRCcjc4azhGREkzWktnaGpz?=
+ =?utf-8?B?WUZUZlI3aGZpVkxBU3NPNmVNUFNSbDJGU3JHWGk0ZzhQNW42Wkl5T21KaU5J?=
+ =?utf-8?B?QnlkeEZqWlNOMG1ZSmZGOXhMMjBrRUd1L1haT1NpSVdWTlk5bGx6V2NhUVlz?=
+ =?utf-8?B?MXVxZHFleGJMS3pmSktlN3RJanNDazVWQk11NGdLc2hWS1diOVB2UFhhNlA1?=
+ =?utf-8?B?RTBzUmplUGFST1NHSkxuTUdNK0NTUkJHYXF1Z1gyNTVDQzJvQko5aFV1VUZv?=
+ =?utf-8?B?QWNQaDJ2aVlJczZrOStwRlRHeU1qUXVseEVZeG9VdXIzK0dMVW5qZjM4Z2d4?=
+ =?utf-8?B?VEkvTVB0TTR0b1dEZUxyK2RIYlNxVkRHbys0VVhRaVp0TkV5Z01aa1dYRDdo?=
+ =?utf-8?B?VjlqSDJVRVVTaVBid2V0Q0lrMW5oVnpHWWwrM3MxOVJwTkh0L21JTkxySTZy?=
+ =?utf-8?B?UnhCM2pBVS9lWFlGK3plZk9yT0JrN24zRFNURVhvZmZaYmdDcTFISHpNeEhh?=
+ =?utf-8?B?KzlHK2hCcDA4dWhUZFkzbk9uWkZwZHFWN0RIRVRkdlpYeitxdCtYTFlqb3dn?=
+ =?utf-8?B?MGxUaFZqUjYvSFJJYmMxVWVmeUpodWJZUW12ck4yTU4yZFFzcEFCVVhKT1hO?=
+ =?utf-8?B?Y01HWVgzNGMxOXlyVWdkSWdNYnVIZVNyVENoYmFSTEM1YmdsU09HZWRmKzlF?=
+ =?utf-8?B?V1pKWW9aWCtaZTNQd1JoZUNqMkljNk1ZVFROTE9mZnVjVUZ1dWRsbHFGMU83?=
+ =?utf-8?B?enRaY0doNDJjWnZSZU1JV2lrMzNNZzJLTzJXaW1KUnVxWGFtSVlMbmJOMUht?=
+ =?utf-8?B?b2Nya0V5SDFja3pPZkRuRllLQUc5MGxpTjVuTk9ZdGVRbFhDQ3duK0FiNkRW?=
+ =?utf-8?B?Z3N2Zm5CZm9GNkhTY0ZIYTlZb1JIU2xqTXIxYmFld0l4ck5KSzVGaHRrWFVZ?=
+ =?utf-8?B?R0JSQ2hEdW94SmZnbzhaQUEzanVBK0paaURENTVkTktkYlRyY3laUVVXZ2Ev?=
+ =?utf-8?B?WnJsN1QrbGs5by9OWWNQZ1V4VTNEZW1kaHRUR0xWcisyS1BrSU9tQ3ZheXhT?=
+ =?utf-8?B?cmRZWVdUcTF1Slh6RWNJWWVkUEhyMGg1aDhSSS9qZWUrSzBEUXRmWHgzVlFp?=
+ =?utf-8?B?dmZRSGZBOTgrK2RuZDZaNEdKOGovQ0tWaVl0N25oUmxXdWVqRjc4U3BkMnlx?=
+ =?utf-8?B?T0FHVUJZeis0RkZzdmNNZkJFcFYvMHpRaysxaFZ5Q1Y0Mk1tUE1TOGJYNkFm?=
+ =?utf-8?B?Yy9lVnpSZ0Q5U3REcFRkMmJNZjBIeXJIMDlveUg5bnhPVTYwZTlxUnM4dWtK?=
+ =?utf-8?B?MWlPd2xYQXhpeW03ZEZVT2IzK1ZLWmpEMHZEMENZZ0NJblp0R3lHU1pjN2VY?=
+ =?utf-8?B?SE5qekg4aFEyL0ZmUzFhV0N1MXpXZFlMRjJuRjR0NVhxK3JkM3l5US8vV1Fu?=
+ =?utf-8?B?THhMb0kwKyt0TkNRdXlzUmMwNnMzNmR6Ti8xN3owSzRBWW5FRmtXUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 85411e88-70cb-4d9b-3bf2-08df518aa239
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:13:18.1048
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HJFOE/W6FkY2HGDVuL4daCcU+JMbD1xUBH2M5aZ0dYd0tIPilI24jPFNa2PBYjEloEcbVoTsyytw4e4o8uxs2w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOYP265MB2048
 
-From: Ahmed Abdelraoof <araoof@amazon.com>
+On Thu Dec 3, 2026 at 9:50 PM GMT, Danilo Krummrich wrote:
+> Store the BAR reference in the TLB mutex and use a with_bar_locked()
+> helper to serialize register access. This makes the locking requirement
+> more explicit (e.g. when adding operations such as fault replay and
+> cancellation).
+>=20
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-Core scheduling isolates tasks that distrust each other by never
-running them simultaneously on CPUs that share microarchitectural
-state. Today the isolation unit is hard-wired to the SMT sibling set.
+The use of existential lifetime here looks okay to me.
 
-New processors can share an L2 cache between pair of cores while
-providing no SMT at all. There, the SMT sibling set reduces to a
-single CPU, so core scheduling has nothing to isolate, while the
-shared L2 exposes the same class of side channel one level up.
+Acked-by: Gary Guo <gary@garyguo.net>
 
-This series generalizes core scheduling to a configurable isolation
-unit and adds support for cluster unit, which on x86 is the set of CPUs
-sharing an L2. Two side-channel classes motivate this:
+Please have Benno and me is the cc for use of "advanced feature of pin-init=
+"
+because we're keeping an eye on it's been used in the kernel. (As mentioned=
+ in
+my PR to Miguel
+https://lore.kernel.org/rust-for-linux/20261012184429.1613374-1-gary@kernel=
+.org/)
 
-- Cache-based channels (Prime+Probe and friends): if an attacker and
-  a victim can co-run on cores sharing an L2 between a small number of
-  cores, a reliable cross-core channel exists. Restricting each cluster
-  to same-cookie co-residency removes that concurrent precondition.
-  Attacks that span a context switch remain out of scope, as they are
-  for SMT core scheduling.
+Best,
+Gary
 
-- Frequency-domain channels: one core's activity modulates the clock
-  the whole cluster observes, leaking information without any cache
-  traffic. This series does not attempt to mitigate that class; it is
-  future work.
+> ---
+>  drivers/gpu/nova-core/mm/tlb.rs | 70 ++++++++++++++++++---------------
+>  1 file changed, 39 insertions(+), 31 deletions(-)
 
-base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
