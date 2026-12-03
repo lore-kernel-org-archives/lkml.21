@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291633;
-	b=ltPfM9d2Wmp8pfUa24uKNvWwlrtMskGu455cXtu5K+S57oLVTcUTz2pKEmo3R0+S8rZk
-	 qEhRnfTQRL7zkkV9J/Lmdsh685ekQejf1hyNzSpnDYd88QcElbo8wjziv3WGXru1gQwC7
-	 VNw7OHwxUrGZU6u2AzHX72qmYB3akSmWGb8hr+JOCbj/J2cOOds4MLGPivqFWs++oHPwR
-	 hOphjyRy+wsWD5WToew5DLEW4NNgxIQyLmmiAOapNfoEx5f0s9hYw4QT0EtdbtJKc93tf
-	 8R8sdzzMIPuUOsUnwoB8e36iCGB6gxSeo5iUCez4OEnypkNFBnsD8xGd2+26QsKj64w==
+	t=1796291637;
+	b=y235eVRG+Ehh0HIs4D5LmKhvtkr+/zETgvndJw7BS+9m07udF0rFRvAZ/Ng0AAhaH5Ls
+	 4sUaWgXenQwVPPAzEB33RXSs1JO9ObCBPof1LzNt60lyF9pYR2nJo+7h+QwILl5yUe0Ha
+	 WLSV3n1NWIVW9/lJCjwnHucVsXvIUZe9iHPdUGQKT3g7lZOswUMUFgcfbpnZOM8HAjRPC
+	 A1KfXOkXIz6vV9YihcK5L6Tienhhh7MagMkKc5+7AHoRaR69tX+yPlbuJ252lU2StVS8w
+	 ZXqayYT9WotCXb0C+jbPFOln9GMOANjrMzRi4bgkUbGOcOENcyoEJJUzIK3w3NOnDJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291633;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=d3+0+Uq2eTriRrvEvpbY7pNHoGi7zrlEpLOVvh8zYds=;
-	b=2ZzsEExCp/lZLM6Ll1oNHDzK9E6SB6exR4R1OY1PTjfMjodtlV09qOfns8V/uYsvpjSA
-	 DvJl3IlXGGM1xPE2+LOqt/VKr2nHXAfId71b8tcMAWe5kjS2/kRZZYS+FfIIMmbHpeudQ
-	 YM/kh9pFUoq4PDI+X580BbuBwLfsaXSIrBr1FFSd1S5PgGBheu9DgXBj+ZHtGJER8Au+i
-	 JgNZYqqur43IoQYxKk6PyyEkphvb5KeltNQXz8TyrZUmiAFnHr0/r+C1OtH+NBqciKYCK
-	 zzhHn+/xuU98Sxbrs/BKxa+Imr7pcSxzfuVFr8c+0169W142Ub7WEcRxtKKgzY20Myw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291637;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FPPIjmlyur8Ix+WDnEHTQfrJC6FVUx7zXwbXsKy+bD0=;
+	b=CA4wzUGsOz4q+2MHclY/C0OflUWGikOIlxO4WupFDTT5YwZu5XQHlTjE4rr7kiki6rJY
+	 D4zOveBYxv8yeNdfKhd+UrTw8oQMVN8PkX1LHTgF0r1x1EJNrALYF/zsrK+nivfFddprB
+	 Q7eEgA2nFAux58JYsrhAW4Dd/hJ0TLja2yMCjK4jvW+FUa2Ag53WrAyn6f642zsq6T1ki
+	 enNnnWCgAq4Q1BJ6HnLzmJjso1xmVgKxk/solP/x5whIqfaXio0iPLvpMqsUEMLO0cfqY
+	 26ILplbnxcT0xVB4u6HrkPjSMWKjjh0fIx6Z6dMlAHQnHUpv4AwvTVxhriZRQuFyykw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="X9j/tcKb";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3EE7606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3EE7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGNcJnmQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A64606A334;
+	Thu,  3 Dec 2026 09:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X9j/tcKb
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 644CF1516;
-	Thu,  3 Dec 2026 01:53:49 -0800 (PST)
-Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 76B3C3F7D8;
-	Thu,  3 Dec 2026 01:53:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796291632; bh=8PkTu81iYHmDXg+cXWxKV8w6EMZBWjqPDKKWIeFGw98=;
-	h=From:To:Cc:Subject:Date:From;
-	b=X9j/tcKbFMYmu1FNRqt6IysKepdLfU89jz0B7SYH/IIQBXaPBwMaNfWvQfmut/lla
-	 XpWS9J907M7RLysYR82VO04Ly826O5gZjJgNp5PbwMeWPbe4tUwTHwaDgxTHkERlR1
-	 Aaw+rOmCPHIbjDe2znAVhUuWsZxNvfThIkfoTCFI=
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	radu@rendec.net,
-	tglx@kernel.org,
-	lpieralisi@kernel.org,
-	maz@kernel.org
-Subject: [PATCH] irqchip/gic-v5: Rename gicv5_hwirq_init() to gicv5_hwirq_set_priority()
-Date: Thu,  3 Dec 2026 09:53:38 +0000
-Message-Id: <20261203095338.111945-1-vladimir.murzin@arm.com>
-X-Mailer: git-send-email 2.24.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGNcJnmQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501381F00896;
+	Thu,  3 Dec 2026 09:53:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796291637;
+	bh=FPPIjmlyur8Ix+WDnEHTQfrJC6FVUx7zXwbXsKy+bD0=;
+	h=From:To:Cc:Subject:Date;
+	b=FGNcJnmQr6rlphHXLqUwTk0oGGUX4EUmId4lJVusMsOuGZpbqSc8K2h3dRHOooKZg
+	 11Y5OMWadRiPColPmZf9XGNkjykkVPPyboeSpnrDGhhecOkjHprzGTowTz9DPA9okZ
+	 +SYgEF6f0VVSfi0hSMSbeufUKGCqaKyeieW7JZCpD2/I1+nha/7+70th3lUT3KrPNQ
+	 BH4i+v+lTjSjnNvwUwUci6H0w2TQ2EPfHaIpuJR4RpzwZm86imTUxi9asdQqdOsztF
+	 rFa1oKRSSh8kVWah1K+XeqZ4VxfbeEBXTxr956FoHnHjaeJLlN8P7NYQYjcW50xVtI
+	 rr9jexae/tPzQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] tracing: Fix readonly backup instance blocking reads and autoremove races
+Date: Thu,  3 Dec 2026 18:53:52 +0900
+Message-ID:  <179629163198.2691692.6206990932650792224.stgit@mhiramat.c.googlers.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+User-Agent: StGit/0.19
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,65 +59,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
-IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
-priority. Rename it to reflect its actual functionality.
+Hi,
+ 
+This is v2 of the series fixing three issues in read-only backup trace
+instances introduced by commits 2c79da099aac ("tracing: Make the backup
+instance non-reusable") and eca33fdab47b ("tracing: Remove the backup
+instance automatically after read").
 
-Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
----
- drivers/irqchip/irq-gic-v5.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
-index 8c0303af71e7..14ed0c384f72 100644
---- a/drivers/irqchip/irq-gic-v5.c
-+++ b/drivers/irqchip/irq-gic-v5.c
-@@ -85,16 +85,18 @@ static void gicv5_ppi_priority_init(void)
- 	isb();
- }
+The previous version is here:
+ https://lore.kernel.org/all/179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com/
  
--static void gicv5_hwirq_init(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
-+static void gicv5_hwirq_set_priority(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
- {
- 	u64 cdpri;
+Changes in v2:
+ - [1/3] Check trace_array_is_readonly() before O_NONBLOCK /
+   SPLICE_F_NONBLOCK so non-blocking reads and splices return EOF
+   instead of -EAGAIN, and return EPOLLIN | EPOLLRDNORM in trace_poll().
+ - [3/3] Consolidate trace_array_destroy() and instance_rmdir() via
+   try_remove_instance(), and keep returning -ENODEV after
+   flush_workqueue() to avoid double d_delete_notify() in vfs_rmdir().
  
--	if (hwirq_type == GICV5_HWIRQ_TYPE_LPI || hwirq_type == GICV5_HWIRQ_TYPE_SPI) {
--		cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
--			FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
--			FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
--		gic_insn(cdpri, CDPRI);
--	}
-+	if (WARN_ON(hwirq_type != GICV5_HWIRQ_TYPE_LPI && hwirq_type != GICV5_HWIRQ_TYPE_SPI))
-+		return;
-+
-+	cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
-+		FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
-+		FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
-+
-+	gic_insn(cdpri, CDPRI);
- }
+1. Empty read-only backup instances block indefinitely (or return
+   -EAGAIN on non-blocking reads/splices, or never wake in poll()) when
+   update_last_data_if_empty() returns false. Patch 1 returns EOF
+   (or -ENODEV for TRACE_MMAP_IOCTL_GET_READER) for both blocking and
+   non-blocking callers, and returns EPOLLIN | EPOLLRDNORM in
+   trace_poll().
  
- static void gicv5_ppi_irq_mask(struct irq_data *d)
-@@ -733,7 +735,7 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *domain, unsigned int vi
- 	irq_set_probe(virq);
- 	irqd_set_single_target(irqd);
+2. __trace_array_get() rejects opens with -ENODEV as soon as
+   tr->free_on_close is set, breaking multi-fd consumers that still hold
+   open pipes while reading stats or truncating the trace file. Patch 2
+   tracks queued autoremove work in tr->autoremove_queued and rejects
+   opens only once autoremove is queued.
  
--	gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
-+	gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
+3. __remove_instance() calls cancel_work_sync() on autoremove_work while
+   holding event_mutex and trace_types_lock, causing an ABBA deadlock or
+   UAF/ABA race when rmdir or trace_array_destroy() races with
+   autoremove. Patch 3 lets trace_array_autoremove() exclusively destroy
+   tr once queued, and consolidates trace_array_destroy() and
+   instance_rmdir() so external callers drop the locks, flush
+   autoremove_wq, and return -ENODEV.
  
- 	return 0;
- }
-@@ -824,7 +826,7 @@ static int gicv5_irq_lpi_domain_alloc(struct irq_domain *domain, unsigned int vi
- 				    NULL, handle_fasteoi_irq, NULL, NULL);
- 		irqd_set_single_target(irqd);
  
--		gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
-+		gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
- 		gicv5_lpi_config_reset(irqd);
- 	}
+Thank you,
  
+Masami Hiramatsu (Google) (3):
+  tracing: Return EOF on empty readonly instances
+  tracing: Reject backup instance opens only after autoremove is queued
+  tracing: Fix deadlock and UAF when rmdir races with backup autoremove
+ 
+ kernel/trace/trace.c | 110 ++++++++++++++++++++++++++++---------------
+ kernel/trace/trace.h |   4 ++
+ 2 files changed, 77 insertions(+), 37 deletions(-)
+ 
+ 
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.34.1
-
+2.56.1.911.g883d8bcb20-goog
