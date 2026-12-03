@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286386;
-	b=3ralGfAJw4g+JcQbf+ZAqRwqcxCw0r29O5UN7EIwEzLagrH6epI1e2ZQoXBhaU+65VnW
-	 UmY0f8PBAFBzuiXbT919Jk4Zr+R08Iz6KFZzkTYA8vHLOZIy4b+SXlulAi7tRckTEJDTr
-	 6v21IWPRUoYiuGVRwyPsOukYj4EodHih9uuJRIukydxOAYfkbd5FMcWVFyKm/K0Y9m0RB
-	 x1u4hzTAhaoBNewWzNmJoLRTuPIwhzish/oWJNFYQLn/0otCnm31ejJ92tN1IELu0onUf
-	 LQRwzME5hmLYDPr0jvf0kGKeoYFjkP9UiW98knH9Ql/OwPfhuHvtfJQpkleNKGPdEog==
+	t=1796286381;
+	b=uyPMqR+27eI8czYtEE6ACLE3VJ+Wnqs35SE67975LbTHetO7QI4s/1GUBu7yP4Z09jUX
+	 81B86QZr6HkR/71wGkvFy5QOfx5/REHgmnxudvudSocdqYS1pj+yYq5e3yISdf73rbJ+b
+	 UTJ0+CLycx6IUnyGhouzfXJnBIs5Chwudr4+iaYirfiX5WVSf3S6pUDACCBdKGOD5SvJi
+	 Y0wy6pgzoSTlUM5ajMUqktmCQCh3NPpaLKWE/yu3QW7jxptQUKKlauHpC8oCXNB1C1Nk5
+	 1pR5+brTIK/3XhzVg8YGkuJMLvGpOQ90pFIDIVYHV2Lrhz+BKFColNRN0wPRyyL5vOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286381;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lvK1QIx3cd4HiGCClwKe4o/9Er/ZtVVaFNkXx8SAU5c=;
-	b=OVeSZFFYghDGSJb6/45XB/t9ZmgVm/rKZxdxBQCnqi6UUCsBs9QGSC9fRdwAQZKi+Xco
-	 19I04tB1Ibp1wXdJRejefhGBm9VO55TCC9wEA1lAetq0w5qOZK7vuyaGxlFSkGuDeSOQM
-	 7QbRBcBrO7CFMGscq5BU0+ScwTVnev+WJctwv7cX/0SSv31SGZKjEIWjyYR567fqKkb9l
-	 73s+Y3q0fvUdw3+Kbq7F14unp7XRV4XdrAjN+JOoRUFI/c+uUoKIjEOwdNiz4Q4xqvLkM
-	 +LFeE6owT6gSLk2PpGuEldeCEEVDHBvtkhVFCuDHwydziwPIt2+FrBQnIHGj+is6w8A==
+	bh=jOgIiSMPKgLnFFX+SBIKQLR067D/OXtYRfGGww5gYR4=;
+	b=JUu3pYTP2/ekvUrkC6VJR+vFn1uXPsWXXyWqlxLaUWmR7/0h5uBdOH+rflQithmMNl8V
+	 QnhIovi0cOB3Rnmy4FUSF/EwpgwqRlc2O9tEaNjFKOko5vjPQT9bVsMG+3FQ44b6NVdv9
+	 HZTVrP0QO2oHFNdGm+xpfL/Ss7yqx5f42RTmgN1jUqtoerdBJfXDNsxZZJqQVRqdKqD4/
+	 /R86tUzOuvyavXvo6AA5SR6dqg4JsEUxyQ2VWwmlcVtLM28mMxaSoCW32vIpXZcy68TXb
+	 feBG6vuDs93fhZjpXOu9hGqeYTTUIURky82c9qi8Qr2vSpNV9gHGGEMhBJH77/UK6Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwdHZ9wN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOD1urdy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCCF606A69A;
-	Thu,  3 Dec 2026 08:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C99F606A33A;
+	Thu,  3 Dec 2026 08:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwdHZ9wN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931971F0089C;
-	Thu,  3 Dec 2026 08:26:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOD1urdy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A39C1F00896;
+	Thu,  3 Dec 2026 08:26:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286385;
-	bh=lvK1QIx3cd4HiGCClwKe4o/9Er/ZtVVaFNkXx8SAU5c=;
+	s=k20260515; t=1796286380;
+	bh=jOgIiSMPKgLnFFX+SBIKQLR067D/OXtYRfGGww5gYR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VwdHZ9wNPWaYx+gVCfbZNHQs7NvavSJRVQ3E9nnQTphbKZ42N4wnf+Uu/tPTWJsS3
-	 82TX6q1jcoxYMVddI6JmsZrhSDLxX5cMqMeNHOmP79WIkpaZDiLsO661aG9utEdqTZ
-	 6ooaJYftmGk/lurlikG4lai+7Cj7AhnqmD0OCNmB77rNyOZl9l2/oejeDlVIM5p1oL
-	 f6qKipggWMuISEik/Uh3TdZd9H7NECUbf0q//QFStv43W1/OnFSdH2m4+lNPr0wVeD
-	 OAHw7IHGz19DbiyKRVTHmugp9TVBTP4wKGU2CbpE8JWSm/V8XcJxXveY9dX1E8kN6/
-	 N761LHwKutyTg==
+	b=XOD1urdyEpY6E7AZbZ37LXr1UmNrttPXuTjGj8d7/QEgtfA1l/SoFMGmC11QPBYKo
+	 sXcZ4FsZFvxj9nM9+aH6hkZX8rvQq9vKEFSC31Wc2WFAmYmyRbk6t7UyERnhi2Eewh
+	 HO6P0wPtZOOT0BBuS6meMYkLAworZz42a6j6eUu358N+0HPtuM5piuYmFB5bgA06SM
+	 fxrBoUj4MenSAeDjsV5Uoyn/OYsS2W0xg/HjeTQ0Ck6BTNV1RWp0WYPmwShjjnThhR
+	 H7H7kqGUwSSRN4tFvni54huzbUdSphLO3V8r3e1DBf2UpwFq4jCVw0SUUwNscfRO1M
+	 LVH7Nl9tgpvvQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Maxime Ripard <mripard@kernel.org>,
+	Carlo Caione <carlo@endlessm.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 04/10] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
-Date: Thu,  3 Dec 2026 08:26:05 +0000
-Message-ID: <86a3f253a3abda0064b739d546a8a05285aafc3f.1796286324.git.lee@kernel.org>
+Subject: [PATCH 01/10] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
+Date: Thu,  3 Dec 2026 08:26:02 +0000
+Message-ID: <cad4c44a40b888575f1978d2245d40af6b9d8121.1796286324.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286324.git.lee@kernel.org>
 References: <cover.1796286324.git.lee@kernel.org>
@@ -66,108 +70,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvmem_cell_prepare_write_buffer() assumes cell->bit_offset is less than
-BITS_PER_BYTE.  When cell->bit_offset is 8 or greater, shifting by
-bit_offset and passing negative shift counts to GENMASK() or right
-shifts triggers undefined behaviour, leaves leading bytes overwritten
-with zero, and places the payload at byte 0 instead of
-bit_offset / BITS_PER_BYTE.  In addition, the carry shift used
-BITS_PER_BYTE - 1 - bit_offset instead of BITS_PER_BYTE - bit_offset,
-and the trailing-byte pointer p was left at byte 0 when bit_offset was
-zero.
+meson_sm_call() writes the signed Secure Monitor return value into its
+s32 output pointer and returns 0 whenever the command ID is valid.
+meson_efuse_probe() passes an unsigned int pointer to meson_sm_call()
+and only checks for a negative return value from meson_sm_call() itself.
+If firmware returns a negative SMC error code (such as
+SMCCC_RET_NOT_SUPPORTED), size wraps to a large unsigned value and is
+assigned to econfig->size.
 
-Split cell->bit_offset into bytes_offset and bit_offset modulo
-BITS_PER_BYTE, reject bytes_offset >= cell->bytes, preserve existing
-leading bytes via an aligned read from cell->offset, bound the payload
-copy to cell->bytes - bytes_offset, fix the carry shift and trailing
-byte pointer, and mask the trailing byte before preserving its upper
-bits.
+Change size to s32 and reject negative or zero values from
+SM_EFUSE_USER_MAX with -EINVAL.
 
-Fixes: 7a06ef751077 ("nvmem: core: fix bit offsets of more than one byte")
-Closes: https://sashiko.dev/#/bug/linux-aad5e2e4-4b14-43ee-83a5-ed1a2760358e
+Fixes: ad855eae6caf ("nvmem: amlogic: Add Amlogic Meson EFUSE driver")
+Closes: https://sashiko.dev/#/bug/linux-0667e60b-53c5-4a5a-b9b4-bb6f8d7eb500
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Dmitry Baryshkov <lumag@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Carlo Caione <carlo@endlessm.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
 Cc: Srinivas Kandagatla <srini@kernel.org>
 
- drivers/nvmem/core.c | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ drivers/nvmem/meson-efuse.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 83ed6d4e3c5f..e7c687cb6ce6 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -1765,33 +1765,46 @@ static void *nvmem_cell_prepare_write_buffer(struct nvmem_cell_entry *cell,
- 					     u8 *_buf, int len)
- {
- 	struct nvmem_device *nvmem = cell->nvmem;
--	int i, rc, nbits, bit_offset = cell->bit_offset;
--	u8 v, *p, *buf, *b, pbyte, pbits;
-+	int i, rc, nbits, bytes_offset, bit_offset;
-+	u8 v = 0, *p, *buf, *b, pbyte, pbits;
-+	size_t copy_len, lead_bytes;
+diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
+index d7f9ac99a212..e8f384098be5 100644
+--- a/drivers/nvmem/meson-efuse.c
++++ b/drivers/nvmem/meson-efuse.c
+@@ -51,7 +51,7 @@ static int meson_efuse_probe(struct platform_device *pdev)
+ 	struct nvmem_device *nvmem;
+ 	struct nvmem_config *econfig;
+ 	struct clk *clk;
+-	unsigned int size;
++	s32 size;
+ 	struct device_node *sm_np __free(device_node) =
+ 			of_parse_phandle(pdev->dev.of_node, "secure-monitor", 0);
  
- 	nbits = cell->nbits;
-+	bytes_offset = cell->bit_offset / BITS_PER_BYTE;
-+	bit_offset = cell->bit_offset % BITS_PER_BYTE;
-+	if (bytes_offset >= cell->bytes)
-+		return ERR_PTR(-EINVAL);
-+
- 	buf = kzalloc(cell->bytes, GFP_KERNEL);
- 	if (!buf)
- 		return ERR_PTR(-ENOMEM);
+@@ -68,7 +68,8 @@ static int meson_efuse_probe(struct platform_device *pdev)
+ 	if (IS_ERR(clk))
+ 		return dev_err_probe(dev, PTR_ERR(clk), "failed to get efuse gate");
  
--	memcpy(buf, _buf, len);
--	p = b = buf;
-+	lead_bytes = bytes_offset + (bit_offset ? 1 : 0);
-+	if (lead_bytes) {
-+		rc = nvmem_access_locked(nvmem, ops, cell->offset, buf,
-+					 lead_bytes, false);
-+		if (rc)
-+			goto err;
-+		v = buf[bytes_offset];
-+	}
-+
-+	copy_len = min_t(size_t, len, cell->bytes - bytes_offset);
-+	memcpy(buf + bytes_offset, _buf, copy_len);
-+	b = buf + bytes_offset;
-+	p = buf + cell->bytes - 1;
- 
- 	if (bit_offset) {
- 		pbyte = *b;
- 		*b <<= bit_offset;
- 
- 		/* setup the first byte with lsb bits from nvmem */
--		rc = nvmem_access_locked(nvmem, ops, cell->offset, &v, 1, false);
--		if (rc)
--			goto err;
- 		*b++ |= GENMASK(bit_offset - 1, 0) & v;
- 
- 		/* setup rest of the byte if any */
--		for (i = 1; i < cell->bytes; i++) {
-+		for (i = bytes_offset + 1; i < cell->bytes; i++) {
- 			/* Get last byte bits and shift them towards lsb */
--			pbits = pbyte >> (BITS_PER_BYTE - 1 - bit_offset);
-+			pbits = pbyte >> (BITS_PER_BYTE - bit_offset);
- 			pbyte = *b;
--			p = b;
- 			*b <<= bit_offset;
- 			*b++ |= pbits;
- 		}
-@@ -1804,8 +1817,8 @@ static void *nvmem_cell_prepare_write_buffer(struct nvmem_cell_entry *cell,
- 					 &v, 1, false);
- 		if (rc)
- 			goto err;
-+		*p &= GENMASK(((nbits + bit_offset) % BITS_PER_BYTE) - 1, 0);
- 		*p |= GENMASK(7, (nbits + bit_offset) % BITS_PER_BYTE) & v;
--
+-	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0) {
++	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0 ||
++	    size <= 0) {
+ 		dev_err(dev, "failed to get max user");
+ 		return -EINVAL;
  	}
- 
- 	return buf;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
