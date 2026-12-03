@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310956;
-	b=kgwQfcX6LIUOnnPuvBvqWpqYHdglFR/jhNrqb5GYWP7fK0e2q0zI1IEbrcRFbXNZqzkp
-	 5BzcCGHcC7Hi7OcuDboZqBsB+aiS+tqXQ+8mrkJFlCzWJg+lDCLLMy9kJ5flHbNlf9UnX
-	 pI7TkJK+BKYgZCvZJomGsNQWxoeDpRtHKX5gppuNz79dAJZ3J4+iohWLByNCZqcJO4kBF
-	 t3E2fWGJ6DGXqPRS08sQNJKcPAmAtlxJo9XRKl0vqi0OQHXzxUF//Dz0e5zJz5x0Vfo2u
-	 vqspQbAUNTd5vKAoTTxJC7G22crNWaCHeuXtGvuSGXuycYlxNmQb+tdbmXGdXSieHvQ==
+	t=1796310948;
+	b=pykjF2AH3kc3wKZ4YjscxJupDqYfLrNS7XNAkFxYc5aRa8Wm6XIg/cnF1P3LhBTf8A5k
+	 9hIpeJ/xJZbMwMn3Yz5n+SkyCfxcpqVEwi0fcofQtTmMLAWNao3owvyBik9yojjJGFqQs
+	 zNu++ku3pdnjBqLFugFfaCqJegkFHnq8g+D2XSHPzO3vgd6elTwDhVocbzuQhhydxsuB8
+	 iyr60Y+RAPTiEFe3yRIRf1vg3NFZVaSskuoynCfk1nS1leOJaMSvQT6Ky2rjaVdQIPz4q
+	 pFdwS+h1KN7VADazBlwOacXJxYyOS2OYqS8CBwXNx/oA4dKzufpU6ik9nQP55m2A9rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310956;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Transfer-Encoding:To:
-	 X-Lms-Return-Path:Content-Type:References:Content-Disposition:
-	 In-Reply-To:From:Subject:Message-Id:Mime-Version:X-Original-From:Cc:
-	 Date;
-	bh=dPkpli/P5lopw22zzlnn8RD3IwSmD6gHXebR9Nlzmzc=;
-	b=mC0FwID+7CyWnMGru9Hr/NHqL60aEUM2Aef3iWLeAVW4hWARoO/mymAKzJwzkfD9+tTV
-	 NQq6rOQgegIMTOKTM4zAxXVuWGeGrm+dIjIbcqsJPdEu38m52hLiDL+bGsBWRevlj++J6
-	 uRBqMig/tAk+jP/VQeDNIloV35r5badDWqmLNHBdkTLlr+sQrN270JjxFxGmZWIj/evZw
-	 O/4Pdl1hzl+BABtUO0jU7qRJoWkJ8E7rlvBYRtvjnLU3I0uB33q5CD4ujqYvRvuEM40xj
-	 wbIYuuu3fMkuysCT4+UOO08abhDVUdxvyL1zuyymBRE5TRN+pa8Il4Ry1n19vYEbCXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
+	b=kg640hE0Lh30IqjWWilZgdr999oyycicvQmNimmeGBf2VWG2mc2RSucIjeU2bQorRbEO
+	 BIPacq8igVQSDUarZFB5Y/rrFml/yH7svhr3/EIjb7GL7OS3tUXUwTb1oz/TmH9w87x8e
+	 8ON4yo7iz7GVAbawvLDvZmmasG28xQ2cB4Zau3bJ4P2YoB/HckCpAlnPwlKV4XANDsiQu
+	 KW8iGk85n9JxtO06gkGUhGsknd7GDcnRxGCSj3VsUtodhcc7V3I84Dd//dkuTI3U+3N6B
+	 x4kAOhylUdZbwa41GQY4pkKzsA3XoDCYom9ZwgIkD+zVkg4GlxomR7z1VX9eQKd0QYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=H6EF5LVP;
-	arc=none smtp.remote-ip=209.127.231.20
-Received: from va-2-20.ptr.blmpb.com (va-2-20.ptr.blmpb.com [209.127.231.20])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E33606A33A
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E33606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456DB606A33B;
+	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=H6EF5LVP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796310948;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=dPkpli/P5lopw22zzlnn8RD3IwSmD6gHXebR9Nlzmzc=;
- b=H6EF5LVPWEIXKW/qLADQ7RTvDPdLfZijcrlh43wsbMFmowVugZku3Zg9Z7c/ea8+ZggcrC
- NNWQdMaTCf8SiJ22ioBALg4MCVToOmkPQonFaAa6lANMhJd6IFZGBgWfl1A7b/2XRL68UN
- BrNCJtaqcuuhilK4dtiUzh4Fj3NCOFnRyeZ9ySgV4PXkas3TMS6A1L0sfPboIWT9SO1uvf
- 5TrBT89ywSC7e8larMjvtvlBUSYdbZ1+g6yXe/k+tT01FFgedOJfKnM3Fq3scIRAnhVqLu
- VISRYVt7XFSOPrshNse+A2qWA0AJwyTh/q2tSxjc9PPGJkyaxZ7QTLE+LHRraw==
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Thu, 03 Dec 2026 15:15:46 +0000
-Content-Transfer-Encoding: 7bit
-To: "Robert Pang" <robertpang@google.com>
-X-Lms-Return-Path: <lba+26b1187a3+66aa72+vger.kernel.org+colyli@fygo.io>
-Content-Type: text/plain; charset=UTF-8
-References: <20261103070407.1211071-1-robertpang@google.com>
-Content-Disposition: inline
-In-Reply-To: <20261103070407.1211071-1-robertpang@google.com>
-From: "Coly Li" <colyli@fygo.io>
-Subject: Re: [PATCH] bcache: fix available bucket accounting in bucket allocation
-Message-Id: <axGGeIf7cRdA8eAT@studio.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36CD41F0089A;
+	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310947;
+	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gwpGIV3Hf9NnL2MywHTgvu0GZKA+af21UCPkvyznzE9QdiWovYa1CqNe3ZUPgn8ZO
+	 MdY2HP5CP5rZYhLdHFclJUUcV122LhBKUVBBYISvtj0BEXbjo9tf3TVZdBn56qdDlE
+	 cFi4jjiMCIyauqLBIMbWmbqPFvGUfz9QjvRhHQEJkLMOMhcCAo/K5c2ZocoeBWTSdG
+	 nRAs8UvFaCDRKcTQyJvXCkgK8cS6Tudk6aj061IAv869aXE8VV9+8VcsRYRVoZS9gO
+	 sUB/aYSiFvSpQFI+0Ks2NA3Nm1ro04VS+JCELBNj/gQ9A44hL5xQzzprAVCtQnmUoc
+	 JOrxEOd71G4Lg==
+Date: Thu, 3 Dec 2026 15:15:45 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Hao Li <hao.li@linux.dev>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, cgroups@vger.kernel.org
+Subject: Re: [PATCH slab/for-next v2 13/14] mm/memcontrol: do not allow
+ charging objects without SLAB_MAY_ACCOUNT
+Message-ID: <axGG6GrNXeJ4sKux@thinkstation>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-13-7c680f02a734@kernel.org>
+ <axF6fxtwhiVSmpwI@fedora>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +79,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Coly Li <colyli@fygo.io>
-Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Date: Thu, 3 Dec 2026 23:15:44 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axF6fxtwhiVSmpwI@fedora>
 
-Hi Robert,
-
-NACK this patch. Let me explain inline.
-
-On Mon, Nov 02, 2026 at 11:04:06PM +0800, Robert Pang wrote:
-> In bch_bucket_alloc(), a cache set's avail_nbuckets is decremented whenever a
-> bucket is allocated, assuming that the bucket becomes unavailable once
-> allocated. However, when a bucket is allocated but the GC mark is unset or
-> reclaimable, it is available still. This false counter decrement leads to an
-> inflated in-use measurement, which triggers cache bypasses once CUTOFF_CACHE_ADD
-> is reached, persisting until the next garbage collection cycle.
+On Thu, Dec 03, 2026 at 02:21:00PM +0000, Hao Li wrote:
+> On Wed, Nov 25, 2026 at 09:37:14PM +0000, Harry Yoo (Meta) wrote:
+> > Objects of a cache without SLAB_MAY_ACCOUNT cannot store the objcg
+> > pointer once slabobj_ext space is no longer reserved for every cache.
+> > Skip charging when __GFP_ACCOUNT hits such a cache, and warn once under
+> > CONFIG_DEBUG_VM to catch callers that did not opt in.
+> > 
+> > Refusing the charge here is sufficient for correctness: an object that
+> > is never charged does not access the objcg slot again, and the free
+> > path already skips such caches via slab_needs_objcg().
+> > 
+> > Cc: Johannes Weiner <hannes@cmpxchg.org>
+> > Cc: Michal Hocko <mhocko@kernel.org>
+> > Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> > Cc: Muchun Song <muchun.song@linux.dev>
+> > Cc: cgroups@vger.kernel.org
+> > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> > ---
+> >  mm/memcontrol.c | 6 ++++++
+> >  1 file changed, 6 insertions(+)
+> > 
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index a07cc73acfc7..0eddb16173fd 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
+> > @@ -3707,6 +3707,12 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
+> >  	if (unlikely(*p == NULL))
+> >  		return true;
+> >  
+> > +	/* Do not allow __GFP_ACCOUNT without SLAB_MAY_ACCOUNT */
+> > +	if (unlikely(!cache_needs_objcg(s))) {
+> > +		VM_WARN_ON_ONCE(1);
+> > +		return true;
+> > +	}
+> > +
 > 
-> Fix this by ensuring avail_nbuckets is only decremented when the allocated
-> bucket is already marked and not in the GC_MARK_RECLAIMABLE state.
-> 
-> Signed-off-by: Robert Pang <robertpang@google.com>
-> ---
->  drivers/md/bcache/alloc.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
-> index 3ec240ec685d..2d0cb9b414ac 100644
-> --- a/drivers/md/bcache/alloc.c
-> +++ b/drivers/md/bcache/alloc.c
-> @@ -446,7 +446,8 @@ long bch_bucket_alloc(struct cache *ca, unsigned int reserve, bool wait)
->  		b->prio = INITIAL_PRIO;
->  	}
->  
-> -	if (ca->set->avail_nbuckets > 0) {
-> +	if (ca->set->avail_nbuckets > 0 &&
-> +	    GC_MARK(b) && GC_MARK(b) != GC_MARK_RECLAIMABLE) {
+> Would it be better to put this check before `if (!objcg ||
+> obj_cgroup_is_root(objcg))`, so we can catch abnormal cases more aggressively?
 
-An allocated bucket can still have GC_MARK(b) as GC_MARK_RECLAIMABLE.
-Because current bcache code permits a bucket to be reused (if b->pin
-is 0) before gc thread finishes whole garbage collection procedure.
-In this case, the condition
-	'GC_MARK(b) && GC_MARK(b) != GC_MARK_RECLAIMABLE)'
-will be false, so a bucket allocated but avail_nbuckets counter isn't
-decreased.
+Makes sense, will do in v3.
+Thanks!
 
->  		ca->set->avail_nbuckets--;
->  		bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
->  	}
-
-Thanks.
-
-Coly Li
+-- 
+Cheers,
+Harry / Hyeonggon
