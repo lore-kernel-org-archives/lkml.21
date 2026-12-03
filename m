@@ -1,128 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796323972;
-	b=VazLJB5s8U9/qv7g4IywHxW4FlzbTPw9G7bBkKS8mtiIZVm+7RKPvTglcxYDEWBnm1z3
-	 kKv8JJe1cN6gcQRlFqF+C8zUXoKEkGrBM6f+d8U9iKagWwrtPikOjZNoqjm4R5RMaM8E+
-	 TgC6HsoLQis+HJqIZhwTZftI2d3JOwc50phsbNUQBrVftiLGuv2RLORRk20drp0PD5Gq7
-	 x1S/y+4UCExgvAFXYnPSuQe/W2nwZnusu7mlzlPHu5oJqVznoQMk3HF1B0pQz8krhiMuI
-	 yu9PayiBXvG1jfglke6+GVV27ybV3L6U77s+g9KKmvUG7FX5C+6yAss5hHXDIsYqLIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323972;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ctTtO4Ct3d+sHmYsk5DX5SOoUaZLYUwVPIV+9pFOctQ=;
-	b=Kthvj3cwWM54+dC0yzvoMztGnTb9duVF9B/ZqPQmCclk3TTB67YPwkZ0O7zs1q5mKSvi
-	 8Ozmw8sYh49/2vHEJXkr3cIypAYFIG6xqzgK6+hQEMHrl/ANZk6lnijrmN56NPSwVOJaq
-	 3io7ehkK1iKopKcDgfzaU0esIuWd+22LEMcIhQoniSubGtACjZ2hz5y4eT9ykPrOgLPOm
-	 f59mCdb508znOtXkXPtgEmgLJN9KB/c/hy+8oz3MD71m/RhBWeoZ8aqBe81/fVOVZI9u0
-	 iJ4/laLh4fygXiOIsXhteJSr6PmMbAmrByZyKZAE2dbVNdMfhgAsNJ/eeyy3G7ZgIfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iki.fi;
-	spf=pass smtp.mailfrom=iki.fi;
-	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=qi9iJANB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
-Received: from lahtoruutu.iki.fi (lahtoruutu.iki.fi [185.185.170.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796324027;
+	b=vHSUbWljA8VMBEYjBwNoz8JBz4sMnnkJ0aAbt9oqK6PREkK2SoFNhsB0PJkhxe3pXYSE
+	 o9qxGaXknep2GDdXxITuPXWBtle4JIwKRi536JKErHUr3KdWpRgxKYH11/1hSOSyFwYf5
+	 ZiAWI8Ht7KzYljfN1fgs2kx02N2RobWWxfNiKb715D7qmBU5nOuw8MbWbolW05m1hTahu
+	 vixt9SR/d1NWZE98eqrx/UlKDB9GPOBZeWlI1KfNHYfStcR9XwL2WH468PsLgmesNO+YU
+	 ttxwxGzIdseJKoAA9/U5wyzgjTykV0MJK/I3UfjC1Qy3vxwVEQwilaIW+rw42Q7XBEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324027;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6WJT2yhCIu4XdbNsnzyP8mkvtD5moA177ovGZlzhtUI=;
+	b=tmJsGg+rW3e3WwgGBQuWcPUhQsad3h7C1I8a1Z4It+ZXudLALcmRbOWm/n8ljKuTPGOH
+	 wzMx3KRfxrqWqtA3SwniCFV4HLVMQspp3wlot4oLsegzUivzGtAg70RJ7kcALNMbbYG1H
+	 pmsWYopZbTYYLbURgBpmulLB7PklOxjtrufuJPTdLKcnJG4tZzBfzcgvj6kQW4pQZIrap
+	 IP5BTFoAy4FWRxmhQ3pvltSmtiRGdLFZPQhT7Dd0INozVMGc0xAtKqHrhggIs9zBrk3E8
+	 rOsucV4JPmkIdikjusHEb/5QJsGSGxpWgNmcmUc8jkSsvudk1ekBJ3hK1L/UBo4RaqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WTjL+UB/";
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F378606A32C;
-	Thu,  3 Dec 2026 18:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F378606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32426606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32426606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=qi9iJANB
-Received: from [192.168.1.195] (unknown [IPv6:2a03:1b20:1:e011::d301])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pav@iki.fi)
-	by lahtoruutu.iki.fi (Postfix) with ESMTPSA id 4jgNzX4g3Sz49PwG;
-	Thu, 03 Dec 2026 20:52:40 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=lahtoruutu;
-	t=1796323962;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=ctTtO4Ct3d+sHmYsk5DX5SOoUaZLYUwVPIV+9pFOctQ=;
-	b=qi9iJANBh5mSnskytK2NmGL3GItQzVTWPiJK/tYIQkwtK3Z2cLs8AAUBU+qELt7NSEElaP
-	yKVl4BShk1qjECRQMNv1Uqpoca8tSJosmbakii9xkUfeirrIJJIBK7riI6JOrW7DmvDJ4d
-	dzRbhmupHOWduPkqWO32iQIDNTZx5vrXqHHSN5yOiPRzDV99d2zjr3QW1A9lThT0XHNFOM
-	XuDJWVldYmTGgZp4voYTLAebVfuZROhxmTsA3yPuY8m/S/Chns2aUx2Bn1bTAsQ6pGUMsa
-	LRcS/tVYzUJobYqqN+4IOoby3S7dg5haxEeXzIfuOyxHPMnVhhA42hocWXgcZg==
-ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=lahtoruutu; cv=none; t=1796323962;
-	b=YKFU64jDd17Oiqw67841W8FAtoU6XLH7huZs8JBIco7AHwiTZGr92XAVz4FvxJUSudobq6
-	GiWneNuesNRbtiyTgx01gJye+6mg3VgM1+UcsvLBebkuwrtT1G4hfrnMnGwVsFvbYcIjgY
-	85rz5rFJqpZB5cNFGjuhXWdFBvpRskq9cHh3ZcRXRk0xzNgyMS6jqbmlpESlgAd5p0uHwq
-	l6irYKms9UdX465/pVDHBRPKK7hF8PbAQ+s2Ub02WZN5ttOfe1KRdc09I4Xzg19mCD+9PA
-	jg+ngKYZWVv6Tt8TCN49XgpXEY4R2Qd10p85GMmyI37LX7Ra3EV3JKDxt7HtsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
-	s=lahtoruutu; t=1796323962;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=ctTtO4Ct3d+sHmYsk5DX5SOoUaZLYUwVPIV+9pFOctQ=;
-	b=XlFqiAM824MYtvvFvSfb949k7oECEeUZrbnc/s0wWv6AEpSkvzcStjESvti2wycz0ZZl5b
-	CUIvIF/kpo4NQuQWjxEWoT/tYEiVAcMUXey7NVvR+33DtxeGrMPSG5HfQ/YC+RWt+/Wi+K
-	L9/vXY6/avOnU5N1e9zDvOmE9rImsx0sPcq29ctSRSn5b0LsaKtPMe6twacg5hDvnxSn73
-	XSepqBqWhybwcXbp5sCluNOXI+taZ2AWapBP88YJWhd11/nAteNZb68uaGcT/0T/fM4tMU
-	y4UkJvrECZ6bLWtRk3oNsYdh43JdEwTlfvYiqKSQwZEblPI1/Q5dqI5+nV8hzw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pav@iki.fi smtp.mailfrom=pav@iki.fi
-Message-ID: <acb768544cbba05a6e97134d3b70756e1a7f1719.camel@iki.fi>
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on
- req_lock
-From: Pauli Virtanen <pav@iki.fi>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Sasha Levin
-	 <sashal@kernel.org>
-Cc: linux-bluetooth@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 20:52:38 +0200
-In-Reply-To: <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
-References: <20261203105952.3324247-1-sashal@kernel.org>
-	 <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
-	 <20261203175322.4123696-1-sashal@kernel.org>
-	 <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
-Autocrypt: addr=pav@iki.fi; prefer-encrypt=mutual;
- keydata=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
- bzyGkKh2h8XdrYhtDjw9LmrprPQ==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WTjL+UB/
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4c734afb8deso192200b6e.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:53:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796324025; x=1796928825; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6WJT2yhCIu4XdbNsnzyP8mkvtD5moA177ovGZlzhtUI=;
+        b=WTjL+UB/FbStDvKi3W8TC0VyYrLqPoFMzRmnzJ81woPBt6LLCVW7E5RPTVE6CiAWNw
+         TlHfRPhTSqJXsKIUSlyZIzht7ZjSUn3BcVNmZygpNwFRAxXyCcGrhjOPt+9aSpE9am9j
+         T/n0609dz3oCqvmERiDJpFrjerIkcVbjQEvF5GoUQCgQuRx8Mhxv/geDO9vrnqsObMCw
+         uCXcW3FWCdijt1qKN7+qpyF7c+0sEAbG3bc4ozaptNrPcoVyMsvHPDiOftshz1qCc40K
+         mruwsdRPVUYqSzZp4436TnDqEH/mVMp+rn0jkfBQKdjKOUwLfWV1IPXF6EcsRaz/1qY2
+         4KeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796324025; x=1796928825;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6WJT2yhCIu4XdbNsnzyP8mkvtD5moA177ovGZlzhtUI=;
+        b=eccS2tPRucABPRgZ7lMmPmXEM7asmnCWongzdhjBaDAnZL0E24GHqYXUUq+HsrHXQn
+         OyedU1fJ/ktlgp77thEIgw4YiUTvLaINAK5cvavlawCe/E18aw4bkdpG1YaK3mxPKoZM
+         3Hv+xPDrj2uxAkDpghHnhloPu5NN4ViSugdF7HNYtgaH7fKzNui+BTquWGvCqHE6uLa4
+         HQE0RYX954pS9CY1Ks11iKhlQKDA07HKN9cm83rBpINcOeDCok7t7nada9U5xZ46ulwt
+         quF90kcbtEb8nrB7Al7vJHJqLdVFFoUrK4S5QIbS3olOVG71jxbzz4h3XePsfo13b/pV
+         1Kbg==
+X-Forwarded-Encrypted: i=1; AL+hErG+VOvA9bgbsX+0QTWeEBY3yR+LTLph2mbVmMghmNslt3tO0rNTSmWjjaMNgWt+/BZ3EDGGPZ0BWTPC9AI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93Y2KmkBzoCbe2O80XOzPgfhFx+3FZ/taJmSvaRn5fK1+w5IRc
+	vJ8vSzMZm/QTmQfsYyKg//HAy80/VM7AVcz+LbHYomfsHamCgDOuuZDU7KXmTrbPqA8ueGauEmr
+	8mH3+hd70hA==
+X-Received: from oahs23-n2.prod.google.com ([2002:a05:6871:8897:20b0:49f:2b22:bea])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:3026:b0:567:e716:dd53
+ with SMTP id 5614622812f47-57a0be9ac42mr44670358b6e.46.1796324024847; Thu, 03
+ Dec 2026 10:53:44 -0800 (PST)
+Date: Thu,  3 Dec 2026 10:53:39 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,38 +75,561 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <6e0c4ab555fda856605bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com>
+Subject: [PATCH v5 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
+ event enabled time
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Luiz,
+Perf events that are filtered out during sched_in (via pmu->filter() on
+hybrid/heterogeneous systems, or event_filter_match() for task+CPU and
+cgroup events) remain unscheduled while the context is active. Because
+enabled events previously rested in PERF_EVENT_STATE_INACTIVE, context
+time accrued into total_time_enabled even when the event could not be
+scheduled on the current CPU or PMU, while total_time_running did not
+increase. Tools assume total_time_enabled > total_time_running implies
+counter multiplexing and scale counts by enabled / running, producing
+severely inaccurate counts:
+https://lore.kernel.org/lkml/20250627192417.1157736-13-irogers@google.com/
 
-to, 2026-12-03 kello 13:01 -0500, Luiz Augusto von Dentz kirjoitti:
-> Hi Sasha,
->=20
-> On Thu, Dec 3, 2026 at 12:53=E2=80=AFPM Sasha Levin <sashal@kernel.org> w=
-rote:
-> >=20
-> > On Thu, Dec 03, 2026 at 11:16:40AM -0500, Luiz Augusto von Dentz wrote:
-> > > Can you give some more context so I can try enabling it in our CI to
-> > > avoid committing new code with this problem. (No need to respin just
-> > > want a lead to enable this sort of errors in our CI).
-> >=20
-> > It just needs clang 23 or newer. CONFIG_WARN_CONTEXT_ANALYSIS depends o=
-n
-> > that and defaults to y, and drivers/bluetooth and net/bluetooth already
-> > have CONTEXT_ANALYSIS :=3D y in their Makefiles. They're warnings unles=
-s
-> > CONFIG_WERROR is set.
->=20
-> By clang 23 you mean LLVM=3D1 as well? There is a ton of other errors if
-> I enable CONFIG_WERROR so I assume this is just checking for new
-> errors in which case we need some sort of history to compare to.
+For example:
+- A task+CPU event opened on 1 CPU of a 128-CPU system accrues enabled
+  time whenever the task runs on the other 127 CPUs, potentially scaling
+  the count 128x.
+- On hybrid systems, unpinned task events accrue enabled time while the
+  task runs on a different core type, causing bogus multiplexing scaling
+  (such as the 28.05% / 96.79% scaling on cpu_atom and cpu_core seen in
+  commit d9db9c8db56c ("perf test: Fix perf stat --bpf-counters on
+  hybrid machines"), which caused count mismatches until
+  commit b02027776ac5 ("perf tests: Fix flakiness in BPF counters test
+  on hybrid systems") pinned the workload to a single CPU) and
+  preventing perf stat from accurately merging common hybrid events
+  across core types.
 
-There is LLVM build test (CheckKernelLLVM) with context analysis +
-Werror enabled in the bluez CI.
+Enabled time has accrued for any state > PERF_EVENT_STATE_OFF since the
+original event state machine, so this isn't a regression from a
+particular commit; hybrid and big.LITTLE PMU support just made the
+problem far more visible in practice.
 
-CONFIG_BT_INTEL_PCIE=3Dy seems missing from bluez/doc/ci.config that the
-kernel CI build tests use, so the build tests are probably not running
-for this driver.
+Introduce PERF_EVENT_STATE_ON (0) for events that are enabled and not
+scheduled, reserving PERF_EVENT_STATE_INACTIVE (1) for flexible events
+that matched filters during merge_sched_in() but failed to go onto the
+PMU due to insufficient counters or exclusivity constraints:
 
---=20
-Pauli Virtanen
+- total_time_enabled only accrues in PERF_EVENT_STATE_INACTIVE and
+  PERF_EVENT_STATE_ACTIVE; filtered-out events stay in
+  PERF_EVENT_STATE_ON and accrue neither enabled nor running time.
+- During sched_in, merge_sched_in() is the only place moving events from
+  ON to {ERROR, INACTIVE}: pinned groups that fail to schedule enter ERROR,
+  while flexible groups that fail move (with their enabled siblings) to
+  INACTIVE via group_set_inactive(), which replaces
+  group_update_userpage(), and are placed on epc->flexible_active
+  behind the ACTIVE groups. event_sched_in() and partial group rollback
+  in group_sched_in() return events to ON.
+- event_sched_out() and group_sched_out() handle INACTIVE events by
+  moving them back to ON without calling pmu->del() or adjusting
+  active_oncpu/nr_freq, so context switch and rotation reset INACTIVE
+  groups via the existing flexible_active walk.
+- Enabling a sibling whose group leader is INACTIVE moves it straight to
+  INACTIVE in __perf_event_enable() so it accrues enabled time with the
+  group.
+- perf_promote_sibling_to_leader() adds promoted ACTIVE siblings to the
+  head and INACTIVE siblings to the tail of flexible_active so
+  ctx_event_to_rotate() keeps picking an ACTIVE group first.
+- perf_event_read() serializes on ctx->lock for both ON and INACTIVE
+  events.
+
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+v5: Rework following Peter Zijlstra's simplified version and review on
+    v3/v4:
+    https://lore.kernel.org/all/20261202142639.GE83911@noisy.programming.kicks-ass.net/
+    https://lore.kernel.org/all/20261203121520.GN2883950@noisy.programming.kicks-ass.net/
+  - Drop epc->flexible_inactive and put INACTIVE flexible groups on
+    epc->flexible_active after the ACTIVE ones.
+  - Drop the __perf_effective_state()/perf_event_set_state() sibling
+    inheritance from v4 and instead set siblings INACTIVE directly in
+    group_set_inactive() (replacing event_update_userpage() and
+    group_update_userpage() in place).
+  - Roll back to ON in event_sched_in() and group_sched_in() so
+    merge_sched_in() does the only sched_in ON -> {ERROR, INACTIVE}
+    transition, avoiding siblings stuck in INACTIVE after pinned ERROR or
+    pending_disable rollback, and avoiding enabling OFF siblings.
+  - Match an INACTIVE leader when enabling a sibling in
+    __perf_event_enable(), and document this transition in perf_event.h.
+  - Use list_add() for promoted ACTIVE siblings and list_add_tail() for
+    INACTIVE siblings in perf_promote_sibling_to_leader().
+  - Drop the Fixes: tag, as enabled time has always accrued for states
+    > PERF_EVENT_STATE_OFF.
+
+v4: Address review feedback from Peter Zijlstra on v3:
+    https://lore.kernel.org/all/20261125123712.GP1813469@noisy.programming.kicks-ass.net/
+    https://lore.kernel.org/all/20261125130233.GO2669272@noisy.programming.kicks-ass.net/
+  - Update the state diagram and comments in perf_event.h as suggested.
+  - Extend __perf_effective_state() and perf_event_set_state() so enabled
+    (ON) siblings inherit INACTIVE from their group leader.
+  - De-duplicate pending_disable handling in event_sched_out().
+  - Make merge_sched_in() branch directly on group_can_go_on() and
+    group_sched_in().
+
+v3: No changes.
+
+v2: Make the untested RFC v1 functional, tested, and handle all state
+    transitions:
+    https://lore.kernel.org/lkml/20250716223924.825772-1-irogers@google.com/
+---
+ include/linux/perf_event.h |  63 ++++++++++-----
+ kernel/events/core.c       | 161 ++++++++++++++++++++++---------------
+ 2 files changed, 136 insertions(+), 88 deletions(-)
+
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index e1e11500df09..a8094f02edb8 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -639,28 +639,48 @@ struct perf_addr_filter_range {
+ /*
+  * The normal states are:
+  *
+- *            ACTIVE    --.
+- *               ^        |
+- *               |        |
+- *       sched_{in,out}() |
+- *               |        |
+- *               v        |
+- *      ,---> INACTIVE  --+ <-.
+- *      |                 |   |
+- *      |                {dis,en}able()
+- *   sched_in()           |   |
+- *      |       OFF    <--' --+
+- *      |                     |
+- *      `--->  ERROR    ------'
++ *                 OFF <----disable()---.
++ *                  |         |         |
++ *    .----------enable()     |         |
++ *    |             |  .------'         |
++ *    |             v /                 |
++ *  ERROR           ON <----------.     |
++ *    ^             |             |     |
++ *    |         sched_in()  sched_out() |
++ *    |             |             |     |
++ *    +-(no space)--+             |     |
++ *    |             |             |     |
++ *    v             v             |     |
++ *  INACTIVE      ACTIVE          |     |
++ *    |             |             |     |
++ *    '-------------+-------------+-----'
+  *
+  * That is:
+  *
+- * sched_in:       INACTIVE          -> {ACTIVE,ERROR}
+- * sched_out:      ACTIVE            -> INACTIVE
+- * disable:        {ACTIVE,INACTIVE} -> OFF
+- * enable:         {OFF,ERROR}       -> INACTIVE
++ * sched_in:       ON                   -> {ERROR,INACTIVE,ACTIVE}
++ * sched_out:      {INACTIVE,ACTIVE}    -> ON
++ * disable:        {ON,INACTIVE,ACTIVE} -> OFF
++ * enable:         {OFF,ERROR}          -> ON
+  *
+- * Where {OFF,ERROR} are disabled states.
++ * Where {ON,INACTIVE,ACTIVE} are enabled states and {OFF,ERROR} are disabled
++ * states.
++ *
++ * ON differs from INACTIVE as enabled time only increases for INACTIVE and
++ * ACTIVE events, running time only increases for ACTIVE events. A filter,
++ * such as the task, cgroup, CPU, or PMU an event should be scheduled on, can
++ * cause an event during sched_in to remain in the ON state, while lack of
++ * counters or exclusivity constraints move pinned events to ERROR and
++ * flexible events to INACTIVE.
++ *
++ * Additional special-case transitions not shown above:
++ *
++ *  - sched_out() with pending_disable moves {INACTIVE,ACTIVE} directly to OFF;
++ *
++ *  - enable() of a group sibling whose leader is INACTIVE moves it directly
++ *    to INACTIVE;
++ *
++ *  - detaching a group sibling that requires a group leader (such as
++ *    aux_output or PERF_EV_CAP_SIBLING) disables it into ERROR.
+  *
+  * Then we have the {EXIT,REVOKED,DEAD} states which are various shades of
+  * defunct events:
+@@ -682,9 +702,10 @@ enum perf_event_state {
+ 	PERF_EVENT_STATE_REVOKED	= -4, /* pmu gone, must not touch */
+ 	PERF_EVENT_STATE_EXIT		= -3, /* task died, still inherit */
+ 	PERF_EVENT_STATE_ERROR		= -2, /* scheduling error, can enable */
+-	PERF_EVENT_STATE_OFF		= -1,
+-	PERF_EVENT_STATE_INACTIVE	=  0,
+-	PERF_EVENT_STATE_ACTIVE		=  1,
++	PERF_EVENT_STATE_OFF		= -1, /* regular disabled event */
++	PERF_EVENT_STATE_ON		=  0, /* enabled but not scheduled */
++	PERF_EVENT_STATE_INACTIVE	=  1, /* not scheduled due to lack of counters */
++	PERF_EVENT_STATE_ACTIVE		=  2, /* scheduled and counting */
+ };
+ 
+ struct file;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 366fca000ff0..c67d346206a4 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -2023,7 +2023,7 @@ list_add_event(struct perf_event *event, struct perf_event_context *ctx)
+ static inline void perf_event__state_init(struct perf_event *event)
+ {
+ 	event->state = event->attr.disabled ? PERF_EVENT_STATE_OFF :
+-					      PERF_EVENT_STATE_INACTIVE;
++					      PERF_EVENT_STATE_ON;
+ }
+ 
+ static int __perf_event_read_size(u64 read_format, int nr_siblings)
+@@ -2373,6 +2373,8 @@ static void perf_promote_sibling_to_leader(struct perf_event *sibling,
+ 		add_event_to_groups(sibling, ctx);
+ 
+ 		if (sibling->state == PERF_EVENT_STATE_ACTIVE)
++			list_add(&sibling->active_list, get_event_list(sibling));
++		else if (sibling->state == PERF_EVENT_STATE_INACTIVE)
+ 			list_add_tail(&sibling->active_list, get_event_list(sibling));
+ 	}
+ 
+@@ -2473,14 +2475,15 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+ {
+ 	struct perf_event_pmu_context *epc = event->pmu_ctx;
+ 	struct perf_cpu_pmu_context *cpc = this_cpc(epc->pmu);
+-	enum perf_event_state state = PERF_EVENT_STATE_INACTIVE;
++	enum perf_event_state state = PERF_EVENT_STATE_ON;
++	bool active = (event->state == PERF_EVENT_STATE_ACTIVE);
+ 
+ 	// XXX cpc serialization, probably per-cpu IRQ disabled
+ 
+ 	WARN_ON_ONCE(event->ctx != ctx);
+ 	lockdep_assert_held(&ctx->lock);
+ 
+-	if (event->state != PERF_EVENT_STATE_ACTIVE)
++	if (event->state < PERF_EVENT_STATE_INACTIVE)
+ 		return;
+ 
+ 	/*
+@@ -2490,10 +2493,11 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+ 	 */
+ 	list_del_init(&event->active_list);
+ 
+-	perf_pmu_disable(event->pmu);
+-
+-	event->pmu->del(event, 0);
+-	event->oncpu = -1;
++	if (active) {
++		perf_pmu_disable(event->pmu);
++		event->pmu->del(event, 0);
++		event->oncpu = -1;
++	}
+ 
+ 	if (event->pending_disable) {
+ 		event->pending_disable = 0;
+@@ -2503,16 +2507,23 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+ 
+ 	perf_event_set_state(event, state);
+ 
+-	if (!is_software_event(event))
+-		cpc->active_oncpu--;
+-	if (is_event_in_freq_mode(event)) {
+-		ctx->nr_freq--;
+-		epc->nr_freq--;
+-	}
+-	if (event->attr.exclusive || !cpc->active_oncpu)
+-		cpc->exclusive = 0;
++	if (active) {
++		if (!is_software_event(event))
++			cpc->active_oncpu--;
++		if (is_event_in_freq_mode(event)) {
++			ctx->nr_freq--;
++			epc->nr_freq--;
++		}
++		if (event->attr.exclusive || !cpc->active_oncpu)
++			cpc->exclusive = 0;
+ 
+-	perf_pmu_enable(event->pmu);
++		perf_pmu_enable(event->pmu);
++	} else {
++		/*
++		 * active events get this through ->del().
++		 */
++		perf_event_update_userpage(event);
++	}
+ }
+ 
+ static void
+@@ -2520,7 +2531,7 @@ group_sched_out(struct perf_event *group_event, struct perf_event_context *ctx)
+ {
+ 	struct perf_event *event;
+ 
+-	if (group_event->state != PERF_EVENT_STATE_ACTIVE)
++	if (group_event->state < PERF_EVENT_STATE_INACTIVE)
+ 		return;
+ 
+ 	perf_assert_pmu_disabled(group_event->pmu_ctx->pmu);
+@@ -2702,7 +2713,7 @@ static void __perf_event_disable(struct perf_event *event,
+ 				 struct perf_event_context *ctx,
+ 				 void *info)
+ {
+-	if (event->state < PERF_EVENT_STATE_INACTIVE)
++	if (event->state < PERF_EVENT_STATE_ON)
+ 		return;
+ 
+ 	perf_pmu_disable(event->pmu_ctx->pmu);
+@@ -2716,8 +2727,7 @@ static void __perf_event_disable(struct perf_event *event,
+ 		group_sched_out(event, ctx);
+ 
+ 	/*
+-	 * But only mark the leader OFF; the siblings will remain
+-	 * INACTIVE.
++	 * But only mark the leader OFF; the siblings will remain ON.
+ 	 */
+ 	__event_disable(event, ctx, PERF_EVENT_STATE_OFF);
+ 
+@@ -2859,7 +2869,7 @@ event_sched_in(struct perf_event *event, struct perf_event_context *ctx)
+ 	perf_log_itrace_start(event);
+ 
+ 	if (event->pmu->add(event, PERF_EF_START)) {
+-		perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++		perf_event_set_state(event, PERF_EVENT_STATE_ON);
+ 		event->oncpu = -1;
+ 		ret = -EAGAIN;
+ 		goto out;
+@@ -2886,7 +2896,7 @@ group_sched_in(struct perf_event *group_event, struct perf_event_context *ctx)
+ 	struct perf_event *event, *partial_group = NULL;
+ 	struct pmu *pmu = group_event->pmu_ctx->pmu;
+ 
+-	if (group_event->state == PERF_EVENT_STATE_OFF)
++	if (group_event->state <= PERF_EVENT_STATE_OFF)
+ 		return 0;
+ 
+ 	pmu->start_txn(pmu, PERF_PMU_TXN_ADD);
+@@ -3261,13 +3271,13 @@ static void __perf_event_enable(struct perf_event *event,
+ 	struct perf_event *leader = event->group_leader;
+ 	struct perf_event_context *task_ctx;
+ 
+-	if (event->state >= PERF_EVENT_STATE_INACTIVE ||
++	if (event->state >= PERF_EVENT_STATE_ON ||
+ 	    event->state <= PERF_EVENT_STATE_ERROR)
+ 		return;
+ 
+ 	ctx_time_freeze(cpuctx, ctx);
+ 
+-	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++	perf_event_set_state(event, PERF_EVENT_STATE_ON);
+ 	perf_cgroup_event_enable(event, ctx);
+ 
+ 	if (!ctx->is_active)
+@@ -3278,10 +3288,17 @@ static void __perf_event_enable(struct perf_event *event,
+ 
+ 	/*
+ 	 * If the event is in a group and isn't the group leader,
+-	 * then don't put it on unless the group is on.
+-	 */
+-	if (leader != event && leader->state != PERF_EVENT_STATE_ACTIVE)
++	 * then don't put it on unless the group is on. If the leader
++	 * is INACTIVE (waiting for counters), match its state so the
++	 * sibling accrues enabled time with the group.
++	 */
++	if (leader != event && leader->state != PERF_EVENT_STATE_ACTIVE) {
++		if (leader->state == PERF_EVENT_STATE_INACTIVE) {
++			perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++			perf_event_update_userpage(event);
++		}
+ 		return;
++	}
+ 
+ 	task_ctx = cpuctx->task_ctx;
+ 	if (ctx->task)
+@@ -3304,7 +3321,7 @@ static void _perf_event_enable(struct perf_event *event)
+ 	struct perf_event_context *ctx = event->ctx;
+ 
+ 	raw_spin_lock_irq(&ctx->lock);
+-	if (event->state >= PERF_EVENT_STATE_INACTIVE ||
++	if (event->state >= PERF_EVENT_STATE_ON ||
+ 	    event->state <  PERF_EVENT_STATE_ERROR) {
+ out:
+ 		raw_spin_unlock_irq(&ctx->lock);
+@@ -4107,26 +4124,27 @@ static noinline int visit_groups_merge(struct perf_event_context *ctx,
+  *
+  * IOW, we must not miss EVENT_TIME edges.
+  */
+-static inline bool event_update_userpage(struct perf_event *event)
++static inline void event_set_inactive(struct perf_event *event)
+ {
++	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++
+ 	if (likely(!refcount_read(&event->mmap_count)))
+-		return false;
++		return;
+ 
+-	perf_event_update_time(event);
+ 	perf_event_update_userpage(event);
+-
+-	return true;
+ }
+ 
+-static inline void group_update_userpage(struct perf_event *group_event)
++static inline void group_set_inactive(struct perf_event *group_event)
+ {
+ 	struct perf_event *event;
+ 
+-	if (!event_update_userpage(group_event))
+-		return;
++	event_set_inactive(group_event);
++	for_each_sibling_event(event, group_event) {
++		if (event->state <= PERF_EVENT_STATE_OFF)
++			continue;
+ 
+-	for_each_sibling_event(event, group_event)
+-		event_update_userpage(event);
++		event_set_inactive(event);
++	}
+ }
+ 
+ struct merge_sched_data {
+@@ -4154,29 +4172,38 @@ static int merge_sched_in(struct perf_event *event, void *data)
+ 	    !(msd->event_type & EVENT_GUEST))
+ 		return 0;
+ 
+-	if (group_can_go_on(event, msd->can_add_hw)) {
+-		if (!group_sched_in(event, ctx))
+-			list_add_tail(&event->active_list, get_event_list(event));
++	if (group_can_go_on(event, msd->can_add_hw) &&
++	    !group_sched_in(event, ctx)) {
++		list_add_tail(&event->active_list, get_event_list(event));
++		return 0;
+ 	}
+ 
+-	if (event->state == PERF_EVENT_STATE_INACTIVE) {
+-		msd->can_add_hw = 0;
+-		if (event->attr.pinned) {
+-			perf_cgroup_event_disable(event, ctx);
+-			perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
++	/*
++	 * Partial group rollback in group_sched_in() may have consumed
++	 * pending_disable and moved the event to OFF.
++	 */
++	if (event->state <= PERF_EVENT_STATE_OFF)
++		return 0;
+ 
+-			if (*perf_event_fasync(event))
+-				event->pending_kill = POLL_ERR;
++	msd->can_add_hw = 0;
++	if (event->attr.pinned) {
++		perf_cgroup_event_disable(event, ctx);
++		perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
+ 
+-			event->pending_wakeup = 1;
+-			irq_work_queue(&event->pending_irq);
+-		} else {
+-			struct perf_cpu_pmu_context *cpc = this_cpc(event->pmu_ctx->pmu);
++		if (*perf_event_fasync(event))
++			event->pending_kill = POLL_ERR;
+ 
+-			event->pmu_ctx->rotate_necessary = 1;
+-			perf_mux_hrtimer_restart(cpc);
+-			group_update_userpage(event);
+-		}
++		event->pending_wakeup = 1;
++		irq_work_queue(&event->pending_irq);
++	} else {
++		struct perf_cpu_pmu_context *cpc = this_cpc(event->pmu_ctx->pmu);
++
++		event->pmu_ctx->rotate_necessary = 1;
++		perf_mux_hrtimer_restart(cpc);
++
++		group_set_inactive(event);
++		list_add_tail(&event->active_list,
++			      &event->pmu_ctx->flexible_active);
+ 	}
+ 
+ 	return 0;
+@@ -4702,10 +4729,10 @@ static int event_enable_on_exec(struct perf_event *event,
+ 		return 0;
+ 
+ 	event->attr.enable_on_exec = 0;
+-	if (event->state >= PERF_EVENT_STATE_INACTIVE)
++	if (event->state >= PERF_EVENT_STATE_ON)
+ 		return 0;
+ 
+-	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++	perf_event_set_state(event, PERF_EVENT_STATE_ON);
+ 
+ 	return 1;
+ }
+@@ -5032,13 +5059,13 @@ static int perf_event_read(struct perf_event *event, bool group)
+ 		preempt_enable();
+ 		ret = data.ret;
+ 
+-	} else if (state == PERF_EVENT_STATE_INACTIVE) {
++	} else if (state >= PERF_EVENT_STATE_ON) {
+ 		struct perf_event_context *ctx = event->ctx;
+ 		unsigned long flags;
+ 
+ 		raw_spin_lock_irqsave(&ctx->lock, flags);
+-		state = event->state;
+-		if (state != PERF_EVENT_STATE_INACTIVE) {
++		if (event->state != state) {
++			state = event->state;
+ 			raw_spin_unlock_irqrestore(&ctx->lock, flags);
+ 			goto again;
+ 		}
+@@ -9155,7 +9182,7 @@ perf_iterate_ctx(struct perf_event_context *ctx,
+ 
+ 	list_for_each_entry_rcu(event, &ctx->event_list, event_entry) {
+ 		if (!all) {
+-			if (event->state < PERF_EVENT_STATE_INACTIVE)
++			if (event->state < PERF_EVENT_STATE_ON)
+ 				continue;
+ 			if (!event_filter_match(event))
+ 				continue;
+@@ -9179,7 +9206,7 @@ static void perf_iterate_sb_cpu(perf_iterate_f output, void *data)
+ 		if (!smp_load_acquire(&event->ctx))
+ 			continue;
+ 
+-		if (event->state < PERF_EVENT_STATE_INACTIVE)
++		if (event->state < PERF_EVENT_STATE_ON)
+ 			continue;
+ 		if (!event_filter_match(event))
+ 			continue;
+@@ -13554,7 +13581,7 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
+ 	event->ns		= get_pid_ns(task_active_pid_ns(current));
+ 	event->id		= atomic64_inc_return(&perf_event_id);
+ 
+-	event->state		= PERF_EVENT_STATE_INACTIVE;
++	event->state		= PERF_EVENT_STATE_ON;
+ 
+ 	if (parent_event)
+ 		event->event_caps = parent_event->event_caps;
+@@ -14600,7 +14627,7 @@ static void __perf_pmu_install_event(struct pmu *pmu,
+ 	event->pmu_ctx = epc;
+ 
+ 	if (event->state >= PERF_EVENT_STATE_OFF)
+-		event->state = PERF_EVENT_STATE_INACTIVE;
++		event->state = PERF_EVENT_STATE_ON;
+ 	perf_install_in_context(ctx, event, cpu);
+ 
+ 	/*
+@@ -15038,8 +15065,8 @@ inherit_event(struct perf_event *parent_event,
+ 	 * not its attr.disabled bit.  We hold the parent's mutex,
+ 	 * so we won't race with perf_event_{en, dis}able_family.
+ 	 */
+-	if (parent_state >= PERF_EVENT_STATE_INACTIVE)
+-		child_event->state = PERF_EVENT_STATE_INACTIVE;
++	if (parent_state >= PERF_EVENT_STATE_ON)
++		child_event->state = PERF_EVENT_STATE_ON;
+ 	else
+ 		child_event->state = PERF_EVENT_STATE_OFF;
+ 
+-- 
+2.56.1.915.g69d5ec7298-goog
+
