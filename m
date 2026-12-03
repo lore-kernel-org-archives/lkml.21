@@ -1,103 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796302894;
-	b=xDPraqJRBHZWocSCctrol/PDdKtP//x3+RY2koFx+4mwbH2RRzRR9NTdHIIJ1p/SJjB/
-	 q60I89mFe0gZ2iAEbINaiXMC1k/1v1YIxJwi6cyPd3mYhvYn0UqQLD3rENCJR+XyPFP6T
-	 naJnT2Nrmj02xA4b0EWR1CgeqEyeoOefBlnZshbiSTW1bSVIk6vW/TXPjoq0430F4Wazf
-	 fzHBdlNJN7OPs3enI3I1RWb9z3dLTk5MqFk6yQIT6Izwildx6mg0vwtOWTQTCrX20bcme
-	 pDVlh8saGgA+K+CgIRPik/Kqk2v5m2dujhFdbuovg8mPmRJ2uGR0QMzr1x4UEbl3K8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302894;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-	b=fZlpkgQB5e6ekEM/XzFyyymWXrbp3Q3k8dPgWoN6Jq0mn9zBW5eprSt6qBfx9JmryQcK
-	 KX6sMS+VPx3HZfgyITvyVGZCbe0yn+SHzrLzgrocgXc/ekB4Pmk2VjIzkYczytapaiiXe
-	 q2MhJgapQUFF+5mYyI7Y7IWzaGr9NcOaqRXvVAmQBqnh98p2k/h0vzwTzW2ywYjxSeYcj
-	 AQajLQLvfHVs0IvfISi8Yjj/NG6tlY1YqrHuyzohm2S6dsPBWpNrKzpMCOHVLy1z5R3LP
-	 Ylky2NSPrCod2P1fb7J2qQLx98XhzrKY+2SY/1R32t542zrdR9slAPurqtOj4EmA/9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jnA0nvb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796302938;
+	b=HqCaamIuyBk7Mg2dgArdonma0ZEHNGa7z15/pejhuTdCZ0gsAjoeoTlpsHk6zOsiCnr9
+	 P6SNgy+T4J/7BUbLkJ0R+i9ioV1lA/mCd7S6y1vBtqUYaSNXRXzZqIy6GjywOTg8kmeRM
+	 NRGgYNe2ykKDQkFdNnF64AnLeg2q4E9yKz3YIs6xfdvXJECMHwg51LMMp9WUrhPOJFqcN
+	 kTUUclo425eaK2vo6rrT/VLbvRp4rwJYiPSg1q5L6mPwKuEVGAxcSmPRz1okgoeP+rcDq
+	 e6EstL4eLvsrXmDOUdrxyT4Rlku4A9nFr8lWeVS1TjA80CLtfUEwB+CouIdjWBggd+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302938;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=/D5fyDvpFVTEt9+4X/NkOfYbbg6TMmnmxNQapqepop0=;
+	b=g1lgYgHg038NRSeYUBeUrfWXBsFNTnvLN500NI1gmLOGHrPRDMBDJmzDvNDKqMjPmqCd
+	 lRGZDSleRS3bOmb2jsMXDlKQ4RSSSfigN+AcDUvsudC50pcimV07PwRdrVSb7MbQoE7vS
+	 AO54oCo2d/Jvq8MiBj0CbGmS6PoAelLkagyAdY70a82qisgBJdYfabV71uLtvKtFv0mAw
+	 xyw76uF78rxLlg1S61gLyrlqc5sC1TW+6EaJ3Sn+MfLLsxRZzeF61q5svCvsLnVNBs+xT
+	 lCO3kCVhK8WwZROt0Ys4d/3Ie0FDytZaBJcvjT8a5pQsaM0+QZt8TgjirI5TPahVqiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGzaIJvX;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EE3606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1EE3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EFF606A322;
+	Thu,  3 Dec 2026 13:02:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63EFF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jnA0nvb
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c34ba1de84so416572e87.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 05:01:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796302892; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LBU7XqYONIPsKtYVbauKmiNRCTFrbic31ivW859c1KqjMn1nJVZOPORKD5iNy4WluO
-         JSKJPnk/bIZbM8Qvv2bTacdLGi4yhqTt/3fmr6lbsHaKIJGM3kOhY/Y36Q0zltF9pcFq
-         aEGdt2Rutgbp8JYO+X/73vz/n9/ZaW6IaZuJBHD2hD7TjceHLj2PGt07tvmXnagcQ4cG
-         NDE1JhYYE261AKCzNm9G5wCMZuCjEVuuyViomwFzgLDSFhYGz+rCIgs1t4qlw5vrpHPw
-         Ttuj80kqIp89lTe+QcpTSXe3ymYAaf6gLPteqQCDoCKhbYRLWFJmk7fmTA287Yvycvi9
-         uQ1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        fh=eXGbItI+et+RnVX8SK5Ap24O5rEAnq4KBL2sxPk5xGY=;
-        b=NaKOVKWtLPGecuUFWelwMnp3QQ3keTeFxfMxPf4brFVDWZ3XgHkpyHrQT2u3ipdNmQ
-         t4K3dCHHpjzQVnGOQIrPMzgLF7CrGJXi/u2prz4DRNPuttluj0NZg7gN99h+fFj1uBkp
-         V6urhuOjobozQBrPnA3/2pwosm1sbRp9OEp8axFjhH5ipQCyW0k/5sBpIOQvO+w0f2OH
-         uosTnvh3z2j4n8dAiZAuZ+7X7+YJMacqh5rKPoZpJYuQ/lfE4opXy2K3XxgsyBGQNpjR
-         29/HFAalidx363e+C+066xs0VO8iHIM1Qr8A37nFJARQf+b2fj2uerl0QlPdQoMvcg+0
-         7PeA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGzaIJvX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302892; x=1796907692; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        b=0jnA0nvbAyYZMN7YOpaKI0DcEnqhGyJfR2Uc1pScPfsUZ1NJgyY+AMsM8AtG1goL3E
-         73aE5W090M0ckGQbWt0PIDPX3q4/KqXXh9kCrOMx9O9gnToSugrMDymCmVZiQGQhnWzi
-         cJo7TrJ3yY5d+4NV6wCSBdslsQREFxXzz0uh5ayE9u7fAV85WpyBGbdYVAaMrRSyis97
-         abLowD1zG+JsJMQV4Kv2B23z1iR10Ehs3Vve3YDpSjqoGHROk0Qfk5tob8ZV4D67HlWh
-         tLXsdqpLrPBV7EhDZ0EzNZj90JK556iM/3tZ0B90vogLBePA2XcyaXFTmNo3UfkNXLGa
-         2Hxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302892; x=1796907692;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        b=lcbN6oqNqA942S+Q60SdOw7cSO+MQWta4MLxxwWE58kcVFIMRzEDCuGRi9Eo3B6BPd
-         lLqHbSEGrRrFRLW+Ik+nlqy/IwqlBkiRiJ/oV4BRP6QWSUxNL2BstCK1bHk3eojcZNOh
-         9ntS0m8+UL/DIe8jT59977lnSeNblaQJ9TlSdM/Na8E3xpTtdNkwVBzKB5E9Q1QxERjf
-         3Dt6t8QCDoY5GEuZTnUSF4rXCGo2NUGTg53Yk8QAV+kI4/bn6C8aQVpjWEW2Hf1uruTh
-         /GExe8narJlfFhAO5Ht/lNTslDc+QzCkWsij0NMndKod8L0o9fBzzpSLlryYtykIjHvL
-         ocwQ==
-X-Forwarded-Encrypted: i=1; AL+hErExnIXzDu5jDuRBkl42Us6jPF8jpEjPy5ZHc4RZa0sGcBWhXUjXgLmukdYieqirHC6YYtOmZ+tj3eMY8eM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AKdz+Pd6ELXOVIdF9RMzFxPvCnPzHeJmfi2u+NA3s2WKrJegy
-	da5LdsqCCM3B8F6XSI2095fEvbH4JeN+TV/nVOS/Nm297ckhFHWbkJIVP9NkTebnfppva4hhETc
-	UTPgRSzHTd1MxKkO/LjFEta08WOD72dw=
-X-Gm-Gg: AZFdTZfV+kGawgyaRtEbCVfylsgB8u5a703uL71gaXqGbty1HmKRR3YdM6MIaFumpw/
-	tVQZzoFrsfOOM0azPJXIQSTcyRezOjWG+H3bR7ap5X7AxLA5OpwlRyxzIgTzXxVVX0IxBpjmlb9
-	yXjGih7m7gQO+X/Vj2bNMQvPVra54aIcr09biwammYFornNXL+n6Mi137tJiaPfW8N7TKSzgSSY
-	feh9sqjAgSCBwEwfSoYsRpG6F5ga8CE92ImutfELjcr7ElxjHfW+VmIRoz2k+BrMrkth/emfPrn
-	2aziQqgV9m6OG2gJVPpiyPKO6tz06geG9IyGwXi+sqYj3EOYsizyYZQC5Z5njjnSYZqXuG3GkW6
-	4at+Nnn/87/rqiuGyuYG5pVFNUF51DysDUKI7EH2/9w8sWq5LT33Pkk17w0hI5ikj8yGzOsDM+y
-	Slg2VicohRjqS25Ar4n4Zp2t04rVc0/Ti2y9Y3K9Vfq1WDOAzmLD232Nzay66reYY3I3bEKKb5n
-	yckEqxWUK5kouXUfi1Uu5LFpSu2XUI2pySVDyD91/RpCSsMu9oaFLT1opR6iYzWhqC5KhEi2ebQ
-	RErdKn7cRNqRbYggtw==
-X-Received: by 2002:a05:6512:3d1e:b0:5c1:7a17:6f69 with SMTP id
- 2adb3069b0e04-5c37b6a6b4dmr839807e87.6.1796302891605; Thu, 03 Dec 2026
- 05:01:31 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796302938; x=1827838938;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=/D5fyDvpFVTEt9+4X/NkOfYbbg6TMmnmxNQapqepop0=;
+  b=GGzaIJvXv46EKh2JoduuxXW+P7Mu6WkcBzjODlPqSOXzt/KYLu2rzONe
+   Rq/EJ5M95Am/DifRb6X8i0HLOr5M5r2EwI7XeVCEIfVHu4ItL/9G+prVB
+   NH/V6ZV1mEFVa/BWs43v3ZONF4EFcHz84kw2S769yu9vA8LM7OpBBTKfR
+   hRt3MKrrX04CSDcMfRzXVMX2Nv4ydTMgRCe1n7USQ2hrovIcKeauG2B8J
+   4fhdD5YdOA05ew2uCWrnDNIk+fvQTKy4DNXOTH3DC913F+NjxWiHdLT4p
+   GA9HiqRl1AHd8B370qOLpTOizvdljmvvWN/xxV2euTw0kOBD6sWUX7NEx
+   Q==;
+X-CSE-ConnectionGUID: vHM+6xf0SsCqYS9ate9XIA==
+X-CSE-MsgGUID: pIjqNozmTWi+v2iexf3K0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5160220"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5160220"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:02:17 -0800
+X-CSE-ConnectionGUID: Z4fJEzWdRSWW5wSXO1lW0A==
+X-CSE-MsgGUID: lBjITl3qSjiiPnXxkCYR5Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="15781834"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.113])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:02:13 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Thu, 3 Dec 2026 15:02:08 +0200 (EET)
+To: Rong Zhang <i@rong.moe>
+cc: Punnay Sharma <punnaysharma805@gmail.com>, Artem <temmi556@mail.ru>, 
+    Arnav Kapoor <kapoorarnav43@gmail.com>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>, Hans de Goede <hansg@kernel.org>, 
+    Ike Panhc <ikepanhc@gmail.com>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+    Stuart Hayhurst <stuart.a.hayhurst@gmail.com>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Do not warn if KBLC reports
+ no backlight
+In-Reply-To: <bf894bacb95bbae42d96892a34783302bab5cc9b.camel@rong.moe>
+Message-ID: <5c787d5d-ae91-a98d-e742-c0e51258e9dd@linux.intel.com>
+References: <20261107140700.16036-1-punnaysharma805@gmail.com>  <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>  <CANw-i3kPwm=Evpp8EZJCs4ckUu9v+hbeg6UxKnUZg9DWUnYZ9g@mail.gmail.com> <bf894bacb95bbae42d96892a34783302bab5cc9b.camel@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,96 +84,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com> <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local> <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
-In-Reply-To: <axFf0BwAZAcU1mai@ashevche-desk.local>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 14:01:19 +0100
-X-Gm-Features: Aa3M54q_sj6JO2-9m45sWlfKrhTRMXHvr23DR3B99N1Kn_q1Bcl_Qjf2KouNbvE
-Message-ID: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
-	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
-	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="8323328-1833901263-1796302928=:1363"
 
-On Thu, Dec 3, 2026 at 1:26=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
->
-> I don't. To me odd Link tags give no such a connection you have.
-> As an independent reader I can't see it at all.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-The connection between Reported-by and Closes/Link is documented -- in
-fact, it is a "should", not just a suggestion:
+--8323328-1833901263-1796302928=:1363
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-  The tag should be
-  followed by a Closes: tag pointing to the report, unless the report is no=
-t
-  available on the web. The Link: tag can be used instead of Closes:
-if the patch
-  fixes a part of the issue(s) being reported.
+On Thu, 3 Dec 2026, Rong Zhang wrote:
 
-The Suggested-by one isn't documented -- we could add that explicitly
-to clarify; I am happy to send a patch for that one.
+> Hi Punnay, Ilpo,
+>=20
+> On Tue, 2026-12-01 at 19:30 +0530, Punnay Sharma wrote:
+> > On Tue, 1 Dec 2026 at 18:33, Ilpo J=C3=A4rvinen
+> > <ilpo.jarvinen@linux.intel.com> wrote:
+> >=20
+> > > Hi all,
+> > >=20
+> > > Given what Punnay says above about BIT(0) and what Arnav's device rep=
+orts
+> > > [1], does the BIT(0) have anything to do with the backlight type?=C2=
+=A0
+> > >=20
+>=20
+> We don't know. While we believe it's safe to assume that (KBLC(whatever)
+> & BIT(0)) =3D=3D 0 implies a stubbed KBLC method, the opposite case seems
+> more complicated.
+>=20
+> Basically BIT(0) is always 1 on devices implement the method (i.e., not
+> stubbed), so by stripping it (>> 1) we got:
+>=20
+> 0 - unknown (none?)
+> 1 - unknown (off, on?)
+> 2 - off, low, high
+> 3 - off, low, high, auto
+>=20
+> While it's quite natural to make the assumptions in the parentheses,
+> firmware is usually unnatural.
 
-Please note that the "followed" implies the order of tags is
-important, which is why I was saying they should be swapped in the
-case of this patch so that they are not "unreferred" anymore, as you
-say.
+We don't need that derivation for case 1 for deciding if BIT(0) counts or=
+=20
+not? And we do have some evidence on what case 0 means.
 
-> Doesn't matter. Link tag is often added by `b4` in order to find the mail=
- in
-> the archives. That kind of Link is unreferred (as it refers to the messag=
-e
-> itself) and I understand all of those as this one. Which becomes especial=
-ly
-> confusing when there are more than a single odd Link tag...
+I'm not asking guessing the remaining case 1 is but how to solve the both=
+=20
+reported issues when it comes to the warning in what looks most logical=20
+way given the existing, known cases.
 
-As Mark says, those links that Linus was complaining about should use
-msgid (that was the agreement that was reached), which already
-disambiguates.
+--=20
+ i.
 
-> Strange. If you, for example, create a patch based on my mail and add my
-> Suggestion it's kinda common sense that I may or may not Ack this, right?
-> So, unacknowledged Suggested-by:s are meaningless.
+> > > If not,
+> > > why are we using that bit while reporting an error about unknown back=
+light
+> > > type?
+> > >=20
+> > > [1] https://lore.kernel.org/all/20261126073107.765676-1-kapoorarnav43=
+@gmail.com/
+> >=20
+> > Hi all,
+> >=20
+> > So, to answer Ilpo's question: on my LOQ 15IRX10 the answer is No, KBLC=
+ sets
+> > BIT(0) first (RETD |=3D One) and only then checks the command, so every
+> > result has BIT(0) set and the actual data sits in the bits above it,
+> > like 0x5 -> 2 (KBD_BL_TRISTATE), 0x7 -> 3 (KBD_BL_TRISTATE_AUTO) and
+> > 0x1 -> 0, and the brightness read already drops BIT(0) with
+> > FIELD_GET(KBD_BL_GET_BRIGHTNESS, value), it's only the type check that
+> > uses it
+> >=20
+> > Arnav's V14 G2 ITL is a bit different though, as his patch says its
+> > type query always returns Zero, so BIT(0) is just clear there
+> >=20
+> > so I thought of a v2 where the type check looks at BIT(0) and gets the
+> > type from the bits above this, but I need your guidance on it
+> >=20
+> > btw the ThinkBook question from bug 221198 is still open
+>=20
+> Yeah, that's the exact reason why this is still pending. AFAIK the
+> reported device (ThinkBook 16 G6+ IMH) comes with keyboard backlight, see
+> https://www.notebookcheck-cn.com/Lenovo-ThinkBook-16-G6-IMH.859769.0.html
+>=20
+>=20
+> According to the Chinese manual on Lenovo's website, this model also has
+> an ambient light sensor, which is not even optional, see
+> https://iknow.lenovo.com.cn/detail/419589
+>=20
+> Based on the information, even if we finally should treat
+> KBLC(KBD_BL_QUERY_TYPE) =3D=3D 1 as no KBLC control, a quirk table entry
+> would still be required to work around ThinkBook 16 G6+ IMH.
+>=20
+> So my suggestion is to take Arnav's patch (KBLC(KBD_BL_QUERY_TYPE) =3D=3D=
+ 0)
+> this cycle and defer the KBLC(KBD_BL_QUERY_TYPE) =3D=3D 1 case until the =
+next
+> cycle to see if we can get more information.
+>=20
+> Thanks,
+> Rong
+>=20
+> >=20
+> > Thanks,
+> > Punnay
+>=20
 
-No, the point of the tag is to give credit to the suggester, not to
-make the suggester a gatekeeper of that change or to force them to
-review (if that is what you mean). And nobody should blame a suggester
-if someone implemented it wrongly or if they misunderstood the idea...
+--=20
+ i.
 
-That is why "unacknowledged Suggested-by:s" are useful (and common) --
-it is to give credit so that people will send more ideas:
-
-  A Suggested-by: tag indicates that the patch idea is suggested by the per=
-son
-  named and ensures credit to the person for the idea: if we diligently cre=
-dit
-  our idea reporters, they will, hopefully, be inspired to help us again in=
- the
-  future. Note, this is one of only three tags you might be able to use wit=
-hout
-  explicit permission of the person named (see 'Tagging people requires
-  permission' below for details).
-
-For instance, I give plenty of suggestions in the list, and I don't
-expect people (maintainers or authors) to wait on me to use them -- at
-all.
-
-There are plenty of commits in the log with such tags...
-
-I hope that clarifies.
-
-Cheers,
-Miguel
+--8323328-1833901263-1796302928=:1363--
