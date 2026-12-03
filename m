@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307359;
-	b=sgiXWJEp5rVHOxMO6myhfc5WmrfTDnjbBQlYryPqwxznOPw7UvegTOHeT7dcJnLxSILE
-	 A/UzmIWsfKrtiLor0khaBSykjwm4ZsvpRFMlABvpEnJx/MWMppl+qeDGQimVcgtkF1FT2
-	 Huh0b0Zy28zEB4nVZzwZQzupnlfLTT63b7DJAAZQb3+hTufVSQZg3gtdIRBZPCCnJwrPp
-	 CwH5TlSCwLJO5nFXjRETEBq2rBJfhAUCnAVkOZJrcoKDc2Qq1kk6qJ16QZldwVt9uSQ9x
-	 GgDH9kjAg1m0PAsX1wrdGocUcIqgexbHCa8uNajFpNEysL3W1JOpOPjUhvFcTcwb0vg==
+	t=1796307410;
+	b=cfT5ni+h5V9NH90Y8S/0lzHCGXywvwkW58cUHqHy+TW2TIH3BYkUYBRknQmP6WkhEyLH
+	 sOR+ZXLgcMrWWrhaODStLAGXUbChlMjRoOQVzTWyKh0sRkFMWql07FFYTWakjYF9WYxFS
+	 vuDuDNP9V/q2l39UHFg8a+1GfstHl6NDkJO+FjeKNl8h2YeiF5o32o2Q/SYo7zof+knnp
+	 WaF6jV+zK3sf6SSo1cfem/dc+rjN6zOZp0FzEzEwNQuarSFtGbEauYcJ+/x3hZFQZ1/lb
+	 UjCMOI7dtsZnZ7Emz9sX1hqZxrogv5eB3dk8BzeFdJAsNyhTvwuqbZJPntv6iERAmuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OLO5Z8dQ4N5RbC8beXplFGI55SN0rxu1/cYoAu6so5E=;
-	b=gC2u0av0WPP0SGX8Ux8NM+M+wBD5GMc10Hddz4SiZhWzKlRZ0O8IKnBXOqUNhYpMeYNU
-	 vRpMWO6o5mG+VJWoYtKPQMGCxuCI/sr0bMUJNYjP5cDVf72Zjf8oxK7LIzTYwwBCm0h1h
-	 hU2zd2FlGWIqGx0WAb391JNKaL7NQywiwBHwU/dQyh96EQ2HyNTPhqW3vuPUHoP/g86Xr
-	 sScVqrEFgESfBCaADNCcHcmq9ISgd/i3DD+mAC6eNxLkYsW9oEd7BkYFbU58PSK4/kkAp
-	 Y9R6jDdjspqs7XUUF6B5XPn8Ep1ZXwOdsUoPV4SgWJ0MUUB1Bp03t5/MnkA76Jm77wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307410;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
+	b=S6MToB9iZErkmajtmvEoHAgm/pASpKXr70CSW6MEC3am14t2/7hThcTRr3u4jCTE5cQE
+	 0Rxt4/Zc4vtadApBFn87gKYVtkOuiXMMGUrk9uOjDS50X56PB7fz0DZJcXQroKkLrOp0K
+	 aC0TOhiHODtgonwmMkiPPAS6O7f6dcimkgIF0R1lE2zZEG9AgGGzOJGXBvAHZjvzjxqgO
+	 pu9S5o+m1oOGfpQoA5iFrCk+3CyET7HJ5cv1CWlQUvE9kGe+Jcd7JoycibH3tDYunV8Sd
+	 D9KcQR9JJXMq/Rv5DIfLGQWxZBQ7UmIPPmQRGf+xe5sDFgnOQPdyy7wrxDsw7FY4WTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RHvFJEV+;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE92606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:15:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE92606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4964606A32C;
+	Thu,  3 Dec 2026 14:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4964606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RHvFJEV+
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cc751eddf25so8856172a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:15:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796307358; x=1796912158; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OLO5Z8dQ4N5RbC8beXplFGI55SN0rxu1/cYoAu6so5E=;
-        b=RHvFJEV+FgUQnXoc17UdCxbN9gX8biKveB5th/uOzHu5x7z99eANrXi3vfqPAnUF6/
-         AtbUKSSUUBbt6yaKx7Ro/XWinh0kTi/jw+xsrKDtcgUQuo/MJRe6ubjLdtOqSqqHaCDb
-         J2jNQ0KLpiYUxIpuQgDgY2/L40nOYm50mRLyxkl3s7abyI2Jc7FUrX9xvLzeosFtmXsV
-         6v9Zmzk6YBQzNC+Jfotj3hn5ICKdAWqNvZcNB+MimdwD4zMjgOrDNT+fTLSLEIkvDQFE
-         LpyZ7cgT22nbyEFocDLpCnHaro1bxbscP3ODRnld+n3Pn3w516MMpEUr/a+LGhTwZRkp
-         mbGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307358; x=1796912158;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OLO5Z8dQ4N5RbC8beXplFGI55SN0rxu1/cYoAu6so5E=;
-        b=K6kxPTbACOtcyWxAmFg0kpQfSMzqGckpewSNEbduWorhlzKcG1u2mzy6fDvN6BPxsd
-         C7BvdQIS9cgYThVdVFY2sCri9ZoqkpPV2AG2bMYvHx1yb9zlJZUJGoVXzo87RebhA6yw
-         8PInP+GS+ScljLXZWYXWBJhaM09rkWtTwQ4vzAcqTHluVSUaTwYnoH0X0JleugpL94wT
-         /Rdnroqvh+WnhTqQSX7bpVJBDAaGEdbD4He21KUXBRPDjPPQDAuuDS60bjxvAZckxVG6
-         LFjtHqTJ4PPsHewB6ZyZNrHNcB1YQrSa/U1EsRFkvfXBKvdvFFW7rAu86NWJcrnuIBFV
-         2RTQ==
-X-Forwarded-Encrypted: i=1; AL+hErHdI3KX8upgaLUiE1TwjolSym2q1mclJZpfszvAUVM3nmIR+6xmIeXpVRE8/swYwDQ9kLN3m+2qYLU2iRo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uOpBIcSQByYG9WUWykpeyrg+2VLcUU7Wx1c72Td7Fa4H3r7Qg
-	7nFMyQ6Jqm2qLCHLUUaicmjPTnSBVJjibJvsHGfUh1/A1678XZ1XIYRU
-X-Gm-Gg: AZFdTZcEKMrvPlcEe2D6hDiZB16FbUlCPTeMCYlOk+u6hVASA3cVumaNLQb7miFgQ6l
-	ayBHHNfX9Am3fyEhq9/UV6Y4/l4ze0mHTnHUNk9is3IJow4/c1aM09iQl+b4JqjGKoseIicQAjd
-	y+91s6iCH90XW50NIh31raxxXonn8VYk7ZkBqAFSO29SQv8A3o091uk4O9U1bI7nDyVJyW+6UNl
-	ssmPNS7YuJ0Lk1b/Wq7ha5/UKH8SFMr+aqCTyWyLLtWhfAQlfRj4cfhxrEVIh3QXBp7MSqgTiHT
-	FS9fJcp67yLWbb/HmUyTa09izYReykLCtiO2jwff4vVaNVfy3L+4S0va2BKWvME1VQFJgKT2Kjn
-	+H7q732PSnOWytlj8tN0Tj7lNSOijeWvSAPu/S0lrSo9AuXgFJVVKzcr1qVnxYh/Q773rk8/Obb
-	lc2gC8bOPPJeKu0K9dwe3hEBUtrMPxHHjt3dPHFCevTcvBNs8hnPD5r4m+YalG1rcuvL0jD05Tg
-	hdLgFBVAjdgV9vK96oHdI3J66M9iaR+ftqmZnYDepHl5a5gZAP5mHaSKLblAVarKHzn2K0Ko5ir
-	Q+nlpCDzeBGCgmY+kICPc9he5lyJbyzFwlfcEYs=
-X-Received: by 2002:a05:6a21:6456:b0:414:98ed:1100 with SMTP id adf61e73a8af0-41498ed170amr949157637.57.1796307358117;
-        Thu, 03 Dec 2026 06:15:58 -0800 (PST)
-Received: from localhost.localdomain ([64.118.140.61])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d03adafsm24544845a12.23.2026.12.03.06.15.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 06:15:57 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: tytso@mit.edu,
-	adilger.kernel@dilger.ca
-Cc: jack@suse.cz,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	hughd@google.com,
-	david@fromorbit.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] ext4: punch hole beyond i_size
-Date: Thu,  3 Dec 2026 22:15:36 +0800
-Message-ID: <20261203141536.52700-3-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203141536.52700-1-dingf3ng@gmail.com>
-References: <20261203141536.52700-1-dingf3ng@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796307410; x=1827843410;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
+  b=eY+ka1p147qkyTmaSHXScxiaMy0M5BU8SDzbY2HCZk++GrwWLOJ0tAuc
+   RV2fFvkmOS9EUpg2jSzrGZHuwK7goPIIGaTghDcMxoWpPG31OIYgUwogd
+   SeBI2co0ymiVBx03ZC6HOHhUEo8oMeF9dUyT/IdZ5Fv5PSxKBaxNkdGHi
+   q1ZUh4bSF6ZbimEYeBdl0AbZRjBLXDF9RI/XoBXlCTIwuTqtbcD2KHM9m
+   8Tk5xsPWnL5misETkx124ixZr8WK/Z7MMlmEwHSikTWOLf9zKKFdIdXsC
+   7lAyrIHH7WTnJUvmTdCZuAXo9s1zZ2dmorFx8EbaFKPT756XGZG3A7x9U
+   Q==;
+X-CSE-ConnectionGUID: aQWEjfO0SeOJeFY+bgCKeg==
+X-CSE-MsgGUID: CjMA/bXsS+SRfFTljuR8Yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242056"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5242056"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:49 -0800
+X-CSE-ConnectionGUID: TkN24xZyTtClSCSUZ8/H4g==
+X-CSE-MsgGUID: Zzd4vIwcRDOEaucCx7l+AA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13890381"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:44 -0800
+Date: Thu, 3 Dec 2026 16:16:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Message-ID: <axF5yvztR_VnOXmO@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+ <axFJKXaMzzkLcdXv@ashevche-desk.local>
+ <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
+ <axFUz_LkQH-VHc8N@ashevche-desk.local>
+ <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
+ <axFf0BwAZAcU1mai@ashevche-desk.local>
+ <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,126 +100,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-ext4_punch_hole() returns early when the hole starts at or past i_size,
-and otherwise ends it at the block that holds i_size. Blocks that
-fallocate(FALLOC_FL_KEEP_SIZE) allocated past EOF can therefore never be
-punched out; only a truncate frees them. XFS and tmpfs remove them.
-fallocate(2) says that "within the specified range, partial filesystem
-blocks are zeroed, and whole filesystem blocks are removed
-from the file".
+On Thu, Dec 03, 2026 at 02:01:19PM +0100, Miguel Ojeda wrote:
+> On Thu, Dec 3, 2026 at 1:26 PM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > I don't. To me odd Link tags give no such a connection you have.
+> > As an independent reader I can't see it at all.
+> 
+> The connection between Reported-by and Closes/Link is documented -- in
+> fact, it is a "should", not just a suggestion:
+> 
+>   The tag should be
+>   followed by a Closes: tag pointing to the report, unless the report is not
+>   available on the web. The Link: tag can be used instead of Closes:
+> if the patch
+>   fixes a part of the issue(s) being reported.
+> 
+> The Suggested-by one isn't documented -- we could add that explicitly
+> to clarify; I am happy to send a patch for that one.
 
-A 4096-byte file with 1 MiB allocated by FALLOC_FL_KEEP_SIZE, then
-PUNCH_HOLE|KEEP_SIZE over [4096, 1M), on v7.4-rc5 (x86_64, QEMU):
+Please! We really need to clarify more to avoid such time-consuming
+discussions.
 
-   ext4   st_blocks 2048 -> 2048
-   xfs    st_blocks 2048 -> 8
-   tmpfs  st_blocks 2048 -> 8
+> Please note that the "followed" implies the order of tags is
+> important, which is why I was saying they should be swapped in the
+> case of this patch so that they are not "unreferred" anymore, as you
+> say.
 
-Hugh Dickins reported this in 2012 [1]. Allison Henderson's fix removed
-the early return [2], and Lukas Czerner carried it in a later series,
-but it was held back: the LSF 2012 discussion concluded to wait for range
-locks rather than take i_mutex for a punch beyond i_size [3]. Today
-ext4_punch_hole() always runs with the inode lock held.
+Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
+(and even if there are 2+ of those pairs, but yes, order helps to connect).
 
-Remove extents up to the end of the range. A hole that reaches i_size
-still extends to the end of the block that holds i_size, as before, so
-it frees that block unless it starts inside it. A hole that starts at or
-past i_size neither zeroes partial blocks nor moves i_disksize; one that
-starts below i_size zeroes partial blocks only up to the end of the
-block that holds i_size.
+Link is broader tag. And when unreferred it's really hard to see. Even in the
+above citation the Link is only allowed when the issue is fixed *partially*
+which means to me that the commit message should probably mention that
+explicitly and use _referred_ Link tag.
 
-[1] https://lists.openwall.net/linux-ext4/2012/01/12/3
-[2] https://lists.openwall.net/linux-ext4/2012/01/14/7
-[3] https://lists.openwall.net/linux-ext4/2012/05/16/3
+> > Doesn't matter. Link tag is often added by `b4` in order to find the mail in
+> > the archives. That kind of Link is unreferred (as it refers to the message
+> > itself) and I understand all of those as this one. Which becomes especially
+> > confusing when there are more than a single odd Link tag...
+> 
+> As Mark says, those links that Linus was complaining about should use
+> msgid (that was the agreement that was reached), which already
+> disambiguates.
 
-Reported-by: Hugh Dickins <hughd@google.com>
-Fixes: 2be4751b21ae ("ext4: fix 2nd xfstests 127 punch hole failure")
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
- fs/ext4/inode-test.c |  2 +-
- fs/ext4/inode.c      | 33 +++++++++++++++++++++------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
+Right, but even though the (unreferred) Link is too broad to make connections
+with anything.
 
-diff --git a/fs/ext4/inode-test.c b/fs/ext4/inode-test.c
-index 529cab24d..da2b9e7b0 100644
---- a/fs/ext4/inode-test.c
-+++ b/fs/ext4/inode-test.c
-@@ -3225,7 +3225,7 @@ static void inode_test_punch_hole_and_truncate(struct kunit *test)
- 			      EXTENT_STATUS_WRITTEN, 0);
- 	up_write(&ctx->ei.i_data_sem);
- 
--	/* 1. Punch past i_size is a no-op */
-+	/* 1. Punch past i_size frees nothing: no block is allocated there */
- 	inode_lock(inode);
- 	err = ext4_punch_hole(dummy_file, 5 * INODE_TEST_BLK_SIZE,
- 			      INODE_TEST_BLK_SIZE);
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 866c1d92d..6c7f58083 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -5356,6 +5356,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	ext4_lblk_t start_lblk, end_lblk;
- 	loff_t max_end = sb->s_maxbytes;
- 	loff_t end = offset + length;
-+	loff_t zero_end;
- 	handle_t *handle;
- 	unsigned int credits;
- 	unsigned int partial_zeroed = 0;
-@@ -5371,32 +5372,40 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
- 		max_end = EXT4_SB(sb)->s_bitmap_maxbytes - sb->s_blocksize;
- 
--	/* No need to punch hole beyond i_size */
--	if (offset >= inode->i_size || offset >= max_end)
-+	if (offset >= max_end)
- 		return 0;
--
- 	/*
--	 * If the hole extends beyond i_size, set the hole to end after
--	 * the block that contains i_size to save pointless tail block zeroing.
-+	 * A hole that reaches i_size also covers the rest of the block that
-+	 * holds i_size, so it frees that block unless it starts inside it.
- 	 */
- 	if (end >= inode->i_size)
--		end = round_up(inode->i_size, sb->s_blocksize);
-+		end = max_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize));
- 	if (end > max_end)
- 		end = max_end;
- 	length = end - offset;
-+	/*
-+	 * Blocks past i_size (from FALLOC_FL_KEEP_SIZE) are removed too, but
-+	 * nothing after the block that contains i_size needs zeroing.
-+	 */
-+	zero_end = min_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize));
- 
--	ret = ext4_update_disksize_before_punch(inode, offset, length);
--	if (ret)
--		return ret;
-+	if (offset < inode->i_size) {
-+		ret = ext4_update_disksize_before_punch(inode, offset, length);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	/* Now release the pages and zero block aligned part of pages*/
- 	ret = ext4_truncate_page_cache_block_range(inode, offset, end);
- 	if (ret)
- 		return ret;
- 
--	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
--	if (ret)
--		return ret;
-+	if (offset < inode->i_size) {
-+		ret = ext4_zero_partial_blocks(inode, offset, zero_end - offset,
-+					       &partial_zeroed);
-+		if (ret)
-+			return ret;
-+	}
- 	/*
- 	 * On the iomap path, partial invalidate of a folio without an ifs
- 	 * leaves sub-block dirty bits uncleared.  Drain writeback before
+> > Strange. If you, for example, create a patch based on my mail and add my
+> > Suggestion it's kinda common sense that I may or may not Ack this, right?
+> > So, unacknowledged Suggested-by:s are meaningless.
+> 
+> No, the point of the tag is to give credit to the suggester, not to
+> make the suggester a gatekeeper of that change or to force them to
+> review (if that is what you mean). And nobody should blame a suggester
+> if someone implemented it wrongly or if they misunderstood the idea...
+
+No, the point is to have the same (or close enough) idea to be implemented.
+If the suggestion was a doctored record, how can we rely on it? It has to
+be acknowledged. Or at least it should need an acknowledgement.
+
+> That is why "unacknowledged Suggested-by:s" are useful (and common) --
+> it is to give credit so that people will send more ideas:
+> 
+>   A Suggested-by: tag indicates that the patch idea is suggested by the person
+>   named and ensures credit to the person for the idea: if we diligently credit
+>   our idea reporters, they will, hopefully, be inspired to help us again in the
+>   future. Note, this is one of only three tags you might be able to use without
+>   explicit permission of the person named (see 'Tagging people requires
+>   permission' below for details).
+
+Yes, if anybody uses *my* name for something, I really wanna check that.
+There were several cases when I explicitly mentioned that Suggested-by
+with my name was a mistake. And that's why it needs the acknowledgement.
+
+We need to clarify this in the documentation as well.
+
+> For instance, I give plenty of suggestions in the list, and I don't
+> expect people (maintainers or authors) to wait on me to use them -- at
+> all.
+> 
+> There are plenty of commits in the log with such tags...
+> 
+> I hope that clarifies.
+
+Not really, documentation is vague about the protocol (what tags require what
+kind of response and so on).
+
 -- 
-2.39.5
+With Best Regards,
+Andy Shevchenko
+
 
