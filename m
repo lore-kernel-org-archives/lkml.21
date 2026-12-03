@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299555;
-	b=BqD7tABt1X+cmBmrzJuTBvrUKv1VypVovVsx+/XWHweSn8qv0RvE5Tk3PjK9p3S1OCy5
-	 fgCF74fTpGMBlXJk73gH3P6eSVoXSBjTcoUszKCxv/GgCWgD/VwWOQf5V8KFI0DqIHYz/
-	 Pa6hqBbIkfmrBMcgv4jeWhmTyPX2CT2tM/eRzrR6Pk+km2v2Q7+Z3/jvvpfpAKHRD8F9s
-	 lcaRTMSMneb8gqEgPijKf6MurAoFTXeFx4aha3/px5hFAhgj680TreGRpL3zyW1jtbpEE
-	 NLV9ukgnkmvlOQ55PngUBhBK0o4BCtFJT0tvjkxNXFtiY0KvbHojf2sgHlj1VJfzIxw==
+	t=1796299625;
+	b=NEMO9u39DcBH6xi8G0TFeUXwtp4ar43sO7RrdAAo/pJEq5Rq3VuS+ntTKk/XmncpHZLP
+	 zQd+Ezvq+qE1TJsju/JlHWfLic/Myc5UQ8cmExXmInTGajMfzCxe05aQDyHH/UC6LtMhP
+	 lNC0ukh5leBkotyG2MDOsD2HcmdKHcWTUZ73MvJwxAe3EkNyjOkScBo5znT2GcetbhGgw
+	 oVwGGXcAu5/sQboCsmXjwdt9LdmmsyiJeWo/M7FuwzHJXaPHg/yv8VvHmVuIVt+CHJpEu
+	 RtTpc/HdxchBITqloXIOKDXWj/dwFWo05e6rCuxDk8gO0Z+l8JqqOAGr3A9atBcrJkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299555;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=rSg03Eaxd0cSkHaA8qCFAkn8/bQHhBaFm5nzqIKkKXI=;
-	b=m0erVsUCoIhFFV9UcwpFMXYFNg/rzBZ737+qs1rvarVwiEqjvN+XMEKyIf/2lkoBnbJg
-	 vsGfX5OPqQ6Kmejfk7Kn+CSOEHxetUJxP2OLvQYMzRobVLvmTPbyhwNE6fXtnfzfF5pPJ
-	 VVLvmOzHhD70m/nvvYafNd1ZadZPkOEj5CfULsR+DluZnftYcGhCdHaUbDLYnQ8veeS5o
-	 Zjpr/mdfz0QQGsZm8Xvi+myEY3W8N7FA09/1A/lupqcStL0HOpnZtBAEANHc8BsIUONHs
-	 87+DLspB5abZPEQTmhTMH0rcOE52MS4QwbXWYB80VGjKNFot4MWiCLS/SVJKTEd7KrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299625;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=qkaH2czVx3ciIaKTIDz6a9H1ToZtlSwCrWsr2bAx8jI=;
+	b=UfPhxVKdk12ZytLiRXEoPG7bZH/U9+RgUrRVTor3yx7l+rnZKouHIUghW86jW5P0qk06
+	 uhO3nQY7ifuHF0EWiMEEgzgUyUytRm4E/Ex/H0pR23r9WGjdu2YTbgWCleUc5qgSM83Dp
+	 s/TexLfGNbX7dzmfZ3zT+JKR6hnFx3cnjRwZA1NlU999UrkCC7kWnGm6IwQe7gd/zzB5D
+	 qMAyBaxtHRNpB3IRg84MnZhxPXjGq7soAS4R5FoVIvd208SsxnSx4+u63PnJ8LU3s9ddR
+	 yeoXpB2QYtUjx5zRXlYgpx8HsHG1Z7+xe5N6L1vl/k7BdhFoGJqNrXO37mHZ2HovkkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PJ8YQRlR;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=QQeY+qGL;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rh43sXw8;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59ACD60A381F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:05:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59ACD60A381F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA8A606A334
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA8A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PJ8YQRlR;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=QQeY+qGL
-Date: Thu, 3 Dec 2026 13:05:48 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796299551;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rSg03Eaxd0cSkHaA8qCFAkn8/bQHhBaFm5nzqIKkKXI=;
-	b=PJ8YQRlRk0OqUL1jW7lNppoNcfo0Qrv3uIF9lUl10gvnF8HtHh2TFJQgPgptFVwmKGQ9ou
-	+tdMwp0kga1r9cnSgcHCzcdKONoKR3qwGUG9HSh5NUaodKHqhgGQqLIlqL9Kp/eLzKYsUN
-	saW2qAJ9bUsfX0m4OytY6iwf7Hcsot8TRjPGHT8d3HOmt5FPFrG3gDedd+VXCLr81lBiW3
-	SApIGOKymzJdbCl7Q0TQE1ZE3AxXLBLb3AYoxKzy7qvbeD2PSE8pYFyvUG9GDQUEcyYLOa
-	eh9MmFmHEGkZbTEgTkOJtVdk6ChFdciOQ/7kFmVOew+hnyloR1tUE9cOfMIpdQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796299551;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rSg03Eaxd0cSkHaA8qCFAkn8/bQHhBaFm5nzqIKkKXI=;
-	b=QQeY+qGLshnrCL3tRaixX+odFu/onPA8hmpxvCSMxAFCpx6Um0Tv882NDvF8om3RgNzVHS
-	SDI33rQDr7tBRlCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Zhen Wang <zhen.wang1@unisoc.com>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com, bristot@redhat.com,
-	tglx@kernel.org, radu@rendec.net,
-	syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org, Xuewen.Yan@unisoc.com,
-	Hao_hao.Wang@unisoc.com, Ke.Wang@unisoc.com
-Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
- migration_cpu_stop()
-Message-ID: <20261203120548.B3Sd2Vns@linutronix.de>
-References: <20261120171658.Cf9qIU-Y@linutronix.de>
- <20261203112514.686980-1-zhen.wang1@unisoc.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rh43sXw8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796299625; x=1827835625;
+  h=date:from:to:cc:subject:message-id;
+  bh=48Pw2VXD5pnJHwKTMW1SrWDbO+peVcsnTzZq3CHVIZU=;
+  b=Rh43sXw8FFK36EdtBL7TPHkQe1+vW+XQRy/CjN708phIyVJ+QiGMhgHM
+   nN1cEkcv30fNiYZYutoAbOgAJcXisSCIQ1AlTqZxF4ntRvezKTx9gU07g
+   gVWfel0AHWJKY3YLAMz3dMQq0PBWjmkieuXIBwLMwwfZikXUEubAe+J6O
+   cFXiwDkrzia28pSmysg890b1dLNW/8OzCCEXXX3EbrJtMwpaQKTRUc6ZO
+   /MmbebdkcJ1rHJcF7H9PfLw6nkFNROLx3hBb082fiMowAzmvJy5LcPQz5
+   NAw5gGeFGvxXBM/97euol9J29iu7Tz99rVVqE5g1mrl2LMj954tEkmAyv
+   A==;
+X-CSE-ConnectionGUID: lUpXfzkDRLK3RBwxuHUH+g==
+X-CSE-MsgGUID: eyzbvQjrREWMmJySlPXUYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5988"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5988"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:07:03 -0800
+X-CSE-ConnectionGUID: hRFOsYJvQCWBxVchBOIQJA==
+X-CSE-MsgGUID: gTvCd9aJTkqsvHc8zr00bQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14303495"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 03 Dec 2026 04:07:01 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ5aV-000000003j4-0opJ;
+	Thu, 03 Dec 2026 12:06:59 +0000
+Date: Thu, 03 Dec 2026 13:06:57 +0100
+From: kernel test robot <lkp@intel.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Mark Brown <broonie@kernel.org>
+Subject: drivers/regulator/mt6316-regulator.c:329:9: sparse: sparse:
+ Initializer entry defined twice
+Message-ID: <20261203130446.zIt70YtP-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,66 +80,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261203112514.686980-1-zhen.wang1@unisoc.com>
 
-On 2026-12-03 19:25:14 [+0800], Zhen Wang wrote:
-> On Thu, Nov 26, 2026 at 11:40:49AM +0100, Peter Zijlstra wrote:
-> > Fun though; if we did hit this condition then
-> > migrate_enable() would have silently failed. Also not a good thing.
-> >
-> > We should probably have ___migrate_enable() warn on this.
->=20
-> We hit exactly this condition in testing.  The difference from the
-> syzbot trace: the CPU stays offline, so the task's cpus_mask contains
-> no online CPU at all, and we *do* take the -EINVAL exit even with the
-> migration_disabled() mitigation switching to cpu_online_mask.
->=20
-> Two extra consequences we see, beyond the silently ignored affinity:
->=20
->  - __migrate_enable() only calls ___migrate_enable() when
->    p->cpus_ptr !=3D &p->cpus_mask.  With a stale cpus_ptr that branch is
->    taken on every enable: each later migrate_enable() re-enters
->    __set_cpus_allowed_ptr(), re-takes task_rq_lock() and fails again.
->    A healthy task returns early without taking any lock.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: a87a7b3530728fb7477a74c27fc27e060bf5684f regulator: Add support for MediaTek MT6316 SPMI PMIC Regulators
+date:   1 year, 1 month ago
+config: m68k-randconfig-r2302-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203130446.zIt70YtP-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 10.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203130446.zIt70YtP-lkp@intel.com/reproduce)
 
-Yeah.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: a87a7b353072 ("regulator: Add support for MediaTek MT6316 SPMI PMIC Regulators")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203130446.zIt70YtP-lkp@intel.com/
 
->=20
->  - That breaks migrate_enable() in constrained contexts.  We see it
+sparse warnings: (new ones prefixed by >>)
+>> drivers/regulator/mt6316-regulator.c:329:9: sparse: sparse: Initializer entry defined twice
+   drivers/regulator/mt6316-regulator.c:330:9: sparse:   also defined here
 
-what is a constrained context?
+vim +329 drivers/regulator/mt6316-regulator.c
 
->    from a BPF program attached to trace_sched_switch that calls
->    migrate_enable(): the call takes task_rq_lock() on the runqueue
->    __schedule() already holds and deadlocks.  With an intact cpus_ptr
->    the enable takes no lock, so the same program is fine.
+   325	
+   326	static const struct of_device_id mt6316_regulator_match[] = {
+   327		{ .compatible = "mediatek,mt6316b-regulator", .data = (void *)MT6316_TYPE_2PHASE },
+   328		{ .compatible = "mediatek,mt6316c-regulator", .data = (void *)MT6316_TYPE_3PHASE },
+ > 329		{ .compatible = "mediatek,mt6316d-regulator", .data = (void *)MT6316_TYPE_4PHASE },
+   330		{ /* sentinel */ }
+   331	};
+   332	
 
-So the migrate_enable() didn't succeed in restoring the mask and the
-balanced migrate_enable() with the scheduler does it again. And the BPF
-code does migrate_en/dis so=E2=80=A6
-
-=E2=80=A6
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -3245,6 +3245,8 @@ static int __set_cpus_allowed_ptr_locked(struct tas=
-k_struct *p,
->          */
->         dest_cpu =3D cpumask_any_and_distribute(cpu_valid_mask, ctx->new_=
-mask);
->         if (dest_cpu >=3D nr_cpu_ids) {
-> +               if (ctx->flags & SCA_MIGRATE_ENABLE)
-> +                       p->cpus_ptr =3D ctx->new_mask;
->                 ret =3D -EINVAL;
->                 goto out;
->         }
-
-This does not make it right, it just avoids the problem on enabled. The
-mask still does not match the CPU it runs on. do_set_cpus_allowed() was
-not yet invoked yet so that is nice.
-Do you see the printk where select_fallback_rq() fixes the mask?
-
-Sebastian
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
