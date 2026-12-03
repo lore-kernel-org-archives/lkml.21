@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309256;
-	b=int1MfbtM3IyaC5dxSi5QswGX2JwiLxtYNXoAIfnOp/mPR/kcwdlsGCJcUX1UBVo8rNF
-	 EUKaU6c5rdYjpZdDoyU1t97QG+kN3vTTrcdDyGx6sEjbE7REzuQtyCgdOMPlSdi6wVh4K
-	 B7VGm4rrvXCyIs3WHik8LD+JHO83uJsM9iSO3dId4/PJiyFIihN319+3KKiIfT+XHoQek
-	 AAh5IZTSD7z815K1lP8vzDnkDIThmn2CrmSFEsizyJGemXZ/dz/wpYczeM0+R3iuVw3Kf
-	 n4na0hlh77VFXlxZJIA8hFLCcsOvk42DP78p9AehmzJiP4OZ/1kIV7jconqewZjR/PA==
+	t=1796309279;
+	b=3VVmRon/E+dlx/vYkfZE7LXhFzSw0RrhdINf3t2e20QP1iW/GPGnW/91HBa7F/7QdGyw
+	 h6rjAuDoEd3VaLMzvWsUgpCR5osi5bGK5ljnyrG5uX9gWIOIlEQhmIC7CnQqNUPGPt9/e
+	 XDRzWHakZ/CDWOIMgwToboIpVc1ixotMEGH4wDeogMe/pDgWbW0X98cpNbhxdNqXaYGm/
+	 kW6EUpM5+DixlwxCDSERcmdfbSeD9MUlGX7dAxOI4itqZAVSag7zkANQlBIEuIocZLw2M
+	 p4cvT1DOpjVOjzNS1PStNjQs/iTXaNPSqzpNfIUnhyO0dEdDEcOoaRubVlF/QoFumRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309256;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wjui2GO8GLvC0QNAQzOto6wyLlmlAMICZb3PdGmS2yM=;
-	b=wADQGziQhr404k3WAlJqJpvLLYIAAbGgc+aTDaKs02f/97gm3mSrb/chhFrzTZntRVZt
-	 e20p6xrQmZO4eneXCZnPdCts9l9PbE+xXy95fq+ZzIKmrzBJbczL8y2BD5t2SQEvGnCjU
-	 7JPcVJaPG6lIlFI23BdeiW5CvxRzljM8zlwjbEZH1hpHFpLWAbFQ0Z5H6nYW47k1MD0xl
-	 PbkwPDtQWJlGoNxyJKnnHJOgvzvspRenUm9AXKG91sheWpyCKQrv0yXzO/vmvPKwtFuD7
-	 bLBMnp+D2f74vMBT+NC1eWdb0es9iBp6E0t/lmXlpV9waHxdlvCxlzKqszVfgvTtz3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=KZfnfNGNx4qjhbaNiE9bh7MPFr6H27WhASQlEQE8Ac0=;
+	b=FDvQue+DWTeJqX4YkIY7PXp1aYPZEheYeAhoBaa/GycTSsw415acQgAajEATENb3ClAL
+	 FOB9WYGiXPHwrixoFqzRNbHdxRpErj6PYl9iQPk+XFZGGKc2TyDi6c52/I30OQ2KcI+QL
+	 z8mjoR+nuvZoBFW2R/3TeeWX9gE9RO2QJCqvVObrfuUoOJhXRKR84+N7xXRPXuHf6KOEQ
+	 01szrLgbc6PVHEP/SCkCtTS6QLeoeW/0caaaahXwDdXlN12klfnH6AW/NtBRKc7gz9LM1
+	 /neJc/l50V9TACN7nP/UhTjETTbm79+mXVWjy9NcJY7HwRDHX8W9iQDJcX6g0Y+hfuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xD+cvTdn;
-	arc=none smtp.remote-ip=91.218.175.173
-Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrWVWBST;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83D7606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83D7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB30B606A322;
+	Thu,  3 Dec 2026 14:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xD+cvTdn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=c/a/KmDEEa+uk2wDXj42bQrfXGJq2fw5eWRRnx5eO9w=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309253; v=1; x=1796914053;
- b=xD+cvTdn2o6I9rkKn/9FQVo4jf4CBV/GfUTmFKsjTGLwnqeCtsJXoHgoFLgP2qDK9lpHniu/
- nQ3qvrA75PkLxdHJBazbFZcBtCWywGBZhkVEO6G/MVdwKMS5r5ysRJCqNmASHHovEkBuTcYY4hw
- d33wUzHLbOk8OGd6tAyzhE9o=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 472e7812724dfb38;
-	Thu, 03 Dec 2026 14:47:32 +0000
-X-Mizu-Trace-ID: 472e7812724dfb38
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:46:58 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 04/14] fs/buffer: specify
- SLAB_MAY_ACCOUNT for buffer_head cache
-Message-ID: <axGAPSLRmSWOXiBT@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-4-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrWVWBST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7741F00893;
+	Thu,  3 Dec 2026 14:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309279;
+	bh=KZfnfNGNx4qjhbaNiE9bh7MPFr6H27WhASQlEQE8Ac0=;
+	h=Date:From:To:Cc:Subject;
+	b=DrWVWBSTQoxU8LEUQQ+aBdAPCAhHzNQNTV/otYM6jX290nVQqRdfZZoqhAfsOlNOA
+	 ZWhzjv5ivJzjPLB9zaPXr1re/NQWRMLJYpa6JaWgAfZiZ1bl6a5q+G76HTdZmXTeyM
+	 u0Dfq0I/D+Ra56Lk6Sxl8GPj4SIs6PWGEBqgRVF9X1IPWpkPwWC2pV53ziTRwKslDy
+	 IEFWzLuLgq0tC69vPV9hJ8hzYJQaE376qg3JomBZKBKiOUNrUTCFxKT5ZkSkePflMd
+	 m5iTqqtqEB8GXPAJuav61MGuKZPHeblUds4jcUSyggvbbvNYQsVgTUq1RvCM8q5FTs
+	 wXpCZZkRv8Zrw==
+Date: Thu, 3 Dec 2026 14:47:54 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Andy Gross <agross@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Subject: linux-next: manual merge of the qcom tree with the origin tree
+Message-ID: <axGBGheKvl63LxtD@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,31 +59,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6RF82eoPfhu8X3CB"
+Content-Disposition: inline
+
+
+--6RF82eoPfhu8X3CB
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-4-7c680f02a734@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 09:37:05PM +0000, Harry Yoo (Meta) wrote:
-> Buffer heads are allocated with __GFP_ACCOUNT to charge them to the
-> memcg of the folio they are attached to. Specify SLAB_MAY_ACCOUNT when
-> the object may be charged to a memcg. __GFP_ACCOUNT without
-> SLAB_MAY_ACCOUNT will not be allowed.
-> 
-> Path: ext4_getblk() -> folio_alloc_buffers(GFP_NOFS | __GFP_ACCOUNT)
->   -> alloc_buffer_head() -> kmem_cache_zalloc(bh_cachep)
-> 
-> Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-> Cc: Christian Brauner <brauner@kernel.org>
-> Cc: Jan Kara <jack@suse.cz>
-> Cc: linux-fsdevel@vger.kernel.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  fs/buffer.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+Hi all,
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+Today's linux-next merge of the qcom tree got a conflict in:
 
--- 
-Thanks,
-Hao
+  drivers/clk/qcom/clk-ref.c
+
+between commit:
+
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
+
+=66rom the origin tree and commit:
+
+  bd5d4cb7ebeed ("clk: qcom: common: Register clk_ref clocks from qcom_cc_d=
+esc")
+
+=66rom the qcom tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined drivers/clk/qcom/clk-ref.c
+index 91113743e0bed,a0013a1d9c0e6..0000000000000
+--- a/drivers/clk/qcom/clk-ref.c
++++ b/drivers/clk/qcom/clk-ref.c
+@@@ -13,6 -13,8 +13,8 @@@
+  #include <linux/regulator/consumer.h>
+  #include <linux/slab.h>
+ =20
++ #include "common.h"
++=20
+  #define QCOM_CLK_REF_EN_MASK BIT(0)
+ =20
+  struct qcom_clk_ref_provider {
+@@@ -96,63 -98,45 +98,45 @@@ static const struct clk_ops qcom_clk_re
+  	.is_enabled =3D qcom_clk_ref_is_enabled,
+  };
+ =20
+- static int qcom_clk_ref_register(struct device *dev, struct regmap *regma=
+p,
+- 				 struct qcom_clk_ref *clk_refs,
+- 				 const struct qcom_clk_ref_desc * const *descs,
+- 				 size_t num_clk_refs)
++ int qcom_clk_ref_register(struct device *dev, struct regmap *regmap,
++ 			  struct qcom_clk_ref *clk_ref,
++ 			  const struct qcom_clk_ref_desc *desc)
+  {
+- 	const struct qcom_clk_ref_desc *desc;
+  	struct clk_init_data init_data =3D {};
+- 	struct qcom_clk_ref *clk_ref;
+- 	size_t clk_idx;
+  	unsigned int i;
+  	int ret;
+ =20
+- 	for (clk_idx =3D 0; clk_idx < num_clk_refs; clk_idx++) {
+- 		clk_ref =3D &clk_refs[clk_idx];
+- 		desc =3D descs[clk_idx];
++ 	if (WARN_ON(!desc->name))
++ 		return -EINVAL;
+ =20
+- 		/* Skip unpopulated indices; the array is indexed by clock ID. */
+- 		if (!desc)
+- 			continue;
++ 	clk_ref->regmap =3D regmap;
++ 	clk_ref->desc =3D *desc;
+ =20
+- 		if (WARN_ON(!desc->name))
+- 			continue;
++ 	if (clk_ref->desc.num_regulators) {
++ 		clk_ref->regulators =3D devm_kzalloc_objs(dev, *clk_ref->regulators,
++ 							clk_ref->desc.num_regulators);
++ 		if (!clk_ref->regulators)
++ 			return -ENOMEM;
+ =20
+- 		clk_ref->regmap =3D regmap;
+- 		clk_ref->desc =3D *desc;
++ 		for (i =3D 0; i < clk_ref->desc.num_regulators; i++)
++ 			clk_ref->regulators[i].supply =3D
++ 				clk_ref->desc.regulator_names[i];
+ =20
+- 		if (clk_ref->desc.num_regulators) {
+- 			clk_ref->regulators =3D devm_kzalloc_objs(dev,
+- 								*clk_ref->regulators,
+- 								clk_ref->desc.num_regulators);
+- 			if (!clk_ref->regulators)
+- 				return -ENOMEM;
+-=20
+- 			for (i =3D 0; i < clk_ref->desc.num_regulators; i++)
+- 				clk_ref->regulators[i].supply =3D
+- 					clk_ref->desc.regulator_names[i];
+-=20
+- 			ret =3D devm_regulator_bulk_get(dev, clk_ref->desc.num_regulators,
+- 						      clk_ref->regulators);
+- 			if (ret)
+- 				return dev_err_probe(dev, ret,
+- 						     "Failed to get regulators for %s\n",
+- 						     clk_ref->desc.name);
+- 		}
+-=20
+- 		init_data.name =3D clk_ref->desc.name;
+- 		init_data.parent_data =3D &qcom_clk_ref_parent_data;
+- 		init_data.num_parents =3D 1;
+- 		init_data.ops =3D &qcom_clk_ref_ops;
+- 		clk_ref->hw.init =3D &init_data;
+-=20
+- 		ret =3D devm_clk_hw_register(dev, &clk_ref->hw);
++ 		ret =3D devm_regulator_bulk_get(dev, clk_ref->desc.num_regulators,
++ 					      clk_ref->regulators);
+  		if (ret)
+- 			return ret;
++ 			return dev_err_probe(dev, ret,
++ 					     "Failed to get regulators for %s\n",
++ 					     clk_ref->desc.name);
+  	}
+ =20
+- 	return 0;
++ 	init_data.name =3D clk_ref->desc.name;
++ 	init_data.parent_data =3D &qcom_clk_ref_parent_data;
++ 	init_data.num_parents =3D 1;
++ 	init_data.ops =3D &qcom_clk_ref_ops;
++ 	clk_ref->hw.init =3D &init_data;
++=20
++ 	return devm_clk_hw_register(dev, &clk_ref->hw);
+  }
+ =20
+  static struct clk_hw *qcom_clk_ref_provider_get(struct of_phandle_args *c=
+lkspec, void *data)
+@@@ -178,6 -162,7 +162,7 @@@ int qcom_clk_ref_probe(struct platform_
+  	struct device *dev =3D &pdev->dev;
+  	struct regmap *regmap;
+  	void __iomem *base;
++ 	size_t i;
+  	int ret;
+ =20
+  	base =3D devm_platform_ioremap_resource(pdev, 0);
+@@@ -188,16 -173,22 +173,21 @@@
+  	if (IS_ERR(regmap))
+  		return PTR_ERR(regmap);
+ =20
+ -	provider =3D devm_kzalloc(dev, struct_size(provider, refs, num_clk_refs),
+ -				GFP_KERNEL);
+ +	provider =3D devm_kzalloc_flex(dev, *provider, refs, num_clk_refs);
+  	if (!provider)
+  		return -ENOMEM;
+ =20
+  	provider->num_refs =3D num_clk_refs;
+ =20
+- 	ret =3D qcom_clk_ref_register(dev, regmap, provider->refs, descs,
+- 				    provider->num_refs);
+- 	if (ret)
+- 		return ret;
++ 	for (i =3D 0; i < num_clk_refs; i++) {
++ 		/* Skip unpopulated indices; the array is indexed by clock ID. */
++ 		if (!descs[i])
++ 			continue;
++=20
++ 		ret =3D qcom_clk_ref_register(dev, regmap, &provider->refs[i], descs[i]=
+);
++ 		if (ret)
++ 			return ret;
++ 	}
+ =20
+  	return devm_of_clk_add_hw_provider(dev, qcom_clk_ref_provider_get, provi=
+der);
+  }
+
+--6RF82eoPfhu8X3CB
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRgRkACgkQJNaLcl1U
+h9DeDwf/Xa+UrsywrDFKlebKhmEX0rvJJ3ziWAzLSnvoNTwdZqu/UaEpFF93uVfV
+Kd/NVgTCn6P4wXzA26J9vFL/OBkp5DJ+WV9tVkajd5BYXyyzWoDhTmFvKfL1iqpQ
+1lS0UzqSPW65j1ktjk4Fr/fs/4Jwtq7YSO2n4FxQ4+nGOnfzyGIGhviUPFZsVxVK
+JPNaA4nTAq4zcq/xWzveQax7VVsPanOHMhnnccZqaEuoiVkaq0OTSjW29Vs4RZ/b
+PIKljZNrOmkK9wNKa91HPg4AIV4YQDv4nzUrpgnjkfki/PLfFc/nQ0Rhn97diJ4f
+ZnR8Ke6l7RhGgdWYLMIJ64sdwGV+7A==
+=tuWR
+-----END PGP SIGNATURE-----
+
+--6RF82eoPfhu8X3CB--
