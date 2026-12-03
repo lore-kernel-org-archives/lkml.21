@@ -1,80 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796330442;
-	b=eSEO5IVy+hGp3gn5KwMD2jfX154Op2Idvh8Z8sL9temuR8tL5dnWEWeMyNUPsys9v1Ek
-	 d84AE6TPxOCEzma5xYWyefw7qVHXB4g6ORwaA03XLmjuYqWUCb/5ka5FEaVGSNtPbJBfT
-	 AyY8w7xgXVo5KfoZR+EUK46A4XocqxlPqofkKVqCOjJ4dG80g4t8wjncM1YeuX2icmC02
-	 RTfRXdrK5kOxA3+zzy4HaKlVGm8JJ86KkEkM+AfPccUyutNmGApPxyHxagosuX3/8Pq2T
-	 1+ymhUDsr+et709f1IIKJVj6dn518MMhR2YucV96DGBybI6yzidZSY2JqtT60Z7E1Mg==
+	t=1796330549;
+	b=UrJun7BcWHOE4lSbsf49PgZRuE0a2+Sm5bZOZyQlne76ZlYweZT7FLJQnLxYnqiYJbSF
+	 WqvAKbKEEVdN2esoLmu2eyx+6dD2fGq3/PW4Se2c4lH8q8QNhJGzQ4nWmUHDzu9cltsla
+	 SS5gitgJ7PdIORs0670whxlWqD0ft9sg434uzTTMW+8XdKcBvyl1qBEGrHewDebGLnHnk
+	 bssc6QQrmAKEwdVQ9jH3dghO0kC93w8c/MJOsMWf+OB9Fy5gVi46uGz2tkNov/bYvY9iv
+	 Z36ABQFbZvhZnoKZaY1X/Ne9Qmj6axF1WGqNRU0I4g7fZvwRG3YSoy7XzdNcYYyLFnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330442;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=E/rqGQH6V4QiA67Toyn5P9aZDEKr6a0QjrkP0TVypn8=;
-	b=E+jlWHlXo5doEOKhMN1ST02w0U0oW4oiik+2a/w0jLSLU7SnPX17NqXz4g4Cg4E1C9b4
-	 s0IC7rosEb1z/88xtnEslE6xNWBYASpcX6keLjZiwtrlVRIjKfWa1Y434zqNuufOrqIop
-	 BIjWEokW00OhAsd8Gj7eEu94ZEB5VCNUo5v6hKUPebaaBk0EuWFzA8nZm4XTtiSstGGTI
-	 I62qEDLsDV1pr0HbMVapQBdYVK5+x1TcwH3kEM/h68M4f8vTS7pv//ixuXlZzKRIHd8ZS
-	 T4I0Gye33EIPyfnkdCYuYVsojKV183B22HlgZHZL5Hkn5H17isMpnmCYIT29qZ3aAJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796330549;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=X178MMx1A1q7ptdUp1IR+RVfrsGqn2FZZ8eu0SAC3nE=;
+	b=QVTITOcRp7wTPkYadjhAlLZQyaeye2lY51ZdzceHiiLysdkXIaTQxjn5tNcIX+Oa7acZ
+	 Q+xuch4Ka59SMcs4NTj9kzKKu2/8Zm8xDYSt+OWWavdVEYU4dYAYNX3HvBsySKJW0zHb6
+	 JNntIFA3hNQKHAllb84JNaR1jakkJj3OZg9yGoh6i8W9VHEgfucxwCHW9sqVpWlXnU9ay
+	 U8vGFu7SUR86S/QTaLrTPslcihXoz3gmxVvteSlbSU1JlfMBVroRck6058PrPWxl7q4XC
+	 qfe2XOuhX3DSjEjdjFKqXDTaoyYrL/CNzzjkq7AL++iRYatnNXCN+0tKnN2n1NO5x5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEVmvKvX;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NVoifTB9;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EB4606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EB4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9871606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9871606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEVmvKvX
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NVoifTB9
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so820808f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796330442; x=1827866442;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=E/rqGQH6V4QiA67Toyn5P9aZDEKr6a0QjrkP0TVypn8=;
-  b=PEVmvKvXpYU9DTw2S1zwePBTgSx9ZPTI749J6YvPjSKBf/OcSRiw+W3A
-   WHEHMH0uW1aW3xuVx1y1hKcY/nCV+zGZL5K2aExKxJrTC7wT1ub2REMP7
-   folUhR+7oWEH1CBCFKZmtUeGs1LUljLSNjTzAx8GnlndF1+tDwVhVU8fX
-   +9CQGd/187Zk/BVg6fI5vrQpY06Nkr3hY2cquvI3z4kYZe+jbqNzOl6Lz
-   hU6qSXk1GraGVFHsHj2hTcNCnojRvt55S+Wu1/bJK4lLlREwTGEHay9Kq
-   HzB/nyITJixIEq6YgfdeGI1UKXco4WR26CEMK72oG0ht5MENiTNfYN14L
-   g==;
-X-CSE-ConnectionGUID: sTxPEuH5Q8edIrsZLrXxCQ==
-X-CSE-MsgGUID: XuvjRCyqTEilksScyC+lhg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5222323"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5222323"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:40:41 -0800
-X-CSE-ConnectionGUID: Dsj4+jklSUqq8iXyDaDS2g==
-X-CSE-MsgGUID: JIr9zgaiRXSpbvdl03yDTw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13692429"
-Received: from ncintean-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.190])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:40:39 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org,
-	jani.nikula@intel.com,
-	Dave Airlie <airlied@redhat.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Subject: [PATCH 2/2] CREDITS: Add Jani Nikula
-Date: Thu,  3 Dec 2026 22:40:11 +0200
-Message-ID: <20261203204011.28738-2-jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
+        d=suse.com; s=google; t=1796330547; x=1796935347; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=X178MMx1A1q7ptdUp1IR+RVfrsGqn2FZZ8eu0SAC3nE=;
+        b=NVoifTB9Z7E9aOO6kXTrqhm670XSNFFTRNh2KD/z5mJSKudjBnnFxeLh37uyuXsrcU
+         Fw3RJgUX7q0q2LntAXxgvRKt3Qm4Be4acrpVt1mBGSJUrv3O7RnsdtIFt63AeEcrHQ2S
+         akpKNAxAcAD49BkmgCi/7arrDC0GElOWTw9TLMFWqLjHd8lKY+j/dP/CQeP4B1fM/pAZ
+         IRLE+qeod4RIN/Bt6s4v1wVFGpiLEHyZQp/hMdJlhPs5uU74zrcqCU7t3JkMcSVkspS/
+         /e+jwjWGW1qLaQ6OiXkO+DWF4/BWfRPr2wf/PxWnrtmdsXE8FJsNbkLzppamS40g9+le
+         2vVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796330547; x=1796935347;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X178MMx1A1q7ptdUp1IR+RVfrsGqn2FZZ8eu0SAC3nE=;
+        b=MHusffBU+sS8WBT+N9+puq2Fzb/qOCW2W8jCRYXBX4YtrCPdkdbGAx9fIsWhJyW7Sh
+         wH7KD6UCIuiXxplHWXzfzehj/mGtcQSyyFHdQmusafjNWrvp6F15m6M76lZfL8z61kiN
+         V56XSHl8rsTo60s9+qD4RDkhKSFIgPETj6/NiKYVg2ExzxeKpmNlJs1FXMKiu3t6ABwk
+         MuGFQGAuc9gH6bWwqH1ekutRHCkUvkTAEpdZLX4sOcmUpk38L8Czwl/ALTSlQ90Z63r9
+         9rQG/pHIbxuPYqjLsdoIzPvATCmMuSTwuywARatE45/Acfj+49sVLuitI7Naf4hM4Woh
+         PqrA==
+X-Forwarded-Encrypted: i=1; AL+hErEPkIeVcoFQjp96TVw0KCFJ/TUzydbgc3R0vtraKDUM92I8JoAPnfuF8/7z2mJxzk+dTLvdhP58uzNPh08=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pQZ+WdoB3AnCg2Q69H0vnr6oQGdbhlM684f5H0LJptGivxxVa
+	HUbcZ9C1Qff/dDL65m+dbggYUSb1XWq4Z7BbNDYkW+CCNHhT9v4NHzub6pf0d539lSk=
+X-Gm-Gg: AZFdTZcn7R/5is6pZfOHStdRMcKSfimnyOIiwdXg++fJhNpBZITU3VU3Lwa9iSHCeFg
+	eifR64vIflV8nqOVYsCAbqA0KTT5nRm9x02tWBo02+82odNiRPXuu1083RqxgiZPsOsj/OdEZqF
+	aBgkdtoIHqbuKzODQMU8obj5cDP+Jibng0kd4L0dLPjfiWiI1Jhrpc2uy1wpe/6zMLKqmRsGCP5
+	1OVKO0iS2ppu6QQ4rs+TU5rOIR2LTSGQhr6hIo5WpkZtL1kfGJkLkiEa5RXqmEd7iAzv50uJIxB
+	7k1ffyb6ZtNQvHRDO5+e1FHggvMuRdjXxWh/KYtdoIWtYq9JJRBIu0Ql5k2eu/k8FZujS9AyW6+
+	+uAft8VMALffSjUl9raSl5SWdUiQLFpv5dfI29rRiYXE1XYClMeW/mlH0NhklhqVWIdwodduGNm
+	kcgJzB282lXzP8ADH6y6mN6WwDJEgarEl+q5kcq1Ver5mU6DMQNudLGNJMYyTipqi6l1SMwRDFp
+	w5RA0nWSkgXnAsfxGFFWQFS516DnX1HpgIVXmRulYGtklZhZGZrW9/b8/mEfNLoNf0LBmUyvUJQ
+	B499ueHwTqbraxLbMSxlymZ3VcPfFVfT+6WeR2NLKQ==
+X-Received: by 2002:a05:6000:454f:b0:4b7:6dcb:e909 with SMTP id ffacd0b85a97d-4d1e8dbd24emr40606f8f.8.1796330546994;
+        Thu, 03 Dec 2026 12:42:26 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c9bsm1396027f8f.3.2026.12.03.12.42.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 12:42:26 -0800 (PST)
+Date: Thu, 3 Dec 2026 21:42:24 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from
+ the oom killer
+Message-ID: <axHUMPDrfaKgT7VR@tiehlicka>
+References: <20261202095450.296675-10-mhocko@kernel.org>
+ <20261202212147.379270-1-mhocko@kernel.org>
+ <axE2JCDKYtHkXh0r@gremlin>
+ <d67a9553-e1db-47db-b6d2-203617c988cb@paulmck-laptop>
+ <axGw2wieU-VXyFdF@tiehlicka>
+ <71c575f6-60e6-48cf-9673-2727458733f4@paulmck-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,37 +107,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <71c575f6-60e6-48cf-9673-2727458733f4@paulmck-laptop>
 
-As I move on from drm/i915 and Intel display maintainership, it's a good
-time to add myself to CREDITS.
+On Thu 03-12-26 12:02:00, Paul E. McKenney wrote:
+> On Thu, Dec 03, 2026 at 07:11:39PM +0100, Michal Hocko wrote:
+> > On Thu 03-12-26 09:39:53, Paul E. McKenney wrote:
+> > [...]
+> > > > And this is a super sensitive point - will this always result in forward
+> > > > progress? Could it be significantly delayed?
+> > > 
+> > > Normal grace period latencies tend to be in the tens or hundreds of
+> > > milliseconds.  And RCU CPU stall warnings happen when a given grace period
+> > > extends for more than 21 *seconds*, so long RCU grace periods can happen.
+> > > On the other hand, grace periods this long are (and should be) treated
+> > > as bugs.
+> > 
+> > Yes, I guess it is expected that this can take a long time. And this
+> > particular patch adds it to two places: 
+> > 	- exit_mmap for an oom_victim
+> > 	- oom_reaper
+> > 
+> > The former is dying and if that takes longer while it is guaranteed to
+> > release its own memory from page tables which are freed through RCU then
+> > this is good. We do not even need a guarantee of a fwd progress here.
+> > 
+> > The latter is more sensitive as it needs the guarantee of fwd progress. 
+> > Although it doesn't hold any locks explicitly it ensures that the
+> > currently selected oom victims will be torn down - either through them
+> > exiting or remotely through the reaper. In either case they are declared
+> > MMF_OOM_SKIP in the end.
+> > If that takes longer then still not anything really earth shattering as
+> > long as this cannot block for unbound amount of time.
+> 
+> OK, good to know!
+> 
+> > > > Are there any lock dependencies that could be problematic?
+> > > 
+> > > Given that you are asking this, I am assuming that if this rcu_barrier()
+> > > gets stuck, reclaim also gets stuck.
+> > > 
+> > > You are not allowed to acquire sleeplocks in RCU callback functions,
+> > > and you are not allowed to hold spinlocks across an rcu_barrier(), so
+> > > at a high level, no.
+> > 
+> > Thanks for the confirmation. That was my understanding.
+> > 
+> > > One theoretical problem would be if RCU allocated
+> > > memory while doing a grace period, and the call to rcu_barrier() blocked
+> > > the grace period that its callback functions were in turn waiting on.
+> > > And there might be something like this that could happen when a CPU
+> > > was coming online for the very first time, especially if that CPU was
+> > > a rcu_nocbs CPU, which needs kthreads to be created.
+> > > 
+> > > No locks involved, but self-deadlock nevertheless.
+> > 
+> > Could you clarify a bit please? So this would be possible only during
+> > early boot while hitting OOM because RCU internals would be blocked on
+> > the memory allocation which cannot be resolved?
+> 
+> Also when bringing a CPU online during runtime, potentially.  There are
+> some oddball configurations that bring up only some of the CPUs initially,
+> and bring up the rest later.  One way to do this is to have qemu and
+> the kernel have different ideas about the number of CPUs that exist.
+> 
+> And yes, my concern is that RCU grace periods are blocked on reclaim
+> while reclaim blocks on an RCU grace period.  But maybe this code is
+> guaranteed to run in its own kthreads or similar?
 
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Simona Vetter <simona.vetter@ffwll.ch>
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- CREDITS | 7 +++++++
- 1 file changed, 7 insertions(+)
+Yes, oom_reaper itself is running in a dedicated kernel thread. Is that
+sufficient? I thought we could have an indirect dependency chain
 
-diff --git a/CREDITS b/CREDITS
-index 226a71e45edc..dd5a1028cda8 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
- S: Reston, Virginia 20191
- S: USA
- 
-+N: Jani Nikula
-+E: jani@nikula.dev
-+D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
-+D: drm/i915 and Intel display maintainer 2014-2026
-+D: drm-misc maintainer 2016-2017
-+S: Finland
-+
- N: Sekhar Nori
- E: nori.sekhar@gmail.com
- D: Maintainer of Texas Instruments DaVinci machine support, contributor
+RCU grace period			oom_reaper		oom_victim
+allocates memory						[blocked]
+	looping in reclaim		rcu_barrier();
+					[blocked]
+					MMF_OOM_SKIP
+
+
+> Either way, I freely confess that I have not traced out an actual
+> failure scenario.
+> 
+> > > So maybe make that rcu_barrier() execute asynchronously?
+> > 
+> > Well the thing is that we need to use it to order MMF_OOM_SKIP setting
+> > in the oom_reaper case.
+> 
+> OK, that would rule out asynchrony.  ;-)
+> 
+> > > And/or do a
+> > > synchronize_rcu_expedited(), also asynchronously?
+> > 
+> > As this is mostly a best effort to ensure a lot of memory is not sitting
+> > to be freed in rcu callbacks then I would much rather just drop the
+> > rcu_barrier from oom_reap_task.
+> 
+> The main advantage of doing an rcu_barrier() would be in kernels built
+> with CONFIG_RCU_LAZY=y, in which case rcu_barrier() would "motivate"
+> lazy callbacks, potentially large numbers of them.
+> 
+> On the other hand, RCU does a shrinker_register() in that case, so
+> maybe those lazy callbacks are already covered.
+
+That only involves k[v]free_rcu ones right? So for example page tables
+wouldn't fall into that category.
 -- 
-2.47.3
-
+Michal Hocko
+SUSE Labs
