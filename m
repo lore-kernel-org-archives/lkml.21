@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796331063;
-	b=jBKSDXX5vIaISftqyf+AkGJb/H3xlGZcfds1EUHLmHj/fJVPDBjDaxMlH4N/IFJy4yg0
-	 toeR01H28zwmnpyYqQofyxgeIL38rE4p1aDRxuGLANMOrchir2blDer2fchAXYW1FQ6ji
-	 2nbM+GuA2oKmhbFrbjRKpP2mA5BA1o+Qo3/u1FdOiW/2Guawj7xYT8F78CkPeQ81CS8L9
-	 2SzdKXj6dblpRJHugzNbeYiTIA/guFERRYksL3/JnWzmuqHvadDm7SVTRKyV6OtzcSlpf
-	 suGrbwsvTvSn6W2wE1eieoW11bAVXW+XDqw1N6YzaB+VKBUzxzNf/Zikx4xI3AhY/lA==
+	t=1796331064;
+	b=pSZ87x63tpUrlVJTcP++fX2JZyFZaOg4L2hMTQTl36RTB64CmlFcAN+Uc69DKJJc8L+o
+	 7+2X4XRQQ9I/4i0h4py0668vf6z7rE8m+3g1gFNJBOczl6Ba8Bcw3PdkpkIqMIKKGtBhY
+	 1rPKDPBG8DLfttCyM+qKi7rG2I2MoknYT5cDCe7AZ+sfK70KU4JBpZZoPVDuV9uNqQvxb
+	 Cf2rCs1Vu5Woa3lxJ74RQ0L/dJCJBdo+7BiQl4zGMKV/jM94HVpwbqp/4NfRYUzeKRgvW
+	 S1B6Wih9Y2oSb6hEdANQ2Ns2sWWnKd0ikhVkCNJSMFQfIHtYMAFF0x/IjUWZouBVCLw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331063;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
-	b=pC1nAKSTJbGcKwdNCuYCImzaU3kzEkq19qFmuGG/sjbcFehkrOsbWYLcoiqqSsq0zQ6u
-	 Rk1lMkFz9GzcYSO96lUV2LLqLgZvz9em+/daNkDGcy+wSwZX5PSZe/j3bcrZr+9BXMXOm
-	 0V1QKEx2tvvBGb/mhiw2Y/dKCdDeB8kC4CJ4zwKvJVZ/t4ESv63RZFxyAP91XpfUcLy59
-	 /Z9LGGhEX0BiiEIRmR7SV/JyVnkVxYSeR/ic7o+WKvTzbagDEVhTUsqxmy0aFp/M9CpL0
-	 ZDGzXxrt3D6Bj3fg03GfXCDPPozRIuzoPykYiKwOBfE+vd0l9FTfs2KnpYWGHGUzGuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331064;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kc/nCNEIJGVftZDzXH20JUbuA92lvoZB3uBc3vh26zw=;
+	b=Vl+whkAeOfFOXKzeBXd41wFgq97ZznROGRPg91NSI5rciG7YBlNlOrLx1og4rF2edhs/
+	 7Kq2XJuKIJ9jyN/kE3Y4WhaA3j0O2ra/Zt+//4ml2fToxKtWHIHBkd719GSh5QIX3ce77
+	 kZeplmpl1XuxiuGHbNhduK0qcmtsqpWVH6ZCbTl84u6oAe08qvpEeZPTa+UZctXB7Krzv
+	 sL5T6qcfKBXJy9Ztgp/8jUjxaqzcSBJDyRMa2Sm5xieLttDTcKKcZYmQU91hZH5ttiyT/
+	 I+XQzFjEwuXopFZhYkbOvsXJ97jrOQkWybovPLX7ay7gIgb/XctcqH+rHyYgy86fNwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M21OKMwh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A2F606A322;
-	Thu,  3 Dec 2026 20:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177BA606A337;
+	Thu,  3 Dec 2026 20:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M21OKMwh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796331063;
-	b=oQkHMAWG97DTMMdkB6qUK/0zOuEfnLFLSoFIzKcz+SIUZY/3PjvOEhbZKgbq/PvFtMye
-	 tOBDUPpScvPq9yj1KaNT6j0cqFmuakGgLPEiyaJMYHeVE+F1YNEUv4hd3EwbjyVQn7GeZ
-	 lqk49dapdvQ2o9JbFi1pUoGDOsjBYotTsY2rKP2oKFtftZvVp+DWRkXDL+iUQguKNUaN8
-	 Rmqp4MR8CiQe0H+/eUOdcwstXX8zf8loF4SeBr5FiqLbvv0188Mb1fAG1jKhD0QcEU701
-	 70NcsMB8QtFBNLJSRbs9REtWbOHXOTm+EFOewegjm3QTDytRDYMg6FVQHdke3iFtVAg==
+	b=XcjAtdQ4821w+398jQ/VFDI8Ee86SVeqRWCflmWjq+5lAWxI3XrA5LYobHQ2V3sbnhkc
+	 sjTku1gQtAraBtT/Mt3SU1T7p63SrHNOP8MlaN3NMyWxdcn+fIgvWR05Q7EASfbRMQ6Z4
+	 b2GW+CRkFtD8Z7OwymMsU3JOOhxOjaXaZOD9VZGNej3Qax7NVZbQGsZfqLEeIKUDWtTYj
+	 SmJo668kt+sFOmcyP+zWwQVGVS1VHO6DYjuQZMNlKKoSIkRg+t8d7XTJn4xf21Z5cb6nU
+	 jHx6K7mYC8IS0Milt4wGUUhkV90qmE13SbKe3Z+A4ibJda3WY/rKqJyUNieIf3NZMSg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796331063;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
-	b=ny1wZARj8QIipSOT432o3+IbKbRm3rSybXpUDwuSRZce8YgYDZh8+uF5waK3dD5ULaYm
-	 W6r+p9wzru2u6C7TD0ow2TeLUPNhKyIOcGFkkdH0Fv84ChcdjYBHdQoFjpDiSDnYsAOfi
-	 Whi6TL5yivmsJwuhOHp+v3OCzml2qnlm53h/PvhCrnlPmg0f4nHdl5TXv+HscdZwROhsF
-	 JNWhOVwIpCIo5JCQJ1JU2aQZo9M/lmKzFOyrGZg5ZFeP4M+AK5HBVHckTvvPCHAOTnMEE
-	 5Hebwh4kSmRos1kaeUhssaUoifAUS0+84/qF0i1tIWI2fg8GM3NldkA6cn4Mhp5AY8g==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kc/nCNEIJGVftZDzXH20JUbuA92lvoZB3uBc3vh26zw=;
+	b=KydWKYSBUo4xND1xAPxjY46rwZ4Nm6uPeQPIDEviLDe2UXHK+HtDzFfXvyi8i59hfHC8
+	 gumE+XScEJEUJvs8xu+GWlREaxwTw82n/5pxSXoaXtoIJy3Cs8GQ6jzgogl2FHgXgOowN
+	 hgh8JhsvZpcBj89VEKtahUspXVYqYW2RxDO3nqHHjJNMK+hfOJYsryzMw9Gd8puVNhdPW
+	 j1GvK7t+SQYvabPsMOcIow6VXK0XbqdluGH4dXCxviJxMd1Sr2U6T/L+DYwMVD60EYiwy
+	 AX/z8J5zDjFSsT9vDsRSgFlJxRV/0BoZIqwppLcxpH0RaRI+HnN9GYKbp9zAoEeldzQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C62CF1F000CE;
-	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5EEAD1F000C2;
+	Thu,  3 Dec 2026 20:51:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796331063;
-	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Rps+MKda8FXy37INMsN2uYluPHZM2VZ8LjE2YWHesEJghWdi9Tz6fGHFnV05ozQdX
-	 mNqH0g5DOEgm19ExFARbvX8LlFBXSgoKKVfs4dldSmnCSsFtmcHOmjF2LgMrn4Hzac
-	 vL5Vv/mw09p9OwvpYFnUSrdJ4pRe9qhfesSCeMkCgX+rBvGHaw8wNim/BA94JpP7mK
-	 3vwIti4cmUS140v/nXZKUP9kS0ibFVNgRKSXS4avyZqqMLmOjfo7BDk9MFS5MvOMn0
-	 b0CrBlWHSg6+LYCQMkyHowUmTRci+dAYHXD3Heeh38sTexu9Q30Bp2SyTrv8X/p1OP
-	 zuuqv2eHIA3rA==
+	bh=kc/nCNEIJGVftZDzXH20JUbuA92lvoZB3uBc3vh26zw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=M21OKMwhanp19XZwByuQBHyQIGAQYzcecpY/PQ68tBEd89jBcgE1b7LNW/LKktoE9
+	 7aC4Sq32Yrxl80r0/R970hW9P2G81PftpPkhXx3h+ZRqcGp01sFJL7XUdjoIDz/1YR
+	 A8EQRf9I0YALlgEuLKWII7sN1j2Yl0jB6ijKXzRM2kV/3pAKaIfoHXWKDGr3rtvqzr
+	 V8ySL84tPnacxo3GelP4K1V1xPU9smCGY4wh/+SQGkGmxDwqBoTnp1rxcTyO6cSeaS
+	 ZcoTxNXU6SFlBuL6kTwZbaObcN1eHTX8VFW8RKCB+3AvP0MDrP0nSl0Pndw8LFQYvd
+	 fDGH4/RNpLrbw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 553164FAFA;
+	by lkml.kernel.org (Postfix) with ESMTP id E36DE4FAFE;
 	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Subject: [PATCH 0/4] Fix the USB hub description on Kobol Helios64
-Date: Thu, 03 Dec 2026 20:50:58 +0000
-Message-Id: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
+Date: Thu, 03 Dec 2026 20:51:00 +0000
+Subject: [PATCH 2/4] dt-bindings: usb: vialab,vl817: Add VL815
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,10 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADLWEWsC/x3MSwqAMAwA0atI1gba+kG9irioNtpAUWlUBPHuF
- pdvMfOAUGQS6LIHIl0svK0JOs9g8nZdCNklg1Gm1kYV6OsSTxlxtmc4MJATpMqN1BSubSsLKdw
- jzXz/03543w8J5I7uZAAAAA==
+Message-Id: <20261203-h64-usb-fault-leds-v1-2-8d2ff6b6c742@iav.lv>
+References: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
+In-Reply-To: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -98,48 +96,56 @@ Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1305; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1124; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=AsYo/g3/4l8CHMmMXvPybZwgXT8oKTv3TKA7j6xgh4c=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmC14yvTEvSkLgUfnDp0bhYCYFVWk05akG39rIYXxO/t
- rlw2p6nHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi6/YxMlx0nSISZhO40vjf
- gQUJoQl3ulat8swS+Sgpp1GprrBpMgPDH94yoTrDCVvdwleXPI/P2Xj+QU9pRO+a/wHSS36sfOG
- cwAQA
+ bh=HfwoPN4GPvpUIecZgmIIUL/khvOwK4mavg6exRvEwFM=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmC10y2ssxYdGqP5u1i7QKb7Pl2bq/3aoT15O2a/M/Va
+ XnoG6mNHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi6zkY/vsynbBW/rDmUvS8
+ 2cw79j43Dz3+es+HjMhOr2tbsu68irNnZHgu5fj9TNaG+izODdP9be0LmRbrzKlftrD8U0nXdfE
+ 96zkA
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
 X-Original-From: Igor Velkov <iav@iav.lv>
 Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-The Helios64 board file gives the USB 2.0 half of the VL815 hub the ID
-of its SuperSpeed half, describes the RTL8156 adapter under the USB 2.0
-half only, and describes the USB-A connectors as child nodes, which the
-USB core has taken for hard-wired devices since v6.9.
+From: Igor Velkov <iav@iav.lv>
 
-Patches 1 and 2 extend the vl817 binding; patch 3 needs them only for
-dtbs_check. VL815 gets no onboard_usb_dev entry: the board has no reset
-GPIO and keeps the hub supply on. Patch 4 is independent.
+VL815 is a 4-port 5 Gbit/s USB hub, used on the Kobol Helios64. Like
+VL817, it shows up as two hubs: a USB 2.0 hub with ID 2109:2815 and a
+SuperSpeed hub with ID 2109:0815.
 
-Tested on Helios64 with v7.4-rc5: both hubs and the adapter get their
-nodes, ports 1-3 of both hubs report hotplug, port 4 hard-wired, and the
-fault LED blinks on panic.
-
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
-Igor Velkov (4):
-      dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
-      dt-bindings: usb: vialab,vl817: Add VL815
-      arm64: dts: rockchip: Fix the USB hub description on Kobol Helios64
-      arm64: dts: rockchip: Make the fault LED the panic indicator on Kobol Helios64
+ Documentation/devicetree/bindings/usb/vialab,vl817.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- .../devicetree/bindings/usb/vialab,vl817.yaml      |  25 ++-
- .../boot/dts/rockchip/rk3399-kobol-helios64.dts    | 172 +++++++++++++++++++--
- 2 files changed, 179 insertions(+), 18 deletions(-)
----
-base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
-change-id: 20261203-h64-usb-fault-leds-e5dbe83d995a
+diff --git a/Documentation/devicetree/bindings/usb/vialab,vl817.yaml b/Documentation/devicetree/bindings/usb/vialab,vl817.yaml
+index 01c4acb810ab..cd48ba03edb0 100644
+--- a/Documentation/devicetree/bindings/usb/vialab,vl817.yaml
++++ b/Documentation/devicetree/bindings/usb/vialab,vl817.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/usb/vialab,vl817.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Via labs VL817 USB 3.1 hub controller
++title: Via labs VL815 and VL817 USB hub controllers
+ 
+ maintainers:
+   - Anand Moon <linux.amoon@gmail.com>
+@@ -15,7 +15,9 @@ allOf:
+ properties:
+   compatible:
+     enum:
++      - usb2109,2815
+       - usb2109,2817
++      - usb2109,815
+       - usb2109,817
+ 
+   reg: true
 
-Best regards,
 -- 
-Igor Velkov <iav@iav.lv>
+2.43.0
 
 
