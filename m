@@ -1,101 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.111
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796291067;
-	b=j6IeCOBhiQ2BfNz1QAVYelcmwQ1MvHiTDCnIBkLqEQAzTqYp3JlDJs34s+m8gZGrxIo9
-	 Dx+D+WHR0NcezaeOtRrJLOnoyZeWLGEMiWVz7H3Sf2LomyKvZrqQeWsPazjeGFpqfRWUN
-	 oqeyzNEUElAWEI9y0OejOWwPR6MZ/rHa8Lc1lwvW3XBbyAo92WvMCz17/z6dxBxBxVyhS
-	 MnC9f+Qi7JM6zQ1lGj4zcAkta/QxHbe+Pl7dvvBrn2EkwsBtPCKR7S8+T/a1tLy1qvzmm
-	 2rKBntjSE22riDX+G6iJ/b/VGYJhsrgyyGKlEHzumkV+cPiy6OyaDs73qRLpJ1iaUYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291067;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uYyi8EKDimkcJjsrDO1Ia9/eaXSL9JUx3N7u48Iso7Q=;
-	b=Vu6kWNNX0EfKDTcHuqNhTkFR0rlsTlNfgms6A337seljkVcCffOsabqM3ZArabs44zRk
-	 V4e3SdOrWwC2VkIP0eFgF+q/NTiB2OmFIKwL4JvJBbMJnVevIsimyl4ld86HxWb1HWX1V
-	 B8OXE7f+0ln+Nm3G3Ub0/FXiOwjePltLuJyoM5lNLSQ75Lh3ldhsBmX1J2LS1bsh0tqlz
-	 oVvF66ksF6rl+9uYeMm8zqc2ysJzk+1SKvQDgcgTox0ixGSumdl6IBbwYvGWytHrKvknc
-	 NT+DRZfBy4a7xPxBSu7Uv2zdxhTkBknG0h1YmcebSRINPAM/IkLKPwNCLwtENBOMohw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=OqlAZtps;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.111
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023111.outbound.protection.outlook.com [52.101.83.111])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796291072;
+	b=Fnle5Ke+KmwI8B3yo/aRTUmBW+ye3583cHUMATlxRCspQmpaMs+HCwFFTz7iZm8D6yii
+	 8hwzEPRijMfv+tTHl1lBGtI6L8O/XrOoa4wFAOzmPlrRxxSXvCrvc+e41GMsInazUiu+r
+	 BQpn8pFZRgSi632N/dtEGrnbAEl0+fiKiUFY2/21PXk3CDwBcWBUdMWF6mF8MUwtasi34
+	 jWQNI7onoG9tT7Z5S+AG+5SsvEU524yi+ctyGgOsy4d/OkZbxEIuZrksQRth1zZLfGud9
+	 dCye1/J/45C8fY5W3zUQ+azDGD/vpY47dO5mxSj0qnqUVMp6L+ruyJEDnECE7ttXjPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291072;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1Lzu3vxofBs7UXaMwqkJo7GtAJiZOdbJE4yB+PPP+rg=;
+	b=2Z2I0o6ezgtmXfRNdFCa7typB7GMYVU/KmxgMBHZJpwuMPno02E649/9e4XOrfQe+yti
+	 4IGWlRceDM+6kWEUafHf4Hw5bUMOMFkIfGivWRJSrQSE2G69iAiuGRdrFDwJ3OwKZhCS4
+	 Ms3wPjYlpJ9izg67NSKLCfYgzUunK3f8pakJkWPkPAcfCrvaks69NX267czM0LByLNr1Q
+	 9CK05ffdcpwb/9sFh8KmdgGbyy2MwyRW8dX855eV6SVW2qdiK5OU+RWDmOXxtG3SMvOKQ
+	 x86H0I4bo2bpyklZm2rV2feSxZLbAEiiJi8XvoET2aRJm+dtA1Yy5Qqdl6TC9dbIiRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pHhbawU0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="QJ/qG5jX";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D45606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D45606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44CA606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44CA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=OqlAZtps
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=A8CunyNCyZdnY7mIkmkxOI1hSL8y8VHreJEvnyr//e9exg+ISFh/dgzkm34PUKtU63wBcl8TWAptazZEgrnOxLhbsBbeaoF1SXjTTvxoxN47s+cedu+6eB4fQ/+PJAYa7XnipSHLR3yBvc4xjXAfoOwvOzygsfap19XKboXK2lncpGnvpYqiGNP3gC5oM64OQQTb+ZY1yuE5DYWJkxfoYOZ2YRuiloUYQ1k8kFHLzH7vy9DjL58MGiZPCC2ArKP3MC0hAOgMXeJzvmRm1oWQB1EfCyDcR+0VvQ/ucV98aehoktefbpCkpuzzEAnwOpbe58Jpueg7YHP6bz7Kj+Fz1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uYyi8EKDimkcJjsrDO1Ia9/eaXSL9JUx3N7u48Iso7Q=;
- b=Oc7qvPALEvngaaVz3uaiMmH5LykuaIFPBgMuDa0uxsjNsv/qUm2Zeu2ZUf53EtmaWDSRCxPi9DiFvZW9QhNOJYknX3f59tguwdw3XLlxRa5L40u2xoYKbNIzh1v9lKX2K/FnJxTAQklrYPAKfTCDQwUKLMduPOko/cTXw7v8vfwsxnlnBnn9dw69uR4TGCcCwT+buw1c4xEp3Q4IVc/sbX8BuLi3gXcQaMGdcEVfMD39YlQZZRtfs7g/vCn0+f7Cc7yewKDfUWLoBfjVRwezBNZ9imnx3/OxoSFK99uZmLKt1hU5L4gpqzdt+qnZctzKKL4hpz+VpWrd2jRuJwEPRA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
- header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uYyi8EKDimkcJjsrDO1Ia9/eaXSL9JUx3N7u48Iso7Q=;
- b=OqlAZtpsqtyDvOVMTeYdymM+raVWy6XRc0CAP3ebfYnRCAZFFLP5W1cRvIGx95m5Rku9/5+/3eFWmf8xl+AaYOSdGy7MCJG7RAn0we8keKhQU/11rJVEodeqRgk2OtXZGQHVqSljgrpzzRZOnkpo3ZWMwME/VfrESZYqO2+ngpQCeDE+fBB0hhfpUC/xfty+sKaU7ISdK+opNLMRJA6DzZVEqbO1VCyyk3qa1NJ/Fpqje6oNUoTnhf+iodC7dGIRqOrHkTqdmiDLUsDUBWBIvHZBfPzDbj0T44uNMPPltnMUNQoM/aPOMqYCLHh0kyO6o2uaoKrkWHTQ+1fGuZI/ZQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=virtuozzo.com;
-Received: from AM0PR08MB11804.eurprd08.prod.outlook.com
- (2603:10a6:20b:747::14) by DBAPR08MB5750.eurprd08.prod.outlook.com
- (2603:10a6:10:1a6::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 09:44:23 +0000
-Received: from AM0PR08MB11804.eurprd08.prod.outlook.com
- ([fe80::bf46:f137:f6d2:5b3a]) by AM0PR08MB11804.eurprd08.prod.outlook.com
- ([fe80::bf46:f137:f6d2:5b3a%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 09:44:23 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] pid: use READ_ONCE() and WRITE_ONCE() for
- pid_namespace::pid_allocated
-From: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Oleg Nesterov <oleg@redhat.com>, 
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- linux-kernel@vger.kernel.org, 
- syzbot+0718f65353d72efaac1e@syzkaller.appspotmail.com, 
- syzbot+fab52e3459fa2f95df57@syzkaller.appspotmail.com, 
- syzkaller-bugs@googlegroups.com
-In-Reply-To: <20261202175542.4130656-1-zhangjiayi1014@gmail.com>
-References: <20261202175542.4130656-1-zhangjiayi1014@gmail.com>
-Date: Thu, 03 Dec 2026 10:44:19 +0100
-Message-Id: <179629105991.1193194.16791944549698122437.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: BE1P281CA0027.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:b10:15::18) To AM0PR08MB11804.eurprd08.prod.outlook.com
- (2603:10a6:20b:747::14)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pHhbawU0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QJ/qG5jX
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36jvLI2205463
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 09:44:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	1Lzu3vxofBs7UXaMwqkJo7GtAJiZOdbJE4yB+PPP+rg=; b=pHhbawU0OaPymZV6
+	pvc+iOoJhxcsAM34JC1AHqLmbO4G18wLgy+ZwiCtpHWTPnDh40EKVTnqaU2yBSp5
+	M2ogOCtkmduaCEXMbbQHBBbmDudy15E4LpjyZwkPbLHZPASqKA8bYNehjtTDUDw3
+	tfnSdsf1dHma4uidS5AKLFVziUGk30Vob0exkpfO7pWHCRWk3q+xlLk46zLH8x2M
+	vtU08ZEkwIftad3ZaexSrlNIUT0waA2hSwbnZ7O7cbHfIKXfOwz+oxQ+/Puz3xyM
+	cPS+EqTFYo5z95pbfXz99fZClbO7jsNYmvbumVuGt+5OYycjnRsOF3+D63NLj8Uo
+	MF2B+A==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28g92ev-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:44:30 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8a59717b0c0so9680146b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:44:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796291070; x=1796895870; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Lzu3vxofBs7UXaMwqkJo7GtAJiZOdbJE4yB+PPP+rg=;
+        b=QJ/qG5jXqzRJUw5SQU5+gk8Zr8Deu9KfX3qYUn8xn5dbcuMAPNmHmJ5sl7LGXCbcTI
+         xwcneJagBBLE6Q2O++gXCTzZjCxTBVig1alh3SBJo7qCh/vAPszwqzrnXFouYF1lFoIj
+         GXFFAARMfmcVvTZwMRXxFE6YhD3N6XCLHJfj4Yymsa1ffdKQtl8gMnr86js4ALWnJzYt
+         aWWwCF7BWZFg7gf+G+RAbtr4QV2OoKdeq4JnLf6wFGqbDPFbOqBeW2PPDVarOo9OjaBz
+         3BST2xVoUzlLOIIRSwoEDwPB/rw2w5fWdBsUtni+q/V7jtHO26cTHqX6KMNxodItNhmh
+         rn4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291070; x=1796895870;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1Lzu3vxofBs7UXaMwqkJo7GtAJiZOdbJE4yB+PPP+rg=;
+        b=Lf14pz/b2xeZf9402aVIefMMcDsYIE/Pdyu8hcpgFJ9VbG7J3a0N5PkpxK/RSmC2Vq
+         6lG9hB6KfveM8oXVePALRvxzlP+K0jy++uqxwz3y2wdIJprUGzShMOnA0dleYnQ8KWH5
+         6v/pxns/Al8fZGDgvvR1YhsLaitexOguXoDq4uug+VIHnbBbyOS8Wu1wkMWBWstlH/Ry
+         l5EcgfbF/UC+/iCSXBww/MDd3QCHzb0VQUnVctu9g0644I0uqa3A6ERNzup7q6lUgWez
+         nK+e4SgpGw5Zw+e3I1LgK81GnABK34MB6RCeMakN153ffeToC2HXuvG/vaa69Go64db4
+         xcYg==
+X-Forwarded-Encrypted: i=1; AL+hErFnLMZV+KOEErpo7N9uH5JyK6+8OyW9CY6qHZogQmha5ea2gh0AjJRp4tzB3KlkedsO04DHe8Vh8/fi2aw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dLFsseRvQI6Xo1kr0vC9KiQL8U+n9Gdh2ZfrFseslq24VfBXO
+	lk3cowKbwMd6aWuPbl+dwjOmm7SSI4/yCzOxcM+cFUTXgHdX54/PVoaTnaTi+5aCUw+sRgGa3Ej
+	tvjXBvahHRIw303J6NqJEtKLpXFK74p3SUwJJvUewF0ma7WN5MOq3NBKUpctSbFctr4o=
+X-Gm-Gg: AZFdTZdtZbWz7xLgGyyVjY5Qw0FKF34hVcWqP+45PVfQreCpn5LrL3n+8KT2tf98SMf
+	Mle3U6hbnkmsMi1vxkVeZQzLvqncjGWnkQOO9UwkdypNPtkFw96WKk+Ai0/ZmdbF82skeM5YFbJ
+	tA5Rdk6DW25Dcj3EVZzABVi3ymVjUsIK6ZlmWo6NKpAvuMG/oS+grU509KfOLUd/t6z2wFBdAot
+	aoXrrkl2eJ9fHoAPfpB5aBcpARV40fUpCgW29L/VoSYkGHQdoVnofnfM2Z07/uKbcVW2ZqodnQk
+	SAZxZnONHCb9X3EPNXiLZZ3dK7Cq9L17Wh/5W14XN+svucEQxqXeaaRvenIajH9sqdcMOuZJ2FA
+	49O3oFGKyXVD3JUBulu5qESKI5hJVzw20YXaG8o4tjUjd7Y7MRcf9pXrfo4IiqeeVCjnKDG0On9
+	XmmHMkKqAJX0TOMGn0a1gfDR0M36X4AgB4N6Oy6/thsy8cJp1g6/9M6RGFXlN4dA==
+X-Received: by 2002:a05:6300:48:b0:3dd:a195:dd5d with SMTP id adf61e73a8af0-4014ed36da8mr49481412637.63.1796291070037;
+        Thu, 03 Dec 2026 01:44:30 -0800 (PST)
+X-Received: by 2002:a05:6300:48:b0:3dd:a195:dd5d with SMTP id adf61e73a8af0-4014ed36da8mr49481383637.63.1796291069541;
+        Thu, 03 Dec 2026 01:44:29 -0800 (PST)
+Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1cfa0sm23148884b3a.48.2026.12.03.01.44.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:44:29 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:14:23 +0530
+From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Viresh Kumar <viresh.kumar@linaro.org>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Danilo Krummrich <dakr@kernel.org>, Jie Zhan <zhanjie9@hisilicon.com>,
+        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-pm@vger.kernel.org,
+        "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+        Oleg Keri <okerixx@gmail.com>, Pierre Gondois <pierre.gondois@arm.com>
+Subject: Re: [PATCH v3 2/2] cpufreq: fix policy max not returning to
+ non-boost freq on boost disable
+Message-ID: <axE598OjK7S4C3r-@hu-anancv-blr.qualcomm.com>
+References: <20260929-schedutil-boost-frequency-handling-v3-0-68de169498c7@oss.qualcomm.com>
+ <20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com>
+ <auhMD2-5FD4BqImG@vireshk-B250M-D3H>
+ <avRiWsxCEAuBouBZ@hu-anancv-blr.qualcomm.com>
+ <avwtsmp7Mqacbbtl@vireshk-B250M-D3H>
+ <av2aFWw3kh11U68A@hu-anancv-blr.qualcomm.com>
+ <av5_zDI4bg28H_6e@vireshk-B250M-D3H>
+ <6d6a84bf-29bd-47c7-9243-ab0b9e2d7f32@arm.com>
+ <awQT59OrWPyMzxtc@hu-anancv-blr.qualcomm.com>
+ <e78bdcde-9a06-47b9-afd7-e03ee10b395a@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,181 +137,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM0PR08MB11804:EE_|DBAPR08MB5750:EE_
-X-MS-Office365-Filtering-Correlation-Id: fb648682-2e72-4b1d-cd1e-08df512202e5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|52116014|376014|7416014|260925022911599003|10067099003|56012099006|260925021911599003|260925021311599003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261009223027099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	GMKWQbczvF6h7AVxeEHdHtVm/Dj5NkSy/DricUtnXCpFNgAknMuuYeKrlLKa0Ay9b1b0q9Us+8/YUzVTLJfDghPFIunKmzINQo8BERslyPd5Joq9kGSOhFYzCpcBUoNvbWkLHffUQ78mdI2oKkeFu7I48rOMODBzeOqPdWacqAy20R75AdhzfJrwVLggztgZH91fhTO4AEvAsZwN5yTo8pkGB+m4G4/EOURGUPjNKf4qninY3TdimIuldufQkooKb1W5WnYYy9D1gKKDjR0sJrVLaSbfW6zbYqvzjxXkicuT5aF89Dlw4qpoUt2L07XeyPlHMxrMdaYO8njZviX9xO4bP+uNziIy+rNGtS9iXAaQgXY8gpXyg2sn0vDUsumVG4EKTvL4nDlwec9f7Tyq2uJX/kktf56KVfTxhGIHErEG/0gduvLJRogxPwb16x0+dRJTRxCIWz/kHe8fU8VDkkR3mvBPHvv0mHNgpmr0ldn26jRAwIdx4AOFgEPNNBQIA++vW481SlOgRcSCYGn4X3TaA9qMDqn4zdAy+Jl3XpeRkxN/zWnLkN8JKJLMyKjfg0eK20JRbrO3bRIfqN4rMVAk54ssklfpGyZrs6FaHamGXmtypBdEXKyJT1ydH5Lt
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM0PR08MB11804.eurprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(52116014)(376014)(7416014)(260925022911599003)(10067099003)(56012099006)(260925021911599003)(260925021311599003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TndqNVZoZXorYTFlWTFEN0NER2dPMHQrU3hHN0JGeVhneWs3NEFkZXQwand6?=
- =?utf-8?B?Sk1OeEJpNDh6R0k1cnplUkJXRUtodUZucDNNd1hMZitTSFIrc09JT2d0V21z?=
- =?utf-8?B?azdHajZ5QWttVkJ5TklsNk5jcllBSzRhc0NEUDFzYU4zdXh3c2ZiTU45VUpu?=
- =?utf-8?B?UUtqelc1SkVjZkcreVZ5NC9kM25IVDJ5KytNbzV4UHlaUGVBeFdmYTBoWmRt?=
- =?utf-8?B?L014ZHkxVU9kUVFaWG5sdXN4RElrb2tWMHdaKyt4T0FlUjJRdUpOaG15Y1JN?=
- =?utf-8?B?aVJYUW1xUWVFanhuL2g3TGxXZTVaWExYNXZYbmZBQVNwS3dab3FMeGRkbmlq?=
- =?utf-8?B?VlV4Vk5EZ3J6bVRTemM2TmtqeUN1bWxNWFlFTTlyQ2RJeExDbW9uVXp4WEpC?=
- =?utf-8?B?d0JZZ3BnZW1LeVhzQVRZUlhwUWl1YVBwMVBiOHJTRVE2TGs3R2QvTmUrdlFo?=
- =?utf-8?B?VUpnSUhSNWxPSDBsMzBUUVJuWDdlU3VLVmxMSWVVTnBWNTdSZVRvUDAwTjNX?=
- =?utf-8?B?ejRjQTk3aGJLTDlkKytsTXRXVEZRZnBuZHQyQkxPMHBpM0lyd05SMXoyQ0tP?=
- =?utf-8?B?Q0Z0amR4SHlQYjRUNENkZFpLOHlMNDlsRFREeW43ZC8vb0lVaDBsYlc1ZVBz?=
- =?utf-8?B?L2tHaDh6ZjVqYmhDMkxyaHdGRVpDOU1iSThYOUQ2cnRDSnQvOXFQbG1wMGdi?=
- =?utf-8?B?MnpwcVlXQTFobXRzekNkMldPQnpmTFRjUEpMMjRBTmFGWEFWT1F4dTNpT3JX?=
- =?utf-8?B?elVDVlJzaXZKeUk2VGtDQkJPNmpVMnJiNTZUN1VnOXF1aC9ibURTQVdVNWNr?=
- =?utf-8?B?S3RRU2tsdjFxVkVGQnBqemhvQVc5NG14bUEvR0l6R0E5NEd3YlF0aXRtMThw?=
- =?utf-8?B?SERPNFIxa1Nya2E4TXpqdWtPdG9ndzZlTDBoZjhBTysycGlzeU1EYnZ4bUhZ?=
- =?utf-8?B?U3J6eHdHbkY5LytKTDNUbEdJZ3JEZllveGYzQnFFa1lndy8rZnRPUFF6SlJM?=
- =?utf-8?B?OWdNSmxQNE45TWNHYkRFQUhEVUIvZkdNOGZDSUs4YW5RT24yZ3lQV1gvaGl2?=
- =?utf-8?B?cEFndEVXc011UUk0SVBmcklnS3ZLY3h1WEYrUmZiL3J2a3k0Nmh3OWloS0p2?=
- =?utf-8?B?VFVaOUhMaUc1N3JMZzlsaUIzOHNTdUJpVGFXWkZWZXFhaisvM08wdWVYUlpm?=
- =?utf-8?B?Uk15MW54bTVxdTJsR09ndmIzTFJsL3djQnhWL3pqbTZFYnVMRE9PY2wzTFRD?=
- =?utf-8?B?aTNpSU1TcVVFTk0yWFRvRllDYXhKbExQOWFWL3E1NW9DMjRsZ2dkN0tZSlN1?=
- =?utf-8?B?b051VHpyNk9DU1ZFN25MTFYwR2JoZ0lHRTVoN2c2bG5qQ1lYWUhCQUhJaWNn?=
- =?utf-8?B?bUFWamF6bktOVTJLRE5NUGVTRzZPeDZXZUhpaWUrTEhWbGZ1RmFOOEtUdzdR?=
- =?utf-8?B?dGNhN1hCU3phd1k5c0FZcDhNa3grbU1VbkJseHhGVjJ0UzhQNzZVQTZwZEVu?=
- =?utf-8?B?OWNjWG1ZSXdWamNIZFdMcDhSR2Q1TDNDaEtMMk4wRFRhUjF5TlNMeE9OQUl6?=
- =?utf-8?B?TGg3L3lLUWh4cHFJT0U1WEZvUThyVVpaWHZiTFhIQ3ZBaHVSVFIybUg2SGV1?=
- =?utf-8?B?UEFIaWtUaml3ZFM3ZW1sVFpNaXFkdnUzellaQmRJKzF5b1ozNnlkdXlPTEZl?=
- =?utf-8?B?SFhNTUMvUUNZNG9vSUVxbEdKRG5JdDY1OWlBMG5SelFNUm5jL09DSk1aVTBX?=
- =?utf-8?B?QTlvNkxWblVKTHE1Y0hUZUJpOVBoUStuOHFkR1FhYU5GRWJEY0tDakVnZUVK?=
- =?utf-8?B?RTlBOTQxaW52aWlxMldLaVZURmFqeG5ZdFRkcElXbFIrRG9qWlFsUmNrZkpT?=
- =?utf-8?B?eVR1a2RlUnpucVFkblFEckg5MllqaTRaSXJHZzVmOUZpQjQ0NjRRSEV4YndM?=
- =?utf-8?B?VjlTTU5QZlMwT1JtdE4wY1RtK3NMK2hkbW02V3RYQkdoNElmL0laWUowR2pZ?=
- =?utf-8?B?VkJ0V1p3eFgwUklmQmVGamVnckNXWTQ5NjJRUEdWaU43MSs1c2J1eUpnSjZn?=
- =?utf-8?B?djMxREZJVEt5YTg4NWVkWWhNNU9nbi9YOHNIbmp3WStPQ0tFN3ZUMVE1TDhv?=
- =?utf-8?B?SmZrS1V6Mzd1NmkwYmh0bE9jQXdiNmtCQ1VVZU9RUFhHWEZiNTdSNmowWTZx?=
- =?utf-8?B?SzJ2cDRoZ05UM3BhOGhPWkFFdmg2dkFIZklXWWhXYm10SUlMcE9WcS9YZDFE?=
- =?utf-8?B?aFVicWs5dWluem8yQlg0NVNCU09pMTl6VFA1Ym9VdW4xeFJwMnhUbmpLQ2Nm?=
- =?utf-8?B?SUdETWZ1SzBubE1hcTF4S25XK2o4MDFWVEo1Yy8ybFhlRlRHY0dqRjV1Qzhq?=
- =?utf-8?Q?c64u6DfKMPEg1kARCCUsa8uGehtOr3P7FHaWk607fTh+7?=
-X-MS-Exchange-AntiSpam-MessageData-1: 0vOSOtnU1KslnQ==
-X-OriginatorOrg: virtuozzo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fb648682-2e72-4b1d-cd1e-08df512202e5
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR08MB11804.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:44:23.0422
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VpC+AxgJnPgaOq9L1EFbo5352WwZn94/qo6NlVMz7hOh61760OSjPJJJajZkBQfgtzaijYcmFCWoF4tdKjpVAOmtt8f7DUVUtPWcFfTjjaY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR08MB5750
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <e78bdcde-9a06-47b9-afd7-e03ee10b395a@arm.com>
+X-Proofpoint-ORIG-GUID: eKiMW_6RLsV1xMw0fxua5Kg5AGwSq-Yp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzOCBTYWx0ZWRfXyGySTmGq2fN+
+ T/+D1MjStDAina31jCYdgcW98NrrS7eDYqp9jKMEMQRV7yBusbjaP9sLa61gnHDn+HdyxagJ/7Z
+ BTASlwlThhuBFTF8TQoNRjlXyKJyZ9WGvMUvS9oOn2X6UXZVT+0WlxELaEfJsllIOEkwvTkrgVB
+ CmEY/NQShaq8hFg64CPZRObQwdlKFo5ez1O+YjrwAd7ShJJavauCC+u5j5J9k8zoHwzMolNQW+8
+ 3c0/S4pZE3QV7/11qxU9sz+ogInb6PTfyxbkRst6O+KoKWKlt+82ToE3E/kZex1MzWUgpeKq8kK
+ nKynThqfoesHuSlDX+c2hq5qvtdka5qNBchmbFnOV43Qie8r60Zl6Y1oxLAzBWODm9Ylp+KFUPT
+ O0PDr0iwqMzrDiF8FFpZvXGE4ex1kgH2wLx7ze1RrXlnRprcxmaqOW6uEZVBQ2l6UHjgRkYT3KY
+ RblfzDIG9okR7/fKMxg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzOCBTYWx0ZWRfX0qLFJRj45cZf
+ PztzbjD8KVc3vRt92+Zf7jHzkjr3WJKdOKMt+3bwKR41m0RzkAv7UaFahRjzxaqmwt8anXaX6ul
+ 39S9C2LzeNrTZg0c3ugc8fJFxBE3XR4=
+X-Proofpoint-GUID: eKiMW_6RLsV1xMw0fxua5Kg5AGwSq-Yp
+X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b1139fe cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=YeO3FH16Vq74731-bJ0A:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030038
 
-> pid_allocated is changed under pidmap_lock in alloc_pid(), free_pid()
-> and disable_pid_allocation(). Two places read it without the lock:
-> copy_process() checks PIDNS_ADDING before it attaches the new task, and
-> zap_pid_ns_processes() waits for the count to drop to init_pids. KCSAN
-> reports the lockless read in copy_process():
+On Mon, Nov 23, 2026 at 05:31:56PM +0100, Pierre Gondois wrote:
+[snip]
+> > > B. The new CPPC spec [1]
+> > > The nominal freq. will be writeable in the future, so some additional
+> > > synchronization will be required.
+> > > 
+> > > ------------
+> > > This patchset adds a cpuinfomax_base_freq field. Maybe we should also
+> > > add a cpuinfo.max_boost_freq field to make it clearer when someone
+> > > wants to get the max hardware freq. If we find a way to know when
+> > > cpuinfo.max_boost_freq is a synthetic value, this would allow to
+> > > solve [A].
+> > The idea was exactly this when I went this route of calculating these
+> > values separately. The previous revision was doing precisely this,
+> > by adding a cpuinfo.max_table_freq field (fun fact, the initial name I
+> > has was max_boost_freq itself, which I later changed to max_table_freq
+> > because not everything is always boost capable :p). But the general
+> > consensus was that, including the reviews from Rafael, we don't need a
+> > new field added to track this value. And even for the max_base_freq
+> > field the current revision is using, the general opinion seems to be
+> > that we don't necessarily need such a field. Now, I am personally of the
+> > opinion that adding these two fields (and calculating and storing them
+> > once as you already mentioned) will make the calculations infinitely
+> > simpler. What route should we really go?
 > 
->   BUG: KCSAN: data-race in alloc_pid / copy_process
-> 
->   read-write to 0xffffffff8705b7a8 of 4 bytes by task 33 on cpu 1:
->    alloc_pid+0x6f9/0x980 kernel/pid.c:334
->    copy_process+0x119e/0x2350 kernel/fork.c:2347
->    kernel_clone+0x1c6/0x640 kernel/fork.c:2813
-> 
->   read to 0xffffffff8705b7a8 of 4 bytes by task 115 on cpu 0:
->    copy_process+0x1725/0x2350 kernel/fork.c:2510
->    kernel_clone+0x1c6/0x640 kernel/fork.c:2813
-> 
-> and the same read against the decrement in free_pid().
-> 
-> The races do not cause a functional problem. copy_process() makes its
-> check under tasklist_lock, and zap_pid_ns_processes() clears
-> PIDNS_ADDING before it takes tasklist_lock to send SIGKILL, so a new
-> child either sees the cleared bit or is visible to the SIGKILL loop.
-> zap_pid_ns_processes() reads the count again after each wakeup from
-> free_pid(). The plain accesses still let the compiler tear or reload
-> the value, and KCSAN reports them.
+> I also agree, but also Rafael pointed out that this could work without
+> new fields [1]. Maybe there will be new elements in this thread
+> and the direction will change (or not).
 
-Maybe worth adding
+What do you think, Rafael? Should we stick with not adding any new fields,
+or does it make more sense to add them in light of the new discussions?
 
- Cc: <stable+noautosel@kernel.org> # KCSAN annotation only, no functional change
-
+> [1] https://lore.kernel.org/all/CAJZ5v0i_QYa-LcrK1U1VZjZZiJ3d-9hPbMdBbaGoqMds0BAU6w@mail.gmail.com/
 > 
-> Use READ_ONCE() for the two lockless reads and WRITE_ONCE() for the
-> three writes, as Oleg suggested in the review of an earlier version
-> that used data_race(). The reads under pidmap_lock stay plain.
-> 
-> Fixes: 3fd372262166 ("pid_ns: Fix race between setns'ed fork() and zap_pid_ns_processes()")
-> Fixes: af4b8a83add9 ("pidns: Wait in zap_pid_ns_processes until pid_ns->nr_hashed == 1")
-> Reported-by: syzbot+0718f65353d72efaac1e@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=0718f65353d72efaac1e
-> Reported-by: syzbot+fab52e3459fa2f95df57@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=fab52e3459fa2f95df57
-> Suggested-by: Oleg Nesterov <oleg@redhat.com>
-> Link: https://lore.kernel.org/all/20250425100707.GA8093@redhat.com/
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
->
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index d55a7d21a8fb2..2814065b2e765 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -2507,7 +2507,7 @@ __latent_entropy struct task_struct *copy_process(
->  	 * child missed SIGKILL.  If current is not in the same namespace,
->  	 * we can't rely on fatal_signal_pending() below.
->  	 */
-> -	if (unlikely(!(ns_of_pid(pid)->pid_allocated & PIDNS_ADDING))) {
-> +	if (unlikely(!(READ_ONCE(ns_of_pid(pid)->pid_allocated) & PIDNS_ADDING))) {
->  		retval = -ENOMEM;
->  		goto bad_fork_core_free;
->  	}
-> diff --git a/kernel/pid.c b/kernel/pid.c
-> index adf7216067684..7b31ec75d8728 100644
-> --- a/kernel/pid.c
-> +++ b/kernel/pid.c
-> @@ -121,7 +121,10 @@ void free_pid(struct pid *pid)
->  	for (i = 0; i <= pid->level; i++) {
->  		struct upid *upid = pid->numbers + i;
->  		struct pid_namespace *ns = upid->ns;
-> -		switch (--ns->pid_allocated) {
-> +		unsigned int nr_allocated = ns->pid_allocated - 1;
-> +
-> +		WRITE_ONCE(ns->pid_allocated, nr_allocated);
-> +		switch (nr_allocated) {
->  		case 2:
->  		case 1:
->  			/* When all that is left in the pid namespace
-> @@ -331,7 +334,8 @@ struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
->  	for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid) {
->  		/* Make the PID visible to find_pid_ns. */
->  		idr_replace(&upid->ns->idr, pid, upid->nr);
-> -		upid->ns->pid_allocated++;
-> +		WRITE_ONCE(upid->ns->pid_allocated,
-> +			   upid->ns->pid_allocated + 1);
->  	}
->  	spin_unlock(&pidmap_lock);
->  	idr_preload_end();
-> @@ -363,7 +367,7 @@ struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
->  void disable_pid_allocation(struct pid_namespace *ns)
->  {
->  	spin_lock(&pidmap_lock);
-> -	ns->pid_allocated &= ~PIDNS_ADDING;
-> +	WRITE_ONCE(ns->pid_allocated, ns->pid_allocated & ~PIDNS_ADDING);
->  	spin_unlock(&pidmap_lock);
->  }
->  
-> diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
-> index 127a5fd23e704..53b0793eeed24 100644
-> --- a/kernel/pid_namespace.c
-> +++ b/kernel/pid_namespace.c
-> @@ -270,7 +270,7 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
->  	 */
->  	for (;;) {
->  		set_current_state(TASK_IDLE | TASK_FREEZABLE);
-> -		if (pid_ns->pid_allocated == init_pids)
-> +		if (READ_ONCE(pid_ns->pid_allocated) == init_pids)
->  			break;
->  		schedule();
->  	}
+> > 
+> > > The new CPPC nominal freq. should always be lower than the initial
+> > > ospm_nominal_freq field [1]. So an additional (struct freq_qos_request)
+> > > for the nominal (i.e. max_base_freq) frequency might be nice to have
+> > > aswell.
+> > That sounds like a good enhancement, but I'd prefer to work on that later
+> > once the current issues are solved, these are bugs causing some decent
+> > damage afterall. But LMK if having that also is quite important at this
+> > point.
+> > 
+> > > ------------
+> > > Short summary:
+> > > The patchset should fix the bugs, but IMO it is still not really clear
+> > > which max freq. is stored cpuinfo.max_freq.
+> > > I think we would benefit from also:
+> > > - adding a cpuinfo.max_boost_freq
+> > > - adding a (struct freq_qos_request) for the nominal freq.
+> > > - use cpuinfo.max_[base|boost]_freq wherever needed, to simplify
+> > >    the .set_boost() callbacks for instance.
+> > > 
+> > > but this might be out of scope if the goal is just to fix the bugs.
+> > Thanks a lot for being detailed, Pierre. The direction I have taken for
+> > this series is exactly this, sans the additional qos request for the max
+> > base freq. As you have pointed out, the current goal is to get at least
+> > the bugs fixed. So having the maintainers make a call on what is the
+> > direction we want to take in general will be a lot of help. What do you
+> > all think, Viresh, Rafael, and Pierre?
 
-Reviewed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-
--- 
-Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Best,
+Ananthu
