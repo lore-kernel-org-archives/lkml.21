@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796299420;
-	b=JWdnUwlW59kbDBQcpYJaFhrk4Ruxc8dJNR2pM8HV58/ukGUDZS10dG8qxanc/kZIR6jj
-	 fVJemQzkLEPO5zfbLl1YHbShYw4+80b7LK6Wm60u101Lr3Y0AE6q6RRbh5w3uW76r/BOI
-	 +ZWUNDJ9NzWXxE37BB39f/mH+6SEfKrfhNqz0dYlyYFZqzhQFeaUEz1sIVZ0lT4OiFYWY
-	 2TfWFemGTVByEzrwLqV8s5ZdtfdJHlnnVre6s2ssac2BWlXananBlsAvumcoBnmxmRBOO
-	 0lPEDAplYypdV3QvIz1qr9+xgVmuxtIqwzA0kiiM4A4lDqF1KOtUYfJOMS9lYRm4DcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299420;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1Ap+svRU+01GwyfpNXcj9HBLlyy5WUNxlxJdGRIcFhw=;
-	b=nZeiw5eLxnD6lE+ZW/+A4TxD7/WxH69DsKtHCSsvSMokiVR3o+cawWuPP/H6drrFPKsA
-	 31Lri0fPyRKShDld5FDKa87tvV7oqCeskvmDsgWN3Pq0u9Eyik0R8KHfR5lNd7t/OxAgo
-	 sp2H8+M3m9XCcyBr2cOcgOixtzRAsRdJD8QQIzyDO4N2nuCPSL22BwM6+zdwZYcCsOtD9
-	 3X2UT4/WJCf8PDklVTPzMIu+EdWZVg6a5xRvomdIVt3gQI1Dd74kEmVpLhVyVt+OAGs24
-	 yeceHqyQ0Kj6+Y9PqEgDfuo/tflqZANrRVzPbJ2KfP+KtQprXruyH39fj6QP2IfALFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjNDsWez;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796299426;
+	b=IULyUjQFMk6LyCwWAB6mUW8u3bkfj3bSgkui2/r61rWYxhOjQwyn2utqEPTqUHl0pYL3
+	 wcQrKVYGRVz83JL25n4gBywJ57XkM6Q2VjBEwWbyHPUcT8oqYmFFSMeEWRCVfWosdth67
+	 Lw3EYBE1H/jOAEhRHsuWR7gOmVIvcSA/33abGQ3UftwYSNXegXthaQCqiioFO95rK36An
+	 Py1FWP6w1emMS2zsL22mvtq0G6xFDTL0I4Mzz3/tQ018w5EkFy+pOVWoPZ+lJpiqaD9Js
+	 NEYmA/6CQHJXt2Re347MY4J29CPCXP6ySgToXuOsN7eYKkPelUbZFr99YyTb5oDLcMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299426;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t8MQUGrDjClOZU1nHUIKILCt/shkjbTefmiB9REhvDw=;
+	b=29G8w+3YdrriQX0juMNbDnmsbM0sRWxow/re1xVfu+FVG6f2YtmPqvrr6m8GkpEDNRvm
+	 MB7WomyVyDnCYRnHs9ECFrC8umj7i9ierpID8nx3AqeTqEDS5GCMMHUgH6c1NzyoIrM91
+	 NIKjV4WH6tCAj/H0Cb+66j+Sb/X6WME7pwQPf8H2L0BAMZjOL2V+HqZWrBN9q8lXlb/xE
+	 ERE0KrKrdYfQ+1+S6C1sxqCA1UpPTiZO3PEp3EkmoNthvpmSNRF74KAA430kXxNLZgn8O
+	 5DbGXUIWAchflZ7OMNC/n5ChhV7yBOcbt2sx4SRMu3cSsVKzpL1AbuH/FDkCOy2BaYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZ5+DLSl;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9696606A68F;
-	Thu,  3 Dec 2026 12:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DD1606A691;
+	Thu,  3 Dec 2026 12:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjNDsWez
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299420;
-	b=2i894WS41VwfzZOptlM4yIztV43X5rBl9l3FB1zPbJ4kGJeNhEGi3YW07V2i59lUD0bT
-	 Ypp8OxmtLQ0pn+Zu21sWg5cFmaLTUY7fw4RxhaAnzhrpeBYB9zwwArM4fgt1ur/Dc4mrb
-	 DIfzTYViLMRZYdjrKHsn58MnAe48av7Zrg66LnCPh3u+sTP9F+qfBzOOnnLfWD7ZUh75V
-	 QCth7ErtTWQg3AMQnD3HnTZEocyWsvkf6Z+Fwz1UbscFz41b/MLmr0HqS8/QE7CLydn4o
-	 EoOuLcEA5AIjjlZvA18H4egKNAKWnkN5vEL+tDO2NaDQNdCCrtaOZdf32UdGI1Xe+Dg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299420;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=1Ap+svRU+01GwyfpNXcj9HBLlyy5WUNxlxJdGRIcFhw=;
-	b=Jj5BkKwJfpNZLXaxo/5hmihuy8uIJjaHDPc+Ao9a5xXSkvOyRuZb/caFx/QcC1i22sdQ
-	 fGozslcNM7sKlFD9adIxMbT7jUASSHJLNIgYliPltGQegBihHg/hJUxk5FXx/lPfWsAbw
-	 9AwRW8WPw63Q/HH4bRttlPYj7u1nsvVJVSO6wLDApXF/M0COne/90HAyJqsKt/Tw9UrWU
-	 TcC61wwU6PsKz5mK+dnRBxea2e7FLLwffDBXhbNLhwsMXCRIV+9q7eFa56YY/ZrGXLKc2
-	 3JwIOOktumZn9Yus471EBsXi6FUhUbWIg43jZR/0pW+mCbjUYnMBobz5uDyuDT3r5zQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EB88E1F00899;
-	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299420;
-	bh=1Ap+svRU+01GwyfpNXcj9HBLlyy5WUNxlxJdGRIcFhw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IjNDsWezaEjr132D6uotKYKigQeE0Dgka9BwiDtoJ8WSDdtCVxZ5qpFtr1W7Fag71
-	 2Lpk7z7F7diXOh/eLulqogK4FJ0x/N9puocM3cOiAspmlSYVfpvXH73jlGEAhLXm9e
-	 UZnWyd7RL5LIoJ9oPdB+DdPNxFMsgqxfnbqHnn6k2plKEZYIJkm7v0QbsNKeSZ8tzl
-	 SVZ3MU76kGm9W3uWNJwpqhA74Gq7J/6Ssikz3MKneYnvYT86/Jl25YXlRRRrdq3waU
-	 aLQkWYHFZ4aj7dS20TdeJrSvG/yPQMR7H/CGE8T1qXURYU+unXxOW+6booPeLXBeXD
-	 sazNes9YGw6Mw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 789404F964;
-	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
-From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Thu, 03 Dec 2026 12:03:26 +0000
-Subject: [PATCH 3/4] dt-bindings: thermal: mediatek,thermal: Add MT6797
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZ5+DLSl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F481F00A02;
+	Thu,  3 Dec 2026 12:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796299426;
+	bh=t8MQUGrDjClOZU1nHUIKILCt/shkjbTefmiB9REhvDw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NZ5+DLSlPgwbYJ24CMftQFXexi8zHmmo4XzF57YvqN/GNI1jR9Xejk8A/zAPGAvko
+	 CG3IAF8AhCIPXqmuZ39B6kdc0fZbaPtyk3kv/LImabt4AQZPNzzJKX4BsvELcHNqDp
+	 aQw7QHHOHIWxKI6bY0ly/GROKxZxtDO4wsGBKFjI=
+Date: Thu, 3 Dec 2026 12:56:56 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, James Clark <jjc@jclark.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Will Deacon <will@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <2026120325-preseason-excess-b507@gregkh>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,59 +65,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mt6797-thermal-support-v1-3-19595fe11814@protonmail.ch>
-References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
-In-Reply-To: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
- Ben Grisdale <bengris32@protonmail.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=885;
- i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=SXkGpfqus55aOb1UqSNBpYNN8GSa2EUojXpyUybQlt4=;
- b=7TgxEuzxihDNKNC+1KUMkVmyByqhhSPRj8dvkw9j7L4cAVbXXcMh79qhPlIdXF6fBYManAQMK
- 6wYacTB9exBCxa4HOOoBkeEV/yaOCcAzeND2IwC+dU0VJaJAF66oh6U
-X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
- pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
-X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
- auth_id=1233
-X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Reply-To: bengris32@protonmail.ch
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axFXhmo9SIPVT_F0@arm.com>
 
-From: Roman Vivchar <rva333@protonmail.com>
+On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+> On Wed, Dec 02, 2026 at 02:59:03PM +0100, Bartosz Golaszewski wrote:
+> > On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> > > This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
+> > > 
+> > > Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> > > on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> > > This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> > > for about 90 seconds during boot, and systemd goes into emergency mode.
+> > > 
+> > > A fix for onboard_usb_dev has been posted [1] but has not yet been
+> > > reviewed. Revert this commit until the bug is fixed.
+> > > 
+> > > Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> > > Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> > > Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> > > Signed-off-by: James Clark <jjc@jclark.com>
+> > > ---
+> > > I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> > > kernel regression tracker (see the last Link: above).
+> > 
+> > Honestly, I don't see a good reason to revert it. The commit uncovered an
+> > existing bug (didn't cause a regression due to its own bad logic) and this bug
+> > has a pending fix on the list (how far are we from getting it upstream
+> > anyway?).
+> 
+> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+> same problem with a 7.3 defconfig kernel. I'd rather get the
+> onboard_usb_dev fix merged.
+> 
+> However, it's Arnd's call since the patch went in via the soc tree.
 
-Add a compatible string for the mt6797 SoC.
+Worse case, I can take the usb patch now, and get it merged into -final,
+if this is going to be a pain for any other platforms.  Just let me
+know.
 
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
----
- Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml | 1 +
- 1 file changed, 1 insertion(+)
+thanks,
 
-diff --git a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-index 7bd0955e6d04..9f85d37d925a 100644
---- a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-@@ -24,6 +24,7 @@ properties:
-       - enum:
-           - mediatek,mt2701-thermal
-           - mediatek,mt2712-thermal
-+          - mediatek,mt6797-thermal
-           - mediatek,mt7622-thermal
-           - mediatek,mt7986-thermal
-           - mediatek,mt8173-thermal
-
--- 
-2.56.0
-
-
+greg k-h
