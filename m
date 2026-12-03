@@ -1,90 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312579;
-	b=LQy8L6INQ6OefVXFOJbqt5AFKUoKUGmF2lK9mvTGmIjFqjLcdPPuGl6tEJvMpPv9OlDS
-	 dKVnW2u6wGATUMpr9UEP3w8pMQ6x/BDWLdV0YTtOax/JZldqueSNEBsuDQdSnb+dNvihr
-	 uc5NUA9rZ/zus48d/WUsPszrw+/1cQSW95wB5j9afHtW3LHz49JnjuaA2FCUVLrWhN8KL
-	 0lrnXob8aKi+0ljd7J9wyfmdXyGKyGltA+4BNcHbGETRfzAJng8M7okPk9nOVZHzgTPQy
-	 hnj8rkz8mKETuZLuOSYg2Aj+9qblfNyPTHe3PZyQlAUwSQTYoFzjyAdcv+uLfuKEpuQ==
+	t=1796312585;
+	b=OvBm23x1BNDbIb4UBhioqNnRdTKUMeUcoEXAE8RH0NJ3iD/aU8PGhKzlaK+aWRuA84Eu
+	 jVhxeIeaH1BeXkzJ6teDmQEnz+iVA0UQO6o2TzmbIPKALuzlN0/PGSGz002NSTa2yFGkS
+	 cNSed0m/1UP4TkzRA2HC6F5XyFwwiJlnvVrqun/kcxHBEEAb69BrnpqwvmkDKvKS6xD86
+	 WEez1N3/6Vo2HZ1TyL289g79fLteItacG6LaHjt9XDBbZFYV8Qj8QkChem7L8yajvCIeR
+	 YRnoBu+b/+NENNaQZFx+PnO6NZO/mHOZ9jifS6Cla6WLAOkfnd+mM6zfxDf3MTzW/rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1ZzDdz7x0HfjtfT5UQV2v58VfzErFnLrFdpamVgb6Z8=;
-	b=u9ujVw74+2Jb59/FphzGda2ZrRaAyrRNaLklTtOPpptFTm5sCXts1Ee4m7Xsohf4eFRR
-	 9qRNxZ1iyv/PFxTYQAyBYzJtd/VTg93EI1b/mmkrP3LQ1dBRBbyDyS369U6HMljwYr8JO
-	 2UO3LrQE/eG+ZTopROG7cawsIGl5gafUonwnfxjDYyAmuPrp2KNTucXElgetoChu+Uary
-	 9mwP8pEsQBcC9OO4Dum8JmhDwRPaaj+pdebasv+R61heH0zR2RplCjyj85JIBqctK3FGc
-	 xgXQyzdJp7/wl0sTCH2osuqWOb9ZGdWQ/KmPegZU5PjZBD+RBcRKolTJog4/kfPaQIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312585;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=h39hw7wT0tx/UzLMUx3rgGvzQy+KpUTWiba10ECxzrk=;
+	b=nRqa9OdMkdu62JmAFZGTa1dILmA7r5/QX3Xr1JBA5Ah/aYa+vf48C2lqlzmC6M7OJsf/
+	 lw4tiSAInTIIAbnk4BNIyvXr0nIem4jM7PDam3jY0k5FG9ZWwtEi0TwaO0I1IYg6H4Q68
+	 Z1TUAA9jp7pl3t4lx6/yjN3JyIaIUgNaovMpyHOkEfeT5im/bbxqGpbAO5bHGkujqjriB
+	 F6V0kDOMSU/V/6SMWJsEZ/dhdj2aj0YN4Hf3689EV2uWPEL+4o6k6MiZEbo5+eYbceqBd
+	 ogCUhaF+w1H2OcoN7DUoz7VW3Ov5/LkIBIRYkvnNRVm1T1+oObYzvinipTkt1FXBkmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTXBgSQH;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D8C606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D8C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="vR/zhivg";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7464C606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7464C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTXBgSQH
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0213202fdso75358475ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:42:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796312578; x=1796917378; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1ZzDdz7x0HfjtfT5UQV2v58VfzErFnLrFdpamVgb6Z8=;
-        b=kTXBgSQHII0DLdZsxdO6Ubnf7u9uKwUF7bJukGpM2feFNWOcchj+XO+sqPjw7hmvJp
-         xmQa2vMAXdjHzSRP3ZPnAAmui8pc8I0Lgvza4jwyRXJbypLhQ506peMzyJ858wzAkE00
-         yel3dJoYgnqqAGK5kQARZkQreJbMOYmL0yDtBv522DqQ/NOvjqiSDVN7agq/uEcQyz+O
-         aXd8tf0wSFUUaqWccF1q9Jx+oqsoY+JZlJFnIomG0RtAwftFxfdvhFLD2+fWhbO392k9
-         FRNVFrMzgLbeoH/EttCr1d8TGDAY61D/rp3DEKQpiivDIDPji1HFs2DTmzLt/UxWpGYM
-         fnkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312578; x=1796917378;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1ZzDdz7x0HfjtfT5UQV2v58VfzErFnLrFdpamVgb6Z8=;
-        b=Z62MZ30fJ3BaWPmfNITzpNxfJw71MHIlwbU60ND4tXbSdeu951f81GIcqBJht83UIV
-         gCiRbSptHdn5ggzjFb+3nELZ+v/YGt6ZFUAvAltacb1589nb6/3LhIDSopJmUV7ZRLPx
-         sh6YW1dFbdUhAjruvro/IMQS0Lqd27f0bq/adc+1XhRKZAJ1KtlvJ3TH4rfVgnbY/uLa
-         kme+2NeDLvq0/DNpVOhKO63GskunydlLoX2b0QwbLwmW+dgIzd4/Swwc3qQavvPBP72E
-         cb0PSwjd3NU1ouynw9NRnFkNt6witF/2KjPUA/QIrYumrE0JnAHmtnUpnESEccsC2jVL
-         rU8w==
-X-Gm-Message-State: APuU4Z9zvkRg660qVdhVHobxFoaG5yuuePh20/BcTANDOB3yMYUiqWrY
-	OMFdzX5mtL7WA2Zu/i+QKmzXUbLisAjrjkkIG/EzLiCvxX14T4Flj66voROd9ClXcETkqQ==
-X-Gm-Gg: AZFdTZf+T5KYzQhPEMbUsFfTuJzQjnLFu88czNho7xrRFgLcOFawWwvsYycXyV5SUk9
-	c5RyHCgeOSHFhQQKeAixyjvSKJduZ6dAP4Zl5X7Qy0ffQGqCoDlrAjqB/yuDWxpH7EtgwD/C7x5
-	VZEjo9/SMlKWp83p9FF3cqWQ1AO6NO6Cfa1YE0onPulvblFpOopIHtZ/DX8r65syWW2JE37rAOs
-	xwMAGKewr/19TKxXpm/W+m53v004jROjJAMaEDgrykUSeCHmculJfyp72nc/4FTDKSwC6ZpIbJh
-	fLQdIUvSchs5szeCkAoDu/8imfnkVyPJLSGmzyNrykuApG77DcbgT+NLj+dwXbD4sDlVOaIW/88
-	rH057al1YSn/jSAe5fI+FbE/K5o5q2N+s+elN4ATckTZAt0ldA+onux21wrM13sJiOLvCnhjPpB
-	vTi4FKIFLC/m8hl1CtsvTZGAyfzw848Kvgsv9i5FN6VBd8favc/oN72bzwXjzmHSx1TU8O4Ccy+
-	eHBuZRzdY/HtAvwVYThh7qJlagqK9LSoTMrTAhPrblnLbp+ct5Wg3e2WvO2mlh+8tq59VaHfBUk
-	tCsX5aMxL5O4PLsnOP43AD3Aj1NWeqtPoCQL1Dm8DmlJccj42nj+qdilFxtLeej9+Za9+9SFyQr
-	DlUhgm/Lj
-X-Received: by 2002:a17:902:dacc:b0:2db:3b35:1ac6 with SMTP id d9443c01a7336-2f03ef5a25amr470669695ad.5.1796312577950;
-        Thu, 03 Dec 2026 07:42:57 -0800 (PST)
-Received: from thinkpad.tail59a646.ts.net ([112.199.224.229])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215d7sm218344885ad.65.2026.12.03.07.42.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:42:57 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] timers/itimer: Preserve nonzero remaining time for CPU timers
-Date: Thu,  3 Dec 2026 23:42:51 +0800
-Message-ID: <20261203154252.2554644-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vR/zhivg
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2E3114BF;
+	Thu,  3 Dec 2026 07:43:00 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43D133F7D8;
+	Thu,  3 Dec 2026 07:43:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796312583; bh=16mfJBlrr+KYbSKatlqT1XetpMrXwd0S3meoUFyCJ5c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vR/zhivgXuX7x6NY52CL0FbUUCWeD5A6P0RWm/C8oiGd540G1axqugqZwnqsuIpZo
+	 QKi5sOHW2nmb/0VFZZny0XcUr+1ijHACGwL/9WpT6+GJ8WK1Ke+MNfw6lHfULVetid
+	 ZaUa3N+yz87ihZwFTXXb3iSH2l+dlQFY8ltEyc8s=
+Message-ID: <c2861f78-fd33-4521-8b5b-8d342917859f@arm.com>
+Date: Thu, 3 Dec 2026 15:42:57 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,94 +53,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 6/9] drm/panthor: Derive MMU AS register addresses from
+ base and stride
+To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org,
+ Liviu Dudau <liviu.dudau@arm.com>
+Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
+ linux-kernel@vger.kernel.org, Akash Goel <akash.goel@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-7-karunika.choo@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261124161952.1053586-7-karunika.choo@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-getitimer() and setitimer() return the remaining time of ITIMER_VIRTUAL
-and ITIMER_PROF in a struct timeval, which only stores whole
-microseconds. get_cpu_itimer() and set_cpu_itimer() compute the
-remaining time in nanoseconds. When less than one microsecond is left,
-the conversion truncates it to zero, and an armed timer reads as
-disarmed.
+On 24/11/2026 16:19, Karunika Choo wrote:
+> Move the MMU address-space register layout into the hardware description
+> by storing the MMU_AS base offset and per-AS stride in the Panthor HW
+> map.
+> 
+> Use those values to compute the iomem pointer for each AS slot and make
+> the MMU AS register definitions relative to the per-slot register window
+> instead of hard-coding the slot offset in every register macro.
+> 
+> This prepares the MMU code for GPUs where the MMU AS register region is
+> not at a fixed offset while keeping the existing register accesses
+> scoped to a single AS window.
+> 
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+> ---
+> v4:
+> - Picked up R-b from Boris
+> v2:
+> - Picked up R-b from Liviu
+> - Avoid enabling all AS IRQs on init and replace with explicit IRQ clear
+>   to preserve init behaviour. AS IRQs are enabled as part of
+>   panthor_mmu_as_enable(). This also prevents accessing NULL iomem
+>   pointers for initialized AS during init per sashiko's comment.
+> - Link: https://lore.kernel.org/all/20260922210016.0C0961F000FF@smtp.kernel.org/
+> v1:
+> - align with updated panthor_hw_regbank structure.
+> - moved AS iomem tracking into panthor_as_slot and introduced as_iomem()
+>   to retrieve it.
+> 
+>  drivers/gpu/drm/panthor/panthor_hw.c       |  8 ++++
+>  drivers/gpu/drm/panthor/panthor_hw.h       |  3 ++
+>  drivers/gpu/drm/panthor/panthor_mmu.c      | 47 ++++++++++++++--------
+>  drivers/gpu/drm/panthor/panthor_mmu_regs.h | 23 +++++------
+>  4 files changed, 51 insertions(+), 30 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
+> index 4fe9e6aeadf76..593bf6743d6df 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
+> @@ -43,6 +43,10 @@ static struct panthor_hw panthor_hw_arch_v10 = {
+>  		.mcu_control = {
+>  			.offset = 0x700,
+>  		},
+> +		.mmu_as_control = {
+> +			.offset = 0x2400,
+> +			.stride = 0x40,
+> +		},
+>  	},
+>  };
+>  
+> @@ -62,6 +66,10 @@ static struct panthor_hw panthor_hw_arch_v14 = {
+>  		.pwr_control = {
+>  			.offset = 0x800,
+>  		},
+> +		.mmu_as_control = {
+> +			.offset = 0x2400,
+> +			.stride = 0x40,
+> +		},
+>  	},
+>  };
+>  
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
+> index 0a82152d772ad..4cb603a3acef6 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.h
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
+> @@ -49,6 +49,9 @@ struct panthor_hw_regs_layout {
+>  
+>  	/** @mcu_control: MCU_CONTROL register bank layout */
+>  	struct panthor_hw_regbank mcu_control;
+> +
+> +	/** @mmu_as_control: MMU_AS_CONTROL register bank layout */
+> +	struct panthor_hw_regbank mmu_as_control;
+>  };
+>  
+>  /**
+> diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
+> index d1c29eec46f21..718160c0779ae 100644
+> --- a/drivers/gpu/drm/panthor/panthor_mmu.c
+> +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
+> @@ -35,6 +35,7 @@
+>  #include "panthor_gpu.h"
+>  #include "panthor_gpu_regs.h"
+>  #include "panthor_heap.h"
+> +#include "panthor_hw.h"
+>  #include "panthor_mmu.h"
+>  #include "panthor_mmu_regs.h"
+>  #include "panthor_sched.h"
+> @@ -49,15 +50,15 @@ struct panthor_vm;
+>  struct panthor_as_slot {
+>  	/** @vm: VM bound to this slot. NULL is no VM is bound. */
+>  	struct panthor_vm *vm;
+> +
+> +	/** @iomem: CPU mapping for MMU_AS_CONTROL iomem region */
+> +	void __iomem *iomem;
+>  };
+>  
+>  /**
+>   * struct panthor_mmu - MMU related data
+>   */
+>  struct panthor_mmu {
+> -	/** @iomem: CPU mapping of MMU_AS_CONTROL iomem region */
+> -	void __iomem *iomem;
+> -
+>  	/** @irq: The MMU irq. */
+>  	struct panthor_irq irq;
+>  
+> @@ -533,6 +534,11 @@ static void free_pt(void *cookie, void *data, size_t size)
+>  	kmem_cache_free(pt_cache, data);
+>  }
+>  
+> +static void __iomem *as_iomem(struct panthor_mmu *mmu, u32 as_nr)
+> +{
+> +	return mmu->as.slots[as_nr].iomem;
+> +}
+> +
+>  static int wait_ready(struct panthor_device *ptdev, u32 as_nr)
+>  {
+>  	struct panthor_mmu *mmu = ptdev->mmu;
+> @@ -542,7 +548,7 @@ static int wait_ready(struct panthor_device *ptdev, u32 as_nr)
+>  	/* Wait for the MMU status to indicate there is no active command, in
+>  	 * case one is pending.
+>  	 */
+> -	ret = gpu_read_relaxed_poll_timeout_atomic(mmu->iomem, AS_STATUS(as_nr), val,
+> +	ret = gpu_read_relaxed_poll_timeout_atomic(as_iomem(mmu, as_nr), AS_STATUS, val,
+>  						   !(val & AS_STATUS_AS_ACTIVE), 10, 100000);
+>  
+>  	if (ret) {
+> @@ -560,7 +566,7 @@ static int as_send_cmd_and_wait(struct panthor_device *ptdev, u32 as_nr, u32 cmd
+>  	/* write AS_COMMAND when MMU is ready to accept another command */
+>  	status = wait_ready(ptdev, as_nr);
+>  	if (!status) {
+> -		gpu_write(ptdev->mmu->iomem, AS_COMMAND(as_nr), cmd);
+> +		gpu_write(as_iomem(ptdev->mmu, as_nr), AS_COMMAND, cmd);
+>  		status = wait_ready(ptdev, as_nr);
+>  	}
+>  
+> @@ -603,9 +609,9 @@ static int panthor_mmu_as_enable(struct panthor_device *ptdev, u32 as_nr,
+>  
+>  	panthor_irq_enable_events(&ptdev->mmu->irq, MMU_INT_AS_FAULT(as_nr));
+>  
+> -	gpu_write64(mmu->iomem, AS_TRANSTAB(as_nr), transtab);
+> -	gpu_write64(mmu->iomem, AS_MEMATTR(as_nr), memattr);
+> -	gpu_write64(mmu->iomem, AS_TRANSCFG(as_nr), transcfg);
+> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSTAB, transtab);
+> +	gpu_write64(as_iomem(mmu, as_nr), AS_MEMATTR, memattr);
+> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSCFG, transcfg);
+>  
+>  	return as_send_cmd_and_wait(ptdev, as_nr, AS_COMMAND_UPDATE);
+>  }
+> @@ -627,9 +633,9 @@ static int panthor_mmu_as_disable(struct panthor_device *ptdev, u32 as_nr)
+>  			return ret;
+>  	}
+>  
+> -	gpu_write64(mmu->iomem, AS_TRANSTAB(as_nr), 0);
+> -	gpu_write64(mmu->iomem, AS_MEMATTR(as_nr), 0);
+> -	gpu_write64(mmu->iomem, AS_TRANSCFG(as_nr), AS_TRANSCFG_ADRMODE_UNMAPPED);
+> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSTAB, 0);
+> +	gpu_write64(as_iomem(mmu, as_nr), AS_MEMATTR, 0);
+> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSCFG, AS_TRANSCFG_ADRMODE_UNMAPPED);
+>  
+>  	ret = as_send_cmd_and_wait(ptdev, as_nr, AS_COMMAND_UPDATE);
+>  	if (ret)
+> @@ -1799,7 +1805,7 @@ static int panthor_vm_lock_region(struct panthor_vm *vm, u64 start, u64 size)
+>  	mutex_lock(&ptdev->mmu->as.slots_lock);
+>  	if (vm->as.id >= 0 && size) {
+>  		/* Lock the region that needs to be updated */
+> -		gpu_write64(ptdev->mmu->iomem, AS_LOCKADDR(vm->as.id),
+> +		gpu_write64(as_iomem(ptdev->mmu, vm->as.id), AS_LOCKADDR,
+>  			    pack_region_range(ptdev, &start, &size));
+>  
+>  		/* If the lock succeeded, update the locked_region info. */
+> @@ -1861,8 +1867,8 @@ static void panthor_mmu_irq_handler(struct panthor_irq *pirq, u32 status)
+>  		u32 access_type;
+>  		u32 source_id;
+>  
+> -		fault_status = gpu_read(mmu->iomem, AS_FAULTSTATUS(as));
+> -		addr = gpu_read64(mmu->iomem, AS_FAULTADDRESS(as));
+> +		fault_status = gpu_read(as_iomem(mmu, as), AS_FAULTSTATUS);
+> +		addr = gpu_read64(as_iomem(mmu, as), AS_FAULTADDRESS);
+>  
+>  		/* decode the fault status */
+>  		exception_type = fault_status & 0xFF;
+> @@ -3429,8 +3435,11 @@ static void panthor_mmu_info_init(struct panthor_device *ptdev)
+>  int panthor_mmu_init(struct panthor_device *ptdev)
+>  {
+>  	u32 va_bits = GPU_MMU_FEATURES_VA_BITS(ptdev->gpu_info.mmu_features);
+> +	unsigned long as_present_mask = ptdev->gpu_info.as_present;
+> +	struct panthor_hw_regbank *regbank = &ptdev->hw->regs.mmu_as_control;
+>  	struct panthor_mmu *mmu;
+>  	int ret, irq;
+> +	u32 as_id;
+>  
+>  	panthor_mmu_info_init(ptdev);
+>  
+> @@ -3449,7 +3458,13 @@ int panthor_mmu_init(struct panthor_device *ptdev)
+>  	if (ret)
+>  		return ret;
+>  
+> -	mmu->iomem = ptdev->iomem + MMU_AS_BASE;
+> +	for_each_set_bit(as_id, &as_present_mask, MAX_AS_SLOTS) {
+> +		u64 offset = regbank->offset + (regbank->stride * as_id);
+> +
+> +		guard(mutex)(&mmu->as.slots_lock);
+> +		mmu->as.slots[as_id].iomem = ptdev->iomem + offset;
+> +	}
+> +
+>  	ptdev->mmu = mmu;
+>  
+>  	irq = platform_get_irq_byname(to_platform_device(ptdev->base.dev), "mmu");
+> @@ -3479,7 +3494,7 @@ int panthor_mmu_init(struct panthor_device *ptdev)
+>  	if (ret)
+>  		return ret;
+>  
+> -	panthor_irq_enable_events(&mmu->irq, panthor_mmu_fault_mask(ptdev, ~0));
+> +	gpu_write(mmu->irq.iomem, INT_CLEAR, panthor_mmu_fault_mask(ptdev, ~0));
 
-The remaining time is not always a whole number of microseconds,
-because the CPU time samples are not always whole ticks. Steal time in
-a guest, IRQ time accounting and VIRT_CPU_ACCOUNTING_GEN all account
-parts of a tick.
+This isn't equivalent and shouldn't be in this patch.
 
-Commit 043c11572276 ("timers/itimer: Preserve nonzero remaining time for
-active timers") fixed the same truncation for ITIMER_REAL. Do the same
-for the CPU timers: return less than one microsecond as one
-microsecond.
+But I see Liviu has just pushed the series... so I won't bother
+reviewing the rest :(
 
-A periodic timer is always armed, so its it_value should never read as
-zero. Test: a KVM guest booted with nohz_full=1-7, one task per CPU
-with a 2ms periodic timer, calling getitimer() in a loop for 60 seconds.
+Steve
 
-  ITIMER_PROF, CPU 1     zero reads: 99422 before, 0 after
-  ITIMER_PROF, CPU 3     zero reads: 46114 before, 0 after
-  ITIMER_VIRTUAL, CPU 5  zero reads: 111991 before, 0 after
-
-setitimer() returns the same zero as the old value. Same setup, 300
-seconds, 7 CPUs, calling setitimer() whenever getitimer() reads 1us or
-less:
-
-  zero old values: 19 of 198 calls before, 0 of 189 calls after
-
-Fixes: 858cf3a8c599 ("timers/itimer: Convert internal cputime_t units to nsec")
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
----
-
-Notes:
-    About the Fixes tag: before 858cf3a8c599 the conversion was done by
-    cputime_to_timeval(), which also truncated on configurations with fine
-    grained cputime (s390, powerpc native accounting,
-    VIRT_CPU_ACCOUNTING_GEN). With jiffies based cputime the remaining time
-    was always whole ticks. 858cf3a8c599 moved all configurations to
-    nanoseconds, so steal and IRQ time made the problem reachable
-    everywhere. I picked that commit, but an older one may fit better.
-    
-    Tested on next-20261202 with a debug config. The posix_timers selftest
-    passes before and after.
-    
-    I used Claude Code to find the issue, write the patch and run the
-    tests. I reviewed the patch.
-
- kernel/time/itimer.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/kernel/time/itimer.c b/kernel/time/itimer.c
-index 38ffbc514bc0..0207f83dceea 100644
---- a/kernel/time/itimer.c
-+++ b/kernel/time/itimer.c
-@@ -60,11 +60,13 @@ static void get_cpu_itimer(struct task_struct *tsk, unsigned int clock_id,
- 		thread_group_sample_cputime(tsk, samples);
- 		t = samples[clock_id];
- 
--		if (val <= t)
-+		if (val <= t) {
- 			/* about to fire */
- 			val = TICK_NSEC;
--		else
--			val -= t;
-+		} else {
-+			/* Less than 1us would read as 0 (disarmed) in a timeval */
-+			val = max_t(u64, val - t, NSEC_PER_USEC);
-+		}
- 	}
- 
- 	spin_unlock_irq(&tsk->sighand->siglock);
-@@ -202,6 +204,9 @@ static void set_cpu_itimer(struct task_struct *tsk, unsigned int clock_id,
- 		if (nval > 0)
- 			nval += TICK_NSEC;
- 		set_process_cpu_timer(tsk, clock_id, &nval, &oval);
-+		/* Less than 1us would read as 0 (disarmed) in a timeval */
-+		if (oval)
-+			oval = max_t(u64, oval, NSEC_PER_USEC);
- 	}
- 	it->expires = nval;
- 	it->incr = ninterval;
-
-base-commit: b4c794ff2b232e081d8ad3f0575eba2c49442949
--- 
-2.53.0
+>  	panthor_irq_resume(&mmu->irq);
+>  	return 0;
+>  }
+> diff --git a/drivers/gpu/drm/panthor/panthor_mmu_regs.h b/drivers/gpu/drm/panthor/panthor_mmu_regs.h
+> index 1ec7f5ef2b196..82661283b46ab 100644
+> --- a/drivers/gpu/drm/panthor/panthor_mmu_regs.h
+> +++ b/drivers/gpu/drm/panthor/panthor_mmu_regs.h
+> @@ -11,13 +11,8 @@
+>  
+>  /* AS_COMMAND register commands */
+>  
+> -#define MMU_AS_BASE					0x2400
+> -
+> -#define MMU_AS_SHIFT					6
+> -#define MMU_AS(as)					((as) << MMU_AS_SHIFT)
+> -
+> -#define AS_TRANSTAB(as)					(MMU_AS(as) + 0x0)
+> -#define AS_MEMATTR(as)					(MMU_AS(as) + 0x8)
+> +#define AS_TRANSTAB					0x0
+> +#define AS_MEMATTR					0x8
+>  #define   AS_MEMATTR_AARCH64_INNER_ALLOC_IMPL		(2 << 2)
+>  #define   AS_MEMATTR_AARCH64_INNER_ALLOC_EXPL(w, r)	((3 << 2) | \
+>  							 ((w) ? BIT(0) : 0) | \
+> @@ -29,8 +24,8 @@
+>  #define   AS_MEMATTR_AARCH64_INNER_OUTER_NC		(1 << 6)
+>  #define   AS_MEMATTR_AARCH64_INNER_OUTER_WB		(2 << 6)
+>  #define   AS_MEMATTR_AARCH64_FAULT			(3 << 6)
+> -#define AS_LOCKADDR(as)					(MMU_AS(as) + 0x10)
+> -#define AS_COMMAND(as)					(MMU_AS(as) + 0x18)
+> +#define AS_LOCKADDR					0x10
+> +#define AS_COMMAND					0x18
+>  #define   AS_COMMAND_NOP				0
+>  #define   AS_COMMAND_UPDATE				1
+>  #define   AS_COMMAND_LOCK				2
+> @@ -38,16 +33,16 @@
+>  #define   AS_COMMAND_FLUSH_PT				4
+>  #define   AS_COMMAND_FLUSH_MEM				5
+>  #define   AS_LOCK_REGION_MIN_SIZE			(1ULL << 15)
+> -#define AS_FAULTSTATUS(as)				(MMU_AS(as) + 0x1C)
+> +#define AS_FAULTSTATUS					0x1C
+>  #define  AS_FAULTSTATUS_ACCESS_TYPE_MASK		(0x3 << 8)
+>  #define  AS_FAULTSTATUS_ACCESS_TYPE_ATOMIC		(0x0 << 8)
+>  #define  AS_FAULTSTATUS_ACCESS_TYPE_EX			(0x1 << 8)
+>  #define  AS_FAULTSTATUS_ACCESS_TYPE_READ		(0x2 << 8)
+>  #define  AS_FAULTSTATUS_ACCESS_TYPE_WRITE		(0x3 << 8)
+> -#define AS_FAULTADDRESS(as)				(MMU_AS(as) + 0x20)
+> -#define AS_STATUS(as)					(MMU_AS(as) + 0x28)
+> +#define AS_FAULTADDRESS					0x20
+> +#define AS_STATUS					0x28
+>  #define   AS_STATUS_AS_ACTIVE				BIT(0)
+> -#define AS_TRANSCFG(as)					(MMU_AS(as) + 0x30)
+> +#define AS_TRANSCFG					0x30
+>  #define   AS_TRANSCFG_ADRMODE_UNMAPPED			(1 << 0)
+>  #define   AS_TRANSCFG_ADRMODE_IDENTITY			(2 << 0)
+>  #define   AS_TRANSCFG_ADRMODE_AARCH64_4K		(6 << 0)
+> @@ -65,6 +60,6 @@
+>  #define   AS_TRANSCFG_DISABLE_AF_FAULT			BIT(34)
+>  #define   AS_TRANSCFG_WXN				BIT(35)
+>  #define   AS_TRANSCFG_XREADABLE				BIT(36)
+> -#define AS_FAULTEXTRA(as)				(MMU_AS(as) + 0x38)
+> +#define AS_FAULTEXTRA					0x38
+>  
+>  #endif /* __PANTHOR_MMU_REGS_H__ */
 
