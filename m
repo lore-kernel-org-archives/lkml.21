@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796317280;
-	b=jr1D0R1GcfilAnCLDuWKvx40cldyybxRVIsBmlx/jfqOLJHvXioUC8pV5TNNE+5VNYDk
-	 qXE+IEoZVDyt3Rq+Bz+SZHSg+dSaEH5etsJo4PPuhD2hHnaex4fqfKM04Lypaq87uWbkx
-	 ILH5YtjK7cP3H1eddw25iUPN/ASrDVolB6vEo2xT6ZZMFoaZX7ab5hcZhmCjd8Bl22YvO
-	 l9w0xf+c/+0ahYn8aBGrNoM2evjDtkiI1qs5SzQfMwDs1Sqm1sD1A1bFxmqBKL4QCXgHd
-	 ZpZ9pLrCKIu+p3AwVY3s/XxCPtAnbyN4Lcy7AD7THsPnFZpwgROug3IbGWvcB7Jv0tA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317280;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=twJXWk+yqK30tBd8nvpOc41zNQNsiA7/HMqA6PCzlOE=;
-	b=oNqyad6woEvv6LRF0/S5+2FSkHUF3oa1Zm4CUaaFN2sWfcbC7lPEkX8t2wrHv8CMCwxA
-	 dUZwp9AoOHvhDHHkv2wAN1cGBi/4BXVXTB/UD0PEV/yMkMqNGzotWu7L3eg0aQi8FmKjC
-	 0RAa9Irur71p7YOzIMtwJwZC8GNpSIzdEUjmT0XNUhvp0sC1MaUp2gGwfqKoG536eltEo
-	 RQqfxWtpiFcUIra706JFIE3y8K8Z2HbHyRuiZqIqB3YdtoAVyfSJBrSWchkuD64desvF8
-	 DYr3atfiLmKVuHsOsrYV0INcC6J8uhILvNfCWZo2cjVYYv1gFzeAPuOO/fohganS2rA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WdWCvg3T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.40
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013040.outbound.protection.outlook.com [40.107.159.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796317291;
+	b=cC5yI6EZfk5nVMfB37Dy9qN9CAJgYmzCxwyfaU+YEGYhNMYU19A1/hOh+zy9Crteui3N
+	 ElXrXBS2VnLrJ4C03Q1akH3nr99IWMRlCzcO8jaiCAVrKG5Ettxs3+4h5ZKaHmgQSt4Io
+	 RPBQwHoGEJ8SYAXDmz3GXCIwCMRWdBqR9dJEAEn50h3OSt2A7dGfZoykHCW2c9iiKN0md
+	 lMlD5gygZ146OnhjQrFIcSmhQj9V+HP2BwluzJPiSKsOxYGGJ5tw49HmbcmHyfHubynT/
+	 VZkvMB1ZPcQyGaGQyLA1c+15HCIcCmwiPkwWKs7B1A6MyrfBb9IDBes2HE6wESs/1fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
+	b=jdYBR0of7+qXhd1d+y7kW7G7UvbNnnko8240jVJLpsMV1WD3KIBI/gdU6OVLsVw5mF4x
+	 6pWXEKrkgYEFHBdjwyGZVcr00Z2rbi+nOaJufo2ltOu8dxSO5k6m5bOX9BOQHjphhQvOx
+	 Ahlankn+3UkaAwMg2/kfQv2MMos2Y6pSUDp76ZKW3T6sEV/7jTyLhoQAyvB0fCm/pj8jT
+	 RWRC2yVfQdNQLzIJVk/yo+7QqEODmwfC++bRIa4S2n8zaAl2JIrMIu+VlZCPpVmtT4j3G
+	 cTT+6mEZr7O3navizCcRTvrkrVXbnOsx2YRMC1yvtWacEo7kBQDugryvCgb1dJ1QQOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jT3bmbu3;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A93606A32D;
-	Thu,  3 Dec 2026 17:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A93606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3910606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3910606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WdWCvg3T
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jw1664NCSL9KreTu7jrAZE8d4f431T1ZwjcAYau6dYA/zVshelEX/RL3SupPVJyOs1ZUIoxJYgYA1SZFtFrxIawiz4JkqW/I9FYqtqT/ZZw9SCnQOYP9GS6AIev4gVcJDfVIuuv4Cy1kY/z2eWydRlip0vwFCBatvjC4BabXMt4L3gKTaVpeKLTP/lsYH9bgfDtufrcIKWpsHmHw39nUAuk4++9TWei+2wJ8ruNj6Ir16HKCR5unyrQw7arzq3IgZtjNBemdhfdXnkK7sU8CsSIDFCUlYV4rtjslBDDQiht+pelPgBi4CT2+ahLW1WDTonJZl4dFQaqQ5hMt4AjLBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=twJXWk+yqK30tBd8nvpOc41zNQNsiA7/HMqA6PCzlOE=;
- b=fmwOoe2u1WTUgXOXWR4xKD9s3a2Lnq9XPW0cNMJd8hecSq7I68ouqJ6mgauKEAdLrn4/RYjeiLBSbmHzf/WDidYikcnDPei+gAF10c7XJiH6ZT+w04sV+ESVC3379ruv1gsPeC5V8Rf6TSG+QhXvL7TFyKvJEkWkZv/ISPuLuU6WvP1L9EZPWP9Hyl1iBZOYn16MR/Janjhd1MAfEaZwDdKElLNnziVVCinTLcoK+IY1XSAdHUkLVEm5jPBwtTSP2FENfmBz3qpPLAi67NUUIFTpccmBSzZ+7y/tYgYa8iVyqj4VuKwIvjYwNoGFHiiSyvSBqKag8hPCcY+2ZEUqRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=twJXWk+yqK30tBd8nvpOc41zNQNsiA7/HMqA6PCzlOE=;
- b=WdWCvg3TFfc9R0ZnSRwJPXLelhGErlfVl3ucGC6o+kXTwUNQ6i5mjSFjjRcipw7sRIeEgHk2nZrS7SRAu4rgL3+ac1R3gdRjEMNhk5Ny7ffL4afqv4Mr/s2llOfT/GDkjPhIteRtq6QQ0fmDu0LJZhnrm76brPX+M8qctvvZOijTdxTrfBK33BTt789abikfkJ0WYEtFX0uBr5V4KlYPUH3sALIz99O7O8S4GdAXj2SCZIXsTkTqM/gcuGTKVWDr1EFpVOAIyR1MlWcLXYirAbngYUO2byxDEbb1ifax9vSUR/CvLy8hyUQtse02OE8QSXa/Fri0Pn0VKnFHy5+XPw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
- by AM9PR04MB7522.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
- 17:01:17 +0000
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 17:01:17 +0000
-Date: Thu, 3 Dec 2026 19:01:13 +0200
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
-	Camelia Alexandra Groza <camelia.groza@nxp.com>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, 
-	lkml <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
- enabling QMan and BMan
-Message-ID: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
-X-ClientProxiedBy: AM8P190CA0027.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:219::32) To AM0PR04MB6900.eurprd04.prod.outlook.com
- (2603:10a6:208:17d::10)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jT3bmbu3
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so13757069eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:01:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796317290; x=1796922090; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
+        b=jT3bmbu3wmdlePpsdXG80nIcdlQY7yaqgftJKBfVXMjLEYbGPrOmLtw+Q7mOXqPhiV
+         cuuOBQ0arxalrH+GsFbcTqkgblUsVzb7+Pc1OyxKZgXVvygJYs4OOdhmjfM7hdmH+sUs
+         DjgyuGovesmsyENeOdBiIOTuFVDOFLLlExUGF/WIs4BSpiALVHjyH+rdnVhj/Yzs0EIC
+         3gb3MVqUcj9rzTuqlJh+XaF0rLW04auTeNIvlR8D+XZE5GxvC82JcsI1s7xnFraGb5SE
+         mYnlHq2FHBjtC0L+O9kOPprku4ZSUHbuRivZpLpNDRwa821/sDUyat746ngjl6TIa3mC
+         I83A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796317290; x=1796922090;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
+        b=zTI2rxWmz1ouOC8lT6rp2ujSD9n3fQvQNP8rouIVf5sQF+gut/9jVUZVOVM/G7OTQp
+         Y8r4xgRK3oHwe9cPq2zX3PzTJCP8rtWzIsSstfhlt9TsG99yil5qdOu3ip4AHdy5F1e9
+         SO3+SZuWHUQjjbOZhg6G8Cre+Rc4nmG37qKVn6j4iQsLLaKYnNUFElfz/0mKbPr3lk90
+         19MbMeDg6Q6fVKOizdAnzVYp43eDFld2jysSaSQF7PTdu+1sN9bjjd38CJs8pA1aewRF
+         wpE1spIbpHKOmtWeIb4XPMiQKK59+QDEMwiHgD85Df5n4nwX6uj69rsPfhH2Wg7LbwZx
+         d3aw==
+X-Forwarded-Encrypted: i=1; AL+hErFhJZBweAegoUPlNs5dNKICHbCc7AQ/secE0pTE48+kFnfJW6jwXVRDWdQraiUB6lfQLZ2IgwcnufbnCKg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Q5cxmbK2x3OMTAXNFFedFg6xzkrk0caiHFdatEDVTl9T52n1O
+	jcc9+DD8e0p+vOaRlgA6cDHzgA5sR9moeT/mQ3VGscq0+ZcwQsyIk76aKZnti95u6Siv7q8GHcN
+	nDv9KjwpUSQ==
+X-Received: from dybpj8.prod.google.com ([2002:a05:7301:4248:b0:36c:a092:ca28])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:83cf:10b0:386:b526:24d1
+ with SMTP id 5a478bee46e88-386b52638e1mr36191274eec.9.1796317289241; Thu, 03
+ Dec 2026 09:01:29 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:01:26 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,253 +75,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|AM9PR04MB7522:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: bcde4ad5-2500-4986-8b26-45cf040426c8
-request-id: c2452cfb-0c50-49fb-d30e-08df515f0b99
-X-MS-Office365-Filtering-Correlation-Id: c2452cfb-0c50-49fb-d30e-08df515f0b99
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|376014|23010399003|19092799006|366016|261026140227099003|261026121527099003|10067099003|11063799006|56012099006|261022075727099003|261022105027099003|261021123027099003|261021135927099003|261021121427099003|261009223027099003|261022113327099003|261028144727099003|261102123227099003|22082099003|18002099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	2gCucrNCIj+xJDdVIvETxa4HxYsTnrHm8nXABqTTlP7ht6EIZqXQ2lyEno6C+Ps/HMAqi2VeH0HOtLxP0Xiq+eMOf/jYPbPcuId6s31xmWknJnwpjBXXcuma5QG8oqP2cNhDziARadiCZZj0alW8vi9VtafgD4brgKdiQWZmEsj8H30n/GMr8A+kWGP6i7PYMxsP+NP7Yl+9P4tnnsbQgTsAMGDURf9bliNoyF6scYHxmiywiRvVQon8n4ucZG3yy8c3eaPJ8cRgUEcJODNdDXwqvdhpbOkODrTTFm1lbdSzl6S5pqq02k/XC7S58GuXlhElJswyD+edVxjHX/laD5vQjX4Ao9OqxCeQCov0ZaBz1iW35t0gpsgdJ1vspTO/+jxRVdoxrVeG88sFUpzjaFMBiFDtBIsLOlFG6yMADJm5tnx0X6FzORJdMX91d3o7SB9fOAY9gmoTT9RP3M+jc18W+yhP3LKb8dOwLK0JKz/y3I9moSo80qYVLroqWAkL1Hz1+dQWKvVXuKlD7qcfYYBnBcAUn9gerkOEO2d6EMZRi8THCXnq+uSPHOVHGYrj8oiYX951E3OrJoD0SuZvrpnel4J0pVJUI1aWboLb69PohyTp0jtN2kVrhKLUdBKagY3j//iv7dEbe6JCzW34MeHfvK1eRrw0a9aWkpqCb9s=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(376014)(23010399003)(19092799006)(366016)(261026140227099003)(261026121527099003)(10067099003)(11063799006)(56012099006)(261022075727099003)(261022105027099003)(261021123027099003)(261021135927099003)(261021121427099003)(261009223027099003)(261022113327099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?izcn5yWioHFRF8zuuplJjYGAA0+jOambsM4E/UElTt9xHrm3OG6A15aKh77P?=
- =?us-ascii?Q?3ouvgLVsWjvfF5QAgzpuCD4hQaWKm20fWSG9npWOphndoL5w1YVVP+Aao16W?=
- =?us-ascii?Q?7WmWkJlbxK4JPZivncR7kmyY+c9y7G6w7Ll5tecxfG9x4sdN6ckB0V1tV8rQ?=
- =?us-ascii?Q?Bgdc2+VbGfkdslmRyQI4PgjO6tjIsRL97oRKuX0v9Kb2BUEYvGpMB0BSmUZ9?=
- =?us-ascii?Q?9oMgYnJYiOdmH+kazy+lEGXdc9dPfZvumxRLMtwAC5HZ72cy7Wdqlo/8q8sn?=
- =?us-ascii?Q?i/a21W9xh1ZudgiQO8h+Mxs3+yLfF2G54QNnbNcUHuA6Qlhwbl3Avh4URyGd?=
- =?us-ascii?Q?1c6cffyqEMvGfDvTa50cvQyEojqXrctEg2Z0bp6CoNCXSrrjFOO1pUph5bCa?=
- =?us-ascii?Q?brkFJ9qy4bfdZUTCECkAi6sSqY4/w03CpkKVw0DNM2fvtvtF+9vZiqien3lb?=
- =?us-ascii?Q?ZzjIsVPSMdNmeRxVF2R0oo9HXna70JaN/tM5gl3xqDkLbswvkHyqc1e4wgBI?=
- =?us-ascii?Q?9Y0uXGli3CwlCiD1z/m6xmClwDmT5pdbEauhj68/Bu5rg+wAxIy8cHu/tX3P?=
- =?us-ascii?Q?G0Sgy/RYc1JaQv6dRpyH5jG9IQncX+Z/zbYfNwzvHJy5LfduGNQXyoNSOqyd?=
- =?us-ascii?Q?uo00c92EqYGLE1QYyz9chnh5nqI0NrhzKBaTS3wUnVvAOC+qEg7NXiFJeGVe?=
- =?us-ascii?Q?WuCIFBKJ3x3uZjfGxH1rjmJZv3O4o42JYKUDVcC2D71SNzRNs/OiF71RfX4f?=
- =?us-ascii?Q?/VvtU/sfSlbSgiccZgGfYcpyRFRjUbP05Kz15bSEu/2OeJq5jWRJX/dRj1T4?=
- =?us-ascii?Q?wmVwLa+gWDZipmwsIBdD1OgrWbXr039Fm9lZ32C9E+biB5rxPUapqgcdr3Lb?=
- =?us-ascii?Q?StngCm+KDShymhWpZR+ZNYX0NgkVwKQuDDN5nOr2YPrZAQOkws+gFXbj1Qtw?=
- =?us-ascii?Q?8ldD7508g6189Xjlst4aaNJk6rktfeUVz1Jhy1Ir3KFPU+TvgL8oKspsHPji?=
- =?us-ascii?Q?MQ7FLSGe9Ca9YoxR8oXaUNAz+XJoV2E7NOoTyMUgnCfgSei2aKIxaS1jgxXZ?=
- =?us-ascii?Q?9v397VzK5D7BbjVJaZFdkphCbQ8T7iyfjzpiqbb+CwAtmwFrYUS8YpOhs08q?=
- =?us-ascii?Q?igEzRcOKrKNGxrh+4ktddRNaHGcUcwbtsuzj5pJ5Ob2c8R05emHfPhQpJ41y?=
- =?us-ascii?Q?oW+RngLK5EJ4mvGFt6nP/SIcxqXKpTr9xDGKeckFXKWp13WLr8KMKICezWEh?=
- =?us-ascii?Q?zoUZcItYONMwEqFAaUpZnl/Mp6kff9GD5SsFNTUtFTxoYj+UVPpZNfhwh+1z?=
- =?us-ascii?Q?UUVEiHkxVJNFf4RRE26uLg1QYJTmHoScQ/SxmmjC//RGPeiMD+c6snAxeZqa?=
- =?us-ascii?Q?RdBY0Cg+h8t53LO+gAGT0OONRrea8/G9gL+RDKAcsWhAjvHc+FI8vbEhqHFt?=
- =?us-ascii?Q?OP48w2kF9/l/TPLwNSQQHDhVAiT0TCCx9kBlxUnIglu9RgW9ws5xDHHirgC+?=
- =?us-ascii?Q?iFB472KLFYvubNobLKgZC5iPlFOqkD96bi+TeRnEPLR876Ot5e/N51bIH8Io?=
- =?us-ascii?Q?Zydla71xo32TkQUXbiA5k+exbI9psQZQJhEkGLSovALcz2xBoxYhs5PSLg1x?=
- =?us-ascii?Q?YLl/eWf9OjJR5Jxn85pnv/qffbz29yQZynPommRz/e3Id9mFRGzkPbMKgc7b?=
- =?us-ascii?Q?YJsxXrBsZRWucfHyYf8afQmB2EQhkV4wEpwT7EA2MDPrTLcpd7PQfWOE18PP?=
- =?us-ascii?Q?8r7Ekyo1Nlut4O/U9f94WHtJmXejAjZeWjV7NAxOUFBY1WwyxEWy2SbL+QqY?=
-X-MS-Exchange-AntiSpam-MessageData-1: nmOH9pnbnmD7dI+dIs95uzeCzpPuuHgkwe0=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2452cfb-0c50-49fb-d30e-08df515f0b99
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:01:16.9942
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Zx4A08L6Fp2UEcBLO675B9iC5x2Ca1/bDRDR/xPVk8V0oXUcD5uEKR8at7Fn/duwUwwh+cAGtwjBpuAYu2SzKg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7522
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203170126.408134-1-irogers@google.com>
+Subject: [PATCH net v2] eth: funeth: Include FEC stats in fun_free_stats_area()
+ DMA free size
+From: Ian Rogers <irogers@google.com>
+To: Dimitris Michailidis <dmichail@fungible.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Daniel Machon <daniel.machon@microchip.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Anthony,
+fun_init_stats_area() allocates coherent DMA memory for
+(PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
+64-bit counters (632 bytes), whereas fun_free_stats_area() omits
+PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
+triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
 
-On Thu, Dec 03, 2026 at 06:41:07PM +0200, Madalin Bucur wrote:
-> > -----Original Message-----
-> > From: Anthony Pighin <anthony.pighin@nokia.com>
-> <snip>
-> > Subject: [PATCH] soc: fsl: qbman: flush the private memory before enabling
-> > QMan and BMan
-> >
-> > QMan and BMan do not snoop the CPU caches when accessing their private
-> > memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
-> > describes
-> > these as non-coherent regions owned by QMan and BMan, and says that
-> > BMan
-> > starts writing its free list as soon as FBPR_AR[SIZE] is set.
-> >
-> > On arm64 the driver never cleans the FBPR area from the CPU caches, so
-> > stale dirty lines remain there. A line written back after BMan has
-> > stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
-> > zero-address buffers and loses the link to the next one, truncating the
-> > pool. A frame received into such a buffer crashes the DPAA Ethernet
-> > driver (x4 is phys_to_virt(0)):
-> >
-> >   Unable to handle kernel paging request at virtual address ffff4bcd800000f8
-> >   Internal error: Oops: 96000005 [#1] PREEMPT SMP
-> >   pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
-> >   lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
-> >   x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
-> >   Call trace:
-> >    rx_default_dqrr+0x30c/0x530 [fsl_dpa]
-> >    __poll_portal_fast+0x190/0x1b0
-> >    qman_p_poll_dqrr+0x1c/0x30
-> >    dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
-> >   PHYS_OFFSET: 0xffffb43280000000
-> >
-> > Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
-> > setup")
-> > started zeroing FQD and PFDR through a cacheable mapping and flushed it
-> > because QMan's accesses are non-coherent, but only on PPC. On arm64,
-> > memunmap() leaves the dirty lines in place, so QMan is also exposed.
-> >
-> > This was reproduced on an LS1043A by dirtying a line over a record that
-> > BMan had just written, letting it be written back and acquiring the
-> > buffers again. Groups of eight zero-address buffers came back and the
-> > pool chain was cut short.
-> >
-> > Clean and invalidate the private memory to the point of coherency before
-> > handing it to QMan or BMan, on arm64 as well as PPC.
-> >
-> > Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
-> > ARM")
-> > Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
-> > setup")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
-> > ---
-> >  drivers/soc/fsl/qbman/bman_ccsr.c | 10 ++++++++++
-> >  drivers/soc/fsl/qbman/dpaa_sys.h  | 14 ++++++++++++++
-> >  drivers/soc/fsl/qbman/qman_ccsr.c | 10 +---------
-> >  3 files changed, 25 insertions(+), 9 deletions(-)
-> >
-> > diff --git a/drivers/soc/fsl/qbman/bman_ccsr.c
-> > b/drivers/soc/fsl/qbman/bman_ccsr.c
-> > index b0f26f6f731e..788e4dcfb6f2 100644
-> > --- a/drivers/soc/fsl/qbman/bman_ccsr.c
-> > +++ b/drivers/soc/fsl/qbman/bman_ccsr.c
-> > @@ -104,6 +104,7 @@ static int __bman_requires_cleanup;
-> >
-> >  static int bm_set_memory(u64 ba, u32 size)
-> >  {
-> > +     void *ptr;
-> >       u32 bar, bare;
-> >       u32 exp = ilog2(size);
-> >       /* choke if size isn't within range */
-> > @@ -127,6 +128,15 @@ static int bm_set_memory(u64 ba, u32 size)
-> >               return 1;
-> >       }
-> >
-> > +     /* BMan starts writing its free list as soon as FBPR_AR is set */
-> > +     ptr = memremap(ba, size, MEMREMAP_WB);
-> > +     if (ptr) {
-> > +             dpaa_flush_private_mem(ptr, size);
-> > +             memunmap(ptr);
-> > +     } else {
-> > +             pr_warn("BMan private memory not flushed, buffer pools
-> > may be corrupted\n");
-> > +     }
-> > +
-> >       bm_ccsr_out(REG_FBPR_BARE, upper_32_bits(ba));
-> >       bm_ccsr_out(REG_FBPR_BAR, lower_32_bits(ba));
-> >       bm_ccsr_out(REG_FBPR_AR, exp - 1);
-> > diff --git a/drivers/soc/fsl/qbman/dpaa_sys.h
-> > b/drivers/soc/fsl/qbman/dpaa_sys.h
-> > index 16485bde9636..be7517c31c35 100644
-> > --- a/drivers/soc/fsl/qbman/dpaa_sys.h
-> > +++ b/drivers/soc/fsl/qbman/dpaa_sys.h
-> > @@ -111,6 +111,20 @@ int qbman_init_private_mem(struct device *dev, int
-> > idx, const char *compat,
-> >  #define QBMAN_MEMREMAP_ATTR  MEMREMAP_WC
-> >  #endif
-> >
-> > +/*
-> > + * QMan and BMan access their private memory without snooping the CPU
-> > + * caches, so no line of it may be held in a cache once the hardware is
-> > + * given the region.
-> > + */
-> > +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
-> > +{
-> > +#if defined(CONFIG_PPC)
-> > +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
-> > +#elif defined(CONFIG_ARM64)
-> > +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
+Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
+to unsigned int to avoid cross-enum arithmetic) and use it in both
+fun_init_stats_area() and fun_free_stats_area().
 
-Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
-is what we need, not necessarily invalidate (there are no subsequent reads).
+Found with Clang's -Wenum-enum-conversion on an x86_64 allyesconfig
+build and confirmed by reading both functions; Gemini helped triage the
+warning and draft the patch and commit message. The issue was not
+triggered at runtime and the fix is compile-tested only (LLVM=1 W=1
+-Werror and -Wenum-enum-conversion) because Fungible Ethernet hardware
+is not available.
 
-Note that we already have this distinction in the existing dpaa_flush()
-and dpaa_invalidate() macros. These are only implemented for PPC, however.
-I am not requesting you to reuse these macros on arm64, because that
-would create a larger change than the minimal fix for the issue.
-But once cache maintenance operations are also implemented on arm64,
-dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
-dpaa_invalidate(). And while on PPC they map to the same primitives
-(hence the latter being mapped to the former), on arm64 they don't.
+Fixes: ee6373ddf3a9 ("net/funeth: probing and netdev ops")
+Suggested-by: Daniel Machon <daniel.machon@microchip.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
 
-> > size);
-> > +#endif
-> > +}
-> > +
-> >  static inline int dpaa_set_portal_irq_affinity(struct device *dev,
-> >                                              int irq, int cpu)
-> >  {
-> > diff --git a/drivers/soc/fsl/qbman/qman_ccsr.c
-> > b/drivers/soc/fsl/qbman/qman_ccsr.c
-> > index aa5348f4902f..04b65c49fbe6 100644
-> > --- a/drivers/soc/fsl/qbman/qman_ccsr.c
-> > +++ b/drivers/soc/fsl/qbman/qman_ccsr.c
-> > @@ -375,15 +375,7 @@ static int qm_set_memory(enum qm_memory
-> > memory, u64 ba, u32 size)
-> >               return -ENOMEM;
-> >       }
-> >       memset(ptr, 0, size);
-> > -
-> > -#ifdef CONFIG_PPC
-> > -     /*
-> > -      * PPC doesn't appear to flush the cache on memunmap() but the
-> > -      * cache must be flushed since QMan does non coherent accesses
-> > -      * to this memory
-> > -      */
-> > -     flush_dcache_range((unsigned long) ptr, (unsigned long) ptr+size);
-> > -#endif
-> > +     dpaa_flush_private_mem(ptr, size);
-> >       memunmap(ptr);
-> >
-> >       qm_ccsr_out(offset, upper_32_bits(ba));
-> >
-> > base-commit: 0df89587a56e0f0392a9d5380334fb87ec4f2690
-> > --
-> > 2.43.0
-> 
-> Hello, Anthony,
-> 
-> adding Vladimir that was investigating something seemingly
-> close to the issue you are addressing here.
-> 
-> Best regards,
-> Madalin
+Notes:
+    v2:
+      - Replace the fun_stats_area_size() helper with a compile-time
+        FUN_PORT_NSTATS macro (Daniel Machon, Paolo Abeni).
+    
+    v1: https://lore.kernel.org/r/20261119170613.1519353-1-irogers@google.com
 
-As Madalin said, I am investigating a QMan PFDR corruption caused by
-qm_set_memory() performing a memset() on a MEMREMAP_WB mapping
-(cacheable as per the memremap() comments from kernel/iomem.c), and then
-calling qm_init_pfdr() without flushing the cache.
+ .../net/ethernet/fungible/funeth/funeth_main.c  | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-I thought I understood that mechanism by now and I myself was just
-writing a patch, but now I see yours and I'm surprised to see a BMan
-FBPR corruption being reported by you.
+diff --git a/drivers/net/ethernet/fungible/funeth/funeth_main.c b/drivers/net/ethernet/fungible/funeth/funeth_main.c
+index bad8276d26b0..39cfe4f694d2 100644
+--- a/drivers/net/ethernet/fungible/funeth/funeth_main.c
++++ b/drivers/net/ethernet/fungible/funeth/funeth_main.c
+@@ -1457,17 +1457,16 @@ void fun_set_ring_count(struct net_device *netdev, unsigned int ntx,
+ 	}
+ }
+ 
++#define FUN_PORT_NSTATS ((unsigned int)PORT_MAC_RX_STATS_MAX + \
++			 PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
++
+ static int fun_init_stats_area(struct funeth_priv *fp)
+ {
+-	unsigned int nstats;
+-
+ 	if (!(fp->port_caps & FUN_PORT_CAP_STATS))
+ 		return 0;
+ 
+-	nstats = PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX +
+-		 PORT_MAC_FEC_STATS_MAX;
+-
+-	fp->stats = dma_alloc_coherent(&fp->pdev->dev, nstats * sizeof(u64),
++	fp->stats = dma_alloc_coherent(&fp->pdev->dev,
++				       FUN_PORT_NSTATS * sizeof(u64),
+ 				       &fp->stats_dma_addr, GFP_KERNEL);
+ 	if (!fp->stats)
+ 		return -ENOMEM;
+@@ -1476,11 +1475,9 @@ static int fun_init_stats_area(struct funeth_priv *fp)
+ 
+ static void fun_free_stats_area(struct funeth_priv *fp)
+ {
+-	unsigned int nstats;
+-
+ 	if (fp->stats) {
+-		nstats = PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX;
+-		dma_free_coherent(&fp->pdev->dev, nstats * sizeof(u64),
++		dma_free_coherent(&fp->pdev->dev,
++				  FUN_PORT_NSTATS * sizeof(u64),
+ 				  fp->stats, fp->stats_dma_addr);
+ 		fp->stats = NULL;
+ 	}
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-The major difference between QMan and BMan is that bm_set_memory() does
-not do any memset. So what am I missing, who dirties the cache lines for
-FBPR, and why is FBPR even mapped by the CPU?
-
-Note that out of all 3 DPAA reserved memory regions, only QMan FQD needs
-zero-initialization. As the DPAARM puts it:
-
-| The correct operation of this command relies on software clearing the
-| FQD memory area before first use, such that QMan will find all FQD to be
-| in the Out Of Service state (State field = 0 in the FQD) the first time
-| an Initialize FQ command is executed on each FQ.
-
-With the QMan portion of the patch I don't have a problem, but the BMan
-I simply don't understand.
