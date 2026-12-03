@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286509;
-	b=oBxosuM8YdjN0dNw5/+jwsqo9R7kNpnrRi8ujCsJnUswbC7Yx+p81HCIZxPMEIh/D2PP
-	 clxzBMQ+xaUk597OcyW+KMpjzed+4/eUbE7c02OsUduNBGpBzcM7ipLZ5V5HuQy2iLre0
-	 EoD4+o3vqgkB5Iemws4tnaEhNtYy4j/fc0K73sFm34ETYfExD9CrIVEFAnO2xSIUl6wbd
-	 WKZxN8rxuivcvLBKlyZoDYcerOWYD6Urh9UlkQQL+b6b2icwLDY8GUoEdwuP2Ya/6jQZv
-	 lur3OuJSluCw5n667EmxeuyjYbCdGa/uCTMYSnmlo6qAlFPyu3B80Xo5M+X0kmjsY2g==
+	t=1796286510;
+	b=0denAwKn0Ats+eWckNvIWjPuK9A5RhjFYTckG9u2svc5EY+MIfa/zl+YqIHWCWPy0tKS
+	 H1YSKUsUfqwDoYC+27O/e47OmdW04bCXgOj2Hd4oqneNYvGw8d9Y+vNU9D+TKHnjlswui
+	 39TpyXm5SId7zNTG4rf2MogKkvHymcpApIWaFVyHHrp8ELxkggc86ucDlQuSgfOxu1Jep
+	 DalNIHoorZLpULrRvt0O2x3u5JQoxBCGUPNbbVEfUE8cL19ENLmfN6lV3qmheM6zmntuj
+	 brKp7HV0+Er1Qqbn2h3vA6SqTksiEtz5al0CGBeGIiXe786P2CBK5GEKp7cCQAnlhiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286509;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OqSi2+KBfFbrsTRNQeoydmEXh0lBKHZTA6jUXwCzaP4=;
-	b=33ufIw5xkyLiG0c1cJIcBl6gGfbRxxJRNa6qzcH0Xx+bWQ/Y+wRP0GVpofI6HzotF/Pp
-	 XbspMIs22NoJi6/UpqidP7Dolk4PlzoI62to6Vz9W4yP3ZTjfJXqi0byFwcvSqOvY/KBF
-	 NFTSw5N5qq3uMQipYlto4tsenJTP2oxmYzgRUgWVFVxGoKMsKg7fXoOn3B6LraqBm7610
-	 iM2iuzHdI/s+zNg9BDWHTokhVb9aW8sEwe7tBePjtIG+6apU9t7JI1X0l7urliEa7JYc0
-	 6ZMPCHnmgj2vE8pXHPcrqUUygknnEGuXmO0LuSNtcdqMrJDy6Q5wRRy1oMMnkzfwCOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kthOAyosrFq0+Fl06PA0UfdiJvbfsjfQoD2PcQxjsCY=;
+	b=vdQ42mbD0GoQjHYV/r95ecjixsVnpa2jF+sKRKGzPUeotgZoAYIWl0Ej96iP7C1YBWiJ
+	 VyuV/O69TJYT9+omSi45Cf9avNPqRQrbQnBV8Yw8/Kvz/qQLVgS/I4TRbuj8pNwme8gW3
+	 N449k/briH/lILHBBq+S1/VijDiTbBM8H6vXs0Q5pSlvCiLUsdcTriEq18K/2rRovwwrP
+	 Vl0i1H2Ybj2QOMqne8t57PKWjhSuqGqeTu5P7qRrUPLwFVVVS7OeqD5mwSBMZ6Eh8Txwm
+	 o44i9MKz0+6Ej7QuZbKdslnngLMhScSwsZgAsT7RyPVIApG3r1MlsgAsqakwjGflpCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVNzkDb+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WXZB4/yG";
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59C7606A690;
-	Thu,  3 Dec 2026 08:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F42606A695
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:28:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F42606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVNzkDb+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD531F0089A;
-	Thu,  3 Dec 2026 08:28:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286509;
-	bh=OqSi2+KBfFbrsTRNQeoydmEXh0lBKHZTA6jUXwCzaP4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KVNzkDb+wH/hCX28fI1QGoldy5NhC4QIByl2b2oLZcu5czoXlbL4+TDWFNPpPMy03
-	 SXFkUtJCkZVMWeqDTlbchW+88eyP7y+ZtCKU269eRDElQnd6G/E49esZzBUVd0icJE
-	 A3RlmsRO0iraxkMNH2aWkiSluHRFG9N9jDFB1rw8+/0Z+qxS2nVDXBxBhB5SPo0zLu
-	 0gPdnmuH/genbnqbDLkXXRXWmlPdn2M2FLCJg51T49VIFgGIN1m0sovj7ouren6zIg
-	 JhB1VIkRupgjp7y6uKAxJ8epUTQgX5XAMd3P6YoMdHvLMTR+GcZgYwy2QdqtWTtm0x
-	 85qN2ncPrLf9Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Samuel Holland <samuel@sholland.org>
-Subject: [PATCH 07/10] mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
-Date: Thu,  3 Dec 2026 08:28:07 +0000
-Message-ID: <e17ca9554022bed48cc3b0878e7825ccaf7ba6a6.1796286447.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796286447.git.lee@kernel.org>
-References: <cover.1796286447.git.lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXZB4/yG
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f020d0169eso70446585ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:28:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796286509; x=1796891309; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kthOAyosrFq0+Fl06PA0UfdiJvbfsjfQoD2PcQxjsCY=;
+        b=WXZB4/yGSGAudL4KS+vVZD26Kw/a/XlcMtNtuR0EzalhTvXuiZQazSJ0WeTKEWTmJW
+         RWLoUKWmE3u4pPVyOIix5duWRag4LXZ63n/F5v0supLLRbRYySPLBOf7X9uF6sXBlT+F
+         7qMwxTrsWdjLLOyCiTHq0q9luptsHzWzUg54AJy/QOnzq468zbUlaLxumD1vyCa4s36c
+         LZWmkm4fEOxp8E90JmAURMTuhbCf9NDDj7LIgQaRUfVuZZ0qLG8BrlEpUnqzncFwT84e
+         Qs74NJy2xlROCDsyKJguO4xqT6ujq4my9RCk/pUmcLWXNH55/JFrVaVX0r09/kEDawLN
+         MhZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796286509; x=1796891309;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kthOAyosrFq0+Fl06PA0UfdiJvbfsjfQoD2PcQxjsCY=;
+        b=2P0lQfNkdsg3VPeLk2XPyXPGtrVfmAB2Hsw/Hjp7ODqrQndTWpHdAhqn0wGok83Plq
+         XpbdSCTna/9yGTXhpuWz3iQBFfS+0OuHjsEqo3g1dzq+/slLQet0aB0GTAqwNw5INbsV
+         HS6YYJ7MDmy0t2Wc571Z83FZcOxvlVBZ9JxtqYn9fw852nFnST8Ks8pv1CDX2Imvasil
+         moJWDU0Snbpzbp3kOIsVE3jqnNv3KEcXXMCaesJkqMeKWpsElAYD6vhF9gasw/7qPCJY
+         sWE/lwbXA7eNDRsEgnt9azvd45mxiHCjBoiAXdicRcf26Jl3rhpnqrH2HPt9nxZIRVeB
+         3YLg==
+X-Forwarded-Encrypted: i=1; AL+hErG5z8ERAMAhPC25kV4j7L4X8QbaJrpUb7ZpjGFSyOtQvbJ9d+JrO4ttLOC2UQflxjMM57cVDP801FOcDkM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KcYuvJEcyu0JURZ0MKGscpFzBfETRQ+UIqvos/6M6oglFpCzk
+	EUrqiriMHsYyjwPTxg4Anp+ccc1iZq60lFlVxXuIZupHSsVN9QNBOL6w
+X-Gm-Gg: AZFdTZeUjFNr5LdKpSYa7wq9qon735vzDjgJTSpceHY+6r2zZl7f3Cv6VttYjOLgPCA
+	Q1jdYTPE/3njh8X8FgRdy9gFVKkSh/JyESr9Zir6yLgUdxPOUOopSrwpaARVpuSlduAfmFjqrhy
+	dlIo2eI3emV48sTNn5w37bXWnzaX0iyvQFLfgxYhmGbUKxedN7HF9xw/j39D5GUS38weiVqZZzg
+	pppNR9KI0YOC4lEx06FONFlvw8Ds+pM4jmjud9vA8kA94qDQjpmAS323mvFYTQMdEGflagr28t/
+	LpJcTLsoZJv90a6t/ZZtg0q2Gzw1KHuDa9Hn87PmKw7CV8hLG0VDU3BvnNQZ1gLxtC+zHCzlCnl
+	Yxq6WphkeXsam0CV+SUR0DLVREyFQ4OvJQ/PIYxpH2bO5CPg2khxLF/nHCI5vIakXpWh00IIg1K
+	BwdnZ9fB+orKdwVwD7mk73N4cy8goq2ZK3Z3sKBu6eAs1uSUphKCbqLGjAkIzC8emoeAnQr91F7
+	8So3n6QCZbH7ZQVm/PEM2LJxjBzsvmotEPFDkH5iQmnQCNZcNQJfIT+JzgvocNYolHD96anEGKr
+	f4kVU9pnIyxx4/FHUWdVrHI8NMn/6WyoZ6QN9UsOrq2LyR8XIBVVUrkOruPSUQ7W5PsND8pywUH
+	SBuHpcjk=
+X-Received: by 2002:a17:903:41cc:b0:2e9:5c55:c46a with SMTP id d9443c01a7336-2f03ef594e4mr412773525ad.7.1796286509062;
+        Thu, 03 Dec 2026 00:28:29 -0800 (PST)
+Received: from mi-HP-ProDesk-680-G6-PCI-Microtower-PC.mioffice.cn ([43.224.245.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f105b76sm217690715ad.50.2026.12.03.00.28.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:28:28 -0800 (PST)
+From: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+To: qyousef@layalina.io
+Cc: dietmar.eggemann@arm.com,
+	jstultz@google.com,
+	juri.lelli@redhat.com,
+	linux-kernel@vger.kernel.org,
+	mingo@kernel.org,
+	peterz@infradead.org,
+	rafael@kernel.org,
+	rostedt@goodmis.org,
+	tglx@kernel.org,
+	tim.c.chen@linux.intel.com,
+	vincent.guittot@linaro.org,
+	viresh.kumar@linaro.org,
+	yu.c.chen@intel.com,
+	zhidao su <soolaugust@gmail.com>
+Subject: Re: [PATCH v3 04/10] sched/fair: Remove magic hardcoded margin in fits_capacity()
+Date: Thu,  3 Dec 2026 16:28:21 +0800
+Message-ID: <20261203082821.569525-1-soolaugust@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261126051429.14091-5-qyousef@layalina.io>
+References: <20261126051429.14091-5-qyousef@layalina.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,106 +110,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sun6i_msgbox_probe() requests the interrupt using devm_request_irq()
-before initialising mbox->controller and mbox->lock, while
-sun6i_msgbox_remove() manually calls mbox_controller_unregister() and
-clk_disable_unprepare() before devres frees the IRQ.  An interrupt
-arriving during probe failure or device removal can access unclocked
-MMIO registers or freed controller data in sun6i_msgbox_irq().
+Hi Qais,
 
-Retrieve the IRQ via platform_get_irq() and register it with
-request_irq() after initialising mbox->controller and mbox->lock, then
-explicitly call free_irq() before disabling the clock in both the probe
-error path and sun6i_msgbox_remove().
+On Thu, Nov 26, 2026 at 05:14:23AM +0000, Qais Yousef wrote:
+> To calculate this threshold, we use the new approximate_util_avg()
+> function to find out the threshold, based on arch_scale_cpu_capacity()
+> the task will be misfit if it continues to run for a TICK_USEC which is
+> our worst case scenario for when misfit migration will kick in.
 
-Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-Closes: https://sashiko.dev/#/bug/linux-b10c9846-995f-40c3-a18c-97b9cb0d0611
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Using arch_scale_cpu_capacity() for the threshold is clear. What I don't
+follow is what happens to capacity pressure.
 
-Cc: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-sunxi@lists.linux.dev
-Cc: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Samuel Holland <samuel@sholland.org>
+> -	unsigned long capacity = capacity_of(cpu);
+> ...
+> -	fits = fits_capacity(util, capacity);
+> +	fits = fits_capacity(util, cpu);
 
- drivers/mailbox/sun6i-msgbox.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+capacity_of() took thermal and rt/dl/irq pressure out of the real-util
+comparison. Now a throttled CPU and an idle one report the same
+threshold, and a task whose util sits between the two fits where it did
+not before.
 
-diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
-index 1cbc4d478beb..4c5669035420 100644
---- a/drivers/mailbox/sun6i-msgbox.c
-+++ b/drivers/mailbox/sun6i-msgbox.c
-@@ -12,7 +12,6 @@
- #include <linux/mailbox_controller.h>
- #include <linux/module.h>
- #include <linux/of.h>
--#include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
- #include <linux/spinlock.h>
-@@ -48,6 +47,7 @@ struct sun6i_msgbox {
- 	struct clk *clk;
- 	spinlock_t lock;
- 	void __iomem *regs;
-+	int irq;
- };
- 
- static bool sun6i_msgbox_last_tx_done(struct mbox_chan *chan);
-@@ -255,11 +255,6 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
- 	/* Disable all IRQs for this end of the msgbox. */
- 	writel(0, mbox->regs + LOCAL_IRQ_EN_REG);
- 
--	ret = devm_request_irq(dev, irq_of_parse_and_map(dev->of_node, 0),
--			       sun6i_msgbox_irq, 0, dev_name(dev), mbox);
--	if (ret)
--		goto err_disable_unprepare;
--
- 	mbox->controller.dev           = dev;
- 	mbox->controller.ops           = &sun6i_msgbox_chan_ops;
- 	mbox->controller.chans         = chans;
-@@ -271,14 +266,26 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
- 	spin_lock_init(&mbox->lock);
- 	platform_set_drvdata(pdev, mbox);
- 
-+	mbox->irq = platform_get_irq(pdev, 0);
-+	if (mbox->irq < 0) {
-+		ret = mbox->irq;
-+		goto err_disable_unprepare;
-+	}
-+
-+	ret = request_irq(mbox->irq, sun6i_msgbox_irq, 0, dev_name(dev), mbox);
-+	if (ret)
-+		goto err_disable_unprepare;
-+
- 	ret = mbox_controller_register(&mbox->controller);
- 	if (ret) {
- 		dev_err(dev, "Failed to register controller: %d\n", ret);
--		goto err_disable_unprepare;
-+		goto err_free_irq;
- 	}
- 
- 	return 0;
- 
-+err_free_irq:
-+	free_irq(mbox->irq, mbox);
- err_disable_unprepare:
- 	clk_disable_unprepare(mbox->clk);
- 
-@@ -290,6 +297,7 @@ static void sun6i_msgbox_remove(struct platform_device *pdev)
- 	struct sun6i_msgbox *mbox = platform_get_drvdata(pdev);
- 
- 	mbox_controller_unregister(&mbox->controller);
-+	free_irq(mbox->irq, mbox);
- 	/* See the comment in sun6i_msgbox_probe about the reset line. */
- 	clk_disable_unprepare(mbox->clk);
- }
--- 
-2.56.1.911.g883d8bcb20-goog
+The comment below still says the opposite:
 
+> 	/*
+> 	 * We must use arch_scale_cpu_capacity() for comparing against uclamp_min and
+> 	 * uclamp_max. We only care about capacity pressure (by using
+> 	 * capacity_of()) for comparing against the real util.
+
+Pressure is now honoured only on the uclamp_min path, through
+get_actual_cpu_capacity().
+
+Was dropping it from the real-util path intentional? If so, the comment
+needs to change in this patch too.
+
+Thanks,
+Zhidao
