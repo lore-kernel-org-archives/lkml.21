@@ -1,64 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269737;
-	b=odSDtupwpXn5dVeoUoIAgXXYAptpFHjrKOfvif9kjcVoVbTIi4Hum/rZqYaAGE45fh4D
-	 +lI5w6r39KD8s2ego+LzIxAl+rN6uMbkYOawFAHx6YNRDeYbS0NhiDs2dIStnXpN2CDDV
-	 nvDGaLm3YaLZOFTUiaHpN6sLf4k8qtQW1ZZ0eaA0gPkGxgYJuvrqQ2bP+75b5VSrR0WNC
-	 ZXvgg2lh8IskccfpIaTkxUi32oFEyMZwTRj55kdyFWvSe6oXDW4reo76G/MigFGtnVS2B
-	 ZrEKupuB+yG2wa78bTRGU1ZifRIFLwQsdceU3AUl/iF5cRHdH2zgL7NQ9QeOU4JSTUQ==
+	t=1796269734;
+	b=qTWBNrD1//WtTQt4tJ4TXHLpyo2iL0pmkPAZeoG0qtA4Lg07me9kkfvmSfXvPQG0ndGK
+	 lugaUE7yUxI3AF1TEXpSNpKTtejsGvlNcvgYGiMNJxsRiCvBfdgfPHetalhOYHMyMw3th
+	 MnGEZRTHCwiuhvHEyCCX6GSbNXwFkE/NvtUIcvRAD8GCmq0xcUkwWWb6R1CJ8nzosFQUV
+	 TP3Se1UYPzSnsvu2k6rJ6OSVTc+CV7nd9QxJLhtxIw24jvz+985WJlAfN7I7S0ZQ9BAPX
+	 llQjp1XExMmH2WyE9NjgNVaPFPoilqqmNMvTkQPBvxGv/Fn0Rmy5VpxQNlZqffn7HDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269734;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
-	b=hXmsUbsgMbWAqeAzlvC8fYzRDLC2c41184iAvbz7LoYXbFrVZST5Qezt3D85wiKFTqGN
-	 HUQ8K/5US6eh2P7haVtpvfrhKBF3iYB1z4SjSp1GcO3pYO13eUkkeqyr3sJWzTVfBRquI
-	 r6ZZ/EfbKJzyzzoMH99xYwYAumY2w5ApSg38rBB+mh8j3BcJxK9jVQYd8n8+ivuP22och
-	 FL3yQN8RPOMBlR2m5vcQp0sXu3sXAF7u1liuZkPxmW1P6gtFruXN2cUVEc83Mt5pRawqq
-	 Pnzm2bM4AHQx8ADCEMYbmrx1zHQR4hVSvLaBkhytA27eiL2duQFXr980LpG+cCGPnxA==
+	bh=VHQ1y+SkYLv2Zrqrp3nrMxxOfhL0P3VWlnCQQT6maBw=;
+	b=OAlRnaIk+6zZtS+w3c+Hzxi6eA4gWFBaPIJkg9ne25cwYJKzvwFWpipoTox3C9raTeaw
+	 3DZxtKEF1B/8ck+UOOdqANBaNczcZGg5HkoLw0N83oT/O2koTowQoh3HfTx60KR3bEsX6
+	 cdzmWCBm+q41rmBcMGOLE+sPe3pEo7zuhWUlXnS+GloB31skGBCLc8jWWOqpc93aZvCSb
+	 ATldlobvI2un5rb673KHoJVJ0k4k/N5c2CKtyM8ICc02+UzH4TntMGhlQpTZfDKqVq0zU
+	 CPRvPS70UaIZWl5wrOtFyGFcTQccNL6Zr85pLIYTe+7Gjul+DutSza/xlUskiGwKH8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fMh/Mn9K";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB523606A33C;
-	Thu,  3 Dec 2026 03:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1262D606A333;
+	Thu,  3 Dec 2026 03:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775B41F00898;
-	Thu,  3 Dec 2026 03:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMh/Mn9K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C80651F0089C;
+	Thu,  3 Dec 2026 03:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269737;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
+	s=k20260515; t=1796269733;
+	bh=VHQ1y+SkYLv2Zrqrp3nrMxxOfhL0P3VWlnCQQT6maBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GZyvhKVPvOoqRNcGYROCjTVrrZ3aVOwmF+93Ope59x22ypKn3xB3Eks+viATsHIW5
-	 mWb76HtEGteZUS7cRQ+9Ew5Q0EZwUQdqL2NvVnmVNI4maJA7LCsj/nERMmtCu9dcZX
-	 CCsEKXcEovCrPXBN7/DsU6N4QwC1aSexyDUqrvDAMvWMwKw7oTjje7UU2NWFBBeT/D
-	 Y4FMXeooRp1JmiWoctYvq13yo1hKf2Cxnbp/duAK5zHSTkiyhhCGdVqMGfHscr1cEL
-	 MJ85WIKhGAd73ybjUX+tm+/rf2w3YtJpkMn+v8JwXfWkoC1vIdY+G5mAtt43gdLv0o
-	 51TUqjLxq77DA==
+	b=fMh/Mn9KQg77TtfGPOUAupRmq36zvJOv2NKiprgEUNa4k8n7Hc2qDkg5vIn4akhq/
+	 fQMMbxy+wF+gBUxup42Y26Vf6zuSZ06/eEa3FmPMgnTjeCp7BeKPsgz7GrcnZ4Jaj7
+	 KnRkmKTw/exQCSZikODCUQR6+T4VchY0HWG8OpFJX2N+rX4pqBydErh0XemU9UYtsP
+	 9SQSYFaxFPaPUz6rkxpYV7vNU/yDlqQM5nJpMEzsckEfeKYXM79FH3+SHJIGa9ow4h
+	 zmiOZlnCWKlHWsV0mEUFq+zyzNnMMOP//LgCWEiDPUoua4pq57reI+WeRD/3YvA/V4
+	 bsFWQqONDNOsQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dipa Ramesh Mantre <dipa.mantre@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	gaurav.kohli@oss.qualcomm.com,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-Date: Wed,  2 Dec 2026 21:48:25 -0600
-Message-ID: <179626972567.564856.2783115793576063593.b4-ty@b4>
+To: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Luca Weiss <luca.weiss@fairphone.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Sven Peter <sven@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	brgl@kernel.org,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: Re: [PATCH] arm64: defconfig: Enable FUSB15201 Type-C controller driver
+Date: Wed,  2 Dec 2026 21:48:22 -0600
+Message-ID: <179626972544.564856.5116932385129692299.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
-References: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
+In-Reply-To: <20261125090017.26981-1-bartosz.golaszewski@oss.qualcomm.com>
+References: <20261125090017.26981-1-bartosz.golaszewski@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,20 +74,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 19 Nov 2026 21:53:45 +0530, Dipa Ramesh Mantre wrote:
-> Unlike the CPU, the CDSP/Modem does not throttle its speed automatically
-> when it reaches high temperatures in shikra.
-> 
-> Set up CDSP/Modem cooling by throttling the CDSP and modem when they
-> reach 115°C using the QMI TMD cooling device framework.
-> 
-> 
-> [...]
+On Wed, 25 Nov 2026 10:00:17 +0100, Bartosz Golaszewski wrote:
+> Enable Onsemi FUSB15201 Type-C controller driver which is needed by
+> the Qualcomm Nord Ride SX and RRD reference design boards for USB to
+> work.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-      commit: 859a995a75038d77f4a225adbfa28012719caa6f
+[1/1] arm64: defconfig: Enable FUSB15201 Type-C controller driver
+      commit: c4b64d22865330dc4f99d09be58f590a9a8d3964
 
 Best regards,
 -- 
