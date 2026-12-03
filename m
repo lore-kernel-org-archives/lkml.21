@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322824;
-	b=PwQR4+xIXnzid13RegUTsSmvo7Who4vjXcK+m4QFajLpyOd6EdkdfJXffP9iScYg8Gs1
-	 FH/kgc0p23V5Y2u8gy2BDX0S4fpGcV0IdwoPn0IpBDJRYMpwtlgvcAPzal0zYSvWnFaNR
-	 RaWx0QUZNdcKrG3poS8GUB7mzHOuHCTh9LLVO1Wjuq4qaaKoDanyyapM/bMT76M8+MOCU
-	 EEsp9d1O3ldl4jYyTe4i/WR1fDJrevMDobuoqP7YyX3HIorcdP+YWaJk7d4sfAPkN3iuJ
-	 eiJwTWGRSh16r+Lpxe9o1iyoO3xBiYuIx89ToOJY9IRjwZNRaDEF7VajXlfE4m/zl0A==
+	t=1796322845;
+	b=ggouNC7QXL6dCvoYxBwuDc9bdeidZhtZSt3laL0sMscgjwxkbr+GzSScIWZKuQu15njb
+	 gQnfzGkHwaDiqrWJPncO0/Wiv8+e85ua9+olAKAKSppJOe7x+rnI6+WhOGk72uzEMtNsX
+	 u0lpluUsz4s30OOll2GwCS01Rxvk6OWLyt7zXLgpiLf3UyWlNsEmX9jkG9EAxSFaYaJAI
+	 wCN0L55Om48sRM0m2hf/JUy9BI3ptDSNwO4FVJQ/JuH2Bdl0jXLqeqgA17zMnofsnBZGP
+	 vNNjixfpTSGnEsqPFse5elEyHNfBK+/Zr8OZH7hd2ZnLjB/3PuVfQwJPgqhbqVI2VpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322824;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Z1v+gGtJePVt4Jfh52KhdzB6FAYiHJjPLtxC5rbfA+w=;
-	b=V/X9dqemWiLLCv+TQg3rc8jzBIRRNjl9uSGKOGoQgLrI/RY5x+RoSQq7p8aBJXntwGcL
-	 TN1t+xUkBvLfJlEg/mcJIS+I2U+lBDFvREnWXvy+PIbKuahnu83muVn7sueDRZMc1aili
-	 kmEtmtt3gc5HFJh+vgl2GkL+mceovCzQpxqfavXv2hyp+8kAFGQSmux8aXG2YtCnUmzAZ
-	 zUpSjnQZN1Gzd9jLYOWTiXoFDo8B0DKTN9ZRKf5PRLt7aXDwwzeEbUDwny3Iqx8OTZiqV
-	 w7BoR9A4FYTvaVIdsAK++BqzzW3gQUOSK2u/XUGcOqv1PGTh81lmGZ8J64bMhbcgGKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
+	b=UX6NaSQbtiDuolC7rfj8/p2bnxtcEI8mMitH+KjsIhPRpf1Xkdv8E7eZQEGbPhqXjTOV
+	 ORTNtvClfY/9rbexZlH6GPnE9F6AID+WQGSDO+SAtBGdlqcPETb0xDmVU+VoNs+KPx1rn
+	 zGkNJfSAD+geS9KU5uKuLe93JXkQoirQkEeq2CWNJjlxXKC0Eyfas4+WgFX6aX3bHXpfG
+	 8eYNtmic44HRMqlCWcG+Y4Js1eIz5WbOVi1br82ADv5XhTIS78xw7uQN+C5HigjCmNtbw
+	 PW11sp/f+C8ulimhjVW5ptsjS9l07WLOb/hNj9RGd20PlSlxOOEExWr2jF92dZYoZLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfvA2WD8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrmgD8dL;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5243606A336;
-	Thu,  3 Dec 2026 18:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AB1606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AB1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfvA2WD8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0055C1F0089A;
-	Thu,  3 Dec 2026 18:33:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796322824;
-	bh=Z1v+gGtJePVt4Jfh52KhdzB6FAYiHJjPLtxC5rbfA+w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SfvA2WD8XHypT9MlQQQ6O7XbrV/pAStc2Mkt9ONzst8e4LsfFFv2Q/t3U63wAnbFX
-	 FF/kRczfpQv4C2iCraADbluwTyJggyYVrjrKkziE7GlHo9/ewZ0Tr6FkUQ8nUEauYs
-	 sjB2oNOZHNb0gEhFJPxA4hImNLqkG1KU6eicBQHnncamc6BoSFC9SqIL8ymYlkU9SY
-	 7dcFuPzHrg9JiPIYZMqAeCfjRs0MfJ/nLGhnPTbMAMjPRqD+8HObxKHiyop6tjM4dE
-	 mOwLt+hcP4xcpZItztz1bCQ2X2iGOIwnOC9QpVpyo3D6uxblORkBwrGl1gQj8twD/S
-	 k4ip6HZq5Yq4g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Robert Richter <rric@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Siemens Networks <michael.lawnick.ext@nsn.com>,
-	Piyush Malgujar <pmalgujar@marvell.com>,
-	Suneel Garapati <sgarapati@marvell.com>,
-	linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 10/10] i2c: octeon: Guard to_pci_dev() with dev_is_pci() in octeon_i2c_set_clock()
-Date: Thu,  3 Dec 2026 18:31:14 +0000
-Message-ID: <20261203183214.1939736-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261203183214.1939736-1-lee@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrmgD8dL
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71be335b7dfso39983eaf.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:34:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796322844; x=1796927644; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
+        b=QrmgD8dLL8Fl1nuD4591NJWi+CHp0pDIHb+7W3txCTYLaXEm8hL2sicUl7hDT2g4qx
+         lvQlBTE/OQSPx0UFst5muOO8Q1qK5zk3eyUmOZNEKn55XEeMKqREu8efmlFr2tXNkeb1
+         lvhALg+OkYCbqPOwaOq86qMkSxCVPDnzBcLuoM3fOa2Vh5v5e1M6+aHOe8f1VUARfWuV
+         VK7RMmNveD/ydQHT4teA0kdPxEb9Doct4/sCKmeysTn3XxBA1G/jLh9JgDvRDwJaJ7W8
+         /nh1JrHb6RFgt+ktxuM81YPIYumQRu2Dv11pvTQ+JuLn2y5cS5lm/0nJXvwCBO4F2VsB
+         6hUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322844; x=1796927644;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
+        b=Zqq0W1WH4yGHZy0OEhxJgMjxu4qnkVGzPLHyDI33xMddBpj1KgYIbbVeuHPMu6oTEx
+         NoK5FAaVELnykhVQQYGjV3Dr4ZA848fcpEZ1rdSCmEq+uQgWNkC2+cOh9FiiszKfGL/7
+         jzTT+MBbJ/809ZUu19BzGFPb3CteDEicCUpMPpoxVXzhnQm/I2l2xy6h3tQRzD+1FIMU
+         d1R7BxmWe9GJOuaiCITMxeVSkk+2fyAIG9eiI5NdJjYhYlFNxmu8/VPyG0AI/a160QJ/
+         GpbsfSOmvdO6GxC6ZVXlAYWvwInMg33XehM6XSKhHdOXIeOiC1fokb6Yk8f5T7gN4YD0
+         qToA==
+X-Forwarded-Encrypted: i=1; AL+hErGa7j78Wu/cEj5ZMsvtA0uDcJ0Q+CiaGoQ6wbzF4+5M2OasVxximaLrQ3yfJlE5ImquzYWTgEdifTvOMGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hsqGJWAFfwFt1giLDAejuHudHmjoKRpF8WyWqOA2E6xbQexaY
+	SzCGdejswsq2l/DUlGS28X/xwCs5cAfHeYfOVrlQQU9BEoPnW0eRreIuHvoYuE2gUdKcOkRtyXA
+	6ctkl6EpciZGD/kAsoZoa5hjfrg==
+X-Received: from ioop20.prod.google.com ([2002:a05:6602:2594:b0:9e9:db36:fd4])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:55da:10b0:71a:f794:49c2 with SMTP id 006d021491bc7-71b39501d54mr26992739eaf.55.1796322843995;
+ Thu, 03 Dec 2026 10:34:03 -0800 (PST)
+Date: Thu,  3 Dec 2026 18:34:03 +0000
+In-Reply-To: <aw9rQfH3OEoPPKMg@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +78,36 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-13-coltonlewis@google.com> <aw9rQfH3OEoPPKMg@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203183403.2143499-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 12/33] KVM: arm64: Set up FGT for Partitioned PMU
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-octeon_i2c_set_clock() unconditionally passes i2c->dev to to_pci_dev()
-and inspects pdev->subsystem_device.  When invoked from the OCTEON
-platform driver, i2c->dev belongs to a struct platform_device rather
-than a struct pci_dev, resulting in an out-of-bounds slab read.
+Oliver Upton <oupton@kernel.org> writes:
 
-Check dev_is_pci(i2c->dev) before calling to_pci_dev().
+> On Thu, Nov 19, 2026 at 06:51:54PM +0000, Colton Lewis wrote:
+>> +		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set & ~hdfgrtr_masks.res0;
+>
+> There's no reason to use the RES0 mask. If one of the FGT bits you set
+> depends on a feature that's not present in hardware then it's up to
+> *hardware* to ignore the value.
 
-Fixes: 114c69f4be3f ("i2c: thunderx: Clock divisor logic changes")
-Closes: https://sashiko.dev/#/bug/linux-b92a3410-8945-4cb5-b326-12bdf64a66f5
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/i2c/busses/i2c-octeon-core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/i2c/busses/i2c-octeon-core.c b/drivers/i2c/busses/i2c-octeon-core.c
-index 93a49e4637ec..206476007351 100644
---- a/drivers/i2c/busses/i2c-octeon-core.c
-+++ b/drivers/i2c/busses/i2c-octeon-core.c
-@@ -833,7 +833,8 @@ void octeon_i2c_set_clock(struct octeon_i2c *i2c)
- 	unsigned int thp, mdiv_min, mdiv = 2, ndiv = 0, ds = 10;
- 	unsigned int delta_hz = INITIAL_DELTA_HZ;
- 
--	is_plat_otx2 = octeon_i2c_is_otx2(to_pci_dev(i2c->dev));
-+	is_plat_otx2 = dev_is_pci(i2c->dev) &&
-+		       octeon_i2c_is_otx2(to_pci_dev(i2c->dev));
- 
- 	if (is_plat_otx2) {
- 		thp = TWSI_MASTER_CLK_REG_OTX2_VAL;
--- 
-2.56.1.911.g883d8bcb20-goog
-
+Good point. I'll drop that masking here.
