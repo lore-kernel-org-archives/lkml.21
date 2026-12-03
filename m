@@ -1,54 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332698;
-	b=hxy2vvaKUmSYXsywSGOBTRhVkqBL4UnOOdus1TzlLg5LDmb7nJvqELVvc2dpn/74u/wm
-	 QU7uGQ2rVeZ4iSE86TqcQ5KM3XWB5VlSs8t0ebMfsOuE47pSF855NUAKqKXoLM3T2e45f
-	 S8+ZssHmrRtetGfzbHDK0+uJdQRVc+A/h/n6H/QWzrOvtYodOUKZADs1sXVbewsvWlFKR
-	 lUTPUL1HrQoMtsglSnwp+ovjW1KtyG/fEP8gKPfIrYpRCidVir5n4Y75LjC08yQ4jba8X
-	 YGqh7ekIfAyCPOVSkgXxfjz7i2A7lYRrPU+ygs0uR7y8TKQYGYKTfOCPBpmmqMHfVqw==
+	t=1796332712;
+	b=MZoVlqW0XUqxbnGp5l+YoFU00StMYEMlwh9gK/UvYnx6shwwIdu3NP6FplEWNUUy2u8b
+	 trrAvR8oH8v34zzYw2lmxOcvUG9QtwRPzH4ySTEx0xzW08aZhva2kZdvy7HyyceUyMnb9
+	 jEAlmV2S8r0oqw97pFfybHhHJnw2MFruJYJ90QQyZZ6y5Rf+6xxx3cBWdn+Tmkljrov5G
+	 rr4bC1TV71qYy0/UZu5L7ATtT5RNUvGypvPxeCY0s2qYddEICLgxddf3PQl3CTeyvUoZq
+	 1CNy5XrFFzN38enBTwYcetZjtnJTnfe+zwejLpVMXv2SyVv8ovSDgFjZqIjOXZmdihg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332698;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cjd/yx0L/B8NnWsZM2TC8mIIh7Xq8+z9Y08OsGZboAs=;
-	b=PlKTZ0+nrQGfg/t7tCH0rIpLNaUaBeufvVu2iHeBC1y5Nsx4TeNhUB/cX6P6T4gcegmf
-	 Q7k50FxoslsbVQ/maEuNBASZ04jb3IkTVG/OBKUo35Swfoa/5QhonujlqAWQ9JOddGRAF
-	 wwWdFRzt7sIwp+dgF7uM5d6JismAOTHzdcPrhZMiamKWsJBI+EOsU6CHDxjyOah0+jKG7
-	 pFPpRHMD3QIbDaKdOyGG/nl3VJkA0jE7W1bztVpXCp4vSz0xKBsSp2YbhIav3qf40UoI7
-	 ZKMbPIwuJ2iq1MAK62Dr2TO+iHjX9KXWEnbW9mebbm6BwMOzil1vwiFt4V3D4ytcI9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332712;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
+	b=y6FsPxZFDjG0LSRdU5gIrIiNriBlbpy/31eBRB135Y47vigCmz12d1ilIfnG3bAqezdz
+	 Xt4AQKWj+rbPoRWkebamnvDwmoDI2OMr1cLuu1bTZ30FyO5+sFk4tfOWgvzIRxHPtxtjn
+	 WnhdWX1Ji8H0YY2DSastYMwumZifSkxvgeIjSR6hcDnJRO1xds0HdCXWLTg07Rg75IkID
+	 zUG136gXkg4tmu7Zw1RFT5rlaBUXEe0WfxhxUTBcOYFkW+hs7psPLqQiQgV43aKD7ARge
+	 ZLWuncT2mL2WLmLGH9uuuTWuuvZGBZio3/4pub3lfNfy97n9yueeCq9LIiFU5dmPoLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRN+Y+nD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B337606A322;
-	Thu,  3 Dec 2026 21:18:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B950B606A322;
+	Thu,  3 Dec 2026 21:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRN+Y+nD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF96B1F000CE;
-	Thu,  3 Dec 2026 21:18:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A8A1F000C2;
+	Thu,  3 Dec 2026 21:18:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796332697;
-	bh=cjd/yx0L/B8NnWsZM2TC8mIIh7Xq8+z9Y08OsGZboAs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WRN+Y+nDaH82GA5JnZ8++1hTE7wjWJtD7nz2zqp15U1HBZVaX6Y33vgPeAcq3warY
-	 ejtBDrF85o4crTSEehsb64MAn10eRRXTu0IJVKquIRjxacsQN7XA2ZNbPgue8ZnNPS
-	 y0Iy96MQ2ciTsmBYz9pWvvK6uVS6iMoSzGg4+Aft3emIXEtzlrestElofb5zviVToc
-	 nSYDrZjAn3WpC/lOPFrGlfCER0d1OVDqB+uDyWC7+c0jWVEEC/wwtEEajCUYdOUYVh
-	 5lKHbwNtsCUIrqADN61NYpQOMyDL+3Bk0z/SbFoxa0rLu1uMAgDg2yVeo4C/3+5QD4
-	 65wqiV2G0p9fQ==
-Date: Thu, 3 Dec 2026 21:18:16 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Bruno Meneguele <bmeneg@redhat.com>
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	herbert@gondor.apana.org.au, davem@davemloft.net,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
- template type check
-Message-ID: <20261203211816.GA601100@google.com>
-References: <20261203210119.42352-1-bmeneg@redhat.com>
+	s=k20260515; t=1796332712;
+	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n+qqpCYL/o5dRG3yc7/3rvKKEP26tD4Rgt6Pg7nuUGdyIh7ysXSSpKvvYS+Tt64p9
+	 xRC7tKYbf2/dC2avWkAImR258LK+FQQ6O7IMksNQEminlNFjLtgdh3gRsA+Mtbp3u7
+	 AZp5Wdy5Q3xjTd89zcy2o/1iM1TF59p2lG8XIU5FZZnJguoli9felyRrN5h83svAeX
+	 DXU5Kj4zt0PHyv8Kozwi+1SCc32Gq9ImSFAPDFwfRqVgv+GSnexxIWeAdhr7lGSDz9
+	 0Of0/xav/njntO0Vjoyf3Y5Wzx+F9YtN4NYUCmJ2REsRoSsj6ZavYyCPNwS+EXZcnR
+	 H3W80O0INQWQg==
+From: Sven Peter <sven@kernel.org>
+To: Neal Gompa <neal@gompa.dev>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Kettenis <kettenis@openbsd.org>,
+	Joshua Peisach <jpeisach@ubuntu.com>,
+	Michael Reeves <michael.reeves077@gmail.com>,
+	Janne Grunau <j@jannau.net>
+Cc: Sven Peter <sven@kernel.org>,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yureka Lilian <yureka@cyberchaos.dev>,
+	Alyssa Milburn <amilburn@zall.org>
+Subject: Re: [PATCH v2 0/7] Apple M3, M3 Pro/Max/Ultra PCIe device trees
+Date: Thu,  3 Dec 2026 22:18:16 +0100
+Message-ID: <179633266302.37676.15809465977473533459.b4-ty@b4>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
+References: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,58 +76,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203210119.42352-1-bmeneg@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 06:01:19PM -0300, Bruno Meneguele wrote:
-> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
-> crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
-> CRYPTO_ALG_REQ_VIRT flag in both type and mask.
+On Sun, 08 Nov 2026 15:22:34 +0100, Janne Grunau wrote:
+> Hej,
 > 
-> However, the cmac, xcbc and cbcmac templates validate the request with:
+> this series contains the device tree changes for PCIe support on all
+> M3, M3 Pro, M3 Max and M3 Ultra devices.
+> The PCIe controller on these SoCs is compatible to the M2 Pro/Max one.
+> So add the new per SoC compatibles to the dt-bindings and add PCIe
+> device nodes for all M3, M3 Pro, M3 Max and M3 Ultra devices.
+> The series contains a fix for the M3 (t8122) power-state devices tree
+> nodes. A power-state required for the PCIe controller and the NVMe was
+> not correctly represented. MacOS keeps this power-state always on and so
+> does the device tree for M2 Pro/Max. Do the same on M3.
 > 
->   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
-> 
-> which compares the whole flag word, including the previously set
-> CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causing it to
-> return -EINVAL.
-> 
-> The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
-> runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
-> Tegra:
-> 
->   alg: hash: failed to allocate transform for tegra-se-cmac: -22
->   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
-> 
-> With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_REQ_VIRT
-> instead, so requests that need REQ_VIRT set are accepted, and requests that need
-> it clear, are still rejected.
-> 
-> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
-> ---
->  crypto/ccm.c  | 3 ++-
->  crypto/cmac.c | 3 ++-
->  crypto/xcbc.c | 3 ++-
->  3 files changed, 6 insertions(+), 3 deletions(-)
+> [...]
 
-The "Handle partial blocks in API" design is still a bit perplexing to
-me.  But I *think* a better for this issue would actually be
-crypto_check_attr_type() itself:
+Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks!
 
-    if (type == CRYPTO_ALG_TYPE_SHASH || type == CRYPTO_ALG_TYPE_SCOMPRESS)
-            type |= CRYPTO_ALG_REQ_VIRT;
+[1/7] arm64: dts: apple: t8122: Keep ps_apcie_phy_sw always-on
+      https://github.com/AsahiLinux/linux/commit/5cb176a19ebd
+[2/7] dt-bindings: PCI: apple,pcie: Add M3 generation compatibles
+      https://github.com/AsahiLinux/linux/commit/00fdfef7c08b
+[3/7] arm64: dts: apple: t6030: Add PCIe nodes
+      https://github.com/AsahiLinux/linux/commit/f21e184f6800
+[4/7] arm64: dts: apple: t6031: Add PCIe nodes
+      https://github.com/AsahiLinux/linux/commit/e7853274b254
+[5/7] arm64: dts: apple: t8122: Add PCIe device nodes
+      https://github.com/AsahiLinux/linux/commit/0d2fbb192c9c
+[6/7] arm64: dts: apple: t603x-j514-j516: Add PCIe device nodes
+      https://github.com/AsahiLinux/linux/commit/b6435b30e43a
+[7/7] arm64: dts: apple: t6032-j575d: Add PCIe device nodes
+      https://github.com/AsahiLinux/linux/commit/d86d0dd52a9d
 
-That would be consistent with the documentation for
-crypto_check_attr_type()'s type parameter, which says it's the algorithm
-type.  It doesn't say that you can pass other flags too.  It would also
-ensure that other templates like hmac-shash aren't missed.
+Best regards,
+-- 
+Sven Peter <sven@kernel.org>
 
-Of course, if we take a step back, this issue also makes it clear that
-~6 drivers in drivers/crypto/ (the ones that register one of the
-affected algorithms) haven't been tested in the last 18 months.  Such
-untested crypto drivers do not belong in the kernel in the first place.
-
-- Eric
