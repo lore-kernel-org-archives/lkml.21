@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267310;
-	b=VOg1Gk5qiOrpsfCQcU05O8qw/W0xEHuQmDo+YUPFw5BZLz6EmRQPmA4t4agusqd65VPn
-	 budH7VLyF9VKuV2yt/Qd8acKJux8RA55bZUcVvQhkGuhiOcr7Xzm9CiXwTZ5q2hdGzhyR
-	 jCwlg49oVMwpTcXEMwrXI6wCYzOBWHhuE0PdU7WdK3Of4Sx79vIHwRQHMCls92BNub27g
-	 7h3Lrg2vQ8HntQ+VpCvTukn9s9DKty0I2wrfbzgVAEBahufYeDP8sz3UY8vhhEUh3UgWh
-	 yqbvNuinbDO188/FqSznywmOeGGyryAwgSDWwyUbjtqGLEGrUNk8WEfzaLYm3AFbfPA==
+	t=1796267311;
+	b=YReU7OcVn0Lw3/CMRNqfza013yPEX+rIX7rXMq7rUhYC9MXUL0MLqZD81sk0cXp6OoIS
+	 Y0kBB+xOntPJzUvDgi0MjN2CS3Hm41uCsFkSTIGVOfjU9fi0r0jl/1RiUpNEUjZIvQxOu
+	 q1PNPHK1Te2g/UISUWoBBEv//sYo9SyBWjr+hKxW24oxgQawAfi9TS1UsXObGHgZI22Tm
+	 kaTlsBObJzzNnBGQQEuIO3SRP3dXvZPQK3WSXqok/kdZ6KF/cKG6ABUh/Y6r44gyKgJoJ
+	 sQYBUUJD2+oJlajBlbedcdQ/HzkpKo/zAJlP5WMSzz/6n3+Lv48mWvu6L6rpjzBz1QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267311;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QFpGYDFuAve0mJDexc+jDpWWXx/HSO8P2PL6X/pDSEI=;
-	b=qcedASZrFspqykbpDODC07Ij5clztGVU1MqdO7XsFGZ6R/BtYH4geyka264wwoYTxVrh
-	 iipSW9TsEOIKe1SoQCUNKOi0llLEDDAOOMWLZS7vBgp3ZjqYkhD8P1uSrzV62c60vdXx+
-	 1EmXAunubCHe/eyYLULyfbeEZ+7Ifz+vTT7IgJMkwq9zTlFIhhoeRo8Mi87hNko6co2O8
-	 ThD/kQiNs51VcwaIigyCJOb6Cj2+ZsuopeZcl31+KJG/Fwvh0BuZC9HhdzEPYosMvneJT
-	 VhsNLjqoQVJliMSJNaWSUHASP1KhJUfY1u7rcKRXCijE2/KyJH55LTMZQe8cznMZ5tQ==
+	bh=YsJez8/6/UAAho31rhpZBuRlFrlIaf+pv4nkj8vhW7g=;
+	b=R1NgrF2yjAwpTiQPkDys/kJwQEToR50ixtzIDgOKTuL5GECTOMnKhFzIegJsIvWXtChA
+	 wEz/eMTWxY4d6SWvl7OlXfI4XA+nMW3ItaayTC1I+Kuuxt7QyT5I94NzQOLOLj270NAu8
+	 v20fLZcO1LiqU1wAa5mW0Wa/BolRTYTQwdv1GPfGvupdPAmctV7j7soWDgQ+9wz/5D+at
+	 NNqeE8F28Bp1M9rNLXg9oVpGR/r3YMyQas+2u23eKyBB8yhXIG5UQcbA3cF7RXkxIQrgL
+	 ZjYUHzNE8x7CAqOre0L+s4LcyhQ55P8XZnWj38TqbmHM57z1LycSUkYk8pmkweYwV9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D23D606A6AA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B2A606A6BD;
 	Thu,  3 Dec 2026 03:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D23D606A6AA
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B2A606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 11:08:24 +0800
+ 2026 11:08:25 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Thu, 3 Dec 2026 11:08:24 +0800
+ Transport; Thu, 3 Dec 2026 11:08:25 +0800
 From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Thu, 3 Dec 2026 11:07:29 +0800
-Subject: [PATCH v3 04/10] i3c: mipi-i3c-hci: Add a quirk for 64-bit DMA
- addressing
+Date: Thu, 3 Dec 2026 11:07:30 +0800
+Subject: [PATCH v3 05/10] i3c: mipi-i3c-hci: Add a quirk to clear the TX
+ start threshold
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-b4-i3c-hci-ast2700-v3-4-e8b9553560ed@aspeedtech.com>
+Message-ID: <20261203-b4-i3c-hci-ast2700-v3-5-e8b9553560ed@aspeedtech.com>
 References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
@@ -65,65 +65,101 @@ CC: <tbevis@amazon.com>, <linux-i3c@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Billy Tsai
 	<billy_tsai@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=2366;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=3959;
  i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=7ZpEhZCLKG0PKVq19jZjqW8c3T+nRcKqcvBoQPjHL+E=;
- b=dM5dY9B2TpwARa2Aj+ajBgYZdnKqZ7YAdpkZsK7ho8UrEsq+/KMAyCx51vhRq3Vop1RV/P35b
- XsX6AOkh9tZAweWEf5hHiPfcUazLHEi+w+2Ha3BCzY69N7Omjzaz8Gc
+ bh=TT6DVgROupJj3o1NofDpSO7UhBTyX4AHTZoi/iJQSlA=;
+ b=Q5A/26+TYYkBkIj9J4B/CaSp1HzMhShTZWv4XsMCoibaDsOzMggg2o3YHJZrx7VXVPDenvXcR
+ Mi/BGy4m1ExC9exnc2ydsZpWB0C273pH5B3u7jYyblRwfbfExVLx7q8
 X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
  pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 
-The HCI ring base registers are 64 bits wide by specification, but not
-every implementation wires the upper half, so the driver leaves the
-platform device at the default 32-bit DMA mask unless told otherwise.
-ASPEED platforms place all of DRAM above the 32-bit boundary
-(0x4_00000000), so under the default mask every dma_alloc_coherent()
-call for the DMA rings fails.
+The DATA_TX_START_THLD field of the PIO data buffer threshold register
+holds off the start of a TX transfer until the FIFO holds a set amount
+of data, which in PIO mode cuts down on the number of software writes.
+The field resets to 0x1, requiring at least (2 ^ 2) DWORDs (16 bytes)
+in the FIFO before transmission starts.
 
-Add HCI_QUIRK_DMA_64BIT for controllers whose DMA engine drives the
-full address width, and declare a 64-bit streaming and coherent DMA
-mask for them before the rings are allocated.
+HCI controllers that support both PIO and DMA can expose the two as
+separate register blocks; nothing in the specification says selecting
+DMA mode disables the PIO block's own gating logic. On ASPEED
+platforms it doesn't: DATA_TX_START_THLD still holds up transfer
+start regardless of which mode feeds the FIFO, and in DMA mode that
+threshold is never satisfied for some transfer sizes:
+
+ - 1-4 bytes: uses the Immediate Data Transfer Command.
+ - 13+ bytes: since the hardware fetches data in 4-byte chunks, a
+   13-byte transfer fetches 16 bytes into the FIFO and reaches the
+   threshold.
+ - 5-12 bytes: the threshold is never reached and the transfer stalls.
+
+Add HCI_QUIRK_TX_START_THLD to clear the field whenever DMA mode is
+selected. The clear lives in i3c_hci_set_io_mode() rather than in
+probe so the reset-and-restore recovery path also reapplies it after
+a controller soft reset.
 
 Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
- drivers/i3c/master/mipi-i3c-hci/core.c | 4 ++++
- drivers/i3c/master/mipi-i3c-hci/hci.h  | 1 +
- 2 files changed, 5 insertions(+)
+ drivers/i3c/master/mipi-i3c-hci/core.c | 8 ++++++++
+ drivers/i3c/master/mipi-i3c-hci/hci.h  | 2 ++
+ drivers/i3c/master/mipi-i3c-hci/pio.c  | 7 +++++++
+ 3 files changed, 17 insertions(+)
 
 diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index b8f8254ed19c..25d0aba6b300 100644
+index 25d0aba6b300..da77384e985c 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/core.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -10,6 +10,7 @@
- #include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/device.h>
-+#include <linux/dma-mapping.h>
- #include <linux/errno.h>
- #include <linux/i3c/master.h>
- #include <linux/interrupt.h>
-@@ -1231,6 +1232,9 @@ static int i3c_hci_probe(struct platform_device *pdev)
- 	if (!hci->quirks && platform_get_device_id(pdev))
- 		hci->quirks = platform_get_device_id(pdev)->driver_data;
+@@ -884,6 +884,14 @@ static int i3c_hci_set_io_mode(struct i3c_hci *hci, bool dma)
+ 	else
+ 		reg_set(HC_CONTROL, HC_CONTROL_PIO_MODE);
  
-+	if (hci->quirks & HCI_QUIRK_DMA_64BIT)
-+		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
++	/*
++	 * On the ASPEED AST2700 the TX start threshold gates transfer start
++	 * even in DMA mode. Clear it so DMA transfers are not held back
++	 * waiting for a PIO FIFO level that will never be reached.
++	 */
++	if (dma && (hci->quirks & HCI_QUIRK_TX_START_THLD) && hci->PIO_regs)
++		mipi_i3c_hci_pio_clr_tx_start_thld(hci);
 +
- 	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &clks);
- 	if (ret < 0)
- 		return dev_err_probe(&pdev->dev, ret,
+ 	if (!is_version_1_1_or_newer(hci))
+ 		return 0;
+ 
 diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-index 2e610373600e..18a28360c728 100644
+index 18a28360c728..3f28f821bf0d 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
 +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-@@ -179,6 +179,7 @@ struct i3c_hci_dev_data {
- #define HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET	BIT(8)  /* Do PIO queue SW resets after DMA abort */
+@@ -180,12 +180,14 @@ struct i3c_hci_dev_data {
  #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
  #define HCI_QUIRK_DAT_INDEX_IS_ADDR	BIT(10)  /* DAT entries are indexed by device address */
-+#define HCI_QUIRK_DMA_64BIT		BIT(11)  /* Controller DMA supports 64-bit addressing */
+ #define HCI_QUIRK_DMA_64BIT		BIT(11)  /* Controller DMA supports 64-bit addressing */
++#define HCI_QUIRK_TX_START_THLD		BIT(12)  /* Clear TX start threshold in DMA mode */
  
  /* global functions */
  void mipi_i3c_hci_resume(struct i3c_hci *hci);
+ void mipi_i3c_hci_abort(struct i3c_hci *hci);
+ void mipi_i3c_hci_pio_reset(struct i3c_hci *hci);
+ void mipi_i3c_hci_pio_reset_all_queues(struct i3c_hci *hci);
++void mipi_i3c_hci_pio_clr_tx_start_thld(struct i3c_hci *hci);
+ void mipi_i3c_hci_dct_index_reset(struct i3c_hci *hci);
+ void amd_set_od_pp_timing(struct i3c_hci *hci);
+ void amd_set_resp_buf_thld(struct i3c_hci *hci);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
+index 439578a6eb54..a95ef7fc351c 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/pio.c
++++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
+@@ -118,6 +118,13 @@
+ 					 STAT_LATENCY_ERRORS | \
+ 					 STAT_PROG_ERRORS)
+ 
++void mipi_i3c_hci_pio_clr_tx_start_thld(struct i3c_hci *hci)
++{
++	u32 val = pio_reg_read(DATA_BUFFER_THLD_CTRL);
++
++	pio_reg_write(DATA_BUFFER_THLD_CTRL, val & ~DATA_TX_START_THLD);
++}
++
+ struct hci_pio_dev_ibi_data {
+ 	struct i3c_generic_ibi_pool *pool;
+ 	unsigned int max_len;
 
 -- 
 2.34.1
