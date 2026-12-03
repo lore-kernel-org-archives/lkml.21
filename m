@@ -1,65 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316636;
-	b=b5kKvTtjzXrElgH5iIhMgYJwPDNMMJjrhO5YOPa6gm6/FN2VViKbCAMpBmJX2+Ee+VPq
-	 990y/sC352mxmR5xrHRYwaKsPomEBesrRkUYEs7L5UINHDJem/+iNszjZp93RbPoaAPS8
-	 pW38ltT3tB2m2dxU79FwDEaZjFWUbk2Mplq19QgdTcZzoZ6WFaQm1zwfMfFbjIFmBX7oS
-	 ku8p2mzm3Db1Rv5iYj2W48ZMv7h0qWY8bGW4IlLtIQth198ScTzGPM4qd88ar5pQZmyGk
-	 MJp9lpy3lIRkDvVPUmMJiMfFbXfGtrDomnDPlg6grVjLFzFsxN1U5l0xjcIxnIj+iKg==
+	t=1796316705;
+	b=ZGQ5u7WUfHzN++lzoUG1PI03PbnUGrHVaJ78ZoR64VVzQxh3qP+mbgRqHDClWBXJSvzd
+	 D0mtswB02WnvRQcYrE6FBiWgFVceSchvvPtUYYsXXJJF9/Pod1Pyk2n+6r58w3DI8+HMr
+	 NZvkGqm4rDcXDnfRys1uVsgZLvqrHfobx775/yXEdTGSydaM7n8L/xieyEoKI67ElEs45
+	 4tPVnrrrk2ZqSedg2v4r2iRS7Q4shNApE4kUy5WmAz8dRAuRmoKPEpKw3Wg5v0H2mtliz
+	 t+DcmjZHheYE+9CdOQVPgUtRAxFLbjQuYNtOw6e/eQdej9C0oV58gNLl8RGZzwT1d9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316636;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=19yx7ttTAwEF+Tzb8YJPk/Pzyr1h4WpzwDsYwRrj3HU=;
-	b=1tcxLaM65wxI+JR3UJT06vuhxFTjDRF1z6U52/d9e4GnHWWW7aQ/Diw7cpuLoIHqbN2N
-	 uOVwhkDLadkw7owfksQTtSsn2cGWPxBboqiUOOHl+ms5UuiMBV9F7nGBUADTCKE6dfGc6
-	 NwL0y3dgjL0OwDinp4KTLqn60uxeb1Zt1KkFPj56wvxY8cG2ImIQoJ8NsF15sex7xfPFu
-	 RL2/Jw9qIYrKmz2X9l+oAFzVDBKyE1+Hfo8CUjAcqpL22bwwM+WsmfsWE7evEL9WFze3x
-	 98NF/Yq/QpWLMvvmct3w2fBGxvrh7p2Wwhav9zos6Agb6NMnmtsTjGJE6BMwz2mxROQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316705;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmKU6/5SREU=;
+	b=ce/tzuW7vqcNLkx1J49ymbZPjx7F5D0lE0dqDN6qV6za/8Vw6Vao29G5D3iu52MRImzb
+	 VnpLV6afGcV5LxTB83bhvc+LIAZNHWQK/uXVIJxE21tR3OiiJPKsKqUyRcKsIPuo5YhWj
+	 KZLwcJl0CnXacnlR3Sp0U70vl+xKRTKtW7laoQ0v8uI42cTNze2MSn1CnUSzw6FbTXkIQ
+	 Pn14A+voPapXjq9f1HvjiM7yFFuku+3+fblYXpVgOUqCYt6WC8uD5B24I+sNwuebZreEe
+	 nzBdfp93+fqdu8KJ3X/HUXHhSF+nozOkaTWiLwRab2iA6qf+njTC1QuMHa0RHIBqbGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oVvQTbio;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 680E3606A336
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 680E3606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="LL3/757W";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NrWolJ3u;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBD0606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BBD0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oVvQTbio
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EBB9E1477;
-	Thu,  3 Dec 2026 08:50:32 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7ADB63F86F;
-	Thu,  3 Dec 2026 08:50:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796316635; bh=foR5XqMkSZDPFEf8sNpC9HFEiMS2A/+4t7cudzmCbU4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=oVvQTbioGmw4WsttpwPN8yoIzxmCEfEaYPjaJefMkO37KM9E/2BLBu7W5tEDsO91s
-	 Aj+LvUvsJv7SfguDHPHwh6NSZQO+wbNgpKuyaXIjB7K7lSu8YVA6wmT/asgjlGYenL
-	 tdfhbtR88CTDy/4HEUBG14yyqAc1CLr22SJKQnrw=
-Date: Thu, 3 Dec 2026 16:50:30 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Suzuki Poulose <suzuki.poulose@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sami Mujawar <sami.mujawar@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>, GONG Ruiqi <gongruiqi1@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v2 0/6] firmware: arm_firme: introduce FIRME support
- for host attestation
-Message-ID: <axGd1rT5M64jXE0M@e129823.arm.com>
-References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
- <20261202141657.000002ba@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LL3/757W;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NrWolJ3u
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmTrv264439
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 16:51:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmK
+	U6/5SREU=; b=LL3/757WpYep0mrX6l2MBIdKNh5QZDLPOJ+F+Cczv/psmE9MFyy
+	C17SjlsfyA+RrE150ISVc7UtMFzDhgFCSW7Xi0CVVoh+r2Pn2GkorLvNnHOi6Yjm
+	pdPlV2YpgGssCBPZ8A1y9XqUbh/xLGQ8N26ZwBC/8cS6e8MDNtbyAVamreVYPi2N
+	RNuQXhIFYlzkbmtWrv4ZhuvR4b31kPpA+r5ODq3vOR+ebmXXdOOfeYAD7iLO5ocO
+	kQTBuZ5jGeszsVJVICgs7Fno4a5HWGV7hO9gwzRK16cjq3fD17WWa1EYLCgH2fh8
+	JChJtUbKv6gkzPfQkMfp5E/HM/TuoaFH7HQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb5q5swwr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:51:43 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93cb7f9bb86so2855314285a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:51:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796316703; x=1796921503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmKU6/5SREU=;
+        b=NrWolJ3uOWASfAJGoLX1QR12XSok3vk4bsITPkkVr+zV63SQcJ82EHk3LkzrTq3c/g
+         aqK356oxmtWPko7f63YeowZsphzeR7i2jg8/l009k+jQRGt1J3wV1dLKRzIVbL9OskFT
+         bO6ZAwGPi7LVdGKNWJDGHx5Uuw0GPcLfqcI5y3BgyLME2jtigvwLYS9Ys31gjeVXOSAj
+         WOxewYka5oxmXNg+LPErtvb4kCxThS0R7S81O4GIqdm/E8nFdNDhUmjhiD8BoRJv4ZRi
+         5JNxoKCrrmHb+qzQ04nj36wj+pC+1iCJizluJf3pNq4xO1+T6MIMUjZhfuG41EwyVbvO
+         qb6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316703; x=1796921503;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmKU6/5SREU=;
+        b=MicwLJXcoCftGbCWWGzeX7Gk3qCgggIO6X+YvpWKl4pVT8PgLxkZpdW1dxirsDFkDw
+         5OwbN1jcEr4n/g/sG9QPKqZBJq+kvBmOmsBGoP2T5XqddLrENDX2hE3Z6oV132ZiX+3a
+         rF7xTLYidwKNhX1p/rluTGQ0iEMvHRHb7ALoCgiY3zDX0bN0M/+bvlV4pF5baXv5PQhd
+         jOW4WVwHPN3cOduiesfZpwqzmu1UmvzqkJ3Ktsq45bqyrf+ehZsW9ihfk4G3WVRNKFeO
+         kexXB9VqgTw1eKnQmRVsvAmuzrf6mFS7NcU6qIPiXPL9R28YuCcZQdPRf6Io8T8419Oj
+         9ESQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrSjOaPuemKdaotn4X8eJj6BUAJeTBdU+4evfE6Gx6kXLdzScX5TTQypYWgqXN/DsxlePn2M+uehayKf8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GUtpHJ7+os/0qCsv8FOx2o18sr2LBb8Eu9Qrrd8SwM3CDC1Ug
+	A2olqCBK9N5D/IIPukYia8SaMpiiw6uI6hpHXfx9wbVNUbgAUgMYHvt0ph8e3Cn6rOUUBTh2cM+
+	rq/u8sAUD8F8rdSiDy9fLcCPsezEGA63TA0YjfK6lyLHI6r8HglJHN3DXTlVwZi1zcUI=
+X-Gm-Gg: AZFdTZfcCcfDgOQPN45c5eKQtvkN7ug1yW/ndexpW7RCWAk/QodKvxyIHsn89hx30eO
+	uHlK1aRzSt3Brp2R7xEvey/dzVBZ7mWT6WlyaDAE96J4P95yeFXgNeptY1YNwfU/ppyHTCoof/c
+	E4p4C6yRLYSZ5ZLQtS5l645Q6jm8uss0no60Hwg7m71T8MV1ePqToJ20MY8sd9Y+e9NNc/qf2/F
+	bQ1GNj2PQdRcI5jCLeGxu36CYubXEcsPyR4XA2uJbA0rkWkCGCb3jniBpo75xjcdATBc+z4nNkW
+	DLG07yYDVHUOsCXS35Jf4DesbakeK1cYgrUj6dNeDEzPK9NCb/ejasUtAJYShS46zmda8JPcNK+
+	XMPgVGdCZO2N1DBUAkjqnHZ3j+vJZzvTUn5VbJXI0qRTMiFsSKylCA4Gg5skkrKGPiVLxzSn3c6
+	KvT70La3NqZTs4H9Bq3FjA9GI0esCrE4E=
+X-Received: by 2002:a05:620a:4551:b0:949:7270:a7fd with SMTP id af79cd13be357-949ba99424amr8005480285a.32.1796316702631;
+        Thu, 03 Dec 2026 08:51:42 -0800 (PST)
+X-Received: by 2002:a05:620a:4551:b0:949:7270:a7fd with SMTP id af79cd13be357-949ba99424amr8005476285a.32.1796316702142;
+        Thu, 03 Dec 2026 08:51:42 -0800 (PST)
+Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3804eesm2994066b.13.2026.12.03.08.51.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:51:41 -0800 (PST)
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev
+Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: [PATCH v2] driver core: Fix potential use-after-free for devs in deferred_sync list
+Date: Thu,  3 Dec 2026 17:51:32 +0100
+Message-ID: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,107 +122,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202141657.000002ba@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 5ciz5vQp4tONuN6oHTunDm4rhaKQsXxN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX/qfsiZJuX/fM
+ JSScX0wijA1kv3DhJCDsNI69SmO2np2CGF8apDf1e6meR/cjfCS4xTTdwQkLWhUtyAQfwFqqbMs
+ RZubuZBlXDboqpX5AUoastz9zXzliQM/IGN5gXZvNgMk/hs2hef9JTcSNemSO/Sga+NScaOVf7s
+ ZytSMlm7XolSKwHtLbL+tS0LgJOM+i72J2b8Yy97Bz4RNQvViniJ2yN+4ABDd+HM0t/FZhOQ2Qi
+ BDX12acLtmbycnD45+IA2AL08D0uOEQKV2CY1jn59nHg+EYFwVk4yTEpdWgBI5WlG/HAV+IONSi
+ COMWRH2QFTOemD/o7cf1cEp1T1Ek8Bov+aMArZj5s3nY+fL8pC2zvTOqlNoIB4O5FAb9Aw7vdiK
+ pUPmDF9Nq+81h3zwm+mFti5te/QYshasWRzL+atU/ldPyjojTLgBPcfCDdfmTqnZGZx0riKu9S0
+ 54Z93GcYCHD9EKkCVWQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX+8cVwCj4jepE
+ J82Q5A9G9/F1VhDO7y9jHuRG1VhwQxUTtRIU77MGpWltIRosldgfiJRTn34ZxujXFnT0mtEGXay
+ ejgvpJ9spPnw5gwFf6AFd4zroQ18BxE=
+X-Proofpoint-ORIG-GUID: 5ciz5vQp4tONuN6oHTunDm4rhaKQsXxN
+X-Authority-Analysis: v=2.4 cv=Sa5i5fRu c=1 sm=1 tr=0 ts=6b119e1f cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=inQTvom55eQ5NzjN4NoA:9 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ impostorscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030067
 
-Hi Jonathan
+In case sync_state has been temporarily paused, a supplier device may be put
+on the deferred_sync list to be handled when sync_state is resumed. The
+device could be removed before that happens, which would lead to a
+use-after-free.
 
-> 
-> > This RFC patch series introduces the arm_firme, which provides
-> > the common APIs used to firme service driver implementation.
-> > each firme service driver would be implmented based on the smccc-bus
-> > with common APIs and add firme attestation provider with smccc driver.
-> 
-> Hi Yeoreum,
-> 
-> For an RFC I like to see something that tells me why you don't consider
-> it ready to merge.  Is it spec isn't finalized, or your have questions?
-> 
-> If questions I would expect to either see them here, or a statement that
-> they are in 'patch X'.
-> 
-> If you are just being nervous about reception hence RFC then don't be!
-> Lots of series evolve a lot after the author first posts them - that's
-> the normal process, but it isn't what RFC is meant for.
-> 
-> Thanks,
+Fix this by holding a reference to the device while it's on deferred_sync
+list. Let's drop the reference when it's removed from the list in
+device_links_supplier_sync_state_resume() or from
+device_links_driver_cleanup().
 
-This is because of attestation platform from Jiri isn't yet merged.
-Though spec is currently 1.0-alp-v4, It's ready to merge.
+Now as dev->links.defer_sync is shared between deferred_sync and the
+transient lists used to call sync_state, the two cases can't easily be
+distinguished when deciding who owns the reference for the device. Let's
+therefore add a separate list node, links.sync_list, for the transient
+lists, so each node and its reference have a single owner.
 
-Thanks.
+Note that, the put_device() calls are done outside device_links_lock to
+prevent a potential deadlock, in case it triggers the release path to run
+for the device.
 
-> 
-> > 
-> > This patch based on arm64/for-next/smccc-bus and attestation branch [1-3].
-> > 
-> > To: linux-kernel@vger.kernel.org
-> > To: linux-arm-kernel@lists.infradead.org
-> > Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> > Cc: Catalin Marinas <catalin.marinas@arm.com>
-> > Cc: Suzuki Poulose <suzuki.poulose@arm.com>
-> > Cc: Steven Price <steven.price@arm.com>
-> > Cc: Sami Mujawar <sami.mujawar@arm.com>
-> > Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-> > Cc: Jiri Pirko <jiri@resnulli.us>
-> > Cc: GONG Ruiqi <gongruiqi1@huawei.com>
-> > Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> > Cc: Mark Brown <broonie@kernel.org>
-> > 
-> > Link: [0] https://support.arm.com/documentation/den0149/latest
-> > Link: [1] https://github.com/jpirko/linux_mlxsw/tree/wip_attestation_all_2
-> > Link: [2] https://lore.kernel.org/all/20261113155515.2510194-1-jiri@resnulli.us/
-> > Link: [3] https://lore.kernel.org/all/20261113160838.2512652-1-jiri@resnulli.us/
-> > ---
-> > Changes in RFCv2:
-> > - rebase on the attestation infrastructure.
-> > - librarise arm_firme.c from firme driver.
-> > - add firme attestation provider.
-> > - Link to RFCv1: https://lore.kernel.org/r/20261019-firme_interface-v1-0-27895c9cebaa@arm.com
-> > 
-> > ---
-> > Yeoreum Yun (6):
-> >       firmware: arm-smccc: introduce match function
-> >       firmware: arm_firme: introduce arm_firme
-> >       Documentation/ctlv: introduce ctlv-attestation-firme family
-> >       ctlv: add auto-generated files for ctlv-attestation-firme
-> >       attestation: providers: introduce FIRME attestation provider
-> >       selftest: attestation: add firme_attestation_test selftest
-> > 
-> >  Documentation/ctlv/abi/ctlv-attestation-firme.yaml |   19 +
-> >  Documentation/ctlv/abi/families.registry.yaml      |    1 +
-> >  Documentation/ctlv/families.yaml                   |    1 +
-> >  Documentation/ctlv/generated-files.yaml            |   11 +
-> >  .../ctlv/specs/ctlv-attestation-firme.yaml         |   20 +
-> >  drivers/attestation/Kconfig                        |    9 +
-> >  drivers/attestation/Makefile                       |    5 +
-> >  .../generated/ctlv_attestation_firme_gen.c         |   64 +
-> >  .../generated/ctlv_attestation_firme_gen.h         |   40 +
-> >  drivers/attestation/providers/firme.c              |  292 ++++
-> >  drivers/firmware/Kconfig                           |   36 +
-> >  drivers/firmware/Makefile                          |    1 +
-> >  drivers/firmware/arm_firme.c                       |  275 ++++
-> >  drivers/firmware/smccc/bus.c                       |   24 +-
-> >  drivers/firmware/smccc/smccc.c                     |    3 +-
-> >  include/linux/arm-smccc-bus.h                      |    5 +-
-> >  include/linux/arm-smccc.h                          |    1 +
-> >  include/linux/arm_firme.h                          |  261 ++++
-> >  include/uapi/ctlv/ctlv_attestation_firme_gen.h     |   34 +
-> >  include/uapi/ctlv/ctlv_families_gen.h              |    1 +
-> >  tools/testing/selftests/attestation/.gitignore     |    1 +
-> >  tools/testing/selftests/attestation/Makefile       |   10 +-
-> >  .../attestation/ctlv_attestation_firme_user_gen.c  | 1547 ++++++++++++++++++++
-> >  .../attestation/ctlv_attestation_firme_user_gen.h  |   47 +
-> >  .../selftests/attestation/firme_attestation_test.c |  232 +++
-> >  25 files changed, 2928 insertions(+), 12 deletions(-)
-> > ---
-> > base-commit: 7ff5e548abbc2312431d4eea9ad283347963a6e2
-> > change-id: 20260729-firme_interface-75616c45a203
-> > 
-> > Best regards,
-> 
+Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+---
 
+Changes in v2:
+	- Move the calls to put_device() outside of device_links_lock. Sashiko.
+
+---
+ drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
+ include/linux/device.h |  2 ++
+ 2 files changed, 31 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 44f79f427b6b..1c394714d6b1 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struct device *dev,
+ 	 */
+ 	dev_set_state_synced(dev);
+ 
+-	if (WARN_ON(!list_empty(&dev->links.defer_sync)))
++	if (WARN_ON(!list_empty(&dev->links.sync_list)))
+ 		return;
+ 
+ 	get_device(dev);
+-	list_add_tail(&dev->links.defer_sync, list);
++	list_add_tail(&dev->links.sync_list, list);
+ }
+ 
+ /**
+@@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct list_head *list,
+ {
+ 	struct device *dev, *tmp;
+ 
+-	list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+-		list_del_init(&dev->links.defer_sync);
++	list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
++		list_del_init(&dev->links.sync_list);
+ 
+ 		if (dev != dont_lock_dev)
+ 			device_lock(dev);
+@@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
+ 
+ void device_links_supplier_sync_state_resume(void)
+ {
+-	struct device *dev, *tmp;
++	struct device *dev;
+ 	LIST_HEAD(sync_list);
+ 
+ 	device_links_write_lock();
+@@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void)
+ 		goto out;
+ 	}
+ 	defer_sync_state_count--;
+-	if (defer_sync_state_count)
+-		goto out;
+ 
+-	list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sync) {
+-		/*
+-		 * Delete from deferred_sync list before queuing it to
+-		 * sync_list because defer_sync is used for both lists.
+-		 */
++	 /* Stop if sync_state got paused while unlocked. */
++	while (!defer_sync_state_count) {
++		dev = list_first_entry_or_null(&deferred_sync, struct device,
++					       links.defer_sync);
++		if (!dev)
++			break;
++
+ 		list_del_init(&dev->links.defer_sync);
+ 		__device_links_queue_sync_state(dev, &sync_list);
++
++		device_links_write_unlock();
++		put_device(dev);
++		device_links_write_lock();
+ 	}
+ out:
+ 	device_links_write_unlock();
+@@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
+ 
+ static void __device_links_supplier_defer_sync(struct device *sup)
+ {
+-	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup))
++	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)) {
++		get_device(sup);
+ 		list_add_tail(&sup->links.defer_sync, &deferred_sync);
++	}
+ }
+ 
+ static void device_link_drop_managed(struct device_link *link)
+@@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
+ void device_links_driver_cleanup(struct device *dev)
+ {
+ 	struct device_link *link, *ln;
++	bool put = false;
+ 
+ 	device_links_write_lock();
+ 
+@@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *dev)
+ 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
+ 	}
+ 
+-	list_del_init(&dev->links.defer_sync);
++	if (!list_empty(&dev->links.defer_sync)) {
++		list_del_init(&dev->links.defer_sync);
++		put = true;
++	}
+ 	__device_links_no_driver(dev);
+ 
+ 	device_links_write_unlock();
++
++	if (put)
++		put_device(dev);
+ }
+ 
+ /**
+@@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device *dev, void *data)
+ 	dev_warn(sup, "Timed out. Forcing sync_state()\n");
+ 	dev_set_state_synced(sup);
+ 	get_device(sup);
+-	list_add_tail(&sup->links.defer_sync, data);
++	list_add_tail(&sup->links.sync_list, data);
+ 
+ 	return 0;
+ }
+@@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
+ 	INIT_LIST_HEAD(&dev->links.consumers);
+ 	INIT_LIST_HEAD(&dev->links.suppliers);
+ 	INIT_LIST_HEAD(&dev->links.defer_sync);
++	INIT_LIST_HEAD(&dev->links.sync_list);
+ 	dev->links.status = DL_DEV_NO_DRIVER;
+ 	dev_assign_dma_coherent(dev, dma_default_coherent);
+ 	swiotlb_dev_init(dev);
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 6b082c638d45..ba6879502b60 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -485,12 +485,14 @@ enum device_removable {
+  * @suppliers: List of links to supplier devices.
+  * @consumers: List of links to consumer devices.
+  * @defer_sync: Hook to global list of devices that have deferred sync_state.
++ * @sync_list: Hook to a transient list of devices queued for sync_state.
+  * @status: Driver status information.
+  */
+ struct dev_links_info {
+ 	struct list_head suppliers;
+ 	struct list_head consumers;
+ 	struct list_head defer_sync;
++	struct list_head sync_list;
+ 	enum dl_dev_state status;
+ };
+ 
 -- 
-Sincerely,
-Yeoreum Yun
+2.43.0
+
