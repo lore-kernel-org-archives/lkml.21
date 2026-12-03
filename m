@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310135;
-	b=RWz26s3SEzOW5FzrLBBS91s+zRxTmzCCiqTHDftEPtLM6UPgN//8Y6iz5LO/FGj74mrG
-	 aSluiLWR8QIP6rBRLWuuLEVu/nmxLXx9yBvKFaSqNSS1Oy8S3Dlymf+3qlJulhiUxdTH1
-	 vSzXgTIVyk1Oh6tdMRVTHLsuo4RGbA/g/2jCPTkAWo2W4amiElQSVjZzyp+RdRts3264U
-	 QMxG3t1pfbutHrMZn+x/58YhU9fmjZ6+GeRYBzbbqTb0wgRmzxzrcl/T4+gju0vyENAZM
-	 5GG3/iTkEHfIB1rdN9cU9ljUnM6O7BRkpdn4hMK6Aj+nc4HmpIvYvFS725xO3ZxP40Q==
+	t=1796310136;
+	b=ehvhoY0hXlspFVr00odyevmbD+X8T3PTOcGpFPNWT1xfG0+bO38xWiauGTiUnwh929Py
+	 3wCMD0C0HO/PnptETHEDNr7RdVi3zzqOftxcTJLcKKGXnhCuwU9P9kIGQccYqVRj22nUx
+	 0+tuM2k6UlX1tJdM0X8kOCBwgOWoKsqkKn7k/KDc29S4lzAcRePn2pnIr0p261y9AAzt2
+	 2Xaof1ejRWgAtwF1+8VxP7Psi3C0r4ZS/dCPniSqbyZjdDnpbJgHxi0hdCpyMNVvHtNam
+	 iwULMqh4QVAa48ZX4RorrYE5sg0wXJPHr3tbKQWeGAuJLgEZ0ZdzZ6w/DaDKxoG0HVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310135;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Y1vPUUhHdd8h3T9efWf3in9xbht389fucPQBuI1od0k=;
-	b=ynWPlnLCmmMOVWgIU21Uo6RgF1tKlm7jQRkxmsYJetG6iKOVcdAlEDawKo/ep3eJY5dC
-	 gDqC8ozmfar2mzPAc0Fu90zyzezUoXKWK/njU3GfA/Q7e5n7z66XcIvdqsiswNb4hQ/Hc
-	 SzDznw/xfRTQ9DQcqWz2PEQLdwJHRKTbOcj7PKHFL407d59H1T0/Ga655hUl+ef2bnMz6
-	 Kgu6m4SlT7SUqImvrK5LHkK8YrY1v0OugCDv/OAmCkTiAyG59c3+qAQvh0lOaXKKJW/Sb
-	 MqZXJV+yBIQOz2GiHtoZgNzUHdZq5xq3tiWEvtkL+Fyoi3eQ2v9x8WUX/VRDNlO8LpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310136;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ccOlJsaxB0b503a+eLk/szcnGJLlnjrRtOSOJkQUXVs=;
+	b=GX18KK41CFVgDMFDJQr5u+8sIA7ETDfx7nzffigmHoPerSLa/eMwVKG/ipcwrOlEbivh
+	 rnbQ5t4aYs2PoqpKkJIxshQFqVkakteOWWgtV4YeRnwK47A3GA9y5WQcqhUo09KCuBzvk
+	 kyI4MHNpuDcJi4wr+WbOhU5xjAB6cz4/V3rZLREzINi/HuzD0sWkX9KCbRV5t9eCK7gJf
+	 wwlDqHTwa0wlTVc0SW80OzP4xxuFYIDyzqKJ5uOg8x1kgcR4KX92FkD9BXT1CRDh+NpMU
+	 LL82QhShuxLIzsexsSHXKA4nbM8tmUY/li6WZVVr584Z5zoC2l6Nzwkb+qfbcu0RLEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MXKr234R;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdhjjLQc;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE64606A336;
-	Thu,  3 Dec 2026 15:02:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE64606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAB9606A690;
+	Thu,  3 Dec 2026 15:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAB9606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MXKr234R
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796310127; h=Message-ID:Date:MIME-Version:Subject:From:To:Content-Type;
-	bh=Y1vPUUhHdd8h3T9efWf3in9xbht389fucPQBuI1od0k=;
-	b=MXKr234Rp178UTri1GrhcZn6bWw5i58vqDTDvTrIIf0m7QMVMqaapY1EYRRza+Ubgsn0HIgjpcbNcEJLuDapFpIOUk/Dl8rDGhAfWtJYuM68KYHrtU0mtX735rRXYp3gLTnkLZEg4h2/OBwuXQDOGSXcNFaF2hNhewx/kB+4a2s=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGEYkgy_1796310125;
-Received: from 30.221.134.218(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGEYkgy_1796310125 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 23:02:06 +0800
-Message-ID: <3e4145db-15e7-4165-bfec-28d2dc95563b@linux.alibaba.com>
-Date: Thu, 3 Dec 2026 23:02:04 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdhjjLQc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796310136; x=1827846136;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=Eipe5V1WNlhaa9j50Y/OVKjZGyNzcv/t7K0Pehhg/7M=;
+  b=FdhjjLQcVgM5ach1/D950zeGrEb33MdrmVuCM8IUDEJevk2B1UXbpoXz
+   Zj7P+Lk9stm2nxUawb/QX8WTmCx6JotMiwTdh2zgdScR3HZs2ojWenEJv
+   01JPADfiClRg4igLwVkpJaFPqHhnynozdoM/Qu8wCHTRTChovwq/BzJzp
+   Yr4eo07FZzcIa/Sy2A/NYbEu4fNkUniJY/hOhVqBbkXfxvbu2e1VV99bG
+   8q+RwAn0QxFughPpS4ySsTKvD85PmiEZBO+vrioc49gdecsGIE7RiJYiz
+   ZuO3fj1DUHqbz+FC6jx5DG6ClUldF+ImFe6kF99UEmMkpnCda7ifSUaRz
+   Q==;
+X-CSE-ConnectionGUID: ygs/BiSXSKScQjjzSPozjw==
+X-CSE-MsgGUID: plJcLvBUSlW+jh7tbOWTig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="16096"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="16096"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:02:14 -0800
+X-CSE-ConnectionGUID: FVPLk6hTTGms7qsldCvzOQ==
+X-CSE-MsgGUID: l0mzNf2tQ5WRbypQh+LHWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13908989"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:02:12 -0800
+Message-ID: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+Date: Thu, 3 Dec 2026 07:02:11 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,141 +73,93 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 0/3] iommufd: Recommended reservations query and opt-in
- IOAS reservation
-From: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>
-To: jgg@nvidia.com
-Cc: alex@shazbot.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
- robin.murphy@arm.com, will@kernel.org
-References: <179502940167.3851267.4719665473088413793.b4-review@b4>
- <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
-In-Reply-To: <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Daniel Golle <daniel@makrotopia.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Jason
+On 12/3/26 06:39, Krzysztof Kozlowski wrote:
+> On 02/12/2026 21:55, Daniel Golle wrote:
+>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+>> URX641, are network processors built around Atom Airmont cores. They
+>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+>> device tree to the kernel. Drivers for several of their peripherals
+>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+>> for any board using them.
+> 
+> That's a DTS platform, so I propose it should be handled just like other
+> DTS platforms - via SoC tree. But regardless of that decision, DT
+> bindings rules are applicable, including clean dtbs_check.
 
-A gentle reminder on this series. v7, sent on Nov 19, addressed the
- >= ULONG_MAX bounds check you pointed out in your review of v6.
+Do you mean the SoC being the one that funnels the code upstream? Or
+does that imply a different location in the kernel tree?
 
-Please let me know if anything else is needed --
-further changes, more information, or a RESEND -- and I'll follow up
-promptly.
+I honestly don't have a strong feeling about it either way. Grepping
+shows only one other existing .dts file in arch/x86 and it's from 2010,
+so ancient history:
 
-Thank you very much for all the review so far.
-
-Best regards
-Guanghui Feng
-
-
-
-
-在 2026/11/19 15:09, Guanghui Feng 写道:
-> This series lets userspace learn which IOVA ranges the kernel
-> recommends avoiding for a device, and optionally feed them back so
-> the IOAS allocator enforces them.
-> 
-> The motivating case is a PCI device behind a PCIe switch: DMA using
-> IOVAs that fall inside the host bridge MMIO windows may be misrouted
-> as peer-to-peer traffic instead of reaching the root complex for IOMMU
-> translation.  The DMA IOVA layer already avoids these windows
-> internally, but passthrough userspace had no way to learn about them.
-> Per commit cd2c9fcf5c66 ("iommu/dma: Move PCI window region reservation back into dma specific path.")
-> this information must not be forced through the IOMMU reserved-region
-> API, so the series is fully opt-in:
-> 
->    Patch 1 adds iommu_for_each_pci_mmio_window(), a callback-based
->    iterator in the IOMMU core, and refactors dma-iommu.c to share it.
-> 
->    Patch 2 adds IOMMU_GET_RECOMMENDED_RESERVATIONS, a per-device query
->    returning recommended ranges (currently PCI host bridge MMIO
->    windows) as struct iommu_iova_range entries.  Advisory only.
-> 
->    Patch 3 adds IOMMU_IOAS_RESERVE_IOVAS, letting userspace send
->    chosen ranges back in to restrict the IOAS allocator: reserved
->    ranges disappear from IOMMU_IOAS_IOVA_RANGES and are rejected by
->    mapping.  Overlapping reservations are permitted, so the same
->    ranges recommended for several devices behind one host bridge can
->    each be reserved independently.
-> 
-> Typical flow: bind device -> query recommendations -> reserve chosen
-> ranges -> map.  Userspace that ignores the new ioctls sees no
-> behaviour change.
-> 
-> [1] https://lore.kernel.org/all/20260921115513.GK11599@ziepe.ca/
-> [2] https://lore.kernel.org/all/20261027182947.GI1685504@ziepe.ca/
-> [3] https://lore.kernel.org/all/20261027183418.GJ1685504@ziepe.ca/
-> 
-> v6: https://lore.kernel.org/all/20261028090453.2392991-1-guanghuifeng@linux.alibaba.com/
-> v5: https://lore.kernel.org/all/20261028071906.2325378-1-guanghuifeng@linux.alibaba.com/
-> v4: https://lore.kernel.org/all/20261025133000.205508-1-guanghuifeng@linux.alibaba.com/
-> v3: https://lore.kernel.org/all/20261004162213.3787623-1-guanghuifeng@linux.alibaba.com/
-> v2: https://lore.kernel.org/all/20260921103922.1113752-1-guanghuifeng@linux.alibaba.com/
-> v1: https://lore.kernel.org/all/20260921070234.897736-1-guanghuifeng@linux.alibaba.com/
-> 
-> Changes since v6:
-> - Patch 3: use > ULONG_MAX instead of >= ULONG_MAX for the range
->    bounds check.  struct iommu_iova_range is an inclusive [start, last]
->    interval and ULONG_MAX is a valid upper bound (iopt_table_add_domain()
->    reserves up to ULONG_MAX), so >= wrongly rejected ranges ending at
->    ULONG_MAX.  Per Jason's review of v6.
-> 
-> Changes since v5:
-> - Patch 3: reject ranges with start or last >= ULONG_MAX with
->    -EOVERFLOW, matching the existing checks in IOMMU_IOAS_MAP/UNMAP/
->    COPY; on 32-bit kernels such ranges would be silently truncated
->    when passed to iopt_reserve_iova(), and a wrapped pair could even
->    insert an inverted node into the reserved interval tree (reported
->    by the Sashiko AI review of v5).
-> - Patch 3: drop the iommufd_ucmd_respond() call - all fields of
->    struct iommu_ioas_reserve_iovas are inputs and the handler never
->    modifies them, matching iommufd_ioas_allow_iovas() which also
->    returns directly (reported by the Sashiko AI review of v5).
-> 
-> Changes since v4 (all per Jason's review [2][3]):
-> - Patch 1: drop the single-pointer wrapper struct in dma-iommu.c and
->    pass the iova_domain directly as callback data.
-> - Patch 1: drop the typedef kdoc and trim the iterator kdoc to the
->    essential description.
-> - Patch 1: WARN_ON(!bridge) instead of a silent check; inline the
->    start/end temporaries.
-> - Patch 2: reuse struct iommu_iova_range instead of adding a new
->    per-window struct.
-> - Patch 2: rename away from PCI-specific naming: the interface is now
->    IOMMU_GET_RECOMMENDED_RESERVATIONS reporting recommended reserved
->    regions, with PCI host bridge MMIO windows as the first source.
-> - Patch 3 (new): add IOMMU_IOAS_RESERVE_IOVAS so userspace can send
->    the ranges back in to create a restriction for the allocator, as
->    requested in [3].  The NULL-owner cleanup in iopt_destroy_table()
->    is no longer conditional on CONFIG_IOMMUFD_TEST since production
->    userspace can now create such reservations.
-> 
-> Changes since v3:
-> - Helper redesigned as a callback iterator shared with dma-iommu.c
->    (v4 changes).
-> 
-> Changes since v2:
-> - Redesign from forced reservation to opt-in query (v3 changes).
-> 
-> The suggested removal of the now-redundant IOMMU_TEST_OP_ADD_RESERVED
-> selftest op (switching the selftests to IOMMU_IOAS_RESERVE_IOVAS for
-> coverage) will follow as a separate patch.
-> 
-> Guanghui Feng (3):
->    iommu: Add iommu_for_each_pci_mmio_window() iterator
->    iommufd: Add IOMMU_GET_RECOMMENDED_RESERVATIONS ioctl
->    iommufd: Add IOMMU_IOAS_RESERVE_IOVAS ioctl
-> 
->   drivers/iommu/dma-iommu.c               | 22 +++++---
->   drivers/iommu/iommu-priv.h              | 17 ++++++
->   drivers/iommu/iommu.c                   | 37 +++++++++++++
->   drivers/iommu/iommufd/device.c          | 65 ++++++++++++++++++++++
->   drivers/iommu/iommufd/io_pagetable.c    |  7 ++-
->   drivers/iommu/iommufd/ioas.c            | 51 +++++++++++++++++
->   drivers/iommu/iommufd/iommufd_private.h |  2 +
->   drivers/iommu/iommufd/main.c            |  7 +++
->   include/uapi/linux/iommufd.h            | 73 +++++++++++++++++++++++++
->   9 files changed, 271 insertions(+), 10 deletions(-)
-> 
-
+	arch/x86/platform/ce4100/falconfalls.dts
