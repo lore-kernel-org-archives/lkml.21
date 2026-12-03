@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796321813;
-	b=XXt+pltE+j/hsOMIT/XtR3YmWCmzNDYWkAs8uXOHSw7yf3Ey8BIwRmIpaTQVyWTUjGi3
-	 CQPfY82dIaNhM094a6VEtvAvjiZMkhsdptW+/6ssTC4hqURZtnykTBVyC+1TRIkni8Dvb
-	 m0JsZEIqpOTf2v+/5hQ7kDfVCTYEnqMXQ5DHk4VRH9iOnaKC3jmkHZaISCbP4gipoRGHn
-	 z1z4s6DUUTWVwn+b75YJxBuyE6PtQ3amihmgI0V4+QXDu13XfbJsvHkCOQ8/fZg7OjSCy
-	 cWzNSzJNrVBBckYV46tKrFU6Ep2OTo5YB/E1ZP2y7nHnJ52uI2hr/RXuGJrn+IBFY9A==
+	t=1796321864;
+	b=q9W5/01bVdL6bHmacvPKfEhkmZPl+3mnYoeOivq6q1/gDjF7cCWV6dbDcXr/20BDmcqg
+	 C0ERHU/rPcw7n7jajk26z6d9jMyMY3wFA5w9RMmTlVE9Dh1QnPH3nLcw9+M+AhP4cTh6P
+	 IcgYBsuAeMq8D7mXV2MtH76Mz/oqKHC22Ey4Gkplk008GiqIdAblsU6EzTMms++d8Wr2x
+	 6DQqCSVX5UsRVltbrK9wV97u/ON7F7r4ev4AmYJ1IPHEgph28HgJIrM855Ggc79umJnR3
+	 kBN5ywfPDsYTG4zHjsUeWIjcHh+PyTKvXJVPUdpdsbz5TDVmx0ndqe6+y43JYs+Z3Tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-	b=2GNKua2TA2Ue95rLFwTOLUebGsN60oeMW27j7JQlSHJRlLucAP5OOnVXswtYKgZupwo5
-	 0g4NKEwUAEIgrs5yc427s0LsVUz7nSgbNYuo24HbvA21qrSrtPHllmYb+NQowAZx/00Tk
-	 HeDaDo0PFGahnWbG4fEJRjsdOr5tPXVvJhv9GP1UUavqOh5FQH4jzQ8YEtvOYbQhMAMja
-	 jdb/T84u3/dt0ZxHHVGVlG57LZ58/UhvquVNmyO/XSG6U6W9V+/r5Y2osUq1oRzG4LMx5
-	 7YIsGgJNNkdIMZye82fCROzJs8c0fdGwsKpKNzmx5p2RQAtFxtZzVie9OT1BbxeJ1VQ==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
+	b=i368mO0LOpeg2ICvcRviGGu/wSWUgByhnh+2fMKkZIbHrzGig3zqjZZPZCKRSuhGsv0O
+	 iFFVznuTK4Y3dYaQ7jibjseI53ERz2fGuXj02AcNHDyzVNq93D8YnbLqoCNmmW5ubT9Ar
+	 dWn6Se6ldoy7xtTxuQiA8UKKAWAaJjFfOIa/Oao9VCBjm7Tt7EL98ooDu+2N1uRnyK2eD
+	 c6u54OTR8AYDh7j59FfHJUJrSgf7Iq30t9eXSU/qdFYkjdEf81s3vlDXdGQI/YvXx3xzi
+	 z9EeDEVBfEqU6ZnbzXQTmyovzmC0Pc+BlrSRzn59XOsNJ6zRKtcL45R3VNIgURjobHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mu5edYx4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UXQ3v/a6";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094AB606A682
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094AB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866EF606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 866EF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mu5edYx4
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so381735e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:16:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796321811; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXQ3v/a6
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso25323666b.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:17:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796321863; cv=none;
         d=google.com; s=arc-20260327;
-        b=s6gW0KjKuVD9v6XWC6k/jwVsMRCuLE04nud+C4zdS4ymfwvIj0M0whCDQrz+zv73JO
-         708SUFpmBcNMb7//d2DlWQOpPkLPFC0snZiPwC03dEvLJhVjcF1QaOCzluKOve2bK+Wl
-         09aO+gNmIUprI4nQEmsyrLtykl2FHhDCQa/4mpwGmYthoBsCmI1m6KkubJWdWFC+4ek9
-         7pMXfsUL2wi7jHw1Vrtw2qDC1a5TWzpM50V/9+kKvWmwikbIlDVMuEp/LOjrr+Pq714W
-         BE/3pyGAHzyRr2BbfZoS8zrOIdeBaTcj93o8SBv6PA6rRpyCMXfqgkYCdjRP0MvOuh/Z
-         nWbw==
+        b=lraG7icjwCDZ6Qr75c2xD2jhRUzZg1ZwFv8GnEebRcOup9/RNnJ4Cus52rkPSQcYjM
+         MfZykS6JBrbaRO7W3iWUUnKvT4QLj8f/6PUjJcvdiPncRySifW0y7bmJRPaet80wFeFg
+         5qGy/mHLBLmLrwax2CammDfNem3TTxzZr7qpRi2S5lI4p9jTYJcdptMouhv1ndyddlyW
+         eNMnDzWeZLJjedQXYYWabuX0baFXg0VmAfnypCGb+Ly5al/keOPBLcfpbNHQHXYThTeD
+         rnMrJ4bixZeRpoed/xAZgpcNeF6UtJklsuYtU2jPc4K2Yw1oRP1DYVrBjPQgYK8iD9hP
+         32vA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-        fh=/JuX11CgRzEjt6C7eQefp7G+6SI7ViR0coA9Cw3r8K0=;
-        b=qoUf3lAxWtPhsQXw+euvz+/HRwZCi2ypLsi8ZV4DRdWnbaQN0ZFbkUoPg9T/Su5ryR
-         kEGifX1CU5HHFOLCfMLEckdJwesTeEotDJT5Iq6tK4D9Yu2/jo/baIS0a6y7X1oe0FEc
-         3x+5JYtkADGWLou/YzqbZ6DnrbpxdUyPwWwGRbscR7fY+GFfQ3crgA/16k83SJAXWRAN
-         2glFlORiUVCb7Li/gecNxYCHtHWx+8N92n83NN4jJ+VBDqL0f39SiudmBk4Ith8IGQrg
-         uHnJOrfHLwDEs0nRd2yAPKAtZGVqSVxMvMEFgj4se0hl1Y33J3NVEDVHsFS1C81NcRBV
-         UUCQ==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
+        fh=9emsPGnH2zKb0SqjQI1KLLU1sBRaYQMmqt3aTAB73ls=;
+        b=NEEyx9gL2aDgfhhVCk3j5/EL3zGODoi5IeZoDifHupIRcjZwjIHsOk+AsDto/r36fL
+         GT5DJyO/vtm0bay6TELWtetSdxEx80qTtk8b89psTGOo8vbC86WnYWZQX7u/1iDHVFlg
+         U2NgUSV4tJ5BdgmGlRbn0wG7ly3/3YjQ98E/oTQ6DmQAf6Yjy4ReA4EijNTqMv/aIyU4
+         phKNb4vwvU41z915QLjJ31cV7I70rFW78AxImArFLxgQ0hqI2UawrsIufokTYYMUko5K
+         vgvYIPU+xae3XYzwucvyULPGWkEKHfNwcQ2+N4nRGovIG3OhBd2esB2ne2EBBlu6hi7Z
+         JmEw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796321811; x=1796926611; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-        b=Mu5edYx4qTdXxMo1wg7b9xqG1rMd+8DGb3Yg7rZod5T6cUH//pMtCM2Z0zP0I5r44h
-         Txo2CZk5Q6/gSVbQ7F/n2N/JmPuigYcaotnXmh18nR5nLz3+UIHipGeuEi6/h9a1kKHF
-         vcEaMgvdwMwGG7bo0BO2vK0LqQnNwM+gohwesvLs0ZlDZJIXDx+xlsEnFt+rb+YZY5RI
-         zn1q8x2hCQohm+cgTNgETuuMNvnyZY+iLMYfALqz+mFBeN3/mJQcTbh3h9dwwcYeQxKr
-         UylzEN6Z9qyQMhHOwjikXbOA8OQBnA3vqaQHX2Cwtio45wnB5y1OR7iyGlLLkdw6OBRC
-         vA8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321811; x=1796926611;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796321863; x=1796926663; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-        b=pq80/mc/VqKeb2ZVRBcpSjYT39FionS+G7K0Imo3m1xPRm+xHaRfixJQcolO153a8j
-         f9jtTQhd9Zc/DEylnAyOfqQusbuf4093jkTuW8XejhPLLArNW0xEB0E/4gfS62nElSrU
-         cXXTJ9DHA+ybtY2LlA/wSQbqiTKZnL9id6iZ3by8RYcZvkO2d2rFivHjmWF4mKjU3/7f
-         lzKalh3ky3u3Chfy8gDwMFv/DBc6b/bfVBj2y8wJ5P1jb5T2YpLmjS1Pv7sCm5fhl71f
-         vZs3SNpBVl6QQbUNP37fTY0Bf+LJ6FquHIeylD8NUnnPDyJpU1BxeMPAhfBPSvxYiktX
-         pJBg==
-X-Forwarded-Encrypted: i=1; AL+hErG4R+lrLch9jVTmF8MhRQ0Onpwtd25j01Y8dean8jDll9EEm4zlQJt2xt2c9xCleeK9+diSfwZdD5PlxUo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9i83qF7+8j/qsFQtVy86JUZISznr295DmLkDlJsOTTFq0C4zlV
-	6hj++6vAEEfjBmAL7Jo9QXMTYJxM90C3C52tES6a7NO/MlouqHUMSsawxqbxDCqX55TbQJSK+xJ
-	UY5CirJ74pKamZLsC/seSdtKxF7KWG0mTWeMO1l4L
-X-Gm-Gg: AZFdTZd2Q0LqSbzNw6Q9Nmnk19xtVU9QYoByiniDasVkyjR8mibziHenbVIKIi/O9EI
-	ivxOUlWKzCHVLUy/7ejPqNJ+z79wcZxjQJ0dpvKDkZ7XvUW7oZlt30yIQYv/838ElvYkBb2D5M+
-	cc/K87tfN3NzYXo4yfteSCCawJNDWwKBXsZNFHoZ67VFeQVUHSrjBr908+0EwaS6VeCf44QbZpQ
-	JtjsSChSS7I9SkpAzrp3HrXMie6ovqji8qmPKLUhUOEDYPJsZ9vjWOpCOE5JV5PDiaVDZHGjJxB
-	HjPsPsocl7wFDiKmDDbRrPK3VuM8tY+ubwJC7P65D6EkmGw1y2K9y+WQcCyP9aHqf6HQExqSnm6
-	YYplk2JfG1+vSVaDDnLg9ZlrmHcPMwkW1wxYkPFV7Nk2fKXxBA8WUOP9SqQ==
-X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id
- 5b1f17b1804b1-4bb8882445cmr815258585e9.26.1796321810875; Thu, 03 Dec 2026
- 10:16:50 -0800 (PST)
+        bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
+        b=UXQ3v/a6Bn576G29w9at+nKQgNa35UoX+opVxfaZSOQxYoV0fcyy3SNl7kCUqe4JG4
+         HIuUZg/G5bf8FlnGaLYuWYHIGT7y+ogljPaLqSgIVej4RepyXZCjUkPQCcDJvmbxxoM6
+         iYNt0kVxmHi9Yb+z5KWrzaUGdwekAf+YrD/D7Q4uVyKBxx3YLlaflJQRXglpk7a5fhAe
+         wDmQa+5LsWrvjzd8GoaQIazvEob47KsVkuB+GGlo0XyhDE0aMajDeJkjZs9LPmK8aDZQ
+         cLxV763uPP5X2p36J8GoYFhA7ellmrQenbZ8A5wtTIQgMXp2rz8Ro9CxrO3uAKmRGNH3
+         lBuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796321863; x=1796926663;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KD0bR8F05Sy5rUZpxe2eCR86JS1O0/STzVAiKDuJmJc=;
+        b=Rs0LqNgp79DDzfAFpyN5aQINw48kaWBYGBEZRLq25O3Y0sR6fGedDk3WWdj7GO/xUf
+         e6dt5mvfmsjxjQMFAQCp9vULLQIzKi+q7AMplGoDGRyc5yfXRmcleBn/WaFYqAQKdLRj
+         o1Hs3qfWodm8ZICflXyVPHL6EUxZuajSSWuzcg/0ZRWWX7NHz1El9K7gu5c3tubQ26G2
+         yjSql/2TgR9t47Wb6r3cYJbfVC2vPV7ishiz9mrvCXWJNkCczq9M6Ha76U3AVoJUhpR1
+         l6G7wBo7vvGzce+zVmCqKsqA9jGduU8x+2Ukti12TP4zo7S3cTyxO78TnOanMSWClsRp
+         fdAA==
+X-Forwarded-Encrypted: i=1; AL+hErE7LIPQTzXaxoBJwa1ON9agyjjVDAxZl3wKZF8YW1lCHOtfROZp/MyGEl46xetEz3gkgAVuRaPsc64lQ4k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JRHjRR7wl7b0KFtdZGJj0iPKqwuwcsZJuUKRWxzICReMgliki
+	DPihruqFXv3oDCLWXl7LQ9rlQeH2wv3JOaNvir5NFRVj36j3HUD8FjrlKGWGrV7gXF0Onr33/dE
+	5gGEi7zFvbhEWknvgYTXmgHRbPqzAtn4=
+X-Gm-Gg: AZFdTZfcDGRr119sU26uR8haM2Qu4wF0C3W7JRoGrkfFWL/XkZ2w5LTA4O4FO35JPox
+	rHVky8ifGoOabjs8fdH0/CU35c5lJ7aHes8/dLtT5ZWC1wKUQbOBubRI4021IXDNOf41ilwSLSQ
+	jvpP/MImIuJ6tI6Zrqb6lT9v0EzCNbEQ/7hlOuop56gARvLNohMISEZiGyx401gMepws9TvNTNY
+	y7FaIBEzLD9uRK5j4KD9CVjgbvj2xtnuwwm24CbA775gyKyFn0yCVcPTIA/5nsBnKVVZ3dYLmO4
+	LxKlmMDrz/gv6FApQN8Kspbwdv5gbk+CQKf0ysJMt4VYPAUrIhAIYDSJbA7L2lixLyah8NBNh0i
+	sWKr55ToEHuowvFltjTdQnhI2KeMLRV7BcDlcXQ==
+X-Received: by 2002:a17:907:9348:b0:c52:5c23:4840 with SMTP id
+ a640c23a62f3a-c525c23487bmr18475666b.49.1796321862483; Thu, 03 Dec 2026
+ 10:17:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,59 +103,281 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
-In-Reply-To: <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
-From: Ben Gardon <bgardon@google.com>
-Date: Thu, 3 Dec 2026 10:16:39 -0800
-X-Gm-Features: Aa3M54o1wFFzoMXia1Cp20jzW-G29nvSCaxuMgXFrqee97T8DlgFtI5IdpJJfDo
-Message-ID: <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Tejun Heo <tj@kernel.org>, 
-	JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
-	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261128095254.358131-1-william@wkennington.com>
+In-Reply-To: <20261128095254.358131-1-william@wkennington.com>
+From: Tomer Maimon <tmaimon77@gmail.com>
+Date: Thu, 3 Dec 2026 20:17:31 +0200
+X-Gm-Features: Aa3M54rLo2BUUgIUcJ9seSnotvrdG6rXyFTxxCyrBiKQGH5S_ctVLu8u3RNe8yQ
+Message-ID: <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
+Subject: Re: [PATCH v3] ARM: npcm: Add CPU hotplug callbacks for kexec support
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
+	Benjamin Fair <benjaminfair@google.com>, openbmc@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 5:24=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
+Hi William,
+
+Sorry for the late reply, and thanks for updating the patch.
+What workflow are you looking to enable with kexec on NPCM7xx? It
+would help to understand where a normal reboot isn't sufficient.
+Have you tested repeated CPU1 offline/online cycles and a kexec into a
+second kernel that successfully brings CPU1 online?
+
+Thanks,
+
+Tomer
+
+On Sat, 28 Nov 2026 at 11:52, William A. Kennington III
+<william@wkennington.com> wrote:
 >
-> On Wed, Dec 02, 2026 at 01:03 PM Ben Gardon <bgardon@google.com> wrote:
-> > - Patch 11: A systemd-oomd style BPF OOM policy example and selftest.
+> kexec_load() fails with -EINVAL on NPCM7xx because the platform does not
+> provide the CPU hotplug callbacks that machine_kexec_prepare() requires
+> on SMP systems. Add them.
 >
-> In v3 we agreed on a production ready policy that users can enable
-> without clang and kernel sources. Roman agreed in for v4:
-> https://lore.kernel.org/bpf/87zf5x1tqx.fsf@linux.dev/
-> but this v4 still doesn't have it.
-
-Ah, my apologies, I missed the commitment to the policy being ready to
-load without clang or src. If the systemd-oomd example is acceptable
-for that purpose, I will figure out how to make it easily loadable.
-
-Otherwise, the first application of the policy we have at Google is
-proactively terminating processes at a global free memory watermark,
-above the OOM threshold. We use this to prevent low priority batch
-jobs from affecting other jobs. If that would be preferable, I can
-include that instead of the systemd-oomd implementation and make it
-auto-loadable.
-
-Please let me know which you prefer and, if you prefer systemd oomd,
-any feedback on it.
-
+> The NPCM7xx cannot reset or power down a single core, so hand an offlined
+> core back to the boot ROM instead of leaving it in a WFI loop in kernel
+> text. The dying core switches to a static stack, takes the identity
+> mapping, disables caches and branch prediction, flushes L1, leaves
+> coherency, turns the MMU off and jumps to the reset vector in the ROM.
+> The ROM then parks it as it does after a real reset, overwriting SCRPAD
+> and waiting in WFE for npcm7xx_smp_boot_secondary(). The core can
+> therefore be brought back online, and it no longer executes from RAM that
+> a kexec'd kernel is free to overwrite.
 >
-> On bpf infra side we added support for struct-ops in lskel.
-> So there are no blockers to have builtin bpf_oom policy in vmlinux binary
-> that just works out of the box.
-> The user should be able to load a different one, of course. Ideally signe=
-d bpf.
+> cpu_kill() waits for the ROM to overwrite the kernel entry point left in
+> SCRPAD before reporting the core dead.
 >
-> pw-bot: cr
+> Map the GCR once in smp_prepare_cpus() since it is now also needed after
+> init.
+>
+> Signed-off-by: William A. Kennington III <william@wkennington.com>
+> ---
+> Changes in v3:
+> - Park offlined secondary cores back in the boot ROM reset vector instead of a
+>   WFI loop in kernel text so cores can be re-onlined and do not execute from
+>   RAM across kexec.
+> - Poll GCR SCRPAD in cpu_kill() until the ROM overwrites the kernel entry
+>   point, and map GCR once in smp_prepare_cpus().
+> - Drop Tomer's Reviewed-by due to the implementation rewrite.
+> - Link to v2: https://lore.kernel.org/r/20231102101009.15104-1-william@wkennington.com
+>
+> Changes in v2:
+> - Fix NPCM7xx/NPCN8xx typo in the commit message.
+>
+>  arch/arm/mach-npcm/headsmp.S |  38 ++++++++++++
+>  arch/arm/mach-npcm/platsmp.c | 109 ++++++++++++++++++++++++++++-------
+>  2 files changed, 127 insertions(+), 20 deletions(-)
+>
+> diff --git a/arch/arm/mach-npcm/headsmp.S b/arch/arm/mach-npcm/headsmp.S
+> index 84d2b6daaf0b..1718b70b7e1d 100644
+> --- a/arch/arm/mach-npcm/headsmp.S
+> +++ b/arch/arm/mach-npcm/headsmp.S
+> @@ -5,6 +5,7 @@
+>  #include <linux/linkage.h>
+>  #include <linux/init.h>
+>  #include <asm/assembler.h>
+> +#include <asm/cp15.h>
+>
+>  .arch armv7-a
+>
+> @@ -17,3 +18,40 @@ ENTRY(npcm7xx_secondary_startup)
+>
+>         b       secondary_startup
+>  ENDPROC(npcm7xx_secondary_startup)
+> +
+> +#ifdef CONFIG_HOTPLUG_CPU
+> +/*
+> + * void npcm7xx_cpu_park(unsigned long phys_reset, unsigned long rom_addr)
+> + *
+> + * Exit cache coherency and jump back to the boot ROM reset vector via
+> + * cpu_reset() in the identity mapping.  Must be called after
+> + * setup_mm_for_reboot() with IRQs and FIQs disabled, and must not access
+> + * memory or the stack once SCTLR.C is cleared.
+> + */
+> +ENTRY(npcm7xx_cpu_park)
+> +       mov     r7, r0
+> +       mov     r8, r1
+> +
+> +       mrc     p15, 0, r0, c1, c0, 0
+> +       bic     r0, r0, #(CR_I | CR_Z)
+> +       bic     r0, r0, #(CR_C | CR_A)
+> +       mcr     p15, 0, r0, c1, c0, 0
+> +       isb
+> +
+> +       bl      v7_flush_dcache_louis
+> +
+> +       mrc     p15, 0, r0, c1, c0, 1
+> +       bic     r0, r0, #(1 << 6)               @ clear ACTLR.SMP
+> +       mcr     p15, 0, r0, c1, c0, 1
+> +
+> +       mov     r0, #0
+> +       mcr     p15, 0, r0, c7, c5, 0           @ ICIALLU
+> +       mcr     p15, 0, r0, c7, c5, 6           @ BPIALL
+> +       dsb
+> +       isb
+> +
+> +       mov     r0, r8
+> +       mov     r1, #0
+> +       bx      r7
+> +ENDPROC(npcm7xx_cpu_park)
+> +#endif
+> diff --git a/arch/arm/mach-npcm/platsmp.c b/arch/arm/mach-npcm/platsmp.c
+> index 4c1fc9983746..6055d44075ac 100644
+> --- a/arch/arm/mach-npcm/platsmp.c
+> +++ b/arch/arm/mach-npcm/platsmp.c
+> @@ -7,37 +7,35 @@
+>  #include <linux/delay.h>
+>  #include <linux/smp.h>
+>  #include <linux/io.h>
+> +#include <linux/iopoll.h>
+>  #include <linux/of.h>
+>  #include <linux/of_address.h>
+>  #include <asm/cacheflush.h>
+> +#include <asm/idmap.h>
+> +#include <asm/irqflags.h>
+> +#include <asm/proc-fns.h>
+>  #include <asm/smp.h>
+>  #include <asm/smp_plat.h>
+>  #include <asm/smp_scu.h>
+>
+>  #define NPCM7XX_SCRPAD_REG 0x13c
+>
+> +/* The boot ROM is mapped at the high vectors and holds the reset vector. */
+> +#define NPCM7XX_ROM_RESET_VECTOR 0xffff0000
+> +
+>  extern void npcm7xx_secondary_startup(void);
+> +#ifdef CONFIG_HOTPLUG_CPU
+> +extern void __noreturn npcm7xx_cpu_park(unsigned long phys_reset,
+> +                                       unsigned long rom_addr);
+> +#endif
+> +
+> +static void __iomem *gcr_base;
+>
+>  static int npcm7xx_smp_boot_secondary(unsigned int cpu,
+>                                       struct task_struct *idle)
+>  {
+> -       struct device_node *gcr_np;
+> -       void __iomem *gcr_base;
+> -       int ret = 0;
+> -
+> -       gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
+> -       if (!gcr_np) {
+> -               pr_err("no gcr device node\n");
+> -               ret = -ENODEV;
+> -               goto out;
+> -       }
+> -       gcr_base = of_iomap(gcr_np, 0);
+> -       of_node_put(gcr_np);
+> -       if (!gcr_base) {
+> -               pr_err("could not iomap gcr");
+> -               ret = -ENOMEM;
+> -               goto out;
+> -       }
+> +       if (!gcr_base)
+> +               return -ENODEV;
+>
+>         /* give boot ROM kernel start address. */
+>         iowrite32(__pa_symbol(npcm7xx_secondary_startup), gcr_base +
+> @@ -45,13 +43,12 @@ static int npcm7xx_smp_boot_secondary(unsigned int cpu,
+>         /* make sure the previous write is seen by all observers. */
+>         dsb_sev();
+>
+> -       iounmap(gcr_base);
+> -out:
+> -       return ret;
+> +       return 0;
+>  }
+>
+>  static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
+>  {
+> +       struct device_node *gcr_np;
+>         struct device_node *scu_np;
+>         void __iomem *scu_base;
+>
+> @@ -70,11 +67,83 @@ static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
+>         scu_enable(scu_base);
+>
+>         iounmap(scu_base);
+> +
+> +       gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
+> +       if (!gcr_np) {
+> +               pr_err("no gcr device node\n");
+> +               return;
+> +       }
+> +       gcr_base = of_iomap(gcr_np, 0);
+> +       of_node_put(gcr_np);
+> +       if (!gcr_base)
+> +               pr_err("could not iomap gcr\n");
+> +}
+> +
+> +#ifdef CONFIG_HOTPLUG_CPU
+> +/*
+> + * The dying CPU moves to this stack before it takes the identity mapping,
+> + * because its vmapped idle stack is not guaranteed to be mapped there. One
+> + * stack is enough: CPU hotplug is serialised and npcm7xx_cpu_kill() waits
+> + * for the CPU to leave the kernel.
+> + */
+> +static u64 npcm7xx_cpu_die_stack[64];
+> +
+> +/*
+> + * The SoC cannot reset or power down a single core, so hand the core back
+> + * to the boot ROM instead. Entered through the reset vector with the MMU
+> + * and caches off, the ROM parks a secondary core the same way it does
+> + * after a real reset: it overwrites SCRPAD and waits in WFE for
+> + * npcm7xx_smp_boot_secondary(). The core no longer executes from RAM.
+> + */
+> +static void __noreturn npcm7xx_cpu_reset(void)
+> +{
+> +       unsigned long phys_reset = virt_to_idmap(cpu_reset);
+> +
+> +       setup_mm_for_reboot();
+> +       npcm7xx_cpu_park(phys_reset, NPCM7XX_ROM_RESET_VECTOR);
+> +}
+> +
+> +static void npcm7xx_cpu_die(unsigned int cpu)
+> +{
+> +       u64 *stack = npcm7xx_cpu_die_stack +
+> +                    ARRAY_SIZE(npcm7xx_cpu_die_stack);
+> +
+> +       local_fiq_disable();
+> +
+> +       asm volatile("mov\tsp, %0\n\t"
+> +                    "mov\tfp, #0\n\t"
+> +                    "bx\t%1"
+> +                    :
+> +                    : "r" (stack), "r" (npcm7xx_cpu_reset)
+> +                    : "memory");
+> +
+> +       unreachable();
+> +}
+> +
+> +static int npcm7xx_cpu_kill(unsigned int cpu)
+> +{
+> +       u32 val;
+> +
+> +       if (!gcr_base)
+> +               return 0;
+> +
+> +       /*
+> +        * The boot ROM overwrites the kernel entry point left in SCRPAD once
+> +        * the core is parked, so wait for that before declaring it dead.
+> +        */
+> +       return !readl_poll_timeout(gcr_base + NPCM7XX_SCRPAD_REG, val,
+> +                                  val != __pa_symbol(npcm7xx_secondary_startup),
+> +                                  100, 100 * USEC_PER_MSEC);
+>  }
+> +#endif
+>
+>  static struct smp_operations npcm7xx_smp_ops __initdata = {
+>         .smp_prepare_cpus = npcm7xx_smp_prepare_cpus,
+>         .smp_boot_secondary = npcm7xx_smp_boot_secondary,
+> +#ifdef CONFIG_HOTPLUG_CPU
+> +       .cpu_die = npcm7xx_cpu_die,
+> +       .cpu_kill = npcm7xx_cpu_kill,
+> +#endif
+>  };
+>
+>  CPU_METHOD_OF_DECLARE(npcm7xx_smp, "nuvoton,npcm750-smp", &npcm7xx_smp_ops);
