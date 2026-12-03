@@ -1,43 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285732;
-	b=NQDq2QlFeigtLN8wu0TQ0LaXGShzTDK7aPBc+iKfx/mJEcNX0MOu6kr8cEoYCRRFhLXC
-	 ga6w6J4kxXmRt5d30JnR7X0ASELcwiRBpv1W8cxD/yfVZAKGKlIwmWRbRBvZ/TJGiC+O3
-	 zctlIlmRqbwQoQ7aBWXlALUrtNAuPqKpyRTyl9Hg6bGh8BFPrEgT9HLjk5h1LWkICP3pP
-	 N74yGuq4O0l8DXKgb6uwq3Zg48NcQXKkGUg7/DfItMyHciwqdE6xVyRhrrjOt7YDLOAf5
-	 6xakh5iBTaUXultYXcyTPD/MvIznMK6OU96loW+eV/LEGjKJZlPNJxCLic97tUI56ZQ==
+	t=1796285733;
+	b=CPP8VtF4d20DrzEMdLJTSSVJtp97Iy8Kz0ayeQ5rW41y6fw917t1LuZ4VSgJElQKqPjE
+	 8vJClMf1CCRFOASJd0Tido3HLLMYWhRD+9ctgpDDCLlqqFpfXBRDvsAQ8bWhp/YHMXGfg
+	 Co/DEA8MulSHL180YP/Yk7OqEIqRUFHCj6lJ0q7Fh84f8BpDsRbmlOuhAE7OMczQZ+KZ7
+	 bHdPP+J3LaAu7qitMxTGy0cKhh1AoXM/sh0Hq8BfgDPxEAhfC6fp/RGUK/grWaOo9tfej
+	 cadzuxSH6gJ5SqNbAkqvd3B7ThtOARkRKYYzH+vNOmjn+6iUkzWLwx1HfcHlblmE0vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285733;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 DKIM-Signature;
-	bh=7R4oFol0IPh1mUVz9TztQnhDg8jRthRfFiDriwHg8RA=;
-	b=agH/sUtzkfwPGUtqzxDyjyKA37KXv2aqpOF+gRgGuGcPk2ThMx5PI4Rw8ZM/J5gIPk7u
-	 3QrgSBadDas8FOZk+bkGIlkvfmiT7QFcatb40colAAXLSqEPzfPntoOiv68yOxKrKMUVj
-	 SoNWCc5VEFBB33b+jdwjDbr9xN9hK9+80iFfDc6vchY0N8SdADTOsCxCZLHW2rfrYmbZI
-	 +VJ4QxTnQhdqIta11Om5EBJh7iBb3O34lzk7vZR7CeCmRGU7TgNPX33YPOeF3SeFba5iM
-	 FmbExCCL6JExfckp1Xl+1GqgKujXlTEvQu6pcAeNt2kXHwzXAqCtfklXs/XUsycOhdg==
+	bh=gCXIf471ReC/G1CbkfdFqOxJwYv14FIVtIDPOYwRSCQ=;
+	b=UwpH6P6o6bmNv35fhjINOrNLHHdsMFb7XZWv5diY/ExkXoGTqPDWBhOhJMcV1+abltdT
+	 ILU+sCyrRWsNy4/RrP/TEsmxxqQaTlkrxcwgUJJGYmnNhE8HY4elroVD0svRxadsVKVzN
+	 XANwNLkaTujKwZwf/LBiuP0Z2pidzYoF6iCT8RESt+zDzoqLwwh5l6hnLpWeVscK208Qw
+	 eUZMHidVU3VGRroWZ/Fq9vKP6sOuXaMMTX25cgddP4C6ZT0J2dq4IQVFOiFlUmOJDdqA+
+	 6Mfg4GhBO8XfLD5lgjGXeT0AKJng8czVbx62sg3iiU1jN2GtcvjBJVmvqSsvwdMSqRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=poczta.fm;
 	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ZmkBXmzB;
-	arc=none smtp.remote-ip=217.74.67.75
-Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=TcDKQBgK;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370CA606A33F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:15:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370CA606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E176606A334
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:15:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E176606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ZmkBXmzB
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=TcDKQBgK
 Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
 	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Thu,  3 Dec 2026 09:15:23 +0100 (CET)
+	Thu,  3 Dec 2026 09:15:24 +0100 (CET)
 From: Slawomir Stepien <sst@poczta.fm>
 To: gregkh@linuxfoundation.org,
 	bigeasy@linutronix.de,
@@ -45,9 +45,9 @@ To: gregkh@linuxfoundation.org,
 Cc: Slawomir Stepien <sst@poczta.fm>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] usb: gadget: f_tcm: drop dependent-module support
-Date: Thu,  3 Dec 2026 09:15:04 +0100
-Message-ID: <20261203081505.1336691-3-sst@poczta.fm>
+Subject: [PATCH 3/3] usb: gadget: f_tcm: call attach/detach directly instead of through callbacks
+Date: Thu,  3 Dec 2026 09:15:05 +0100
+Message-ID: <20261203081505.1336691-4-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203081505.1336691-1-sst@poczta.fm>
 References: <20261203081505.1336691-1-sst@poczta.fm>
@@ -62,130 +62,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1796285724; bh=7R4oFol0IPh1mUVz9TztQnhDg8jRthRfFiDriwHg8RA=;
+	t=1796285725; bh=gCXIf471ReC/G1CbkfdFqOxJwYv14FIVtIDPOYwRSCQ=;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=ZmkBXmzBEDLAZGHKaAOrY5khot61cCVmtagUFb89pHFrmtZUTfNlO2wU/dTgUZgwx
-	 QUXjRD1wiZ2bVGbH6gMn3rNSNzy8S+EgZJ0NTgwbyVPLjtNtQlWKpuQ6f8GRXJKBeW
-	 dkWgQ50lmF6ZGHS/IGbzK5KhXiV9V7ai6LMVzBgo=
+	b=TcDKQBgK/E5V7q/jLKgv/6yLM3b/g5wluF7WMjvYtnGyFkG5Tmw06/KL0z3rAlJib
+	 b++tixgyXf6LK1dJIOpjI9yRqIUbZfZXAQ12wOUZIY6w482fknXxV23HLauhIvc6Oh
+	 UQjtOVuOCOfDZCDcwTBELrDM6ATy7uz98CtYO7wc=
 
-The dependent module was only used by the legacy g_target driver, which
-had no configfs item that a TPG could depend on. Instead, f_tcm pinned
-the g_target module with try_module_get() while a TPG existed, so the
-function instance and the attach/detach callbacks it provided could not
-go away underneath the TPG.
+struct f_tcm_opts carried tcm_register_callback and
+tcm_unregister_callback so that the legacy g_target driver could
+register and unregister its own composite driver when a TPG was
+enabled or disabled. As u_tcm.h noted, they were meant to go away
+together with that driver.
 
-With g_target gone, every function instance is a configfs item, and the
-TPG keeps it alive with configfs_depend_item_unlocked(). Remove
-has_dep, dependent and the try_module_get()/module_put() calls.
-
-usbg_drop_tpg() took dep_lock only to read has_dep, as
-configfs_undepend_item_unlocked() just takes configfs_dirent_lock, so
-drop dep_lock there. Update the kerneldoc of dep_lock and ready, which
-still described the dependent module.
+Only the configfs implementations are left, so fold them into
+usbg_attach() and usbg_detach() and remove the pointers. Attaching
+cannot fail any more, so make usbg_attach() return void.
 
 Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 ---
- drivers/usb/gadget/function/f_tcm.c | 40 +++++++++--------------------
- drivers/usb/gadget/function/u_tcm.h | 10 ++------
- 2 files changed, 14 insertions(+), 36 deletions(-)
+ drivers/usb/gadget/function/f_tcm.c | 41 ++++++-----------------------
+ drivers/usb/gadget/function/u_tcm.h | 10 -------
+ 2 files changed, 8 insertions(+), 43 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 469939a3329c..8f405f0a5cbd 100644
+index 8f405f0a5cbd..bcd9a60589c5 100644
 --- a/drivers/usb/gadget/function/f_tcm.c
 +++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -1678,23 +1678,16 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- 	if (!READ_ONCE(opts->ready))
- 		goto unlock_inst;
+@@ -1806,20 +1806,17 @@ static struct configfs_attribute *usbg_wwn_attrs[] = {
+ 	NULL,
+ };
  
--	if (opts->has_dep) {
--		if (!try_module_get(opts->dependent))
--			goto unlock_inst;
--	} else {
--		/*
--		 * configfs_depend_item_unlocked() may acquire the configfs
--		 * root inode lock when the target belongs to a different
--		 * subsystem. Calling it under dep_lock would create a
--		 * circular dependency:
--		 *   dep_lock -> configfs inode lock -> su_mutex -> dep_lock
--		 */
--		ret = configfs_depend_item_unlocked(
--			wwn->wwn_group.cg_subsys,
--			&opts->func_inst.group.cg_item);
--		if (ret)
--			goto unlock_inst;
--	}
-+	/*
-+	 * configfs_depend_item_unlocked() may acquire the configfs root inode
-+	 * lock when the target belongs to a different subsystem. Calling it
-+	 * under dep_lock would create a circular dependency:
-+	 *   dep_lock -> configfs inode lock -> su_mutex -> dep_lock
-+	 */
-+	ret = configfs_depend_item_unlocked(wwn->wwn_group.cg_subsys,
-+					    &opts->func_inst.group.cg_item);
-+	if (ret)
-+		goto unlock_inst;
+-static int usbg_attach(struct usbg_tpg *);
++static void usbg_attach(struct usbg_tpg *);
+ static void usbg_detach(struct usbg_tpg *);
  
- 	tpg = kzalloc_obj(struct usbg_tpg);
- 	ret = -ENOMEM;
-@@ -1729,10 +1722,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- free_tpg:
- 	kfree(tpg);
- unref_dep:
--	if (opts->has_dep)
--		module_put(opts->dependent);
--	else
--		configfs_undepend_item_unlocked(&opts->func_inst.group.cg_item);
-+	configfs_undepend_item_unlocked(&opts->func_inst.group.cg_item);
- unlock_inst:
- 	mutex_unlock(&tpg_instances_lock);
+ static int usbg_enable_tpg(struct se_portal_group *se_tpg, bool enable)
+ {
+ 	struct usbg_tpg  *tpg = container_of(se_tpg, struct usbg_tpg, se_tpg);
+-	int ret = 0;
  
-@@ -1765,13 +1755,7 @@ static void usbg_drop_tpg(struct se_portal_group *se_tpg)
- 		opts = container_of(tpg_instances[i].func_inst,
- 			struct f_tcm_opts, func_inst);
- 		opts->tpg = NULL;
--		mutex_lock(&opts->dep_lock);
--		if (opts->has_dep)
--			module_put(opts->dependent);
--		else
--			configfs_undepend_item_unlocked(
--				&opts->func_inst.group.cg_item);
--		mutex_unlock(&opts->dep_lock);
-+		configfs_undepend_item_unlocked(&opts->func_inst.group.cg_item);
- 	}
- 	mutex_unlock(&tpg_instances_lock);
+ 	if (enable)
+-		ret = usbg_attach(tpg);
++		usbg_attach(tpg);
+ 	else
+ 		usbg_detach(tpg);
+-	if (ret)
+-		return ret;
  
+ 	tpg->gadget_connect = enable;
+ 
+@@ -2616,20 +2613,20 @@ static void tcm_free_inst(struct usb_function_instance *f)
+ 	kfree(opts);
+ }
+ 
+-static int tcm_register_callback(struct usb_function_instance *f)
++static void usbg_attach(struct usbg_tpg *tpg)
+ {
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
++	struct f_tcm_opts *opts = container_of(tpg->fi, struct f_tcm_opts,
++					       func_inst);
+ 
+ 	mutex_lock(&opts->dep_lock);
+ 	opts->can_attach = true;
+ 	mutex_unlock(&opts->dep_lock);
+-
+-	return 0;
+ }
+ 
+-static void tcm_unregister_callback(struct usb_function_instance *f)
++static void usbg_detach(struct usbg_tpg *tpg)
+ {
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
++	struct f_tcm_opts *opts = container_of(tpg->fi, struct f_tcm_opts,
++					       func_inst);
+ 
+ 	mutex_lock(&opts->dep_lock);
+ 	opts->can_attach = false;
+@@ -2639,26 +2636,6 @@ static void tcm_unregister_callback(struct usb_function_instance *f)
+ 	unregister_gadget_item(opts->func_inst.group.cg_item.ci_parent->ci_parent);
+ }
+ 
+-static int usbg_attach(struct usbg_tpg *tpg)
+-{
+-	struct usb_function_instance *f = tpg->fi;
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
+-
+-	if (opts->tcm_register_callback)
+-		return opts->tcm_register_callback(f);
+-
+-	return 0;
+-}
+-
+-static void usbg_detach(struct usbg_tpg *tpg)
+-{
+-	struct usb_function_instance *f = tpg->fi;
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
+-
+-	if (opts->tcm_unregister_callback)
+-		opts->tcm_unregister_callback(f);
+-}
+-
+ static int tcm_set_name(struct usb_function_instance *f, const char *name)
+ {
+ 	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
+@@ -2696,8 +2673,6 @@ static struct usb_function_instance *tcm_alloc_inst(void)
+ 	mutex_init(&opts->dep_lock);
+ 	opts->func_inst.set_inst_name = tcm_set_name;
+ 	opts->func_inst.free_func_inst = tcm_free_inst;
+-	opts->tcm_register_callback = tcm_register_callback;
+-	opts->tcm_unregister_callback = tcm_unregister_callback;
+ 
+ 	config_group_init_type_name(&opts->func_inst.group, "",
+ 			&tcm_func_type);
 diff --git a/drivers/usb/gadget/function/u_tcm.h b/drivers/usb/gadget/function/u_tcm.h
-index 68ce03d3fb6f..93d3deb9a408 100644
+index 93d3deb9a408..c882acba8d3d 100644
 --- a/drivers/usb/gadget/function/u_tcm.h
 +++ b/drivers/usb/gadget/function/u_tcm.h
-@@ -18,13 +18,9 @@
- struct usbg_tpg;
- 
- /**
-- * @dependent: optional dependent module. Meant for legacy gadget.
-- * If non-null its refcount will be increased when a tpg is created and
-- * decreased when tpg is dropped.
-- * @dep_lock: lock for dependent module operations.
-- * @ready: true if the dependent module information is set.
-+ * @dep_lock: protects @can_attach.
-+ * @ready: true once the function instance has been given a name.
-  * @can_attach: true a function can be bound to gadget
-- * @has_dep: true if there is a dependent module
-  * @tpg: target portal group associated with this function instance. Set
-  * when the TPG is created, before it can be enabled, and cleared after it
-  * has been detached, so it never changes while the function is bound.
-@@ -33,11 +29,9 @@ struct usbg_tpg;
- struct f_tcm_opts {
- 	struct usb_function_instance	func_inst;
- 	struct usbg_tpg			*tpg;
--	struct module			*dependent;
+@@ -32,16 +32,6 @@ struct f_tcm_opts {
  	struct mutex			dep_lock;
  	bool				ready;
  	bool				can_attach;
--	bool				has_dep;
+-
+-	/*
+-	 * Callbacks to be removed when legacy tcm gadget disappears.
+-	 *
+-	 * If you use the new function registration interface
+-	 * programmatically, you MUST set these callbacks to
+-	 * something sensible (e.g. probe/remove the composite).
+-	 */
+-	int (*tcm_register_callback)(struct usb_function_instance *);
+-	void (*tcm_unregister_callback)(struct usb_function_instance *);
+ };
  
- 	/*
- 	 * Callbacks to be removed when legacy tcm gadget disappears.
+ #endif /* U_TCM_H */
 -- 
 2.56.1
 
