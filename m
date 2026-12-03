@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319551;
-	b=sV4+TEqTJZq/QDkCpdkPjS9cNrhtLcl8pO+9k+Q+2WjB3/gyhZYZmbo5S9Pi8Teq4sAv
-	 wqD9BHSwezPiAOvjs3wkXMTtKQv5KWleP4TIV7P11JAwQxegbC7yHcv5eH7CQrSBj6aQQ
-	 8B6sguGWvy1P7DY66uOsiWjFBOmmy8XukzgVa3EEMhw0kvPUK3ZR3MpdcPQHSdH+UGH1J
-	 Z8G8zr5w1IWkHwo3do7PcxviWdjyhYwvP0kKWMonLKosdD0gnKphpacrEH2F5ml8ecwL1
-	 yaltyOfeJUnmCm51S3AmsLFRGj/CnLXzEx/1+audmVImF74e3yDC2uet55l2tBztaiA==
+	t=1796319565;
+	b=LZBpOowsA7q6pmuqHuhfVIhknb8gNBovoUOqqzSLtQGFOlYbVWjXRwyeh3JZqlSD/SI3
+	 DlJdTMdXlQcYU/YUX20CrJoW80jwToXS1Abf6xKkN3IczOz9K5rAen7bDSoxNO4/bIJUz
+	 cKfSmm1AUR+4b618CdO4fj+EDdbLCAEY9k4tIp5TgYdGKJEXVfghHtoolpW55IpfQy+/j
+	 LyDGRovo8OSIy+TgZyS2L1e2a+ZYxdPVHas2UEe67bx9tIblMuyLfsZcy5BotJWDJ3i+X
+	 KOxspqfNqc7wtIEd/NpD6OA8BVt9DEp6n1oO0KNPq5m4uxaAJq1Fi0yAUL+UBrNNykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319551;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/33f2Rl5k1qrNqmq0Tb+jopzMIQSy9NV1hSeHIKFdDc=;
-	b=kp6QAb2qMtb+0Wkq3jB6YL4dDXVxgt2v+lebc4FPm4jhXzH66YAzOslRU1QT1cfd16b9
-	 ovUcVkBJJMKlXOSxPfYr91ErXWGKL1/HtWrw2byn5iezU+kcoZU8gNavKvKZ7z00yXOnd
-	 1zmWcoFng8l+WFX68fWD20QOw+HMzetyNYCZA2qeMhLAbviaiuaR6W5VL3I2ESJvR6ZdC
-	 gvFvrLdkLoPy2zVt1etQZDvmHtlZ0uqQfp64Kk0FujfTd0zAkMqhKTBgFET43b63Fcqz/
-	 trXP3J5itBwMDlAiYpCzgs9eLCyxwS8ECrIahm7r5Ni1c5Csv/V9rNRIdaHbE4fRm4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319565;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8DmVDO18Bz+1u6sYNTTXTi5nWbtePqmvGw44gWrEmyo=;
+	b=zJoMCJ3e8LPWB1tjU7HWB0OPkpqlRew6skZ7baTj3Ldw7VJgdMFKWJsIez54CfL00ajH
+	 avldPNk5hVRMgFobtjl+a/ueUs5s3ruSQL6AvkyoZbu9NDRCFXy0YiywH3vwLg7RecQqB
+	 e5y4h+uO/kxQbaA53D8+jteG+RxO7hkgB1ybMqxGJkaOn2fle0zQ8ZIsfm1inLtUsVPy3
+	 1g5sQm8AEVIZXQOLHyuzSLxJ8teG7hAw76dKR0ReGg4OwZbXZAjGxSnH15B2g+Mg/AXRK
+	 kyHUCR7XJEj0oV3No8rS1/zyDEKInujttFavWAh8cl4ARqsaDbEK0dMaiM6A4j7/kCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bYJuUrUn;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 995DC606A32C;
-	Thu,  3 Dec 2026 17:39:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 995DC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EICCBDeP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F96606A322;
+	Thu,  3 Dec 2026 17:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bYJuUrUn
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 28BAF1477;
-	Thu,  3 Dec 2026 09:39:07 -0800 (PST)
-Received: from [10.57.93.206] (unknown [10.57.93.206])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 520F23F7D8;
-	Thu,  3 Dec 2026 09:39:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796319549; bh=TESBB4vt1NiCTOaONaw1wnvDg5MI8qPEUsPgIG6qubQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=bYJuUrUnTCDROtMyMmqKrrmPt8FOquGcUr0AxLnyT3iCP5OfYMk/Rjng0fT9ANr9V
-	 6QcfGwpZeZEmFaIDpfuC/JvD3iS+lZHsjWmNA1nCK7DFsxG9xVl/1K4zPoG8WhKoBb
-	 WnKyYuPz1chM24ebzC0iQ7yk6FI8caMww8nOWQhg=
-Message-ID: <41001cf2-6304-45ff-977f-ac1b66ecf559@arm.com>
-Date: Thu, 3 Dec 2026 17:38:58 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EICCBDeP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01CFC1F000C1;
+	Thu,  3 Dec 2026 17:39:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319565;
+	bh=8DmVDO18Bz+1u6sYNTTXTi5nWbtePqmvGw44gWrEmyo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EICCBDeP2UnbVo++VSSV4vB/eQXvRZ8GPj/yb8tstIsL2gx0lwMQ8qVOgKOyB+UKw
+	 LIXyp1PDnROKV7XXPITqBrVxCtaSSjST3/CFMWih+zi0EGGvXMOUiRSEXStd/jZQV6
+	 uQ1Ylxn1Caac1JQ9CUBxLDiiSaXFGKrb3/5STddekFcjxwPyWIQB061iLpFvilV2W4
+	 H17Itly9/FLZqXmut3mLOayu/c5Ptmd+haOkikScgl275Ou2wCpH07F37pae+7cRZM
+	 1S2M3a8v+LqULXp15FOc9RWvAdO8s4U9WXkwi4D+rPtdootuaUSSi/DCEW/N2ngiFq
+	 ly6jQJ0CKqayQ==
+Message-ID: <sashiko-outbox-248271@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 28/39] sched/deadline: Cancel the replenishment
+ timer with the parameters
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <a964d363f461144804e77eacf4f137ef295041fc.1796296313.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <a964d363f461144804e77eacf4f137ef295041fc.1796296313.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 17:39:24 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,152 +60,176 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dma-debug: skip irrelevant buckets for partial syncs
-To: Juanlu Herrero <juanlu@fastmail.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev
-References: <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
- <20261110-zcrx-dma-debug-registration-v1-2-48743ea61631@fastmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261110-zcrx-dma-debug-registration-v1-2-48743ea61631@fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 2026-11-10 9:36 pm, Juanlu Herrero wrote:
-> Partial syncs may start after a mapping's first hash bucket. Finding the
-> mapping then requires locking earlier buckets.
-> 
-> Keep a conservative size bound per bucket and skip those that cannot
-> span the sync range. Raise the bound on insertion and reset it when the
-> bucket empties. Stale larger bounds only add searches, so removal needs
-> no list rescan to update the bound.
-> 
-> This relies on ordered map publication before sync and unmapping after
-> sync. The bucket lock carries earlier bound updates through later
-> insertions even when the bound is unchanged.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] sched/deadline: double dl_release_params() wipes constrained
+  task deadline
+- [Medium] sched/deadline: switched_from_dl() zeroes preserved
+  constrained deadline
+- [Medium] sched/deadline: dl_task_timer() leaves phantom deadline on
+  departed task
+- [Medium] sched/deadline: dl_task_timer() misses stale callback check
+  when boosted
+--
 
-Doesn't this then run the risk of then mis-reporting a sync/unmap with a 
-larger-than-mapped size? The whole point of dma-debug is to catch bad 
-API usage, so obviously it cannot rely on callers being correct. It is 
-an explicit choice for developers who want to check correctness and 
-accept the massive performance impact of doing so, so any reduction of 
-robustness/coverage for the sake of making the inherently slow thing a 
-little less slow seems like a wrong move, and rather missing the point.
+commit 3ee57a6bbb822d45131cce62988fa9cdd9ab1948
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Thanks,
-Robin.
-  > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> ---
->   kernel/dma/debug.c | 49 +++++++++++++++++++++++++++++++++++++++----------
->   1 file changed, 39 insertions(+), 10 deletions(-)
-> 
-> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-> index 4cb5f86a7228a..8dad45d0a4360 100644
-> --- a/kernel/dma/debug.c
-> +++ b/kernel/dma/debug.c
-> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
->   struct hash_bucket {
->   	struct list_head list;
->   	spinlock_t lock;
-> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
-> +	unsigned long max_entry_size;
->   };
->   
->   /* Hash list to save the allocated dma addresses */
-> @@ -354,27 +356,49 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
->   						   struct dma_debug_entry *ref,
->   						   unsigned long *flags)
->   {
-> -
->   	struct dma_debug_entry *entry, index = *ref;
-> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
->   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
->   
-> -	for (int i = 0; i < limit; i++) {
-> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
-> +	if (entry)
-> +		return entry;
-> +	put_hash_bucket(*bucket, *flags);
-> +
-> +	for (int i = 1; i < limit; i++) {
-> +		unsigned long max_entry_size;
-> +
-> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> +		*bucket = &dma_entry_hash[hash_fn(&index)];
-> +		/*
-> +		 * Writers serialize updates with the bucket lock. For any entry
-> +		 * that can validly match this sync, publishing the mapping is
-> +		 * ordered before the sync, including a cross-CPU handoff, and
-> +		 * unmapping is ordered after it. The bound only grows while the
-> +		 * bucket is nonempty, so it cannot become smaller than a live
-> +		 * entry. Removing an unrelated mapping may leave a larger bound,
-> +		 * which only causes an unnecessary search.
-> +		 */
-> +		max_entry_size = READ_ONCE((*bucket)->max_entry_size);
-> +		/* The mapping must span the distance back to this bucket. */
-> +		if (max_entry_size < ref->size ||
-> +		    max_entry_size - ref->size < min_offset)
-> +			goto next;
-> +
-> +		*bucket = get_hash_bucket(&index, flags);
->   		entry = __hash_bucket_find(*bucket, ref, containing_match);
->   
->   		if (entry)
->   			return entry;
->   
-> -		/*
-> -		 * Nothing found, go back a hash bucket
-> -		 */
->   		put_hash_bucket(*bucket, *flags);
-> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> -		*bucket = get_hash_bucket(&index, flags);
-> +next:
-> +		min_offset += 1ULL << HASH_FN_SHIFT;
->   	}
->   
-> +	*bucket = get_hash_bucket(ref, flags);
->   	return NULL;
->   }
-> -
->   /*
->    * Add an entry to a hash bucket
->    */
-> @@ -382,14 +406,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
->   			    struct dma_debug_entry *entry)
->   {
->   	list_add_tail(&entry->list, &bucket->list);
-> +	if (entry->size > bucket->max_entry_size)
-> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
->   }
->   
->   /*
->    * Remove entry from a hash bucket list
->    */
-> -static void hash_bucket_del(struct dma_debug_entry *entry)
-> +static void hash_bucket_del(struct hash_bucket *bucket,
-> +			    struct dma_debug_entry *entry)
->   {
->   	list_del(&entry->list);
-> +	if (list_empty(&bucket->list))
-> +		WRITE_ONCE(bucket->max_entry_size, 0);
->   }
->   
->   /*
-> @@ -1100,7 +1129,7 @@ static void check_unmap(struct dma_debug_entry *ref)
->   	}
->   #undef DMA_ATTR_UNMAP_VALID
->   
-> -	hash_bucket_del(entry);
-> +	hash_bucket_del(bucket, entry);
->   	put_hash_bucket(bucket, flags);
->   
->   	/*
-> 
+sched/deadline: Cancel the replenishment timer with the parameters
 
+This commit cancels the replenishment timer alongside parameter release
+in task_non_contending() and inactive_task_timer() so a task re-entering
+SCHED_DEADLINE does not inherit a stale timer from its previous
+reservation.
+
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 081c5812a063b..82066b2402a95 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -781,6 +781,7 @@ static void task_non_contending(struct sched_dl_entit=
+y *dl_se, bool dl_task)
+>  				if (dl_task && READ_ONCE(p->__state) =3D=3D TASK_DEAD)
+>  					sub_rq_bw(dl_se, &rq->dl);
+>  				dl_task_release_bw(p);
+> +				cancel_replenish_timer(dl_se);
+>  				dl_release_params(dl_se);
+>  			}
+>  		}
+
+[Severity: Medium]
+Can switched_from_dl() wipe the deadline that dl_release_params() just
+preserved for a constrained-deadline task?
+
+When a queued constrained-deadline task (such as one that called
+sched_yield()) leaves SCHED_DEADLINE past its 0-lag time,
+switched_from_dl() calls task_non_contending(&p->dl, false).  That
+cancels the replenishment timer and calls dl_release_params(), which
+clears p->dl.dl_runtime to 0 while keeping p->dl.deadline.  On return,
+switched_from_dl() then executes the boosted-task cleanup:
+
+kernel/sched/deadline.c:switched_from_dl() {
+	...
+	if (task_on_rq_queued(p) && p->dl.dl_runtime)
+		task_non_contending(&p->dl, false);
+	...
+	if (!p->dl.dl_runtime) {
+		p->dl.deadline =3D 0;
+		p->dl.runtime =3D 0;
+	}
+}
+
+With dl_throttled cleared, the replenishment timer cancelled, and
+deadline zeroed, re-entering SCHED_DEADLINE before the next period
+bypasses dl_check_constrained_dl() and grants a fresh period, exceeding
+the task's admitted bandwidth.  Checking !p->dl.dl_runtime before
+calling task_non_contending() (or using else if) would preserve the
+deadline.
+
+> @@ -2630,6 +2631,7 @@ static enum hrtimer_restart inactive_task_timer(str=
+uct hrtimer *timer)
+>  		}
+> =20
+>  		dl_task_release_bw(p);
+> +		cancel_replenish_timer(dl_se);
+>  		dl_release_params(dl_se);
+> =20
+>  		goto unlock;
+
+[Severity: Medium]
+Can a racing inactive_task_timer() call dl_release_params() a second
+time and wipe a constrained task's preserved deadline?
+
+dl_release_params() is not idempotent: the first call clears dl_deadline
+and dl_period to 0 while keeping dl_se->deadline, so a second call sees
+dl_is_implicit(dl_se) as true (0 =3D=3D 0) and overwrites deadline with 0.
+This can happen when inactive_task_timer() is waiting on task_rq_lock()
+as the task wakes and leaves SCHED_DEADLINE:
+
+CPU0                              CPU1
+----                              ----
+                                  __run_hrtimer(inactive_timer)
+                                  inactive_task_timer()
+                                    task_rq_lock(p)  [waits]
+task_contending()
+  dl_non_contending =3D 0
+  cancel_inactive_timer() =3D=3D -1
+switched_from_dl()
+  task_non_contending(..., false)
+    hrtimer_active() =3D=3D true
+    dl_task_release_bw(p)
+    cancel_replenish_timer(dl_se)
+    dl_release_params(dl_se)
+      dl_deadline =3D dl_period =3D 0
+rq_unlock()
+                                    [acquires rq lock]
+                                    !dl_task(p) is true
+                                    dl_release_params(dl_se)
+                                      deadline =3D 0  <-- wipes deadline
+
+Clearing the preserved deadline lets the task bypass
+dl_check_constrained_dl() if it re-enters SCHED_DEADLINE before its next
+period, exceeding its admitted bandwidth.  In addition, when
+zerolag_time >=3D 0 while inactive_task_timer() is running,
+task_non_contending() releases bandwidth and cancels dl_timer before the
+new 0-lag time.  Guarding dl_release_params() with an early return when
+!dl_se->dl_runtime would prevent the second call from wiping deadline.
+
+[Severity: Medium]
+What happens if dl_task_timer() fires before inactive_task_timer() on a
+departed constrained-deadline task?
+
+Suppose a constrained-deadline task overruns its runtime (runtime < 0)
+in period [0, P] and leaves SCHED_DEADLINE before P.  Its 0-lag time
+falls after P, so dl_task_timer() fires first at P; seeing !dl_task(p)
+and dl_throttled, it calls replenish_dl_entity(dl_se) and advances
+dl_se->deadline to P + dl_deadline.  When inactive_task_timer() later
+runs at the 0-lag time, cancel_replenish_timer() is a no-op and
+dl_release_params() clears runtime to 0 while keeping that advanced
+deadline.
+
+If the task re-enters SCHED_DEADLINE during (0-lag, 2*P) without ever
+having run in [P, 2*P], it is given zero runtime and throttled for an
+extra period until 2*P.
+
+[Severity: Medium]
+Does cancel_replenish_timer() handle a dl_task_timer() callback that is
+already running on another CPU?
+
+cancel_replenish_timer() calls hrtimer_try_to_cancel(), which returns -1
+if dl_task_timer() is already executing and waiting on task_rq_lock(p).
+Because __run_hrtimer() already cleared is_queued, a subsequent
+start_dl_timer() for a new reservation R2 re-arms dl_timer while the
+stale callback is still pending:
+
+CPU0                              CPU1
+----                              ----
+__run_hrtimer(dl_timer)
+  timer->is_queued =3D false
+dl_task_timer()
+  task_rq_lock(p)  [waits]
+                                  inactive_task_timer()
+                                    cancel_replenish_timer() =3D=3D -1
+                                    dl_release_params(dl_se)
+                                    rq_unlock()
+                                  p re-enters SCHED_DEADLINE (R2)
+                                  throttles while blocking ->
+                                    start_dl_timer() [queues for T2]
+                                  PI-boosted while asleep
+  [acquires rq lock]
+  !task_on_rq_queued(p) is true
+  replenish_dl_entity(dl_se)  <-- premature replenish
+
+If the PI donor then deboosts the task before T2 and the task wakes up,
+it runs with unearned runtime while the newer dl_timer remains queued,
+violating CBS bandwidth guarantees.  A later patch in this series,
+commit "sched/deadline: Keep the debt of a task across a change of
+parameters", guards the non-boosted case with a dl_next_period(dl_se)
+check, but skips it when is_dl_boosted(dl_se) is true, leaving this
+sleeping PI-boosted case exposed.  Checking hrtimer_is_queued(timer)
+under task_rq_lock(p) in dl_task_timer() would reject any stale callback
+once dl_timer has been re-armed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
+t.mathieu.desnoyers@efficios.com?part=3D28
