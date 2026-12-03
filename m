@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796321348;
-	b=wMMUGZdzvTQ9pmKGg8lY7j1/yLcRvGs8zLzhJ6qHZ0mwqNovHA0P39MOg9goYdbtsn4l
-	 t2qVkASwK5ebjIkGz/XxSoFdDJDMdgMTl0qMuuFiNgqFGGkcyRSHWhRYBSuvxywkrXJ8+
-	 9X8NP+UjyySu3BlLQJ/9ablK9qb6F7gfyQ5APlj63+idhZY1gnxeQvdB7kq+d9HjkBcb2
-	 +3lNg2t36r2zFFLGVTXVtgw9HcsvpOlNlxfct8LTuQTl3DmEJtkg3vjPQhu3qblmTh/ed
-	 DBsmk0yoSM/+bWSIsx79f0f8H9IrXcBmnxWpv3xM5w869uzxARp9Zf28d8vvCzit0Wg==
+	t=1796321417;
+	b=GQvUfP/q/zO6FxK9sQpweaNg4OhLkxirv0PD8Bbxh5XT8jPVDIk68zLwfdpGP5Qrz2Hs
+	 AKFtkoaC2x035PE9tfjMHsQe6KFS/sIYl3JJry0MsVAv99wOFzAihOwu5lkgtJIID2/Jg
+	 jMgAY4prIth9Llnuv41N5O+f3Gt78cB/XK3x0daBl8UlgWuKVAhAbpDOkzcx81+i/dyFp
+	 aplgNv6wMNko8txXFH8pRXOdwOCsJXN+JAVlxHFPhLia22FxnIuh1rnncvYrv6x6gO7kz
+	 amGLrsTSnCSxMIHfilaa2P3ynr3NL/MyRnt9UepUBSLYN4JM4MlJml8MCmoZA+5l+BQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-	b=VlKf/XH5cwrBTzBm3fTj1fYtCSkVWr/aHFYZiU1+fmDqAZ3rV7FLFOaghd7iPW7M9Rbe
-	 rSrdt05AfAMc9LHaWU6rx8poGD8rB0pP/iiCjUvuJH1YKP20cw9ic7EpDraYvhGB5bWUB
-	 ZuGBJgjfwd7hpER232BCEhx0GNHD4ohjEqjaprxiKpknVquHwJKeWIe2y9H7VoN3Hblpl
-	 hG/J2c6czNok+WZwjNhJDem9mnRjWL324OhtSJSUW0eJ9Ucw1PlLanQx9HBAXSRVsxSnc
-	 6SNeoTZ86oxh4zPBFVQoUa+q6DU8v0gzQmP1GXDtKelVyVymyzcnhjagtvZOfU3agOQ==
+	bh=/GYYucpcKWxflbyGceRTufP2GOxw/cVoDUtUZDJbASU=;
+	b=CX1bG1sNHHpSVQ26kut+7tbq3r2orczHm+oaFGopll8cTuKQD0NdeA8lOCKAbKp2uGR4
+	 Mx7HA8E5U5kWpQCQDEX4SwY//zsyljGZ5OTXTF9z/kBH7OU/CG41WqELCZiZgoPwwy5dM
+	 k6PWNnfauNIPOlt//oPGtCTBM7YnljVSLvU2hd3rx+RabRDTTGK/TvIoAbIfl3IxIRDsV
+	 5cB+tc4ajEt52SQVCz5E/d6dgxUGlSxEB9NSZFZZujU3WMUy6Qj/I9Nn/HVwQXMaS/hF2
+	 yUYGCebFf/wPcC149P4Fr6VdRg6yx4qXqAvwRhesv4Qj5d0lu8+TCVXNgvenNos0Ydw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCqIc4s7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOCpkKQk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEAD606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEAD606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5102606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5102606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCqIc4s7
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so86314b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:09:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796321347; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOCpkKQk
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so49682a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:10:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796321415; cv=none;
         d=google.com; s=arc-20260327;
-        b=HKu/u3XOnrBRLyWgPG+6NHq5Yv2aI68kuZ48tI4Qkbla1Chiqlkt0zez+0s9z1aBia
-         6jScGJnnXCWK7mpk9lZT4mvTlV+hLdOENMAhaCDULEMxK7Cop7uqw6vMywesei9Wq5RU
-         1WTBrsgjY6moWZGID8FIDkJUGIbqcK785c57Ud6rGQxC2ZthhzJ17LdCNdd1WhziJgFX
-         FeDD/fA15dOUvrxr2X1AR05+bQSpNSkKUr1A3mCvt4mfcdbJb7BEm1E54xhS8v7SHOOg
-         vI0HCJnDR6hKyJxbbG6DmPsbw8CE/11+Piz6kAGYULdoWE0gR1cfLuQzsA2A/PF5F/Ov
-         5WJA==
+        b=kWV4g1AFQHzcBjY7BmFlhszJmUo1LFg6MI8bmdfz4df3U9EgEYUOlIHfvCQgafxnLX
+         3JkFDldLVvHJUy3FMyn7+Vrb7HfbdBZY1r2Didghhqp3av9SPgIZwVpn8Cs/vg7hM8Y/
+         vfeXsgVWMZtxPpv4YgiJliGOhtO6p2SdDFujActa1nM6SPdmbfAc+KlUp3+ilaIlP8yZ
+         2yzKfLUrJTd1QWDQwRioRmOw40HXB+yIPQFznuwt7dCYbArHGbrhpSiM2/jMuVLDrJVD
+         Xqjpi3MmQ+ZhefaSlkbMRSH8TOKZkCXbKctF5SPp8wsYvywn/tHCXIBKvM9lUbjXmtP4
+         pEpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-        fh=fvTUscXZGbTlDRu5UjrCEzlzia6SQfFPlrMQHKWt83g=;
-        b=jl4MpRqEdCLY+kMyBdXTG89Fd0+DMcTBnYwYjIvqZYcwoPukHMZMxD1SVkEbEv3RBz
-         ArQlTGbJkOp2PMYh2Ov1kRJnPwtvotA3Q7bDCeHQz9fcV7nXcjxvVoT3TqQamohI/S7U
-         M+PSYp08whau0DwxuP6KrEn53oahq8OV7sbytuK02uLCFaMyNUgiokVFyJ2jtWLukwib
-         35SHpqcyGJisBckOvTysaojP1tY32gkV5MIE0wrBCRyv4eZ89bl/vj9ou30/bZyZ4g4X
-         W61WDYslNFsKb2ssSNXMxYAkTht+SjoqPCiZHgpn679Z3/uj72MnTbSLjXTlaxs2XjcJ
-         VUvw==;
+        bh=/GYYucpcKWxflbyGceRTufP2GOxw/cVoDUtUZDJbASU=;
+        fh=zeOzceHc5Yr/WPFAdAAIprvKW1HPPIJgLauiPEo89uk=;
+        b=hPVj3V8Ab4FfFjkLwRQ2hfPPI4f+LVT5lXit+f4ZIgp71tK06O6c1ns3YesGAsQHIu
+         cWEzHVwB4SuIJOCtmTyYuGefEOF8+9IAhm+czqesY/3F4pVHfx3AJiqFtNLI1BzG0Xmi
+         ckzRwehNrl1jPiZGnoN40GH6A4ZnuevAyfY6KYucuSgVAFgyZ26czxuMnebZG2SKVw9g
+         yFJZj2wpGHhs73/26ZrzT4gD7HQSypg4zL4RBjGgIO7/8/nWxjtdUGLuPSey3S+hB5QW
+         xsnf9blEgjwQc/OzrK5RaI0rBtirurN1InPY3gH3oDhSh+Vkzy1mB2FlCFrd2yqkg1Uv
+         tBAQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321347; x=1796926147; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796321415; x=1796926215; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-        b=bCqIc4s7hXsKhL0kEZtfZHYShciG5obNRyWy+WpuLBdtNqNtQZS35ZHU+HZ3dTvxhS
-         2Jw0L77QisnckvpUJSkelJCpZaHe/PqxoFjxhjCpFYi7AzE/jJIHtprE5iVrSgtRnR7z
-         vIUOVznbO8eLMXr2idMwufbh0WiyLclzsRTvhjOYEgU1F/jh6fVQMsJZDeCtzKsd81/t
-         MZVj9cnTiMc14zjidx+0pWE/tA0wy10jGFhzJ7UtYqoshR4fzjQt0r6M1eb3aC3XnVgG
-         CRCF5Zyt/RzXDc6myEp3miizviIXLUgBak70Uw6V5LyqZ5+xElpKCOJZVKYGy7bRCOfO
-         DAnw==
+        bh=/GYYucpcKWxflbyGceRTufP2GOxw/cVoDUtUZDJbASU=;
+        b=vOCpkKQkj2e9H65CMmN5shnG6hX9vXLXnkjIZGIK08wtcg64PQVYQJuoTO207tcyu5
+         SmMo+F7IC1wWSqqo3UeIqJnelvPFGz/WI3Mex/YQt15THMgvvW+2lUkfKVPfyfWWqEEa
+         rL4gKGoYyEdJqtlzSuj3mShPwy0HR8GL7zaW//31Gbrwkg3/ebN0jqFEpUXs0bSr1NTF
+         27VAPBXDH/tdu8rxXvowqnx4eIqySUiAT+M1NVP6exIMFkn3NxsryPeyV9TVeC+VRPy6
+         l6tkVe7xvdg2rQEmfum6QhdSyt7KNYW7B9nOw1GxxR2b5aWq/9QSmblkZWHe8QfA+fCG
+         Fv+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321347; x=1796926147;
+        d=1e100.net; s=20260707; t=1796321415; x=1796926215;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-        b=n43bDv94K+UgxZ+vexXzboEGBQzwlKdXAcdC66Cz+/kujp8zMVzqW2pdxBNm3P9mWu
-         6NPkvFBP8kgDvCXJAkxN0g4ceKg9p1fU+t3bfYGZgMEX0MaK/wy4I2Rrb9eCeulQ1iax
-         OGZL0FbECFSpFZ/E9tZ5WW2YtBOKTF6qHMG1FI/bC31x1V1v4T/JG4tBRIh8lvWh/opG
-         fHPpGXy0otjt0W4X/56VdyKPjt6OT5oB7yrxUNcB5nqHrgfGjbq8zOS7lQsbQkDHWwHI
-         P+l+AINfSgpnf/ZyevKvt1/M+B9HzF7Xa1SI7GXuwD613nE8tuL+tZiKfeEssJo5b4i4
-         a4jw==
-X-Forwarded-Encrypted: i=1; AL+hErHylW0CNENxql0UFfystUeio2zteyCdlvsY95kOhMuQvv+bcD2UOHCbA6cjmlDL9SJSoYV8V1r8awHA3ys=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8R0pAn20aiXOJ+9mlgf076bYsH51RuCgesU3BYNVonuvJBL0Uq
-	i98ZbeWK+2LmKETyhnaX1/fxyYUJuhwjpJpMJvLjchfCXlRf8VcITR8FvQCA+BR2Ndy7YYv++tG
-	5RO9NOYkK6D9C2TU7rWPCHRHomxE28RFW85XW
-X-Gm-Gg: AZFdTZeKdvgiNa3AYrUmvM/h3vuQZyszTMPmeHQxvTCTxoL+r37AF7ZlDtUGawHRflF
-	hf5nUUFvN9kUvvUjlpTeSpPOL177AhIv6wisOHlzVM71JHcaPvtBcLG84931H+shv+6quinJz0v
-	ilx3Ooj6uDWe+GfCrnfJXTbWxtL6QkngCuw6jtiMbvIXdmHexJp8Ef6gGbGaFACjjCLuvd9g/zM
-	rwSe5nY4IL1+RCbMEXOuG5TmoJQwnBKkKSV59PYGAik+xrsXJ+4xae8YoSKqfAG+cdU2Lo7bQXi
-	hGTMRPmjzNlSIQyMJISZLyQn45bdGqj02Y4Iai8aRKvMpk3XKh2tJ4ZGzb6MkjRd7VuKq49uCrp
-	NqvI/5+IRmpB83k1/YOezL9Gup2rzBj3D8aVeQzfQoqFyaxdinDqWMZYuonl5mYS43R+4Vr4HlS
-	gj/LWofWXI7DZqrCv7MlY4WJE=
-X-Received: by 2002:a05:6a20:2448:b0:3dd:a197:ede6 with SMTP id
- adf61e73a8af0-4014dd64312mr54106597637.53.1796321346858; Thu, 03 Dec 2026
- 10:09:06 -0800 (PST)
+        bh=/GYYucpcKWxflbyGceRTufP2GOxw/cVoDUtUZDJbASU=;
+        b=J0E7nMB2S3KXGMfZZZ4r16LliKoE8fpyHoofW9OURQuqRygV3B0GccCkAGkKT3wfwf
+         RIZYqIT/hswcdkn2kzcuBZd8yQUKwpGwxX+FZmyWp3oJvuHHgqHD8vUKzw84ic8fhrtX
+         eTq8nyxVADh0MSNh+G2TaaBj17OUJglgoW+KJHMAuRebDwmGGWzr0SpOBcSfrZwraZsv
+         /yKFsWKBbgy3qQUOIL0TQ7Hrd23PFQb5JKyda6fwWz7FNcNdfmSVvoBd/BmLGHjY1r8y
+         l0UUC89v32f7uPZR5F3HLQCccL5tHf/JNYZoFz0L4Dt+P8KbkU7dPw2PxbdfCyeQFJkN
+         fRlw==
+X-Forwarded-Encrypted: i=1; AL+hErHMOeAMhFNv4nykL39BaQC2OUTyYaEP/qNcA5hFNE8tiwyrqlmO3lRed/fUF3IeAGeOfw/inBSzrXdB09A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SYzmP5GWWit6+utGSoubLwK7th34gDTJAFrDz7KAwXvOFn9ku
+	WuXWwt9wD+o1KrhxqVH59oHPeAXqfazkUXAt242iynBjugMkR7soJouJ6JPWMsc+4yViqZF2uy+
+	XY89aX4uvXK7IZEzr7WSWba0OQMm9rBo=
+X-Gm-Gg: AZFdTZep1ogd1CIm7nbkahIcQLvyf1XXVjK2NFX6++VP5gQei5yhDWw9Ne0QYMryUhy
+	uFAf8ONNOsUj8Uyrc5feyfN8TubDA7dVVbG20GnB7mf9Sc0oea63Y6yb7TO+++NrIBS2S0yzApX
+	VXxwiENWA4OqMqUo+K8L3V5LwoHYWXNWlEK3+zpmX7TUEHq+s6MLZkFk/a+Aeu8H2ki+JKSJC4N
+	5+wRvZuBDhvqOzjW/G4Otnk0c0aE5nSFLzw1LAHYIDMvqHd/VKwGwse7bhvQe4K+PEvQPlViCHU
+	QxBQ57h3MCU6gYn4Lg6mrfkhA1GtUpj++AxLEq3eUIuQRe+Bv0tucmPY1M8tO35yOQ+RPbJSuAD
+	HhtelJ6jwKOfVXKuqytK+Fmbb4oyi7Be39mK72ixb9VMCYtYoki60x8tux1Y4XSnpA4ceCg==
+X-Received: by 2002:a05:6402:4028:b0:6bb:791:ff67 with SMTP id
+ 4fb4d7f45d1cf-6bb079203damr23500040a12.5.1796321415012; Thu, 03 Dec 2026
+ 10:10:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,156 +104,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201110842.1825797-7-chao@kernel.org> <20261201110842.1825797-12-chao@kernel.org>
-In-Reply-To: <20261201110842.1825797-12-chao@kernel.org>
-From: Daeho Jeong <daeho43@gmail.com>
-Date: Thu, 3 Dec 2026 10:08:50 -0800
-X-Gm-Features: Aa3M54rxGWXPnAQdtLcGgUxhV3At95NnN3h0mAMZd1Hfd1FUvNxEJ_5erKBSQMU
-Message-ID: <CACOAw_w2SJMeKaf6B+=7OEYjfzPpF2rBiyX0HZwN726j5mFbyA@mail.gmail.com>
-Subject: Re: [f2fs-dev] [PATCH 6/6] f2fs: atomic: fix to disallow shrinking
- atomic file via truncate
-To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+In-Reply-To: <20261202215427.798262-1-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 3 Dec 2026 19:10:03 +0100
+X-Gm-Features: Aa3M54ozDn8vu2sXnJS7W6n20Qa7H0eQO_K_34X8igxOncSWvpJqSEHvkF-YoRM
+Message-ID: <CAOQ4uxgdMOCuFKBjGv0_6CKwgjTmPpcrhTwBo0=OBMPVA6Gzmg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/7] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 3:09=E2=80=AFAM Chao Yu via Linux-f2fs-devel
-<linux-f2fs-devel@lists.sourceforge.net> wrote:
+On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
 >
-> From: Chao Yu <chao@kernel.org>
+> This is a follow up patch series stemmed from [1] and [2], splitting the
+> _mask change for the fileattr API into its own separate patch series.
 >
-> In f2fs_setattr(), truncating an atomic file to a smaller or the same siz=
-e
-> calls f2fs_truncate() on the original inode, which can't be rolled back b=
-y
-> aborting the atomic write:
+> The series extends the fileattr API with xflags masks by introducing:
+> - fa_xflags_{rw,ro}_mask fields to struct file_attr
+> - fsx_xflags_{rw,ro}_mask fields and has_masks / use_masks / get_only_mas=
+ks
+>   selectors to struct file_kattr
+> - AT_FILEATTR_MASKS at_flag for file_[gs]etattr()
 >
-> 1. It zeroes and dirties the partial last block via the original inode,
->    while the folio may hold uncommitted data and have lost its atomic fla=
-g
->    after it was written back to the COW inode, and it frees committed
->    blocks beyond the new size:
+> These masks have the following semantics:
+> - rw_mask:
+>   * for filesystems: advertise which xflags they support changing
+>   * for userspace: specify which xflags it wants to modify
+> - ro_mask:
+>   * for filesystems: advertise which xflags they support only reading
+>   * for userspace: ignored
 >
->    write 10000 bytes of 0x41, fsync       committed data
->    ioctl(F2FS_IOC_START_ATOMIC_WRITE)
->    pwrite(904 bytes of 0x55, 4096)        uncommitted data
->    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
->    ftruncate(5000)
->    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
->    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+> This allows userspace to not have to do a RMW cycle when using the
+> file_[gs]etattr() syscalls, avoiding possible race conditions and
+> simplifying their usage.
 >
->    After the abort, the original file has 904 bytes of aborted 0x55, and
->    one 4KB block of zeroes, w/ 4KB or 16KB blocks.
+> The series also introduces the missing FS_XFLAG_PROJID flag so that
+> programs like chattr can leverage the new mask API. FS_XFLAG_PROJID is
+> kept out of the legacy FSX_FSXATTR_MASK and defined as part of the new
+> FSX_FILEATTR_MASK group of xflags that will be used moving forward for
+> any new xflag (like the one proposed in [2]).
 >
-> 2. In atomic replace mode, i_size only covers the new data, so even
->    truncating to the current i_size frees committed data:
+> In addition, FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT are added (as
+> FS_COMPR_FL and FS_ENCRYPT_FL counterparts) for fs/ntfs, which is
+> converted to the new mask API as an example. Old programs will also get
+> these new flags, which should be fine since xflags were made to be
+> expandable.
 >
->    write 512KB, fsync                     committed blocks 0..127
->    ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size =3D 0
->    pwrite(0, 100000)                      written to COW inode
->    ftruncate(100000)                      frees committed blocks 25..127
->    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+> Documentation/filesystems/fileattr.rst explains how this API can be used
+> by both userspace and filesystems along with the various semantics (it
+> doesn't go into *too much* detail though, since that would mean writing
+> the code itself). The rendered page can be found at [4].
 >
->    After the abort, 103 of 128 blocks of the original file are zeroes,
->    w/ 4KB blocks.
+> The series has been tested with custom xfstests [3] (generic/816-835,
+> xfs/611, xfs/673) across NTFS, ext4 (project quotas), XFS (project
+> quotas and extent size hints), Btrfs, and F2FS.
+> Note: these tests were written by gemini and not manually checked,
+> before sending them upstream (if needed) I'll have to review/rewrite
+> them manually.
 >
-> SQLite, the major user of atomic write, never shrinks the database file
-> in an atomic write, it only shrinks it after commit. So let's return
-> -EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2fs:
-> disallow mmap write and data-modifying fallocate on atomic files") does
-> for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
-> f2fs_truncate() when truncating it to its current size. Extending an
-> atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in 1.,
-> and the original data is intact in both cases.
->
-> Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
-> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
-> Cc: stable@vger.kernel.org
-> Cc: Daeho Jeong <daehojeong@google.com>
-> Signed-off-by: Chao Yu <chao@kernel.org>
-> ---
->  fs/f2fs/file.c | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
->
+> IMPORTANT NOTE: there are quite a few bugs with overlayfs
+> (generic/832-835 above) when using a masks filesystem, I haven't
+> investigated them deeply yet since I would first need to understand a
+> lot more how overlayfs works, but the robot's report is in [5].
+> A few of them can be fixed with the robot-proposed simple diff at [10],
+> but I haven't investigated much why it works (as I also don't really
+> understand well how overlayfs works yet).
 
-Hi Chao,
+You can ask me ;)
 
-Shrinking is rejected w/ this patch, but extending has the same problem as
-1.: f2fs_setattr() calls f2fs_zero_post_eof_page() w/ writeback, so
-fill_zero() dirties the EOF block via the original inode w/o the atomic
-flag, and do_zero_post_eof_page() writes it back. If the folio holds
-uncommitted data and has lost its atomic flag, the data is written to the
-original inode:
+These bugs are real. ovl_fileattr_get() reports the real layer's masks
+as its own, so overlayfs gets masked set requests, but ovl_set_protattr()
+treats fa->flags as the full set of flags. For example, chattr +d on an
+append-only file would clear the append-only flag.
 
-  write 10000 bytes of 0x41, fsync       committed data
-  ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-  pwrite(904 bytes of 0x55, 8192)        uncommitted data
-  sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-  ftruncate(20000)
-  ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
-
-After the abort, the original file has 904 bytes of aborted 0x55 at 8192,
-and still has them after a remount. This is on dev-test w/ this series
-applied, w/ 4KB blocks, and it is the same w/o the series. W/o the
-sync_file_range() or the ftruncate(), the data is intact.
-
-So how about rejecting any size change of an atomic file here, as in [1]?
-SQLite doesn't seem to need to extend it via truncate either, as it extends
-the database file by writing the last page.
-
-[1] https://patchwork.kernel.org/project/f2fs/patch/tencent_13F84AEDEBCC170=
-BE121ADA2D44EA69CEA07@qq.com/
+This robot fix [10] is correct: overlayfs does not support masks on set.
+Please post it as an overlayfs patch in this series, before converting
+ntfs of course.
 
 Thanks,
-
-
-> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index 5ad772a41f9b..fcf326e3d19b 100644
-> --- a/fs/f2fs/file.c
-> +++ b/fs/f2fs/file.c
-> @@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap, st=
-ruct dentry *dentry,
->                                 F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_SEC(s=
-bi))))
->                                 return -EINVAL;
->                 }
-> +
-> +               /*
-> +                * Shrinking an atomic file would change the original ino=
-de,
-> +                * which can't be rolled back by abort, as for fallocate(=
-).
-> +                */
-> +               if (f2fs_is_atomic_file(inode) &&
-> +                   attr->ia_size < i_size_read(inode))
-> +                       return -EOPNOTSUPP;
->         }
->
->         if (is_quota_modification(idmap, inode, attr)) {
-> @@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap, st=
-ruct dentry *dentry,
->                 }
->                 truncate_setsize(inode, attr->ia_size);
->
-> -               if (attr->ia_size <=3D old_size)
-> +               /*
-> +                * Nothing to truncate for an atomic file w/ the same siz=
-e, and
-> +                * f2fs_truncate() would change the original inode.
-> +                */
-> +               if (attr->ia_size < old_size ||
-> +                   (attr->ia_size =3D=3D old_size && !f2fs_is_atomic_fil=
-e(inode)))
->                         err =3D f2fs_truncate(inode);
->                 /*
->                  * do not trim all blocks after i_size if target size is
-> --
-> 2.49.0
->
->
->
-> _______________________________________________
-> Linux-f2fs-devel mailing list
-> Linux-f2fs-devel@lists.sourceforge.net
-> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+Amir.
