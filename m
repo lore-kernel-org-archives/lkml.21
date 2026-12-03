@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311549;
-	b=vZjKIBZSCIXptlkkiEeN6D0YIhHkIvbW2MWnx6fCKTEVT8WlSJBhMjSTOJO0VgBIpEOv
-	 1a9aor0UN6paHASL+x/ehMK/2mgTIlvX+XHZmDWUrRX921KjaLJvQHmwDl8zZbp3LXUrs
-	 sJ9PC7m/UjOzV1jgbkBPbykQaCShbZujwTSTOO0u4OUez0598RDqVtxp0vxB9oKWs5OVf
-	 EJFJI2s98Vf/MhgHSs9pWzOCzLsMb3567bHxuMp3Ihz04K0yXJ+6apgaTTE+dUe9AFVXi
-	 la0iV9KtHEWW/UFe88fbRdRqj3gq78isOab5wPUQukL0mqsN4DQ2QPh2KPNoiB87atQ==
+	t=1796311552;
+	b=z/3oa7ineOy7kNPIJ3AstJiKlC4Hy9PyCj46j6Cdi0XOf/4x/TJoSZObb93ELWGO/rqm
+	 BCKaiQe82+olj3zSU8hb9dtmQ6f33cUCLhys4gYhD8zsMYTYn4PdnKfPFQt1KMYxGtAZE
+	 rBO9M8mWz0d/BAD4WnNUcJnixEgtSNDsB4JwMFhHdZ+x9NjOL0CwmpHNkYW8EJcqNad81
+	 f1/tN6jipnWYe7xaml7gUQMzHiyfDzsiA9/SgNbvYvz0MAVt8A7XQLtI3j9AMeBxD1XLN
+	 rKN6XJoqlf7dPsHZQBd50XOwpt58tWjkhrMUUXT+8MG4eCBtDt/FznFW2YaCmrh0vmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311549;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=HHAyGoYQm9VcA+9KUccSoLOYWDTb4gmemWir4rvFjd0=;
-	b=d/HJj02rlSmhx/CgrJ0N8rp7YMEUKRK2R6uPWXDHH7kdv/KxP1YusBIbVV/UDLs0C/6x
-	 AjsY0f2JE76SvrAcqgC15JtOvRb7bCpVF3ThPz/CtnIfMdsv39JrYNl8H5V6HvDi2s3vM
-	 OGou6yEJSqWmQijQZuS9BpTAut/QDpucZfj9Vp95dKmebx1LefOr4Q0X3hRxo61DZ32sv
-	 RcTFHPbCDV20FGF+F89bGVVoE+TjIWAD+He1CucCoi1gpwG+olC7uhGvUd1OhfV4qvcPT
-	 0VhK3bA0l3cLAgKfjSaXaTZAkF/5IOQN7ezB/xd9VyDUf9L1OTrBVBM2bb8dfUnVljA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311552;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Type:Content-Transfer-Encoding;
+	bh=zB1zvGlIkdV4TBDBxHWVkN/a46xn10GyNDCpp3aGgS8=;
+	b=FtcIEk2IQHbDtOz86CqM6nNUbdkR1cD+lh2xTznJPFR1C0QpJ7kForwElpoutBiNQ2iJ
+	 ULeytobtgDk19F5XxO66Vb0yws79oJIzdFbs3QNIztGfUZsdEYcUDCwSmstUBwYacGcJp
+	 gxoR7ZpIHSixCM4v6Nxz5lzGodskx0acukNO6iMl425bZyeQAqkVd8frzRaH9AbpYsvV/
+	 MUE7zi0wE0jSuUebIC2MdL0RAbY/5jhttVa1GIBHuVFCQwLTELSM399CtTLtsVU9pcJcZ
+	 Omi7VW4WuIM5SDBr5kmLYkYZkHRMqmnmJNmfQTAXk/3+0m0r3M9k08KYfYVJlR3EArw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzmqCpqn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arJwgNHA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF930606A334;
-	Thu,  3 Dec 2026 15:25:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E39606A681;
+	Thu,  3 Dec 2026 15:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzmqCpqn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BECF1F0089B;
-	Thu,  3 Dec 2026 15:25:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arJwgNHA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849571F00893;
+	Thu,  3 Dec 2026 15:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311549;
-	bh=HHAyGoYQm9VcA+9KUccSoLOYWDTb4gmemWir4rvFjd0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hzmqCpqnZAduKWmwJZ1lCaMbHefwi0xzrGsWdMwj4wN4iS4+YVuGoCOAW9sgcLGBP
-	 aVEKs8HWc8k+pWoBlandoM8GY7GvGFAsMlG9VmpJTHXBc25uoTfenJYfuAllgIQcj7
-	 XXxrqqnyN3udD7RBRrsmTME0vQp1u8jcOLyF9g0RXmYbfZTyKhWtGEUoemwgdUjvsE
-	 H+x7cuxV2rbk7o2bg7whof1HXPB6aoD4XFnnt4kyCJPXGKE61aCHU53/mHiwaaX6O2
-	 K1dL8WT/Vy+FsdelEJaekoHlyvJCkj65/O+2i+XGehuqv+5G6Gk51KoZoHkzcqPxcI
-	 X/+oBY+sU8rFA==
-Date: Thu, 3 Dec 2026 15:25:45 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Stefan Binding <sbinding@opensource.cirrus.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	patches@opensource.cirrus.com
-Subject: Re: [PATCH v3 2/8] ASoC: cs35l41: Prevent software reset when using
- SPI
-Message-ID: <8683c82f-934a-432d-bec2-e786ecffd811@sirena.org.uk>
-References: <20261203141359.150688-1-sbinding@opensource.cirrus.com>
- <20261203141359.150688-3-sbinding@opensource.cirrus.com>
+	s=k20260515; t=1796311551;
+	bh=zB1zvGlIkdV4TBDBxHWVkN/a46xn10GyNDCpp3aGgS8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=arJwgNHAy961dI8W5DBQEV91TuylVFEFa3iNcaD/yjtf8xpEnfq31TitEI2rpD8Jy
+	 xrsoHo+pJn0Tm21diay4G4RYVRyW1x9URH/BSg4Fi9iEXEurwg9rfP+jPSIJL91EJm
+	 jHTkxk8TBSWemMFZAEV5eL8xy85U4nZA1cSyiocIRF0bkaVhFQfZQHmjNDPAotxRxq
+	 tXfSPJ2GQkXNqTqFDTbPBUGZFKQPflTNcZL9O7t8v9LX8NosZEaoMj0zbXl0G+7HXa
+	 AeNJYmrHMfWcOZheDDAgHRB5tfgmluuDNbfzaRd02vBLitPdDsGP4v1BaZ1JmdgkxR
+	 cSMh3CmDs4wyw==
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: soc@lists.linux.dev
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL 2/3] arm64: dts: samsung: for v7.5
+Date: Thu,  3 Dec 2026 16:25:36 +0100
+Message-ID: <20261203152537.145637-5-krzk@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203152537.145637-4-krzk@kernel.org>
+References: <20261203152537.145637-4-krzk@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,49 +63,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tQRZcFdmEKvJj/Vh"
-Content-Disposition: inline
-In-Reply-To: <20261203141359.150688-3-sbinding@opensource.cirrus.com>
-X-Cookie: Great minds run in great circles.
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3130; i=krzk@kernel.org; h=from:subject; bh=Fzby9rEeTbjwC28jYcc2fXOC5FkHmNYyVxdai7RccwM=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnye3zOAotpI0kA2ppsekC4AdWX7qgn/dWkO NH/fwnDH0SJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8gAKCRDBN2bmhouD 14uWD/9ywfmxnl0S/S9U6KI45U5Vs5bDqHNpoEi1P4Xbt+7tPxc4vHJx2v28hXry/JSPebYO3hG T86oYDXqAzQgKF8g2fz3VL6r6FtdSfoWd3XGsLlb/kgMSlcV/StInQDDiQ1UVTZQUO7qz+rtMEC xQfZlHyAuJBSCM1xe5n1CHxeoPjdPrDgdpKOC5Az4fkAdEyW1PKO8A/IIxBa4ntvEtmmld1gNfh 8jzgdskkoji8juyODJi+C0ncrdseR3qwy+M52il1he58j0cdzHx9XlmI9GYYBBxAmnK7selXC3P jSilA2ijI3QdTaAop+qNdMr6TL2IMFf0yqBNHyKlRqS45PSMQNBE48KXin9gO8nzHAvdl1f+DsR xRYPhvNUb1q7KwF5JJAhVkzmOfla99/xlZOkbNkYNk4pGc7ihNy7pq2hUOqIUG4bWWL5p2WZ1Xn p0fDMF9nsu/hp9lzpOKba9Imx0jFTSTkUzCxEi15k9mgzUhZA9/PMODlZNkMtZx2goRnfbgjU2B BYpnM8pw7ZkHW3lgPE4Q9FKo6v1BxlSE5BecV6V73EK1lvP/QyDxKOF1tPwr+GeSUO81A+gTmpY oCBEfOiUyWZqaSwXFicKd6wPrWQg+hCvGUO+ZVDh5zeTKZHaTQNN6Tca2OQZbDzZvAiieZ3Xos+ qccCGEapvMfDXdw==
+X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
---tQRZcFdmEKvJj/Vh
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-On Thu, Dec 03, 2026 at 02:13:04PM +0000, Stefan Binding wrote:
-> If there is any SPI Bus activity during a software reset, even if the
-> chip select is not set for that Amp, the amp may not boot.
->=20
-> This affects both CS35L41 ASoC and HDA drivers. For HDA this also
-> affects system resume.
+are available in the Git repository at:
 
-> +static bool cs35l41_is_spi_regmap(struct regmap *regmap)
-> +{
-> +	struct device *dev =3D regmap_get_device(regmap);
-> +
-> +	if (!dev) {
-> +		dev_err(dev, "Failed to get device from regmap\n");
+  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-dt64-7.5
 
-Probably dev_err() isn't the best choice here...  otherwise
+for you to fetch changes up to 9fc107eb98607171cc06f6a0cc429c73ed285e33:
 
-Acked-by: Mark Brown <broonie@kernel.org>
+  arm64: dts: exynos: gs101-pixel-common: add BC1.2 completion time (2026-11-29 11:29:47 +0100)
 
---tQRZcFdmEKvJj/Vh
-Content-Type: application/pgp-signature; name="signature.asc"
+----------------------------------------------------------------
+Samsung DTS ARM64 changes for v7.5
 
------BEGIN PGP SIGNATURE-----
+1. New boards: Samsung Galaxy Tab A 10.1 (Exynos7885), Samsung Galaxy
+   A20e SM-A202F (Exynos7885), Samsung Galaxy Note8 SM-N950N
+   (Exynos8895).
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRifgACgkQJNaLcl1U
-h9AR5wf/WI9hFfmYh8rr53CfOiqqbxjn9CyUFY9sqvzpCVfmodGCwSczwlJfNPVH
-ejz+gi5jYPkwTrN4ZhJwWT5XSMDdQHY37M8rPIkvyKLMs07Y9KUxHBjkaAxwDsE8
-VUcabJfr8m9KO1wov6XwdZAdc/1t/XIXNio67Ctk5akAGRsfuL5DciuEKn7WPsqz
-us/OpogdnN+/Nwr3h4xJhIGyVcDgzCS5Z777pmSWN9KeYLY6x8sqdhrMyKkbcoTa
-DZzqtel6FwFRmXbzBHOlmfrO/N4xSSPmiyMZ8+6ORUNhQx7llqvC5W/ts0qZrIB4
-ks9Vb328fRXCnCNekPpuFxmHlyUKVQ==
-=uWWw
------END PGP SIGNATURE-----
+2. Google GS101: Add thermal management.
 
---tQRZcFdmEKvJj/Vh--
+3. Exynos850: Add ADC.
+
+4. A few improvements here and there.
+
+----------------------------------------------------------------
+Alexey Klimov (2):
+      arm64: dts: exynos850: add ADC node
+      arm64: dts: exynos850-e850-96: add soc thermistor node
+
+Amit Sunil Dhamne (1):
+      arm64: dts: exynos: gs101-pixel-common: add USB-C PD timer and revision properties
+
+André Draszik (2):
+      arm64: dts: exynos: gs101-oriole:: Revert "arm64: dts: exynos: gs101-oriole: add pd-disable and typec-power-opmode"
+      arm64: dts: exynos: gs101-pixel-common: add BC1.2 completion time
+
+Geert Uytterhoeven (1):
+      arm64: dts: exynos: gs101: Drop CPU masks from GICv3 PPI interrupts
+
+Henri Ommer (2):
+      dt-bindings: arm: samsung: samsung-boards: Add Samsung a20e
+      arm64: exynos: Add support for Samsung Galaxy A20e
+
+Sam Protsenko (1):
+      arm64: dts: exynos: Drop deprecated regmap from reboot node
+
+Trần Trung Nhân (2):
+      dt-bindings: arm: samsung: Document greatlte board binding
+      arm64: dts: exynos: Add initial support for Samsung Galaxy Note8
+
+Tudor Ambarus (1):
+      arm64: dts: exynos: gs101: Add thermal management unit
+
+Umer Uddin (2):
+      dt-bindings: arm: samsung: samsung-boards: Add bindings for SM-T515 board
+      arm64: exynos: Add initial support for Samsung Galaxy Tab A 10.1 (2019, 4G)
+
+ .../bindings/arm/samsung/samsung-boards.yaml       |   3 +
+ arch/arm64/boot/dts/exynos/Makefile                |   3 +
+ arch/arm64/boot/dts/exynos/exynos7885-a20e.dts     | 123 +++++++++++++++++++
+ .../arm64/boot/dts/exynos/exynos7885-gta3xllte.dts | 129 +++++++++++++++++++
+ arch/arm64/boot/dts/exynos/exynos850-e850-96.dts   |  22 ++++
+ arch/arm64/boot/dts/exynos/exynos850.dtsi          |  12 +-
+ arch/arm64/boot/dts/exynos/exynos8895-greatlte.dts | 124 +++++++++++++++++++
+ .../boot/dts/exynos/google/gs101-pixel-common.dtsi |  12 +-
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi   | 136 +++++++++++++++++++++
+ arch/arm64/boot/dts/exynos/google/gs101.dtsi       |  28 ++++-
+ 10 files changed, 580 insertions(+), 12 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos7885-a20e.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos7885-gta3xllte.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos8895-greatlte.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
