@@ -1,49 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305360;
-	b=2BUSrQbCkCZYgQ5mr1zGGippeK0oXIqwwQjyiYhAZJZzFElD6d0SqlCFwGT99qvvL9xN
-	 b0Cx4Ux3zKkc3XqxRzpKPI+xZKVwM5Dkh+MZNsu1vOrlqQVJMmzRXzGJa4YweeJQesDZb
-	 QOa91zD6psT+wLHSjDGPkTYDdFmW1pU+XboCoBcVu3PgVN+6Idl3dlNp0f6GAhc0mwAw0
-	 AywnMGczvzrjkfHjCTTZm50gD6jTRzifOc16hVIJLr4Uv5z3QtWoRfPw46wVy1hjwNgmX
-	 6LMs5ash0kj/LLzr7PH37lMGqa9qTOMGsN+SmemWM0iAHoQtdPD2CQtMV9lzFPIEvIA==
+	t=1796305367;
+	b=Z9Zo4+8tcQHE7HsUn3nOAQ747QFbaXrg1NdndzeQs6DBctq1j6XzYeu+rTfpjijoUeAY
+	 jSx6ybCcn7oHhwsZO/tVmQcN1c7v8O738YuSrz2qT0Hk9J27mmOvjY8tAhbz13pLf5IZa
+	 +y8/jAaRUXyHIdXMbzcVvGGbJlEcortVWhT1J7/wyp+OFgMR7AkOOfbC18Nu7oo9jXmQn
+	 OYh8ts5yxHL4UDm2PCLe4BeiVbFUb9d3uJ3Oy6NxFUUWdXKzp+ygAbhtLwVdEe8Br9L/K
+	 sLQb8iu3ipjwx6JUrAtv3afHsZebn9u6OmQg8dlEpmFcPLwxLhZX4QzbCv9CZeoY+hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305360;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=R0y7B3DKGxgI11IxII2avkoYNYyErpkSBqf2D7f4xRk=;
-	b=UNODItUdYgfjr6sBOKAgeJiTFIbeuQv/BfHl8RZFw75uBHTw8LuaGOzXdPow0cd3rcJ9
-	 MiFseDfJ2tOUcet+ASJoU5oP9mcVYNTU7ZotsgshMAnvG/OEindgC3MYLc6q2UDVi2FrC
-	 a60nZQhaHsRvT3MldfqMWRsfZxvbFG39Nhke7MUg9yODnIkQYxC5jnwFDFzLLAFRhvYdK
-	 OKpp9YGmP1yPTRBUuOhIwRvxemRA1ufwyRKBWusm3xho5lZjG6hbXogKTt99Knlh4PA/j
-	 azUeTuT4IFqDAWdXtSpHfp9UTc/cVo+XqvAg44L3Ygrs8DWYBnIR9IoyO9IHodAKInw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305367;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=o8ZuiMP6vBuDxLdqG9/qfb990bjf6J0S30dtqXxgQ2g=;
+	b=mbkhFay2DDrJb8AXHqFqkhUIO1iRSsecPptOrbub0UABGXszZpoWSZm9ObhDQrfU0gg3
+	 UZ16dtAF4n1bf5LhPOdEJixLJCmdGRhI1cqcVaHKi7Ve4NdKESah5BTf5AK8bDV+r+RQ4
+	 i4W2RD+pZdSNePJUlvatB6mZfZcMelhLlD+tUicTjN+CUqjazkI/Mk4wxrJwsM36Ucgjz
+	 5cKp+5ChARn4MOehpzl60w/Ky0hJM6I6gA27MKNGWJT5dSxzQMebUyK1Zses5IoaQ6DAu
+	 wHJJm/VcuIIye/FFnU3/MKxPP3KgdQXeOxYvEYvLCgZYi2o1+uszPAFn11DooXhOgrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omYEldCK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFFB606A695
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:42:40 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="IrBN+Y/J";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D462606A322;
+	Thu,  3 Dec 2026 13:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D462606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omYEldCK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CDF41F0089A;
-	Thu,  3 Dec 2026 13:42:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305360;
-	bh=R0y7B3DKGxgI11IxII2avkoYNYyErpkSBqf2D7f4xRk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=omYEldCKyYuaUViPRsHVHPy88p98HTmORzOq9SxIDyagrDHCnJ7rLbzH2hokpL5C8
-	 LruZgiiVxSCj477cynfibX8Z9hReZPmg3WvC82jBHgw/19zfg/jrQD8Nmgynjxrey1
-	 H3qe6cBtHIQ0kFsvOL8y6ai0n5E/alqHVY8Kn0+Dbo4L44KcqWF5eAVffNimRGOoBu
-	 pR5+2r5/U5dZz8kSFwWM3OWob7k2kEuSyfREdJzSENDNyW+o6p/XPg/xNfU/eymDfu
-	 uPNxhDdZIoSaXyOlgqna8IiWk8QFiwrx4cwmisM5Feob70rgy1PYfwI7fp98Ltx0dO
-	 Gpq/GTETC0twA==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Thu, 03 Dec 2026 14:42:20 +0100
-Subject: [PATCH v2 3/3] mm/slab: drop BUCKET_PARAMS and KMALLOC_PARAMS
- macros
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IrBN+Y/J
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0F270497;
+	Thu,  3 Dec 2026 05:42:44 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 621BE3F7D8;
+	Thu,  3 Dec 2026 05:42:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305366; bh=f2K8e1kehhQlbCjzSRFaRAFLlT/Iad20DLwVTVxiGHs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=IrBN+Y/JiRMzWlTuSMH71++1SfsLve7Q+ewd1K5mLPPNrTur9dq0pAiZigelIxOON
+	 fx3VQTFed/6KZd4e9mJQBqhtcjJkpgT92SBILsYe53EKl6CN4L5l6CLdEpxQW10mSW
+	 hXH67NT5F1jsNa6ZTh+dwzefv2DHS9P/mWQB8xAM=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Date: Thu, 03 Dec 2026 13:40:26 +0000
+Subject: [PATCH v8 21/22] dt-bindings: firmware: add arm,ras-cper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,212 +57,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-kmalloc-entry-rework-v2-3-d718dc4fd906@kernel.org>
-References: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
-In-Reply-To: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
-To: Harry Yoo <harry@kernel.org>
-Cc: Chris Down <chris@chrisdown.name>, Kees Cook <kees@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-X-Mailer: b4 0.16.0
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-21-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=2751;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=f2K8e1kehhQlbCjzSRFaRAFLlT/Iad20DLwVTVxiGHs=;
+ b=nltzdNESZAyTt71gdap00Hosb9ETu1G3ESxFG0O8vLaKF9Vq+9Akt51+nrJPq2o10PIZGqNtG
+ /TkUaTYf/mbCEdIwwElOeh5lZ2VGd0iu2cmCP8P+gJ09a4TXed7GWnp
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-Now that kmem_buckets allocations have their own entry points, we can
-drop the corresponding macros for kmalloc functions. BUCKET_PARAMS can
-be dropped completely and KMALLOC_PARAMS users can use TOKEN_PARAMS for
-handling just the randomization tokens.
+Describe the DeviceTree node that exposes the Arm firmware-first CPER
+provider and hook the file into MAINTAINERS so the binding has an
+owner.
 
-Passing hardcoded NULL kmem_buckets pointer to __do_kmalloc_node() is
-cheap because it (and everything that cares about the pointer) is
-inlined.
+The initial user is the upstream zena-css platform, validated so far
+on FVP.
 
-This has a minor reduction effect on kmalloc_node() family of callers
-not passing the NULL buckets pointer anymore with CONFIG_SLAB_BUCKETS=y,
-as expected.
-
-add/remove: 1/1 grow/shrink: 56/214 up/down: 1413/-1734 (-321)
-
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- include/linux/slab.h | 37 ++++++++-----------------------------
- mm/slub.c            | 19 ++++++++-----------
- 2 files changed, 16 insertions(+), 40 deletions(-)
+ .../devicetree/bindings/firmware/arm,ras-cper.yaml | 52 ++++++++++++++++++++++
+ MAINTAINERS                                        |  5 +++
+ 2 files changed, 57 insertions(+)
 
-diff --git a/include/linux/slab.h b/include/linux/slab.h
-index d9592e700d03..8655778830ad 100644
---- a/include/linux/slab.h
-+++ b/include/linux/slab.h
-@@ -933,27 +933,6 @@ void *kmem_cache_alloc_from_sheaf_noprof(struct kmem_cache *cachep, gfp_t gfp,
+diff --git a/Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml b/Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml
+new file mode 100644
+index 000000000000..23d54008230d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/firmware/arm,ras-cper.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Arm RAS CPER provider
++
++maintainers:
++  - Ahmed Tiba <ahmed.tiba@arm.com>
++
++description:
++  Arm Reliability, Availability and Serviceability (RAS) firmware can expose
++  a firmware-first CPER error source directly via DeviceTree. Firmware
++  provides the CPER Generic Error Status block and notifies the OS through
++  an interrupt.
++
++properties:
++  compatible:
++    const: arm,ras-cper
++
++  memory-region:
++    items:
++      - description:
++          CPER Generic Error Status block exposed by firmware.
++      - description:
++          Firmware-owned ack buffer. Firmware watches bit 0 and expects the
++          OS to set it once the current status block has been consumed
++          before the CPER buffer is overwritten.
++
++  interrupts:
++    maxItems: 1
++    description:
++      Interrupt used to signal that a new status record is ready.
++
++required:
++  - compatible
++  - memory-region
++  - interrupts
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    error-handler {
++      compatible = "arm,ras-cper";
++      memory-region = <&ras_cper_buffer>, <&ras_cper_ack>;
++      interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..8be23ad6d2c0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23401,6 +23401,11 @@ M:	Alexandre Bounine <alex.bou9@gmail.com>
+ S:	Maintained
+ F:	drivers/rapidio/
  
- unsigned int kmem_cache_sheaf_size(struct slab_sheaf *sheaf);
- 
--/*
-- * These macros allow declaring a kmem_buckets * parameter alongside size, which
-- * can be compiled out with CONFIG_SLAB_BUCKETS=n so that a large number of call
-- * sites don't have to pass NULL.
-- */
--#ifdef CONFIG_SLAB_BUCKETS
--#define DECL_BUCKET_PARAMS(_size, _b)	size_t (_size), kmem_buckets *(_b)
--#define PASS_BUCKET_PARAMS(_size, _b)	(_size), (_b)
--#define PASS_BUCKET_PARAM(_b)		(_b)
--#else
--#define DECL_BUCKET_PARAMS(_size, _b)	size_t (_size)
--#define PASS_BUCKET_PARAMS(_size, _b)	(_size)
--#define PASS_BUCKET_PARAM(_b)		NULL
--#endif
--
--#define DECL_KMALLOC_PARAMS(_size, _b, _token) DECL_BUCKET_PARAMS(_size, _b) \
--					       DECL_TOKEN_PARAM(_token)
--
--#define PASS_KMALLOC_PARAMS(_size, _b, _token) PASS_BUCKET_PARAMS(_size, _b) \
--					       _PASS_TOKEN_PARAM(_token)
--
- /*
-  * The following functions are not to be used directly and are intended only
-  * for internal use from kmalloc() and kmalloc_node()
-@@ -963,7 +942,7 @@ unsigned int kmem_cache_sheaf_size(struct slab_sheaf *sheaf);
- void *__kmalloc_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t flags)
- 				__assume_kmalloc_alignment __alloc_size(1);
- 
--void *__kmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), gfp_t flags, int node)
-+void *__kmalloc_node_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t flags, int node)
- 				__assume_kmalloc_alignment __alloc_size(1);
- 
- void *__kmalloc_cache_noprof(struct kmem_cache *s, gfp_t flags, size_t size)
-@@ -1208,7 +1187,7 @@ static __always_inline __alloc_size(1) void *_kmalloc_node_noprof(size_t size, g
- 				kmalloc_caches[kmalloc_type(flags, token)][index],
- 				flags, node, size);
- 	}
--	return __kmalloc_node_noprof(PASS_KMALLOC_PARAMS(size, NULL, token), flags, node);
-+	return __kmalloc_node_noprof(PASS_TOKEN_PARAMS(size, token), flags, node);
- }
- #define kmalloc_node_noprof(...)		_kmalloc_node_noprof(__VA_ARGS__, __kmalloc_token(__VA_ARGS__))
- #define kmalloc_node(...)			alloc_hooks(kmalloc_node_noprof(__VA_ARGS__))
-@@ -1276,10 +1255,10 @@ void *krealloc_array(void *p, size_t new_n, size_t new_size, gfp_t flags);
-  */
- #define kcalloc(n, size, flags)		kmalloc_array(n, size, (flags) | __GFP_ZERO)
- 
--void *__kmalloc_node_track_caller_noprof(DECL_KMALLOC_PARAMS(size, b, token), gfp_t flags, int node,
-+void *__kmalloc_node_track_caller_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t flags, int node,
- 					 unsigned long caller) __alloc_size(1);
- #define kmalloc_node_track_caller_noprof(size, flags, node, caller) \
--	__kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(size, NULL, __kmalloc_token(size)), flags, node, caller)
-+	__kmalloc_node_track_caller_noprof(PASS_TOKEN_PARAMS(size, __kmalloc_token(size)), flags, node, caller)
- #define kmalloc_node_track_caller(...)		\
- 	alloc_hooks(kmalloc_node_track_caller_noprof(__VA_ARGS__, _RET_IP_))
- 
-@@ -1305,7 +1284,7 @@ static inline __alloc_size(1, 2) void *_kmalloc_array_node_noprof(size_t n, size
- 		return NULL;
- 	if (__builtin_constant_p(n) && __builtin_constant_p(size))
- 		return _kmalloc_node_noprof(bytes, flags, node, token);
--	return __kmalloc_node_noprof(PASS_KMALLOC_PARAMS(bytes, NULL, token), flags, node);
-+	return __kmalloc_node_noprof(PASS_TOKEN_PARAMS(bytes, token), flags, node);
- }
- #define kmalloc_array_node_noprof(...)		_kmalloc_array_node_noprof(__VA_ARGS__, __kmalloc_token(__VA_ARGS__))
- #define kmalloc_array_node(...)			alloc_hooks(kmalloc_array_node_noprof(__VA_ARGS__))
-@@ -1334,10 +1313,10 @@ void *kzalloc(size_t size, gfp_t flags);
- #define kzalloc(size, flags)			alloc_hooks(kzalloc_noprof(size, flags))
- #define kzalloc_node(_size, _flags, _node)	kmalloc_node(_size, (_flags)|__GFP_ZERO, _node)
- 
--void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
-+void *__kvmalloc_node_noprof(DECL_TOKEN_PARAMS(size, token), unsigned long align,
- 			     gfp_t flags, int node) __alloc_size(1);
- #define kvmalloc_node_align_noprof(_size, _align, _flags, _node)	\
--	__kvmalloc_node_noprof(PASS_KMALLOC_PARAMS(_size, NULL, __kmalloc_token(_size)), _align, _flags, _node)
-+	__kvmalloc_node_noprof(PASS_TOKEN_PARAMS(_size, __kmalloc_token(_size)), _align, _flags, _node)
- #define kvmalloc_node_align(...)		\
- 	alloc_hooks(kvmalloc_node_align_noprof(__VA_ARGS__))
- #if 0 /* kernel-doc */
-@@ -1386,7 +1365,7 @@ _kvmalloc_array_node_noprof(size_t n, size_t size, gfp_t flags, int node, kmallo
- 	if (unlikely(check_mul_overflow(n, size, &bytes)))
- 		return NULL;
- 
--	return __kvmalloc_node_noprof(PASS_KMALLOC_PARAMS(bytes, NULL, token), 1, flags, node);
-+	return __kvmalloc_node_noprof(PASS_TOKEN_PARAMS(bytes, token), 1, flags, node);
- }
- #define kvmalloc_array_node_noprof(...)		_kvmalloc_array_node_noprof(__VA_ARGS__, __kmalloc_token(__VA_ARGS__))
- #define kvmalloc_array_noprof(...)		kvmalloc_array_node_noprof(__VA_ARGS__, NUMA_NO_NODE)
-diff --git a/mm/slub.c b/mm/slub.c
-index 17199fef1a2d..bffb113ae3b0 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -5548,7 +5548,7 @@ void *__do_kmalloc_node(kmem_buckets *b, gfp_t flags, int node,
- 	return ___do_kmalloc_node(s, flags, node, ac);
- }
- 
--void *__kmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), gfp_t flags, int node)
-+void *__kmalloc_node_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t flags, int node)
- {
- 	const struct slab_alloc_context ac = {
- 		.caller_addr = _RET_IP_,
-@@ -5556,8 +5556,7 @@ void *__kmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), gfp_t flags, in
- 		.alloc_flags = SLAB_ALLOC_DEFAULT,
- 	};
- 
--	return __do_kmalloc_node(PASS_BUCKET_PARAM(b), flags, node,
--				 PASS_TOKEN_PARAM(token), &ac);
-+	return __do_kmalloc_node(NULL, flags, node, PASS_TOKEN_PARAM(token), &ac);
- }
- EXPORT_SYMBOL(__kmalloc_node_noprof);
- 
-@@ -5666,7 +5665,7 @@ void *_kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_flags, in
- }
- EXPORT_SYMBOL_GPL(_kmalloc_nolock_noprof);
- 
--void *__kmalloc_node_track_caller_noprof(DECL_KMALLOC_PARAMS(size, b, token), gfp_t flags,
-+void *__kmalloc_node_track_caller_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t flags,
- 					 int node, unsigned long caller)
- {
- 	const struct slab_alloc_context ac = {
-@@ -5675,8 +5674,7 @@ void *__kmalloc_node_track_caller_noprof(DECL_KMALLOC_PARAMS(size, b, token), gf
- 		.alloc_flags = SLAB_ALLOC_DEFAULT,
- 	};
- 
--	return __do_kmalloc_node(PASS_BUCKET_PARAM(b), flags, node,
--				 PASS_TOKEN_PARAM(token), &ac);
-+	return __do_kmalloc_node(NULL, flags, node, PASS_TOKEN_PARAM(token), &ac);
- }
- EXPORT_SYMBOL(__kmalloc_node_track_caller_noprof);
- 
-@@ -7078,7 +7076,7 @@ __do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags,
- 	return (void *)p;
- 
- alloc_new:
--	ret = __kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(new_size, NULL, token), flags, nid, _RET_IP_);
-+	ret = __kmalloc_node_track_caller_noprof(PASS_TOKEN_PARAMS(new_size, token), flags, nid, _RET_IP_);
- 	if (ret && p) {
- 		/* Disable KASAN checks as the object's redzone is accessed. */
- 		kasan_disable_current();
-@@ -7163,7 +7161,7 @@ static void *__kvmalloc_fallback(size_t size, unsigned long align, gfp_t flags,
- 			node, caller);
- }
- 
--void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
-+void *__kvmalloc_node_noprof(DECL_TOKEN_PARAMS(size, token), unsigned long align,
- 			     gfp_t flags, int node)
- {
- 	void *ret;
-@@ -7177,8 +7175,7 @@ void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long
- 	 * It doesn't really make sense to fallback to vmalloc for sub page
- 	 * requests
- 	 */
--	ret = __do_kmalloc_node(PASS_BUCKET_PARAM(b),
--				kmalloc_gfp_adjust(flags, size),
-+	ret = __do_kmalloc_node(NULL, kmalloc_gfp_adjust(flags, size),
- 				node, PASS_TOKEN_PARAM(token), &ac);
- 	if (ret || size <= PAGE_SIZE)
- 		return ret;
-@@ -7278,7 +7275,7 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
- 	n = krealloc_node_align_noprof(p, PASS_TOKEN_PARAMS(size, token), align, kmalloc_gfp_adjust(flags, size), nid);
- 	if (!n) {
- 		/* We failed to krealloc(), fall back to kvmalloc(). */
--		n = __kvmalloc_node_noprof(PASS_KMALLOC_PARAMS(size, NULL, token), align, flags, nid);
-+		n = __kvmalloc_node_noprof(PASS_TOKEN_PARAMS(size, token), align, flags, nid);
- 		if (!n)
- 			return NULL;
- 
++RAS ERROR STATUS
++M:	Ahmed Tiba <ahmed.tiba@arm.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml
++
+ RAS INFRASTRUCTURE
+ M:	Tony Luck <tony.luck@intel.com>
+ M:	Borislav Petkov <bp@alien8.de>
 
 -- 
-2.56.1
+2.43.0
 
