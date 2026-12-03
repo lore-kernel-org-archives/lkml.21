@@ -1,112 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278886;
-	b=25GyFiUuyIxFcKwMhJgT5LHV5Vrp1/iEidRgI5vt7CQRbUTAPBy3nZeul1FRcFFOUVRM
-	 nli2oBxf3A4YoduExYwzBOI73LFPAif1qJAoCQzvdHJCus78w7gp9lZhEJTe8vv5PIlzQ
-	 dzBHZXMFbdvAT1s/relvH3JM6iPu3cSgoVBH2yfHxaUyXLfG6YIeFDWl2XBqDIS+AzetK
-	 HTkzTjP9E4v/+0XnT5CurUUHISvALt6OxMs7/Nc35jZvNKaubhzj1Vk8agI1FqvQPRlzr
-	 HReBNp1jsjh5EKBC6hbKtr5OQsN9PVTcWYl+DCk0Oxj4LRv7Q7XNUeW/QFtT/qn5IqA==
+	t=1796279042;
+	b=kjD6YXJ7quiVVt41ujfNV66DrhEIPCWBrNrADqoTEeniff+mPDYejLs6IwRnFkig1SFs
+	 +RQUhVgXNf5mb7l6HL/Du7bwBHccVtYf5k1lY824oyvJ3MdXKdQ95fd4YIDZKZ9IylS/J
+	 hFuLZVCamj6tATzuz3bKOnf1cjkFzHyIY+hptTiY2VBExgGBssGaZDTKqz71CIJN4LSaY
+	 KAflr9zRFv4u/ftdTP5u8/XWSOAXGIy/FnNsuJauDo/GBmepCUYLl39uIdKUh6gjuSo/2
+	 IP1Tz/SiWnv1iCfHa5IieIP2iU1Rr+TET8685Pi4UbTDCIJQLsD7mkU3RE6OCy+mnNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278886;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=HiUje4aGbz15P0OJacOh4owbzYODiaBWM69HN+jDO+E=;
-	b=OXXocJAofsRYBj9B5ckmsKVLpUyTI0J9AZiRPC7yg3JrAnSOdXlck8Xw4CbJ3UivlQ49
-	 kxXlNKI+846w6iyqAqYHyTVMQc7oTpuj1WlP8ocI8ausEa6nTQzA5lNKvPTpuw/Hetuii
-	 zk4FNak+ByCAh2zcZhc5EEAGY1pw+PBauS6z1by0MZS6KgxJ0e2Pcv46DEUSKONBFAYj8
-	 UAG9TaUkiwrL/z+XCLMIW4B//PrccXKYxMaXJvfljJQZy6RMFzt4CxE6d+K7eaVfIAZiv
-	 6DP7/Cg/XD4i8FbVrkJK/ZfNTQUme+btP9eQrz64fOq0ks1y2tcgL0RH5nPcsPiX+fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279042;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZqrU1pLQSH08cJP1lU2TM6lDnb3xnBb9W07Iwf4v4b0=;
+	b=H9/PTv56Ey6MwrvO1GcMWh2a6KaUI8/90asvavos4Pm2nF/bTyzM0a8POrIYdeTYymb9
+	 +M16p+FOk0C5L3G/fWF7f/GrC3SfiwnBw1riSU0ov/3QoMN8vnFYCb/gMeHyVDb96bC2v
+	 5L0/D/PxLtYUOpizyC+QJWR5cBBIR9qJyZ89r7DrJLMLAADvdg4U9JTe9XTwEIZ1zR+sv
+	 DKGQVMRmOLJUiJhtbyBGv0hfQaCFp6dlpUm11p4+EioXW21VtCNtDqhIJR9sTqNlbgJMq
+	 iuMCzLIUYHlxgkPn4cJp8W9HICvnxAjX/jv9ZLksiGC8CUHvwR3Ft9HNQEJO+UCuOHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ce8i/sCt";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="bWYT/e6q";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxUyl8At;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC990606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC990606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A13C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A13C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ce8i/sCt;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bWYT/e6q
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3617O73956530
-	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 06:21:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=HiUje4aGbz15P0OJacOh4owbzYODiaBWM69
-	HN+jDO+E=; b=ce8i/sCtEnbX3u8bCuXtDf4d8nU+t01IKSxHx0BH8qYmzwxPWVk
-	VtNHAIxtLgnBU11aDCZ8X8yBNFlUfnHQne+ixAtoU3/SjBA3lKg2498Hr0cjinPK
-	BZMJnn3xAAGPhjrWy3HjJrI1vtIs4JjggyHPwiT0RvDyrbbQKtktr83xLxnHT5+L
-	nS6fZOMzI28Cna1Q1E+olH/B+NkQ+PQbEXAwMQo+zgPmKvJCdWYsWrCoZjpWGrbq
-	78J2AvxkhNF+WJ3lnXObHnVRwOI1reL6FUsEXzoCnwMPYDi8LiI6ZIUh/WDg5ve1
-	aYNEAkcOl8Zl8gxqL7CEvTG/NQfa1U5iPbg==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb2sqg2fe-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:21:24 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5bbedcdafso8876251c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:21:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxUyl8At
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso4423375c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:24:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796278884; x=1796883684; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HiUje4aGbz15P0OJacOh4owbzYODiaBWM69HN+jDO+E=;
-        b=bWYT/e6qnQnsJWvPZ9w8Q+jd1YIhTwRIyq8Zb5qkqHr6lchrvN5lSKLV1a66oI3QSu
-         369QZjA9T7JXocVGVRSX5IaX/wR/KxGaXSmvAqSEZbdFILc9Fxmzehz6btiYaYbXAPHj
-         Nvfqt3swuSfXROstjg9anWjbrKiowaq4uAoktrvuiH3p5/gY2PWZRlVQee2I48zw5qTB
-         ylS9HPL+rIc5XByf3+VC/ZJc3QtmyCaEWlWwK+mohJQVysXJVVD9osAlrWsaXNZiW/UD
-         8PqnqQy2u3F87/SRtcCHtTg21JfW48SC0VeOBjuK9ZxGe3eMDPuPAZmLIDMbEjWxZgV5
-         2IPg==
+        d=gmail.com; s=20260707; t=1796279041; x=1796883841; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZqrU1pLQSH08cJP1lU2TM6lDnb3xnBb9W07Iwf4v4b0=;
+        b=rxUyl8AtXlRPLK9LjvDDmWKJABtejv8S4kX5e5sOpHaxgUlkp0gfl5ZfDgli80rTkD
+         JOILshMt+zdsKc7r559umrLvC8CnQMrDvFyg/Pho7YOS0NVsduPZOPMZnjAxul9LKf0F
+         pn6ugzLN3WgXpy+8N/6WAdFF4vmVbemg78Kgoc86CHUJZjPH33q51ziaXwonk5u+iWVS
+         FZEmyhpOiJLgXUnATp9/p9go58ODKjkRGVXvPoEiheWiVybW6Rb2+NlatXsGr7pIbsZX
+         pKZgb1df2zg65VzvjZomwY5tn7sJIy482ujgQc6z4Vaw9FeYLtHIrFHru2E9qWey1Rz8
+         A1vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278884; x=1796883684;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HiUje4aGbz15P0OJacOh4owbzYODiaBWM69HN+jDO+E=;
-        b=JLVUdGBdW6eFYMk3SR2VloGcjTvy6ei53pyUMhxdjEnZmS4+DvyV5Ca97Rf94myACt
-         og7odSGC2zMQxS2EHkUMKCuXzPrR9Eq8nKZgEi9BoQbMS3Xzmi7E8hQP75GuswHNC4M9
-         pfQJM4jSzV30BahE8NNS60yd54u9pzwET91H0delIrbk6zBJ5PovPXdpp5b09oeQp+U9
-         yl+iMAtMRC819JIAgE0fuJoFoCLcgy9UkaxAb3nWtUv7VlzMjOadazLrMhC9IudN54NW
-         JBNaoX6zDVo1I3iYADJyJNyFH3OQQXvdZOQUGbJG10EKmQiGKUL9+sBv9BdCvZLz3PWN
-         rJ/Q==
-X-Gm-Message-State: APuU4Z9JYyYPmoXdGcsRjYhtOo7N9Gh+Ams6sO6hiOUs4ud02wJahBBc
-	PkVE5KtC2a7+gX4auFFE6I8vuAfZaCRcoh7cLHltxHxwpO4/rLLRDqB3FJfMSrXhT6UUBfNggXw
-	NzIIOBS3crLtVIqdTOvEOQ+Q0qA4baGdwBcL/B9jhYU2lclTWjiYXYC2ENykGIa1+ChbuPpW9Nx
-	g=
-X-Gm-Gg: AZFdTZdBaF1ovYa9bxM6xgcSUmWz826lY7Y/ec7xyotN+VapmAt+0mc/fSkR3AQvJAM
-	HexzTl0EcBqyW/uC8e/1EVL60t55EJJd0PT7dDluKy1bATw3ZDYdNKe+EEL2R8IXdOPkY+TjSqe
-	Ruji4hkE3Rf5sT76O/K29NLXEmU9jMF2V+2Xcvapdxed3tI0Z+hJ5UJCfZZBgkU0N6kCuujHzdE
-	MXoSWjCi0IUbB1qFGLwgVYE35Cf7iGXTnRoGEYgEilZ+v/wOmmEBeD1wCBf8rVHcYw2mG0QpqOT
-	sWXMh4d1Dsuht7AMFwVbn08bm+YmyHlvEI+XbwGtD6ybrvKYfE7l4Rv3kEXqSiASLhu3dCOx2MH
-	yyMvrfmDZXhK8tWW/RkjwqmnmkBhhEYDR4p4awvud1FfND8EDsCLmJY3HSiM2HVFa3ZhQPrmVp8
-	OBbmWUZA==
-X-Received: by 2002:a05:7022:7f12:b0:1b5:b713:5e09 with SMTP id a92af1059eb24-1b5b7135fccmr10245694c88.26.1796278884319;
-        Wed, 02 Dec 2026 22:21:24 -0800 (PST)
-X-Received: by 2002:a05:7022:7f12:b0:1b5:b713:5e09 with SMTP id a92af1059eb24-1b5b7135fccmr10245676c88.26.1796278883829;
-        Wed, 02 Dec 2026 22:21:23 -0800 (PST)
-Received: from hu-kkavita-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38747a7067asm1274780eec.12.2026.12.02.22.21.21
+        d=1e100.net; s=20260707; t=1796279041; x=1796883841;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZqrU1pLQSH08cJP1lU2TM6lDnb3xnBb9W07Iwf4v4b0=;
+        b=H4GCUkIcqbgOA9zjA1etebdq6zQUPOVECRfebVBCyUIyoru9SKBURMfqJdA1/3ia69
+         5huxC1G0SZQb0BwjDEUZrdDunMInWKOMdv5ehLtl2vNFjIVete9fB1O53bkQdOnkIQmP
+         uwUb+IrtXEE0WKd90yM8l9oIdB3pVhu+4GGq35aVeJc8es+W0VHZTdLfsxwFnApuBPOI
+         a8vnVFUQmDYXEcfblfFf1C6+b4x3fmxc+W6n/ZWr39dHqF6yP1JSlFrYATfcTsZO3EHF
+         CZWEfe3WfUpOZTQuj6Wc21o2ZPY+d/eE2Ku8jcWQIXp/BSwlfhhLkONiuVkCCOQjx7fR
+         W+7A==
+X-Forwarded-Encrypted: i=1; AL+hErGAbgzMXzCRfv+dPbW4nEXHZUUjmvoGvq9ZKVcCVM5FVBSCBQm2ZEV43vLFGfQtQqT3tBnlIxnUHw9HzRw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/a5xfyQFGQM4AMxvt4ogD5tH5RZM9VY5ZXSVtms4+OwcapANXg
+	bedsNcxemSIpX4pk3yEOuPNDgFiwtMnIa9fBCt62nfskrblm5J+5MGce
+X-Gm-Gg: AZFdTZdPdGEogPEH6ECqDLG5YqPvJ208rnDqMz26O5ibRdGAjcCEuTKLynLk/NF21e9
+	4gkU2lXEP1HKL114pv2uARbCM2GKnfiAE59zJlDg/WYsWAig+rBWTn7aKykQXWeV+6b+o0oXxKA
+	Dh0qUlvOd3XbN8lq4/LFc56L7m2g5C+y8PpuRFJgzMPhprIIxhvYGWnj7RxJtXwxFJ6JdFITe70
+	ZPELCsfn8cbNkfn+7dH5RvQC1W845Zf7ycNT7StyVEsAcVFtF+70ClyumSSJnJTTqIuEyalzOt4
+	gO7q16yekhpH3JCLRYC72yluxocN8PH5a2J4PjyJAmsqsnrGAEdxcII2SBEC/GUJf/KDlVh0mZM
+	GruQ5gHKl4QENlIx+jiqHanZBe6UdQV7ZKbIyHkVKhm5yqTnl7p8Dcq7jHLlN72XHUuYwOZU1+g
+	fmtEBOR33fP2rdk0oqbf2AgaKFxspx0CcG35s2zO0/XJ/AEBXWQnVo/j/4q4XYBWNtrYXKjNeko
+	2Tls4N/Ovd6L/Az9CG0HY+jtyNXJXcAsTDcxytVSHHm32r/Ikb2zaAPyjcPhGvTzvPvWbMp4hau
+	GuRsKYvkmDPAHT2BoEwQohcy5PDdQW2M84UCS68lcfO6RzVc6QlI9/dLlYlljEcyeJnZOOz/kBL
+	hyxOOP2fyZhzRbEjyVRDSoV6eLweIUp/DvxOaiu0vl0BEaIbgIw==
+X-Received: by 2002:a05:7300:ce0f:b0:386:b827:de97 with SMTP id 5a478bee46e88-386b827e2ffmr33863444eec.34.1796279040655;
+        Wed, 02 Dec 2026 22:24:00 -0800 (PST)
+Received: from [127.0.1.1] (M106072044160.v4.enabler.ne.jp. [106.72.44.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm122877211eec.15.2026.12.02.22.23.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:21:23 -0800 (PST)
-From: Kavita Kavita <kavita.kavita@oss.qualcomm.com>
-To: akpm@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org, kavita.kavita@oss.qualcomm.com,
-        veerendranath.jakkam@oss.qualcomm.com
-Subject: [PATCH] .mailmap: add entry for Kavita Kavita
-Date: Thu,  3 Dec 2026 11:47:21 +0530
-Message-Id: <20261203061721.2486193-1-kavita.kavita@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+        Wed, 02 Dec 2026 22:24:00 -0800 (PST)
+From: Krzysztof =?utf-8?q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>, Michael S. Tsirkin <mst@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>, Jason Wang <jasowang@redhat.com>,
+ Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject:
+ [PATCH] vhost/vsock: wait for RCU grace period before rehashing guest_cid
+Date: Thu, 03 Dec 2026 06:22:39 +0000
+Message-ID: <179627895906.335073.17960904565008606745@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,58 +101,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNSBTYWx0ZWRfX7hd33ycEXY58
- 86Mg0JRgaW7bjTPa3ermC9C5J69sh9/wBAWk+gu/3xkPeZCKKxG98IcjxvdV0MYwqswsDDldNvD
- tCSWla6hv8nG156aQoTi2PXxrBFl9jVV5vNFHYDIplfCrREsIaVlHsDUiJDhPimsN0yM7pT7zjZ
- QwD+/A9PPC87Gs3pGluyGfurVt7F3QQI15hM17M4sHV/lajYMH/pvPgHIXSM1owCAAJFLmzsHyR
- leRFwSIaCS00kCdhBrnIAtNsUXbs78FIkHaMFSBQJcBUFmf3RZH/RFZ615DdciSsuGtqri+PxMf
- at4XmuyoM+uSnuXemA17kZemO+7mgMRKZIwYZn8c8x7whgLpamyuucIvpyGlctihY/REPz1uECk
- BC1m+x/YBV/TbtyFDxxnykgu2HV/xM+KACBoiUGSCQI5Wq6Az3sk7zBk/sxuv3CC39TnjQNKBrg
- ExxuTc/JOTR91cJd5sg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNSBTYWx0ZWRfXySuEGA9wpXXJ
- afGuVJE4yjH8bP0Q8JE2CAho05uDe4bZOO9HWqSfT1w3fp9MyEKmNLvVct/KiMktpkdTobMf9GV
- 84wr+mL1V73YoyS+YNP7lbz2cyXdLtQ=
-X-Proofpoint-GUID: fafSpQiNOaX8pJ1uF-Dvk6Fy-VNLqFI6
-X-Authority-Analysis: v=2.4 cv=B4IsQ+tM c=1 sm=1 tr=0 ts=6b110a64 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=COk6AnOGAAAA:8 a=LpQP-O61AAAA:8 a=82irRftXAAAA:8
- a=DfNHnWVPAAAA:8 a=cm27Pg_UAAAA:8 a=tz1kC0FkxuHVo7_7glgA:9
- a=vr4QvYf-bLy2KjpDp97w:22 a=TjNXssC_j7lpFel5tvFf:22 a=pioyyrs4ZptJ924tMmac:22
- a=h8PzVwtbvIW0j_qOr95F:22 a=rjTVMONInIDnV1a_A2c_:22
-X-Proofpoint-ORIG-GUID: fafSpQiNOaX8pJ1uF-Dvk6Fy-VNLqFI6
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 clxscore=1011
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030025
 
-Map past iterations of my e-mail address to the current one.
+vhost_vsock_set_cid() (drivers/vhost/vsock.c:832-867) updates a struct
+vhost_vsock's guest_cid and re-inserts its embedded struct hlist_node
+hash into the global 256-bucket RCU hash table vhost_vsock_hash
+(DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8), line 46) by calling
+hash_del_rcu(&vsock->hash) followed immediately by
+hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) with no
+intervening synchronize_rcu() grace period.
 
-Signed-off-by: Kavita Kavita <kavita.kavita@oss.qualcomm.com>
+In addition:
+
+1. No early return when other == vsock: Re-invoking
+   VHOST_VSOCK_SET_GUEST_CID with the device's existing CID falls
+   through to hash_del_rcu() + hash_add_rcu() on the same bucket without
+   a grace period.
+2. Unsynchronized plain accesses to vsock->guest_cid:
+   vhost_vsock_set_cid() performs a plain store (vsock->guest_cid =
+   guest_cid;, line 862) while vhost_vsock_get() (line 81, under
+   rcu_read_lock()) and vhost_vsock_handle_tx_kick() (line 575, under
+   vq->mutex only) perform plain loads without READ_ONCE()/WRITE_ONCE().
+   (By contrast, vsock->ever_started in the same file already uses
+   READ_ONCE() at line 311 and WRITE_ONCE() at line 640.)
+
+Overwriting vsock->hash.next via hash_add_rcu() before active RCU
+readers have exited their read-side critical sections violates the core
+hlist_del_rcu() contract: readers currently positioned on the rehashed
+node are silently redirected into the destination bucket (or back to the
+head of the same bucket). As a result, concurrent lockless lookups for
+unrelated live VMs sharing the same 8-bit hash bucket can falsely return
+NULL—causing dropped packets (-ENODEV), missed cancel_pkt purges,
+erroneous ECONNRESET teardown of healthy VMs' sockets in
+vhost_vsock_reset_orphans(), or repeated/looping traversal within an
+rcu_read_lock() critical section.
+
+Fix summary:
+
+- Return 0 immediately when other == vsock (eliminates redundant
+  same-CID rehash).
+- Serialize per-device CID updates with vsock->dev.mutex.
+- When reassigning an already-hashed vsock (vsock->guest_cid != 0):
+  unlink via hash_del_rcu(), clear vsock->guest_cid to 0 (WRITE_ONCE),
+  release vhost_vsock_mutex, call synchronize_rcu(), re-check
+  vsock_find_cid(guest_cid) and (under vhost_vsock_mutex)
+  vhost_vsock_get(guest_cid, vsock->net) before re-inserting. Clearing
+  vsock->guest_cid to 0 while unlinked ensures that if the re-check
+  loses a race (-EADDRINUSE), vhost_vsock_dev_release() will not
+  double-delete &vsock->hash.
+- Use READ_ONCE()/WRITE_ONCE() for vsock->guest_cid on lockless
+  read/write paths.
+
+Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Woś <krzysztof.wos@gmail.com>
 ---
- .mailmap | 1 +
- 1 file changed, 1 insertion(+)
+Base-commit: d06ce6f1eb5e (torvalds/linux)
 
-diff --git a/.mailmap b/.mailmap
-index 21af99838271..55cf2c28cd67 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -519,6 +519,7 @@ Kalle Valo <kvalo@kernel.org> <quic_kvalo@quicinc.com>
- Kalyan Thota <quic_kalyant@quicinc.com> <kalyan_t@codeaurora.org>
- Karthikeyan Periyasamy <quic_periyasa@quicinc.com> <periyasa@codeaurora.org>
- Kathiravan T <quic_kathirav@quicinc.com> <kathirav@codeaurora.org>
-+Kavita Kavita <kavita.kavita@oss.qualcomm.com> <quic_kkavita@quicinc.com>
- Kay Sievers <kay.sievers@vrfy.org>
- Kees Cook <kees@kernel.org> <kees.cook@canonical.com>
- Kees Cook <kees@kernel.org> <keescook@chromium.org>
+Locking notes:
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
--- 
-2.34.1
+Two locking invariants matter when inserting synchronize_rcu() into
+vhost_vsock_set_cid():
 
+1. Do NOT hold global vhost_vsock_mutex across synchronize_rcu():
+   Holding a global mutex across an RCU grace period stalls all
+   concurrent vhost_vsock_set_cid() and vhost_vsock_dev_release() calls
+   system-wide and is poor kernel practice.
+2. **Serialize concurrent VHOST_VSOCK_SET_GUEST_CID calls on the same
+   vsock fd**: vhost_vsock_dev_ioctl() is an unlocked_ioctl and
+   currently does not hold vsock->dev.mutex when calling
+   vhost_vsock_set_cid(). If vhost_vsock_mutex is dropped around
+   synchronize_rcu(), two threads invoking SET_GUEST_CID concurrently on
+   the same fd would race on vsock->hash (risking double hash_del_rcu()
+   or concurrent hash_add_rcu()). Taking vsock->dev.mutex as the outer
+   per-device lock in vhost_vsock_set_cid() prevents same-fd races and
+   establishes a clean lock hierarchy (vsock->dev.mutex ->
+   vhost_vsock_mutex), as vhost_vsock_dev_release() releases
+   vhost_vsock_mutex before calling vhost_vsock_stop() (lines 804 vs.
+   819) and no other site nests the two locks.
+
+Note on vsock_find_cid() re-check: Calling vsock_find_cid(guest_cid)
+after synchronize_rcu() and before re-acquiring vhost_vsock_mutex
+preserves the exact existing lock ordering (never calling
+vsock_find_cid() while holding vhost_vsock_mutex).
+
+Tradeoff of Option A: If VM A attempts to change its CID from C1 to C2
+and VM B claims C2 during the synchronize_rcu() window, VM A's ioctl
+returns -EADDRINUSE and VM A is left unhashed (guest_cid == 0) rather
+than retaining C1. Because changing a live VM's CID concurrently with
+another VM racing for the same CID is already an exceptional error path
+(and existing callers do not expect live sockets on C1 to survive a CID
+change), leaving guest_cid == 0 is safe and prevents double-unlink on
+release.
+
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 88a310390..e8000c72c 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
+ 
+ 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+ 				   lockdep_is_held(&vhost_vsock_mutex)) {
+-		u32 other_cid = vsock->guest_cid;
++		u32 other_cid = READ_ONCE(vsock->guest_cid);
+ 
+ 		/* Skip instances that have no CID yet */
+ 		if (other_cid == 0)
+@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
+ 		hdr = virtio_vsock_hdr(skb);
+ 
+ 		/* Only accept correctly addressed packets */
+-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
++		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+ 		    le64_to_cpu(hdr->dst_cid) ==
+ 		    vhost_transport_get_local_cid())
+ 			virtio_transport_recv_pkt(&vhost_transport, skb,
+@@ -832,6 +832,7 @@ static int vhost_vsock_dev_release(struct inode *inode, struct file *file)
+ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ {
+ 	struct vhost_vsock *other;
++	int ret = 0;
+ 
+ 	/* Refuse reserved CIDs */
+ 	if (guest_cid <= VMADDR_CID_HOST ||
+@@ -842,28 +843,53 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 	if (guest_cid > U32_MAX)
+ 		return -EINVAL;
+ 
++	mutex_lock(&vsock->dev.mutex);
++
+ 	/* Refuse if CID is assigned to the guest->host transport (i.e. nested
+ 	 * VM), to make the loopback work.
+ 	 */
+-	if (vsock_find_cid(guest_cid))
+-		return -EADDRINUSE;
++	if (vsock_find_cid(guest_cid)) {
++		ret = -EADDRINUSE;
++		goto out_dev;
++	}
+ 
+ 	/* Refuse if CID is already in use */
+ 	mutex_lock(&vhost_vsock_mutex);
+ 	other = vhost_vsock_get(guest_cid, vsock->net);
+-	if (other && other != vsock) {
+-		mutex_unlock(&vhost_vsock_mutex);
+-		return -EADDRINUSE;
++	if (other) {
++		if (other != vsock)
++			ret = -EADDRINUSE;
++		goto out_hash;
+ 	}
+ 
+-	if (vsock->guest_cid)
++	if (vsock->guest_cid) {
+ 		hash_del_rcu(&vsock->hash);
++		WRITE_ONCE(vsock->guest_cid, 0);
++		mutex_unlock(&vhost_vsock_mutex);
++
++		/* Wait for concurrent RCU readers before reusing vsock->hash */
++		synchronize_rcu();
+ 
+-	vsock->guest_cid = guest_cid;
++		if (vsock_find_cid(guest_cid)) {
++			ret = -EADDRINUSE;
++			goto out_dev;
++		}
++
++		mutex_lock(&vhost_vsock_mutex);
++		if (vhost_vsock_get(guest_cid, vsock->net)) {
++			ret = -EADDRINUSE;
++			goto out_hash;
++		}
++	}
++
++	WRITE_ONCE(vsock->guest_cid, guest_cid);
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
++out_hash:
+ 	mutex_unlock(&vhost_vsock_mutex);
++out_dev:
++	mutex_unlock(&vsock->dev.mutex);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int vhost_vsock_set_features(struct vhost_vsock *vsock, u64 features)
