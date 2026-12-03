@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336085;
-	b=P27rbC0zxk1Kbk54l5wc0JZIXgMlDY6TzncGbvaoxdzuukR6d7WhHliv8Gphn4ayzkbt
-	 jjVKALqD4VGEy+rm1y1sj0pEg+97dxb7SWcdyF6erapojIFooeB1Igv3H/fo9D3aZ14nx
-	 vH7EqIPuXCsRGH3yZUVNeH8lrDZAavQ+FWbRfY4jzxXQ5aGS7t7AmncUtE0vM7qfg6e1g
-	 dX38Pit3XjPzv1nsVKF7chl459mk5V6UQWDSfwjxFNiJsWTk/d1HwjL/LXuK4hwZsDdSK
-	 0ZfF0JkHlRO3/vJUMqLSXqAb6eISL5+3DLosdat2xUu3uDzGZIdeo3VdwJAjYNeQDhQ==
+	t=1796336103;
+	b=rNhi59MIANEWHqdn1rHbq4keevpDyHJoasGXLp64foaDEVhQW3ly5hAfraCCl+htEUm3
+	 +3ouVjz9fjGDaTOsVZVwwgyc4iKxcT6bEcKvde1ctrT0SDqj8ihXQ9RV9H34WYB+tIgf1
+	 vTN7VL/oj910Dv/W7MNz1gH0jhh//r76GgnweBKPwQmZh4pWyKhmDDdSw1EOHkX6MaOVA
+	 1JKrezLRnAzYOGTgc46EVVbKM2Dbr2mXtPK8+RTVEPvLyJg5BuQ2qnmcOb41n0ZqWQBZu
+	 FTdVtYlVRIIhtSH54Q1fbkWpvPM/7dXQYXeHVpM+QsNHf6UlMewwzEwAx38eoMZfmGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336085;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K6RtAfQrLKoDLaU/zBvV4op02/vOsrpo/SCi6ICUI1M=;
-	b=s781FX8rR4oK/+oXRk4FYhszXoss4a8MJljhC3cRcENOwSEDZ+BT7wpuUIx92lHsk9JL
-	 QeyEVw+MAVJnOcYfkmhaXAEHVRg9u2NDfYw5gefPLdLOHqw3+QUzEzHjPgjcZDoT1LjG0
-	 d+1x/3Q1X6CH0qMQ8sovwWyI/q8A9xsq8uwaf1Ge+pAa86XuexPbCrzrDYqRBUn1/yiaL
-	 LjJ/vJBp9BCmNbxV8UQ2qozqF6b4xbbEbdXRnBVfr2zE0M5zKjZH2KynfrVFFDaJLBjhm
-	 KGc1s7nFagfb1LfPW2Ie8ibu7qM6zFXgp+ULJugskCi4ARGO3goI5psxm9o0pnv7aDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=KK8bGuZlVUjrTdnM0LaR9YKqgkqqCPxiX+z3HPfsoA4=;
+	b=kMd0GViEe/UoR4j2Z1OXazcivSw0LgnQI+ova5zVDiZ7yderbEXvu51mi6O5Q6yU8a2T
+	 OLIUi9nxGhrp/O7/ebeeBsxy5QvY9xhgMFIVn4wCI0bQxV44KPlFzXlOn6s27av6UIW3C
+	 LsNEc/HfE8ZgGnrnPji8iSIzlOctnDKqaD3TMdwxxRZ0w284ygam9bODHH+//rQ1H81f0
+	 MaNZHsXd3av6kfcAsVUS/bWanI3/4oZCyY7ws6FZOjsnd6qZHA8i59SbdRLEXFTCHENUo
+	 1SQNKObfdMvbdRCNYHQxZkupRlb3iLHTGlP3aHrmX+lX6ZV8ODxyTdAjWjFBL+F4O+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8VOPIxb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U0JmeyuN;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFBF606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCB5606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCB5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8VOPIxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA001F00935
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:14:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336084;
-	bh=K6RtAfQrLKoDLaU/zBvV4op02/vOsrpo/SCi6ICUI1M=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=c8VOPIxbCvlUJU7MRKLCdzUrpt2grJ7kous6h4DIV9y0mtQl1vQqBn4zClU77SqGP
-	 E8U9kKk+8dFmlp0zVwdbajLxrjJKs6NDLfALMgzR6tVmL+BYD0QABuljkhFEnBq99Y
-	 XOpitgg6GRtamEjZozUVLIvQUe9cxnwlZ0QEc49KR09x1fE/MlV0Ke/KpRSJVC22ZF
-	 tt+keFCaPVg7KvBcQmsGPEgYv8+tFoSMLo1jdaZi2v40zU1M5hiZTuZS+Hd7WBNiuh
-	 2gqyOm8RS+WvbrUkwGbaFHfaX9SfP59O7y99jn8y4Jez4xXuD/a/Fw6S1ElEd9RwQu
-	 W0UZrDFaouafA==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c523a954b36so56126966b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:14:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHNjuMiG3JheIwKRuXKG7hgk1fr+MiljeRmUNOGPFAqMne92DoxFTgsWXMNFO+1HqKeXcs2Wz0E/GFsqBw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/A9FNh+eCdTBhDsnMVelR+1CXPl843tLYS4o0F7gKekcAOr1hV
-	5P9V+eAp4tvKU3ZfNZkZHyPWZFoYJaux3VXQuqjfbQzEPGt8RtJ0rpvLUy8o7eYTqNyVWwFAvPf
-	FC3EEL45d5h1qDSP6jwEJKFADX3BmIAY=
-X-Received: by 2002:a17:907:6093:b0:c52:5b03:6224 with SMTP id
- a640c23a62f3a-c52624b581bmr283466b.21.1796336083589; Thu, 03 Dec 2026
- 14:14:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U0JmeyuN
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5fad69bso413179c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:15:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796336102; x=1796940902; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KK8bGuZlVUjrTdnM0LaR9YKqgkqqCPxiX+z3HPfsoA4=;
+        b=U0JmeyuN22fozTkmChZyOVtISPPdLo+BSdiOScTX96Vx0JnjSlRA6ZfzklU9rqgPGz
+         SP83iGU6O15T/gDYOilvluXfiNEdO+QlL+fXPmM3n0JbeQ9FdmazzY8nbO7+gFJhcgp4
+         R7pzQcukfJb0OyMh42qF2AKUV5IWuMFkGW8AA45+ZQINSPbLdEGy3wb9ucSLElEMK/5y
+         BAJMl++xKGMVPXKmRC6DBoAwYLxK/iWn+zWQMMjB/4nu8nrpIKIbHTZ6ygTd9nU40jJG
+         5E/W4KtzHr5SY+fObh8WTMDI1cLWB0bv3CaUk+W1zTz9ZwftOECni1ZrcjgwzU7Ne2OW
+         Z9vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796336102; x=1796940902;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KK8bGuZlVUjrTdnM0LaR9YKqgkqqCPxiX+z3HPfsoA4=;
+        b=lJ5KFgNUlRfpLaER6uDSEmAak29y/KvHo8zhBAiryDd4f2ic+D2cfh5eQNTqA4VYP4
+         0xLrWOAYBppgomRywrrY4HplTPxB3AftgID00V/KsisnvhZcao7X6mnJ3DvosQ0zeryy
+         9nYav0V36B+Xm44M/6Jxr9HfYOpL8Sy1LYqWeQbofMG6rHt7ehehN3AyyVUmYc/QY1ti
+         yhw2kFd8FhMmBgofXZCBmO98CnH6JxlrWSF8m49/023WDuGLT+MNA2qpkbyYrQhiD2Hn
+         ONpUZYaulXklXERFygxzXYq/t7yAI2A79orELdwShmpWD4Gx7QkBWi+zn8seGY3le08i
+         ZZRw==
+X-Forwarded-Encrypted: i=1; AL+hErFbQhpEmJTfR+gUY5VkwpscIsfeZyg+0fBdd/aYX+puLxA+fVXbqwBVFoHPpqc4YooGWevUV432Q44lvyY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/n8ozXcV5pCUsh/6IUAtFMGbNwW9X1RgiVxAC1wDsZH0YG7IWk
+	7gytpdj8oHOvEdSj1dTrSHkdLuEixXUmYxOW8XzVih/0N8LCLcbH50f2VIYsryQkmwzT1yc0n3a
+	d6dhf8umIsg==
+X-Received: from dly1-n2.prod.google.com ([2002:a05:701b:2041:20b0:1b5:717d:2654])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9d9:10b0:1b5:5fe5:78d1
+ with SMTP id a92af1059eb24-1b5d70c58dbmr216267c88.11.1796336101369; Thu, 03
+ Dec 2026 14:15:01 -0800 (PST)
+Date: Thu,  3 Dec 2026 14:14:59 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,126 +75,244 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261203220010.1302207-1-nphamcs@gmail.com>
-In-Reply-To: <20261203220010.1302207-1-nphamcs@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 14:14:31 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
-X-Gm-Features: Aa3M54r_bI-qhKgyb0xJU4fZxfvxnV0Rm2v4ZaAngFg0HLXFAmFD37sdQacoDzw
-Message-ID: <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
-Subject: Re: [PATCH v7 00/20] mm: mandatory virtual swap
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Hugh Dickins <hughd@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Arnd Bergmann <arnd@arndb.de>, 
-	Karl Mehltretter <kmehltretter@gmail.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
-	Marco Elver <elver@google.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-	"Borislav Petkov (AMD)" <bp@alien8.de>, Jeff Layton <jlayton@kernel.org>, linux-doc@vger.kernel.org, 
-	cgroups@vger.kernel.org, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203221459.1567050-1-irogers@google.com>
+Subject: [PATCH] perf build: Fix bpf-gcc skeleton codegen and CO-RE relocations
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>
+Cc: Suchit Karunakaran <suchitkarunakaran@gmail.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 2:00=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
->
-> Changelog
->
-> * v6 [v6] -> v7
->     * Append five patches that make vswap mandatory after the optional
->       implementation. Keep all swap counts, cache entries and ordinary
->       cgroup ownership at the virtual slot.
->     * The mandatory conversion removes 437 lines net across 19 files.
->       Calls to swap_is_vswap() or is_vswap_entry() fall from 61 to 25,
->       excluding definitions and assertions. Physical cluster metadata
->       shrinks by 16 bytes on x86-64 with CONFIG_MEMCG.
->     * Rebase onto mm-unstable. Keep the cluster XArray in this series;
->       the v7-compatible VM_SPARSE variant is evaluated separately.
->     * Restructure the patches for review. Keep I/O preparation ahead
->       of virtual-entry storage and allocation, and split allocation
->       from the zswap/zero backends.
->     * Split physical backing into allocator, backing-lookup, swapoff
->       preparation and final wiring patches. Register the physical
->       backend with the virtual layer.
->     * Walk PTEs and shmem for physical swapoff. Extend cache-only
->       backing reclaim to allocation-range scans.
->     * Fix cgroup v1 accounting and failed zswap writeback rollback.
->       Register the vswap statistic only in swap builds.
->     * Enable 32-bit with a one-word vtable.
->     * Expand the zswap shrinker benchmarks and add MariaDB read/write
->       results.
+When building perf with CC=gcc and bpf-gcc installed, commit
+63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
+selects bpf-gcc -O2 by default for tools/perf BPF skeletons. Several
+BPF skeletons compile with bpf-gcc -O2 yet fail at runtime during
+libbpf relocation or kernel BPF verification:
 
-Not sure what others prefer, but I usually put the changelog at the
-end, and only the most recent one with a link to the previous version.
-This avoids the cover letter getting too large.
+1. -fivopts strength-reduces bounded array loops over BPF map values
+   (such as bperf_cgroup.bpf.c) into PTR_TO_MAP_VALUE != PTR_TO_MAP_VALUE
+   end-pointer comparisons. In kernel/bpf/verifier.c, is_branch_taken()
+   returns unknown for non-packet pointer comparisons, causing the
+   verifier to explore one iteration past the map value end and reject
+   the program with -EACCES. Pass -fno-ivopts so bpf-gcc preserves
+   scalar loop induction variables.
 
-[..]
+2. -fipa-sra and -fpartial-inlining outline cold tails of static BPF
+   functions into .isra/.part subprogram clones (such as
+   task_traced.part.0 in augmented_raw_syscalls.bpf.c and do_exit.part.0
+   in syscall_summary.bpf.c) without .BTF.ext func_info entries, causing
+   libbpf call relocation to fail with -ENOENT. Pass -fno-ipa-sra and
+   -fno-partial-inlining.
 
-> II. Design
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Patches 1-15 build the optional vswap implementation, roughly equivalent
-> to v6 in functionality. Patches 16-20 then make it the common layer for
-> ordinary swapping.
+3. -ftree-loop-im and -fmove-loop-invariants treat CO-RE LDIMM64
+   relocation builtins as pure loop-invariant constants and hoist them
+   out of bpf_core_field_exists() conditional blocks into enclosing loop
+   preheaders (such as cgrp_old->ancestor_ids in bperf_cgroup.bpf.c).
+   When the guarded field is absent on the running kernel, libbpf
+   poisons the hoisted LDIMM64 with call 195896080 on an unconditionally
+   reachable path. Pass -fno-tree-loop-im and -fno-move-loop-invariants.
 
-I assume that if we decide to go this route we will fold these patches
-into the series (i.e. start with always-on vswap to begin with)?
+4. In sample_filter.bpf.c, accessing members inside the anonymous inner
+   structs of union perf_sample_weight and union perf_mem_data_src
+   through preserve_access_index kctx->data causes bpf-gcc to emit CO-RE
+   relocations rooted at anonymous struct types, which libbpf rejects
+   with -EINVAL. Read the named union words (.full and .val) into local
+   union variables before extracting the subfields.
 
-[..]
+5. In lock_contention.bpf.c, collect_zone_lock() and collect_lock_syms()
+   use C offsetof() on preserve_access_index structs (pglist_data, zone,
+   rq___new, and rq___old), which bpf-gcc evaluates to compile-time
+   offsets without emitting CO-RE field offset relocations (computing
+   offset 0 for struct rq___new.__lock). Use the 1-argument
+   bpf_core_field_offset(ptr->field) and bpf_core_field_exists(ptr->field)
+   forms via typed NULL pointers so bpf-gcc emits BTF CO-RE relocations.
 
-> III. Mandatory vswap
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> In the v6 version, vswap keeps separate virtual and direct physical swap
-> paths.
->
-> At the last vswap sync, we discussed making vswap mandatory to simplify
-> the implementation. Patches 16-20 apply this conversion after the
-> optional vswap implementation.
-> Anonymous and shmem swapping use virtual entries throughout, with swap
-> counts, swapcache and cgroup ownership held at the virtual slot.
->
-> Physical swap supplies disk backing and raw hibernation slots. Its swap
-> table records reverse mappings to virtual slots, so backing reclaim can
-> find the owner directly. Compressed zswap entries live in the vtable,
-> removing per-device zswap trees. Initialize vswap automatically when
-> CONFIG_SWAP is enabled, and move virtual-only fields out of physical
-> clusters.
+6. -fif-conversion, -fif-conversion2, -fssa-phiopt, -fschedule-insns,
+   and -fschedule-insns2 convert pointer NULL checks into branchless
+   (-ptr | ptr) >> 63 pointer ALU (rejected with "pointer |= pointer
+   prohibited") or schedule non-trapping pointer offsets (such as
+   rq + lock_off in collect_lock_syms) ahead of their NULL or bounds
+   checks (rejected with "pointer arithmetic on ptr_or_null_
+   prohibited"). Disable those passes for bpf-gcc builds.
 
-This section should call out the extra memory overhead when zswap is
-not used. More generally, I think the cover letter should call out the
-memory overhead for zswap and non-zswap cases (I believe the former is
-0?).
+Fixes: 63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/bpf_skel.mak                       | 19 ++++++-
+ .../perf/util/bpf_skel/lock_contention.bpf.c  | 15 ++++--
+ tools/perf/util/bpf_skel/sample_filter.bpf.c  | 52 ++++++++++++-------
+ 3 files changed, 61 insertions(+), 25 deletions(-)
 
->
-> IV. Benchmarks
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Highlights
-> ----------
->
-> The largest gain is with zswap and its shrinker. Host usemem throughput
-> rises about 47% and wall time falls about 32%; kernel build wall time
-> falls 3.6%. With zswap, usemem free time falls about 10-11%. MariaDB TPS
-> rises 11.7% with the shrinker and 6.8% without it. Mean p95 latency
-> falls 12.0% and 6.2%, respectively.
->
-> Overall wall-time and throughput regressions are mostly a few percent in
-> tight-memory microbenchmarks. Some separate costs are larger: cgrouped
-> SSD usemem free time rises 3.8% and host-zram free time rises 7.0%.
-> These overheads are a tradeoff for simplification: ordinary swapping
-> shares the virtual layer, removing separate direct physical paths.
+diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
+index 7b7edf506509..400e84c4fd34 100644
+--- a/tools/perf/bpf_skel.mak
++++ b/tools/perf/bpf_skel.mak
+@@ -32,7 +32,24 @@ ifeq ($(CONFIG_PERF_BPF_SKEL_BPF_GCC),y)
+   QUIET_BPF_CC = $(QUIET_BPF_GCC)
+   IS_LITTLE_ENDIAN := $(shell $(CC) -dM -E - </dev/null | \
+ 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
+-  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident -DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
++  # Disable GCC passes that emit BPF code rejected by libbpf or the verifier:
++  # - -fno-ivopts: keep scalar loop counters instead of PTR_TO_MAP_VALUE
++  #   pointer-equality latches that is_branch_taken() cannot bound.
++  # - -fno-ipa-sra -fno-partial-inlining: avoid .isra/.part subprogram clones
++  #   that omit .BTF.ext func_info records.
++  # - -fno-tree-loop-im -fno-move-loop-invariants: keep CO-RE relocations
++  #   inside bpf_core_field_exists() guards instead of hoisting them into loop
++  #   preheaders where libbpf poisons missing-field relocations.
++  # - -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt
++  #   -fno-schedule-insns -fno-schedule-insns2: prevent converting pointer
++  #   NULL checks into branchless (-ptr | ptr) >> 63 pointer ALU or hoisting
++  #   pointer arithmetic above NULL / bounds checks.
++  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident \
++		-fno-ivopts -fno-ipa-sra -fno-partial-inlining \
++		-fno-tree-loop-im -fno-move-loop-invariants \
++		-fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt \
++		-fno-schedule-insns -fno-schedule-insns2 \
++		-DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
+ 		-D__TARGET_ARCH_$(SRCARCH) $(if $(IS_LITTLE_ENDIAN),-mlittle-endian,-mbig-endian)
+   BPF_SYS_INCLUDES = $(call get_sys_includes,$(CC),)
+ else
+diff --git a/tools/perf/util/bpf_skel/lock_contention.bpf.c b/tools/perf/util/bpf_skel/lock_contention.bpf.c
+index 0d9c6f55050e..d4c4ddf0f979 100644
+--- a/tools/perf/util/bpf_skel/lock_contention.bpf.c
++++ b/tools/perf/util/bpf_skel/lock_contention.bpf.c
+@@ -925,12 +925,14 @@ struct rq___new {
+ 
+ static void collect_zone_lock(void)
+ {
++	struct pglist_data *pgd_null = NULL;
++	struct zone *zone_null = NULL;
+ 	__u64 nr_zones, zone_off;
+ 	__u64 lock_addr, lock_off;
+ 	__u32 lock_flag = LOCK_CLASS_ZONE_LOCK;
+ 
+-	zone_off = offsetof(struct pglist_data, node_zones);
+-	lock_off = offsetof(struct zone, lock);
++	zone_off = bpf_core_field_offset(pgd_null->node_zones);
++	lock_off = bpf_core_field_offset(zone_null->lock);
+ 
+ 	if (contig_page_data_addr) {
+ 		struct pglist_data *contig_page_data;
+@@ -979,19 +981,22 @@ static void collect_zone_lock(void)
+ SEC("raw_tp/bpf_test_finish")
+ int BPF_PROG(collect_lock_syms)
+ {
++	struct rq___new *rq_new = NULL;
++	struct rq___old *rq_old = NULL;
+ 	__u64 lock_addr, lock_off;
+ 	__u32 lock_flag;
+ 
+-	if (bpf_core_field_exists(struct rq___new, __lock))
+-		lock_off = offsetof(struct rq___new, __lock);
++	if (bpf_core_field_exists(rq_new->__lock))
++		lock_off = bpf_core_field_offset(rq_new->__lock);
+ 	else
+-		lock_off = offsetof(struct rq___old, lock);
++		lock_off = bpf_core_field_offset(rq_old->lock);
+ 
+ 	for (int i = 0; i < MAX_CPUS; i++) {
+ 		struct rq *rq = bpf_per_cpu_ptr(&runqueues, i);
+ 
+ 		if (rq == NULL)
+ 			break;
++		barrier_var(rq);
+ 
+ 		lock_addr = (__u64)(void *)rq + lock_off;
+ 		lock_flag = LOCK_CLASS_RQLOCK;
+diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+index e5666d4c1722..9ddac8e5cd78 100644
+--- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
++++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+@@ -124,14 +124,19 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return kctx->data->period;
+ 	case PBF_TERM_TRANSACTION:
+ 		return kctx->data->txn;
+-	case PBF_TERM_WEIGHT_STRUCT:
++	case PBF_TERM_WEIGHT_STRUCT: {
++		union perf_sample_weight weight = {
++			.full = kctx->data->weight.full,
++		};
++
+ 		if (entry->part == 1)
+-			return kctx->data->weight.var1_dw;
++			return weight.var1_dw;
+ 		if (entry->part == 2)
+-			return kctx->data->weight.var2_w;
++			return weight.var2_w;
+ 		if (entry->part == 3)
+-			return kctx->data->weight.var3_w;
+-		/* fall through */
++			return weight.var3_w;
++		return weight.full;
++	}
+ 	case PBF_TERM_WEIGHT:
+ 		return kctx->data->weight.full;
+ 	case PBF_TERM_PHYS_ADDR:
+@@ -142,35 +147,44 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return kctx->data->code_page_size;
+ 	case PBF_TERM_DATA_PAGE_SIZE:
+ 		return kctx->data->data_page_size;
+-	case PBF_TERM_DATA_SRC:
++	case PBF_TERM_DATA_SRC: {
++		union perf_mem_data_src src = {
++			.val = kctx->data->data_src.val,
++		};
++
+ 		if (entry->part == 1)
+-			return kctx->data->data_src.mem_op;
++			return src.mem_op;
+ 		if (entry->part == 2)
+-			return kctx->data->data_src.mem_lvl_num;
++			return src.mem_lvl_num;
+ 		if (entry->part == 3) {
+-			__u32 snoop = kctx->data->data_src.mem_snoop;
+-			__u32 snoopx = kctx->data->data_src.mem_snoopx;
++			__u32 snoop = src.mem_snoop;
++			__u32 snoopx = src.mem_snoopx;
+ 
+ 			return (snoopx << 5) | snoop;
+ 		}
+ 		if (entry->part == 4)
+-			return kctx->data->data_src.mem_remote;
++			return src.mem_remote;
+ 		if (entry->part == 5)
+-			return kctx->data->data_src.mem_lock;
++			return src.mem_lock;
+ 		if (entry->part == 6)
+-			return kctx->data->data_src.mem_dtlb;
++			return src.mem_dtlb;
+ 		if (entry->part == 7)
+-			return kctx->data->data_src.mem_blk;
++			return src.mem_blk;
+ 		if (entry->part == 8) {
++			union perf_mem_data_src___new src_new = {
++				.val = src.val,
++			};
++#ifdef __clang__
+ 			union perf_mem_data_src___new *data = (void *)&kctx->data->data_src;
+ 
+-			if (__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
+-				return data->mem_hops;
+-
+-			return 0;
++			if (!__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
++				return 0;
++#endif
++			return src_new.mem_hops;
+ 		}
+ 		/* return the whole word */
+-		return kctx->data->data_src.val;
++		return src.val;
++	}
+ 	case PBF_TERM_UID:
+ 		return bpf_get_current_uid_gid() & 0xFFFFFFFF;
+ 	case PBF_TERM_GID:
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-Do we know what the specific cause of regression is? Is it something
-that can be optimized later while keeping vswap always-on?
