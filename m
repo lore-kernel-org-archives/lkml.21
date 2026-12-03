@@ -1,102 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796328594;
-	b=sgwLDpeDN87qwotBS8gGVW1IrK/mK8mZX5/ZkdrmP+Qw1gRO1kaCOQdUtAbba1/6zhdC
-	 kbhYS42jFacosBj77x2EAqM6pKZnzoWLdD61GGej6MDhFiAOfPZTnr2+nHNhk4vo/4xbO
-	 W/LKpfOLCyu3vPn2NIrCp63ugZ5IgRZ8HjiXViYrCs82idpVi6h97IM2TNI+IFmxTCqLa
-	 bHPsBODMpvBiCyTEtXXVb9/yfrbrx7i1qHjRpSm3IvurOOSzSIVcvJ01EqI2cZpf1/y2K
-	 7ydNXryx9UsUZI2LP5BKJaKyhhmwbo2F+WErjZQzURG/aQphy39z3gTgBHQRW72R7Ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328594;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796328595;
+	b=M5zh1SGc2NIHDSr8caTkSE5USdkdpXJJfkr0Ss+6qHUv7JTzCCf/OrZ7Tc+cOrLlzNij
+	 e75CD3Y/XCitwZ+af/bPJyguIexZxh0CsXMqxk79WOvtP10cNS5zhKw51VTwWxwChdeFT
+	 GZFf2ngjFqrlva3kOFWSJd5NEPvCcf1UKCcs13H6VBa1Blmf1HtBoSMhO5XEPOPdakNx8
+	 TsSxEAx7ubLfYhAOYmboOwrDVUw8P7BalhlARbkOJH9chUYLIO79SLuSsDFEvCdWVKhn8
+	 ugNVr9Z7yPPmZ5/iWFyccnaVfaDKvdvADycRsyH+YmSEXj9XuH9Yi0krtDOMP1Mm9jw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328595;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-	b=SLvfCKVD8cGcHaGE5TQHlkU06dsgS3m8AhdXuIAE2SG8/UoLEpteTQN9c62wDANKqhHX
-	 xKQRZJzgxy01l1uIN2xyCxz6HcSLbS6yrz7mEJN5QwK1mxdbTGKT/IUVxL9XMtfR/9ms6
-	 IKm+2urlC9OipDnY1QwcOMigZBJh01LxQlJTuPqSgTqEJ2FmudEwlaciQPzpjM2BopGhO
-	 nxnkR3NAy3KQWvIF2CpghfL/D+qszMWufif2ESJ8bPjzxO3BAqTTX7OZ0LQOHJsxhSFmv
-	 +4DlcDuxBGGnIuefipZCpaICRN1z3DXaKnMQ2xQ1cIkyE+rpyOVGAgat6JyPP7cVoCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0MZP0+t8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8k5klmpjsRpxxmW92fr5jkytFlIa8tnOnsXy9ZeU0cg=;
+	b=5XY2Cu0+UkGTGwtmZGpmVbQcDesR7flAJluqTC2eD1fn/8jwrheH3kXu0HSuRqFwCraD
+	 rm2Pt3ZwXc8f+Mg8GD6bEzGnF4bv1AJuYemzUubuPn+sw6cwr06SPN3TtYx5lttDLIeYB
+	 v1ZmnqD5vp61RcXEEbAaafEbXYEls8XMMiIu3VCyHx/CLE+lOmYrMc5QWQXi5wHlOLo7l
+	 yjxD1yc87HQWP93vFzJHrlBiEgk6QU8Ub3K4Mp2YR4G2PbFjiR1M9pho5GKj6YVaKm2Cz
+	 u5LCko3lGPLEKfMXREA0cK3wRtaPgf5HgQH8a7eKa4erBPatK7mlHuLIqG0emXrU/ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=noPIpLG5;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11150606A338
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11150606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B98606A690
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:09:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B98606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0MZP0+t8
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d2da1667b2so152942137.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:09:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796328593; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fx9BbZ8F7S8z6dCrKjAvRilkoG/6fkp51jRW5jnDd749do9PowhcW7P6MZi+vbXJsu
-         XG9ZfsoiTr5wlgdJfuuWg5WwiTggyAcQHoP+2B2Hnk+f4+vfhgUSn9AGxm2R9/QaSyIV
-         zE+iA2XUeeryCX3dW/2qoJCRnNW7zPWHUVHcge4lddPKXzjcdVDVlXUC+SFS9usZZ5mB
-         K6R6IchsQZI+tTT/GcwcouTU9h9VdlNrxMI9O5ZwNKIuk6NTnzqD3Qq6U7vwd7rinRhO
-         FETxmz7OlEwTxVqhT2bTxd+vfVlf6KKlW7SKAETxaug+bEK3XrzqrIG4bJiITFJygE6P
-         OsFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        fh=2BCrapViFZ3y3Tc3U/Q0IHajT2TynN8BF6kaHvtMFFk=;
-        b=BbOH00ptK1QJBTaXG64EWwU/ws5QdLdvdFxerKpDwu6ptrWMuJMt/TTpD3BFiHOybQ
-         H3ZfKlHWacLzX8CuqcMCRknWBbyiMoarl5m/XOf/hgHFnXJP1PCNHXUlhObtme+1Lg3B
-         caP8kFYIOXgsEbWnh1cpD0tMy+mAih5qUweDnJEUR5VAcreXDK09Zw5zs9IMVmJrL7n1
-         iReMlZkLHpATIOKY5Vv5VER6pFuVrsuTLwFQHQ+R2urepu5vKMKLI0MCrBe2PjqgftW2
-         VlO2E5d4zij4TiE2ABIzU5jiUR/S+iUgflBOu4etF36NdWeinJi0mIWrGgugvjUSCaXX
-         G6Rw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=noPIpLG5
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so47322eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:09:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796328593; x=1796933393; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        b=0MZP0+t8vakuvslv6jW3BgNfW85fFDKX4ZNkW+IDiUdO3c5A0zTc9a1I3PbcAa0a/V
-         ljvX/SyRcQohqo5p43+NLK2SfkcYhrLScD+oi2z3Tr7EKEgmHxRQqeP5EesWmpKxZVkn
-         ecRusWcvj8hzpn0/Dtw7u5UgD1u4ztzSsdXjH6PTP3uRd5pyFi+DCEIeadEkH83FwNNH
-         69IGD8UilIGQxlEfZwpGIc39MYqQnHruo56QCQmh7DK8TSpdmU+/5fLyR48IfWV+yGDF
-         rHJ/JDXHyIFjOmjrX+JCX7BA+suNt4dp2KDx+PUavZhA8QAuIRpjzWWjuvFN6sOXfVx5
-         JPyw==
+        d=riscstar.com; s=google; t=1796328594; x=1796933394; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8k5klmpjsRpxxmW92fr5jkytFlIa8tnOnsXy9ZeU0cg=;
+        b=noPIpLG5qW2RK+LlIvgDf6El8ByjAkxL7gGzycHIgti/2XdIzHKCZxCXpDi81Bjai/
+         FoZm90z38tjddYiczWQ+eQieD6m2f64Aj/Neww8RG+0aUsMX3WnzlXlOBLLa/MhbfMRx
+         xKVcS70pzNJMM5IybLUxeC/lTksERjpC0NZciOv3wwrTifgYOpgmJLVpN+i3/42MQV7C
+         X7i6fH4kJQrG/yl+Uo7CkVa3VSin3aZf1kfWT2Dvyo4vZ1cZ69DOHSKbFH70M2Nb2Fzx
+         TpnIe2D78MN8qQutIWNRktNnSnoWeJxk+BgsmRsYaihKDG3dmqY4jjGi20o/uwIKOXFE
+         rJnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328593; x=1796933393;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        b=K+fqbvm8l1wpT3SWuHl7be0ylGO4/IOoQVJO1gzKYJYXRGfTkdUWtrTyVv5SfeCSK5
-         FCNfHWEo3HKoWr/WJUUBkW3y/hITtv/HX/hyIZdaah29ZvxRXhzB30M8r4wdPRkzbC0C
-         D4dFnCl/RQvqQLDdTco/Xlsx37n4rDGAcuY04aS3crADwifRain9LOrtUL170oInf1ne
-         tUySzQwgmWBNPFgpqLzUfDmPLkSCcQgh3uhqcjWzD5sjq0ecPb0E22NIqyDwRyq2hKwG
-         RG/nXAkPQMYErK98YN7mKROfxeaczGoOSvpBs3PvPsTkRI26Pl6TamTjGpTPttee15OX
-         cIsw==
-X-Forwarded-Encrypted: i=1; AL+hErHXc6jmsn6jig+L4RH799or7nDluLTCebT0a+I/YXhdqCBLs88YSZ3BVToLHQ4+JEA/KycysINzxy70690=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mseHGGOL98oVupjW8aPr73GH7aW4KwTEJPF+lRUVBOgFqdF5n
-	TvVftOmD9qlchZaEbSyYEtiU1BP7NToWqQizZY4woTSG6eyD7S3Z68gjLP9VUxT/4e9eS1yuTSI
-	mFr7piiOhRZDL+lMkuFW1cSKbWgrpPio=
-X-Gm-Gg: AZFdTZeMBn4BHaBGsjQPN8R6cWIxNHHstT17uf0iBRwxySI4Bem49OYsEvMc/nNb4Cv
-	v1ikqeQ9lYBOv32BpWWLdiQzVt8SeIfWC3ainvHYBIETQK6IHskB/uDadtj/3tKoE0vLGsh28vo
-	QkR9Yf3XUTFXMZ6HgXKz2+CXu5MGvKNwo/4DGhDagJJDaCq7p9tEArNfLnJwHZ42CBRL2s3sY5y
-	uJdjdLjjaOMAIM126LFHovAG90K3QWPqTx2CwNb+4AaizKJa7EAm9/EKftIPnjlMik8vaiPgJut
-	lOFEjZEBLWIwjwOl3rudiCEbaeWGifvZrAXSSykiWYvaz1uyoENFe5E7B9w9+OSTqJV5w+z9y6i
-	J86NecSYh6BiBC3efePc7DaeVi1ewByF9FuR0Djq2iJ0UW+OdokZ32IbXCqZiSfjX8Ya0LXn6mf
-	qgSsM2P4If2Q1GCX1aKC7w53WPdzGa3xxffZMa9pQMijkxBYZUVZ7fi5iGxHvI6QraHd7ewSinN
-	NMyFednkKb0tBFy6k4O7WaGelvr/Ny00gtoOpOsN7MR/C/5g2gB
-X-Received: by 2002:a05:6102:688c:b0:7cc:2086:34c9 with SMTP id
- ada2fe7eead31-7d72b362702mr33150218137.2.1796328592908; Thu, 03 Dec 2026
- 12:09:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796328594; x=1796933394;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8k5klmpjsRpxxmW92fr5jkytFlIa8tnOnsXy9ZeU0cg=;
+        b=Gw8r3/ZxYLxn8UI/BMNU5779gRlK6Y9lkm7PcrtKFwt8hUNfczmAqBy/x17fjf7Hbz
+         JC5HMkiSkXD2UuklioQ5i3Zu1VDs9gArXAVmQjvTyk2UYVV3VFwJog7hEYTcx40WnxCG
+         y/rhMvpCmJxqp/ARbEhN3NJYMO0n4pJexzjkq7Etstm6uGYgg35D6Ma8XfJmhIo3j/2j
+         chm5q5rw0CTkqsQADiEAaf4gPRv76Diww2xj5QxUkoF1C8EGe3yK9DJrpaFQOcG4Po7u
+         0V6iK35qnghBiiUcJ7fRE1AZEPEXdOkMr0o3gIguN6umv85tLkC0fnoBfFS5b6+VWcm9
+         42eQ==
+X-Forwarded-Encrypted: i=1; AL+hErHUv9IkH7G3FN/CmV/rzQzLG3ZHGbEsQDlR8CSvjFv9bF10TaTVR18NcV0V/m1eMDjj2stJ0IgHSvx8FFg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3RxVsN+YGFtokBNgU/kRbqPVj0/xRXPbwTUtIKslP1I9YSdiC
+	bqqosgf59X1tCT4f9jcxpNJM9tmP09PHmveVspiNB/MfCtpotLm1vn9QUIIF1Jdm1zc=
+X-Gm-Gg: AZFdTZdU5BvTm4hkXeDIqoj5veJd20ZQV6pXV1kA4YiHD1rUl5QggfCPAhmSYlIJ0O4
+	aQ43L8RAwexVq8ErIV6X8Fs1jursiq0RZBuJ2sT19kxwb3rqe5E1j+Jn7o6cHufXkHYRnhsJE5p
+	nZgMNvFZ+iKb4Y3fJdvivSzDjxZJjXVs5VzLDTFUJlI+Fx9Es+oQBnfDODRduPQT+DoFv60xvPs
+	guUFQJjBcxP1mhuwA1XTiIz0vzLrexrqkS1L4YRjyYIy/qJ1/JYCmJzJtbBiilFVzphoqWDi+OB
+	WWD0SKaiEDdixOBNiWSkZcpfNOp7/frXMCTxsVsmAlk0kNQEGf+3dIHo07GqkkTKoK7iwPSpjqT
+	jYgTs8q8NaBAmKgqIUGW9q8y5ndEQtBm0GuSjKy8Hwy7l5u0eV59C1bY6AgN2LhIJhkues/d2mt
+	O/NvxPk9cXEhsco1P3Thu2QlQyiBefQk3SePeJd02bafIyeB5TAlpSB65lZuwcYQh4cGPl3uQ4g
+	CQpHs1Xsp3fAtnfQKbVIHqjxPWbGljIkp114Dz8MRTXBTY/rn03VPCsv8S2iWl3fq4PShX9ri4V
+	KOASHvOjU8j58Eel71ezc7hvUJbNYLPbMI5i
+X-Received: by 2002:a05:6820:3419:10b0:71a:fb0f:8148 with SMTP id 006d021491bc7-71b394d855fmr27642319eaf.51.1796328593892;
+        Thu, 03 Dec 2026 12:09:53 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bd3008160dsm42590227fac.16.2026.12.03.12.09.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 12:09:53 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	p.zabel@pengutronix.de,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	arnd@arndb.de,
+	gregkh@linuxfoundation.org
+Cc: daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	fabrice.gasnier@foss.st.com,
+	alexandre.torgue@foss.st.com,
+	marex@nabladev.com,
+	changhuang.liang@starfivetech.com,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 1/4] dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+Date: Thu,  3 Dec 2026 14:09:44 -0600
+Message-ID: <20261203200948.1595470-2-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203200948.1595470-1-elder@riscstar.com>
+References: <20261203200948.1595470-1-elder@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,142 +117,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
- <87v75tc7i5.fsf@bootlin.com> <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
- <878q26k5g0.fsf@bootlin.com>
-In-Reply-To: <878q26k5g0.fsf@bootlin.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 3 Dec 2026 13:09:40 -0700
-X-Gm-Features: Aa3M54qHvYpFHYQIjNc5ceWZrbPYnHT48Se0p15z3IHlqBKj54D8I5FNO--Xvro
-Message-ID: <CADvTj4pTU2MKhv5Wzg98hQ73ksnXDTa7gOs+moOqdL-pfPci4Q@mail.gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, linux-mtd@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Tze Yee Ng <tze.yee.ng@altera.com>, 
-	Richard Cochran <richardcochran@gmail.com>, Jonathan Lemon <jonathan.lemon@gmail.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, Yuqiang Sun <izaiahsun@gmail.com>, 
-	Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Bernhard Frauendienst <kernel@nospam.obeliks.de>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	Arseniy Krasnov <AVKrasnov@sberdevices.ru>, Boris Brezillon <bbrezillon@kernel.org>, 
-	Brian Norris <computersforpeace@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	David Woodhouse <dwmw2@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vitaly Wool <vitalywool@gmail.com>, David Woodhouse <David.Woodhouse@intel.com>, 
-	Russell King <rmk+kernel@arm.linux.org.uk>, Mike Rapoport <rppt@kernel.org>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Christophe Kerello <christophe.kerello@st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Jason Roberts <jason.e.roberts@intel.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Michal Simek <michal.simek@amd.com>, Mason Yang <masonccyang@mxic.com.tw>, 
-	Ramuthevar Vadivel Murugan <vadivel.muruganx.ramuthevar@linux.intel.com>, Lucas Stach <dev@lynxeye.de>, 
-	Dmitry Osipenko <digetx@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, linux-tegra@vger.kernel.org, 
-	Stefan Agner <stefan@agner.ch>, Thierry Reding <thierry.reding@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, linux-mediatek@lists.infradead.org, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
-	linux-rockchip@lists.infradead.org, Yifeng Zhao <yifeng.zhao@rock-chips.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	linux-mips@vger.kernel.org, Shan-Chun Hung <schung@nuvoton.com>, 
-	Jacky Huang <ychuang3@nuvoton.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	imx@lists.linux.dev, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Han Xu <han.xu@nxp.com>, 
-	linux-renesas-soc@vger.kernel.org, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Kevin Hilman <khilman@baylibre.com>, Liang Yang <liang.yang@amlogic.com>, 
-	linux-amlogic@lists.infradead.org, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-arm-msm@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Kamal Dasu <kamal.dasu@broadcom.com>, Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
-	Vladimir Zapolskiy <vz@mleia.com>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Maxim Levitsky <maximlevitsky@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 3:46=E2=80=AFAM Miquel Raynal <miquel.raynal@bootlin=
-.com> wrote:
->
-> Hi,
->
-> >> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
-> >> orderging? I don't know, I haven't looked in depth at all the
-> >> patches. But the current approach is clearly not acceptable.
-> >
-> > The issue is what the MTD reference owns. The change in [1] defers MTD
-> > core cleanup until the last reference is dropped. In raw NAND, though,
-> > the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> > keep the driver's allocation containing that chip alive. Reordering
-> > devres cleanup can't protect a close that happens after detach.
-> >
-> > One way to keep the fix in the core would be to give consumers an MTD
-> > object whose storage is separate from the chip. At unregister, the core
-> > could disconnect that object from the driver and drain operations that
-> > already have access to it, much like NVMEM does for provider operations
-> > [2]. The driver could then free its private state. Reads and writes on
-> > the old file would return -ENODEV, and close would drop the reference
-> > without calling the driver. The main change for raw NAND is that it
-> > could no longer recover the chip from the consumer's mtd_info by
-> > assuming one is embedded in the other.
->
-> We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-> transition could be rather smooth. But storing the framework device in
-> the driver data is very common practice, so there must be another way to
-> handle the problem.
+Define the binding for the clock and reset controller present in the
+Toshiba TC9564 SoC.
 
-Those helpers give us a place to change the layout if needed. Embedding
-mtd_info is fine as long as an MTD reference keeps the enclosing
-allocation alive. With a devm-allocated nand_chip, unbind can free the
-chip while an open file still holds a reference to its mtd_info.
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Alex Elder <elder@riscstar.com>
+---
+v5: - The I2C and PCIE reset IDs have been removed.
+    - The I2C and PCIE clock IDs no longer indicate they're critical.
 
-> > The other way to free the chip at removal is to keep the current layout
-> > and have every consumer drop its MTD pointer at unregister.
->
-> There is already an mtd_unregister* call, so that would be pretty self
-> contained.
+ .../bindings/clock/toshiba,tc9564-clock.yaml  | 73 +++++++++++++++++++
+ MAINTAINERS                                   | 15 ++++
+ include/dt-bindings/clock/toshiba,tc9564.h    | 26 +++++++
+ include/dt-bindings/reset/toshiba,tc9564.h    | 22 ++++++
+ 4 files changed, 136 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+ create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+ create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
 
-Unregister already notifies MTD users, but it doesn't disconnect the
-pointer saved by mtdchar_open(). Even a writable fd that never issued a
-write calls mtd_sync() on close. On raw NAND that takes the chip and
-controller locks. Skipping the sync alone wouldn't fix it either:
-put_mtd_device() still needs a valid MTD object.
+diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+new file mode 100644
+index 0000000000000..2217eaea05e21
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+@@ -0,0 +1,73 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/toshiba,tc9564-clock.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Toshiba TC9564 Clock and Reset Controllers
++
++maintainers:
++  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++  - Alex Elder <elder@kernel.org>
++  - Daniel Thompson <danielt@kernel.org>
++
++description:
++  The Toshiba TC9564 is an SoC accessed by a host system through the
++  upstream PCIe port on the PCIe switch it implements.  The chip includes
++  an embedded PCIe endpoint that provides access to various peripherals
++  within the SoC via its BARs.  These peripherals include a simple
++  controller to gate internal clocks, and a reset controller.
++
++  The TC9564 chip has a single input clock.  Internally a PLL multiplies
++  that clock, and the PLL signal is divided internally into a set of
++  fixed rate, always-on clocks.
++
++  The clock controller exposes a set of simple gated clocks, which are
++  controlled by two registers.  Each is derived from one of the internal
++  fixed-rate clocks.  A total of 21 gated clocks are implemented within
++  the chip, but support for enabling and disabling only a subset of them
++  is provided at this time.  Two clocks (I2C and PCIE) are marked critical
++  to make it clear that they should never be disabled.
++
++  The reset controller uses two other registers to control a set of 13
++  resets that can be asserted or deasserted.  Here too, only a subset
++  of the resets can currently be managed.
++
++  Clock IDs are defined <dt-bindings/clock/toshiba,tc9564.h>, and reset
++  IDs are defined <dt-bindings/reset/toshiba,tc9564.h>.
++
++properties:
++  compatible:
++    items:
++      - const: toshiba,tc9564-clock
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  "#clock-cells":
++    const: 1
++
++  "#reset-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#clock-cells"
++  - "#reset-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    clock-controller@1004 {
++        compatible = "toshiba,tc9564-clock";
++        reg = <0x1004 0x10>;
++        clocks = <&tc9564_xo_board>;
++        #clock-cells = <1>;
++        #reset-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a20ba230b7f0b..5d9fc5c5fbcd8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28792,6 +28792,14 @@ F:	Documentation/devicetree/bindings/media/i2c/toshiba,tc358743.yaml
+ F:	drivers/media/i2c/tc358743*
+ F:	include/media/i2c/tc358743.h
+ 
++TOSHIBA TC9564 CLOCK CONTROLLER DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Alex Elder <elder@kernel.org>
++M:	Daniel Thompson <danielt@kernel.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
++F:	include/dt-bindings/clock/toshiba,tc9564.h
++
+ TOSHIBA TC9564 PCI DRIVER
+ M:	Alex Elder <elder@kernel.org>
+ M:	Daniel Thompson <danielt@kernel.org>
+@@ -28799,6 +28807,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/misc/pci1179,0220.yaml
+ F:	drivers/misc/tc9564-pci.c
+ 
++TOSHIBA TC9564 RESET CONTROLLER DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Alex Elder <elder@kernel.org>
++M:	Daniel Thompson <danielt@kernel.org>
++S:	Maintained
++F:	include/dt-bindings/reset/toshiba,tc9564.h
++
+ TOSHIBA WMI HOTKEYS DRIVER
+ M:	Azael Avalos <coproscefalo@gmail.com>
+ L:	platform-driver-x86@vger.kernel.org
+diff --git a/include/dt-bindings/clock/toshiba,tc9564.h b/include/dt-bindings/clock/toshiba,tc9564.h
+new file mode 100644
+index 0000000000000..39353a8832fde
+--- /dev/null
++++ b/include/dt-bindings/clock/toshiba,tc9564.h
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++
++/*
++ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
++ */
++
++#ifndef __CLOCK_TOSHIBA_TC9564_H__
++#define __CLOCK_TOSHIBA_TC9564_H__
++
++/* Clock IDs */
++
++#define TC9564_CLK_I2C		0
++#define TC9564_CLK_PCIE		1
++#define TC9564_CLK_MSIGEN	2
++
++#define TC9564_CLK_MAC0_TX	3
++#define TC9564_CLK_MAC0_RX	4
++#define TC9564_CLK_MAC0_125M	5
++#define TC9564_CLK_MAC0_ALL	6
++
++#define TC9564_CLK_MAC1_TX	7
++#define TC9564_CLK_MAC1_RX	8
++#define TC9564_CLK_MAC1_125M	9
++#define TC9564_CLK_MAC1_ALL	10
++
++#endif /* __CLOCK_TOSHIBA_TC9564_H__ */
+diff --git a/include/dt-bindings/reset/toshiba,tc9564.h b/include/dt-bindings/reset/toshiba,tc9564.h
+new file mode 100644
+index 0000000000000..73af49a0a3bc8
+--- /dev/null
++++ b/include/dt-bindings/reset/toshiba,tc9564.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++
++/*
++ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
++ */
++
++#ifndef __RESET_TOSHIBA_TC9564_H__
++#define __RESET_TOSHIBA_TC9564_H__
++
++/* Reset IDs */
++
++#define TC9564_RST_MSIGEN	0
++
++#define TC9564_RST_MAC0_MAC	1
++#define TC9564_RST_MAC0_PMA	2
++#define TC9564_RST_MAC0_XPCS	3
++
++#define TC9564_RST_MAC1_MAC	4
++#define TC9564_RST_MAC1_PMA	5
++#define TC9564_RST_MAC1_XPCS	6
++
++#endif /* __RESET_TOSHIBA_TC9564_H__ */
+-- 
+2.53.0
 
-> > That could
-> > work for mtdchar, but it would also have to cover in-kernel consumers
-> > such as UBI. Fixing the close path alone wouldn't be enough.
-> >
-> > A shared allocation helper or a per-provider reference, as proposed for
-> > SPI NOR [3], would keep the allocation until the last put. That's not a
-> > permanent leak, but an idle file could still pin driver-private memory
-> > indefinitely.
->
-> What's the problem? Isn't that normal behavior? If there is an user,
-> there is an user. I don't get why that's a problem.
-
-It is normal. By "indefinitely" I meant that userspace decides when to
-close the fd, not that retaining the memory is a leak. For r852, it's
-fine for an fd to keep some memory for an ejected card. What matters is
-that it can be closed safely and can't read or write a replacement card.
-
-> > Waiting for the last put during removal would instead let
-> > the same file block removal indefinitely.
-> >
-> > Would it make sense to pursue the core-owned MTD object, so an open
-> > file can survive removal without keeping any driver-private memory
-> > alive?
->
-> You can try, but I will definitely discard v1's idea.
-
-The reason to try a core-owned MTD object is to keep the controller
-drivers' existing devm_ cleanup. Unregister could stop new operations
-from reaching the driver and drain those already in progress. The old
-fd could then keep the disconnected object until close, without making
-removal wait for that close.
-
->
-> Thanks,
-> Miqu=C3=A8l
