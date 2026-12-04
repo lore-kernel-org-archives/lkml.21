@@ -1,102 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407267;
-	b=raAtrIgX160Io24bkQ/PazGQyvflAxR4jpb5qXHmWEMpbu8sSvnFEMpSlygbITw71CaF
-	 BwuUC/meN7otEUn/FD8di/f1Newj8EgC+RGwJ71mo4L52sASuIyJGesKb3Z1YXyAmV2FP
-	 w2D2rVLH4hpWYPWsnWQN28xhVgt1+W4+QRNLUfF4NDHH5StHvaP3Dl58tVFljwpQ7A/2h
-	 LHHBc2b63m+0nClWivOY+Wsd+CTFHShJ6fz90WAxRXJJAnQG3kuIjerysM1ujQqAWVclZ
-	 oEpfECxxPIt0GZMVdkUVBIYl44T1yk/hvsxlSRDm5u5G+T1T3Via3JyPJIhCQILsd+Q==
+	t=1796407272;
+	b=zdV/DHjzamd3O8psrQuuY0nVot9EKZv/QbvBFkzHo18FgeIosuKRQkvfLamvyjKabaKW
+	 2Y9BJBRHKdO6sPQYxIwBPIufIyIXY5x5SaYlqRPJzya8EwCqNpdnLIg6n4bbvkSsxXGUh
+	 QX3+4zJRrRgyhT9KgXQsOmNZNO7RUkgcG7QNBNWNDzWggR8VQ313FhBOE2k3wM6S4mvRF
+	 C17SkHVR8i7xzBtTyZ3Hc0nPnu3Tzb8BD3qoVMpfdZwTulbwC6w2PxiO8hCqOS1GtQjbM
+	 0EjnBiDBidDX8qLYHcyBho3T0BF9xST8V6RMnTl0stIk1nKRD3QMDPtugxnyhAqQ/XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407267;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=/jtJ2CbTUU0dVA2/VzuO4NEsj7OA503FL/8hHSTNXgA=;
-	b=eoTCtaOtqYf6Ssxsugeeb3nwZotlEuOOKckQKZp8D3cuUMHcrqcUQySfsKfWvnHj+59f
-	 cMzP9ud+KVPzZbl15/nLvZmMFOQm5HR000TgqVJFpzqXyP1BOjWQe5zk9uwPcZtZR4neY
-	 nrggeNRJAFBaThD7uVXJTobkcEKXXDhjtr4c7qTkJP3k+6GyaojAh3t3HCAXi6NNwfMRD
-	 Qr/IxeyPmgCzdtYdUxmTsBcc9xO9HSjgIqJzqVsqR6FLD365uVSp6iEf9o6S8G0dLT0Nf
-	 d3QCo1CmpQvFv9tSPZmGJIQEeaQQyh8OyV0WZ1sn5noG0MYj8raRbN7zicJeb1MSfwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407272;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=xyh/QchiTnbN4mI9fJ00y+G+HkCPot8nOlp9eMdmaXk=;
+	b=lefM1jaCm7UwWNm+gexyfXDn67rK74WiVHe9sZVFOORULgVP1nGYxyighJWzT7TW5O/a
+	 dTGloOientLOWfwHl3eMQ5jg8kTTO4r1LFi2OM/kgsyQjgjxhsb8ggWKldC7z1CAwZO5/
+	 NpxdpDAyBqDtKnM8lltopOi4EfmaMdKSzgIHeqH0eFxhwzji/m4WB7Ooy+Gz2zCKHvx3L
+	 5yUpORUebBXOUI5KGLyT5HoAXfxmJphJNkAF4fPt8GaW6ELr5abooZcnNOUxgfmVVfh35
+	 yLkag7e0gV+Si+AnIGIMfyqUJHeEapeAUsMTlliT4bKuUvKsH6obMhdX3JSh5iJBHdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4KxcFVt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eemv2eFw;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E962606A322;
-	Fri,  4 Dec 2026 18:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC7B606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC7B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4KxcFVt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66EB1F00A17;
-	Fri,  4 Dec 2026 18:00:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407266;
-	bh=/jtJ2CbTUU0dVA2/VzuO4NEsj7OA503FL/8hHSTNXgA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U4KxcFVthr/Mv2x7H8FzyL/p5r89XEgJpNGnO+9yTbE98BUGEqwNXmHnpLCxtkNXj
-	 ShPmt8zQ4C+D7MueUo+XblLa1heYAFgNJJSaZOTcONM1/klVE/VZyRQQuYvrnQTEBt
-	 bOFm1GqRkutyA2PkCZBY6UaY8aOpGLWUndiNvuifes9e6sEI7T7XD2QUD68pDI8gZU
-	 Y1L0p61YGVXBG3AiugkPooq4MheqHbFNgrTUY76HelcEC4ZUiNL+OkJ/Up8CllnrBt
-	 tVZr6siBaPEpOPhGk0SzaXp+uiUi9353oPIfoJC9ufF1Kyq/OIUinZtmzSbETA3qe9
-	 XqaMWiTKinBKQ==
-Date: Fri, 4 Dec 2026 18:00:53 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Alistair Popple <apopple@nvidia.com>, Aric Cyr <Aric.Cyr@amd.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Badal Nilawar <badal.nilawar@intel.com>,
-	Bob Zhou <Bob.Zhou@amd.com>,
-	Bommu Krishnaiah <krishnaiah.bommu@intel.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Christoph Berliner <caberliner@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Daniel Charles <daniel.charles@intel.com>,
-	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
-	Davey Hughes <davidralphhughes@gmail.com>,
-	David Rosca <david.rosca@amd.com>,
-	Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>,
-	Hugo Sales <hugo@hsal.es>, Ivan Lipski <ivan.lipski@amd.com>,
-	James Lin <pinglei.lin@amd.com>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jia Wang <wangjia@ultrarisc.com>,
-	Jing Zhou <Jing.Zhou@amd.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Jouni =?iso-8859-1?Q?H=F6gander?= <jouni.hogander@intel.com>,
-	Karthik Poosa <karthik.poosa@intel.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <dev@lankhorst.se>,
-	Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
-	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
-	Michal Wajdeczko <michal.wajdeczko@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Osama Abdelkader <osama.abdelkader@gmail.com>,
-	Piotr =?iso-8859-1?Q?Pi=F3rkowski?= <piotr.piorkowski@intel.com>,
-	Raag Jadav <raag.jadav@intel.com>, Ray Wu <ray.wu@amd.com>,
-	Riana Tauro <riana.tauro@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Stuart Summers <stuart.summers@intel.com>,
-	Tejas Upadhyay <tejas.upadhyay@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
-	Wayne Lin <Wayne.Lin@amd.com>, Zongyao Bai <zongyao.bai@intel.com>
-Subject: Re: linux-next: manual merge of the drm tree with the drm-fixes tree
-Message-ID: <0507f219-5236-4f59-8c69-00b53c376def@sirena.org.uk>
-References: <axLeo2bwFDarD6Wd@sirena.org.uk>
- <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eemv2eFw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796407271;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=xyh/QchiTnbN4mI9fJ00y+G+HkCPot8nOlp9eMdmaXk=;
+	b=eemv2eFwlHDFSQDMUeVUy3kWRV7ht/pHufH3u2iQS0tys8+ef9CZC+GXB9Y0/T5VMaFpH9
+	ydDqdB9d27QqcCrDxVYo2HeKw0L1l0hObi0N+ih86ibQIfV+ZrbY0jJ/2WHD2R/daBXe64
+	061bkUazrmpWV312EBOhsQNiCXLn+fY=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-348-Yf97l262Pre7P7IbS8f6CQ-1; Fri,
+ 4 Dec 2026 18:01:07 +0000
+X-MC-Unique: Yf97l262Pre7P7IbS8f6CQ-1
+X-Mimecast-MFC-AGG-ID: Yf97l262Pre7P7IbS8f6CQ_1796407267
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0599D18C02E9;
+	Fri,  4 Dec 2026 18:01:02 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 21B111955E83;
+	Fri,  4 Dec 2026 18:01:00 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Subject: [PATCH 6.18.y 00/17] Fixes for various (mostly x86) KVM vulnerabilities
+Date: Fri,  4 Dec 2026 19:00:42 +0100
+Message-ID: <20261204180059.2165490-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,58 +73,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="DLbWYOSEbC6zdps6"
-Content-Disposition: inline
-In-Reply-To: <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
-X-Cookie: Function reject.
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
+Loongarch:
+- Flush TLBs *before* dropping mmu_lock
 
---DLbWYOSEbC6zdps6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+RISC-V:
+- Flush TLBs *before* dropping mmu_lock
 
-On Fri, Dec 04, 2026 at 06:34:48PM +0100, Paolo Abeni wrote:
-> On 12/4/26 16:39, Mark Brown wrote:
+x86:
+- Flush TLB *before* dropping mmu_lock, and flush them entirely
+- Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+- Pin kvm->mm prior to borrowing mm when setting event channel
+- Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
+- Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
+- Ensure guest FPU is resident in hardware when updating actual XFD MSR
+- Ensure pCPU is valid before sending IPI to deliver posted IRQ
 
-> >    e825028ae19d6 ("drm/xe/sa: allow callers to specify interruptible suballocator waits")
-> >    d271007c14df6 ("drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()")
-> >    69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
-> >    f61b65abc9f41 ("dt-bindings: vendor-prefixes: Add shenrongda")
-> >    c4466d2c3e776 ("net: devmem: unmap dma_buf synchronously on queue uninstall")
-> >    ede1618064a9b ("net: devmem: detach TX bindings on NETDEV_UNREGISTER")
+Generic:
+- Invalidate all GFN=>PFN caches when VM and/or its process is dying
 
-> I'm likely missing something relevant, but I don't understand
-> how the 'net' commits fit in the conflict?!? they don't touch
-> any of the conflicting paths.
+Paolo
 
-The nature, extent and frequency of DRM conflicts are such that I do not
-put extensive effort into narrowing the set of commits that are actually
-trigger the conflict.  There are some geniuine cross tree issues kicking
-around due to 77e0b2d2f4f3 (treewide: Rename
-dma_buf_(un)map_attachment() to dma_buf_(un)map_sgt()) that were
-previously reported which are probably what's pulled in net files, I was
-doing a bit of scripting for the commit lists.
+Kyle Zeng (2):
+  LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+  KVM: x86/mmu: Flush all TLB entries, not a precise range, when
+    yielding
 
-The DRM people are working on some workflow improvements which should
-make this whole situation and these reports a lot better but they're not
-deployed yet, they'll mean that the issues due to the cherry picking and
-I expect most of the other DRM vs DRM conflicts are dealt with as DRM
-internal things so everything becomes normal for -next.
+Sean Christopherson (15):
+  KVM: x86: Grab lapic_timer in a local variable to cleanup periodic
+    code
+  KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge
+    SPTE
+  KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out
+    of __rmap_add()
+  KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline
+    wraps
+  KVM: x86: Reset local APIC timer metadata on RESET, INIT, and
+    KVM_SET_LAPIC
+  KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may
+    block/yield
+  KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event
+    channel
+  KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+  KVM: WARN if there are in-flight memslot updates when a VM's process
+    exits
+  KVM: Set mn_active_invalidate_count when the VM's mm is released
+  KVM: Invalidate all GFN=>PFN caches when VM and/or its process is
+    dying
+  x86/fpu: Bail early from guest XFD update if XFD isn't supported
+  x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't
+    in-use
+  x86/fpu: Ensure guest FPU is resident in hardware when updating actual
+    XFD MSR
+  KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted
+    IRQ
 
---DLbWYOSEbC6zdps6
-Content-Type: application/pgp-signature; name="signature.asc"
+ arch/loongarch/kvm/mmu.c   | 12 +++---
+ arch/x86/kernel/fpu/core.c | 37 ++++++++++++------
+ arch/x86/kvm/lapic.c       | 79 +++++++++++++++++++++++++-------------
+ arch/x86/kvm/mmu/mmu.c     | 49 ++++++++++++++++++-----
+ arch/x86/kvm/vmx/common.h  |  5 ++-
+ arch/x86/kvm/vmx/tdx.c     |  4 +-
+ arch/x86/kvm/x86.c         |  2 +-
+ arch/x86/kvm/xen.c         |  7 +++-
+ virt/kvm/kvm_main.c        | 57 +++++++++++++++++++--------
+ virt/kvm/kvm_mm.h          |  2 +
+ virt/kvm/pfncache.c        | 12 ++++++
+ 11 files changed, 189 insertions(+), 77 deletions(-)
 
------BEGIN PGP SIGNATURE-----
+-- 
+2.56.1
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS/9QACgkQJNaLcl1U
-h9ASQAf/WH7UW01A7F4lsqxD31KDioDsRGcG8HcZt9mTdghzUKc+DIthAme3X04i
-GDXbsyJaWHfh0qeDpEp0i8osixaUwcNnWJK0tCDndDZP0PWFHVT9bUXF+XJmUSHW
-/kDRRvpcTtuoXyq6bAzyeHZjJnEPlg42uPAL/MxM5CqK862Hhn1F7nEJqcFdSX2g
-bde+JIbkMtu9OcL4WHyReHemargyakw+Z74MahNBzilSq3X+vsuo8l4P6B1ICEWo
-UxnC+7ekT85iUT/7wWnuVHxGPWTp2o3HEVu4jMBudArOBhQoMWHbaIcpw8A1QPaH
-1On72svxbHejTOof8paHSUfRUu6OMQ==
-=3TAY
------END PGP SIGNATURE-----
-
---DLbWYOSEbC6zdps6--
