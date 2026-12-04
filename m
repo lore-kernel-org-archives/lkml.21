@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409676;
-	b=Lov8JIFoO3vfukOhL/zbBLTeQz7sVh0qPgBR9icIGyzSwJo1N3KbTHXdo9KNvmlRxW3S
-	 LQwm4zf7l8lZoaBq0zo2gYOKby0pbEKzYmYeKfjCKZfPGaJu/sOqDVqcTXaH2lSVTMimM
-	 HYryRWPSj77BDeYzibtaSCdfDVJ2MgDnrbA5zACBc+pv9r/2FaugJE+uq+DKzOzyCg7U4
-	 l93jWMkYCPiwK6/CEwDaw1KB5go+yEPwje4ytjFoBNqdi6AnhaUxdkOMy1EJKv3N4HL28
-	 ZJ3r/QfFMufA94MVnnmyKZDFsqPBSNi1jWI7P15dDcyCkyWwfybG5V3KFWjJo/18a1A==
+	t=1796409677;
+	b=XuqNSPqFWY/MmCIgPna9TfKY3wOQAiUWTJqCOmyEPyRTQUZre0jZy1grIgh1ZQtbzxt7
+	 0q+EUnev7DzJKnvv3Z+HaZq/+ZIfGshCMI17MzrS9NkxzJ+1lCHjtI9XE80Ue6wjE6Ewc
+	 vUdYYk5P7YC9rmu0pxOzeVnh0vRjWXom3hd5i7YAbhchVTnAspsSW01wRE1+D75pXe45Y
+	 CuzTtwg5Ocoe2ocYMp5bR/Giu3ylISAuF1D1Uqr5vFxqAmM3vWEWMOn33ZN1hz8+GVFY0
+	 IVCLVh2vXXMfG5CG/70lU5sMCCqoKk2mZuANhPJVrUEwoZt3rDYLyZNdD0Y0oJLDl6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409677;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eBpym1dflzj1Z1PJnHiZy7WCVntWLr9d92mrgcfeuYE=;
-	b=0lbGX+LBIiXXHAOH4DREm6i2JDFhkx2y3mTlEBaLHF3nki5xIsdWjZNwAr6EdKx0KbTz
-	 5x0fbGqWjfa9lJItaGKF1rDLTs6i4oGcwtGzOeK99vkljZWcIbneSMaauMsWq21O5wCyc
-	 H+HDd7snbd2JvJvjlNvRb6UbDcay9r+FJHIsELaeQ/podxgFdjxIK5pT6TUDrrBclLi48
-	 Ywt3pN5TTY+Q+Grtg7EirbESEJEfhzbCuZL+11IjOJAcVrVV8dkMm5KusgMzuiOIrgfHK
-	 wcK0DBOBMm9Cl0s97Nns3k0GOWBDHp1DceQI32MLe6V22iRJU+YgGtcqsySsoR5XyXg==
+	bh=tVT9n/76+1tFnMULs333qQmBWkuagSc52r6ZsYQ9ChQ=;
+	b=rmWpeXDry0sMR/ldqKPGfM3mNUjSG0MKZDHY1JRLXGMTkgFxh3HuXIN0ez52rvxLp65+
+	 gBVrSnlTXC5tiiZSuhSKnKaQP/7U0gjQm374/Qlo/TYob1NaUOpEhqMATyKDSd3srFWyU
+	 ITUKk+YII72BcsI1x27oiQqaLyF2w3EhsWYhm8TIbgJ7WaVqBnzvtRog77NxS4ulv8vDQ
+	 ShQE1eVOH41Q+Bbl0LMcW/hmz/26aAv8YPUsy6VN2Tdxe52G17b7EkVtO2oR0/Ow772UT
+	 oq2AM6XjRjo7lvEwKG03XSGU2+Fm5yNoO7oz1/mcjIefmHVsUi3jNqxX/F6v69K6IuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MghPTYGI;
-	arc=none smtp.remote-ip=95.215.58.223
-Received: from mta1.migadu.com (out-223.mta1.migadu.com [95.215.58.223])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o55QYsJS;
+	arc=none smtp.remote-ip=91.218.175.51
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCF8606A6A0
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCF8606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC9B606A682
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC9B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MghPTYGI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o55QYsJS
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AaIPRpLKMR+HU7xX47wdhLn8wh5CRlYfweZj+TWELWw=;
+DKIM-Signature: a=rsa-sha256; bh=awcqoPLlfmWIwFOPx6uxjWOj2EzD3MTzf9zyayuAOkU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409673; v=1; x=1797014473;
- b=MghPTYGISkvh9LNZ0t5UjVhxmW1XHlERsph0bCIWTQIAPMKdJzrT7xlc7cX9oXIg7qSGJwTM
- 0GzJMh7Fai5V0ZoZhTf5yY2POvR21URDO4sU+W72Ddw2+odUfmXtxTuZvFgjCcHmdpncTVTSw51
- da/rYisH0RPrn4r3CW9AIvbc=
+ t=1796409674; v=1; x=1797014474;
+ b=o55QYsJS5pzwXlPymBt0dqWkawl6XwLgxzizmFtJI4g+Rx2LQa0NONkT50DNyICylunuGID0
+ Jn+HFEJPNEnqiXBZKCvKcHDYNsb+pn+JmH6wruCNZ8DUFbqmQcz8oLzVGkbrEGAVzg2YuLaCo+Z
+ 1tLMs8p7hWayFNK4GUWNeYUk=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 02eb5ba2cf163966;
-	Fri, 04 Dec 2026 18:41:12 +0000
-X-Mizu-Trace-ID: 02eb5ba2cf163966
+Received: by smtp.migadu.com with ESMTPS id 0d7069832dfe2c42;
+	Fri, 04 Dec 2026 18:41:14 +0000
+X-Mizu-Trace-ID: 0d7069832dfe2c42
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -64,9 +64,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 08/12] selftests/cgroup: test the frozen state of a cgroup with tasks and children
-Date: Fri,  4 Dec 2026 10:40:37 -0800
-Message-ID: <20261204184041.1489976-9-shakeel.butt@linux.dev>
+Subject: [PATCH v3 09/12] selftests/cgroup: test cgroup.kill in and below a threaded cgroup
+Date: Fri,  4 Dec 2026 10:40:38 -0800
+Message-ID: <20261204184041.1489976-10-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
@@ -81,157 +81,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a test for a cgroup that has tasks of its own and a child cgroup. It
-must report frozen only when its own tasks and the child are all frozen,
-and it must not stay frozen after a thaw.
+Check that writing cgroup.kill in a threaded cgroup fails with EOPNOTSUPP
+and kills nothing, and that the thread root can still kill a process whose
+thread was moved into the threaded cgroup.
 
-To get a task that the cgroup2 freezer can't stop, freeze it in a cgroup
-v1 freezer hierarchy. It then sleeps in the refrigerator, where the
-cgroup2 freezer can't trap it. A stopped task counts as frozen, and a
-thaw doesn't wake it. The test is skipped if the v1 freezer can't be
-mounted.
+This is existing behavior. The next patches change how cgroup.kill checks
+for threaded cgroups, and this test shows that the behavior stays the
+same.
 
-Without "cgroup/freezer: check own tasks and descendants for the frozen
-state", the parent reports frozen=1 while its child is not frozen.
+Also check that cgroup.kill fails with EOPNOTSUPP below a threaded
+cgroup: a thread root that became an invalid domain when its parent
+turned threaded, with a thread from outside in its threaded child. This
+test fails without "cgroup: refuse cgroup.kill below a threaded cgroup".
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- tools/testing/selftests/cgroup/test_freezer.c | 108 ++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ tools/testing/selftests/cgroup/test_kill.c | 127 +++++++++++++++++++++
+ 1 file changed, 127 insertions(+)
 
-diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testing/selftests/cgroup/test_freezer.c
-index 266b1a0f889f..92dd743ca7bb 100644
---- a/tools/testing/selftests/cgroup/test_freezer.c
-+++ b/tools/testing/selftests/cgroup/test_freezer.c
-@@ -4,6 +4,7 @@
- #include <sys/ptrace.h>
- #include <sys/types.h>
- #include <sys/mman.h>
-+#include <sys/mount.h>
- #include <unistd.h>
- #include <stdio.h>
- #include <errno.h>
-@@ -804,6 +805,112 @@ static int test_cgfreezer_vfork(const char *root)
+diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
+index 756bc7193d4b..e8db5b3356a4 100644
+--- a/tools/testing/selftests/cgroup/test_kill.c
++++ b/tools/testing/selftests/cgroup/test_kill.c
+@@ -471,6 +471,131 @@ static int test_cgkill_exited_leader_migrated(const char *root)
  	return ret;
  }
  
 +/*
-+ * A cgroup with tasks of its own and child cgroups is frozen only once its
-+ * tasks and all its descendants are frozen.
-+ *
-+ * A task frozen in a cgroup v1 freezer hierarchy sleeps in the refrigerator,
-+ * where the cgroup v2 freezer can't trap it, so its v2 cgroup can't freeze
-+ * until it is thawed.  A stopped task counts as frozen and isn't woken by a
-+ * thaw.
++ * cgroup.kill is refused in a threaded cgroup, as killing is directed at
++ * whole processes.  The thread root can still kill a process whose thread
++ * was moved into the threaded cgroup.
 + */
-+static int test_cgfreezer_nonleaf(const char *root)
++static int test_cgkill_threaded(const char *root)
 +{
-+	char *parent = NULL, *child = NULL, *staging = NULL, *v1cg = NULL;
-+	char v1root[] = "/tmp/cg_test_freezer_v1_XXXXXX";
-+	int ret = KSFT_FAIL, frozen_pid, stopped_pid, i;
-+	bool mounted = false;
++	char *parent = NULL, *threaded = NULL;
++	int ret = KSFT_FAIL;
++	pid_t pid = -ESRCH;
 +
-+	if (!mkdtemp(v1root))
-+		return KSFT_FAIL;
-+
-+	if (mount("none", v1root, "cgroup", 0, "freezer")) {
-+		debug("Can't mount the cgroup v1 freezer\n");
-+		ret = KSFT_SKIP;
-+		goto cleanup;
-+	}
-+	mounted = true;
-+
-+	parent = cg_name(root, "cg_test_nonleaf");
++	parent = cg_name(root, "cg_test_kill_thread_root");
 +	if (!parent)
 +		goto cleanup;
 +
-+	child = cg_name(parent, "child");
-+	staging = cg_name(root, "cg_test_nonleaf_staging");
-+	v1cg = cg_name(v1root, "cg_test_nonleaf");
-+	if (!child || !staging || !v1cg)
++	threaded = cg_name(parent, "threaded");
++	if (!threaded)
 +		goto cleanup;
 +
-+	if (cg_create(parent) || cg_create(child) || cg_create(staging) ||
-+	    cg_create(v1cg))
++	if (cg_create(parent) || cg_create(threaded))
 +		goto cleanup;
 +
-+	frozen_pid = cg_run_nowait(child, child_fn, NULL);
-+	stopped_pid = cg_run_nowait(staging, child_fn, NULL);
-+	if (frozen_pid < 0 || stopped_pid < 0 ||
-+	    cg_wait_for_proc_count(child, 1) ||
-+	    cg_wait_for_proc_count(staging, 1))
++	if (cg_write(threaded, "cgroup.type", "threaded"))
 +		goto cleanup;
 +
-+	/* Freeze one task in the v1 hierarchy and stop the other. */
-+	if (cg_enter(v1cg, frozen_pid) ||
-+	    cg_write(v1cg, "freezer.state", "FROZEN") ||
-+	    cg_read_strcmp_wait(v1cg, "freezer.state", "FROZEN\n"))
++	pid = cg_run_nowait(parent, child_fn, NULL);
++	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
 +		goto cleanup;
 +
-+	if (kill(stopped_pid, SIGSTOP) ||
-+	    waitpid(stopped_pid, NULL, WUNTRACED) != stopped_pid)
++	if (cg_write_numeric(threaded, "cgroup.threads", pid))
++		goto cleanup;
++
++	if (cg_write(threaded, "cgroup.kill", "1") != -EOPNOTSUPP)
 +		goto cleanup;
 +
 +	/*
-+	 * Freeze the parent and move the stopped task in.  All of the
-+	 * parent's own tasks are frozen now, but its child isn't.
++	 * The refused write must not kill the child.  A SIGKILL from it would
++	 * end the child well within this delay.
 +	 */
-+	if (cg_freeze_nowait(parent, true) || cg_enter(parent, stopped_pid))
++	usleep(100000);
++	if (waitpid(pid, NULL, WNOHANG)) {
++		pid = -ESRCH;
 +		goto cleanup;
-+
-+	for (i = 0; i < 50; i++) {
-+		if (cg_check_frozen(parent, false) ||
-+		    cg_check_frozen(child, false))
-+			goto cleanup;
-+		usleep(10000);
 +	}
 +
-+	/* The thaw doesn't wake the stopped task, the parent stays thawed. */
-+	if (cg_freeze_nowait(parent, false) || cg_check_frozen(parent, false))
++	if (cg_kill_wait(parent))
 +		goto cleanup;
 +
-+	/* Once the task is thawed in v1, the whole subtree can freeze. */
-+	if (cg_write(v1cg, "freezer.state", "THAWED"))
-+		goto cleanup;
-+
-+	if (cg_freeze_wait(parent, true) || cg_check_frozen(child, true))
-+		goto cleanup;
-+
-+	if (cg_freeze_wait(parent, false))
++	if (cg_read_strcmp_wait(parent, "cgroup.events", "populated 0\n"))
 +		goto cleanup;
 +
 +	ret = KSFT_PASS;
 +
 +cleanup:
-+	/* SIGKILL doesn't wake up a task in the refrigerator. */
-+	if (mounted && v1cg)
-+		cg_write(v1cg, "freezer.state", "THAWED");
-+	cg_destroy(child);
-+	cg_destroy(parent);
-+	cg_destroy(staging);
-+	if (mounted) {
-+		cg_destroy(v1cg);
-+		umount(v1root);
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		wait_for_pid(pid);
 +	}
-+	rmdir(v1root);
-+	free(v1cg);
-+	free(staging);
-+	free(child);
++	if (threaded)
++		cg_destroy(threaded);
++	if (parent)
++		cg_destroy(parent);
++	free(threaded);
 +	free(parent);
 +	return ret;
 +}
 +
- /*
-  * Get the current frozen_usec for the cgroup.
-  */
-@@ -1479,6 +1586,7 @@ struct cgfreezer_test {
- 	T(test_cgfreezer_stopped),
- 	T(test_cgfreezer_ptraced),
- 	T(test_cgfreezer_vfork),
-+	T(test_cgfreezer_nonleaf),
- 	T(test_cgfreezer_time_empty),
- 	T(test_cgfreezer_time_simple),
- 	T(test_cgfreezer_time_populate),
++/*
++ * cgroup.kill also fails below a threaded cgroup.  Once a turns threaded, its
++ * child b, a thread root, becomes an invalid domain, and b's threaded child c
++ * joins the domain of a's parent.  A thread of a process outside of a can then
++ * join c, and killing b would kill that whole process.
++ */
++static int test_cgkill_below_threaded(const char *root)
++{
++	char *a = NULL, *b = NULL, *c = NULL;
++	int ret = KSFT_FAIL;
++	pid_t pid = -ESRCH;
++
++	a = cg_name(root, "cg_test_kill_below_threaded");
++	b = cg_name(root, "cg_test_kill_below_threaded/b");
++	c = cg_name(root, "cg_test_kill_below_threaded/b/c");
++	if (!a || !b || !c)
++		goto cleanup;
++
++	if (cg_create(a) || cg_create(b) || cg_create(c))
++		goto cleanup;
++
++	if (cg_write(c, "cgroup.type", "threaded") ||
++	    cg_write(a, "cgroup.type", "threaded"))
++		goto cleanup;
++
++	pid = cg_run_nowait(root, child_fn, NULL);
++	if (pid < 0)
++		goto cleanup;
++
++	if (cg_write_numeric(c, "cgroup.threads", pid))
++		goto cleanup;
++
++	if (cg_write(b, "cgroup.kill", "1") != -EOPNOTSUPP)
++		goto cleanup;
++
++	/* As in test_cgkill_threaded(), the refused write must not kill. */
++	usleep(100000);
++	if (waitpid(pid, NULL, WNOHANG)) {
++		pid = -ESRCH;
++		goto cleanup;
++	}
++
++	ret = KSFT_PASS;
++
++cleanup:
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		wait_for_pid(pid);
++	}
++	cg_destroy(c);
++	cg_destroy(b);
++	cg_destroy(a);
++	free(c);
++	free(b);
++	free(a);
++	return ret;
++}
++
+ #define T(x) { x, #x }
+ struct cgkill_test {
+ 	int (*fn)(const char *root);
+@@ -482,6 +607,8 @@ struct cgkill_test {
+ 	T(test_cgkill_clone_into_killed),
+ 	T(test_cgkill_exited_leader),
+ 	T(test_cgkill_exited_leader_migrated),
++	T(test_cgkill_threaded),
++	T(test_cgkill_below_threaded),
+ };
+ #undef T
+ 
 -- 
 2.53.1-Meta
 
