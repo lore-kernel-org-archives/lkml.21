@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423038;
-	b=JeBhcasIezXo3a4tOIYzuvwAeOGzvM96Il5ade7+u/zOk+xi7BoCF4wC6cydoJQIjCqI
-	 4QwZ7z5gD3AS37wRFjhD76YJ7spd84omRUdOi/X2rD2b1NQRIaVOPospWuWOLJnz91TTq
-	 rw7jVk1i4TV/9KkKIhl2xKFeuM3VCosZHplzeygL9cw7gb/YXyT3o0ug3m09SF48WS8MV
-	 DFxcHyAjyi/w1s0c3tg97liZFj9C3+P1Hs3Yuf8ZbD2t9F7gKUbdeRhsZEFA2SZ4vtlZY
-	 vdxZNnbJC0PDasurzsI+oYxGo1O7YaAv3yoLDz8obzli+8yJXwMaWJU71U2kBn4ydCQ==
+	t=1796423039;
+	b=G6sXGAOyz8anas9Dnu9h27YbVVU8cPt9nMf/5GV5MBWSAetZ/OxPwa0CywROfPsfS1+I
+	 0z+TpSoy9PJwtNruJUQM9FFSaVRVQiqz/xYx7uV6KH0TYI4Ro5q0nRMSEKGbuVhrsgCWO
+	 KlUgud3myG9GuErnYHwjA68YSU1eKK/+LqNDykQjWeYCJfsA1/0tH/361OH2GEz2dFJoX
+	 Gj6dqyqSvodXCgsnNuik9+beIdyPESMZ0PiZXtvAm+s1i2OzHY7IGxLMfVUWdLQvjlD7A
+	 VSiJZ7Slme0OZQTPs1NGi6OecRRioX0EN6XrxqqOPRmM5ZzzsoOhN5t+arYdpydpFuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423039;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-Id:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=ilxDk/yIWA3TvmJR+Rx02UrMNwLyv6oLlZjgOqITlGw=;
-	b=umxidhoLtHghQQBR9/yRvkW/z9GkDSOZUYuKXM+4nubiWw7KJWPcTxLCA1YP2WZshQP+
-	 DmB1fESOKxeyi8W4KYP60aIMeCx6Kb4U1gw5O4+3/xZ/oHoTgHNxStKkGOS0LM3YT0xUg
-	 50qlcCRzMqSkiXhkMOg2hllmjAbe56kbqoudcFjJtIaidxJlWODFu6tEye2tf1W2nwSk2
-	 rACobWoyHs69tKLVFP5jh6rwmzgGWOjJLxgzUGqK3GpwCPCw/N9zJdJvghyDJrVb5jf34
-	 scDlJoC+WSSy6hrF8gVsYAFaDvYLqUosci64c6x/du4UQMhf+WEGU4eD5j7SFYvtQPg==
+	bh=DAxqwqdMRnlc/xOoIYWHFEcslEmyDOsu3cQpjlwNjY4=;
+	b=w5lags+GsuayyzWyjRNIuRyN6lgiRpil6z64kr02VWITOV3jN0prRE+qheTmlJFTAMrw
+	 +FA68ZMwenqMcQWep1xZCJ1ZgDYGl6Wgkyv91Nq6DHUSGVXxb2RVmj6FlGfthgkXNA0G2
+	 eGPIbBR8w1KtqUDXMbPZO7w1o6u4mr9v2fYPKiTBb0q1YG+f0868KjIGKEnt14fuQNGXN
+	 r8bXLJbV5iidOPggumxN4ifLkEEV2PXbz1BfeVMfm1+fystEgdAohiQ+KtmE3afJIhq6a
+	 GLqeb1vr6Z2DKRJx2BcW0czfumJuA9P6l1h8X23caeuMvpuw+foT4X3KppSjZgdu2Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cjdns.fr;
 	spf=pass smtp.mailfrom=cjdns.fr;
-	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=F70UzP7P;
+	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=enG0nrwT;
 	arc=none smtp.remote-ip=5.135.140.105
 Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A18606A686;
-	Fri,  4 Dec 2026 22:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A18606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD5A606A69F;
+	Fri,  4 Dec 2026 22:23:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD5A606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=F70UzP7P
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1E8F6EE929;
-	Fri,  4 Dec 2026 23:23:48 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=enG0nrwT
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 607296EE198;
+	Fri,  4 Dec 2026 23:23:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
-	t=1796423030; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796423036; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ilxDk/yIWA3TvmJR+Rx02UrMNwLyv6oLlZjgOqITlGw=;
-	b=F70UzP7Px9U5kItVQdaHDpPuPCDtYBVYSDQL1/Q+g5UoBTiyBExpV/XZoH86KXM6pCyvny
-	Ivho7acE7kt0wKja6Uu0enpi0L1y4YywmPSuMSD/hmASQV0a9SPqgP4hUnlN+VV4lTFtSy
-	XmD0Zl89rajIkDH98zYJIX7TxZ9njUdKarBes+5P2zax1UsqQUaBYCJvf31xNXHVKyz5Av
-	ioxWnLuDNtfBf7XyaMX1oKZs7l3KQ8JzTibM5RsuOoVbZiJT+ESf+caFc7C6K1DgduedhK
-	wntf2aQmWVAmIn+csKwxG6jCmUVZhmPH7wfWjLOLdce17grYD91LAL4ovC3Sag==
+	bh=DAxqwqdMRnlc/xOoIYWHFEcslEmyDOsu3cQpjlwNjY4=;
+	b=enG0nrwTEUGspq6xfg36IL3mcKMAzu+CrcgmqX41MkLCvzlVo3fmUbCOYxV+v+yQIQoHpV
+	j1H0faZVEYXJQhwry01eSL4074+LxGy1DmfC7jaSNUUrLQ5kEgpBM/aR1yE0KQ1YUgXmiz
+	307lp4QTK8h8kFPEW28vNJCB5uYFBFn8RUOJakQtQkZDEjC/+/3bxtotxOYLUeMeOdXhpD
+	Jxmg2rq3k94Rt+BAm3g9uce9PYZ9u/niAYaFgzwEPSCOH+QcDulVTe4Q2u4xqk3DuKdECK
+	lO60B61jLe7LlIN18wg0Lcq7ARwYjAywIlycQ0TWDTETkmluwoUiDsDHY8ulvg==
 From: Caleb James DeLisle <cjd@cjdns.fr>
 To: linux-mips@vger.kernel.org
 Cc: conor+dt@kernel.org,
@@ -56,9 +56,9 @@ Cc: conor+dt@kernel.org,
 	tglx@kernel.org,
 	grandmaster@al2klimov.de,
 	Caleb James DeLisle <cjd@cjdns.fr>
-Subject: [PATCH RESEND v12 2/5] clocksource/timer-econet-en751221: Init teardown on error if possible
-Date: Fri,  4 Dec 2026 22:23:31 +0000
-Message-Id: <20261204222334.1085123-3-cjd@cjdns.fr>
+Subject: [PATCH RESEND v12 5/5] clocksource/timer-econet-en751221: Do not use NR_CPUS for resource array size
+Date: Fri,  4 Dec 2026 22:23:34 +0000
+Message-Id: <20261204222334.1085123-6-cjd@cjdns.fr>
 In-Reply-To: <20261204222334.1085123-1-cjd@cjdns.fr>
 References: <20261204222334.1085123-1-cjd@cjdns.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -73,159 +73,96 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-As a clocksource, much of the initialization process is irreversible
-and the impact of a failure to initialize is a failure to boot.
-That said, good practice is to attempt a clean exit if probing fails,
-and supporting this pattern will reduce the likelihood that future
-contributions introduce a bug by trying to teardown after it is no
-longer possible to do so.
+Each pair of VPEs has one timer block, so the number of blocks is half
+the number of CPUs on the hardware. However, since NR_CPUS is a
+configuration, it is possible that it will be less than the number of
+actual CPUs on the hardware which will cause the array to be too small
+for the specified DT.
 
-Convert the init process into two clearly delineated phases, one
-which is reverted in case of error, and the other which can't be.
-Move all IRQ and address resource mapping before that point, and add
-teardown logic in case of error before the point of no return.
+Switch to an allocated buffer for storing the iomem resources, as is
+done for the IRQs.
 
 Signed-off-by: Caleb James DeLisle <cjd@cjdns.fr>
 ---
- drivers/clocksource/timer-econet-en751221.c | 84 ++++++++++++---------
- 1 file changed, 50 insertions(+), 34 deletions(-)
+ drivers/clocksource/timer-econet-en751221.c | 29 ++++++++++++++-------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-index 1859335345b59..714702b9ef128 100644
+index edb3db3125ce3..9f28cc238372c 100644
 --- a/drivers/clocksource/timer-econet-en751221.c
 +++ b/drivers/clocksource/timer-econet-en751221.c
-@@ -24,6 +24,7 @@
+@@ -19,11 +19,10 @@
+ #define ECONET_BITS			32
+ #define ECONET_MIN_DELTA		0x00001000
+ #define ECONET_MAX_DELTA		GENMASK(ECONET_BITS - 2, 0)
+-/* 34Kc hardware has 1 block and 1004Kc has 2. */
+-#define ECONET_NUM_BLOCKS		DIV_ROUND_UP(NR_CPUS, 2)
  
  static struct {
- 	void __iomem	*membase[ECONET_NUM_BLOCKS];
-+	int		irq;
- 	u32		freq_hz;
- } econet_timer __ro_after_init;
- 
-@@ -126,22 +127,9 @@ static void __init cevt_dev_init(uint cpu)
- 	iowrite32(U32_MAX, reg_compare(cpu));
+-	void __iomem	*membase[ECONET_NUM_BLOCKS];
++	void __iomem	**membase;
++	int		num_membase;
+ 	int		*irqs;
+ 	int		num_irqs;
+ 	bool		is_percpu;
+@@ -37,6 +36,10 @@ static DEFINE_PER_CPU(struct clock_event_device, econet_timer_pcpu);
+  */
+ static inline void __iomem *reg_ctl(u32 timer_n)
+ {
++	/* reg_ctl() is used to check if a clock exists */
++	if (timer_n >> 1 >= econet_timer.num_membase)
++		return NULL;
++
+ 	return econet_timer.membase[timer_n >> 1];
  }
  
--static int __init cevt_init(struct device_node *np)
-+static void __init cevt_init(struct device_node *np)
- {
--	int i, irq, ret;
--
--	irq = irq_of_parse_and_map(np, 0);
--	if (irq <= 0) {
--		pr_err("%pOFn: irq_of_parse_and_map failed", np);
+@@ -202,11 +205,6 @@ static int __init timer_init(struct device_node *np)
+ 		       num_irqs);
+ 		return -EINVAL;
+ 	}
+-	if (num_blocks > ARRAY_SIZE(econet_timer.membase)) {
+-		pr_err("%pOFn: Too many regs: max %zd got %d\n", np,
+-		       ARRAY_SIZE(econet_timer.membase), num_blocks);
 -		return -EINVAL;
 -	}
--
--	ret = request_percpu_irq(irq, cevt_interrupt, np->name, &econet_timer_pcpu);
--
--	if (ret < 0) {
--		pr_err("%pOFn: IRQ %d setup failed (%d)\n", np, irq, ret);
--		goto err_unmap_irq;
--	}
-+	int i;
+ 	if (num_blocks == 0) {
+ 		pr_err("%pOFn: At least one reg block must be provided\n", np);
+ 		return -EINVAL;
+@@ -227,6 +225,15 @@ static int __init timer_init(struct device_node *np)
+ 	if (!econet_timer.irqs)
+ 		return -ENOMEM;
  
- 	for_each_possible_cpu(i) {
- 		struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, i);
-@@ -151,21 +139,12 @@ static int __init cevt_init(struct device_node *np)
- 					  CLOCK_EVT_FEAT_C3STOP |
- 					  CLOCK_EVT_FEAT_PERCPU;
- 		cd->set_next_event	= cevt_set_next_event;
--		cd->irq			= irq;
-+		cd->irq			= econet_timer.irq;
- 		cd->cpumask		= cpumask_of(i);
- 		cd->name		= np->name;
- 
- 		cevt_dev_init(i);
- 	}
--
--	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
--			  "clockevents/econet/timer:starting",
--			  cevt_init_cpu, NULL);
--	return 0;
--
--err_unmap_irq:
--	irq_dispose_mapping(irq);
--	return ret;
- }
- 
- static int __init timer_init(struct device_node *np)
-@@ -187,22 +166,45 @@ static int __init timer_init(struct device_node *np)
++	econet_timer.num_membase = num_blocks;
++	econet_timer.membase = kcalloc(num_blocks,
++				       sizeof(*econet_timer.membase),
++				       GFP_KERNEL);
++	if (!econet_timer.membase) {
++		ret = -ENOMEM;
++		goto out_kfree_irqs;
++	}
++
+ 	for (i = 0; i < num_blocks; i++) {
  		econet_timer.membase[i] = of_iomap(np, i);
  		if (!econet_timer.membase[i]) {
- 			pr_err("%pOFn: failed to map register [%d]\n", np, i);
--			return -ENXIO;
-+			ret = -ENXIO;
-+			goto out_membase;
+@@ -305,13 +312,17 @@ static int __init timer_init(struct device_node *np)
+ 			irq_dispose_mapping(econet_timer.irqs[i]);
+ 	}
+ out_membase:
+-	for (int i = 0; i < ARRAY_SIZE(econet_timer.membase); i++) {
++	for (int i = 0; i < num_blocks; i++) {
+ 		if (econet_timer.membase[i]) {
+ 			iounmap(econet_timer.membase[i]);
+ 			econet_timer.membase[i] = NULL;
  		}
  	}
  
-+	econet_timer.irq = irq_of_parse_and_map(np, 0);
-+	if (econet_timer.irq <= 0) {
-+		pr_err("%pOFn: irq_of_parse_and_map failed\n", np);
-+		ret = -EINVAL;
-+		goto out_membase;
-+	}
++	kfree(econet_timer.membase);
++	econet_timer.membase = NULL;
 +
-+	ret = request_percpu_irq(econet_timer.irq, cevt_interrupt, np->name,
-+				 &econet_timer_pcpu);
-+
-+	if (ret < 0) {
-+		pr_err("%pOFn: IRQ %d setup failed (%d)\n", np,
-+		       econet_timer.irq, ret);
-+		goto out_irq_mapping;
-+	}
-+
-+	cevt_init(np);
-+
-+	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-+				"clockevents/econet/timer:starting",
-+				cevt_init_cpu, NULL);
-+	if (ret < 0) {
-+		pr_err("%pOFn: cpuhp setup failed (%d)\n", np, ret);
-+		goto out_irq_free;
-+	}
-+
-+	/* Point of no return, do not attempt to tear down after this. */
-+
- 	/* For clocksource purposes always read clock zero, whatever the CPU */
- 	ret = clocksource_mmio_init(reg_count(0), np->name,
- 				    econet_timer.freq_hz, 301, ECONET_BITS,
- 				    clocksource_mmio_readl_up);
--	if (ret) {
--		pr_err("%pOFn: clocksource_mmio_init failed: %d", np, ret);
--		return ret;
--	}
--
--	ret = cevt_init(np);
--	if (ret < 0)
--		return ret;
-+	if (ret)
-+		pr_err("%pOFn: clocksource_mmio_init failed: %d\n", np, ret);
++out_kfree_irqs:
+ 	kfree(econet_timer.irqs);
+ 	econet_timer.irqs = NULL;
  
- 	sched_clock_register(sched_clock_read, ECONET_BITS,
- 			     econet_timer.freq_hz);
-@@ -212,6 +214,20 @@ static int __init timer_init(struct device_node *np)
- 		(econet_timer.freq_hz / 1000) % 1000);
- 
- 	return 0;
-+
-+out_irq_free:
-+	free_percpu_irq(econet_timer.irq, &econet_timer_pcpu);
-+out_irq_mapping:
-+	irq_dispose_mapping(econet_timer.irq);
-+out_membase:
-+	for (int i = 0; i < ARRAY_SIZE(econet_timer.membase); i++) {
-+		if (econet_timer.membase[i]) {
-+			iounmap(econet_timer.membase[i]);
-+			econet_timer.membase[i] = NULL;
-+		}
-+	}
-+
-+	return ret;
- }
- 
- TIMER_OF_DECLARE(econet_timer_hpt, "econet,en751221-timer", timer_init);
 -- 
 2.39.5
 
