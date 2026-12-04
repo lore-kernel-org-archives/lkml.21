@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370800;
-	b=5KR6DZikwMPF8dTrPN5u+2X+jlZsNa++yT9LKH04h7kEQ9q+GrA2MIQ2aScmcz+yzBpc
-	 FhrP9/bqR9Q+/iHfCVRgjZ9krrVRC/vFFzNkwz11y7KrV9JETJ3oOZ2FIrch84dUvmWkE
-	 9ltoE0Tn9ygXUZ1Zpu7B/My1/hOrKaMWBNqMMcAxkmAuYJq2SnqMU0LsW/dEwfeTTI3k3
-	 QWhDbqUEi8gdUmwmX4aNcHxy/2EXqz40p8VnqktwRIfVM4JdFcwQGTaCRjQebaOyK40U3
-	 KV+QaW5meqIb1lfq4w97Rlhm6TvcOoQei6+j8h373oGzfkv5GWSIouTVYDgpsz0vVtg==
+	t=1796370820;
+	b=h88oOwPQTWwcqyOn6vtPRAjqp2StpcUNIzN/OO7XKXrT2Ct6eTrdxdte9KJQx+B1Gtfu
+	 5lKY7rkG56hJFsoKxYQ1VaOTxkl0/jckv4FxDT3mGMp6/rBGyDYk2sATuLQMpZxen61Fw
+	 WKNpoQPn3nzy2wU8alqpslWsktxiScxETyh4U8hljTR4J/o2BM0m6Q9QmeN0wDf4UIQiv
+	 6P/SrdKRWfSeGlzJgsasI2gSX/ptG3rm8XuzZkRtLAszUtcDRJ7iYeuyB/G7jm7YdTimw
+	 4WVGaCCeKJ7Bchp8Sf0nNikcI9A5xTIWQ1f5Qkixd67SFWJ5CPYTGjwImNvKEqTtmUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370820;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=gls2rWLWI3KsFnL7UL7vF9l/uXGcpfWR0Fqm1ib8PZ4=;
-	b=FmykKggn69hyMJj+mhxdIiknUcDBWKB9XkkcJneG1f+lhAbwiXYKV7PK5QqH9RU8E6vH
-	 w3VmrISDR+EkDAbrBYT8sQQTSzyQ5D2Z9CtItupnKhI3qZ9c9HvJGTBA8PZOgm2ImvrAs
-	 p4kj5rsd7h86QMfDN73c7N0c+5+jrPCc7mpWGGPznMwRbSlaAco9Nkk6wtbbJ5YTdUlcB
-	 p7q0qnaE9PKFYy/1P635UR3QTs2zAyHfDZLchRJMsT2mMTheEBch2hTCLQ7PdbsLG+XUb
-	 QgwFWD4Ixen8v+qXn+9DUwHB9bmdV7i8sI9pDbPEaN1gAYj/WnqQLOIVF2xxHL9Dq+g==
+	bh=A8afFbzqNkX+m9sD03jp4iBSeYvn/ATEDIhoqa3OTLU=;
+	b=wepEHfrfKOCbFQ0bSfWwzXUPw39yjdQoZ48vSKBiJH89ZDizmAH6556qSnCbVZ5i+Oaf
+	 GQ9+FHd+ozpIbgQV3pUbCdA00mlPYEu/7JjKelic6EiZcd/ooYL+RYnqHct3R+AHEovAp
+	 GjQ2PTR8IYsXhZgFsNO8ZwriApa9xyyt0BUhHSyeWRaytowl4ceFPhfp4wMnZ6jVr7aWY
+	 qXs5czdEkYyNFPGLKYXfzZlULK74hhZLLGZqxyLo2+Dr2BNCKbmoNlzYEZUbZgsIOL1wU
+	 TFSnD1j7UceC59zwXByio4doiyGinHP6972feU73y8sjl5OwqkPHu7qh6CnixptsjWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QWSooHzw;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hAdnLsT6;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F29606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F29606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15AD606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15AD606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QWSooHzw
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hAdnLsT6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gl
-	s2rWLWI3KsFnL7UL7vF9l/uXGcpfWR0Fqm1ib8PZ4=; b=QWSooHzwOCdo4J30ZM
-	78QQxojQb/jSyUx5UPlAQnL/Q3yICOnngFp4Peciw1InfE3uwP9LEu4LteTIIIa9
-	D8ZRzDjSyo6Xx/O8WPHta8yTf+WUI6R19o32Bge3iIPMzmvRUAZALDYNfBDjX8UO
-	A7XyWXT6LuSmsqSUS0FHTYSUY=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=A8
+	afFbzqNkX+m9sD03jp4iBSeYvn/ATEDIhoqa3OTLU=; b=hAdnLsT66rFyHHc3BW
+	WoE8hAp9BvBkMPuiEz8udBvoVfUJvEQbwBejNNa6Y8LEtV2EXyiEi1Hf0k7jK4i6
+	MezC889TV8VMX717w776NoQi3FE0y1Jhsy+dVm2Xnn/iup+qnif6u3oDT6uHvhYX
+	lo7YGbpyXKpxIemwH24KuagFc=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXN51dcRJr+AU0Jw--.45472S5;
-	Fri, 04 Dec 2026 15:53:04 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXN51dcRJr+AU0Jw--.45472S3;
+	Fri, 04 Dec 2026 15:53:02 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Xuewen Wang <wangxuewen@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 27/31] ntfs: report EA metadata and restoration errors
-Date: Fri,  4 Dec 2026 15:49:20 +0800
-Message-Id: <20261204074924.3927421-28-wangxuewen_ky@163.com>
+Subject: [PATCH v7 25/31] ntfs: report MFT bitmap and data growth recovery failures
+Date: Fri,  4 Dec 2026 15:49:18 +0800
+Message-Id: <20261204074924.3927421-26-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,424 +66,497 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAXN51dcRJr+AU0Jw--.45472S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3KFWrtr4rKw1UXFy8KF4kZwb_yoWktFW7pF
-	yfG34DtaykJr9rGrn2ywnFq3WYkryIgrWUGryxK3Z2kwn8twn0qa4qvFWS9FWvkrZ5J34F
-	gF4Dtws8AF4UXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zihiSLUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7wDTvGsScWDUywAA33
+X-CM-TRANSID:QCgvCgAXN51dcRJr+AU0Jw--.45472S3
+X-Coremail-Antispam: 1Uf129KBjvAXoW3KFW7XF4kJFy3Xw17Gr13XFb_yoW8XFWrWo
+	Wa9r40yw4DW34jk34ayas5AasxAa98C3yDJFZ8ursrCa92vw1qvrWrK3y3X3yfJ3WrWrWa
+	vrn7trn8Ars3AFy7n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTibTBmUUUUU
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7x-Su2sScV-UqgAA3w
 
-From: Xuewen Wang <wangxuewen@kylinos.cn>
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-Report malformed EA chains, orphaned attributes and invalid Linux flag
-sizes. Check HasEA under mrec_lock in listxattr; when it is set, missing
-EA_INFORMATION or EA is corruption. Preserve read errors already reported
-below, ordinary missing keys and buffer-size errors. Report local setter
-validation failures once without repeating lower-level reports.
+Growing the MFT bitmap or data allocation can detect missing or
+inconsistent metadata and leave failed recovery unreported. Record
+corruption and failures to restore mappings, allocation, or search state
+through volume metadata reports.
 
-Convert invalid stored ACLs and inconsistent saved-ACL read lengths to
-EFSCORRUPTED. Keep unsupported ACL versions and allocation failures
-distinct. Preserve missing AttrDef errors and non-ENOENT flag lookup
-errors; report mapping-pairs sizing errors only for EFSCORRUPTED.
+Use EFSCORRUPTED for corrupt mappings and preserve ENOMEM from runlist
+merges. After a failed merge, report cluster-release failure separately
+without replacing the merge error.
 
-Report EA and EA_INFORMATION restoration failures separately, and failed
-ACL restoration after a WSL mode update. Preserve the initiating error
-and existing shutdown decisions, including on recovery-time ENOMEM.
-
-Leave propagated EA corruption and I/O errors to their existing reports
-instead of reporting them again from the inode loader.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
 Changes in v7:
-Adapt to upstream inode ACL callbacks and stored-size ACL reads. Avoid
-repeating already-reported EA corruption and I/O errors in inode loading.
-Reconcile the upstream EA lookup comment without changing its errno contract.
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
- fs/ntfs/ea.c    | 161 +++++++++++++++++++++++++++++++-----------------
- fs/ntfs/inode.c |   4 +-
- 2 files changed, 106 insertions(+), 59 deletions(-)
+ fs/ntfs/mft.c | 204 +++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 136 insertions(+), 68 deletions(-)
 
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 08a053be3e30..ac67fbf58c5c 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -113,7 +113,7 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	const struct ea_attr *p_ea;
--	char *ea_buf;
-+	char *ea_buf = NULL;
- 	s64 ea_off, ea_size, all_ea_size, ea_info_size;
- 	int err;
- 	u32 ea_info_qlen;
-@@ -125,25 +125,28 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
- 
- 	p_ea_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
- 			&ea_info_size);
--	if (IS_ERR(p_ea_info))
--		return PTR_ERR(p_ea_info);
-+	if (IS_ERR(p_ea_info)) {
-+		err = PTR_ERR(p_ea_info);
-+		goto read_error;
-+	}
- 	if (ea_info_size != sizeof(struct ea_information)) {
- 		kvfree(p_ea_info);
--		return -EUCLEAN;
-+		goto corrupt;
- 	}
- 
- 	ea_info_qlen = le32_to_cpu(p_ea_info->ea_query_length);
- 	kvfree(p_ea_info);
- 
- 	ea_buf = ntfs_attr_readall(ni, AT_EA, NULL, 0, &all_ea_size);
--	if (IS_ERR(ea_buf))
--		return PTR_ERR(ea_buf);
--
--	if (ea_info_qlen > all_ea_size) {
--		err = -EUCLEAN;
--		goto free_ea_buf;
-+	if (IS_ERR(ea_buf)) {
-+		err = PTR_ERR(ea_buf);
-+		ea_buf = NULL;
-+		goto read_error;
- 	}
- 
-+	if (ea_info_qlen > all_ea_size)
-+		goto corrupt;
-+
- 	err = ntfs_ea_lookup(ea_buf, ea_info_qlen, name, name_len, &ea_off,
- 			&ea_size);
- 	if (!err) {
-@@ -165,11 +168,23 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
- 		return ea_value_len;
- 	}
- 
-+	if (err == -EUCLEAN)
-+		goto corrupt;
- 	if (err == -ENOENT)
- 		err = -ENODATA;
- free_ea_buf:
- 	kvfree(ea_buf);
- 	return err;
-+
-+read_error:
-+	/* I/O and decoding errors are already reported by the read path. */
-+	if (err != -ENOENT)
-+		goto free_ea_buf;
-+corrupt:
-+	/* With HasEA set, both NTFS EA attributes must exist. */
-+	err = -EUCLEAN;
-+	ntfs_report_file_metadata_error(inode, err);
-+	goto free_ea_buf;
- }
- 
- static inline int ea_packed_size(const struct ea_attr *p_ea)
-@@ -181,7 +196,7 @@ static inline int ea_packed_size(const struct ea_attr *p_ea)
- 	return 5 + p_ea->ea_name_length + le16_to_cpu(p_ea->ea_value_length);
- }
- 
--/* Return -ENOENT when the attribute is absent. */
-+/* Return the lookup errno, including -ENOENT for an absent attribute. */
- static int ntfs_ea_attr_lookup(struct ntfs_inode *ni, __le32 type)
- {
- 	struct ntfs_attr_search_ctx *ctx;
-@@ -254,17 +269,15 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 		return err;
- 	/* Do not silently discard an orphaned attribute. */
- 	if (exists != !err)
--		return -EUCLEAN;
-+		goto corrupt;
- 
- 	if (exists) {
- 		old_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
- 					     &info_size);
- 		if (IS_ERR(old_info))
- 			return PTR_ERR(old_info);
--		if (info_size != sizeof(*old_info)) {
--			err = -EUCLEAN;
--			goto out;
--		}
-+		if (info_size != sizeof(*old_info))
-+			goto corrupt;
- 		old_ea = ntfs_attr_readall(ni, AT_EA, NULL, 0, &old_size);
- 		if (IS_ERR(old_ea)) {
- 			err = PTR_ERR(old_ea);
-@@ -272,19 +285,17 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 			goto out;
- 		}
- 		size = le32_to_cpu(old_info->ea_query_length);
--		if (size > old_size) {
--			err = -EUCLEAN;
--			goto out;
--		}
-+		if (size > old_size)
-+			goto corrupt;
- 	}
- 
- 	/* Validate even the entries following the one being replaced. */
- 	err = ntfs_ea_lookup(old_ea, size, NULL, 0, &offset, &entry_size);
- 	if (err != -ENOENT)
--		goto out;
-+		goto corrupt;
- 	err = ntfs_ea_lookup(old_ea, size, name, name_len, &offset, &entry_size);
- 	if (err && err != -ENOENT)
--		goto out;
-+		goto corrupt;
- 	if (!err) {
- 		if (flags & XATTR_CREATE) {
- 			err = -EEXIST;
-@@ -307,9 +318,13 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 
- 	add_size = remove ? 0 : ALIGN(sizeof(*entry) + name_len + 1 + val_size, 4);
- 	new_size = size - entry_size + add_size;
--	if (new_size && ntfs_attr_size_bounds_check(ni->vol, AT_EA, new_size)) {
--		err = -EFBIG;
--		goto out;
-+	if (new_size) {
-+		err = ntfs_attr_size_bounds_check(ni->vol, AT_EA, new_size);
-+		if (err) {
-+			if (err == -ERANGE)
-+				err = -EFBIG;
-+			goto out;
-+		}
- 	}
- 	if (new_size) {
- 		ea = kvzalloc(new_size, GFP_NOFS);
-@@ -366,7 +381,10 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 		info_err = ntfs_ea_update_attr(ni, AT_EA_INFORMATION,
- 					       (char *)old_info, sizeof(info));
- 		if (ea_err || info_err) {
--			NVolSetErrors(ni->vol);
-+			if (ea_err)
-+				ntfs_report_file_metadata_error(inode, ea_err);
-+			if (info_err)
-+				ntfs_report_file_metadata_error(inode, info_err);
- 			NVolSetShutdown(ni->vol);
- 			ntfs_error(inode->i_sb,
- 				   "Failed to restore EAs of inode 0x%llx (%d, %d); shutting down.",
-@@ -389,6 +407,11 @@ out:
- 	kvfree(old_ea);
- 	kvfree(old_info);
- 	return err;
-+
-+corrupt:
-+	err = -EUCLEAN;
-+	ntfs_report_file_metadata_error(inode, err);
-+	goto out;
- }
- /*
-  * Check for the presence of an EA "$LXDEV" (used by WSL)
-@@ -492,10 +515,12 @@ int ntfs_ea_get_linuxflags(struct inode *inode)
- 			  &value, sizeof(value));
- 	if (err == -ENODATA)
- 		return 0;
--	if (err < 0)
--		return err == -ERANGE ? -EUCLEAN : err;
--	if (err != sizeof(value))
-+	if (err < 0 && err != -ERANGE)
-+		return err;
-+	if (err != sizeof(value)) {
-+		ntfs_report_file_metadata_error(inode, -EUCLEAN);
- 		return -EUCLEAN;
-+	}
- 
- 	ni->linuxflags = le32_to_cpu(value);
- 	if (ni->linuxflags & NTFS_LINUXFLAGS_IMMUTABLE)
-@@ -543,23 +568,21 @@ ssize_t ntfs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	u32 ea_info_qsize;
- 	char *ea_buf = NULL;
- 	ssize_t ret = 0;
--	struct ea_information *ea_info;
-+	struct ea_information *ea_info = NULL;
- 
-+	mutex_lock(&ni->mrec_lock);
-+	/* Recheck after locking: the last EA may have just been removed. */
- 	if (!NInoHasEA(ni))
--		return 0;
--
--	mutex_lock(&NTFS_I(inode)->mrec_lock);
-+		goto out;
- 	ea_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
- 			&ea_info_size);
- 	if (IS_ERR(ea_info)) {
- 		err = PTR_ERR(ea_info);
- 		ea_info = NULL;
--		goto out;
--	}
--	if (ea_info_size != sizeof(struct ea_information)) {
--		err = -EUCLEAN;
--		goto out;
-+		goto read_error;
- 	}
-+	if (ea_info_size != sizeof(struct ea_information))
-+		goto corrupt;
- 
- 	ea_info_qsize = le32_to_cpu(ea_info->ea_query_length);
- 
-@@ -567,19 +590,17 @@ ssize_t ntfs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	if (IS_ERR(ea_buf)) {
- 		err = PTR_ERR(ea_buf);
- 		ea_buf = NULL;
--		goto out;
-+		goto read_error;
- 	}
- 
--	if (ea_info_qsize > ea_buf_size) {
--		err = -EUCLEAN;
--		goto out;
--	}
-+	if (ea_info_qsize > ea_buf_size)
-+		goto corrupt;
- 
- 	/* Validate the entire chain, including size-only queries. */
- 	err = ntfs_ea_lookup(ea_buf, ea_info_qsize, NULL, 0, &offset,
- 			     &ea_size);
- 	if (err != -ENOENT)
--		goto out;
-+		goto corrupt;
- 	err = 0;
- 	if (!ea_info_qsize)
- 		goto out;
-@@ -605,11 +626,21 @@ ssize_t ntfs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	} while (next > 0 && offset < ea_info_qsize);
- 
- out:
--	mutex_unlock(&NTFS_I(inode)->mrec_lock);
-+	mutex_unlock(&ni->mrec_lock);
- 	kvfree(ea_info);
- 	kvfree(ea_buf);
- 
- 	return err ? err : ret;
-+
-+read_error:
-+	/* I/O and decoding errors are already reported by the read path. */
-+	if (err != -ENOENT)
-+		goto out;
-+corrupt:
-+	/* HasEA was checked under mrec_lock; this is not an absent xattr. */
-+	err = -EUCLEAN;
-+	ntfs_report_file_metadata_error(inode, err);
-+	goto out;
- }
- 
- // clang-format off
-@@ -673,6 +704,7 @@ out:
- 
- static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
+diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+index 97e35cb358f4..545b73314c70 100644
+--- a/fs/ntfs/mft.c
++++ b/fs/ntfs/mft.c
+@@ -1339,6 +1339,7 @@ out:
+  */
+ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
  {
 +	int report_err = 0;
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct mft_record *m;
- 	struct attr_record *a;
-@@ -694,7 +726,8 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
- 			CASE_SENSITIVE, 0, NULL, 0, ctx);
- 	if (err) {
--		err = -EINVAL;
-+		if (err == -ENOENT)
-+			err = -EINVAL;
- 		goto err_out;
+ 	s64 lcn;
+ 	s64 ll;
+ 	unsigned long flags;
+@@ -1348,8 +1349,9 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
+ 	struct ntfs_attr_search_ctx *ctx = NULL;
+ 	struct mft_record *mrec;
+ 	struct attr_record *a = NULL;
+-	int ret, mp_size;
++	int err, ret, mp_size;
+ 	u32 old_alen = 0;
++	u16 mp_ofs;
+ 	u8 *b, tb;
+ 	struct {
+ 		u8 added_cluster:1;
+@@ -1380,11 +1382,13 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
+ 		up_write(&mftbmp_ni->runlist.lock);
+ 		ntfs_error(vol->sb,
+ 			"Failed to determine last allocated cluster of mft bitmap attribute.");
+-		if (!IS_ERR(rl))
+-			ret = -EIO;
+-		else
++		if (!IS_ERR(rl)) {
++			report_err = -EFSCORRUPTED;
++			ret = -EFSCORRUPTED;
++		} else {
+ 			ret = PTR_ERR(rl);
+-		return ret;
++		}
++		goto out;
  	}
- 
-@@ -749,7 +782,10 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 				CASE_SENSITIVE,
- 				0, NULL, 0, ctx);
- 		if (err) {
--			err = -EINVAL;
-+			if (err == -ENOENT) {
-+				err = -EFSCORRUPTED;
+ 	lcn = rl->lcn + rl->length;
+ 	ntfs_debug("Last lcn of mft bitmap attribute is 0x%llx.",
+@@ -1452,15 +1456,21 @@ alloc_cluster:
+ 		status.added_cluster = rl2->lcn == lcn;
+ 		rl = ntfs_runlists_merge(&mftbmp_ni->runlist, rl2, 0, &new_rl_count);
+ 		if (IS_ERR(rl)) {
++			int merge_err = PTR_ERR(rl);
++
++			if (merge_err != -ENOMEM)
++				report_err = -EFSCORRUPTED;
+ 			up_write(&mftbmp_ni->runlist.lock);
+ 			ntfs_error(vol->sb, "Failed to merge runlists for mft bitmap.");
+-			if (ntfs_cluster_free_from_rl(vol, rl2)) {
++			err = ntfs_cluster_free_from_rl(vol, rl2);
++			if (err) {
+ 				ntfs_error(vol->sb, "Failed to deallocate allocated cluster.%s",
+ 						es);
+-				NVolSetErrors(vol);
++				ntfs_report_metadata_error(vol, err);
+ 			}
+ 			kvfree(rl2);
+-			return PTR_ERR(rl);
++			ret = merge_err == -ENOMEM ? merge_err : -EFSCORRUPTED;
++		goto out;
+ 		}
+ 		mftbmp_ni->runlist.rl = rl;
+ 		mftbmp_ni->runlist.count = new_rl_count;
+@@ -1493,8 +1503,10 @@ alloc_cluster:
+ 	if (unlikely(ret)) {
+ 		ntfs_error(vol->sb,
+ 			"Failed to find last attribute extent of mft bitmap attribute.");
+-		if (ret == -ENOENT)
+-			ret = -EIO;
++		if (ret == -ENOENT) {
++			ret = -EFSCORRUPTED;
++			report_err = -EFSCORRUPTED;
++		}
+ 		goto undo_alloc;
+ 	}
+ 	a = ctx->attr;
+@@ -1513,7 +1525,9 @@ alloc_cluster:
+ 			"Get size for mapping pairs failed for mft bitmap attribute extent.");
+ 		ret = mp_size;
+ 		if (!ret)
+-			ret = -EIO;
++			ret = -EFSCORRUPTED;
++		if (ret == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 		goto undo_alloc;
+ 	}
+ 	/* Expand the attribute record if necessary. */
+@@ -1536,6 +1550,8 @@ alloc_cluster:
+ 	if (unlikely(ret)) {
+ 		ntfs_error(vol->sb,
+ 			"Failed to build mapping pairs array for mft bitmap attribute.");
++		if (ret == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 		goto undo_alloc;
+ 	}
+ 	/* Update the highest_vcn. */
+@@ -1558,6 +1574,10 @@ extended_ok:
+ 		if (unlikely(ret)) {
+ 			ntfs_error(vol->sb,
+ 				"Failed to find first attribute extent of mft bitmap attribute.");
++			if (ret == -ENOENT) {
++				ret = -EFSCORRUPTED;
 +				report_err = -EFSCORRUPTED;
 +			}
- 			goto err_out;
+ 			goto restore_undo_alloc;
  		}
  		a = ctx->attr;
-@@ -775,6 +811,8 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 	mp_size = ntfs_get_size_for_mapping_pairs(ni->vol, ni->runlist.rl, 0, -1, -1);
- 	if (unlikely(mp_size < 0)) {
- 		err = mp_size;
-+		if (err == -EFSCORRUPTED)
-+			report_err = err;
- 		ntfs_debug("Failed to get size for mapping pairs array, error code %i.\n", err);
- 		goto err_out;
+@@ -1578,9 +1598,10 @@ extended_ok:
+ 
+ restore_undo_alloc:
+ 	ntfs_attr_reinit_search_ctx(ctx);
+-	if (ntfs_attr_lookup(mftbmp_ni->type, mftbmp_ni->name,
+-			mftbmp_ni->name_len, CASE_SENSITIVE, rl[1].vcn, NULL,
+-			0, ctx)) {
++	err = ntfs_attr_lookup(mftbmp_ni->type, mftbmp_ni->name,
++			       mftbmp_ni->name_len, CASE_SENSITIVE, rl[1].vcn,
++			       NULL, 0, ctx);
++	if (err) {
+ 		ntfs_error(vol->sb,
+ 			"Failed to find last attribute extent of mft bitmap attribute.%s", es);
+ 		write_lock_irqsave(&mftbmp_ni->size_lock, flags);
+@@ -1593,8 +1614,8 @@ restore_undo_alloc:
+ 		 * The only thing that is now wrong is ->allocated_size of the
+ 		 * base attribute extent which chkdsk should be able to fix.
+ 		 */
+-		NVolSetErrors(vol);
+-		return ret;
++		ntfs_report_metadata_error(vol, err);
++		goto out;
  	}
-@@ -883,6 +921,8 @@ err_out:
+ 	a = ctx->attr;
+ 	a->data.non_resident.highest_vcn = cpu_to_le64(rl[1].vcn - 2);
+@@ -1612,37 +1633,46 @@ undo_alloc:
+ 	}
+ 	/* Deallocate the cluster. */
+ 	down_write(&vol->lcnbmp_lock);
+-	if (ntfs_bitmap_clear_bit(vol->lcnbmp_ino, lcn)) {
++	err = ntfs_bitmap_clear_bit(vol->lcnbmp_ino, lcn);
++	if (err) {
+ 		ntfs_error(vol->sb, "Failed to free allocated cluster.%s", es);
+-		NVolSetErrors(vol);
+-	} else
++		ntfs_report_metadata_error(vol, err);
++	} else {
+ 		ntfs_inc_free_clusters(vol, 1);
++	}
+ 	up_write(&vol->lcnbmp_lock);
+ 	if (status.mp_rebuilt) {
+-		if (ntfs_mapping_pairs_build(vol, (u8 *)a + le16_to_cpu(
+-				a->data.non_resident.mapping_pairs_offset),
+-				old_alen - le16_to_cpu(
+-				a->data.non_resident.mapping_pairs_offset),
+-				rl2, ll, -1, NULL, NULL, NULL)) {
++		mp_ofs = le16_to_cpu(a->data.non_resident.mapping_pairs_offset);
++		err = ntfs_mapping_pairs_build(vol, (u8 *)a + mp_ofs,
++					       old_alen - mp_ofs, rl2, ll, -1,
++					       NULL, NULL, NULL);
++		if (err) {
+ 			ntfs_error(vol->sb, "Failed to restore mapping pairs array.%s", es);
+-			NVolSetErrors(vol);
++			ntfs_report_metadata_error(vol, err);
+ 		}
+-		if (ntfs_attr_record_resize(ctx->mrec, a, old_alen)) {
++		err = ntfs_attr_record_resize(ctx->mrec, a, old_alen);
++		if (err) {
+ 			ntfs_error(vol->sb, "Failed to restore attribute record.%s", es);
+-			NVolSetErrors(vol);
++			ntfs_report_metadata_error(vol, err);
+ 		}
+ 		mark_mft_record_dirty(ctx->ntfs_ino);
+-	} else if (status.mp_extended &&
+-		   ntfs_attr_update_mapping_pairs_locked(mftbmp_ni, 0,
+-							  mftbmp_ni)) {
+-		ntfs_error(vol->sb, "Failed to restore mapping pairs.%s", es);
+-		NVolSetErrors(vol);
++	} else if (status.mp_extended) {
++		err = ntfs_attr_update_mapping_pairs_locked(mftbmp_ni, 0,
++							    mftbmp_ni);
++		if (err) {
++			ntfs_error(vol->sb, "Failed to restore mapping pairs.%s", es);
++			ntfs_report_metadata_error(vol, err);
++		}
+ 	}
  	if (ctx)
  		ntfs_attr_put_search_ctx(ctx);
- 	unmap_mft_record(ni);
+ 	if (!IS_ERR(mrec))
+ 		unmap_mft_record(mft_ni);
+ 	up_write(&mftbmp_ni->runlist.lock);
++
++out:
 +	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
- 	return err;
++		ntfs_report_metadata_error(vol, report_err);
+ 	return ret;
  }
  
-@@ -1045,12 +1085,17 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
- 	mutex_unlock(&ni->mrec_lock);
+@@ -1662,6 +1692,7 @@ undo_alloc:
+  */
+ static int ntfs_mft_bitmap_extend_initialized_nolock(struct ntfs_volume *vol)
+ {
++	int report_err = 0;
+ 	s64 old_data_size, old_initialized_size;
+ 	unsigned long flags;
+ 	struct inode *mftbmp_vi;
+@@ -1669,7 +1700,7 @@ static int ntfs_mft_bitmap_extend_initialized_nolock(struct ntfs_volume *vol)
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct mft_record *mrec;
+ 	struct attr_record *a;
+-	int ret;
++	int err, ret;
  
- 	/* Translate extended attribute to acl. */
--	if (err >= 0)
-+	if (err >= 0) {
- 		acl = posix_acl_from_xattr(&init_user_ns, buf, err);
--	else if (err == -ENODATA)
-+		if (IS_ERR(acl) && PTR_ERR(acl) == -EINVAL) {
-+			acl = ERR_PTR(-EFSCORRUPTED);
-+			ntfs_report_file_metadata_error(inode, -EFSCORRUPTED);
+ 	ntfs_debug("Extending mft bitmap initialized (and data) size.");
+ 	mft_ni = NTFS_I(vol->mft_ino);
+@@ -1693,8 +1724,10 @@ static int ntfs_mft_bitmap_extend_initialized_nolock(struct ntfs_volume *vol)
+ 	if (unlikely(ret)) {
+ 		ntfs_error(vol->sb,
+ 			"Failed to find first attribute extent of mft bitmap attribute.");
+-		if (ret == -ENOENT)
+-			ret = -EIO;
++		if (ret == -ENOENT) {
++			ret = -EFSCORRUPTED;
++			report_err = -EFSCORRUPTED;
 +		}
-+	} else if (err == -ENODATA) {
- 		acl = NULL;
--	else
-+	} else {
- 		acl = ERR_PTR(err);
-+	}
- 
- 	kfree(buf);
- 
-@@ -1124,8 +1169,11 @@ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
- 			if (err != old_len) {
- 				kfree(old_value);
- 				old_value = NULL;
--				if (err >= 0)
--					err = -EIO;
-+				if (err >= 0) {
-+					err = -EFSCORRUPTED;
-+					ntfs_report_file_metadata_error(inode,
-+									-EFSCORRUPTED);
-+				}
- 				goto out_unlock;
- 			}
- 		} else if (old_len != -ENODATA) {
-@@ -1169,12 +1217,9 @@ out_unlock:
- 							XATTR_REPLACE, NULL);
- 				}
- 				if (undo_err) {
--					/*
--					 * Record a failed rollback so the next
--					 * persistence point marks the volume
--					 * dirty.  Run chkdsk.
--					 */
--					NVolSetErrors(NTFS_I(inode)->vol);
-+					/* The ACL and WSL mode may now disagree. */
-+					ntfs_report_file_metadata_error(inode,
-+									undo_err);
- 					ntfs_error(inode->i_sb,
- 						   "Failed to undo the ACL xattr: %d",
- 						   undo_err);
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9f4c88c83610..4df0b36070b0 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -977,8 +977,10 @@ skip_attr_list_load:
- 		NInoSetHasEA(ni);
- 		ntfs_ea_get_wsl_inode(vi, &dev, flags, &has_lxmod);
- 		err = ntfs_ea_get_linuxflags(vi);
--		if (err)
-+		if (err) {
-+			vol_err = err != -EFSCORRUPTED && err != -EIO;
- 			goto unm_err_out;
-+		}
- 	} else if (err != -ENOENT) {
- 		vol_err = false;
+ 		goto put_err_out;
+ 	}
+ 	a = ctx->attr;
+@@ -1730,21 +1763,24 @@ static int ntfs_mft_bitmap_extend_initialized_nolock(struct ntfs_volume *vol)
+ 	mrec = map_mft_record(mft_ni);
+ 	if (IS_ERR(mrec)) {
+ 		ntfs_error(vol->sb, "Failed to map mft record.%s", es);
+-		NVolSetErrors(vol);
+-		return ret;
++		err = PTR_ERR(mrec);
++		report_err = err;
++		goto err_out;
+ 	}
+ 	ctx = ntfs_attr_get_search_ctx(mft_ni, mrec);
+ 	if (IS_ERR(ctx)) {
+ 		ntfs_error(vol->sb, "Failed to get search context.%s", es);
+-		NVolSetErrors(vol);
++		report_err = PTR_ERR(ctx);
+ 		ctx = NULL;
  		goto unm_err_out;
+ 	}
+-	if (ntfs_attr_lookup(mftbmp_ni->type, mftbmp_ni->name,
+-			mftbmp_ni->name_len, CASE_SENSITIVE, 0, NULL, 0, ctx)) {
++	err = ntfs_attr_lookup(mftbmp_ni->type, mftbmp_ni->name,
++			       mftbmp_ni->name_len, CASE_SENSITIVE, 0, NULL, 0,
++			       ctx);
++	if (err) {
+ 		ntfs_error(vol->sb,
+ 			"Failed to find first attribute extent of mft bitmap attribute.%s", es);
+-		NVolSetErrors(vol);
++		report_err = err;
+ put_err_out:
+ 		ntfs_attr_put_search_ctx(ctx);
+ unm_err_out:
+@@ -1772,6 +1808,8 @@ unm_err_out:
+ 	read_unlock_irqrestore(&mftbmp_ni->size_lock, flags);
+ #endif /* DEBUG */
+ err_out:
++	if (report_err)
++		ntfs_report_metadata_error(vol, report_err);
+ 	return ret;
+ }
+ 
+@@ -1797,6 +1835,7 @@ err_out:
+  */
+ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ {
++	int report_err = 0;
+ 	s64 lcn;
+ 	s64 old_last_vcn;
+ 	s64 min_nr, nr, ll;
+@@ -1806,7 +1845,7 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 	struct ntfs_attr_search_ctx *ctx = NULL;
+ 	struct mft_record *mrec;
+ 	struct attr_record *a = NULL;
+-	int ret, mp_size;
++	int err, ret, mp_size;
+ 	u32 old_alen = 0;
+ 	bool mp_rebuilt = false, mp_extended = false;
+ 	size_t new_rl_count;
+@@ -1828,11 +1867,13 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 		up_write(&mft_ni->runlist.lock);
+ 		ntfs_error(vol->sb,
+ 			"Failed to determine last allocated cluster of mft data attribute.");
+-		if (!IS_ERR(rl))
+-			ret = -EIO;
+-		else
++		if (!IS_ERR(rl)) {
++			report_err = -EFSCORRUPTED;
++			ret = -EFSCORRUPTED;
++		} else {
+ 			ret = PTR_ERR(rl);
+-		return ret;
++		}
++		goto out;
+ 	}
+ 	lcn = rl->lcn + rl->length;
+ 	ntfs_debug("Last lcn of mft data attribute is 0x%llx.", lcn);
+@@ -1897,15 +1938,21 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 	rl = ntfs_runlists_merge_keep_src(&mft_ni->runlist, alloc_rl, 0,
+ 			&new_rl_count);
+ 	if (IS_ERR(rl)) {
++		int merge_err = PTR_ERR(rl);
++
++		if (merge_err != -ENOMEM)
++			report_err = -EFSCORRUPTED;
+ 		up_write(&mft_ni->runlist.lock);
+ 		ntfs_error(vol->sb, "Failed to merge runlists for mft data attribute.");
+-		if (ntfs_cluster_free_from_rl(vol, alloc_rl)) {
++		err = ntfs_cluster_free_from_rl(vol, alloc_rl);
++		if (err) {
+ 			ntfs_error(vol->sb,
+ 				"Failed to deallocate clusters from the mft data attribute.%s", es);
+-			NVolSetErrors(vol);
++			ntfs_report_metadata_error(vol, err);
+ 		}
+ 		kvfree(alloc_rl);
+-		return PTR_ERR(rl);
++		ret = merge_err == -ENOMEM ? merge_err : -EFSCORRUPTED;
++		goto out;
+ 	}
+ 	mft_ni->runlist.rl = rl;
+ 	mft_ni->runlist.count = new_rl_count;
+@@ -1933,8 +1980,10 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 			CASE_SENSITIVE, rl[1].vcn, NULL, 0, ctx);
+ 	if (unlikely(ret)) {
+ 		ntfs_error(vol->sb, "Failed to find last attribute extent of mft data attribute.");
+-		if (ret == -ENOENT)
+-			ret = -EIO;
++		if (ret == -ENOENT) {
++			ret = -EFSCORRUPTED;
++			report_err = -EFSCORRUPTED;
++		}
+ 		goto undo_alloc;
+ 	}
+ 	a = ctx->attr;
+@@ -1955,7 +2004,9 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 			"Get size for mapping pairs failed for mft data attribute extent.");
+ 		ret = mp_size;
+ 		if (!ret)
+-			ret = -EIO;
++			ret = -EFSCORRUPTED;
++		if (ret == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 		up_write(&mft_ni->runlist.lock);
+ 		goto undo_alloc;
+ 	}
+@@ -1980,6 +2031,8 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 			mp_size, rl2, ll, -1, NULL, NULL, NULL);
+ 	if (unlikely(ret)) {
+ 		ntfs_error(vol->sb, "Failed to build mapping pairs array of mft data attribute.");
++		if (ret == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 		goto undo_alloc;
+ 	}
+ 	/* Update the highest_vcn. */
+@@ -2004,6 +2057,10 @@ extended_ok:
+ 		if (unlikely(ret)) {
+ 			ntfs_error(vol->sb,
+ 				"Failed to find first attribute extent of mft data attribute.");
++			if (ret == -ENOENT) {
++				ret = -EFSCORRUPTED;
++				report_err = -EFSCORRUPTED;
++			}
+ 			goto restore_undo_alloc;
+ 		}
+ 		a = ctx->attr;
+@@ -2023,8 +2080,9 @@ extended_ok:
+ 	return 0;
+ restore_undo_alloc:
+ 	ntfs_attr_reinit_search_ctx(ctx);
+-	if (ntfs_attr_lookup(mft_ni->type, mft_ni->name, mft_ni->name_len,
+-			CASE_SENSITIVE, rl[1].vcn, NULL, 0, ctx)) {
++	err = ntfs_attr_lookup(mft_ni->type, mft_ni->name, mft_ni->name_len,
++			       CASE_SENSITIVE, rl[1].vcn, NULL, 0, ctx);
++	if (err) {
+ 		ntfs_error(vol->sb,
+ 			"Failed to find last attribute extent of mft data attribute.%s", es);
+ 		write_lock_irqsave(&mft_ni->size_lock, flags);
+@@ -2037,8 +2095,8 @@ restore_undo_alloc:
+ 		 * The only thing that is now wrong is ->allocated_size of the
+ 		 * base attribute extent which chkdsk should be able to fix.
+ 		 */
+-		NVolSetErrors(vol);
+-		return ret;
++		ntfs_report_metadata_error(vol, err);
++		goto out;
+ 	}
+ 	ctx->attr->data.non_resident.highest_vcn =
+ 			cpu_to_le64(old_last_vcn - 1);
+@@ -2049,9 +2107,10 @@ undo_alloc:
+ 	 * is dropped, as lcnbmp_lock nests outside it (see above).
+ 	 */
+ 	down_write(&mft_ni->runlist.lock);
+-	if (ntfs_rl_truncate_nolock(vol, &mft_ni->runlist, old_last_vcn)) {
++	err = ntfs_rl_truncate_nolock(vol, &mft_ni->runlist, old_last_vcn);
++	if (err) {
+ 		ntfs_error(vol->sb, "Failed to truncate mft data attribute runlist.%s", es);
+-		NVolSetErrors(vol);
++		ntfs_report_metadata_error(vol, err);
+ 		/*
+ 		 * The runlist may still reference the clusters, so leave them
+ 		 * allocated until chkdsk.
+@@ -2060,15 +2119,19 @@ undo_alloc:
+ 		alloc_rl = NULL;
+ 	}
+ 	up_write(&mft_ni->runlist.lock);
+-	if (ntfs_cluster_free_from_rl(vol, alloc_rl)) {
++	err = ntfs_cluster_free_from_rl(vol, alloc_rl);
++	if (err) {
+ 		ntfs_error(vol->sb, "Failed to free clusters from mft data attribute.%s", es);
+-		NVolSetErrors(vol);
++		ntfs_report_metadata_error(vol, err);
+ 	}
+ 	kvfree(alloc_rl);
+-	if (mp_extended && ntfs_attr_update_mapping_pairs(mft_ni, 0)) {
+-		ntfs_error(vol->sb, "Failed to restore mapping pairs.%s",
+-			   es);
+-		NVolSetErrors(vol);
++	if (mp_extended) {
++		err = ntfs_attr_update_mapping_pairs(mft_ni, 0);
++		if (err) {
++			ntfs_error(vol->sb, "Failed to restore mapping pairs.%s",
++				   es);
++			ntfs_report_metadata_error(vol, err);
++		}
+ 	}
+ 	if (ctx) {
+ 		a = ctx->attr;
+@@ -2084,21 +2147,26 @@ undo_alloc:
+ 			up_read(&mft_ni->runlist.lock);
+ 			if (err) {
+ 				ntfs_error(vol->sb, "Failed to restore mapping pairs array.%s", es);
+-				NVolSetErrors(vol);
++				ntfs_report_metadata_error(vol, err);
+ 			}
+-			if (ntfs_attr_record_resize(ctx->mrec, a, old_alen)) {
++			err = ntfs_attr_record_resize(ctx->mrec, a, old_alen);
++			if (err) {
+ 				ntfs_error(vol->sb, "Failed to restore attribute record.%s", es);
+-				NVolSetErrors(vol);
++				ntfs_report_metadata_error(vol, err);
+ 			}
+ 			mark_mft_record_dirty(ctx->ntfs_ino);
+ 		} else if (IS_ERR(ctx->mrec)) {
+ 			ntfs_error(vol->sb, "Failed to restore attribute search context.%s", es);
+-			NVolSetErrors(vol);
++			ntfs_report_metadata_error(vol, PTR_ERR(ctx->mrec));
+ 		}
+ 		ntfs_attr_put_search_ctx(ctx);
+ 	}
+ 	if (!IS_ERR(mrec))
+ 		unmap_mft_record(mft_ni);
++
++out:
++	if (report_err)
++		ntfs_report_metadata_error(vol, report_err);
+ 	return ret;
+ }
+ 
 -- 
 2.51.0
 
