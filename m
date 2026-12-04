@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366239;
-	b=n0h6SdfE5onCK29dr6nLybuaLM63K5pe6r8hozi/FW/Tc1AeCJj+Hdfxqfd9OzGinVPR
-	 fyO4ruDUVmzjeaWZu+J6o/2Ux7x5VwRQ4ALZ0aXCk5W/BS5MwEeej3SpngNAIcMw1DCLk
-	 8FQ9JpRkpN629cuN6eydudZQ40HVKbmzB2Nl0phseaP5ukC4Sj0YVeuf14lDl397ABmC5
-	 VqubhDB683b8biyPuqr60h5iz8S6pBhwP2CP8lt5/fEcwTFZWh65chgd6QPVwoeqJpkjm
-	 8UfUjMq0makO8UEyOS9PUNpgulGTJEmNG7SW+mqiGV1CrP7XjRS6bLYfmnq6zc7GiMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366239;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=G+FMO85W8zR3COXPfkL+xT5p/mEKUV21NJxaLYjq18c=;
-	b=xfqp2tBOHEzvUdwJnhSEEEEXFC7+waQjEM26kMfwsnQ/Gbfv2TmXitFWByVYRUfKjh5s
-	 OsRI2rzvX/UGJWLA4iwKHMm1r0Fmdbq5nLhowNQl9m1p1mQNmYiyOS4Gf0zZ+R1qxz4FF
-	 05eEujwJXUv3JU4AB7Jd554Fj+W46z6QypEPOK8qD81HTPVYDK0XueHYnw/cmeH6TOT03
-	 t4bpUGWOiOuwmSGlaYcZ0Kr+qDqW0o3IZr6ziH0rKFqCx8J19ujMYWtyKVVASV87H5W3M
-	 i6BdrOLZe8+PL8ORAsl385FsWg3OF1fCv40uy8cbAVNYvVPHmrXoJlPa7VyszA6lMjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lV8ZzpUV;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796366265;
+	b=LI6m0MWMrLjekJGqB2RtTZdqa5lPcsmDlmFE4FTuNxLtmtyx+ART99iKPHmHXncdVVqc
+	 MJuAwA6Ue9WHcnkOccV80iAYGKi5w4QWs8Gkf1v0QDudiNihJ2COCCbuFQZHyicWvwi+M
+	 6h2Tj2fHQBLzeVwx/GQ4iVFmUuMVCQsGSgp0P1KweaEM42PLh+Cu3I/4EH1VN+Rfxy//M
+	 +FjuY8y8FPdqUDvoZupxCOsBM0GZDZg9ICKaqDAEoceimolCcwZ8FlFXdqhHou9fsb1zC
+	 QMPWU9EHrAZrNDJD3DRPV8K+R2JuFS6V5x9hIGNejsJdXKdcjLkxEqwHXv2qdL6fe5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366265;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	b=0K0kF/QGsnmbZWEiaxwQN4G20kQ3Yw+9xQVrhb7EcgQgz4KI4CfHxlBt2lFUPQpcExmS
+	 tYEnPpebFn7Y0uKcZGvDdHBKx92vg9He+PzRHflAMKr6fbox00pEWtYWRU+umS49s+QV8
+	 p1k+tyMi0m/ucRQ5g6KpHWM5KueTslu6/GiQw3GoQ1A2x46xccXLumYldz7DXKT93aSk3
+	 xnT9yV5HO7+5dytRPXwb6uVXdoAVcMECcXA4ET6e3QEoBtweqMu7uxBM9064cZuU7kOoi
+	 w+RloIrs+u49rrd1lW/8X7x6gQUPjGw8I3i8drcHGJQHji95F0FvYVZStm5l6b6cFuQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI+I47GG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C23606A685;
+	Fri,  4 Dec 2026 06:37:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI+I47GG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796366265;
+	b=Oy3qxFWYox3nNULTsou/+CxbINkj6iqk9kU26ibaYv+nhQ9FWfwWjvFHRFc60pnTX3f4
+	 6fm4k6N11Lm6lHOmuQ0S1h5f9J2BhoKMhRpyGDApMfha2JJenP38K/2+ovfQrxkfe4+G1
+	 fTAocGscDIpCuQXFicQzEUklylsiffDxvFBrPhILcVSSrRkYIi02yFgoLL5+lDJLi3bzX
+	 U7MPvy5IzYf19zwiMKA/MiWPNp9l4xp3tdpvo6Rd6TA15PRKXlha6eB0Y6mZY4AoYs5c+
+	 FM/kJUVR98ctjXvAZf/xc1yE9oOwlFCtlV8cC6XJcTI/kzho+PlxWUHNwY/UJTEsLxQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796366265;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	b=ebgeK0R2FGH+EieZtkjgC/NHfddNMgc4g8pbKh8uQXhkUcHNpeC0MS05nHzIMoOn+T13
+	 bN/mnpkl1wBcS0CBqMBfJMByJbvMb330ck/2vN+fqIRULEJOYFlKHNmo+GpbcPN9rStM7
+	 8NKA5S0M5q/044O0YSzSU8ZQG5/vJyxnQw1afAqMomZ+OgpZbi0jvJwhbruel7A0320VW
+	 e4v4cIf6f6QPKVPjzkptA8C4YLQbvkYPaWY203mx5KqTcoju7R1BxGwpNz29BCZj4hxfk
+	 7cKb0K5jSw1u9LCBoJn0gNJC+X4gUqIU/GwOqfnOwYUuBioHfeEXB/3eMko+NNM5aTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2EE606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B2EE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lV8ZzpUV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=G+
-	FMO85W8zR3COXPfkL+xT5p/mEKUV21NJxaLYjq18c=; b=lV8ZzpUV1/5gMVogqh
-	CuUpYnU3vStGJmsa3vYDDS9QToT2rwKvxwUkTYJUdoBajvkfJDmmQEhQfQSEYb4W
-	BVYcaAjr3DZH1vqgqEc3AgFwbBQJWl9nmJ9JfD+UVHwJtTYduBNddaBG3rFiXOqd
-	NiAvaW7bBCKJj7nYrb/8T4i4s=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgD3X1RSXxJrQqi8Jw--.12982S2;
-	Fri, 04 Dec 2026 14:36:03 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: kbusch@kernel.org,
-	axboe@kernel.dk,
-	hch@lst.de,
-	sagi@grimberg.me
-Cc: linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>
-Subject: [PATCH] nvme: round physical block size down to a power of two
-Date: Fri,  4 Dec 2026 14:35:59 +0800
-Message-Id: <20261204063559.1044548-1-dayou5941@163.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 86AC51F0092C;
+	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366265;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZI+I47GGiXGx6zx+V/Rui+inT5sWBdFW/WJ6CTxYK3Hqg9ryqdZEw3cidUNxwSw6M
+	 1eSNU3c6WyyNr5ZQd5OglJ5Sc4PzcHtlCIiJXiE603YxRIiJDechXKTxbn82ncxuUI
+	 1OTovwckBA2gNsO00sufDnR1K7Nw1vHrxDMkXNtt95+Iwhf4/S1f4EvkegrF2aQYHT
+	 XAucVNL0fuKZ55nxM48PfxHSaTcxczFKtkIdHlywBy1BERERM+JyIAQ9O/FlZ1CeNf
+	 4TAVdsZlLXhw7TnT272vjDPb8Td3bcnJAeki3CvN96X1N2ecdJvBAtafmiw0k5iBbF
+	 SdkjrUJMhVEXQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 13CC64D97C;
+	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 06:37:42 +0000
+Subject: [PATCH v3 2/4] media: verisilicon: Don't use a reference smaller
+ than the CAPTURE format
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,53 +83,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgD3X1RSXxJrQqi8Jw--.12982S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WF15JF4UZr4rtrWDJFyfXrb_yoW8CF1rpa
-	90vr4rKw4UWFyUua47AFW8Z3Z8tws093Wjva45KrW5Xr9Iq3s7GFsrGay5Xa90qrn8tw1a
-	qF4qyFyrA3ZrWr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joGQDUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3RNL+WsSX1M54AAA3Q
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-hantro-dec-size-check-v3-2-06a758c784e7@gmail.com>
+References: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
+In-Reply-To: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366261; l=1164;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=p2N58lvm8YBSZKuoMO9/MnUsD+atc6ZQGsFyYv2JSIg=;
+ b=Y7IBfdFPVnmamU9J4OkBHjTesnNlvrG5mieCcNEqH5lvCk4ZJzpOgn0HFP6Xfff/VTqDJVBlO
+ db3JqrpYcqQD3PdeLI4yydMrRoWCKZ8KGsxwVGzrC1ln/P6LzYsPuQI
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Li Youhong <liyouhong@kylinos.cn>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-NPWG is a preferred write granularity and is not required to produce a
-power-of-two byte size. Combined with Atomic Write Unit Power Fail,
-nvme_update_disk_info() can therefore set physical_block_size to a
-non-power-of-two value such as 1536 when LBA size is 512, NPWG is 2
-(3 LBAs) and the atomic unit is larger.
+hantro_get_ref() returns a CAPTURE buffer by timestamp without checking
+its size. A buffer decoded before the CAPTURE format grew, or one whose
+job was refused for being too small, is then read as a reference at the
+new size, past its end.
 
-The block layer assumes physical_block_size is a power of two: stacking
-checks use bitmask arithmetic, and blk_validate_limits() rejects other
-values since commit 1da67b5b1754 ("block: Enforce power-of-2 physical
-block size").
+Treat such a buffer as a missing reference: the callers then use the
+current picture.
 
-Round the derived physical block size down to the nearest power of two.
-Leave io_min as the NPWG-derived phys_bs so the preferred write
-granularity is still advertised; if that is not a multiple of the
-rounded physical block size, blk_stack_limits() will report the
-topology as misaligned.
-
-Fixes: 81adb8633491 ("nvme: set physical block size and optimal I/O size")
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution while streaming")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f4aa02869b79..952ecf7ec01a 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2137,6 +2137,14 @@ static bool nvme_update_disk_info(struct nvme_ns *ns, struct nvme_id_ns *id,
- 	 */
- 	lim->logical_block_size = bs;
- 	lim->physical_block_size = min(phys_bs, atomic_bs);
-+	/*
-+	 * NPWG is only a preferred write granularity and need not yield a
-+	 * power-of-two size (e.g. LBA=512, NPWG=2 -> 1536). The block layer
-+	 * requires physical_block_size to be a power of two.
-+	 */
-+	if (!is_power_of_2(lim->physical_block_size))
-+		lim->physical_block_size =
-+			rounddown_pow_of_two(lim->physical_block_size);
- 	lim->io_min = phys_bs;
- 	lim->io_opt = io_opt;
- 	if ((ctrl->quirks & NVME_QUIRK_DEALLOCATE_ZEROES) &&
+ drivers/media/platform/verisilicon/hantro_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 6e2a90dfc639..573818ecc9d8 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -66,7 +66,7 @@ dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
+ 	struct vb2_buffer *buf;
+ 
+ 	buf = vb2_find_buffer(q, ts);
+-	if (!buf)
++	if (!buf || !hantro_dec_buf_fits(ctx, buf))
+ 		return 0;
+ 	return hantro_get_dec_buf_addr(ctx, buf);
+ }
+
+-- 
+2.55.0
+
 
