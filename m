@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377556;
-	b=VtnlcHcEZXaAECwdA+mlTMEVXAO9CmCdjpcEKSMaTAFpQ5vYLdA+BPEsRqorssqxCpd1
-	 UlzEX4Io+AfSNlFjXFm6lwmVrz9YRP38uuy94A1vEXJt04q/iHv9FcjMgG6OWXpEuH492
-	 B2diAqB6ZE62QYxur3FkEp1nqDKfaeb03j3DK1q6V4t8qgGMYu84A3/B0J0k/jANKt0i+
-	 Rjx1uZ/5WO83eXGEaJNIJcSFzG1BPOIxd/IKoI+2t0LJVMyv+nyoO4LccZ8sFPENi+rvk
-	 FdiYs1Ol9nKpFn202d3ruA509CucYHAjeGL4Yzq/LCCbl9QgaUEQzXfInccyaVPvm0Q==
+	t=1796377684;
+	b=pmJpJ/SiI59rR3tHeFQhCdgoOZj4HxWtEIMcuiekbGvWBR+OoIifTOvem82tTMJja/5o
+	 m4rK9fpimeor7GYjp9Px/cHodXb7mjCZHDbDUwh6KO9hZ/wj/7wsozZNi4GrtVvB0WfU/
+	 wPX3NIh7svBctUGumSMrd2lowDyXebUpmZG30u7BAEXkKuAVkct5wBhnHJfCUZaMiOiFX
+	 5yXBk9vIzFDh2zkbJxkOMLLljKUq497ZSg23CE9zlQzqECI4P2zAOw8+oIMi3NOleef83
+	 x/6qunA+68GB1A7ni+RMN6STm6A1zQTD7V9bx2dQjgns2Se7k5ANlmAuaXS//QPlykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377556;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uvMCy8wGMtNKdz1YFf2E+Hkxaq1SGVEQlHKSK/0T/W4=;
-	b=Bwcm7AYOp4cB9E+rR/9UE8UVsYuHdVV3B58HBM7WwnssnL0iYXa/ZakPSEn/d3A1yzBs
-	 DhEcLaW/Rh9did3f2lpkeGLoIK1CdPdBWYUmE4FIF9RXPMuTqySUHL5UlQeQnRPmlVuPr
-	 8rrnlfRfjSFasAVUjeESX65FjFaNDDJV+eHUsRD4EE9Xw6ckKA77pBmBZwQnFLiY2hPQ5
-	 iUXAme0r8nCMGaVF+5Zfq33II2Z+NabUP3SrW6k3CvqRFf+YoU4K7wBMbgYvwBYGAg5GC
-	 4TPlwVRFIG2mqsOI5/8Di+4sVYSPlbCk8j3qg/hiiF6/EHUjZOST9+F3OYawevhZqAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377684;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=oJJJv9q5H+PWi9dUAGmupixL1OxcJYbH6pYzxjF3fqg=;
+	b=HfzWsasJoHmYOCNR/2cb1VF3U/WTFEkgabkr8DItX6d7E52V1EuXqB7y2+J7IYsVtNiS
+	 9MPzC/CUM1mZnrjQIjQ2teqRmya867tF0EW4aMZm0u2H2m1g17+RoNtILKUfD0nH57nyP
+	 gXCj7sJ3CoxsSMfA2Zu1WWLs3vN2MZK1f3yJB9BRGm34KSe2RvBtsPQ0p8k+DvMtinAqA
+	 gMnGF+ZPPYk4XuYBwZBu71ZfZMkZYCvDPvKJqrbjrRF1Evy8T5IUfdr0Pz7IIC+7wpQBH
+	 S8w6CaoAebp3eeJx+x3j+Dl4+133fHa7PKbO5jbYxojrkwAOjuiLBdAaD5iOi8/E72A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVbPpJ7W;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BVY+kG44;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A4F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A4F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1058606A322;
+	Fri,  4 Dec 2026 09:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1058606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVbPpJ7W
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so6047365e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:45:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BVY+kG44
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796377554; x=1796982354; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uvMCy8wGMtNKdz1YFf2E+Hkxaq1SGVEQlHKSK/0T/W4=;
-        b=kVbPpJ7WuB9L2Et6XtQW9mmlUBaxt3YGWPSdAxv6U0CjVm4nuEDTYCWlLXQDES3J0h
-         gza/S5v6A/9nDs05JjbyNcSgRLb1S080Rny93Gbz26YgsqxHG5u6zq9/B8WNlZFmEi9O
-         t6MOKyVhJifbkMwVELS5X0Wckem9YuigYJLHGCYODKMJIiJ64VohIBlOzMrNGWpF6Il6
-         LA0ZQlavftUQmXwvrlGbaOjCK4YPMuBPxJyaLIJitxgRBSjosvtKt63ciBAvPjG91CHE
-         atY3SpQZ5WJfL5nHqxDmln819+HgxtkdtnRTMlK8w7N0J0VkQ6fji4p3fB+vvULZBD5l
-         p+0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377554; x=1796982354;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uvMCy8wGMtNKdz1YFf2E+Hkxaq1SGVEQlHKSK/0T/W4=;
-        b=VaYFlbFY6/CWvCmIH7KkuFdaZxPXya8yENUp2hw0zyta7yN2ch0uEwDu+aiyoiy5b/
-         NWSDjMZqi+Ts7UK59s1yZCUIofcyzcE+y9pEmUxfXpsy9mesHpRv2jT7L2AWnNWu6G5Q
-         sqrU3qkSFJeifsTEa2qnIAn0evZ3ockI445CYsTdDMgDcMiyOqfEtOCCSFWLQ5ZohSpu
-         1ow8WDJ3DWcMCml3Yw9LQXvQYqGmd2aeDF3KAo2um5D7EXxGfoF2H8oXCFH6gxHZBZUG
-         dOPsu8xHn+9uDrKTZOomGLuoQgdLHhg/HRWUzOO6tPQ6zNLNSdctZ/0T6eDAbNBbSBPG
-         J3JQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpIGVU2nkneI+ZGuD3u8/X6UJ3KBRzbOBtKAaQd0hV8zkznLOHaDBp1+42y8DC/Sa6ixx5sOCoNM/95x4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cqGLo7rnkSMzEPO/T+pmLH+l05AIEguRX7cDe+dZ9EST2Z8O9
-	glUXfYdTTjATp1MpgcaFgjzHs1bf+M5qw/XzKxwuEa/3rCOiE91ZKvuA
-X-Gm-Gg: AZFdTZcf7Uyh7L8BJjDEQgx09gbbdJOxjP4nDC2NdBpQnL3Y9ZZKvWyN2FEcxHScZYN
-	tApAKyQqU8TQAtPhlNF7DhHGoJ2adPFy1K5x1778JGtiYrkcDh60v9USWT7i4PDvzkAwnYf1ES4
-	9oMcAyzbBg5RFLRxWwj5wW1zwl/ti70735PktPF9KXAZnGK3SWfKMkr05zDCaF7JIavgwJFQYGZ
-	DUsykJ4TqNfUBQfmTh2mVpotdUInq5gHE8By7ZF0ekY5CE79BcIO8evyIlCuS34LSCF8qeKfhKh
-	CTtk9N/8fN/Cwm+v+h5Z9mFbA7wWDxZJp9sshF3ALyO9QL7VD/Zc7JVLHLRfK6ma704Ont5B4Sp
-	mxfHLphPgX2EJcNeKienWSKZgos39tB16PWuwfqbbP2GEvLN+qAFBFjugfGtRcfUol0F5us8oHo
-	SZzJu7MLloSpKzho4c58tl/eMdBEYfr1keixMk5gxoMNEDf0naeNyCAfpjm4aDaaRTKCLPmDZH2
-	X3RZ9NH5gzzGjDdIqMdkGnmgAMVq7sjNu9pVnnWDs0m3Uct7I7W1h1TGXXCfHUbQvYEs1jdA9sJ
-	OXooBsnmOww+Jp6tzh0UA0hJhf6rzzZhlllBbTjUib7K7oj+sjoBi5DLm0UWojGC
-X-Received: by 2002:a05:600c:354f:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bbeb8d0d7fmr24380395e9.34.1796377553701;
-        Fri, 04 Dec 2026 01:45:53 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25ce51sm42637355e9.5.2026.12.04.01.45.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:45:53 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:45:52 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFm?=
- =?UTF-8?B?YcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit
- <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Ryan Leung
- <untilscour@protonmail.com>, Ricardo Pardini <ricardo@pardini.net>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
- device ID
-Message-ID: <20261204094552.62ffd53b@pumpkin>
-In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
-	<20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796377684; x=1827913684;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=oJJJv9q5H+PWi9dUAGmupixL1OxcJYbH6pYzxjF3fqg=;
+  b=BVY+kG4405fp90ZejSfsuKwGoLFzXbAiNcTPIlQ/icxefiQLNO1GL/Ps
+   GpLvvfjlfwZj3gfx2pELaCKni0VX4Laa+QJ8Hk7VDzldQFfJBJJYOwqoI
+   18A583k4xSKY22sIBQW9PSGt31JbZqzf7XfEL4mvioQGhul7TfYvfE0G3
+   ECgVyPe/yhp1GXeDkMl/bvejU/5dyw9j9cIB6ow0HqRjCdooMtgLIhLsh
+   PTiZAjV7VfF0OG/huj4aDpf9LRJ7QT5gH8W70HhHsqchVCWmK+fk7wyaz
+   QugygIA8RJnoobDuZzy4qqALTagqzjG3BO96i15clYV4TqKxNzaXxyKVE
+   Q==;
+X-CSE-ConnectionGUID: Ni5y23jNSt6x7GcQPBZv6g==
+X-CSE-MsgGUID: uL3btVI7TJSmcUAevzuh7A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5255896"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5255896"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:48:03 -0800
+X-CSE-ConnectionGUID: cVs5Q5QyRA2y5o+j6PnEog==
+X-CSE-MsgGUID: ZgjXSRw4RcC5Zm1DSlNYfQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14200764"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:48:00 -0800
+Date: Fri, 4 Dec 2026 11:47:58 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: NanamiKite <nanami@yosoro.hk>
+Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1 0/2] iio: imu: Add support for QST QMI8658C
+Message-ID: <axKMTowm7Jz04XbA@ashevche-desk.local>
+References: <tencent_B56B88B0062C57D844D703DB526F00460A09@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,197 +83,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_B56B88B0062C57D844D703DB526F00460A09@qq.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, 25 Nov 2026 23:36:40 +0400
-Alexey Charkov <alchark@flipper.net> wrote:
-
-> Bootloaders on several platforms derive a stable MAC address from an
-> identifier unique to the chip, such as a SoC serial number in OTP
-> memory, so that boards without dedicated storage for an address still
-> get a persistent one. They patch the result into the device tree they
-> pass on, which leaves kernels started any other way, e.g. straight from
-> the SPL in Falcon mode, with a random address changing on every boot.
+On Fri, Dec 04, 2026 at 04:55:02PM +0800, NanamiKite wrote:
+> This series adds a DT binding and an initial I2C driver for the QST
+> QMI8658C 6-axis IMU (3-axis accelerometer, 3-axis gyroscope, and
+> temperature sensor).
 > 
-> Derive the address in of_get_mac_address() instead, as the last resort
-> after any stored one, from a "unique-id" NVMEM cell. Doing it here
-> rather than in individual drivers lets any controller with a device tree
-> node use it, including PCIe ones. Pick the derivation by the compatible
-> of the referenced cell, as the algorithms differ between vendors, and
-> index the addresses by the device's "ethernetN" alias, which is how the
-> bootloaders assign them to interfaces.
+> Right now it only covers direct sysfs reads, scale/ODR settings,
+> mount-matrix, and vdd/vddio supplies. Triggers, FIFO, interrupts, and
+> runtime PM can come later once the basic layout looks reasonable.
 > 
-> Start with Rockchip, whose bootloaders hash the CPU ID as a lowercase
-> hex string with SHA-256 and XOR the index into the last octet. Follow
-> U-Boot's rockchip_setup_macaddr() exactly, so that both yield the same
-> addresses.
-> 
-> Suggested-by: Andrew Lunn <andrew@lunn.ch>
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> ---
->  net/core/of_net.c | 105 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 103 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/core/of_net.c b/net/core/of_net.c
-> index 93ea425b9248..1f9858d2d444 100644
-> --- a/net/core/of_net.c
-> +++ b/net/core/of_net.c
-> @@ -4,7 +4,9 @@
->   *
->   * Initially copied out of arch/powerpc/kernel/prom_parse.c
->   */
-> +#include <crypto/sha2.h>
->  #include <linux/etherdevice.h>
-> +#include <linux/hex.h>
->  #include <linux/kernel.h>
->  #include <linux/of_net.h>
->  #include <linux/of_platform.h>
-> @@ -97,6 +99,99 @@ int of_get_mac_address_nvmem(struct device_node *np, u8 *addr)
->  }
->  EXPORT_SYMBOL(of_get_mac_address_nvmem);
->  
-> +#define ROCKCHIP_CPUID_LEN	16
-> +
-> +/*
-> + * Rockchip bootloaders hash the CPU ID as a lowercase hex string with SHA-256
-> + * and XOR the index into the last octet, see rockchip_setup_macaddr() in
-> + * U-Boot's arch/arm/mach-rockchip/board.c.
-> + */
-> +static int of_mac_from_rockchip_cpuid(const u8 *id, size_t len, int index,
-> +				      u8 *addr)
-> +{
-> +	char hex[ROCKCHIP_CPUID_LEN * 2];
-> +	u8 digest[SHA256_DIGEST_SIZE];
-> +
-> +	if (len != ROCKCHIP_CPUID_LEN || index > U8_MAX)
-> +		return -EINVAL;
-> +
-> +	bin2hex(hex, id, ROCKCHIP_CPUID_LEN);
-> +	sha256(hex, sizeof(hex), digest);
+> A few things I'd like feedback on:
 
-If you are going to use sha256() (or pretty much and other hash
-function for that matter) you might just as well hash the ascii string.
-sha256() does seem a little excessive, jhash() would do even though it
-only returns 32 bits.
+First of all, please setup the email and patch sending on your side.
+The three patches were sent as three different emails! No, we want
+a single email thread (for example, --thread to `git format-patch` makes
+this happen).
 
-> +
-> +	memcpy(addr, digest, ETH_ALEN);
-> +	addr[0] &= 0xfe;	/* clear the multicast bit */
-> +	addr[0] |= 0x02;	/* set the locally administered bit */
-> +	addr[5] ^= index;
+> - Keeping both accel and gyro enabled for now: the chip uses different
+>   ODR tables for the same aODR register values depending on whether the
+>   gyro is on or off. Leaving it in 6DOF mode keeps the ODR table simple
+>   for an initial driver, or would you rather see separate modes from
+>   the start?
+> - Regulator startup delay: the datasheet lists t0 = 150 ms from power
+>   up. Should probe() sleep after enabling supplies before reading
+>   WHO_AM_I, in case a board actually switches them off?
+> - Chip IDs: my QMI8658C module returns WHO_AM_I = 0x05 and
+>   REVISION_ID = 0x7b (rev 0.9 datasheet says 0x79). The driver warns on
+>   an unexpected WHO_AM_I rather than failing probe, and only logs
+>   REVISION_ID at dbg level.
 
-That doesn't look that good to me.
-Setting the 'locally administered' bit doesn't really help with uniqueness.
-There certainly used to be plenty of physical ethernet cards that had
-'locally administered' MAC addresses burnt into their EEPROMs.
+Why a brand new driver? You should research existing ones and if there are some
+close enough explain, why they are not suitable to host this HW.
 
-It would be better to use the same OUI (first 24 bits) that Linux uses
-for 'random' MAC addresses - just with a random number that is fixed
-for the specific hardware.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-IIRC 'locally administered' addresses mostly exist for DecNet where the
-MAC address was set by the local network administrator and was used to
-allocate a 32bit value that identified the machine (cf an IP address).
-
-David
-
-> +
-> +	return 0;
-> +}
-> +
-> +struct of_mac_unique_id {
-> +	const char *compatible;
-> +	int (*derive)(const u8 *id, size_t len, int index, u8 *addr);
-> +};
-> +
-> +/* Derivations by the compatible of the unique ID cell */
-> +static const struct of_mac_unique_id of_mac_unique_ids[] = {
-> +	{ "rockchip,cpuid", of_mac_from_rockchip_cpuid },
-> +};
-> +
-> +/*
-> + * Derive a MAC address from a "unique-id" NVMEM cell the way the cell's
-> + * binding defines it, indexed by the "ethernetN" alias of the device, as that
-> + * is how bootloaders assign the derived addresses to interfaces.
-> + */
-> +static int of_get_mac_address_unique_id(struct device_node *np, u8 *addr)
-> +{
-> +	const struct of_mac_unique_id *entry = NULL;
-> +	struct of_phandle_args cell_spec;
-> +	struct nvmem_cell *cell;
-> +	int index, alias, ret, i;
-> +	size_t len;
-> +	u8 *id;
-> +
-> +	index = of_property_match_string(np, "nvmem-cell-names", "unique-id");
-> +	if (index < 0)
-> +		return -ENOENT;
-> +
-> +	ret = of_parse_phandle_with_optional_args(np, "nvmem-cells",
-> +						  "#nvmem-cell-cells",
-> +						  index, &cell_spec);
-> +	if (ret)
-> +		return ret;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(of_mac_unique_ids); i++) {
-> +		if (of_device_is_compatible(cell_spec.np,
-> +					    of_mac_unique_ids[i].compatible)) {
-> +			entry = &of_mac_unique_ids[i];
-> +			break;
-> +		}
-> +	}
-> +	of_node_put(cell_spec.np);
-> +	if (!entry)
-> +		return -EOPNOTSUPP;
-> +
-> +	alias = of_alias_get_id(np, "ethernet");
-> +	if (alias < 0)
-> +		return alias;
-> +
-> +	cell = of_nvmem_cell_get(np, "unique-id");
-> +	if (IS_ERR(cell))
-> +		return PTR_ERR(cell);
-> +
-> +	id = nvmem_cell_read(cell, &len);
-> +	nvmem_cell_put(cell);
-> +	if (IS_ERR(id))
-> +		return PTR_ERR(id);
-> +
-> +	ret = entry->derive(id, len, alias, addr);
-> +	kfree(id);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return is_valid_ether_addr(addr) ? 0 : -EINVAL;
-> +}
-> +
->  /**
->   * of_get_mac_address()
->   * @np:		Caller's Device Node
-> @@ -108,7 +203,9 @@ EXPORT_SYMBOL(of_get_mac_address_nvmem);
->   * because that is the default address. If that isn't set, then the obsolete
->   * 'address' is checked, just in case we're using an old device tree. If any
->   * of the above isn't set, then try to get MAC address from nvmem cell named
-> - * 'mac-address'.
-> + * 'mac-address'. As the last resort, derive one from an identifier unique to
-> + * the device in an nvmem cell named 'unique-id', if the way to do so is known
-> + * for that cell.
->   *
->   * Note that the 'address' property is supposed to contain a virtual address of
->   * the register set, but some DTS files have redefined that property to be the
-> @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
->  	if (!ret)
->  		return 0;
->  
-> -	return of_get_mac_address_nvmem(np, addr);
-> +	ret = of_get_mac_address_nvmem(np, addr);
-> +	if (!ret || ret == -EPROBE_DEFER)
-> +		return ret;
-> +
-> +	return of_get_mac_address_unique_id(np, addr);
->  }
->  EXPORT_SYMBOL(of_get_mac_address);
->  
-> 
 
