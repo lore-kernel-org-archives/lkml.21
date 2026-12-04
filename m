@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392931;
-	b=4GuGFqBEJY7QdLNd2h4433nSsRzQNFJOnKf40YGPqsGZJHqtrca0Qz3rpc9pzumojS6I
-	 XxpwfVFG62K6066wVKTl8RLM/x7N+aWKkSMlKfebM+u2+FNhU388ISemddXFxYgdTYWBl
-	 LrzXWJlPYhbtadOpIQBGQZENl59vxvsaxLSGTPKKYCY5oi1P/h1YKHJQVejpxsFmWeGFK
-	 y3WSTXgTZ1m/3KexZJ9fFxX5U/DFLLTtf+iKG3abCiwghx7kp40sLcHJJl8U15v8P3K/+
-	 h5pajPbYf83jjpCM4e/mMmlppf8142htP6ogoXTG0fTDrZ0eNhyYj6QW4HCndgIvhOw==
+	t=1796392946;
+	b=DuIdZE8oWIgtrh04vDqCQYvxCi4lE4Hc0QlhCLiWMo3GpQROpOZ+Uw+CQS1fJXiOY9Bx
+	 viDhZ2WigrG23Z3H1GVUyYgsh1CAq4XkEMkB2quSpH84968/vC+zBRctZfxWSPm3stoeo
+	 kZZdxa5AKp+X9DBPBQ0ZwQwsbnaZwnadOa6WfjDA30itvVyjvNNM/+vu9kzMNHNY7u7mB
+	 /0vpbFLsQDSKZPztDIZmHKFKh1y7OZhViHJvXCxeb/CoQcV6mwwZG1ichKUg06NQLM/FF
+	 aNuSuvwo/On7+np72MfDjTVY42Gz1k4ZgRc0gD6vUAGnByyf+WgA7kA66y0bT3Qgf5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=oV9sX9EAwCFTq7T1QkW7z3OiOvOnTVm1rzxJFWfdbQs=;
-	b=CEIZf+hDhJUpB2eNN9PceYlix7W35Gfd3zXQ5S5sZuYlioup6LKreergUcYD8j5WbuRz
-	 K+K24PKl/sszvsi/4sz1AGxfiAVucjdzpzRgqem7/zBzdSQRJ0h8q2YPrhs1Ms67292S9
-	 PtJ10TKhUZIrKYB2sPAZqJOJReVnwMlckBJYBxo6U07u/vNOc/xhA3ZqcaGRvH+FagXX7
-	 oY4zSYiYGjPFQ1kzhx4xafhwqCCqK72N+1aEUTu4wjsq+tVB6uZhrDolRvCIeOEfJ92bX
-	 Z770TjmfaiSeHv2FqVuKRaBxlAsgT8CeNKvgf+mEWpVKKFKa+8dA6mq2fahbNtQnUkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392946;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ni9YJgmqdtQPBYkmJ7Wtd/EE+7hdl92ziWtHfIP2S1E=;
+	b=tHQv0sGhCqzcKMithtxRpns5efzuHeQhd3YUNdI2KvSHF1Xc7mkQ1VylwGTqtIsGfhaf
+	 IZhK7wkkJvGxigxLyI0REleSsvH8Bh7mF7bk3nZrAEJ0g6f6hLfT5awW1Gi2sC8aP9m5R
+	 w30wSfl79jhNREX2D+9llz5ybO/lWGKBFNmaLUEURsjzeTU6uhehtb/eY8O9C9sn+fJSf
+	 Z9qmPLF/0QOFcG1RFv6pl5K2rIKqJgUlEyPly3TnJA//P0GwjbYiIPtb5iQWZQNck5HNO
+	 bCcfVmfia0m43/pCCCCSWsYgcnb+j1/FNDQOB7lyJvmPcFVlLU2e0UKNKzeCJ7xEJbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmpxchg.org;
-	spf=pass smtp.mailfrom=cmpxchg.org;
-	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=Cul1RfrX;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTF6tzHi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323E2606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323E2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05F4606A322;
+	Fri,  4 Dec 2026 14:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=Cul1RfrX
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4c685c751so7792597b3.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:02:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cmpxchg.org; s=google; t=1796392929; x=1796997729; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oV9sX9EAwCFTq7T1QkW7z3OiOvOnTVm1rzxJFWfdbQs=;
-        b=Cul1RfrXHkeLb0U4MDQgSC2M0raPT7fSn0o8PTJZw6/Oe9t2lk53lz9LjE/fy1VaSp
-         IsI5VLp+0VPN5Ys3FJ5+vBwi+8KTIjG8gDuHZKPNPIwd/CRFx5TyoNz2fn8tOdxvPbr3
-         2adjbtUVuN30nXkIrKzUIMqANfbxCHL09rB6UGmK4qp0l0YdQGcgR8rKZvLzbOd465VO
-         JYcy+1961191mUsMtAeAg65gyYq1sB29WqtTedUaFWACf6Ys3aqGpqdvtLg9oDvW8xox
-         m5lQNP0asMz0jurQwRF5pi2oFhMsIWiwluOBt3vhd+HGh3pTys38t3pHJTAZhxT1UIs9
-         z6PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392929; x=1796997729;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oV9sX9EAwCFTq7T1QkW7z3OiOvOnTVm1rzxJFWfdbQs=;
-        b=2YCbsA3Flcil4kO/5rbyZsGXnTbj1iBJZs7skyOOvTIbGnwar5Sm+CtSCJNZtnuua4
-         enHf/Kgd+kc6BG36xDeL//7eGOF9FnIvRaw0R+9PYXXS/Knuwp4aT7nxH0cOMKMLs5Z1
-         D3ywneBKtO4guFRrqsby/c+aZdS6poVWzX9SYUgC/uBHYpL0kHQmTL/k3EYi9QKEEJgy
-         4Lzdo6BXGhXCgAUvzlJ1cUnwZXIaSXn2gahFEbYsxnPJJViCudNs3lLuWafBN50zlEGv
-         VGfzAqMOPsHJEO6evLvMhsF7UeZ+v4ZvWEHqnuz/aNP/cdU5mQLIdvK8Ckb8D88WM2bq
-         GxYA==
-X-Forwarded-Encrypted: i=1; AL+hErHMH8INscix8OJIZm2KFuwSFAhNiL7IzOYM7i6FevwmTuic+3PPq63ocdtWmW3dzOGSRBFXUP2aRu0z00s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwpVEI+yWkUdXr4p0qyzaR9VlQasIiLmHFReNjZKF2Bx2oxYZ4
-	59iAwgvkdy8/m6tEZLOPOgpDzV5bzoR8qsPlKMLggxSI7rAqpBHb6mI76SCHN7UupnQ=
-X-Gm-Gg: AZFdTZd5DDmjs4jsuAaFspUWuXImoC9rqr4t2FjjZagCSY2eYTDTZ+VTojmMaHuZDp3
-	CPt+K107UeHMZxsL/Z1dZiDVZTh394GRa+BRsDPoll5sSfFUMr+rRbhcqJIXFxbPsUceH/UpM6Y
-	QPYv+BjCBpnHEi4TbmTQ2GaDM44WxF1oNxrUi+He/EAq1vu0ryl6+OISjPoeLez+0IDvOz5RK34
-	QsbhQk7Nc5HPHP21FV+j20OhOfpvnN/L0yDxn3HSniHRiO2kIX449DzCDlvivkgcLmLziYGormZ
-	yEHyhD14/pFDzWOhWPnaPzPmMwMhKr2wZ/ayBeoFMe6eNovDUneW9pBvF90i/KJrWvveuq/SilY
-	VPgsn436ET9prlesfgFCnYdu8NN6aS8GUX7LDyu1D6u+0mg2eI/5Z9tRIZLymAilyNeAuq4TTR5
-	WFsVlGAKitJg6J7FgwZ3k1sFUdh5/YjqUyWyGasOIwECQ8aD1MrjdcIdYVgq4NZYZ67IrHQp8Bv
-	hPSVp8K13xPoVgdYg7DTg2/v6atP6OkNB30TzVmqut1f5Kt89rMeb5e8dhgPkJl0B3ywuB6SNc3
-	d2NM7p8jJnBhwSqDM3qeI0e9DA==
-X-Received: by 2002:a05:690c:4913:b0:8b4:deb1:4aee with SMTP id 00721157ae682-8b659da20a1mr8621907b3.14.1796392928878;
-        Fri, 04 Dec 2026 06:02:08 -0800 (PST)
-Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d8463fsm9970407b3.26.2026.12.04.06.02.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:02:08 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:02:07 -0500
-From: Johannes Weiner <hannes@cmpxchg.org>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Down <chris@chrisdown.name>, zhangjiao2@cmss.chinamobile.com,
-	Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm: memcg: fix zero throttle delay on 32-bit
- kernels
-Message-ID: <axLH3-MXFm8MMFLC@cmpxchg.org>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTF6tzHi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3248F1F00933;
+	Fri,  4 Dec 2026 14:02:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392945;
+	bh=Ni9YJgmqdtQPBYkmJ7Wtd/EE+7hdl92ziWtHfIP2S1E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=PTF6tzHiG9DaYmEHI2FalVtp63NnrFhGzws4CHKbhSoX2x8Jk39XOYgUmVWHLCDfH
+	 fn9vcsu+VynmWlK197nv5w3GYAu3nP1Tn8UiRkMdrfF+NR+IFWjFAWHKuKHk9JN+qd
+	 usWiehj1OpNXVK9kf3JCARmptKPSWmTdtXThQK5I2ySo/UGiMGTEIXl7LV3QVDXYA1
+	 26sRSR9PJrhI0Y1IsVgEtZfCGiYsUUTzAdZ9AXZQCWfKoFT2vgACxQfEb+Pamu+Lv7
+	 yomym+Rol5RNzFrmiNYVWwlBkeFytD1t5sMFW/27JA9jxanCyVhFZoHiH1wjwQyKUQ
+	 u+PxfZ7OONVYw==
+Message-ID: <13f3e977-ebcf-4713-991d-a1eb09c8ce75@kernel.org>
+Date: Fri, 4 Dec 2026 15:02:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,29 +51,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
+To: Michael Riesch <michael.riesch@collabora.com>,
+ Mattijs Korpershoek <mkorpershoek@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Kieran Bingham <kieran.bingham@ideasonboard.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
+ Hans de Goede <hansg@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
+ Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
+ <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+ <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 03:18:19PM +0800, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+On 04/12/2026 14:12, Michael Riesch wrote:
+> Hi Mattijs and Hans,
 > 
-> calculate_high_delay() stores max_overage * max_overage * HZ, computed as
-> u64, into an unsigned long before shifting it right by 34 bits in total.
-> On 32-bit kernels the store truncates the value to its low 32 bits, so the
-> shift always yields zero: memory.high and memory.swap.high throttling is
-> completely inert there. And since the caller reads "penalty_jiffies <=
-> HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
-> skipped as well.
+> Thanks for this interesting work.
 > 
-> Keep the intermediate in u64 so the shifts see the full width. Also make
-> the function return u64, and the caller's penalty_jiffies u64, so the
-> value is narrowed only after the caller has clamped it to
-> MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
-> unsigned long is already 64 bits wide.
+> If I may chime in here:
 > 
-> Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> On 12/3/26 11:36, Hans Verkuil wrote:
+>> [...]
+>>> This has been tested on a SK-AM69 board on top of the following series:
+>>> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
+>>> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
+>>
+>> Sorry for the late reply, I was ill for a bit, then very busy.
+>>
+>> So what I really want to see is an RFC post explaining the outlines of how this
+>> feature is designed.
+>>
+>> So not a patch series, that comes next. Just a high-level design document. And not
+>> just explaining the design, but also the reasons for making the choices that went
+>> into that design. I.e.: 'I decided to choose this method, because...'.
+>>
+>> The cover letter goes some way into that direction, but it is lacking the reasoning
+>> behind the choices. It also seems geared towards failing sensors. But what if a CSI
+>> bridge fails? A camera flash chip? A lens driver?
+>>
+>> A practical real-life example is also with FPGA devices where part of the video pipeline
+>> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
+>> save power when the device goes into standby? Can this uAPI be used to signal that it is
+>> gone, and when the FPGA is reloaded later, that it is back?
+>>
+>> In other words, think big. And it is fine if we decide not to support certain use-cases,
+>> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
+>>
+>> I have loads of questions: what about critical devices that must be present for the
+>> device to work? Who decides what is critical and what failures can be tolerated? If a
+>> device does not come up, how long do you wait before deciding it is broken? Can that
+>> be implemented in the media core or is that userspace that decides?
+> 
+> With any recent camera/video capture hardware there are several
+> different use cases with different hardware requirements. To make this
+> future proof, we need to accept that only the user space knows which
+> devices are relevant and what (if any) the plan B is when plan A does
+> not have all the hardware it requires.
+> 
+> If we accept the above, we don't have to try to be super smart about
+> which device is relevant in the kernel. All the kernel can do (and
+> should do) is offer the available hardware (where the availability
+> status may be distinguished, e.g., "present in DT + module loaded",
+> "hardware actually present", ...) and notify the user space about any
+> changes. Anything hardware related is still the kernel's job.
+> 
+> With this in mind, the answers to your questions are
+>  - The kernel does not distinguish between critical and uncritical
+>    devices.
+>  - User space.
+>  - This likely depends on the hardware and thus is up to the device
+>    driver.
+>  - User space.
+> 
+>> What happens when a device breaks after bring up: who decides when it is broken? And
+>> what can be tolerated and what failure is critical?
+> 
+>  - The device driver.
+>  - This likely depends on the use case and thus is up to the user space.
+> 
+>> And of course how to enable this mechanism. You chose a module parameter for the
+>> mc module, but that will enable it for all drivers that use the mc. I don't think
+>> that's right. It should be specific to the top-level bridge driver. A module parameter
+>> for that driver makes sense, and it can pass that on to the media device when it is
+>> created.
+> 
+> Looking at the current situation, I would agree that this should be
+> something specific to the media device. Which AFAIK corresponds to the
+> "top-level bridge driver".
+> 
+> However, please let us stop thinking about such a top-level bridge. The
+> assumption that there is always a thing like that in any recent hardware
+> does not hold. What entity would be the top-level bridge driver in e.g.
+> the RK3588 VICAP/ISP hardware? See the shared media controller
+> discussion that we had in Nice earlier this year. Let's expect e.g. the
+> rkcif driver and the rkisp2 driver to share a media device in the
+> future. Which module param would win in this case?
+> 
+> Let us hide this behind a module parameter for MC, or a kernel config
+> option, or both. Default to non-tolerant behavior, naturally. And if
+> someone enables the fault tolerant magic, trust them to handle it
+> properly in user space.
 
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+So will you write the RFC? Or Mattijs? Or someone else? I want to see an RFC for
+this feature, I've been asking for that for years. It's very frustrating that this
+RFC is still not written.
+
+Regards,
+
+	Hans
+
+> 
+>>
+>> I wonder if it has to be even more granular, i.e. select it for a specific instance
+>> of a bridge driver device. That might be overkill.
+>>
+>> Regards,
+>>
+>> 	Hans
+>>
+>>>
+>>> Thanks,
+>>> Mattijs
+>>> [...]
+> 
+> Best regards,
+> Michael
+> 
+> 
+
