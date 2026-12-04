@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648132;
-	b=0CURKJJrnEAyQhtfLwiKOr68MKg2c2WaAm2TtzSW9XXFCX28TRJeK1YuNwivnYv7dgMa
-	 gywrhhgKABufN5WGSK+JQBQk4vOaljP4MZXGp/1okUDEfiq573yKXx8wvdNLJgoXMmkjY
-	 REDx8cgemE/jsg+WojoW0FZHnOqt2lJBQOxARz0/W+hZmaDeEfEtbHTTNNrpNrWjy4Kak
-	 Azzshryh3KzjRRyCWdJxmoY3+JYAf8/OmNu1Zz9F0rwvVDlS7XtWecof75SbKqE/tQsSZ
-	 HPATGNVzHAetZMYK+UBRJ2I3yIQRuchfkFM8fTNxmiivxRGmCyqp7fJlO6Lbik3Md+Q==
+	t=1796648150;
+	b=dkjOK9jA0A/lzQPNP1Gvvjm0ezL41Tf4wy0+Lh2d88lGwbOx9MWMc00mMIUfyVOtKCsS
+	 Zz5qvEQIr+vH7fYrlCqgWHBKMtaDaa+u2jZ/Y/qApfplyFt2c3mnsWy+Kt5aWrxKAYUot
+	 h84+iOtMeyWB/DjxDz5ZMSkPE/ylzscOEhVFHWdLVVTZSOeY7YP+6WxSrVlnBZ9AowLbs
+	 Mw80ubkgMy+scWD0TY+mk0j4BUHr4vhEiNwxa9BTZUQtjN9iF4kUdlEfYXnwud2jOIMkw
+	 6kn7l3RGyyVDHmm9h4bvTx44Rl/uUf9dTXoym8OfUWVGJzej4zDq6iaLYit1j4scbAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648150;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
-	b=feMAaOZp67UC1ea9/+6vSXflrUxC4fRbZ+W7Mw4j4qxVlcrhqJkEJ1eLF04wfs648413
-	 w8nXY/WirDBUN6BPlAdox7Bav/wIour2X45AdTnx61VyFpov/28FyCF6V7nvBJZYSDxAR
-	 1XDbYjcMKShfJDL5q+NT/TfgML48yfnvd5/E6eMt+EtyC27i4gXbGtYJX+PQ5sTc0ZPjV
-	 Sh3pnFhf+RMAt3t/fgWSrPHtHKbD71JWn6TfX5l4G8R62bS3qknmQ2dVw+FjpKvQYmcmr
-	 7qG81IpjGD5P44e47f+he4wS+yMHTea1Ul+GmEBXELc+2QLwcfJv+GwRsuj7NT57UQA==
+	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
+	b=UQvV5lsOUS4vdShxm3JzLJ85Wsvd6JcPe6lTE7yf/goG0tzRZYTOMRl90d7aGQGYjk9W
+	 ZwRiIXR5+2JY4SEvSr1aYp8E2Ok+9AQHOYuXt8+fgu2wiAa5oKulMUR6UmswcuodjD0Ms
+	 yVG8keffhCDK/zhlg/PyJ4kIAu2nL3Vj2vQlGdVc+Z4JAvm0qiEgeqYwFutb82I7DL9ao
+	 eWcsIJD77RMAxh/VZoWqN5SSqRRPZlBtf/XMrfLYIVpGsxwFwxG6VwoZ32ZOvIJVIHAOt
+	 uXn0U6mF0gOHyWY79MXdSC95WImKSRitwQBCP8JxNyrzIpK4dRMaxOdDfdaqrz6DBJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E5F606A31D;
-	Mon,  7 Dec 2026 12:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F45606A332;
+	Mon,  7 Dec 2026 12:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC451F00936;
-	Mon,  7 Dec 2026 12:55:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FFC61F0093B;
+	Mon,  7 Dec 2026 12:55:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648132;
-	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
+	s=k20260515; t=1796648150;
+	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CqeHjwgXHEuidTsB4ni8O+dd/BCqBe51A10YswqDB4lEWceNX9xUpFPBBTfFOSyUN
-	 6PZkW2SNFfbgBTt/aH7OJ7rTZayiFfP8zmFP+nFcbZ14TDhaWD83zQ20gVMf8mPFjN
-	 bJQLTyFWIJUQxnW35HE4pbN356FU+dLqGgx713oOGjp79ae9d/IcJeLYKDkKpULi0V
-	 cZtYjaFF/csqqNGYOQohDiaBajhHbBfmFMpuoeosQjkftdUx5PiowTDtTvR2IiU3El
-	 Is4nZf2EWLrpJ3+NjUWlsKBGudKWcbjx7ea9yjfTZIsQP+PXPPPayPQkT5RLDxcrem
-	 54wap2K9KWjgg==
+	b=CLy2FeK4/AYhYOeWu7SckOhNTAYvcoAT4Eb6ATc8B9PU2cCDHSHPOZQCQ0DjqnmFs
+	 NUsCuM+ocQRegQoHjNmqSB4MaMIS0kIjxyII2R26dJDbeHIjCThNrfQ7OtV38W31ut
+	 8mfcmCFaOdu03anveMD+5tBs87pDHfU+83fD+DfdiCaSfxYHAHFucMExPRukc2cC5g
+	 pcX9YIiaGgh8L9zu2BDsqKS8wtJvJvPP4lUTSQeclpoqoqXUhlQkhS6HaoQFjF30JN
+	 yOJKo8tombkVYFm0BJk6WdS08oCNSmAJ4znemRcbzC/VbvGigs4e1tRRTNjbEdf3Cp
+	 LQFDbiru03EKg==
 From: Mark Brown <broonie@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, wangweidong.a@awinic.com, perex@perex.cz, 
- tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
-Subject: Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker
- amplifier
-Message-Id: <179640777102.164407.13557782868356909997.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:09:31 +0000
+To: shengjiu.wang@gmail.com, HyeongJun An <sammiee5311@gmail.com>
+Cc: Xiubo.Lee@gmail.com, festevam@gmail.com, nicoleotsuka@gmail.com, 
+ lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201143357.2034973-1-sammiee5311@gmail.com>
+References: <20261201143357.2034973-1-sammiee5311@gmail.com>
+Subject: Re: [PATCH] ASoC: fsl_easrc: Set firmware_loaded only after a
+ successful resume
+Message-Id: <179640766196.164407.4605590004601320199.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:07:41 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,31 +64,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1980; i=broonie@kernel.org;
- h=from:subject:message-id; bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1hzo/ifnO3VZR5m919x0gc8fp76Uk5226PmB/+Yh5
- ype/OVY2FHCwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJRL5g+KZkvpW7JPLYo5z0
- km9Cdc+XFpVs2WTiELt9w7rs/EctyowMG17/nTUv0cTxYubtjX6Fay2/epawPHgVZ5Fi5R1f6hr
- FCQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=OaUD2mg9yskVzVKh0eNSAkYgeSGA0O4Bl0HhLRMPK5E=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1lz6yLvXR3BGC8vLc6l7LLTlUpZrXBbKYtq08rH8t
+ 2XBHLOfdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAihzoZ/sqs4Vyjs60mRe7T
+ X94ZeptX/khvX6qntvW/4Yfjq7TU1q9n+O/0KT6wIPzEc6s5Hfv3HQlYo2Ns8XHSjusv5ly03W7
+ jz8AEAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 14:03:08 +0800, Qianhui Xu wrote:
-> ASoC: aw88461: add the Awinic AW88461 speaker amplifier
-> 
-> This adds support for the Awinic AW88461, a speaker amplifier of the
-> AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
-> tablets, where two instances drive the left and right speaker.
-> 
-> The part reports PID 0x2308 and is tuned from an ACF firmware image, so
-> the existing AW88395 device library is reused for parsing and profile
-> selection.  It differs from the other family members in two ways: it has
-> no sample-level VCALB backup register, so the startup ramp is done by the
-> driver itself, and it is always wired to a reset GPIO and always needs a
-> firmware image, which is why the new compatible makes both properties
-> mandatory in the binding.
-> 
-> [...]
+On Tue, 01 Dec 2026 23:33:57 +0900, HyeongJun An wrote:
+> ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
 
 Applied to
 
@@ -96,10 +82,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
-      https://git.kernel.org/broonie/sound/c/2f1e8c7f7cd3
-[2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-      https://git.kernel.org/broonie/sound/c/e316e097ee60
+[1/1] ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
+      https://git.kernel.org/broonie/sound/c/4a1aba941003
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
