@@ -1,69 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413242;
-	b=ae4gZ6rIc3xwdYs8/QIoralb0XLl7tKeVl/I0YokZX+eGM8sGk1m8S+nsWCB0SMzuiDO
-	 AeGqeT3Mg9c5k8XMoRusVyALtRgwMUnX7sxseCT6h5LsENo1TAPT/fnXDSm3x7PKtZrUY
-	 RNRPhSyLX5km9n8iZfX8Nezu0MQJI7KBLxtb7H8tLXlepFXsbsJCr4t/U7cFElf36f9OV
-	 SlY6OOGNF4QcJkvWAEvP3J5VSMmJr6z9HedMgmsdfu/RSxbzNgrkY+YP8vu5ceEWD5OVA
-	 ZM7wzbCmD9PXiiy1NVk/up5HdABeLD3ohv3cyhfuwNbtNL0o5M9zOCW02SC1YG0yY+Q==
+	t=1796413299;
+	b=Fc0HnZn0eV26fyzEUNuNEMEgS3swRiKprhmF/NvEPxxoDN0TPMqssNRPtfOj4+uNstbf
+	 brsJd8uvEATz92X7g1izwy7Yo/cgIGLr96DC4E6MjHy/SBwEYsDw/tEwj0Uqf4qziWW0H
+	 9+JzeEMOB0iQ6R+Z2Y2tOkQwkJr514OFuxSGpGSfo7pHQ1z+U1DgVWI/8Y19GGEeBwqaZ
+	 Mic9HgwSGv05AekDYnANiCyM62/PIQMWrZDpxhx1hurNmbO9S0OvdmdY33JuYq1dl0U26
+	 0XYiLvdD08xMcS6NxnA6LYUSRGzGBiRVqXStvX7B+AZx5ryJpLr/tqqjzQIFkCWQOCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413242;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
-	b=wWLLkkm+dv9LzaeM2I/9wi0wo3VUn6l6icONHfbEVpbvslanvjNiGBUHUfBIdonylcq6
-	 RlQskcKdORjv4mURmV89HUylEJfcfF5htwIXFoOtaBReBmx8rWJqqYpwY9QViBftcLQaS
-	 a7qIEuTwGKDAvxRt4BcrP0cuMXkA6IJORAy48qQ4XTZPDGcF4w09ppn8iRZRMHuXcA0np
-	 +qKfnaKDbT6Ch7pFRREmCtYGUjvlkbjzlgG6WoKaoswwoplEjD7p1YdKx11+8XiBComWO
-	 m6u3/nUJ/SOTVapQcp8oCr6rEaWskMS98zIxJ6FL/LkYCAExibv5xLKtoe0IdX3ZnMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413299;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IkMmmyln82A5AAyP/VABQsJCIjSz/bfTS2sTOMGpyos=;
+	b=npoKoKSCLAVXUwDK3W87Rq8s2ykUZ1GCh4zIlx71CC9x8ONfI69NG1zttwWRGdKE/CWo
+	 f+gDg2WF5ozpMbkYJev0yqCpOZg8PS8xppuQ64crk89Bqf3Cwyms4j98Vxd6P6ef+okJm
+	 l+Q7eFsUAKYjrLoRgX4ZCYsf2LskXo0kvvX0ogkNcBAZGLu+INWImM6hBa9J8ynTpXs+M
+	 gdahSa+CeIG6KnFeAyTGwmFuBJHa5eGjx7+4cnGuffrAW8FjdYX6TQRgO7W+57FR5GGzY
+	 QOwoqp70nWqdzQFB0PBwOYOsf3xJlfyk++4/wekF4Y9M1Sraq281nCp1o7eC4nur70w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=nNuPv6HG;
+	arc=none smtp.remote-ip=185.128.211.58
+Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A9606A681;
-	Fri,  4 Dec 2026 19:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC00606A680;
+	Fri,  4 Dec 2026 19:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC00606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984B31F0093B;
-	Fri,  4 Dec 2026 19:40:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413242;
-	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YfQ7zo1I687+SIC32v5F0/Tgb4aAfO8gnKEeIwMQCFieaJAI+swvvUUR9+2B88tEj
-	 53r7RNGXerkA0i77hpeQ/PGrlDpaaGi1Byrwxj5EcG/ZgiX3a3qfQ0U02D10mF6SuE
-	 vSfdqm+JmjU10JckxkZbiLnPgL0OoMPdOprj1LT9NRNYQyiZcKAnTsIrgpat0C9LSX
-	 /oQnkQEdD9icW4UL15Ws8TD98OAuOQewKO47LLs0ZiNgLR/4oM9uTqSFEhY2JI3OkZ
-	 UMChYNMXY5Fg060O5ulj5PWX/skWGdv8IXfgcslTWnp1E7bPN4qcvSdCz5g7Gd+Wjr
-	 Qz15nU0K0Owjw==
-Date: Fri, 4 Dec 2026 19:40:31 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Nicolas Schier <n.schier@fritz.com>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-Message-ID: <axMXEU_VJ09KEgLx@gremlin>
-References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
- <axLT1tUkIwtwx4W7@monoceros>
- <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=nNuPv6HG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=IkMmmyln82A5AAyP/VABQsJCIjSz/bfTS2sTOMGpyos=; t=1796413297; x=1797277297; 
+	b=nNuPv6HGsYRChAcjhYrE1cjk/eQLltMJ8UA8twIVMgluLPG9YuMbZhDTg6v4XJLpyp2gBPUeJbY
+	iYiLl5e3SGywew9E8mlmw9I9AOUJuKSCYhWVhoEj3mAHE1XZPuB0TAOeP1Iu8auMI/HfNiqrzB0bR
+	3AhL6HcwW3ohkU2LfEjIKWELpQCRkSHHC/CA/SfRE4pB1W3UCPy5K3LEeYgzDHFm6tO6u/6+SuY42
+	zQ/KoywcwKe5T0WCY0PRc0662712QnWvAVlEo9jW273e7VBTMqz4IGEIU7U8H5dF2lErNVrn2OIhb
+	NjJlLPsKLu9SlwAQJZziiHd14tMmTif9woFw==;
+From: Brett A C Sheffield <bacs@librecast.net>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com,
+	Brett A C Sheffield <bacs@librecast.net>
+Subject: Re: [PATCH 6.1 0000/1059] 6.1.194-rc1 review
+Date: Fri,  4 Dec 2026 19:32:37 +0000
+Message-ID: <20261204193241.5907-1-bacs@librecast.net>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,54 +82,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 
-On Fri, Dec 04, 2026 at 05:02:47PM +0100, Nicolas Schier wrote:
-> On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-König wrote:
-> > On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > A typical kernel build consists of a frustratingly large amount of time
-> > > spent stuck in single-threaded bottlenecks.
-> > >
-> > > It turns out that there's a lot we can do about this and doing so
-> > > significantly impacts kernel build times.
-> > >
-> > > This series makes allmodconfig builds up to 36% faster, incremental builds
-> > > up to ~70% faster, and noop builds up to ~90% faster.
-> >
-> > On top of next-20261130 a build test with ARCH=m68k of mine experienced:
-> >
-> > 	cp vmlinux vmlinux.tmp
-> > 	m68k-linux-gnu-strip vmlinux.tmp
-> > 	gzip -9c vmlinux.tmp >vmlinux.gz
-> > 	cp vmlinux vmlinux.tmp
-> > 	gzip: vmlinux.tmp: file size changed while zipping
-> > 	rm vmlinux.tmp
-> > 	m68k-linux-gnu-strip vmlinux.tmp
-> > 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
-> > 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
-> > 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Error 1
-> >
-> > It built fine on retrying (which I guess isn't a big surprise).
-> >
-> > I didn't try to bisect, but it seems to fit the other errors reported
-> > here, so I just throw in my error, too.
->
-> Thanks for the report.  This is actually a long-standing issue that
-> shows up now.  'make -j2 ARCH=m68k vmlinux.gz vmlinux.bz2' was able to
-> trigger that before.  A fix is proposed at
-> https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com
+# Librecast Test Results
 
-Ah nice, glad that this is being looked at and obv. that this one wasn't me
-:P
+044/044 [ OK ] liblcrq
+010/010 [ OK ] libmld
+120/120 [ OK ] liblibrecast
 
-(Am sending out a respin in a second anyway)
+CPU/kernel: Linux auntie 6.1.194-rc1-03871-ge9a2d946c91c #1 SMP PREEMPT_DYNAMIC Fri Dec  4 10:33:48 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
 
->
-> --
-> Nicolas
-
---
-Cheers, Lorenzo
+Tested-by: Brett A C Sheffield <bacs@librecast.net>
