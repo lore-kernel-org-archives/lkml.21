@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420438;
-	b=n7EF+d5Wpl5LoJFgZMCDKTqabYv8euMIHrzTDeaKnM+aSzZKSA5Hdh0HSEu7z4M9xHnl
-	 kybId0uiXoaWknJ8JV6ZCvJd2W1dR7YBFsm5ZFU11Sugv97Z5myPFQGLVDMj1gKodzO7p
-	 3HMK67gEyb+ca7dwiD+3XmjoqpmyU3mD3+WBqIGmvnFedtcxIE/3ORMwN7kQr/R5Ralhd
-	 hxdUK1GumID9nMGZIU9ts+0moDa2F2DAqyB9rT1lwrHMDcSRsBUB+vUBeFxGBXM5HlmwZ
-	 H9ev7D5N69ijJ7x2/wc8qe3CErvzP0gdKpVkEJMjrusWXdO6A+4+ojcwSFzTvnIr9GQ==
+	t=1796420434;
+	b=JRW/Ur97edV03UKzSqZpXxc03iQQmSUbytqUU7w7d4UjUUTSfhd+Qt4ZpQA7517FdE1f
+	 HnQrrgzkptAY5Dmy6/N4glGa1JxEastRWWYpjRoixeLnwydYNPOlUoRWju+D3u44TllpK
+	 6P8C/N1iZ6iFefWuPJuoW6dHdK1vXk1JlC772cdSRo+rv5b0HMNWF4ASV6866vOlIOoec
+	 NwZ7bumzc0iI+pUsxaiuENaWdtzY+C48oa2ZeSqjUXlM1Nwy2i+Q007CJyX6YbFUM2EmS
+	 MZgXQvprB1v09zMwnh7U0ZSprewk/ld+nv4maVJ4XOle1rV+flBu57RvH3Fh8hM2QkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NtrjlqbDlNq352EHp1Y1O7PPU2Duwb5oWBIzSAIA9Mk=;
-	b=bRh9QvuFFe/7d9ZfMeBcbGdGb7OxEa03SNQL/ftKmQ00ca7pXXO+AsRb01pnFiWUFiFl
-	 kIqU4k6ty4uhfnI8y9qutSCbTXWFUiUiNM3BXQ6DREpNqNvjKcsT14Q4C5ixeZXWF8bQ6
-	 AaO0wtqFkpcpJHGuiOTTpgCjp7aboposodoEN16jEFcsLbg2bWwDECz0jVHSpxIRxeec3
-	 4Ct8GJ76isMYQfIjAcQDaU5eF3bFLhhzK/2jXVENiQYuPUPi6b9Q3u38rmNK/Ax2WfJTf
-	 wJFQAtKONG+g/Tds7wWvO8IqQvJ5r6WO5js5v0a5ydX2KJV476kuT3Op6L3W3VqBqtg==
+	bh=fb2ZhB5EsuZRd64RHF6s1jUSg90xzjEMmkIF4/DQGnI=;
+	b=arOMDbSG4FSUWyHcOePF+ccORch2KiMTWMoReRYcZJPfjySXNQD5axDY/RvjSWWpNfFY
+	 9MXHDU9uYfxQFcJA+OKRB1GbR6MKe2nkS6FklmrgKJa09Nhgu8u10hRLJuIksrxRlveVu
+	 DLUJegTXOGedm8bAmKBSgwkRENH87TATgAqoXspsH6fdETNBegOMXta3jWGg1JrVjDr/9
+	 5JekfWDkHk7QGdEcBvrVCN1JFM0YaT+wxI2RO9UCZ+P64rBuYEpIxzlAzg7R/LptPb5dY
+	 lNF4QIETlURpUo2q1MM7fE+uhk2WHMvqCDSadr07zg3kleOPIw+ORYeelsVoe8YvYNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjMs5Ez6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTrHkRr8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9300606A68F;
-	Fri,  4 Dec 2026 21:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66129606A6BC;
+	Fri,  4 Dec 2026 21:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjMs5Ez6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0201F00A1E;
-	Fri,  4 Dec 2026 21:40:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTrHkRr8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150621F00AC9;
+	Fri,  4 Dec 2026 21:40:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420438;
-	bh=NtrjlqbDlNq352EHp1Y1O7PPU2Duwb5oWBIzSAIA9Mk=;
+	s=k20260515; t=1796420434;
+	bh=fb2ZhB5EsuZRd64RHF6s1jUSg90xzjEMmkIF4/DQGnI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cjMs5Ez6VTuKbtILJodZiVkU7yqV+nK1eRWzazElbvwRhKw/7fOzh7XQR07KKOrLe
-	 TughLcclqgCjLJ44472pU+ORmJJCzYUwngUvDOPJy97zh5TGThuWa5vAEzJMdIGxEn
-	 QjxorqcGg3cGR57kAptIm7SdMumIgzwd1/SN8/zgtdlxM5ULbQtaDiDsmdrmggm62l
-	 Ms4bdQb+hNAu9LlnMfjQxQ/j3nUs01E5eJmZAXFcosXOdkEEqilgiFSc3MBW3FWknx
-	 nOLQQ8zVCcnW3MY6ioV3rC9675M0qxSznB9DKQ4gxdDtXpbDSxRNmd5JajPvfVwLMs
-	 XOiB/4/XIDeNg==
+	b=RTrHkRr817uL1DBI64UnZ2QC2u9U0B7gJIjYGSefUTv2o3+DaY/uVuY2iN1SkEy5y
+	 Lw3VmVYnyxTByIDLDpMIkyjL/YX4NWQA2Mlq7YL5sbIb0PKBjsgqCgobW92TkPoesZ
+	 NJfqzDC8WZYy4/NmKYPrRWlfRyMSnintOjkC+L+XtekFOoMGPqZ7ILJodlR+5/YHTV
+	 Ack7+9ZEb5ZJRYM+X9F/YdCjq9ONdT3wJHXBsrExmkRNeMPEeIGwEiOhu1CE5fdKjf
+	 Xhss9VJE4uGR+l4tzObzhZ7fImDcVGEcVo3+sjicN5AWfRNvSXQwZg5t03PApgdm/X
+	 0VjwLVliG6EUg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Erikas Bitovtas <xerikasxx@gmail.com>
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	Vishal Balasubramanian <vishal.bala.nps@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] arm64: dts: qcom: sm7125-samsung: add grip sensor
-Date: Fri,  4 Dec 2026 15:39:59 -0600
-Message-ID: <179642032037.1328189.10904357755061045185.b4-ty@b4>
+Subject: Re: (subset) [PATCH v2 0/2] Add Samsung Galaxy Tab S7 FE LTE (gts7xllite)
+Date: Fri,  4 Dec 2026 15:39:55 -0600
+Message-ID: <179642032026.1328189.16598236331360817079.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-sm7125-samsung-grip-sensor-v1-0-d45dd9c845e7@gmail.com>
-References: <20261112-sm7125-samsung-grip-sensor-v1-0-d45dd9c845e7@gmail.com>
+In-Reply-To: <20261111-master-v2-0-5eb864e9f38d@gmail.com>
+References: <20261111-master-v2-0-5eb864e9f38d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +72,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 12 Nov 2026 15:32:57 +0200, Erikas Bitovtas wrote:
-> Samsung Galaxy A52 and A72 use Semtech SX9360 SAR sensor to detect if
-> the phone has been gripped. This sensor was initially added as part of
-> device introduction series, however, an older revision of the series was
-> picked up instead, which did not include this sensor. A link to this
-> series can be found here:
-> https://lore.kernel.org/linux-arm-msm/20261024-sm7125-samsung-v5-1-5a602ab00626@gmail.com/
+On Wed, 11 Nov 2026 17:54:49 +0530, Vishal Balasubramanian wrote:
+> This series adds initial support for the Samsung Galaxy Tab S7 FE LTE
+> (SM-T735), a tablet based on the Qualcomm SM7225 SoC.
+> 
+> Supported in this initial version:
+> - Display via simple-framebuffer
+> - Volume keys and power button
+> - UFS and microSD
+> - USB
+> - Wi-Fi and Bluetooth (WCN3991)
+> - ADSP, CDSP and modem, including mobile data
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: sm7125-samsung: drop unused label
-      commit: 9f5f09bd5a8581bc46dca29fab48a2704277e8ec
-[2/2] arm64: dts: qcom: sm7125-samsung: add grip sensor
-      commit: f3203edeeeb769f636fac890198e9538368e9723
+[1/2] dt-bindings: arm: qcom: Add Samsung Galaxy Tab S7 FE LTE
+      commit: 25f33fcb8358e160bee2ea3f0f127ca2871ecd9b
 
 Best regards,
 -- 
