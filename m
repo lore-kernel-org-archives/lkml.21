@@ -1,81 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358755;
-	b=fAWa/ZY6bC4f+XJ87bC0H7yQb4Xxs+6+R+AIkgr0hvTr/7jr0BHKfOUlj9ft1eY8q9OT
-	 VXB/IQiOxNQTchjy8Zuh+e0krxGM0huImBC5+j9XZc/rZmXuzjCSvRQTc8Kh8lahqYKHM
-	 K7QE42gWXFxhHY9jZQvPs3C6JUe+Hq/zLzvn5sYp82oCSp3P9vGIK2jnsfb6U5gJ3f8DC
-	 lpRiTYN+2FxGHIJ1bbxC9aQX1cheWyuk4Gi0sRcI1EVIUsqlSOZrXoPQ8ReMfaExYYajc
-	 PqF4KTRUXLlfmMNDKL8lZFdOrYiQRfxK9yXIkhOsw5hP8tbfcGzIPGulJewHpehFSlw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358755;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3y07isP2P3z2MJGmRm9E8dZ/ZAP3fLIHwtu44TYodIk=;
-	b=F/YmvbYqhpWZWUjXQ3kRqAy0AZ/YTT3N7UTpBXh2goG5jcAifzitRS5wlsxYVmzDA++w
-	 hDxbcDa205XdEUDwRoG8nP+dLuoiieewCKusTULjZj7n6WuavK0plS8YIzb1i+U25nOi/
-	 GNXcy8C2U4dohlpcobC3a1KG02JjmrEPQYgInH2SYAtEZcmQWHkpjYFgNt23VHn7vZMZm
-	 SS8G36eBiFOLMw8C36rQLeYDv0yPehobxb40ug2Smh+sQ5IkF3xtidmvhj5C0IJ+AykIU
-	 VUtKOo7F7d364AuMhytWZOok6QXwqIhyLVXjDS5Ak8/o/sFOyW0gvyGCrcCKQKk+Lcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C9jsgMRF;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796358807;
+	b=r9V1fH8d1L3EyE0+Qu0CcvV8fI18cy9IZM+m/HnflFK5HwS0cbD/L8tdSGd1Cy8Az7aj
+	 mxvdv/n6SmYVzHhjlZiaUfEtlIasggyKrPH+rGpNtPXiO8IXD7rpasOL8KI8EGqh0tQuz
+	 txLYI/Etr3mdhFDEnKY5vZ0YUBCMjzmvIEqwpyDG7EDahnGfDc6i0mNBDNRpJo/26YICv
+	 yRbdEiU7Hkxf+DIR/PRRlTzKqpphFXdsbi3DoIb1qFtWFFXchJn8uWxY0BV/K0f3IsPcW
+	 6Ncj4B7Sdon1INEviykvVOxNF7ly4tMxIrRgbFO0xq7lNotyJi1Ipz8kDdQ9c6cnRuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358807;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rwoUlTAvIFwxCjD6Fx356KJz7aWh/XlEYQrJXv9IFto=;
+	b=lIkkJ0cB6Vgk+HFbF0bqG3kVjm8WDqOmmqxulLw3a7tI1KOa+Te+Wrib3Ri+/j7eipLy
+	 mEVGsL5yMdu7DHnfxbOyIvu0jBXs6EJ3SMhn12Z4wazUUg7sI62/6HzNZPg5EN6L9F5QH
+	 qqrv/nbq43+rAnf3MK9sb0crMWI0wyzytVDQtzeKbycOrHI41VuxYM4ADpOJMkXwCXzVf
+	 f8zw56meqzkYC05gBj5olWYwIrfeNMYOd8MImlPZbWCslQKHLpWdf8M3Y8uiPC8GkJiXe
+	 Hr9SsQP6W99ksKJ0Xj88yCVK98NlWmHnmJRP7bNgCU/W61LzmhkeRKLH7Zze8zT8WKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Lgxn+wf+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.44
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010044.outbound.protection.outlook.com [52.101.193.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B03606A32D;
-	Fri,  4 Dec 2026 04:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B03606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721D6606A32F;
+	Fri,  4 Dec 2026 04:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 721D6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C9jsgMRF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796358754; x=1827894754;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3y07isP2P3z2MJGmRm9E8dZ/ZAP3fLIHwtu44TYodIk=;
-  b=C9jsgMRF3JjW9ONga2USbCXqfzuI+U3EC9KKz7Qlk5klt+Tojk92TOk7
-   P8QDGia4WiDX9rFY7vG81O5d8pmaBXJwGxuMm2p8ewuekRVqbv+TIBuWV
-   5egyahzpOGI3OlQxUQF0sjXmAj6BpYZbQ6ddW54f3++vX4rA7KFW+j9lZ
-   +jt1uDoM8nupmLx9w9XWpyfMcMc+U84sInZqZFU8jEJzjg/DzH56qlj9S
-   Z8Tbu773v7AY9pCzCSV7VkqgZfoGuneQLu8IWfejooncu7HJyECAZmanQ
-   BD9PHyqxewwGvmz+qhdljjwf06B3Ahhlxp3f6JYW7Gw6LMEIC5nXXdyxt
-   w==;
-X-CSE-ConnectionGUID: tiniSMWnS5me1D74o/D5NQ==
-X-CSE-MsgGUID: B/DJdInmSAGKQpbapUqIPA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5332202"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5332202"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 20:32:33 -0800
-X-CSE-ConnectionGUID: hp7y9DdRRjGUPikK7K116w==
-X-CSE-MsgGUID: zgi58qExRo+lBLHMH5ZL7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14109259"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 03 Dec 2026 20:32:31 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZKyB-00000001j6P-3vpF;
-	Fri, 04 Dec 2026 04:32:27 +0000
-Date: Fri, 4 Dec 2026 12:32:07 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>, perex@perex.cz,
-	tiwai@suse.de, lgirdwood@gmail.com, broonie@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec
- read callers
-Message-ID: <20261204122112.w6qucz7q-lkp@intel.com>
-References: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Lgxn+wf+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=W4hyYF4i5coiVDAEuPwj/aCRqNbtsxhNy9JHDrQluIDJeS45nrPOUBrvOf+f6v7E3J5MlxvBivXHEEyHmcpS7xyNcJcEyCzAGGHR24eM9xm+KjaOhK+zBl1yLa1LbFmXdFKzlD8dZJcblRJzelSgIobg1AdLNkKX1oNdEeyIASIOrvXVpWzDE0Yc8Fh39PPzilOhGDDdhadmD9O6Z8IKH2NOYLsAqE+huE1OZi42WRps7T9Vs+7OGc1bx0CrA4mx5/L11eQJ+Oq6IDw+8Ptk2TS1+RuWlg7oJUrxESYlJ4pBkqbrOlBBUlHk267NwAuyef0iUFW+NpWyCCGMYq44vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rwoUlTAvIFwxCjD6Fx356KJz7aWh/XlEYQrJXv9IFto=;
+ b=DUSn26qVRiAVeLXJxcsbultIRWhx7eOjD7OsW0scqWd52M2Dxl5m15sdqe2UfL/y56LawBgnQctK1OyIZI3X7A3MmawgtbWhBC5QEawwtxh/WpbuwVHqjnnlR6V4eTbDApZZsu8AvYSdYowh6BHdKwthvwXNA0DM0pZ5AD8u9jZN5CkdueQmjukYuMbUrhRa+kcAvIXxgiQ+UVitZhQtsD04TOYw2ZykYEwFrhO1AxxZJfAroxITTMyKQ5mbngX9ymYmqeAozg1H2bxm/1IgueIHR8ZnBOE8kd8p/16IiehWwoP276zInUQcL9QRdqxs6m/2TWalVGvDJsqJ1/90KA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rwoUlTAvIFwxCjD6Fx356KJz7aWh/XlEYQrJXv9IFto=;
+ b=Lgxn+wf+R/d0lFjZKjQTjloaBaD5K8OHUoEEYqYJl8/p3B7FozrTYRtFsTspkF4bt40Q5eYq51kefq5jwh3llTLuRWurEzUl2kvM8QgsVtZTYo8QpV9DQNZ3Ac/0UrEPwvjvAPslRnqieGU0XgwydpkRmzxsnhCKaeTqMiJV5Ku+/7FppxijphXvpAgnVRph3tNxu90HoY3xEHwKgrJd877JBBnUM576jYbisS+gLzFqWhHQlneWTJMrZV7+O0RZav4rWd2/oF8HPVIM2QKmLGxy46vmHJLVjqOEwQFMDX5t6L4V2SHNx+3JBOsef6Cm78ihzZASNucttDPRT6XUBg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ FT1PR12MB917062.namprd12.prod.outlook.com (2603:10b6:170:2b::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 04:33:23 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 04:33:23 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:33:19 +0900
+Message-Id: <DNBO1S1E1492.31ZNAOWG9Q72U@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 09/15] gpu: nova-core: gsp: drain the message queue
+ while waiting for GSP suspend
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-9-b1463ec6dae2@nvidia.com>
+In-Reply-To: <20261203-b4-r000-switch-v1-9-b1463ec6dae2@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0373.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:79::15) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,99 +116,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|FT1PR12MB917062:EE_
+X-MS-Office365-Filtering-Correlation-Id: 95938b4d-3878-40d4-8973-08df51bfbb14
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|10070799003|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261021123027099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003|4143699003|11063799006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	V2CumRBnj9y7y1cmmlCm2FYA1lgmPzaqpShJzYJDD0mLGjAT+BmHGi/PPkwcTMLoea8fCtCfgtDM9gFq3F97tD3Cx13u0VPT+VYItaPca40MHaoyQLonQFYQ2jq1HSdeR1o7Ni/nDtfCo8yqwlIrGyyeJOOlmNd8OmsNcELOzfW4LPVtV+zK3OB74iVpCqF73jnR0hIrb0VqIRuyvI0rgD/vpNsPG55cmMZzH1O3V8lbDnapI1jVTMr2GT70FwfkgHoLEOYO8Ghh5KQLFbG1C0Nxpl2epfz0N0BlFqWmedQ1LGMNb+4AgmhDzp9OX5Bil6diq6MlPIofixX/WhI/obiPod3KStppejfBE4KR6d3RwmUpDWpEPf3lm+zW8/7IypbJQvvfOfR0dGS/aO4PDJu6nKWJ1hoyDVph5MY9mIaOk5ba3nF2z72u6UbRs7tPMzctfGq22IefRYAxKXauTP8Gzljc4pIA3XnXebZ2MD7bxJs3G4X4fG+HAix4Q0qhmhBH7ko/oLr901IdTPMuI9N+nRvs/vzzXZ8dJB6AOX4IFoZGIx6ECEr3sAApveNGaxiGJlvby35I3/0rBq2g2+wH/oUmcx/71HLp/+yKOfTrcqc4h22lb8Gj0rTyvgAaDNMmr9mN3+UOM2xUYiSEC+lxUIAwJylTqM0bPfbYRrDB0l7wDI6yfaOVkHe+aYekcCSThNEQQqznC1efXszwWA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(10070799003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021123027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bnBRdEI1REcxQXZlVE5xSng2Q3VTTVoyRHBsbDNweWJhSUI4Tlk5dVYxVC8r?=
+ =?utf-8?B?VDVsUmdFNDBSN0ZTQ2MwSWZ3bUo5Q2gzL1UzN1RNVm1lM2ZiWUVBbmJXMXln?=
+ =?utf-8?B?amFkcHg0QVlOU1ZIQTBKNzd6UFJXTnFLRFBnMzZZYk5vek9GRDZRUnpObG5G?=
+ =?utf-8?B?eC9PODNjcitOSzRFeE5YNi9adFRBK0YrdUUzT3RhNFFqZnpZbURMdXY1Q3ZC?=
+ =?utf-8?B?ZURpcmRJRFdhLzM1bGxKK0FWZGRVNVZ0YzlBbTdLV1AzeE9mQlRqbEtTQjNH?=
+ =?utf-8?B?QnRWUDB0bDVxTnNOWlQwMHJxZmE2NTNVb3Q5UTRVRElwZGtPUGYyRGt5QTYv?=
+ =?utf-8?B?ZHExSHJYM1NPMW12Qm05NnRRSDRUUi9kbU9hQldkYUxER2NOQkVtNFBUc3p6?=
+ =?utf-8?B?bWNHSlBRNVNQTDZ3WjJTV1BVMTVVb1llS3JwT1lidEhINUljMVl2UGw2aHIv?=
+ =?utf-8?B?eHp0dklLcHYrd1MyK1F5WXZLNjJnYlZWYWpLWjRSblNrc0lrUDlpUmM3cGlk?=
+ =?utf-8?B?VksvckczVE9ONHZpQmpnMGE2ZWlBQ2RIMjVJMUl6UmdibzNVck1YU3poUUNK?=
+ =?utf-8?B?YUFzL1pYSTFJWDlRSW1zN3JLSEtTTUlOREFsbU5teEJSQ0t0NVM0WS9qSmI2?=
+ =?utf-8?B?MmtQZVowSzVyTk9GVldOUlU2L2FCbEFqc0tJS042QkRKeDI5TDhVd3J6b1h4?=
+ =?utf-8?B?cU0vTWMrY29XWllubFFacy9teE1jL3J6SURydHRYYlhUc3hsVTQ4ZVJwbXlr?=
+ =?utf-8?B?TGFrUDRmUkJacU1mZFBCeFFYeVlPSTFEOVdUamtjTTJ3aUEvL0krK0NsZGs0?=
+ =?utf-8?B?OVZFcTg0a09PQkQ1ZVd6c0xRby9sSkR1d2NIWHZ4QmwwYmNldFo2K0FXMm5T?=
+ =?utf-8?B?eDIveGZ3SHNlYUo1TXBWa0xtK2hnQUdselRqMlRvVEdjanpBazVucERLc3Y4?=
+ =?utf-8?B?MVoyR04xRFlxcmt5S1E5SjF6V3lja2JNcXc5NmhBOXdPdllVOXRoQkFsTWdW?=
+ =?utf-8?B?VjBKaWZrc0dFWTR5RDdsZU1vRzVDM1hJdTUxdEZRaHU3dlQ5dFR0THBKcGFS?=
+ =?utf-8?B?REgwQmwxR0pycE1BWjFkZmQ4UXlrZTIzMlZxMDdYTStOajdQNTkwWW5Sa2k5?=
+ =?utf-8?B?Q1pyQnByTFZwRVpUcHZKTkYxVm8vZ3V3d3pNUzdKQXhEVi9VY1Z3aU9IK3Uw?=
+ =?utf-8?B?dWpMQm9sdXZYeVhDbmsrVzdmN0Uvd2VEalZjNjBGMUw0N2FKdTNJSEhsNGE5?=
+ =?utf-8?B?d2Q2VzE0MFQwaGE4ejJITWhxeTM2Zk82UVEyNGVRZjM1eGJFM2hIUEkrWllC?=
+ =?utf-8?B?NEh4ODFkZ2JtUm5kcVlWZDhpQUZUVzhMOVVRckxlaHJIQmhjTjhQU3RSbnNF?=
+ =?utf-8?B?OE1IWklyQXNHKzhUNlNRUyt4TDFQc0dLWFNOdG1UTGNKbUxmbm1kc1dsMTg2?=
+ =?utf-8?B?ZnNycTZ4QnNLVWJ1TlFCNGtJOVpMYVplam96V2kvYnpmNjladURXSDR3T3hl?=
+ =?utf-8?B?Nmw1d1RxREt6eVZCMzJwQ2V2TnBodXcyYTMzOHFXenprUHo4djArbGZYbGpG?=
+ =?utf-8?B?NzV1Sk50ellvRWFXSUJzbzVZSmRyL0Rkcm1wSWwvdUhJQ1g3Rjg0QWlXWUls?=
+ =?utf-8?B?QTI5QXc0V0U4OFZ6U09mMThDaEp1dEIvZWxJSnBrd2YxejRRVmxxTEJQR2c2?=
+ =?utf-8?B?MXVEQ3Y2d0tDV3pieFljdnFZZTViUkRpUTFnTWt4QUJWQlFHYVhsYU1OMXI1?=
+ =?utf-8?B?aHRmQTdhcUZkTFZERWs3VVZLT2lVSlJkZFQ4RCtOcTdOT2hMVTdIRVltOCtr?=
+ =?utf-8?B?Rm54Wk11bmNhUWJyZ0ZhWHAxU25HdnlGT0VLV2gvbkVIekhLaHk5VTg3OFRB?=
+ =?utf-8?B?WVNwQk9wTEo5RHNpUkdVT2F0dFFrcDhFZFJkNTk3YWdwVnp6MjV0WGRRZk93?=
+ =?utf-8?B?YlU5b1p1T05SUTZ0TDV5UTV2M2FvZDkyQ2VvTllISGlQdmVlRjhILzNKdVky?=
+ =?utf-8?B?bE45eC9KSmtVd1ZZbWhoNFgzZDhKUTNlaXNaSDF1ZE93UlRKc0FjTkZZZERQ?=
+ =?utf-8?B?ZWFYUG1wdEsvQUJuME5rS25NOW5zL2k3ZHcyUzN5R3BoYVU1OE5kRUQ1T0Rn?=
+ =?utf-8?B?SHg3QlZuaWNSRmllaXVoMW1ndDlLN205MDZNbk9kS1Ywd3UyRUoxMktiYXUw?=
+ =?utf-8?B?ek95TDcrRytuNmw0YlVwOG4zZjhXbmFIei9MMTRCZHZMVE8wNmJJOTYrclNL?=
+ =?utf-8?B?clJseWV4VVpqMUV5QS9EVEt1dlNucWZwZWdaZFMyVHN0NHFFWDRZTlFLcVZO?=
+ =?utf-8?B?T2xXQWkwMDlmVjN2TmViTkg2dFV4bUgvZXBMYUNHY3pDZjloaTNWNHJUamRU?=
+ =?utf-8?Q?7Fb8swY4oUTHc9/Byuz/Hy5rhZ2n9HMQ1eStKCycJktDU?=
+X-MS-Exchange-AntiSpam-MessageData-1: l7459EoK6ZzwQw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95938b4d-3878-40d4-8973-08df51bfbb14
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:33:23.1079
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: q+ZlF5WTaWUDwgBc1f4h4VcHhioI8Xlr69fL0+Cw7GAWv8sXu1Ll7LOBQ/ZJj8YGG74DX7so3s3AQaeP7qoWhg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB917062
 
-Hi Sreeraj,
+On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> Unlike r570's UnloadingGuestDriver RPC, which GSP-RM answers only once
+> it is ready to suspend, r000's GSP_SUSPEND command has no reply, and
+> GSP-RM posts messages while tearing down. Because the GSP event
+> interrupt is already unregistered before unload(), nothing drains the
+> queue during the wait for the RISC-V core to suspend.
+>
+> Drain the message queue on each poll iteration of shutdown_gsp(). On
+> r570, drain() returns immediately when no message is pending and
+> consumes any trailing events posted after the UnloadingGuestDriver
+> reply.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp/boot.rs | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
+p/boot.rs
+> index 2904f1ac7459..fb474e5984a8 100644
+> --- a/drivers/gpu/nova-core/gsp/boot.rs
+> +++ b/drivers/gpu/nova-core/gsp/boot.rs
+> @@ -106,8 +106,19 @@ fn shutdown_gsp(
+>          // Command to shut the GSP down.
+>          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(m=
+ode))?;
+> =20
+> -        // Wait until GSP signals it is suspended.
+> -        gsp_falcon.wait_for_processor_suspend()
+> +        // Wait until GSP signals it is suspended. GSP-RM posts messages=
+ while it suspends, and the
+> +        // GSP event interrupt is already freed, so this poll drains the=
+m.
+> +        read_poll_timeout(
+> +            || {
+> +                cmdq.drain()?;
 
-kernel test robot noticed the following build errors:
+not for this patch, but we might consider adding a timeout to drain() to
+handle a misbehaving firmware or something
 
-[auto build test ERROR on tiwai-sound/for-next]
-[also build test ERROR on tiwai-sound/for-linus broonie-sound/for-next linus/master v7.4-rc5 next-20261203]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-core-Fix-command-creation-error-handling/20261203-170500
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
-patch link:    https://lore.kernel.org/r/20261203170741.3873-3-sreekuttan2156239%40gmail.com
-patch subject: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
-config: powerpc64-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204122112.w6qucz7q-lkp@intel.com/config)
-compiler: powerpc64-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204122112.w6qucz7q-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204122112.w6qucz7q-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   sound/hda/core/hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   sound/hda/core/hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |         int current;
-         |         ^~~
-   In file included from include/linux/sched.h:12,
-                    from arch/powerpc/include/asm/elf.h:8,
-                    from include/linux/elf.h:6,
-                    from include/linux/module.h:20,
-                    from sound/hda/core/hdmi_chmap.c:6:
->> arch/powerpc/include/asm/current.h:26:17: error: conflicting types for 'get_current'; have 'int()'
-      26 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:221:13: note: in expansion of macro 'current'
-     221 |         int current;
-         |             ^~~~~~~
-   arch/powerpc/include/asm/current.h:15:35: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
-      15 | static inline struct task_struct *get_current(void)
-         |                                   ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
-         |                 ^
-   cc1: some warnings being treated as errors
---
-   hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |         int current;
-         |         ^~~
-   In file included from include/linux/sched.h:12,
-                    from arch/powerpc/include/asm/elf.h:8,
-                    from include/linux/elf.h:6,
-                    from include/linux/module.h:20,
-                    from hdmi_chmap.c:6:
->> arch/powerpc/include/asm/current.h:26:17: error: conflicting types for 'get_current'; have 'int()'
-      26 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   hdmi_chmap.c:221:13: note: in expansion of macro 'current'
-     221 |         int current;
-         |             ^~~~~~~
-   arch/powerpc/include/asm/current.h:15:35: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
-      15 | static inline struct task_struct *get_current(void)
-         |                                   ^~~~~~~~~~~
-   hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
-         |                 ^
-   cc1: some warnings being treated as errors
-
-
-vim +26 arch/powerpc/include/asm/current.h
-
-584224e4095d8a include/asm-powerpc/current.h      David Gibson    2005-11-09  14  
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  15  static inline struct task_struct *get_current(void)
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  16  {
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  17  	struct task_struct *task;
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  18  
-e354d7dc81d0e8 arch/powerpc/include/asm/current.h Nicholas Piggin 2019-06-13  19  	/* get_current can be cached by the compiler, so no volatile */
-e354d7dc81d0e8 arch/powerpc/include/asm/current.h Nicholas Piggin 2019-06-13  20  	asm ("ld %0,%1(13)"
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  21  	: "=r" (task)
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  22  	: "i" (offsetof(struct paca_struct, __current)));
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  23  
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  24  	return task;
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  25  }
-5fe8e8b88e68e5 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31 @26  #define current	get_current()
-584224e4095d8a include/asm-powerpc/current.h      David Gibson    2005-11-09  27  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
