@@ -1,69 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359036;
-	b=btr96YR4IyNJ86y7oFQuR8vzMtvEagV3Z03ZMGkMjj7L4nc4j1IvPtVUJIZvDcQvELAk
-	 B+xPSfgcGId3Ke5tV+2WEiI+bLnq+Yabv8sQ5lMWBspJArkAyeD5pg4drAO/Gvo489L6w
-	 c7n7S407pQLrOrnclb1trnt+AZu4DQwBxhy0LX8l40Z0WTH/hYuU22nYtNI+f4ySusaoE
-	 xlkG3jfPMuXaUKfY1lHKGZNdh60Be7GeDI9YXTUixs4dg+4aoFG/sQjY3+lxx/a7XP7bg
-	 ywtU3mjmKA0/y/royw2+IYXwJXkwfSU4A4Cub27Q5ws/zayQqyFq7CjT6GafqBwfjsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359036;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=;
-	b=3gyjkpVM0XS1mSQq6xXyk4lptXMWyoc4ugzPzsWRLHxErq8IXdcKcd/D5aWn+HvGcWUF
-	 TnVKLqpoPSh6l322+qbtB5HJDJAV79d0dfwQ9ZIKnM/VNv2rFE9FjUclQaMLsiaPOEnul
-	 aaMk4p4ZQs/4MULRR2cX0/kzbeKE2imkhK2xjkg+6vktnpjpF+UPpHQ9S1sB7oBymssFt
-	 DMQXh9GqKD3jKZ3eUdhxcXbhMNo6rYStNxpHHUK4RjD0487wkfeXeu4dussVUVCUWzYsw
-	 zDRKug3Md9ktR5EZRm5m3RuBJ9vsYH2esJBwfSCcrWBnjTVD8807cTZ3HfC83Ja7GqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6bWYGK3;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796359091;
+	b=aSdFMu5hHAAyhWad7HUbHUHKh00crxOo8AzWegaWana8HWp2Im3IG1u8nCwuPlgWPtSl
+	 3XMKnk/F9uZ25Gt7WRuLZIDyYyKL+B1ewMiLfzPBB+FOPZR1HXyqjIrQlBitDFQ18cn7C
+	 FngV+LNXHZUy8QZLETQxSF+0l+OY5KsxvYuZmJ6bZDvIBs600rN8hSeMXQ6c6fHs/oHBS
+	 wwnPBWc5AFcYpECv5fR4cfTJfrXrPleH0mu6bIyuiclTbEXU+BAVzchQSeQ8HgDCj9vq9
+	 aJq9z7PlinMiXzZMDeK76QIGyLjF06HAPJDBLV2l5/COjnvLP8SGySdJ3mEUWJdIC2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359091;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Wm0bb1F9SXa49LYmXTPwY0bX8e0OS7G8c+EN8sCSCRM=;
+	b=mY26VR03rRqaiCnen0xd3W/zd76vmV/JwTtBiQzx06JT7iqj5KzRQeYPQmWmyFAL8Vlr
+	 28u0ljVPhKa9k/RpUrX1e7ouEwc1LfDPJswGhb5Z1PZmlZTBT+QXzdG0PGqOJFFRnxYXI
+	 3j1sQ/iWZxT6ch6BcHKKTPjgeR6h1xvhdzeh5GAy/YWiVHOdePXvbuI9cdLukyOoUHqhO
+	 /WeWYH3x8ogn0tNFDRJsscrzcP536dI/zcpBC01CK+m+3f8eyzrTVZ1p6GX7eUq3XKi7T
+	 MoFQ7vY7dNYr4nOk1gWaF8vf55LSfBMFW6DMPanNnj0SHA320U9/WEo463HhKpCikEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MBzyQZ1d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.29
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011029.outbound.protection.outlook.com [40.93.194.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ACD606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18ACD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC227606A322;
+	Fri,  4 Dec 2026 04:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC227606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6bWYGK3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=; b=A6bWYGK3QTu7HdecEB4a3IYWTZ
-	fLljvly8529NOKLXmF53XhUL84C7dYFxjxMFDF+a9liIOPRlARYLWUenlwqAR5P+M/TvMb7JIjVqE
-	i/86OTUF3Rvvss2QnWCDT3+gl+r2+pZfQyutUQFTcXktvlK60vpFTjMqE5Tyape2lYfSjtfduShbQ
-	jXWr71Ag6mBuSo0fGCtFqGrSTcJn/+iXESIrneL0RjHNedxx24rKrsejacg03ma8ik4YXaCtYEEnm
-	mu41yiexYyRUuHWOqc6PL91mGfLHV5/4GR6tkkfTZJSPO6/BK5/95djYbb0WR/Hj+Djd+fdQehlFe
-	6H4d0sKQ==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZL2i-0000000Ge7o-1TcT;
-	Fri, 04 Dec 2026 04:37:12 +0000
-Date: Thu, 3 Dec 2026 23:37:05 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at
- PMD level
-Message-ID: <6wujuk2xzxfjguvf2bzgro5ueq5an2ygxnzptymwwb5mdnjt54@xq5xdocvqmqd>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MBzyQZ1d
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pzD9/aZ96qWVU4ICxVpzA8WElNgogTcSX0D4NUq2f8qHaKrWmVhHXPNE2wKtv664njObBQSZktRHx8iL4IPW4yFKC18iZTNaIbI9TBhxhIbOxH80k1Urskuo/4Fivhf74jbSWuGzACFE+HR9ZsyV6rU58DokW+792trcdjmF8KqATcgccvl/LlRs00R9njt6FnhBi4IQNdPiS7NfquMgGqzihtLvrkNqV2N+RfOcI321eVy3XSByhoYtVnlNOmrr27xbPuk1uPF0ImzI72UtWtHX90sUcVLA1UA8Mt7Lt2DQ/U1443OuhAnf+OizpdtUx6aO9QYLenlaLNVOiUC2kg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Wm0bb1F9SXa49LYmXTPwY0bX8e0OS7G8c+EN8sCSCRM=;
+ b=R9z07pPwmNsf0VxyYxE9VhRBwqUNupvs4LBoJzbkBFYMEuQzmTVWPCM4OZw8E4XdtQVJexkXFQd7huZ5IRUHeNFQm54m9zVZw8Di2r0Q2Xr6K8SLse+Sr1iicVwKVi1w30c4BoVA4kYjzdbmuVPscPuesmTrwiZOImx84a8D7pMg2TIpbCZO1ALiHwEJyyYQqIrRVxxFEs/Ncd/nHOl9puvfkGCS3Y8gZ3gI4hmTskegnl8BrzSeEq/mOKa2Wic+R+dD4gzfjnldWGE/RAVa+MRBImce5OOQAAIB+Q0sZgEg4opttuUvm4X18ugGt8ZRaZP20tg3IhdMXnw94D2DTQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Wm0bb1F9SXa49LYmXTPwY0bX8e0OS7G8c+EN8sCSCRM=;
+ b=MBzyQZ1dTJs3x27LcGmRCKi6qlecUR0K1orYgLBIGU8er1CNn7kfEsgtAdrgQHUMLMxdqeYji213Y47tMQQZcQXQiUMlvVffUwDFdHbhXJhDn8qYAimEZO9X1EC4GzU934GNCS3CVllXOfFeazzowBlabqBLz8etEsR7LoJSyGTJ/Gssma71ebfi8cAf9fyKtdbMupkVK8BzsY2p2OvoD2uog5yZaKPm3qltAo3M4z3zKEioXVcqQUYtUgMUOw/H7LPMCuHo0k3y2x2xjeM2zHz/vVww8NdgT+Y/2k2IM5G/Wi3rYagzaNI2p99ZauKYC93pK6yaVYf03EfIvvG+VQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ FT1PR12MB917062.namprd12.prod.outlook.com (2603:10b6:170:2b::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 04:38:06 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 04:38:06 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:38:02 +0900
+Message-Id: <DNBO5E0MTATJ.1M6FU4SNDYKH5@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 08/15] gpu: nova-core: fb: increase Blackwell reserved
+ memory sizes for r000
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-8-b1463ec6dae2@nvidia.com>
+In-Reply-To: <20261203-b4-r000-switch-v1-8-b1463ec6dae2@nvidia.com>
+X-ClientProxiedBy: TYCPR01CA0159.jpnprd01.prod.outlook.com
+ (2603:1096:400:2b1::15) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,81 +116,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|FT1PR12MB917062:EE_
+X-MS-Office365-Filtering-Correlation-Id: 49306e71-f335-4699-557d-08df51c06392
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|10070799003|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	09Pb1tEoX7uTZ3lyTxFLS28F2uXbFd12S5zpiKYYD04G2NH8ez8cdlBR8Wt9ELr/wrNVjPyQZieltikUNbjH8q/7pon9EMRqGcku0vGCWP4WoHUfVIZKND5GWlvC2NKx7UpxXMH50KZFgdBT+F9RKxg5BzEz3e7mODkokD+Zu2iJlr0ixq0nWo5C5cfoptP3M4yRfbeR0tmrx6EC/H1anvJWj/3AMl5xtL0uk/nxZIEdxanx9ecpoQ2mCv6WpwLHEPrquJifYDPeD4MdEzAbp816NNBc/aXDLavLJJpJy2KXN28G6Yu9t6aVhBNPe146K+43YgbARyeeENfKa41/fmGF9jmp2kuGuQxI6LnAQXve8tlKn9ALF22I9nIkfc0COtDt1SYn8/MCyXxaNFbNcdngYxoE9dEJws+v8NeOXrYARg5+rKO+11lnSJXqMspvBAQWu/4dcIAIVWvmKEZupf7oi5DSfp29vHoQgxAIiggzklxHW/s8nGv3dypMDr7eTc5a58j+1P0GBfTJx1FTvNBserh44XC+hLZwbkixPZ0kjIYJzQJLWRvPLNkj7KebHn3ZmmxjjAFI6LnLh+DelU98Y1EPGwIo0nQ+a25E0lIT6giDccM66hguRWbfysuo+6rSF3S3N49XuDo69/I18wYRohrTw6Z7ZWg+Jr+XAnN/XmyOfAOSYgjIwKPNlMtTuQYiLYK5KrakyuNEk0RB+w==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(10070799003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OS94bE53ZlpTWlhrSGVFZk1hR21UNGg1ajFrWWFSK1JkTkxSR0NIQ1ltQzZC?=
+ =?utf-8?B?TVZOSEltQkEzTXAzVGFtMTRLd1ovNGVaejhYT3YwUGZ4ZFFkNWJUVzBWMDEz?=
+ =?utf-8?B?ei9VblN4M2ZFdG1mb1pMalBvSDZobVVPTzEraUhIQ2VNZjRrQ2dvK05rRGtJ?=
+ =?utf-8?B?elVnS0V1KzRrdmc1ckZhUkJsalZ4aDBINDVRTkxoL2VYRnV0cmFKdElWQmtL?=
+ =?utf-8?B?R29rQzVZZE5MWTBZTzAzRjAyRVpDenNNaDM5WWNpQ1VHYXNxNDFFMjVCOW52?=
+ =?utf-8?B?Qm5PbWltbkIrTEhZT3JGK2pHdUwrWmswYW54RUhacnF1UFI3dWw5M2VJTlIx?=
+ =?utf-8?B?am93blg2b2Q4WE9xMHlpMWRPcm9yWitQaFdXYi9LOFRuanNCbktKY2dud3Zr?=
+ =?utf-8?B?M2NMZHNpeU5aQis0K3YxbjU0Zk1IM0YwQm9xak1uekwwSGhudDBETk9MQk9y?=
+ =?utf-8?B?MU9yMkxZZmxrZllTdG5KTHRlZG5vdnNucmpmSHRVUUVuK2p3QUJmbEIreFhn?=
+ =?utf-8?B?MjZmTEN1WUViRzFsZEhaWXpHempPOWJxM09COG95Z2E5aEV4NG9xNDZtR0tS?=
+ =?utf-8?B?WDNYYzJxc29yNGRUTDkrQy9XUXZkNUR4eERJWWo5bTZKN0R1eHAxTHFQcUFJ?=
+ =?utf-8?B?UlBXNW4ydHpmcXhPVEFjbTYxLy9namhDQlBQUTFoU0ZBR2t4U3JCMUxaakNj?=
+ =?utf-8?B?U05VZ1ozYVVDQUxiQ3grdHY5dHRkbkRzSTdQRUtuV3hnTlpBdjcyTEZoZDYz?=
+ =?utf-8?B?czZ2TnR4dENkMWVQbDIvbmNWeEZsYTY3RUFSQkFmNTlickJwUm1oUmFicEJz?=
+ =?utf-8?B?d3lIZS9pWlgwTUdtM2pwRTRNdzZ5L1NMaEgyNHhyY2Q0OHdlOVAwT0ZQOERG?=
+ =?utf-8?B?RWM0alI2RTZpMDRuT3Y4VnNaZUFVSFdoL240bmhpeEozNk5xWGhhVXF0NHhM?=
+ =?utf-8?B?KzI0T3JXWUdMNjFBQ09FTHJBaVlYTG85eC82anpNcWhvMXByU0hkL001UXh6?=
+ =?utf-8?B?a0ZDanhDa09GM0pua2pKTThVZEdCdGNVZjk1OUtNYVNVdk5MZ2FodTJSOUVl?=
+ =?utf-8?B?SmtqVitXU28vMlorRTY4NDE0VnJsd3UxUUx1YXQwSGlPbWlGUGdFMFBJdEVm?=
+ =?utf-8?B?NUFNb05XSVpwRjFvQUNnSWE3eUs1elIrbGEzQTNkRVZac3VRblljemxucFJt?=
+ =?utf-8?B?WGp3cWlYdHg2eFlzeUw5NCtwajkwd01YUnJyd0VHaVJyUzNjZitJdHJUM2hW?=
+ =?utf-8?B?YW9TZFd2NWxvZ2R1U3ZNNU8zY3RaeGcyNzBMWUlaM1hEYnBRTVlaVGV6dG50?=
+ =?utf-8?B?dHF3b3FlQm1nL1dkTkhhejRIM0ZnY1MyS0RYRVI0MGllcWU2VmNlMVl6dDdC?=
+ =?utf-8?B?YWRHdklrU1E4TXJZTG9xQXoydGZHT1pCUk5BcUZuRTBYVmtleU11TE9qcVBx?=
+ =?utf-8?B?Y1VmTWdhYVc4cUJrUkFpcUprR2NXZHZxSDl0L0RLT0JzdklWTU1jZUR0NlQw?=
+ =?utf-8?B?N2Y4YitEcHltcW5CL3BNUm9RcnM4YnM5dnEvb1dpWk40VFpaY2c4VjB5V0F1?=
+ =?utf-8?B?a2lLc3dDSTJJVWxDZllFYVQ1NmFxNzhSL09MbXNHOHZlTWJMdXJkK2FxYjY0?=
+ =?utf-8?B?bndSZGRTSVA1MUNkVFlURi9VcGRQaDI0enMyWC9idGhuYTRkL2F0bHJScThW?=
+ =?utf-8?B?R2tESkFhQWFEcEtjYjZaL0U2SXkwd3RlRE5uUmJSZit0YzVtbS90SzR0eEg4?=
+ =?utf-8?B?alNueUFYc01zRUFOOHIva0xQWUxqUDh3MmhRbUE1eThlWXBBUForMlBBaG5z?=
+ =?utf-8?B?TDR3OFVLTkVsZjdvOFlvWU53RXdYSTRoTFU3M2ZXOE4vN2c1Z3NQdk0yQkVl?=
+ =?utf-8?B?NlF5aEFtbEtoQWhyZlY5aUx3RnNTMHd1UHBJbmhkT0FnaktwSHQzNVhZVTNh?=
+ =?utf-8?B?ckgxUWo5bmhodzhQczZxbFczVFdwNzRxWXVDMHErRE8rS2RWbitWM1ZVVG9Z?=
+ =?utf-8?B?MnU5QVlKcjFmenlWalBaZXNJdHhGS3d4akhWeG1ORytGWmFxb3MrYkdQQS92?=
+ =?utf-8?B?anBkOWY0RFVCK3lkL3dVV2FjVkVTWG9RYXNoNzNsZ2hPQ0R3VkUvRHFmbWY2?=
+ =?utf-8?B?d3g4WmdGeWY0VWNRYkdOZ3hzb1YrWlo2VjBnUEZQQXpIbTVTOHpaSDZ0ZzdT?=
+ =?utf-8?B?eUlKNElYYUpvYjdLMXloUjlFZkZjNzQ3UWY4Mk1OOHUrdi9uamhwNCtjOGpN?=
+ =?utf-8?B?VmVHL2l5TDJMK0FYdmFvc0xpT1I5eUplUFA5OFlhWkc2dE14SitzRVZoR0pT?=
+ =?utf-8?B?ZVFIMGJwZVRYTHBZQnFaWk1aMVpzS2U2MnhDVDZnTmRPZ0FESjIzd3RKeWNJ?=
+ =?utf-8?Q?L/ObMd1bikgOzFwnHgqHzILggXzSUKrhrsXmSl4xOwTLk?=
+X-MS-Exchange-AntiSpam-MessageData-1: +gLvCUxLBGbAuA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 49306e71-f335-4699-557d-08df51c06392
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:38:06.1525
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lUUU6jpoJPq4TcbVT043sxEyxQAa2UGXBSEqxc6qvkb7c1NevoRF90i+TQQhX/JNGXFovTOC8Q8Aru2arF8zgg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB917062
 
-On 26/12/03 11:17PM, Zi Yan wrote:
-> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
-
-Nit, the hash for the disabling patch would be useful here.
-
-> the PMD-level discard, because it cleared the PMD before checking whether
-> the folio could be discarded, and munmap() or mremap() could skip that
-> transiently none PMD.
-> 
-> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
-> cleared, until the discard is committed, GUP-fast no longer follows an
-> invalidated PMD on any architecture, powerpc page table check no longer
-> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
-> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
-> THPs at PMD level again.
-> 
-> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
-> PTE path does before lowering RSS. The PMD path has skipped it since the
-> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
-> split lazyfree THP during shrink_folio_list()"), so a discard could lower
-> RSS without recording the high watermark first, and VmHWM could be
-> under-reported.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Lorenzo Stoakes <ljs@kernel.org>
-> Cc: Rik van Riel <riel@surriel.com>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Harry Yoo <harry@kernel.org>
-> Cc: Jann Horn <jannh@google.com>
-> Cc: Lance Yang <lance.yang@linux.dev>
-> Cc: Kyle Zeng <kylebot@openai.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
-
-
-Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
-
+On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> The r000 GSP firmware requires larger framebuffer reservations on
+> Blackwell than r570:
+>
+> * On GB10x and GB20x, the PMU backing store grows from 8 MiB to
+>   0x950000 bytes and the PMU surfaces grow by 256 KiB.
+> * On GB20x, the non-WPR heap grows from 2 MiB + 128 KiB to 3 MiB.
+>
+> Reserve the larger regions ahead of the r000 switch, as the r570
+> firmware also accepts larger carveouts.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 > ---
->  mm/rmap.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index f0c17d2e04847..32acae9efc313 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -2285,6 +2285,19 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  		}
->  
->  		if (!pvmw.pte) {
-> +			if (folio_test_lazyfree(folio)) {
-> +				/* Update high watermark before we lower rss */
-> +				update_hiwater_rss(mm);
-> +				if (unmap_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, folio))
-> +					goto walk_done;
-> +				/*
-> +				 * unmap_huge_pmd_locked has either already marked
-> +				 * the folio as swap-backed or decided to retain it
-> +				 * due to GUP or speculative references.
-> +				 */
-> +				goto walk_abort;
-> +			}
+>  drivers/gpu/nova-core/fb/hal/gb100.rs | 23 +++++++++++++++++++++--
+>  drivers/gpu/nova-core/fb/hal/gb202.rs |  4 ++--
+>  2 files changed, 23 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/fb/hal/gb100.rs b/drivers/gpu/nova-cor=
+e/fb/hal/gb100.rs
+> index 37b2ae762df4..34e9f08581fc 100644
+> --- a/drivers/gpu/nova-core/fb/hal/gb100.rs
+> +++ b/drivers/gpu/nova-core/fb/hal/gb100.rs
+> @@ -78,9 +78,28 @@ fn write_sysmem_flush_page_gb100(hshub0: Mmio<'_, regs=
+::Hshub0Registers>, addr:
+>      hshub0.write_reg(regs::NV_PFB_HSHUB_EG_PCIE_FLUSH_SYSMEM_ADDR_LO::ze=
+roed().with_adr(addr_lo));
+>  }
+> =20
+> -// This PMU reservation size is r570-specific.
+> +/// Size of the PMU backing store (9 MiB + 320 KiB).
+> +const PMU_BACKING_STORE_SIZE: usize =3D (SZ_1M * 9) + SZ_64K * 5;
 > +
->  			if (flags & TTU_SPLIT_HUGE_PMD) {
->  				/*
->  				 * We temporarily have to drop the PTL and
-> 
-> -- 
-> 2.53.0
-> 
+> +/// Size of the PMU surfaces.
+> +const PMU_SURFACES_SIZE: usize =3D SZ_16M + SZ_256K;
+> +
+> +/// Miscellaneous PMU memory.
+> +const PMU_MISC_SIZE: usize =3D SZ_4K;
+> +
+> +/// Alignment of the PMU reserved region.
+> +const PMU_RESERVED_MEMORY_ALIGNMENT: Alignment =3D Alignment::SZ_128K;
+> +
+> +/// PMU region above FRTS: the backing store, the surfaces and the misce=
+llaneous memory, aligned to
+> +/// [`PMU_RESERVED_MEMORY_ALIGNMENT`].
+> +const PMU_RESERVED_SIZE: usize =3D const_align_up(
+> +    PMU_BACKING_STORE_SIZE + PMU_SURFACES_SIZE + PMU_MISC_SIZE,
+> +    PMU_RESERVED_MEMORY_ALIGNMENT,
+> +)
+> +.unwrap();
+> +
+>  pub(super) const fn pmu_reserved_size_gb100() -> u32 {
+> -    cv!(const_align_up(SZ_8M + SZ_16M + SZ_4K, Alignment::SZ_128K).unwra=
+p())
+> +    cv!(PMU_RESERVED_SIZE)
+>  }
+> =20
+>  impl FbHal for Gb100 {
+> diff --git a/drivers/gpu/nova-core/fb/hal/gb202.rs b/drivers/gpu/nova-cor=
+e/fb/hal/gb202.rs
+> index 4341ecf36188..40ea8e6b8a7d 100644
+> --- a/drivers/gpu/nova-core/fb/hal/gb202.rs
+> +++ b/drivers/gpu/nova-core/fb/hal/gb202.rs
+> @@ -73,8 +73,8 @@ fn pmu_reserved_size(&self) -> u32 {
+> =20
+>      fn non_wpr_heap_size(&self) -> u64 {
+>          // Non-WPR heap for GB20x (see Open RM: kgspGetNonWprHeapSize, G=
+B202+).
+> -        // This size is r570-specific.
+> -        u64::SZ_2M + u64::SZ_128K
+> +        // This size is r000-specific.
+> +        3 * u64::SZ_1M
+>      }
+> =20
+>      fn frts_size(&self) -> u64 {
+
+I guess that Timur's series [1] will come after the switch to r000 so we
+still need this patch?
+
+If so,
+
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+
+[1]: https://lore.kernel.org/all/20261130194045.358943-1-ttabi@nvidia.com/
