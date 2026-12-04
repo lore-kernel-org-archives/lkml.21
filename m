@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366700;
-	b=Q9dVHnTlzosad0T6RwkMDMohxpWnjQy/Y7OY/KmVVXVf7zBl0njGb5yv2OdGIbeA/Vck
-	 ThPjMj4trDmFXBZRwpxLoSVIZ0HewEmFzbKRp58OUnyglvrbgyw5hdIv8A3Er+KgHymdL
-	 RsD9JsNdIWanVVtRRia2x65ZiIxz2MR4b81FifNdF/x3zWgpYlT8ma1SH6czch0cAEG/x
-	 HxmoU+5tWqBriMtyAVraslJMk8edg2tvNcWfWtvQWv11sU6a+4s29tBVRPXES+AIxc32P
-	 dpEPvcVVp97DXiwmgaORLeij2RpnyhGhdQboYLfXzh2Ldy4A5wvdAnP8YEZHnnNb9EA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366700;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IeouVopetkOETTY4LWpaz9FN7trKCeRaWWoves2ZVl8=;
-	b=1Rv7dsGeCA1UGyYSxRe8VkoqxkT3ci4IGhbmqRHA3m/hvo/qQkPLV6PuRbGI0uPETzoJ
-	 7JOaFV6+LAjFzO8uYj08HaKOXNpqdUCi6oPJM3rlV/rr5nOViavXFoZHfzVtLG8fRUXmA
-	 BiahzLHW41D1zt6Bz11Qe/B9kRUJFTz53zxIZ2e5QQBETA/THUmEx7aSM1nnI1+BZcgX7
-	 MfmV9surXmljtTQJ6vEXJsgCl2VN21BVCWfPrwd3FYAow9UOj3vQv9KyT2khXZbeRkeQo
-	 omN+rFrPhWqg6C5TsilumfaWa2Ma8kwhYYI400Qs0xRi0aOoBOctKHoJw+gb+JEWIQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YdSUBqR9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.69
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012069.outbound.protection.outlook.com [40.107.200.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.87.157.213
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796366761;
+	b=ghzllpMcaRyiaX0Mj7uSJg/RqoSduYx3RBpXkOskMRsVIX/arXC/aFMi0xHem1XlYTjr
+	 foFzbxSOa548qUG7ZB05pDYnEWWCCJgOLTKaQ7Aay7P89MKW0JkerkH7I/74QQmdHHjOv
+	 QEsDj0BHIbJ4DkbNVJQiCc4k90EKNxoBaSZqYjvBbpp8xBoKHEo8UKO4/amrgX+HRtMNw
+	 K8d68nnt3UM10h8cHdeZ+VX+fDvYF7iAl4Bx5Pnw/E3voIJjE3/Os+btVZkXUEPIgWJOC
+	 seGNoWw4k+0xs6D6WUnQWL6A87/QXHTH4Oquxri6bac1uF5bz35gKz+t2CBppCFQmhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366761;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-MAIL;
+	bh=+KaJpqTxzm6t2zDyAgnkNk9jhKJ4w7JAim6fKj5WF1I=;
+	b=I0cLRnYJgiaxSCZWSRYDCYfBbJ8bfkK+X1B6T41brd7X4hjCaB2mosadQcclAhOPrIsd
+	 oQPhF0NmC+6aU7sHexdfmeWYPk4byfbFa4xETUboDImMvaGFyXgO7oRDRbdj9VHFc65k7
+	 2euaeA2ws8wCCvMP+hGu0Om77vxkPs1FbjSuQiqFkiypmA4c5rb1C5J7HMeZ31XOuD8xc
+	 DRiofSftoLYYL07ja813xxTx8cmVBcle9GhHlvFUq0YjOXS+RAxGSj56/i41W5HiBb73Y
+	 yAC49uSEljHrybcqgDYn1kKB61J9frWE6C65LFFuL/ybccQ/3kLUNzG3evHnjkxdLHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ite.com.tw;
+	spf=pass smtp.mailfrom=ite.com.tw;
+	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=ZRBXVlNY;
+	arc=none smtp.remote-ip=219.87.157.213
+Received: from ironport.ite.com.tw (unknown [219.87.157.213])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE265606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:44:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE265606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D3B606A33C;
+	Fri,  4 Dec 2026 06:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D3B606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YdSUBqR9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PtKR9p3TcCrzacknyNKd4k12NS40jH+TtsU65Uu+QANxfI9hSy6dghGhhX2GPgNJdAGHecnB2HiEGHMGZ9APyfMUymwu5iqc0ho2YwxSNuNdb/dCmynJP8flrqgyPXl5v33tQk3oAPCo2DaKm92vB2WKPhO/ZftAYwcZxDl+Ueupj9MDVzIkE8I0MpP5pubirPeVFsj2I7FoFkL/mbCbITsGTXiRhsfpPyAgAoR1f7E8Pajg8qYbsbwg8XBuNH2+7rTYkyzSyUVxzIwNIHZHaSvAeh816mtqMJ5kJzpt2myVsdXtMiLA4ScgC44cAfEuSPRS+QEZwImFllTjs57nUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IeouVopetkOETTY4LWpaz9FN7trKCeRaWWoves2ZVl8=;
- b=pZfM9421+ZwB49HKab6r2/nrPpeYhyDYin7J7qduTIJNRFw7jekvY4o1g/aSrdIRsm4YG9oDhQFoYxRkMW4MVPHmfvbe0k6sRlCmFk9hdEyLP5E7i2pz5q7LQ7eEbMz14/MexH9S88SJk8Eo33+e/AVKoeepHYD11fmdCKqlZpUZVQhvWmjGWePvmmK4n5U0Wxqx2YOuyjLCthAwNCbNSNOvvn7yRQjfnBlB+3rYLzIRXv8GjW30VggJhFLCArkcErraAGkJafhr1kM1S2LpM283WOsVxiGKrSZpPO6o+7NSst2SRbcOnkiIT+mOTpdo4OtxoZ/sXBPnC0TQPoFIyA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IeouVopetkOETTY4LWpaz9FN7trKCeRaWWoves2ZVl8=;
- b=YdSUBqR9wFr059Pa/rFKDdCi4393qpedq/KEWUX4cLsnLqdMZ0xUoTH9B0JQNjl352ztlRcSWK4YL/N3VFKV7M5feGoe/0KuWgOgRlXkDAmX+uGMs5x3ib43rxEv9k7QA0w9bzWE5y5LgexsJQBkGF5WjCWS560/Rh/4J7aDhMvgWSj/H+Lw+F0FcsIedn8X9rapxvt+f6Y+UuUwl4r/sP7ul/AFAXw/ojwfEFTt7dMCUzkOTuh0e8y8n3EsAPjgoMORkgKlKIO2q0i/EJNtRyWE8T4eK0TonSMRQ2Sxjt0+sUPaOunpp0MJThcjDTo6Bb/CAT/vRXDLSreVxFzdIQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS7PR12MB5984.namprd12.prod.outlook.com (2603:10b6:8:7f::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 06:44:55 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 06:44:54 +0000
-Date: Fri, 4 Dec 2026 07:44:46 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/8] sched_ext: Add scx_bpf_sched_id() and
- scx_bpf_task_sched_id()
-Message-ID: <axJhXl4MIX8EGL8W@gpd4>
-References: <20261203045618.982539-1-changwoo@igalia.com>
- <20261203045618.982539-4-changwoo@igalia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203045618.982539-4-changwoo@igalia.com>
-X-ClientProxiedBy: MI1P293CA0029.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:3::15) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=ZRBXVlNY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=ite.com.tw; s=dkim;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=+KaJpqTxzm6t2zDyAgnkNk9jhKJ4w7JAim6fKj5WF1I=;
+  b=ZRBXVlNYuFnzuEX70M4qvmxaNHnRFeAavl1BV723OdPmFVPQi3VSv0EN
+   DF+WAkKpaWFU3PSyQJ02fs9zalgmORDAGhoy6BPYdIb/aQqjutywloPqN
+   J8O2s5SVp3aLqThnCVu55mmh8D9t2tuviFk7I0I/fqFU3iWyqY+QANjfu
+   baRQx8wT3zLDLlAAb0US8RqyfJqvonfIsAc10zJM65hvAjWtl69m15824
+   VLKpmEIJpsYP3IE2nhLkeURXJF8KpMZZwTJ5CvOq3/9FBqiEO+49oDqQK
+   NRf7HN166QfMwR1xT2Z/dgeIlOKlYHpaav02bjA/z9R3xC5iJoeoYkm7H
+   g==;
+X-CSE-ConnectionGUID: Vj5YgPS0SSaylPJ43H+EYA==
+X-CSE-MsgGUID: nFSNzlbyQiuQ4d6sXoey8Q==
+Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
+  by ironport.ite.com.tw with ESMTP; 04 Dec 2026 14:45:51 +0800
+Received: from jiraproxy.ite.com.tw (jira.internal.ite.com.tw [192.168.35.200])
+	by mse.ite.com.tw with ESMTP id 6B46ji0P092252;
+	Fri, 4 Dec 2026 14:45:44 +0800 (+08)
+	(envelope-from ite_pd@ite.com.tw)
+Received: from [127.0.1.1] (ITE01791W10.internal.ite.com.tw [192.168.37.107])
+	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 3629D2F06;
+	Fri,  4 Dec 2026 14:45:44 +0800 (CST)
+From: Amber Kao <ite_pd@ite.com.tw>
+Date: Fri, 04 Dec 2026 14:46:27 +0800
+Subject: [PATCH v4 3/4] dt-bindings: usb: ite,it8851: Add Amber Kao as
+ maintainer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,194 +69,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS7PR12MB5984:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6a2eafb1-d3e5-477f-9d74-08df51d21aa5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|5023799004|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021135927099003|261021121427099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	PbpRU5y+SI0M3FXR2neUdyYV04XELIHzOfspAcLzPyZEE1Z4T20tEezbI4bljzHPtjhxUE8GoUgmbmHHX0z/em3xjmQnnY7VYB6BW/MqafQrS8RbCf0RRzXsBqbiL8umK67JI0C2iAO/8DD+ed7CYo789JV7wxJ82auKXhaN9Ipg61Qjy4KHBwDMyvJBvIJcYyf2IXbsedbBogupsfG/Qe0+Wm6F1eVAUmeK3PDwbV+MLn/F+ZNhsttyYvIw39ONQqsQmPrjfmv4s0atuysxoZ2kV6tv+pxP+hMKk8mXSk7NXAx54HWETV1i8ZfxWs6di6QjQX+KCT5yuE/Q4eVx6H9LRK0mN7V6Fee2FWcLxERTXTnx67k1ymneUemIjnNxhAU4a5HAh9jt+Ogvq+FEZrXJP7wDCVRoujHikB367XKxP9qqtNHAhtD3a/az/lePqbPE02GIF84wTgrLagreqyDAaRO9TIFU4YbZkj5GwooYvIBZbZ6FQBNUbNxZFeK04pb5ut0nGplZAFetgjzkl7uhWiAy/srz+QQsQSK33kpZT6pmNPrdKrXp83UHc7fahKmm8yhT4TIjuDTMvvFPLDq3vWS34tiPY5vwknbZmSH+M3zYqVcXZt+++mH0l7ZM3YzfonXHDs5D4DGj5gRl4NWifRvuJp8pwKccua4mKzY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(5023799004)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021135927099003)(261021121427099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?BeQ64q3eIh06bJ8CvYF00wBa/P8khvaYlsb6llzvcDf/jBHkku+WQqdOkKMd?=
- =?us-ascii?Q?Bjr5rkIR8mDLuI2Ux+Fta69h+qqsg473KasTn/oeYhuaSYHLxAgkYRqbw2yH?=
- =?us-ascii?Q?eNNWdgEfdqlO99XqX9aSpTNBsO2EX/MIB8YUg+bTl9e9ni3L9nejJv/HBqR4?=
- =?us-ascii?Q?dgv/QXrsbZuRnPL3EnKrmi10gak+Fas/DxNoayRL4zHVjEWLaXONRdqsSRXX?=
- =?us-ascii?Q?KJ6BLh+xgRp8/7nM1fJEwaCwgKh1P5qVfso7l2jsltV3HWhLXLqGQCi1D8dY?=
- =?us-ascii?Q?iANtmtDp3+mOprRBdaVl6nY2Tbrqrecm0njkLVkex+GSpEjgWljuz6OLauY+?=
- =?us-ascii?Q?UfEnirDD2rndDGSOEU5YJ3xGn6NCP7JlEprFjFrF3sGN9/mYvwM//7bDHXxq?=
- =?us-ascii?Q?fg7w3SZ3OP7+SNDOKvTTlzNDVMj+c/lFWBO4UUV10X948ZLkLgOqAlHi8Byc?=
- =?us-ascii?Q?lAV/5m1wUgxvg2czBAVgbNpoXaF1m1fVhFUnb38E5FMBPoT3VfPcSuwJOl20?=
- =?us-ascii?Q?68m3GSyH+esJv1s1mnDhQPn+VJMoLAgGIo+Y8rA6EQdGnK5m338JodWVQnNG?=
- =?us-ascii?Q?o7lqOx9Ae8pcjRN973iHFkl+I2SsNfq0VLUEvbRvll+mnCCKrVPTCS6rHLej?=
- =?us-ascii?Q?F5yYXqB008DCXvmx24lc+soolW8ZH2JUkjZ2iIRrHDGYBPvUujvr2b3OtTn3?=
- =?us-ascii?Q?EPgahPOYvh+B4ZXJ8WET4DUkFVDSDrdHt8tJsOiVfQlQKmJ1vUSabd8YJLkA?=
- =?us-ascii?Q?r003VahPGShEaspe76djvM/Phc8nlY15/8cVEi6NzVhyhy77fa/XKh+fARIl?=
- =?us-ascii?Q?bN6bCEdc+cG0CKUJDFpFMMMmR4xw6xSC3rKmabhDIi3dWvnWo+UEa8IqzeFL?=
- =?us-ascii?Q?D+YVIRgei42V6gqrdLIsmBRJucbaiSDOdZzZ5/7I2BOtREWt/4R849zQ4mHO?=
- =?us-ascii?Q?RY6yJirk6ezo3JHWDGmf/2hMneBIxvBhGSs+yeyQjv7J/p0AUYwLUaO28br7?=
- =?us-ascii?Q?MqkkdWNBRKElqjkKUot3jqeAnl38KndYt3gLlSga6KWXxzbd7hEMRqIKbN3t?=
- =?us-ascii?Q?4EohcBk5BtfAx1Nfh+XRWQxSwZEpU4LTeuu2YvVxAFM3IfXwatMid6IXprwp?=
- =?us-ascii?Q?05aS+ECABgJR+ilmzeqNhg3FYkpgaEZW9ygxmbV8vyOiV/tuRLfVcukm7njr?=
- =?us-ascii?Q?Vxxo95xRALh3NYmBRwtqvoBg2I9yJafDtTBDJJHtvxLCSecmavJ+3Y5vtiUU?=
- =?us-ascii?Q?N07LPro01pOfpm81/w9SO7UhM4FZoRUKEKZY+GXMi7M5lHppP04aqlvHM5PZ?=
- =?us-ascii?Q?YsIUin3LCy+xbCv78Sw97556hiRmLzaqegQ6cAEwL8IabZeBbNcwQxPKVW29?=
- =?us-ascii?Q?+5XehDtPK4Ala69vwYBVoqOqzmQPlfCToB2YOVWdiyT3kJxBA4yTrBRl3rg1?=
- =?us-ascii?Q?eN5aLNuJdVukVHquTgZWyVDpSA0430FjmA0VdOU9uSXQorefLhTH6K4aQc5Z?=
- =?us-ascii?Q?6WQACHyeXy21q978Wr8goYoxMpPnP9Bil0cB6tt1d9mgCtDIv9krDA/PlS/y?=
- =?us-ascii?Q?L77dYtz2YG5mW3mchvwlOlmO6vcm3LVNH5VKxJmtkw+uGNTu208XLc9wvFfX?=
- =?us-ascii?Q?pMOWyTeU0Lg34ctF+tVCYvg1h3+UXcOs4g1zhb5MIU0LiGOyIjZQ5moBEdw9?=
- =?us-ascii?Q?pzvWldVq5DuUDQTL7MmB8xRv4ote89itgsd47fFXTcfhj/EMPu/wW9fdRtPi?=
- =?us-ascii?Q?MXpzsJxg8A=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6a2eafb1-d3e5-477f-9d74-08df51d21aa5
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 06:44:54.8221
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hZlhrGXd/pdcc8J4vFuL1f3hw0f/XoiSxUBUfXV1u+CPOM8/XDPFcOZDJRAcypJIXg2J2gmocRG0xof4Kaiocg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5984
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
+References: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
+In-Reply-To: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
+To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
+        Yaode Fang <Yaode.Fang@ite.com.tw>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Amber Kao <ite_pd@ite.com.tw>
+X-Mailer: b4 0.15.2
+X-MAIL:mse.ite.com.tw 6B46ji0P092252
 
-Hi Changwoo,
+Amber Kao maintains the ITE Type-C PD controller support together with
+Jeson Yang. Add her to the maintainers of the binding.
 
-On Thu, Dec 03, 2026 at 01:56:13PM +0900, Changwoo Min wrote:
-> A BPF scheduler can't tell which scheduler instance it is or which one
-> owns a task. With sub-schedulers, a task it reaches as a waker, from a
-> tracing program or by iteration may belong to another scheduler, and a
-> value that scheduler stored in the task means nothing to it.
-> 
-> Every scx_sched already has an id that starts at 1, increases
-> monotonically and is never reused. Add scx_bpf_sched_id(), the calling
-> scheduler's id, and scx_bpf_task_sched_id(), the id of the scheduler
-> that owns a task, both 0 for none. Any context may call them.
-> 
-> Signed-off-by: Changwoo Min <changwoo@igalia.com>
-> ---
->  kernel/sched/ext/ext.c                   | 35 ++++++++++++++++++++++++
->  tools/sched_ext/include/scx/compat.bpf.h | 22 +++++++++++++++
->  2 files changed, 57 insertions(+)
-> 
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index 7e5f58f1d844..2ebc67916757 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
-> @@ -11940,6 +11940,39 @@ __bpf_kfunc s32 scx_bpf_task_cpu(const struct task_struct *p)
->  	return task_cpu(p);
->  }
->  
-> +/**
-> + * scx_bpf_sched_id - Id of the calling scheduler
-> + * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
-> + *
-> + * Return the calling scheduler's instance id, 0 if there is none. Ids start at
-> + * 1, increase monotonically and are never reused.
-> + */
-> +__bpf_kfunc u64 scx_bpf_sched_id(const struct bpf_prog_aux *aux)
-> +{
-> +	struct scx_sched *sch;
-> +
-> +	guard(rcu)();
-> +	sch = scx_prog_sched(aux);
-> +	return sch ? sch->id : 0;
-> +}
-> +
-> +/**
-> + * scx_bpf_task_sched_id - Id of the scheduler that owns a task
-> + * @p: task of interest
-> + *
-> + * Return the instance id of the scheduler @p is on, see scx_bpf_sched_id(), 0
-> + * if @p is not on any. Without the rq lock of @p, @p may move to another
-> + * scheduler right after.
-> + */
-> +__bpf_kfunc u64 scx_bpf_task_sched_id(struct task_struct *p)
-> +{
-> +	struct scx_sched *sch;
-> +
-> +	guard(rcu)();
-> +	sch = scx_task_sched_rcu(p);
-> +	return sch ? sch->id : 0;
-> +}
+Signed-off-by: Amber Kao <ite_pd@ite.com.tw>
+---
+ Documentation/devicetree/bindings/usb/ite,it8851.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Instead of introducing this as a kfunc, can we provide a compat.bpf.h
-helper like this?
+diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+index 91e9e1824b07..370d6f7dced3 100644
+--- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
++++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+@@ -8,6 +8,7 @@ title: ITE USB Type-C Power Delivery Controllers
+ 
+ maintainers:
+   - Jeson Yang <jeson.yang@ite.com.tw>
++  - Amber Kao <ite_pd@ite.com.tw>
+ 
+ description: |
+   ITE IT885x and IT527x I2C-based USB Type-C Power Delivery controllers.
 
-struct scx_sched___id {
-	u64 id;
-} __attribute__((preserve_access_index));
+-- 
+2.53.0
 
-struct sched_ext_entity___sched {
-	struct scx_sched___id *sched;
-} __attribute__((preserve_access_index));
-
-static __always_inline u64 scx_task_sched_id(struct task_struct *p)
-{
-	struct sched_ext_entity___sched *scx = (void *)&p->scx;
-	struct scx_sched___id *sch;
-
-	if (!bpf_core_field_exists(scx->sched) ||
-	    !bpf_core_field_exists(struct scx_sched___id, id))
-		return 0;
-
-	sch = READ_ONCE(scx->sched);
-	return sch ? READ_ONCE(sch->id) : 0;
-}
-
-Thanks,
--Andrea
-
-> +
->  /**
->   * scx_bpf_task_cid - cid a task is currently associated with
->   * @p: task of interest
-> @@ -12262,6 +12295,8 @@ BTF_ID_FLAGS(func, scx_bpf_get_online_cpumask, KF_ACQUIRE)
->  BTF_ID_FLAGS(func, scx_bpf_put_cpumask, KF_RELEASE)
->  BTF_ID_FLAGS(func, scx_bpf_task_running, KF_RCU)
->  BTF_ID_FLAGS(func, scx_bpf_task_cpu, KF_RCU)
-> +BTF_ID_FLAGS(func, scx_bpf_sched_id, KF_IMPLICIT_ARGS)
-> +BTF_ID_FLAGS(func, scx_bpf_task_sched_id, KF_RCU)
->  BTF_ID_FLAGS(func, scx_bpf_task_cid, KF_RCU)
->  BTF_ID_FLAGS(func, scx_bpf_locked_rq, KF_IMPLICIT_ARGS | KF_RET_NULL)
->  BTF_ID_FLAGS(func, scx_bpf_cpu_curr, KF_IMPLICIT_ARGS | KF_RET_NULL | KF_RCU_PROTECTED)
-> diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
-> index 3520a749f8ce..41882c6497ac 100644
-> --- a/tools/sched_ext/include/scx/compat.bpf.h
-> +++ b/tools/sched_ext/include/scx/compat.bpf.h
-> @@ -487,6 +487,28 @@ static inline void scx_bpf_task_set_lazy_resched(struct task_struct *p, bool laz
->  		scx_bpf_task_set_lazy_resched___new(p, lazy);
->  }
->  
-> +/*
-> + * v7.x: Add scx_bpf_sched_id() and scx_bpf_task_sched_id(). Ids start at 1,
-> + * increase monotonically and are never reused. 0 means no scheduler, including
-> + * on kernels without the kfuncs.
-> + */
-> +u64 scx_bpf_sched_id___new(void) __ksym __weak;
-> +u64 scx_bpf_task_sched_id___new(struct task_struct *p) __ksym __weak;
-> +
-> +static inline u64 scx_bpf_sched_id(void)
-> +{
-> +	if (bpf_ksym_exists(scx_bpf_sched_id___new))
-> +		return scx_bpf_sched_id___new();
-> +	return 0;
-> +}
-> +
-> +static inline u64 scx_bpf_task_sched_id(struct task_struct *p)
-> +{
-> +	if (bpf_ksym_exists(scx_bpf_task_sched_id___new))
-> +		return scx_bpf_task_sched_id___new(p);
-> +	return 0;
-> +}
-> +
->  /*
->   * v7.1: New scx_bpf_dsq_reenq() that allows re-enqueues on more DSQs. This
->   * will eventually deprecate scx_bpf_reenqueue_local().
-> -- 
-> 2.56.1
-> 
