@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427419;
-	b=PkCnuSb9d15HqaDd5yjIyCXbSyP2hbZhTYTXVjQeHEXgglJqXbdhOqsvueie7jNOowtR
-	 t4Tu7QJSaPWBLU4w9L5PWb85TPRKK/tu3Eo8H3iKf74osrvUQbZxsR5LhSPNkLdHyPwU/
-	 Ry9y//fmORUXvzBRA1E9ai8rvxiKXXKBe0g3O9vboUOHym9PV6w0r0jR0/XuLr4ngJm93
-	 YXxAEJj47KkTz5Zry4YFfm+Mbn7yI0oUrtQUwFG/ci0RAjC6GO8ZV9/MpH75jECQQP+cA
-	 Tizwy7E8CrwUwweM4ZnPCbntU+XOp6eK09+FZSY3vNgsqSEIocNET2gPYq1X6rjiIcA==
+	t=1796427429;
+	b=DHIg2nrEQDimxyS8TaRWTD/W0htlXsb+bkxHc565i8HE2WmWWqGQRGJsA2lH/erDK5JV
+	 xD7PbCKNVy6aqoLC7+EfEcmdzJi1mlmc6nKS5krwidqfGc/4luyuxbE9yA039V+8xHvrL
+	 f9wza48MEP5ZMOi2DAiebQ8h2xdzu+XmscgNOVIXxrhsYJ1Pr33b17TxNY+WJzlkcdEXY
+	 JTnPjHQFergaprbto5BxZivMXlKocOo0D6IHJyovECdFVpoEdxDBrBs0u4LhgYb4rlLuz
+	 G6eHel2t8v3ALKWWpWj651QmNwT0WgA4fc6bFtbsOPSEX30a0KzSHE3Gzctyza3VvAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427419;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427429;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NI8k/VLMh774nFVQTpKX+uBu0EWoxoio1uCD+XuCmvI=;
-	b=nqhKo7PqlPy0ofRG+crmYoLyqBef9HFeu7ld/8+QvVQJaLQgsjc7xBTmmUZgr5O895Fa
-	 hepA+x5526EX7yDiNyrIA0VGjuzD6LAAcGQqeRZ+lm70rmOE2ZxjljOJ2cqYf/oUx683P
-	 BM20dPZvPGyaga54ua5AvNilevptJlL3FfFhWZoQvZpzXc0TZLph4SfxwB2lHjYtwkjRp
-	 w88cpFIIqe/v/l8onV/Sp6VwdPJwx/b6aZ0RZOjfHIcFrsTMZwWwvLQ6t7b0mb0CS3UQ3
-	 0usfyPMpEbmxQIvslqg5N6+MnEw+t0tXvLozn+h3xvxa/56PuhxVE/tSJWaYXGoI7pw==
+	bh=psxHI+X297goWVV7B8k4HFBim9jflacXC+12mFjEu3o=;
+	b=hvR/lGCZqILUjRHDV5zFfi38dZ5PuqfjU+a2IV5Tkhbxh2+5zRVOxxoHAdO2WcIJs5OD
+	 sk/rJRKp6dCFVAS0wI1KqDNpk5zV3PRojqo7Xuws21Z0eUKtY+9Yp8ktSrUNVYMe4/JxG
+	 5M22JEYJORUUBmd3MT5yDuViYJoXA3UftkANeQUjB9GhIbCnEP9LmU2gRrVqb+KpCZK8g
+	 6sCp5tLyftaM4mDMXiL666k1ryllgB9DRkJ+o/D1j9ELIRI4ToRYKpIrwcgr8T1MgL90A
+	 S0FHgUBqvA6uZKF9zFNSKgtUTXlbq2m0oIB6UFxppF0SNC6mmwzZ5juvcemuOc9m0dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klCnP5Bv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajymwVoo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B19606A696;
-	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B90606C7A4;
+	Fri,  4 Dec 2026 23:37:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klCnP5Bv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF111F00936;
-	Fri,  4 Dec 2026 23:36:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajymwVoo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0BCF1F0093B;
+	Fri,  4 Dec 2026 23:37:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427419;
-	bh=NI8k/VLMh774nFVQTpKX+uBu0EWoxoio1uCD+XuCmvI=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=klCnP5Bv6k6EtzhQOa/QogMn6tYItOogqhdc4yfSkBe3q6IHZa0AS4scUwM0uKwJa
-	 UJ+j0nA2tIGIQ5PRCj+rnoJPjXp01ZWOLyN2sOB5AOA8uFBlNPeNIn5u0oHCuzs75J
-	 jai/hiwnmX3N+ODXZJqQMN2N197IGhI2m/vtZoHr6UYbsj6pYS9SXkGOVX9ewQojJh
-	 eUdJqIot5tLJq35itdJRFdC+H0wkNY8beLva4f2rDeUrLnUI8vaUqujggzMwcvvvd+
-	 BZbkeuQd9mI2Lyxv4T6mYbvEyJme6uhJK0C4tflPLTFx7kqG3mIlKFiT32cUlRoQZw
-	 zyGcQI3rDSpgw==
+	s=k20260515; t=1796427428;
+	bh=psxHI+X297goWVV7B8k4HFBim9jflacXC+12mFjEu3o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ajymwVooUCVlqwidBhkpwF4QUqcmfQMK8u1i4M2nge+jAc4PjOrJJ19K8J5dO2QDX
+	 YILV/wR9ae1wSR5amUr2Oc+Ab8L0TeXtfqZPmLMGIV6pM3YZ3zspx8IAxeS9K/NR24
+	 iHFIDvKO3au6DIc7orAwYVQ8/CCkneVOgbTzhNUKNzdLLl65WJ8FBt5YmLdgJtNSEj
+	 PVnJJfye/602juonjJjaoIWgia4xGmRzg+r/ARHlPKOP5GaJktMf6aJcAPirMGN4if
+	 aJABJ2xyWYYioGeHBw51jy9eYNu6xSqDaottTZOOHNBvjp6CUqJCYaQ60+P5xkqBiy
+	 WiRv1Hc2lkqpA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	cros-qcom-dts-watchers@chromium.org,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH 1/2] arm64: dts: qcom: Remove undocumented, unapproved aliases
-Date: Fri,  4 Dec 2026 17:36:18 -0600
-Message-ID: <179642739282.1649732.4307655114576975160.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] firmware: qcom: Build the TrustZone memory allocator into qcom-scm
+Date: Fri,  4 Dec 2026 17:36:26 -0600
+Message-ID: <179642739314.1649732.12334091404457916071.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117133825.245191-3-krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261117133825.245191-3-krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261124135913.3358988-1-sashal@kernel.org>
+References: <20261124135913.3358988-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,23 +71,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 17 Nov 2026 14:38:26 +0100, Krzysztof Kozlowski wrote:
-> The usid, sdhc, display and ufshc aliases were never approved by
-> Devicetree maintainers, because they were never documented as actual
-> ABI.  There is no in-kernel user of these, although there might be
-> U-Boot.  External DTS users cannot rely on undocumented ABI, thus these
-> are pretty safe to drop.
+On Tue, 24 Nov 2026 08:59:13 -0500, Sasha Levin wrote:
+> With QCOM_TZMEM_MODE_SHMBRIDGE=y, qcom_tzmem.ko calls
+> qcom_scm_shm_bridge_enable(), qcom_scm_shm_bridge_create() and
+> qcom_scm_shm_bridge_delete() in qcom-scm.ko, and qcom-scm.ko calls
+> qcom_tzmem_alloc() and friends. With QCOM_SCM=m the two modules depend
+> on each other, neither can be loaded first, and modules_install fails:
 > 
-> No new custom aliases are allowed for years now.
+>   depmod: ERROR: Cycle detected: qcom_scm -> qcom_tzmem -> qcom_scm
+>   depmod: ERROR: Found 2 modules in dependency cycles!
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: Remove undocumented, unapproved aliases
-      commit: d6a0b5abfe2a71d04034eafdb08c6b506c9b22d1
-[2/2] arm64: dts: qcom: Remove deprecated hsuart aliases
-      commit: 224f767dc91ba98901eb010121fa2a4569a7a104
+[1/1] firmware: qcom: Build the TrustZone memory allocator into qcom-scm
+      commit: a9f15b53ef8543c0b7021287a05666c2f0b1cb40
 
 Best regards,
 -- 
