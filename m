@@ -1,94 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410177;
-	b=Aq1rKp7hq9+7uZYdboZJI+s2em5lSqGsEDGgexFewb/fJ8n5OPJZIeYLnEf0VR57SCC2
-	 iGUGsmC/hCfXKLQjkKGIQiMJ3+AZSeEC/djuCDYfFpngi7xUfZIcW5bd6RV936oE/s4S+
-	 JUv2I5MON+kaI4ifyJT1XZK958T7zglPNdjwqkfEOZwai/qK3Zkef3VAvCaAg1bRoPWXL
-	 zPTY4iI+37bkYnHXWaG2yEdKn1GGIgfYeSZCt1E8WGg5tSmeMo5Z+yWDcfuphbfjc7M1o
-	 PxDDdzFAo0CMTaDBrB8OaDXXU2RUywxxnIlJroIilU9ROz1OuvG+mcYxsOY5nzTSNFA==
+	t=1796410179;
+	b=qH5lXYOcHrv9LhcZ/bg3zq2cztWtp969kjHrp8OnRFbhhPuWBRt3RzvyXKIAuxXsoi5f
+	 iiBBGukDjSFbrFiy0vItytvL1Xll2QnteOiTWkKACT8NsCzHmg7Swuw4Eb2vVSQmA6OUE
+	 tQ5KKZm5yqlv6xW1EvH/G/X2EVjUvGwL9QbEMmAeJYa2XGoRqX4QhDe14CFRhwczoVvhP
+	 ovdc5YW/1xMq20eVNC4087dYa0x9MDCB7Rou9sL5JEpoDcABNepo20Ql8VaWUSfOMv/vm
+	 swyMXJ4XMhLtGrdhIgC660PM3IZQrT69E8PNMsIBVXNrtEELcHAxqc2tV2EJ4jelLmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-	b=TZsjB8Nnb8Dd6yS0hXEzIfVrPtmfMF5y9hqEib5HC7XpwWqXvb901cPCL9sdRe0KumcI
-	 ojsaPSDIY+FZqZutMBhvqrzXExzlyYn4gKWTZ0kjEhnvMTy9sEPxpr+ze1FrzYYoS7Hyd
-	 R3zMhFZ/4TPAMOtqBXvQObM26m0A3NaHB4sK8Urr+Vi8rei2B/g1VBu8WBCpMBNfEPbkJ
-	 leNE1AtvpnlYwbhGLRY+KE7SbD38UM7hpw1edxJcIbbq3fWIluhuVgaTVgAraZacx9RHx
-	 rOC+I8a/dGeOuXLulSQWX2iE0hyc73MkDggy9odDhX2it+/Nsm9RC1z8eH1PeI43B3Q==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2TQ3A7gZGE+suKYfWWJlYdI1kzthJEDm9zaWk7h8ytk=;
+	b=MCA12MvCXV3uZMHHsVz/J89Owg2FEMsWj8Sk6K4joBzur4dKFDJjaQRrRm4257gAzZfN
+	 kOFtSQTh7iAJZ4kM0LR8YKRo0Oy4DG4H5o18ADficzP1StByXB9IRBcN2O00jnzUKyf1g
+	 T6z+iEVDC6QaaJ3NjeK37i2NAauWCzyOzlF74dl7kgnx/BW4vX/vi75sG2LMyVFZFp10O
+	 PXTFj+qLfx8U9Ww4GioUY/NxWdbaZLtdP1ChUHR2j7/B4DoQSeE8WF7WdmobLkjsmyWz7
+	 VeTL0k8FqO4cNHarl9Szx3dxSjGpqBJ8UiPUpoce7WyRgcwtKfQkUTkEULzT2DNX66g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTOLFsg+;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b="TIkuG//Y";
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311BD606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311BD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93022606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93022606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTOLFsg+
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so1521506c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:49:36 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=TIkuG//Y
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c52640e8b95so147877266b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:49:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410175; x=1797014975; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-        b=dTOLFsg+z1BvdhZ82ShGn4rmTNhzUSAgXrxXeSCCdn/R0z1mWxD6VJkz73aAjUfxAE
-         KjY9ws0aZaRp4rma/o6G/MTufXqHPxBs8KnJ08OXjAiaWaCIa6nthJx5WSC/mt2kdXL2
-         KlGcEwxL+KU2QUMUpOllt9SZv3OZ3LRlX0SlvyISsnNDuphE9YcTpEPka8ZUsUhGbDrA
-         Qavq2KdEa2p89z4YbfldpJeAkkvOkOEYLdsxgd0FshuRfvadjDFlACXHKVUARuy6x3pX
-         mfwsmoYTPNX1KG/m6anBM+Sl5VAC7RzPaLOUaH3BwIIZS32oU5JvxYn7x24QT2M6rD1e
-         4nBQ==
+        d=linux-foundation.org; s=google; t=1796410177; x=1797014977; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2TQ3A7gZGE+suKYfWWJlYdI1kzthJEDm9zaWk7h8ytk=;
+        b=TIkuG//YG+2FUGsWvdgDmHxsCf2ecWmWKpDZd1lbpcrb4JwyuMoDNSGfUjDSPbev0E
+         jX1MQH64lXpxC9U7MLTZK80Uf/8cjPQ0WtY3BCBOqhCW8ANBZ5tatg9YuMl5yOQbjTmd
+         o8DIB1wx83MbdDPTz7zZRnWjTmknSU6CSdY9s=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410175; x=1797014975;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-        b=v0899M5c7NFEkuZpnOqNdU4M7O8X2opn+pZ35WlGUQnnx01UwgwIQq1NHTjaOdS9IC
-         ECcQalbIUIoWxOSRl2voTLSQX5wAhEko3eCebUICVKJbIsqrHS+NKX3yJgXz/3YYmks1
-         d6sKRK2v5j+JHFsHKYQMQzwKFFyyslzRx/vBFdTNZY7O+23Bm1TEx6VwiCO+EZRqrsXW
-         6ealDZCAI6pnwrnyAxy64g7DJEuw0bE/nJVU6Ek4kAMEYMxz1bYgk5EhjaA/T9rQTnPD
-         AP9WveG/rLfEJlIgqtuzNFtuaug0aC0C4Uxc4MH8hlQ6ouzZSCSFL2sbyS38EXXXGZDR
-         Glfg==
-X-Forwarded-Encrypted: i=1; AL+hErHpWqpUC9eQxNuA306AvqJ15xKWiJatMxCC8d9SgadWKs4gwA5r4zlL5hZ6KK/smmB0cydQ+elxxVYBeZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pduhGrqrXH3OTvQ2+P0JZRNisUqOJfIyfPBmb99P8XcWitfLQ
-	MbpDc64eFi7bqdMYuZCH/R6JBzKL6KBkJXzBMLkN8AAI3NX9ifU/7eto
-X-Gm-Gg: AZFdTZdAE55sU4dNLv9yVG+IItiEsJAnqk7NeMUBbcML4LvurHIeoAwtYNm4ktJz3qi
-	VTiEX8Wne2Bmq+qvzf9xCcL2jFYqm1t+M7CvvMpOtzZSB+x5x0lv3bpyGHc7giLKsqIx+jwozuR
-	rMTf7FNLOBbPEcLyNEPpcdfoRhgm6R5dEJEy1Oh0ZCYD4/3y2RVo6Q+uYstQ9NcLPRewX6Z88ZU
-	fmrpN0WGeiy+Bwyxmv8Yvi+6yzxpV37qoa5xHmuH1skIxI+yKqB81rK9xdtP67Nt943ohPIkDxu
-	HHsAIa6vjDaxMbssWUivmjNy/2ceheGhVZRl3wUUZ1vWAz0jNzMTrXKVlsTQpBACvU2WkQ8KjSf
-	/VY6+4cDNyBl4Pl4vzW8I6s1hieQYR6VLe0XPxrVMzh9T66l16rbS5iwaMh0LCpcVQV9QBO2CGE
-	AqmQ+fo/vz6B6xLubelk+oBh5uo9GOY1Ag5W8jUa/kgPECkLp+tD0gWgUgNSwkqqEYV+9WJ9J3+
-	KoEiBaiH5ec7UX1VVscrI1Os/lbjsE0+3De1YOmYmBzcb74DdQZX27In9uD5tTdhJkInovqfIKc
-	zf1wYE9Epyutk/TMoinawLwbBSwmCVz5CQiMi5TmUgi+JD6MmDInbwT6vI2EqDkfk6Spb4B5/57
-	rp2/8IYFWsIGl
-X-Received: by 2002:a05:701b:428e:20b0:1b3:755a:ec49 with SMTP id a92af1059eb24-1b5d71240ecmr2403103c88.40.1796410175317;
-        Fri, 04 Dec 2026 10:49:35 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm9217019c88.9.2026.12.04.10.49.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:49:35 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: bttv: Let the V4L2 core serialize the ioctls with btv->lock
-Date: Fri,  4 Dec 2026 10:49:28 -0800
-Message-Id: <20261204184928.1686871-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        d=1e100.net; s=20260707; t=1796410177; x=1797014977;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2TQ3A7gZGE+suKYfWWJlYdI1kzthJEDm9zaWk7h8ytk=;
+        b=c5PNbFc+nwwDgRl67MaiScR84Q6m2/5f4+nclCs0mtY4fnUdIUFi94oZoC10QUhHVL
+         rQDvA5jaZyj9YzojMvVCdD+drgoXX5dkXknpV8nsROxl8ojlVzBB6jB3FfjQvEYNjj2y
+         5WGgUIXHC9zUnYlu7HfuMFWz5VDVLKTtT4upaAya6fwdYAJSPsCknzqXtr0jfOFLgdhP
+         HdwUCE6imxwHj7xAImA7pZ1QLvcidYQDBlS5ZdaRA2IHJmBbWgx4/2SKLvuKG8z65khl
+         q95ad45091GPEWuK/00idcHql54hiDP7AvCYueT0FTc+VdqNCFxSH50WSDLVh2bX5L/n
+         +LEw==
+X-Forwarded-Encrypted: i=1; AL+hErEINVbAR5KQcZMTNihGAmbuP+c9wNZtlwQ6r4vzDG1nvCrtnVEJFDhaT2lEUUYX/oXOLwvSObfBm8FUQag=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sW6Fto8pmc4QuVUuXjflvJpN/GxZ02g/JXZ5qBurhons2wUHb
+	rMRU79BfULpucx/2MGYSP1sBnY3zCfnoRk254up/3EfxFaO/eiG3NqSx8SD4JfhZFoYc1n7HTA+
+	fF7OOUb8=
+X-Gm-Gg: AZFdTZeX9+rK/qI09F+P4G5yIorLHiwyD8ww4Ue1cVbSkshh3cq1spZ1NWRRg800/8J
+	RhfnspMHdnLUtTqYbWkyO3m6EjSg3MnkwRFC6OV3fwAuU7KGKWWjkqP3oJayFH/LUo87unYKFiQ
+	Uu/nsX4uMoa0cp8+Bkl7/GBgE7r3mtlCWSlHO0rpPxX2lbwXALgUlCs2mJa+y0zVQzIemRhqNRW
+	VzOZtn2WlxCcBk7pkEbY7i7Ob/6T1o9jeF7CPbTUEw0e9+8keuIFWMy1C3EddUzc5VRXRiN2SFD
+	8w+gX5Z+ujM7t05b6R+rX9UFpDou9q2syuIDZmXS1crvwrMr6xN/GuobpjMoObeG6MwxozIjH9X
+	T7HGhc3SeapwwboYUmRlfbtVVbcWEsMK+JocvRwemP3ArX/PvKhj9Ep1BNww3PiTevZq26G03Fv
+	1D+NpvG0tYinhJIYarQgDbyiVWsl7uP27bR5+7FtSclZerQx10p4T+B1ufrHyVAanGsv8PBBICQ
+	IA1l7r9hVuplZVR68nI/fKf8ZGijPLlt7Dc/cCn4z0Cxw49/x3Sw7lCRdDifRgqwWewEfglOUcE
+	snLRS1nVob2hN/E1MbtaXCvEEQ7Y1DyRWzbt7pC2PZ72kFtSNNvhVI9j1bKMhMFjEjycCRtB4iL
+	cMw==
+X-Received: by 2002:a17:906:c14f:b0:c52:74a5:f1c8 with SMTP id a640c23a62f3a-c5274a5f771mr111756666b.40.1796410177004;
+        Fri, 04 Dec 2026 10:49:37 -0800 (PST)
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com. [209.85.208.54])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64a0d6sm153980266b.74.2026.12.04.10.49.36
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 10:49:36 -0800 (PST)
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so1631942a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:49:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF7L9QeFfgbRQgMEK4RksssVudsqLG+oxZUBY4nsMQI4TFs3bd0Ph/ZijBcqbRn92XwPIl0is8dgoTADi0=@vger.kernel.org
+X-Received: by 2002:a05:6402:1d4d:b0:6bb:7b26:d01a with SMTP id
+ 4fb4d7f45d1cf-6bcc0c58c2emr1838002a12.11.1796410176063; Fri, 04 Dec 2026
+ 10:49:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,103 +95,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203192223.1259240-1-mic@digikod.net> <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
+ <20261204.phoo5Ehaicoh@digikod.net>
+In-Reply-To: <20261204.phoo5Ehaicoh@digikod.net>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Fri, 4 Dec 2026 10:49:19 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wg2jo+Wvs407PPHTF_RuLh8_z8JhShT-fk33qDmCJ3GWQ@mail.gmail.com>
+X-Gm-Features: Aa3M54quV5mo_XOv2vIFDpkf5BuAVm8PvW2JNmjo7sMNsEdzkStfg8FwERV9KSs
+Message-ID: <CAHk-=wg2jo+Wvs407PPHTF_RuLh8_z8JhShT-fk33qDmCJ3GWQ@mail.gmail.com>
+Subject: Re: [GIT PULL] Landlock fixes for v7.4-rc6
+To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
+Cc: Christian Brauner <brauner@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-set_tvnorm() and set_input() must be called with btv->lock held, as
-their comments say, but bttv_s_std() and bttv_s_input() call them
-without it. Commit 587f0d5d6d44 ("[media] bttv: fix mutex use before
-init (BZ#24602)") removed the driver's own locking from the ioctl
-handlers, saying that the V4L2 core would serialize all ioctls from then
-on, but it never set video_device->lock. Only the buffer queue uses
-btv->lock (as q->lock since the vb2 conversion), so the core takes no
-lock for VIDIOC_S_STD, VIDIOC_S_INPUT and the other ioctls that do not
-touch the queue.
+On Fri, 4 Dec 2026 at 03:20, Micka=C3=ABl Sala=C3=BCn <mic@digikod.net> wro=
+te:
+>
+> Landlock needs to serialize TSYNC callers in each thread group without
+> holding exec_update_lock across an unbounded wait [1].
 
-Two such calls can therefore run at the same time and leave
-btv->tvnorm, btv->input, the cropping state, the timing registers and
-the subdevice routing out of sync, for example with the chip programmed
-for one standard while the driver reports another.
+Oh, I agree that exec_update_lock is a horrible lock to hold.
 
-Set vfd->lock to btv->lock for the video, vbi and radio devices, so the
-V4L2 core serializes all ioctls as intended. bttv_try_fmt_vbi_cap() and
-bttv_s_fmt_vbi_cap() took btv->lock themselves; drop that, since the
-core now holds it when they run.
+What I do *not* agree with is adding random LANDLOCK bits into the
+core signal handler flags, naming them for some incomprehensible
+landlock-only reason ("TSYNC"? WTF?) and updating them inside the
+landlock code.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+That's a disaster in so many ways, and I will *not* be taking code like tha=
+t.
 
-Fixes: 587f0d5d6d44 ("[media] bttv: fix mutex use before init (BZ#24602)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+Your other patch at least looks like it has an explanation for it, and
+uses names that make more sense. But I still feel like it should
+actually be shown to be a generic thing. I don't see that approach
+working for other users as-is, since there is no way to wait for it.
+You rely on system call restart and if I read it right it seems to
+busy-loop in user space.
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested; I do not have this hardware, and I
-    have not observed the race myself.
+Which is not acceptable *either* - now you're potentially just having
+livelocks with user space in any realtime scheduling situation.
 
- drivers/media/pci/bt8xx/bttv-driver.c | 1 +
- drivers/media/pci/bt8xx/bttv-vbi.c    | 8 --------
- 2 files changed, 1 insertion(+), 8 deletions(-)
+So I still think this whole approach is entirely broken.
 
-diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
-index 8b9ca59f9434..a9d5487cd5f7 100644
---- a/drivers/media/pci/bt8xx/bttv-driver.c
-+++ b/drivers/media/pci/bt8xx/bttv-driver.c
-@@ -3078,6 +3078,7 @@ static int vdev_init(struct bttv *btv, struct video_device *vfd,
- 	struct vb2_queue *q;
- 	*vfd = *template;
- 	vfd->v4l2_dev = &btv->c.v4l2_dev;
-+	vfd->lock = &btv->lock;
- 	vfd->release = video_device_release_empty;
- 	video_set_drvdata(vfd, btv);
- 	snprintf(vfd->name, sizeof(vfd->name), "BT%d%s %s (%s)",
-diff --git a/drivers/media/pci/bt8xx/bttv-vbi.c b/drivers/media/pci/bt8xx/bttv-vbi.c
-index 0ca88a2400ee..c2ceda4a15a9 100644
---- a/drivers/media/pci/bt8xx/bttv-vbi.c
-+++ b/drivers/media/pci/bt8xx/bttv-vbi.c
-@@ -247,13 +247,9 @@ int bttv_try_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	const struct bttv_tvnorm *tvnorm;
- 	__s32 crop_start;
- 
--	mutex_lock(&btv->lock);
--
- 	tvnorm = &bttv_tvnorms[btv->tvnorm];
- 	crop_start = btv->crop_start;
- 
--	mutex_unlock(&btv->lock);
--
- 	return try_fmt(&frt->fmt.vbi, tvnorm, crop_start);
- }
- 
-@@ -265,8 +261,6 @@ int bttv_s_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	__s32 start1, end;
- 	int rc;
- 
--	mutex_lock(&btv->lock);
--
- 	rc = -EBUSY;
- 	if (btv->resources & RESOURCE_VBI)
- 		goto fail;
-@@ -295,8 +289,6 @@ int bttv_s_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	rc = 0;
- 
-  fail:
--	mutex_unlock(&btv->lock);
--
- 	return rc;
- }
- 
--- 
-2.25.1
+I *do* agree that using exec_update_lock is *also* entirely broken,
+but two brokens do not make a whole.
 
+                    Linus
