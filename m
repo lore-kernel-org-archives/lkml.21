@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392442;
-	b=IybIUtS8XShirJQKCLnp7kYPQ14n3RHcWUZ4dNhHOyqjEUVeNCW7yJh1HYAmHpkjrkr+
-	 VrR8SgJzWs3ekX4gS84NhfuCPB5i8gojus8ABpjmuo9LEtGDjesvEwRSUhAJLSm6sYe+u
-	 gEc+UCuIe7VE5tl7NDhFjsuIoX7Z4PYZ01glncJlroms0FKzoQTbFUEZRTIuDIim2gIwj
-	 0amlo5jG0vYSt+RTUZ6EXRREqXh+gsEHm0QuHARx/sm93wd3Tyt6xbNRFRupqvrFZINK8
-	 k3OnAsXSlXxIx2WhGuIysapA3asOVQkYlEppBfm2zbCYWxSvxhVuhtN5Pxje9iwPFgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
-	b=aAjIoc4iZUebELnn6NLbYDeS/WK9Zap5rGx1QCDNueFXyH4I73meMNye/7LanGsQA27w
-	 j9iJ9VY/FvxRTExKHFA7TRm/Q60y92ZEsHDy9x0H6DNSCr2tfU2kw5vEwWRskmwS1TGr5
-	 P5x4brqzA+oqEqzm6Hx01J2FaL32oFH64Wh2sL1Q/tnqRAF4LlMQMKAKkHVwmNhRaokkA
-	 LP/i24PkwLJHZ4rBk7fUo0psXn5IY/AXfX6jw8Hbvvb/uv50v6mQrXvYgxxBdSBojyk9A
-	 k3NROdGYEAzro6fdfdQiQWu+Zo7XdsBzl8cATDo6NjqrobhlmQftYre8ukmJJLOZP3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BiHZV75A;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796392449;
+	b=kzULz8IrgNTXZSQ6iuLagJRP4xCjZTKSbPzdlT3B0lzugxJDfectDqpRpTXrAVh4pwGe
+	 JJaZW4XVWcMcagXYQ71KERefLjd+AtNkH5hnQRib/XG6q2CYxj6fzEzMWYm4NbJEqpUc4
+	 LYc4MFOdrPZbQwT+mVLNt/MnmjMRe/XwiWiSrfWIcT2BguUq3QaZR+2Dao7MLbkB06gCq
+	 /CBwKnhUqmk6jsvVfq1S/ZuxgOSOBnz4WB4SiU2u/xg9pGZedqsS8QOIOPgjaD13psJY2
+	 k7k84QuB1ABfCKDT9953svUlpF9Ek9GWeuHdWYw7hwMwxVmiUGX27x/B0rS52dOgiiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392449;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gvEzrS7a1T8M3+UYmzWdaJXdjqPvh/rvy7QGDv68dbs=;
+	b=bot7nMsbVH7+4SHgODMBheMpgsAoOJsc1k2JIY62mzL0iQghJLZvvqhAQrXN5GM0Lt7l
+	 r6N4d5xBzZ2/VdOBg9F6zTSFHXB5ws9bsLQ8ZybrvmOZbkmN25zyrEVRl11Sbx3bgIjE6
+	 7yhErTOObxqV9V3i4YwicaX8LNm/hE2BONDrZEVQsq1xOGZZ7Lg4GaYgIY3oz0O/zCGKm
+	 H8DvzXDt2hMaIT229IlwSdA1kSsDtajvaklmdzbUPN6riUE7oqJ4q5KaRX/hL2nWQ15Gs
+	 mzK2OHhmclWeEaqOlMR8F0ZywLQUzNx+GSuqIcRX9onHar78CczZvRnupIXThtZq5kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.117
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (unknown [139.219.146.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4269606A680
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4269606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BiHZV75A
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb67b3a18aso491035e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:54:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796392440; x=1796997240; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
-        b=BiHZV75AHu5lVa/mzLhtJcNvDkBsBtfAZgusdchD2bLZH/hZbImsNI1yGdZ1CPMQZe
-         FnO1PQXNhMKbVPqgj7Wf2C9guSnCqlCARYVPki/NXR4wsM4zNcTiu8SJassFrbjGrsNV
-         TcnKONMVzdXsjf2Ua9+WJQfe6+lZbIcCbajVsG8M5jToKCzVhYlgQeTiHMI9QyLfmtGw
-         emNrJhOhvf0Wvj4Gz22MBA5fn+UxR0lB/Y+kib8WnvTri/FWo3KzEftqlzJbZlSVtM6P
-         6OvgbR4HFmbqJBafCgFaB/uRxYlbsCN0cj4Gx5QBIuS047jjUTDguN7ztnLAGOrcYd0h
-         rI5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392440; x=1796997240;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
-        b=nSADxS4jfQMI3y6Syif/hIVx8czqldooylj7XRb2enAf2czkNgrVejBylJw1jGGv38
-         cpcC9L1GUeuhlB0bZf0ffC7SD9elDxbXaB7HyGroEI4IXDeQ6Hq88i7b9ZgN+xjwEQYL
-         D/BWBDPZOUTQKN0onM7pwOSehKYOUYb7weQDIlcSQUEMIsLL+IHvHk0hSIH3Hs0jg0Oj
-         udc2cdygQaedh99HCgKNh72O1FuF+NpAGtsqAj+olXbEMdoKOtuT/1Fp8scKHGR2qwxs
-         APxKcDHRD//IlmcZIMVPW1NIpnSdLobUTwvpjVyGPl2qzgN2PcffyU2C8VZ7UOIF7jIU
-         5gtg==
-X-Forwarded-Encrypted: i=1; AL+hErHVv0gh4Kt0nOgkXApCznAolfZWUQ4/PhMLihq7aP1bUIz3A6a9Z4E+poUm9AK5qNMDtv4d4VxfI+cf9v4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AFdDXw5rr42PoMh8zhM1zjHRBE7ybkGkUuIrJzEAOFXe7r0f5
-	qC6rqpahjwkOQU08OGRozKyI/4UE7wg5EF1eyqjfHb86NiS+JnA0hAUCkY38bH3cqRk=
-X-Gm-Gg: AZFdTZeuRMRIKfKo0am7e2cSRYCsj3rADEBIH+vDMkZd1PYL+cT68Oz5ctdPo8Zi1xx
-	tXcDYyhb7kS/+etJEIuWAK2u2FneIimFH4KE7LZiMmWX3mCUkSy3pbMAPGSeNCl/An7fzXkwkTS
-	q0S4BSjHSNJIaCeg7CijzycM3UtX101wkP9/2dkRx9WVs9LTrRnHSMV/tXT7FclIdfawaa/+YYR
-	hoN99xd+9JHmJusMs9+BuAipG5OpGTfGsXpmbKW1swfRJkcLJ6CXJGczZ+1hceT+kdZY9ycB95U
-	wbX4AwaZHabMypN/CqJkd/pl7F+3VFRedFIFve2rs+nDYSp499mseuMj2drDkCXKRk2j3o7kxfv
-	hZ7tVhwRZHf6YHeQKWvahtMO2nZ0SyEuD/6aNnKtXtEhvUwN7i1RdE/Nw6WdlZmEXa1Fc+SWAGO
-	6lar0XlVw5HNFYIZ8UHObUF034UPjzhU1YC/Cy7u/bn6ZIuq6b+8i94Z0OeHfKtHsRol4PhR1aN
-	dFGWdrttWG6t0GWjodyzeiMGDlIhE51ii8JsCKZgneIBoprsHdrx4HKowsG3ANTi0ReHZn0/GiQ
-	Qy53WUbDeQ+rM7st8CraHTUY1UtEQw22lQ==
-X-Received: by 2002:a05:600c:621b:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbeb850ed3mr38718965e9.2.1796392440151;
-        Fri, 04 Dec 2026 05:54:00 -0800 (PST)
-Received: from [10.202.112.30] ([202.127.77.110])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941c5dsm12392785ad.54.2026.12.04.05.53.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:53:59 -0800 (PST)
-Message-ID: <f1c990be-4a77-48d7-bb21-f21c1d708f4c@suse.com>
-Date: Fri, 4 Dec 2026 21:53:54 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C54F606A32F;
+	Fri,  4 Dec 2026 13:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C54F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=K747TdR8udrDPFmlR+IDmj2zUJ6BPwP1Y11ihHuUoQQ04NhRmQDBrEp6iVa1wTvjt0W7EXFC9J4JvgQrLQRTykXQyF1uEs1LlPkt/I2u+AHx0zkoP72PmA2EIrfpnw2dSjbtpsJbEWjsg4kFWLoAdtbhoy+c3e4doTJO2d7oaWOM/YI6HA2ngmLHqGxxlo5blSpGvsEwOuf7pLXv2f0sF+05e4zEZ12Y+PouIkNZgk8QpJxg3bp0xBrHcCkwcvGSrG5EyH6zlY80H2y2wUsXPckEcwvWw93nLNktgiO60WmXEpemlJ7Y8I2jyrrXqvbNH0QJpXy3rDT7EfNz4SSJsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gvEzrS7a1T8M3+UYmzWdaJXdjqPvh/rvy7QGDv68dbs=;
+ b=JQrDfTEsMnEnRdGtNYhRfg85/wu74tZ02Zitas7VtiIO9E76JrZQwJf491VQSIrFPqJYJwIA0KHpA2w6cFkbHgw5fGCMUWIWsoZMy4+C13dQGC0EqjjuObPCof+9mHJhNWp0pmdBZPx2iGzFPzeBaIERbDpLWZr4grwhMjOJu1hu+4152bBfjlTPyAmXG+nYav7hEOKnccjNKhwI5N3YkboBbSNaRlCPH+lGaRrPqYQDNqfuBD4e1b7FC8EMpsJZvoXyQz0bnnkKD1BUbmJ7jZBgzjmqq3DQ6/RX+HNPx436kQhWmvhoMz3kDZk5WKH8o1H7hdQJ0qXzXrObzLJ1+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::5) by ZQ4PR01MB1154.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Fri, 4 Dec
+ 2026 13:53:55 +0000
+Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ ([fe80::6bb4:b4cb:348:9af3]) by ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ ([fe80::6bb4:b4cb:348:9af3%6]) with mapi id 15.21.0639.017; Fri, 4 Dec 2026
+ 13:53:55 +0000
+From: Henry Qin <henry.qin@starfivetech.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Xingyu Wu <xingyu.wu@starfivetech.com>,
+	Ziv Xu <ziv.xu@starfivetech.com>
+Cc: Henry Qin <henry.qin@starfivetech.com>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] watchdog: starfive: Add jhb100 support
+Date: Fri,  4 Dec 2026 13:53:33 +0000
+Message-Id: <20261204135336.632-1-henry.qin@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHXPR01CA0024.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:1b::33) To ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::5)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,199 +92,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce
- iomap feature
-To: Joseph Qi <joseph.qi@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, hch@lst.de
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
- <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
-From: Heming Zhao <heming.zhao@suse.com>
-Content-Language: en-US
-In-Reply-To: <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZQ4PR01MB1282:EE_|ZQ4PR01MB1154:EE_
+X-MS-Office365-Filtering-Correlation-Id: 274b8b68-7269-4e91-e8cb-08df520e0984
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|261022115727099003|38350700014|261028144727099003|261102123227099003|56012099006|10067099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|261021123027099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	AcBk7xuasHbyr6oWBNofdXStLFmGHBcYhSO1uK3NE8h8Lr6e8P2ataBqzpdc2JA1cBmq6GqxuuzoZFMPfMakBJGt+ZtM1f4Ax+QWh3mkEbk4A+jAqeTFfbLUCqaO5IUL7SbCgoDl9c1LRjEhb/nzchNEEpJtjTZ7jZLgaFijJ+BUNYTPSA0FDPIg3uUo/ycTGvgp8YkifZ2gV0eW3n1UOjPTl4v7wQVv7bflNKPExqa1IaAKGt1RRKyRALqDgvaxTTpnCkmaepccmlSTVrENEQHd/LXgVfqF9wRr2UmMhKi9XXAYFcToPyrn8r+JS4NtGURiO7slYlWDBfJySqGP9pYyT97GlXVJ07fnzcvb/LKxCQnlpMwfuEfJlf1z7PoJVrs2KzE27oLBd62BEpeIq/Mtg2qHdIpF5zGf0OkuN9RtOsiFNX86az99HmgizJPsNjzMD5lYl7S0CqQ9LNVgHSegk1RA5/Ky0j/HJbYI/kLiSSaX0qfScC4+VKA1zzJpMA5U+GXmtudlz/OeD4lRrG/y144fADd+iKJJxJfjIcJT2USAfDXS9niOOwz6rDGI
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(261022115727099003)(38350700014)(261028144727099003)(261102123227099003)(56012099006)(10067099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021123027099003)(18002099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?/6y+eXpZKhPgLQC1ASoZPPV5CYa1drVyqxHZBSuQu+4AWt3axwbBCZRIjrL0?=
+ =?us-ascii?Q?Roq4sN4HTL4axh9yu6r9MYsjq0YJVgsMe82AehyiupYHPnDT9v4brSfngKoA?=
+ =?us-ascii?Q?k1BD2/Q61+QZFme/3H3Xpx8lUPB7WcLrrN681Q4u2tjaE6NMcbr5ha5wEplx?=
+ =?us-ascii?Q?u/YySWsZB8Li48LuKsG8FCdMxdkWB2id+ocyiQQEyNPRWOPSKoDsuNo6Z8aY?=
+ =?us-ascii?Q?ppYKMAJ2RqYB6GLDXAA2PC6mRkL6sDEsTvxA7Iv4sGmbqlurniV2i8IfYvM8?=
+ =?us-ascii?Q?k8zrDEbus+XUvG4HmIeNrldKSHL1AnvZWDSXUtunq1MZPEVsvZUE1Dg/BHNO?=
+ =?us-ascii?Q?j7+9X5C9pQCv3NubVK2C392j9Q46XPerNJtE5MIzhjwkPBkt3s0vP4gm5ZiL?=
+ =?us-ascii?Q?napt6bgAbctNnU6Bq/i9Adz7z/Mmy3U6Tdbwv8vzyj/2pb2r+fFfghSWA898?=
+ =?us-ascii?Q?oKJagywHeB9vFiJOvyGOd6HXJ5jFddRDxIc4w6SdapGiA4FdkfcvibtQezNl?=
+ =?us-ascii?Q?m1kG6YDtV3HetSQdmIIznj12m/vUrRjxFF4qScUo56Gp+ghS5hV6uJmpSPxD?=
+ =?us-ascii?Q?ju5fQL+WWXQkrDtvC97V//ldQKfmGNTuGyT4sTR36OeWs7rEi20aoOfwN93c?=
+ =?us-ascii?Q?dXFlhlmKkb9Hll6UZbI6qsgoxlSpx41Tl98M86gWEVcKtJUX2IDNNDwMcENg?=
+ =?us-ascii?Q?9wE2cgV4s6YyHNw11V046VG6OhqEBqzLDHry6SZZwcz+8SkWM3CB4KujrZXA?=
+ =?us-ascii?Q?p7qo6S1Jn2S6SaSE3pO18FtM8KVKOY5ER0qKvScVBpikiyVCDgygYLqJLWmU?=
+ =?us-ascii?Q?NH2QgRcjZqE9hC/HjNIeHCnpNK4KBObIHt8+8D+7VNSa7aAGTBz7SP1EgGNR?=
+ =?us-ascii?Q?Vj4VEBOqgbKGg+tTaFsc1v+F1xaMe0mCtlT0Km2IusoVIOoAH6D6wFyvOJU/?=
+ =?us-ascii?Q?1CmuMpfLJoKpzozqTWhWARfblTBhDveAgBX7lP5Toi5SOd0lPkl0+n7gcCGX?=
+ =?us-ascii?Q?wOWGoYagmr0kO8vLOtkeSMHbIANKkvr238Q1rgT8DvrNq0HykRSL1W4WiD93?=
+ =?us-ascii?Q?3yS8GFxMZ4T84xEbhtrn5xvsDAtffAHtz76xwJSFh3FfPYWHZRMDaPJM2NA3?=
+ =?us-ascii?Q?76L3u7g4ATIWrxy7snNaURCyCOkw+GvPjUIeG+0gS2oBYz+kdsMDGDgVggFc?=
+ =?us-ascii?Q?ENfPl0EHw4slH5eY993FK7z3liyk6UvKPD2mHDNp97JKbUwcwex37Col0Sq6?=
+ =?us-ascii?Q?qpDPRIsJshRqD3VU0Z2KnM7CLFq3Gh7bMfFDeAkRyzhpJVJRgkWxmfhjPhMR?=
+ =?us-ascii?Q?ve/00W82jZCDRpvZRI9+KQSY2pvmYa3XRQFXdLBe02rqpBk+oeygzC2//KDL?=
+ =?us-ascii?Q?dqdIE1S/PjteFrLo7zhqZZCGyXEl7vF86HqoPOllo+uFhcgTs6DpXu2tPzht?=
+ =?us-ascii?Q?Q6qFy4Oayywu6pnehOv3abKnuGf0FcE0mTWUnyNBSkT/jSqRe04nyv5ml6it?=
+ =?us-ascii?Q?/+jgoVKJ/qR9DQHUPFP2ub3WW6q2QSboniZhe3GmgFB/+O/UkedogE+eevhS?=
+ =?us-ascii?Q?wmMJUfbGZjkkfjJq1XEhAoOHQUFyONe/pulVHJMfOejDNNypwn4Hr0ipp9YT?=
+ =?us-ascii?Q?ovgA0gxKlPaXMsn9eIjJVeCuMk3Ikp0n1+AWIXM054VxCC2qLzfj74/22/uJ?=
+ =?us-ascii?Q?rPczrcq66iAvnHujtNqaItoS6Zrawx/1etmgsdDmN7ipi+aHo0CTuumohjRR?=
+ =?us-ascii?Q?A5GxEXSZuHGgUiQWkreVSWTikvYfHrM=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 274b8b68-7269-4e91-e8cb-08df520e0984
+X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:53:55.3779
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FPe01h2PuXC4RJ5ZH+tBm6oFTK4djhsdU2TIrlck/ilvMKL6BuuzBeihoqp84bjNAqGsaiZXlXUm1tTsiuiikLfAHT7O0QLW7jR+HTaGSLo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1154
 
-On 12/3/26 20:40, Joseph Qi wrote:
-> From: Heming Zhao <heming.zhao@suse.com>
-> 
-> As part of migrating OCFS2 DIO read/write code paths towards the modern
-> and performant iomap framework, here introduces ocfs2_map_blocks() to
-> replace the legacy, high-overhead buffer_head based block mapping
-> routines.
-> 
-> In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
-> mapping flags with the iomap API requirements.
-> 
-> Subsequent iomap integration patches will build on this core block mapping
-> routine. The implementation draws inspiration from ext4_map_blocks().
-> 
-> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> ---
->   fs/ocfs2/aops.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
->   fs/ocfs2/aops.h  |  2 ++
->   fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
->   3 files changed, 96 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-> index 4acdbb70882cd..64fcf6eb3d89b 100644
-> --- a/fs/ocfs2/aops.c
-> +++ b/fs/ocfs2/aops.c
-> @@ -126,6 +126,76 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
->   	return ret;
->   }
->   
-> +/* ocfs2 never allocates in this function */
-> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-> +		    int flags)
-> +{
-> +	int err = 0;
-> +	unsigned int ext_flags;
-> +	u64 max_blocks = map->len;
-> +	u64 p_blkno, count, past_eof;
-> +	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-> +	int create = flags & OCFS2_GET_BLOCKS_CREATE;
-> +
-> +	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
-> +		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
-> +		     inode, inode->i_ino);
-> +
-> +	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
-> +					  &ext_flags);
-> +	if (err) {
-> +		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
-> +		     "block: %llu\n", inode, map->lblk);
-> +		goto bail;
-> +	}
-> +
-> +	if (max_blocks < count)
-> +		count = max_blocks;
-> +
-> +	map->pblk = p_blkno;
-> +	map->len = count;
-> +
-> +	/*
-> +	 * If we see this on a sparse file system, then a truncate has
-> +	 * raced us and removed the cluster. We treat this as a hole
-> +	 * and skip setting the iomap flags. The caller will set
-> +	 * iomap->type to IOMAP_HOLE.
-> +	 */
-> +	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
-> +		goto bail;
-> +
-> +	if (p_blkno) {
-> +		if (ext_flags & OCFS2_EXT_UNWRITTEN)
-> +			map->flags |= OCFS2_MAP_UNWRITTEN;
-> +		else
-> +			map->flags |= OCFS2_MAP_MAPPED;
-> +	}
-> +
-> +	if (!ocfs2_sparse_alloc(osb)) {
-> +		if (map->pblk == 0) {
-> +			err = -EIO;
-> +			mlog(ML_ERROR,
-> +			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
-> +			     (unsigned long long)map->lblk,
-> +			     (unsigned long long)map->pblk,
-> +			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
-> +			mlog(ML_ERROR, "Size %llu, clusters %u\n",
-> +			     (unsigned long long)i_size_read(inode),
-> +			     OCFS2_I(inode)->ip_clusters);
-> +			dump_stack();
-> +			goto bail;
-> +		}
-> +	}
-> +
-> +	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
-> +
-> +	if (create && (map->lblk >= past_eof))
-> +		map->flags |= OCFS2_MAP_NEW;
-> +
-> +bail:
-> +	return err;
-> +}
-> +
->   int ocfs2_get_block(struct inode *inode, sector_t iblock,
->   		    struct buffer_head *bh_result, int create)
->   {
-> diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
-> index 114efc9111e43..8dd6edd7c1a13 100644
-> --- a/fs/ocfs2/aops.h
-> +++ b/fs/ocfs2/aops.h
-> @@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
->   
->   int ocfs2_get_block(struct inode *inode, sector_t iblock,
->   		    struct buffer_head *bh_result, int create);
-> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-> +		    int flags);
->   /* all ocfs2_dio_end_io()'s fault */
->   #define ocfs2_iocb_is_rw_locked(iocb) \
->   	test_bit(0, (unsigned long *)&iocb->private)
-> diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
-> index 8bee145e48887..0c2674615c3d6 100644
-> --- a/fs/ocfs2/ocfs2.h
-> +++ b/fs/ocfs2/ocfs2.h
-> @@ -515,7 +515,30 @@ struct ocfs2_super
->   	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
->   };
->   
-> -#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
-> +/*
-> + * Logical to physical block mapping, used by ocfs2_map_blocks()
-> + *
-> + * This structure is used to pass requests into ocfs2_map_blocks()
-> + * as well as to store the information returned by ocfs2_map_blocks().
-> + * It takes less room on the stack than a struct buffer_head.
-> + */
-> +#define OCFS2_MAP_NEW			BIT(BH_New)
-> +#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
-> +#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
-> +#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
-> +				 OCFS2_MAP_UNWRITTEN)
-> +
+JHB100 is a StarFive RISC-V SoC for datacenter BMC (Baseboard
+Management Controller). This series adds support for its watchdog to
+the starfive-wdt driver.
 
-sashiko didn't send review result to list/me, so I past them here:
-```
-Do OCFS2_MAP_NEW, OCFS2_MAP_MAPPED, and OCFS2_MAP_UNWRITTEN need to be
-tied to BH_* bit positions?
-In ext4, EXT4_MAP_* mirrors BH_* because ext4_update_bh_state() copies
-map.m_flags directly into bh->b_state using EXT4_MAP_FLAGS.  Here,
-map->flags is never copied to or from bh->b_state, and OCFS2_MAP_FLAGS
-has no users anywhere in the series.
-Similarly, ocfs2_map_blocks() duplicates the bulk of ocfs2_get_block()
-right above it without refactoring ocfs2_get_block() to share the common
-mapping logic.
-Either share the mapping core between ocfs2_get_block() and
-ocfs2_map_blocks(), or define OCFS2_MAP_* with standalone bit positions
-and drop OCFS2_MAP_FLAGS.
-```
+Patch 1 removes the jh8100 compatible from the binding. There is no
+JH8100 hardware available, no device tree uses it and the driver has no
+match entry for it.
 
-I suggest keeping the current define style. Migrating direct IO to iomap
-is the first step, and we should plan to migrate buffered IO later. These
-BH_* defines may be useful at that time. If all the IO paths have been
-switched to iomap and the BH_* are no longer used, it won't be late to
-remove them.
+Patch 2 adds the jhb100 compatible. The JHB100 watchdog has an APB and a
+core clock like the other variants, but only a single core reset.
 
-Thanks,
-Heming
+Patch 3 adds the driver support. Compared to JH7110, the JHB100 watchdog
+uses a different register layout and lock key, and restarts the counter
+by writing a key to a RESTART register.
+
+The series is based on watchdog-next. The JHB100 device tree nodes for
+the watchdog will be sent separately on top of the JHB100 base device
+tree series [1].
+
+Testing:
+
+- JHB100 EVB, with CONFIG_PM=y and CONFIG_PM=n. Tested start/stop,
+  ping, changing the timeout while running and while stopped, timeleft,
+  magic close, nowayout, early_enable, reboot with the watchdog running
+  and the system reset on timeout. With CONFIG_PM=y the watchdog clocks
+  are gated while the watchdog is stopped.
+
+  The JHB100 clock drivers and device tree are not upstream yet, so
+  this was tested on a 6.18 based vendor kernel. The driver is the one
+  from this series, except that devm_kzalloc_obj() is replaced by
+  devm_kzalloc(), which is what 6.18 provides. The 6.18 watchdog core
+  does not have the core changes queued in watchdog-next. In particular,
+  without commit 7ad760b1be33 ("watchdog: core: Don't report time left
+  for a stopped watchdog") reading timeleft of a stopped watchdog with
+  CONFIG_PM=y accesses the clock gated registers and hangs the bus, so
+  timeleft was only read while the watchdog was running there.
+
+- VisionFive 2 (JH7110): watchdog-next with this series, CONFIG_PM=y.
+  Same tests plus unbind/bind while running, no regression seen.
+
+[1] https://lore.kernel.org/all/20260806122553.182449-1-changhuang.liang@starfivetech.com/
+
+Henry Qin (3):
+  dt-bindings: watchdog: starfive,jh7100-wdt: Remove jh8100
+  dt-bindings: watchdog: starfive,jh7100-wdt: Add jhb100 support
+  watchdog: starfive: Add jhb100 support
+
+ .../watchdog/starfive,jh7100-wdt.yaml         | 17 +++---
+ drivers/watchdog/Kconfig                      |  4 +-
+ drivers/watchdog/starfive-wdt.c               | 53 ++++++++++++++++++-
+ 3 files changed, 60 insertions(+), 14 deletions(-)
 
 
-> +struct ocfs2_map_block {
-> +	u64 pblk; /* physical block# */
-> +	u64 lblk; /* logical block# */
-> +	u64 len;  /* number of block */
-> +	unsigned int flags;
-> +};
-> +
-> +/* Flags used by ocfs2_map_blocks() */
-> +#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
-> +
-> +#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
->   
->   /* Useful typedef for passing around journal access functions */
->   typedef int (*ocfs2_journal_access_func)(handle_t *handle,
+base-commit: df146790ce61af674924e65a80b71a98484cfc7a
+-- 
+2.43.0
 
