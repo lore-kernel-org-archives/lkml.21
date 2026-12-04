@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377362;
-	b=04cvzQW4WhsJ/0K0pYeVzvUr1GRi8QM5F3t9F2LAjClTjIlH4EncUl4+0m+bCBdzEuZ9
-	 mB4Ee9rvBYB9YKTGqbaPyBS7oG2uSRiVpjse14SyYlcEVvW5qWMRDCSrgRKjaIMJ/MniT
-	 97hQMEoQ5l9+bZuG/D/xWRq4VsE+cenVaR27XX0As7NnHWpm05ONMputlTgtk3wL+xi/c
-	 RFO2cnrTD+h85/2tAo4EZh/Jbc6tuHA5BjWBXMfLHOpNvA0R7Ay3q07Qf9RcInaLklXdf
-	 hHK21Jijer8QND1jlPOgFCguBFrYEIXuyFQCMzRUye8AUS9Co5XPQJq5iwpO6orK8Vg==
+	t=1796377395;
+	b=wXdgooZUDoDjtF+E/0D18+zUH76Blgys7N5zqidSjV4m61OOB3FZiLc4L8x+CDFGh0ex
+	 YkgCGI0ta4T5Tg0wfxgZbX09rHEKXITsAvBU+bjGaS296R0rG4KRINGZ03DiwMzpfqRZJ
+	 api6TWr3KxTzSRdI1u3GsE4a0UGDY9b+n6gH02hWAljDQDenks+FTIjdwxc2QrXwiA4lZ
+	 Be0LtuxoFe37dVfhBGWXUCd6k0UAhU/CvVt0zxaZXqk20rDcXhRVufsMkvmQ2cOPZm+bV
+	 MWgYRcU1gp8sw2ASml30GfNl+G2FNoSGf3GQO/zEGKpgbqdh/sVRLFKQkPHTvXx+wcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=m9eWW33gUqn9seUvts83w/BAVeuwMTEN0IqkIc6ke/Y=;
-	b=EmWUDYM8eyFzAxD9/MHTEZ7BPx1zcb2DSivejDanRRDjBqVnNAbY42p05TVsHHSYwWw6
-	 yn7gsrAu4e0wKcUlYv98dG4cutiv0o7gWzeYYZ1fnXPoVgHQiJ0q9ljeKIkPcgq8fugEg
-	 ViYLgbREonKQTknOY53RiSdqowpgoqo8LPrJ7QavaOxCF1q1Hb/dalKw4QnOaGzEdEmfR
-	 D9jSydvs9vLYiwIrpOCvb4IPdQftMmk1SfevQMhjQjkN9WhxhwYfFGmWRZ7uvqU5jS2yY
-	 VVYuq6bmi+iIFyDC9fJ1XT4WxFVM7SZJ98Rh+OfRS/5AOTbNkAQ2McXmMynPDKOBw+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377395;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2Kjbk1KSic6Q531FoG4Hze52rraGzf3OdZaNMSdWsME=;
+	b=koCKV1+ARilC+deVO2mHLgBHoiXtGwijo867SfBQieC3LzWm6M2anYn/V+Zy3cYLH/Mv
+	 spmMqHZqlAjoGVR6Xq9RpjL0G4DwlxXAkDZloXvpVZZo5IdDKm3Jsv55ZxL2HQVAIRLox
+	 nNRaFY/UF2O5960udOf1SkvEEcqOM7cYeLtYIJVxn5p3MZpe5h1aMeCtyPxTtB4HoH/aW
+	 hrmQ7H4ngUq75VmJpf1EbJD4ytx3RthNABvTQC0+aStE5ey9ccVj4BHWmIV3BLcyiXV5W
+	 E9a2YSSTbwgnLC/ne9RwAsQfJzgOb75XIGLJcV8WNNTNWAJL0qZe69kx5zBGEVCi8iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="f8/TXfp4";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xo1t+Q/+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E9F606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E9F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42067606A322;
+	Fri,  4 Dec 2026 09:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=f8/TXfp4
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4b467581b98so5313155e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:42:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796377360; x=1796982160; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=m9eWW33gUqn9seUvts83w/BAVeuwMTEN0IqkIc6ke/Y=;
-        b=f8/TXfp4IzqWbZ7OUk89rHo68M7GxzX8HnBud1Zfhj1oiKx3xsTRLvO8mhjy8svcaO
-         OmEInPTjRjbiHiGsylEkgtlPZH9urXGKI/C/3RooyOb09pmi00s+vSpaXN3Pl39uQlr2
-         M/KtOTnHZYGoVuDijkLiuuaxpzNX1EMnvrQAxfV9w2kuJwSo+ZM+R5rXO1FqyYRU2n7A
-         DELrzZtsz8omtEF8GRqlnckeb4hZwsTPO6zoJJh0b9SWZU9F5yprZQ7vnmEdQGyJ8wkW
-         y12C6QN/D0EWVk4KYuYwEJRKw8vs7uD49UtcDOZrGErShorpfW9byhJXs6T/IVwIbxmT
-         pvBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377360; x=1796982160;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m9eWW33gUqn9seUvts83w/BAVeuwMTEN0IqkIc6ke/Y=;
-        b=gRACfXM4/gEqvrY598kY7ugoFAoKkmjvFkSuXpX43OlWUsdxultdUy1ujLTnS7AI3I
-         O7pVt87g9zvT2uOxqsOQYBgQaw7wdJhWZ/+0OrvyWllwMgxVyNDVKXF3FC9D4zVU2Dxc
-         9eE7QEWle2kyw1VLUC4TU15QHCnahkuZMJ6AQ905xX9Ims/xKeqZgrjE/mqoCN0c0TGv
-         Wlx+QqEUsIin1XlaYw6tV530cxP/eVKW0s0dw8srDsUMKoBe6xoCGCbjhuzzHAAlEcgz
-         RzwhRRt2Ek7sp7022VZZrvyil62DGgA+TY1OnciZ1a04F/xO0Lg4hFBGLwlZwcd04/pb
-         qX7A==
-X-Forwarded-Encrypted: i=1; AL+hErGuB2v6O1wwFbrUT5iRDihi+vw/VBtXPEDf+09NVJDdfNwoogoSiFUQm0kXVt5LfhaX1luhKqxLfw+JCMY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NqTxddcat6/IF865rC8QgbIZuPQLT3fj0Y8jwYzrAJkB0uuBL
-	gcZolJg66pRslRNsHsvnWwA52N0mS2uzWO6En0gyic4/uE9ZX+T4IfrO9K910TIrmzaq
-X-Gm-Gg: AZFdTZedKUlpCOofpWitDUeV7j8c8l4n+CzuK+/cjDTFX0Vu516RbJfFKi7SdQM8j3w
-	jmeDbhV9Wb5LxgpH07T2XBUZ9ZC8ZJX0JHDgQIug9Iuu8WsCrNdvF7DeuBo8mtciuLTxO2XSh+6
-	EJG335DLWR+Zk/fcyydGZyyRk8KdjIGuCQJ2emJg1uMNdjym7MaM/lq6Q4r45mMaUPu3GMFtF9z
-	9QxCeiCvRJCgAUIv5yzR0DoVMdVas+aV3g6lFTt+H2iDRV0jrY2STH+aAVXI7EmyZ7bTGfCdv+d
-	vmrn1Ksz6SLXfC8hlHkNM4mwTlezdoZkBYYPjby2tzRN+AlQROjNq9L5fFWIr0mBkMZI+8+ZhHh
-	I/uWgytrGeAXgKiTid+20TIXn29jRh3ci7VASqsQz28rA4+oCx/NmJQ/GAdapx+aiaVUQXlQUzn
-	JVxGWKdjL/o/lDzf0dQF79Zi2iqcC1dMBxOh3mrBSKopJRV4IlOBZrGjjUmknIJt005y/vFhR6r
-	a6OFK9avfySPc/FFsnWvzIv/rNtl832t5X8Sne85kLVKnWOSO1w4yD6rrSCThgRtjsziJCpSvp3
-	A9e2Km46x7xMwsvMxaz+hVX3PXiiEHISyOdOr0+tEWcdLuR9plSMpYEXQ/YNZ3867Q==
-X-Received: by 2002:a05:600c:4595:b0:4bb:6a5a:783d with SMTP id 5b1f17b1804b1-4bbeb8e9c5emr22752955e9.18.1796377360326;
-        Fri, 04 Dec 2026 01:42:40 -0800 (PST)
-Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm78648935e9.1.2026.12.04.01.42.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:42:39 -0800 (PST)
-Message-ID: <af5baefa121be4291ed1ae39f3d10118da7fab70.camel@amutable.com>
-Subject: Re: [PATCH] kernfs: don't take a failed id allocation for a wrap
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Josef Bacik <josef@bacik.io>, Greg Kroah-Hartman
-	 <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 10:42:38 +0100
-In-Reply-To: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
-References: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo1t+Q/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E021F000C2;
+	Fri,  4 Dec 2026 09:43:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796377394;
+	bh=2Kjbk1KSic6Q531FoG4Hze52rraGzf3OdZaNMSdWsME=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Xo1t+Q/+ARKETMbgInUIlu0xiWlJBd0hmA7PikQnK8dzAyKAV6ONLF7FBU3Jx59eY
+	 1p3g/KYUzZW3Dy5/hTyaQ1g3nYvwcfKM9KrVI6hkZLGTncNxqhCfoPA6Y2V5YVt+el
+	 w1tgsyNZ3nkg+22uNC7Vi+OrqoyKT0KRpKasGHzdGjwvhNVsr0gjtVOyNBLvcwiAOc
+	 eGFSnE1f/IOhDn6DknGp/CeNE9RocwdGWajZBlWMSALy5jutru8AzqKQauX5I2+qOY
+	 Ns0T75FwQcx/QleU2ScvGvcBkajYGzU7V8sao7Hl9la+nb960rugpeyjp0OyBBdQ2k
+	 KPW2gXCVzXCsA==
+Subject: Re: [PATCH v4 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on
+ VXLAN encapsulated packets
+From: netdev-bot+sashiko@kernel.org
+To: lvjunyu@cmss.chinamobile.com
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
+Date: Fri, 04 Dec 2026 09:43:13 +0000
+Message-ID: <179637739377.3146.14147716671486576035@kernel.org>
+In-Reply-To: <20261203090554.158077-2-lvjunyu@cmss.chinamobile.com>
+References: <20261203090554.158077-2-lvjunyu@cmss.chinamobile.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,65 +64,213 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Wed, 2026-12-02 at 14:40 -0500, Josef Bacik wrote:
-> After one failed id allocation every new node of that kernfs root
-> gets an
-> inode number above 32 bits on a 64 bit kernel, and the 32 bit stat()
-> and
-> getdents() fail on it with EOVERFLOW until the root goes away.
->=20
-> __kernfs_new_node() stores the result of idr_alloc_cyclic() in the
-> u32
-> last_id_lowbits even when it is an errno. The next id is below that
-> value, so id_highbits is incremented as if the low bits had wrapped.
->=20
-> Reproduced with failslab on radix_tree_node while making cgroups, the
-> inode number of the first cgroup made after the ENOMEM:
->=20
-> =C2=A0=C2=A0=C2=A0 before: 0x1000002c0
-> =C2=A0=C2=A0=C2=A0 after:=C2=A0 0x2c0
->=20
-> Getting the last id once more is a wrap as well, and the stored errno
-> covered for that after an ENOSPC.
->=20
-> Fix by only recording ids that were allocated, and by counting an id
-> equal to the last one as a wrap.
->=20
-> Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-LGTM
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-Please, feel free to add:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+- [High] The patch fixes one caller, nf_nat's __udp_manip_pkt()
+  (net/netfilter/nf_nat_proto.c:75-88).
+- [Low] The new comment in __udp_manip_pkt()
+  (net/netfilter/nf_nat_proto.c:57-74) presents the offload-target test…
+- [Low] netfilter: nf_nat: Fixes trailer cites refactoring commit
+  faec18dbb0405
 
-> ---
-> =C2=A0fs/kernfs/dir.c | 8 +++++---
-> =C2=A01 file changed, 5 insertions(+), 3 deletions(-)
->=20
-> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-> index 800af10d9511e..95563c73aed78 100644
-> --- a/fs/kernfs/dir.c
-> +++ b/fs/kernfs/dir.c
-> @@ -671,10 +671,12 @@ static struct kernfs_node
-> *__kernfs_new_node(struct kernfs_root *root,
-> =C2=A0	idr_preload(GFP_KERNEL);
-> =C2=A0	spin_lock(&root->kernfs_idr_lock);
-> =C2=A0	ret =3D idr_alloc_cyclic(&root->ino_idr, kn, 1, 0,
-> GFP_ATOMIC);
-> -	if (ret >=3D 0 && ret < root->last_id_lowbits)
-> -		root->id_highbits++;
-> +	if (ret >=3D 0) {
-> +		if (ret <=3D root->last_id_lowbits)
-> +			root->id_highbits++;
-> +		root->last_id_lowbits =3D ret;
-> +	}
-> =C2=A0	id_highbits =3D root->id_highbits;
-> -	root->last_id_lowbits =3D ret;
-> =C2=A0	spin_unlock(&root->kernfs_idr_lock);
-> =C2=A0	idr_preload_end();
-> =C2=A0	if (ret < 0)
-> ---
-> base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
-> change-id: 20261202-b4-kernfs-id-wrap-99d9a77c1300
+--
+
+netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+
+This patch changes __udp_manip_pkt() to detect when the outer UDP check
+field is not the CHECKSUM_PARTIAL offload target. That is the state
+udp_set_csum() leaves behind on its LCO branch. In that case ip_summed
+is set to CHECKSUM_NONE for the duration of the address and port
+checksum updates, so that the complete checksum is adjusted with
+csum_replace*().
+
+> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
+> index 64b9bac228eae..6779e9f2812d9 100644
+> --- a/net/netfilter/nf_nat_proto.c
+> +++ b/net/netfilter/nf_nat_proto.c
+> @@ -54,9 +54,39 @@ __udp_manip_pkt(struct sk_buff *skb,
+>  		portptr = &hdr->dest;
+>  	}
+>  	if (do_csum) {
+> +		/* When udp_set_csum() takes the LCO branch (encapsulated
+> +		 * CHECKSUM_PARTIAL, non-GSO), uh->check holds a complete
+> +		 * (folded and complemented) checksum while csum_start
+> +		 * points at the inner transport header, not at this outer
+> +		 * udphdr.  In that state:
+> +		 *   - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
+> +		 *     takes the pseudo-header branch and applies the address
+> +		 *     delta with the wrong sign (to an uncomplemented seed).
+> +		 *   - inet_proto_csum_replace2(pseudohdr=false) is a no-op:
+> +		 *     neither branch is taken for CHECKSUM_PARTIAL when
+> +		 *     pseudohdr is false.
+> +		 * Temporarily flip ip_summed so both use the csum_replace*()
+> +		 * path that correctly updates the complete checksum.
+> +		 *
+> +		 * The seed/offload branch of udp_set_csum() sets csum_start
+> +		 * to the outer UDP header, so the offload-target test
+> +		 * below distinguishes the two states.
+> +		 */
+> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
+> +			   !skb_is_gso(skb) &&
+> +			   (skb->head + skb->csum_start + skb->csum_offset) !=
+> +			   (unsigned char *)&hdr->check;
+
+[Severity: Low]
+The Fixes tag points at faec18dbb0405 ("netfilter: nat: remove
+l4proto->manip_pkt"). As far as I can tell, that commit only moved
+__udp_manip_pkt() from net/netfilter/nf_nat_proto_udp.c into
+nf_nat_proto.c. The checksum handling came across unchanged: the l3
+csum_update followed by inet_proto_csum_replace2(..., false). So it
+didn't introduce the problem described here.
+
+The state this patch has to handle is a complete outer UDP checksum in
+uh->check, while ip_summed stays CHECKSUM_PARTIAL with csum_start on
+the inner transport header. That state is created by the LCO branch of
+udp_set_csum() and udp6_set_csum(). That branch, and lco_csum(), came
+in with 179bc67f69b6 ("net: local checksum offload for
+encapsulation").
+
+As far as I can see, before that commit both helpers hit a BUG_ON() for
+non-GSO CHECKSUM_PARTIAL skbs. So __udp_manip_pkt() could never see an
+outer UDP header in this state.
+
+Should the tag be the following instead?
+
+  Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
+
+Or did you have a specific reason to blame the refactoring commit?
+
+This doesn't affect the code. However, stable tooling and backporters
+use the Fixes tag to decide where the patch applies. Pointing at a file
+rename suggests the bug started there, and hides that older trees would
+need the fix adapted to nf_nat_proto_udp.c.
+
+While at it, the hash is 13 characters. The usual form is the first 12.
+
+[Severity: Low]
+This isn't a bug, but the comment says the offload-target test tells
+apart udp_set_csum()'s LCO branch and its seed/offload branch. The
+condition is broader than that. It matches any UDP header whose check
+field is not the CHECKSUM_PARTIAL target, including skbs that
+udp_set_csum() never touched.
+
+For example, nf_nat_icmp_reply_translation() reaches __udp_manip_pkt()
+for the UDP header inside an ICMP error:
+
+	if (!nf_nat_ipv4_manip_pkt(skb, hdrlen + sizeof(inside->icmp),
+				   &ct->tuplehash[!dir].tuple, !manip))
+
+Suppose that skb is CHECKSUM_PARTIAL with the target on the ICMP
+checksum, for example one injected through virtio_net_hdr with
+NEEDS_CSUM. Then lco is now true, and the embedded UDP checksum is
+updated as a complete checksum.
+
+That new behavior is correct, but neither the comment nor the commit
+message mentions it.
+
+Could the comment, and perhaps the lco name, describe the general rule
+instead? Something like "if this check field is not the
+CHECKSUM_PARTIAL offload target, it holds a complete checksum".
+
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_NONE;
+> +
+>  		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
+>  		inet_proto_csum_replace2(&hdr->check, skb, *portptr, newport,
+>  					 false);
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_PARTIAL;
+
+[Severity: High]
+Is the root cause in the shared helpers rather than in this caller?
+Under CHECKSUM_PARTIAL, inet_proto_csum_replace4() and
+inet_proto_csum_replace16() in net/core/utils.c assume *sum is the
+uncomplemented pseudo-header seed at the offload target:
+
+net/core/utils.c:inet_proto_csum_replace4() {
+    ...
+	} else if (pseudohdr)
+		*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+						    (__force __wsum)from),
+					   (__force __wsum)to));
+}
+
+With pseudohdr=false they do nothing at all.
+
+That assumption doesn't hold for the state that udp_set_csum() and
+udp6_set_csum() leave behind on the LCO path:
+
+	uh->check = udp_v4_check(len, saddr, daddr, lco_csum(skb));
+
+The follow-up patch "netfilter: nf_flow_table: Fix stale outer UDP
+checksum in the fastpath" covers the flowtable. It copies the same
+lco / ip_summed toggle into nf_flow_nat_ip_udp(),
+nf_flow_nat_ipv6_udp() and nf_flow_nat_port_udp().
+
+Even with both patches applied, other code that rewrites outer UDP
+addresses or ports on the same skbs still uses the seed-only semantics:
+
+  tcf_nat_act() in net/sched/act_nat.c, UDP case:
+
+	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
+		inet_proto_csum_replace4(&udph->check, skb, addr,
+					 new_addr, true);
+
+  In net/openvswitch/actions.c, update_ip_l4_checksum() and
+  update_ipv6_checksum() take the seed path. set_tp_port() calls
+  inet_proto_csum_replace2(check, skb, *port, new_port, false), which
+  does nothing.
+
+  udp_snat_handler() and udp_dnat_handler() in
+  net/netfilter/ipvs/ip_vs_proto_udp.c call udp_partial_csum_update()
+  whenever ip_summed == CHECKSUM_PARTIAL.
+
+  nft_payload_l4csum_update() in net/netfilter/nft_payload.c applies the
+  seed formula under CHECKSUM_PARTIAL. nft_payload_set_eval() skips the
+  transport header checksum update entirely under CHECKSUM_PARTIAL.
+
+  nf_nat_ipv4_csum_recalc() and nf_nat_ipv6_csum_recalc() in this file
+  use inet_proto_csum_replace2(..., true).
+
+As one example path, a local inner TCP SYN on a vxlan device takes the
+LCO branch here:
+
+vxlan_xmit()
+  udp_tunnel_xmit_skb()
+    udp_set_csum()
+
+The packet can then reach act_nat, an OVS set action, IPVS, or an nft
+payload set with checksum flags. All of these run before
+skb_csum_hwoffload_help() in validate_xmit_skb(), so ip_summed is still
+CHECKSUM_PARTIAL at that point.
+
+Wouldn't these paths still produce the bad outer UDP checksums and
+UdpInCsumErrors described in the commit message?
+
+Could the helpers take the CHECKSUM_PARTIAL seed branch only when
+skb_is_gso() is true, or when sum equals skb->head + csum_start +
+csum_offset, and use csum_replace*() otherwise? That would cover every
+caller, and this function would no longer need to change skb->ip_summed
+temporarily.
+
+The patch is also tagged Cc: stable, but the commit message doesn't
+mention these other callers. Backporters may assume this class of bug
+is fully fixed.
+
+>  		if (!hdr->check)
+>  			hdr->check = CSUM_MANGLED_0;
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203090554.158077-1-lvjunyu%40cmss.chinamobile.com
