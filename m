@@ -1,64 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391505;
-	b=vawojroNq5G0gG+wtcdrGU8oj7JxUfnVF40NujCnkO/cnarkeGQvZVPoQ5FZHY98HtZp
-	 icHgDbRK6nlTEmJXAIWzRyxaS+TpXUkBTGADmh/psiCfNtAWZ1Y53+jNVlslATKKC+L4P
-	 ljGw61mgSTcIDwPFlZJcw3COoriH/NENtdBm3oE3alV8fxeUx1nrlCxKcjZ5HlTyVkXCB
-	 ASrcpu2PrYrGLi6D61jn+RQK0CQpfkufgVkAYbDho0KL/iUIIE/LdyJRIzR/UtpL/uWJt
-	 GeZdbyZ2x88fW1omnBn8g+/1Q9ydnPCFxOQPp8PzA2/9qftli//I3J56Tm+FQhpcsYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391505;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=b+/QZCymE+hHtEzAkpL/gNqsi5AsmJ+dQwfunKv9TG0=;
-	b=LCljLRwvl7uEx5E2FE9g/AnVIoyfkqCn2zqhrTtLWoosBp4vBH1kZL+Y3gE7S/Gkd8CI
-	 2l675d/HhqTcBX/jPd7ZOjqvRnv2yDaxuP4w/mQSH5V+X1PrOyrVAL21ONBCUdqCYIb9S
-	 Rw+NVenJRT6k/QTIfeBLau30I2f40JKXMsdwnLYEoWNFvNa9roJh7kIVpmGBl4kfgq0Tn
-	 fwiHJSo4wJQyC/ILZ9bfG4IQMDbyZNXV5vfqdrt1WIdacAGfcW/UskEpnqvzbCFl9cyaZ
-	 Ke7h79gV40QCQon2QTiQrCCvQeW3M/io+EUvZ5TqNZ3Ar0YQzdIXzvIOznspfbaJrrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=BW0dRSZj;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.90
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796391525;
+	b=RlIwoYlxmBt6h6vhr7Ne4AWa1ngB/AMKlinSxnml9Yi7day7VwyktH85dhXZqBcffQHg
+	 zN+0bgNb8mek4lrYTO+PIerP5W8RQqn4fgkvHrZsAkcE/MQK2L4Js4QQGqyJFxPG8+OXp
+	 YpjR+cPBhf9WKcL1OJQiak/n966LgziNvz5XZW9LJOP3HEBA+mL1195RJNbnT5mqhrpKq
+	 JWZL7FlFcrmwmI0MTZQLEs2EHPNuy6AAW1A9HawMznuBxhVkjt345Rn+QPsDNALJxa9Ue
+	 6xzIj64uOtfyRrsg6jo4qZAoUaPmz0SMsh4yGInZBD704Of93cv0MohQggGS+TUcHeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391525;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
+	b=Ojl4i/5UHgINEYdzalkpm4kWzuciOkWINIrKwoEyGT78eVQ3pUsZwId6wG212dja5f2a
+	 m+kciTnXrmBEO0WoQ+YLX2WmIvURqbV5WVk4TT1GfA/0He5Vq1fXVZOvf/6ncsezT3cFF
+	 Fi6+HlfrCekjP6KMlMFT51ryG1FC7e9lJknyaOuTG8gptHJU7EZF0qUK7kOZNer62OStj
+	 r4Hn9jdlpKhGRG6XYiWxxc5n1rEUKDvgS3mt5/mRwjD1Y394jUPbkr8pvZwsUnjZ7A1QU
+	 iYIyECK7RbkCGXjLE1UOc6Wp9Msu6W515rH3MRhX/dmuUEu/+bhEZSJIgDrJqY5+8fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.90
+Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020090.outbound.protection.outlook.com [52.101.195.90])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ADC606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ADC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED64606A32C;
+	Fri,  4 Dec 2026 13:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED64606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=BW0dRSZj
-DKIM-Signature: a=rsa-sha256; b=BW0dRSZjcdjgXgO9SY0AXxPAGarJSjhE96GBEIcI4vPZ52C41x/6kcyMZ4/6SDr0MJRQek4/KeaVSwBMKTztOvn5BCHue+uwfuFevZxUVIydfAQ3qO/PJLpWtj2s+D/muSkeJQqdBOixVqGncfVlFIevLxNwpFAFG0K69/rQLnW3l4Pr84tk/ahi6B3RAah0e8j3YP3nhdDcNLbDclrFLis0PGvDTrEFRLUax5UeRCbhgcFq4siGSQXPPkplyvPb02pR2TjoVi7oRN3OHpslVn23MMQ6pyF/mSN5PRmVo4Q2/dxCgdK7sbr27Qbx0FUGrOcsLeveltgO6dSTznKYOw==; s=purelymail1; d=purelymail.com; v=1; bh=1rvMl70vs1C2msUML7bBihImtzBNRotk4kC/gwF4vOc=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1262002121;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 04 Dec 2026 13:38:00 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xZTU7-00000009MCA-0GiB;
-	Fri, 04 Dec 2026 14:37:59 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Cc: <robh@kernel.org>,  <krzk+dt@kernel.org>,  <conor+dt@kernel.org>,
-  <michal.simek@amd.com>,  <arnd@arndb.de>,  <gregkh@linuxfoundation.org>,
-  <Aravind.Thokala@amd.com>,  <devicetree@vger.kernel.org>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-kernel@vger.kernel.org>,
-  <git@amd.com>
-Subject: Re: [PATCH 1/2] char: xilinx_hwicap: remove the driver
-In-Reply-To: <20261201101002.336643-2-radhey.shyam.pandey@amd.com> (Radhey
-	Shyam Pandey's message of "Tue, 1 Dec 2026 15:40:01 +0530")
-References: <20261201101002.336643-1-radhey.shyam.pandey@amd.com>
-	<20261201101002.336643-2-radhey.shyam.pandey@amd.com>
-Date: Fri, 04 Dec 2026 14:37:59 +0100
-Message-ID: <874ictkvyg.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LX0zUXXVNYpLVVN0gpb4GsCIqaNKWemtEgBso2q6QjU5tFDf+v4REcP9eEWj72fOFOGwercUbsHc2jUa54d80E5/7WmXfiO40TiyX9VVrOBuNF2ieoeBd8iwYJJxS0A+0+T/GCiqk+6KfsMfoGXJDIbbTlU9p+7xt9U93pXekkj+VyaA7nzL+PP1igJ7Sl5Q3bcQ0OoSKDBSi4RxfOdPiQFZaWTp8hU9wUI7FP+FuM2kuDGzu0pY6QrOMP1STZ21k97PLCcF4M9E3lJNt/90HyeTYcH3XMetZNxfMUvseiLipD9SLcrOntA0rJ1xNoakPNw91zuYKhJ5mfb4yDEY/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
+ b=LdORwNTYlc4dk3AAI9eVJqGBwOr19WcQePPQH97vlprAmfrf3CxRPtAJJSc87i/hPF8ws4fAV5mhke5eyxDqTGpDyjElSFgzqmTzWCZLYTB9BOQ3jWvYpm7PwF9SMTjDUGZciCkyga1Q39p2mexP6N23YgtTtPd0XZ5mPLpJU03kxCHH9wqdXkTU0LEWYX4ArvT3HdWE5PLDG/fRA7G9tyggaQwW9YJfmitP+4K7rsQKQg+PMfvLGAhVN2et8eNH9I2I5YaPfYwRhAUnBBCvQq8T/V+RUDlbTM3Ytvf9/PBaUCasSmfkFZTVaccKfGwzlwK7sF+oqT1P7cSzD2g/OA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
+ b=oEp5wdt3BDii6eyPTVC6HhHPa+JOO3M5RIi9j04Jxd8upxQD4E/Jw+upnaocHmcKNNX2kkNf338vxcRLnakZl0tIYNbvJ6c3OK+gRf9PAffFK/NmPH12bfXR4vlwsKp2v8RHq28IACFlJEUj313r2J9oNb53z9fYJol9SWHJSik=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CWLP265MB6135.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:187::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 13:38:38 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 13:38:38 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:38:37 +0000
+Message-Id: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
+Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
+From: "Gary Guo" <gary@garyguo.net>
+To: "Markus Probst" <markus.probst@posteo.de>, "Lee Jones" <lee@kernel.org>,
+ "Pavel Machek" <pavel@kernel.org>, "Griffin Kroah-Hartman"
+ <griffin@kroah.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <driver-core@lists.linux.dev>
+X-Mailer: aerc 0.22.0
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+ <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+In-Reply-To: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+X-ClientProxiedBy: LO4P123CA0059.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:153::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,33 +109,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB6135:EE_
+X-MS-Office365-Filtering-Correlation-Id: f944d22b-441f-471e-3439-08df520be6b6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|921020|10067099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	nV/BoeuioQ4xly7m24eOhmytamBwPDkagFUYTIGo+UFsM9LodUmcQw6fMYKxcaQqcYwOooEXA9Wl7dlKpLG5lanVKnHbb0kmzNZZ2uB39rhO4korJOLJwqFly6oNGWeC+TWVOGGMaFZVVQCd5XCVa9P2fnHWm3UA/CHyltmWw8gxpAonrlRZuIgqSE7S+YTIeoprMp18qHqVBDZd1UDZv7u2KUJak6pQERud3Qv/LY632xEcCwUEOYHc+Bu8mizjhEkNVFItMwz/AS6UgZypfRwifcixZh3fF0CdOrmWgNZFuQRBfWx30Bv3wnzm52opvyFs4Y/RXdAscaCDsdny7ox13YvM1gUBJ4DgWMliEz6I4KiaJrc+65fJN7tZnq+glNu8G0XwJZUDTCFFZ6aMCA7YPtpbkdYLRFPYZvAygncu5zZOw3a70A50izNeAn5hph8iKFUc/qVfq0OIsr3okIywhPxpFCi1JzCcmhvWBxhfc7y/o0IVjF3rs+/+gJwvbJFNGU6AnqG8vuL1RAl6mqtmSSqJiAWRzeOHS6g9BGdn8G5fJBxXZb6zbIl1VdBxLtsYQEJcm26Cx3/AYosGSbMCgAHkYxCvtttDhGDQ/cc07bxZylMEZxgSx142jn3D+375jeRzX+9ULYL9gIDMq25GX4azSTUEd0WcpXcsq3MZYv74FNQGx/mMKFvQ7r4aEmJF+HFO6JypsyMAsW5k6w==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SlY0bVBGZFdURFlYZ21RNElWbTFsalJpa0s1ZE1kMi94aGlreXNxSFJZMVNS?=
+ =?utf-8?B?RDJZUHd5WTFPSC9SVm82L0liaDBvcEU4S2hIV1RSaTRKMFNBMHRUaEN5K1Zw?=
+ =?utf-8?B?UWw5STR0bVM2UTBMajhVY3ExN21meHEzelY3Yk1Cb1BBQUhSUDM0VTFEeEpi?=
+ =?utf-8?B?TGdSN29Ka0ZzZjRSSU90a002cENleXNQWnp6SGhPaW1YTXF5UWxHbVJCK1BB?=
+ =?utf-8?B?UzhqK1FjOUl5RHpiSDBURlh0R3U0bVZYalYvSGhUOFRmL3prQXE4UU95b2p4?=
+ =?utf-8?B?ODZtcVZSL1Bsa2ltaXlWbHN1a1RmajRoNkNydlM4QmNLMVFhTm5lVUNrSThW?=
+ =?utf-8?B?bzIwNG9zSmJRa0R4NUVTdjZBVGRlUFF3SmdsNkd2NW9BYzkzcmx1bDhtY0VP?=
+ =?utf-8?B?YTk0MTAyUmlHcm1CZFNIVE5jWEN2UDY4QnJTaGE3VTZROEEvV2Z1NXFRa3FS?=
+ =?utf-8?B?VUxtbWxCTktoV0haN29YYSszRS9KYVlZRVQzaXRrYnB0bnB2czI0TitkVFh4?=
+ =?utf-8?B?Z0FwUlgxYTZIdXVpM0tCWHVaR3BjcVk0MUt0bm0yYUhhZ0ZrUnNjVXgrOVJT?=
+ =?utf-8?B?cklnK1ZKSityQTdxWUkxRkJybGdoMEZtOXJXU1MvcFhkQmFMcDVBREE1QldU?=
+ =?utf-8?B?emY0Ym5STGtHRENGWjRYZDlRWFVDNm9QNjlIWTQyODRBNVNxb204MWFyQ1Ja?=
+ =?utf-8?B?MVZRNHZLMTUwUUdsb0NacTFHaUFqUTJSVzNFdFdFbnBvS1IzYkYxaEpPMmU0?=
+ =?utf-8?B?czYwakhBeU1lSE9STXYrYXJEVWEvcmg3MUtCNURlV3FTK1ZUK05HS2FFR2Fo?=
+ =?utf-8?B?dkEwbUNERjFSSmF0WjNqdkNBSUQ4c2I1Q3drU3NZTElwWXdWcGRGUmdaWUhZ?=
+ =?utf-8?B?UkRjcnYrWnIzVmxkZnAzc09EWEFSaXdSTldNR0pCMGl2UWo2ZUJXT3BXL3h1?=
+ =?utf-8?B?T2VWbnNUMHdPdWlCTTFaWHhlVDJCVDN5aldLek1DWmV6d0lqS0hDWWZHQVNy?=
+ =?utf-8?B?QWRXYzgvS0daeUdRdW1ZTnJpaURSVjRjVHJITjNMU0NNd1NMNjZMWG9kV3k4?=
+ =?utf-8?B?YWNNODVaREdLVUVQbk1haXpNK3dERWpVK2xlWHZDcDVLbUVkUHplT3IrbjBD?=
+ =?utf-8?B?M3F5dmlpcFhrZ0kvMEd2WjZSb0l3by9MaDdweExDMVY2NDQ3bnloeWVlZERO?=
+ =?utf-8?B?OGdXM3VKbnhPVmtqNHlFSXRia0ovbXE4K0crNUZ6ZGNCMzlQYVorUHU1SUdw?=
+ =?utf-8?B?b3ZELzhvckdpcWsxRHdBTkpHZ1dDZklzckRneUt3UkFnK29lS1RoUEdVY3I4?=
+ =?utf-8?B?YWc4Y2VqcEd2KzBGWEdVeXBxMWZocDBUZXlWNTljVngxM1FDckFRYjhiODh2?=
+ =?utf-8?B?MzN4N2JFbUlmQTl4Nm0xcENxMjIwV2NGdmxKblhBcmx3MFBMSGlQVjhKT2Uz?=
+ =?utf-8?B?eXFHSGdWUUVaOUN0YzIzZGtVSlNVTUtnN0ZmOVVmZ0w2M0xhcHNxS1k0bWt1?=
+ =?utf-8?B?Z3c5Q2lNTXFuSGpkYzM3eUJiZ05WeGVFbzJHWU4rbjlkWllRL3k0Rk92V2Nh?=
+ =?utf-8?B?c3JOb2NjK1REM3FDdHdYWXJoeGJCTnZ1TXIvbXU4WVJaVVcwdC9hQ1RjMXFB?=
+ =?utf-8?B?eXFCaTJFSHhPQXhJMTdIWlN3djBQdm1RcWN1Z0RwVjJBRDJKdzk3bnJOa3A1?=
+ =?utf-8?B?bm5tYU9VaFcxcXpCYTdEd3A5eHdOK0l0MlF6djhNNHVsKzJzTXFFN09QcXZR?=
+ =?utf-8?B?K1ljK200SUVRV1JOOVlQS3JpUTN0Tjh6S3djcWdyRWhnU3BvdVpISkRpenhX?=
+ =?utf-8?B?M2NJTVlIcVhPUzd5WDJFc2h5bVErNXp4VXF6N3BOaG56ZWZrdzhSMW1KUWxS?=
+ =?utf-8?B?Sm0wU3JIVXdUMEQ2eUJieDJGb2cwZEd3d2pxT0dDeXZrNFE3M2hRMVVaZHVi?=
+ =?utf-8?B?bWY2RmlsejFqVFdieHlvU3MrRGFzWmd3TUVWVmtWY3NabFVQdmFTZWlXR1dR?=
+ =?utf-8?B?QjFlQU8yV2ttN1BDSjRqMjdRWGtuVUdVUDd2Y3phdDRQay9lTzhaUUlRSStr?=
+ =?utf-8?B?M1J0d3JCdXpMSGl2Tm1qMU81dVFMdi9CUFN1QXJZUkRFVDlwMXRDTDQyZHhN?=
+ =?utf-8?B?N0pYNXpvbEttb1VQT2pSNlFDeVFSLyt3MFYzQVJ5VmlTU1Q2MFk5TUJBc2ta?=
+ =?utf-8?B?LzFtMEhWWDZySmNIN0tiU2M5N1Yzamk1K1hyWWlZOGowemVQNE5XY0xSZmJi?=
+ =?utf-8?B?djJBOElvOWs0MVRyV0JxenZnbEl3cFRYRVNVcXZSUWQ3VkVjZmh6Ylpad0dE?=
+ =?utf-8?B?aXBIY3FJN0p3Y0c2RU9vMGttTG9TRFFtbWxNYW1xcmxlS0RXQnRWdz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: f944d22b-441f-471e-3439-08df520be6b6
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:38:37.9967
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zeQvC1t94ym1S6I89c9TSpDXQkZ8zQjH48E4O06lIKZ6YXkt1KSlCyyojzLmM1tiUxNgeBLaVxOuE37sZ/O5/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB6135
 
->>>>> "Radhey" == Radhey Shyam Pandey <radhey.shyam.pandey@amd.com> writes:
+On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
+> This allows storing `RegisterArrayLoc` and using it multiple times.
+>
+> Derive is not possible, as it would introduce the unnecessary `T: Copy`
+> bound.
+>
+> Signed-off-by: Markus Probst <markus.probst@posteo.de>
 
- > The Xilinx HWICAP driver provides access to the Internal Configuration
- > Access Port of Virtex-II Pro, Virtex-4 and Virtex-5 FPGAs through the
- > opb_hwicap and xps_hwicap soft IP cores.
+It's already in linux-next but I think it's via drm-rust-next tree.
 
- > These IP cores rely on Xilinx Platform Studio (XPS) and the ISE Design
- > Suite, both of which were discontinued by Xilinx years ago. Furthermore,
- > modern AMD toolchains (Vivado Design Suite and Vitis) provide no support
- > for the legacy OPB and PLB (Processor Local Bus) architectures used by
- > these cores. As a result, no new hardware designs can be built using
- > this IP.
+Best,
+Gary
 
- > Nothing in the upstream tree carries the "xlnx,opb-hwicap-1.00.b" or
- > "xlnx,xps-hwicap-1.00.a" compatible strings, and the driver depends on
- > MICROBLAZE, so it has had no users outside those discontinued designs.
+> ---
+>  rust/kernel/io/register.rs | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
+> index c4f7be770dcb..6381c52bd397 100644
+> --- a/rust/kernel/io/register.rs
+> +++ b/rust/kernel/io/register.rs
+> @@ -209,6 +209,14 @@ fn offset(self) -> usize {
+>      }
+>  }
+> =20
+> +impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
+> +
+> +impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
+> +    fn clone(&self) -> Self {
+> +        *self
+> +    }
+> +}
+> +
+>  /// Trait providing location builders for [`RegisterArray`]s.
+>  pub trait Array {
+>      /// Returns the location of the register at position `idx`, with bui=
+ld-time validation.
 
- > Given the complete obsolescence of the supporting hardware development
- > tools and the lack of upstream users, remove the dead driver.
 
- > Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-
-Makes sense.
-
-Acked-by: Peter Korsgaard <peter@korsgaard.com>
-
--- 
-Bye, Peter Korsgaard
