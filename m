@@ -1,106 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346406;
-	b=b2xVY9CNK/4psvfd5OhyK+YkCim1Rg8s8jHSPcOaLL4NTVnH16ot6j1ELoXHbj4TQvh3
-	 mmPTTbmbaoqjhcIv2zd5e1h/oAJeWF0VqZufDczYNn5UwE3rX4XLgFvvPJ4l1fmLJB6QT
-	 tqr6JIEMXQCgwcvTWCjEj+/REYxcM5IGbzJJAvPbVwZB4atSoBA696H9UMy5sGlP5hLO7
-	 o9CzfHmo9LAu3GQP9HFwg3txgz1RzuKNUDYkaBO4kXwsXbu1fAg3T8fnk0IDbDmTFllxh
-	 3Nb3Z/ZzmSF34Kv1W48fheNbP1jA6YltRpbAtey5yx/T/41BM9rhcSuLolwiSSeIqkg==
+	t=1796346466;
+	b=jS+LZibpDINDD0mVLBHF872+cYV3r4QqqAhIsnqF/9UFk6zlvtjbrjaGWPHz0taKwNF/
+	 yN703TDoR/jKMWvAfXQq0iIgJxzEuky/q84cE2wUkE1wG+eIK9JyFf/apzdQg+ixJwm7j
+	 BzAEdHYaeBr26W4JNHRQkUyYkb21aZM/l0P1pDMyAleG1XsL7thAW2zfvR951xQj3Bb1d
+	 cGv7Fs5v31aLgMLcnDXG8hmllXfIEwpzNZ+5UZnA6uGsZB+z6QMhUt+i/+KUnZqPPOYb8
+	 laQeouLNWtlKZGgOMWYJqXxht5OpuB3Oy34AxlaW4wMq64pxnGu2ug25bimjixqOv8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=d9rE1Tg9o8HVJuhxbQiu6JAQUz7k9Z/0gJEcQoPZ6zg=;
-	b=DX1qVwBO4Kw57sgv62dk5Ctip4XUZ0MRaSV96baA9XJ/iUKrHS/kZRq4aAh+FDmfDKyz
-	 zda1xV2dcp2ITyA7VnlIDEtPbivkV7sFhepaZgdNbZkRvmglIwsQA0yExHSH8BSYXWjYq
-	 LZ33enfhkPdm4E1vcadA/8CNZrQKprLJA9AwrSpZt92YDhYyZNUgWH3Xksq9xSK69EfJO
-	 XoRx82KoTQGyPuXkNXw6d7RS78bxHCVMGoGClLsBwT7/aE0MIUd/cWeZYfCfAtw3hl9Qo
-	 f6UKiFdL4dkIVb34bNJmpW+D2UyNIJZBi8KDk4sVAjQGV7oSEBJ6oiC1s4alM47e3Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346466;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lrPR4b/sxcWEuTg2U1hV/12U3cP1ITcu03OXUhtfntg=;
+	b=Tx525enRJ+0haxTo6FgazfGELfK/+T6Dx8xtdt75JrHgJhyeatGIyz+sQo2PYPLuNShI
+	 1/ROWRbbKEKfRsCBv65w70GhSIm6kJI1YHyS4AQiDEvruZPpuWJ5quR6vIAawGzSMagiT
+	 aHFOg9fhMYVGsk9+4ve5uZd4/c+gg35UECogNOS+oTMBo8+vZ0N2URdagcrMqU86zTIBB
+	 R53dcfoBB5b2gfdTuNp+vn3sUfRZADPCnwFxvThP/kWvKtTuzQKhRWHxWAGZ1yba2bnYS
+	 SWrE2lZsy+Jgyg/OSEUxIWGdPbGdz9WtHucJuUhlSupQDPjzria9SVq5h9U46VAwvbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIurAobI;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EziCAAEA;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6006F606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6006F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A69606A322;
+	Fri,  4 Dec 2026 01:07:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A69606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIurAobI
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b402824d07so113111a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:06:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346406; x=1796951206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d9rE1Tg9o8HVJuhxbQiu6JAQUz7k9Z/0gJEcQoPZ6zg=;
-        b=HIurAobITv/pBazfn1q6b8JrMXLxGlCLwcmSQm+6y3wdhEUQP6m2y7sE+aCCcnv93G
-         3gsYA1F09v05fzl5FK47bc4K37SeHgkeBR8+i2tqKn9Fzt3hsmyE2URwTvL89qptf9+h
-         RfYfJSTUGB3iO0Ys2S3SzxcElEnJpOHU1U/seaY2B6nT3uZaZ63alWdd4iPuUHzyZx9W
-         sj+mbiqd8TxbKXsA99ExVOufupKUgKllTYdbZDvMP7AOMQUvpBKUYoPp26kfyZql/rSN
-         pDdor3QMn3ntbcbOQF5GQ7mPe8RceE9hh35xB7c2WmRSlZbM2q+rCyiG5kqJE6jd0gUD
-         2h3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346406; x=1796951206;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d9rE1Tg9o8HVJuhxbQiu6JAQUz7k9Z/0gJEcQoPZ6zg=;
-        b=CXDf6hlRlQzqJrnHh5RjNUfj83GCpiyS1KPyEs+GRkEcB1CgVVXHZyTmh6Lyo4+EXn
-         FAGsybaZ2EPrDWtnjN8306/6Wk2iiDXS70XKl6kpS04EbWF8iuBbR6jdrK0CT6e22nt2
-         ROGmd91LNqjvOidmWkAazNFHhDwAgwejD/lO6AoYOVtFMeut8x/64fCkU4K5ZIOvLYwg
-         Y9xtFcIBpLd9SJc4DOQMG8Pe7btPTgUSdcBAtS3ivQkV6nMqDHpra8L6+ifr9dQFJ19S
-         vbXqX6UJ3CdxYCniYTOLMjeLIHSMDFaXx1OLESuoeEnwDXTrvVnl9fRjmRru8pJrIF9S
-         qu9A==
-X-Forwarded-Encrypted: i=1; AL+hErHkBbbndQtw91SvkvkIKKzBnTyzTaXxhxt9Tgw+kC7CLjItSPqCEWqMIaN7ZN9IfxGq36/JuqLtrZCa6Jg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VrpYn+WtcCDG1DavFiHVFdBCbyr1t0v7tkja9WBd03TllW2jX
-	gR67a4U9ijo8gH/LCPTuwYgGu98wZ7LtUaF1N62MtpJf9XNfXM4rzZ/l
-X-Gm-Gg: AZFdTZcjYgri+kRE6v4cPhK7yJiPGPAJM7GVBohddWsBgTOPOhnexbc51J11fxfQhal
-	/UKifQeC6IC1oY8VayKLVCbFIPDs9ioEvmHIxpPzYpn/CQpe1YxGNo8XPnWodzhrKKCdkPEVuV9
-	/LO5k448iZRN3/7w6L8PR6dTcfzKnRi/Ari92/v2rWw5DDmebgNX2i+R1xg3p5HWAmcasWRB95i
-	j7qiP/URKau3hcFBGdhTJVyGhBOfKEb6n9Si3amleAFznODe/FpjGmmICyFa3E/B9UVPfbNC86A
-	25b/I7FpFBv+W7yTDUN2gQpqRDN1/5yJh746xUEThNDIt+2zr4eUrYFaEvzy7zXH2vvvjNU2Hwb
-	1mnAhmV6Qx0o0QhDg44h2hyDkluYzVMnTgZigpaqqS7l8jt2LZHhJgeIdV+nb2CpCV4bAHAPv3x
-	DYYEJNYZ6gksmRhcoDXZMmy8sBx97eHMUnOh6L59Ktau+tGRzSihbo1jk5MVYoxcpuXskoBx/mV
-	0c2GzwzQSxmpt/dyf9u8VXir4TTQFTP1PdbV4wu+d4JJGKeR5ji742LMEGHPbeem+AHbRh7RHve
-	BMWkjDSJLoWggPRvBt+7lavMECBnUG/B5NaKCJNZLtSYrLGV84q/gyZlYefpppHXQlwDmHpZQ9M
-	3U3y0xGgwGj0k1iEV8MGfNMG8FezTSps/tqsCoevxAZ5pAQ==
-X-Received: by 2002:a17:90b:4d10:b0:3b3:b417:607d with SMTP id 98e67ed59e1d1-3b5e0649161mr295296a91.18.1796346405637;
-        Thu, 03 Dec 2026 17:06:45 -0800 (PST)
-Received: from localhost.localdomain ([183.96.175.225])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef80sm428128b3a.13.2026.12.03.17.06.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 17:06:45 -0800 (PST)
-From: Joonho Lee <mynameisjune111@gmail.com>
-To: Takashi Iwai <tiwai@suse.de>
-Cc: linux-sound@vger.kernel.org,
-	anton.yakovlev@opensynergy.com,
-	mvaralar@redhat.com,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v33 05/18] ALSA: pcm: serialize linked buffer actions
-Date: Fri,  4 Dec 2026 10:06:39 +0900
-Message-ID: <179634617928.15491.11328437719356026660@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <87zeunx4t9.wl-tiwai@suse.de>
-References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com> <20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com> <87zeunx4t9.wl-tiwai@suse.de>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EziCAAEA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796346465; x=1827882465;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=lrPR4b/sxcWEuTg2U1hV/12U3cP1ITcu03OXUhtfntg=;
+  b=EziCAAEAHmR0jnOi1c3hfgW3gt3sMoIc02LgkJYqtEr4kRsOjAQvz0sz
+   7SHYw3jVFoVlvtmT4i50FmVAv3RWJGuDv6AUjhafsziQ/Vg5uOhVI/gl9
+   dBzLWNHfwXkhiE2USjgP3PTMy92lek3Bfshb4t9MqGrrTBRPB+Tzt16xv
+   EnmSkmfCwxAvQVUbu2KUWVI4KiI/GAHaw3goKUQawkfXhx6ZGHyt5rf1a
+   XMDEv4ELT0HEKqPsWbKAiVUI3WOd09vmMExHxF7cdsB69ZSU7Fx5EY/Dl
+   X7QMEIHd/gDGf6fCYasTZ9u7tPfYOmiNGw3hLbvcAoL6wvKibcYVqjucZ
+   A==;
+X-CSE-ConnectionGUID: r6r1aMJGTpCg2tMI8Ux17A==
+X-CSE-MsgGUID: lLGt0Ot3S9unj264uA/oXg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="75160"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="75160"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:07:44 -0800
+X-CSE-ConnectionGUID: HSM3OwxXQ32u6pdPv+wzmg==
+X-CSE-MsgGUID: LtmhY5ZlQKuDrDrzHIPqBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14232439"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:07:41 -0800
+Message-ID: <495f7167-a246-424d-8054-904c29bd7ef0@linux.intel.com>
+Date: Fri, 4 Dec 2026 09:07:38 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,12 +72,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] perf/core: Avoid NULL dereference in mux interval
+ store
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ Dapeng Mi <dapeng1.mi@intel.com>, Zide Chen <zide.chen@intel.com>,
+ Falcon Thomas <thomas.falcon@intel.com>, Xudong Hao <xudong.hao@intel.com>,
+ Hanxiang Xu <xuhx@hust.edu.cn>
+References: <20261102005905.2017784-1-dapeng1.mi@linux.intel.com>
+ <62a74e24-153b-492d-b3bf-5b5500092085@linux.intel.com>
+ <20261203170757.GQ2668804@noisy.programming.kicks-ass.net>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261203170757.GQ2668804@noisy.programming.kicks-ass.net>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Takashi,
 
-I checked this on for-next branch, so I'll drop patch 5 from the next
-series.
+On 12/4/2026 1:07 AM, Peter Zijlstra wrote:
+> On Thu, Dec 03, 2026 at 05:22:22PM +0800, Mi, Dapeng wrote:
+>> Hi Peter,
+>>
+>> Not sure if you have bandwidth review these 2 small patches? They fix two
+>> issues on perf_pmu_register()/perf_pmu_free(). Thanks.
+> I think there were similar patches already committed. I'm not sure which
+> bits went walk-about. Could someone check against tip/master ?
 
-Thanks,
-Joonho
+Yes, you had fixed the two issues. Please ignore these patches. Sorry for
+the noise. 
+
+
