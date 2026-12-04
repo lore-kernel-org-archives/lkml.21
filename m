@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384557;
-	b=tVnlQOdpuHsL/2WGK1Xf+rcZSviPT3YzIL/XhXprps1PNYcjPsdOdVzKvQkXNDqFIpHy
-	 XzFnz7MHaX581Q4Y2a5jC7uFY5DVdsm2uV+2EV1EHv2H93WQQBowpIOgPL4qTZ2mOtIiQ
-	 hpqM7XARxJ8sDKOG1MlCq0MrqOMjMai8wXXG2nij6zqQAyibvsWVWHbV5t3jQxym1FRvB
-	 9TV1ZXqHWLKwR7Vbw4A/WdSPDLad+yXKrnwrfVYF/tcJRv6DffBNiz3yXgquyr4TDpN+r
-	 L9HySitWC0h8MObo61eRcVmDw9WvuczK4LJ166LqZUMtwYG/lIjAkxxHU1Zw+0DbcUQ==
+	t=1796384573;
+	b=4zhxnmrQ3CHXh/NHSPH+YicQarzRnopPzSm5vQnrZW8WzFwOCynjWXjfSmM1N9a5M1Dg
+	 cuNUkfDAcyH+wxol0bEDa0QsWNiqouCuYQEbT9ZFEn4NMDfA8peiyl2e+GxT8IV6kmrJP
+	 0QWDdCxKdP4e5gBvR7423CGVLjxNlExfPeHc8sb54a9LLnyPLiQ9SGnt3Ccs4/vYsNiat
+	 mV3pfsaDJOZodefmyGv53PTURikmGT6/6c2Bv3bEZ/FGEJzZaWar35HAnqArPDf0MDXQ4
+	 dHt6XSbkwOqvo52wFgW8nBclr9GxQpztAxjZZpcqS8xXNJTXH3V7OgyEXM4t0qRgzkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384557;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HRFecsKiviLI00LdHa0vtxgn1AAZzptrHtrZQ2ISnd4=;
-	b=PV5Klo65ZngVpogHLX4uGI27w0+/4+6zgSl0ryP54Jsldw5uUGEwvpzRYBi0qdlMtdyK
-	 4MY5rSiOWjAwYP4kI7SQ3N9OX3DBsT5ZCMPf86n5CNxjiH4pY4/EJhmhYawLwQQWKkem6
-	 RaSS0GjT8EjOXCi44Wp5kFamWs07uH39vEI6tbIB8sAF0kdBiE1Onvdq6c+qBNYsEXAa3
-	 gnXoXSXn5PCujePeGwUTTWsJa2JVEqdH02UmL7NSPKICVRjxnRveHO+o2uLLw+6E5ZRV3
-	 DnirzCoIKp9NPyqfPGSpnul2Pa982BlyxEXhU1grVrELNSBKkW43sEMpwzZwh1ZmQBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=IuC2mdF7LSjbL8lZ7v/GKeUviyaZU8rm17VKP/Slc2U=;
+	b=2MJlZ+lNC3+KtBLbeSfFQBwCe/79AtuuN601vBNrS40UixGzncaTUg0kN++t+DzI/nMw
+	 aKzjg4SijdXr5gTKLd5yxKVwK3cSt7kvCdaut3ma4j84Q2or7383youcxSg+1qzddPAFg
+	 LdWiJbY1B7xLiXJddc+gzTGTQkHEZB5tHRCJTl+VnzwCt4uYCX69dqsRzPe9ofm7mdn1X
+	 lqxq3D8AXsM2bxtWnoI4bI7R7u9+ooDpuEuEJc0I+fyzMg9tDYduExdEytQ3rMO7/vW5E
+	 IuZLbQkl3XhNGiBoOwiVvvv4my3cz05tJkLJdSrFOzVFe6Uc/ecynAZXUDRWo2IbN6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="irRXj7/G";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D7K7PJyc;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626E7606A322;
-	Fri,  4 Dec 2026 11:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1623C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1623C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irRXj7/G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FE51F000C2;
-	Fri,  4 Dec 2026 11:42:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384557;
-	bh=HRFecsKiviLI00LdHa0vtxgn1AAZzptrHtrZQ2ISnd4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=irRXj7/Gvp4DgFewbkAP96mAk1j0msE2ZUqgvwon+sUWsjGftVFa/PHcHF+2hKZ3Z
-	 dT40+WyPtCDDu7KqzigPaItQrWpOpsDTIpCC3o52pwMqv+g0GM9qtkgFXutrCQNFGW
-	 zwKezs26Z4qpbS3ZRNxn3cXCUij74WeWwS0rmF+E=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	David Laight <david.laight.linux@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Waiman Long <longman@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0193/1167] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
-Date: Fri,  4 Dec 2026 18:53:40 +0900
-Message-ID: <20261204100707.089924102@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D7K7PJyc
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3869865a304so2526864eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:42:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796384572; x=1796989372; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IuC2mdF7LSjbL8lZ7v/GKeUviyaZU8rm17VKP/Slc2U=;
+        b=D7K7PJycYy/fs15SbDx7cLpE1jFrd2mc9R1MWgLDxro4nBooLPWJOaqA9YCaI+eGnq
+         v87zvYYKBrQpS3GT0yTSOwhb3Zv8FR+fbOiAhiZQbUvjWeIAwtHBKCcRLFYTkvrnvXWF
+         B0YEOjcuJRoRLOWuEI9kiscq9ZoyeimcRIfNwG6QRaAIrAscZv8ADLdOjRY3YWXHtrss
+         RqpqjkThi9lSzXUCA8Zj9VgdPcHVN6dqS9Riq+PTDCQWXwdND2ogBvw/PlnSvrzLl1In
+         yGzNmnpD9wU6NAioXXT2SDve2V3YG/uYLRDbML+HWd0VV3MqABaQ1OAOMGy0ob6rqLNW
+         sUmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796384572; x=1796989372;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IuC2mdF7LSjbL8lZ7v/GKeUviyaZU8rm17VKP/Slc2U=;
+        b=shQsd4e8/hmW7VTdos5uNGNSZV8axAEfrYZZOnwYZ03DWf5ZqWfJmcJKXMEt0Pwc7m
+         4Z6/BqXsvumdPolTdqBBszOIaGdBol1J7FVAza+JVy6Z5KNUgKdiQyMmhXx+HQDShZwL
+         yPCREA/OwgLSjlgPVnQ7T2L+khbnYHlzwRwkS1ecYSSBowwvAQcAjEkZsK3r3jw1qF0b
+         GNwP3aWrMx/79t7aiixeZP7saUwIWqqwjmNX9uznpD+ETu7e4s3/nm/I5m2duY9RzcEg
+         xX/BIbHy27IXL1U1/OBCXLQvIXPyz2efbQ670Jqx3LGINl5YsSyOnjZ92cHb5Xs241bs
+         HqYQ==
+X-Forwarded-Encrypted: i=1; AL+hErH9h6jLvT/f4eg+8hFtFeQuKrYoVaydmR+7baNrmnx4aOP3PfYldj36zPJ4eeCwvPwfmKOP+dombq2vFA4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+I64a61uBErkthIxp8je5SFN4QvO1r1F9fvklJJLHUi19UZHsv
+	tAueFJQTSIV2y6/i165YVW+o1BXNGbz9OKVhi2F8GVW2Um+5ZxkCx14++UKKNazoIW4FWK7MxXa
+	Vf/WPGWJA0vBNeA==
+X-Received: from dydd11.prod.google.com ([2002:a05:693c:61cb:b0:36a:209:2e4])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:693c:2a16:b0:386:a520:1029 with SMTP id 5a478bee46e88-387520d02cdmr1876987eec.9.1796384571850;
+ Fri, 04 Dec 2026 03:42:51 -0800 (PST)
+Date: Fri,  4 Dec 2026 19:42:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,62 +75,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204114249.2115343-1-powenkao@google.com>
+Subject: [PATCH 0/2] scsi: ufs: core: Support multi-run FOM averaging during
+ TX EQTR
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Brian Kao <powenkao@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Peter Wang <peter.wang@mediatek.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Brian Kao <powenkao@google.com>
 
-------------------
+Single-shot RX FOM measurements during UFS TX EQTR can exhibit
+run-to-run jitter, causing suboptimal preset selection when nearby
+presets have similar eye margins. This series adds configurable
+multi-run FOM averaging and full-precision FOM sum ranking to TX EQTR.
 
-From: Peter Zijlstra <peterz@infradead.org>
+Patch 1 factors the per-preset measurement steps out of
+__ufshcd_tx_eqtr() into ufshcd_measure_tx_eqtr_fom() with no
+functional change.
 
-[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
+Patch 2 adds the txeq_meas_loops module parameter (default: 1, range:
+1-100), repeats per-preset measurements with FOM sum ranking and
+majority-vote pre-coding, counts failed RX_FOM reads as 0 against the
+fixed meas_loops divisor while storing the averaged RX_FOM byte for
+debugfs, and leaves preset selection unchanged at the default setting.
 
-The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
-from the tail of the queue and puts @old_cpu back.
+Brian Kao (2):
+  scsi: ufs: core: Factor out TX EQTR preset measurement helper
+  scsi: ufs: core: Support multi-run FOM averaging during TX EQTR
 
-This is very much like an 'unlock', which is RELEASE, rather than
-ACQUIRE.
+ drivers/ufs/core/ufs-txeq.c | 207 ++++++++++++++++++++++++++++++------
+ 1 file changed, 172 insertions(+), 35 deletions(-)
 
-Additionally, on success (the only case where the ordering is
-effective), this returns NULL which means both callsites will do nothing
-more, there are no subsequent operations to order against.
 
-Furthermore, the osq_lock() caller will then return false, indicating
-failure to acquire -- the mutex must go block. Again, not making a case
-for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
-
-Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
-osq_unlock(), switch the ordering. This then makes osq_unlock()
-consistently RELEASE.
-
-Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
-Suggested-by: David Laight <david.laight.linux@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Waiman Long <longman@redhat.com>
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/locking/osq_lock.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index ebb1493915ce9..b3748ed287ebb 100644
---- a/kernel/locking/osq_lock.c
-+++ b/kernel/locking/osq_lock.c
-@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
- 
- 	for (;;) {
- 		if (atomic_read(&lock->tail) == curr &&
--		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
-+		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
- 			/*
- 			 * We were the last queued, we moved @lock back. @prev
- 			 * will now observe @lock and will complete its
+base-commit: 4ff20abe28d65a0c52f0b280008fcfb93c3ee2b2
 -- 
-2.53.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
