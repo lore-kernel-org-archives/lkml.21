@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363530;
-	b=Vt9jB2kGiyt9vY6tbvhY2p+U5inFS5LQ/ac7mEh9BfyE6rHCFWZXY+m3zMfPvqYLK7dQ
-	 QJwMeIX4hZGT1bI47IqFvOQONQ4nRHW/ISZkqyxS++Ab14E59J9oTTry6pd1bWAsfW0Gr
-	 gQS1Zn6PHfJE/10DRhVhjHS+wwoXWmpfopvfQM1/CW0ZNVXFoc2qYj2sMF3XQMKuXJ++1
-	 8fGoau75JNtzwW+wNH5ExtJcJ3vm4OJeBJ9/auTgxBUwRwcJqyqct2C/TsyBzGi9Bu/Yd
-	 f8ix1C/pJIduoWFwPj4Ek4b4pGbHr2yIDiy6uk0H8vWHn6iZ3Z4kaNPN6SN1MHObFpA==
+	t=1796363547;
+	b=217PWEPRy9EMBaV+FXLWE+HLlsVl39jbfpuHY0vD2QXqbWIAWxAK+ZJZ+lugVs7vf+Au
+	 LWHXW9EHmun/8pztsArT5R9zcZVsywIszBtsLir+KQDV/qDf4U/8gq5tnYnQtPljpgnvC
+	 BhhgAHp1AwbB3/PqixfbHMRob6RZ3ualvRDv2Wyl2UlhNqFTp+MT8oVCLLkRu+eSW4JEu
+	 0EPEcE2jRuD4dTDqyur92wsdE0hs2DEjq+yE4TrfsmOcwuVKg66bzhkce0l3T5noyRiQ2
+	 bOKfaNOpjOk9W8FSsqhRz/SjzHss1mE5gOMiytUPKw1jgcp6TOVLPeZ9Eva5VnRcZPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363530;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=3ZCiF3aeo/VtnUY4++QXd8bch07d+zFmp1xtu10LGEQ=;
-	b=h3VT/8wFAMwg+wVOEZItynY0XUOlduV5MxQy3d9oeydOIhahzQvm5QQBW+gUcIIMDJd0
-	 CGwvmDsfe1KLF3XPNYFW9BrQzKZO43r77CDRBlEbf1CQatyUvgl7b/vBsqbnOsGnactSp
-	 /nD+k/UlW0jn2nbK5YmbIdvnDyC4R5+/3C3iwdul6NjhLU0aMFa7DiC3nm8m15BNfcI/3
-	 SiIGNwzfTM/JhPcCCfQBMB4Wf84wx1y3SnwmGeJXTkYkE6N/9baAvU6vrDAiRxgULAUGA
-	 S8qrGTYGZVplIVCrkzpvvwG2kE3N8DaOr4AxNBkKtlUfEJ4LuoEqx4F/Aq9IoXAYXxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3NY+mUktI2CFMFV+M1VPOT4Pb3KyGcxUxP8Hj79Om+8=;
+	b=hCcoDlRTsngOkV0CITt5NpE281yPOeTiPN7QaEVM6ho3Wz0dIRCdQI5M/NjNikxOiB44
+	 mBVOIYSnMmNW0EKFXlkDwOpW8IOlqacfOUYIw5wXexB2Rsqo4UAHtnQrnntK30zaxQe4j
+	 N2wXRG+bj9D9vJL58GH40aIPg01s2xZ64gNM+4irtAo1qhfXPGOG/VhwN4qFS4jkGmE2f
+	 4LqQ+wTIj6AXRQUCQqazOWMqB4XhOFMcEqcavCHFkMkWeuaw6jwYLcBJ1HnITj73hrVd8
+	 lP1AqKhgVX01qTich4PG/I9q5YvJ1XczA1n7A1oYAUuqGY4IsIJy6pfVQJCsyGf1kLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=fr7rzIQ6;
-	arc=none smtp.remote-ip=54.206.34.216
-Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4KjIg9l;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A07606A322;
-	Fri,  4 Dec 2026 05:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A07606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AAD606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17AAD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=fr7rzIQ6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796363517;
-	bh=3ZCiF3aeo/VtnUY4++QXd8bch07d+zFmp1xtu10LGEQ=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=fr7rzIQ6wSuJn3R3woytDdtG8/CeNq+vEXeJE5y9z83qP1fuq7RRVLf1PIlDMkoVC
-	 PoawBnWS8yCnVX8givcKBYfAkokM/Iwc0L0jfiWPaTRl92w42QF2h9m6maLq44JKKm
-	 C1aS0bZR8fBqkGg6eZAN1WLo4LmqS5ISsFDW4xfE=
-X-QQ-mid: zesmtpgz4t1796363516t6952531c
-X-QQ-Originating-IP: /c27nn0+7eIH3FC0LwZiUjuuA22jjSy38VG4la8FalU=
-Received: from = ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 13:51:54 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14384927089775533966
-EX-QQ-RecipientCnt: 13
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4KjIg9l
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c14f3dab0cso313428e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:52:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796363545; x=1796968345; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3NY+mUktI2CFMFV+M1VPOT4Pb3KyGcxUxP8Hj79Om+8=;
+        b=n4KjIg9l9bEbE0TJFcDoVvq4IYyVvyOBjw+GpD/REzYuBf37kpVl/7sXj/YSj+09p8
+         PjTT7RZvkiItNI/Unfj0hkpVfAOudw3TbvoOdrK+jQ7B/jHVXKVwkEI+/XqGkpzJScw6
+         cBRa7V1/bD6mTbeUy2sgnNJgZXLNKAnMAg4s2hD9B4Mveeq/2VKDRNPfL6yykjxaGQ4a
+         2bSG05C4e76JYkL0nkmvO6GhdnmXnjNPwvMCszV+eEHoCuz3Xys7VuZD1Uh5v7VvfHuF
+         v3LTnoigQPhJFyz3LFFI5wFGUL5azTNlzrZAZlY40BtX/+VgNqDYX4EVvJjM04qqeq2K
+         OWfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796363545; x=1796968345;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3NY+mUktI2CFMFV+M1VPOT4Pb3KyGcxUxP8Hj79Om+8=;
+        b=wO8y9mXUiFI/kp6SatIaH/VyZDUf6IRueFQrpMbWTPBfwIrrOFIzIxy4sJ4lIHkMiB
+         Oko7zUkpVuqcAToT703YSmk0ZnecIPgWfUbz/4i6AqatuGm3YNMXQMARf4h5Y5urAf5e
+         SlC1CIr3w7c/HhzplE2osHC3M4/mgGbwYMKv9ag1mu0rU050/HAsotgbpJY3505rZP6P
+         NoknH3ykg5xRIVRRJZLGB1TFP2FQ9Kh0rCkV3n0yDb6LQdpVDq8crmsjKlNrRFzZjyAa
+         99NT6NyGX7sKqpMfKvnRjMAHOVjmCvMgw4BxOWyqYjWqY/hBg3pwa4i/r+Pgy1fFqLac
+         kAaA==
+X-Forwarded-Encrypted: i=1; AL+hErHtzUZIbunbAQPTgCnZvC0yltYzFGu8Z9MQmG8AxgMTIU/5GDnXDwvJvQc8coN+SP/+Ulz9XTsEPIizYUk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ajsixp7DMG9tPVIJwZu7TUnfICiKtst+z9hLS6PSIJf8tnbdq
+	WkeLXblQnHZvniE4aLk5YN2hqKvI9tSiDoqo0f6fRU1hQvroKCOjwRG9
+X-Gm-Gg: AZFdTZeF+tmnrStM52eaejP78ukRXn3f91M49B+wdEjdxr7kBjs5yhW0ulmHBU4wKeR
+	zvAMkGKihDp5xzXcEn6UkdfEQO/1Z+EIJVAzAOFxK18lzs/1b1gJ6YW0qNb8QBhKpTwtjsdn1u4
+	Hxo66YCjxyUhp5fwYfmwd1tisSor+bvGm/tKYBpqNstPLw4ERQH0LD5FEDMWTEwN1VzyavI85sM
+	8GoB/W1VqP+Hh5VgJw9LdIsEDjdbC7gSUgoy0Ln/3Qe8XCNku7Iazhnwg9YTMf4AhaM48XoXUrz
+	Nw/CZin6Tt7gEkR/mGjQoVYBnG7TY9byMTmv+EPUfM0geC/DopkwC6hUJHdL1lE8xk/OB0pQXg7
+	Gjj8XOBSW+sOiRVUvdFAJrQrour3Z3N4W5pgesqb6WlA1NKJtklEcujNCxoyra1u9zyBdhedBMM
+	JEscDuHGYmgWfzXbrDd/lpFwpSM8S9gRemK73QHhVGV0pn0Xi9dT36LG0Vlhp8hPmsDsbKra+6y
+	j23UzD6tSXcIen0VAaXrlcC/p7AH2jvJwibvKtiwb6Gj3ia2v9ILnzYNUGNkpt9KTT1HrbeJK9y
+	gWMyMzMmqA/291T+ct+6P0ZPcw2z6/qkNxpUrT1KYleDwgzurpOw30LzJtJk3r0A1FRXTNfq2rr
+	gREMGxdG7
+X-Received: by 2002:a05:6512:a86:b0:5c3:5bd9:4b8a with SMTP id 2adb3069b0e04-5c3861a9f2amr187830e87.39.1796363545088;
+        Thu, 03 Dec 2026 21:52:25 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00378ebc6sm4119511fa.14.2026.12.03.21.52.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 21:52:23 -0800 (PST)
+Message-ID: <25fbd4d2-1629-4eee-b398-5122bb3ac08a@gmail.com>
+Date: Fri, 4 Dec 2026 07:52:21 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,82 +92,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 05:51:53 +0000
-Message-Id: <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>, "Paul
- Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
- Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Troy
- Mitchell" <troy.mitchell@linux.spacemit.com>, "Icenowy Zheng"
- <uwu@icenowy.me>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>
-Subject: Re: [PATCH] pmdomain: core: connect consumer with supplier via
- device link
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Ulf Hansson" <ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com>
-References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org> <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NNCgUTg3ctKTrQuiUwtv5JkCW0oNatpB5RwFQTtHrILZN/Q7rfcVFQB/
-	+adBoNnUjCL4tpekUOzedJ8JTnLyhXP/wfWGmWk/IsxQb/hJzoYiHD8tGEKDI++CDXz1iLW
-	zTDCtQcIwfJPO/tvIk2TMznwpKh6NXEBJ2fUOxlO5bIASN0ztaPm1It4GTRthLpSRUIQkyN
-	5ShZXPc/qQxzfo0dQPvLgWKfJbL7pj1dLXhBzlsAEUYZ0pnjFnmvVd7U88c/cGsG0nICSkE
-	fLMgueZWKzhy2oKvG6+8DQCaxs0dh/3cbIhniIVppi81RMOc+xjAogZ5JNY/pwRcZAnam6X
-	Z4hvf0UFjo0ukI3B+R1d1frb6TGnr2Hp+Wi4KFlbEypozm6NgXW0mV9tMaElHdGwbESGk1l
-	qB9Gima2IyBZSLqrkR7XdD2+vEytKFxS2XVnYBsR16uALtW+Awx3+ht/xpV9Pyp1RdbQeZI
-	1CuLlsl6ipL8MxKri/fSta/3DWYq7RreTphoGjz5sORZSQWe+8/aXxBpeMMDk6tFrLjd7zj
-	zl2+KseXa4OBsWv4CubafRfFShAkL+M5A67I/ZAknTAWcsAvTjglp92JLDXjlu0lm4ulQMB
-	tupcG0Q5awrbAXG9PMHIBHPdptaEJYbR2F+hTHzpqkM+2ftneNIr0No28QKPkZ32pS5V0S9
-	XYbldKJyx24Q8fzeOAeAj8A4fsEWRV2VURiUb6BjYI6BitoLQFTnSICYzJ/bsSFiD05plSU
-	SJKt9TDBraJKuwa3Tt6tOZoRmbd1yC9C69oggF0qKT4t1BchGjW4XGvNNC5+f77qn3c/LKu
-	NQGepZPcifdsxOdJuHgUcNzGzi5EUv7TXfeZnEOXF8xcZONWCKgi16QgOmu5hkjibISHelL
-	oQ3QuEtiKGT+Z9+JwPs4ujAl6tf3v3UUGvaZg/olkbx+1s0hDJgdBJ0mXaMvczUdh1IwL3W
-	xhBXqudJWgq3CQFNp2kiZ1IajdMeu160nZhv4Spbd9UmrMQ/5RaMENLfshYLRGHv9sp1c1o
-	q0wLPT50/Wl516XjYyOE6hqlU9FkcZ6YbbZF0GiJue+qKHg+IHdE6RUPtHBzn3KJC3uRzo+
-	w==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+To: Conor Dooley <conor@kernel.org>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+ Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+ <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+ <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+ <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
+ <20261203-nephew-sliceable-d4971671b194@spud>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261203-nephew-sliceable-d4971671b194@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On 03/12/2026 18:36, Conor Dooley wrote:
+> On Thu, Dec 03, 2026 at 02:10:12PM +0200, Matti Vaittinen wrote:
+>> On 03/12/2026 10:35, Conor Dooley wrote:
+>>> On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
+>>>> On 02/12/2026 20:05, Conor Dooley wrote:
+>>>>> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+>>>>>> From: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>>>
+>>>>>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
+>>>>>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
+>>>>>> DAC and BD7971x having 10-bit DAC.
+>>>>>
+>>>>>    From the driver there's more differences than this, and that's what
+>>>>> justifies the devices not being comatible with one another.
+>>>>
+>>>> Thanks for the review (once again) Conor!
+>>>>
+>>>> I think the compatibility breaking changes are actually resulting from the
+>>>> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
+>>>> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command was
+>>>> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
+>>>> word we have on BD7971x family, required SPI protocol to be changed.
+>>>> Furthermore, the size of the DAC-word needs any ways to be visible to the
+>>>> users so they can use the full range. Hence, the DAC-word change from 8-bit
+>>>> to 10-bit really broke the compatibility.
+>>>>
+>>>> But yes, from the driver side the changes look following: The SPI command
+>>>> was moved to the first 4 bits of the transfer, DAC word was increased to
+>>>> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
+>>>> now required to be zero.
+>>>>
+>>>> I can mention above to clarify things if you feel it is important, but this
+>>>> really was required (well, DAC word shifting and zeroing the last 2 bits was
+>>>> not) because the DAC size changed. Hence, from hardware description point of
+>>>> view, the DAC change was the big thing.
+>>>
+>>> I believe you that the lack of fallbacks is a requirement, don't worry
+>>> about that. I think we've crossed wires though - the 8/10-bit thing is
+>>> already explained and it wasn't that I was looking for a note on. It's
+>>> the lack of compatibility between all of the new devices that you're
+>>> adding in this patch I was talking about.
+>>> I presume the answer is going to be channel count/capability related.
+>>
+>> Hmm.. After re-reading the patch, the patch itself has this information:
+>>
+>> ...
+>>
+>>>>>>     description: |
+>>>>>> -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
+>>>>>> -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
+>>>>>> -  Datasheets for BD79702 and BD79703 can be found from
+>>>>>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+>>>>>> -  and for the BD79700 and the BD79701 from
+>>>>>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+>>>>>> +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
+>>>>>> +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797x3
+>>>>>> +  has 6 channels.
+>> You would like this to be explicitly stated said in the commit message too?
+> 
+> Yes, I would like it spelt out. Often channel differences don't produce
+> incompatibility because it's taken care of by channel@### subnodes. In
+> this patch, the diff doesn't cover the whole binding so I can't tell by
+> looking at this that this is the incompatibility.
 
-Hi Ulf,
+Ok.
 
-On Wed, 2 Dec 2026 17:09:44 +0100, Ulf Hansson wrote:
-> > +       device_link_add(dev, &pd->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
->
-> To properly track the consumer, we need to use base_dev instead of
-> dev, as dev may be the virtual device that is created when attaching
-> by genpd_dev_pm_attach_by_id().
+> Notes about the sources of incompatibility is one of my person crusades,
+> because checking that wastes a lot of time on trivial patches, that
+> could otherwise be entirely reviewed from my mailer without checking the
+> other patches in the series mid-reply.
 
-base_dev makes sense, but the consumer is then unbound from
-device_del(&pd->dev) in of_genpd_del_provider(), under gpd_list_lock.
-A consumer that is itself a genpd provider takes that lock again in its
-remove, e.g. imx8m_blk_ctrl_remove() (disp_blk_ctrl consumes
-pgc_dispmix on imx8mm), so unbinding imx-pgc deadlocks.
+Thanks for explaining the background! I never thought this from this 
+point of view :) I see the importance now!
 
-The return value of device_link_add() is also ignored.
+Yours,
+	-- Matti
 
---=20
-Troy Mitchell
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
---5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxJU+SEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC9lcAD/ddN7La8vYHMI
-5qNY1KQt5+6zJIBXqeW7/Jnyth0B+d4BAMMlfvVgoi24jS5jJmXIMXlPwGUpoXLN
-i/DszRYJMkgM
-=Z/x9
------END PGP SIGNATURE-----
-
---5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f--
+~~ When things go utterly wrong vim users can always type :help! ~~
