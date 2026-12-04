@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387241;
-	b=FZRVLFUH8Q731rjFNOsJKtBTO31Bd6wsUi9ho7Mgj2cblW/5rtMbv7MTXENO+N2t8f3+
-	 0mFBIvWxemSeWvwJCVV2ZGlD7o7pe9Jw4g34LiNRUMBZ5WrPWK2/mzm2SIIwvQAWvwE/e
-	 5jIFJoUxrj7y+jZ7Ar3MMWQYkBzoNVPr41kpaLaDlunK/fPirQd4usombcXEH+b9rnw/P
-	 ETVTTGRNraoYllPdih937HWMEPBg8iVXGEVA8jNStQiCUwWIT3wAgAVxq2Mn67LV7uyx/
-	 +McsfpG7gJmLz/0k5HqPzREiXKs+Qv1o8Clqpk9O2x72belRM+vNI7HpgkYUhXzXcOQ==
+	t=1796387266;
+	b=BEaDLk9vWny/ZI/w8lcZEqOmTrgbDgZD8divNNpRcqtENRPl3rT5t/q1Mtkwq8zQjj6X
+	 FSK18Y/wAKS/mXyqdac03dSZTAUSCpMX6lXS3I39AjgE4lCYuaiz71WPxCH4fp1hmfKv6
+	 WWXYPXX6epS0vF+fDXb40Hm1cShOFPST6VZMmFDyYHlWJB657j1V76Z6g1V7dsMF0SWl1
+	 mZbVYhEBkICPIL8Vrculr5XHiw2VZPSSRiNJr2YdkSHmbN1E1a+wHJ5GpOUO5ombZNNVh
+	 R6SWb7qC47JqOwGxGmu+q2s7OYO1xaTji/+oWuaBjhBI6zAUg2U0WBh8LvVax/a0IzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387266;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
-	b=TPbwsvHT3cN9Cb43n/mKfLuzbOKFcy+oe7EXwM62qFOTHGAIL8dLCZx/wEne7QI7wSub
-	 C+BwsbZpRregHkXmWBoAjGYRxYfr52SkhzUhnwOq2zRc2IG4AAsiBnrbBgjfRUyGVSxN3
-	 n6JxMxGZyi9Oc8rIz12l1xPqAaJuRZbcXUC+cNLh8G0Yi7abEJZ+KZclb63gvB/EowBPo
-	 ZT7ScX/DvyW2j2kVa295kSqjbm0e8RPJJkmmP+m9Ehv42tUjaAOiIrAS5fLS/53e6Bu3B
-	 XNhdGwS9HSIMUml8Ztkr5lwIfobl5+UPBsEnhZoiPhOS8kHOu6rUZ7+MTWRb1W0pVVg==
+	bh=MiQm8ahe93T16vohOGU/Aeyr0rmHxVCgpqi0NgSwVkQ=;
+	b=w0j+Wk+VuVfprvESFXvsgBSXxTgKsrz9Jc3L+kR4x2U5HqkvB65RHjqrsMkaECc2aRxj
+	 dKnWnPqOKYROqR9QgQTaXVerb7Vzu1sa6spcSGeBj072nRsMEZ1w+Fe0cekKfJCPHlB1l
+	 NG+1wd1ENanfbJJqFqBrD8KyXVMwawQuZpmi56LLDUNaCAeaDPhuDrU8qBGK3XDMP0At8
+	 N2mz6TvAqOH6ueQrzRuCPIe/4D/ANw5pQ8W86Gas6vAXFg5Xaqzwa+CX5ZaqfVhYlyvU5
+	 VzLHyAaAWzQyQ3dTyxcx06IZZJVtyTGWWeEP2AlSVQshqUYfaHKF6rrvGhbi/P7gqew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OEHKdi1/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399BA606A322;
-	Fri,  4 Dec 2026 12:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A6B606A330;
+	Fri,  4 Dec 2026 12:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0381F000C2;
-	Fri,  4 Dec 2026 12:27:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEHKdi1/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F9B1F000C2;
+	Fri,  4 Dec 2026 12:27:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387241;
-	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
+	s=korg; t=1796387266;
+	bh=MiQm8ahe93T16vohOGU/Aeyr0rmHxVCgpqi0NgSwVkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uluLfB22D58gXaGVTlFEUvAuPIEE3dRA31g6Vyw69XmO8TEsDbD/imTgKx0zz+SUb
-	 4ifwW5Ib9vW3C+mE6J7QqokXFM1x5ZGKJGyfJWkWAXurOXQr+p89Xt4stsB0MZ3dhY
-	 qmhlbUDRo7L+/b4eJZ9ybHTrRLFGMkY5aKd7R2zo=
+	b=OEHKdi1/9Vs2xmhxB+Q9309mBH5+sCz2brEpww7E7iloIOP0dJCC8b4p0i0NmZNwZ
+	 1SwvsEnpTEouKW7MhRHjuaojCvWHKUcfssBM8YCeLtJFHJGf74aSErfBlUEcXn/jix
+	 6LUqCIzryVcc0jq6lwS0t/ZnIfqwm3Sq0fZrrNYs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -48,9 +48,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Waiman Long <longman@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0145/1059] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
-Date: Fri,  4 Dec 2026 18:54:36 +0900
-Message-ID: <20261204100647.973149444@linuxfoundation.org>
+Subject: [PATCH 6.1 0146/1059] locking/osq: Fix unlink queue corruption
+Date: Fri,  4 Dec 2026 18:54:37 +0900
+Message-ID: <20261204100647.997619317@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -74,27 +74,13 @@ Content-Transfer-Encoding: 8bit
 
 From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
+[ Upstream commit 408b129aac48b574c0c9d11137a89eefba825d5d ]
 
-The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
-from the tail of the queue and puts @old_cpu back.
+Very similar to commit 50972fe78f24 ("locking/osq_lock: Fix osq_lock
+queue corruption"), make sure to order the prev->next store against
+the next->prev store.
 
-This is very much like an 'unlock', which is RELEASE, rather than
-ACQUIRE.
-
-Additionally, on success (the only case where the ordering is
-effective), this returns NULL which means both callsites will do nothing
-more, there are no subsequent operations to order against.
-
-Furthermore, the osq_lock() caller will then return false, indicating
-failure to acquire -- the mutex must go block. Again, not making a case
-for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
-
-Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
-osq_unlock(), switch the ordering. This then makes osq_unlock()
-consistently RELEASE.
-
-Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
+Fixes: 50972fe78f24 ("locking/osq_lock: Fix osq_lock queue corruption")
 Suggested-by: David Laight <david.laight.linux@gmail.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
@@ -103,22 +89,94 @@ Cc: Waiman Long <longman@redhat.com>
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/locking/osq_lock.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/locking/osq_lock.c | 60 +++++++++++++++++++++++++++++----------
+ 1 file changed, 45 insertions(+), 15 deletions(-)
 
 diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index ebb1493915ce9..b3748ed287ebb 100644
+index b3748ed287ebb..29597052f442c 100644
 --- a/kernel/locking/osq_lock.c
 +++ b/kernel/locking/osq_lock.c
-@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
+@@ -84,6 +84,49 @@ osq_wait_next(struct optimistic_spin_queue *lock,
+ 	return next;
+ }
  
- 	for (;;) {
- 		if (atomic_read(&lock->tail) == curr &&
--		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
-+		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
- 			/*
- 			 * We were the last queued, we moved @lock back. @prev
- 			 * will now observe @lock and will complete its
++/*
++ * Set prev->next; this is the counterpart of osq_wait_next() in that
++ * by setting ->next the wait is terminated and progress is resumed.
++ */
++static inline void osq_link_next(struct optimistic_spin_node *prev,
++				 struct optimistic_spin_node *next)
++{
++	/*
++	 * Suppose:
++	 *
++	 *                   tail
++	 *                    |
++	 *                    V
++	 *   CPU1 -> CPU2 -> CPU3:
++	 *   n: 2    n: 3    n: nil
++	 *   p: nil  p: 1    p: 2
++	 *
++	 * And this is CPU2 doing the self-unqueue concurrent against CPU1s
++	 * unlock()/unqueue(). Since 'prev->next == NULL' and CPU1 will be
++	 * stuck in osq_wait_next() until the below store of 'prev->next'.
++	 *
++	 * CPU2				CPU1
++	 *
++	 * next->prev = prev;		osq_wait_next()
++	 * WMB				MB
++	 * prev->next = next;		next->prev = prev
++	 *
++	 * Without the WMB it would be possible to have conflicting stores
++	 * like:
++	 *
++	 * CPU2				CPU1
++	 *
++	 * prev->next = next // CPU1.n = 3
++	 *				next = osq_wait_next() // = 3
++	 *				next->prev = prev // CPU3.p = nil
++	 * next->prev = prev // CPU3.p = 1
++	 *
++	 * Which would result in list corruption.
++	 */
++	smp_wmb();
++	WRITE_ONCE(prev->next, next);
++}
++
+ bool osq_lock(struct optimistic_spin_queue *lock)
+ {
+ 	struct optimistic_spin_node *node = this_cpu_ptr(&osq_node);
+@@ -107,20 +150,7 @@ bool osq_lock(struct optimistic_spin_queue *lock)
+ 
+ 	prev = decode_cpu(old);
+ 	node->prev = prev;
+-
+-	/*
+-	 * osq_lock()			unqueue
+-	 *
+-	 * node->prev = prev		osq_wait_next()
+-	 * WMB				MB
+-	 * prev->next = node		next->prev = prev // unqueue-C
+-	 *
+-	 * Here 'node->prev' and 'next->prev' are the same variable and we need
+-	 * to ensure these stores happen in-order to avoid corrupting the list.
+-	 */
+-	smp_wmb();
+-
+-	WRITE_ONCE(prev->next, node);
++	osq_link_next(prev, node);
+ 
+ 	/*
+ 	 * Normally @prev is untouchable after the above store; because at that
+@@ -196,7 +226,7 @@ bool osq_lock(struct optimistic_spin_queue *lock)
+ 	 */
+ 
+ 	WRITE_ONCE(next->prev, prev);
+-	WRITE_ONCE(prev->next, next);
++	osq_link_next(prev, next);
+ 
+ 	return false;
+ }
 -- 
 2.53.0
 
