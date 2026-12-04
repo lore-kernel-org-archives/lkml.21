@@ -1,106 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415827;
-	b=BskUTjUCKwv2YEVSXteqsRpbuIAqyn9R7hdOeZyPa1F0JEItVr72jk0Qyt8n05nicN5H
-	 C6NIQcmJHKunuTmLlbN3OY8znO3eu8F49mSHefM1KFJONiHxkLrUs7SgqK7oQzR62ntLS
-	 r1U8sDTTwcEjQSQ+hQhpU6UIA1z3LyT6hoB7QxbpKTsIboaMskTTi9rp3RjjWPv6cZpqM
-	 zChXA+vl21UmqwpG94st4qNqxE96YHybHbpmGCnCDPrg/3FZ37ugE5/Cgd6K/Ljdd2s2S
-	 nmF/dvT/UvtliJzeW4ItVRnRy0VquHmUhmqzSCVf5HgFK2h3Ag6h/X0jI9OoG7Spawg==
+	t=1796415844;
+	b=CiYYIyuCh9aa2lAqS6hZbB3ActjO3tknjQJRB7uF/dxrw4z1RxGlwc74DKjDz0LpHt4N
+	 eN717QCP0Fcomw7qS9BOFXcwQOsi7bVy9CsrVV7aZ4F6taJNhHvAc94kKVKnAfMwYe4lN
+	 P+Ym+nhqut1tfBkwHpHbtoFpup2bXdVNH1NjrvEC9ESPaRrHCS6YV45xksBAaQiiPSn+S
+	 SSRaiKWGnx8Zo2wGDEjDJXgO1GaODCesVZETBK7bs9iG0QL769/nL0HDW16nwVcIb9SRx
+	 MZYyzSKvHO6JmKx1C8oGHSkyJ4x/5nHr0nqO9QLFH3j+dDtknXmJM5pF5P8pS4zA4Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415827;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
-	b=CLJyhWc069SqzxuTWcxlBXe/s2UvvHeGCrMk66IAK7cDb+iJX69NG0bq52UTx5KpQnKv
-	 Wr3yw0guMm8zYFJf4pKZTg+TOjsdSVuDCyDwGckKMV5ScMvachphzr3tq8SLWX3GpD/PQ
-	 JR11F1sOUkfSG8wCahpQknzPW2cxy3adiRHy/wdNsigJqZ2mIZpMBxejz0efNIOujGbFh
-	 aVCp22FbMU/2FOfaUaxdk7ppSmyvGqxclAusSUoGQ/vb1yS1Q4kc1ornpv3Yv2mX5a0vY
-	 75EN8fxFHoI2abh35BeRtrgscpFp72tEZkUBKkRszOV3SGJdWevS2O9iGWQK8wYgDFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
+	b=r2WHy5qqw2ZAS9jaZ0bl2xlSKU+6tLNFv2amjH0SPT23y39np3VlIaXMp66UL1IxWzrP
+	 8wq6qMcaXeT6pR6YnbZKTNIbPDNBwVx6InF37IE+KkhdK3DIMIQcgOD9bOa1szAra/1sd
+	 3a/mxMz7lCj0gMmh1mkNWJEJhLipeLW25eLE3sGz/3pHwfdL4mx/vyrb31XTCv9wVizjp
+	 of7aZVhfL6xAcz8qSzL6KNIpMIcHEaFg7iNCPIGkQ5tX1jjagXUgbEGTBplRjSE5ExXPj
+	 enMqxzetQNjajolr+3MnA9PduXSOgGbiUnxa1sYweRTUR89hNju1jhdtZVgNPNt+V/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzbot7l3;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEA8606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEA8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307C606A32C;
+	Fri,  4 Dec 2026 20:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5307C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzbot7l3
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38699cf08dfso1764751eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:23:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796415826; x=1797020626; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
-        b=dzbot7l39lrMRkxFGPzOsT3YtaS06Mhb2a/xdy4MDPGBuBft/2/JgiPEU0jNSsDjnJ
-         iJ/zbTnVMx7lxQsqDDxxD6M+EU6g1AcAThmnqTII+uLXOlJTnlvw8bkvwe6ifWOo9xnJ
-         Q9qr4oLlN7khauKhzE+kpsgj/Eatvg1r84NUbHiBHRD6M8WK4sVeEzWb47ciou5Ck3qU
-         VcGrzA0HqL3n9zGIeUmnpFvDI3yn+pmRsYzhmNzgNveRqY0P1re0WlAUmOsAHd5vN4NB
-         BGeYYVOhfqs6i+GlCXPHzkCo2ggWSRjfGiERIF0KXLgcTkz9YQ9BNugaaqnAqM1RfjJR
-         Q/dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415826; x=1797020626;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
-        b=AyFsTg6nMjIDnfRMdQt13M3tYs1rHvUtwOMCpqPolBZQKBgHH8jc3v5j1M7bViVVUJ
-         kIc1YKiY6N5bGsa6tIJkFWW6FHzYRMFrQ3t9KxgJaD+rZHNAUtakxIygQspFkVJH7XGh
-         MYaOM8j2s0N++3ygjUbGvmbmgu180+p+ky6kS6keNxlbxQY65I0XLNmrQg/frhh5JSMb
-         GIZgsWyBxxq+ok8cjxWy1RAB3PUTKmEokRVEhF64qsaNKcAUD2jQFysgwegYq/AjcACH
-         MtyURBEJ/+C+rdrMI1j8V7OKTYYk1KD7q9dc7DOO6EIETUENvIv54OQddSBGe+s6nP3S
-         Mh7g==
-X-Forwarded-Encrypted: i=1; AL+hErG/ZpEF1h0ib/GQQ8Jfhy5sG1I2tkFwCfXmRFDB76lcqmoy8OcqXASAoF6+I7sZQErYnMbrT/BqQOGohjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw8gpk9E7Z2d3TnRDPJyEJOOeng9k496zGf/I4PPKM/vjFTtFN
-	xB8qF4mRk+8Fvsq/RHzqgBkVbZLXXwaVULKv7feXlAoqCyz8oicK+bHk
-X-Gm-Gg: AZFdTZfPpAMxZ3FA/4XNXSskpFS++Mda/GWQhmqGsoQ+DNHt6xoYkGdGU/7/p3eRwDD
-	QZA3hFONmNCdMEoc+z0mIs2oHcVEbtAfVkqdZkkLyYtIZv08ER9V+RozdWNbrat4GCsbBpm49hh
-	ASpUwgjAQUFaFvOLotPlrKIKubiAPC0YZRVsebwiFJR/6kSH1O7ggB143U3Og/2OZT7GOk+n7zZ
-	NKwaiPbtZO0mN1rcCdmOa7o0tvrcvAoZFBfrQMgxo7uich+HxAfD27n78cUr6dvzDTH2/0xd6+S
-	5/XDl7PRWK9Njj9mRqWG6Ed9S8bdd1ruNpwCadFPGTBbnEMcOCttl3hL9ThPTKuKsaBilSFq3fI
-	k4dcnywZTspSdg6kbBmsOM400EtAGTMSRLoD04k9VJrIS0G17cESrJuNDGbAAON3lIdaHl8pV63
-	+3oJAhiejrfJ2bQmujusCbAw384Ypc2ZNlYRsGkkXnlB0SFTjhsIBvwMBitsOSxPLjisuchRrxA
-	PZ4FxcKX++pugMUAGy64j48Lf2PiJ+0BMZUcVCdKYmC/BZ9uGinPqBrQOQELAdgYrV5BwfBD13O
-	Hfi06pYIcll6PdSLd7U4dtLlLWKeSkaP6r1U
-X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr3754582eec.22.1796415825543;
-        Fri, 04 Dec 2026 12:23:45 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:87b:3644:198f:9c15])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm11037749eec.25.2026.12.04.12.23.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:23:44 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: suzuki.poulose@arm.com,
-	mike.leach@arm.com,
-	james.clark@linaro.org,
-	leo.yan@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jinlong.mao@oss.qualcomm.com,
-	tao.zhang@oss.qualcomm.com,
-	jie.gan@oss.qualcomm.com,
-	jingyi.wang@oss.qualcomm.com,
-	abelvesa@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-Date: Sat,  5 Dec 2026 05:23:41 +0900
-Message-ID: <20261204202341.1456-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796415844; x=1827951844;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
+  b=h5zH57XoRzbxe6Cs87YRg3/aoYhQnRLF5oiTkSVrE5D1K9Jy08isEaqM
+   Edz7zBjRTLuyB2LPjzzQF5AeFD28H95U1sUnF7W+Icb9FMKzX0roDCFAj
+   ExrYbkKwASWJZkYCHRCshoBZX6KDZ3V4mHi4ZbgiOAYbwcSfLbGdSLlmu
+   xAmBVfMoMcSc5wdA2bxI3hGrbKHBtlK9SK2NV8v7xBPr15nOJfxLzKu6i
+   vnwnuqVowgWSciwC9gtPtAroHkAq0Xa3inlRqS7tXTLHL13lWbPCAx++Y
+   YajySLLGApioo7ZRIKgPXxQD9blzemaHKMSmxNxOzqhEYAJtYIMoNcJAq
+   w==;
+X-CSE-ConnectionGUID: WGBVWasBTGKLywalrQEfMw==
+X-CSE-MsgGUID: rSeiO3lpTTSKN62nBWw9Yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5293523"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5293523"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:24:03 -0800
+X-CSE-ConnectionGUID: LJUu7G39TUa94pw6NujqVA==
+X-CSE-MsgGUID: 85YT5Rq0RW64O/8liq8jbw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14421976"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:23:51 -0800
+Date: Fri, 4 Dec 2026 22:23:49 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: aditya.garg@linux.dev, alexandre.belloni@bootlin.com, andy@kernel.org,
+	asahi@lists.linux.dev, bhelgaas@google.com, bp@alien8.de,
+	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
+	griffin@kroah.com, hansg@kernel.org, hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com, j@jannau.net, jarkko@kernel.org,
+	jic23@kernel.org, jmorris@namei.org, keyrings@vger.kernel.org,
+	lee@kernel.org, lenb@kernel.org, linusw@kernel.org,
+	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux@roeck-us.net,
+	mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
+	nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org, pv4k@odayny.com,
+	rafael@kernel.org, roberto.sassu@huawei.com, serge@hallyn.com,
+	sidemantoine@gmail.com, sre@kernel.org, sven@kernel.org,
+	tglx@kernel.org, wim@linux-watchdog.org, x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axMhVQ8seOE1nIVD@ashevche-desk.local>
+References: <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,48 +99,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
-AMBA bus reads them to match a driver, so the boot stops there and the
-watchdog resets the board. Older firmware on the same device allows the
-read and returns 0x001f0e04.
+On Fri, Dec 04, 2026 at 02:57:44PM -0500, Atharva Tiwari wrote:
 
-Set status = "fail", as shikra.dtsi does for its DCC TPDM, so no AMBA
-device is created for it. Boards whose firmware allows the access can
-set it to "okay".
+...
 
-Fixes: f73959d86c15 ("arm64: dts: qcom: kaanapali: add coresight nodes")
-Suggested-by: OnickerMeow <277483795+OnickerMeow@users.noreply.github.com>
-Link: https://github.com/joonhoekim/tb323fu-linux/issues/9
-Signed-off-by: Joonhoe Kim <26rote@gmail.com>
----
-Changes in v2:
-- Mark the node as failed instead of setting arm,primecell-periphid to
-  0x000f0e00, the ID that commit c8ea5f41b421 keeps out of the TPDM
-  match (Sashiko)
-- Drop the dt-bindings patch, no longer needed
-- Link to v1: https://lore.kernel.org/all/20261203145953.1889-1-26rote@gmail.com/
+> > > +	bool has_interrupt;
+> > 
+> > Why? Isn't non-positive value means no interrupt?
 
- arch/arm64/boot/dts/qcom/kaanapali.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+> > > +	bool interrupt_enabled;
+> > 
+> > Why? Isn't IRQ core provides something for this?
+> 
+> Sorry if i was not clear, but basically
+> 
+> has_interrupt means that there is a interrupt line present in ACPI and
+> the driver should write to NTOK key.
+> 
+> interrupt_enabled means that interrupts are enabled (NTOK written successfully)
+> and interrupts can be used for reading and writing, thats why when a interrupt
+> is missed, the driver sets interrupt_enabled to 0:
 
-diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-index 132577d540bfb..aa42f236a6926 100644
---- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-@@ -4768,6 +4768,8 @@ tpdm@10003000 {
- 
- 			qcom,cmb-element-bits = <32>;
- 
-+			status = "fail";
-+
- 			out-ports {
- 				port {
- 					tpdm_dcc_out: endpoint {
+Okay, so this is the state of the communication with the remote side.
 
-base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+> +	if (smc->interrupt_enabled) {
+> +		if (wait_for_completion_timeout(&smc->cmd_done,
+> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+> +			return 0;
+> +
+> +		smc->interrupt_enabled = 0;
+> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
+> +	}
+> 
+> interrupt_enabled is not used anywhere else except in the resume code.
+> 
+> I will remove the has_interrupt variable, because you said non-positive irq
+> means no interrupt.
+
+This is usual interpretation of a value in IRQ (that's why in many places in
+the code it's signed; where it's unsigned 0 means NOIRQ).
+
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
