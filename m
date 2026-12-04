@@ -1,68 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420008;
-	b=RalN0knYaU9E36/gFrUi3d+nzpaQePzG9JsgDcEqqZ6qZCSxbL6DO4oP+iX/ijqYJoz0
-	 J6SnXBYnSeukots8W/Vg8sEmZ+dszuRHU0fvqi6QrAzQNnycI3Ny42eRjZlR+Bi7OyG8W
-	 cQg1/U536B3zpHwXjTWJ0moExx2fM78aFJhJdAT8f7Cy2FEg5avrXr29NTc8EaUAIcwIy
-	 gwojsOKpQqbjn+1QA2I8PQFFfQR1bK6FokFEhsQAYdOQ/+ockdz+JTNqjMYEc3cyKklO/
-	 Tp9chKi0SZvyecxjmBhwcqN2y3GEjfrTjMpwIkPmyXE/FD7/bwx4+eDNaHCfg9X9BbA==
+	t=1796420002;
+	b=yZW8y1A+OPKoZbW2beSra5xTDdBAazdTENxV4T+MsTH2fT3WXyLzzVKUjq2wm2PTaYMN
+	 nRC+SJp/BXTOYoKp4zMkzHvdf6oEmjUGqNC6iwtHGSQJDMODVZ/Rjm018ezeGqmosRLFA
+	 AKCR3pEjlEnaYbMRjxmuNT3ao1++94EsOpzydcgc/MBnJzVeYQkkPgFKbL+lul8FjDtOW
+	 lIJ2s8Y/Ze+qGPjkOKus7Ti5QIve2qF4Bk/eXQv+y65B3SonOWnPI1YkW/uQm6ejGQywE
+	 bKpESr5EdasoEWMnhNfMYH650juxlTarXkMk5mLBMVw4XONA3R7ESiDVGnX+wOBV6xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420002;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=WXi24WzL4V6PpHEGe2Ff3EONxkQ5o7qmUcOtMlzezrs=;
-	b=3fEI/1RMoanBRitw+JJmy5UZFhSRQSjEwYwbQSE7rHsyvKA1J2xo4xxKPiY5nPHalysC
-	 lmXt/m7CUwLv91lNgDDGBAymrrtc4AIBS3FyGDliUXbc/wbeeDVRda6wZ25j5CYUKJse2
-	 H/apf/PVviOSgx782y0Fkfy7w3zIjDmJIp85c7LNRXeF+WeYPgshVwGzVZr77TymQmjzZ
-	 tmzatU3AIca4hSSVrujUazoRqXR2A5XJNGWiXMkGrcR51C4jNSIHK26gWwCJiX6O0Q4WS
-	 IxvVInwljxYc4puiTR2toB9t91jOB5yP/VI+XpDDB0PYhzshuGG4V/fYJOpZO7/CWYA==
+	bh=5BGmWWOJV0s5kNJLASr3OY8SICcSoRV4IGun15CVc/Y=;
+	b=AOumpXjJ5slsbww7mGXmbiq13u/GNdyhVgVyGSNsJlTAoiM1gVBjh426fbkBna9d/uSc
+	 J4xUM5GHf9nW8+0P5K8DQtS+qfNnlues8JcZHXI5cJhDDwicVw/55MpHhp9kuQeCeO/MZ
+	 hcT6tcqHRrEg+6kCZj3CeDhq4D8rwJ7qvYhdLBishvFwqaPGFlHHH4c5z57WxJIvfnJw/
+	 RQhq1WMsKBTBZeEyO4lqjrhNOSxVYa9YBfF/1JC3vaIX6h9+EN/UAMGUUvsEgYA5Vm8HZ
+	 jf+7UJna0tI+LVs85LeYoBb4EwGiy7yIkZPTSS2IAREwUT5FHHPBPiIbdKS5aHMfEbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tAMeNKyl;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="pfe1/fWd";
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE280606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE280606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C910E606A332;
+	Fri,  4 Dec 2026 21:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C910E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tAMeNKyl
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pfe1/fWd
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3A58FC026DD;
-	Fri,  4 Dec 2026 21:33:38 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6351FC026DD;
+	Fri,  4 Dec 2026 21:33:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 39DAF603C4;
-	Fri,  4 Dec 2026 21:33:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 513F211EA1940;
-	Fri, 04 Dec 2026 22:33:20 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 62EFC603C4;
+	Fri,  4 Dec 2026 21:33:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6B86311EA1870;
+	Fri, 04 Dec 2026 22:33:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420001; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796419995; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=WXi24WzL4V6PpHEGe2Ff3EONxkQ5o7qmUcOtMlzezrs=;
-	b=tAMeNKylTZqc3qB5FMqOL4ReN8tadUeK9ikqOT6JpckEfeh9OM8H4F5IktwF/wHyobJ0nv
-	4tU2z/xmvMbWPF42hgXqXhDaL9k1ysf54zV4uncaB0R8o0a1jiUtuZQzGPboth9kwZuMwn
-	Ojumc1NEmQitiOHSkDnb5+NXgM/zfNKQvt4TxItKs62JSkTEERI8Ew8j1uGIAaiNk4ZWHc
-	3rU032pVxXc32fLaTO9vPxk8iYyQFOFZ81p8okKDaMCHJ2bhlJ3p8pwQAlXmqtgnHs09ZL
-	6DJ1HvJfjK6LSOL/TcACUFTr7FOHUoH5cIJL++++BRXUtpCPrmiy7fTSI495Wg==
+	bh=5BGmWWOJV0s5kNJLASr3OY8SICcSoRV4IGun15CVc/Y=;
+	b=pfe1/fWd/VGWfDsBPVI9V5EEodLEezh0FaCUfhzyEROBij7/CTt1rnktZ9y7lvyE9VYVxo
+	wkUgyPltGEEi383icGxZtzI1CHkObI58ORB97u3uyZPgAE4qeFmgGNtEXf1L85RX5yVZUQ
+	8oJgOxefwISCWcHEZRgoMLXn/sbjMH2ASe26gKxi7m9o5vGJBXY+cA7+7k0R2+NaIdQeAw
+	B13Yb5Z4WeLKQ/o0+f0MKO7kUVQHdQiE8EqRr2+qvInoG/3Ikv9K/5ic/CGVIb41yvQMVK
+	c5HFdPLfaHLohrasxxS50rEf1szMAbQMZYfZO+WMiYc8tgLFglM4oL2K98wJ0Q==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
  Vignesh Raghavendra <vigneshr@ti.com>, 
- Arseniy Krasnov <AVKrasnov@sberdevices.ru>, 
+ Maxim Levitsky <maximlevitsky@gmail.com>, 
  James Hilliard <james.hilliard1@gmail.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-In-Reply-To: <20261108-submit-macronix-otp-errors-v1-v1-1-8f64a2ad5a10@gmail.com>
-References: <20261108-submit-macronix-otp-errors-v1-v1-1-8f64a2ad5a10@gmail.com>
-Subject: Re: [PATCH] mtd: rawnand: macronix: preserve OTP operation errors
-Message-Id: <179641999999.1379194.902507985222096265.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:19 +0100
+In-Reply-To: <20261108-submit-r852-card-detect-lock-v1-v3-1-ea9e5411314d@gmail.com>
+References: <20261108-submit-r852-card-detect-lock-v1-v3-1-ea9e5411314d@gmail.com>
+Subject: Re: [PATCH v3] mtd: rawnand: r852: preserve card changes during
+ detection work
+Message-Id: <179641999430.1379194.1568772302673060508.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:33:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,24 +78,25 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 08 Nov 2026 15:33:04 -0700, James Hilliard wrote:
-> The OTP read/write helper replaces the result of enabling OTP mode or
-> transferring data with the result of disabling OTP mode. Successful cleanup
-> therefore hides an earlier failure. The read wrapper can report an empty
-> transfer instead of the error, while the write wrapper converts it to
-> -ENOSPC because no bytes were reported.
+On Sun, 08 Nov 2026 17:22:18 -0700, James Hilliard wrote:
+> r852_update_card_detect() reads and writes the card interrupt enable
+> register without holding irqlock. A card interrupt can mask detection
+> interrupts and mark the card unstable between those accesses, only for
+> the worker to overwrite the mask with its saved value.
 > 
-> Keep the operation result and the cleanup result separately. Return the
-> original error when an operation fails, or the cleanup error when the
-> operation succeeded. Still attempt to disable OTP mode after an enable
-> failure, since the failed command may already have changed the device.
+> The worker also calls this helper before and after registering or
+> unregistering a card. An interrupt between these calls starts a new
+> debounce interval, but the second call clears card_unstable and enables
+> interrupts again before that interval has elapsed. The interrupt can
+> also change card_detected between the worker's registration checks and
+> its media-property update.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: macronix: preserve OTP operation errors
-      commit: f378f2a1d8dac35b9f33aa2507d4875d4364dd6a
+[1/1] mtd: rawnand: r852: preserve card changes during detection work
+      commit: 167c909d97d9cc740615a78154d72839e661fbd5
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
