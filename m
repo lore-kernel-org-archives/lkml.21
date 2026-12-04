@@ -1,48 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389048;
-	b=G2iup6RbfisvLHq2BWTTIoOyXfKlEJvBAmfvgb4IJ02lTuSMOFJPhaRskFudmMd8UgIa
-	 ivP4BX91ObldmY+rJvnkkXRemxk7tOC1MS0nf2+klwlSOPHIUflMJS6SFi/9V8+QAitxl
-	 631INRwz3ojy1mVjbsJn109XYHM9LxO5kyMlQ3j4jSq69R6HifelJ0ag2mbeQWZf8MA7h
-	 mJeeNwxbMdE40QuoN7tXS6Y5OgygVSsT9VzobG2IOQTn+xMfgEPMJwXlzBTtZrdpcaFIq
-	 Q+dJQ6gwZQFZgTPCB4otyZlcIW/t7eUrHOrRybDmlclvD83g4AkMuaT4JrB5E3zpudw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389048;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QoVe5LFqrpuD96wmGH26IAmWdfDG45aEGxJDZkDZ7pM=;
-	b=JDiFyhCkUURvoXofSZ3/v/nU2dxcfwjiFzH/B7738C5NxiDlOasbbpXVxXE4prHNj73e
-	 UQ+jfrhsOq0+mpA7SLf/oqIQvpy47NuLHZaM20VUYCHlpp+EabMGI+VS7hMfetUPYvmjv
-	 C2bz/EvIhuvYOJh+mhWyDHoP1184QZ7PhJtwIn048nip95h8thfwuNSUo1YnppcnMlO50
-	 pIl517sx2f7NX+jfX9H1eeqgEz4tPPPhrPySq+uF5IYuCBo4lugUUMQ6pFukU21DGBr03
-	 5qn+NMb+WN2H8VkIkCNDZKohrGGP9qT9WF1K3cs9PB2kjNKNutegHVK46Fl9d8OKVxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GYTZe/8G";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796389056;
+	b=UF2gkla/sayhKRFY7w4DzU0ATi2alR9o9TYNQ2DUK1SngVLTjszI8jXsjW8AuZICMf8K
+	 Tb8C3bCrk/eWyPJsadtTbTQUuD9BQozUWDNN9xMy0/YN5ivuDgIjTUpaAM7JBa9rnM+Zj
+	 eBs7Kmo0Yo7/Ov7j0rTIpzXsizXPSArRbB5DcbvNK7iehHe7Xm3CIfNaMZ4qV+UCSafIY
+	 djuHcVY+bKLFXHilVEmpG/N8EoNNjPW6VP470IYqcxoKLs8x98qrPACOrgHqmB2B/OyjU
+	 qpAb9yd1F/+jvoRfMixQqN7YOhB8mV53lDK+efMXKE47U2/YnJbJmI2AafKNxN5v9oA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389056;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qurGiIgDIjniFxWuiJHvhbEjbRN4toKfmpl6URnsPa8=;
+	b=gfk7WVBQ6Jkuc25kZtNvhq9BtXtm9PXA49k4QwWnlE4DVom4av5fGyRhHri3wSAlHcH2
+	 rGB/MMHQhhQvkWQxAhFfBdwSnltGnY7cpF1AHXDX0GyEdLEDTwynxzh9j+vrmrRK0p0Ej
+	 jpjjetO4oe1HjTXs1HHhzGZAcv0K8CF1RGd2i+lR9BfC0uzl9K2HckY0HFcrW/+Nrw6o8
+	 XbAjUZRNN5BNDgn5FN0LkNed69S8zMAbT1jhcikgh5i0wk1q34Ppjx1NPd5akueJhZxoD
+	 /JC2MyoC3kC2O2jPu6L5JOAPDOdsjFGCNt7cio555sKdN7svAquYSvDCeVv84R8vGyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJT1g7o9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086FA606A322;
-	Fri,  4 Dec 2026 12:57:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7FD606A339;
+	Fri,  4 Dec 2026 12:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYTZe/8G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42BBD1F000CE;
-	Fri,  4 Dec 2026 12:57:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJT1g7o9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796389056;
+	b=lX3erhkK01YbltMlGEk5QiMaqlxO0dweMMNB7SokSB9LGpB3P4TbFYBeVgz6j/p3vE3y
+	 irYqL4LpfyBTZkF3jx5bBllk1rqRbIG+sF8lsaeiWKbLY52euXuEdqFuJhkQx9XSgn3o5
+	 +SAMzVHXX4OR5b7LO9HI/uhEqUknnGgpTJ3lc1lAOwcVld3NfiP8LGiqEQ7hPko1wck+v
+	 TIx+gZsEOi5Jgld45C5fX7gOgnE6rlYtQHN01mABuopSXBbwWf3sZnybjIs9AD/u0Fp42
+	 1cUwWoUDLlcTMPIKUfjTg/AVPYWeiZlW6Ji+waRngxoP2Hr1gMNdHiMGVSyNhr+ml6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796389056;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qurGiIgDIjniFxWuiJHvhbEjbRN4toKfmpl6URnsPa8=;
+	b=sxr7peJBRwzjA4bP6eZHuZZ9l4ilFvkvOYez9aSRHkJUDylgGXn9N+f7rMU9SfGN4Yry
+	 dZFvVPrsQgh212PmB06m8lUGAuVy/Df3tziJrUQ15Gtn+tQ9C7Eyq4qkEOeiutfQUUpx3
+	 hx/35SriWxMEGmbdAj6LyQDj1L2csQhlEHimyO9Y+c6sP+UO9cKYPJPVHBkA5VmkalC7e
+	 K9x0vZarJBxWyZsVS5BLh3MowzKxs8lW7SKx3oR2jh8W2JIFY77DeNMrw4PUs4xu6KR7b
+	 4C7SjSpSMG6AIjZxxhsAt/+0vRT7XcgXBn8PMm5fT9zoAWgPFgZYbnwrxZkOgZwMmZg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D5BC1F00939;
+	Fri,  4 Dec 2026 12:57:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389047;
-	bh=QoVe5LFqrpuD96wmGH26IAmWdfDG45aEGxJDZkDZ7pM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GYTZe/8GoZBid8HUPQG6PP15iKJRG6coCCoah1W4rAvwhZULTFeFV+NvJUpSON3sj
-	 rS1jJ/d9wp157aDh44WryrNjW9t9R51PH/Zsxsyf3YwuaCqFElpsuXfGp6Y9PTjhE9
-	 JZzwQ/FrcI7Wd9Q+lJ2Bo6de6wkWfqTPy+3VsybI+XUOUaY3Bx83EHc34nMvfKIY6p
-	 Y0rq45D6Z3wHa5GDp5rbncu6kzCjIFwEMzWMvyiK6OD+iLK1oYHWMak9Q1T7HAIaK0
-	 vLGPNqHX6CGVmiS7ohRsDJzZceobZhj45g4hpFHCHHQjSTRPLo3kfNjcOpGzwi/rAD
-	 wt7npihAsXRzQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:14 +0100
-Subject: [PATCH v2 23/31] mm/mempolicy: check access under exec_update_lock
+	s=k20260515; t=1796389056;
+	bh=qurGiIgDIjniFxWuiJHvhbEjbRN4toKfmpl6URnsPa8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=eJT1g7o9yV7SSBZaYI6KLCII80lMaytHNvh1Hrp7QiJUeTtBzRJtaBYlIszHRmzni
+	 a7PL8K/FFRnjhKwxxnseeyuovdaBb6cfJX01meY/m+oFA3NZ1JN9nDzTcb+f0rs9cE
+	 9I5VXwhXeImoobfSpMtsEe7HqkSD+S7iNuKNMHOf+coxUkrURRfO2fdEUfOP/db9kj
+	 gUYfuHaoh4cHtzshhdmcfdIuvqFG8yLjBnzSxoI5s+Nl/UAJp31T/Raw/iktMQSrHc
+	 SNXBS3qzd8W/Yvy92mB/pRWiXccoo8lCx7JqRlhPTYmGHvM6rPkROt75OT+ZbBt+DN
+	 p+Lk6kF/eQllw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 915E14DACF;
+	Fri,  4 Dec 2026 12:57:30 +0000 (UTC)
+From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
+Subject: [PATCH 0/6] irqchip: Add NXP S32N79 MRU MSI controller
+Date: Fri, 04 Dec 2026 14:56:45 +0200
+Message-Id: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,172 +85,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3559; i=david@kernel.org;
- h=from:subject:message-id; bh=69qCQNLUXRa7v+I04CKYe5s6BCx/sRRpG+MLr4iiZ34=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjOoVTyIdbHf2vuyjPOk55t7zqfcgj+8OnKi2efC0
- yd8j3T0OkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZiI2RyG/9HbYvZvm6VhdPKf
- GZvQ1mOqoXWh+vN3+89a+VCLe9/q578Y/nttDw/XtTy74jbHO85XPEu5j2yuD5pnOc9ks0igX5S
- AHxMA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-B4-Tracking: v=1; b=H4sIAI24EmsC/yXMQQqDMBBA0avIrDtgUo3aq0gXJk50BNOSqUUQ7
+ 27U5Vv8v4FQZBJ4ZRtE+rPwJySoRwZu7MJAyH0y6FwbpbRBW6A8daganOOCszAWZEqbe1f5pob
+ UfSN5Xq9n+74ti53I/c4R7PsBUa36h3UAAAA=
+X-Change-ID: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
+To: Thomas Gleixner <tglx@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
+ devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>, 
+ linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+ Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org, 
+ echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com, 
+ ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796389048; l=2713;
+ i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
+ bh=bqKo+fTMv5BkHHXCWDSNTvxmTCcN0rfpRNuWV5Z0RxE=;
+ b=EnhM0+1ftNUwR4vyAmydNIutgS6tC8mxiF37m1QxFeYn5W8cZ0x46Z4DbIy29xXkNblpNibQ5
+ B9TaudlrQIFA09Si4ipdPI+QRwkNbr5vxWN7XxEhCfRQ3OHaXoIYtV6
+X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
+ pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
+X-Endpoint-Received: by B4 Relay for
+ ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
+X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Reply-To: ghennadi.procopciuc@oss.nxp.com
 
-From: Chris Mason <mason@kernel.org>
+On S32N79, a hardware erratum prevents the MSI and MSI-X writes of the
+integrated NETC endpoints from being translated by the GIC ITS, so their
+interrupts never fire. The PCIe controllers of the SoC are not affected
+and keep using the ITS.
 
-The access check in migrate_pages() can race with concurrent execve(): if
-the target task execs a setuid binary, migrate_pages() can migrate the
-pages of the new mm, which the checks would otherwise deny. The impact
-is limited, but we should just handle it consistently.
+This series uses the Message Receive Unit (MRU) blocks as the MSI
+controller for the NETC endpoints instead. An MRU instance has three
+channels, each with its own 64 KiB mailbox page. A write to the first
+mailbox of a channel raises the channel interrupt, and the channel
+interrupts of an instance are ORed into one GIC SPI.
 
-kernel_migrate_pages() calls ptrace_may_access() on the target and takes
-its mm with get_task_mm() later, so the credentials that the check sees
-have to belong to that mm. execve() replaces the mm in exec_mmap() and
-the credentials in commit_creds(), and holds signal->exec_update_lock
-for writing across both.
+The driver groups several MRU instances into one MSI parent domain:
 
-Let's fix it by holding the target's exec_update_lock for reading until
-we have grabbed the mm, as move_pages() does ever since
-commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race between
-security checks and suid exec").
+ - Each vector gets a channel of its own, so PCI functions that are
+   isolated by the IOMMU cannot write to each other's mailboxes.
+ - The channels of all the instances are handed out channel index first,
+   so consecutive vectors land on different MRUs and different SPIs.
+ - When the endpoint sits behind an IOMMU, the mailbox page is mapped
+   with iommu_dma_prepare_msi(). That helper is not exported, so the
+   driver can only be built in.
 
-Regarding dropping the RCU read lock earlier, as explained by Oleg:
+Patches 1-3 are meant for the irqchip tree and patches 4-6 for the
+i.MX/S32 DT tree. Patches 1-5 apply on mainline as they are.
 
-  "kernel_migrate_pages() calls ptrace_may_access() under rcu_read_lock()
-  for no reason. This is a leftover from before the commit 313674661925
-  ("Unify migrate_pages and move_pages access checks"), where
-  rcu_read_lock() was needed to protect __task_cred(task).
+Patch 6 depends on commit 821b90b0e9cb ("arm64: dts: s32n79: add NETC
+IEP18 ECAM node for ENETC PPM ports"), which is only in net-next for now.
+The series is based on net-next/main for that reason. Patch 6 can only be
+applied to the i.MX/S32 DT tree once that commit has reached mainline.
 
-  So we can drop the RCU lock right after get_task_struct()."
-
-Waiting for concurrent execve() is not really relevant, and move_pages()
-already does the same.
-
-This has low urgency, as the impact is limited. No need to CC stable.
-
-Fixes: 313674661925 ("Unify migrate_pages and move_pages access checks")
-Reported-by: Oleg Nesterov <oleg@redhat.com>
-Closes: https://lore.kernel.org/r/ahMt6xyUNnacZU8-@redhat.com
-Suggested-by: Oleg Nesterov <oleg@redhat.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify description and comment ]
-Acked-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 ---
- mm/mempolicy.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+Ghennadi Procopciuc (6):
+      dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
+      irqchip: Add NXP S32N79 MRU MSI controller driver
+      MAINTAINERS: Add entry for NXP S32N79 MRU MSI controller driver
+      arm64: dts: s32n79: add MRU MSI controller node
+      arm64: dts: s32n79-rdb: enable the MRU MSI controller
+      arm64: dts: s32n79: route the NETC IEP18 MSIs to the MRU
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 9e4e8ecd7e69a..8c1fe94a08971 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -1981,6 +1981,12 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 		goto out;
- 	}
- 	get_task_struct(task);
-+	rcu_read_unlock();
-+
-+	/* Exclude execve() until we have grabbed the MM from this task. */
-+	err = down_read_killable(&task->signal->exec_update_lock);
-+	if (err)
-+		goto out_put;
- 
- 	err = -EINVAL;
- 
-@@ -1989,28 +1995,28 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 	 * Use the regular "ptrace_may_access()" checks.
- 	 */
- 	if (!ptrace_may_access(task, PTRACE_MODE_READ_REALCREDS)) {
--		rcu_read_unlock();
- 		err = -EPERM;
--		goto out_put;
-+		goto out_unlock;
- 	}
--	rcu_read_unlock();
- 
- 	task_nodes = cpuset_mems_allowed(task);
- 	/* Is the user allowed to access the target nodes? */
- 	if (!nodes_subset(*new, task_nodes) && !capable(CAP_SYS_NICE)) {
- 		err = -EPERM;
--		goto out_put;
-+		goto out_unlock;
- 	}
- 
- 	task_nodes = cpuset_mems_allowed(current);
- 	if (!nodes_and(*new, *new, task_nodes))
--		goto out_put;
-+		goto out_unlock;
- 
- 	err = security_task_movememory(task);
- 	if (err)
--		goto out_put;
-+		goto out_unlock;
- 
- 	mm = get_task_mm(task);
-+	up_read(&task->signal->exec_update_lock);
-+
- 	put_task_struct(task);
- 
- 	if (!mm) {
-@@ -2027,6 +2033,8 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 
- 	return err;
- 
-+out_unlock:
-+	up_read(&task->signal->exec_update_lock);
- out_put:
- 	put_task_struct(task);
- 	goto out;
+ .../interrupt-controller/nxp,s32n79-mru-msi.yaml   |  86 +++++
+ MAINTAINERS                                        |   9 +
+ arch/arm64/boot/dts/freescale/s32n79-rdb.dts       |   4 +
+ arch/arm64/boot/dts/freescale/s32n79.dtsi          |  32 +-
+ drivers/irqchip/Kconfig                            |  21 ++
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-mru-msi.c                      | 402 +++++++++++++++++++++
+ 7 files changed, 554 insertions(+), 1 deletion(-)
+---
+base-commit: 5f049e811762d6784392d9984ce910257224824b
+change-id: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
 
--- 
-2.56.1
+Best regards,
+--  
+Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+
 
