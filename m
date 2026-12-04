@@ -1,61 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390606;
-	b=dPlix38e3mHZ7/pAFllbq4AkcsOtj2QCqEUGUWh9iwn3fh4LmlP0inVvYB4ZeXdhhsfk
-	 5ZjR7Ggya9M0/EWJC4321Og97ge1n2wA6/ZEike47GClHA0K/31uLpnQ+P7lZg217qL6d
-	 Uhgq+h+1jWW8dv4QTjEZUoSfKTNwrxz/Nkk7rqDHNt0ed+Y7gW2Gl35bSKbWn6wslCbQn
-	 eS3pPdh6B3QrjrWO2eWl4V1QXywW+d4SrDpuoIyiyarGwrnW8KrdsiQzQ0+BoUpSUY9cW
-	 l1W0pCXCOSw1CzSlvgwbjXYwPT365Od8jedtgjp+rCK3UVRuhY2WW0s0nquw2by5xew==
+	t=1796390620;
+	b=iB4t9f5c0R1T+NZVEkw/o7IXaiwEQU3G5hY1wrEVeUlH6QU6DADyWdHqCrxB4cqNVvlL
+	 W8PEzv2IHzMr5B/HzcKJ8WrN10L8SgfFGe3WIAseFdzPQjFhfpVSHeK2u6MsxeSv2GvAt
+	 eU/knG3PJSuycRLEVr7ntOvGOZ3p2VXmM1fEiY5YKTNMTNxrCKSR5FYEEJz5pv9xLNVjF
+	 HfqQkY4FEkx9oxcbHnZfcdfySqS6G09hfHvhgwOyD7WuH3sxd7IOyN0dJWcSz0ae/4bf+
+	 3v3g8BjcqJcEIiLfRmX/9EgIPBMmAJbn5C+qpJXrDWAvQe6PPQm65a8seZYBsSFQCew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390606;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NyYJ0ENXJ4jj+wpiShf1Jmxz1pcr03uNbJiR9CEKy9o=;
-	b=V6sLYntb3Ri7SK8sBnuDtwSIqfP90osyI8fpT5QGUObEmKkQZO2WuUDtTXs7Q28e/+YB
-	 EyL+ozuRAnSed+wXNSYREL5hwGFVFSc942fuD+uVye7TVPyJ+FDCUO+VSy9gDg8knfDKF
-	 nl9TYvZ01dksi1rlC3fUMlH8MSCTNCLIWdeZd5M0xIbuR+AhSE85PX4hS0YUdwLFN1F9W
-	 O4TaOseahS2rJcAW6eS/M2x9f0fEerXaqzkd9/QN9E+i89aTkCUMiyKJt1VVe3j26XAFC
-	 Yn840T72UslENeMnsRVsQuIn+/8S/9SkcwsP4LSC/PEpgCeAmBQo9qnPyVJJIKcvn6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IkeFCtwnfhNM5EymTuVBGG3a/MDf9STnKLA05cZaRqM=;
+	b=5TUjAMSZ8tqugaFygIE6uvlIv8lKMf2Kownnk3c3dqRiTQxwVdVCMXZrc56hLWM/7E3Z
+	 VJSrbMpEkrN+/Hb4f5hOzI9l1p3/31PP9tYnarwgHMJg8OQoUHFd1Zqy7GwP9TdnPYMGY
+	 YGIEBZSAgXd0paWWQ+yfVu1e9lZfM0hlF76itaVnIWnVqBtP9x5w8V08P+QzTNzsVD4q8
+	 IJ6/m7zwnPweu/bp4Ihxp0wFVRqv+knHgsvfZJ3BPWjS7Vx4Xpc3YxOfzdAbEG7mxnW/d
+	 96PUvFS1NDKEDJZFHfbXsVSzSOEfPQdSPHUYCY8Y4lqzKVDEfib+UCc+L1kgg6kUZGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2yKs31q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mulYNQ8p;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A5C606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B55606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B55606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2yKs31q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539DE1F00A11;
-	Fri,  4 Dec 2026 13:23:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390606;
-	bh=NyYJ0ENXJ4jj+wpiShf1Jmxz1pcr03uNbJiR9CEKy9o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T2yKs31qdH7MNdRKCTpuOwp+wPGswv23merL+UtAex9KjSY7+cyawVV7ciywOejV8
-	 NGSJSrv2VTXOHeJCsshb7qU4rGlTu+LB2ii1u074VhjogwihIEQIBzdHDf7wQt1tXq
-	 T3256xvCiR0x11Chp+zrJe1lgo4EZxUbX0YZAb4f7qTsTgUZUrQSivomZ8Nxq2q4mO
-	 YUyIHUsBiX17DBUGESy5BaJEoGY6j/wvhZo4hZfEMu6o7lyKcUI4caOBQyezLu+HUq
-	 HFYe011ce959cLOTxwMtBrGtkp21yYECZrRqJdnobbHXdyfNG1m/DeQrpMb6PWqtcX
-	 B3hKXOE3akP3A==
-Date: Fri, 4 Dec 2026 13:23:18 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
- lazyfree reclaim
-Message-ID: <axK4JpigOca73bxS@gremlin>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mulYNQ8p
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387486ad5abso1285618eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:23:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390618; x=1796995418; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IkeFCtwnfhNM5EymTuVBGG3a/MDf9STnKLA05cZaRqM=;
+        b=mulYNQ8pVOqzVA5Z46vGVjv3SyebkN8yEHCM/h7Mnf+p+AJZZCQt0FrNDOF7ZtGYpx
+         w/f7Bnz1mt1AdnZXFqp9mNWXTTiFdcS14Wt88UGZOcIUu0HZ8RDHLxkySdSWmNISa9Nl
+         7sGNNX6gcI1C2o7qk34dr6pIGHzcEtY+6WOz3SpjK6VzLFUrZX24lWTL7eZ7kRHTlRB3
+         yMjXFVx5Y6n8TN54e4H47suQvqQfFnP+tsw13Q2XzEj8XbBlKvPy7Q9Q2atCL17MMIMR
+         EkBZgtGYBTD4uTzyqGv/SvQFKHAbY9G5Lwg268bJgSV/DxT5xvVx6gfrXQ5E/T+WlZAy
+         6Rjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390618; x=1796995418;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IkeFCtwnfhNM5EymTuVBGG3a/MDf9STnKLA05cZaRqM=;
+        b=motfM0Ue6JdmEhEP9VurtJJszgErI7ieAii7wLd8wGZOHBViC40KI8TRH6qnZajaM0
+         E8I6bK8/riBXYI7DZ+xqej/teJCYP7hgPMXvCwGykyVfHw5I9WHtyeVdUkY6JuQageQ8
+         6bL7rRML8YeYCbztmB8V4ESW2sKo4/rYi2pc/TyHkrNaXnAoC2EwGo0ayCpWMvx7qL6/
+         3nnqpSb1+mjbwmxVF57W4gTEYeqRRxZtdE9fBuwb1+v0ClZ0hggpQliEKZMsn0ebfwLA
+         yswYLhYFfGcf3yhJsk9gkQp/yLmnXUjfQ/nO5G6/+5RDHdkwdHqzauUZfYydc6lkJ6nt
+         BGxw==
+X-Forwarded-Encrypted: i=1; AL+hErF0RVZMZZ8edbi9ZmuBA+pUugTslCABvki+iziMDkos9yvi11l/JknUybzCznYff+bQ12x1ls0nOi5VLNY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiMwoe621ZRS393krRPmjQgaf55v/qhuROA56a0WU/VfTsqzVn
+	o9V6rAMvAMZyfs3HQyG8AVsmfYrFKG74pU1oUTbYgcETGtxhIY4U2go=
+X-Gm-Gg: AZFdTZeQniU1W59Rmy0IOzTn223Qw1TnOOeGcHEv/0wNwheM75Fxu+TOnptN8VwUbhU
+	ilSJpHS1mliRd/ycBIyOa6nDLEUauhIFhNdRyu1g6panx+pI/y/+SRcXdsdPnZrFonuV9VRL+hN
+	CVJ4dtxZ2abKNdp2P80XyLUiCv3kO8RjtnGYC/pVyWmX44jKS7s+TDN21UdMwoUX5qfj5Jih4nL
+	zjwXXB/upbrW2MekyFq/fYEWaBjW1SB4DuWpT0bld/omg1w81em0fU2GCLMWUpt9xTUvT+/4y75
+	/4XO/cXge71+lLZ1ITSFPCVDvc9nUy3J1i0WnbLBdtYcR+ngUxZQLBzZ1RGqT3mWakKK82Pkuvg
+	ecA8YFbh/lISkaTLI3QGd+at4X3j+eE9GcFxTcPvr31KO1TPbs5h4jxY922WCQNar9GARI1ck2n
+	1rwn7JUkEsI9wgR/UvlbcHcFSdHlQaXH1FTr8GC7u9FmSwhiYQCvhO0zZOg3QOcKpBAbnqr7fdA
+	BxGokO61K7wd4KUypqKuahBpGEDJY32onut30VWvb8kknVjjiU+LkYQ8UqQAYxdHQ7FT024EAZf
+	rmQKfBOcSPqt3XELNvSWy/pVbkQ5ud7NpzV3QNwXC034OS0kUo+0biDJPIl9fQ==
+X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr2770245eec.2.1796390618185;
+        Fri, 04 Dec 2026 05:23:38 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.23.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:23:37 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
+Date: Fri,  4 Dec 2026 08:12:51 -0500
+Message-ID: <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,103 +151,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 11:17:55PM -0500, Zi Yan wrote:
-> From: Kyle Zeng <kylebot@openai.com>
->
-> __discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
-> checking whether the folio can be discarded. If the folio was redirtied
-> or has unexpected references, it restores the original PMD. Reclaim holds
-> the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
->
-> Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
-> without taking its lock. A concurrent munmap() or whole-VMA
-> MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
-> VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
-> write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
-> does not repeat the skipped page-table walk. Once the remaining VMA
-> links are removed, the folio's positive mapcount no longer guarantees a
-> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
-> unprivileged user reproduces a KASAN use-after-free in
-> folio_lock_anon_vma_read().
+When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
+and the ACPI battery and adapter drivers, since macsmc-power
+now provides them. This avoids duplicate devices.
 
-As usual, have to say that MREMAP_DONTUNMAP was probably a mistake :))
+Tested-by: Ihor Odainyi <pv4k@odayny.com>
+Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
+Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+---
+ drivers/acpi/sbs.c       | 5 ++++-
+ drivers/acpi/x86/utils.c | 5 +++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
->
-> Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
-> the discard can still fail. Concurrent unmap and move operations then
-> have to synchronize on the PMD lock instead of skipping the mapping.
-> Clear the invalidated PMD only after the dirty and reference checks have
-> succeeded, before removing the rmap and withdrawing the deposited page
-> table. The full invalidation retains the TLB flush required for the
-> dirty and GUP-fast checks.
->
-> Signed-off-by: Kyle Zeng <kylebot@openai.com>
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
+diff --git a/drivers/acpi/sbs.c b/drivers/acpi/sbs.c
+index f10bbf13c..368bcae72 100644
+--- a/drivers/acpi/sbs.c
++++ b/drivers/acpi/sbs.c
+@@ -634,6 +634,10 @@ static int acpi_sbs_probe(struct platform_device *pdev)
+ 	int result = 0;
+ 	int id;
+ 
++	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
++			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
++		return -ENODEV;
++
+ 	device = ACPI_COMPANION(&pdev->dev);
+ 	if (!device)
+ 		return -ENODEV;
+@@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
+ 					acpi_battery_add(sbs, id);
+ 		}
+ 	}
+-
+ 	if (!sbs->manager_present)
+ 		acpi_battery_add(sbs, 0);
+ 
+diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
+index 418951639..2c54c0f67 100644
+--- a/drivers/acpi/x86/utils.c
++++ b/drivers/acpi/x86/utils.c
+@@ -14,6 +14,7 @@
+ #include <linux/dmi.h>
+ #include <linux/pci.h>
+ #include <linux/platform_device.h>
++#include <linux/platform_data/x86/apple.h>
+ #include <asm/cpu_device_id.h>
+ #include <asm/intel-family.h>
+ #include "../internal.h"
+@@ -608,6 +609,10 @@ bool acpi_quirk_skip_acpi_ac_and_battery(void)
+ 	long quirks = 0;
+ 	int i;
+ 
++	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
++			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
++		return true;
++
+ 	dmi_id = dmi_first_match(acpi_quirk_skip_dmi_ids);
+ 	if (dmi_id)
+ 		quirks = (unsigned long)dmi_id->driver_data;
+-- 
+2.55.0
 
-LGTM so:
-
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Lance Yang <lance.yang@linux.dev>
-> Cc: Zi Yan <ziy@nvidia.com>
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Nico Pache <nico.pache@linux.dev>
-> Cc: Ryan Roberts <ryan.roberts@arm.com>
-> Cc: Dev Jain <dev.jain@arm.com>
-> Cc: Barry Song <baohua@kernel.org>
-> Cc: Usama Arif <usama.arif@linux.dev>
-> Cc: Kiryl Shutsemau <kas@kernel.org>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->  mm/huge_memory.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 716bcf6873656..72322bb86ff4f 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
->
-> -	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
-> +	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
->
->  	/*
->  	 * Syncing against concurrent GUP-fast:
-> -	 * - clear PMD; barrier; read refcount
-> +	 * - invalidate PMD; barrier; read refcount
->  	 * - inc refcount; barrier; read PMD
->  	 */
-
-Similar to comment on other patch, could we have a 'paired with' and
-ref. to the GUP-fast function to keep with memory barrier convention? I
-think in try_grab_folio_fast().
-
->  	smp_mb();
-> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
->
-> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
->  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
->  	zap_deposited_table(mm, pmdp);
->  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
->
-> --
-> 2.53.0
->
-
---
-Cheers, Lorenzo
