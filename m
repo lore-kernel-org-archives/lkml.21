@@ -1,63 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380801;
-	b=XnPpZ3F/G5FdiWXpcgd6/Dk5nYBKo0KckXNgSojm/Yd31nS2ei6v5XwHkjiHCPXaXpry
-	 DGjPtzs/VDWc9SGrMmIoFPPxz6oC7/idNBhN54PlorNZsrsdeNpBGeYry6SneHP3FvuhJ
-	 E64l2VnamUV7T177HIi4l4NCos2ufRU3ch4sftxPrglOhN/iHzhl5R7t/B6VoLyss6zUf
-	 4r6OlGmpUcdNULZ5uJNz51uFv33DpEoLTNvjc4I74FQr2gAZv1+8m75OL4H60GFQtTdPx
-	 q4Gq/ALN9SxpzDA3GT0bwBwV+EKD0F4oRCXkhkZagOvfhpLOlbYSTEWHIUWdbzbt3CA==
+	t=1796380817;
+	b=ouZV8IKqlV6JHN5PObcxUMkcQyZYtibFQHRHDojkk3V2ZvorkGazwNPnbis3f3V0tUUe
+	 KQkMcFqU3/MrgeTb/pKnmGXRmjQTM3CkDxA8NBlTCYjbHt64ILpgC8bVRhajUE1rjvCux
+	 SW5dwXAK10XZtJLDcL4S0nd9IGuhIG6WmkYHZCEJxyooIFcxIjPOvoXiOTEJ47APLfNji
+	 BHsuSvcoN3zuScWeePXT6xyPbjl3IMH36hq7e32hL+7tftZSHdLskWv3VPXSQiAF0D74z
+	 q4hmjGtQsvXyob/GQwUvXHe/cGlW7S7whPu6SHaeINptK/b3if39+HkSoSJOEl4r7tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380801;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i7JZyXlrS1aO3AU82qj8cT9Jt8ZUCFjrdcRv0L+9e/c=;
-	b=yqofD7Qs4czaCobOJqze6P5QnI1D9alguS3sGlvx6cSq+9sfMArjkCWvISgj/rAwcU1W
-	 0j07LK2Wb7OpUH6nC/+8lb9lHcJU8GmD5qEdTMFdYEQjnyq/zDheHUo3kTfd/EEPsdYgR
-	 vVGpaTp/IBYrNkeuTxSMEqZ87FiKzIs4d7ohchKyFu6lo9RMTF2VI6y12NPXW62A1FfVR
-	 PyDKT7qU17qxsHhsGVPaAJ7RnNglffc4tSCnzjEuku0aM1OrrEx6qvZHUWjEfhsuYnd+c
-	 GcmILz61/v9/HwZiIYsMo2/VgmULiRuKuc6pXcHDuEHbVEoAw9iLn5V1xLTVauIcS/w==
+	bh=LBTPCWY94ekKojys6CuwHtyq1KmsWynkLjZMa8Jy1dw=;
+	b=Fhx1i54G23e/btKUqBHuTLvxLwTsfyxICgy2bA0doIp3hLEIcUsnQdD81BrbtHYU1CfH
+	 PRYF2f/9idOLGuN4J7qQCfEDXiyzqA6ti1LKsP0/wkvnFf7J0qVZ5DDVHtf9RcqSuOtKG
+	 QMTZQN2vuDjJe++NnquOttNzH7Z3O2db11N+QG8uqMHOaTfZ6jL5glj7br5CD+g325/Ec
+	 ei8cpqijyryhpYb695UiZWFOIf+uQBTBrHXGSxJm1PFpoXQPxJxzjxB1xFej8DAUAT50e
+	 4Tm0QOpXXgWCk6RXmHRUvXjsu+z6wuTLso/d0eRwdPX1sUMuC8abl4Eaz4iqI/K4ZeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fgp3+8bP;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60F34606A322;
-	Fri,  4 Dec 2026 10:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F34606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYjwjuk5;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C7A606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C7A606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fgp3+8bP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYjwjuk5
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so713467f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:40:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=fgp3+8bP787t8CWvX/r/qHSgiWX0deDq/2oF3a56vyq7R+ZjN38Yp9qL9D2XcYEZENJ4oq1FXo3sj
-	 jk3PEsSXHf+kY3Ar9uuZPoYvM8L0OxwMK1dmgzQ/2Y9XvuA0w9mCzRTTEPQ+u9yR95eYy1WIsYSBCX
-	 Mno0R8lQJSmMThIw=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b12987cc85-46bb3;
-	Fri, 04 Dec 2026 18:39:57 +0800 (CST)
-X-RM-TRANSID:2ee46b12987cc85-46bb3
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b12987bf45-962d7;
-	Fri, 04 Dec 2026 18:39:56 +0800 (CST)
-X-RM-TRANSID:2ee96b12987bf45-962d7
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v8] net/rds: check the loopback address directly
-Date: Fri,  4 Dec 2026 18:39:54 +0800
-Message-ID: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+        d=gmail.com; s=20260707; t=1796380815; x=1796985615; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LBTPCWY94ekKojys6CuwHtyq1KmsWynkLjZMa8Jy1dw=;
+        b=RYjwjuk5H+wEqhweZ+dALeJNuDuW9NNRUINH4g1+eg6u6PJFhi3TojW4rBJx3eupmg
+         NAPpVBCXaoBw8CnJkG8tZbC+d7WtdQyOLdnLuLoF+7FEZdsrfzEh67XBPj/sBOZw+1ty
+         vjIS5XnL+wWJ1RtHfy64SBR1xtY+iqKwGg51QyrzAFTI5cvaR+zRqFrQEDvQyjNm/7QH
+         0H/m2eSbeQY8gSpj3kWK1KNJz5JmA6XR9KswciGxtdcvDPcxMsFbhXB4zf8XJsh6yglG
+         fIGYQf+lh464Ax+GQE3nIg6g7AS5AoehcHeoQQMt2qCVd2bhA2u2ehlioTe6sWSVAJWa
+         VEqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380815; x=1796985615;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LBTPCWY94ekKojys6CuwHtyq1KmsWynkLjZMa8Jy1dw=;
+        b=fOnDz0RSVI8La0hYRhvs2ySlnjq+sjY/TCYk97b/In7lLFEAapx2CnX8EfRWCFB3Q+
+         nvRDnwZb2onlV5KrLoF3dp5bciBNU42GzK6ZmAlZtwi1yhGBSpuNMDWwDF8xz7GBsl7D
+         IBgOXL9v/2KWJ8P42P7cNnILrTWMRP1NhzqD+HY6MFWkxoegRsWV81mqJ/5TW+1jsepz
+         O0McqU+1NPbMDkRssRG0Dvr1sRIhg02MGA2LooK7Y3PvGTDK86Ly6fypQUMnqcUbZ/Pe
+         2Y0ZlwWJX5Ib9m4VOXDDGJZsn8NJATGWnLvamMJWIdk2od0Zhic4vhrK19mZRwyD6io5
+         0RHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfNJpeLRsrdtpuOcytjamu9xIJ+SdO0hw55C5iLYBe5ecefe7QRaqk3zKdcR5iKWRU9d2vkTlbDvZRPys=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tOc79lHDAxNCOWPFXHpX+OHTdHvk8+vZ3tPdpFwQoGf33Qki8
+	xUzQ3Gczwi2OrmeegljQ8H8W2YVuj5SBNty3VqCRlDFCNmi9CexwvdIE
+X-Gm-Gg: AZFdTZd2q5uZ/TR7+YfYQTt7d5VjaHg1IuLT6i9bulrIv25SYwPCHFt2t8Bn3Byvfsm
+	CsGR8Sqkax2c2ckQwSyWP3F7iJBa5AEL8VIhvS4qdGoyr7Qeia6FtKpCYP+L2yRmGnObkEC26Sn
+	g2hyjyEVV29Z1GiHFbLvE24kwLpwda6lEOwg1OwIkFRfdUAxQUTCVhdagj8NQwjGeHhWXz9DanH
+	w3F3UlzN092tz7on9T6rw1Dk/SLZbDj+Cvn0fbkQcwXpzjTSFW5z+DAlZNbMGRvUiXtx2K8W3uL
+	57VbT3fQWdolPK8fXXRSTgRgHu+6Bi6f1JKBqQAts5TuWS/d1XAJRFo8hCxPcEio4t4IeDUNu2C
+	5Z0/HU5kJTVqAbqgR5dmUqAK8yHkkcVOjGV5LnKb+M4/O/449oUaCQr39KODRkKCY6MMyD3tX7A
+	4UuQ1SFRVc34+fbLn+hCVE7LWpxsTLTQ7z+bt8h0J7k13DqjRkFcq6NdXVkQ+levbtAzfxG//lQ
+	9fZ3NO+CvyD7WHUx2QZO5/Yyc22zLQlJM9IPZAzYPXlyM05edUs2nl7PM4zfAk7FuxuaxowJDlD
+	GkAgPoFG4cAl7p7JmTpEqVAkP8KfR1yoHkKh6H9diB/2/5vsDe1P3Zs=
+X-Received: by 2002:a05:6000:61e:b0:493:8847:841b with SMTP id ffacd0b85a97d-4d1e8db7bafmr2818374f8f.19.1796380814929;
+        Fri, 04 Dec 2026 02:40:14 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm1058068f8f.6.2026.12.04.02.40.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:40:14 -0800 (PST)
+Message-ID: <b51445b1-c983-4de1-9c84-e97b8bcc913a@gmail.com>
+Date: Fri, 4 Dec 2026 11:40:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,111 +92,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/35] mm/memfd: mark new hugetlb folios migratable
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-8-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-8-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-__rds_conn_create() decides whether a connection is loopback by calling
-rds_trans_get_preferred() with the destination address.  That runs from
-the rdma_cm handler path, where cma_ib_req_handler() already holds
-rdma_cm's handler_mutex, so the check either takes that mutex again
-through the IB transport's ->laddr_check()/rdma_destroy_id() or holds
-rds_trans_sem under it, which lockdep reports as circular or recursive
-locking once a connection is established.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> memfd_alloc_folio() adds a new hugetlb folio to the page cache, but
+> never sets it migratable, unlike hugetlb_no_page() and
+> hugetlbfs_fallocate().
+> 
+> Later faults will find it as an existing folio and never set the
+> migratable flag.
+> 
+> Such a folio can never be isolated for migration, even once it is no
+> longer pinned, which breaks memory offlining, alloc_contig_range() and
+> memory failure handling.
+> 
+> Let's fix it by setting the new folio migratable after adding it to the
+> page cache, like hugetlbfs_fallocate() already does.
+> 
+> This has low urgency.
+> 
+> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-All the decision needs is whether the destination is a local address, so
-check that directly instead of probing every transport: compare against
-the loopback network for IPv4-mapped addresses, inet_addr_type() for
-IPv4 and ipv6_chk_addr() for IPv6.
+LGTM:
 
-This is the same answer rds_tcp_laddr_check() gives, without taking any
-transport lock in the rdma_cm handler context.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-Suggested-by: Allison Henderson <achender@kernel.org>
-Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
-Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
-Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
-can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
----
- net/rds/connection.c | 42 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 4 deletions(-)
-
-diff --git a/net/rds/connection.c b/net/rds/connection.c
-index c752a8623..e4143907f 100644
---- a/net/rds/connection.c
-+++ b/net/rds/connection.c
-@@ -35,6 +35,7 @@
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <net/ipv6.h>
-+#include <net/route.h>
- #include <net/inet6_hashtables.h>
- #include <net/addrconf.h>
- 
-@@ -169,6 +170,42 @@ static void __rds_conn_path_init(struct rds_connection *conn,
-  * For now they are not garbage collected once they're created.  They
-  * are torn down as the module is removed, if ever.
-  */
-+/*
-+ * Check whether addr is a local address without going through the
-+ * transports: this runs from the rdma_cm handler path, where asking a
-+ * transport's ->laddr_check() would take rdma_cm's handler_mutex again
-+ * or call into RDS transports under rds_trans_sem.
-+ */
-+static bool rds_conn_addr_is_local(struct net *net,
-+				   const struct in6_addr *addr, int dev_if)
-+{
-+	bool ret = false;
-+
-+	if (ipv6_addr_v4mapped(addr)) {
-+		if (*(u8 *)&addr->s6_addr32[3] == IN_LOOPBACKNET)
-+			return true;
-+		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
-+	}
-+
-+	if (ipv6_addr_loopback(addr))
-+		return true;
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (ipv6_mod_enabled()) {
-+		struct net_device *dev = NULL;
-+
-+		rcu_read_lock();
-+		if (dev_if)
-+			dev = dev_get_by_index_rcu(net, dev_if);
-+		if (!dev_if || dev)
-+			ret = ipv6_chk_addr(net, addr, dev, 0);
-+		rcu_read_unlock();
-+	}
-+#endif
-+
-+	return ret;
-+}
-+
- static struct rds_connection *__rds_conn_create(struct net *net,
- 						const struct in6_addr *laddr,
- 						const struct in6_addr *faddr,
-@@ -179,7 +216,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
- {
- 	struct rds_connection *conn, *parent = NULL;
- 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
--	struct rds_transport *loop_trans;
- 	struct rds_conn_path *free_cp = NULL;
- 	unsigned long flags;
- 	int ret, i;
-@@ -249,9 +285,7 @@ static struct rds_connection *__rds_conn_create(struct net *net,
- 	 * can bind to the destination address then we'd rather the messages
- 	 * flow through loopback rather than either transport.
- 	 */
--	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
--	if (loop_trans) {
--		rds_trans_put(loop_trans);
-+	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
- 		conn->c_loopback = 1;
- 		if (trans->t_prefer_loopback) {
- 			if (likely(is_outgoing)) {
-
-
+-- 
+cheers,
+jose a. p-a
