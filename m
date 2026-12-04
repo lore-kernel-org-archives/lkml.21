@@ -1,115 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404308;
-	b=MtJr4m0j+sD+7VCBUYNaKsLJloA+2IvCklkSI9MlG8Raq08MvwpwlDHfFF0KzR+5AMjW
-	 fJB3pya29/PlXJH/oCTDiqN6fnYYOwPOgkFflnGVxVwB5eFyUBnttloYZwmnaFXQYlEg0
-	 NMDeSyEH3iJSHOhvzv3xO/fquujO/d3bMk1uHqj69YYTAf3kASJ4F/DeVIHbV0/iVwUQl
-	 GhnpIpIO81UIkU0tkWC61cm+/LzLuF5JG91vD02GZf4zxQZj57wColKrGP8IUOYke8Xdq
-	 qnmrOyne6FtrYMYfayQr2M1PXOP66iPDNcarKan+QU0crAyG3qXciz2oeQ/I4htis1Q==
+	t=1796404312;
+	b=hr7oR6kAqZPzh38trqvy6WlJc+gUw5QpsCtY8D3mqudJyiEadUFYTlxjQYPx1YXCRB5V
+	 O9B6JeEkI6Fkqc1DbFBv1tcbZCfwSkO8yWX2UMIyZAmTN7zEhKwNNDGJM1fCsw7iNxSM0
+	 SZH6jkp+Ila5k7GpdHQqw8dh2eJWv1I7zr/U57AK/xSP1L8ClXkdIoF7ns3BMs3qGDE3F
+	 cKBPAJpSVcNFTlsXwkJ9rsiLsmM7iuTyhEYxEGS6zoS4HxUN3wN72qppoM2ylS5e4rfrE
+	 7P3m1mgZVcuIEaCo0p/GyEQlqXGOZ/Fh8H6c4KhjaoboGDYaIvhguBKGbzhW05iAt/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404308;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=;
-	b=DFtj+OQXUljxzBzvoBi/Cu6aiCeUdqxReQ4fS/4WWt1gO6e5wv4fqYphxSE4HFwQXlwN
-	 wM9DlCS7dFagPcYFwGLPe1XZ6WJZ+PT2ggAUOkVjtZgDR5XYBQwppc7Eh5RCXmKSRxHAX
-	 1/G5aesgVVHqaYPVfditCYMMDPgxzCaL8Ocoa50+1UjtOI+5NDd1oT3+chrl0CCx4vYyw
-	 i2uNbeWJdSSA83m8ZdjNeHHTZJM8A4fC7453la9jQfge/naLaHjJWKedf2lN0SwyrPxUP
-	 N4elc5FaSRSD99Crw42auozTl5Sj8SP6yX8h0eGXLT3Qy2F/d4gZp9Ew53FN4+PEdOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404312;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject;
+	bh=bZ5tI55q9kPqdjSIlI8JVx1SULu63zSD5JFwXF6U+IM=;
+	b=uOqvOXb+9QjFudwvAzI7m3Bqq4fmUjioLNyYzusqourZJmxIKDcGFZ9iG1LnlC51izCj
+	 8BfZph4m6O3NlySiXpANfn/Q2Fu3BfCeZ2nY2xETMRM/7d1/XsA3sCqTihR5H0tCwftbK
+	 xZM+U85qwKxSZj0S2B8I/KhsQ5mlvu4HbejFmHhKAgiGS2EnTxupUo5HrlTnwqiR9XYUM
+	 63d0/VaHP8qhqZXmKseInmzNNSl66PTXW3oOESQoe9gvZG/AYwvDpIRvicAjzF3OxGokr
+	 AsEcDtuyQ9aQm0iPEEEDvdaz3Mjp4/KstFHciLMiR3u3CtXMCUDvEby2JMWPdeIm2qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QPrHZCSt;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="hcB/YKR+";
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohvx07qo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA8C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA8C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AAE606A322;
+	Fri,  4 Dec 2026 17:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QPrHZCSt;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hcB/YKR+
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.stl.internal (Postfix) with ESMTP id 8BDE11D000DB
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:11:47 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Fri, 04 Dec 2026 12:11:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796404306;
-	 x=1796490706; bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=; b=
-	QPrHZCStjj/5QVydE2+IvRNaDssXW+DXy6l1iIXKcIq9GbOsXGVYB9yiA5sIIYsP
-	Ehzl4cI3ZweEXWLcXcWERzlbfDH+zCvUAh6+2Hf6j8I75FFozAeeda4d/nGWyiv+
-	GzMArYMk1Gtj5RWPErWX5N0u3Z8+rT6w02EX61aRM6iOy/sLSLXPFFQD0B2Dc7ZT
-	1D6YEEGD59uzH7kTwcXRudBuyqVRzBAJH/wypgxpvvH4nj3nISd7WFrCicybX5q6
-	GwIIc09WflGbn5uDNWGZbcOndLMjVGxnY8iuJFcoJjZOMZ+VSEOSTgwNMD3FcO/l
-	8ORFSj/Khn/GUGXptxDvqQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796404306; x=
-	1796490706; bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=; b=h
-	cB/YKR+0oR7TCxBVqmD+tY2KHTQXg4dP5HJJNngLRCypt7E1UMbjJEpATbJY326k
-	I4/DYHnCffFDQPso3ToiDqTrHBDQICg+646j5N99BtF19RPS2Y91B1/TT4nXLgYB
-	EIvg6Z+Yr+gvPDNZsPyFBIkCKDKKF8wTepivdq9V9Ea/UnpqPkcq7B2YIiZPWIF9
-	XpjYik8FszQpUYPj3d+XmlBNqhgxvigvHGg/42NUXWaDmHUjcsKsg4bI2eXWSToe
-	NvhPevrLm06H/w0B24kzEUsGUWuDjAm/WekXAAUJsk7q7/UefYJJ1vSqIIGuhyUX
-	egxACXwj9bCgL6ftd+SdQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796404306; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:q7oCJHSJZpgCmhcIdzU5UC+Gax47bfAEyg0nkNVxsgPViF3
-	z6ntsAF7dXiZylDgwiaD8bnhqkwEqj47BDI/yK/ZvuLFGZAYsDVbJBASeK9YgGcr
-	SyGS1bnMyqASaL6/Ymft4sMsmiP7zZyQ9gB+hA8NpF0y7/sZpFKJax5BMsCKVs5p
-	uHEl3tIM59SByuWbFJyY3838NC45ukuRREmjFVf3CoYFwgfGzRJbaraI0QDBN2Fk
-	gmLXQP7TsMZKAFECLgitsleWA3fYGt9qWa5/z97rt7nYB2wEK0XhcshLf0D6Ibi8
-	txqrPiIZ61yPzkxj/xBPmnvYhv+4zzIGLa7WYXw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:o39pzvmgoeNBHc9M9HxrfMCE6cnj38DbL38neds4LBM=:/iAvW74XEMJJmHcoxiM4g6a3DWVGZUQ6WCxt+g7N6SY=;
-X-ME-Sender: <xms:UvQSa5mmTP6b42W_Ab5RdJRnpDdPundwZT5S1k7LRZz_qtx1-nvgzA>
-    <xme:UvQSawu0X0PKYqv_J37j9NjkpdI3U5pNO_ju2OAuHXkjMbkjSsHIMuv_hWUkqNDa9
-    sXDwb3mDFgFldAA010wnyYSBE-0YdqT3GLKPPcOwLfj3CukspqKg9vG>
-X-ME-Received: <xmr:UvQSa7JxuTjaGo6AKSzRlQPI1FUQ9GvA3Q3Fu4JFcvZ-2tnJ_OlJhsnBmAxQcwa9nlR-_lAUAv4P2cHfX4KOIEBsgQl4fNp7>
-X-ME-Proxy-Cause: dmFkZTFyN0f+pBSycltHjOkZ446XUO9OVN/xOp4td6/duup5Tk0fwJNVNE6IJNb1R9rakS
-    MEuWloO18H/wHDFhYjpFaBqVfrG0CmQBaL2X/5mj2fbb6gqxgZsux8lGxW3h9edQKHqfmW
-    hyM5uGuhHGyN+ql/nL2LOXlWjNi0CkxPlXX8VIVMxR0tX6pFFoSVCjWC16p1SHvHU1tzJM
-    lYCt3sCzMh6ygT77+0umdAhkhPf8AO7RZS5cnyrl8zsHyT46oIZhp3l3iZN2gJxdoDPS8t
-    gA0fNPF4WqL+hNGGysz1dDzKzYigdTzSudsrRgXqc31icbQhqxx4ly6Ms8aVTd7Mt26CK2
-    cQF0EQ9Ut0/MEK4ZGbBNCiQvzAGozISY1JyslINpC0cnc8FpjbK3kebOZfPKW/TI+H6std
-    Gd+/3kWH0lISVGyoT+aXKi8Up82hX8sBdCg6/2msSoL4qY4MG2rDTGj1VVNfctAY0qoQYH
-    bDa3yRQ0I1XM6g1sBT2MJGOna4xghA9bkcef92afsHpUDCTVtk2quR72LpnH/mlfi8Dic8
-    2T34UOfzK2wq4E6SnHQO98hEefsUn5hE7xZ5Lj3Z2/lzUZE5/5GIvj0CRPa4ThoDPkAszC
-    lTgnrEjPFhTHKwCW/CMrmO0NzYNF3i8op4Jd1GBDsqPZp8lN2u9fGBfFO5gQ
-X-ME-Proxy: <xmx:UvQSa9g-pkKynAOFFuj5myRl1htEet3eE0vAy_xxkTDaSfmr_k1oQA>
-    <xmx:UvQSa_uKynf9NE9oCv1mJ1yX8cRdXQ-cRLeAhEpt8Nb7_iCPYezaWg>
-    <xmx:UvQSa3hF2oMC3fj2bvXjtauATYPaXMXpCq3cvN3nfiBdOSVhWc9tTg>
-    <xmx:UvQSa6eFw2Kp0-XiEbvbdX5Kfk4ZdjO-NDrX7LpW1lFV3bgy9qP-_A>
-    <xmx:UvQSax7f7TT55r67Uz__-WxUyC9s5jpjGtARaZMwGeaG2X2klJWDcb1Y>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 12:11:43 -0500 (EST)
-Message-ID: <461d7c03-8419-4fb6-973e-a591452197dd@pobox.com>
-Date: Fri, 4 Dec 2026 09:11:41 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohvx07qo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60321F00A14;
+	Fri,  4 Dec 2026 17:11:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796404312;
+	bh=bZ5tI55q9kPqdjSIlI8JVx1SULu63zSD5JFwXF6U+IM=;
+	h=Date:From:To:Cc:Subject;
+	b=ohvx07qoWUIEcwdtVHO8oCB7RRaC2eJ09NE4YlPE9Og5QVaem4t7AelaaS9fspN2+
+	 FTz6WvLyg0RRnpVoU/8SfstEojY91llFCp9+ZCT0Rci2DJuYLiwuEj92thLf9mwGgC
+	 Qu2ryO1NqrRu9gVZfwwFlYTPX/JrBunczsxTO170ybl1Yb/2DJJUpS7hhtLFO7qriQ
+	 TUEMpjS1Q0mXpRbi/PR6XxBcDYXKyMyI0Cfga6iFe4FjJCxrz0wEn6KVoLkCmqlfDW
+	 b/NCszq2zkGIL3uBSYu9Ei3DUajXTS2DpOthse+QPtpSnbHEoFNZhIO1hBSV/HYC1H
+	 xisszomQTiqTw==
+Date: Fri, 04 Dec 2026 07:11:50 -1000
+Message-ID: <6d3898fd23bd2d67f573f5dc5018094c@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
+ Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>,
+ David Dai <david.dai@linux.dev>, sched-ext@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: [GIT PULL] sched_ext: Fixes for v7.4-rc5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,47 +55,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.6 0000/1167] 6.6.164-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261204100702.047403948@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/4/26 1:50 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.6.164 release.
-> There are 1167 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 06 Dec 2026 10:04:56 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.164-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+Hello,
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+The following changes since commit 97e1c7d467d07734f8f5c8c64730e1f7c415bd46:
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+  sched_ext: Attach fair_server before tasks fall back to fair on disable (2026-11-24 22:48:52 -1000)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.4-rc5-fixes
+
+for you to fetch changes up to 82cd5232be43ff25236c47d7c9126b3f0777359d:
+
+  sched_ext: Reset task fields after ops.exit_task() (2026-12-04 07:00:38 -1000)
+
+----------------------------------------------------------------
+sched_ext: Fixes for v7.4-rc5
+
+- The kfuncs that print messages for BPF schedulers read the format string
+  with no length limit and could see it change between validation and use.
+
+- An exiting task could keep pointing at a scheduler that was later freed.
+
+- A task dispatched to a shared queue could be taken off it by another CPU
+  before the dispatch finished and then never run again.
+
+- With core scheduling, a sub-scheduler's task could run on a CPU that the
+  sub-scheduler isn't allowed to use.
+
+- Smaller fixes: kfuncs that depend on the caller's locking context are now
+  rejected from the sub-scheduler capability callback, and a task's exit
+  callback could leave stale scheduling state for its next scheduler.
+
+----------------------------------------------------------------
+Andrea Righi (1):
+      sched_ext: Fix unbounded format string reads in the bstr kfuncs
+
+Changwoo Min (1):
+      sched_ext: Reset task fields after ops.exit_task()
+
+Chris Mason (1):
+      sched_ext: Don't skip NONE tasks in sched_ext_dead()
+
+Kuba Piecuch (8):
+      sched_ext: Factor out release_dispatching_and_lock_task_rq()
+      sched_ext: Fix ops_state and ops.dequeue() locking races in dispatch
+      sched_ext: Remove scx_wait_dispatching()
+      selftests/sched_ext: Test that ops.dequeue() runs with the task's rq locked
+      sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+      selftests/sched_ext: Add sub_core_caps test for core-sched SCX_CAP_BASE
+      sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
+      selftests/sched_ext: Add sub_caps_kfunc test
+
+ kernel/sched/ext/ext.c                             | 427 +++++++++-----
+ kernel/sched/ext/internal.h                        |   5 +-
+ kernel/sched/ext/types.h                           |   1 +
+ tools/testing/selftests/sched_ext/Makefile         |   2 +
+ .../selftests/sched_ext/dequeue_remote.bpf.c       |  34 +-
+ tools/testing/selftests/sched_ext/dequeue_remote.c |  37 +-
+ .../selftests/sched_ext/sub_caps_kfunc.bpf.c       |  66 +++
+ tools/testing/selftests/sched_ext/sub_caps_kfunc.c | 107 ++++
+ .../selftests/sched_ext/sub_caps_kfunc_fail.bpf.c  | 109 ++++
+ tools/testing/selftests/sched_ext/sub_core_caps.c  | 616 +++++++++++++++++++++
+ .../selftests/sched_ext/sub_core_caps_root.bpf.c   |  78 +++
+ .../selftests/sched_ext/sub_core_caps_sub.bpf.c    |  84 +++
+ 12 files changed, 1407 insertions(+), 159 deletions(-)
+ create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_core_caps.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_core_caps_root.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_core_caps_sub.bpf.c
 
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+tejun
