@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425124;
-	b=POdai3q3pgfh7PGCsh+qRqtX46tfyE5oR0fEKPQAUSuuMK/HAYQ5v7X43JvueNRThySD
-	 1U22VSB/e7r2UnokNM0JZs2hEo40QifxaaxsDRgRG9GOF9f/WUqfBBOqsgo9PxjLCepIN
-	 GfBI/ZXqunGaW2fIQRsZn8rd92ydBOAQ2va6WnWhxR/QrC/GHTpcJcLeTdsGSMUjVQs77
-	 FbPj8D892hxhoIJghnRTOtGXfM4eKn+9QTzG/DGAeqCSXM1Sf6A+xPaAoof+kt20WUYYj
-	 L4+yiWHT/ZaOLzKBjTmP4Wp15GijLYbk0Zmu4faeEUzeYunUnj253FF6Ft2AQUgIH+w==
+	t=1796425185;
+	b=pCPx1P3l19SFWqMVGaT02mLMEkGKCktjshzmkut2tFxZX+Pv742fl9sgirSkbo9THCTx
+	 PQIm15yNRXMzSsxR38405Awd70P6/fi56Quxil68bfYo1UONKshQa8KIytmkSBo8ymJIW
+	 Sf+XlxZeW/4J0gLVzBAajszc7/Wzhd/5RTfm7mHL7WHqP6qKb431iJmlOQDNTX0EaT8bX
+	 OYM1t9rd1AoCSPExlGKAWA8+z739+7E0B9/DVCIRHKvI68VDEC3PFduSgZ1xjzNUHJPoL
+	 kDXXp91DL5Qm2re7CPJTFW775U8Igqnh7Foz1vJ5ea45X9zYiUr3XcQM72gZ2ktAjgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425124;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=o7RlS5CCHIvAM/mE8h6SWVXE1/8Mljz6a5MfguKAxZc=;
-	b=U+3/Q1+7wZD+ytwxALQRBoMhl27DM+EOMw21wgwKAXx6F9CsLW3ltOc+Uzyw+xJtoifK
-	 Jc0vqzgnz/jJZx/t1y53pydVrwKS40eZ5v80lHhAJD2E/Q88qyy/e9KtguF5/z4ulzfLF
-	 3xTzPebNA1Sak3FgqMR4FlqNho6T+D+CweFRHP5gjUsQEXjwFTxIflSq1dxM/upHznBDj
-	 MVWcE0yB7LFVmiQsXQbysGJmgkjBvPrWnwsGxcISAYtFZha3geDM/Oda5rGKTcFpe5zmj
-	 2cycjgZjxbjizTfwuOrzzDJE0J2JgCSBU7cZjwo/pmJnOD47yyugMqnNY6xVb3OsKpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=lJU204ECnBMNJrIrSvMS4X4TyBN4XmneyKOHzaZl88o=;
+	b=eoXiXKFZeQKjwuanbRjikrfDSlde/t0IwbS8ciS/vXMLUAiiQuFw8rPmmljeTILyiaFB
+	 LP0N/+Zij3H7DKzOiywC4O/zeGS34dmXKV3O8aw9mkxr9Jzvsbbz3zJe00cqxw4VlcR/2
+	 2XFKLdyvZP+BJRkovZtRtLFrkKZwjfq7ClrYXQvtKfGIVyYeIpI9j9/8j+nDk+WVoClor
+	 tmZfk1aGz9HNo82pXxw7ihLnwqvby+h/IiN8LcXpzsyRLJk3wtpPNR3qwV9i3ngQNBS7d
+	 YVql/w9qXMzdT41FOrShAFatE1ZT/HMsLeVl3eJlmmLLfbpoG4zoSAurBT/n6u3iQUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=RayfPb9H;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQG1rl9C;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71531606A322;
-	Fri,  4 Dec 2026 22:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71531606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB467606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB467606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=RayfPb9H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796425123; x=1827961123;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ETgy/17guFV5IPlodMP+kUplNTa6gmnk6wHP4C9eQdU=;
-  b=RayfPb9Hc0Db+JCpy52IXEXDA7rfp+qboZ/ayfqtTRY9+BaXbPLM5V39
-   26Je6r4jMUdgGHpwQCMjqMk/WS8u6PhVmHU//2gtVsZVLTftUaLUbntQL
-   rGoz2ftRO8b9/gcxjmQpcovKDK+5SO866b88dhkj7t3hev+w2KS9+9nJW
-   LrGlm/ETFW7X4jxUwmvIePgv/BZTjP2JUYOvhJDxfjgq84x1zJxSn9p3n
-   1mcZkclvP5q0IKASdpe+T5Nc8ggSSdr54GDzioQgPt7Bk9UlpELt4MXqo
-   +ckb1hUO3lgwYnWw/mTa4d2w3ifprDfzA2vQ11a4qPqMImspoEKjKGlUj
-   w==;
-X-CSE-ConnectionGUID: d7QH5hWARrq2pbRQ3JH9NA==
-X-CSE-MsgGUID: tepqmZ2PR9y3ROnBgjTuow==
-X-IronPort-AV: E=Sophos;i="6.29,79,1794898800"; 
-   d="scan'208";a="234506068"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 15:58:42 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Fri, 4 Dec 2026 15:58:42 -0700
-Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 15:58:40 -0700
-Date: Fri, 4 Dec 2026 17:58:38 -0500
-From: Charles Perry <charles.perry@microchip.com>
-To: Thomas Gleixner <tglx@kernel.org>
-CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
-	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
-	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-Message-ID: <axNFnrdRAzS_eOE2@MON-LT-C78453.mchp-main.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
- <874icwpzlk.ffs@fw13>
- <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
- <87ecbyodnb.ffs@fw13>
- <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
- <87wlppmhz7.ffs@fw13>
- <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
- <87a4mkn5jl.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQG1rl9C
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso12962451fa.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:59:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796425183; x=1797029983; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lJU204ECnBMNJrIrSvMS4X4TyBN4XmneyKOHzaZl88o=;
+        b=cQG1rl9CEpvSN9lEdHMaR1xXyLPifUylqyTuu52nsIcsAB1l6Qr5bA2C6IooguDUD5
+         uExrIPS5dUKJiTUxUOQHHPdX+m5awHhOSjQWiimpHfkljWo9p68B+KQsJtPIh5pHk9uB
+         Yw0DEe/TxK9po68ac/tVqs2DPoqF/gS+rXw/AMSgIhCQwqtIs9jRkMZrPVKRw19z/kzl
+         h4rUZDOkgnWmf91nEReMm10ONPG4yoTGFRe3aO5p0MaSl0Jh4GYPCDGY8xPSQhzpnGsj
+         cvNc+llkenBB5o1PJYkLrXF5I85L5PLcqSkJvZiHsRdljVPligQPCn7LL9S75JlRI4if
+         0Dng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796425183; x=1797029983;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lJU204ECnBMNJrIrSvMS4X4TyBN4XmneyKOHzaZl88o=;
+        b=QMO/8n4YYig2cei4MkQ9Kf7jcnRu1nGb7w6eBg+EAysY3VAyWYhV8jy0sQtaPYLIbn
+         8VkSPmEF2itWFrsdaszx+jqAEkiiy81lTNUSfAAjkpsboh+dKYCXwU106Bg2xwy8heA/
+         ONlyYWMavwi6bi/4ibqLxiAwfjZ+eIsO8jnG+I6JUV7Qv6A2RNiSmDxeXO01GCNx06q2
+         GmAkTTS6bnSGJKmQ1n4UiBp4TS3ICw0obter9jttLx3E1/OvF6XIpjJblJRbmWKQenUH
+         S0r9RwhU9GJSjf9Q0VTgDRDciZ+3lk0pyQuQwbd2HXj40+v3e0ZDCSE654V1U+mB+9iz
+         CI5g==
+X-Forwarded-Encrypted: i=1; AL+hErHCQliZZFUwzfvySiPl5WbK48OuIExUHJZphzM6LdHdIQ1OaJZFeIeUUl7pAffrsqVovHh6HeEqN/u7854=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEznbbjnb30j7zMCXS1mi8ijVC9HdnJi+sinNu1CgN+M3qrFmwC
+	9XG/dpWtHFWQOgBi0TxpSurKdKxbOoiDbmdDYQBU0BgkeBPyqV4gH3vg
+X-Gm-Gg: AZFdTZdLNLDFMjguxt1vmP+N60N3h9ECCsWZ6RmCl/DKEZwjtA/+WMMwUGmQgkZgFH1
+	qHRJ6egnyGhlj8pztDrEoVyMoJrlWPBuGu0X854PQqqZ9i2JWJapS8R6fGzFuINvsQMBr7PFM9X
+	taHVcwO++D8rerwFkyYYxOiIxF0BfS2tUYpMD9GB+EvO/oyKdfpFXVxYrNGJLrJnjNhAWEleQwS
+	TJsa1vr1fYu9zeuEFMtnW2VQ2t+THD3rTf+IanRS1L3gOK0iOGbms6600CHWc4zbF1iaTipTIUL
+	xXbvq6i/tU4jJFEulfNmWT+TdOBukXmQwklcQxGzTT4uU/UCwurmtt7GraGYUzEn9vkG/wAMKI0
+	VuCdVGKe0r5U5YgpbmJeYGCbwONGja/upIU9c3RQzQd1PaIw/cjjktBhMUsYrMX7CAOVJetNRFV
+	V1wlcZQRVAPQ8NHsyCMGhi+fWoYkmlf5VjaY3aX56Gk7ZbNPPWolcfZ+ig7GSIMWLTCDt36r6Q3
+	x50KC11G4js/pAWLKEyu+1ZS0ZQh/LnmZkCLncmI+A8nYCWmbGRfW1kJiKZXvIiEUC5gX5e8wlD
+	X5XDNIc3WGOaGkjBRDp/i9fTlCA0mFqLz8zmR1xXxX6JKjwWbk7QBXGy+qisg8i11jgv5xY7zKm
+	1tDVP2U1FDMSWuzlGSUa0z5q7syOQ3BWqqFVm2ed5t4YEtgoNLWZKO3DoABh2fIdiv56WDgOePj
+	25sHpTV8ZuYwYAeLmljs4O34kRnZ5/ows=
+X-Received: by 2002:a05:6512:3a90:b0:5be:3c86:f24a with SMTP id 2adb3069b0e04-5c38622a1d4mr942981e87.53.1796425182740;
+        Fri, 04 Dec 2026 14:59:42 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a8947fsm982107e87.55.2026.12.04.14.59.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:59:42 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Fabricio Akio <fabricioakio@gmail.com>
+Cc: Casey Connolly <casey.connolly@linaro.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Robin Snyders <robin@snyders.xyz>,
+	David Heidelberg <david@ixit.cz>,
+	Richard Acayan <mailingradian@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] power: supply: qcom_smbx: report charger state changes
+Date: Sat,  5 Dec 2026 00:59:25 +0200
+Message-ID: <20261204225926.630082-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261003-qcom-smbx-chg-state-change-v1-2-fffaef446932@gmail.com>
+References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com> <20261003-qcom-smbx-chg-state-change-v1-2-fffaef446932@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,152 +116,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <87a4mkn5jl.ffs@fw13>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 09:40:14PM +0100, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 10:54, Charles Perry wrote:
-> > On Fri, Dec 04, 2026 at 11:57:00AM +0100, Thomas Gleixner wrote:
-> >> So this sequence:
-> >> 
-> >>    pending = read(STATUS) & read(ENABLE);
-> >> 
-> >>    write(pending, STATUS);
-> >> 
-> >>    pending &= read(STATUS);
-> >
-> > This read() was on VALUE, see my diagram below.
-> >> 
-> >> does not make sense for a sanely designed level type controller which
-> >> usually does:
-> >> 
-> >>    STATUS = LINESTATE & ENABLED
-> >> 
-> >> and if it has multiple input lines then the output is simply:
-> >> 
-> >>     OUTLINE = STATUS(0) | STATUS(1) .... | STATUS(N)
-> >> 
-> >> From your code and comments it seems STATUS is latched which does not
-> >> make sense.
-> >
-> > We have 3 registers, VALUE, STATUS and ENABLE. VALUE is the live output of
-> > the device, STATUS reflects a latched value of each input and ENABLE
-> > controls which output gets muxed:
-> >
-> >               +----------------------------------------+              
-> >               | nvm-intc                               |              
-> >               |                                        |              
-> >               |                                        |              
-> > +--------+   VALUE[0] +------+ STATUS[0] +---+   +---+ |              
-> > | Device |----|------>| Edge |---------->|   |   |   | |              
-> > |        |    |       |      |           |   |   |   | |              
-> > +--------+    |       +------+           |AND|   |   | |              
-> >               |                          |   |-->|   | |    +--------+
-> >               |                          |   |   |   | |    | APLIC  |
-> >               |             ENABLE[0]--->|   |   |   | |    |        |
-> >               |                          +---+   |   | |    |        |
-> >               |                                  |   |----->|        |
-> > +--------+  VALUE[1]  +------+ STATUS[1] +---+   |OR | |    |        |
-> > | Device |----------->| Edge |---------->|   |   |   | |    |        |
-> > |        |    |       |      |           |   |   |   | |    |        |
-> > +--------+    |       +------+           |AND|-->|   | |    +--------+
-> >               |                          |   |   |   | |              
-> >               |                          |   |   |   | |              
-> >               |             ENABLE[1]--->|   |   |   | |              
-> >               |                          +---+   |   | |              
-> >               |                                  |   | |              
-> >               |             ...                  |   | |              
-> >               +----------------------------------+---+-+              
-> >
-> > Is it a problem that ENABLE doesn't prevent VALUE from latching STATUS?
-> 
-> Not if you mask it out with the enabled bits. But ...
-> 
-> >> But even then it does not explain how the status bit stays raised with
-> >> the mask_ack() sequence of the level handler.
-> >
-> > Because ENABLE acts on the output, it doesn't prevent VALUE from latching
-> > STATUS. So if another interrupt happens while calling the device handler
-> > STATUS will be high, even though ENABLE is 0.
-> 
-> .. you say the input is latched into status on a raising edge, right?
+On Sat, Oct 03, 2026 at 04:45:22PM -0300, Fabricio Akio wrote:
+> Nothing notifies consumers when the charging state changes on its own,
+> as when a charge completes, so they can keep a stale status.
+>
+> Request the chg-state-change interrupt when the device tree provides
+> it, and notify consumers when it fires.
 
-Yes, VALUE needs to make a 0-1 transition for STATUS to latch. If you clear
-STATUS while VALUE is 1 you will miss interrupts.
+Tested on a Xiaomi Mi 9 SE (SDM712, PM660) with patches 1-3 on top of
+the sdm670-mainline 7.3.7 tree and the phone's device tree, which is not
+upstream yet. With the battery full on the charger, the interrupt fired
+when the cable was pulled, and again about a second after it was plugged
+back in, when the charger went from "Not charging" back to "Full". The
+usb-plugin count moved separately.
 
-> 
-> Which means the input logic is edge type. The output is level type.
-> 
-> But you claim the input is level type too. That doesn't make any sense.
-
-I was under the impression that it's the device (and not the interrupt
-controller) that decides if an interrupt is level or edge but maybe I'm
-wrong.
-
-> 
-> A strict level type interrupt source in a device is not required to have
-> a 1-0-1 transition. The interrupt line can stay asserted even when the
-> first interrupt is handled by the device driver. A typical scenario is
-> that in the device there is a interrupt status register. So the
-> following can happen:
-> 
-> Device		dev-irq
->    IS == 0	0
->    IS == 1      1	 
->    				interrupt
->   		              	   mask_ack()
->    				     handler()
->                                       // Reads 1
->                                       pending = read(IS);
->    IS == 3
->    				      // Clears bit(0)
->    IS == 2			      handle(pending)
->                                       return;
->                                    unmask();
-
-If this happens on an input of nvm-intc, then VALUE=1 and STATUS=0.
-
-The way we would handle this with nvm-intc is to check VALUE after unmask()
-and call the interrupt handler again if it is raised. That's not done in
-the patch I sent because I never encountered the issue.
-
-> 
-> That's legit from a device driver POV if the device interrupt is
-> strictly level type output because the driver can rely on the interrupt
-> being re-raised in the CPU after the unmask.
-> 
-> If your input logic latches on a rising edge, then this case is not
-> re-raising the interrupt because the mask_ack() clears the status bit
-> and if there is no 1-0-1 transition on the input line, then the
-> interrupt line becomes stale.
-
-Yes, that is correct.
-
-Pretty much all of the IP designed in-house for PIC64-HPSC/HX use the same
-VALUE, STATUS and ENABLE circuitry.
-
-> 
-> So none of this adds up. 
-> 
-> If the interrupt is latched on a rising edge, then you need to treat it
-> as edge interrupt type. The underlying APLIC interrupt can still be
-
-Ok, that should work. IIUC, I should use handle_edge_irq() which
-->irq_ack() but does not ->irq_mask().
-
-In our first attempt to support this, we added the STATUS register in all
-of the NVM controllers (xSPI, SD, NAND) and each of these drivers would ack
-their interrupt bit in the STATUS register without any masking. That worked
-fine but is a bit of a hack because you need to map the same register in 3
-different drivers.
-
-> level type because that's an independent interrupt.
-
-Yes, that one I know for sure is level.
-
-Thank you for all your detailed explanations, it helps a lot.
-
--- 
-Thanks,
-Charles
+Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (PM660)
