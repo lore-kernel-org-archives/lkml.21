@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364117;
-	b=QSUhorY+kL+MvsVUdD3+pxkklqKftVbEV4eRrFSy9yISPIrsqk5RZFre4LY9Q6735WFd
-	 9nH3HmziC2je2uRVVytJEln6UG8cZUWh9bYTYSQU2mQSB+akVP6ZbjDtZxCAalGmujenR
-	 7+5tX6U0wJpx5pz1nHssAP4kIxr3Gppkd+MrIw7RO4cbzhrS2Ra0cnkgROyJhMGZM1VZm
-	 hymdjIOgUNJvScecKM5ejGE/456RxJAd4eQnpws8YHd3ZrNkNu3CccNTM+PbLjElkR3CG
-	 Vo+WjTrH8zRlSkM5jJtvUNX7MJ0jFU0j6yM5QZRjUXgDID1rgaZQGBhuNqTtWFKahCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364117;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P0ow+8u+cRv+uVzDT3SjZH7q2+U5F3huUgdOfB7+LzU=;
-	b=qWbnBn8Idoxzllvlnpd6N18QzugVYJT1Xm5W+lNxMeAzswcvnvU+S6D4CjZ+V6QJ+R7F
-	 QHAd9yhFjXsjP/Hw/JxPHxzsMzoJOUDq/4G7TZ/DMUa0VHZB1N5RTUefTTKwMrISIGaTO
-	 7PkAiWXg7ZmeuTV+VL+Ba3lkzCN1Sty8r0DxSJA81U0PAu1AyRKdchttQVYO5Vf9wOcc6
-	 ZWYBqf4kcCRfqRctkHClwNIzVQ1jrcl0Q6AugAJ2YskGODdza0kOU+KkzE9og20YwTW5o
-	 xVpcQCOiZ542OmTsATpxw+q2E6u8ohLDyZMqLOJGLBcBAmqsPVXHnPZ045A6pIoPpUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7qhE2Cm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364122;
+	b=3SUES7yFr92+lSHfstF0bpT9x/mj+C4IiuAyZ6QYUiWp+HPeb6gvSCjOm5YYz0n6R4Hj
+	 jVIgcxlpZnXUh1VWYloAbIoJJj9KCGNI5b61na5CuCMwec9fOITDWWqrY8eKQnRoFKFVX
+	 x5mikBmhzuHUOwbCnI/G/oJqwvBwvgG8ibKMJn6kQG0p8wuLSzdWm5nnBBd57WCtXrmeZ
+	 dzYxFJIhmFw8CgvEzvJzgkqU4c+lXicJlK489zC8Utf4y2YM8Wna4OpUTxMNHgzrs/Hkf
+	 RVxo0m+4p5nph/PPnu9Bz0ZtIfKbT9J3qwuyc1L1cPfuHLI36z4c2VlY+uuBD1fTqxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+	b=ZuDUPIdXxbi3+RakB0Ra036a6lVigq3DG9z2TOk9tgmar9fh5Q6h9dCl+r4yJOI8uiv2
+	 jzK8Xycw4Dl2lCPyJiQn/qixtBeKiB7QFowQF+b7H0WPLIyUzibyaVi+bRNOo1uccpBLt
+	 zIobDwjBPHhQkC7ZEw+S/JiZ5kNxttEFn0nqLn8nU1JxeSxdE7KXs/5tk3NePyzr3xi7N
+	 WhJ2sngIr0rhXrQ+8QMlEDWdInDTLCMEDsvXtOL64h7wEKsIlO7u85DOAYjW4m5x6lPoe
+	 jqc25nuw4t/abiCDOQgf4PpxCASQXzFJdOm4yM++HAyP0bejmY/PRy3wVEn6V54VxjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjlmrlW7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307C5606A322;
-	Fri,  4 Dec 2026 06:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBEF606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDBEF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7qhE2Cm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D291F000CE;
-	Fri,  4 Dec 2026 06:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364116;
-	bh=P0ow+8u+cRv+uVzDT3SjZH7q2+U5F3huUgdOfB7+LzU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g7qhE2CmgyTaJ4gh6B0Kqvu1DiskMMRgs3wkh/06ohky7JMx00CHbbYwF4PMcb7ea
-	 kqAn63Qe8HF/xwKl8w3vfbycJya77Fpe7/eIMPsAmpRcdgXqikMi0n0uUz05z3HKqn
-	 q6LfgG/oUQ7z/RMok/lUxRuhif2WUIQSt7j8EOqIitssPqC0ASh6uVj5nFJrrdpqiA
-	 fkP/Z+vUqeijMZBDag5R5P5JSLU/WZt3TaqvO9mucMBMhfr9w7aBk3poSGDnWMkd9Q
-	 p5S8mtapm5wiZg5zUV74vjEm7KurJS4XJScnT9Ky4edeAnnAe/Ixhm0OJ8pRaLZ0ow
-	 gyzs1IqHHs4Bw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: [PATCH v2 1/2] uprobes: Add missing read memory barrier in prepare_uprobe()
-Date: Fri,  4 Dec 2026 15:01:53 +0900
-Message-ID:  <179636411309.1272823.9341041910865477849.stgit@mhiramat.c.googlers.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To:  <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
-References:  <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
-User-Agent: StGit/0.19
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjlmrlW7
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so1169625eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:02:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796364121; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NKC8zV2UoUbo79NYa4L0b43NzYHZBCuUQgLash6jgb0t8LzoFTF7LViUgAUXylYs76
+         FNLG042aOqZhuzRWg3LGl2j7XGjwyQ7Tl9QTGjxahqCHe8hYfo6EBX+CjAjFgy5EFVX4
+         V37S6kYi5WDDF0N9kx85h4EBp3C+rQz7DAnI9QOmOsWz+GUEvHadPljCR5vX+uFYvlbD
+         pz2LKvJCCVnIK4T1yPaCxelGQ5OQauEv9HcUYATxPiPOQaC+Lu2uRVEEmgN31sLDnWdW
+         2oS45SOISugJIb7zEMUGq/jqDUqH+lmy+cxASuFgBoBt2wOCRcmAaphyf4df9ohdmGMh
+         RtWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+        fh=tYkyj+jgxJEjsIsYl5HoQ0tO9LkJC65uE5yEntkFEho=;
+        b=IHHl+LSiMc8s46bWYzrAWzG4nyjsOJfYDKC4Xb916fl/0SrrE5ChrieYHR3Cfkt54K
+         +LPv98z7ZJYyOXpeFI1sa4o33hw6hLa87scXjjv7d6A3kuU8hbeyixzdMIWRlpHk4/Zf
+         1GLUHeH4wAdj2I00otrlPCG0dc+dpsZi3rDo0iViM3pGAekeZ+jgOznK5mu4EQIkvSxm
+         rTWCsDLTdifR/rPBQ8PNOcc9tKv4+Z0itvCdZBrmgJij+31JTqKdCHgKS9rJaZHkbclc
+         BKQ1fTy5KtxoQLtOA2cKEJCXZpMc/iUVhVxn6POS1GEtPOfxUwtzUH0zguvfnm9ORO/U
+         vsuA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796364121; x=1796968921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+        b=jjlmrlW7PLuysq71GBRjCJobU/4hG/djJZhCBLqagiD5m04NVuXAr1WzkKgt7h3oDo
+         kIcvnEPgFX6HLIG3bEp1oVn9gR+EUio8chM1tCs28d4g9oO9ZtQ2R3tUUlvHf06A/MP7
+         xS8fhBdwmT99vzBNKs580F4sEwmI3kHyC/0+RJa8t3S7jXbGK+9YXhvOa3V2eckTKdcN
+         6+/eCr4zfuvOUtPJiDoVzOHv7dw6AzEkdHlfdTxx75wbp6XK1LsHQ2l2xhB69zQtRdgC
+         pHkPrRq2PkH/JBAT2kQGMKrAtc5I5nBPcFFbliBh8YLgrhLS+ycZZHkvGkeBBL1PZ3Wc
+         8u7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364121; x=1796968921;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+        b=lRWcS+KxIOU+QR5q/+mUtW6BW7bAkJWS57YYrY+I4QA94gm/lAN2TuroWJgdw4mMHm
+         upzIcPZCxH4JD6WIbUvl8W3QGYcixkvEqJmfvQU98QlzKRNVBY1J3TJlfylcI9ABILK5
+         RP4lzsrQnHXFChFtn7aNp0b/5cTN9+xsLQC+xnKRqrMCeQhTEo62V+duzYYK12gfmtbS
+         gi9nWGs5pq6aj1HdNWRcxluNd0o5UNRZpdIdF5r+8qoVAU1GicGXmsVnj9lmde/Z8d7A
+         dGTK/D7PE7fbffEuiwQY+SGv1PrwXP81Lo3E0mKoIIWrisVs0DArTfV91xCg0GfpVuuD
+         2eww==
+X-Forwarded-Encrypted: i=1; AL+hErFE57f0KM5osj6edP/LYTJryZuP1N//ba2+MC5pYqh4spkHjzOiP1TpfI8ZnkeF/dUyMjPlJoqBU8PRyA8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cBeeA8UZtivArCwL2TEZkmFefatknxJ3Xw0/k55s3YZOyHylE
+	xP02h/vmbaaY4Cghq2NFMO5jwZwi+3QLmQDM6ZEvSKGqXEY+FCt8uzvnF7G0ylNOSLW3lMA4tqx
+	WmatY/rQIo4AQDuOq6/ejLc1+73yf42NqUkV+
+X-Gm-Gg: AZFdTZeMK6pxM57BemWhzTnzS2FRwg3dsZZFpVI6fIpHUHSC8e5UXjU8/KjTs232zdK
+	PoqPRAuSKXs0LnZPeSprKlOh74tOdecxkca1kGrDdXu1CdjwzEQx3Vr1oXBHduCQYx5eeuBiHtP
+	wkvmdtg+DuulViHMs0k+OMvAxNLbHb4l9Q43zs6Vc5WnRVKzF4sO3/fHN7k3QvejypaWCT+C5wh
+	BSimGWMw2bLEM3MA2emSe3Zg2tUAUhkIfB/1JCbQN+XMFaipUarxErR2wZ90W4DaYB5MhZF7Zk0
+	UygIaslz5u5LfKEf+bWSK/51v5iasZAsY++qTEwfKqi2tFNAqNQOOftt7EUZJVVHcqOzvaG1fua
+	GpewQJwKFaQ/ftQqIciw7Uz/opTlX4BuJy5sNnbPwRKRGOHpd5OiZd6PlnjvMBMq+3Nbvv7ySQ/
+	/80822z2gD2gDlt8Q3zv327a0bbRB7Yg==
+X-Received: by 2002:a05:7300:188b:b0:387:2030:3894 with SMTP id
+ 5a478bee46e88-38752198ff5mr1594591eec.35.1796364120907; Thu, 03 Dec 2026
+ 22:02:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,97 +105,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+References: <20261203161316.319090-1-lee@kernel.org> <20261203161316.319090-9-lee@kernel.org>
+In-Reply-To: <20261203161316.319090-9-lee@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Fri, 4 Dec 2026 08:01:49 +0200
+X-Gm-Features: Aa3M54obKY3rb5UOgMydiUTRltTeyp04fHQwZk0pDlX1CreMm6wR7tSoBy8_a64
+Message-ID: <CAPVz0n3X-X1GE6g0kUCtQVupQus5xuJjtGhbCWPL-JCz11aPcw@mail.gmail.com>
+Subject: Re: [PATCH 08/10] power: supply: cpcap-battery: Release battery info
+ in cpcap_battery_update_battery_data()
+To: Lee Jones <lee@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>, Tony Lindgren <tony@atomide.com>, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+=D1=87=D1=82, 3 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:14=
+ Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> cpcap_battery_update_battery_data() allocates battery info via
+> power_supply_get_battery_info(), copies five integer fields, and
+> returns without calling power_supply_put_battery_info().  When the
+> nvmem device is absent, repeated sysfs reads invoke this helper and
+> continuously leak devres allocations.
+>
+> Release the temporary battery info via power_supply_put_battery_info()
+> before returning.
+>
+> Fixes: f0c8407c83a5 ("power: supply: cpcap-battery: pass static battery c=
+ell data from device tree")
+> Closes: https://sashiko.dev/#/bug/linux-02b35419-d9a3-425a-9d0f-1b01b1ec2=
+adc
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/power/supply/cpcap-battery.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/=
+cpcap-battery.c
+> index 808714c6ce95..1981d52a3ed8 100644
+> --- a/drivers/power/supply/cpcap-battery.c
+> +++ b/drivers/power/supply/cpcap-battery.c
+> @@ -426,6 +426,8 @@ static void cpcap_battery_update_battery_data(struct =
+cpcap_battery_ddata *ddata)
+>         if (info->constant_charge_voltage_max_uv > 0)
+>                 ddata->config.bat.constant_charge_voltage_max_uv =3D
+>                         info->constant_charge_voltage_max_uv;
+> +
+> +       power_supply_put_battery_info(ddata->psy, info);
+>  }
+>
+>  static void cpcap_battery_detect_battery_type(struct cpcap_battery_ddata=
+ *ddata)
+> --
+> 2.56.1.911.g883d8bcb20-goog
+>
 
-prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN to
-serialize concurrent callers (for example, register_for_each_vma() and
-uprobe_mmap()). The writer populates uprobe->arch, issues a memory
-barrier, and sets UPROBE_COPY_INSN in uprobe->flags.
+Thank you!
 
-However, the lockless fast path at the start of prepare_uprobe() tests
-UPROBE_COPY_INSN and returns 0 without a paired read/acquire memory
-barrier. On weakly-ordered architectures, a concurrent caller taking the
-fast path can observe UPROBE_COPY_INSN set while subsequently reading
-stale or uninitialized fields from uprobe->arch (for instance,
-auprobe->bpinsn in ARM's set_swbp()).
-
-Use test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) on the fast path
-of prepare_uprobe() and switch the writer side from smp_wmb() to
-smp_mb__before_atomic() before set_bit(UPROBE_COPY_INSN, &uprobe->flags)
-to form a standard release/acquire pair. Also convert handle_swbp() from
-test_bit() + smp_rmb() to test_bit_acquire() for consistency.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-68084e34-bdf9-4e4a-8740-e4208f044e15
-Fixes: 4710f05fd146 ("uprobes: Fix prepare_uprobe() race with itself")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Acked-by: Oleg Nesterov <oleg@redhat.com>
----
-Changes in v2:
- - Use test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) on the fast
-   path of prepare_uprobe() and smp_mb__before_atomic() before
-   set_bit(UPROBE_COPY_INSN, &uprobe->flags), as suggested by Oleg.
- - Convert handle_swbp() from test_bit() + smp_rmb() to
-   test_bit_acquire() for consistency.
----
- kernel/events/uprobes.c |   24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
-
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index c47b1ee266d5..2c04fa96fcd0 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -1101,7 +1101,11 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
- {
- 	int ret = 0;
- 
--	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
-+	/*
-+	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
-+	 * below so stores to &uprobe->arch are visible to callers.
-+	 */
-+	if (test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
- 		return ret;
- 
- 	/* TODO: move this into _register, until then we abuse this sem. */
-@@ -1121,7 +1125,11 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
- 	if (ret)
- 		goto out;
- 
--	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
-+	/*
-+	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
-+	 * prepare_uprobe() and handle_swbp().
-+	 */
-+	smp_mb__before_atomic();
- 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
- 
-  out:
-@@ -2754,18 +2762,14 @@ static void handle_swbp(struct pt_regs *regs)
- 	 * TODO: move copy_insn/etc into _register and remove this hack.
- 	 * After we hit the bp, _unregister + _register can install the
- 	 * new and not-yet-analyzed uprobe at the same address, restart.
--	 */
--	if (unlikely(!test_bit(UPROBE_COPY_INSN, &uprobe->flags)))
--		goto out;
--
--	/*
--	 * Pairs with the smp_wmb() in prepare_uprobe().
- 	 *
--	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
-+	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
-+	 * in prepare_uprobe(). Guarantees that if we see UPROBE_COPY_INSN set,
- 	 * we must also see the stores to &uprobe->arch performed by the
- 	 * prepare_uprobe() call.
- 	 */
--	smp_rmb();
-+	if (unlikely(!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags)))
-+		goto out;
- 
- 	/* Tracing handlers use ->utask to communicate with fetch methods */
- 	if (!get_utask())
-
+Acked-by: Svyatoslav Ryhel <clamor95@gmail.com>
