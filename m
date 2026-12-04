@@ -1,81 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374342;
-	b=pc/TFdc4cdjeuYXF60VysTFf3+u6CLmWLU1tQ0W1VzUJfiOjSngJHPY8F5mSokOCa66W
-	 pgYN1htzkQkQlPdju+zlr/FLBXl7eLJjVZ1fNQsJKs23Tq8PXh+owcuzY/XNan49G6RO4
-	 98qqpdErjWut7OaqIRr33XQ4WE5GleBGyYNdHnD+KYcSU7taYl/bI3bKBfJD9/4I6jr79
-	 oJ4lJixN2T0V2kkKA79Aw2wHpB4i3zAGS5JlbCooKj/ylo+w9gknrOR98iVPRZTDoN7LE
-	 lXJI/xRS36Ad7ZcYlgra98TtXg6fH/RH0aVEtljqvNh+GDFux6rJqRBjfKdPG85mf7w==
+	t=1796374407;
+	b=BVvAyV7E5xUQXj2SXik7PZO5RTiQ1Krd1f4gkw8OfJ3AzmDi3egYdgXqWnKLEbPtrAGh
+	 eYNnzkS+UJeY7j6T8bdawgqQ3BuhEfAVHYT/q0yq5rUlaKMY9T0Ndxv41DtAFgsWaS87h
+	 tDJY8cJnzlImGjKyXpBanOT5CtgZ8KR+Mhf3AkTTA1sYa8vvjK3DPeJmCEPWCJmKfAuA7
+	 i7XuTEV0Nj5Bh/bsD/0OpBsvBX2DGP0KIrJwIjIvGWa0VUPZw0NtxloTqghLYqfTJ/jcD
+	 qTSKym6c1zPtOJiCCwyW/pJa3jpqiDnwzAFsB49GHb2YHka7VinROxhTwZssTzJaNgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374342;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=9mjZu/kenyrPvI4quo1xTb4y/vl9IqyWCjt+RBMgj5A=;
-	b=sfkgt/gMtmQ6mxiyMkq6li3x4ffddztpgdZwclvRBByIVP45wmVLw9zTSotFcH1JzwlH
-	 bI/I5G6Upe+FFGkx9Djtk/JpSg9meEPL/ZCWhgRKjmWApFIso5vn9PI7tnc8By5Baeiuh
-	 dniC38db6dghBK9oJvdr5UFIFO9t64/Fz1Ij98ilxpWSuEZZMmA45Iw0fcQrj5MF8/jMY
-	 qMVnxsWWlP0YJQWRG+9zo6nwOO6zY23xlWPEQ9kLeNo8RYE2QoOlxE6UeboyJKULhN+6W
-	 cq8scYZbPs+USbZ7nv3logFNFu5k5DOb93dYRsBi1uWMRF4hUKbt6M9ZiOJaxXRbkYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374407;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=st69OahZSj01pJPSq/gnJLbEicFAGos5obEyI0lTNZQ=;
+	b=a3tO9o0C3O0E29QOnJsIdgAxOatIfiep/Zb564arWdrZ5dPWXfjk52T+hjZyE4D6/1Xn
+	 v/ziYHX4+zi5OCYNLXeWRODTCynAh56GaAuczJM6cQEnnJAbIVQZJI7nCsA6RD5DxY+hj
+	 hUsto1iMY9VGzVCe8iDdm0YmWZD+O6TU5qhBxEuXZBuF6ssD3kzbOeT7y00j8JvXjyrh3
+	 iLWhxUAaYM+i/5m7z9EDd51s6YmwgTRW4BRnJVKm0h28v3B2vPgTEmKCOxe5WkzxuIQmx
+	 BzuZGsqRu4e2zOKfHiaLC13TWtOGWBEZp/lzx1kAhvZ1ViRMMopovVuNBY6ikhXQJqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=y8NvGfHU;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=g+8Busai;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D964C606A32C;
-	Fri,  4 Dec 2026 08:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D964C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87534606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:53:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87534606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=y8NvGfHU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796374335;
-	bh=9mjZu/kenyrPvI4quo1xTb4y/vl9IqyWCjt+RBMgj5A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y8NvGfHUBVzGeft/gmewjN4Wtq02bQVYHjSaZWcmOhlpUtHPpIkChxX6VLQSEUKJi
-	 u/w2GQd3zUIT9767kl9epXpvZRmQmsqFszGPEjekstPNZZvo1bOR/VIbDGybsvmhtp
-	 u2zS5zwAdA7qz2MYAqkbPWGECD5C6qb1VP+YeZsc=
-Received: from [127.0.1.1] ([223.66.55.193])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id D0D0AEB8; Fri, 04 Dec 2026 16:52:13 +0800
-X-QQ-mid: xmsmtpt1796374333t0owgf62u
-Message-ID: <tencent_982B6A46938250B7EEC18DA0B07255C66009@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499us+NpyId0kYw07rLfDnP9W5lCwniqFvcAQidMENoN3xSnD3KC7D
-	 1rcEunDFpu49mI7ovYKpFEZnXGIqFejbLj5qwMwwSYLMFcSLrcx5W4xGKK7bHjiIbVjgJzUAqWmM
-	 m7U7MrW4qcyAgjV/hRYREDuPJELFNV+fducPy1arIPHUK0jUnH1cgd6haHZ79OZTO6gbW7fHCcD+
-	 TpLs+KcUX6nLvnuzHcq/M7gpVCK1VtR5TR7DpuED0EItw7hxNIBaNqTZTsu9TORS4muwD0rqQ+OB
-	 +PgFjoL9TjzcsfLmCaIs5nIxyA1IzoGpjRuNurazxqD9dDcvp54yLurVvZhZdqXmR3oO8leZyetF
-	 73uZtgcZzoQppypgQtZFfMZyjBJRyoR1WpLmVvYIeF0kUXSB3FZg26kabj4oPfSBEYAhSv0xFfFg
-	 ix00Udb2O9aDwZAG9SGypwEEjHyjHJ1iSyedWwva48rpB/e70c81hSX0IXoDG7ZtwBwvyxa1WKdk
-	 XhUmYjxJQcYbbdmwqMQBWcCwTPX40YvHuYDsyoXZLRKxR4D0Tjvmxx5PYf0m1tKuC2wrf57mIAsr
-	 Wo9/YVdUuUKoOPxB5+DTTtPIFwCed4aByoGqPfHnvp0gD+WBy0z3wOiw0HNiYugC6aQ5kx6RU8VD
-	 5pf0l2482DOB0QnKlSp+bG68W1i0/V/EfJsWe8uQE6U7Iy3L966I7s092lr70mfeaWoq+wCLx8j0
-	 4HCCUNpqdxO1hs1YAshvyGjPXpGiO7k2KoyZRWnvsZsiVqzAxg+XOGbUHODUcZOBagEjTp2p41NQ
-	 vvv22kX5FdTAAr7sxinkzJxfyB3qCyEehMUb+aGotAtc1wy0QiLSvGmdrQJQDQlouZ2PfetoESV6
-	 yv3IAUEkRKq382fo2OEAOf7xeoak5DimWXXuOSqE0ZtJpbAeUr9Bk3qLI07VyZL8YtE+M3na38Ap
-	 8XVFXUYOnkqY++6i3vAy7Z7LdB+En3wBmPlKCp4l73SDWt9jJNUhPHQBTYQSa1NlIsBgszxOvWDN
-	 8OKSNqRDHz1Si0rn9r6vfWLdHXf3b8RDUywf2gvr9Txo9BNWjL/cVLQkfLpl+KyeBHNJ8Szc9M2i
-	 fQKuBunJ5cSMSMSJsOifRGfXmZwqKtWmS2vNSV
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Wu Zhipeng <zepwu@foxmail.com>
-To: Alex Yeo <alexyeo362@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>, Kenneth Chan <kenneth.t.chan@gmail.com>
-Subject: Re: [PATCH v5 0/2] platform/x86: panasonic-laptop: add
- platform_profile support
-Date: Fri, 04 Dec 2026 16:52:13 +0800
-X-OQ-MSGID: <179637433316.226510.11748360150055503274@foxmail.com>
-In-Reply-To: <tencent_44855C92B1AF8A9BD1A820DA2D14703EA807@qq.com>
-References: <20261203085856.1005881-1-alexyeo362@gmail.com>
- <tencent_44855C92B1AF8A9BD1A820DA2D14703EA807@qq.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=g+8Busai
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so393385f8f.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:53:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796374405; x=1796979205; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=st69OahZSj01pJPSq/gnJLbEicFAGos5obEyI0lTNZQ=;
+        b=g+8Busai8Chh8nBAiyQfCPRm0i7ou1GCfUmd1ZaLnNr3R1kua6Uy2LGiZdQFFwjUgf
+         3lJkzVWGJS1Wb49aAX6ZyJDQJThATRPUufud6XC31UySvv2eUZunRpS/VRG1YqY+STTS
+         6eLS8ZcS6X5zDXztFj+EFCwaJJktpqcSO2fPUTCRQ1o3A3JfZqzcVZ3SPD4bW6/zn/zi
+         zX/vlkTNmiqI/xyClKKHa4ayEMryqoIQJ0JD/mAVBZJ2U5B9z+DMvXoqDA4TzeP4XR7g
+         EBwOkEjPZYMIbNnvD24OXB8JQUa8urzRQ+oBoDEjxAeG4efWfj3CWV+ZXmp7G+vvk8eg
+         jgtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796374405; x=1796979205;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=st69OahZSj01pJPSq/gnJLbEicFAGos5obEyI0lTNZQ=;
+        b=SbxPepR6ekfDEs2/Qhn9vM2G2nLn5+DUIdqoW346bv/UXxWyBkd6O1XmJ2jZKFhhRz
+         qOjH8XaTRqNcsM5EU+4RsvlmoIo+w38uZveimMP8j7o+kI9vJ42NinrQDWDEWFFwORXY
+         VMtJ+Q+5WT271Urz/DHr30e6sadkcuYkI/RM0jmlaKjh8zXBzr/1w1+miPxC38UlxWQl
+         lnzF3Pv0LcIUIYQ3Dw65/yfeHiDp1RjHnxvM2OQ2buIJaLRvNw6PXAXKLQXD5xYGHg02
+         hDcl1ZscYbqV0a4p0fNIzuHjhE9jkdkgk99P0xADBqtI+FGpXAfSWykHu7Rqi7KIosq1
+         rq2w==
+X-Forwarded-Encrypted: i=1; AL+hErEoIAKfclfbdElmUzqGuTosOgUjiBAKwEvw97y9VwEcJf/PS/dcYKk3B8VddX6KYTlJmxQknAUxN1ez8wk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1Zj70COO0BqKytdycJ5s5kuSnJ2v+z4Z276rjmHXSwKqeLeMc
+	U6e2WBZ+r8PnjaGthcgHSxblzQBeuZOIpSygI+4XXFE0pzd+UdhU2W8sqDMg/zxTRQw=
+X-Gm-Gg: AZFdTZfHqkczcX3/EzCMH1OyNcraQN/Z1It78by3aOlPBakFe4gM2fh7PyS0c2GIXFJ
+	/8bzwnGoBUVJiJNeed48Di9jplDq+WU/T1+CP4iU3Q0KYXitAK+Y6FcDcWhKZrZEucIbch/xf9B
+	yVEsNzPzhzwSZsYrsHtA9RuN9hhelCVNDlEuqiHzQibaAnZCA4ilem5ypm6ysvRnmfC2usjwSNu
+	hYL3bODp2PQYMsTRY9hdmTJdnAej77yYWfF8ZiC/Nu2lZpfH762bjPjdYK2YokezmI0toMcpjJn
+	JeZqrY0T8oFHq1sa4CncdPYDiqKWMNOhqNfKB64eOR7xVXhLAcOfvFKABSxKeQtjxNy/vPBkHSE
+	i5XhjfnwmawvQSoRZdOdHu+xRlbPkrH+M4g1FOJyZqKn0jel9Bz25gxC9uiIoVBPt1JEL3Tk89y
+	KXN5bLnSyKFtQMVHLep8Zoj0VRxEQYFjH2EXZACHLeh8pmmY0nom56XShtTKUSuoD8iZmLA8Jsy
+	tv090epE8Hoh0uZW086ILe5Bg08WRsZB41SKR5TeLe4V/3LZj4D9yNR26OKjqDwVj1OzGFWyy2X
+	kyxeGN6/g/d9M/7lIjSljwclXkzgJc06WjIzy/I=
+X-Received: by 2002:a05:600c:4fd3:b0:4bb:b796:66f8 with SMTP id 5b1f17b1804b1-4bbeb8bd6ddmr22867595e9.21.1796374404478;
+        Fri, 04 Dec 2026 00:53:24 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm35554835e9.1.2026.12.04.00.53.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:53:23 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:53:19 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Abhijit Gangurde <abhijit.gangurde@amd.com>
+Cc: jgg@ziepe.ca, leon@kernel.org, allen.hubbe@amd.com, 
+	nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [for-next v4 0/4] RDMA/ionic: Accept CQ, SQ, and RQ rings as
+ umem attributes
+Message-ID: <axJ_YyrZxXJlSrXt@FV6GYCPJ69>
+References: <20261203110805.2577721-1-abhijit.gangurde@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,42 +97,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203110805.2577721-1-abhijit.gangurde@amd.com>
 
-Hi Alex,
+Thu, Dec 03, 2026 at 12:08:01PM +0100, abhijit.gangurde@amd.com wrote:
+>Let userspace hand ionic queue rings to create_cq and create_qp as
+>struct ib_uverbs_buffer_desc, instead of only as a raw address in the
+>driver request. A ring may be a virtual address or a page-aligned
+>slice of a dma-buf, so several rings can share one dma-buf.
+>
+>The get_context bit IONIC_CTX_CMASK_CQ_QP_BUF_UMEM tells userspace it
+>may send the descriptors. ionic_cq_req and ionic_qp_req are unchanged,
+>so a provider that does not send them still uses the existing write
+>path and ib_umem_get_va.
+>
+>Userspace: https://github.com/linux-rdma/rdma-core/pull/1862
+>
+>v4:
+>  - New patch 2 moves the alignment check for all user rings
+>  - Discarded lookup inside the buffer descriptor
+>v3:
+>  - Move IONIC_CTX_CMASK_CQ_QP_BUF_UMEM from bit 1 to bit 3.
+>  - Rebased on for-next.
+>  - https://lore.kernel.org/linux-rdma/20261127040832.16908-1-abhijit.gangurde@amd.com/
+>v2:
+>  - Fix sashiko reported comments
+>    - New patch 1: bound depth/stride shift counts
+>    - Reject non-zero qdesc addr for dma-buf
+>    - QP: pin validated descriptor copy
+>  - https://lore.kernel.org/linux-rdma/20261126044811.3458258-1-abhijit.gangurde@amd.com/
+>v1:
+>  - https://lore.kernel.org/linux-rdma/20261118152313.113714-1-abhijit.gangurde@amd.com/
+>
+>Abhijit Gangurde (4):
+>  RDMA/ionic: Bound user queue depth and stride before shifting
+>  RDMA/ionic: Check user ring alignment on the pinned umem
+>  RDMA/ionic: Accept CQ ring buffers as ioctl umem attributes
+>  RDMA/ionic: Accept QP SQ and RQ rings as ioctl umem attributes
+>
+> MAINTAINERS                                   |   1 +
+> drivers/infiniband/hw/ionic/ionic_admin.c     |   2 +-
+> .../infiniband/hw/ionic/ionic_controlpath.c   | 148 ++++++++++++++----
+> drivers/infiniband/hw/ionic/ionic_ibdev.c     |  17 ++
+> drivers/infiniband/hw/ionic/ionic_ibdev.h     |   2 +
+> include/uapi/rdma/ionic-abi.h                 |   3 +
+> include/uapi/rdma/ionic_user_ioctl_cmds.h     |  15 ++
+> 7 files changed, 153 insertions(+), 35 deletions(-)
+> create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
 
-A correction to my Tested-by: the numbers and the tag stand, but a few
-statements were imprecise.
-
-Test environment: Debian 13, 7.3.4+deb13-amd64, built out-of-tree against
-that kernel's headers, on AC. sv off, power-profiles-daemon stopped and
-masked, thermald not running.
-
-Source identity: pre-image ef2ada1b, post-1/2 06b45043, post-2/2 and the
-built .c cb0b9bd4 -- the built file matches the post-2/2 blob.
-
-Mapping (CEFM/EPLE): cool 0x0/0x1, quiet 0x1/0x1, performance 0x0/0x0;
-SEFM 1 + SEPL 0 reads back as custom.
-
-Both nodes -- /sys/firmware/acpi/platform_profile and
-/sys/class/platform-profile/platform-profile-0/profile -- accept and read
-back cool/quiet/performance; they differ only in the errno when rejecting a
-value the driver does not support. custom is read-only (EINVAL on the
-legacy node, EOPNOTSUPP on the class node); max-power is a valid
-platform_profile value but this driver does not expose it, so writing it
-returns EOPNOTSUPP on both.
-
-Two scripted s2idle checks (cool and quiet) kept the profile across resume,
-and a write after resume still reached the EC; no module, ACPI or resume
-errors in dmesg.
-
-The 3x4 AC campaign used direct EC writes (SEFM/SEPL via acpi_call); the
-module was loaded only to report platform_profile. Medians of 3 rounds:
-cool 10.09 W / 47 C, quiet 9.92 W / 54 C, performance 24.22 W / 74 C,
-custom 25.16 W / 84 C -- the fan toggle moves temperature at essentially
-equal package power.
-
-Evidence: tag v5-test-20261204 (v5-ac-4state-20261204 for the campaign) in
-https://github.com/numuly/cf-sv1-2-platform-profile-evidence
-
-Tested-by: Wu Zhipeng <zepwu@foxmail.com>
-
+Looks fine to me.
+set-
+Reviewed-by: Jiri Pirko <jiri@nvidia.com>
