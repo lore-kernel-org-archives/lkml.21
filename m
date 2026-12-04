@@ -1,111 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387413;
-	b=ciT3AMwYGX9wozJK8VLxCo0r5BboGVz9lzuQHx5lYA+vgxkZ7yNSANteJonjqYFxtyWE
-	 QJkyJ59YNxLQ/MmtDt6uQOtJaZekr/2xj7V102LL9O/9PCNjCITLxsoF2fxbF125Vw4/q
-	 8KNMuL6Cf3sFVIH+Gbx0kcUv1AFG+24Hrb/KhqS9i4CP7ocy13HRRkWlK7tVhBt9S2zij
-	 T9QdWKXfbAZoJ2z+MzRVdNeN6iiuT+ve/rxDdzy5V1jSi4GPsFmQXMiWNE4sqCq/haTuG
-	 e3xygYvWF4EZpnKk2Y8yhZ3PQOAn9m7eFMevN2W5GapUsb0Fr3JkpBq37OB+KrHZVSg==
+	t=1796387426;
+	b=wX/NbAIC0s2hdL3AI943dErOjOoc4XiMTqdcUuXevVo7Tkok/x1EghWCYznTTj/PyTmZ
+	 TlRzu7TeQjMRoSWxXzo5lAss1vS6p0IUtUhgVFVohhPDxdbPM2/iQs2klsOU//PmYCVNR
+	 7mvuXWuAVC/QIjAzAeaF+ALDd3I096KxK45hXXBhNorGHsBs2pRyfmwDEQWmIz3Rex9c0
+	 j+Rhy4QFAXkbhtoubzabdvEOApzvp8zB6aYai2Z65/d/FyGXhAFQJdakA4dNoEW26eEzX
+	 MTv/wRLinBrxnKydpC5Fxd+SHzmvgPdz8cyUJSHx8OFxggLPC0SkRhyVguvYO7leKfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387413;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=;
-	b=B1h2Pz/AYddrdTXu6MrmQy1Xwa4iFaSTYP8eXfzhpTpB1nC4ahNGHv+1Tdw2Sm+GXIyn
-	 r8kaPMXa/jHK1ZEVyYaIoT0OwIYtiVLGQZ6RdQBWMjzZtiySfF5KI5m3FsxWzAIcFljQv
-	 +J7E9qdeoLLvTHjF1UkkKZrrFkFx3w/2m3nQ2lq5c2Ee/b+mu50xZDSU2amInxi4/HNGh
-	 DIJarpxqyAbdOyZPMdFnkMzaTk/qevfnTuAFz1bqAoFPxNmUKwk6ZvHqeoujH/9ml2icb
-	 jnczLOG0AY5qU3iMLnbJXXddVJ6eETpQqaZMHShFq1nrczD36Qv84+eptVZbCgBOQBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387426;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=mvmS7Va9f1zi8aJkhEj3o2X8Xa90XZeRisRk1UyOs8s=;
+	b=YDHsKsh0Cqk40PwOF3p71D7Lu0pxQ3R13LPtrYGipQZzeUKXHoZ2Vbbvkl3SqhG8+cp9
+	 lIag0TkO490+/n6KVMqjUJ2fdoSij7EmXY9tcoA+4qRg2fEwSPBPdaIK95rY1iip4kvQL
+	 agupbQXVc0vOM/8knJY34CM11hIuoz+QLLPtQAsi6LZBBjPZgDdbi9N0wQkwboXSHEnyP
+	 YulBSRWpHLGsz+EclQ/yeQslkssnZS4ye3LlSuOborUI0CXsyOoGz7NFM1od74nL9MsYU
+	 kiFNOKcBPlWJK6DX0SOF/ehC0jpqu0CuSADEXhC5Niah92I0FtjJq+EhERDvcpfjVyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9aDuzmI;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0593606A33D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0593606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E36606A322;
+	Fri,  4 Dec 2026 12:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E36606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 079B57A01C2
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:30:11 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 07:30:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796387394;
-	 x=1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=
-	R34qsJLVRe5tEuCRz3JwnfEFQ531dRVy8nBYIqdQY8/wrpbnPrzP4gisEH0qNZFf
-	u8dZGEk/hCT5KTHtusQ1OTu8nPsY2zurcoDMG6zBZwOEUGwE81ybIU6xDbou5ccR
-	4oi4bK1RuJyH540pGewf6rsd6CrjzuUwmVi9m3y3LHz7PPMYm2nlfs4ZThGW2+vb
-	bI1LZgpAybJCZljSA9+IEtNak7iRhhqCIpAmuVOTHTmz4vt3SlsQ915KaNSwSPiP
-	KnockGNljPuTuMbdEahI/r4B0jolcdim4j3K6HNzq3VwVGf/oEQcA3pIBdMKbi8R
-	4Bw2gmuu0t65t8YVmFwVlA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796387394; x=
-	1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=F
-	4GdZfdpXivATq93vdBBTCsKARTx9yfbS7k4kcb7ZQZDvax6whQYqKM4vDMCKUloc
-	xM1kg75JklMfvH6OfENgOzq64qhSBV9DI0HwoKkKG+6Oij3OBq0+j/VsaBufb6Ew
-	BmMJgRbX31qGx0LQtrj1v6V5EOTivu4YezBbAgmlM91FA7ZYf3YLfmxtUq3TQjDP
-	H8WFCaL6LYlCPi8SjtNM9CpzYOdifrndwND1sZ9ioMQI6PpHP4IGjD6Snxj/V7KM
-	efROr2PR56zejRHotwIzgGEhEy0QA6idpn4hJxhkxghl9KLoedf2yS7KRnapU6WO
-	h68nVsP0xqkgXEHrYv7Iw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796387394; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:hYICgI2/Q9lIOZmAqiE6Av06hlTVG1HW7hGfgEr6q5s+oA+
-	Y23ZL4Hm0rc4VEXduLBGjwIdG7cLNbvWVxaCRvQieGUCwWkvxibY0uoxhYBNrxDU
-	Sry/KM106Z9TKnF5IUw1Kah43ZI8THbvF0ElNa/igHji8Xas+IURmfGbJpMp+M+r
-	kvHc1/P9RQUFusIvGcUDC85iUOrAJ/VTzLLruqTk8jF4oiOkd0GUA1OJMHzbcloQ
-	lRTBbv7fjv12RkIepTnB4Lj6IZ+GZYlWZeiGDnJU7ka9+MUxwvSjzczO2dl0GwGa
-	ZwLb25nmq/oDTJ//Rhpc22AdHHp1ZdWU0ml8nTg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Bm92WeYb5Mqxw+ImyrDDeperVJ9HO2dtxAAxXMzQWl0=:vL1TqQHGKT8IMtHrQ4NeGofUdsGH9wMxdRgSCcFHHQA=;
-X-ME-Sender: <xms:O7ISa6ckCaXOksmJVy-iQRnhG8EFL7XvIXJbxOEW84vmcujqA2LStw>
-    <xme:O7ISa_B4VfP7PsS2Ogybp3n4DTNCY3Jz4zZAKbAs-PK08_QdWhVweuQ2b8KL2A0v-
-    uyRq0xsgbssqm6p-S02SmGcIvBBTBwSSJZzl6R7xY6tfLoTqB__NrNu>
-X-ME-Proxy-Cause: dmFkZTGDt6GbndPsD+zGYf3QqO8z4r/Uok3IHkCzVXdjwDYZQH+dstm6R5kGFFjGeUiia9
-    vGcw9ADPsdJvYyHl4U4SBxkcgc9xhfIcONmi78Wes//yzleIq5I3SiTxV19CL+W4tjEkjl
-    in6h/bcErpSyDdwAHUf3I6e8rq6qHsYxujhlf+dinfegnE5Waze+ll/e2hcwZlP9GbVO84
-    4zi1Kt4K0rX78sp7BWHnXlTzCRV7BRxNYiSP24H/tGvwfADp9a1rtBncBe38JhVKVeCNBS
-    lpDszl4O34U5lAoaKVJ46FCUBBXW54fNnSYO4mbuO40sWd9MsDwl0ZdNQRc+vPWkUO1WJL
-    itdjUjFz/YuHtTKKb0VB4GmA5SuYLkM5BGbMAhtpc2sm30DnVdMTfF2BH8NnWeUfCJzeFO
-    bKsQT2JFsJ2l48svF1ZvvxIhBvHnqgK0DTeR5PHYdO/uS5Hfsy+qIahEnSGYJu1db5xXDq
-    WYM/sWH9kNA924rj2R/r7g5DI1OJrn4PR8gxfymgM2Rp0ai5h9KTfBcmkun0+fhBax8jgK
-    fh80sNFvA7WIx8zIMVUoxQGUaNgOYnGdiXeVW1/Cvchvd0EkHBHRidFb51MUxN8/7ExnQK
-    s9qv2wHdVBa9ZX63xgX8s1bfhL+J/MBXD8G6o/bNIZT9F6bxGWDxIPOqxGPA
-X-ME-Proxy: <xmx:P7ISa2kB9SpW55Kmy_FOFQZ1ceXfUQW1b93Z-jbRpSPO_1A5f1kLHg>
-    <xmx:P7ISawqbIlA75L8mvGyBlUS85rlBocqwuCKPwfaHHNtSVSqwpcVDOg>
-    <xmx:P7ISa3YIshAu7Ptq3qkBlrRe2kK39G56BaxGy931fS9U_YX984DDhA>
-    <xmx:P7ISa-HN9F3FeF5bN-mz1WIbHT6tNjhr8j6Mz1qm27PeNNiBsbKfcA>
-    <xmx:QrISa7dDElOz3du607v_Pz2xrPG7--r3z2ztih_YXfIWA1aAJKbADQ3W>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B491632A0099; Fri,  4 Dec 2026 07:29:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9aDuzmI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796387426; x=1827923426;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mvmS7Va9f1zi8aJkhEj3o2X8Xa90XZeRisRk1UyOs8s=;
+  b=D9aDuzmI7jOkr67gTb0N2W5Ae5vW4o7hfvJZ36//NR4a8+55bCrtuD8n
+   Nz4/+tNSvsKWahJDtIhiqa0E9K93CFzBEnEyw7eM70q0LOOaVnAul6ou7
+   uBq8StbzAH8muXeJ/M9sq57yqkvgfTAxgfQnXilvtrL8Tl2RIuEwkJqir
+   TGb95ulT+iVJh1PgQRJlzxYG8EPgY/3AVBlI1zVI3LIA1FnEm0Pf3OHHj
+   WqYExSQObrwm7ZkoWJRfJaUr652i8KQKWmr/eomj5mZ9DplY4f3NWXjww
+   +CozEkO6ATffUqHN2rsvEwFdfv0R9wHrdIs7pX39VBBToEQiqnjXT8nkE
+   A==;
+X-CSE-ConnectionGUID: 1fCFPz6FT3qQP0e2JGHejw==
+X-CSE-MsgGUID: EGOK81CaQlya/Ifzgpxx8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5341365"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5341365"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:30:25 -0800
+X-CSE-ConnectionGUID: N+pMHgwyTFaIhnI/2vqQ1w==
+X-CSE-MsgGUID: 4r50EUZfRyOVXZn/GitrZQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14076110"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa002.jf.intel.com with ESMTP; 04 Dec 2026 04:30:24 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 12DA198; Fri, 04 Dec 2026 13:30:23 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:30:23 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: jianfeng.gao@intel.com
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Li Yifan <yifan2.li@intel.com>
+Subject: Re: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix
+ IRQ storm
+Message-ID: <axKyXwO8yBzy8c5M@black.igk.intel.com>
+References: <20261201084650.3697134-1-jianfeng.gao@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,61 +82,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AU7bKarcy32Z
-Date: Fri, 04 Dec 2026 13:28:22 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
-Cc: "Dave Hansen" <dave.hansen@intel.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Daniel Golle" <daniel@makrotopia.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
- "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
- "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org,
- "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Message-Id: <c892940b-d6ac-48b5-b7d8-382c21cf9d3f@app.fastmail.com>
-In-Reply-To: <20261204120238.1mXwomoY@linutronix.de>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
- <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
- <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
- <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
- <20261204120238.1mXwomoY@linutronix.de>
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201084650.3697134-1-jianfeng.gao@intel.com>
 
-On Fri, Dec 4, 2026, at 13:02, Sebastian Andrzej Siewior wrote:
-> On 2026-12-04 11:35:28 [+0100], Arnd Bergmann wrote:
+On Tue, Dec 01, 2026 at 04:46:50PM +0800, jianfeng.gao@intel.com wrote:
+> From: JianFeng Gao <jianfeng.gao@intel.com>
+> 
+> When tps->wakeup is false, tps6598x_suspend() left the IRQ enabled because
+> disable_irq() was gated inside the "if (tps->wakeup)" branch.
+> 
+> During hibernation the parent I2C (designware) adapter suspends right
+> after the child's freeze callback, so with the IRQ still enabled and the
+> type-C line still asserted, tps6598x_interrupt() keeps re-firing. Its
+> register reads now fail with -ESHUTDOWN, the handler bails with
+> event1/event2 == 0 and returns IRQ_NONE, so the line is never acked and
+> the handler loops, flooding the log with "failed to read ..." errors
+> until the noirq phase finally masks interrupts.
+> 
+> Mask the interrupt unconditionally in suspend and re-enable it in resume,
+> keeping enable_irq()/disable_irq() balanced. The wake-source arming stays
+> conditional on tps->wakeup.
+> 
+> Fixes: 481735d64794 ("usb: typec: tipd: Support wakeup")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Li Yifan <yifan2.li@intel.com>
+> Signed-off-by: Li Yifan <yifan2.li@intel.com>
+> Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
+> Tested-by: Munirah Izyani Mohammad Amin <munirah.izyani.mohammad.amin@intel.com>
+> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> ---
 
->> We could also consider removing Sodaville/CE4100 altogether.
->> I looked at the platform a while ago while doing some patches for its
->> serial port and noticed that it was never actively maintained after
->> the initial merge and support for Groveland/CE4200 follow-up
->> never got merged. The later Evansport/CE5300 is a PC-style platform
->> rather than using fdt.
->
-> I've been told by some folks that they (at the time) use "forks" of
-> Sodaville and are glad to have device-tree support on x86. Also others
-> (unrelated to Sodaville) mentioned they use DT for their own designs.
-> So maybe keep the device-tree support on x86 since there might be usage.
+Where is the changelog? This should be v6 or v7.
 
-The context here is adding another DT based platform, so we'd keep
-at least one of them around either way. We probably don't need to worry
-too much about consistency between the two though, and could remove
-the old one if it gets in the way of the new one.
+Thanks,
 
-     Arnd
+>  drivers/usb/typec/tipd/core.c | 18 ++++++++++++++----
+>  1 file changed, 14 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+> index 02539378ffed..aba000a36a06 100644
+> --- a/drivers/usb/typec/tipd/core.c
+> +++ b/drivers/usb/typec/tipd/core.c
+> @@ -1973,12 +1973,19 @@ static int __maybe_unused tps6598x_suspend(struct device *dev)
+>  	struct i2c_client *client = to_i2c_client(dev);
+>  	struct tps6598x *tps = i2c_get_clientdata(client);
+>  
+> -	if (tps->wakeup) {
+> +	/*
+> +	 * Mask the interrupt before the parent I2C controller is suspended:
+> +	 * otherwise a still-asserted level IRQ keeps re-entering the handler,
+> +	 * whose register reads then fail with -ESHUTDOWN, producing an
+> +	 * interrupt storm until the noirq phase globally disables interrupts.
+> +	 */
+> +	if (client->irq)
+>  		disable_irq(client->irq);
+> +
+> +	if (tps->wakeup)
+>  		enable_irq_wake(client->irq);
+> -	} else if (tps->reset) {
+> +	else if (tps->reset)
+>  		gpiod_set_value_cansleep(tps->reset, 1);
+> -	}
+>  
+>  	if (!client->irq)
+>  		cancel_delayed_work_sync(&tps->wq_poll);
+> @@ -2004,12 +2011,15 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
+>  
+>  	if (tps->wakeup) {
+>  		disable_irq_wake(client->irq);
+> -		enable_irq(client->irq);
+>  	} else if (tps->reset) {
+>  		gpiod_set_value_cansleep(tps->reset, 0);
+>  		msleep(TPS_SETUP_MS);
+>  	}
+>  
+> +	/* Balance the unconditional disable_irq() in tps6598x_suspend() */
+> +	if (client->irq)
+> +		enable_irq(client->irq);
+> +
+>  	if (!client->irq)
+>  		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
+>  				   msecs_to_jiffies(POLL_INTERVAL));
+> -- 
+> 2.34.1
+
+-- 
+heikki
