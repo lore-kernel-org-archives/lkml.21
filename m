@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364688;
-	b=12i4KrQdERK1vWkEcvx9JKwPZDEA0DMRPPps2cDEeE6m0/AlwI/VF2rjBA35WY2jeqiY
-	 i7q1jmxSAzxld9lyPnkjE1qizkHsWe49sQedAlABZay92IZq52YOKX70jrvO99IYlTCKz
-	 VzzAaszaoVB2ydjE5XOA7GrcVcPZuHYU8DyF3vtfOk6gVLVggyLl/N9GV77hM9vWqB7oB
-	 5bzaviYxjQhJqrrfbxl6MaP+IsDaqnMe+ChCASRoYmeVUUVP9wRYSNTzdjQvEZZAW0W6L
-	 +UvDOmSUVQj5Fsik31aIT0MAPjF4XkWv+3dSPIKBUj9uYCv2ADbuNqMRvIAF2wy0UDw==
+	t=1796364700;
+	b=Y8yhQyzLZG/HQRpqZnM/YmKR2qvQCab5gYk8R40XlLAcurvoc1w3RjI8I+dBZVCw9Qtu
+	 WyDiomOPQKarDC4eDexCLkVBs28AbYLHEmbflkXWhGRU47YI80hlAF6iwChLRss32iJeB
+	 LY7cE4/dBH21X9QGxxlwqsopExpzQXR1FbIq8He8AFW0eg7wcIVVtMjmZ8ZFjw7ZZ4Q/H
+	 ozS3b9SSTn6XHi9zgSXSqojmRMVEXhAL0PfFcEvFLvGKrYQj4urjscVDLdy3m+AbH7JmO
+	 IN/14SpNF5vbFSuF7AHzAXowX5OVqYIa/f8dM3xXaj4vxVbFhhl+5jGZYYHNuWV+/0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=t9VCk2F9m3Fzx8oAZGFM/vG51uCwOm1X1Zozsdw2Tmg=;
-	b=l4ZcBcF7b8PGhBfNXn4GwnGOjbKik5c8NirWwZumP/pPeSeBAaC/KEwSkIlmV0wlbdJw
-	 mobdP9kfpGbif/0E1Z5+kt69F8jJnBt5HOKoZa8+cqNjcH8Kl6naVDgBrluKpBdxUvj27
-	 j7ymbrf6cf5UV9MNXjOEkRh9HMlMpE3b/gHLvBDwIQT4/hwmbFxyYGNhtDz0i5PhDrHtJ
-	 KgQZxekDG4oHST9nid9IS88rUqBJaSBlcp9vHiTUvaXUM8dmczLrtuPi7dBYcGLhDqmuj
-	 lx4NSBgybUjdP3xHkusKtNK6cFaGCpkQ83KDeE0097aptudFRaxMb07jdaiYfSXOHKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364700;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=4kOCzKdWukWq/0RiPrWDMDsLbNgdDUcMmzxmfV/qzak=;
+	b=izPnVB+FwGUMcv3PGin1YTjhXhTgJRbx4ByzbWJAAyG69udjTruvE2jD26ieqZxlo6vi
+	 Q4Li6YWGORjbb6Lz4E65sIFxfs20N9I3gMKGsHjzh3M899Bh63pj38010i/eEaZgKjkga
+	 tAgBzX18aS/p97eufnSxpbXLYmm4sRx5rbFKIFjm0hn6HaKoSx1+GBVgTNXr5eyWWf8Ir
+	 SliCkyhttPFb+1SBNBXBPqDDcBkH2NuK7CAtdf5OaYRqilD5tMYqEenhNfgJ7y5W5aQL2
+	 tH5mbHQQrNsg7ujh9Zo6QBTt9XqKRbHIuCH4TE6xQI+4hcf4w1ziZA38X1e/Zo06Tpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V1QXg0Vq;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SxeMioI2;
+	arc=none smtp.remote-ip=91.218.175.21
+Received: from mta0.migadu.com (out-21.mta0.migadu.com [91.218.175.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E98B606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E98B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A35A606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A35A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V1QXg0Vq
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso720965eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:11:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796364687; x=1796969487; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t9VCk2F9m3Fzx8oAZGFM/vG51uCwOm1X1Zozsdw2Tmg=;
-        b=V1QXg0VqWsia6bm9fMdnpcMMxR3FX2h+xxHk4j0Frbe+ZDVJQ9tBMhQrwxqFvnEJfq
-         dWaKsAFRMX+F/KUvMgY6tCj28dK3vDqYzZ3JGyUO443rwMFmfb2yJWC/+jYU+lLXaac0
-         9hTj0OWMFJbYnfZV6ntfkCKDfmS8K+QGenykmNnW97YbA23U9wjU1jqZBUt0tHXMiiuv
-         EpvJeQRzQtHYHlV74WONVoOq9Dkea2Gia0PcuUw8UZuZcdGFz6m55XSnQ2AW1Tjyi5VV
-         EKK0nBsiTsUj26d7WgLWz7lOkRzuM4A131nXD8z2lpNjml4msgGWTDnQ12T5iWdF3J+Q
-         WEJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364687; x=1796969487;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t9VCk2F9m3Fzx8oAZGFM/vG51uCwOm1X1Zozsdw2Tmg=;
-        b=F5BTrOAKsi9Vy+eaPCP4hneWUMcKtLAB8HDsiMERsXTtJkEQZGztbxSZzKgXDVYhvD
-         HgICfe165o8j7Fchs5l0XUwRtzE2uqooynk9QSii/zUmL9rvG8+r/iVqufb33EnLs4EU
-         /owEx4p7XGM718N4FkPEAqWIYmXjW8S14q64ifQfhsQGr+tCCYf+IlVhBIg6xIn+dKqA
-         OZ0sjF0TR4dxd5+H+282obOyTgBYOKI0W63peyaxfOpWlR4NbQVei1/cqFAZezUoeaql
-         bfGt/3LE05G+3V7jIj1GEPAA7cFNkfaiuC/urAKOIy8IJvsCGGDMc0uBc6sSn7LdQQLl
-         FepA==
-X-Forwarded-Encrypted: i=1; AL+hErHnj7aOHWRIGsYd2HWojYCWabpfg+/3MO4Tw8wZ2J03SFrCgb7YQCx4vrqnn3YifNKNxQ9H89ybU4RV+AU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gxyOuQq4dtQ6p+6DdDewKzDRXpfSeWXw4VliaAxEGCOvQPG72
-	EbBcr9N7SvfcHIHr6bQOW6X5gXBkiJtrnYJMFqYNTwdrupRpcrXdk3+F65YM4/KVlYasa3ugp7r
-	OPYhMnhYe1w==
-X-Received: from dyvt2.prod.google.com ([2002:a05:7301:d802:b0:385:6c3c:3ea1])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d0b0:b0:386:b494:864e
- with SMTP id 5a478bee46e88-3875218f964mr1117406eec.15.1796364687158; Thu, 03
- Dec 2026 22:11:27 -0800 (PST)
-Date: Thu,  3 Dec 2026 22:11:23 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SxeMioI2
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4kOCzKdWukWq/0RiPrWDMDsLbNgdDUcMmzxmfV/qzak=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364697; v=1; x=1796969497;
+ b=SxeMioI2hqjXA2yzxwY4yJ+pU92LhLm3cHfWhaSfvZf+HV89IducaS85Dfgl/cCfwMKqd0eV
+ 67ufY4Ac7Tl+mDuUngd/ZeiGPSmZAJSEG+QdpzLI55jDkqIqGEmAufUf8l97VEoEz1xfXEpiKIu
+ 2ZHrA2uV9YZOD2R2lrSo7S34=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 237dab307d616922;
+	Fri, 04 Dec 2026 06:11:36 +0000
+X-Mizu-Trace-ID: 237dab307d616922
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,248 +57,126 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204061123.2477233-1-irogers@google.com>
-Subject: [PATCH v3] libperf evlist: Update group leader and nr_members in perf_evlist__remove()
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the
+ arch doesn't support it
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:11:10 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <FF628144-DD72-4D37-9417-C1118D410BE0@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-perf_evlist__remove() deletes the evsel from evlist->entries via
-list_del_init() without updating group leadership or member counts:
 
-1. If the removed evsel is a group leader, remaining members in the
-   evlist keep a dangling leader pointer to the detached evsel whose
-   list_head now points to itself. Subsequent group walks such as
-   for_each_group_evsel() in evsel__group_desc() then spin in an
-   infinite loop.
 
-   This can be triggered directly on hybrid x86 systems (for example,
-   with cpu_core on CPUs 0-15 and cpu_atom on CPUs 16-27):
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> With hugetlb_cma=3D, hugetlb_cma_reserve() reserves CMA areas for =
+gigantic
+> huge pages. If it ends up not reserving anything, it sets
+> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+> the hugetlb CMA area exists.
+>=20
+> However, if the architecture does not support hugetlb CMA,
+> hugetlb_cma_reserve() only warns and returns, but leaves
+> hugetlb_cma_size as set by the command line.
+>=20
+> Consequently, we skip the boot-time allocation of gigantic huge pages,
+> which matters on architectures where gigantic huge pages are allocated =
+at
+> boot, like powerpc with the hash MMU in an LPAR, where the firmware
+> provides 16G pages. Further, we disable demotion of small huge pages =
+and
+> don't clear hugetlb_cma_only, so gigantic huge pages cannot be =
+allocated
+> at all.
+>=20
+> This only affects architectures with gigantic huge pages but without
+> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU =
+in
+> an LPAR.
+>=20
+> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+> the other paths that don't reserve anything.
+>=20
+> This has low urgency, as it requires passing hugetlb_cma=3D on one of =
+these
+> architectures. No need to CC stable.
+>=20
+> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if =
+cma is enabled")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-     $ perf stat -C 0 -e '{cycles,duration_time}' -- true
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-   The parser regroups this into '{cpu_atom/cycles/,duration_time},
-   cpu_core/cycles/', __perf_evlist__propagate_maps() removes
-   cpu_atom/cycles/ because its CPU intersection with -C 0 is empty,
-   leaving duration_time->core.leader pointing to the removed
-   cpu_atom/cycles/, and evlist__check_cpu_maps() hangs forever in
-   evsel__group_desc().
-
-2. If the removed evsel is a non-leader group member, its leader's
-   nr_members is never decremented, leaving stale group sizes.
-
-Update perf_evlist__remove() to dissolve the group (making each
-remaining member its own leader with nr_members = 0) when removing a
-group leader, decrement leader->nr_members when removing a non-leader
-member, and reset the removed evsel's leader and nr_members. Dissolving
-rather than promoting a remaining member avoids promoting a
-non-perf_event_open PMU event (such as duration_time or user_time in
-'{cycles,duration_time,task-clock}') to be the leader of kernel or
-software events, and avoids losing leader-only metadata such as
-group_name.
-
-Add unit tests in tools/lib/perf/tests/test-evlist.c covering direct
-removal and empty-CPU map propagation removal for both group leaders and
-group members.
-
-Fixes: f7e36d02d771 ("libperf: evlist: Fix --cpu argument on hybrid platform")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Changes in v3:
-- Guard the leader dissolution evlist scan with evsel->nr_members > 1
-  (matching perf_evlist__nr_groups()) so removing standalone evsels stays
-  O(1) instead of O(N) (Sashiko).
-- v2: https://lore.kernel.org/linux-perf-users/20261204011714.1956940-1-irogers@google.com/
-
-Changes in v2:
-- Dissolve the group (setting each remaining member's leader = self and
-  nr_members = 0) instead of promoting the first remaining member to
-  leader, avoiding promotion of non-perf_event_open tool PMU events to
-  leader of kernel/software events and avoiding lost group_name metadata
-  (Sashiko).
-- Update Fixes: tag to f7e36d02d771 ("libperf: evlist: Fix --cpu
-  argument on hybrid platform") (Sashiko).
-- v1: https://lore.kernel.org/linux-perf-users/20261203221656.1581722-1-irogers@google.com/
-
- tools/lib/perf/evlist.c            |  17 +++++
- tools/lib/perf/tests/test-evlist.c | 114 +++++++++++++++++++++++++++++
- 2 files changed, 131 insertions(+)
-
-diff --git a/tools/lib/perf/evlist.c b/tools/lib/perf/evlist.c
-index c1c5b0684eed..2344fa942140 100644
---- a/tools/lib/perf/evlist.c
-+++ b/tools/lib/perf/evlist.c
-@@ -188,8 +188,25 @@ void perf_evlist__add(struct perf_evlist *evlist,
- void perf_evlist__remove(struct perf_evlist *evlist,
- 			 struct perf_evsel *evsel)
- {
-+	struct perf_evsel *pos;
-+
- 	list_del_init(&evsel->node);
- 	evlist->nr_entries -= 1;
-+
-+	if (evsel->leader == evsel) {
-+		if (evsel->nr_members > 1) {
-+			perf_evlist__for_each_evsel(evlist, pos) {
-+				if (pos->leader == evsel) {
-+					pos->leader = pos;
-+					pos->nr_members = 0;
-+				}
-+			}
-+		}
-+	} else if (evsel->leader && evsel->leader->nr_members > 0) {
-+		evsel->leader->nr_members--;
-+	}
-+	evsel->leader = evsel;
-+	evsel->nr_members = 0;
- }
- 
- struct perf_evlist *perf_evlist__new(void)
-diff --git a/tools/lib/perf/tests/test-evlist.c b/tools/lib/perf/tests/test-evlist.c
-index 10f70cb41ff1..1403e04ae212 100644
---- a/tools/lib/perf/tests/test-evlist.c
-+++ b/tools/lib/perf/tests/test-evlist.c
-@@ -20,6 +20,7 @@
- #include <internal/tests.h>
- #include <api/fs/fs.h>
- #include "tests.h"
-+#include <internal/evlist.h>
- #include <internal/evsel.h>
- 
- #define EVENT_NUM 15
-@@ -571,6 +572,118 @@ static int test_stat_multiplexing(void)
- 	return 0;
- }
- 
-+static int test_remove_group_leader(void)
-+{
-+	struct perf_cpu_map *cpus;
-+	struct perf_evlist *evlist;
-+	struct perf_evsel *e1, *e2, *e3, *evsel;
-+	struct perf_event_attr attr = {
-+		.type	= PERF_TYPE_SOFTWARE,
-+		.config	= PERF_COUNT_SW_TASK_CLOCK,
-+	};
-+	int count;
-+
-+	/* 1. Direct removal of a member and then the leader. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	e3 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2 && e3);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__add(evlist, e3);
-+	perf_evlist__set_leader(evlist);
-+	__T("wrong initial group size", e1->nr_members == 3);
-+
-+	perf_evlist__remove(evlist, e2);
-+	__T("removed member leader not reset", e2->leader == e2 && e2->nr_members == 0);
-+	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 2);
-+	__T("remaining member leader changed", e3->leader == e1);
-+	perf_evsel__delete(e2);
-+
-+	perf_evlist__remove(evlist, e1);
-+	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
-+	__T("remaining member not dissolved", e3->leader == e3 && e3->nr_members == 0);
-+	perf_evsel__delete(e1);
-+
-+	perf_evlist__delete(evlist);
-+
-+	/* 2. Leader removal via empty CPU map intersection in propagate_maps. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	e3 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2 && e3);
-+
-+	e1->pmu_cpus = perf_cpu_map__new("1");
-+	e2->pmu_cpus = perf_cpu_map__new("0");
-+	e3->pmu_cpus = perf_cpu_map__new("0");
-+	cpus = perf_cpu_map__new("0");
-+	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && e3->pmu_cpus && cpus);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__add(evlist, e3);
-+	perf_evlist__set_leader(evlist);
-+
-+	evlist->has_user_cpus = true;
-+	perf_evlist__set_maps(evlist, cpus, NULL);
-+
-+	count = 0;
-+	perf_evlist__for_each_evsel(evlist, evsel) {
-+		__T("dangling leader pointer", evsel->leader != e1);
-+		count++;
-+	}
-+	__T("wrong evlist entry count", count == 2);
-+	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
-+	__T("first remaining member not dissolved",
-+	    e2->leader == e2 && e2->nr_members == 0 && e2->idx == 0);
-+	__T("second remaining member not dissolved",
-+	    e3->leader == e3 && e3->nr_members == 0 && e3->idx == 1);
-+
-+	perf_evsel__delete(e1);
-+	perf_evlist__delete(evlist);
-+	perf_cpu_map__put(cpus);
-+
-+	/* 3. Member removal via empty CPU map intersection in propagate_maps. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2);
-+
-+	e1->pmu_cpus = perf_cpu_map__new("0");
-+	e2->pmu_cpus = perf_cpu_map__new("1");
-+	cpus = perf_cpu_map__new("0");
-+	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && cpus);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__set_leader(evlist);
-+
-+	evlist->has_user_cpus = true;
-+	perf_evlist__set_maps(evlist, cpus, NULL);
-+
-+	count = 0;
-+	perf_evlist__for_each_evsel(evlist, evsel)
-+		count++;
-+	__T("wrong evlist entry count", count == 1);
-+	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 1);
-+	__T("removed member not reset", e2->leader == e2 && e2->nr_members == 0);
-+
-+	perf_evsel__delete(e2);
-+	perf_evlist__delete(evlist);
-+	perf_cpu_map__put(cpus);
-+
-+	return 0;
-+}
-+
- int test_evlist(int argc, char **argv)
- {
- 	__T_START;
-@@ -583,6 +696,7 @@ int test_evlist(int argc, char **argv)
- 	test_mmap_thread();
- 	test_mmap_cpus();
- 	test_stat_multiplexing();
-+	test_remove_group_leader();
- 
- 	__T_END;
- 	return tests_failed == 0 ? 0 : -1;
--- 
-2.56.1.915.g69d5ec7298-goog
+Thanks.
 
