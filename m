@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796410754;
-	b=oIMzZOMLaaE+s+C1CdM35RvWDheDBw2zuW1Da2TIArKZ/zE+u02191rFuXD/jRqUz3QO
-	 QxNPyiiT9KGAUzPxq8oJ3dcST8ibLx2Tcj65dcWB5Rcfo1/q2lzdHjVw+K3Jgay6jiS5Y
-	 OBDEkBJjC8O11UJduFOolPQo/tZK4lWAmcK9KlDria+VaiF1cX1xbamC6AHC2c3PUfym6
-	 73ZmPVwJG5NPeapRnhis3Sam3axNRSJFB3c350BveVokCuZzWPLNdv/RUdctqIvg7ha43
-	 FeCC40yqO6g8lfdBuuSIy1TXeIz2F17J9w+UCg2g6mKwiJYyUshM1gKfDTn6ceeKquA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410754;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
-	b=E8/Oa2LZnivtQQ2+bTshiL52R9n6yZlPqlgP7vApttdY8f3BR9bh8QjKLUznlQM9leI2
-	 gR+6H9B3Ns6k/g3FW+QylIB3JcoaysQcJ/paMP1HBDGC7nXVl6kEgnwo3cyraL+4WWYw8
-	 CsHhCmkzi/dyCzyyO4Paj8odsS+xGZHZrDEvW3KFYN97NVvTLTGDLC3rX4rhVJo2OaeOe
-	 OdykwBqX/FZsUxUjL4zXsRMMUffFMiAd0LXM0hFEH+Y7CWqhcngM4p89f/RbOeloG4yTG
-	 54B1BWc9msohtFqG4yuZStKudZpYqRmoe9CMYVib+DQUc6I94lRh+tykYeqnYVwpY/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iBc0x9m2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.67
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010067.outbound.protection.outlook.com [52.101.193.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F17606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:59:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F17606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796410766;
+	b=GEjfHz/Bza18FG77dO8Z4KP+NMv9+MykPJEabwkFJ4Res710ctfcDORLI1azpVPqrnWN
+	 AxNub3PcNwqy7ysNfwrozvF/2LQrssryN8b0cqLxmsAeNUznLZoQpIASyRU/iKTp7+0Km
+	 9zDWHak/H1lg4Sgpr2rCmh7v7avAfe0z3qM1iW5F9Khhy7yKeIgTAIO2wov6eGpMneBu7
+	 4oelSoUbJfD6gsFxNKxBC+EpLfQQiSGb3038M7dKtqg1tJeTvEo/h+UWfrulMzI7cSE/Y
+	 +qfZwP5m6mF/V7elcopz3EXavHj/H0hoKjhvbjAUXa2C0vEDCESEhW2Vwvj8okM2UFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410766;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=t2iqR6Ey6a+r8PN7YM+w9RXLDOloF0estjIDEjwntFk=;
+	b=VpSw/nJ237+nEBL2xfuBgYuxeIYLRJXVVZUsqTqKjaSdm1h3q4A3w0SskllfgZj9r9XS
+	 1Z6srawL8h6bIYMHC/4xuRxT0ahE+RwmrzOttIUBIYZuYMH7LWEGUkBi8GhQ+25rErHZW
+	 4T9zu+325rfY5WN0TxFDafS2oAjcfl1nvqwbXqaeUGLneK/v0azS4fZpqLBeaq3S7gTCK
+	 srpt+E0XQkQxXorwU4RROSGBcjSK9nAwieMGNypHF6mpzdP6Ij3xOiQlVOImWL9g3eMa/
+	 IWXVoAWeq6gT0J/pA1idluJrmuEwe+OtrEMpkqelxU66UFEww6WWfxbMzpw6yydHyYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1EE4606A684;
+	Fri,  4 Dec 2026 18:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1EE4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iBc0x9m2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BHGAaUk4zujB9WCvqNXVK5GNo1826WD5s0Tq9bMX6NMC8B3IBT8DRE/Yg3OxE8TIaafcotbS5rEGVa8NlGe/p75HCwyqoDjG9ML+rGpSSwBH/aTwje13DP6oc3kMEFb5+Acpf7CpERWJ5lIWZSThaT24A4x1HYyeBjL1kNjSINzxhHrEEA7e1pVBxXcw2U6QN895iK9AXMQLtT/w1TKuj2e/6xFlI7/VT/kGNStuIBI8ekpE36VOFpcPrk0L9wJ7to9rxI8cBCxppnO2vwkIpKDhfY3dLpalUKZp3Pc1LYZw1D8ucGbtVduT6Irs3u8zdPdpw6sGPcPx4FGaa6+6iw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
- b=opwTLaGsewNIEphcSySeEOt782vK0dUtnR2hvwQeJBrMVTYl34ovthTkYYYmOKgOwgmLaCV9tgU/qiQrP13ms67DlClWY/JV1lB2P+mK4Sv4/aCYz2BSaKxIKrJk0NC1Yi8eVIwIzHawtpgxBezcicu5U7sFPRnj/KVCLhrrHQ2uQysIloNq9OQDNu0R3uulYBIiP/MH45iH1MhVLSio3yRnN7iPT++4dLpR8Zd06TsTBf2nObS9JhBB/ZcexhUQsDHJLim+hHAroNhR/dc5vXE4gzO5IuoznrD9UG2XyNqG+fl6FuoyM0kzVVUzqcQhPmSCezuhMTGOrJAYdqwLIQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
- b=iBc0x9m2w1iqHh7LqGUul5NDvAMnBEdUzGPvym3Tfmr73bIw1RLRP3nDyPS5JjJ7b1Nr9XTR2JrvuOnd0mONfgFHY1qzwQDRYHlF7EWgpUGOC8sIhe/SuNx2U2px9AYmmsS6eDbo6XtnWhBzIjFN3ocSJ1EOz8sXZq9ro+xoBWw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CC6PR12MB857392.namprd12.prod.outlook.com
- (2603:10b6:170:204::17) by SJ0PR12MB6808.namprd12.prod.outlook.com
- (2603:10b6:a03:47a::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 18:59:09 +0000
-Received: from CC6PR12MB857392.namprd12.prod.outlook.com
- ([fe80::9e09:3754:6864:b256]) by CC6PR12MB857392.namprd12.prod.outlook.com
- ([fe80::9e09:3754:6864:b256%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 18:59:09 +0000
-Message-ID: <775d5ddc-a797-4963-a40e-4a52374766dd@amd.com>
-Date: Fri, 4 Dec 2026 13:59:07 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: Fix spelling mistake "pre-definied" ->
- "pre-defined"
-To: TAKANO Mitsuhiro <takano32@gmail.com>, amd-gfx@lists.freedesktop.org,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: Rodrigo Siqueira <siqueira@igalia.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261121052444.1797470-1-takano32@gmail.com>
-Content-Language: en-US
-From: George Zhang <george.zhang@amd.com>
-In-Reply-To: <20261121052444.1797470-1-takano32@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4P288CA0094.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d0::22) To CC6PR12MB857392.namprd12.prod.outlook.com
- (2603:10b6:170:204::17)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1AD9A14BF;
+	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A15A33F7D8;
+	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796410762; bh=iGSM77hJYiDa3OvM5bZndkjGTKDQg3C0r5UQwMBME84=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=thLjX3LxYNbl5twBkDSJiwDUUUitjn+E9F2k76dIKiNItnu539x2D5ZPwFuXrEWL1
+	 p0IVe1ing1oaVHwtF4yZ7SFkbdHvSYecfZGwnQjRDhatL9RjSEpznNRkZNdatTjLnv
+	 srvY5djI0Sa3aFMps+rF9Q/EEMCaFLABfFOxJfC0=
+Message-ID: <77b863a4-0809-4e67-832c-d8aca811c3cd@arm.com>
+Date: Fri, 4 Dec 2026 18:59:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,120 +53,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CC6PR12MB857392:EE_|SJ0PR12MB6808:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ecd3358-05e5-4b33-20e5-08df5238ad32
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|261009223027099003|18002099003|22082099003|3023799007|261021121427099003|10067099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	uw7i6aX2v+5xq9q228GFMhaE+C0GsI/n+fRmPl7JW8AAqxgeC45Y8d7ngJNqzzphDSLcnQiHUx3Z+GD69KkncPshJnW9wZ/TBAT+zi2/hvoH3lmhXdaC/nvmEtJRrY13EVPWdr3T5UmxpzcISJJKQkJo8tKi7cqLwrPXxymlozAPl8lBajjNxt5UuAWzX5Pl51FFo4OY2m1KcvZ0Tu0k+3jjPf/nec5Gku+G5z3ryZuMhnhhidlNAMuCtY4Pt3r3H8n0iHGcsq+8B0c9X4ghtTZlC0fOXs2zlTq7mlAlnuh45n5qUXOfyo/L1aIEI4avhavAVFPAZRCRSawUCvLnwb7l1LIR+cYqiK5wsNPjBh1q2t6qEdGdBiR4nOKj3c6WgRDCcda4sWJkPjWVs51g2goatjhYQcjvkZc+FW4l4zuIFWSg1qYZMrDT+sMh10zuZ3CjtaR38nksrJb7GqkpVgi9ox340rXkocFCHtjIVDsUEe5zTmeP+pr7sODfgslHo6jjd/c0SFrSI6Hji4luB1Foa9/IhxygWDvFHA4wZYpZ9AVwGjahtw5iGiTUZCXzOjbIRieM4088Nrp31Rw/xmBY/GaH9cR+RC0216XwyUhzlzwy2o/MjbYW2uEnmMy+ihJqv4Z10gquKSyJE1sqqcs7lUgbv4lHCVY8fICxs98=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CC6PR12MB857392.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dkxnRVJ4SjJ5cUlSTEg3dUNFSTdMLzIvYVd4L0x2dFpSU3NOU0xYNFJudmw4?=
- =?utf-8?B?T0hHVzJyN05sMDhjZVorc29EVjZQNGlYRXkyYy9ZL0Q1dHViSmhlV3IrcTZv?=
- =?utf-8?B?SVFjbVFId0lOYnpyYWFpK0tDTTREWmQ3djVzdWJ4Z3laeTdqUlN0QWROdEV2?=
- =?utf-8?B?dVNGcWdJOWpNRnFzcnNsVXJ5S2lGRjViVElXcHBoZFlNZkZWeG9MNWVPWjl2?=
- =?utf-8?B?ZlZEbE5kTkRFb0VsRHNYTCtIR0kzY3pjN3RpRWhMazNTT0RFVlhyY1lqTXNB?=
- =?utf-8?B?TWppTDhWa3pEcVJsSFVlTy9NNEdxSEY1QmZaUzd6NXdQT08ySzdRWG5CUG1q?=
- =?utf-8?B?VmJrQjdaL2NoaGJjMndUMEJLZWxzVWlSSW5neUxUWENQR2Vudkg4bEhmTUZ2?=
- =?utf-8?B?TGFRRVpPVGhNRFpLck0rZ2RlTS9Jd20rbWl2OUdDOGI5TGowZW5id1hnMW0v?=
- =?utf-8?B?S1BpMG8zRWdxeFExbUROVklHeGtCUjZ5eWlsOUd5cHRycHBOckttS1l3UlRD?=
- =?utf-8?B?V3Y4ME9UMFgvbzMvYVJQQzlTcGV4VDlJYnJ3RDVQSFdwc290YzNLYzk3elBB?=
- =?utf-8?B?SnA2UWZjbDcwdFRTWmVGai82Tk81aWVOd2xobXNSR3k0MHJGVzdWOFkycDla?=
- =?utf-8?B?c1ZSTnQ3WlZlVjVVOFFnR1krR3diSktJUTdqM0xTcEJUZFhtQzJ6SmxtQWhx?=
- =?utf-8?B?U1Rnb2ZXSHF1UGdaZ1FZZE9aQTJMdXF0TEdVVEhGOVJGQ3NtRGRXR3dmdWgv?=
- =?utf-8?B?WTRzeklUN2M1ZzB3ZitxaEVZcWhaV202RnlDRjBraW9UbnJMcTUzRGFXdDdt?=
- =?utf-8?B?T09McWtISEN1LzBuYWt0NXNFdUhCVC9kdTRTanpUNjZNRVBnek5jWWV5MUsx?=
- =?utf-8?B?Y0xuTTBhT29lUndSN0sySGEraTU1Qm5ISmtmR0plb3FxRVI3NnFFeGNvWXU3?=
- =?utf-8?B?TTd6NTZ5Z1gzbXdsRE5HMkQrbEg5ZjlRUUZBaitpNnNuZFBVbnhQSktQWEhD?=
- =?utf-8?B?Smh2aXJlZkZsMGtKNU02L1pKOFRSckdvd3poVEF0NXNxOXU0ejZTSHJiMW9R?=
- =?utf-8?B?TERBSE1wOCt0cFNHYmV6OE12MGN4dnZIdjZMWmFqNWlnUE1CVWt2MWlGQlNW?=
- =?utf-8?B?amw2Q1NYaGp4QStEUnkvbE5KUzQzdzdxMkxack16TElxc1hRQnJ6WGZEY1gr?=
- =?utf-8?B?OURvdWF3WHUySnpwZ2tzbk8zMDI3N2ZjWkVLdU94eVlkUDAzemhES1NHeTBz?=
- =?utf-8?B?QXZ4dEVibHVMMUxvc1NkNkMzTmt2UGdyR0VWb0h5VXFUK29sMW5JS0U4NU13?=
- =?utf-8?B?OWg1a0FWVVlkWlNNRFBXbWp6MTJNQmZlb3RZdTJPaDlvUGhyejhYMVcxVXBn?=
- =?utf-8?B?WU5BaEVXTGgzLzRYbUtDS29HMWtOVXBETDA3Uk5LUkVVNWdoazdLa05sZlNz?=
- =?utf-8?B?WFRnTFl3cC94d0E3OVBwQVE3Rmc0c3pvTHZ4Qnk4VkRvOWpCL25Uemd6Wmlv?=
- =?utf-8?B?d3hCRHBCcWxPbGtJUkNTd3p1QlhaaXR0KzVQbVRHTWJGdG0xbm1EbTh4WlFQ?=
- =?utf-8?B?elZVdXdzeFFwdUREenhmaEFjRHptNTRLN1pzSnNEN1NtcnlhVTNqNmdlWTNn?=
- =?utf-8?B?SUhlaXJJKzZ0UTEySzU5SEY5amtGUDRXOG5EczErT0hPNHFrL0d6WjdvaTBa?=
- =?utf-8?B?c05IWDNwU05TejhIRVpBTnpoYndzalNEOVdkRytYbStUSGVJdHVkMVNXSU1Y?=
- =?utf-8?B?Q0lqQXgwbXpWbURaRVlXNG5oeVVvdmw5OVhmalZPcXQxeWpzUzBYRTdNUmZK?=
- =?utf-8?B?YjVtTHhRREh0Y3MrWjAvdWM5dy9BWncvSzErRzNTMXBhTW5VUmlMaTl6U3BB?=
- =?utf-8?B?U2N1YllyMXVxamlmdFJFYUFLNnZVa2MzNXZDMDg4c09IenlSbnIxNCtrRWpN?=
- =?utf-8?B?eGRPRXB6ZnMvQkk2Z2txYjh5UGl1L3ZzcU92U2FJdXJUcWZmc1RiKzF6czAr?=
- =?utf-8?B?Y21sWm5hMWIwK245VlBMc0hrbHA5NDhLWlhWWlFYL0x1OE5LdWhDTEJBNWdG?=
- =?utf-8?B?RTFnRGtKMkNUN08vaVYxQ3VFMmNhaHFSUUFTRndNRXo3QWFJcGs1VmVjYXAz?=
- =?utf-8?B?djI4SHhxYmdkd2h1RG0xNGdBcko4M3hPbm5Bd0NpL0wzNFMzYlBUMlM2L0xo?=
- =?utf-8?B?TTF5VlVaK2ZIa0t2RTNKWXdWeThzR1NkUXRRcS8zTWhZWXJYVmQxSUpWL1Yy?=
- =?utf-8?B?Vm15R3ZhbjJWd1JXWGxWdGtEK1F6WVZEZ0lhRFNicU9JYVY1QWtrN1NCZlFp?=
- =?utf-8?B?bGVzdEhYbkxrakpEN0RFWEMwUzB0SE92aVFxZVJXa3p1WmZlNFR3UT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ecd3358-05e5-4b33-20e5-08df5238ad32
-X-MS-Exchange-CrossTenant-AuthSource: CC6PR12MB857392.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:59:08.8880
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 72ZtBVsBZsz4fQ/V5FvvsW+Uu6Wlkv7ERbaMxkKkdff7BHh/TvmeqeFaJlrsye486aLVt/46baGfvw/N7ovXYQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6808
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 8/9] iommu/arm-smmu-v3: Add IRQ mapping
+ -EPROBE_DEFER handling
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
-
-On 11/21/26 00:24, TAKANO Mitsuhiro wrote:
-> [Some people who received this message don't often get email from takano32@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
+> With the advent of GICv5, IRQs mapping can fail if the interrupt
+> controller the wired SMMU interrupts are routed to has not probed
+> yet when the SMMU driver probes.
 > 
-> Three kernel-doc lines in dc.h spell the word with an extra "i": the
-> @dgam_rom_caps and @ogam_rom_caps entries of dpp_color_caps, and the
-> @ogam_rom_caps entry of mpc_color_caps.  No other file in the tree has
-> this spelling.  The @dgam_rom_for_yuv entry above them already uses the
-> hyphenated form, so fix the three lines to match.
+> Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
 > 
-> No functional change.
-> 
-> Written with Hermes Agent, an LLM assistant; the author reviewed it and
-> checked that the change touches comments only.
-> 
-> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-
-Reviewed-by: George Zhang <george.zhang@amd.com>
-
+> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 > ---
->   drivers/gpu/drm/amd/display/dc/dc.h | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> ---
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 43 +++++++++++++++++++----------
+>   1 file changed, 28 insertions(+), 15 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-> index d3c484f45333..3492ff0af1ab 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dc.h
-> +++ b/drivers/gpu/drm/amd/display/dc/dc.h
-> @@ -250,8 +250,8 @@ struct rom_curve_caps {
->    * @ocsc: output color space conversion
->    * @dgam_rom_for_yuv: pre-defined degamma LUT for YUV planes
->    * @upsp_pre_scaler: Ability to upsample 420/422 before scaling
-> - * @dgam_rom_caps: pre-definied curve caps for degamma 1D LUT
-> - * @ogam_rom_caps: pre-definied curve caps for regamma 1D LUT
-> + * @dgam_rom_caps: pre-defined curve caps for degamma 1D LUT
-> + * @ogam_rom_caps: pre-defined curve caps for regamma 1D LUT
->    *
->    * Note: hdr_mult and gamut remap (CTM) are always available in DPP (in that order)
->    */
-> @@ -310,7 +310,7 @@ struct lut3d_caps {
->    * @num_rmcm_3dluts: number of RMCM 3D LUTS; always assumes a preceding shaper LUT
->    * @shared_3d_lut: shared 3D LUT flag. Can be either DPP or MPC, but single
->    * instance
-> - * @ogam_rom_caps: pre-definied curve caps for regamma 1D LUT
-> + * @ogam_rom_caps: pre-defined curve caps for regamma 1D LUT
->    * @mcm_3d_lut_caps: HW support cap for MCM LUT memory
->    * @rmcm_3d_lut_caps: HW support cap for RMCM LUT memory
->    * @preblend: whether color manager supports preblend with MPC
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> index 6d4520c47308..602a31ea3bd1 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> @@ -5779,13 +5779,26 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
+>   	return ERR_PTR(ret);
+>   }
+>   
+> +static int arm_smmu_get_irq(struct platform_device *pdev, const char *name,
+> +			    int *irq_out)
+> +{
+> +	int irq = platform_get_irq_byname_optional(pdev, name);
+> +
+> +	if (irq == -EPROBE_DEFER)
+> +		return dev_err_probe(&pdev->dev, irq, "failed to get %s IRQ\n", name);
+> +	if (irq > 0)
+> +		*irq_out = irq;
+> +
+> +	return 0;
+
+Might it be simpler to just return max(irq,0) by value here? Such that:
+
+	smmu->irq = arm_smmu_get_irq(dev, name);
+	if (smmu->irq < 0) // can only be -EPROBE_DEFER
+		return smmu->irq;
+
+Or perhaps it's just me and the fact that I'm never particularly fond of 
+output arguments...
+
+Cheers,
+Robin.
+
+> +}
+> +
+>   static int arm_smmu_device_probe(struct platform_device *pdev)
+>   {
+> -	int irq, ret;
+>   	struct resource *res;
+>   	resource_size_t ioaddr;
+>   	struct arm_smmu_device *smmu;
+>   	struct device *dev = &pdev->dev;
+> +	int ret;
+>   
+>   	smmu = devm_kzalloc(dev, sizeof(*smmu), GFP_KERNEL);
+>   	if (!smmu)
+> @@ -5833,22 +5846,22 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+>   
+>   	/* Interrupt lines */
+>   
+> -	irq = platform_get_irq_byname_optional(pdev, "combined");
+> -	if (irq > 0)
+> -		smmu->combined_irq = irq;
+> -	else {
+> -		irq = platform_get_irq_byname_optional(pdev, "eventq");
+> -		if (irq > 0)
+> -			smmu->evtq.q.irq = irq;
+> +	ret = arm_smmu_get_irq(pdev, "combined", &smmu->combined_irq);
+> +	if (ret)
+> +		return ret;
+>   
+> -		irq = platform_get_irq_byname_optional(pdev, "priq");
+> -		if (irq > 0)
+> -			smmu->priq.q.irq = irq;
+> -
+> -		irq = platform_get_irq_byname_optional(pdev, "gerror");
+> -		if (irq > 0)
+> -			smmu->gerr_irq = irq;
+> +	if (!smmu->combined_irq) {
+> +		ret = arm_smmu_get_irq(pdev, "eventq", &smmu->evtq.q.irq);
+> +		if (ret)
+> +			return ret;
+> +		ret = arm_smmu_get_irq(pdev, "priq", &smmu->priq.q.irq);
+> +		if (ret)
+> +			return ret;
+> +		ret = arm_smmu_get_irq(pdev, "gerror", &smmu->gerr_irq);
+> +		if (ret)
+> +			return ret;
+>   	}
+> +
+>   	/* Probe the h/w */
+>   	ret = arm_smmu_device_hw_probe(smmu);
+>   	if (ret)
 > 
-> base-commit: d0f871bfb831705d9f55479f5b2b40f636ea7b16
-> --
-> 2.53.0
 
