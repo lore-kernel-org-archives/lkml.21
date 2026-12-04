@@ -1,88 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378402;
-	b=1uEeTbkijIdspu9TdX7e97hLFfiMfVJWtoLxBY4QvDhbupMKfAvvRGuZzw9LwJfJZ5jr
-	 Vrz+hgWn5RyzmAUslOwUcmHexjx68fNPIvK9v/S7jx7J1UJCBW5v+KRPmjlTWiMonlwxs
-	 d5GVQwjEtCEhFIzu+/35T/Nmue0y/oIlGM7oPtjQXLBU+PEFCbC7X5HOeVWEJQVq+LILB
-	 pInSNjE49Utld0SeCmabgPvCagxToA8CyZL6dPc0F+n2BNBR1Y/+IQBGcIvCliyRXVLC5
-	 rP48Q2kB/oefsx/igjSjRQuOkF6vms3CQ7lfAwurcXvWEkHIilxehkRd1NdM6N8ZFVw==
+	t=1796378463;
+	b=4R72Uys8YAdXgHlrHCqLxH1JFii+nF0sObY9I7b8U+LvMA0Cg/HivXrWG+7wGoh3+22Y
+	 kz0sO9oa+NvqODjR+kGVcUklONZnAiKMBTf3zmAo9ZcEHG/TmJD5ROj52wCZJ1lPYU+qW
+	 YcGULCenlmQaalxs/qkvm4Xf4zkwIfVvfsSIwaGVc8l3nGhElL5udSSlg5P/pSGvbDrDC
+	 /o07xZb6lKIku0VnQW2t1nkXEOz+HdJnTMiysDEaDeykF1xKxxAcFootsLwVOHFdPvy4E
+	 S5/OYKpArDMNXz+x9HvZAM4bfBTMjd2+dFmT950jv0nz4x4xZymU5ypkyWrUlVF6NgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=A/flKEuYe0XtAd4MZp5TDukl4eASrfEzX9Ou6bo3+i8=;
-	b=4v1PCVyCg4T8ja5U7hrLr4wydl/Dl1uheqCkT/sZrf+BOFkW4SUI+Ae+NQf2EB1LLNkG
-	 /atWmfImq9XYbjOOuNY9r29vqzSmcO4eMJSGy+MFALwXoAuD/hqXcv51SxKeHwDPKByXV
-	 QtLv9k6pYTtMZB/GgSUzJWXMbhuj+htd8lSODPHdnL9R1tSYR0GdvzeQ5SpUnmEHdFyNM
-	 ELflIJfiv3a+zZFVcaN9oif5TQjF+iKgCFbTICZufuaeTmbBk0B4Clg3zV0TKblRBdRvR
-	 Y5DjdVpuARRTApqI2ewyOYsPYIl5tWFG541OOqNV40qTnL5xioYKgaRAzxaNnt+G3Pg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
+	b=mcR77+vFJfZhn/wxxHgy8T9ROTG3G+lmI/w6j01Wj7Th5siDUA6Nany7iuXlSXbOjUcb
+	 9GN4yG6eKvQPK9iLUzQbqzAl4lx9TgDHr70W+IfNolQYdLfhmni3iaj7NWFHp2Lan5uvt
+	 kVgZXjLvvvoMizX6a0gfJkcwTk5c4aP2J+IWKWfZxM09ixA8zzdWjhka8SJaGi/L+KlUn
+	 r8TUXOW+J/gFXL4eUJhR00atOp49sXytcYZTrSAIBO7Mav1DKcHIRlj8a35hcA5jmlLrv
+	 BaxsarFNqQWw7eXU6+OKhjbLD2a+bDHc9BvEt63qrYt29suPJlcjVfmyeEahAAYq9qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SWyEPR1U;
-	arc=none smtp.remote-ip=209.85.167.177
-Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mW5uiUMw;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C2D606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81C2D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEF5606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CEF5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SWyEPR1U
-Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-57e4bd7fb1eso287867b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:00:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mW5uiUMw
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so574050f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:01:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378401; x=1796983201; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=A/flKEuYe0XtAd4MZp5TDukl4eASrfEzX9Ou6bo3+i8=;
-        b=SWyEPR1UKgED0TX7qfc14dTiXxquBnGhDk2DnX/PyWea5IB/XlTnIAHqjhoCyJGumE
-         PbdZyOFLav2048X85ujht3Vh9VtMbmKmtZCAllneeaFqEy+c0rX1ZiLPfkOJt1sPAjur
-         Bm110uqvGtBxCF2xjkFKCvdsf4qH0FQqrrPF+DBpoLf4oCEqXxhvytBtaMrUKVvB0ZMA
-         Qs3POZXVDo5WDEJKeNyMnaskFXJ+h4HzRPJjgL3ShZ/kHaus5exlNV0hx3T4K05aD+4e
-         oyU1XVLHRHzpewe18ELQm//hsjQUyxYbRC6+KDF3V4eVALxwaPU490GctBkOaU/w13fq
-         bDEQ==
+        d=resnulli.us; s=google; t=1796378462; x=1796983262; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
+        b=mW5uiUMwekW1Cgcaj4YeW+i93fXkdQljeRvLrfseAhvaVaFCaASi41ljasu1eSYzov
+         e3J5/nUq+XXez3BNv5bV/yVjKYLWegHsjDIM8TV25e5BnhnuOvYZ05lDAgqNrF2ukSlV
+         pg2sYFBujpQdVNrc+EQGHRO3SsgXBX1cE5kdf7al4CY521t187ne1d/e6xYMVsVxHht3
+         w93dF8yQDdLJw12H8kSS5bqWNb8lpjuJWlOtZtuyGu/KKFIzfylS1eCgvoHFgumkPxCe
+         x2ATsQro/XFhQozExeIVW+XoFCkI/hN6iGAzH/QHCCwNvzveS/xPDtA3O7ZLk+d3XSUp
+         SEcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378401; x=1796983201;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=A/flKEuYe0XtAd4MZp5TDukl4eASrfEzX9Ou6bo3+i8=;
-        b=P6T6PeY7tZDnBCJfUZqvPx31mvXe0VxQYvmyATL4xk4FiyI7/YcDBhOgOaGl5kiP3y
-         kXWUtcSGUoX8lkEuPxfBrv/uZyLgZgmnA9kv59/KkGOTYxfDCqO9dDLmYdgiNY27CUhQ
-         Fgn2Phax69tt607/zDPp0Ceaunv9FZGu+nTX8UGQZrbWfepdZqStco8ovia15fOhl1ec
-         T8pTO+fsDISa9EyMxS704ZMAKNiMsT8pjU7H9rsID7TXJ6dwURMxhrAbiAL+Kl6KgqsT
-         AC0DyntfWEBffE3iWj/NkwyEYWDPbGroMjy749Kp7u4QmhljO9Uo6zFFP3oVYOVv/zoB
-         sFYg==
-X-Forwarded-Encrypted: i=1; AL+hErFNUehCil5ac/IGTTOdNoj2Hr9jE+Gxumdn3uU7tXHBGqPsG5yrnlJG9DOidaSHCx4IpQZrQOl1V8Om8YI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZMXk6lCZd53vbZjtZ+42ZVAecKbieycu54sjSHZgU2+v+tI5z
-	ac0KFNRPYfQat+3bSwB7fGF7oG7oNF9Gp6glnGpWackePAnwSceIsfG+
-X-Gm-Gg: AZFdTZex7z3yoNvFOwwQG7xsRMOLh9ORh6JytUDGTSIbnq/slLaj4rTv9GafEPCR4Vs
-	iw+CY+Wjj+lAebLtUejJ1mqrElFctIosCAgCNVi0us5zgbv/+h1jzBx+9nBerRmgIYXlCdn+FBd
-	xmLwhUFRKhvTtcXy5gmOnTRlqJl1K0Mm4EkNG9MhhYH0tNIzS9tlDzoUC0X3E/EmvI1+naBdRgo
-	XTqJP66s1myfAr/9ESuL63kWiYEM6E/3v4rQQUYhLS92H0N0UhvoUn4gwbemVIHcoEYo98wA83e
-	WRD1CZ3HBreJflxq4MIX3Hpsb04ShlmMN0++R1ok43h6Twji4ft2wqjnslK4bzAUKxjQb9G1apu
-	+qpLx9HscdYueOdchDlas7Xb3YXtgAH3uA6cN5cIcfaZ7KeGXfC5voeOUYCAr9NwBitTQFeuV0w
-	mLd+F6KbdkWHk1xXYABwSdrqlZhnBW/Sd9oWB0L3FI039tcjk1vW89zxAOksB+2hy+88R1NbBsq
-	v6+WIV6z6rqt/PxhwY6EO3tXId3qPPrvcm57CmfH3pysvlkoV8/5rUcrbyt4SvhmthjCdQby2CI
-	Nap5wCy9sIgcgnUYn3nWQhW7Fm1BzoQjtQ9sFXPA0zCKzB0Mh+s2nk0YyR/u2FBglvw0ov532oL
-	f2+LNb6crhcMwH9zvzl/xLRHa25rmc2E2TgLBAv7z+ch4Fg22AI/lQRNoVg80ieS6+4AOBXSXt/
-	k/8i9/+L7DT/b5Zh1haqZ+v2pUy+5+Ze3zSP3KVsjrjB217oPESiyHHQ==
-X-Received: by 2002:a05:6808:2211:b0:571:b166:3d76 with SMTP id 5614622812f47-57f20713088mr1243428b6e.29.1796378401505;
-        Fri, 04 Dec 2026 02:00:01 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6f8c16sm1242937b6e.13.2026.12.04.02.00.00
+        d=1e100.net; s=20260707; t=1796378462; x=1796983262;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
+        b=u4aHFSSpOsFZa6dtAXmeD2Kx/6xS/VEl6+NiHXdLCZXP1liKF12DGT8hOB8aNuswOh
+         FUSlE+zO8OjpacyTibVABXS2luU6VUlctk8S3KRKuXQZ/4CY6Z06LSB1nJqL1kPSHF8N
+         4wtOtxXbUb7nbUKIfwgiBJmwOgnFsnVLbEMj4aRb5SucvshCopsA/oxUuIpTGSYe6pws
+         V4ageKEt+h1vUHOPfDZ1j9++iHGSEpaUIn6BZARqzFPDX9PdgG4fLc73o+RSbo8UNCWu
+         h5KWXeeq4YEl6rzuALqgao/0LwOjaZYkJg+Tf4Glg+6BfpYb2XK7Xq+96f81w8YODwki
+         MDaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnS22/Y4aWibt4CW8K16g/l8c4UpAlf5lU/qWshJVHUKF6ccp+aB8iDOY54iig8077hx9to3ZejfY/7dc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dfwUfcEPqxrzpj2E0boD21ZhnnfD8HPuL/P0HQEVzLhgFu4wY
+	Wmsl77VaufkLS/NKrvtYSL5Q+bvpOLFybuFH7sdm88SwCDlOZvZ1RSpBrlHDNBx2wao=
+X-Gm-Gg: AZFdTZeYTDoyd8W2D7qfqLpRAC+xfXN5lvJXeJoFvvIuZT5TsjzYo+kjhlj6YSEbfIC
+	aznJFhsk7Xi0LGc2os0CVPoscobHEQO2s7+W6ByDQ0m8c5tlfAOS5rKkCr+GoR5xYiezBXZPR98
+	u3NBPeC9j+eC3VIjt3fHFBg0uEj3Z2hKXoy9pfR8Hy4ZaNNHEe5eVVeme5WpUFu/TiMQBiUJPz1
+	KqI/tYv5B90okl436uN5OQxT+yZZ42d/lxwEux/s4aXB7i9W413TeTBzYkLoI2XpgCDfDCyenfD
+	bVjsXWLyjv7Oc50YrlPOJECl5eMDBwYX3CTUlPCeT3lTsMhooDTsTWD4LNL/yRsDCcBtePbZQQl
+	WJ1BUUg9krsPj9KMtNTP+ni1lQuxzwrTzafZdbalyraJV0gVBc/5IY2lTSwZEhqjB6+KPqtD/lk
+	Ho5T7h6mGjcD3L5Q1rAZDPc1xrZVzu4KWlNbTIxvxihVRjgRBfID/jBekWGJNUWcaFVwFGaL5hv
+	JQ/sP0zNaKw2Ib2PIrwf2vw5WVBwsAQW5STIRs0eEK3OCyw26dnhFQAUC+IyGN5z0536uiFnLD5
+	kcs/0vRcfcmgxsAt/gSG7HwZgv6WIHpR10kkx0U=
+X-Received: by 2002:a5d:5f04:0:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4d1ebd95e7amr2696600f8f.42.1796378456449;
+        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm4503366f8f.24.2026.12.04.02.00.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:00:00 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 02:59:53 -0700
-Subject: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
+        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:00:51 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axKOsolwxcVp0oxE@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,84 +111,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WPTW6EMAyFr4KyrglELWVYzT0qFiGY4EICTQJiN
- OLuTQap+0r24vnn+fOTeXSEnjXZkzncydNioxBvGVOjtBqB+qiZKERVFuId/NYZCpDW5Ay1+Cj
- AUA/ugHlRE+wliFJVFdZFP9QFiz6rw4GO142v9tLR5BtVSMZpopMeoXPSqjGVQnjwmGDxCKk9k
- g+Le7wY9zLZ/AcnRmTqbnKIQNWt/7xrI2nO1WJYe148Dn+2+Hq4IC+e4BCbbAxh9Q3nmkI+obM
- 454vTfN067pXhM9nt4FcjzXDtUE9jws+jzP7eaM/zF5K+TV5sAQAA
-X-Change-ID: 20261024-submit-serial-8250-mid-rx-lock-v1-21c66e80df80
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Raul E Rangel <rrangel@chromium.org>, linux-serial@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 
-The Tangier and Denverton DMA timeout handlers call
-serial8250_rx_dma_flush() without holding the UART port lock. The helper
-pauses the transfer, copies received data, updates RX state and terminates
-the channel. The DMA completion callback accesses the same state under the
-port lock, so it can race an unlocked timeout flush. The IRQ-chain lock
-held by serial8250_interrupt() does not serialize the completion callback.
+Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
 
-Take the port lock around each timeout flush. Release it before handling
-the UART interrupt, since serial8250_handle_irq() acquires the port lock
-itself.
+[..]
 
-Fixes: 692aa1905679 ("serial: 8250_mid: Read RX buffer on RX DMA timeout for DNV")
-Fixes: 4831e0d9054c ("serial: 8250_mid: handle interrupt correctly in DMA case")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Previously included in the DMA cancellation series v4:
-https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
----
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-mid-rx-lock-v1-v1-1-2b9afdf869d7@gmail.com
----
- drivers/tty/serial/8250/8250_mid.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+>>> >The comment should be improved to define what consitutes a 'format'. I
+>>> >was advocating that the format should define enough to check the
+>>> >signature and the challenge universally.
+>>> >
+>>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>>> >
+>>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>>> >challenge and uses the CWT packaging which defines how the signature
+>>> >is placed.
+>>> >
+>>> >I think ARM uses this format too, IDK what AMD uses.
+>>> >
+>>> >The EAT itself should have information inside that describes the
+>>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>>> 
+>>> Perhaps we need 2 attributes, "evidence-packaging" and
+>>> "evidence-format"? This is a bit unclear to me to be honest.
+>>
+>>I think for now we can just have the packaging, the "CWT EAT". It is
+>>supposed to be self describing so userspace should be able to
+>>understand what it is after looking inside it.
+>
+>Okay.
 
-diff --git a/drivers/tty/serial/8250/8250_mid.c b/drivers/tty/serial/8250/8250_mid.c
-index df721418e97e..81a1081abfdd 100644
---- a/drivers/tty/serial/8250/8250_mid.c
-+++ b/drivers/tty/serial/8250/8250_mid.c
-@@ -94,7 +94,8 @@ static int tng_handle_irq(struct uart_port *p)
- 	/* Rx DMA */
- 	err = hsu_dma_get_status(chip, mid->dma_index * 2 + 1, &status);
- 	if (err > 0) {
--		serial8250_rx_dma_flush(up);
-+		scoped_guard(uart_port_lock_irqsave, p)
-+			serial8250_rx_dma_flush(up);
- 		ret |= 1;
- 	} else if (err == 0)
- 		ret |= hsu_dma_do_irq(chip, mid->dma_index * 2 + 1, status);
-@@ -148,7 +149,8 @@ static int dnv_handle_irq(struct uart_port *p)
- 	if (fisr & BIT(2)) {
- 		err = hsu_dma_get_status(&mid->dma_chip, 1, &status);
- 		if (err > 0) {
--			serial8250_rx_dma_flush(up);
-+			scoped_guard(uart_port_lock_irqsave, p)
-+				serial8250_rx_dma_flush(up);
- 			ret |= 1;
- 		} else if (err == 0)
- 			ret |= hsu_dma_do_irq(&mid->dma_chip, 1, status);
+Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
+find this anywhere. Could someone from Intel jump in and point me to
+where this is claimed? Peter?
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261024-submit-serial-8250-mid-rx-lock-v1-21c66e80df80
 
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
-
+[..]
