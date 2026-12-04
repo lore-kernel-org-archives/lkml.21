@@ -1,112 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363564;
-	b=RLJFmdIgCfWnNuY6t0wTayxR46pvnlmjlM+2+pcnVAEUyN9vMtqiOOz79u2AbVepbWG9
-	 Sco5NKtIbFcVZxRqBh+YWXcSUAkT+u5mDlEQ7hzfn1VBVUNaz0+2ZXLA9+qIjKM1KJhz/
-	 NwlThX13Tk1GRZQFyV4o8hrWFp7qOi2GttFB9Igr5J5CcJAnjyqczS5ndEJe0vJbv2CCz
-	 KE6Sa571YdxNaErf6PsaHBfwe1YSLXiabmMNZUi2kfl/DzCCa4gxa+sRgl5P+KLRb2oBu
-	 Mec1H8evPX9s31bJR1d3LwK6f8p/fiKHXM+zEbc77QT2rocv93d3XbwZYpCeI/usaCQ==
+	t=1796363625;
+	b=GpoTqF8Rlo8+3uJiIUQLFBSkstklpaQNIb2WIA9RtC1h73aNj0Bz8BmJZjhJDjph4uic
+	 6bxyXRZLkxkVuoHtW8FLpw8MHO9NpstOk6htHK5uwX5y0U2XZY/tt+1hJNLOG3Fc6n5mm
+	 8CYObJcHvsH019TgbJjwUY7VxrNatprdZQL1mjUJh/0dgqoIcv0Oug4ljvSIKdIyQ+nhV
+	 Pk/0KCuTXvgyRXi6XJ8IT1dVANuAPHzTk7fWAT86yFiGqZaawO82OciRukwZnUYr4r9WM
+	 woknmQdVhPFzj5u16ehebHnxj+1ZUihsBPAM6AUW3QBRZtbdPDsEVmwbQGVdCXCfnLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363564;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VvFd/cp1dA5HHetn31OSMQQLZ4+afvPa9cXzj9AW0so=;
-	b=MtU7mMa2u6uhuFsgTVU1bfHu2Arl5oht27ImCyJ+h6ShwuJmR5hS5Wbw3xe35RCBioyU
-	 4YV2ueWbUZCjg81YDtKYBJrEFNDVlDeyxt3kiahjgFQB981trUaAOcVza1m2lHb1uK4BA
-	 Hg14Gqr+9L6rgJyrntqQVWUQypvLFtvakIr4nOiXULxQGM/DHERKkIg/3lA7dN0SUps+F
-	 J3qcquoQV66FoG0oRtx9/tduZpa820uhm84ZTn6ZxBKvHnhq8x3ClSbLtF4rkQh46Oif3
-	 tGHpirkdTSPnXGoy7gL5Gptf2kcenbgyUrZVYRVrslWSuuse9l+OQt/8FTnuF+dmAhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
+	b=P8CMQIp5Nsihlgv+4spjzjeKSFhnJd9WtMIYD8EtW5+Un+Qb+kQITDdEUGTA0phbQM9z
+	 LTpSHfci/f0/OWD+7ifZb+ftjhYHiajPIVSxJ50Z7vAioN83Z/o5yu1TYD+8Kvv6J0Y+R
+	 Bzfndp4n9nM6SXNr4+gUaPWg+Ax5KcfMTfEwGS3DIfB7+cxUmT21EoL8XtGnSJnAs+2Lf
+	 9tp4Lm58xywvTBnR2D5aD32TflFsBgaglnpysT6AUqIQDnFnMQwbjGfjgZN9Jn1VaoXcU
+	 XXyqO7N8gytwuYziRtgWOzDgz4616dmTfNM4xpLfU804Mijf0ugbYRNpra3oYhf+P0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JFtUd4Sp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ARKwVJfT;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864AA606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864AA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28A8606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F28A8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JFtUd4Sp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ARKwVJfT
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45KHSc1695144
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 05:52:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VvFd/cp1dA5HHetn31OSMQQLZ4+afvPa9cXzj9AW0so=; b=JFtUd4SpN5U7+J1y
-	93RkHqh54dsIpPtpHlfODCmdd5fsgcl9LIieTz1t+5ZDgyS7wHvEHb+EL6gHEb6D
-	rUyT93vLg935Xk56tQYKEfY2D034ITGx40za/GB7OlLeJJfPQRszOLD0IK9R0Jd5
-	0EmbidJadvV75q9VB1AxhBr6y656LZtsav1/scJQ0agnKgXqioZdx9j0O8vi0zVS
-	0wrWVLxJaFXFrjzM9m2Py5FEMEQ9hVKDVthHBLsCsvX9o5D+jxOeliQJSTaW+Y5X
-	WanTULnb8dkyBrBfg3YlGtMjkvA5+OUbsUrdl9ZLnzbeEgqTV5+jOnvHFTWt+FUw
-	y8IBnQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7xr3kk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:52:42 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so584668a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:52:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso244690eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:53:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796363561; x=1796968361; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VvFd/cp1dA5HHetn31OSMQQLZ4+afvPa9cXzj9AW0so=;
-        b=ARKwVJfTSOC6SFZ1UAvw/HX7rJjkCBmYLcu/lLqr9CJrsZtCiI4G7Qq3qQcKlbalKu
-         o4l9BhOLrok/phiz13LMd176S9L7EdPAECO7oRauEhDvdOYxkH4fHEFFGE47ZZwtkYcE
-         +KS31uH/gUIZ1No7BMLcvq2aXdUVAJsF4KKkIF5vx/IeqAnMrllbNfiQY4SaaJu6Bocu
-         boojT//md8ZBQirodVjtZ4HLovCd+xeLZLC5hdh3zsqTlTiebILwv5eCoyBvSnX7fU5e
-         ByAFLvC7jFgdTulejaB/VE2pa3O0RJ0D5igTUW4eZw7pSLamLDlcXSWFJEVXENMJv76G
-         RF1g==
+        d=gmail.com; s=20260707; t=1796363624; x=1796968424; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
+        b=NhjVtVKyvM9LpJtk9gRn39Ldy3Qn4XzI2gtavgpq1Ek5CtA3mvNQIJXyPeT9jlo8Ex
+         J9lBRishLOlNW4TJuEtO8rAtOu6/w0SjK4uRiXKiY2T7LvD0DUwsjI745n4n6rG1QFex
+         7gLlUSX4XVNOLp+XrqsAkuP2nHdyl88ZoiWWCinVpNk8MQIo86n33dtAD89eMO18q/32
+         bxvMkUstkBdFe+13du3v76eiQgeT4Fhj17XIjuYCn4dJcv8LBuVZldlq3/hQuhmVOGrN
+         4csD9UmQ6COGmjv6a3h+gKhIueviMMGVW7SHXdVrEv6OEA9XCd6nlDywf1tEoIl1WBC/
+         Jy+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363561; x=1796968361;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796363624; x=1796968424;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VvFd/cp1dA5HHetn31OSMQQLZ4+afvPa9cXzj9AW0so=;
-        b=HuuwzBtp+ajwdvhppOk3k7WAbPbBqdXQHGbgMfKCSQX4XjZ0bmlPCVWuBzPmJBsWQV
-         lQIViXgL4IZpNa2OQ9cyIqdVQ1ieDMJZ/dme0o19+E/VCo299HTyVoCo4Clca2sgNuc1
-         8J6cJH62S+aLE9pk1laCn+ID0zRq40lfgUGnrpYNkhFmE02oVau+qdlaGp7c1GenbIBa
-         T2PIbkcGKN/3np9JTuJYzEtV5sAJcwNmX7NNV8x/fsgUfLUBrOX+aquglbLgwhrJkwTP
-         pxs8xbSYGSfkotqepxWjEBWO7wb5y1cK3FXnu+JAgXVZlqFyOoxE9p4S+nmV6qbO2Pax
-         pCWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKRWQhVc/wsNresqXlsU03HV5acDXhmpVsXkfqfLCIn4/VajBQI6VU3eInIniJLhWCeJF7vV3eWCWq5iA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ga4+urYbaTmj6QvpnqLXJ++zaqnP5e14oi0nSj7QGw6LedkTu
-	0SI4x/jIEcdwu/R/bhjSve3wdHRQpfgJSUsTSdVQyccKvz07S7uJcvSfKkY00yn8RcMTqykMU9Q
-	J0Oeo9h2/YWtxizRqIlgKYIgoVUIBJyGRUe9PUBw2to4YSDLadx7983w6xK+YjUXZLdk=
-X-Gm-Gg: AZFdTZdfUQ1iyBqEcTDJypMAEDIBV8K+p/T1lR7js1Ip216DT2GWkz9BqLQq+oBJj86
-	W+O82b0dyvOyOB4w5JRLLim6fdZaTXpdRiNGv0/6J80nsYqy206jl4UTRNim+4rTD4aH3ltvaa9
-	9aYyDRp0KBcFsArdUOo65+JFTmD4OB2sDA4uVTppUH3sC5MBgK1rOV2A+ZbmNqVkGoLt/wcf67c
-	ezMzU9rmE4BOk1hNq3TL/7LrjDpCQbLfLH5svomx3yuSb0RQqdyFqJnTtJOwcYfC/XgDF1h+oVY
-	k1x+l3IRk9w2J4Y0Nvwvp9rW2pZhd2lTKx3IPx0FI8FpsYNxTHnvpxjVyZ3TS7npsHhe1jEN7DF
-	PVC73hCDVMxu0brw52FsF5ZSzAyG6Yk022h7dafeM1auALjzlE/RjnYC8O4r8q+Bco0jNSkp+EY
-	73bux5S2U=
-X-Received: by 2002:a17:90b:3909:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b5e063ee26mr756709a91.24.1796363561407;
-        Thu, 03 Dec 2026 21:52:41 -0800 (PST)
-X-Received: by 2002:a17:90b:3909:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b5e063ee26mr756688a91.24.1796363560911;
-        Thu, 03 Dec 2026 21:52:40 -0800 (PST)
-Received: from [192.168.1.102] ([157.48.129.126])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc56313sm2019164a91.14.2026.12.03.21.52.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 21:52:40 -0800 (PST)
-Message-ID: <ee30c110-b91c-4f09-83e4-8e0d327b596a@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 11:22:32 +0530
+        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
+        b=jARd8k1tx2JiZjCWMUeK0w+FfscvP11BfCHsZI12Gdw95hsq7PVXxfwT4m3Ouy3yOl
+         HfWjCAkEPHEsdTjcq8dchXXU4DYoWbuZgaPqwfwx6AVuNxn5u525D8vLl74cu07VEpk8
+         edTPTX17/7dZ0iew/igofI+dm/Bvo0zjXrxamMdD66EVQQSa2wgCCWc7jUeGp6Ig0Uk7
+         az4FWd7IlOiIubEUkyB8r6rYVqEUQxJIoI8me6sQ/2J0Y2hJb0s4T15SvmG+Yvw5sYcV
+         XVpZ9yigjFIBphzHyLowSQYoEr52mef81IuZItx9TJbTlOzMQCwYWi0Ywj+2qxtyIloG
+         oaWA==
+X-Forwarded-Encrypted: i=1; AL+hErFSmSM+gxIVgdePhQ3VNpkVWQnxYGHYCLoxulDS07xM9Vpj9kiD546PAiRe9j4Rg55Dj04aYrghmxDQ7uQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sBhWNifsZXPqaQojFoAMVkShpRAsCpye0lR8QDn3pi61vFHvu
+	AnNur73Es69LPkUWPTxARWTPyXY3erLQ6TLNCBHZj+RApMYHLMysNnr+
+X-Gm-Gg: AZFdTZdBCe2uel1CxVCh+hRLQTCBUNs94fG4RPImjKfJjWXFyTGy4SEK6EoAnKTYFyh
+	3/S+zfuaUtSTzaHa0IH4RlaA6cqLO0WBGUbkxelSfuXpLcMa7d9mssUFeJBsN32Ctln54n4oA6p
+	eEPz4dHuM9phLCnPRFS8eoTPKgU6sCWGMW9KqFwcPYL+hECvmaLi/TqVb3uD9R9Xcd15HKlVE8B
+	zJ/XW9nsnRH5nbdLXvYHDz19qVMsmh5c9rJp4sFec3mIOSICWzmrm9sQAjdQxJL65vJkD6ygcwt
+	ygBz1X+W/QcrNTlEwdXx9T4m6xj0Mu1IStWdcBaXus5CdgPBni/gLCyz3S091sBB5dmtcEEavxt
+	hmsLz5emGFmhrFVzAxDU9o1uVYHgcZoouoEcWIuZNgJMHcdMBptfbFlQ5CN8gW9ik30D/F5Mv4T
+	3hag3W8qMsTZMaNAfri9MS3oQqJ3rJeQLy9nP8dDVrIkvESmM3D8m+TfCjssweBhTxt0xkDB0QE
+	oZWqx/tV2M0E1v+AoISFbfSxfFz+ys5eX4GAiCF53+2gGEGcu9BOuiUerdq64g/dFuQLF6DMyNk
+	xXVH9QHCMFBu5eqIqZhmok2AWOvrLh40ERDZ8LfXN6GOy+HFoWF1EId3
+X-Received: by 2002:a05:7022:d45:b0:1b5:8967:b255 with SMTP id a92af1059eb24-1b5d711252fmr1263804c88.28.1796363623854;
+        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm4206206c88.6.2026.12.03.21.53.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Miklos Szeredi <mszeredi@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH v2] fsnotify: use rcu_access_pointer() to test the mark connector pointers
+Date: Fri,  4 Dec 2026 05:53:35 +0000
+Message-ID: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,85 +100,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/7] mfd: qcom-pm8008: Add support for PM8010 over I2C
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>,
-        Christian Cortner <ccortner@gmail.com>
-References: <20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com>
- <20261202165724.GO43081@kernel.org>
-Content-Language: en-US
-From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-In-Reply-To: <20261202165724.GO43081@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Jv1kP84C c=1 sm=1 tr=0 ts=6b12552a cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fBJvoH9xoVUJs2kXBR+3hA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ZT4s7uTawWzJdlgTruIA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: Zq5_0bMNf--y6SS62eIjbK58gbFPH_1y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyMyBTYWx0ZWRfXzSbeK8ZDxk9y
- 2fLyTX7Sl/zugNxb55axiZg569kQxd9YTq+cJ6Zi+tdy6xlJWNnk32vFB7X5vevMA6cX8/IH4BX
- gGUNQHcu68ZlUJE3HJXEuzDI3i8Hg3W2CsnplwdGS9sQDBXolpYh+UYyDbNcYOf4AzKWPcOxIe0
- KWv+nkGUS9L8/h7fpcGa9ZgiR4hmobynyslfmDnx5WFqfMA4hnBzdw1Gf8X/1RothVgDdoe06Oa
- 9WTcJuLERlQrJx2FoFh8lBWNDVNZslDDdYVl1e+8AHnQI8X8h5/MCkKKaQTDpmnnGGtggb6vzI4
- rP9MB/cE4o1uTR/hnJn8H1MGRKq5gK0PHtbVi1Zz78MnQultwc/cmqGLy6hYwnTde+XlvgO3ZTb
- toILoA41wCpKKFc5je7shRqoB0IB4ff3qumTzSe/gtE833Es9hDd962KkkagS505YHE1z2UIJgz
- tEDMMkofNEAdey3yDaw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyMyBTYWx0ZWRfX9gLjl6cJi1KN
- PODFrwRbM2AqnPbOibXhN7VXLWzhU4VDCKcn/b/Llp+mwwl+pJiQU4dpcTEYWrcwfW/qqteT0jt
- 1HyRn2qx/dgRIyU0HOFL3mthSNP0KJs=
-X-Proofpoint-GUID: Zq5_0bMNf--y6SS62eIjbK58gbFPH_1y
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040023
+Content-Transfer-Encoding: 8bit
 
-Hi Lee,
+fsnotify() skips objects without marks by testing sb_marks,
+mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
+before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
+same for n_fsnotify_marks. These are __rcu pointers that
+fsnotify_detach_connector_from_object() clears with
+rcu_assign_pointer() when the last mark goes away, but the tests read
+them with plain loads. KCSAN reports (found by syzbot):
 
-On 12/2/2026 10:27 PM, Lee Jones wrote:
-> On Mon, 16 Nov 2026, Jishnu Prakash wrote:
-> 
->> PM8010 is the next generation PMIC following PM8008 and has similar
->> functionality, providing 7 LDOs that power camera sensors and associated
->> hardware, with some differences from PM8008 LDOs. The series also adds
->> support for skipping interrupt configurations which is needed to support
->> SoCs where the PMIC's interrupt pin is grounded, such as Glymur.
-> 
-> 4-7 do not apply to for-mfd-next.
-> 
-> Please rebase onto it directly or -next.
+  BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
 
-I have pushed the next patch series, now rebased to for-mfd-next:
-https://lore.kernel.org/all/20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com/.
+  write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
+   fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
+   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
+   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
+   ...
 
-Please note that patches 4-7 of the previous series are now
-5-8 in the latest series as I had to add one binding patch in the
-middle to address a suggestion from Mark. I have confirmed that
-patch 1 followed by patches 5-8 also apply cleanly on for-mfd-next,
-so you should be able to apply this combination. The only change
-I have made in these patches is to fix one merge conflict in
-"mfd: qcom-pm8008: Add PM8010 support".
+  read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
+   fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
+   __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
+   fsnotify_parent include/linux/fsnotify.h:96 [inline]
+   ...
 
-Thanks,
-Jishnu
+The race has no functional effect: the tests only compare the pointers
+with NULL to skip the SRCU section, and a stale value only means one
+event is or is not delivered to a mark that is being added or removed
+at that moment. The plain loads still let the compiler tear or reload
+them, and KCSAN reports them.
 
-> 
+Use rcu_access_pointer(), the accessor for testing an __rcu pointer
+without dereferencing it, for these tests. struct
+fsnotify_mark_connector is an incomplete type in most users of
+fs/mount.h, and rcu_access_pointer() expands to typeof(*p), which
+GCC 8 rejects for an incomplete type. So keep mnt_notify_add() as a
+thin inline wrapper there and move the test of the marks into
+__mnt_notify_add() in fs/namespace.c.
+
+Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
+Link: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+v2:
+- Move the test of the marks out of mnt_notify_add() in fs/mount.h into
+  __mnt_notify_add() in fs/namespace.c, as Jan suggested, so fs/mount.h
+  needs no fsnotify internals. v1 failed to build with GCC 8 in every
+  file that includes fs/mount.h without the definition of the connector
+  (reported by the kernel test robot:
+  https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/).
+- Replace Reported-by:/Closes: with Link:. The syzbot title also covers
+  the i_fsnotify_mask stores in fsnotify_detach_connector_from_object()
+  (see below), which this patch does not change, so it should not close
+  the syzbot bug.
+v1:https://lore.kernel.org/all/20261202181338.4162502-1-zhangjiayi1014@gmail.com/
+
+Build test of v2: x86_64 defconfig with AUTOFS_FS, FANOTIFY and
+AUDITSYSCALL, GCC 8.5.0, make W=1 fs/ kernel/auditsc.o: no errors and
+no warnings in the changed files. With v1 the same build fails in 19
+files (fs/autofs/*, fs/stat.c, fs/pidfs.c, ...) with the error the
+robot reported.
+
+The syzbot report is in syzbot's moderation queue and was not sent to
+the lists; the Link: shows it. kernel/auditsc.c has the same
+plain test of i_fsnotify_marks in two places; that change is sent to
+the audit maintainers separately and is unchanged (auditsc.c includes
+linux/fsnotify_backend.h).
+
+This conflicts with patch 5 of Amir's series "Partition the fanotify
+watchers by type" (v3), which moves the n_fsnotify_marks test out of
+fsnotify() into fsnotify_mnt(). If that series goes in first, I will
+rebase on top of it.
+
+syzbot has no reproducer. v1 was tested in QEMU (2 CPUs, the syzbot
+config, kernel 8d7fe9885c62) with a test program in which threads
+open() and close() one file while other threads add and remove an
+inotify watch on it, with KCSAN switched on at run time and a report
+filter for the functions on both sides. Without the patch all 5
+instances reported a race under this title within about 90 seconds,
+4 of them this pair (fsnotify.c:542 against mark.c:423). The same
+title also covers the i_fsnotify_mask stores in
+fsnotify_detach_connector_from_object(), which this patch does not
+change; with this patch alone the instances stopped at that pair
+after 98 to 159 seconds. The runtime test was not
+repeated for v2: the change is in mnt_notify_add(), which the test
+program does not call.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ fs/mount.h           |    9 +++------
+ fs/namespace.c       |   10 ++++++++++
+ fs/notify/fsnotify.c |   12 ++++++------
+ 3 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/fs/mount.h b/fs/mount.h
+index 4d23cad..5259a4b 100644
+--- a/fs/mount.h
++++ b/fs/mount.h
+@@ -238,17 +238,14 @@ static inline struct mnt_namespace *to_mnt_ns(struct ns_common *ns)
+ }
+ 
+ #ifdef CONFIG_FSNOTIFY
++void __mnt_notify_add(struct mount *m);
++
+ static inline void mnt_notify_add(struct mount *m)
+ {
+ 	/* queued already under this namespace_sem hold */
+ 	if (!list_empty(&m->to_notify))
+ 		return;
+-	/* Optimize the case where there are no watches */
+-	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
+-	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
+-		list_add_tail(&m->to_notify, &notify_list);
+-	else
+-		m->prev_ns = m->mnt_ns;
++	__mnt_notify_add(m);
+ }
+ #else
+ static inline void mnt_notify_add(struct mount *m)
+diff --git a/fs/namespace.c b/fs/namespace.c
+index aecd05a..f01d9d8 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -1716,6 +1716,16 @@ int may_umount(struct vfsmount *mnt)
+ EXPORT_SYMBOL(may_umount);
+ 
+ #ifdef CONFIG_FSNOTIFY
++void __mnt_notify_add(struct mount *m)
++{
++	/* Optimize the case where there are no watches */
++	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
++	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
++		list_add_tail(&m->to_notify, &notify_list);
++	else
++		m->prev_ns = m->mnt_ns;
++}
++
+ static void mnt_notify(struct mount *p)
+ {
+ 	if (!p->prev_ns && p->mnt_ns) {
+diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
+index 8657bb9..a496220 100644
+--- a/fs/notify/fsnotify.c
++++ b/fs/notify/fsnotify.c
+@@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
+ 	 * SRCU because we have no references to any objects and do not
+ 	 * need SRCU to keep them "alive".
+ 	 */
+-	if ((!sbinfo || !sbinfo->sb_marks) &&
+-	    (!mnt || !mnt->mnt_fsnotify_marks) &&
+-	    (!inode || !inode->i_fsnotify_marks) &&
+-	    (!inode2 || !inode2->i_fsnotify_marks) &&
+-	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
++	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
++	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
++	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
++	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
++	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
+ 		return 0;
+ 
+ 	if (sb)
+@@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
+ 	 * This is an optimization as well as making sure fsnotify_init() has
+ 	 * been called.
+ 	 */
+-	if (!ns->n_fsnotify_marks)
++	if (!rcu_access_pointer(ns->n_fsnotify_marks))
+ 		return;
+ 
+ 	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
+-- 
+2.53.0
 
