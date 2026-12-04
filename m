@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352806;
-	b=fN4Qz8O3DJe25BI5hEYZSupmhq25Dta6ZXQZW4v+WvRxDoFarFLNNYHHYKjctmR3KaOJ
-	 2sBaoR/JrdI05vbgNABNjm6XTa3/up3xkqyA5Dw/nGJEqAsfuvXcbDZ5W55asYBiXimVq
-	 eSTVU+ZbAjzTFerVgawe4OzeQUmMCuD4tscihPR/ECKXcbl2o+jqquT0GLDFsDX+pPylR
-	 fGOByde9Q/qinrleYghnPi5UlV+EDOjqI2u9BgrSkrZN++yDOGdhL5ubm70oi3oV0T1Dm
-	 cq5Pa2bQNRF4fpg+lLNtboBxJewSxrZSO52gUiVs+NPxkB7K2KTyXk4JUKeM5Y6W7bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352806;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wW3U/kpH0y+9MlgSOlvK1vE2P6HJpRpWkjDOXR/0uxQ=;
-	b=q/0071cHD/BnKr9Eolr2rCPH0JkIgdsq5NpMpo6ft4+xHvRq/WOE77DIOWUuTDJpbVjE
-	 0U9kSFe74RbR3Z3fLcRYlq/jy37Mq0kPqr7q9ubOQ9Z9pw6xwGPlfA2uMMaytzobw0XJP
-	 05p1WHBkcRbYp4bwbaRDSKUz75LAtL1S+RYkykNkZVQdFu5G6pLd+yBPZYMegrOC675Gr
-	 9K57j7Paop8Mhr2a2oFg87TZGraSYqfpewJkXw8iNbf8aRFrzdqtPNMdUVRtn5qWAyEtB
-	 nHx+hiMtmVtrg+/CDK9Y2is6bH1XQer4lqM9XnM77oFriHKwQnY/yZV4baPvlVELx7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IPcl3hLg;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796352820;
+	b=xkBG92m8cBWFMNje94xg2UjrQ5QNKpXkFCdWoPW6QX4MysvUgRjRyUwwsXl51MPdobWd
+	 SZBZYTzcxvGdlKT5+QsdCMKem2+OYmEIczLmB8vU3umRBr3GSTfXeRtysanHlo31Z61Q2
+	 pjEhsyD3HnveBA9Gk4hOiLGQDC5MwpUH8qhoxdEl0d5GqMNzFJTpNTljjdtNzl6y/I4ZF
+	 GFZQLhmmNh+HjrSy5VdeUtwHyFdOSbWcGkCEq26oPoB8i+4JMG2HK6yUbSg0qINSFU60b
+	 5cy/Gq7Zzm4RCR8UBEzWjl/OR40O7UxsjuzozRULGpdufXvMHiGIAqZQE1RsMLqxxhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352820;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q+o5ENe5rGRd1yCRD4xdIcQnU+wZgobaFTkkP+IsfGg=;
+	b=uk38sp9H11wSmZJutZPtcVzE/Ea7esevjeWB39h8B/1woAS9kzn3/2nj51FKSQmCRMfl
+	 LbUbCITObsv6xsatIJHCS/2U2UY3SzHvEcnqxaiQH2W29EsGgDDNoiH85ELe5p8B+ZimU
+	 jwGknawaaM1IjbPu2qldzuzL1Dp8/qFX3UFkLEWwebtp9D2netquvCCP9XkUBfinTwsZe
+	 VqneKzR5uKjSdEVA6qDna1AC3jQ4yvwy6IbrL8CTYQxuz3/NdCi/JBHE/CN/jmRRKAmtY
+	 y8CW3ieQ0Q2QlBKJeS03CI6w/5itNR5Rom/jfYYioKWOG2lUJmeS42z4uH9qIUSXFqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd+IB1di;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3B3606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:53:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd+IB1di
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796352819;
+	b=OrzM/O66VGextSk41JBjd9RpxNBlrEmlbLlXT7vddzl+GtAhNXGLwcR3zaGB4k5x8SE7
+	 ezBPI/RD9j+tHPmZXiEkAZ/YCqtLk+w8nYt2cXbjYOHBciwZOde7mjKv8oiv2oXhe7yiC
+	 57xmI/BB7s/lY8XYj9WdqVTxSGAYh7SfrAbltH/AvfaBKxm4d48mDEgv1w4Kj3gWzxVpj
+	 KsY0/i+lZf1AEaQBuEA0pHkWadfVgidqfsilqIZw3XYUn0VpqmkWppSkSUZvnN0sWlzU6
+	 vjDhyiaFSSCMZm0yAmZQYLdzSevXoqtkUWOJHRwG60aIwWijgTeHzGGT0Si8JOVbGOw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796352819;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q+o5ENe5rGRd1yCRD4xdIcQnU+wZgobaFTkkP+IsfGg=;
+	b=YW+ptmik1IBKu3WgchkTn3Le2AV8ncs+qGWH0IzF+MDtLIIWMIlVytnslzgfOqeae+CX
+	 G2c+/FGP220wLHnLrutsrAY/HjgKmYpO3qBWEtZhbn9fP+qfmCjIJ6KaKlUfJgs1D6dWS
+	 7zOChaCDVPKxmS8GhZsg9HHR+SmMJvYRLtAuY89DaYNmp8L81gZG/3Y4cfaoFzGZ1Z8Fr
+	 tbR7tAkEKkcNIxVGi9yPUMZ2UTMTsoF4ag4pY8GBiq6PSC5/6yDkN78kIsodGMhNRa4PL
+	 Es/YgN7dZnfkQNqfUp93BDWd/6K4DbgX9ojFrkgoM7WzLefyUU6A6wkVoe06C4x0t9A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1C9606A322;
-	Fri,  4 Dec 2026 02:53:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IPcl3hLg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=wW3U/kpH0y+9MlgSOlvK1vE2P6HJpRpWkjDOXR/0uxQ=; b=IPcl3hLgo5Tojp3yJ/NGU4YNNv
-	pwXAjDLeoq/CV15idnGD6H5yVd6FNIhZNLLhcaC775XJJqVKf/cM0faNxpYnTsY7C36nn2xTxEqG5
-	5SRQnbroWujvDiYHzVn+PfYk22TD0lmmscOAkKTY8q4zLQXqHEXDW0PtqLQy86Drsp696Ywuwm2Yj
-	4dtrFixE/hu9F1aGwm4ysEyOx+KnnJ2wVw8vZhtTSyb1wa3cB6JPYncFo1vHWro5vKMv2kVMrH4d2
-	Fm8cHPzb56xWFhPjtpVaGqbFb8JCIGinAAqCiLKAVKChRJq3+oyvJ2yE9S6kEhZCmtzBmlJexwfS1
-	NApLyA+A==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJQ6-0000000GSkP-2RIm;
-	Fri, 04 Dec 2026 02:53:12 +0000
-Date: Thu, 3 Dec 2026 21:53:07 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Coly Li <colyli@fygo.io>, 
-	Kent Overstreet <kent.overstreet@linux.dev>, linux-bcache@vger.kernel.org
-Subject: Re: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing
- sequential_io
-Message-ID: <ktchozzy4adew3ru6yget52esvnq5itdajpeovikqmfhhxwvu4@hakpkzmvfm4w>
-References: <179635128328.74470.8992894868872270442@163.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 150141F000CE;
+	Fri,  4 Dec 2026 02:53:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796352819;
+	bh=q+o5ENe5rGRd1yCRD4xdIcQnU+wZgobaFTkkP+IsfGg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Dd+IB1diNBd+ZrqHejXh0g9pvfBNR8R80tvkLb5HgIg82HNAYXBnl9nRHFdVtpE00
+	 KFcBpZ0I8iSVWZOtAzeLbyrMDccUB1Tsc05DZ1zwmbVXhLIRQoKdwfvxzLFiY3wrcI
+	 /gfe/WJNipN5f4d40o5+3mwkEXJjsHLXipGrfz03xdGvESAfqF4UWJQtSiHadB2zxc
+	 vh5OXDZmrv6JExrUiF5wlKkld/2FJ2ThMD8W5mstWZuGuk9FotmyG65akJA2MhIubj
+	 tShBziYflELECwcEAR3HBcsyVoMi0to333QCufollCQk6mAZoeoxJo8rSH1Gy+DU0j
+	 SdXlCE3b7F3Sg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 675F0422C0;
+	Fri,  4 Dec 2026 02:53:38 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 20:53:38 -0600
+Subject: [PATCH] ipmi:msghandler: Put the interface on the BMC changed
+ retry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,49 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-kbug-l1316-v1-1-233b33545491@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADErEmsC/yXMQQ5AMBBA0as0s9akrShxFbGgHQxS0iIScXfF8
+ i3+vyCgJwxQsgs8HhRocREyYWCGxvXIyUaDEkpLJVI+tXvPZ5lKzXVnTKZtnqkihxisHjs6v1l
+ V/w57O6LZ3gPc9wPLvNFtbgAAAA==
+X-Change-ID: 20261203-kbug-l1316-6fcc56d75287
+To: Corey Minyard <corey@minyard.net>
+Cc: openipmi-developer@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796352818; l=2284;
+ i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
+ bh=sYDNo6HLMDgah4ncD9JmO4eOZ+JR96YwD1jraV8Bv3I=;
+ b=aM/UQRLIVS5B5ESpIwng+/wkzGoGLIracgIdxwSHpK2GsJEtYhWka010JSSS6IYgIIL4/S5qC
+ 9be6SyqfBggDj4xoSLOMWr2ZT5Ps8UGj9ywFJBON1WpNqCxoKAx/U0i
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
+ auth_id=1662
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 26/12/04 10:28AM, Pengpeng Hou wrote:
-> When bcache is modular, fork copies the parent's sequential I/O counters
-> but skips the code that resets them for the child. On a miss in the
-> recent-I/O table, bcache folds the inherited count into the average
-> before updating the current count. The average is used to decide whether
-> to bypass the cache.
-> 
-> Reset both counters for modular bcache as well as for built-in bcache.
-> Leave the bypass algorithm unchanged.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: cafe56359144 ("bcache: A block layer cache")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+When __bmc_get_device_id() is called without an interface, it takes a
+reference on the first interface of the BMC. If the BMC's device id or
+GUID has changed, it re-registers the BMC and jumps back to
+retry_bmc_lock without dropping that reference, so the interface is
+never freed. Drop the reference before retrying, as the other retry in
+this function does.
 
-> ---
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
-> runtime or hardware test was performed.
-> 
->  kernel/fork.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
->  	p->blocked_on = NULL; /* not blocked yet */
->  	p->blocked_donor = NULL; /* nobody is boosting p yet */
->  
-> -#ifdef CONFIG_BCACHE
-> +#if IS_ENABLED(CONFIG_BCACHE)
->  	p->sequential_io	= 0;
->  	p->sequential_io_avg	= 0;
->  #endif
-> 
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> 
+Found by a static analysis tool.
+
+Fixes: b2cfd8ab4add ("ipmi: Rework device id and guid handling to catch changing BMCs")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+Runtime test: QEMU, x86_64 defconfig + IPMI_HANDLER + IPMI_SI +
+KPROBE_EVENTS, on next-20261202 (its ipmi_msghandler.c is the same as
+the one in ipmi for-next). A scripted BMC behind ipmi-bmc-extern changes
+its product id while the guest runs. A read of ipmi_bmc.0/product_id by
+uid 1000 then takes this retry. The interface is then removed through
+the ipmi_si hotmod parameter, with kprobes on ipmi_unregister_smi() and
+intf_free().
+Before the patch: the refcount is 2 when entering ipmi_unregister_smi()
+and intf_free() is never called.
+After the patch: the refcount is 1 and intf_free() is called.
+Same result with two KCS interfaces on one BMC. With an unchanged BMC,
+both kernels free the interface.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/char/ipmi/ipmi_msghandler.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/char/ipmi/ipmi_msghandler.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
+index 52e95e1949b9..f80d16dce449 100644
+--- a/drivers/char/ipmi/ipmi_msghandler.c
++++ b/drivers/char/ipmi/ipmi_msghandler.c
+@@ -2770,6 +2770,7 @@ static int __bmc_get_device_id(struct ipmi_smi *intf, struct bmc_device *bmc,
+ 			 * the next interface for the BMC.
+ 			 */
+ 			mutex_unlock(&intf->bmc_reg_mutex);
++			kref_put(&intf->refcount, intf_free);
+ 			mutex_lock(&bmc->dyn_mutex);
+ 			goto retry_bmc_lock;
+ 		}
+
+---
+base-commit: 551bbbed906516e04956e4de0896fb8c1317ea86
+change-id: 20261203-kbug-l1316-6fcc56d75287
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
+
