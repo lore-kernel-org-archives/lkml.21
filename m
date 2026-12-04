@@ -1,71 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394566;
-	b=VM/QVdxL8gi/WwS/LjuDeWaOCmhgSFBwtrPGX4IJXNlemj7WcISl3IC5YU8aNx8F7xTs
-	 QBIwhIl3gUZkBU8wxlHpP2Zvq5ir995p8NobzKgO8keayNGkJjuhBReM8A7sGjuRAXcij
-	 yJhWWNdxpxpLwwkZKr5rAgY3JVQfX8o93g574niTfM8de++C5Bcmna5F9Kv5lk9K0qtxN
-	 a1wOClX6CLjyAN+yD3SQfwWeMuMq7yb9Q6Af6F64LoGXgapMMzohKRl42HLkZh15HyDAM
-	 IfAfwaaUa4BjUKsEEKEJpPPWfl7xfThtRfwQx6hwkeEv0s0llRxyHp40sqwtnK/8rrQ==
+	t=1796394597;
+	b=OZa9yqwsgfuxc+Wz4GwwMui8XPx7xyYMS692Z1/rUo/bzmVkD+moUsXVkEgZfffMqTLU
+	 3SNL8nOhKkEMnaBol1IN+8TUrlPesO7wxq4AyTKLtd93LbOyXGMK0hbKTQ20jh61nHlM3
+	 bJVIV01x1125jmY9PbFdpGs5CKGFKqEE0yT/Ty1PjOji+i+bTmfXtooM0Pc0mtnUNKYRq
+	 vaevBt8nPD0nfmVl330+a3zXUCb9QfDpNDLIXVrgqRhF67Xm6ReYevVdH5uiZ0HVSSp1J
+	 lDUmSe09c4xiWq1hgJ5Cefh7aObg8ds6/deQETOG/X0m8wLPR9KVf2VuGqs9XYhyqUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394566;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D7tFbRoeJh16JTeIBNwGdxtsF1wKNazlbhuIM2W6lrM=;
-	b=rjd2YDN5e9SseTrEf1flKJ6P1vkNUXGi6emFhjrmtweuz6tgZBK+3I2LNLVRwIxPbjw1
-	 AHLlQNYv3vOGEvW6prXTVY4lVwtOUhhdrgoI2Ttxx7SMDzc131DPc0hC0FWZ2nKn0AGYk
-	 zApm8mGWGi6auyu6SsTDv6UlrY4fPAPDgsL1ZR+Qh+kN2j8W35ise++hxH9mDaegp+AOE
-	 KgikDeBAt7xjOudPCmNda2I+V1JBz7ZoqOr+BesYvTkZwJqd9vQlRd5YI5AUhD/Lb5BgD
-	 Gy1JzgdNTeJabqV8WCc4nRRm5/kvRg1TrJ38m2/me27G7wqzSJJkI7wNPIgyrtqZv6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type;
+	bh=a6uli0YivvWkv4wTj0Z9KYHPTOiaigwYHdxEsATEX9U=;
+	b=PKWsEJFEwxICrRTaGJhNNtkh7hKIQ1UxvH4Q82TwA2PsXLZa1iiSj+2azo7HZZpsO7p1
+	 9aV9YQNbmbjU3m6b0/an9KgZckLPtODW3tztQkYlMrItWv0LumkDoVecr17FHRIXvMBm/
+	 OSSKdi8q6ghJsqrb+eUueJYlD+vpkOa0gbjuSxSqlgyHQlPjb5/4+4ufCBm76XZOSJ9F8
+	 zf+E3MmskDKXhYcZnjtwQlVAan+NgcPKif/g+CNR3Gvj0vfeuM+KXvJXLy4MlVIv4Nu/3
+	 O7GUgD+R2Rm19uYBrorTuH7HacUuUAdXD2Wpt8bPAOrbz1o7dqZcetAi+6VyH+F8VQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JukUwZ5e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l828DDpx;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A72E606A322;
-	Fri,  4 Dec 2026 14:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED22606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EED22606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JukUwZ5e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E7C1F00897;
-	Fri,  4 Dec 2026 14:29:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394566;
-	bh=D7tFbRoeJh16JTeIBNwGdxtsF1wKNazlbhuIM2W6lrM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JukUwZ5eBIUN+IfIDHJnN1vTNIpDmAoK9YdwTtcXSVvIszXfO1qm+CU2yKaxCufZg
-	 9Llub8lZOxSOUNY9/NOzLD9/4pfvP/z5cZxgYjI0Hj9sdlVZ407FFPgcfzpVhLFAIl
-	 LurfiAYhRKajVa19ey6iYt2ffE0kbjLH+gJ5KZOzbL1YzqOdJ7Wk0V5cU7aA4Urmcd
-	 lcqNC5FG4Vs00b0UcVI0VyZUh+3Kbaujw6AsdHkPRe7j1XwMyCEqnTcHDh0FIySKtJ
-	 a+Y4XjWyl6hVHo55Milqw/lizsH+hjcgq0VBqgGkNgL5miXAz++FIk9H66JwnjkBzE
-	 NjDpbLovTnaIw==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Richard GENOUD <richard.genoud@posteo.net>
-Subject: [PATCH v4 13/13] arm64: dts: synaptics: add SL2610 family RDK boards
-Date: Fri,  4 Dec 2026 22:07:26 +0800
-Message-ID: <20261204140732.31223-14-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l828DDpx
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so9728795e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:29:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796394595; x=1796999395; darn=vger.kernel.org;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=a6uli0YivvWkv4wTj0Z9KYHPTOiaigwYHdxEsATEX9U=;
+        b=l828DDpxuSE/AR/Nb5BYO+4d5HRBredJ2we7xaHrA83ev37SgSpQZGaqe1Xc9Oy8th
+         LCU2bXo58JdCTwYn/ZFJpkTMHKdlmlnTLqxkHireKm9lqJ4d94OXXhdGPHAQhhP+HTpX
+         iCZQg1rGlFBzIL6wObGij/DDf0rR7+KMVVWqQdbFFo423chCHviBJq2uJ9zpTIY72t8M
+         I9+aDbIt1meXLbH2doJU4rpQUHXax62SwgNLuw1SaszL6VRZ425806zLetXBWRIQRegz
+         egFuuV2DZwG5eH57TwN8xPlWpA/xr+W+FIlP/VfyGqcWuBOj+g8Z1W6uczsnglvPCMI5
+         PLew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394595; x=1796999395;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a6uli0YivvWkv4wTj0Z9KYHPTOiaigwYHdxEsATEX9U=;
+        b=vWqoU30YDQsCPgjp1UpMe8nJE3dHlf+AcBwwzXwpmslj8uonQ4nGAU6bt8wtpWwZ6g
+         m1d4Wzn1K2RCUK0OZ+3pNtfyFZ3O4FZGn+sMfzXkc1i/bHPeYkaYrH5vRZj/PgyBkneQ
+         nv0TtkpUNE4SlrMeq2mQMF/UoOkVE23+ZaR1gaItcvOyIiYHXBXPf0J58XVXq1Vmjn27
+         u8cq44EU27tyHGMaqpAtBwdWVP+X5w/5OentLQju86rTbJSqD8B1jwnJfbUTRTTcPMgO
+         Sxrngpxv4X4csGODy8+6Bu87TDBY1g0uadLWahghUUMx7CudGVdUmebWg2YLgQO3jQ29
+         goFw==
+X-Forwarded-Encrypted: i=1; AL+hErHlhlRQrPOf9nWD7mzLH649HAeFCMyLr6eWzvZvvY4+Ve9epE5WIUD817oXQGLl/DR7k6x2u29mpdAKFa4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pfzDn2aiAk41SGmqu7L2Y0usWC+Gviz64BhoRkQqZMeeTqCUJ
+	eJrIqHAMJgMwXVyDMBFDoY9hlsfRn4DRJWvLHVWmKYD+laQFn/53S9wM
+X-Gm-Gg: AZFdTZduKuQo7HdLOcGpt60d8QAhgNyLTTiU3kdF3ERlca5wWNyhQIPuNyr1C5bQWOl
+	c+vJdusXBiLADRgF0EB2ulhYefpF7XvkP99ZFSVjEaQnSwfLUDT1loTR+jKnRFhTa6QXb/121H/
+	zDDNJXsUpr7myePtTgbcZkqZ0aV9XfrUFNz5PMxRLVaymtp1lJZskJ5IBj3GQj3gMeZgyqD9uPg
+	g2pmRE6NsxYsoew4AokiV0cswNAIIEYqlo1TxCVldB3Jt08fiMkHP0FVNA3DapWGuSXIrJaOd9C
+	DGKvg67Z3NREyGvK6L2tfI5M85SS8FrfRqBBxLWT2Gmns2GN0A0tB3iTKG0H5dBeuva/jy8Mb4t
+	RNExsGQnxiaqG3gA6+260fHFGtzThq0xm0OcSc25VA0mptjeIp/DvOLzwpM/ZdDbZMTU8yfDWt4
+	cuzBkBi1+GMfBUo7A3YM+gRwPTiVpftPOWf0EX5mr1cL54YZQbm/OPCAzzAJVm48KtnuIYdhxF+
+	0zWkQLM7bho63i52rW9PlRCWIF30HwMjBCV95KKhXXgXhr3wJzbVPwFuavB/VVhZWHot48x0nfx
+	jW4+uzhEyPp55FwAOFiXUXnEEz2NJFAKweV10zXkSkkPylaALeiZ5p2opPGfmT/enNzSpep65Bu
+	G78h2Z86W8yBOrKrtJlgp
+X-Received: by 2002:a05:600c:46d1:b0:4bb:69f2:87f7 with SMTP id 5b1f17b1804b1-4bbeb8b07ddmr39516755e9.18.1796394595258;
+        Fri, 04 Dec 2026 06:29:55 -0800 (PST)
+Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm159475325e9.5.2026.12.04.06.29.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:29:54 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <22852354-3a65-427a-a438-477a1b34d217@gmail.com>
+Date: Fri, 4 Dec 2026 14:16:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,309 +92,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
+To: pavee.zheng@gmail.com, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------Ua3ZWw13JMmcXFf2PPVuDoNz"
 
-Add device trees for the SL2611, SL2613, SL2615, SL2617 and SL2619
-reference development kits. Share their common console, memory, pin
-configuration and regulator descriptions and enable the populated
-peripherals.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------Ua3ZWw13JMmcXFf2PPVuDoNz
+Content-Type: multipart/mixed; boundary="------------vO7wU61wZV54Pvx1zKo5B09v";
+ protected-headers="v1"; hp="clear"
+Message-ID: <22852354-3a65-427a-a438-477a1b34d217@gmail.com>
+Date: Fri, 4 Dec 2026 14:16:46 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
+To: pavee.zheng@gmail.com, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+X-Mozilla-Draft-Info: internal/draft; vcard=0; receipt=0; DSN=0; uuencode=0;
+ attachmentreminder=0; deliveryformat=0
+X-Identity-Key: id1
+Fcc: imap://julianbraha%40gmail.com@imap.gmail.com/INBOX
+In-Reply-To: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- arch/arm64/boot/dts/synaptics/Makefile        |   5 +
- arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 ++
- .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 150 ++++++++++++++++++
- 7 files changed, 235 insertions(+)
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+--------------vO7wU61wZV54Pvx1zKo5B09v
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/arch/arm64/boot/dts/synaptics/Makefile b/arch/arm64/boot/dts/synaptics/Makefile
-index de71ddda6835..810d0d08c2de 100644
---- a/arch/arm64/boot/dts/synaptics/Makefile
-+++ b/arch/arm64/boot/dts/synaptics/Makefile
-@@ -2,3 +2,8 @@
- # Berlin SoC Family
- dtb-$(CONFIG_ARCH_BERLIN) += berlin4ct-dmp.dtb
- dtb-$(CONFIG_ARCH_BERLIN) += berlin4ct-stb.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2611-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2613-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2615-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2617-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2619-rdk.dtb
-diff --git a/arch/arm64/boot/dts/synaptics/sl2611-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
-new file mode 100644
-index 000000000000..585872307834
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2611.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2611 RDK";
-+	compatible = "syna,sl2611-rdk", "syna,sl2611";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2613-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
-new file mode 100644
-index 000000000000..de75c9fab6a2
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2613.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2613 RDK";
-+	compatible = "syna,sl2613-rdk", "syna,sl2613";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2615-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
-new file mode 100644
-index 000000000000..ae03638a3a53
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2615.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2615 RDK";
-+	compatible = "syna,sl2615-rdk", "syna,sl2615";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2617-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
-new file mode 100644
-index 000000000000..ba4ea21ac505
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2617.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2617 RDK";
-+	compatible = "syna,sl2617-rdk", "syna,sl2617";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2619-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
-new file mode 100644
-index 000000000000..58901ac2a050
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2619.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2619 RDK";
-+	compatible = "syna,sl2619-rdk", "syna,sl2619";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-new file mode 100644
-index 000000000000..bad11a9066cc
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-@@ -0,0 +1,150 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+
-+/ {
-+	aliases {
-+		i2c0 = &sm_i2c0;
-+		i2c1 = &sm_i2c1;
-+		i2c2 = &soc_i2c0;
-+		i2c3 = &soc_i2c1;
-+		serial0 = &sm_uart0;
-+		serial1 = &sm_uart1;
-+		serial2 = &sm_uart2;
-+		serial3 = &sm_uart3;
-+		serial4 = &soc_uart0;
-+		serial5 = &soc_uart1;
-+		serial6 = &soc_uart2;
-+		serial7 = &soc_uart3;
-+		spi1 = &sm_spi1;
-+		spi2 = &soc_spi0;
-+		spi3 = &soc_spi1;
-+		spi4 = &soc_spi2;
-+		spi5 = &soc_spi3;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	cpus {
-+		cpu@0 {
-+			cpu0-supply = <&vcore>;
-+		};
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x00000000 0x0 0x80000000>;
-+	};
-+};
-+
-+&osc {
-+	clock-frequency = <25000000>;
-+};
-+
-+&pinctrl {
-+	soc_i2c0_pmux: soc-i2c0-pmux {
-+		drive-strength = <7>;
-+		function = "tw2";
-+		groups = "GPIO23", "GPIO24";
-+	};
-+};
-+
-+&sm_i2c0 {
-+	clock-frequency = <100000>;
-+	i2c-scl-falling-time-ns = <510>;
-+	i2c-sda-falling-time-ns = <510>;
-+	pinctrl-0 = <&sm_i2c0_pmux>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	expander0: gpio@43 {
-+		compatible = "fcs,fxl6408";
-+		reg = <0x43>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+	};
-+
-+	expander1: gpio@44 {
-+		compatible = "fcs,fxl6408";
-+		reg = <0x44>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+	};
-+};
-+
-+&sm_i2c1 {
-+	clock-frequency = <100000>;
-+	i2c-scl-falling-time-ns = <510>;
-+	i2c-sda-falling-time-ns = <510>;
-+	pinctrl-0 = <&sm_i2c1_pmux>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	vcore: regulator@60 {
-+		compatible = "silergy,sy8827n";
-+		reg = <0x60>;
-+		enable-gpios = <&portc 5 GPIO_ACTIVE_LOW>;
-+		pinctrl-0 = <&vcore_gpio_pmux>;
-+		pinctrl-names = "default";
-+		regulator-active-discharge = <0>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-max-microvolt = <987500>;
-+		regulator-min-microvolt = <700000>;
-+		regulator-name = "vcore";
-+	};
-+};
-+
-+&sm_pinctrl {
-+	sm_i2c0_pmux: i2c0-pmux {
-+		drive-strength = <7>;
-+		function = "tw0";
-+		groups = "SM_GPIO12", "SM_GPIO13";
-+	};
-+
-+	sm_i2c1_pmux: i2c1-pmux {
-+		drive-strength = <7>;
-+		function = "tw1";
-+		groups = "SM_GPIO3", "SM_GPIO4";
-+	};
-+
-+	vcore_gpio_pmux: vcore-gpio-pmux {
-+		function = "gpio";
-+		groups = "SM_GPIO5";
-+	};
-+};
-+
-+&sm_uart0 {
-+	status = "okay";
-+};
-+
-+&sm_uart1 {
-+	status = "okay";
-+};
-+
-+&soc_i2c0 {
-+	clock-frequency = <100000>;
-+	i2c-scl-falling-time-ns = <205>;
-+	i2c-sda-falling-time-ns = <425>;
-+	i2c-sda-hold-time-ns = <449>;
-+	pinctrl-0 = <&soc_i2c0_pmux>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&soc_i2c1 {
-+	i2c-scl-falling-time-ns = <205>;
-+	i2c-sda-falling-time-ns = <425>;
-+	i2c-sda-hold-time-ns = <449>;
-+};
--- 
-2.55.0
+On 12/4/26 10:26, Pavee Zheng via B4 Relay wrote:
+> From: Pavee Zheng <pavee.zheng@gmail.com>
+>=20
+> Ruff's B006 (mutable-argument-default) lint flags using mutable data
+> structures such as {} as default argument values because Python
+> evaluates default arguments once at function definition time and shares=
 
+> the same object across all calls, so in-place mutations persist across
+> subsequent calls.
+>=20
+> Conf._run_conf() and Conf._allconfig() both declare extra_env=3D{} and
+> mutate extra_env in place:
+>=20
+> - Conf._allconfig() assigns extra_env['KCONFIG_ALLCONFIG'] when
+>   all_config is set. No existing test currently passes a non-None
+>   all_config to allyesconfig(), allmodconfig(), allnoconfig(), or
+>   alldefconfig(), so this does not trigger a failure today, but a
+>   future caller doing so would leave a stale KCONFIG_ALLCONFIG entry
+>   in the shared default dictionary for subsequent calls in the same
+>   pytest session.
+> - Conf._run_conf() assigns extra_env['srctree'], mutating both its
+>   default dictionary and caller-owned dictionaries passed via
+>   extra_env (such as warn_changed_input in
+>   scripts/kconfig/tests/warn_changed_input/__init__.py).
+>=20
+> As a defensive cleanup and readability improvement, default extra_env
+> to None in both methods. In _run_conf(), merge extra_env into the local=
+
+> env dictionary and set env['srctree'] there instead of mutating
+> extra_env. In _allconfig(), build a fresh local dictionary copy before
+> inserting KCONFIG_ALLCONFIG.
+>=20
+> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+Tested-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Julian Braha <julianbraha@gmail.com>
+
+--------------vO7wU61wZV54Pvx1zKo5B09v--
+
+--------------Ua3ZWw13JMmcXFf2PPVuDoNz
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxLLTgUDAAAAAAAKCRDElYPCBXNxIFK+
+AP43PrkspYnG2aweoDrJsCpLzVd1J0KgvIXnYUBIjkvssgD/f3Q359GweFYZvzuulSRkLQozS2li
+/+kp3qS4Rc1xCAk=
+=yfiW
+-----END PGP SIGNATURE-----
+
+--------------Ua3ZWw13JMmcXFf2PPVuDoNz--
