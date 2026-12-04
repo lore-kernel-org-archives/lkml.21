@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395990;
-	b=RLnCnRdRi5A/nu/0+KH61eXs7s4gSCXMsCOSG0A2EZYU65OW9Sy1Zb+iHGGO9PvTn1XT
-	 jtfOsgHstVaplT9tCcddqAB9Xp+zgIPEYJfHy0ALAL54QxP1TB4w5dHWz8qZodbIUc4dZ
-	 GnZVbKwoAlnUpToHbKB0ChcGp2V5k2iqkP0Pv2nMimdiuOHW5Hsczb1MXe9RhyFQsKgx9
-	 WISBfzVnaPUNEy1mjapOJrlOVr46Fg8mpwEX8IyfupWLKRgxxDJpdMMeuzHualGJ355I9
-	 fjQDQonnAJt/XKPW6DqpaRaZ1L92yhF9xqQnfeabMy9OOJv1TyhNKstcObakKKgEkog==
+	t=1796396083;
+	b=n5mSQV2FI+YfJ5Lnc0USK2PJmEbZdqY2NE0h5Q/CUoaWRmacrOCaqVkJtw5aLd0tJr7U
+	 ZOhOElDa3hl5FMb8mWKhG0QyGMeltOgRNJsEHpp8lr6WCojhr86NH9tUrV0k8kahIj2wI
+	 lXgiojegvjYJIGYi10Y8eJSno+42im35QhYe7YCrpmAYgQYwj98qUkxFJGH8xy1OHkJsB
+	 D+R8mofKWc7wINpmKQ7TlQIbcaCmc21UZ9V7iMhGtC0TGvh9wEH8HfL4S1cfCye3Lolgy
+	 A8S7WfwL+Ixtgwdwbh6IONGdfYWUovzllRS1ibtITCU83eNkptiG17EbGUxrD0jBKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395990;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kH/dbWCrakeqVX06xJBhPg5IpeQUUYoGGzxay+EdEcM=;
-	b=VVovux0XC6brJi7XUCja2HnB/NOugp6xynjQjkAm0Xc/wsyEx7k0S92pJ2iYN4zJz7pr
-	 IzobwmCElahX1xTLtkhqePCZ50dvRypoxsnuDSdyDk27kaf6g+NJmjretRNLfH8qBph5G
-	 Yo007PUGIVHf/8Nzp7LhzfEa4x7Zu8SdGNQNYfqMFG6wN9Dbz5IWJTHgDz0h3HufKK8ZW
-	 NmE7uW5KjG+QQ8ByBWBudjdKJ0ywofZb09n459Z/Ca7KoJ+pMJcp5ILmuOTzTXXMnGCna
-	 k++sU5xKMV/5tFwfoT5L1DXMtRpB3szhWSO34q8oGDi6+lARZF3ay7Enw7flppimdWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396083;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Wp3nhi1/yrciMFxcGNg1N7RXXb+cyFkQsFooC45+PKE=;
+	b=VziSXbVtwNGQ/oyC8D6qFiMPZ6SBDGNLt4KohWDgE1At49UUSZxxP1TSwzGce6TMbqh2
+	 VMqPHQMqz++1F/psfVd7mv4H+6o9ZSZ23rRSgaHHX9Ua9NTKf0s2YbU2ZDDbjkTf6rcY+
+	 IU8Gz8pXGYl8CJ/cQ4YXhcZ3xv/wc6jM7Imy7ER+iR3uaw7HxJapGCkeR4EhcshFY9YQA
+	 8Cp/r/MnuC6riIgvoiJEAxjpJrsQPpq2XoHAH7pYf7CBdeu4bAgpwP1uKbs91lL5vineZ
+	 KA5eA0dSpROVj/UIHa+YMEC42HokqXpyYy0/dWFL5Wgu3blAIw39LCldB61I3ZgzAlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BeFn1AlQ;
-	arc=none smtp.remote-ip=95.215.58.114
-Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UO6Hlliu;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67DD606A338
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67DD606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A154606A32C;
+	Fri,  4 Dec 2026 14:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A154606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BeFn1AlQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MIG8YcjHCLQBuk6VgecKKkBaIQEm9/HcxTp6w6RNq5g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796395987; v=1; x=1797000787;
- b=BeFn1AlQHvqahOnkHccpLBjnLVvoSEqGjYMkNL5Mt+/pbDyCO7K3R5H/xvlR6D0JH2DOlNrH
- xePhJTGdCjjSnOH7gJcmZHomXf0L8cgLQBMHLTkxCObZUL4lJxJrha9wgxX3WFvW/Gh8hVlU7YP
- jBZ/SrHkJU4ki19PuEvUJFp4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 369927dc8ea3368c;
-	Fri, 04 Dec 2026 14:53:07 +0000
-X-Mizu-Trace-ID: 369927dc8ea3368c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
-Date: Fri, 4 Dec 2026 20:22:52 +0530
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UO6Hlliu
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYk8L1102875;
+	Fri, 4 Dec 2026 14:54:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Wp3nhi
+	1/yrciMFxcGNg1N7RXXb+cyFkQsFooC45+PKE=; b=UO6Hlliu21ibMSOjAYbQnF
+	Dsey+NUcyR2irG1CTb/E8PEQCtLDaCz+CI26jGRAw2gFhuHIt6SLoF4Bh6UAJky4
+	tw6Y2iWfK/7OLlI/o0LdnlCLthe7vLZED80C1p170Ql2mrh7Wg6sQh/limZR4Upl
+	XibNEZhAXzqFb8qWMrSP0WEuarTY/OUbYmmkmqSDCGQwfrOf/vLAv3UUmlyW06f/
+	R5VcjEXiu9v2KeGBzMwXzjpXGKFuXt3B9Vrfj+Lfzi57qjWny5m6o1xEfN4W7j9c
+	NvO/yPbzh3IOw62i7owRcughimzLvaXjcb4UJtaOptAwHoRiOyEWH6RyB135koTQ
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqght8jw-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:54:38 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYQqc2168987;
+	Fri, 4 Dec 2026 14:54:37 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1p0y5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:54:37 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4Esan127329034
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 14:54:37 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D9CF55803F;
+	Fri,  4 Dec 2026 14:54:36 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A51C858061;
+	Fri,  4 Dec 2026 14:54:35 +0000 (GMT)
+Received: from [9.61.248.30] (unknown [9.61.248.30])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 14:54:35 +0000 (GMT)
+Message-ID: <b4b317e3-6e77-4729-8c11-2882e9898afd@linux.ibm.com>
+Date: Fri, 4 Dec 2026 09:54:34 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,210 +86,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org,
- Linus Torvalds <torvalds@linux-foundation.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
- <axLL5X8wA-DULZgY@ashevche-desk.local>
+Subject: Re: [PATCH v13 0/5] vfio-pci/zdev: Improved zPCI Function Measurement
+ Support
+To: Alexander Gordeev <agordeev@linux.ibm.com>,
+        Alex Williamson <alex@shazbot.org>
+Cc: linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org,
+        kvm@vger.kernel.org, hca@linux.ibm.com, gor@linux.ibm.com,
+        borntraeger@linux.ibm.com, svens@linux.ibm.com, schnelle@linux.ibm.com,
+        mjrosato@linux.ibm.com, alifm@linux.ibm.com, farman@linux.ibm.com,
+        gbayer@linux.ibm.com, pasic@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com
+References: <20261111162758.9792-1-oelghoul@linux.ibm.com>
+ <05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
 Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
+From: Omar Elghoul <oelghoul@linux.ibm.com>
+In-Reply-To: <05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=eYyo7LEH c=1 sm=1 tr=0 ts=6b12d42e cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=cbKOdZmnChJNCRQJi7YA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX1nR5DkVpus1D
+ FV+L/WKN1mLHMYsGd8fuMuLetnPehZ/DQaSwkavbpb6bZZlXuriTomFDbPVdPnqnlCu9O9WxuQy
+ oHARhGEw/CjPRy7jDkfphLP8Jd0t50U=
+X-Proofpoint-ORIG-GUID: zuWg8CR6YC3aQ4rrMYr6AOO0a_UaXga-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX7kZeReDqTkb6
+ FEb8v9OpCM1LXTb16Lg94MC8HWP18z8bQRPwwHZPVJkwcon2DwP1OJu5YAxFpYbUcRmQdETHClU
+ HNcJuaddRr+EdNykdGepJgMh5blppNLyYCVBlUaoxBxw7Z28BVw1HvpGUTQ7ZSnLSGoP2nmJ5Hy
+ Dz/qNVly+HZoB0Kb0XNHwB19vNSTHg9czt2JTVOtXqCq9vXIv5FfdTK9uunKnGZHUeQ6Zv3LtNk
+ NZil1hT5aJXztvnkMOmyLvYqhaZLLBaWFN4dDhLrqia2aL9NjxvKY0joqy7ik8+SXOix7inVqV9
+ Iy7rn9l7yyKCuYPDIJCRqHfTRET6664pWQ54EVvipUqhDHbpGbLo5mQKOIUZOMlykNXdXDnIvao
+ nZ/jXbMYvQxbdg5p9MndCo7lHl+tmibGFvWhPKSuy7J/+n5o/7vZZvoA2TjwhHHxfZclMecfWvE
+ 0rX/zEy3GnBQHfkEfOg==
+X-Proofpoint-GUID: zuWg8CR6YC3aQ4rrMYr6AOO0a_UaXga-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040058
 
+Polite ping, seems like this fell off the radar :) Thanks!
 
-
-On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
->> Add a backend that talks to the SMC on Intel Macs over ACPI.
->> It supports the old I/O port interface, and also MMIO and
->> interrupt-driven completion, which applesmc doesn't have.
->> If an interrupt is missed it falls back to polling.
+On 11/19/26 11:29 AM, Alexander Gordeev wrote:
+> On Wed, Nov 11, 2026 at 11:27:53AM -0500, Omar Elghoul wrote:
+>> This patch series improves support for function measurement for zPCI
+>> passthrough devices on s390.
+> ...
+>> Motivation
+>> ==========
+>> The firmware on s390x machines allows for tracking a variety of statistics
+>> relating to zPCI devices in a function measurement block (FMB). However,
+>> the kernel currently lacks a structured mechanism of sharing this
+>> information with userspace, beyond /sys/kernel/debug/pci/ID/statistics.
+>> This can lead to shortcomings when running a guest on KVM with PCI
+>> passthrough devices, as QEMU is unable to provide an accurate FMB snapshot
+>> to the guest.
 >>
->> This is the base that lets the macsmc drivers replace
->> applesmc.
+>> Proposal
+>> ========
+>> We propose adding a new VFIO device feature to zPCI passthrough devices,
+>> allowing userspace programs to read the latest FMB snapshot as it is
+>> written by the firmware. We ensure that function measurement enablement is
+>> preserved across device resets on the host. Furthermore, we guard against
+>> host tampering with the FMB via sysfs when the zPCI device is in
+>> passthrough to protect the VM's state.
+>>
+>> I'd appreciate some feedback on these patches.
+>>
+>> Thanks in advance.
+>>
+>> Omar Elghoul (5):
+>>    s390/pci: Hold fmb_lock when enabling or disabling PCI devices
+>>    s390/pci: Improve function measurement state management
+>>    s390/pci: Improve FMB memory management
+>>    s390/pci: Fence FMB enable/disable via debugfs for passthrough devices
+>>    vfio-pci/zdev: Add VFIO FMB device features
+>>
+>>   arch/s390/include/asm/pci.h      |   8 +-
+>>   arch/s390/pci/pci.c              | 123 +++++++++++++++++++++++--------
+>>   arch/s390/pci/pci_debug.c        |  15 +++-
+>>   drivers/vfio/pci/vfio_pci_core.c |   4 +
+>>   drivers/vfio/pci/vfio_pci_priv.h |  18 +++++
+>>   drivers/vfio/pci/vfio_pci_zdev.c |  64 ++++++++++++++++
+>>   include/uapi/linux/vfio.h        |  30 ++++++++
+>>   7 files changed, 226 insertions(+), 36 deletions(-)
 > 
-> ...
+> Applied and put on a branch, as agreed:
 > 
->> +#include <linux/acpi.h>
->> +#include <linux/bits.h>
+> git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git zpci-meas-enh
 > 
->> +#include <linux/byteorder/generic.h>
-> 
-> Wrong, the asm/byteorder.h has to be used.
-> 
->> +#include <linux/cleanup.h>
->> +#include <linux/compiler.h>
->> +#include <linux/completion.h>
->> +#include <linux/device.h>
->> +#include <linux/devm-helpers.h>
->> +#include <linux/interrupt.h>
->> +#include <linux/io.h>
-> 
->> +#include <linux/ioport.h>
-> 
->> +#include <linux/iopoll.h>
-> 
-> With this, io.h is not required.
-> 
->> +#include <linux/kfifo.h>
->> +#include <linux/mfd/macsmc.h>
->> +#include <linux/module.h>
->> +#include <linux/mutex.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/pm.h>
->> +#include <linux/reboot.h>
->> +#include <linux/spinlock.h>
->> +#include <linux/time.h>
->> +#include <linux/types.h>
->> +#include <linux/unaligned.h>
->> +#include <linux/workqueue.h>
-> 
-> ...
-> 
->> +#define SMC_TIMEOUT_MS			1000
-> 
-> Why not (1 * MSEC_PER_SEC) here ?
-> 
-> ...
-> 
->> +struct apple_smc_acpi {
->> +	struct device *dev;
->> +
->> +	u8 __iomem *iomem_base;
->> +	u32 iomem_base_addr, iomem_base_size;
->> +	bool is_mmio;
->> +
->> +	u16 port_base;
->> +	bool has_port;
->> +
->> +	int irq;
-> 
->> +	bool has_interrupt;
-> 
-> Why? Isn't non-positive value means no interrupt?
-> 
->> +	bool interrupt_enabled;
-> 
-> Why? Isn't IRQ core provides something for this?
-> 
->> +	struct completion cmd_done;
->> +
->> +	struct blocking_notifier_head event_handlers;
->> +	struct work_struct shutdown_work;
->> +	struct work_struct notifier_work;
->> +
->> +	DECLARE_KFIFO(event_fifo, u8, 64);
->> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
->> +	spinlock_t event_lock;
->> +};
->> +
->> +
-> 
-> Why double blank line?
-> 
->> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
->> +{
->> +	u8 status;
->> +	int ret;
->> +
->> +	if (smc->interrupt_enabled) {
->> +		reinit_completion(&smc->cmd_done);
->> +		if (wait_for_completion_timeout(&smc->cmd_done,
->> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
->> +			return 0;
->> +
->> +		smc->interrupt_enabled = 0;
->> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
->> +	}
->> +
->> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
->> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
->> +				false, smc->port_base + SMC_IO_CMD_PORT);
->> +	if (ret)
->> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
->> +
->> +	return ret;
->> +}
-> 
-> ...
-> 
->> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
->> +{
->> +	int i;
->> +
->> +	for (i = 3; i >= 0; i--) {
->> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
->> +			return -EIO;
->> +	}
-> 
-> Missing blank line.
-> 
->> +	return 0;
-> 
-> This should use proper __be32 type instead.
-> 
->> +}
->> +
->> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
->> +{
->> +	int ret;
-> 
->> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
->> +	if (!ret)
-> 
-> Huh?! This is way non-standard. Don't do that.
-> This is a semantic mistake.
-> 
->> +		return ret;
->> +
->> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
->> +}
-> 
-> ...
-> 
->> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
->> +	{"APP0001", 0},
->> +	{}
->> +};
-> 
-> Where have you been last half a year?
+> Thanks!
 
-He is a new kernel dev. Not your fault for assuming he is a seasoned one. Can the maintainers be friendly and point out code errors rather than the RTFM thing for LKML as well? Or atleast point out some examples rather than just ranting.
