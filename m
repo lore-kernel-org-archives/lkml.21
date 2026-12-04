@@ -1,86 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427964;
-	b=sB2btzsd3KmL0J7Os5ajoNz6SUEaw56qlFMpvHG/R55YDzllWXEUZtnK8P7yaLgUS5Rf
-	 DcF0FOqKPB2G5s9qOteg37zeNGBHgYyCCVEl3INP+7qhXQlzD1LXmdrfLRjjxaVqh8ICK
-	 y3ZiPoQcY2TR5ZjJUh+PkNPjK3K7qzzfPMua/NtzwxCt1/tUBRlp75uyBxOemqgOy/mwl
-	 ZMdFYHjKFRufR8Gc0KM9uaGyPC8uG9wBD5NioiHHLaaXmxMdzx8NeHIBQo+e67dkGiJJ+
-	 XLc0Tr/7x9TC9dfE4J+mRK3VhGZUcPiTezcP6enBWkORquvJBicy0kG6hc5vM4AgRmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427964;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sz5MT2s4f/XSBbsNMNtIGttAo42uhK7QLZW/2dTUthc=;
-	b=SFpB7c4YTffu5v0/LjBVWKPWwJtrp8U91McRkUZ2k5HABYxz5TTGoJtoXU2elKF6XWqp
-	 /wYGBb6RPFruhay0MtRUfmnSjaqFitmJezLQz1NfygzRta4r1kM/u+mT6wRS9FxWRX0sK
-	 PBHxnJiWmgP4UgpWlRWIOptHkyCywHJuyO6dq6Hh5ggcz4IUiF5EvgbCptlqtNGatDjDH
-	 sQesMvGdoexA5lOnXkhmyp7dcVVZBxAv3n+CoziQLOBc0aXbiSCjfVjhtARpNz760oUYt
-	 jMvHybPAKsif/FT6N8QyaHnCO13Z3jw+/GwdRW984jvGNbklUs3wGNBtqmLnVJN5Y7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=FcqCo7yB;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796427985;
+	b=xVjFwc5nUksl3nq5Va+aT1ZHDieGnZfOFsKLrsbEVPsGB8ky8jhBaWRDinxnuLYm10rB
+	 ezUdcI3EpLCsaySAl5cvVz4qBaukz1nNLoUP2PwN+KVZ/J4DaK04bqYu+2YSqLYjijycP
+	 S/Srv//eK4wr8ZcU/p0Q1XFu9iMoIsuGV00CLuLdVQ61vkrwRN2lQM/yqsRf6AMkotQKA
+	 6pAsohVEo5FSmG6Z5uc+GOjprsvf+IJTdwNFdzTH2iDprznLlczKx75nr/ycnhKFpcw3G
+	 G8BsErnD5/u/hTDzGA6cdiNTwSXn3ZBApcQqc3ikGkpeATFjSzEe3atWD+iVp3kiH8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427985;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ogc5Bg0m1ufCUih1MMtp47IeoXauDFM6ONmriFRtn6M=;
+	b=Dt6cpTPtXoyCtVJa52duatHoHW16jn5QxAtwjW0c0u6E5bOZZQDFjl6f811FuegWEHhD
+	 NicZkB7bomM5VX0Npx/wGRV8fXfI3Ijl7FzVI0lhKt+wfy2RdzcOwycheudbJr2BESb/c
+	 m0zYn8zSJ7wgwLlbLbT/EF7UqPoNpn6tgl/EmJnHgMC6WEWoyfGDwcKejrUFQwnN1n+aK
+	 TAVC9DWWOoBqb0VvEdH/7wMT/TknDAFiVEY4MZnMU8x3rZUfr/2zGWppjHciBEl2k+pjC
+	 TsxQJfgFL1cGAT4I3elQgUbybnsOWZTDNiFSiWMF79S1dZGN393Gm8eeEz079jwVTTw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=UG6wIbkS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.5
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010005.outbound.protection.outlook.com [52.101.193.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96340606A33D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96340606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAAE606A322;
+	Fri,  4 Dec 2026 23:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAAE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=FcqCo7yB
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-862aa241d77so632705a34.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:46:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796427962; x=1797032762; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sz5MT2s4f/XSBbsNMNtIGttAo42uhK7QLZW/2dTUthc=;
-        b=FcqCo7yBFha56sNHJXiBEs39sQYAj0HIEJ5WAJDE7AMJlNE//MwE5nSU+CBst/TNNr
-         YjyVk0tbwlcGh4wLv0QngbY+n33kaKodyZtKle8FHp302YnB0YOr6UrXts7ykieocsMf
-         5HwTnqZws783ti6W9evVTzjRdi8ZR+DKIxMPkPQ0vUT6MrnsnC7MbQAruI2jmwaVBf4I
-         /FKm4fMJ+AQN8kBzGPP+f+ofBD8/xa368ETc7oK52UPfKGdPZ8TdwqY3+XiCRNtkuHG3
-         bRYhTOFdQ5NBdpF3oqDCtvbEyNUiJYYLkA+DGvGTAxy5Wt238ZLNNS7GxBJ9v5CYL43G
-         RuEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796427962; x=1797032762;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sz5MT2s4f/XSBbsNMNtIGttAo42uhK7QLZW/2dTUthc=;
-        b=cXCYPgYBwGwqQUTcOCA6Ue+mAymVuN1yEBUnwqB146CNprHa1eweGq5XEwz9vKQeK5
-         Un/GaINffkCXmPFD6msWSbZEW0ZmtBR7aT0xq8oDp8WehkSTsKFjPYvEPIXSYldmr+hu
-         y4DQLh2mbjYCMnY19+heefRs5RFDZ95TdiGvJ2XWWGv2sImxMSRGhkqOh/wbkj+Zqi6Y
-         ld5UxuKCC1rv0fy5CFb+E9IjBYs/A8b8cn1f3yN5ijL30MuJyEKvEykxsLE3EBiReXAQ
-         ovZ6CtGCLL+3cYq3w1ZAlgA0uVOKKr6BVcOsWvXhcgBPy0E9M175X6Ne/WG7ckbxqk5w
-         Cy1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEJUSnDhNOB23obiqIIGAlrKQiVVEDUuB9wUJUw8JegjbgJ7QQt6g8i9uCe7AxwNKTWjLOeAuHeKNYIsvo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lcnZEK2aLlNhyA9S/6RvNJRqlNLYUX5nPb0wVoh4ptGcFy5O6
-	0S3Sf3+jvpX8Kjav6WD71esh833Cdb6uCtrtUkm6xlc0T0lUbm7JGguGF9VlIPGH4c4=
-X-Gm-Gg: AZFdTZdzkK90sjx13TpKtmmhmZQV9J8yFxOQUU4mhI24mojWb5Pf6w+yt0sqjttEr2j
-	69opCcHzXTJObTQAVfoOvg2mvErSCaKDdkUCxsFncWa227ZVFYHF4Q5/iw4s3++EC/deR7duVkd
-	gjbYtGOC1hOxDQMzaCCzSrrMohYY9raoV8zLfa9lhgldDwoDzpK+llIpZExYHUP+5uaXzdRXiwB
-	9uPcsb62nNJv20vq5paZvAkpfXqeSQI5PETfkT7SyUywocG6YKna7gZAlxcoZI0L505Mrp8BGjI
-	B99dmCohcKTxPhmVMKLrqvntwYOTd0ypdx+USiaKU8WAYzZa/xh7hC+0N0syA9nIepgMBUMGd7i
-	szbBUYD2TD9k/I1PaV8Ew0Lssz0bZNInBpLGWGvFtl+WuYKPnGbQcZCuhBBsYej0GgzlB5ewHvq
-	4IPozSYAZKK3R79URQbLtU9NX05PP//SPAy5976edVHQceyNTo31QJyYhb87kB1HDLgaJeduNUB
-	aHYTfMfnDT7LW8iTWCn5R+mkN1o7IMNG/zm75jfFA+o91ZTvrEc36yORR6rzYQAvjCklsothvcj
-	uFxfDbcCPcVAPAZAicRKY5OgjqbZ1YA=
-X-Received: by 2002:a05:6830:268b:b0:85c:4897:f2fa with SMTP id 46e09a7af769-863f8a18970mr4447027a34.28.1796427962362;
-        Fri, 04 Dec 2026 15:46:02 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm3672422a34.13.2026.12.04.15.46.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 15:46:01 -0800 (PST)
-Message-ID: <e6d494d7-e557-484e-8b0c-848539e28239@riscstar.com>
-Date: Fri, 4 Dec 2026 17:46:00 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=UG6wIbkS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kL+21H0xoDb3Prnu59bcraaFGQKpMuKXjd/zAjlp/aGAnVbW+l/K0Gqrev3QEYxb/edTgTIuT7s/f//X8DrLc8bp4JuQmqvP89POTi6CB57BgbPyznb7QExOmfRSWZPN3B0FCTy8HaBm8abSOFPjmSWSXJu7dFSBRkclhHEaSVNnaDiliqtEQVWfExtCps8Qc6+ybzqNNvDHDmuomQAE5sUJ8jgLDlFcf5GKMpDa2E+UESd8CZrztwZx+P2N/pR1+ARmNrSii9m1UQe8Sz3vS756Xrl1KysaL3P8V0dJDBtBGTIxNwRbWXNGjFGIPKUXAP9g9MtF0BtGG9FCgn8UYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ogc5Bg0m1ufCUih1MMtp47IeoXauDFM6ONmriFRtn6M=;
+ b=mFfhBfWEstDe0P2pyG1vZ52qi3MPCOp2fYy7ABl53FaIihZk3aW5W+8pn6S/rTWyWqQD7FdNQZ+1mP/m8yraL2adn+MO02dy+hA6IlEKd0wz5ntTFyhUokV2e5H4AcrI/HqqaeiRI5Lg3Co2GwEPhrgLFe64VpBHVor9uht+nc1PMSNYFxuMZXKzQ8RnfRZ+4gikT5+QPP6t0GL9qHcm5146H//cpeYvA2zZoB3ddRnMmyNOkEIzzSx8Qbuvf1envZl3jB3SIATpQLhDjvUlyy8SvcbRTHL/jwacT/SVKp2o6BuxB9sK1MlkBJhn5hww2UK6DwwrmBupNk++5BDSAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ogc5Bg0m1ufCUih1MMtp47IeoXauDFM6ONmriFRtn6M=;
+ b=UG6wIbkS63TJcSMf12Lsg3o4XXfQmqXxx6gA5qiJPDjZOCjKFAkWXxEXzg4RA1To9v5Kk991glqTP6q+sKDkOXA4yPYHqxZFUhEPyPvCwJk7g56273XLt9VRUUWtR0ntYjxh4rxzXrJA+AecR27hDQSchTWVsxKo++0rH6tfkVEhloBfuYCp2ZcWHtlPvkxRwLyEiyrg/xycOlJcdeWS83Exy1y0nXJ0+MqHOlWQNbFci1GsUCD8cJyx5yQnjetu2JEfv3rDYx8Evp0irBm0yXpKkDjcKqZEI4GUVLXRWAdlQ1Z3wvfVlaLC6fWbuc9WHB48zJwwn/Il0nEviO5uvA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by DS0PR08MB8633.namprd08.prod.outlook.com (2603:10b6:8:12a::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 23:46:21 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 23:46:21 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Camelia Groza <camelia.groza@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
+Date: Fri,  4 Dec 2026 18:46:17 -0500
+Message-ID: <20261204234617.3319645-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axMChNuwRg7sgtyd@skbuf>
+References: <axMChNuwRg7sgtyd@skbuf>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SN7PR04CA0092.namprd04.prod.outlook.com
+ (2603:10b6:806:122::7) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,297 +102,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] irqchip: introduce TC9564 SoC MSIGEN support
-From: Alex Elder <elder@riscstar.com>
-To: Thomas Gleixner <tglx@kernel.org>, radu@rendec.net, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- danielt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261012190245.3988619-1-elder@riscstar.com>
- <20261012190245.3988619-3-elder@riscstar.com> <871p8vvx8x.ffs@fw13>
- <6c3c21e0-e499-4b6b-83b9-b4f63e6c9b7e@riscstar.com>
-Content-Language: en-US
-In-Reply-To: <6c3c21e0-e499-4b6b-83b9-b4f63e6c9b7e@riscstar.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|DS0PR08MB8633:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe5adf3c-5037-4de5-9965-08df5260cc73
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|6133799003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	KieiWeAE6hWUEa5aerfSLTaOSoiD5/GMqp0364ahm89SLfLayJY3w4wouqzpIt+zqO/AxXNwcJxvWUVgs1wgv1hQ7j9N6iR8qu95/ZzVMFIbIlsf9Kimx+Oq8BqYCq+6hhdfdbi6+K46rUUZUwLr7l0qjy7pwlU4e7zjJQz0krwmat4SFhEQTPmx+xqFRe+lAUmqdaYRDI/mUqFemepTjEokx04D2QwMp/tjK+z3Q5rPVmv6wtvm7XChlF+gHPZvgKLU/6h1eWGa8L/Xn/j7fYa4+uWUIF6i6a8DvtB3fG9CEHtPO3HqwnePHTCOlpF4o7WZ1jpa0Qikow5c8Q2HOvANkcoM8anN7GFBtfTefqR5Jzp3x+JzerjnOvFEoLJJJ6X2QV+E7KdMED+gVLSDHyWGjpazftwxWbmw5UX4cAuOz+BpVDH2diYBBW4vtE+2hL+ab8vFpu19Vk/A27FNSca2pUaqKsRHHL2x3vmTirn+r+sEG30BM6U0gR82v3mLdXuTVbkV9zO5kgmuyQBceqiD8vJQ7rh+gmxkDtpZyHflLmJt2x8av2EuNvQ1QDbiZSvY9NZbQ7443wnvr1MtMdkyxK6fdsxIG44j9ZnJajs3nkoc4lKKe2e649PchzM3bGacSe1WfiKFlhxJaTbWbXFG17qqc5wM/zH/eNfO008=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+tnsOUe4DtEhV/SddeJ0cNR1QoUKzbmm6/dXMnX+34V0bMqeoG8U/hokrG6m?=
+ =?us-ascii?Q?ZdEQ929MSgWrSG09na7RYzGVJ7og4NtPrKdpEnk9bkJXDtOzMoQ5RznPw1Dk?=
+ =?us-ascii?Q?xcKmkF6k5zgGIyst1mA9bOlEpBw5Hdrh8vHZMYvGSXek7Mt0uGAh4Mqq9pXP?=
+ =?us-ascii?Q?cfyuGvWMkVCqpkgvTi80OaHB/jTTwdff2WBOC5NI7dCAUHCLObgxiMDrigjU?=
+ =?us-ascii?Q?x5ATb9gZjpgD+6Qh5w5oTueFOzXCahJNvBrCnsKOtgGlXI25gxRyJu0BScFf?=
+ =?us-ascii?Q?FaGvlSvRiAej9ZUXwWF1xUMHrNJ7CG85N8GlvL4sWQSxQS6oJM7fctOVog05?=
+ =?us-ascii?Q?nEwn1+PPupM348nbCp+UylBk74cNlND6HhutQ1xWsLoChzBZtN7PQ2Bma65o?=
+ =?us-ascii?Q?jA/eS/f3uI2KP//+j4HYWsJ004wrHYh7GEkgGs5abKsC6MPpoOc/XP4kA1Ni?=
+ =?us-ascii?Q?/hC6jwgVKLhrk/9iLexoGpzOmyf4xaSd91RYA/UtyY7FBKWTt8tGVnjWhtf+?=
+ =?us-ascii?Q?fyoEzAQ+wvWZeU74/eqKZaqRLrMHfO231DmRPkmZbIeGltMbi5U+dF2kHzv+?=
+ =?us-ascii?Q?VdCh9Hz32LENNZDwtaoDgejD1FwF3AkzNNajBGFv3ODvMU2XlSfEVAutM0mZ?=
+ =?us-ascii?Q?RzVX+1MMQe0NICyDOoianiqCOOrPxkE4czgT+zz54dmmCuasquiA8YJ4aXo0?=
+ =?us-ascii?Q?0E5ACrkqm2ehjBSN6u4rKPxm5mX1X25JF8xNNZ6mZWd7XQJ/gh7Tqm8zJTX5?=
+ =?us-ascii?Q?i+aZAbWAYca4Eaw0vKDhZ6fko7uR/sXvThjxXcfNsA4wjrEmmDGKoDq6vG5M?=
+ =?us-ascii?Q?SYKF5ukGzFINZtpLBDWzhDEfTOEGtZyq6UU/QtyD3jTFUrvG99Lf9gj9Y9ki?=
+ =?us-ascii?Q?UCQBo1UxvFebWgCzaCeJALK2GSl+E/rg07WDhtp8XA2q5aeQnhmr9+ayPKtY?=
+ =?us-ascii?Q?rV5iFmROAhtpsY48FOeZnC11NJSj7/42hVtRxajOvqj2awaMU/ET1+tSgwM4?=
+ =?us-ascii?Q?Pe4b3VybmmvZeh9IvdJClKkoWuH1lJAwQD5Vhelzb0rC+IfDP4owUeTddRk9?=
+ =?us-ascii?Q?SS3J2ZERyvuKIxHCTi5RvRoOA6VkPy2u8iO4ZHxSTAZMVsrOgYSe3tNnaawc?=
+ =?us-ascii?Q?2o5zedGTnGwdzSB96eH8JQ6qbmn+X7NqWgIXGfMbw1m8LNi9S4NobxU5j1bE?=
+ =?us-ascii?Q?z4IynlEawifxUnNzFRZWASXHcZjrG8XLMa+RHRW17xBebL3n16VZ9Z3Ej5GD?=
+ =?us-ascii?Q?Ui0ofgsyVxhfRyTiUaf8LVaVkChZQPZNgK+oJ/L4jiqfc9N6dFOc8V8xOxYg?=
+ =?us-ascii?Q?KBtRQhtSd6ULeMYhtLTCO5gHqMrac0iQl9ZLS4OrPWuG4oAnL//7sbXTSnAp?=
+ =?us-ascii?Q?k487LFXY/8RtdaaqVsHfZ771SKs3yB/5f7T8Rv27yuTR2xJ0IpNx1N7BIL8U?=
+ =?us-ascii?Q?Gu7wWZPQpitm8+NsfJBpf77RcyNm0v9HcDOxKdVcK4Apruy+MORNM7L72xky?=
+ =?us-ascii?Q?bSu2MP3AZAQVR51nduoPQLJkluL8HjNnzfiysKnQZ4hkZc6WWqF7yoqu+PO5?=
+ =?us-ascii?Q?V6Y7ZZ7JDpw+/K38qEYVf75R9zOyWpyEG9Pfteg2BJwecBh22pkU3z2mGjyI?=
+ =?us-ascii?Q?U+fqYrtaC0+moLL83OiPwlE0GcT6QCfVDn7BjFk3IqO4+cgTAwbZt/i1Q6/8?=
+ =?us-ascii?Q?DbaWCsNTQNFWyDuc42pkARmxt2W6C6qQJdn36wEYErsfI7+YMMH+yTWuJTTa?=
+ =?us-ascii?Q?R4dvEunaN+QDbkWaJQO2GqHBBGlLieE=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe5adf3c-5037-4de5-9965-08df5260cc73
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:46:21.3263
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: REgG0GTXrQmHlkwijsVNw5fI1iLMCZJhBdcTHfJSBVxleKggg9IccBwAcQzQRdN1ahH9aUQ16kHaF9utJimbeePbXkdTsE5S12QtyqwwjvI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR08MB8633
 
-On 11/9/26 4:37 PM, Alex Elder wrote:
-> On 11/8/26 3:17 PM, Thomas Gleixner wrote:
->> On Mon, Oct 12 2026 at 14:02, Alex Elder wrote:
->>> +config TC9564_MSIGEN
->>> +    tristate "Toshiba TC9564 MSI distributor"
->>> +    depends on TC9564_PCI
->>> +    depends on GENERIC_IRQ_CHIP
->>
->>    s/depends/select/
->>
->> Otherwise this relies on some other driver to select GENERIC_IRQ_CHIP...
-> 
-> The reason this uses "depends on" rather than "select" is
-> to avoid a recursive dependency.
-> 
->      error: recursive dependency detected!
->          symbol GENERIC_IRQ_CHIP is selected by TC9564_MSIGEN
->          symbol TC9564_MSIGEN depends on TC9564_PCI
->          symbol TC9564_PCI depends on PCI_DYNAMIC_OF_NODES
->          symbol PCI_DYNAMIC_OF_NODES depends on OF_IRQ
->          symbol OF_IRQ depends on IRQ_DOMAIN
->          symbol IRQ_DOMAIN is selected by GENERIC_IRQ_CHIP
->      For a resolution refer to Documentation/kbuild/kconfig-language.rst
-> 
-> We already depend on TC9564_PCI (and use it as the default value).
-> 
-> GENERIC_IRQ_CHIP gets selected by IRQ_DOMAIN, which we get from
-> OF_IRQ, from PCI_DYNAMIC_OF_NODES, from TC9564_PCI.
+Hi Vladimir,
 
-I'm finally returning to this patch series.  I've got
-everything addressed in the code that either you
-(Thomas) or Sashiko commented on.
+On Fri, Dec 04, 2026 at 10:49:37PM +0200, Vladimir Oltean wrote:
+> I refuse this Tested-by tag.
 
-I have one issue though, which I discuss below.
+Fair enough, and sorry for the confusion. I meant only that I had
+tested your patch, not that it guarantees a fix of our field issue.
 
-> Should I just drop "depends on GENERIC_IRQ_CHIP"?
-> 
->>
->>> +/**
->>> + * struct tc9564_msigen - Context for MSIGEN IRQ domain
->>> + * @ioaddr:    Pointer to mapped MSIGEN memory
->>> + * @irq:    IRQ number for MSIGEN
->>> + */
->>> +struct tc9564_msigen {
->>> +    void __iomem *ioaddr;
->>> +    unsigned int irq;
->>
->> https://docs.kernel.org/process/maintainer-tip.html#struct- 
->> declarations-and-initializers
-> 
-> I'll fix the alignment for these.
-> 
->>> +};
->>> +
->>> +#define HWIRQ_COUNT            25
->>> +
->>> +#define MSI_OUT_EN_OFFSET        0x0000
->>> +#define MSI_MASK_CLR_OFFSET        0x000c
->>> +#define MSI_MASK_VALUE            BIT(0)
->>> +#define MSI_INT_STS_OFFSET        0x0010
->>> +
->>> +static void tc9564_msigen_irq_handler(struct irq_desc *desc)
->>> +{
->>> +    struct irq_domain *irq_domain = irq_desc_get_handler_data(desc);
->>> +    struct irq_chip *chip = irq_desc_get_chip(desc);
->>> +    struct irq_chip_generic *gc;
->>> +    unsigned long status;
->>> +    unsigned long hwirq;
->>> +
->>> +    gc = irq_get_domain_generic_chip(irq_domain, 0);
->>> +
->>> +    chained_irq_enter(chip, desc);
->>> +
->>> +    status = irq_reg_readl(gc, MSI_INT_STS_OFFSET);
->>> +    for_each_set_bit(hwirq, &status, HWIRQ_COUNT)
->>> +        generic_handle_domain_irq(irq_domain, hwirq);
->>
->> You want to use generic_handle_demux_domain_irq(), which allows you to
->> actually implement affinity settings for individual interrupts.
-> 
-> That sounds better, thanks for pointing it out.
+> Now somebody else has given you a hint that issue C exists, and you
+> happily injected another fault that confirms issue C exists.
 
-Implementing affinity for individual interrupts would be great.
-We have a bunch TX and RX queues with independent DMA channels
-so it might be beneficial.
+I take the point about my earlier conclusions. We have been working
+around this since 2021, and I let the enthusiasm for a root cause get
+ahead of the evidence.
 
-However I don't think it will work, and if what I'm saying
-is correct, maybe you can guide me toward a way we can still
-use something like this.
+However, I don't think the two tests are the same. For FBPR I wrote
+data the hardware would never produce. This hook writes no data. On
+one release it forces a migration, and on the next a nested release,
+both in the window the unpatched code leaves open. The scheduler can
+make that migration on its own. That does not prove the field hits are
+this race, and I don't claim it does. But it is the best indication
+we have, and it was built directly on your analysis.
 
-I'm going to reproduce the core of the function, with
-line numbers, so it's less split up and easier to refer to.
+> But there's no better
+> way than checking the reproduction interval of the issue in the original
+> system, and gaining a certain confidence level by soak testing in the
+> same conditions, say, by twice or 3 times that amount of time. So, see
+> you in a week from now with the tag, I expect no less.
 
-  1  chained_irq_enter(chip, desc);
-  2
-  3  status = irq_reg_readl(gc, INT_STS_OFFSET);
-  4  for_each_set_bit(hwirq, &status, HWIRQ_COUNT)
-  5      generic_handle_domain_irq(irq_domain, hwirq);
-  6
-  7  /*
-  8   * Clear the MSI flag. Most interrupts within TC9564 are
-  9   * leveh-high type. If any interrupts are still asserted
-10   * then clearing this flag will cause the (edge-triggered)
-11   * MSI to be regenerated.
-12   */
-13  irq_reg_writel(gc, MSI_MASK_VALUE, MSI_MASK_CLR_OFFSET);
-14
-15  chained_irq_exit(chip, desc);
+The hits are closer to six months apart, so a soak at two or three
+times that interval is 12 to 18 months. I will do that, but a clean
+run doesn't prove much either, since the trigger is a rare preemption
+at the wrong moment. Whether or not it is our issue, your patch fixes
+a real bug. We will carry it in our test kernels, and I will report
+back if the symptom returns. If there are other tests you would like
+me to run, I'm happy to.
 
-The key parts are the loop on lines 4 and 5, and the write
-on line 13.
+> I'll wait until I have more confidence that the PFDR issue fixes the bug
+> I'm tracking, then I will submit it.
 
-Your suggestion is to replace generic_handle_domain_irq()
-on line 5 with generic_handle_demux_domain_irq().
+That works for me. I'll leave both fixes with you, the RCR one and the
+QMan one, and won't send a v2.
 
-The two functions differ in that the "demux" one calls
-demux_redirect_remote(), which is able to ship handling
-of sn IRQ over to another CPU, via a call to
-irq_work_queue_on().  If that happens, the redirected
-handler completes asynchronously (right?).
+Thanks again for all the effort you have put into this issue.
 
-The bits in the INT_STS_OFFSET register represent 17
-possible interrupt conditions--8 RX + 8 TX DMA interrupts
-plus a general MAC interrupt.  I suspect it won't be
-unusual to have more than one condition pending when
-a single MSI interrupt fires.
-
-The problem I see is that the final irq_reg_writel()
-call is telling the MSIGEN hardware that we have
-finished handling *this* MSI interrupt, which implies
-we have handled some number of underlying conditions.
-
-But if demux_redirect_remote() queued an interrupt
-condition to be handled on a different CPU, its
-handler might not have completed yet.  And in that
-case, we should not issue that irq_reg_writel().
-
-Does that make sense?
-
-Is there any simple way to know when redirected
-handling for an interrupt is complete?
-
-Thanks.
-
-					-Alex
-> 
->>> +    /*
->>> +     * Clear the MSI flag. Most interrupts within TC9564 are level-high
->>> +     * type. If any interrupts are still asserted then clearing this 
->>> flag
->>> +     * will cause the (edge-triggered) MSI to be regenerated.
->>> +     */
->>> +    irq_reg_writel(gc, MSI_MASK_VALUE, MSI_MASK_CLR_OFFSET);
->>> +
->>> +    chained_irq_exit(chip, desc);
->>> +}
->>> +static int tc9564_msigen_irq_domain_init(struct irq_domain *irq_domain)
->>> +{
->>> +    struct tc9564_msigen *msigen = irq_domain->host_data;
->>> +
->>> +    irq_set_chained_handler_and_data(msigen->irq, 
->>> tc9564_msigen_irq_handler,
->>> +                     irq_domain);
->>
->> No line break required. You have 100 characters. All over the place.
-> 
-> OK.  I normally stick with 80 columns but since you prefer 100
-> I'll adjust the formatting throughout this file to use that.
-> 
->>> +/* Find the PCI device we're associated with (not necessarily the 
->>> parent) */
->>
->> What does that mean and why is this platform device driver dealing with
->> a PCI device in the first place?
-> 
-> We have modeled this chip using PCI endpoint bus, which allows
-> a PCI endpoint to present a child bus that implements multiple
-> device functions via each of its BARs (or a single bus can
-> represent multiple BARs).  Device nodes within a pci-ep-bus
-> sub-node use a platform device that is matched by compatible
-> string.
-> 
-> This MSIGEN block collects interrupts from multiple sources
-> within the chip and translates them into MSIs delivered to
-> the host.  We know that this block is subordinate to a PCI
-> device.  If this were a direct child of the PCI device, we
-> would just look at the parent.  But because the pci-ep-bus
-> is in there, we need to go to the grandparent.  The code loops
-> as it travels up rather than assuming it's parent->parent.
-> 
-> (Daniel might have more to say on this--if so he'll chime in.)
->> This really wants proper comments explaining this in the source _and_
->> the change log of this patch. And no, your sloppy cover letter
->> explanation does not cut it at all.
-> 
-> There are several distinct but interrelated drivers and it's
-> been a bit repetitive to explain some of these things.  I'll
-> incorporate better big-picture descriptions both in the code
-> and in the patch headers in the next version.
-> 
->>> +static struct pci_dev *tc9564_msigen_find_pci_dev(struct device *dev)
->>
->>> +static int tc9564_msigen_probe(struct platform_device *pdev)
->>> +{
->>> +    struct irq_domain_chip_generic_info dgc_info;
->>
->> Struct is uninitialized.
-> 
-> You're right, these should have been zeroed.
->>
->>> +    struct device *dev = &pdev->dev;
->>> +    struct irq_domain *irq_domain;
->>> +    struct tc9564_msigen *msigen;
->>> +    struct irq_domain_info info;
->>
->> Ditto. Look at other drivers how this is done correctly.
->>
->>> +    struct reset_control *reset;
->>> +    struct pci_dev *pci_dev;
->>> +    struct clk *clk;
->>> +    int ret;
->>> +
->>> +    pci_dev = tc9564_msigen_find_pci_dev(dev);
->>> +    if (IS_ERR(pci_dev))
->>> +        return dev_err_probe(dev, PTR_ERR(pci_dev),
->>> +                     "failed to find PCI device\n");
->>
->> See bracket rules in the documentation I linked to or simply get rid of
->> that line break. Same all over the place.
-> 
-> So you want brackets around the muti-line body of the if statement.
-> 
-> Switching to 100 column line widths might make this become moot.
-> In any case, understood.
->>> +    dgc_info.name = "tc9564-msigen";
->>> +    dgc_info.handler = handle_level_irq;
->>> +    dgc_info.irqs_per_chip = HWIRQ_COUNT;
->>> +    dgc_info.num_ct = 1;
->>> +    dgc_info.init = tc9564_msigen_irq_chip_init;
->>> +    dgc_info.exit = tc9564_msigen_irq_chip_exit;
->>> +
->>> +    info.fwnode = of_fwnode_handle(dev->of_node);
->>> +    info.domain_flags = IRQ_DOMAIN_FLAG_DESTROY_GC;
->>> +    info.size = HWIRQ_COUNT;
->>> +    info.hwirq_max = HWIRQ_COUNT;
->>> +    info.ops = &irq_generic_chip_ops;
->>> +    info.host_data = msigen;
->>> +    info.dgc_info = &dgc_info;
->>> +    info.init = tc9564_msigen_irq_domain_init;
->>> +    info.exit = tc9564_msigen_irq_domain_exit;
->>
->> Both initializations (except for info.host_data) can be done at the
->> declaration with a static initialization, which avoids that parts of the
->> structs contain random stack content. No?
-> 
-> Yes.
-> 
-> I personally don't prefer initializing structs and unions
-> where they are defined as stack variable.  But you're right,
-> they need to get zeroed in that case.
-> 
-> Anyway, I'll do what you suggest.
-> 
->> Please look through the sashiko comments as well.
-> 
-> Yes I think I responded to all issues in both of them,
-> indicating how (and whether) I intend to address each.
-> 
-> Thank you for your review.
-> 
->                      -Alex
-> 
->>
->> Thanks,
->>
->>          tglx
-> 
-
+Regards,
+Anthony
