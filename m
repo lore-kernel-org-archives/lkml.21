@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389000;
-	b=YMrG7/ZCVKn9moinHQDr+zoYB/ZxjE0+K07ibX/HfU3c0OICc8GuBnmyVl7MUKG5xwJH
-	 at3Bw/Qcy2mlbNEe9RP7EtP1vk9WTmd28NYaRGrtI7USsvc5ZBzWMpAFOEdphZ51mS2fM
-	 5dGO16t7sqDgiQM418J23hl3w6Ufvw9Z9rNJa620PjWL5STJUAEgNyaVslaYEFJXh/IjP
-	 om4Z30uZ88mZxbgau6ENiPFn9rd1ahO+cMeQEEdXh5/M91+B+2wvOhSxpD/9jh4fZLOer
-	 0WOS/IsZjr4/24v6oXduOtumKy3XXjlktu/roDrN0hD41kCpCRATNCaSko1oI2kAbBg==
+	t=1796389012;
+	b=SyUZ2IKt8GiQmsrYuZEBOSyEtFjeISdYV+iOxJ78HUNryUiGkTAIstvL/ofg9G6isFv5
+	 nVoW1KOrqB/zTGiz7qlG1mw24S2avgHVA5b/JbtWdd8gP+jqBc6dZn+Hx0+aNYMxWNL/H
+	 PavYAkMe8jrOwQIhMZmIwjS7+i8T6iWo3EtEIElmPMOLKNR69VSGplhcQyyxIei+WQl4n
+	 cbRWl4aRIpDIvxNB++F/p/O6r6jo1WnQOoCuuLHqQws9qU52n5ykwA3GitJBR1KQBHwgm
+	 FFEa2WcRNhYXmiwk0uXwMJ4EdcQoAnPVOXJKriDXhZLrveTUYk0t7GMCv34W4Hb7xGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389000;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=3ojSZbeiRFZZHwWuZ8PlOLXQQ3r+JilGrfvz1MgQGag=;
-	b=gGTNfJpE7XucLPxQlf0XrtuQ6wV95PI6kn8VT5as5htD/yCXWeGz+oyNFQoWM7UJq53p
-	 JKOHFR2a7VcOdGplxTjG/FWP6Mi1B6T3UlDp0b1TY+S4abzNR6qBA3kpILxr2DOLHveRO
-	 MED7AB+q3sCGJ1HLemmZs/nLzGAyne5UjEGU/53UVANDFZGLNkfGBe3Pi+dclbx4snwXI
-	 8RKE63uKUzO58cpDmI5jzKGLqoFJ3Sd4UK98Q9R/BZwn3mQNpDbVyBPN+EzFY0RS+EkcJ
-	 L76nev8nKnAQ1nJacWpfX1qNeDchZuze3ayPQmawkkmOxuYfVgQiT2YXmsuSgiAIuYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389012;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=baq2rQ/G0eT0pOIhKQAAFbt34FQJoAWWD98TIUl+TIE=;
+	b=PXZdhacNH0Z1341GhXi9Altt57Zw8OnPeoHfHAMLK/GQ991bUjV9uzh0YUiN+SVIb7mA
+	 LQ7HzRZVYZpp/uH9+un6qMLsRUc39ndjXrfCYlAN9FnbcqE5PB7DilxTtPgW3PSmhY2zQ
+	 DLPEA/GuXXSgyeC1CsmCSQenQsYn/stPyAHluCa72Hq50RdAlbb9kCJJTJpqMbkVfr+Xh
+	 w76OFw4JMlml0CsmWWCXIV+1O3NiMgkvNnV3NXtzFtn3mgnyZwj/00PrwzuJBx1Yi7NVf
+	 dkcUQCXE9HSB9g5Q4P341SsSRAN9FpZPstKbiGz0luS1mLxvteu7LIsRzTQSZG0puLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fBCid3th;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU5EGU+9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6263D606A683;
-	Fri,  4 Dec 2026 12:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6263D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A23606A32F;
+	Fri,  4 Dec 2026 12:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fBCid3th
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796389000; x=1827925000;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=3ojSZbeiRFZZHwWuZ8PlOLXQQ3r+JilGrfvz1MgQGag=;
-  b=fBCid3thf/IZLeNV4KhdEB5X0CepOpXtjEmZ+eKFgqkd3yjaXAKITHyg
-   XCg+TQzZJ/imbLOYfqv3PKqf9k/ErSKj8IlJjsWrsGJPkwx4lVbxWxwvh
-   QDdwbgEW9iWNA+NWsN9UMdVuxeQKYx35FQ9qZO02apUH+F01IPTeMaBVE
-   L+kibgtWyb9Hk2DyBwytxHijEpUbsijrh2NPEiiKoVj4TxryYaJd5uo+m
-   YZ6KM75AgdiNRHIpH8r1lVC/2D2Y7r431hPzS/fIVtHhmZLLxZHy8OwzV
-   sR9nEsiQuiwvOLyO/gOogtQM5q0eS+KTdnzBjyA+0M88BCsAuqtyfV5dD
-   w==;
-X-CSE-ConnectionGUID: oUhBTbA5R4+yjKthnuf+tg==
-X-CSE-MsgGUID: iQIrCZm+T6mpRWuAmYnwrA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5447309"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5447309"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:56:40 -0800
-X-CSE-ConnectionGUID: a3GYUSqlREe7x+DQxXxrhQ==
-X-CSE-MsgGUID: b0gmS7vfQ1edMbBEls3bEw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14194798"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:56:37 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 14:56:33 +0200 (EET)
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-cc: Fuyao Kashizuku <fuyao@sjterm.com>, 
-    linux-serial <linux-serial@vger.kernel.org>, 
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-    Jiri Slaby <jirislaby@kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] serial: 8250_dwlib: Restore NOTEMT for em485
-In-Reply-To: <axKx5jLl2W0tD5wp@ashevche-desk.local>
-Message-ID: <7ca747fc-f0d7-8379-5d32-a66e510a7ffa@linux.intel.com>
-References: <awE7o4z1DMGb-YMg@debian.cyg> <axKx5jLl2W0tD5wp@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU5EGU+9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F7561F00936;
+	Fri,  4 Dec 2026 12:56:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389011;
+	bh=baq2rQ/G0eT0pOIhKQAAFbt34FQJoAWWD98TIUl+TIE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=hU5EGU+9DRNIN6+EnFblxUEj6PNJAJz7TOaiwjYZa3q8ZCcD+nE8rf0f5FctdbxPM
+	 KA3344J3hWqaGK2OfIwS/RUOAs3CfhQ97Tvth6URvNaEXCPgJFPLjxcw/d/OMR04ap
+	 aOPFd8iCvlWZD+Qt+y8E+HKOwbpZV8JLsavVKtR9+uIClOzxLf7nml8AT1FHiXBmfh
+	 z9cQn7nxHyo+vbWl61aUQ6jWte6y2IxXKKLgN6FELuLO80NJFpP+blHbZkTLQ4lAqB
+	 Apbbm6ARmZ61JUIuk9g9TajyJl8UI6RCnjgC4CW6uWqdXW8k8xq0HUjpPsSdkMVMZI
+	 jyVivdiddboVA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Fri, 04 Dec 2026 13:50:12 +0100
+Subject: [PATCH v2 21/31] mm/migrate_device: mark folios leaving device
+ memory dirty
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,61 +53,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-fixes_core_3-v2-21-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3147; i=david@kernel.org;
+ h=from:subject:message-id; bh=kG6gze6D1OmauBT8uzPHQFnEt85BOsgsZD4wASrYa4c=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjPMCLKMTFcLO/Ah0bAps332s5o/3WmHVpgUmked2
+ 8hx3duuo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgInsz2dkWD0h+teuhptK3t9W
+ 2h+yTjh0iiHuf72+ms7Ls/tWOu1NtWP4nzp/ysQtc6/OOCJ4yOz81fk1Ua/m69mc/pl7yqNI+Oc
+ OJkYA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On Fri, 4 Dec 2026, Andy Shevchenko wrote:
+Device-private page table entries are weird: they are non-present page
+table entries, and the device can write to the memory without the CPU
+noticing or the CPU page tables reflecting it.
 
-> On Sat, Nov 21, 2026 at 02:35:15PM +0800, Fuyao Kashizuku wrote:
-> > 
-> > A DesignWare UART using software RS485 can transmit one byte and then
-> > leave the next write queued indefinitely.
-> > 
-> > dw8250_setup_port() sets UART_CAP_NOTEMT because the UART does not
-> > interrupt when the shift register becomes empty. If neither hardware
-> > nor platform data supplies a component parameter register (CPR) value,
-> > the driver leaves UPF_FIXED_TYPE clear. When autoconfig() identifies
-> > a 16550A, it replaces the capabilities with the type defaults and drops
-> > UART_CAP_NOTEMT.
-> > 
-> > If the TX FIFO empties while the shift register is still busy, __stop_tx()
-> > then returns without arming the stop timer or clearing THRI. With no
-> > further interrupt when the last bit leaves the wire, em485 can stay in
-> > transmit mode and a subsequent write can remain queued.
-> > 
-> > Restore UART_CAP_NOTEMT in the DW software RS485 configuration callback.
-> > This lets the existing em485 timer finish the transmission and release
-> > RTS after the last character.
-> 
-> ...
-> 
-> > +static int dw8250_em485_config(struct uart_port *p, struct ktermios *termios,
-> > +			       struct serial_rs485 *rs485)
-> > +{
-> > +
-> > +	struct uart_8250_port *up = up_to_u8250p(p);
-> > +
-> > +	/*
-> > +	 * Without CPR, 8250 autoconfiguration can overwrite capabilities.
-> > +	 * Restore NOTEMT before enabling emulation: DW has no TEMT interrupt.
-> 
-> Hmm... The end of the phrase raises a Q: Is it true for *all* versions of
-> the DW 8250 IP (there are differences between 4.x and older once which might
-> be related)?
+So there is no dirty bit on the PTE we could sync to the folio. And
+usually, nobody cares about the dirty bit for these folios, as these
+folios are not on the LRU. Device-coherent memory has the same problem:
+it is mapped through present PTEs, but the device writes through its own
+page tables and does not set the PTE dirty bit.
 
-My impression there's no TEMT interrupt in DW UART.
+There is one problem, though: when we migrate such a clean folio back
+to system RAM, the new folio will be clean, and will be mapped through
+clean PTEs.
 
-But if I understand the comment correctly, this problem seem to relate 
-CPRless HW falling back to autoconfig which overwrites what capabilities 
-dwlib set (autoconfig is really annoying as it respects nothing?).
+Consequently, reclaim can discard the data if the folio is lazyfree:
 
-> > +	 */
-> > +	up->capabilities |= UART_CAP_NOTEMT;
-> > +
-> > +	return serial8250_em485_config(p, termios, rs485);
-> > +}
-> 
-> 
+ (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
+     and clean.
+ (2) We migrate the folio to device memory. The new (device) folio is
+     lazyfree and clean.
+ (3) The device writes to the folio.
+ (4) We migrate the folio back to system RAM. The new folio is still
+     lazyfree, and clean just like the PTE that now maps it.
+ (5) Reclaim discards the folio, and the data the device wrote is lost.
+
+Similarly, after fork(), a child that shares such a clean folio can call
+MADV_FREE, which does not check a clean folio for other mappings.
+
+So let's fix it by simply marking folios dirty when migrating them out
+of device memory.
+
+This has low urgency, as it requires MADV_FREE on memory that is
+migrated to device memory and written by the device.
+
+Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
+Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
+Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
+Reviewed-by: Balbir Singh <balbirs@nvidia.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/migrate_device.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+index 578a4419bb083..964549222ed7c 100644
+--- a/mm/migrate_device.c
++++ b/mm/migrate_device.c
+@@ -1289,10 +1289,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+ 			mapping = folio_mapping(folio);
+ 
+ 			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
+-			if (r)
++			if (r) {
+ 				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
+-			else
+-				folio_migrate_flags(newfolio, folio);
++				continue;
++			}
++			folio_migrate_flags(newfolio, folio);
++			/*
++			 * A device can write to device memory without setting
++			 * any dirty bit, so just consider folios that leave
++			 * device memory dirty.
++			 */
++			if (folio_is_zone_device(folio))
++				folio_mark_dirty(newfolio);
+ 		}
+ next:
+ 		i += nr;
 
 -- 
- i.
+2.56.1
 
