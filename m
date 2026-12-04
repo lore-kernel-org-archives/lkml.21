@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392833;
-	b=pTOPQEmAV21RwIpPc5+hKAdpUF7Zif/Vf3V/etXFeIDoJAoa7kDIqmUErN4KspbO9AkR
-	 FAtscb8lzXRzD+QcP4oR1vKKyuyCm6UILYgzPtVT/OZr6usLy9ZsMklSlWlijmbTXU57i
-	 GMXNWinx74aS6rrZOeVFbq3i6rWnD9Ezt437Rw946gofu0zHkbVtRPIWvhygDhctOpCVi
-	 etIIHQCJoTaWcwKYXFqyPXilLKrwtsAhDd23Z8K2/Ul3X3CL/CDSw5pcplQX/JB5m9qVf
-	 jOpqBoP4Sc9RGl7enoMoJfoEA5bRUciwmp9I6rjdTo9YhQtB4jumKFR4+c7ydhwjEtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392833;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=dgTEcFZyM6a44jCFPnbF/UssVd6JYO/i5Rghno3ZqYY=;
-	b=2muIVKT9PX2h/kW2+nFZBlh2xP+KPvs5qwHA+2oIZo4crWOrNr9JGRDeY/dYW4D1iBnk
-	 zbcAPjnihheswkpVUIE8/LSQU92+IdPnDB/Nnudc/H6hOXtbu+8FPxhB0iLqNAUJ2djOp
-	 xvQ9k/FjPLl09PU6ssP0UxxBMLAcmQ9OPtLKs8kDf0H+PJZyoOUul+xPwY2lhVEfAg+20
-	 xd/ZIdi5TubG9RxAOElUwzz2gACxeopZ3LK9eyXyjOQL0tAYUzvJ3Ojs93UWT4tN6MUio
-	 fhcJfvzKVCt4Jd1bBz9F1s3GIShw/TNamHUlqoKlxO5pAuy+UXU99H+aXI2hkz2q6Mg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yPtqCZrm;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796392881;
+	b=KGPQXL4NULF7X1LKVAB5UCPYX1GCu/b2dRWxs+38SAq02994Cp6nyr1BV+LlAOZiK3jJ
+	 8ryCrneoXO+SAa3SGL8G/R+fR8GaPl3jeRUDr1nietnYbf+qj/GDt6e6wVwp4qW2A+InE
+	 Xn9qB0JC1IGuADkv2thvciE3XNt7SCjrWp2CmN1DyuJB1/4r29zBd920CxG4IIR6avXEz
+	 vPDzS0E88NBV+eqJFye3oS7ePWlOZtKN2ZiHIcucCtvd/6kGN6+sJwqJIDTiE4t4s4SPy
+	 gTf8H8DsD+rP2lQnce0cdO0Ecbs2sMz3nz5QFvhqHAT4J1OhJJf260TmEn5X/vT2o6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392881;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=f6ev6MYOwqlI95njZO30SBuCzfNaYPk7pjgB+fKh2I8=;
+	b=bwgA/CIk0ifVS19/qzvW+EnGWUoTLahodOP6FH0MVWDL74Y1ELSA0uMdwYrV9wHRu529
+	 eKORprkLZP+uXOG/xMJHSblNj0qiOQrbomu+Y1ynDV7RDZVrudNSwUtSc6dW+kdub8Kzp
+	 B8ZKMCL+4fzhVbOyodCD9IUZHuqjIcrG8tciGVGW645Zb433zAzH1EraAA8RlnBZYxcgB
+	 0ILTjda8x+mvb0J0OGZJA7wesahLGzGYBqPoPnTOqWp19k74RVmqtKJwUj12WmdpGTN0R
+	 CQMhDBZLhD8N2mAedF0ysEtxFkfa4+XN1dvz/1yppKg0yUS/OxmugSjEyHh4jPIupZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dD7mhwzs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451D7606A322;
+	Fri,  4 Dec 2026 14:01:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dD7mhwzs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796392881;
+	b=XZjigz17W/INfjJvIhc0HKAnCsuOMB46IeZByZxDKY8sJyH3+WBcFg6Jy7ypP6pLh8Yb
+	 fZwUj7ggTGv7dFSO4B6dho5wt26Eh1SY/n113Y0e6KxwKZBp/sqGkaOVtavg3jl1kMiFj
+	 6rk3OPm6dZMNDXr6XxRMGwL+0vrl+1MJtGQ8X9S8/wmiSoCfdwLL5j6TuEyyvTaKF6KbU
+	 jrFl0H326PRaPkDa4wwMYN8M8YxG3jZFQ5kP4Hd9/d064ISn1fzyFpyF+nYVIC3DYvpy1
+	 H2Cvw6oQdli3mJjRnJoAYtEVlbjCrVVnONo4DhG6VReeWTEON8i4hd9OtU14r0AyHrg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796392881;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=f6ev6MYOwqlI95njZO30SBuCzfNaYPk7pjgB+fKh2I8=;
+	b=EPtlQkf+mW9SRX71KxLLHSTVD5obwLWKq+Q0AfYuxVmcO2ou7pwH+J/YTnLXiUhlscpd
+	 iLoU3j2Jb6nEYOxVSNTT/U0NIYhwiMWb0gxXncl3PFuQi2Z8mvIl8IepgYC2x3QTHlNA0
+	 7JmT/zClA/sIrQLXLA577ENYsEdoumtU8x9Ji+RDfwPsTBtnEebJBkN21WPjIRVli5UIg
+	 vjYg5XSewi5sPTL61mPcWayrByXMaXzTX1dZl6DWnGWbwgcRCrTRxeYBv/tUbiJjGYVm9
+	 MIx3K0sBiHV5lqETAtSdJ12ZHgH2Ep93wzk7HTVKk2RBZNKUpoRBV/td6fAAyXJu9pg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFBE606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFBE606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yPtqCZrm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4F14D4E41888;
-	Fri,  4 Dec 2026 14:00:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1A3A8603C4;
-	Fri,  4 Dec 2026 14:00:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3DEAC11EA180A;
-	Fri, 04 Dec 2026 15:00:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796392820; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dgTEcFZyM6a44jCFPnbF/UssVd6JYO/i5Rghno3ZqYY=;
-	b=yPtqCZrmvPrlacpOzoCBOkWfKwlroa3z5PLpwAa5SBKhqeVKqw+9kBGh78lTXOiR95vxpw
-	vvKQ4U0oiquOZrkwc8VscL98J2+/DwL66GoYilk5xkHppxfw/l5GrfEhgZE8JkIB3Jl5f5
-	vi6VXVTE4PaWFMnprC8oIEP8GOsscFLwjAf7FCINAjQjsoyZm4fdQo2ELd4k5MvAuKok1F
-	h5QpL1X6aoh+m56yfJDyYJgrwC64xYJ76HwOs2fFYmW7pnG7XjNY7BbIXJ1RKM+dibrN/V
-	QLtP2swU1SooM5K7UeGD1HHpY3O5V0b9M7IWkmN64eDy+TQbGA5h3fI/uXsRgw==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Swapnil Kashinath Jakhade <sjakhade@cadence.com>
-Cc: "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>,
- Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
- Dmitry Guzman <Dmitry.Guzman@mobileye.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- Milind Parab <mparab@cadence.com>
-Subject:
- Re: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
-Date: Fri, 04 Dec 2026 15:00:00 +0100
-Message-ID: <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
-In-Reply-To:
- <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-6-0b493387347b@bootlin.com>
- <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id D2F441F00897;
+	Fri,  4 Dec 2026 14:01:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392881;
+	bh=f6ev6MYOwqlI95njZO30SBuCzfNaYPk7pjgB+fKh2I8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dD7mhwzsMAzuNuLfe+XehIQY6mIQwxBXAkF5R/LXDTtT9EEDQTao4GiOTZiEyCXTA
+	 g5Hq7uQUZPipOCPcsW6T6LwWJTWnOZEcesZi6Cpzy3qtAtSNp4FjI4tUVnKq1+FQ0u
+	 31dARZuIFZR5vrXB6B+fSFp0innJcslbwj5e0UQ2BHhV0hHuschob2kqR/wH/l/PNL
+	 BmSAGuSTCqZVuwhpglqvYCapISCoMTb8zbzYVfWy1F0sPATqy90RPrAWMrGPadWM/6
+	 fodlUgNEqWqVVyx1K1VCngF1RSNMm+/ioNTmgfHPiRp9SDtiRmamrXinq6uCVC5SOi
+	 r7ekz5cbPYFgw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 623F14DAFA;
+	Fri,  4 Dec 2026 14:01:19 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Date: Fri, 04 Dec 2026 19:30:47 +0530
+Subject: [PATCH 1/2] dt-bindings: PCI: Add generic PCI Endpoint Controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,92 +82,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
+References: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
+In-Reply-To: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2011;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=hAIVfYz70dq8WnjHVDWNlVtaYnif12zlL5UIY/617aQ=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEsesdwLeKNLftsY+JBaQpKyp4EWWliVU+bqVR
+ cH0/6TyVjyJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxLHrAAKCRBVnxHm/pHO
+ 9WLeB/0UoKePI4lyzthurfoguWVo8OZWZShjP05EM2dEhqsn1Nnp4jHOVkPMyb10KXEvdwdFj8+
+ BLI9w29fHtVwrjY7DoHa7gKVbGM30JIuUoUsDfKPCMsscn9KPeXKvNmoyPX12P2KYb3du9oL/qX
+ etTpq54kOKG5kEvr6tE3mji69rQoHp0tNaucLmuAVdaW7hHWFMF/n5T4IwlIa9AC8Uvfkbj2Vb6
+ jJ4cB9Azyv1il7EMQ9sE6iyMf+3bvehUVH+NKYgIW6+BMMv2z1p9unGRQ5BDMRAFvddmR5sMr1e
+ r6Lux9IWd2IHFLTYNv4RMbNKzGrm2ZQ/E0cnMjDzse5Jk00R
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-On Friday, December 4, 2026 at 12:50=E2=80=AFPM, Swapnil Kashinath Jakhade =
-wrote:
-> > From: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
-> >=20
-> > The address of register `RX_DIAG_NQST_CTRL` is defined as 0x01E5.
-> > According to the datasheet, the correct address is 0x01E6.
-> >=20
-> > Fix the register address value by replacing `0x01E5` with `0x01E6`.
-> >=20
->=20
-> Could you please clarify which datasheet is being referenced here? The ea=
-rlier register
-> offset is correct (as per cdn_sd0801_t16ffc_pmaspec_r130_v0.24.pdf) for t=
-he Torrent (SD0801)
-> PHY implemented on the T16FFC process node.
-> Register offsets may differ slightly across implementations based on diff=
-erent process nodes,
-> so, this may need a proper handling.
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-I have the following versions, provided by Mobileye:
- - cdn_sd0801_t5g_intgrguide_r130_v2.9.pdf (IP Rev: R130 - Doc Rev: V0.11,
-   June 01, 2023)
- - cdn_sd0801_t5g_pmaspec_r130_v0.14.pdf
+Add a devicetree binding for PCI Endpoint Controllers that are initialised
+by firmware or provided by an emulation such as QEMU. These controllers
+need no clock, regulator or PHY as all resources are supposed to be
+initialised by the firmware. So the binding only describes the
+memory-mapped 'ctrl' region used to configure the Functions and the
+'outbound' region used to communicate with the Root Complex.
 
-I have not checked, yet, with Dmitry Guzman why this fix was made;
-I'm going to ask him.
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+ .../devicetree/bindings/pci/pci-ep-generic.yaml    | 48 ++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-Right after receiving your email, I checked on the J784S4XEVM
-(TSMC-16, rev 130). The address 0x050783CA (register offset 0x01E5)
-returns 0x0B98, which is the default value of RX_DIAG_NQST_CTRL.
+diff --git a/Documentation/devicetree/bindings/pci/pci-ep-generic.yaml b/Documentation/devicetree/bindings/pci/pci-ep-generic.yaml
+new file mode 100644
+index 000000000000..aa0ba619fe25
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pci/pci-ep-generic.yaml
+@@ -0,0 +1,48 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pci/pci-ep-generic.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Generic PCI Endpoint Controller
++
++maintainers:
++  - Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
++
++description:
++  A PCI Endpoint Controller that is initialised by firmware or provided by an
++  emulation, and is configured through a memory-mapped control region.
++
++properties:
++  compatible:
++    const: pci-ep-generic
++
++  reg:
++    items:
++      - description: control region
++      - description: outbound window
++
++  reg-names:
++    items:
++      - const: ctrl
++      - const: outbound
++
++required:
++  - compatible
++  - reg
++  - reg-names
++
++allOf:
++  - $ref: pci-ep.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pcie-ep@10000000 {
++        compatible = "pci-ep-generic";
++        reg = <0x10000000 0x1000>,
++              <0x20000000 0x8000000>;
++        reg-names = "ctrl", "outbound";
++    };
++...
 
-So it looks like the previous address for RX_DIAG_NQST_CTRL was right
-I will drop that patch (at least in its current form) in v3.
-
-I tried to check the default values of the surrounding registers,
-but most of the expected values do not match. Was the
-RX_DIAG_DFE_AMP_TUNE_4 register dropped?
-
-Do you know whether a more recent version of the user guide can be shared?
-I will ask Mobileye (again), but they previously said that it is the latest
-version they have for integrating the Torrent PHY in their SoC.
-
->=20
-> Thanks & regards,
-> Swapnil
->=20
-> > Fixes: 6bcf3cb30037 ("phy: cadence-torrent: Add support for PHY multili=
-nk
-> > configuration")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
-> > [Benjamin: Commit message reformulated]
-> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > ---
-> >  drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c
-> > b/drivers/phy/cadence/phy-cadence-torrent.c
-> > index 42d60102c0f8..9b3ae73c4d78 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -217,7 +217,7 @@
-> >  #define RX_DIAG_DFE_AMP_TUNE_2		0x01E2U
-> >  #define RX_DIAG_DFE_AMP_TUNE_3		0x01E3U
-> >  #define RX_DIAG_REE_DAC_CTRL		0x01E4U
-> > -#define RX_DIAG_NQST_CTRL		0x01E5U
-> > +#define RX_DIAG_NQST_CTRL		0x01E6U
-> >  #define RX_DIAG_SIGDET_TUNE		0x01E8U
-> >  #define RX_DIAG_PI_RATE			0x01F4U
-> >  #define RX_DIAG_PI_CAP			0x01F5U
-> >=20
-> > --
-> > 2.56.1
->=20
->=20
-
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+-- 
+2.53.0
 
 
