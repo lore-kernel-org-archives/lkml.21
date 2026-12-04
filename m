@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796404779;
-	b=E6RgLMmVo/shp+FP6HC/Z+ZdVpWps4M/pB6yC//xonVDZJD2XypyV3Rm2zL3rwjgM70G
-	 y6TGk/5PJXshfvjME68hyeeZsTUS3L/MSKpAKqf9dKLfffhkq2VXBWKP+eiIG8QaY11IV
-	 mnUkyXs3rew4aH5zoIEcXO/FaYMpopy4Igkl6hrGueqHgPxlVLzzs+3AuDvE4oQxsECz8
-	 +c7OGLz7/sk5NqFsMyOHWEvXF+Xicj35FtkueYvQdmwjcwEJhCHjmAspy3SzaaLKS3lvh
-	 pShlHAAG++FNwBHcoybDHycvljKwpgWxW3CT/fPfbTYL8WhzEiIVVEbiz0MqAOpJkdw==
+	b=pt4eakPt0l4+vzKktfO5Tw+uFggNiGKnQ9VMUtqpL5hpT6nJC02GaaCzCQC7LoTPz89S
+	 Xb0xXRcZgfe57BZxF+UPlJ9rZzDiYFoEi+niKwSHUuwCojpok0V+73VUnQE3HD4SGJWvr
+	 32xAOLTq2XiFOK6Sd6R+Z+KBd6IPJVM8azr1K24QDb4aQ7g9/ovYKKlSd3EOZ8zGRi0gK
+	 0E75MDGRXyntNk1xxHs5PfTW57jsBsr2/rUJfvsnNja2alEyI5Y3rKVitZ8uZY9zf4noj
+	 q1UrchPxDpAhIfqgu8lGmwtDCqIAFe+yxe+ICq1ocbDJGmbwS/J/tGsAQuXiH+wJQgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796404779;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=yxll2FmdukFp70xQV2dXzEYfhsZnkHmcDwRzh1+TT9o=;
-	b=4akstfQRvkoDG1nCTFZgolKn20ro49beP+XFuTnGkKD1oOku0I/8VxEDuTCo292WbdD7
-	 oVBjVMMb2ahEkLWqQykLoTAPyfmZHdeCQvMlYwK8wa6Qe8uwfi9YEVqF2hEq3yt7LHBAC
-	 IGeofD5GAALKUy/u+4reqGKf9YIruQjyU5OFeBA9Ezin1GJAQ29b58NJKQx65KSc4FS+g
-	 qHXkepXHxUy6ybWPjYlFdUMjBehyOSDjjuLGPAONQoteDeUg+5+GJCcaVH7zwNjNI6cWb
-	 SVfjn+6HSkL7Pg2udF6isKuWwxKNGVST4466K3zXu/lEUEjzL2AqUcOZFpMNHx/eEJg==
+	bh=jKZpH3n+vTa3eim3V6roj/tMe2Tnu02vv+/drsM/LTI=;
+	b=a35aTcbhjv4cQxV/x6eevjLHs2MZxD457TjONpPI/kChfoKw91Jiw2Q1OvNRpQ++eUhc
+	 OwxN2Gt6JgJVQlaRPie0uK/ljCnlGmT8ei/1HZbPbuOTJh5KjkY/hvCCIgfBl98PU526V
+	 q6qhLgBYQWa2X9+2EhhpfQgM+hGUYqn0o2QlkIua+XrUMzV1kzWPoADBIBIGxCBk2RZMs
+	 qH7aR18ywtSy4E0r9V9Ny63RUulWPRxB+sDbKg0j0ULDmPT/xNINizG6enwifIDCs+Vxv
+	 QKmCFTzHpW3QnaIV5vmMs5/VWCTFeFS851Y6uiurSoGt1pBfthh81bKrLpT2ev6JUjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W66/IXd7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgj8Q8zN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB06606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7CF606A338;
 	Fri,  4 Dec 2026 17:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W66/IXd7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CEAF1F00A11;
-	Fri,  4 Dec 2026 17:19:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgj8Q8zN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0481F00A10;
+	Fri,  4 Dec 2026 17:19:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404778;
-	bh=yxll2FmdukFp70xQV2dXzEYfhsZnkHmcDwRzh1+TT9o=;
+	s=k20260515; t=1796404779;
+	bh=jKZpH3n+vTa3eim3V6roj/tMe2Tnu02vv+/drsM/LTI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=W66/IXd7acgS5wq2vblqNFZFe4JdsJ+cbfmSMzslzOgh4rzCpXiwdZkCUtVzSU9Dz
-	 aQftMcbF4/9anO1QGX/Qhb0nr4paLOgcmPpEmdZeapKapOU81UQe7jJc/gB568em03
-	 DBF/ixciCTTneFO6nfL7cOpoUu9LTP9SAB8B0DZJg9UhpDNuUW7QLArqbp5Oe8gtb6
-	 k2lcicy+vJED5QlUs2uTjxj5YPo0aMZmQUIS+g4uhw0BXBQPwt/TJnj9y+gr+XS65p
-	 n31O1KCqgtGVWNoZR2HABxB35cQ7nbJSIR40OniAelEzsiHFxPBJ7LVFwn+wR0xLT6
-	 LEa9ulOfyg9kg==
+	b=kgj8Q8zNKQPx0qraGLqjyUP0EAu5T8Z84Q2L/XeOTh9UNTS+MaoWRaC+1lYXsrlJT
+	 Ce1s0RJgY9syiR+yhbfW32D6lgp2KOfM/GuN/i0UuBIAd1+454Z2qCyT6M4DnyjY3+
+	 vA2ds3E/8nhTtSpL7Ord2329rPyuFTEV2oiP2v2u6QzVAlE2uGCmczFPTaZnQ9aOlv
+	 JZPQ1Pj2v+VQwITuaWkFOi8l22AWDo5H3tEYVPYtb29azmvn1jDlXRKoSRjGbWrIhC
+	 2XwcUWCoOpKwof3lpqAksX/sF9zD14Uz4Tzq5W74OXeNQN62LiUWdUOTbZL08yn0YS
+	 rW1LwNKpsi4Jg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Sasha Levin <sashal@kernel.org>
+ Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
 Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
  James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261201180855.740952-1-sashal@kernel.org>
-References: <20261201180855.740952-1-sashal@kernel.org>
-Subject: Re: [PATCH] perf build: Do not print PERF_VERSION with make -s
-Message-Id: <179640477809.2874206.3557656150804994892.b4-ty@b4>
+In-Reply-To: <20261130220437.4099852-1-irogers@google.com>
+References: <20261130220437.4099852-1-irogers@google.com>
+Subject: Re: [PATCH v11 0/5] perf symbol: Fix alias end fixup and optimize
+ sorted array
+Message-Id: <179640477863.2874206.18102771548224197910.b4-ty@b4>
 Date: Fri, 04 Dec 2026 09:19:38 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,15 +66,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Tue, 01 Dec 2026 13:08:49 -0500, Sasha Levin wrote:
-> PERF-VERSION-GEN prints the version whenever it changes, which is after
-> every commit when building from git:
-> 
->   $ make -s -C tools/perf
->     PERF_VERSION = 7.4.rc5.g253f86660c1f
-> 
-> Leave the line out when make runs with -s, which
-> tools/scripts/Makefile.include exports as quiet=silent_.
+On Mon, 30 Nov 2026 14:04:31 -0800, Ian Rogers wrote:
+> This v11 series rebases onto perf-tools-next (4a7008f739a3, including
+> Alireza's lazy symbol loading series) and splits out the 5 standalone
+> struct symbols sorted-array bug fix, cleanup, and optimization patches
+> from v10 so they can land cleanly on their own. The memory-shrinking
+> patches (v10 patches 6-12) will follow in a separate series alongside
+> their unlocked call sites and locking documentation, addressing
+> Alireza's review feedback on v10.
 > 
 > [...]
 
