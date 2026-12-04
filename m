@@ -1,58 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349798;
-	b=wZr7szuzBvCxKei9KExf3b6RD/oNLByzSRrsNrDD/FsR5tQUX+dXRNKMv9nf0eLQ+UhQ
-	 8FjYfNTfMcEiRf9SjPXKLHkPqVGJw95d02xmvc4dYEd7wDq7D2z14OOPTu+VPuAfyzajr
-	 yf1pgYkJW+NdRd3h9uYNrXwmpTlJs3wm6LZ6hh2b2SZnxGRGTsSc/EaPqlK2iXcJVDp/4
-	 8k5o8dGl6tvLe3o598xlApMMxrtyYWxXJ/Fy7IW2gh6Q+9GuySDgc53kjVDUZt4B3jyRo
-	 uu9ILYuwqC3E451vGAp6scCXkzEkKizk/RfkoKxwvAOciNAw+w5H8WEV1Sz0dVjKS+A==
+	t=1796349800;
+	b=I+GfoXW9Y6vdHHtMgKzvPEbyGGHMm1xlXgnWm58mfNOiXvWSSw2SkIE6nmY9ysMm/sm6
+	 RauZbQxC1t8w0mYkHsahkh1G+iOmWaHxMvBrIU/E7mch/e+2pVDH0jpgOPgjCmpjjFD3g
+	 fjR3gY35wcZPMT8lBn6lJZONzgQHtnWAdtnZ+5nVhsHUR3zq2uz8ZVQBlVOoa8K++wrvS
+	 K6zf0njQxW77+B/OzsSiCZo9XLB1GgRi9DlPdF3PpMDovHepQXHETsH0ETYuJJG561kuJ
+	 0V3yx2IqVszz+5bFAI/uD2mVdPIpSW/KMwTd1adPEI/szmEPLeOKrOS6i1+jHchboYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349798;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=0rM/Mxvsy+VlFNY4J781oLE+l6FQQPiiDzc3VqpE9zI=;
-	b=oJ1S5z0cUvl4z/VuSsL9jgr/KF3uf/ttYROStALT6nH2bz5HISOTnZTSZgneyfgjKt5e
-	 DypOqlYMzoRGMvDDNYlMKRa9xThm8vR+XfRZsE3zzMD9hxtzaPXx7BP0tZpPQFN8/QJej
-	 IiHxQwA2eaA6Y0J3v1YCCMN6wCo9JC1pb5B8j89WMTVfvsO2NRNGLbIr1b6QRJ7ks3Fev
-	 RBXxybSmfiMGH3crdGYWykPcHx0IcRRQ4u8cLJ6FC++EnkBL7/FB6sA2jFTxDODpsfIPy
-	 V3+f4YHaAl7n2EavA6uVF9lMl96rVPDZUsPoeiouoDg9Wb84qvZ1n76n3kZ9OATqVPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349800;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OwA4GhIgPmzEco9Gpv2wrqMulNXfwdxMtL6KmeeK9W8=;
+	b=WnINkDScEn7YA9o6vQmYDdwW9zKv/9+Juj3iPN/DrM2JyFu71b/9F7i4vhIj99y8z+M3
+	 MZbfrSex/RbVeeRJC69rLfmbubdKQr38Sc0HgMJXEX39jo6mV9wqxHhVhtdP0sizUNTxb
+	 wb12JGixDCT98GVCmf4et0/9IqBmjFujASW271uzwD5UUMI0bhXMPNhWIyowmM3YSpGgh
+	 puNjgA60RkHVtXw0i6oKPnRhJ8yzUZvNIkn5N4nLLpe1VMpfpFffAhGtMlrCNbIgUYpnc
+	 4ypBm3W7tgoR8eeGNQgEidBEYn+GPYMpqHbMd7+upic02yfAt6TYFP6G48d5X6BYOBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="U6/RDxif";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=d78s4Un0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=su7L9wMk;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31029606A32F;
-	Fri,  4 Dec 2026 02:03:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31029606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A94C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A94C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U6/RDxif
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0r
-	M/Mxvsy+VlFNY4J781oLE+l6FQQPiiDzc3VqpE9zI=; b=U6/RDxifancwgYlu32
-	lVhaJ2YjtmgrIIwM79kVcoxqG9oCEurmtsZ4x+Qq+Hzd35k7pzGE3sWjd6XRNz2i
-	q+GQ3+CKaXU+FifRXDNISPdvoHw1VHBoEUP73wDYrcOktE7nA12a2MyXmUHuRbue
-	WaionaV8HwgO5ufJkzC5jOKlw=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H6VOHxJrWBW0MQ--.22793S2;
-	Fri, 04 Dec 2026 10:02:55 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Alan Stern <stern@rowland.harvard.edu>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Niklas Schnelle <schnelle@linux.ibm.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] usb: uhci: fix CONFIG_HAS_IOPORT guard in uhci-hcd.h
-Date: Fri,  4 Dec 2026 10:02:53 +0800
-Message-ID: <179634977291.74470.11965497793381468974@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=d78s4Un0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=su7L9wMk
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id CEF0E7A0156
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:03:17 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Thu, 03 Dec 2026 21:03:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796349797;
+	 x=1796436197; bh=OwA4GhIgPmzEco9Gpv2wrqMulNXfwdxMtL6KmeeK9W8=; b=
+	d78s4Un0dGf+/XvCtPxP2hjS8oflGcUmLJvdI2EdQCjQspMAztCFCDbXPY5GW3tN
+	pFSzEGH5tSSgk0VbsmrHKp/I+YL91Z7/8CeWZNGnD76b34BCesWC0qKGdH7jNDOD
+	s2515CukAu8SIdXEGr4WKzzWCWa1nF5vqSaSmCzZHpuD0dUm2cTpVWlTGvqRYAm5
+	GEoi7NAODNRMEC7P8KIFdd20R+TCPTIrkI5bule+geibPJ6/N0WenMWhBtc/TF4l
+	RzuaWE6OfYSxK/5lAfEBJD6khkgphx85fXd/XsgBylPWHkij0PTWL8GOUeWNchFG
+	ZsQvDsL4M1EyOaSiQnLNDw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796349797; x=
+	1796436197; bh=OwA4GhIgPmzEco9Gpv2wrqMulNXfwdxMtL6KmeeK9W8=; b=s
+	u7L9wMkmxcslGqm2eyaaP3JBpriQC7Wnm1Ho0cqnNrJtFdJvWW897ataCoU8M6A7
+	H/imZw0ZPEssL1dpTGNYiBxtO+hSBzOXmG6fsw8JUf4I9MBcdhwL/qBXjGIXPtLQ
+	GVjD89DAFwNrHetM70XmzM3XRUCQCe+QpPck50D2H6j9a3Bcw7bV8AFidQIq4CKR
+	o3Qg0SmrZSXV7SiGTKU1ltO2K1bUJnYn7EyT1P3+A1KLOe4DkjltlQp43sktrS5r
+	odRLjYvVNDWEBDIbjVqM0L3qhbUog4wtP/YfnYBxmiN4TDSB/biR6Odyf8Pnqe0E
+	VJDkXowMtg6blXahe5AXQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796349797; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:g7BplvzxKo8DoQiurTaUSqUtic8UBYKz0HETHltQa4Nuds1
+	00Kv1FmqBKm8u3EdcCotPmNcP6CPwasqBZarfYIWQzjj3VMKkvKA9GOM8xJ1laze
+	PRdKt+m35zOgdr/Cj6z4wG3i4TyRkCq+lYl2LaDha0xOaX/pjS9MpbpgiJUMPxoX
+	U+YX3ELDEJhnCD95ivV+cV6kT+bw+7okCMCIi7dCL357m38BKMtudRAPehkpfV2W
+	sUP4we9Gj+LF5dvyq9pR2cXg88NhqwPuYTHhVnO+l4N3ZJGSsueCnPECoLh9Jn6e
+	dDDAQJNJZqsqWvSAqX+r8wWmo5Hq31JCFNIyObA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:UghGkr84Jt/5UHKPNQz1dt5zHtOAQRwCYr5MwSaqpPE=:49WF/7/ThxnBhXNIGJTbwvcVxdRyYZQjl2nE9/HjZ+A=;
+X-ME-Sender: <xms:ZB8Sa8ZwucfZYcb-jFtWxBfYe-pQx10F6cuBkF-L3z4WBuaofvbJ3Q>
+    <xme:ZB8Sa1P27iht2l2DS1RxRQKtkgN0-4IuhWLhLsQXFpf9MeKKyaxrjd_ENsbyZrIsJ
+    O38vx2-94jn9bCV1XrbdCXnh1aOOGcDj_Bx8rZ-ufabdo6GuQltdek>
+X-ME-Received: <xmr:ZB8Saxap0tqTaobAXbCAJTMOpkTHfW8mVfAGaPpGnNC-LoG78C0sfqhAgH0wuA>
+X-ME-Proxy-Cause: dmFkZTG32nC9xPBrx6OmtEgeqJ7iJYlhKhw+WjOxqLsUU8K4Nqaik3K8bet8VVmKzr9MZd
+    /ZbOJ8SAjTWBuMW/21pzXz4+OBaJC79I/5QUWmJ6LsPVCgTQZNl4hqoSme5H7iaJ+4SAKO
+    6ZXzdW+q/p/M3yVQRhXa8hQZuxPy+pm9f/AyTCElnpxJyx/ru51V/wnj3iYPk920BlQ7kT
+    7LY/JDLhXlsmP2lCkdrTb3kKuujyvAAVRpoDDsU4nhHr1oZ7+oG+Oez73VpwAhoU1Z3Kxg
+    hwQ9Nl1uoROPlZt+TNQegMUiA72gtaXlED3GsVStcxTMgxhsXN2JNtAROKVf6B+o2bk+ld
+    KvXoCs93W93vGUONFcyzKpeRFhXVGuT4RusZh8WiFrqbJfI0NHDJS55YhBdVWw0HvjV4X5
+    a3W5Ig3XxkYjLsVNZQcyLT/K8PnBsp9rXrH6gYBx1QWFPQLDVzEB9iKzQ7RZ1K3SQWZ8eK
+    S6e+B6hvcqlInZgBcWn5zzCNmvNGwZGNnX2SJdf+ICTFNZEUHp4+0rB2QkHwHZnQV/JnUc
+    vTWmTs6qOz01ce5gPTEieTnLfW/Nh2DtazRxQ3sa6uPfxV0L/klPGFPU9g1SUXIiUvxyW2
+    XLGUaPpvv3e4Lwcsm8PsQBTzrdOsutFiFLKfT4qgwVBF3DxiJU0Us/eAaJHA
+X-ME-Proxy: <xmx:ZB8Saz0QerJ2ZODj1ZzeD2rk6cuSAPU4yWRWQNrnAa7x_zbxCrNxlQ>
+    <xmx:ZR8Sa3fLtg7Kt3mL5E3owGwwKtH1XJy3pJAYIkSj9rJGaItuaHk1Dw>
+    <xmx:ZR8Sa0Fygl35feCJIX6dHd-MA8bAYdSWfdXwfjbflw2KkqReip2aDw>
+    <xmx:ZR8Sa42eL1igJWSDFY9pja5XtPWGpgcyNTggb02zRm2qA4siFA1f9Q>
+    <xmx:ZR8Sa8a1_qdP4RXBRGgaHaCsEYtCEUznveldTveFkRiYCkzYdPL-H0Xz>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 21:03:16 -0500 (EST)
+Date: Thu, 3 Dec 2026 19:03:09 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org, alex@shazbot.org
+Subject: Re: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
+Message-ID: <20261203190309.153e2b7f@shazbot.org>
+In-Reply-To: <20261203173520-mutt-send-email-mst@kernel.org>
+References: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
+	<20261203145709.29c06f89@shazbot.org>
+	<20261203173520-mutt-send-email-mst@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,50 +126,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H6VOHxJrWBW0MQ--.22793S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr4kWw1fZF1DuF4DJw15CFg_yoW8Ww4rpF
-	WrWF40yr1DKrZIqFZrAFs8X34rWanrJryDt3ZFgryUuF15X3yYgFn0kFWrGasIqw1Iv3y2
-	qFWUG39xZrW8Aa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRySoPUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Q86A2sSH0-1AQAA3G
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-In a UHCI build supporting both PCI and non-PCI host controllers, the
-register-access helper tests HAS_IOPORT instead of CONFIG_HAS_IOPORT.
-This prevents selection of the port-I/O path even for a PCI controller
-with an I/O base.
+On Thu, 3 Dec 2026 18:06:34 -0500
+"Michael S. Tsirkin" <mst@redhat.com> wrote:
 
-Use the actual configuration symbol, as the companion code already does.
-Keep MMIO for the non-PCI case.
+> On Thu, Dec 03, 2026 at 02:57:09PM -0700, Alex Williamson wrote:
+> > On Thu, 3 Dec 2026 09:35:01 -0500
+> > "Michael S. Tsirkin" <mst@redhat.com> wrote:  
+> > > +void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
+> > > +{
+> > > +	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
+> > > +	union acpi_object args[] = {
+> > > +		{ .integer = { .type = ACPI_TYPE_INTEGER } },
+> > > +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
+> > > +	};
+> > > +	struct acpi_object_list params = { ARRAY_SIZE(args), args };
+> > > +	size_t size = 0, capacity = 0;
+> > > +	void *rom = NULL;
+> > > +	acpi_handle method;
+> > > +	int ret = -EIO;
+> > > +
+> > > +	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
+> > > +		return;
+> > > +
+> > > +	/*
+> > > +	 * Some firmware requires 4 KiB-aligned requests. Snapshot the image
+> > > +	 * at open so reads never invoke AML and the size and contents agree.
+> > > +	 */  
+> > 
+> > Can you cite some firmware that has this requirement?  I don't want to
+> > come back to this in the future without an example of firmware that
+> > imposes this requirement.  
+> 
+> Yes, it's in nouveau history:
+> 
+> In 2012 Ben Skeggs changed the initial ACPI ROM header probe
+> from _ROM(0, 3) to _ROM(0, 4096) for firmware compatibility.
+> 
+> https://github.com/torvalds/linux/commit/d1626a965141
 
-The issue was found by our static-analysis tool and manually reviewed.
+Let's cite the history in the comment then.
 
-Fixes: dc54ce3e603b ("usb: uhci: handle HAS_IOPORT dependencies")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built uhci-hcd.o for ARM with Clang 18 and W=1 using the same mixed PCI
-and non-PCI configuration before and after the change. The preprocessed
-UHCI code gained the runtime PCI I/O-address check. No controller was
-exercised.
+> > That alone also doesn't feel like it justifies allocating up to 16MB of
+> > kernel memory and holding it for the whole user session.  
+> 
+> 16M of virtually contiguos memory a problem?
+> 
+> Well I started with reading exactly what userspace requested.  I then
+> got a comment that userspace reading byte by byte will invoke 4K ACPI
+> calls per page. So now I am caching it all.  It is simple, at least.
 
- drivers/usb/host/uhci-hcd.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think this was sashiko's comment on v1, where every call to
+vfio_pci_bar_rw() performed a brute force read of the full _ROM image
+to reevaluate the length.  The example it provided was a user simply
+trying to read a 128KB ROM image with 4-byte accesses would trigger the
+sizing loop 32,768 times.  Extrapolating, each loop would make 32 _ROM
+calls, plus another for the access itself, results in over a million
+_ROM calls.
 
-diff --git a/drivers/usb/host/uhci-hcd.h b/drivers/usb/host/uhci-hcd.h
-index 4326d1f3ca768d02cf241f5c1275a840f504b711..f66bd22638dac06cacc684f5d2f7bcbf0fa5deb3 100644
---- a/drivers/usb/host/uhci-hcd.h
-+++ b/drivers/usb/host/uhci-hcd.h
-@@ -548,7 +548,7 @@ static inline void uhci_writeb(const struct uhci_hcd *uhci, u8 val, int reg)
- 
- #else
- /* Support non-PCI host controllers */
--#if defined(CONFIG_USB_PCI) && defined(HAS_IOPORT)
-+#if defined(CONFIG_USB_PCI) && defined(CONFIG_HAS_IOPORT)
- /* Support PCI and non-PCI host controllers */
- #define uhci_has_pci_registers(u)	((u)->io_addr != 0)
- #else
+We can actually strategically size the ROM with just a few _ROM reads,
+cache that size, then perform one _ROM access for each of those 4-byte
+accesses.  That's a one time sizing and 33x fewer _ROM calls to read
+the full image.  That 33x scales linearly with the ROM size.  This is
+what my v1 reply demonstrated.
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+16MB of kernel memory, that isn't even using GFP_KERNEL_ACCOUNT, that
+is rarely accessed, and doesn't even have a userspace that uses it yet,
+does seem excessive, IMO.
 
+> >  We can
+> > perform reads with 4K alignment and return short reads to get the user
+> > onto the alignment we require.
+> > 
+> > Sashiko notes a couple issues, particularly in this method of sizing
+> > the ROM.  Why shouldn't we walk the ROM image chain read through _ROM
+> > to determine the size, save only that size in the init phase, then do
+> > aligned reads (if necessary), on demand as the user accesses?  
+> 
+> I don't mind, but didn't you worry about malformed firmware earlier?
+> Something about firmware burners?
+
+It's the same algorithm that pci_get_rom_size() uses on ROM BARs.  On
+the PCI side the extent is bounded by the ROM BAR resource size, so
+we'd need some pragmatic limit to replace that.  A short read or error
+walking the image chain should fail and generate a pci_info().  Probably
+also a good idea to test reading the last byte of the image chain.
+
+The burners issue was that some users update device firmware from the
+VM, so the previously proposed fall through (v2) could result in
+presenting an inconsistent view of the ROM BAR.  Maybe the ROM BAR,
+maybe the _ROM.  This isn't an issue with the separate device specific
+region, especially where the ROM image isn't provided by the device
+itself.  It becomes a userspace problem not to repeat the fall-through
+trap.
+
+> > Aside from the alignment, and the device specific region proposed here,
+> > I basically proposed those mechanics in
+> > https://lore.kernel.org/all/20261015112719.20d08b4c@shazbot.org/  
+> 
+> You actually complained about "letting the user so easily
+> monopolize the ACPI interpreter lock". If we invoke ACPI
+> in response to userspace system calls we do exactly that.
+> Confused.
+
+I believe that was my reiteration of the sashiko finding above, where I
+replied with the example code that does both the strategic and cached
+sizing, and on-demand _ROM calls for user access.
+
+I have waffled in my own thinking whether to use cached or on-demand
+access, but I think a few points skew in the direction of on-demand:
+
+ - _ROM methods likely only exist for onboard devices
+ - The known use cases are laptops
+ - Laptops are often memory constrained
+ - Laptops are rarely multi-tenant VM hosts
+
+Additionally, with the device specific region we can define our own
+access semantics and deprecate mechanisms that don't work.  We could
+even define a read-once semantic if we needed to, versus being governed
+by the PCI spec for the ROM access semantics.  Thanks,
+
+Alex
