@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423224;
-	b=48sHtHsp7XoG4JX17FVaSeDGnQEbiYDxnErsWeG3cq3hgk9G6G5Ge7fqtxD9MOjqwCrh
-	 RNCfp1h6wwKnkr+ekxsXk4Y7a7CUCUVo29sFWzKb3Zi8XTZOeD0N+EWHYMSjt1ER/ur5x
-	 izYj2ZxW7UUoujMkGZ70H9bgk2hNPPtXX2R0BDgS6r9kzGtNRwDGMwpQYn4ezOLQ6FsnT
-	 b9i5W9NU74ZmWYFyoKK8h70GObM0mS5EoSjmY7B8H4Ut//C3CcWE5ax5mXGY+Rvx5rQGj
-	 58p5Woa6GGTfXVF7UUXLrjB0rpyOPX5052mCfPvX4j4ylZBqWDre/QLchc9KjLGZLBg==
+	t=1796423227;
+	b=34eVbf3VtEY16Sn+Crc23BzyMBDlb6xrV+2UOTZRfCsSeptPRCxMMMq/F1L+7lQRFCxD
+	 8QKQhEZrsnGhnhNjl1t0iPQVvKl9OZSqndgw+/ucEWI4ihH3pyFCWCh1WrOju38PNec3r
+	 ayDd9nNhB/x0I0XWveaZ4TSuq14n77TnJKT2UEU6GO0UenTPTdmpUh45dNSM9iKSbrBxi
+	 g7/uXAEA02wqovpier3TOovSSQIAjo2blGozJ3JBklpUdix2nCW93Eja4N3m93a8nvkQI
+	 OOOrUYm3q2tcFfUpHsV4qJ7HQRMc4qgHoTZCOVPm0GuoPDpM1unB37LpC5XaB2g62GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423224;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BWeI1nhTRX32VWBWqmR2TQ1CfCT28vnj1JAB+otBB4g=;
-	b=yh5PR8nz/LLGlnA68TfEjpr6IKJSIu2pUTdeXtrGIeq1WF/yx8fVRGwXZ2QqD/hLiEiM
-	 dMOSOqiw9jeGzyB+lHVFglmUAXnGLcT9vAnzcVCCE48H88m45UEYi87VFH/wECsQ9/COK
-	 LrQ92mLtGZiVRWj30/TicdmV8n7KFSgjQ4WsjrtcNDhd2qHTVKMzaMEO/zPcHuERbNpo9
-	 hH2vtNV1VinISN/FG2LIGqOZspbKxM/0GMGEJnRIPje4Ma5V5bnZvEAbQ6lBd/2giNK58
-	 0KVdKN2kuqtUVli54+/mHMlqnqrCc+LgiuX8gLPe+jQ1o+z7Z1J3UhZhsQHMfi39VeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=GqomdsyHsCGVHH/3Fy7vWmtZLMQxUVRhXYQFqsTUomw=;
+	b=xHs2SQfemv/egI8EFNyMsIuukgRxs8nfZI6Au3ZiJGHdFHxBICGUdc/86bEe9D1az3UP
+	 pADtiVnZYjtFeOSmE+v8TpAcL6Ucn0RlgjyOm4tSF3nIKRS20HFP7RfL9I4RmhMdwd0ql
+	 Hj1NoNetaUAHpA78n8Dobjey1u5VHXd7hJrbv9IRELhka0CZImZvRHrM3cEqCDAISbs/q
+	 BkLEcsH5szOUCrNja/zI9VFDFUT+Vh5eLurVvL+pxW9YVncT3RrayTug6/9wn8srL+zgv
+	 Vq4B4GXv9Ts04aOCYF5JhmOSkwyE9WUU1BLD85zn9TsAvwByeVt3I1H9h/a9KiH3BSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWEnJ0qm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIlN3aq4;
+	arc=none smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB0B606A322;
-	Fri,  4 Dec 2026 22:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E23D606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E23D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWEnJ0qm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701401F00936;
-	Fri,  4 Dec 2026 22:27:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796423224;
-	bh=BWeI1nhTRX32VWBWqmR2TQ1CfCT28vnj1JAB+otBB4g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lWEnJ0qmX4r26t4z4MaLvmYgI1LqYnq7UkYl786Sku7gknoT58qaH8CQ6Xne0utBV
-	 GJ5hD5rg9XY+s4ENFugWc/6AJ1J7yESEZXk4yU+0QanyvNbetCCUADntsoyimvvpTx
-	 COh98rV7A9+hlyYsOuc7Ag/iYguPv1NtaA2i+Ge/+iHY0yV2t6FqrghmX+d+aFyIG6
-	 Pq95V7LeLRiimcIrZ3LNc6ZIyLfKkEmW6e8uUF2tKx7tP6CZOQPV8iT7znUUzySzyY
-	 5ddIHysf1Z/EHjvZFhjWY5JA32YNS/H3IVqP2a2Pyp5Z6lpn3f+QlMA8wFWH/GVIWL
-	 2v4WQSek+hgoQ==
-Message-ID: <6c062f90-446a-4dea-8cba-7606576bd6f2@kernel.org>
-Date: Fri, 4 Dec 2026 16:27:02 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIlN3aq4
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-475920b9ca2so543499fac.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:27:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796423225; x=1797028025; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GqomdsyHsCGVHH/3Fy7vWmtZLMQxUVRhXYQFqsTUomw=;
+        b=rIlN3aq4ivK4HCfgr1fvn4abI97mD6kgOq48tncUBbqB70S51n6S0mkskmXT/Xo7pF
+         M+Z+skRftkG3xkrztrSbcg3PCRBk0p6dRQlvbhk7deAsVNj4AqfA27EtqcmwdjiHVsKW
+         cn0J1qb2/076Ds8xUMwpFqcew+Tfq1x4Nhis3hXq9chMwT4hLqGEcZWicQ9o6UpcBBN+
+         eMgyOYOBVEWXjUlnHpmstCycvAHgzVKyUmn7ahhHiAsfvtYsbcgVlr0hjlTlK3HZVZZQ
+         eVI8kY533ImVv6IcGWQ0IatOJO1zQQqJ5WFA8h2N6O5nxhprR0sjirJAPh3FuX6/q7UQ
+         DLYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796423225; x=1797028025;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=GqomdsyHsCGVHH/3Fy7vWmtZLMQxUVRhXYQFqsTUomw=;
+        b=iGmq9cHCyr0VZmjd7hunzkRlUJVAzIpHz3GowNKdUnYYaEH/7cYYPRQgTi+A2xLdCT
+         mdBw7CVBtF32Noa2It/YgvDa5HLx2JRr6k+f/TO+WqiqFgDRQxYFSIL2ObTyNAbRXzQu
+         UfSfaILPCHdOdnLw2XtqVTTnZD/JCneCoU9gxeGGeYLSZYBuso922xAIe5jJDY5ikdSD
+         Rm0iBBm/j7nWZ3pxG7MDIB4MvV6CeAkwy57Xn/NACVmC86ZsB2vOVWoxYXhH66KWB3QX
+         xd3UnyZ/GwIEBOAaB3vg6yNSZYPKksflySUiH4nXSZuhxLQnHSrEw3Qynx3n2EMEEjLk
+         32rQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2xNhOAjt3w4HOfqPk6r/nUVISelskGorAU4F1g88qUV2swXpki6OJiyOefe02bEnx6/XUZ6rtUyO437g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTo3ayEwsxI3KazVLKfLfAgCz0XM+ZOK4mk7Iuz+XsQd5375h0
+	lZ/jOpVQxA7rdHEttvzGZFZrclGlipQxQra6kDrlBa6LHKu46FoIk8lO
+X-Gm-Gg: AZFdTZcEw69l4gAW0SCMbQ+0pxR17pmSKKvMnaHoG6vhV/0K2EVAiDVg25BEBFw2Hq7
+	3rJ2ttLIb+6Asz/VdeFwR9cHqpR0Cud6JiUiGbtqLkoBtfuKLr3/LfozPQMlpFChvY8GVF0Qopm
+	CpJ2SmybGrW44OP3n1lhYp76RPL0YQ/Tz5Mp1l3nTSuxWtGqtsteekaE7hbCN/gZiEG/FO9BhAD
+	wP3q/nm4/F7IRQoxyCpsQylyol0TBred3XwRa5rvDaMVff5tEQV8rFCCMDpF1wb/8Zdyay9Endd
+	7KIfGcnHxwBJfDAIJRwD4HgscGAcBLAt+Yl1HlNULS5rOjmStTaNiWTLTvBNe06zgztiKVUZQjw
+	IX++vI3YZ1d5y8MEBCgmwIDcDl/83P34inXJT8g1ESP7/40RQ0y3bClcVDwBheoy9yjJG2jzVIi
+	uF8K9XQ1vA5vPgMq+YExNqfoejnBG9YNRRDlz3VsT95wzeATt1i0l1OyTwku/ciYJf+rkCJnNN3
+	Me8GhvFUebR6Y5TxmcFnx6k8oTuny/ew4fa+dcmgTq2CU0PxcHSJ2h2BMWNNAIEmNY+nhpQnnXp
+	agjV8TOfGElAsRPAWsPiHiWUgT21/fEyKxZsjEV0sDWgvPw64mtWSplbwwHu+j3L2XQee5FP8cj
+	Lt05EHPlJa1OBvRGIG+O5temZSgEU0gQjRqpbWCrlu17WI1RDf5BOATMntsQ8xZRVT5QUl3v2a4
+	kppfz7HPymCBeSi85LJ9hya2zQj2502mQTsbi5Fp32nbrQ2VIG8b0yL1Y=
+X-Received: by 2002:a05:6808:1383:b0:571:3ee4:9a89 with SMTP id 5614622812f47-57f207adab8mr4107581b6e.26.1796423225280;
+        Fri, 04 Dec 2026 14:27:05 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f65fed6sm2407306b6e.4.2026.12.04.14.27.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:27:04 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Fri, 04 Dec 2026 15:26:58 -0700
+Subject: [PATCH v2] mtd: rawnand: r852: disable the engine when card
+ registration fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,64 +93,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq/amd-pstate: Drop refresh_frequency_limits() from
- set_boost
-Content-Language: en-US
-To: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>,
- Huang Rui <ray.huang@amd.com>, "Rafael J . Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Perry Yuan <perry.yuan@amd.com>, K Prateek Nayak
- <kprateek.nayak@amd.com>, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261203130758.38506-2-farrukh13hasan31@gmail.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261203130758.38506-2-farrukh13hasan31@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-submit-r852-registration-unwind-v1-v2-1-dd0e9ccfe31d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOTQ6CMBCFr0K6dpQ2FIgr72FYtGWAMVJMWxBDu
+ LstnsBkMsmbn++9jXl0hJ5ds405XMjTZKMQp4yZQdkegdqomchFyXleg5/1SAFcLQU47MkHp0J
+ 8gtm+ybawcJCmMtgVWqoqZxH0ctjRepjcm5+OlAeakMjpQiuPoJ2yZkijMbQXq2xsuIa0H6LN5
+ D5HyoUnzl+BYnFAWWgUppTCiFs/KnqezTSyZt/3L+Lzb0sGAQAA
+X-Change-ID: 20261108-submit-r852-registration-unwind-v1-5c7cef4b5a70
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Maxim Levitsky <maximlevitsky@gmail.com>, 
+ David Woodhouse <David.Woodhouse@intel.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
+r852_register_nand_device() enables the NAND engine before scanning and
+registering the card. If sm_register_device() or device_create_file()
+fails, the error path leaves the engine enabled while card_registered
+remains clear.
 
+A subsequent removal work item sees no registered card and skips
+unregistration. The device removal path also returns immediately from
+r852_unregister_nand_device() in this state, so neither path disables
+the engine.
 
-On 12/3/26 07:07, Farrukh Seyer Hasan wrote:
-> Commit 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request") moved
-> the boost QoS update into policy_set_boost() after calling ->set_boost().
-> 
-> Because amd_pstate_set_boost() still calls refresh_frequency_limits(),
-> it evaluates policy limits before policy->boost_freq_req is updated.
-> Drop the redundant call, matching cppc_cpufreq_set_boost().
-> 
-> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-> Signed-off-by: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
+Disable the engine in the common registration-failure path after any
+required NAND cleanup.
 
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Fixes: 67e054e91924 ("mtd: nand: Add driver for Ricoh xD/SmartMedia reader")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/sashiko-outbox-204169@kernel.org/
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v2:
+- Rebase the registration error path on the accepted card-detection fix.
+- Link to v1: https://patch.msgid.link/20261108-submit-r852-registration-unwind-v1-v1-1-e54be2c652c2@gmail.com
+---
+ drivers/mtd/nand/raw/r852.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-I'll pick this up.
+diff --git a/drivers/mtd/nand/raw/r852.c b/drivers/mtd/nand/raw/r852.c
+index 4d95795e1c3a..84d9c60d7909 100644
+--- a/drivers/mtd/nand/raw/r852.c
++++ b/drivers/mtd/nand/raw/r852.c
+@@ -655,6 +655,7 @@ static int r852_register_nand_device(struct r852_device *dev)
+ 	WARN_ON(mtd_device_unregister(nand_to_mtd(dev->chip)));
+ 	nand_cleanup(dev->chip);
+ error1:
++	r852_engine_disable(dev);
+ 	/* Force card redetect */
+ 	spin_lock_irqsave(&dev->irqlock, flags);
+ 	if (!dev->card_unstable)
 
-> ---
->   drivers/cpufreq/amd-pstate.c | 6 +-----
->   1 file changed, 1 insertion(+), 5 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-> index 69bfeb923a53..03444a81855e 100644
-> --- a/drivers/cpufreq/amd-pstate.c
-> +++ b/drivers/cpufreq/amd-pstate.c
-> @@ -899,17 +899,13 @@ static int amd_pstate_cpu_boost_update(struct cpufreq_policy *policy, bool on)
->   static int amd_pstate_set_boost(struct cpufreq_policy *policy, int state)
->   {
->   	struct amd_cpudata *cpudata = policy->driver_data;
-> -	int ret;
->   
->   	if (!cpudata->boost_supported) {
->   		pr_err("Boost mode is not supported by this processor or SBIOS\n");
->   		return -EOPNOTSUPP;
->   	}
->   
-> -	ret = amd_pstate_cpu_boost_update(policy, state);
-> -	refresh_frequency_limits(policy);
-> -
-> -	return ret;
-> +	return amd_pstate_cpu_boost_update(policy, state);
->   }
->   
->   static int amd_pstate_init_boost_support(struct amd_cpudata *cpudata)
+---
+base-commit: dab547f4666f6649360053a95104b8c4480f46a8
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
+change-id: 20261108-submit-r852-registration-unwind-v1-5c7cef4b5a70
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
