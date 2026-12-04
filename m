@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357305;
-	b=dkrAvlUEA3cGdWvFQFH987YDPdTD23rNxSzxeTZXSSYCrYQW26JCb0S8ffE7BBIpeJaz
-	 a88HPMYs5aLEreVLxXIteokszpsLeP3MlGrQ/aZQ1bODY8n2VD5UbKc+bSuUrZv4P0H1b
-	 Y+sZfsB9yiDGKLHa0zy/j9a/SdcIh6F+6Am9v6KXexzR1ijD0exZDgMrPvpPuIV4Uag2V
-	 ddBxr2JXCwsUA8FdxpLKKUewsmxVSk0k228of+nCv3qSk/JdHd5lzX7k1YSy171BHAJGD
-	 R/mBu3GncteRQMzP2aUVpDQ40gZaJs5Z9bb/SGfiA/ipFKtTKMozPLJ2onucdpe6CtA==
+	t=1796357320;
+	b=XQiyWnz1LeEENLGVvUBAdmB0lp2Lj6hreRl6uIUTcrEAJJ+GiVFJuXQRtjDOLQDFtFn9
+	 GOZHk+6rIPhSAdWvuy0AOzFq/icwFRu7K037Kwx92Ik37/aOvYGNWYcBfDUCBGjf05CB3
+	 F4MgQYmRMP65Z8o9kfOXQyGwxrL4w7bDRhC2WH47+w/t9SqARVYcK88mg4cpVNMEK7tQt
+	 ewjQedyeR+Yng2o+8KpQuzXVLxqGPsISE/gdvC3dikcmc5I4lBBRzXHp9FxqSduIVfjht
+	 WQ1+tQAkQEhYH1U9x8cz+0h7GBjoAX1vrc0iiH81P1r0oYhpG01QMk/nvRi6DWV5PNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357305;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=vGez/Kv8mV1nzxQ5UJgASQC1l2yoPB8BZw8vnRHGpJA=;
-	b=1RLmgoyFrwlMVRP1zfhKvWqa/QhvwEMXNFHSCZz0bXQ1c8d8fvdUTXxUJYNrVsDndiZU
-	 eoYih9KbmCNA5MtEuxdiEFLPAGMGmoVV9sF7AOyAuJhZrQ1WHoWc0Ce2Ip9iJp+5UO4KK
-	 KMyd9U0hy5iFi9W5Hq91AARXvlWyTYJPv5IY6XqbUp7Lc7QwJIBGzB33kxE3OTz7AJn9T
-	 accsWPv1aq3p4gTDaREAB3vJ4jh9V4M7u2b7djfVTbF/ZxLcc5RK1Lmhv3uWfEIY2Scxx
-	 FBj38013KtevbBsycXj7x7KKAndtdEP/tRNMoZewoKdpEmiDPDZ8UO0Pw/hIOwOYAfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357320;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0JFnRwmlJdUK9sGu7YmnsEtzjik/IN8PB76nIp7zrMY=;
+	b=tNur2A+SSSO3RsLWX6pNkUQLd5o9P22GbcpzdjMbbYEuMieEulibE/2JvZ7E2R6lyFsS
+	 P0agMyiaqFttHLWbYuodRa2jI221Irg/Yu1j0ulWIkxx5mh4vNj66PEd1EAhCjdctETEZ
+	 LNilcIezLxhSOuSHce7EpsXzsWn2fjD1eieHcYn05H4ERvoD4LZcm4MS/VAnJDOdBiSWP
+	 X4Zo6FU3meZI2uuF1lN8QyfJMWImRBssOveDInJDXGPJphdSJZONhvhJRXTpGtAZT7iNH
+	 m3hgADa/W0+pY6LuFYgEFkMVozsL/KP1YKZYu4wS+sM4oNcv7X77kJBVVl9X2Hx3Mbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gh8olQCu;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAIxomvK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C030E606A322;
-	Fri,  4 Dec 2026 04:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C030E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3B7606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gh8olQCu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vG
-	ez/Kv8mV1nzxQ5UJgASQC1l2yoPB8BZw8vnRHGpJA=; b=gh8olQCupEA1CGJ0tk
-	xBJ6DbAmVGtKCF2IK0Ydq1oJjrx6E5SHIYVfIezDhnQ4HEFuyRaQf0n81wposGsl
-	NZeuSjjuiIT5GKdsWtZjcidsj3dhrWVZq19Q6u1fH4cdTcE/axHrFslf5e/RGOLV
-	STEM01qz1u+l+O7X3+TRpWqL4=
-Received: from SYPC (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDXlDuZPBJr+C+lJw--.10125S2;
-	Fri, 04 Dec 2026 12:07:54 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Freimut Diener <freimut.diener@posteo.de>
-Subject: Re: [PATCH v3] usb: phy: generic: request the vbus supply only when it is described
-Date: Fri,  4 Dec 2026 12:07:40 +0800
-Message-ID: <20261204040740.494080-1-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261120233922.2691166-1-hsyysy@163.com>
-References: <20261120233922.2691166-1-hsyysy@163.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAIxomvK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9751F000CE;
+	Fri,  4 Dec 2026 04:08:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796357320;
+	bh=0JFnRwmlJdUK9sGu7YmnsEtzjik/IN8PB76nIp7zrMY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iAIxomvKjn7oJa5yjQFo9DNPcp27btLl2JMq3EyHsUcD44+JjXGm4WnLN46Ktr4KG
+	 48zQQ6QfHV0fj1NbqjnEigLNi6wkdAmSap7cPrtnwITtDIoGjz99BwNEZDOAzhzalI
+	 5nyiSzdpg820PS8PfCbMnH8ZRLRWYK+atxJDWMG0=
+Date: Fri, 4 Dec 2026 05:02:55 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, arnd@arndb.de,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] virt: vbox: Do not report user namespace root as root to
+ the host
+Message-ID: <2026120451-dismiss-crisping-5a6d@gregkh>
+References: <20261113090758.87172-1-dennylin0707@gmail.com>
+ <aa4fecc0-60f3-4888-8a78-64e3efb7e096@kernel.org>
+ <CAGEkeHeh8sQ6FzgEtDoNeqVtEqadDZJSzVOmOCLTJZYkm9eK-g@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,25 +56,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDXlDuZPBJr+C+lJw--.10125S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUUuWLUUUUU
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hqUyGsSPJrDFQAA3h
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGEkeHeh8sQ6FzgEtDoNeqVtEqadDZJSzVOmOCLTJZYkm9eK-g@mail.gmail.com>
 
-Hi Greg,
+On Thu, Dec 03, 2026 at 05:03:32PM -0800, Hungyu Lin wrote:
+> Hi Greg,
+> 
+> Gentle ping. This has a Reviewed-by from Hans. Could it be picked up?
 
-I see this landed in usb-testing as dfece7fda33d ("usb: phy: generic:
-request the vbus supply only when it is described").  Thanks!
+I see no context here, sorry.  Remember, some of us get 1000+ emails a
+day.
 
-One small thing: the applied commit carries the v1 body, so the Fixes: tag
-and Freimut's Tested-by added in v2/v3 are missing.  The code is identical,
-so it is metadata only, but without Fixes: it won't be considered for
-stable.
+Anyway, I'm digging through my queue now, already processed 3000+ usb
+patches, will get to these in the next day or so "hopefully"...
 
-If it is not too late to amend the commit message, could you add them?  If
-usb-testing is already final, no problem at all.
+To make things go faster, always help out by reviewing other people's
+patches.  That way yours go up the queue.
 
-Thanks,
-Yang
+thanks,
 
+greg k-h
