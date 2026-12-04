@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358822;
-	b=Ux5r2JSGlO6ujjMxzaZgo93J0mgJ0NEyA+X8hELnqXR4eFe8dnY//6gXllJs/8qYMqnM
-	 lsUqa1FBb5P7+sTEBMcVi+bXlvNqZ3zWGa/EdbTfLnZ4Hg9jgk+k53bffiXjvJrMS7HWZ
-	 F1p11Rtkadx1VsX31WZtZa8hCtcbcjSC6gixk/elHsHu33cBZreInrBGL+KeE5+FIvzZp
-	 8dOVDcXFI/Yt3IlOQ3q3Vd1ioLR2ECua5cnIfUaCF7jw32NPEpmhBWgYS7La5RzZxUaTY
-	 WymG2d7nFxoPWaHk5L+RUql0wK1O/jtNKnw8YJn9ra1S5I7Vx0bxCd5/bo4zU1uu2sQ==
+	t=1796358823;
+	b=FXduhI1EnaSm/uwodSxgJGk0bVmIQMNbbi03wJ7obFoJTp1T75Zqatw/iScVSiSS85gz
+	 fsh/E/yw2j+BaEb8ZJelQF3B9ZRC/UqebR3sUmxNug+O5tf+a0NRmUhEhSs0dfP9DQFC8
+	 w0q2DA0rf+6sDGWRKPS9hCG6xjijNLaBicBPAbZF9B520SKX9zEIF3YcJM8ufqwI0jLJl
+	 mCYW+9cP7U65Dfpk2CgdV1hOBLKt8hcAhs9LfNAtf/ShVMRYP4f2B0E52KTHBB+27JgR0
+	 7J5HLrHie2/TC97BDbRcpngrbFsf4B6GwGwvBQcel1Ol3THl29f5+PjUqyg4M2bFing==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358823;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Content-Type;
-	bh=x0Qj6RialgoAc1bduQXLO+qvmKqc+JS9sXs6RJcnZuA=;
-	b=xB85pAf5TvGbKBgWriyx0jod2iF9ldBkmH+QNZS29Nm4v8/UcrkDuAOSJNrMvg01Btv9
-	 p+ll8zirPp/nRCAMSLDMk//puLAeSjV3PX2w3hO4+UPB358uIKNc9XuONbqPWSfmXAEDX
-	 Gcb3OF58a6omRpa10J/lNbayYozZPRP6jcxm75w7f8LaCFpGNGJRXb5xSlx2ME3nhv60q
-	 96VpscyjGcjBIEvFtmRJgbpN6fAz1qdqawlJ2tOjoOkddk21Yk1eCNtzWRTvyGYe0PIaG
-	 V7eE9MjR+GrhuljeY3w0wc5xqfAnzre0wtQC7fcir15yxox1hxBXSYHn1V7JXArVL/Q==
+	bh=DKm/lVZ8pmombeqppCByA/k81I+aCwCY5yeOFau0rFU=;
+	b=Y44cU91eedowiz2zlKUQzhouuwaF0zaJG9XziMto7lvB51mP5jgFCYysXhHadcDyqkx0
+	 teQF8x4lwDB54Eck21WmA14br6wecpwaTYD6HdTjGEejLJEYohaol6q/MRLYsUBbD18Lx
+	 kqoL0L08J13Z09mUKl3co5F4Ul85q5xPcbLE65OwEl6Q0ANUY+PPOSxWOY7sqw2X6nuZC
+	 QLfyxAMwAsNg2LjalhtlS5LwHnLVhXIm6O8DfdBOqfMvKgxyyLmS/c6UCPkQEW9+D/EYB
+	 xEocNET8Il6EP9Q1Ba4bnkgyRe95rWVP4OyfiKyH0xyT4j+nZ810tF2CfY5XYrR9ULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40774606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CAD606A6A6
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40774606A69C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CAD606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86285932977so755947a34.0
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8628955a085so464525a34.3
         for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:33:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796358821; x=1796963621;
+        d=1e100.net; s=20260707; t=1796358822; x=1796963622;
         h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x0Qj6RialgoAc1bduQXLO+qvmKqc+JS9sXs6RJcnZuA=;
-        b=J9Iw1CQdV+iMq9JV+I+CFKnQc4vcFBIdhyQ6zXebvyeG1xlOUmmsAkudGti8OrPQo1
-         wTcDWfcEKRE97rcsjcSG4mVPsABPxZB0m9wP4NNSqRMoJ+I6HTR/A/a7BG2ZB9XiR4MK
-         4bGWMqSBvt2r7YRpM/uNtyD4c8Bu+F5NH7hg4RhKeZyFaVrQp/CGU2ANdUf/CcMsj1Z5
-         igAYc1htxWoC+LsDjSIuDHTnbWX8kGHvXrEMMkkw6NrikvEkr1u96zpJlx8Bt2RHBAGn
-         +gjcfOOkpbd2oIszJkgN76c1WRPXBuKXM78l2pAKONfDfF1RXqt/GrkwBF4exa5BLs+9
-         YlSA==
-X-Forwarded-Encrypted: i=1; AL+hErEDfu8veM4RJ9iMR+dzFlBXpDxPN2k0esayk+B7/b5BttDzXcRu6SzqS5D3dzi8II49odqcQi+wnjFWW+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/P+oHcdoyaZjjI+MqRKiVvPDxkjBpfFrkB+BFm15Co25FccXiy
-	TWPiLhvDmCJzzwqdjuPmFa/+q+I1xGG1uNP4IzqsqU/yL7fzCgUW61UZJZfl7rD/v5kA+1nE/GF
-	58K2X1nYLNPQbOkQr0ERMjMJnEFRyhu49QtwWyiKmxabLe7fqAflkaaPvgX8=
+        bh=DKm/lVZ8pmombeqppCByA/k81I+aCwCY5yeOFau0rFU=;
+        b=xr1AwosxsM+08qmXptWDovGWhwo9Vy0OjXeD+oSe1ZMd3g62CAJfShxcllxWxg+oZf
+         Ya5vJE8krX6pk1358cs+pwI3AsTVgKB9r+lV5cF+XjqxAAmamofXpxeDf3Wp24cGKEwz
+         fZMC4DACjP6lSLpO2hegYvqaKcf38YDab3gb4LAcKzvzkPOFHavrbvMb68ZNkZmKsvZe
+         Sx5EEd4xr9fa1j+KYPIJcmPjLdEMA3P360dM2YrHuDP/Rm7bAIxbSd1lnu/b1q/hEBhq
+         PzDvde2wNpdQ9ySoo+Ava1mLegCIiEoVqqkfVsGe9kkiZkBI6iqLtToIRA1jvWbpO0fP
+         njIw==
+X-Forwarded-Encrypted: i=1; AL+hErHn7qYlJhH4NExLcQ9E3I63mPoDa2Q5vB+2qlkWiuy2I8oK42Z5que/Xn8KMnOT71Ted1ZwP4R4dgPLuvk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8N/pR2hhBBYiI/xd2V2tPCWrR2mIN68j1YAxKtIYSkn8Aa0/FK
+	i0p5sYHXGleLN9RIdkOxRVZtogq7jlT1hWL7j51R77e3G/UBeOhGeosvq9A9y8mssgSTxEYqHLA
+	J8loOUF+t1E5r6RnVR6xHiFPxujJ1zfW7sePZMwPDiWRDGAK8SlSF0dVAkEY=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,51 +58,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:f003:b0:71a:fb85:d05e with SMTP id
- 006d021491bc7-71bf1ad0dc6mr803734eaf.10.1796358821312; Thu, 03 Dec 2026
+X-Received: by 2002:a05:6820:c2cc:10b0:71a:f794:49c2 with SMTP id
+ 006d021491bc7-71bf20764eemr543945eaf.55.1796358821977; Thu, 03 Dec 2026
  20:33:41 -0800 (PST)
 Date: Thu, 03 Dec 2026 20:33:41 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1242a5.22b41460.29d412.0203.GAE@google.com>
-Subject: [syzbot] Monthly jfs report (Dec 2026)
-From: syzbot <syzbot+lista73a0e46329be7b082d5@syzkaller.appspotmail.com>
-To: jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
-	shaggy@kernel.org, syzkaller-bugs@googlegroups.com
+Message-ID: <6b1242a5.22b41460.29d412.0205.GAE@google.com>
+Subject: [syzbot] Monthly netfilter report (Dec 2026)
+From: syzbot <syzbot+list1b69d18386a0eb9cf6e5@syzkaller.appspotmail.com>
+To: fw@strlen.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, pablo@netfilter.org, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hello jfs maintainers/developers,
+Hello netfilter maintainers/developers,
 
-This is a 31-day syzbot report for the jfs subsystem.
+This is a 31-day syzbot report for the netfilter subsystem.
 All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/jfs
+https://syzkaller.appspot.com/upstream/s/netfilter
 
-During the period, 2 new issues were detected and 0 were fixed.
-In total, 64 issues are still open and 73 have already been fixed.
+During the period, 0 new issues were detected and 0 were fixed.
+In total, 11 issues are still open and 202 have already been fixed.
+There are also 2 low-priority issues.
 
 Some of the still happening issues:
 
-Ref  Crashes Repro Title
-<1>  111552  Yes   kernel BUG in jfs_evict_inode
-                   https://syzkaller.appspot.com/bug?extid=9c0c58ea2e4887ab502e
-<2>  51235   Yes   kernel BUG in txUnlock
-                   https://syzkaller.appspot.com/bug?extid=a63afa301d1258d09267
-<3>  9707    Yes   general protection fault in txEnd
-                   https://syzkaller.appspot.com/bug?extid=1d096d31de6a0491b55e
-<4>  8303    Yes   kernel BUG in dbFindLeaf
-                   https://syzkaller.appspot.com/bug?extid=dcea2548c903300a400e
-<5>  8235    Yes   KASAN: slab-use-after-free Write in dtSplitPage
-                   https://syzkaller.appspot.com/bug?extid=a939a1121380d3212940
-<6>  5563    Yes   INFO: task hung in lock_metapage
-                   https://syzkaller.appspot.com/bug?extid=1d84a1682e4673d5c4fb
-<7>  3328    Yes   UBSAN: array-index-out-of-bounds in dtInsertEntry
-                   https://syzkaller.appspot.com/bug?extid=5f7f0caf9979e9d09ff8
-<8>  1353    Yes   INFO: task hung in lmLogClose (3)
-                   https://syzkaller.appspot.com/bug?extid=c824290332add8067111
-<9>  1150    Yes   INFO: task hung in release_metapage (2)
-                   https://syzkaller.appspot.com/bug?extid=5570e0eb2edddd308514
-<10> 1072    Yes   general protection fault in diRead (2)
-                   https://syzkaller.appspot.com/bug?extid=8f731999dc47797f064f
+Ref Crashes Repro Title
+<1> 162     Yes   INFO: rcu detected stall in rescuer_thread (2)
+                  https://syzkaller.appspot.com/bug?extid=d5f7a5097c24c7c2dbbb
+<2> 9       Yes   INFO: task hung in nf_tables_valid_genid (3)
+                  https://syzkaller.appspot.com/bug?extid=83439cb981624bd8d068
+<3> 207     Yes   INFO: rcu detected stall in br_handle_frame (6)
+                  https://syzkaller.appspot.com/bug?extid=f8850bc3986562f79619
+<4> 160     Yes   INFO: rcu detected stall in NF_HOOK (2)
+                  https://syzkaller.appspot.com/bug?extid=34c2df040c6cfa15fdfe
+<5> 152     Yes   INFO: task hung in nfnetlink_rcv_msg (5)
+                  https://syzkaller.appspot.com/bug?extid=c4b20b80ee6a7a2f5012
+<6> 112     No    WARNING in nf_conntrack_cleanup_net_list (2)
+                  https://syzkaller.appspot.com/bug?extid=122256c3e2bf6ec9f928
 
 ---
 This report is generated by a bot. It may contain errors.
