@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370291;
-	b=Dd3LzWh00LfEUxRnxSx/5gCl5qNyFow/I7dls3o1qOW0LJXgZy5W78kjIPGZn4CfxgK6
-	 WSQvGiRVgW9KUb9hxLD94l9CHIWej9nQvreSQq7VtCdSEOBG5tpB8LOudvoS8f7ONz0HM
-	 THns4hU4e252uWgpN3dJAmIl1iHfV80eHTJmazhJ2uXEMMqHbKnol6Ujd0D+tofKas/ML
-	 Pe/zRgmU8pR2zVHkwg7vKJpyedMMeLiuuaRF8edFtg6lTr5J4wOWKbhlxCrd2LutCar6x
-	 HwTHzsE/tPh4mZRRkgte6TiK9Uz84Ul405+qlpqpMvFq6OT0zqra7acYNyJ/fmwCg4Q==
+	t=1796370414;
+	b=oFR6sqnySwWD2HWcgvl9svyiVhUIugplI7bPLNG6Y2Mmf6Mm7nrAV9I8I8lpaEoQuJiP
+	 Ty/Hw7dhi//sD2Qn+BXGfd23WpcbrK3m1JofgiBhVtqdSuCehjQCAqYtBgGjvyxV76H3e
+	 xddEXBLLCFkP/B7dPzEyjN89ltP3VFErg/U+K3sxPJO0RqQ9m5JVk/riSRA6h6qMEDMU4
+	 OLHdeyw1luo/C5u7eGu4uIToabhVaBSUznk4TgeT05vRms4BHBsYRZdNlEbSKQEK7cfaW
+	 Usa4nslOiD/HoJKQpX71PpHqEKuiR4fZhy/WMKaqGbrA2k0fggLSweVtJxSymMpnr8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370291;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=;
-	b=vJGcmmVnDiE8Zbd+38HZD+kjsLvlbgUIBWonTM+jqVo3MsA2uxQxitiedDybwY6abi7v
-	 mMDQYX4Bhy+spsx2Y0e4kA4RNs9mBwNAsK4SVHBYJs6y+T7osKtde1ZVfxcLCecckfKF+
-	 mLZmmpOMBz9ZIn7Xw/5suXtNkVHz4P/EQQmapDLwleVtBRrrTqEYzvWHbsjjqM74Ob/H+
-	 8LJitte+HpBtjF8IdxEVAkz31D50FHsGBlNr/Pn2BPU07wr+EptU4DrVXRiBnQGHHTXn4
-	 rBjXahfxOMAb3gG36fs2KUviZVTcEsD3GBu5a9SaB2xWbQQIk5VmtA9TjNqXnnumerw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370414;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
+	b=h7rE3NfmqEm51uYggTpz4QL8aKrJdwQgFM5B1kVEYQrlRX4RPzSp98XuB1XzYbBg7nhb
+	 qN/kOcnFlWuKeAmurdImFTQnxfuMfGJuvpUtpckKw+kO9nAZpqxZ7kuBjZFXaAUe08Cbi
+	 GU9dmcAw4lbmEJkQK+JCZpgTQwBEYyGjlxvc5F5Et5tog5EyigsHNgJetNXnuIdluq+r/
+	 dBOk3Lvp7C2OS3Ex9+bTjBTrKlV/TySUBueMlF+4RgCrexyjllMQAaJItkd2sVKhqCwMT
+	 MmcJ0UeBa4NgaG7rckCV5ywa8MJFm45/m/U/U1i3EZ2XzON4XVDKcuSLKQ9h+JI8mXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KuTM8NgP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dClurBsh;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C73D606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:44:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C73D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B846F606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KuTM8NgP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dClurBsh
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GJvo053351
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 07:44:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=; b=KuTM8NgPeBNbIYXo
-	u65s5FiGnKj0OJ1ict/+ns5zJ3XEjwQjnn/nhANS+TGKHHLDvAKOGQ/FYNslAC8C
-	DGPIaHjEBgwYrq/bWMg7DW34W0d1YN6va/9msfggnsbox3DSlZOYwDGwyzGEILbQ
-	BCBlc2KGpAeG8kADLjmQ3q8gsMI8rx3liP66TWdW8CfVqrXIsSOuUihohZP5hCNg
-	EPtjA5pBppaZQi4KLPj1bxlG7ezS93tZG80mhq4Fiw4YQzWr4fedGRkCjvHwLHkb
-	tjTy939rH1akdG6MYzex+XUTHxpgf/S16ZcH3GgcLcNdpJ9IRFfxQDvPuYkSaxKo
-	kde8CA==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7prehm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:44:49 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9495af07676so82962485a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:44:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796370289; x=1796975089; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=;
-        b=dClurBshx5gmR07YnXsDs3p97b2ixewy71a7U54cBQcsZJzx7HfhApTWbRFmiIy1F5
-         DqSQ03F5cPQPILUJ33ZkDiqr1LrpF5/oCVi09Akp6oy1Ak6crJQX+Mw0r8n55isNOCrx
-         QVJi480Nj0iPrF3pmwg5JuglIuSJdjAIpshAvyj+W3jD3oAuFOKjvjUyHd/W0MQvU6tk
-         Hem4I6kf3wLeLXmQmU1BghyBHtbvFVd7WbVfJdNfES68mN6YyBLYIAzQExNLunvNMY1O
-         6f9/2IfxSgR0Mr1wDhv14a4UkG/qk237pTHXLAbI0SX3PotI2jnsrKu/DGP1AfVP/lfw
-         KgQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370289; x=1796975089;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=;
-        b=Cy/FbQe/0NANEDzK7N8xOf8Q/nOINnD1e3OAG1H5vZEwHXQONi7XbaswV8yGeNWX/i
-         mAyu7NMqv1cEadwHP4/A6WHoA5DPcx9oKaB/Si5HmBQldJo0onBhhAnHLWANja0p4VFM
-         1gw7ZXGQITEXGMQb2CViw8GU6WNZDdsw04UgfUkBp+fnM8odmf8ex6C0ak2/gpg9jgML
-         MwBlpJpDrkIpeZ1KBfaysHtUHYZsmz5P/SKDuZeyw2hwJiywwJRFptDdM9Lcjs919YTl
-         VK1FLBTBJMKTVaDC+D9T1VSE5iPYXh2adtFGpVAu2iMn8CZi5gHP4QoDEKHT6YmM6vKq
-         Axmw==
-X-Forwarded-Encrypted: i=1; AL+hErHa9JBOj0OTRgB1nDbuOXXbAV3bTszZB8xlIFuoE/S4f/YTLrM699MfE7Mn4wXJs2Pi2rRU4fmyHl3/uFk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hjyNiK7R3wmLfnAPPb9RVwEeLd5Aoo6BgSBp34qK8QdLG0i2C
-	YeUiboLO8pcuMxuCmuKqOBiHYkI6NnQ+buNkem/qBLTZB8ACVJaycHvLdC7zjChGxnY6HwmDqCR
-	xsaoCEO9LpKdFH1JrzqVexEh7ZtX2Kv1yyPKy0OQhwh6G02hO1bW+u5xUVjm1sQKmEzo=
-X-Gm-Gg: AZFdTZfAX3UxXq0yYdB81wYxcnbhpXQ+fUfCe8wNLeU1P6HUaKwYlHjchf/T04/F9hp
-	8B3dysH+l2F9KTjgY9NDdUganM0ead2IoYxwisNFrk4qwga9VpqOx8Difp8xxgE3efX6VaH4Bw9
-	F5v/w3JDxARLwVOMC7Qr7s4w9qAt7yyrHutpMGDTpZ6dxBJSqBSbdMtjXkL0x2mvmlayH9Eq5Gr
-	RVly/pE+V+PpLedMte/wOS36gR/VzkwiXyIf/puzDbX6CL8qvdXsdvcBloqtyxzdwVg+CwGoXBz
-	7rJft5yZhxgJ9Psl2Ik1s4T/3/+2gnrMaaoo1iE7gsOVEbQzb/xprqCytXwjEDfguOi+3l+dN8T
-	kC+tRCseav6HV0LJlY3xtcpAgvsTItDAwuk52D9ceOmM2/QDD6gt3cg6tRAMwTQR/zA/AD6gtDA
-	szeU94VVkM87IR
-X-Received: by 2002:a05:620a:1999:b0:94a:86a:496d with SMTP id af79cd13be357-94a827d7769mr173069785a.38.1796370288736;
-        Thu, 03 Dec 2026 23:44:48 -0800 (PST)
-X-Received: by 2002:a05:620a:1999:b0:94a:86a:496d with SMTP id af79cd13be357-94a827d7769mr173068685a.38.1796370288338;
-        Thu, 03 Dec 2026 23:44:48 -0800 (PST)
-Received: from [192.168.25.64] ([94.155.124.210])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm149518755e9.2.2026.12.03.23.44.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 23:44:47 -0800 (PST)
-Message-ID: <39aeddf4-53b5-4057-beec-11d3ef4b1d94@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 09:44:47 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72DD31F00934
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796370414;
+	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=coh9OXVcSwgci+VWCo+LlRB19R0kw1/VWJrNAtYtTJeNKPoVAeSFDi/bCN7Dt5UcX
+	 aNx6feDUc02Zf81/4Lw5tIG892kiE0h0DAdas4Ka0nOvOBR/08Fais0uhYJhbhtT8L
+	 gyhzXuXq3iLlPgjju0mYCW46vkhmIGIGZ71xeF7pejXlx53CuUnCSzBam3q3V14nBZ
+	 qA6nJ85uJCSJnpchsIUCs0Y+pzo86inAmOL8FcD8o4zESoUued9T8dIUIHzvP8I1HY
+	 V4v47FA2Fbz3p6E6gUk5aKgXcFLKBqD1/hdMlPaA8hmsb7GX/MDBdfmuAS/NTvVBQJ
+	 YYJ7BnIiceUvg==
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so643796a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:46:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFYuus+GouPYq6jE3Y7B6/yMcu00OWXyPw+HkNSNKWqY/lMRccaaqwGY9OfGszrmWR4JHIY0ZEDYcVLuAI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Dpii5AuQgNLInVAy8O6rXOMfPE0TkKSBaLEzAL8QypWlcKrs2
+	xorUosVAtqJc/JNwHJKFw09irks2YsqZo7jpBwip1Jr9kxaGDQKVD1+8I8pUaoWAHfs21m8TSBM
+	JWHA70IgghyXPmPzWUo8HpJNC/Tr8Krw=
+X-Received: by 2002:a05:6402:4598:b0:6bc:a904:b39f with SMTP id
+ 4fb4d7f45d1cf-6bcbf046dc1mr630215a12.0.1796370413360; Thu, 03 Dec 2026
+ 23:46:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,141 +59,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 06/14] media: qcom: camss: csid-gen3: Fix the RDI
- timestamp controls on Titan 690
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-6-c271022b4b0d@oss.qualcomm.com>
-Content-Language: en-US
-From: "Gjorgji Rosikopulos (Consultant)"
- <gjorgji.rosikopulos@oss.qualcomm.com>
-In-Reply-To: <20261203-camss-hw-ts-v4-6-c271022b4b0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfXwBHH0RpJ7NtM
- nU6dwdTosGcI2nDmqrRmLPccA+jDlnmtagqOmjfeFsDhrEBIeL3VTilDoaurYLEPxcWBujEswhv
- cKqfvnJgiMUgkAULPXv9mKYRV/Z6UZ8OLBYUyill6mNb5ynbhzb3sQpNDNk91bt2+uUxKbmc41f
- ilQZruNprXB3QMgCr48KKyJP4iThzBSA5MHj1HlzRsjCYWKlAvpaFery9ID4FlsHb4ojgjsdZK/
- UMEhwTlrUUVm+IadPZgxWouZfyzt3Mwsh5WhdCXVMpErhcVTvW0yBLwTCr+O2R77VUOKMRW/ayz
- zpyZRBJQADvojPcZTeti2Lv2+h45Ze6gba2Uia9/AjFMBJRFA+79WrX1KbRaQrk7qsVMw6uvozy
- 5zrgyuO5EZm0I4dbiCP1VQGddcmp1ErDWVumIS6aNdd8qfK5UUCzNKbzfvuc2csmrwX0s90AY9v
- S4EXkPwH4nRzhyr5xug==
-X-Authority-Analysis: v=2.4 cv=DMUacCNb c=1 sm=1 tr=0 ts=6b126f71 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=bA9NzkR54MekYop0FngA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX17XAUjVUsSrM
- XnxjvHf4w6Z4W3vD3BZXSPOBOhSa2+HmlLc0iBZBcHfJGrG5M/kuM/f8TiB/m0FJp0p/0+bv8Vg
- 3+eHo4vd6k+ndYPo664xYtiFGki4eRs=
-X-Proofpoint-ORIG-GUID: a8PuMED2SmLz3kq1CSNpNMXMxGhQ6EK4
-X-Proofpoint-GUID: a8PuMED2SmLz3kq1CSNpNMXMxGhQ6EK4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 suspectscore=0 phishscore=0 bulkscore=0
- clxscore=1015 malwarescore=0 adultscore=0 lowpriorityscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040030
+References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+From: Saravana Kannan <saravanak@kernel.org>
+Date: Thu, 3 Dec 2026 23:46:42 -0800
+X-Gmail-Original-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
+X-Gm-Features: Aa3M54oi7V8b4yH40XbHnNrVX_O2ze0n5HAVZPe6XXOiSCHd1_5pQHhgvJk1Lqg
+Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
+Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Loic,
-
-On 12/3/2026 6:53 PM, Loic Poulain wrote:
-> The RDI timestamp enable and strobe select bits are programmed at fixed
-> positions in RDI_CFG0, but Titan 690 moved both controls to RDI_CFG1 and
-> narrowed the strobe select from bits [9:8] to bits [1:0]. On 8775P and
-> 8300 the current values therefore land on unrelated fields of RDI_CFG0
-> and the timestamp latch is never armed.
-> 
-> Pick the register and the bit positions per SoC, and program them with a
-> read-modify-write of their own rather than folding them into the
-> RDI_CFG0 value, which is where they no longer necessarily belong.
-> 
-> No functional change on the SoCs that keep the controls in RDI_CFG0.
-> 
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+On Thu, Dec 3, 2026 at 8:51=E2=80=AFAM Ulf Hansson <ulf.hansson@oss.qualcom=
+m.com> wrote:
+>
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
+>
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
+>
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
+>
+> Note that, the put_device() calls are done outside device_links_lock to
+> prevent a potential deadlock, in case it triggers the release path to run
+> for the device.
+>
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
 > ---
->  .../media/platform/qcom/camss/camss-csid-gen3.c    | 23 +++++++++++++++++-----
->  1 file changed, 18 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid-gen3.c b/drivers/media/platform/qcom/camss/camss-csid-gen3.c
-> index 6a538d825f78be5cf64691c351149b0a8fa68c3d..5dce6f722d05817f43341d22560cbe32def08cf0 100644
-> --- a/drivers/media/platform/qcom/camss/camss-csid-gen3.c
-> +++ b/drivers/media/platform/qcom/camss/camss-csid-gen3.c
-> @@ -80,8 +80,6 @@
->  #define CSID_RDI_CFG0(rdi)	(csid_is_lite(csid) && IS_CSID_690(csid) ?\
->  					(0x300 + 0x100 * (rdi)) :\
->  					(0x500 + 0x100 * (rdi)))
-> -#define		RDI_CFG0_TIMESTAMP_EN		BIT(6)
-> -#define		RDI_CFG0_TIMESTAMP_STB_SEL	BIT(8)
->  #define		RDI_CFG0_DECODE_FORMAT		12
->  #define		RDI_CFG0_DT			16
->  #define		RDI_CFG0_VC			22
-> @@ -103,6 +101,17 @@
->  #define		RDI_CFG1_PIX_STORE		BIT(10)
->  #define		RDI_CFG1_PACKING_FORMAT_MIPI	BIT(15)
->  
-> +/*
-> + * Titan 690 moved the timestamp controls from RDI_CFG0 to RDI_CFG1, with the
-> + * strobe selecting which event latches TIMESTAMP_CURRx at bits [1:0] instead
-> + * of [9:8].
-> + */
-> +#define CSID_RDI_TIMESTAMP_CFG(rdi)	(IS_CSID_690(csid) ?\
-> +						CSID_RDI_CFG1(rdi) :\
-> +						CSID_RDI_CFG0(rdi))
-> +#define		RDI_CFG_TIMESTAMP_EN		(IS_CSID_690(csid) ? BIT(4) : BIT(6))
-> +#define		RDI_CFG_TIMESTAMP_STB_SEL	(IS_CSID_690(csid) ? BIT(0) : BIT(8))
+>
+> Changes in v2:
+>         - Move the calls to put_device() outside of device_links_lock. Sa=
+shiko.
+
+Can't we just delete the device from the deferred_sync list in
+device_del()? Wouldn't that be a much simpler change?
+
+-Saravana
+
+>
+> ---
+>  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 31 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..1c394714d6b1 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
+>
+>  void device_links_supplier_sync_state_resume(void)
+>  {
+> -       struct device *dev, *tmp;
+> +       struct device *dev;
+>         LIST_HEAD(sync_list);
+>
+>         device_links_write_lock();
+> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
+)
+>                 goto out;
+>         }
+>         defer_sync_state_count--;
+> -       if (defer_sync_state_count)
+> -               goto out;
+>
+> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+> +        /* Stop if sync_state got paused while unlocked. */
+> +       while (!defer_sync_state_count) {
+> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
+evice,
+> +                                              links.defer_sync);
+> +               if (!dev)
+> +                       break;
 > +
->  #define CSID_RDI_IRQ_SUBSAMPLE_PATTERN(rdi)	(csid_is_lite(csid) && IS_CSID_690(csid) ?\
->  							(0x348 + 0x100 * (rdi)) :\
->  							(0x548 + 0x100 * (rdi)))
-> @@ -188,10 +197,8 @@ static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8
->  	 */
->  	u8 dt_id = port & 0x03;
->  
-> -	val = RDI_CFG0_TIMESTAMP_EN;
-> -	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
->  	/* note: for non-RDI path, this should be format->decode_format */
-> -	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
-> +	val = DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
->  	val |= vc << RDI_CFG0_VC;
->  	val |= format->data_type << RDI_CFG0_DT;
->  	val |= dt_id << RDI_CFG0_DT_ID;
-> @@ -207,6 +214,12 @@ static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8
->  
->  	writel(val, csid->base + CSID_RDI_CFG1(port));
->  
-> +	/* Arm the SOF timestamp latch, whichever register holds its controls */
-> +	val = readl(csid->base + CSID_RDI_TIMESTAMP_CFG(port));
-> +	val |= RDI_CFG_TIMESTAMP_EN;
-> +	val |= RDI_CFG_TIMESTAMP_STB_SEL;
-> +	writel(val, csid->base + CSID_RDI_TIMESTAMP_CFG(port));
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
 > +
->  	val = 0;
->  	writel(val, csid->base + CSID_RDI_IRQ_SUBSAMPLE_PERIOD(port));
-
-Although i am not a fan of having all of those define wit is_lite IS_CSID etc. 
-It makes code difficult to track. But that is my opinion.
-
-That is not what this change introduces i am just noting. Appart from that:
-
-Looks good to me.
-
-Reviewed-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-
-~Gjorgji
-
-
-
->  
-> 
-
+> +               device_links_write_unlock();
+> +               put_device(dev);
+> +               device_links_write_lock();
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
+>  void device_links_driver_cleanup(struct device *dev)
+>  {
+>         struct device_link *link, *ln;
+> +       bool put =3D false;
+>
+>         device_links_write_lock();
+>
+> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
+ev)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put =3D true;
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> +
+> +       if (put)
+> +               put_device(dev);
+>  }
+>
+>  /**
+> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
+> --
+> 2.43.0
+>
