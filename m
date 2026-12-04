@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377776;
-	b=idnITqGA0WP+iFUrdHdl5qg8WC39AFuX9mF8DQL7kuLExQNOEsQMlsSyH1l085VlCrAR
-	 b3U8jAOLRHNhhuRaQ/U3IQW2VK/zXR9zBLr1m6Fvbbud9tYZF+8COO+Q0BenusJkVLZJz
-	 ZB61gvhiIQiszcpPz3HcD7HNwt0lwEFH18tlOvKUizvn913jaxYMaVMCzxj4/KYZHO0kU
-	 QaZ7Z2h6ODm9Ds5eJAHOBYapfrnlrxGNbulc/BHbtX2ofLtRVHC/YmXE7hZeXtgk41pJa
-	 D3P0ZFSVg3SaWIFajqX7PWA+oxDv07IQXG7hxHw7fiWbFF86QLLfv0nScff+Kw0UbKg==
+	t=1796377773;
+	b=maPc6pfvs7xDi83TSAPrwMYYLzFS/FP7BYwGu6H8bTmnQArT8w1zJtyfCjzhDLMH59Tj
+	 MUvGvHT4SwSVfEZ4JHZ469ileyFeLdmopmZtGKJCpQ7xGpJWuq36kfK/irOkMCb4j0HnB
+	 mvswfBbWqbn7dFUgPW+eFz0SoQO9U9iae2Qhma1Uk5Zxkg+5jQsct0ToxFrh7eOB00W0F
+	 ZgvNir+LwABTOmlFZPEJ5Ij38U4ulYPvhSM65Hfnug0wcnRTPYv13jA5wmkaaX7YsKttt
+	 JpHO1M4fG0H4Ndpekke6/5B040tsfkhls/Mg39I1BxFqAR11hTYpwhJZm576t42gV3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377776;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=J3vUHhVRJsSdbndIQiCvV93SXI3h57sB9uQggB/V6uQ=;
-	b=HBo1vpokLLvRzu/k5tM2A+SGzHZubhNwVl0IFp9x3fepQMTku+2t2UQejeXMooZJ8gNn
-	 BGFv3OQ/MNBcu+O4pup6ZvqOWnPwPhq7qOGzsOYT2GOnycNKT+MHRBDs1+lcBZj7FkmNW
-	 wMeX93cNzKZN0+u+IVohCwwcYOE9SR5XU5SuBDearpZHW6bdf7wCzGVveLaLwew0kSvug
-	 R8z5RQayoDLLliVsUhgitgfG7dpFTz2zSHDMxD6O76WHuoU1/5yTEdOC3kk5YUEH2YpQK
-	 Hkh+2WQqdUoVxIQlgh71isfbC/1cF5f3em8pVf748cKBSb9fhmgSovLOsu7IcNyaEIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377773;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wo2RTDmEDPAh7dQVkRKRiqfhV6ioHdB3GvHT/uMnOvE=;
+	b=I7GkDOu9LLl8Owm9D/XwzhlOoXfEDf2Nss3rEVEAMMUYF0Te9LDLjHXUdQ7hMVCT/A+z
+	 5u/weCQDK7jwtAjQKWxn1ihedcBbygcMFAdhk+Qpn4OoH6mZLgvu9mwHIUADARrXEECn1
+	 ah5cuuzOFby85ryYGkfibuGpI4v3FXNungMPmUh+6BnQP6lb/gezXV7iGN5F4b3PWO28F
+	 CKHa1vMBFbQ7lJ4AmEgIdEoeBEaPe9G50Bri/7atuy6MrRJ8n0dWQB4jJy4DlxHNsEIHY
+	 4CnbuR+N8j9WKp3hvphRi6w7QMYTpuoY8mxkijXSKocLhrQPM8+9cuNFyAgfWJlhZEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YbJ6ndpH;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GueSlw23;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCF3606A680
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCF3606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02C0606A33F;
+	Fri,  4 Dec 2026 09:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YbJ6ndpH
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796377767; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=J3vUHhVRJsSdbndIQiCvV93SXI3h57sB9uQggB/V6uQ=;
-	b=YbJ6ndpHnqOJVroAlwo4eZgZnhjEamL9cDaW4fI9jk0dullGy6E5cn+niuJ2MYJwzuHuh1A7piRc7bnFc/rV+eJL9I7BK8/R5BgJ7i5ArEVMzGUtWyKcjsXTSoRmTv0jekCzXevi3/OTe2dtwBGzEv5IsiBAD4OtZXjcUp+MyRQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGGtIWl_1796377764;
-Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGGtIWl_1796377764 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 17:49:26 +0800
-Message-ID: <3e173239-73e2-49e9-b0b7-49e40635cc67@linux.alibaba.com>
-Date: Fri, 4 Dec 2026 17:49:24 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GueSlw23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F71D1F00934;
+	Fri,  4 Dec 2026 09:49:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796377772;
+	bh=wo2RTDmEDPAh7dQVkRKRiqfhV6ioHdB3GvHT/uMnOvE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GueSlw23s8/Lyyh66e5yPD7VCbU1K4wPeL7FAnz31JX2QdY6XBebLvIKMzW5aP9mH
+	 PdtuSRaILnfj2ApkQTMQQ5YGprizzxAcBxSoVEs89vewhZc8m5fuNyA2p+ULCaSXlO
+	 YkDH/G4cAIxIx5Wv8f9oHYuQgwORPnNu8tg0N3tujM66x76eBJClujnmPLjCthyk3u
+	 rXuZ2zrA0Qf1AS0Bb59fhwPVLsaVGljKDeSa4k4KVfckdN0nbDUuR+IVqcR6lg/Arz
+	 Ci1PK/+anlg+MfY7+R+2+U2pN1sA/7+cwhZpEt16zlVCwHmOVHTzGrjJ3FvWF0K1Lh
+	 99ySelFNL0znA==
+Subject: Re: [PATCH net v3 6/7] net/smc: update the urgent state under the
+ socket spinlock
+From: netdev-bot+sashiko@kernel.org
+To: hexlabsecurity@proton.me
+Cc: edumazet@kernel.org, pabeni@redhat.com, davem@davemloft.net,
+ kuba@kernel.org, mjambigi@linux.ibm.com, sidraya@linux.ibm.com,
+ alibuda@linux.alibaba.com, willemb@google.com, dust.li@linux.alibaba.com,
+ guwen@linux.alibaba.com, guangguan.wang@linux.alibaba.com,
+ tonylu@linux.alibaba.com, ubraun@linux.ibm.com, linux-rdma@vger.kernel.org,
+ linux-s390@vger.kernel.org, hidayath@linux.ibm.com, horms@kernel.org,
+ wenjia@linux.ibm.com, linux-kernel@vger.kernel.org, raspl@linux.ibm.com,
+ netdev@vger.kernel.org
+Date: Fri, 04 Dec 2026 09:49:31 +0000
+Message-ID: <179637777112.3146.15137668627665027393@kernel.org>
+In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-6-6834ff90c5d0@proton.me>
+References: <20261203-b4-disp-ba1ad55e-v3-6-6834ff90c5d0@proton.me>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,65 +68,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at PMD
- level
-To: Zi Yan <ziy@nvidia.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
+Low priority / nit picks for your consideration:
 
-On 12/4/26 12:17 PM, Zi Yan wrote:
-> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
-> the PMD-level discard, because it cleared the PMD before checking whether
-> the folio could be discarded, and munmap() or mremap() could skip that
-> transiently none PMD.
-> 
-> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
-> cleared, until the discard is committed, GUP-fast no longer follows an
-> invalidated PMD on any architecture, powerpc page table check no longer
-> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
-> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
-> THPs at PMD level again.
-> 
-> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
-> PTE path does before lowering RSS. The PMD path has skipped it since the
-> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
-> split lazyfree THP during shrink_folio_list()"), so a discard could lower
-> RSS without recording the high watermark first, and VmHWM could be
-> under-reported.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Lorenzo Stoakes <ljs@kernel.org>
-> Cc: Rik van Riel <riel@surriel.com>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Harry Yoo <harry@kernel.org>
-> Cc: Jann Horn <jannh@google.com>
-> Cc: Lance Yang <lance.yang@linux.dev>
-> Cc: Kyle Zeng <kylebot@openai.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
+- [Low] net/smc: unmarked lockless conn->urg_state access in
+  smc_rx_update_consumer()
 
-Make sense to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+--
+
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+> @@ -67,26 +67,38 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
+>  
+>  	smc_curs_add(conn->rmb_desc->len, &cons, len);
+>  
+> -	/* did we process urgent data? */
+> +	/* did we process urgent data? smc_cdc_msg_recv_action() sets a new
+> +	 * mark under the socket spinlock, even while we own the socket:
+> +	 * test again under it. A mark set after the first test is left to
+> +	 * the next call, like one set after the unlock.
+> +	 */
+>  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
+> -		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> -				      &conn->urg_curs);
+> -		if (sock_flag(sk, SOCK_URGINLINE)) {
+> -			if (diff == 0) {
+> -				force = true;
+> -				rc = 1;
+> -				conn->urg_state = SMC_URG_READ;
+> +		local_bh_disable();
+> +		bh_lock_sock(sk);
+> +		if (conn->urg_state == SMC_URG_VALID ||
+> +		    conn->urg_rx_skip_pend) {
+> +			diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +					      &conn->urg_curs);
+> +			if (sock_flag(sk, SOCK_URGINLINE)) {
+> +				if (diff == 0) {
+> +					force = true;
+> +					rc = 1;
+> +					conn->urg_state = SMC_URG_READ;
+> +				}
+> +			} else {
+> +				if (diff == 1) {
+> +					/* skip urgent byte */
+> +					force = true;
+> +					smc_curs_add(conn->rmb_desc->len,
+> +						     &cons, 1);
+> +					conn->urg_rx_skip_pend = false;
+> +				} else if (diff < -1)
+> +					/* we read past urgent byte */
+> +					conn->urg_state = SMC_URG_READ;
+>  			}
+> -		} else {
+> -			if (diff == 1) {
+> -				/* skip urgent byte */
+> -				force = true;
+> -				smc_curs_add(conn->rmb_desc->len, &cons, 1);
+> -				conn->urg_rx_skip_pend = false;
+> -			} else if (diff < -1)
+> -				/* we read past urgent byte */
+> -				conn->urg_state = SMC_URG_READ;
+>  		}
+> +		bh_unlock_sock(sk);
+> +		local_bh_enable();
+>  	}
+>  
+>  	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
+
+[Severity: Low]
+With this patch the outer test becomes an intentional lockless fast
+path. It is still a plain load of conn->urg_state and
+conn->urg_rx_skip_pend. Meanwhile smc_cdc_handle_urg_data_arrival()
+and smc_cdc_msg_recv_action() store to conn->urg_state from
+softirq/tasklet context while holding only bh_lock_sock().
+
+Nothing breaks functionally. The re-check under the spinlock decides
+what actually happens, and a mark missed by the outer test is picked
+up on the next call, as your comment says. But KCSAN will report this
+as a data race, and the compiler is free to fuse or reload the
+unmarked access.
+
+Since the patch deliberately turns this into a double-checked
+pattern, could the outer test use READ_ONCE() for both fields? The
+writers would then need matching WRITE_ONCE(): the cdc paths, plus
+the stores in smc_rx_update_consumer() and smc_rx_recv_urg().
+
+The other lockless readers of urg_state already have the same issue:
+smc_rx_recvmsg_data_available(), smc_rx_recvmsg() and smc_poll(). If
+you would rather keep this fix minimal for stable, a follow-up that
+annotates all of them would be fine too.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0%40proton.me
