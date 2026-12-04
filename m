@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384154;
-	b=c/gpHue5Re0G+2kAnfKoFxOqcNKERkdjR7blzaqaSWk5U4YePHwkPTC/r5k0jQLPbNew
-	 1wlTfIdmZtzjs0sIiYbrUeKvO/jSNvG5RcKURneyj1oMTiN/JTKBg3zyR8oHn9kleziBQ
-	 JwFBn3PCNqlK60bQ7UBgQcMKBYM9Tf6hSwdTZPIzp5cVpjKp/WaK1dSSCaKLfveE3JzN4
-	 0gTrXo4h4jdHIdxcEu9PaiI8zmG0Kenn6RpI+XJ8ePsXBONcjkSiGdAS5sPhCe+DS0KqZ
-	 FxrKHlnyqV20RkEYRFudC7o1LTwCFqL8IeLiIBtj9PBpOsGO86NgnMw5zANJR2Ukvdw==
+	t=1796384159;
+	b=JQY/znq9iorNHEzaObLktbFQdL5Ikibk0j3ZuMh0nadY1xL0l9loDT1SW7PfCYqY2jFq
+	 F40DGU8dEf9qqxaP3aTp4ealhI8cclVOlzGWw6AWAwc05tlZeztoeoXJVUokaOhz6L+e/
+	 yPSnBgq/wwm0vfrvpxgVJ3FUqsJug3HBdgyXIuTBbe3fMmDLTdt9yUNRlRPdmcx/K7sZE
+	 r8OItkUvOX03AgU/g6JvMbPnwSyVtiyMsjrldSnsjp/6lvc8d78e81rscwMU+q9jdDw1M
+	 O8jQU5OAPF9cKALBa6f7qqm+unt+rCtsSd/KgY3D8q9ci3nlybVPDX0AonCVtH7cGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384154;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=G16iZg6MWI4r3Gcxtob8Y4bC0VLRK8kgqAccI+S5j+4=;
-	b=piPyCojiIK8rw9Zf6kj98AFdlfZPWUXDTJcF32j1r0ul7EaF7hiENE9UHePdlbjC6GBN
-	 J3Uf+gJPWznZK0PrkTw+dw4Oq/tP8DKcCTGSO+03x21h6c8PzmXYEdqUV1rIjbAVOj5yH
-	 dZP54YoRT1w9vqfVfRQpZ0xs4Q32W/oF1vnC2SNUqIWIl4O+jub+FcsTcvfCCQVWm/uw8
-	 rppsoktwo/D0QEOekrtZ31wdVLZmeiq+cFN32XqPcgekMUrP9dG4iBH+fDfU8NPLRYym6
-	 NqS3ZhqEyGlwK1BtFSsNsq3aqWHoBqppppeMRzwIwDbSgkN/FyPUB+Os+hfBzo3KMLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384159;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TVu6EeppMF5WywXaOiFsFnaQiQODKcg9K3nhn2KXVfo=;
+	b=oPCX00Iz61mBzIb0DI/740vCeGMMnCuSZE6zswFK8n9MJGd8lsqZRW8Cv7SOozjHbRkb
+	 NPNYbFhjs3WlipxRHRwE70Plpd+QBkRwoiSF0KO2MJFxuVR+X2Hb5DWVXAp0jbl1G/jUt
+	 rctXzNZYPwnQb2poRkyvwyPUVZufFzl8PpJ3Sp1c1RE+8FTN1j71e9eUsDfnYRgZn/UPz
+	 6aTTRttAC6zIeHkSn++CAbZRfBPVP+e7Qe3etrem9Ztw5Zh2UJgIDkB4HRyRjuH5fXAmg
+	 fVRFztJw18jyanyCK50088RdhUKu2mRoboJ1+YtJovC4n2x213IhwHnKrUStlxHNf0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fg4YV8g8;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2891606A322;
-	Fri,  4 Dec 2026 11:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2891606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l3P09vnU;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B2D1606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B2D1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fg4YV8g8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796384153; x=1827920153;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=G16iZg6MWI4r3Gcxtob8Y4bC0VLRK8kgqAccI+S5j+4=;
-  b=Fg4YV8g8M0m5tfJ1+mscyXY0KaY5gQUkbokPc9b6eUVELJX4hxvBbzjn
-   TLz9cYUfsameIzBtOuEv8b92ufe97KriO41DRlrV+4AT0AgUnAo++CCxj
-   nSOjkbGdyL9hC04EFkJZHXVe2JQU6cEMHCj3HnBr0vSvHiQL6r0N00ETB
-   KN0Mf29sOiysSEfgX0gkHRZdXCxh4yhYUTZ4n7NiaHHYplfgZSMaUVDrb
-   jCbf2lfJT2J83evUY8UHHGz1WNx2j/E+YEngRw7+Ypb7ioN6Ih5mXrqr/
-   OSiwJ5COHqpdNLGn9OavUYetW5qrZOgthDlkBrsJInIEsNSu7afYT1EtX
-   A==;
-X-CSE-ConnectionGUID: qxSYumfZRCe4Bis9MvjiqA==
-X-CSE-MsgGUID: gWdUAR5HRdiaKWfyfBxnWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5374409"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5374409"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:35:52 -0800
-X-CSE-ConnectionGUID: jpV72N0PSsqLKjpihvBdyQ==
-X-CSE-MsgGUID: U9rvxB4FSvO54MautiZJoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14223528"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:35:49 -0800
-Date: Fri, 4 Dec 2026 13:35:47 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <axKlkxrjjDD509_s@ashevche-desk.local>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-3-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l3P09vnU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B31BC1655;
+	Fri,  4 Dec 2026 03:35:55 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1A4423F632;
+	Fri,  4 Dec 2026 03:35:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796384158; bh=HCQxPWxew80vb0n0w8CyfAvoWG68wLjG2Z8AwjvYtbU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=l3P09vnUaQ1d2ySR0KIh4CU8m8XHT5nTNrWM0wy7r8b3wxQfGvZXkvucLd3vFmVkG
+	 k6ILj3i4425dEypD7Ox+EW71ukSezu2PjCMk0eK7Al+gnjVKoFXQFdROQnh1A9jZ+2
+	 i16Vh64Kzh3gEqwTY9DSUIxRo5ckP9tQvRSqhcnI=
+Message-ID: <5aec1d47-affd-4540-94f5-1b9c19257c1d@arm.com>
+Date: Fri, 4 Dec 2026 11:35:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,64 +53,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203205606.3905705-3-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/panthor: Fix overflow in fdinfo engine time
+ conversion
+To: Haoming Gao <Naixumogu@whut.edu.cn>, boris.brezillon@collabora.com
+Cc: adrian.larumbe@collabora.com, Liviu Dudau <liviu.dudau@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
-> acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> gpio_device reference before returning, a concurrent GPIO controller
-> unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> subsequent descriptor configuration helpers run.
+On 21/11/2026 15:27, Haoming Gao wrote:
+> The timestamp counter accumulates GPU ticks per DRM client. Multiplying
+> that counter by NSEC_PER_SEC in u64 can overflow before the division by
+> the timer frequency, even when the result in nanoseconds fits in u64.
 > 
-> Expose gpio_devices_srcu internally within gpiolib, guard the
-> __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> gpio_device reference via gpio_device_get() before leaving the SRCU
-> read-side critical section.
+> On an RK3588 with a 24 MHz timer, drm-engine-panthor dropped from
+> 768569012750 ns to 422647638 ns between two reads of the same client's
+> fdinfo. The GPU cycle counter continued to advance.
+> 
+> Use mul_u64_u64_div_u64_roundup() to preserve the full product and keep
+> the existing rounding. The helper was checked against a 128-bit
+> reference on the board, including at the first wrap boundary.
+> 
+> Fixes: e16635d88fa0 ("drm/panthor: add DRM fdinfo support")
+> Signed-off-by: Haoming Gao <Naixumogu@whut.edu.cn>
 
-Yep, it sounds possible scenario.
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-...
-
->  	for (i = 0, idx = 0; idx <= index; i++) {
->  		struct acpi_gpio_info info = {};
-> +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
->  		struct gpio_desc *desc;
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> index dc8d0191aef4..39b827a9b9cc 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> @@ -8,6 +8,7 @@
+>  #endif
 >  
-> -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> +		scoped_guard(srcu, &gpio_devices_srcu) {
-> +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> +			if (!IS_ERR(desc))
-> +				gdev = gpio_device_get(desc->gdev);
-> +		}
->  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
->  			return PTR_ERR(desc);
-
-I would rewrite this as
-
-		struct acpi_gpio_info info = {};
-		struct gpio_desc *desc;
-
-		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-		scoped_guard(srcu, &gpio_devices_srcu) {
-			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-			if (IS_ERR(desc)) {
-				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-				if (PTR_ERR(desc) != -EPROBE_DEFER)
-					return PTR_ERR(desc);
-			} else {
-				gdev = gpio_device_get(desc->gdev);
-			}
-		}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+>  #include <linux/list.h>
+> +#include <linux/math64.h>
+>  #include <linux/module.h>
+>  #include <linux/of_platform.h>
+>  #include <linux/pagemap.h>
+> @@ -1708,8 +1709,8 @@ static void panthor_gpu_show_fdinfo(struct panthor_device *ptdev,
+>  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_TIMESTAMP) {
+>  #ifdef CONFIG_ARM_ARCH_TIMER
+>  		drm_printf(p, "drm-engine-panthor:\t%llu ns\n",
+> -			   DIV_ROUND_UP_ULL((pfile->stats.time * NSEC_PER_SEC),
+> -					    arch_timer_get_cntfrq()));
+> +			   mul_u64_u64_div_u64_roundup(pfile->stats.time, NSEC_PER_SEC,
+> +						       arch_timer_get_cntfrq()));
+>  #endif
+>  	}
+>  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_CYCLES)
+> 
+> base-commit: 878c885830ef004a32e8974c4d1ae14e2ea30c5a
 
