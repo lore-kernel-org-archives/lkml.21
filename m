@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796368849;
-	b=Y+BgG6NRH+pxO2IBgWMVRD/vlAtRy5zl57J8IO2aRqD7pVqsxsSCuW2Wht2lqQLMGh7F
-	 qBoTOK16nXL05+t85zpyD6Nb3BoHnf7435LwlY60KKDU4LBjdpR4ubaEtsvx/3kSKozIr
-	 DJ1TQNNoFpWc1jcuZSpXYzwdAjCErf0b35m2hrK/I2GCJfQZpIOy4D3YD6a246U1jzJKd
-	 1fsAq59v5OYWtVuqVjxiXQIxcfxZc9lpQm/P3RJ9GGGsEKftXUKiB8UhoXs/L7lxakFtu
-	 C0eFWfSY6+LsLpaaxvdJR4jRakZE69JoCVvAqLg10IBdySaKjx2UPr/WQFLMX3HnsDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368849;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1wE8yTRQuUFAfxQcimBUfXZYhKAY7mafEjH/qNiWXiA=;
-	b=BFGXreJjjiCb9FvRttu1H1gFdabnS2YPKPioAbO6veNjiy+hUQ3guILP9AjDWSDwQaIF
-	 5UbEUYCdm92U59aBws3IKdZkEe3szik69khht0ERtj9XmiZgeurSJnOISpIK3NaDcE5YG
-	 /QAizboQ/K8gosDStb4RHUayyb17pb9ddKqDE9DjWQq4SbcDTrR/bXAuclQxu8DmZpIi8
-	 dNyHVnNy2pmuSPaRcmOLHnqyAdCKLIKtkWVVF2Cdh1x84ZkswZz8BGhnfJ6NhX2kBww48
-	 pn8hhT0tu/MclCuandsdUZ1cnFaaCmrckzg3xYu9jOh7MFr39tq0lrVQjd4cTqiNSPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxRnUddn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DA7606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:20:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxRnUddn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796368848;
-	b=P76Y+4PTuUTBg4TQ87c8WdhKVctUkbwq0i8FBcLhoxs8D+v8Tf9niZEMZ022bVfWEuCh
-	 epYxXlE7VsBythyn7xewmZxdHYCOA7L/qoAG7Q2hELqXzywUkgsulZ51dWgTc1fsc0ygO
-	 krkbYlyq69MVA3j3yCeLCXiQXQ2GaeLw5gHrRyeKJaJGbCfOsMXc/1HVmm/EOp/Y7Diqb
-	 5ZQCbIckBkXrH6AHUMIDrJ+ctoFQhMEfs1nGqMi3+WSasCqHhJ5cQ9dJ5glTz5iJv46f1
-	 i63M8qqR1o1AZGFLqwz4phjA/CMXWuFafBRpZLdTMasduPVz7YsxA46elsa3/2wtf6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796368848;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1wE8yTRQuUFAfxQcimBUfXZYhKAY7mafEjH/qNiWXiA=;
-	b=Jd4J2U1gE2tTVZodA/His0DHMCB6krjMrkjteDKX3xXEDMeItUhanOn/EXkEDeW0vxcy
-	 5wKF8BKQ9PM/gx2GmEJ6k6zVa4YZfOth92KcZ2nvQWiwM2qlWv3cqAvSRE13qh96aOPJA
-	 L8M3bmuirQdxYYfs74+FM/sGJu9JRb/E/tv83mhkoTgHUXwxVm5XgPKtyjFv/FKYpVbZK
-	 378iOT5T+sxaDbd39GHFieKdFr/JKsltQufLbvvmph/nMP8lwGJL8qvvbgXIMexJ1sUlW
-	 c+aK/yqrf5DpbyN8w3K+AZ/6c/pPiUDvcFUlxEGfXK4asyhACmGJx7GylsuHBIe3V7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796368867;
+	b=uG+4BZVVpYg29H1bWW9ke2d4ZVtQ/CtvGYWAlYzTQ/fqtsNeZQf1khz4fFswkINQXBGG
+	 b2pl/lcZ9sBHVipUBDrv0YBlwuYtLCEsLq9+OVVljMeRV9yWzTAOBQb6i7x6N9ilMQJMq
+	 gc6kFZApRpqlzpnwERBHsdkG1Bb1Ig29a5c5bViT0OlCIqzuCXI7apcfB8iUUerxSubge
+	 3EGT/85snj3p3ZHJJJPbF6fNA0T7Tlhm5J21841lOSA0QQYHHf82r9w2942g6HUW7OE42
+	 f6DGWDNfM7HEFpuxpMtqvKGuX/9SaQvpEwVs0KOEkn6ZCU+71PX5Uchnr/5hPXPsftw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368867;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
+	b=vKEcvY0yeqjlqGyIcqui71s64tZBWoZ5XKO2YAHXgkTHo+7Cb7O8FWahhv3+Hw6+ofmm
+	 QnIrcdj3zzuwar9mzAQQtLXdzxcKxCDdGpNM+nMVubOWt5ubnZgQWoJc8zWHpNWv79mm1
+	 boxpcBCH6co2YJhr/gzM+qOho0Ffqyfg8rocKARWIabbuOIfBMI6QRIrDMN9CeMfIiRTm
+	 3ZqRLZ4mFHAgmQ8L90BA70Q+kZiXXyF174B2G8lc0aRfbG9qZ9O1gS0KJ/YFyeIqm7WjN
+	 0NcF9w7naVMrhJv9ig93rhSRJ9XlbqJvsMBDbrEPRQrq2J45fHMllicY/bw76q+WxOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=00FGPkzA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=LDKgW79a;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 239DF1F000C2;
-	Fri,  4 Dec 2026 07:20:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796368848;
-	bh=1wE8yTRQuUFAfxQcimBUfXZYhKAY7mafEjH/qNiWXiA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RxRnUddnJJ7q9X7pE1hfDi3tlpkiywMFN06NVyd17VmaANavcaqUdmgAL94WixVzu
-	 mL84Si7XEQI5S/RqU5XlDflzI/Ic4QOgetdxxNEVAyxQjI8J1b/UGoLx2LWdrCADHo
-	 k4ucpoczOmAIVG1Bj8ISo3RgfovP6CYCJ94JfJX+osMF39RNvh1mTejUuSz9IcvqIq
-	 X/7LlspmEYNHWW78ll9u21wFRwxJix9KI5bn1m24BsX3TEBmli8AiWtCIZ3AiWw209
-	 2AyF615RanNC7QFocnuAhjtM2IHAzc1SST4qe+OmEL9vvFDrCJBrNn41TrE5OjlHcM
-	 sC6BFK1965ncQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 769904D98C;
-	Fri,  4 Dec 2026 07:20:47 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 07:20:47 +0000
-Subject: [PATCH v3] phy: rockchip: samsung-hdptx: Power down the lanes on
- phy_power_off()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B786D606A33F;
+	Fri,  4 Dec 2026 07:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B786D606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=00FGPkzA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=LDKgW79a
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796368858;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
+	b=00FGPkzAR3/9k0pInXmvYISEOQ97LDqfcdPWYLnDeb6hI1FoI3xTJmmMBLZ3J1wCFxAnnb
+	9SYXb4Kp2rdVKbs/5zSWYPVUjMFXscF3UtWApbx/TAWtkB0RujHFLfxmGCIexKfvDZrlwE
+	Knj/OVbsUO8chgxeJ9Wg08U4mbay+xrI2rzDNo/A1ik2N3iMU9K7JHcbnxsuyIggH8avlX
+	Na7MjV3sJTmldzi6Zwe3dkOLAlkPGyie61BZBNopZ8oqRVCVERtE66id/v1XpSBzSkVMat
+	lQbgvPB0So88DfrB7R13L4e/JvmeXKs/7J9dnEXUnBox/s0pIPEIpv7DIA+5XQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796368858;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
+	b=LDKgW79aqjP5jJUCrC1D9mGZC2pR7xi3Ft57Z+3WBEK+I5WrMMe+EJmA4s2MRcbudFTNpH
+	SVjgx1tmkYHkz8DA==
+Date: Fri, 04 Dec 2026 08:20:50 +0100
+Subject: [PATCH] clocksource: hyper-v: Drop the non-x86 compatibility code
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,116 +68,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-hdptx-lanes-pwroff-v3-1-541ddf143bb3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NTQ6CMBgFr0K6toa2UIwr72Fc9Ocr1CAlLVYM4
- e62uGFhXE7y3syCAngLAZ2LBXmINlg3JGCHAqlODC1gqxMjWlJOCClxp8dpxr0YIODx5Z0xuNZ
- acWBGSElROo4ejJ036fX25fCUd1BTNuVFZ8Pk/HurRpJ3fwORYIIVNadaNlByUV3ah7D9UbkHy
- oFIdwr2W0GTwgCwpmFlBYbvFeu6fgAIqCKdCQEAAA==
-X-Change-ID: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Damon Ding <damon.ding@rock-chips.com>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368847; l=3065;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=aITniBwEgcW5PcGEfehFK8+qmJwp9S8x2P1tWe+Tkcc=;
- b=YL6a00WgfrOoybqpYKuAQfmnZhTdli/B6dUdjcY6+8knT6dZYnnswZ4lWWneR9TLi4BEM20kX
- 5YiZFAxtH3BBru92SO7bYIsA5GPKa3TJOgQLwVeK0LGXm6Zb5jUYBlq
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBPUoL+rRAuzsYZCZaQoorsn7
+ d63eQ8kZMIEffEA40mJgs9QZQF2NX5BQXM2aKlrpWUl1jsin8LuwW4pHGwxNxp/RFG7qZFN61R
+ nWsiDyOjo+ufD+L4fZaQfu2wAAAA=
+X-Change-ID: 20261203-hyperv-clocksource-cleanup-6fb7078f19a8
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368857; l=1982;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=yKJqDCwAGp3KC+j7wHq3u1Srp9CvlvsXP6Y61iyv9tY=;
+ b=o8wK9dfQZdAi55UPX8eGmOtl2FRRFbboXrN2c93DyrrEzUzIFgOKkIxxD9eX3xa6t8u7JgyNF
+ 14HzP2zSB7eDdAvofgQdcsfhN5CxpHZn4NBMjPptLLwn0gOrfPQizP3
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+The clocksource can only be built on x86.
 
-Since the PHY became a clock provider, rk_hdptx_phy_power_off() only
-drops the usage count, which the consumers of the PHY PLL clock hold
-too. On RK3588 the VOP holds it while runtime active, so with another
-output in use the HDMI lanes keep driving the link after HDMI is
-switched off.
+Drop the unnecessary compatibility infrastructure.
 
-Disable the lanes directly in rk_hdptx_phy_power_off() and keep the PLL
-running for the clock consumers.
+Also drop the now unused driver-specific define from
+the architecture headers.
 
-Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider support")
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
-Tested on an Orange Pi 5 (RK3588S), HDMI only, with KASAN: 20 HDMI
-off/on transitions and 6 mode sets from 1600x900 to 3840x2160@120,
-picture back every time; two s2idle and two deep suspend cycles resumed
-with a mode set after each.
+ arch/x86/include/asm/vdso/clocksource.h | 2 --
+ drivers/clocksource/hyperv_timer.c      | 6 ------
+ 2 files changed, 8 deletions(-)
 
-DP mode (eDP on RK3588) is not tested: the Orange Pi 5 has no eDP
-output and I have no eDP panel. For DP mode the change is reasoned from
-the code: the next link training re-enables the lanes (set_lanes) and
-deasserts the lane reset (set_voltages) through phy_configure().
-
-Developed with Claude (Anthropic) as a coding assistant; I reviewed and
-tested it.
----
-Changes in v3:
-- Always disable the lanes in power_off, drop the DP check (Sebastian)
-- Kept the Reviewed-by tags, this is the only code change
-- Link to v2: https://patch.msgid.link/20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com
-
-Changes in v2:
-- Shorter commit message (Damon); no code change
-- Collected Reviewed-by tags
-- Link to v1: https://patch.msgid.link/20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com
----
- drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-index 6879eecc5a9f..14bef86635d8 100644
---- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-+++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-@@ -1768,10 +1768,24 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
- 	return ret;
+diff --git a/arch/x86/include/asm/vdso/clocksource.h b/arch/x86/include/asm/vdso/clocksource.h
+index 136e5e57cfe1..119ac8612d89 100644
+--- a/arch/x86/include/asm/vdso/clocksource.h
++++ b/arch/x86/include/asm/vdso/clocksource.h
+@@ -7,6 +7,4 @@
+ 	VDSO_CLOCKMODE_PVCLOCK,	\
+ 	VDSO_CLOCKMODE_HVCLOCK
+ 
+-#define HAVE_VDSO_CLOCKMODE_HVCLOCK
+-
+ #endif /* __ASM_VDSO_CLOCKSOURCE_H */
+diff --git a/drivers/clocksource/hyperv_timer.c b/drivers/clocksource/hyperv_timer.c
+index dddfff458ebf..132be7eff0bf 100644
+--- a/drivers/clocksource/hyperv_timer.c
++++ b/drivers/clocksource/hyperv_timer.c
+@@ -389,13 +389,11 @@ void hv_adj_sched_clock_offset(u64 offset)
+ 	hv_sched_clock_offset -= offset;
  }
  
-+static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
-+{
-+	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
-+			   FIELD_PREP(LANE_EN_MASK, 0));
-+	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
-+}
-+
- static int rk_hdptx_phy_power_off(struct phy *phy)
+-#ifdef HAVE_VDSO_CLOCKMODE_HVCLOCK
+ static int hv_cs_enable(struct clocksource *cs)
  {
- 	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
- 
-+	/*
-+	 * The lanes are owned by the PHY consumer alone, hence shut them
-+	 * down right away.  The PLL is shared with the clock consumers, so
-+	 * leave its fate to the usage count.
-+	 */
-+	rk_hdptx_lane_disable(hdptx);
-+
- 	return rk_hdptx_phy_consumer_put(hdptx, false);
+ 	vclocks_set_used(VDSO_CLOCKMODE_HVCLOCK);
+ 	return 0;
  }
+-#endif
  
+ static struct clocksource hyperv_cs_tsc = {
+ 	.name			= "hyperv_clocksource_tsc_page",
+@@ -406,12 +404,8 @@ static struct clocksource hyperv_cs_tsc = {
+ 	.flags			= CLOCK_SOURCE_IS_CONTINUOUS,
+ 	.suspend		= suspend_hv_clock_tsc,
+ 	.resume			= resume_hv_clock_tsc,
+-#ifdef HAVE_VDSO_CLOCKMODE_HVCLOCK
+ 	.enable			= hv_cs_enable,
+ 	.vdso_clock_mode	= VDSO_CLOCKMODE_HVCLOCK,
+-#else
+-	.vdso_clock_mode	= VDSO_CLOCKMODE_NONE,
+-#endif
+ };
+ 
+ static u64 notrace read_hv_clock_msr_cs(struct clocksource *arg)
 
 ---
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+change-id: 20261203-hyperv-clocksource-cleanup-6fb7078f19a8
 
 Best regards,
 --  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
