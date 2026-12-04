@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796386581;
-	b=jq6UqvpViVe5Ev2nl060li8A1KcSrE4NH8Q4MgudnGOVjw8z3kVrndek9qLDJtJPyyAz
-	 A+WGMkAg6sPTHwwFG8RCLtpQXy1eyukER9bN5cKjPKCxTsJ1DoBB1VVHxtUz7i7oEqcqu
-	 du5v1VsMwSM6hD8m1d9PM9ihrYCKHknuP+jhmUPd7FGmUVOdgKVQn+a2/IvY+hkqV20/a
-	 2FSWbb2+4DfUkp3Z6JJw5hL9Cg+Tskdus0QQBSNJB3fLs1d7/hE5zQ8jh5ewaEkb33GDI
-	 o9cmkkkNHu62TcGJYUstzpQTYBn0KL3muRUlRfktUfaG94lNynXvZ1Rdo4uPVn/ZUMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386581;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qLGLGz7F8qj/YzHMWH9cyEiDGx99JsAX8hX9P0Mp220=;
-	b=I53lmQobU46w1u9NeU0eLQynGg+dgslt0uo1z91JbOZO8kIUX7ZU9jztIFPQ8rKjXxKK
-	 bmO7+kBXlkJlmantlcWpujlhgAQgHKlTHTGmTWHW7PGGK8tcti2VO+oiP5+Je1pEfU/Vm
-	 E0FUtLhux8cGww1bbF8MBScCQFq8AA6H71s/g4H4iNr8r1jStXK0LYz/ygyOD14bkrwLw
-	 DsJl+eBJO5p4HvMpCzO9Yv7+pNS5XZVSY4OmQwmq6Gs3YeEVJQXSlzQyAgnE9fvTeADOo
-	 xMwQ/fJ7khK6GlQwxvCokwiLgD5YNVMsfjKObXNAqSL4oaK0lHpOqf37CZXfTEkGZpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsqqtPum;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796386631;
+	b=a/DqXZwKH5mPW5WxPne/PMBMSnVYQQYUjl3NO6LCqPFkB4cdhxG/YHIQbkzqZ7vMJhYA
+	 /ILFg6RutQFqnsw5MW+0PIgl1CxB1gaeqVxLAhdWloVaRgMg1LA8U+xAKo30gKmwY/nJX
+	 8FD7/dzpNNXVbD4jCmNtqlp8gd9q2cIzopJDgoxhQ4gEzRDjNq6z896vKUQcnCDq/+7O/
+	 fCzRSV0uhA6laRrBZ5yVeRMzLgAd9iZ8gS6+W7U8QxHG6gMHSZvY3gHquhpDbd15BQ3aT
+	 j5EJwTR8Ilf3+dfAFvEPgHpRrQQDAxX5KXQQWCsoqQXwRXaRYxLBoo85e5nLtfe5A3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386631;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=y9t56FiDr0f93P6txqIcOVg8toWF6AIXyF1Mu6+Waps=;
+	b=3cETVfrQBavB7qNG8uR2FLBNW34xSR121OwR0O/94G2yR0Do54o2k7YCSv8fzoG+FfMf
+	 pGuI3uGvTRr8RUr+B8M+ybvJpBwHodW8jHL9o+iUcdRJrc5QmdrE46cVZaJK//zkcE3O6
+	 d7JRjYKtIqD7vkJVX2L1QyWep60Tib8PSjyZ8IOcJYfG9hZp0cjNG9Sk71jKbik5ncYq8
+	 ncBSZudhYAHPgc4l2IdVYI3mpj3q1nXXC6Fhuz2WikjowmoLlgn2rl7vN5O8MQ2o2OZDT
+	 N83Ts0DcQ4LdiXQBOt6bAhZR3rcPaV8E8MZ8IQCOM2ERIQehSvpsp3IdguPOA1O+/dw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VO9fL4vT;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C151F606A32F;
-	Fri,  4 Dec 2026 12:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93C7606A322;
+	Fri,  4 Dec 2026 12:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93C7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsqqtPum
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796386581;
-	b=P9CRy0KInGob7rbCiu3vVS4Bn/HYfXuB4vLGCYfsRyYlbiBjU8/rnj76rtcAecKn3j3z
-	 g8ZTg++st9XRk2HRpaSsaOaYZI0Cy3cwtPKz20jBqRxXa2nxtAB7tDgKqYQEks/zB9XLW
-	 KWx2M+yifFLC8ZK9IlfTcOjBpNm2subnAs9VvQRjkcAmH85AQCIa/iXsMqzk9BnmKTAms
-	 NQqhe5Pb1tB7ZE5c6bj+H0vHIRp4pYo/7na3W7Wx+Uxj4kWEEoKAEYV7LUvyPFp5S0/HG
-	 c4X7IOXvtpL7+tmN4zZ2g2t8EF+2IPOepQJiYf8RzVJslIgiTyKv+2CFbkjfNpHTQkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796386581;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qLGLGz7F8qj/YzHMWH9cyEiDGx99JsAX8hX9P0Mp220=;
-	b=Bak1eRPC+RE2poMw6JMcnSzxH21ChQWG0yziQeHR5sd76KK/ELijtxmcepxjr8FbdgEx
-	 n+EHRxoHao02BMXZA7RWb8mjlNkcRkUhBQ9yZex+7jOxWC2c4d7+aYuF3HfN/zSsyf3Ea
-	 ro5m2p3/dQqw7KTwaT1gIXrXmflWkcsf1RJu4IOnCo3xyGZz5GQTHpL+qk6IvvBgfJmY7
-	 w/4pYX7StBg2CKRRxcLMwZFySz+HlJWiKA3FN+Py/UzS5o45HYdCmQURagcnQA4QiCXt9
-	 kPmrwpJrPX6MxMEYvZZRBDz6nLJfugxq5MOMnV9e2t3NmPdzMQw9rYFFWMRPDeIHUAQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 821361F00933;
-	Fri,  4 Dec 2026 12:16:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386581;
-	bh=qLGLGz7F8qj/YzHMWH9cyEiDGx99JsAX8hX9P0Mp220=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MsqqtPumbk2moCp6SDzd0Di0CQeK15FM8T5EShfLKMoyz1XUpCKc1qngmSsbL2KRf
-	 RHHzAa+dLp79oagg1350DY4cjI0vloD7xaD6wdUVuAOD9mfF45ORLqX/nMhEMqi7Cz
-	 45doXYdw3LxXES5mVaHvZ9z3O8KEBXv2gGOqO1BxIlcwhjiSEw0BbQAznEeaBaPW/Z
-	 OqduVuf7EA4C0mWUQRU6sb99buZv121/xHCU8PfXHABKfPL1KyHq9JDCn21usy1ftC
-	 0JG8KZYrbze3G9zPbfduISJyxU0gsIWQGrTFbX2PT5Npv7L4KOKwE+NlvU8HRnqEEW
-	 dxd9VBgXGk5Dg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D67234DAB6;
-	Fri,  4 Dec 2026 12:16:19 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 12:16:19 +0000
-Subject: [PATCH v6] PM / devfreq: Do not change the frequency of a
- suspended device
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VO9fL4vT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796386631; x=1827922631;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=y9t56FiDr0f93P6txqIcOVg8toWF6AIXyF1Mu6+Waps=;
+  b=VO9fL4vTRKejSGNK0ftp3e1n9eBO6pq1UN6TXdK1babwqO1+J6bwbk0C
+   HMAtnyK2BhTo4tx+Gss6gbQuwwZstvc0jZ+K9r3sjn36OKnLKYZDdQvaE
+   BfNt14h4GOqZXDVTQhjyY7taRwO7mTHh53u4qTM+TkvypGtWYNdMnROoJ
+   ZLaVgMjSEp7u//5cD2O7GI4H6jqcpuozGgxHZo3RWivaNj/bKtqZ8l8rh
+   rDLZpO5D/vPlzWP0+7pcUzMtQ90hIqlQlQHnHfzHckr/MZz55o/rTdZuS
+   HNcWe4iHaFaON5ogdDN/DHGAkyaO7MuxqZyta+2+Jg1Id/5lDjDtP7xHF
+   A==;
+X-CSE-ConnectionGUID: mPpmaScyRky5kplFfYTmgw==
+X-CSE-MsgGUID: d0eqpazJRv+gGSmcrYtryA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5340065"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5340065"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:17:10 -0800
+X-CSE-ConnectionGUID: j6dLM/t+RjKs3qx2mYilCQ==
+X-CSE-MsgGUID: K0cADTsNQp2tm8qeNl4jcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14074617"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa002.jf.intel.com with ESMTP; 04 Dec 2026 04:17:08 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 03CA298; Fri, 04 Dec 2026 13:17:07 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:17:06 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: iasnezhkov@gmail.com
+Cc: gregkh@linuxfoundation.org, linux@roeck-us.net, badhri@google.com,
+	shufan_lee@richtek.com, linux-usb@vger.kernel.org,
+	phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: tcpm: restart DRP toggling on Ra/Open in
+ TOGGLING
+Message-ID: <axKvQhq-77WSeEWh@black.igk.intel.com>
+References: <20261130222659.37286-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,405 +82,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-devfreq-suspend-sync-v6-1-0ce7d67299d8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XQzWrDMAwH8FcpPs/D8mez095j9ODYcuuxJp2dm
- JaSd5/TDRoCYce/kH4SupOMKWImb7s7SVhijn1Xg37ZEXey3RFp9DUTzrgGAE49lpDwm+YxX7D
- zNN86R42z++AUKMUsqaOXhCFeH+zH4Tfnsf1EN8zWX0dVxrpveLadYh76dHscU2Cu/rO3AAVqg
- 5aaCQxS4PvxbOPXq+vPZAYLXyJyA+EVARaYEwiSS7VGxBJpNhBBGcUATWhDI/1erBH5RDiDDUT
- WS7w33MvWiKDdGlFLZOsnav5JyxsrJBij2RKZpukHL0mhxfMBAAA=
-X-Change-ID: 20261112-devfreq-suspend-sync-7ca8fc51550a
-To: MyungJoo Ham <myungjoo.ham@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Dong Aisheng <aisheng.dong@nxp.com>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796386579; l=14248;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=DB7RH/kX9wYytHyRWnXo9+Hfs3snxIbCa5PjtDYFzF8=;
- b=5S2+C0kUC8EZvO9WfhZ+uqccu9z27AMdSB7r03PgXaZOJzicKOXIa9Q71dDKIGhfYYS+/C3xG
- TKTyvX/6iYOAVmiVZsMLQT6o9bd8G3eKcrFtzGPefm9oYk180DUxzLz
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130222659.37286-1-iasnezhkov@gmail.com>
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Mon, Nov 30, 2026 at 10:26:59PM +0000, Ilia Snezhkov via B4 Relay wrote:
+> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+> 
+> When a DRP port using a TCPCI controller such as RT1711H/RT1715 or its
+> ETEK ET7303/ET7304 compatible silicon is connected via an e-marked
+> USB-C cable (for example to a USB-C PD charger whose own port is
+> temporarily open), the TCPC can stop DRP toggling during its Rp phase
+> upon detecting a single Ra pull-down, reporting CC_STATUS with
+> LOOKING4CONNECTION=0, CONNECTRESULT=0 (Rp), and (Ra, Open) or (Open, Ra).
+> 
+> In _tcpm_cc_change(), case TOGGLING only transitions out of TOGGLING
+> for source (Rd), sink (Rp), audio accessory (Ra+Ra), and debug accessory
+> (Rd+Rd / Rp+Rp) states. (Ra, Open) and (Open, Ra) fall through with no
+> state change and no call to tcpm_start_toggling(). Because the TCPC has
+> already exited hardware toggling, the port remains stuck presenting
+> static Rp: PD chargers never see Rd and never source VBUS, and
+> subsequent USB host connections fail to enumerate until another
+> TCPC_CMD_LOOK4CONNECTION command is issued. (fusb302 already avoids this
+> internally by restarting toggling in fusb302_handle_togdone_src() on
+> unexpected CC states.)
+> 
+> In _tcpm_cc_change(), under port->lock, when port->state is TOGGLING
+> on a TYPEC_PORT_DRP port and the reported CC state is (Ra, Open) or
+> (Open, Ra), restart DRP toggling starting in Rd via
+> tcpm_start_toggling(port, TYPEC_CC_RD). Starting the next cycle in Rd
+> lets an attached PD source detect Rd and apply VBUS instead of
+> immediately re-triggering Rp+Ra. If tcpm_start_toggling() fails (for
+> example on a transient bus error), fall back to SNK_UNATTACHED so the
+> state machine does not remain stuck in TOGGLING with hardware toggling
+> stopped.
+> 
+> Per TCPCI Rev 2.0 Table 4-15, while LOOKING4CONNECTION=1 the CC1/CC2
+> fields report Open/Open (00b), never Ra, so (Ra, Open) and (Open, Ra)
+> cannot false-trigger while a TCPCI controller is still toggling.
+> 
+> The wedged (Ra, Open) failure mode was observed on an MT6789 smartphone
+> using an ETEK ET7303 TCPC (RT1711H/RT1715 compatible) with Anker and
+> Apple USB-C PD chargers over e-marked C-to-C cables.
+> 
+> Fixes: f0690a25a140 ("staging: typec: USB Type-C Port Manager (tcpm)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Once a driver has called devfreq_suspend_device(), its device may be
-powered down, but PM QoS and sysfs limits, cooling, the userspace
-governor's set_freq, OPP notifiers and the passive governor still reach
-->target() through devfreq_update_target(). On RK3588 with the GPU clock
-on SCMI_CLK_GPU (not in mainline yet), TF-A then accesses the GPU GRF
-with its power domain off, which ends in an SError.
+LGTM. But I hope Badhri has time to check this. FWIW:
 
-A driver can filter these calls in ->target() only with its own flag
-and lock, as msm does; the suspend count cannot be used for that, as it
-changes outside devfreq->lock.
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-Change the suspend count under devfreq->lock. While it is positive,
-devfreq_update_target() only records that an update is pending, except
-for passive updates from the parent, which exynos-bus needs at suspend
-and shutdown. devfreq_resume_device() runs the pending update. Polling
-governors, whose load data the driver has just reset, and the passive
-governor instead resume at the previous frequency within the current
-limits. The userspace governor without set_freq keeps the frequency from
-before suspend.
+> ---
+> Changes in v2:
+> - Move recovery from rt1711h_irq() in tcpci_rt1711h.c into
+>   _tcpm_cc_change() case TOGGLING in tcpm.c, serializing all TCPC writes
+>   under port->lock via tcpm_start_toggling(port, TYPEC_CC_RD).
+> - Fall back to SNK_UNATTACHED if tcpm_start_toggling() fails.
+> - Update Fixes tag to f0690a25a140 and add stable@vger.kernel.org to Cc
+>   (per Heikki Krogerus).
+> 
+> v1 (withdrawn):
+> https://lore.kernel.org/r/20261126003308.48940-1-iasnezhkov@gmail.com
+> 
+> Testing note:
+> - Regression-tested on an MT6789 smartphone with ETEK ET7303/RT1715
+>   (tcpci_rt1711h without driver-local recovery) across 10 USB-C
+>   PD/PPS, Type-C, and USB host attach/detach cycles in both
+>   orientations with no regressions.
+> - The wedged CC_STATUS=0x01 (LOOKING4CONNECTION=0, Rp, Ra/Open)
+>   failure mode was directly captured in ET7303 I2C registers on the
+>   same board.
+> 
+> Found and drafted with an AI coding assistant.
+> 
+>  drivers/usb/typec/tcpm/tcpm.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index bf7fd63..91a7296 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -6624,6 +6624,14 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
+>  			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
+>  		else if (tcpm_port_is_debug_sink(port) || tcpm_port_is_sink(port))
+>  			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
+> +		else if (port->port_type == TYPEC_PORT_DRP &&
+> +			 ((port->cc1 == TYPEC_CC_RA &&
+> +			   port->cc2 == TYPEC_CC_OPEN) ||
+> +			  (port->cc1 == TYPEC_CC_OPEN &&
+> +			   port->cc2 == TYPEC_CC_RA))) {
+> +			if (!tcpm_start_toggling(port, TYPEC_CC_RD))
+> +				tcpm_set_state(port, SNK_UNATTACHED, 0);
+> +		}
+>  		break;
+>  	case CHECK_CONTAMINANT:
+>  		/* Wait for Toggling to be resumed */
+> -- 
+> 2.54.0 (Apple Git-157)
+> 
+> 
 
-A new mutex serializes suspend and resume, as the governor events take
-devfreq->lock. A failed devfreq_suspend_device() leaves devfreq running.
-devfreq_resume_device() always resumes, as most callers ignore its
-errors; a failed update is retried at the next resume. devfreq_suspend()
-always counts, as devfreq_resume() always follows.
-
-Suggested-by: Boris Brezillon <boris.brezillon@collabora.com>
-Link: https://lore.kernel.org/r/20261110140232.061d6844@fedora1.home
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-The panthor side is [1].
-
-Tested on an Orange Pi 5 (RK3588S, v7.3 + [1], GPU clock on SCMI_CLK_GPU):
-limits written while the GPU is runtime suspended apply on resume, no
-SError, also after s2idle and deep suspend. Same results with v6;
-error paths are covered by a KUnit test (not posted).
-
-Trade-off: a failed devfreq_suspend_device() leaves devfreq running, so
-callers that ignore the error and power down (exynos-bus, msm, panfrost,
-panthor, ufshcd) can still get ->target() calls; counting it anyway would
-stick callers that check it (lima, gk20a, rk3399_dmc).
-
-Code and commit message written with Claude (Anthropic); I reviewed every change.
-
-[1] https://lore.kernel.org/r/20261112-panthor-suspend-clk-v2-1-62e1b168052d@gmail.com
----
-Changes in v6:
-- Serialize suspend and resume with a mutex: the lock was dropped
-  between the count change and the governor events (Sashiko)
-- Drop suspend_retry: a failed devfreq_suspend_device() leaves devfreq
-  running, devfreq_resume_device() always resumes (Sashiko)
-- A failed resume keeps the update pending for the next resume (Sashiko)
-- Link to v5: https://patch.msgid.link/20261202-devfreq-suspend-sync-v5-1-ab29a3417760@gmail.com
-
-Changes in v5:
-- A driver's resume nested in a system suspend left suspend_retry set;
-  its next suspend then took over the system's count
-- Link to v4: https://patch.msgid.link/20261201-devfreq-suspend-sync-v4-1-dd72d4b73f6c@gmail.com
-
-Changes in v4:
-- Drop 1/2, applied to devfreq-next
-- A driver's suspend after its failed suspend takes the count over
-  instead of nesting (Sashiko)
-- devfreq_suspend() no longer takes over a driver's failed resume (Sashiko)
-- Link to v3: https://patch.msgid.link/20261119-devfreq-suspend-sync-v3-0-ef19fbf94d83@gmail.com
-
-Changes in v3:
-- Run the pending update instead of restoring first, so resume makes
-  one transition; the userspace governor without set_freq keeps the
-  frequency from before suspend (Sashiko)
-- Keep the passive governor out of the pending update, which evaluated
-  it with freq 0 (Sashiko)
-- Leave devfreq suspended when suspend or resume fails, instead of the
-  v2 undo: callers may power the device down regardless. A caller that
-  ignores a failed resume recovers on its next suspend and resume (Sashiko)
-- Add [2] as 1/2: commit message corrected (lima on RK3528 is the
-  mainline case, not panthor), comment shortened
-- Rebase on devfreq-next
-- Link to v2: https://patch.msgid.link/20261114-devfreq-suspend-sync-v2-1-10f0c3e14245@gmail.com
-
-Changes in v2:
-- Keep only the suspend count, now a plain int changed under
-  devfreq->lock, instead of a separate suspended flag that could
-  disagree with it when suspend and resume race (Sashiko)
-- Resume at the resume frequency clamped to the current limits, then
-  run the deferred update: the userspace governor without set_freq
-  stayed at the suspend frequency (Sashiko)
-- Don't defer the passive governor's parent updates: exynos-bus
-  children must follow their parent to its suspend frequency, also at
-  shutdown (Sashiko)
-- Drop pending_freq: the deferred update runs like any update_devfreq()
-  call. If it fails, resume logs the error and still sends
-  DEVFREQ_GOV_RESUME (Sashiko)
-- Undo a failed devfreq_suspend_device(), as rk3399_dmc and lima abort
-  without resuming; an unbalanced devfreq_resume_device() is a no-op
-  (Sashiko)
-- Leave polling governors to their next poll after resume; the driver
-  has just reset their load data (Sashiko)
-- Link to v1: https://patch.msgid.link/20261112-devfreq-suspend-sync-v1-1-af64603ef43e@gmail.com
----
- drivers/devfreq/devfreq.c            | 126 +++++++++++++++++++++++------------
- drivers/devfreq/governor_userspace.c |   8 ++-
- include/linux/devfreq.h              |  11 ++-
- 3 files changed, 99 insertions(+), 46 deletions(-)
-
-diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
-index 7c01b588fefa..63d154d3500f 100644
---- a/drivers/devfreq/devfreq.c
-+++ b/drivers/devfreq/devfreq.c
-@@ -409,6 +409,16 @@ int devfreq_update_target(struct devfreq *devfreq, unsigned long freq)
- 	if (!devfreq->governor)
- 		return -EINVAL;
- 
-+	/*
-+	 * The device may be powered down while it is suspended. Leave it
-+	 * alone, devfreq_resume_device() does the update. A passive device
-+	 * (freq set) still follows its parent, as exynos-bus needs.
-+	 */
-+	if (devfreq->suspend_count > 0 && !freq) {
-+		devfreq->update_pending = true;
-+		return 0;
-+	}
-+
- 	/* Reevaluate the proper frequency */
- 	err = devfreq->governor->get_target_freq(devfreq, &freq);
- 	if (err)
-@@ -781,6 +791,7 @@ static void devfreq_dev_release(struct device *dev)
- 	if (devfreq->opp_table)
- 		dev_pm_opp_put_opp_table(devfreq->opp_table);
- 
-+	mutex_destroy(&devfreq->suspend_lock);
- 	mutex_destroy(&devfreq->lock);
- 	srcu_cleanup_notifier_head(&devfreq->transition_notifier_list);
- 	kfree(devfreq);
-@@ -824,6 +835,7 @@ struct devfreq *devfreq_add_device(struct device *dev,
- 	}
- 
- 	mutex_init(&devfreq->lock);
-+	mutex_init(&devfreq->suspend_lock);
- 	mutex_lock(&devfreq->lock);
- 	devfreq->dev.parent = dev;
- 	devfreq->dev.class = devfreq_class;
-@@ -873,7 +885,7 @@ struct devfreq *devfreq_add_device(struct device *dev,
- 	if (IS_ERR(devfreq->opp_table))
- 		devfreq->opp_table = NULL;
- 
--	atomic_set(&devfreq->suspend_count, 0);
-+	devfreq->suspend_count = 0;
- 
- 	dev_set_name(&devfreq->dev, "%s", dev_name(dev));
- 	err = device_register(&devfreq->dev);
-@@ -1136,44 +1148,53 @@ void devm_devfreq_remove_device(struct device *dev, struct devfreq *devfreq)
- }
- EXPORT_SYMBOL(devm_devfreq_remove_device);
- 
--/**
-- * devfreq_suspend_device() - Suspend devfreq of a device.
-- * @devfreq: the devfreq instance to be suspended
-- *
-- * This function is intended to be called by the pm callbacks
-- * (e.g., runtime_suspend, suspend) of the device driver that
-- * holds the devfreq.
-- */
--int devfreq_suspend_device(struct devfreq *devfreq)
-+static int __devfreq_suspend_device(struct devfreq *devfreq, bool sys)
- {
- 	unsigned long resume_freq;
--	int ret;
-+	int ret = 0;
- 
- 	if (!devfreq)
- 		return -EINVAL;
- 
--	if (atomic_inc_return(&devfreq->suspend_count) > 1)
--		return 0;
--
--	if (devfreq->governor) {
-+	mutex_lock(&devfreq->suspend_lock);
-+	if (!devfreq->suspend_count && devfreq->governor)
- 		ret = devfreq->governor->event_handler(devfreq,
- 					DEVFREQ_GOV_SUSPEND, NULL);
--		if (ret)
--			return ret;
--	}
-+	if (ret && !sys)
-+		goto out;
- 
--	if (devfreq->suspend_freq) {
--		mutex_lock(&devfreq->lock);
-+	mutex_lock(&devfreq->lock);
-+	if (!devfreq->suspend_count && !ret && devfreq->suspend_freq) {
- 		/* devfreq_set_target() overwrites resume_freq; keep the pre-suspend one */
--		resume_freq = devfreq->previous_freq;
-+		resume_freq = devfreq->update_pending ? devfreq->resume_freq :
-+			      devfreq->previous_freq;
- 		ret = devfreq_set_target(devfreq, devfreq->suspend_freq, 0);
- 		devfreq->resume_freq = resume_freq;
--		mutex_unlock(&devfreq->lock);
--		if (ret)
--			return ret;
- 	}
-+	/* devfreq_resume() always follows devfreq_suspend() */
-+	if (!ret || sys)
-+		devfreq->suspend_count++;
-+	mutex_unlock(&devfreq->lock);
- 
--	return 0;
-+	if (ret && !sys && devfreq->governor)
-+		devfreq->governor->event_handler(devfreq,
-+					DEVFREQ_GOV_RESUME, NULL);
-+out:
-+	mutex_unlock(&devfreq->suspend_lock);
-+	return ret;
-+}
-+
-+/**
-+ * devfreq_suspend_device() - Suspend devfreq of a device.
-+ * @devfreq: the devfreq instance to be suspended
-+ *
-+ * This function is intended to be called by the pm callbacks
-+ * (e.g., runtime_suspend, suspend) of the device driver that
-+ * holds the devfreq. On error, devfreq is not suspended.
-+ */
-+int devfreq_suspend_device(struct devfreq *devfreq)
-+{
-+	return __devfreq_suspend_device(devfreq, false);
- }
- EXPORT_SYMBOL(devfreq_suspend_device);
- 
-@@ -1183,34 +1204,57 @@ EXPORT_SYMBOL(devfreq_suspend_device);
-  *
-  * This function is intended to be called by the pm callbacks
-  * (e.g., runtime_resume, resume) of the device driver that
-- * holds the devfreq.
-+ * holds the devfreq. Devfreq is resumed even on error.
-  */
- int devfreq_resume_device(struct devfreq *devfreq)
- {
--	int ret;
-+	unsigned long min_freq, max_freq, freq;
-+	int ret = 0, err;
-+	u32 flags;
- 
- 	if (!devfreq)
- 		return -EINVAL;
- 
--	if (atomic_dec_return(&devfreq->suspend_count) >= 1)
--		return 0;
--
--	if (devfreq->resume_freq) {
--		mutex_lock(&devfreq->lock);
--		ret = devfreq_set_target(devfreq, devfreq->resume_freq, 0);
-+	mutex_lock(&devfreq->suspend_lock);
-+	mutex_lock(&devfreq->lock);
-+	if (devfreq->suspend_count <= 0 || --devfreq->suspend_count > 0) {
- 		mutex_unlock(&devfreq->lock);
--		if (ret)
--			return ret;
-+		goto out;
- 	}
- 
-+	/*
-+	 * Run the update deferred while suspended, except for polling
-+	 * governors, which re-evaluate on fresh load data after
-+	 * DEVFREQ_GOV_RESUME, and the passive governor, which follows its
-+	 * parent. These resume within the current limits.
-+	 */
-+	if (devfreq->update_pending && devfreq->governor &&
-+	    !IS_SUPPORTED_ATTR(devfreq->governor->attrs, POLLING_INTERVAL) &&
-+	    strncmp(devfreq->governor->name, DEVFREQ_GOV_PASSIVE,
-+		    DEVFREQ_NAME_LEN)) {
-+		ret = devfreq_update_target(devfreq, 0);
-+	} else {
-+		freq = devfreq->resume_freq;
-+		if (!freq && devfreq->update_pending)
-+			freq = devfreq->previous_freq;
-+		if (freq) {
-+			devfreq_get_freq_range(devfreq, &min_freq, &max_freq);
-+			freq = clamp(freq, min_freq, max_freq);
-+			flags = freq == max_freq ? DEVFREQ_FLAG_LEAST_UPPER_BOUND : 0;
-+			ret = devfreq_set_target(devfreq, freq, flags);
-+		}
-+	}
-+	devfreq->update_pending = ret;
-+	mutex_unlock(&devfreq->lock);
-+
- 	if (devfreq->governor) {
--		ret = devfreq->governor->event_handler(devfreq,
-+		err = devfreq->governor->event_handler(devfreq,
- 					DEVFREQ_GOV_RESUME, NULL);
--		if (ret)
--			return ret;
-+		ret = ret ?: err;
- 	}
--
--	return 0;
-+out:
-+	mutex_unlock(&devfreq->suspend_lock);
-+	return ret;
- }
- EXPORT_SYMBOL(devfreq_resume_device);
- 
-@@ -1229,7 +1273,7 @@ void devfreq_suspend(void)
- 
- 	mutex_lock(&devfreq_list_lock);
- 	list_for_each_entry(devfreq, &devfreq_list, node) {
--		ret = devfreq_suspend_device(devfreq);
-+		ret = __devfreq_suspend_device(devfreq, true);
- 		if (ret)
- 			dev_err(&devfreq->dev,
- 				"failed to suspend devfreq device\n");
-diff --git a/drivers/devfreq/governor_userspace.c b/drivers/devfreq/governor_userspace.c
-index 8211aadb81f0..7414f6281ce3 100644
---- a/drivers/devfreq/governor_userspace.c
-+++ b/drivers/devfreq/governor_userspace.c
-@@ -24,10 +24,12 @@ static int devfreq_userspace_func(struct devfreq *df, unsigned long *freq)
- {
- 	struct userspace_data *data = df->governor_data;
- 
--	if (data->valid)
-+	if (data->valid) {
- 		*freq = data->user_frequency;
--	else
--		*freq = df->previous_freq; /* No user freq specified yet */
-+	} else {
-+		/* No user freq specified yet: keep the one from before suspend */
-+		*freq = df->resume_freq ?: df->previous_freq;
-+	}
- 
- 	return 0;
- }
-diff --git a/include/linux/devfreq.h b/include/linux/devfreq.h
-index 809ef29b9af5..0910f2d54c1d 100644
---- a/include/linux/devfreq.h
-+++ b/include/linux/devfreq.h
-@@ -169,7 +169,12 @@ struct devfreq_stats {
-  * @stop_polling:	 devfreq polling status of a device.
-  * @suspend_freq:	 frequency of a device set during suspend phase.
-  * @resume_freq:	 frequency of a device set in resume phase.
-- * @suspend_count:	 suspend requests counter for a device.
-+ * @suspend_lock:	 serializes suspend and resume.
-+ * @suspend_count:	 suspend requests counter for a device, changed under
-+ *		 @suspend_lock and @lock. While it is positive, frequency
-+ *		 updates are deferred until resume, except the passive
-+ *		 governor's parent updates.
-+ * @update_pending:	 a frequency update is due at resume.
-  * @stats:	Statistics of devfreq device behavior
-  * @transition_notifier_list: list head of DEVFREQ_TRANSITION_NOTIFIER notifier
-  * @cdev:	Cooling device pointer if the devfreq has cooling property
-@@ -212,7 +217,9 @@ struct devfreq {
- 
- 	unsigned long suspend_freq;
- 	unsigned long resume_freq;
--	atomic_t suspend_count;
-+	struct mutex suspend_lock;
-+	int suspend_count;
-+	bool update_pending;
- 
- 	/* information for device frequency transitions */
- 	struct devfreq_stats stats;
-
----
-base-commit: e7c25197980f6edcf38a8167996eb4626a0a5c0d
-change-id: 20261112-devfreq-suspend-sync-7ca8fc51550a
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
-
+-- 
+heikki
