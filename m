@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641804;
-	b=k9I9DLCmz7hBDOIJy4NCeTnIuiEr7DgcHR+nkQKYaKcP80G8DUQVWVH/kzetpgpy90Y7
-	 6JtNPVr2kIweKTXxcuQWRc3tWE0kdBvC4CBT2Y4zXdeR7RHrs+hsPmOphf+2Xbl56v6ql
-	 EMTHwJZliY3oOt+WOb0puhfiZ9/mXZ6YmkmhGqZrdQuPw4PfPYfGO47aNDHZ1bzeokYnL
-	 tcpVbHYxVu7Z759ogKThF6jnjMYTtxpFX7ChRQm/CZY5TV9HVoeNdTQmoEl4Lf+P6j9zU
-	 sxCQaFItgiOnV2XODbZ6YlYtQtMIUHZo5ivQHqozPQncHPWQmS31sd1QOGI9pvxH6ug==
+	t=1796641847;
+	b=hl+01uMNLVZPtjVcMhFPKjwiJbI6yUjNI/U6D2ob4rLC/YfqKKHdw4xZ7ExhFBGYOxKl
+	 ls30CbGXK6D1R8t9vMsS5H7mtyA/2ZAuCKLCTXPP62nMdWYyz+W9mdH/v4iL3L6iTl8d3
+	 K9A/QlldRK6UQ8nsR8E0uLnTbbhXjO4Sg+YiV6z+vh5MuZiO9MfO4su7yM5GITRfhw5KG
+	 EtcrnsAZtFzk6EteLUTTvcLDBpgfsFFYQBhZGneKNsIc+AH9fGHRlVA/7axfLIr5B6sHA
+	 awCIT1sIIOOddrjO/L27CcvgakvPUTVYyWFzvk8U7dNYoIdmzKI0uSUoout2yN6ZCqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641804;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
-	 Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=Bnwi4XTeJvLWeb5D09XFGAicpABjmhhIazgyFhpxhcw=;
-	b=DBWrbcf3wUu8/0aFQLmWRmUO0FtzYzoaYLtmsI58zwnJqCOsSnDzP3zLcIQkDU777Iy6
-	 5k08E+b59TfEIOCfS/OHWu1fPtyMLtIjOHhiOnyqdcuHLIAkz1H0fnHq6Zzfs2i/CSgF9
-	 aV2+dA3qBQL86uFhNHmUhKf5BZ7AU1ZPXCK44oBzwWA9NGJqhDJqN/gtDsvc6m3fRi4b0
-	 Ig9InjPyrNnBYHzAfbaR9nZNTZruAYD3sNea3FaBGqgMb7w2LWi/XgDU+6CNHIk/sE70K
-	 BQoSe872H6OQiTfwYY3aAWq3egudwi0rmTh+xYrZnmdHd7Q+q1EQoUcBEI3Vx7ccmsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641847;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=x+ODTFs1BtySbg0wG8ra3ofPboT6cvJn5sxhAnIedI8=;
+	b=LY7emR8SZJEZd7vvPAhhM0KpSdpN93N+DZ6oW3MABLEKSWIZx6OCZSf9ku+jLZwlw9vB
+	 ZDfUjFPhitiD4pT0HKQOJL24K9+dUiBrDxdnF/zWsExWtfvc2B8ZyiJDfJvMInIfwTMOs
+	 WQE7HLWlEt1t9302x/qfAx/lNBNavXRc+/9+svYYw1rbc8u7Vf/z2zBtqxRP0J/tPJUm3
+	 Ca3KCzyKBiwXCNuzgh2pgb4L9tkfnqd1z6nI0t5hYcVNYJIq5tkRWpr+dD/wRxOOPpzC9
+	 kteHx243a2ED+G9ILBnKKzVVITEWPn4w3495QL/pf/1gBFfyMxdN4jAnxxwpEwtPtWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UYzfULmE;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kMaic7JN;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kejfFcvS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE3F606A31D;
-	Mon,  7 Dec 2026 11:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE3F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C02606A31D;
+	Mon,  7 Dec 2026 11:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UYzfULmE;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kMaic7JN
-Date: Mon, 07 Dec 2026 11:09:53 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796641795;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
-	bh=Bnwi4XTeJvLWeb5D09XFGAicpABjmhhIazgyFhpxhcw=;
-	b=UYzfULmEXp9zqPZCu8OUZnVGDDT7yzEeR8/iP7UFjqIenndq6Gnmoy0f2CZ6vK/K723Kbm
-	vSk5oF/Esu+AYP0Qx1epl9wU0IX36oair+ZDcq+LudWmZDi11kE6xK5Kw6YiMTlOFn9wOc
-	Eu9/5T/Bu6N7p6joquPUuI6X5HH2gJKP6qZ6Y/Zr3JBMSHuFVnfXCKrf3S9ikglUersDFt
-	EziLB5AjhmgLGxH+HvNXDgqS7g2zldAVYOnGWE4uLVFqFEMpu8RcVoXmlnxgkB9NUibAjr
-	wpl/0RX/2m7fafRy41rYecBrJKYrOz8AqXmcYArx/NviM7NlQk91i0oZid8btw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796641795;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
-	bh=Bnwi4XTeJvLWeb5D09XFGAicpABjmhhIazgyFhpxhcw=;
-	b=kMaic7JNnBQefLFZqq3Zz3oS6q0xO64NHKjKeBgBgn8xH7bkHNflGztkAhtrgxOe3HtAXB
-	GVtZhnrfAgcEhnCw==
-From: "tip-bot2 for Thomas Gleixner" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: timers/core] timekeeping: Avoid plain 64-bit division
-Cc: kernel test robot <lkp@intel.com>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kejfFcvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6341F0093B;
+	Mon,  7 Dec 2026 11:10:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796641847;
+	bh=x+ODTFs1BtySbg0wG8ra3ofPboT6cvJn5sxhAnIedI8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kejfFcvSXdZZAvCmNsXwjwl7IVrzgDg+TokR+aTwjJ6jHi8cUhy91U52HClIbsLH1
+	 GQuGGj/0JqpW6Bhvjy/IZU3bxC4tWaZkoVTzGkGPHChtL6imstX6nXEaukjTMlQVnO
+	 f6po087uUnhHrXf1H1H6gPK1R9Uv3+gS1HMFY+zkD4wWgRmdWzvyQe/KsuFiXdRTiy
+	 tyxoxvf3t2s3Ei+7OAZ+ayjg3n/mXYqAFXFo6uQYTlswKsya6d+EQpSBUY8ciSM1Kz
+	 5j/2KWx+SDSwxdS+BELprtSCW7E9IKGLLnHf0fJ+pdx1qXQbKqRC/R/TSFW3Qi7YKb
+	 +19C6vzQbRqFg==
+From: Mark Brown <broonie@kernel.org>
+To: Oder Chiou <oder_chiou@realtek.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Yaohan Li <shunsheng1218@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204042125.412564-1-shunsheng1218@gmail.com>
+References: <20261204042125.412564-1-shunsheng1218@gmail.com>
+Subject: Re: [PATCH v2] ASoC: rt5645: stop jack detection on component
+ remove
+Message-Id: <179639694281.164407.11705533739882752544.b4-ty@b4>
+Date: Fri, 04 Dec 2026 15:09:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,116 +60,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179664179307.2286038.14208025199028421632.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1121; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=cxlmnkJCYRmW8vF/H8w4bukWkFf1qQVjW2lHA+DuNPc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFppjMuOaqrR1h5WVZ/83Qxnmq5CGb0sA/snkT+sT/P
+ mh7/6iio5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABPZUMHwV2qG49njRhoGy2L8
+ e1Z9+vQotnBadbVUZuguBp1lz0+em8Lwh/NDd8Sb9tkb75QnnNV8ve2WsX5i1SrGJyYptyv/W/1
+ u4wAA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The following commit has been merged into the timers/core branch of tip:
+On Fri, 04 Dec 2026 12:21:25 +0800, Yaohan Li wrote:
+> ASoC: rt5645: stop jack detection on component remove
 
-Commit-ID:     a4a28ae0657155778d652c3bebdbd658512521e1
-Gitweb:        https://git.kernel.org/tip/a4a28ae0657155778d652c3bebdbd658512=
-521e1
-Author:        Thomas Gleixner <tglx@kernel.org>
-AuthorDate:    Mon, 07 Dec 2026 12:03:27 +01:00
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Mon, 07 Dec 2026 12:03:27 +01:00
+Applied to
 
-timekeeping: Avoid plain 64-bit division
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Plain 64-bit divisions break the build on 32-bit.
+Thanks!
 
-Replace it with div_s64() and move the unreadable code into a helper
-function.
+[1/1] ASoC: rt5645: stop jack detection on component remove
+      https://git.kernel.org/broonie/sound/c/a6bd22907361
 
-Fixes: 740289e85965 ("timekeeping: Reinstate proportional correction of ntp_e=
-rror")
-Reported-by: kernel test robot <lkp@intel.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261207004857.RXNm4tE5-lkp@int=
-el.com/
----
- kernel/time/timekeeping.c | 53 +++++++++++++++++++-------------------
- 1 file changed, 27 insertions(+), 26 deletions(-)
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index 91d340c..c5fe88f 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -2646,6 +2646,29 @@ static void timekeeping_adjust(struct timekeeper *tk, =
-s64 offset)
- 	}
- }
-=20
-+/* Re-size the proportional ntp_error drain for this second */
-+static inline void tk_resize_err_drain(struct timekeeper *tk)
-+{
-+	s64 lsb_sec =3D ((s64)tk->cycle_interval << tk->ntp_error_shift) * NTP_INTE=
-RVAL_FREQ;
-+
-+	tk->err_drain =3D 0;
-+	if (abs(tk->ntp_error) <=3D lsb_sec * TK_NTP_ERR_THRESH)
-+		return;
-+
-+	s32 max_drain =3D (s32)div_u64((u64)tk->tkr_mono.clock->mult * TK_NTP_ERR_M=
-AX_PPM, 1000000);
-+
-+	tk->err_drain =3D clamp_t(s64, div64_s64(tk->ntp_error, lsb_sec * TK_NTP_ER=
-R_HORIZON),
-+				-max_drain, max_drain);
-+
-+	/*
-+	 * This accumulation may be running from an idle CPU's interrupt
-+	 * (jiffies catch-up). Make sure some CPU will honour the per-second
-+	 * deferment bound while the drain is active.
-+	 */
-+	if (tk->err_drain)
-+		tick_nohz_claim_do_timer();
-+}
-+
- /*
-  * accumulate_nsecs_to_secs - Accumulates nsecs into secs
-  *
-@@ -2696,34 +2719,12 @@ static inline unsigned int accumulate_nsecs_to_secs(s=
-truct timekeeper *tk)
-=20
- 	/*
- 	 * Core timekeeper only; aux timekeepers are not covered by the
--	 * timekeeping_max_deferment() wakeup which re-sizes the drain
--	 * each second before it can overshoot.
-+	 * timekeeping_max_deferment() wakeup which re-sizes the drain each
-+	 * second before it can overshoot.
- 	 */
--	if (crossed && tk->id =3D=3D TIMEKEEPER_CORE) {
--		/* Re-size the proportional ntp_error drain for this second */
--		s64 lsb_sec =3D ((s64)tk->cycle_interval <<
--			       tk->ntp_error_shift) * NTP_INTERVAL_FREQ;
--
--		tk->err_drain =3D 0;
--		if (abs(tk->ntp_error) > lsb_sec * TK_NTP_ERR_THRESH) {
--			s32 max_drain =3D (u64)tk->tkr_mono.clock->mult *
--					TK_NTP_ERR_MAX_PPM / 1000000;
--
--			tk->err_drain =3D clamp_t(s64,
--						div64_s64(tk->ntp_error,
--							  lsb_sec * TK_NTP_ERR_HORIZON),
--						-max_drain, max_drain);
-+	if (crossed && tk->id =3D=3D TIMEKEEPER_CORE)
-+		tk_resize_err_drain(tk);
-=20
--			/*
--			 * This accumulation may be running from an idle
--			 * CPU's interrupt (jiffies catch-up). Make sure
--			 * some CPU will honour the per-second deferment
--			 * bound while the drain is active.
--			 */
--			if (tk->err_drain)
--				tick_nohz_claim_do_timer();
--		}
--	}
- 	return clock_set;
- }
-=20
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
