@@ -1,107 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417052;
-	b=zKWZpF6mhfMPt36xwmFJu+rdr4/5PqX0vA1xw289OEFBzUcZbbe21MTjWbdJgsGa84CI
-	 GzpBBpI4Qw23D5F+7kyaejUAiDwuv8JEFDbcXY32i2+KMCtPjJSdA9qQsZbkQV88h3vlq
-	 b/j4lEZQJ7qT813m4wPiaxcOUq85tG63pSENn9+UH0zVRehg3ggppVH7O397RkCdPuxsn
-	 JnNCXoFNAU2HQOYOEAsn7YD5MADsvfg36EVOge48JaPbfwCYW9XdN8boIZwTiKVXLuC0U
-	 ruHXSB9rSIlHUy7NGRf84MNGgdqMqQVNqJxrferdEwCoeyxI7cROpR4Al8Z5db58+4g==
+	t=1796417054;
+	b=GtCU8CP8a0ZOdyNwSRpzOxj4m6neh1G7xgAAkYU8xj5kxgCwqffU8u1+RkuF0RXm/PJi
+	 V1JUAk1YdJoTnjWIQdTS3rz+lpsjAralI7VFfvR8jIEAi6VKWsiM06Idc9+BTM9KvXU8s
+	 aX6fU1qofVaW+cUb407gfHQ2CzPLr+c5Gw+G37GUTf0ANwss1bTJXe6BMboXgCEYbu2JX
+	 L8or27q9ITMbCTvAf2fngdnrr7q3nJvle5Oh4qruSv6bbtHRPb7JSEoR2se5CZpS81pBh
+	 wcarcXf8tisQEtNzw9JjWnNk9HWU3pZZPRHTd0vw03oWN7zYbSuQPIBJC+NpEwZ2BLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1nHvncONeo3rHd30Yga2WFzz0P9+1lXsPxXCu+wHu3M=;
-	b=zGPllBIbW1mI/WWVI8Yw4WjuIMN7vZg76W5M5nY6kuqlZLhXcBAamIRn3e0pJ+knwxxw
-	 CjPK860UO4IXpMhzHCWx5nxHzWiNjiip7OPBUWkdmo1oAmQgIKqg720jExzqH9EYe41V0
-	 xAXy51APkDowyAyK896C5wmhW29ZaeV9xCK9fup2bztPf/k3m7hrGYyX95Xv8Vxo2R98B
-	 pZb1BttVg+5DuGFz9xE19EjBT80HTV20YQVjB2h4ljmpiaZ6JvzjMdGS35d22zh8Wws6B
-	 f8e+cQxcBA4HfnutF0q5TbwvR80/Ew+b9CIn4eEIIMqC+A/tK/ezuAeTRmQXxaJfP4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417054;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=gTZr1E+DoKPb3IUBK5j65NUJYB9U0DdfOem/FeP1eBU=;
+	b=jr0pi0az6n1FBMU+ZJYfAeJbGpEcbPQDPt0EI0L65bF5hpFOj1GePyloK5GUraCBKmVF
+	 muUt4TeSwMHMgQAjAxZoiYAuoK5Uyfut+KUYP7+zc5Ya1zFiUNGk8JsmaI31t9mVZKKwq
+	 lqxlAgHz4N+mp1xP6ezMvu4QA/qNsPySMkd9h5KCzvpnc04tpPK00VrGeMvZrwOFFDC/B
+	 Ii9pYv01i2IpLfQzZaDHZr9nlLL4zgGIxzYfBst9WPXPiZdXEqxkEkGzNXxA1YBYZV077
+	 GhbnIvlzkg9ABRoWQ59CinuXRDX4eKQWUT8y/o2A2Q3lJjpnT2BumugA6x/FCXpiWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErH8c+nr;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nbqPg8Cl;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F5F606A68C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F5F606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795F2606A6AA
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 795F2606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErH8c+nr
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492690dd5daso1028944f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:44:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417051; x=1797021851; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1nHvncONeo3rHd30Yga2WFzz0P9+1lXsPxXCu+wHu3M=;
-        b=ErH8c+nrhUrXJyTDDqOOdxZcZhNeHZzyuW+UhE71PRsaGK53+1hlUZ6sMlMmeuYkos
-         dmVEnWjlR0dzpwtjaEIzCCDy9p39VO8SbpK/03TmmjpwcwThT9SfFyMBNi7SZ4UykqiA
-         q7a2Z3GyGXDKUOxRcmk0LNu1PJ5/qV+5PWfwlAUKa1UhDwtOXkn0Q/8H3qFP7i/4YgT5
-         gAuNAU8dLxFv/HBOYvX04VyTQxCFSeNN6Zbx3yT+lqKirbijwUKvKjOVOSlKIPDGrwxV
-         dajINZU/Sv4B4vN9EEo8I6JpeuDiKY0gdfms75hMBayvijHfGqa1VASlJEFAnZYZm9w1
-         I+hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417051; x=1797021851;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1nHvncONeo3rHd30Yga2WFzz0P9+1lXsPxXCu+wHu3M=;
-        b=Q/RvoCqo3EsBdC6j0qSNYBY0kPNWVON+37yHQGRfMi1+6fhOYFZGhls3luFnczP/wj
-         nrXvBt1pEk0TsK1QQaHX1egJlGlTBxLdTy8KW844D1Jz90aF+q9AbAj1CWts2D2y+Xi3
-         oQFfXu1BdVcF8FLyXxSHCpQK2oqZP+V7m9/oRUeAKHOyhGAB4oFjZvoeRISghT9Ursus
-         MIwlxoZWIv6fRPFsG/yEUVVbnBy3PzXOlXCLWEItrN7JSrCJWbp5Fhw4tqp/pNBKfBRK
-         ZnWggPSmCczbmEcULhCiZkXUtJktNrjypRJ2MSnUzXg/INEzj8Gxbx0vJvxWFZ+Q6Uui
-         uKVw==
-X-Forwarded-Encrypted: i=1; AL+hErHxDJT6n1Ahe56jnRYgOd1duiQ9dqxPmUm5VckNuzIKZFAk8xEx6Usbg+afchKZP1pzpAxNzo5E6Aw4OaE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+fr1giNepcutCtnTqw5OBcB0bROoVR3OaYweB4lwS9bBllyyr
-	x0fV7RI+DU7mXfmPKm5bK147WSkC1o9iBf5Px3atPAWkwCAxAPJpKNQl
-X-Gm-Gg: AZFdTZc/WSsYLBvv9bFtaZRsKeAXsLR14Irt5OPfaHz+avl2xkrHwEolg2cgCccBCy/
-	TdfFutVpRhXn9QIw4gCr5cLzR9L1hHGFwd2OIzDlS2bhsVP5ELIrRgAS6wdQzkmciWDLYLlG7AI
-	P5uZH0tIGLWA9RC5VuxxSgtRZb95OY4cexaHpaIqcQxD1540bfTiw1Ow4vHberuMPPknV3j+wEo
-	Uu2D8hdBsxAGlaQXDw0KSVVepjTDsu9VluzoEJy7fCIZMci9hMt2NOWAKTIRw3dFDyC/jO6vXTr
-	+t9ZsLZd8BaRl/HTxaEDz/MJm3d7dzBxFTEp5KyuoT4Mh7haSn91c3CkRIgbkoMOYhaulyUSbwB
-	edzBl9kbXdSdjZXLTC6x8dNGI+Zu5lVmL6U78LIMCO3tDYPh28PLSvLLA1VlNNs4g4GXT9ooE5V
-	XbogGCtcaJf2O81R27G3I2bldZaXNVJNUOWSOZoTU8RTDQ46HyW+GBN0YQP1IO8bkl1z48LzdZi
-	AFNOm2mnOOo45LeTo5vlCBArhF61Dgi+M/olwJJRIiOrRyKkI8A9ipljQwQd9iv+q2ki5lHyrCd
-	/6XhGj/KctI5KG+86hOs1CM+qYrZ66Cgh7mUrnk80Ut+
-X-Received: by 2002:a05:6000:4510:b0:48b:118e:7454 with SMTP id ffacd0b85a97d-4d1ea4b34e5mr4004167f8f.31.1796417050770;
-        Fri, 04 Dec 2026 12:44:10 -0800 (PST)
-Received: from turbo.teknoraver.net ([195.182.211.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:44:10 -0800 (PST)
-From: Matteo Croce <technoboy85@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>,
-	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 2/6] e1000e: disable NAPI when bringing the interface down
-Date: Fri,  4 Dec 2026 21:43:56 +0100
-Message-ID: <20261204204400.87468-3-technoboy85@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
-References: <20261204204400.87468-1-technoboy85@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nbqPg8Cl
+DKIM2-Signature:  i=1; m=1; t=1796417051;
+ mf=PFdfQXJtaW5AZ214LmRlPg==;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:BCBsM+GsDQh2LVonP7Sg9k5iproO
+   XxaL+dWsyBbIYvXFRHoSbtL3I9o5wOz1OwvqOUk3NCXXsi5vpVhH1Cc44aBToqRCKBw6jzCjBDw
+   CG+MzxrzdoRPaDSQ72UGXTLecVYd2M7LDF4QngFnlZgW803zuv6VtPqw542ZihaTo9EvlYBDZxU
+   ImPygE02VKxpoSfY2RynWsz8YN/NBo4MvPWq1ALY1Wul9r7i/5VbWTqJmUnprhVeZowN0t1YMQQ
+   Nl0C1N92D4qxuZyxa8clw1vS+z0tP91Ehvb0qyRglGoLqOYnHptairi5TYkfrmKeVBvButhSxvU
+   hsgF6ZQHBEvpuA==;
+Message-Instance:  m=1;
+ h=sha256:
+   16zz6ExbJ5Q1ZlS6y+ZkXOwfp/80yZZlhRPjRX97iy0=:
+   zMN53cuWsFOsplks2dlQN/KXYcTKABli5gLDi8ghJEk=,
+  sha512:
+   t3Uqb7zjmF8PDI/sC8UQylfOveVTrrflPn1EgOvpyU9VLkwHhEge03BwmpYmDddrlE+Po49WE7iIUepXJ8bIuw==:
+   VcXkUkZ+GSItf1nb3+YJ6R7qK4CAk/P0WkrNslvLnWNd2W1ndAUyWQULD9XIvLdCRTJ8La6I5iB/ULmV5QPhxQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796417043; x=1797021843; i=w_armin@gmx.de;
+	bh=gTZr1E+DoKPb3IUBK5j65NUJYB9U0DdfOem/FeP1eBU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=nbqPg8Cl01UGDum+innrbrk6D26mKVGeocF2ksBJO2eHu8nuX/PLWKU3lnh02xHj
+	 jODlpn22uP+y6aWwjKEW/LMdNrLhJHCNh7KiarIfU+so4pPCDw6KnijiQAoWpW64R
+	 SaMbpF+NYxoMflmWcQBFIermIgKvZ95olt1NvANliQJcl8SS5ARX6ivnXOqdxMmm7
+	 SI8w61URXYZNA32JVgdXI4PFdTU0HO9QJhwpZ5NlFB2ToGF9G+yMlnAarQiG7mAb+
+	 6sBWSdkj+3vV0DOGF65RJzRNuYTV1Fb/TJowLXG7kDuhxjZCi8RYZRkYCs9Wf/VoN
+	 dnrcSZopQvUiBqIqNg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MirjY-1y5dA70TPI-00aTwC; Fri, 04
+ Dec 2026 21:44:03 +0100
+Message-ID: <0ea7f228-9668-46e4-93b3-30b895cf08e9@gmx.de>
+Date: Fri, 4 Dec 2026 21:44:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,67 +81,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] rust: wmi: add Buffer and Device::invoke_method()
+To: Nick Dowsett <nick42d@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ platform-driver-x86@vger.kernel.org
+References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
+ <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
+ <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
+ <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
+Content-Language: en-US
+From: Armin Wolf <W_Armin@gmx.de>
+In-Reply-To: <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:wQfxIlwdSVKVPGpCglQXxMC4pCKXKcV/YRfA6Iar1+RZhfoBuIB
+ 96Hp/c35CPJaApVCohLt9SxfPo5qEa0bV61NiMu/M0dUDIg6yVAzL1XxwtDCEsrEuNkq6Wz
+ 2iTf+PjE5laS1IfD8a4iY0Z5UxbzwDiRljIc/faysROsoODoN7njot4GXpeN3L41Hl4jVBB
+ EODzsKgrm/9a90blU7e1g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:BtExe82Abx4=;knFuhJwjoyK2XGQuq7cAU/BS0gB
+ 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
+ FIANKt1dZT4Ou/KDTj6vJ03I
 
-e1000e_down() only synchronizes with a running NAPI poll, leaving NAPI
-enabled, and NAPI is only disabled in e1000e_close().
+Am 29.11.26 um 04:08 schrieb Nick Dowsett:
+> Hi Armin,
+>=20
+>>> +impl Deref for Buffer {
+>>> +    type Target =3D [u8];
+>>> +    #[inline]
+>>> +    fn deref(&self) -> &[u8] {
+>>> +        if self.0.length =3D=3D 0 {
+>>> +            return &[];
+>>> +        }
+>>
+>> Hi,
+>>
+>> this might not be necessary, because an empty WMI buffer from the subsy=
+stem will
+>> never contain NULL for .data, instead said field will be set to ZERO_SI=
+ZE_PTR.
+>=20
+> Good to know - thanks! Would you be open to me adding a doc comment in C
+> as part of this series to reflect this - or is it kind of implied alread=
+y?
+> I'm not super experienced in C.
 
-A page_pool tied to a NAPI instance can only be destroyed when the NAPI
-is disabled, as there must be no concurrent users of the pool's direct
-recycling cache. This is needed to allocate the Rx buffers from a
-page_pool which is created and destroyed when the interface is brought
-up and down, e.g. on MTU changes.
+Hi,
 
-Disable NAPI in e1000e_down() and enable it in e1000e_up(), as most
-drivers do. e1000e_close() no longer needs to disable it, as when the
-device is present it calls e1000e_down(), and when it is not present it
-was already brought down when it was detached.
+of course you can add a doc comment to document this, i didnt do it at=20
+the start because i initial did not consider this a important detail.
 
-Signed-off-by: Matteo Croce <technoboy85@gmail.com>
----
- drivers/net/ethernet/intel/e1000e/netdev.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+>>> +impl Drop for Buffer {
+>>> +    #[inline]
+>>> +    fn drop(&mut self) {
+>>> +        // SAFETY: By the type invariant, `self.0.data` is exclusivel=
+y owned and
+>>> +        // freeable with `kfree()`.
+>>> +        unsafe { bindings::kfree(self.0.data) };
+>>> +    }
+>>
+>> This is wrong for WMI buffers used as input for wmidev_invoke_method(),=
+ because the data
+>> might be statically allocated. I suggest that you keep struct wmi_buffe=
+r internal and
+>> instead return a KBox<[u8]> from invoke_method().
+>>
+>> IMHO struct wmi_buffer only exists because C does not define a standard=
+ slice type,
+>> so there is no reason for exposing struct wmi_buffer as a separate publ=
+ic rust type.
+>>
+>> Thanks,
+>> Armin Wolf
+>=20
+> Note that the Rust implementation of `invoke_method()` actually takes a =
+Rust
+> byte slice as input and converts it to a `struct wmi_buffer` internally,
+> so the `wmi::Buffer` type here was just to be used for the allocated ret=
+urn
+> type case.
+>=20
+> It was my initial thinking to use KBox here, but some warnings from an L=
+LM
+> steered me away from this. From my own research, for regular Rust Box ty=
+pes
+> it can be a bit of a safety minefield to convert from C types (see
+> https://doc.rust-lang.org/std/boxed/index.html#memory-layout) and I am
+> unsure if KBox is in the same boat. I also couldn't see anywhere else in=
+ the
+> kernel where we construct a KBox from a C type either. So my preference
+> for now is to keep this unless someone from R4L is able to advise otherw=
+ise.
+> If the naming is confusing because wmi_buffer is also used as input on C
+> side - would you prefer this to be named BufferOwned?
+>=20
+> I agree that looked to be your intent so it would be very nice to return
+> KBox in future if possible! I was a bit surpised there isn't a generic C
+> slice type in the kernel btw and wmi has needed to define it itself.
+>=20
+> Cheers Nick
+>=20
 
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 996bd6f5fa83..4badd502f3ce 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -4257,6 +4257,8 @@ void e1000e_up(struct e1000_adapter *adapter)
- 
- 	clear_bit(__E1000_DOWN, &adapter->state);
- 
-+	napi_enable(&adapter->napi);
-+
- 	if (adapter->msix_entries)
- 		e1000_configure_msix(adapter);
- 	e1000_irq_enable(adapter);
-@@ -4329,7 +4331,7 @@ void e1000e_down(struct e1000_adapter *adapter, bool reset)
- 
- 	e1000_irq_disable(adapter);
- 
--	napi_synchronize(&adapter->napi);
-+	napi_disable(&adapter->napi);
- 
- 	timer_delete_sync(&adapter->watchdog_timer);
- 	timer_delete_sync(&adapter->phy_info_timer);
-@@ -4774,6 +4776,9 @@ int e1000e_close(struct net_device *netdev)
- 
- 	pm_runtime_get_sync(&pdev->dev);
- 
-+	/* A device which is not present was already brought down, and its
-+	 * NAPI disabled, when it was detached.
-+	 */
- 	if (netif_device_present(netdev)) {
- 		e1000e_down(adapter, true);
- 		e1000_free_irq(adapter);
-@@ -4784,7 +4789,6 @@ int e1000e_close(struct net_device *netdev)
- 
- 	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
- 	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
--	napi_disable(&adapter->napi);
- 
- 	e1000e_free_tx_resources(adapter->tx_ring);
- 	e1000e_free_rx_resources(adapter->rx_ring);
--- 
-2.56.1
+You are right, calling the type "Buffer" is fine. I agree that the R4L=20
+guys should decide whether or not KBox is suitable here.
+
+Thanks,
+Armin Wolf
 
