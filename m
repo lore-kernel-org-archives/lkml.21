@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372894;
-	b=g6xANbcipQmDxYbwdwjlfO+2Q077O9W4HK06K8WvtggUafdjCjSCgE5JEtxXUCR+yCcj
-	 KqofDFhVt7EIWoQ15bOvsLBbLHHfUbuVpy4Y1IbK3BTHcRjIDScrgmGaGe0eAJYgRcTbO
-	 WVg2vV7DYYfQ2OB9Z3IRmQP8JP4jXid2/Vat/FLFpBYrueTw/z0AARLUuclwbn1KPmXGP
-	 7VbXlfWULHbr+AYpjnNaPZ7no+WPObThjcyy/L6nTygdRrvWL7mxoG/o7LBeU3WV06DLc
-	 0ASfYs7k28K97SKkhT32UbcINdc1n29xDSv0aT4x7Eec8vKeeLYoIC1wiTw7BSg7Ivg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372894;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kqNCyqTVyUPDGySCSfYolSjC+c+IZwuHnPAziE0AqJ8=;
-	b=nFoqCTRg83x2iHRObP+pH+tpnPD5ie9IyNT5Eyiu9Eo6Sn4OuZ2rfOEoUwQ3lEBPrLT/
-	 3wRRcD7Ml9w8WDzJG9gzgFuF8aRfvKmwX3Ur5kbzm5OiYfZyDQn9ne9HCQaQrXBRSyGNa
-	 j2PMKIASRnXK04M3Ye6+89+JVzOyTNJIAPa60h8nitpvj9jYXuXA8N4gLMvjWJt3fUkQ6
-	 HuqXMxlpDfIcndDBJly/VZtRySqomYW5tg9PUdhUQCeo/DoH1L/ii3bBnwqjNjdFcZtDB
-	 qanYNwSM7cnvDpisrGGF88466cnPAyQGaRw2EptTPBhQTcsPbcpfN00jzAM1m0AxLqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=LX5A9iYS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.44
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011044.outbound.protection.outlook.com [40.107.130.44])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796372928;
+	b=lXIxk7/aGpMokPoSMYnyTJoQ/ByJLyBRJBLQruYaydpH0Br0eMptQcj4DaGijqLeNxcE
+	 pnZxP9w12wd/J2YINstHbx9eIP3Cap7tdxEVxn1kJDvixhoN4LO/6kX74l7YTXTZfm+xi
+	 HlLYOJZ1BR3vtsLhYtKings2R2IJfR3JwGdenRq3JgvG5GjOqeRw56tOV8yZhOJ/ItW9N
+	 HOVjoQLU0AQ84716dombmF7wua9Z7S0Ws0DRUZQXe3WZ9wOtDK64RMnI9P3JbTud5XBjG
+	 DVWLyYscBxX29loYCuuVr9xjSuxd1NETwXAhW4ENliZeaiDfOZXZbCx2Kz2KWntIgVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372928;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Cy3j4N3d8UZNHbEXor0hEaz3Mjd33LXMOUmSCcqLQ/U=;
+	b=pAXO5JSzqERg8F8JEIL1xkTrnumJW3BrxsLt092yw19a6+fw/ktPJPIfnxlS7U5440ot
+	 voOwz/nu2UCFlTEncv82sqBu0IGA9U4laKrg/UiF94axlSdq5+nqTFZcALdd4b0SRDMm7
+	 qgK4ZwK2Bozfe7UP/LR46JjcWqp8gNR6B0Canzs6hk02r+4bs/w9Q2NVeg1J/OmOoyYtS
+	 vKPheiTgZrPApEOxccGdPxBoi58k7ZSGBEUzcKsK+eAXTEl1meldmdRgTK36hJt16L2Ia
+	 ES0tM9oEi/hRIOMJqXHTbP5B1HM/faNw811EaFAa9Xxa3xML5IgIBTvMl8lIGU9OFYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XiPEUWLW;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A478606A32D;
-	Fri,  4 Dec 2026 08:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A478606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C04606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C04606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=LX5A9iYS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ymW+vHk8Br7GGJ6UJ3yR4nZBaXiXTNTE5DA+HgeMerJ5/kLFrW9UYVI/13FenIZfB1aphHesHeC304kFDQrJuzXHjg119zALOCuKf/KhwN7Koza/jKgiEsPLf9rKJJZilCmAAg+qU0Rpgeh8JpS/uXDcScOPZ1XF+CgWejLf8pxqXlEajgXiVWkH7jLfx9NxkcBsGEa9J7rEaYCayAdIXu7TmYAnvh2JLWiM3tNuAyvYUdBiqbqHNOa8iixQiqN7qHix9p/J0HFmXG8tKpCegA9gJGRGdRlkSu8PxoEFQL1ITYc3TavwYECf+lsaDWPDr+iYzgAnR2u/6v9h/PzTEA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kqNCyqTVyUPDGySCSfYolSjC+c+IZwuHnPAziE0AqJ8=;
- b=xkLjv6Pt0PrM6ET0hnGcxMkYWSYhOEFjya+8pkOjU22XIe39eRjPQtpPViRWjugxfdRwZPF7EdQd47TuSVGWeQnyNMcJpEDp4Bq3iAOAQ2UeEWRl79Qkhte35wMYyrdfPsr+HcNC5V/RSb1xwl2rYDQTHhlU5WNWSUKO5Ly+hESmbZ12V4FyfveVxhS0Bb4hTx3JeAkXJf8HQA+VTYvL13XOrBCR5XlxGJL/DcbC/bXA78yy8Zk/WmCYuMQzt5mZC0w466nwMtMwvY21E+uieY4+e+wyZ5WYTU8eC+0P0kOxsBWy8md0Cksh7uwgWSJKkHZ4OsX9GyUWIEvFAA7axA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kqNCyqTVyUPDGySCSfYolSjC+c+IZwuHnPAziE0AqJ8=;
- b=LX5A9iYS2EKcuams3shbFJR4so0v0QbceIOnPvp/Wrk4z9Iasl6WjDiuuc1y4nwCva5Dj3ewQ0bT6LEs15j2jFSL+IgM/lbOydzNj++CcLPWqMDqlhzj5QmZm3DCNb+4j0+kIb80oMXmgbgNudHweNJq6hE0szzW5asA3HARwcoSCJCpUfD9/SdClfj5dpljHGLj1jhc7DmpRTDuAqAS0PLTs4xPI3ky2Amma8X3k9xk1AFZfsvmVDZKXR/hVDmNyoOgzIkIC7zh+QfgHrSQP4EN+psNvTOu5Kfqg7ZxW2/ggWFQtU9KDSWQOV/SxYlewia0+4UpsqeRvk/LIo5tKg==
-Received: from DU7P250CA0029.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:54f::18)
- by AM0PR10MB3555.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:157::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 08:28:10 +0000
-Received: from DB1PEPF000509E7.eurprd03.prod.outlook.com
- (2603:10a6:10:54f:cafe::60) by DU7P250CA0029.outlook.office365.com
- (2603:10a6:10:54f::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 08:28:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509E7.mail.protection.outlook.com (10.167.242.57) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:28:09 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 09:29:28 +0100
-Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 09:28:07 +0100
-Message-ID: <d812c075-1ca7-4bbf-85dc-f996024f38b7@foss.st.com>
-Date: Fri, 4 Dec 2026 09:28:06 +0100
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XiPEUWLW
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so426237f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:28:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796372926; x=1796977726; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Cy3j4N3d8UZNHbEXor0hEaz3Mjd33LXMOUmSCcqLQ/U=;
+        b=XiPEUWLWsmTGvkaxU/5ybtkwgW2Ml/SVOy3CZHqwXTA6m6g+AeOq4GK9GlQr08Vqri
+         xTvaQkScrQnx0IMNhflZyY5WNmTKI2uthuaml7OfuV2ERfbS6ReqWGWTHhKsMMacnXlv
+         G41TPHOMH2eOynh12CH71SH1em9PUf08Tcdzdf9Nxc144lIqOct+zvL3sGEhwXC69pp3
+         i4eikEzjN6JnFU2AMVGy2PQ31YwbzWTS5gq1UuxvskwuI8ldR1ibTinHQpVW3rVxyaly
+         0A5rvkH+TXJaIHCJruENyqPaGfElhM0ZoQupY5k8QOpnmOhYeTnQg2ZcMqwswjoSRCF0
+         kKjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372926; x=1796977726;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cy3j4N3d8UZNHbEXor0hEaz3Mjd33LXMOUmSCcqLQ/U=;
+        b=ml913CRyVW+EEyJVLVl0PMxhW9gUF/+QEWt3wZIIXvlLwyPCGsmqYFDyLqyuOWJKxw
+         r9fm60HOJbNFCAsSjVUVJXroCjUDT98n8B4Lwh19Di/DnvZWwLtB7vG8lMcxV/BAaHPi
+         85cZ9igAXOLO8eaSZ5zzP2YtV7wzXQJk/VvpGDtKGb4ySGal81W4TdJ3saKRfq9NPpcF
+         cvH96pdTdYUakKxa+UeWhc4tI7twLw8aI/mX9sVK7Ah4I/s+3OqhHHJ3UkL230ppjELq
+         RPBwSPqUD0+3m9LvWUNOUFM3E5eKjU6ccZ0DPfegDVoO0mlmsV1F9TUOa0MpInkFf8wm
+         2R3A==
+X-Forwarded-Encrypted: i=1; AL+hErEd+Q/PXIX7q6iW30J9rFH78PcExqzzPlcp0cvPxtv04WCSTufuct0O/AYNZ9Latbed/zcxsbUAkdHYMFY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GFid5upuTYuzBRjbhTdmhjvCMKX7SgEowTkfpX77CGrX9W6Ry
+	YlntchGT3eNSAhhz+5dLUQmuPpwQvJR+CYGNBDvAIisDJ6TwqVSmltxjtmZB9RPhqoc=
+X-Gm-Gg: AZFdTZesRlBxhSEMxifHGUpCSgVnfBawFmbo/R8Kb/kUL45f1mM+hbeUuszcfw6Sz7W
+	ah+neI9keQVWCM8F5Ga6CgH7NJ27WFMiabJkrupqR8WdPY0XWS+WSaSomlfsBfLCCVUocWNW9ah
+	Qg4xwJTqymj8Wf4ChCghUdsCeGsMV+IJeJi5wk08hBhrqVxJSrYbQ+3PxV7HBd8iaFcIbbeOABC
+	bEiC0qD+1DjsSt8ix6bpD690dJLmKTcd2IU6mmWAgt9NqleRWvEVavuauE4/ujMBO4IO20owP2l
+	r90Hn2nREmJG9ajoB72+Dct8/H/J5GEAmAngLwFJRkBS5/kRXto9aPeoZA6bXyMN6xFIktMpjKd
+	tl8t8/g40BtLCg2kmx21Bb4Y5D7rFxCVt8oRiVcnuRZVFt+JohO12y7auI1CDcubFHrKGSgGwDP
+	XeQAW/yk9GYpMyZBkyrFl4NhQpA5MnXuebibPnlH4ZzXZ1LqNQg0njLpK0xScRDXVbMUyo0nu3z
+	l6tJZnR5/F0VwBe3Id02Qa1Qk1FyPDnyaKts/PJITICzuTo+qOBXv7EZzr2MoM1vsXzkCZp9DjB
+	IAxeCTzXBiNgkM7BCQ4w9l6gcrKtujv4l8+YXCY4BZN98xt2gvYhtSU/HoQsDF5dRJ3CFapq/0z
+	dK+Ktf8kLybjiBJ8=
+X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr19733765e9.11.1796372926388;
+        Fri, 04 Dec 2026 00:28:46 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbeb6c765csm23827755e9.3.2026.12.04.00.28.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:28:45 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:28:44 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] leds: Add StarFive JHB100 heartbeat LED driver
+Message-ID: <axJ5gq7-PglzWdlc@monoceros>
+References: <20261204020702.3787-1-lianfeng.ouyang@starfivetech.com>
+ <20261204020702.3787-3-lianfeng.ouyang@starfivetech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,91 +101,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: defconfig: enable STM32 camera drivers
- (CSI/DCMIPP)
-To: Alain Volmat <alain.volmat@foss.st.com>, Hugues Fruchet
-	<hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>
-CC: <linux-media@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261127-stm32-enable-arm64-csi-dcmi-dcmipp-v2-1-07e837968466@foss.st.com>
-Content-Language: en-US
-From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261127-stm32-enable-arm64-csi-dcmi-dcmipp-v2-1-07e837968466@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509E7:EE_|AM0PR10MB3555:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d01e794-56a4-4f80-a23e-08df51e087a7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|23010399003|376014|36860700016|30052699003|22082099003|18002099003|13003099007|261009223027099003|56012099006|11063799006|261022105027099003|10067099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	BzNAYR1RdYnUU4/++l+Xcp5D5fGlr8JG7J2bn7B7mrgfWnhl6DsMwEnXsZuCI8KTqqzVEc0DYbMQNNpTIfCXwwQt7vyxcGMCuQOSw7n63aJK7Vvw+VaIrc0j/uqisRZVG7/R0UvgCV6yYBLzcJH8JSV3lKQVCJ6bTTjYy/NYlQ3X4CzzYMiCxBdD9B8RGVeYX6dD9SPjRYkSCwVjpuEA/9zLKL7amH25PCRLiDFtWQxUpnViYdkJB11Xal1eHc3TXODtS+MyUH5keUNzBDdbFKPpcqu4RFQUlUoY9D9FTp3CO08NzW3z3YAUjFXaOzRxWjI2UxLcRT9HaWSo6hSORcHd+a71VTBcc+GF1RAoBkj+7KRSB9GXUQZkt72vg8ers4xRGXbbE0ifK+SotF51i4J8TpZfVymxAdUWyogp/7rJa+w15YJ5uRR4GaYGQglbc7U3qRAN1Z+PjfSodSI5x36aWytZLOnXNhbuW8s00rjbjlPPeV9j78YzujJDHS+0s6R02HF54ZwjlMbjnxM4u9sBBAVWAtFjoys2skXzFX/gRuLHgUGPp/qGCus52UbKwBEA4NE8H0iVzTecCNTnngBwEq+KXAz/2EFiKzzi25vYtGzCG2j1bqSm/ub9GLtIm9scNcCKv2txWKMXJSbtpQ==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(23010399003)(376014)(36860700016)(30052699003)(22082099003)(18002099003)(13003099007)(261009223027099003)(56012099006)(11063799006)(261022105027099003)(10067099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	kXzabOXQg5UPLQ19dX+OMFbJZ5PiL4LCEwQPENCt1Wz8p6zGLyaYUdw9ZsbNFWpfK4oCMJy13sozqz8EhchjMsqQqY4vID2+gWJddO2GwaKLwse8uGwzK+ukfZ2xzDZtg5kwLOlgFznEVa/YFKbTk9v/5IY+TKv6K4t8me+/pQYKgjkoBVIRQ1kJlXO/H95BtOaMyqC8TzyAlyv5T3Kp8yqgL26UD2xwrVZaC4SaD9WJOxwjyXtgmAMkMecQI4S7C/cx9CogY/4GNyMHrpTf9+surfJdgj//OP5WrINVwgXTU5fDxtGiDkRcRWPf4fo8f5dXH3KVuPAwPQ9M8NS9wNiBdNTQDpKq5Q5Elk4TZstWzgN0HlzmcNd62H6TZ3Ks63qS09Kp6BMmkynO4aS5EtQ9/kLj8YwfSTDRrtneT3jG0vgEYwbO+6MWFt3f5D1K
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:28:09.9116
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d01e794-56a4-4f80-a23e-08df51e087a7
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509E7.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3555
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="a5m2uo5dmo6ilssu"
+Content-Disposition: inline
+In-Reply-To: <20261204020702.3787-3-lianfeng.ouyang@starfivetech.com>
 
-Hi Alain
 
-On 11/27/26 09:47, Alain Volmat wrote:
-> Enable STM32 camera drivers (CSI and DCMIPP) as modules being
-> used on stm32mp2x based boards such as stm32mp257f-dk and
-> stm32mp257f-ev1.
-> 
-> Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
-> ---
-> Changes in v2:
-> - Update commit log to mention boards
-> - Only enable CSI and DCMIPP
-> - Link to v1: https://patch.msgid.link/20261126-stm32-enable-arm64-csi-dcmi-dcmipp-v1-1-da9aba5785e8@foss.st.com
-> ---
->   arch/arm64/configs/defconfig | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-> index 7b4985b29b21c..608eb9fc51d70 100644
-> --- a/arch/arm64/configs/defconfig
-> +++ b/arch/arm64/configs/defconfig
-> @@ -958,6 +958,8 @@ CONFIG_VIDEO_ROCKCHIP_CIF=m
->   CONFIG_VIDEO_SAMSUNG_EXYNOS_GSC=m
->   CONFIG_VIDEO_SAMSUNG_S5P_JPEG=m
->   CONFIG_VIDEO_SAMSUNG_S5P_MFC=m
-> +CONFIG_VIDEO_STM32_CSI=m
-> +CONFIG_VIDEO_STM32_DCMIPP=m
->   CONFIG_VIDEO_SUN6I_CSI=m
->   CONFIG_VIDEO_SYNOPSYS_HDMIRX=m
->   CONFIG_VIDEO_SYNOPSYS_HDMIRX_LOAD_DEFAULT_EDID=y
-> 
-> ---
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-> change-id: 20261126-stm32-enable-arm64-csi-dcmi-dcmipp-7d75bf750221
-> 
-> Best regards,
-> --
-> Alain Volmat <alain.volmat@foss.st.com>
-> 
+--a5m2uo5dmo6ilssu
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 2/2] leds: Add StarFive JHB100 heartbeat LED driver
+MIME-Version: 1.0
 
-Applied on stm32-next.
+On Fri, Dec 04, 2026 at 10:07:02AM +0800, lianfeng.ouyang wrote:
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
 
-Merci.
+Please don't include <linux/mod_devicetable.h> that I work on to delete.
+<linux/platform_device.h> already gives you of_device_id, so you should
+be able to just drop the former.
 
-Alex
+Best regards
+Uwe
+
+--a5m2uo5dmo6ilssu
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsSebkACgkQj4D7WH0S
+/k5e9Qf8CUkhAsl5soaPWc8L5vwYZYVHjEliSZ2aGAL1gI8IIdThP4ZTjIpBf4/3
+meEPaMytCiedFO4F8+bb8WLx8+Iu5YZBnnA1mhdehudXY0Wgy49f6xX0ALoJSMGv
+JbMPny4XJNaisH9g1wYH4xLGKg33+YSfxCaEO13XhnfIzwO8rNzrXqOLuUfflmBv
+s32AdONjXzKyBi6leanpdl8raV/ovXqlF6u42brLnBFuF3O2THWvwGosUXATGMwK
+JZ6Z2Bzkw+KVzOsx/eoHULXb5Uj3VR8pV9My3Hu4GskZKRT4IBVIjHYbRt4YaoYY
+0626rRccVC7fqUi0fldU2QtpPebDyA==
+=BUh2
+-----END PGP SIGNATURE-----
+
+--a5m2uo5dmo6ilssu--
