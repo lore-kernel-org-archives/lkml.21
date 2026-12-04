@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410766;
-	b=GEjfHz/Bza18FG77dO8Z4KP+NMv9+MykPJEabwkFJ4Res710ctfcDORLI1azpVPqrnWN
-	 AxNub3PcNwqy7ysNfwrozvF/2LQrssryN8b0cqLxmsAeNUznLZoQpIASyRU/iKTp7+0Km
-	 9zDWHak/H1lg4Sgpr2rCmh7v7avAfe0z3qM1iW5F9Khhy7yKeIgTAIO2wov6eGpMneBu7
-	 4oelSoUbJfD6gsFxNKxBC+EpLfQQiSGb3038M7dKtqg1tJeTvEo/h+UWfrulMzI7cSE/Y
-	 +qfZwP5m6mF/V7elcopz3EXavHj/H0hoKjhvbjAUXa2C0vEDCESEhW2Vwvj8okM2UFQ==
+	t=1796410783;
+	b=pgMOCi0ZHmU7jm686Elos7o68/MtqbHyxO1xIzDl5WVZjqbWe8K0DBo6lCbu/d3ItDtI
+	 HpPZgn9R7aWL+vh2B310I/Bmt2yy4ErjIx4Gyex6AHVmHoCvcBBntHWTRBojB9XyZfuIy
+	 F0j/QTb1IEKR6YrwDgyEPGy1C9nmJUV10LdWQ+rwnuifIQk6dAcLnK/umB9+dLHCs53IZ
+	 4VIxPQF/oJ5Rsgy662e9QIdCmGHdFWESOH/5vQUrF75mhQr+sIcPWAgiReutlZJd1j+jT
+	 YUAmB1NtfsJz/tDkcEOs+0UNseoCQbTJc3Vbx/ZensJdThNqBI5WwPTlPoOrQjCNjiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410766;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t2iqR6Ey6a+r8PN7YM+w9RXLDOloF0estjIDEjwntFk=;
-	b=VpSw/nJ237+nEBL2xfuBgYuxeIYLRJXVVZUsqTqKjaSdm1h3q4A3w0SskllfgZj9r9XS
-	 1Z6srawL8h6bIYMHC/4xuRxT0ahE+RwmrzOttIUBIYZuYMH7LWEGUkBi8GhQ+25rErHZW
-	 4T9zu+325rfY5WN0TxFDafS2oAjcfl1nvqwbXqaeUGLneK/v0azS4fZpqLBeaq3S7gTCK
-	 srpt+E0XQkQxXorwU4RROSGBcjSK9nAwieMGNypHF6mpzdP6Ij3xOiQlVOImWL9g3eMa/
-	 IWXVoAWeq6gT0J/pA1idluJrmuEwe+OtrEMpkqelxU66UFEww6WWfxbMzpw6yydHyYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410783;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
+	 In-Reply-To;
+	bh=ycgOYNB+vt11AUpgvl/5CBk965GGucgH98cxo4yoD34=;
+	b=l5YuI7FWuqMj2U9EA8to6GTfnbkgq8pSmDtraaMYB5VYXPK4ZgLuKweNzHl8YBLLUHEr
+	 sZz5AyE1i0A93ykSwyi9pbH5deSDBM0rGg0wZGFDuF+LIB/5WHKG2pOyiEyB3ZBydoSFS
+	 Goz/01Qd6SGugl7gcAzf/4Pzt6MFqcBbvOmRGvqR04wLnqvP8m/c41Sf47GmfEFAGFtyR
+	 rh4Yj8v1NgxWzCLkh43qmhlZfLJyF9rX0d2e/QSp8uKdPwH6hnbgkYShitjxKR6x3psy2
+	 jXRPHILk2H2aH4UAxdY/I9V85ZXO/pa8xJ+Nl84niQD3pvnnUn40h/xl4nWUq1i70yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1EE4606A684;
-	Fri,  4 Dec 2026 18:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1EE4606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgroquqK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A432D606A322;
+	Fri,  4 Dec 2026 18:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1AD9A14BF;
-	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A15A33F7D8;
-	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796410762; bh=iGSM77hJYiDa3OvM5bZndkjGTKDQg3C0r5UQwMBME84=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=thLjX3LxYNbl5twBkDSJiwDUUUitjn+E9F2k76dIKiNItnu539x2D5ZPwFuXrEWL1
-	 p0IVe1ing1oaVHwtF4yZ7SFkbdHvSYecfZGwnQjRDhatL9RjSEpznNRkZNdatTjLnv
-	 srvY5djI0Sa3aFMps+rF9Q/EEMCaFLABfFOxJfC0=
-Message-ID: <77b863a4-0809-4e67-832c-d8aca811c3cd@arm.com>
-Date: Fri, 4 Dec 2026 18:59:18 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgroquqK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD171F00A11;
+	Fri,  4 Dec 2026 18:59:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410783;
+	bh=ycgOYNB+vt11AUpgvl/5CBk965GGucgH98cxo4yoD34=;
+	h=Date:To:From:Subject:Cc:References:In-Reply-To;
+	b=YgroquqKMw2CWTyqs5FIWiJ/tkzFwwIbNXeGWP1a+vnSCmeEErOBbgD1hnOB8Sbwv
+	 heutAJ7OXYJj8B2SXTvHCoCv1hx2OR4RVVfswU8INyB9ExXNA16+PBoQexzsHjd0RT
+	 xbSgAb3eiaq7QSTQNGw/pylTdCbL2hDeXtSNxR5p9DnK56TsGTdO97N4a4NbSsB2hk
+	 Zt5dgpsSJY+oByLeLF0POz5Jhzj6Fdb/yiXL0ihn0a/kVRSQTIS+U9w8+ByfFj4iwQ
+	 rf5phcbFCwDq7/W0MqSJuAoVG/CGZakDMUOlkSeybgb33WDTNJZM6oxvyo+XN/aivl
+	 o6tqiMcV9uQQw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,127 +48,121 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 8/9] iommu/arm-smmu-v3: Add IRQ mapping
- -EPROBE_DEFER handling
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 19:59:33 +0100
+Message-Id: <DNC6H0KO23TM.2SDGOKKTAZ2QP@kernel.org>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 12/34] gpu: nova-core: mm: add VramRegion
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <d7914835fe2fc1582b8239cc09f1e7ad7a3b09ba.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <d7914835fe2fc1582b8239cc09f1e7ad7a3b09ba.1796191007.git.alkumar@nvidia.com>
 
-On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
-> With the advent of GICv5, IRQs mapping can fail if the interrupt
-> controller the wired SMMU interrupts are routed to has not probed
-> yet when the SMMU driver probes.
-> 
-> Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
-> 
-> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> ---
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> ---
->   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 43 +++++++++++++++++++----------
->   1 file changed, 28 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> index 6d4520c47308..602a31ea3bd1 100644
-> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> @@ -5779,13 +5779,26 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
->   	return ERR_PTR(ret);
->   }
->   
-> +static int arm_smmu_get_irq(struct platform_device *pdev, const char *name,
-> +			    int *irq_out)
-> +{
-> +	int irq = platform_get_irq_byname_optional(pdev, name);
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/=
+vram.rs
+> index 63bc0ce93663..be3076d065c6 100644
+> --- a/drivers/gpu/nova-core/mm/vram.rs
+> +++ b/drivers/gpu/nova-core/mm/vram.rs
+> @@ -21,6 +21,21 @@
+>      PAGE_SIZE, //
+>  };
+> =20
+> +/// Rebases the nonempty range `rel`, relative to the start of `base`, o=
+nto `base`.
+> +///
+> +/// Returns `EINVAL` if `rel` is empty or does not fit within `base`.
+> +fn rebase(base: &Range<u64>, rel: Range<u64>) -> Result<Range<u64>> {
+> +    let start =3D base.start.checked_add(rel.start).ok_or(EINVAL)?;
+> +    let end =3D base.start.checked_add(rel.end).ok_or(EINVAL)?;
 > +
-> +	if (irq == -EPROBE_DEFER)
-> +		return dev_err_probe(&pdev->dev, irq, "failed to get %s IRQ\n", name);
-> +	if (irq > 0)
-> +		*irq_out = irq;
+> +    // Check that the rebased range on not empty and fits within `base`.
+> +    if start >=3D end || end > base.end {
+> +        return Err(EINVAL);
+> +    }
 > +
-> +	return 0;
-
-Might it be simpler to just return max(irq,0) by value here? Such that:
-
-	smmu->irq = arm_smmu_get_irq(dev, name);
-	if (smmu->irq < 0) // can only be -EPROBE_DEFER
-		return smmu->irq;
-
-Or perhaps it's just me and the fact that I'm never particularly fond of 
-output arguments...
-
-Cheers,
-Robin.
-
+> +    Ok(start..end)
 > +}
 > +
->   static int arm_smmu_device_probe(struct platform_device *pdev)
->   {
-> -	int irq, ret;
->   	struct resource *res;
->   	resource_size_t ioaddr;
->   	struct arm_smmu_device *smmu;
->   	struct device *dev = &pdev->dev;
-> +	int ret;
->   
->   	smmu = devm_kzalloc(dev, sizeof(*smmu), GFP_KERNEL);
->   	if (!smmu)
-> @@ -5833,22 +5846,22 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
->   
->   	/* Interrupt lines */
->   
-> -	irq = platform_get_irq_byname_optional(pdev, "combined");
-> -	if (irq > 0)
-> -		smmu->combined_irq = irq;
-> -	else {
-> -		irq = platform_get_irq_byname_optional(pdev, "eventq");
-> -		if (irq > 0)
-> -			smmu->evtq.q.irq = irq;
-> +	ret = arm_smmu_get_irq(pdev, "combined", &smmu->combined_irq);
-> +	if (ret)
-> +		return ret;
->   
-> -		irq = platform_get_irq_byname_optional(pdev, "priq");
-> -		if (irq > 0)
-> -			smmu->priq.q.irq = irq;
-> -
-> -		irq = platform_get_irq_byname_optional(pdev, "gerror");
-> -		if (irq > 0)
-> -			smmu->gerr_irq = irq;
-> +	if (!smmu->combined_irq) {
-> +		ret = arm_smmu_get_irq(pdev, "eventq", &smmu->evtq.q.irq);
-> +		if (ret)
-> +			return ret;
-> +		ret = arm_smmu_get_irq(pdev, "priq", &smmu->priq.q.irq);
-> +		if (ret)
-> +			return ret;
-> +		ret = arm_smmu_get_irq(pdev, "gerror", &smmu->gerr_irq);
-> +		if (ret)
-> +			return ret;
->   	}
+>  /// A physically contiguous VRAM allocation.
+>  ///
+>  /// # Invariants
+> @@ -38,6 +53,47 @@ impl VramBlock {
+>      pub(crate) const fn range(&self) -> &Range<u64> {
+>          &self.range
+>      }
 > +
->   	/* Probe the h/w */
->   	ret = arm_smmu_device_hw_probe(smmu);
->   	if (ret)
-> 
+> +    /// Creates a byte range relative to this allocation, borrowing its =
+backing storage.
+> +    pub(crate) fn region(&self, range: Range<u64>) -> Result<VramRegion<=
+'_>> {
+> +        Ok(VramRegion {
+> +            backing: self,
+> +            // INVARIANT: `rebase` returns a nonempty range.
+> +            range: rebase(&self.range, range)?,
+> +        })
+> +    }
+> +}
+> +
+> +/// A byte range borrowing its backing VRAM allocation.
+> +///
+> +/// # Invariants
+> +///
+> +/// `range.start < range.end`, and `range` lies within the range of `bac=
+king`.
+> +#[derive(Clone)]
+> +pub(crate) struct VramRegion<'pool> {
+> +    backing: &'pool VramBlock,
+
+'pool seems odd here, I think 'block would be reasonable, but in this case =
+I'd
+just use 'a.
+
+> +    range: Range<u64>,
+> +}
+> +
+> +impl VramRegion<'_> {
+> +    /// Returns the range covered by this region.
+> +    pub(crate) const fn range(&self) -> &Range<u64> {
+> +        &self.range
+> +    }
+> +
+> +    /// Returns the length of this region in bytes.
+> +    pub(crate) const fn len(&self) -> u64 {
+> +        self.range.end.saturating_sub(self.range.start)
+
+saturating_sub() seems unnecessary given the type invariant.
+
+> +    }
+> +
+> +    /// Creates a nonempty subregion relative to this view's start.
+> +    pub(crate) fn subregion(&self, range: Range<u64>) -> Result<Self> {
+> +        Ok(Self {
+> +            backing: self.backing,
+> +            // INVARIANT: `rebase` returns a nonempty range.
+> +            range: rebase(&self.range, range)?,
+> +        })
+> +    }
+>  }
+> =20
+>  impl GpuMm<'_> {
 
