@@ -1,76 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414529;
-	b=ombV5JBjK2fj6blIPt+hmxadoJBC0vequImzBp/9AKIIM19yR+9vqsSR/daruIUoc6Qf
-	 d1Jmy0AeB0RvPpNCvm3V5g7fjEfXde4Tr9O06imt83FWGkaSNWXya5G958LHuTCiEukMo
-	 WNNeEzDAwqkdMtLx5WEhXhsfYFnIXkn4Fhsm+vntsAq4vFr9tqKLYrmfdopEYHA/O9uI1
-	 wXDjvBu9p+PScg9IlvBf4tNBuZdgfRJmJTVFYxKsGgml7juiiqv4Ee2I77zIsetycwNft
-	 RxvSTdnikINSPM0R26Uzx2wG+ZNjCgky4y8mqt7bYEQs/KCTWSPsWcUA2EEnqez4L+Q==
+	t=1796414567;
+	b=tUeIsrHiOdYTqu9/GpWBzsvywe08gNNUkt5x5ruzPbnTyT70h0QF4ufCUOSmCzJlh/hu
+	 1n4RYDHzoBYLDZ/mYcdBc+T61KUZ9q/12hloIkDTkBd+WY3ad817jeiSm2TYPrhNrDxk5
+	 whu8adsEx+EdlyevxLXehXvKtbcdhzloC6vtUB2C9eWU/L/X4kRyj0vTDiOvaIMmrzR8F
+	 p3ndOgcrEBLdXgxo30ZQTtIYV4bdjIHJg/6FjzeT/TAIVN/GniAIW0UyOh1kaAkQ3bLHF
+	 NAwXJA9nXMHhSQdIu2X9BXaJnoTWTKTCPoCC0On50rg7ScuhwE5LCKpVXUX3rS/uG8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414529;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=Sp5SQZtvw1MZs2wg1KvomuYvQAGX69W7/09l6t+uKAA=;
-	b=yprNL3pEGEuRNLBVJt5uY04t19GxE9LX0vF5UHG8bZQ7jaxpQnFPYJQdq7VGLGdFU02Y
-	 RXJJCJvYgRVDm3UDUYj5dtLU23smljrh20JHLgMIopmi0OnTVDJSWL0SfVEadL8UAUdBe
-	 pJ+EzueWjI6/q04aGY+3YcVw70dUILle2EBGYhCeOVqR3XtuCFaiufQ2YeQUpDlLxSx63
-	 FlUrzd+Obc1/g5kNYdPDBWjsqhZOEa2fNjhKpwGbDC8+qyyHaS6JJENg+QbRno6CNTm3O
-	 ZvExm2Tz1iHAZBvmCRtMdvqNV67AOKQMcrv9mCZcMCjOmrC0l3ZRB6aJ71r4gKTFMjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414567;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
+	b=X4D1gREbyOTPxTWlJsDLvS34BqTqWlgDa3tyvvMG7196S/ea51+dBWiRdstkFRPHyhqn
+	 HyNg8d0l0ZT388Wk8lSoTBEUCpy0BxI0yvsJy5v/75DkWNacDZgTQRq4IX4WCcxO9NUXu
+	 uTcQOI4ZRJ5AA8MjCbpBbv9KJ2kwYKbNzSjenOoOq19k6gZPYFAI664yi/J0yuoPHsBkS
+	 fswSqntUbp0PEf4t+gHmX0CuY8mZgumoZgqUC9+PNaVGnQeR8svUoiTdFv+ZREyR4qJth
+	 0ayMeV9M1faF/TNk/fPUhZ1zwjj3tgmYDAk1RD4Iexv0Gq5aW3QnLXgQXFYuceIb7cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pYRcbdy9;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+FxvoP72;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F007D606A322;
-	Fri,  4 Dec 2026 20:02:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F007D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FE8606A32F;
+	Fri,  4 Dec 2026 20:02:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FE8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pYRcbdy9;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+FxvoP72
-Date: Fri, 04 Dec 2026 20:02:04 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796414527;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Sp5SQZtvw1MZs2wg1KvomuYvQAGX69W7/09l6t+uKAA=;
-	b=pYRcbdy9KwZrxMhloJD6xtiL+ylGkRamEsKLLv0rV8CYwFTdhwG1B2SwUngnAZIfEvsso2
-	2CbNtKCGpiIErLWKtlc3oPTqBThyVF7TE3R7pMDoyR6mpTEGcIIWzHMTpDbvFhietadCbF
-	GHdsb4Ih/eweysfdebdWFu0vW+w0+DPPb6NL7tpi1qVGxK3zUqVgACRroeY0pnHP/ntx+Z
-	Y8desLe67FfPnFwkP8NN1BxdvYjTlUzWADfkM5ehpp+iQKuXWMjvRSzq3q5p+nVoUzfbAF
-	q333+dpbJnmdGE6dwzaofr1XksWP7BvnkJ2fLA6O7CzwCd2qLQr3VRQbgtrlOw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796414527;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Sp5SQZtvw1MZs2wg1KvomuYvQAGX69W7/09l6t+uKAA=;
-	b=+FxvoP721QYZI/Rp4GnfrbUfr/bja/6XcB+s4MwkKlL/lUFf/UzXTy1rXurYGNjeOBVXkh
-	EFe20WGOTpNYnlAQ==
-From: "tip-bot2 for Vladimir Murzin" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/gic-v5: Rename gicv5_hwirq_init() to
- gicv5_hwirq_set_priority()
-Cc: Vladimir Murzin <vladimir.murzin@arm.com>,
- Thomas Gleixner <tglx@kernel.org>, Marc Zyngier <maz@kernel.org>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261203134319.126071-1-vladimir.murzin@arm.com>
-References: <20261203134319.126071-1-vladimir.murzin@arm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796414567; x=1827950567;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
+  b=kT3cG612KjkcQl33RreEtyWeoprvFiDlQEw9h8kAjFQcri0nS/cIDECK
+   uBLdh3D0n0Km8rjf/0B7OBCTK3j3XH3E8XgqaPogZowdp7sZhhDRmAydc
+   ZFffqAkNlEYTz4r7CbLvNxqF2GYf5xXuwPdu+GBwFEAhw3m/jBKrg+f0k
+   3Cy81BwGyznosX4sjYZgXfWc824Ru+ySbQe6oPWlFqNAKMgOks4b84ZSw
+   xBtOda5f1qBFb/6Bvk7zBg+UYjEzG/LKPRU2zFHwqlOh+1FT2vq7m3zpT
+   hhpV739g7Jjf928bJjgNSy5PUHa+YAgp2BkEaFtwxy47qfGM8O/jItUmm
+   A==;
+X-CSE-ConnectionGUID: z8AzJk3fShSaK+BWOYmi9g==
+X-CSE-MsgGUID: PG8pbbwlShKqsrd4kEclig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5508069"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5508069"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:46 -0800
+X-CSE-ConnectionGUID: liAWw92+T/SyfqRX6AktVw==
+X-CSE-MsgGUID: JecBMolYT4Sdn/59K0ii9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="13941038"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:35 -0800
+Date: Fri, 4 Dec 2026 22:02:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Message-ID: <axMcWBgx--Hh6GZm@ashevche-desk.local>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+ <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,91 +118,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179641452496.2082270.16396468605307563832.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The following commit has been merged into the irq/drivers branch of tip:
+On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
+> 
+> 
+> > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > 
+> > ﻿On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+> >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+> > 
+> > ...
+> > 
+> >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> >>>> +        return -ENODEV;
+> >>> 
+> >>> This is a hack. And it's even indented wrongly.
+> >> 
+> >> Do you have a better idea to avoid using duplicate devices?
+> > 
+> > The commit message is poorly written to advice anything.
+> > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
+> > Can MAC case be enumerated differently? When the SMS driver is not compiled
+> > this one is still in use, why is it not a problem? So, there are many unaswered
+> > questions...
+> 
+> On Macs you can get battery and adapter stats using both ACPI and SMC. The
+> SMC reported values are more reliable so we developed a driver for that. But
+> if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
+> other from SMC. So we need to disable it from ACPI.
+> 
+> One way is to simply check is the device is a Mac and disable ACPI
+> permanently. Other way is check if SMC is compiled or not. If not, fall back
+> to ACPI so that we don't loose battery.
 
-Commit-ID:     645e24b8905ef7548201ab8262def82a3434d466
-Gitweb:        https://git.kernel.org/tip/645e24b8905ef7548201ab8262def82a343=
-4d466
-Author:        Vladimir Murzin <vladimir.murzin@arm.com>
-AuthorDate:    Thu, 03 Dec 2026 13:43:19=20
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Fri, 04 Dec 2026 20:48:55 +01:00
+Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
+Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
 
-irqchip/gic-v5: Rename gicv5_hwirq_init() to gicv5_hwirq_set_priority()
+> I understand the issue with commit messages. The author's native language
+> isn't English so he is unable to communicate properly and thus is using AI to
+> write the messages. I'll try and help him here.
 
-Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
-IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
-priority. Rename it to reflect its actual functionality.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Once here add compile time check to prevent accidental misuse.
 
-Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: Marc Zyngier <maz@kernel.org>
-Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Link: https://patch.msgid.link/20261203134319.126071-1-vladimir.murzin@arm.com
----
- drivers/irqchip/irq-gic-v5.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
-index 8c0303a..f51e94f 100644
---- a/drivers/irqchip/irq-gic-v5.c
-+++ b/drivers/irqchip/irq-gic-v5.c
-@@ -85,16 +85,17 @@ static void gicv5_ppi_priority_init(void)
- 	isb();
- }
-=20
--static void gicv5_hwirq_init(irq_hw_number_t hwirq, u8 priority, u8 hwirq_ty=
-pe)
-+static __always_inline void gicv5_hwirq_set_priority(irq_hw_number_t hwirq, =
-u8 priority, u8 hwirq_type)
- {
- 	u64 cdpri;
-=20
--	if (hwirq_type =3D=3D GICV5_HWIRQ_TYPE_LPI || hwirq_type =3D=3D GICV5_HWIRQ=
-_TYPE_SPI) {
--		cdpri =3D FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
--			FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
--			FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
--		gic_insn(cdpri, CDPRI);
--	}
-+	BUILD_BUG_ON(hwirq_type !=3D GICV5_HWIRQ_TYPE_LPI && hwirq_type !=3D GICV5_=
-HWIRQ_TYPE_SPI);
-+
-+	cdpri =3D FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
-+		FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
-+		FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
-+
-+	gic_insn(cdpri, CDPRI);
- }
-=20
- static void gicv5_ppi_irq_mask(struct irq_data *d)
-@@ -733,7 +734,7 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *=
-domain, unsigned int vi
- 	irq_set_probe(virq);
- 	irqd_set_single_target(irqd);
-=20
--	gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
-+	gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
-=20
- 	return 0;
- }
-@@ -824,7 +825,7 @@ static int gicv5_irq_lpi_domain_alloc(struct irq_domain *=
-domain, unsigned int vi
- 				    NULL, handle_fasteoi_irq, NULL, NULL);
- 		irqd_set_single_target(irqd);
-=20
--		gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
-+		gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
- 		gicv5_lpi_config_reset(irqd);
- 	}
-=20
