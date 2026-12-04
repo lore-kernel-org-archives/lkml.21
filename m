@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796383261;
-	b=wsjPQiZEWSxiR/HhGbkO9et7bHtBoGPsB8rhiGjqwma3pf0K9iR+gYOD7oefrIFEEpNf
-	 pWbV8/266UwrhePe4sE9x0VhNjiWoLdyO6t1Jqs3MLq5jpzoXdu+fQgj/cQsw8M26hymd
-	 zJLbA5IxleheDGLEeoy1+Cum+8+D5CvdI9NGLl74PHeNyL6kOZZf+kY5XC77pYBpSUhtJ
-	 xNBXauYTLrd42jKL/eOscjiCYq1FpvxEeT7OzP7WGC4oS6X02NI7EzmR7NOVaL2kJk8i8
-	 sVhcvKKeRx7nJFmLopT/xAQl+ea5y/x56FyZNoSBqdugJC0kJ+TRsGXqzpHCR5KAtKQ==
+	b=3gv51AlVmk663NJlq3Ng0XALZQhQF8MdeWofD+JJCMuWGSp92FNFPlLB3ggURSLDOgJ0
+	 fVSGma7PWxLGA72XtwsH+AI7iU8lSXH+79/oT3PQOgFXSscD11WkLkgnGXUMKTTP+CdOR
+	 shDmo+1kL17rFksRqfy5vMHqV703KPEQYPIfuPHgTGwTJRfLZ260uaRARPUREGQn3rCdh
+	 HKVvtx6XLLeC0skHS4D2oob7t4qOJuXGTWFwuFjZZAy8HqaCU7F54XUgib2B93NwqyLu6
+	 eNdV6ctC5Wjr08HTQ2tbmXeKv0u+mI8aQHhX2SI9yZk2WXOJabG0DQtE2A0Ih/cyujg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796383261;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=c8oAURR92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=;
-	b=jovsJ7UeSDMggQrq+5DeI1QcKDbsCZnhKffjTr66PWNsKPEjpSMpBj4tqWF3VLfWNBKh
-	 T1gwsNKBIVBnOOMAK1s8xyDUt948HZczrJoITx4EmAYIO2MJn33l23n44l9gI3+U5OQGY
-	 OK+5pp95DQIyrlwbAnilWsBKajb5THZUPRb7pGE8YMH73+6rdEzt1IFFV5Sp8WvnsiapK
-	 DbggYBltMFRkFwRNbweIpkx2nxxs8IugXVbi6MfDBv166haW/MqsvvAnFMwz9sM3XcS5M
-	 eLzvyyP+3HrJhl2tL54MERRFaNsmdDvOSC0HGoN4W62zoWUiM6Cwv5FoUKN12KZ5rEg==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=4GtYjiZZqM2W5urW2vzGx8qXptGVDRWHzQx2oVKH460=;
+	b=KXonQGswsJXEU2XmhdmYr/UTJ5p5aXGHcizbU1GHNTiVWcMTYsa1z8eGk7d9eQStiUYm
+	 YS8JKy2OxkE49vJ785/KuyjOyHydOmbZBryvfL/5pfKko55QlnGLz44Tdpeptk4pyrByR
+	 5zukiceY6ahkl0vfzEQo8KQdINllYtujYNr0PHczrZ82gfPM161YfzHVTEpzQQYktGf1g
+	 MI6L52T9lCqiRtAAIWaBWw9ffNqt7hbWU7UgzknFsUoI9jQABt4F1M2Kl94fAQgKMYuIy
+	 +oU/k4imGaFgfWeqjOOczrok/FB9lZf6nUdS+xay1aWYiqwrNS2GkqUha2k6NSryvbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=sTEV8M9w;
+	arc=none smtp.remote-ip=84.16.66.174
+Received: from smtp-42ae.mail.infomaniak.ch (smtp-42ae.mail.infomaniak.ch [84.16.66.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD982606A330;
-	Fri,  4 Dec 2026 11:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD982606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CD9606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CD9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Yx4Q1275860;
-	Fri, 4 Dec 2026 11:20:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=c8oAUR
-	R92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=; b=tcgBjSZgquLrlXUUYcpJLv
-	CFBmVOpez7cTmIdk62tHHC0d2ShasKqMWFRi3HzVZlk7InuA6os8etjldlnvZpY1
-	ob5iEamyzxwUCqVGUO9n83YsaHlahWjFDEsIYBzdc9tr8hz+tuEtZNKyTvfSWYTH
-	CwrXvbYA7pSXjHUTz8Wlc8c5Yism8I3/nvqNrDFKxH15fp380mkXBfgLUafKvPVB
-	vBQ4wgoJFwxNWFqypLVSoMfXkrbqooUsooEVlsL3w6X1xy6b72ekT7zsj7+xAkvw
-	a73wkwqwRG8rEPkQqefEA1OfKJNVYKTCKhctqjtg3Q+SURE2xRRWa00IKIiC/erw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg16mb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:20:36 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJi41936692;
-	Fri, 4 Dec 2026 11:20:35 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1n2wd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:20:35 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4BKQ9547448474
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 11:20:26 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C714D2004B;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 38F3E20040;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Message-ID: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
-Date: Fri, 4 Dec 2026 12:20:25 +0100
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=sTEV8M9w
+Received: from smtp-3-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246b])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgpvm0lFhzqd2;
+	Fri,  4 Dec 2026 12:20:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796383251;
+	bh=4GtYjiZZqM2W5urW2vzGx8qXptGVDRWHzQx2oVKH460=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sTEV8M9wgXqv7ztAITIAr3LHNKql0VcPTkrN+XoxyLI8SX9cCKwSKDJFOZvaPxj5G
+	 8FY+18e+Jgw9rJyod+xwMOnZ4759amUClmAq9J/Fq3w2vdWLp1gDv5aBDiMOcfilum
+	 Ea2zV21YxWnfEXPjXFVx9RV0KPRLroxEQCL/UTWc=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgpvk61mdzLNL;
+	Fri,  4 Dec 2026 12:20:50 +0100 (CET)
+Date: Fri, 4 Dec 2026 12:20:50 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org
+Subject: Re: [GIT PULL] Landlock fixes for v7.4-rc6
+Message-ID: <20261204.phoo5Ehaicoh@digikod.net>
+References: <20261203192223.1259240-1-mic@digikod.net>
+ <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,126 +66,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-To: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Janosch Frank
- <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-        Steffen Eiden <seiden@linux.ibm.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org,
-        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-        Jens Remus <jremus@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXzhyOO/m1nKGX
- a5HIL+5vtx6LeH2Xu38wq/Xgosj8Xt6witMjDfj3jD1vU5nSSI+EJemw39slmRPbl1MEPAT/esy
- AsyZK5vvv5AmAUIVZpVGfmOfGaV/LVs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX/ELnmbRU9dFt
- 0t44l6U/MCqFGKkZzUR3VzzwwLXgCBklGBuqyVP6JeL8IY6mDbSxndMPSC6W+853TRSvW8LUvx0
- T2hMVELzOYs9SQcfEFbCPfiIzFyDWvuSnwgCCxyFU4gH19QYdX9hChKsnfpQXiRXQtuOBl36ooD
- xMKY4l6j24NruyrisOl+bJWBGqZ34L2zwT485KtOuQyhHo2QL+4vHLJ29Zr+c/zxUR3lYFxZlg9
- wFiUkc8eYRl+MtNnyLUl+bFfwCirsGaL7lKqGrxyJtA/eGIcoTz4ywobujgnsYUkCL1Ds8UPDpL
- TAwSB+8nabqXiYzv0Zkktz8+PK17XejkJw2/IBDlkNMBbS5L6cNbutuJnDiDDoH92cC0QEkWfJ5
- uRuOimrJOYm0dpuqAnsWvAJ2hZwVP4n9Uo4nTPKICbcTC9g1lOith5P3Honwgd4WVCRRL9Rhrwb
- g0Rat8UGrZsywAu8TLA==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12a204 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=mCFHImWRfcHgqQ9J_wkA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040044
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
+X-Infomaniak-Routing: alpha
 
-Am 04.12.26 um 00:05 schrieb Oliver Upton:
-> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
->> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
->> code, introduce ARM guest management functions for s390 hosts, and
->> implement host system register & exception handling.
->>
->> This is the second series on the way to arm64 guests on s390. The first
->> series laid the KVM foundation (basic module, vCPU run, simple page
->> faults) and is included in v7.4. This series builds the system register
->> layer on top and closes the biggest of the remaining gaps towards a
->> functional guest support.
->>
->> [...]
+On Thu, Dec 03, 2026 at 12:30:05PM -0800, Linus Torvalds wrote:
+> On Thu, 3 Dec 2026 at 11:22, Mickaël Salaün <mic@digikod.net> wrote:
+> >
+> > Please pull these changes for v7.4-rc6 .
 > 
-> Next time around, can you please base your patches an rc tag? That's
-> usually how we handle patches in the kvmarm tree.
+> No.
 > 
-> Christian, I've pushed a topic branch out for everything going
-> through kvmarm for you to take into s390. Let me know if you need
-> anything else from my end.
+> I'm not taking some random new core signal flag like this for some
+> random security module. That's against the whole point of having a
+> security layer.
+> 
+> What makes landlock so special here, and why would it need special
+> flags in the signal structure?
 
-No that is perfect, thank you.
+Landlock needs to serialize TSYNC callers in each thread group without
+holding exec_update_lock across an unbounded wait [1].  seccomp updates
+sibling filter state directly under siglock, with cred_guard_mutex
+against exec.  Landlock's siblings update their own credentials through
+task work [2].  A competing caller must restart, not block, so it can
+run the winner's task work.
+
+An unused bit in signal_struct has the right lifetime and doesn't grow
+the structure.  siglock protects the bit, not the wait.
+A Landlock-owned table adds storage, lookup, insertion and removal, plus
+allocation and freeing if entries are heap-backed.
+
+The original RFC also discussed set*id() and capability updates [3];
+neither changes here.  I posted v3 for review [4].  The signal code now
+manages the reservation instead of Landlock setting the bit directly.
+Landlock still handles the restart.  Does this address your concern?
 
 > 
-> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+> And I see another pointless "Link:" that points to the same
+> information that is in the commit message, but none of the discussion
+> that resulted in reviews etc. This is garbage, and I need explanations
+> for why some security module is so special that it wants to modify the
+> signal flags.
 
-will merge into kvms390/next as soon as the question below is settled.
+The Link pointed to the patch, not the discussion.  Christian's reply
+explains why we need to get off exec_update_lock here [1].
 
-> 
-> Applied to next, thanks!
-> 
-> [01/25] KVM: arm64: Route VM ID register accesses through helpers
->          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
->          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
->          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
->          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
->          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> [06/25] arm64: Prepare headers for sysreg sharing with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-
-Regarding Marc's comment. Are you going to respin or just provide an on top
-fix?
-
-> [07/25] arm64: Share system register related headers and functions with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
-> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
->          https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
-> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
-> [10/25] KVM: arm64: Share system register code with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
-> 
+[1] https://patch.msgid.link/20261124-gehisst-modeerscheinung-hermelin-b3e1d5983901@brauner
+[2] https://patch.msgid.link/CAG48ez3MxN524ge_sZeTwL0FEDASaSTb-gm1vPO8UwpijTeHqw@mail.gmail.com
+[3] https://patch.msgid.link/20250310.990b29c809af@gnoack.org
+[4] https://patch.msgid.link/20261204111754.1452982-1-mic@digikod.net
