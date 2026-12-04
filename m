@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413355;
-	b=43T8R7B9UHEcbipf/z1GQBTx5Z+fn7PY81DloV0+TiEXQwwn8v4AeOMfmU4FGnSuYUYw
-	 V/Ok3ri8KxREwmtvs0wt72poqfsdHzZGpGdnhIiMZMZLQlv86E1Gf9ElPQ7i9NWWGGXZ6
-	 i89l9TH6HM6rHRt2x1FsxnlChgKr9/9c7pLV9Kh19kZWbWJq/zKXx7uMAewSGPHglFAoQ
-	 bcM7ToevNf1H6JWOH5os6sKxP8wFb4TYuXfSWqnMJfKqYe+cjQv/HOoqZjCmhWnCOzEvq
-	 JiRywx73Dga8u3GN9rj9kXXsw2ovBzJ3NbJsz6LJGQ3Oun23GlD8k3IVaQVxubbOVeA==
+	t=1796413351;
+	b=XDpipQ34TPTxt1QqDMjhNXqsZqSZCx26819THeCP++cqwu0g1A98lWD1d4jSTTkSF6OD
+	 YdTbaXYXSKeTT8fKwgbDMdsGWJ5VCkvtyReaQ5eHfi5ZlTMQL8GmjWh635qQFD5yowpLo
+	 J9WHA9BH9R3KdBmZ8Xt9CeIPCN7XnnTzv1F8G1iFrRUAhpj2jg7MX/cKTxKhd+Y3O5BL+
+	 yfSNLfZ03eddNH6QdWwKe9hZy8GGn4qrNPlR9WY1orYB/Xysg5aIufgABEOKkJqrXvRlT
+	 LUstTbphwat7FV3lougeuMnXt9a6lo6HV2KO6P6LOXgtfQhsVuYxlT89HlUawJWJ4Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413351;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
-	b=inskHaHXyD9I8TLQBfFaA74fAbXN3Uydn1EsaiAYSQ3d+p2b9oMvu0dfd2IGxYiNtZYj
-	 N9S8oJVMFetka0EQTax2VatkVEZwB2y1+pZOONAuoXdWe5C6AKFu6WjYgAgj+sVIytPd6
-	 WMC5dvuzQjcsxQQcExbgjbJYuBQAHJVLQmQtVYSOrfUGCvvWPQiFPBwffiW6vqWi0ldUZ
-	 H1lgplDw2bVZsefjwqUN/XjH+qF+m9TsKbJYygpzNIm4y0sljfIlrjpW99nYiqTk1XZ3R
-	 vu24oNU1s1gN9yV0SP3zRrks9nMkNsQFxvMwe3I1g9SEPek2iwX4Bwg8BAhr7S7kdMQ==
+	bh=Pvyd8LPioR2jMo+RoPqnuAMtsTDQvJDsV0xx6EHVPUM=;
+	b=dHm8Amh0vI2EUCjbqPGxeSxRAJPqbeud0/WwaOGbFLh9sxqY3w5zZq/0fB1NS2+E5hUR
+	 EiNc1RmQClgVe3qcB9qH4Vkk5ezz7EvenWdafSU6r5DXZYChSUmavHt8FD6f8R9luO/Hs
+	 d25LSh5Y+McceCjU0YP20hbtculdlRxX4llaxnVo2k8lvso3IszPsDKeEG6nqyDhbnPQT
+	 TB2XSwSb4NcOZGLUGyC7RKPT+i22vTENxsf7xmSO/AIJEnES2RdXFv213i3oz4QYBSIbd
+	 F/RB3JxSeripr4O+a7nLtEVzxEgDtKzB3JJUS+fwIE2g7Dg1ip/WI24fahMu5AiV7PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6gzOEfa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8921960A261F;
-	Fri,  4 Dec 2026 19:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91CD606A691;
+	Fri,  4 Dec 2026 19:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A521F00A1A;
-	Fri,  4 Dec 2026 19:42:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6gzOEfa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D50E1F0093B;
+	Fri,  4 Dec 2026 19:42:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413355;
-	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
+	s=k20260515; t=1796413351;
+	bh=Pvyd8LPioR2jMo+RoPqnuAMtsTDQvJDsV0xx6EHVPUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RsidOt72LvRBFZOvF0mBJJ5GeOtxGvbP30c7d425dWovEUfaRdK+UQQnEQaB87BZ/
-	 60lshAlAD3akkQ49sQ6Th8Fzg0X1hWTccEuTTM9kg2zBoH6CgXJJQfTTXYDimgMuj8
-	 3dDIgFqeoLQKzuptEfhz631KZhXAn2jmmBKLlos0EuoHyHqM89h1eZtmct1MmPJQ66
-	 bDy1R9zOs+jPmYZqKL7Lou04BItEHYFQmIlZ60nsiHlndMqRerO0f7J2z9vXppEGkc
-	 TRDPDdotHcSxMAuvLkWaKIW5J4wjdSPizanCi7inDVmewTJryNSD3IpUx0gkj4jIyO
-	 lscD1n4S7uNuQ==
+	b=B6gzOEfa5LHWR/7R5f3+lRliEjndN35Yrss+5W1q5EwQ2ABEJRKVUBVunbb6Ox3zq
+	 ANgE11DFLvnyJFvx9/+uLjWavgAIMNw9GlAiK6igZzypRnAwW0omGgWOYvuT5Fhmf8
+	 dxgCfAJ4QpRDx/oce5qHR6KE8217YKh42mx84l7SVz20I9UEjyoqjBsdKrC/I/pfF1
+	 Q0MLAd/SD/ZyHf5mgDhFqgLFTJg1GP4fiSlX1VoZcGEerwVKjzGVo/qON08M8Fg2w4
+	 KJ/OGuUEofteeLymzc7vmuKDd86FPKegvTWUlU1plTfXUEYHb3/OR9Qy8QBqbTVh6r
+	 tMxIRWC1mUYRg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Juerg Haefliger <juerg.haefliger@canonical.com>
+	Birk Skyum <birk.skyum@pm.me>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/3] Add HP EliteBook 6 G1q support
-Date: Fri,  4 Dec 2026 13:42:10 -0600
-Message-ID: <179641334345.1124094.12462324213893022320.b4-ty@b4>
+Subject: Re: [PATCH] soc: qcom: smp2p: Start over after a restore from hibernation
+Date: Fri,  4 Dec 2026 13:42:06 -0600
+Message-ID: <179641334337.1124094.18440149238942147966.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
-References: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
+In-Reply-To: <179158127177.70185.5691100900886332545@pm.me>
+References: <179158127177.70185.5691100900886332545@pm.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,20 +66,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 13 Oct 2026 16:40:55 +0200, Juerg Haefliger wrote:
-> This series adds initial support for the HP EliteBook 6 G1q laptop
-> (SKU B16TPAV, 32GB, WWAN), based on the Snapdragon X1P42100 SoC.
+On Fri, 09 Oct 2026 21:27:54 +0000, Birk Skyum wrote:
+> smp2p remembers what it has negotiated with the remote processor: where
+> the remote's item is, which of its entries are matched, that version
+> and features are agreed, and whether the remote's last restart has been
+> acknowledged.
 > 
-> It's very similar to the existing HP OmniBook X14 but comes with an
-> additional built-in fingerprint reader and Ethernet port, so the DT is
-> largely a copy-paste from OmniBook.
+> None of that holds when a hibernation image is restored. The machine
+> has been through a power cycle, shared memory has been set up again,
+> the kernel that loaded the image has created a fresh item for us, and
+> the remote starts from nothing.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] dt-bindings: arm: qcom: Document HP EliteBook 6 G1q
-      commit: dce39a27ac5235ffa17e815778bc7b58bd9a1a80
+[1/1] soc: qcom: smp2p: Start over after a restore from hibernation
+      commit: df7a6d73024939f34e0d0bfda1bfecf390928ff5
 
 Best regards,
 -- 
