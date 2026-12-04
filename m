@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406293;
-	b=cqZCbfR00iB63KUFSBpH4Po172RXhPsdzoFnmuNtnt1My4QspDpgV2uqgjeatfXDLhMy
-	 R4sKMHmEdS4njJtzUedKTj2yvu5Sy4hBipAqdRBJbo32Ozqnv0fSQPxoDydAP8Qwfm46w
-	 /Mb5RvQyoIfv3uw6zrTFEG4aTeEEKP79vOUcri+qiVMHKqCtuFqJqbwD5g2c0NgbbieaC
-	 rgW1bnyShQe21W8UoAhWmXZpMsi/7r8x9GYLC8+ku8aiN0lgjl2FYUErz2QxkRGHmqKNg
-	 jjDobyp8loQd4cADi7n2uhQRYkwBfcXV69aoXfcm8HPs/FSTTWnxKq68hnKMCuc+6iQ==
+	t=1796406315;
+	b=nknrv0Q+/2rQxj9PwonPIbLbc8JP4tEHh8F2CsD9b4XSqZh7r2P1mRXcZHVQcWKvW21P
+	 O9mQ2Vv0iuBYoJZMMz1iuA0H5NDskTD2l1MlENPA3KJwxhnix3+dH5lU7W3idtBwfC7oZ
+	 95VmapHgwcs1bEUcGbfP8U/hdCiz6lz9ftRa8iLOoRpmZ61DJsj4DGpq/luQ2rKQHcfxY
+	 byR6krzp/8NV0WWqQ5DHWENUkCHOwWIP7EnLD0hwSVPHvRstIy9HP/MZtcXUcy07EDCZv
+	 ou38QCAG9hFTevQBb+Na/Ll0rccm2bbrfaN8RAXqEpQFwubNJ+uNvMa0fegmEYactrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406293;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=x4IF3hndcxxZTDxYZmm75ZojuQbF/wrnWSRLreItXvk=;
-	b=zoyjUeQwM8Re1Bp6CrSvB6auQ3TN13UcYo0TszbvMyBgoTX5YoIaceJfOnCAbo67LsKL
-	 UyYOkkt94aCz7mFBazRdCCso94BTxAbNrFUQ1xY81pADEa7lbzwktdfQtBdDOkvEYIUfc
-	 rMWkFTWnP03+t92f/2zGI1H0pfKoOOi2uA+6UpJMQ+NmPMPhWr6eMjAWHxAPHbtt2Xc5d
-	 OMjmk4cwrKxA5Ky11Xo8LbIXs/QJcO8Z2j+g52Mf8RaPwSMLXToKCIvzOrCesuahXcgr2
-	 mKmdhyv/pNRnJvoAULQr9k78+xj4A+0kPo0x251PSVUg7umdbfZgeRfpGYC4XXaWKkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406315;
+	h=Received:DKIM-Signature:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:Mime-Version:Content-Transfer-Encoding:References:In-Reply-To;
+	bh=gE+eiW7miPUaE/VN672cVOznyDXp1y0HkR4/quM21yg=;
+	b=KZoXrOFMYn/jSPwrBAFYEhM/lK93xyb336Buzdkj6kDtKttrOWgEji/HBypfzYHGI/6z
+	 qo/SqWTZBnSQCo5I70HCO5XS5TsqlMWZiR8y40MxcriN3RZvnYdcn0kOyQq0VblF0Gj0B
+	 bjAIJSo+Y1D6LNCLXGi9ym9EXkyHTqxXiG1eVQ3LcorL42h8stnz0DI4eb8oKRsOU1hcJ
+	 ByjmeHWs/sH2skWy3dhJ1zZnj0+CKhu1c7xNeSV0sqa66DHW7LjLktIHAtcQGzDHBBMmJ
+	 muLjFSAgu7ar4lE9I0FEpMBwym7GrWbB7yQlI8xGnn4JPffBVB2ThYO7kKwwZXVYbRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MShSY7Ij;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRGpsVV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F50D606A322;
-	Fri,  4 Dec 2026 17:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F50D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA649606A330;
+	Fri,  4 Dec 2026 17:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MShSY7Ij
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796406292; x=1827942292;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=x4IF3hndcxxZTDxYZmm75ZojuQbF/wrnWSRLreItXvk=;
-  b=MShSY7IjbfwBcYYRRt5uCEqj9043ld06uFjq7PtGLzVbWcBh0zCZ7P8w
-   StyRak3HypJcy8AuVfLgIxYbIW8wANBbmO8fc/Akii0kIR8RElRbAZOR5
-   LhXeUj/ORTSsU5WZ1O4tSN7x09SP6JecU3bC8w7X0JdNL3nRLLdEYCIvC
-   i235DoeX7TxBDTZ8M0TNk5bnqWGeoIFLHw5tAAbo7gn3pgF+oaq/ryXqn
-   oANNpBqHWrBcxN90DhPqSkxA27HKwK0YZf16aj8xSLxxgJQ3Y+fZ3avAT
-   QIXP/VI+K+kNnBwgIockSB1891r4nYPURsN5zkcLRZiQRXYUNalq9O6kM
-   Q==;
-X-CSE-ConnectionGUID: bMYABRjbRMGV75weY2m3Lg==
-X-CSE-MsgGUID: TJ/JXo3ySuifNK7zXeq9cA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5406009"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5406009"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:44:52 -0800
-X-CSE-ConnectionGUID: lBaQvb5USTqnYpTvgV15Ng==
-X-CSE-MsgGUID: tiaZd//YRbyDEiF3P6j3Iw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14036173"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:44:50 -0800
-Date: Fri, 4 Dec 2026 19:44:47 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Arnav Kapoor <kapoorarnav43@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Yasin Lee <yasin.lee.x@gmail.com>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 6/6] iio: proximity: hx9023s: use plain division in
- get_samp_freq
-Message-ID: <axL8D9-iW96iQIer@ashevche-desk.local>
-References: <20261204162808.923774-1-kapoorarnav43@gmail.com>
- <20261204162808.923774-7-kapoorarnav43@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRGpsVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47231F0093B;
+	Fri,  4 Dec 2026 17:45:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406315;
+	bh=gE+eiW7miPUaE/VN672cVOznyDXp1y0HkR4/quM21yg=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=NzRGpsVV1w9Oj1myHOh+xxQzLD99nWTKo1myoHh2DPUFRWpjX5Zg6Tqy1hR446pHt
+	 BvmofMSDkpmuu24yrAq6NCtIWeMLdeXvd2l2+E4DdQvCg9FqvaHB7zNgql07Mgvxrw
+	 JjLurBuAwOMZEew4699pNS2uC50Fh3ScnNpuQcwx7YWrZFudJDQKXVXppWBM7cNvwT
+	 7zjllqlpxcQ5/dyXNcGODGyU9E8LPLwFADMGyV748GAHGTyYhUOgHLp4q6FdxuLHUe
+	 hoYItl3YJ92kM6MXpv5hOOmZwd+xcvIaG40K9z70froYKc5s/S2n8Et86C0TEOtkZf
+	 YVdxczwt27vcg==
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:45:11 +0100
+Message-Id: <DNC4W2KYFG3Z.88YJ1SFR43S2@kernel.org>
+Subject: Re: [PATCH] rust: gpu: buddy: tie allocations to the allocator
+ lifetime
+Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+To: <acourbot@nvidia.com>, <aliceryhl@google.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <lossin@kernel.org>, <gary@garyguo.net>,
+ <ecourtney@nvidia.com>, <jhubbard@nvidia.com>, <matthew.auld@intel.com>,
+ <arunpravin.paneerselvam@amd.com>, <joelagnelf@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,27 +59,20 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204162808.923774-7-kapoorarnav43@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <20261126221108.3768637-1-dakr@kernel.org>
+In-Reply-To: <20261126221108.3768637-1-dakr@kernel.org>
 
-On Fri, Dec 04, 2026 at 09:58:03PM +0530, Arnav Kapoor wrote:
-> hx9023s_get_samp_freq() computes the fractional part of the sampling
-> frequency with div_u64(), but nothing here needs 64 bits: KILO % odr
-> is at most 1000, so the dividend is at most 10^9 and fits in an
-> unsigned long on 32-bit as well. Use a plain division, and drop the
-> linux/math64.h include, which has no other user left after the
-> previous patches.
-> 
-> No functional change.
+On Thu Nov 26, 2026 at 11:11 PM CET, Danilo Krummrich wrote:
+> Let the allocator's lifetime constrain the lifetime of its allocations,
+> rather than having allocations keep the allocator alive through
+> reference counting.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+While this is accurate (and I hate to have it backwards), after doing some
+investigation, there can be a real implementation cost of adding this lifet=
+ime.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Given that this is self-contained though, I think it is better to keep it a=
+s-is;
+the practical benefits are minor.
