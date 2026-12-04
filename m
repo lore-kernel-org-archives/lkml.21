@@ -1,51 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420858;
-	b=woFa2NaGnkdZsEdgtt/AT5MyvLefdf+qFbtSctkwf47NMRKbD+QdbMx11m7bbv2SAA1d
-	 1xf9clS0kiXWeRGjk2EKQHWVtsHCwEV/NAeiprWpqQv1FsHtyC+JHF5qXmMqoM4mitdnM
-	 jCIbucavnfnwLIuBSH7u2VDOG3Obs8RMG6B0Rp2fkeg0hbi+PrBmpKQURYoI2l1YgIeN/
-	 +9rhvkOxciL+P1JwwkxBYle1F+Sw+/HSVjTvjG4OB+DT43MOVRBIIZymbJ0WBMykLatsh
-	 2ULT9bEoIAibMBYoCH3Gdgj2mxjS32keukLZtCrpsGA6KOOH/ykJ8fPma00TzHKK7Vg==
+	t=1796420928;
+	b=5enqWqwSrbwlRAZs8NZO8SkzBhK9KaldbV5kuS8XUQG6LoktAFJ2XDD2V/A92auHIgwq
+	 eOxzMVocJB2MB0sQFM1vuThU0rH4dsYqPxmtImRPJqIK1aUFH8YlwQ62D/55b5338x1I6
+	 zHQ93JGStT/nGAW5BSdQf8ElVgSsS2ENf7yOVJNWoYJLAy3HQ/jrpwGamZLa6AeIlLi32
+	 t8LZkkrzp1hXfm0PxbizrvzS0OUaidI9AW8g3J6Z6xrmscpDcKdJlxvFS5TOijDUcj3wo
+	 UFnvO/aPMb88YQ3hLGNeepXlOXfT2ehsvh9iJqHjRtcEVCyciFvKQJ7Wl0FTFpCFGkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420858;
-	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0HEqtl890LJ1M9KgnU+pyaKiLyUnAJQMwOUk14rU9Z4=;
-	b=A/aHiBvKK6WuXsSZgPZfwsXS8q5Db2Jj3fxZ4gmvL3LncaV0dIC9nh6nDnlZUjrRPbqo
-	 qznPsOS5sooWzHaxQTxtDC72r1ny9FrK0Os7GgmE663T3zLxPh4zBEg4NkEvwWEV4ai7e
-	 6sz5E8C2owq5x67J2TpYcUOdFGPEhYysprvgXi9SW5oqbhXso5ZJ+w5rwo8FAP/cEbCzq
-	 4qgeCJPfjnUTDZEYPLDiZFzdzVS2CfaN68cHtQx8yXO4OGFJ0/rch6uajlWEWTMUCvwb+
-	 ii3/AGPUHV+CUmWlGT3leG5qwpBhV8Mng1/4D0TaKYuUVgevb4LVzEjJM9X54h9cpCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420928;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
+	b=u4qmFuS7erYOhehm1E0lD3IkPJ0AogyPrMv4QM9WCQmtRJ2ZXr+toywEk+y1jt/nAFpc
+	 VrWWhCBLrUsfx/I+LkJkVReESj/KhQytyXAgH7/V77QGNIiIgaTKUPheoA+OAGFGQDaaz
+	 viDe94Az1Jy1S7sO7rLzn9h/MLdx3u2hxK4Qqj6rThy6BVX4XHVui4MM7FmfldSZav4qZ
+	 19CRFVjxbAIqwi1xs7wxL8NckhtaHYWh89l37R3fQmoto4Mm8allIC8Da2NnxYiCUChIj
+	 mu9bq7jI1S1sDnZxfYgqbAl7uAvewGf7wrAyAlgamBBc64tvo7ZjSZmV1Tjy93muULw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=p5j7pRfp;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=iTO5lcyn;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=lXl8JOAo;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B76B7606A333;
-	Fri,  4 Dec 2026 21:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B76B7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5988606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5988606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=p5j7pRfp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=0HEqtl890LJ1M9KgnU+pyaKiLyUnAJQMwOUk14rU9Z4=; t=1796420857; x=1797630457; 
-	b=p5j7pRfp5ic3HIquwu21fraTKDBCEej8TsOYUjeHpAhG4fjnE0MUmuWohtUxUEtfJheGFwcFESC
-	VsFo8yOrp3LLXHHS6yDfO/XrxHXPeX3UNpHKvpuuMhgNvVQADinSbvFtMIEATJ0JcFJl5aZwfJCWp
-	F1GXHzGDnjRSMbIZlpBYSJ6+289m6x0Y2+ZqGVEipNLUE+dfDSoYbViXU98cA7CNp3fQZw1Y/+mIm
-	qxeOTgkJlbBYWrUTt3kDCqj0tP2xY9UhGrR2SWpTYj5RJl2X+NHNNXABkQ5qs0ocb4ddb4lcxxehq
-	ib/jEqv0xZ3BcNPmFOfIrplZMwIL1DcSVQ2w==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Subject: [PATCH v3 0/4] video: backlight: Backlight for Kobo Clara 2e
-Date: Fri, 04 Dec 2026 22:44:05 +0100
-Message-Id: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=iTO5lcyn;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=lXl8JOAo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420927;
+ bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
+ b=iTO5lcynRueFJhhgxYbZWDt+F9GvwAYP3C6HWiTLwgyrMcwvUTNtrL0b0GBlddvpGlswX31QV
+ dnTo0QHX9WhOjWAdgF66WxVWH+M5SEmDIOu8ZvZloj46XOlhywm05q69oKwsO5lZcDOKssm1qIP
+ OK2ZAN3AEKsvgIUE4IZPuXg=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420927;
+ bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
+ b=lXl8JOAoI3NLwssPBE7jNol05ccPq5TiFdefG2sUOLB8Ub/fb7+ND9ez1IZ/Fy0IRKMTCp/wE
+ 3a8CzihZvtOeRXEHSaarkxNgnXvrdKMwy8uwoYqJ9dtDvnOT7a0pTMBwnyqJLFJxxxozdahpzcq
+ S0kzB0smRdQXN9GLvmhs6aU=
+CFBL-Feedback-ID: 6b13352dbdf6700a868ff8a1:752b450d98e3391abd1de7e206e2ef49
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b13352dbdf6700a868ff8a1
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
+Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: Thorsten Leemhuis <regressions@leemhuis.info>, David Airlie
+	 <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>, 
+ Marek Vasut <marex@nabladev.com>, Li Chen <me@linux.beauty>, Maarten
+ Lankhorst	 <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>, Simona Vetter
+ <simona@ffwll.ch>, Thomas Zimmermann	 <tzimmermann@suse.de>, Uwe
+ =?ISO-8859-1?Q?Kleine-K=F6nig?= <ukleinek@debian.org>, 
+	linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org, Linux kernel
+ regressions list <regressions@lists.linux.dev>
+Date: Fri, 04 Dec 2026 16:48:28 -0500
+In-Reply-To: <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
+References: <20261025213027.842978-1-marex@nabladev.com>
+	 <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,94 +93,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACk0E2sC/33NTQ7CIBAF4KsY1mIGKK248h7GBVBq8Yc20KKm6
- d2FujAxxs0kL3nzvQkF460JaLeakDfRBtu5FNh6hXQr3clgW6eMKNCSEAZYXbG8C1EBw2MfBo9
- JyXQjtVRCK5Teem8a+1jIw/Gdw6jORg/ZyY3WhqHzz2Uzktz7w0eCAYttKQnnwGVd7S/m5mRtN
- tY1HcoLkX6MdH4YNBlaF4RXoKGA4suY5/kFXh1KPwkBAAA=
-X-Change-ID: 20261130-bl-aw99703-upstr-163cfacab9cb
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2269; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=2rHRQgMTTXDerKw1cpGRgB3H751UuIpC5iBF/KVR9nI=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzQ5eZnV12aB3XaaB+OZfumor2yyejPvq2EoT
- e/60+m6kSSJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0OQAKCRCEYUX6QCjc
- 8ZR/D/94lxRdGooBDZKQYWErBEO2iWLb6jRUcCiH3E/lOmHDtC8IWsyKOPagnUtzaW38PqZ9Y+F
- wGrBsUM70WOho/w1sjjYqrCFxSM9bSmLhv/FRvnF46Hye+CRVmQ9mrq98vIOD9p4bu11oqvuQ6N
- x1wGTbM3irdvE2aRCfvaiq+yiifrRBZLp5VkutWTlWNc2KKAkfunzB2jMoi7A+ez4sS3nNoDGOW
- IMGPOGU6jyG44LHqtn5uSwyv5BLCS0RJ6uf2oQpcAzQWHj1uTdPv/H+cqyoEZ9kFnnguzo9WPZu
- 2f7CDFhZsGxCkbHwxtJRuVIKci+GkvHsxdE34EiLgNnDjh+UyQFSqrWzIL/2qZC6taEGXk0X0Zn
- EzCBzD8e/aPK9sw9FdJmE0oRyUAfVbHm3id2XJskTpJ1uAR9Dy5iOP6lM5qmeD1ycGV8LGV+8wl
- 3pxkF0BnpLny9QD1IazN9Fr/jZSOu0lQWp1SSgF8K1966jlJGcufp3MtYq3gtyd5CiyNYTaeKRK
- yxATVuB5pHWKDDPJE+TGt48GZgy5h5s/7IkHZBppJSQYPlHSir1IRYv7GNzoa6ZnZO1DZMM1Oxx
- ieOD+n9m1S8PoGBNttdJ6HBXqWweRMOr8SulUuWOwQ4jkEs2SYYpiNTgkaR+iEyLUz8r8j/sD0u
- rUnSce/hlX8DV9g==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Add Backlight for Kobo Clara 2e. It has two backlights with deferent
-color temperature. Label them to give userspace a hint what it is and
-avoid referencing it by magic numbers. It requires shared
-gpio support to be enabled for both backlights to show up,
-so if these patches are independently merged, there will be
-commits with only one backlight, but I do not consider that as
-a regression harming bisecting.
+Hi - did Dave ever pick this up? I'm back so I can look at this if not
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
-Changes in v3:
-- remove common.yaml due to not implemented properties
-- remove unused struct members
-- keep enable in sync gpio/regulator state
-- ensure regulator gets disabled on remove
-- track register initialisation state to ensure
-  backlight is only turned on after being properly initialized
-- Link to v2: https://patch.msgid.link/20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info
-
-Changes in v2:
-- fix number of zeros in binding and code
-- remove fading setting (maybe add bit later with a proper sysfs control)
-- remove runtime pm and set regulator/pin directly
-- use generic suspend from backlight class
-- add some more error checking
-- fix gpio error handling in probe
-- use named intializers
-- remove unused includes
-- Link to v1: https://patch.msgid.link/20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info
-
----
-Andreas Kemnade (4):
-      dt-bindings: leds: backlight: Add Awinic AW99703 backlight
-      video: backlight: Add Awinic AW99703
-      ARM: dts: imx: Add backlight for Kobo Clara 2e
-      arm: mach-imx: enable shared gpios
-
- .../bindings/leds/backlight/awinic,aw99703.yaml    |  94 +++++
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   |  34 +-
- arch/arm/mach-imx/Kconfig                          |   1 +
- drivers/video/backlight/Kconfig                    |  10 +
- drivers/video/backlight/Makefile                   |   1 +
- drivers/video/backlight/aw99703.c                  | 467 +++++++++++++++++++++
- 6 files changed, 605 insertions(+), 2 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-change-id: 20261130-bl-aw99703-upstr-163cfacab9cb
-
-Best regards,
---  
-Andreas Kemnade <andreas@kemnade.info>
-
+On Thu, 2026-11-26 at 08:58 +0100, Thorsten Leemhuis wrote:
+> On 10/25/26 22:30, Marek Vasut wrote:
+> > This reverts commit 310326bb7df4bba094a3fc60364c641c547fd923.
+> >=20
+> > This breaks shutdown on ThinkPad W510, without the offending commit
+> > the system normally powers off, with the offending commit the
+> > system
+> > ends up spinning indefinitely and the CPU fan goes full throttle on
+> > shutdown.
+> >=20
+> > The behavior was already reported in debian bugtracker multiple
+> > times
+> > for various other computers too, and git bisect lands as this
+> > commit.
+> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1141969
+> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1146033
+>=20
+> @airlied: given that you recently applied a few nouveau bugfixes,
+> could
+> you maybe pick this one up, too?
+>=20
+> I'd even say it's eligible for -fixes, as I'd say this is still a
+> somewhat recent regressions and the fix hence "should be expedited",
+> as
+> Linus said some time ago[1].
+>=20
+> And to make it obvious: this will reintroduce warnings during kexec
+> the
+> commit being reverted tried to fix. YMMV, but that seems like the
+> smaller problem.
+>=20
+> Ciao, Thorsten
+>=20
+> [1]
+> https://lore.kernel.org/all/CAHk-=3Dwis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6=
+SRUwQUBQ@mail.gmail.com/
+>=20
+> > I tested the revert with Linux 7.2.12 from debian unstable, not
+> > next
+> > or drm trees, mainly because it was easier with debian test-patches
+> > script on that machine.
+> >=20
+> > Signed-off-by: Marek Vasut <marex@nabladev.com>
+> > ---
+> > Cc: Danilo Krummrich <dakr@kernel.org>
+> > Cc: David Airlie <airlied@gmail.com>
+> > Cc: Li Chen <me@linux.beauty>
+> > Cc: Lyude Paul <lyude@redhat.com>
+> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > Cc: Maxime Ripard <mripard@kernel.org>
+> > Cc: Ole Carlsen <ole.carlsen@tutamail.com>
+> > Cc: Simona Vetter <simona@ffwll.ch>
+> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > Cc: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: linux-kernel@vger.kernel.org
+> > Cc: nouveau@lists.freedesktop.org
+> > ---
+> > NOTE: Maybe the revert is not the ideal solution, but it does fix
+> > my
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 problem, and I think being able to shut =
+computer down is a
+> > good
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 functionality to have.
+> > ---
+> > =C2=A0drivers/gpu/drm/nouveau/nouveau_drm.c | 32 ----------------------=
+-
+> > ----
+> > =C2=A01 file changed, 32 deletions(-)
+> >=20
+> > diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
+> > b/drivers/gpu/drm/nouveau/nouveau_drm.c
+> > index 5e1336615cf6d..36c74f9edaa83 100644
+> > --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
+> > +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+> > @@ -1090,37 +1090,6 @@ nouveau_pmops_resume(struct device *dev)
+> > =C2=A0	return ret;
+> > =C2=A0}
+> > =C2=A0
+> > -static void
+> > -nouveau_drm_shutdown(struct pci_dev *pdev)
+> > -{
+> > -	struct nouveau_drm *drm =3D pci_get_drvdata(pdev);
+> > -	int ret;
+> > -
+> > -	if (!drm)
+> > -		return;
+> > -
+> > -	if (drm->dev->switch_power_state =3D=3D DRM_SWITCH_POWER_OFF
+> > ||
+> > -	=C2=A0=C2=A0=C2=A0 drm->dev->switch_power_state =3D=3D
+> > DRM_SWITCH_POWER_DYNAMIC_OFF)
+> > -		return;
+> > -
+> > -	ret =3D nouveau_do_suspend(drm, false);
+> > -	if (ret)
+> > -		NV_ERROR(drm, "shutdown suspend failed with:
+> > %d\n", ret);
+> > -
+> > -	pci_save_state(pdev);
+> > -	pci_disable_device(pdev);
+> > -	pci_set_power_state(pdev, PCI_D3hot);
+> > -	/*
+> > -	 *=C2=A0 This is just to give the pci power transition time to
+> > settle
+> > -	 *=C2=A0 before an immediate kexec jump. it=E2=80=99s mirroring the
+> > existing
+> > -	 *=C2=A0 nouveau_pmops_suspend() behavior, which already does
+> > -	 *=C2=A0 udelay(200) right after pci_set_power_state(...,
+> > pci_d3hot). In
+> > -	 *=C2=A0 ->shutdown() we=E2=80=99re allowed to sleep, so I used
+> > usleep_range()
+> > -	 *=C2=A0 instead of a busy-wait udelay().
+> > -	 */
+> > -	usleep_range(200, 400);
+> > -}
+> > -
+> > =C2=A0static int
+> > =C2=A0nouveau_pmops_freeze(struct device *dev)
+> > =C2=A0{
+> > @@ -1480,7 +1449,6 @@ nouveau_drm_pci_driver =3D {
+> > =C2=A0	.id_table =3D nouveau_drm_pci_table,
+> > =C2=A0	.probe =3D nouveau_drm_probe,
+> > =C2=A0	.remove =3D nouveau_drm_remove,
+> > -	.shutdown =3D nouveau_drm_shutdown,
+> > =C2=A0	.driver.pm =3D &nouveau_pm_ops,
+> > =C2=A0};
+> > =C2=A0
