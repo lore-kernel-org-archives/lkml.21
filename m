@@ -1,100 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796405796;
-	b=Go6rKuXadr+g1YwIm/1UhqDzFb0Wx7iCjrtfPCHWVoNRtfGTnfBM+8IYGsE+K+UQpa/H
-	 28O5o3uQLZqeeYLnuXhYLxzGGn/fuGvZdwRNxVeOnNukayyTgEHthmI/iUz1EZ7NLdAqx
-	 bpLzE1Kyrjfvk7Ngja4J/mIqXaAdXS8Ie5yw54HCF/Wt1DgE+UW00GxEzy6xrgcPPybIf
-	 NJVAzYxy41FqsY8Zg0ohrs1oVRWhjNMSsAxeHQMER2B7gizsHVoMSJh1Fx+zPWOg68DfV
-	 3UdDmd9gBDAFW8ScTZzhupC3UjyhfltzMY+ikWJ6yu4QIKekL8SlUGxI5s42Yy18BzQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796405800;
+	b=1YMsD45oLC4AA6fWLb+wPGp7GHMsw51LhRZx/zluSlOz3tsGlx5vy568En/SWhV/JS6E
+	 rSrfqOzq/U9ZkbpH87gbQwqwjmYIdYfs2wqYtxcSDW2PKl/E/6AP+3IReS6z/UhVzNVRX
+	 rE0nvPejqgnlwPKL1OHUlpCc+qDB5msPUGR5+b18Ax7SJ90W9kijtRKZdQQfVuCU1cM5c
+	 /MIZYxqtmZVTUmNGbleLLbTX0/IEX8q9FeCakHLkcie3fjo/jgAF6gXb3j6RA9UrO6osB
+	 yIAMxWyEPR5tYYRgYaRQVSvCR8a0YCtV/cXx3UUFouqJy5TucDxgZrDeZTv29G0FyXA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405796;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fBNrOXtOIMjlFzUn7z1Ir2hW1uOlGxL1To7DD03JPuE=;
-	b=FtagOdEQAUC2sEtKcdHokdq1WnqQPcpeJYOlEmJmCD+8MMYCuSmvQANjlh2qBa2ISLRx
-	 H7LzpBEHHFUo+CX+2knR2BQaFX4iSKBK7gciTaBGIhvE0o6qWxCNCNWf39dTzTCgf2Xof
-	 CqYMOAhGlLsOPs2Mu+YA/mUC3GvOGhB5joPTzggeKy72Z6mOeJs64HlTiPWVHMxhSW/+9
-	 JKuxUi513/XvwAeWq7iesGf0Kn0M89NN1BXZ+5h+1p6WY9IPBLYQNy3wM/o6H5WkIjspB
-	 erS8tnvMosq+nc5SwjyOcGGRQWpunPiAwvdiAeCulATt/IJc1hSb9S7fvpeNbuMc/IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405800;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=tqJoo6mMLyNj1Wx0BzjcZMHTzs3PQsW67O4KIyvcGfw=;
+	b=4Fb98CWOmWjQti8M0OP5FMWx9cnkDoKeUyHx7Cjl92ePX0xu5U5RxxOvx/yVGnCoYrxr
+	 vU0UPO5SXQM7m4kq6GOO37d7tXPNXno8Uk68yUdpw/aq8H3xN3nLqzoJnfArtGBhtmE3E
+	 5xso7zqO01DxdczR2ikw22QYK6jxD+6AOVUIeXO8YbqxPHUa+8vO6XJx4MKlnUUOIEFjC
+	 IO+OznTMhny2ufS3YGxiysENpKhiGmwEIMZoaxa2DayO28f5+yUGqtOBcNoUoFYO3SIKw
+	 cAaOumCbnP1XVXAcuXMetIw3VqQzWtfe9XDYumUzAzv0ktkFsf9YOX0u62p5FoT2+Yg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCLwC5OD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="G//VpUWP";
+	arc=fail smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5331606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5331606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292E3606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292E3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCLwC5OD
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55be673e029so319601cf.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:36:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796405795; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nC7OjFIlijpn4CKT8++V6OEc0rtGDD/ViVZU+rZ8ef/MeDpWWkRxY/LvB9t/uhshD/
-         BWzo723PCHoDAPwCFVSfysF9xuGnpF5zUfg3zQeTXdFQst1sdzzOrbIqMh4oMmIHe1pH
-         ElV9paCuP5Zlr7ABOgllsANcKJSNaPI7zlCHu945pNfJzX7nq61K2v1SKjx15XdISGWt
-         kQ1v6iW9m3+GkFfSKJU6rbS1rmViKYyx3KBtwFkhB6jH2ogZ0oZBZVRIkGNFQWF3/7Os
-         JNbIXDx2lL/sqZKDaTdVZETWD3AYrcJzEz2944OqNOgIjk1gdv+52i0oev9qtkqxKNgq
-         TWXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fBNrOXtOIMjlFzUn7z1Ir2hW1uOlGxL1To7DD03JPuE=;
-        fh=/t7Y7wwi4uNYlREeO1Oh1npmAbq8m5ysRNhIi6ubXMs=;
-        b=ieNaybMq1xNYlW4YtWKxiMCwhUe4L9QF9vuiD2Ug3hLWj19HNt8Z7hrq0dv8uerP8T
-         4u94PI6Z2V+vq1UWRdS+wCFVU7jC1Mw/vVn2h5IxGr6l3XOVKyXDppSspZ/6xHjXQF96
-         NE5EjnSMpZ2Ds//HxwZU8YJErR4IYr3jLMjf7UAyi36SaD9jgJH8OzEGegsXS0oyeAdB
-         FuZ/SmJj395MOUvCgQ4gVh8r1CEsKGRm/IByIZ9/maPbqBANdpZNeOFobMW/QPn5QkJZ
-         N3/KjjGKsvvwG47wpafif9S8SQp7p83c78XWf3TOq0v+S7WcQWbI+xUmPBC3KANoe6j/
-         nehA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G//VpUWP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796405795; x=1797010595; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fBNrOXtOIMjlFzUn7z1Ir2hW1uOlGxL1To7DD03JPuE=;
-        b=DCLwC5ODOWLowyYZJMIRZhBxy4W3ihKh1YL4bkDb4/cuXGIJZAzWyrYK2mWxDbXCVt
-         s/vJT7Wsle5VoaMdlYUz38gUHlUt89QKBOavgrG19nuDJGoRM+hygH7ztfEmswla3t7M
-         tco8oqQKItSpRkPym2bd7hgin/bybypnaX+nnYLES2YcbGqxVPhLlurGKh/z0LvUSse6
-         K0cQS7U+WXyxNzUHKNRnrfWHavwPBEfIiGkFcivYqg3/o5YML2wr+6UmQdaY3zA2XjCN
-         0p5rKnA6jVJ0yNcF29cWJ6NiMsjoYPvUGCoLt3/K+CnWH6roVo7jf4dGbQR9eAUmcxX6
-         jTzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796405795; x=1797010595;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fBNrOXtOIMjlFzUn7z1Ir2hW1uOlGxL1To7DD03JPuE=;
-        b=iLPTlgzp2djbfCB/al41LU84A3Rg6+U5GfF0kby5VRFFa+mPjQhQy7f3CV8Ry02Phs
-         bLBBWkuAzcwMkmtZbgd3u8UkrSpAJuI/sSGn18n3jJo+AbRlmC4YHTjog0MpeWKnMKPU
-         5VcngGtfBaaf81mo5rjiLy7IF7NHvijYJa3bgfI8LhS7oC1Pb5HkO7FuXdqh1NPVO9o7
-         suyCsJ8dOCAhPDJFjVS2O7jzV2ZklL1EONNxP66nx45C/9o7eshaorIsRw0Pm7eATQl0
-         jRBz/nEdhOdaU+4zZ3mXLOy7GXrhUko6MLif/l2fX55sBClWdNLQ6CX0rOjWzjqG7KtQ
-         HrvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwwWmkdsVzNQJSelmGxnPqht+OkAvxu/HwJ7NMeEhhbvenQ8nvK0TYHQ9zvfgDzLj1fssnWNpalZivskE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gD25ktobXSf7BtdVvCR2peh/LvKcytWImpHNJTin3f48vZOze
-	izxSXSC7evsXMU/I5jNOAM9hhrtThq8cr5zJ10RFqsUYM5ib9Yw6n7O7ybmtuoY5SYrZ9+8A/RP
-	Cd4SsRzbNAgigNhvfArRsgJHeZoupft3xYazbmD0+
-X-Gm-Gg: AZFdTZfuuqp5AE1LspA/S2uTvEmP/vUpDdVm0NqciVrEbUkwUxFF5PYtdvo3uw5Kygm
-	X2I5XU31hSjuaNMiqRF81PhtJWFcjERkKvcKuZn2Xb36rarMaunupjJMijgySWAZNk5YwrePnfH
-	r0ionMx8IgPg+/BZZSlVdGTmAnCF3wXlrgdgftLe5wWhSrAj6UgmxjDMPgGJdmairyvQSH9hSor
-	V/l3WOtMk0CdJ24ZMQNv9ocx0HC69UpbYRpALtdCK+6OEeT70UCtPXGbpastqqIMvB4D2egLMAN
-	WhbXGh3aQ64oT522d8oZg4Vfzu+khVeVDw5p5zQTC5IPb5u0VubgOBYPEXagmGVelUJXUB3LS8g
-	ASSnse+laMQzq1GMLvLVteRZPY4HVX3xESCVXTEsPRXV1LnMkS4g7TUiWgkWe9NPYxSA=
-X-Received: by 2002:a05:622a:2443:b0:536:97c0:dcd0 with SMTP id
- d75a77b69052e-55e46e6a1e7mr491891cf.4.1796405794105; Fri, 04 Dec 2026
- 09:36:34 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796405800; x=1827941800;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=tqJoo6mMLyNj1Wx0BzjcZMHTzs3PQsW67O4KIyvcGfw=;
+  b=G//VpUWPgbMusO4tBna30bXWa54+n+1jDnaq6dMD00EBAC2z32C/HNvG
+   /Tflz2VObDdFVQXg8VGbWck6vQkc6hajOXzcCpTOIl5ic69cf+D9hEbTs
+   SLE2bxC89ixh4TTkUqPLqyUljWHaW37PHhgHepAgCNlxUU/Ef1E/ur/44
+   +ixcCHRKriyb3zu5jnmxG21bNrrEv+SocXZ9QmbdM8JZOSC++CL5QL+I/
+   4iAIOJSCGwIHoXY68xClfHwydIpFFYwAC4ALcrlDXEhWf0bFaahVhACcX
+   gvjSo22kswuHDqOzf0TgiI9ozvigiAzGJ+9GJgE9WHDafNuYyrzCxEfBS
+   g==;
+X-CSE-ConnectionGUID: xTGxyo6RQh+iqni9GbIsgQ==
+X-CSE-MsgGUID: CHr+bBRgSsuwyr9xwm9tfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5316848"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5316848"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:36:40 -0800
+X-CSE-ConnectionGUID: wkThbjLRQ++SjSEDezkqSQ==
+X-CSE-MsgGUID: h/7v6EUgRdur35rZACh7LA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5604375"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:36:39 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 09:36:38 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 09:36:38 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.58) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 09:36:38 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Jlfppmq80aOwcyhWFwcmfiDvaCfnyT3/bf4qKoZO+f+Tlsy6FK8hxlwuhvZ/xnjEnOcBgFev8veh8t2iAViWugLLwc8kdXPUBGmHpoAC2QcHa69XDC0dMIXriK27WOHvt4YmPgazhLlIeCJtF4qwEMMkglsE3P8s4xRpP2jrJIpv8LWuIaTQzgS2MNQEQtCenljiOi1LfyXbvR/L93DslKyD4GQQTOOjaR+GqP9K3Os+5pYS2GflqcsXtrT6AjEWsGWZRSgXuyMNp0cRjj5n6euEJPO8kvsUKGuYABn0UMcfxCW7vR/Uin6qd6YRKUC/6bkxD9B28xrtrieo06qQtw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2jXD7mGWOMVaF276U4B2fcWp5jGalesY9oNPd1HSQuY=;
+ b=KRg0Qbus8IpY9OsZOczios5B/ea3ZxzS9A/n6cKv24M06oxcAUjJHrc1a7KcdNcUayfB9rRrgEAOTJuRe8nEZMXWU1hddn84SCzTAzj6MfQdyPPJHGg20Q2TM00Qqr36AdcugstGJl6sddcdX4ZAFY/OHNggsi0fD5F4Ubf5OMLGnKAFXX2/4YmWEkJG1y0vZFs1eG2B2soQ063Qw6rxwvJ/IE7+hcvw11d0rL3JNbaBGt4eVoX1VgjgIWphNNZGogKh/X5SUHCpZRElRn2KpXksmq+Vuz2Wk7xQgkVRg2Cp97NOuMJuyaVid0U4sTSsQ8VSbb3AWfFbJHIsJYatGg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by PH7PR11MB8525.namprd11.prod.outlook.com (2603:10b6:510:304::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 17:36:35 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 17:36:35 +0000
+Date: Fri, 4 Dec 2026 09:36:31 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Natalie Vock <nat@pixelcluster.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>, "Arun
+ Pravin" <arunpravin.paneerselvam@amd.com>, Matthew Auld
+	<matthew.auld@intel.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, "Niranjana
+ Vishwanathapura" <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma()
+ helper
+Message-ID: <axL6H4s5WBi4f8NB@gsse-cloud1.jf.intel.com>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-3-matthew.brost@intel.com>
+ <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
+X-ClientProxiedBy: PH8P221CA0011.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:2d8::26) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,112 +142,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204164752.853673-1-sashal@kernel.org>
-In-Reply-To: <20261204164752.853673-1-sashal@kernel.org>
-From: Ian Rogers <irogers@google.com>
-Date: Fri, 4 Dec 2026 09:36:22 -0800
-X-Gm-Features: Aa3M54rrQVKTVMTayYwAIDEfvh9FDD0w6f6aqGSQC6M43fmlcB3rXdnmtKPe03g
-Message-ID: <CAP-5=fWPzxJmROvtadG-hGkHy3pc6gSBGit6nzQRwgfi5HQGjQ@mail.gmail.com>
-Subject: Re: [PATCH] perf build: Do not use the mypy cache
-To: Sasha Levin <sashal@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB8525:EE_
+X-MS-Office365-Filtering-Correlation-Id: dede7848-d30f-4bcf-c3be-08df522d248d
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|56012099006|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261102130727099003|10067099003|261009221227099003|261009220027099003|261009221727099003|261009223327099003|261009223027099003|11063799006|4143699003|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: nk+yJtooWDEdiRwx22AetIhRiZL/Y0DqfK4jZbp8hWDfE5l5X3TQKzyR94z4xtJPFL1FGYI+SQhKl8ZzpPCeKKZH0f/7AEUVFlun6wfmZezOFapynjiiyPeLghoLW5W5EoqWhWeyKheLdMjSDwNnpJQx56sRD/6wUV6g4OxCh6WUweCc2zi/7QamJrqYstofbm4RS8Qdy+IFKlYfpTsUrVloyeNroJ6j8gGVspHghGNeYd+kHrs+fWYX0EEkeJw0vSdGba8ZbOLHnXx1/JHO1fzdJrCYOodH1vl6DDVMx6hWhyqBDHvGl27UMg25xP5E1VWag1qOYUEG3tYR2BPzMY2uDE+aDOHvrpZWLRrWWjr3vw54MpzQZ3WEVWdCbgM0+ed2F4eDIFPh32ldVI2XZQTh7XptgTMoTq1yUkZ9bT0zGYgWI3/imx/n1AvhNUS0p7iCG4b9DNUXQak4a01Rc4GtLubL5nQE2WPg9xiCTYIK5E56g/l4SQ1wargRAPHasLZUBrh48j1LNROOd0HynOaTYjCKJqQxmGTqwtfs+Fk2/bPLGZo+2j84zp6N4W0jT0fhnOPP3fBdsFn5wOfuNIlUJGlEeBjhJxcSy/vCiw2zy/AzGxU2LRERKveoUFSdAQnLDsMmcQYu3huISQARmCd0O4lgyZsvhW9E9PgHxZ8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(56012099006)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102130727099003)(10067099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009223027099003)(11063799006)(4143699003)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?fLc6Fm2ub4vD378edDah3DhzA535GJZsxbI4b/Rq1bc4sWMzkHUL4/XAXn?=
+ =?iso-8859-1?Q?1cvWhHneVajztGitjA/1T1NjcEt8PaezignMpnzfu/rtaQFhGXu4tJLgre?=
+ =?iso-8859-1?Q?ncJybVIG516s5bKd3rDF3mGNvnnEnEunmUpgnqZNN+OFjTwNFil8dg6uI/?=
+ =?iso-8859-1?Q?CfvSkBXxDnmLkwV1WJUOgfLcPr4sT5dVsQt5iDfc+ygu7MOmcuEdG83ty7?=
+ =?iso-8859-1?Q?abrG9bP2/+EEdDlqJbmVF8JAASPVNVWQKw1ZgXifWdZcnV8iI1/Z6Ol+Jw?=
+ =?iso-8859-1?Q?SPrJ2E0cKhkqFuR3cYiqZd3Be2cy75vxHF4nIxPMTZUcm/AYUV95PRdj+P?=
+ =?iso-8859-1?Q?LX+5EdcPxEfnDdmF6tshDM6zL7yWG4d5j2kyV+qtfBfZfCdK6gHO1+G0xz?=
+ =?iso-8859-1?Q?wX9Qx8BbLvPmJyVCG858z2Nhe5lf0IWIMevnFHbIupLIha9aTrxMoD/OCW?=
+ =?iso-8859-1?Q?ThuRXxwZI0h2ZvWof9QHmNSMn/JbBPR2LYdXAvXIe7CNYzKvQvJobpBXbR?=
+ =?iso-8859-1?Q?LRgit56TNTd2iWSHn7xV4lkVQfsGhiMf+nu06hXXmMbnEp1CHnEqzKK8LA?=
+ =?iso-8859-1?Q?jzr0+emKJ52nT/+jB54tvlbs1zBc+f1Y8sno3S+BtuiKJSFAlkoo3g4mJE?=
+ =?iso-8859-1?Q?ucQt2INueNo+zoqE/Qbz+rZ+klaCqiZJCAcs67ZmOZyoB8A8gRjryu16Pk?=
+ =?iso-8859-1?Q?NMjygVfm0xxuLDOEOb6DQPiuCxt/a8mRtTLSQAkqPuDEvghu6z6VaUvFeH?=
+ =?iso-8859-1?Q?CNvyHZ9Mr63t/ndEVVqU9lWw40Obpqraey0H1EgKt8/0PhtreVDtNR6J/s?=
+ =?iso-8859-1?Q?9WYoathVXMvltPKzZLRbaHMagHD2Fx8Jb5HIDse0ll4qaSCtQ5b+Rhoi1y?=
+ =?iso-8859-1?Q?e7Cy3379/k4orJvjaBrPVDk4R5tnMVwvcw9mr7wEVF2unwpuldljxC9ET7?=
+ =?iso-8859-1?Q?CA65bQqJeU9VmglludVh90dmPfP8DKlJiA4+plVG9UqfdCbwTR9gjzSr2v?=
+ =?iso-8859-1?Q?IwdO6bRzJEm5I3Pv0zVpQ6+eX8+dUm9qQ8ha8k8RFHQqth2kIOUS3nNjYn?=
+ =?iso-8859-1?Q?CvvDxksOzUbHaFqjCd3qBu80VyQ+5lgWK5ImZJLv6x8/rRp3F6ZZuzPj8M?=
+ =?iso-8859-1?Q?f04kz5daKUay1h9kLXEMmkurE+rDYvUBtw/6iigSA2azSASE6Wd4CU+Qp9?=
+ =?iso-8859-1?Q?rh43d188FbTlJOEyjEb7JHre7q9Ozf/CFE1giovCIfww0bFW1ZwhxfRxHu?=
+ =?iso-8859-1?Q?iNt0Zl2sfg7QVYL//7DgFwtt1pNF187JR1MIG3NersqQ9oXBcpJ8+z+AsT?=
+ =?iso-8859-1?Q?vefTJWBTy7BtX+s/hcu49nYgwu6O2FDDwKMqLHsdLG3aztOFIUiF+7xRpY?=
+ =?iso-8859-1?Q?F/HSSRhYkP98cYSOU+8gS+o8WWbzqbcV5aQldSok5MXs3dURqhtTr8vL1v?=
+ =?iso-8859-1?Q?Dar6t/Km+SGTIW7dT3Ad8T/pxYLG7y/6+JGJ/guWrvQ9aGN0fCM/JP0a8+?=
+ =?iso-8859-1?Q?3ikBU99LhfGWZ81NLbFxHRtm+lsFIaS7ziXgVKzu/1D3JWCOQ3A6KYZngW?=
+ =?iso-8859-1?Q?oDS/tqn1kNtIfI2MiRQVdu6gByTYxmP9waOfyNZUEbAriLmdeaP6UjxK6o?=
+ =?iso-8859-1?Q?Vomup1nmrdjdtyoiUhV3edETuQv4lOS2sqqziPkTmFhJOs69BhUUNXHTy6?=
+ =?iso-8859-1?Q?QI2iGrK9wrnehMTTCMYUR1QAYjH3QCnrHJpw/wzg1jQcKg1FY9YyCCkF2s?=
+ =?iso-8859-1?Q?sPXOGVgHbhhuhyOyyRxG6HFAEIv5D2YsTz45XcbP717OgGlQrPGPRr9K4u?=
+ =?iso-8859-1?Q?q2Ohv12Ou4h0zNTeGJZJ3BTtbfuv8FE=3D?=
+X-Exchange-RoutingPolicyChecked: BZUZeG17lUcb1G0TBxm2fZykHoh+vOhStSkDeYdrBnaRKeixDEGgb8+MRdCJNKqzij74Ka+CiHp1K5KU1hrHwjpifVk9x0IGTJzPLel2FugPH/f2JON45iXN8TdMRSqtSpI2hEK5rw3QyVE7tB/8nENJX3MPDrW30G62QtTNX7m8Yo+8LSCip9FiTI2pVMqXtR/lXRjcie1eW5wwEjOjc1TGOlxRpoScAZpzqlM9cLw54/jlbDGnbxFmur148w0x5BDBFulSYrnS1JrfUdMWefXR9l6zfMpP0xI6udvMmCYLUjqUPjhwGDs1L+6aVGn6Dva3WfqPLIZPS6cfop4wnA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: dede7848-d30f-4bcf-c3be-08df522d248d
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:36:35.1903
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qUm2LPsaRjXRF+AvkF5uHbk560UQOYG33O0htDVGglAq3qh2vjIR/ws77iwiM4MPoBFIcvWqhEnINpnnJKDuCA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB8525
+X-OriginatorOrg: intel.com
 
-On Fri, Dec 4, 2026 at 8:47=E2=80=AFAM Sasha Levin <sashal@kernel.org> wrot=
-e:
->
-> The build runs one mypy process per Python file, in parallel, and since
-> commit b3e9c396d0ac ("perf build: Make mypy build test opt-out
-> (NO_MYPY=3D1)") it does so whenever mypy is installed. All of them use
-> the default cache, .mypy_cache in tools/perf of the source tree.
->
-> Since mypy 1.20 that cache is an SQLite database by default. mypy 2.4.1
-> sets the journal mode of the database every time it opens it, and that
-> fails if another process has the database locked at that moment:
->
->   sqlite3.OperationalError: database is locked
->
-> mypy reports this as an internal error and the build fails:
->
->   error: INTERNAL ERROR -- Please try using mypy master on GitHub:
->   [...]
->   make[3]: *** [util/Build:426:
->     /tmp/kci/kernel_build/util/setup.py.mypy_log] Error 1
->
-> Which files fail changes from build to build. KernelCI's arm64 perf
-> build of mainline, with mypy 2.4.1, has failed this way in 17 of 22
-> builds since November 26.
->
-> Pass --cache-dir=3D/dev/null so that mypy uses no cache. The build also n=
-o
-> longer writes .mypy_cache into the source tree.
->
-> mypy does not start worker processes without a cache and exits with
-> "Cache must be enabled in parallel mode" when MYPY_NUM_WORKERS or
-> num_workers in a mypy configuration file asks for them, so set
-> MYPY_NUM_WORKERS=3D0 for these runs. Each run checks a single file, so
-> workers would not help.
->
-> Fixes: b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=
-=3D1)")
-> Reported-by: kernelci.org bot <bot@kernelci.org>
-> Closes: https://lore.kernel.org/all/179589234320.273234.15340882774679334=
-017@kernelci.org/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+On Fri, Dec 04, 2026 at 02:12:26PM +0100, Natalie Vock wrote:
+> On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> > TTM records the allocation order of a multi-order page in page->private at
+> > allocation time. For pools that do not use dma_alloc the order is stored
+> > directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
+> > instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
+> > order to walk a populated ttm_tt one chunk at a time, but cannot rely on
+> > folio_order(): TTM allocates high-order pages with alloc_pages_node()
+> > without __GFP_COMP, so they are not compound and folio_order() always
+> > returns 0.
+> 
+> I'm not completely sure why this is needed?
+> Is the problem that you don't know the relevant ttm_pool at the
+> callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
+> why isn't ttm_pool_page_order enough?
+> 
 
-Reviewed-by: Ian Rogers <irogers@google.com>
+Xe doesn't set TTM_ALLOCATION_POOL_USE_DMA_ALLOC and doesn't (easily)
+have access to the TTM pool at the call site, so add a new helper to
+derive the order from a page.
 
-Thanks,
-Ian
+Eventually, we should switch to using compound pages (i.e., folios), and
+this entire helper can go away. I floated a patch for that, but
+Christian said there might be historical reasons why this didn't
+work with KVM, if I recall correctly. Neither of us had time to
+investigate whether that's true, but for what it's worth, compound pages
+worked just fine in TTM/Xe.
 
-> ---
->
->  tools/perf/Makefile.perf | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->
-> diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-> index 4cc5bb3011da4..142237fc626f4 100644
-> --- a/tools/perf/Makefile.perf
-> +++ b/tools/perf/Makefile.perf
-> @@ -269,6 +269,11 @@ endif
->  # (substituting escaped spaces so multi-word overrides like MYPY=3D"mypy=
- --strict"
->  # are removed as a single token) so child Makefile.build sub-makes inher=
-it the
->  # MYPYPATH-wrapped export MYPY environment variable.
-> +# One mypy process runs per file and they run in parallel. mypy's cache =
-cannot
-> +# be shared by concurrent runs (opening its SQLite database fails with
-> +# "database is locked"), so turn it off. mypy does not start worker proc=
-esses
-> +# without a cache, so set MYPY_NUM_WORKERS=3D0, which also overrides num=
-_workers
-> +# in a mypy configuration file.
->  ifneq ($(force_fixdep),1)
->    MAKEOVERRIDES :=3D $(subst __SPACE__,\ ,$(filter-out MYPY=3D%,$(subst =
-\ ,__SPACE__,$(MAKEOVERRIDES))))
->    ifeq ($(NO_MYPY),1)
-> @@ -278,7 +283,8 @@ ifneq ($(force_fixdep),1)
->    endif
->
->    ifneq ($(MYPY),)
-> -    override MYPY :=3D MYPYPATH=3D$(srctree)/tools/perf/python $(MYPY) -=
--ignore-missing-imports
-> +    override MYPY :=3D MYPYPATH=3D$(srctree)/tools/perf/python MYPY_NUM_=
-WORKERS=3D0 $(MYPY) \
-> +      --ignore-missing-imports --cache-dir=3D/dev/null
->    endif
->  endif
->
->
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-> --
-> 2.53.0
->
+> Besides, why can't TTM know about the IOVA-based DMA mapping?
+> Managing DMA mappings for pool pages sounds like a TTM responsibility,
+> is there any reason why the logic needs to be hidden from it inside Xe?
+> 
+
+Ok, this is a bit of a can of worms. Let me give you some background.
+
+When Xe had the PoC from Faith, by the time she handed it over to me and
+a few others, the DMA mapping was already implemented inside Xe. I was
+blissfully unaware that TTM could perform the DMA mapping itself. I only
+realized that TTM had DMA-mapping support once I started working on this
+series.
+
+I also noticed that TTM performs DMA mapping in about the worst possible
+way for performance: it calls dma_map_page() on each individual page,
+and each call issues an IOMMU sync. Compare that to SG-based DMA mapping
+or IOVA-based DMA mapping, where all IOMMU page tables are programmed
+first and then a single IOMMU sync is issued. iirc when I switched
+GPUSVM to use dma_iova_* vs. dma_map_page for 512 4k pages, I got
+something like a 100x speedup.
+
+I'm not going to switch Xe over to TTM-based DMA mapping and knowingly
+regress performance.
+
+Maybe we can look at making TTM's DMA-mapping implementation less
+terrible in a follow-up, but that would require reworking multiple
+drivers and is, in my opinion, out of scope for this series.
+
+Matt
+
+> Thanks,
+> Natalie
+> 
+> > 
+> > Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
+> > recorded in page->private. It is only valid for pages from a pool that does
+> > not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
+> > device init time, so callers know from their device configuration that this
+> > helper applies. Use it from the existing internal ttm_pool_page_order() to
+> > keep a single source of truth.
+> > 
+> > v4:
+> >  - const struct page (Niranjana)
+> > 
+> > Cc: Carlos Santa <carlos.santa@intel.com>
+> > Cc: Ryan Neph <ryanneph@google.com>
+> > Cc: Natalie Vock <nat@pixelcluster.dev>
+> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> > Cc: Matthew Auld <matthew.auld@intel.com>
+> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > Cc: Maxime Ripard <mripard@kernel.org>
+> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > Cc: David Airlie <airlied@gmail.com>
+> > Cc: Simona Vetter <simona@ffwll.ch>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: linux-kernel@vger.kernel.org
+> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> > Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+> > Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+> > ---
+> >  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
+> >  include/drm/ttm/ttm_pool.h     |  2 ++
+> >  2 files changed, 26 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> > index 16fd125d7375..c6fbcdba9bdb 100644
+> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> > @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigned long num_to_free)
+> >  	return num_pages;
+> >  }
+> >  
+> > +/**
+> > + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM page
+> > + * @p: The page to query.
+> > + *
+> > + * Return the allocation order that the TTM pool allocator recorded in
+> > + * @p->private at allocation time. This only works for pages that were
+> > + * allocated from a pool which does *not* use dma_alloc (i.e. pages backed by
+> > + * alloc_pages_node()), where TTM stores the order directly in page->private.
+> > + *
+> > + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
+> > + * pointer and this helper must not be used. Whether a TTM device uses
+> > + * dma_alloc is fixed at ttm device init time, so callers are expected to know
+> > + * from their TTM device configuration that their pages are not dma_alloc
+> > + * backed before using this helper.
+> > + *
+> > + * Return: The allocation order of the page.
+> > + */
+> > +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> > +{
+> > +	return p->private;
+> > +}
+> > +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
+> > +
+> >  /* Return the allocation order based for a page */
+> >  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
+> >  {
+> > @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
+> >  		return dma->vaddr & ~PAGE_MASK;
+> >  	}
+> >  
+> > -	return p->private;
+> > +	return ttm_pool_page_order_nodma(p);
+> >  }
+> >  
+> >  /*
+> > diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+> > index bb6347e5b297..429f4f987a19 100644
+> > --- a/include/drm/ttm/ttm_pool.h
+> > +++ b/include/drm/ttm/ttm_pool.h
+> > @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *ttm,
+> >  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+> >  			       const struct ttm_operation_ctx *ctx);
+> >  
+> > +unsigned int ttm_pool_page_order_nodma(const struct page *p);
+> > +
+> >  int ttm_pool_mgr_init(void);
+> >  void ttm_pool_mgr_fini(void);
+> >  
+> > 
+> 
+> 
+> 
+> 
