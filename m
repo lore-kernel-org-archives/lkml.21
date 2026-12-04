@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402203;
-	b=Yu5rQDiWM+L5byaayo0Np5JuPuwKGeINTaGfno+rN9gSDxAbKiFfz/F/3emGTBR/a+IJ
-	 C0lBsIXZC0Xt6ge7heyS2TkCeip8ev/LMlV7xYKPf0R1GEDAV1mZCwqS+uUNEwjCsCma7
-	 USYQvssSC1wTij/7cEf5kAjqDtoA88OHrwsYWw0VAYutwxPDS8KX7OY7sS2B/87d2DG47
-	 3zkGeCMvNINXGr+g6mStwT8WRm9lnQ2bvaBj1Nxv4W5JXBzfb02B0FMxG52Mz76jfKqlK
-	 PM3EotnA3c7zoDuXyl44Z0A100FYkEMXBxbydWjRDvhiHHus5MeoOYHXoVWvtWoixow==
+	t=1796402205;
+	b=ugGHYtMq22QxLISqDz5Nepbg4BiLMv/ptsbTgA8ZjenPvGkeP6F1rvmZhfHyp4IDCj55
+	 dY1gvjq8fVuKe8cAAJDpFZuVlPy80wF+GMbAmGXIwfQH8ljPnQM2U3eudaBX7RkHyfVGq
+	 vFsy7DtlBBqFssObywS1W+m8I5/Lbbm15Nb2EYhLVi6XgsQ0XZhltKwXWfgBjO7Dw8MeA
+	 WzNR/j55PLiUQPXPfiyYowsM220QYmUgJXtHUINpVy+YeIFbXr3e+kERjx/1ko6q9+w2a
+	 7+7QH0voAg6XVAKz09WD0NO5hATLYuRAHAafv29Yf125vXtey4hbLNwT4vt+I5ywlcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yBtDg390XssWqUB1VaHbjlBP2kLIyM/oNW7uuTXJDAo=;
-	b=Rlu0SX/VdTESOFjPaxAd+pKDk0gVd3hcBbUuRYiOoi+gey9VKoU1FbqIPmRA6BlwXOx4
-	 nKhIQidiSjIpXZ8vRTYUYSa9A//MPhCs6CIYQJiYSauMLWobRNL/ocMIWLX5AWK5uVtCh
-	 AO0Yetqzc5VH9P2gzwE/ba2BOWWOgCUW6Yq5QJ9SJgoheL7POwZSA8VE3yN4F7ZZUMhd/
-	 6F5KOI/ED8dZL2t1myrt8PCU7bh7IGkpQ8CsuyoOMlgwXS9VVX+n4qQVeZT7goolehNaE
-	 TYu4tFo07nAdIKGoHh/PpPubFq6gGyyS4mdJGGuscETmVu+DRk4K+fWPsF2ALClCRew==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PcdVProE6HoNxl6UvblAFi9AKM+hQjTJsk4vMa52zxE=;
+	b=H3CiwEGpD4aVIBgAL+6gakLrjs57VbCxZ/uMpLCs56fjUm8iBYQNpyD/LZRjp3RmO954
+	 RmqKoZISZLXN7ZZwkyKNqIRKr4wCuj661QTKiH3WuaHfXx3jlYkRRskZx+tp/GDg6tewQ
+	 hCmVIWY1Jzb1dc26JWlx7ZG4t0D50FNKGeXZSova30UP8/yu15FJwswB54mhNp+kUm4xS
+	 WESNt9ekBt4MYr+KOsNmBIA7hjKpYxXucDovAeihX5kFIV9uYf1enBir81Xj7HnxFibwn
+	 qb6pupCH/3GSn9gCrwVKTdHzlrpzoDAjZJWq96U6dNDlaSqNU5EhYX7g8dtDmJfnV4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gO5SD5eK;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAyCdeeu;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7363606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:36:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7363606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E053C606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E053C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gO5SD5eK
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3ae93a86008so500484a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:36:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAyCdeeu
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so632841a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:36:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796402202; x=1797007002; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yBtDg390XssWqUB1VaHbjlBP2kLIyM/oNW7uuTXJDAo=;
-        b=gO5SD5eKG64haMO+jCtSSou3yXnuBnztT5sljhFRwXEjSUU/PoCcI2lHUQYtLyyiDk
-         6R73uaCYpfvxMJXZrvLs/ZAgHmYl3753gagmFzUf0mFPqKjSncCx2flRh/8yLCdkJyca
-         qay6aNGw39nj1ZcpU3hQAjMnJLP8DOH3XiHsOTIcpKCu/0Uk/q15vvHk/7J98ub2DpbM
-         nHJVZUCLYyKszYgtgWoAkgM+HTVQHU7TiopXSb5vY3w1dCmsGlm8bWebPZsjw96Cb4gm
-         +zlmismDwb6ycBf0XbOv8f9ye7yUCNyb3apfeeor0YDxtErB3a3/KN0lrsP2GkDfdr/p
-         3IvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796402202; x=1797007002;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796402204; x=1797007004; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yBtDg390XssWqUB1VaHbjlBP2kLIyM/oNW7uuTXJDAo=;
-        b=ogd1v3ZbVOqFr5nWT0OqspdReKFtcX9dYMm99RLFvv+yPXabV9fKjWDny3T97p9uFu
-         WyhO9FDWiKE1KK39ox8tgAcFkibdMwiMSeo4l8gx4V1e4iNYZT/t4dctFIoQOocVB9zo
-         MWLxwTGA/e6CI1nSW0lcYsc08yZv1ojRAZ6GRyAsyLH4KTbe3jHTjYroxAuzlnq0PQjm
-         sEUiU529UqhR7i/KctWbOuvgWcqxig+VBVtTP94Bp7CqD8670/8m6JnZHTFtWvzE5eWK
-         JfqKSggNs7RQGIi+S6n0+3eOMq8d2AQQuwDC5WvrehWAwazbMevRqpDcdCBrqZLjS7Hj
-         w3mA==
-X-Forwarded-Encrypted: i=1; AL+hErH85K84t0BbMlDMB3makoOyYX/wI0UYWfKdseo1LqLqf0Mag5+JEPQ/5PSs75SrMmmcyR5C4cDhaHrNBto=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlCsYE+aPobB88TVA0G4fjAKQeWeUnoSbcx2xxYofIFIoSZCx6
-	gIbNp9Qv9Q4HmpubM2g54VV/izoiu+rhwAT/4KS33dcLLRGvjAFz2qWw
-X-Gm-Gg: AZFdTZfbSd7D7FqH1m2JG+/6rIjgeoTn/gNbCCzw6b9fq/AG4RIGXrpbQlXUX5o98Mw
-	ovUedR6Uo8SjHbJTxNBqTg2tP2tTaxyu+E3cNWofKWwTMT2V2U6LDMzIuuxqmon+2FOb6EfSOlO
-	2vjf2DKAU4L16cPM9BhonIsJ+bkf3V/O1MzW/WKjbkGod4tWtlhGsTooUIusQIOaDcqqVQgaDpF
-	Xp7jJLw8J9MZh59J+h3BwOSEmtyumCXl9bixbHempzuCoKOyX5fviO81jkCpF6VQuqZF2xcQL17
-	KD/rBClvtOUyvjh5WddQKcYIg7BXiKglaUHAGdaXhjO0RxU0IWvf4E3To51yRCrTpKJ7c6Zom5u
-	0PYB/GeSY5TNr2DXBJdh6wWajgobvpOhuYDQUGAsu7uHITlwpbbR7Ds2h7eyOiJ6gfMCxMtU6v9
-	F7fRvVcMmhHEjW2R/afnnclGfEMwzsH9FdyZkwvKK2zM5Z3za48VQAfB/7oxCsiF00QINjr/XmI
-	qrucoMB+AF03Wl/Hm4fLUMyHDhtHZ8qLX8KDyw6EGuXIb4wOsdBOblLftPv2P0uY7JvpQ8WN1Ws
-	2RFySeSKqQamUll3pQGxv4PqZpLRRwr6WGMcFFgp4vKLVKg=
-X-Received: by 2002:a17:90b:4e84:b0:3b4:f92:ade7 with SMTP id 98e67ed59e1d1-3b5e06a2655mr2201446a91.52.1796402201835;
-        Fri, 04 Dec 2026 08:36:41 -0800 (PST)
+        bh=PcdVProE6HoNxl6UvblAFi9AKM+hQjTJsk4vMa52zxE=;
+        b=NAyCdeeun839mdT4mnvcHfDG/JBHwz8/7MtEW/GsuyYt8ClMEjPjfZ6VN9ePn7qL/x
+         G5ImYUkhVvVlvkwd56Wp0kf0NmnK2R65wpUkqSbzAZxfnvmdlygYZQq6595CQgI7tyUa
+         CdxMxuRZ8fWsZjVIrlhIUgh+vUEQDGmJu/awXzzUM7ZZUj4g5fOXn4it7zGHoXDV4iyN
+         twMAqSnA6I6j2wZVeCzI0qauVTN/khHfI8blBOklr/Dlz+L4ePZ6OWDp6BLhifcewKmX
+         c1/HK+4bmVddgI3NdleS2GC1MbOZalwL65TougmhRunz3YLoyvL0q13m3CtjsvpphUm5
+         9YNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796402204; x=1797007004;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PcdVProE6HoNxl6UvblAFi9AKM+hQjTJsk4vMa52zxE=;
+        b=wy+KoJJhz3L7ssN6zRT+bmv127F+wD/2/0u0c4NXZN3u7r1L2xTjPD/Paju1KKjmE0
+         pWXJ+WoOnys0HTtoZzgG8CkNAQRntkTOavoJysP02e3fT62ONzxtWvifyefI+zF5Vtua
+         orVzeGiJZhYxbX+NzCEVbjE6733wudm6tv/LoFRZdKqbZs/UnshHN2YD9gwnMm/MLFpO
+         DfFxCHChdnCuY/XzM7hryQ2u2jIspBoDQPIK2f5KYBjfmXyNMK/u+tFVO1DR0jcUruwy
+         t3Pqva7aXfXzA0YJ1kV8H2m9zf20WthvzEMIvX3E0+NWReTdoJ29kMZfqhFo2ed2yE73
+         J4rg==
+X-Forwarded-Encrypted: i=1; AL+hErFDhZ9/OlLetwx/pAB0/ARqq4V4r+WAJOKVfXYee9beRiu0bwPOmP7/YZrLy52VtF1AxxpQE0zD/NOPy9o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfGsPyED5xCSLoySK3lxAf9797GP3FmyHz07Yeob8cCFHVIUg1
+	HFaEmlda1jf8S8B1G3nuVhFCCHfWT4cbHqnsHcC40+JWe+ExTaN1F1eQ
+X-Gm-Gg: AZFdTZcTkCnTFkLJ9iAbY/0cbUrjhFDPjOkn/103RUGJ0dnIx57ZomnaDA439y+S3FB
+	XVfRM1AY3ubMT9UXweu9tmHkz/uKtFAfD6t/xzo5MuWxJp6kh8CCzoaOLIKo+Dj02KyI5tSjLpn
+	MX4lG+GYVrszNmoWeRn15HNORFWE3UB+DaYs4Mcnc0trP3T4H/WWH+gE7SlIut65qBmFRNdspsw
+	h3VG2x5nObs2J1LgvrwYWlbpzjtOMaTji5lmD7XLuCKtS3DkvckoQJCpIUd5z9kg5bfFCUBX0P3
+	rjI1l9qGoAfpMrF/otEphxriliW6jSIFJMb2NgSRx1+4D2NPyOh7o4Rcg7zZAc6gWkN6HhrtcBy
+	BTn4qcufPTaBG2RbzZ9BqmMMx7R3OKA8BmlQkPN5WBWzRvBzc0OLu2bUog7/Uia5Rs9ym977dub
+	vmX9qHHRlWvTzjhILgKO6MLZV78+Y6mojrHW01IG0Z3CsKyOSoiKxgsYhurbnMU5GNnnPpXGKLl
+	4mk3yGgm9MDb+VhdKLvEfv7OtsshmKvTCtqWEuXKyRH/J5u4h5wdJt3Xsw1diANrBaleE679DRB
+	7HSn5SuL8cfU9X1/hcpDf6gFOVN40B3z5tGW7ynVcWasBP0=
+X-Received: by 2002:a17:90b:4ac3:b0:3b3:bd07:6646 with SMTP id 98e67ed59e1d1-3b5e06a46b0mr2462047a91.52.1796402204024;
+        Fri, 04 Dec 2026 08:36:44 -0800 (PST)
 Received: from localhost.localdomain ([165.101.49.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm4682299a91.9.2026.12.04.08.36.39
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm4682299a91.9.2026.12.04.08.36.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:36:41 -0800 (PST)
+        Fri, 04 Dec 2026 08:36:43 -0800 (PST)
 From: EisenWalds <aerovynqueque@gmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
 Cc: linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	EisenWalds <aerovynqueque@gmail.com>
-Subject: [PATCH 1/2] tracing: Clean up find_event_field() assignment-in-if and type truncation
-Date: Fri,  4 Dec 2026 23:36:29 +0700
-Message-ID: <20261204163630.17660-1-aerovynqueque@gmail.com>
+Subject: [PATCH 2/2] tracing: Fix sanitize_field_type() overlapping strcpy() and word boundary check
+Date: Fri,  4 Dec 2026 23:36:30 +0700
+Message-ID: <20261204163630.17660-2-aerovynqueque@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204163630.17660-1-aerovynqueque@gmail.com>
+References: <20261204163630.17660-1-aerovynqueque@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,44 +101,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-find_event_field() assigns str_has_prefix() to an int and uses the
-assignment as an if condition. The int type truncates the size_t
-returned by str_has_prefix(), and checkpatch warns about the
-assignment-in-if pattern.
+sanitize_field_type() removes __attribute__((...)) from a type
+string. It has two issues:
 
-Separate the assignment from the condition and use size_t for len.
-Also drop the redundant initializer of p, which is immediately
-overwritten by the loop.
+1. strcpy(attr, next) is called with overlapping source and
+   destination in the same buffer. Overlapping strcpy() is undefined
+   behavior per the C standard; use memmove() instead.
 
-No functional change.
+2. The word boundary check used isspace(attr[-1]), which skipped
+   attributes that follow punctuation such as "*__attribute__((...))"
+   or "(__attribute__((...))". Check for identifier characters
+   (alnum or '_') instead, so those forms are sanitized correctly.
+
+While here, compare against the buffer start (ret) instead of the
+moving search position (next), so the previous-character check is
+skipped only when attr is at the very beginning of the buffer.
+Also cast to unsigned char before isalnum() to avoid undefined
+behavior on signed char.
 
 Signed-off-by: EisenWalds <aerovynqueque@gmail.com>
 ---
- kernel/trace/trace_events.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ kernel/trace/trace_events.c | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
 diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 394d7cde1..b5cbdd31c 100644
+index b5cbdd31c..d7637eb08 100644
 --- a/kernel/trace/trace_events.c
 +++ b/kernel/trace/trace_events.c
-@@ -263,12 +263,14 @@ static struct trace_event_fields *find_event_field(const char *fmt,
- 						   struct trace_event_call *call)
- {
- 	struct trace_event_fields *field = call->class->fields_array;
--	const char *p = fmt;
--	int len;
-+	const char *p;
-+	size_t len;
+@@ -3605,8 +3605,19 @@ static char *sanitize_field_type(const char *type)
  
--	if (!(len = str_has_prefix(fmt, "REC->")))
-+	len = str_has_prefix(fmt, "REC->");
-+	if (!len)
- 		return NULL;
- 	fmt += len;
-+
- 	for (p = fmt; *p; p++) {
- 		if (!isalnum(*p) && *p != '_')
- 			break;
+ 	next = (char *)type;
+ 	while ((attr = strstr(next, ATTRIBUTE_STR))) {
+-		/* Retry if "__attribute__(" is a part of another word. */
+-		if (attr != next && !isspace(attr[-1])) {
++		/*
++		 * Reject if "__attribute__(" is part of another identifier,
++		 * e.g. "my__attribute__(" or "_foo__attribute__(".
++		 * Checking the previous character is enough: alnum or '_'
++		 * means it is still part of an identifier. Other characters
++		 * (space, '*', '(', etc.) are valid because C allows an
++		 * attribute to follow punctuation, e.g. "*__attribute__((...))".
++		 *
++		 * Cast to unsigned char to avoid UB when char is signed and
++		 * the byte is non-ASCII.
++		 */
++		if (attr != ret &&
++		    (isalnum((unsigned char)attr[-1]) || attr[-1] == '_')) {
+ 			next = attr + ATTRIBUTE_STR_LEN;
+ 			continue;
+ 		}
+@@ -3618,12 +3629,12 @@ static char *sanitize_field_type(const char *type)
+ 			attr = ret + (attr - type);
+ 		}
+ 
+-		/* the ATTRIBUTE_STR already has the first '(' */
++		/* ATTRIBUTE_STR already contains the first '('. */
+ 		depth = 1;
+ 		next = attr + ATTRIBUTE_STR_LEN;
+ 		do {
+ 			tmp = strpbrk(next, "()");
+-			/* There is unbalanced parentheses */
++			/* Unbalanced parentheses. */
+ 			if (WARN_ON_ONCE(!tmp)) {
+ 				kfree(ret);
+ 				return (char *)type;
+@@ -3636,7 +3647,13 @@ static char *sanitize_field_type(const char *type)
+ 			next = tmp + 1;
+ 		} while (depth > 0);
+ 		next = skip_spaces(next);
+-		strcpy(attr, next);
++		/*
++		 * Use memmove(), not strcpy():
++		 * source (next) and destination (attr) are in the same buffer
++		 * and overlap. strcpy() with overlapping objects is undefined
++		 * behavior according to the C standard.
++		 */
++		memmove(attr, next, strlen(next) + 1);
+ 		next = attr;
+ 	}
+ 	return ret;
 -- 
 2.56.1
 
