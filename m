@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342804;
-	b=K2EwUuKAOimK/9lsGUV6FtaDtqol4rGw90nkO4gkOXCq6EA+r8osRKHLSaMCb9MAI+t6
-	 fRGn+QMjhne74MvbInWf7mvvVgr50uLovpq/4AIBMFANgevO3Ih78njwXJSyLaD9TvPY0
-	 xEaX8VmbCVMLLHX2IEp74BE1wfTxcCaEGFYe7+78aaJ7uYQ/e0qwxZFUSEw33aeHpbZdW
-	 wfqgNCJHCxj5kTypUoES0WkdwB27tYV1R80gZNAcOvNRI3MR7tjL3oObxIBSPoRVkr9UB
-	 ryRpYd464mOuJ6tK6RgYzjMDYkMG8jmhv7kKF/bVnTWnQ6scNtv/ZXU9jJu09+HtURw==
+	t=1796342860;
+	b=yMPHbuQFENq+Y3FQrZuGODUJGB8eXvc5lScPR9kQM8ItkaJml2JqduiERDJlEXvKf5oA
+	 HJSs9InNlEv9k2dYou+M3CAhgenAXblk3FMkUgctGyrpWnTFS0E4oAxLJ95OTEq8LO8Ox
+	 10CSVh313B+njlRA9s7knpB3wwKNzjHws1t2jw2WRP+DuPSTIEpMaL8eHpdjMJHU6elrJ
+	 fnhsgoQx9StCPE+0i2EwTWwotyIGR3MRD0JpIgS3SokI2wgiBySlgkpzX4gfr/QM8I8AC
+	 DXxWNFVjQBY/9h5YZiNO8at9QJLiiMPFA9uslIoLhk+XCEor2oUdRX+vxPQEVh+g+Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342804;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gm5PXgDMvRQrRU7s7vzwm5qYfoScSgWiA4bs7ua+/aA=;
-	b=y+FYLzAuMz0g+7/1ALfze5fWEGbK4FXZL95A+DVN8V5txMQOHFIhkrkAlrw5c3AbjRC9
-	 NDKYT3A4lZPEHNRmiD2ZDXVkWB/TYdqX6dJu91tUj/0TsxPZWlzCO5/+Q2/y6qsHP8jA8
-	 lbyyxTR+J1pL1fhZWs848CBeylTUecU2Z/jRuRr2UabDNQKTQi/X0phS6eZQX56kq0Ivq
-	 IHVmM6EfujEUSTWU4QmZgSF2T7VHA+9enReoF8qnaAcULenncNSHNBxfD+JLGQ1jhYEkm
-	 5cCoWWC1ximcl8dpG5VOPAh6HpFr562t2UP2MseZzmSWPNFFrcdFY9aWOqz3Ocxn1+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=28ilEJ6EiwvZfl/Dn7LM1SblTqajCePEcfmpxLV0Ou8=;
+	b=yHkGuQDhubyK/K/QzmuwVfctHwa2vbSCmwLsg1RNMCmd73jc7/X/wpUJdFgqE4mlv6SA
+	 pK1zrPGmFCR7SA7ZpUHk1OWMMFejit/8UWGL6eo8C/K5tPVUvamFMqB7xiWDGbT882w9D
+	 pRaZATPC5jHbz3DjLcVRmRSlMEhMD0yukaZHfTCkGmBKE+SUbioMB/vQwGkkqQ4fwDQL1
+	 /2M2DMthTH9CfUFqI2eESevq5yNi61AEQ3nTzc7Z6VUkAJhBuEO1M3VxMzEuQIUACz0Vl
+	 xveZLZOSTDRyeb+uXQ8vkZhP/q871TgzSnU5Ek3jDsUgj4YlDe7gl4+7p9vATrjFb7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=pqTwhNxZ;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=AMfnWGZR;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05A8606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05A8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA8A606A322;
+	Fri,  4 Dec 2026 00:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA8A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=pqTwhNxZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796342800; x=1796602000;
-	bh=gm5PXgDMvRQrRU7s7vzwm5qYfoScSgWiA4bs7ua+/aA=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=pqTwhNxZMvRUv67pCVmj2qFFwLncinEHhSwo6yJ4MtbqOgopVrZX11/EcGQsw32Pk
-	 /7UbYBKkydJytB8cLxTh7YZsAt/1BaFHvUAisKwlBpAEkznTc2OH0sX/FHMfPh9tO0
-	 YTxFN6tBwWR8p931DNrBlGqbzFxwksBhmwIOQvsF0DJSR3lILVjP+rHIx8EJRIo6dt
-	 OqAsl9sLkoOAPxNBbIyFjMYfvd2LnotGCuRWt29MArNP12T3GoazNNzwu/QkMBPDqp
-	 8wKjqdW9dSErzYYHAVYL6ufNZM97CCbXav5YslkqoEoklnzvai9dRH1WFaTd2xZxAt
-	 i4RAzMb4in+Ag==
-X-Pm-Submission-Id: 4jgWxl6ktKz2ScNb
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: don't update curr_resync_completed when curr_resync is ACTIVE
-Date: Fri,  4 Dec 2026 00:03:39 +0000
-Message-ID: <20261204000339.1209921-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=AMfnWGZR
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jgWyz0tMjzlfvqM;
+	Fri,  4 Dec 2026 00:07:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796342855; x=1798934856; bh=28ilEJ6EiwvZfl/Dn7LM1Sbl
+	TqajCePEcfmpxLV0Ou8=; b=AMfnWGZR7zaSu6MxuJVJ9flfo0UsbPhLeTzsnrwC
+	SsxqkiIJxa9xH8VwGD6EFfjza349VzJYfr1fH25yjzzz7y8mwyvl5djCo4VylMkP
+	DFFJkPhThskr1hbmNf1/3wd3tA5I9kGZtgqrCQ6lbNzz1TtdO8sm2nsVMocZa5qN
+	bxb8HIJyqqgczKekTF+IsTpYS8kBRJ9oOVdYxj3qKrqqVKa5PKsKydVGT32p2DNt
+	P1HTKaOBKPpX++mrAqjRg09/HKozulXt/2V7Ex6gE7oQgQ/XrEF4SWf9Civy2A1N
+	VpNHkimQUMmbbtB/3A3qQ3DhDX6R6/PTbuEpMJVquZ2JJQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id QZUfaOByW50w; Fri,  4 Dec 2026 00:07:35 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jgWyt6twKzlfvqK;
+	Fri,  4 Dec 2026 00:07:34 +0000 (UTC)
+Message-ID: <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
+Date: Thu, 3 Dec 2026 16:07:34 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,53 +70,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: core: Protect host_busy reads against tag set
+ teardown
+To: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, linux-scsi@vger.kernel.org,
+ Ming Lei <tom.leiming@gmail.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ Cheng Wen <wencheng@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>
+References: <20261202120443.15341-1-23159100078@stu.xidian.edu.cn>
+ <b47251c7-dcc1-41c4-81b0-db03f5e2fcc1@acm.org>
+ <20261203024144.22289-1-23159100078@stu.xidian.edu.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261203024144.22289-1-23159100078@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-MD_RESYNC_ACTIVE (3) in curr_resync marks a sync that has started but
-has done nothing yet. If the sync is interrupted before the first
-->sync_request() call, md_do_sync() takes this marker as a position
-and stores it in curr_resync_completed. md_update_sb() then saves 3 as
-recovery_offset of the new member, and the next recovery skips its
-sectors 0-2.
+On 12/2/26 6:41 PM, Shuo Qin wrote:
+>> ... adding a kref_get() call before scsi_remove_host() and a kref_put()
+>> call after shost_busy has been removed?
+> 
+> I scoped the tag-set reference to show_host_busy() so that each read
+> pins the tag set only while it walks the busy requests.
+> 
+> If you mean taking an extra tag-set reference before
+> scsi_remove_host() and dropping it after host_busy is removed,
+> scsi_remove_host() would wait indefinitely with the current ordering.
+> It waits for tagset_freed before unregistering shost_dev, so it
+> cannot reach the point where host_busy is removed while that reference
+> is held.
+> 
+> Did you have in mind removing host_busy and waiting for any active
+> callbacks to finish before dropping the host's tag-set reference?
+> I can rework the patch that way if that's what you had in mind.
+My concern is about the maintenance burden that would be introduced by
+introducing per-sysfs attribute kref_get() and kref_put() calls.
 
-Update curr_resync_completed only when curr_resync is above
-MD_RESYNC_ACTIVE.
+Has something like the untested patch below been considered?
 
-Found with FuzzyRAID, a fault injection tester for RAID.
+Thanks,
 
-Fixes: eac58d08d493 ("md: Use enum for overloaded magic numbers used by mddev->curr_resync")
-Cc: stable@vger.kernel.org # 7.0+
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Bart.
+
+
+Subject: [PATCH] scsi: core: Free the tag set after unregistering shost_dev
+
+scsi_remove_host() drops shost->tagset_refcnt and waits for
+shost->tagset_freed before unregistering shost->shost_dev. While
+shost_dev is still registered, userspace can read the host_busy sysfs
+attribute and invoke show_host_busy() -> scsi_host_busy() ->
+blk_mq_tagset_busy_iter() concurrently with blk_mq_free_tag_set().
+Because blk_mq_free_tag_set() frees set->tags before clearing it (and
+without SRCU deferral for the pointer array), a concurrent host_busy
+read can trigger a use-after-free.
+
+Move the kref_put(&shost->tagset_refcnt, scsi_mq_free_tags) and
+wait_for_completion(&shost->tagset_freed) calls to the end of
+scsi_remove_host(), after transport_unregister_device(),
+device_unregister(&shost->shost_dev), and
+device_del(&shost->shost_gendev). This matches the reverse order of
+scsi_add_host_with_dma() (and its error unwind path), guarantees that
+kernfs has drained all active host sysfs callbacks before the tag set
+is freed, and keeps tag-set teardown inside scsi_remove_host() before
+it returns so .exit_cmd_priv implementations can still access host
+resources.
+
+Fixes: 8fe4ce5836e9 ("scsi: core: Fix a use-after-free")
+Cc: stable@vger.kernel.org
 ---
-7.0+ because cc0dab317acb made the bug reachable by removing the
-MD_RECOVERY_INTR check.
+  drivers/scsi/hosts.c | 19 ++++++++++---------
+  1 file changed, 10 insertions(+), 9 deletions(-)
 
-Arrays that already saved 3 as recovery_offset are not repaired by this
-patch.
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -184,15 +184,6 @@ void scsi_remove_host(struct Scsi_Host *shost)
+  	scsi_proc_host_rm(shost);
+  	scsi_proc_hostdir_rm(shost->hostt);
 
-Tested on md-7.5 with RAID1 on null_blk members, the recovery
-interrupted by writing "frozen" to sync_action or by a member failure:
-stale sectors 0-2 (512 B blocks) or failing reads (4 KiB blocks) on
-stock, everything copied with the fix.
-
- drivers/md/md.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..5c5d867c59ec 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -10060,7 +10060,7 @@ void md_do_sync(struct md_thread *thread)
- 	wait_event(mddev->recovery_wait, !atomic_read(&mddev->recovery_active));
- 
- 	if (!test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
--	    mddev->curr_resync >= MD_RESYNC_ACTIVE) {
-+	    mddev->curr_resync > MD_RESYNC_ACTIVE) {
- 		/* All sync IO completes after recovery_active becomes 0 */
- 		mddev->curr_resync_completed = mddev->curr_resync;
- 		sysfs_notify_dirent_safe(mddev->sysfs_completed);
-
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
--- 
-2.53.0
-
+-	/*
+-	 * New SCSI devices cannot be attached anymore because of the SCSI host
+-	 * state so drop the tag set refcnt. Wait until the tag set refcnt drops
+-	 * to zero because .exit_cmd_priv implementations may need the host
+-	 * pointer.
+-	 */
+-	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
+-	wait_for_completion(&shost->tagset_freed);
+-
+  	spin_lock_irqsave(&shost->host_lock, flags);
+  	if (scsi_host_set_state(shost, SHOST_DEL))
+  		BUG_ON(scsi_host_set_state(shost, SHOST_DEL_RECOVERY));
+@@ -201,6 +192,16 @@ void scsi_remove_host(struct Scsi_Host *shost)
+  	transport_unregister_device(&shost->shost_gendev);
+  	device_unregister(&shost->shost_dev);
+  	device_del(&shost->shost_gendev);
++
++	/*
++	 * New SCSI devices cannot be attached anymore because of the SCSI host
++	 * state and host sysfs attributes (including host_busy) have been
++	 * removed, so drop the tag set refcnt. Wait until the tag set refcnt
++	 * drops to zero because .exit_cmd_priv implementations may need the
++	 * host pointer.
++	 */
++	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
++	wait_for_completion(&shost->tagset_freed);
+  }
+  EXPORT_SYMBOL(scsi_remove_host);
