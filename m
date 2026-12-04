@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796364808;
-	b=rgp2DzAXl/AVua6KYVU1aCqSBsW0ykz2Xj2r1cIu2hXzXlf7gcSCuT0KQj8drxjCZwIk
-	 mYWNabgJ3D8otkqGUpEeymA3CHGD57ASPjmt5IOIzVr07n0/B3py8Je6/9H1VMtYuzteK
-	 PAQwXNGZlOZbpYk8ln8tHi/UahjeAVP72DkPTLH3APT4LjJiIZlm5lnsHxUOBVwTmZea/
-	 XGpbGrA42ag41RZ4ddvhsQVh2g+VGum9Vsq0hB9SZYx/p7AVYpI9dFLi64uH2cklyB99h
-	 S7zYukQOepHhSo1BVphBHPaqaiunkbDKc6aQ43blYLx5W5CMyT93if+1iZaxFOvXp4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=91Cq6P9q1NTY0TzzE0VcuNVd5evVKyb3eWD2fac7Ywc=;
-	b=ZV1cia84HJD9vwSMllSsBXAS4TCSwgugAob+XUPBG8Ae/8yTXWPhit8dznq7lZMFHjK7
-	 2a6piJE+A9mYe/zSEgIXvAurbiVvkdJasdX5Ff9pQneGOh4+nulYH+UPz2PYhP29P0fwe
-	 2JyO/nwnkPJF/A3f4YVsvw25LYI0L6XIbu6Ym0wqMa0trJVczffaAjsYzCfugD4bqHo9W
-	 4cS4lOYJYqRLRoYBn7p2cI1KCxw0KX3O43719Lzkdf1AqVSRRQfdcjBtusNhFLRYonyn7
-	 PWG9noGlxun7Lu36uXwEjiUoErls5X1tKtROHE9GI3aQWIVYiWBEteHZ426RUriFY5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nearthlab.com;
-	spf=pass smtp.mailfrom=nearthlab.com;
-	dkim=pass header.d=nearthlab.com header.i=@nearthlab.com header.a=rsa-sha256 header.s=google header.b=lLKmfnLH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796364893;
+	b=J6wwi6EsjjrW99qLVyfsUwwLZx1zwQGoLet9z6eFAtlmNNZuR1XT6iwmCv12ZvVd5Yhq
+	 lLQ/Zxd/N2WVzXoWKP/T1yMXlZJLWzK2o6if+buBRls504Gs1Iya45PawACgNQOhl7T0k
+	 TnJNTJAz8TJEuHJBEbswmxI0guWsXq2i2VwJEano9lnHde+6Zi/qMNUD7jVbrcwCbHPTr
+	 uUexIo0tClQn7TW2/EUoj2dGOY/180r7FZws2/08Ue+3FunvfNMKLuWMwotMTM9YpFUXT
+	 tieXsFC5Qhj7lCwhJsfjIcWI6EPwdr5QHVhBA3QBfbSFd4634mt7/eZLv5sn4AzINnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364893;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=s0DqOntq+n0Sn2QcaRxPvlQDBwzMtiCfbWD+VLSGsAU=;
+	b=i4ptsoHgaKDxFm10Xwe13+MZyZndNwwcG8jvkxBV/kIpPJKG22sgxT+yopKECyy5T+36
+	 kmDG6eJ3KpWhn1eoktDsO5A7kJ1Hy+eT/7V7floafjbPyr6Y/YJgYjAeIFSvenziouG3t
+	 yHhJmCVw1+H2x9S8ajTHvphF5uSIg6dixW8mbW/EMbSkCZs6mrWnnH80LoMlYG65kmn9U
+	 /LHqmv0P52KRUgUI5ABIInPgdE8vnahFUsz/lUfrbCCxoh/ZshSy7FWqDlXoEqMmxwvDy
+	 jwNV688yBSCRm7hP7v3LiaWJ9nhTntNtznh3na5D9VrWz/JjqYEPn769ECNo0X/QbBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HhVdXQ/n";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF08606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF08606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nearthlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nearthlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0C2606A32C;
+	Fri,  4 Dec 2026 06:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0C2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=nearthlab.com header.i=@nearthlab.com header.a=rsa-sha256 header.s=google header.b=lLKmfnLH
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso253711a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:13:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796364807; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xjg/tUPl7YJqFt301WMmfUe1ZSOJxT2SP7sfkfQlBrWxVfoz2cJIgwR5eadB8PRfM8
-         y/DCO2AcvUknO6Tde3Xeomv7+qo7gLwBoxffTROqWT08WIjZZiTGUiIi0kZx2WIfjps/
-         Vsi0h63K7f7kvEBDCPLhiNxvYEqSesNU73NNd/ew/u/2V7REOVhdweodAlcTAn26sc+Y
-         QN5I4WVTMzRwWdPy3oaZSTFD6Onygup3NE+iK84OHcb8sf493SFTcHPoPdv/4AG0UzYy
-         PW/RKYWJ4jt3khGlX9z9pY7gK5fE58g5OgrTvjTiA0qqr9pEVYVHaAI9zt3KHE9Vp4j8
-         tTlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=91Cq6P9q1NTY0TzzE0VcuNVd5evVKyb3eWD2fac7Ywc=;
-        fh=Z0gJ3FrXrqby8XDCVBzZqSkIgKmYUn4iryXnu9nmg1M=;
-        b=piDS+9hSBmldF5qWmWuEQSb+sFZZS6egvmUX5a5y4aWH2ujqwUGFsMVwdBqlzUnvJA
-         J+AsGFFDmO5fME2OWutaQd05QmGIhkYi2GcE29PRspkwEFpP/1Tfh04HYuFJY76hYB1y
-         YA3dH/MpvVBLtLKkM0j/a8AeVjqO0uh5oEWci6Li7el7gNoYQhovRmUtUqBkPV4eUFFo
-         PeFMWc3RCsdwkk1OAT6pWTEPZ9q434mWRpFbDRMRwjMHGGblK8L2h/8HVoj5WUsGGsZj
-         ktNj4LlAscszW5DoXKqVlNvElwtNffsPAwS1TrvLNGUi+bMC4LZpE2O/VaWbrwlUgcS1
-         X7Jw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HhVdXQ/n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nearthlab.com; s=google; t=1796364807; x=1796969607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=91Cq6P9q1NTY0TzzE0VcuNVd5evVKyb3eWD2fac7Ywc=;
-        b=lLKmfnLHcqwQSO9tLJcdlagFN/3m732xXyxseTEbdnW9Cfto4TbuCbjx1nQkFqJO0h
-         frZ+gR59ocvwX5Im3n94CUTgu2mR7sipObv8EHdVIKgX/As+lrwn0ttytUi/299r1r+v
-         lN+iZVloD2T0eCVzD3Xotv8FENOMdZdwFXHAo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364807; x=1796969607;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=91Cq6P9q1NTY0TzzE0VcuNVd5evVKyb3eWD2fac7Ywc=;
-        b=HPKFiNl+PHHPxRel/lga7OvUQeC+XQydX0vGgpgU6sPoRHi+/AB3weELiJMdndRYSL
-         PxJ6KTuU/Q5HxaUbcmYSyFCFII5WuleTMhLiPX+Ljcb9hMaJWYRn8eyUo1jzM9TD3zU7
-         +YW0r/1A5Fvzkak56uCcBxabL84gNIIVsa9iBjFDCRR6IiDBc0FQaE+T7I6ioEoC4Sx6
-         7SMXbmxSymQXvA7v4wFpzC7hSidcYL8Av6sN4PngkBS9WWi6Lav02Cabl+BFqcqGEwiX
-         VHgc4sJwJ1T25dOFv7jYXQeisYNaT4fZSlpB2U1SGdVNItwxef4WBRQMKTHKM/Ed0ijq
-         jyVQ==
-X-Forwarded-Encrypted: i=1; AL+hErEBxbkzdNEhF4HvJ6I/FUXrLpss0JJ1y2juY0/xz9Uz90ONTfXXMyWTO/PeTH9d2lczMaowWXxE6jXvygo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0h1FT4szlZjz0IXGAy1wxHzYgeA7ywJZMfotyXnwvUPoCFLQ1
-	ZkpN5ybHRVBVdKbkIO3debXBKUc+pi/OxpNJEVc72cuMbQ6ajwBvFqRskuw3yfDEBpMrVRv6E4L
-	sxMXt0xnWQU+2GVOyzAB5Dw+IhnKq0VmU9jV1m/X0fQ==
-X-Gm-Gg: AZFdTZdlRKrDH+x5I0Z3PP+9zIULIghY4PEAGYDSAXXMinP/wlvhW12ci7FuTjw9hIm
-	K7NZEZpq4FCtdwzmzcE2fFuw8g+AlI8h1E8mUya1hD8HJgFcPYuNPYQS1bDu/48EDP0Y0J7OBBo
-	sVZskVORmtIiEz2BWhBr1ar4TcYPXWypdiUE9Zey0lb9V9wcfZsRQQjKu42eEon02OhhZ2MhPmk
-	O+Y4yMV6lB09tCVVDjghBrDtrRN4cBAi95R6ocf3IkUTnD4+uAmGznI71p7wVSxEQUVwP5/qBuk
-	YYQ+WduOD+lFOHArXusP+PkhnXoVmiSq/5awA4knX/TOFeNtmupHXNmUV6acjr8/Ih1TQn/wLLZ
-	mjxBDFhYVQ5AW1jmNejS+L84M81mg2ljeyvnftQ==
-X-Received: by 2002:a05:6a20:a11b:b0:3f9:a6b6:e184 with SMTP id
- adf61e73a8af0-41562c1be01mr1088320637.74.1796364806836; Thu, 03 Dec 2026
- 22:13:26 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796364892; x=1827900892;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=s0DqOntq+n0Sn2QcaRxPvlQDBwzMtiCfbWD+VLSGsAU=;
+  b=HhVdXQ/nktRBfNmPlZHRzFtSjFJgan1DB9fU5te4U0HwXEjDp4bD95X1
+   CFMRmLu84+rbHsN9vQpvBNN3xT+W17hPd6AlnAX0GLzEUhgUbJ/9JAp6b
+   bXT1qovLX+6k9Si4kFzn4yzAWQFkBepraBUPqqP4+e6q1dj1rObT6Ek+J
+   1AHjfLycnHQ8ZzGzsph1JxxT3XOmk6YH12yfPWwgKR4n8e7mdTGve8v4U
+   +fg5AM3D3Z/PxFCt8N586lB6wnOrftKBYRvuF18wui6wDAnkHY9mlXdLG
+   Vjb4QRmwpLThYIBCCYChDf8zKVVmuUGl193TPDG+uKapsmq/qpGZ5FcIv
+   A==;
+X-CSE-ConnectionGUID: yVziuXyITwObUiBc1vinsA==
+X-CSE-MsgGUID: YOnjKUwsT3qw0gzBlZrj1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5318680"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5318680"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:14:37 -0800
+X-CSE-ConnectionGUID: d8dI6a/IThqkiJgVYUlR0A==
+X-CSE-MsgGUID: Bke2pgccTOa8CkpNR0LwDg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5490509"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:14:33 -0800
+Message-ID: <9fbbfe18-485d-418d-87c4-57f6d4b2d582@linux.intel.com>
+Date: Fri, 4 Dec 2026 14:14:30 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,717 +72,579 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
- <20261013160612.GA1522005@bhelgaas> <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
- <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13> <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
- <87qzg2r6vg.ffs@fw13> <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
- <87jylrnu2x.ffs@fw13>
-In-Reply-To: <87jylrnu2x.ffs@fw13>
-From: =?UTF-8?B?SGFuIC8g7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
-Date: Fri, 4 Dec 2026 15:13:15 +0900
-X-Gm-Features: Aa3M54qzMZ6QC2zDFVR9Mnf4ZyiMX3sjVe8z00Y9KNj6Ke7hZYkLXnXnKjGmpto
-Message-ID: <CAFg7d9bkJgnn5xZNmJqCaW-VRv1vRe8HHqEYoMW1UXOsV2zbiA@mail.gmail.com>
-Subject: Re: [PATCH] PCI: brcmstb: Reserve only the MSI vectors that are
- handed out
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Bjorn Helgaas <helgaas@kernel.org>, florian.fainelli@broadcom.com, 
-	lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org, 
-	bhelgaas@google.com, bcm-kernel-feedback-list@broadcom.com, robh@kernel.org, 
-	linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Inochi Amaoto <inochiama@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 06/18] iommu: Implement device and IOMMU HW
+ preservation
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+Cc: Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-7-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-7-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03 2026 at 00:25, Thomas Gleixner wrote:
-> Updated patch with your fix for msi_alloc_desc() folded in is below.
+On 11/23/26 12:49, Samiullah Khawaja wrote:
+> Add IOMMU ops to preserve/unpreserve the device state handled by the
+> IOMMU driver. This is IOMMU specific state of the device that needs to
+> be preserved for liveupdate. These ops can be implemented by the IOMMU
+> drivers that support preservation of devices that have their IOMMU
+> domains preserved. During device preservation the state of the
+> associated IOMMU is also preserved as dependency.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
 
-Hi Thomas,
+[...]
 
-Tested on BCM2712 with rpi-6.12.y (6.12.93) and KASAN, each patch
-backported. A test module requests 3 MSI vectors; 5 loads with
-PCI_IRQ_AFFINITY and 5 without, on each MSI parent:
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index 8da858154949..f8837ab1b526 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -18,6 +18,7 @@
+>   #include <linux/errno.h>
+>   #include <linux/host1x_context_bus.h>
+>   #include <linux/iommu.h>
+> +#include <linux/iommu-liveupdate.h>
+>   #include <linux/iommufd.h>
+>   #include <linux/idr.h>
+>   #include <linux/err.h>
+> @@ -71,6 +72,10 @@ struct iommu_group {
+>   	 */
+>   	unsigned int recovery_cnt;
+>   	void *owner;
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	/* Group is reserved for a device with live update state */
+> +	bool liveupdate_reserved;
+> +#endif
+>   };
+>   
+>   struct group_device {
+> @@ -624,6 +629,19 @@ static struct iommu_domain *pasid_array_entry_to_domain(void *entry)
+>   
+>   DEFINE_MUTEX(iommu_probe_device_lock);
+>   
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +static bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+> +{
+> +	lockdep_assert_held(&group->mutex);
+> +	return group->liveupdate_reserved;
+> +}
+> +#else
+> +static inline bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+> +{
+> +	return false;
+> +}
+> +#endif
+> +
+>   static int __iommu_probe_device(struct device *dev, struct list_head *group_list)
+>   {
+>   	struct iommu_group *group;
+> @@ -661,6 +679,11 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+>   		goto err_put_group;
+>   	}
+>   
+> +	if (iommu_group_liveupdate_reserved(group)) {
+> +		ret = -EBUSY;
+> +		goto err_free_gdev;
+> +	}
+> +
+>   	/*
+>   	 * The gdev must be in the list before calling
+>   	 * iommu_setup_default_domain()
+> @@ -697,6 +720,7 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+>   
+>   err_remove_gdev:
+>   	list_del(&gdev->list);
+> +err_free_gdev:
+>   	__iommu_group_free_device(group, gdev);
+>   err_put_group:
+>   	iommu_deinit_device(dev);
+> @@ -3545,6 +3569,40 @@ bool iommu_group_dma_owner_claimed(struct iommu_group *group)
+>   }
+>   EXPORT_SYMBOL_GPL(iommu_group_dma_owner_claimed);
+>   
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +/**
+> + * iommu_group_reserve_liveupdate() - Reserve a group for live update
+> + * @group: The group.
+> + *
+> + * No other device can be added to a reserved group.
+> + *
+> + * Return: 0 on success, -EBUSY if the group is already reserved, or
+> + * -EOPNOTSUPP if the group doesn't have exactly one device.
+> + */
+> +int iommu_group_reserve_liveupdate(struct iommu_group *group)
+> +{
+> +	guard(mutex)(&group->mutex);
+> +	if (group->liveupdate_reserved)
+> +		return -EBUSY;
+> +
+> +	if (!list_is_singular(&group->devices))
+> +		return -EOPNOTSUPP;
+> +
+> +	group->liveupdate_reserved = true;
+> +	return 0;
+> +}
 
-                                          KASAN     successful loads
-  patch    MSI parent         report        with affinity   without affinit=
-y
-  Nov 8   brcmstb              yes             3 of 5             5 of 5
-  Nov 8   BCM2712 MIP    yes            1 of 5             5 of 5
-  Dec 3   brcmstb              no               5 of 5             5 of 5
-  Dec 3   BCM2712 MIP    no              5 of 5             5 of 5
+The preservation only blocks new devices from joining the group. What
+happens if the preserved device is released, for example by a surprise
+hot-unplug? It appears that the device is gone but its device_ser entry
+stays live, the iommu_ser refcount is leaked.
 
-  KASAN report: slab-out-of-bounds in __irq_alloc_descs()
-  Failed loads: pci_alloc_irq_vectors() returned -ENOSPC
+Is this guaranteed not to happen because vfio keeps the device open? If
+so, perhaps add a WARN_ON() in the release path when the device
+still has preserved state?
 
-Not tested: bulk free on the brcmstb path. brcmstb on this tree still
-uses pci_msi_create_irq_domain(), so the new branch in
-irq_domain_free_irqs_hierarchy() is not reached.
+> +
+> +/**
+> + * iommu_group_unreserve_liveupdate() - Drop the live update reservation
+> + * @group: The group.
+> + */
+> +void iommu_group_unreserve_liveupdate(struct iommu_group *group)
+> +{
+> +	guard(mutex)(&group->mutex);
+> +	group->liveupdate_reserved = false;
+> +}
+> +#endif
+> +
+>   static void iommu_remove_dev_pasid(struct device *dev, ioasid_t pasid,
+>   				   struct iommu_domain *domain)
+>   {
+> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+> index a98f16d11727..06234f9c604b 100644
+> --- a/drivers/iommu/liveupdate.c
+> +++ b/drivers/iommu/liveupdate.c
+> @@ -43,6 +43,9 @@
+>   #include <linux/kexec_handover.h>
+>   #include <linux/kho_block.h>
+>   #include <linux/liveupdate.h>
+> +#include <linux/pci.h>
+> +
+> +#include "iommu-priv.h"
+>   
+>   /**
+>    * struct iommu_ser_set - Set of serialized objects of one type
+> @@ -358,3 +361,185 @@ void iommu_unpreserve_domain(struct iommu_domain *domain)
+>   	liveupdate_flb_put_outgoing(&iommu_flb);
+>   }
+>   EXPORT_SYMBOL_GPL(iommu_unpreserve_domain);
+> +
+> +static int iommu_preserve_locked(struct iommu_device *iommu,
+> +				 struct iommu_flb_obj *flb_obj)
+> +{
+> +	struct iommu_hw_ser *iommu_hw_ser;
+> +	int ret;
+> +
+> +	if (!iommu->ops->preserve || !iommu->ops->unpreserve)
+> +		return -EOPNOTSUPP;
 
-Tested-by: Sangwoo Han <sangwoo.han@nearthlab.com>
+
+nit: The only caller has already checked these ops. The same for
+WARN_ON_ONCE() in iommu_unpreserve_locked(). Both can be dropped.
+
+> +
+> +	lockdep_assert_held(&flb_obj->lock);
+> +	if (iommu->iommu_ser) {
+> +		iommu->iommu_ser->hdr.ref_count++;
+> +		return 0;
+> +	}
+> +
+> +	iommu_hw_ser = iommu_ser_set_alloc(&flb_obj->iommu_set);
+> +	if (IS_ERR(iommu_hw_ser))
+> +		return PTR_ERR(iommu_hw_ser);
+> +
+> +	ret = iommu->ops->preserve(iommu, iommu_hw_ser);
+> +	if (ret) {
+> +		iommu_hw_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +		return ret;
+> +	}
+> +
+> +	iommu->iommu_ser = iommu_hw_ser;
+> +	return ret;
+> +}
+> +
+> +static void iommu_unpreserve_locked(struct iommu_device *iommu,
+> +				    struct iommu_flb_obj *flb_obj)
+> +{
+> +	struct iommu_hw_ser *iommu_hw_ser = iommu->iommu_ser;
+> +
+> +	lockdep_assert_held(&flb_obj->lock);
+> +	if (WARN_ON(!iommu_hw_ser))
+> +		return;
+> +
+> +	if (WARN_ON_ONCE(!iommu->ops->preserve ||
+> +			 !iommu->ops->unpreserve))
+> +		return;
+> +
+> +	iommu_hw_ser->hdr.ref_count--;
+> +	if (iommu_hw_ser->hdr.ref_count)
+> +		return;
+> +
+> +	iommu->iommu_ser = NULL;
+> +	iommu->ops->unpreserve(iommu, iommu_hw_ser);
+> +	iommu_hw_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +}
+> +
+> +/**
+> + * iommu_preserve_device() - Preserve device state across live update
+> + * @domain: Associated IOMMU domain
+> + * @dev: Device to preserve
+> + * @dma_owner_token: Token to identify DMA owner of this device
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int iommu_preserve_device(struct iommu_domain *domain,
+> +			  struct device *dev, u64 dma_owner_token)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct dev_iommu *iommu;
+> +	struct pci_dev *pdev;
+> +	int ret;
+> +
+> +	if (!dev_is_pci(dev))
+> +		return -EOPNOTSUPP;
+> +
+> +	if (!iommu_group_dma_owner_claimed(dev->iommu_group))
+> +		return -EINVAL;
+> +
+> +	if (iommu_get_domain_for_dev(dev) != domain)
+> +		return -EINVAL;
+
+It's better to check dma ownership and domain with group->mutex locked.
+Perhaps move them to iommu_group_reserve_liveupdate()?
+
+> +
+> +	pdev = to_pci_dev(dev);
+> +	iommu = dev->iommu;
+> +	if (!iommu->iommu_dev->ops->preserve_device ||
+> +	    !iommu->iommu_dev->ops->unpreserve_device ||
+> +	    !iommu->iommu_dev->ops->preserve ||
+> +	    !iommu->iommu_dev->ops->unpreserve)
+> +		return -EOPNOTSUPP;
+
+nit: how aobut
+
+	const struct iommu_ops *ops = dev_iommu_ops(dev);
+	if (!ops->preserve_device || !ops->unpreserve_device ||
+	    !ops->preserve || !ops->unpreserve)
+		return -EOPNOTSUPP;
+
+?
+
+> +
+> +	ret = iommu_group_reserve_liveupdate(dev->iommu_group);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = liveupdate_flb_get_outgoing(&iommu_flb, (void **)&flb_obj);
+> +	if (ret)
+> +		goto out_unreserve;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	if (!domain->domain_ser) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +
+> +	device_ser = iommu_ser_set_alloc(&flb_obj->device_set);
+> +	if (IS_ERR(device_ser)) {
+> +		ret = PTR_ERR(device_ser);
+> +		goto out_unlock;
+> +	}
+> +
+> +	ret = iommu_preserve_locked(iommu->iommu_dev, flb_obj);
+> +	if (ret) {
+> +		device_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +		goto out_unlock;
+> +	}
+> +
+> +	device_ser->attachment.domain_phys = virt_to_phys(domain->domain_ser);
+> +	device_ser->iommu_phys = virt_to_phys(iommu->iommu_dev->iommu_ser);
+> +	device_ser->devid = pci_dev_id(pdev);
+> +	device_ser->pci_domain_nr = pci_domain_nr(pdev->bus);
+> +	device_ser->dma_owner_token = dma_owner_token;
+> +
+> +	ret = iommu->iommu_dev->ops->preserve_device(dev, device_ser);
+> +	if (ret) {
+> +		device_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +		iommu_unpreserve_locked(iommu->iommu_dev, flb_obj);
+> +		goto out_unlock;
+> +	}
+> +
+> +	WRITE_ONCE(dev->iommu->device_ser, device_ser);
+> +
+> +out_unlock:
+> +	mutex_unlock(&flb_obj->lock);
+> +	liveupdate_flb_put_outgoing(&iommu_flb);
+> +out_unreserve:
+> +	if (ret)
+> +		iommu_group_unreserve_liveupdate(dev->iommu_group);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_preserve_device);
+> +
+> +/**
+> + * iommu_unpreserve_device() - Unpreserve device state
+> + * @dev: Device to unpreserve
+> + */
+> +void iommu_unpreserve_device(struct device *dev)
+> +{
+> +	struct iommu_device_ser *iommu_device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct dev_iommu *iommu;
+> +	int ret;
+> +
+> +	if (!dev_is_pci(dev))
+> +		return;
+> +
+> +	if (!iommu_group_dma_owner_claimed(dev->iommu_group))
+> +		return;
+
+Nit: iommu_unpreserve_device() is supposed to be called in
+preserve_device failure path or after a successful perserve_device().
+
+How could above checks be true? If these ever trigger, the preserved
+state leaks silently and the group stays reserved forever.Perhaps drop
+these checks, or at least make it a WARN_ON()?
+
+> +
+> +	iommu = dev->iommu;
+> +	if (WARN_ON(!iommu->iommu_dev->ops->unpreserve_device ||
+> +		    !iommu->iommu_dev->ops->unpreserve))
+> +		return;
+> +
+> +	ret = liveupdate_flb_get_outgoing(&iommu_flb, (void **)&flb_obj);
+> +	if (WARN_ON(ret))
+> +		return;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	iommu_device_ser = dev_iommu_preserved_state(dev);
+> +	if (WARN_ON(!iommu_device_ser)) {
+> +		ret = -ENOENT;
+> +		goto out_unlock;
+> +	}
+> +
+> +	iommu_device_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +	iommu->iommu_dev->ops->unpreserve_device(dev, iommu_device_ser);
+
+Nit: the driver callback gets an entry that is already marked DELETED.
+Call ->unpreserve_device() first and then set the flag, the same order
+as in iommu_unpreserve_locked().
+
+> +	WRITE_ONCE(dev->iommu->device_ser, NULL);
+> +
+> +	iommu_unpreserve_locked(iommu->iommu_dev, flb_obj);
+> +out_unlock:
+> +	mutex_unlock(&flb_obj->lock);
+> +	liveupdate_flb_put_outgoing(&iommu_flb);
+> +	if (!ret)
+> +		iommu_group_unreserve_liveupdate(dev->iommu_group);
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_unpreserve_device);
+> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+> index caa9778eee2d..2d49885b9fcd 100644
+> --- a/include/linux/iommu-liveupdate.h
+> +++ b/include/linux/iommu-liveupdate.h
+> @@ -8,6 +8,7 @@
+>   #ifndef _LINUX_IOMMU_LIVEUPDATE_H
+>   #define _LINUX_IOMMU_LIVEUPDATE_H
+>   
+> +#include <linux/device.h>
+>   #include <linux/iommu.h>
+>   #include <linux/liveupdate.h>
+>   #include <linux/kho/abi/iommu.h>
+> @@ -15,8 +16,58 @@
+>   #ifdef CONFIG_IOMMU_LIVEUPDATE
+>   int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
+>   void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
+> +
+> +/**
+> + * dev_iommu_has_preserved_state() - Check if a device has live update state
+> + * @dev: Target device
+> + *
+> + * Unlike dev_iommu_preserved_state() and dev_iommu_restored_state(), this does
+> + * not dereference the serialized state, so it is safe to call without holding
+> + * a reference on the live update FLB.
+> + *
+> + * Return: true if @dev has preserved (outgoing) or restored (incoming) state.
+> + */
+> +static inline bool dev_iommu_has_preserved_state(struct device *dev)
+> +{
+> +	return dev->iommu && READ_ONCE(dev->iommu->device_ser);
+> +}
+
+Is this used anywhere? I couldn't find a caller in the tree. Clean it
+up?
+
+> +
+> +/**
+> + * dev_iommu_preserved_state() - Get preserved state of a device
+> + * @dev: Target device
+> + *
+> + * Return: Pointer to preserved device state, or NULL if not preserved.
+> + */
+> +static inline void *dev_iommu_preserved_state(struct device *dev)
+> +{
+> +	struct iommu_device_ser *ser;
+> +
+> +	if (!dev->iommu)
+> +		return NULL;
+> +
+> +	ser = READ_ONCE(dev->iommu->device_ser);
+> +	if (ser && !(ser->hdr.flags & IOMMU_SER_FLAG_INCOMING))
+> +		return ser;
+> +
+> +	return NULL;
+> +}
+
+nit: why not returning "struct iommu_device_ser *" instead of "void *"?
+
+> +
+>   int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+>   void iommu_unpreserve_domain(struct iommu_domain *domain);
+> +int iommu_preserve_device(struct iommu_domain *domain,
+> +			  struct device *dev, u64 dma_owner_token);
+> +void iommu_unpreserve_device(struct device *dev);
+> +
+> +/**
+> + * iommu_preserved_state() - Get preserved state of an IOMMU instance
+> + * @iommu: IOMMU hardware instance
+> + *
+> + * Return: Pointer to preserved state, or NULL if not preserved.
+> + */
+> +static inline void *iommu_preserved_state(struct iommu_device *iommu)
+> +{
+> +	return iommu->iommu_ser;
+> +}
+
+READ_ONCE()/WRITE_ONCE() used for dev->iommu->device_ser, but not here.
+Please handle it consistently.
+
+>   #else
+>   static inline int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler)
+>   {
+> @@ -27,6 +78,16 @@ static inline void iommu_liveupdate_unregister_flb(struct liveupdate_file_handle
+>   {
+>   }
+>   
+> +static inline bool dev_iommu_has_preserved_state(struct device *dev)
+> +{
+> +	return false;
+> +}
+> +
+> +static inline void *dev_iommu_preserved_state(struct device *dev)
+> +{
+> +	return NULL;
+> +}
+> +
+>   static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
+>   {
+>   	return -EOPNOTSUPP;
+> @@ -35,5 +96,20 @@ static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iomm
+>   static inline void iommu_unpreserve_domain(struct iommu_domain *domain)
+>   {
+>   }
+> +
+> +static inline int iommu_preserve_device(struct iommu_domain *domain,
+> +					struct device *dev, u64 dma_owner_token)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void iommu_unpreserve_device(struct device *dev)
+> +{
+> +}
+> +
+> +static inline void *iommu_preserved_state(struct iommu_device *iommu)
+> +{
+> +	return NULL;
+> +}
+>   #endif
+>   #endif /* _LINUX_IOMMU_LIVEUPDATE_H */
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index 77f78c88c627..c44f7d1c8498 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -684,6 +684,10 @@ __iommu_copy_struct_to_user(const struct iommu_user_data *dst_data,
+>    *               resources shared/passed to user space IOMMU instance. Associate
+>    *               it with a nesting @parent_domain. It is required for driver to
+>    *               set @viommu->ops pointing to its own viommu_ops
+> + * @preserve_device: Preserve state of a device for liveupdate.
+> + * @unpreserve_device: Unpreserve state that was preserved earlier.
+> + * @preserve: Preserve state of iommu translation hardware for liveupdate.
+> + * @unpreserve: Unpreserve state of iommu that was preserved earlier.
+>    * @owner: Driver module providing these ops
+>    * @identity_domain: An always available, always attachable identity
+>    *                   translation.
+> @@ -740,6 +744,13 @@ struct iommu_ops {
+>   			   struct iommu_domain *parent_domain,
+>   			   const struct iommu_user_data *user_data);
+>   
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	int (*preserve_device)(struct device *dev, struct iommu_device_ser *device_ser);
+> +	void (*unpreserve_device)(struct device *dev, struct iommu_device_ser *device_ser);
+> +	int (*preserve)(struct iommu_device *iommu, struct iommu_hw_ser *iommu_ser);
+> +	void (*unpreserve)(struct iommu_device *iommu, struct iommu_hw_ser *iommu_ser);
+> +#endif
+
+nit: How about preserve_iommu/unpreserve_iommu, to match
+preserve_device/unpreserve_device?
+
+> +
+>   	const struct iommu_domain_ops *default_domain_ops;
+>   	struct module *owner;
+>   	struct iommu_domain *identity_domain;
+> @@ -829,6 +840,7 @@ struct iommu_domain_ops {
+>    * @singleton_group: Used internally for drivers that have only one group
+>    * @max_pasids: number of supported PASIDs
+>    * @ready: set once iommu_device_register() has completed successfully
+> + * @iommu_ser: preserved iommu state of outgoing kernel for liveupdate.
+>    */
+>   struct iommu_device {
+>   	struct list_head list;
+> @@ -838,6 +850,10 @@ struct iommu_device {
+>   	struct iommu_group *singleton_group;
+>   	u32 max_pasids;
+>   	bool ready;
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	struct iommu_hw_ser *iommu_ser;
+> +#endif
+>   };
+>   
+>   /**
+> @@ -877,6 +893,8 @@ struct iommu_fault_param {
+>    * @pci_32bit_workaround: Limit DMA allocations to 32-bit IOVAs
+>    * @require_direct: device requires IOMMU_RESV_DIRECT regions
+>    * @shadow_on_flush: IOTLB flushes are used to sync shadow tables
+> + * @device_ser: preserved (outgoing) or restored (incoming) liveupdate state
+> + *		of this device
+>    *
+>    * TODO: migrate other per device data pointers under iommu_dev_data, e.g.
+>    *	struct iommu_group	*iommu_group;
+> @@ -892,6 +910,9 @@ struct dev_iommu {
+>   	u32				pci_32bit_workaround:1;
+>   	u32				require_direct:1;
+>   	u32				shadow_on_flush:1;
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	struct iommu_device_ser		*device_ser;
+> +#endif
+>   };
+>   
+>   int iommu_device_register(struct iommu_device *iommu,
 
 Thanks,
-Sangwoo
-
-2026=EB=85=84 12=EC=9B=94 3=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 8:25, T=
-homas Gleixner <tglx@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On Tue, Dec 01 2026 at 19:43, Han wrote:
-> > On Mon, Nov 30 2026, Thomas Gleixner wrote:
-> > The KASAN slab-out-of-bounds read still triggers with the Nov 8 patch.
-> > The Nov 8 patch does not touch msi_alloc_desc(). That function still
-> > copies only nvec entries into desc->affinity (mainline
-> > kernel/irq/msi.c:87):
->
-> Indeed.
->
-> > With the Nov 8 patch applied, __msi_domain_alloc_irqs() computes
-> > nvec_aligned and passes it to __irq_domain_alloc_irqs() together with
-> > desc->affinity:
-> >
-> >   unsigned int nvec_aligned =3D roundup_pow_of_two(desc->nvec_used);
-> >   virq =3D __irq_domain_alloc_irqs(domain, -1, nvec_aligned,
-> >
-> > The affinity array built by irq_create_affinity_masks() now has
-> > roundup_pow_of_two(nvec) entries, but desc->affinity holds only nvec
-> > entries, and the allocation reads nvec_aligned entries from that copy.
->
-> Bah. Missed that detail.
->
-> > A fix against mainline msi_alloc_desc() (the Nov 8 patch does not touch
-> > this function, so it applies on top):
-> >
-> > This makes desc->affinity hold roundup_pow_of_two(nvec) entries,
-> > matching what irq_create_affinity_masks() allocates for PCI/MSI with
-> > the Nov 8 patch. It reads roundup_pow_of_two(nvec) entries from the
-> > caller's array, so it relies on the caller passing an array of that
-> > size - which the Nov 8 patch does for PCI/MSI.
->
-> That's correct.
->
-> > With the Nov 8 patch, the MSI core asks the parent domain for the
-> > rounded-up count rather than the requested count. GICv2m reserves
-> > exactly the count it is asked for, so a Multi-MSI device whose vector
-> > count is not a power of two occupies more SPIs than before - 8 instead
-> > of 5 for a device that requests 5. I don't know whether this will turn
-> > into a real issue.
->
-> That's intentional because there have been issues with quite some
-> controllers which require the allocation to be power of two and then
-> fall over the free() path freeing them one by one. If the core code
-> enforces power of two then all the related workarounds can go away and
-> new drivers won't need them.
->
-> I agree that this prevents the underlying interrupt chip driver to
-> squeeze some other bits into the unused areas.
->
-> Your example: GICv2m has 987 vectors available for MSI, so you need a
-> boat load of devices to even get near the limit. I seriously doubt that
-> any of these gicv2m equipped systems have a chance to hit that.
->
-> On vector space constraint platforms like x86 that's a non-issue because
-> native unremapped mode does not support multi-MSI and in remapped mode
-> the non-requested interrupts are not using a vector because the
-> allocation only affects the remap table for that device and that has to
-> be sized to the maximum number of MSI vectors the device advertises,
-> which is always power of two. The actual CPU vectors which are mapped
-> into the redirection tables are only allocated for requested interrupts,
-> non-requested interrupts use the catch all spurious vector.
->
-> So yes, in theory this might cause a problem on some obscure platform,
-> but I prefer that risk over the ever growing warts which are required in
-> MSI domain implementations to work around that multi-MSI insanity.
->
-> > The patch also runs the per-interrupt setup loop over the rounded-up
-> > count, so the interrupts the rounding adds - the ones the driver did no=
-t
-> > request - are activated at allocation time alongside the requested ones=
-.
-> > For a device that requests 5 vectors, 8 interrupts are activated instea=
-d
-> > of 5. I don't know whether this can become an issue with any real
-> > hardware combination.
->
-> The interrupts are disabled and not requested. So unless the device
-> raises one of them nothing happens. In fact it's better that way because
-> the device MSI enablement is always power of two independed of the
-> number of vectors in use.
->
-> So if only 3 vectors are required and the device raises the 4th due to
-> malfunction the vector will hit a completely unrelated interrupt. If it
-> hits an unused vector above the requested MSI ones, then this has zero
-> side effects.
->
-> > Another way to pad the affinity array: instead of adding a totvecs
-> > argument to irq_create_affinity_masks() and updating all its callers,
-> > let msi_alloc_desc() handle the padding itself - allocate
-> > roundup_pow_of_two(nvec) entries, copy the nvec entries from the
-> > caller, and fill the remainder with the default affinity.
-> > irq_create_affinity_masks() keeps its current signature, and
-> > drivers/base/platform.c, drivers/pci/msi/api.c, drivers/pci/msi/msi.c,
-> > include/linux/interrupt.h and kernel/irq/affinity.c stay as in
-> > mainline.
->
-> TBH, that's a hack.
->
-> We don't care whether we have to update a few call sites. We do that
-> every day.
->
-> What we care about is the overall design and correctness. As I said
-> above and what the brcmstb driver which started this whole conversation
-> got wrong has been papered over in other places as well.
->
-> Updated patch with your fix for msi_alloc_desc() folded in is below.
->
-> Thanks,
->
->         tglx
-> ---
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -421,7 +421,7 @@ int devm_platform_get_irqs_affinity(stru
->                 ptr->irq[i] =3D irq;
->         }
->
-> -       desc =3D irq_create_affinity_masks(nvec, affd);
-> +       desc =3D irq_create_affinity_masks(nvec, nvec, affd);
->         if (!desc) {
->                 ret =3D -ENOMEM;
->                 goto err_free_devres;
-> --- a/drivers/pci/msi/api.c
-> +++ b/drivers/pci/msi/api.c
-> @@ -286,7 +286,7 @@ int pci_alloc_irq_vectors_affinity(struc
->                          * for the single interrupt case.
->                          */
->                         if (affd)
-> -                               irq_create_affinity_masks(1, affd);
-> +                               irq_create_affinity_masks(1, 1, affd);
->                         pci_intx(dev, 1);
->                         return 1;
->                 }
-> --- a/drivers/pci/msi/msi.c
-> +++ b/drivers/pci/msi/msi.c
-> @@ -414,8 +414,14 @@ static int msi_capability_init(struct pc
->          */
->         pci_msi_set_enable(dev, 0);
->
-> +       /*
-> +        * Make sure a MULTI-MSI allocation is power of two even if the
-> +        * requested number of vectors (@nvec) is not.
-> +        */
-> +       unsigned int nvec_aligned =3D roundup_pow_of_two(nvec);
-> +
->         struct irq_affinity_desc *masks __free(kfree) =3D
-> -               affd ? irq_create_affinity_masks(nvec, affd) : NULL;
-> +               affd ? irq_create_affinity_masks(nvec, nvec_aligned, affd=
-) : NULL;
->
->         guard(msi_descs_lock)(&dev->dev);
->         return __msi_capability_init(dev, nvec, masks);
-> @@ -704,7 +710,7 @@ static int msix_setup_interrupts(struct
->                                  int nvec, struct irq_affinity *affd)
->  {
->         struct irq_affinity_desc *masks __free(kfree) =3D
-> -               affd ? irq_create_affinity_masks(nvec, affd) : NULL;
-> +               affd ? irq_create_affinity_masks(nvec, nvec, affd) : NULL=
-;
->
->         guard(msi_descs_lock)(&dev->dev);
->         return __msix_setup_interrupts(dev, entries, nvec, masks);
-> --- a/include/linux/interrupt.h
-> +++ b/include/linux/interrupt.h
-> @@ -370,7 +370,7 @@ extern int
->  irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *=
-notify);
->
->  struct irq_affinity_desc *
-> -irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd);
-> +irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct=
- irq_affinity *affd);
->
->  unsigned int irq_calc_affinity_vectors(unsigned int minvec, unsigned int=
- maxvec,
->                                        const struct irq_affinity *affd);
-> @@ -425,7 +425,7 @@ irq_set_affinity_notifier(unsigned int i
->  }
->
->  static inline struct irq_affinity_desc *
-> -irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd)
-> +irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct=
- irq_affinity *affd)
->  {
->         return NULL;
->  }
-> --- a/kernel/irq/affinity.c
-> +++ b/kernel/irq/affinity.c
-> @@ -17,13 +17,17 @@ static void default_calc_sets(struct irq
->
->  /**
->   * irq_create_affinity_masks - Create affinity masks for multiqueue spre=
-ading
-> - * @nvecs:     The total number of vectors
-> + * @nvecs:     The number of active vectors for which affinity spreading=
- is required
-> + * @totvecs:   The total number of required descriptors to handle the ov=
-er
-> + *             allocation for PCI/MSI which requires power of two even i=
-f @nvec is
-> + *             not power of two. The extra descriptors are filled with d=
-efault
-> + *             affinity and not relevant for the spreading calcuations.
->   * @affd:      Description of the affinity requirements
->   *
->   * Returns the irq_affinity_desc pointer or NULL if allocation failed.
->   */
->  struct irq_affinity_desc *
-> -irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
-> +irq_create_affinity_masks(unsigned int nvecs, unsigned int totvecs, stru=
-ct irq_affinity *affd)
->  {
->         unsigned int affvecs, curvec, usedvecs, i;
->         struct irq_affinity_desc *masks =3D NULL;
-> @@ -56,7 +60,7 @@ irq_create_affinity_masks(unsigned int n
->         if (!affvecs)
->                 return NULL;
->
-> -       masks =3D kzalloc_objs(*masks, nvecs);
-> +       masks =3D kzalloc_objs(*masks, totvecs);
->         if (!masks)
->                 return NULL;
->
-> @@ -90,7 +94,7 @@ irq_create_affinity_masks(unsigned int n
->                 curvec =3D affd->pre_vectors + affvecs;
->         else
->                 curvec =3D affd->pre_vectors + usedvecs;
-> -       for (; curvec < nvecs; curvec++)
-> +       for (; curvec < totvecs; curvec++)
->                 cpumask_copy(&masks[curvec].mask, irq_default_affinity);
->
->         /* Mark the managed interrupts */
-> --- a/kernel/irq/irqdomain.c
-> +++ b/kernel/irq/irqdomain.c
-> @@ -1611,6 +1611,13 @@ static void irq_domain_free_irqs_hierarc
->         if (!domain->ops->free)
->                 return;
->
-> +       /* MSI domains are capable of bulk free. */
-> +       if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_DEVICE | IRQ_DOMAIN_FLAG=
-_MSI_PARENT)) {
-> +               if (irq_domain_get_irq_data(domain, irq_base))
-> +                       domain->ops->free(domain, irq_base, nr_irqs);
-> +               return;
-> +       }
-> +
->         for (i =3D 0; i < nr_irqs; i++) {
->                 if (irq_domain_get_irq_data(domain, irq_base + i))
->                         domain->ops->free(domain, irq_base + i, 1);
-> --- a/kernel/irq/msi.c
-> +++ b/kernel/irq/msi.c
-> @@ -150,11 +150,13 @@ static int msi_insert_desc(struct device
->  int msi_domain_insert_msi_desc(struct device *dev, unsigned int domid,
->                                struct msi_desc *init_desc)
->  {
-> -       struct msi_desc *desc;
-> -
->         lockdep_assert_held(&dev->msi.data->mutex);
->
-> -       desc =3D msi_alloc_desc(dev, init_desc->nvec_used, init_desc->aff=
-inity);
-> +       /* Make sure a MULTI-MSI allocation is power of two */
-> +       unsigned int nvec_aligned =3D roundup_pow_of_two(init_desc->nvec_=
-used);
-> +
-> +       struct msi_desc *desc =3D msi_alloc_desc(dev, nvec_aligned, init_=
-desc->affinity);
-> +
->         if (!desc)
->                 return -ENOMEM;
->
-> @@ -1333,20 +1335,28 @@ static int __msi_domain_alloc_irqs(struc
->
->                 ops->set_desc(&arg, desc);
->
-> -               virq =3D __irq_domain_alloc_irqs(domain, -1, desc->nvec_u=
-sed,
-> +               /* Make sure a MULTI-MSI allocation is power of two */
-> +               unsigned int nvec_aligned =3D roundup_pow_of_two(desc->nv=
-ec_used);
-> +
-> +               virq =3D __irq_domain_alloc_irqs(domain, -1, nvec_aligned=
-,
->                                                dev_to_node(dev), &arg, fa=
-lse,
->                                                desc->affinity);
->                 if (virq < 0)
->                         return msi_handle_pci_fail(domain, desc, allocate=
-d);
->
-> -               for (i =3D 0; i < desc->nvec_used; i++) {
-> +               for (i =3D 0; i < nvec_aligned; i++) {
->                         irq_set_msi_desc_off(virq, i, desc);
->                         irq_debugfs_copy_devname(virq + i, dev);
->                         ret =3D msi_init_virq(domain, virq + i, vflags);
->                         if (ret)
->                                 return ret;
->                 }
-> +
->                 if (info->flags & MSI_FLAG_DEV_SYSFS) {
-> +                       /*
-> +                        * This only exposes desc->nvec_used and ignores =
-the
-> +                        * overallocated MULTI-MSI ones.
-> +                        */
->                         ret =3D msi_sysfs_populate_desc(dev, desc);
->                         if (ret)
->                                 return ret;
-> @@ -1610,13 +1620,15 @@ static void __msi_domain_free_irqs(struc
->                         continue;
->
->                 /* Make sure all interrupts are deactivated */
-> -               for (i =3D 0; i < desc->nvec_used; i++) {
-> +               unsigned int nvec_aligned =3D roundup_pow_of_two(desc->nv=
-ec_used);
-> +
-> +               for (i =3D 0; i < nvec_aligned; i++) {
->                         irqd =3D irq_domain_get_irq_data(domain, desc->ir=
-q + i);
->                         if (irqd && irqd_is_activated(irqd))
->                                 irq_domain_deactivate_irq(irqd);
->                 }
->
-> -               irq_domain_free_irqs(desc->irq, desc->nvec_used);
-> +               irq_domain_free_irqs(desc->irq, nvec_aligned);
->                 if (info->flags & MSI_FLAG_DEV_SYSFS)
->                         msi_sysfs_remove_desc(dev, desc);
->                 desc->irq =3D 0;
-
-2026=EB=85=84 12=EC=9B=94 3=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 8:25, T=
-homas Gleixner <tglx@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On Tue, Dec 01 2026 at 19:43, Han wrote:
-> > On Mon, Nov 30 2026, Thomas Gleixner wrote:
-> > The KASAN slab-out-of-bounds read still triggers with the Nov 8 patch.
-> > The Nov 8 patch does not touch msi_alloc_desc(). That function still
-> > copies only nvec entries into desc->affinity (mainline
-> > kernel/irq/msi.c:87):
->
-> Indeed.
->
-> > With the Nov 8 patch applied, __msi_domain_alloc_irqs() computes
-> > nvec_aligned and passes it to __irq_domain_alloc_irqs() together with
-> > desc->affinity:
-> >
-> >   unsigned int nvec_aligned =3D roundup_pow_of_two(desc->nvec_used);
-> >   virq =3D __irq_domain_alloc_irqs(domain, -1, nvec_aligned,
-> >
-> > The affinity array built by irq_create_affinity_masks() now has
-> > roundup_pow_of_two(nvec) entries, but desc->affinity holds only nvec
-> > entries, and the allocation reads nvec_aligned entries from that copy.
->
-> Bah. Missed that detail.
->
-> > A fix against mainline msi_alloc_desc() (the Nov 8 patch does not touch
-> > this function, so it applies on top):
-> >
-> > This makes desc->affinity hold roundup_pow_of_two(nvec) entries,
-> > matching what irq_create_affinity_masks() allocates for PCI/MSI with
-> > the Nov 8 patch. It reads roundup_pow_of_two(nvec) entries from the
-> > caller's array, so it relies on the caller passing an array of that
-> > size - which the Nov 8 patch does for PCI/MSI.
->
-> That's correct.
->
-> > With the Nov 8 patch, the MSI core asks the parent domain for the
-> > rounded-up count rather than the requested count. GICv2m reserves
-> > exactly the count it is asked for, so a Multi-MSI device whose vector
-> > count is not a power of two occupies more SPIs than before - 8 instead
-> > of 5 for a device that requests 5. I don't know whether this will turn
-> > into a real issue.
->
-> That's intentional because there have been issues with quite some
-> controllers which require the allocation to be power of two and then
-> fall over the free() path freeing them one by one. If the core code
-> enforces power of two then all the related workarounds can go away and
-> new drivers won't need them.
->
-> I agree that this prevents the underlying interrupt chip driver to
-> squeeze some other bits into the unused areas.
->
-> Your example: GICv2m has 987 vectors available for MSI, so you need a
-> boat load of devices to even get near the limit. I seriously doubt that
-> any of these gicv2m equipped systems have a chance to hit that.
->
-> On vector space constraint platforms like x86 that's a non-issue because
-> native unremapped mode does not support multi-MSI and in remapped mode
-> the non-requested interrupts are not using a vector because the
-> allocation only affects the remap table for that device and that has to
-> be sized to the maximum number of MSI vectors the device advertises,
-> which is always power of two. The actual CPU vectors which are mapped
-> into the redirection tables are only allocated for requested interrupts,
-> non-requested interrupts use the catch all spurious vector.
->
-> So yes, in theory this might cause a problem on some obscure platform,
-> but I prefer that risk over the ever growing warts which are required in
-> MSI domain implementations to work around that multi-MSI insanity.
->
-> > The patch also runs the per-interrupt setup loop over the rounded-up
-> > count, so the interrupts the rounding adds - the ones the driver did no=
-t
-> > request - are activated at allocation time alongside the requested ones=
-.
-> > For a device that requests 5 vectors, 8 interrupts are activated instea=
-d
-> > of 5. I don't know whether this can become an issue with any real
-> > hardware combination.
->
-> The interrupts are disabled and not requested. So unless the device
-> raises one of them nothing happens. In fact it's better that way because
-> the device MSI enablement is always power of two independed of the
-> number of vectors in use.
->
-> So if only 3 vectors are required and the device raises the 4th due to
-> malfunction the vector will hit a completely unrelated interrupt. If it
-> hits an unused vector above the requested MSI ones, then this has zero
-> side effects.
->
-> > Another way to pad the affinity array: instead of adding a totvecs
-> > argument to irq_create_affinity_masks() and updating all its callers,
-> > let msi_alloc_desc() handle the padding itself - allocate
-> > roundup_pow_of_two(nvec) entries, copy the nvec entries from the
-> > caller, and fill the remainder with the default affinity.
-> > irq_create_affinity_masks() keeps its current signature, and
-> > drivers/base/platform.c, drivers/pci/msi/api.c, drivers/pci/msi/msi.c,
-> > include/linux/interrupt.h and kernel/irq/affinity.c stay as in
-> > mainline.
->
-> TBH, that's a hack.
->
-> We don't care whether we have to update a few call sites. We do that
-> every day.
->
-> What we care about is the overall design and correctness. As I said
-> above and what the brcmstb driver which started this whole conversation
-> got wrong has been papered over in other places as well.
->
-> Updated patch with your fix for msi_alloc_desc() folded in is below.
->
-> Thanks,
->
->         tglx
-> ---
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -421,7 +421,7 @@ int devm_platform_get_irqs_affinity(stru
->                 ptr->irq[i] =3D irq;
->         }
->
-> -       desc =3D irq_create_affinity_masks(nvec, affd);
-> +       desc =3D irq_create_affinity_masks(nvec, nvec, affd);
->         if (!desc) {
->                 ret =3D -ENOMEM;
->                 goto err_free_devres;
-> --- a/drivers/pci/msi/api.c
-> +++ b/drivers/pci/msi/api.c
-> @@ -286,7 +286,7 @@ int pci_alloc_irq_vectors_affinity(struc
->                          * for the single interrupt case.
->                          */
->                         if (affd)
-> -                               irq_create_affinity_masks(1, affd);
-> +                               irq_create_affinity_masks(1, 1, affd);
->                         pci_intx(dev, 1);
->                         return 1;
->                 }
-> --- a/drivers/pci/msi/msi.c
-> +++ b/drivers/pci/msi/msi.c
-> @@ -414,8 +414,14 @@ static int msi_capability_init(struct pc
->          */
->         pci_msi_set_enable(dev, 0);
->
-> +       /*
-> +        * Make sure a MULTI-MSI allocation is power of two even if the
-> +        * requested number of vectors (@nvec) is not.
-> +        */
-> +       unsigned int nvec_aligned =3D roundup_pow_of_two(nvec);
-> +
->         struct irq_affinity_desc *masks __free(kfree) =3D
-> -               affd ? irq_create_affinity_masks(nvec, affd) : NULL;
-> +               affd ? irq_create_affinity_masks(nvec, nvec_aligned, affd=
-) : NULL;
->
->         guard(msi_descs_lock)(&dev->dev);
->         return __msi_capability_init(dev, nvec, masks);
-> @@ -704,7 +710,7 @@ static int msix_setup_interrupts(struct
->                                  int nvec, struct irq_affinity *affd)
->  {
->         struct irq_affinity_desc *masks __free(kfree) =3D
-> -               affd ? irq_create_affinity_masks(nvec, affd) : NULL;
-> +               affd ? irq_create_affinity_masks(nvec, nvec, affd) : NULL=
-;
->
->         guard(msi_descs_lock)(&dev->dev);
->         return __msix_setup_interrupts(dev, entries, nvec, masks);
-> --- a/include/linux/interrupt.h
-> +++ b/include/linux/interrupt.h
-> @@ -370,7 +370,7 @@ extern int
->  irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *=
-notify);
->
->  struct irq_affinity_desc *
-> -irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd);
-> +irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct=
- irq_affinity *affd);
->
->  unsigned int irq_calc_affinity_vectors(unsigned int minvec, unsigned int=
- maxvec,
->                                        const struct irq_affinity *affd);
-> @@ -425,7 +425,7 @@ irq_set_affinity_notifier(unsigned int i
->  }
->
->  static inline struct irq_affinity_desc *
-> -irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd)
-> +irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct=
- irq_affinity *affd)
->  {
->         return NULL;
->  }
-> --- a/kernel/irq/affinity.c
-> +++ b/kernel/irq/affinity.c
-> @@ -17,13 +17,17 @@ static void default_calc_sets(struct irq
->
->  /**
->   * irq_create_affinity_masks - Create affinity masks for multiqueue spre=
-ading
-> - * @nvecs:     The total number of vectors
-> + * @nvecs:     The number of active vectors for which affinity spreading=
- is required
-> + * @totvecs:   The total number of required descriptors to handle the ov=
-er
-> + *             allocation for PCI/MSI which requires power of two even i=
-f @nvec is
-> + *             not power of two. The extra descriptors are filled with d=
-efault
-> + *             affinity and not relevant for the spreading calcuations.
->   * @affd:      Description of the affinity requirements
->   *
->   * Returns the irq_affinity_desc pointer or NULL if allocation failed.
->   */
->  struct irq_affinity_desc *
-> -irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
-> +irq_create_affinity_masks(unsigned int nvecs, unsigned int totvecs, stru=
-ct irq_affinity *affd)
->  {
->         unsigned int affvecs, curvec, usedvecs, i;
->         struct irq_affinity_desc *masks =3D NULL;
-> @@ -56,7 +60,7 @@ irq_create_affinity_masks(unsigned int n
->         if (!affvecs)
->                 return NULL;
->
-> -       masks =3D kzalloc_objs(*masks, nvecs);
-> +       masks =3D kzalloc_objs(*masks, totvecs);
->         if (!masks)
->                 return NULL;
->
-> @@ -90,7 +94,7 @@ irq_create_affinity_masks(unsigned int n
->                 curvec =3D affd->pre_vectors + affvecs;
->         else
->                 curvec =3D affd->pre_vectors + usedvecs;
-> -       for (; curvec < nvecs; curvec++)
-> +       for (; curvec < totvecs; curvec++)
->                 cpumask_copy(&masks[curvec].mask, irq_default_affinity);
->
->         /* Mark the managed interrupts */
-> --- a/kernel/irq/irqdomain.c
-> +++ b/kernel/irq/irqdomain.c
-> @@ -1611,6 +1611,13 @@ static void irq_domain_free_irqs_hierarc
->         if (!domain->ops->free)
->                 return;
->
-> +       /* MSI domains are capable of bulk free. */
-> +       if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_DEVICE | IRQ_DOMAIN_FLAG=
-_MSI_PARENT)) {
-> +               if (irq_domain_get_irq_data(domain, irq_base))
-> +                       domain->ops->free(domain, irq_base, nr_irqs);
-> +               return;
-> +       }
-> +
->         for (i =3D 0; i < nr_irqs; i++) {
->                 if (irq_domain_get_irq_data(domain, irq_base + i))
->                         domain->ops->free(domain, irq_base + i, 1);
-> --- a/kernel/irq/msi.c
-> +++ b/kernel/irq/msi.c
-> @@ -150,11 +150,13 @@ static int msi_insert_desc(struct device
->  int msi_domain_insert_msi_desc(struct device *dev, unsigned int domid,
->                                struct msi_desc *init_desc)
->  {
-> -       struct msi_desc *desc;
-> -
->         lockdep_assert_held(&dev->msi.data->mutex);
->
-> -       desc =3D msi_alloc_desc(dev, init_desc->nvec_used, init_desc->aff=
-inity);
-> +       /* Make sure a MULTI-MSI allocation is power of two */
-> +       unsigned int nvec_aligned =3D roundup_pow_of_two(init_desc->nvec_=
-used);
-> +
-> +       struct msi_desc *desc =3D msi_alloc_desc(dev, nvec_aligned, init_=
-desc->affinity);
-> +
->         if (!desc)
->                 return -ENOMEM;
->
-> @@ -1333,20 +1335,28 @@ static int __msi_domain_alloc_irqs(struc
->
->                 ops->set_desc(&arg, desc);
->
-> -               virq =3D __irq_domain_alloc_irqs(domain, -1, desc->nvec_u=
-sed,
-> +               /* Make sure a MULTI-MSI allocation is power of two */
-> +               unsigned int nvec_aligned =3D roundup_pow_of_two(desc->nv=
-ec_used);
-> +
-> +               virq =3D __irq_domain_alloc_irqs(domain, -1, nvec_aligned=
-,
->                                                dev_to_node(dev), &arg, fa=
-lse,
->                                                desc->affinity);
->                 if (virq < 0)
->                         return msi_handle_pci_fail(domain, desc, allocate=
-d);
->
-> -               for (i =3D 0; i < desc->nvec_used; i++) {
-> +               for (i =3D 0; i < nvec_aligned; i++) {
->                         irq_set_msi_desc_off(virq, i, desc);
->                         irq_debugfs_copy_devname(virq + i, dev);
->                         ret =3D msi_init_virq(domain, virq + i, vflags);
->                         if (ret)
->                                 return ret;
->                 }
-> +
->                 if (info->flags & MSI_FLAG_DEV_SYSFS) {
-> +                       /*
-> +                        * This only exposes desc->nvec_used and ignores =
-the
-> +                        * overallocated MULTI-MSI ones.
-> +                        */
->                         ret =3D msi_sysfs_populate_desc(dev, desc);
->                         if (ret)
->                                 return ret;
-> @@ -1610,13 +1620,15 @@ static void __msi_domain_free_irqs(struc
->                         continue;
->
->                 /* Make sure all interrupts are deactivated */
-> -               for (i =3D 0; i < desc->nvec_used; i++) {
-> +               unsigned int nvec_aligned =3D roundup_pow_of_two(desc->nv=
-ec_used);
-> +
-> +               for (i =3D 0; i < nvec_aligned; i++) {
->                         irqd =3D irq_domain_get_irq_data(domain, desc->ir=
-q + i);
->                         if (irqd && irqd_is_activated(irqd))
->                                 irq_domain_deactivate_irq(irqd);
->                 }
->
-> -               irq_domain_free_irqs(desc->irq, desc->nvec_used);
-> +               irq_domain_free_irqs(desc->irq, nvec_aligned);
->                 if (info->flags & MSI_FLAG_DEV_SYSFS)
->                         msi_sysfs_remove_desc(dev, desc);
->                 desc->irq =3D 0;
+baolu
