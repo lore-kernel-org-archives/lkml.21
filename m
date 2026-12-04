@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409671;
-	b=n4PsLnnQwwUtRVynegxpXYimh6JX/Zmq0U+gooBxHc6wwGkf3iNikfB+WJ4yqGKTLv4x
-	 RKlOBHq4u57Ae2PlKzeITQ12RYKWP/BH3gZjgN1kcFNmkOZrZl1Wi1LaoauR/jXJz0EhK
-	 cgjG8YWoSYPJAU5bLFuFJmLeibZQ+00Ee87aTEry+DiaTUV8vk2FsNl8fS7M7XJD/GCEU
-	 u4yFAEAA4UqPonrdjFhLD7zwn0XScicxlj4QArB11/CIC2DTESKCaF+nfY30BJwm+3bli
-	 v358EcGgu8n6a5xKLHXUR2uwMWR99yLv32caOpBfD03b6H9PMUFzohAO9Tg9NMcvJ1A==
+	t=1796409674;
+	b=mDxdgw/Zz5qDoVbm4u7p7hDBO7n0N3t1ZdKKntrzvxB7kkMl5O4JTWpm3gQ5rQcIDKtc
+	 4Ya6yloJgVLNHI1RbCtxU8Jz8iRhWK2vMiOepFp4tC2h8AgVfh1y9H/FJeFpiCXs5LJRq
+	 +V2STLFmZo8DWjfjH+EFVUS3hXxDo0jjp34pCSGAMmWNPa7Y+vKtf2vaG14muguYLM/vy
+	 MAHc8PY1e2PmweZqUBswZa4fZ25/G0wINxgIJ1vJtpzJDV7Cc4ofdI0T+W2EEuNaG5lEQ
+	 Jb7FNSZi1Oz2HS2AJeg+Ks5+mqHopLAgVyXdG0wF8HndVqi0QspGlnlSVZd3mM0BihQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409674;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oRpgu0OAlPd9WKCVhxdNzRja5vdk3DOgt8hyzwypjQs=;
-	b=G/vBCoxjC9Vu0IJKk3hHeSwUZ5QngJgD5mOv5as58lo0N7/X62f2kxNB6maXvFZ5BGl4
-	 QXwY2kmLe1FeFobjLTyd6uhDG75refGEgk+RL3CVLz3F0K0wjE30IQ3IagKtIS91mkvpD
-	 miXY2fXiNLwGnnOWxwKQQSCmysvYriN5lsXIk4HJ3BbAkLAYQka7gybfR+VkfFIiIKZPT
-	 hbSUJSGmk8iM0nk9jgEkiZE+UsVZ8doUocB6bHuwiK5srCkqufH7fa6PJibB/2KZR+TfJ
-	 ivMXtK91+4zJnfk93Gj+exP6KZewsszsr8CKkdGZs6090Ap0gh8KuZBnQsiWYLtHd+Q==
+	bh=AOW2VPmGGdscfP0LMhHIqZbTD8FNIQIR4q0ekjUhuAs=;
+	b=BRz/ktwWqAgdUn2XzrI89NO/+0GlGRHzjPSOk/rBjrRk6R/MeJIb5YwEJ2qv2AwrzKis
+	 wY79D2jDK+tR0KGClxssSImP/99RVjgqbzyATH7nTOiE3zXbmTosUd2PGDkOJBu94Aoys
+	 Lp3px954xwXd+YD/60I86ULPW+eAfbbznb7EEY4Nd5it6kDiXfNje3ZoN5tCNWz0/rQuo
+	 mf0IHAP7TL7BlsATIXYMHsP9kOTheH3GMl9S0nTlfX2i5XBWCxwvi6mZzMJ1Z1f1OY/hO
+	 qxN9akRX/5vCOYdMPN1u5hgdTaGw3F6y0lsC7rQy2H+/oU/MKjEb4VyzUVeOYCaYqDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pElNsIx5;
-	arc=none smtp.remote-ip=95.215.58.215
-Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdr2uuIb;
+	arc=none smtp.remote-ip=95.215.58.217
+Received: from mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18E860A380A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18E860A380A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3C160A3826
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C3C160A3826
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pElNsIx5
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdr2uuIb
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TsoQr9smTVjVgi2DC3FKp5HxfLzQ7wF/XfnEK4OcXWY=;
+DKIM-Signature: a=rsa-sha256; bh=9tccXtbcmhXitMZruX0znSW5iqRxMKp9w4rxnQ7nB0A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409669; v=1; x=1797014469;
- b=pElNsIx5xMkn6iYfwgJLy04ZqN/0ZmuQIAjk8ubvT9EurO9c97qecQpY3CqyAk5cr/2dBPJL
- SZARQ533BKGRVuRe7qgx1pUFYNa3onSMrVXMQUeeGqXXtp7B8zn81ZzMGwZoGe2DDmbfzRZkkdw
- w2DE8NSqDXa/51Q89T7YzZ2s=
+ t=1796409670; v=1; x=1797014470;
+ b=mdr2uuIb8mc7wZbLUcr0ebMIHYKnTAFt8bjpNuyJq5iSy1sdgqexnnW3PPRQwq3BD/EtLoAz
+ csO5kGpffro60RMrUJ6095SjlFwt8i8lZ42Ecz9fnLLW6Zp3xKrOySWXHlkWr0LQCtJybUOHZqk
+ 2eVYd+D07m2UiUIjlJaQE9oY=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3b10adad407ca4f7;
-	Fri, 04 Dec 2026 18:41:08 +0000
-X-Mizu-Trace-ID: 3b10adad407ca4f7
+Received: by smtp.migadu.com with ESMTPS id e49ae95eacd513cb;
+	Fri, 04 Dec 2026 18:41:10 +0000
+X-Mizu-Trace-ID: e49ae95eacd513cb
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -64,9 +64,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 06/12] cgroup/freezer: test the freeze trap bit under siglock
-Date: Fri,  4 Dec 2026 10:40:35 -0800
-Message-ID: <20261204184041.1489976-7-shakeel.butt@linux.dev>
+Subject: [PATCH v3 07/12] selftests/cgroup: test cgroup.procs reads across a failed migration
+Date: Fri,  4 Dec 2026 10:40:36 -0800
+Message-ID: <20261204184041.1489976-8-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
@@ -81,48 +81,203 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a task leaves the frozen state while its cgroup is still freezing,
-for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
-and TIF_SIGPENDING so that the task traps again. It tests
-JOBCTL_TRAP_FREEZE without siglock.
+cgroup.procs keeps its task iterator between reads. A failed migration
+used to make the iterator skip the last process of a css_set.
 
-cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
-siglock. If the task sees only the first store, it can return to user
-space while it is counted as frozen, until the wakeup kick arrives. Take
-siglock before the test. The window is a few instructions wide, and this
-was not reproduced.
+Read one byte of cgroup.procs, so that the iterator waits on the last of
+three processes. Then fail a migration of that process, and check that
+the rest of the read still lists it. cpuset makes the migration fail: a
+partition with one CPU gives that CPU to a child partition, which leaves
+its other child without CPUs. The test is skipped if this can't be set
+up.
 
-Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
+The test fails without "cgroup: don't lose a task in css_task_iter when
+a migration fails".
+
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- kernel/cgroup/freezer.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ tools/testing/selftests/cgroup/test_core.c | 154 +++++++++++++++++++++
+ 1 file changed, 154 insertions(+)
 
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index a85f8897ffa2..b905df5e416b 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -127,10 +127,17 @@ void cgroup_leave_frozen(bool always_leave)
- 		cgroup_update_frozen(cgrp);
- 		WARN_ON_ONCE(!current->frozen);
- 		current->frozen = false;
--	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+	} else {
-+		/*
-+		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
-+		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
-+		 * parent returns to user space right after this.
-+		 */
- 		spin_lock(&current->sighand->siglock);
--		current->jobctl |= JOBCTL_TRAP_FREEZE;
--		set_thread_flag(TIF_SIGPENDING);
-+		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+			current->jobctl |= JOBCTL_TRAP_FREEZE;
-+			set_thread_flag(TIF_SIGPENDING);
+diff --git a/tools/testing/selftests/cgroup/test_core.c b/tools/testing/selftests/cgroup/test_core.c
+index 53592bf309fa..01c268672d6d 100644
+--- a/tools/testing/selftests/cgroup/test_core.c
++++ b/tools/testing/selftests/cgroup/test_core.c
+@@ -9,6 +9,7 @@
+ #include <sys/stat.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
++#include <ctype.h>
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <sched.h>
+@@ -739,6 +740,158 @@ static int test_cgcore_thread_migration(const char *root)
+ 	return ret;
+ }
+ 
++/* Return the highest CPU number in a cpu list like "0-3,8-11", or -1. */
++static int cpulist_last(const char *list)
++{
++	const char *p = list + strlen(list);
++
++	while (p > list && !isdigit(p[-1]))
++		p--;
++	while (p > list && isdigit(p[-1]))
++		p--;
++	return isdigit(*p) ? atoi(p) : -1;
++}
++
++/* Is @pid on a line of its own in @buf? */
++static bool pid_listed(const char *buf, pid_t pid)
++{
++	const char *p = buf;
++	char *end;
++
++	while (*p) {
++		if (strtol(p, &end, 10) == pid && end != p && *end == '\n')
++			return true;
++		p = strchr(p, '\n');
++		if (!p)
++			break;
++		p++;
++	}
++	return false;
++}
++
++/*
++ * A migration that fails must not make a cgroup.procs reader miss a process.
++ *
++ * cgroup.procs keeps its task iterator between reads.  Read one byte, so that
++ * the iterator waits on the last process, then fail a migration of that
++ * process: cpuset refuses tasks for a cgroup without CPUs.  The process never
++ * left the cgroup, so the rest of the read must list it.
++ */
++static int test_cgcore_procs_failed_migration(const char *root)
++{
++	char *parent = NULL, *full = NULL, *empty = NULL, *cg = NULL;
++	char cpus[256], cpu[16], buf[4096];
++	bool cpuset_enabled = false;
++	pid_t pids[3] = { 0 };
++	int ret = KSFT_FAIL;
++	int fd = -1, i, last;
++	ssize_t len, n;
++
++	if (cg_test_v1_named)
++		return KSFT_SKIP;
++
++	parent = cg_name(root, "cg_test_fail");
++	full = cg_name(root, "cg_test_fail/full");
++	empty = cg_name(root, "cg_test_fail/empty");
++	cg = cg_name(root, "cg_test_src");
++	if (!parent || !full || !empty || !cg)
++		goto cleanup;
++
++	/*
++	 * Make "empty" a cgroup without CPUs: "parent" is a partition with one
++	 * CPU, and its child partition "full" takes that CPU.
++	 */
++	ret = KSFT_SKIP;
++	if (cg_read_strstr(root, "cgroup.subtree_control", "cpuset")) {
++		if (cg_write(root, "cgroup.subtree_control", "+cpuset"))
++			goto cleanup;
++		cpuset_enabled = true;
++	}
++	if (cg_read(root, "cpuset.cpus.effective", cpus, sizeof(cpus)))
++		goto cleanup;
++	last = cpulist_last(cpus);
++	if (last <= 0)
++		goto cleanup;
++	snprintf(cpu, sizeof(cpu), "%d", last);
++
++	if (cg_create(parent) || cg_write(parent, "cpuset.cpus", cpu) ||
++	    cg_write(parent, "cpuset.cpus.partition", "root") ||
++	    cg_read_strcmp(parent, "cpuset.cpus.partition", "root\n") ||
++	    cg_write(parent, "cgroup.subtree_control", "+cpuset") ||
++	    cg_create(full) || cg_write(full, "cpuset.cpus", cpu) ||
++	    cg_write(full, "cpuset.cpus.partition", "root") ||
++	    cg_read_strcmp(full, "cpuset.cpus.partition", "root\n") ||
++	    cg_create(empty) ||
++	    cg_read_strcmp(empty, "cpuset.cpus.effective", "\n"))
++		goto cleanup;
++
++	ret = KSFT_FAIL;
++	if (cg_create(cg))
++		goto cleanup;
++
++	/* Move the processes in one by one, so that they are listed in order. */
++	for (i = 0; i < 3; i++) {
++		pids[i] = fork();
++		if (pids[i] < 0)
++			goto cleanup;
++		if (!pids[i]) {
++			while (1)
++				pause();
 +		}
- 		spin_unlock(&current->sighand->siglock);
- 	}
- 	spin_unlock_irq(&css_set_lock);
++		if (cg_enter(cg, pids[i]))
++			goto cleanup;
++	}
++
++	/* Without a failing migration there is nothing to test. */
++	if (cg_enter(empty, pids[2]) != -ENOSPC) {
++		ret = KSFT_SKIP;
++		goto cleanup;
++	}
++
++	fd = cg_open(cg, "cgroup.procs", O_RDONLY);
++	if (fd < 0)
++		goto cleanup;
++	if (read(fd, buf, 1) != 1)
++		goto cleanup;
++	len = 1;
++
++	if (cg_enter(empty, pids[2]) != -ENOSPC)
++		goto cleanup;
++
++	while ((n = read(fd, buf + len, sizeof(buf) - 1 - len)) > 0)
++		len += n;
++	if (n < 0)
++		goto cleanup;
++	buf[len] = '\0';
++
++	for (i = 0; i < 3; i++)
++		if (!pid_listed(buf, pids[i]))
++			goto cleanup;
++
++	ret = KSFT_PASS;
++
++cleanup:
++	if (fd >= 0)
++		close(fd);
++	for (i = 0; i < 3; i++) {
++		if (pids[i] > 0) {
++			kill(pids[i], SIGKILL);
++			waitpid(pids[i], NULL, 0);
++		}
++	}
++	cg_destroy(cg);
++	cg_destroy(empty);
++	cg_destroy(full);
++	cg_destroy(parent);
++	if (cpuset_enabled)
++		cg_write(root, "cgroup.subtree_control", "-cpuset");
++	free(cg);
++	free(empty);
++	free(full);
++	free(parent);
++	return ret;
++}
++
+ /*
+  * cgroup migration permission check should be performed based on the
+  * credentials at the time of open instead of write.
+@@ -941,6 +1094,7 @@ struct corecg_test {
+ 	T(test_cgcore_populated),
+ 	T(test_cgcore_proc_migration),
+ 	T(test_cgcore_thread_migration),
++	T(test_cgcore_procs_failed_migration),
+ 	T(test_cgcore_destroy),
+ 	T(test_cgcore_lesser_euid_open),
+ 	T(test_cgcore_lesser_ns_open),
 -- 
 2.53.1-Meta
 
