@@ -1,72 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344509;
-	b=LVOC7B4A4Tgc2b75lxwUrKx/vhz2EXsc6RGdR+DwNUNEyR+BKaYcMl1lH0WiIDXu2mZZ
-	 2lKahoYrupyOaeB4j+Y2PyP4ZWQ4+al3cWMdFfNEtAkRVQRweu/nCutdm++dkpQHpKGtt
-	 8mK+o4+fomb0a9HFybqM/HSDKDD3ju+SmTYnGSdOeCubp3A9OMQuUTUAi4DL8TtKY+6zY
-	 5e3Kp8QyJ8peS7G73C7HWbFgUDS9N2UzKkS9G0PhoihlCK9ZLQbCOf6w0BmBbQaZDWiv0
-	 /511G1CNqwyuNX7rkkMPiK4/WOtin/YLJZMlgW3pewDxutr6WJYonIO78Drh/b9SUsQ==
+	t=1796344510;
+	b=KgsSugiCPmoFuDme3XUwSjxuQTH3FiIg9uLHX780yeuh1ZutXoud3CmOyQTkYf5Ev4Cg
+	 I7eGgkGGPoB4FpQbeGNAD+Z8BkQvSq+84+Z+M8Sthz7BYquYbDtg1mLAN+TYCDt1QtT/x
+	 x+Y0wnIndD+YfNx6TS/QxhAp3gnkyTnazHBis+UrCxpfJlJeu4NSBRjmy4Sf+vnUk/Q/Q
+	 eeBJ+5WwHJQt2TQfzM+edLK+yHA5HHAUd9tLguAeQrNO+gPK+dfsUg3FMYwMSUmHwHuix
+	 5RPPU4DL9vYyrgXa/cVgl6iAFcbc73jU2OZm/lnC9DnJmzpAjJXhhY24jTuGnXlDIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
-	b=EjAFV9ObzfBMsAvLU2GXEZqDRjiM5AmkwK6rjAqBohH5SZEQaOmhE5+Bpxmg8p0Sp5fo
-	 meXktlt1A2L+ii/fqRHR3VrFYK87yCeEpMO/sZO/hnDHKUmue9f9rSmP59oR6i8ipTsLr
-	 r3s6C6/K8lWajvSndZoUTd5yDV1lLbb2TrI3FvJkBaCJkq8pKlWnhGvSJtxMEhYHZjtZG
-	 7tGT/faLwcvjLb6VRTKIKEsDEFk+kCk8RVYV7LAy6BF1eHmU8CaT6cmiK3US5+5/NM9tx
-	 sRQAgFzAVFvhc740T8b7y5ev7thPvlliox/jy3SXSu9qYp4wEtfeerPG+n9NG5Kk6NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344510;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ukopjMGnRW/XFaTlf1VmUQ9PPLTyUUd7yf/WTLwL+gk=;
+	b=xa9biE3/7Uo+vwHcperosBriUk6uMU+xGt8avzJpyZA0HX5Sd+HvH6ZPNLDRPsA3K37i
+	 ASZb4+rYxLehI72sYzj/UEO+iMXV38m4DY3qYLnFPn5QjuxYArDQFWFze9odXfZoYzOnr
+	 0U+RhLLAaMUp3iQYTyenbYUwN6zxRZaHobExtv01Zx9gU79mhNP/L5ryv0CUGV0VthhXj
+	 B5m+aTdBWU3EMXS9jCqlMNWQ6c1HtKJMMUTYODuZU/DIEhVk82oURuUiQoaNdTRgUYIfV
+	 US+DoQPjq/v98mdgfgdkMHakZIJnaSjGcr5E+Biso3MbrwIrwptTwUW2dvUU0YZmaQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VCwl0hu1;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tnLJf0aw;
+	arc=none smtp.remote-ip=203.205.221.231
+Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391BA606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391BA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15B3606A334;
+	Fri,  4 Dec 2026 00:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15B3606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VCwl0hu1
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so609335eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:35:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796344508; x=1796949308; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
-        b=VCwl0hu1LtP4p69X4JUl4PfUSv4u71V2uc8Nxa+ZHKz+5pt7+2Ci3MMV3NaWkJhmTC
-         AMnn2XQiqwerBuX7TvwvwCCSc0oXD6NCXk046pTwZJE0HnOBrZmwjn2X6oN+LH6F7byt
-         eICMtF6qFjX3F5I2XdsWUjROhLIGTd7ynkvaFvyLB1dxntdgc3A1+KKYr+DxYgOYudw4
-         wkU4q5pYAQZxF+wF7J/Vpc9VaKREsZNvKAILcVvS+HZGJAx0+Z1ByqJ4zYzv3+QN9VTV
-         TCyijWTrRfwjMD5V5dk0S79icoUp/nMiU8BSzPtlbesHZhZhANHEydXSSSHlnauF8A+8
-         eTAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344508; x=1796949308;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
-        b=T+us0shnw4VXF+9ITjHG/PUYyJaHxeX1K/jvPEwNLEuPC0tZrmQ6PKciYeao47G8Hp
-         sN4vaac39g5gxMtMT4tMm8+tfg2zOgx7ZV2M1QTkCKUXdpONMfafOPpulGR6VnYmwN2M
-         mhA7w3KWwn8e8BG4S0JaEfN+/wvynYtUrewb6/JAOhx1nNqRhy/GTMrk2a+/oqVwcROo
-         QOAJiHs/42T9jMve/HnXaD98qPud2dwfpxJlppTJPuYhIKXkbOw6xNK7CC2UfM93zDpv
-         AYk7KRktQFV2ImORtkouGXyuokwiO+qmVrfYS9P9fvzjVyixxC//Ig4Wq+4PxyjvScV7
-         XdRA==
-X-Forwarded-Encrypted: i=1; AL+hErHvJZrm77YAsBWzMahn/9GPjsps+niL2aJ3wUK2tKqKSZxK/ZUBe1CQV8JTTo/X3RlrC6qu6ebFi9pYvpw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jaMKdqF0d2gKPf7S1AcYYD+kaiCqTgI+7BqqKd4Ov93kBE1oZ
-	OTUPIJMszbv7WqCPaM47lWKBcmoBEBHF6b849jBZB1B3bt6UqUr69tY6X5V/xN0skC6uLNTeRDO
-	otXfihQ==
-X-Received: from dylq9.prod.google.com ([2002:a05:7300:5989:b0:387:4468:72c7])
- (user=chuyee job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1a83:b0:387:4916:5f2c
- with SMTP id 5a478bee46e88-38752153968mr439380eec.31.1796344507930; Thu, 03
- Dec 2026 16:35:07 -0800 (PST)
-Date: Fri,  4 Dec 2026 00:35:05 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tnLJf0aw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796344500; bh=ukopjMGnRW/XFaTlf1VmUQ9PPLTyUUd7yf/WTLwL+gk=;
+	h=From:To:Cc:Subject:Date;
+	b=tnLJf0awt6WBKKtgdvd3zcAXIb3Rb0wYpP/qqgbRzELy6T/nTtu8LVtRIi2nJCvqY
+	 vtyKwr2DI/bEN4MMWsBLv2UzgZcAFzveIfBnrGc53Yj4Xt77gXXKvJwpM9qYDX9t/9
+	 1fOK264cdRwdwV2UdS/xWJwHsbCuZ/iVXEzKSWvg=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 8B6B56F2; Fri, 04 Dec 2026 08:34:54 +0800
+X-QQ-mid: xmsmtpt1796344494tq5neslri
+Message-ID: <tencent_06514DECB95B4A2BB120C9373541E0D2890A@qq.com>
+X-QQ-XMAILINFO: OPDQNGCUQ3qLpunXSaH3BgyurA1DZ5CFKpv3oNIVCYAKPKZwogvjoM16pbTzDh
+	 Lkl2lwQLn2L1mEZC38PyRtHDXSAvNi8V506gHyPKBAMbweCSDpajbv5HAIxT1HQr+COQpAeRKdEL
+	 ZneBBXgugjB1Mt0sPTeZTj9lzyi3xvjyvrRy+KrK/iFKxqIDONm9dfdQpNJ7e4ZY5c4tgAex6WXX
+	 OAd2p3TjXa6ys9FuQBR6JCXfWJHiZRBgODNhfgqTq31IJChNDhWteufUblNGrFx7p2aUAsnnnQDm
+	 s8Ge+K03Id5+IaTOz+uMjpoTmkfH2FnljzasnuN7/oRzPEcirylDxGMCWsRNxdW6fZa5ThUntfEb
+	 HDsyuxZm0/E4MZA1ztRJeDVUWYValAhZ/hAVYVP/50AJP9F6OmQJVXBBlEUfvQpz15xzcvmAH6U3
+	 WaZKS1a5D2Mme6VoG06wOmOLNiuYY1YDNKqCyex/fLTu9c8XwHKSAk49FlVdsmwdkYqWtMkLIiJU
+	 VIwgTEJaV084pna22B95zPRby0g0KBFbtCpe1mUhQl5TPuQSDcfkqcb+WDG6KM7x2VAqXiEHRaA4
+	 bfpk2kCZVe48CGxACjnW2+tyUgNV9KLyruypd4rOZFEqe1HH/KqgVOlXBGfOIR7ygfThsdX9IJGT
+	 QChpN2dk2baJ7cT8bLm/rKGXrvHfiKCJVS8QSJkul8MwXKDTQGxgAoJVMfdgkA0UM3ns9tO5t2YB
+	 nX9TtZljMkUW6b0RqazCN/sgG58Y7z301DbFtArB0IHWYmc7oxQz9EUvXR45AdV4uxWCRJ8LPLQn
+	 l0pm/rBcKi9ruw4Zi59nokJeVG7efBqPh6Hd+918f89Op3oH0nZYk+h2ys9dhS9TclYnw0JAPMhR
+	 MFJ/jbZPuK2hH6WGj6e56AKucofdF+V+ktlzOS9pAoJDtY8Jeswxbw1SImfRHK6BF+cANRSJ43qj
+	 MHS8CqJlp4lEr4B4kBOLoGFwzOCeZ+eH0Miwt8iEZrDaNBLpe9oOiP53y3T8IVNpqZgc8I5NYPfk
+	 RCpo6uQxzBDvxo/EcGJIqr89qAxTzUbVB8MonO42dUzD9iO7LeOW9fgm3FzbUXyTGFkG6CDGozhN
+	 +LMKy7
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Shuai Liu <847807867@qq.com>
+To: linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu,
+	jack@suse.cz,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	djwong@kernel.org,
+	zhaimingbing@cmss.chinamobile.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
+	lkp@intel.com,
+	Shuai Liu <847807867@qq.com>
+Subject: [PATCH v4] ext4: reject runtime casefold enablement
+Date: Fri,  4 Dec 2026 08:34:50 +0800
+X-OQ-MSGID: <20261204003450.720601-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,88 +88,245 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <cover.1796344045.git.chuyee@google.com>
-Subject: [PATCH 0/2] livepatch: make the transition stack check scale with
- patch size
-From: "Zhu, Yi" <chuyee@google.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Wilson Felipe Pereira <wfelipe@google.com>, Dylan Hatch <dylanbhatch@google.com>
-Cc: live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-During a patching transition, every task's stack is checked against
-every patched function. Two things make that expensive for large
-cumulative livepatches:
+When EXT4_IOC_SET_TUNE_SB_PARAM is used to enable the CASEFOLD incompat
+feature on a mounted filesystem, ext4_sb_setparams() commits the feature
+bit to the on-disk superblock and the in-memory sbi->s_es copy while
+sb->s_encoding is left NULL, because ext4_encoding_init() only runs from
+the mount path.  A subsequent FS_IOC_SETFLAGS setting FS_CASEFOLD_FL on
+a directory succeeds, and any lookup in that directory dereferences the
+NULL encoding:
 
-- klp_check_stack_func() calls klp_find_ops(), a walk of a global list
-  with one entry per patched function, for every patched function.
-  The per-task check is therefore O(N^2) in the number of patched
-  functions N.
-- Even without that lookup, each task repeats the same O(N * D) scan
-  (D = stack depth), although the forbidden address ranges are the
-  same for all tasks.
+Reproducer trace from syzbot:
+  mount(ext4) -> EXT4_IOC_SET_TUNE_SB_PARAM(enables casefold) ->
+  mkdir -> FS_IOC_SETFLAGS(FS_CASEFOLD_FL) -> open triggers lookup ->
+  utf8_casefold(NULL, ...) -> utf8nlookup+0x39 NULL ptr deref -> GPF
 
-The first transition pass runs under read_lock(&tasklist_lock), so on
-large patches this stalls fork() and exit() machine-wide for seconds to
-minutes.
+Runtime casefold enablement cannot be made safe on a live superblock:
+the feature flag in sbi->s_es, sb->s_encoding, sb->s_encoding_flags and
+the case-insensitive dcache operations are all consumed by lockless
+readers (ext4_match(), dentry allocation, dirhash) and cannot be
+ordered against each other without adding locking to hot paths.  A
+failed utf8_load() after the feature is committed would also leave an
+on-disk CASEFOLD feature that the filesystem can never mount again,
+and concurrent enablement attempts can desync sb->s_encoding_flags
+from the on-disk value.
 
-Patch 1 keys klp_ops on the patched function in an RCU hash table.
-Patch 2 builds a sorted, RCU-published table of the patched address
-ranges once per transition state change, and looks up each stack entry
-with bsearch(). The per-task cost drops to O(D log N). If the table
-can't be built, the existing per-function check is used.
+Reject the enablement at validation time by dropping CASEFOLD from
+EXT4_TUNE_SET_INCOMPAT_SUPP; casefold must be enabled offline with
+tune2fs, which writes the feature and the encoding fields together.
+Standalone encoding updates are rejected as well, as they only served
+the runtime enablement path.
 
-Testing, on livepatching/for-next (2c3787447317) with and without the
-series, in a 32-vCPU QEMU/KVM guest (Intel Xeon @ 2.60GHz host,
-CONFIG_PREEMPT_LAZY):
+This also fixes a build failure with CONFIG_UNICODE=n, where
+ext4_ioctl_set_tune_sb() referenced sb->s_encoding, which struct
+super_block only defines when CONFIG_UNICODE is enabled.
 
-- livepatch kselftests, with lockdep, PROVE_RCU and DEBUG_LIST: 39
-  passed, 4 skipped (legacy replace attribute not present), 0 failed on
-  both kernels; no lockdep, RCU or WARN splats.
-- A synthetic target module with N noinline functions and a livepatch
-  replacing all of them; idle threads added to reach the task counts
-  below. The first klp_try_complete_transition() pass, timed with a
-  kprobe, and the time from insmod until the transition completes:
+test_validate_tune_sb_params() is updated to expect -EOPNOTSUPP for
+runtime casefold enablement.
 
-                      first pass               insmod -> patched
-    N       tasks     base         patched     base        patched
-    100     ~1.9k     19.6 ms      1.7 ms      1.9 s       1.9 s
-    1,000   ~1.9k     3.41 s       1.9 ms      4.9 s       2.9 s
-    2,000   ~1.9k     14.5 s       1.7 ms      17.9 s      4.8 s
-    3,000   ~1.9k     30.7 s       2.2 ms      36.1 s      6.9 s
-    5,000   ~1.9k     156 s        1.8 ms      167 s       11.8 s
-    10,000  ~1.9k     1,069 s      1.8 ms      1,096 s     27.2 s
-    2,000   ~3.4k     25.9 s       3.0 ms      29.3 s      5.0 s
-    2,000   ~50.4k    -            35.5 ms     -           5.5 s
-    10,000  ~50.4k    -            37.5 ms     -           27.8 s
+Verified with QEMU/KASAN two-state testing of the reproducer chain
+above: the unpatched kernel reports GPF in utf8nlookup, the patched
+kernel rejects the ioctl with -EOPNOTSUPP and the lookup chain stays
+clean.  fs/ext4/ builds with CONFIG_UNICODE=y and CONFIG_UNICODE=n.
 
-  On base, the first pass triggers soft lockups from 3,000 functions
-  on; with ~3.4k tasks, udev-worker tasks on other CPUs report soft
-  lockups too. The patched kernel shows no soft lockups or RCU stalls
-  in any run. Its remaining insmod time is module loading, symbol
-  resolution and ftrace registration, which this series does not
-  change.
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Link: https://syzbot.org/bug?extid=68178aa1e39c8606392e
+Link: https://lore.kernel.org/all/20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com/
+Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=68178aa1e39c8606392e
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261203190908.N2uDMQIX-lkp@intel.com/
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
 
-Disabling a large patch has a separate cost: two synchronize_rcu()
-calls per function in the ftrace unregister path. That will be
-addressed separately.
+An independent fix for this bug was posted by Mingbing Zhai (Link
+above).  This version takes the alternative anticipated in the v3
+cover note and rejects runtime casefold enablement altogether,
+leaving the feature to offline tune2fs, rather than extending the
+runtime enablement path.
 
-Zhu, Yi (2):
-  livepatch: look up klp_ops in a hash table
-  livepatch: check task stacks against a sorted range table
+Changes in v4:
+  - Switch to rejecting runtime casefold enablement in
+    ext4_validate_tune_sb_params() by dropping CASEFOLD from
+    EXT4_TUNE_SET_INCOMPAT_SUPP: the feature flag in sbi->s_es,
+    sb->s_encoding, sb->s_encoding_flags and the case-insensitive dcache
+    operations are all consumed by lockless readers and cannot be
+    ordered safely against each other on a live superblock, so the
+    runtime enablement path cannot be completed reliably (Sashiko
+    review of v3)
+  - Drop the encoding probe, the tune_sb serialization mutex and the
+    smp_store_release()/READ_ONCE()/NULL-guard machinery, which are no
+    longer needed; ext4_encoding_init() is left unchanged
+  - Fix a build failure with CONFIG_UNICODE=n introduced by the v2/v3
+    s_encoding guards: struct super_block only defines s_encoding when
+    CONFIG_UNICODE is enabled (Sashiko; also caught by the 0-day build
+    robot, see the Closes link)
+  - Drop the now-unused SB_ENC_SUPP_MASK and the encoding branch of
+    ext4_validate_tune_sb_params(); standalone encoding updates are
+    rejected with -EINVAL
+  - Update test_validate_tune_sb_params() to expect -EOPNOTSUPP for
+    runtime casefold enablement
 
- kernel/livepatch/core.c       |  10 ++
- kernel/livepatch/patch.c      |  38 ++++---
- kernel/livepatch/patch.h      |   8 +-
- kernel/livepatch/transition.c | 190 +++++++++++++++++++++++++++++++---
- kernel/livepatch/transition.h |   1 +
- 5 files changed, 221 insertions(+), 26 deletions(-)
+Changes in v3:
+  - Drop generic_set_sb_d_ops() call: updating sb->s_d_op at runtime races
+    with concurrent __d_alloc() readers of __s_d_op (Sashiko)
+  - Probe encoding loadability before committing the CASEFOLD feature, and
+    publish sb->s_encoding after the superblock update instead of loading
+    after mnt_drop_write_file(); prevents both an unmountable filesystem
+    when utf8_load() fails and the feature-committed-but-encoding-NULL
+    window (Sashiko)
+  - Serialise concurrent tune_sb enablement with a mutex to avoid leaking
+    a unicode_map (Sashiko)
+  - Publish s_encoding with smp_store_release() before s_encoding_flags
+    (Sashiko)
+  - Reject runtime casefold enablement when CONFIG_UNICODE=n (Sashiko)
+  - Found during QEMU verification: the feature gate in ext4_encoding_init()
+    must be kept; an earlier revision dropped it and broke mount on every
+    ext4 filesystem without casefold
 
+Changes in v2:
+  - Add NULL guard in ext4_match() and use READ_ONCE() on the s_encoding
+    reads in ext4_match(), ext4_fname_setup_ci_filename() and
+    ext4fs_dirhash() (Sashiko)
+  - Call ext4_encoding_init() while still holding the mnt write access
+    (Sashiko)
+  - Add Fixes tag (Sashiko)
+  - Move the ext4_encoding_init() stub for CONFIG_UNICODE=n into ext4.h
 
-base-commit: 2c37874473176739f4107c70739a930501d619c8
+ fs/ext4/ioctl-test.c | 12 ++++++------
+ fs/ext4/ioctl.c      | 43 +++++++++----------------------------------
+ 2 files changed, 15 insertions(+), 40 deletions(-)
+
+diff --git a/fs/ext4/ioctl-test.c b/fs/ext4/ioctl-test.c
+index 8cdb4f7dd639b..2108c050c60b5 100644
+--- a/fs/ext4/ioctl-test.c
++++ b/fs/ext4/ioctl-test.c
+@@ -595,8 +595,9 @@ static void test_sb_callbacks_and_setparams(struct kunit *test)
+ 
+ /*
+  * Verify ext4_validate_tune_sb_params rejects malformed mount_opts, invalid
+- * flags, out-of-range parameters, unsupported feature edits, and standalone
+- * encoding updates, while normalizing DIR_INDEX and CASEFOLD enablement.
++ * flags, out-of-range parameters, unsupported feature edits, standalone
++ * encoding updates, and runtime CASEFOLD enablement, while normalizing
++ * DIR_INDEX enablement.
+  */
+ static void test_validate_tune_sb_params(struct kunit *test)
+ {
+@@ -686,20 +687,19 @@ static void test_validate_tune_sb_params(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, uuid_is_null(&uu));
+ 	KUNIT_EXPECT_EQ(test, sbi->s_def_hash_version, DX_HASH_HALF_MD4);
+ 
+-	/* Encoding without CASEFOLD -> -EINVAL; with CASEFOLD -> UTF8_12_1 */
++	/* Standalone encoding updates -> -EINVAL */
+ 	memset(&params, 0, sizeof(params));
+ 	params.set_flags = EXT4_TUNE_FL_ENCODING;
+ 	params.encoding = EXT4_ENC_UTF8_12_1;
+ 	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
+ 			-EINVAL);
+ 
++	/* Runtime CASEFOLD enablement -> -EOPNOTSUPP */
+ 	memset(&params, 0, sizeof(params));
+ 	params.set_flags = EXT4_TUNE_FL_EDIT_FEATURES;
+ 	params.set_feature_incompat_mask = EXT4_FEATURE_INCOMPAT_CASEFOLD;
+ 	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
+-			0);
+-	KUNIT_EXPECT_EQ(test, params.encoding, EXT4_ENC_UTF8_12_1);
+-	KUNIT_EXPECT_EQ(test, params.encoding_flags, 0);
++			-EOPNOTSUPP);
+ }
+ 
+ /*
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712c..a2e0fef6ff0ab 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1269,13 +1269,16 @@ static int ext4_ioctl_setuuid(struct file *filp,
+ #define EXT4_TUNE_SET_COMPAT_SUPP \
+ 		(EXT4_FEATURE_COMPAT_DIR_INDEX |	\
+ 		 EXT4_FEATURE_COMPAT_STABLE_INODES)
++/*
++ * CASEFOLD is excluded: the feature flag, sb->s_encoding and the dcache
++ * operations cannot be ordered safely for the lockless readers on a live sb.
++ */
+ #define EXT4_TUNE_SET_INCOMPAT_SUPP \
+ 		(EXT4_FEATURE_INCOMPAT_EXTENTS |	\
+ 		 EXT4_FEATURE_INCOMPAT_EA_INODE |	\
+ 		 EXT4_FEATURE_INCOMPAT_ENCRYPT |	\
+ 		 EXT4_FEATURE_INCOMPAT_CSUM_SEED |	\
+-		 EXT4_FEATURE_INCOMPAT_LARGEDIR |	\
+-		 EXT4_FEATURE_INCOMPAT_CASEFOLD)
++		 EXT4_FEATURE_INCOMPAT_LARGEDIR)
+ #define EXT4_TUNE_SET_RO_COMPAT_SUPP \
+ 		(EXT4_FEATURE_RO_COMPAT_LARGE_FILE |	\
+ 		 EXT4_FEATURE_RO_COMPAT_DIR_NLINK |	\
+@@ -1287,9 +1290,6 @@ static int ext4_ioctl_setuuid(struct file *filp,
+ #define EXT4_TUNE_CLEAR_INCOMPAT_SUPP (0)
+ #define EXT4_TUNE_CLEAR_RO_COMPAT_SUPP (0)
+ 
+-#define SB_ENC_SUPP_MASK (SB_ENC_STRICT_MODE_FL |	\
+-			  SB_ENC_NO_COMPAT_FALLBACK_FL)
+-
+ static int ext4_ioctl_get_tune_sb(struct ext4_sb_info *sbi,
+ 				  struct ext4_tune_sb_params __user *params)
+ {
+@@ -1407,7 +1407,6 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ {
+ 	struct ext4_sb_info *sbi = EXT4_SB(sb);
+ 	struct ext4_super_block *es = sbi->s_es;
+-	int enabling_casefold = 0;
+ 
+ 	if (strnlen(params->mount_opts, sizeof(params->mount_opts)) ==
+ 	    sizeof(params->mount_opts))
+@@ -1477,20 +1476,6 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ 			~le32_to_cpu(es->s_feature_incompat);
+ 		params->set_feature_ro_compat_mask &=
+ 			~le32_to_cpu(es->s_feature_ro_compat);
+-		if (params->set_feature_incompat_mask &
+-		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
+-			enabling_casefold = 1;
+-			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
+-				params->encoding = EXT4_ENC_UTF8_12_1;
+-				params->set_flags |= EXT4_TUNE_FL_ENCODING;
+-			}
+-			if (!(params->set_flags &
+-			      EXT4_TUNE_FL_ENCODING_FLAGS)) {
+-				params->encoding_flags = 0;
+-				params->set_flags |=
+-					EXT4_TUNE_FL_ENCODING_FLAGS;
+-			}
+-		}
+ 		if (params->set_feature_compat_mask &
+ 		    EXT4_FEATURE_COMPAT_DIR_INDEX) {
+ 			uuid_t uu;
+@@ -1514,20 +1499,10 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ 			}
+ 		}
+ 	}
+-	if (params->set_flags & EXT4_TUNE_FL_ENCODING) {
+-		if (!enabling_casefold)
+-			return -EINVAL;
+-		if (params->encoding == 0)
+-			params->encoding = EXT4_ENC_UTF8_12_1;
+-		else if (params->encoding != EXT4_ENC_UTF8_12_1)
+-			return -EINVAL;
+-	}
+-	if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS) {
+-		if (!enabling_casefold)
+-			return -EINVAL;
+-		if (params->encoding_flags & ~SB_ENC_SUPP_MASK)
+-			return -EINVAL;
+-	}
++	if (params->set_flags & EXT4_TUNE_FL_ENCODING)
++		return -EINVAL;
++	if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS)
++		return -EINVAL;
+ 
+ 	return 0;
+ }
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
