@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641854;
-	b=hXixmK+l93l2V4tACmgKNRbjuEiUbyGZt+XH8gSx0cj8YMAm0KOT8VhKF5bryRAAmrVv
-	 oVsOTpft63YG6AytWK3xd29yc9OvV03b9sZul+VCDYXRq+ZwEODpPclCrZl+5LQat/y/e
-	 vJ3ExmowWfT7llyQFK/Ie9z1D2OZsFzI1dna1N5eJXrQG779pbvZ+ROjAFtylOvwZdfHz
-	 mWtvTygbkegZXsKGbWdDd27REDaYkflZged0bTDXANCQJpqkAknXZyIn1xlZOfx0n10gE
-	 gOIz54QGZoYrBbzQa3xk9VsgEPENEnntE3EIG3wsxcQMj82e1SBEDv6N/5A66vbvYFA==
+	t=1796641860;
+	b=l7+hGi7YhAmGCblj0YqWST/41mD++lAqgh0GqG5hDh4vPy6fmu4Y/UfKGwuwUAMngjhb
+	 6PV6241GUM+3PnsRWIZGHk9Xjb8oLb0kui3Wi761I39FL6855tFXqN84j9YEi4w5Gr+W8
+	 dWVeg7dgTCiIxV/BJc+tssW7HNgSnUYweyiS+U8/G+bj5Qfn4C0ESLeHo6yFI1UtFViRn
+	 NfSUT9AsiBEf1ZXEHdsP1LkKKQmbv9d+7IQYeevezkYY50EBXfz4nC/QKor02mC+9rk8m
+	 5wCOoxyk0LJvAiLa6CXzpVqBzjc48jgVXVd+1jMT+RIWU+HZMMR/cxazDxyTowOTudA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641860;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Sx7fH+ClZAYYD9IZbm0WXRcxBELK2vNr42wr+4jwxso=;
-	b=XULTOWMfpDuJey0HMZ4NZ1nI5bCj9DD0Px+/bFWqX1odkDaX+SWt78NjNAL3If6+9Llv
-	 57hpScl5dovK4bXt5sGP8WbKfPbDhTUVMVAQjqjj0zlIJjbz0Wf49auRYuq+YgubT+zoD
-	 QoZ2m4k1kToa5Je312rw2VsnrSkfljVme1UbG7T23EALjt0rf1qyhKjuRDyzahzprx2hV
-	 pEbf3myYPeEJxjZf8e9t7cRI+tZnXX6knQ5Z3YmCW9c1WIkd7RimL6zirVDAV9e9BLUHF
-	 i+IQgN9zoqWuqi0bpsKzTPqjQQXe+2Y2/2TVECqkaFnCuYSnpkaimR+Czz3xINwztMQ==
+	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
+	b=leUZqmfjyDdW8ybtkqBnmsw2T3hxnQ49Vf2MULOYvwZLWPvRqv7IR10oPK4F94QrYRJn
+	 qWnTlia5DZSeULbFcWxuMQOdVa/wtWKbd7rtd1K5/wfoRnXAUaUlwWqH81E4Vcu11NCQB
+	 45RuxMS7/GB2aYp+1vY0387qnmdHwxLMJnSsnp3oZA1X3V7AH5yXWzhbatqKCBG5eiJY+
+	 ngMQnWtzBG8xguFvUaSGz+24Dzx1nA+nQ3G87H3xxQeyAmLatv8GZNcl8Q0U222KKacbj
+	 ZgTEJljxHmBtwEhepq9MdFEMIphZoYj15n1sxeddAPAqhd8bvLo/QiaHITcxvD/6ryA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKW2cI8w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D26606A31D;
-	Mon,  7 Dec 2026 11:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D83606A31D;
+	Mon,  7 Dec 2026 11:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKW2cI8w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7AB1F00936;
-	Mon,  7 Dec 2026 11:10:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE961F00A07;
+	Mon,  7 Dec 2026 11:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641854;
-	bh=Sx7fH+ClZAYYD9IZbm0WXRcxBELK2vNr42wr+4jwxso=;
+	s=k20260515; t=1796641860;
+	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=YKW2cI8wMzC42GjmP+7HUwytbiln3l0+52l+ffTL8kSistPdycxuR1OLZShnlj1Ua
-	 DWUmiziQHr5M02rWgGt1z6uX+d3Q5+4kbG6yDEeaNmSK3ITvnrCU8BR+eKqo9OM9aW
-	 Add5L8yqgkVcqkGPwZqh57rNrr36AHx8ZfK9JIQ1PouDN/5Nrs39xluWN3o7OQjf3n
-	 qgSLMJWKTHnq9CAst1a7mz8V9BO72593jryXxiPaH+Li0SILkFfvNO8nyJiNa6E5nm
-	 xgsPz1Ui6n4c+2mpz1U8d8ySkSZ/ztYjNabAv+s9UJf6PwaVkILuoEYEaAiUsdETSs
-	 h3snugu9PRSLA==
+	b=TTWxT+cFQKdbxXJgiZ42iiKRSmobcteSUxhFhysUlPJNxFGLAmg2D4c7FHDVTFk9B
+	 rGfFae95Ft+WM1xMJQf4vKV7bIF347YTFlQiQHY/yomv9338E59iZkutEMpQxVG5kB
+	 /gRt0K8QYf1pQ/gzqOK9StkY0/urgg56oiBYvyhRRgpGjogFHY/JqR3h0Jw6WBSmcw
+	 DKJDfb1DSnfv5YmNd/gf5aI3PaB+GMbHfhYyQJWr5p6uTgdd4kblRBRGUnYUZ3YoEM
+	 a7YVLZtgveSO5GsIrB05v/Y64fKlV2PzfQVTilQ719OTJQbyI7js0T6RBLemZGLL5z
+	 EoTKSNr0jRD1Q==
 From: Mark Brown <broonie@kernel.org>
-To: Richard Fitzgerald <rf@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- patches@opensource.cirrus.com
-In-Reply-To: <20261204130827.2363478-1-rf@opensource.cirrus.com>
-References: <20261204130827.2363478-1-rf@opensource.cirrus.com>
-Subject: Re: [PATCH] ASoC: cs35l56: Use RUNTIME_PM_OPS() instead of
- SET_RUNTIME_PM_OPS()
-Message-Id: <179639622723.164407.380857549553365992.b4-ty@b4>
-Date: Fri, 04 Dec 2026 14:57:07 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, Yuansheng Yang <0xbeac@gmail.com>
+Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261204064717.851431-1-0xbeac@gmail.com>
+References: <20261204064717.851431-1-0xbeac@gmail.com>
+Subject: Re: [PATCH v2] ASoC: SOF: Intel: hda-codec: fix double
+ put_device() on registration error
+Message-Id: <179639816948.164407.1540824099642874134.b4-ty@b4>
+Date: Fri, 04 Dec 2026 15:29:29 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,17 +69,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1158; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Elz+vUMg2VLYfZbdwBjQxKlS7brL04oW59JZ44yRntw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFpliHV7FeyvHc8+JUdAvPks0xxXz+q3iNBO2/Fj3QM
- f2xMn5WRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACby2J/hf218iv/qVPtDKWLN
- 7GXsO5hSPhk8yl/+0j6BWYj7bcsVToa/4j+kNgusU/yrcFnFWyjKXFvT9irr3bz2TbaacurWCdt
- YAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Q6xQEpwcLqZOGkJm9KNUWnnn6cRKdh5eKSKNjgoZSG0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFptgz7V/+OuYwxxy71QskDBNX6rIeTvHd5jmD8aTV3
+ ybudSfFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR3A8M/8MuxnrdvKCYL7D8
+ bMePvTcXde98F3s2PvLagx08C6Uv3bBk+GfXODGOrfQa89Kthw+XH42aK9K76NvrB47X2Y7yr+B
+ oKeIEAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 04 Dec 2026 13:08:27 +0000, Richard Fitzgerald wrote:
-> ASoC: cs35l56: Use RUNTIME_PM_OPS() instead of SET_RUNTIME_PM_OPS()
+On Fri, 04 Dec 2026 14:47:17 +0800, Yuansheng Yang wrote:
+> ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
 
 Applied to
 
@@ -80,8 +87,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: cs35l56: Use RUNTIME_PM_OPS() instead of SET_RUNTIME_PM_OPS()
-      https://git.kernel.org/broonie/sound/c/d2e32d1f338a
+[1/1] ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
+      https://git.kernel.org/broonie/sound/c/8bac3ed52d62
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
