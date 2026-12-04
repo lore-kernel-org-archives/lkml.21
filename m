@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389641;
-	b=k0iNgi22wOgNKhxgLnXp057s60YN0lh6OgM12F+Tp8CKLlQ7cafcHVR+VgWJB/BnqiAo
-	 Pel/AjRBI1JT8DurDdSiGtBcD+SCkwydZphBijvG8wqms3GuxzyQFVbwubgi+mNedg2Uv
-	 feaLUuPKRJzPFrnSCx44fpRU0x8DnEMWeT/4LmNM7vMb61zuOnTTtL7PNkJLJZVLlc7B8
-	 JYotk/kLijVGU6OfzKqIjd1daDsfaGOzj8f0+oLstbxYp7t2mFoBfpkyJlLWwFYUsCtLE
-	 akzij/6vcMQGs/DH1eyErBTprlaZEpZatiiVwWJqeD1DJwihypiI4tcUhvmWCyQnMJg==
+	t=1796389655;
+	b=5Pt4zZvquyIRRmw01KW6snn3/8A61zPqSpbDtG2+FW/85AJQcPVgvnZaLdj8JkvIUYxi
+	 KyEJ80hzdnU3hulkHiIystpdyGkVJTmzgtv6gCC53GhIyMTTzRAvjeRr3HuR6+uOkKFHw
+	 Lx1LNbbLTJ2sMOVgPjQmMj4PPkqHMtl6cgiKoXy+4HP1lMJFeFBgZ0J5n9+xhtdZJ+xls
+	 D8xsewA6S51FQw0BbyC/J+qkRaXqIa6sorkNaFKBFGZ+vn32cX3CKqs8p8fpTZYiYckce
+	 u0Z/RYPUQCHWLGpelMvhPWfRpvrQ6qBw2eK46Jlt7H0kDiqxrvbpIPplwPmhVKUu9uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389655;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=ehs9Wn/PIO06cHENh251FlebaCS4TJAMH/l+46pcRduDC5cDwVZDb9NzNGWN405yAQ2z
-	 7btBvNNXI5xR0T8nQhbqSyi62RNV//WSm0HAfZIGHqmQy+LBVcqVFhUvrBtyZqFxp6/uz
-	 HBtGaHLs42pCiTX3+RvhGKVeNbG2Jp/xubh+zYjYI0um6+1vCCBflZGmnovNsSgCPUxWr
-	 WbT/PmBAfQZPa2LmCByjHBvZKaGOFdov6sbM+3VG9C2RuaAW/3GEu230MrFkTr/HPsHkZ
-	 PdspXiYIeqFrymNlG6urJyiFfIGwY7HIBhroUcruWgHi3xRsl7FXWkkRD7Q3RtPvgSw==
+	b=XJD7WL49rcgvxYby2fHXyBRXFAx7jF3/+PfYclV9vShXvg60SejunBUCcww4oe7Wlo/l
+	 ouBksRkyFKD2satu+4fnAsu9B7dqy8UUamC1qLgZZH/POc5iaKxhCrOKNQgrHz1rP16kE
+	 yBpey63yl32bSiEffbXScDsRk0P+pc1rlxayvSstAouqPdZ1A+flcpzsvsln8mw1buLBF
+	 o/NweTB/VRxrUrMUZhOcjr/i/GLSNH2nb4o24diYVMASX7gOUn76CjjcNN47lCqkAc54N
+	 y1AolE7XxqrTm7dXeKWI0ZL6QO7kWlMw5tZGW4e3vL4jbceUctqx3uJ70JR+FUf1DzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsgekAyK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZCLA6B/J";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB34606A322;
-	Fri,  4 Dec 2026 13:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624D0606A335;
+	Fri,  4 Dec 2026 13:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsgekAyK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC831F00A0A;
-	Fri,  4 Dec 2026 13:07:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCLA6B/J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 245E61F00897;
+	Fri,  4 Dec 2026 13:07:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389640;
+	s=k20260515; t=1796389654;
 	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WsgekAyKuHZ7hgqd4IoxYZRcilCnNm5papM6lLL3r9scGI+yZRzF/R/h9rysFW/i3
-	 TGQL9ttKINnG7CohEpVsufw5HN2SLsRqD3z3TKX2fQfxmiyGzrdY8ipe666Z2kx7AX
-	 pLM0RbEYfFEg07PXuIPuzK8sSLSNt59aavFvwr9imSTicrxHmtLeXNrzMOFH+ZBsWU
-	 Hu3KTTy/R2rwGMB84UY/K//WSken+IHn2ErDCUXcM+H6hK7GTYbJogNLkYkELZyNNr
-	 IZylyf/SNLcJhKYP8/d57a7vI8xK9+i/bw32iTl7Eyp4ouDhY6cPOciQI0sSMpty20
-	 +ehtW1lQWCMUA==
+	b=ZCLA6B/JkWfsvjYFXtZ2oneZVFLJ6U28gUVUx+g8mYfuUYy3EE/8TpmJX5ie/6YlW
+	 suyT4OwccqBvyWk9cGFkCeNZrb17N8Pxx1co8vi5NKKJms2Zt1J8IaFIE4+WsROhkI
+	 vuYMPwBZ9RLxI/kaPpC4sC9tShxRuFM9HV6REA4XlfnH+LT6XenvckQlsxSljlSNUo
+	 lM06sVNpHbSYdlaaNsozGlirbAs2JeiDVhUveuC3nCKrBbRvi4vEFRm1u/c3O8e0Yp
+	 NLre7sa+uSp35nuIQqnQzpSDYR8LJy9hjEK+mgPJS3rZ8TLcykZs6oYappGI7/RIh3
+	 I6MQCH8e/cHeg==
 From: netdev-bot+sinfo@kernel.org
 To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: shshaikh@marvell.com, manishc@marvell.com, gr-linux-nic-dev@marvell.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, himanshu.madhani@qlogic.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH net] qlcnic: Fix potential interrupt table leak on setup failure
-Date: Fri, 04 Dec 2026 13:07:19 +0000
-Message-ID: <179638963962.3305.15427604240882223802@kernel.org>
-In-Reply-To: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, eranbe@mellanox.com,
+ saeedm@mellanox.com, talal@mellanox.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net/mlx4_core: Fix potential special QP allocation
+ leak on setup failure
+Date: Fri, 04 Dec 2026 13:07:33 +0000
+Message-ID: <179638965365.3305.8303461893327456272@kernel.org>
+In-Reply-To: <20261204130524.2418940-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261204130524.2418940-1-liguangshuo@mail.sdu.edu.cn>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
