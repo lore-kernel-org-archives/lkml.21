@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392440;
-	b=Um4QIAk3uHdk3Evn1zizcSXMxovtJXbQ/p3El2/dvTXGxTrWuFHrgsFyP7UTxuudm+Yi
-	 sAApKtrQFeS9Zw73APMcVQf9kZsJB2kAU6wIy/aENf9cNzH1vB2P5IMH1svjraFrHomLJ
-	 iuatQMVtLSAkrW1wPyg1+7ILz7a1bghfffbWZmOuC8RxWbTzkTvKt5PoaX3z5B7eovBhg
-	 OhjUmHWqiOMccSvHrzwxg8iRrlJJvuhWUqhhj9z0vxM9a3SFUYLcAR6QPCcZ/k25glsYk
-	 SX6GqUc3SjwrEz1cyu2nRzNppmOcVKEGL1BgIy0TeEntbUtrcpjPZ05UcknNwLMUvVQ==
+	t=1796392442;
+	b=IybIUtS8XShirJQKCLnp7kYPQ14n3RHcWUZ4dNhHOyqjEUVeNCW7yJh1HYAmHpkjrkr+
+	 VrR8SgJzWs3ekX4gS84NhfuCPB5i8gojus8ABpjmuo9LEtGDjesvEwRSUhAJLSm6sYe+u
+	 gEc+UCuIe7VE5tl7NDhFjsuIoX7Z4PYZ01glncJlroms0FKzoQTbFUEZRTIuDIim2gIwj
+	 0amlo5jG0vYSt+RTUZ6EXRREqXh+gsEHm0QuHARx/sm93wd3Tyt6xbNRFRupqvrFZINK8
+	 k3OnAsXSlXxIx2WhGuIysapA3asOVQkYlEppBfm2zbCYWxSvxhVuhtN5Pxje9iwPFgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392442;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DMb7xpFFVxc+wB/HKRpzQCLG9x6FQ39A/4VRAPz2ljA=;
-	b=t9x9sw7wkwMRDXkVVXM9gRZBIru4iMpzEF7Dl+7dem46QoB3xy2ov3hIcqCSTU+Ye70Z
-	 P+dPTV/LmtyW1dVh6RbDFerYrysy62/B1mY0uJehMTriezcHi3zYK9uUZirwHKtZJDMnF
-	 KH2RjEBxwHNz6IN/Lhhi1Gam1L/OpGRkVKUSiZ0DFSCU/zDsWGaq5pGwWw+SmEJ/sNjsG
-	 nwCBdTjzN7pq++230IP6vh2oEpmvrhqdQwNhfGvGO8HhSmpD5sBldGDyNldI8uhLoqGvh
-	 MbSpMjmCfF/IKYFnX7jKJdMrodZt36vDAU1BjXH4pgU26yTenTQ9SRJTXqEcrLknGJg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
+	b=aAjIoc4iZUebELnn6NLbYDeS/WK9Zap5rGx1QCDNueFXyH4I73meMNye/7LanGsQA27w
+	 j9iJ9VY/FvxRTExKHFA7TRm/Q60y92ZEsHDy9x0H6DNSCr2tfU2kw5vEwWRskmwS1TGr5
+	 P5x4brqzA+oqEqzm6Hx01J2FaL32oFH64Wh2sL1Q/tnqRAF4LlMQMKAKkHVwmNhRaokkA
+	 LP/i24PkwLJHZ4rBk7fUo0psXn5IY/AXfX6jw8Hbvvb/uv50v6mQrXvYgxxBdSBojyk9A
+	 k3NROdGYEAzro6fdfdQiQWu+Zo7XdsBzl8cATDo6NjqrobhlmQftYre8ukmJJLOZP3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=isslab.korea.ac.kr;
-	spf=none smtp.mailfrom=isslab.korea.ac.kr;
-	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UxqHnHC1;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BiHZV75A;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1B3606A33F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E1B3606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=isslab.korea.ac.kr
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=isslab.korea.ac.kr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4269606A680
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4269606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UxqHnHC1
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a594d313a3so428014b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:54:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BiHZV75A
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb67b3a18aso491035e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:54:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1796392440; x=1796997240; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DMb7xpFFVxc+wB/HKRpzQCLG9x6FQ39A/4VRAPz2ljA=;
-        b=UxqHnHC1FwBIVOiggP8J6z/9fKWZG5VO7xeh8iiAfRfkLm8/Q9yjARZvRGjHt/ZnLH
-         Q+u8510AM2HGIzRFWdIA/JLXbjA50bqYHaq8TsakCc5ah0grUrOPcYXp2r2AGU9RDZlt
-         17ufOwyW4YKRKptM/RZmQqTM6dt73HnpmRo72/0hdxyfNCj6oSg7GKepfrAiTVnkI9Ob
-         IHtqs80kuu27UhKtPB358PnaCMkjMmhF7rM5mwxcraMMBWjS2q0vwUwC5TKILPk0dIrb
-         0A541112lMzkgHIevOaaTSqYpKPU5vDfARFsSNQ2cj8uMiYhy4whJ3imh5Bt7f29/uo4
-         qA8g==
+        d=suse.com; s=google; t=1796392440; x=1796997240; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
+        b=BiHZV75AHu5lVa/mzLhtJcNvDkBsBtfAZgusdchD2bLZH/hZbImsNI1yGdZ1CPMQZe
+         FnO1PQXNhMKbVPqgj7Wf2C9guSnCqlCARYVPki/NXR4wsM4zNcTiu8SJassFrbjGrsNV
+         TcnKONMVzdXsjf2Ua9+WJQfe6+lZbIcCbajVsG8M5jToKCzVhYlgQeTiHMI9QyLfmtGw
+         emNrJhOhvf0Wvj4Gz22MBA5fn+UxR0lB/Y+kib8WnvTri/FWo3KzEftqlzJbZlSVtM6P
+         6OvgbR4HFmbqJBafCgFaB/uRxYlbsCN0cj4Gx5QBIuS047jjUTDguN7ztnLAGOrcYd0h
+         rI5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796392440; x=1796997240;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DMb7xpFFVxc+wB/HKRpzQCLG9x6FQ39A/4VRAPz2ljA=;
-        b=ea8lgsVbTj8WGxW4KpycKlual8P4JCLDzcR27ttKJvwUPs3jHsq/S40Lq2eqpYhs2S
-         0iwzpNKzHXrYVm7J73HjvStwSl56kOyTFHtAq/q1KGhy+ZASsNbrbHLPLK0arfiB7P3u
-         RSqvitSoDcs0rfJsmHphAJtmRT/+azfgVqVWBLl+nCBfDocMd8zK7TuNzPIFlKZhcMbB
-         DDRsKe0E4esN+PubJRPgimrJFuC9QdqFo98TZNRd+tagOO9lLBbHeh7HJOdFejLqkQW3
-         Lxq1pcsc37P8XySWKkoSSs/nId8kKoBEFK+3vjWWAGJIxJ7zBVrlIxpMzviyVv+CuUdf
-         gagQ==
-X-Forwarded-Encrypted: i=1; AL+hErGcgjn8QAkwi619nOasfhAq4fksugMYXCZGqHQBSNe/uwYXFY84wbvGTgD0fKa0PfK2xGLVWSptODLvO0o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gce5CvIDjalXSDMrHbqobSXYixex0pT+MTqEsajynpguDvlAS
-	FGiEwZaVSqqVuP9VjdJ6S6/5V1iBqnzZ4/mVPp7PyqFoMUNX0zpPf7FFrQ+qWyAoz4nvXWSWMOn
-	VZlMr7Bo=
-X-Gm-Gg: AZFdTZcDWs4gFhPZFaJx7o+wN1jBKhZICzQQ2V2Ad3iDqEJjIVuv1X7LR0PL0eE4AMC
-	XrAI+D7C3MT5PBG7wJMhp4nH46XLmo3VBHAFKIEV7QhyspyWAYCVZh7iLj/UBeYs4RezPmP/wLp
-	Ry3KxOYsHHoDrTZHokms0QK0cAzMY0oH4wStgNV8yTCpwPLY/VV9/SeahDSmMNDr7k5KjfhnalY
-	sK/nPNUIe6bqnd+wKvZqAuDLnmVmwTBxCknhmyfQhgIu2Wb6xpcxCDdtXKSx0Nufnf1YzwtwbNL
-	bCenHcAAcYLJmDJu/C/sblm4oD90ji71140uPBAOM1849ITOAr6cbx1VZPo9RtObnRnuqnNpehH
-	z7FX8joyqrFDYeMPJYsAx6rAH+4LC+wgAktdE2Sftltzn36kfEXt4ENLNZJow+JGzxEOpkunAZv
-	hdFG0FLTUZdVG+ABniOSGGz/Rc3gsGPCeY/tWWO+BDxzjGe91VBXZ+qboi8zpcCNilNhx+NopBp
-	cFuQj7dxXcP79KT5pcVkPJYCGVPZgDqh3x8F+Ye6kR2COrjC3iGLlkQa/DuOrSAAV5x+5NqIgDC
-	mPDcXaP2L3HHyW52XGZidXsah5ezeON5hrowe03fFN8s2xZy50JDQbbNQzMX1HLN1xMGd1Ht2Rr
-	TkUAkOvoQSEbzN4gwVdg7Ef2iPkKt3W0aT3pN5UsNXIB1D6RAq7IL9nlQ7IM=
-X-Received: by 2002:a05:6a00:39a3:b0:8b1:3137:d78b with SMTP id d2e1a72fcca58-8de2e3dca71mr1901923b3a.48.1796392439769;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
+        b=nSADxS4jfQMI3y6Syif/hIVx8czqldooylj7XRb2enAf2czkNgrVejBylJw1jGGv38
+         cpcC9L1GUeuhlB0bZf0ffC7SD9elDxbXaB7HyGroEI4IXDeQ6Hq88i7b9ZgN+xjwEQYL
+         D/BWBDPZOUTQKN0onM7pwOSehKYOUYb7weQDIlcSQUEMIsLL+IHvHk0hSIH3Hs0jg0Oj
+         udc2cdygQaedh99HCgKNh72O1FuF+NpAGtsqAj+olXbEMdoKOtuT/1Fp8scKHGR2qwxs
+         APxKcDHRD//IlmcZIMVPW1NIpnSdLobUTwvpjVyGPl2qzgN2PcffyU2C8VZ7UOIF7jIU
+         5gtg==
+X-Forwarded-Encrypted: i=1; AL+hErHVv0gh4Kt0nOgkXApCznAolfZWUQ4/PhMLihq7aP1bUIz3A6a9Z4E+poUm9AK5qNMDtv4d4VxfI+cf9v4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AFdDXw5rr42PoMh8zhM1zjHRBE7ybkGkUuIrJzEAOFXe7r0f5
+	qC6rqpahjwkOQU08OGRozKyI/4UE7wg5EF1eyqjfHb86NiS+JnA0hAUCkY38bH3cqRk=
+X-Gm-Gg: AZFdTZeuRMRIKfKo0am7e2cSRYCsj3rADEBIH+vDMkZd1PYL+cT68Oz5ctdPo8Zi1xx
+	tXcDYyhb7kS/+etJEIuWAK2u2FneIimFH4KE7LZiMmWX3mCUkSy3pbMAPGSeNCl/An7fzXkwkTS
+	q0S4BSjHSNJIaCeg7CijzycM3UtX101wkP9/2dkRx9WVs9LTrRnHSMV/tXT7FclIdfawaa/+YYR
+	hoN99xd+9JHmJusMs9+BuAipG5OpGTfGsXpmbKW1swfRJkcLJ6CXJGczZ+1hceT+kdZY9ycB95U
+	wbX4AwaZHabMypN/CqJkd/pl7F+3VFRedFIFve2rs+nDYSp499mseuMj2drDkCXKRk2j3o7kxfv
+	hZ7tVhwRZHf6YHeQKWvahtMO2nZ0SyEuD/6aNnKtXtEhvUwN7i1RdE/Nw6WdlZmEXa1Fc+SWAGO
+	6lar0XlVw5HNFYIZ8UHObUF034UPjzhU1YC/Cy7u/bn6ZIuq6b+8i94Z0OeHfKtHsRol4PhR1aN
+	dFGWdrttWG6t0GWjodyzeiMGDlIhE51ii8JsCKZgneIBoprsHdrx4HKowsG3ANTi0ReHZn0/GiQ
+	Qy53WUbDeQ+rM7st8CraHTUY1UtEQw22lQ==
+X-Received: by 2002:a05:600c:621b:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbeb850ed3mr38718965e9.2.1796392440151;
+        Fri, 04 Dec 2026 05:54:00 -0800 (PST)
+Received: from [10.202.112.30] ([202.127.77.110])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941c5dsm12392785ad.54.2026.12.04.05.53.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
         Fri, 04 Dec 2026 05:53:59 -0800 (PST)
-Received: from yhlee-960QFG.Davolink ([2406:5900:1044:110c:d140:cd17:6950:d2f5])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f3f95sm1611157b3a.11.2026.12.04.05.53.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:53:59 -0800 (PST)
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-To: Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] nvme-tcp: do not leave a timed-out request reachable from its queue
-Date: Fri,  4 Dec 2026 22:53:45 +0900
-Message-ID: <20261204135345.2994739-3-yhlee@isslab.korea.ac.kr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204135345.2994739-1-yhlee@isslab.korea.ac.kr>
-References: <20261204135345.2994739-1-yhlee@isslab.korea.ac.kr>
+Message-ID: <f1c990be-4a77-48d7-bb21-f21c1d708f4c@suse.com>
+Date: Fri, 4 Dec 2026 21:53:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,158 +90,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce
+ iomap feature
+To: Joseph Qi <joseph.qi@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, hch@lst.de
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
+ <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
+From: Heming Zhao <heming.zhao@suse.com>
+Content-Language: en-US
+In-Reply-To: <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-nvme_tcp_error_recovery() can only move the controller to RESETTING from
-NEW or LIVE, so a command that times out while it is CONNECTING is
-completed in place: nvme_tcp_complete_timed_out() stops the queue and ends
-the request, which frees its bio.  That does not take the request away
-from the queue, and for a queue that never reached NVME_TCP_Q_LIVE - the
-one carrying a connect or an in-band authentication command -
-nvme_tcp_stop_queue_nowait() neither shuts the socket down nor cancels
-io_work.  The send references, queue->request and the send_list and
-req_list links, are dropped only by the send path; io_work may already
-have resolved the command id; and a C2HData header leaves the receive
-context aimed at this request, where nvme_tcp_recv_data() resolves it with
-nvme_cid_to_rq() and no generation check.
+On 12/3/26 20:40, Joseph Qi wrote:
+> From: Heming Zhao <heming.zhao@suse.com>
+> 
+> As part of migrating OCFS2 DIO read/write code paths towards the modern
+> and performant iomap framework, here introduces ocfs2_map_blocks() to
+> replace the legacy, high-overhead buffer_head based block mapping
+> routines.
+> 
+> In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
+> mapping flags with the iomap API requirements.
+> 
+> Subsequent iomap integration patches will build on this core block mapping
+> routine. The implementation draws inspiration from ext4_map_blocks().
+> 
+> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> ---
+>   fs/ocfs2/aops.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
+>   fs/ocfs2/aops.h  |  2 ++
+>   fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
+>   3 files changed, 96 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+> index 4acdbb70882cd..64fcf6eb3d89b 100644
+> --- a/fs/ocfs2/aops.c
+> +++ b/fs/ocfs2/aops.c
+> @@ -126,6 +126,76 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
+>   	return ret;
+>   }
+>   
+> +/* ocfs2 never allocates in this function */
+> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+> +		    int flags)
+> +{
+> +	int err = 0;
+> +	unsigned int ext_flags;
+> +	u64 max_blocks = map->len;
+> +	u64 p_blkno, count, past_eof;
+> +	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+> +	int create = flags & OCFS2_GET_BLOCKS_CREATE;
+> +
+> +	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
+> +		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
+> +		     inode, inode->i_ino);
+> +
+> +	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
+> +					  &ext_flags);
+> +	if (err) {
+> +		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
+> +		     "block: %llu\n", inode, map->lblk);
+> +		goto bail;
+> +	}
+> +
+> +	if (max_blocks < count)
+> +		count = max_blocks;
+> +
+> +	map->pblk = p_blkno;
+> +	map->len = count;
+> +
+> +	/*
+> +	 * If we see this on a sparse file system, then a truncate has
+> +	 * raced us and removed the cluster. We treat this as a hole
+> +	 * and skip setting the iomap flags. The caller will set
+> +	 * iomap->type to IOMAP_HOLE.
+> +	 */
+> +	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
+> +		goto bail;
+> +
+> +	if (p_blkno) {
+> +		if (ext_flags & OCFS2_EXT_UNWRITTEN)
+> +			map->flags |= OCFS2_MAP_UNWRITTEN;
+> +		else
+> +			map->flags |= OCFS2_MAP_MAPPED;
+> +	}
+> +
+> +	if (!ocfs2_sparse_alloc(osb)) {
+> +		if (map->pblk == 0) {
+> +			err = -EIO;
+> +			mlog(ML_ERROR,
+> +			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
+> +			     (unsigned long long)map->lblk,
+> +			     (unsigned long long)map->pblk,
+> +			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
+> +			mlog(ML_ERROR, "Size %llu, clusters %u\n",
+> +			     (unsigned long long)i_size_read(inode),
+> +			     OCFS2_I(inode)->ip_clusters);
+> +			dump_stack();
+> +			goto bail;
+> +		}
+> +	}
+> +
+> +	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
+> +
+> +	if (create && (map->lblk >= past_eof))
+> +		map->flags |= OCFS2_MAP_NEW;
+> +
+> +bail:
+> +	return err;
+> +}
+> +
+>   int ocfs2_get_block(struct inode *inode, sector_t iblock,
+>   		    struct buffer_head *bh_result, int create)
+>   {
+> diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
+> index 114efc9111e43..8dd6edd7c1a13 100644
+> --- a/fs/ocfs2/aops.h
+> +++ b/fs/ocfs2/aops.h
+> @@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
+>   
+>   int ocfs2_get_block(struct inode *inode, sector_t iblock,
+>   		    struct buffer_head *bh_result, int create);
+> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+> +		    int flags);
+>   /* all ocfs2_dio_end_io()'s fault */
+>   #define ocfs2_iocb_is_rw_locked(iocb) \
+>   	test_bit(0, (unsigned long *)&iocb->private)
+> diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
+> index 8bee145e48887..0c2674615c3d6 100644
+> --- a/fs/ocfs2/ocfs2.h
+> +++ b/fs/ocfs2/ocfs2.h
+> @@ -515,7 +515,30 @@ struct ocfs2_super
+>   	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
+>   };
+>   
+> -#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
+> +/*
+> + * Logical to physical block mapping, used by ocfs2_map_blocks()
+> + *
+> + * This structure is used to pass requests into ocfs2_map_blocks()
+> + * as well as to store the information returned by ocfs2_map_blocks().
+> + * It takes less room on the stack than a struct buffer_head.
+> + */
+> +#define OCFS2_MAP_NEW			BIT(BH_New)
+> +#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
+> +#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
+> +#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
+> +				 OCFS2_MAP_UNWRITTEN)
+> +
 
-The send references are enough on their own.  The completion releases the
-reconnect's freeze wait and the controller goes LIVE while this queue is
-still stopped, so it is dispatched to again and the send path walks the
-freed bio:
+sashiko didn't send review result to list/me, so I past them here:
+```
+Do OCFS2_MAP_NEW, OCFS2_MAP_MAPPED, and OCFS2_MAP_UNWRITTEN need to be
+tied to BH_* bit positions?
+In ext4, EXT4_MAP_* mirrors BH_* because ext4_update_bh_state() copies
+map.m_flags directly into bh->b_state using EXT4_MAP_FLAGS.  Here,
+map->flags is never copied to or from bh->b_state, and OCFS2_MAP_FLAGS
+has no users anywhere in the series.
+Similarly, ocfs2_map_blocks() duplicates the bulk of ocfs2_get_block()
+right above it without refactoring ocfs2_get_block() to share the common
+mapping logic.
+Either share the mapping core between ocfs2_get_block() and
+ocfs2_map_blocks(), or define OCFS2_MAP_* with standalone bit positions
+and drop OCFS2_MAP_FLAGS.
+```
 
-  BUG: KASAN: slab-use-after-free in nvme_tcp_try_send_data+0xb12/0xd10
-  Read of size 8 at addr ffff888009432b70 by task kworker/0:1H/105
+I suggest keeping the current define style. Migrating direct IO to iomap
+is the first step, and we should plan to migrate buffered IO later. These
+BH_* defines may be useful at that time. If all the IO paths have been
+switched to iomap and the BH_* are no longer used, it won't be late to
+remove them.
 
-  Workqueue: nvme_tcp_wq nvme_tcp_io_work
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x53/0x70
-   print_report+0xd0/0x640
-   kasan_report+0xce/0x100
-   nvme_tcp_try_send_data+0xb12/0xd10
-   nvme_tcp_try_send+0x856/0x1140
-   nvme_tcp_io_work+0x125/0x720
-   process_one_work+0x6bb/0x1090
-   worker_thread+0x45b/0xd10
-   kthread+0x2c8/0x3b0
-   ret_from_fork+0x36e/0x5a0
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
+Thanks,
+Heming
 
-  Allocated by task 135:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x40
-   __kasan_slab_alloc+0x6e/0x70
-   kmem_cache_alloc_noprof+0x10e/0x340
-   bio_alloc_bioset+0x214/0x1130
-   blkdev_direct_IO+0xd6c/0x1900
-   blkdev_write_iter+0x756/0xdc0
-   vfs_write+0x5d2/0xcd0
-   ksys_write+0xf7/0x1c0
-   do_syscall_64+0xdf/0x4c0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-  Freed by task 105:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x40
-   kasan_save_free_info+0x3b/0x60
-   __kasan_slab_free+0x57/0x80
-   kmem_cache_free+0x1b8/0x380
-   mempool_free+0xbd/0x110
-   bio_free+0x1ab/0x250
-   blk_update_request+0x229/0x10e0
-   blk_mq_end_request+0x48/0x70
-   nvme_tcp_timeout+0x7d3/0xc20
-   blk_mq_handle_expired+0x256/0x420
-   bt_iter+0x24b/0x340
-   blk_mq_queue_tag_busy_iter+0x587/0x12a0
-   blk_mq_timeout_work+0x39e/0x4e0
-   process_one_work+0x6bb/0x1090
-   worker_thread+0x45b/0xd10
-   kthread+0x2c8/0x3b0
-   ret_from_fork+0x36e/0x5a0
-   ret_from_fork_asm+0x1a/0x30
-
-So retire the request first: the command id, while the socket is still up;
-then cancel_work_sync(), which lets a resolve already in flight finish;
-then the send references under send_mutex; then the receive context and
-the completion under the socket lock, which the receive path holds across
-read_sock().  Retiring the id last does not work - the lock serialises the
-receive path but does not order it, so an io_work armed after the cancel
-can take it first and resolve with the generation still unchanged.
-
-Fixes: 236187c4ed19 ("nvme-tcp: fix timeout handler")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
----
- drivers/nvme/host/tcp.c | 46 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
-
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 62a594b8ab9bfa..b89d763372b5c2 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -3031,13 +3031,59 @@ static void nvme_tcp_submit_async_event(struct nvme_ctrl *arg)
- 	nvme_tcp_queue_request(&ctrl->async_req, true);
- }
- 
-+static void nvme_tcp_drop_queue_ref(struct nvme_tcp_request *req)
-+{
-+	struct nvme_tcp_queue *queue = req->queue;
-+
-+	mutex_lock(&queue->send_mutex);
-+
-+	if (queue->request == req)
-+		queue->request = NULL;
-+
-+	/* a single entry cannot be unlinked from a lockless list */
-+	nvme_tcp_process_req_list(queue);
-+	if (!list_empty(&req->entry))
-+		list_del_init(&req->entry);
-+	init_llist_node(&req->lentry);
-+
-+	mutex_unlock(&queue->send_mutex);
-+}
-+
-+/* the data and digest paths resolve this id without a generation check */
-+static void nvme_tcp_drop_recv_ctx(struct nvme_tcp_request *req)
-+{
-+	struct nvme_tcp_queue *queue = req->queue;
-+	struct nvme_tcp_data_pdu *pdu = (void *)queue->pdu;
-+
-+	if (nvme_tcp_recv_state(queue) == NVME_TCP_RECV_PDU)
-+		return;
-+
-+	if (nvme_cid_to_rq(nvme_tcp_tagset(queue), pdu->command_id) !=
-+	    blk_mq_rq_from_pdu(req))
-+		return;
-+
-+	nvme_tcp_init_recv_ctx(queue);
-+}
-+
- static void nvme_tcp_complete_timed_out(struct request *rq)
- {
- 	struct nvme_tcp_request *req = blk_mq_rq_to_pdu(rq);
- 	struct nvme_ctrl *ctrl = &req->queue->ctrl->ctrl;
-+	struct sock *sk = req->queue->sock->sk;
-+
-+	if (blk_mq_request_started(rq) && !blk_mq_request_completed(rq))
-+		nvmf_retire_timed_out_command(rq);
- 
- 	nvme_tcp_stop_queue(ctrl, nvme_tcp_queue_id(req->queue));
-+
-+	cancel_work_sync(&req->queue->io_work);
-+	nvme_tcp_drop_queue_ref(req);
-+
-+	/* the receive path holds this across read_sock() */
-+	lock_sock(sk);
-+	nvme_tcp_drop_recv_ctx(req);
- 	nvmf_complete_timed_out_request(rq);
-+	release_sock(sk);
- }
- 
- static enum blk_eh_timer_return nvme_tcp_timeout(struct request *rq)
--- 
-2.43.0
+> +struct ocfs2_map_block {
+> +	u64 pblk; /* physical block# */
+> +	u64 lblk; /* logical block# */
+> +	u64 len;  /* number of block */
+> +	unsigned int flags;
+> +};
+> +
+> +/* Flags used by ocfs2_map_blocks() */
+> +#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
+> +
+> +#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
+>   
+>   /* Useful typedef for passing around journal access functions */
+>   typedef int (*ocfs2_journal_access_func)(handle_t *handle,
 
