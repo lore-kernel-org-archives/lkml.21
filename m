@@ -1,116 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378757;
-	b=B+c2zX1B85UCvD6T0CExPhWb2DkSaXlidi/MbJdIyM/5Hi3ZyIhve/POs18+TYIQT01f
-	 yH0Q18EBFX8GDmBzeCWvsgcXoNzIEbyWSHbEyZjvw3j3kTveGfKkTmFwlHaCevHrPTRYR
-	 y70nJEFublps2RVvhzFEx9yNmKf0q2cK7+Udt6UUb2qjxoUM7ujsx4oq+lWuGmiNUCG4U
-	 rQHY0flj19nKU+ilB9Ge2Lu8WLv9lPpNf5qYCwZs9POF24STxs/nfcjHjQIEFvdmz9Ck1
-	 V367Z+3doEbMYQMLHEeGGxgJiZmgJv+cVnRthkwVvmkqOJKetL2KfAhZTJXMAgd1eZA==
+	t=1796378836;
+	b=zwISnbDmyw7XvIrdGlRBiE2UBCK2mUJOs9SStyMFgcLa6zuZFKOO7kdaklR4jxksUrfC
+	 4Nyc6C9yXv03P1XwvQWxF25CWwKht5O7lZh35MVPurRvmOhr1T3HXRozIm6Al5SKDqqGi
+	 x058mknZq5O28hy1ywgc1dxNGsr/ML3r3xbXZQljU3vtHgVjF96ttxC8csCegBxi4XB68
+	 Dqbf+cdgB/NiyEF+4qIOXFywk2taALMVixQrRAwyPRN3G2sljI5N+gEl1nJuSds+fq8PU
+	 Qo+T2QWRvOrbHX9jjbr/JbvOiHPILEt2xKsJ+i8bbzOOf75/kx2G8bkQJhMk91N8wuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378757;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=ypv4b3VUG1AJ5rg5zldwgiYw2SOaMYSEDb5CzwAJ+rw=;
-	b=C+HD+y4VlIN4qej9BJle5tWkha1JzgQs41bTxWMNzS0tLtpnNCdElWsDlybtNZ6wLWLF
-	 M5tLh15LfQTmH2B72x1O67iMwXPqvRSN19eeqI19YdA3oY+10YnVpkfCPaNZmquKRiznB
-	 yWnPMpQU+r3Ho2LKhsqjLTGwdy3EJDvKm7qrMdO7zmkNDiPCOoi+3IGaKsrtmPbRbguRw
-	 KTM8pcLeQAP4S2PpXEJCxC0sRnBmygrRtQPMwIXIekVMD4gjKzndyun2r5JrYwjTXbkLI
-	 FIasTTldAvGJF+kAuVhSAOdIDI0N8Yt+l/ZqskicP2oli4BAs8aIyZ16n25LFf36Xwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=I3Up84nsBjzexlRVJWIFxnTokBcEJ0ExKHTre12EQdU=;
+	b=UQcBhry18LtScs0fQQrO3YIqDnKEq1ZV78jN5+3SM91MUuZntjP2lEDIaPgW/LsHKVzR
+	 nDId+lPIE/r/+SnOWMCY09WP11uIzjY7KWxzGDrUxyG0Ssg7l/U3iQoxrwx5f03xw6Way
+	 hM3HtreDvmCP0aS3ayqgIWSLlS0KFsolF83akmUf7zl8mvItXeVDGFlg16rlCG4YzIpiq
+	 Cof7CD16ooaJttpQroa9t0HEVz1s63LzcyLQZQ7nOopHiPgcn2JLtzXKohGeq+pE+oogY
+	 dtEiCof6lU9OpEJUR34rfsI1gkrBVHF1T4pjDDqOmapEl9dIGb+QqLUW6NqfyQ1k3vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TjIWbyAm;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vo8iHm8j;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TjIWbyAm;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vo8iHm8j;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUxFMRdj;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B8B606A322;
-	Fri,  4 Dec 2026 10:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B8B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3835606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:07:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3835606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TjIWbyAm;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vo8iHm8j;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TjIWbyAm;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vo8iHm8j
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 6FBE05D2E9;
-	Fri,  4 Dec 2026 10:05:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796378752; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ypv4b3VUG1AJ5rg5zldwgiYw2SOaMYSEDb5CzwAJ+rw=;
-	b=TjIWbyAmibe+kytT8g0jp7dssaCGt8UlwqnthcGy+nHtHaqMYLKBix/7MZD0J9EukLSwep
-	COQ35RTdEwh80CBKyzLFK26xmQbYyuKfeDJFdB4qZUtxbNnwvE7ohlQN03kX2iglw9jDkN
-	ivSpLMJHxWcJ903fWYRvlvXFyiNEgnQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796378752;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ypv4b3VUG1AJ5rg5zldwgiYw2SOaMYSEDb5CzwAJ+rw=;
-	b=Vo8iHm8jXDxFTI36jI8gPkJu7mdOwvfbEfmWaHhgXQti1LlJmG69XWP1pNWDXrTqEbwpZQ
-	ie/KwiOUH335uzCg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=TjIWbyAm;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Vo8iHm8j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796378752; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ypv4b3VUG1AJ5rg5zldwgiYw2SOaMYSEDb5CzwAJ+rw=;
-	b=TjIWbyAmibe+kytT8g0jp7dssaCGt8UlwqnthcGy+nHtHaqMYLKBix/7MZD0J9EukLSwep
-	COQ35RTdEwh80CBKyzLFK26xmQbYyuKfeDJFdB4qZUtxbNnwvE7ohlQN03kX2iglw9jDkN
-	ivSpLMJHxWcJ903fWYRvlvXFyiNEgnQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796378752;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ypv4b3VUG1AJ5rg5zldwgiYw2SOaMYSEDb5CzwAJ+rw=;
-	b=Vo8iHm8jXDxFTI36jI8gPkJu7mdOwvfbEfmWaHhgXQti1LlJmG69XWP1pNWDXrTqEbwpZQ
-	ie/KwiOUH335uzCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DAB741352B;
-	Fri,  4 Dec 2026 10:05:50 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id rO2DKH6QEmsZOwAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Fri, 04 Dec 2026 10:05:50 +0000
-Date: Fri, 4 Dec 2026 10:05:49 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Qu Wenruo <wqu@suse.com>
-Cc: Brahmajit Das <listout@listout.xyz>, dsterba@suse.com, 
-	linux-btrfs@vger.kernel.org, clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
-	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>, 
-	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, willy@infradead.org, jack@suse.cz, hch@lst.de
-Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
- gets dirtied
-Message-ID: <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
-References: <20261202041853.4184717-1-listout@listout.xyz>
- <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
- <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUxFMRdj
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so502265f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:07:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796378834; x=1796983634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I3Up84nsBjzexlRVJWIFxnTokBcEJ0ExKHTre12EQdU=;
+        b=pUxFMRdjeLPeIlRP8KTqKQ6Y4Zcm24NLtADyWesWJESfR5MhBdHyHHJHB9r8lu6JSF
+         y3AqfHZ01yTEdfSZtN66gEpJ3xUvdW/k2ohSJdj0B475w4LVzDYoeqUGiJIVtkW++CIX
+         Qnfzn+yxi2rggv5xPAb52NlIhI5r962hfF51WSpOgnwHvUW08wwyHwR2pbKMro/KQuN5
+         28llcMhL1+omcX+yxWr0o4KgNtC5dxWc58s9Zkv9IAY2EltHBswUrQuNLjienOpSB9yA
+         Jr6HNK5eP2/9YEa9AvusXPXs0pN/Vja4munJadlnKTvUpOBI4KZbY49Ansfnp00j/9Qb
+         o85w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796378834; x=1796983634;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I3Up84nsBjzexlRVJWIFxnTokBcEJ0ExKHTre12EQdU=;
+        b=nEkE1BohYrrLzd4cfg5eE2MRsoX7f3ML7aw+ivOn3ParRsYdUV6IfVwz/gsedZ4mib
+         vwhg/Gz+g3o8r6VTzVi7Zyq4MGum4u/Esvqe/EhhsCASm4IBaNOwwbXNRSrEepZmgJWc
+         hFNOQ8ciTHt8rNZPbvuu4qoPUcxJ+aIWJJ8wjfsMXlrTPi0DA/9BpwdfHfkyWBK8aqol
+         YEryr1UIxdqP1x66Nj5fwdfxVU8zGxMLn2j46nDF1L3SBODBCr7JtjqR8eGvgdKiLwR+
+         WOE9T97MS8ZfEEty1ij0fO0MmWLyHgNbNcrA8VFUO87SOr+KFyTCMUxSRF2hGBNKjtiK
+         dcWA==
+X-Forwarded-Encrypted: i=1; AL+hErEMWkMXPkobmVQd2fN7CDgozPVqsu9mZT9lo0ZFIpIhEGtEvOVT4uaKCtNHnz/3Ew8aT0PJq8thelvL41Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GirNC+fSJ2r5nFo7LKbJdWHHBtUxUb9T1aqUWZFMuYET/oJKE
+	gwdf+OWqoXe9IEVgKAUV0ljsZAAE8yZT9mp4VRlmVCjZ2EB/0meFggQ4
+X-Gm-Gg: AZFdTZfqZvxwQmZVDALGI07v1uJsOzgI9ls04LrzEv5OaiVMhqDoKWAghql66Qtc1Xj
+	Z6bQYPNKSRMZPEP2lFKcspTQBUFMtjZUG3i4gS9/bqZnRCWUdmV2UFX1c+F/qWFa94gVTEN3zUK
+	xQtUSwJJMNYgDKI/YbUJoWJ7XELNzrtnq0jrQGESjp97g+u5sCnTxKx2Van8j4u6Ymb6veOWk6d
+	i2mO1w/Tq4fH/FXlu7p9qoVd0sSxxIwz/yoGfgUAGZVLsyJNcus8pFeUSTFLIAWuBhkb7xD3wvd
+	uFYTalDuBgvRBjTB4DCc6cM3yv75Aiq84H4eFxNfasS8GnchDmamjs8YGzYKE73JjirjQVj/Pr8
+	02zuysl+61xWemNole1LoRi0fZilI2n43KuIVM8NAW9FCMmoryO3Bdxek8GjLwxSGKC7fqEsJ7W
+	LSVjgFCyFaZD4BIBkSxeddCS+fWs+fXkPskheYWZVlv0Z0OtbXYkJ6T+Xo0Arqk1F6TGXHEjlUA
+	YSetKPVSs0LYedl/8VWAJHXjt7JAT8+8mblBqRiDcBM9oH3hso1c5uP9r77KaQNRzr0vnh2dpeX
+	GpNn3lDJIFKxAWzqonSACQN1W5+oY/PIf60wkO52cr2A6qN0CjI=
+X-Received: by 2002:a05:600c:1d05:b0:4bb:53e4:a7cc with SMTP id 5b1f17b1804b1-4bbeb8d1ffbmr24095195e9.30.1796378834233;
+        Fri, 04 Dec 2026 02:07:14 -0800 (PST)
+Received: from thinkpad ([2a00:1370:81ac:4181:10b1:754b:3cfe:5139])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm4342699f8f.58.2026.12.04.02.07.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:07:13 -0800 (PST)
+From: Andrey Zakharov <dedemorow@gmail.com>
+To: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org
+Cc: hpa@zytor.com,
+	david@davidgow.net,
+	raemoar63@gmail.com,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-kernel@vger.kernel.org,
+	Andrey Zakharov <dedemorow@gmail.com>
+Subject: [PATCH] x86/e820: Add KUnit tests for append_e820_table()
+Date: Fri,  4 Dec 2026 13:07:01 +0300
+Message-ID: <20261204100701.114566-1-dedemorow@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,125 +103,264 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
-X-Rspamd-Queue-Id: 6FBE05D2E9
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	TAGGED_RCPT(0.00)[d6f123d4060990f0f3ff];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Score: -12.01
 
-+CC willy, jack, hch
+The existing e820 KUnit tests cover the table sanitizing and range
+update helpers only. Add tests for append_e820_table(), which copies
+the entries of the BIOS-provided map into the e820 table. It returns
+-ENOENT for an empty input and -EINVAL for an entry that wraps around
+the address space.
 
-On Fri, Dec 04, 2026 at 07:13:08AM +1030, Qu Wenruo wrote:
-> 
-> 
-> 在 2026/12/3 23:58, Pedro Falcato 写道:
-> [...]
-> > > When the read completes, the folio is re-dirtied without notifying the
-> > > fs:
-> > > 
-> > >    bio_release_pages()
-> > >      folio_mark_dirty()
-> > >        btrfs_data_dirty_folio()
-> > >          filemap_dirty_folio()
-> > 
-> > FWIW, this sounds like a variant of
-> > https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
-> > (which I will respin soon)
-> 
-> One assumption doesn't meet the current code.
-> 
-> >  - ->dirty_folio() relies on buffers/IFS/etc being attached to the
-> >   folios. It _cannot_ attach them itself, as dirty_folio() cannot
-> >   block.
-> 
-> Iomap is already attaching it:
-> 
-> iomap_dirty_folio()
->   ifs_alloc(inode, folio, 0);
->     gfp = GFP_NOFS | __GFP_NOFAIL;
->     ifs = kzalloc_flex(..., gfp);
-> 
-> Either it's already a bug, or we won't hit such folio without private for
-> the non-sleeping routes.
+To see what append_e820_table() hands over without touching the real
+table, e820__range_add() is redirected with a KUnit static stub and the
+test records the arguments of each call. append_e820_table() is made
+visible to the tests with VISIBLE_IF_KUNIT, and its prototype is
+declared under CONFIG_KUNIT in asm/e820/api.h.
 
-This is, strictly speaking, a bug. Per Documentation/filesystems/locking.rst:
+The new tests cover an empty input, entries keeping their order and
+types, an entry wrapping around the address space, entries of zero
+size and an entry ending at the end of the address space.
 
-locking rules:
-	All except dirty_folio and free_folio may block
+The approach and the first test follow a sketch by David Gow.
 
-I think currently, de facto, it's not very likely to be hit[1]. Mostly because,
-for writenotify filesystems/VMAs, you'll always trip over ->page_mkwrite()
-(marking the folio dirty), and cleaning will always write-protect it before
-clearing the dirty flag off the folio.
+Tested with kunit.py on x86_64 and i386: 25 of 25 tests pass (the 20
+existing ones and the 5 new ones). Breaking append_e820_table() in five
+different ways makes the new tests fail. One of those runs printed no
+KTAP output and worked when repeated without changes; I did not find
+out why. Not tested: real hardware.
 
-[1] I _think_ there are ways to hit it, if you go down funky folio_cancel_dirty()
-paths.
+Suggested-by: David Gow <david@davidgow.net>
+Signed-off-by: Andrey Zakharov <dedemorow@gmail.com>
+---
+Hi,
 
-> 
-> > 
-> > > 
-> > > If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
-> > > touch any btrfs state, and the next writeback calls folio_invalidate()
-> > > on a folio without private, triggering the above ASSERT() in the
-> > 
-> > ? why is writeback calling folio_invalidate()?
-> 
-> If a folio is beyond EOF, we have no need to write it, thus can go
-> invalidating it directly.
+This applies on top of "x86/e820: Add KUnit tests for table sanitizing
+and range update", which is still waiting for review:
+https://lore.kernel.org/all/20261126223400.1549478-1-dedemorow@gmail.com/
 
-Why would you not rely on truncation itself to invalidate it?
+David Gow suggested this follow-up in that thread. Would you rather
+receive it only after the first patch is applied? I am happy to hold it
+back and resend it then.
 
-> 
-> Or is there any better solution from the perspective of MM?
+Based on next-20261126 plus the patch above.
 
-My understanding is that the truncation logic should correctly handle
-the semantics you want. 
+ arch/x86/include/asm/e820/api.h |   4 +
+ arch/x86/kernel/e820.c          |   6 +-
+ arch/x86/kernel/e820_kunit.c    | 140 ++++++++++++++++++++++++++++++++
+ 3 files changed, 149 insertions(+), 1 deletion(-)
 
-As for the GUP problem, yes, this is yet another issue. It is known.
-->dirty_folio() implementations cannot assume the memory allocation will
-succeed. And there's no possible fallback to "failure to dirty a folio".
-
-The real solution (in my series) is to simply not discard this at-will.
-invalidate_folio() seems to be yet another variant of this issue.
-
-For what it's worth, I observed a similar issue in mm/truncate code. I don't
-know what the correct approach would be. Keep the private around for GUP pins?
-Reject the truncate altogether?
-
-(I don't think it's possible to do this last option; keeping the private is
-also weird, and I don't see how you can possibly ditch it after the folio is
-orphaned)
-
+diff --git a/arch/x86/include/asm/e820/api.h b/arch/x86/include/asm/e820/api.h
+index bbe0c8de976c..a3bbecf54df0 100644
+--- a/arch/x86/include/asm/e820/api.h
++++ b/arch/x86/include/asm/e820/api.h
+@@ -20,6 +20,10 @@ extern void e820__range_remove(u64 start, u64 size, enum e820_type filter_type);
+ extern u64  e820__range_update_table(struct e820_table *t, u64 start, u64 size, enum e820_type old_type, enum e820_type new_type);
+ 
+ extern int  e820__update_table(struct e820_table *table);
++
++#if IS_ENABLED(CONFIG_KUNIT)
++int append_e820_table(struct boot_e820_entry *entries, u32 nr_entries);
++#endif
+ extern void e820__update_table_print(void);
+ 
+ extern unsigned long e820__end_of_ram_pfn(void);
+diff --git a/arch/x86/kernel/e820.c b/arch/x86/kernel/e820.c
+index 0967b485f38b..105ae9858f12 100644
+--- a/arch/x86/kernel/e820.c
++++ b/arch/x86/kernel/e820.c
+@@ -16,6 +16,9 @@
+ #include <linux/sort.h>
+ #include <linux/kvm_types.h>
+ 
++#include <kunit/static_stub.h>
++#include <kunit/visibility.h>
++
+ #include <asm/e820/api.h>
+ #include <asm/setup.h>
+ 
+@@ -184,6 +187,7 @@ __init static void __e820__range_add(struct e820_table *table, u64 start, u64 si
+ 
+ __init void e820__range_add(u64 start, u64 size, enum e820_type type)
+ {
++	KUNIT_STATIC_STUB_REDIRECT(e820__range_add, start, size, type);
+ 	__e820__range_add(e820_table, start, size, type);
+ }
+ 
+@@ -446,7 +450,7 @@ __init int e820__update_table(struct e820_table *table)
+  *
+  * Sanity-check it while we're at it..
+  */
+-__init static int append_e820_table(struct boot_e820_entry *entries, u32 nr_entries)
++__init VISIBLE_IF_KUNIT int append_e820_table(struct boot_e820_entry *entries, u32 nr_entries)
+ {
+ 	struct boot_e820_entry *entry = entries;
+ 
+diff --git a/arch/x86/kernel/e820_kunit.c b/arch/x86/kernel/e820_kunit.c
+index efd0323bcfc8..2a7f05da0912 100644
+--- a/arch/x86/kernel/e820_kunit.c
++++ b/arch/x86/kernel/e820_kunit.c
+@@ -8,7 +8,10 @@
+  *
+  * The layouts are written in units of one 4K page.
+  */
++#include <kunit/static_stub.h>
++#include <kunit/test-bug.h>
+ #include <kunit/test.h>
++#include <linux/errno.h>
+ #include <linux/init.h>
+ #include <linux/limits.h>
+ #include <linux/sizes.h>
+@@ -337,6 +340,138 @@ static void __init range_update_several_entries(struct kunit *test)
+ 			E820_TYPE_RAM, E820_TYPE_NVS, PG(2), exp, ARRAY_SIZE(exp));
+ }
+ 
++/*
++ * append_e820_table() adds every firmware entry to the kernel table with
++ * e820__range_add(). The tests replace that function with a stub which only
++ * records its arguments, so the real E820 table is never touched.
++ */
++struct range_add_log {
++	u32 nr;
++	struct e820_entry calls[8];
++};
++
++#define BOOT_E(a, s, t)    { .addr = PG(a), .size = PG(s), .type = (t) }
++
++static void __init fake_e820_range_add(u64 start, u64 size, enum e820_type type)
++{
++	struct kunit *test = kunit_get_current_test();
++	struct range_add_log *log = test->priv;
++
++	if (log->nr >= ARRAY_SIZE(log->calls)) {
++		KUNIT_FAIL(test, "too many e820__range_add() calls");
++		return;
++	}
++	log->calls[log->nr].addr = start;
++	log->calls[log->nr].size = size;
++	log->calls[log->nr].type = type;
++	log->nr++;
++}
++
++static struct range_add_log *__init stub_range_add(struct kunit *test)
++{
++	struct range_add_log *log = kunit_kzalloc(test, sizeof(*log), GFP_KERNEL);
++
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, log);
++	test->priv = log;
++	kunit_activate_static_stub(test, e820__range_add, fake_e820_range_add);
++	return log;
++}
++
++static void __init expect_range_add_log(struct kunit *test,
++					const struct range_add_log *log,
++					const struct e820_entry *exp, u32 n)
++{
++	u32 i;
++
++	KUNIT_ASSERT_EQ(test, log->nr, n);
++	for (i = 0; i < n; i++) {
++		KUNIT_EXPECT_EQ_MSG(test, log->calls[i].addr, exp[i].addr, "call %u addr", i);
++		KUNIT_EXPECT_EQ_MSG(test, log->calls[i].size, exp[i].size, "call %u size", i);
++		KUNIT_EXPECT_EQ_MSG(test, (u32)log->calls[i].type, (u32)exp[i].type,
++				    "call %u type", i);
++	}
++}
++
++static void __init append_empty(struct kunit *test)
++{
++	struct boot_e820_entry unused = {};
++	struct range_add_log *log = stub_range_add(test);
++
++	KUNIT_EXPECT_EQ(test, append_e820_table(NULL, 0), -ENOENT);
++	KUNIT_EXPECT_EQ(test, append_e820_table(&unused, 0), -ENOENT);
++	KUNIT_EXPECT_EQ(test, log->nr, 0);
++}
++
++/* Entries are added one by one in firmware order, and the types are passed on as they are. */
++static void __init append_keeps_order_and_types(struct kunit *test)
++{
++	struct boot_e820_entry in[] = {
++		BOOT_E(8, 1, E820_TYPE_ACPI),
++		BOOT_E(0, 2, E820_TYPE_RAM),
++		BOOT_E(4, 1, E820_TYPE_SOFT_RESERVED),
++		BOOT_E(6, 1, 99),
++	};
++	static const struct e820_entry exp[] = {
++		E(8, 1, ACPI), E(0, 2, RAM), E(4, 1, SOFT_RESERVED),
++		{ .addr = PG(6), .size = PG(1), .type = 99 },
++	};
++	struct range_add_log *log = stub_range_add(test);
++
++	KUNIT_EXPECT_EQ(test, append_e820_table(in, ARRAY_SIZE(in)), 0);
++	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
++}
++
++/* The first entry that wraps around ends the scan, the entries after it are ignored. */
++static void __init append_wrapping_entry_stops(struct kunit *test)
++{
++	struct boot_e820_entry in[] = {
++		BOOT_E(0, 1, E820_TYPE_RAM),
++		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_8K, .type = E820_TYPE_RESERVED },
++		BOOT_E(4, 1, E820_TYPE_RAM),
++	};
++	static const struct e820_entry exp[] = { E(0, 1, RAM) };
++	struct range_add_log *log = stub_range_add(test);
++
++	KUNIT_EXPECT_EQ(test, append_e820_table(in, ARRAY_SIZE(in)), -EINVAL);
++	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
++}
++
++/* An empty entry is not an error, even though start - 1 wraps around for start 0. */
++static void __init append_zero_size_entries(struct kunit *test)
++{
++	struct boot_e820_entry in[] = {
++		BOOT_E(5, 0, E820_TYPE_RAM),
++		BOOT_E(0, 0, E820_TYPE_RESERVED),
++	};
++	static const struct e820_entry exp[] = { E(5, 0, RAM), E(0, 0, RESERVED) };
++	struct range_add_log *log = stub_range_add(test);
++
++	KUNIT_EXPECT_EQ(test, append_e820_table(in, ARRAY_SIZE(in)), 0);
++	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
++}
++
++/* The last page of the address space is valid, one byte more is not. */
++static void __init append_end_of_address_space(struct kunit *test)
++{
++	struct boot_e820_entry last[] = {
++		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_4K, .type = E820_TYPE_RAM },
++	};
++	struct boot_e820_entry over[] = {
++		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_4K + 1, .type = E820_TYPE_RAM },
++	};
++	static const struct e820_entry exp[] = {
++		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_4K, .type = E820_TYPE_RAM },
++	};
++	struct range_add_log *log = stub_range_add(test);
++
++	KUNIT_EXPECT_EQ(test, append_e820_table(last, ARRAY_SIZE(last)), 0);
++	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
++
++	log->nr = 0;
++	KUNIT_EXPECT_EQ(test, append_e820_table(over, ARRAY_SIZE(over)), -EINVAL);
++	KUNIT_EXPECT_EQ(test, log->nr, 0);
++}
++
+ static struct kunit_case __refdata e820_test_cases[] = {
+ 	KUNIT_CASE(update_table_too_few),
+ 	KUNIT_CASE(update_table_overflow),
+@@ -358,6 +493,11 @@ static struct kunit_case __refdata e820_test_cases[] = {
+ 	KUNIT_CASE(range_update_no_match),
+ 	KUNIT_CASE(range_update_clamps_size),
+ 	KUNIT_CASE(range_update_several_entries),
++	KUNIT_CASE(append_empty),
++	KUNIT_CASE(append_keeps_order_and_types),
++	KUNIT_CASE(append_wrapping_entry_stops),
++	KUNIT_CASE(append_zero_size_entries),
++	KUNIT_CASE(append_end_of_address_space),
+ 	{}
+ };
+ 
 -- 
-Pedro
+2.56.1
+
