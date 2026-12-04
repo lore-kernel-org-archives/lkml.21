@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364753;
-	b=v3Ed3dau69bxvm8b3brN81qRTTzEOT08Qr5h1GpZ89+L333ChJL6nKCZdBCXaUm2I33N
-	 ZmvLBYyHML/S6auaJH6Nyae+mCGI/jTZk3xBk5W1QkcVcO6dYP7q9Hy9kEiEKKdRc3f43
-	 zrl9JOt6VKiRRGk2cpHvK3gNTVQYVdaFA9Z3gMQm4tdkegO3ZdbchqCxOBrYBWxCBzYr1
-	 NdZNqI/TKZIMu4F6ZKAE3EZv78I+Xz0PbXCsa0dMCLpgtqBxOoF21Rp7v4g0mKDv8XAub
-	 5nq5yZEKfUctro1cnhh/1sHYxRuWCWBWCfCedri4EwGjtw5P0saZhEsj6s7Hd+0sbAQ==
+	t=1796364763;
+	b=Lj1KrK3NHLH0j1EKjR4P97ASXZMo9nVvOkkd1Gg1phhLPCdRtFHbnkY4NlE61l1lvDXF
+	 EzAAqgTdiaJvJslcHHe9pStbvvuxuihMKK4XAR9N4IfKxvZwJpRvWIph3XUhZDSdbUjSH
+	 HK73aH0E5LU3mWN32HpAFyvgYi+neDi4qp8rcwa8lVPue4CJIwkILoT7UE/q6+GPV1Sem
+	 RTHWgeAVHR8jxIH60ayGuewRsixj9bFp4dtlz9gElS3eUMZ0U0Tw9DpBxZOsAvRWwDv1g
+	 d5FaTMdJ2s6/7YBX/6HHTcYmPj8EdGMjZ0AbFHjIv36MdMY1A+YztcpYsBbxZYjI57g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Nf83BKvv+ifqjWryAIJyALDbQAvLYQcGPoMh8E4thTs=;
-	b=0TgntB8IZk2fkdKNmL31O2J+fisYOyjFwC1aP+qyP9MvL7dwu5We8Ey22KKT1GZhL4I3
-	 uNmSHbT+YGHvkuCwB6oiPDzzERDC/9+piGRsXN5/4TI+Bu14LTi3SbdKWgWn7YKIaPQxq
-	 OZ9d/qoA9olVlY2iNAVibhuMJ8UQxnjdxbgACgmKp6UpX1iL2bXVhPgtiLesffZGF7ItN
-	 bNtx78UcBcD4ByjX4btYupsotfgEf+44MHgxGIPxZx3yUEiZZIzeb92HB4opNEJtzhXcN
-	 pHgRqL3YgP2xpJ9SPgvpPvbWDvBQxSY09UHKFFyPXFJ6dPryLpvJkYW8lLbURnaGHiQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=c7Dqt+t4/ptxbiquQNWHPDEMa7wJaLJ7c3MDJnItJTQ=;
+	b=Spo7xDLGFyoRAUd9bhBdK0bxZW3QRBycMZqNzZarNe5vacRTHrxQn+UvpnUjTKe/gPDF
+	 +gG32xkfCjMbGGkQqp6N0RQ9sydwgweM66fgkiE21KtnphcEkLQ7tCRvaEHb/Jvlw9Poz
+	 x+WmkNp9ErvZ8h2m2fMFeoj0dqwqjPrktpbU0xywcepAzgOegptmFAa8sDIkIm92N0xKA
+	 WEfCUxbvZSJLlJ2ZK5XU/TYvpU+PRPXKIdmjVU9qxFdofC8hvzsqiEv6pEjGRqJaTJD7c
+	 O8ucKOeh6yww51LCUaxN1j0bgixiDSfWJghmdy31RJkdHRpOK9BThfs590GhuT4y7Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gkahHv1U;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8XeDQtf;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F21606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F21606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9B6606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9B6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gkahHv1U
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3846d5f54c1so799602eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:12:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8XeDQtf
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5bccecba199so504530e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:12:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796364752; x=1796969552; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nf83BKvv+ifqjWryAIJyALDbQAvLYQcGPoMh8E4thTs=;
-        b=gkahHv1U0qRRtKLU314gdFbuveZw2uAVbq6EugXIPHxNSNLDI8/gzoQ3d6OhbrBmYF
-         2dC/O4+6KbbEFfE03DUhUcuAECLQG8LaUzFu7EvKHh7m9SCM2VK8GK37jCWqxaMenBxE
-         lvw3uxzt9IsyTxPIiQHR3OBVhrwGrzXcQvtsZKOYu6CHXXoey2mn+duGAziZYUnjqYc/
-         2YbezFWdLpzXt5mp9Q0TBVsiCmP6y5417lxziiZUzXDsz7qF9nklNDrcxtvA3qqQFRRE
-         Zobz50YGy26K0/y4uwgx5Sx1ZSeGPXRkXiUBe5uc7re5fEHXkIV8+qKGPDuNdzazj2ts
-         IRFQ==
+        d=gmail.com; s=20260707; t=1796364761; x=1796969561; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c7Dqt+t4/ptxbiquQNWHPDEMa7wJaLJ7c3MDJnItJTQ=;
+        b=W8XeDQtfsQsuefIZkGy6aj7OlYGSRXHj/Om52K8T6nXadnAHaZrhMwFzjIHVyYhIuq
+         IYCjb8fnax2WhyoSFuUuFSfaNsd3ycz2Z4+c0k/tI2yRDkFrURkWRanOGTGB175MQlJ5
+         9NeFuqnHsKndQbROgAfv4kKEJM+zyeWpAZkwBy0WZKsji5rFXhEVPQaTqLXDZav2EirO
+         LPogJvirRzamWPO/Z5UjLDZwL0tmBOTE33jbiH5+Mj57KOdwFpOyxUum5nI95/uAgHne
+         ocSbDsrsqG0GNkES0gIpNHa+R1j5lhOkyiCGO7lZWm5wgTAKPrw3YCnGTmt9pJE0UuP/
+         zTJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364752; x=1796969552;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nf83BKvv+ifqjWryAIJyALDbQAvLYQcGPoMh8E4thTs=;
-        b=Al6Q0iqzZRRXA0I4eKs/pKotnr5BtT7J5YAS3RJH3aNvkwCsMmsRwBpBlhWvB4S0Yi
-         qCPzGX8DtnlO1vEvt3eb/tgsvWngo3+9+MVsShp2NGkAKOXsyJU2ZQOHPir4pgga0Jvi
-         Apo4r/yjy9YMBEh3uXsC+7N5pbRsxw2BuD8eLgCvI3pX97UMg5NlptBY7C027tXFk434
-         UAut98qrPT23a5cbgGqxih1ktXpPC/3D23xri/dDzLJ0lH2RoF1oG4D3CePOREDoqJeM
-         wZ/RhvapnUjPl59hWKwai96ee+pdsUaxclQUVTmY5RFJSD+jq/IGsf4l7IxiRmzKhNYE
-         qvzw==
-X-Forwarded-Encrypted: i=1; AL+hErFZDMKkxmgCYMlg7qlBAU6pauq8NQ1TrbWYhxm85FTrswBozf1415CPFnxU2o+CoC6ksi+mzGg6vHTEpMM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+e47U6MprGmGZTA9ozUyAQWncoBF7qRJjOSTXP2GZJQoZ8/Ncu
-	+eMQzDuGdUJF5JN6fZp5IQtCPzKf0w2VnaKxJK5QSWQIpMwFMu/j1LwnmCgMWDzcvrMdCACa3ZE
-	1yvORfa+skQ==
-X-Received: from dybma23.prod.google.com ([2002:a05:7301:1697:b0:386:ce6a:b261])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:dc14:b0:386:d917:8d8a
- with SMTP id 5a478bee46e88-3875219719emr1554624eec.27.1796364752099; Thu, 03
- Dec 2026 22:12:32 -0800 (PST)
-Date: Thu,  3 Dec 2026 22:12:26 -0800
+        d=1e100.net; s=20260707; t=1796364761; x=1796969561;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c7Dqt+t4/ptxbiquQNWHPDEMa7wJaLJ7c3MDJnItJTQ=;
+        b=Zpmr4J0//T5mdtdb9h8RvuDszIeppzXzZhOnNCQsm98fEM+rAemIsj7m52F6N1Tcki
+         Kng3YwpIT1pYtEQejO+U1lyjuTtmCtp9nsqJcchvzZJrsoajyH4Uozhn43HHJEVoYuZW
+         m2Y4oa986kR4cikK0MhrEmByWgm+r5QASqCH7MABfOOqA69V3ajCQs0p4fckkLsviVR0
+         /RUR26NAV45BjuklDjiI86V5eBsGoGd9cZE8KgovyF02uIWa+yc+PS750IWETzR5KSRu
+         VEfTA6V07sedF74iAtBFJ1voASrUOJmIWiCEFPk0legX39bkjfzna1sqV/a89wb2FGde
+         uZiA==
+X-Forwarded-Encrypted: i=1; AL+hErFA880eho6hZYkR5VZ8k4KO02t3OWebbNgNWJII33zFlSX7KkzO9BZ1SDHWi7lRPsx1uaWy2rEAmaeSbFY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uyPfOge0kj8zplilp7M/9JHviNrDgWj/RqbFIb+aqS1/8oPHA
+	39uIBOt3sgk+33Yr2cwD/nle9xFhjJbJaikWAa7dv0LZeIDrMVsCoba6neejHw==
+X-Gm-Gg: AZFdTZe3PeRYHkd8wa34r0ohnmQViyby2gjyJd/1pze5ytSkZUYO0RzeU2vc0Rzo3iC
+	a2+a4hljETJNkGmrnDwCqBH8Ij7392/AOu5v/fhDSH6RZ920hE91YCNXN8j3O/LwCr85RXXDIV4
+	Ap+4AETREGUlrRUbhE4MqSa73LMDZgg/f+JFgGJG7pK5PlrFPK1GMSnh4r+yiQk+EBJmRHHbM/j
+	7BmEjfyUF7zJxzakd3PODz55LoIk3lQ0rwH/J2ivPFbZCbLEuIdCM3K11y6mmF9tRfs/XeIZr0t
+	o6oAWRGuixGIYxnl4NEzUxmyjjy6j+h8CYXG3wlIhl3rVLAYB8cmsIEDEBi7Qi2naJ3HRMie50V
+	YfjzhFCuKWRUTKgQo+L/DTNTTr8L5RPw9IKpVWJUZj0WtNAbvFxFoGgufmRpOHINcs+RpbGwTGb
+	eoi+aKgz/5gqPePoOALpdrCOtjT/cjSWCNz5prwJQZ41ptS8EtOyY2eS2Yh1JBFyUj3v3BctYI8
+	O2Xx1nyBkg/WFEvJtSiYwkuwkOcnNPCdYPcpG9cTLvWCP0jAx393eqN91BPmiDaafgTAItgb6li
+	uQY5vN9M2J61KmEMnx1d1bm+Zxbp/2vutOzpj254yuSt08URw2HhDwb88fpqZO4Z+glP5OjFJBe
+	QV1qiRmGn2A==
+X-Received: by 2002:a05:6512:3d27:b0:5bf:dc47:e4c5 with SMTP id 2adb3069b0e04-5c3861ce618mr215346e87.28.1796364760654;
+        Thu, 03 Dec 2026 22:12:40 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a4e46dsm343876e87.27.2026.12.03.22.12.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:12:40 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Helge Deller <deller@gmx.de>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] video: backlight: lm3533: Support getting LED sources from DT
+Date: Fri,  4 Dec 2026 08:12:28 +0200
+Message-ID: <20261204061228.29205-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,404 +99,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204061226.2483613-1-irogers@google.com>
-Subject: [PATCH v2] perf evlist: Reparent first_wildcard_match when evsels are removed
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When a wildcard event expands across multiple PMUs (such as hybrid core
-PMUs cpu_atom/cpu_core or multiple uncore PMU instances), the later
-evsels point their first_wildcard_match field to the first matched
-evsel. During stat aggregation and display, evsel__merge_aliases() merges
-aliases into their first_wildcard_match and print_counter_aggrdata()
-skips any evsel with a non-NULL first_wildcard_match (for uncore events
-and hybrid events under --hybrid-merge).
+Add support for the standard `led-sources` device tree property to
+configure the mapping between control banks and physical high-voltage LED
+(HVLED) outputs.
 
-If that first matched evsel is subsequently removed from the evlist --
-either by __perf_evlist__propagate_maps() during perf_evlist__set_maps()
-or perf_evlist__add() when its CPU map intersection with -C or a
-per-event cpu= term is empty, or via evlist__remove() when opening fails
--- the remaining aliases keep a stale first_wildcard_match pointing to
-the removed evsel. As a result, they are neither merged nor displayed
-(and evlist__expand_cgroup() copies a NULL priv pointer from the removed
-evsel). For example, on a hybrid x86 machine (cpu_core on CPUs 0-15,
-cpu_atom on CPUs 16-27):
-
-  $ perf stat --hybrid-merge -C 0 -e 'cycles,duration_time' -- true
-
-cpu_atom/cycles/ is removed due to an empty CPU intersection with -C 0,
-while cpu_core/cycles/ keeps first_wildcard_match pointing to the
-removed cpu_atom/cycles/ and is silently omitted from the output.
-
-Add evlist__reparent_wildcard_match() to promote the first remaining
-alias in the evlist to be the new primary (first_wildcard_match = NULL)
-and reparent any subsequent aliases to it without dereferencing the
-removed evsel pointer. Call it from evlist__remove(), and call
-evlist__fix_removed_wildcard_matches() (checking live list membership by
-pointer equality via evlist__contains()) whenever map propagation
-removes an evsel in evlist__splice_list_tail() or via the new
-evlist__set_maps() helper used by evlist__create_maps() and
-evlist__create_syswide_maps().
-
-Add unit tests in tools/perf/tests/hybrid-merge.c covering direct
-evlist__remove(), empty-CPU map propagation via evlist__create_maps(),
-and empty-CPU map propagation during evlist__splice_list_tail().
-
-Fixes: 137359b7895f ("perf parse-events: Use wildcard processing to set an event to merge into")
-Signed-off-by: Ian Rogers <irogers@google.com>
+Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org>
+Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
+This was part of the original LM3533 controller DT/OF conversion patchset,
+but it appears to have been accidentally separated during the final iteration.
+Therefore, I am sending it as a follow-up.
+
 Changes in v2:
-- Also call evlist__fix_removed_wildcard_matches() at the end of
-  evlist__splice_list_tail() when map propagation in evlist__add() removes
-  an empty-CPU evsel, covering per-event cpu= terms before
-  evlist__create_maps() (such as evlist__expand_cgroup()) and callers like
-  pyrf__parse_events() (Sashiko).
-- Gate evlist__fix_removed_wildcard_matches() calls on an actual entry
-  count drop in evlist__splice_list_tail() and a new evlist__set_maps()
-  helper so the common case stays O(1).
-- Add a unit test in tools/perf/tests/hybrid-merge.c covering
-  evlist__splice_list_tail() empty-CPU removal.
-- v1: https://lore.kernel.org/linux-perf-users/20261204011846.1959123-1-irogers@google.com/
+- leds: switch to macros in regmap_update_bits() calls to apply 0xff mask
+  since regmap writes may cause unwanted writing.
 
- tools/perf/tests/hybrid-merge.c | 177 +++++++++++++++++++++++++++++++-
- tools/perf/util/evlist.c        |  60 ++++++++++-
- 2 files changed, 233 insertions(+), 4 deletions(-)
+Changes in v3:
+- leds part moved into a separate patchset
+- switched to dev_err_probe()
+- for loop moved out of if condition
 
-diff --git a/tools/perf/tests/hybrid-merge.c b/tools/perf/tests/hybrid-merge.c
-index 426b1d09618e..e0df37d4bdef 100644
---- a/tools/perf/tests/hybrid-merge.c
-+++ b/tools/perf/tests/hybrid-merge.c
-@@ -1,11 +1,14 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <stdlib.h>
- #include <string.h>
-+#include <linux/list.h>
- #include <linux/perf_event.h>
-+#include <perf/cpumap.h>
- #include "debug.h"
- #include "env.h"
- #include "evlist.h"
- #include "evsel.h"
-+#include "target.h"
- #include "tests.h"
+Changes in v4:
+- all code consolidated in lm3533_bl_setup()
+- adjusted error messages
+---
+ drivers/video/backlight/lm3533_bl.c | 43 +++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+diff --git a/drivers/video/backlight/lm3533_bl.c b/drivers/video/backlight/lm3533_bl.c
+index fd6e7f4f1f61c..2d9558a4642b9 100644
+--- a/drivers/video/backlight/lm3533_bl.c
++++ b/drivers/video/backlight/lm3533_bl.c
+@@ -7,6 +7,7 @@
+  * Author: Johan Hovold <jhovold@gmail.com>
+  */
  
- /* A hybrid machine with 2 core PMUs, as read from a perf.data file. */
-@@ -21,7 +24,7 @@ static struct hybrid_node three_core_pmus[] = {
- 	{ .pmu_name = (char *)"cpu_lowpower", .cpus = (char *)"8", },
- };
++#include <linux/bits.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
+ #include <linux/platform_device.h>
+@@ -21,6 +22,7 @@
+ #define LM3533_HVCTRLBANK_COUNT		2
+ #define LM3533_BL_MAX_BRIGHTNESS	255
  
--static struct evsel *test_evsel__new(struct evlist *evlist, const char *name)
-+static struct evsel *test_evsel__new_unlisted(const char *name)
++#define LM3533_REG_OUTPUT_CONF1		0x10
+ #define LM3533_REG_CTRLBANK_AB_BCONF	0x1a
+ #define   CTRLBANK_AB_BCONF_ALS(n)	BIT(2 * (n))
+ #define   CTRLBANK_AB_BCONF_MODE(n)	BIT(2 * (n) + 1)
+@@ -235,7 +237,12 @@ static const struct attribute_group *lm3533_bl_attribute_groups[] = {
+ 
+ static int lm3533_bl_setup(struct lm3533_bl *bl)
  {
- 	struct perf_event_attr attr = {
- 		.type = PERF_TYPE_RAW,
-@@ -38,7 +41,15 @@ static struct evsel *test_evsel__new(struct evlist *evlist, const char *name)
- 		evsel__put(evsel);
- 		return NULL;
- 	}
--	evlist__add(evlist, evsel);
-+	return evsel;
-+}
-+
-+static struct evsel *test_evsel__new(struct evlist *evlist, const char *name)
-+{
-+	struct evsel *evsel = test_evsel__new_unlisted(name);
-+
-+	if (evsel)
-+		evlist__add(evlist, evsel);
- 	return evsel;
- }
++	struct device *dev = bl->cb.dev;
+ 	int ctrlbank = lm3533_bl_get_ctrlbank_id(bl);
++	u32 led_strings[LM3533_HVCTRLBANK_COUNT] = { };
++	u32 output_cfg_val = 0;
++	u32 output_cfg_mask = 0;
++	int num_leds;
+ 	int ret;
  
-@@ -193,10 +204,172 @@ static int test__hybrid_merge_unmergeable(struct test_suite *test __maybe_unused
- 	return ret;
- }
+ 	ret = regmap_assign_bits(bl->regmap, LM3533_REG_CTRLBANK_AB_BCONF,
+@@ -243,6 +250,42 @@ static int lm3533_bl_setup(struct lm3533_bl *bl)
+ 	if (ret)
+ 		return ret;
  
-+static int check_reparent_wildcard_remove(struct evlist *evlist)
-+{
-+	struct evsel *atom_cycles, *core_cycles, *lowpower_cycles;
++	/*
++	 * If led-sources property is not set then either this Control Bank uses
++	 * its default HVLED or is not linked to any HVLED at all.
++	 */
++	num_leds = device_property_count_u32(dev, "led-sources");
++	if (num_leds > LM3533_HVCTRLBANK_COUNT)
++		return dev_err_probe(dev, -EINVAL,
++				     "number of LED sources %d exceeds maximum %d\n",
++				     num_leds, LM3533_HVCTRLBANK_COUNT);
 +
-+	atom_cycles = test_evsel__new(evlist, "cpu_atom/cycles/");
-+	core_cycles = test_evsel__new(evlist, "cpu_core/cycles/");
-+	lowpower_cycles = test_evsel__new(evlist, "cpu_lowpower/cycles/");
-+	TEST_ASSERT_VAL("failed to allocate evsels",
-+			atom_cycles && core_cycles && lowpower_cycles);
++	if (num_leds < 0)
++		num_leds = 0;
 +
-+	core_cycles->first_wildcard_match = atom_cycles;
-+	lowpower_cycles->first_wildcard_match = atom_cycles;
-+
-+	evlist__remove(evlist, atom_cycles);
-+	evsel__put(atom_cycles);
-+	TEST_ASSERT_VAL("second PMU not promoted to first wildcard match",
-+			!core_cycles->first_wildcard_match);
-+	TEST_ASSERT_VAL("third PMU not reparented to second PMU",
-+			lowpower_cycles->first_wildcard_match == core_cycles);
-+
-+	evlist__remove(evlist, core_cycles);
-+	evsel__put(core_cycles);
-+	TEST_ASSERT_VAL("third PMU not promoted after second removal",
-+			!lowpower_cycles->first_wildcard_match);
-+
-+	return TEST_OK;
-+}
-+
-+static int check_reparent_wildcard_create_maps(struct evlist *evlist)
-+{
-+	struct evsel *atom_cycles, *core_cycles, *lowpower_cycles;
-+	struct target target = {
-+		.cpu_list = "0",
-+	};
-+
-+	atom_cycles = test_evsel__new(evlist, "cpu_atom/cycles/");
-+	core_cycles = test_evsel__new(evlist, "cpu_core/cycles/");
-+	lowpower_cycles = test_evsel__new(evlist, "cpu_lowpower/cycles/");
-+	TEST_ASSERT_VAL("failed to allocate evsels",
-+			atom_cycles && core_cycles && lowpower_cycles);
-+
-+	perf_cpu_map__put(atom_cycles->core.pmu_cpus);
-+	perf_cpu_map__put(core_cycles->core.pmu_cpus);
-+	perf_cpu_map__put(lowpower_cycles->core.pmu_cpus);
-+	atom_cycles->core.pmu_cpus = perf_cpu_map__new("1");
-+	core_cycles->core.pmu_cpus = perf_cpu_map__new("0");
-+	lowpower_cycles->core.pmu_cpus = perf_cpu_map__new("0");
-+	TEST_ASSERT_VAL("failed to allocate cpu maps",
-+			atom_cycles->core.pmu_cpus &&
-+			core_cycles->core.pmu_cpus &&
-+			lowpower_cycles->core.pmu_cpus);
-+
-+	core_cycles->first_wildcard_match = atom_cycles;
-+	lowpower_cycles->first_wildcard_match = atom_cycles;
-+
-+	TEST_ASSERT_VAL("evlist__create_maps failed",
-+			evlist__create_maps(evlist, &target) == 0);
-+	TEST_ASSERT_VAL("empty-CPU evsel not removed",
-+			evlist__nr_entries(evlist) == 2 &&
-+			list_empty(&atom_cycles->core.node));
-+	evlist__put(atom_cycles->evlist);
-+	atom_cycles->evlist = NULL;
-+	evsel__put(atom_cycles);
-+
-+	TEST_ASSERT_VAL("second PMU not promoted after map propagation",
-+			!core_cycles->first_wildcard_match);
-+	TEST_ASSERT_VAL("third PMU not reparented after map propagation",
-+			lowpower_cycles->first_wildcard_match == core_cycles);
-+	return TEST_OK;
-+}
-+
-+static int check_reparent_wildcard_splice(struct evlist *evlist)
-+{
-+	struct evsel *atom_cycles, *core_cycles, *lowpower_cycles, *pos, *tmp;
-+	LIST_HEAD(list);
-+	int ret = TEST_FAIL;
-+
-+	atom_cycles = test_evsel__new_unlisted("cpu_atom/cycles/");
-+	core_cycles = test_evsel__new_unlisted("cpu_core/cycles/");
-+	lowpower_cycles = test_evsel__new_unlisted("cpu_lowpower/cycles/");
-+	if (atom_cycles)
-+		list_add_tail(&atom_cycles->core.node, &list);
-+	if (core_cycles)
-+		list_add_tail(&core_cycles->core.node, &list);
-+	if (lowpower_cycles)
-+		list_add_tail(&lowpower_cycles->core.node, &list);
-+	if (!atom_cycles || !core_cycles || !lowpower_cycles) {
-+		pr_debug("failed to allocate evsels\n");
-+		goto out;
++	if (num_leds > 0) {
++		ret = device_property_read_u32_array(dev, "led-sources", led_strings, num_leds);
++		if (ret)
++			return dev_err_probe(dev, ret, "failed to get led-sources\n");
 +	}
 +
-+	atom_cycles->core.pmu_cpus = perf_cpu_map__new("1");
-+	atom_cycles->core.cpus = perf_cpu_map__new("0");
-+	core_cycles->core.pmu_cpus = perf_cpu_map__new("0");
-+	core_cycles->core.cpus = perf_cpu_map__new("0");
-+	lowpower_cycles->core.pmu_cpus = perf_cpu_map__new("0");
-+	lowpower_cycles->core.cpus = perf_cpu_map__new("0");
-+	if (!atom_cycles->core.pmu_cpus || !atom_cycles->core.cpus ||
-+	    !core_cycles->core.pmu_cpus || !core_cycles->core.cpus ||
-+	    !lowpower_cycles->core.pmu_cpus || !lowpower_cycles->core.cpus) {
-+		pr_debug("failed to allocate cpu maps\n");
-+		goto out;
++	for (int i = 0; i < num_leds; i++) {
++		if (led_strings[i] >= LM3533_HVCTRLBANK_COUNT)
++			return dev_err_probe(dev, -EINVAL,
++					     "HVLED index exceeds maximum 1: %d\n",
++					     led_strings[i]);
++
++		output_cfg_val |= ctrlbank << led_strings[i];
++		output_cfg_mask |= BIT(led_strings[i]);
 +	}
 +
-+	core_cycles->first_wildcard_match = atom_cycles;
-+	lowpower_cycles->first_wildcard_match = atom_cycles;
-+
-+	evlist__splice_list_tail(evlist, &list);
-+	if (list_empty(&atom_cycles->core.node)) {
-+		evlist__put(atom_cycles->evlist);
-+		atom_cycles->evlist = NULL;
-+		evsel__put(atom_cycles);
-+	} else {
-+		pr_debug("empty-CPU evsel not removed during splice\n");
-+		goto out;
++	if (num_leds) {
++		ret = regmap_update_bits(bl->regmap, LM3533_REG_OUTPUT_CONF1,
++					 output_cfg_mask, output_cfg_val);
++		if (ret)
++			return ret;
 +	}
-+	TEST_ASSERT_VAL("unexpected evlist entry count after splice",
-+			evlist__nr_entries(evlist) == 2);
-+	TEST_ASSERT_VAL("second PMU not promoted after splice",
-+			!core_cycles->first_wildcard_match);
-+	TEST_ASSERT_VAL("third PMU not reparented after splice",
-+			lowpower_cycles->first_wildcard_match == core_cycles);
-+	ret = TEST_OK;
-+out:
-+	list_for_each_entry_safe(pos, tmp, &list, core.node) {
-+		list_del_init(&pos->core.node);
-+		evsel__put(pos);
-+	}
-+	return ret;
-+}
 +
-+static int test__hybrid_merge_reparent_removed(struct test_suite *test __maybe_unused,
-+					       int subtest __maybe_unused)
-+{
-+	struct evlist *evlist = evlist__new();
-+	int ret;
-+
-+	TEST_ASSERT_VAL("failed to allocate evlist", evlist);
-+
-+	ret = check_reparent_wildcard_remove(evlist);
-+	evlist__put(evlist);
-+	if (ret != TEST_OK)
-+		return ret;
-+
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("failed to allocate evlist", evlist);
-+
-+	ret = check_reparent_wildcard_create_maps(evlist);
-+	evlist__put(evlist);
-+	if (ret != TEST_OK)
-+		return ret;
-+
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("failed to allocate evlist", evlist);
-+
-+	ret = check_reparent_wildcard_splice(evlist);
-+	evlist__put(evlist);
-+	return ret;
-+}
-+
- static struct test_case tests__hybrid_merge[] = {
- 	TEST_CASE("Merge events of 2 core PMUs", hybrid_merge_events),
- 	TEST_CASE("Merge events of 3 core PMUs", hybrid_merge_3_core_pmus),
- 	TEST_CASE("Events that shouldn't merge", hybrid_merge_unmergeable),
-+	TEST_CASE("Reparent first_wildcard_match on evsel removal",
-+		  hybrid_merge_reparent_removed),
- 	{	.name = NULL, }
- };
- 
-diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
-index c2402e4791b6..424b01449c39 100644
---- a/tools/perf/util/evlist.c
-+++ b/tools/perf/util/evlist.c
-@@ -458,21 +458,73 @@ void evlist__add(struct evlist *evlist, struct evsel *entry)
- 		evlist__set_id_pos(evlist);
- }
- 
-+static bool evlist__contains(struct evlist *evlist, const struct evsel *evsel)
-+{
-+	struct evsel *pos;
-+
-+	evlist__for_each_entry(evlist, pos) {
-+		if (pos == evsel)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void evlist__reparent_wildcard_match(struct evlist *evlist,
-+					    const struct evsel *removed)
-+{
-+	struct evsel *pos, *new_first = NULL;
-+
-+	evlist__for_each_entry(evlist, pos) {
-+		if (pos->first_wildcard_match == removed) {
-+			pos->first_wildcard_match = new_first;
-+			if (!new_first)
-+				new_first = pos;
-+		}
-+	}
-+}
-+
-+static void evlist__fix_removed_wildcard_matches(struct evlist *evlist)
-+{
-+	struct evsel *pos;
-+
-+	evlist__for_each_entry(evlist, pos) {
-+		if (pos->first_wildcard_match &&
-+		    !evlist__contains(evlist, pos->first_wildcard_match))
-+			evlist__reparent_wildcard_match(evlist, pos->first_wildcard_match);
-+	}
-+}
-+
-+static void evlist__set_maps(struct evlist *evlist,
-+			     struct perf_cpu_map *cpus,
-+			     struct perf_thread_map *threads)
-+{
-+	int nr_entries = evlist__nr_entries(evlist);
-+
-+	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
-+	if (evlist__nr_entries(evlist) < nr_entries)
-+		evlist__fix_removed_wildcard_matches(evlist);
-+}
-+
- void evlist__remove(struct evlist *evlist, struct evsel *evsel)
- {
- 	perf_evlist__remove(evlist__core(evlist), &evsel->core);
-+	evlist__reparent_wildcard_match(evlist, evsel);
-+	evsel->first_wildcard_match = NULL;
- 	evlist__put(evsel->evlist);
- 	evsel->evlist = NULL;
- }
- 
- void evlist__splice_list_tail(struct evlist *evlist, struct list_head *list)
- {
-+	int expected = evlist__nr_entries(evlist);
-+
- 	while (!list_empty(list)) {
- 		struct evsel *evsel, *temp, *leader = NULL;
- 
- 		__evlist__for_each_entry_safe(list, temp, evsel) {
- 			list_del_init(&evsel->core.node);
- 			evlist__add(evlist, evsel);
-+			expected++;
- 			leader = evsel;
- 			break;
- 		}
-@@ -481,9 +533,13 @@ void evlist__splice_list_tail(struct evlist *evlist, struct list_head *list)
- 			if (evsel__has_leader(evsel, leader)) {
- 				list_del_init(&evsel->core.node);
- 				evlist__add(evlist, evsel);
-+				expected++;
- 			}
- 		}
- 	}
-+
-+	if (evlist__nr_entries(evlist) < expected)
-+		evlist__fix_removed_wildcard_matches(evlist);
- }
- 
- int __evlist__set_tracepoints_handlers(struct evlist *evlist,
-@@ -1382,7 +1438,7 @@ int evlist__create_maps(struct evlist *evlist, struct target *target)
- 
- 	evlist__core(evlist)->has_user_cpus = !!target->cpu_list;
- 
--	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
-+	evlist__set_maps(evlist, cpus, threads);
- 
- 	/* as evlist now has references, put count here */
- 	perf_cpu_map__put(cpus);
-@@ -1730,7 +1786,7 @@ static int evlist__create_syswide_maps(struct evlist *evlist)
- 		return -ENOMEM;
- 	}
- 
--	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
-+	evlist__set_maps(evlist, cpus, threads);
- 	perf_thread_map__put(threads);
- 	perf_cpu_map__put(cpus);
- 	return 0;
+ 	ret = lm3533_ctrlbank_set_max_current(&bl->cb, bl->max_current);
+ 	if (ret)
+ 		return ret;
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.53.0
 
