@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374698;
-	b=tWVIWcPMxcN/QxpQc3JkhxFQ31BBqkRYxH9yvDuz3SIjhcoFzcuR7cVaAucsmXcGkqmt
-	 OhVMyx1A6ewKbBa+9DD7SkObAJJwJ85kAWdgGQklPIa1Qq87diPxQx8wCj7AEgurhZJO5
-	 y0ZLMgKQF6u5CW+gBh5Yce7U79SVeuys/r5XSOMwcJMj8sWRpefZaUF4SuXuffwV0EM0l
-	 TlU3h0f4mVsSsRQaue8wZz67XvRcLihTHM+cQsmbPi7l673p4v5kDY8omgwfCPF8Cctav
-	 ym7XW5qTqJsugF5unIFCslyrQDCdKxSh0jB80W9GfU21cXPZyxl52GRRfjAhWVk7xmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374698;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-	b=C3acwqZRdn4xhNTa16iH48o5yWRaXyB5LGFKDkquP32BZsGJoQO/X0BkRUEOPO/ysbkb
-	 znVmlI/IbTYQOZuqFlC+Kz2A1J3jZ9HlAfVSMcIKj8QDI5fpf5Lv46F2DjxnlhoOAkvEq
-	 c/pHpV2yHYQPDXuHNp2Dz6CTeWmQMAjwitPJodERAhqHvLGK2kDLECOsbNH6X2lkLi2le
-	 I0eDSdzgeKrDIHgHHkbnFXdtQrZp02aRZpD5yKFIVF050RqVQRuS760T3UOwhY3JfabV8
-	 +X75n2aXDOAKorY7BAIPRaOsjWwB7suMoQ+Xp5wnDZe3GcA5IKgIgD3F0mxTEA2v25w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRHNRYMv;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796374717;
+	b=cl9OMkS/CPVX/qpnUvof2/3FL0zsVZ+bn4EsiPWjLLrAIXX8hTWzYWECf6i/FlXcBfGA
+	 PtAjs8vmRZmRsV1oM735t7kOYIoD6M9b4DWju8U3Q14KDrXkteCWkbxJGAaVppnzKNLF8
+	 ThYmsVaeD6/gBA41ApEyRViXZQIQunTli3k1vhTKsG7XSKZOznBY5ppWrKH4Qq+QkDFWG
+	 K62TCB7XHfCbvrf5+mfWshEXKauwW9T/Koj+nbIocH/qL9KMuEIz0u4+dzUKM0pk9iSQq
+	 JVmMA6Q6socvq9HqQ12M+IJ2MJIXZGWZ7caihoBz1Jh8K1emUqh2/VlqNsJh2dq/jgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374717;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RLIOEyTU3P9fsNe92DW/Vsj/ERZ/hgOx/iwyBP/8f7I=;
+	b=U5wF2BPtNiOYKk5TyS+IzaZ6BlJKxHpswwHIdroY+e3SS5lmp/IF4G7PWsBQRr/+PeIi
+	 KQHScW+hl7HXIsOntL8tUoBo/xcAArtPc9tXZLFa7/odODiR7XucJOzEel9Cqo65hB4FN
+	 1PKPDke588OJk1IOwxs/Kux3wIOrlPMj8BFFjpjMnxFJ6CikTWhBkB9LHgAiy2QXoGln/
+	 iZtkKgCdHR/rr/sqMQGUEm/17Cu//N5sIWriv68KJIq8IFjSVOhbuMuVuqVOONswnj9Kq
+	 P0qYcv/yEfQncEz8P4Hwhi4AphL54iRW0r1RfU7cyOwtz+4r6z7qldrYOCbmdEgfybQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=47v+g4um;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.57
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012057.outbound.protection.outlook.com [52.101.48.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DE9606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DE9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E019606A322;
+	Fri,  4 Dec 2026 08:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E019606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRHNRYMv
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03920c477so7076455ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:58:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796374698; x=1796979498; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-        b=jRHNRYMvKQ0LTNKb6lXXQHG+vWb5NaDCa5zuBuoRie5wbolokkPwZhSjvDi7q3xthF
-         eHIqzWfrK0kY/GNzivlsW++3PcBV+NYda3wFrHWukumtRK9gWwqUaskbM+cJPomSF7o5
-         m8c0t93yRErN8xlpRmhnrSBJU3eb7nzz8CjmeTfyo49iI9tR78HA0i5x0tyZ9wixq/e+
-         qMSOXytxQjGR9qxnUFmsoftO1fhg/il89xnDKYebrutSUNoHRi2kN569ASJ/QcRpUxRB
-         GrmFGuFlL35vzK6+ZN5bKX8eX+2EFkJaUkk+x0zgGQFmeayfU7G3HZRe5xWSbCzDAUov
-         CkZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374698; x=1796979498;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-        b=FHc26STpcKa8+WrMo0PLsuuOaYFS6Yt90/KhH9lDFkA1bezeqvcWPq+MrDyCj0/MFn
-         UNDiGAklfSc9J2pU35OnmArxE0DPjKjoVKF6fa84IvZlXaM1cq2IomaSSYi+OLX66iAH
-         Y0C2TD1mAovLAw54ibZ+M//hnoSnkuYlaJgURmUURITiQcGWZr/XbJsbnxYXigrDTUYh
-         6elq23qNeN6SH5W0i04UwpgP62FL2C8n1InSIoejSEUPZB0DWPEdaAMd7GyL5AOcNH4V
-         hNA/4HmnIvzLuFWVb1AMeeErITEAGNMoXTy0GYIlMI/mc8tGnnzKgdvvGR5C3XJP5Rr7
-         Cvjw==
-X-Forwarded-Encrypted: i=1; AL+hErF7toc6jH3OQQOCTKqWNb8VTKUNlexXVGBSsM5sC01YaXNMJDn73uWcMqvSJFG4mNxG2SyGh9DtH2alYXU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FBS5QDqbV2S8o6EgjKkeJUR94n4wxkpEptDpsYDKYbIXRqWwx
-	8bNtoQusemKLHA5MUn7DyaKr0ZcUMx7kGjKerlPN0il0SlpTsbIDcyU=
-X-Gm-Gg: AZFdTZfex9jqni5BzdoQaqzPScFMogyC91P3a/tz+85slHPN/ZXMX+sxqn3g2B0y4lh
-	lSjp0KJ44Gt1MRjiYTzQZuu5rg+81lKZLuxTqQdyRUQ2MIqQwObsydFg7MRncMnLMnGo3pU+DFf
-	NNw+m/Phy+jRO5HZ1afFzyaFexy7LQZu/6DAvgAwFNurknwUxZQ3AYidUCZ61Drzr3LC3tyWc/O
-	6N7IKuO0CQt6SCepvLv7AgGxiAuIRZotU8eS+1ieVMWvmVrnlUM6l5E/v60FPSElfjVZ8+nuI6d
-	yfjsjyrm3PMU9QKZwj2uu8iJI0YVX4WnO5FnCOKb+mHzfg8d/WLkk+gbUXWN0adN6rXhh2fjAme
-	/ubd6zZSaW1cTpgxoKSRBQdI94itnPjCR+THe9iqk6I0IEsJTqqYvI9OXCflbC037FhsW7aGsdj
-	T5Y6KbOjwrr8LvzysQ5qLY3K+r+ymav006heCX26iXWuhfTBlhIxJYViWuUe85t1a2/uWZpI2l3
-	ftQLBvZ2X+WCHaVgJcvJbuuN15Trf0J4EuZvnbjb7WR+gNF/4MRKd3lLxAGN0GFvLXqQipLqYaT
-	U0H0KGQdVCyAv08TpmxpIlVyAaPKH4oBl/XwDizboL+hP7R2+l5//CCxWL9E6A==
-X-Received: by 2002:a17:90b:4c4d:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b5e067af58mr1074367a91.32.1796374697712;
-        Fri, 04 Dec 2026 00:58:17 -0800 (PST)
-Received: from [10.1.1.198] ([71.212.222.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm8426300a91.6.2026.12.04.00.58.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:58:16 -0800 (PST)
-Message-ID: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
-Date: Fri, 4 Dec 2026 00:58:15 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=47v+g4um
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HQg5a7T50xdVDoOzU7Rem2GP84QU/HfFlWJf8jlWxXHVP7/sMUkpyUhzQHF0vATDGTHd3zNbosPFzHbfSMmoDpjnajn1MEZMXtpT88S5pAfwHALWHGCml0lm9SdsDid9DnBdqFPlXXojKQ+3Ax/jmQiUJyqzmFz/GdEsUtwkTHi/liAtVgEGosqsQ6tuGGXE6wfycmH7FQfRMoQpEPwWEgyNsImq+z8h+vAo0DspMbh0Pr8U3Kj/KtfC6CbzGDksf4tqQmUkqIQtrGuYYCZRKTcnj1wjwYw9MyH1x9vflCn67qzaC9EmBlYf+G2QgQ07zVU/Gnhe5tpSY1C0Y1CtiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RLIOEyTU3P9fsNe92DW/Vsj/ERZ/hgOx/iwyBP/8f7I=;
+ b=GrUJv56XdEGx0+SIOUeBuBg5eeFe2L7Nala4QWpLebku5RC7h0QN1o7p0U+0299AOVa79S/AXTG5YdTv+HfwehGwVsiI9eSPoF7aDe7xv+bOxdKwQ6JR1rwRNGgg0G7caVD+LQAYX9NQjKYSozjW80srACslrTspbkORAsGr/9wC7oRhCtVt/G6tdlMZTLRTqSm40bww1KQjx+/V8u0PGH94lZKuKrznbN+qxID9iAJhIlAQybVzqZbwmmGaZGySfhgXIGosWmKjA8icH1FXaLRuS5eQDELTzraozsS4Lf+w0mlimtzj+lQoBHYQImMHQCU65B9dZ+hbr0xAltswLg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RLIOEyTU3P9fsNe92DW/Vsj/ERZ/hgOx/iwyBP/8f7I=;
+ b=47v+g4um0wcV6npunwFXZecUO0dmZ0A+E6S8Uhp8Ey99cIs1tnQ6uqDIjSjYEfWYZWQ26Qe5By7h/3XVjBMnLouS2EmlPt+cOtQajuPZ3cLxC1vVai6nCauOjMm7/10OlegDwc9c3ryuxsaJj622qFiTuUfmeQtg9zNeUz0Ma+c=
+Received: from DS1PR04CA0001.namprd04.prod.outlook.com (2603:10b6:8:44f::8) by
+ DM3PR12MB9434.namprd12.prod.outlook.com (2603:10b6:0:4b::18) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.12; Fri, 4 Dec 2026 08:58:32 +0000
+Received: from CY7PEPF000000F3.namprd05.prod.outlook.com
+ (2603:10b6:8:44f:cafe::5c) by DS1PR04CA0001.outlook.office365.com
+ (2603:10b6:8:44f::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 08:58:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY7PEPF000000F3.mail.protection.outlook.com (10.167.247.151) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:58:31 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 02:58:30 -0600
+Received: from xhdnaggolla50x.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 4 Dec 2026 02:58:26 -0600
+From: Golla Nagendra <nagendra.golla@amd.com>
+Date: Fri, 4 Dec 2026 14:28:18 +0530
+Subject: [PATCH v8 1/3] dt-bindings: dma: xlnx,zynqmp-dma: Require resets
+ for Versal Gen2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,68 +102,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Liviu Nicoara <lnicoara@thinkoid.org>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
- <20261202131230.26167-1-lnicoara@thinkoid.org>
-Content-Language: en-US
-From: Burke Cates <burke.cates@gmail.com>
-In-Reply-To: <20261202131230.26167-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261204-v7_reser_series_adma-v8-1-f160586a3b9c@amd.com>
+References: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
+In-Reply-To: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>, Michael Tretter
+	<m.tretter@pengutronix.de>, Harini Katakam <harini.katakam@amd.com>, "Shyam
+ Pandey" <radhey.shyam.pandey@amd.com>
+CC: Krzysztof Kozlowski <krzk@kernel.org>, <dmaengine@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <git@amd.com>, Golla Nagendra
+	<nagendra.golla@amd.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796374701; l=2406;
+ i=nagendra.golla@amd.com; s=20261008; h=from:subject:message-id;
+ bh=6YHYi3fTn/ZzM2g/VOrTi5P1nFs5LQUp4qnElOuOz/U=;
+ b=5fTNadKD5YD1XsApfjuPtBsk6VHBlCSP7+7xjqze212+DVlDnLJQsmfMhx5scbVLaZ9I738Wv
+ Ax+9mLWSWPvBsdlGwmPi1Da3TGQxAFUdLkwqKGhUwJSqZlssRfhWFiw
+X-Developer-Key: i=nagendra.golla@amd.com; a=ed25519;
+ pk=pCRGj/0mb0C3aDMpVVZeyBqOIQZUKGJjCKL4QZTu7nQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F3:EE_|DM3PR12MB9434:EE_
+X-MS-Office365-Filtering-Correlation-Id: c3178562-d424-4f2c-9579-08df51e4c59b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|7416014|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	EnwOk+GYbOaAV6w+vrzdTR7WQFPAOii8jGh1f7gEypfzsNx5LqEMgPJeWSiTMydPZu5a1Om8YKrYm51Iwt+7WQewd1OGz9PmA651bL3xDMml5eXmIRPP843x4Do2oa8kM4tgQjJzH+3HxaW59XprzQlNEhUHET0wfgkrnT/LlSEvMNCd/+IzA75z+/qcUOL29KPSi0No5OXNk1VURGz7BSDMrYtt8jsB2BlhD5g41hk7vJbNxCF8Z16lfEklzc92K3yoTCMBwRFsPXfFOT1rp1FU5NryLf7P7FB3h4Tg+zobdQhHn9bt5B57grFONxsjUOUn1sVgU6uVvptMDMMaOymdiCg+oEipGjtqvuV9wLGdk1rSE6kgMOmAa8SwB48Nspwv/kB4J7S3m8ZLWxqQf3gyoma2I9DDIy3IL0drsV/RZMpm6dznD+YtFetr9Bhg+t1oBn51ou6hf8ukJpO+xjHKM9S5iZQ66DcK9GE+zSHuXOX809wOY4c+caaJUVsWrFohDoB3uID8V+KhRacfGRfaCauDb9K76Qd+5XjS9Lv4YX89xN4lPf2btHTar+WVz6Wc+eBz3PnaPwxOJtC8qKCJ1j3QN+uLcUxWFI89LH2lhC2gUZtYZrHJ2tUtLwnOkS2vptxdIiXcCEfnQ+KxDmDnMlZ5jJTuHnVAIyot6gwtfaRJkG+9tWiewSGCuAJJAE8gZ40KbPU77CH843ZG5Q==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	JGXT5ZF4/XTo6FxNKIMTVh1g9FH6QC9geny8Wb0FbOMEnlgQgPth3O5qEJU5M3t0RkjW80K8rCsJQG10Go95PqQvEO3smK29g8aw4I37u+K8kNyV5yYRc4OSK4J3gERokpV4stiAFjaJHs4SINUczj1XtrT5umHH+Vh044v/G5BWHisjIIN/mgIQpmQBvhG7hqnwsxLrw9X0b1hPggpyZZoitN0ed6MYDg8dCackfVjjwTGKzs1UGvlMgbcmOJkJFuC3aWk88/HDR4KpVoRrM1aLFJ9lWJ9OAKkBoVBy0mY7uSVnzQkPBK9mBa6s7GZEeaF4bgesMzIjWeFeKxlKIR0YslqBZGul/SKZykVUQH0Dh0o5018ce5p4esSIoY/tAHGkDR4U7xek1OP3cR2akzL0WrjT9vypYPofTZpHn8Wvgxbh25xIAEW7EZRHkJKi
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:58:31.8715
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3178562-d424-4f2c-9579-08df51e4c59b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY7PEPF000000F3.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9434
 
-On Wed, 2 Dec 2026 08:12:30 -0500, Liviu Nicoara wrote:
-> When the external DP attach fails to enable ctrl_link (-16) during
-> .atomic_enable() and the connector is then turned off, the unguarded
-> msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
-> synchronous external abort and the machine resets seconds later:
+Require the per-channel resets property for Versal Gen2
+DMA devices, which expose dedicated reset lines.
 
-Thanks for the report. That failure is in msm_dp_ctrl_on_link(), so
-.atomic_enable() returns before power_on is set, and with the patch
-msm_dp_display_unprepare() skips msm_dp_ctrl_off_link() in that case.
-I expect it to cover your crash.
+Making resets required for Versal Gen2 results in an ABI break, but this
+is unavoidable. While the driver works in many scenarios when no other
+firmware has used the DMA prior to Linux boot, there is no guarantee the
+channel is left in a clean state. In observed error scenarios, a reset is
+necessary before Linux can reconfigure the IP after previous use by other
+firmware components. Due to configuration differences or the DMA being
+left in a bad state, DMA functionality fails when sequential software
+components use the channel (e.g., firmware before Linux boot). The channel
+can only be cleanly re-configured after a per-channel reset, making it
+essential. This ABI break is only applied to Versal Gen2 and where the
+per-channel reset capability is available.
 
-> From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
-> instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
-> read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
-> reached.
+Fixes: 36545c6a68b8 ("dt-bindings: dmaengine: zynqmp_dma: Add a new compatible string")
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+---
+ .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml    | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-That answers the question my notes left open: the A16 resets without
-a log, so I could not tell which access faults. The commit message
-only mentions the write to REG_DP_MAINLINK_CTRL; if a v2 is wanted,
-I will say there that the read already faults.
+diff --git a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
+index 2da86037ad79..59dec441307e 100644
+--- a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
++++ b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
+@@ -16,9 +16,6 @@ maintainers:
+   - Harini Katakam <harini.katakam@amd.com>
+   - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+ 
+-allOf:
+-  - $ref: ../dma-controller.yaml#
+-
+ properties:
+   "#dma-cells":
+     const: 1
+@@ -59,6 +56,9 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  resets:
++    maxItems: 1
++
+   dma-coherent: true
+ 
+ required:
+@@ -70,6 +70,21 @@ required:
+   - clock-names
+   - xlnx,bus-width
+ 
++allOf:
++  - $ref: ../dma-controller.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amd,versal2-dma-1.0
++    then:
++      required:
++        - resets
++    else:
++      properties:
++        resets: false
++
+ additionalProperties: false
+ 
+ examples:
 
-> I have not rebuilt with Burke's patch yet, so no Tested-by, just
-> confirming the regression is live on mainline X1E80100.
+-- 
+2.43.7
 
-A Tested-by would help if you find the time.
-
-One update to my earlier reply: Gianfranco Mariotti's v3, posted on
-2026-12-02, now covers this path too. Its 08/11 adds dp->prepared and
-returns early from msm_dp_display_unprepare() when the link was never
-prepared:
-https://lore.kernel.org/all/20261202234640.9379-9-gianfranco.mariotti94@gmail.com/
-
-That patch is part of an 11-patch series based on msm-next, and
-sashiko-bot raised an open eDP PHY question on it, so for -rc I
-think the small fix is the safer choice; 08/11 would then need a
-trivial rebase. The patch still applies to current mainline and
-drm-fixes.
-
-An AI coding assistant helped check the trees and draft this reply.
-
-Thanks,
-Burke
