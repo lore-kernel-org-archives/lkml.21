@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389220;
-	b=uyHJwb5yDDIlcq+4c4NT1y27Jw8sWr8HqWZ9G1M30H1nELfSxYfYekqZ2vObikN8bdm0
-	 el/jPOWrq7z07n6vsOOvINJUrYTTXwlJsjXdKOfzF1X2QWPsgqdqIrZGoKWvRTMwkSx4n
-	 8/buWVc2mfwV2dt0xGLUKNzli3epQASHy0jNxsal5N0/AHgTZ4GScM9qipg4P+rTk9kBZ
-	 q6FAhptCcf6JSqvD/dNfdY/VAtqUcgdFS0NLdlijSAlsy6tw7EgUZzi4892Bk0cBKWILj
-	 Q+uPshQ1QMSCBQNGz0o6yfsXYyn1g4bpu/5tLMyeardwz2clg5lsle/mDl+hs69oF7A==
+	t=1796389261;
+	b=tVIBiYM3ltjyOoxk31xAs5ExO0NR0qw6lcKkd9/BYoqpIl7g4LbVGcSx2V5UuRTpswdT
+	 zleSG2fxk3jhUfZs6lbeEPhmbVBk/7CGR1bxLQs6FEoj3bCJWdWTt6UclquqOmIY/C++H
+	 NXdkX5O7T3ni2QczvuVbFCdbU6CM33NvvCug3A0uDxLGuH8q8eGoXxvhXsaxDTvwIKfwo
+	 7H46Go7BhJcRKQeT91E82jcambCYS9/T98FWzL3d8nTz36SMM6uE7AkEHRoS36Xd1CYIt
+	 mtZtjvfigiNPl8JJQlaJP9l81amdd9CP4VIiUNHayRF4A31+n5AoHl/bq1SyOQSdKZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389220;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=374rojk9gTR7v2FgxImu66R0mEYxmLFttT2IpvB5N4o=;
-	b=v36KybTWW2njJUP+Sv56imA/aEqOkl4TV9bDSebTZ2sn7NP++7ENQV8/4bCgzXHQs6hq
-	 Hy3VFOQJzyqac4yN7cj4lf4LrbtcWWQJa/1sekPNyqYQF0Y3BGVvZXwomQ1BT0zqRCUbi
-	 aIiuGSvy4CjFYLFN+ZzmV/wMY4OTFWfeVWDE9K0uusEFDMhfo7rmkGbadnrcIN8QCzipe
-	 aBFkXxk6V8trDVfO1fKkuj496qLE0wdBc4tuRiuyfNeyqy3Ey+C3gWpbVl1VHphoHWRTE
-	 n8JJLojZUkwYqy38Q2kLAjg9xq4ZBVJFjyUmelfwWd+WSg+rQtDUCWrRA5SZKna9M2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389261;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pWNsHIY1lG6U6jss7FvjXEnX2SNSOxOoDyY34PTaF4Q=;
+	b=STHt0QGE1UIF8iYWvEJHeuN2xHGSaFDUL7m/v1oaWdiXGjhCTpI3hDfMpRdX1Se2je+8
+	 8k2itPWNyorOCeopIWyL3aNziSCQnZxEYqBu+tVtfyUUaCiyLiW9V1y9wcAjOtKrtbJuo
+	 E3v/WE2z2eTxHKSslb3xH9NDToSrWZGlK6lhjgwg++1Pg5jaPwbBaXkSCGhcp5dXPzXB5
+	 jbPe8KQlvXU547SCMmhfqgxNfuyFCAGg++XvzA5LmRs70dhb08A7nOOKqZ7cRvcsd2AAg
+	 vArXNypxd09kB56tM1PhFUM35af6Ui9/RhlUvjPX/MYw0t16SDIE7IY3SJRmJLjPc7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV2L1jgK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66926606A332;
-	Fri,  4 Dec 2026 13:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB3A606A32D;
+	Fri,  4 Dec 2026 13:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB3A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV2L1jgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2442A1F000C2;
-	Fri,  4 Dec 2026 13:00:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389220;
-	bh=374rojk9gTR7v2FgxImu66R0mEYxmLFttT2IpvB5N4o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lV2L1jgKjFnEE0vxVNwYzkkpG1Api1RXDl7ABqZ4YA7wWmD8mKyhc+1fdlvBOiaB6
-	 Oi/g7+TxAv42O+uP3r/1HZmeRbIb3dsWjBVYoHXNLIGsp2u9zo6NWcSFQZmAwH5uJa
-	 hBKJZX28xnZiUz+2DnS+11cYDbnQ6FHTZQ90xl9oPr0BOr1aPaYA3JonkFjDPmf2VB
-	 q/gq+mWRgwEpjXDHK5HenmnC3owMQcUhfrxIJs5UHBelE6v8I/Rf18o4pysjRkOqTI
-	 ISZW9s0PHUQzybwy7Ravs5L9njjgPzgCDwbyG1y29LR+pLHz4tU7hbXRqaeQ6H2OTv
-	 jFdnxGx1jltqA==
-Date: Fri, 4 Dec 2026 13:00:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 26/31] mm/ksm: copy KSM folios at swap-in without
- VM_MERGEABLE
-Message-ID: <axK5PqxT4KRUbpG8@gremlin>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ2JQ2003204;
+	Fri, 4 Dec 2026 12:59:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=pWNsHIY1lG6U6jss7
+	FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=rd70gAptEpZ8cyXpj48iO6dYccArYFjx0
+	J4NfmmzocJ9OoFD57KTZY9pPOdB9M17JzKEi3ZALBtY6lVX3+TuYpcBeg/tjBFPu
+	5Z2KwnrRHYw4yJuwnt9cs5UPrfhJAhKLjS48VyfmXrPEowtmQRMXWr8/+Kerdb68
+	GnwUt6tICcSUeLrAW2jM+DE3vSQfj96LnlE+5BR7Ex17ihciAEFipxezsiAAwJvt
+	xp82uL9iRkfRZ2L1Us+BssffLLW36tM0oR+AIonTmsjc15yIusC6dBQLyUeQWOCm
+	O56TABcl71B5TZpyOUXCQ8Rkkv2w+Qu+o4CPAPY5CvWi8Gyuu25YA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1kuh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:59:51 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIJ62050949;
+	Fri, 4 Dec 2026 12:59:51 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cwkf-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:59:50 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CxlUB45613452
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 12:59:47 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 11DA020043;
+	Fri,  4 Dec 2026 12:59:47 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 965EB20040;
+	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
+        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
+        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
+        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
+        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
+        arnd@arndb.de, pbonzini@redhat.com
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+Subject: [PATCH] arm64: Remove unused gicv5 include
+Date: Fri,  4 Dec 2026 13:59:45 +0100
+Message-ID: <20261204125945.4088167-1-seiden@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,86 +101,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5eh1AxXjjiSW
+ ZSxBVovIylbqoVfS54uGrABk0EHR6ckgXB5y/2CrgIstTzj7H2PrrDcELbg3t+lMu13LU59RCS1
+ lpqC8ZTO200rNNd0XKikdl4SsNP/RaQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX/+E3sL4NPXBy
+ w95/YSVLBINec3q/sE2anImFgqHd2s+zdLGHSgVmsf95tE6V4c8WRO4deiE88/OANsRqlv7XsAC
+ VIBEJz8xAfw8vUO4RVb+atw0JgJBpyhRcGd5HjWNTG5f8gINIedtHfbHC51a5x4JPAWnVr+WsIN
+ +r03xhSnYmS1h8GAP2tCBuot+Y5cAHo2IiAjl7KfKPjnl57xXWW6K7YxB3v95wnSkB0EXge2m2e
+ 1V2gH2WxHqJMM6d+j7edowYVE0p14A2c+ozvi/3zjGikLvM1dsHJCdxfgajlvv+1lGh6xIGniik
+ Aom1Dz9x26D8kknVSZCVHuDz0Tiy1As1auVGsnwa3mtzZStW7r/EDImkWVQ75IQNZt7AkfFG5rA
+ kOc/TgSJW/MHc6l2x0XwSHVnw9qOfJJFCNAWRwvbH5Ukv9G6U/SYMejt5AT9AyW91ucXs3a61Cs
+ H4Qlt7SoSJElJTOPDxg==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12b947 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=00yBYZWjQOwLG7g3P7QA:9
+X-Proofpoint-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040050
 
-On Fri, Dec 04, 2026 at 01:50:17PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
->
-> So far we were under the assumption that only VM_MERGEABLE VMAs may
-> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
-> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
-> rmap walks) relies on related properties: for example that a KSM folio
-> is always mapped at rmap_item->address, also in child processes.
->
-> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
-> If the KSM folio is still in the swap cache, swapping it in after
-> clearing VM_MERGEABLE will map the KSM folio in a VMA without
-> VM_MERGEABLE.
->
-> Consequently, rmap walks can miss such folio mappings, resulting in
-> the KSM folio no longer being reclaimable or migratable.
->
-> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
-> rmap_item of the process, rmap walks still look for the KSM folio at the
-> old address. If the rmap_item belongs to the parent process instead,
-> that will never happen. If the process calls mremap() while the kernel
-> is migrating the KSM folio, mremap() moves the migration entry that
-> try_to_migrate() installed, and remove_migration_ptes() will not find it
-> at its new address. Once migration frees the source folio, the moved PTE
-> still holds a migration entry that refers to the freed, and possibly
-> already reused, folio: the next access through that PTE will hang, or
-> worse.
->
-> Let's fix it by copying KSM folios during swap-in if the VMA lacks
-> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
->
-> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
-> of a KSM folio, as break_ksm() skips swap entries. But in that case,
-> rmap walks will find the KSM folio again once ksmd scanned the new
-> address, and we cannot end up with a stale migration entry, so we'll
-> leave that for another day.
->
-> This has medium urgency, as an unprivileged process can trigger a
-> use-after-free if KSM is enabled.
->
-> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: code cleanups; clarify comment and description ]
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+The removed include was not used anyways and hinders s390 to include
+this header.
 
-Oops send the tag while you were respinning I think, so:
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Fixing up the picked patch [1] as per Marcs suggestion.
 
-> ---
->  mm/ksm.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index 90cc83275764d..509bd78156583 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -3211,8 +3211,9 @@ struct folio *ksm_might_need_to_copy(struct folio *folio, struct page *page,
->  	 * So test, and copy, the page of the slot.
->  	 */
->  	if (folio_test_ksm(folio)) {
-> -		if (folio_stable_node(folio) &&
-> -		    !(ksm_run & KSM_RUN_UNMERGE))
-> +		/* Never place KSM folios into VMAs without VM_MERGEABLE. */
-> +		if (folio_stable_node(folio) && !(ksm_run & KSM_RUN_UNMERGE) &&
-> +		    (vma->vm_flags & VM_MERGEABLE))
->  			return folio;	/* no need to copy it */
->  	} else if (folio_anon_rmap_compatible(folio, page, vma, addr)) {
->  		return folio;		/* still no need to copy it */
->
-> --
-> 2.56.1
->
+based on kvm-arm64/sysregs-s390
 
---
-Cheers, Lorenzo
+	Steffen
+[1] https://lore.kernel.org/all/20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com
+---
+ include/kvm/arm_arch_timer.h | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+index dcffad87b88f..6d8aa34ba78e 100644
+--- a/include/kvm/arm_arch_timer.h
++++ b/include/kvm/arm_arch_timer.h
+@@ -10,11 +10,6 @@
+ #include <linux/clocksource.h>
+ #include <linux/hrtimer.h>
+ 
+-/* no GICv5 for s390 */
+-#ifndef __s390__
+-#include <linux/irqchip/arm-gic-v5.h>
+-#endif /* !__s390__ */
+-
+ enum kvm_arch_timers {
+ 	TIMER_PTIMER,
+ 	TIMER_VTIMER,
+-- 
+2.56.1
+
