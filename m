@@ -1,73 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407203;
-	b=Ul3tXEVSi1gzOfpcxj7BqUHw1v0BFYC+zk5glaHJg3WoYj/Hnf6aO9lc4k4PkduEdbMh
-	 T6Xzszjx49EzechvixgysbpVyC7DTBn3uw2iNu0x0QgtoxgUPlaNEWq3DHmElf07zD/32
-	 VWA9c3jAmVp3JqSQypzPwwKE/9BLlbmmUU+b+OaofzkBICYfoOKs0hqQ+cgu2puChNjXU
-	 3wcmkiftYHzlsQFxC91EO8pR3jfJNIBj8IKxeS1IEQ60SiOQkrxS27djWhztnT3SoojwM
-	 Ez+GT2Ecil02BcJsKkT/W9M3TJb//Pr7Q7UtAqOD4XQAHk3ngV5s2F5i3E08i1ZaS7Q==
+	t=1796407216;
+	b=y9zXtz/u6z09WY+zImH5LUw4k0UNNickJpmr0yfopKqnQdich4aDdzOpIHp4tRXJvDoL
+	 9okpkqd+YEBKTc8RwBYkFGPof3dKmiZuBS0E4viVpwmcK4Gmi8d1u/wSfyuVDRbc7Ljyp
+	 JoorKYZ5qKOJIj7+05nbp95hfsQaH7quFnNbHNWvqmRzJog+ZLJ3KRO//oGRdAg8JfOPq
+	 xCxEIRtVLYavlg3LW4TrMXQ4sp30SNn0WX60TZeHaacaWXx3k6LkUBdmo8aj5+9myIU0g
+	 Q7gJEgBxZt0TGDORl4mYPWbin5/JqWovCSIB4S8X/1YjFxnWeXmi7yWpVtWm2oQPF6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407216;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=bJA5pkO/7SjZfE17447G15eQh7vt2eCicIv3qu2jiwM=;
-	b=fYipZLRfiPcy7XyKE+5QixPNcJJiByFa/hW3owWeqdf4pYr9COeNy5Fhn9fUlwh2Fcah
-	 4LUQBBRI2U/BBrSwL0Z2HpHHxQhqCx7r1TeYr+0lVdndqpgdvec60eXHiMhVDEMqwfVj1
-	 qLBvmSJs1DWEjP8AYXLoTZWY50ivUFWvfSuOBhJSXczjjotrIhttu/AmTScpolIr001rT
-	 i68iiy9d7iEEYUkDND7ghrF+voO4U9ij9tZ3sdqEoZpyB7Tsmbtxjlgo/7+NIq2YHE0nj
-	 3JwPYLD+Fzn41Ng8ds2ewk4F4UHmagEq3J67wTcSBj+2f5xar57fDrNlKpadE/u4WNg==
+	bh=RskMy8XJa18xMaK5Z3ncEjS3VsfT+mU/I/VYVaFCggM=;
+	b=cNB4SO2sBFHkYjpHVE4xQlaYSTqU+QA0glOZHz1nzSMm+oK3hya4n3VliTecSRimV3WG
+	 P1MMEr/9bq78OWL7TrDlTR+e254w6ln8eHuX4GNdFh3Ly303NQoHN1jz8zKsAo4F1pDlR
+	 QYHE63kg0YaDkZ75oUvx7q8yTpt9fyBOcjfdrNAkojWESmJ8G7kMrF+EROgJg8geaAsV/
+	 A1zHjrb50zk7ibzbVWjc/lRJKM7HkOL6ojKO8tdsqANNjKWTCYqGDkzW1kXeodUSw+On+
+	 tMj2yq+GGZbrecVK2egeJ/LkGKs5q2vZcdrKLNoUx1D5PaI/CP+a8V95dT09Rg213VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eGHjTxZM;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZtrncFi7;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EA4606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63EA4606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B528606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:00:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B528606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eGHjTxZM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZtrncFi7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407202;
+	s=mimecast20190719; t=1796407216;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bJA5pkO/7SjZfE17447G15eQh7vt2eCicIv3qu2jiwM=;
-	b=eGHjTxZMwawQJChMZ7jtYEQHxC+kdpcWRFedqA/DKg3vw/+NsVQpiz38GHAazTEftDhxEu
-	mkMoQfD3y45KrV4WERB70fNxpygXcsVpVRm2LK3N8kz+Ic2yKh0X6v1ZfCEWu7EmJUq3O9
-	j1hUG3QxAamwfDm/JJDigKNmNd497fo=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=RskMy8XJa18xMaK5Z3ncEjS3VsfT+mU/I/VYVaFCggM=;
+	b=ZtrncFi7GuBkkNR+gegWn0mr5uGSVAtYITOt/tzRLr1N4uJbdqjYPcUrdAjp4OMlpl7Bin
+	voo4LlCQ9I6JqJ16lW6x9hV20/sgJwSL4CWu1g+ttZcS/EurSi8MazlwLlRUuv4ZHLzGY8
+	wGcFKHdMXzRYCGSU3/dgzsMV6JO8CNA=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-608-YwS8yZ0MMgC1w-3w_bpPiQ-1; Fri,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-534-2y6VJzTtOFi4XBLL1Z7zYw-1; Fri,
  4 Dec 2026 17:59:59 +0000
-X-MC-Unique: YwS8yZ0MMgC1w-3w_bpPiQ-1
-X-Mimecast-MFC-AGG-ID: YwS8yZ0MMgC1w-3w_bpPiQ_1796407196
+X-MC-Unique: 2y6VJzTtOFi4XBLL1Z7zYw-1
+X-Mimecast-MFC-AGG-ID: 2y6VJzTtOFi4XBLL1Z7zYw_1796407187
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CF8AF18C0D82;
-	Fri,  4 Dec 2026 17:59:56 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9BBE41909054;
+	Fri,  4 Dec 2026 17:59:47 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8ED5BBAC;
-	Fri,  4 Dec 2026 17:59:55 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 85E03BBE;
+	Fri,  4 Dec 2026 17:59:45 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 12/17] KVM: Set mn_active_invalidate_count when the VM's mm is released
-Date: Fri,  4 Dec 2026 18:59:25 +0100
-Message-ID: <20261204175930.2154542-13-pbonzini@redhat.com>
+Cc: Kyle Zeng <kylebot@openai.com>,
+	stable@vger.kernel.org,
+	Kevin Liu <kevin.liu@openai.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Ulfar Erlingsson <ulfar@google.com>,
+	Sean Christopherson <seanjc@google.com>
+Subject: [PATCH 07/17] KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding
+Date: Fri,  4 Dec 2026 18:59:20 +0100
+Message-ID: <20261204175930.2154542-8-pbonzini@redhat.com>
 In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
 References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -82,110 +86,49 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-From: Sean Christopherson <seanjc@google.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-Set mn_active_invalidate_count permanently (until the VM is destroyed) when
-the VM's mmu_notifier release() hook is called, i.e. when the VM and/or its
-process is dying.  This will allow using gfn_to_pfn_cache_invalidate_start()
-more or less verbatim to invalidate all GPCs on .release(), without having
-to play games with the sequence count.  As pointed out by Sashiko, a racing
-hva_to_pfn_retry() could set its GPC valid after re-acquiring gpc->lock if
-it's not forced to retry.
+Flush *all* TLB entries, not just the currently visible range of GFNs, when
+yielding and dropping mmu_lock the shadow MMU, as a pending flush may cover
+a bigger range than what is currently in scope, e.g. from a different
+memslot or from a different page-table level.  Flushing only the range of
+GFNs that are directly relevant to the current slot+level result in KVM
+failing to TLB flush entries for previously-zapped SPTEs when running on
+Hyper-V (the only time the range-based flushing is used).
 
-Isolate the mn_active_invalidate_count change on the off chance it causes
-problems.  Elevating mn_active_invalidate_count should be a-ok because it's
-already possible for kvm_mmu_notifier_release() to run while the count is
-elevated *and* cause it to remain elevated, as .release() can be called
-between .invalidate_range_start() and .invalidate_range_end().  If that
-happens, the matching end() will never occur, but kvm_destroy_vm() will
-squash the count before freeing memslots.  Note, there can't be any
-in-flight memslot updates when .release() runs, as KVM only does memslot
-updates from process context (except for the kvm_destroy_vm() case).
-
-Adjust the sanity check on in-progress invalidations to account for an
-invalidate count of '1' now being the effective baseline when the VM is
-being destroyed.
-
-Opportunistically tweak the comment to call out that unregistering the MMU
-notifier between start() and end() doesn't *guarantee* KVM should observe
-an in-progress invalidation, because KVM tracks those invalidations if and
-only if there is a relevant memslot.
-
-Opportunistically add a TODO to call out that KVM can stop squashing the
-invalidate count once x86 stops abusing internal memslot updates to unmap
-VMAs for KVM-internal memslots[*].
-
-Link: https://lore.kernel.org/all/20261030212112.2598640-7-seanjc@google.com [*]
+Fixes: f285c633cb6d ("kvm: mmu: Used range based flushing in slot_handle_level_range")
 Cc: stable@vger.kernel.org
+Reported-by: Kevin Liu <kevin.liu@openai.com>
+Reported-by: Stefan Teodorescu <fane@google.com>
+Reported-by: Ulfar Erlingsson <ulfar@google.com>
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: split to separate patch, write changelog, rewrite comment, add more reporters]
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-5-seanjc@google.com
+Link: https://patch.msgid.link/20261119172647.64295-4-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- virt/kvm/kvm_main.c | 42 ++++++++++++++++++++++++++++--------------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 4592d2f45758..9276ec8c64b9 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -890,6 +890,16 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
- 	 */
- 	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index d21bf4208714..a891b45c6a56 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1664,8 +1664,12 @@ static __always_inline bool __walk_slot_rmaps(struct kvm *kvm,
  
-+	/*
-+	 * Elevate the invalidate count to prevent concurrent walks of the user
-+	 * page tables from fully succeeding if they race with teardown of the
-+	 * page tables.  The elevated count will force lookups to always retry,
-+	 * until eventually the lookup fails outright after teardown completes.
-+	 */
-+	spin_lock(&kvm->mn_invalidate_lock);
-+	kvm->mn_active_invalidate_count++;
-+	spin_unlock(&kvm->mn_invalidate_lock);
-+
- 	idx = srcu_read_lock(&kvm->srcu);
- 	kvm_arch_flush_shadow_all(kvm);
- 	kvm_arch_guest_memory_reclaimed(kvm);
-@@ -1295,22 +1305,26 @@ static void kvm_destroy_vm(struct kvm *kvm)
- 	}
- 	kvm_coalesced_mmio_free(kvm);
- 	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
-+
- 	/*
--	 * At this point, pending calls to invalidate_range_start()
--	 * have completed but no more MMU notifiers will run, so
--	 * mn_active_invalidate_count may remain unbalanced.
--	 * No threads can be waiting in kvm_swap_active_memslots() as the
--	 * last reference on KVM has been dropped, but freeing
--	 * memslots would deadlock without this manual intervention.
--	 *
--	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
--	 * notifier between a start() and end(), then there shouldn't be any
--	 * in-progress invalidations.
-+	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
-+	 * to detect a unpaired start() or end().  KVM increments the count in
-+	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
-+	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
-+	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
-+	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
-+	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
- 	 */
--	if (kvm->mn_active_invalidate_count)
--		kvm->mn_active_invalidate_count = 0;
--	else
--		WARN_ON(kvm->mmu_invalidate_in_progress);
-+	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
-+
-+	/*
-+	 * Squash the invalidate count so that arch code can update memslots
-+	 * as part of VM destruction.
-+	 *
-+	 * TODO: Drop this once KVM x86 no longer relies on setting internal
-+	 *       memslots to munmap() the corresponding VMAs.
-+	 */
-+	kvm->mn_active_invalidate_count = 0;
- 	kvm_arch_destroy_vm(kvm);
- 	kvm_destroy_devices(kvm);
- 	for (i = 0; i < kvm_arch_nr_memslot_as_ids(kvm); i++) {
+ 		if (need_resched() || rwlock_needbreak(&kvm->mmu_lock)) {
+ 			if (flush && flush_on_yield) {
+-				kvm_flush_remote_tlbs_range(kvm, start_gfn,
+-							    iterator.gfn - start_gfn + 1);
++				/*
++				 * DO NOT do a range-based flush, as the caller
++				 * may be zapping a range greater than what is
++				 * visible here!
++				 */
++				kvm_flush_remote_tlbs(kvm);
+ 				flush = false;
+ 			}
+ 			cond_resched_rwlock_write(&kvm->mmu_lock);
 -- 
 2.56.1
 
