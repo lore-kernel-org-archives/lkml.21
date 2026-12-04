@@ -1,45 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407544;
-	b=IlHVIK6aJoeMjtgadlIRJZ7EGSH8ppuodxUdWNI5GRkudsre0YKrnSaCihLPhmVNlvim
-	 RhxUAy6u9sHsHuGGHRGqoxPY/fbj/KxXmO+N965/PuO79wsKOQU0/9GmrngR4PFuxvYaV
-	 1mBhtJ2ZR8e4e1Ish+U4F0GIZsJgH1aVyqNt/gYOFOmUHMCbDjcGotHH1Cor7f8Cgckr3
-	 IkRiL+R+wmMXbCUFp1KlXJ+zwkB6VD/c9klAQwbEvlNsYmfyHlsEB4UT2FsvSITBVcIAv
-	 GVeYbhUEjlJcW2yHc5VoqkJrO2AJW3zHFo08M616UPdjnRXoa+6+vJQRTYUc3eppymg==
+	t=1796407563;
+	b=43qXXckV7RimhyTH7ZloDAITOuMeWNOftfwyFtYo8YblOwYMf8dd0k8PNCXh8RaVJxtR
+	 tuix084PY562OLt7ajuwhoz5xPsJS0y7Hpvh3Dz50aN/XX4OdWeuLEOEFv7W5F59USHIe
+	 VA0NqQKsSsgsiQHhDJJnFdxOZ2kLNGDIeFFOh5LsDDfF4/ci2afbf36TkJLocxEvNC+qr
+	 2ItLUpN7ikHYMzJChhF37xDG7rbo+lUdTxjLoKMICI6yGBUj8lsaP85BYen2ANtkuNwrC
+	 HDv5w3820CgJh3Q5Rt1/8NMxKf3hsMs4yMlRlz6ud+1eBcD+zswVNAL/zhxIfxsGKmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407544;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RCB2Gal4ys9VJpmHigyKeIPX1T1FGjxGrXtHGQI7a0w=;
-	b=UrhTY1azWx7evo5RjvQDGzgIEv0+Wnq81zPKzPf7RTB+xk0LFoa6mcPH5eUxi+i2td3Z
-	 C1VMc639VkaA6X8juWAFEbTkL7ZaJfTs8RZEhI3rImS3lk8aKUiQizaGluAqjikfIrxL6
-	 303PK6mS/2bGwDNc7rdExJXipkvzhzofufOkKgzAhIoCZKCG1XFZYCCoZh4pOaHokC969
-	 o1sd8vOJeErbxIC9T1O9ZhB+aXz1Y/eAXp+U0CyhBbpJztLpw8TBl+48dM4dKAzI5Cm+q
-	 QIovF9hGCAEqaL4cG2QWuoPQekkNg3inVMUUsKh4zp6QhHrvce4i6IhnkWGcrWZ4yuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407563;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=4J6kqaFQRAHDLxgBiDcQdHmxyz2IOS7NwYtIbrW4dmE=;
+	b=4Ea3zcSotnmYoMWfpmBTfPPBbYpbXOOSl7uVCJSBOXkAFgBil8mJS6Q1TBALM4q+z9oa
+	 s/VaDyIAKP4KcR7pB7dCaS6NwuAwXQyN3XwHeToEpTZmF6xpwoUL3hz6OQGPqJBGj0DWB
+	 og3RrMbwILgKSFkRQrBWYSFboGfO3ZX7/Gkx4idj+eb4iGbzNoljY2Eh8TH7oTy4wGnkd
+	 9ohRMMQ6aYa4rMRyfVqYqWBibWx5JX7VjX9JzU6GgRIQkt4igHry1oo3bG4rAH54l4w66
+	 UBr3Eu8F1ASwztEar1EeeRjdF0KHGmQS6klQn0s6HQEsY9d9s+1c5/Me9OFZnWIuLtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTysiah3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="EO/Bbp8t";
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDF2606A68D;
-	Fri,  4 Dec 2026 18:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FDE606A68D;
+	Fri,  4 Dec 2026 18:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FDE606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTysiah3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F331B1F00A07;
-	Fri,  4 Dec 2026 18:05:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407543;
-	bh=RCB2Gal4ys9VJpmHigyKeIPX1T1FGjxGrXtHGQI7a0w=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PTysiah3WszmT2hBPjOKv2GBs/lPqMOsjxCaoFyphYL/2Zo6qzpWwJO71VRxnA1U0
-	 oN7zqgeItxzWZ8FA3PMWgpTSIR6E9l/afF+2bf3pUpUGAoniNAp4bsVcXbM5kLp1u9
-	 PVQNPEiuzSJk0sI42QqbVS7xSGvG9VwShTF+TUqwhTS3Ig5dsgHwc4ENNr9FJprj/i
-	 Expuc2HnDA8uetl0AxaDctd40qPdE4gYTtLbC3i/K4DPQKJA7o9tBAvlHF7jnUdvVC
-	 25c6Sy6Sub/CdDsxK9EuIXPCThaH529eOD1j6js7kT4fMSin63zIyfH9vH7Yum+vcp
-	 1pvMOxpf9c3aQ==
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=EO/Bbp8t
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=4J6kqaFQRAHDLxgBiDcQdHmxyz2IOS7NwYtIbrW4dmE=; t=1796407562;
+	x=1797271562; b=EO/Bbp8tTNEr3TjasIIHMDK+chNbV7wuQ80Nc2UseJB9YOjLeL/hLC+XcwOhU
+	5N3J2lYKQlEplxoEMxBp3paj3hbmxf9TM47du1H22JiGkW/7YK3QneIYWjCacos8KPpzNupTr6AyF
+	PeEfpRS5xzlUiSUAoYnWKxydMS4r33cYLbyCP4tyZljKzIGkHR2wXUaUF/y2Gc1sF+p8nx6HVE3aI
+	zuXLghbUdwRFcjvtdXmPoxHDADdgCWdnrHPtgMVhHI8XQip50RJ4civJgDzwURFn1WcAzuhWNszig
+	D/lHq/OdiGtY24K9vVp1uQHAeM2ftIVy8xq1pvnf0pddiRSPhw==;
+Received: from [49.207.236.45] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xZXew-006eMe-Q6;
+	Fri, 04 Dec 2026 13:05:27 -0500
+Date: Fri, 4 Dec 2026 23:35:05 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Saeed Nowshadi <saeed.nowshadi@amd.com>,
+	Tanmay Shah <tanmay.shah@amd.com>,
+	Tejas Patel <tejas.patel@xilinx.com>,
+	Rajan Vaja <rajan.vaja@xilinx.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Caleb James DeLisle <cjd@cjdns.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Sander Vanheule <sander@svanheule.net>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Etienne Carriere <etienne.carriere@linaro.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zqiang <qiang.zhang@windriver.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Palmer Dabbelt <palmer@rivosinc.com>,
+	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+Message-ID: <axMA0VpAjG0kCQnl@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+ <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,43 +135,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v8 0/9] ASoC: qcom: Add shikra and Hawi LPASS macro
- support
-From: Mark Brown <broonie@kernel.org>
-To: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>, 
- Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>, 
- Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
-In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
-References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 18:05:36 +0000
-Message-Id: <179640753686.164407.11684109503869201706.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=308; i=broonie@kernel.org;
- h=from:subject:message-id; bh=pL8r2Zq0cdwAl1vLp6XQL+BcQJDilq1FQzHEbEA6Tiw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKFGT51iaSrPlu6vGBz9dKGbU1lJ5czMKyXWPR/X+Arx
- QNGv9mvdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAi21gYGdqKmTJVls+v3Bf0
- M7tRrbad42z1ocknNJcwrg3dzGFQ94rhDw//E5ZZTg/8/SpZFp26qRS03nuD+ex8lRMqpmZvdDa
- tYgQA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+In-Reply-To: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
 
-> This series adds audio support for two Qualcomm SoC platforms — Shikra
-> and Hawi — by extending the LPASS codec macro drivers for version 4.0,
-> and by adding SoundWire microphone capture support to the VA macro.
+On Fri, Dec 04, 2026 at 01:39:39PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Thu, Dec 3, 2026 at 8:18 PM Srivatsa S. Bhat (Microsoft)
+> <srivatsa@csail.mit.edu> wrote:
+> >
+> > The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
+> > CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
+> > This state belongs to the STARTING section, whose callbacks run with
+> > interrupts disabled, not to the ONLINE section.
+> >
+> > Change both suffixes to ':starting', following the naming convention
+> > documented in Documentation/core-api/cpu_hotplug.rst.
+> >
+> > Also, rename the registered CPU hotplug startup and teardown callbacks
+> > to match the states that they are associated with.
+> >
+> > No functional change intended, except for the update to the name string,
+> > which gets reflected in sysfs output and instrumentation.
+> >
+> > Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarchical model")
+> > Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
+> 
+> These two drivers are maintained by different people, so it would be
+> good to send separate patches for them unless you want the series to
+> be routed together.
+> 
 
-This needs a rebase against current code.
+I see, thank you for the heads-up! I'll split them into separate patches for v2.
 
--- 
-Mark Brown <broonie@kernel.org>
+As for routing the patches, I don't have any preference as such -- all the patches
+are independent, so they can go through different trees without introducing any
+dependencies, if that's convenient.
+
+Or, @Thomas, if you would like to take the entire series through the tip tree
+considering these are changes related to CPU hotplug callsites, that would be
+great too (i.e., if you are ok with the changes proposed, of course! :-)).
+
+> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> > ---
+> >  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
+> >  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+> >  2 files changed, 10 insertions(+), 10 deletions(-)
+> >
+
+Regards,
+Srivatsa
