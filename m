@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369344;
-	b=rl+dzfeTZqkeZShqJgIh+p0pqiCQJh71lu3pQ3bOEtT9yEPt3QeS9CjScuJ5LS5B/h5K
-	 EP97JDWxSxL7RnFyJ+FEhk2GruS1Da1pbk8g5pMk8/wfze0ol6K0QGn9NLBsdST32cilW
-	 ftMm8xjl9xTlVggAnNrYOHWHEZubhkzVDHRIr/DHgiXmOE9SAHZFby9jJpEkJIFvn4PBk
-	 6haw+POpph9tBOl76M3DGvNzQOE0Gqeiq2F+3gVv6N5lldAH3qMrXhGuaTfd7ZG0oy00y
-	 zu2cx3K7DCUMU7kYFEb6a6ZUBDVVmARV/ht1duX6p13UJ4koezH5mawe4zh68PbrC5A==
+	t=1796369441;
+	b=SjPHvNbfwC30HTskcn76vu8wUkp2ufuYx26V9TG7U8cTHILCWN0RY21FROkF31oT8bKt
+	 IBDniI0pHRYF5AXDXrFokyG6KjnkgDEWjbPqQ95Uihz7jz5LJJiJJXYPgoHf3X7M3jAD+
+	 WWsFRU2HGjRVEv3HEaf/jStSWcOM2FxJpHK2xqUtKcAEFWm8SIu65AtLO/Hp+YK3VmH24
+	 Z+wKxfnsLpjl4xP7vNyb5NjI2tmgZLW84PyALKfDrW0ixFTR/YrQhKDp1cb2lGrOcS4k0
+	 AaG7m6xtYeDw+1oIR2dKYLuWU8dsMJdyycI7YRWVLyoJexMPvI85Bqgd1foH1M19goA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369344;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=X3853IXlMcZei9bW5oXwVSXs/RWixEDu0HGbGk1Olbs=;
-	b=1rDu8fwjR/psqW4tJInW3k61YfnS/lci7kmLrkqojeSfkV9ptqoJD5YOBw1rAL8DCxSL
-	 qsncKSPuVjhdSxTUsUlCF1jTIHpCeHu3MJxowiWrAq6tPt9xeh6gCcgknvaf8rVTpYWp0
-	 m0OcvtMvkwxJDOF3SVXxaMlZuyN6QnrL5NqsN5mq2H8AyGoi4BDJHrSSiSWpyIR+otSeD
-	 m7sVNuC8VvFYcX09US39xtG5kGPjwYt0xGx5JVePEwo9CW2q8lbhn0rYmLG7VergxbPwF
-	 QcxYx7TIFqw/0cxRhjONHeSXD5RQRRlHtBypp19BCzEfgkNDvSCZ2UuOt+5HVlotVtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369441;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=4Nxpc7KufTIPzltk/cXfET8JiYPSDSuNAcSsLWOngQM=;
+	b=1xWwCAqv2LkJbaa5qaWqBlvvJ2Qmg7JOjV8+lEDxyduFVSRwykBGaRNWS5zLnT23SNkR
+	 Q7AGQEfmF3XPw1MBhNZ8IrCuflbiLAvvEAiIfFkSsXxlPzWX6T6VKyQcXFjjhCXWrkpMk
+	 V9GY878iUx/TJpy+9Y0pIjiqPJG2nBSXKVsmhE/H8Yvy2zLQO2uOVjik45lxHGij+n3Ej
+	 8OCF/XW2PgR6e9S/sPgVGvgGXuSBPr7EfDUKIZcqj4ETupc3QoF+NFwqDl7n+A7FMPbIV
+	 bG6hP3E/2KuSlnrPYVJpGh/tNGUVmSo2sPTXPauL80SyPgVwgpdUK3um5d2oP3JCOSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhpqDo77;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gwVUPoKu;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DD1606A322;
-	Fri,  4 Dec 2026 07:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683AD606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683AD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhpqDo77
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954641F000CE;
-	Fri,  4 Dec 2026 07:29:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369343;
-	bh=X3853IXlMcZei9bW5oXwVSXs/RWixEDu0HGbGk1Olbs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZhpqDo77whcEk+pWNbsfbDGsuiE0fMz9k2m3hxEyDtryvmykTEHysxNXAMFrVu7kI
-	 LefkZgOa13v3CJ0/QP8iGiY5y4oD/ROpm4p4ci/+vE+cnr9HEw8+TZJvpvIadk35J+
-	 GMSBOdAN2O37eLyr+ywK053L8kD4YeEhE4DNhRnQl81+MhEneT78frktV8IsQeUYYL
-	 wY4A/r7O99hvq36vVHKZcCRUoDbKE3M6mzPr+C67hV2dxgE2Tr4RBaoK7vBhn1imvZ
-	 +HTa9N/phopAGnXWyxBdiapt1MY4hwU3NKcawEK5IhhDlJSJkoNvlOotYJsRMPxvje
-	 I7oJ+tL1RRu2g==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZNj2-00000005uiQ-3Ukh;
-	Fri, 04 Dec 2026 08:29:00 +0100
-Date: Fri, 4 Dec 2026 08:29:00 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of
- class and bus_type name
-Message-ID: <axJrvJVn9aWv6zNn@hovoldconsulting.com>
-References: <20261130225340.96859-1-irogers@google.com>
- <20261130225340.96859-2-irogers@google.com>
- <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
- <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
- <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
- <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gwVUPoKu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id DB938C026CE;
+	Fri,  4 Dec 2026 07:30:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1A8EF607FC;
+	Fri,  4 Dec 2026 07:30:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7A2F111EA1904;
+	Fri, 04 Dec 2026 08:30:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796369435; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=4Nxpc7KufTIPzltk/cXfET8JiYPSDSuNAcSsLWOngQM=;
+	b=gwVUPoKuQjxXAJ0tDziVSqhBbd1PrlP90LU36prikHYCouGo0XiY9S3Ihbc3kX9x+mGse2
+	5ELD8TNVnITPGW9C8yP2gwf1JfEtRtErotKz3d8j7WD/1oOSLj0lxSU37ehoRvb5reTtGA
+	6R8XTBlu1LmZzqkFWu36osN18WuJ6M2LHwpizqIVtKCrha7ypHDpqfXtutuYXod5znITht
+	e/GrnfXNxs9IsNVIrQDnwM/Z6XAHE+cMv6pCze2B3mXAjxcGNml94GnZGcoeTLNsYMlz14
+	HHZWpYnY8k/DZ3pP5/WKzd0gEFH8HbBQkDc2mp6WjloZ6FBVkCdTv3AgIOeuXg==
+Message-ID: <99e1a252-031d-4d2f-b21f-801e14a0839f@bootlin.com>
+Date: Fri, 4 Dec 2026 08:30:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,21 +62,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+To: Philipp Zabel <p.zabel@pengutronix.de>, Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261130170352.12853-1-jszhang@kernel.org>
+ <20261130170352.12853-8-jszhang@kernel.org>
+ <cebd31b1-a246-4c58-8a97-f784a0c612dd@posteo.net> <axFLENpRAYMS7omd@xhacker>
+ <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
+From: Richard GENOUD <richard.genoud@bootlin.com>
+Content-Language: en-US, fr
+Organization: Bootlin
+In-Reply-To: <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 03, 2026 at 09:09:36AM -0800, Ian Rogers wrote:
 
-> For this 3-patch series, I'm happy either way if you/Greg/Danilo
-> prefer to drop patches 1–2 and only consider patch 3 (fw_upload_ops,
-> where cancel/poll_complete aren't necessarily exercised on basic
-> probe), or take them as-is.
 
-I've applied all three to driver-core-testing now (while removing one
-newline in struct fw_upload_ops).
+Le 03/12/2026 à 16:11, Philipp Zabel a écrit :
+> On Do, 2026-12-03 at 18:57 +0800, Jisheng Zhang wrote:
+>> On Thu, Dec 03, 2026 at 10:29:02AM +0000, Richard GENOUD wrote:
+>>> Hi Jisheng,
+>>>
+>>> Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+>>>> Support the SoC and MCU reset controls exposed by the SL2610 system
+>>>> controllers. Match the MFD-created platform devices, use the parent
+>>>> syscon regmap and register each reset provider against the parent DT node.
+>>>>
+>>>> Handle both pulse resets and sticky resets with assert/deassert controls.
+>>>>
+>>>> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+>>>> ---
+>>>>    drivers/reset/Kconfig        |  13 ++
+>>>>    drivers/reset/Makefile       |   1 +
+>>>>    drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
+>>>>    3 files changed, 238 insertions(+)
+>>>>    create mode 100644 drivers/reset/reset-sl2610.c
+>>>>
+>>>> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+>>>> index eda9c698a95f..981d3ec29595 100644
+>>>> --- a/drivers/reset/Kconfig
+>>>> +++ b/drivers/reset/Kconfig
+>>>> @@ -358,6 +358,19 @@ config RESET_SUNXI
+>>>>    	help
+>>>>    	  This enables the reset driver for Allwinner SoCs.
+>>>> +config RESET_SL2610
+>>>> +	tristate "Synaptics SL2610 Reset Driver"
+>>>> +	depends on ARCH_BERLIN || COMPILE_TEST
+>>>> +	depends on OF && HAS_IOMEM
+>>>> +	depends on MFD_SL2610_SYSCON
+>>>> +	help
+>>>> +	  Support the reset controllers in the SoC and MCU system control
+>>>> +	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
+>>>> +	  are supported.
+>>>> +
+>>>> +	  To compile this driver as a module, choose M here. The module will
+>>>> +	  be called reset-sl2610.
+>>>> +
+>>>>    config RESET_TENSTORRENT_ATLANTIS
+>>>>    	tristate "Tenstorrent atlantis reset driver"
+>>>>    	depends on ARCH_TENSTORRENT || COMPILE_TEST
+>>>> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+>>>> index 489fafd6bbe3..d28276a4f2ea 100644
+>>>> --- a/drivers/reset/Makefile
+>>>> +++ b/drivers/reset/Makefile
+>>>> @@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
+>>>>    obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
+>>>>    obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
+>>>>    obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
+>>>> +obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
+>>>>    obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
+>>>>    obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
+>>>>    obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
+>>>> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+>>>> new file mode 100644
+>>>> index 000000000000..dc55a05d29d8
+>>>> --- /dev/null
+>>>> +++ b/drivers/reset/reset-sl2610.c
+>>>> @@ -0,0 +1,224 @@
+>>>> +// SPDX-License-Identifier: GPL-2.0
+>>>> +/*
+>>>> + * Copyright (C) 2026 Synaptics Incorporated
+>>>> + *
+>>>> + * Synaptics SL2610 reset driver
+>>>> + *
+>>>> + * Author: Jisheng Zhang <jszhang@kernel.org>
+>>>> + */
+>>>> +
+>>>
+>>> [...]
+>>>
+>>>> +
+>>>> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+>>>> +			       unsigned long id)
+>>>> +{
+>>>> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+>>>> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+>>>> +
+>>>> +	if (!cfg->sticky)
+>>>> +		return -ENOTSUPP;
+>>>
+>>> Prefer EOPNOTSUPP over ENOTSUPP
+>>
+>> The reset core use ENOTSUPP, so I follow its style.
+>>
+>> Hi Philipp,
+>>
+>> which do you prefer?
+> 
+> I'd prefer ENOTSUPP for consistency.
+> 
+> I'm not against transitioning to EOPNOTSUPP, but that should also
+> include the reset core, the reset-simple and reset-ti-syscon drivers,
+> and all callers that depend on the specific error code, such as i2c-
+> rcar and stmmac.
+Indeed, I'm a big fan of consistency too.
 
-Thanks!
+But in this case, may I suggest to add to a note in the cover letter 
+saying that ENOTSUPP triggers a checkpatch warning, but that it's kept 
+like that for consistency?
 
-Johan
+regards,
+Richard
