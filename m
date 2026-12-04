@@ -1,112 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391168;
-	b=GIsPn285tnHMg37bSV5rCLYgGcvWJKsD/vWdrWbu3T3N/kw7JR6+IXUOjJgdQnUyDNZC
-	 dR5SY5vPtri6dooFljR5WjdjcgPz7Z/LQT9TdimsQMLIa8MNJGJo93ZhsRKlJxTdFJBNb
-	 cg9OkbJ5dum+W8spfMWdq1/oBuKJwt8SqUYy8wCE/5xZ1BR/X/dlVb2Xw8thyxPdzJmeS
-	 sxCL3oXw/yqaP3wgLPKPTj0N18+SVEVnljMb6mI18lrUOTLQSI9adNudA9Is7bKxin3Yd
-	 y9+dcjThaf72lZZlpHaLSRDeBBM0GOzxWTchnSoFdnOTEr0RnFn66jsoIExg9rrY8RQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391168;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PMCvPWqBi4anyTTVWHNeqI1zWUVtPCWXvNzHb+pmjgI=;
-	b=t0LeCiPbcS2aY94P1sWSI70SmNTt2SrexKSHXxojIhoBUg7PDccH7fVdaXk2iPSB5Ene
-	 ho6u3muOvycQc2AwuVyxx6q2QkImbw2DZMNsuMnIJ28pcUMWDncT5Tk4OKges0iX4nSvN
-	 GWEWlPqriSagGVbI3zD6awJtMZSyoEB/JHinYku148QbY9/HjVYyxauE5cypZYdFrSThg
-	 7fNglUCzhCyWihnnA79Jt01JbGUMxOqV5EyzbsqKnLzC1eGMin/Bq24j5gYV04ns0SZtU
-	 gFxM64oMccXBzRgWCmTGbb+OZ7NUPYnO6BD8Nj/FB2EfzLsIiDFBIaaDXovZsxhnh8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ENkwGQnU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Iveo9VAa;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796391219;
+	b=Y7V3MDzKvI3dU1HMuN6rLJBVyizxpJqZUMmh6gDl5nToaK3IxNmOJFVPFWaVil7K9O1q
+	 bpd9D2+gdm3kV1W6Q0hAgDosUZBam1Md/2jkoG/+1va+wYXkzbv8BN3zGuYDtQaS5YySU
+	 rbIXwh+GYuTlqUHRZxhIQ3vrUrlkPlUHjhy6pK5pCVT7d6chGcV/q0teg6PNW6+9oSE/z
+	 kvP0iRZjSRd3VvTAQzAUOVbF7+0fc66SfgsydcIFn6VM6E8YntPrv05jy9pF0Op/TODTw
+	 InAJBu2O69KRIwCIAYsU+azpQNghJS5XVfR8YsJfplNSIQkxBnHboEILb/o388vy1qA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391219;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=HDp4sRhqE6eo7ProSVxZdLe6jIW7fQQ1pin/B08PmMs=;
+	b=bu/bU1as1nxNw4dxxepfURpT4hmpOK8SeRG958zWlizPa8W9TIL/8S4FsUvgzvgMq/wI
+	 1yeFsWc1xcyq+EzzYLNCXvPWq1w+TE51hMfCo8Nd5/Fk00tTe/DwO1xDHX1A3d/lgGDLj
+	 m9tbTj1HknV//XCcnXUUWX7qFCmEI1dHKpJRBlzM5k7XLjAecoK8xtCdFeqmfALELFfmF
+	 8U182zA0D6OjdTtgaGYhpTSb9/q2Md3UEiNKuqnZIXs03vxZsNbgTaISLGGBRsyNdQoJN
+	 GQprhiKBZKKJc9hP/zhli7IZxpS2mLhyQyjr3WMgtr11wbO9LkAnMfqROC+Nz2gMZMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=UavyaQ7W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EB8606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EB8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFDC606A322;
+	Fri,  4 Dec 2026 13:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBFDC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ENkwGQnU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Iveo9VAa
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BICXm3692208
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 13:32:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PMCvPWqBi4anyTTVWHNeqI1zWUVtPCWXvNzHb+pmjgI=; b=ENkwGQnU1E1XP+b1
-	eA7MHPwiS44UgZdXKI0zuNvGILqtcJoX38nNHeYuQ2/5uL0BUIhBwMUmaMcAOmLb
-	kxnCkku4nYOBAyMbm70b+57yPLkg3RTuLl8jUEdgnkw43qzEGKmWkpNt4gKpYwcK
-	hTMytc4X1dTZuuzzijjKEyEshjEtEenBwqNpTKJ1BEcEG1xQtxXQwOIOtfqCIhsB
-	WdcKioyPLth34jCuQDBhw0kiKqWmr3BKp+F8ANtDqD9LNkhmJGQ9sS/BWm+b5Zfd
-	5okNXeLeVnWk93X++KZPhP9o7FNy04/vda56tiLtkXz5/xTTp/Jauoi4CdyC6dEO
-	ASju6Q==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qseyb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:32:46 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9495af07676so122301885a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:32:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796391166; x=1796995966; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PMCvPWqBi4anyTTVWHNeqI1zWUVtPCWXvNzHb+pmjgI=;
-        b=Iveo9VAaGVJ4DEODVYKw8wP07pQZY8BRxOykN4kszyLJkvLHhchbfSenJzJsNbchRX
-         54KQrz3RCn+YNbJ1vwXgD3/wTtuWNfWjV6VC28uzLBsZeQkJM/raHs3xVQLSl57abp6B
-         8kT5QsPXCdkxw09oIC8vC8p5SiV2dJPXROjjQkSr9Gk//YdnRUN6yqrvJhCLeEk46qnD
-         l7DdJAZ82w2LTEk28Ib61ZosdoZS42flHYpc/sew6wnq5F1NxG8+h7eDycZDcOsazP0m
-         +RS28ii+Owsg0EVSKvDlWLUG8hxISYcJ4N9XIyiTIcK0+5LzKXolvissCysimAN9o0Kv
-         QVZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796391166; x=1796995966;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PMCvPWqBi4anyTTVWHNeqI1zWUVtPCWXvNzHb+pmjgI=;
-        b=A//8+Igjhf6Me5rS3nuIeCk8t/ITO+HqUDKE98+2h47QneyOgQJTVRY0eJgExS2eYO
-         uWoDVc05YgTjifzoos7Kkiw6dqHTei6gWuw+gjEiTlQpe9kdiH39o5tJ6TWWK3Hawkml
-         9Jn3Xxo14ZK3dVL2WZd6AIVIZYdoiSPvO+1Qa6xR9l0Tp7CCxXDPZ8lbhk6gwhKiGEqd
-         hOwgmtxK/plsfJDU1p74r1jFq6MropUKgMjaGnyrM96ZRajcN/ZKyOLtVLsWe38Ajcli
-         9UiIR6K8CV6V9J/6OJbNC8jObV3JDXWjVGBUAoz1CuB21/QfuBvxdJfs84JPRJLrGRTJ
-         wy5g==
-X-Forwarded-Encrypted: i=1; AL+hErF7tP4AEqQgLPC3VMJA4S82j5pn8qoXia7nuqV3ssxCAa8OwrRV+yzn8T967n+ZR2ek32WQo+HhvebHtYc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8d7BaFPaRndqsZb46T01Qf1uKrS9jgSktxF/pOQAHk5qWrylYA
-	vEIjfwwyaeWmKdDe7sOSzHj7XiByDP7vC0zNR6Uz2U3BLOPbS/P9Tw8IExX4wb36ot9qBPs0vC6
-	ECblXwFlQ0g/dhen3RG6hhFMf3C0D9lageYsu+rvywTL8CClsmaWsXT7nKy4LBnEzswU=
-X-Gm-Gg: AZFdTZepSQYtIWXk8hPcaTq/xisHYokizdkesG4wwer6wPwJNHvTQOJRA1Nnn31WUBi
-	XkS2RPKwrwc9RKSyxCS6teIEtL2iN9u/EJxt4hQ+kme4tQfCLV3aD4At/TyU+aiK0iPO7Duy8zf
-	/GQuviJ4LT4OquRXWraySggWBi9MKX0AVA8GVyIS0jXj0aqpFd4swbZONi/6xbiljQb9PRBg4Il
-	M2Rze9NBx9zLnkHaKcFdU7sg+I6G5UKDHJ1PPoTiWAA9W1KS0YJLLEs5yQl8lEsqZF6ofaiw4FX
-	Lb+H7/KHSEr+Zzbk3zNomEL3d7cxKTq82aKKFzz5DxKONsJYHQvwTYvVtYLA1a8JvywIndsMri4
-	KzMzHCx4NgzETP0wQD2VZ9CxRB1ZKEJIEFbKjGKRmeBHNdhOA3JT7FIb8WOGQxSsR++2P5qZfAe
-	wxnRDVYSFB6cQ=
-X-Received: by 2002:a05:620a:2790:b0:939:6dea:4f1b with SMTP id af79cd13be357-94a827ff790mr278401785a.49.1796391165761;
-        Fri, 04 Dec 2026 05:32:45 -0800 (PST)
-X-Received: by 2002:a05:620a:2790:b0:939:6dea:4f1b with SMTP id af79cd13be357-94a827ff790mr278393685a.49.1796391165025;
-        Fri, 04 Dec 2026 05:32:45 -0800 (PST)
-Received: from [192.168.1.35] ([85.196.172.179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm149357315e9.1.2026.12.04.05.32.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:32:44 -0800 (PST)
-Message-ID: <04775a31-ac86-43e2-9f9f-47e17714135b@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 15:32:43 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=UavyaQ7W
+ARC-Seal: i=1; a=rsa-sha256; t=1796391211; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=NJfBsffEH9i7Zf5ok8kGwXjmqlFOakNM8KnGXzXn6JUt/0goyP26wifV9LVHRTb3EKbaAYhxPdLe+0ir0CkHQOBl0OqGf4k0Tjz4N5CL+0koo6h9kdlhiKxItNcXBoSQcUDQGjZ+4TYun1o6QEUMm70fIs8IsErLiTnr0WlJAQQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796391211; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=HDp4sRhqE6eo7ProSVxZdLe6jIW7fQQ1pin/B08PmMs=; 
+	b=CHLhZbRFrgpQxNaNqxpeTGGsiJolqizynaTXLd+QL7mF/mmnftaKwY0gTmKGh7/hYfS98uoDqO2BbzpRP5xMjP9FAKDce8QBGiKI5RFPIrYZrnbgDrKM0Wq2MGKOmcCD9bCDMAQ91dQxC5ONHM2o94JH+Fm6Er8j1T51y8Jy/7Q=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=UavyaQ7WAhaDNiF/gNaUdgNSK7e4xSPiW0Jj1ruqoNKX07jZXRx1B6fZAV9Mryiz3WjQWKXLL80T+CxXk98gP0/OR0CFE9G98WRkfPMWJuHU3M1FrIV88FCG2aIWORqTQjTqUMRw3X7EDBSmrLdR7kgG9IfItKdlxGyb2+OyYfhguRymtb3bGUZKho+WYdqomKHyVbwab7Rt2orhDd4JzUPsjB93LRbkoibMIc5kdTwP8p7K3daLrgBtu7YkkzgBPUIaioPXdBUF09veFj5YVj+3smNzcfbF92CAIZKZ8rY9s3EonlxByAOhi5gA2Z5n5TTRTBKHaY1+KKJNRZD9oQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=HDp4sRhqE6eo7ProSVxZdLe6jIW7fQQ1pin/B08PmMs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796391209965469.3525133850055;
+	Fri, 4 Dec 2026 05:33:29 -0800 (PST)
+Message-ID: <e72ebb9d2acdc44a63249ad2588a097d69cf69c2.camel@rong.moe>
+Subject: Re: [PATCH 03/13] platform/x86: lenovo: think-lmi: cache current
+ value at init
+From: Rong Zhang <i@rong.moe>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: derekjohn.clark@gmail.com, hansg@kernel.org,
+ ilpo.jarvinen@linux.intel.com, 	platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261204022032.3074618-4-mpearson-lenovo@squebb.ca>
+References: <mpearson-lenovo@squebb.ca>
+		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+		 <20261204022032.3074618-4-mpearson-lenovo@squebb.ca>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 21:28:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,141 +71,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/14] media: qcom: camss: vfe-gen3: Report the address
- of the current frame
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-12-c271022b4b0d@oss.qualcomm.com>
-Content-Language: en-US
-From: "Gjorgji Rosikopulos (Consultant)"
- <gjorgji.rosikopulos@oss.qualcomm.com>
-In-Reply-To: <20261203-camss-hw-ts-v4-12-c271022b4b0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Ne9zRGD4 c=1 sm=1 tr=0 ts=6b12c0ff cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=Q/e3f29T3Hw2hnAEzBPF7w==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=IJKxicu0WWPHBlGDJogA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MyBTYWx0ZWRfX+EGAFKfHsXyY
- CADX3iGLC3VnkHWTw+TwuBd3SMdcn6AYsO3WMTd3wPxj7npZuBiajnijIpr0QC3oBIS9uj6M0Ld
- Ey+W3c8PozKqJhP0QvmeolBHRov583AV+0s2xbnsEVfYXLqOLr3uEYDhyfXfQiHoBVlFdaCW1sS
- 6rJqL7l37obIyTHQYojShFttdLebI4ebtSjLKidBmbtTXwCuX+wBHFtuYgZESliob5Zp8HaPxGC
- TI/7izzIfgOrEf8mIRi43F+PE6JtSUpmv3JvaoC3AAOPsVZE5LLA9OGt1q5phfC+n4xjlCzQlY9
- 5Gi0bQmMFLFsE8eLjeELIZnB1OqrPlRtPFUn61nsQz7Hjehc1XAuqZ+dnlc3gwr3gwTRG+4VyfU
- qBGmsfMrybGDaUi6z5cM67GOn4uG1Yq/pFTGryVZk42E0W9WRuBtxaPSUXPgcUNVgr75B9b694R
- NuuNyFr2msvAVZRyu/A==
-X-Proofpoint-ORIG-GUID: K93lQWOOfKHeclbG6A_vft3iXG4SFmMc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MyBTYWx0ZWRfXxRlKD9FdoAQG
- hvKqd3wAM6WLR9NTMj8nGh91glPQLcoOf8v7CNc7liZkzBxNfp1Z+OcrPnO6zVUn8+gHGZUCpVi
- yb+34rE5TG7wPfHsxT5pF1L4+JiWI3k=
-X-Proofpoint-GUID: K93lQWOOfKHeclbG6A_vft3iXG4SFmMc
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 phishscore=0 lowpriorityscore=0
- impostorscore=0 suspectscore=0 malwarescore=0 clxscore=1015 adultscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040053
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hi Loic,
+Hi Mark,
 
-On 12/3/2026 6:53 PM, Loic Poulain wrote:
-> Titan gen3 write masters report the start address of the frame they are
-> writing in their address status block. Implement the operation reading
-> it.
-> 
-> Extract the shift the write master expects on an address while here, so
-> the readback can undo it.
-> 
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+> When we read in current BIOS setting at init, cache it then to avoid
+> having to process it later, as it doesn't change.
+>=20
+> This does introduce a couple of changes in behaviour:
+>=20
+>  - If the attribute value is changed we modify the cached value to show
+> what was set. Previously this would have read back the value - which
+> would have been wrong, so this should be an improvement.
+>=20
+>  - Previously a malformed attribute (invalid name or value) would have
+> been registered, whereas now it is skipped. It is better not to show
+> invalid entries
+>=20
+> During code review it picked up that if attributes are cleared the
+> setting pointer could be leaked with a driver re-probe.
+>=20
+> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 > ---
->  drivers/media/platform/qcom/camss/camss-vfe-gen3.c | 36 +++++++++++++++++++---
->  1 file changed, 32 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe-gen3.c b/drivers/media/platform/qcom/camss/camss-vfe-gen3.c
-> index 22579617def78457d057e5ba413ae481843a18ad..34e4af8cf471703653afdc6d5ae33150c27011fa 100644
-> --- a/drivers/media/platform/qcom/camss/camss-vfe-gen3.c
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe-gen3.c
-> @@ -70,6 +70,16 @@
->  #define VFE_BUS_WM_MMU_PREFETCH_CFG(n)		(BUS_REG_BASE + 0x260 + (n) * 0x100)
->  #define VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(n)	(BUS_REG_BASE + 0x264 + (n) * 0x100)
->  
-> +/*
-> + * What the write master reports about the addresses it is using:
-> + * 0: Start of the frame it finished last, written at buf done
-> + * 1: Same for the frame header
-> + * 2: How many addresses are still queued up in hardware
-> + * 3: Start of the frame it is writing, written when that frame starts
-> + */
-> +#define VFE_BUS_WM_ADDR_STATUS(n, k)	(BUS_REG_BASE + 0x270 + (k) * 4 + (n) * 0x100)
-> +#define		ADDR_STATUS_CURR_FRAME		3
-> +
->  static void vfe_wm_start(struct vfe_device *vfe, u8 wm, struct vfe_line *line)
+>  drivers/platform/x86/lenovo/think-lmi.c | 67 ++++++++++++++++---------
+>  drivers/platform/x86/lenovo/think-lmi.h |  1 +
+>  2 files changed, 43 insertions(+), 25 deletions(-)
+>=20
+> diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x=
+86/lenovo/think-lmi.c
+> index 63ea212b4bda..6580b1401f01 100644
+> --- a/drivers/platform/x86/lenovo/think-lmi.c
+> +++ b/drivers/platform/x86/lenovo/think-lmi.c
+> @@ -1047,25 +1047,11 @@ static ssize_t display_name_show(struct kobject *=
+kobj, struct kobj_attribute *at
+>  static ssize_t current_value_show(struct kobject *kobj, struct kobj_attr=
+ibute *attr, char *buf)
 >  {
->  	struct v4l2_pix_format_mplane *pix =
-> @@ -118,20 +128,37 @@ static void vfe_wm_stop(struct vfe_device *vfe, u8 wm)
->  	writel(0, vfe->base + VFE_BUS_WM_CFG(wm));
+>  =09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> -=09char *item, *value;
+> -=09int ret;
+> -
+> -=09ret =3D tlmi_setting(setting->wdev, setting->index, &item);
+> -=09if (ret)
+> -=09=09return ret;
+> =20
+> -=09/* validate and split from `item,value` -> `value` */
+> -=09value =3D strpbrk(item, ",");
+> -=09if (!value || value =3D=3D item || !strlen(value + 1))
+> -=09=09ret =3D -EINVAL;
+> -=09else {
+> -=09=09/* On Workstations remove the Options part after the value */
+> -=09=09strreplace(value, ';', '\0');
+> -=09=09ret =3D sysfs_emit(buf, "%s\n", value + 1);
+> -=09}
+> -=09kfree(item);
+> -
+> -=09return ret;
+> +=09guard(mutex)(&tlmi_mutex);
+> +=09if (!setting->current_value)
+> +=09=09return sysfs_emit(buf, "unknown\n");
+> +=09return sysfs_emit(buf, "%s\n", setting->current_value);
 >  }
->  
-> +/* How the write master wants a buffer address presented to it */
-> +static u32 vfe_wm_addr(struct vfe_device *vfe, u32 addr)
-> +{
-> +	return IS_VFE_690(vfe) ? addr : addr >> 8;
-> +}
+> =20
+>  static ssize_t possible_values_show(struct kobject *kobj, struct kobj_at=
+tribute *attr, char *buf)
+> @@ -1204,8 +1190,16 @@ static ssize_t current_value_store(struct kobject =
+*kobj,
+>  =09=09=09=09ret =3D tlmi_save_bios_settings("");
+>  =09=09}
+>  =09}
+> -=09if (!ret && !tlmi_priv.pending_changes) {
+> -=09=09tlmi_priv.pending_changes =3D true;
+> +=09if (!ret) {
+> +=09=09char *s;
 > +
->  static void vfe_wm_update(struct vfe_device *vfe, u8 wm, u32 addr,
->  			  struct vfe_line *line)
->  {
->  	wm = RDI_WM(wm);
->  
-> -	if (IS_VFE_690(vfe))
-> -		writel(addr, vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
-> -	else
-> -		writel((addr >> 8), vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
-> +	writel(vfe_wm_addr(vfe, addr), vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
->  
->  	dev_dbg(vfe->camss->dev, "wm:%d, image buf addr:0x%x\n",
->  		wm, addr);
+> +=09=09if (!tlmi_priv.pending_changes)
+
+Is the `if' doing anything? Overriding true with true is idempotent.
+
+> +=09=09=09tlmi_priv.pending_changes =3D true;
+> +=09=09/* Update setting so read back shows correctly */
+> +=09=09s =3D kstrdup(new_setting, GFP_KERNEL);
+> +=09=09kfree(setting->current_value);
+> +=09=09/* if kstrdup fails, show will handle null value */
+> +=09=09setting->current_value =3D s;
+
+Since new_setting is going to be freed later, i.e., no one else will use
+it, why not assign it to setting->current_value directly?
+
+Hint: adopt __free() and guard(), and then no_free_ptr() is here to help
+you.
+
+>  =09=09/* let userland know it may need to check reboot pending again */
+>  =09=09kobject_uevent(&tlmi_priv.class_dev->kobj, KOBJ_CHANGE);
+
+What's the intent here? Notify on every successful write or only on
+tlmi_priv.pending_changes flip?
+
+Thanks,
+Rong
+
+>  =09}
+> @@ -1258,6 +1252,7 @@ static void tlmi_attr_setting_release(struct kobjec=
+t *kobj)
+>  =09kfree(setting->name);
+>  =09kfree(setting->display_name);
+>  =09kfree(setting->possible_values);
+> +=09kfree(setting->current_value);
+>  =09kfree(setting);
 >  }
->  
-> +/* The address the write master reports for the frame it is filling */
-> +static u32 vfe_wm_curr_addr(struct vfe_device *vfe, u8 wm)
-> +{
-> +	u32 addr;
+> =20
+> @@ -1450,6 +1445,7 @@ static void tlmi_free_attr_record(int i)
+>  =09kfree(tlmi_priv.setting[i]->name);
+>  =09kfree(tlmi_priv.setting[i]->display_name);
+>  =09kfree(tlmi_priv.setting[i]->possible_values);
+> +=09kfree(tlmi_priv.setting[i]->current_value);
+>  =09kfree(tlmi_priv.setting[i]);
+>  =09tlmi_priv.setting[i] =3D NULL;
+>  }
+> @@ -1469,6 +1465,8 @@ static void tlmi_release_attr(void)
+>  =09=09kobject_put(pos);
+> =20
+>  =09kset_unregister(tlmi_priv.attribute_kset);
+> +=09/* Clear up settings array */
+> +=09memset(tlmi_priv.setting, 0, sizeof(tlmi_priv.setting));
+> =20
+>  =09/* Free up any saved signatures */
+>  =09if (tlmi_priv.pwd_admin) {
+> @@ -1707,9 +1705,8 @@ static int tlmi_analyze(struct wmi_device *wdev)
+>  =09 */
+>  =09for (i =3D 0; i < TLMI_SETTINGS_COUNT; ++i) {
+>  =09=09struct tlmi_attr_setting *setting;
+> -=09=09char *item =3D NULL;
+> +=09=09char *item =3D NULL, *value;
+> =20
+> -=09=09tlmi_priv.setting[i] =3D NULL;
+>  =09=09ret =3D tlmi_setting(wdev, i, &item);
+>  =09=09if (ret)
+>  =09=09=09break;
+> @@ -1720,9 +1717,6 @@ static int tlmi_analyze(struct wmi_device *wdev)
+>  =09=09=09continue;
+>  =09=09}
+> =20
+> -=09=09/* Remove the value part */
+> -=09=09strreplace(item, ',', '\0');
+> -
+>  =09=09/* Create a setting entry */
+>  =09=09setting =3D kzalloc_obj(*setting);
+>  =09=09if (!setting) {
+> @@ -1733,10 +1727,31 @@ static int tlmi_analyze(struct wmi_device *wdev)
+>  =09=09setting->wdev =3D wdev;
+>  =09=09setting->index =3D i;
+> =20
+> +=09=09/* validate and split from `item,value` -> `value` */
+> +=09=09value =3D strpbrk(item, ",");
+> +=09=09if (!value || value =3D=3D item || !strlen(value + 1)) {
+> +=09=09=09pr_info("Incorrectly formed attribute %s\n", item);
+> +=09=09=09kfree(item);
+> +=09=09=09kfree(setting);
+> +=09=09=09continue;
+> +=09=09}
 > +
-> +	wm = RDI_WM(wm);
+> +=09=09/* On Workstations remove the Options part after the value */
+> +=09=09strreplace(value, ';', '\0');
+> +=09=09setting->current_value =3D kstrdup(value + 1, GFP_KERNEL);
+> +=09=09if (!setting->current_value) {
+> +=09=09=09ret =3D -ENOMEM;
+> +=09=09=09kfree(item);
+> +=09=09=09kfree(setting);
+> +=09=09=09goto fail_clear_attr;
+> +=09=09}
 > +
-> +	addr = readl_relaxed(vfe->base +
-> +			     VFE_BUS_WM_ADDR_STATUS(wm, ADDR_STATUS_CURR_FRAME));
-> +
-> +	/* Inverse of vfe_wm_addr(), so a programmed address reads back as is */
-> +	return IS_VFE_690(vfe) ? addr : addr << 8;
-> +}
-> +
->  static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id line_id)
->  {
->  	int port_id = line_id;
-> @@ -189,5 +216,6 @@ const struct vfe_hw_ops vfe_ops_gen3 = {
->  	.vfe_wm_start = vfe_wm_start,
->  	.vfe_wm_stop = vfe_wm_stop,
->  	.vfe_buf_done = vfe_buf_done,
-> +	.vfe_wm_curr_addr = vfe_wm_curr_addr,
->  	.vfe_wm_update = vfe_wm_update,
+> +=09=09strreplace(item, ',', '\0'); /* Remove the value part */
+>  =09=09setting->name =3D kstrdup(item, GFP_KERNEL);
+>  =09=09if (!setting->name) {
+>  =09=09=09ret =3D -ENOMEM;
+>  =09=09=09kfree(item);
+> +=09=09=09kfree(setting->current_value);
+>  =09=09=09kfree(setting);
+>  =09=09=09goto fail_clear_attr;
+>  =09=09}
+> @@ -1748,6 +1763,7 @@ static int tlmi_analyze(struct wmi_device *wdev)
+>  =09=09=09ret =3D -ENOMEM;
+>  =09=09=09kfree(item);
+>  =09=09=09kfree(setting->name);
+> +=09=09=09kfree(setting->current_value);
+>  =09=09=09kfree(setting);
+>  =09=09=09goto fail_clear_attr;
+>  =09=09}
+> @@ -1879,6 +1895,7 @@ static int tlmi_analyze(struct wmi_device *wdev)
+>  =09=09=09kfree(tlmi_priv.setting[i]->name);
+>  =09=09=09kfree(tlmi_priv.setting[i]->display_name);
+>  =09=09=09kfree(tlmi_priv.setting[i]->possible_values);
+> +=09=09=09kfree(tlmi_priv.setting[i]->current_value);
+>  =09=09=09kfree(tlmi_priv.setting[i]);
+>  =09=09}
+>  =09}
+> diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x=
+86/lenovo/think-lmi.h
+> index 8ced29253f40..54d5c3b8233e 100644
+> --- a/drivers/platform/x86/lenovo/think-lmi.h
+> +++ b/drivers/platform/x86/lenovo/think-lmi.h
+> @@ -104,6 +104,7 @@ struct tlmi_attr_setting {
+>  =09char *name;
+>  =09char *display_name;
+>  =09char *possible_values;
+> +=09char *current_value;
 >  };
-
-Looks good to me.
-
-Reviewed-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-
-> 
-
+> =20
+>  struct think_lmi {
