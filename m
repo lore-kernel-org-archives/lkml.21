@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796393059;
-	b=DOwjp2qQ5qWHwl0Wl1D08mNR8QvnRIZoJYgc7I1BwYveps7TENCszDI/I9vsSrWEs42y
-	 2RLvJ8BZEtRsXQe6m/TwopIH7Afh0xgLlksjO83YbAlYhhiPajlAptJWKjSKiqJhnegaA
-	 AsTjSTuKTGEGiCmz7Wloe5YUQ1dCg24A++nRFTjCHpuZwcFUMYwgXB8tvIdMukWKD37RA
-	 JUYJs/dGevFNUTdQE0EwZqPNkG7Vc4/MeRaxa3xoNjL8AYKxxM3YO/rqDCteJKcEe0eMc
-	 lkBfuJOlRaf7IkcR+/7L/yvE3D/rkZO40BpF70X7hZQL5ObXUPpHfSCn5Xl1zSWEyWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eMaL1L3z3wxOs1ZnuXchM7Fudbg/VHrpMpdsdk0TcXc=;
-	b=RX6jjvk2VH1tIzqE/ZkxxRGm77Ls+iZ2MIJARHSJaSIV3awyKyfleh6ZPxyzzGvYcaOK
-	 2JdPJuN5+LbzLrcuP4HaXuMuQ4XoKArBPzI1UdgXf7BVn1EB8SVbu7G+NNYSLQdG8VTK/
-	 04n8vh/5qCEPhVe4QKD9JCVETvnswK6EwDm1AGYlpPDbBPz0zyPJ18Ntr6RKfHC/KRSa5
-	 8OGYLVnpUKqlvvCvTvXJmM/5vYsafM9rxrqAd1nSqUop+W5LmVtX8Pphx3eV6HSYxfHaZ
-	 Uw2RZQjxC7DSlfOzmYgoFw2sQblblchsraPUQJhqxRq98CN1rKn2dDaesAzoGWZtwTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b36y7XdQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDDC606A6B9;
-	Fri,  4 Dec 2026 14:04:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b36y7XdQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796393058;
-	b=DngFe26J49IJPytxMmBCw1ywUdq+ASKOd4ARmOJqA5Ut/FotPgJWVrFjJCgEBiUjlEMc
-	 7ihgctmO2xNn8WoUbPuK1faeGbZguGYy35ZR6B59IW6ciAdi09MLZlngyL4nmmyAgucQO
-	 pRlP0lPSdovuMrNJGkhUmeYGvZ0iOF4ckVJTzOqOWoI1D8XI9e1Q/7OGmVouFwU1Qq4a+
-	 uNDZ2iZlvfL8N2PtEeYyiQ8V5zRC3/nyJglLwXo2XVjEUpKKFx7P5Sl78Wpx4pFsLEPTj
-	 HOcFoPxWqN8Ztfa1JqxOy+loQkxZD9TrgFhWj/ugAML9hi++/0/7qRJyovpQQOyADAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796393058;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eMaL1L3z3wxOs1ZnuXchM7Fudbg/VHrpMpdsdk0TcXc=;
-	b=RvxtT0nTZDR610Ax8Hn3WCIaqaaAi+XqgOAwB9VKzuRkr3ccmtkMTimUjEBEeVBIWFlN
-	 K5awIyVW/vVs4Fd3m1khezqwMQvgh9OSd6f21D7SmzwAHGCDGpD3nqEs0+cK7L/9KJKxH
-	 t1W2IAjItdW79mLkUyFqeiPKfeep/4bTDnNoma0MtL0X6Ns+pnIqNvOb4PtUarx4HKIfH
-	 k9P8ddIVYoeidDf8Tc6lM8+M59yvtngAEM+K8BMCw+xQ/fKqOtTHMZGT4WUMVf4Xa9jZZ
-	 Miu2jBvoG4mVMMhwaACv9/IZNLvV7h2Hzru563UDiUCsj8rRbs/wNmhRc1f4GAtr50w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393080;
+	b=rJyP0azFU4xsS8x/YBx3+hZ6hxqBgdslCzlGubrjacCXBxiEvW5oXFdX03feSGBDF2TO
+	 Zu8x4muyMhqpgeQgh0siCGQ6pe3Yo9O8IHza+fP/IGwqKUDDQmHp2sbc0djqLCxiZakLS
+	 MmsEK7s/qz8TZHHfwTvHhgALZ+GjV1wcRj7heFZZLzjEqKs3BuNm2zrVvzo7mLv7q8If8
+	 +A2xCOOgDoC5Dn11zBGievCJYSQqfzlbHjnTCC9LrWJ70+RCj3Fht+3cLMPrHZ2QU90+j
+	 RHSa5P1/Cz6jOyatXhlglHntmTozPk95PC2PTdgpM/YAPc7ef5QOWzQ9+kmBdEm7XoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393080;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=klPBJNfGeOSvXkoYxsMXwe75xYmvLb3KX+HYk6b054E=;
+	b=mLbpK4vI0rxH4/0lSwtLP38Hbsadz1QJHgegU2zm/6/8XQd6Kp+APynkpYn/Zv91cYbw
+	 LG5h+sWV94MT8OOg1zmJqs9C57bPfiNgjMfkdWoQJrRNEbA2rVxEMkj4I+IbAKtBkiHCF
+	 uawV5hIOUW+v/3d5Fnaao+c+7sE6303naiMqO/i7G3wZKfaVLvUDggGL7b1y22pp7Ozg+
+	 UjQA/pPRLX6kTIllNZRRn/U9SNBGnGpMDS2wD3JA5kSPuvqU8/GChmqbNkja+zYUYaxh5
+	 /vetzPMTpWHkpbgxPddFl43iLLZRP7/ip79Y/u9SYJM/N1PzDaaiyW8t6V6LKMpEECQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pixelcluster.dev;
+	spf=pass smtp.mailfrom=pixelcluster.dev;
+	dkim=pass header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b="AAEe8/cv";
+	arc=none smtp.remote-ip=51.210.91.56
+Received: from smtpout7.mo540.mail-out.ovh.net (smtpout7.mo540.mail-out.ovh.net [51.210.91.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B0B061F00A0F;
-	Fri,  4 Dec 2026 14:04:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393058;
-	bh=eMaL1L3z3wxOs1ZnuXchM7Fudbg/VHrpMpdsdk0TcXc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b36y7XdQ654K83DSB6j1lDaPEVqcTzAWnbTDFIcay7zGivs9qcAZs+I+kuDaXqUIx
-	 dQAyjqb0REIIFlCdbwNWeJEmfrm5W4LF7YQH/giHnrqiMn+W/BpOgcSFBfFWYigozo
-	 yJC8f5QroJBnBKAq+eSKr0fva7dQOKNrG8d6Qhb1zJa49IQKyUMaYoUSY5O2f1gCoB
-	 U7vEiHd4mgvu42FLWrHosEc2BdprAZqacsQa9+l7mILJkT8vftV1ceSiJmn07k3bi8
-	 Ux6qDlBQy7LmTVLn7pn7ZK5U+MuVlpvaYN15r31DfdD0utwPrVXlHPVwbIBZWgaKbX
-	 JoBqIyl8gFnEg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5ED3F4DB3C;
-	Fri,  4 Dec 2026 14:03:58 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 17:03:58 +0300
-Subject: [PATCH v7 2/3] rtc: Add Cortina Systems CS7542 RTC driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E5F606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E5F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pixelcluster.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pixelcluster.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=AAEe8/cv
+Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net [79.137.60.223])
+	by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jgtXh6P1Wz455L;
+	Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net. [127.0.0.1])
+        by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.58.197])
+	by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgtXh5hSjz1xvf;
+	Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.15])
+	(Authenticated sender: nat@pixelcluster.dev)
+	by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 0E3A59A177B;
+	Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-111S005baf23f02-4b7a-429d-b6d8-28a11bdaa437,
+                    C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp:141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v6 05/35] drm/ttm: Support defragmentation moves
+Date: Fri, 04 Dec 2026 15:04:35 +0100
+Message-ID: <oSBtwxXhSwSj3ZfM2wEHwQ@pixelcluster.dev>
+In-Reply-To: <20261203202352.4153159-6-matthew.brost@intel.com>
+References:
+ <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-6-matthew.brost@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,271 +78,387 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-cs7542-rtc-v7-2-21a0bd289ab8@gmail.com>
-References: <20261204-b4-cs7542-rtc-v7-0-21a0bd289ab8@gmail.com>
-In-Reply-To: <20261204-b4-cs7542-rtc-v7-0-21a0bd289ab8@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796393036; l=7847;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=XXd393cSrXNL4qxqcB4eit8OGo02U8aJAmYrjOsgSAg=;
- b=bMbOuKMuZHAThDwpersQ+DE4e+h9OtcKVWkI5x9n8wIZfbD2w9htpM+ReowPm4iQmJkwCCIoq
- Sm9hUqcSowsAh75LHAzKLNXIzjgpZ9rUqiBnwVqKqATOKr3BybUkPQW
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+x-ovh-tracer-id: 14444169905836220732
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGEZxfeJ9QYFxuyXbn2v+2EUYb46Hrf0zyTNfp/13eTZpGYkB9KTmgb9OGOOFQh5QZfla3Y8BYdrsCBCXoGiGpu2xXSCmFxcm01Tt9t8lb/fwrYbsxIzQP+lMXSfEzXoj5vz5Wcfj9otonTl6eeUdevTPuy8dzSwWLoyx/ofzxuawV7le1UsBGDzAJ1qoIo0E2FnCsw735PHP5n+8ZygDufvdvNXUiFSdOpBi2NVzaiskjk1/SsqlNpiFQRAU86LQmZ/bq5M6dpYSPmz3hk+A9/HHQiIKLwVGS2eq7b2HntDURwMnKwtWBrhPQ+VoxhX/muuyS1JpB0jqogBv1H2f8YtRL6IOoP46Z1qM7TZu58qOrwXMS21Sx1a/CSVi5VxetuS5DV59MaHlybxhMM4Fpa/Jry5dwPqShed17BMvx6AUlsGwwfHBL/9tYa9z9QDbKb1clBSC3NEx/gOUPMq6ihT3fvEcwQSSOc8rlnvpbH/elkwuNZfXBzQ6xVJCHihXNhdnGUxzu7bfkG3TkWAvGkvMZ1z1HuZiWV4kze97EduW5+0dF2o93b4DjBvtIwgvR+4x0w2F4LEhTBwpnFFGfF43BKuwTHtb0PpPG+TRO/Sxwu0BgPxsNdf5vauLP1t/mL7n57MeHN3qecCQUR8L6GiJl4XfEdukID6O5R5vYV4g
+DKIM-Signature: a=rsa-sha256; bh=klPBJNfGeOSvXkoYxsMXwe75xYmvLb3KX+HYk6b054E=;
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From; s=ovhmo-selector-1;
+ t=1796393077; v=1;
+ b=AAEe8/cvK2wgwsKRgr7DLm+uqHWp4G/tGSi9V284Rv3UKMfkND2Pm1Ly2o+QpFpgjltaz/ua
+ 6BhuXdwhRQ8O2eCDp0ravtSiQK5nmlPqgIu0FEdmfBLEpkhMnEkFvFHbew4JFDmQLrjHxZ2X/y3
+ dqR+60unRUUoG7d+amG1rfVWWe5GocsAKj2BmrztuIXx2F4L+PVb1UfeeQ2LszWZs2lNB+orbks
+ vXDzw7ThKeVpn3UXqYgAi1CW0IAYu9VOfdEz5EC2lIRG3k51wGiZvWJ+ZxwdWnPAFbt7vwM2Tqc
+ m4vE9HkxnMgBtHoN/3ZklU61uA4Hbll0cHXZKOO8fX9Vg==
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> Add infrastructure to let a driver re-back an already-resident BO with
+> fresh pages (e.g. at a more beneficial order) by reusing the normal move
+> machinery.
+>=20
+> Add ctx->defrag, which makes ttm_bo_validate() skip the "current
+> resource already compatible" short-circuit so a move is forced even when
+> placement is unchanged. In ttm_bo_handle_move_mem(), when defragging a
+> populated BO, stash the old tt, create and populate a fresh one
+> (allocating new backing), and hand the old tt to the driver move
+> callback via bo->defrag_old_tt for copying. On success the old tt is
+> unpopulated and freed; if populate or the move fails, the freshly
+> allocated backing is discharged and the BO is restored to its original
+> tt and placement.
+>=20
+> The old tt is handed off through bo->defrag_old_tt (reservation-lock
+> protected) rather than the operation context. The pointer describes BO
+> state for the duration of the move, so keeping it on the buffer object
+> is better layering and lets ttm_bo_move_accel_cleanup() pick it up.
+>=20
+> Because a defrag move commonly fails (beneficial-order pages are often
+> unavailable) and then leaves the BO untouched on its original backing,
+> defer ttm_bo_unmap_virtual() for the defrag case until the new backing
+> has been populated and the move is about to commit. Ordinary moves still
+> unmap up front. This avoids needlessly zapping and refaulting every
+> userspace mapping on the common failure path where nothing moved.
+>=20
+> Teach ttm_bo_move_accel_cleanup()'s ghost path about defrag: instead of
+> tearing the move's source tt down synchronously, hand bo->defrag_old_tt
+> to the ghost object so it is kept populated until the copy fence signals
+> and then unbound and destroyed asynchronously, while the BO keeps its
+> new tt. This lets a driver pipeline defrag teardown behind the GPU copy
+> rather than blocking on it.
+>=20
+> This is driver-opt-in and a no-op unless ctx->defrag is set.
+>=20
+> v4:
+>  - Single unmap (Niranjana)
+>  - Warn on defrag_old_tt in TTM memcpy (Niranjana)
+>  - comment around -ENOMEM in ttm_pool_iter_lower_order (Niranjana)
+>  - warn on defrag in ttm_bo_bounce_temp_buffer (Niranjana)
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
+> ---
+>  drivers/gpu/drm/ttm/ttm_bo.c      | 90 ++++++++++++++++++++++++++++---
+>  drivers/gpu/drm/ttm/ttm_bo_util.c | 18 +++++--
+>  drivers/gpu/drm/ttm/ttm_pool.c    | 10 +++-
+>  include/drm/ttm/ttm_bo.h          | 17 ++++++
+>  4 files changed, 123 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
+> index 53c68e29ebc2..a32b78c80989 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo.c
+> @@ -125,49 +125,119 @@ static int ttm_bo_handle_move_mem(struct ttm_buffe=
+r_object *bo,
+>  {
+>  	struct ttm_device *bdev =3D bo->bdev;
+>  	bool old_use_tt, new_use_tt;
+> +	bool defrag;
+>  	int ret;
+> =20
+>  	old_use_tt =3D !bo->resource || ttm_manager_type(bdev, bo->resource->me=
+m_type)->use_tt;
+>  	new_use_tt =3D ttm_manager_type(bdev, mem->mem_type)->use_tt;
+> =20
+> -	ttm_bo_unmap_virtual(bo);
+> +	/*
+> +	 * Only the BO that is the actual defrag target (moved in place via
+> +	 * ttm_bo_validate(), evict =3D=3D false) is being defragmented. The sa=
+me
+> +	 * ctx->defrag is threaded into evictions triggered while allocating
+> +	 * that target's new backing (ttm_bo_evict_alloc()), so guard against
+> +	 * an unrelated victim BO (evict =3D=3D true) being misclassified as a
+> +	 * defrag move and needlessly reallocating its backing.
+> +	 */
+> +	defrag =3D ctx->defrag && !evict && new_use_tt && bo->ttm &&
+> +		 ttm_tt_is_populated(bo->ttm);
 
-Adapt the vendor-derived OpenWrt calendar implementation to an OF driver
-without a platform Kconfig dependency. Decode the four-digit BCD year,
-retry reads across second changes and preserve RTCEN after programming.
+If ctx->defrag && !evict, any other part of this condition failing is
+invalid and means a driver bug, doesn't it?
 
-Leave the RTC control state unchanged during probe and reads. On a warm
-boot of Almond+, RTCCON was zero even though the calendar was valid.
-With RTCEN cleared and CLKRST deasserted, the raw seconds advanced on
-each of three consecutive samples. Allow reads with RTCEN clear and
-continue to reject time with CLKRST asserted or malformed BCD. Let the
-RTC core validate the decoded calendar after applying any offset.
-Enable the clock and clear reset when setting a known time.
+	defrag =3D ctx->defrag && !evict;
 
-Describe the physical 0000-9999 calendar with RTC_TIMESTAMP_BEGIN_0000
-and RTC_TIMESTAMP_END_9999. The vendor BCDYEAR register has 16 year-data
-bits; direct-callback RAM tests on Almond+ verified year 0000 and early
-century carry/leap transitions, plus 1969 to 1970, in addition to the
-upper-century and 9999 endpoint tests. The core still validates normal
-reads and writes, including the default rejection of pre-1970 dates.
-Only the separate hardware fixture bypassed core validation. These are
-targeted hardware checks, not a sweep of every year.
+	if (defrag && WARN_ON(!new_use_tt || !bo->ttm || !ttm_tt_is_populated(bo->=
+ttm))
+		return -EINVAL;
 
-Alarm interrupts and suspend wake are not supported.
+(or WARN_ON_ONCE, see below)
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/rtc/Kconfig      |   9 +++
- drivers/rtc/Makefile     |   1 +
- drivers/rtc/rtc-cs75xx.c | 170 +++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 180 insertions(+)
+> =20
+>  	/*
+>  	 * Create and bind a ttm if required.
+>  	 */
+> =20
+>  	if (new_use_tt) {
+> +		struct ttm_tt *defrag_old_tt =3D NULL;
+> +
+> +		/*
+> +		 * For a defrag move, stash the current populated tt and force a
+> +		 * fresh one to be created and populated (at beneficial order).
+> +		 * The old tt is handed to the driver move callback to copy the
+> +		 * contents from, and freed once the move completes.
+> +		 */
+> +		if (defrag) {
+> +			defrag_old_tt =3D bo->ttm;
+> +			bo->ttm =3D NULL;
+> +		}
+> +
+>  		/* Zero init the new TTM structure if the old location should
+>  		 * have used one as well.
+>  		 */
+> -		ret =3D ttm_tt_create(bo, old_use_tt);
+> -		if (ret)
+> +		ret =3D ttm_tt_create(bo, old_use_tt && !defrag_old_tt);
+> +		if (ret) {
+> +			if (defrag_old_tt)
+> +				bo->ttm =3D defrag_old_tt;
+>  			goto out_err;
+> +		}
+> =20
+> -		if (mem->mem_type !=3D TTM_PL_SYSTEM) {
+> +		if (defrag_old_tt || mem->mem_type !=3D TTM_PL_SYSTEM) {
+>  			ret =3D ttm_bo_populate(bo, ctx);
+> -			if (ret)
+> +			if (ret) {
+> +				/*
+> +				 * Discharge the freshly allocated backing and
+> +				 * leave the BO on its original tt/placement.
+> +				 */
+> +				if (defrag_old_tt) {
+> +					ttm_tt_destroy(bo->bdev, bo->ttm);
+> +					bo->ttm =3D defrag_old_tt;
+> +				}
+>  				goto out_err;
+> +			}
+>  		}
+> +
+> +		bo->defrag_old_tt =3D defrag_old_tt;
+>  	}
+> =20
+>  	ret =3D dma_resv_reserve_fences(bo->base.resv, 1);
+>  	if (ret)
+>  		goto out_err;
+> =20
+> +	/*
+> +	 * Only tear down mappings after populate succeeds, as population can
+> +	 * commonly fail during defragmentation moves.
+> +	 */
+> +	ttm_bo_unmap_virtual(bo);
+> +
+>  	ret =3D bdev->funcs->move(bo, evict, ctx, mem, hop);
+>  	if (ret) {
+> -		if (ret =3D=3D -EMULTIHOP)
+> +		if (ret =3D=3D -EMULTIHOP) {
+> +			/*
+> +			 * A defrag move targets the BO's current placement and
+> +			 * must complete in a single hop. A driver requesting a
+> +			 * bounce here is unsupported: restore the original
+> +			 * backing and fail the defrag rather than retrying the
+> +			 * multihop with ctx->defrag still set, which would
+> +			 * misclassify the bounce as another defrag move and
+> +			 * overwrite/leak bo->defrag_old_tt.
+> +			 */
+> +			if (unlikely(defrag)) {
+> +				WARN_ON_ONCE(1);
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230ed..e8d6aaf37f 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -1463,6 +1463,15 @@ config RTC_DRV_ASM9260
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-asm9260.
- 
-+config RTC_DRV_CS75XX
-+	tristate "Cortina Systems CS7542 RTC"
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Support the calendar clock of the Cortina Systems CS7542 SoC.
-+	  The hardware's four-digit calendar covers years 0000-9999.
-+	  Alarm interrupts are not supported.
-+	  The module will be named rtc-cs75xx.
-+
- config RTC_DRV_CV1800
- 	tristate "Sophgo CV1800 RTC"
- 	depends on SOPHGO_CV1800_RTCSYS || COMPILE_TEST
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc24..516cc6c9c1 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -45,6 +45,7 @@ obj-$(CONFIG_RTC_DRV_CADENCE)	+= rtc-cadence.o
- obj-$(CONFIG_RTC_DRV_CMOS)	+= rtc-cmos.o
- obj-$(CONFIG_RTC_DRV_CPCAP)	+= rtc-cpcap.o
- obj-$(CONFIG_RTC_DRV_CROS_EC)	+= rtc-cros-ec.o
-+obj-$(CONFIG_RTC_DRV_CS75XX)	+= rtc-cs75xx.o
- obj-$(CONFIG_RTC_DRV_CV1800)	+= rtc-cv1800.o
- obj-$(CONFIG_RTC_DRV_DA9052)	+= rtc-da9052.o
- obj-$(CONFIG_RTC_DRV_DA9055)	+= rtc-da9055.o
-diff --git a/drivers/rtc/rtc-cs75xx.c b/drivers/rtc/rtc-cs75xx.c
-new file mode 100644
-index 0000000000..c51dcbd127
---- /dev/null
-+++ b/drivers/rtc/rtc-cs75xx.c
-@@ -0,0 +1,170 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/module.h>
-+#include <linux/bits.h>
-+#include <linux/err.h>
-+#include <linux/slab.h>
-+#include <linux/platform_device.h>
-+#include <linux/rtc.h>
-+#include <linux/bcd.h>
-+#include <linux/io.h>
-+#include <linux/of.h>
-+
-+#define DRV_NAME	"cs75xx-rtc"
-+
-+#define G2_RTC_RTCCON		0x00
-+#define G2_RTC_RTCCON_STARTB	BIT(0)
-+#define G2_RTC_RTCCON_RTCEN	BIT(1)
-+#define G2_RTC_RTCCON_CLKRST	BIT(2)
-+#define G2_RTC_RTCCON_OSCEN	BIT(3)
-+
-+#define G2_RTC_RTCSEC		0x24
-+#define G2_RTC_RTCMIN		0x28
-+#define G2_RTC_RTCHOUR		0x2c
-+#define G2_RTC_RTCDATE		0x30
-+#define G2_RTC_RTCDAY		0x34
-+#define G2_RTC_RTCMON		0x38
-+#define G2_RTC_RTCYEAR		0x3c
-+struct g2_rtc {
-+	void __iomem		*base;
-+	struct rtc_device	*rtc;
-+};
-+
-+static u32 g2_rtc_readl(struct g2_rtc *p, unsigned int addr)
-+{
-+	return readl(p->base + addr);
-+}
-+
-+static u8 g2_rtc_readb(struct g2_rtc *p, unsigned int addr)
-+{
-+	return readl(p->base + addr) & 0xff;
-+}
-+
-+static void g2_rtc_writel(struct g2_rtc *p, unsigned int addr, u32 val, u32 mask)
-+{
-+	u32 reg = (readl(p->base + addr) & ~mask) | (val & mask);
-+
-+	writel(reg, p->base + addr);
-+}
-+
-+static void g2_rtc_write_enable(struct g2_rtc *p)
-+{
-+	u32 tmp = g2_rtc_readb(p, G2_RTC_RTCCON);
-+
-+	g2_rtc_writel(p, G2_RTC_RTCCON,
-+		      (tmp & ~G2_RTC_RTCCON_CLKRST) | G2_RTC_RTCCON_RTCEN |
-+		      G2_RTC_RTCCON_STARTB, 0xff);
-+}
-+
-+static void g2_rtc_write_disable(struct g2_rtc *p)
-+{
-+	u32 tmp = g2_rtc_readb(p, G2_RTC_RTCCON);
-+
-+	g2_rtc_writel(p, G2_RTC_RTCCON,
-+		      tmp & ~G2_RTC_RTCCON_STARTB, 0xff);
-+}
-+
-+static int g2_rtc_gettime(struct device *dev, struct rtc_time *tm)
-+{
-+	struct g2_rtc *p = dev_get_drvdata(dev);
-+	u32 year;
-+	u8 sec, min, hour, day, mon;
-+	int retry;
-+
-+	/* Clearing RTCEN does not stop the calendar counter. */
-+	if (g2_rtc_readb(p, G2_RTC_RTCCON) & G2_RTC_RTCCON_CLKRST)
-+		return -EINVAL;
-+
-+	for (retry = 0; retry < 3; retry++) {
-+		sec = g2_rtc_readb(p, G2_RTC_RTCSEC);
-+		min = g2_rtc_readb(p, G2_RTC_RTCMIN);
-+		hour = g2_rtc_readb(p, G2_RTC_RTCHOUR);
-+		day = g2_rtc_readb(p, G2_RTC_RTCDATE);
-+		mon = g2_rtc_readb(p, G2_RTC_RTCMON);
-+		year = g2_rtc_readl(p, G2_RTC_RTCYEAR) & 0xffff;
-+		if (sec == g2_rtc_readb(p, G2_RTC_RTCSEC)) {
-+			if (!bcd_is_valid(sec) || !bcd_is_valid(min) ||
-+			    !bcd_is_valid(hour) || !bcd_is_valid(day) ||
-+			    !bcd_is_valid(mon) || !bcd_is_valid(year & 0xff) ||
-+			    !bcd_is_valid(year >> 8))
-+				return -EINVAL;
-+
-+			tm->tm_sec = bcd2bin(sec);
-+			tm->tm_min = bcd2bin(min);
-+			tm->tm_hour = bcd2bin(hour);
-+			tm->tm_mday = bcd2bin(day);
-+			tm->tm_mon = bcd2bin(mon) - 1;
-+			tm->tm_year = bcd2bin(year & 0xff) +
-+				      bcd2bin(year >> 8) * 100 - 1900;
-+			return 0;
-+		}
-+	}
-+
-+	return -EAGAIN;
-+}
-+
-+static int g2_rtc_settime(struct device *dev, struct rtc_time *tm)
-+{
-+	struct g2_rtc *p = dev_get_drvdata(dev);
-+	int year = tm->tm_year + 1900;
-+
-+	g2_rtc_write_enable(p);
-+	g2_rtc_writel(p, G2_RTC_RTCSEC,  bin2bcd(tm->tm_sec), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCMIN,  bin2bcd(tm->tm_min), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCHOUR, bin2bcd(tm->tm_hour), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCDATE, bin2bcd(tm->tm_mday), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCMON,  bin2bcd(tm->tm_mon + 1), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCYEAR,
-+		      (bin2bcd(year / 100) << 8) | bin2bcd(year % 100), 0xffff);
-+	g2_rtc_write_disable(p);
-+
-+	return 0;
-+}
-+
-+static const struct rtc_class_ops g2_rtcops = {
-+	.read_time		= g2_rtc_gettime,
-+	.set_time		= g2_rtc_settime,
-+};
-+
-+static int g2_rtc_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct g2_rtc *p;
-+
-+	p = devm_kzalloc(dev, sizeof(*p), GFP_KERNEL);
-+	if (!p)
-+		return -ENOMEM;
-+
-+	p->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(p->base))
-+		return PTR_ERR(p->base);
-+
-+	platform_set_drvdata(pdev, p);
-+
-+	p->rtc = devm_rtc_allocate_device(dev);
-+	if (IS_ERR(p->rtc))
-+		return PTR_ERR(p->rtc);
-+	p->rtc->ops = &g2_rtcops;
-+	p->rtc->range_min = RTC_TIMESTAMP_BEGIN_0000;
-+	p->rtc->range_max = RTC_TIMESTAMP_END_9999;
-+
-+	return devm_rtc_register_device(p->rtc);
-+}
-+
-+static const struct of_device_id cs75xx_rtc_of_match_table[] = {
-+	{ .compatible = "cortina,cs7542-rtc" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, cs75xx_rtc_of_match_table);
-+
-+static struct platform_driver g2_rtc_driver = {
-+	.probe		= g2_rtc_probe,
-+	.driver		= {
-+		.name	= DRV_NAME,
-+		.of_match_table = cs75xx_rtc_of_match_table,
-+	},
-+};
-+module_platform_driver(g2_rtc_driver);
-+
-+MODULE_DESCRIPTION("Cortina CS75xx RTC driver");
-+MODULE_LICENSE("GPL");
-+MODULE_ALIAS("platform:cs75xx-rtc");
+Here you use WARN_ON_ONCE (which, btw, could probably be folded into the if=
+ like so:)
 
--- 
-2.53.0
+		if (WARN_ON_ONCE(defrag))
+
+which should imply unlikely()
+
+> +				ret =3D -EINVAL;
+> +				goto out_err;
+> +			}
+>  			return ret;
+> +		}
+>  		goto out_err;
+>  	}
+> =20
+> +	if (bo->defrag_old_tt) {
+> +		ttm_tt_unpopulate(bo->bdev, bo->defrag_old_tt);
+> +		ttm_tt_destroy(bo->bdev, bo->defrag_old_tt);
+> +		bo->defrag_old_tt =3D NULL;
+> +	}
+> +
+>  	ctx->bytes_moved +=3D bo->base.size;
+>  	return 0;
+> =20
+>  out_err:
+> -	if (!old_use_tt)
+> +	if (bo->defrag_old_tt) {
+> +		/* Failed defrag move: restore the original backing. */
+>  		ttm_bo_tt_destroy(bo);
+> +		bo->ttm =3D bo->defrag_old_tt;
+> +		bo->defrag_old_tt =3D NULL;
+> +	} else if (!old_use_tt) {
+> +		ttm_bo_tt_destroy(bo);
+> +	}
+> =20
+>  	return ret;
+>  }
+> @@ -339,6 +409,10 @@ static int ttm_bo_bounce_temp_buffer(struct ttm_buff=
+er_object *bo,
+>  	struct ttm_resource *hop_mem;
+>  	int ret;
+> =20
+> +	/* We shouldn't be bouncing temp buffers during a defrag */
+> +	if (WARN_ON(ctx->defrag))
+> +		return -EINVAL;
+
+but here you use WARN_ON without ONCE. Any reason for that mismatch?
+I get not wanting to spam the journal on every move if something in the
+driver is busted, but then we should be consistent.
+
+> +
+>  	hop_placement.num_placement =3D 1;
+>  	hop_placement.placement =3D hop;
+> =20
+> @@ -1090,7 +1164,7 @@ int ttm_bo_validate(struct ttm_buffer_object *bo,
+>  	force_space =3D false;
+>  	do {
+>  		/* Check whether we need to move buffer. */
+> -		if (bo->resource &&
+> +		if (bo->resource && !ctx->defrag &&
+>  		    ttm_resource_compatible(bo->resource, placement,
+>  					    force_space))
+>  			return 0;
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
+bo_util.c
+> index 8c5de3a0506f..21a25048d64d 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+> @@ -161,7 +161,7 @@ int ttm_bo_move_memcpy(struct ttm_buffer_object *bo,
+>  	bool clear;
+>  	int ret =3D 0;
+> =20
+> -	if (WARN_ON(!src_mem))
+> +	if (WARN_ON(!src_mem) || WARN_ON(bo->defrag_old_tt))
+>  		return -EINVAL;
+> =20
+>  	src_man =3D ttm_manager_type(bdev, src_mem->mem_type);
+> @@ -653,10 +653,22 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_o=
+bject *bo,
+>  	 * bo to be unbound and destroyed.
+>  	 */
+> =20
+> -	if (dst_use_tt)
+> +	if (bo->defrag_old_tt) {
+> +		/*
+> +		 * Defrag move: @bo already points at the freshly allocated,
+> +		 * beneficial-order tt that the move copied into. Hand the old
+> +		 * tt (the move's source) to the ghost so it is kept populated
+> +		 * until @fence signals and then unbound and destroyed, instead
+> +		 * of being torn down synchronously. @bo keeps its new tt.
+> +		 */
+> +		ghost_obj->ttm =3D bo->defrag_old_tt;
+> +		ghost_obj->defrag_old_tt =3D NULL;
+
+ghost_obj->defrag_old_tt needs to be in ttm_bo_transfer.
+(I really need to get around to the per-member-copy TODO there, I don't
+like this footgun at all)
+
+> +		bo->defrag_old_tt =3D NULL;
+> +	} else if (dst_use_tt) {
+>  		ghost_obj->ttm =3D NULL;
+> -	else
+> +	} else {
+>  		bo->ttm =3D NULL;
+> +	}
+> =20
+>  	dma_resv_unlock(&ghost_obj->base._resv);
+>  	ttm_bo_put(ghost_obj);
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index a053d78191f6..182e84efcd92 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -875,9 +875,17 @@ static int ttm_pool_iter_lower_order(struct ttm_pool=
+_alloc_iter *it)
+>  	 * pages. Record it so the driver can later try to defragment the object
+>  	 * back to beneficial order.
+>  	 */
+> -	if (it->beneficial_order && it->order =3D=3D it->beneficial_order)
+> +	if (it->beneficial_order && it->order =3D=3D it->beneficial_order) {
+>  		it->tt->page_flags |=3D TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+> =20
+> +		/*
+> +		 * If we are defragmenting, we only want beneficial_order, so
+> +		 * any failure is treated as -ENOMEM.
+> +		 */
+> +		if (it->ctx->defrag)
+> +			return -ENOMEM;
+> +	}
+> +
+>  	it->order--;
+>  	it->page_caching =3D it->tt->caching;
+>  	it->allow_pools =3D true;
+> diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+> index cd3d3980dbce..c5205b8e8f10 100644
+> --- a/include/drm/ttm/ttm_bo.h
+> +++ b/include/drm/ttm/ttm_bo.h
+> @@ -135,6 +135,16 @@ struct ttm_buffer_object {
+>  	 * reservation lock.
+>  	 */
+>  	struct sg_table *sg;
+> +
+> +	/**
+> +	 * @defrag_old_tt: Used internally during a defrag move to hand the BO's
+> +	 * previous, populated struct ttm_tt to the driver's move callback so
+> +	 * that it can copy the contents into the freshly allocated
+> +	 * beneficial-order backing. Set by TTM, consumed by the driver; the old
+> +	 * tt is freed (or restored on failure) by TTM once the move completes.
+> +	 * Protected by the reservation lock.
+> +	 */
+> +	struct ttm_tt *defrag_old_tt;
+
+=46WIW, I don't exactly love stashing temporary state in BO members like
+this.
+
+We already have the "evict" being passed around in a similar way as
+defrag_old_tt needs to be passed around, i.e. given to the move_notify
+callback and then passed to accel_cleanup.
+
+Maybe we could refactor the move_notify callback to take a some kind of
+"notify data" struct that contains these kinds of parameters and then
+add defrag_old_tt there?
+
+Natalie
+
+>  };
+> =20
+>  #define TTM_BO_MAP_IOMEM_MASK 0x80
+> @@ -194,6 +204,13 @@ struct ttm_operation_ctx {
+>  	 * reclaim/compaction before falling back to a smaller order anyway.
+>  	 */
+>  	bool beneficial_reclaim_backoff;
+> +	/**
+> +	 * @defrag: Defragmentation pass. Attempt a move even when the bo's
+> +	 * current resource is already compatible with the requested placement,
+> +	 * so that the backing store can be reallocated at the pool's beneficial
+> +	 * order.
+> +	 */
+> +	bool defrag;
+>  	/**
+>  	 * @resv: Reservation object to be used together with
+>  	 * @allow_res_evict.
+>=20
+
+
 
 
