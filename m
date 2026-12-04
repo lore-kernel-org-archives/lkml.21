@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.202.87.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366931;
-	b=fqxgfDU1Nc1rsSioSQ36Ch/+ZPEHT75ZL5bBNrrzkWMsjbPn8OwCqidRAn+fw1gYQo35
-	 MURXV3T0IaPohGEi7O2X3hg+hJIeA8CxbFe9ijjLZ+TiQ12qp8tWw1lGnVkMcgeHvs0jp
-	 J21d1lKvTK9WngW0bxKqI5/SwjEn35dcAKwiqfbiFhF0V1tud1gEzjntyoSZtki57KK6V
-	 5kqzVzckiuITMDktSDTGyWGMiUpSbzaVhoN6aktcTLM4KCjgvlvNsYB2BK8KEITrNGw2W
-	 x8CgJ06dvWPCqbHJAWvM3kxjtMNDIVZutHJGkg2jYEMAgh5XO1aGcglmrGgsFJP2ENQ==
+	t=1796367038;
+	b=sJppiwp5Rah2jQOX8TwETi84CfLs/M3GxDvJevR91AZqPWWphHNATJcANqDeAMJymv0Z
+	 O4j4/oQ4yT8KzehoDc+kVTrF8+L/Lw26ujHf+I1koGC+xF+aw9n+nFYPLkFtaBIKyHtzg
+	 C4BLvoTfTzpyuXJIuqxSAmY/vbUqpcxD3TcRQbDI9FIbZ80RAgXIN9vdO42NXKognyvlB
+	 pgFavJf9Te9JdDCeCNSlNTr09+Imsoq6xHWeHIRMx9HqXoxtkVI3DxNCxAgmIz2EiDrBw
+	 sGAfgD/2ZVZTJP6VSM5naWOH5CWdC6gGQiWiTIOdEUVXA6J6SbroHohenJPk3d+PG2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367038;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wyyCkYcGdHkd3VBUeP7qilnFodtJ2f8Rv660gCMKBHY=;
-	b=coybiIpYP+cTrgLaBtgUzZu4w8ufrnrnd1XUnCLRp+RqVMCSeUbJZ8eW+n9Ph6ieTqCr
-	 JH5jpkwNV/opNnsRZ/BirOhAeqbEb4oWnjPBJRCcHqrTfWPvbRQRXBVyp3d7VhPMu82cA
-	 YRIV/vRRlG8YmD7z5m5dwpA5KrVFCMXwCvB7KmnZK4QYOYHm7fKjViFW+/0iwKGTFUZGr
-	 JXX3J0jg8Jn+PSTbEAadDau5lrp7De2mHwdqAZ/mqEFr8L8CBC9wTUHtts1jr3m65fYiZ
-	 DO+V9Air+KCBuD0Ek3lypQ1Fz+7pzzeSm9FYSum4uKyIzrb0BZcXUOVo6JEBJUQQgRw==
+	 Received:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-snts-smtp:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-MAIL;
+	bh=LkTcDVlcxbK531M7qXcjEzNbDe0mkRSnCCGyXuwsszU=;
+	b=BHgtHXMzFxj908GmyEJNZy9l43Hn0HKKuPYIikB3WeIOD6c3VAZ2K2nF1lDu/ZrEUlcu
+	 dwzcza+BXTnZHo4+dFKF3ZIqGKu1INIQaDwSWcyPzW1Sm/EOOS0YuhyDyrjnyxwBdKH8U
+	 ujPu4nBAYdb15jaZfA1O/CNp0xWWTktHW7c8A33XoPto4fQwsqkIleEX2KemvHbmxxOLh
+	 ZrWQqsIXDZVO7sD7/3HOwf9QCk8G+m6a+w4N9rKlc5eNrZlkco5On1xK6HH6QrJ8QGASH
+	 Z1zZQyasLK+lKfaL1ocDkqZWwSar8pdTDh5UORQvMEE8xOI2fsIiwSXKVlqza5Bb3uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PWtiFDFl;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dmarc=pass header.from=ite.com.tw;
+	spf=pass smtp.mailfrom=ite.com.tw;
+	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=k38lYvtK;
+	arc=none smtp.remote-ip=210.202.87.179
+Received: from ironport.ite.com.tw (unknown [210.202.87.179])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703DC606A32F;
-	Fri,  4 Dec 2026 06:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703DC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAF5606A322;
+	Fri,  4 Dec 2026 06:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAF5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PWtiFDFl
+	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=k38lYvtK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796366932; x=1827902932;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=wyyCkYcGdHkd3VBUeP7qilnFodtJ2f8Rv660gCMKBHY=;
-  b=PWtiFDFlGwVvlrYYjMhtdxccVGEbWK7hAlciibAZ4FQxlbb32bOe0oYO
-   p9P3eRji+wJh3eucCShIlhj8XX9oJxAEAPgoiUzFhEWAMBqNOEwX080aq
-   207x0qy6yWZtlkquo9ZrEsgIFCUo0Jg0LivGszo5o8usIiLKZlInft4e6
-   0h9GlEGYi/dGkgDhw1I5KY7rY7FIrVV537/ZlN7TMQV6e0z6lPNwBUX/5
-   0N9IQ7TK+ON4eNkEv3RyQ/BJF9+9iQdN/EYp0qkgzqA8R8c3JT6JibM8X
-   jfsUocDHM/stL4+ZiTwdXSsF3UTkdE+75TwmotYkkUknQhi3RyFOdRJGd
+  d=ite.com.tw; s=dkim;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=LkTcDVlcxbK531M7qXcjEzNbDe0mkRSnCCGyXuwsszU=;
+  b=k38lYvtKFbyUAXAH2Jflk8suK9BRFEl/Of7lZnVmUSuM8m9fppp5n/k4
+   HBZBR0d813m+9J5G6tlh3jCXQmaasp/gHK8Z1IbFVhKpFnhImmpfYiL8f
+   D3lHOd0gKaSuP9/h/ZH1PwqUYZy4XqfJ7vALsSxTZmI1HxEkWcC+7ydHj
+   kum8bxxVX3DNDuI5q8DbxTCoa8ZYSq3oQS38su78aOVSJEW6llIuzj6aP
+   5my6USV2EWilZVCURB6OgxQd+O+O1KczLQLx5XsLa8jn7Mc7/7cIMhjLP
+   3xVpPL+lnzpHuUVxZqXAKzMsFPoEDdQ2ChelT3pzwMH7KjjONDZodufMq
    Q==;
-X-CSE-ConnectionGUID: uzlvBRAdR7OOrNxOjhXgow==
-X-CSE-MsgGUID: HUgCMcunTqK08vaDU1scyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5353845"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5353845"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:48:50 -0800
-X-CSE-ConnectionGUID: hT2WDmZPRqOQKhUdcnfpbg==
-X-CSE-MsgGUID: ZoCnlxcUTYyhxdDrwMXmPQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15659837"
-Received: from sohilmeh.sc.intel.com ([172.25.103.65])
-  by fmviesa012.fm.intel.com with ESMTP; 03 Dec 2026 22:48:49 -0800
-From: Sohil Mehta <sohil.mehta@intel.com>
-To: kvm@vger.kernel.org,
-	Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Xin Li <xin@zytor.com>,
-	Shivansh Dhiman <shivansh.dhiman@amd.com>,
-	David Woodhouse <dwmw@amazon.co.uk>,
-	Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	"Chang S . Bae" <chang.seok.bae@intel.com>,
-	Zhao Liu <zhao1.liu@intel.com>,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/3] KVM: VMX: Support the secondary VM-exit controls
-Date: Thu,  3 Dec 2026 22:46:32 -0800
-Message-ID: <20261204064634.1569133-2-sohil.mehta@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204064634.1569133-1-sohil.mehta@intel.com>
-References: <20261204064634.1569133-1-sohil.mehta@intel.com>
+X-CSE-ConnectionGUID: qFCpQ4gMTEO4L5yMCyq21w==
+X-CSE-MsgGUID: dgenMKZjRWCJs+Bd3znsLQ==
+Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
+  by ironport.ite.com.tw with ESMTP; 04 Dec 2026 14:50:35 +0800
+Received: from hscmail1.internal.ite.com.tw (HSCMAIL2.internal.ite.com.tw [192.168.35.41])
+	by mse.ite.com.tw with ESMTP id 6B46oX88097682;
+	Fri, 4 Dec 2026 14:50:33 +0800 (+08)
+	(envelope-from amber.kao@ite.com.tw)
+Received: from HSCMAIL1.internal.ite.com.tw (192.168.35.58) by
+ HSCMAIL2.internal.ite.com.tw (192.168.35.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 14:50:31 +0800
+Received: from HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee]) by
+ HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee%6]) with mapi id
+ 15.02.2562.057; Fri, 4 Dec 2026 14:50:31 +0800
+From: <amber.kao@ite.com.tw>
+To: <gregkh@linuxfoundation.org>, <ite_pd@ite.com.tw>
+CC: <jeson.yang@ite.com.tw>, <Yaode.Fang@ite.com.tw>, <robh@kernel.org>,
+        <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+        <heikki.krogerus@linux.intel.com>, <linux-usb@vger.kernel.org>,
+        <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
+ IT885x series support
+Thread-Topic: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
+ IT885x series support
+Thread-Index: AQHdTArnDRI6IT0YvkKi8do6dXl+zrdLvmEAgAEf5xA=
+Date: Fri, 4 Dec 2026 06:50:31 +0000
+Message-ID: <e0a0ff6e847f4b0692e3e95ae7440f9f@ite.com.tw>
+References: <20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw>
+ <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
+ <2026120343-despair-undercut-6eaf@gregkh>
+In-Reply-To: <2026120343-despair-undercut-6eaf@gregkh>
+Accept-Language: en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-snts-smtp: 4B04733BAAE721B7D39E6D788710B592815139CEAECBB3196D9E429BDE7B9A162002:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,270 +95,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MAIL:mse.ite.com.tw 6B46oX88097682
 
-From: "Xin Li (Intel)" <xin@zytor.com>
-
-Add the VMCS field for the secondary VM-exit controls, its controls
-shadow and the vmcs_config plumbing. Activate the controls in vmcs01
-whenever hardware supports them, and copy them into vmcs02.
-
-The secondary VM-exit controls are a 64-bit VMCS field for controls that
-no longer fit in the 32-bit primary field. Bit 31 of the primary VM-exit
-controls activates them. No feature KVM supports uses any of these
-controls yet, but the upcoming FRED KVM support is planning to use them.
-With every control bit clear, KVM behaves exactly as before.
-
-Check the secondary controls through their own entry/exit pair table,
-which stays empty until the first feature adds a pair. A shared table
-would need both a primary and a secondary exit control in every row,
-leaving most rows with an empty field. Two tables keep the rows simple
-and easier to follow [1].
-
-vmcs02 inherits the activation bit from vmcs01, so without the copy it
-would run with the secondary controls active but empty. That is harmless
-while every bit is clear. Once a feature sets one, though, L2 would run
-with it silently off, leaving the host with L2's state after a VM exit.
-
-Like the tertiary controls, clear the secondary VM-exit controls when
-KVM is running on Hyper-V, as eVMCS has no field for them.
-
-Link: https://lore.kernel.org/all/Z739wdGmk4ZuWJ8v@google.com [1]
-Signed-off-by: Xin Li (Intel) <xin@zytor.com>
-Co-developed-by: Sohil Mehta <sohil.mehta@intel.com>
-Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
-Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
-Reviewed-by: Chao Gao <chao.gao@intel.com>
----
-v3:
- - Clear the secondary VM-exit controls when KVM is running on Hyper-V
-   (Sashiko).
- - Give Sean's reason for the separate pair table, with a link (Chao).
- - Pick up Chao's review tag.
-
-v2:
- - Lead the changelog with the changes, and shorten the subject (Chang).
----
- arch/x86/include/asm/msr-index.h |  1 +
- arch/x86/include/asm/vmx.h       |  3 +++
- arch/x86/kvm/vmx/capabilities.h  |  6 ++++++
- arch/x86/kvm/vmx/hyperv_evmcs.h  |  2 ++
- arch/x86/kvm/vmx/nested.c        |  3 +++
- arch/x86/kvm/vmx/vmcs.h          |  1 +
- arch/x86/kvm/vmx/vmx.c           | 25 +++++++++++++++++++++++++
- arch/x86/kvm/vmx/vmx.h           |  7 ++++++-
- arch/x86/kvm/vmx/vmx_onhyperv.c  |  1 +
- 9 files changed, 48 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
-index c0914829a925..ba26b8eccb01 100644
---- a/arch/x86/include/asm/msr-index.h
-+++ b/arch/x86/include/asm/msr-index.h
-@@ -1288,6 +1288,7 @@
- #define MSR_IA32_VMX_TRUE_ENTRY_CTLS     0x00000490
- #define MSR_IA32_VMX_VMFUNC             0x00000491
- #define MSR_IA32_VMX_PROCBASED_CTLS3	0x00000492
-+#define MSR_IA32_VMX_EXIT_CTLS2		0x00000493
- 
- #define MSR_IA32_MCU_STAGING_MBOX_ADDR	0x000007a5
- 
-diff --git a/arch/x86/include/asm/vmx.h b/arch/x86/include/asm/vmx.h
-index e49b836c7313..a0802af63dc3 100644
---- a/arch/x86/include/asm/vmx.h
-+++ b/arch/x86/include/asm/vmx.h
-@@ -127,6 +127,7 @@ struct vmcs {
- #define VM_EXIT_CLEAR_IA32_RTIT_CTL		0x02000000
- #define VM_EXIT_LOAD_CET_STATE                  0x10000000
- #define VM_EXIT_SAVE_IA32_PERF_GLOBAL_CTRL	0x40000000
-+#define VM_EXIT_ACTIVATE_SECONDARY_CONTROLS	0x80000000
- 
- #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
- 
-@@ -283,6 +284,8 @@ enum vmcs_field {
- 	SHARED_EPT_POINTER		= 0x0000203C,
- 	PID_POINTER_TABLE		= 0x00002042,
- 	PID_POINTER_TABLE_HIGH		= 0x00002043,
-+	SECONDARY_VM_EXIT_CONTROLS	= 0x00002044,
-+	SECONDARY_VM_EXIT_CONTROLS_HIGH	= 0x00002045,
- 	GUEST_PHYSICAL_ADDRESS          = 0x00002400,
- 	GUEST_PHYSICAL_ADDRESS_HIGH     = 0x00002401,
- 	VMCS_LINK_POINTER               = 0x00002800,
-diff --git a/arch/x86/kvm/vmx/capabilities.h b/arch/x86/kvm/vmx/capabilities.h
-index 810119167f79..5737e79bf2da 100644
---- a/arch/x86/kvm/vmx/capabilities.h
-+++ b/arch/x86/kvm/vmx/capabilities.h
-@@ -58,6 +58,7 @@ struct vmcs_config {
- 	u32 cpu_based_2nd_exec_ctrl;
- 	u64 cpu_based_3rd_exec_ctrl;
- 	u32 vmexit_ctrl;
-+	u64 vmexit_2nd_ctrl;
- 	u32 vmentry_ctrl;
- 	u64 misc;
- 	struct nested_vmx_msrs nested;
-@@ -149,6 +150,11 @@ static inline bool cpu_has_tertiary_exec_ctrls(void)
- 		CPU_BASED_ACTIVATE_TERTIARY_CONTROLS;
- }
- 
-+static inline bool cpu_has_secondary_vmexit_ctrls(void)
-+{
-+	return vmcs_config.vmexit_ctrl & VM_EXIT_ACTIVATE_SECONDARY_CONTROLS;
-+}
-+
- static inline bool cpu_has_vmx_virtualize_apic_accesses(void)
- {
- 	return vmcs_config.cpu_based_2nd_exec_ctrl &
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
-index 052b62b8ed8e..99a4be8a2a40 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.h
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
-@@ -106,6 +106,8 @@
- 	 VM_EXIT_PT_CONCEAL_PIP |					\
- 	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
- 
-+#define EVMCS1_SUPPORTED_VMEXIT_2ND_CTRL (0ULL)
-+
- #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
- 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
- 	 VM_ENTRY_LOAD_DEBUG_CONTROLS |					\
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index be7d4873f6a3..26ff97a4d2b6 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -2531,6 +2531,9 @@ static void prepare_vmcs02_early(struct vcpu_vmx *vmx, struct loaded_vmcs *vmcs0
- 		exec_control &= ~VM_EXIT_LOAD_IA32_EFER;
- 	vm_exit_controls_set(vmx, exec_control);
- 
-+	if (exec_control & VM_EXIT_ACTIVATE_SECONDARY_CONTROLS)
-+		secondary_vm_exit_controls_set(vmx, __secondary_vm_exit_controls_get(vmcs01));
-+
- 	/*
- 	 * Interrupt/Exception Fields
- 	 */
-diff --git a/arch/x86/kvm/vmx/vmcs.h b/arch/x86/kvm/vmx/vmcs.h
-index 1f16ddeae9cb..ca341c59bab1 100644
---- a/arch/x86/kvm/vmx/vmcs.h
-+++ b/arch/x86/kvm/vmx/vmcs.h
-@@ -45,6 +45,7 @@ struct vmcs_host_state {
- struct vmcs_controls_shadow {
- 	u32 vm_entry;
- 	u32 vm_exit;
-+	u64 secondary_vm_exit;
- 	u32 pin;
- 	u32 exec;
- 	u32 secondary_exec;
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index 47608d6f015a..65b44fbedc38 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -2752,6 +2752,7 @@ static int setup_vmcs_config(struct vmcs_config *vmcs_conf,
- 	u32 _cpu_based_2nd_exec_control = 0;
- 	u64 _cpu_based_3rd_exec_control = 0;
- 	u32 _vmexit_control = 0;
-+	u64 _vmexit_2nd_control = 0;
- 	u32 _vmentry_control = 0;
- 	struct msr val;
- 	u64 basic_msr;
-@@ -2774,6 +2775,12 @@ static int setup_vmcs_config(struct vmcs_config *vmcs_conf,
- 		{ VM_ENTRY_LOAD_CET_STATE,		VM_EXIT_LOAD_CET_STATE },
- 	};
- 
-+	struct {
-+		u32 entry_control;
-+		u64 exit_control;
-+	} const vmcs_entry_exit_2nd_pairs[] = {
-+	};
-+
- 	memset(vmcs_conf, 0, sizeof(*vmcs_conf));
- 
- 	if (adjust_vmx_controls(KVM_REQUIRED_VMX_CPU_BASED_VM_EXEC_CONTROL,
-@@ -2864,6 +2871,11 @@ static int setup_vmcs_config(struct vmcs_config *vmcs_conf,
- 				&_vmexit_control))
- 		return -EIO;
- 
-+	if (_vmexit_control & VM_EXIT_ACTIVATE_SECONDARY_CONTROLS)
-+		_vmexit_2nd_control =
-+			adjust_vmx_controls64(KVM_OPTIONAL_VMX_SECONDARY_VM_EXIT_CONTROLS,
-+					      MSR_IA32_VMX_EXIT_CTLS2);
-+
- 	if (adjust_vmx_controls(KVM_REQUIRED_VMX_PIN_BASED_VM_EXEC_CONTROL,
- 				KVM_OPTIONAL_VMX_PIN_BASED_VM_EXEC_CONTROL,
- 				MSR_IA32_VMX_PINBASED_CTLS,
-@@ -2886,6 +2898,10 @@ static int setup_vmcs_config(struct vmcs_config *vmcs_conf,
- 				       _vmentry_control, _vmexit_control))
- 		return -EIO;
- 
-+	if (vmx_check_entry_exit_pairs(vmcs_entry_exit_2nd_pairs,
-+				       _vmentry_control, _vmexit_2nd_control))
-+		return -EIO;
-+
- 	/*
- 	 * Some cpus support VM_{ENTRY,EXIT}_IA32_PERF_GLOBAL_CTRL but they
- 	 * can't be used due to an errata where VM Exit may incorrectly clear
-@@ -2935,6 +2951,7 @@ static int setup_vmcs_config(struct vmcs_config *vmcs_conf,
- 	vmcs_conf->cpu_based_2nd_exec_ctrl = _cpu_based_2nd_exec_control;
- 	vmcs_conf->cpu_based_3rd_exec_ctrl = _cpu_based_3rd_exec_control;
- 	vmcs_conf->vmexit_ctrl         = _vmexit_control;
-+	vmcs_conf->vmexit_2nd_ctrl     = _vmexit_2nd_control;
- 	vmcs_conf->vmentry_ctrl        = _vmentry_control;
- 	vmcs_conf->misc	= misc_msr;
- 
-@@ -4632,6 +4649,11 @@ static u32 vmx_get_initial_vmexit_ctrl(void)
- 		  VM_EXIT_SAVE_IA32_PERF_GLOBAL_CTRL);
- }
- 
-+static u64 vmx_get_initial_secondary_vmexit_ctrl(void)
-+{
-+	return vmcs_config.vmexit_2nd_ctrl;
-+}
-+
- void vmx_refresh_apicv_exec_ctrl(struct kvm_vcpu *vcpu)
- {
- 	struct vcpu_vmx *vmx = to_vmx(vcpu);
-@@ -4976,6 +4998,9 @@ static void init_vmcs(struct kvm_vcpu *vcpu)
- 
- 	vm_exit_controls_set(vmx, vmx_get_initial_vmexit_ctrl());
- 
-+	if (cpu_has_secondary_vmexit_ctrls())
-+		secondary_vm_exit_controls_set(vmx, vmx_get_initial_secondary_vmexit_ctrl());
-+
- 	/* 22.2.1, 20.8.1 */
- 	vm_entry_controls_set(vmx, vmx_get_initial_vmentry_ctrl());
- 
-diff --git a/arch/x86/kvm/vmx/vmx.h b/arch/x86/kvm/vmx/vmx.h
-index 144ccf31be61..72e4f6298965 100644
---- a/arch/x86/kvm/vmx/vmx.h
-+++ b/arch/x86/kvm/vmx/vmx.h
-@@ -460,7 +460,11 @@ static inline u8 vmx_get_rvi(void)
- 	       VM_EXIT_PT_CONCEAL_PIP |					\
- 	       VM_EXIT_CLEAR_IA32_RTIT_CTL |				\
- 	       VM_EXIT_LOAD_CET_STATE |					\
--	       VM_EXIT_SAVE_IA32_PERF_GLOBAL_CTRL)
-+	       VM_EXIT_SAVE_IA32_PERF_GLOBAL_CTRL |			\
-+	       VM_EXIT_ACTIVATE_SECONDARY_CONTROLS)
-+
-+#define KVM_REQUIRED_VMX_SECONDARY_VM_EXIT_CONTROLS 0
-+#define KVM_OPTIONAL_VMX_SECONDARY_VM_EXIT_CONTROLS 0
- 
- #define KVM_REQUIRED_VMX_PIN_BASED_VM_EXEC_CONTROL			\
- 	(PIN_BASED_EXT_INTR_MASK |					\
-@@ -574,6 +578,7 @@ static __always_inline void lname##_controls_changebit(struct vcpu_vmx *vmx, u##
- }
- BUILD_CONTROLS_SHADOW(vm_entry, VM_ENTRY_CONTROLS, 32)
- BUILD_CONTROLS_SHADOW(vm_exit, VM_EXIT_CONTROLS, 32)
-+BUILD_CONTROLS_SHADOW(secondary_vm_exit, SECONDARY_VM_EXIT_CONTROLS, 64)
- BUILD_CONTROLS_SHADOW(pin, PIN_BASED_VM_EXEC_CONTROL, 32)
- BUILD_CONTROLS_SHADOW(exec, CPU_BASED_VM_EXEC_CONTROL, 32)
- BUILD_CONTROLS_SHADOW(secondary_exec, SECONDARY_VM_EXEC_CONTROL, 32)
-diff --git a/arch/x86/kvm/vmx/vmx_onhyperv.c b/arch/x86/kvm/vmx/vmx_onhyperv.c
-index b9a8b91166d0..56afb372e50d 100644
---- a/arch/x86/kvm/vmx/vmx_onhyperv.c
-+++ b/arch/x86/kvm/vmx/vmx_onhyperv.c
-@@ -33,4 +33,5 @@ void evmcs_sanitize_exec_ctrls(struct vmcs_config *vmcs_conf)
- 	evmcs_check_vmcs_conf(cpu_based_3rd_exec_ctrl, 3RDEXEC);
- 	evmcs_check_vmcs_conf(vmentry_ctrl, VMENTRY_CTRL);
- 	evmcs_check_vmcs_conf(vmexit_ctrl, VMEXIT_CTRL);
-+	evmcs_check_vmcs_conf(vmexit_2nd_ctrl, VMEXIT_2ND_CTRL);
- }
--- 
-2.43.0
-
+SGkgR3JlZywNCg0KT24gRnJpLCBEZWMgMDQsIDIwMjYgYXQgMDU6MzYgQU0gKzA4MDAsIEdyZWcg
+S3JvYWgtSGFydG1hbiB3cm90ZToNCj4gTm8gbG9uZ2VyIGFwcGxpZXMgdG8gbXkgdXNiLXRlc3Rp
+bmcgYnJhbmNoLiAgQ2FuIHlvdSByZWJhc2UgYW5kIHJlc2VuZD8NCg0KRG9uZSwgdjQgaXMgcmVi
+YXNlZCBvbiB0b3Agb2YgdXNiLXRlc3Rpbmc6DQpodHRwczovL2xvcmUua2VybmVsLm9yZy9saW51
+eC11c2IvMjAyNjEyMDQtdWNzaS1pdGVwZC1pdDUyN3gtdjQtMC0wYWE0ZWUyM2M3OTBAaXRlLmNv
+bS50dy8NCg0KdjQgYWxzbyBhZGRzIDMvNCBhbmQgNC80LCB3aGljaCBhZGQgbWUgYXMgYmluZGlu
+ZyBtYWludGFpbmVyIGFuZCBtb2R1bGUNCmF1dGhvci4gVGhlc2UgZW50cmllcyBhcmUgbm90IHBh
+cnQgb2YgdGhlIHY3IHNlcmllcyB5b3UgYXBwbGllZCwgYW5kIEkNCndvdWxkIGxpa2UgdG8gaGF2
+ZSB0aGVtIGluIHBsYWNlIHNpbmNlIEkgYW0gbWFpbnRhaW5pbmcgdGhlIGRyaXZlci4NCg0KdGhh
+bmtzLA0KDQpCZXN0IHJlZ2FyZHMsDQpBbWJlciBLYW8gsKrgsazVDQpJVEUgVGVjaC5JbmMuDQpU
+ZWw6ICs4ODYtMy01Nzk4NjU4ICMyODcxOQ0K
