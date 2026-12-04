@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365072;
-	b=i/wU2zWnpCfft9REtj2YPx/TPNEZj9TC/foWKqr9tLk/Sx4qcsuTTRd6BXpYf+4Ueeqr
-	 YbS9HYGSveCDu8r9Iwa1aI74N4yR+YXLL7YPpdZlS97LPJgyaI/dWX238SmBtihGTUTqq
-	 eMdiGDr06SdSZ6ZbB/mLlFOGr9+lnLeU/8rcMmLN660HCVM7UBX3JfQTQ6jYGFrt6e/NU
-	 56dHODsHmIdTvFHxOaqOyyOPC8He+M4DH0sxGXnVlWtd6wZUhN7Bs2HFb0ieNARIbk1CT
-	 7BlTKwbLpctBif3b76drGd72snavT6JTpiEBaZJA68BHZwJAo0iCK3fZ59Klpa4goqQ==
+	t=1796365224;
+	b=i3uEDztk+EIzrhVbHUONY5/BGc8RxecYSqaIKLFr/RNGJ6pPViLoVBoEm7XENTmifK01
+	 OPhAd8/xXF0WYTq78ginhqEJx88qRA0u49y6EefMBWg3J7e1wHKq+VamEQ+S3god9m1Id
+	 hshUJA78Dfh+VZKTl5KCH9vzjDUCrzssHhbRW5U0iiqr02k630Tyl+EH0v1IpeE0zPhgP
+	 4RCGAbDjJLKDnbH6A5lBFtdoF71qK4ALh+jexxV5rDhOX40kWuJ9qTtEEtJz5mwzLJwgt
+	 cn62K5k5eZIC8ONgDaSUU0JzHEhCig2GGCJK0a2aQbW9Mzq2785D7EFbsyl/kU+XK0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365224;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=NPHzG15zwfglpJGZs818FxGK8PBfkRn7bUepdpTX62I=;
-	b=y1eoWT5w/YC4mtgmdqg/HZGE/srNcQDfG4zApDrxsC7RSzg6M4JEtIy9lPjYepGQznwi
-	 GkPhf6MPiPPvEl2Vobbv3yB68uy324ntbC9iYSqQFioL/FXL/8hu1oqMHy+PmKfy1r4L/
-	 WWoCWYxfwKzBaQqsLbp2O67ArminaKFdeXUW7UG7cEEPn+9i8aBBH2cnjhEbPqDtB0N1p
-	 ZsQRIP/0pBtEq/pD75ePSoPy20PDE9v4MsGr+D2SnfIB3DfheHTV6BRa16Mj7ms/MwO9D
-	 p8BvRPHm/PjCWM6WZpHzmZbXZ+aq/R1DHoLe1tFF+qIZ/nCHL9yNTdIlep2LOKXVgcQ==
+	bh=5FYs6GyXJjqSwIlG04aFvcvjaWhss6BlvR7YnE+i3yg=;
+	b=nbc5G5guYTC0AwykmAdkoimMnc9qik4bUYJMxzQqdmZJmFjJWN5CpHtaefiJb6vN/hju
+	 usbKrrBSNQmFrpFVCg9OsTKScyFBsZDOk/yYPXxkePM+L0fhTAkDcv1nGQqCwIdawTolw
+	 Ka4L5lnoJfDD9qyhoMG3Qwch6dwvC1MJFBmnLZyJy6Oil9gHT5xDAu5JGrviB1kC/GTCl
+	 DeL7Y6Z75JUJ2mktYi+xNR6zzcowG8oDKvjE3nX5QhIrw3JilNkeaz4QQWvkxTf8jwN5T
+	 /nNamMkPpg6uUUbbuAuyJiIoLfeRG3nJbUBYkqky+O5Cw7x2kI/KMt0LTyMxOp5hdTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jSSDqp3+;
-	arc=none smtp.remote-ip=95.215.58.40
-Received: from mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pu5TigGx;
+	arc=none smtp.remote-ip=95.215.58.93
+Received: from mta1.migadu.com (out-93.mta1.migadu.com [95.215.58.93])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAC9606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAC9606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25526606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25526606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jSSDqp3+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pu5TigGx
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NPHzG15zwfglpJGZs818FxGK8PBfkRn7bUepdpTX62I=;
+DKIM-Signature: a=rsa-sha256; bh=DsZUz25PMl6VQXyGHxuPiDhakrejakCFXpRTTBUVIc0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796365069; v=1; x=1796969869;
- b=jSSDqp3+UcyWWYCMPahkNhj8f1bcPD0SUMUK/cTyIwmI2bOSgYzYwAZdg52YW8NrtSciu9Zx
- abgGaaMebIJrnokLFzy4Zb/Baw7qftz3psKGhfexOMTN/JEgWAqvULvtWHXDaXc8GhZeb+Mo26x
- e/bfvBm7ivGs1zaknRDoOcxM=
+ t=1796365222; v=1; x=1796970022;
+ b=Pu5TigGx92YBm1T2pEDKe1KSUmuGhHBvRxrCXp67XeUlHcrWbp61PnZ2K9weOGu9KvxtYKa7
+ UvkH0/J4yDS0FSODZc6z5smXNGj1QpjxajLwZq2lKlFkUJXcLDjO/SKtV6SkgNEA+36c8+cEjS3
+ YHp8yDMO2GMmVNKEYcQ8erDs=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8abf6b67eef481a0;
-	Fri, 04 Dec 2026 06:17:48 +0000
-X-Mizu-Trace-ID: 8abf6b67eef481a0
+Received: by smtp.migadu.com with ESMTPS id 6baa505504c9ca05;
+	Fri, 04 Dec 2026 06:20:13 +0000
+X-Mizu-Trace-ID: 6baa505504c9ca05
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 14/35] hugetlbfs: fix integer overflow when punching
- holes
+Subject: Re: [PATCH v2 17/35] hugetlbfs: don't overflow the pseudo VMA address
+ in fallocate()
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:17:19 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:19:51 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -127,46 +127,36 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  Chris Mason <mason@kernel.org>,
  Jiaqi Yan <jiaqiyan@google.com>,
  Sashiko <sashiko-bot@kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6BB802DB-7E76-4676-AAAE-8FB643ACDB7A@linux.dev>
+Content-Transfer-Encoding: 7bit
+Message-Id: <048C90BF-48A3-4C71-9D30-6C09BD8644C5@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> hugetlbfs_punch_hole() rounds up the offset to find the first full =
-huge
-> page in the hole, and zeroes the partial huge page before it, starting =
-at
-> the offset.
->=20
-> However, if the offset falls into the last possible huge page below
-> LLONG_MAX, but not at its start, rounding up overflows and hole_start
-> becomes LLONG_MIN.
->=20
-> Consequently, we will zero from the start of that huge page, not from =
-the
-> offset.
->=20
-> Reproduced by allocating that huge page with fallocate(), placing data =
-in
-> it through udmabuf, and punching a hole starting inside it: the data
-> before the hole gets zeroed.
->=20
-> Let's fix it by clamping hole_start to offset + len on overflow, as
-> there are no full huge pages in the hole in that case.
->=20
-> This has low urgency: hugetlbfs supports neither write() nor mmap() of
-> that last huge page, so only something like udmabuf could place data
-> there, which no reasonable use case does. No need to CC stable.
->=20
-> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate =
-hole punch")
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
+> 
+> hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
+> at address 0 and file offset 0. It passes the file offset of the folio
+> as the address. The reservation code then derives the reserve map index
+> of the folio from that address. Confusing.
+> 
+> However, on 32-bit, that address overflows for file offsets at or above
+> 4 GiB, while we still add the folio to the page cache at the real index.
+> 
+> Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
+> consumes or restores the reservation at index 0, messing up the reservation
+> accounting on truncation and eviction.
+> 
+> Let's fix it by setting the file offset of the folio in the pseudo VMA
+> instead, and passing address 0.
+> 
+> This has low urgency, as it only affects 32-bit kernels with hugetlb.
+> No need to CC stable.
+> 
+> Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
 > Reported-by: Sashiko <sashiko-bot@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
