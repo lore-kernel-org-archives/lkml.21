@@ -1,47 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381726;
-	b=SDGrg/0nFfTfivFyuWqcKpCxvUC5DHe5bhqMp5UWFJRFRuhYPrj6mjQOn37elwXsudh0
-	 cf8Qr2mFI7UzprHPpLkyJSdby+VRAePkph12tXEeD4hBMTV5elojZuBT2+y6Eo5y2amxu
-	 MDCYLtKiFDxF4ELQmWOrR2WEvy2zRRr5uQyjZvuY85gZ/q8Efg145RiJvqRJAer2kG+t5
-	 BMmEC27oIuaeaCqyd7TM3lX6C0S/cY4KsxKGVAhNBTWLjUU93O9B7U/OX+M/dSjd+6K/B
-	 w+/H1tgdBBoCntzCFQCUOovlCRwEod8tvjoRpfXRAmVhMCI7gEvofiYxkCqisFeuqCQ==
+	t=1796381765;
+	b=O5bXg74tk/zH0W+ESlTgDwKlBqpQ8e3TEOLyv/SKBwqo+lRm/FeggL7jAihUdiz01bce
+	 a0VJ+URVqJjgSvhebrBLBfljR1hZnaZx6djF4bBAL0dw87S3kY5QZZOms5aJs01hjc768
+	 m8mJK/cwCmi6J+lU4WyW2u9mE7TVaO0qkZ7GfdrUIYs1rhLN6gcy0z1/oj/NyaTn+hmMV
+	 BI8w7FdQVyYug6yPBNaqJT1Kd/CwjS/nqdA8lrhc1U0ysmTdZZmgvzGEvBkyIabP9a/G3
+	 4oo7Fkkov1CbNZyc7R5kGNrbvP+nbkJ53hgVtcsvFXZ8UIMnFXBoqaNOKMm5ZV3Ov8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381726;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1h0x+q9WP+nmLXt+uQTCuQyGjNxjb454c2JIM5p/gyw=;
-	b=dW46IWQ7vwC1v7IVL+6i++MTGzgzx53FZQmBYE+uHzKfMQJLwzMLnrxQM9uAAIT1Vdrl
-	 QpSAWoS+tm1XnAHeIYXS6T7dgslKoY+/KdwKHTLncD8LejzWEXdMpmMhpdyiO7zwisHsU
-	 +oo+goi8JGu+i8T/ZEb97NppF5qysQYgJx75E/idiDU2gOkhOfBWu1kr0a2BD9sd0rkXB
-	 /kcvSbfXp/iIKcldOMlQJVZqQtRAC+NLYR0o8WeJMOZ3erTwqM2KiBKOwqtE7Ui9GqMEv
-	 0bgBODMTKUzeDORS5AUgfIjN71v9YFhO8B2Bov5gXOt/a00/tvBUeUMSRbN6DnLbDsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381765;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OnC03R+0Bfa8dBj33KuCRsI2cyYv6om2Nm1Y/vMevQM=;
+	b=vK8NjX1RBr2L6tF7hpnmXikPkB/Y6aprIN0Z1C4gGV2JAbwfuf/RcySSp+K2CWyIao4a
+	 Ylr1TUypQKYIcp/NaMzUhHWnRnK6BsKJAEhuSVEIFpsM87YfSvzOuIq8S95iTrDw5g2ZC
+	 8MV80iBtPxEB0F3tz1y1eLaIANcNXPy/UGD0gQO39tolcQgrfxQyqTz7fFNp8GWCZAP2O
+	 KM2VE6aa2lWSL8xYX1rfOwiTDoDdu7NU44pR/Q1rCIskdyX7nB8hQmwgf1ym0oGxUUEnb
+	 fvWRBTkFnBK/4M1jTWmtMOMlJIHeqD3BBpmO4mVZTpRhj56Ym5zKbLXg4XQJg5FzSlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="STmx8gp/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rFwG1ZKC;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24BB606A322;
-	Fri,  4 Dec 2026 10:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC668606A688
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC668606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STmx8gp/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F101F1F000C2;
-	Fri,  4 Dec 2026 10:55:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381726;
-	bh=1h0x+q9WP+nmLXt+uQTCuQyGjNxjb454c2JIM5p/gyw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=STmx8gp/qfncp89zULSpVIHD7TSrrVFEiNAUBEObHLJccfmM4RxN1Bj6xikfYrqXY
-	 CQCbngWKNodHCcoGHov7iLgIntF3GEmxrfAEtg+p9jN1rPGEAt9VOF7MwJSext5qPH
-	 S0FuRNMLKpN1Fv0SwOIxcai7cW+PibHkluGNaEziX2n6ZfprIHJfwvN6absB6v9fuB
-	 Ko9Q4eZx/bBN0wx8CgOUrAhMUu8oh/xYUspWZH4b0cA+rJkOrRCIt9XHbel33GcYDD
-	 j2cp3xNHfSDDBCFjvSf1v64BPxbttssZ1ytF9X3a/MN/4tlCSBRnjdHW/1Rq2CVrrA
-	 f3Pyz4vCqWRSw==
-Message-ID: <f5ba9e5e-ab72-4c34-95a8-2ab735a310ae@kernel.org>
-Date: Fri, 4 Dec 2026 11:55:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rFwG1ZKC
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so729524f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796381761; x=1796986561; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OnC03R+0Bfa8dBj33KuCRsI2cyYv6om2Nm1Y/vMevQM=;
+        b=rFwG1ZKCeheU1CMtyxC7bubg+Z+lgQB6MIkmS+T1/gmZSH0t+xTWIpblvGTc1I4tIP
+         D27xua7lPT4bEqIw7d5xFlasBrxjuZ9QA41hersywls1EEGhE6FYWTSLC2iMFBw/PD3S
+         rtwxGXpJebZCCzU1nwCEGsRIE4i+SDpIU5phFZcVEe8CoWEyYdnum5NOkwL9VNpi3am2
+         MH7x4ebc3jQ3LQ317ZXV2W6nUuo21aH+lNI24RAnKSiuAfeze1IoZLtqOwh2NWPp1peX
+         6atZsF6NtmGIvUGRKscExDhoCD3hJD3wm/H957wybkIaK5VkKLaSej3O/tXdWQwQJTtL
+         iRyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381761; x=1796986561;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OnC03R+0Bfa8dBj33KuCRsI2cyYv6om2Nm1Y/vMevQM=;
+        b=hjaDZnyHHeA7LzTmsjj1aCOcb4aZHNRP9Hwh2SZVisoV12+/oYGBWOvFPKX3yVQA85
+         whnqgWz1JCTj4P2W9VH/o6opX10/3VIbmMid2kgnoMy1IlWAKK4/6DAApRkhmlTAZLAX
+         iXzzfZeaya1UnSlz0fYEWC+oSUNiErbFsN1Dt1ZG4JMA+8ONzKBL3cWo9FPTJgE5brU8
+         1KLPNa/Ao1yU6FGzv15Jonq21hVDY31ZmM+cMUXVvsiP4kTPvxDpybzj6XLzukpRv98V
+         IN20AI3aPk84sofHiu4IWLQzv7aUAC2Z19quxhVL15jyz8msjZHNCH57ShPkUd2fuwQm
+         u/3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFymNglmTPpQsg/QPudAKbNNr1J69F+7el+xdcV0/DhBAGRuJMFMBObgDULFu5P3vVk7xCBSyHK92ZgyU0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WdV03hbfMvk8YkGVlCgEOgCh5AoQicKmdoF2B0EM+V/1CFNhb
+	BxpZ9c2KMECqFqTGZaC+FmSLk/jYBUCQXkiuC94i6nW3FTT6TihBVLNx
+X-Gm-Gg: AZFdTZcu9wkKp0fL+FVKNui4oCBoeEB9t2+LlWL1zHJbylZz0IlqozWSWsMsbtxfjkH
+	Yjve1hBX3zGclwR8r9WSM3C18k3r1dI+nmeiW8ZNdN3wtGDRehXS9jIH32GwybCjAoN8KfM/5i4
+	VwwjTIYJXa2xcv3AlhayhgEcTAi3Pd0wsrr51JicovMFzVWOqqmm02JuyDggoeqOFOA7n42EMTs
+	muaK2tYgeV5OPbmYPjamZGEOvIP2AqPHk9Sx3+WdbVrL+2yuEJOilQ+XbPHY8XqM+Er0y8bBv0+
+	lQ5JOYzx/YEs7yFO1nT+2JkxDrODeKmWQQ8K40LR/s3NbzYWMq2+gU0E6GLIpvKSUwKBCjk3QCL
+	N4Xu0IlEw5wcsAJcf+UV1tCeYy1lqyLvaWcaEasXCiBeOR418DjBmAya4WKllI0j2QGAn00k1LA
+	9xliSqBjGBRqKBRPkRZefqGPTB76YGQdgeBS1UdFAKoDiDZevgKuyJvuUfDvaGA3D+coYaAtl/R
+	+h8VgHXmBt0j2LUlnA0FxTT0KV6kJOOM55L7GMSwZNst4zjIcRo+iE0d0+9+BUjmq3ALycEjM0c
+	zjaR5anN74EvidF6aS5sv00v3nVq8hZgvTG0xxcT69xWH13x3GkMy+w=
+X-Received: by 2002:a05:600c:c16a:b0:4b1:4017:c4f4 with SMTP id 5b1f17b1804b1-4bbeb89cc31mr23838595e9.20.1796381760828;
+        Fri, 04 Dec 2026 02:56:00 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm140385865e9.1.2026.12.04.02.55.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:56:00 -0800 (PST)
+Message-ID: <a1ad6b0d-976f-4709-b642-bb6180f9add4@gmail.com>
+Date: Fri, 4 Dec 2026 11:55:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,81 +93,94 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/util: don't let get_cmdline() stall on file-backed
- arguments
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org
-References: <cover.1795891579.git.chris@chrisdown.name>
- <3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
- <c182f78c-49b7-4526-a3ef-fd56c1b12c0e@kernel.org>
- <axIi4bmIfw6VkxNa@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v2 13/35] fs/proc/task_mmu: don't clear VM_SOFTDIRTY on
+ hugetlb VMAs
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axIi4bmIfw6VkxNa@chrisdown.name>
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 03:18, Chris Down wrote:
-> Hi David,
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
+> ("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
+> vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
+> clear_refs never clears the soft-dirty bits of hugetlb entries.
 > 
-> David Hildenbrand (Arm) writes:
->> Guess which commit description I prefer ;)
+> However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
+> CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
+> without VM_WRITE can then loop in __get_user_pages() until the task is
+> killed, with the mmap_lock held for reading:
 > 
-> Well, now I'm not actually sure! :-)
+>     __get_user_pages()
+>     retry:
+>       follow_page_mask()
+>         follow_huge_pmd()
+>           can_follow_write_pmd()
+>             pmd_needs_soft_dirty_wp() is true
+>           returns NULL
+>       faultin_page()
+>         hugetlb_wp()
+>           set_huge_ptep_maybe_writable()
+>             no VM_WRITE: the entry stays as it is
+>         returns 0
+>       goto retry
+> 
+> Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
+> treat hugetlb pages as soft-dirty.
+> 
+> This has low urgency, as the loop can be killed.
+> 
+> Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Usually the shorter one :P
+LGTM:
+
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
 -- 
-Cheers,
-
-David
+cheers,
+jose a. p-a
