@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342749;
-	b=Ntj+Lh+s6WYR7X8JbLoWacf72zDpPy0yeVq+PMyN1Q47whGLMctBU6Ir+5Z1QmwPH4+O
-	 lPZrDFqvFJRxJEz+Q3q5vKdkXscVwcgyoneNpWbvX5xwQtai7wW8cYBnQJKJnIHvFRlCe
-	 Twjf41f9kfOUUqg+UOOsbR3I3rAUrgu1LyszAhvUCgNTK5qsUbiCRGeMufXEQyyirulwV
-	 r/j8OblLNOAiBYZfN/PLw30JHydS+YVqakr01HpxdXtI+/jE+jgWv+c8TyG73FXQeiYv9
-	 IFuzDGOE2bpmeTNUlRpU/qlLRJQnM7y+uZ5CbnwMnDThSVMAR7fnaN0Ob8oWHGeFGVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342749;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796342750;
+	b=WuDM7v+pbYJOkXuUiUG+qCAFdNO+LInEGTdBPMGiXVLCAQBSXbD1tl2iNdmFpG8uDx/q
+	 YzuEz+/PufSNpDmiYxdIBCLeHH+8rkvCleamSi3GW1uxwO6HwRyuPwHzMUa+rnoaIrJOB
+	 GT+t5uDFXv9gUQbHj3MFe3f8ZPNpqciykPtIgguyGlkGbGPtsjgGLodnxVH4wQniFDClm
+	 dYTfNh2zRR2IxJPrzmhlw4a+U+4Uw6qMg4Iodzx0bjbynxn7uQN1byp+EHng7HC0/vFZD
+	 OoGuB6lEySqpexZcxxJPV4CDeYzTy0R2U2++kDhqbz4WcFHL/VA/9npfZLg8ARjp44w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342750;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KEXIaBMHWc6hlklcPpjKX4gEgstWoJl/At0Gw3/9xFo=;
-	b=D1HpUiCTjxkAGjRGXw4ovpCXHSABR5r6uSeXQ2oCQLnCswLi0A3TBAj8JyWfD9nJALZq
-	 Sj1hja1V/ktQ+neRabnKuJgw2nr9Rw7ByIDrx38u6bxUV5kUzuGUC80nnf23u49LHNzI1
-	 ed2GxguGI9lSDSliSuz13I8lnMFn+1+EmShWuH9ZaKB5TIxi6ZmW7kyHXYam4T0nzc0ya
-	 WfWHsBR6ggnHFiBQsh64YBzpyUpVhOFkvFDIEei00NeUT/I93ntgE6u5PN0f4BYWSa7Go
-	 alHC9PCctVfBcd3OTtcZttizBqqy41VopdSG/XDRR0Ymb3gBiU5NgX/376z/qlKmNYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+	b=J4B5AzsY/qvAnf95K/QPCmqoRr9MD7mkRcR/okZSbELE3I6fhdoxlmGBkCWbd/0YG+qr
+	 NA7jJA01sSal5GaO7UqTy4PFjS2UYXo1Tl/PH1y9VLBJ2FfPaura++gQ85crsDoOyNjZM
+	 ftfrTDwRjn4TRARCGZep4rlnmKXnbuWvRjr/j7Eokexn+M44LXuFlbGWjZ6cJsCC+TZ+k
+	 MMDh534SP6/Gc5mCvroKYmfeGKtBvwDrG5q5H4SfOGqlfwK7ebUGxHu8uDA+6yW4URkbT
+	 msn6ICRed7ezuB19nmp8l8+0QyCAujT6laTETISXVEvpo/yIp0jvrLTcnZ0blBu8J8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la5LAWy6;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijGYVMj2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCB0606A687
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:05:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFCB0606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33A8606A33B
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A33A8606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la5LAWy6
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso2723945e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:05:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijGYVMj2
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so470064a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:05:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796342748; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JctG4B+pT/rYDa3Y4O3L9gVLYzl83LELG+ByEYnyfq792wgxz1EToIseJMrVYbud5T
+         rRJ5id3jsxoslvJmvz88Z22YkX2pS12VbpOTEJyiSFJ/ADQsboi/LviTaV59zA1vVufP
+         KSP6EqXSYTEnAipd4FN+HpaDsC28Px/zcY20J9mHgWF20REFdtmqANIWvPjphEJ3oFtH
+         EGJAi+YOUsaeR8Jp1VyTzRdp5DbdUV/+4nFXrmL+IlBoC8AiMjK47YLNELqKKFcTL16M
+         T/WD/7sccmGBWZ0lhVppaXvrBU7L/6b1OoiKamw3Nb1BXK01OuwmuSvXU6FAzhOef0KM
+         B7ag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+        fh=tLDtv6XAcz8v2bxmIV135TJ23rvPCqBYQjfeEVOxQo4=;
+        b=qG7UE0p5ggqW6HQMoI66tzewb72q9LxN8GI4eNqAf8luhx+8JQVN5bGE/KfSay3p4t
+         N3cJAPpzVJ60na3DPkwnW3Lj3kHuQdLhiJksflVkipJTkhERgcMECGQqK+LrJw1ZfEtV
+         skD/juz1yqi5blQsSpmlYrk3k/CR41Nf6ycfAIEFjkbeZKSKqdrABeG1e7lfBQ3wRigr
+         tM7OMcVgq31CIWHA3WxmcZpOh4ot+wBVFwjFln67G8x39gvnKfuu7zk2piNMKWVzMXVk
+         MNEvKHlWfrQkvFpZxy1rjrMXNaUnbmpD5lAwBUKRyYkXdu6lGx6wV82BeQdG+rzpLhFh
+         t5QA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342746; x=1796947546; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KEXIaBMHWc6hlklcPpjKX4gEgstWoJl/At0Gw3/9xFo=;
-        b=la5LAWy6bXI0z49PKF6ByNO7gx5Rm/VnpITIIT+Oy6BGcYBFEOh05fgvwXc2FgR51H
-         Jg9cAwQtyba1M5m7DW5tKwPdG8dr6cIIuGISv+Ew4zSahGyO8tzWpk3KaDCjf7YrTeI9
-         tadqF09RgpFOQEnwnT9zs23Bld1asmmCiHhBYRF8b4awVREdRugzH3Et/QbuwsSGm+cc
-         hxiZJEMUaIczuRZSdeB40BM0l6vyCvWW6ZNtsmW6LY3qumzOctjV09mJh45zKq5ouUw2
-         gJE8I3zZFfYBTTB8xaWXikZekmgXFJ5coJ71wEmZV6iVjDljGLmKKxwiB5dFsAULwDRP
-         sKuQ==
+        d=gmail.com; s=20260707; t=1796342748; x=1796947548; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+        b=ijGYVMj20D4GVMpNdwlXZSzoZ/00R/qYvC6xce2xrHPz1+C3qP3B0/2XRsnvoQSfKl
+         nUDaxRvXlInWbFfhRfIdmbRKn1nlMI6YA4zlfYSh5hoihhEL0ETkC5tAs8SYKsWtg3I/
+         rr77cIaHTvozFRUzXDBKEauUHo3AMg5/04pXEUL13XajRJ9yHLE3ujTwcmnWSCJW10C4
+         qO5w9y4fn7LNyTjyDPaUoAqXgsePgef/LqadG6lUKUggnz/tPH5eAeIRCGHl9sjAmV31
+         qNv+lw38m362+M1xMGkLFeoL9coR4C0jCObEZaOoL1FNLEY0EmQys3EHvBQ9sMew1B1v
+         oINg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342746; x=1796947546;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KEXIaBMHWc6hlklcPpjKX4gEgstWoJl/At0Gw3/9xFo=;
-        b=GnVMJIQSwvmxplYQdu8/PZ1b6ZJ25PAGTcB/ge4Nc9/URZ3l4DxrGynY3wr7Aqfpe+
-         YO3MRalkwufThQfuDWIMhNNBKN8xKHNjRhB6T7XYxUTD0wwlHAsp10kdVr4UOHHS9wkv
-         V9FFNJhCx8fObCsDN3HnnyAwZ/LmSBoxNEtAV8MJsq9IiPaWVnp2YTojbmglVSHeuyFC
-         LIiCz3i8wm5yr4e8PTOl5l0ArkZxfpytRNah6xhE9usZ8fsnQYKBuLhz6VfsK4qTiesu
-         cM3NUfpaMyJGzEzTPGDGmNuqVDSR2MPK6CKbY6O0yzQoqlK1MH7RlBKwzn/VwM9B1PEC
-         Ee8g==
-X-Forwarded-Encrypted: i=1; AL+hErEveVai3I5IWfzbTpZp3E56kMn6H4iujOHvabaF6ZJnnAhtWXcmmwxu+uQr+eQl6NsLCodpEozDKjwgmZ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ftby5Twnp0AFarNLxbIex9d+lGKUlMroz0sxRmJ8+I+Tk2E6P
-	x4Cw8cWtNDGUeGbBt688VyMPMcmewK7QMyhpotjd3NKCL3+Td8+cscqB
-X-Gm-Gg: AZFdTZdD5ljiKcn+XjvTnAyMUWz3w+t6epGAyceaenqic7mUG01AOsaPjQW+36AhvxE
-	9vHlxenYJEfuhnwp07b/2JhDsE58sKi5K5r2WtKOZDKaAp5+iKMAAqR0lcSOhepHWIa8ItsHGVO
-	t7g462ShtJdDdpXlypCfrecOAgygYRyAdUWRgGElGQjRCfFBKBVijLkw92Gy7jF0homgw5RuC+B
-	I4P+MBH1ApuaEquyJnmkYosCf2H2Ds56DdoApMxZHtH7S4YG4Dul9jj6g7ca3YS9ZPGJ2zvOFkD
-	Hz7zaBZH9rxaDyNsNCnrtngZr+N0Od5H61v5aN8HB6LFN4KAGc3uf/qwq9624zV77qfd2hYGlj5
-	rN5y7/FFgIL6lTm0+UDz2tQdPjBJHxi0I0HPyb0VobGhH8Dn4C+VszItwot/0E45Mpsml0VFeki
-	xxgdDXWnAVN8Egb4B8OF97g5DG/i4e/MlhHcdlKGtVOT6vZLg+cVp+/MqKGWTwFm4BbRtoZQOf/
-	fI/yMVSGP51tHTOwTSJB8IBpuZngReSvd4IQ7pSbpKVDUIj01vaYLFGlclw7i4FgzcC293EjV7g
-	jGj6ZH1FzQ5pwcDIZfgfq7wSFR8=
-X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr4329085e9.30.1796342746233;
-        Thu, 03 Dec 2026 16:05:46 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:4a::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6ea33bsm4057015e9.4.2026.12.03.16.05.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:05:45 -0800 (PST)
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 09/11] selftests: drv-net: tc_flower_police: Test policing across reconfiguration
-Date: Thu,  3 Dec 2026 16:05:19 -0800
-Message-ID: <20261204000521.3396802-10-mohsin.bashr@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204000521.3396802-1-mohsin.bashr@gmail.com>
-References: <20261204000521.3396802-1-mohsin.bashr@gmail.com>
+        d=1e100.net; s=20260707; t=1796342748; x=1796947548;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+        b=u7kZGDM4jyQ8mTWJdejtdL/+0kui0coX6dKWbcIGl3GDr37GdXu3h2+AiAJU4w9znh
+         G6EPfK/81n8mgJfwYO12rDXphVUmjjF23b4GKGflrdXqIKfabmNQu0blCAIGGu8IIEcC
+         OCSRUqdI4pKwEHAessA6mXU/j4izclfvokj+4YlfttE6LSFj2ri/ErQ9RT/Xjo2uEbA5
+         7qOqR7irS68DPjH9Q/Y25j3PnUFs2p4dV/2twE9XHRn4GNDE5t3qgQI9C/p870jtHTSS
+         NZQGVByAlDNLAhVmaLqIStlG2+l5WcaU1z8hQr8Syl2GJtbbBFax0ZkwZYHN8SM2pSxM
+         F+lg==
+X-Forwarded-Encrypted: i=1; AL+hErGKwKFk32xJAtWz9a3SfcOwSiQBUtJybNYtZeGfhihv2KExGHJUatohPoneIbP2hkG0tIBoUV/idgR3KVQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nYD+HCiJKEJy65kfGBBr+U9Lm/FHt2q/DkEG8hYub02LS4LHm
+	IuhC3kYyycLcMvU3DxlRPCxsJ/pdY93TJU6XlmUMddNSTx3HI7ylukohxLhNk9yY6sRX3EjSArl
+	1HziaSFTqKrqoQP+Vud921gJ+gdONT3M=
+X-Gm-Gg: AZFdTZdEGNa82CbaFRZWcjipmbm0MX3o5mM3OHJJADqVzEhDZLgF2K5AV6JM5/l6Cor
+	XVCeNoQaGiyTliRXxiytmF5/9sacl9NBXEEJ3ZzHch2x7bH4A5gwm8u5FWd1fDmjx1bu3XnNO/O
+	YHdMLxewusRdpHlVWbc9w6xeRtd+v7dViEm7jk506aeqSP96BYQuCX41jEbp1L5ZZ76AOjL2BcL
+	88GRb7CP9I01ZZwnFJpXL18IOaIJ8lxLZ7u4bx6iLuzD/v9hicdDdnxvjbh6f9+M6rLlKZNA1XS
+	uzOmsam8QVni6yzoPv3iGHMG7MMsdjLzYHCbzsaVcWnMopC2i6vp+8WHXry1beMBkTCL+YoO0iV
+	LDajd5up/Kh3rXqrHmT2U9kTuMl3tB8SksSldgsWHvLV7n+MD4C4jVI/wKgqOXH1Po+e/Fl7Yfd
+	qCP7fQU5zu9Hq9n18C3xDPnuUJpsPE4PINiwMHdzUCJT0jUgaxxYI3J0CDX6o+A+NWDfh4MLON5
+	8Lb3XpN9V/Un9hfR34OSUEHK7uk2KxocKRu3ZMMsy5oDz8AJw==
+X-Received: by 2002:a05:6402:c9c4:b0:6ac:c1fc:8a98 with SMTP id
+ 4fb4d7f45d1cf-6bcc225a1demr232302a12.42.1796342747686; Thu, 03 Dec 2026
+ 16:05:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,200 +106,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203205606.3905705-1-lee@kernel.org> <20261203205606.3905705-4-lee@kernel.org>
+ <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
+In-Reply-To: <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
+From: Rosen Penev <rosenp@gmail.com>
+Date: Thu, 3 Dec 2026 16:05:36 -0800
+X-Gm-Features: Aa3M54qqN0EKqUBZxlTbDLNiyMKkHFN3UDjNS6qar1JZdxrVLNmNK3vFAquXYvg
+Message-ID: <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
+Subject: Re: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Jason Cooper <jason@lakedaemon.net>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Mohsin Bashir <hmohsin@meta.com>
+On Thu, Dec 3, 2026 at 2:11=E2=80=AFPM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> On Thu, Dec 03, 2026 at 08:55:01PM +0000, Lee Jones wrote:
+> > mvebu_gpio_probe() installs chained IRQ handlers pointing to the
+> > devm-allocated mvchip structure, but neither sets suppress_bind_attrs
+> > nor removes the chained handlers on unbind.  Unbinding the device tears
+> > down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
+> > remains registered.
+> >
+> > Register a devm cleanup action after installing the chained handlers to
+> > clear each bank IRQ handler before the IRQ domain, GPIO chip, and
+> > mvchip are torn down.
+> >
+> > Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoC=
+s")
+>
+> Does this bother anybody?
+The issue is, Sashiko is enabled in most places. If not merged, it
+warns on other unrelated patches, preventing merging for small
+obviously correct patches.
 
-Changing the channels or RX rings, or taking the link down and up, can
-be disruptive to the device. Verify that a policing rule keeps limiting
-traffic across each of these, and that a rule added while the link is
-down takes effect once it is up.
-
-The ring test doubles the RX ring size, or halves it if doubling would
-exceed the maximum. A device that refuses the change is skipped. Rejecting a
-rule only while the link is down is a failure.
-
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
----
- .../drivers/net/hw/tc_flower_police.py        | 146 +++++++++++++++++-
- 1 file changed, 140 insertions(+), 6 deletions(-)
-
-diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-index 73162c31bd59..368882984411 100755
---- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-+++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-@@ -10,12 +10,12 @@ import tempfile
- import time
- from lib.py import ksft_run, ksft_exit, ksft_pr
- from lib.py import ksft_eq, ksft_ge
--from lib.py import ksft_variants, KsftNamedVariant
--from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
--from lib.py import Iperf3Runner, NetDrvEpEnv
-+from lib.py import ksft_disruptive, ksft_variants, KsftNamedVariant
-+from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx, NlError
-+from lib.py import Iperf3Runner, NetDrvEpEnv, EthtoolFamily
- from lib.py import set_ethtool_feat
--from lib.py import cmd, defer, ethtool, ip, tc
--from lib.py import rand_port, rand_ports
-+from lib.py import cmd, ctl_file_write, defer, ethtool, ip, tc
-+from lib.py import rand_port, rand_ports, wait_file
- 
- 
- RATE_MBIT = 100
-@@ -495,9 +495,139 @@ def police_delete(cfg):
-     _check_unpoliced(got, RATE_MBIT, "after delete")
- 
- 
-+def police_channels(cfg):
-+    """
-+    Check that a police rule keeps working after the channel count changes.
-+    """
-+    _setup_clsact(cfg)
-+    ehdr = {"header": {"dev-index": cfg.ifindex}}
-+    try:
-+        channels = cfg.ethnl.channels_get(ehdr)
-+    except NlError as ex:
-+        raise KsftSkipEx("channel-get not supported by device") from ex
-+    cnt = channels.get("combined-count", 0)
-+    if not cnt:
-+        raise KsftSkipEx("Device does not use combined channels")
-+    if cnt > 1:
-+        new = cnt - 1
-+    elif channels.get("combined-max", 0) > 1:
-+        new = 2
-+    else:
-+        raise KsftSkipEx("Cannot change channel count")
-+
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
-+    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-+          lambda x: x.strip() == "1", deadline=30)
-+    defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
-+    try:
-+        cfg.ethnl.channels_set(ehdr | {"combined-count": new})
-+    except NlError as ex:
-+        raise KsftSkipEx(f"Cannot change the channel count to {new}: "
-+                         f"{ex}") from ex
-+    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=30)
-+    ksft_eq(cfg.ethnl.channels_get(ehdr)["combined-count"], new,
-+            "Combined channel count")
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "after channel change")
-+
-+
-+def police_ring_size(cfg):
-+    """
-+    Check that a police rule keeps working after the RX ring size changes.
-+    """
-+    _setup_clsact(cfg)
-+    ehdr = {"header": {"dev-index": cfg.ifindex}}
-+    try:
-+        rings = cfg.ethnl.rings_get(ehdr)
-+    except NlError as ex:
-+        raise KsftSkipEx("ring-get not supported by device") from ex
-+    if "rx" not in rings or "rx-max" not in rings:
-+        raise KsftSkipEx("Device does not report its RX ring size")
-+    cur = rings["rx"]
-+    new = cur * 2 if cur * 2 <= rings["rx-max"] else cur // 2
-+    if not new:
-+        raise KsftSkipEx("Cannot change the RX ring size")
-+
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
-+    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-+          lambda x: x.strip() == "1", deadline=30)
-+    defer(cfg.ethnl.rings_set, ehdr | {"rx": cur})
-+    try:
-+        cfg.ethnl.rings_set(ehdr | {"rx": new})
-+    except NlError as ex:
-+        raise KsftSkipEx(f"Cannot change the RX ring size to {new}: "
-+                         f"{ex}") from ex
-+    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=30)
-+    ksft_eq(cfg.ethnl.rings_get(ehdr)["rx"], new, "RX ring size")
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "after ring resize")
-+
-+
-+def _link_down(cfg):
-+    ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
-+    ip(f"link set dev {cfg.ifname} down")
-+    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-+          lambda x: x.strip() == "1", deadline=30)
-+    defer(ip, f"link set dev {cfg.ifname} up")
-+
-+
-+def _link_up(cfg):
-+    ip(f"link set dev {cfg.ifname} up")
-+    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=30)
-+    if cmd(f"ping -c 1 -w 10 {cfg.remote_addr_v['6']}", fail=False).ret:
-+        raise KsftFailEx("Cannot reach the remote after the link flap")
-+
-+
-+@ksft_disruptive
-+def police_link_flap(cfg):
-+    """
-+    Check that a police rule survives the link going down and up.
-+    """
-+    _setup_clsact(cfg)
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
-+    _link_down(cfg)
-+    _link_up(cfg)
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "after link flap")
-+
-+
-+@ksft_disruptive
-+def police_add_while_down(cfg):
-+    """
-+    Check that a police rule added while the link is down takes effect once
-+    the link is up.
-+    """
-+    _setup_clsact(cfg)
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    _link_down(cfg)
-+    added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-+    _link_up(cfg)
-+    if not added:
-+        if _filter_info(cfg, 10) is not None:
-+            raise KsftFailEx("Rule rejected while the link was down left "
-+                             "behind")
-+        if not _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)[0]:
-+            raise KsftSkipEx(f"Rule not offloaded: {err}")
-+        raise KsftFailEx(f"Rule rejected while the link was down: {err}")
-+    _check_in_hw(cfg, 10)
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "added while down")
-+
-+
- def main() -> None:
-     """Ksft boilerplate main."""
-     with NetDrvEpEnv(__file__, nsim_test=False) as cfg:
-+        cfg.ethnl = EthtoolFamily()
-         cfg.baseline = None
-         ksft_run([offload_flags,
-                   police_no_leak,
-@@ -509,7 +639,11 @@ def main() -> None:
-                   police_independent,
-                   police_shared_action,
-                   police_priority,
--                  police_delete],
-+                  police_delete,
-+                  police_channels,
-+                  police_ring_size,
-+                  police_link_flap,
-+                  police_add_while_down],
-                  args=(cfg,))
-     ksft_exit()
- 
--- 
-2.53.1-Meta
-
+It's very annoying yes, but there's also a lot of technical debt.
+>
+> https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+>
+> This patch is from 2012. If it did bother somebody i would of expected
+> it to be fixed by now.
+>
+> Linus has been pushing back on patches like this, and i don't think
+> stable is justified here.
+>
+>         Andrew
