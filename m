@@ -1,61 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375449;
-	b=lqiJicppIdkgH8knXx8InuTeBw9xE9EPciqvil4HdoSovmnURPzOyHw5n6h2Vnyi4dyK
-	 wAxg5H9i7s85gzxry2hiCUaYwRlo/h0pSi8iAxphAdkkjlcIERlNpz/JncgZ0VogrevCY
-	 MIAwkZdrT1nUHHwoz8EGvPkK9GtzyC7Fc6P2VQqTpxo1hstqgx3zNz5V7Nh3GncgvEJLU
-	 c0oLJCCLOp0GiVnszhjU6aVyOrM2b7Oc2mWeK2vP24c8mHDXryB8wJRyF7AwW/dxcTBeI
-	 JLlaaHn7M5gG2WVGwUwtIQK1/mtyq6393qqZKWiQulG8hXyxkfpwpoLb5BVfE57SM7g==
+	t=1796375491;
+	b=3d47FsBtFpTZixtbmdJhfVC/lLwJ1YKcVeKEAV9HCJINhsTAGGZahNvOMcT/RDNxh8+D
+	 8ASY7OOTT1RNc/yWHyJn2+iUyRvhl5VU/bGJ0KJgKNMJFRdzwjhjqbh3bE+EktYDsd5aX
+	 RlivtEdq2jDg+KFEa9SxAK9NIYKZajGcKjf47fzGb/yxU/JQ12CBYdLf8gBnNMzuZiv+M
+	 PbXbpKYmFoaWNpH2dVq7rz2mkW6kZvFnBaVkvmENUD/AwRfYAwzQctBImDVTmUkVrqMve
+	 cnHRy1wTBgeHAoNyMOJ31RUXqOVjpj+0EQPDnDt5WtzHsRbK7fkEUZGPg/4LFxE4nQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375449;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=335AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=;
-	b=PFI+vdgL8zRH1blJvRLSIltVkIIdUXzqfQMemXRztQTrDkMKabmmhSBU157OR2JOA4KN
-	 YMnA0I1vpBN2RCC/+S1kGm6VdcFDb5wR75sKTraIQ4fIv10Gizl42EgUlk2B6l+F67CGq
-	 iKo9QbNlLaIAIaz2PsL/qykoj8hvG83GWMBdkYPtzsz7rIK0Bv8CUr/KhaGeDdE8CkQ2U
-	 QxVzH/6q8Fw1qwIDX3bsmq8QOyvK6VhAcjtQbVn81d+IUnXJcV4mKrgKKLAhWpKaWwAaP
-	 FKKMN4rnlfTCZrtmQTHUdUaCVL4NudN5Sw8o1TG54mhg7g5KZpMNa80NLu8HX4zZqvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375491;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spamd-Result:X-Spam-Score;
+	bh=hBa5UXVgaRa+x4bzHc+BnNsrxCpZ7mzwwBQFtEgDbyE=;
+	b=a7OsFLnUxEJCvpJqgFNmLDo5UdsMdSOwjp2/nw5aFUusPn64w1YGlazEjgZ+dvCQaqLu
+	 gYXBQcj1MEQpHfc8IeuH9ehYEA6fReq5C5Shr0v+l9bFLimmnbaiGOndovt8hud+OrimB
+	 mKqemNaF6tix/ga+jVaqAiNE7kiQCAXgB3UsAVa7WHYj4hBCMmdp9LGlwlLy0knlpQJLw
+	 iG6ygwFKsGJgz0QveI85zVeu4rjgYi0DMcudl1nBuLk63D7iyMwPmHn3k10vxSGyW74nq
+	 Ausp1xaD9y3oKQXcsnHXQg6oC+Ga6D7+uZTkCpxu0YulM6HRxyliBcTopexrIbrWL3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BN1dSiTk;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2ZpW+YCr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=H7+XNA4v;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UP9LDbD3;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401AB606A322;
-	Fri,  4 Dec 2026 09:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401AB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13828606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13828606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=33
-	5AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=; b=M32XW1lRvgXjU3TUhP
-	MmZCZGNg0DDWERkj+jPkRTmmiPIgzvDBjAqctyjVtnV0Pmn0ibLvgLZPjOiI7459
-	QUYjgm5QZJ4O1OHFP2GCFS8Zhng/OS0snzAhI0J/tdVN/gfB20gPnD09cgyFPWVc
-	zOjvRVi+N3YOoX1OQiiRKvh5A=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCX82tpgxJrGOEJMg--.34081S2;
-	Fri, 04 Dec 2026 17:10:01 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: stable@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/omap: dsi: check IS_ERR() on syscon_node_to_regmap() in dsi_probe()
-Date: Fri,  4 Dec 2026 17:09:58 +0800
-Message-ID: <20261204090959.1768328-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BN1dSiTk;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2ZpW+YCr;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=H7+XNA4v;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UP9LDbD3
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A268B3421C;
+	Fri,  4 Dec 2026 09:11:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796375489; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=hBa5UXVgaRa+x4bzHc+BnNsrxCpZ7mzwwBQFtEgDbyE=;
+	b=BN1dSiTkaJZaiKtdJQ8jfm7uZWppRiSP7MkY6HJp2GK5YMZtBHJ0vUuF16Ik/ySFDHLQ+O
+	wA1Y7qaGfPCm70UGzxW3ir3kxq92nm5FFjKMqA2Lurr06QjIN8F4tsGNfCa3SRqn6PAOgu
+	vE7pjAegH1htyqZVWfnKS4TdKGvjg80=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796375489;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=hBa5UXVgaRa+x4bzHc+BnNsrxCpZ7mzwwBQFtEgDbyE=;
+	b=2ZpW+YCr02OCedlBvp1SA6Ktpr/4KZjZakZ1drtRxqek+jYQbajGFgQDdbh+CHZKHMyYVG
+	ooSD0y8FdtORncAw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=H7+XNA4v;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=UP9LDbD3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796375487; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=hBa5UXVgaRa+x4bzHc+BnNsrxCpZ7mzwwBQFtEgDbyE=;
+	b=H7+XNA4vJGTbsdSRE2Rbg0T3YcoJ2BRBeP3Ncew7ek6wqZ3/rrulkIEslSVwKSFlZdKxGU
+	DBsxgoNvOxDv6xl/99/R3Nvn7CKB5bsN4+gT66kGpA3pSPGHpWWxZDInaLsn4ZxjO40/Js
+	MZI798yPeZKD6Z08egfq1mVchG96kLo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796375487;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=hBa5UXVgaRa+x4bzHc+BnNsrxCpZ7mzwwBQFtEgDbyE=;
+	b=UP9LDbD3bETP7L0PgEwq/Ka+c1RRiFSBbfoLDKA9LJfizL0CBabWly0bPHWvY+Cth9zCKG
+	I41Vrqy+DlN8xQDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9C75B1352B;
+	Fri,  4 Dec 2026 09:11:26 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id w9BdK72DEmtiAgAAD6G6ig
+	(envelope-from <tzimmermann@suse.de>); Fri, 04 Dec 2026 09:11:26 +0000
+Message-ID: <70e4a049-a7bb-40fb-ad57-4b63661495e7@suse.de>
+Date: Fri, 4 Dec 2026 10:11:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,49 +108,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
+ maintainership
+To: Jani Nikula <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Uma Shankar <uma.shankar@intel.com>, Dave Airlie <airlied@redhat.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
+ <tursulin@ursulin.net>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Matthew Brost
+ <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+References: <20261203204011.28738-1-jani.nikula@intel.com>
+Content-Language: en-US
+From: Thomas Zimmermann <tzimmermann@suse.de>
+Autocrypt: addr=tzimmermann@suse.de; keydata=
+ xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
+ XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
+ BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
+ hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
+ 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
+ AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
+ AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
+ AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
+ lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
+ U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
+ vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
+ 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
+ j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
+ T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
+ 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
+ GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
+ hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
+ EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
+ C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
+ yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
+ SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
+ Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
+ 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
+In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCX82tpgxJrGOEJMg--.34081S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urW8tr1xGw1kKry3CFyrtFb_yoW8GrWrpr
-	WqkayUur1qyr4fKrySqasIya40yw17GFWS9F9rJwn7uFn8Jw15Wr13Wa4YqFZ5trWkGF4a
-	yFsrAFWkXFyxZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jDa93UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QlaqmsSg2nS6AAA39
+X-Rspamd-Queue-Id: A268B3421C
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,ffwll.ch:email,suse.com:url,lists.freedesktop.org:email,pages.freedesktop.org:url,suse.de:dkim,suse.de:email,linux-foundation.org:email,intel.com:email,ursulin.net:email]
+X-Spam-Score: -13.50
 
-dsi_probe() stores the return value of syscon_node_to_regmap(np) into
-dsi->syscon without checking IS_ERR(). If syscon_node_to_regmap() fails
-(for example with -EPROBE_DEFER or -ENOMEM), probe succeeds with an
-ERR_PTR stored in dsi->syscon.
+Hi
 
-When the DSI pads are later enabled, dsi_omap4_mux_pads() and
-dsi_omap5_mux_pads() pass dsi->syscon directly to regmap_update_bits(),
-dereferencing the ERR_PTR and crashing the kernel.
+Am 03.12.26 um 21:40 schrieb Jani Nikula:
+> To break patterns, you have to break patterns.
+>
+> After 12+ years of drm/i915 maintainership, it's time to move on.
 
-Check IS_ERR(dsi->syscon) and return PTR_ERR(dsi->syscon) on failure.
+Thank you Jani for all the amazing work you've done here. Best of luck 
+in whatever you do next.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+>
+> Jani out, Uma in.
 
-Fixes: 9e1305d0d1fd ("drm: omapdrm: dsi: Handle pin muxing internally")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/gpu/drm/omapdrm/dss/dsi.c | 2 ++
- 1 file changed, 2 insertions(+)
+Hi Uma.
 
-diff --git a/drivers/gpu/drm/omapdrm/dss/dsi.c b/drivers/gpu/drm/omapdrm/dss/dsi.c
-index 838b34ea7..8ffe66620 100644
---- a/drivers/gpu/drm/omapdrm/dss/dsi.c
-+++ b/drivers/gpu/drm/omapdrm/dss/dsi.c
-@@ -4981,6 +4981,8 @@ static int dsi_probe(struct platform_device *pdev)
- 
- 		dsi->syscon = syscon_node_to_regmap(np);
- 		of_node_put(np);
-+		if (IS_ERR(dsi->syscon))
-+			return PTR_ERR(dsi->syscon);
- 	}
- 
- 	/* DSI VCs initialization */
+>
+> Fixes: 47f956477dc6 ("MAINTAINERS: Updates for drm/i915")
+> Cc: Linus Torvalds <torvalds@linux-foundation.org>
+> Cc: Uma Shankar <uma.shankar@intel.com>
+> Acked-by: Dave Airlie <airlied@redhat.com>
+> Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
+> Acked-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+> Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Acked-by: Tvrtko Ursulin <tursulin@ursulin.net>
+> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+Acked-by: Thomas Zimmermann <tzimmermann@suse.de>
+
+>
+> ---
+>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> ---
+>   MAINTAINERS | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index eb441f2a371a..941e64018d3b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -13381,8 +13381,8 @@ F:	drivers/mtd/devices/mtd_intel_dg.c
+>   F:	include/linux/intel_dg_nvm_aux.h
+>   
+>   INTEL DRM DISPLAY FOR XE AND I915 DRIVERS
+> -M:	Jani Nikula <jani.nikula@linux.intel.com>
+>   M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
+> +M:	Uma Shankar <uma.shankar@intel.com>
+>   L:	intel-gfx@lists.freedesktop.org
+>   L:	intel-xe@lists.freedesktop.org
+>   S:	Supported
+> @@ -13392,10 +13392,10 @@ F:	drivers/gpu/drm/xe/compat-i915-headers
+>   F:	include/drm/intel/
+>   
+>   INTEL DRM I915 DRIVER (Meteor Lake, DG2 and older excluding Poulsbo, Moorestown and derivative)
+> -M:	Jani Nikula <jani.nikula@linux.intel.com>
+>   M:	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+>   M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
+>   M:	Tvrtko Ursulin <tursulin@ursulin.net>
+> +M:	Uma Shankar <uma.shankar@intel.com>
+>   L:	intel-gfx@lists.freedesktop.org
+>   S:	Supported
+>   W:	https://drm.pages.freedesktop.org/intel-docs/
+
 -- 
-2.43.0
+--
+Thomas Zimmermann
+Graphics Driver Developer
+SUSE Software Solutions Germany GmbH
+Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
+GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
+
 
