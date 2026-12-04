@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389433;
-	b=XEeZIE6tT9e9Q7Mev4TN66sVlyi2fFW//OVnNxh61Ve8y1c9Sr3ETGWxjfUtDYVtUQpf
-	 qF/KE39KV7iTZ7Qxp8+rElFyf0/VK12HNGU8XWzbv5x4v2BlALVggsovg6JnhHSVEM4Gx
-	 1GQL53Xh/zLwSXljdJDTcUKnfaq2mpBTE3lEOXUZ0AUobwQLuH/PhKdOuRlJ8R+n6ecI7
-	 5Z4MjSVbkpog2FJTFOH4AQ+r27MZ5CpRK4SZ7uE9QVf95gzQ5ebloj4bIMVqus/J8YYM+
-	 LnXqQEGWTU9KMS2STnLx0jsmi7b1Om3Axl9P7QoRAJxC+t+I9OK3eQVSBEpmaUCL6Fg==
+	t=1796389453;
+	b=uhpmK2PPVaM0IIzjqCqVrHekI9ZcIWzPFr2n4LTuJYZtiJ8XOOYYBaHqtgZq0yyOrWCz
+	 FtaajZ6ey92XYuj/zskezitQfosfpxrynq54ZPAvr3SvKBu+Oq58mNOZ1DQL6TDT0rKtf
+	 dx/hrfnUbBzQWxo3j/QHVPDrsNyKi+Rzn+0khgiJ0U/Fd7smIjfKnpQaRrLWdWTI96Khe
+	 yQd13jwW3tnjaCLGw8JiaezfH6MueqDfXWsjOk2joyPB3iWwUGtp4MWWGDTAtJkHsu4Gr
+	 SmBBIoc0ZuszmqeHjcj5xtZWtrnqKEddRAu/XYcQu8JeZkAPBR/NJdpEQt6Y1h8Y1nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389433;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=CuMb9fAQY4TEnBxORNG0C/pPcXsP2EatYPLA/TeR2Pw=;
-	b=JcC8h+7lYlP349rvGDi5yKG4aIPX47XZfpPpCLIDzleaSkHqH3GLwwLj6r0dgoaBGn0d
-	 4tmW7SfVYtQlXt0Eo9vMRenr/Q1kSozkiXw5SpRl6Bb4F6EHQPiMU2X+4cg/23y4JbQg0
-	 315nLJFqk3abRsgTxN2j+W7aV6DS1nwLbdYTQhsRl/Xa90T/PWUoAfUzIoUFsCfiROFJe
-	 P3yyCoP0cdgUE6bCxKNlR/5e4hsbuScEXhSEJqbadwPINO3cn8jhIYIRrhwQZfDsPXhWB
-	 aTA82VeRjSl/mw0Wo6waPMLOqz0A+Vau19cCRUCxA6aTNm7sPjqZ71pIlE/d8KGqXQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389453;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6yiXoWZ84BA5z//Jxt+lSlpDGtM7jIjILO6JvEq+AAA=;
+	b=atYGGB1x8CjjTVSTt6OLQL+5fCsU6Zyfn5zIqvdCZ5Ep2kChuuQvwQZgOGi4EAUfhL8h
+	 mGtMEbsBcFniw/8x/hVC3UjovZgiNpJJhLBg/TUY8o6s49J2OZB4Cq/e4gYnmy1VOl9Id
+	 WR+ewgvtm4hH7ZBlp0Gj32JPyUx/sv7bnirJsRdZhHdDH0sYa7HT7Q0nYvMjrDJIVrVMi
+	 ltJIlq/KzZD4xLgIAq5csSjt6KNuZTH0L0DgyZZ9oE1oezuiqDOm6y4c/DX9Dh1JynynS
+	 mMFmFJeSOQQeq0GFELYv5Vx1dObUAddisjasd1tlVEO99B4lQo4a1Xj2C/t3WbaYMQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=QZ2GtWWM;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iDZ2h/zj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23766606A32C;
-	Fri,  4 Dec 2026 13:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23766606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B83606A322;
+	Fri,  4 Dec 2026 13:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=QZ2GtWWM
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc254e45;
-	Fri, 4 Dec 2026 21:03:45 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: shshaikh@marvell.com
-Cc: manishc@marvell.com,
-	gr-linux-nic-dev@marvell.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	himanshu.madhani@qlogic.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] qlcnic: Fix potential interrupt table leak on setup failure
-Date: Fri,  4 Dec 2026 21:03:44 +0800
-Message-ID: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZ2h/zj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FC91F00897;
+	Fri,  4 Dec 2026 13:04:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389453;
+	bh=6yiXoWZ84BA5z//Jxt+lSlpDGtM7jIjILO6JvEq+AAA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=iDZ2h/zjszKzMak3WfBBjHDEbqKE4GvWV8beX7ea0kmAUpjSUivQHR+rT+jthoQRp
+	 TWrrP5xRi/HcFBpsFpgKl/qkpnZDrSe0SrFUtgH0Kg+Vr4JB+bbLe+SthQHVhf2JN6
+	 Enxh4o0LlU+cH45roKl8pPhly3iLiw8rWTyt9Ia2iHJUQFhxFNV3x/LNtu602nyAp4
+	 AQALpefUIpzuO6pxge2zdLC0pY+bM+4e9ukiul7dGdCRErKA/c8tFFqr2cCq0MFHa4
+	 PIMgvy8X9vaS7ywy/Gpb0OF81pxodU1RLn6roJFHSYOzCLPFzs973WC/nKQKaGKLBD
+	 VugTAmJpJF0Nw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@HansenPartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
+In-Reply-To: <20261113155515.2510194-12-jiri@resnulli.us>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-12-jiri@resnulli.us>
+Date: Fri, 04 Dec 2026 18:33:58 +0530
+Message-ID: <yq5azeul19kx.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,50 +72,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24127503c03a1kunmf93ad3c04d620
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUweVk4aShgaSEweSUsZTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=QZ2GtWWMsul2QeIHwuGiuhmBq96KMkJaHAQCdPjoZUb1+QTZeH0YJEE7uRoggZBwhE/5QLhy4UggayqXsp8SOL5KqHD94NUL0Y3dIq0SYpaNb0VjeZfG8bpL38FdugH073boSAp2I4FLaxbUmhYJFnpEWOLdN87fz+cCdAXdYlA=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=CuMb9fAQY4TEnBxORNG0C/pPcXsP2EatYPLA/TeR2Pw=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain
 
-The 82xx interrupt setup leaves intr_tbl allocated when firmware
-configuration fails. A later open allocates another table and overwrites
-the saved pointer.
+Jiri Pirko <jiri@resnulli.us> writes:
 
-Release the new table and clear its pointer on configuration failure.
+> From: Jiri Pirko <jiri@nvidia.com>
 
-This issue was found by our static analysis tool under development.
+ [ ... 1027 lines skipped ... ] 
 
-Fixes: 012ec81223aa ("qlcnic: Multi Tx queue support for 82xx Series adapter.")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> +/**
+> + * ctlv_ext_fill - Delegate an extension-point output record.
+> + * @ctx: operation context
+> + * @request: validated request root
+> + * @record: output record selected by the generated helper
+> + *
+> + * Return: filling callback result, or 0 for an unfilled point.
+> + */
+> +int ctlv_ext_fill(struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
+> +		  struct ctlv_cursor *record)
+> +{
+> +	const struct ctlv_schema_tree *tree;
+> +	u32 index;
+> +
+> +	if (WARN_ON_ONCE(!record->tree))
+> +		return -EINVAL;
+> +	tree = record->tree;
+> +
+> +	for (index = 0; index < tree->ext_schemas_count; index++) {
+> +		const struct ctlv_ext_schema *ext_schema = &tree->ext_schemas[index];
+> +		const struct ctlv_cursor *filled_request = request;
+> +		const struct ctlv_ext_fill_schema *fill_schema;
+> +		const struct ctlv_ext_ops *ext_ops;
+> +		struct ctlv_cursor filled;
+> +		int ret;
+> +
+> +		if (ext_schema->node != record->node)
+> +			continue;
+> +		ext_ops = ctlv_ext_ops_find(ctx->ctlv, ext_schema);
+> +		if (!ext_ops || !ext_ops->fill)
+> +			continue;
+> +
+> +		if (request) {
+> +			fill_schema = ctlv_schema_fill(ctx->family, ext_schema->family_id,
+> +						       ext_schema->ext_id);
+> +			if (WARN_ON_ONCE(!fill_schema))
+> +				return -EINVAL;
+> +			filled = *request;
+> +			if (ctlv_message_input_rebind(&filled, &fill_schema->members, 0))
+> +				filled_request = &filled;
+> +			else
+> +				filled_request = NULL;
+> +		}
+> +
+> +		ret = ext_ops->fill(ctx->ctlv, ctx, filled_request, record);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(ctlv_ext_fill, "CTLV");
+> +
 
-diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-index ff4f7cd20c79..ddd0c51dca10 100644
---- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-+++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-@@ -897,10 +897,13 @@ int qlcnic_82xx_mq_intrpt(struct qlcnic_adapter *adapter, int op_type)
- 		}
- 
- 		err = qlcnic_82xx_config_intrpt(adapter, 1);
--		if (err)
-+		if (err) {
- 			dev_err(&adapter->pdev->dev,
- 				"Failed to configure Interrupt for %d vector\n",
- 				ahw->num_msix);
-+			vfree(ahw->intr_tbl);
-+			ahw->intr_tbl = NULL;
-+		}
- 		return err;
- 	}
- 
+Could we also add a helper here to select the child family's schema when
+decoding a request extension record?
 
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+I am using this for the SPDM changes, which extend the common
+evidence-get request with device-session-id fields.
+
+  evidence-get:
+    type: action
+    request:
+    .....
+      # Optional family-specific collection parameters.
+      parameters?: extension evidence-parameters
+    reply:
+      # Optional family-specific evidence result metadata.
+      details?: extension evidence-details
+
+and in ctlv-attestation-spdm.yaml
+
+  evidence-parameters:
+    # Connection or lock device session ID this collection belongs to.
+    device-session-id: uint
+    # Identity slot; captured host evidence requires the selected identity.
+    slot?: uint(..7)
+
+  # Fills the common evidence-details reply extension after bundle delivery.
+  evidence-details:
+    # Connection or lock device session ID of the delivered bundle.
+    device-session-id: uint
+
+When evidence-get selects the parameters record, its cursor still uses
+the common attestation schema. That schema does not define the SPDM
+fields inside the record.
+
+Reading those fields therefore triggers WARN_ON_ONCE() in
+ctlv_message_input_slot()
+
+-aneesh
