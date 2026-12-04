@@ -1,53 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419110;
-	b=bvR5UHDJYBRMB2TLD/sojBKlCjnHxRRdU46+PEvLzUDN/JP0Tqc6QuAiLKLxw2e2vKGv
-	 mf0WgBN+az7cIc7IhWsmrJwu03iaNObNfV4VykJIEA/Q5Ws95VhXU0JSitcMqkLtIJllZ
-	 nivWzh0xv18i8+B6evAVPkR50PViCitQb4YhcNN1NM3ZrEdZWMBu2ZgyLxvffFoTDtzKB
-	 75NJUBGVXQkyvxnn+1gV+3BsNZJejgS4OqhLkzsb3sC/0Z+Em9A4ojzFtbIDj8DuMJDTZ
-	 jcEHuMkTyHFlkaXbSEfJfHldIvSqo4nc1Y4XsBPoiB7CsFPFYnfqtD2BRefl5H8wuTw==
+	t=1796419123;
+	b=bR7rzYtIshV92NLlJG+1DOSUtotq0nH6nbBDnwElT5tI3dsu9riBKbUC6TjT07L/45fq
+	 XD7LVFQ+ii6zE870XO7YgRDk1tKtaKBF4/jfmK4Xv+FmIy+AI4UG/z1hxfuHkButgDa7o
+	 CqFzedW0PAZppxl7uHMEegXlS3MzKq8NDxL+gv8stdSMfIeeSZjJiSTr3zxYcqd+yzuop
+	 I4PnODwRTBGw0UjU8Xdd5orDboOZdeh7THO7nVUJB/0Gm4FiYZ3vWHVLaYZxESOwUqRKg
+	 oyzQ6+pxzc2webmR3ySLi4T7WXD8aZ30u5URqEmD9t349HLyYlr1sml4lTjVoZPdRrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419110;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=vdwBPX2kh1mPbYQ/HHTI0TEM5KozKd00cEqYZezSo+s=;
-	b=vjHOl6+EesyG6UY7hNdeA4JLX8stDqz4+uCXY4iaYJedQaAB5g7HhNmnxXjVN/7I6F6y
-	 icJqGqPuLDrVg6gcFI3r6YiK23lLc5XRuk+h6lN8pA9IpeKw4KmdUmvF5gtordGcw5Wxe
-	 JBxayKNocoqq8TeSd1Wx0lBnnMJ/onLdwDA7tz7W6sak45FNmPfw7UqjM8dZI9BqHlgik
-	 vinzZOkMd8mV2g6tPobbrz0tVE/wJ9UbfsxLcvUcEnjB0ecHUCwyiCD/Wahbo8SsK9Z0Q
-	 mL3UTXwV72triJSmir1xjF+qVPVANVCxh8Dlf8jLv+gEUeMJl1zGGFKYky23oKe50Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
+	b=uqkd8Np5M8B7tgFwLCuEV6n2xJPQcQXB8lNo+z106z2uKud5D+GUR4qIiy2B/8NXnaDw
+	 k/JYVn2z8z9qebfZc8j4rJ+0/e4XZzm9/XuXrwBJds743h6tkBprKUqNqpb1BqJ0gfzcv
+	 qVwTioAyk4cN0TMY0hxlUSApamcHaHyQMDoLYn2C9bZPxK6PHhksVNN661cjoIkbK84ht
+	 gMz2eJkxg7OWqVxm3Gp09iRjpjlAV67inOSxMurM+XynK8v0XqjcGI0rKRU3367686QfY
+	 9f7q53jaP423W9hfUa3b+Ru7cCdaLZNdIPb6izOeEGLkVZ7ynUWhL2Ep+ADb8KiDVnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=uLO6gUch;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TMhUlrqC;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162D1606A330;
-	Fri,  4 Dec 2026 21:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162D1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE1E606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE1E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=uLO6gUch
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E6B19A50E0;
-	Fri, 04 Dec 2026 22:18:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796419108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=vdwBPX2kh1mPbYQ/HHTI0TEM5KozKd00cEqYZezSo+s=;
-	b=uLO6gUchV2t+CkmIDtPW36k4zNtfVCUDTnklw9mUk1zHbRjLO5ZrPDMpCUTgJCKrz8UBtD
-	jqQnu08yKbfzykCXYrFjmtU9eIXZPqlAcKHaK+rB9AHndLXuXc+QV9/Y7ylMrtGn0lfjlI
-	fusAg4Qf0aWbn3Cdqalgltzj0vJuL0VisRWPlOeP1S/dtL3do++IaWoqy0CkpSjmAZQqUz
-	72FNb0CGdraYsABS0MEtj/NloularhevCOwQYUUxguv1iieHmQgLvFtQaTjno0d5P5kSA2
-	wkkKOPDr5bEaJqBBJYXjL8W7kvjKYvUcqeR01bE7242m6WVhhkk2pcfN1Yvryg==
-From: Nicolai Buchwitz <nb@tipi-net.de>
-Date: Fri, 04 Dec 2026 22:18:23 +0100
-Subject: [PATCH v2 3/3] arm64: dts: broadcom: bcm2712: Expose all 20 MIP1
- outputs
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TMhUlrqC
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso2085226eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:18:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796419121; x=1797023921; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
+        b=TMhUlrqCs9oRWtX+SGoBkfzC75KJqx0jnvs49ukYI7jWBOhDgXOz2pzQF8woJ4BB6O
+         lFCrtJ/M5+76xuotMqChT6jVThiCp4dXA/EUFVXk/el7MF5GiXuV5zPFD687blkL0vie
+         H8zafYmFKwzQq6QDRPZZ/HVLHwiRSxBCqHJUPHV6vnMnBJ+07vmdvXvGRuM3ZWgAjP94
+         UdNnCIQU63goLZrkHFme7o2jKxhB6j24daSLkIe1e/ekfDJy2jG9QP/86fSt/9uHJh32
+         97+o8MGJLXDHWzWfYLEp78sIpI3tTffdGzTYI8ztYTbezaXOwBxI+N15RX/pVar+1SNU
+         XGPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796419121; x=1797023921;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
+        b=xTPrLikbWd4p2UHmHl802FrH2OjFVHD+vwoa1nUhZVC0fZuzBXiJ3s9JDpMr+9yz9x
+         qKlej4wS8ULWsThEMWwBeo+8NzC6ev6yspu+tf4HC7eNXKkaiBivKuhrYP3Yfr5spTQd
+         FlWAwaGHU+ectQU/hzNQRtEyc7/a7dIyg319CGkd+2Gp19JP+idtsZs75PyrwnuRGQn5
+         nIIltzTl1Go2rN+5ttYXRGk3520FRsLor+DxWaWYCSd8mfnk/VxoV3SimKphzw++5qaA
+         aZiAaisjFFMvy1goH3iv0qRGTuuqsHSAvKyjlNnGsTOD3YfAXdp0sgKuCJH3ZAvXJgdQ
+         ocnA==
+X-Forwarded-Encrypted: i=1; AL+hErGHMcuxo65E81CDE+RpfHtp37M3oHkQf+aE5KPwrikCPZwFmwvcDNIrspIy84QlBJrMfaEPTDR6mMsYRHU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLN6UHWeeNtoghljGdC1ltqH0dlYikB+tFC5BIgSAAJZtXTe1n
+	8LVL7FvvdLeYR7YaqS/7aEggb9ZymBQVl8eVAx4BJOxvQZke+KLLMmJWfiQYmafVDjRtVQMkrUZ
+	2gY3XzPGyKA==
+X-Received: from dybgo28.prod.google.com ([2002:a05:7301:259c:b0:386:d2ec:161a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:42cd:b0:369:fa21:ba0b
+ with SMTP id 5a478bee46e88-387521f20e1mr2841407eec.33.1796419121172; Fri, 04
+ Dec 2026 13:18:41 -0800 (PST)
+Date: Fri,  4 Dec 2026 13:18:37 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,76 +75,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-nb-bcm2712-mip-msi-ranges-v2-3-d3f31e52429d@tipi-net.de>
-References: <20261204-nb-bcm2712-mip-msi-ranges-v2-0-d3f31e52429d@tipi-net.de>
-In-Reply-To: <20261204-nb-bcm2712-mip-msi-ranges-v2-0-d3f31e52429d@tipi-net.de>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Stanimir Varbanov <svarbanov@suse.de>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Jonathan Bell <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, 
- Nicolai Buchwitz <nb@tipi-net.de>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204211837.4039719-1-irogers@google.com>
+Subject: [PATCH net-next v2] net: pse-pd: pd692x0: Return FW_UPLOAD_ERR_RW_ERROR
+ on I2C send failure
+From: Ian Rogers <irogers@google.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>, Kory Maincent <kory.maincent@bootlin.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-MIP1 serves pcie1, the external PCIe x1 port on Pi 5 and CM5, but only
-8 of its outputs are described. A single multi-queue device can use
-most of them, and further devices get fewer vectors or none.
+pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
+but return the raw negative errno from i2c_master_send() on two error
+paths (sending "RST" and sending 'P'), unlike the other I2C error paths
+in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
 
-Raising each MIP output on a CM5 and checking which SPI goes pending
-shows 20 wired outputs. The others have no route. The mapping matches
-the Broadcom documentation for BCM2712. On C1 every rpi-eeprom release
-for Pi 5 sets the bit that enables it. On D0 it is always on.
+Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
+receives a valid enum fw_upload_err and reports "read-write-error"
+instead of logging an invalid error code and reporting "unknown-error".
 
-  MIP output    GIC SPI
-   0..1         196..197
-   2..3         200..201
-   4..5         206..207
-   6            240
-   7            246
-   8..15        255..262
-  16            275
-  17            282
-  18            263
-  19            283
+Found with Clang's -Wimplicit-int-enum-cast on an x86_64 allyesconfig
+build and confirmed by reading both functions; Gemini helped audit the
+warning and draft the patch. The issue was not triggered at runtime and
+the patch is compile-tested only (LLVM=1 W=1 -Werror) because PD692x0
+hardware is not available.
 
-Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/arm64/boot/dts/broadcom/bcm2712.dtsi | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-index edae2f3584a8..dcbd1e674042 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-@@ -690,8 +690,17 @@ mip1: msi-controller@1000131000 {
- 			reg = <0x10 0x00131000 0x00 0xc0>,
- 			      <0xff 0xfffff000 0x00 0x1000>;
- 			msi-controller;
--			msi-ranges = <&gicv2 GIC_SPI 247 IRQ_TYPE_EDGE_RISING 8>;
--			brcm,msi-offset = <8>;
-+			/* In MIP output order, the SPIs are not contiguous */
-+			msi-ranges = <&gicv2 GIC_SPI 196 IRQ_TYPE_EDGE_RISING 2>,
-+				     <&gicv2 GIC_SPI 200 IRQ_TYPE_EDGE_RISING 2>,
-+				     <&gicv2 GIC_SPI 206 IRQ_TYPE_EDGE_RISING 2>,
-+				     <&gicv2 GIC_SPI 240 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 246 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 255 IRQ_TYPE_EDGE_RISING 8>,
-+				     <&gicv2 GIC_SPI 275 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 282 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 263 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 283 IRQ_TYPE_EDGE_RISING 1>;
- 		};
+Notes:
+    v2:
+      - Target net-next and drop the Fixes tag (Kory Maincent).
+      - Restrict the patch to the two return statements in pd692x0_fw_reset()
+        and pd692x0_fw_write(), dropping the unrelated enum conversions and
+        pd692x0_fw_recv_resp() change (Kory Maincent).
+      - Simplify the commit message.
+    
+    v1: https://lore.kernel.org/r/20261119171014.1534691-1-irogers@google.com
+
+ drivers/net/pse-pd/pd692x0.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
+index 667e0b818811..665c1aaea981 100644
+--- a/drivers/net/pse-pd/pd692x0.c
++++ b/drivers/net/pse-pd/pd692x0.c
+@@ -1524,7 +1524,7 @@ static enum fw_upload_err pd692x0_fw_reset(const struct i2c_client *client)
+ 		dev_err(&client->dev,
+ 			"Failed to reset the controller (%pe)\n",
+ 			ERR_PTR(ret));
+-		return ret;
++		return FW_UPLOAD_ERR_RW_ERROR;
+ 	}
  
- 		isp: isp@1000880000 {
-
+ 	timeout = msecs_to_jiffies(10000) + jiffies;
+@@ -1660,7 +1660,7 @@ static enum fw_upload_err pd692x0_fw_write(struct fw_upload *fwl,
+ 		dev_err(&client->dev,
+ 			"Failed to boot programming mode (%pe)\n",
+ 			ERR_PTR(ret));
+-		return ret;
++		return FW_UPLOAD_ERR_RW_ERROR;
+ 	}
+ 
+ 	ret = pd692x0_fw_recv_resp(client, 100, "TOP\r\n", sizeof("TOP\r\n") - 1);
 -- 
-2.53.0
+2.56.1.915.g69d5ec7298-goog
 
