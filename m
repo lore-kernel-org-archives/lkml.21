@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396174;
-	b=dlu8aXBR+kxTuDnfkpjq5EQN3QGcmaBD6R16XWJh3JsWnSse5Tyb/lwOADHKPMpz8//h
-	 9ZvFVCei6XgagB1KZIf/U9fGfJFcDGIDP5mBZqxk5cnzWBwsxgc+16iQ1JJm6h+LQ4ICc
-	 78q1ILuncNROzTy41TD9SDvo/mrSQH8spTodXmngxgZtlrQBPWwLd5CnhGVVJ60sm4dm1
-	 GccqKwG5fTc8vqAqaZofQJKtog1sswwkcZXXlTGqKvqRITm0kwDyGiuMLi0Iz5IcuM1Az
-	 YSn6DuFnZS02Y0D+qKxlDrtH9g8FxtufyS12rksozKoWGsM2L64tO7pMbzdMGYgopwg==
+	t=1796396229;
+	b=n4uQNYOMQKHHmMgmyKHW82ux822ReP5/L0OCdH4ipcnbOcDtO3gGw4wOpLDepsB7VFXp
+	 YgKqk9rXUPqea2BDrWHOPWkFu6I8fZS7zJbY9Q2Ejb2JwlyMUIue/AU5hhLIwXH3lENQ1
+	 Mxma606szrJ1rc9DuAOQOz3d3/prkdzLJ9U+nYNa3I0cavD2wjVuIc8iTvdexKoUjpVmH
+	 RVjURgy2Se6cxyWXJqI+NiIyDGeOYSfEuJfpGuT2z6Gd0OutZxXXRMmZOeR4vMdaLKI02
+	 PC1WUlOck3zrLPrvi3dcNyrl5ZJJeVCG/M+YicUKgEadqbiS2BS7TRLI9kbdyNPp1Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RCFTvxnDKdsN7IqSsgzL02AVCE2ZQ8Ab/17APIxCINY=;
-	b=ozppK02yLlQVv8TNX8tCVUfU4bNSvPobGzt5L4TwDG3r5Qc3JDQ+MNz1+KjnhAlIeAUf
-	 3sMekh2Anx6GdEsIf+JcaV28uIwo9R+JREnW+K+zTjKNDmBpxnVEjiHleEyF00Ht0vgu0
-	 So0QPdhfAIEQyuKvNefnAzmycsaqc77IHKaJXa8pKsjpT3e9Ni7GNCgiOhJP1JEZHDz39
-	 1MVxTaMCp/AvEr1CoMqxZE+GnBTt8yzgrh13BgMBUQGuzIYLxfwcssnbJPFc41TTKXkba
-	 g7ik0DkS15FlGx8VUQ5Y+uATRq1CR7SIZrjdKgayGdmVbh8oOpekBA+gmkLFOfegBAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396229;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
+	b=LWu4v7VcF8RAZiCew4GTcZUDR0CcvAobljG2UN18UIR1IXehZxXJJH11N56hIVB94+Dl
+	 33hJZYmOxIUsQTyPLOOVe8XZLhYIaS739nuadCJV0ZsTsJVcwR0+XFIsr63fNgpMWgAa+
+	 RhivVJovQp5wb+VNzkvHLqhf2xfLzMoa481kllS2Ceh/WxR9M7+U/q9VyqqxTZv0/6vzo
+	 aDwliFMSNvBCBmwEbCSN8hck6aVWXjQo1PCexM9dMBGwcOFTUGFyEX327pBAzgl7AqiG4
+	 jUy3hW+hUUXhSoYdtnYlTYM2IrZDLiTVg3por6LpO4iff95v5dTDmEaJCiocgm4E1oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="G/BnayBp";
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
+	arc=none smtp.remote-ip=91.218.175.71
+Received: from mta0.migadu.com (out-71.mta0.migadu.com [91.218.175.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A58606A6AA
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A58606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58433606A692
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58433606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=G/BnayBp
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so9066305e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:56:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796396171; x=1797000971; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RCFTvxnDKdsN7IqSsgzL02AVCE2ZQ8Ab/17APIxCINY=;
-        b=G/BnayBpYKsP7vIFiDwex9lcVP6dt8PEslQn+M0Ii/EnSZ+8gsACVciIv0cLkTTGzn
-         5tAtGvUYrGoOKh2sP3XyaGXnwpcNeyERjI3G5el8Oy8KzFtqu6jzOtnEHjqJ/fXvoofk
-         Ve+EqL+JLgGUPxQTvtj0/pW7XgHBjvdRV87T9oCjuZ/37Qv5Nd0ousl+LzJ0ixzALfRF
-         CXvG6ZUTDvrwQxn8mpqUKS6eD1WF/JCWqFqRsEus1ejcx9KuANxhuGarbWQh6CCfGxy+
-         U/K9q/zLpTmQWag6AQKJpdYfRHqNxwFrvqQNQArT7VprXXTGLT1oW7jN80myzVU3bJCM
-         Xu7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796396171; x=1797000971;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RCFTvxnDKdsN7IqSsgzL02AVCE2ZQ8Ab/17APIxCINY=;
-        b=R2OiaStAybUabr5RJJYoFJ7UaFhOsribQDyrhtZ4oLjUnkhsHLPtfzWhk1EAhRNEZ3
-         sRN2xTi4Bdw7p7zd5cqjSNnxIp6YkcetwlgXSknggDfC7xedPjMUqB8OC6OPmjmT3+lp
-         w0y332qdK0wkmcabeNcgxakXDtwHdEH+v1nLj7Oqr7oHztIU7wd3W7P5GOi47M03wY15
-         8RJ4Hl9XaC9UjVtfCA0N2VO7xgDlYRl2VRWArZiOpx0YyVMAzwk83aMwqLhE3gc/Uqj0
-         jZB+5hxgKv6F9Zxuec1XRFzdEf2NngzpQA54VHWGD5d90xejDElXMGw0zXPYTh1jagDD
-         Fvsg==
-X-Forwarded-Encrypted: i=1; AL+hErEKlYThjMHq+rgbJ9Fazi1WPh3FYgmPjxV6mbZ9UrdeD3paRZP3WMWgbMBCo8pZ72CO5NdU/j3ydcPq648=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OMvNkDDgj3xbtK1bmq0Il2Fu09b5tHpkUPMP0wkfvKc0kf/Y6
-	q4lZn6F0fWBNiwwZoYFxbXCkJXb0SGSkxL1LrvaZROswA09BzDuTtHaO/LKxNIKlDUxc+eae5yg
-	RqLPSoeo=
-X-Gm-Gg: AZFdTZdV6ddvrTJxit7misC+k4zuLgxIIVQz6JI/DalCWujk5qlZZZYlbSEaUyM7qFu
-	4i1TZEA8KH1xMVkZuzGRyRcTN5L8BHC/zmFp0m+KlcHdYNrMXBq2iD7pxTkOW/JIn9ZzRFmj/op
-	GcULXOSDtNnBVmGRWd565VNTsTVUuYaWkA8NjdzQUd4T53sdizGGgCJ4nJ9zgaqGUmCcTWLSsIQ
-	KGDDq6fjitxXauStQ3M9z3HhH7tAt5J65cl7Z3ZDNk/9IxTipPo8ZGoig3bDsPIDNMbqH1KzpM2
-	BxSxo14k3mePHiaOcHVdfYeaAzyIMBKPW8u/v+tO9XD52yTHBo/1rsSonQqvNMAezg8WIdMhFx1
-	J/XxAmCzG7oTTCHMwfvG4a6QoA/kzd1QDRi+sj0dcF2tYTXBbioSf3LnO1QMVxPrkRjYi5LuKIf
-	ZqfTqEvLyQGtezuf7uvJwi+sD9dd2bl78dKTrq6V2H/HorAXvQFR8+C7TiDXb022e73eDJNy4JT
-	HlquR+W2v0QDUowxNo7mGYY62aZXTHJyxi2qOALlOS5zcx+jZFm5AQCkbM1ICx2PJsZZhhX2NcA
-	XjEXJsNpiFn4SHpAlFKZ+vwEoyr0C1f9a+pJ+gzLtDPGH01fP8kXoRlwV90BcozwO59kuip+dl5
-	jMArX/cTa1pkJqaLy0njnOVYuQ/ykfPcPo7j3
-X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr46150975e9.27.1796396171586;
-        Fri, 04 Dec 2026 06:56:11 -0800 (PST)
-Received: from localhost (p200300f65f125a0859527fc260e5ded0.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:5952:7fc2:60e5:ded0])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbeeef5176sm26952705e9.0.2026.12.04.06.56.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:56:10 -0800 (PST)
-Date: Fri, 4 Dec 2026 15:56:08 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-Message-ID: <axLT1tUkIwtwx4W7@monoceros>
-References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796396224; v=1; x=1797001024;
+ b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
+ BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
+ MznQDLtvD4Ph8c+Fl80Yq9pA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
+	Fri, 04 Dec 2026 14:57:04 +0000
+X-Mizu-Trace-ID: fb8099c699a7548d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
+Date: Fri, 4 Dec 2026 20:26:48 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,64 +58,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ix4uzfxd66drmf5n"
-Content-Disposition: inline
-In-Reply-To: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+To: Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
+ <axLJYvPr8XmszLZg@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
---ix4uzfxd66drmf5n
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-MIME-Version: 1.0
 
-On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
-> A typical kernel build consists of a frustratingly large amount of time
-> spent stuck in single-threaded bottlenecks.
->=20
-> It turns out that there's a lot we can do about this and doing so
-> significantly impacts kernel build times.
->=20
-> This series makes allmodconfig builds up to 36% faster, incremental builds
-> up to ~70% faster, and noop builds up to ~90% faster.
+On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+>> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
+>> and the ACPI battery and adapter drivers, since macsmc-power
+>> now provides them. This avoids duplicate devices.
+> 
+> ...
+> 
+>> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+>> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+>> +		return -ENODEV;
+> 
+> 
+> This is a hack. And it's even indented wrongly.
 
-On top of next-20261130 a build test with ARCH=3Dm68k of mine experienced:
+Do you have a better idea to avoid using duplicate devices?
+> 
+> ...
+> 
+>> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
+>>  					acpi_battery_add(sbs, id);
+>>  		}
+>>  	}
+>> -
+>>  	if (!sbs->manager_present)
+>>  		acpi_battery_add(sbs, 0);
+> 
+> What the heck is this?
+> 
+> ...
+> 
+> Please, read what you is about to send,
+> 
 
-	cp vmlinux vmlinux.tmp
-	m68k-linux-gnu-strip vmlinux.tmp
-	gzip -9c vmlinux.tmp >vmlinux.gz
-	cp vmlinux vmlinux.tmp
-	gzip: vmlinux.tmp: file size changed while zipping
-	rm vmlinux.tmp
-	m68k-linux-gnu-strip vmlinux.tmp
-	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
-	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
-	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Err=
-or 1
-
-It built fine on retrying (which I guess isn't a big surprise).
-
-I didn't try to bisect, but it seems to fit the other errors reported
-here, so I just throw in my error, too.
-
-Best regards
-Uwe
-
---ix4uzfxd66drmf5n
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsS1IQACgkQj4D7WH0S
-/k4pVQf9GaknatzHtEUZLl4OcA0dZad5ZhSE0DcQGKQjU1atSYzwbnkhKNNTWYnV
-QDDyHPl5FOSQO1BFWWkoscGCVJ87EvIoNisfqOXlXaZpAtl1gVNFIupPnq9NqH+I
-WCosWrGBwRvZ6PN2pNppvrC1B94T8IibjcPZ0/bkFJUIybx9C/1/1Q6P16yYjxZp
-yUGzTCQjauKkwdxPVfuwj/gRsTPrOF+rDS4PeVgiCDTwEaX/JVH7Zk9zA1NEVunm
-DPC+J+kT8nmTSTHuizukjq4sLi+/I6MS7fYTdvJb8rQVGkjw3NZiEg5Yp8RZ1NBK
-0Gs+BJa4HyMF4sdfz95cMgv314gLqw==
-=BbP1
------END PGP SIGNATURE-----
-
---ix4uzfxd66drmf5n--
