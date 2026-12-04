@@ -1,45 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416489;
-	b=TN1MSSZURUZ18/j+9bsUapak2UenYqLdRmurfxABUz5Ai9q9BjUwOA65dOtr54Vjyf+H
-	 IpXPlVX+KXdJ9AJqBnJVTVhSVAPYBa4mJzemGbYCDPlrZx5Ut3PDeEjklEBs/H7dlCCxO
-	 nsL/m02OVvbs2aJnwjrtfcsbPAGDaZ8GVtp+QqQ+E1q8WD3bbDkJQx67WLFrF+wQYeG9t
-	 yAEUJaRLRrd8z3QZx4dvPRv/Jx0p0K2w3E04+0VTSJ4YdMDJc5ZIReNIQiKMgBfWFK53h
-	 3KvryBypsGm3blvp0ui2tdXHNBaXlURhrPvSe9RNc3/Ebyk9bdEYRGU86jImcD0VGnw==
+	t=1796416500;
+	b=qH8hqR2vi+t1T9qRqe9BlUnsfGUHQqM95V4LV/u/+R7wagWAUQP8k7AtRx6VHG13GAD2
+	 IWdoZBDZId0UdP7tmOzuZbIYkF+pAESzXWvo0xDBL+j7HQHCw+3NGv6Fd+vFWK9yHuaza
+	 qoLsyJW5Xppy/whJuolevZfPX/LaCf0w4/FfeZEdQRGQLd01pBymvxOulFAn1NNXB5kFC
+	 hinHbpbXuSw+0eWynzt/Zof+qPV7gw3pNh1vLdPhyXLGkZrxLbWD1IHKVLjd6xNO+Io0D
+	 I0FTfi3reuoOhTqC1NbbLWWinVariwdAaSjflGKYzBIERk0JICqduJ+qfVNZ53Nw96Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416489;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=WMJn1RLL8V1/kZEcKQDEQ+Xzx/9rMEnx5fwAFhS2fp8=;
-	b=AWLum2C+mMHZ+hLqqiLEomFd/UMlq5iT14c2SqBZwNu/S4Skeg8lvdmzeXKsq5Xs5TEJ
-	 SQszAdcIPsDZ/lVqv8zXrmdtjnk9Y3qGEDpiAEPtuvjWynE0Kz8VibKagIb+Ky/u0NrE/
-	 C8suEFMbQukV8534S670YU3d+y7c/gMXMf8LW/GFDuHekn2W2w01lOuK6SroB86k69K/j
-	 tifzdl3G3wCm6YeqLh2cQx4+k9E+C30n61LRM3PF1SmPlQqSdau9wqXG99R1Fs2aQuNVl
-	 VO4K0h1Pn/R91BvNC1+OQ4pWi4UadFr/exLuu5t9tAMHciOgH7T1hHZUvgxiy0nJ/aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416500;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RFtb0cE0Vnt3qHjGibXjbbAPeZ2KRyR4qfh7PCPfFhY=;
+	b=NrWaZXmPKq3MbS8WWtaARI93b5/yokhSdhcIT4JdyMFcjFbpo5G/DxUCNrqwKC/6mK0l
+	 BLcEpJtOaeEJ3J1OJVVqoHyg9VYAtoq+Y8zMhJnRr+t98EMSmg98LIw7TpwjhnMbQ8EtF
+	 pMU8HU6g3WCjGZWsuiji+W94+K8D3hNsa0FXjdZKZyGEpnCKceWow5qCDAxenjJVSv0le
+	 HcKGwZZ4YzN9cyij5QKWnVzrsIPc3KKr8T36GNilORJIbkm1Lvbdb/i+KhSgpj+vKeGFD
+	 TMhwOv8aww/+LGJpvd8fNQaCApNUQQQ5WMPjey3C14hyS+80/nFnok9kCxn5fDtMaXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRn5AJh0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQWFrbW4;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF24606A322;
-	Fri,  4 Dec 2026 20:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C049606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:34:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C049606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRn5AJh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961D71F00936;
-	Fri,  4 Dec 2026 20:34:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416489;
-	bh=WMJn1RLL8V1/kZEcKQDEQ+Xzx/9rMEnx5fwAFhS2fp8=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=MRn5AJh0wy85bA2YuhtW9FDxyZAymQbUGus/p2V2s46FZCgyozgUzEts4M1vU9Xbs
-	 hV1GbJ/++zLSemB7LGxq+DepHRp+0QwuX1zYiKuJlQ+l2sMCQ5B3m14LpDERL7piW8
-	 XZFInGHYsZ7gHzYz4rYUygaQJmOWdfWLbbOiIhEpzPDJnIAwU1rMHthZ46taSe0hTM
-	 +UsuEi9qOYqxtYEfop2uAmq0lPQRz8RUVD2kDaSOgwVuXu6FBqeSwmREFu5hPl4leZ
-	 qBDaXCB8Z2iUDospmwIeVqD78kLhDeY20qYL6w9dgX9dRkI7k7Cn92iaLFXr/pbJhv
-	 OXJfdr9RA+0cQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQWFrbW4
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1027634a91.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:34:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796416499; x=1797021299; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RFtb0cE0Vnt3qHjGibXjbbAPeZ2KRyR4qfh7PCPfFhY=;
+        b=SQWFrbW4tM3YfJEaFu7j3aMsUHUAO5vevqGyZpeSysV8b25BML930kgvk31DmSeNIA
+         pr8QJW9IHdZnOEt8QmDAG6gHzIygu5PgQpA58SOG0CetXUPC4d6O1UMHJbyM25Th7g7V
+         Nw6h0WvNYsR2uMQtmDX1m0TcnNVVKhi4OYl+7onDZxNskpZrsDfOT/NOorEppkJb8x5Z
+         /WBiC8oWds65UM0CYGb8ERPN+3Xfapjd03EqEqjPvTB/5qtorf0miNvZfK7rHIMhX55K
+         myh0jIweUheIC2o40va7vXyYt+qWmCKYT0Xee1hnNcAEsC3z9A8AIshpGUftkYy+a6Ij
+         h/5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416499; x=1797021299;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RFtb0cE0Vnt3qHjGibXjbbAPeZ2KRyR4qfh7PCPfFhY=;
+        b=Iyb+WqdkYiVSbXyMM7f6Fd7CTj760vvGjOW/0WNHO+OCmHlSdZZs+cx5btb7j4Rn8O
+         1auh1LVDL40fgAP1wxJzJ1VbVJhOFTCE00ItbgaQnrokMy4YtCrNCsUUuNPzB/9xUKBv
+         1ZkNyNR/hMelFmI/9HBpdvNlLu2DLSKKFSIY2P79UAYGypsdMDHgg25fxVeRhDGChlGq
+         3Ujju00XI3H0QbtuFcvA/hn9u1ZmIDO86yZR4xDmHFvp0OiyZrzWFdpmms6Dc+7QDjau
+         HUlSy0M0oqjARnG85VWk8c5tyA+eM9PgfPOOGACutI+y0NR53Kscue+nFyz6889L8SkA
+         U1+w==
+X-Forwarded-Encrypted: i=1; AL+hErEXF57ZsQidZJhW7yQnFBhAiLZ4jdM/k0ALQWwGcxeygLkI8nP8OQJ6Z/M0hU56NePhaIapfWT2UV0Mpec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEPcHAmQ0caYKPn0ByA1pe6E97swgTBJgXWT9s4X/H3MHC59Ac
+	6eGkCtZWuiMfrWf1bbqv3Vo9Dx9uJ5t1tbYg4sbjxig9shhZrmKoncGB
+X-Gm-Gg: AZFdTZcPDUZ3Gc39pdxSprgMjKzS9d5f1VPFLuMYn6odQOQzQwaXrTqsAPq96F1kzT5
+	ZgWfo3WZluS9N5+edonGnZkcEdlX+IfSDuwokKaTy22ZxlteOdTQ1kMsH3gwr++FHB6rIvlQDuF
+	bYjmTBpY2jBm4uFgE3kGcU0jQQZDPKxI2ZUIkk3g6H0MDU9tkeuDJjh7FkkargKXhr0mVy5hoUQ
+	nVGRlu+6oak/nZ7VLgup8dxkWyuKZ6mCOF1JwQVjmK+Rh6o6qDRWNbi+8f31+AkgYKkYg/mUByd
+	KAXyXyGzeOtYrslPctciOwc/noGHpLlVV4llfvjAHfENw9PGgzTktkuii4vM+h9uM52tUJf7c1K
+	rwIz9JvPQXKcBZXCqRaHd01M7CP5mF3m2ca5LT7mjofeusvJM20w8TyeACGb6sL/HssmA9JT17g
+	MBZX691RmTRyznhmGInaUefZikU97kX4FyTLTEm/1zex9f3zHayX1i5o1qEVNPxQboyOgdbe8Vt
+	OmelT6c1F8MrXjNlZ2JaFM525QN9o4k6Iv4ISOYGFQ4k8FANXSl68o9hWQLcs5y04yMgSYuyspe
+	l7g6ENz5+ynYM3whIhThNvOWBXA2JQ+mIMLN
+X-Received: by 2002:a17:90b:5292:b0:3b4:c0a:9b01 with SMTP id 98e67ed59e1d1-3b5e0622d37mr2306964a91.35.1796416499156;
+        Fri, 04 Dec 2026 12:34:59 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:87b:3644:198f:9c15])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de04dbbasm5323987a91.6.2026.12.04.12.34.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:34:58 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: mike.leach@arm.com,
+	james.clark@linaro.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	leo.yan@arm.com,
+	jinlong.mao@oss.qualcomm.com,
+	tao.zhang@oss.qualcomm.com,
+	jie.gan@oss.qualcomm.com,
+	jingyi.wang@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom,coresight-tpdm: Allow arm,primecell-periphid
+Date: Sat,  5 Dec 2026 05:34:54 +0900
+Message-ID: <20261204203455.16-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <d6e12a58-ddc4-40db-9037-6993bec6bd5a@arm.com>
+References: <20261203145953.1889-1-26rote@gmail.com> <20261203145953.1889-2-26rote@gmail.com> <d6e12a58-ddc4-40db-9037-6993bec6bd5a@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,199 +113,23 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 21:34:39 +0100
-Message-Id: <DNC8HTLDBCMJ.10K09HGVNY1IZ@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 20/34] gpu: nova-core: vgpu: add VRAM slot pool
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <626c495fc37f20e1543cc04ce5daad049e5b7484.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <626c495fc37f20e1543cc04ce5daad049e5b7484.1796191007.git.alkumar@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> +const VRAM_SLOT_MIN_ALIGN: u64 =3D u64::SZ_4K;
-> +// `VRAM_SLOT_MIN_ALIGN` is used for alignment.
-> +static_assert!(VRAM_SLOT_MIN_ALIGN.is_power_of_two());
-> +
-> +/// Describes the VRAM layout used by vGPU instances.
-> +#[derive(Clone, Copy, PartialEq)]
+On Thu, Dec 03, 2026 at 05:12:50PM +0000, Suzuki K Poulose wrote:
+> Do we need such DT bindings changes ? This is indeed a documented
+> property for AMBA (arm,primecell) and is used by the AMBA bus driver
+> alone. What is the recommendation ?
 
-Please avoid Clone and Copy for this, if we need to make it accessible
-VgpuVramSlotPool can provide it via borrow.
+Hi Suzuki,
 
-> +pub(super) struct VgpuVramLayout {
-> +    // Firmware ID of the vGPU type this layout was built for.
-> +    type_id: u32,
-> +    // Maximum number of slots with this layout.
-> +    max_slots: u32,
-> +    // Size of the framebuffer for a vGPU instance.
-> +    fb_size: u64,
-> +    // Size of heap for a vGPU instance.
-> +    heap_size: u64,
-> +    // Alignment of the framebuffer for vGPU instances.
-> +    fb_align: u64,
-> +}
-> +
-> +#[expect(dead_code)]
-> +impl VgpuVramLayout {
-> +    pub(super) fn new(
-> +        type_id: u32,
-> +        max_slots: u32,
-> +        fb_size: u64,
-> +        heap_size: u64,
-> +        fb_align: u64,
-> +    ) -> Result<Self> {
-> +        if max_slots =3D=3D 0 || fb_size =3D=3D 0 || heap_size =3D=3D 0 =
-{
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let fb_align =3D core::cmp::max(fb_align, VRAM_SLOT_MIN_ALIGN);
-> +
-> +        if !fb_align.is_power_of_two()
-> +            || !fb_size.is_multiple_of(fb_align)
-> +            || !heap_size.is_multiple_of(VRAM_SLOT_MIN_ALIGN)
-> +        {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        Ok(Self {
-> +            type_id,
-> +            max_slots,
-> +            fb_size,
-> +            heap_size,
-> +            fb_align,
-> +        })
-> +    }
-> +
-> +    pub(super) fn max_slots(&self) -> u32 {
-> +        self.max_slots
-> +    }
-> +}
-> +
-> +/// A description of a VRAM slot.
-> +///
-> +/// All device accesses and mappings of its regions must end before drop=
-ping the slot.
-> +#[must_use]
-> +#[expect(dead_code)]
-> +pub(super) struct VgpuVramSlot<'pool> {
-> +    /// Framebuffer VRAM region.
-> +    pub(super) fbmem: VramRegion<'pool>,
-> +    /// Management heap VRAM region.
-> +    pub(super) mgmt_heap: VramRegion<'pool>,
-> +    /// Index of this slot.
-> +    pub(super) index: u32,
-> +}
-> +
-> +/// A pool of VRAM slots, split according to a [`VgpuVramLayout`].
-> +#[pin_data]
-> +pub(super) struct VgpuVramSlotPool {
-> +    #[pin]
-> +    backing: VramBlock,
-> +    layout: VgpuVramLayout,
-> +    fb_region_size: u64,
-> +}
-> +
-> +#[expect(dead_code)]
-> +impl VgpuVramSlotPool {
-> +    /// Reserve the VRAM for all possible slots of `layout`, and returns=
- a [`VgpuVramSlotPool`] that
-> +    /// can provide these slots.
-> +    pub(super) fn new(mm: &GpuMm<'_>, layout: VgpuVramLayout) -> Result<=
-impl PinInit<Self, Error>> {
+Not anymore. v2 marks the node status = "fail" instead, as shikra.dtsi
+does for its DCC TPDM, so this patch is dropped:
+https://lore.kernel.org/all/20261204202341.1456-1-26rote@gmail.com/
 
-Please make this return impl PinInit<Self, Error> without the additional Re=
-sult.
+Thanks,
+Joonhoe Kim
 
-> +        let max_slots =3D u64::from(layout.max_slots);
-> +        // Keep guest VRAM slots contiguous so each starts at `fb_align`=
-;
-> +        // interleaving page-aligned heaps could misalign later slots.
-> +        let fb_region_size =3D layout.fb_size.checked_mul(max_slots).ok_=
-or(EINVAL)?;
-> +        let heap_region_size =3D layout.heap_size.checked_mul(max_slots)=
-.ok_or(EINVAL)?;
-> +        let pool_size =3D fb_region_size.checked_add(heap_region_size).o=
-k_or(EINVAL)?;
-> +
-> +        let backing =3D mm.alloc_vram_range(0..pool_size, cv!(VRAM_SLOT_=
-MIN_ALIGN))?;
-> +        Ok(try_pin_init!(Self {
-> +            backing <- backing,
-> +            layout,
-> +            fb_region_size,
-> +            _: {
-> +                if !backing.range().start.is_multiple_of(layout.fb_align=
-) {
-> +                    Err::<(), Error>(EINVAL)?;
-> +                }
-> +            },
-> +        }))
-> +    }
-> +
-> +    pub(super) fn max_slots(&self) -> u32 {
-> +        self.layout.max_slots()
-> +    }
-> +
-> +    /// Returns `true` if `layout` is identical to the layout used by th=
-is pool.
-> +    pub(super) fn matches_layout(&self, layout: VgpuVramLayout) -> bool =
-{
-> +        self.layout =3D=3D layout
-> +    }
-> +
-> +    /// Returns the VRAM slot corresponding to `index`, or `EINVAL` if `=
-index` is not a valid slot
-> +    /// index for the pool's layout.
-> +    pub(super) fn slot(&self, index: u32) -> Result<VgpuVramSlot<'_>> {
-> +        if index >=3D self.layout.max_slots {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let fb_size =3D self.layout.fb_size;
-> +        let fb_offset =3D fb_size.checked_mul(index.into()).ok_or(EINVAL=
-)?;
-> +        let fb_end =3D fb_offset.checked_add(fb_size).ok_or(EINVAL)?;
-> +
-> +        let heap_size =3D self.layout.heap_size;
-> +        let heap_slot_offset =3D heap_size.checked_mul(index.into()).ok_=
-or(EINVAL)?;
-> +        let heap_offset =3D self
-> +            .fb_region_size
-> +            .checked_add(heap_slot_offset)
-> +            .ok_or(EINVAL)?;
-> +        let heap_end =3D heap_offset.checked_add(heap_size).ok_or(EINVAL=
-)?;
-> +
-> +        let fbmem =3D self.backing.region(fb_offset..fb_end)?;
-> +        let mgmt_heap =3D self.backing.region(heap_offset..heap_end)?;
-> +
-> +        Ok(VgpuVramSlot {
-> +            fbmem,
-> +            mgmt_heap,
-> +            index,
-> +        })
-> +    }
-> +}
-
+(Resent with the original Cc list; my first copy went to Suzuki only by
+mistake. Sorry for the duplicate.)
