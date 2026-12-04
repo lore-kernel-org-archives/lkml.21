@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381793;
-	b=LvrRT8ytpgcLibpWkNAnBnLNeS4Zh5UdZN7DxGZIJ6UQr10XmywQQzKqubjnH9fVk300
-	 TA7nAHTCot4huuyBQsSIq2LWbrJnUJaQLyWyP24Ht7vCHPoxvbqDayIYyBtGgzHn9uz61
-	 H4iijMEE+JnhcqNVv/B53PTfHf/qXYZJJyExDcImGFzFwOSMsV0efnL2eKeHD9O5fp6FE
-	 auJJILKi6+mGdISO85/K49aXaULupoosdu+VFcUwDhsL0EfBbwrkqD5OzO+U69PfFzdmn
-	 vn1s9/vuA3FqivAHleYCksrUHFayUfD82Vqfau5pw7ohpxR+tmTxzLYpie79cN4LlEg==
+	t=1796381823;
+	b=R56gih0M6bCCKS/0r2ic2NSoIYXDkXZA2JdUJRHXd3+0mX2upiZmai/Q3Wixwkw0wYVk
+	 8NEyK0st0KORTANKM3+LIbia2YBMEt/HRy8Nq8BjnFypC4MSW6et/jVmMrZR0KP4xtX0X
+	 lv1NuvaXAJj3qgFbzW1FrblUB4fIYr4QHPEWNmLGVOhiGp1y4Iy33GajqcasJ5RG2eHwV
+	 FoEwyG+cUjhE+dcwVmkHtFJiOspGy6el9PnCwecGxjSBsP+UWsbjJ7EhDwiwDDvBLgoxm
+	 Zy2/OAZwuXzGveYhpGTknCaCITWK0b8YEVhsDX8h3aXF6aO8ay6iVwSrdBdQ9NkbAFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381793;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VKSX7G3bfwZVglIOGxjvfcGb1WSdM33HAP5dy72mCpU=;
-	b=hs9i5H0fhi9jX4nhJr6KDfXUJOf76/18OXVg/VoaCSLu5aoUdUdURCMF7yryCUSNuewP
-	 35m5zSJ6eTqwuX8IIzdYMefJgFZoYXk4jFQS7aBgMF3fEYlkqRai3sP1kH1kTe7WZ5311
-	 +CllebA9VxUPWcVQZ09BTjbQNqRWEs/E8htjpZTkyNrEBZfhKYQpcX2j5cEBWexbIzs/H
-	 pfD/YlLnsD1RNitqrNl5p9uzR3L8ksIdkRanzCCcDv9PBjUIH5MwxuzbFu7xcBy9Kvp3t
-	 PD3npYnpSzeZmqdJbjZxIJuPCzmvwUpteYcxsExTAcQGqtNti8oZ/KWc/kwU+sR4Ffg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381823;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=vS/HKvmvxu0BbNI75y1au92eUmH+xAWPSEoq0y0D03M=;
+	b=ugykxAfXlhyw1KP1ji2aX03Kan/Iz0YlcNLMyJrZkHkO62uc4DPAui44NTYyJqIgktay
+	 BtEPUALwy/CAFs0LHYDBCitutVWqaCekV3sbWqFWA4HsFAeFZP3klqDcmGgck+JlWQaZx
+	 p9/hWNuekWZEiN7E22n6t4x54OGrsLkiXQ8qLmO2SENNeEY4YbAHgxJ+HrrhF0SR6/CMw
+	 /nHf5pEugDJIGi2DI2NAYMoCQdMgaDFZJP1qWBgg0JwJuLdb1UffiJdBhVP7DD/e7shg+
+	 KVmFjd+6GO23/8RGRp9nYn9UVp1KP8iKtSDAf2nagtbulm986JLDx3IaiqIolVfZMvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6Yfz0G2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt5QYaYI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5ED8606A322;
-	Fri,  4 Dec 2026 10:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC70606A322;
+	Fri,  4 Dec 2026 10:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6Yfz0G2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5461F00931;
-	Fri,  4 Dec 2026 10:56:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt5QYaYI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10461F000C2;
+	Fri,  4 Dec 2026 10:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381793;
-	bh=VKSX7G3bfwZVglIOGxjvfcGb1WSdM33HAP5dy72mCpU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=l6Yfz0G29epX1ADyQULDXu/g68xJ8B3X/J3y5bo+jbuCibTkyQRS4Lu5/t8uAs1RG
-	 yuFXhvEQ+tEg9BeezwI0osX1XPGJbFvwWgui5ECMVfGFHt0bDyoPVgRAySXhO6wKcF
-	 kttSbSWYQ/NfTIC3Y/vKJHy7kyJ9ndW7LF1p5/Ppo1XgMoACgI13NnUAoFEYaBSCVn
-	 foMY8ewwmy8ALvNRn0C1lu4rQbbJ2DbtEW8qmld9t0WKsQyZe5SHPw68Rm4edNEN4M
-	 sBFoZEHLAf+JIvF8fXO9vg4w1wDySTI0TcFaxpnIRiBT07Fgu2XoW8RwnhMXT9ohMJ
-	 uj1nQlXjswcsA==
-Message-ID: <a8358404-19c3-4794-ae20-5306c4d409d9@kernel.org>
-Date: Fri, 4 Dec 2026 11:56:27 +0100
+	s=k20260515; t=1796381823;
+	bh=vS/HKvmvxu0BbNI75y1au92eUmH+xAWPSEoq0y0D03M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Tt5QYaYIaymftnva1Kxl30z/kfatJv0m7g6lE0+DnPFAhGCaQJC45gyvv3oYDIP6+
+	 6XtYFhh+hlx9IGRNS2MLJCzcI4pDF/6nEH6xH0trfHFPAa/Em+IP613m0i8v6h7hgf
+	 DQkeiAgj1Mm6Z2bf7IB+13PH52ElenaCW4ZHzth8B0xYwtcyyqm1QRrKV+4a/+CmrQ
+	 pewiHCZC5jWnoVoUV9gGUaS+wpitw48lur0W7jkNu7EI0xnvmae4+xC3nxklBC8hWG
+	 bLDrecnu0tXUtPstKr/BwM/6yXXLxmJfSxLWjPDaqOq6WqxLBGlS4sqQP0j2UgGKlW
+	 mHOuB4VK/XnAw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Charles Perry <charles.perry@microchip.com>
+Cc: Charles Perry <charles.perry@microchip.com>, Radu Rendec
+ <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
+ <romain.caritey@microchip.com>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
+ controller
+In-Reply-To: <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
+ <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
+ <874icwpzlk.ffs@fw13> <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
+ <87ecbyodnb.ffs@fw13> <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
+Date: Fri, 04 Dec 2026 11:57:00 +0100
+Message-ID: <87wlppmhz7.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,88 +64,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/migrate_device: use locked folio in
- migrate_device_{range,pfns}()
-To: Elkin Cruz <elkin@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com,
- stable@vger.kernel.org, Hui Su <sh_def@163.com>
-References: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
- <20261204013127.888382-1-elkin@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <20261204013127.888382-1-elkin@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 12/4/26 02:31, Elkin Cruz wrote:
-> On 2026-11-26, David Hildenbrand (Arm) wrote:
->> My memory came back, I asked for this exact change and we ended up with:
->>
->> https://lore.kernel.org/linux-mm/20260924041210.13d04b8be24495fc593665283d2e4453d449502f@163.com/
->>
->> Can you review that one? it does more refactoring, but I think it covers this
->> change as well.
-> 
-> Hi David,
-> 
-> Yes, Hui Su's v4 looks cleaner to me and covers my change, so if you want
-> it to land, Hui's is nicer :). The only problem is that the patch is now a
-> bit outdated, it needs to be rebased.
+On Thu, Dec 03 2026 at 13:14, Charles Perry wrote:
 
-Can you refresh it and resend it? Thanks!
+> On Thu, Dec 03, 2026 at 11:35:20AM +0100, Thomas Gleixner wrote:
+>> On Wed, Dec 02 2026 at 17:20, Charles Perry wrote:
+>> > On Tue, Dec 01, 2026 at 08:31:19PM +0100, Thomas Gleixner wrote:
+>> >> > +	 * Clear it, then dispatch only the sources whose line is still high.
+>> >> > +	 */
+>> >> > +	writel(pending, intc->base + P64H_NVM_INTC_STATUS);
+>> >> 
+>> >> What happens in the case that there is only BIT(N) pending in STATUS and
+>> >> that bit is not set in ENABLED?
+>> >
+>> > That happens only with PREEMPT_RT.
+>> 
+>> I don't think that's a PREEMPT_RT issue. That's an issue related to
+>> threaded interrupts. Just add 'threadirqs' on the kernel command line
+>> with a !RT kernel and you should observe the same.
+>
+> I've tested 'threadirqs' with !RT and I observe the same thing as with RT.
 
--- 
-Cheers,
+Not a surprise.
 
-David
+Let's look how level interrupt controllers work in general:
+
+Hardware			CPU
+
+Line is raised
+                                interrupt is raised
+                                  interrupt()
+                                    handle_level_irq()
+                                      mask_ack()
+                                      device_handler()
+Line is cleared                                       ...
+                                      unmask()
+
+The mask_ack() does two things:
+
+    1) It masks the interrupt so the it can't be raised again until the
+       device handler completed. That's required because with level type
+       the interrupt line stays raised until the device handler cleared
+       it in the device.
+
+    2) It acks the interrupt, which resets the logic in the interrupt
+       chip to raise the interrupt in the CPU again.
+       
+So if ACK happens without masking the interrupt stays asserted or the
+ACK might cause a 1-0-1 transition in some chips.
+
+Threaded mode does not really change this:
+
+     interrupt is raised
+       interrupt()
+         handle_level_irq()
+           mask_ack()
+           wake_thread()
+           return	// interrupt stays masked
+
+     thread()
+       device_handler()
+       unmask()
+
+All what changes is the timing.
+
+So this sequence:
+
+   pending = read(STATUS) & read(ENABLE);
+
+   write(pending, STATUS);
+
+   pending &= read(STATUS);
+
+does not make sense for a sanely designed level type controller which
+usually does:
+
+   STATUS = LINESTATE & ENABLED
+
+and if it has multiple input lines then the output is simply:
+
+    OUTLINE = STATUS(0) | STATUS(1) .... | STATUS(N)
+
+From your code and comments it seems STATUS is latched which does not
+make sense.
+
+But even then it does not explain how the status bit stays raised with
+the mask_ack() sequence of the level handler.
+
+That makes me very confident that these SoCs are redefining the future
+for space and mission critical applications :)
+
+Thanks,
+
+        tglx
+
+
+
