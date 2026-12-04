@@ -1,88 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381898;
-	b=vQcGU3zhzOWL6Lqtl4rBuuz6t8L9k0uftFLG+GUICSbCYG7tGIRYQtItoE8HZP+11oLG
-	 0G4j/lZmKMkur8cV+ea15p6P4XaWQaavClFenG3yE5iWV8MPa4/g01LR+dCzgl8ysHH+T
-	 zT/j1S8LJPbGfbEFWc6DT8cT3b3yiyfXSmQ/DFwyQIiAuY9tuRlQpBwpbdN0SSr3GPggY
-	 zmP3Pk6elM4BwcupqxXiNzQ7cIR9GZNudmo4poUqFQDZpQV6baEHwe+jiHGzkv94vjV+u
-	 QNl1GLAra5yXdAkTpZixZRB33JcJo/DfEfQrAzliRdTc9tNdKVTgnwDbdASNbJgcSBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381898;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796381913;
+	b=j5vxIihyu6gtWjENi7GHjTMr/gr5h/LV7IPnuLpYjK0wtFIHi+HCQENLxSTDgNzSOiNr
+	 A/wkWHaMxlGyW+zuJb0fAKChViSskxeheXDVskvBD2hR8jgqphINZis2XxZAEUVa+ykZ9
+	 143oHRGNlk7sM9zxtNWJRXzqWU75k8/6NTzAhg+fHYwVHIKOeGSIFGydtKt991bLpRgSG
+	 3dexVJMWYOew2+DgcuxWQcBCaOAeXc3FU1FNcXCjmW/giPI0N++xVAxh9IbrbcgXWXDEj
+	 3mFV5kj309SvcjMW+gFPu0KJ2RO228bz6kk2W00Zt4A9SibdRil9feVYnwSMSb4d2AQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381913;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YjCet3Hs5ZF2AWBKnxrEpOa2Ow1nzsyQ1/K1K+iZbdQ=;
-	b=4sf+LldpBG6bKvYiOrLuLM9AH2y6SFOCmXKZmFDalN54HklvqgE1pu61eoEwGiclDLq6
-	 jyInNJlv2OcT7IXId2sFyrVDoGB8vaTBK/GLVKLL+XgrOih0ZUfmCnASw8x6F+sDIFczs
-	 WUZkGlIPGUzcWVa1YstgUgxj24Kl1195GPZAppOiuJ5iVFCUb7xit9pzQ97Y43X43c5af
-	 hfVchxbzm1I4L7kg4mS4DD6UL1YB9HzK2FHQFLSadh223znYYi7GSfRaDhf4G7on+2e5r
-	 6tO98k0EsIbo1QWOEKLC+1C8iOpQeOfTi5xjleGIeHw39AXJs7x+L6FCh7R6oxmk2jQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJRXfPP6;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
+	b=05Z7wJZrpuDK9DHNu8h0AqHN5cQeow4+ETWs4SxMAWKGnN/9vfU/fu0wbQLpFsT6ldb2
+	 cBDXz9yi9ZNM6zzSlVr04scOVFeR8KXcTJpqvDY/alNOIBTTxtqx1JYZZdFr9o+CQbpis
+	 5pIyi3vWqnLQ0jT9oPjonku6GUv9tyWDse2e8wRGBprAgxBSWPdT4gLUSlT0n4Y0hd6Jf
+	 A2d9Ij//CTAj6LpVYd0n1NHbQLb+9VOtOqAKAxed29yOmXASzKixha1nM2euMedEAD402
+	 DxdT9DHZGzFUMml4V47IGR5vPMMdx30t9wbmsOMBMhszkSnqT3lQBasMOy2QLAuqjZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=CWDGR9z6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612EA606A33C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612EA606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1B0606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:58:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1B0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJRXfPP6
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso395032f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:58:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=CWDGR9z6
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a9be758734so687523f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:58:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796381912; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nB8o4LNoSfhFFhCYp3xDgHbhBWc0BnJmND8JOUvvbrw3Fqt3h7FI1Cm5pNYCLl+A45
+         LAfWPKCUHDl/baxC21HXrI4kd3FMyggSeqZxKrgMFnzEsVTMiHaNQncFDA4951hBrM/8
+         6eLd7UAaGQgimLVgdUIwM+kH10lkdyfyUVPxtSolBmipyniYRJbv5Yn3jeJdRYNqL2in
+         L0ZrltPY37Yk0okBUVTActp/IY5Qrx55n0dX+EElJk7dAOopQgLS7y+ckrkYy92tqrXG
+         seO+F1c40d6NDIsJCUJOIYWpGdfOMeutBIuDnLC07JVa66H7wlKn+G3l1hcGpSCQd58M
+         aVTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
+        fh=6SjwTTT/RJAcs65pmPxy75bSK1SF6V9cWJjXFh3pzZ0=;
+        b=EckVnk92+FSsZhsWP8c3NX80x1aFO7pq4l/J9eCwnJy2m5uzUNKtlrK0qo7413rAre
+         mWs2ZuVzc/BeU9jOPWYXfMddNMn0enCD/lYwy5+6F0q59zlG2829L63KpOKV+4UgRedi
+         Qf9SN5HpNb1ephyEKjVrSXv77wQh7jZpvLGDbWq7m1b/GCCt6QIgsrXr46X1efy74Hs/
+         ozyeBEax56uJYymO9q/7XDeK2XS464Q7hdRpXbtDhocW1F3Ky10BUR+5pKP8yAkoI5IQ
+         PyiUgroZ81kXwGP0kLYjZEy8nCA45aR4/90014SzXYMqqkxPGKdPn5PX07mNd3x2nukt
+         pfLA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381897; x=1796986697; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YjCet3Hs5ZF2AWBKnxrEpOa2Ow1nzsyQ1/K1K+iZbdQ=;
-        b=GJRXfPP68hJXrjV/nmCCRZp5XnkZfptUtsVVkhe8H5U5NeOXrhzlfZNAdQQ/VHKkK0
-         0HJG25MnOCoyKYJJBFSYDEmJ8oOs7+/JbY7jVsWT+1g28aKA6iN58l32RRK61MwyhXLG
-         +6U6qSDl4t+7mfwhHgY0t47/o8QFxerv/bJTm4SALguHLvF08mqhz4Pre1wKATb8CGKI
-         E8udMi/Cjxnwefy5KI+hqM5ky6pcxlR5PjXf6gGFbhleeYPMeE5hr+ka8ZHTcMGLGm0l
-         62Jla4sdcnXpFWjUaJv/PYkHUpK6+iilJJK65lUuPh8nFiusiy+FrKyFq9yc9U23NxGT
-         2HMg==
+        d=brainfault.org; s=google; t=1796381912; x=1796986712; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
+        b=CWDGR9z6FTVbrrYOcJ5ULlTjI2QZW4jHOxpRpHEA3iCbCVoorcb8npjgtmeKpldSaE
+         Q5YFixOpmDwtsldercKuDeEkVIuuaW9yM1O1HbWHx3TbIbudoOL5nVH73yO8txrD9JwW
+         GLIB7SFkJdNLumT3e8yKXgxUj5v7cc9YZ7lr+EgnEacrc1wp17Ixz0jEFLFiT9Ll+dzt
+         ajg0EY+QtxVzpyxwvPOV4sU/ihmXG55E00GPeOVrqWes83EEeBhGt0w8AYR4zgQSWoZ+
+         yB7kXdhxMY2tfjMimt8IiEHADpGDA+UPtB04JThE4etzYORoiBDJzn5nWVe8tOSksqab
+         RvIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381897; x=1796986697;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YjCet3Hs5ZF2AWBKnxrEpOa2Ow1nzsyQ1/K1K+iZbdQ=;
-        b=nUfVs6SaZvVEdXdt92UDKuQaejH5s+pFzTGyE1phNDYEt7Iia/w2FGIiNNj3MKBK1M
-         ZVY101ef0tf+vanmrjYEsb4JoNMvNCmdyAyi3D98VY3DE1d78YBhA6fnICg1Hgre5pir
-         wAScB13NGGVacxKozGbVacQH5nezcY0TCJ0MBnTj1t8DfQ1wFtNg14Wnz0MgcjYg2/Vl
-         kaFDdRgCynCf3J9EO5d3fegoTgRvJUxMpsMXUePUr0eQGkmzX1H8Q9io/uO/hek5C71i
-         RROUC7xiKWdhvI9alOXYrKWE2H+zxUhj+TLuc+WYBpesZ8EcUiGOovDaolV2OZ9pRnXH
-         0IcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjOAjziXOkiw+Njwi59AaBBjtd5SWXnbhkJ4CFdXlloR++qX45MvMVn8pLGnb2Zm8R/iLZ4WzorwMU7SE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zPnLm0cQLDwL1uGyVRWQr2ZoeFE3rmc0jgGOf6lmg8i+D2fFT
-	TeiOyvoryyKyDmcztBr54TDN6MfqBF9g/lGxAaJ1/huqZ01KubaaEeHi
-X-Gm-Gg: AZFdTZf9gPQ/kE4FWbb23gZiKzSzbw0tj/Y7wJYkPXAwEETf1qSCzTnVDMTSkM6lpK1
-	+pYdxHG1cQvkvsN6s67j+eHw5E3E+omsXIlw/Au3fH8EC9I5rw7qUF3L8GcVhbpp/HEQClc1fK7
-	E33ioTimv+gUmyokwwY5wbDB183yh0TWDOvE8eCNo6EVVofbUj8aHr7/+AqhYbIYc6N50jtSDIS
-	Zw9qJrBoHBvdcN0d4WFFeNm45iQ0cuv73f20qe+pboPZZ8noN8uUx1F2x1i4jLAn5epZsVygmR6
-	k/FqGKXcC8YTDnsJIk776jP7g2CZzEKUtsgTyz6wfwScATbOCjLDqFmp+CREj8/yKngAW8YXflk
-	y5IgB6SxYNy/VQ2bdudPm7B5qBkW9Rh8WAnlRRsb7FhTtAUzcRIr3TaeXc2Y9bM6pQuACqXuoSr
-	I16oR53g9KgMhOLSPnEAKUH+xouYjf0MIFooxbIOojUOsV5DM8U9QUBlOcxmDOthFGk18HCGTto
-	mO+QKVqKVP5n3Lji3uX9LRuSGKE0zYx6vq6ZUx7vDxM3oxI6yLFK7ZD2ZjC52yhxkWi3991ZHS2
-	MxyTZbg6qAZc4iNU4UfPUmv5TTERlwIMoAd9dcXkN9o4ByTdFVS/1SBe
-X-Received: by 2002:a5d:56ce:0:b0:4cb:8315:ba1a with SMTP id ffacd0b85a97d-4d1ec91887fmr2597102f8f.50.1796381896721;
-        Fri, 04 Dec 2026 02:58:16 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm5856187f8f.9.2026.12.04.02.58.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:58:16 -0800 (PST)
-Message-ID: <f36fdb19-e61b-45ef-a356-fb47a1751a7e@gmail.com>
-Date: Fri, 4 Dec 2026 11:58:12 +0100
+        d=1e100.net; s=20260707; t=1796381912; x=1796986712;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
+        b=hvSALNSBKdDfXeNy30CMrbJ9WAinM9sf0PLg6unz0Dkfjf2KeDR+wLDGExeSfUQaA3
+         wBoFAKB7prBYTqdZsrnIIQYYq89MMFeDATMtWsqd+5sL7a4i0qd889ri+VxP4IP7z3ui
+         A/QIyh1t1xwsrdcpwqQy364dS2UvyrxlairIa1pZak+FE5E/Q/nCD8JZBtyUY/2fkow8
+         xZa2c3T86We4tJzUzA8ybLMFHgEmiOxUC0miLCkvZhPNugCmOc5XWvX5oD1+3Pqam5Em
+         Gn+Dq5nVXVetYE4JZBr0TSpGwT4/XjJMUzi6Q3DtsaZuh0BhsEAyQ+Pq4rvsHPFHntBV
+         AVog==
+X-Forwarded-Encrypted: i=1; AL+hErE5HGGMtmYtpNrilsYdvyNqH5vQOMmj4xiLxCoHSXKxnGjMCO5PKYjgr8e5v5gjtZfVv0WmRKk4ly16MHs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Vtzl1Sxktwz9lP9t4GvmMtEGQzg80h8nl6hKL5K0trx/zvJBA
+	patqr6FHYAo6JxYncdgmJYC9K1z60ydH5XnornR1gf88fAJhY+lIXSmATSfGTww50IY2pYzwXw1
+	IMwffbew905/Er0YeRs5hF6olvT6IKjnM5NSYo6lITw==
+X-Gm-Gg: AZFdTZdjMOtykFhGvauBuWzsOq3BVF7EzLISwlj+dHVksNDlxHIGkNB/DesJleoLgaB
+	Cd5o1QA9rcNKOHSJ60RgV6ejofQDliV3UaGODeJJL0dEVdj06aNHjPs25KfhZS1u05KiJYh8/j7
+	gkJc8YV4qRdojPG1mHqLwiqkWg4WYIG6CEqRVVuln1ZUtOoMPwNr0lT3Af1xQu/FA9t3CXBTkM4
+	tgq0jYq1lGtHIM3GadFLjCqJTOEL+1oYva9BjCNzYAMEhVSMlIPdtteKLIEwbzWdfZrDRAyXcyS
+	Hl//NIVRkxt9FBEWxiGu/u1Mt93EeRu85ht2x86MmwW5gyxwGjGjVx3aXqE4abjvfkS24jjCwIk
+	z7p2AvkzX7IqwSkoTz4FEKOBDPEBG2bZRhwcEy/cOJaJ0IRtRyhms5L0yhZfDUankkJYNOSNsjE
+	MS+pt0FLP8moJ0Shyl+r4+pW7df/Rjkn39Epc/ocJbWHw4PEmU68T3rvg4Fmo4WZXBeSvjei3nk
+	Ntl
+X-Received: by 2002:a05:6000:2012:b0:4af:e519:ccd1 with SMTP id
+ ffacd0b85a97d-4d1eae45707mr3357678f8f.49.1796381911249; Fri, 04 Dec 2026
+ 02:58:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,86 +106,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 14/35] hugetlbfs: fix integer overflow when punching
- holes
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261116040049.1795610-1-anup.patel@oss.qualcomm.com>
+ <20261116040049.1795610-2-anup.patel@oss.qualcomm.com> <a6ed6fbe-8248-4e91-a321-2ef629aa11db@oss.qualcomm.com>
+In-Reply-To: <a6ed6fbe-8248-4e91-a321-2ef629aa11db@oss.qualcomm.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Fri, 4 Dec 2026 16:28:19 +0530
+X-Gm-Features: Aa3M54rXgUk0Yl6jBsyPAT2fZy1gPuxeqnpB0FdDUzKQEnGcOYsBn6O3M5sWXLI
+Message-ID: <CAAhSdy3sKA2RE=4i0TQWUvK6iqQBizUmTVE3YF30RvbW9skmgg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/5] RISC-V: Move common MPXY helper routines to arch/riscv
+To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+Cc: Anup Patel <anup.patel@oss.qualcomm.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Paul Walmsley <pjw@kernel.org>, Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Sunil V L <sunilvl@oss.qualcomm.com>, 
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-clk@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> hugetlbfs_punch_hole() rounds up the offset to find the first full huge
-> page in the hole, and zeroes the partial huge page before it, starting at
-> the offset.
-> 
-> However, if the offset falls into the last possible huge page below
-> LLONG_MAX, but not at its start, rounding up overflows and hole_start
-> becomes LLONG_MIN.
-> 
-> Consequently, we will zero from the start of that huge page, not from the
-> offset.
-> 
-> Reproduced by allocating that huge page with fallocate(), placing data in
-> it through udmabuf, and punching a hole starting inside it: the data
-> before the hole gets zeroed.
-> 
-> Let's fix it by clamping hole_start to offset + len on overflow, as
-> there are no full huge pages in the hole in that case.
-> 
-> This has low urgency: hugetlbfs supports neither write() nor mmap() of
-> that last huge page, so only something like udmabuf could place data
-> there, which no reasonable use case does. No need to CC stable.
-> 
-> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Mon, Nov 30, 2026 at 5:17=E2=80=AFAM Amirreza Zarrabi
+<amirreza.zarrabi@oss.qualcomm.com> wrote:
+>
+> Hi Anup,
+>
+> On 11/16/2026 3:00 PM, Anup Patel wrote:
+> > +int sbi_mpxy_send_message_with_resp(u32 channel_id, u32 msg_id,
+> > +                                 void *tx, unsigned long tx_len,
+> > +                                 void *rx, unsigned long max_rx_len,
+> > +                                 unsigned long *rx_len)
+> > +{
+> > +     struct mpxy_local *mpxy =3D this_cpu_ptr(&mpxy_local);
+> > +     unsigned long rx_bytes;
+> > +     struct sbiret sret;
+> > +
+> > +     if (!mpxy->shmem_active)
+> > +             return -ENODEV;
+> > +     if (!tx && tx_len)
+> > +             return -EINVAL;
+> > +
+> > +     get_cpu();
+> > +
+> > +     /* Message protocols allowed to have no data in messages */
+> > +     if (tx_len)
+> > +             memcpy(mpxy->shmem, tx, tx_len);
+>
+> Before this patch, both send helpers were private to the mailbox driver.
+> Their caller, mpxy_mbox_send_rpmi_data(), checks request_len against
+> mchan->max_xfer_len. That limit is the smaller of the MPXY shared-memory
+> size and the channel's maximum message length.
+>
+> Now that callers can use these helpers directly, should not both helpers
+> check tx_len against mpxy_shmem_size before the memcpy()?
 
-LGTM:
+I agree. Since, both sbi_mpxy_send_message_with_resp() and
+sbi_mpxy_send_message_without_resp() are copying Tx data to
+MPXY shared memory, we should check tx_lex against the MPXY
+shared memory size.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr
+I will update in the next revision.
 
--- 
-cheers,
-jose a. p-a
+Regards,
+Anup
