@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796360696;
-	b=c4LyXjtViML3k594bJofgDqOFbh9cM6a8rJ3H24eFnCKAHHz26OGV+PdYwE4c5LgNLVZ
-	 XkZJWdAa2i4P7rqzh8JhokGv3rQMcZFPF6ZMptNo+RMfZXa1RGRQsU325XpCbH2oj0h2N
-	 fDOqsOSt/SfqH+QmLuvi8vFLbYzxOSXt/D4jVvWYqpoZxyHbvhtdgDbO4Alkc0rnzaDaI
-	 /aD0cZ+4FjpNHhRsk/IKhx1g4WC3K+VNJv7DZAxckOsKuUcZX1MbTZzN8h88T1Zwwg9Jn
-	 13yQH287JTFczJ0K0d7XX23cvhWFBi7HHny/7cQ8e2j6Sun7jdYMG/qS1uv3yk3HXBw==
+	b=bpTiYAI0MZu59Ptn/LNH+CaIDxw0Zt7JRCFoibI97KUxqfxLgmV740oc8PPmqkFvQ3dT
+	 hqIKgFrzDGM3Z9rtF3AhPqVD+ovCdIRRmomvkELGFHQfUV7zGQ9KtslkSMTCYcDhINjzV
+	 lKdjGlFN3SgEyX9pI1VYx5FOZhzum3PENFaNccI5dM/+21WSeVqihKvkyVrMisWcsU2sF
+	 iGpYAix3hViLUCEG5VWAiPCxTNEqYgG092BmSkTwSEqac0wFfx+VYq+4b6B0iAnoYzM/N
+	 +OnjK2+2lZ1+Ef/htSaagagH1s1nCfRJ+QG0bmW1m3zPq/JVPc0JzfKUo9cz7tKX1DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796360696;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=9WAKaPgV3HstjC1wejBfvu9av6CFNEFlO5U7+itqUy8=;
-	b=41DjE+ySV4MEU4AXssK25DLC8z2kTacYFDgsSGcIY++E7FPoMFNF9CBMC43bpMzXifsS
-	 VAJTsu0hgidcyhwQDdguNip8IF0x5OwT3wEEx11d+UNrUEXCJwoZKS6nltVBrRwVa9gGN
-	 2m8EahBUwmTgonQBDH8KtvjRdMWFN09CZgwFU+5MDsWx0DJl8C46Kubp/GUWnMaJCWUxB
-	 +sl2elqDE4POcHFvrm4LFs1QW4chUTyYxx9QrEc1GYbwZuABFMFnNTi+yzSG0vYFzLgYe
-	 lORWtvPXRM4Gw7d4P9jHCUg/Vkj7JYGQu6tTJsx/YYKO+3iMbJCC1wVxunJnB7afTyg==
+	bh=frQ4YRD6CJvjvSCxrqII34ae7a2dfbpZcIZzXTU6cLA=;
+	b=CQ1K52/LEQd7HkgHT9f654BWA3gS+yeVB0FwTlFkyshkHnFPVti/zCwc2qjZ/8Ot+bey
+	 N56mONiGdSXwyzrsNr7GSSLY3jwZsMbkIY96rPC2uGs1PXyZc0neBNl0idRyJCfLC6fGh
+	 l2zNRTQxIvdG7BolSgPzZeUbDa5cLvMNEqAz/uug2L4wR1LkkJetMJxsaXRZ4nrFpTWrj
+	 27wPthkBWXCyejjukE1qtPrmtMiD1XOc5txzCIXoQF+UAmjgGT1xz/3FEJ2k2DP8kQYSO
+	 QF7aCgj7MW/ve2buu03dlD7J26DJkR+/FUcUDtIhEGVFrlskqLU0QQBUuEbZrMoJlcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZdREAGdZ;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MKzV1GX8;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C76F606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C76F606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2678B606A689
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:04:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2678B606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZdREAGdZ
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MKzV1GX8
 Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id D372A20B716A;
-	Thu,  3 Dec 2026 21:04:54 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D372A20B716A
+	by linux.microsoft.com (Postfix) with ESMTPSA id 7D8B720B716C;
+	Thu,  3 Dec 2026 21:04:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7D8B720B716C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796360694;
-	bh=9WAKaPgV3HstjC1wejBfvu9av6CFNEFlO5U7+itqUy8=;
+	s=default; t=1796360695;
+	bh=frQ4YRD6CJvjvSCxrqII34ae7a2dfbpZcIZzXTU6cLA=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=ZdREAGdZH09p/oAv4igI/PdvKwiyHHLRZMU1WL2IErrOIDytyadP8iB0HzKwGWnsJ
-	 qRJLChkIdtvQSX42+xaqFhNOjShmSzBJ+brr1NfWCjYnY0IiNpWepEdcQdg/fwAutK
-	 OVl7Fy1SB40w7p2Lt87hZm2uFg5joNMahQb7yBls=
+	b=MKzV1GX8VJ2LCyzoqLI82OlVIYji9swhrEJpOV/KkUZwVvEb14wVZwJi6eRPhQ0Mc
+	 kUnWYvr1xB1JVhc83ZD88/xFX528SnezdANrHKAROFUxeif2+FMo5y3Z+8xIRMVSTW
+	 JK1MuFAQ2+uFJOP+yzOGPH9HW9CeRs5iQn39yKMo=
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 To: ptsm@linux.microsoft.com,
 	jassisinghbrar@gmail.com,
@@ -55,9 +55,9 @@ To: ptsm@linux.microsoft.com,
 	jay.buddhabhatti@amd.com,
 	gregkh@linuxfoundation.org,
 	radheys@amd.com
-Subject: [PATCH v3 2/5] mailbox: zynqmp-ipi: Fix SGI cleanup on request_percpu_irq() failure
-Date: Thu,  3 Dec 2026 21:04:50 -0800
-Message-ID: <20261204050453.18005-3-ptsm@linux.microsoft.com>
+Subject: [PATCH v3 3/5] mailbox: zynqmp-ipi: Remove redundant percpu IRQ disable
+Date: Thu,  3 Dec 2026 21:04:51 -0800
+Message-ID: <20261204050453.18005-4-ptsm@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261204050453.18005-1-ptsm@linux.microsoft.com>
 References: <20261204050453.18005-1-ptsm@linux.microsoft.com>
@@ -72,52 +72,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When xlnx_mbox_init_sgi() fails before or during request_percpu_irq(),
-zynqmp_ipi_probe() still invokes xlnx_mbox_cleanup_sgi() through
-zynqmp_ipi_free_mboxes(). This causes cleanup to run on an unmapped
-virq_sgi or dispose the IRQ mapping a second time.
+Removing the registered CPU hotplug state already invokes the teardown
+callback on every online CPU disabling the SGI percpu interrupt. The
+additional on_each_cpu() is redundant, and on hotplug registration
+failure it disables an interrupt that was never enabled.
 
-Clear virq_sgi after disposing the mapping on request_percpu_irq()
-failure and teardown IRQ in xlnx_mbox_cleanup_sgi() only when virq_sgi
-is valid.
+Remove xlnx_disable_percpu_irq() and its on_each_cpu() call.
 
-Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
-Cc: stable@vger.kernel.org
 Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 ---
- drivers/mailbox/zynqmp-ipi-mailbox.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/mailbox/zynqmp-ipi-mailbox.c | 11 -----------
+ 1 file changed, 11 deletions(-)
 
 diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
-index 179f361d04b3..b978f4e9f830 100644
+index b978f4e9f830..ccc1d2233cbe 100644
 --- a/drivers/mailbox/zynqmp-ipi-mailbox.c
 +++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
-@@ -859,6 +859,7 @@ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
- 	WARN_ON(ret);
- 	if (ret) {
- 		irq_dispose_mapping(pdata->virq_sgi);
-+		pdata->virq_sgi = 0;
- 		return ret;
- 	}
- 
-@@ -880,11 +881,13 @@ static void xlnx_mbox_cleanup_sgi(struct zynqmp_ipi_pdata *pdata)
- 	if (pdata->hp_state >= CPUHP_AP_ONLINE_DYN)
- 		cpuhp_remove_state(pdata->hp_state);
- 
--	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
-+	if (pdata->virq_sgi) {
-+		on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
- 
--	irq_clear_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
--	free_percpu_irq(pdata->virq_sgi, &per_cpu_pdata);
--	irq_dispose_mapping(pdata->virq_sgi);
-+		irq_clear_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
-+		free_percpu_irq(pdata->virq_sgi, &per_cpu_pdata);
-+		irq_dispose_mapping(pdata->virq_sgi);
-+	}
+@@ -799,15 +799,6 @@ static int xlnx_mbox_cpuhp_down(unsigned int cpu)
+ 	return 0;
  }
  
- /**
+-static void xlnx_disable_percpu_irq(void *data)
+-{
+-	struct zynqmp_ipi_pdata *pdata;
+-
+-	pdata = *this_cpu_ptr(&per_cpu_pdata);
+-
+-	disable_percpu_irq(pdata->virq_sgi);
+-}
+-
+ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
+ 			      int sgi_num,
+ 			      struct zynqmp_ipi_pdata *pdata)
+@@ -882,8 +873,6 @@ static void xlnx_mbox_cleanup_sgi(struct zynqmp_ipi_pdata *pdata)
+ 		cpuhp_remove_state(pdata->hp_state);
+ 
+ 	if (pdata->virq_sgi) {
+-		on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
+-
+ 		irq_clear_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
+ 		free_percpu_irq(pdata->virq_sgi, &per_cpu_pdata);
+ 		irq_dispose_mapping(pdata->virq_sgi);
 -- 
 2.49.0
 
