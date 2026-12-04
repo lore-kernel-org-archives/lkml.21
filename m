@@ -1,122 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381274;
-	b=gRWOJFpywjS8xp3hij7+c6PXshUxpp+0HKwyETCjOghzrljHrjRXsmIL2GPFN8ySKW9D
-	 TSDAbPj0HKmoZL9Q6xpZPXUVd1eNtmaoYtkh6xs3zGi8Dz3rzc+Nnd7AxVIQidxgCehpn
-	 eRF69HEKzo3tb6VYL8eKojFzplPO0FgcXQqw4SC9rm2NNmJnqCaMOheW5m0r7DxVGJ3rZ
-	 YCCErH2QR7s4v3xutzGGdW1xBZHadTNnrVpg7EEAUnRfAi99fSm7D3PW0D9dIlMYMMJTn
-	 kDd00H6iNnO2yv7nRV1onvovcBCGa+ak37PzelyZShWDYAB4IiuNJZJsCT5HkdZgfuw==
+	t=1796381283;
+	b=nlqpveRw0kHBmjepaHTDfWQBVOJQBt78yXWtNK+ih0/FdlLK17r7ykJNsf14Kb5rqKAa
+	 M/2M2ImuVy4mt7VZcQZ3bmVnMBEqobqQM2Acngrfmn/T8i+C+36+txIokg6K4jfmsK8T6
+	 wKOxVUkYaXiH9TkFLACrXaQvfs71SK3pKSyOCsKxnemLDwxyQ4UuWOjIvlD3nmX7xLG1D
+	 BV9otW7jGkPT9CYPnNsYX4XEXNfCSeznRgQBfiXlRl32qZ/jDIXTfQEBgYH4Z5mtYBbWj
+	 JHqXiCd6RR9klNYfXcDfE/8R7gYZ0JynUxnzdPaC7DK8Ek8GWvWEjEUMJbNOamnySlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381283;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=ooBBUM2niTUqOiwBsEierAFrzIniFrQ0AZlI6krIA50=;
-	b=v+TBuLi7y3mBMGWlMleGvwq9d4zEJHEVadxbO4XgItHJJ0GYf+fCzz4xN/e7sJldVB/I
-	 9mtxog1xygExdokI5r7vaveTVyygvXwMI2mcuareThgNhNUcHww3bup+6kswU+AK+1wez
-	 cUNEOges+m71PRce2wfZAFf2hGENj7pkZT7moDrx0tqSLVTCiRbhV3wF/0Mw07Q7CBU0g
-	 QOy8wOLKhYKPwDSzobQ6PHaQEJvf9g2Rroka4SneC5gPJ/rgAj2cu9hInIQCic3lGN0kH
-	 J9OlucX9TukU3KulWWnMvPGY744aNMdrj1/YiDuFvTd2i8aDpbkVhtGg5XWh8PGxTtQ==
+	bh=LwFK84EA3h1Vf+c9YGMDPPBKdNVaSF0qYfOf/sofYs8=;
+	b=1HbxfOcCnmRi8ZtUxAAm9/iyPVqn5BClm2MJwP9QZmTT0Ot3/YPHugsfm4sU9AzmtUrC
+	 mp1MUhrkw9KElB0X2XG96HiaTLWXmfZR3CEkW1dNdfeje4B6ccJcHAFHLDvU5BwOKBYkK
+	 YXewzaFG3T2ko1ShiXp+wBznqnn38VVsncxu5s98iH4i1/Qm5Aumvkf3qr8n1kJ/qo6rL
+	 3n4RGPsiOtsb8/bko1tBzzx8NMiUy7Uen8TX4GtypDFK4yMHidk82w3+RQeVBqXBABebV
+	 Bn4bb1cZ31wtA3ESyIS6MCIvFa0Vz2vq7RPfruhRoi/RCYsNsTpT2TI8/Gh8AYgxaHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=S9Dk68Zr;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=W5pwKhmJ;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64959606A697
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64959606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2595C606A69C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2595C606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=S9Dk68Zr
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so473410f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:47:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=W5pwKhmJ
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so6628335e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:48:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796381272; x=1796986072; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796381282; x=1796986082; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ooBBUM2niTUqOiwBsEierAFrzIniFrQ0AZlI6krIA50=;
-        b=S9Dk68ZrDajlYNwQqeX0UucrTbkFGgS106zDLVf3HVpAhrAbyJAxsLtcqyT+FaVo+O
-         qKeQPfHamGFSVj6lzGOAbfFlfNcZNGcjzQHxx/EhnSZQIjFoIQDisJFQwxfw7CsUcg4O
-         mES05okJjVDomzLdvFjKW3uF0krniVz5DX+8YI84vYjBg1sdw3Ph/Ck1eIvqnAfc29Nu
-         EfG89v/LMLfA9NaWpg97uKi7UXV3+lLhc47O+79sEm+QDtBwf+FL1NkhC+RyGgBaOhSo
-         0k5kL5yT9yjGh/KVFZ4TIc9tjGWkQuRQypxGSNmWbEl3xRmqVccdc2jeESWnBIoARZuI
-         Vigw==
+        bh=LwFK84EA3h1Vf+c9YGMDPPBKdNVaSF0qYfOf/sofYs8=;
+        b=W5pwKhmJYNgt/j5pB4QNU8Fvj6oFblwS9tw+8usLquYekvvq7h5RYF3H0WOZi5TKHd
+         uzLdmp2NGF/dfGuMdi4KNhKYgYnUggQjpZXTrot0T7S+xY71s76Yy4rOugIDmcdw92cl
+         m5C9xmXn4A3GKZZrnArVQK7n655U/0nqgnPQGEmcrwZqhA27C9BhlBe5eIucczZH8rYI
+         epdyxRtCYuk9WiDjfZmXvJqNyJLHzH4ZK3OStofCRvw3UsTroxN2ipZmDBqZMPfB/LJ2
+         76+tTKc/H3JpvvgmooLe7PMtXgPOqVP8wGzQqaYIo+eXDarZXet7lCSZbGQZXGu0LOVE
+         wT6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381272; x=1796986072;
+        d=1e100.net; s=20260707; t=1796381282; x=1796986082;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ooBBUM2niTUqOiwBsEierAFrzIniFrQ0AZlI6krIA50=;
-        b=YI0cV4Ot5zTNxpKZn/CbDadccDM9Pk5VeJedK2MpcBPYL7UVsi2yfUQpt5TMw5z8ql
-         WAVEDgifj2gd5lZRRvKFRt0L8YnUuaMlChrzT/KriTeU6vzhie2dQINQqovQ+aGexZd5
-         Cz/uSAWNUeVwlJz3k1Ibok+IELnHFGPIk6XwcVGD3nJvlSl5Ev4niz/RqK3E13+staK4
-         MG2ewtYjkO8wYrvA/vBwHT8pgGwTTk9UNTYE0jmdd40LV7pIHxLchm4H2flkPOKUs5zA
-         RFURgvj/1b3wrXXf4pbqsFQBV8dg9w4dYYU3UcyvQEYamwYuIDXnqYzVdd1QtFrwAnig
-         cNOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEp5p24BRfxJLCwTEq7Q0/y3APBN0pBIa/W/PHci9Ua35YNebO2r2fKu78picpUUk76Wi8fwU3/z1sux/o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Jpw+hC+pXJAd8ZPBRJL04fggq86tyZhSE14g2F9icLhfwMPfZ
-	u9N7V5TClY/EHesszCoY+ZoKiSeXMM/4llgfSvEjKKWu0vib7upEW+lk/q0r4xY0Dvk=
-X-Gm-Gg: AZFdTZeGA04Iav18ZRSfK1zZT1stzsbuXHEE0hEPOgIM+xUCsOesZXYvCFb9az6PIrX
-	B+0qwPRA8O1IwLXKwdRm5VYzi4cFvTDOHYz+ZJp65Y+JsfgkoEMH/cwrvnLZ40E9tJuHmSQQXhg
-	Y2HFGbKoESL6xbAeLpEsAfPDJf2N9aTeU9C9+LAwqswjl7cqfvqju7X20njPZfooDNPWGGvZgWu
-	QMnANTPTr/eTsCN1fl/WWceL33hwgNg92DzNVJCpek8CpRR5/OxzDGvQ0iQPR6EIY+7faaxa86h
-	UUnAwKu9n4AWbzmkxObut8evQmSuANAJMXwL7eiEG/jbGIyff1x+tbGLT8vumPzqeJSiQuI8u9/
-	qOxwqkN3BecgyaS6WdBWOlEcTQT0d5YaG4iObZZfVqr85UqZsHwF7hXJ4FsEaQ5pzUX7k1W9LtU
-	nVOg43wbT919MLnTvQgwMxpdYcj170Qz0B4SjbvyxDoPNHPQyOqqCF3aIDHxXCw90k2VXBMLx7b
-	k/FO6Bxx8dwNFL1/N2aHElpxXIKnF8gcV/h/KCl5uARWD4ls0xZle60LMW1CDctTB4ge7phdun8
-	y2f5a2wncOkrmbGnFIivYOgQhtjspMUdjjBfivyFUI4MGZNBSliXm96a93o2La9tRzrbwA6eTye
-	PGDCdlpkdAFemu6cA
-X-Received: by 2002:adf:e004:0:20b0:4b6:2bad:776f with SMTP id ffacd0b85a97d-4d1eb030db8mr2331285f8f.33.1796381271730;
-        Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+        bh=LwFK84EA3h1Vf+c9YGMDPPBKdNVaSF0qYfOf/sofYs8=;
+        b=DKWR7eJHk+oJRhDv9xPqewgmBG09Sph32YPuMSEr5st04LwggSeVzYebI2WYyb/Ckv
+         kNsUzalC09hFJuBC4Vg5D/7Edi160sH4aj5IIpfN0DGV8aX7EQdZ3p4y/j7DBjm7p+GS
+         Al+Nm6uuZF2ZDnLGZou3vrR0Ydqoz48yB65VKM1bOsWKmIteUElfx8LzPIon8TBoMhUQ
+         kCeFekj8Ed0/NRI4oovR7N9ZjsTauxS2h2UzOJIocxLFYFjGdvv2yee4afPV1ad/+h0a
+         ZiKO4mIwus3nrNJqGwcfLw+wsRNauiQmU276/QdfQ2IwcWa7eipSX4V0zuIDrwyQohDA
+         mEEA==
+X-Forwarded-Encrypted: i=1; AL+hErE/pMyeFq3sorlCoZqtEXgQ9OuxI8fqcKRxnvwy8rlEyyYETEGhDF3LWF9b5RXZ66+FQ1+hCg8NVhIRRoA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QcEAI8Vz5cM6LP9ZAeOwUOf52zgYxWIFLabTob2j86ARt+l2Q
+	DlnG8+2VDX+kfzn4yUsgYX6wcA6PwZ0nr/sQXmEz9LCq0d8NlzsJumOJ3Xn1fnXbBg0=
+X-Gm-Gg: AZFdTZfWkGGAD9wtECCZa5PJci2zZb2jfl4zfvp2DNFdszoXbA73tVZyVNu9OFyRa7O
+	aWg/oOZdoxjc57sLiuu9l1WYkqLH5Ivt20Gd7OKCNb+YFGWlEB2is/PUNSnEVY7K+7KoH+RnVrg
+	fzsbrB4/f5WqVchyp5sStQrBdu1jnSYTL+hHNoDvcgGA9AMSlpyXmMdBcHCncK3ct55tsqIXfiB
+	wgLRZ1R+s+QhobvsrB9GWfr9oylq7He5K2zQY7AU1z8uKtrGVCAWcRQneIN0j336FFM5b5vEBDh
+	eWddNXNeLaAGaiM8kc4iSKQ/wL2F95pWmhARFXGho1AqT6//knNC1eG956rKEld8gtW/IaY+7+G
+	bAXwmxlu9jzaU4LUGSR0YR9KgnYAjs41+GV06xVeyvSM31MRplURGGh5h1/fjjelDO2qWWXqF6s
+	1EOSlQjVSFzJ4a6q/bH9hAe+bgTym7HX8e2kxlnEZxIxk7dIAMf6glqy0FoDO69rG1OuNepPN4L
+	j6/VMeKDRCUGGYU/K75w3j7XqDXNl94ACOAjWybi8B/dbtfob7vliNjJ+xZIj9CxPgOJDu7HqCa
+	LldlmrVn2Q64+Tb/NX6eQEQdHu5pwlrTgG/f7MFjBOO3wQ7ONSQ091QF/fNNIwjZHOKCTOn5O3R
+	kK9JddBJtZ2DWk+X1
+X-Received: by 2002:a05:600c:c16a:b0:4b1:4017:c4f4 with SMTP id 5b1f17b1804b1-4bbeb89cc31mr23504535e9.20.1796381281689;
+        Fri, 04 Dec 2026 02:48:01 -0800 (PST)
 Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d1724ad349sm4319769f8f.16.2026.12.04.02.47.51
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbea0a642asm27243645e9.0.2026.12.04.02.48.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+        Fri, 04 Dec 2026 02:48:01 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Marco Elver <elver@google.com>,
-	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Luiz Capitulino <luiz.capitulino@linux.dev>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Petr Mladek <pmladek@suse.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Pnina Feder <pnina.feder@mobileye.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Rio <rioo.tsukatsukii@gmail.com>,
-	Feng Tang <feng.tang@linux.alibaba.com>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
+Cc: Michael Kelley <mhklinux@outlook.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Armin Wolf <W_Armin@gmx.de>
-Subject: [PATCH v3 01/11] driver core: Disable driver overriding by default
-Date: Fri,  4 Dec 2026 11:47:19 +0100
-Message-ID:  <e8d216b9c3c553dafc489be0f534046f610a4aae.1796376468.git.u.kleine-koenig@baylibre.com>
+	linux-hyperv@vger.kernel.org,
+	kvm@vger.kernel.org
+Subject: [PATCH v3 08/11] uio: Allow untainted use of driver_override
+Date: Fri,  4 Dec 2026 11:47:26 +0100
+Message-ID:  <173102d4dbf394d75c2d8683a439d5d674b47987.1796376468.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
@@ -130,313 +108,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12934; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=O2MwjVYUONUDQWtadGpqhzB+nUEDYovn1Vtc0B34Qbw=; b=owGbwMvMwMXY3/A7olbonx/jabUkhmyhWZbfqnWf2nz7/uUl7+LIXW6OLywV78Ye2Xf+kKjvk Wv7PZV+dTIaszAwcjHIiimy2DeuybSqkovsXPvvMswgViaQKQxcnAIwkXfvORj6+9ZvznWTNl6e 2bPTLPZRbP7kNUHnVgcp+dlf/1O9Q/nyuTVWt+urLMwqqkKfr5Kp3JRt9cd638Hm/7xxedZMxYb zjieH5O5qyn3ioKjDfzzfO9jQ/pqpm+u2nt3nZ5v7+cnkaajHhy9pTHVZs/aogbeQYSNbRVtc6N L6EPZWPt5dSix9jmopG4Xe2p+4kxGxl1VS/aPvQiNm70jf1a+1Pn2TO+DXmv9C8O9utS+qbLOXm 67WP2fNsu8t29TwxVONbfXnznqeZ8d6/txL6YLjiU6xC/efy7ttNsPs0vrCWO6eLhNlj13TQo1m 2ysYaQTwl1+4IP7xxvHt8jPY/M45N/D0Z0unq2hY/BYGAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2269; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=fmoK+AJJa2DFCn/SxTKYDXgza5Pj7Snknue1h0C3bFg=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppJ1CFkEmMJR/90hoqtbx/Lg9iKeIk0sICRV 0T0oJZTemqJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaSQAKCRCPgPtYfRL+ ThFyCACrSEkmpq6Q1oGSUc1V2fjrz1Q6r42evp4RXQriSj5Kx3sEGkTxr04h7PnZjoAKUpWtzhz oHwr7CJ2ZoRVaigut5BtYKprwvcWLKb/kSCZc7CBUQiiTREPoBr3JLxjTLXvP89dQAoKLINSxyL D98ghJtpJY2yaGtZxabZsYyBDHtewl7sciVTnoPODCjJTfYiJqCaGhss06UtzCoZBEBO1N0Tr8x orVnc8HDbWI1sNkk+z5TBIV+RRIfx+bqUJ8xpTQ/7EUvPQfieASPCv4VaoIUgTOzFtCI7Sbf3xU 95ncAM5WWjRmCh9+K9MsqKUxn5FEIe3NgvUPv89H+1iO8c+a
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-Driver overriding is useful only in a very limited set of situations
-and then only with very few drivers that are designed to support that.
+uio drivers support being matched to devices using the driver_override
+mechanism. Add .support_driver_override = true to continue having
+this mechanism work for them without tainting the kernel.
 
-Disallow matching via driver_override unless the driver explicitly
-allows it or the safe guard is disabled using the
-"allow_driver_override" kernel parameter.
-
-There are many drivers that don't expect to be force-bound and often
-doing it anyhow results in a NULL pointer exception. To make debugging
-such cases easier, add a new taint if such a forced match happens.
-
-Implementation detail: device_match_driver_override() isn't a static
-inline any more. It grew a certain complexity (e.g. a pr_info()) and so
-was made a regular exported function.
-
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Reviewed-by: Armin Wolf <W_Armin@gmx.de>
 Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Tested-by: Michael Kelley <mhklinux@outlook.com>
+Tested-by: Michael Kelley <mhklinux@outlook.com>   # uio_hv_generic.c change only
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- .../admin-guide/kernel-parameters.txt         |  6 +++
- Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
- drivers/base/bus.c                            | 51 ++++++++++++++++++
- include/linux/device.h                        | 19 +------
- include/linux/device/driver.h                 |  2 +
- include/linux/panic.h                         |  3 +-
- include/trace/events/module.h                 |  3 +-
- kernel/panic.c                                |  3 +-
- tools/debugging/kernel-chktaint               |  9 ++++
- 9 files changed, 105 insertions(+), 45 deletions(-)
+ drivers/uio/uio_dmem_genirq.c | 1 +
+ drivers/uio/uio_hv_generic.c  | 1 +
+ drivers/uio/uio_pci_generic.c | 1 +
+ drivers/uio/uio_pdrv_genirq.c | 1 +
+ 4 files changed, 4 insertions(+)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index e360b230a56d..ff9b57daca6a 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -424,6 +424,12 @@ Kernel parameters
- 			do not want to use tracing_snapshot_alloc() as it needs
- 			to be done where GFP_KERNEL allocations are allowed.
- 
-+	allow_driver_override
-+			Allow matching drivers without
-+			.support_driver_override = true to devices using
-+			driver_override. This is a dangerous operation in
-+			general allowing root to oops the kernel.
-+
- 	allow_mismatched_32bit_el0 [ARM64,EARLY]
- 			Allow execve() of 32-bit applications and setting of the
- 			PER_LINUX32 personality on systems where only a strict
-diff --git a/Documentation/admin-guide/tainted-kernels.rst b/Documentation/admin-guide/tainted-kernels.rst
-index fcb8b9734548..f4ddb63dc704 100644
---- a/Documentation/admin-guide/tainted-kernels.rst
-+++ b/Documentation/admin-guide/tainted-kernels.rst
-@@ -74,35 +74,36 @@ a particular type of taint. It's best to leave that to the aforementioned
- script, but if you need something quick you can use this shell command to check
- which bits are set::
- 
--	$ for i in $(seq 0 19); do echo $i $(($(cat /proc/sys/kernel/tainted)>>$i&1));done
-+	$ for i in $(seq 0 20); do echo $i $(($(cat /proc/sys/kernel/tainted)>>$i&1));done
- 
- Table for decoding tainted state
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
--===  ===  ======  ========================================================
--Bit  Log  Number  Reason that got the kernel tainted
--===  ===  ======  ========================================================
--  0  G/P       1  proprietary module was loaded
--  1  _/F       2  module was force loaded
--  2  _/S       4  kernel running on an out of specification system
--  3  _/R       8  module was force unloaded
--  4  _/M      16  processor reported a Machine Check Exception (MCE)
--  5  _/B      32  bad page referenced or some unexpected page flags
--  6  _/U      64  taint requested by userspace application
--  7  _/D     128  kernel died recently, i.e. there was an OOPS or BUG
--  8  _/A     256  ACPI table overridden by user
--  9  _/W     512  kernel issued warning
-- 10  _/C    1024  staging driver was loaded
-- 11  _/I    2048  workaround for bug in platform firmware applied
-- 12  _/O    4096  externally-built ("out-of-tree") module was loaded
-- 13  _/E    8192  unsigned module was loaded
-- 14  _/L   16384  soft lockup occurred
-- 15  _/K   32768  kernel has been live patched
-- 16  _/X   65536  auxiliary taint, defined for and used by distros
-- 17  _/T  131072  kernel was built with the struct randomization plugin
-- 18  _/N  262144  an in-kernel test has been run
-- 19  _/J  524288  userspace used a mutating debug operation in fwctl
--===  ===  ======  ========================================================
-+===  ===  =======  ========================================================
-+Bit  Log   Number  Reason that got the kernel tainted
-+===  ===  =======  ========================================================
-+  0  G/P        1  proprietary module was loaded
-+  1  _/F        2  module was force loaded
-+  2  _/S        4  kernel running on an out of specification system
-+  3  _/R        8  module was force unloaded
-+  4  _/M       16  processor reported a Machine Check Exception (MCE)
-+  5  _/B       32  bad page referenced or some unexpected page flags
-+  6  _/U       64  taint requested by userspace application
-+  7  _/D      128  kernel died recently, i.e. there was an OOPS or BUG
-+  8  _/A      256  ACPI table overridden by user
-+  9  _/W      512  kernel issued warning
-+ 10  _/C     1024  staging driver was loaded
-+ 11  _/I     2048  workaround for bug in platform firmware applied
-+ 12  _/O     4096  externally-built ("out-of-tree") module was loaded
-+ 13  _/E     8192  unsigned module was loaded
-+ 14  _/L    16384  soft lockup occurred
-+ 15  _/K    32768  kernel has been live patched
-+ 16  _/X    65536  auxiliary taint, defined for and used by distros
-+ 17  _/T   131072  kernel was built with the struct randomization plugin
-+ 18  _/N   262144  an in-kernel test has been run
-+ 19  _/J   524288  userspace used a mutating debug operation in fwctl
-+ 20  _/Z  1048576  A device was matched using driver_override to a driver not supporting that
-+===  ===  =======  ========================================================
- 
- Note: The character ``_`` is representing a blank in this table to make reading
- easier.
-@@ -189,3 +190,6 @@ More detailed explanation for tainting
-  19) ``J`` if userspace opened /dev/fwctl/* and performed a FWTCL_RPC_DEBUG_WRITE
-      to use the devices debugging features. Device debugging features could
-      cause the device to malfunction in undefined ways.
-+
-+ 20) ``Z`` if a device was matched using the `driver_override` sysfs property
-+     to a driver that didn't explicitly allow that.
-diff --git a/drivers/base/bus.c b/drivers/base/bus.c
-index e7616d0ca854..844dc2c860ab 100644
---- a/drivers/base/bus.c
-+++ b/drivers/base/bus.c
-@@ -603,6 +603,57 @@ int bus_add_device(struct device *dev)
- 	return error;
- }
- 
-+static bool __read_mostly allow_driver_override;
-+
-+static int __init allow_driver_override_setup(char *str)
-+{
-+	if (!str || *str != '\0')
-+		return 0;
-+
-+	allow_driver_override = true;
-+	return 1;
-+}
-+__setup("allow_driver_override", allow_driver_override_setup);
-+
-+/**
-+ * device_match_driver_override() - Match a driver against the device's driver_override.
-+ * @dev: device to check
-+ * @drv: driver to match against
-+ *
-+ * Returns > 0 if a driver override is set and matches the given driver, 0 if a
-+ * driver override is set but does not match or is ignored, or < 0 if a driver
-+ * override is not set at all.
-+ */
-+int device_match_driver_override(struct device *dev,
-+				 const struct device_driver *drv)
-+{
-+	guard(spinlock)(&dev->driver_override.lock);
-+	if (dev->driver_override.name) {
-+		int ret = !strcmp(dev->driver_override.name, drv->name);
-+
-+		if (ret && !drv->support_driver_override) {
-+			if (allow_driver_override) {
-+				add_taint_module(drv->owner,
-+						 TAINT_DRIVER_OVERRIDE, LOCKDEP_STILL_OK);
-+			} else {
-+				/*
-+				 * If you hit this warning and you need to
-+				 * quickly workaround this check, boot with
-+				 * allow_driver_override=1 on the kernel
-+				 * commandline. The right fix is to set the
-+				 * driver's .support_driver_override property.
-+				 */
-+				dev_warn(dev, "Denied matching to %s via driver override.\n", drv->name);
-+				return 0;
-+			}
-+		}
-+
-+		return ret;
-+	}
-+	return -1;
-+}
-+EXPORT_SYMBOL_GPL(device_match_driver_override);
-+
- static void __bus_probe_device(struct device *dev)
- {
- 	struct subsys_private *sp = bus_to_subsys(dev->bus);
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 6b082c638d45..05413c1a9454 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -907,23 +907,8 @@ static inline bool device_has_driver_override(struct device *dev)
- 	return !!dev->driver_override.name;
- }
- 
--/**
-- * device_match_driver_override() - Match a driver against the device's driver_override.
-- * @dev: device to check
-- * @drv: driver to match against
-- *
-- * Returns > 0 if a driver override is set and matches the given driver, 0 if a
-- * driver override is set but does not match, or < 0 if a driver override is not
-- * set at all.
-- */
--static inline int device_match_driver_override(struct device *dev,
--					       const struct device_driver *drv)
--{
--	guard(spinlock)(&dev->driver_override.lock);
--	if (dev->driver_override.name)
--		return !strcmp(dev->driver_override.name, drv->name);
--	return -1;
--}
-+int device_match_driver_override(struct device *dev,
-+				 const struct device_driver *drv);
- 
- /**
-  * device_iommu_mapped - Returns true when the device DMA is translated
-diff --git a/include/linux/device/driver.h b/include/linux/device/driver.h
-index 29fbc01ef06f..0153cfcbe1b9 100644
---- a/include/linux/device/driver.h
-+++ b/include/linux/device/driver.h
-@@ -56,6 +56,7 @@ enum probe_type {
-  * @bus:	The bus which the device of this driver belongs to.
-  * @owner:	The module owner.
-  * @mod_name:	Used for built-in modules.
-+ * @support_driver_override: driver_override only works if this is true.
-  * @suppress_bind_attrs: Disables bind/unbind via sysfs.
-  * @probe_type:	Type of the probe (synchronous or asynchronous) to use.
-  * @of_match_table: The open firmware table.
-@@ -104,6 +105,7 @@ struct device_driver {
- 	struct module		*owner;
- 	const char		*mod_name;	/* used for built-in modules */
- 
-+	bool support_driver_override;
- 	bool suppress_bind_attrs;	/* disables bind/unbind via sysfs */
- 	enum probe_type probe_type;
- 
-diff --git a/include/linux/panic.h b/include/linux/panic.h
-index 17e61b61c45f..009232511cc7 100644
---- a/include/linux/panic.h
-+++ b/include/linux/panic.h
-@@ -89,7 +89,8 @@ static inline void set_arch_panic_timeout(int timeout, int arch_default_timeout)
- #define TAINT_RANDSTRUCT		17
- #define TAINT_TEST			18
- #define TAINT_FWCTL			19
--#define TAINT_FLAGS_COUNT		20
-+#define TAINT_DRIVER_OVERRIDE		20
-+#define TAINT_FLAGS_COUNT		21
- #define TAINT_FLAGS_MAX			((1UL << TAINT_FLAGS_COUNT) - 1)
- 
- struct taint_flag {
-diff --git a/include/trace/events/module.h b/include/trace/events/module.h
-index e5a006be9dc6..d54ce3c7572b 100644
---- a/include/trace/events/module.h
-+++ b/include/trace/events/module.h
-@@ -26,7 +26,8 @@ struct module;
- 	{ (1UL << TAINT_OOT_MODULE),		"O" },		\
- 	{ (1UL << TAINT_FORCED_MODULE),		"F" },		\
- 	{ (1UL << TAINT_CRAP),			"C" },		\
--	{ (1UL << TAINT_UNSIGNED_MODULE),	"E" })
-+	{ (1UL << TAINT_UNSIGNED_MODULE),	"E" },		\
-+	{ (1UL << TAINT_DRIVER_OVERRIDE),	"Z" })
- 
- TRACE_EVENT(module_load,
- 
-diff --git a/kernel/panic.c b/kernel/panic.c
-index 39376f270a9a..055a0f021564 100644
---- a/kernel/panic.c
-+++ b/kernel/panic.c
-@@ -826,6 +826,7 @@ const struct taint_flag taint_flags[TAINT_FLAGS_COUNT] = {
- 	TAINT_FLAG(RANDSTRUCT,			'T', ' '),
- 	TAINT_FLAG(TEST,			'N', ' '),
- 	TAINT_FLAG(FWCTL,			'J', ' '),
-+	TAINT_FLAG(DRIVER_OVERRIDE,		'Z', ' '),
+diff --git a/drivers/uio/uio_dmem_genirq.c b/drivers/uio/uio_dmem_genirq.c
+index 263c1ebc2d57..71992431770e 100644
+--- a/drivers/uio/uio_dmem_genirq.c
++++ b/drivers/uio/uio_dmem_genirq.c
+@@ -309,6 +309,7 @@ static struct platform_driver uio_dmem_genirq = {
+ 	.driver = {
+ 		.name = DRIVER_NAME,
+ 		.of_match_table = of_match_ptr(uio_of_genirq_match),
++		.support_driver_override = true,
+ 	},
  };
  
- #undef TAINT_FLAG
-@@ -862,7 +863,7 @@ static void print_tainted_seq(struct seq_buf *s, bool verbose)
-  * exact size is allocated dynamically; the initial buffer remains
-  * as a fallback if allocation fails.
-  *
-- * The verbose taint string currently requires up to 327 characters.
-+ * The verbose taint string currently requires up to 348 characters.
-  */
- #define INIT_TAINT_BUF_MAX 350
+diff --git a/drivers/uio/uio_hv_generic.c b/drivers/uio/uio_hv_generic.c
+index dff92dcbb10d..255c2b5730f6 100644
+--- a/drivers/uio/uio_hv_generic.c
++++ b/drivers/uio/uio_hv_generic.c
+@@ -407,6 +407,7 @@ static struct hv_driver hv_uio_drv = {
+ 	.id_table = hv_uio_id_table,
+ 	.probe = hv_uio_probe,
+ 	.remove = hv_uio_remove,
++	.driver.support_driver_override = true,
+ };
  
-diff --git a/tools/debugging/kernel-chktaint b/tools/debugging/kernel-chktaint
-index e1571c04afb5..56215e0f5112 100755
---- a/tools/debugging/kernel-chktaint
-+++ b/tools/debugging/kernel-chktaint
-@@ -211,6 +211,15 @@ else
- 	addout "J"
- 	echo " * fwctl's mutating debug interface was used (#19)"
- fi
-+
-+T=`expr $T / 2`
-+if [ `expr $T % 2` -eq 0 ]; then
-+	addout " "
-+else
-+	addout "Z"
-+	echo " * A device was matched using driver_override to a driver not supporting that (#20)"
-+fi
-+
- echo "Raw taint value as int/string: $taint/'$out'"
+ static int __init
+diff --git a/drivers/uio/uio_pci_generic.c b/drivers/uio/uio_pci_generic.c
+index c0cab3adb7b0..9785df9fc5de 100644
+--- a/drivers/uio/uio_pci_generic.c
++++ b/drivers/uio/uio_pci_generic.c
+@@ -140,6 +140,7 @@ static struct pci_driver uio_pci_driver = {
+ 	.name = "uio_pci_generic",
+ 	.id_table = NULL, /* only dynamic id's */
+ 	.probe = probe,
++	.driver.support_driver_override = true,
+ };
  
- # report on any tainted loadable modules
+ module_pci_driver(uio_pci_driver);
+diff --git a/drivers/uio/uio_pdrv_genirq.c b/drivers/uio/uio_pdrv_genirq.c
+index 87e43821ab0c..022178248962 100644
+--- a/drivers/uio/uio_pdrv_genirq.c
++++ b/drivers/uio/uio_pdrv_genirq.c
+@@ -261,6 +261,7 @@ static struct platform_driver uio_pdrv_genirq = {
+ 	.driver = {
+ 		.name = DRIVER_NAME,
+ 		.of_match_table = of_match_ptr(uio_of_genirq_match),
++		.support_driver_override = true,
+ 	},
+ };
+ 
 -- 
 2.47.3
 
