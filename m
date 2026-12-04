@@ -1,83 +1,174 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362712;
-	b=N+IPs8qcEZDj4tLAca1eZJaL25PsN6/yFyUx8NDvMbmKEMnWihYJAnoh/dAxVusftHeS
-	 IuMAm8kUgO3CYs6wNfQvd+e9aKlSA36zA67joB6m3Fxd1vxi4625ivAB/UjZ4YWW09RBe
-	 dRcwtKbvQRHxjL82qCJpJNhMB8Oe+NHJOMlZVSEXESuROs0cN9jHfiJnedg2FL4jqOyuZ
-	 u9ABQzcste4uYWCzr1P448UJxYiNMjhmL/5bIyzxlJJL5V00jjpjexsxkvq2wVD7YqOl/
-	 UbUS3j06CLbL5qN8kWtM6kcRRGc/ZUFGj1WeNaI0HHUKL3WzzhgCUr9gcOrfPWpXwjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362712;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RTNb3+JIY+3fpUJEcVek51UY6oBZbhckRNUp2197eJM=;
-	b=p1LmyfT60qn2+Xd4iecam1T5n8Ql6+b+IiJsaHZnzHaqMcQzcY4THILJ/Of93ssGvHQ+
-	 NiM/Nq+q9UuK3A1dO9PFMxuiovkjxlMB0HfFqKgeOTdbQP7yRxutjfKltRCpsTfelLuL8
-	 wtJzXIUjnoo/lZaj/eCnTVgA2e/fAEZwYFMJe+B7hehFWXaI9/x/CvkhxjiLLYRvjUANV
-	 tOUAXKcm3ckrUGsnUSjK126WtO5PgXol1HiBjQt1H2kK5LmA1FM2DAcqlZhP3EvBqpBWR
-	 Oe2/SO6XZ6WvvvEVXu1/H4/XCFa1+3Gmin6Jzok3iiY6dFbWClUjALRdgCu+KzJRm7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=auv1ojfi;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b="bw/p+2/F";
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796362783;
+	b=eKWAPrfZplCxSyexfiBGBe0Lzfnv4NRNpvxLLOErg3qpQ1FlBqjXImpcgjrboXj2MBg3
+	 2MwTWwgFZ/fb5TaKAKG2A8SVZI6SBNpwTrUuQwhCh8GLoYqRdgwGk0OEMpCDASH8VkmkW
+	 y3VdLvgnG1Y8kqzCgGqidCNzy0cNtM7ul2GQFmihDTW0f+jexnua5mICgRzc/7qDg7rmr
+	 Io/NinjvPqUHIsDNAs6XwWzuUNeQCEFB8u/nDynHSu4jGWL6BkPmcS6NhKN4Ly0nl9xgA
+	 V0Lj0PZUai3p7zT9MtMcEpb4WF0Xp8xs/YaagbmxXovhfmQPHPTsGtLHeaC5iSmv/uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362783;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=sqPYlfkqW6kahjVV07vG8LvW+ziJ+0MNVUxJMwuJn2A=;
+	b=mBssgpPztJ4hLY4lx3tA3i+dI0lwYgN6LIz1AHX+qFRYIfXJxltOmbdyTPgvm6Dy9UmR
+	 oJ6a1DsTwPpMRAcR55UNCKOS6qZW+JE+6oeznEWPffQOPEuAObA7Lj1mgWeCHYAXgK67S
+	 +EbV6/6gKuUE8scPPBUFuegVLf5qbZKaXJ5vglEIWup9fKSARCLEZZPA3xEr2ubcRYWoW
+	 kWx7UZEoeGbrhs4X79nxunu7p6UzbsmtnVCkwDCfLTFc0froqRYGIzPCHyop62ld6yCuY
+	 7WrkFWkHcfV77sv61lRVaWiRZFvWy4wcWsyQYfEqLJYSvmzEaKw99W6Y8DnZCXDj/hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VklAkbGs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A3B606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A3B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2DD606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2DD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=auv1ojfi;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=bw/p+2/F
-DKIM2-Signature: i=1; m=1; t=1796362712; d=talkjune.com; mf=PGIxYXVqeDQ2
-	dXZoeXdtZ3JyMjJlcm03ajNuZHNkM2hpY3V4eXhobmM2NXZ1enBzdnB4Y2FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:RD3jh5e8aKVTWfqfQ9qnVuV0CVGDPj5WlleQjOGw4M/nB/A65rcE
-	6qsGCS6EccYu90p9L4wpWggbAVAnRWqhqxM0XbYND1uO+HCEQWtWiFifSUNWeUIopwJJ6a4J
-	2PDzTjZ+kHU13yyM00mnmd3DbhFAKfn6FzLys8Mqh5RzAG4bxVwWkm8b27plxEXiWFCYTsfn
-	1VZ1WbnbJOBdrjuwFPlbPNUlrVJ6+LTbWQA5NuXjMKqd6qP6I30Bo3H4BY77zooLqaSw34/G
-	Nl99NPktMVaXNORFhCstmMQvhzQI74btXdTxIpejqYb1Ph86wuM2U/P6aHEZDC4np56GZxtT
-	7Q==;
-Message-Instance: m=1; h=sha256:5Fy2PBVCU5SvkUO502xd3507wJZ6EJNc7IT57Hz0
-	nKg=:370/qK/sFIPOyqhQ1O7MXLSEKzpXUZM30FSvLFu+hRA=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796362712; x=1796967512; bh=
-	RTNb3+JIY+3fpUJEcVek51UY6oBZbhckRNUp2197eJM=; b=auv1ojfiMHv7tyQGBwfRF/L42Lm
-	A2uzlDHjhRiTCRpoqHb/LBlQkmdyt5ZNMhomOkigE/6LiPo2NmE8e9zncOm5t0R5i5AemyMKxvH
-	akGhEmRPyMhQJ9IC9j70d0oRcnvpDisaqECcTr1jyTQjTYe7LWJ5ZiFcl5QpvzI0GZTlikLrzcf
-	w40+nTnOO3DsioCsVi2GrGSWAgG2bs3iE8u6RPKTXyNCnXWC//Xf9355qVxYg647nPNBI7ppTzO
-	R7IANMcRzV0HuoGCMBKH+cztI8eDORdhUZkan8aiIfwgU+y6OX5cFnD0zVVIhtN0OzMFa4NGZii
-	N5INVSAsM6Wd1sw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796362712; x=1796967512; bh=
-	RTNb3+JIY+3fpUJEcVek51UY6oBZbhckRNUp2197eJM=; b=bw/p+2/F8Krsb6aGfZYJgXh9jKE
-	gg5C9e0Ju5UywzRE+zTYETUH0nbwkgqngRH8Hi3EzO2CBEGawn4fRxzjZP7V9fW4PEkV3p5VRsa
-	Kgv0rFNpxhvYL+kT/LMikz3lhwCZHTNHDEX8oM45So0OqUuOdE14UGUmerI6W2PFihPBddWg7Mx
-	xLW9r4cqr05rS3CEH0POlLY/dwQMbjsohyVG0HuW+2op7z7gHk5jvmFW/zpzcDnkzGRguA/iwbX
-	xy46AhkLjbpGGDD+6JA/wY1I1qyXSsaePEv4DnuiV7mch/Ju1UnGPfsa8LXg/H1fqwFoqoQohL+
-	8g6En1wGCwplUUg==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <Bo5V5Bzv4Gyq0jyVRt3zbUkpYfDJRjJDRBcn@talkjune.com>
-Date: Fri, 04 Dec 2026 05:38:29 +0000
-Subject: [PATCH 1/3] hfs: fix b-tree node writes past the first page
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
-References: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VklAkbGs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796362783; x=1827898783;
+  h=from:to:cc:subject:date:message-id:
+   content-transfer-encoding:mime-version;
+  bh=sqPYlfkqW6kahjVV07vG8LvW+ziJ+0MNVUxJMwuJn2A=;
+  b=VklAkbGs+5G/ZkdFYg1gO3a7qcKuNb+j8Rw0sLWwbAq2Mdi9sWFZfUQE
+   TvNNlI3MQKUn/AY4ZG+uZY2PN6lyKNdCKcZJR/nqIMf31/aKEUGDNj9YT
+   EuIghMBrYK1RgxCbuB/5NfJidBqzLSHjAqEn11Y7EGc5LYks72gTySx4e
+   31IHATyWyhmwSSq/Jes5mmjf1K0GSfO3FDmwriMv3+hS5vOMX78Ephw7y
+   M3V9bttflEKFapRYrde1E7Bg86Xlvv7MfNlyq5q8qpHhkw/00CN5qfJJ8
+   Bitthp740+HeU9CXoHnwVd4ih3T/2ZAB3yfFsouLydXQqE3piKC5Ksq+e
+   g==;
+X-CSE-ConnectionGUID: mM1OB1PLTzSt7iCrCWujAw==
+X-CSE-MsgGUID: +cLaN7pbTiOKBXT+qDjIgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5260660"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5260660"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:39:43 -0800
+X-CSE-ConnectionGUID: pDojm/2cSS2e0clo9A66Mw==
+X-CSE-MsgGUID: ojwbCzqjRI22xP10y/8XTA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14366934"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:39:42 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 21:39:42 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 21:39:42 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.16) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 21:39:41 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a49vgvWq8rbgN9VXdzucjOcPHIRiHlqzsA3mvevJe3FbSly4dtJLFWfGOGp3hAf2c5Ooe2ZHocHgqEnOmouQzI9hJLk8pom27/7CUFZZis9umaAv1j1C1fRL93S1Flu8RAv70I5VN+SWbkKxtabjHeK//P3VpX7hLCtIZ9KZvMjaljMSlX+DptKplKVB7b8UrcB/RnytnnCffi7dY2iYSNtwtez/ftlmGoGLiykezT5HqEEuD8cPkpl+yFAZyi+BeAYpIBRIibchjQZjUQDq44bnhWbhM8rlE13bHO8zlqdOyPMbbrIML+JWrLTUj8XGOtE0k2/rK7KYBbSA8Bl0wQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sqPYlfkqW6kahjVV07vG8LvW+ziJ+0MNVUxJMwuJn2A=;
+ b=jtwHePnae6T8YQ/WJTbg8vjY7Rk+9Vd+frRZcdVPxd2wS64djaxDh7k6djv2qPxGcjPvJqA9L9zTUdLmD2txGFSfsOhdjZf2sZlHv0jvh70PtmpY0haZpCzPpRoulxcqS6d6JTDJflIcoeuR5NtkdjcxiO/w4W30xYQq1uq3PFB7exneVxW3p3FQOYP03NPJpRVDzsZ+LqvWOx/5j4Q/9J3p96ErQTxZe+Uy/V+I2h/DwWLk+YafRybahRjdoAj8f/emEN4ix5J9pdXFpf8V02JJYpB4qBn9+iMOmctCp4grJgSPcyHWpJ+hIK7zupWBdzTzBpmjGz4F11nTUz8tqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from PH8PR11MB6878.namprd11.prod.outlook.com (2603:10b6:510:22a::7)
+ by CYYPR11MB8430.namprd11.prod.outlook.com (2603:10b6:930:c6::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 05:39:34 +0000
+Received: from PH8PR11MB6878.namprd11.prod.outlook.com
+ ([fe80::1b78:2633:3b3:e4ca]) by PH8PR11MB6878.namprd11.prod.outlook.com
+ ([fe80::1b78:2633:3b3:e4ca%7]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 05:39:34 +0000
+From: "Sun, Ning" <ning.sun@intel.com>
+To: Thomas Gleixner <tglx@linutronix.de>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, "Hansen, Dave" <dave.hansen@intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>
+CC: Frederic Weisbecker <frederic@kernel.org>, "x86@kernel.org"
+	<x86@kernel.org>, "tboot-devel@lists.sourceforge.net"
+	<tboot-devel@lists.sourceforge.net>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH] x86/boot/tboot: Fix off-by-one AP WFS wait count and timeout
+ check
+Thread-Topic: [PATCH] x86/boot/tboot: Fix off-by-one AP WFS wait count and
+ timeout check
+Thread-Index: Ad2C2FzG7ep2lwRcRBmL74SmrnKIag==
+Date: Fri, 4 Dec 2026 05:39:34 +0000
+Message-ID: <PH8PR11MB6878E3E31D150EF91A22B361874A2@PH8PR11MB6878.namprd11.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH8PR11MB6878:EE_|CYYPR11MB8430:EE_
+x-ms-office365-filtering-correlation-id: b4bfe8ab-e14c-43bd-38af-08df51c8fa5b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|18002099003|56012099006|10067099003|261021123027099003|261028144727099003|261102123227099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|38070700021;
+x-microsoft-antispam-message-info: NbYsQpbuFof4eKOLl85OsPE6y0PSAq66BZW/DndOeNR/k5DRzS0gpAwTesS0FK2rYMNXAoIDbOMGfi3M+b6O7VUX+IZz5ZK6zEwpurnFXOO38H5h7N15tcewe5SJTZ0FUim9HANMHXt/d7Mrpjk8FWUytm5PUoNLFmexNJmQZxBIuCTnl0/9WGVQj3GN6gRGakhFdOK//cdvV/O4o9XZ5h4/Dqlhvb6W30WVJ44/2qPmIdcK3q9bEU8JVsijzweUtnh3ySp1tLIJPne2iJu7+ARlh/np43FiXZmmBUma8CTHjihgVix/kd9ES9ydFHXAaCa0hu90qz0dKRKbJtNdv1cf1Qg2tYfRBLQIL+1p+UOI9+lpvwjBzMHBEoKIEffT1pI7PGrajKzOEJLQ1hj3sSe+L1+dEb8MlAeJ9mSbXfP7H0kri7pMaxqGwfgOyEUgEL8BW43rfcEM8lj8t7Kuc/7muFIMcbVkJwCMk0MjTIPdEeR02W57kdTKl7cSGk2mcq1WLRPB4yPrSbeeJQ/HI2f4yf+MOBgkYgfHTK3+G0VVMCRhuSlu8SXEkzetscG5ZrhYdK7mPdY7JBr1pMYbPcJw74OxBmubNgY9yVCoww1tXYl4E+R54f7GaNYhqrtj6wZ3YeTCL8oYsnvGHucgv8bInusid1s2J9fh7/Dd6gMCNvqg+giCKRIFTIe7MHwsupmPanXYRGehWVTVBXVEZZAChuX69KCvw8+If4VwUMU=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR11MB6878.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(18002099003)(56012099006)(10067099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?CyWvwFo3ojBe7bPUrcjSjcbg6yJLKVem+ehFHTSun9k6dpbBlUIwwhK6SggB?=
+ =?us-ascii?Q?2BiKm4idhYMqBINg/z5ANXMGpNjpjWU6M9Obm3Ey/eOMFvUtALtom6EWE3gM?=
+ =?us-ascii?Q?r6MTiORtHAxURrYFd6ycrBvWIaSIlmKsjZDNHyUc+VsT8PHMy2A01hrVmZPb?=
+ =?us-ascii?Q?XJxYrww48DL4zZWZqgwJH+hoY9m7XcOlYMREHrAgWFljBM0bujoOgavfOBP3?=
+ =?us-ascii?Q?Jd+MjmcTVt90NYA3XlyEOjXbgwQHdx90RkqbF84s2/jMA+h4ko3xiwsVRYuZ?=
+ =?us-ascii?Q?+5f16Fnd6d/9ssKJIme/Xz6gRi4LJ31b9jl/X0tMU4jVbd5HEzHVTQN/ewwL?=
+ =?us-ascii?Q?Y5th0tXGI/15sdSZWg8324B5Oj15b/5WfUbrEn2zuBD+LOlKU1wgSHI66R/2?=
+ =?us-ascii?Q?lZSa1cwJPnA5MmSpyQlMLgr71stHH8gLdsPExP8dzjRWveJfDy6HqCKCXJxz?=
+ =?us-ascii?Q?APDsvphLR9j4epVomjzUOWfOKDbPDKqAd92Y6CDSXq+0+9jQhHSqgdfh+6tN?=
+ =?us-ascii?Q?ACxzMdcYhFd/MjI80SsMfD0aS22Fp43rjUjg3ByZ5oBQdQpDfpN6ge7drGWl?=
+ =?us-ascii?Q?FfGpvSarMWN4LkjNZOXY4FNam2Iakev14pLIu14tCug+EJwqSrOEzijCdYbq?=
+ =?us-ascii?Q?eBr/5yNlfFPOMPy98+pFxXFwEDku287s65rHTb+q21QN+EP0ekhCb/15xAPF?=
+ =?us-ascii?Q?IFKnBn2ZFDipEXrWjwFz1HXG5Dmwyt+nvNsP5nPBz4g5WmDBWFXg5YQm3JjL?=
+ =?us-ascii?Q?rumaSqP6Qf8zGREOkg7JpC1UgersgiVIwp7P14EDKW7zZllA+EZ6GEUsS8eL?=
+ =?us-ascii?Q?4D9NhgMSVSWzTyaFvxLMGt48eGsvrd2qQMI8tuWpPgdbghgbTOdLTYs9Yk24?=
+ =?us-ascii?Q?fpGgZOPIhXyMPezjd0XGF/hd8+q2to0Y74p+J26kJc52vRqUt9QlxkHxTngK?=
+ =?us-ascii?Q?IlsTKs8zDYdz8Ff8K7vDyLTQtRn7txVXouuZ0vF6v0gXGDID0pK+8fakVe+q?=
+ =?us-ascii?Q?RTedhqmYpxPcQg/27PrdJn0gU+aGTc3lz36Vju7GPFwKHam5SNGxzXhjBjIE?=
+ =?us-ascii?Q?YFOYY4+yHrsjz3lRHJNYyKd2HTUb1nC3vAh/5lNbHdK/ks/kPLAwrMg5vsLO?=
+ =?us-ascii?Q?beKxbHNmXN8vSVSLG4lJqtjNKhz9pcdNZjwshI7ICDAe6EXwiy3UJufgFvz5?=
+ =?us-ascii?Q?sTJ3b69MY1ISkODPZBloi+KWAbmvQprXIqxJ/YoGGDNdt9EcgXlp+EeK7u98?=
+ =?us-ascii?Q?+7mvZL/LA/U8PmgYZOQKeFVzZK/S8qbwyjrSvvNXLUeSRgvDTuZ+WORo26i7?=
+ =?us-ascii?Q?VapCK/8qHQ+xCiDb0FwS1k+EIWMLjNbGxeGzUUhXG87FVHY5FsIeH2qKRqyh?=
+ =?us-ascii?Q?Z9DrQNAnWP5kBinhb6ZsFwxM9+3InOkgJa0y+/GjtxKKYITANl4BhxODtBTI?=
+ =?us-ascii?Q?n8qJkb40W0p/QGQbX58kOJv+P0lvZ5jasRMEkgZTvDMRvb7NJYFjuSSYFke5?=
+ =?us-ascii?Q?atFPu86OX8hlGMm6nD20+mz9jFXSIaDNYbOlJ0EBBoGzARvrtij1N8FRcHYr?=
+ =?us-ascii?Q?0TDBpXrMdJP4aoVyUO5AHKecrxu/p63pHPk/eHADJysBRwvJ0F0lAe3qK8zq?=
+ =?us-ascii?Q?+kRwuRT/gX3mUEMaapMb1fnQqdpOscIAEOFSD9knfIrlbGBGXD5thjIH1vJ/?=
+ =?us-ascii?Q?rSCbeZQbO4UD0B7S5i8B4gyvAmbMQQCXnP1YGOA9BfgkdZoP?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,243 +178,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-Exchange-RoutingPolicyChecked: MMma3AfxJMSPJE5Q0PbPIHewyPQQFqw05jc9XO0a7WKMCYH1nZapaGjrtzsE/fW/JMLxx3+2XCDaZgAFYvkaYMqX1cGKpBFpRCDraZhz7pYEc0sH4tf7wiVEqNRyYWxptB6xHXoA3bn3Q0YRdUU8aYN1va+H2SeVmp9TWND125WhocABZuLclvCssjNdWgQVgckVGM6vk1oibqq1WQL8De4kUWFDQE54HdQcgc5YbfLZRtQC9yFSBVxW8DgQFKpMjmzEFnFRyKSqX+6evsUSRy4b3yGJPIKK7iz4b7QpTAZQd0bvLvOxFiVSqU/DcptFk+I1GYmsDKolZhaVxOuXxA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB6878.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4bfe8ab-e14c-43bd-38af-08df51c8fa5b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 05:39:34.4908
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: GO75SlYhL5S83oTkI6pzD1ILlXEp5E7A2VOxFDsL1UazJm1puWFRZd0C8tI+4nSiF1VCHLbkQVoEnzvwrITqhQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR11MB8430
+X-OriginatorOrg: intel.com
 
-hfs_btree_open() accepts any power-of-two node size from the b-tree
-header, so a catalog or extents tree can have 8, 16 or 32 KiB nodes,
-which span several pages on 4 KiB page systems.  hfs_bnode_find() and
-hfs_bnode_read() handle such nodes: commit 54a5ead6f5e2 ("hfs: fix high
-memory mapping in hfs_bnode_read") made the read side walk
-node->page[].  hfs_bnode_write(), hfs_bnode_clear(), hfs_bnode_copy()
-and hfs_bnode_move() still use only node->page[0], with offsets and
-lengths that are bounded by the node size, not by the page size.  Every
-change to such a tree then writes up to 28 KiB past the end of that
-page, into whatever memory follows it.  For example, hfs_brec_insert()
-updates the record offset table at the end of the node, and
-hfs_bnode_put() clears the whole node when a node is deleted.  The
-node's other pages are never updated, so the tree on disk is left
-inconsistent too.
+In tboot_dying_cpu(), ap_wfs_count is incremented before checking
+whether this is the last secondary CPU going offline and calling
+tboot_wait_for_aps(). However, the currently dying CPU is still
+executing the hotplug teardown path and has not yet halted into
+Wait-For-SIPI (WFS) mode.
 
-With CONFIG_DEBUG_VM, mkdir on a volume whose catalog tree has 8 KiB
-nodes trips the check in memcpy_to_page():
+Consequently, tboot->num_in_wfs can only equal (ap_wfs_count - 1)
+at this point, causing tboot_wait_for_aps() to unconditionally busy-wait
+for the full AP_WAIT_TIMEOUT duration (1 second) and fail when
+offlining the final secondary CPU.
 
-  kernel BUG at include/linux/highmem.h:552!
-  RIP: 0010:hfs_bnode_write+0x4c5/0x560
-  Call Trace:
-   hfs_bnode_write_u16+0x6d/0xa0
-   hfs_brec_insert+0x3c4/0xb60
-   hfs_cat_create+0x3bd/0xb00
-   hfs_mkdir+0x59/0xc0
-   vfs_mkdir+0x2b4/0x710
+Furthermore, tboot_wait_for_aps() checks `if (timeout)` instead of
+`if (!timeout)` when logging a timeout warning-an inverted condition
+that was previously masked because the off-by-one bug always forced
+`timeout` down to zero.
 
-Without CONFIG_DEBUG_VM the pages after node->page[0] are silently
-overwritten or zeroed.
+Pass `atomic_read(&ap_wfs_count) - 1` to tboot_wait_for_aps() in
+tboot_dying_cpu() (while keeping ap_wfs_count incremented for the
+subsequent WFS transition), and fix the inverted timeout warning
+condition in tboot_wait_for_aps().
 
-Walk the node's pages in all four helpers, as hfs_bnode_read() and the
-hfsplus helpers do.  hfs_bnode_move() copies backwards when the
-destination is above the source, because the ranges may overlap across
-pages.
+Tested on an Intel TXT platform with tboot 1.12.2 by offlining all
+secondary CPUs and verifying that no timeout warning occurs.
 
-Found and written with an LLM coding assistant.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+Fixes: 5527c230f3d7 ("intel_txt: Intel(R) TXT and tboot kernel support")
+Signed-off-by: Ning Sun <ning.sun@intel.com>
 ---
- fs/hfs/bnode.c | 124 ++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 106 insertions(+), 18 deletions(-)
+ arch/x86/kernel/tboot.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
-index ec1b0189a4..d12be972ce 100644
---- a/fs/hfs/bnode.c
-+++ b/fs/hfs/bnode.c
-@@ -95,6 +95,9 @@ void hfs_bnode_read_key(struct hfs_bnode *node, void *key=
-, u32 off)
- void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len)
- {
- 	struct page *page;
-+	u32 pagenum;
-+	u32 bytes_written;
-+	u32 bytes_to_write;
+diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+index f8a556a921b1..d8e3f4a19c02 100644
+--- a/arch/x86/kernel/tboot.c
++++ b/arch/x86/kernel/tboot.c
+@@ -430,14 +430,14 @@ static int tboot_wait_for_aps(int num_aps)
+ 		mdelay(1);
+ 		timeout--;
+ 	}
+-	if (timeout)
++	if (!timeout)
+ 		pr_warn("tboot wait for APs timeout\n");
 =20
- 	if (!is_bnode_offset_valid(node, off))
- 		return;
-@@ -111,10 +114,22 @@ void hfs_bnode_write(struct hfs_bnode *node, void *bu=
-f, u32 off, u32 len)
- 	len =3D check_and_correct_requested_length(node, off, len);
-=20
- 	off +=3D node->page_offset;
--	page =3D node->page[0];
-+	pagenum =3D off >> PAGE_SHIFT;
-+	off &=3D ~PAGE_MASK; /* compute page offset for the first page */
-+
-+	for (bytes_written =3D 0; bytes_written < len;
-+	     bytes_written +=3D bytes_to_write) {
-+		if (pagenum >=3D node->tree->pages_per_bnode)
-+			break;
-+		page =3D node->page[pagenum];
-+		bytes_to_write =3D min_t(u32, len - bytes_written, PAGE_SIZE - off);
-+
-+		memcpy_to_page(page, off, buf + bytes_written, bytes_to_write);
-+		set_page_dirty(page);
-=20
--	memcpy_to_page(page, off, buf, len);
--	set_page_dirty(page);
-+		pagenum++;
-+		off =3D 0; /* page offset only applies to the first page */
-+	}
+ 	return !(atomic_read((atomic_t *)&tboot->num_in_wfs) =3D=3D num_aps);
  }
 =20
- void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data)
-@@ -133,6 +148,9 @@ void hfs_bnode_write_u8(struct hfs_bnode *node, u32 off=
-, u8 data)
- void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len)
+ static int tboot_dying_cpu(unsigned int cpu)
  {
- 	struct page *page;
-+	u32 pagenum;
-+	u32 bytes_cleared;
-+	u32 bytes_to_clear;
-=20
- 	if (!is_bnode_offset_valid(node, off))
- 		return;
-@@ -149,16 +167,65 @@ void hfs_bnode_clear(struct hfs_bnode *node, u32 off,=
- u32 len)
- 	len =3D check_and_correct_requested_length(node, off, len);
-=20
- 	off +=3D node->page_offset;
--	page =3D node->page[0];
-+	pagenum =3D off >> PAGE_SHIFT;
-+	off &=3D ~PAGE_MASK; /* compute page offset for the first page */
-+
-+	for (bytes_cleared =3D 0; bytes_cleared < len;
-+	     bytes_cleared +=3D bytes_to_clear) {
-+		if (pagenum >=3D node->tree->pages_per_bnode)
-+			break;
-+		page =3D node->page[pagenum];
-+		bytes_to_clear =3D min_t(u32, len - bytes_cleared, PAGE_SIZE - off);
-+
-+		memzero_page(page, off, bytes_to_clear);
-+		set_page_dirty(page);
-+
-+		pagenum++;
-+		off =3D 0; /* page offset only applies to the first page */
-+	}
-+}
-=20
--	memzero_page(page, off, len);
--	set_page_dirty(page);
-+/* Number of bytes from @off to the end of the page that contains @off */
-+static inline u32 hfs_bnode_page_tail(u32 off)
-+{
-+	return PAGE_SIZE - (off & ~PAGE_MASK);
-+}
-+
-+/* Number of bytes before @end in the page that contains byte @end - 1 */
-+static inline u32 hfs_bnode_page_head(u32 end)
-+{
-+	return ((end - 1) & ~PAGE_MASK) + 1;
-+}
-+
-+/*
-+ * Copy @len bytes from offset @src of @src_node to offset @dst of @dst_no=
-de.
-+ * The offsets include the nodes' page_offset, and neither range may cross
-+ * a page boundary.
-+ */
-+static void hfs_bnode_copy_chunk(struct hfs_bnode *dst_node, u32 dst,
-+				 struct hfs_bnode *src_node, u32 src, u32 len)
-+{
-+	struct page *src_page =3D src_node->page[src >> PAGE_SHIFT];
-+	struct page *dst_page =3D dst_node->page[dst >> PAGE_SHIFT];
-+	void *ptr;
-+
-+	src &=3D ~PAGE_MASK;
-+	dst &=3D ~PAGE_MASK;
-+
-+	if (src_page =3D=3D dst_page) {
-+		ptr =3D kmap_local_page(dst_page);
-+		memmove(ptr + dst, ptr + src, len);
-+		kunmap_local(ptr);
-+	} else {
-+		memcpy_page(dst_page, dst, src_page, src, len);
-+	}
-+	set_page_dirty(dst_page);
- }
-=20
- void hfs_bnode_copy(struct hfs_bnode *dst_node, u32 dst,
- 		    struct hfs_bnode *src_node, u32 src, u32 len)
- {
--	struct page *src_page, *dst_page;
-+	u32 chunk;
-=20
- 	hfs_dbg("dst %u, src %u, len %u\n", dst, src, len);
- 	if (!len)
-@@ -169,17 +236,20 @@ void hfs_bnode_copy(struct hfs_bnode *dst_node, u32 d=
-st,
-=20
- 	src +=3D src_node->page_offset;
- 	dst +=3D dst_node->page_offset;
--	src_page =3D src_node->page[0];
--	dst_page =3D dst_node->page[0];
-=20
--	memcpy_page(dst_page, dst, src_page, src, len);
--	set_page_dirty(dst_page);
-+	while (len) {
-+		chunk =3D min3(len, hfs_bnode_page_tail(src),
-+			     hfs_bnode_page_tail(dst));
-+		hfs_bnode_copy_chunk(dst_node, dst, src_node, src, chunk);
-+		src +=3D chunk;
-+		dst +=3D chunk;
-+		len -=3D chunk;
-+	}
- }
-=20
- void hfs_bnode_move(struct hfs_bnode *node, u32 dst, u32 src, u32 len)
- {
--	struct page *page;
--	void *ptr;
-+	u32 chunk;
-=20
- 	hfs_dbg("dst %u, src %u, len %u\n", dst, src, len);
- 	if (!len)
-@@ -190,11 +260,29 @@ void hfs_bnode_move(struct hfs_bnode *node, u32 dst, =
-u32 src, u32 len)
-=20
- 	src +=3D node->page_offset;
- 	dst +=3D node->page_offset;
--	page =3D node->page[0];
--	ptr =3D kmap_local_page(page);
--	memmove(ptr + dst, ptr + src, len);
--	kunmap_local(ptr);
--	set_page_dirty(page);
-+
-+	if (dst > src) {
-+		/* The ranges may overlap: move the end first */
-+		src +=3D len;
-+		dst +=3D len;
-+		while (len) {
-+			chunk =3D min3(len, hfs_bnode_page_head(src),
-+				     hfs_bnode_page_head(dst));
-+			src -=3D chunk;
-+			dst -=3D chunk;
-+			len -=3D chunk;
-+			hfs_bnode_copy_chunk(node, dst, node, src, chunk);
-+		}
-+	} else {
-+		while (len) {
-+			chunk =3D min3(len, hfs_bnode_page_tail(src),
-+				     hfs_bnode_page_tail(dst));
-+			hfs_bnode_copy_chunk(node, dst, node, src, chunk);
-+			src +=3D chunk;
-+			dst +=3D chunk;
-+			len -=3D chunk;
-+		}
-+	}
- }
-=20
- void hfs_bnode_dump(struct hfs_bnode *node)
+ 	atomic_inc(&ap_wfs_count);
+ 	if (num_online_cpus() =3D=3D 1) {
+-		if (tboot_wait_for_aps(atomic_read(&ap_wfs_count)))
++		if (tboot_wait_for_aps(atomic_read(&ap_wfs_count) - 1))
+ 			return -EBUSY;
+ 	}
+ 	return 0;
 --=20
-2.53.0
-
-
+2.43.0
