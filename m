@@ -1,69 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420002;
-	b=yZW8y1A+OPKoZbW2beSra5xTDdBAazdTENxV4T+MsTH2fT3WXyLzzVKUjq2wm2PTaYMN
-	 nRC+SJp/BXTOYoKp4zMkzHvdf6oEmjUGqNC6iwtHGSQJDMODVZ/Rjm018ezeGqmosRLFA
-	 AKCR3pEjlEnaYbMRjxmuNT3ao1++94EsOpzydcgc/MBnJzVeYQkkPgFKbL+lul8FjDtOW
-	 lIJ2s8Y/Ze+qGPjkOKus7Ti5QIve2qF4Bk/eXQv+y65B3SonOWnPI1YkW/uQm6ejGQywE
-	 bKpESr5EdasoEWMnhNfMYH650juxlTarXkMk5mLBMVw4XONA3R7ESiDVGnX+wOBV6xw==
+	t=1796420016;
+	b=AINHeBPKrH05ocsO9Id4GWPBK3f3EpeNJLUmWfkOfiRtTW1+Ip+QOryd8jK6OMR4uwrx
+	 cCZJ+wsLftcqp36fRcxg+0J0kPHbSHZpQ7G3n7I4Pdb1fN3EryDbFYage8u427qGoxAJI
+	 xFzCvx145iQE9FjwtEYO0LuXLyZb1jgy/3kLVFZOJBUpxghdGS5F9ebxMaodP4gM9fWBl
+	 g7Ba0jcf469jYxCU+AmnsdmLUKQaNz7eIOJjCdzN3uK2D0ijgy13ta+cfNYdMh4WNmO82
+	 a/FF0nAj8bygw0p+K3rHZWIIXlOZaKoYsPEZv7hT8VDx+l0L5UzCUuxM0gJwlYBviyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420016;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=5BGmWWOJV0s5kNJLASr3OY8SICcSoRV4IGun15CVc/Y=;
-	b=AOumpXjJ5slsbww7mGXmbiq13u/GNdyhVgVyGSNsJlTAoiM1gVBjh426fbkBna9d/uSc
-	 J4xUM5GHf9nW8+0P5K8DQtS+qfNnlues8JcZHXI5cJhDDwicVw/55MpHhp9kuQeCeO/MZ
-	 hcT6tcqHRrEg+6kCZj3CeDhq4D8rwJ7qvYhdLBishvFwqaPGFlHHH4c5z57WxJIvfnJw/
-	 RQhq1WMsKBTBZeEyO4lqjrhNOSxVYa9YBfF/1JC3vaIX6h9+EN/UAMGUUvsEgYA5Vm8HZ
-	 jf+7UJna0tI+LVs85LeYoBb4EwGiy7yIkZPTSS2IAREwUT5FHHPBPiIbdKS5aHMfEbw==
+	bh=WBHznRnSictzzAu91Cr6O4fsRqn8mnCK6B+zZGNFn6s=;
+	b=cL8dhovDNp7GaPjuE5RKdW2zYetsu98/O/gkP1RNhTyX6MqUk1EVqnrIVzQ8GFuHKrov
+	 7ogHdSUJ5N0o0RsLo50V9jayrBeZ1NVd2VAPND/u0SWxkMTp39eTv2FbycL263jBpD61v
+	 gqLticJ0g+R+WejVrXx+ItuL/7IrRKnrwV6zQdJ34xStyGYhVGhud7Vtw5YN8XuQk5chl
+	 YPK7Ik+MWGqMBlo0LUw1PNUOuMy8fKl0NEFZOoe2PWW+U3Br9sEucLM1xXEAQyDdi6pCg
+	 Lnb/A4i1D1zEpa/p0YKBLTVKE+vEgwasaKuvff8M7ZEQMLq939rPKR6iZoSYc1ZSCbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="pfe1/fWd";
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Hi2G7haG;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C910E606A332;
-	Fri,  4 Dec 2026 21:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C910E606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD36B606A322;
+	Fri,  4 Dec 2026 21:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD36B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pfe1/fWd
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Hi2G7haG
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 6351FC026DD;
-	Fri,  4 Dec 2026 21:33:32 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 405D8C026DC;
+	Fri,  4 Dec 2026 21:33:46 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 62EFC603C4;
-	Fri,  4 Dec 2026 21:33:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6B86311EA1870;
-	Fri, 04 Dec 2026 22:33:14 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3D15D603C4;
+	Fri,  4 Dec 2026 21:33:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1C8DF11EA1941;
+	Fri, 04 Dec 2026 22:33:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796419995; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796420009; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=5BGmWWOJV0s5kNJLASr3OY8SICcSoRV4IGun15CVc/Y=;
-	b=pfe1/fWd/VGWfDsBPVI9V5EEodLEezh0FaCUfhzyEROBij7/CTt1rnktZ9y7lvyE9VYVxo
-	wkUgyPltGEEi383icGxZtzI1CHkObI58ORB97u3uyZPgAE4qeFmgGNtEXf1L85RX5yVZUQ
-	8oJgOxefwISCWcHEZRgoMLXn/sbjMH2ASe26gKxi7m9o5vGJBXY+cA7+7k0R2+NaIdQeAw
-	B13Yb5Z4WeLKQ/o0+f0MKO7kUVQHdQiE8EqRr2+qvInoG/3Ikv9K/5ic/CGVIb41yvQMVK
-	c5HFdPLfaHLohrasxxS50rEf1szMAbQMZYfZO+WMiYc8tgLFglM4oL2K98wJ0Q==
+	bh=WBHznRnSictzzAu91Cr6O4fsRqn8mnCK6B+zZGNFn6s=;
+	b=Hi2G7haGSdG5mnYkUTbMARJa/pIoSdF8n9KkGuwTT4DQEap/GNDWb9hkyg8Tx+pidyOtHB
+	Zfkewh6RUccYqYS59LELjqRwB3EKNPgLaqqSXr7sISihkFYy30I6X3Ozn392OYgeVl0p+5
+	TcI8lx1GZxKnATwGpeyixAXOgyLIO2CklQU42ZLE2oSzvvaFMoYyKcQ5Rzt+x8K+i5XNhM
+	clbJ5KxxHLXNLDMEVpIkDqzMWDAXLs5rCnsa6EKE10RwMcnIAoo9nnJMSYbUui4Sq0S8ds
+	DzFzNBX7cNrw1p1h+zr79N20tobbIiQy1I3J0lrI6bnXUue9Z5YtuEpL9MJrDg==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
  Vignesh Raghavendra <vigneshr@ti.com>, 
- Maxim Levitsky <maximlevitsky@gmail.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Christian Marangi <ansuelsmth@gmail.com>, 
+ Sricharan R <quic_srichara@quicinc.com>, 
+ Md Sadre Alam <quic_mdalam@quicinc.com>, 
+ Boris Brezillon <bbrezillon@kernel.org>, 
  James Hilliard <james.hilliard1@gmail.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261108-submit-r852-card-detect-lock-v1-v3-1-ea9e5411314d@gmail.com>
-References: <20261108-submit-r852-card-detect-lock-v1-v3-1-ea9e5411314d@gmail.com>
-Subject: Re: [PATCH v3] mtd: rawnand: r852: preserve card changes during
- detection work
-Message-Id: <179641999430.1379194.1568772302673060508.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:14 +0100
+Cc: linux-mtd@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261108-submit-qcom-nand-child-probe-errors-v1-v2-0-4a8704cbf7b4@gmail.com>
+References: <20261108-submit-qcom-nand-child-probe-errors-v1-v2-0-4a8704cbf7b4@gmail.com>
+Subject: Re: [PATCH v2 0/4] mtd: rawnand: qcom: unwind failed child
+ initialization
+Message-Id: <179642000570.1379194.9641439270893335662.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:33:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,25 +82,28 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 08 Nov 2026 17:22:18 -0700, James Hilliard wrote:
-> r852_update_card_detect() reads and writes the card interrupt enable
-> register without holding irqlock. A card interrupt can mask detection
-> interrupts and mark the card unstable between those accesses, only for
-> the worker to overwrite the mask with its saved value.
+On Sun, 08 Nov 2026 15:42:07 -0700, James Hilliard wrote:
+> Keep the shared BAM transaction usable when resizing it fails, validate
+> the boot-partition layout before publishing a chip, and propagate child
+> probe failures after unregistering any previously published chips.
 > 
-> The worker also calls this helper before and after registering or
-> unregistering a card. An interrupt between these calls starts a new
-> debounce interval, but the second call clears card_unstable and enables
-> interrupts again before that interval has elapsed. The interrupt can
-> also change card_detected between the worker's registration checks and
-> its media-property update.
+> The first three patches fix layout validation, allocation failure and
+> controller-wide probe unwind. The fourth scans every chip before
+> publishing any MTD devices, so initialization cannot race with I/O
+> on an earlier chip using the shared controller state.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: r852: preserve card changes during detection work
-      commit: 167c909d97d9cc740615a78154d72839e661fbd5
+[1/4] mtd: rawnand: qcom: parse boot partitions before registering MTD
+      commit: 484f2e4311d61012c9daab1cbe2f2eeff00078ce
+[2/4] mtd: rawnand: qcom: retain the BAM transaction if replacement fails
+      commit: 2b20d0bcd1905cd02490e0dc18b58e975f5c2ed5
+[3/4] mtd: rawnand: qcom: unwind registered chips on child probe failure
+      commit: 3baa03774a8e8a0d353646f1906646ca25f2a7f5
+[4/4] mtd: rawnand: qcom: scan all chips before registering MTD devices
+      commit: fca4c786a78430ee4af189e71f173925e2997f65
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
