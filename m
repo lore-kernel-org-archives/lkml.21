@@ -1,68 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415933;
-	b=ErLHTpXXf0sHs18UbeKPpXfsNc3BJgoJCGFlbVzF70q6LRToDYaNjIGTLJi4W+rp8ift
-	 rF1wlG+CCb6vSvZEYgwHTUCprsy93Jigv19NCcz9E4edQR9BjWdsIj+6r78L90LKwYrIX
-	 Qhu8n8JLxzetMgmVQP+AT9lRJgWgZO2OPMgYGeVjOGxklntB03NeJa9wCisi5gav4T3wt
-	 oivM6xeTPYsCNmle2tq0bQI4gFtl92iAyNMhU372VY9uJkgr0DWwv3/5/rWImcDnou+ZG
-	 +mXj6AcP4pImd1LUzHMQM/stZ8SOr8fArJ2CMGeT7f9usmjB1JysoXwqT4MDBBPk+ag==
+	t=1796416033;
+	b=V3hBf2Th9ffU/Ysl2ZDI7unjuyGOpvm576uSTGXu7SstPfSu0OTyTw4/P5p9HCUbuEH7
+	 yhM9jcHSuY7wjEQ/h3CgKddum3UkEh85r1Z5S00Y+yh4yNWPywnaGkidj65U9vqBFnIIE
+	 RElibI6gE0p99HHlEDToWww+BnF4dKuxKsRrT50Q5f4uLuOwdAQroPAWJNlRpT3gn5+Ty
+	 +rHtPy2w63raQ/0OeQuBldK5Y9JfPoVaKI0rQM7CJYhYuNyQYF/JmhiUXl+BMvT7K7dws
+	 OP7QIiYRhk+lAlD+po6pr3Nnfkf+3/pM9rdOIzFeTFZZHfR1aqqBfTsgbR50m2aEYoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415933;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
-	b=cjuMqn6IbsMXcR/98SwN75pkhHEeMPZjVMoSOHLqOyyDpWUWsQw3PW4HvaRWysV+d7w4
-	 AsEIWAhRstl3SOuO5oYuOI+zVMZCyWLky2R8sPWuE5HvIKrFX/z4eWJHoJPOmyt4SeBG2
-	 q30gOdHtOw+WpJ/pNIb5zJTRJZZx6x1sLbzobbal5pvcK1R08r2NqL/dPBdJtaZhOlVyu
-	 GDBKc4xntvFWDPwWT9xxjbNAUzbQkfx0zV0Qs9xIJyZgpb69Jt2EkTsILL7Gw+Jjyeioj
-	 xHaaTG2Byp/1DHgNhPDtwIgYjQfhEIzeQRZkrcVt6hvuVAti6N523AseZIpv0n2HWaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2JagPfSnn3Dvf5xG8I5Mijf8UWexIkB2w1YWWEHF/Mo=;
+	b=yRN5aUzI0A/3jMMkBemP3abFQXxqUbtGoc98bLL4e+Ln9+wTHYunf909gfId+xgZWgTq
+	 ars97Pxjegb7ym5252CJc4mj+XNKh/RXR41Dr7CCt8ZU4PxuXFR2/kbujWBItHrBUX+hI
+	 SUflq2OnoZtPuRl24AKiVkW0ofVJtNugt2vJWTbblGFV+7swH43BXVb9NdtzLSQf/kw/U
+	 TEvsVk+yQQ5SM40zgJWqOrH4x0iqj76KgmSxaH0QYrUi+7eJnUDDjg+7eaCX96peF4gP8
+	 2UphH2CrhEN00o6oGUIen0gSYOmcUkhCFqfH7cJ0+dpN66+3c75hngAdmdMsc2JgDEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mezsPE33;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB640606A32C;
-	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A44606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:27:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A44606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CBE1F00A06;
-	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415932;
-	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gg4Pr0mai+KMLdSC7TyGwaqIdSyCp76dJwHknC51TBSCQgle1bgEtNVO+3miBl8Fq
-	 v/GlPayPB7YvUX2aV7j6duh+bEUm5iUfuXoPC9pjQq4bd2faL3hThuAHAAIarQCE2v
-	 VkrH7Borl4HVESOrmwbLCjLdcRrQ+a8ahk9au3dPfmuzT7lfViWCr+ymI0uLIH3NEf
-	 zyhc0wEtJlxB2Uoa57U787QIRwgHAHUq7uyl2JcW8Z33OC8o8f8dvI3a3NB77/d2GP
-	 d8n+vp5mdmZFK/dIxDddf+9iTrSJ08pEYVWG8hgt7doURkC1roEw5oncLVL+pRj3qL
-	 plrzVGGWLm9/g==
-Date: Fri, 4 Dec 2026 14:25:30 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
-	Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Chen Wang <unicorn_wang@outlook.com>,
-	Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, sophgo@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
- enabled
-Message-ID: <20261204202530.GA1014287-robh@kernel.org>
-References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
- <179579169278.2788166.8963233310700352675.b4-review@b4>
- <20261202145034.GA768275-robh@kernel.org>
- <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
- <axGvtPcYNBXVHOtK@pie>
- <179632286978.3916230.15353016991874586858.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mezsPE33
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2af4c8d00so737269c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:27:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796416032; x=1797020832; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2JagPfSnn3Dvf5xG8I5Mijf8UWexIkB2w1YWWEHF/Mo=;
+        b=mezsPE33LUuOWi7X8ySqbvAx2u5CEIeP8SkHwCzujMBGnPGx9yuLPXrrB60ItRLh+3
+         PK6a40DXQ8g4XrxAnY+ZEwlsW6kCMnpcpojU46PEP4A4V3hgsVq+LX2bznDGvAD+5wKb
+         891bFC4hyV7j6W6IJ6OAu0HA7GZps+pOW0hMssKXR10JSLIxr9BGWSO9ywBfpokXD3S/
+         o/7ZM/3FnM/QpOkqahwplXa4fReClt7QYesgcpSMbzGkYHci6bEHkDLTS4oPRaWsgy39
+         aD6x6evy+mzTH0eIX97HDf2CULduZOrcG6LG0xQzU5WfoTjxsHjV85QjnHC27LfrX6z2
+         Fvig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416032; x=1797020832;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2JagPfSnn3Dvf5xG8I5Mijf8UWexIkB2w1YWWEHF/Mo=;
+        b=KHIvqAPkjM/PR3OmYZ4V8ewovr9kK3SjKVLttVh5xypI1N9DXPRVrd8NzVRbQCckT2
+         qCZCOPcXooBOyME1UhCB31wys6wlo2KAJkxin6gq4fncneCoOc2PRMub8sNryffsp+7Y
+         Hgc8dc7MoCBV7RfECaLiuOyYrtzL4kfwD5lZ8XAutXgpD5KNTi9KPF5IzcUO1Y+JcGE5
+         IpEHSphKJZlo4mkwqZflRVzPiQ8pCrHMGgVmiudqKuTYjL5pUNvPbsTeOsVbAg5n9wUS
+         LVq0hA1aWTa0foA/wEX6AGmxGXoIyfH9z++cYDntCqlm7HVGJpiqpSYmOZiEeTMo5IQr
+         W65Q==
+X-Forwarded-Encrypted: i=1; AL+hErFVr4rBatPoxGQeNz5nuFBIqe44E9JrAmDbM3nbCBNpA8ZL5rjSgocFIsGE19TdMeUqSp3gNN4td66g4e4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Unp7InvFEAVl45ul88K4wu/3NiRdXlx5PUtIv0LwOpo8T68YU
+	HoGQn9P75mFQwwMB0e+TxU85ihbj4SlGzpq4yiy9BJUuCjrK7kKm+XyQ
+X-Gm-Gg: AZFdTZdlBPZ2ngfou4fyvwWtal7u2sHCCp6Vac1jxWPMCkWyRcwQrQlrF4UpIhJIFhl
+	BjYAFTaaohN++h/7a+QyZVC81kJH1m64jNlanDJD4s2uREZWdaIRcInZUDIEBM5zBIkpVW+8Fdz
+	dQ8JWk9sAOGsxKA9F4I3SyYo5qT/lDWgd/DuDhNjguW9XP8858fysVfda7/XDoT+OWuVQzGuedd
+	n9D228Xoz49SXVeIR6jXEG05otnNxosOztYdS994pDA/M/Sbiq25qnnUesv0BwXTiexOxVadEUf
+	L4XlwNozOmPF6JhLSTrC4FpAQeAwToXlLyHzVn14qwoLYOxZve+hCIYKWpLGHb+ahVEBvxouzO7
+	cdRdt4Mi3xVlzAfYhO2c8Abc0X1x3cHii+rsOPRCyBn8+G5OTAB08IsYyoJYWDVj6cQJ2U482eY
+	kikcR8Tiiz2G1+0+hR+2JL46Bq4Ll1Heh2FQeoGlgRn+b9H3rhNEc7uKavw6c3hJQHFmuRjxD3H
+	/8bcbghq4HlldzhUAm+SJR/RjBmAaH3uT+v8n3vBt/D4VALBh5SdB/kIbYBPkpdrxxcxwwOGY4l
+	tMbz/5uI6zK6Qau6e1VZ5qkRdrj9nyyasNPaCLFTBi4IkQ5/0yQapxAqqTVrnVvA6gqIGQ==
+X-Received: by 2002:a05:701b:4590:20b0:1b3:aee5:20c5 with SMTP id a92af1059eb24-1b5d7114170mr2564609c88.22.1796416032333;
+        Fri, 04 Dec 2026 12:27:12 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm9482218c88.7.2026.12.04.12.27.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:27:11 -0800 (PST)
+Date: Fri, 4 Dec 2026 12:27:08 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Cesar Cibrian <cesarcibrian.ai@gmail.com>, Lee Jones <lee@kernel.org>, 
+	mfd@lists.linux.dev, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Danilo Krummrich <dakr@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Johan Hovold <johan@kernel.org>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axMh5IiENa75aWem@google.com>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+ <axMYwoqm-MtmhL6_@ashevche-desk.local>
+ <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
+ <axMgrE_z6sGNbMg2@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,87 +103,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632286978.3916230.15353016991874586858.b4-reply@b4>
+In-Reply-To: <axMgrE_z6sGNbMg2@ashevche-desk.local>
 
-On Thu, Dec 03, 2026 at 07:34:29PM +0100, Jerome Brunet wrote:
-> On 2026-12-03 18:06 +0000, Yao Zi wrote:
-> > On Thu, Dec 03, 2026 at 12:29:33AM +0800, Icenowy Zheng wrote:
-> > > 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
-> > > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
-> > > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
-> > > > > > flash for its own image and EFI variables. Both sit behind clock gates
-> > > > > > shared with devices Linux drives, so runtime PM on the Linux side can
-> > > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
-> > > > > > 
-> > > > > > Let firmware list such gates in protected-clocks on the clkgen node,
-> > > > > > and keep them enabled.
-> > > > > > 
-> > > > > > qcom, the only current user of protected-clocks, does not register such
-> > > > > > clocks at all. That would break the I2C controllers Linux uses, as the
-> > > > > > DesignWare driver needs the clock rate, so here they stay registered and
-> > > > > > are only kept on. I'm not sure this fits the intended use; suggestions
-> > > > > > welcome.
-> > > > > > 
-> > > > > > Tested on Milk-V Pioneer.
-> > > > > > 
-> > > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > > > > > ---
-> > > > > > Changes in v2:
-> > > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
-> > > > > > - Use protected-clocks instead of scanning reserved nodes under /soc
-> > > > > >   (Krzysztof)
-> > > > > 
-> > > > > Hey Krzysztof,
-> > > > > 
-> > > > > Using protected-clocks in the way proposed in this series would give it a different
-> > > > > behavior/meaning compared to what introduced it in Qcom:
-> > > > > 
-> > > > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
-> > > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
-> > > > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
-> > > > >   reference won’t turn off the hardware gate.
-> > > > > 
-> > > > > Having different meaning for the same property is not ideal, is it ?
-> > > > > Eventually that might be something we could fold into the framework, but that can only
-> > > > > happen if the meaning is consistent.
-> > > 
-> > > Well in fact the purpose isn't the same on QCOM and SG2042 here:
-> > > 
-> > > - On Qualcomm platforms, all resources specified as "protected" in DT is
-> > > really protected by the TEE. If Linux even dare to touch these resources,
-> > > the TEE will consider this as tamper of TEE security and hang the system,
-> > > so these resources should never be touched by Linux.
-> > > - On SG2042, there's no security enforcement on these resources, and Linux
-> > > has the permission to access them. However this will render some part of
-> > > the EFI runtime service unavailable, so for the sake of EFI runtime service
-> > > availability these resources need to be kept on by Linux.
-> > > 
-> > > These two behaviors are not possible to be unified, although the latter
-> > > isn't restricted to SG2042 and is common on EFI-booted embedded systems.
-> > > 
-> > > Maybe a new name (instead of protected-*) could be chosen for the latter
-> > > behavior. Considering it would behaves like the `assigned-clock*` family
-> > > when in the clock framework, maybe something like `assigned-clock-on = <0>
-> > > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
-> > > */;` ?
-> > 
-> > If we are introducing a property to protect clocks used by firmware,
-> > it should probably protect all its states from changing, e.g., rate.
-> > 
-> > The firmware might expect a specific rate for the clock, and if its rate
-> > is changed by requests to sibling clocks sharing the same parent, the
-> > firmware wouldn't be able to restore the expected state without racing
-> > with the kernel.
-> > 
-> > assigned-clock-rates/parents aren't a solution here, since they're only
-> > initial settings and not exclusive.
+On Fri, Dec 04, 2026 at 10:21:00PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 12:12:00PM -0800, Dmitry Torokhov wrote:
+> > On Fri, Dec 04, 2026 at 09:47:14PM +0200, Andy Shevchenko wrote:
+> > > On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
+> > > > mfd_add_device() attaches cell->swnode before calling
+> > > > platform_device_add(), but mfd_remove_devices_fn() calls
+> > > > device_remove_software_node() before platform_device_unregister().
+> > > >
+> > > > If the child driver propagates dev_fwnode() to a sub-device (for
+> > > > example, i2c-designware sharing its fwnode with the i2c_adapter
+> > > > device on Intel LPSS), removing the software node first clears
+> > > > fwnode->secondary while the sub-device is still registered. When
+> > > > platform_device_unregister() subsequently tears down the child,
+> > > > software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> > > > sub-device and skips cleanup, leaking a swnode reference and
+> > > > leaving a stale sysfs symlink that triggers a warning on rebind:
+> > > >
+> > > > sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> > > >
+> > > > Move device_remove_software_node() after platform_device_unregister()
+> > > > (device_for_each_child_reverse() holds a reference on dev throughout
+> > > > mfd_remove_devices_fn()). Because acpi_unbind_one() calls
+> > > > set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
+> > > > when fn == dev->parent->fwnode, also clear the parent's secondary
+> > > > fwnode when the child shared its parent's fwnode so rebinding does
+> > > > not fail with -EBUSY.
+> > >
+> > > I believe it's a local hack against bigger issue which is discussed here
+> > > https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
+> > >
+> > > I Cc'ed people from that thread. Meanwhile, can you test the proposed series
+> > > and confirm if it fixes your issue or not?
 > 
-> Maybe something on the same model as gpio-hog ? the use-case looks very similar.
+> Dmitry, thanks for chiming in!
+> 
+> > My series will not fix this on its own. We still need to reorder
+> > software node removal so it stays intact while child devices are being
+> > torn down.
+> > 
+> > What my series does fix is the shared_fwnode/set_secondary_fwnode()
+> > workaround in this patch. Once device_del() unbinds the driver first and
+> > tears down i2c_adapter while the secondary link is intact,
+> > set_primary_fwnode(&pdev->dev, NULL) sees that pdev->dev attached the
+> > secondary node, moves it onto pdev->dev.fwnode, and clears fn->secondary
+> > automatically.
+> > 
+> > Also, on non-ACPI shared primary nodes where acpi_unbind_one() does not
+> > run, clearing dev->parent's secondary fwnode before calling
+> > device_remove_software_node(&pdev->dev) makes dev_to_swnode(&pdev->dev)
+> > return NULL and actually leaks cell->swnode's reference.
+> 
+> Hmm... Does it mean that your series fixes the issue on non-ACPI cases as well?
 
-gpio-hog tells the kernel to configure a GPIO a certain way when there 
-is no consumer to configure it. Doesn't seem similar to me.
+I was trying to say that I think Cesar's patch introduces a leak on
+non-ACPI systems...
 
-Rob
+> 
+> Cesar, based on Dmitry's answer can you apply his series and develop the
+> missing piece on top?
+> 
+
+Thanks.
+
+-- 
+Dmitry
